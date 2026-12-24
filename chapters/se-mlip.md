@@ -4,72 +4,73 @@
 
 > 범용 MLIP의 정확도와 적용 범위, 미세조정, 불확실도 추정.
 
-## 장 서문 — 범용 MLIP의 작은 정적 오차는 수송과 계면을 보증하지 않는다
+## 장 서문 — 범용 MLIP의 정적 오차는 수송 물성을 보증하지 않는다
 
-*읽기 카드 32편을 엮어 쓴 글 · 항목 29개 중 29개 검증 통과 · 2026-12-23*
+*읽기 카드 32편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
 
-평형 근처 시험셋에서 범용 MLIP가 내는 작은 에너지와 힘 오차가 장벽, 확산계수, 표면, 계면 물성까지 이어지는지가 이 장 논문들이 공유하는 질문이다. 리뷰와 실측 논문 여럿은 정적 RMSE가 내삽 정확도만 잰다고 적었다. [근거: Makino, …, Takamoto, Shinagawa, Asano, Nakayama 2026 (`makino2026_mlip_battery_materials_review`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
+범용 MLIP은 벌크 평형 근처의 에너지와 힘을 잘 맞힌다. 그러나 장벽, 확산계수, 표면과 계면 에너지에서는 계통 오차를 낸다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
 
-범용 MLIP는 장벽, 표면 에너지, 계면 원자의 힘을 틀렸다. 수백 개 규모의 DFT로 미세조정하면 이 오차가 줄었다. [근거: Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`)]
+수백 개 DFT 구조로 미세조정하면 이 오차가 크게 준다. 대가로 사전학습 영역의 망각이나 단거리 반발벽의 약화가 따를 수 있다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`)]
 
-미세조정은 망각과 MD 불안정을 새로 부를 수 있다. 불확실도 전파는 정적 열역학 평균까지만 와 있고 수송계수에는 엄밀한 이론이 없다. [근거: Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`); Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`)]
+앙상블 불확실도는 학습 분포 안에서만 오차를 따른다. 확산계수 같은 수송계수로 불확실도를 전파하는 이론은 아직 없다. [근거: Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`); Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`)]
 
-### 정적 오차와 물성의 간극
+### 정적 오차와 물성
 
-평균 오차가 작아도 이온 이동 물성은 크게 틀릴 수 있다. Zhang et al. 2026에서 MACE-MP-0는 세 전해질의 힘 RMSE가 0.16 eV/Å였다. 같은 모델의 CI-NEB 상대에너지 RRMSE는 ~22.8 %, Li 확산계수 RRMSE는 ~60.8 %였다. Wang et al. 2025는 fine-tune하지 않은 범용 모델의 LGPS 장벽이 DFT의 1/3 수준이었다고 적었다. Makino et al. 2026은 안정한 MD를 보증하는 힘 오차 기준이 없다고 정리했다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Makino, …, Takamoto, Shinagawa, Asano, Nakayama 2026 (`makino2026_mlip_battery_materials_review`)]
+평균 힘 오차가 작아도 장벽, 확산, MD 안정성은 따로 틀린다. Zhang et al. 2026에서 MACE-MP-0은 AIMD 시험 세트의 평균 오차가 작았다. 그러나 CI-NEB 상대에너지 RRMSE는 ~22.8 %, Li 확산계수 RRMSE는 ~60.8 %였다. Chang et al. 2026에서는 범용 모델 다섯 종의 형성에너지 MAE가 모두 10 meV/atom 아래여서 모델이 구분되지 않았고, NVT MD에서 비보존 모델 ORB v2와 EqV2만 총에너지가 단조 상승했다. Liu et al. 2026(옵티마이저)에서는 힘 RMSE가 10.2 meV/Å로 더 작은 모델이 그래핀 위 물 MD에서 순간 온도가 치솟았다. Makino et al. 2026은 R²와 RMSE가 내삽 정확도만 재고, 안정한 MD를 보증하는 힘 오차 기준은 없다고 적었다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Chang et al. 2026 (`chang2026_performance_based_mlip_selection_sse`); Liu et al. 2026 (`liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement`); Makino, …, Takamoto, Shinagawa, Asano, Nakayama 2026 (`makino2026_mlip_battery_materials_review`)]
 
-범용 MLIP가 확산을 어느 쪽으로 틀리는지는 논문마다 다르다. Wang et al. 2025는 범용 모델이 상온 확산을 과대평가한다고 적었다. Alghamdi et al. 2026에서 MACE-MPA-0는 LiF 속 Li의 Ea를 0.22 ± 0.015 eV로 DeePMD 기준 0.24 eV에 가깝게 냈지만, D는 450 K에서 49 % 낮게 냈다. Wang et al. 2026의 힘 투영 기울기는 Li₆PS₅Cl에서 모두 1보다 작고 BaTiO₃에서 모두 1보다 컸다. 원문은 두 시험의 원자 배치와 범함수가 달라 이 차이를 재료 차이만으로 설명할 수 없다고 적었다. 분자 쪽에서도 Kalikadien & Pidko 2026은 UMA의 집계 상관이 높아도 리간드별 에너지 순위가 자주 틀렸다고 보고했다. [근거: Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Wang et al. 2026 (`wang2026_umlff_review_softening_forgetting_longrange`); Kalikadien · Pidko 2026 (`kalikadien2026_uma_tm_catalyst_conformer_ranking`)]
+수송 계산의 결과는 퍼텐셜뿐 아니라 셀 크기와 궤적 조건에도 묶인다. Phuthi et al. 2026은 벌크 확산 평가의 출발점을 2 nm · 0.3 ns로 잡았다. 또 이 하한에 닿는 것이 확산계수의 수렴을 뜻하지는 않는다고 적었다. Zhang et al. 2026에서 LYC 상온 전도도는 대형셀이 ~0.3 mS/cm, 소형셀이 ~2.0 mS/cm로 갈렸다. Deng et al. 2025의 할라이드 순위와 Chang et al. 2026의 Li₆PS₅Cl 전도도는 조건마다 궤적이나 시드 하나에 기대고, Wood et al. 2026의 UMA 원문도 MD 검증을 NVE 에너지 보존의 통과 여부까지만 보였다. [근거: Phuthi et al. 2026 (`phuthi2026_mlip_ssb_perspective`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Deng et al. 2025 (`deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide`); Chang et al. 2026 (`chang2026_performance_based_mlip_selection_sse`); Wood, Dzamba, Fu, Gao, Shuaibi, Barroso-Luque et al. 2026 (`uma2026_family_of_universal_models_for_atoms`)]
+
+### 연화의 방향
+
+여러 편이 범용 MLIP의 퍼텐셜 에너지면이 무르다고 진단한다. Wang et al. 2025는 미세조정하지 않은 범용 모델의 LGPS 장벽이 DFT의 1/3 수준이라고 적었다. 같은 논문은 이 모델들이 상온 확산을 과대평가한다고 보고했다. Kim et al. 2026은 평형 근처 구조를 주로 배운 모델이 고에너지 구조의 힘을 과소평가하는 현상을 연화라고 부른다. Wang et al. 2026(힘 투영)에서 Li₆PS₅Cl 궤적의 힘 투영 기울기는 SevenNet-0이 0.8438, Orb-v3가 0.9810으로 모두 1보다 작았고, Focassio et al. 2025도 표면 에너지의 과소평가를 이 연화와 연결했다. [근거: Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Wang et al. 2026 (`wang2026_umlff_review_softening_forgetting_longrange`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`)]
+
+오차의 방향은 계와 모델에 따라 뒤집힌다. Alghamdi et al. 2026에서 MACE-MPA-0은 LiF 속 침입형 Li의 Ea를 0.22 ± 0.015 eV로 DeePMD 기준 0.24 eV에 가깝게 냈지만, 450 K 확산계수는 49 % 낮게 냈다. 이 기준은 DFT가 아니라 같은 그룹의 DeePMD 모델이다. Wang et al. 2026(힘 투영)에서 같은 모델들의 BaTiO₃ 힘 투영 기울기는 1.03–1.08로 모두 1보다 컸다. 원문은 두 시험의 범함수와 원자 배치가 달라 이 반전을 재료 차이만으로 설명할 수 없다고 적었다. [근거: Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Wang et al. 2026 (`wang2026_umlff_review_softening_forgetting_longrange`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`)]
+
+### 미세조정의 득실
+
+적은 DFT 자료로 미세조정하면 장벽과 확산계수 오차가 크게 준다. Zhang et al. 2026에서 수백 개 DFT로 미세조정한 MACE의 NEB RRMSE 평균은 7.10 %, 확산계수 RRMSE 평균은 13.22 %였다. Wang et al. 2025에서 훈련에 없던 Li₂B₂S₅의 에너지 MAE는 스무 프레임 미세조정 뒤 162.65에서 3.44 meV/atom으로 내려갔다. Alghamdi et al. 2026에서는 데이터 양보다 bulk와 침입형 구조의 비율이 확산계수를 갈랐다. Tompa·Varga-Umbrich 2026은 전략 선택보다 파운데이션 품질과 E₀ 초기화가 결과를 먼저 정한다고 적었다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`)]
+
+미세조정의 대가는 사전학습 영역의 망각과 단거리 반발벽의 붕괴로 나타난다. Mazitov et al. 2025에서 Li₃PS₄ LoRA 모델의 MAD 에너지 MAE는 129.4로 기저 15.1보다 나빠졌다. Kim et al. 2026과 Tompa·Varga-Umbrich 2026은 옛 자료를 복습하는 replay가 사전학습 성능을 지킨다고 보고했다. Tompa·Varga-Umbrich 2026에서 replay 없는 naive 미세조정은 NaCl의 PES 구멍 비율을 50 GPa에서 34.4%까지 올렸다. 반면 Zhang et al. 2026은 미세조정 모델이 사전학습 모델의 매끄러운 단거리 PES를 물려받아 from scratch 모델보다 MD가 안정하다고 적었다. [근거: Mazitov et al. 2025 (`petmad2026_lightweight_universal_interatomic_potential_mad`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`)]
 
 ### 표면과 계면의 오차
 
-두 표면 벤치마크는 범용 MLIP가 표면 에너지를 대체로 낮게 낸다고 보고했다. Focassio et al. 2025는 단원소 표면에서 MACE의 γ RMSE를 0.4311 J m⁻²로 적었고, 이를 PES 연화와 연결했다. Mehdizadeh & Schindler 2025는 금속 화합물의 비이완 슬랩을 단일점으로 평가했다. 이 조건에서 오차 최저 모델의 MAE는 4.8 meV/Å²였고, 같은 구조를 MPtrj만으로 학습하면 2 – 4배 나빠졌다. UMA-m-1p1-OMAT24에서도 Cl 포함 표면 MAPE는 39.3 %였다. 검토 측은 자료 구성의 효과가 자료 양과 분리되지 않았다고 본다. [근거: Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Mehdizadeh · Schindler 2025 (`mehdizadeh2025_umlip_cleavage_energy_benchmark`)]
+범용 MLIP의 표면 에너지 오차는 학습 자료에 따라 크게 달라진다. Focassio et al. 2025에서 MP 단원소 표면의 zero-shot γ RMSE는 MACE가 0.4311 J m⁻²로 가장 작았고, 세 모델 모두 대부분 과소평가했다. Mehdizadeh·Schindler 2025에서 OMat24로 학습한 대형 모델은 금속 벽개 에너지 MAE를 4.8 meV/Å²까지 낮췄다. 그러나 UMA-m-1p1-OMAT24의 Cl 포함 표면 MAPE는 39.3 %였다. 원문은 자료 구성이 구조보다 중요하다고 결론지었지만, 검토 측은 자료 양의 효과와 분리되지 않았다고 본다. [근거: Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Mehdizadeh · Schindler 2025 (`mehdizadeh2025_umlip_cleavage_energy_benchmark`)]
 
-계면에서는 총에너지가 맞아도 계면 원자의 힘이 틀린다. Agarwal et al. 2026은 오차가 계면 원자와 계면 수직 성분에 몰린다고 보고했다. 사전학습 영역 밖 원자의 평균 힘 오차는 114 meV/Å, 영역 안은 54 meV/Å였다. 반면 FIRE 미세조정을 제안한 Liu et al. 2026은 Li/Li₆PS₅Cl 구조 전체의 힘 RMSE를 43.02 meV/Å까지 낮췄다. 그러나 개정판 보충자료의 Na/Na₃SbS₄/Na 계면 궤적은 가열 중 ~50 fs 만에 폭주했고, 검토 측은 구조 전체의 평균 오차가 경계 부근의 오차를 가릴 수 있다고 본다. [근거: Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`)]
+계면에서는 총에너지보다 계면 원자의 힘이 먼저 틀린다. Agarwal et al. 2026에서 여섯 모델의 총에너지 MAE는 < 15 meV/atom이었지만, 힘 오차는 계면 원자와 계면 수직 성분에 몰렸다. 사전학습 자료의 적용 영역 밖 원자의 평균 힘 오차는 114 meV/Å로 영역 안의 54 meV/Å보다 컸다. Liu et al. 2026(FIRE)에서 미세조정 모델은 구조 전체의 힘 오차를 줄였지만, Na/Na₃SbS₄/Na 계면 궤적은 가열 초기에 폭주했다. 검토 측은 원자 대부분이 벌크 환경에 있어 구조 전체의 힘 오차가 경계 부근 오차를 가릴 수 있다고 본다. [근거: Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`)]
 
-### 미세조정의 득과 실
+### 불확실도의 한계
 
-수백 개 이하의 DFT로 미세조정하면 장벽과 확산 오차가 줄었다. Zhang et al. 2026에서 200개로 ELoRA 미세조정한 모델의 NEB RRMSE 평균은 7.10 %였다. Wang et al. 2025에서 훈련에 없던 Li₂B₂S₅의 zero-shot 에너지 MAE는 162.65 meV/atom이었고, 20 프레임 fine-tune 후 3.44 meV/atom이 되었다. Deng et al. 2025는 미세조정 후 NaSICON의 Ea가 0.27–0.30 eV로 실험값에 가까워졌다고 적었지만, 전도도 자체는 사전학습 모델이 실험값에 더 가까웠다. Alghamdi et al. 2026의 개선은 DeePMD 기준에 가까워진 것이며, 검토 측은 DFT 참값에 다가갔다고 말할 수 없다고 본다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Deng et al. 2025 (`deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`)]
+앙상블 산포는 학습 분포 안에서만 오차를 따른다. Carrete et al. 2023에서 deep ensemble은 committee를 체계적으로 이기지 못했고, SrTiO₃ bulk에서 committee의 불확실도와 오차의 Spearman 상관은 0.90이었다. Kurniawan et al. 2026에서는 네 앙상블 모두 분포 밖 cold curve에서 σ가 평탄해지거나 줄었고, 검토 측은 특징공간 PCA만 분포 밖을 잡았다고 본다. Agarwal et al. 2026의 여섯 모델 위원회에서 표준편차와 힘 오차의 상관은 F r = 0.81이었지만, 검토 측은 위원회 표준편차가 실제 오차를 과소 추정한다고 본다. Carrete et al. 2023의 결론도 불확실도를 같은 퍼텐셜 안의 순위로만 쓰고 신뢰구간으로 읽지 말라는 것이다. [근거: Carrete et al. 2023 (`carrete2023_deep_ensembles_vs_committees`); Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
 
-미세조정은 표적 밖의 성능을 잃게 할 수 있다. Kim et al. 2026에서 단순 미세조정은 아지로다이트가 아닌 전해질의 확산계수 평균 절대 백분율 오차를 33 %에서 57 %로 키웠다. 옛 자료 복습과 가중치 제약을 결합한 reEWC는 같은 오차를 17 %로 낮췄다. Tompa & Varga-Umbrich 2026은 replay가 없는 방법에서 데이터를 늘릴수록 단거리 반발벽이 무너진 PES 구멍이 늘었다고 보고했다. 이들은 전략 차이보다 파운데이션 품질과 E₀ 초기화가 결과를 먼저 정한다고 적었다. Mazitov et al. 2025에서도 LoRA로 미세조정한 모델은 MAD test 성능이 기저 모델보다 크게 나빠졌다. [근거: Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Mazitov et al. 2025 (`petmad2026_lightweight_universal_interatomic_potential_mad`)]
-
-### 불확실도의 범위
-
-모델 산포는 분포 안에서 오차의 순위를 매기는 데까지 쓸 수 있다. Carrete et al. 2023은 deep ensemble이 committee를 체계적으로 이기지 못했다고 적었다. 이 논문에서 SrTiO₃ bulk의 committee 불확실도와 오차의 Spearman 상관은 0.90이었다. Agarwal et al. 2026은 여섯 모델 위원회의 표준편차가 힘 오차와 상관했지만 유도량에서는 상관이 약했고, 실제 오차를 과소 추정했다고 보고했다. Kurniawan et al. 2026에서는 네 앙상블 모두 외삽 영역에서 σ가 평탄해지거나 줄었다. Grasselli et al. 2025는 모델 형태가 틀리면 멤버 전원이 같은 오답에 합의해 불확실도가 인위적으로 낮아진다고 적었다. [근거: Carrete et al. 2023 (`carrete2023_deep_ensembles_vs_committees`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`)]
-
-불확실도 전파는 정적 평균에서 멈춰 있다. Imbalzano et al. 2020은 보정한 committee 산포를 재가중과 선형화로 열역학 평균까지 전파했고, 물에서 보정계수 α = 2.1을 얻었다. 이 편향보정은 멤버가 최소 M = 4 있어야 성립한다. Grasselli et al. 2025는 스펙트럼과 수송계수에는 엄밀한 전파 이론이 없고 여러 궤적을 돌리는 무차별 방식뿐이라고 적었다. 같은 리뷰는 D-optimality의 외삽등급 γ와 능동학습 기준도 마할라노비스 거리 형태로 귀착된다고 정리했다. [근거: Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`)]
-
-### 보존성과 계산 규모
-
-정적 지표가 구분하지 못한 모델을 MD 에너지 보존성이 갈랐다. Chang et al. 2026에서 범용 MLIP 다섯 종의 Li₆PS₅Cl 계열 형성에너지 MAE는 모두 10 meV/atom 아래였다. 그러나 NVT MD에서는 비보존 모델 ORB v2와 EqV2만 총에너지가 단조 상승했다. Wood et al. 2026이 UMA에 대해 보인 MD 검증은 NVE 에너지 보존의 통과 여부뿐이며, 확산계수나 이온전도도 결과는 없다. 옵티마이저를 비교한 Liu et al. 2026에서는 힘 RMSE가 10.2 meV/Å로 더 작은 모델이 그래핀 위 물의 MD에서 순간 온도가 치솟았다. [근거: Chang et al. 2026 (`chang2026_performance_based_mlip_selection_sse`); Wood, Dzamba, Fu, Gao, Shuaibi, Barroso-Luque et al. 2026 (`uma2026_family_of_universal_models_for_atoms`); Liu et al. 2026 (`liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement`)]
-
-GNN 포텐셜의 계산 규모는 커졌지만, 이를 확인한 실험은 실행 방식 사이의 일치까지다. Park et al. 2024는 층마다 통신을 반복해 32-GPU 약스케일링에서 80 %↑ 효율을 얻었다. Yoo & Ju 2026에서 기존 텐서곱 가속 방식의 단계 시간은 JET-MLIPs의 1.5–5.9×였다. 검토 측은 이 논문의 Li₆PS₅Cl 확산계수 대조가 모델의 전도도 예측을 검증하지는 않는다고 본다. Phuthi et al. 2026은 벌크 확산 평가의 하한을 2 nm · 0.3 ns로, 계면 수송 평가의 하한을 15 nm/50 ns로 잡았다. [근거: Park et al. 2024 (`park2024_sevennet_parallel_gnn_md`); Jaekyun Yoo, Suyeon Ju 2026 (`yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md`); Phuthi et al. 2026 (`phuthi2026_mlip_ssb_perspective`)]
+불확실도를 관측량으로 옮기는 이론은 정적 열역학 평균에서 멈춰 있다. Imbalzano et al. 2020은 보정한 committee 산포를 재가중과 선형화로 g(r)과 융점 같은 정적 평균까지 전파했고, 액체 물에서 보정계수는 α = 2.1이었다. Grasselli et al. 2025는 직접 불확실도 공식이 모두 마할라노비스 거리의 변형이라고 정리했고, 편향보정 캘리브레이션에 최소 M = 4 멤버가 필요하다고 적었다. 같은 리뷰는 수송계수에는 엄밀한 전파 이론이 없고 여러 궤적을 돌리는 무차별 방식뿐이라고 적었다. Wilson et al. 2022의 배치 능동학습도 검토 측 판단으로는 더 정확한 퍼텐셜이 아니라 시드 사이에서 더 재현적인 퍼텐셜을 만들었다. [근거: Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`); Wilson et al. 2022 (`wilson2022_batch_active_learning_interatomic_potentials`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| MACE-MP-0 Li 확산계수 RRMSE, 세 전해질 | ~60.8 % | Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) |
-| 200개 파인튜닝 후 NEB RRMSE 평균 | 7.10 % | Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) |
-| MACE-MPA-0 D 과소평가, LiF 속 Li | 450 K 49 % / 500 K 42 % | Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`) |
-| 단원소 표면 zero-shot γ RMSE | MACE 0.4311 · CHGNet 0.5247 · M3GNet 0.7075 J m⁻² | Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`) |
-| UMA-m Cl 포함 금속 표면 MAPE | 39.3 % | Mehdizadeh · Schindler 2025 (`mehdizadeh2025_umlip_cleavage_energy_benchmark`) |
-| Li 금속 계면 영역 밖 원자 힘 오차 | 114 meV/Å | Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`) |
-| reEWC 비아지로다이트 확산 MPE/MAPE | 0 / 17 % | Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`) |
+| MACE-MP-0 Li 확산계수 RRMSE(세 계) | ~60.8 % | Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) |
+| 미세조정 후 확산계수 RRMSE 평균 | 13.22 % | Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) |
+| MACE-MPA-0 D 과소평가(LiF) | 450 K 49 % / 500 K 42 % | Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`) |
+| SevenNet-0 힘 투영 기울기(Li₆PS₅Cl) | 0.8438 (고힘 0.8740) | Wang et al. 2026 (`wang2026_umlff_review_softening_forgetting_longrange`) |
+| zero-shot 표면 γ RMSE(MP 단원소) | MACE 0.4311 · CHGNet 0.5247 · M3GNet 0.7075 J m⁻² | Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`) |
+| 적용 영역 밖 계면 원자 힘 오차 | 114 meV/Å | Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`) |
+| naive 미세조정 RSS 구멍 비율(NaCl) | 34.4% | Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`) |
+| reEWC D 오차(비아지로다이트 전해질) | 0 / 17 % | Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`) |
 
 ### 아직 열린 문제
 
-- 범용 MLIP가 확산을 과대평가하는지 과소평가하는지가 갈린다. Wang et al. 2025는 상온 확산이 과대평가된다고 보았다. Alghamdi et al. 2026은 D가 낮게 나왔다고 보고했다. Mazitov et al. 2025는 범용 PET-MAD의 Li₃PS₄ 전도도가 전용 모델과 거의 같았다고 적었다. 시험한 모델, 학습 자료, 기준이 모두 달라 어느 조건에서 어느 방향이 나오는지는 정해지지 않았다. [근거: Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Mazitov et al. 2025 (`petmad2026_lightweight_universal_interatomic_potential_mad`); Wang et al. 2026 (`wang2026_umlff_review_softening_forgetting_longrange`)]
-- 확산계수 같은 수송계수에 모델 불확실도를 전파하는 엄밀한 방법은 없다. 정적 재가중 방법은 동역학량을 다루지 않는다. 외삽 영역에서는 앙상블 σ 자체가 오차를 따라가지 못한다. [근거: Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`); Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`)]
-- 계면 정확도를 어떤 지표로 판정할지가 비어 있다. 구조 전체의 힘 RMSE가 낮은 미세조정 모델도 계면 궤적에서 폭주했다. 다중음이온 계면의 안정성 순서는 어느 범용 모델도 다 맞히지 못했다. 액체 전해질 계면의 결합 모델에서도 결합이 끊어지는 구간의 힘은 검증되지 않았다. [근거: Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`); Hu, Liu, Fu … Yan, Yu, Xu 2026 (`hu2026_facto_acks2_charge_density_mlip_reactive_electrode_electrolyte_interface`)]
-- 데이터가 충분할 때 미세조정이 처음부터 학습하기보다 나은지는 엇갈린다. 검토 측은 튜토리얼 Liu et al. 2026에서 데이터가 75–100%이면 scratch가 힘 오차에서 앞선다고 읽었다. Tompa & Varga-Umbrich 2026은 좁은 표적 하나에는 naive fine-tune이 가장 정확하다고 적었다. Zhang et al. 2026에서는 처음부터 학습한 모델의 MD가 무너졌다. [근거: Liu et al. 2026 (`liu2026_finetuning_umlip_tutorial`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`)]
+- 범용 MLIP이 이온 확산을 과대평가하는지 과소평가하는지는 카드끼리 엇갈린다. Wang et al. 2025는 과대평가를, Alghamdi et al. 2026은 과소평가를 보고했고, 두 편은 기준 계산과 계가 다르다. 어느 편도 UMA를 시험하지 않았고, Wood et al. 2026의 UMA 원문에는 확산계수 검증이 없다. [근거: Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Wood, Dzamba, Fu, Gao, Shuaibi, Barroso-Luque et al. 2026 (`uma2026_family_of_universal_models_for_atoms`)]
+- 수송계수에 모델 불확실도를 붙이는 방법은 아직 없다. Imbalzano et al. 2020과 Grasselli et al. 2025의 전파는 정적 평균까지이고, 우리 보고량 D_rel도 전파 이론이 없는 자리에 놓인다. [근거: Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`)]
+- 황화물 전해질 계면과 다중음이온 계면의 정확도는 시험되지 않았거나 실패했다. Agarwal et al. 2026에서 다중음이온 계면의 안정성 순서를 다 맞힌 모델은 없었고, Li₆PS₅Cl 같은 황화인산염 계면은 시험 범위 밖이었다. Liu et al. 2026(FIRE)은 계면층만의 힘 오차와 접착일을 제시하지 않았다. [근거: Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); Liu et al. 2026 (`liu2026_ai_ready_finetuning_solid_solid_interfaces`)]
+- 미세조정의 이득이 다른 아키텍처와 사전학습 분포로 일반화되는지는 열려 있다. Tompa·Varga-Umbrich 2026의 실험은 모두 MACE이고, Liu et al. 2026(튜토리얼)은 사전학습 분포의 성능 유지를 재지 않았다. Kim et al. 2026은 방법마다 미세조정을 한 번만 했다. [근거: Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Liu et al. 2026 (`liu2026_finetuning_umlip_tutorial`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`)]
 
 ### 먼저 읽을 논문
 
-1. Makino, …, Takamoto, Shinagawa, Asano, Nakayama 2026 (`makino2026_mlip_battery_materials_review`) — MLIP 분류 격자와 정적 RMSE의 한계를 정리한 리뷰라서 장 전체의 어휘를 먼저 잡아 준다.
-2. Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) — 평균 오차와 장벽, 확산 오차의 간극, 그리고 소량 미세조정의 효과를 한 논문에서 정량으로 보인다.
-3. Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`) — UMA를 포함한 범용 모델 여섯 종이 고체 계면에서 어디서 틀리는지 보여 준다.
-4. Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`) — Li₆PS₅Cl을 포함한 계에서 미세조정 전략, E₀ 초기화, 망각을 함께 비교한다.
-5. Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`) — 앙상블, 능동학습, 전파의 범위를 한 식으로 묶어 불확실도 논문들을 읽을 틀을 준다.
+1. Makino, …, Takamoto, Shinagawa, Asano, Nakayama 2026 (`makino2026_mlip_battery_materials_review`) — 배터리 MLIP의 분류 격자와 정적 오차의 한계를 한 번에 정리해 장 전체의 지도가 된다.
+2. Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`) — 범용 모델의 장벽과 확산 오차를 수치로 보이고 소량 미세조정으로 고치는 과정을 한 편에 담았다.
+3. Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`) — UMA를 포함한 범용 모델을 계면에 적용해 힘 오차가 어디에 몰리는지 보인다.
+4. Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`) — Li₆PS₅Cl을 포함해 미세조정 전략, 파운데이션 품질, 망각을 함께 비교한다.
+5. Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`) — 불확실도 공식을 하나로 묶고 수송계수 전파가 비어 있다는 판정선을 준다.
 
 ## 이 장의 논문 (32편)
 

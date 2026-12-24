@@ -1,78 +1,77 @@
 # 기계 · 열 물성과 막 공정
 
-전해질 · 계면 · 장 `se-mech` · 논문 18편 · 읽기 카드 18편
+전해질 · 계면 · 장 `se-mech` · 논문 19편 · 읽기 카드 19편
 
 > 탄성 상수, 압력에 따른 전도도, 열전도, 전해질 막 제조.
 
-## 장 서문 — 무른 황화물 전해질의 성능은 압력과 입계가 가른다
+## 장 서문 — 황화물 전해질은 무르다는 데 모였지만 인성은 아직 어림에 머문다
 
-*읽기 카드 18편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-24*
 
-아지로다이트 Li₆PS₅Cl은 계산으로 보면 산화물보다 무르고 탄성 지표로는 연성이다. 그러나 전단과 입계에서는 쉽게 부서질 수 있다는 계산이 나와 있다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`)]
+황화물 고체전해질이 얼마나 무르고 어떻게 부서지는지가 첫째 질문이다. 압력, 공정, 공극이 전도도와 열 전달을 어떻게 바꾸는지가 둘째 질문이다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`); Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Böger et al. 2023 (`boger2023_thermal_conductivity_argyrodite_lgps`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`)]
 
-펠릿과 막에서 잰 이온전도도는 적층압, 결정도, 밀링, 바인더, 보정 방식에 따라 크게 달라진다. 그래서 결정 고유값과 펠릿 값을 가려 읽어야 한다. [근거: Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Cronau et al. 2022 (`cronau2022_wet_milling_particle_size_ionic_conductivity`); Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`); Li et al. 2026 (`li2026_sulfide_composite_membrane_interlayer`)]
+탄성 상수는 여러 계산이 같은 무른 영역에 모였다. 파괴 인성은 경험식의 외삽, 이상 벽개 에너지, 궤적 하나의 MD로만 어림되어 있다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`); Mazhnik · Oganov 2019 (`mazhnik2019_hardness_fracture_toughness_model`); Niu et al. 2019 (`niu2019_fracture_toughness_model_solids`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`); Yuan et al. 2026 (`yuan2026_llzo_phase_instability_fracture_mlff`)]
 
-파괴 인성은 경험식, DFT 에너지, 원자 균열 모사로 어림한다. 그러나 황화물 전해질에 쓰면 외삽이거나 가정이 붙은 추정에 머문다. [근거: Mazhnik · Oganov 2019 (`mazhnik2019_hardness_fracture_toughness_model`); Niu et al. 2019 (`niu2019_fracture_toughness_model_solids`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`); Sørensen et al. 2025 (`sorensen2025_li_thiosilicate_glass_fracture_conductivity`)]
+전도도 쪽에서는 펠릿과 막의 값이 압밀, 공정, 보정 조건에 크게 기댄다. 그래서 이 값들은 결정 자체의 수송과 구분된다는 점이 드러났다. [근거: Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Cronau et al. 2022 (`cronau2022_wet_milling_particle_size_ionic_conductivity`); Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`); Li et al. 2026 (`li2026_sulfide_composite_membrane_interlayer`); Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`)]
 
-### 아지로다이트 강성
+### 탄성은 얼마나 무른가
 
-계산으로 본 Li₆PS₅Cl은 범함수가 달라도 무른 영역에 놓인다. Deng et al. 2016은 PBEsol 질서 모델로 E=22.1, G=8.1 GPa를 얻었다. 같은 계산에서 thiophosphate는 23종 가운데 가장 무른 물질군이었다. Torii et al. 2025는 PBE-D3로 E=27.4, G=10.0 GPa를 얻었고, 검토 측은 D3 보정 때문에 이 절대값이 D3 없는 PBE보다 계통적으로 높다고 본다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`)]
+계산들은 황화물 전해질을 산화물보다 훨씬 무른 영역에 놓는 데 일치한다. Deng et al. 2016은 PBEsol로 초이온 전도체 스물세 종의 탄성텐서를 계산했고, thiophosphate가 가장 무르며 Li₆PS₅Cl의 Pugh G/B가 가장 낮다고 보였다. 그 Li₆PS₅Cl 값은 E=22.1, G=8.1 GPa다. 이 값은 우리 comp1 relaxed-ion 값과 거의 같아 우리 값의 외부 최근접 앵커가 된다. Torii et al. 2025는 PBE-D3로 E 27.4 GPa를 얻어 같은 무른 영역에 놓았고, 검토 측은 우리 relaxed-ion 값과의 남은 차이를 D3 보정의 계통적 강성 증가로 본다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`)]
 
-탄성 지표는 연성을 가리키지만, 전단을 직접 건 계산은 취성을 보인다. Deng et al. 2016에서 Li₆PS₅Cl의 G/B=0.28은 23종 중 최저였고, Torii et al. 2025의 B/G도 3.46으로 연성 판정이었다. 그러나 Torii et al. 2025에서 {001} 면에 평행한 전단은 변형률 0.007에서 응력을 급락시켰다. 원문은 Cl이 Li 쪽으로 끌려가 Li₄Cl 단위를 만드는 것을 그 원인으로 적었다. 검토 측은 이 값이 특정 전단 경로와 Li 무질서를 평균하지 않은 질서 모델의 값이라고 본다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`)]
+조성을 바꿀 때 강성이 어느 쪽으로 움직이는지는 계산마다 근거가 약하다. Deng et al. 2016은 Cl을 I로 바꾸면 E가 +36 % 단단해진다고 계산했다. 검토 측은 이 방향이 실험과 반대라고 보고, 24g 고정 배치를 유력한 원인으로 꼽는다. 우리 comp2는 Cl₀.₅Br₀.₅에서 E가 물러져 실험 방향을 재현했다. Jung et al. 2026은 Si와 O를 공치환하면 DFT B₀가 23.66에서 26.70 GPa로 오른다고 계산했지만, 계산 조성은 실험 조성과 다르고 네 모델 가운데 가장 단단한 것은 Si 단독이다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`)]
 
-### 인성을 어림하는 법
+### 파괴 인성 어림법
 
-인성 어림식은 탄성률에서 출발하든 DFT 에너지에서 출발하든 황화물 전해질에 쓰면 외삽이거나 가정이 붙은 추정이다. Niu et al. 2019와 Mazhnik · Oganov 2019의 경험식은 보정 자료에 Li 화합물과 황화물 전해질이 없고, 검토 측은 둘 다 표본 내 맞춤이라고 본다. Borgsmiller et al. 2022는 이상 강도 곡선의 면적으로 K_IC 하한을 냈지만, 검토 측은 그 G가 셀 길이 규약에 비례한다고 본다. Xie et al. 2024는 Li₆PS₅Cl 쌍정 입계의 분리 일 최소 0.11 J m⁻²가 벽개 에너지 0.43 J m⁻²보다 작아 입계가 균열 시작점이 될 수 있다고 적었다. 그 K_Ic 추정에는 입계 영률 50 % 감소 가정이 들어 있어, 검토 측은 상한과 하한의 비가 가정으로 정해진다고 본다. [근거: Mazhnik · Oganov 2019 (`mazhnik2019_hardness_fracture_toughness_model`); Niu et al. 2019 (`niu2019_fracture_toughness_model_solids`); Borgsmiller et al. 2022 (`borgsmiller2022_lower_limit_fracture_toughness_ideal_strength`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`)]
+탄성 상수나 DFT 에너지로 인성을 어림하는 방법들은 황화물 밖에서 보정되었거나 규약에 따라 값이 흔들린다. Mazhnik · Oganov 2019와 Niu et al. 2019의 경험식은 VRH 탄성과 원자당 부피를 입력으로 쓰고, 검토 측은 둘 다 같은 자료로 맞추고 같은 자료로 검증했다고 본다. 두 보정 자료에는 Li 화합물과 황화물 전해질이 없어서, 우리 계에 쓰면 외삽이 된다. Borgsmiller et al. 2022는 이상 강도 곡선의 면적을 파괴 에너지로 삼아 하한을 냈지만, 검토 측은 그 값이 셀 길이 규약에 비례한다고 본다. Xie et al. 2024는 Li₆PS₅Cl 쌍정 입계의 분리 일 최소 0.11 J m⁻²가 벽개 에너지 0.43 J m⁻²보다 훨씬 작아 입계가 균열 시작점이 될 수 있다고 적었다. [근거: Mazhnik · Oganov 2019 (`mazhnik2019_hardness_fracture_toughness_model`); Niu et al. 2019 (`niu2019_fracture_toughness_model_solids`); Borgsmiller et al. 2022 (`borgsmiller2022_lower_limit_fracture_toughness_ideal_strength`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`)]
 
-원자 균열 모사는 Griffith 환산이 놓치는 거동을 보이지만, 대상은 황화물 결정이 아니라 이붕화물, 티오실리케이트 유리, LLZO다. Yuan et al. 2026의 LLZO 연구에서 Griffith 환산 K_IC는 c-LLZO 0.525, t-LLZO 0.532 MPa m^0.5로 거의 같았지만 균열 MD에서는 t-LLZO만 응력이 떨어지지 않았다. 검토 측은 변종마다 궤적이 하나뿐이라 입방 두 변종 사이의 지연은 판단할 수 없다고 본다. Sørensen et al. 2025는 Li₂S가 늘면 K_Ic가 내려가고 전도도가 오른다고 보고했지만, 검토 측은 시뮬 E가 실측의 약 두 배라 방향만 쓸 수 있다고 본다. Lin et al. 2025는 이붕화물의 개시 인성이 균열 방위에 따라 1.74–2.89 MPa·√m로 달라진다고 보였다. [근거: Lin et al. 2025 (`lin2025_diboride_mlip_fracture_orientation_mode`); Sørensen et al. 2025 (`sorensen2025_li_thiosilicate_glass_fracture_conductivity`); Yuan et al. 2026 (`yuan2026_llzo_phase_instability_fracture_mlff`)]
+원자 균열 모사는 Griffith 환산이 놓치는 거동을 보이지만, 결과가 궤적과 조건에 묶여 있다. Yuan et al. 2026(LLZO 균열)은 Griffith K_IC가 c-LLZO 0.525, t-LLZO 0.532 MPa m^0.5로 거의 같은데도 MD 순위는 갈렸다고 적었다. 검토 측은 변종마다 궤적이 하나뿐이고 양의 되먹임 기구는 도식에 그친다고 본다. Lin et al. 2025는 이붕화물에서 MLIP 외삽 인성이 Griffith 추정과 거의 일대일로 맞는다고 보고해, 물질은 다르지만 두 계산은 Griffith 환산을 믿을 수 있는지에서 갈린다. Torii et al. 2025는 Li₆PS₅Cl이 인장에는 변형률 0.2까지 선형으로 버티지만 전단에는 변형률 0.007에서 응력이 급락한다고 계산했다. [근거: Yuan et al. 2026 (`yuan2026_llzo_phase_instability_fracture_mlff`); Lin et al. 2025 (`lin2025_diboride_mlip_fracture_orientation_mode`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`)]
 
-### 펠릿 값과 고유값
+### 펠릿과 막의 전도도
 
-황화물 펠릿의 이온전도도는 결정도, 적층압, 밀링 이력에 따라 달라진다. Cronau et al. 2021은 비정질과 유리세라믹은 제작압으로 소결되지만 미세결정은 소결되지 않는다고 보였다. 그래서 어닐링하지 않은 미세결정 펠릿은 200–250 MPa 이상의 적층압에서야 평탄값에 닿았다. Cronau et al. 2022에서는 습식 밀링을 길게 할수록 전도도가 2.5에서 0.36 mS/cm까지 떨어졌다. 검토 측은 입경과 밀링 손상이 밀링 시간과 함께 움직여, 이 결과로 전도도를 입자크기의 함수로 말할 수 없다고 본다. [근거: Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Cronau et al. 2022 (`cronau2022_wet_milling_particle_size_ionic_conductivity`)]
+펠릿 전도도는 결정 성질보다 압밀 상태와 공정 이력을 먼저 반영한다. Cronau et al. 2021에서 비정질과 유리세라믹은 제작압으로 소결되었지만, 미세결정은 소결되지 않아 200–250 MPa 이상의 적층압이나 펠릿 어닐링이 있어야 평탄값에 닿았다. 소결되지 않은 µC-Li₆PS₅Br은 펠릿 어닐링으로 0.59에서 2.40 mS/cm로 올랐다. Cronau et al. 2022에서는 습식 밀링이 길어질수록 전도도가 떨어졌지만, 검토 측은 입경과 밀링 손상이 함께 움직였으므로 이를 입경별 전도도로 읽을 수 없다고 본다. 우리 σ_grain 3.0 mS/cm는 Cronau et al. 2021 SI의 µC-Li₆PS₅Cl 펠릿 고적층압 평탄의 하단으로 추적되어, 단결정이나 grain-interior라는 라벨을 빼야 한다. [근거: Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Cronau et al. 2022 (`cronau2022_wet_milling_particle_size_ionic_conductivity`)]
 
-공극과 접촉을 빼고 고유값을 보려는 시도는 외삽이나 작은 계산 셀에 기댄다. Böger et al. 2023은 밀도가 다른 펠릿에 멱법칙을 맞춰 Li₆PS₅Cl의 실온 치밀 열전도도를 0.66 ± 0.06 W m⁻¹ K⁻¹로 외삽했다. 같은 연구에서 이온전도도는 조성에 따라 다섯 자릿수 넘게 달라졌지만 열전도도 차이는 약 50 %였다. Cox et al. 2026은 기공 없는 결정 셀에 정수압을 걸어, 무질서 셀의 활성화 에너지가 상압 0.14–0.16 eV보다 10 GPa에서 높다고 계산했다. 원문은 작은 셀이 전도도를 과대평가할 수 있다고 보아 절대값보다 압력에 따른 변화에 무게를 둔다. [근거: Böger et al. 2023 (`boger2023_thermal_conductivity_argyrodite_lgps`); Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`)]
+얇은 건식막의 전도도는 대조군과 보정 방식에 따라 다르게 읽힌다. Cao et al. 2026의 18 µm 막은 1.56 mS cm⁻¹로 PTFE만 넣은 전구막보다 낮았다. 그래서 검토 측은 전도성 바인더가 PTFE보다 덜 막는다는 수준까지만 인정한다. Li et al. 2026의 30 µm 막은 9.8 mS cm⁻¹을 보고했지만, 검토 측은 이 값이 배선과 접촉 저항을 뺀 결과이고 바탕상에는 같은 보정을 하지 않았다고 본다. 두 막은 모두 PTFE 건식 공정으로 만들었지만, 측정 셀과 압력이 적히지 않은 쪽과 보정에 기댄 쪽이라 숫자를 바로 견줄 수 없다. [근거: Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`); Li et al. 2026 (`li2026_sulfide_composite_membrane_interlayer`)]
 
-### 얇은 막과 바인더
+### 공극과 접촉을 뺀 값
 
-건식 자립막은 얇게 만들 수 있지만 바인더가 전도도를 깎는다. Cao et al. 2026의 18 µm 막은 1.56 mS cm⁻¹로, PTFE 전구막의 2.67 mS cm⁻¹보다 낮았다. 검토 측은 전도성 바인더의 향상이 5 wt% PTFE 대조막과 비교할 때만 나타난다고 본다. 원문의 DFT 장벽 서열도 검토 측은 같은 논문의 실측과 차수가 맞지 않는다고 본다. [근거: Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`)]
+접촉을 지운 계산에서도 정수압은 결정 안의 Li 수송을 억제했다. Cox et al. 2026은 입자와 기공이 없는 주기 셀에 정수압을 걸어 자리 무질서 셀의 Li 전도도가 높은 압력에서 낮아진다고 계산했다. 상압 활성화 에너지는 0.14–0.16 eV였고, 10 GPa에서 네 조성은 0.22–0.26 eV였다. 검토 측은 Li₆PS₅Cl의 전도도가 일부 압력 구간에서 소폭 올라 감소가 단조롭지 않다고 본다. 우리 300 MPa 압밀 조건에서는 이 결과를 벌크 전도도를 압력과 무관하게 두는 가정과 정성적으로 대조하는 데만 쓴다. [근거: Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`)]
 
-Li et al. 2026의 막 전도도는 보정 조건에 크게 기댄다. 원문은 배선과 접촉 저항 1.86 Ω을 뺀 뒤 9.8 mS cm⁻¹을 보고했다. 검토 측은 이 보정이 원값의 83 %에 해당하고, 보정하지 않으면 ≈1.7 mS cm⁻¹이라고 본다. 두 연구 모두 대칭셀 임계전류밀도가 대조보다 높았다고 보고했다. [근거: Li et al. 2026 (`li2026_sulfide_composite_membrane_interlayer`); Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`)]
+공극을 빼도 황화물의 열전도도는 낮게 남는다. Böger et al. 2023은 밀도가 다른 펠릿에 멱법칙을 맞춰 Li₆PS₅Cl의 실온 치밀 외삽값 0.66 ± 0.06 W m⁻¹ K⁻¹를 얻었고, 공극 지수 2.9 ± 0.4는 구형 기공 이론값보다 가팔랐다. 조성 사이에서 이온전도도는 다섯 자릿수 넘게 달라졌지만 열전도도 차이는 약 50 %였다. 검토 측은 치밀 외삽값에도 입계 열저항이 남을 수 있어 단결정 값과 구분한다. 우리 접촉망과 복셀 모델의 고체상 입력 0.7 W m⁻¹ K⁻¹는 이 실온 치밀 외삽값을 출처로 적을 수 있다. [근거: Böger et al. 2023 (`boger2023_thermal_conductivity_argyrodite_lgps`)]
 
-### 셀 속 응력과 강성
+### 셀 안의 응력
 
-전해질에 걸리는 응력은 전극 부피 변화와 계면 분해에서 생기고, 그 계산값과 측정값에는 조건이 강하게 붙는다. Tian et al. 2020은 LiPON 분해 계면층의 수축이 1.2 C 충전보다 큰 응력을 만든다고 계산했다. LiPON의 최대 제1주응력은 fixed side, 계면층 50 nm에서 26.8 GPa였고, 검토 측은 이를 가장자리 집중 값이자 선형 탄성이 깨진다는 신호로 읽는다. Yuan et al. 2026의 층상 SiO₂ 고분자 막 연구는 파우치 셀의 압력 증가를 줄였다고 보고했다. 검토 측은 원자료로 다시 잰 변동계수가 두 셀에서 거의 같아 응력 균질화는 보이지 않는다고 본다. [근거: Tian et al. 2020 (`tian2020_electrochemo_mechanical_stress_assb`); Yuan et al. 2026 (`yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal`)]
+충방전 중 응력의 원천과 크기는 계산과 측정 모두에서 아직 간접적으로만 잡힌다. Tian et al. 2020은 LiPON 분해 계면층의 수축이 1.2 C 충전보다 큰 응력을 만든다고 계산했다. LiPON 최대 제1주응력은 fixed side, 계면층 50 nm 조건에서 26.8 GPa였다. 검토 측은 이 값을 가장자리 집중 값이자 선형 탄성이 깨진다는 신호로 읽는다. Zhou et al. 2025는 라만 지도로 충전 때 LPSC가 인장 쪽으로 가고 불균일해진다고 보였지만, 검토 측은 영점이 셀마다 갈리고 용량 손실의 주원인이라는 결론까지는 받쳐지지 않는다고 본다. [근거: Tian et al. 2020 (`tian2020_electrochemo_mechanical_stress_assb`); Zhou et al. 2025 (`zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode`)]
 
-전해질을 단단하게 하면 양극 열화가 줄지만 이온전도도를 잃는다는 보고가 있다. Jung et al. 2026에서 Si/O 공치환 전해질의 AFM 영률은 16.6에서 21.2 GPa로 올랐다. 같은 전해질을 쓴 NCM 셀의 장기 사이클 용량유지율은 83.9에서 90.8 %로 높았다. 대가로 이온전도도는 떨어졌다. 검토 측은 분리층까지 각자의 SE를 써서 셀 차이를 복합 양극 안 SE의 효과로만 돌릴 수 없다고 본다. [근거: Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`)]
+전해질을 단단하게 하면 셀 열화가 준다는 보고가 둘 있지만, 둘 다 강성의 효과만 떼어 내지는 못했다. Jung et al. 2026은 Si/O 공치환으로 AFM Young's modulus를 16.6에서 21.2 GPa로 올렸고, 용량유지율은 83.9에서 90.8 %로 높아졌다. 대가로 이온전도도가 떨어졌다. 검토 측은 분리층까지 각자의 SE를 썼으므로 셀 차이를 양극 속 SE 효과로만 돌릴 수 없다고 본다. Yuan et al. 2026(층상 막)은 SiO₂ 나노시트 고분자 막이 파우치 압력 증가를 줄였다고 보고했지만, 검토 측 재계산으로는 응력 분포의 변동계수가 두 막에서 거의 같았다. [근거: Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`); Yuan et al. 2026 (`yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
 | Li₆PS₅Cl E와 G, PBEsol 질서 모델 | E=22.1 / G=8.1 GPa | Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`) |
-| Li₆PS₅Cl 전단 파괴 변형률, PBE-D3 | 0.007 (0.7 %) | Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`) |
 | Li₆PS₅Cl 입계 분리 일 최소, {111} 쌍정 | 0.11 J m⁻² | Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`) |
-| µC 펠릿 평탄 도달 적층압, 어닐링 없음 | > 200–250 MPa | Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`) |
+| 어닐링 없는 µC 펠릿의 평탄 도달 적층압 | > 200–250 MPa | Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`) |
 | Li₆PS₅Cl 치밀 외삽 열전도도, 실온 | 0.66 ± 0.06 W m⁻¹ K⁻¹ | Böger et al. 2023 (`boger2023_thermal_conductivity_argyrodite_lgps`) |
-| USF 건식막 이온전도도, 18 µm | 1.56 mS cm⁻¹ | Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`) |
-| HICCM 막 전도도, 1.86 Ω 보정 뒤 | 9.8 mS cm⁻¹ | Li et al. 2026 (`li2026_sulfide_composite_membrane_interlayer`) |
-| LiPON 최대 제1주응력(fixed, 50 nm) | 26.8 GPa | Tian et al. 2020 (`tian2020_electrochemo_mechanical_stress_assb`) |
+| 무질서 셀 네 조성 활성화 에너지, 10 GPa | 0.22–0.26 eV | Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`) |
+| LiPON 최대 제1주응력, fixed side 50 nm | 26.8 GPa | Tian et al. 2020 (`tian2020_electrochemo_mechanical_stress_assb`) |
+| LPSiSOCl 셀 500 사이클 용량유지율 | 90.8 % | Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`) |
 
 ### 아직 열린 문제
 
-- 할라이드 치환이 탄성을 어느 방향으로 바꾸는지 정리되지 않았다. Deng et al. 2016의 계산에서는 Cl을 I로 바꾸면 E가 +36 % 단단해지지만, 검토 측은 이 방향이 실험과 반대라고 본다. Cox et al. 2026의 원문은 Br 격자가 더 무르다고 해석했다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`)]
-- Li₆PS₅Cl의 파괴 인성은 입계 에너지에 가정을 얹은 추정뿐이다. 경험식은 황화물에 쓰면 외삽이고, 원자 균열 모사는 다른 물질에서만 이루어졌다. [근거: Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`); Mazhnik · Oganov 2019 (`mazhnik2019_hardness_fracture_toughness_model`); Niu et al. 2019 (`niu2019_fracture_toughness_model_solids`); Lin et al. 2025 (`lin2025_diboride_mlip_fracture_orientation_mode`); Sørensen et al. 2025 (`sorensen2025_li_thiosilicate_glass_fracture_conductivity`); Yuan et al. 2026 (`yuan2026_llzo_phase_instability_fracture_mlff`)]
-- 펠릿 실험은 MPa 단위 적층압을, 결정 계산은 GPa 단위 정수압을 다룬다. 운전 압력에서 결정 내부 전도도가 얼마나 바뀌는지는 두 연구 사이에서 비어 있다. [근거: Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Cox et al. 2026 (`cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse`)]
-- 강성과 전도도가 맞바뀌는지는 정해지지 않았다. Sørensen et al. 2025의 유리 MD와 Jung et al. 2026의 공치환 실험은 같은 방향을 보였지만, 검토 측은 유리의 관계를 네 점의 상관으로만 본다. 우리 두 조성에서는 E_VRH가 전도도와 같은 방향으로 움직여 유리 계의 방향을 옮겨 쓰지 않는다. [근거: Sørensen et al. 2025 (`sorensen2025_li_thiosilicate_glass_fracture_conductivity`); Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`)]
+- 할라이드 치환과 Li 무질서가 아지로다이트 탄성을 어느 쪽으로 바꾸는지는 정해지지 않았다. Deng et al. 2016의 Cl에서 I로 가는 경향은 검토 측이 실험과 반대라고 본다. Deng et al. 2016 카드의 검토 측은 문헌에 무질서 탄성 계산이 없다고 확인했다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`)]
+- 황화물 결정 전해질의 파괴 인성은 계산으로도 확정된 값이 없다. Xie et al. 2024의 Li₆PS₅Cl 입계 하한과 벌크 상한 0.038 / 0.105 MPa√m는 입계 영률 50 % 감소 가정을 넣은 추정이다. 우리 쪽에도 K_Ic나 G_c 계산이 없어, Sørensen et al. 2025가 유리에서 제시한 전도도와 인성의 맞바꿈을 아직 시험할 수 없다. [근거: Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`); Sørensen et al. 2025 (`sorensen2025_li_thiosilicate_glass_fracture_conductivity`)]
+- Griffith 환산이 실제 파괴 저항을 대표하는지에서 계산들이 엇갈린다. Lin et al. 2025는 이붕화물에서 두 값이 거의 일대일로 맞는다고 보았다. Yuan et al. 2026(LLZO 균열)은 Li 부격자가 움직이는 LLZO에서 선형 탄성 가정이 부족하다고 보았다. [근거: Lin et al. 2025 (`lin2025_diboride_mlip_fracture_orientation_mode`); Yuan et al. 2026 (`yuan2026_llzo_phase_instability_fracture_mlff`)]
+- 사이클 중 응력이 용량 손실을 얼마나 일으키는지는 아직 분리되지 않았다. 검토 측은 Zhou et al. 2025의 식이 주는 용량 이동이 관찰된 입자 차이를 설명하기에 8–50배 모자란다고 본다. Jung et al. 2026과 Yuan et al. 2026(층상 막)도 강성 외의 변수를 함께 바꿨다. [근거: Zhou et al. 2025 (`zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode`); Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`); Yuan et al. 2026 (`yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal`)]
 
 ### 먼저 읽을 논문
 
-1. Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`) — 황화물을 포함한 23종의 탄성텐서를 한 방법으로 계산해 이 장의 강성 비교 기준점이 된다.
-2. Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`) — 펠릿 전도도가 제작압과 적층압에 어떻게 묶이는지 보여 주어 이후의 전도도 수치를 읽는 조건을 준다.
-3. Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`) — Li₆PS₅Cl 입계와 벽개 에너지를 직접 계산해 황화물 파괴 논의의 출발점이 된다.
-4. Borgsmiller et al. 2022 (`borgsmiller2022_lower_limit_fracture_toughness_ideal_strength`) — DFT 에너지로 낸 인성이 하한으로 무엇을 뜻하고 어떤 규약에 기대는지 보여 준다.
-5. Cao et al. 2026 (`cao2026_dual_binder_18um_sulfide_electrolyte_film`) — 건식 막 공정에서 바인더와 대조군 선택이 전도도 해석을 어떻게 바꾸는지 보여 준다.
+1. Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`) — 황화물이 산화물보다 무르다는 기준선과, 우리 Li₆PS₅Cl 탄성값의 외부 앵커를 준다.
+2. Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`) — 펠릿 전도도가 적층압과 결정도에 따라 얼마나 달라지는지 알아야 이 장의 다른 전도도 숫자를 읽을 수 있다.
+3. Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`) — Li₆PS₅Cl 입계와 벽개 에너지를 직접 계산한 논문이고, 인성 추정에 어떤 가정이 들어가는지 보여 준다.
+4. Borgsmiller et al. 2022 (`borgsmiller2022_lower_limit_fracture_toughness_ideal_strength`) — DFT 에너지로 낸 인성 하한이 어떤 규약에 기대는지 보여 주어, 경험식과 균열 MD 논문을 읽을 기준이 된다.
+5. Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`) — 전해질 강성과 셀 열화를 실험으로 잇는 시도이자, 그 연결이 어디서 약한지를 함께 보여 준다.
 
-## 이 장의 논문 (18편)
+## 이 장의 논문 (19편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -88,6 +87,7 @@ Li et al. 2026의 막 전도도는 보정 조건에 크게 기댄다. 원문은 
 | `lin2025_diboride_mlip_fracture_orientation_mode` | Lin et al. 2025 | Machine-learning potentials predict orientation- and mode-dependent fracture in refractory diborides | MLIP 균열판 모사에서 이붕화물의 개시 인성은 방위에 따라 1.74–2.89 MPa·√m로 달라지고, Mode-II 성분은 균열을 기저면이나 피라미드면으로 꺾는다. |
 | `sorensen2025_li_thiosilicate_glass_fracture_conductivity` | Sørensen et al. 2025 | Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes | 고전 MD에서 Li₂S가 늘면 망목이 끊겨 K_Ic는 내려가고 전도도는 오르지만, 둘의 관계는 조성을 따라 함께 움직이는 상관이다. |
 | `torii2025_lpscl_mechanical_anisotropy_dft` | Torii et al. 2025 | First-Principles Investigation of Mechanical Properties and Anisotropy of Argyrodite Li₆PS₅Cl Crystal Electrolytes | Li₆PS₅Cl은 인장에는 변형률 0.2까지 선형으로 버티지만 전단에는 변형률 0.007에서 Li₄Cl 형성과 함께 파괴된다. |
+| `zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode` | Zhou et al. 2025 | Nonambient Thermodynamics in Solid-State Batteries | 라만 지도로 본 LPSC는 충전 때 인장 쪽으로 간다. 그러나 활물질의 응력과 기계 전위의 몫은 재지 않았다. |
 | `cao2026_dual_binder_18um_sulfide_electrolyte_film` | Cao et al. 2026 | Dual‐Binder‐Enabled 18‐µm‐Thick High‐Conductivity Sulfide Electrolyte Film for High‐Energy‐Density All‐Solid‐State Batteries | PTFE 전구막에 LiTFSI-PMEMA를 접어 넣어 18 µm, 1.56 mS cm⁻¹ 막을 얻었지만, DFT 기반 수송 기전은 근거가 약하다. |
 | `cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse` | Cox et al. 2026 | Influence of pressure on structure, stability and ionic conductivity of lithium argyrodite solid electrolytes | 격자는 조성에 관계없이 비슷하게 수축했지만, 무질서 셀의 리튬 전도도가 낮아지는 폭은 Cl과 Br의 비율에 따라 달랐다. |
 | `jung2026_sio2_cosubstitution_mechanical_argyrodite` | Jung et al. 2026 | Enhancing the Mechanical Properties of Solid Electrolytes for Crack‐Resistant Cathodes in All‐Solid‐State Batteries | Li₆PS₅Cl에 Si와 O를 공치환해 탄성률을 올리자 NCM 복합 양극의 접촉 손실과 용량 감소가 줄었고, 대가로 이온전도도가 떨어졌다. |

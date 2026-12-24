@@ -1,78 +1,78 @@
 # MPM과 연속체 모형
 
-전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 23편 · 읽기 카드 23편
+전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 25편 · 읽기 카드 25편
 
 > 물질점법과 연속체 구성 모형.
 
-## 장 서문 — 단일 속도장의 붙는 접촉이 MPM 압밀의 관문이다
+## 장 서문 — MPM 접촉은 단일 속도장의 붙음에서 출발한다
 
-*읽기 카드 23편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
+*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
 
-물질점법(MPM)은 물질점에 이력을 싣고 격자를 매 걸음 되돌려 큰 변형을 푼다. 그러나 격자 속도장이 하나라서 닿은 물체가 미끄럼 없이 붙는다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`); Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`)]
+격자 속도장이 하나인 물질점법(MPM)은 따로 접촉 알고리즘을 두지 않고도 충돌을 푼다. 대신 닿은 물체를 미끄럼 없이 붙인다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
 
-이 붙음을 풀려고 알갱이별 속도장, 견인력 분리 판정, 손상장 분할, 입자별 격자가 차례로 나왔다. 입자별 격자 MPM은 2D 원판 300개 압밀에서 연화 없이 고밀도에 닿았다. [근거: Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
+이 붙음을 푸는 방법은 여러 갈래로 나왔다. 알갱이별 속도장, 견인력 분리 판정, 손상장 기울기 분할, 입자별 격자가 그것이고, 2D 동역학 시험과 2D 원판 압밀까지 시연됐다. [근거: Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
 
-기저 함수와 시간 적분의 선택이 오차와 안정을 좌우한다는 점은 1D와 2D 시험으로 정리됐다. 3D 준정적 압밀과 탈압을 정량 검증한 MPM 계산은 아직 없다. [근거: Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`); Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`); Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
+보간과 시간 적분의 오차는 기저 함수, 경계 처리, 시간 간격 선택으로 상당 부분 설명된다. 그러나 3D, 소성, 준정적 압밀, 제하에서의 정량 검증은 아직 비어 있다. [근거: Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`); Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`); Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`)]
 
-### 붙는 접촉을 푸는 법
+### 붙음과 분리 판정
 
-격자 속도장이 하나인 MPM에서 접촉은 따로 알고리즘이 필요 없지만, 붙음으로만 나온다. Sulsky 1994는 이 성질 덕분에 접촉 알고리즘 없이 탄소성 원판 충돌을 풀었다. Bardenhagen et al. 2000은 같은 성질을 한계로 보았다. 그래서 알갱이마다 격자 속도장을 두고 질량중심 속도장과 노드마다 비교해 분리와 Coulomb 마찰을 걸었다. 원판 369개 전단에서 no slip은 큰 소성 변형과 공극을 냈고, μ = 0.3 마찰 미끄럼은 구름과 미끄럼으로 전단을 받아 소성 변형이 적었다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
+격자 속도장이 하나인 MPM에서 닿은 물체는 미끄럼 없이 붙는다. Sulsky et al. 1994는 이 성질 덕분에 slideline 알고리즘 없이 탄성 원판과 탄소성 원판의 충돌을 풀었다. Bardenhagen et al. 2000은 같은 성질을 한계로 보았다. 그래서 알갱이마다 격자 속도장을 따로 풀고, 이를 질량중심 속도장과 노드마다 견주어 분리와 Coulomb 미끄럼을 넣었다. 원판 369개 전단에서 no slip과 μ = 0.3 마찰 미끄럼은 전혀 다른 변형을 냈다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`)]
 
-뒤의 연구들은 다중 속도장 접촉의 판정, 저장, 결합 방식을 바꿨다. Bardenhagen et al. 2001은 수직 견인력이 압축인 동안 접촉을 유지하도록 분리 판정을 고치고 안정화 스케일 γ를 더했다. Homel · Herbold 2017은 손상장 기울기로 노드마다 두 속도장만 나눠 알갱이 수와 무관하게 접촉을 다뤘고, 덧비용은 한 속도장 대비 +30–50 %였다. Hu et al. 2018의 CPIC는 강체 표면 양쪽에서만 불연속을 세우고, Singer et al. 2022는 MPM과 DEM을 외곽에서만 잇는다. Nezamabadi et al. 2022는 입자마다 배경격자를 두고 Contact Dynamics로 접촉을 풀었다. [근거: Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); Hu et al. 2018 (`hu2018_mls_mpm_cpic_two_way_rigid_coupling`); Singer et al. 2022 (`singer2022_partitioned_mpm_dem_coupling_kratos`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
+후속 연구는 분리 판정과 속도장 개수를 서로 다르게 다뤘다. Bardenhagen et al. 2001은 수직 견인력이 압축인 동안 접촉을 유지하도록 고쳤다. 또 작은 격자 질량에서 보정을 줄이는 γ = 0.5를 모든 사례에 썼다. Homel·Herbold 2017은 손상장 기울기로 노드마다 물질을 두 속도장에 나눠, 알갱이 수와 상관없이 접촉을 걸었다. Nairn et al. 2018은 붙이는 운동량의 접선 성분을 마찰 법칙대로 잘라 어떤 법칙이든 넣을 수 있게 했지만, 부착을 넣으려면 노드마다 접촉 넓이가 필요했다. Hu et al. 2018의 CPIC는 강체 표면 양쪽에서만 재료를 가르며, 변형체끼리는 여전히 단일 속도장으로 남는다. [근거: Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); Nairn et al. 2018 (`nairn2018_mpm_generalized_contact_adhesion_frictional_heating`); Hu et al. 2018 (`hu2018_mls_mpm_cpic_two_way_rigid_coupling`)]
 
-### 기저 함수와 수렴 차수
+### 접촉 틈과 기공
 
-점 질량 MPM의 셀 넘김 잡음은 기저를 매끈하게 하거나 입자 영역을 추적하면 준다. Bardenhagen · Kober 2004는 물질점에 영역을 준 GIMP로 1D 초탄성 막대의 응력 흔들림을 크게 줄였고, 셀당 물질점을 늘려도 MPM 잡음은 줄지 않았다. Steffen et al. 2008은 매끈한 기저가 적분 오차를 O(Δx²)로 낮추지만, 매끈함 길이가 입자 폭보다 짧거나 경계 밖 노드에 Dirichlet을 걸면 1차로 떨어진다고 보였다. Sadeghirad et al. 2011의 CPDI는 입자 영역을 전체 F로 실어 나르며, 2D 자중 막대에서 1000 m/s²에 다른 세 변종이 끊길 때 이어졌다. [근거: Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`); Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`); Sadeghirad et al. 2011 (`sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability`)]
+재료가 실제로 닿기 전에 접촉이 시작되면서 틈이 남는다는 점은 여러 논문이 짚었다. 다만 그 틈의 크기는 논문마다 다르게 적혔다. Guilkey·Weiss 2003은 두 물체의 정보가 공통 노드로 보간되면 접촉이 일어나므로, 물질점이 격자 두 칸 떨어져 있어도 접촉이 시작될 수 있다고 적었다. Homel·Herbold 2017은 접촉면이 셀 한 칸까지만 해상되어 틈이 남는다고 적었다. 그 결과 알갱이 압밀에서 연속체 밀도가 입자 밀도와 어긋날 수 있다고 덧붙였다. Sulsky et al. 1994에서 상호작용이 약 한 셀 앞에서 시작된다는 판단은 원문의 주장이 아니라 검토 측이 그림을 읽은 해석이다. [근거: Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`)]
 
-이 개선의 근거는 대부분 1D와 2D 탄성 시험이어서 적용 범위가 좁다. 검토 측은 GIMP 시험의 평균 변형률이 2 % 수준이라 큰 압축으로 옮기려면 외삽이 필요하다고 본다. CPDI도 축 정렬 계단 배치에서는 끊기거나 부정확했다. Steffen et al. 2010은 고정 PPC의 노드 적분 오차가 Δt와 무관한 바닥으로 남아, 선형 기저에서는 격자를 조여도 전역 변위 오차가 줄지 않는다고 적었다. de Vaucorbeil et al. 2020은 MPM의 수렴이 비최적이고 매우 고운 격자에서 수렴하지 않는다고 정리했다. [근거: Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`); Sadeghirad et al. 2011 (`sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability`); Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
+틈을 줄이는 단서는 전달 방식에서 나왔지만, 그 근거는 그림 판정에 그친다. Tupek et al. 2021은 PIC 대신 APIC로 전달하자 두 블록이 눈에 보이는 틈 없이 붙었다고 적었다. 그 까닭은 아직 분명하지 않다고 원문은 덧붙였다. 검토 측은 우리 MPM처럼 변형까지 격자에서 얻는 경우에는 이 틈 0을 그대로 옮길 수 없다고 본다. 검토 측은 Bardenhagen et al. 2005에서 남은 기공 약 35 % 가운데 일부도 붙는 접촉이 가둔 격자 크기 틈 탓일 수 있다고 본다. [근거: Tupek et al. 2021 (`tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact`); Bardenhagen et al. 2005 (`bardenhagen2005_mpm_foam_densification_simulation`)]
 
-### 명시냐 암시냐
+### 셀 넘김과 수렴
 
-암시 적분은 정확도와 에너지 거동을 개선하지만, 비용 이득은 이 장의 자료로 서지 않는다. Cummins · Brackbill 2002의 θ 암시 판은 걸음 크기와 무관하게 L2 안정했다. HMX 370 알갱이 전단에서 평균 주응력차는 암시 25.55 MPa, 명시 46.02 MPa였다. Guilkey · Weiss 2003의 암시 MPM은 빌릿 압축에서 FE와 가로 변위 2.1 % 차로 맞았으나 걸음당 계산 시간은 309배였다. 검토 측은 원문 값으로 계산해 이 예에서는 명시 MPM이 끝까지 약 4.3배 빨랐다고 본다. [근거: Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`)]
+물질점이 셀 경계를 넘을 때 생기는 응력 잡음은 두 방향의 처방으로 줄었다. 하나는 보간을 매끈하게 하는 것이고, 다른 하나는 입자 영역을 변형에 맞춰 실어 나르는 것이다. Bardenhagen·Kober 2004는 입자 특성 함수 χ_p를 둔 GIMP로 1D 초탄성 막대의 잡음을 크게 줄였다. 같은 시험에서 MPM은 셀당 물질점을 늘려도 잡음이 줄지 않았다. Sadeghirad et al. 2011의 CPDI는 입자 영역을 전체 F로 실어 날라, 1000 m/s²의 자중 막대에서 다른 세 변종이 끊길 때도 계산이 이어졌다. 그러나 45° 돌린 막대를 계단 배치로 나눈 경우에는 CPDI도 계산을 끝내지 못했다. [근거: Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`); Sadeghirad et al. 2011 (`sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability`)]
 
-명시 쪽에서는 안정 한계 근처의 시간 간격이면 충분하다는 결과가 있다. Steffen et al. 2010은 공간 오차와 시간 오차가 같아지는 균형 시간 간격이 안정 한계보다 훨씬 커서, 안정한 걸음에서는 늘 공간 오차가 지배한다고 보였다. 이 결론은 1D 탄성 막대와 매끈한 제조해에서 나왔다. 암시 쪽도 걸음을 마음대로 키울 수는 없었다. Cummins · Brackbill 2002는 명시 걸음 Δt_exp의 10배를 넘으면 선형 연립식의 조건수가 나빠졌다고 적었다. [근거: Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`)]
+수렴 차수는 기저와 경계 처리가 정한다. 이 대목에서 원문과 검토 측의 판독이 갈리는 곳이 있다. Steffen et al. 2008은 매끈한 기저가 적분 오차를 O(Δx²)로 낮춘다고 적었다. 다만 경계 밖 extra node에 Dirichlet 조건을 걸면 2차 B-spline도 O(h)로 떨어진다고 했다. Steffen et al. 2010은 2차 B-spline을 2차 수렴으로 적었지만, 검토 측은 standard MPM의 공간 수렴 기울기를 고운 끝에서 1.6–1.7로 읽는다. 검토 측은 Sadeghirad et al. 2011의 수렴 그림도 오차 노름 정의 때문에 RMS 차수보다 기울기가 약 1.5 커 보인다고 본다. de Vaucorbeil et al. 2020은 MPM의 수렴이 비최적이며 매우 고운 격자에서는 수렴하지 않는다는 점을 한계로 적었다. [근거: Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`); Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); Sadeghirad et al. 2011 (`sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
 
-### 탄소성 구성식의 골격
+### 시간 적분과 비용
 
-그래픽스 계열 MPM은 변형구배의 곱분해와 return mapping을 공통 골격으로 쓰고 항복면만 바꾼다. Stomakhin et al. 2013은 F = F_E·F_P와 특이값 클램프로 눈의 흐름, 뭉침, 파쇄를 한 구성식으로 그렸다. Klár et al. 2016은 같은 골격에 점착 없는 Drucker-Prager 원뿔을 얹고, Hencky 변형률 공간에서 부피를 보존하며 사영했다. 두 논문 모두 결과가 렌더 프레임이고, 검토 측은 정량 검증이 없다고 본다. Gritton et al. 2017은 CPDI 변종 MPM에 확산을 얹어 규소 나노기둥의 리튬화 한 바퀴를 3D로 풀었지만, 정량 검증은 1D 확산 하나뿐이다. [근거: Stomakhin et al. 2013 (`stomakhin2013_mpm_snow_elastoplastic`); Klár et al. 2016 (`klar2016_dp_sand_animation`); Gritton et al. 2017 (`gritton2017_mpm_chemomechanical_coupling_silicon_anode`)]
+암시 MPM이 명시보다 정확하다는 점에서는 두 논문이 일치한다. 그러나 비용은 한 논문만 쟀다. Cummins·Brackbill 2002는 θ 암시 판이 걸음 크기와 무관하게 L2 안정하다고 보였다. HMX 알갱이 370개 전단에서 평균 주응력차는 암시가 25.55 MPa, 명시가 46.02 MPa였다. 이 논문에는 CPU 시간과 걸음 수가 없어, 검토 측은 비용 손익을 셀 수 없다고 본다. Guilkey·Weiss 2003은 빌릿 압축에서 암시 MPM이 FE와 2.1 % 차로 맞았지만, 걸음당 계산 시간이 309배 든다고 적었다. [근거: Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`)]
 
-우리 코드의 이산화와 구성식은 이 계보에 직접 놓인다. Hu et al. 2018의 MLS-MPM은 형상함수 기울기 없이 노드 힘과 변형구배를 구하고, 우리 Taichi MPM의 한 걸음은 그 여섯 단계를 따른다. 우리는 특이값 클램프 자리에 von Mises J2 항복면 사영을 넣었다. 우리 DPC 실험에서 cap을 더하자 300 MPa 압밀이 11 %에서 0.8 %로 나빠졌다. 검토 측은 그 원인을 거의 비압축인 LPSCl 입자에 부피 수축을 허용한 데서 찾는다. [근거: Hu et al. 2018 (`hu2018_mls_mpm_cpic_two_way_rigid_coupling`); Stomakhin et al. 2013 (`stomakhin2013_mpm_snow_elastoplastic`); Klár et al. 2016 (`klar2016_dp_sand_animation`)]
+명시 계산에서는 안정 한계 근처의 시간 간격이면 충분하다는 결론이 나왔다. 준정적 조건을 흉내 내는 장치도 함께 쓰였다. Steffen et al. 2010은 공간 오차와 시간 오차가 같아지는 균형 시간 간격이 안정 한계보다 훨씬 크다고 적었다. 그래서 안정한 간격에서는 늘 공간 오차가 지배했다. Bardenhagen et al. 2005는 판 속도를 종파속의 3 %로 두어 준정적을 흉내 냈다. 검토 측은 절반 속도 대조에서 구조가 무너지는 구간의 평균 반력이 35 % 다르다고 본다. Gritton et al. 2017은 확산과 탄성파의 시간 척도 차를 메우려고 밀도를 인위로 올렸고, 그 영향이 정성적으로 작다고 판정했다. [근거: Steffen et al. 2010 (`steffen2010_mpm_space_time_error_balance_moving_mesh`); Bardenhagen et al. 2005 (`bardenhagen2005_mpm_foam_densification_simulation`); Gritton et al. 2017 (`gritton2017_mpm_chemomechanical_coupling_silicon_anode`)]
 
-### 변형 입자 압밀과 기공
+### 압밀 모형과 구성식
 
-변형 입자를 연속체로 풀면 재밍 뒤의 치밀화를 입자 형상 변화가 지배한다는 점에서 2D 계산들이 일치한다. Nguyen et al. 2017과 Nezamabadi et al. 2022는 2D 원판 300개를 일축 압축했다. 두 연구 모두 재밍 상태 Φ0 ≃ 0.8 뒤 배위수 증가가 같은 √ 법칙을 따른다고 적었다. Nezamabadi et al. 2022에서 소성 입자는 탄성 입자보다 낮은 응력으로 공극을 채웠다. 검토 측은 Nguyen et al. 2017의 그림 범례가 서로 반대이고 MPM은 탄성, BPM은 소성이라서, 두 방법의 차이를 표현 방식 탓으로 돌릴 수 없다고 본다. [근거: Nguyen et al. 2017 (`nguyen2017_mpm_bpm_deformable_particle_compaction`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
+입자를 변형체로 풀면 점접촉 법칙이 깨지는 큰 변형 구간을 다룰 수 있다. Nguyen et al. 2017과 Nezamabadi et al. 2022는 2D 원판 300개를 입자별 MPM과 Contact Dynamics로 눌렀다. 두 논문 모두 재밍 뒤에는 형상 변화가 압밀을 지배하고, 배위수 증가가 제곱근 꼴을 따른다고 적었다. Nezamabadi et al. 2022에서 소성 입자는 탄성 입자보다 낮은 응력으로 공극을 채웠다. Nguyen et al. 2017에서는 MPM 입자가 탄성, BPM 입자가 소성이었다. 그래서 검토 측은 두 방법의 차이를 표현 방식 탓으로만 돌릴 수 없다고 본다. [근거: Nguyen et al. 2017 (`nguyen2017_mpm_bpm_deformable_particle_compaction`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`)]
 
-압밀 끝에 남는 기공 가운데 얼마가 접촉 틈의 산물인지는 정리되지 않았다. Bardenhagen et al. 2005는 탄성 발포체 단위 셀을 공칭 변형률 90 %까지 눌렀고, 완전 치밀화 지점에서도 기공 약 35 %가 남는다고 적었다. 검토 측은 붙는 접촉이 격자 크기의 틈을 가둘 수 있으므로 남은 기공 일부가 해상도 탓일 수 있다고 본다. Guilkey · Weiss 2003은 물질점이 격자 두 칸 떨어져 있어도 접촉이 시작될 수 있다고 적었다. Homel · Herbold 2017은 접촉면이 셀 한 칸까지만 해상되어 알갱이 압밀에서 밀도가 어긋날 수 있다고 경고했다. [근거: Bardenhagen et al. 2005 (`bardenhagen2005_mpm_foam_densification_simulation`); Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`)]
+탄소성 구성식은 변형구배 곱분해와 return mapping이라는 공통 골격을 따른다. 그러나 이 갈래의 검증은 정성적인 수준에 머문다. Stomakhin et al. 2013은 F = F_E·F_P 곱분해와 특이값 클램프로 눈의 흐름, 뭉침, 파쇄를 하나의 구성식으로 그렸다. Klár et al. 2016은 같은 골격에 점착 없는 Drucker-Prager 원뿔을 얹고, Hencky 변형률 공간에서 부피를 보존하며 사영했다. 검토 측은 두 논문 모두 정량 검증이 없다고 본다. 우리는 특이값 클램프 자리에 von Mises J2 항복면 사영을 넣었고, LPSCl 입자에서 DPC cap 시도가 실패해 등적 J2로 옮겼다. [근거: Stomakhin et al. 2013 (`stomakhin2013_mpm_snow_elastoplastic`); Klár et al. 2016 (`klar2016_dp_sand_animation`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 걸음당 CPU 시간 비, 암시 대 명시 빌릿 | 309 | Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`) |
-| HMX 370 알갱이 전단 평균 주응력차, 암시 | 25.55 MPa | Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`) |
-| 접촉 스케일 γ, 모든 사례 | 0.5 | Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`) |
-| 손상장 분할 덧비용, 2D 16 스레드 | +30–50 % | Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`) |
-| CPDI만 이어진 자중 막대 계단 중력 | 3500 m/s² | Sadeghirad et al. 2011 (`sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability`) |
-| 2D 소성 원판 압밀의 재밍 충전율 | Φc ≃ 0.8 | Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) |
+| 2D HMX 근사 원판 전단의 알갱이 수 | 369개 | Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`) |
+| 개선 접촉의 안정화 스케일 | γ = 0.5 | Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`) |
+| 걸음당 CPU 시간 비, 암시 대 명시 | 309 | Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`) |
 | 발포체 완전 치밀화 근처 남는 기공 | 35% | Bardenhagen et al. 2005 (`bardenhagen2005_mpm_foam_densification_simulation`) |
-| Fe–Si–Al–P 2000 MPa 상대밀도 편차 | 2.5 % | Mohammadhosseinzadeh et al. 2026 (`pycompact2025_dem_mpfem_workflow`) |
+| 2차 B-spline 경계 기하 오차 최대 | 3h/2 | Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`) |
+| 기울기 분할의 SF 대비 덧비용(2D) | +30–50 % | Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`) |
+| 2D 소성 원판 압밀의 재밍 점 | Φc ≃ 0.8 | Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) |
+| Coarse 분말 계산 상대밀도(제하 후) | 85.4 % | Mohammadhosseinzadeh et al. 2026 (`pycompact2025_dem_mpfem_workflow`) |
 
 ### 아직 열린 문제
 
-- 3D 준정적 고압 압밀과 탈압을 다중 속도장 MPM으로 풀어 정량 검증한 결과는 없다. 알갱이별 접촉 논문들에는 압밀 계산이 없고, 입자별 격자 MPM은 2D 원판에 머물며 비용과 확장성 정보가 없다. 검토 측은 Singer et al. 2022의 결합도 고압 준정적 압축의 선례가 아니라고 본다. [근거: Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`); Singer et al. 2022 (`singer2022_partitioned_mpm_dem_coupling_kratos`)]
-- 한 접촉 노드에 물체가 셋 이상 모일 때의 정확도는 시험되지 않았다. Bardenhagen et al. 2001과 Cummins · Brackbill 2002는 노드당 물체 둘 이하를 가정했다. Homel · Herbold 2017은 장이 셋 이상이면 쌍별 힘이 침투를 엄밀히 막지 못한다고 적었다. [근거: Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`)]
-- 준정적 문제에서 암시 적분이 더 싸다는 주장은 엇갈린다. Guilkey · Weiss 2003은 더 단단한 재료나 느린 판 속도라면 암시가 효율과 정확도를 함께 준다고 적었다. 검토 측은 그 예에서 명시가 더 빨랐다고 계산했고, Cummins · Brackbill 2002에는 CPU 시간이 적혀 있지 않다. [근거: Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`)]
-- 압밀 뒤 남는 기공과 셀 크기 접촉 틈의 몫을 가르는 해상도 수렴 시험이 없다. Bardenhagen et al. 2005에는 격자 수렴 시험이 인쇄돼 있지 않고, Nezamabadi et al. 2022의 높은 Φ 불일치도 검토 측은 해상도 탓으로 의심만 한다. [근거: Bardenhagen et al. 2005 (`bardenhagen2005_mpm_foam_densification_simulation`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`)]
+- 한 노드에 셋 이상의 물체가 만나는 조밀한 계면에서 접촉이 어떻게 동작하는지는 정량 시험이 없다. Bardenhagen et al. 2001은 분석 범위를 접촉 노드당 물체 둘 이하로 좁혔다. Cummins·Brackbill 2002도 한 노드에서 동시에 닿는 알갱이를 둘까지로 가정했다. Homel·Herbold 2017은 장이 셋 이상이면 침투를 엄밀히 막지 못한다고 적었다. [근거: Bardenhagen, Guilkey 외 4 인 2001 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves`); Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`)]
+- MPM 접촉의 제하와 이력은 거의 계산되지 않았다. Nairn et al. 2018의 부착에는 이력이 없어, 부착을 이겨 미끄러져도 힘이 줄면 다시 붙는다. 인장 부착 세기 N_a는 식만 제시됐고 계산은 없다. Nezamabadi et al. 2022에도 제하 계산이 없다. 제하까지 푼 Mohammadhosseinzadeh et al. 2026은 MPM이 아니라 입자별 FE를 썼다. [근거: Nairn et al. 2018 (`nairn2018_mpm_generalized_contact_adhesion_frictional_heating`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`); Mohammadhosseinzadeh et al. 2026 (`pycompact2025_dem_mpfem_workflow`)]
+- 준정적 압밀에서 암시 적분이 명시보다 싼지는 정해지지 않았다. Guilkey·Weiss 2003은 더 단단한 재료나 더 느린 판 속도라면 암시가 유리하다고 보았다. 그러나 검토 측은 원문 값으로 계산하면 그 예에서는 명시가 약 4.3배 빨랐다고 본다. Cummins·Brackbill 2002는 비용 자체를 재지 않았다. [근거: Cummins · Brackbill 2002 (`cummins2002_implicit_mpm_granular_newton_krylov`); Guilkey · Weiss 2003 (`guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison`)]
+- DEM과 연속체를 잇는 방식은 세 갈래로 나뉘며, 어느 쪽도 고압 준정적 압밀의 선례가 되지 못한다. Singer et al. 2022는 공유 경계에서만 힘과 변위를 주고받는 약결합을 썼다. 검토 측은 이 검증이 동역학과 낮은 응력에 머문다고 본다. Quach et al. 2025는 물질점마다 입자 셀을 두었다. 셀의 최소 치수가 입경에 가까워지자 기둥이 멈추기 전에 계산을 끝냈다. Mohammadhosseinzadeh et al. 2026은 가압 전 packing의 기하만 한 번 넘겼다. [근거: Singer et al. 2022 (`singer2022_partitioned_mpm_dem_coupling_kratos`); Quach et al. 2025 (`quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse`); Mohammadhosseinzadeh et al. 2026 (`pycompact2025_dem_mpfem_workflow`)]
 
 ### 먼저 읽을 논문
 
-1. de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`) — MPM의 변종, 접촉, 파괴, 한계를 한 틀에 묶은 리뷰여서 나머지 논문의 자리를 먼저 잡아 준다.
-2. Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`) — 단일 속도장의 붙음을 다중 속도장으로 푸는 접촉 알고리즘의 출발점이고, 뒤의 접촉 논문들이 모두 이것을 고친다.
-3. Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`) — 셀 넘김 잡음의 기전과 GIMP 보간을 세운 논문이라 기저와 수렴 갈래를 읽는 기준이 된다.
-4. Hu et al. 2018 (`hu2018_mls_mpm_cpic_two_way_rigid_coupling`) — 우리 Taichi MPM의 한 걸음이 따르는 MLS-MPM 이산화의 원전이다.
-5. Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) — 접촉 표현을 바꾼 MPM이 연화 없이 소성 원판을 고밀도로 압밀한 선례여서 압밀 갈래의 기준점이다.
+1. Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`) — 이후 모든 논문이 기대는 물질점 이력과 단일 속도장 no-slip 접촉의 원형이 이 논문에 있다.
+2. Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`) — 알갱이별 속도장과 질량중심 비교라는 접촉 알고리즘의 기준을 세워, 뒤의 접촉 논문들을 읽는 기준점이 된다.
+3. Bardenhagen, Kober 2004 (`bardenhagen2004_mpm_gimp_generalized_interpolation_cell_crossing`) — 셀 넘김 잡음의 기전과 GIMP 보간을 처음 정리해, 뒤의 기저 선택과 CPDI 논의의 출발점이 된다.
+4. Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`) — 기저 함수, 매끈함 길이, 경계 처리가 수렴 차수와 안정을 어떻게 바꾸는지를 한 틀로 묶어 보여 준다.
+5. Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) — 입자별 격자 MPM으로 소성 원판을 고밀도까지 압밀한 선례로, 접촉 표현과 압밀 결과를 이어 준다.
 
-## 이 장의 논문 (23편)
+## 이 장의 논문 (25편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -94,7 +94,9 @@
 | `homel2017_mpm_field_gradient_partitioning_fracture_self_contact` | Homel · Herbold 2017 | Field‐gradient partitioning for fracture and frictional contact in the material point method | 손상장 기울기로 노드마다 물질을 두 속도장에 나누면 알갱이 수와 무관하게 파괴 뒤 마찰 접촉과 자기 접촉을 다룰 수 있다. |
 | `nguyen2017_mpm_bpm_deformable_particle_compaction` | Nguyen et al. 2017 | Compaction of granular materials composed of deformable particles | 2D 무른 입자 압밀에서 형상 변화가 치밀화를 지배하고, 마찰 영향은 작으며, 배위수는 두 방법 모두 (Φ−Φ0)^0.5를 따른다. |
 | `hu2018_mls_mpm_cpic_two_way_rigid_coupling` | Hu et al. 2018 | A moving least squares material point method with displacement discontinuity and two-way rigid body coupling | MLS-MPM은 APIC의 C_p로 힘과 변형구배를 구해 전달을 약 두 배 빠르게 하고, CPIC는 격자 한 장에서 강체 표면 양쪽 재료를 따로 움직이게 한다. |
+| `nairn2018_mpm_generalized_contact_adhesion_frictional_heating` | Nairn et al. 2018 | Generalized contact and improved frictional heating in the material point method | 붙임 운동량의 접선 성분을 마찰 법칙으로 잘라 어떤 법칙이든 넣지만, 부착을 넣으면 노드마다 접촉 넓이가 필요하다. |
 | `devaucorbeil2020_mpm_after_25_years_review` | de Vaucorbeil, Nguyen, Sinaie, Wu 2020 | Material point method after 25 years: Theory, implementation, and applications | MPM 25년을 정리한 첫 종합 리뷰로, 변종, 접촉, 파괴, 응용, 코드, 타 방법과의 비교를 한 틀에 묶었다. |
+| `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | Tupek et al. 2021 | A momentum preserving frictional contact algorithm based on affine particle-in-cell grid transfers | 경계 절점 속도를 APIC로 격자에 보냈다 되받아 접촉을 걸면 보이는 틈 없이 붙고 각운동량이 지켜지며, 같은 전달을 한 번 더 걸면 떨어진다. |
 | `nezamabadi2022_mpm_cd_plastic_particle_compaction` | Nezamabadi et al. 2022 | Modelling the compaction of plastic particle packings | 입자별 격자와 Contact Dynamics를 쓴 2D MPM에서 소성 원판은 탄성보다 낮은 응력으로 공극을 채우고, 재밍 뒤는 다공 연속체식이 따라간다. |
 | `singer2022_partitioned_mpm_dem_coupling_kratos` | Singer et al. 2022 | A partitioned material point method and discrete element method coupling scheme | MPM과 DEM을 블랙박스로 두고 외곽에서 힘과 변위만 주고받는 약결합이 빔 충격과 블록 전도를 맞췄다. |
 | `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` | Quach et al. 2025 | Exploring inertial effects in the flow of granular media: Double-scale approach MPM×DEM | 기둥과 입자의 관성을 함께 고려한 모형은 붕괴 중 기둥이 약해지는 거동을 입자 결합이 잇따라 끊어지는 과정으로 설명했다. |
