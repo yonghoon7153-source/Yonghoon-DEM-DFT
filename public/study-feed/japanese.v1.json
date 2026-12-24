@@ -11584,6 +11584,84 @@
       "ko": "어, 고마워!"
     },
     {
+      "id": "jp-cba4dd46ed086eeb370f4a0e",
+      "ja": "印象に残る",
+      "reading": "いんしょうにのこる",
+      "ko": "인상에 남다"
+    },
+    {
+      "id": "jp-b244a3ab4f2bfe98a7e58921",
+      "ja": "旅行かばん",
+      "reading": "りょこうかばん",
+      "ko": "여행 가방"
+    },
+    {
+      "id": "jp-cf28e99b4b24b670266cf0e1",
+      "ja": "やはり",
+      "reading": "やはり",
+      "ko": "역시, 예상대로"
+    },
+    {
+      "id": "jp-1e11812da3239e7518085036",
+      "ja": "図に乗る",
+      "reading": "ずにのる",
+      "ko": "우쭐해져서 도를 넘다"
+    },
+    {
+      "id": "jp-a5dc257779b74bceb1f14831",
+      "ja": "元彼",
+      "reading": "もとかれ",
+      "ko": "전 남자친구"
+    },
+    {
+      "id": "jp-a37298afaf5bac76ee33d9b6",
+      "ja": "磨く",
+      "reading": "みがく",
+      "ko": "닦다, 갈다, 실력을 연마하다"
+    },
+    {
+      "id": "jp-0161b9ba73a10d933bb5061c",
+      "ja": "〜をはじめ",
+      "reading": "〜をはじめ",
+      "ko": "~을 비롯하여"
+    },
+    {
+      "id": "jp-01da7bf47820278eb2d5eea1",
+      "ja": "よく来ます",
+      "reading": "よくきます",
+      "ko": "자주 옵니다"
+    },
+    {
+      "id": "jp-ef74ba7982fb5bc88897e6c5",
+      "ja": "前の",
+      "reading": "まえの",
+      "ko": "이전의, 앞의"
+    },
+    {
+      "id": "jp-1ec01a34e9dda43a31665832",
+      "ja": "すし詰め",
+      "reading": "すしづめ",
+      "ko": "사람이나 물건이 빽빽하게 들어찬 상태"
+    },
+    {
+      "id": "jp-fa4fff5e18e1393a537d3b05",
+      "ja": "遠方から",
+      "reading": "えんぽうから",
+      "ko": "먼 곳에서부터"
+    },
+    {
+      "id": "jp-4354be19f260adfb92e3b2e3",
+      "ja": "来賓",
+      "reading": "らいひん",
+      "ko": "내빈, 초대 손님"
+    },
+    {
+      "id": "jp-7c966517f8437b32447cdb0f",
+      "ja": "駆けつける",
+      "reading": "かけつける",
+      "ko": "급히 달려오다, 소식을 듣고 찾아오다"
+    },
+    {
       "id": "jp-f120ada2eba1522eacd0f3a7",
       "ja": "刃物で刺される",
       "reading": "はものでさされる",
@@ -24753,6 +24831,10 @@
         "jp-c78b9cefeb60ad87081a396c"
       ],
       "22": [
+        "jp-cba4dd46ed086eeb370f4a0e",
+        "jp-b244a3ab4f2bfe98a7e58921",
+        "jp-cf28e99b4b24b670266cf0e1",
+        "jp-1e11812da3239e7518085036",
         "jp-dbed2d25ee5c82de942be9bc",
         "jp-4822c75ceaae352ff028dc98",
         "jp-7854eaeb7231b408c2450396",
@@ -24814,6 +24896,15 @@
         "jp-e855cde927de3cd9a9fa44dd"
       ],
       "23": [
+        "jp-a5dc257779b74bceb1f14831",
+        "jp-a37298afaf5bac76ee33d9b6",
+        "jp-0161b9ba73a10d933bb5061c",
+        "jp-01da7bf47820278eb2d5eea1",
+        "jp-ef74ba7982fb5bc88897e6c5",
+        "jp-1ec01a34e9dda43a31665832",
+        "jp-fa4fff5e18e1393a537d3b05",
+        "jp-4354be19f260adfb92e3b2e3",
+        "jp-7c966517f8437b32447cdb0f",
         "jp-13f1f380dfb4e2cb90e8255f",
         "jp-9e0ce8ad38433ec7dd445595",
         "jp-94e426b69fd0dee10a3aeac9",
