@@ -6589,5 +6589,13 @@
   "pdfs": [
    "Strain-Glass Dynamics in the Superionic Conductor Na3PS4.pdf"
   ]
+ },
+ "zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon": {
+  "figures": 65,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "Zhou2025 Surface Li transport carbonaceous NanoLett.pdf",
+   "Zhou2025 Sup Surface Li transport carbonaceous NanoLett SI.pdf"
+  ]
  }
 }
