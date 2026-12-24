@@ -4296,3 +4296,11 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
   2호의 이용률 ≈0 구간은 전극의 90 % 가 아니라 60 % · 6호에도 단면 SEM–EDS 가 있다 ([[ag-c-interlayer-lithium-phase-path]]) · 111호의 0.45 는 선 점유가 아니라 1 − 점유 ·
   '클래스별 압력 창' 은 8호가 아니라 13호 그림 2 다 ([[assb-stack-pressure-operating-window]]).
 - 목차 (`index.md`) 는 어느 덩어리에도 들어 있지 않아 이번에 걸린 줄만 고쳤다. 쪽들을 다 고친 뒤 목차를 따로 맞춘다.
+
+## [2026-12-24] verify | 전고체 15–18호 덩어리 + 빠진 출처 목록 (고침 44)
+- 범위: 15–18호가 주인인 덩어리 — 쪽 여덟 · 고침 33 (대조 약 1,380건). 고침 열하나는 다른 자리의 같은 잘못과 `sources` 보충이다.
+- 무거운 것: 16호의 "음극 DRT 최대 15배" 는 압력이 아니라 양극 두께를 따라간 비다 — 압력 비 (97 ↔ 389 MPa) 는 약 12배 (18.6 ↔ 1.6). `j₀` 는 3전극 분해가 아니라 2전극 셀 열 개의 적합에서 나왔다 ·
+  19호의 상대극 이동 42–126 mV 를 두 쪽이 "10⁻¹ V 에 못 미친다" 로 적었다 · 압력 → 용량의 "감도가 두 자릿수 다르다" 는 감도가 아니라 구간 전체의 폭 (1.5 %p · 2 %p · 9–59 %) 이고,
+  MPa 당으로 나누면 순서가 뒤집혀 저압이 가장 가파르다 — [[assb-stack-pressure-operating-window]] 에 두 기준을 함께 적었다.
+- `sources` 보충: 본문이 경로나 이름으로 부르는 요약본이 목록에 빠져 있던 여섯 쪽 (열세 개) 을 채웠다 — [[22p-physics-or-degeneracy]] 여섯 · [[pvs-sev-lli-lampe-separability]] 둘 · [[isc-detection-vs-balancing-masking]] 둘 ·
+  [[np-lip-ocv-reparametrization]] · [[halfcell-ocp-shape-invariance]] · 질문 카드 하나씩. 전고체 쪽 열일곱은 절의 주인 논문이 모두 목록에 있음을 기계로 확인했다.

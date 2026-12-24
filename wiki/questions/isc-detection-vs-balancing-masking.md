@@ -5,7 +5,7 @@ created: 2026-09-22
 updated: 2026-12-24
 type: research-question
 tags: [battery, research, pack-fault]
-sources: [raw/papers/lai2025_balanced-capacity-isc-detection-modules.md, raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md, raw/articles/2026-10-13-github-research-briefing.md, raw/articles/2026-10-07-github-research-briefing.md]
+sources: [raw/papers/lai2025_balanced-capacity-isc-detection-modules.md, raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md, raw/articles/2026-10-13-github-research-briefing.md, raw/articles/2026-10-07-github-research-briefing.md, raw/articles/2026-10-01-github-research-briefing.md, raw/articles/2026-10-02-github-research-briefing.md]
 confidence: low
 explored: false
 verificationStatus: verified

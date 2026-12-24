@@ -315,7 +315,7 @@ Fig. 10 의 "상위 3 개"(0.94 / 0.93 / 0.89) 같은 순위는 **신뢰 근거�
 ## ★★ 이 `θ` 가 야생에서 어떻게 인용되는가 — 첫 실측 (2026-09-22 추가, `assb` 15호)
 
 이 페이지는 1호의 `θ` 에서 용량·전압으로 내려가는 다리가 **원문에 없다**고 적어 왔다
-(§"이 페이지가 주장하지 않는 것" 첫 항). **2026-09-22 에 그 공백이 바깥에서 어떻게
+(§"이 페이지가 주장하지 않는 것" 둘째 항). **2026-09-22 에 그 공백이 바깥에서 어떻게
 처리되는지의 첫 표본이 들어왔다** — `raw/papers/rahman2024_sbms-rul-solid-state-batteries.md`
 (Rahman & Lu, *Proc. IISE Annual Conf. & Expo 2024*, Abstract ID 8085).
 
@@ -323,7 +323,7 @@ Fig. 10 의 "상위 3 개"(0.94 / 0.93 / 0.89) 같은 순위는 **신뢰 근거�
 그 편의 ref **[5]** 가 1호이고, 인용된 **유일한 자리**가 `[인쇄]` "These technologies
 [ANN, Adaptive Fuzzy Logic] … mainly address key challenges such as **load balancing,
 state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
-1호 digest 가 전수 계수로 적은 원전의 상태는 `[인쇄]` **"셀 실험 0 개이고, 사이클링·
+1호 digest 가 전수 계수로 적은 원전의 상태는 **"셀 실험이 0 개이고, 사이클링·
 전압·용량이 없다"** · `voltage` **1 회(참고문헌 제목)** · **모델에 음극이 없다** 이다.
 → **어긋난다.** 서지도 틀렸다 — **연도 2018(원전 2019)**.
 
