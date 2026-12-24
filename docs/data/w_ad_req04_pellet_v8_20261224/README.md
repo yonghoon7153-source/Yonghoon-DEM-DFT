@@ -53,3 +53,13 @@ python3 scripts/req04_v8_judge.py <req04_v8_result_1.tar.gz> --write <새 폴더
 python3 check/recount.py <푼 폴더>/req04_v8/beds bed1 bed1.json                        # 침대마다 약 8 초 (numpy · scipy · shapely)
 python3 check/compare.py <푼 폴더>/req04_v8                                            # bed1.json … bed9.json 이 있는 폴더에서
 ```
+
+## 6. 요청자에게 보낸 것 (1저자 12-24 *"요청자에게 보냄"*)
+
+| 파일 | sha256 | 무엇 |
+|---|---|---|
+| `입계강도_결과와_읽는법.docx` | `aa552321c7a824be638da31da612b51a621e3af4ca4b314154cb85480bb9fbf7` | 첫 장 = `for_requester.md` · 둘째 장부터 = 봉인한 `docs/reviews/w_ad_req04_v8_20261223/to_requester.md` 의 글 그대로 (워드 파일은 리포에 넣지 않는다) |
+| `summary.csv` | `a16d64a09fd967d4615ce45b7be8871a3eaaab56f325fa83b1f7b6856b9afe30` | 이 폴더의 같은 이름 + 엑셀이 한글을 읽게 하는 앞 3 바이트 |
+| `table.csv` | `889f5f28f87fedcf4ac25a5bb027f79d2acf66c55551784cd1aa4da8b6f4aa63` | 이 폴더의 같은 이름 + 앞 3 바이트 |
+
+요청자가 되물을 수 있는 것: 꺼낸 펠릿의 값 (놓는 과정은 이 표에 없다) · 표에 없는 W · 400 MPa 의 세기 (식의 범위 밖).  답을 받기 전에는 W_ad 계산을 늘리지 않는다 (12-21 목적 규칙).
