@@ -1,0 +1,1507 @@
+{
+ "slug": "liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+  "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-24 듀엣2: 도구 크롭 28 장을 모두 캡션 끝 줄까지 다시 자르고 식 2 · 근거 문단 20 장을 더함. page = 그 PDF 파일 안의 쪽 (본문 1–8 = 인쇄 1389–1396 · SI 는 SI PDF 의 쪽). txt 파일 이름의 p 는 인쇄 쪽, S 는 SI 쪽.",
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic illustration of the densification strategy for LPSC at room temperature. While LPSC typically retains voids and grain boundaries, exhibiting a porosity of 10.9%, the application of a UDSH adsorbed onto the LPSC surface reduces interparticle frictions, thereby reducing the pellet porosity to 1.7%. UDSH effectively forms a lubricating film around the LPSC particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    57,
+    557.5,
+    336.5
+   ],
+   "w": 1423,
+   "h": 1620,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.75,
+   "prev_bbox_tool": [
+    309.4,
+    54.4,
+    561.5,
+    261.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Powder rheology and pellet compaction analysis of UDSH@LPSC and LPSC. (a) Bulk density as a function of the applied normal stress of the powder. Comparison of (b) angle of internal friction (AIF), (c) normalized basic flow energy (NBFE) and (d) flow rate index (FRI). Pellet porosity (e) and ionic conductivity (f) of UDSH@LPSC and LPSC prepared at various compacting pressures at room temperature. Data are presented as mean values ± SD.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    424,
+    557.5,
+    756.6
+   ],
+   "w": 2167,
+   "h": 1437,
+   "dpi": 300,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.772,
+   "prev_bbox_tool": [
+    45.5,
+    421.2,
+    561.5,
+    704.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Evaluation of UDSH densification effect on LPSC. Scanning electron microscope (SEM) images of cryogenic temperatures focused ion beam (FIB) cross-section of (a) LPSC and (b) UDSH@LPSC pellets. The region marked by white dashed lines is used to illustrate the differences in porosities. The pores near the surface region are formed by hydrolysis during sample transfer. MicroCT 3D reconstructions of (c) LPSC and (d) UDSH@LPSC pellets with pores indicated by blue dots.",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    57,
+    557.5,
+    311
+   ],
+   "w": 1423,
+   "h": 1478,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.566,
+   "prev_bbox_tool": [
+    309.4,
+    54.4,
+    561.5,
+    226.3
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Electrochemical performance of LPSC and densified UDSH@LPSC at room temperature. (a) LPSC and (b) UDSH@LPSC compacted at 375 MPa in a Li||Li symmetric cell tested at step-increase current density. (c) CCD value of LPSC and UDSH@LPSC with electrolytes compacted at various pressures. (d) Voltage profile of Li|UDSH@LPSC|Li cell compacted at 375 MPa tested at a constant current density of 1 mA cm−2. Voltage profiles of (e) Li|LPSC|NCM and (f) Li|UDSH@LPSC|LPSC|NCM cells. The cells were cycled at C/20 for 2 formation cycles followed by cycling at C/5. C rate is defined as assuming a capacity of 200 mAh g−1. (g) Capacity retention of Li|UDSH@LPSC|LPSC|NCM cell at 0.3 mA cm−2 with loading of 1.5 mAh cm−2, the sudden change in Coulombic efficiency is due to a software interruption.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    57,
+    557.5,
+    756.6
+   ],
+   "w": 2167,
+   "h": 3310,
+   "dpi": 300,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.828,
+   "prev_bbox_tool": [
+    60.3,
+    54.4,
+    546.6,
+    726.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 그림 (PDF 5 쪽 = 인쇄 p.1393) 에 캡션 앞부분을 넣고, 다음 쪽 (PDF 6 쪽 = p.1394) 의 'Figure 4. continued' 캡션을 이어 붙임 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      49.5,
+      57,
+      557.5,
+      756.6
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      49.5,
+      59.5,
+      557.5,
+      137
+     ]
+    }
+   ]
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Cl 2p XPS spectra collected on LPSC and UDSH@LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    160,
+    545,
+    397.5
+   ],
+   "w": 2030,
+   "h": 1041,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.919,
+   "prev_bbox_tool": [
+    64.6,
+    66.0,
+    547.6,
+    380.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없고 위의 절 제목 (Supporting Figures and Tables) 이 섞임 → 그림 + 캡션만 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. SEM images of pristine LPSC and UDSH@LPSC powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    288
+   ],
+   "w": 2030,
+   "h": 959,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.467,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    240.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. S2p XPS spectra collected on pristine LPSC, pristine UDSH@LPSC and UDSH@LPSC stored in Ar filled glove box for 1 week.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    495
+   ],
+   "w": 2030,
+   "h": 1822,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.88,
+   "prev_bbox_tool": [
+    191.8,
+    66.0,
+    456.2,
+    444.2
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. UDSH amount effect on pellet formation by compaction. (a) UDSH:LPSC=1:5, (b) UDSH:LPSC=1:9. Residual liquid leads to extrusion of slurry from the die or pellet fracture.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    273
+   ],
+   "w": 2030,
+   "h": 897,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.559,
+   "prev_bbox_tool": [
+    97.0,
+    66.0,
+    515.0,
+    222.0
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Cryo-TEM images of (a) LPSC and (b) UDSH@LPSC powder. (c) Selected Area Electron Diffraction (SAD) pattern of UDSH@LPSC as imaged in Cryo-TEM.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    578
+   ],
+   "w": 2030,
+   "h": 2168,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.524,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    549.1,
+    502.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Shear stress as a function of applied normal stress in powder shear test. Data are presented as mean values +/- SD.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    365
+   ],
+   "w": 2030,
+   "h": 1280,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.951,
+   "prev_bbox_tool": [
+    102.0,
+    66.0,
+    521.5,
+    289.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Flow energy as a function of blade moving speed in powder dynamic flowability test. Data are presented as mean values +/- SD.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    348
+   ],
+   "w": 2030,
+   "h": 1209,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.948,
+   "prev_bbox_tool": [
+    114.8,
+    66.0,
+    497.2,
+    273.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Effect of thiol chain length on LPSC compaction. (a) Bulk density as a function of applied normal stress of powder. Comparison of (b) angle of internal friction (AIF), (c) normalized basic flow energy (NBFE) and (d) flow rate index (FRI).",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    396
+   ],
+   "w": 2030,
+   "h": 1409,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.717,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.1,
+    317.1
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Microhardness of UDSH@LPSC and LPSC pellets pressed at 375 MPa conducted through micro-indentation test at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    423
+   ],
+   "w": 2030,
+   "h": 1522,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.941,
+   "prev_bbox_tool": [
+    124.5,
+    66.0,
+    487.5,
+    347.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Electronic conductivity measurement of (a) LPSC and (b) UDSH@LPSC using direct current polarization. The voltage and current fitting and electronic conductivity value of (c) LPSC and (d) UDSH@LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    502
+   ],
+   "w": 2030,
+   "h": 1851,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.935,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    398.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Scanning electron microscope (SEM) images of the cross-section of UDCH@LPSC pellet prepared by cryogenic temperatures focused ion beam (FIB). The area highlighted in white dash box is used to do porosity analysis. The porosity of the near surface region is likely formed due to hydrolysis during sample transfer.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    395
+   ],
+   "w": 2030,
+   "h": 1405,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.682,
+   "prev_bbox_tool": [
+    160.4,
+    66.0,
+    451.6,
+    265.0
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. SEM images and EDS scans on the cross section of LPSC (a, c) and UDSH@LPSC (b, d) compressed under 375 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    358
+   ],
+   "w": 2030,
+   "h": 1251,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.48,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    306.5
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 19,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Evolution of AC impedance under compression test at room temperature in Li||Li symmetric cell with solid state electrolytes of (a) LPSC and (b) UDSH@LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    373.5
+   ],
+   "w": 2030,
+   "h": 1316,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.909,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    298.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 20,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Evolution of (a) interfacial resistance and (b) capacitance between Li and SSEs extracted from EIS of Li|SSEs|Li symmetric cells with LPSC and UDSH@LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    307
+   ],
+   "w": 2030,
+   "h": 1039,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.926,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    231.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 21,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Li|LPSC|Li symmetric cell tested at step-increase current density at room temperature with increasing pellet formation pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    394.5
+   ],
+   "w": 2030,
+   "h": 1403,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.86,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    319.2
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 22,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Li|UDSH@LPSC|Li symmetric cell tested at step-increase current density at room temperature with increasing pellet formation pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    321.5
+   ],
+   "w": 2030,
+   "h": 1099,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.903,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    246.5
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 23,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Li|5 μL UDSH|LPSC|5 μL UDSH|Li symmetric cell tested at step-increase current density at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    384
+   ],
+   "w": 2030,
+   "h": 1359,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.927,
+   "prev_bbox_tool": [
+    151.3,
+    66.0,
+    460.7,
+    306.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 24,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Scanning electron microscope (SEM) images of the cross-sections of (a) LPSC and (b) UDSH@LPSC pellets in Li|SSEs|Li symmetric cells after cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    298
+   ],
+   "w": 2030,
+   "h": 1001,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.45,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    549.0,
+    246.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 25,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Voltage profile of Li|LPSC|Li cell tested at (a) 0.1 mA cm-2 and (b) 1.0 mA cm-2 at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    307.5
+   ],
+   "w": 2030,
+   "h": 1041,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.942,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    546.0,
+    232.3
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 26,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Cyclic voltammetry profile of sulfide SSEs (a) LPSC-C and (b) UDSH@LPSC-C. The working electrode is made of electrolyte mixed with VGCF and the counter electrode is Li metal anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    97,
+    545,
+    427.5
+   ],
+   "w": 2030,
+   "h": 1428,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.909,
+   "prev_bbox_tool": [
+    66.0,
+    93.6,
+    546.0,
+    348.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 27,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. S2p XPS spectra collected on LPSC and UDSH@LPSC after cycling in Li|LPSC|NCM and Li|UDSH@LPSC|LPSC|NCM full cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    436.5
+   ],
+   "w": 2030,
+   "h": 1578,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.903,
+   "prev_bbox_tool": [
+    181.1,
+    66.0,
+    466.8,
+    357.5
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. Powder Rheology Test Results of LPSC, UDSH@LPSC, and UDCH@LPSC. AIF - angle of internal friction; NBFE - normalized basic flowability energy; FRI - flow rate index; based on the average of 2 independent measurements. Data are presented as mean values ± SD.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    116.5,
+    293.5,
+    225
+   ],
+   "w": 1422,
+   "h": 669,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.807,
+   "prev_bbox_tool": [
+    46.5,
+    113.2,
+    296.5,
+    228.6
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 각주 끝 줄까지 400 dpi 로 다시 자름 (PyMuPDF clip · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 12,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Powder rheology test results of LPSC, OCSH@LPSC, UDSH@LPSC and HESH@LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    335
+   ],
+   "w": 2030,
+   "h": 1155,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.952,
+   "prev_bbox_tool": [
+    67.0,
+    67.2,
+    547.7,
+    310.2
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭의 캡션이 첫 줄에서 끊김 → 두 줄 끝까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 18,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Elemental mass fraction of LPSC and UDSH@LPSC pellet measured by SEM/EDS of the pellet cross-section.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    545,
+    480
+   ],
+   "w": 2030,
+   "h": 1759,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.957,
+   "prev_bbox_tool": [
+    67.0,
+    67.2,
+    547.9,
+    455.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭의 캡션이 첫 줄에서 끊김 → 두 줄 끝까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "NBFE",
+   "page": 3,
+   "file": "eq_unnumbered_p1391_nbfe.png",
+   "caption": "번호 없는 식 (인쇄 p.1391) — NBFE = 날개가 아래로 내려갈 때의 흐름 에너지 ÷ 시료 질량 (mJ/g)",
+   "rotated_deg": 0,
+   "bbox": [
+    61,
+    321.5,
+    210,
+    364
+   ],
+   "w": 1120,
+   "h": 380,
+   "dpi": 500,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.923,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 식 영역 손 크롭 (PyMuPDF clip · 500 dpi · 사방 6 pt 흰 여백 · 원문에 식 번호 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "FRI",
+   "page": 3,
+   "file": "eq_unnumbered_p1391_fri.png",
+   "caption": "번호 없는 식 (인쇄 p.1391) — FRI = 날개 속도 10 mm/s 의 흐름 에너지 ÷ 100 mm/s 의 흐름 에너지",
+   "rotated_deg": 0,
+   "bbox": [
+    324,
+    57.2,
+    463,
+    94
+   ],
+   "w": 1050,
+   "h": 340,
+   "dpi": 500,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.93,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 식 영역 손 크롭 (PyMuPDF clip · 500 dpi · 사방 6 pt 흰 여백 · 원문에 식 번호 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p1389_abstract",
+   "page": 1,
+   "file": "txt_p1389_abstract.png",
+   "caption": "초록 전체 (p.1389) — 375 MPa 기공 1.7 % ↔ 10.9 % · CCD 최대 4배 · 1 mA cm⁻² 4600 h · 전체 전지 전류 4배",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    291.5,
+    557.5,
+    458.5
+   ],
+   "w": 2167,
+   "h": 747,
+   "dpi": 300,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.274,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p1389_intro_porosity_13p9_17p9",
+   "page": 1,
+   "file": "txt_p1389_intro_porosity_13p9_17p9.png",
+   "caption": "p.1389 (두 단 이어 붙임) — 370–530 MPa 로 눌러 기공 13.9–17.9 % (~5 µm · 참고문헌 8–10) · 작은 입자 · 볼밀 · 열간의 대가",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    692.8,
+    293.5,
+    751
+   ],
+   "w": 1423,
+   "h": 1079,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.861,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      49.5,
+      692.8,
+      293.5,
+      751
+     ]
+    },
+    {
+     "page": 1,
+     "bbox": [
+      313.4,
+      476.5,
+      557.5,
+      596.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p1390_friction_mechanism_12pct",
+   "page": 2,
+   "file": "txt_p1390_friction_mechanism_12pct.png",
+   "caption": "p.1390 — 소성 변형 뒤에도 기공이 약 12 % 보다 크게 남는다 (370–530 MPa · 참고문헌 14, 15) · 마찰 = 붙음 + 긁음 · 윤활제의 뜻",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    102.9,
+    293.5,
+    346.6
+   ],
+   "w": 1422,
+   "h": 1421,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.849,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p1390_thiol_multilayer_coating",
+   "page": 2,
+   "file": "txt_p1390_thiol_multilayer_coating.png",
+   "caption": "p.1390 — UDSH 를 고른 까닭 · S–S 결합 · 'multilayer coating' · 이온전도를 지키며 기공 10.9 → 1.7 %",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    385.2,
+    293.5,
+    694.6
+   ],
+   "w": 1422,
+   "h": 1785,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.85,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p1390_residue_4_5wt_3nm",
+   "page": 2,
+   "file": "txt_p1390_residue_4_5wt_3nm.png",
+   "caption": "p.1390 (두 단 이어 붙임) — 볼 없는 혼합 · 입도 불변 주장 · 잔류 UDSH 4–5 wt% (참고문헌 22) · 많으면 액체가 남음 · 비정질층 ~3 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    732.8,
+    293.5,
+    756.6
+   ],
+   "w": 1423,
+   "h": 1449,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.851,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      49.5,
+      732.8,
+      293.5,
+      756.6
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      313.4,
+      347.8,
+      557.5,
+      569.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p1390_ft4_method_aif_definition",
+   "page": 2,
+   "file": "txt_p1390_ft4_method_aif_definition.png",
+   "caption": "p.1390–1391 (이어 붙임) — FT4 시험 설명 · 드라이룸 이슬점 −45 °C · 항복 궤적과 AIF 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    568.6,
+    557.5,
+    756.6
+   ],
+   "w": 1423,
+   "h": 1398,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.855,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      313.4,
+      568.6,
+      557.5,
+      756.6
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      49.5,
+      58.8,
+      293.5,
+      106.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p1391_nbfe_fri_definition",
+   "page": 3,
+   "file": "txt_p1391_nbfe_fri_definition.png",
+   "caption": "p.1391 — NBFE · FRI 의 정의와 저자의 읽는 법 (빽빽할수록 NBFE 가 크다 · 붙는 분말일수록 FRI 가 크다)",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    238.8,
+    293.5,
+    415.8
+   ],
+   "w": 1422,
+   "h": 1050,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.894,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p1391_rheology_results_udsh",
+   "page": 3,
+   "file": "txt_p1391_rheology_results_udsh.png",
+   "caption": "p.1391 — 겉보기 밀도 +0.05–0.1 g/mL · AIF 33.46 ↔ 35.72° · NBFE 278 ↔ 227 · FRI 1.87 ↔ 2.51 와 그 해석",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    95.2,
+    557.5,
+    294.4
+   ],
+   "w": 1423,
+   "h": 1174,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.851,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p1391_undecane_control",
+   "page": 3,
+   "file": "txt_p1391_undecane_control.png",
+   "caption": "p.1391–1392 (이어 붙임) — 티올이 없는 undecane 대조 (AIF 34.11° · NBFE 94 · FRI 4.32) 와 '마찰 · 점착이 준다' 는 정리 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    293.9,
+    557.5,
+    415.8
+   ],
+   "w": 1423,
+   "h": 1322,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      313.4,
+      293.9,
+      557.5,
+      415.8
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      49.5,
+      58.8,
+      293.5,
+      159.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p1392_chain_length",
+   "page": 4,
+   "file": "txt_p1392_chain_length.png",
+   "caption": "p.1392 — 사슬 길이 (C8 · C11 · C16) 비교와 UDSH 가 가장 낫다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    158.6,
+    293.5,
+    313.0
+   ],
+   "w": 1422,
+   "h": 924,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p1392_porosity_hardness_conductivity",
+   "page": 4,
+   "file": "txt_p1392_porosity_hardness_conductivity.png",
+   "caption": "p.1392 — Fig. 2e 기공 (11–83 % 낮음 · 1.7 ↔ 10.9 %) · 압력 절반 · 경도 24.1 ↔ 7.3 HV · 이온전도 · 전자전도 — 기공을 잰 법은 'PEEK 다이에서 눌렀다' 뿐",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    312.6,
+    293.5,
+    632.8
+   ],
+   "w": 1422,
+   "h": 1846,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.853,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p1392_fibsem_eds",
+   "page": 4,
+   "file": "txt_p1392_fibsem_eds.png",
+   "caption": "p.1392 (두 단 이어 붙임) — FIB 단면 · UDCH 는 기공 수가 맨 것과 비슷 · 티올이 꼭 필요하다는 주장 · EDS 탄소",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    666.8,
+    293.5,
+    756.6
+   ],
+   "w": 1423,
+   "h": 1930,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      49.5,
+      666.8,
+      293.5,
+      756.6
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      313.4,
+      326.4,
+      557.5,
+      568.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p1392_microct",
+   "page": 4,
+   "file": "txt_p1392_microct.png",
+   "caption": "p.1392 — microCT 기공 11.5 % ↔ 2.2 % 가 펠릿 기공 측정과 'aligns closely' · 일축 압축 · 등방 가압 언급",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    568.6,
+    557.5,
+    734.0
+   ],
+   "w": 1423,
+   "h": 986,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.85,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p1394_eis_open_circuit_32h",
+   "page": 6,
+   "file": "txt_p1394_eis_open_circuit_32h.png",
+   "caption": "p.1394 — 30 MPa 개회로 EIS · 맨 것은 32 h 뒤 단락 · UDSH 는 40 h 까지 'relatively stable'",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    216.4,
+    293.5,
+    437.0
+   ],
+   "w": 1422,
+   "h": 1292,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.853,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p1394_ccd_threshold_control",
+   "page": 6,
+   "file": "txt_p1394_ccd_threshold_control.png",
+   "caption": "p.1394 — CCD 0.8 ↔ 3.2 · 문턱 기공 10.9 % (375 MPa) ↔ 10.5 % (188 MPa) · UDSH 5 µL 를 계면에 바른 대조 0.7 · '치밀한 펠릿 덕' 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    436.6,
+    293.5,
+    756.6
+   ],
+   "w": 1423,
+   "h": 2052,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.846,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      49.5,
+      436.6,
+      293.5,
+      756.6
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      313.4,
+      146.4,
+      557.5,
+      180.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p1394_cycling_12h_4600h",
+   "page": 6,
+   "file": "txt_p1394_cycling_12h_4600h.png",
+   "caption": "p.1394 — 0.1 mA cm⁻² 12 h 단락 · 1 mA cm⁻² 즉시 단락 ↔ UDSH 4600 h · '세 자릿수 넘게' 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    179.8,
+    557.5,
+    390.6
+   ],
+   "w": 1423,
+   "h": 1238,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.853,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p1394_full_cell_xps",
+   "page": 6,
+   "file": "txt_p1394_full_cell_xps.png",
+   "caption": "p.1394 — 전체 전지 160 mAh g⁻¹ · 50 회 80 % · 순환 뒤 Li–S 증가가 비슷 → 안정성은 치밀화 덕이라는 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    313.4,
+    534.2,
+    557.5,
+    722.8
+   ],
+   "w": 1423,
+   "h": 1115,
+   "dpi": 400,
+   "src": "3. Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.851,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_S02_methods_coating_ct_hardness",
+   "page": 2,
+   "file": "txt_S02_methods_coating_ct_hardness.png",
+   "caption": "SI p.2 + p.3 첫 두 줄 (이어 붙임) — 분말 · 코팅 · 진공 80 °C 2 h · microCT 시편 (반지름 5 mm · 에폭시) · 화소 0.759 µm · 미세경도 1000 g · 기공 측정법은 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    546,
+    692
+   ],
+   "w": 2034,
+   "h": 2856,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.924,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      70,
+      70,
+      546,
+      692
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      70,
+      70,
+      546,
+      116
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_S03_methods_ft4_cell_assembly",
+   "page": 3,
+   "file": "txt_S03_methods_ft4_cell_assembly.png",
+   "caption": "SI p.3 — FT4 사전 압밀 15 kPa · 날개 속도 · 13 mm PEEK 몰드 · 대칭 전지 200 mg 375 MPa · 전체 전지 조립 · 시험 중 30 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    142.5,
+    546,
+    680
+   ],
+   "w": 2034,
+   "h": 2291,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.921,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_S04_methods_electrochemical",
+   "page": 4,
+   "file": "txt_S04_methods_electrochemical.png",
+   "caption": "SI p.4 — 반주기 0.5 h · 0.05 C 두 번 뒤 0.2 C · EIS 7 MHz–100 mHz · DC 0.2–0.8 V 각 1 h · 전도도는 100 mg 을 375 MPa 로 누른 채 · CV",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    70,
+    546,
+    506
+   ],
+   "w": 2034,
+   "h": 1868,
+   "dpi": 300,
+   "src": "3. Sup Densifying solid electrolytes through surface lubrication to mitigate shorting of solid-state batteries.pdf",
+   "blank": 0.916,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 470편 · 생성 2026-12-24
+> digest 471편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -74,7 +74,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `stomakhin2013_mpm_snow_elastoplastic` | 눈(snow) 시뮬레이션을 위한 Material Point Method — Stomakhin (ACM TOG 2013, SIGGRAPH) | MPM | 2026-06-26 | 🖼 12 |
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 
-## 접촉역학 · 소성 (DEM 이론) (108편)
+## 접촉역학 · 소성 (DEM 이론) (109편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -136,6 +136,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `li2026_insitu_em_mwcnt_contact_transport` | Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy — Li et al. (AIP Advances 2026, 16, 025311) | exp (in situ SEM 나노조작 + 2 단자 DC I–U + TEM 관찰 · 모형 · 계산 0) | 2026-12-01 | 🖼 4 |
 | `liao2025_interfacial_adhesion_li_plating_carbon_interlayer` | 탄소 인터레이어 ↔ LPSCl 계면의 박리 인성 Γ 가 anode-free 전지의 Li 석출 위치를 정한다 — lamination(제조 압착)압 100 → 400 MPa 에서 Γ 9 → 41 J m⁻² · 문턱 ≈10 J m⁻² · 180° peel + tape 소성굽힘 보정 — Liao · Zeng · Mulla · M | exp (180° peel 박리시험 + tape 소성굽힘 보정 해석 · adhesive/cohesive fa | 2026-09-23 | 🖼 17 |
 | `liu2013_wet_cohesive_particles_transverse_mixing_rotating_drum_circulation_period` | 젖은 (액체 다리) 입자의 회전 드럼 가로 혼합 DEM — 1.3 mm 같은 구 15,000–47,000 개 · 드럼 70 × 26 mm · 표면장력 0–0.093 N/m (액량 0.5 % · 원문 '이른바 Bond 수 0–약 7') × 5–35 rpm (Fr 0.001–0.05) × 충전율 30–92 % · Lacey  | DEM (in-house soft-sphere: Hertz + nonlinear viscous damping | 2026-11-24 | 🖼 75 |
+| `liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity` | 1-undecanethiol (티올) 로 코팅한 Li₆PS₅Cl 의 압밀 — 375 MPa 펠릿 기공 10.9 → 1.7 % 라고 보고했지만 그림의 평균은 2.2 % 이고, 기공을 잰 법과 진밀도를 적지 않았다 · 남은 티올 4–5 wt% 의 부피 (고체의 약 9 %) 가 기공 감소분과 맞먹어 전해질 골격이 더 촘촘해졌는 | 실험 (분체 유변 FT4 · 일축 압밀 · 미세경도 · 극저온 FIB-SEM · microCT · EIS · | 2026-12-24 | 🖼 50 |
 | `lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior` | DEM 계산 속도를 위해 입자 강성 (전단탄성률 G) 을 낮추면 벌크 거동이 어디서부터 바뀌나 — EDEM Hertz–Mindlin 3D 구 · G 10⁴–10¹¹ Pa 스윕: 구–벽 충돌 힘 ∝ G^0.40 · 접촉 시간 ∝ G^−0.40 [판독] · 50 kg 블록 낙하 벌크 강성 'linear correlation' | DEM (EDEM commercial · built-in Hertz–Mindlin with Tsuji-typ | 2026-11-12 | 🖼 40 |
 | `luding2008_cohesive_frictional_contact_models` | 점착·마찰 분말의 접촉모델 (인장 가능 LAW) — Luding (Granular Matter 2008) | DEM (contact-LAW theory) | 2026-06-26 | 🖼 5 |
 | `martinbouvard2003_dem_composite_cold_compaction` | 연질+경질 분말 혼합물의 냉간 압밀을 DEM으로 — Martin & Bouvard (Acta Materialia 2003) | DEM | 2026-06-23 | — |
