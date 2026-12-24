@@ -1,0 +1,587 @@
+figure,series,x,x_unit,y,y_unit,how
+Fig. 3,rigid mu=0.2,5.5,ms,0.007,m/s,vector path
+Fig. 3,rigid mu=0.2,5.75,ms,0.068,m/s,vector path
+Fig. 3,rigid mu=0.2,6.0,ms,0.189,m/s,vector path
+Fig. 3,rigid mu=0.2,6.25,ms,0.371,m/s,vector path
+Fig. 3,rigid mu=0.2,6.5,ms,0.614,m/s,vector path
+Fig. 3,rigid mu=0.2,6.75,ms,0.918,m/s,vector path
+Fig. 3,rigid mu=0.2,7.0,ms,1.282,m/s,vector path
+Fig. 3,rigid mu=0.2,7.25,ms,1.707,m/s,vector path
+Fig. 3,rigid mu=0.2,7.5,ms,2.193,m/s,vector path
+Fig. 3,rigid mu=0.2,7.75,ms,2.740,m/s,vector path
+Fig. 3,rigid mu=0.2,8.0,ms,3.348,m/s,vector path
+Fig. 3,rigid mu=0.2,8.25,ms,4.016,m/s,vector path
+Fig. 3,rigid mu=0.2,8.5,ms,4.745,m/s,vector path
+Fig. 3,rigid mu=0.2,8.75,ms,5.535,m/s,vector path
+Fig. 3,rigid mu=0.2,9.0,ms,6.386,m/s,vector path
+Fig. 3,rigid mu=0.2,9.25,ms,7.297,m/s,vector path
+Fig. 3,rigid mu=0.2,9.5,ms,8.270,m/s,vector path
+Fig. 3,rigid mu=0.2,9.75,ms,9.303,m/s,vector path
+Fig. 3,rigid mu=0.2,10.0,ms,10.396,m/s,vector path
+Fig. 3,rigid mu=0.2,10.25,ms,11.551,m/s,vector path
+Fig. 3,rigid mu=0.2,10.5,ms,12.766,m/s,vector path
+Fig. 3,rigid mu=0.2,10.75,ms,14.042,m/s,vector path
+Fig. 3,rigid mu=0.2,11.0,ms,15.379,m/s,vector path
+Fig. 3,rigid mu=0.2,11.25,ms,16.777,m/s,vector path
+Fig. 3,rigid mu=0.2,11.5,ms,18.235,m/s,vector path
+Fig. 3,rigid mu=0.2,11.75,ms,19.754,m/s,vector path
+Fig. 3,rigid mu=0.2,12.0,ms,21.334,m/s,vector path
+Fig. 3,rigid mu=0.2,12.25,ms,22.975,m/s,vector path
+Fig. 3,rigid mu=0.2,12.5,ms,24.676,m/s,vector path
+Fig. 3,rigid mu=0.2,12.75,ms,26.439,m/s,vector path
+Fig. 3,rigid mu=0.2,13.0,ms,28.261,m/s,vector path
+Fig. 3,rigid mu=0.2,13.25,ms,30.146,m/s,vector path
+Fig. 3,rigid mu=0.2,13.5,ms,32.090,m/s,vector path
+Fig. 3,rigid mu=0.2,13.75,ms,34.096,m/s,vector path
+Fig. 3,rigid mu=0.2,14.0,ms,36.161,m/s,vector path
+Fig. 3,MPM mu=0.2,5.0,ms,0.000,m/s,vector path
+Fig. 3,MPM mu=0.2,5.25,ms,0.001,m/s,vector path
+Fig. 3,MPM mu=0.2,5.5,ms,0.009,m/s,vector path
+Fig. 3,MPM mu=0.2,5.75,ms,0.069,m/s,vector path
+Fig. 3,MPM mu=0.2,6.0,ms,0.191,m/s,vector path
+Fig. 3,MPM mu=0.2,6.25,ms,0.373,m/s,vector path
+Fig. 3,MPM mu=0.2,6.5,ms,0.615,m/s,vector path
+Fig. 3,MPM mu=0.2,6.75,ms,0.919,m/s,vector path
+Fig. 3,MPM mu=0.2,7.0,ms,1.282,m/s,vector path
+Fig. 3,MPM mu=0.2,7.25,ms,1.722,m/s,vector path
+Fig. 3,MPM mu=0.2,7.5,ms,2.206,m/s,vector path
+Fig. 3,MPM mu=0.2,7.75,ms,2.743,m/s,vector path
+Fig. 3,MPM mu=0.2,8.0,ms,3.358,m/s,vector path
+Fig. 3,MPM mu=0.2,8.25,ms,4.020,m/s,vector path
+Fig. 3,MPM mu=0.2,8.5,ms,4.750,m/s,vector path
+Fig. 3,MPM mu=0.2,8.75,ms,5.539,m/s,vector path
+Fig. 3,MPM mu=0.2,9.0,ms,6.389,m/s,vector path
+Fig. 3,MPM mu=0.2,9.25,ms,7.298,m/s,vector path
+Fig. 3,MPM mu=0.2,9.5,ms,8.269,m/s,vector path
+Fig. 3,MPM mu=0.2,9.75,ms,9.300,m/s,vector path
+Fig. 3,MPM mu=0.2,10.0,ms,10.392,m/s,vector path
+Fig. 3,MPM mu=0.2,10.25,ms,11.546,m/s,vector path
+Fig. 3,MPM mu=0.2,10.5,ms,12.760,m/s,vector path
+Fig. 3,MPM mu=0.2,10.75,ms,14.037,m/s,vector path
+Fig. 3,MPM mu=0.2,11.0,ms,15.375,m/s,vector path
+Fig. 3,MPM mu=0.2,11.25,ms,16.773,m/s,vector path
+Fig. 3,MPM mu=0.2,11.5,ms,18.233,m/s,vector path
+Fig. 3,MPM mu=0.2,11.75,ms,19.753,m/s,vector path
+Fig. 3,MPM mu=0.2,12.0,ms,21.332,m/s,vector path
+Fig. 3,MPM mu=0.2,12.25,ms,22.971,m/s,vector path
+Fig. 3,MPM mu=0.2,12.5,ms,24.668,m/s,vector path
+Fig. 3,MPM mu=0.2,12.75,ms,26.422,m/s,vector path
+Fig. 3,MPM mu=0.2,13.0,ms,28.278,m/s,vector path
+Fig. 3,MPM mu=0.2,13.25,ms,30.156,m/s,vector path
+Fig. 3,MPM mu=0.2,13.44,ms,31.592,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,5.5,ms,0.007,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,5.75,ms,0.066,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,6.0,ms,0.183,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,6.25,ms,0.355,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,6.5,ms,0.580,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,6.75,ms,0.856,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,7.0,ms,1.181,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,7.25,ms,1.553,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,7.5,ms,1.971,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,7.75,ms,2.433,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,8.0,ms,2.937,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,8.25,ms,3.481,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,8.5,ms,4.064,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,8.75,ms,4.684,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,9.0,ms,5.341,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,9.25,ms,6.032,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,9.5,ms,6.756,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,9.75,ms,7.513,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,10.0,ms,8.301,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,10.25,ms,9.118,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,10.5,ms,9.963,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,10.75,ms,10.837,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,11.0,ms,11.736,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,11.25,ms,12.662,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,11.5,ms,13.611,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,11.75,ms,14.584,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,12.0,ms,15.580,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,12.25,ms,16.597,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,12.5,ms,17.636,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,12.75,ms,18.694,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,13.0,ms,19.772,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,13.25,ms,20.869,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,13.5,ms,21.983,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,13.75,ms,23.115,m/s,vector path
+Fig. 3,rigid mu=0.2 k*vmax=0.5,14.0,ms,24.263,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,5.0,ms,0.000,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,5.25,ms,0.001,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,5.5,ms,0.009,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,5.75,ms,0.068,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,6.0,ms,0.184,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,6.25,ms,0.356,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,6.5,ms,0.581,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,6.75,ms,0.857,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,7.0,ms,1.181,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,7.25,ms,1.565,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,7.5,ms,1.981,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,7.75,ms,2.434,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,8.0,ms,2.945,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,8.25,ms,3.486,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,8.5,ms,4.069,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,8.75,ms,4.688,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,9.0,ms,5.344,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,9.25,ms,6.034,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,9.5,ms,6.757,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,9.75,ms,7.514,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,10.0,ms,8.302,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,10.25,ms,9.121,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,10.5,ms,9.969,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,10.75,ms,10.846,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,11.0,ms,11.750,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,11.25,ms,12.680,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,11.5,ms,13.635,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,11.75,ms,14.614,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,12.0,ms,15.615,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,12.25,ms,16.637,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,12.5,ms,17.678,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,12.75,ms,18.738,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,13.0,ms,19.814,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,13.25,ms,20.921,m/s,vector path
+Fig. 3,MPM mu=0.2 k*vmax=0.5,13.44,ms,21.778,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,5.0,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,5.25,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,5.5,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,5.75,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,6.0,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,6.25,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,6.5,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,6.75,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,7.0,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,7.25,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,7.5,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,7.75,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,8.0,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,8.25,ms,-0.001,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,8.5,ms,0.005,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,8.75,ms,0.059,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,9.0,ms,0.175,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,9.25,ms,0.351,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,9.5,ms,0.588,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,9.75,ms,0.886,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,10.0,ms,1.245,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,10.25,ms,1.664,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,10.5,ms,2.144,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,10.75,ms,2.685,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,11.0,ms,3.287,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,11.25,ms,3.950,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,11.5,ms,4.673,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,11.75,ms,5.456,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,12.0,ms,6.302,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,12.25,ms,7.207,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,12.5,ms,8.173,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,12.75,ms,9.201,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,13.0,ms,10.289,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,13.25,ms,11.437,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,13.5,ms,12.647,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,13.75,ms,13.917,m/s,vector path
+Fig. 3,rigid mu=0.2 Sa=0.3N,14.0,ms,15.248,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,5.0,ms,0.001,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,5.25,ms,0.001,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,5.5,ms,0.002,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,5.75,ms,0.002,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,6.0,ms,0.002,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,6.25,ms,0.002,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,6.5,ms,0.002,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,6.75,ms,0.003,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,7.0,ms,0.003,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,7.25,ms,0.003,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,7.5,ms,0.003,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,7.75,ms,0.003,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,8.0,ms,0.005,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,8.25,ms,0.006,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,8.5,ms,0.016,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,8.75,ms,0.044,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,9.0,ms,0.147,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,9.25,ms,0.306,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,9.5,ms,0.520,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,9.75,ms,0.787,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,10.0,ms,1.142,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,10.25,ms,1.548,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,10.5,ms,2.005,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,10.75,ms,2.515,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,11.0,ms,3.089,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,11.25,ms,3.727,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,11.5,ms,4.429,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,11.75,ms,5.197,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,12.0,ms,6.031,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,12.25,ms,6.933,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,12.5,ms,7.940,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,12.75,ms,9.071,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,13.0,ms,10.328,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,13.25,ms,11.648,m/s,vector path
+Fig. 3,MPM mu=0.2 Sa=0.3N,13.44,ms,12.680,m/s,vector path
+Fig. 5,rigid mu=0.2,7.0,ms,0.00082,J,vector path
+Fig. 5,rigid mu=0.2,7.25,ms,0.00126,J,vector path
+Fig. 5,rigid mu=0.2,7.5,ms,0.00183,J,vector path
+Fig. 5,rigid mu=0.2,7.75,ms,0.00256,J,vector path
+Fig. 5,rigid mu=0.2,8.0,ms,0.00345,J,vector path
+Fig. 5,rigid mu=0.2,8.25,ms,0.00453,J,vector path
+Fig. 5,rigid mu=0.2,8.5,ms,0.00582,J,vector path
+Fig. 5,rigid mu=0.2,8.75,ms,0.00733,J,vector path
+Fig. 5,rigid mu=0.2,9.0,ms,0.00908,J,vector path
+Fig. 5,rigid mu=0.2,9.25,ms,0.01109,J,vector path
+Fig. 5,rigid mu=0.2,9.5,ms,0.01338,J,vector path
+Fig. 5,rigid mu=0.2,9.75,ms,0.01596,J,vector path
+Fig. 5,rigid mu=0.2,10.0,ms,0.01886,J,vector path
+Fig. 5,rigid mu=0.2,10.25,ms,0.02208,J,vector path
+Fig. 5,rigid mu=0.2,10.5,ms,0.02565,J,vector path
+Fig. 5,rigid mu=0.2,10.75,ms,0.02959,J,vector path
+Fig. 5,rigid mu=0.2,11.0,ms,0.03392,J,vector path
+Fig. 5,rigid mu=0.2,11.25,ms,0.03864,J,vector path
+Fig. 5,rigid mu=0.2,11.5,ms,0.04379,J,vector path
+Fig. 5,rigid mu=0.2,11.75,ms,0.04937,J,vector path
+Fig. 5,rigid mu=0.2,12.0,ms,0.05541,J,vector path
+Fig. 5,rigid mu=0.2,12.25,ms,0.06192,J,vector path
+Fig. 5,rigid mu=0.2,12.5,ms,0.06893,J,vector path
+Fig. 5,rigid mu=0.2,12.75,ms,0.07644,J,vector path
+Fig. 5,rigid mu=0.2,13.0,ms,0.08448,J,vector path
+Fig. 5,rigid mu=0.2,13.25,ms,0.09307,J,vector path
+Fig. 5,rigid mu=0.2,13.5,ms,0.10221,J,vector path
+Fig. 5,rigid mu=0.2,13.75,ms,0.11194,J,vector path
+Fig. 5,MPM mu=0.2,7.0,ms,0.00083,J,vector path
+Fig. 5,MPM mu=0.2,7.25,ms,0.00127,J,vector path
+Fig. 5,MPM mu=0.2,7.5,ms,0.00184,J,vector path
+Fig. 5,MPM mu=0.2,7.75,ms,0.00256,J,vector path
+Fig. 5,MPM mu=0.2,8.0,ms,0.00345,J,vector path
+Fig. 5,MPM mu=0.2,8.25,ms,0.00454,J,vector path
+Fig. 5,MPM mu=0.2,8.5,ms,0.00587,J,vector path
+Fig. 5,MPM mu=0.2,8.75,ms,0.00734,J,vector path
+Fig. 5,MPM mu=0.2,9.0,ms,0.00913,J,vector path
+Fig. 5,MPM mu=0.2,9.25,ms,0.01107,J,vector path
+Fig. 5,MPM mu=0.2,9.5,ms,0.01334,J,vector path
+Fig. 5,MPM mu=0.2,9.75,ms,0.01593,J,vector path
+Fig. 5,MPM mu=0.2,10.0,ms,0.01885,J,vector path
+Fig. 5,MPM mu=0.2,10.25,ms,0.02210,J,vector path
+Fig. 5,MPM mu=0.2,10.5,ms,0.02569,J,vector path
+Fig. 5,MPM mu=0.2,10.75,ms,0.02963,J,vector path
+Fig. 5,MPM mu=0.2,11.0,ms,0.03393,J,vector path
+Fig. 5,MPM mu=0.2,11.25,ms,0.03861,J,vector path
+Fig. 5,MPM mu=0.2,11.5,ms,0.04368,J,vector path
+Fig. 5,MPM mu=0.2,11.75,ms,0.04916,J,vector path
+Fig. 5,MPM mu=0.2,12.0,ms,0.05548,J,vector path
+Fig. 5,MPM mu=0.2,12.25,ms,0.06189,J,vector path
+Fig. 5,MPM mu=0.2,12.5,ms,0.06870,J,vector path
+Fig. 5,MPM mu=0.2,12.75,ms,0.07655,J,vector path
+Fig. 5,MPM mu=0.2,13.0,ms,0.08430,J,vector path
+Fig. 5,MPM mu=0.2,13.25,ms,0.09304,J,vector path
+Fig. 5,MPM mu=0.2,13.44,ms,0.10023,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,7.0,ms,0.00082,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,7.25,ms,0.00126,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,7.5,ms,0.00185,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,7.75,ms,0.00261,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,8.0,ms,0.00357,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,8.25,ms,0.00475,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,8.5,ms,0.00619,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,8.75,ms,0.00792,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,9.0,ms,0.00998,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,9.25,ms,0.01240,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,9.5,ms,0.01523,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,9.75,ms,0.01851,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,10.0,ms,0.02229,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,10.25,ms,0.02661,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,10.5,ms,0.03153,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,10.75,ms,0.03711,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,11.0,ms,0.04339,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,11.25,ms,0.05043,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,11.5,ms,0.05831,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,11.75,ms,0.06707,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,12.0,ms,0.07679,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,12.25,ms,0.08754,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,12.5,ms,0.09938,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,12.75,ms,0.11239,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,13.0,ms,0.12665,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,13.25,ms,0.14222,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,13.5,ms,0.15920,J,vector path
+Fig. 5,rigid mu=0.2 k*vmax=0.5,13.75,ms,0.17764,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,7.0,ms,0.00081,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,7.25,ms,0.00124,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,7.5,ms,0.00183,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,7.75,ms,0.00258,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,8.0,ms,0.00355,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,8.25,ms,0.00474,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,8.5,ms,0.00619,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,8.75,ms,0.00793,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,9.0,ms,0.00999,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,9.25,ms,0.01242,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,9.5,ms,0.01526,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,9.75,ms,0.01854,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,10.0,ms,0.02216,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,10.25,ms,0.02652,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,10.5,ms,0.03142,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,10.75,ms,0.03670,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,11.0,ms,0.04306,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,11.25,ms,0.05019,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,11.5,ms,0.05796,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,11.75,ms,0.06625,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,12.0,ms,0.07641,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,12.25,ms,0.08713,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,12.5,ms,0.09865,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,12.75,ms,0.11150,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,13.0,ms,0.12594,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,13.25,ms,0.14138,J,vector path
+Fig. 5,MPM mu=0.2 k*vmax=0.5,13.44,ms,0.15361,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,8.5,ms,0.00001,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,8.75,ms,0.00003,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,9.0,ms,0.00011,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,9.25,ms,0.00030,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,9.5,ms,0.00064,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,9.75,ms,0.00118,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,10.0,ms,0.00196,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,10.25,ms,0.00302,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,10.5,ms,0.00442,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,10.75,ms,0.00619,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,11.0,ms,0.00839,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,11.25,ms,0.01104,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,11.5,ms,0.01421,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,11.75,ms,0.01793,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,12.0,ms,0.02224,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,12.25,ms,0.02721,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,12.5,ms,0.03285,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,12.75,ms,0.03924,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,13.0,ms,0.04640,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,13.25,ms,0.05438,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,13.5,ms,0.06323,J,vector path
+Fig. 5,rigid mu=0.2 Sa=0.3N,13.75,ms,0.07298,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,7.0,ms,0.00001,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,7.25,ms,0.00001,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,7.5,ms,0.00001,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,7.75,ms,0.00001,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,8.0,ms,0.00001,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,8.25,ms,-0.00003,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,8.5,ms,-0.00005,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,8.75,ms,-0.00004,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,9.0,ms,0.00005,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,9.25,ms,0.00023,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,9.5,ms,0.00055,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,9.75,ms,0.00104,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,10.0,ms,0.00176,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,10.25,ms,0.00275,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,10.5,ms,0.00405,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,10.75,ms,0.00574,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,11.0,ms,0.00784,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,11.25,ms,0.01041,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,11.5,ms,0.01348,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,11.75,ms,0.01709,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,12.0,ms,0.02123,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,12.25,ms,0.02591,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,12.5,ms,0.03113,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,12.75,ms,0.03687,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,13.0,ms,0.04309,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,13.25,ms,0.05013,J,vector path
+Fig. 5,MPM mu=0.2 Sa=0.3N,13.44,ms,0.05576,J,vector path
+Fig. 4,rigid mus=mud=0.2,6.0,ms,0.1894,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.1,ms,0.2550,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.2,ms,0.3302,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.3,ms,0.4153,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.4,ms,0.5100,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.5,ms,0.6144,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.6,ms,0.7286,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.7,ms,0.8525,m/s,vector path
+Fig. 4,rigid mus=mud=0.2,6.8,ms,0.9861,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.0,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.1,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.2,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.3,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.4,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.5,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.6,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.7,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.8,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,6.9,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.0,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.1,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.2,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.3,ms,-0.0000,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.4,ms,0.0160,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.5,ms,0.2177,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.6,ms,0.4291,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.7,ms,0.6502,m/s,vector path
+Fig. 4,rigid mus=0.4 mud=0.2,7.8,ms,0.8811,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.4,ms,0.0000,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.5,ms,0.0057,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.6,ms,0.0210,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.7,ms,0.0461,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.8,ms,0.0810,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.9,ms,0.1255,m/s,vector path
+Fig. 4,rigid mus=mud=0.4,7.99,ms,0.1739,m/s,vector path
+Fig. 4,MPM vhalf=0,6.0,ms,0.0017,m/s,vector path
+Fig. 4,MPM vhalf=0,6.1,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0,6.2,ms,0.0013,m/s,vector path
+Fig. 4,MPM vhalf=0,6.3,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0,6.4,ms,0.0022,m/s,vector path
+Fig. 4,MPM vhalf=0,6.5,ms,0.0097,m/s,vector path
+Fig. 4,MPM vhalf=0,6.6,ms,0.0905,m/s,vector path
+Fig. 4,MPM vhalf=0,6.7,ms,0.2140,m/s,vector path
+Fig. 4,MPM vhalf=0,6.8,ms,0.3472,m/s,vector path
+Fig. 4,MPM vhalf=0,6.9,ms,0.4904,m/s,vector path
+Fig. 4,MPM vhalf=0,7.0,ms,0.6437,m/s,vector path
+Fig. 4,MPM vhalf=0,7.1,ms,0.8068,m/s,vector path
+Fig. 4,MPM vhalf=0,7.2,ms,0.9785,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.0,ms,0.0023,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.1,ms,0.0014,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.2,ms,0.0006,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.3,ms,0.0013,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.4,ms,0.0069,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.5,ms,0.0050,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.6,ms,0.0005,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.7,ms,0.0009,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.8,ms,0.0044,m/s,vector path
+Fig. 4,MPM vhalf=0.02,6.9,ms,0.0625,m/s,vector path
+Fig. 4,MPM vhalf=0.02,7.0,ms,0.1875,m/s,vector path
+Fig. 4,MPM vhalf=0.02,7.1,ms,0.3358,m/s,vector path
+Fig. 4,MPM vhalf=0.02,7.2,ms,0.4994,m/s,vector path
+Fig. 4,MPM vhalf=0.02,7.3,ms,0.6745,m/s,vector path
+Fig. 4,MPM vhalf=0.02,7.4,ms,0.8601,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.0,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.1,ms,0.0014,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.2,ms,-0.0001,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.3,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.4,ms,0.0033,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.5,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.6,ms,0.0004,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.7,ms,0.0014,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.8,ms,0.0039,m/s,vector path
+Fig. 4,MPM vhalf=0.05,6.9,ms,0.0023,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.0,ms,0.0007,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.1,ms,0.0017,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.2,ms,0.0042,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.3,ms,0.0151,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.4,ms,0.1111,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.5,ms,0.2683,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.6,ms,0.4563,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.7,ms,0.6602,m/s,vector path
+Fig. 4,MPM vhalf=0.05,7.8,ms,0.8792,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.0,ms,0.0028,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.1,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.2,ms,0.0003,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.3,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.4,ms,0.0029,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.5,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.6,ms,0.0010,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.7,ms,0.0024,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.8,ms,0.0025,m/s,vector path
+Fig. 4,MPM vhalf=0.1,6.9,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.0,ms,0.0017,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.1,ms,0.0019,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.2,ms,0.0034,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.3,ms,0.0035,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.4,ms,0.0072,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.5,ms,0.0515,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.6,ms,0.1673,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.7,ms,0.3306,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.8,ms,0.5231,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.9,ms,0.7369,m/s,vector path
+Fig. 4,MPM vhalf=0.1,7.99,ms,0.9429,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.0,ms,0.0028,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.1,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.2,ms,0.0004,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.3,ms,0.0014,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.4,ms,0.0030,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.5,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.6,ms,0.0007,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.7,ms,0.0018,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.8,ms,0.0033,m/s,vector path
+Fig. 4,MPM vhalf=0.2,6.9,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.0,ms,0.0011,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.1,ms,0.0019,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.2,ms,0.0038,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.3,ms,0.0034,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.4,ms,0.0029,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.5,ms,0.0146,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.6,ms,0.0592,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.7,ms,0.1503,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.8,ms,0.2866,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.9,ms,0.4583,m/s,vector path
+Fig. 4,MPM vhalf=0.2,7.99,ms,0.6354,m/s,vector path
+Fig. 4,MPM vhalf=1,6.0,ms,0.0028,m/s,vector path
+Fig. 4,MPM vhalf=1,6.1,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=1,6.2,ms,0.0004,m/s,vector path
+Fig. 4,MPM vhalf=1,6.3,ms,0.0014,m/s,vector path
+Fig. 4,MPM vhalf=1,6.4,ms,0.0030,m/s,vector path
+Fig. 4,MPM vhalf=1,6.5,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=1,6.6,ms,0.0007,m/s,vector path
+Fig. 4,MPM vhalf=1,6.7,ms,0.0018,m/s,vector path
+Fig. 4,MPM vhalf=1,6.8,ms,0.0033,m/s,vector path
+Fig. 4,MPM vhalf=1,6.9,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=1,7.0,ms,0.0011,m/s,vector path
+Fig. 4,MPM vhalf=1,7.1,ms,0.0019,m/s,vector path
+Fig. 4,MPM vhalf=1,7.2,ms,0.0038,m/s,vector path
+Fig. 4,MPM vhalf=1,7.3,ms,0.0033,m/s,vector path
+Fig. 4,MPM vhalf=1,7.4,ms,0.0026,m/s,vector path
+Fig. 4,MPM vhalf=1,7.5,ms,0.0086,m/s,vector path
+Fig. 4,MPM vhalf=1,7.6,ms,0.0272,m/s,vector path
+Fig. 4,MPM vhalf=1,7.7,ms,0.0600,m/s,vector path
+Fig. 4,MPM vhalf=1,7.8,ms,0.1099,m/s,vector path
+Fig. 4,MPM vhalf=1,7.9,ms,0.1790,m/s,vector path
+Fig. 4,MPM vhalf=1,7.99,ms,0.2586,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.0,ms,0.0028,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.1,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.2,ms,0.0003,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.3,ms,0.0015,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.4,ms,0.0029,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.5,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.6,ms,0.0007,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.7,ms,0.0018,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.8,ms,0.0032,m/s,vector path
+Fig. 4,MPM vhalf=1000,6.9,ms,0.0023,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.0,ms,0.0010,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.1,ms,0.0021,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.2,ms,0.0038,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.3,ms,0.0032,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.4,ms,0.0025,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.5,ms,0.0079,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.6,ms,0.0234,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.7,ms,0.0485,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.8,ms,0.0834,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.9,ms,0.1278,m/s,vector path
+Fig. 4,MPM vhalf=1000,7.99,ms,0.1759,m/s,vector path
+Fig. 7,1st order,0.010,CFL factor C,1.523,mJ,marker centre
+Fig. 7,2nd order,0.010,CFL factor C,1.484,mJ,marker centre
+Fig. 7,1st order,0.020,CFL factor C,1.553,mJ,marker centre
+Fig. 7,2nd order,0.020,CFL factor C,1.474,mJ,marker centre
+Fig. 7,1st order,0.050,CFL factor C,1.668,mJ,marker centre
+Fig. 7,2nd order,0.050,CFL factor C,1.456,mJ,marker centre
+Fig. 7,1st order,0.100,CFL factor C,1.883,mJ,marker centre
+Fig. 7,2nd order,0.100,CFL factor C,1.471,mJ,marker centre
+Fig. 7,1st order,0.200,CFL factor C,2.191,mJ,marker centre
+Fig. 7,2nd order,0.200,CFL factor C,1.464,mJ,marker centre
+Fig. 7,1st order,0.300,CFL factor C,2.109,mJ,marker centre
+Fig. 7,2nd order,0.300,CFL factor C,1.317,mJ,marker centre
+Fig. 7,1st order,0.400,CFL factor C,2.140,mJ,marker centre
+Fig. 7,2nd order,0.400,CFL factor C,1.299,mJ,marker centre
+Fig. 7,1st order,0.500,CFL factor C,2.398,mJ,marker centre
+Fig. 7,2nd order,0.500,CFL factor C,1.394,mJ,marker centre
+Fig. 7,1st order,0.600,CFL factor C,2.725,mJ,marker centre
+Fig. 7,2nd order,0.600,CFL factor C,1.560,mJ,marker centre
+Fig. 7,1st order,0.700,CFL factor C,3.048,mJ,marker centre
+Fig. 7,2nd order,0.700,CFL factor C,1.683,mJ,marker centre
+Fig. 7,1st order,0.800,CFL factor C,3.452,mJ,marker centre
+Fig. 7,2nd order,0.800,CFL factor C,1.884,mJ,marker centre
+Fig. 7,1st order,0.900,CFL factor C,3.704,mJ,marker centre
+Fig. 7,2nd order,0.900,CFL factor C,1.982,mJ,marker centre
+Fig. 7,1st order,1.000,CFL factor C,3.772,mJ,marker centre
+Fig. 7,2nd order,1.000,CFL factor C,2.005,mJ,marker centre
+Fig. 9,1st order,0.0020,CFL factor C,0.4980,mJ,marker centre
+Fig. 9,2nd order,0.0020,CFL factor C,0.5040,mJ,marker centre
+Fig. 9,1st order,0.0050,CFL factor C,0.5110,mJ,marker centre
+Fig. 9,2nd order,0.0050,CFL factor C,0.5239,mJ,marker centre
+Fig. 9,1st order,0.0100,CFL factor C,0.5310,mJ,marker centre
+Fig. 9,2nd order,0.0100,CFL factor C,0.5148,mJ,marker centre
+Fig. 9,1st order,0.0200,CFL factor C,0.5570,mJ,marker centre
+Fig. 9,2nd order,0.0200,CFL factor C,0.5350,mJ,marker centre
+Fig. 9,1st order,0.0500,CFL factor C,0.6460,mJ,marker centre
+Fig. 9,2nd order,0.0500,CFL factor C,0.5700,mJ,marker centre
+Fig. 9,1st order,0.1000,CFL factor C,0.8090,mJ,marker centre
+Fig. 9,2nd order,0.1000,CFL factor C,0.6660,mJ,marker centre
+Fig. 9,1st order,0.2000,CFL factor C,1.3500,mJ,marker centre
+Fig. 9,2nd order,0.2000,CFL factor C,1.1180,mJ,marker centre
+Fig. 8,HMX area fraction,,,80.9,%,embedded raster 626x626 sampled at 120x120
+Fig. 8,binder area fraction,,,19.1,%,embedded raster 626x626 sampled at 120x120
+Fig. 8,grey levels of HMX,,,4,count,embedded raster 626x626 sampled at 120x120
+Fig. 8,connected same-grey regions (>=6 points),,,55,count,embedded raster 626x626 sampled at 120x120
+Fig. 8,regions not touching the wall,,,39,count,embedded raster 626x626 sampled at 120x120
+Fig. 8,median short axis of those,,,15,um,embedded raster 626x626 sampled at 120x120
+Fig. 8,largest short axis of those,,,58,um,embedded raster 626x626 sampled at 120x120
+Fig. 8,nodes with >=2 materials (linear support; walls excluded),,,39.6,% of 3721,embedded raster 626x626 sampled at 120x120
+Fig. 8,of those with >=3 materials,,,24.4,%,embedded raster 626x626 sampled at 120x120

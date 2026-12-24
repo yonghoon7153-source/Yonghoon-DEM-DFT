@@ -6652,5 +6652,12 @@
   "pdfs": [
    "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf"
   ]
+ },
+ "nairn2018_mpm_generalized_contact_adhesion_frictional_heating": {
+  "figures": 84,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf"
+  ]
  }
 }
