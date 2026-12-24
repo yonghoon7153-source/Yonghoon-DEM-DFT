@@ -3,7 +3,7 @@ title: lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확�
 date: 2026-12-23
 updated: 2026-12-24
 tags: [wsl, disk, handoff, dem, lab]
-status: ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → 293.0 GB · C 드라이브 남은 곳 146 → 393 GB) · 남은 것 = ~/dd 정리 하나 (§7)
+status: ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → 293.0 GB · C 드라이브 남은 곳 146 → 393 GB) · ~/dd 도 12-24 오후에 지움 (§7) — 남은 것 없음
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -173,7 +173,7 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 
    '다른 로컬 가지' 와 'stash' 밑이 비어 있고 맨 끝 두 줄의 지문이 같으면 폴더를 지워도 된다. → ✅ 12-24 오후 화면이 그랬다.
 
-   **지우는 줄** — 12-24 15:21 첫 줄은 지우지 않고 멈췄다: 딸린 작업 폴더는 없었고, git 이 안 보는 실행 로그 (`bms-balancing/out/…/*.log`) 가 남아 있었다. 그래서 git 에 없는 파일을 전부 (잠금 파일 · JSON 까지) `~/work/dd_keep/dd_left.tar.gz` 로 묶고, 묶은 것을 원본과 대조한 뒤에만 지운다. 파이썬 가상환경 (`.venv`) 둘과 파이썬 캐시는 묶지 않고 같이 지운다. 남길 파일이 1,000 MB 를 넘거나 묶기가 안 되면 지우지 않는다 (가짜 홈에서 일곱 경우 시험): <!-- lint-skip-path -->
+   **지우는 줄** — 12-24 15:21 첫 줄은 지우지 않고 멈췄다: 딸린 작업 폴더는 없었고, git 이 안 보는 실행 로그 (`bms-balancing/out/…/*.log`) 가 남아 있었다. 그래서 git 에 없는 파일을 전부 (잠금 파일 · JSON 까지) `~/work/dd_keep/dd_left.tar.gz` 로 묶고, 묶은 것을 원본과 대조한 뒤에만 지운다. 파이썬 가상환경 (`.venv`) 둘과 파이썬 캐시는 묶지 않고 같이 지운다. 남길 파일이 1,000 MB 를 넘거나 묶기가 안 되면 지우지 않는다 (가짜 홈에서 일곱 경우 시험). → ✅ **12-24 15:34 지움**: 남긴 파일 231 개 · 18 MB → `~/work/dd_keep/dd_left.tar.gz` 14 MB. <!-- lint-skip-path -->
 
 ```bash
 ( set -o pipefail; cd ~/dd || exit; K=~/work/dd_keep; L=$K/dd_left.list; Z=$K/dd_left.tar.gz; mkdir -p $K; git ls-files -z --others | grep -zvE '(^|/)(\.venv|__pycache__|\.pytest_cache|\.ruff_cache|\.mypy_cache)/' > $L; N=$(tr -cd '\0' < $L | wc -c); MB=$(du -cm --files0-from=$L | tail -n 1 | cut -f1); echo "git 에 없는 파일 $N 개 · $MB MB"; if [ "$MB" -gt 1000 ]; then du -am --files0-from=$L | sort -rn | head -15; echo "⛔ 안 지웠다 — 남길 파일이 크다 · 화면을 보내 주세요"; elif tar -czf $Z --null -T $L && tar -dzf $Z && [ "$(tar -tzf $Z | wc -l)" -ge "$N" ]; then cd ~ && rm -rf ~/dd && echo "✅ 지웠다 — 남긴 파일은 ~/work/dd_keep/dd_left.tar.gz ($(du -h $Z | cut -f1))"; else echo "⛔ 안 지웠다 — 묶기가 안 됐다 · 화면을 보내 주세요"; fi )
