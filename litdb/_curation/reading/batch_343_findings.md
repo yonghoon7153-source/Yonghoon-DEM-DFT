@@ -55,7 +55,7 @@
 
 ## m — 받아들일 통찰
 
-- [m] `zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon` (Zhou 2025 *Nano Lett.*) | 두께를 바꿔 계면을 빼는 DC 층 저항 측정은 '층 저항 ÷ 셀 저항' 몫을 먼저 본다 — 이 논문 KB 는 60 µm 층 하나 0.25 Ω · 셀 ≈91 Ω 의 0.55 % 이고 기울기가 한 자리 유효숫자 (0.5) 라 σ 가 16.4–20.1 mS/cm 로 흔들린다 | 흐름 밖: 탄소 중간층 · 혼합 전도체 수송 측정 설계 | SI p.5–6 · Fig. S11 a · 카드 §6b · §8 ② | [판독 · 카드 산술] | 셀 수 [미확인]
+- [m] `zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon` (Zhou 2025 *Nano Lett.*) | 두께를 바꿔 계면을 빼는 DC 층 저항 측정은 '층 저항 ÷ 셀 저항' 몫을 먼저 본다 — 이 논문 KB 는 60 µm 층 하나 0.25 Ω · 셀 ≈91 Ω 의 0.55 % 이고 기울기가 한 자리 유효숫자 (0.5) 라 반올림만으로도 σ 가 16.4–20.1 mS/cm 로 흔들리고, 점 하나의 오차 (≈±2.5 Ω) 는 두께 신호 (1 Ω) 보다 크다 | 흐름 밖: 탄소 중간층 · 혼합 전도체 수송 측정 설계 | SI p.5–6 · Fig. S11 a · 카드 §6b · §8 ② | [판독 · 카드 산술] | 셀 수 [미확인]
 - [m] `zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon` | 장벽 ↔ 활성화 에너지 일치를 기전 근거로 쓰려면 대조군 Ea 와 층간 장벽을 같이 놓는다 — 같은 Table S3 에서 흑연도 0.165 eV (KB 0.173 · SP 0.147) 라 층간 (0.44) 은 배제되지만 KB 고유의 길은 못 가린다 | 흐름 밖: 계산–실험 대조 보고 | p.3 · Table S3 · 카드 §8 ① | [카드 산술] | 세 탄소 모두 다공 압분체 유효값
 - [m] `zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon` | 판 위 흡착 원자 NEB 의 '덮임' 은 셀 크기 이름이라 na = 1 판으로 줄어드는 자리에서 장벽이 계단처럼 떨어지면 주기 상 효과와 갈라야 한다 (1/24 2 × 2 ≈0.22 → 1/18 1 × 3 ≈0.15–0.16 eV) | 흐름 밖: 탄소 면 · 계면 Li 이동 DFT 설계 | Fig. 2 c · SI p.7 · 카드 §8 ③ | [판독 · 카드 해석] | 셀 크기 수렴 시험 없음
 - [m] `zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon` | 비대칭 NEB 의 라벨이 어느 끝에서 잰 장벽인지 밝힌다 — Fig. S8 라벨 270 · 331 meV 는 봉우리 ≈205 · ≈268 meV + 끝점 낮아짐 ≈62–65 meV | 흐름 밖: NEB 보고 방식 | SI p.15 · 카드 §5b · §8 ⑥ | [판독] | —
@@ -70,4 +70,4 @@
 
 ## 카드 문제
 
-없음 (원문 문제 15 건은 카드 §8 에 적음)
+없음 (원문 문제 16 건은 카드 §8 에 적음 · 17 줄 중 ⑤ 는 문제 아님)
