@@ -781,6 +781,12 @@ def _selftest():
                                    ('oom', (3, 'failed'), '메모리'), ('error', (3, 'failed'), 'QE 오류')):
             r = judge_scf(ctx, cells['Zr4b'], [('scf.out', mk('SCF_Zr4b', mode))])
             chk(r[:2] == want and needle in r[2], f'③ 음성: SCF {mode} → {want[0]} {want[1]}')
+        chk(judge_scf(ctx, cells['Zr4b'], [('scf.out', mk('SCF_Zr4b', 'noconv'))])[2] == 'SCF 미수렴'
+            and judge_scf(ctx, cells['undoped'], [('scf.out', good['SCF_Se'])])[2].startswith('원자 목록이 입력과 다르다')
+            and judge_scf(ctx, dict(cells['Zr4b'], cell_A=np.asarray(cells['Zr4b']['cell_A'], float) * 1.001), [('scf.out', good['SCF_Zr4b'])])[2] == '셀이 입력과 다르다',
+            '③ 음성: 미수렴 · 다른 원자 목록 (원자 수는 같다) · 0.1 % 다른 셀은 저마다 그 이유로 걸린다')
+        e = edge_at_gamma(good['SCF_undoped'], plan['jobs']['SCF_undoped']['nelec'])
+        chk(abs(e[0]) < 1e-9 and abs(e[1] - FAKE_GAP['undoped']) < 1e-9, '③ Γ 점에서 찬 띠의 꼭대기와 빈 띠의 바닥을 집는다')
         for mode, want, needle in (('nogpu', (0, 'failed'), 'GPU 줄 없음'), ('version', (0, 'failed'), '봉인'), ('smear', (0, 'failed'), '고정 점유'), ('few', (0, 'failed'), 'nbnd'),
                                    ('gshift', (0, 'failed'), 'Γ 점의 띠'), ('otherdir', (0, 'failed'), '계보'), ('badk', (0, 'failed'), 'k점'), ('crash', (3, 'failed'), '끝 표시 없이'),
                                    ('oom', (3, 'failed'), '메모리'), ('error', (3, 'failed'), 'QE 오류')):
@@ -877,6 +883,25 @@ def _selftest():
         chk(broken(lambda r_: js_edit(gp(r_), lambda d_: d_['cells']['CuI']['gap'].update(value=9.0)), '올라온 기록과 다르다')
             and broken(lambda r_: js_edit(gp(r_), lambda d_: d_.update(plan_sha256='0' * 64)), '다른 봉인 · 계획') and broken(lambda r_: os.unlink(os.path.join(r_, 'jobs', 'se', 'scf.out.gz')), '읽은 출력이 아니다'),
             '⑥ 음성: 올라온 띠틈 기록 · 계획 해시 · 빠진 출력을 알아챈다')
+
+        def other_plan(r_):     # 스스로는 앞뒤가 맞는데 저장소의 계획이 아닌 묶음
+            js_edit(os.path.join(r_, 'gap_plan.json'), lambda d_: d_['rules'].update(E_TOL_EV='1.0'))
+            h_ = F.canon_sha(D._read_json(os.path.join(r_, 'gap_plan.json')))
+            js_edit(os.path.join(r_, 'gap_meta.json'), lambda d_: d_.update(plan_sha256=h_))
+            js_edit(gp(r_), lambda d_: d_.update(plan_sha256=h_))
+            jl = os.path.join(r_, 'jobs.jsonl')
+            open(jl + '.n', 'w', encoding='utf-8').write(open(jl, encoding='utf-8').read().replace(sha, h_))
+            os.replace(jl + '.n', jl)
+
+        def cpu_out(r_):        # 기록 (지문까지) 은 ok 라는데 출력은 CPU 로 돈 것
+            f_ = os.path.join(r_, 'jobs', 'se', 'scf.out.gz')
+            h0 = D._sha_txt(gzip.open(f_, 'rt', encoding='utf-8').read())
+            gz_edit(f_, 'GPU acceleration is ACTIVE', 'GPU acceleration is off')
+            jl = os.path.join(r_, 'jobs.jsonl')
+            s_ = open(jl, encoding='utf-8').read()
+            assert h0 in s_
+            open(jl, 'w', encoding='utf-8').write(s_.replace(h0, D._sha_txt(gzip.open(f_, 'rt', encoding='utf-8').read())))
+        chk(broken(other_plan, '다시 만든 계획과 다르다') and broken(cpu_out, '기준을 못 채운다'), '⑥ 음성: 저장소의 것이 아닌 계획 · 기록은 ok 인데 다시 읽으면 기준 밖인 출력')
         # ⑦ 밀도 · 끊김 · 실패
         R3 = os.path.join(tmp, 'run3')
         init_run(ctx, cells, plan, R3)
@@ -897,11 +922,25 @@ def _selftest():
         end = drive(R3, 'e4g_zr4b.scf=off,e4g_cui.scf=nodens')
         jb = load_jobs(ctx, meta, R3)
         chk(end == {'JOB': ''} and jb['SCF_Zr4b']['state'] == jb['SCF_CuI']['state'] == 'failed' and '밀도 파일을 남기지' in jb['SCF_CuI']['reason'] and 'NSCF_Zr4b' not in jb and 'NSCF_Se' in jb
-            and stops(lambda: collect(ctx, meta, pl, R3, quiet), '못 읽은 셀 Zr4b, CuI') and os.path.isfile(os.path.join(R3, 'gap_collect', 'e4_gap.json')) and '실패 2' in verdict(R3),
+            and stops(lambda: collect(ctx, meta, pl, R3, quiet), '못 읽은 셀 Zr4b, CuI') and os.path.isfile(os.path.join(R3, 'gap_collect', 'e4_gap.json')) and '실패 2' in verdict(R3)
+            and '기준 채움' not in verdict(R3),
             '⑦ SCF 가 실패한 셀은 nscf 를 건너뛰고 나머지는 돈다 · 회수 묶음을 쓴 뒤 멈춘다')
         R4 = os.path.join(tmp, 'run4')
         init_run(ctx, cells, plan, R4)
         chk(stops(lambda: collect(ctx, load_run(ctx, R4)[0], pl, R4, quiet), '아직 안 돈'), '⑦ 음성: 안 돈 잡이 있으면 회수하지 않는다')
+        pp = sorted(glob.glob(os.path.join(R4, 'jobs', 'pseudo', '*')))[0]
+        keep_pp, keep_pl = open(pp, 'rb').read(), open(os.path.join(R4, 'gap_plan.json'), encoding='utf-8').read()
+        os.unlink(pp)
+        open(pp, 'wb').write(keep_pp + b' ')
+        c1 = stops(lambda: drive(R4), '봉인과 다르다')
+        open(pp, 'wb').write(keep_pp)
+        js_edit(os.path.join(R4, 'gap_plan.json'), lambda d_: d_['rules'].update(E_TOL_EV='1.0'))
+        c2 = stops(lambda: load_run(ctx, R4), 'init 때와 다르다')
+        open(os.path.join(R4, 'gap_plan.json'), 'w', encoding='utf-8').write(keep_pl)
+        os.makedirs(os.path.join(tmp, 'run5'))
+        D.append_jsonl(os.path.join(tmp, 'run5', 'jobs.jsonl'), dict(load_jobs(ctx, meta, R)['SCF_undoped'], plan_sha256='0' * 64))
+        c3 = stops(lambda: load_jobs(ctx, meta, os.path.join(tmp, 'run5')), '이번 것이 아니거나')
+        chk(c1 and c2 and c3, '⑦ 음성: 바뀐 PP 파일 · 바뀐 폴더 계획 · 다른 계획의 잡 기록이면 멈춤')
         open(os.path.join(R4, 'jobs', 'undoped', 'scf.in'), 'a').write('\n')
         chk(stops(lambda: drive(R4), '계획과 다르다'), '⑦ 음성: 실행 폴더의 입력이 계획과 다르면 안 돌린다')
         rec = load_jobs(ctx, meta, R)['SCF_undoped']
@@ -915,6 +954,14 @@ def _selftest():
         w = D._read_json(os.path.join(tmp, 'g1.json'))
         chk(rc == [0, 2, 0, 2] and f'PLAN_SHA={sha}' in buf.getvalue() and w['schema'] == SCHEMA['g1'] and set(w['dgap']) == set(CELLS[1:]) and not re.search(r'\d\.\d', buf.getvalue()),
             '⑧ 명령줄 — 계획 · 다른 해시 2 · g1 판정 파일 · 모르는 잡 2 · 화면에 수 없음')
+        real = globals()['run_g1']
+        try:
+            globals()['run_g1'] = lambda *a_: ({'state': 'incomplete', 'why': '재료 없음'}, {}, {})
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main(['g1', '--expect-seal', ctx['seal'], '--raw', raw])
+        finally:
+            globals()['run_g1'] = real
+        chk(rc == 1, '⑧ 음성: G1 이 판정에 못 이르면 종료 1')
     finally:
         os.environ.clear()
         os.environ.update(env0)
