@@ -11,7 +11,7 @@
  "since": "2026-12-25",
  "updated": "2026-12-24",
  "논문_가지_판": "f2fafc38d",
- "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 전체를 통독한 것은 아니다.",
+ "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.",
  "items": [
   {
    "id": "gap.fixed_nscf",

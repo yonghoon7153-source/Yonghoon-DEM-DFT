@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄"
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, runbook]
-status: 앞 여섯 종의 제출 줄 준비됨 (사용자가 붙인다) · 요오드 네 종은 시작 구조를 찾는 중
+status: 열 종의 제출 줄 준비됨 (사용자가 붙인다) · 앞 여섯 종은 12-24 밤에 드린 줄로도 낼 수 있었다 · 요오드 네 종을 12-25 에 더했다
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -24,17 +24,19 @@ evidenceScope: single-source
 |---|---|---|
 | zn2b_a | zn_paa2r_m · zn_paa3rr_h — 아연에 붙은 토막 둘 | 22 – 40 (넓게는 13 – 75) |
 | zn2b_b | paa2r_h · paa2r_m · paa3rr_h · zn_paa2r_h — 바인더 토막 셋과 아연에 붙은 토막 하나 | 20 – 37 (넓게는 14 – 64) |
+| zn2b_c | i3_paa2r_m · i3_paa3rr_h — 요오드 (I₃⁻) 가 붙은 토막 둘 · a 가 끝난 뒤 | 15 – 28 (넓게는 10 – 50) |
+| zn2b_d | i3_paa2r_h · i3_paa3rr_m — 요오드 (I₃⁻) 가 붙은 토막 둘 · b 가 끝난 뒤 | 15 – 27 (넓게는 10 – 49) |
 
-- 잡마다 작업 열 (Slurm 칸 스물) · 메모리 40 GB 예요. 둘이 같이 돌면 칸 마흔이고 DEM 몫 스물이 남아요. 한 번에 도는 잡은 둘을 넘지 않아요.
+- 잡마다 작업 열 (Slurm 칸 스물) · 메모리 40 GB 예요. 둘이 같이 돌면 칸 마흔이고 DEM 몫 스물이 남아요. 한 번에 도는 잡은 둘을 넘지 않아요. 넷을 다 돌리는 데는 37 – 68 시간 (넓게는 24 – 125) 으로 어림해요.
 - 어림은 `tools/zn/zn_cost.py` 의 것이고 세 배쯤 틀릴 수 있어요. 12-24 점검에서 잡 하나의 속도가 hit2 한 대와 비슷했어요.
-- 요오드가 붙은 네 종 (i3_paa2r_m · i3_paa2r_h · i3_paa3rr_m · i3_paa3rr_h) 은 시작 구조가 나오면 같은 표에 줄을 더해서 새 줄로 드려요. 위 두 잡이 돌고 있어도 돼요 — 새 잡은 앞 잡이 끝난 뒤에 저절로 시작해요.
+- 요오드가 붙은 두 잡 (c · d) 은 12-25 에 더했어요. 12-24 밤에 드린 줄로 a · b 를 이미 냈으면 새 줄은 그 둘을 건드리지 않고 c · d 만 내요. 아직 안 냈으면 새 줄 하나로 넷을 다 내요. c · d 는 앞 잡이 끝난 뒤에 저절로 시작해요.
 
 ## 제출하는 줄
 
 7 일 한도에 걸렸거나 꺼진 뒤 이어 돌릴 때도 **같은 줄**이에요. 큐에 있는 잡은 또 내지 않고, 끝난 계산은 다시 안 돌아요.
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn2_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn2_ibb.sh > $F && echo "dfff35afaaaab9d3406e80bb17e4edce7fba1b3e671feb37f74ffb63b91516e1  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn2_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn2_ibb.sh > $F && echo "1e1c6cfceea855ac66b6c48c14ff38bb483a99de6bd60605cedb6e1025d60cc6  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
 ```
 
 ## 보는 줄
@@ -45,13 +47,13 @@ watch -n 30 'bash $HOME/work/runs/zn2b_2026_12_24/watch.sh'
 
 ## 올리는 줄
 
-잡 하나가 끝날 때마다 붙여도 되고 둘 다 끝난 뒤 한 번에 붙여도 돼요. 큐에 있는 잡은 건너뛰어요. 잡마다 GitHub 아이디와 토큰을 물어요.
+잡 하나가 끝날 때마다 붙여도 되고 다 끝난 뒤 한 번에 붙여도 돼요. 큐에 있는 잡은 건너뛰어요. 잡마다 GitHub 아이디와 토큰을 물어요.
 
 ```bash
 bash $HOME/work/zn2_ibb.sh upload
 ```
 
-- 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 `db/raw/zn_step2b_2026_12_24/ibb<잡>_<시각>` 에 올려요. 계산 노드의 이름도 가려요. 결과 글은 화면에 안 찍어요.
+- 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 `db/raw/<세트>/ibb<잡>_<시각>` 에 올려요 (a · b = `zn_step2b_2026_12_24` · c · d = `zn_step2c_2026_12_25`). 계산 노드의 이름도 가려요. 결과 글은 화면에 안 찍어요.
 - 다시 붙여도 안전해요 — 같은 내용이 이미 있으면 올리지 않아요.
 
 ## 거두는 줄
@@ -77,8 +79,9 @@ bash $HOME/work/zn2_ibb.sh stop
 ## 올린 뒤 읽기 (이 저장소에서 · 첫 묶음의 판독을 커밋한 뒤에만)
 
 ```
-python3 tools/zn/zn_collect.py --unpack db/raw/zn_step2b_2026_12_24/<런> --to <새 폴더>          (잡마다)
-python3 tools/zn/zn_funnel.py read db/inputs/zn_step2b_2026_12_24 --work <푼 폴더> <푼 폴더> [--json <파일>]
+python3 tools/zn/zn_collect.py --unpack db/raw/<세트>/<런> --to <새 폴더>          (잡마다)
+python3 tools/zn/zn_funnel.py read db/inputs/zn_step2b_2026_12_24 --work <푼 a> <푼 b> [--json <파일>]
+python3 tools/zn/zn_funnel.py read db/inputs/zn_step2c_2026_12_25 --work <푼 c> <푼 d> [--json <파일>]
 ```
 
 ## 못 하는 것

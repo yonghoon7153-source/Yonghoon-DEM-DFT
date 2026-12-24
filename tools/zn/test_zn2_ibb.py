@@ -31,7 +31,8 @@ rd = lambda rel: open(os.path.join(REPO, rel), encoding="utf-8").read()
 fp = lambda t: hashlib.sha256(t.encode() if isinstance(t, str) else t).hexdigest()
 fences = lambda: [x.strip() for x in re.findall(r"^```bash\n(.*?)^```$", open(DOC, encoding="utf-8").read(), re.S | re.M)]
 table = lambda t: {f[0]: (f[1], f[2].split(), f[3]) for f in (ln.split("|") for ln in re.search(r'^T="(.*?)"$', t, re.S | re.M)[1].split("\n"))}
-KIN = table(rd(SH)); SETS = sorted({v[0] for v in KIN.values()})
+KALL = table(rd(SH)); SALL = sorted({v[0] for v in KALL.values()})
+KIN = dict(list(KALL.items())[:2]); SETS = sorted({v[0] for v in KIN.values()})      # 처음 준 두 잡 — 시험은 거의 다 이 둘만 남긴 스크립트로 한다. 그 뒤에 더한 줄은 '더하기' · '한번에' 가 본다
 FAST = [("sleep 5; for x in $N", "sleep 0.6; for x in $N"), ("sleep 2; done; stop", "sleep 0.5; done; stop")]
 
 SLURM = r'''#!@PY@
@@ -117,8 +118,16 @@ def mini(a, b, n=2):
     zf.check(b)
 
 
+def first(t):
+    """스크립트에서 더한 줄 (셋째 잡부터) 과 그 세트의 지문을 뺀 것 = 처음 준 두 잡의 꼴."""
+    rows = re.search(r'^T="(.*?)"$', t, re.S | re.M)[1]; t = t.replace(rows, "\n".join(rows.split("\n")[:2]))
+    for s in set(SALL) - set(SETS):
+        t, n = re.subn(r"\n[0-9a-f]{64}  " + re.escape(s) + "/SHA256SUMS", "", t); assert n == 1, s
+    return t
+
+
 class Ibb(t0.Home):
-    def __init__(self, T, name, patch=(), **env):
+    def __init__(self, T, name, patch=(), full=False, **env):
         super().__init__(T, name, USER="tester", **{"FAKE_ORCA_CYCLES": "1", "ZN_ORCA_TEST_HOST": "cores=76,load=151,mem=300000,disk=100", **env})
         home = self.env["HOME"]; self.M, self.R, self.A = (os.path.join(home, x) for x in ("work/Yonghoon-DEM-DFT", "work/runs/zn2b_2026_12_24", "apps")); os.makedirs(os.path.join(home, "work"))
         os.makedirs(self.A); os.rename(os.path.join(self.root, "far/apps/orca-6.1.1"), self.A + "/orca-6.1.1"); os.rename(os.path.join(self.root, "far/apps/openmpi-4.1.6"), self.A + "/openmpi-4.1.6-conda")      # 12-24 의 점검 줄이 두고 간 것
@@ -127,21 +136,28 @@ class Ibb(t0.Home):
         for n in ("sbatch", "slurmd", "squeue", "scancel", "sinfo"):
             self.exe("bin/" + n, SLURM.replace("@PY@", sys.executable).replace("@R@", self.root).replace("@NODES@", json.dumps(NODES)))
         self.flag("up")
-        t = rd(SH)
-        for a, b in [*FAST, *((a, b) for rel, a, b in patch if rel == SH)]:
-            assert t.count(a) == 1, a
-            t = t.replace(a, b)
-        for s in SETS:
-            shutil.rmtree(os.path.join(self.src, s), ignore_errors=True); mini(os.path.join(REPO, s), os.path.join(self.src, s)); t = self.swap(t, s + "/SHA256SUMS")
+        self.patch = patch
+        for s in SALL:
+            shutil.rmtree(os.path.join(self.src, s), ignore_errors=True); mini(os.path.join(REPO, s), os.path.join(self.src, s))
         for rel, a, b in patch:                                            # 변이 — 지문까지 다시 맞춰서 (지문이 아니라 그 검사가 잡는지 본다)
             if rel != SH:
                 x = open(os.path.join(self.src, rel), encoding="utf-8").read(); assert x.count(a) == 1, a
-                self.put(rel, x.replace(a, b)); t = self.swap(t, rel)
-        self.sh = t; self.put(SH, t); self.both(); self.push("with set"); f = fences(); self.line, self.watch, self.load, self.halt = f[0].replace(fp(rd(SH)), fp(t)), *f[1:]
+                self.put(rel, x.replace(a, b))
+        self.both(); self.line = self.script(full); self.push("with set"); self.watch, self.load, self.halt = fences()[1:]
         t0.sh(["git", "clone", "-q", "--filter=blob:none", "--sparse", "-b", t0.BR, "file://" + self.origin, self.M], env=self.env)
         with open(os.path.join(self.M, "README.md"), "a") as g:
             g.write("user edit\n")
         self.before = self.state()
+
+    def script(self, full):
+        """우리 스크립트 (full = 표를 다 · 아니면 처음 준 두 잡만) 를 이 가짜 저장소에 맞춰 넣는다 → 붙이는 줄."""
+        t = rd(SH) if full else first(rd(SH))
+        for a, b in [*FAST, *((a, b) for rel, a, b in self.patch if rel == SH)]:
+            assert t.count(a) == 1, a
+            t = t.replace(a, b)
+        for rel in [s + "/SHA256SUMS" for s in (SALL if full else SETS)] + sorted({rel for rel, _, _ in self.patch if rel != SH}):
+            t = self.swap(t, rel)
+        self.put(SH, t); return fences()[0].replace(fp(rd(SH)), fp(t))
 
     def swap(self, t, rel):
         t2, n = re.subn(r"[0-9a-f]{64}(?=  " + re.escape(rel) + r"\b)", t0.z.sha(os.path.join(self.src, rel)), t); assert n == 1, rel
@@ -149,7 +165,7 @@ class Ibb(t0.Home):
 
     def both(self, state="active", rat="ratified", species=None, amend1="ratified"):
         """지어낸 원장 — 카드 · 개정 1 · 개정 2."""
-        sp = species if species is not None else [x for v in KIN.values() for x in v[1]] + ["i3_later"]
+        sp = species if species is not None else [x for v in KALL.values() for x in v[1]] + ["i3_later"]
         self.put("db/governance/decisions.json", json.dumps({"decisions": [
             {"id": t0.z.DECISION, "decision_state": "active", "card_sha256": t0.z.sha(os.path.join(self.src, t0.CARD)), "ratification": {"state": "ratified"}},
             {"id": "D-2026-12-24-zn-binder-cluster-amend1", "decision_state": "active", "ratification": {"state": amend1}, "machine": {"rule": zf.RULE}},
@@ -190,7 +206,7 @@ class Ibb(t0.Home):
     def uploaded(self):
         """올린 것을 새로 받아 → 풀고 → 판독기로 읽는다: [(런 이름, 끝까지 읽힌 종들, 올린 글)]"""
         C = os.path.join(self.root, f"clone{len(os.listdir(self.root))}"); t0.sh(["git", "clone", "-q", "-b", t0.BR, "file://" + self.origin, C], env=self.env); out = []
-        for s in SETS:
+        for s in SALL:
             d = os.path.join(C, "db/raw", os.path.basename(s))
             for r in sorted(os.listdir(d)) if os.path.isdir(d) else []:
                 to = os.path.join(C, "un_" + r); t0.sh([sys.executable, "-B", os.path.join(HERE, "zn_collect.py"), "--unpack", os.path.join(d, r), "--to", to])
@@ -266,6 +282,30 @@ def t_lane(H):
     H.setenv(FAKE_ORCA_PLAN=""); H.go(); chk(H.idle() and H.end(a) and H.end(b) and open(H.root + "/order.log").read().split("\n")[2:6] == [f"start {OUR(a)}", f"end {OUR(a)}", f"start {OUR(b)}", f"end {OUR(b)}"], "같은 줄의 잡: 하나가 끝난 뒤 저절로 다음이 돈다")
 
 
+def deps(c):
+    return [y.split(":", 1)[1] for y in c if y.startswith("--dependency=afterany:")]
+
+
+def t_more(H):
+    """처음 준 줄로 낸 잡 가운데 하나는 끝났고 하나는 도는 동안, 표에 줄을 더한 새 줄을 붙인다."""
+    a, b = KIN; c, d = [x for x in KALL if x not in KIN]; one = KIN[b][1][0]; H.setenv(FAKE_ORCA_PLAN=f"{one}__A1_opt=hang"); H.go(); ok = H.until(lambda: H.end(a) and OUR(a) not in H.live() and f"{one}__A1_opt" in H.calls(), 90)
+    H.line = H.script(True); H.push("rows added"); o = H.go(); s = H.sub()
+    chk(ok and [x[2] for x in s] == [OUR(x) for x in KALL] and "맡은 종이 다 끝나 있다" in o and o.count("또 내지 않는다") == 1 and "✅ 냈다" in o and all(f"SET={KALL[x][0]}," in y and f"SPECIES={':'.join(KALL[x][1])}," in y for x, z in zip((c, d), s[2:]) for y in z if y.startswith("--export=")), "줄을 더한 뒤: 끝난 잡과 도는 잡은 그대로 두고 새 잡 둘만 제 세트 · 종으로 낸다")
+    chk([deps(x) for x in s[2:]] == [[], ["600002"]] and "앞 잡 600002 이 끝난 뒤" in o, "줄을 더한 뒤: 앞 잡이 끝난 줄은 바로 돌고, 앞 잡이 도는 줄은 그 잡을 기다린다")
+    ok = H.until(lambda: H.end(c) and OUR(c) not in H.live(), 90); s = H.screen(); q = [x for x in s.split("\n") if x.startswith("── ")]
+    chk(ok and len(q) == 4 and "큐에 없다" in q[0] and "도는 중" in q[1] and "큐에 없다" in q[2] and "기다리는 중 (Dependency)" in q[3] and H.ran(d) == set() and "⚠" not in s and all(f"[끝] {n}" in s for n in KALL[c][1]) and f"지금     {one}__A1_opt" in s, "줄을 더한 뒤: 같은 watch 줄이 네 잡을 다 보여 준다 (세트가 달라도)")
+    o = H.go(H.halt); chk(o.count("를 거뒀다") == 2 and o.count("는 큐에 없다") == 2 and open(H.root + "/scancel.log").read().split() == ["600004", "600002"] and not H.live() and H.ran(d) == set(), "거두는 줄: 더한 잡까지 뒤엣것부터 거둔다")
+    H.setenv(FAKE_ORCA_PLAN=""); H.go(); s = H.sub(); chk([x[2] for x in s[4:]] == [OUR(b), OUR(d)] and deps(s[5]) == ["600005"] and H.idle() and all(H.end(x) for x in KALL) and H.calls().count(f"{one}__A1_opt") == 2 and len(H.calls()) == len(set(H.calls())) + 1, "다시 붙이면 남은 두 잡만 차례로 이어 돈다")
+    o = H.go(H.load); up = H.uploaded(); chk(o.count("✅ 올렸다") == 4 and [d for _, d, _ in up] == [sorted(KALL[x][1]) for x in KALL] and [re.sub(r"_\d{4}_\d{6}$", "", r) for r, _, _ in up] == ["ibb" + x for x in KALL], "올리는 줄: 네 잡을 제 세트의 폴더로 올린다")
+
+
+def t_four(H):
+    """처음 준 줄을 아직 안 붙였어도 새 줄 하나로 넷이 다 돈다."""
+    L = list(KALL); o = H.go(); s = H.sub(); j = {x: str(600001 + i) for i, x in enumerate(L)}; want = [[j[y] for y in L[:i] if KALL[y][2] == KALL[x][2]] for i, x in enumerate(L)]
+    chk([x[2] for x in s] == [OUR(x) for x in L] and [deps(x) for x in s] == [[":".join(w)] if w else [] for w in want] and o.count(": 돌기 시작했다") == 2 and o.count("기다리는 중 (Dependency)") == len(L) - 2 and "⛔" not in o, "한 번에: 네 잡을 다 내고 줄마다 앞 잡만 기다리게 한다")
+    ok = H.idle(); e = open(H.root + "/order.log").read().split("\n"); chk(ok and all(H.end(x) and H.ran(x) == set(KALL[x][1]) for x in L) and all(e.index(f"start {OUR(x)}") > e.index(f"end {OUR(y)}") for x in L for y in L[:L.index(x)] if KALL[y][2] == KALL[x][2]) and len(H.calls()) == len(set(H.calls())), "한 번에: 한 번에 둘씩 끝까지 돈다 · 같은 계산을 두 번 안 한다")
+
+
 def t_queue(H):
     a, b = list(KIN)[:2]; other = lambda *n: H.flag("others", json.dumps([{"i": str(90 + i), "j": x, "T": "PENDING", "C": 20, "l": "1:00:00", "dep": []} for i, x in enumerate(n)]))
     H.flag("noqueue"); o = H.go(); chk("큐를 못 본다" in o and not H.sub() and "보내 주세요" in o, "⛔음성: 큐를 못 보면 내지 않는다"); H.unflag("noqueue")
@@ -311,6 +351,8 @@ def t_missing(H):
 
 LANE = [(SH, rd(SH)[re.search(r'^T="', rd(SH), re.M).start():].split('"')[1].split("\n")[1], re.sub(r"\|\d$", "|1", rd(SH)[re.search(r'^T="', rd(SH), re.M).start():].split('"')[1].split("\n")[1]))]      # 둘째 잡을 첫 잡과 같은 줄에
 CASES = {"보통": (t_normal,), "올리기": (t_upload,), "감시": (t_watch,), "한도": (t_limit,), "거두기": (t_stop,), "차례": (t_lane, LANE), "큐": (t_queue,), "지문": (t_pins,), "비준": (t_ledger,), "제출": (t_submit,), "다시": (t_retry,), "없는것": (t_missing,)}
+if len(KALL) > 2:
+    CASES.update({"더하기": (t_more,), "한번에": (t_four, (), True)})
 MUT = {
     "이미 큐에": (SH, 'if [ -n "$j" ]; then echo "   zn2b_$x: 이미', 'if false; then echo "   zn2b_$x: 이미', ["큐"]), "끝난 잡": (SH, 'elif [ -e "$R/$x/END.txt" ]', "elif false", ["보통"]), "큐 조회": (SH, '|| stop "squeue 조회 실패', '|| echo "squeue 조회 실패', ["큐"]),
     "지문 목록": (SH, 'ZN_PINS && for s in', "ZN_PINS; for s in", ["지문"]), "비준": (SH, '"$PYX" -B tools/zn/zn2_ibb.py gate "$s" || exit 1;', 'true "$s";', ["비준"]), "빠진 라이브러리": (SH, '[ -z "$x" ] || stop "빠진', '[ -z "$x" ] || echo "빠진', ["없는것"]), "랭크 둘": (SH, '] || stop "랭크 둘', '] || echo "랭크 둘', ["없는것"]),
@@ -318,7 +360,7 @@ MUT = {
     "올릴 때 큐": (SH, 'if [ -n "$j" ]; then echo "── zn2b_$x: 아직', 'if false; then echo "── zn2b_$x: 아직', ["감시"]), "시간 한도 알림": (SH, "*TimeLimit*|*WallDuration*)", "*Nothing*)", ["제출"]), "RETRY": (SB, '= 1 ] && echo --retry', "= 2 ] && echo --retry", ["다시"]), "잡의 지문": (SB, 'cd "$REPO" && sha256sum -c --quiet ZN_PINS ||', 'cd "$REPO" ||', ["지문"]),
     "잡의 비준": (SB, '|| { echo "⛔ 봉인이나 비준이', '|| true || { echo "⛔ 봉인이나 비준이', ["비준"]), "개정 2": (PY, 'if len(e) != 1 or e[0].get("decision_state") != "active" or (e[0].get("ratification") or {}).get("state") != "ratified":', "if len(e) != 1:", ["비준"]), "개정 2 의 종": (PY, "        if more:\n", "        if False:\n", ["비준"]),
     "노드 이름 가리기": (PY, '[(r, "<host>") for r in hit] + m0(home, user, host)', "m0(home, user, host)", ["올리기"]), "노드 이름 못 읽음": (PY, "if rc or not nodes:", "if False:", ["올리기"]), "결과 글": (PY, "            hide.append(1)\n", "            pass\n", ["올리기"]),
-    "큐를 못 봄": (PY, 'if rc and "invalid job id" not in err.lower():', "if False:", ["감시"]), "기다리는 잡의 화면": (PY, 'elif word.startswith("기다리는 중"):', "elif False:", ["감시"]), "로그의 까닭": (PY, 'for x in bad[-2:]]', "for x in []]", ["한도"]), "몫": (SL, "    n, mem = share(); lend(n, mem); use_mpi(a.mpi)\n    name", "    n, mem = share(); use_mpi(a.mpi)\n    name", ["보통"]),
+    "큐를 못 봄": (PY, 'if rc and "invalid job id" not in err.lower():', "if False:", ["감시"]), "기다리는 잡의 화면": (PY, 'elif word.startswith("기다리는 중"):', "elif False:", ["감시"]), "로그의 까닭": (PY, 'for x in bad[-2:]]', "for x in []]", ["한도"]), "줄 가르기": (SH, '[ "$(col $y 4)" = "$(col $x 4)" ] && read', '[ -n "$y" ] && read', ["한번에"]), "몫": (SL, "    n, mem = share(); lend(n, mem); use_mpi(a.mpi)\n    name", "    n, mem = share(); use_mpi(a.mpi)\n    name", ["보통"]),
 }
 
 
@@ -330,7 +372,7 @@ def run(names, patch=()):
                 continue
             H = None
             try:
-                H = Ibb(T, f"i{i}", [*patch, *(x[0] if x else [])]); f(H)
+                H = Ibb(T, f"i{i}", [*patch, *(x[0] if x else [])], full=len(x) > 1); f(H)
             except Exception as e:
                 chk(False, f"{k}: 시험이 끝까지 못 갔다 — {type(e).__name__} {str(e)[:200]}")
             finally:
@@ -364,10 +406,10 @@ def main():
     if "--case" in ARGS:
         i = ARGS.index("--case"); run([ARGS[i + 2]]); json.dump({"ok": t0.OK, "bad": t0.BAD, "screens": t0.SCREENS}, open(ARGS[i + 1], "w", encoding="utf-8")); return 1 if t0.BAD else 0
     fs, doc = fences(), rd(os.path.relpath(DOC, REPO)); pins = re.findall(r"([0-9a-f]{64})  ((?:tools|db)/[^\s\"]+)", rd(SH))
-    chk(len(fs) == 4 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 0, 0, 0] and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins) and {r for _, r in pins} >= {PY, SB, SL, *(s + "/SHA256SUMS" for s in SETS)}, "문서: 줄마다 한 줄 · 지문이 맞다 (안 맞으면 --repin)")
-    for s in SETS:
-        have = sorted(x["name"] for x in json.loads(rd(s + "/FUNNEL.json"))["species"]); chk(have == sorted(n for v in KIN.values() if v[0] == s for n in v[1]), f"세트 {os.path.basename(s)} 의 종 {len(have)} 을 잡들이 겹치지 않게 하나씩 맡는다")
-    chk(len({v[2] for v in KIN.values()}) <= 2 and all(re.search(rf"^\| zn2b_{x} \| {re.escape(' · '.join(v[1]))} ", doc, re.M) for x, v in KIN.items()), "줄은 둘뿐이다 (한 번에 칸 마흔까지) · 문서의 표가 스크립트의 표와 같다")
+    chk(len(fs) == 4 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 0, 0, 0] and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins) and {r for _, r in pins} >= {PY, SB, SL, *(s + "/SHA256SUMS" for s in SALL)}, "문서: 줄마다 한 줄 · 지문이 맞다 (안 맞으면 --repin)")
+    for s in SALL:
+        have = sorted(x["name"] for x in json.loads(rd(s + "/FUNNEL.json"))["species"]); chk(have == sorted(n for v in KALL.values() if v[0] == s for n in v[1]), f"세트 {os.path.basename(s)} 의 종 {len(have)} 을 잡들이 겹치지 않게 하나씩 맡는다")
+    chk(len({v[2] for v in KALL.values()}) <= 2 and all(re.search(rf"^\| zn2b_{x} \| {re.escape(' · '.join(v[1]))} ", doc, re.M) for x, v in KALL.items()), "줄은 둘뿐이다 (한 번에 칸 마흔까지) · 문서의 표가 스크립트의 표와 같다")
     chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 for x in (*fs, rd(SH), rd(SB))) and not re.search(r"\d+\.\d+\.\d+\.\d+|git push|pkill", doc + rd(SH) + rd(SB)), "문법 · 주소 · push · pkill 없음")
     if names:
         run(names)

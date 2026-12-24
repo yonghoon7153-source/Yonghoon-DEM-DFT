@@ -1,0 +1,1232 @@
+{
+ "schema": "zn_funnel/v1",
+ "_설명": "시작 구조와 차례의 규칙 — 결과가 아니다.",
+ "_도구": "tools/zn/zn_funnel.py",
+ "orca": "6.1.1",
+ "rule": {
+  "starts": {
+   "L": 120,
+   "ZnL": 480,
+   "I3L": 120
+  },
+  "pass": 24,
+  "sp_window_eV": 0.15,
+  "opt_min": 2,
+  "opt_max": 4,
+  "freq_window_eV": 0.05,
+  "freq_max": 2,
+  "card_top": 4,
+  "check_eV": 0.02,
+  "width_eV": 0.05,
+  "push_A": 0.3
+ },
+ "levels": {
+  "sp": "r2SCAN-3c TightSCF",
+  "opt": "r2SCAN-3c TightSCF TightOpt",
+  "fq": "r2SCAN-3c TightSCF Freq",
+  "po": "r2SCAN-3c TightSCF TightOpt",
+  "pf": "r2SCAN-3c TightSCF Freq"
+ },
+ "species": [
+  {
+   "name": "i3_paa2r_m",
+   "kind": "I3L",
+   "q": -2,
+   "env": "smd18",
+   "main": "i3",
+   "mode": "reduced",
+   "K": 120,
+   "pass": 24,
+   "tags": [
+    {
+     "tag": "A1",
+     "batch": "A",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "A2",
+     "batch": "A",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "A3",
+     "batch": "A",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "A4",
+     "batch": "A",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "A5",
+     "batch": "A",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "A6",
+     "batch": "A",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "A7",
+     "batch": "A",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "A8",
+     "batch": "A",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "A9",
+     "batch": "A",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "A10",
+     "batch": "A",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "A11",
+     "batch": "A",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "A12",
+     "batch": "A",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "A13",
+     "batch": "A",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "A14",
+     "batch": "A",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "A15",
+     "batch": "A",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "A16",
+     "batch": "A",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "A17",
+     "batch": "A",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "A18",
+     "batch": "A",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "A19",
+     "batch": "A",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "A20",
+     "batch": "A",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "A21",
+     "batch": "A",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "A22",
+     "batch": "A",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "A23",
+     "batch": "A",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "A24",
+     "batch": "A",
+     "rank": 24,
+     "same_as": null
+    },
+    {
+     "tag": "B1",
+     "batch": "B",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "B2",
+     "batch": "B",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "B3",
+     "batch": "B",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "B4",
+     "batch": "B",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "B5",
+     "batch": "B",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "B6",
+     "batch": "B",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "B7",
+     "batch": "B",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "B8",
+     "batch": "B",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "B9",
+     "batch": "B",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "B10",
+     "batch": "B",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "B11",
+     "batch": "B",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "B12",
+     "batch": "B",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "B13",
+     "batch": "B",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "B14",
+     "batch": "B",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "B15",
+     "batch": "B",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "B16",
+     "batch": "B",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "B17",
+     "batch": "B",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "B18",
+     "batch": "B",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "B19",
+     "batch": "B",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "B20",
+     "batch": "B",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "B21",
+     "batch": "B",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "B22",
+     "batch": "B",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "B23",
+     "batch": "B",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "B24",
+     "batch": "B",
+     "rank": 24,
+     "same_as": null
+    }
+   ]
+  },
+  {
+   "name": "i3_paa2r_h",
+   "kind": "I3L",
+   "q": -1,
+   "env": "smd18",
+   "main": "i3",
+   "mode": "reduced",
+   "K": 120,
+   "pass": 24,
+   "tags": [
+    {
+     "tag": "A1",
+     "batch": "A",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "A2",
+     "batch": "A",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "A3",
+     "batch": "A",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "A4",
+     "batch": "A",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "A5",
+     "batch": "A",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "A6",
+     "batch": "A",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "A7",
+     "batch": "A",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "A8",
+     "batch": "A",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "A9",
+     "batch": "A",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "A10",
+     "batch": "A",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "A11",
+     "batch": "A",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "A12",
+     "batch": "A",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "A13",
+     "batch": "A",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "A14",
+     "batch": "A",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "A15",
+     "batch": "A",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "A16",
+     "batch": "A",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "A17",
+     "batch": "A",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "A18",
+     "batch": "A",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "A19",
+     "batch": "A",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "A20",
+     "batch": "A",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "A21",
+     "batch": "A",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "A22",
+     "batch": "A",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "A23",
+     "batch": "A",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "A24",
+     "batch": "A",
+     "rank": 24,
+     "same_as": null
+    },
+    {
+     "tag": "B1",
+     "batch": "B",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "B2",
+     "batch": "B",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "B3",
+     "batch": "B",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "B4",
+     "batch": "B",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "B5",
+     "batch": "B",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "B6",
+     "batch": "B",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "B7",
+     "batch": "B",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "B8",
+     "batch": "B",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "B9",
+     "batch": "B",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "B10",
+     "batch": "B",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "B11",
+     "batch": "B",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "B12",
+     "batch": "B",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "B13",
+     "batch": "B",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "B14",
+     "batch": "B",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "B15",
+     "batch": "B",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "B16",
+     "batch": "B",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "B17",
+     "batch": "B",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "B18",
+     "batch": "B",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "B19",
+     "batch": "B",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "B20",
+     "batch": "B",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "B21",
+     "batch": "B",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "B22",
+     "batch": "B",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "B23",
+     "batch": "B",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "B24",
+     "batch": "B",
+     "rank": 24,
+     "same_as": null
+    }
+   ]
+  },
+  {
+   "name": "i3_paa3rr_m",
+   "kind": "I3L",
+   "q": -2,
+   "env": "smd18",
+   "main": "i3",
+   "mode": "reduced",
+   "K": 120,
+   "pass": 24,
+   "tags": [
+    {
+     "tag": "A1",
+     "batch": "A",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "A2",
+     "batch": "A",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "A3",
+     "batch": "A",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "A4",
+     "batch": "A",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "A5",
+     "batch": "A",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "A6",
+     "batch": "A",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "A7",
+     "batch": "A",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "A8",
+     "batch": "A",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "A9",
+     "batch": "A",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "A10",
+     "batch": "A",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "A11",
+     "batch": "A",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "A12",
+     "batch": "A",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "A13",
+     "batch": "A",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "A14",
+     "batch": "A",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "A15",
+     "batch": "A",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "A16",
+     "batch": "A",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "A17",
+     "batch": "A",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "A18",
+     "batch": "A",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "A19",
+     "batch": "A",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "A20",
+     "batch": "A",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "A21",
+     "batch": "A",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "A22",
+     "batch": "A",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "A23",
+     "batch": "A",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "A24",
+     "batch": "A",
+     "rank": 24,
+     "same_as": null
+    },
+    {
+     "tag": "B1",
+     "batch": "B",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "B2",
+     "batch": "B",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "B3",
+     "batch": "B",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "B4",
+     "batch": "B",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "B5",
+     "batch": "B",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "B6",
+     "batch": "B",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "B7",
+     "batch": "B",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "B8",
+     "batch": "B",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "B9",
+     "batch": "B",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "B10",
+     "batch": "B",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "B11",
+     "batch": "B",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "B12",
+     "batch": "B",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "B13",
+     "batch": "B",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "B14",
+     "batch": "B",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "B15",
+     "batch": "B",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "B16",
+     "batch": "B",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "B17",
+     "batch": "B",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "B18",
+     "batch": "B",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "B19",
+     "batch": "B",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "B20",
+     "batch": "B",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "B21",
+     "batch": "B",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "B22",
+     "batch": "B",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "B23",
+     "batch": "B",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "B24",
+     "batch": "B",
+     "rank": 24,
+     "same_as": null
+    }
+   ]
+  },
+  {
+   "name": "i3_paa3rr_h",
+   "kind": "I3L",
+   "q": -1,
+   "env": "smd18",
+   "main": "i3",
+   "mode": "reduced",
+   "K": 120,
+   "pass": 24,
+   "tags": [
+    {
+     "tag": "A1",
+     "batch": "A",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "A2",
+     "batch": "A",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "A3",
+     "batch": "A",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "A4",
+     "batch": "A",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "A5",
+     "batch": "A",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "A6",
+     "batch": "A",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "A7",
+     "batch": "A",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "A8",
+     "batch": "A",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "A9",
+     "batch": "A",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "A10",
+     "batch": "A",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "A11",
+     "batch": "A",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "A12",
+     "batch": "A",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "A13",
+     "batch": "A",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "A14",
+     "batch": "A",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "A15",
+     "batch": "A",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "A16",
+     "batch": "A",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "A17",
+     "batch": "A",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "A18",
+     "batch": "A",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "A19",
+     "batch": "A",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "A20",
+     "batch": "A",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "A21",
+     "batch": "A",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "A22",
+     "batch": "A",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "A23",
+     "batch": "A",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "A24",
+     "batch": "A",
+     "rank": 24,
+     "same_as": null
+    },
+    {
+     "tag": "B1",
+     "batch": "B",
+     "rank": 1,
+     "same_as": null
+    },
+    {
+     "tag": "B2",
+     "batch": "B",
+     "rank": 2,
+     "same_as": null
+    },
+    {
+     "tag": "B3",
+     "batch": "B",
+     "rank": 3,
+     "same_as": null
+    },
+    {
+     "tag": "B4",
+     "batch": "B",
+     "rank": 4,
+     "same_as": null
+    },
+    {
+     "tag": "B5",
+     "batch": "B",
+     "rank": 5,
+     "same_as": null
+    },
+    {
+     "tag": "B6",
+     "batch": "B",
+     "rank": 6,
+     "same_as": null
+    },
+    {
+     "tag": "B7",
+     "batch": "B",
+     "rank": 7,
+     "same_as": null
+    },
+    {
+     "tag": "B8",
+     "batch": "B",
+     "rank": 8,
+     "same_as": null
+    },
+    {
+     "tag": "B9",
+     "batch": "B",
+     "rank": 9,
+     "same_as": null
+    },
+    {
+     "tag": "B10",
+     "batch": "B",
+     "rank": 10,
+     "same_as": null
+    },
+    {
+     "tag": "B11",
+     "batch": "B",
+     "rank": 11,
+     "same_as": null
+    },
+    {
+     "tag": "B12",
+     "batch": "B",
+     "rank": 12,
+     "same_as": null
+    },
+    {
+     "tag": "B13",
+     "batch": "B",
+     "rank": 13,
+     "same_as": null
+    },
+    {
+     "tag": "B14",
+     "batch": "B",
+     "rank": 14,
+     "same_as": null
+    },
+    {
+     "tag": "B15",
+     "batch": "B",
+     "rank": 15,
+     "same_as": null
+    },
+    {
+     "tag": "B16",
+     "batch": "B",
+     "rank": 16,
+     "same_as": null
+    },
+    {
+     "tag": "B17",
+     "batch": "B",
+     "rank": 17,
+     "same_as": null
+    },
+    {
+     "tag": "B18",
+     "batch": "B",
+     "rank": 18,
+     "same_as": null
+    },
+    {
+     "tag": "B19",
+     "batch": "B",
+     "rank": 19,
+     "same_as": null
+    },
+    {
+     "tag": "B20",
+     "batch": "B",
+     "rank": 20,
+     "same_as": null
+    },
+    {
+     "tag": "B21",
+     "batch": "B",
+     "rank": 21,
+     "same_as": null
+    },
+    {
+     "tag": "B22",
+     "batch": "B",
+     "rank": 22,
+     "same_as": null
+    },
+    {
+     "tag": "B23",
+     "batch": "B",
+     "rank": 23,
+     "same_as": null
+    },
+    {
+     "tag": "B24",
+     "batch": "B",
+     "rank": 24,
+     "same_as": null
+    }
+   ]
+  }
+ ]
+}

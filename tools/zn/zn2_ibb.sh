@@ -13,7 +13,9 @@ O=$A/orca-6.1.1/orca; P=$A/openmpi-4.1.6-conda; CARD=db/properties/zn_binder_clu
 R=$HOME/work/runs/zn2b_2026_12_24
 # 잡 | 세트 | 종 | 줄 (같은 줄의 잡은 하나씩 차례로 — 한 번에 도는 잡이 둘을 넘지 않는다)
 T="a|db/inputs/zn_step2b_2026_12_24|zn_paa2r_m zn_paa3rr_h|1
-b|db/inputs/zn_step2b_2026_12_24|paa2r_h paa2r_m paa3rr_h zn_paa2r_h|2"
+b|db/inputs/zn_step2b_2026_12_24|paa2r_h paa2r_m paa3rr_h zn_paa2r_h|2
+c|db/inputs/zn_step2c_2026_12_25|i3_paa2r_m i3_paa3rr_h|1
+d|db/inputs/zn_step2c_2026_12_25|i3_paa2r_h i3_paa3rr_m|2"
 PINS="552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
@@ -24,7 +26,8 @@ ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_co
 458d188dcbb34bf55c089578aff47813600460df5966ece6a0fc0fa26f2c7865  tools/zn/zn2_ibb.py
 dfef66723e0be8f46b7fe74ba0c87301a297f589ae03343bbda6cd37c29b9fb1  tools/zn/zn2_ibb.sbatch
 cdcb4b76ac862e294d7c05ff17d042caa2f1a35c88c8ee7f78a37467363c99b1  tools/sdcp/orca_mpi_env.sh
-59923b962671bdcc4464d5f63d6e212a5b25a9748a3ba6b720b9c973bd455009  db/inputs/zn_step2b_2026_12_24/SHA256SUMS"
+59923b962671bdcc4464d5f63d6e212a5b25a9748a3ba6b720b9c973bd455009  db/inputs/zn_step2b_2026_12_24/SHA256SUMS
+cd0818c8a54ad475c10c34654c05ed61ca567fb7747d4fa8b2d2a0adeda481ae  db/inputs/zn_step2c_2026_12_25/SHA256SUMS"
 for v in $(compgen -e | grep -E '^(OMPI|PMIX|PRTE|OPAL)_'); do unset "$v"; done      # 이 기계의 다른 MPI 설정이 섞이지 않게 (이 스크립트 안에서만)
 
 stop() { echo "⛔ $1"; exit 1; }          # 붙이는 줄이 이어서 '화면을 그대로 보내 주세요' 를 찍는다
