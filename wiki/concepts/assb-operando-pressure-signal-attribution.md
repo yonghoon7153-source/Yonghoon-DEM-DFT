@@ -2,13 +2,15 @@
 title: 운전 중 압력 · 두께 신호의 귀속 — 음극 지배, 강성 곱, 기저선 규약
 description: "What an in-operando stack-pressure (or dilatometric height) signal measures in an ASSB: a stiffness-weighted sum of electrode swelling plus a drifting baseline. The prototype (Zhang W. et al. 2017, JMCA 5, 9929) shows the In-anode share is about 90–95 %, the amplitude-to-capacity ratio rises over cycling, and the printed ΔP is baseline-corrected while the ~62 MPa operating pressure appears only on an ESI axis"
 created: 2026-09-28
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/okasinski2020_edxrd-profiling-coin-cell-uneven-compression-lateral-gradients.md, raw/papers/ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade.md, raw/papers/kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking.md, raw/papers/kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft.md, raw/papers/debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density.md, raw/papers/zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/zhang2025_low-pressure-assb-challenges-strategies-review.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md, raw/papers/huo2025_assb-cathode-lampe-coupled-aging-model.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-mixed
 ---

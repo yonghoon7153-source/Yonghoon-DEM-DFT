@@ -2,13 +2,15 @@
 title: "층상 NCM 격자 ↔ x(Li) 교정 — 구조 SOC 눈금의 축 규약 · 단조 채널 · 교정 간 이송"
 description: "The lattice-parameter to Li-content calibration used to read x from diffraction is itself a charge-counted axis measured in a liquid reference cell — it assumes every particle is active, no parasitic charge and a first-cycle loss convention; c peaks near x≈0.45 for six NCM compositions so only a and V are monotone, Rietveld esd understates scatter 14–37x, and two same-group NCM622 calibrations differ by a near-constant ≈0.07 in x"
 created: 2026-09-28
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/okasinski2020_edxrd-profiling-coin-cell-uneven-compression-lateral-gradients.md, raw/papers/li2020_synchrotron-operando-depth-profiling-soc-gradients-thick-nmc811.md, raw/papers/buchberger2015_graphite-nmc111-aging-xrd-ca-li-loss-pgaa-impedance.md, raw/papers/park2021_fictitious-phase-separation-electro-autocatalysis-layered-oxides.md, raw/papers/ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade.md, raw/papers/kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking.md, raw/papers/kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft.md, raw/papers/debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density.md, raw/papers/strauss2018_cathode-particle-size-inactive-fraction-assb.md, raw/papers/stavola2023_lithiation-gradients-tortuosity-thick-nmc111-argyrodite.md, raw/papers/koerver2017_capacity-fade-interphase-chemomechanical-ncm811-lps.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-primary
 ---

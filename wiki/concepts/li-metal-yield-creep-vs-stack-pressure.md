@@ -2,13 +2,15 @@
 title: Li 금속의 항복 · creep 과 스택 압력 계보 — 벌크 실측이 0.1–5 MPa 띠에 놓는 눈금
 description: "Bulk polycrystalline Li at room temperature (Masias 2019): E 7.82 / G 2.83 GPa, yield 0.73–0.81 MPa, tensile power-law creep n = 6.56 measured below yield (0.2–0.6 MPa). Laid over the ASSB operating-pressure lineage (0.1–5 MPa) the band crosses diffusional creep, power-law creep, yield and power-law breakdown - a x50 pressure band is a 6–11 decade creep-rate band"
 created: 2026-09-28
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/wang2018_li-metal-se-interface-resistance-adhesion.md, raw/papers/kasemchainan2019_critical-stripping-current-void-dendrite-li-anode.md, raw/papers/masias2019_elastic-plastic-creep-mechanical-properties-lithium-metal.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/sedlmeier2023_micro-reference-electrode-assb-pouch-inli-anode.md, raw/papers/schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: empirical
 evidenceScope: single-source
 ---

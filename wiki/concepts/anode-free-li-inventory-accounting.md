@@ -2,13 +2,15 @@
 title: 무음극 ASSB 의 Li 인벤토리 계정 — 무엇으로 세고, 어디까지 갈리나
 description: "In an anode-free ASSB there is no Li reservoir, so LLI must be read off charge balance alone. Lee 2020 gives exactly two estimators (first-cycle irreversible capacity and per-cycle Coulombic efficiency) plus three Li-specific observation channels (SEM absence, EELS Li map, XRD of Li9Ag4) — and the two estimators disagree by 10x in the same paper"
 created: 2026-09-16
-updated: 2026-09-23
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb.md, raw/papers/lee2020_ag-c-anode-free-assb.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/spencerjolly2023_ag-graphite-interlayer-structural-changes.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: interpretive
 evidenceScope: multi-source-primary
 ---

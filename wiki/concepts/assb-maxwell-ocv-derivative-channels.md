@@ -2,13 +2,15 @@
 title: Maxwell 관측 채널 — OCV 의 온도·압력 편미분을 관측 축으로 (엔트로피메트리 · volumetry)
 description: "Oh et al. 2025 (Angew.) — ASSB 셀에서 −F(∂E/∂T)_P = ΔS(x), F(∂E/∂P)_T = ΔV 를 정지 상태에서 재는 비파괴 진단; OCV 적합의 경쟁이 아니라 같은 상태함수 E(x,T,P) 의 관측 추가이며, 우리 쌍(LAM_PE ↔ 접촉 손실)에 대한 새 감도 행의 부호와 그 한계"
 created: 2026-09-22
-updated: 2026-10-03
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/shao2022_thin-film-assb-mechano-electrochemical-stress-partial-molar-volume.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/shi2020_mechanical-degradation-assb-cathode.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/bielefeld2019_microstructural-modeling-assb-composite-cathode.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-primary
 ---

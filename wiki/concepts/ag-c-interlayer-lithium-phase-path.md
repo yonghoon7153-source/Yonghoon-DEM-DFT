@@ -2,13 +2,15 @@
 title: Ag–C 중간층의 리튬 경로 — 충전과 방전이 다른 길을 간다
 description: "In an anode-free Ag-carbon interlayer the Li goes electrochemically into the carbon first and only then chemically into the Ag; on discharge the phase sequence is different (a LiAg polymorph appears that never exists on charge). Spencer-Jolly 2023 resolves the sequence operando and shows Ag leaves the layer on charge and returns within one cycle"
 created: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research]
 sources: [raw/papers/spencerjolly2023_ag-graphite-interlayer-structural-changes.md, raw/papers/lee2020_ag-c-anode-free-assb.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: interpretive
 evidenceScope: multi-source-primary
 ---
