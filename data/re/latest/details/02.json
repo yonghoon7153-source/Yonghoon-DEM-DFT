@@ -432,8 +432,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5049,127.1155,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=송파구+아파트+시세+실거래가",
-    "run_id": 27,
-    "release_tag": "re_run_0027_20261224"
+    "run_id": 28,
+    "release_tag": "re_run_0028_20261224"
   },
   "4111100000": {
     "kb_code": "4111100000",
@@ -707,8 +707,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3140,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 장안구+아파트+시세+실거래가",
-    "run_id": 27,
-    "release_tag": "re_run_0027_20261224"
+    "run_id": 28,
+    "release_tag": "re_run_0028_20261224"
   },
   "4137000000": {
     "kb_code": "4137000000",
@@ -963,7 +963,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1635,127.0511,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=오산시+아파트+시세+실거래가",
-    "run_id": 27,
-    "release_tag": "re_run_0027_20261224"
+    "run_id": 28,
+    "release_tag": "re_run_0028_20261224"
   }
 }
