@@ -4329,3 +4329,10 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 채움표 머리에 "첫 · 계보 최초는 읽은 순서" 라는 한 줄을 달았다 — 발표 순서로 읽히던 '첫' 이 여러 곳 있었다.
 - 나머지 여덟: 22호의 '3–15 배 과대 예측' 은 같은 표의 끝값으로 3–20 배다 (예측 23–40 ÷ 측정 2 % = 11.5–20 · 95 ÷ 27 ≈ 3.5 · 95–97 ÷ 31 ≈ 3.1) — 여섯 자리를 표에 맞췄다 · 17호의 50 at% 행은 2전극 셀이라는 조건 ·
   [[assb-apparent-capacity-decomposition]] 의 4호 절 제목에 '전제 약화' 표지 (제목만 읽으면 앞서 단 단서를 놓친다).
+
+## [2026-12-24] verify | 전고체 개념 쪽 여섯의 일반 절 (고침 30) + 맡은 줄 밖 둘
+- 범위: 논문별 절이 아닌 줄 (정의 · 처방 표 · 조건 · '주장하지 않는 것') — [[assb-lampe-contact-product-degeneracy]] · [[assb-li-in-reference-potential-window]] · [[assb-sensitivity-sweep-vs-identifiability]] ·
+  [[composite-cathode-percolation-utilization]] · [[li-metal-yield-creep-vs-stack-pressure]] · [[assb-stack-pressure-operating-window]]. 대조 약 1,420건. 앞서 한 청크가 끊긴 뒤 다시 맡겨 끝까지 봤다.
+- 무거운 것: 9호 모형의 유령 공극은 9.5 가 아니라 4.6 vol% 다 (1 − 0.954) · 곱을 그대로 두는 배수는 `c`·`1/c`·`1` 이다 (`c`·`c`·`1` 로 적혀 있었다) · 압력 신호의 양극 ↔ 음극 비는 '두 자릿수' 가 아니라 ≈7–46 배다 ·
+  Li-In 쪽의 "±10 mV 보다 좁게 잰 편이 없다" · "`E_CE(P)` · `E_CE(N)` 0 편" 은 뒤에 읽은 41 · 42 · 43 · 97 · 108호로 낡았다 (날짜와 뒤 결과를 달았다) · Li creep 의 '1 % 변형 시간' 은 0.28 MPa 아래에서 하한이 아니라 상한이다.
+- 결정 대기로 남긴 것: 97호의 압력 계수를 받아 Li-In 평탄 조건에 '압력 기준 (측정 · 운전 압력)' 칸을 올릴지.

@@ -295,11 +295,11 @@ Fig. 10 의 "상위 3 개"(0.94 / 0.93 / 0.89) 같은 순위는 **신뢰 근거�
   원문은 forward 전용이라 그 문제를 만나지 않았을 뿐이다.
 - [[mode-identifiability-unmeasured-lineage]] 와 같은 형식의 관측이 `assb` 축에서도 성립한다:
   원문 저자들이 **8 편을 지목해** "공극률이 보고되지 않는다" 고 적었다. `assb` 축의
-  "모두가 빠뜨린 필수 변수" 원장 — 현재 **공극률**(1호가 지목) +
+  "모두가 빠뜨린 필수 변수" 원장 — 4호까지(2026-09-16) 기준으로 **공극률**(1호가 지목) +
   **LLZO 복합전극의 부분 전도도**(2호가 스스로 "문헌에 없다") +
   ~~**압력**~~ (`assb` 1–3 호가 0 회였고 **4호에서 해소** — 제작 100/300/100 MPa ·
   사이클 **~2 MPa 스프링** · **재가압 300 MPa**; ⚠ 스윕은 여전히 없다) +
-  **구조·셀 실현 산포**(1호만 쟀다 — 2·3호는 `[인쇄]` "the **random arrangement** …
+  **구조·셀 실현 산포**(1호만 쟀다 — 2호는 실현 1 개, 3호는 `[인쇄]` "the **random arrangement** …
   play a critical role" 라고 적고도 실현 1 개, **4호는 실험인데도 조건당 셀 1 개 ·
   오차막대 0**. `assb` **4 편 중 3 편**) +
   **유일성·식별성**(`assb` **4/4 편이 안 쟀다**. 1–3 호는 forward 전용이라 원리적으로
@@ -454,7 +454,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 | wt | vol%(`[인쇄]`) | 0.1 C 방전(`[도표]`, mAh g⁻¹) | 이용률(`[재현]` ÷137) | 이 편의 서술 |
 |---|---:|---:|---:|---|
-| 40:60 | 21 | ≈21(충전 ≈25.7, S9) | ≈15–19 % | "most of the LiCoO2 particles are separated by solid electrolyte" |
+| 40:60 | 21 | ≈21(충전 ≈25.7, S9) | ≈15–19 % | "most of the LiCoO2 particles are separated by the solid electrolyte" |
 | 50:50 (A) | 29 | 93.3 | **68 %** | Fig. 2 캡션 "most … separated"(63호 D6 — 자료와 불합) |
 | 60:40 (B) | 38 | 98.5 | 72 % | "balanced" |
 | 70:30 (C) | 49 | 113.7 | 83 % | "balanced" |
@@ -648,7 +648,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 - 원문이 유효 전도도(S/cm)를 계산했다고 주장하지 않는다. **한 번도 계산하지 않았다** —
   그럼에도 초록이 그 결과를 말한다 (digest §10 불일치 1).
   (그 공백은 **2호가 채웠다** — Clausnitzer 2023 은 식 (5) 로 `σ_eff` 를 S/cm 로 계산해
-  Fig. 3·S4 에 찍는다.)
+  Fig. S4 에 찍는다; Fig. 3 은 정규화한 값이다.)
 - **4호(Shi 2020)가 `θ_AM` 을 쟀다고 주장하지 않는다.** 4호는 **면적 분율**을 쟀고
   **퍼콜레이션 판정을 하지 않았다** (`percolat*` 0 회). 그리고 그 면적 분율을 이 곱에
   넣으면 자기 실험(압력 회복 60 %p)과 **6 배 어긋난다.**
