@@ -55,7 +55,7 @@ doi:https://doi.org/10.5281/zenodo.3633835, reference number [32]."
 | `state I~IX` | **한 충방전 사이클 안의 아홉 측정 시점** (아래 표에 아홉 개 전부) | SI Fig. 1 `[인쇄]`+`[도표]` |
 | 열화 축 | 파일 안의 **`cycle number` 열** | state 축과 직교한다 |
 | EIS | 정현파 **전류 5 mA** (≈ C/9) · **60 주파수** · **0.02 Hz – 20 kHz** | Methods `[인쇄]`. 우리 실측(4,920행 = 60 × 82 스펙트럼)과 일치 |
-| 포맷 | BioLogic EC-Lab (`time/s · cycle number · freq/Hz · Re(Z) · -Im(Z) · |Z| · Phase(Z)`) | 원전도 파일 포맷을 다루지 않는다 |
+| 포맷 | BioLogic EC-Lab (`time/s · cycle number · freq/Hz · Re(Z) · -Im(Z) · \|Z\| · Phase(Z)`) | 원전도 파일 포맷을 다루지 않는다 |
 
 ### ★ state I~IX 아홉 개 전부 (SI Fig. 1)
 
