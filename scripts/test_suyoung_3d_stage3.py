@@ -126,6 +126,13 @@ class Plan(Temp):
         self.assertIs(p["physics_result"], False)
         self.assertEqual((p["engine"]["transfer"], p["engine"]["contact_rule"], p["engine"]["touch_rule"], p["engine"]["wall_touch_rule"], p["env"]), ("double", "simultaneous", "local_gap", "local_gap", dict(TI_FAST_MATH="0")))
 
+    def test_the_seal(self):
+        """Sealed on 2026-12-24 before any registered bed was pressed: text, blocks, runner, judge and engine are the files of SEAL.sha256.  The seal is never written anew to make this pass."""
+        lines = [q.split("  ") for q in (mk.FOLDER / "SEAL.sha256").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len(lines), 11)
+        for want, name in lines:
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), want, name)
+
     def test_the_packings(self):
         """Seeds: the smallest primes above two hundred thousand.  Grains: as many as make the pressed height of the table; the first seed for every bed of the checks."""
         p = mk.plan()
