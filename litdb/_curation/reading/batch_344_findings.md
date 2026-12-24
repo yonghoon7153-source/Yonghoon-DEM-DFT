@@ -1,6 +1,6 @@
 # batch 344 — 정독 질문 a–n 의 근거 (한 편 · 2026-12-24 · N-260)
 
-대상: `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` · N-260 (1저자 12-24 업로드 · 듀엣2) · 본문 13 쪽 + SI 3 쪽 + SI ZIP (POSCAR 27)
+대상: `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` · N-260 (1저자 12-24 업로드 · 듀엣2) · 본문 13 쪽 + SI 3 쪽 + SI ZIP (POSCAR 26 + README)
 서지: Jeremiah Thomas, Sesha Sai Behara, Anton Van der Ven, *Thermodynamic and Kinetic Properties of the Lithium−Silver System*, *Chem. Mater.* 2024, 36 (18), 8936–8948 · DOI 10.1021/acs.chemmater.4c01903
 
 이론 (DFT + CE-MC + CI-NEB) — Li–Ag 금속 합금 벌크 · DEM 0 · MPM 0 · 실험 0. 쪽 = PDF 쪽 (인쇄 쪽 = 8935 + n).
