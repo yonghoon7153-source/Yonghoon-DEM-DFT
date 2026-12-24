@@ -2,13 +2,15 @@
 title: degradation-degeneracy
 description: "22p 세미나의 LLI/LAM 분해가 물리인지 fitting degeneracy 인지, 정답을 아는 PyBaMM 합성 곡선 격자로 판별한다"
 created: 2026-08-11
-updated: 2026-10-06
+updated: 2026-12-24
 type: entity
 tags: [project, satellite, battery, degradation, pybamm, gate-review]
 sources: [raw/repositories/degradation-degeneracy-audit.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-fable-5
 effort: high
 claimType: empirical
@@ -26,7 +28,7 @@ evidenceScope: multi-source-primary
 - 코드: `degradation-degeneracy/` (작업 브랜치는 루트 `CLAUDE.md` 하드룰 1 참조 —
   브랜치 이름은 옮겨 적지 않는다. 브랜치 전체 지도는 루트 `BRANCHES.md`)
 - 발견 대응 원장: `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md`
-- 게이트 리뷰 원문: `degradation-degeneracy/docs/1x_CODEX_*.md`
+- 게이트 리뷰 원문: `degradation-degeneracy/docs/22p_gap/gate<NN>_review/` (65차부터 보존)
 - 결과 정본: artifact + `degradation-degeneracy/docs/RESULTS*.md` (위키에 수치 복사 금지)
 
 ## 목표
@@ -38,7 +40,7 @@ evidenceScope: multi-source-primary
 
 **"열화 모드를 입력으로 넣어 곡선을 정방향 합성한다" 는 발상 자체는 우리 것이
 아니다.** [[dubarry-mechanistic-mode-synthesis]] (Dubarry/Truchot/Liaw,
-*J. Power Sources* 219 (2012) 204–216) 가 13년 앞선다 — 그 논문의 제목
+*J. Power Sources* 219 (2012) 204–216) 가 14년 앞선다 — 그 논문의 제목
 "Synthesize battery degradation modes" 가 바로 그 뜻이고, 저자들은 이를
 "'what if' scenarios of degradation are the **inputs** to the simulation" 이라
 명시한다. LAM/LLI 를 창 파라미터(`LR`,`OFS`)로 환산하는 식 (5),(8') 과 모드별
@@ -59,7 +61,7 @@ evidenceScope: multi-source-primary
   [[gate-review-loop]] 로 운영. GO 시 V100 에서 grid_curves_v4 재생성(~28분)
   후 약 10시간 파이프라인 (gfit → hfit → paired_fixed5 → wsweep → 채점·보고).
 - **[2026-08-20]** 19차까지 진행, **본 실행 완료**. 테스트 650 passed, strict
-  smoke exit 0. 발견 원장이 F1–F89 로 자랐다.
+  smoke exit 0. 발견 원장은 F1–F89 (2026-08-11 에 이미) 뒤로 라운드별 발견 번호로 자랐다.
   - **결론이 실행 뒤에 바뀌었다** — 결론 1은 **철회**, 결론 2는 특정 모집단으로
     **한정**, 결론 3은 "reference-specific pipeline" 으로 **축소**됐다. 어느
     숫자가 어떻게 바뀌었는지는 원장 `docs/08_REVIEW_RESPONSE.md` §20.4 정정

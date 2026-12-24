@@ -2,13 +2,15 @@
 title: 일일 GitHub 연구 브리핑 처리 기준
 description: "매일 오는 GitHub 연구 브리핑을 받는 절차 — 네 가지 수집 목적(의존성 위험 · 경쟁 도구 · 미세단락 도구 · 실험 아이디어)으로 분류하고, 1차 출처로 대조하고, 브리핑만으로는 RUN_SCOPE 를 건드리지 않는다"
 created: 2026-10-01
-updated: 2026-10-01
+updated: 2026-12-24
 type: guide
 tags: [wiki, tooling, research]
 sources: [raw/articles/2026-10-01-github-research-briefing.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-opus-5-5
 effort: medium
 claimType: prescriptive
@@ -19,14 +21,14 @@ evidenceScope: user-original
 
 ## 개요
 
-2026-10-01 부터 GitHub 연구 브리핑이 매일 온다 (첫 회: `raw/articles/2026-10-01-github-research-briefing.md`).
+2026-10-01 부터 GitHub 연구 브리핑을 받는다 (일일 브리핑 첫 회: `raw/articles/2026-10-01-github-research-briefing.md` · 저장소에 들어온 것은 2026-10-14 까지 여섯 회).
 같은 날 사용자가 정한 **수집 목적 네 가지**가 이 페이지의 분류 축이다. 브리핑은 **다른 에이전트의 요약**이다 —
 그 자체로 근거가 아니고, 확인할 곳을 알려 주는 색인이다.
 
 ## 절차 (브리핑 하나당)
 
 1. **raw 저장:** 원문 그대로 `wiki/raw/articles/YYYY-MM-DD-github-research-briefing.md` (frontmatter `sha256`). 1차
-   대조 결과는 같은 파일 하단에 "WebFetch 인용 — 원문 보장 아님" 으로 구분해 붙인다. 이후 수정하지 않는다.
+   대조 결과는 같은 파일 하단에 방법을 밝혀 구분해 붙인다 ("WebFetch 인용 — 원문 보장 아님" · 직접 받아 읽었으면 "git 으로 직접 받아 읽은 원문"). 이후 수정하지 않는다.
 2. **중복:** `wiki/index.md` 에 이미 있는 도구 · 저장소면 그 페이지를 갱신한다 (`updated` bump).
 3. **분류 → 라우팅:**
 

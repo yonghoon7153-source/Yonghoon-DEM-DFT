@@ -1,11 +1,11 @@
 # 위키 색인
 
 > 내용 목록. 모든 위키 페이지를 종류별로 한 줄 요약과 함께 싣는다.
-> 마지막 갱신: 2026-10-13 | 전체 페이지: 62
+> 마지막 갱신: 2026-12-24 | 전체 페이지: 62
 
 ## Entities (satellite 프로젝트)
 
-- [[degradation-degeneracy]] — 22p LLI/LAM 분해가 물리인지 degeneracy 인지 판별하는 PyBaMM 합성 truth 프로젝트 (첫 satellite, 13차 게이트 리뷰 대기).
+- [[degradation-degeneracy]] — 22p LLI/LAM 분해가 물리인지 degeneracy 인지 판별하는 PyBaMM 합성 truth 프로젝트 (첫 satellite · 게이트 리뷰는 94차 회신까지 접수 — 2026-10-07).
 - [[mode-observability]] — "관측을 늘리면 갈리는가": PVS·SEV Jacobian 식별 가능성 + ML 라벨 degeneracy 전파 (둘째 satellite, 2026-09-03 개설). **2026-10-02**: Phase 3 의 실셀 견본으로 Sun (Xiong) 2025 등록 — 적합 라벨 + P2D 임피던스 사전학습 EIS → 모드 DNN, 값싼 실험 3 건 제안(미실행). 같은 날 Phase 1m 의 실셀 입력으로 Oney 2025 — 멈춘 흑연의 상 조성 → `n₁` 계수 점유율 z_eff ≈0.2(조건부, 시험 아님).
 - [[isc-balancing-dataset-est-d-24-12331]] — **외부 데이터셋 entity** (`pack-fault`): Lai 2025 의 6S2P 18650 모듈 ISC × 수동/능동 균등화 공개 데이터. **정답 라벨이 설계값**(ISC 저항)인 유일한 실팩 데이터 — 단 우리 축(LLI/LAM)의 라벨이 아니다. `[재현]` 열 12(+열 13 환류 0.714 Ah)의 적분이 논문 Fig. 3/4 를 0.01 Ah 안에서 재현 · 열 14 인덱스 0 = 셀 #1. ⚠ 공개 아카이브의 `165_passive.xlsx` 가 깨져 있어 **Table 6 수동(추정 SoH 의 유일한 수동 숫자)·Fig. 5(b)·8(b) 재현 불가.** 조사 정본은 `bms-balancing/docs/ISC_LEAKAGE_DATASET.md`.
 - [[pybamm]] — **의존성 entity** (`pybamm`): 합성 truth 엔진. 우리 경로(full DFN · composite 음극 · 기본 uniform submesh · LLI 자체 계산)와 릴리스별 영향 판정표 — 26.9.0.0 **실측 (10-01)**: ~~#5755 가 기본 x 격자 접합부에 닿아 합성 truth 최대 **2.7 mV** (방전 끝) · 균일 격자면 6e-8 V~~ 26.8 ↔ 26.9 환경 차이로 합성 truth 최대 **2.7 mV** (방전 끝 · #5755 단독 인과 미확정 · 균일 강제 시 열화 6e-8 V / pristine 0.36 mV — 10-03 정정) · 나머지 변경은 경로 밖 → ~~**requirements 상한 고정은 게이트 승인 후보** (RUN_SCOPE)~~ **Codex 사전 검토 (10-03): 목적별 프로필 고정 (C 검증 · B 정본 재생성 · D 생산 guard) 권고 · G87-N1 종결 뒤 별도 라운드** (RUN_SCOPE). **26.10.0.0 (10-09 태그 · 10-13 변경기록 대조)**: #5813 이 든 첫 릴리스 (열린 물음 닫힘) · 다상 총 표면적비 수정 #5805 는 `"surface form": "false"` 인 우리 DFN 에 안 쓰이는 경로 (소스 정적 판단 · 실측 아님) · 올리려면 `pybammsolvers>=0.11` 동반 — 버전 판단은 그대로.

@@ -2,13 +2,15 @@
 title: mode-observability
 description: "관측을 늘리면(PVS·SEV) 정말 LLI 와 LAM_PE 가 갈리는가 — Jacobian 식별 가능성 + ML 라벨 degeneracy 전파를 묻는 satellite"
 created: 2026-09-03
-updated: 2026-10-06
+updated: 2026-12-24
 type: entity
 tags: [project, satellite, battery, degradation, research]
 sources: [raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md, raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: prescriptive
 evidenceScope: single-source
 ---
@@ -28,7 +30,8 @@ evidenceScope: single-source
 - 위치: repo root `mode-observability/` (작업 브랜치는 루트 `CLAUDE.md`
   하드룰 1 참조 — 이름은 옮겨 적지 않는다).
 - Phase 1 PVS Jacobian → Phase 2 SEV P2D 시뮬레이션 → Phase 3 ML 라벨
-  degeneracy 전파. 셋 다 **미착수** (2026-09-03 개설).
+  degeneracy 전파. 2026-09-03 개설 — Phase 1 은 실측이 있고 (1 · 1b–1n), Phase 2 · 3 은
+  **미착수** (상태표 `mode-observability/README.md`).
 - degradation-degeneracy 의 코드를 **읽기 전용으로 재사용**한다 — RUN_SCOPE
   (`src/ tools/ configs/ scripts/ run.sh requirements*.txt`)를 수정하지 않는
   것이 이 프로젝트의 하드 룰 1 (게이트 code identity 보호).
@@ -49,10 +52,10 @@ evidenceScope: single-source
   일이다. 개념 쪽 정리는 [[piml-physics-injection-points]] (⑤ + ⑥).
 - (2026-10-02) **Phase 1m 의 실셀 입력** — Oney 2025 (`raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md`
   §(c), 2026-10-02 논문 세미나 2번째 논문): 노화 흑연의 operando µXRD 가 멈춘(비활성) 흑연의 **상 조성**을 재
-  `n₁` 계수의 실셀 점유율 z_eff ≈0.17–0.25(`[재현·가정]`)를 준다 — `docs/PHASE1M_NOTES.md` "다음" 둘째 항(중간 점유율에서
+  `n₁` 계수의 실셀 점유율 z_eff ≈0.17–0.25(`[재현·가정]`)를 준다 — `mode-observability/docs/PHASE1M_NOTES.md` "다음" 둘째 항(중간 점유율에서
   열화하는 실셀)의 전제에 대한 숫자이지 시험은 아니다. 같은 편의 율속 의존 비활성(+10 %p)은 [[thermo-kinetic-loss-partition]]
   함정 6. README Phases 표 반영은 위키 밖 일이다. 정리는 [[birkl-ocv-degradation-diagnostic]] 2026-10-02 절.
 - (2026-10-06) **'관측을 늘린다' 의 한 후보 — 두 가지 (충전 · 방전)** — Asheruddin N 2025 (`raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md`,
-  사전인쇄): 같은 전극 상태의 관측 둘이지만 가지별 기준 곡선 (이력 모형) 이 있을 때만 정보가 늘고, 없으면 한 가지가 '유령' 모드를 만든다
-  (같은 창에서 LAM_PE +3.42 · LLI +5.36 · Si-LAM 차 14.38 pp). 그 편은 동시 적합을 하지 않고 충전 가지를 버린다. 우리 truth 에는 Si 의
+  사전인쇄): 같은 전극 상태의 관측 둘이지만 가지별 기준 곡선 (이력 모형) 이 있을 때만 정보가 늘고 `[해석]`, 없으면 한 가지가 '유령' 모드를 만든다
+  (같은 창에서 LAM_PE +3.42 · LLI +5.36 · Si-LAM 차 14.38 pp). 그 편은 동시 적합을 하지 않고 정량에는 방전 가지만 쓴다 (충전은 정성 교차검사). 우리 truth 에는 Si 의
   두 가지가 이미 있다 (current sigmoid) — Phase 설계에 넣을지는 위키 밖 결정. 정리는 [[pocv-nonequilibrium-mode-bias]].

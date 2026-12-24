@@ -2,13 +2,15 @@
 title: Agent Harness Patterns (채택·각색·기각)
 description: "외부 하네스 3종(ponytail·caveman·superpowers)에서 무엇을 채택했고 무엇을 일부러 채택하지 않았는가, 그리고 그 근거"
 created: 2026-08-11
-updated: 2026-08-11
+updated: 2026-12-24
 type: concept
 tags: [tooling, design, wiki]
 sources: [raw/repositories/2026-08-11-agent-harness-repos.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-opus-5
 effort: high
 claimType: prescriptive
@@ -24,7 +26,7 @@ evidenceScope: multi-source-mixed
 ## 판단 원칙
 
 플러그인을 통째로 설치하지 않았다. 이유 셋:
-1. 세 하네스 모두 **세션 시작 훅으로 전역 행동을 바꾼다.** 이 저장소는
+1. 세 하네스 모두 **훅으로 전역 행동을 바꾼다** (caveman · superpowers 는 세션 시작 훅, ponytail 은 lifecycle 훅). 이 저장소는
    적대적 게이트 리뷰 중이고 산출물 identity 가 커밋에 묶여 있어
    ([[provenance-fail-closed-verification]]), 통제 못 하는 행동 변경은 위험 대비
    이득이 없다.
@@ -68,17 +70,17 @@ env 결정축 비교가 두 파일에 중복, check 작성 보일러플레이트
 그 경계에만 적용했다.
 
 ## 한계·불확실성
-- 세 저장소의 벤치마크 수치(LOC 54%↓, 토큰 65%↓)는 **저자 자기보고**이고 우리가
+- 벤치마크 수치(ponytail LOC 54%↓, caveman 출력 토큰 65%↓)는 **저자 자기보고**이고 우리가
   재현하지 않았다. 채택 근거로 쓰지 않았다 — 채택 이유는 전부 우리 실측 실패
   패턴과의 부합 여부였다.
 - raw 는 README 원문이 아니라 WebFetch 요약이다. 인용문은 요약에 포함된 직접
-  인용이며, 원문 대조 검증(`/wiki-verify`)은 아직 하지 않았다.
+  인용이며, 2026-12-24 에 raw 요약과 대조했다 (`/wiki-verify`) — README 원문과의 대조는 하지 않았다.
 - `/lean-review` 의 carve-out 목록은 지금까지의 리뷰 발견에 근거한다 — 새 축이
   생기면 갱신해야 한다.
 
 ## 첫 실행 결과
 `/lean-review` 를 처음 돌린 결과는 [[lean-review-backlog]] — 실제 중복 3곳을
-찾았고, carve-out 규칙("리뷰 라운드 중에는 source_digest 를 바꾸지 않는다")이
+찾았고, `/lean-review` 의 시점 규칙(리뷰 라운드 중에는 `source_digest` 를 바꾸지 않는다)이
 실행을 보류시켰다. 규율이 의도대로 작동한 첫 사례다.
 
 ## 관련

@@ -2,13 +2,15 @@
 title: Gate Review Loop
 description: "Adversarial external-review loop: fix, verify, push, request review with target commit, only GO starts the expensive run; since 2026-11-26 one prompt goes to two rebuttal windows (Codex, agy) and the replies are reconciled item by item"
 created: 2026-08-11
-updated: 2026-11-26
+updated: 2026-12-24
 type: guide
 tags: [gate-review, design, project]
 sources: [raw/repositories/degradation-degeneracy-audit.md, raw/transcripts/2026-11-26-dual-rebuttal-rule.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-fable-5
 effort: high
 claimType: prescriptive
@@ -18,7 +20,7 @@ evidenceScope: multi-source-primary
 # Gate Review Loop
 
 비싼 본 실행(예: 10시간 fitting) 전에 외부 리뷰어(Codex)와 도는 적대적 게이트
-루프. [[degradation-degeneracy]] 에서 13 라운드 운영하며 정련된 절차.
+루프. [[degradation-degeneracy]] 에서 13 라운드 운영하며 정련된 절차 (2026-08-11 기준 · 2026-10-07 에 94차까지).
 2026-11-26 부터는 같은 프롬프트를 Codex 와 agy (Antigravity) 두 반박창에 준다 — 아래 '반박 두 곳'.
 
 ## 루프
@@ -26,7 +28,8 @@ evidenceScope: multi-source-primary
    CONFIRMED 는 아래 1로 보낸다 ([[agent-harness-patterns]] 의 채택 항목).
 1. **수정**: 직전 리뷰의 발견을 **코드로** 닫는다 — `/finding` 절차(RED 테스트
    먼저, fixture 감사) (절차적 우회는 최후수단 —
-   리뷰어가 "코드 우선"을 권고했고 실제로 재실행 폐기를 줄였다). 원칙은
+   3차 리뷰가 "여섯 항목을 고치기 전에는 장시간 재실행을 시작하지 않는 것이 안전하다" 고 권고했고,
+   6차 뒤 코드 수렴 → 리뷰 확인 → 재실행 순서로 바꿨다 — 원장 §12 · §15). 원칙은
    [[provenance-fail-closed-verification]].
 2. **검증**: 전체 테스트 + strict smoke (dirty 완화 없음, clean 커밋에서) 통과.
    리뷰가 재현한 반례는 그대로 회귀 테스트로 고정한다.
@@ -45,7 +48,8 @@ evidenceScope: multi-source-primary
 ## 반박 두 곳 — Codex · agy (2026-11-26 · 1저자 지시)
 
 지시 원문은 `raw/transcripts/2026-11-26-dual-rebuttal-rule.md`, 상시 규칙은 루트 `CLAUDE.md` 작업 규율 8 이다.
-여기는 그 절차다.
+여기는 그 절차다. 원문에 없는 운용 세부 — 먼저 온 회신은 저장소에 넣지 않기 (2) · 한쪽만 낸 지적도 엇갈림으로 보기 (4) — 는
+우리가 정했고 1저자 확인 대기로 적어 둔 것이다 (2026-11-26 `wiki/log.md`).
 
 1. **발송** — 요청서 하나 · 발송 본문 하나 (`/gate-request`). 같은 본문을 Codex 반박창과 agy (Antigravity) 반박창에 그대로 준다.
    본문은 받는 쪽을 가리지 않게 쓰고, 같은 회차의 다른 쪽 판정문은 요청서 · 첨부에 넣지 않는다 (서로의 판정문은 보지 않게 —
@@ -69,8 +73,8 @@ evidenceScope: multi-source-primary
 
 ## 이 프로젝트의 참조 (living reference)
 - 발견 원장: `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md`, `degradation-degeneracy/CHANGELOG.md`
-- 리뷰 원문: `degradation-degeneracy/docs/1x_CODEX_*.md`
-- 요청문 예: 13차 (대상 `c9970ebc`) — 발견 8건 표 대응 + 질문 5개 형식
+- 리뷰 원문: `degradation-degeneracy/docs/22p_gap/gate<NN>_review/` (65차부터 보존) · 요청문: `degradation-degeneracy/docs/22p_gap/GATE<NN>_REQUEST.md` (23차부터)
+- 요청문 예: 13차 (대상 `c9970ebc`) — 발견 8건 표 대응 + 질문 5개 형식 (이 요청문 원문은 저장소에 없다 — 질문 수는 미확인)
 
 ## 한계
 - 리뷰어와 요청자가 같은 저장소를 보므로, 요청문의 "실측"은 리뷰어가 재실행해

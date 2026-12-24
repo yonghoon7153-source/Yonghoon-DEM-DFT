@@ -4112,3 +4112,19 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
   다른 까닭으로 걸릴 가능성이 크다. 규칙은 바꾸지 않고 정정 제안만 적었다 — 승인 전 효력 0.
 - 하지 않은 것: C2a 시작 0 · RUN_SCOPE 변경 0 · C1 기록 수정 0 · 위키 페이지 수정 0 · 수치 복사 0 · 원장 §3-b (아)(자) 결정 0.
 - 사용자가 정할 것: C2a 규칙 정정 (제안 넷) — `followups/assb-contact-truth/STATUS.md` · 근거 [[assb-synthetic-truth-contact-loss-requirements]] · [[near-optimal-set-width-measurement]].
+
+## [2026-12-24] verify | 절차 · 가이드 · satellite 10쪽 — raw 와 대조해 `verified` (고침 36)
+- 사용자 "C2와 위키 대조 시작" (2026-12-24) 의 첫 묶음. 절차 = `.claude/commands/wiki-verify.md` · 대조한 것은 `sources` 의 raw 와 저장소 파일이다 — 외부 원문 (README · 영상 · 논문 PDF) 과의 대조가 아니다.
+- [[agent-harness-patterns]] — raw 요약 · 루트 규율 · 커맨드와 대조 27건, 고침 4 (세션 시작 훅은 두 하네스뿐 · 보류 이유는 carve-out 이 아니라 `/lean-review` 시점 규칙). README 원문 대조는 아님.
+- [[llm-wiki-pattern]] — 강의 전사와 대조 28건, 고침 5 (검색은 '렉시컬로 충분' 이 아니라 BM25 · 벡터 · 가설 검증 셋 · mothership/satellite 의 강의 뜻과 이 위키 규칙을 가름).
+- [[provenance-fail-closed-verification]] — 감사 raw · `src/io.py` · `src/fitting.py` · `src/halfcell.py` 와 대조 21건, 고침 0.
+- [[daily-github-briefing-triage]] — 브리핑 raw 여섯 · log · 하드룰과 대조 22건, 고침 2 (저장소에 들어온 것은 여섯 회 · 대조 표지에 'git 으로 직접 받아 읽은 원문' 추가).
+- [[gate-review-loop]] — 지시 원문 · 원장 · 반입 폴더와 대조 38건, 고침 5 (없는 `1x_CODEX_*.md` → `22p_gap/gate<NN>_review/` · 기록 없는 '코드 우선' 권고를 원장 §12 · §15 로 · 운용 세부 둘은 1저자 확인 대기 표지).
+- [[new-project-kickoff]] — SCHEMA · 도구 경로와 대조 24건, 고침 8 (복사용 프롬프트에 남은 킷 원본 — 절대경로 · `tools/…` · git init · scope 없는 prefix — 를 이 모노레포 규칙으로).
+- [[paper-ingest-mode]] — 킷 릴리스 노트와 대조 21건, 고침 3 (`/ingest` → `/wiki-ingest` · 논문 raw 이름 규칙 `<firstauthor><year>_<topic>`).
+- [[lean-review-backlog]] — 하네스 raw · 지금 코드와 대조 19건, 고침 2 (줄 번호에 2026-12-24 자리 병기 · 중복 3곳은 그대로 남아 있음).
+- [[degradation-degeneracy]] — 감사 raw · 논문 digest 둘 · 원장 · 코드와 대조 38건, 고침 3 (없는 `1x_CODEX_*.md` 경로 · 선행 연구 13년 → 14년 · F1–F89 는 2026-08-11 에 이미 완성).
+- [[mode-observability]] — 세미나 · 논문 digest 셋 · satellite 상태표와 대조 34건, 고침 4 ('셋 다 미착수' → Phase 1 · 1b–1n 실측 있음 · '충전 가지를 버린다' → 방전으로 정량, 충전은 정성 교차검사).
+- 같이 고친 것: `wiki/index.md` 의 [[degradation-degeneracy]] 줄 ('13차 게이트 리뷰 대기' → 94차 회신까지 접수 · 원장 `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md` §151).
+- 고치지 않고 적어 둔 것 (쪽이 아닌 파일): `.claude/commands/gate-request.md` 의 없는 경로 `1x_CODEX_*.md` · `.claude/commands/wiki-ingest.md` 의 옛 논문 파일 이름 꼴 · `wiki/SCHEMA.md` 와 `wiki/inbox/README.md` 의 `/ingest` 표기.
+- `explored` 는 건드리지 않았다.

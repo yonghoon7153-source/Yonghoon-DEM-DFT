@@ -1,13 +1,15 @@
 ---
 title: New Project Kickoff
 created: 2026-07-30
-updated: 2026-08-11
+updated: 2026-12-24
 type: guide
 tags: [satellite, wiki]
 sources: [raw/transcripts/kit-provenance-260730.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 ---
 
 # New Project Kickoff
@@ -28,12 +30,12 @@ verificationStatus: unverified
 
 [프로젝트 정보]
 - 이름/슬러그: [예: paper-graph]
-- 경로: [예: ~/projects/<이름>_YYMMDD]
+- 경로: [예: <이름>/ — 이 모노레포 root 하위]
 - 목표 (1~3줄): [ ]
 - 스택/환경: [예: conda env 신설 py3.12 / node / 없음]
 
 [세팅 순서]
-1. 폴더 + git init + README.md (목표·구조·실행법)
+1. 폴더 + README.md (목표·구조·실행법) — 같은 git repo 안이라 git init 은 하지 않는다
 2. 전용 환경 필요 시 생성 (conda env 이름 = 프로젝트명, environment.yml 기록,
    셸 기본 env에 설치 금지 — 절대경로 python 사용)
 3. CLAUDE.md 작성 — 아래 섹션 반드시 포함:
@@ -41,16 +43,16 @@ verificationStatus: unverified
 ## LLM Wiki 연결 (mothership)
 이 프로젝트는 wiki 의 satellite다. 의미 있는 진행(설계 결정,
 마일스톤, 실측 결과)이 생기면 세션 마무리에 mothership을 갱신한다:
-entities/<슬러그>.md 상태 append + log.md 기록 + python3 tools/lint.py
-0 errors + git commit (prefix: ingest/update/create/lint/verify).
+entities/<슬러그>.md 상태 append + log.md 기록 + python3 wiki/tools/lint.py
+0 errors + git commit (prefix: ingest(wiki)/update(wiki)/create(wiki)/lint(wiki)/verify(wiki)).
 raw/ 는 불변, explored 는 사람만 바꾼다.
-코드·데이터는 위키로 복사 금지 — living reference (절대경로 참조).
+코드·데이터는 위키로 복사 금지 — living reference (repo-root 상대 경로 참조).
 
 4. Mothership 등록 (wiki):
    - wiki/SCHEMA.md 먼저 읽기 (특히 Mothership 특칙)
-   - tools/new-page.py entity <슬러그> → 개요·위치(절대경로)·목표·계획·상태
+   - python3 wiki/tools/new-page.py entity <슬러그> → 개요·위치(repo-root 상대 경로)·목표·계획·상태
      채우기, [[wikilink]] 2개 이상
-   - index.md 등록 + log.md append + lint 0 errors + commit (create:)
+   - index.md 등록 + log.md append + lint 0 errors + commit (create(wiki):)
 5. 이 킥오프 대화의 설계 결정은 mothership
    raw/transcripts/<슬러그>-design-session-YYMMDD.md 로 기록
 ```
@@ -60,7 +62,7 @@ raw/ 는 불변, explored 는 사람만 바꾼다.
 
 ## 한계·불확실성
 - 프로젝트 세션의 Claude 는 다른 프로젝트의 메모리를 못 본다 — 이 프롬프트가 자기완결이어야 하는 이유. 규칙이 바뀌면 이 페이지를 갱신할 것.
-- 첫 satellite entity 가 생기면 이 페이지와 상호 `[[wikilink]]` 를 걸어 orphan 을 해소한다.
+- 첫 satellite entity ([[degradation-degeneracy]] · 2026-08-11 등록) 와의 `[[wikilink]]` 는 이 페이지 쪽에만 걸려 있다 — entity 쪽 역링크는 아직 없다.
 
 ## 관련
 - [[paper-ingest-mode]] — 프로젝트가 특정 논문의 수치·정의를 반복 참조하면 제안하는 opt-in 논문 ingest 모드
