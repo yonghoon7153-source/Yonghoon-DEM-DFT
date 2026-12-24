@@ -383,7 +383,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 ## ★★★ 1호의 "두께 = 유한 크기 인공물" 과 실측 두께 구배 — 다른 양이다 (2026-09-23 추가, `assb` 24호)
 
-`raw/papers/stavola2023_lithiation-gradients-tortuosity-thick-nmc111-argyrodite.md` (Stavola 2023)는 110 µm 복합양극의 깊이별 `(1−x)` 를 operando 로 재
+`raw/papers/stavola2023_lithiation-gradients-tortuosity-thick-nmc111-argyrodite.md` (Stavola 2023)는 110 µm(40 % 셀은 155 µm) 복합양극의 깊이별 `(1−x)` 를 operando 로 재
 충전 1 중간점 `[인쇄]` Δx 0.145–0.338 의 **두께 방향 이용 지연**을 보인다. 1호의 `[인쇄]` "finite size effect" 문장과 대질하면:
 
 | | 1호 (이 페이지의 `θ`) | 24호 |
