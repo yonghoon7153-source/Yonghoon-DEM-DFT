@@ -828,3 +828,5 @@ hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_catho
 peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor	se2_ht_ml_phonon
 # ── 2026-12-22 듀엣 세션 · N-214 · inbox 파일 "SE1_litaocl4_main.pdf" (원 이름 "1. Competing-Phase Compatibility Governs Metastability and Ion Transport in LiTaOCl4-Type Solid Electrolytes.pdf" · 8 쪽) + "SE1_litaocl4_SI.pdf" (원 이름 "1. Sup …" · 37 쪽) · 크롭 = 도구 9 (SI 4 장 다시 자름) + 손 크롭 57 — --inbox --run 으로 다시 뽑지 말 것
 wei2026_litaocl4_competing_phase_compatibility_w_substitution_metastability	se1_litaocl4
+# ── 2026-12-24 듀엣2 · N-258 · inbox 파일 "lamb2026/Strain-Glass Dynamics in the Superionic Conductor Na3PS4.pdf" (원 이름 "4. Strain-Glass Dynamics in the Superionic Conductor Na3PS4.pdf" · 45 쪽 · 보충 자료 포함) · 크롭 = 도구 19 전부 다시 자름 + 손 42 — --inbox --run 으로 다시 뽑지 말 것
+lamb2026_strain_glass_bragg_xpcs_na3ps4_domain_walls	strain-glass dynamics in the superionic conductor
