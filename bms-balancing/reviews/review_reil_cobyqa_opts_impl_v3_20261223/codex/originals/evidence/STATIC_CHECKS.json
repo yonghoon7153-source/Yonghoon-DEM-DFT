@@ -1,0 +1,1147 @@
+{
+  "scope": "Reviewer static byte, JSON, AST and arithmetic cross-checks only. No imports or calls of the supplied programs. Numbered lines refer to source at the offline commit.",
+  "target": "171f801108caa41312eb19f01b7ba634ecc0df93",
+  "anchor_bytes_sha256": {
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md": [
+      115533,
+      "498a9e4f6d8ffe8abada24c164dbbbee9a997dce4494069d5b8a73d717ccf699"
+    ],
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md": [
+      87188,
+      "de3c74f3fe02e5f602c5d95323eb04a82e2f7699e0588e47f915c6d6104e79ad"
+    ],
+    "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": [
+      22214,
+      "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8"
+    ],
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": [
+      942180,
+      "7c2cf25fe7e074682d517667e335bfc2280683175e4e9afed2c39fadf333cff9"
+    ],
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": [
+      46813,
+      "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+    ],
+    "scripts/reil_c4_monitor.py": [
+      21546,
+      "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+    ],
+    "tests/c4a_callcount.py": [
+      79493,
+      "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+    ],
+    "evidence/reil_c4a_impl_20261208/c/calls/CALLS_GREEN_A.json": [
+      470503,
+      "c7cff8fb08ea1d5f17ad24093e072dab7524a8f82fc0c357f9c966dbe0542bb0"
+    ],
+    "reil_c6_rebuild_20261124/MANIFEST.json": [
+      954,
+      "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    ],
+    "reil_c4_arrays_20261013/MANIFEST.json": [
+      495,
+      "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+    ],
+    "scripts/reil_c6_profile.py": [
+      15915,
+      "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    ],
+    "scripts/reil_c5_pilot.py": [
+      47164,
+      "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+    ],
+    "scripts/reil_c4_e3a.py": [
+      32311,
+      "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+    ],
+    "scripts/reil_c4_h.py": [
+      72864,
+      "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+    ],
+    "scripts/reil_c4_hb.py": [
+      85307,
+      "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+    ],
+    "scripts/reil_c4a_run.py": [
+      137867,
+      "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+    ],
+    "scripts/reil_c4a_launch.py": [
+      74614,
+      "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+    ],
+    "tests/test_c4a_callcount.py": [
+      55035,
+      "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+    ],
+    "tests/test_reil_c4a.py": [
+      99114,
+      "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d"
+    ],
+    "tests/test_reil_c4_0b2.py": [
+      55375,
+      "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984"
+    ],
+    "tests/test_reil_c5_pilot.py": [
+      24574,
+      "2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac"
+    ],
+    "tests/test_reil_c6_profile.py": [
+      8776,
+      "628dc45581c5f3ca9c970ff4d26969fa73189fa78a8d0eb018987a6bd5549be1"
+    ],
+    "evidence/reil_opts2_impl_request_v3_20261223/judge_model_v3.py": [
+      62319,
+      "c73841d92f39ce7404e894e1af52d177157bb4771400982b8fb28adf0c2d7657"
+    ],
+    "evidence/reil_opts2_impl_request_v3_20261223/field_table_v3.py": [
+      24482,
+      "195b755c5bec59fa4784959ea97f7e580d287424b41e8391187381fda8d0cff8"
+    ],
+    "evidence/reil_opts2_impl_request_v3_20261223/FIELD_TABLE_v3.json": [
+      98486,
+      "fa67a98e52cf7689caca0d8ebeb14b55211939975feb07cc7905de05ad7b637a"
+    ]
+  },
+  "diff_v2_to_v3": {
+    "content_identical_n0": true,
+    "reconstructs_all_lines": true,
+    "added": 293,
+    "removed": 111
+  },
+  "ledger_table_rows": 18,
+  "AD_text_matches_v2": true,
+  "collection_20261208": {
+    "items": 352,
+    "source": "evidence/reil_c4a_impl_20261208/b1/calls/NODEIDS_A.txt",
+    "sha256": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378",
+    "ordered_items_equal": true,
+    "each_setup_call_teardown_passed": true,
+    "head_exitstatus": 0,
+    "per_file": {
+      "tests/test_c4a_callcount.py": 42,
+      "tests/test_reil_c4_0a.py": 26,
+      "tests/test_reil_c4_0a_fix.py": 14,
+      "tests/test_reil_c4_0b1.py": 51,
+      "tests/test_reil_c4_0b1_fix.py": 15,
+      "tests/test_reil_c4_0b1_fix2.py": 5,
+      "tests/test_reil_c4_0b2.py": 43,
+      "tests/test_reil_c4_0b2_fix.py": 5,
+      "tests/test_reil_c4e.py": 21,
+      "tests/test_reil_c4e1_launch.py": 33,
+      "tests/test_reil_c4e_fix.py": 6,
+      "tests/test_reil_c4a.py": 91
+    },
+    "collect": {
+      "errors": [],
+      "skips": [
+        "tests/test_reil_c4e1_runner.py"
+      ]
+    }
+  },
+  "planned_counts": {
+    "source_lines": "388-432",
+    "new_test_rows_and_K1": {
+      "test_t01_sealed_starts_have_the_registered_counts": [
+        2,
+        0
+      ],
+      "test_t02_the_first_fun_argument_equals_the_prediction": [
+        4,
+        256
+      ],
+      "test_t02_branch_values_and_their_neighbours": [
+        2,
+        112
+      ],
+      "test_t02_a_reused_buffer_and_later_calls_keep_the_first_point": [
+        1,
+        0
+      ],
+      "test_t02_a_failed_first_progress_notice_keeps_x_first": [
+        1,
+        0
+      ],
+      "test_t03_one_dimension_keeps_more_than_three_images": [
+        1,
+        0
+      ],
+      "test_t03_thresholds_and_their_neighbours": [
+        4,
+        0
+      ],
+      "test_t03_fixed_width_is_strict": [
+        3,
+        0
+      ],
+      "test_t04_three_and_four_dimensions": [
+        2,
+        0
+      ],
+      "test_t04_clip_replacement_projection_and_fixed_stay_apart": [
+        1,
+        0
+      ],
+      "test_t05_row_integrity": [
+        26,
+        0
+      ],
+      "test_t05_structural_partials_are_mapped": [
+        14,
+        0
+      ],
+      "test_t05_judge_accepts_normal_folders": [
+        7,
+        0
+      ],
+      "test_t05_judge_start_match_refuses": [
+        26,
+        0
+      ],
+      "test_t05_judge_reads_a_run_without_waves": [
+        1,
+        0
+      ],
+      "test_t05_judge_direct_cases": [
+        2,
+        0
+      ],
+      "test_t05_judge_one_field_changes": [
+        6,
+        0
+      ],
+      "test_t05_judge_center_row_needs_the_options_item": [
+        1,
+        0
+      ],
+      "test_t06_front_identity": [
+        9,
+        0
+      ],
+      "test_t06_c5_identity_needs_explicit_options": [
+        1,
+        0
+      ],
+      "test_t06_back_check": [
+        8,
+        0
+      ],
+      "test_t06_prepare_a_passes_the_generation": [
+        1,
+        0
+      ],
+      "test_t06_dry_entries_pass_the_generation": [
+        2,
+        0
+      ],
+      "test_t06_the_synthetic_call_uses_the_generation": [
+        2,
+        0
+      ],
+      "test_t06_dry_options_are_fixed": [
+        1,
+        0
+      ],
+      "test_t06_minimize_receives_the_recorded_options": [
+        1,
+        0
+      ],
+      "test_t06_judge_options_binding_refuses": [
+        15,
+        0
+      ],
+      "test_t07_first_call_error_keeps_x_first": [
+        1,
+        1
+      ],
+      "test_t07_no_call_is_recorded_as_unobserved": [
+        1,
+        0
+      ],
+      "test_t07_a_structural_error_before_any_call": [
+        1,
+        0
+      ],
+      "test_t07_structural_partial_keeps_x_first": [
+        1,
+        1
+      ],
+      "test_t07_a_partly_fixed_box": [
+        1,
+        1
+      ],
+      "test_t07_unsupported_inputs_are_refused": [
+        6,
+        0
+      ],
+      "test_t07_an_unsupported_input_stops_with_a_partial": [
+        1,
+        0
+      ],
+      "test_t08_exact_bounds_and_round_trips_are_not_moves": [
+        1,
+        0
+      ],
+      "test_f1_the_candidate_seal_is_the_registered_one": [
+        1,
+        0
+      ],
+      "test_f2_pinned_constants_match_the_committed_files": [
+        1,
+        0
+      ],
+      "test_f2_frame_lists_agree": [
+        1,
+        0
+      ],
+      "test_f3_outer_v4_is_outer_v3_except_for_names": [
+        1,
+        0
+      ],
+      "test_f4_judge_v4_keeps_the_old_items": [
+        1,
+        0
+      ],
+      "test_f5_the_old_generation_is_kept": [
+        1,
+        0
+      ],
+      "test_f6_implementation_requests_are_not_execution_requests": [
+        1,
+        0
+      ],
+      "test_f7_store_and_end_record_carry_the_options": [
+        1,
+        0
+      ],
+      "test_f7_options_read_again_at_the_end": [
+        2,
+        0
+      ],
+      "test_f8_the_judge_unit_table_matches_the_plan": [
+        1,
+        0
+      ]
+    },
+    "new_nodes": 168,
+    "increment": {
+      "tests/test_reil_c5_pilot.py": 43,
+      "tests/test_reil_c6_profile.py": 20
+    },
+    "green": 583,
+    "red_from_old": 176,
+    "red": 407,
+    "K1": 371,
+    "K1_T2": 368
+  },
+  "AE3_text_only": {
+    "bytes": 55095,
+    "sha256": "60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da"
+  },
+  "field_table": {
+    "shapes": {
+      "STORE_A": 410,
+      "ROWS_A": 3,
+      "SUPERVISOR_A": 145,
+      "HEADER": 226,
+      "END_RECORD": 104,
+      "RULE_A": 93
+    },
+    "full": 297,
+    "partial": 22,
+    "unwatched": 662,
+    "unwatched_reason_groups": 30,
+    "reason_catalog": 33,
+    "reasons_only_used_for_partial": [
+      "부르지 않은 wave 의 표지",
+      "부분 기록의 평가 수",
+      "평가 수의 크기"
+    ],
+    "distinct_or_compressed_entries_by_file": {
+      "STORE_A": 544,
+      "ROWS_A": 3,
+      "SUPERVISOR_A": 245,
+      "HEADER": 42,
+      "END_RECORD": 83,
+      "RULE_A": 30
+    },
+    "static_first_last_expansion": {
+      "STORE_A": 804,
+      "ROWS_A": 3,
+      "SUPERVISOR_A": 332,
+      "HEADER": 45,
+      "END_RECORD": 88,
+      "RULE_A": 48
+    },
+    "accept": 39,
+    "reject": 1281,
+    "method": "First and last counted separately for repeated fields even for equal labels (field_table_v3.py:251-254,312-313). Lists omit element deletion. Base stopped, including a single partial and one lost row, plus no_call_row, last_wave_not_started and stopped_no_call_partial. Nested partial warning and traceback lists have one item each. 4,100 total follows supplied output only."
+  },
+  "model_outputs": {
+    "normal_cases": [
+      "complete",
+      "stopped",
+      "no_call_row",
+      "stopped_no_call_partial",
+      "rho_precondition",
+      "last_wave_not_started",
+      "first_wave_stop_no_call",
+      "waves_zero",
+      "zero_denominator_rho_not_run",
+      "first_wave_stop_midway",
+      "stopped_after_all_rows_finished",
+      "measurement_deadline",
+      "late_structural_after_the_deadline",
+      "partial_with_nan",
+      "first_notice_failed",
+      "stop_rule_event",
+      "two_partials"
+    ],
+    "both_false": [
+      "seal_manifest",
+      "record_file_changed_later",
+      "call_count_only"
+    ],
+    "refusals_name_number_matched": {
+      "box_file": [
+        [
+          "start_match",
+          "1",
+          "box_file"
+        ]
+      ],
+      "npy_file": [
+        [
+          "start_match",
+          "1",
+          "npy_files"
+        ]
+      ],
+      "arrays_manifest": [
+        [
+          "start_match",
+          "1",
+          "arrays_manifest"
+        ]
+      ],
+      "unit_hidden_wrong_reason": [
+        [
+          "start_match",
+          "2",
+          "not_run_reason"
+        ]
+      ],
+      "unit_hidden_data_gate": [
+        [
+          "start_match",
+          "2",
+          "not_run_reason"
+        ]
+      ],
+      "rho_hidden": [
+        [
+          "start_match",
+          "2",
+          "rho_not_run_without_cause"
+        ]
+      ],
+      "rho_hidden_before_the_stop": [
+        [
+          "start_match",
+          "2",
+          "rho_not_run_without_cause"
+        ]
+      ],
+      "supervisor_x0": [
+        [
+          "start_match",
+          "4",
+          "line_plan"
+        ]
+      ],
+      "pair_swap": [
+        [
+          "start_match",
+          "5",
+          "row_identity"
+        ]
+      ],
+      "unit_swap": [
+        [
+          "start_match",
+          "5",
+          "task_order"
+        ]
+      ],
+      "row_order_in_unit": [
+        [
+          "start_match",
+          "5",
+          "task_order"
+        ]
+      ],
+      "duplicate_row": [
+        [
+          "start_match",
+          "5",
+          "task_order"
+        ]
+      ],
+      "missing_row": [
+        [
+          "start_match",
+          "5",
+          "task_order"
+        ]
+      ],
+      "rows_a_only": [
+        [
+          "start_match",
+          "5",
+          "rows_copy"
+        ]
+      ],
+      "x_base_and_x_first_changed": [
+        [
+          "start_match",
+          "6",
+          "start_value"
+        ]
+      ],
+      "x_first_only": [
+        [
+          "start_match",
+          "6",
+          "first_call"
+        ]
+      ],
+      "moved_flag_only": [
+        [
+          "start_match",
+          "6",
+          "start_value"
+        ]
+      ],
+      "no_call_with_value": [
+        [
+          "start_match",
+          "6",
+          "no_call_value"
+        ]
+      ],
+      "no_call_without_note": [
+        [
+          "start_match",
+          "6",
+          "no_call_note"
+        ]
+      ],
+      "no_call_but_converged": [
+        [
+          "start_match",
+          "6",
+          "no_call_termination"
+        ]
+      ],
+      "evaluated_without_value": [
+        [
+          "start_match",
+          "6",
+          "first_call"
+        ]
+      ],
+      "partial_x_base_and_x_first_changed": [
+        [
+          "start_match",
+          "7",
+          "partial_start_value"
+        ]
+      ],
+      "partial_missing_in_row": [
+        [
+          "start_match",
+          "7",
+          "pair"
+        ]
+      ],
+      "partial_missing_in_line": [
+        [
+          "start_match",
+          "7",
+          "pair"
+        ]
+      ],
+      "partial_no_call_with_value": [
+        [
+          "start_match",
+          "7",
+          "partial_no_call_value"
+        ]
+      ],
+      "unit_never_observed": [
+        [
+          "start_match",
+          "8",
+          "handoff_unobserved"
+        ]
+      ],
+      "seal_manifest": [
+        [
+          "start_match",
+          "1",
+          "seal_manifest"
+        ],
+        [
+          "options_binding",
+          "1",
+          "seal_manifest"
+        ]
+      ],
+      "options_file": [
+        [
+          "options_binding",
+          "1",
+          "options_file"
+        ]
+      ],
+      "planned_value": [
+        [
+          "options_binding",
+          "2",
+          "planned"
+        ]
+      ],
+      "documented_false": [
+        [
+          "options_binding",
+          "2",
+          "documented"
+        ]
+      ],
+      "accepted_false": [
+        [
+          "options_binding",
+          "2",
+          "accepted"
+        ]
+      ],
+      "implementation_names": [
+        [
+          "options_binding",
+          "2",
+          "implementation"
+        ]
+      ],
+      "header_options": [
+        [
+          "options_binding",
+          "3",
+          "meta"
+        ]
+      ],
+      "store_options": [
+        [
+          "options_binding",
+          "3",
+          "meta"
+        ]
+      ],
+      "end_options": [
+        [
+          "options_binding",
+          "3",
+          "meta"
+        ]
+      ],
+      "one_value_everywhere": [
+        [
+          "options_binding",
+          "3",
+          "meta"
+        ]
+      ],
+      "header_generation": [
+        [
+          "options_binding",
+          "4",
+          "identity"
+        ]
+      ],
+      "store_schema_v1": [
+        [
+          "options_binding",
+          "5",
+          "schema"
+        ]
+      ],
+      "end_schema_v1": [
+        [
+          "options_binding",
+          "5",
+          "schema"
+        ]
+      ],
+      "one_row": [
+        [
+          "options_binding",
+          "6",
+          "row_options"
+        ]
+      ],
+      "one_partial": [
+        [
+          "options_binding",
+          "6",
+          "partial_options"
+        ]
+      ],
+      "data_unit_hidden_alone": [
+        [
+          "start_match",
+          "2",
+          "not_run_reason"
+        ]
+      ],
+      "rho_run_on_a_zero_denominator": [
+        [
+          "start_match",
+          "2",
+          "rho_run_without_precondition"
+        ]
+      ],
+      "denominator_changed": [
+        [
+          "start_match",
+          "2",
+          "rho_denominators"
+        ]
+      ],
+      "call_flag_only": [
+        [
+          "start_match",
+          "4",
+          "uncalled_line"
+        ]
+      ],
+      "partial_task_id_changed": [
+        [
+          "start_match",
+          "7",
+          "partial_identity"
+        ]
+      ],
+      "partial_count_erased": [
+        [
+          "start_match",
+          "7",
+          "partial_eval_bound"
+        ]
+      ],
+      "rule_maxfev": [
+        [
+          "options_binding",
+          "3",
+          "maxfev"
+        ]
+      ],
+      "record_file_changed_later": [
+        [
+          "start_match",
+          "1",
+          "record_files"
+        ],
+        [
+          "options_binding",
+          "1",
+          "record_files"
+        ]
+      ],
+      "waves_zero_without_the_deadline": [
+        [
+          "start_match",
+          "2",
+          "waves_zero"
+        ]
+      ],
+      "waves_zero_with_leftovers": [
+        [
+          "start_match",
+          "2",
+          "waves_zero"
+        ]
+      ],
+      "deadline_flag_with_waves": [
+        [
+          "start_match",
+          "2",
+          "waves_zero"
+        ]
+      ],
+      "stop_only_in_the_last_line": [
+        [
+          "start_match",
+          "2",
+          "stop"
+        ]
+      ],
+      "stop_in_an_earlier_line": [
+        [
+          "start_match",
+          "2",
+          "stop"
+        ]
+      ],
+      "stop_without_a_cause": [
+        [
+          "start_match",
+          "2",
+          "stop"
+        ]
+      ],
+      "stop_seen_by_the_monitor_only": [
+        [
+          "start_match",
+          "2",
+          "stop"
+        ]
+      ],
+      "unknown_name_among_the_not_run": [
+        [
+          "start_match",
+          "2",
+          "not_run_reason"
+        ]
+      ],
+      "rho_hidden_as_a_gate": [
+        [
+          "start_match",
+          "2",
+          "not_run_reason"
+        ]
+      ],
+      "denominator_for_a_rho_that_did_not_run": [
+        [
+          "start_match",
+          "2",
+          "rho_denominators"
+        ]
+      ],
+      "rho_value_does_not_follow_the_denominators": [
+        [
+          "start_match",
+          "2",
+          "rho_value"
+        ]
+      ],
+      "next_task_id_is_short": [
+        [
+          "start_match",
+          "3",
+          "next_task_id"
+        ]
+      ],
+      "one_line_missing": [
+        [
+          "start_match",
+          "4",
+          "line_count"
+        ]
+      ],
+      "call_flag_and_count": [
+        [
+          "start_match",
+          "4",
+          "uncalled_line"
+        ]
+      ],
+      "uncalled_wave_marked_as_called": [
+        [
+          "start_match",
+          "4",
+          "called_line"
+        ]
+      ],
+      "uncalled_line_with_a_structural_list": [
+        [
+          "start_match",
+          "4",
+          "uncalled_line"
+        ]
+      ],
+      "finished_rows_in_an_uncalled_wave": [
+        [
+          "start_match",
+          "4",
+          "uncalled_line"
+        ]
+      ],
+      "unfinished_rows_without_a_stop": [
+        [
+          "start_match",
+          "4",
+          "missing_stop"
+        ]
+      ],
+      "finished_unit_marked_incomplete": [
+        [
+          "start_match",
+          "4",
+          "unit_verdict"
+        ]
+      ],
+      "call_count_only": [
+        [
+          "start_match",
+          "4",
+          "call_counts"
+        ],
+        [
+          "options_binding",
+          "3",
+          "maxfev"
+        ]
+      ],
+      "rows_of_a_unit_that_did_not_run": [
+        [
+          "start_match",
+          "5",
+          "unit_set"
+        ]
+      ],
+      "true_in_x_base": [
+        [
+          "start_match",
+          "6",
+          "start_type"
+        ]
+      ],
+      "true_in_x_first": [
+        [
+          "start_match",
+          "6",
+          "first_call"
+        ]
+      ],
+      "partial_x0_changed": [
+        [
+          "start_match",
+          "7",
+          "partial_identity"
+        ]
+      ],
+      "partial_copies_differ_in_type": [
+        [
+          "start_match",
+          "7",
+          "pair"
+        ]
+      ],
+      "entry_twice": [
+        [
+          "start_match",
+          "7",
+          "pair"
+        ]
+      ],
+      "entry_number_is_true": [
+        [
+          "start_match",
+          "7",
+          "entry_task"
+        ]
+      ],
+      "entry_for_a_task_of_an_earlier_wave": [
+        [
+          "start_match",
+          "7",
+          "entry_task"
+        ]
+      ],
+      "partial_on_a_finished_row": [
+        [
+          "start_match",
+          "7",
+          "pair"
+        ]
+      ],
+      "entry_moved_to_an_earlier_line": [
+        [
+          "start_match",
+          "4",
+          "missing_stop"
+        ]
+      ],
+      "entry_without_partial": [
+        [
+          "start_match",
+          "7",
+          "entry_partial"
+        ]
+      ],
+      "returned_partial_without_a_number": [
+        [
+          "start_match",
+          "7",
+          "entry_task"
+        ]
+      ],
+      "returned_partial_erased_everywhere": [
+        [
+          "start_match",
+          "7",
+          "structural_missing"
+        ]
+      ],
+      "finished_unit_dropped_from_the_handoff": [
+        [
+          "start_match",
+          "8",
+          "handoff_list"
+        ]
+      ],
+      "unfinished_unit_in_the_handoff": [
+        [
+          "start_match",
+          "8",
+          "handoff_list"
+        ]
+      ],
+      "nothing_checked": [
+        [
+          "start_match",
+          "8",
+          "nothing_checked"
+        ]
+      ],
+      "first_wave_not_started": [
+        [
+          "start_match",
+          "8",
+          "nothing_checked"
+        ]
+      ],
+      "all_documented_false": [
+        [
+          "options_binding",
+          "2",
+          "all_documented"
+        ]
+      ],
+      "options_error_without_a_field": [
+        [
+          "options_binding",
+          "3",
+          "options_error"
+        ]
+      ],
+      "identity_with_problems": [
+        [
+          "options_binding",
+          "4",
+          "identity"
+        ]
+      ]
+    },
+    "folder_change_lists_matched": 41,
+    "random_mutation_counts": [
+      37,
+      36,
+      33,
+      38,
+      40,
+      23,
+      25,
+      40,
+      9,
+      32,
+      31,
+      39,
+      35,
+      45,
+      42,
+      29,
+      33,
+      39,
+      31,
+      42,
+      39,
+      11,
+      8,
+      6,
+      8,
+      7,
+      7,
+      5,
+      33,
+      9,
+      39,
+      38,
+      41,
+      39,
+      31
+    ],
+    "source": "judge_model_v3.out.txt A/B, random_runs_v3.out.txt A/B. Label and sum comparisons, not execution evidence from this reviewer."
+  },
+  "scipy_text": {
+    "version": "scipy-1.18.0.dist-info",
+    "files": [
+      {
+        "file": "framework.py",
+        "sha256": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+        "bytes": 38900,
+        "lf_sha_match_expected_option_file": true,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "models.py",
+        "sha256": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+        "bytes": 50694,
+        "lf_sha_match_expected_option_file": true,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "problem.py",
+        "sha256": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+        "bytes": 40203,
+        "lf_sha_match_expected_option_file": true,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "main.py",
+        "sha256": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+        "bytes": 57527,
+        "lf_sha_match_expected_option_file": true,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "settings.py",
+        "sha256": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+        "bytes": 3826,
+        "lf_sha_match_expected_option_file": true,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "utils\\math.py",
+        "sha256": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+        "bytes": 1611,
+        "lf_sha_match_expected_option_file": null,
+        "req_prefix_matches": true
+      },
+      {
+        "file": "optimize\\_minimize.py",
+        "sha256": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+        "bytes": 53050,
+        "lf_sha_match_expected_option_file": null,
+        "req_prefix_matches": false
+      },
+      {
+        "file": "optimize\\_cobyqa_py.py",
+        "sha256": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+        "bytes": 2931,
+        "lf_sha_match_expected_option_file": null,
+        "req_prefix_matches": false
+      }
+    ],
+    "note": "Hash-only text comparison. No code loaded. The three non-core files have only prefixes in §2, so no full identity assertion."
+  }
+}

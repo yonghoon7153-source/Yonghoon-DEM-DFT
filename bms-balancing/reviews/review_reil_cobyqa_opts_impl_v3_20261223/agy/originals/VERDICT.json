@@ -1,0 +1,156 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v3",
+  "reviewer": "AGY",
+  "reasoning_strength": "최상(XHigh)",
+  "verdict": "ACCEPT_IF",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "171f801108caa41312eb19f01b7ba634ecc0df93",
+  "root_tree": "db44e5b15b5920f8444687467ec3e5806a0bf948",
+  "line_number_baseline_commit": "272b4f7eb2fbdffcf3f265b229af4d629b835c37",
+  "review_type": "focused_static_rereview",
+  "non_approvals": [
+    "구현 미승인",
+    "시험 실행 미승인",
+    "emit/check 미승인",
+    "재구축 환경 사용 미승인",
+    "최종 봉인 미승인",
+    "자료 복원 미승인",
+    "Phase A v2 미승인",
+    "C4-A 실행 미승인",
+    "C4-B 미승인",
+    "util_LFP.py 읽기 미승인",
+    "COMSOL 보류"
+  ],
+  "claims": {
+    "L1": {
+      "status": "확인함",
+      "basis": "원장 §215 18 줄 · 요청서 §11 (가) · REQUEST_v2_to_v3.diff (-111/+293) 1:1 대조"
+    },
+    "L2": {
+      "status": "확인함 (정적 대조 · 모형 재실행 미실행)",
+      "basis": "judge_model_v3.py · 실행기/감시 소스 전 경로 · 2026-12-08 실기록 12 파일(7,040 행 · rho 1,408 행) 독립 검증 · 출력 로그 대조"
+    },
+    "L3": {
+      "status": "확인함 (정적 대조 · 모형 재실행 미실행)",
+      "basis": "judge_model_v3.py 89 거부 경우 · FIELD_TABLE_v3.json (981 칸 · 33 까닭 전수 감사) · random_runs_v3.py 35 변조 · 출력 로그 대조"
+    },
+    "L4": {
+      "status": "확인함",
+      "basis": "reil_c4_monitor.py · reil_c4a_run.py · reil_c4_h.py 소스 전수 대조 (P3 형 방어 메모 CL-N1)"
+    },
+    "L5": {
+      "status": "확인함 (설계 정적 대조 · RED/GREEN 실행 미확인)",
+      "basis": "§6-1 수량 재계산(45/168/371/583/407) · 폴더 거부 41 건 vs 판정기 v3 15 항목 간섭 대조 · CALLS_GREEN_A.json 및 c4a_callcount.py 대조 (AF3 ① 조건 CL-IF1)"
+    },
+    "L6": {
+      "status": "확인함 (설계 정적 대조 · M0 자가 시험 미실행)",
+      "basis": "reil_c4a_env_gate.py · 01_gate.json · §7-2/§7-3 절차 대조 · test_c4a_callcount.py 10 줄 -B 바이트(55,095 B · 60b3e4aa…) 독립 재계산"
+    }
+  },
+  "answers": {
+    "Q1": "18 줄 모두 반영, [A] 5 건 전부 닫힘; 표 12(AF3 ①) 만 표지 대기 타임아웃 바깥 단언 명시(CL-IF1) 필요.",
+    "Q2": "실행기·감시 전 경로 및 2026-12-08 7,040 행 대조 결과 정상 실행 오거부 자리 없음(§9 의 6 엄격화 5 자리만 예외).",
+    "Q3": "FIELD_TABLE_v3.json 981 칸(미검사 662 · 33 까닭) 전수 감사 결과 틀린 까닭이나 결속상 누락 칸 없음.",
+    "Q4": "reil_c4_monitor.py 실제 반환 꼴과 일치; RunnerA._supervised P3 구현 시 partial_eval_bound 비-bool int 및 n_eval_observed 형식 방어 권고(CL-N1).",
+    "Q5": "41 폴더 거부 표와 해시 재기재 시 기존 15 항목 간섭 없이 지정 항목만 거짓 성립, 동시 수정 파일 누락 없음.",
+    "Q6": "§7-2·§7-3·§8 의 6 및 AF3 ②·③ 은 빈틈 없음; AF3 ① 표지 대기 실패 처리만 CL-IF1 반영 필요.",
+    "Q7": "v3 신규 문제는 조건부 1건(CL-IF1: AF3 ① 콜백 내 예외 삼킴 → 4/7 거짓 통과 위험)과 비차단 2건(CL-N1, CL-N2).",
+    "Q8": "달라진 의견 없음 — AD1·AD2·AD3·AD5 의 권고와 단서를 v2 와 동일하게 지지(최종 결정은 1저자)."
+  },
+  "old_findings_closure": [
+    {
+      "id": "CK-IF1",
+      "table_rows": [
+        4
+      ],
+      "status": "닫힘",
+      "where": "§6-1 두 표(41 경우 동시 수정 파일 · 해시 재기재 · failed_rule + failed_check 단언)"
+    },
+    {
+      "id": "CK-IF2",
+      "table_rows": [
+        3,
+        8,
+        15
+      ],
+      "status": "닫힘",
+      "where": "§4-5 _canon 정본 비교 · P3 4 항목(9 신원 + 하한) · §4-7 규칙 2·4·7(uncalled_line · call_counts · partial_with_nan · copies_differ_in_type)"
+    },
+    {
+      "id": "CK-N1",
+      "table_rows": [
+        10,
+        16
+      ],
+      "status": "닫힘",
+      "where": "§4-7 읽기 예외 · waves_zero(prep_exceeded/비어 있음) · options_binding 규칙 3(HEADER/RULE_A maxfev 2000 · options_error 키 존재 null) · test_t05_judge_reads_a_run_without_waves"
+    },
+    {
+      "id": "CK-N2",
+      "table_rows": [
+        13
+      ],
+      "status": "닫힘",
+      "where": "§6-1 bool_in_x_base/bool_in_x_first 분리 · 세대 시험 예외형 분리 · 가짜 함수 내 단언 금지 · §7-1 M1/M3 단계·줄 번호·KeyError 키 이름 대조"
+    },
+    {
+      "id": "CK-N3",
+      "table_rows": [
+        5
+      ],
+      "status": "닫힘",
+      "where": "§7-2 kind/8검사/n_problems/problems/tool_error · §7-3 INDEX fsync/3자 번호 일치/단일 마감/1,800 s/단조 시계 · M0 자가 시험"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CL-IF1",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "existed_in_v2": false,
+      "title": "AF3 ① test_05_global_stops 2 자식 표지 10 s 대기 타임아웃의 콜백 내 예외 삼킴으로 인한 4/7 경우 거짓 통과 위험",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md:560",
+        "scripts/reil_c5_pilot.py:287-291",
+        "scripts/reil_c5_pilot.py:487-491",
+        "scripts/reil_c5_pilot.py:503-507",
+        "tests/test_reil_c5_pilot.py:288-302"
+      ],
+      "fix": "§6-2 AF3 ① 에 §6-1 원칙(가짜 함수 내 단언 금지)을 적용해 2 자식 표지 수집 완료를 _orch(...) 바깥에서 want 단언보다 먼저 검증해 '두 자식의 시작을 확인하지 못함' 으로 실패하게 명시하고, FAKE_UTIL.objective_fun 첫 호출 진입(분기·sleep 이전)에서 PID 별 표지를 쓰도록 명시.",
+      "verify": "M1 tests/test_reil_c5_pilot.py 정적 대조 및 M8 GREEN 통과 확인."
+    },
+    {
+      "id": "CL-N1",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "existed_in_v2": false,
+      "title": "§4-5 실행기 P3 partial_eval_bound 의 비-bool int 및 n_eval_observed 형식 방어 명시",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md:242",
+        "scripts/reil_c4a_run.py:1197-1218",
+        "evidence/reil_opts2_impl_request_v3_20261223/judge_model_v3.py:311-314",
+        "evidence/reil_opts2_impl_request_v3_20261223/judge_model_v3.py:339-340"
+      ],
+      "fix": "M4 구현 시 RunnerA._supervised P3 partial_eval_bound 에서 n_eval_observed 정규식 불일치 또는 partial.n_eval 비-bool int 를 예외 대신 P3 실패로 기록.",
+      "verify": "M4 scripts/reil_c4a_run.py P3 구현 대조."
+    },
+    {
+      "id": "CL-N2",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "existed_in_v2": false,
+      "title": "§4-7 규칙 8 handoff_list 의 '계획한 unit 가운데 나머지' 문구와 모형(order=미실행 제외) 간 용어 구분",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md:315",
+        "evidence/reil_opts2_impl_request_v3_20261223/judge_model_v3.py:326",
+        "scripts/reil_c4a_run.py:1553",
+        "evidence/reil_c4a_20261208/run/END_RECORD.json"
+      ],
+      "fix": "'계획한 unit 가운데 나머지' 를 '실행 계획에 오른 unit (미실행 제외) 가운데 나머지' 로 구분.",
+      "verify": "문서 문구 및 M4 판정기 v4 check_start_match 대조."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "method": "Independent JSON, raw little-endian 4d and scalar comparisons on archived 2026-12-08 records only. §4-3 on non-fixed A2 rows with radius 0.1. No solver, candidate, or supplied evaluator run.",
+  "source": "evidence/reil_c4a_20261208/run/",
+  "old_record_hashes_matched": {
+    "COUNTS.json": "c76f224ddc3bd1e1378a266b1ceec383bf5b9ad15dc1b95799bf9078e1c5384a",
+    "HEADER.json": "2b5f2dde7c44d4da7036555d57cdd76d85f3073edd4792a37d9079aaad987cc2",
+    "IDENTITY.json": "ede801e554f9ca1aa3e9585b64e95621ae9dada24c0a4ff1f643bab0545ab23c",
+    "OPERATION.json": "a46a2255b0eb831604adfe9498648ef4fea436c767d24ddd719c58f03e57783b",
+    "RESOURCES.json": "e772410892a01e6531f2513bbb73cab65408d7daa61a2d61a5547002dc5da6b4",
+    "ROWS_A.json": "c84a6be7f95116b218ca1125f4f7c8ea941104ef701562c93a0c993cad30212d",
+    "ROW_INTEGRITY_A.json": "583c23b8f9065e1eb549b61e802d331d9da3920e8b41a8d84888f48f27d24b81",
+    "RULE_A.json": "e065518add7f5c23849024bbc77763b597fe7bf6f5fb3acd56861cb5d7b9967a",
+    "STORE_A.json": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d",
+    "WARNINGS.json": "de246991c75468163415654508e7732cd649d5c3ff3754ca1528aec936001541"
+  },
+  "plan": {
+    "units": 77,
+    "not_run": 22,
+    "waves": 12,
+    "tasks": 7040,
+    "matched_supervisor_plan_rows": 7040,
+    "matched_store_rows_and_identities": 7040,
+    "matched_handoff_units": 55,
+    "A2_rows": 1408,
+    "cell10_rows": 640,
+    "intersection": 128,
+    "boxes": {
+      "A0_their_box": [
+        [
+          0.6,
+          0.5,
+          0.005,
+          0.0
+        ],
+        [
+          1.1,
+          1.1,
+          0.5,
+          1.0
+        ]
+      ],
+      "A1_A2_wide_box": [
+        [
+          0.3,
+          0.3,
+          -0.5,
+          -0.5
+        ],
+        [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ]
+      ]
+    }
+  },
+  "rho": {
+    "matched_denominator_pairs": 11,
+    "valid_rho_equal": 1408,
+    "arithmetic_only": {
+      "task_id": 5632,
+      "worker": 0,
+      "objective": "rho",
+      "unit": "rho|A0|0",
+      "region": "A0",
+      "row": 0,
+      "seed": 0,
+      "run_id": 0,
+      "x0": [
+        0.8049747942946852,
+        1.0784721311181784,
+        0.4295391631964594,
+        0.663762946613133
+      ],
+      "denominators": [
+        0.007361234051041796,
+        0.009931550701110079
+      ],
+      "components": {
+        "J_D": 0.015322384199325651,
+        "J_V": 0.011356924231870874
+      },
+      "ratios": [
+        1.5428016760672878,
+        1.5427987693415313
+      ],
+      "value": 1.5428016760672878,
+      "max_first_ratio_and_NaN": 1.5428016760672878,
+      "both_ratios_finite_if_second_NaN": false
+    }
+  },
+  "prediction_only": {
+    "sample": {
+      "task_id": 256,
+      "worker": 0,
+      "objective": "J_V",
+      "unit": "J_V|A2|0",
+      "region": "A2",
+      "row": 0,
+      "seed": 0,
+      "run_id": 0,
+      "x0": [
+        0.7919395063072443,
+        1.4569442622363566,
+        1.215309750288725,
+        0.8275258932262659
+      ],
+      "correct": {
+        "x_base": [
+          0.7919395063072443,
+          1.44,
+          1.215309750288725,
+          0.8275258932262659
+        ],
+        "projected": []
+      },
+      "wrong_box": {
+        "x_base": [
+          0.7919395063072443,
+          1.1,
+          0.5,
+          0.8275258932262659
+        ],
+        "projected": [
+          1,
+          2
+        ]
+      }
+    },
+    "different_bases": 1397,
+    "different_projection_lists": 1353,
+    "historical_x_first_present": 0
+  }
+}

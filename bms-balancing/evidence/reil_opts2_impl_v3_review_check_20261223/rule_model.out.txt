@@ -1,0 +1,50 @@
+A. v3 의 규칙에 넣은 결과 / 고친 규칙의 후보에 넣은 결과
+  [C] CJ-B2 번호만 지운 (ours · optimize) 사건 · 그 부분 기록을 세 곳에서 지움
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 7 entry_task · options_binding 참
+  [우리] 위와 같고 사건의 출처를 작업자로 바꿈 (중지 까닭의 글은 그대로)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 7 structural_reason · options_binding 참
+  [우리] 두 사건 가운데 첫 사건과 그 부분 기록을 지움 (중지 까닭은 지운 사건의 글)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 7 structural_reason · options_binding 참
+  [우리] 사건과 부분 기록을 지우고 감시 줄과 끝 기록의 까닭을 마감으로 (행에 적힌 까닭은 구조 오류)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 4 row_reason · options_binding 참
+  [C] CL-B3 900 s 를 넘긴 unit 의 판정만 WITHIN_900 으로 바꾸고 인계에 넣음 (같은 줄의 사후 검사는 초과)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 4 unit_verdict · options_binding 참
+  [우리] 감시가 멈춘 wave 에서 판정과 사후 검사를 함께 지우고 인계에 넣음 (RULE_A 는 초과)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 4 rule_copy · options_binding 참
+  [C] CK-B5 부른 마지막 wave 와 부르지 않은 wave 의 표지 · 규칙을 맞바꿈
+     v3: start_match 참 · options_binding 참 / 후보: start_match 참 · options_binding 거짓 3 rule_wave
+  [C] CK-B5 규칙 목록의 둘째를 첫째의 사본으로
+     v3: start_match 참 · options_binding 참 / 후보: start_match 참 · options_binding 거짓 3 rule_wave
+  [C] CL-IF1 유효한 ρ 행의 J_D 성분만 NaN
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 2 valid_value · options_binding 참
+  [우리] 분모를 구하는 유효한 J_V 행의 값이 NaN (다섯째 자리)
+     v3: start_match 참 · options_binding 참 / 후보: start_match 거짓 2 valid_value · options_binding 참
+  견줄 것 — 같은 ρ 행의 J_V 만 NaN: v3 start_match 거짓 2 rho_value · options_binding 참 · 분모 행의 첫 자리가 NaN: v3 start_match 거짓 2 rho_run_without_precondition · options_binding 참 (자리에 따라 결과가 갈린다)
+B. 고친 규칙의 후보가 정상 기록을 거부하지 않는가
+  모형의 정상 기록 17 모두 참 (`stop_rule_event` 는 중지 까닭의 글을 감시 모듈이 쓰는 글로 고친 뒤 — 고치기 전에는 7 structural_reason)
+  등록한 17 밖의 정상 꼴 4 (평가 수의 칸이 없는 부분 기록 · 재평가 단계의 구조 중지 · 비용 규칙의 중지 · 작업자의 비정상 종료) 모두 참
+  77 unit 전체 크기의 합성 기록 3 (끝까지 돈 실행 · 행 9 의 ρ 에서 멈춘 실행 · 행 10 의 ρ 만 앞 조건이 없는 실행) 모두 참
+  2026-12-08 실행 기록 (새 칸만 계산해 채움) 참 — 대조 7,040
+  등록한 거부 경우 89 — 적힌 항목의 번호와 이름은 모두 그대로. 87 은 결과 전체가 같고, 2 (call_flag_and_count · uncalled_wave_marked_as_called) 는 옵션 항목도 함께 거짓이 된다 (3 rule_wave — 시험의 기대값을 두 항목으로 적어야 한다)
+  무작위 정상 실행 600 (v3 의 근거와 같은 만들기) 가운데 참 600
+C. 틀린 판정기 — 등록한 시험이 알아채는가 · 전체 크기의 기록이 알아채는가
+  [C] CL-B2 — A2 행의 예측에 A0 의 상자를 씀
+     등록한 시험: 정상 17 / 17 · 거부 89 / 89 · 칸 표 1320 / 1320 이 기대대로 (모두 통과 = 알아채지 못함)
+     전체 크기 — 끝까지 돈 실행: start_match 거짓 6 start_value · options_binding 참
+     전체 크기 — 행 9 의 ρ 에서 멈춘 실행: start_match 거짓 6 start_value · options_binding 참
+     전체 크기 — 행 10 의 ρ 만 앞 조건이 없는 실행: start_match 거짓 6 start_value · options_binding 참
+  [우리] ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음
+     등록한 시험: 정상 17 / 17 · 거부 89 / 89 · 칸 표 1320 / 1320 이 기대대로 (모두 통과 = 알아채지 못함)
+     전체 크기 — 끝까지 돈 실행: start_match 참 · options_binding 참
+     전체 크기 — 행 9 의 ρ 에서 멈춘 실행: start_match 참 · options_binding 참
+     전체 크기 — 행 10 의 ρ 만 앞 조건이 없는 실행: start_match 거짓 2 rho_not_run_without_cause · options_binding 참
+  [우리] 인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례)
+     등록한 시험: 정상 17 / 17 · 거부 89 / 89 · 칸 표 1320 / 1320 이 기대대로 (모두 통과 = 알아채지 못함)
+     전체 크기 — 끝까지 돈 실행: start_match 거짓 8 handoff_list · options_binding 참
+     전체 크기 — 행 9 의 ρ 에서 멈춘 실행: start_match 거짓 8 handoff_list · options_binding 참
+     전체 크기 — 행 10 의 ρ 만 앞 조건이 없는 실행: start_match 거짓 8 handoff_list · options_binding 참
+  [우리] 중지 뒤의 ρ 인지를 이름의 글자 차례로 가름
+     등록한 시험: 정상 17 / 17 · 거부 89 / 89 · 칸 표 1320 / 1320 이 기대대로 (모두 통과 = 알아채지 못함)
+     전체 크기 — 끝까지 돈 실행: start_match 참 · options_binding 참
+     전체 크기 — 행 9 의 ρ 에서 멈춘 실행: start_match 거짓 2 rho_not_run_without_cause · options_binding 참
+     전체 크기 — 행 10 의 ρ 만 앞 조건이 없는 실행: start_match 참 · options_binding 참
