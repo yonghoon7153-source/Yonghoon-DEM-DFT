@@ -89,7 +89,7 @@ OCV 적합도 Peak C 면적법도 **같은 방향으로**(LAM_PE → LLI) 틀린
 
 원문 식 (9): 입자 파괴 확률이 리튬화 상태와 무관 → 격리된 부분의 리튬화도 = 순환
 구간 중점 `x_crk = [min(x) + max(x)]/2`. 그 결과 `LAM_liNE/LAM_NE ≈ 0.36` 은 측정이
-아니라 구성이다 (`[재현]` 순환 구간 `[0, 0.78]` 의 중점 0.39). [[birkl-ocv-degradation-diagnostic]]
+아니라 구성이다 (`[재현]` 순환 구간 중점: 신품 `[0, 0.78]` 의 0.39 → SOH 79.4 % 의 0.35 — 0.36 은 그 가중 평균). [[birkl-ocv-degradation-diagnostic]]
 이 "동시 LLI 가 있으면 li/de 는 유일하게 식별되지 않는다" 고 인쇄하고 포기한 분할을
 **가정 하나로** 되살린 것이며, XRD′ 검증은 LAM_NE 총량으로만 보정되므로 이 분할을
 검증하지 못한다. [[halfcell-window-parametrization-lineage]] 의 "여분을 죽이는 방법"

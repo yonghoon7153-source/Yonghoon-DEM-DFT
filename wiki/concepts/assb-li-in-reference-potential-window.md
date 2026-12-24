@@ -789,7 +789,7 @@ shift less than 3 mV"*. `[추론]` WE·CE 가 **둘 다 2상 평탄에 고정**�
 (*ACS AMI* **9** (2017) 35888, JLU Giessen; In \| LGPS \| 코팅 LCO 2전극 · 기준극 0 · 5차 묶음 #6).
 
 - **① 환산 — 상수 하나.** `[인쇄]` "Galvanostatic cycling of the cells was carried out in the voltage range of 2.0−3.6 V vs In/InLi,39 which corresponds to about 2.6−4.2 V vs Li+/Li" — 0.6 V(양 끝 같은 값) · [39] = Takada 1996 *SSI* 86–88, 877 = 108호. 108호 판정: Li 대비 In–Li 개회로는 원전 자신의 측정이지만 '0.6' · '0.62' 를 문장으로 인쇄하지 않고 값은 그림 4 에만(≈0.625 → 0.616 V) ⇒ `[해석]` 이 편의 '0.6' 은 원전 그림 값의 반올림을 문장으로 옮긴 형태다. 본문 · 그림의 다른 전위는 전부 vs In/InLi(그림 1 축 이름 'Cell voltage / V' 는 기준 미표기) · "sulfur … electrochemically active at lower voltages (e.g., 2.5 V vs Li+/Li)" 만 Li 기준.
-- **② 음극 — 순 In 박.** `[인쇄]` "A thin indium foil with a diameter of 8 mm (Alfa Aesar, 99.99%, 0.125 mm in thickness)" · Li 사전 합금 · Li 박 보충 0(같은 장치 63호의 장기 셀은 Li 박 1:60 — 인쇄). `[해석]` 첫 충전의 처음 수 mAh g⁻¹ 동안 In 표면에 InLi 상이 아직 없어 'vs In/InLi' 영점이 서지 않는다 — 바로 그 구간에 탄소 셀의 '추가 경사' 가 있다; 무탄소 셀은 같은 음극 · 같은 구간에서 즉시 3.3 V 평탄이라 경사를 음극 탓으로 돌리기는 어렵다.
+- **② 음극 — 순 In 박.** `[인쇄]` "A thin indium foil"(∅8 mm · 0.125 mm · Alfa Aesar 99.99 %) · Li 사전 합금 · Li 박 보충 0(같은 장치 63호의 장기 셀은 Li 박 1:60 — 인쇄). `[해석]` 첫 충전의 처음 수 mAh g⁻¹ 동안 In 표면에 InLi 상이 아직 없어 'vs In/InLi' 영점이 서지 않는다 — 바로 그 구간에 탄소 셀의 '추가 경사' 가 있다; 무탄소 셀은 같은 음극 · 같은 구간에서 즉시 3.3 V 평탄이라 경사를 음극 탓으로 돌리기는 어렵다.
 - **③ 저장고 — 대조와 시험 셀이 다를 가능성.** 무탄소 대조 곡선이 63호 그림 9 셀 C(Li 박 셀로 읽힘)와 수치 일치(`[도표·화소]` CE ±0.02 %p) — 상대극의 Li 재고 · 평탄 유지 조건이 대조 ↔ 시험에서 달랐을 가능성.
 - ⇒ 계보: … → 숫자 없는 측정 원전(108호 — 1996) / **실험 편이 그 그림 값을 '0.6 V 상수' 한 줄 환산으로 옮기고 근거를 108호에 다는 편 · 순 In 박 · 대조 셀 저장고 미상(110호 — 2017)**. 칸 이동 없음(Q5): 전위 측정 0 · 기준극 0.
 
@@ -798,8 +798,8 @@ shift less than 3 mV"*. `[추론]` WE·CE 가 **둘 다 2상 평탄에 고정**�
 `raw/papers/kasemchainan2019_critical-stripping-current-void-dendrite-li-anode.md`
 (*Nat. Mater.* **18** (2019) 1105, Oxford(Bruce); Li \| Li₆PS₅Cl \| Li 3전극 · 운전 3 · 7 MPa · 5차 묶음 #7).
 
-- **① 기준극 — Li 박 한 조각.** `[인쇄]` "In the case of the three-electrode cell, a 0.5-mm-diameter Li reference electrode was additionally placed beside the working electrode" · "with the potential of the working electrode being measured against the reference electrode". WE · CE · RE 가 모두 같은 Li 박(200 µm → 10 t 압착 40 µm · 표층 칼로 제거) — 영점은 정의상 Li/Li⁺ 이고 DC 값이 결과(박리 끝 18.6 → 132.4 mV `[도표·벡터]`)에 그대로 들어간다(46호는 AC 분할 전용이라 안 들어갔다).
-- **② 확인 · 누설 · 표류 — 0.** `leak` · `drift` · `calibrat` 인쇄 0 · RE 안정성 검사 0. `[도표]` SI S4(WE · CE 동시 기록)에서 반 사이클 사이 휴지(≈0.34–0.43 h `[도표·화소]`) 동안 두 전극 모두 ≈0 mV — 이것이 지면의 유일한 영점 정합(P11 의 공짜판)이다. 원장 §2 공백 3번(누설 · 드리프트)에 한 편 더 0.
+- **① 기준극 — Li 박 한 조각.** `[인쇄]` 3전극 셀에서 ∅0.5 mm Li 기준극을 "additionally placed beside the working electrode" · "with the potential of the working electrode being measured against the reference electrode". WE · CE · RE 가 모두 같은 Li 박(200 µm → 10 t 압착 40 µm · 표층 칼로 제거) — 영점은 정의상 Li/Li⁺ 이고 DC 값이 결과(박리 끝 18.6 → 132.4 mV `[도표·벡터]`)에 그대로 들어간다(46호는 AC 분할 전용이라 안 들어갔다).
+- **② 확인 · 누설 · 표류 — 0.** 누설 · 표류 · 안정성 검사 0(`leak` · `drift` · `calibrat` 낱말 세기는 요약본에 없어 다시 확인하지 못했다). `[도표]` SI S4(WE · CE 동시 기록)에서 반 사이클 사이 휴지(≈0.34–0.43 h `[도표·화소]`) 동안 두 전극 모두 ≈0 mV — 이것이 지면의 유일한 영점 정합(P11 의 공짜판)이다. 원장 §2 공백 3번(누설 · 드리프트)에 한 편 더 0.
 - **③ 남는 오차 — 위치.** RE 는 WE 와 같은 면 · 옆(거리 미인쇄) · SE 원판 두께 미인쇄 · IR 보정 0 → WE 전위에 들어간 SE 옴 몫을 못 정한다(40호 처방 줄 '3전극 옴 몫은 기준극 위치가 정한다' 적용 불가). `[재현]` 2전극 7 MPa · 1.0 DC ±≈18 mV ≈ 3전극 WE ±≈9 mV 의 2 배 — 모순은 없으나 검산도 안 된다.
 - ⇒ 계보: … → 영점이 들어가지 않는 자리(46호 — 같은 금속 · AC) / **같은 금속 · DC — 영점은 자명하고 오차는 위치로 옮겨 간 자리(111호 — 2019)**. 칸 이동 없음(Q5): Li-In 0 · 기준 전위 측정 0 · 영점 명제 0.
 
@@ -819,7 +819,7 @@ shift less than 3 mV"*. `[추론]` WE·CE 가 **둘 다 2상 평탄에 고정**�
 `raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md`
 (*Adv. Energy Mater.* **11** (2021) 2100126, 연세대(Jung Y.S.) + 한양대 · DGIST · UNIST; NCA88 복합체 ‖ LPSX 150 mg(≈610 µm) ‖ Li₀.₅In 분말(공칭) · ∅13 mm PEEK · Ti 봉 · 370 MPa 압착 · 운전 '≈70 MPa' · 30 °C · 2전극 · 기준극 0 · 5차 묶음 #9).
 
-- **① 영점 — 0 회.** `0.62` · `0.6 V` · `vs Li-In` **0 회** — 반쪽셀 창 "3.0–4.3 V (vs Li/Li+)" · EIS 상태 "discharged to 3.8 V (vs Li/Li+) at 0.1C" · 전압 전부 'vs Li/Li⁺'(본문 21 · SI 11 회) — 환산 축이고 환산값이 없다. 같은 연구실 41호(2018)는 "0.62 V (vs. Li/Li+)" 를 인쇄했고 112 · 65호(2017)는 0 — 이 편(2021)은 112 · 65호와 같은 표기다.
+- **① 영점 — 0 회.** `0.62` · `0.6 V` · `vs Li-In` **0 회** — 반쪽셀 창 3.0–4.3 V vs Li/Li⁺ · EIS 상태 "discharged to 3.8 V (vs Li/Li+) at 0.1C" · 전압 전부 'vs Li/Li⁺'(본문 21 · SI 11 회) — 환산 축이고 환산값이 없다. 같은 연구실 41호(2018)는 "0.62 V (vs. Li/Li+)" 를 인쇄했고 112 · 65호(2017)는 0 — 이 편(2021)은 112 · 65호와 같은 표기다.
 - **② 이름 · 조성.** `[인쇄]` "The Li-In counter electrodes (or reference electrodes), which were partially lithiated indium (nominal composition of Li0.5In), were prepared by mixing Li … and In … powders" — 2전극(기준극 따로 0 · 112호 "counter and reference electrode" 와 같은 이름 붙임). `[재현]` 공칭 Li 33.3 at% — 42호 창(≈1–47 at%) 안에서 시작 · 분말 질량 · 재고비 · 근거 인용 0 → 충전 뒤 조성 · 평탄 조건 판정 불가.
 - **③ 같은 지면의 다른 기준.** LTO 영변형 상대 압력 셀(그림 5b · d · S20 · S23)은 축 'Voltage (V)'(vs LTO) · `[도표]` P/LYC ‖ LTO 충전 끝 ≈2.75 V ≈ 4.3 − 1.55(`[해석]` R-LTO 1.55 V 관례로 4.3 V vs Li 까지 충전한 것으로 읽힘 · 인쇄 0 — (소)). 한 편 안에서 In 가지와 R-LTO 가지가 둘 다 환산 없이 쓰인다.
 - ⇒ 계보: … → 같은 연구실 선행 — 오프셋 값 0 · 분말 근거 인용 0(112호, 2017) / **0.62 V 인쇄(41호 — 2018) 뒤에도 환산 0 · R-LTO 압력 셀을 같은 지면에 둔 편(113호 — 2021)**. 칸 이동 없음(Q5): 전위 측정 0 · 기준극 0.
@@ -829,7 +829,7 @@ shift less than 3 mV"*. `[추론]` WE·CE 가 **둘 다 2상 평탄에 고정**�
 `raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md`
 (*Adv. Energy Mater.* **10** (2020) 1903360, 한양대(Jung Y.S. · Sun Y.-K.) — 113호의 자기 선행 [37]; NCA80 · FCG75 복합체 ‖ Li₆PS₅Cl 150 mg ‖ Li₀.₅In 분말(공칭) 또는 Li 박 20 µm · ∅13 mm PEEK · Ti 막대 · 370 MPa 압착 · 운전 '≈70 MPa'(Li₀.₅In · LTO) · '≈7 MPa'(Li) · 30 °C · 2전극 · 기준극 0 · 5차 묶음 #10).
 
-- **① 영점 — 0 회.** `[인쇄]` "Counter electrodes (or anodes) were partially lithiated indium (nominal composition of Li0.5In) or Li metal foil (20 µm). The Li0.5In was prepared by mixing Li … and In … powders.[47]" · 그림 1d · 2 · S9 축 'Voltage (V vs. Li/Li⁺)' · 차단 '3.0 and 4.3 V (vs Li/Li+)' · `0.62` · `vs Li-In` · 환산 문장 **0 회**(본문 'vs Li/Li+' 23 · SI 5 회) · Li₀.₅In 양 인쇄 0.
+- **① 영점 — 0 회.** `[인쇄]` 상대극(음극)은 "partially lithiated indium (nominal composition of Li0.5In)" 또는 Li 박 20 µm · Li₀.₅In 은 "prepared by mixing Li … and In … powders.[47]" · 그림 1d · 2 · S9 축 'Voltage (V vs. Li/Li⁺)' · 차단 '3.0 and 4.3 V (vs Li/Li+)' · `0.62` · `vs Li-In` · 환산 문장 **0 회**(본문 'vs Li/Li+' 23 · SI 5 회) · Li₀.₅In 양 인쇄 0.
 - **② 같은 연구실의 앞 판.** `[해석]` [47] = 41호(같은 연구실 · 2018)는 "calibration of voltages … by adding 0.62 V" 를 인쇄했다 → 이 편(2020 — 41호 뒤 · 113호 앞)도 +0.62 V 관례로 읽힌다(확정 아님 · 이 지면에 상수 0). 0.62 ↔ 0.60 관례 차(≈20 mV — §3-b (오))가 이 편의 상한 4.1 · 4.3 V 와 EIS 상태 3.8 V 를 Li-In 기준으로 되돌릴 때 그만큼 움직인다(`[재현]` 산술).
 - **③ 같은 지면의 다른 기준 둘.** LTO 압력계 셀(n/p 1.3 · 그림 3k)은 셀 전압 'E (V)' 1.5–2.8 을 환산 없이 그린다 · Li 금속 셀(그림 6 · ≈7 MPa)은 실제 Li 기준 — 한 지면 세 상대극(Li₀.₅In · LTO · Li)의 전압 축이 서로 다른 기준이다.
 - ⇒ 계보: … → 0.62 V 인쇄(41호 — 2018) 뒤에도 환산 0 · R-LTO 압력 셀을 같은 지면에 둔 편(113호 — 2021) / **그 사이의 같은 계열 판 — 'vs Li/Li⁺' 인쇄 · 환산 0 · 세 상대극(114호 — 2020)**. 칸 이동 없음(Q5): 전위 측정 0 · 기준극 0.

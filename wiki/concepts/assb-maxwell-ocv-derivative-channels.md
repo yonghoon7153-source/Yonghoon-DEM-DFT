@@ -48,7 +48,7 @@ protocol" 이라 이름 붙인 것은 **OCV 라는 한 상태함수 `E(x, T, P)`
 가르는가이다. 이 편은 `E(x)` 를 적합하지 않고 `∂E/∂T`·`∂E/∂P` 를 잰다 — 즉
 [[constrained-crb-identifiability]] 의 세 조작(제약 추가 · **관측 추가** · 창 이동) 중
 **관측 추가**이며, 감도행렬에 두 행 묶음 `∂(∂E/∂T)/∂θ_j`·`∂(∂E/∂P)/∂θ_j` 가 더해진다.
-Mohtat 2019 의 팽창 `Δt_c` 와 같은 자리에 앉는 **첫 ASSB 실험 표본**이다.
+Mohtat 2019 의 팽창 `Δt_c` 와 같은 자리에 앉는 **ASSB 실험 표본**이다(흡수 순서로는 첫째 — 발표는 97호 Koerver 2018 이 7 년 앞선다, 아래 §4).
 
 이득 조건은 Mohtat 식 39 그대로 — **새 행 ≠ 0 이고 기존 행과 독립**. `[해석]` 우리 쌍에
 대해 손으로 부호를 적으면:
@@ -75,7 +75,7 @@ may not directly affect the early-cycle performance". `[해석]` [[assb-apparent
 **문턱형**이고, 문턱 아래에서 OCV 적합은 `LAM_PE ≈ 0` 을 (정확히) 보고하면서 void 2 배를
 **놓친다** — 오독이 아니라 **무감**. 그것을 보는 것이 이 페이지의 두 번째 채널이다.
 
-### 3. 압력이 **관측 변수**가 된다 — 계보 최초의 `E(P)`
+### 3. 압력이 **관측 변수**가 된다 — 읽은 순서로 첫 `E(P)`(발표는 97호 2018 이 먼저)
 
 4호의 `P↑`([[assb-pressure-reapplication-separation-test]])는 300 MPa · 비가역 · 1 회
 (**대신호**). volumetry 의 ΔP = −5 MPa 는 가역 · 반복 가능 · 0.4 mV (**소신호**) — 같은
@@ -142,7 +142,7 @@ may not directly affect the early-cycle performance". `[해석]` [[assb-apparent
   ② ΔS(x) 를 [[halfcell-ocp-shape-invariance]] 의 **두 번째 상태함수 검사**로 — 아핀 창이 맞으면
   `E(x)` 와 `∂E/∂T(x)` 가 **같은 (α, β)** 로 재조정돼야 한다. SOC 축 변환이 먼저다(G7).
   ③ sum rule 검사를 S2 세 셀에 — 우리가 그림으로 할 수 있는 뺄셈.
-- **13호(Zheng 2026)가 요구한 "pressure sensing"** 을 이 편은 **진단 조작**으로 쓴다 — 13호의
+- **13호(Zheng 2026)가 요구한 압력 센서 계측("piezoelectric or thin-film pressure sensors")** 을 이 편은 **진단 조작**으로 쓴다 — 13호의
   SOH 2 항(true AM loss ↔ usable capacity)에 **세 번째 축(void)** 이 붙되, 그 축이 **용량에 안
   보인다**(§2)는 것까지.
 - **10·11호 EIS/DRT 와의 관계**: `[인쇄]` "overpotential tracking and EIS … limited in their
@@ -157,7 +157,7 @@ may not directly affect the early-cycle performance". `[해석]` [[assb-apparent
   의존한다(§3, 경고 2).
 - **"void 는 용량에 안 보인다" 를 일반화하지 않는다.** 50 사이클 · 2 점 · 조건당 셀 1 · 0.5C
   의 것이다. 4호는 같은 자릿수의 void 에서 98 % 손실을 봤다(다른 화학·압력·율).
-- **Q4 가 측정됐다고 하지 않는다** — `assb` **0/14 편** 그대로.
+- **Q4 가 측정됐다고 하지 않는다** — `assb` **0/117 편** 그대로(117호까지 · 이 줄을 쓴 14호 때는 0/14).
 - **97호 기울기를 재료 상수로 옮기지 않는다** (2026-10-02) — 셀 하나씩 · 오름 램프 · 무변형 상대극 가정 · 25 °C 의 값이고 결정학 예측보다 ×1.5 크다(비가역 · 하중 성분 미분리). 압력 항 mV 는 선형 외삽 `[재현]` 이다.
 - **103호 모형의 V_str(91 mV)을 압력 채널의 크기로 옮기지 않는다** (2026-10-03) — 면내 강체 구속이 만든 GPa 내부 응력 위의 모형 출력이고 외부 압력 · 측정이 아니다; 전극 계수(2.38 · 4.32 mV/100 MPa)는 표 I Ω(양극 ×≈7 기준 의심) 위의 산술이다.
 
@@ -165,7 +165,7 @@ may not directly affect the early-cycle performance". `[해석]` [[assb-apparent
 - [[assb-contact-loss-vs-lampe]] — 닻 질문. 이 페이지가 그 "관측 추가" 후보를 준다.
 - [[constrained-crb-identifiability]] — 관측 추가의 정식화(Mohtat 식 39). 이 페이지가 그 ASSB 표본.
 - [[assb-pressure-reapplication-separation-test]] — 대신호 `P↑` 연산자. 이 페이지의 volumetry 가 그 **소신호 판**.
-- [[assb-stack-pressure-operating-window]] — 압력 창. 계보 최초의 `E(P)` 가 여기 붙는다.
+- [[assb-stack-pressure-operating-window]] — 압력 창. `E(P)` 실측(14호 · 더 이른 97호)이 여기 붙는다.
 - [[assb-apparent-capacity-decomposition]] — 3 항 분해. **void ≠ `Q_apparent`** 실측이 `θ_AM` 항에 붙는다.
 - [[composite-cathode-percolation-utilization]] — `θ_AM ≈ 1 above p_c` 의 실험적 대응(§2).
 - [[halfcell-ocp-shape-invariance]] — ΔS(x) 를 두 번째 상태함수 검사로 쓰는 자리.

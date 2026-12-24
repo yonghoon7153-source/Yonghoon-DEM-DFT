@@ -617,7 +617,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 `raw/papers/neumann2020_interfacial-effects-thiophosphate-assb-model.md` (Neumann · Randau · … · Janek · Latz 2020 *ACS Appl. Mater. Interfaces* 12, 9277 — 3D 해상 모형(BEST · CT 재구성) + 자기 실험 · β-Li₃PS₄ \| 무탄소 NMC622 70 : 30 wt \| Li 금속 · 5차 묶음 #5).
 
-- `[인쇄]` "the electronic conductivity of NMC622 shows a significant decrease by up to 4 orders of magnitude during lithiation" · "This is a self-limiting process" · "the decreasing electronic conductivity close to the current collector is the major source of the capacity loss" · 73호가 [31] 로 매단 '이용률 = 연결 입자 수' 정의는 이 편 지면에 0(`utiliz*` 13 회 — 리튬화 정도 뜻 · `isolat*` 0).
+- `[인쇄]` NMC622 의 전자 전도도가 리튬화 동안 크게 떨어진다("up to 4 orders of magnitude during lithiation") · 그 차단은 "self-limiting process" 다 · "the decreasing electronic conductivity close to the current collector is the major source of the capacity loss" · 73호가 [31] 로 매단 '이용률 = 연결 입자 수' 정의는 이 편 지면에 0(`utiliz*` 13 회 — 리튬화 정도 뜻 · `isolat*` 0).
 - `[도표·벡터]` σ_x,eff 0.173 · 0.171 · 0.135 · 0.043(42 · 30 · 11 · 1 % — 본문 'almost 60%' ↔ −74.9 %) · 표준 전극의 30 % 는 재구성의 집전체 쪽 복셀 잘라내기에 달림.
 - ⚠ σ(χ) 는 액체 셀 측정([40] Noh · [41] Amin — 제목 기준 NMC333 · 523)의 적합이고 시험 실험 0.
 
@@ -635,7 +635,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 `raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md` (5차 묶음 #9).
 
-- `[인쇄]` S/LYC 감쇠 = "the inhomogeneous distribution of single-NCA in the S/LYC electrode, stemming from the smaller particle size of single-NCA and higher specific density of LYC" · 그림 2e "not covered by LYC well and aggregated"(피복 정성) · SE 입도 같음 → "the size effect on cell performance could be ruled out"([69] = 77호).
+- `[인쇄]` S/LYC 감쇠 = "the inhomogeneous distribution of single-NCA in the S/LYC electrode, stemming from the smaller particle size of single-NCA and higher specific density of LYC" · 그림 2a "not covered by LYC well and aggregated"(피복 정성) · SE 입도 같음 → "the size effect on cell performance could be ruled out"([69] = 77호).
 - `[재현]` NCA : SE : C65 = 70 : 30 : 3 → LYC 셀 NCA 51.3 · SE 43.4 · C 5.3 vol% / LPSX 46.5 · 48.7 · 4.8 · 과량 70 : 50 : 3 → LYC SE 56.1 vol% · LPSX 와 같은 SE 부피를 LYC 로 맞추면 ≈33.8 wt% · C65 밀도 2.0 g cm⁻³ 은 `[재현·외부 값]`.
 - `[해석]` 77호 입도비 지도에서 '입도비는 같고 부피 분율이 다른' 쌍 — 그러나 SE 과량 대조에서 세 전극 모두 유지율이 올라(표 S6 · 셀 하나씩) 부피 분율 효과가 S/LYC 에만 있다는 저자 배정은 지면 안에서 서지 않는다(113호 D1).
 

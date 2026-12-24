@@ -402,7 +402,7 @@ of solid electrolytes" 라 스스로 적는다 — **이 벽의 위치는 아무
 `MPa` 본문 2 회. **창의 값은 하나도 움직이지 않았다.** 움직인 것은 **창의 구조**(위 벽 둘,
 압력 = 제어변수)와 **요구치의 자릿수 수렴**이다.
 
-## ★★ 2026-09-22 (`assb` 14호 Oh 2025, **실험 · Hot Paper**) — 압력이 **관측 변수**가 되고, 계보 최초의 **`E(P)`** 가 들어온다
+## ★★ 2026-09-22 (`assb` 14호 Oh 2025, **실험 · Hot Paper**) — 압력이 **관측 변수**가 되고, 읽은 순서로 첫 **`E(P)`** 가 들어온다 (발표는 97호 2018 이 먼저)
 
 `raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md` → [[assb-maxwell-ocv-derivative-channels]].
 NCM811‖LPSCl‖**Li 금속**, 제작 100(SE)/350(스택) MPa, 운전 **10 / 20 MPa**(스프링 하우징 ·
@@ -646,7 +646,7 @@ NCM811–Li₆PS₅Cl 복합양극을 **SE 입도만** 바꿔(coarse ↔ fine) *
 
 ### 1. 이 페이지의 두 축(제작 ↔ 운전)을 종설이 명시적으로 가른다 — 계보 종설 첫
 
-`[인쇄]` §2.1 "fabrication pressure and operation pressure" 두 범주 + Table 1 이 **두 열을 따로** 인쇄(10 행). `[재현]` 제조가 인쇄된 8 행 중 7 행 **360–500 MPa**, 운전 10 행 중 9 행 **≤5 MPa**(예외 [58] Koerver 2018: 445 / 70). ⇒ 종설이 모은 **"저압 ASSB" 는 전부 "고압 제조 · 저압 운전"** 이다 — 6호(490 / 2) · 25호(375 / 2–30)와 같은 모양, 16호(제작 = 운전)가 예외로 남는다. ⚠ 각 행은 **압력 한 점 · 용량 한 점**이고 같은 전극의 압력 스윕은 **0 행**이다.
+`[인쇄]` §2.1 "fabrication pressure and operation pressure" 두 범주 + Table 1 이 **두 열을 따로** 인쇄(10 행). `[재현]` 제조가 인쇄된 8 행 중 7 행 **360–500 MPa**, 운전 10 행 중 9 행 **≤5 MPa**(예외 [58] Koerver 2018: 445 / 70). ⇒ 종설이 모은 **"저압 ASSB" 는 [17](제조 5 · 운전 <0.1 MPa) 하나를 빼고 "고압 제조 · 저압 운전"** 이다 — 6호(490 / 2) · 25호(375 / 2–30)와 같은 모양, 16호(제작 = 운전)가 예외로 남는다. ⚠ 각 행은 **압력 한 점 · 용량 한 점**이고 같은 전극의 압력 스윕은 **0 행**이다.
 
 ### 2. 요구치 — 다섯 번째 인쇄값, 원전 0
 
@@ -832,7 +832,7 @@ Source Data xlsx(시트명 'Figure 5' · 머리 셀 "Figure. 1b" — **Fig. 5 �
 | | 제조 | 운전 | 조건 | 결과 |
 |---|---|---|---|---|
 | 6호 Lee 2020 | 490 MPa(WIP) | 2 · 3 · 4 · **0** | 0.1 C(0 은 0.1 C 만) | 300 사이클 |
-| **60호 Zhang 2025** | **600**(음극 냉간압착 소결) · **370**(이중 SE) · **350**(셀) | **외압 0**(S1b 프레임 없는 다이 셀) | **2.5 mA cm⁻² · 2.8 mAh cm⁻² · 45 °C · N/P 6.7** | `[데이터]` 1000 사이클 −45 %(1 사이클 기준; 인쇄 "54.9 %" 는 2 사이클 기준) · EIS ×3.2 |
+| **60호 Zhang 2025** | **600**(음극 냉간압착 소결) · **370**(이중 SE) · **350**(셀) | **외압 0**(S1b 프레임 없는 다이 셀) | **2.5 mA cm⁻² · 2.8 mAh cm⁻² · 45 °C · N/P 6.7** | `[데이터]` 1000 사이클 −55 %(1 사이클 기준; 인쇄 유지율 "54.9 %" 는 2 사이클 기준) · EIS ×3.2 |
 
 - ⚠ **G1 — 운전 중 구속 미명시**: 플런저가 자유(정하중 ≈ 자중)인지 캡으로 두께가 고정(정변위)인지 Methods 에 없다. 6호 G12 · 11호(볼트 · 너트 "constant")와 같은 구멍이 **세 번째**다.
 - **같은 편의 S14 가 그 구멍의 크기를 보인다**: 별도 정변위 지그(`[인쇄]` "minimum pressure load (0.8 MPa) … to limit the thickness")에서 첫 충전 **+1.51 MPa**(`[인쇄]`), 이후 0.56 mA cm⁻² 4 사이클 `[도표]` ≈1.2 → 1.05 MPa, 방전 말 기저 복귀(래칫 0, 5 사이클). ⇒ 본편 셀이 정변위였다면 자체 압력 ≈1–1.5 MPa 아래서 돈 것이고, 자유였다면 두께가 늘며 돈 것이다 — **지면이 갈라 주지 않는다**.
@@ -1310,7 +1310,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 실측 · 압력 계측 · 구속 형식 · 압력 이력 · 요구치 · 단락 · 창의 위 벽. 창의 값은 움직이지 않았다 — 움직인 것은 **12호 다리 하나의 판정(❌)** 과 **모형 압력 → 접촉 값의 층위 표기**(1제곱 식 · 빌린 입력 · 척도 하나)다.
 
-## ★ 2026-11-17 (`assb` 110호 Zhang W. 2017 *ACS AMI* 35888, **실험 · 63호와 같은 장치 · In \| LGPS \| 코팅 LCO**) — **같은 토크에 처음 MPa 가 붙는다: "10 N m torque (∼70 MPa)" — 환산 · 계측 0**
+## ★ 2026-11-17 (`assb` 110호 Zhang W. 2017 *ACS AMI* 35888, **실험 · 63호와 같은 장치 · In \| LGPS \| 코팅 LCO**) — **같은 토크에 (출판 순으로) 처음 MPa 가 붙는다: "10 N m torque (∼70 MPa)" — 환산 · 계측 0**
 
 `raw/papers/zhang2017_carbon-additives-lgps-ssb-decomposition.md`.
 
@@ -1320,7 +1320,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 2. 운전 압력 — 토크 + 명목 MPa
 
-- `[인쇄]` "the cell casing was subjected to a constant pressure from a screw of an aluminum framework with 10 N m torque (∼70 MPa)" — 63호의 같은 장치 · 같은 토크(63호 `MPa` 0 회)에 **이 편이 처음 MPa 를 붙였다** · 환산 방법 · 하중계 0 · 63호 절 `[재현]` 42–106 MPa(K 0.15–0.25 · M8–M12 가정) 범위 안 · 23 · 64호 "approximately 70 MPa" 와 같은 수.
+- `[인쇄]` "the cell casing was subjected to a constant pressure from a screw of an aluminum framework with 10 N m torque (∼70 MPa)" — 63호의 같은 장치 · 같은 토크(63호 `MPa` 0 회)에 **이 편이 출판 순으로 처음 MPa 를 붙였다**(뒤에 나온 97호(2018)는 같은 10 N·m 를 교정 60 ± 8 MPa · 로드셀 ≈61–65.5 MPa 로, 90호(2025)는 ~50 MPa 로 적었다) · 환산 방법 · 하중계 0 · 63호 절 `[재현]` 42–106 MPa(K 0.15–0.25 · M8–M12 가정) 범위 안 · 23 · 64호 "approximately 70 MPa" 와 같은 수.
 - 제조 `[재현]` 1 t → 124.9 · 3.5 t → 437 · 1.5 t → 187 MPa(∅10 mm 위).
 - ⚠ "constant pressure" ↔ 나사 고정 = 변위 구속(62호 같은 모델 셀은 운전 중 ≈1–1.3 MPa 변동 — 63호 절).
 
@@ -1334,7 +1334,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 1. 요구치 — 인쇄 0
 
-`[인쇄]` "Considerable pressure may be required to achieve even modest power densities in solid-state cells" · "Cycling at higher current density requires higher pressure to suppress formation of voids" — 정성 · 수치 요구치 0 ⇒ 띠 · 확인된 원전 0 그대로.
+`[인쇄]` "Considerable pressure may be required to achieve even modest power densities in solid-state cells" · "External pressure applied to cells during cycling is a key factor that governs CCS"(더 높은 전류로 사이클하려면 void 를 막을 압력이 더 필요하다는 취지) — 정성 · 수치 요구치 0 ⇒ 띠 · 확인된 원전 0 그대로.
 
 ### 2. ★★ 운전 압력 — 스프링 클램프 · 로드셀 설정 · 계측, 면적 기준 0 (§3-b (캐)(해))
 
@@ -1379,7 +1379,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 2. 제조 압력 — 셋 · 본문 ↔ SI 어긋남
 
-- `[인쇄]` "densified by cold-pressing under 770 MPa during the fabrication process for all-solid-state cells, ensuring more-intimate ionic contacts, as confirmed by very low porosities of 6−8%" · "hot-pressed under 460 MPa at 150 °C showed negligible porosity" · SI 반쪽 "followed by pressing at 370 MPa" · 완전지 "pressing at 770 MPa" — 770 MPa 는 SI 에서 완전지 · 단면 시편 · 공극 시편에만(digest D6).
+- `[인쇄]` "densified by cold-pressing under 770 MPa during the fabrication process for all-solid-state cells"(이온 접촉이 더 친밀해진다는 취지 · 근거로 "very low porosities of 6−8%") · 열간 460 MPa · 150 °C 는 "negligible porosity" · SI 반쪽 "followed by pressing at 370 MPa" · 완전지 770 MPa 가압 — 770 MPa 는 SI 에서 완전지 · 단면 시편 · 공극 시편에만(digest D6).
 - 제조 압력 ↔ 공극(냉간 6.3–8.0 % · 열간 '무시할' — 값 0)은 셀 밖 전극의 계산값(식 S1 · 겉보기 밀도) · 냉간 ↔ 열간 첫 방전 ≈141 로 같음(S9 `[도표]` · 셀 하나씩) — 제조 공극 차가 첫 방전에 안 보인다.
 
 ### 3. 이 편이 이 페이지에 **안 준 것**
@@ -1391,11 +1391,11 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 `raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md` (9 · 38 · 87호 지목 · 5차 묶음 #9).
 
 ### 1. 요구치 — 인쇄 0
-`MPa` 본문 4 회(370 둘 · ≈1 · ≈70) — 요구 · 문턱 문장 0 ⇒ 창의 값 · 다리 판정 변화 0.
+`MPa` 본문 4 회(370 둘 · ≈1 · ≈70 — 낱말 수는 요약본에 없어 2026-12-24 대조에서 확인 못 함) — 요구 · 문턱 문장 0 ⇒ 창의 값 · 다리 판정 변화 0.
 
 ### 2. 운전 압력 — 명목 둘 + 상대 계측 하나
 - `[인쇄]` "The external pressure of the all-solid-state cells during operation were ≈70 MPa" — 구속 형식 · 계측 · 어느 셀(Li-In 셀 · LTO 압력 셀)인지 미인쇄. 같은 연구실 65 · 112호(∅13 mm PEEK · 370 MPa 압착 — 운전 압력 미인쇄)와 같은 조립으로 읽힌다(`[해석]`) · 23 · 64 · 110호(JLU 계열) '≈70 MPa' 와 같은 수(다른 연구실 · 다른 장치).
-- `[인쇄]` "The in situ XRD cells were cycled under ≈1 MPa of an externally applied pressure" — 운전 셀의 ≈1/70 에서 낸 결론("Unambiguously … Li⁺ deintercalation from poly-NCA for the P/LPSX electrode was delayed") · 첫 충전 용량 순서가 셀마다 반대(113호 D12).
+- `[인쇄]` in situ XRD 셀은 "under ≈1 MPa of an externally applied pressure" — 운전 셀의 ≈1/70 에서 낸 결론("Unambiguously … Li⁺ deintercalation from poly-NCA for the P/LPSX electrode was delayed") · 첫 충전 용량 순서가 셀마다 반대(113호 D12).
 - `[인쇄]` 압력 셀 "pressure sensor with a resolution of 0.1 kg (load cell, BONGSHIN)" · LTO 영변형 상대극 — `[재현]` ∅13 mm(1.327 cm²) → 7.39 kPa · ΔP 첫 충전 `[도표]` NCA ≈−0.46 · ≈−0.50 MPa · 기저(절대) 미인쇄 → `[재현·가정]` 기저 = 운전 '≈70' 이면 −0.66 · −0.71 %.
 - 펠릿: σ · 다공도 ↔ 가압(그림 S14 — `[도표]` 370 MPa 다공도 ≈11(LYC) · ≈8 %(LPSX)).
 
@@ -1406,7 +1406,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 `raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md` (38 · 87 · 94 · 107 · 113호 지목 · 5차 묶음 #10).
 
-- `[인쇄]` "The external pressure of the all-solid-state cells during operation were ≈70 and ≈7 MPa when using Li0.5In (or Li4Ti5O12) and Li metal as the anodes, respectively." — 거는 법 · 계측 · 구속 형식 · 이력 인쇄 0(§3-b (캐)(해)).
+- `[인쇄]` 운전 외부 압력 "≈70 and ≈7 MPa when using Li0.5In (or Li4Ti5O12) and Li metal"(음극별로 차례대로) — 거는 법 · 계측 · 구속 형식 · 이력 인쇄 0(§3-b (캐)(해)).
 - operando ΔP(`[도표·화소]` 그림 3k): 충전 끝 NCA80 −0.146 · FCG75 −0.298 · 방전 끝 +0.116 · +0.067 MPa — 운전 기저가 ≈70 MPa 라면(압력계 셀의 기저는 인쇄 0) 그 0.2–0.4 % · SI 완전 구속 '유체' 추정 −43 · −36 MPa 의 0.35 · 0.83 % · `[재현·가정]` 97호 가정이면 −44.1 · −35.7 · 이 셀 기하면 −23.6 · −19.1 MPa.
 - `[인쇄]` "the cells are operated under external uniaxial pressure. It is thus suggested that the aforementioned factors could facilitate the formation of cracks" — 압력의 **반대 방향 효과**(접촉 유지 ↔ 균열 촉진) 가설 · 압력 쓸기 0.
 - 이 편이 이 페이지에 안 준 것: 압력 → 접촉 · 저항 · 용량의 곡선 · 단락 · 요구치. 계보 한 줄: **114호 370 / ≈70 · ≈7 MPa + ΔP(LTO 셀 · 센서 형식 인쇄 0)** — 113호(같은 계열 · 한 해 뒤)와 같은 제조 · 운전 값.
@@ -1417,10 +1417,10 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 1. 요구치 — 인쇄 ✅(모형 '최적') · 다리 닫힘(값 있음 · 모형 출력 · 고분자 SE)
 
-- `[인쇄]` 초록 · §4.2 · 결론 "optimal charging performance can be obtained for medium (0.4–1 MPa)" · "lower (0.05–0.4 MPa) … higher (more than 1 MPa) … reduced" — **모형 출력** · 실험은 그 구간에서 한 점씩(0.1 · 0.4 · 2 MPa).
+- `[인쇄]` 초록 · §4.2 · 결론 "optimal charging performance can be obtained for medium (0.4–1 MPa)" · "reduced for both higher (more than 1 MPa) and lower (0.05–0.4 MPa) compressive pressures" — **모형 출력** · 실험은 그 구간에서 한 점씩(0.1 · 0.4 · 2 MPa).
 - 하한: `[재현]` κ = erf(√(σ₀/0.0777 MPa)) · κ(0.4) 0.9986 · 용량은 0.2 MPa 에서 이미 최대의 98.2 %.
 - 상한: `[도표·벡터]` 그림 11(b) 1 MPa 기준 25 MPa 0 % · 175 MPa 0.815 % = 0.2036 %(1 s / 491 s) × 4 · 기구 = 평형 항 +16.8 µV/MPa(γ = β 로 i₀ 응력 인자 ≡ 1 · σ₀ 균일).
-- `[해석]` 8호 그림 2 클래스 창(Oxides ≥30 · Sulfides 5–20 · Halides 2–10 MPa · Polymers "No or compliant")에서 이 값은 **고분자 칸**의 모형 수다 — 무기 클래스 창의 근거로 옮기지 않는다.
+- `[해석]` 13호 그림 2 클래스 창(Oxides ≥30 · Sulfides 5–20 · Halides 2–10 MPa · Polymers "No or compliant")에서 이 값은 **고분자 칸**의 모형 수다 — 무기 클래스 창의 근거로 옮기지 않는다.
 
 | 편 | 요구치 | 원전 상태(116호 뒤) |
 |---|---|---|
@@ -1556,6 +1556,6 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 - [[ag-c-interlayer-lithium-phase-path]] — 7호(Spencer-Jolly 2023)의 본체. 압력 축은 위 절이 전부다.
 - [[anode-free-li-inventory-accounting]] — 같은 논문(Lee 2020)의 **음극 인벤토리 축**.
   이 페이지가 그 논문의 압력을, 그 페이지가 그 논문의 `LLI` 를 받는다.
-- [[assb-maxwell-ocv-derivative-channels]] — 압력을 **관측 변수**로 쓰는 편(14호). 계보 최초의 `E(P)` 와 그 비선형.
+- [[assb-maxwell-ocv-derivative-channels]] — 압력을 **관측 변수**로 쓰는 편(14호 — 읽은 순서로 첫 `E(P)` · 발표는 97호가 먼저)과 그 비선형.
 - [[li-metal-yield-creep-vs-stack-pressure]] — 이 창의 **재료 눈금**(61호 Masias 2019): 항복 0.73–0.81 MPa · creep `n` 6.56 · 영역 경계 0.28 / 2.83 MPa. §정의의 "항복을 넘어 creep" 정정의 원전.
 - [[assb-operando-pressure-signal-attribution]] — 압력을 **관측 신호**로 쓸 때의 분해(62호 Zhang W. 2017 원형): 음극 지배 · 강성 곱 · 기저선 규약 — §압력 진동의 값을 옮길 때 붙일 단서.

@@ -86,7 +86,7 @@ evidenceScope: multi-source-mixed
 - 곱 축퇴 처방([[assb-lampe-contact-product-degeneracy]])의 각 단계는 이 요구가 truth 에 들어 있을
   때만 합성 데이터로 시험할 수 있다 (예: 1단계는 R5, 압력 연산자는 R4).
 - 문헌 값 · 명제를 truth 입력으로 옮길 때는 카드 [[assb-contact-loss-vs-lampe]] '옮길 때의 표기 규칙'(2026-11-17)을 쓴다 — 저압 값 · 입도는 (미)(비) · 압력 값은 [[assb-stack-pressure-operating-window]] '압력 값 표기 칸'.
-- **설계서 v1** (2026-11-24 · 문서만 · 검토 대기): `followups/assb-contact-truth/DESIGN_v1.md` — R1–R8 충족 표(§2-8) · 노브 정의(§2) · 첫 실행 C1 = 원장 §3-b (차)(처) 사전 등록(§5) · 상태판 `followups/assb-contact-truth/STATUS.md`. 수치는 그쪽 실행 기록이 정본이고 이 페이지로 옮기지 않는다.
+- **설계서 v1** (2026-11-24 문서 · 같은 날 승인 — 첫 실행 C1 은 닫음 · C2b 는 2026-12-24 끝, 모두 진단 전용): `followups/assb-contact-truth/DESIGN_v1.md` — R1–R8 충족 표(§2-8) · 노브 정의(§2) · 첫 실행 C1 = 원장 §3-b (차)(처) 사전 등록(§5) · 상태판 `followups/assb-contact-truth/STATUS.md`. 수치는 그쪽 실행 기록이 정본이고 이 페이지로 옮기지 않는다.
 
 ## 이 페이지가 주장하지 않는 것
 
@@ -106,7 +106,7 @@ evidenceScope: multi-source-mixed
 - 114호를 R7 · R8 충족 · 결정의 근거로 쓰지 않는다 — 두 낱말은 한 라벨이고(φ · u 측정 인쇄 0), 'SoC 주기형' · '첫 충전 계단' 은 상태마다 한 시야의 정성 영상이며 `θ(N)` 궤적이 아니다. R2 쪽 '느린 회수' 읽기도 첫 사이클 · 다른 셀 · LE c(x) 곡선을 옮긴 가정 위다.
 - 116호를 R1 · R4 · R7 표본으로 쓰지 않는다 — 1D 유속 척도 구성 위의 대수 · κ 측정 0 · 압력 → κ 는 106호에서 옮긴 Persson 사상이다. 'κ·c^m = `LAM_PE` 열' 도 이 모형 구성의 귀결이지 실셀 명제가 아니다.
 - 설계 선택지 기록(2026-11-17)을 구현 · 검증으로 쓰지 않는다 — 코드 0 · 실행 0 · 선택지는 흡수한 편의 인쇄 · 우리 재현에서 왔다.
-- 설계서 v1(`followups/assb-contact-truth/DESIGN_v1.md`)의 R1–R8 충족 표를 truth 의 검증으로 쓰지 않는다 — 문서만 · 실행 0 이고, '충족' 은 설계상의 처리다(R5 · R8 등은 가정으로 넣는 것).
+- 설계서 v1(`followups/assb-contact-truth/DESIGN_v1.md`)의 R1–R8 충족 표를 truth 의 검증으로 쓰지 않는다 — 표는 실행 전(2026-11-24)에 쓴 것이고, '충족' 은 설계상의 처리다(R5 · R8 등은 가정으로 넣는 것).
 
 ## 관련
 

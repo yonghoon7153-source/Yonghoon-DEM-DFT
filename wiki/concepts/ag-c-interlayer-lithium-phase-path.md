@@ -22,9 +22,9 @@ evidenceScope: multi-source-primary
 >
 > 수치의 정본은 원문 PDF 이고 여기 값은 **사본**이다 — 인용 근거로 쓰지 않는다.
 > ⚠ **모집단**: Spencer-Jolly 2023 = **Ag:흑연 = 1:3 (무게), 5.7 vol% Ag, 5 µm** /
-> Li₆PS₅Cl 펠릿 / **상대극 Li 금속 (반쪽전지)** / **상온 30 µA cm⁻²** (고율은 60 °C) /
+> Li₆PS₅Cl 펠릿 / **상대극 Li 금속 (반쪽전지)** / **상온 30 µA cm⁻²** (고율 2–4 mA cm⁻² 와, Ag 이동을 본 Fig. 6 의 0.1 mA cm⁻² 는 60 °C) /
 > **2 MPa** / **1 사이클** / **셀 수 미상**. Lee 2020 은 **카본블랙**·완전지·1000 사이클.
-> **탄소가 다르면 이 경로가 성립할 이유가 없다** — 논문 자신이 그렇게 적는다.
+> **탄소가 다르면 이 경로가 그대로 성립할 이유가 없다**(`[해석]`) — 논문 자신은 탄소 종류가 "a significant impact" 를 준다고 적는다.
 
 ## 경로 — 전기화학이 먼저, 화학이 나중
 
@@ -37,9 +37,9 @@ evidenceScope: multi-source-primary
        그리고 남은 Li 는 집전체 계면에 Li 금속으로 도금
 ```
 
-★ **Ag 는 전기화학적으로 리튬화되지 않는다.** `[인쇄]` "As Ag occupies only **5.7 %**
+★ **Ag 는 전기화학적으로는 거의 리튬화되지 않는다(논문의 예상).** `[인쇄]` "As Ag occupies only **5.7 %**
 of the interlayer volume, there is very little direct contact between Ag and the
-Li₆PS₅Cl electrolyte, and **direct electrochemical alloying of Ag is not expected**."
+Li₆PS₅Cl electrolyte, and **direct electrochemical alloying of Ag is not expected** to any significant extent."
 대신 **리튬화된 흑연이 Ag 를 화학적으로 리튬화**한다.
 
 ★★ **그 화학반응에 문턱이 있다.** 전기화학을 뺀 ex situ 혼합 실험(Fig. 2):
@@ -74,8 +74,8 @@ on charge." 그리고 결정적으로:
 
 | 질문 | Lee 2020 (`assb` 6호) | **Spencer-Jolly 2023 (7호)** |
 |---|---|---|
-| Ag 가 어디로 가나 | `[인쇄]` "continuously moves … **does not return**" (100 사이클 관찰) | `[도표]` Fig. 6 D→E→F: 충전에 **층 밖 → 집전체 계면의 균일막**, 방전에 **다시 층 안의 불연속 군집**. `[인쇄]` 캡션 "a **return to a near-pristine state**" |
-| 단면 증거 | 없음 | `[도표]` SI Fig. S4: pristine 에 층 안 Ag 점 2–3 개 → **충전 후 Ag 신호가 층 위 "Li/Ag" 띠로 옮겨 가고 층 안에는 거의 안 남는다** |
+| Ag 가 어디로 가나 | `[인쇄]` "continuously moves … **does not return**" (1 ↔ 100 사이클 비교 — 원문은 "in each cycle" 이고, 방전 뒤 단면에서도 "does not return to the Ag–C nanocomposite layer") | `[도표]` Fig. 6 D→E→F: 충전에 **층 밖 → 집전체 계면의 균일막**, 방전에 **다시 층 안의 불연속 군집**. `[인쇄]` 캡션 "a **return to a near-pristine state**" |
+| 단면 증거 | `[도표]` Fig. 3c·3d 단면 SEM–EDS(정성): 충전에 Ag 신호가 도금 Li 층 전체로 퍼지고, 방전 뒤 Ag–C 층의 집전체 쪽 가장자리에 모인다 | `[도표]` SI Fig. S4: pristine 에 층 안 Ag 점 2–3 개 → **충전 후 Ag 신호가 층 위 "Li/Ag" 띠로 옮겨 가고 층 안에는 거의 안 남는다**. ⚠ 방전 단면은 없다 — 복귀의 근거는 평면 SEM 뿐 |
 | 정량 | 없음 | **없음** (복귀율 수치 0) |
 | 사이클 축 | 100 · 1000 사이클 | ★ **없음 — 1 사이클** |
 
@@ -89,22 +89,22 @@ on charge." 그리고 결정적으로:
 
 ## 율이 경로를 바꾼다 — `η(i)` 가 상 조성을 건드린다
 
-`[인쇄]` 2 · 4 mA cm⁻²(60 °C, 싱크로트론): "**No change is evident in the Ag peaks**,
+`[인쇄]` 2 mA cm⁻²(60 °C, 싱크로트론) 충전 초반 — 뒤에는 LiAg · Li₁₀Ag₃ 로 바뀐다: "**No change is evident in the Ag peaks**,
 indicating that the rapid insertion of Li into graphite … is significantly **faster
 than the reaction of lithiated graphite with the Ag** nanoparticles."
 4 mA cm⁻² 에서는 `[인쇄]` "**clear evidence of Ag persisting throughout charging**".
 
-`[재현]` 과전압: **2 mA cm⁻² 에서 ≈−0.09 V 가 3 h 내내 평평** ↔ **4 mA cm⁻² 에서
+`[도표]` 과전압: **2 mA cm⁻² 에서 ≈−0.09 V 가 3 h 내내 평평** ↔ **4 mA cm⁻² 에서
 −0.16 → −1.15 V 로 계속 자라다 ≈0.72 h(≈2.9 mAh cm⁻²)에 단락**.
-→ **전류 2 배에 과전압 ≈12 배.**
+→ `[재현]` **전류 2 배에 과전압 ≈12 배**(4 mA cm⁻² 쪽은 단락 직전 값).
 
 `[해석]` **음극 쪽에서 `Q_material` 자체가 율 의존이다** — 고율에서는 Ag 가 Li 를
-못 받으므로 같은 전하가 **다른 상 분포**를 만든다. 3호(Liu 2024)가 양극에서 보인
+늦게(2 mA cm⁻²) 또는 거의 못(4 mA cm⁻²) 받으므로 같은 전하가 **다른 상 분포**를 만든다. 3호(Liu 2024)가 양극에서 보인
 "`Q_material` 도 율 의존" 의 **음극 판**이다 → [[assb-apparent-capacity-decomposition]].
 
 ## 우리 축에 걸리는 곳
 
-1. ★★★ **[[halfcell-ocp-shape-invariance]] 에 구조적 반례다.** 반쪽전지 OCP
+1. ★★★ `[해석]` **[[halfcell-ocp-shape-invariance]] 에 구조적 반례다.** 반쪽전지 OCP
    템플릿 하나로 충·방전을 같이 적합하는 설계는 **이 음극에서 원리적으로 못 쓴다**
    — 충전에 없는 상이 방전에 있고, 그것이 **열역학적**이다.
    ⚠ 모집단은 **ASSB 음극 중간층**이다. 액체셀 흑연으로 옮기지 않는다.
@@ -116,7 +116,7 @@ than the reaction of lithiated graphite with the Ag** nanoparticles."
    from LiC₆, it reacts sufficiently rapidly with the Li and Li₁₀Ag₃ at the current
    collector **to retain LiC₆**" → **겉보기 음극 조성이 통과 전하와 1:1 대응하지
    않는다.** 전하 축에서 상 축으로의 사상이 단사가 아니다.
-4. ★ **전하 수지의 나머지가 크다** — `[재현]` 첫 사이클 비가역분 **≈0.79 mAh cm⁻²
+4. ★ **전하 수지의 나머지가 크다** — `[재현]` 첫 사이클의 설명되지 않는 비가역분(SEI 구간을 뺀 나머지) **≈0.79 mAh cm⁻²
    (통과 전하의 39 %)**. 상세와 가정은 [[anode-free-li-inventory-accounting]].
 
 ## 이 페이지가 주장하지 않는 것
