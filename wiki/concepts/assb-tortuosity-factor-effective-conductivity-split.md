@@ -200,7 +200,7 @@ OCV 적합은 셋 중 첫째만 용량 축 스케일로 보고, 둘째·셋째�
 
 - **정의 · 규약**: `tortuos` **0 회**(본문 · SI) · `[인쇄]` "we extracted the shortest percolating pathway of each active CAM particle to a SE target particle" — 경로 길이 · 곧은 거리 비(기하 τ) · 분포는 **인쇄 0**. 출력은 이진 연결 부피 분율 `θ_CAM` 하나.
 - **측정**: 복합체 유효 이온 전도도 0 · SE 펠릿 σ 만(표 S3 — 입도가 작을수록 0.32 → 0.14 mS cm⁻¹ · `[인쇄]` "likely because of the increased grain boundary (or particle boundary) resistance, which can be worsened by any residual solvent") — 곱 `κ_eff = κ·ε/τ²` 의 κ 가 λ 손잡이와 함께 움직인다는 것만 인쇄.
-- **곱의 자리**: 이 편에서는 곱이 **연결(θ) 한 인자로 줄었다** — `ε`(SE 분율)과 λ 가 θ 를 정하고, τ · κ 는 결과에 들어가지 않는다. 논의의 "a smaller percolation channel width and an increased number of particle/grain boundaries that may increase the impedance within the SE network" 가 τ · κ 쪽 이야기이고 계산 0.
+- **곱의 자리**: 이 편에서는 곱이 **연결(θ) 한 인자로 줄었다** — `ε`(SE 분율)과 λ 가 θ 를 정하고, τ · κ 는 결과에 들어가지 않는다. 논의의 "a smaller percolation channel width and an increased number of particle/grain boundaries" (작은 SE 가 SE 망의 임피던스를 올릴 수 있다는 자리) 가 τ · κ 쪽 이야기이고 계산 0.
 - ⇒ 처방에 붙는 것(`[해석]`): 24호가 이 편을 "τ↑ 논거의 원전" 으로 매단 자리는 **연결(θ)과 굴곡도(τ)를 한 이름으로 묶은 것**이다 — 같은 λ 손잡이가 둘을 함께 움직이지만(작은 SE → 연결 ↑ · 입계 ↑ · 채널 폭 ↓) 이 편이 계산한 것은 연결뿐이다. "굴곡도 진화" 를 옮길 때 그 출처가 τ 를 인쇄했는지 먼저 본다.
 
 ## ★★ 열두 번째 표본 — 측정 κ(차단 셀 두 종 · AC · DC)와 모형 κ(GeoDict)가 한 편에: 규약은 57 · 73호와 같고 같은 70 : 30 wt% 에서 73호와 같은 크기 — 그러나 모형 입력 PSD 는 측정이 아니고 상 분율 표기가 뒤바뀌었다 (2026-09-29, `assb` 82호)

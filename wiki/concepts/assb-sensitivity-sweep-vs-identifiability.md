@@ -254,10 +254,10 @@ evidenceScope: multi-source-primary
 ## ★★ 77호 — 설계 스윕 두 축(λ · f_CAM)의 격자 지도와 실험 열 점: 첫 줄(설계)이고, "이온 퍼콜레이션이 한계" 는 다른 한계를 흔든 시험이 아니며 — 모형 ↔ 실험 "일치" 는 닻에 걸린 점을 빼야 셀 수 있다
 
 `raw/papers/shi2020_particle-size-ratio-cathode-utilization-assb.md` (Shi · Tu · … · Ceder 2020, *Adv. Energy Mater.* 10, 1902881 — DEM + 입자 그래프 · 25호 ref 14 · 24호 ref 53).
-`[인쇄]` "These results are consistent with ionic percolation being the limiting factor" · "The model-predicted specific capacities were calculated by multiplying the full capacity (largest experimental specific capacity observed, 155 mAh g−1) by the predicted θCAM" — λ(0.33–8) × f_CAM(60–90 wt%) 격자 지도(Fig. 3c) · 출력 = 정적 θ. 첫 줄(설계)이다. `identif` · `sensitiv` · `uncertain` · `fit` 0 회.
+`[인쇄]` "These results are consistent with ionic percolation being the limiting factor" · "The model-predicted specific capacities were calculated by multiplying the full capacity (largest experimental specific capacity observed, 155 mAh g−1) by the predicted θCAM" — λ(0.36–8) × f_CAM(60–90 wt%) 격자 지도(Fig. 3c) · 출력 = 정적 θ. 첫 줄(설계)이다. `identif` · `sensitiv` · `uncertain` · `fit` 0 회.
 `[해석]` 이 편에서 첫 줄이 주는 것은 셋이다:
 1. **"X 가 한계" 의 판정이 대안 한계를 흔들지 않았다** — 율 시험 0 · 휴지 0 · 전자 퍼콜레이션 계산 0(`[인쇄]` "our model applies to both electronic and ionic percolations" — 계산 없이) · 입자 안 확산 · 계면 동역학 0. 판정 = 모형 ↔ 첫 방전 대조 + "큰 CAM 이 이긴다" 는 방향 — (주) 다섯 칸 중 ①(순위 · 문턱) ④(저항 정의) ⑤(동역학 손잡이)가 비었다.
-2. **"일치" 의 점 수** — 열 셀 중 넷은 모형 θ ≈1 이라 닻(155 = 실험 최대값)에 걸려 **자동으로** 맞는다. 남는 여섯에서 `[재현]` RMS 8.5 mAh g⁻¹ · 크게 빗나간 둘(70 wt%/λ 1.67 모형 0.99 ↔ 0.89 · 80 wt%/λ 3.33 0.72 ↔ 0.62) · 조건당 셀 1 이라 산포와 편향이 안 갈린다.
+2. **"일치" 의 점 수** — 열 셀 중 넷은 모형 θ ≈1 이라 닻(155 = 실험 최대값)에 걸려 **자동으로** 맞는다. 남는 여섯에서 `[재현]` RMS 8.5 mAh g⁻¹ · 크게 빗나간 둘(70 wt%/λ 1.67 모형 0.99 ↔ 0.89 — 닻 근처 넷에 든 셀이다 · 80 wt%/λ 3.33 0.72 ↔ 0.62) · 조건당 셀 1 이라 산포와 편향이 안 갈린다.
 3. **관측이 하나다** — 첫 충전(5 h CV)에 대면 두 저 λ 셀에서 모형 θ 가 충전 비보다 낮다(0.56 < 0.71 · 0.48 < 0.64). 한 관측(방전)에서의 일치가 다른 관측(충전)에서는 반례가 된다 — 관측 선택이 결론을 정한다.
 ⇒ 처방 목록에 한 줄(17).
 

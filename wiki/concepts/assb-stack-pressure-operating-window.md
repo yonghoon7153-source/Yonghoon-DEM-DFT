@@ -1,6 +1,6 @@
 ---
 title: ASSB 스택 압력의 작동 창 — 아래는 접촉 손실, 위는 단락
-description: "Stack pressure in ASSBs is a two-sided constraint: too low gives interfacial contact loss, too high drives Li creep into electrolyte pores and shorts the cell. Doux 2020 gives the first measured pressure sweeps (P→impedance, P→time-to-short, P→overpotential) and a hard upper bound"
+description: "Stack pressure in ASSBs is a two-sided constraint: too low gives interfacial contact loss, too high drives Li creep into electrolyte pores and shorts the cell. Doux 2020 gives the first measured pressure sweeps in this series (P→impedance, P→time-to-short, P→overpotential) and a hard upper bound"
 created: 2026-09-16
 updated: 2026-11-17
 type: concept
@@ -1005,7 +1005,7 @@ S3: Li₂₁Si₅ 분말 100 → 700 MPa 냉간압착에서 면저항 **4.71 · 
 
 ### 2. ★★★ 면 분포 — 값 하나가 아니다
 
-- `[인쇄]` 원인: 바닥 캔이 오목(가운데 간극 <15–30 µm · 셀 1 다이얼 게이지 18 µm) · 바닥 스페이서는 가장자리 접촉선에서만 받친 판 · 스프링 하중에 오목하게 휜다 · "The bottom electrode follows this curvature, while the top electrode remains relatively flat; this causes nonuniform compression of the electrode assembly. The porous separator is pinched near the edge and dilated at the cell center".
+- `[인쇄]` 원인: 바닥 캔이 오목(가운데 간극 <15–30 µm · 셀 1 다이얼 게이지 18 µm) · 바닥 스페이서는 가장자리 접촉선에서만 받친 판 · 스프링 하중에 오목하게 휜다 · 바닥 전극은 그 휨을 따라가고 위 전극은 거의 평평하게 남아("The top spacer and the top electrode both remain almost flat") 전극 조립체가 고르지 않게 눌린다 · "The porous separator is pinched near the edge and dilated at the cell center".
 - `[인쇄]` 하중 두 추정 0.14 MPa(판 식 · δ ≈10 µm) · 0.185 MPa(스프링 K ≈110 N/mm × Δ 0.27 mm) ↔ `[재현]` 인쇄 식 · 인쇄 값으로 K **92.0 N/mm → 0.157 MPa**(80호 D3) · 스프링 자유 높이는 인쇄 1.4 mm 가 아니라 ≈1.65 mm 에서 "∼16% compression" 과 셀 내부 높이 닫힘이 함께 맞는다(D2).
 - `[인쇄]` 표 1 δ **3.5–15.8 µm**(여덟 구성) — `[재현]` 그림 적합이 δ 와 `±` 까지 재현 · 간극 가장자리 16.5–25.2 ↔ 가운데 23–36 µm · 가운데 대비 15–44 %. ⚠ **절대 압축은 셀 절반에서만** — 가장자리 간극이 분리막 공칭 20 µm 아래인 셀은 4 · 6(16.8 · 16.5 µm)이고 7 · 8 은 공칭 크기(19.6 · 19.8), 셀 1 · 2 · 3 은 20.5–25.2 µm 로 공칭보다 넓다(셀 5 는 표 역산 20.1 ↔ 그림 적합 17.8 로 갈린다).
 - ★★ **구속 형식 대조**(보류 (하) ① 의 액체판) — 같은 바닥(SS 0.5 mm)에서 스프링(유한 강성 — 정하중 쪽) δ 6.1 · 10.8 ↔ 스페이서 넷(강체 적층 — 정변위 쪽) 3.9 · 6.2 µm · 쐐기는 스페이서 쪽이 크다(`[인쇄]` "it was difficult to avoid wedging of the electrodes") · 스페이서 쪽 하중 추정은 인쇄 0.
@@ -1059,7 +1059,7 @@ S3: Li₂₁Si₅ 분말 100 → 700 MPa 냉간압착에서 면저항 **4.71 · 
 ### 3. 창 명제 — 틀은 같고, 이 편은 창을 버리는 처방을 낸다
 
 - 두 벽(Fig. 2 이득 ↔ Fig. 9 곤경)은 이 페이지의 틀(아래 = 접촉 손실 · 위 = 단락)과 같다. `[해석]` 모형이 "필요" 라 한 압력(3 · 12 · 20 MPa)과 실험이 "해롭다" 고 한 압력(7 · 7.4 · 11 · 13 MPa)이 같은 자릿수로
-  **겹친다**(조건은 다르다 — 0.1 mA/cm² · 결함 곁 ↔ 4 mA/cm² · 다른 SE). 이 편은 겹침을 말하지 않고 "pressure-insensitive / pressure-independent SSBs" 로 **창 자체를 버리는 처방**(SSE 계면 · 구조 공학 · 전극 설계)을 낸다.
+  **겹친다**(조건은 다르다 — 0.1 mA/cm² · 결함 곁 ↔ 4 mA/cm² · 다른 SE). 이 편은 겹침을 말하지 않고 "pressure-insensitive or pressure-independent SSBs" 로 **창 자체를 버리는 처방**(SSE 계면 · 구조 공학 · 전극 설계)을 낸다.
 - **창은 Li 금속 음극 쪽이다** — 위 벽 전부 · 아래 벽 대부분이 Li\|SE. 양극 쪽 값은 Sakka(제조형 50 MPa) · Shi(재가압 300) · Doerrer 2.5 / 0.2 · Zou 6 · Kwon 2(또는 무가압) MPa 뿐이고 압력 스윕 0.
 - 세 단계 분류(조립 압력을 따로 부름)는 이 페이지의 두 축(제작 ↔ 운전)을 한 단계 더 가른다 — 단 정의 뒤 `assembly pressure` 3 회 · `manufacturing pressure` 6 회로 거의 쓰이지 않는다.
 - `[재현]` Wang [7] 식 (6)(7) 을 같게 두면 σ_c ∝ (j/l₀)^(1/m) — 재수록 점 기울기 m ≈3.9–5.1 로 0.1 → 1 → 4 mA/cm² 에 σ_c ≈0.64 → ≈1.0–1.2 → ≈1.3–1.7 MPa · 그림의 전류 변형률에서 l₀ ≈0.72 mm.

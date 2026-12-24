@@ -165,7 +165,7 @@ evidenceScope: multi-source-primary
 
 ## 79호 절 (2026-09-29) — 일곱째: x 가 아닌 자기 교정 눈금 · 기준 층 = 셀 평균 가정 · 비선형 `V(x)` 와 두 상 평균 순서
 
-> 79호 = Li Z. · Yin · Mattei · … · Khalifah 2020 *Chem. Mater.* 32, 6358(3차 묶음 파일 41 · 24호 ref 34 · SI ref 14 — "두꺼운 NMC811(액체) 깊이 프로파일 · 가중평균의 선례" 로 지목 · 교정 원전 지목은 아님) — 액체 Li/NMC811 두꺼운 캐스트 필름(170–172 µm) · APS 11-ID-B 방사형 operando 깊이 회절 · 첫 사이클 C/10 CC-CV · Stony Brook · BNL(KIT · BASF 밖).
+> 79호 = Li Z. · Yin · Mattei · … · Khalifah 2020 *Chem. Mater.* 32, 6358(3차 묶음 파일 41 · 24호 ref 34 · SI ref 14 — "두꺼운 NMC811(액체) 깊이 프로파일 + 전류 역전 + 가중평균 관행의 선례" 로 지목 · 교정 원전 지목은 아님) — 액체 Li/NMC811 두꺼운 캐스트 필름(170–172 µm) · APS 11-ID-B 방사형 operando 깊이 회절 · 첫 사이클 C/10 CC-CV · Stony Brook · BNL(KIT · BASF 밖).
 > 원자료는 PDF 벡터(Fig. 1 · 2) · 래스터 판독(`[도표]`)과 표 S1 이고, 교정 곡선(S8)은 그림 한 장이다.
 
 1. ★★★ **x 가 아닌 눈금 — 일곱째 교정 형태.** `[인쇄]`(79호) "Instead of calculating the true SOC … we have instead calculated the relative quantity of an accessible state of charge (ASOC)" — 같은 두꺼운 셀 **맨 앞 층의 첫 방전 부피 ↔ 셀 방전 전하**를 보간(S8) · 0 = 첫 방전 2.8 V 유지 끝 · 1 = 첫 충전 4.4 V 유지 끝 · 원형 = 0.12. 얇은 기준 셀 · Li 함량 · 출발 조성 · 결손 규약 칸이 **없다** — 정의표의 δ₀ · 결손 배정 줄 대신 "기준 층 · 0 점" 줄이 필요한 형태(`[해석]`).
@@ -177,10 +177,10 @@ evidenceScope: multi-source-primary
 
 ## 80호 절 (2026-09-29) — 여덟째: NCM523 `a` 시그모이드 · 인쇄 계수 α 오기 쪽 · (101) d 식 뒤바뀜
 
-> 80호 = Okasinski · Shkrob · Chuang · Rodrigues · Raj · Dees · Abraham 2020 *PCCP* 22, 21977(3차 묶음 파일 42 · 24호 ref 36 · SI ref 16 — "가압 불균일 → 측면 구배 · G8·G9" 로 지목 · 교정 원전 지목은 아님) — 액체 NCM523/흑연 CR2032 · APS 6-BM-A EDXRD · Argonne(KIT · BASF 밖).
+> 80호 = Okasinski · Shkrob · Chuang · Rodrigues · Raj · Dees · Abraham 2020 *PCCP* 22, 21977(3차 묶음 파일 42 · 24호 ref 36 · SI ref 16 — "가압 불균일 → 측면 구배 — G8·G9(정렬·측면) 검사" 로 지목 · 교정 원전 지목은 아님) — 액체 NCM523/흑연 CR2032 · APS 6-BM-A EDXRD · Argonne(KIT · BASF 밖).
 > 교정은 이 편의 부수 절차(양극 x̌ 는 그림 7 · 8a · ESI S5 에만 쓰인다)이고 교정 점 · 원자료는 인쇄 0 이다.
 
-1. ★★ **여덟째 교정 형태 — `a` 하나의 시그모이드.** `[인쇄]` "the lithium content x̌ of the oxide-cathode was obtained from a heuristic equation a/a₀ = 1 − α/[1 + exp((x̌ − x₀)/Δx)], where a₀ = 2.886 Å, α = 2.5 × 10⁻³, x₀ = 0.781, and x = 0.158" · "This equation was obtained by fitting high-resolution crystallographic data (the hexagonal cell was accurately indexed using 6–8 peaks) to the lithium content x̌, estimated from electrochemical measurements at slow charge (<C/10 rate)" — 축 = 느린 충전 전하 계수(출발 조성 · 결손 규약 · 교정 셀 · 사이클 번호 미인쇄) · 채널 = `a`((003) · (101) 두 봉우리로 a · c 를 지표한 뒤 `a` 만 씀).
+1. ★★ **여덟째 교정 형태 — `a` 하나의 시그모이드.** `[인쇄]` 양극 x̌ 는 "heuristic equation" 에서 얻는다 — "a/a₀ = 1 − α/[1 + exp((x̌ − x₀)/Δx)], where a₀ = 2.886 Å, α = 2.5 × 10⁻³, x₀ = 0.781, and x = 0.158" · 이 식은 "obtained by fitting high-resolution crystallographic data (the hexagonal cell was accurately indexed using 6–8 peaks) to the lithium content x̌, estimated from electrochemical measurements at slow charge (<C/10 rate)" — 축 = 느린 충전 전하 계수(출발 조성 · 결손 규약 · 교정 셀 · 사이클 번호 미인쇄) · 채널 = `a`((003) · (101) 두 봉우리로 a · c 를 지표한 뒤 `a` 만 씀).
 2. ★★ **인쇄 계수 α 는 오기 쪽이다(`[재현]` — 확정 아님).** 인쇄 α 2.5 × 10⁻³ 이면 x̌ 1 → 0.2 전 범위 Δa **0.19 %**(2.8846 → 2.8790 Å)이고 66호 NCM523 a(δ) 16 점과 rms **0.047 Å** — α 2.5 × 10⁻² 면 Δa 1.95 % · rms **0.0040 Å**(최대 0.008). 66호 표 S1 의 NCM523 `a` 변화와 맞는 쪽은 10⁻² 다(80호 D7 · 로트 · 연구실 · 회절 방식이 달라 확정하지 않는다).
 3. ★ **인쇄 식 둘의 오기** — (101) d 식 "d = (4c⁻²/3 + a⁻²)^−1/2" 는 a · c 가 뒤바뀌었다(`[재현]` a 2.87 · c 14.22 Å: 올바른 (4a⁻²/3 + c⁻²)^−1/2 = 2.448 Å — 그림 2 ≈2.41–2.45 ✓ ↔ 인쇄 식 2.795 Å · D8) · "which holds for x̌ < 0.2 (at lower Li contents, the lattice irreversibly collapses)" — 괄호 문장과 부등호가 반대다(D7). 교정 수식을 옮겨 쓸 때 인쇄 식이 재현되는지 먼저 검사한다(66호 인쇄 오기 셋에 이은 표본).
 4. ★ **읽힌 값의 축 뒤집힘** — 그림 8a 의 양극 "lithium contents" 0.28–0.32 는 같은 셀 그림 7(y = 0) · ESI S5(y = −7 mm)의 0.65–0.75 와 합 ≈1 — 1 − x̌ 로 그려진 것으로 보인다(D12). 구조 SOC 값을 인용할 때 축이 x 인지 1 − x(δ · 탈리튬 분율)인지 그림마다 확인한다.

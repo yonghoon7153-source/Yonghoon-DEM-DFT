@@ -4276,3 +4276,9 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 97–102호의 무거운 둘: 97호의 압력 기울기 0.023–0.102 mV MPa⁻¹ 는 양극 몫이 아니라 LCO ‖ In 셀 전체의 값이다 · 98호가 이완 곡선까지 맞췄는지는 인쇄돼 있지 않다.
 - **19호 상대극 가지의 저항 한 칸을 그림에서 다시 봤다** (그림 S4(c)(d)): 진폭 ≈126–127 mV ÷ 전류 ≈0.475 mA ≈ **265 Ω** 이고 요약본의 221 은 나눗셈 실수다 — [[assb-li-in-reference-potential-window]] · [[drt-peak-count-nonidentifiability]] ·
   질문 카드 · 목차의 '2–18 배' 를 '2–22 배' 로, '절반은 옴이 아니다' 를 '6 할' 로 고쳤다. 요약본 (raw) 은 그대로 둔다.
+
+## [2026-12-24] verify | 전고체 77–81호 덩어리 (고침 18 · 쪽 판정은 모든 덩어리가 끝난 뒤)
+- 범위: 쪽 열둘 · 대조 약 1,690건 · 고침 17 + 카드의 같은 인용 한 곳.
+- 무거운 셋: 요약본에 없는 영어 문장이 따옴표 안에 있던 네 곳을 우리말로 풀었다 ([[assb-operando-pressure-signal-attribution]] · [[assb-stack-pressure-operating-window]] · [[nmc-lattice-li-content-calibration]] · 질문 카드의 80호 근거 절) ·
+  [[assb-pressure-reapplication-separation-test]] 의 '유일한 양극 재가압 실측 (4호 한 편)' 은 같은 쪽 11호 절과 어긋나 '4호 · 11호 두 편' 으로 고쳤다 ·
+  [[assb-apparent-capacity-decomposition]] 의 79호 C/3 방전 21–27 % 는 인쇄값이 아니라 우리 계산값이라 표지를 바꿨다.
