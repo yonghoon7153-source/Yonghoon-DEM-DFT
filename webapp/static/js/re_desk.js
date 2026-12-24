@@ -1522,6 +1522,124 @@
     syncUi(false);
   }
 
+  function initGuideDictionary() {
+    const grid = document.getElementById("re-dict-grid");
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll("[data-re-dict-card]"));
+    const searchEl = document.getElementById("re-dict-search");
+    const clearEl = document.getElementById("re-dict-clear");
+    const countEl = document.getElementById("re-dict-count");
+    const emptyEl = document.getElementById("re-dict-empty");
+    const resetEl = document.getElementById("re-dict-reset");
+    const catBtns = Array.from(document.querySelectorAll("[data-re-dict-cat]"));
+    const kwBtns = Array.from(document.querySelectorAll("[data-re-dict-kw]"));
+    const total = cards.length;
+    let activeCat = "all";
+
+    const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+    const searchHay = cards.map((card) => {
+      const raw = card.getAttribute("data-dict-search") || card.textContent || "";
+      return {
+        raw: raw.toLowerCase(),
+        compact: norm(raw),
+      };
+    });
+
+    const applyFilter = () => {
+      const qRaw = searchEl ? String(searchEl.value || "").trim().toLowerCase() : "";
+      const qCompact = norm(qRaw);
+      const tokens = qRaw ? qRaw.split(/\s+/).filter(Boolean) : [];
+      if (clearEl) clearEl.hidden = !qRaw;
+
+      let shown = 0;
+      cards.forEach((card, idx) => {
+        const cat = card.getAttribute("data-dict-cat") || "";
+        const catOk = activeCat === "all" || cat === activeCat;
+        let qOk = true;
+        if (qRaw) {
+          const hay = searchHay[idx];
+          qOk = hay.compact.includes(qCompact) || tokens.every((tk) => hay.raw.includes(tk) || hay.compact.includes(norm(tk)));
+        }
+        const vis = catOk && qOk;
+        card.hidden = !vis;
+        if (vis) shown++;
+      });
+
+      if (countEl) {
+        countEl.textContent = (activeCat === "all" && !qRaw)
+          ? `전체 ${total}개`
+          : `표시 ${shown}/${total}개`;
+      }
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      grid.hidden = shown === 0;
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-re-dict-cat") || "all";
+        catBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        applyFilter();
+      });
+    });
+
+    kwBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kw = btn.getAttribute("data-re-dict-kw") || "";
+        activeCat = "all";
+        catBtns.forEach((b) => {
+          const on = b.getAttribute("data-re-dict-cat") === "all";
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (searchEl) {
+          searchEl.value = kw;
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && searchEl.value) {
+          e.preventDefault();
+          searchEl.value = "";
+          applyFilter();
+        }
+      });
+    }
+    if (clearEl) {
+      clearEl.addEventListener("click", () => {
+        if (searchEl) {
+          searchEl.value = "";
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    }
+    if (resetEl) {
+      resetEl.addEventListener("click", () => {
+        activeCat = "all";
+        catBtns.forEach((b) => {
+          const on = b.getAttribute("data-re-dict-cat") === "all";
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (searchEl) {
+          searchEl.value = "";
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    }
+    applyFilter();
+  }
+
   async function refreshLiveRates() {
     if (document.body.getAttribute("data-market") !== "re") return;
     const statusEl = document.getElementById("re-rates-status");
@@ -1643,6 +1761,7 @@
     initLoanSimulator();
     initScreener();
     initGuideChecklist();
+    initGuideDictionary();
     refreshLiveRates();
     const pubBtn = document.getElementById("public-refresh-btn");
     if (pubBtn && document.body.getAttribute("data-market") === "re") {

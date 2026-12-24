@@ -7,10 +7,11 @@
   </div>
   <h1 style="margin:0 0 8px;font-size:1.4rem;">🧭 수도권 부동산 · 대출 초보자 가이드</h1>
   <p class="muted" style="margin:0 0 12px;font-size:var(--fs-sm);line-height:1.55;">
-    내 집 마련이나 첫 전세 계약을 준비하는 초보자를 위해 스트레스 DSR 3단계, LTV, 전세가율, 3대 업무지구 입지 원리, 정책대출, 그리고 전세사기 예방 체크리스트를 한 페이지에 정리했습니다.
+    내 집 마련이나 첫 전세 계약을 준비하는 초보자를 위해 스트레스 DSR 3단계, LTV, 전세가율, 매매·전세·등기·세금 용어 설명집, 정책대출, 그리고 전세사기 예방 체크리스트를 한 페이지에 정리했습니다.
   </p>
   <nav class="re-quick-jump" aria-label="가이드 섹션 목차">
     <a class="re-jump-chip" href="#guide-glossary">📚 핵심 개념 6가지</a>
+    <a class="re-jump-chip" href="#guide-dictionary">📖 용어 설명집 ({{ term_dict|length }})</a>
     <a class="re-jump-chip" href="#guide-loans">🏛️ 정책대출 비교표</a>
     <a class="re-jump-chip" href="#guide-checklist">🛡️ 5단계 안전 체크리스트</a>
     <a class="re-jump-chip" href="/re/#re-sim-section">🧮 내 예산 계산기 →</a>
@@ -27,6 +28,57 @@
       <p class="muted" style="margin:0;font-size:var(--fs-xs);line-height:1.58;">{{ g.desc }}</p>
     </article>
     {% endfor %}
+  </div>
+</section>
+
+<section id="guide-dictionary" class="re-panel re-anchor-sec" style="margin-bottom:20px;" aria-label="부동산·대출 용어 설명집">
+  <div class="re-dict-head">
+    <div>
+      <h2 style="margin:0 0 4px;font-size:1.15rem;">📖 부동산 · 대출 용어 설명집</h2>
+      <p class="muted" style="margin:0;font-size:var(--fs-xs);line-height:1.5;">매매·전세·월세부터 LTV·DSR·등기부등본·취득세·재건축까지 초보자가 꼭 알아야 할 핵심 용어 {{ term_dict|length }}가지를 쉽게 풀었습니다.</p>
+    </div>
+    <span class="re-badge re-badge-live" id="re-dict-count" role="status" aria-live="polite">전체 {{ term_dict|length }}개</span>
+  </div>
+
+  <div class="re-dict-controls">
+    <div class="re-dict-search-wrap">
+      <svg class="re-map-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="re-dict-search" class="re-map-search re-dict-search" aria-label="부동산·대출 용어 검색" placeholder="용어 검색 (예: 매매, 전세, LTV, 등기)" autocomplete="off">
+      <button type="button" id="re-dict-clear" class="re-search-clear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="re-dict-quick-row" aria-label="자주 찾는 용어 빠른 검색">
+      <span class="re-dict-quick-lbl">자주 찾는 용어</span>
+      {% for kw in ['매매', '전세', 'LTV', 'DSR', '국평', '등기부등본', '전입신고', '취득세', '재건축'] %}
+      <button type="button" class="re-dict-kw-chip" data-re-dict-kw="{{ kw }}">{{ kw }}</button>
+      {% endfor %}
+    </div>
+    <div class="re-dict-cats" id="re-dict-cats" role="group" aria-label="용어 카테고리 필터">
+      <button type="button" class="re-pill re-dict-cat-btn active" data-re-dict-cat="all" aria-pressed="true">전체 ({{ term_dict|length }})</button>
+      {% for cat in term_dict_cats %}
+      {% set cat_cnt = term_dict | selectattr('cat', 'equalto', cat.id) | list | length %}
+      <button type="button" class="re-pill re-dict-cat-btn" data-re-dict-cat="{{ cat.id }}" aria-pressed="false">{{ cat.icon }} {{ cat.label }} ({{ cat_cnt }})</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="re-dict-grid" id="re-dict-grid">
+    {% for item in term_dict %}
+    <article class="re-dict-card" id="term-{{ item.id }}" data-re-dict-card data-dict-cat="{{ item.cat }}" data-dict-search="{{ (item.term ~ ' ' ~ item.alias ~ ' ' ~ item.cat_label ~ ' ' ~ item.short ~ ' ' ~ item.desc ~ ' ' ~ item.tip ~ ' ' ~ item.keywords)|lower }}">
+      <div class="re-dict-card-top">
+        <span class="re-badge re-dict-cat-badge">{{ item.cat_label }}</span>
+        <span class="re-dict-alias">{{ item.alias }}</span>
+      </div>
+      <h3 class="re-dict-term">{{ item.term }}</h3>
+      <p class="re-dict-short">{{ item.short }}</p>
+      <p class="re-dict-desc">{{ item.desc }}</p>
+      <div class="re-dict-tip"><span class="re-dict-tip-lbl">💡 실전 체크</span><span>{{ item.tip }}</span></div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="re-dict-empty" id="re-dict-empty" hidden>
+    <p class="muted" style="margin:0 0 10px;font-size:var(--fs-sm);">일치하는 용어가 없습니다. 다른 키워드(예: 매매, 전세, 금리, 등기)로 검색해 보세요.</p>
+    <button type="button" class="re-pill" id="re-dict-reset">↺ 검색 · 카테고리 초기화</button>
   </div>
 </section>
 

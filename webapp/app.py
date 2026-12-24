@@ -1654,9 +1654,11 @@ def re_guide():
         title="부동산·대출 가이드",
         snap=snap,
         glossary=RC.RE_BEGINNER_GLOSSARY,
+        term_dict=RC.RE_TERM_DICTIONARY,
+        term_dict_cats=RC.RE_TERM_DICT_CATEGORIES,
         checklists=RC.RE_SAFETY_CHECKLIST,
-        og_title="초보자 부동산·대출 가이드 — 스트레스 DSR·LTV·전세안전",
-        og_description="수도권 3.0%p 스트레스 DSR, 시가별 6·4·2억 한도, 규제지역 LTV, 정책대출, HUG 전세보증 안전 가이드",
+        og_title="초보자 부동산·대출 가이드 — 용어 설명집·스트레스 DSR·LTV·전세안전",
+        og_description="매매·전세·LTV·DSR·등기부등본·취득세 36개 용어 설명집, 수도권 3.0%p 스트레스 DSR, 정책대출, HUG 전세보증 안전 가이드",
     )
     return html, (200 if re_ready else 503)
 

@@ -10730,3 +10730,134 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         assert r29_res["scrFocusRestored"] is True and r29_res["scrFallbackToQ"] is True
         assert r29_res["recentStorageFocusKept"] is True and r29_res["failedGeoDrawerStarSynced"] is True
         assert r29_res["proxyStarNoThrow"] is True and r29_res["recoveredStorageReconciled"] is True
+
+
+def test_re_guide_term_dictionary():
+    """부동산·대출 가이드 용어 설명집(매매·전세·LTV·DSR·등기부등본·취득세·재건축 등 36개) 데이터·SSR·실시간 검색/카테고리 필터 검증."""
+    from webapp import app as webapp_app
+
+    # 1) 데이터 무결성: 6개 카테고리, 36개 고유 용어, 공백/마크다운 백틱 없음
+    cat_ids = {c["id"] for c in RC.RE_TERM_DICT_CATEGORIES}
+    assert cat_ids == {"trade", "loan", "price", "contract", "tax", "supply"}
+    assert len(RC.RE_TERM_DICTIONARY) >= 36
+    seen_ids = set()
+    for item in RC.RE_TERM_DICTIONARY:
+        assert item["id"] not in seen_ids
+        seen_ids.add(item["id"])
+        assert item["cat"] in cat_ids
+        for fld in ("term", "alias", "cat_label", "short", "desc", "tip", "keywords"):
+            val = str(item.get(fld) or "").strip()
+            assert val, f"Empty {fld} in {item['id']}"
+            assert "`" not in val, f"Raw markdown backtick in {item['id']}.{fld}"
+
+    # 2) SSR HTML 검증 (/re/guide)
+    client = webapp_app.app.test_client()
+    resp = client.get("/re/guide")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'id="guide-dictionary"' in html
+    assert 'href="#guide-dictionary"' in html
+    assert 'id="re-dict-search"' in html
+    assert html.count("data-re-dict-card") == len(RC.RE_TERM_DICTIONARY)
+    for must_have in ("매매", "전세", "월세 · 반전세", "LTV (주택담보인정비율)", "DSR (총부채원리금상환비율)", "등기부등본", "취득세", "재건축"):
+        assert must_have in html
+
+    # 3) Node VM 실시간 검색·카테고리 필터·자주 찾는 용어·빈 결과 초기화 행위 검증
+    argv_node = _find_node_argv()
+    if argv_node:
+        js_dict = (
+            "const terms = " + json.dumps(RC.RE_TERM_DICTIONARY, ensure_ascii=False) + ";\n"
+            + r"""
+        const fs = require("fs");
+        const path = require("path");
+        const vm = require("vm");
+        const deskSrc = fs.readFileSync(path.join(process.cwd(), "webapp/static/js/re_desk.js"), "utf8");
+        const byId = {};
+        const mkEl = (tag, id = "") => {
+          const e = {
+            tagName: tag.toUpperCase(), id, attrs: {}, children: [], value: "", hidden: false, textContent: "", _ev: {}, _c: new Set(),
+            classList: {
+              add(...a){ a.forEach(x => e._c.add(x)); },
+              remove(...a){ a.forEach(x => e._c.delete(x)); },
+              toggle(x, f){ const on = f === undefined ? !e._c.has(x) : Boolean(f); on ? e._c.add(x) : e._c.delete(x); return on; },
+              contains(x){ return e._c.has(x); },
+            },
+            setAttribute(k, v){ e.attrs[k] = String(v); },
+            getAttribute(k){ return e.attrs[k] ?? null; },
+            appendChild(c){ e.children.push(c); return c; },
+            addEventListener(t, fn){ (e._ev[t] = e._ev[t] || []).push(fn); },
+            dispatch(t, ev = {}){ (e._ev[t] || []).forEach(fn => fn({ type: t, preventDefault(){}, ...ev })); },
+            focus(){ doc.activeElement = e; },
+            querySelectorAll(sel){ return sel === "[data-re-dict-card]" ? e.children : []; },
+          };
+          if (id) byId[id] = e;
+          return e;
+        };
+        const grid = mkEl("div", "re-dict-grid");
+        const searchEl = mkEl("input", "re-dict-search");
+        const clearEl = mkEl("button", "re-dict-clear");
+        const countEl = mkEl("span", "re-dict-count");
+        const emptyEl = mkEl("div", "re-dict-empty");
+        const resetEl = mkEl("button", "re-dict-reset");
+        const catBtns = ["all", "trade", "loan", "price", "contract", "tax", "supply"].map((c) => {
+          const b = mkEl("button"); b.setAttribute("data-re-dict-cat", c); return b;
+        });
+        const kwBtn = mkEl("button"); kwBtn.setAttribute("data-re-dict-kw", "등기부등본");
+        terms.forEach((t) => {
+          const card = mkEl("article");
+          card.setAttribute("data-re-dict-card", "");
+          card.setAttribute("data-dict-cat", t.cat);
+          card.setAttribute("data-dict-search", `${t.term} ${t.alias} ${t.cat_label} ${t.short} ${t.desc} ${t.tip} ${t.keywords}`.toLowerCase());
+          card.id = `term-${t.id}`;
+          grid.appendChild(card);
+        });
+        const doc = {
+          readyState: "complete", body: mkEl("body"), activeElement: null,
+          getElementById: (id) => byId[id] || null,
+          querySelector: () => null,
+          querySelectorAll: (sel) => sel === "[data-re-dict-cat]" ? catBtns : sel === "[data-re-dict-kw]" ? [kwBtn] : [],
+          addEventListener(){},
+        };
+        vm.runInNewContext(deskSrc, {
+          window: { addEventListener(){}, dispatchEvent(){} },
+          document: doc, localStorage: { getItem(){ return null; }, setItem(){} },
+          console, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
+        });
+        const visIds = () => grid.children.filter(c => !c.hidden).map(c => c.id);
+        const initCount = countEl.textContent;
+        const initVis = visIds().length;
+        // 1) Search "매매"
+        searchEl.value = "매매"; searchEl.dispatch("input");
+        const maemaeHas = visIds().includes("term-maemae");
+        const maemaeClearShown = !clearEl.hidden;
+        // 2) Space/case insensitive search "스트레스dsr"
+        searchEl.value = "스트레스dsr"; searchEl.dispatch("input");
+        const stressHas = visIds().includes("term-stress_dsr");
+        // 3) Category filter "loan"
+        searchEl.value = ""; searchEl.dispatch("input");
+        catBtns.find(b => b.getAttribute("data-re-dict-cat") === "loan").dispatch("click");
+        const loanVis = visIds().length;
+        const loanPressed = catBtns.find(b => b.getAttribute("data-re-dict-cat") === "loan").getAttribute("aria-pressed");
+        // 4) Quick keyword button resets category & finds term
+        kwBtn.dispatch("click");
+        const kwHasDeunggi = visIds().includes("term-deunggi");
+        const kwAllPressed = catBtns.find(b => b.getAttribute("data-re-dict-cat") === "all").getAttribute("aria-pressed");
+        // 5) No match -> empty state -> reset restores all
+        searchEl.value = "존재하지않는부동산키워드xyz"; searchEl.dispatch("input");
+        const emptyShown = !emptyEl.hidden && grid.hidden;
+        resetEl.dispatch("click");
+        const afterResetVis = visIds().length;
+        const afterResetFocus = doc.activeElement === searchEl;
+        console.log(JSON.stringify({ initCount, initVis, maemaeHas, maemaeClearShown, stressHas, loanVis, loanPressed, kwHasDeunggi, kwAllPressed, emptyShown, afterResetVis, afterResetFocus }));
+        """
+        )
+        proc_d = _run_node_stdin(js_dict)
+        d_res = json.loads(proc_d.stdout)
+        assert d_res["initCount"] == f"전체 {len(RC.RE_TERM_DICTIONARY)}개"
+        assert d_res["initVis"] == len(RC.RE_TERM_DICTIONARY)
+        assert d_res["maemaeHas"] is True and d_res["maemaeClearShown"] is True
+        assert d_res["stressHas"] is True
+        assert d_res["loanVis"] == 7 and d_res["loanPressed"] == "true"
+        assert d_res["kwHasDeunggi"] is True and d_res["kwAllPressed"] == "true"
+        assert d_res["emptyShown"] is True
+        assert d_res["afterResetVis"] == len(RC.RE_TERM_DICTIONARY) and d_res["afterResetFocus"] is True

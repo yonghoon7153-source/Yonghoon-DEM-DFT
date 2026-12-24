@@ -491,7 +491,9 @@ body[data-market="re"] .desk-tab.active {
   border-color: var(--ink-3);
 }
 .re-pill.active,
-.re-pill[aria-pressed="true"] {
+.re-pill[aria-pressed="true"],
+.re-pill.active:hover,
+.re-pill[aria-pressed="true"]:hover {
   background: var(--re-accent-solid);
   color: var(--re-accent-solid-ink);
   border-color: var(--re-accent-solid-border);
@@ -2581,4 +2583,173 @@ body[data-market="re"] .ticker-inner::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .re-drawer.open,
   .re-mm-pin-halo { animation: none !important; }
+}
+
+/* ── 부동산·대출 용어 설명집 (#guide-dictionary) ── */
+.re-dict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.re-dict-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.re-dict-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+.re-dict-search {
+  width: 100%;
+  min-height: 40px;
+  padding-right: 36px;
+}
+.re-dict-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.re-dict-quick-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.re-dict-kw-chip {
+  min-height: 30px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color .14s ease, color .14s ease, background .14s ease;
+}
+.re-dict-kw-chip:hover {
+  border-color: var(--re-accent);
+  color: var(--re-accent);
+  background: var(--re-accent-bg);
+}
+.re-dict-kw-chip:focus-visible {
+  outline: 2px solid var(--re-focus-ring-outer);
+  outline-offset: 2px;
+}
+.re-dict-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.re-dict-cat-btn {
+  min-height: 36px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.re-dict-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+}
+.re-dict-grid[hidden] { display: none; }
+.re-dict-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  transition: border-color .14s ease, box-shadow .14s ease;
+  word-break: keep-all;
+}
+.re-dict-card[hidden] { display: none; }
+.re-dict-card:hover {
+  border-color: var(--re-accent);
+  box-shadow: var(--shadow-sm);
+}
+.re-dict-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.re-dict-cat-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.re-dict-alias {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.re-dict-term {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 780;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.re-dict-short {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 680;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.re-dict-desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.re-dict-tip {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.re-dict-tip-lbl {
+  font-size: 11px;
+  font-weight: 760;
+  color: var(--re-accent);
+}
+.re-dict-empty {
+  text-align: center;
+  padding: 28px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.re-dict-empty[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .re-dict-search-wrap { max-width: none; }
+  .re-dict-cats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .re-dict-cats::-webkit-scrollbar { display: none; }
+  .re-dict-cat-btn { flex: 0 0 auto; min-height: 38px; }
+  .re-dict-kw-chip { min-height: 34px; padding: 3px 11px; }
+  .re-dict-grid { grid-template-columns: 1fr; }
 }
