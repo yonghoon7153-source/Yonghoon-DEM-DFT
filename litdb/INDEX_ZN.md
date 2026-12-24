@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 37편 · 생성 2026-12-23
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 37편 · 생성 2026-12-24
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
