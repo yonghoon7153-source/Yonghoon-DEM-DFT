@@ -10,6 +10,7 @@ paths:
 
 > 쉬는 트랙의 **지킬 문단** — `CLAUDE.md` (커밋 `8c51b3878` 판 · 12-24) 에서 원문 그대로 옮겼다.  위 `paths` 의 파일을 열면 저절로 뜬다.
 > 날짜를 보고 읽는다.  고치면 여기를 고친다 (`CLAUDE.md` 의 표에는 금지 줄만 있다).
+> 아래의 '이 파일 맨 위 SR-01 절' = `.claude/rules/step3-voxel-sigma.md` (옮기기 전의 말).
 
 ### ★ 황화물 SE 기계 안정성 = Fan 2026 §3.5 (2026-08-06, docs/sulfide_se_mechanical_anchors.md) ★
 

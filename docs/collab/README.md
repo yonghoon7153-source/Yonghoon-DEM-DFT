@@ -9,6 +9,7 @@
 | `docs/collab/claude_to_codex/` | Claude | `claude/sdcp-dem-manuscript-si-pqwtv8` |
 | `docs/collab/codex_to_claude/` | Codex 작업 창 | `codex/<트랙>` (Claude 가 cherry-pick 하면 이 가지에도 들어온다) |
 | `docs/collab/claude_to_agy/` | Claude | 그때의 Claude 작업 가지 (11-26 추가 · 첫 쪽지 때 생긴다) |
+| `docs/collab/claude_to_dft/` | Claude (DEM) | 그때의 DEM 작업 가지 (12-24 추가 · DFT 세션은 읽기만 · 1저자가 붙여 넣은 글이 가리킨다) |
 | `docs/collab/agy_to_claude/` | Antigravity (agy) 앱 | `agy/<트랙>-<MMDD>` (권고 · Claude 가 cherry-pick 하면 작업 가지에도 들어온다) |
 
 - 쪽지는 정보다 — 발사 · 발송 · 비준 · 기계 실행은 늘 1저자 승인 뒤.

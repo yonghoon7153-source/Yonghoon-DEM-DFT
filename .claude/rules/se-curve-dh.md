@@ -7,6 +7,8 @@ paths:
   - "scripts/dem_am_load_fraction.py"
   - "scripts/patch_kit_quasistatic.py"
   - "scripts/mpm3d_compaction.py"
+  - "scripts/mpm_input_from_case.py"
+  - "scripts/run_se_curve_batch.sh"
   - "docs/se_curve_transfer_verdict_20260806.md"
 ---
 

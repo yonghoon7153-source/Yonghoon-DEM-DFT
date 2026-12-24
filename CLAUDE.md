@@ -59,7 +59,7 @@
 - 인계 열 "T" 의 키는 **`tau2`** — 우리 문서에서 T = 두께 · 온도, κ = 열전도도와 겹친다.
 - 키에 **방법 · 이산화 · 가지**를 넣는다 (`flux`/`geo` · `net`/`vox` · `full`/`cf`).  전자 채널 꼬리표는 `_el_` (`_e_` 는 Nguyen τ_e 와 충돌).
 - **협착 배수 = τ_FULL / τ_CF** (같은 망 · 가지만 다름).  ⚠ CF 의 bulk 저항이 원기둥 단면 πr² 라 T 기준 1.2–1.4× 과대 — "모형 내부 협착비" 로 부른다.  웹앱 "Constriction overhead" (τ_Lap,eff / τ_Dij) 는 **정의가 다른 둘을 섞은 비** — 협착 배수로 부르지 않는다.
-- ⛔ **COMSOL Tortuosity 칸 = tau2** (√ 아님).  배터리 모듈 앱 예제 *Homogenizing a Heterogeneous Electrode Model* (6.4 · 1저자 업로드 PDF · 리포 미반입) 식 (1) **f_eff = ε/τ** 인쇄 · 그 예제는 Tortuosity 칸 대신 Porous Electrode 보정 **User defined** 에 f 를 직접 넣는다 ⇒ **COMSOL 인계 = `f_ion` 을 User defined (fl) 칸 (같은 틀 L_mc · φ_mc — 판 간격 틀 `f_ion_gap` 과 섞지 않기)** · Tortuosity 칸이면 tau2 · **1저자 10-03: 지금까지 COMSOL 에 τ_Lap,eff 를 넘긴 적 없음** → 소급 정정 대상 없음.  (안내서 근거 · 라벨 이력 = 보관)
+- ⛔ **COMSOL Tortuosity 칸 = tau2** (√ 아님).  배터리 Porous Electrode 노드 (p.267) 엔 식이 인쇄돼 있지 않다 = **"강하게 시사"** (GUI Equation 캡처로 닫는다).  배터리 모듈 앱 예제 *Homogenizing a Heterogeneous Electrode Model* (6.4 · 1저자 업로드 PDF · 리포 미반입) 식 (1) **f_eff = ε/τ** 인쇄 · 그 예제는 Tortuosity 칸 대신 Porous Electrode 보정 **User defined** 에 f 를 직접 넣는다 · ⚠ 그 예제의 "McMullin number" = f (문헌 N_M = 1/f 역수) ⇒ **COMSOL 인계 = `f_ion` 을 User defined (fl) 칸 (같은 틀 L_mc · φ_mc — 판 간격 틀 `f_ion_gap` 과 섞지 않기)** · Tortuosity 칸이면 tau2 · **1저자 10-03: 지금까지 COMSOL 에 τ_Lap,eff 를 넘긴 적 없음** → 소급 정정 대상 없음.  (안내서 근거 · 라벨 이력 = 보관)
 - σ₀ 는 tau2 · f 에서 약분된다 (raw 이온 솔브).  다른 것은 **기준 상태** — Minnmann 은 순수 SE 펠릿을 τ² ≡ 1 로 둔다 (σ₀ 1.6 mS/cm @25 °C) · 우리는 σ_grain 3.0 (펠릿 · CL-91).  절대 비교 전 **순수 SE 망 런** 이 관문 (결정 ④ · 보류).
 - 결정 16 · 추가 문헌 · 라벨 고침의 처분 이력 (10-03 → 10-04) = `docs/claude_md_archive/top_rules_20261224.md` · 열린 항목 = 원장 `TAU-01`~`25` · `CL-94`.
 - ⚠ 이 규약은 **문서 · 새 코드부터** 적용한다.  기존 코드 키 개명 (결정 ⑮) 은 비준 뒤 · 시험 먼저 · 웹앱 같은 묶음 (J20-l).
@@ -137,7 +137,7 @@
      **G1** 재개 첫 줄 (run setup 줄) — step · 원자 수 정확, CPU · 압력을 뺀 열 (KE 또는 zmax) 1e-6.  **G2** 체크포인트 step 상태를 덤프로 직접 대조 — 시험이 다시 쓴 `atom_<step>` (id 정렬 · 위치 · 속도) md5 · `mesh_<step>.stl` md5 · after_settling 은 `PLATE HEIGHT` 줄.
      **G3** 첫 정규 줄 — 원자 수 + 압력 (0 이면 KE) 5 % (느슨한 이유: MPI 분할이 바뀌면 합산 순서가 달라 조밀 충전층 궤적이 갈라진다 — r075 1000 step 뒤 압력 0.6 % · KE 8 %).  **G1–G3 는 바꾸지 않는다** (바꾸려면 근거와 함께 먼저 보고).
      ★ 10-26 (원장 KG50-02 · KG50-10 · 1저자 Q2 *"50kg 권고대로해"* · `d1b34664c`) — 본 제출 = **G0** (시험 COMPLETED · ExitCode 0:0 · 기대 끝 step · Loop time) ∧ G1–G3 · G3 = 원 로그 비교 구간 줄 결손이면 실패 (생략은 원 로그에 그 구간 줄이 없을 때만) · 시험 전 재개 덱 정적 대조 (실패 = 시험도 안 냄) · `-T` 시험만 · 정본 `docs/resume_ckpt_procedure_20260927.md` 끝 절.
-     ⛔ 10-28 Codex 재검토 (리뷰 핀 `f118c1fd1`) = **자동 본 제출 HOLD** — 고칠 때까지 `resume_ckpt.sh` 는 `-T` 시험만 · D0.7 한 건만 ✅ **Codex D0.7 한 건 범위 GO (10-30 · 리뷰 핀 `09ae533d0` · `docs/reviews/codex_kg50_d07_scoped_go_20261030/` · 55/55 · 새 P1 없음)** · ✅ **11-03 Codex = D0.7 압축 체크포인트 (step 1,000,000) 재개 한 건 조건부 GO** · TIMEOUT 뒤 = 판정문 §7 (매번 새 `-T` · 새 영수증 · 원 로그 S0 + 2 · 예외 = 짧은 재확인) · 일반 도구 종결 · 물리 자격화 아님.  판정문 = `docs/reviews/codex_kg50_d07_q3b_review_20261103/codex_review_kg50_d07_compress_resume_20261103.md`.  (검토 이력 · 원장 번호 = 보관 `docs/claude_md_archive/top_rules_20261224.md`)
+     ⛔ 10-28 Codex 재검토 (리뷰 핀 `f118c1fd1`) = **자동 본 제출 HOLD** — 고칠 때까지 `resume_ckpt.sh` 는 `-T` 시험만 · 지난 예외 하나 = D0.7 (11-05 완주 · `docs/data/kg50_d07_end_20261105/`): ✅ **Codex D0.7 한 건 범위 GO (10-30 · 리뷰 핀 `09ae533d0` · `docs/reviews/codex_kg50_d07_scoped_go_20261030/` · 55/55 · 새 P1 없음)** · ✅ **11-03 Codex = D0.7 압축 체크포인트 (step 1,000,000) 재개 한 건 조건부 GO** · TIMEOUT 뒤 = 판정문 §7 (매번 새 `-T` · 새 영수증 · 원 로그 S0 + 2 · 예외 = 짧은 재확인) · 일반 도구 종결 · 물리 자격화 아님.  판정문 = `docs/reviews/codex_kg50_d07_q3b_review_20261103/codex_review_kg50_d07_compress_resume_20261103.md`.  (검토 이력 · 원장 번호 = 보관 `docs/claude_md_archive/top_rules_20261224.md`)
      ⚠ setup 줄의 메시 압력은 기준이 못 된다 — 원 런에서도 같은 step 의 앞 줄과 다르게 찍힌다 (r100 원 로그 실측: 판 접촉 뒤 압축 run 경계 1,020 곳 중 992 곳에서 달랐고 최대 1.08 배, KE 는 전부 같았다 · 선배 기록: 약 1.5 배 — step 14002 정규 0.13241 → setup 0.19935 · read_restart 직후 setup 줄은 0).  그 줄로 판정하면 영원히 제출하지 못한다.
   ⑥ 처음부터 다시 돌리는 것은 체크포인트가 정말 없을 때만 — 그때도 먼저 보고하고 승인을 받는다.  "일단 돌리고 보자" 금지.
   ⚠ **확인하지 않은 추정을 지시문에 쓰지 않는다** — 09-27 에 둘을 틀리게 썼다 (*"체크포인트는 PHASE 3 에서만"* · *"재개 첫 thermo 줄의 압력이 원 로그와 맞아야 한다"* — 이 체크리스트 ⑤ 초판에도 같은 결함이 있었다).  지시문의 문장마다 덱 · 로그의 실제 행을 댈 수 있어야 한다.
@@ -212,7 +212,7 @@ area round 3·4·5(`codex_*_area_round{3,4,5}_2026091{4,4,5}`) · `section6_audi
 **② 고치기 전에 재현 테스트 먼저** (superpowers TDD): 결함을 재현하는 selftest 를
 **먼저** 추가하고 그 다음에 고친다.  실효 확인됨 — 스탬프 도장 경로 버그(6b),
 importlib 간선 누락(8b), 제약 문단 절단이 전부 이 순서에서 잡혔다.
-**③ 컨텍스트 예산**: 이 파일은 매 세션 전부 로드된다 (2026-12-24 정리 뒤 ≈ 90 kB — 그 전 210 kB · 125 kB 를 넘으면 규칙 Q 가 알린다).  닫힌 파생 이력은
+**③ 컨텍스트 예산**: 이 파일은 매 세션 전부 로드된다 (2026-12-24 정리 뒤 ≈ 91 kB — 그 전 210 kB · 125 kB 를 넘으면 규칙 Q 가 알린다).  닫힌 파생 이력은
 `python3 scripts/context_budget.py --closed` 로 확인하고 `--extract` 로 docs/ 에
 내린다 — **제약 문단은 원문 그대로 남기고, 하나라도 유실되면 도구가 거부한다.**
 ★ 손으로 옮긴 뒤에는 `--moved <옛 커밋>` 으로 **사라진 줄 0** 을 확인한다 (12-24).  이력 → `docs/claude_md_archive/` · 쉬는 트랙의 지킬 문단 → `.claude/rules/` (그 파일을 열면 저절로 뜬다).
@@ -414,6 +414,7 @@ the other; their agreement quantifies model trust.
   걸린다; 플래튼 Mach 편향처럼 모든 팔에 같은 크기로 걸리는 부류가 **아니다**).
   ⛔ **인용 규약**: STEP3 σ_ion **절대값**을 실험 옆에 적을 때 *"협착 미포함 = CONTACT_FREE 상한"*
   을 함께 적는다.  σ_ion 상대비교에 *"공통모드 상쇄"* 를 근거 없이 쓰지 않는다.
+  ⚠ 12-24: 실험 옆에서는 '상한' 이라는 낱말을 쓰지 않는다 — *'접촉 저항을 넣지 않은 값'* 이라 적는다 (입력 3.0 이 이미 펠릿값이라 실험보다 낮게도 나올 수 있다 · 위 09-25 정정 · 근거 지도 T2).
   ★ **상별 비대칭**: VGCF 100 은 [분말 83 ↔ 단섬유 1e4] **밴드의 낮은 끝**이라 융합 결손을
   σ 로 lumping 한 것이 정합적이다(CL-47 (ii)).  **SDCP 250 은 그 밴드가 없다**(CL-61) — [35] 의
   유일한 값이 **접촉저항 없는** 캐스팅 필름인데 그조차 10 S/cm 다 ⇒ 융합 결손이 **보상 없이**
@@ -428,13 +429,14 @@ the other; their agreement quantifies model trust.
   이온-차단 스윕으로 **경계 짓기**.  ★ 크기 추정 4.04×/6.69× 는 접촉망 **안**의 비라 무영향.
   ⚠ Phase A(σ_e, `--no-ion`)는 무관하다 — `SE(6)` 기본 0.0 · `sid 9` 고정 0 ⇒ SE–SE 면에 전자
   전류가 없다.  ⛔ 그 면제를 **이온 축으로 옮기지 말 것**.
+  ⚠ 그 대조를 할 때 (원장 `RINT-09` · `RINT-06` 열림): FULL ≤ vox ≤ CF 는 불변식 아님 · 고정 브리지에서는 계면이 브리지 공 표면에 놓여 격자를 조여도 *"미수렴하거나 잘못된 형상 · 면적으로 수렴할 수 있음"* (`docs/reviews/contact_resistance_pipeline_draft_v2_20261006.md` 의 vox 사다리 절).
   ★ **10-02 ① 계면 저항 항 = 기구 구현 (기본 OFF · 비트 동일 · `step3_sigma --selftest-rint`)** —
   `solve_sigma_z(rint=, pid=)` 가 다른 sid (또는 같은 sid · 다른 입자 번호) 면에 r [Ω·cm²] 를 직렬로
   넣는다 · 조립 = 진단 같은 배율 · 매니페스트 `interface_*` (`record` 축 · p2 보존 · 채택 시 p3) ·
   정본 `docs/voxel_contact_free_gap.md` §8.  6 단계 (① 상 경계 → ② VGCF 번호 → ③ SE 번호 → ④ 입력 σ
   내부값 규약 → ⑤ 위 대조 → ⑥ 웹앱) · Codex 는 ⑥ 뒤 한 번.  ⚠ **값 인용 단계 아님** — r 를 켜면 입력
   σ 규약(펠릿값)이 바뀐다 (④).
-  (10-03 → 10-28 의 검토 · 고침 이력 = `docs/claude_md_archive/rint_interface_20261028.md` · Rint ② = 12-06 닫힘 · AM–AM 막 (①′) 은 기구만 · 기본 끔 · 정량 채택 · 생산 HOLD)
+  (위의 *'Codex 는 ⑥ 뒤 한 번'* 은 10-03 에 ② 설계 **전에** 한 번 으로 바뀌었다 · 10-03 → 10-28 의 검토 · 고침 이력 = `docs/claude_md_archive/rint_interface_20261028.md` · Rint ② = 12-06 닫힘 · AM–AM 막 (①′) 은 기구만 · 기본 끔 · 정량 채택 · 생산 HOLD)
 
 ---
 
@@ -568,8 +570,8 @@ reference는 로컬 PDF+형식예시 기반(링크만으로 금지), 웹검색 �
 | σ_ionic form FINALIZED — T1 production · Stage-E SAT-blend · 62:38 | `.claude/rules/scaling-laws.md` | "⚠ DO NOT add more form terms." · "⚠ NEVER re-screen φc. φc_P, φc_S, δ stay FROZEN at (0.200, 0.195, 0.040)." · "DO NOT re-try am_se_cn / coverage / size-ratio / GB / size terms for 62:38" · "when changing a base-form ingredient, GREP every `_cov_frac` / `_sat_baselog` callsite" |
 | σ_electronic Stage 22.5 FINALIZED (Stage 21 = 옛 판) | `.claude/rules/scaling-laws.md` | "⚠ DO NOT re-add the 4 dropped terms." · "⚠ DO NOT lower to MINIMAL FORM (5 LIVE)." · "**φ_AM < 0.3 에서 Stage 22.5 를 쓰지 말 것**" · "⚠ DO NOT re-fit these locked exponents." |
 | σ_thermal Stage T1 FINALIZED | `.claude/rules/scaling-laws.md` | "⚠ DO NOT switch back to Hertz Stage E target." · "⚠ DO NOT remove EXCL." · "⚠ DO NOT re-attempt to push thermal higher" · "재실행 전까지 이 절의 인과 서술은 **인용 금지**, 수치는 유효." |
-| E_SE calibration · MPM cap/champion · DPC cap · PER-CASE 512 matcher (CORRECTION 1 · 2) · 3D MPM compaction · DEM→MPM SCAFFOLD · SE-DUMP · regime map · coverage PLASTIC vs RIGID | `.claude/rules/mpm-calibration.md` | "**모든 porosity 는 ε_sphere 로 통일해 보고할 것.**" · "E_SE = 1.35 FINAL" · "Production LOCKED defaults: **E_SE=1.53, ν_SE=0.49, σ_y=0.30, target=0.30 GPa, readout=wallP**" · "For porosity-incl-dip use DEM, NOT the resolved-grain plastic MPM." · "DON'T unfreeze the AM" · "**porosity lock/clamp = 신뢰성 0 (조작).**" · "**일치를 증명서로 쓰면 순환**" · "⚠ NEVER report the voxel-adjacency `coverage_AM_*_mpm_pct`" |
-| SE 응답곡선 베드-전이 = 기각 · σ(φ, d_h) 2변수 · MPM 재하율 함정 | `.claude/rules/se-curve-dh.md` | "`d_h/dx = (V_free/S_AM)/dx ≳ 3.5`" · "3.5 미만이면 격자를 올리거나 **결과를 하한으로 라벨**" · "**물리상수 인용 금지**" · "`--mach 0.03` 필수" |
+| E_SE calibration · MPM cap/champion · DPC cap · PER-CASE 512 matcher (CORRECTION 1 · 2) · 3D MPM compaction · DEM→MPM SCAFFOLD · SE-DUMP · regime map · coverage PLASTIC vs RIGID | `.claude/rules/mpm-calibration.md` | "**모든 porosity 는 ε_sphere 로 통일해 보고할 것.**" · "use ε_union for those" (예외 = 겹침이 큰 DEM 의 조밀한 순수 SE) · "E_SE = 1.35 FINAL" (DEM 접촉 모델) · "Production LOCKED defaults: **E_SE=1.53, ν_SE=0.49, σ_y=0.30, target=0.30 GPa, readout=wallP**" (3D MPM) · "For porosity-incl-dip use DEM, NOT the resolved-grain plastic MPM." · "DON'T unfreeze the AM" · "**porosity lock/clamp = 신뢰성 0 (조작).**" · "**일치를 증명서로 쓰면 순환**" · "⚠ NEVER report the voxel-adjacency `coverage_AM_*_mpm_pct`" |
+| SE 응답곡선 베드-전이 = 기각 · σ(φ, d_h) 2변수 · MPM 재하율 함정 | `.claude/rules/se-curve-dh.md` | "`d_h/dx = (V_free/S_AM)/dx ≳ 3.5`" · "3.5 미만이면 격자를 올리거나 **결과를 하한으로 라벨**" · "**물리상수 인용 금지**" · "`--mach 0.03` 필수" (`scripts/fit_dh_collapse.py` 의 옵션 · MPM 런의 것은 `--platen-mach`) |
 | 설계→구조 ML 예측기 확정 · Digest→model backlog · Big goal · 5-phase plan | `.claude/rules/ml-structure.md` | "σ 삼중항은 **의도적으로 ML 타깃이 아님**" · "**★ use_porosity_pct 는 학습·노출 금지 열**" · "되돌리려면 --derived-products (대조 전용). ★DO NOT 되돌리지 말 것." · "**백로그 항목 완료 시마다 코드·전기화학·물리 3각 적대 리뷰 필수.**" |
 | 활성 트랙 (2026-07-15): SDCP manuscript + STEP · 황화물 SE 기계 안정성 = Fan 2026 | `.claude/rules/cycling-degradation.md` | "**i0 SC/PC 정량 부재 확인 → 값 미지정, 스윕 전용.**" · "인용은 "submitted to ECER" 로만" · "SDCP 캠페인 문단은 2026-08-13 부로 HISTORICAL — 인용 금지." |
 | SR-01 · CL-24 … CL-72 의 STEP3 줄 · 절대 σ_e | `.claude/rules/step3-voxel-sigma.md` | "**k 로 σ_e 에 하한/상한을 붙이지 말 것**" · "**"하한" 이라는 단어를 이 축에서 쓰지 말 것.**" · "**어느 격자의 값도 헤드라인이 아니다.**" · "**절대 이득은 그 앵커의 값**으로 라벨할 것." |

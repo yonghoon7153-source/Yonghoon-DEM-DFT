@@ -2,8 +2,11 @@
 paths:
   - "scripts/step3_*.py"
   - "scripts/voxel_*.py"
-  - "scripts/sr01_*.py"
-  - "scripts/sdcp_*.py"
+  - "scripts/sr01_*"
+  - "scripts/sdcp_*"
+  - "scripts/run_contract.py"
+  - "scripts/carbon_junction.py"
+  - "scripts/fibre_1d_network.py"
   - "scripts/ptfe_face_alpha.py"
   - "scripts/cjunc_*.py"
   - "scripts/rint*_*.py"
@@ -17,6 +20,8 @@ paths:
 > 쉬는 트랙의 **지킬 문단** — `CLAUDE.md` (커밋 `8c51b3878` 판 · 12-24) 에서 원문 그대로 옮겼다.  위 `paths` 의 파일을 열면 저절로 뜬다.
 > 날짜를 보고 읽는다.  고치면 여기를 고친다 (`CLAUDE.md` 의 표에는 금지 줄만 있다).
 > ⚠ 여기 적힌 철회값은 **인용 금지** (`docs/reviews/claims.json` `quotation_ban`).  08-18 의 판정 이력 · 다음 목록 = `docs/claude_md_archive/tracks_20260812.md` · 계면 저항 이력 = `docs/claude_md_archive/rint_interface_20261028.md`.
+> ④ (origin 을 옮긴 팔) 의 오염 넷은 12-24 에도 코드에 그대로다 — 그런 팔의 기공 · 굴곡도 · STEP4 값을 쓰지 않는다.
+> Rint ② 세대의 값 (두 침대 VGCF E 100 GPa · σ 하나 7,854 S/cm · 보정 R_j,0 하나 · 1저자 10-20) 이 새 SBE/DBE 런에도 걸리는지는 정해지지 않았다 → 그 런을 낼 때 1저자에게 묻는다.
 
 ⚠ **2026-08-12 시점의 트랙 3개** (그 뒤 상태 = 진행 기록):
 1. **SR-01** — ⚠⚠⚠ **2026-08-13 적대 리뷰(Codex)로 이 트랙의 결론 대부분이 철회됐다.**
@@ -132,6 +137,9 @@ paths:
        *"기존 생산 규약이 off 였다"* 고 보고했다.  규율 ④ 가 경고한 그 실패다:
        **요약층은 강제되지 않으면 낡고, 낡은 채로 인용된다.**
 
+   ④ shift-팔 전용 오염 4건 (collector `_bot_mask` ·
+   pore 좌표 불일치 · τ_geo crop · `step4_dyn` 이 `origin_shift_um` 무시)
+
    ★★ **2026-08-18 밤 — 절대 σ_e 트랙이 열렸다** (CL-46/47/48/49, 정본은 원장):
    · **CL-46**: 모델 SBE 절대 σ_e 73 mS/cm 는 **같은 재료계 문헌 펠릿 DC-분극과 같은 자릿수**
      (Lee 2025 Nat.Commun: LPSCl+NCM811+VGCF 3wt%+PTFE 0.5wt% → 34 mS/cm · Kim 2024: 38.6~65.2).
@@ -172,3 +180,4 @@ paths:
    UnboundLocalError 로 실패하고 `except` 가 삼켜 **선분 스탬프가 조용히 꺼졌다**
    (매니페스트는 요청값을 적어 `segment` 도장을 달았다).  `25375fa5` 에서 수정 +
    fail-closed + 규칙 F 로 승격.  ⇒ 그 창(08-12 07:14 ~ 08-13)에 `--fibre` 로 돈 런은
+   **규약을 재확인할 것**.  (기존 두 팔은 그 전 코드라 무사 — n_dof 2,786,279 ≠ 2,713,168.)

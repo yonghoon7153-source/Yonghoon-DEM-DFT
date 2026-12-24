@@ -10,6 +10,10 @@ paths:
   - "scripts/porosity_*.py"
   - "scripts/plastic_coverage.py"
   - "scripts/backfill_e_se.py"
+  - "scripts/dem_am_load_fraction.py"
+  - "scripts/am_load_balance_jam.py"
+  - "scripts/comsol_export.py"
+  - "webapp/templates/single.html"
   - "docs/mpm*.md"
   - "docs/esse_calibration_2mAh_real_9.md"
 ---
@@ -18,6 +22,7 @@ paths:
 
 > 쉬는 트랙의 **지킬 문단** — `CLAUDE.md` (커밋 `8c51b3878` 판 · 12-24) 에서 원문 그대로 옮겼다.  위 `paths` 의 파일을 열면 저절로 뜬다.
 > 날짜를 보고 읽는다.  고치면 여기를 고친다 (`CLAUDE.md` 의 표에는 금지 줄만 있다).
+> 아래의 '맨 위 DO-NOT 블록' = `CLAUDE.md` 의 MPM DO-NOT.  E_SE 1.35 = DEM 접촉 모델 · 1.53 = MPM (`scripts/mpm3d_compaction.py`) — 섞지 않는다.
 
 2. **AM 하중분담 ②** (옛 제목 *"플래튼 정지 결함 ③ × …"* — ⛔ **③ 은 R1 §11-2 가 철회**했다:
    *"서보는 정상 작동했다 · 정지 기준 재설계는 불필요 · 큐에서 뺀다"*.  **②만 남았다.**

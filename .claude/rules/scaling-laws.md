@@ -10,7 +10,9 @@ paths:
   - "scripts/physics_fit_*.py"
   - "scripts/integrate_betacov.py"
   - "scripts/scan_smooth_f_small.py"
-  - "scripts/bidir_62_38_test.py"
+  - "scripts/*62_38*.py"
+  - "scripts/nested_cv_sat.py"
+  - "scripts/extend_t1.py"
   - "scripts/test_threshold_form.py"
   - "docs/sigma_ionic_physics_derivation.md"
 ---

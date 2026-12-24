@@ -33276,6 +33276,16 @@
    "opened_in": "docs/session_20260923_progress.md",
    "title": "단계 ③ 의 답을 교과서 압밀 식으로 미리 셈해 0.20 GPa 라 적고 1저자에게 0.18 보충을 물었다 — 그 식이 이 치밀도에서 두 배쯤 높다는 것을 12-23 에 유한요소로 확인해 둔 우리 기록을 보지 않았다",
    "note": "결과 = 예측이 반대쪽으로 틀림 (18.6 % ↔ 6.24 %) · 필요 없는 질문 하나 · 밀도 두 표적의 항복 '0.20 ↔ 0.44' 도 같은 식이라 철회.  도는 계산과 봉인한 등록에는 영향 없음.  까닭 = 압축 뒤 요약에 그 확인이 없었고, 새 규칙의 순서가 '문헌' 부터였다.  처방 = 순서의 맨 앞에 '우리 기록' · '우리가 이미 본 것' 줄을 의무로 (규칙 P · 시험 P-28).  닫는 조건 = 다음 새 등록이 이 줄을 채우고 통과할 때"
+  },
+  {
+   "id": "SELF-279",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "독립 조수 (12-24 하네스 정리 대조 · 본 세션이 원문에서 확인)",
+   "opened_in": "docs/reviews/harness_review_20261224.md",
+   "title": "2026-06-21 에 '보고하지 않는다' 로 정한 세포-맞닿음 피복 (coverage_AM_*_mpm_pct · 약 26 % · 격자와 점 밀도에 묶여 수렴하지 않음) 이 MPM 올리기 뒤의 상태 줄 (webapp/templates/single.html 749) 에 표지 없이 찍히고, COMSOL 내보내기 (scripts/comsol_export.py 219) 에서는 피복의 첫째 값으로 쓰인다",
+   "note": "규칙 = `.claude/rules/mpm-calibration.md` 의 coverage PLASTIC vs RIGID 절 (보고는 RIGID · PLASTIC 두 값 · 같은 띠).  내보내기에서 DEM 접촉 피복 (dem_coverage_*_mean) 보다 먼저 고르므로 가려지는 몫이 작게 나갈 수 있다 — 실제로 넘긴 파일이 있는지는 [미확인].  처방 = 상태 줄은 RIGID / PLASTIC 두 값으로 · 내보내기의 차례는 PLASTIC (수렴하는 값) → DEM → 0 · 시험 먼저 · 웹앱과 같은 묶음 (J20-l).  닫는 조건 = 두 자리의 시험과 웹앱 표지"
   }
  ]
 }
