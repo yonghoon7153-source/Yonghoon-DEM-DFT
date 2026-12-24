@@ -1,0 +1,646 @@
+"""2b 구현 요청서 v5 의 계산 근거 7 — 무작위 실행 기록. 구현이 아니다.
+
+judge_model_v5.py 와 facts_v5.py 의 기록은 일어난 일을 손으로 고른 것이다. 여기서는 일어난 일을 번호 (seed) 마다 무작위로 정해 셋을 본다.
+  A. 정상 실행 — 두 항목이 모두 참이어야 한다. 섞는 것: 멈추지 않음 · 감시와 규칙이 멈추는 까닭들 · 시작하지 않은 마지막 wave / 작업자마다 다른 진도 / 평가 하나의 시간 · 표본에 걸린 시간 ·
+     늦게 온 시작 통지 · 읽는 것보다 빨리 쌓이는 통지 / 평가가 없는 행 · 평가 뒤 오류로 끝난 행 · 허용을 넘은 점 / 증인이 없거나 분모가 0 이라 건너뛴 ρ / 멈춘 바로 뒤에 온 구조 오류 · 첫 통지가 실패한 부분 기록 /
+     끝에서 달라진 입력 · 늦은 반환 · 끝 기록을 쓴 뒤에 넘긴 용량과 시각
+  B. 같은 실행에 변조 하나 — 적힌 항목이 거짓이어야 한다. 변조는 기록의 사본끼리 (STORE_A · ROWS_A · 감시 줄) 맞춰 바꾼다
+  C. 일어난 일 하나만 다른 두 실행의 칸을 섞은 기록 — 거부해야 한다
+
+기록은 모두 `folder` 가 짓는다. 멈춘 까닭과 시각은 여기서 정하지 않고 감시 루프의 모사 (loop_v5.py) 가 낸 것을 센다.
+usage (저장소 뿌리에서): python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v5_20261224/random_runs_v5.py [실행 수 — 없으면 600 [첫 번호]]"""
+import functools
+import gc
+import importlib.util
+import multiprocessing
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    mod = sys.modules[name] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+J = load("judge_model_v5")
+F = load("facts_v5")
+LOOP = J.LOOP
+FIRST = [u for u in J.SMALL if u.split("|")[0] in ("J_V", "J_D")]
+RHO = [u for u in J.SMALL if u.startswith("rho|")]
+MIX = ("행", "첫 wave 에서 멈춘 실행", "ρ 를 하나라도 건너뛴 실행", "평가가 없는 행이 든 실행", "돌려받은 부분 기록", "돌려받지 못한 행", "인계할 unit 이 없는 실행", "끝 기록을 쓴 뒤에 무효가 된 실행",
+       "통지를 5 s 넘게 뒤에 읽었거나 잃은 실행")
+STOPS = {"nothing": J.nothing_else, "memory": J.memory, "late": J.late_sample, "failed": J.failed_sample, "slow_disk": J.slow_disk, "disk": J.disk, "died": J.worker_died,
+         "broke": J.worker_broke, "raised": J.rule_raised, "error": J.rule_error}                             # 네 작업자가 다음 작업을 하던 wave 에서 일어난 일
+HAPPENS = {"slow": J.slow_evaluations, "over": J.just_over, "unseen": J.seen_too_late, "left": J.leftover_process}      # 작업이 모두 끝나는 (또는 비용 규칙이 멈추는) wave 에서 일어난 일
+TOLD = (("구조 오류: .*\\(ours · stop_rule\\)", "규칙이 던진 예외"), ("구조 오류: .*\\(worker ", "작업자 자신의 예외"), ("구조 오류: ", "작업의 구조 오류"), ("메모리 표본 ", "메모리 상한"),
+        ("메모리 (늦은|첫) ", "늦은 메모리 표본"), ("메모리 감시 실패", "메모리 표본의 예외"), ("(메모리|디스크) 공백", "확인한 공백"), ("디스크 표본: ", "디스크 한도"), ("작업자 [0-3] ", "비정상 종료"),
+        ("비용 중단", "비용 투영"), ("StopRule_A 내부", "규칙 안의 예외"), ("unit .* 초과 \\(진행 중\\)", "진행 중 900 s 초과"), ("unit .* 초과 \\(완료 하한\\)", "완료 하한 900 s 초과"),
+        ("unit .* 미확인", "늦게 본 900 s"), ("단계 경계 — 남은 ", "마지막 wave 를 부르지 않음"), ("단계 경계 — .*전에 시작하지", "시작하지 못한 wave"), ("단계 경계", "측정 마감"),
+        ("runner_a 사후 검사", "사후 검사"))
+
+
+PILED = 0.25                                                           # 통지가 쌓이는 실행의 비율
+
+
+def told(g):
+    return "멈추지 않음" if g is None else next(name for head, name in TOLD if re.match(head, g))
+
+
+# ================================================================ 1. 정상 실행
+def noisy(cause, tasks_late, slow, seed, piled=(0.0, LOOP.INF)):
+    """그 wave 의 원인에 더한 여느 어긋남 — 표본마다 걸린 시간과, 몇 작업의 늦은 시작 통지. piled = (한 바퀴에 더 드는 시간, 큐의 관이 담는 통지의 수)."""
+    drag, pipe = piled
+
+    def f(s):
+        s.base = {**s.base, "pipe": pipe, "rss": lambda k, now: (870000000, 0.0002 + drag, None), "disk": lambda k, now: (LOOP.AS_IT_IS, 0.0002, None)}      # 원인이 때를 정하려고 먼저 돌려 보는 것도 같은 간격으로 돈다
+        c, g = dict(cause(s)), random.Random(f"{seed} {s.k}")
+        for key, big in (("rss", slow), ("disk", 2 * slow)):
+            own, plain = c.get(key), {"rss": lambda k: 870000000 + 4096 * g.randrange(4000), "disk": lambda k: LOOP.AS_IT_IS}[key]
+            least = 0.0002 + drag * (key == "rss")
+            c[key] = lambda k, now, own=own, plain=plain, big=big, least=least: own and own(k, now) or (plain(k), least + big * g.random() ** 6, None)
+        c["late"] = {**{t: 0.002 + 3.0 * g.random() ** 4 for t in g.sample(sorted(s.begins), min(tasks_late, len(s.begins)))}, **c.get("late", {})}
+        return c
+    return f
+
+
+def normal(g):
+    """→ (folder 의 인자, 돈 ρ). 실행기의 차례 (첫 wave → ρ 하나씩 · 멈추면 뒤의 ρ 는 미실행) 를 따른다."""
+    hide, spoil = {}, {}
+    for u in RHO:
+        x, dep = g.random(), f"{g.choice(('J_V', 'J_D'))}|A0|{u.split('|')[2]}"
+        if x < 0.24:                                                  # 이 ρ 는 선행 조건을 채우지 못한다
+            hide[u] = J.PRE
+            spoil[dep] = None if x < 0.12 else g.randrange(128)      # None = 유효한 증인이 하나도 없음 · 번호 = 그 행의 값이 0
+    ran = [u for u in RHO if u not in hide]
+    seed = g.random()
+    never, failed, out = g.choice((0, 0.002, 0.05)), g.choice((0, 0.01, 0.2)), g.choice((0, 0.01))
+
+    def tweak(r):
+        bad, x = spoil.get(r["unit"], -1), random.Random(f"{seed} {r['task_id']}").random()      # 행마다 따로 정한다 — 중지의 꼴을 바꿔도 같은 행은 같다
+        if bad is None:
+            J.solver_error(r, 5)
+        elif bad == r["run_id"]:
+            r.update(value=0.0, fun=0.0)
+        elif x < never + failed:
+            J.solver_error(r, 0 if x < never else 1 + int(x * 1e6) % 40)
+        elif x > 1 - out and r["run_id"]:
+            no_witness_left(r, x)
+
+    dl, odd, y = J.deadlines(), {}, g.random()
+    if y < 0.04:
+        dl["t_rec0"] = dl["D_clean"] + 900.0 * g.random()
+    elif y < 0.10:
+        odd = {**({"last_bytes": J.LIMITS["disk_new"] + 4096 * g.randrange(1, 9999)} if y < 0.08 else {}), **({"last_time": dl["D_rec"] + 60.0 * g.random()} if y > 0.06 else {})}
+    kind = g.choice(("none", "none", "none", "partials", "partials", "uncalled", "never", "short", "short", *STOPS, *HAPPENS))
+    kind = "none" if kind in ("uncalled", "never", "short") and not ran else kind
+    kw = {"hide": hide, "tweak": tweak, "changed": ("scripts/reil_p0.py",) * (g.random() < 0.04), "dl": dl, "odd": odd, "wall": functools.partial(J.pace, c=g.choice((0.0006, 0.0039, 0.011)))}
+    slow, late = g.choice((0.0, 0.3, 1.2)), g.choice((0, 0, 1, 7))
+    q, piled, hasty = random.Random(f"{seed} 쌓임"), (0.0, LOOP.INF), {}
+    if kind not in ("never", "slow", "over", "unseen") and q.random() < PILED:      # 작업이 0.01 – 0.13 s 에 끝나고 감시의 한 바퀴는 0.01 – 0.06 s 가 든다
+        piled, hasty = (q.choice((0.012, 0.03, 0.06)), q.choice((6, 24, 90))), {"wall": functools.partial(J.pace, c=q.choice((0.0001, 0.00025, 0.0006)))}
+    if kind in ("none", "uncalled"):
+        if kind == "uncalled":
+            kw.update(uncalled=True, rest=60.0 * g.random())
+        k = g.randrange(1 + len(ran)) if kind == "none" else 0
+        return dict(kw, happens={k: noisy(J.nothing_else, late, slow, seed, piled)}, **{"wall": kw["wall"], **hasty}), ran
+    k = g.randrange(kind in ("never", "short"), 1 + len(ran))          # 멈춘 wave — 0 이 첫 wave (거기서 하나도 시작하지 못하면 볼 시작점이 없어 거부한다 — 8 `nothing_checked`)
+    ran, gone = ran[:k], ran[k:]
+    hide.update(dict.fromkeys(gone, J.PRE))
+    if kind == "never":
+        return dict(kw, rest=60.0001 + 30.0 * g.random(), happens={k: J.never_ready}), ran
+    if kind in HAPPENS:                                                # 비용 규칙은 적격 표본 여덟부터 본다 — 오류로 끝난 행이 많아도 여덟은 넘는다
+        return dict(kw, happens={k: noisy(HAPPENS[kind], late if kind == "left" else 0, slow if kind == "left" else 0.0, seed, piled)}, **{"wall": functools.partial(J.pace, c=0.0006), **hasty}), ran
+    start = 128 * (len(FIRST) + k - 1) if k else 0
+    counts = [g.randrange(1 + (128 * (1 if k else len(FIRST))) // 4) for _ in range(4)]       # 작업자마다 진도가 다르다 (다 끝낸 작업자도 있다)
+    if min(counts) == 32 * (1 if k else len(FIRST)):
+        counts[g.randrange(4)] = 0
+    busy = [start + 4 * n + w for w, n in enumerate(counts) if n < 32 * (1 if k else len(FIRST))]
+    g.shuffle(busy)
+    n = g.randrange(1, len(busy) + 1) if kind == "partials" else g.choice((0, 0, 0, 1))
+    if kind == "short":
+        kw.update(rest=60.0001 + 60.0 * g.random(), wall=functools.partial(J.pace, c=0.0002))
+    stop = g.choice((J.nothing_else, J.all_see_the_deadline)) if kind == "short" else STOPS.get(kind, J.nothing_else)
+    if kind in STOPS and kind not in ("nothing", "broke") and g.random() < 0.2 and 2 in {t % 4 for t in busy} and not n:
+        stop = J.one_finishes_after(stop)
+    if kind == "broke" and 1 not in {t % 4 for t in busy} or kind == "died" and 1 not in {t % 4 for t in busy}:
+        stop = J.nothing_else                                          # 작업자 1 이 이미 끝났다
+    kw.update(stop_wave=k, stop=noisy(stop, late, slow, seed, piled), done_first=tuple(counts), **hasty)
+    if stop is J.worker_broke:
+        busy = [t for t in busy if t % 4 != 1]
+        n = min(n, len(busy))
+    if n:
+        ps = {t: g.choice((0, 0, 1, 2, 30)) for t in busy[:n]}
+        kw.update(partials=ps, afterwards=kind != "partials" or g.random() < 0.15, errors={t: broken(g, m) for t, m in ps.items()})
+    return kw, ran
+
+
+def no_witness_left(r, x):
+    """증인이 되지 못한 완료 행 — 비유한 값 · 비유한 점 · 재평가 오류, 간격 제약이 있는 영역이면 그것을 어긴 점도."""
+    ways = [J.no_value, functools.partial(J.no_value, point=True), J.not_reevaluated] + [J.over_the_gap] * (r["region"] != "A2")
+    ways[int(x * 1e6) % len(ways)](r)
+
+
+def broken(g, n):
+    """평가 n 번 뒤에 멈춘 구조 오류 — 최적화 중 · 재평가 · 라벨 · 우리 코드 · 분류하지 못한 종료 (평가가 없으면 최적화 중이거나 세기 전이다). 모르는 옵션의 경고로 멈춘 것은
+    정상이 아니라 거부하는 기록이다."""
+    e = g.choice((J.STOP_ERROR, J.KEY_ERROR))
+    more = [dict(e, stage="ours"), *([dict(e, stage="reeval"), dict(e, stage="label"), J.UNCLASSIFIED] if n else [])]
+    return e if g.random() < 0.6 else g.choice(more)
+
+
+def finish(rec, kw, g):
+    """folder 가 만들지 않는 것 — 마지막 평가를 알리다가 실패해 감시의 하한이 하나 적은 부분 기록."""
+    back = {r["task_id"] for rs in rec["STORE_A"]["phase_a"].values() for r in rs if "structural_partial" in r}
+    for t, n in dict(kw.get("partials", ())).items():
+        if n and g.random() < 0.2 and t in back:
+            J.on_row(rec, t, lambda r, n=n: r.__setitem__("n_eval_observed", f"≥ {n - 1} · 미확인"))
+    return rec
+
+
+def behind(rec):
+    """통지를 5 s 넘게 뒤에 읽었거나, 읽지 못하고 멈춘 wave 가 있는가 — 멈춘 때보다 5 s 넘게 앞서 멈출 일이 났거나, 작업자의 마지막 일이 그보다 앞이다."""
+    for ln in (ln for ln in rec["SUPERVISOR_A"] if ln["supervise_called"]):
+        told = [e["t"] - ln["t0"] for e in ln["structural"]] + ([max(x["t"] for x in ln["worker_end"].values()) - ln["t0"]] if len(ln["worker_end"]) == 4 else [])
+        rows = [r for u in ln["units"] for r in rec["STORE_A"]["phase_a"][u]]
+        for w in {0, 1, 2, 3} - {int(w) for w in (*ln["worker_end"], *ln["worker_deadline"])}:
+            mine = [r for r in rows if r["worker"] == w and r["state"] != "NOT_STARTED"]
+            if mine and all(r["state"] == "COMPLETED" and LOOP.number(r["t_end"]) for r in mine) and len(mine) < sum(r["worker"] == w for r in rows):
+                told.append(max(r["t_end"] for r in mine) - ln["t0"])
+        if any(ln["t_stop"] - t > LOOP.WIDTH for t in told):
+            return True
+    return False
+
+
+# ================================================================ 2. 변조 — f(기록, 인자, 멈춘 까닭, 돈 ρ, g) 는 고칠 자리가 없으면 None 을 돌려준다
+def some(rec, g, pick):
+    rs = [r for rs in rec["STORE_A"]["phase_a"].values() for r in rs if pick(r)]
+    return g.choice(rs)["task_id"] if rs else None
+
+
+def ended(r):
+    return r["state"] == "COMPLETED"
+
+
+def seen(r):
+    return ended(r) and r["n_eval"] > 0
+
+
+def unseen(r):
+    return ended(r) and r["n_eval"] == 0
+
+
+def row(pick, fn):
+    """고른 행 하나를 두 파일에서 함께 바꾼다."""
+    def f(rec, kw, stop, ran, g):
+        t = some(rec, g, pick)
+        if t is None:
+            return None
+        s = g.random()
+        J.on_row(rec, t, lambda r: fn(r, random.Random(s)))
+        return rec
+    return f
+
+
+def part(fn, pick=lambda q: True):
+    """돌려받은 부분 기록 하나를 세 곳에서 함께 바꾼다."""
+    def f(rec, kw, stop, ran, g):
+        t = some(rec, g, lambda r: "structural_partial" in r and pick(r["structural_partial"]))
+        if t is None:
+            return None
+        s = g.random()
+        J.on_part(rec, t, lambda q: fn(q, random.Random(s)))
+        return rec
+    return f
+
+
+def move(*keys):
+    def f(r, g):
+        j = g.randrange(4)
+        for k in keys:
+            r[k] = r[k][:j] + [r["x_base"][j] + (0.001 if k == keys[0] else 0.0)] + r[k][j + 1:]
+    return f
+
+
+def flip(r, g):
+    j = g.randrange(4)
+    r["start_moved"] = r["start_moved"][:j] + [not r["start_moved"][j]] + r["start_moved"][j + 1:]
+    r["start_moved_any"] = any(r["start_moved"])
+
+
+OLD_CACHE = {}
+
+
+def old_start(r):
+    """반경 1.0 으로 계산한 예측 다섯 칸."""
+    new = J.CACHE
+    J.RADIUS, J.CACHE = 1.0, OLD_CACHE
+    out = J.clone(J.predict(r["x0"], *J.box_of(r["region"])))
+    J.RADIUS, J.CACHE = 0.1, new
+    return out
+
+
+def as_old(r, g):
+    r.update(old_start(r))
+    if r["x_first"] is not None:
+        r["x_first"] = list(r["x_base"])
+
+
+def units_swapped(rec, kw, stop, ran, g):
+    a, b = g.sample(range(len(FIRST)), 2)
+    pa, rows = rec["STORE_A"]["phase_a"], rec["ROWS_A"]["rows"]
+    pa[FIRST[a]], pa[FIRST[b]] = pa[FIRST[b]], pa[FIRST[a]]
+    x, y = rows[a * 128:(a + 1) * 128], rows[b * 128:(b + 1) * 128]
+    rows[a * 128:(a + 1) * 128], rows[b * 128:(b + 1) * 128] = y, x
+    return rec
+
+
+def in_a_unit(fn):
+    """첫 wave 의 unit 하나에서 완료 행이 둘 이상이면 그 행 묶음을 두 파일에서 함께 바꾼다."""
+    def f(rec, kw, stop, ran, g):
+        u = g.choice(FIRST)
+        at = [i for i, r in enumerate(rec["STORE_A"]["phase_a"][u]) if ended(r)]
+        if len(at) < 2:
+            return None
+        J.in_unit(rec, u, lambda rs: fn(rs, at, g))
+        rec["ROWS_A"]["n_rows"] = len(rec["ROWS_A"]["rows"])
+        return rec
+    return f
+
+
+def starts_swapped(rs, at, g):
+    i, j = g.sample(at, 2)
+    for k in ("run_id", "x0"):
+        rs[i][k], rs[j][k] = rs[j][k], rs[i][k]
+
+
+def row_erased(rs, at, g):
+    rs.pop(g.choice(at))
+
+
+def row_copied(rs, at, g):
+    i, j = g.sample(at, 2)
+    rs[i] = J.clone(rs[j])
+
+
+def not_started(r, g):
+    keep = {k: r[k] for k in ("task_id", "worker")}
+    r.clear()
+    r.update(keep, state="NOT_STARTED", t_start_rel=None, interrupt_reason="합성")
+
+
+def stop_erased(rec, kw, stop, ran, g):
+    if stop is None:
+        return None
+    ln = rec["SUPERVISOR_A"][-1]
+    ln["global_stop_returned"] = rec["END_RECORD"]["runner"]["persistent_stop"] = None
+    if "global_stop" in ln:
+        ln["global_stop"] = None
+    return rec
+
+
+def line_erased(rec, kw, stop, ran, g):
+    if len(rec["SUPERVISOR_A"]) < 2:
+        return None
+    ln, run = rec["SUPERVISOR_A"].pop(), rec["END_RECORD"]["runner"]
+    rec["END_RECORD"]["waves"] -= 1
+    run.update(calls=run["calls"] - 1, supervisor_lines=run["supervisor_lines"] - 1, supervise_calls=run["supervise_calls"] - ln["supervise_called"])
+    return rec
+
+
+def handoff(source, to):
+    def f(rec, kw, stop, ran, g):
+        h = rec["END_RECORD"]["handoff"]
+        if not h[source]:
+            return None
+        u = g.choice(sorted(h[source]))
+        if source == "units":
+            h["units"].remove(u)
+            h["excluded"][u] = ["합성"]
+        else:
+            h["units"] = sorted(h["units"] + [u])
+            del h["excluded"][u]
+        return rec
+    return f
+
+
+def denominator(rec, kw, stop, ran, g):
+    if not ran:
+        return None
+    d = rec["STORE_A"]["rho_denominators"][g.choice(ran)]
+    d[g.randrange(2)] *= 1.5
+    return rec
+
+
+def rho_hidden(rec, kw, stop, ran, g):
+    """까닭 없이 숨긴 ρ — 멈추지 않은 실행에서 돈 ρ 하나를 처음부터 미실행으로 적고 나머지를 모두 거기에 맞춘 기록."""
+    return J.folder(**dict(kw, hide={**kw["hide"], g.choice(ran): J.PRE}, happens=None)) if stop is None and ran else None
+
+
+def rho_forced(rec, kw, stop, ran, g):
+    """앞 조건이 없는데 돌렸다고 적은 ρ."""
+    if stop is not None or not kw["hide"]:
+        return None
+    u = g.choice(sorted(kw["hide"]))
+    return J.folder(**dict(kw, hide={k: v for k, v in kw["hide"].items() if k != u}, happens=None))
+
+
+def fewer(q, g):
+    q["n_eval"] = 0
+
+
+def set_at(*path, value):
+    def f(rec, kw, stop, ran, g):
+        J.put(*path, value=value)(rec)
+        return rec
+    return f
+
+
+def old_options_in(rec, kw, stop, ran, g):
+    rec[g.choice(("HEADER", "STORE_A", "END_RECORD"))]["options"]["passed"] = dict(J.OPT, initial_tr_radius="1.0")
+    return rec
+
+
+def rule_changed(rec, kw, stop, ran, g):
+    if not rec["RULE_A"]["rules"]:
+        return None
+    g.choice(rec["RULE_A"]["rules"])["params"]["maxfev"] = 4000
+    return rec
+
+
+def rule_erased(rec, kw, stop, ran, g):
+    rules = rec["RULE_A"]["rules"]
+    if not rules:
+        return None
+    rules.pop(g.randrange(len(rules)))
+    return rec
+
+
+def old_radius(r, g):
+    r["options_received"] = dict(J.OPT, initial_tr_radius="1.0")
+
+
+def entry_erased(rec, kw, stop, ran, g):
+    es = rec["SUPERVISOR_A"][-1].get("structural") or []
+    ts = [e for e in es if e["task_id"] is not None]
+    if not ts:
+        return None
+    es.remove(g.choice(ts))
+    return rec
+
+
+def loop_of(pick):
+    """부른 wave 하나를 골라 그 감시 줄과 규칙 기록의 두 사본을 바꾼다."""
+    def f(rec, kw, stop, ran, g):
+        k = g.choice([i for i, ln in enumerate(rec["SUPERVISOR_A"]) if ln["supervise_called"]])
+        return pick(rec, k, rec["SUPERVISOR_A"][k], J.rules_of(rec, k), g) and rec
+    return f
+
+
+def tick_changed(rec, k, ln, ones, g):
+    """tick 하나의 수 하나를 1 만큼 — 규칙 기록의 두 사본에서 함께."""
+    good = [i for i, t in enumerate(ones[0]["ticks"]) if t[0] is not None]
+    if not good:
+        return None
+    i, j = g.choice(good), g.choice((1, 2, 3, 4, 6))
+    for one in ones:
+        one["ticks"][i][j] += 1
+    return True
+
+
+def tick_erased(rec, k, ln, ones, g):
+    if len(ones[0]["ticks"]) < 3:
+        return None
+    i = g.randrange(1, len(ones[0]["ticks"]) - 1)
+    for one in ones:
+        one["ticks"].pop(i)
+        one["n_calls"] -= 1
+    return True
+
+
+def sample_erased(rec, k, ln, ones, g):
+    """메모리 표본 하나를 지우고 요약 두 곳을 맞춘다."""
+    xs = ln["samples"]["rss"]
+    if len(xs) < 3:
+        return None
+    xs.pop(g.randrange(1, len(xs) - 1))
+    J.sums(rec, k)
+    return True
+
+
+def worker_renamed(rec, k, ln, ones, g):
+    if not ln["worker_end"]:
+        return None
+    w = g.choice(sorted(ln["worker_end"]))
+    ln["worker_end"]["4"] = ln["worker_end"].pop(w)
+    return True
+
+
+def stopped_later(rec, k, ln, ones, g):
+    """멈춘 시각만 0.01 s 뒤로 — 중단 행의 지난 시간과 맞지 않는다."""
+    if not any(r["state"] == "STARTED_INTERRUPTED" for u in ln["units"] for r in rec["STORE_A"]["phase_a"][u]):
+        return None
+    ln["t_stop"] += 0.01
+    return True
+
+
+def one_argument(rec, kw, stop, ran, g):
+    """명령줄 인자 하나의 값을 — 자식과 launcher 의 기록에서 함께."""
+    J.argument(g.choice(J.FLAGS), "0" * 64)(rec)
+    return rec
+
+
+def one_file_hash(rec, kw, stop, ran, g):
+    """파일 하나의 sha256 을 표 하나에서만."""
+    where = g.choice((rec["PRECHECK"]["modules"], rec["PRECHECK"]["extra_executed"], rec["PRECHECK"]["frame"]["rows"], rec["META"]["postcheck"]["modules"], rec["HEADER"]["sources"]["files"]))
+    where[g.choice(sorted(where))]["sha256"] = "0" * 64
+    return rec
+
+
+START, BIND = "start_match", "options_binding"
+BREAK = {                                                              # 이름: (거짓이어야 할 항목, 바꾸는 함수)
+    "시작점과 첫 인자를 같이 옮김": (START, row(seen, move("x_base", "x_first"))),
+    "첫 인자만 옮김": (START, row(seen, move("x_first"))),
+    "이동 표지 하나를 뒤집음": (START, row(ended, flip)),
+    "옛 반경 1.0 의 시작점으로 적음": (START, row(lambda r: ended(r) and old_start(r)["x_base"] != r["x_base"], as_old)),
+    "평가한 행을 미관측으로 적음": (START, row(seen, lambda r, g: r.update(x_first=None, x_first_note=J.NO_CALL))),
+    "평가가 없는 행에 첫 인자를 적음": (START, row(unseen, lambda r, g: r.update(x_first=list(r["x_base"]), x_first_note=None))),
+    "평가가 없는 행을 정상 종료로 적음": (START, row(unseen, lambda r, g: r.update(termination="converged"))),
+    "작업자 번호를 바꿈": (START, row(lambda r: True, lambda r, g: r.update(worker=(r["worker"] + 1) % 4))),
+    "멈추지 않은 실행에 시작 안 한 행": (START, lambda rec, kw, stop, ran, g: row(ended, not_started)(rec, kw, stop, ran, g) if stop is None else None),
+    "ρ 의 값을 바꿈": (START, row(lambda r: ended(r) and r["objective"] == "rho" and r["witness"] == "valid", lambda r, g: r.update(value=r["value"] + 0.5))),
+    "적힌 분모를 바꿈": (START, denominator),
+    "두 행의 시작점을 맞바꿈": (START, in_a_unit(starts_swapped)),
+    "두 unit 의 행을 맞바꿈": (START, units_swapped),
+    "행 하나를 지움": (START, in_a_unit(row_erased)),
+    "다른 행의 사본으로 바꿈": (START, in_a_unit(row_copied)),
+    "전역 중지를 지움": (START, stop_erased),
+    "감시 줄 하나를 지우고 수를 맞춤": (START, line_erased),
+    "인계할 unit 을 뺌": (START, handoff("units", "excluded")),
+    "뺀 unit 을 인계함": (START, handoff("excluded", "units")),
+    "준비가 마감을 넘겼다고 적음": (START, set_at("END_RECORD", "prep_exceeded", value=True)),
+    "작업 번호의 끝을 바꿈": (START, set_at("STORE_A", "next_task_id", value=128)),
+    "ρ 를 까닭 없이 숨김": (START, rho_hidden),
+    "앞 조건이 없는 ρ 를 돌림": (START, rho_forced),
+    "부분 기록의 신원을 바꿈": (START, part(lambda q, g: q.update({g.choice(("run_id", "seed", "row", "worker")): 77}))),
+    "부분 기록의 시작점과 첫 인자를 같이 옮김": (START, part(move("x_base", "x_first"), lambda q: q.get("n_eval", 0) > 0)),
+    "부분 기록의 평가 수를 0 으로 적음": (START, part(fewer, lambda q: q.get("n_eval", 0) > 0)),
+    "감시 줄의 부분 기록을 지움": (START, entry_erased),
+    "행의 부분 기록을 지움": (START, row(lambda r: "structural_partial" in r, lambda r, g: r.pop("structural_partial") and None)),
+    "한 행의 옵션을 옛 반경으로": (BIND, row(ended, old_radius)),
+    "부분 기록의 옵션을 옛 반경으로": (BIND, part(old_radius)),
+    "한 기록의 옵션을 옛 반경으로": (BIND, old_options_in),
+    "비용 규칙 하나의 maxfev 를 바꿈": (BIND, rule_changed),
+    "비용 규칙 하나를 지움": (BIND, rule_erased),
+    "식별의 세대를 옛 이름으로": (BIND, set_at("HEADER", "identity", "options_generation", value="cobyqa-opts-v1")),
+    "STORE_A 의 스키마를 v1 으로": (BIND, set_at("STORE_A", "schema", value="reil-c4a-store-a-v1")),
+    "tick 하나의 수를 바꿈": (START, loop_of(tick_changed)),
+    "tick 하나를 지우고 수를 맞춤": (START, loop_of(tick_erased)),
+    "메모리 표본 하나를 지우고 요약을 맞춤": (START, loop_of(sample_erased)),
+    "끝을 알린 작업자의 번호를 바꿈": (START, loop_of(worker_renamed)),
+    "멈춘 시각만 옮김": (START, loop_of(stopped_later)),
+    "명령줄 인자 하나를 두 기록에서 바꿈": (START, one_argument),
+    "파일 하나의 해시를 표 하나에서 바꿈": (START, one_file_hash),
+}
+
+
+RARE = {                                                               # 드문 실행에만 넣을 수 있는 변조 → 그런 실행인가. 그런 실행이 나오면 둘에 한 번은 이 가운데서 돌아가며 고른다
+    "앞 조건이 없는 ρ 를 돌림": lambda kw, stop, ran, n: stop is None and kw["hide"],
+    "ρ 를 까닭 없이 숨김": lambda kw, stop, ran, n: stop is None and ran,
+    "멈추지 않은 실행에 시작 안 한 행": lambda kw, stop, ran, n: stop is None,
+    **{k: lambda kw, stop, ran, n: n.get("partials") for k in ("부분 기록의 신원을 바꿈", "부분 기록의 시작점과 첫 인자를 같이 옮김", "부분 기록의 평가 수를 0 으로 적음", "감시 줄의 부분 기록을 지움",
+                                                                "행의 부분 기록을 지움", "부분 기록의 옵션을 옛 반경으로")}}
+
+
+# ================================================================ 3. 일어난 일 하나만 다른 두 실행을 섞기
+def neighbour(kw, stop, ran, g):
+    """그 실행에서 일어난 일 하나만 바꾼 실행 → (이름, folder 의 인자)."""
+    ways, halted = [], kw.get("stop_wave") is not None
+    if halted and not kw.get("partials") and "rest" not in kw:
+        ways.append(("멈춘 까닭", dict(kw, stop=STOPS[g.choice([k for k in STOPS if k != "broke"])])))
+    if halted:
+        n = list(kw["done_first"])
+        w = g.choice([w for w in range(4) if n[w]] or [0])
+        if n[w] and not any(t % 4 == w for t in kw.get("partials") or ()):
+            ways.append(("끝난 작업 하나", dict(kw, done_first=tuple(v - (i == w) for i, v in enumerate(n)))))
+    if kw.get("partials"):
+        t = g.choice(sorted(kw["partials"]))
+        if kw["errors"][t]["stage"] in ("optimize", "ours") and kw["errors"][t]["type"] not in J.OWN_STOPS:
+            ways.append(("부분 기록의 첫 평가", dict(kw, partials={**kw["partials"], t: 0 if kw["partials"][t] else 1})))
+        if len(kw["partials"]) > 1:
+            ways.append(("돌려받은 부분 기록 하나", dict(kw, partials={k: v for k, v in kw["partials"].items() if k != t})))
+    if "t_rec0" not in kw["dl"]:
+        ways.append(("늦은 반환", dict(kw, dl=dict(J.deadlines(), t_rec0=J.deadlines()["D_clean"] + 1.5))))
+    if not kw["changed"]:
+        ways.append(("끝에서 달라진 입력", dict(kw, changed=("scripts/reil_p0.py",))))
+    if not kw["odd"]:
+        ways.append(("끝 기록을 쓴 뒤에 넘긴 용량", dict(kw, odd={"last_bytes": J.LIMITS["disk_new"] + 1})))
+    unit, run = g.choice(FIRST), g.randrange(1, 128)
+
+    def one_more(fn):
+        return lambda r: fn(r) if r["unit"] == unit and r["run_id"] == run and r["termination"] == "converged" else kw["tweak"](r)
+    ways.append(("오류로 끝난 행 하나", dict(kw, tweak=one_more(lambda r: J.solver_error(r, 3)))))
+    ways.append(("평가가 없는 행 하나", dict(kw, tweak=one_more(lambda r: J.solver_error(r, 0)))))
+    return g.choice(ways)
+
+
+def blended(kw, stop, ran, g):
+    """→ [(일어난 일, 섞인 이름의 수, 판정)] — 두 실행의 다른 칸을 이름으로 묶어 일부만 옮긴 기록 셋."""
+    name, other = neighbour(kw, stop, ran, g)
+    try:
+        a, b = J.folder(**kw), J.folder(**other)
+    except (AssertionError, StopIteration, KeyError, IndexError):      # 만들 수 없는 짝 (멈춘 wave 의 뒤가 바뀌는 등)
+        return []
+    if not all(v[0] for r in (a, b) for v in J.judge(r).values()):
+        return [(name, 0, "앞뒤가 맞는 짝이 아니다", ())]
+    names, out = {}, []
+    for c in F.diff(a, b):
+        names.setdefault(F.pattern(c[0]), []).append(c)
+    bound = [n for n in names if not loose(n, stop)]
+    for p in (0.2, 0.5, 0.8):
+        some_of = [n for n in names if g.random() < p]
+        if not 0 < sum(n in bound for n in some_of) < len(bound):
+            continue
+        saved = [F.put(a, c[0], c[2]) for n in some_of for c in names[n]]
+        said = F.judged(a, J.PIN_SMALL)
+        out.append((name, len(some_of), said, tuple(some_of) if said == "받아들임" and len(some_of) < 20 else ()))
+        F.undo(saved)
+    return out
+
+
+def loose(name, stop):
+    """한쪽으로만 말하는 칸 (오류가 지나온 자리 · 출처 · 글과 경고), 벽시계, launcher 가 밖에서 잰 것과 끝 기록을 쓴 때 (폭 60 s 안) — 그것만 다른 기록은 다른 정상 기록이다
+    (facts_v5.py 의 `CLUES` · `CLOCKS` · `OUTSIDE`). 멈춘 실행에서는 끝의 stderr 크기도 — 끝내진 작업자가 마지막 점을 다시 평가하던 중이었는지는 적히지 않는다."""
+    free = {*F.CLUES, *F.CLOCKS, *F.OUTSIDE, "final_snapshot", *(["stderr_bytes_at_end"] if stop else [])}
+    return bool(set(re.split(r"[.\[\]]+", name)) & free) and not name.endswith("[].message")
+
+
+# ================================================================ 4. 돌리기
+def one(seed):
+    g = random.Random(seed)
+    LOOP.SALT = 7919 * seed + 1                                        # 실행마다 다른 어긋남
+    J.CALM.clear()
+    kw, ran = normal(g)
+    rec = finish(J.folder(**kw), kw, g)
+    a = J.judge(rec)
+    n = a[START][4] or {}
+    stop = rec["END_RECORD"]["runner"]["persistent_stop"]
+    mix = (sum(map(len, rec["STORE_A"]["phase_a"].values())), len(rec["SUPERVISOR_A"]) == 1 and stop is not None, any(u in kw["hide"] for u in RHO), bool(n.get("unobserved")),
+           n.get("partials", 0), n.get("not_returned", 0), not rec["RUN_A"]["handoff"]["units"], rec["END_RECORD"]["validity"]["valid"] is not rec["RUN_A"]["validity"]["valid"], behind(rec))
+    names, rare = list(BREAK), [k for k, fits in RARE.items() if fits(kw, stop, ran, n)]
+    first = rare[seed // 2 % len(rare)] if rare and seed % 2 == 0 else names[seed % len(names)]
+    names.remove(first)                                                # 변조를 돌아가며 고르고, 바꿀 자리가 없으면 나머지에서 무작위로 고른다
+    g.shuffle(names)
+    for name in [first] + names:
+        item, fn = BREAK[name]
+        out = fn(rec, kw, stop, ran, g)
+        if out is not None:
+            b = J.judge(out)[item]
+            break
+    return seed, told(stop), all(v[0] for v in a.values()), mix, name, b[0], (item, b[1], b[2]), blended(kw, stop, ran, g) if seed % 2 else [], str([v[1:4] for v in a.values() if not v[0]])
+
+
+def safe(seed):
+    try:
+        return one(seed)
+    except Exception as e:  # noqa: BLE001 — 어느 번호에서 났는지 적고 멈춘다
+        raise RuntimeError(f"번호 {seed}: {type(e).__name__} {str(e)[:400]}") from e
+
+
+def main():
+    n, start = ([int(v) for v in sys.argv[1:3]] + [600, 0][len(sys.argv[1:3]):])[:2]
+    with multiprocessing.get_context("fork").Pool(4) as pool:
+        got = pool.map(safe, range(start, start + n), chunksize=8)
+    kinds, mix = Counter(r[1] for r in got), [sum(r[3][i] for r in got) for i in range(len(MIX))]
+    print(f"A. 무작위 정상 실행 {n} — 두 항목 모두 참 {sum(r[2] for r in got)} · 잘못 거부 {sum(not r[2] for r in got)}")
+    print("   멈춘 꼴: " + " · ".join(f"{k} {v}" for k, v in kinds.most_common()))
+    print("   섞인 것: " + " · ".join(f"{k} {v:,}" for k, v in zip(MIX, mix)))
+    print(f"B. 같은 실행에 변조 하나씩 {n} (변조의 종류 {len(BREAK)}) — 적힌 항목이 거짓 {sum(r[5] is False for r in got)} · 놓침 {sum(r[5] is not False for r in got)}")
+    for name, (item, _) in BREAK.items():
+        hit = Counter(r[6] for r in got if r[4] == name)
+        print(f"   {'시작점' if item == START else '옵션'} · {name} {sum(hit.values())}: " + " · ".join(f"{no} {nm} {c}" for (_, no, nm), c in sorted(hit.items(), key=str)))
+    pairs = [x for r in got for x in r[7]]
+    taken = [x for x in pairs if x[2] in ("받아들임", "앞뒤가 맞는 짝이 아니다")]
+    print(f"C. 일어난 일 하나만 다른 두 실행을 섞은 기록 {len(pairs)} — 거부 {len(pairs) - len(taken)} · 받아들임 {len(taken)}")
+    for name in dict.fromkeys(x[0] for x in pairs):
+        rows = [x for x in pairs if x[0] == name]
+        print(f"   {name} {len(rows)}: " + " · ".join(f"{k.replace('start_match ', '')} {v}" for k, v in Counter(x[2] for x in rows).most_common(6)))
+    bad = [r for r in got if not r[2] or r[5] is not False]
+    for r in bad[:10]:
+        print("   문제:", r[:7], r[8])
+    for r in got:
+        for x in r[7]:
+            if x in taken:
+                print("   문제 (섞기):", r[0], r[1], x)
+    assert not bad and not taken and all(any(r[4] == name for r in got) for name in BREAK)
+
+
+if __name__ == "__main__":
+    gc.disable()
+    main()

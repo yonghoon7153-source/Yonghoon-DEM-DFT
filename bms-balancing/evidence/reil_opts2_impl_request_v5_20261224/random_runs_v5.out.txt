@@ -1,0 +1,56 @@
+A. 무작위 정상 실행 600 — 두 항목 모두 참 600 · 잘못 거부 0
+   멈춘 꼴: 비용 투영 86 · 멈추지 않음 81 · 진행 중 900 s 초과 67 · 작업의 구조 오류 64 · 사후 검사 29 · 규칙이 던진 예외 28 · 늦은 메모리 표본 27 · 확인한 공백 27 · 마지막 wave 를 부르지 않음 24 · 시작하지 못한 wave 24 · 작업자 자신의 예외 23 · 비정상 종료 23 · 메모리 상한 22 · 디스크 한도 21 · 규칙 안의 예외 19 · 메모리 표본의 예외 18 · 완료 하한 900 s 초과 17
+   섞인 것: 행 644,608 · 첫 wave 에서 멈춘 실행 127 · ρ 를 하나라도 건너뛴 실행 497 · 평가가 없는 행이 든 실행 348 · 돌려받은 부분 기록 178 · 돌려받지 못한 행 1,348 · 인계할 unit 이 없는 실행 186 · 끝 기록을 쓴 뒤에 무효가 된 실행 37 · 통지를 5 s 넘게 뒤에 읽었거나 잃은 실행 52
+B. 같은 실행에 변조 하나씩 600 (변조의 종류 42) — 적힌 항목이 거짓 600 · 놓침 0
+   시작점 · 시작점과 첫 인자를 같이 옮김 14: 6 start_value 14
+   시작점 · 첫 인자만 옮김 20: 6 first_call 20
+   시작점 · 이동 표지 하나를 뒤집음 17: 6 start_value 17
+   시작점 · 옛 반경 1.0 의 시작점으로 적음 25: 6 start_value 25
+   시작점 · 평가한 행을 미관측으로 적음 22: 6 first_call 22
+   시작점 · 평가가 없는 행에 첫 인자를 적음 9: 6 no_call_value 9
+   시작점 · 평가가 없는 행을 정상 종료로 적음 7: 4 unit_verdict 7
+   시작점 · 작업자 번호를 바꿈 20: 5 row_identity 20
+   시작점 · 멈추지 않은 실행에 시작 안 한 행 10: 2 rho_run_without_precondition 4 · 4 missing_stop 6
+   시작점 · ρ 의 값을 바꿈 17: 2 rho_value 17
+   시작점 · 적힌 분모를 바꿈 15: 2 rho_denominators 15
+   시작점 · 두 행의 시작점을 맞바꿈 18: 5 row_identity 18
+   시작점 · 두 unit 의 행을 맞바꿈 13: 2 rho_denominators 4 · 2 rho_not_run_without_cause 1 · 2 rho_run_without_precondition 1 · 5 task_order 7
+   시작점 · 행 하나를 지움 15: 2 rho_run_without_precondition 6 · 5 task_order 9
+   시작점 · 다른 행의 사본으로 바꿈 13: 5 task_order 13
+   시작점 · 전역 중지를 지움 13: 2 rho_not_run_without_cause 6 · 2 stop 1 · 4 missing_stop 5 · 9 operation_copy 1
+   시작점 · 감시 줄 하나를 지우고 수를 맞춤 15: 2 stop 14 · 4 line_count 1
+   시작점 · 인계할 unit 을 뺌 10: 8 handoff_list 10
+   시작점 · 뺀 unit 을 인계함 14: 8 handoff_list 14
+   시작점 · 준비가 마감을 넘겼다고 적음 20: 2 waves_zero 20
+   시작점 · 작업 번호의 끝을 바꿈 12: 3 next_task_id 12
+   시작점 · ρ 를 까닭 없이 숨김 16: 2 rho_not_run_without_cause 16
+   시작점 · 앞 조건이 없는 ρ 를 돌림 8: 2 rho_run_without_precondition 8
+   시작점 · 부분 기록의 신원을 바꿈 13: 7 partial_identity 13
+   시작점 · 부분 기록의 시작점과 첫 인자를 같이 옮김 10: 7 partial_start_value 10
+   시작점 · 부분 기록의 평가 수를 0 으로 적음 8: 7 partial_eval_bound 1 · 7 partial_no_call_value 1 · 7 partial_type 6
+   시작점 · 감시 줄의 부분 기록을 지움 10: 7 pair 10
+   시작점 · 행의 부분 기록을 지움 11: 7 pair 11
+   옵션 · 한 행의 옵션을 옛 반경으로 17: 6 row_options 17
+   옵션 · 부분 기록의 옵션을 옛 반경으로 8: 6 partial_options 8
+   옵션 · 한 기록의 옵션을 옛 반경으로 14: 3 meta 14
+   옵션 · 비용 규칙 하나의 maxfev 를 바꿈 16: 3 maxfev 16
+   옵션 · 비용 규칙 하나를 지움 12: 3 maxfev 12
+   옵션 · 식별의 세대를 옛 이름으로 20: 4 identity 20
+   옵션 · STORE_A 의 스키마를 v1 으로 18: 5 schema 18
+   시작점 · tick 하나의 수를 바꿈 19: 13 loop_relation 19
+   시작점 · tick 하나를 지우고 수를 맞춤 15: 13 loop_relation 15
+   시작점 · 메모리 표본 하나를 지우고 요약을 맞춤 18: 9 stop_text 18
+   시작점 · 끝을 알린 작업자의 번호를 바꿈 7: 13 loop_relation 7
+   시작점 · 멈춘 시각만 옮김 7: 9 stop_text 7
+   시작점 · 명령줄 인자 하나를 두 기록에서 바꿈 14: 14 argv_copy 14
+   시작점 · 파일 하나의 해시를 표 하나에서 바꿈 20: 14 file_copy 20
+C. 일어난 일 하나만 다른 두 실행을 섞은 기록 812 — 거부 812 · 받아들임 0
+   끝 기록을 쓴 뒤에 넘긴 용량 133: 12 run_a_copy 118 · 12 launcher_copy 15
+   늦은 반환 161: 8 handoff_list 78 · 12 deadline_copy 58 · 12 valid_pieces 15 · 12 run_a_copy 7 · 12 launcher_copy 2 · 12 handoff_reason 1
+   끝난 작업 하나 60: options_binding 3 rule_wave + 2 stop 10 · options_binding 3 rule_wave + 5 row_form 6 · options_binding 3 rule_wave + 4 unit_verdict 6 · 5 row_form 5 · 2 stop 5 · options_binding 3 rule_wave + 4 row_reason 5
+   끝에서 달라진 입력 151: 8 handoff_list 64 · 12 identity_copy 47 · 12 valid_pieces 22 · 12 run_a_copy 10 · 12 launcher_copy 8
+   오류로 끝난 행 하나 127: options_binding 3 rule_wave + 5 rows_copy 39 · options_binding 3 rule_wave + 4 line_time 26 · options_binding 3 rule_wave + 2 valid_value 19 · options_binding 3 rule_wave + 4 unit_verdict 16 · 5 rows_copy 13 · 4 line_time 9
+   평가가 없는 행 하나 106: options_binding 3 rule_wave + 5 rows_copy 25 · 5 rows_copy 21 · options_binding 3 rule_wave + 4 unit_verdict 19 · options_binding 3 rule_wave + 4 line_time 15 · options_binding 3 rule_wave + 2 valid_value 12 · 4 unit_verdict 7
+   멈춘 까닭 47: options_binding 3 rule_wave + 2 stop 24 · 2 stop 5 · options_binding 3 rule_wave + 4 line_time 3 · 4 row_reason 2 · 9 resources_copy 2 · options_binding 3 rule_wave + 9 operation_copy 2
+   부분 기록의 첫 평가 21: 5 rows_copy 20 · 7 pair 1
+   돌려받은 부분 기록 하나 6: 5 rows_copy 3 · 4 row_reason 2 · 9 operation_copy 1

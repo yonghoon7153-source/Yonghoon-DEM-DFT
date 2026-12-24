@@ -1,0 +1,149 @@
+== 두 창의 반례와 그 이웃 · 목록과 관계가 찾은 것 77 — v4 의 규칙이 받아들임 59 · 거부 5 · 넣을 수 없음 13
+   받아들임 rule_event_after_a_partial (바탕 stopped)
+   받아들임 second_partial_replaced_by_a_rule_event (바탕 two_partials)
+   넣을 수 없음 undetermined_only_in_the_rule_record (바탕 last_task_seen_too_late) — 바탕 last_task_seen_too_late 가 v4 에 없다
+   넣을 수 없음 undetermined_everywhere_but_the_rule_record (바탕 last_task_seen_too_late) — 바탕 last_task_seen_too_late 가 v4 에 없다
+   넣을 수 없음 undetermined_with_its_post_check_but_not_in_the_basis (바탕 last_task_seen_too_late) — 바탕 last_task_seen_too_late 가 v4 에 없다
+   받아들임 format_error_in_a_tick_without_a_finished_row (바탕 complete)
+   받아들임 nine_samples_before_the_projection (바탕 complete)
+   받아들임 time_of_the_last_tick_moved (바탕 unit_over_900_s)
+   받아들임 request_sha256_in_the_two_nested_copies (바탕 complete)
+   받아들임 second_seal_argument_in_the_launcher_record (바탕 complete)
+   받아들임 second_seal_argument_in_both (바탕 complete)
+   받아들임 second_seal_argument_with_an_equals_sign (바탕 complete)
+   받아들임 request_sha256_argument_in_both (바탕 complete)
+   받아들임 request_sha256_argument_in_the_launcher_record (바탕 complete)
+   받아들임 sources_sha256_in_the_header (바탕 complete)
+   받아들임 worker_four (바탕 complete)
+   받아들임 deadline_seen_before_a_finished_task (바탕 complete)
+   넣을 수 없음 run_called_valid_after_it_grew_too_large (바탕 invalid_too_large_after_the_end_record) — 바탕 invalid_too_large_after_the_end_record 가 v4 에 없다
+   넣을 수 없음 memory_sample_began_before_the_rule_of_the_round_before (바탕 complete) — 바탕 complete 에 그 자리가 없다 (ValueError)
+   받아들임 disk_sample_lost (바탕 complete)
+   받아들임 tick_lost (바탕 complete)
+   거부   sample_after_the_deadline (바탕 measurement_deadline) — start_match 거짓 9 stop_text (감시) · options_binding 참
+   받아들임 one_more_round_after_the_cost_stop (바탕 cost_stop)
+   넣을 수 없음 tick_with_fewer_finished_tasks (바탕 complete) — 바탕 complete 에 그 자리가 없다 (StopIteration)
+   넣을 수 없음 tick_ahead_of_the_rows (바탕 complete) — 바탕 complete 에 그 자리가 없다 (StopIteration)
+   넣을 수 없음 unit_closed_one_tick_too_late (바탕 complete) — 바탕 complete 에 그 자리가 없다 (ValueError)
+   받아들임 task_before_the_worker_began (바탕 complete)
+   거부   two_tasks_of_one_worker_overlap (바탕 complete) — start_match 거짓 9 rule_copy (waves.p5_units) · options_binding 참
+   받아들임 worker_ended_before_its_last_task (바탕 complete)
+   넣을 수 없음 deadline_seen_before_somebody_elses_task (바탕 workers_saw_the_deadline_too) — 바탕 workers_saw_the_deadline_too 가 v4 에 없다
+   받아들임 five_worker_events (바탕 worker_event)
+   받아들임 exit_code_missing_without_a_process_left (바탕 complete)
+   받아들임 more_evaluations_than_maxfev (바탕 stopped)
+   받아들임 worker_ended_after_the_last_tick (바탕 complete)
+   받아들임 worker_began_in_a_wave_that_never_began (바탕 wave_that_never_began)
+   넣을 수 없음 deadline_told_as_seen_by_the_workers (바탕 workers_saw_the_deadline_too) — 바탕 workers_saw_the_deadline_too 가 v4 에 없다
+   거부   exit_code_differs_from_the_reason (바탕 dead_worker) — start_match 거짓 9 stop_text (감시) · options_binding 참
+   넣을 수 없음 length_of_the_memory_gap_reworded_everywhere (바탕 memory_gap_during_a_disk_sample) — 바탕 memory_gap_during_a_disk_sample 가 v4 에 없다
+   받아들임 recording_finished_before_it_began (바탕 complete)
+   받아들임 preparation_longer_than_the_time_it_had (바탕 complete)
+   받아들임 no_call_note_reworded (바탕 no_call_row)
+   받아들임 more_nonfinite_values_than_evaluations (바탕 complete)
+   받아들임 structural_error_in_a_finished_row (바탕 no_call_row)
+   받아들임 warning_count_without_its_text (바탕 complete)
+   받아들임 partial_with_half_of_its_counts (바탕 stopped)
+   받아들임 partial_began_after_it_was_sent (바탕 stopped)
+   받아들임 counts_of_another_stage (바탕 complete)
+   받아들임 process_left_in_the_group (바탕 complete)
+   받아들임 empty_group_with_a_living_process (바탕 complete)
+   받아들임 killed_although_it_ended_in_time (바탕 complete)
+   받아들임 another_environment_profile (바탕 complete)
+   받아들임 another_ledger (바탕 complete)
+   넣을 수 없음 another_implementation_basis (바탕 complete) — 바탕 complete 가 바뀌지 않는다
+   받아들임 raw_data_not_equal_to_p0 (바탕 complete)
+   받아들임 module_loaded_by_another_loader (바탕 complete)
+   받아들임 four_threads_in_both (바탕 complete)
+   받아들임 commit_moved_during_the_run (바탕 complete)
+   받아들임 approval_scope_in_the_two_nested_copies (바탕 complete)
+   받아들임 approval_called_rejected_in_both (바탕 complete)
+   받아들임 expected_hash_of_the_changed_input (바탕 invalid_input_changed_at_the_end)
+   받아들임 first_sample_over_the_limit_moved_in_both (바탕 invalid_disk_stop)
+   넣을 수 없음 judgment_of_the_bad_row_reworded_in_all_three (바탕 invalid_format_error) — 바탕 invalid_format_error 가 v4 에 없다
+   받아들임 detail_of_the_broken_row_changed_in_both (바탕 invalid_bad_wall_time)
+   받아들임 kind_of_the_stop_error_in_every_copy (바탕 stopped)
+   받아들임 worker_event_with_a_traceback (바탕 worker_event)
+   받아들임 text_of_the_rule_in_every_copy (바탕 complete)
+   받아들임 name_of_a_tick_field_in_every_copy (바탕 complete)
+   받아들임 path_of_a_module_in_every_copy (바탕 complete)
+   받아들임 path_of_an_input_in_every_copy (바탕 complete)
+   받아들임 path_of_the_environment_profile_in_every_copy (바탕 complete)
+   받아들임 sha256_of_an_input_in_every_copy (바탕 complete)
+   받아들임 sha256_of_a_data_file_in_every_copy (바탕 complete)
+   받아들임 size_of_a_data_file_in_every_copy (바탕 complete)
+   받아들임 sha256_of_a_file_outside_the_lists_in_every_copy (바탕 complete)
+   거부   rule_event_with_a_partial (바탕 stop_rule_event) — start_match 거짓 7 entry_task (번호 없는 항목의 꼴) · options_binding 참
+   거부   recording_began_later_in_a_run_without_waves (바탕 waves_zero) — start_match 거짓 12 deadline_copy (wave 0 의 t_rec0) · options_binding 참
+   받아들임 module_row_not_ok_in_the_precheck (바탕 complete)
+== 두 창이 적지 않은 것 · 이 판을 쓰면서 우리가 찾은 것 70 — v4 의 규칙이 받아들임 33 · 거부 5 · 넣을 수 없음 32
+   넣을 수 없음 memory_gap_shorter_than_the_samples_say (바탕 memory_gap_during_a_disk_sample) — 바탕 memory_gap_during_a_disk_sample 가 v4 에 없다
+   받아들임 memory_gap_told_as_the_deadline (바탕 measurement_deadline)
+   받아들임 one_more_round_after_the_sample_over_the_limit (바탕 memory_stop)
+   넣을 수 없음 disk_sample_of_the_memory_gap_lost (바탕 memory_gap_during_a_disk_sample) — 바탕 memory_gap_during_a_disk_sample 가 v4 에 없다
+   넣을 수 없음 tick_before_the_memory_gap_lost (바탕 memory_gap_during_a_disk_sample) — 바탕 memory_gap_during_a_disk_sample 가 v4 에 없다
+   받아들임 called_row_told_as_not_called (바탕 rho_precondition)
+   받아들임 called_partial_told_as_not_called (바탕 first_notice_failed)
+   받아들임 counts_missing_in_a_stop_during_the_optimization (바탕 first_notice_failed)
+   받아들임 returned_value_in_a_stop_during_the_optimization (바탕 stopped)
+   넣을 수 없음 stop_in_the_reevaluation_without_the_returned_point (바탕 stopped_in_reevaluation) — 바탕 stopped_in_reevaluation 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 stop_in_the_reevaluation_with_another_count (바탕 stopped_in_reevaluation) — 바탕 stopped_in_reevaluation 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 another_text_of_the_unclassified_end (바탕 stopped_by_an_unclassified_end) — 바탕 stopped_by_an_unclassified_end 가 v4 에 없다
+   받아들임 only_the_recomputed_value_is_not_finite (바탕 complete)
+   받아들임 converged_without_a_finite_value (바탕 complete)
+   받아들임 converged_against_the_constraint (바탕 complete)
+   넣을 수 없음 value_not_finite_without_such_an_evaluation (바탕 rows_without_a_witness) — 바탕 rows_without_a_witness 가 바뀌지 않는다
+   넣을 수 없음 labels_counted_although_the_reevaluation_failed (바탕 rows_without_a_witness) — 바탕 rows_without_a_witness 가 바뀌지 않는다
+   넣을 수 없음 launcher_told_nothing_of_the_changed_source (바탕 invalid_input_changed_at_the_end) — 바탕 invalid_input_changed_at_the_end 가 바뀌지 않는다
+   받아들임 smallest_cost_told_as_the_median (바탕 complete)
+   넣을 수 없음 slow_unit_not_told_in_a_cost_stop (바탕 cost_stop_when_a_unit_was_slow_too) — 바탕 cost_stop_when_a_unit_was_slow_too 가 v4 에 없다
+   넣을 수 없음 point_within_the_tolerance_told_as_exact (바탕 rows_accepted_within_the_tolerance) — 바탕 rows_accepted_within_the_tolerance 가 v4 에 없다
+   넣을 수 없음 error_before_the_option_warning_told_as_structural (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 broken_units_in_the_order_of_their_letters (바탕 invalid_two_bad_wall_times) — 바탕 invalid_two_bad_wall_times 가 v4 에 없다
+   거부   partial_of_a_task_that_never_began (바탕 stopped) — start_match 거짓 7 partial_identity (task_id) · options_binding 참
+   받아들임 rows_of_a_slow_unit_made_up (바탕 unit_over_900_s)
+   넣을 수 없음 last_row_of_a_slow_unit_made_up (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 next_unit_told_as_the_slow_one (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 late_end_moved_inside_900_s (바탕 slow_unit_in_a_stopped_wave) — 바탕 slow_unit_in_a_stopped_wave 에 그 자리가 없다 (KeyError)
+   받아들임 running_tasks_told_as_never_begun (바탕 unit_over_900_s)
+   거부   slow_unit_told_as_a_dead_worker (바탕 unit_over_900_s) — start_match 거짓 9 stop_text (감시) · options_binding 참
+   받아들임 error_told_as_the_deadline (바탕 worker_event)
+   받아들임 error_told_as_the_deadline_without_the_clock_of_the_launcher (바탕 worker_event)
+   넣을 수 없음 structural_error_long_before_the_stop (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 last_word_of_a_worker_dropped (바탕 two_partials)
+   받아들임 running_tasks_told_as_never_begun_in_a_busy_wave (바탕 stopped)
+   넣을 수 없음 slow_row_told_as_ended_early (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 worker_told_as_resting_before_a_slow_task (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 last_finished_task_never_counted (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 error_long_before_the_stop_in_a_busy_wave (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 piled_up_notices_told_as_counted_at_once (바탕 notices_piled_up) — 바탕 notices_piled_up 가 v4 에 없다
+   거부   rows_of_a_slow_unit_spread_over_its_900_s (바탕 unit_over_900_s) — start_match 거짓 9 stop_text (감시) · options_binding 참
+   넣을 수 없음 last_wave_hidden_behind_a_dead_worker (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 rows_of_a_slow_unit_squeezed_into_its_last_moments (바탕 unit_over_900_s)
+   받아들임 rows_made_up_before_a_memory_stop (바탕 memory_stop)
+   넣을 수 없음 best_rows_told_as_failed_before_the_first_evaluation (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 output_of_a_wave_smaller_than_before (바탕 complete)
+   받아들임 late_return_told_as_in_time_in_the_table_of_deadlines (바탕 invalid_returned_too_late)
+   받아들임 data_of_another_digest (바탕 complete)
+   받아들임 half_cell_of_another_digest (바탕 complete)
+   받아들임 another_number_of_points (바탕 complete)
+   넣을 수 없음 evaluations_not_told_but_their_warnings (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 evaluations_not_told_but_their_warnings_in_a_partial (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 option_warning_told_as_an_exception_of_the_worker (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 option_warning_in_a_second_event (바탕 two_partials)
+   받아들임 option_warning_only_in_a_partial (바탕 stopped)
+   넣을 수 없음 value_over_another_denominator (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 objective_below_zero (바탕 complete)
+   넣을 수 없음 denominator_below_zero (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 two_evaluations_not_told (바탕 stopped)
+   받아들임 unknown_option_in_every_row (바탕 complete)
+   넣을 수 없음 stopped_by_an_option_warning (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 stopped_by_an_option_warning_after_an_error (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 late_return_told_as_in_time (바탕 complete)
+   받아들임 last_wave_told_as_not_started (바탕 last_wave_not_started)
+   받아들임 time_out_of_the_launcher_not_told (바탕 complete)
+   거부   time_out_of_the_launcher_made_up (바탕 complete) — start_match 거짓 12 launcher_copy (rc) · options_binding 참
+   받아들임 waiting_limit_shortened (바탕 complete)
+   넣을 수 없음 memory_stop_made_up (바탕 memory_stop) — 바탕 memory_stop 가 바뀌지 않는다
+   거부   ledger_sha256_of_the_precheck_without_its_form (바탕 complete) — start_match 거짓 12 approval_copy (HEADER.approval) · options_binding 참
+   받아들임 approval_names_another_request_in_both (바탕 complete)
