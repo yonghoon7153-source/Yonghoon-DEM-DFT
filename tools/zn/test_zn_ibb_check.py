@@ -27,7 +27,7 @@ import zn_slurm as sl  # noqa: E402
 
 DOC = os.path.join(REPO, "kb/projects/zn_step2_ibb_check_2026_12_24.md"); SH, SB = "tools/zn/zn_ibb_check.sh", "tools/zn/zn_ibb_check.sbatch"
 RAW = "db/raw/zn_binder_cluster_2026_12_23/hit2_1223_190905"; JOBS = [*sl.SMALL, sl.BIG]
-chk = t0.chk
+chk = t0.chk; KGY = "kgy" + "@test"                       # 지어낸 주소 — test_zn_day1_block 의 가짜 ssh 가 아는 것
 rd = lambda rel: open(os.path.join(REPO, rel), encoding="utf-8").read()
 fp = lambda t: hashlib.sha256(t.encode() if isinstance(t, str) else t).hexdigest()
 line = lambda: re.findall(r"^```bash\n(.*?)^```$", open(DOC, encoding="utf-8").read(), re.S | re.M)
@@ -58,7 +58,7 @@ class Ibb(t0.Home):
     def __init__(self, T, name, patch=None, **env):
         super().__init__(T, name, FAKE_ORCA_E=hit2_e(), FAKE_ORCA_PLAN="i2_r2_smd18=nothermo", USER="tester", ZN_ORCA_TEST_HOST="cores=76,load=151,mem=300000,disk=100", **env)
         home = self.env["HOME"]; self.apps = os.path.join(home, "apps"); self.M = os.path.join(home, "work/Yonghoon-DEM-DFT")
-        shutil.copytree(os.path.join(REPO, RAW), os.path.join(self.src, RAW)); self.line = line()[0].strip().replace("<kgy 주소>", "fakehost")
+        shutil.copytree(os.path.join(REPO, RAW), os.path.join(self.src, RAW)); self.line = line()[0].strip().replace("<kgy 주소>", KGY)
         for rel, a, b in patch or []:                                     # 변이 — 지문까지 다시 맞춰서 (지문이 아니라 그 검사가 잡는지 본다)
             self.put(rel, open(os.path.join(self.src, rel), encoding="utf-8").read().replace(a, b, 1))
         if patch:
