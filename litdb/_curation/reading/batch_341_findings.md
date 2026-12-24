@@ -1,6 +1,6 @@
 # batch 341 — 정독 질문 a–n 의 근거 (한 편 · 2026-12-24 · N-257)
 
-대상: `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` · N-257 (1저자 12-24 업로드 · 듀엣2) · 본문 13 쪽 + SI 14 쪽 (그림 S1–S13 · 첫 판 뒤에 받음) · SI 원자료 엑셀 17 시트 + 동영상 GIF 2 · 본문 그림 원자료 엑셀은 못 받음
+대상: `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` · N-257 (1저자 12-24 업로드 · 듀엣2) · 본문 13 쪽 + SI 14 쪽 (그림 S1–S13 · 첫 판 뒤에 받음) · 원자료 엑셀 둘 (SI 그림 17 시트 · 본문 그림 12 시트 · 뒤의 것은 마지막에 받음) + 동영상 GIF 2
 서지: Laras Fadillah, Leonie Braks, Jihoon Oh, Mingliang Liu, Hanna Türk, Davide Tisi, Mounir Mensi, Michele Ceriotti, Jang Wook Choi, Ali Coskun, *Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries*, *Adv. Mater.* 2026, 38, e15013 · DOI 10.1002/adma.202515013
 
 실험 주 + 흡착 에너지 계산 보조 — DEM 0 · MPM 0. 쪽 = PDF 쪽 (논문의 "n of 13").
@@ -55,7 +55,7 @@
 
 ## m — 받아들일 통찰
 
-- [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` (Fadillah 2026 Adv. Mater.) | 수분 내성은 유지율과 노출 뒤 절대 σ 를 따로 적는다 — 이 논문은 유지율 30 ↔ > 92 % 이지만 처음 σ 가 5.7 ↔ 2.4 라 24 h 뒤 절대 σ 는 본문 값으로 1.7 ↔ 2.2 mS/cm (SI 막대로는 1.7 ↔ 2.8 · 원자료 저항으로는 ≈1.9 배 차이) | 흐름 밖: 수분 시험 · SE 코팅 비교표 | 카드 §3c · p.4 | [본문] · [카드 산술]
+- [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` (Fadillah 2026 Adv. Mater.) | 수분 내성은 유지율과 노출 뒤 절대 σ 를 따로 적는다 — 이 논문은 유지율 30 ↔ > 92 % 이지만 처음 σ 가 5.7 ↔ 2.4 라 24 h 뒤 절대 σ 는 본문 값으로 1.7 ↔ 2.2 mS/cm (SI 막대 σ₀ 와 막대 원자료 33.5 ↔ 92.9 % 로는 1.9 ↔ 2.8 · 원자료 저항으로는 ≈1.9 배 차이) | 흐름 밖: 수분 시험 · SE 코팅 비교표 | 카드 §3c · p.4 | [본문] · [카드 산술]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 산 형태 유기 코팅제 (포스폰산) 는 SE 의 Li 를 빼앗아 σ 를 떨어뜨린다 (SI Fig. S5c 막대 1 · 2 · 5 wt% ≈2.3 → 1.9 → 0.74 mS/cm) · 단 Li 염도 1 → 5 wt% 에서 ≈3.7 → 2.6 으로 내려가니 양은 적을수록 전도에 낫다 — 미리 Li 염으로 만들어 쓰는 것이 처방 · 카복실산 코팅 (`qian2026`) 에서도 같은 점검 거리 | 흐름 밖: 계면 · 코팅 설계 | 카드 §3b · §6.1 · p.3–4 | [본문] · [판독 SI Fig. S5c] · [카드 해석]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | Aurbach 평균 CE 는 원자료의 구간 시간 비로 재현된다 ((10 + 9.55)/(10 + 9.99) = 97.8 %) — 우리 Li\|Cu 시험도 저장분 · 돌린 양 · 남은 양을 시간으로 함께 남기면 검산된다 | 흐름 밖: Li 금속 시험 설계 · 보고 | 카드 §4 · 식 (6) · p.11 | [SI 원자료]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 함정: 대칭 셀을 CCD 보다 높은 전류 (1.0 > 0.8 mA/cm²) 로 돌리면 맨 셀의 "첫 사이클 단락" 은 예정된 결과 — 비교군의 시험 전류를 CCD 아래로 맞춰야 수명 비교가 된다 | 흐름 밖: Li 금속 시험 설계 | 카드 §6.2 · p.6 | [카드 해석]
