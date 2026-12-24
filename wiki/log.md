@@ -4246,3 +4246,11 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 범위: 1D 균질 합성 truth · 이상 평탄 상대극 · 평형 전압 · 모형이 맞는 적합 — 진단 전용 · 인용 금지. 위키 페이지의 주장 · 검증 상태는 이것으로 바꾸지 않았다.
 - 하지 않은 것: C2a 시작 0 (규칙 정정 승인 대기) · RUN_SCOPE 변경 0 · C1 기록 수정 0.
 - 근거 [[assb-synthetic-truth-contact-loss-requirements]] · [[assb-lampe-contact-product-degeneracy]] · [[near-optimal-set-width-measurement]].
+
+## [2026-12-24] verify | 전고체 88–91호 덩어리 (고침 11) · 먼저 verified 로 올린 쪽의 무작위 표본 재대조 (고침 5)
+- **88–91호:** 쪽 여덟 (대조 약 1,340건). 무거운 것: [[assb-stack-pressure-operating-window]] — 88호 절만 '닫지 않는다' 로 남아 있던 <5 MPa 가닥을 2026-11-17 결정 (닫음) 과 맞춤 · 88호 첫 CE '64.6–74.6 %' 에 표 S2 의 예외 (46 %) 를 같이 적음 (두 쪽) ·
+  [[assb-pressure-reapplication-separation-test]] — 89호 용량 계단이 '≈610 까지 복귀' 했다는 말은 요약본에 없다 (605 에서 91.7 로 계단 앞 값 88.8 보다 아직 높다).
+- **표본 재대조:** 이미 `verified` 인 쪽에서 숫자나 인용 표지가 있는 줄 80 개를 정해 둔 난수로 뽑아, 앞의 고침을 모르는 별도 작업이 처음부터 다시 맞췄다. **맞음 77 · 반쯤 3 · 틀림 0.**
+  틀림이 0 이면 그런 줄의 틀림 비율은 95 % 신뢰로 약 3.7 % 아래다. 요약본을 근거로 했으므로 요약본 자체의 오류는 가리지 못한다.
+- 반쯤 셋과 같은 꼴 둘을 고쳤다: [[constrained-crb-identifiability]] · [[mode-identifiability-unmeasured-lineage]] — σ_min 의 3–6 % 는 끝점을 **관측으로 더한** 값 (Phase 1h) 이고 제약으로 넣은 결과는 따로 있다 (Phase 1i) ·
+  [[spm-grouped-parameter-identifiability]] — 105호의 인쇄 i₀ 둘은 그림 5 가 아니라 보충 자료의 문장이다 · 계보 쪽 두 곳 — "consistent, albeit different in value" 는 두 DVA 의 비교에 붙은 말이다.

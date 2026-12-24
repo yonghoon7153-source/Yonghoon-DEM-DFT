@@ -74,7 +74,7 @@ targetVenue: 다음 연구세미나 발표 도입부 + degradation-degeneracy �
 | **Cui 2026 — LFP 직접 진단** (2026-09-11 추가) | **2** (분석 0 — 문헌 소개 1, "practical identifiability" 1) | **0** | **비유일성을 인쇄한다** (`uniqu*` 1: "To obtain unique parameter results … recombined") 하고 7 → 4 로 줄인 뒤 **사전믿음 등식**(파괴 확률 균일)으로 li/de 를 다시 가른다. 이 계보에서 **처음으로 LLI·LAM_NE 둘 다에 재료 라벨**(코인셀·XRD, 각 4 셀) — 그러나 IC 법의 정답 축은 OCV 적합값이고 오차 막대 0 |
 | **Lee 2020** (2026-09-04 추가) | **16** | **0** | **침묵하지 않되 `estimab*` 0 · `global` 0.** 제약 CRB 를 **창(DW) 축으로** 돌리고, 이 계보에서 **처음으로 비대각을 그림으로** 보인다 (Fig. 7 오차 타원). 그러나 수치 ρ 0회, **모드 좌표로 전파 0회** |
 | **Sun (Xiong) 2025 — EIS 모드 DNN** (2026-10-02 추가) | **0** | **0** | **적합값에 "ground truth" 라는 이름을 붙여 침묵을 지운다** — 반쪽전지 창 5-매개(창 4 + 상수 `R`) PSO 맞춤 출력을 DNN 학습 라벨이자 평가 정답으로 쓰고 `uniqu*` · `uncertain*` · `error bar` · `multi-start` 전부 0 (합자 97 개 · 줄끝 하이픈 정규화 후). 비유일성 문제가 어휘에서 아예 생기지 않는 구성. 라벨 궤적은 세 모드 함께 30–39 % 까지, 그림 9b 에 라벨 간극(6.09 → 14.40 %) — basin 전환 징후 (§10) |
-| **Oney 2025 — 노화 흑연 operando µXRD** (2026-10-02 추가) | **0** | **0** | **같은 전극의 LAM_NE 를 방법 넷으로 재고 두 배 넘게 갈리는데 한 마디로 닫는다** — 완전지 DVA ≈19 % · 반쪽전지 DVA ≈55 %(둘 다 `[재현]`) · operando 34–57 % · 논의 "39% ± 8%" 를 "consistent, albeit different in value" 로. 분해 값의 **방법 · 전류 의존을 보고하고 정량하지 않는** 형. `uniqu*` 0 · `LLI` 0(LCL 6) · 모형 0. 그러면서 이 계보에서 처음으로 **li/de 상 조성을 OCV 밖(회절)에서** 잰다 (§11) |
+| **Oney 2025 — 노화 흑연 operando µXRD** (2026-10-02 추가) | **0** | **0** | **같은 전극의 LAM_NE 를 방법 넷으로 재고 두 배 넘게 갈리는데 한 마디로 닫는다** — 완전지 DVA ≈19 % · 반쪽전지 DVA ≈55 %(둘 다 `[재현]` — 이 둘을 "consistent, albeit different in value" 로) · operando 34–57 % · 논의 "39% ± 8%". 분해 값의 **방법 · 전류 의존을 보고하고 정량하지 않는** 형. `uniqu*` 0 · `LLI` 0(LCL 6) · 모형 0. 그러면서 이 계보에서 처음으로 **li/de 상 조성을 OCV 밖(회절)에서** 잰다 (§11) |
 | **Li 2026 — REIL 다목적 반쪽전지 맞춤** (2026-10-05 추가) | **10** (본문 — 매개 · 모델 식별성 8 · 피크 "식별" 2 · 보충 +1 · 이 쪽에서 센 값 — 요약본에 어휘 셈이 없어 2026-12-24 대조에서 다시 못 셌다) | **0** | **침묵하지 않되 주변분포만.** `[인쇄]` "a qualitative measure of parameter identifiability" · "dominated by model non-uniqueness" — ABC 사후 (LCO 두 셀) 를 **모드 좌표** (`m_PE` · `m_NE` · LII) 로 그린다. 허용오차 미인쇄 · `correlat*` 0 · 스스로 "cannot differentiate the degradation mode LAM_PE and LLI" 라고 쓴 LFP 에는 미적용 · 설계 참값이 있는 LFP 11 셀에서는 경우마다 점 하나 (그림 판독상 부등식 경계 · 상자 끝에 붙음). 하이픈 · 합자 정규화 후 셈 (반론 (h)) |
 | **Asheruddin N 2025 — '유령' LAM/LLI (IR · 이력 · 창)** (2026-10-06 추가 · arXiv 사전인쇄) | **1** ("preserves identifiability" — 근거 없이) | **0** | **편향에 '유령' 이라는 이름을 붙이고 구성 간 차이로 재되, 참값 · 잔차 · 다중 시작 없이 '할당 인공물' 로 닫는다.** 같은 셀 · 같은 5 매개 맞춤 (창 4 + `φ_Si`) 에서 가지 · 창 하한 · IR 보정만 바꿔 LAM_PE · LLI 1–6 pp · Si-LAM 최대 14 pp 차이를 보이고, 음수 구성요소 LAM 을 "under/over-compensation inside the NE decomposition" (보상 방향의 산문 진술) 이라 부르며 권한 "constrained re-fit sensitivity" 는 하지 않는다. `uniqu*` · `uncertain*` · `error bar` · `correlat*` · `multi-start` 0 · `φ_Si` 값 0 · 셀 종류당 1 개 (`raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md` §17) |
 
@@ -313,7 +313,7 @@ Oney et al. 2025 (*Adv. Energy Mater.* 15, e02032 — `raw/papers/oney2025_dead-
 `[해석]` 이 형태가 논지에 주는 것은 셋이다.
 
 1. **분해 값이 방법마다 두 배 넘게 갈려도 침묵한다.** 완전지 DVA ≈19 % · 반쪽전지 DVA ≈55 % · operando 34–57 % · 논의
-   39 ± 8 % — 저자는 "consistent, albeit different in value" 로 닫는다. 유일성 질문은 아니지만, **같은 라벨의 정의가 하나가
+   39 ± 8 % — 저자는 앞의 두 DVA 를 "consistent, albeit different in value" 로 닫고 차이를 정량하지 않는다. 유일성 질문은 아니지만, **같은 라벨의 정의가 하나가
    아니라는** 더 앞단의 침묵이다.
 2. **라벨이 전류의 함수다.** 같은 전극의 비활성 분율이 C/5 → C/2–C 에서 +10 %p(셀 둘) — 이 계보의 "LAM_NE" 는 점검
    전류를 붙이지 않으면 정의가 닫히지 않는다([[thermo-kinetic-loss-partition]] 함정 6). 유일성을 잴 때도 **어느 전류의
@@ -658,7 +658,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    (`modes_to_params` 를 안 거치므로 Phase 1k 의 규약 경고가 안 걸린다).
    **핵심 실측 (22p)**: `∠(u_min, (1,1,1))` 이 전압 **4.61°**(거의 최약축 = 못 본다)
    인데 **순수 NE 화학량론은 70.53°** — **본다.** 방향 미분도 자기 최소의 **4.73배**다
-   (전압은 1.25배). σ_min 이득 **+103.7 %** (컷오프 등식은 +3~6 %, **20배 차이**).
+   (전압은 1.25배). σ_min 이득 **+103.7 %** (컷오프 등식은 관측으로 더했을 때 +3~6 %, **20배 차이**).
    `[해석]` **왜 통하는지도 나왔다** — 전압은 음극의 `(1,1,1)` 응답을 **양극의 반대
    응답으로 거의 상쇄**해 못 보고, 팽창은 음극만 크게 반영해 그 상쇄를 깬다.
    실제로 `[y;z]` 를 통째로 합치면 각이 **4.20°** 로 다시 눈이 먼다(균형 혼합 θ = 45° 는 **1.27°**).

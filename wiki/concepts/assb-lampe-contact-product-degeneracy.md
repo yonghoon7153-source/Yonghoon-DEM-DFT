@@ -2765,7 +2765,7 @@ Li\|SE 계면에서 저자는 면적(void) 몫을 **전하이동 호 밖**(R2 ·
 
 ### ★ 곱 문장 (`[인쇄]` → `[해석]`)
 
-- "it was reported that the increased cathode–electrolyte interfacial resistance may also be contributed by the contact loss between them.[27]" · "post-aging capacity fading in calendar aged cells (Fig. 3a) may be caused by irreversible loss of cyclable lithium into building up resistive cathode–electrolyte interphase layer as a result of parasitic side reactions. Calendar aging period may also cause chemomechanical degradation of the composite cathode such as cracking or contact loss due to volume expansion from overcharging." — 계면층(`j₀` 쪽)과 접촉 면적(`A` 쪽)을 **한 저항 이름(P_C)** 에 담고 가르지 않는다.
+- "it was reported that the increased cathode–electrolyte interfacial resistance may also be contributed by the contact loss between them.[27]" · "post-aging capacity fading in calendar aged cells … may be caused by irreversible loss of cyclable lithium into building up resistive cathode–electrolyte interphase layer … may also cause chemomechanical degradation of the composite cathode such as cracking or contact loss due to volume expansion from overcharging." — 계면층(`j₀` 쪽)과 접촉 면적(`A` 쪽)을 **한 저항 이름(P_C)** 에 담고 가르지 않는다.
 - 한 손잡이 여러 노브(`[해석]`): 컷오프 = 계면층 구동력 · 탈리튬 깊이(부피 변화) · 고전위 체류 · EIS 측정 상태.
 
 ### ⚠ 이것이 곱을 푼 것은 아니다
@@ -2794,7 +2794,7 @@ Li\|SE 계면에서 저자는 면적(void) 몫을 **전하이동 호 밖**(R2 ·
 ### ★ 곱 문장 (`[인쇄]` → `[해석]`)
 
 - 식 8 "I⁰_LiCoO₂ = F A k₁ˢ (ā_CoO₂ ā_Li⁺)^α (ā_LiCoO₂)^(1−α)" — **면적 `A`(각주 a 설계) × 속도 상수 `k₁ˢ`(적합)** 가 한 곱으로만 전류에 들어간다. 박막에서도 거칠기 · 부분 박리는 `k₁ˢ` 의 이름으로 들어갈 자리다(26호 §5-2 ⑥ 의 원형). 그리고 `k₁ˢ` 의 단위는 적합된 α 에 묶여 있다(m^2.8 mol^−0.6 s^−1 = α 0.6 판) — 인쇄 단위로는 i₀ 151 A(`[재현]` ↔ 그림 ≈1 mA).
-- 각주 c "Estimated from the design parameters and maximal capacity of the battery" — **용량 스케일 `a_max` = 측정 용량 ÷ (설계 부피 × Δx 0.5)**(`[재현]` 23.32 kmol m⁻³ = 조밀 LiCoO₂ 격자의 45 % `[재현·외부 값]`) — 활성 분율 · 접촉 몫이 있다면 이 한 수에 섞인다(`θ·Q` 자리).
+- 각주 c "Estimated from the design parameters and maximal capacity of the battery" — **용량 스케일 `a_max` = 셀 용량 ÷ (설계 부피 × Δx 0.5)**(`[재현·가정]` 공칭 10 µAh 로 23.32 kmol m⁻³ = 조밀 LiCoO₂ 격자의 45 % `[재현·외부 값]`) — 활성 분율 · 접촉 몫이 있다면 이 한 수에 섞인다(`θ·Q` 자리).
 - ⇒ 곱 축퇴의 두 자리가 **계보 첫 표에서 이미 "설계값 × 적합값" 꼴**이다. 처방 표에 새 줄은 없다 — 계보 쪽 근거 하나(합성 truth 는 `a_max` 를 물질 상수 · 활성 분율 · 부피 분율로 나눠 둬야 한다)를 더할 뿐이다.
 
 ### ⚠ 이것이 곱을 푼 것은 아니다

@@ -1128,7 +1128,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 | 81호 | < 1 MPa | 초록 · 인용 0 — 출처 없음 |
 
 ⇒ **아홉 편(독립 인쇄 여덟) · 여섯 값 · 띠 0.1–5 MPa · 확인된 원전 0 그대로.** 빈 다리 넷(8 → 81 · 13 → 59 · 13 → 60 · 13 → 88) · 남은 열린 다리 셋(12 · 39 · 61). 88호는 값을 더하지 않는다(계보의 열째 인쇄값이 아니다).
-13호 `<5` 를 "1 차 주장 · 인용 다리 모두 빔" 으로 닫아 표기할지는 결정 거리다(88호 새 판단 거리 1 — 81호가 연 8호 가닥 종결 표기와 같은 형식). 이 페이지는 닫지 않는다.
+13호 `<5` 를 "1 차 주장 · 인용 다리 모두 빔" 으로 닫아 표기할지는 결정 거리다(88호 새 판단 거리 1 — 81호가 연 8호 가닥 종결 표기와 같은 형식). 이 페이지는 닫지 않는다(→ 2026-11-17 §3-b (채) 로 닫음 — 1차 주장 · 원전 없음).
 
 ### 2. ★★ "stack pressure 460 MPa" — 조립 명목 · 정변위 · 계측 0
 
@@ -1182,7 +1182,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 2. ★★ 운전 압력 — 토크 환산 명목 · ESI 에만
 
-- `[인쇄]` ESI "Finally, the press cell was closed and fixed in an aluminum frame, with a torque of 10 Nm providing an operating stack pressure of ~50 MPa." · 성형 "a uniaxial pressure of 3 tons was applied for 3 min"(`[재현·가정]` 3 t-f ÷ 0.785 cm² = 374.6 MPa(미터 톤) · 미국 톤이면 339.8) · 하중계 · 계측 · 환산 근거(볼트 수 · 지름 · 마찰) 0 · `[재현]` 50 MPa × 0.785 cm² = 3.93 kN · 사이클 중 압력 · 구속 형식(정하중/정변위) 0.
+- `[인쇄]` ESI "fixed in an aluminum frame, with a torque of 10 Nm providing an operating stack pressure of ~50 MPa." · 성형 "a uniaxial pressure of 3 tons was applied for 3 min"(`[재현·가정]` 3 t-f ÷ 0.785 cm² = 374.6 MPa(미터 톤) · 미국 톤이면 339.8) · 하중계 · 계측 · 환산 근거(볼트 수 · 지름 · 마찰) 0 · `[재현]` 50 MPa × 0.785 cm² = 3.93 kN · 사이클 중 압력 · 구속 형식(정하중/정변위) 0.
 - ⇒ **(캐) 의 넷째 형태 — "토크 환산 명목"**: 명목(88호 · 조립 압착 · 정변위 인쇄) · 계측(60호 · 별도 지그) · 원 지면 미인쇄 · 후행 편 부여(89호) 옆에 "토크 값 + 환산 결과만 인쇄 · 환산 근거 0" · **(해)** 값이 ESI 에만 있는 표본(출처 칸에 "ESI · 토크 명목").
 - `[해석]` **같은 구속의 셋째 값**: 63호(Zhang W. 2017 · Zeier 공저) `[인쇄]` "aluminum framework with 10 N m torque" · MPa 0 — 위 63호 절의 `[재현]` 띠 42–106 MPa(K 0.15–0.25 · M8–M12 가정) · 23호(같은 절차를 "previously described" 로 차용) "5 kN (64 MPa)" · "approximately 70 MPa" · **90호 "~50 MPa"(3.93 kN)** — 같은 "알루미늄 틀 + 10 N·m" 에 세 편이 서로 다른 값(0 · 64–70 · ~50)을 붙이고, 환산 근거는 셋 다 0 이다. 90호 값은 63호 띠 안이지만 띠 자체가 가정이다. 그리고 Zeier 공저 82호(Schlautmann 2023)의 "placed in a metal frame to apply a pressure of 50 MPa"(토크 0)가 같은 장치 · 같은 토크 명목인지는 82호 지면으로 가를 수 없다(같은 In ∅9 mm · 3 t × 3 min · 25 °C 6 h 평형 절차는 겹친다).
 

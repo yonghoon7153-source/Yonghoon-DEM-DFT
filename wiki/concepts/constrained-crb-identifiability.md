@@ -87,7 +87,7 @@ DW-deep·σ = 10 mV·95 %): `V_max` 등식 하나를 걸면 `y₁₀₀` 2.5 →
 
 | 조작 | 무엇을 바꾸나 | 예 | 우리 실측 |
 |---|---|---|---|
-| **제약 추가** | `𝒪` 를 좁힌다. 정보는 안 늘고 **모르는 방향이 준다**. 대신 제약이 참값에서 성립해야 하고, 안 성립하면 **모델 오차**가 된다 | 컷오프 전압 등식 (Birkl 2017, Mohtat 2019 식 (P)) | Phase 1e/1h — 우리 자료에서는 **손해**. 등식이 참값에서 127 mV/54 mV 폭으로 깨지고, σ_min 은 3~6 % 오를 뿐 (정본: `mode-observability/results/phase1e/`, `.../phase1h/`) |
+| **제약 추가** | `𝒪` 를 좁힌다. 정보는 안 늘고 **모르는 방향이 준다**. 대신 제약이 참값에서 성립해야 하고, 안 성립하면 **모델 오차**가 된다 | 컷오프 전압 등식 (Birkl 2017, Mohtat 2019 식 (P)) | Phase 1e/1h — 우리 자료에서는 **손해**. 등식이 참값에서 127 mV/54 mV 폭으로 깨지고, 끝점 둘을 **관측으로 더해도** σ_min 은 3~6 % 오를 뿐이다. **제약으로** 넣으면 σ_LLI 는 88 % 줄지만 편향 8.9 %p 를 산다 (Phase 1i) (정본: `mode-observability/results/phase1e/`, `.../phase1h/` · `mode-observability/docs/PHASE1I_NOTES.md`) |
 | **관측 추가** | `S` 에 **행을 더한다**. 새 행이 기존 행과 선형독립이면 정보가 실제로 는다 | 셀 팽창 `Δt_c` (Mohtat 2019); ★ **ASSB 실험 표본 (2026-09-22)**: OCV 의 두 편미분 `−F(∂E/∂T)_P`·`F(∂E/∂P)_T` (Oh 2025 — [[assb-maxwell-ocv-derivative-channels]]) | **팽창 축은 2026-09-04 Phase 1l 이 합성으로 쟀다** (정본 `mode-observability/docs/PHASE1L_NOTES.md`) — ASSB 의 두 행은 **미측정**. `[해석]` Oh 2025 의 두 행에 대해 손으로 적은 부호: 균일 `LAM_PE`·완전 고립 접촉 손실은 **ΔS 행 = 0**(아핀 → intensive 량 불변), void 는 **`dE/dP` 행 ≠ 0** — Mohtat 의 "LFP 팽창 행 = 0" 과 같은 종류의 판정 |
 | **창 이동** | `S` 의 **행을 갈아 끼운다**. 개수가 같아도 다른 정보 | 데이터 창 `DW = [Q_s, Q_e]` (Lee 2020) | **미측정** — 상세는 [[data-window-identifiability]] |
 
