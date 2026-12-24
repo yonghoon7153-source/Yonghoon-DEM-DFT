@@ -2234,7 +2234,7 @@ Fig. 7 150 점 평균 차 0.072 · resolved 최소 0.100(0/150 이 0.07 아래).
 
 `raw/papers/bizeray2019_spm-identifiability-parameter-estimation.md`. 상세는 [[spm-grouped-parameter-identifiability]].
 
-**① 원전이 인쇄한 것.** SPM 의 14 물리 파라미터는 전극마다 `τ_d = R²/D` · `τ_k = R/(2k√c_e)` · `Q_th = ±ε δ c_max F A` **여섯 묶음**으로만 보인다(`[인쇄]` 식 17–19 · 26–27, "only six independent parameters").
+**① 원전이 인쇄한 것.** SPM 의 14 물리 파라미터는 전극마다 `τ_d = R²/D` · `τ_k = R/(2k√c_e)` · `Q_th = ∓ε δ c_max F A` **여섯 묶음**으로만 보인다(`[인쇄]` 식 17–19 · 26–27, "only six independent parameters").
 선형화 EIS 에서는 두 전극 동역학이 `R_ct` 하나로 합쳐지고(`[인쇄]` "infinite number of pairs"), `Q_th` 는 `β = dU/dQ` 안으로 들어가 **기준극으로 재는 입력**이 된다 — 식별되는 것은 `(τ_d⁺, τ_d⁻, R_ct)` 셋.
 
 **② 카드 물음을 올리면 (`[해석]`).** `ε` 는 `Q_th` 에만 있다 ⇒ 입자 통째 비연결(`ε → uε`)은 **진짜 LAM(`ε ↓`)과 같은 파라미터의 같은 방향** — 근사적 축퇴가 아니라 항등이다. 표면 일부 접촉 손실(`a_eff`)은 `k·A_eff` 곱으로 `τ_k` 묶음에 들어가 `R_ct` → `R0`(옴·접촉·피막)로 사라진다.

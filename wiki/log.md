@@ -4140,3 +4140,11 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - [[nullspace-coefficient-interpretation]] — 요약본 셋과 대조 48건, 고침 2 (참계수가 가장 나쁜 것은 Fig. 4b 이고 Fig. 4a 는 반대 · 3.18 은 전 구간 최대 계수).
 - 고치지 않고 적어 둔 것 (쪽 밖): `degradation-degeneracy/docs/09_22P_GAP.md` §7.10 의 '정본:' 줄이 원점 오염으로 표에서 뺀 dense 파일을 가리킨다 · `degradation-degeneracy/docs/02_CODE_AUDIT.md` 252행의 'Birkl 2017 기준' 은 정정 전 표현이다.
 - 앞 묶음에서 커밋 목록에 빠졌던 [[lean-review-backlog]] 의 고침 2건을 이 커밋에 같이 올린다. `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 식별성 논지 · 단일입자 묶음 2쪽 — raw 와 대조해 `verified` (고침 44 · 이웃 쪽 2)
+- 셋째로 끝난 묶음 (대조 약 700건 — 절별로 센 대략값). 대조한 것은 raw 요약본 · `mode-observability` 의 결과와 노트 · 저장된 그림이다.
+- [[mode-identifiability-unmeasured-lineage]] — 대조 약 280건, 고침 35 (편수 21 → 22 — Lee 2020 이 셈에서 빠져 있었다 · 인용문 자구 · Sun 2025 의 '< 3 %' 는 LLI · LAM_PE 만). 반론 (a)–(h) 와 철회 기록은 지우지 않고 날짜를 붙였다. `sources` 에 본문이 쓰던 요약본 셋 (Lee 2020 · Cui 2026 · Navidi 2024) 을 더했다.
+- **바로잡음 — 2026-09-04 '정정 — Fig. 7' 항목은 절반만 맞다.** Lee 2020 그림 7 의 무제약 (파랑) 타원은 `C_p` 가 든 두 칸에서 기울어 있다: ρ `(C_p, x₁₀₀)` ≈ −0.34 · `(C_p, C_n)` ≈ +0.21 (그 항목은 +0.060 · −0.039). '다른 전극끼리 상관 없음' 은 `y₁₀₀` 이 든 두 쌍에서만 맞다. 저장된 그림을 두 사람 몫으로 따로 쟀고 (원뿔곡선 · 행별 중점 · 좌우 극점 ↔ 좌우 극점만) 값이 같다. `y₁₀₀` 을 못 박은 조건부 상관도 새 값에서만 노란 (제약) 타원의 −0.47 · +0.35 와 맞는다.
+- [[spm-grouped-parameter-identifiability]] — 요약본 26편과 대조 약 415건, 고침 9 (`(V/A)/√D` = `√τ_d` · `Q_th` 부호 ∓ · 선형화 단계에 남는 묶음 다섯 · 100호 A ↔ L_p 의 조건). 입력이 있는 재현값은 다시 계산해 맞음 (103호 OCP 진폭 맞춤만 요약본 값과 대조).
+- 같은 옮겨 적기 실수가 있던 이웃 쪽 둘의 한 줄씩 ([[assb-contact-loss-vs-lampe]] 의 `Q_th` 부호 · [[22p-physics-or-degeneracy]] 의 Mohtat `LLI` 횟수) 도 고쳤다 — 그 두 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
+- 같이 고친 것: `wiki/index.md` 의 [[mode-identifiability-unmeasured-lineage]] 줄 (17편 · 15편 → 22편 · 좁혀진 논지). `explored` 는 건드리지 않았다.

@@ -1,14 +1,16 @@
 ---
 title: 이 계보는 모드 분해를 재면서 그 분해의 유일성은 모드 좌표에서 재지 않았다
-description: "Fifteen papers report LLI/LAM decompositions; one (Mohtat 2019) quantifies identifiability but not in mode coordinates, and none reports the direction of the degeneracy — yet the instruments are already scattered across the same fifteen"
+description: "Twenty-two papers in this lineage, most of them reporting LLI/LAM decompositions; a few quantify identifiability (Mohtat 2019 and Lee 2020 in electrode coordinates, Lin & Khoo 2024 locally, Li 2026 as marginal posteriors in mode coordinates), but none measures the direction of the degeneracy of its own decomposition in mode coordinates — yet the instruments are already scattered across the same papers"
 created: 2026-09-03
-updated: 2026-10-06
+updated: 2026-12-24
 type: synthesis
 tags: [battery, degradation, identifiability, research]
-sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/cui2024_electrode-utilization-formation-cycle-life.md, raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/tao2025_nondestructive-degradation-decoupling.md, raw/papers/wang2025_interpretable-ml-battery-prognosis.md, raw/papers/zhang2020_eis-gpr-capacity-rul.md, raw/papers/su2024_drt-soh-health-features.md, raw/papers/kim2023_graphite-heterogeneity-lifetime.md, raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/wang2025_aging-induced-rate-independent-li-plating.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md]
+sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/cui2024_electrode-utilization-formation-cycle-life.md, raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/tao2025_nondestructive-degradation-decoupling.md, raw/papers/wang2025_interpretable-ml-battery-prognosis.md, raw/papers/zhang2020_eis-gpr-capacity-rul.md, raw/papers/su2024_drt-soh-health-features.md, raw/papers/kim2023_graphite-heterogeneity-lifetime.md, raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/wang2025_aging-induced-rate-independent-li-plating.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md, raw/papers/lee2020_estimation-error-bound-limited-data-window.md, raw/papers/cui2026_direct-diagnosis-lfp-degradation-modes.md, raw/papers/navidi2024_piml-degradation-diagnostics-comparison.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: interpretive
 evidenceScope: multi-source-primary
 targetVenue: 다음 연구세미나 발표 도입부 + degradation-degeneracy 결과 보고서 §1
@@ -18,9 +20,9 @@ targetVenue: 다음 연구세미나 발표 도입부 + degradation-degeneracy �
 
 ## Thesis
 
-흡수한 21편(2026-09-11 Wang (Xiong) 2025 · Cui 2026, 2026-10-02 Sun (Xiong) 2025 · Oney 2025, 2026-10-05 Li 2026, 2026-10-06 Asheruddin N 2025 추가)은 LLI/LAM 분해(또는 그 등가물)를 **보고**하지만 그 분해가 **유일한지**를
+흡수한 22편(§1 표 21행 + §8 의 Schmitt 2022 — 2026-12-24 재대조에서 셈에 빠져 있던 Lee 2020 을 넣어 21 → 22 · 2026-09-11 Wang (Xiong) 2025 · Cui 2026, 2026-10-02 Sun (Xiong) 2025 · Oney 2025, 2026-10-05 Li 2026, 2026-10-06 Asheruddin N 2025 추가)은 LLI/LAM 분해(또는 그 등가물)를 **보고**하지만(모드를 재지 않는 Zhang 2020 · Su 2024 · Kim 2023 · Schaeffer 2024 와 종설 Wang 2025 는 예외 — 반론 (c)) 그 분해가 **유일한지**를
 **모드 좌표에서, 축퇴의 방향까지, 추정기로** 잰 논문은 하나도 없고, 그러면서
-**그것을 잴 도구는 이미 이 21편 안에 흩어져 있다** — 빠진 것은 도구가 아니라
+**그것을 잴 도구는 이미 이 22편 안에 흩어져 있다** — 빠진 것은 도구가 아니라
 **그 도구를 자기 결과에 겨누는 한 걸음**이다.
 
 > **⚠ 2026-09-04 — 이 Thesis 는 좁혀졌다.** 원래 문장은 "그 분해가 유일한지를 잰
@@ -73,12 +75,12 @@ targetVenue: 다음 연구세미나 발표 도입부 + degradation-degeneracy �
 | **Lee 2020** (2026-09-04 추가) | **16** | **0** | **침묵하지 않되 `estimab*` 0 · `global` 0.** 제약 CRB 를 **창(DW) 축으로** 돌리고, 이 계보에서 **처음으로 비대각을 그림으로** 보인다 (Fig. 7 오차 타원). 그러나 수치 ρ 0회, **모드 좌표로 전파 0회** |
 | **Sun (Xiong) 2025 — EIS 모드 DNN** (2026-10-02 추가) | **0** | **0** | **적합값에 "ground truth" 라는 이름을 붙여 침묵을 지운다** — 반쪽전지 창 5-매개(창 4 + 상수 `R`) PSO 맞춤 출력을 DNN 학습 라벨이자 평가 정답으로 쓰고 `uniqu*` · `uncertain*` · `error bar` · `multi-start` 전부 0 (합자 97 개 · 줄끝 하이픈 정규화 후). 비유일성 문제가 어휘에서 아예 생기지 않는 구성. 라벨 궤적은 세 모드 함께 30–39 % 까지, 그림 9b 에 라벨 간극(6.09 → 14.40 %) — basin 전환 징후 (§10) |
 | **Oney 2025 — 노화 흑연 operando µXRD** (2026-10-02 추가) | **0** | **0** | **같은 전극의 LAM_NE 를 방법 넷으로 재고 두 배 넘게 갈리는데 한 마디로 닫는다** — 완전지 DVA ≈19 % · 반쪽전지 DVA ≈55 %(둘 다 `[재현]`) · operando 34–57 % · 논의 "39% ± 8%" 를 "consistent, albeit different in value" 로. 분해 값의 **방법 · 전류 의존을 보고하고 정량하지 않는** 형. `uniqu*` 0 · `LLI` 0(LCL 6) · 모형 0. 그러면서 이 계보에서 처음으로 **li/de 상 조성을 OCV 밖(회절)에서** 잰다 (§11) |
-| **Li 2026 — REIL 다목적 반쪽전지 맞춤** (2026-10-05 추가) | **10** (본문 — 매개 · 모델 식별성 8 · 피크 "식별" 2 · 보충 +1) | **0** | **침묵하지 않되 주변분포만.** `[인쇄]` "a qualitative measure of parameter identifiability" · "dominated by model non-uniqueness" — ABC 사후 (LCO 두 셀) 를 **모드 좌표** (`m_PE` · `m_NE` · LII) 로 그린다. 허용오차 미인쇄 · `correlat*` 0 · 스스로 "cannot differentiate the degradation mode LAM_PE and LLI" 라고 쓴 LFP 에는 미적용 · 설계 참값이 있는 LFP 11 셀에서는 경우마다 점 하나 (그림 판독상 부등식 경계 · 상자 끝에 붙음). 하이픈 · 합자 정규화 후 셈 (반론 (h)) |
+| **Li 2026 — REIL 다목적 반쪽전지 맞춤** (2026-10-05 추가) | **10** (본문 — 매개 · 모델 식별성 8 · 피크 "식별" 2 · 보충 +1 · 이 쪽에서 센 값 — 요약본에 어휘 셈이 없어 2026-12-24 대조에서 다시 못 셌다) | **0** | **침묵하지 않되 주변분포만.** `[인쇄]` "a qualitative measure of parameter identifiability" · "dominated by model non-uniqueness" — ABC 사후 (LCO 두 셀) 를 **모드 좌표** (`m_PE` · `m_NE` · LII) 로 그린다. 허용오차 미인쇄 · `correlat*` 0 · 스스로 "cannot differentiate the degradation mode LAM_PE and LLI" 라고 쓴 LFP 에는 미적용 · 설계 참값이 있는 LFP 11 셀에서는 경우마다 점 하나 (그림 판독상 부등식 경계 · 상자 끝에 붙음). 하이픈 · 합자 정규화 후 셈 (반론 (h)) |
 | **Asheruddin N 2025 — '유령' LAM/LLI (IR · 이력 · 창)** (2026-10-06 추가 · arXiv 사전인쇄) | **1** ("preserves identifiability" — 근거 없이) | **0** | **편향에 '유령' 이라는 이름을 붙이고 구성 간 차이로 재되, 참값 · 잔차 · 다중 시작 없이 '할당 인공물' 로 닫는다.** 같은 셀 · 같은 5 매개 맞춤 (창 4 + `φ_Si`) 에서 가지 · 창 하한 · IR 보정만 바꿔 LAM_PE · LLI 1–6 pp · Si-LAM 최대 14 pp 차이를 보이고, 음수 구성요소 LAM 을 "under/over-compensation inside the NE decomposition" (보상 방향의 산문 진술) 이라 부르며 권한 "constrained re-fit sensitivity" 는 하지 않는다. `uniqu*` · `uncertain*` · `error bar` · `correlat*` · `multi-start` 0 · `φ_Si` 값 0 · 셀 종류당 1 개 (`raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md` §17) |
 
 `[2026-09-04]` **Mohtat 행이 이 표의 성격을 바꾼다.** `identifiab*` 23회는 Lin 의
 26회에 맞먹고, `Fisher` 3 · `Cramer/Cramér` 5 · `observab*` 11 · `sensitivit*` 13 이
-따라온다. 그런데 **`LLI` 6회·`LAM` 13회가 전부 2–5쪽에 있고 §5(식별성)·§6(결과)·
+따라온다. 그런데 **`LLI` 6회(요약본 셈은 7회 — 2·3·5·6쪽)·`LAM` 13회가 전부 2–6쪽에 있고 §5(식별성)·§6(결과)·
 §7(결론) 에는 한 번도 안 나온다** (`[재현]` 하이픈 결합 후 전수, 이 위키가 독립으로
 두 번 셈). 즉 **모드를 정의만 하고 식별성 분석에 넣지 않는다.** 이것이 논지가
 무너지지 않고 **좁혀지는** 이유다 — 상세는 Counter-argument (f).
@@ -101,7 +103,7 @@ targetVenue: 다음 연구세미나 발표 도입부 + degradation-degeneracy �
 > 정규화 전에는 **전부 0회로 보인다.** 위 13행 중 `identifiab*` 를 0 으로 적은
 > 행들은 이 함정을 통과했는지 **아직 감사받지 않았다.**
 
-`[해석]` 마지막 두 줄이 결정적이다. **Lin(`identifiab*` 26 / `nullspace` 0)과
+`[해석]` Lin · Schaeffer 두 줄이 결정적이다. **Lin(`identifiab*` 26 / `nullspace` 0)과
 Schaeffer(`nullspace` 69 / `identifiab*` 0)는 같은 수학적 대상을 다루면서 서로를
 인용하지 않는다.** 침묵은 무지가 아니라 **어휘 분단**이다. 그리고 분단이 있는 한
 어느 쪽도 상대의 도구를 자기 문제에 겨누지 못한다.
@@ -111,11 +113,12 @@ Schaeffer(`nullspace` 69 / `identifiab*` 0)는 같은 수학적 대상을 다루
 셋이 같은 대상을 서로 다른 정밀도로 적는다.
 
 - **Dubarry 2012** — 식 (8') 안에 특수 경우 하나:
-  `{LAM_liNE = x} ≡ {LAM_deNE = x, LLI = LR·x}`.
+  `{LAM_liNE = x} ≡ {LAM_deNE = x, LLI = LR·x}` (`[해석]` 식 (5)·(8') 에서 우리가
+  끌어낸 꼴 — 원문은 이 동치를 적지 않는다).
 - **Birkl 2017** — `[인쇄]` 산문으로 "LLI + LAM_NE,de 조합이 같은 양의 LAM_NE,li 와
   **같은 OCV 시그니처**를 낸다". 정량 없음.
 - **Marongiu 2016** — 식 (2)–(5) 로 **모드 5개 → 창 좌표 4개, 등식 제약 0개**.
-  그리고 `[인쇄]` "the obtained results are **completely comparable** … therefore
+  그리고 `[인쇄]` "the obtained results are **completely comparable** … Therefore, …
   only the LAM_Ne,De is used" 로 **축퇴를 근거로 파라미터를 죽인다.**
 
 셋 중 아무도 null 을 풀지 않았다. [[halfcell-window-parametrization-lineage]] 이
@@ -152,8 +155,8 @@ Lin & Khoo 2024 §2.3: SOC 정규화 OCV 형상은 `(1−LLI):(1−LAM_NE):(1−
 (`nullspace.py:199`, **논문에 안 실리고 코드에만 있다**)까지 있다.
 
 `[인쇄]` 그리고 저자가 그 그림을 시도했다 포기한 주석이 노트북에 남아 있다 —
-"959차원 직교 단위벡터는 시각화도 해석도 어렵다". **실패 원인은 차원이지 발상이
-아니다.** 우리 null 은 Lin 덕분에 **1차원이고 닫힌 형태**다. 장애가 없다.
+"orthogonal unit vectors which can be difficult to visualize (and interpret)". 그 null 은
+`[재현]` 959차원이고 `[해석]` **실패 원인은 차원이지 발상이 아니다.** 우리 null 은 Lin 덕분에 **1차원이고 닫힌 형태**다. 장애가 없다.
 
 ### 5. 그래서 우리가 겨눴고, 두 가지가 나왔다
 
@@ -187,12 +190,12 @@ pristine 보다 오히려 가깝다. 정본 `mode-observability/results/phase1h/
 
 Marongiu 2016 이 관측을 하나로 줄인 채 **초기값만** 10 % → 0 % 로 바꾼다:
 오차 **6.38 → 14.46 %**(충전) · **4.33 → 12.51 %**(방전). `[인쇄]` 저자 설명 —
-"the smaller initial value **which is kept for the final calculation** … due to the
+"the smaller initial value … **which is kept for the final calculation** … due to the
 **lack of information to track this mechanism**."
 
 이것이 Schaeffer 의 "축퇴 방향 위의 값은 데이터가 아니라 정칙화가 정한다" 의
 **야생 실측**이고, 이 계보에서 **관측 개수를 통제한 대조군과 함께** 나온 유일한
-사례다. 동시에 §5 계산이 **총용량은 두 null 위에서 정확히 불변**임을 보이므로 —
+사례다. 동시에 Marongiu 요약본 §5 의 우리 계산이 **총용량은 두 null 위에서 정확히 불변**임을 보이므로 —
 **"용량이 1 % 로 맞으니 방법이 옳다" 는 추론은 원리적으로 성립하지 않는다.**
 
 `[해석]` 이것이 이 논지의 실무적 요점이다. **성공 지표와 유일성은 직교할 수
@@ -235,13 +238,13 @@ Marongiu 2016 이 관측을 하나로 줄인 채 **초기값만** 10 % → 0 % �
 OCP 곡선만 바꿔** 넣는다 (pristine ↔ 해당 열화 상태에서 실제로 측정한 것
 ↔ blend 모델 합성):
 
-| | LAM_an | LAM_cat | LLI | OCV RMSE | 제한 전극 |
+| | LAM_an | LAM_cat | LLI | OCV RMSE | 100 % SOC 제한 전극 |
 |---|---|---|---|---|---|
 | pristine 곡선 | `[인쇄]` **15.5 %** | `[도표]` ≈2.3 % | `[도표]` ≈13.2 % | **9.9 mV** | 음극 |
 | aged 곡선 | `[도표]` ≈13.0 % | `[도표]` ≈5.3 % | `[도표]` ≈14.2 % | **9.6 mV** | 양극 |
 | blend 모델 | `[인쇄]` **13.1 %** | `[도표]` ≈6.5 % | `[도표]` ≈14.2 % | **8.2 mV** | 양극 |
 
-`[해석]` **적합도 1.7 mV 안에서 모드가 2~4 pp 움직이고 정성적 결론이 뒤집힌다.**
+`[해석]` **적합도 1.7 mV 안에서 모드가 1~4 pp 움직이고 정성적 결론이 뒤집힌다.**
 그리고 원전은 `identifiability`·`degeneracy`·`parameter correlation`·
 `confidence region` 을 **한 번도 쓰지 않는다** — §2 의 "인쇄됐으나 계산되지
 않았다" 패턴의 **네 번째** 사례이며, 이번에는 인쇄된 문장이 특히 명시적이다
@@ -283,7 +286,7 @@ LAM_PE 가 무시할 만한지는 더 봐야 한다" 고만 유보한다. **이 
 
 Sun, Xiong, Wang, Li, Sun 2025 (*J. Energy Chem.* 107, 894 — `raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md`)
 는 이 계보의 분해를 **ML 의 정답 축**으로 쓴다. 신품 1/20 C 코인셀 OCP 를 고정하고 **1–2 C 사이클 CC 충전 곡선**에
-`p0, n0, Q_PE, Q_NE` + 상수 `R` 을 PSO 로 맞춘 값이 "ground truth" 이고, 그 위에서 EIS → 모드 DNN 의 "RMSE < 3 %" 를
+`p0, n0, Q_PE, Q_NE` + 상수 `R` 을 PSO 로 맞춘 값이 "ground truth" 이고, 그 위에서 EIS → 모드 DNN 의 "RMSE < 3 %"(LLI · LAM_PE — LAM_NE 는 "< 4 %")를
 보고한다. Navidi 2024 에 이어 **두 번째로 같은 구조**다 ([[piml-physics-injection-points]] ⑥).
 
 `[해석]` 이 형태가 논지에 주는 것은 셋이다.
@@ -315,8 +318,8 @@ Oney et al. 2025 (*Adv. Energy Mater.* 15, e02032 — `raw/papers/oney2025_dead-
 2. **라벨이 전류의 함수다.** 같은 전극의 비활성 분율이 C/5 → C/2–C 에서 +10 %p(셀 둘) — 이 계보의 "LAM_NE" 는 점검
    전류를 붙이지 않으면 정의가 닫히지 않는다([[thermo-kinetic-loss-partition]] 함정 6). 유일성을 잴 때도 **어느 전류의
    LAM_NE 인가**를 먼저 고정해야 한다 — 우리 격자(0.05C 한 점 · 율속 무관 LAM)가 그 고정의 한 극단이다.
-3. **li/de 축퇴를 OCV 밖에서 처음 가른다.** 표 1 의 상 조성(Gr ↔ stage 1 · 2/2L · 3)이 Birkl 이 "cannot be uniquely
-   identified" 라 한 li/de 몫을 직접 준다(z_eff ≈0.2 `[재현·가정]` — [[birkl-ocv-degradation-diagnostic]] 2026-10-02 절).
+3. **li/de 축퇴를 OCV 밖에서 처음 가른다.** 표 1 의 상 조성(Gr ↔ stage 1 · 2/2L · 3)이 Birkl 이 "can therefore not be
+   uniquely identified" 라 한 li/de 몫을 직접 준다(z_eff ≈0.2 `[재현·가정]` — [[birkl-ocv-degradation-diagnostic]] 2026-10-02 절).
    §9(Cui 2026)의 "축퇴는 재료 측정이 대신 풀었다" 와 같은 방향이고, 이번엔 저자가 그것을 Li 량으로 환산하지 않아
    **풀린 것을 쓰지 않은** 형태다.
 
@@ -332,7 +335,7 @@ Cui 는 DVA 적합의 메커니즘 귀속을 **해체 전극의 독립 half-cell
 아니다. Cui 도 `Q_PE, Q_NE, Q_Li` 가 유일하게 결정되는지는 묻지 않는다.
 
 **(b) Lin 은 자기 범위를 명시적으로 한정했다.** `[인쇄]` 세 곳에서 "only concerns
-… **locally**" · "global identifiability … **more sophisticated techniques are
+… **locally**" · "global identifiability, **more sophisticated techniques … are
 needed**" · "we will report our findings in **future work**". 안 한 것을 못 한
 것으로 읽으면 부당하다. → **동의한다.** 이 논지는 "게을렀다" 가 아니라 **"분단이
 있어 도구가 건너가지 못했다"** 이다. Lin 이 안 그린 그림의 기계가 같은 해에 나온
@@ -367,8 +370,8 @@ Zhang 의 "두 주파수") 유일성이 다시 필요해진다. 논지의 사정
 정본은 `mode-observability/results/phase1e/`.)
 
 **(e) 관측을 늘리면 갈린다는 반론.** → 두 방향에서 약해졌다. Lin 의 2 자유도
-정리는 **같은 정규화 곡선에서 파생된 관측이 rank 를 못 늘린다**고 하고(PVS 가
-사정권 안), Marongiu 는 **상관된 관측을 더하면 지형이 나빠진다**는 것을 실측했다
+정리에서 **같은 정규화 곡선에서 파생된 관측이 rank 를 못 늘린다**는 것이 따라
+나오고(`[해석]` — Lin 이 적은 말은 아니다 · PVS 가 사정권 안), Marongiu 는 **상관된 관측을 더하면 지형이 나빠진다**는 것을 실측했다
 (평탄역 3개 0.98 % > 2개 0.78 %). 다만 **SEV 는 동역학 축이라 두 논거의 사정권
 밖**이다 — 그쪽은 열려 있다.
 
@@ -443,6 +446,10 @@ any correlation**." 나아가 식 (26) `σ_y·∂U_p/∂y|_{y₁₀₀} = σ_x·
 
 > ## ⚠ 철회 (2026-09-04, 같은 날) — 여기 있던 "본문이 자기 그림과 어긋난다" 는 **틀렸다**
 >
+> **[2026-12-24 재대조 — 이 철회는 절반만 맞다]** `fig_7.png` 를 다시 재니 `C_p` 가 든 두
+> 패널은 **무제약(파랑) 타원도 기울어 있다** (ρ ≈ −0.34 · ≈ +0.21). 아래 표의 두 칸을 고쳤다.
+> 원전 문장은 `y₁₀₀` 이 든 두 쌍에서만 그림과 맞는다. 그때의 기록은 그대로 남긴다.
+>
 > 원래 이 자리에 **"`(e_Cp, e_x₁₀₀)` 패널은 다른 전극 쌍인데도 타원이 기울어
 > 있으므로 본문이 자기 그림에 반박당한다"** 고 적었다. **철회한다. 원전이 옳고
 > 내가 틀렸다.**
@@ -457,27 +464,28 @@ any correlation**." 나아가 식 (26) `σ_y·∂U_p/∂y|_{y₁₀₀} = σ_x·
 > 있으므로 그 기울기 `m` 에 반폭비를 곱하면 `ρ = m·(h_x/h_y)` 다. 축 눈금 환산이
 > 소거되고 표집 편향에도 강하다. 각 행에 두 갈래가 있는지로 **가림도 검사**했다.
 >
-> **다시 잰 결과 — 원전 문장은 정확하다** (파랑 = 무제약, 원전 문장의 대상):
+> **다시 잰 결과 — 원전 문장은 정확하다** (파랑 = 무제약, 원전 문장의 대상 · 2026-12-24: `C_p` 두 칸은 고친 값이고, 그 두 칸에서는 정확하지 않다):
 >
 > | 패널 | 종류 | 무제약 ρ | 닫힘 |
 > |---|---|---:|---:|
 > | `(e_y₁₀₀, e_Cp)` | **같은 전극 PE** | **+0.644** | 100 % |
 > | `(e_y₁₀₀, e_x₁₀₀)` | 다른 전극 | +0.013 | 100 % |
 > | `(e_y₁₀₀, e_Cn)` | 다른 전극 | −0.075 | 100 % |
-> | `(e_Cp, e_x₁₀₀)` | 다른 전극 | **+0.060** | 97 % |
-> | `(e_Cp, e_Cn)` | 다른 전극 | −0.039 | 99 % |
+> | `(e_Cp, e_x₁₀₀)` | 다른 전극 | ~~+0.060~~ → **≈ −0.34** (2026-12-24) | 97 % |
+> | `(e_Cp, e_Cn)` | 다른 전극 | ~~−0.039~~ → **≈ +0.21** (2026-12-24) | 99 % |
 > | `(e_x₁₀₀, e_Cn)` | 같은 전극 NE | *가림 — 측정 불가* | 0 % |
 >
-> **다른 전극 네 쌍이 전부 \|ρ\| < 0.08 이고 같은 전극 쌍만 +0.644 다.**
+> ~~**다른 전극 네 쌍이 전부 \|ρ\| < 0.08 이고 같은 전극 쌍만 +0.644 다.**~~ → (2026-12-24)
+> **\|ρ\| < 0.08 은 `y₁₀₀` 이 든 두 쌍뿐이고, `C_p` 가 든 두 쌍은 ≈ −0.34 · ≈ +0.21 이다.**
 > `[인쇄]` "the parameters from the different electrodes do not show any
-> correlation" — **맞는 문장이었다.**
+> correlation" — **맞는 문장이었다** (2026-12-24: 네 쌍 가운데 `y₁₀₀` 이 든 두 쌍에서만).
 >
 > **교훈**: 나는 에이전트 보고를 "독립 검증했다" 고 적었지만, 실제로 한 것은
 > **같은 결론을 더 나쁜 방법으로 재확인한 것**이었다. 확대 육안과 화소 공분산은
 > 서로 독립이 아니었다 — 둘 다 **파랑과 노랑을 구분하지 못했다.** 검증은
 > **다른 방법**이어야 하고, **가림·편향 같은 실패모드를 스스로 검사**해야 한다.
 
-**★ 그러나 같은 그림에서 진짜 발견이 나왔다 — 제약이 만드는 축퇴가 보인다**
+**★ 그러나 같은 그림에서 진짜 발견이 나왔다 — 제약이 키우는 전극 간 상관이 보인다**
 (`[재현]` 위와 같은 방법, 노랑=제약 타원):
 
 | 패널 | 종류 | **제약 ρ** |
@@ -486,7 +494,8 @@ any correlation**." 나아가 식 (26) `σ_y·∂U_p/∂y|_{y₁₀₀} = σ_x·
 | `(e_Cp, e_Cn)` | 다른 전극 | **+0.350** |
 | `(e_x₁₀₀, e_Cn)` | 같은 전극 NE | **−0.953** |
 
-`[해석]` **무제약에서 0 이던 전극 간 상관이 제약을 걸면 −0.47 로 살아난다.**
+`[해석]` **무제약에서 ≈ −0.34 이던 전극 간 상관이 제약을 걸면 −0.47 로 커진다** (2026-12-24
+고침 — 전에는 "0 이던 … 살아난다").
 이것은 원전이 **스스로 예고한** 바다 — `[인쇄]` p.7(3382): "The voltage constraint
 **ties the upper utilization ranges of each electrode** (`y₁₀₀` and `x₁₀₀`), which
 provides the **parameter dependency between the positive and negative
@@ -563,7 +572,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    `LAM_PE` 열에서만 6배 튄 이유다. 셀 창으로 재정규화한 무전류 판(D)은 재구성
    오차가 **475 → 54 mV** 로 떨어지고 남는 18.7 mV 는 **288점 전부 한쪽 부호** —
    과전압의 서명이지 좌표 오차가 아니다. 그 판의 각이 **12.54°** 이고 시뮬 원본
-   12.04° 와 **0.50°** 차이다.
+   12.04° 와 **0.50°** 차이다 (단 Phase 1k 소급 경고 — 시뮬 ↔ 창 대수처럼 층을 건너는 비교는 약하다).
    `[해석]` **그래서 문장이 올라간다: "12° 는 모드→곡선 경로의 동역학과 무관"
    → "12° 는 전류와 무관하다."** Phase 1g 가 스스로 붙였던 경계 ①을 철회했다.
    **남은 물음**: 음극 제한과 "양극이 전극의 2/3 만 쓴다" 는 비대칭 중 어느 쪽 몫인가.
@@ -652,7 +661,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    (전압은 1.25배). σ_min 이득 **+103.7 %** (컷오프 등식은 +3~6 %, **20배 차이**).
    `[해석]` **왜 통하는지도 나왔다** — 전압은 음극의 `(1,1,1)` 응답을 **양극의 반대
    응답으로 거의 상쇄**해 못 보고, 팽창은 음극만 크게 반영해 그 상쇄를 깬다.
-   실제로 `[y;z]` 를 균형 있게 섞으면 각이 **4.20°** 로 다시 눈이 먼다.
+   실제로 `[y;z]` 를 통째로 합치면 각이 **4.20°** 로 다시 눈이 먼다(균형 혼합 θ = 45° 는 **1.27°**).
    Gr+Si 음극은 팽창이 압도적으로 음극 지배(Si ~300 % · 흑연 ~10 % vs NMC 수 %)라
    **현실이 좋은 쪽**이다.
    **경계**: 이득 +103.7 % 는 가중에 매인 수이고(우리는 `σ_팽창` 을 모른다 — Mohtat 도
@@ -660,7 +669,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    한정된다 — Si 의 큰 이력은 사정권 밖이다. 정본 `results/phase1l/`.
 
 9. **그래서 이 논지의 실무적 결론이 하나로 모인다 (2026-09-04).** 이 계보의 세 처방
-   중 **둘은 우리 격자에서 기각됐고**(등식 — Phase 1e·1h·1i / 0-고정 — Marongiu 자신의
+   중 **둘은 기각됐고**(등식 — 우리 격자 Phase 1e·1h·1i / 0-고정 — Marongiu 자신의
    실측), **남은 하나가 유일하게 통한다**(센서 추가 — Phase 1l). `[해석]` "아무도
    모드 좌표에서 재지 않았다" 는 침묵의 대가가 바로 여기다 — **재 보지 않으면 셋 중
    어느 것이 통하는지 고를 수 없다.**
@@ -668,7 +677,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
 ## 불확실성 (Bias Check)
 
 `confidence: high` 는 **어휘 전수와 null 계산**에 대한 것이지 "그러므로 22p 가
-축퇴다" 에 대한 것이 아니다. 이 문서가 스스로 의심하는 자리 넷:
+축퇴다" 에 대한 것이 아니다. 이 문서가 스스로 의심하는 자리 여섯:
 
 1. **선택 편향.** 13편은 우리가 고른 것이 아니라 **사용자가 준 것**이고, 주제가
    이미 "열화 모드 진단" 으로 좁다. `identifiab*` 를 쓰는 문헌이 시스템 생물학·
@@ -680,8 +689,8 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    1쪽 좌하단에 인쇄된 값으로 대조). **자기의심이 지목한 반례가 실재했고, Thesis 를
    좁혔다** (Counter-argument (f)). 이 항목은 이제 편향의 *증거*가 아니라 **자기의심이
    실제로 작동한 사례**로 남긴다.
-   **남은 편향은 그대로다**: 17편은 여전히 우리가 고른 것이 아니라 사용자가 준 것이고,
-   Mohtat 이 인용한 **[15] Lee 2020**(*IEEE TII* 16(5), 3376) 은 아직 미독이다.
+   **남은 편향은 그대로다**: 17편(2026-09-11 셈)은 여전히 우리가 고른 것이 아니라 사용자가 준 것이다.
+   Lin 이 인용한 **[15] Lee 2020**(*IEEE TII* 16(5), 3376) 은 같은 날 읽었다 (반론 (g)).
    그리고 이번 한 편이 논지를 좁혔다는 사실 자체가, **아직 안 읽은 편이 더 좁힐 수
    있음**을 말한다.
 2. **어휘 전수는 문자열 검사다.** Cui 가 `LLI`·`LAM` 을 안 쓰고 `Q_Li`·`Q_PE` 를
@@ -696,10 +705,10 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
    1–3 mV 였다.
 4. **논지가 우리에게 유리한 방향이다.** "아무도 안 쟀다 → 우리가 잰다" 는 이
    프로젝트의 존재 이유와 일치하므로, 반대 증거를 덜 찾았을 수 있다.
-   Counter-arguments (a)~(f) 를 **삭제하지 않고 보존**하는 이유이고, 특히 (d) 는
+   Counter-arguments (a)~(h) 를 **삭제하지 않고 보존**하는 이유이고, 특히 (d) 는
    **우리 측정이 이 계보의 통념을 반증한** 사례라 논지를 좁히는 데 썼다.
    `[2026-09-04]` (f) 가 그 편향의 **가장 큰 실물 사례**다 — 원전을 못 구했다는
-   이유로 여덟 달치 논지가 **틀린 문장 위에** 서 있었다. 구하자마자 무너진 성분이
+   이유로 전날 세운 논지가 **틀린 문장 위에** 서 있었다. 구하자마자 무너진 성분이
    둘이다. **논지의 강도는 읽은 편 수가 아니라 못 읽은 편 수가 정한다.**
 
 5. **어휘 전수의 기계적 결함이 감사되지 않았다 (2026-09-04 신설).** 조판 PDF 의
@@ -720,12 +729,14 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
 6. **★ 그림에서 읽은 것을 "검증했다" 고 적은 사례가 하나 있었다 (2026-09-04 신설).**
    Lee 2020 Fig. 7 에서 **"본문이 자기 그림과 어긋난다"** 는 발견을 이 문서에
    올렸다가 같은 날 **철회했다** (반론 (g) 의 철회 상자). 원전이 옳았다.
+   `[2026-12-24 재대조]` 그 철회도 절반은 틀렸다 — 무제약(파랑) 타원은 `C_p` 가 든 두 패널에서
+   실제로 기울어 있다 (ρ ≈ −0.34 · ≈ +0.21). 원전 문장은 `y₁₀₀` 이 든 두 쌍에서만 맞다.
 
    `[해석]` **실패의 구조가 중요하다.** 나는 하위 에이전트의 보고를 "독립 검증"
    했다고 적었지만, 실제로 한 것은 **같은 결론을 더 나쁜 방법으로 재확인한 것**
    이었다. 확대 육안과 화소 공분산은 서로 독립이 아니었다 — **둘 다 무제약(파랑)
    타원과 제약(노랑) 타원을 구분하지 못했다.** 두 곡선이 거의 겹쳐 있었고, 내가
-   기울기를 읽은 것은 **원전이 식 (26) 으로 스스로 예고한** 제약 쪽 결합이었다.
+   기울기를 읽은 것은 **원전이 식 (26) 으로 스스로 예고한** 제약 쪽 결합이었다 (2026-12-24: 파랑도 기울어 있어 이 설명은 반만 맞다).
 
    **이 문서에 적용할 규칙 셋**:
    (a) **그림에서 읽은 값은 무엇이 무엇을 가리는지 먼저 확인한다.** 이번에 쓴
