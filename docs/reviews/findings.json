@@ -31986,6 +31986,76 @@
    "decision_note": "고치지 않고 한계로 적음 — 등록 판독에서는 허용폭 인자를 생략한다 · 따로 견줄 때는 정확한 분수로 건넨다 (Codex 권고 문안) · 봉인 기록에 같이 적는다"
   },
   {
+   "id": "R48C-P101",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P101)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8: 접촉 원이 그 면 밖에 있는데 몫이 0 이 아니라 1e-18 쯤으로 나와 '붙은 면' 에 섞인다 → 붙은 면의 넓이 가중 p10 이 거의 0 으로 바뀔 수 있다",
+   "note": "부호 있는 부채꼴의 합에서 상쇄 잔차가 남음 (req04_v8_faces.circle_inside) · Codex 의 작은 배열: 강도 p10 3.354 MPa → 6e-16 · 본 세션이 같은 스크립트로 재현 · 등록 크기 연습 침대에서 센 것: 9 · 90 MPa 0 면 · 390 MPa 89 면 = 붙은 넓이의 0.142 % (p10 을 바꿀 크기는 아니다)"
+  },
+  {
+   "id": "R48C-P102",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P102)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8: 유지의 압력을 유효숫자 15 자리로 적어, 한계 ±1 % 를 1e-15 쯤 넘은 침대가 판정기에서 받음이 된다",
+   "note": "생산자는 원값으로 거짓, 판정기는 TSV 로 참 · 아주 좁은 경계의 일 (연습 침대의 유지는 한계의 절반 안) · 고침 = 왕복되는 자릿수로 적고 두 쪽이 같은 식을 쓴다"
+  },
+  {
+   "id": "R48C-P103",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P103)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8 넘김 글: 몫 0 인 면을 모두 '실제로 떨어져 있다 · 기공' 으로 읽게 적었다 — 힘이나 넓이가 0 인 맞닿은 쌍도 섞인다",
+   "note": "연습 침대에서 센 것: 안쪽의 몫 0 인 면 가운데 맞닿은 것 = 9 MPa 14 / 7,754 · 90 MPa 27 / 5,879 · 390 MPa 67 / 2,483"
+  },
+  {
+   "id": "R48C-P104",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P104)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8 넘김 글: 원판 식이 맞지 않는 면이 강한 쪽 (p90) 에 몰려 약한 쪽에는 영향이 작다고 적었다 — 약한 쪽에 들 수 있다",
+   "note": "Codex 의 배열에서 넓은 네 면이 p10 을 정함 · 넓은 접촉은 세기 T(a) 가 작다"
+  },
+  {
+   "id": "R48C-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P201)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8: 추가 압력 (30 · 200 · 300) 의 줄은 넓은 쌍이 많아도 n_reference_only 가 0 이고, 요약에 참고 줄이 섞인다는 말이 없다",
+   "note": "사유는 줄마다 붙는다 · 등록 압력의 판정에는 영향 없음"
+  },
+  {
+   "id": "R48C-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P202)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8: 수 기준의 에너지 분위 세 열이 표에 없다 (등록은 몫 · 에너지 · 세기 모두 두 기준이라 읽힌다)",
+   "note": "W × 수 기준 몫으로 되찾을 수 있다"
+  },
+  {
+   "id": "R48C-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P203)",
+   "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
+   "title": "펠릿 v8 수집: 묶는 도중에 끊기면 남은 임시 폴더 때문에 다시 묶기가 거부된다",
+   "note": "침대 손실이나 잘못된 표는 없음"
+  },
+  {
    "id": "CA29-01",
    "severity": "P2",
    "status": "verified",
