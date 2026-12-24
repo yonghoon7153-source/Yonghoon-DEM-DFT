@@ -4175,3 +4175,14 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - [[pvs-sev-degradation-mode-features]] — 세미나 · 전사 · 논문 요약본과 대조 60건, 고침 4 (Su 2024 는 SEV 에 불리한 근거로 못 쓴다 · 3배 변동은 SOH 만의 함수가 아니라는 실측까지). 2026-11-06 절은 원자료를 저장소에 두지 않기로 해 대조할 raw 가 없다 → `unverified` 유지.
 - 같은 실수가 있던 이웃 쪽 넷의 여섯 줄 ([[pvs-sev-lli-lampe-separability]] 셋 · [[mode-identifiability-unmeasured-lineage]] · [[assb-li-in-reference-potential-window]] · [[assb-contact-loss-vs-lampe]]) 도 고쳤다 — 아직 대조가 끝나지 않은 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
 - 같이 고친 것: `wiki/index.md` 두 줄 (표준 4분류의 서술 · DRT 체크리스트 C1–C8 과 Q4 의 편수). `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 반쪽전지 창 좌표 · 축퇴 · 근최적 폭 5쪽 — raw 와 대조해 3쪽 `verified` (고침 44 · 이웃 쪽 9)
+- 여섯째로 끝난 묶음 (대조 약 714건 — 문장과 표 칸으로 센 대략값). 대조한 것은 raw 요약본 · `mode-observability` 의 Phase 기록 · 정본 RESULTS · 철회 원장 · 코드다 — 논문 PDF 와의 대조가 아니다.
+- [[halfcell-window-parametrization-lineage]] — raw 16편 · Phase 1d–1n 기록과 대조 약 265건, 고침 14 (`n₂` 산문의 LLI 부호가 반대였다 — 벡터 식은 맞다 · Khalik 의 22 는 매개변수 수이고 다중 시작은 50회 · 도함수 식은 Navidi 2024 와 Li 2026 이 인쇄한다).
+- [[fitting-degeneracy]] — raw 14편 · 정본 RESULTS · 철회 원장과 대조 약 185건, 고침 16 ('다봉은 좋은 초기값으로 사라진다' 는 측정된 적이 없다 · flat valley 는 '직접 증거' 가 아니라 '실용적 신호' · `n₂` 는 네 창 좌표를 함께 민다). 원자료가 없는 세미나 문장 하나가 남아 `unverified`.
+- [[halfcell-ocp-shape-invariance]] — raw 9편 · 코드와 대조 약 140건, 고침 8 ('이상적 조건의 하한' → '값' · 12 mV 폭의 정본 자리 · LAM_cat 칸). 원자료가 저장소에 없는 세미나 관측 여섯이 남아 `unverified`.
+- [[np-lip-ocv-reparametrization]] — raw 7편 · Phase 1c–1k 기록과 대조 약 88건, 고침 5 (Lin Fig. 9 의 결론은 LFP 셀 한정 · 인용문 둘 · 무전류 계산은 Phase 1j 가 이미 했다).
+- [[near-optimal-set-width-measurement]] — 인계문 · 코드 · 정본 RESULTS 와 대조 36건, 고침 1 (`hessian.py` docstring 인용 문구).
+- **바로잡음 — 2026-09-10 Schmitt 2022 항목의 '우리가 재는 축퇴는 이상적 조건의 하한':** 우리 원장이 17차에 철회한 주장 (`SYNTHETIC_IS_LOWER_BOUND`) 을 다시 적은 것이다 — '값' 으로 읽는다. 같은 말이 남아 있던 이웃 쪽 ([[pocv-nonequilibrium-mode-bias]] · [[degradation-degeneracy]] · [[22p-physics-or-degeneracy]]) 도 고쳤다.
+- 같이 고친 이웃 쪽: [[mode-identifiability-unmeasured-lineage]] 두 줄 (`n₁` 의 계수 · 프레임을 명시한 편) · [[assb-contact-loss-vs-lampe]] 두 줄 (ΔS 는 SOC 축 적분이 아니라 곡선 평균을 눈으로 읽은 값).
+- 고치지 않고 적어 둔 것 (쪽 밖): `degradation-degeneracy/src/scoring.py` 의 주석과 해석 문자열에 철회된 표현이 남아 있다 (코드라 손대지 않음 — RUN_SCOPE). `explored` 는 건드리지 않았다.

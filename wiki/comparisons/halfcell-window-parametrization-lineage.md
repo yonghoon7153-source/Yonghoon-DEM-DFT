@@ -2,13 +2,15 @@
 title: 반쪽전지 창 매개화 계보 비교 (자유도와 제약)
 description: "같은 4개 창 좌표를 무엇으로 매개화하고 여분을 어떻게 죽이는가 — Dubarry 2012 부터 우리 파이프라인까지"
 created: 2026-09-03
-updated: 2026-10-06
+updated: 2026-12-24
 type: comparison
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/khalik2021_dfn-grouping-sensitivity-parameter-estimation.md, raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/navidi2024_piml-degradation-diagnostics-comparison.md, raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/lee2020_estimation-error-bound-limited-data-window.md, raw/papers/wang2025_aging-induced-rate-independent-li-plating.md, raw/papers/cui2026_direct-diagnosis-lfp-degradation-modes.md, raw/transcripts/2026-09-14-bms-handoff-width-and-wiki-candidates.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: theoretical
 evidenceScope: multi-source-primary
 ---
@@ -22,7 +24,7 @@ evidenceScope: multi-source-primary
 공유한다. 그런데 **창 좌표는 어디서나 4개**다: 전극 2개 × (폭, 위치).
 갈리는 것은 **그 4개를 무엇으로 매개화하고, 남는 여분을 어떻게 죽이느냐**다.
 
-이 페이지가 그 축 하나로 여섯 문헌 + 우리 것을 나란히 놓는다.
+이 페이지가 그 축 하나로 아래 표의 문헌들과 우리 것을 나란히 놓는다.
 [[fitting-degeneracy]] 가 "우리가 본 축퇴의 일부가 좌표 선택에서 오는가" 를
 물을 때 봐야 할 표이고, [[np-lip-ocv-reparametrization]] 이 비판하는
 `[인쇄]` "non-independent parameters, of which the **redundancy** complicates
@@ -42,9 +44,9 @@ their estimation" 의 구체적 목록이다.
 | [[np-lip-ocv-reparametrization]] (Lin 2024) | `r_N/P`, `z₀⁺` | **2** | 0 | **재매개화로 애초에 안 만든다** | SOC 정규화 OCV **형상** |
 | Navidi 2024 (부록 A1) | `m_p, δ_p, m_n, δ_n` | **4** | **0** | 여분 없음 (전단사) | full-cell 전압 곡선 |
 | **Schmitt 2022 (2026-09-10 추가)** | `α_cat, β_cat, α_an, β_an` **+ `γ_Si`** | **5** | **0** (단 `β<0` 부호 제약) | **여분을 죽이지 않고 늘린다** — 다섯째는 창이 아니라 **반쪽전지 곡선의 모양**을 매개화 | full-cell C/30 충전 곡선의 **DV** |
-| **Wang (Xiong) 2025 (2026-09-11 추가)** | `K_NE, K_PE, S_NE, S_PE` **+ 음극 구간별 `K_NE1..K_NE5`** | **8** | **0** | **여분을 늘린다 (+4)** — 음극 곡선을 DV 극값 4개로 5 구간으로 잘라 구간마다 가로 스케일 (구간 ⑤ = 0 V 이하 도금 구간). GA 적합, 검증은 RMSE < 10 mV 뿐 | full-cell 0.05 C 의사-OCV 충전 곡선 (LFP/graphite) |
+| **Wang (Xiong) 2025 (2026-09-11 추가)** | `K_PE, S_NE, S_PE` **+ 음극 구간별 `K_NE1..K_NE5`** (`K_NE` 하나를 다섯으로 나눈다) | **8** | **0** | **여분을 늘린다 (+4)** — 음극 곡선을 DV 극값 4개로 5 구간으로 잘라 구간마다 가로 스케일 (구간 ⑤ = 0 V 이하 도금 구간). GA 적합, 검증은 RMSE < 10 mV 뿐 | full-cell 0.05 C 의사-OCV 충전 곡선 (LFP/graphite) |
 | **Cui 2026 (2026-09-11 추가)** | `X1 = C_APE, X2 = C_ANE, X3 = LAM_liNE − LAM_dePE + LLI, X4`(방전 종료 음극 리튬화도) | **4** | **0** — 단 **재조합**: 7 물리량 → 4 (`[인쇄]` "To obtain unique parameter results, the variables in Eq. (1) need to be recombined") | **줄였다가 다시 늘린다** — 사전믿음 등식(입자 파괴 확률 균일 → 격리분 리튬화도 = 순환 구간 중점, 식 9)으로 4 → 7 (li/de 분할) | full-cell C/25 **방전** 의사-OCV (LFP/graphite 20 Ah) + 재료 라벨(코인셀·XRD) |
-| **Sun (Xiong) 2025 (2026-10-02 추가)** | `p0, n0, Q_PE, Q_NE` **+ 상수 `R`** | **5** | **0** | 창 4 는 여분 없음 — 다섯째는 창이 아니라 **동역학 한 칸**(전 SOC · 전 노화에서 `IR` 일정). PSO(설정 미인쇄), 검증은 맞춤 RMSE 7.52 · 6.55 mV 뿐. 출력이 그대로 DNN 의 "ground truth" | **1–2 C 사이클 CC 충전 곡선**(pOCV 아님), 창 = 충전 시작 전압 → 4.2 V 컷오프 |
+| **Sun (Xiong) 2025 (2026-10-02 추가)** | `p0, n0, Q_PE, Q_NE` **+ 상수 `R`** | **5** | **0** | 창 4 는 여분 없음 — 다섯째는 창이 아니라 **동역학 한 칸**(곡선 하나의 전 SOC 에서 `IR` 일정 · `R` 은 노화 상태마다 다시 맞춘다). PSO(설정 미인쇄), 검증은 맞춤 RMSE 7.52 · 6.55 mV 뿐. 출력이 그대로 DNN 의 "ground truth" | **1–2 C 사이클 CC 충전 곡선**(pOCV 아님), 창 = 충전 시작 전압 → 4.2 V 컷오프 |
 | [[fused-lasso-feature-design-framework]] SI S11 | `β_c, β_a, Q_rem, V_shift` | **4** | 0 | 여분 없음 | C/20 RPT 곡선 |
 | **Khalik 2021 (2026-10-02 추가 · ⚠ 액체 DFN)** | `s_n,0%, s_n,100%, s_p,0%, s_p,100%` (+ Q 측정 · 전극 용량 = `3Q/Δs`) | **4** | **0** | 경우 1(셀 EMF 만): 음극 곡선(흑연)을 빌리고 양극을 `U_EMF + U_n` 으로 **정의** → 창 넷이 OCV 채널에서 **정의상 사라진다**(`[인쇄]` "the same EMF-SOC relation can be reached with any choice between 0 and 1") — 교환 전류의 SOC 모양(식 12b)으로만 추정 · 경우 2(분해 OCP): 측정 쌍을 셀 EMF 에 맞추는 창(방법 미인쇄 "minimized in some way") = 우리와 같은 연산 | 동적 전류 · 전압(DFN 적합) + 셀 EMF(측정법 미인쇄) |
 | **Li 2026 — REIL (2026-10-05 추가)** | `m_PE, m_NE, δ_PE, δ_NE` (Honkura 꼴 · Navidi 와 같은 좌표) | **4** | **0** — 끝점 전압은 등식이 아니라 **목적 (벌점)** `MSE_end` | 여분 없음 (전단사) · 공개 코드에 **부등식** `d_P − d_N ≥ 1e-4` (→ `LII < m_PE`) + 상자 (논문 미인쇄) · 목적 넷의 Pareto 에서 "balanced" 해 하나 | 완전지 저율 **충전** pOCV (LFP C/20 · LCO C/50) + dV/dQ (피크 · 전 곡선) |
@@ -185,7 +187,7 @@ cycling" → `x_crk = [min(x) + max(x)]/2` (식 9). 이 등식 하나로 OCV 가
 
 `[해석]` 순서가 특이하다: **먼저 줄이고**(7 물리량 → `X1–X4`, "unique parameter
 results") **다시 늘린다**(사전믿음으로 → 7). 늘린 쪽의 결과는 구성이다 —
-`LAM_liNE/LAM_NE ≈ 0.36` 은 순환 구간 `[0, 0.78]` 의 중점 0.39 다. 원문의 XRD 검증은
+`LAM_liNE/LAM_NE ≈ 0.36` 은 순환 구간 중점(신품 `[0, 0.78]` 의 0.39 → SOH 79.4 % 의 0.35)의 가중 평균이다. 원문의 XRD 검증은
 LAM_NE **총량**으로만 보정되므로 이 분할을 검증하지 못한다. 그리고 이 표의 **LFP 행
 셋**(Marongiu · Wang (Xiong) · Cui)이 공유하는 구조가 하나 더 드러난다: 평탄 양극 때문에
 양극 창 하단이 관측 창 밖이고, 그래서 `(X1, X3)` 곧 **LAM_PE ↔ LLI 가 `X1 − X3 = Q_EOC`
@@ -196,12 +198,12 @@ LAM_NE **총량**으로만 보정되므로 이 분할을 검증하지 못한다.
 
 Sun, Xiong, Wang, Li, Sun 2025 (`raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md` §4) 의 라벨 맞춤은 창 좌표는
 우리와 같은 넷(`p0, n0, Q_PE, Q_NE`)이고, 식 (2) `Ũ = E_PE(p) − E_NE(n) + IR` 로 **상수 저항 하나**를 더해 **1–2 C 사이클
-CC 충전 곡선**에 직접 맞춘다 (반쪽전지 OCP 는 신품 1/20 C 코인셀 한 번). 이 표의 다른 행은 전부 준평형 곡선(pOCV ·
+CC 충전 곡선**에 직접 맞춘다 (반쪽전지 OCP 는 신품 1/20 C 코인셀 한 번). 이 표의 다른 행은 Khalik 2021(동적 전류 · 전압)을 빼면 전부 준평형 곡선(pOCV ·
 C/20 · C/30)을 쓴다.
 
 `[해석]` 바뀌는 것은 둘이다 (둘 다 미측정 — 원문은 유일성 · 오차막대를 재지 않는다):
 
-1. **관측 창이 노화와 함께 움직인다** — 창의 시작은 직전 방전이 끝난 전압에서의 충전 시작점(`[도표]` 신품 1 C ≈3.29 V ·
+1. **관측 창이 노화와 함께 움직인다** — 창의 시작은 충전 시작 전압(`[도표]` 신품 1 C ≈3.29 V ·
    노화 1 C ≈3.62 V · 2 C ≈3.75–3.79 V), 끝은 `IR` 을 품은 4.2 V 컷오프다. 네 번째 축(관측 창의 위치, Lee 2020)이
    **설계가 아니라 노화의 함수**가 된다.
 2. **`R` 이 창 좌표와 같은 서명을 남길 수 있다** — `IR` 은 곡선 전체의 수직 이동이고, 양극 OCP 기울기가 창 안에서 완만하면
@@ -223,15 +225,15 @@ Khalik, Donkers, Sturm, Bergveld 2021 (`raw/papers/khalik2021_dfn-grouping-sensi
 | 창 넷의 OCV 정보 | **0** — 어느 창이든 EMF 정확 일치 | 측정 쌍 ↔ 셀 EMF 잔차를 줄이는 창(방법 미인쇄) |
 | 대가 (`[재현·벡터]` 그림 2) | 빌린 곡선의 형상 오차가 다른 전극 곡선으로 1:1 — `U_p` 에 +6 … +54 mV | 쌍 ↔ 셀 EMF 잔차 −9.5 … +13.5 mV |
 
-`[해석]` 이 표의 다른 행은 전부 두 곡선의 **형상을 고정**하고 창으로 맞춘다 — 경우 2 가 그것이고 우리 α·β 도 그것이다.
+`[해석]` 이 표의 다른 행은 형상 매개를 더한 셋(Schmitt · Wang (Xiong) · Asheruddin N)을 빼면 전부 두 곡선의 **형상을 고정**하고 창으로 맞춘다 — 경우 2 가 그것이고 우리 α·β 도 그것이다.
 경우 1 은 **한쪽 형상을 완전히 자유로 둔 극단**이다. [[np-lip-ocv-reparametrization]] 의 2 자유도 정리(형상 고정 → SOC
 정규화 OCV 모양이 두 비를 정한다)와 짝지으면, 형상을 고정하면 OCV 가 창의 두 조합을 정하고 한쪽 형상을 풀면 0 조합을
 정한다. 다섯 번째 축(Schmitt `γ_Si`)은 그 사이 — 형상을 한 매개변수만큼 연다. ⇒ **형상에 준 자유도만큼 OCV 채널의
 창 정보가 줄어든다**는 방향이 같은 구조다(`γ_Si ↓` ↔ `α_an ↓` 같은 서명 — [[halfcell-ocp-shape-invariance]]).
 
 창을 OCV 에서 못 얻은 대가가 이 편 그림에 있다(`[도표·벡터]`): 0 % 끝 둘(`s0,n` · `s0,p`)은 감도 순위 15–21 위라
-추정에서 빠져 범위 가운데(β 0.5)에 고정되고, 100 % 끝 둘은 6 · 11–12 위로 추정된다 · 실셀 Cell 1(경우 1)의 22 개 다중
-시작에서 창 넷 중 셋의 중앙값이 사전 범위 끝 · 합성 시험(같은 모형 · 무잡음)에 1.2 mV 모형 오차를 넣으면 `s_p,100%`
+추정에서 빠져 범위 가운데(β 0.5)에 고정되고, 100 % 끝 둘은 6 · 11–12 위로 추정된다 · 실셀 Cell 1(경우 1)의 22 개 매개변수 ·
+50 회 다중 시작에서 창 넷 중 셋의 중앙값이 사전 범위 끝 · 합성 시험(같은 모형 · 무잡음)에 1.2 mV 모형 오차를 넣으면 `s_p,100%`
 중앙값이 참 0.418 → 범위 하한 0.22. 이 표의 관측 열로 옮기면 — **창이 OCV 가 아니라 동적 전류 · 전압의 동역학 경로로만
 보이는 첫 행**이다.
 
@@ -255,7 +257,7 @@ Q_Ne,end   = N(1−c−d) − b          Q_Pe,end   = 1 − a − b − cN − l
 
 ```
 n₁ = ( −N ,  0 ,  0 , +1 , −1 )   ⟺  {LAM_Ne,Li=δ, LLI=l} ≡ {LAM_Ne,De=δ, LLI=l+Nδ}
-n₂ = ( +1 , −1 , +1 ,  0 ,  0 )   ⟺  LAM_Pe 를 li→de 로 ε 옮기고 LLI 를 ε 줄이면 불변
+n₂ = ( +1 , −1 , +1 ,  0 ,  0 )   ⟺  LAM_Pe 를 li→de 로 ε 옮기고 LLI 를 ε 늘리면 불변
 ```
 
 `[재현]` 두 방향 모두 세 관측과 원전 식 (8) 의 **총용량을 정확히 불변**으로
@@ -270,10 +272,11 @@ n₂ = ( +1 , −1 , +1 ,  0 ,  0 )   ⟺  LAM_Pe 를 li→de 로 ε 옮기고 L
 > 열화를 **완방 프레임**에서 적용하는데 그 프레임에서 음극은 거의 비어 있다
 > (`z_gr` = 0.001277). 올바른 계수로 재면 `N·δ` 의 **1/298** 이고, 그 값으로
 > 다시 재면 **평균 0.048 mV** — 0 과 구별되지 않는다.
-> **계보에 대한 지적**: Dubarry 식 (8') 의 `LR` 은 **재료가 완전 리튬화 상태에서
+> `[해석]` **계보에 대한 지적**: Dubarry 식 (8') 의 `LR` 은 **재료가 완전 리튬화 상태에서
 > 제거된다**는 암묵 가정 위에 있다. **프레임을 적지 않고 계수만 인쇄하면
-> 불완전하다** — 프레임이 다르면 계수가 300배 틀린다. 그 축퇴를 진술한 세 편
-> (Dubarry · Birkl · Marongiu) 중 **프레임을 명시한 편은 없다.**
+> 불완전하다** — 프레임이 다르면 계수가 300배 틀린다. 그 축퇴가 식이나 글에 들어 있는 세 편
+> (Dubarry — 식 (5)·(8') 안에만 — · Birkl · Marongiu) 중 축퇴를 적는 자리에 **프레임을 명시한 편은 없다**
+> (Birkl §2.1 의 SoC 100 % · 0 % 는 모사 셀을 만든 조건이다).
 > **★ 그리고 `n₂`(PE)가 그 이론을 확증했다.** 프레임 이론은 반증 가능한 예측을
 > 낳는다 — 완방에서 양극은 거의 차 있으므로(`y₀ = 0.926088`) PE 계수는 **0.9977**
 > 이어야 한다(NE 는 ~0 이었다). 시험 결과 **맞았고, 인쇄된 계수 1 보다 2~7배 더
@@ -343,7 +346,7 @@ dV/dQ 항에 **7~15 % 계통 오차**다. 서브의 포팅도 모델을 고치�
 `to_dvdq()` 도 같은 모양이다. 수치미분은 좌표변환을 **이미 통과한** 곡선을
 미분하므로 `1/α` 가 자동으로 들어간다.
 
-검증 (α = 0.80, 해석 도함수를 아는 매끈한 `f_ref` 로 대조):
+검증 (`[재현]` 그날 한 번 돌린 점검 — `f_ref` 식과 스크립트는 남아 있지 않다 · α = 0.80, 해석 도함수를 아는 매끈한 `f_ref` 로 대조):
 
 | 대조 대상 | 최대 오차 |
 |---|---:|
@@ -352,8 +355,8 @@ dV/dQ 항에 **7~15 % 계통 오차**다. 서브의 포팅도 모델을 고치�
 
 즉 본체의 `dvdq` 는 `1/α` 를 담고 있다. 이 항목은 **닫힌 신고**다.
 `[해석]` 다만 이것이 말해 주는 것은 계보의 일반 교훈이다 — **해석 도함수를
-직접 쓰는 구현은 이 자리를 반드시 확인해야 한다.** 원전들은 도함수 식을
-인쇄하지 않으므로 논문만 읽어서는 이 결함이 안 보인다.
+직접 쓰는 구현은 이 자리를 반드시 확인해야 한다.** 도함수 식을 인쇄한 원전은
+`1/m` 을 붙여 적지만 (Navidi 2024 부록 A1 · Li 2026 식 (8)), 인쇄하지 않은 원전만 읽어서는 이 결함이 안 보인다.
 
 ## 결론
 
@@ -394,7 +397,7 @@ dV/dQ 항에 **7~15 % 계통 오차**다. 서브의 포팅도 모델을 고치�
   같아 **이 실험이 가르지 못한다.**
 - **우리 쪽 도구에 대한 경고 (2026-09-04 Phase 1n).** `modes_to_params()` 로 지은
   Jacobian 은 세 열 모두 시뮬 참값과 **음의 상관**이다(LLI −0.120 · LAM_PE −0.492 ·
-  LAM_NE −0.333). 이 함수는 `src/fitting.py` 가 **"진단·시험 전용, 'paper' 규약"**
+  LAM_NE −0.333). 이 함수는 `src/fitting.py` 가 **"테스트·진단용, 'paper' 규약"**
   이라 못 박은 것이고 **production 경로에는 모드→창 사상이 없으므로** 위 결론 3·4
   는 흔들리지 않는다. 그러나 **창 대수로 지은 Phase 1g·1j·1k 의 절대 각도는 이
   사상을 통과한다** — 그 숫자들을 인용할 때 이 사실을 같이 적어야 한다.

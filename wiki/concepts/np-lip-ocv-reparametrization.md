@@ -2,13 +2,15 @@
 title: N/P·Li/P 재매개화와 2 자유도 정리
 description: "The SOC-normalized full-cell OCV shape is governed by exactly two ratios, so LLI/LAM_PE/LAM_NE enter it only projectively — Lin & Khoo 2024"
 created: 2026-09-03
-updated: 2026-10-06
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/cui2024_electrode-utilization-formation-cycle-life.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: theoretical
 evidenceScope: multi-source-primary
 ---
@@ -77,8 +79,8 @@ LLI = LR·x}` 와 같은 계보이되 더 일반적이다.
 
 **축퇴가 아닌 부분도 적어야 한다**: 총용량 `Q̂max` 은 이 방향을 따라 변하므로,
 **형상 2 + 측정 총용량 1 = 3** 으로 세 모드가 원리적으로는 복원 가능하다.
-문제는 원리가 아니라 **조건수**이고, 원전 Fig. 9 가 그것이 대부분의 조건에서 매우
-나쁘다는 것을 보여 준다.
+문제는 원리가 아니라 **조건수**이고, 원전 Fig. 9 가 LFP 셀에서는 그것이 대부분의 조건에서 매우
+나쁘다는 것을 보여 준다 (NMC 셀은 훨씬 낫다).
 
 ### 이 방향을 그리는 법은 다른 문헌에 있다 (2026-09-03 추가)
 
@@ -119,8 +121,8 @@ full-cell 미분전압에 대한 **PE 의 기여 비율**. 컷오프에서의 �
 | Ⅲ PE 과잉 | P > Li > N | `N` | → 0 | → 1 | → 0 |
 | Ⅳ Li 부족 **(전형)** | Li < N, P | `Li` | **→ 1** | → 0 | → 0 |
 
-regime Ⅰ 의 `−1` 은 `[인쇄]` "loss of lithium inventory … will,
-**counterintuitively, increase the total capacity**" — 리튬이 너무 많으면 움직일
+regime Ⅰ 의 `−1` 은 `[인쇄]` "loss of lithium inventory in such scenarios
+**will boost the total capacity**" — 리튬이 너무 많으면 움직일
 자리가 없다. 원전은 이 regime 을 `[인쇄]` "a normal cell **rarely falls into**"
 라고 적는다 (사전리튬화 셀에서만).
 
@@ -158,7 +160,7 @@ satellite `mode-observability` Phase 1c 가 우리 합성 격자에서 그것을
 | 총용량이 `(1−x)` 배인가 | **그렇다** — 상대오차 최대 **0.220 %** (부호 한쪽 · x 에 단조) |
 | SOC 정규화 곡선이 불변인가 | **아니다** — `max\|ΔV\|` 가 x 에 비례하며 **0.417 mV per 1 %p** |
 | 깨짐의 방향이 하나인가 | **그렇다** — `ΔV/x` 프로파일이 상관 **0.9911 이상**으로 겹치고 `x_norm = 0.839` (3.2785 V) 한 점에 몰린다 |
-| `JᵀJ` 의 `u_min` 이 `(1,1,1)/√3` 인가 | **12.04° 안에서 일치** (`cos = 0.977999`) |
+| `JᵀJ` 의 `u_min` 이 `(1,1,1)/√3` 인가 | **12.04° 안에서 일치** (`cos = 0.977999`) — 2026-09-04 정정: 점 추정이라 "이 측정의 분해능 안에서 Lin 의 방향과 같다" 까지만 쓴다 (각은 Phase 1h · 1k 까지 1.2°–21.9° 에 흩어진다) |
 
 **그러나 조건수가 18.2 뿐이다** (특이값 0.689 / 2.786 / 12.571). 진짜 null 이면
 무한이므로 이 방향은 **평평하지만 0 이 아니다.** 그래서 판정이 잡음으로 옮겨간다 —
@@ -170,7 +172,7 @@ satellite `mode-observability` Phase 1c 가 우리 합성 격자에서 그것을
 섞으면 안 된다. `u_min` 이 `(1,1,1)` 에서 **LAM_NE 쪽으로 기운** 것(0.395 vs
 0.577)은 유한 전류와 음극 제한(개별 감도 3.64 vs 9.32·8.13 V/단위)이 함께
 작용한 것으로 읽히며, **둘의 몫은 이 분석으로 갈리지 않는다** — 무전류 OCV
-곡선으로 같은 계산을 해야 한다.
+곡선으로 같은 계산을 해야 한다 (→ 2026-09-04 Phase 1j 가 했다: 전류를 빼도 기울기가 남는다 — 전류가 아니라 창 모델의 구조에서 온다).
 
 ## 한계 (원전이 스스로 적은 것)
 
@@ -181,7 +183,7 @@ satellite `mode-observability` Phase 1c 가 우리 합성 격자에서 그것을
 
 ## 실측 원조 — "전극 이용범위" 는 이 직선을 컷오프에서 잰 값이다 (2026-09-03 추가)
 
-Cui et al. 2024 (*Joule* 8, 3072–3087) 가 정의하는 "electrode utilization range"
+Cui et al. 2024 (*Joule* 8, 3072–3087) 가 정의하는 "utilization range of an electrode"
 `[인쇄]` "the utilization range of an electrode is determined by its SOC at
 full-cell top of charge (4.4 V) and bottom of discharge (3 V)" 는 이 정리의
 `z⁺(z⁻) = z₀⁺ − r_N/P·z⁻` 직선을 **풀셀 컷오프 전압 두 점에서 평가한 값과

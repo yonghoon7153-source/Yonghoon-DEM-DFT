@@ -2,7 +2,7 @@
 title: 반쪽전지 OCP 형상 불변 가정과 그 파괴 (blend 전극)
 description: "The α·β affine-rescaling premise behind every electrode-balancing diagnostic, where it breaks for Si/graphite blends, and the directional bias it leaves in LLI/LAM"
 created: 2026-09-10
-updated: 2026-11-06
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/khalik2021_dfn-grouping-sensitivity-parameter-estimation.md, raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md, raw/papers/2026-09-21-siwon-kim-si-gr-ica-lam-si-gitt-ocp.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/transcripts/2026-09-14-bms-handoff-width-and-wiki-candidates.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md]
@@ -37,7 +37,7 @@ pristine electrode."
 
 `[인쇄]` Schmitt 2022 의 실험적 답: **음극이 blend (Si/graphite) 일 때**.
 
-blend 전극의 OCP 는 두 성분 곡선의 합성이다 (Schmidt et al. 2013 모델, 식 14–15):
+blend 전극의 OCP 는 두 성분 곡선의 합성이다 (Schmidt et al. [9] 모델, 식 14–15):
 ```
 Q_blend(U) = γ_Si · Q_Si(U) + (1 − γ_Si) · Q_G(U)
 U_blend(Q) = f⁻¹(Q_blend(U))
@@ -66,7 +66,7 @@ loss**."
 | 모드 | pristine 곡선 강제 | 형상 변화 고려 | 편향 |
 |---|---|---|---|
 | LAM_an | 15.5 % | 13.1 % | **+2.4 pp 과대** |
-| LAM_cat | ≈2.3 % `[도표]` | ≈6.5 % `[도표]` | **≈3 pp 과소** |
+| LAM_cat | ≈2.3 % `[도표]` | ≈5.3 % (측정한 aged 곡선) · ≈6.5 % (blend) `[도표]` | **≈3 pp 과소** (aged 곡선 기준 · blend 기준 ≈4.2 pp) |
 | LLI | ≈13.2 % `[도표]` | ≈14.2 % `[도표]` | **≈1.1 pp 과소** |
 
 그리고 **적합도는 이 선택을 거의 구별하지 못한다**: full-cell OCV 재구성 RMSE
@@ -102,8 +102,8 @@ Schmitt 가 "validity 가 개선된다" 고 말할 때 근거는 (i) RMSE 1.7 mV
 
 1. **우리 좌표의 유효 범위 표시.** `degradation-degeneracy` 는 합성 truth 를
    PyBaMM 으로 만들므로 형상 불변이 **정의상 참**이다 (같은 OCP 함수를 쓴다).
-   즉 우리가 재는 축퇴는 **형상이 불변인 이상적 조건에서의 하한**이고, 실제
-   Si/graphite 셀에서는 여기에 형상 오설정 편향이 **더해진다**.
+   즉 우리가 재는 축퇴는 **형상이 불변인 이상적 조건에서의 값**이고, 실제
+   Si/graphite 셀에서는 여기에 형상 오설정 편향이 **더해진다** (실제가 더 나쁘다고는 이 자료로 말할 수 없다 — '합성 결과 = 하한' 은 철회된 주장이다).
 2. **[[halfcell-window-parametrization-lineage]] 의 다섯 번째 파라미터.**
    `γ_Si` 는 여분을 **죽이는** 처방이 아니라 **늘리는** 처방이다 — 그 표의 세
    처방(등식/사전믿음/안 만들기)과 직교하는 네 번째 방향.
@@ -135,13 +135,13 @@ Schmitt 2022 는 본문에서 `γ_Si` 와 `α_an` 이 **같은 서명을 남긴�
 
 이 폭이 어떻게 측정됐는지(그리고 왜 등방 표집이나 Hessian 으로는 못 재는지)는
 [[near-optimal-set-width-measurement]]. 수치의 정본은
-`bms-balancing/reviews/BML_R1_RESPONSE.md` 이고 이 줄들은 사본이다.
+`bms-balancing/FINDINGS.md` §5-1 (산출 `bms-balancing/out/profile_gamma_300_0009_Li.csv`) 이고 이 줄들은 사본이다.
 
 ## 반대 해석 / 데이터 공백
 
 - **`γ_Si` 변화가 형상 변화의 유일한 원인이라는 보장이 없다.** graphite 자체의
   변화, 전극 불균일(Schmitt 자신이 stage 2 peak 높이 감소를 inhomogeneity 탓으로
-  돌린다), SEV/kinetic 효과가 `γ_Si` 로 흡수됐을 수 있다 — 검정되지 않았다.
+  돌린다), SEI/kinetic 효과가 `γ_Si` 로 흡수됐을 수 있다 — 검정되지 않았다.
 - **Si OCP 곡선이 남의 논문(결정질 Si, Li & Dahn 2007)에서 왔다.** 대상 셀은
   SiO_x 다. `γ_Si` 의 **추세**는 강건해도 **절대값**(9.5 %, 1.08 wt.%)은 아니다.
 - **aging state 당 셀 1개, 오차 막대 없음.** 같은 그림에서 LAM_cat 이 **−2.6 %**
@@ -219,7 +219,7 @@ Oh 2025 는 ASSB 셀(NCM811‖LPSCl‖Li)에서 `ΔS(x) = −F(∂E/∂T)_P` 를
 OCP = pristine 곡선의 `α·β` 변환)가 맞으면 **`E(x)` 와 `∂E/∂T(x)` 가 같은 `(α, β)` 로
 재조정돼야 한다** — 두 곡선의 `(α, β)` 가 어긋나면 `E(x)` 하나로는 못 보던 방식으로 전제가
 깨진 것이다. 그리고 `∫(dS/dx)dx` 는 상태함수 차이라 **비균질·아핀 어느 쪽도 총합을 못
-바꾼다** — `[재현]` 14호의 ΔS 는 100 사이클 전·후에 SOC 축 평균이 ≈ −3.5 → +1.5 J mol⁻¹
+바꾼다** — `[도표]` 14호의 ΔS 는 100 사이클 전·후에 곡선 평균이 ≈ −3.5 → +1.5 J mol⁻¹
 K⁻¹ 로 **부호가 바뀐다**(sum rule 위반 후보 = 재료 변화·창 변화·음극 항 중 하나). 논문은
 이 뺄셈을 안 한다. ⚠ 14호의 ΔS 는 **OCV 축**이라 SOC 축 변환이 먼저이고, 실셀 1 종·3 셀·
 전·후 2 점이다.
@@ -271,14 +271,14 @@ K⁻¹ 로 **부호가 바뀐다**(sum rule 위반 후보 = 재료 변화·창 �
    페이지의 경고와 맞다.
 4. **'적용' 1 에 한 줄**: 우리 truth 의 Si 상은 current sigmoid 이력 OCP 이고 (`degradation-degeneracy/configs/base.yaml` 15–17 행),
    적합은 방전 가지 + 탈리튬화 기준이다 (`src/halfcell.py` 87–106 행) — 노화에 대한 형상 불변은 정의상 참이고 **가지는 일치시켜** 맞춘다.
-   이 편이 보인 가지 · IR 편향은 우리 하한 밖이다.
+   이 편이 보인 가지 · IR 편향은 우리 조건 밖이다.
 
 ⚠ 사전인쇄 · 셀 종류당 1 개 · 참값 0 · 내부 불일치 다수 (digest §2) — 방향만 읽고 크기는 유보.
 
 ## ★ 같은 연구실이 처방 ③ 을 최종 방법으로 채택 — 정성 관측만 (2026-10-13 · 원자료 비공개)
 
 2026-10-07 BML 연구세미나 (22p 연구의 후속) 가 처방 ③ (`γ_Si` 자유 5 매개) 을 최종 방법으로 채택했다. 덱과 녹취는 사용자 결정으로 이
-저장소에 두지 않는다 (공개 저장소 · 협업 셀 자료). 이 페이지에 붙는 것을 수치 없이 적는다.
+저장소에 두지 않는다 (공개 저장소 · 협업 셀 자료). 이 페이지에 붙는 것을 수치 없이 적는다 — 1–3 의 관측은 저장소 자료로 대조할 수 없다 (미확인).
 
 1. **채택 근거가 둘이었다:** "예상한 추세와 맞는가" 와 "문헌 Si OCP 8 종 중 평균 RMSE 최저". 본문 "처방과 그 대가" 의 `[해석]` — 모델 선택
    논증이고, 정확성을 독립적으로 검증하지 않는다 — 이 그대로 적용된다. 앞의 2026-09-22 절이 보인 두 민감도 (라벨이 OCP 출처에 민감 · 최적

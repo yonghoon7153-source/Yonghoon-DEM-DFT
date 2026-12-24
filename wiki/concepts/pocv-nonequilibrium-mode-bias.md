@@ -77,7 +77,7 @@ U_meas(Q) = U_PE^(b)(z_PE) − U_NE^(b)(z_NE) + η_kin(z, I) + I·R_Ω        (b
 - **우리 truth 는 이미 원문의 권고 구성 위에 있다** (코드 읽기 · 실행 0): `degradation-degeneracy/configs/base.yaml` 15–17 행
   `negative: ["single", "current sigmoid"]` → truth 의 Si 상은 전류 부호로 리튬화 ↔ 탈리튬화 OCP 를 바꾸는 **방향 의존 OCP** 다. 적합은
   0.05 C `charge_first` 의 최종 **방전** 스텝 곡선을 **탈리튬화 가지** 기준으로 맞춘다 (`src/halfcell.py` 87–106 · 195–199 행 — 주석이
-  가지를 섞었을 때 기준 곡선이 망가진 실측을 적어 둔다). ⇒ 우리가 잰 축퇴는 가지 불일치 · IR 보정 효과를 **뺀** 하한이다.
+  가지를 섞었을 때 기준 곡선이 망가진 실측을 적어 둔다). ⇒ 우리가 잰 축퇴는 가지 불일치 · IR 보정 효과를 **뺀** 값이다.
 - **우리 0 mV 다리도 '미보정 pOCV' 다** — 0.05 C DFN 동적 곡선이고 과전압 서명이 0 이 아니다 (`degradation-degeneracy/docs/RESULTS.md`
   "이 결론이 말하지 않는 것" · Phase 1j — 수치는 거기).
 - **셀 계열이 겹친다.** 우리 매개변수 집합 `Chen2020_composite` 는 PyBaMM 원본의 함수 이름 · 주석이 'LG M50' 이다 (`nmc_LGM50_ocp_Chen2020` ·

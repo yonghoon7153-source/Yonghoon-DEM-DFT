@@ -2,7 +2,7 @@
 title: Fitting Degeneracy (LLI/LAM 분리가능성)
 description: "full-cell 곡선 하나로 LLI·LAM_PE·LAM_NE 를 가를 수 있는가 — flat valley(데이터 한계)와 multimodal(최적화 난이도)의 구분"
 created: 2026-08-11
-updated: 2026-11-06
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/repositories/degradation-degeneracy-audit.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/navidi2024_piml-degradation-diagnostics-comparison.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/vadhva2021_eis-for-assb-theory-methods.md, raw/papers/yu2024_drt-time-resolved-aging-sulfide-assb-fullcell.md, raw/papers/kouhestani2022_phm-solid-state-batteries-perspective.md, raw/papers/zheng2026_assb-grid-realistic-appraisal.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md, raw/articles/2026-10-13-github-research-briefing.md, raw/repositories/2026-10-13-ocvfit-on-synthetic-truth.md]
@@ -25,10 +25,10 @@ degeneracy 가 있으면 fitting 이 낸 분해값은 물리가 아니라 최적
 
 ## 두 실패 모드 (처방이 정반대)
 - **flat valley** — 같은 목적함수 값(J)인데 해가 서로 멀다. 데이터가 그 조합을
-  구분하지 못한다는 **직접 증거**. 초기값을 잘 줘도 사라지지 않고, 측정 방식을
+  구분하지 못한다는 **실용적 신호**다 (정한 solver · restart 예산 안의 관측 — 구조적 증명은 아니다). 초기값을 잘 줘도 사라지지 않고, 측정 방식을
   바꿔야 줄어든다.
-- **multimodal** — J 가 다른 국소최소가 여럿. degeneracy 가 아니라 **최적화
-  난이도**. 좋은 초기값(warm start)으로 사라진다.
+- **multimodal** — J 가 다른 국소최소가 여럿. **최적화
+  난이도**와 일치하는 관측이며, 목적함수의 정보량 부족과 분리되지는 않는다. 좋은 초기값(warm start)으로 사라진다는 것은 측정된 적이 없다 (우리 대조에서는 warm 을 켜도 무작위 restart 의 다봉 비율이 그대로였다).
 - 이 구분을 위해 multi-start 진단은 무작위 restart 끼리만, 공정 비교는 같은
   restart 예산·index 집합으로 한다 ([[degradation-degeneracy]] 의 paired 설계).
 
@@ -56,8 +56,8 @@ freedom**"). 그 두 비는 세 모드의 **1 마이너스 값의 비**로만 �
 
 **주의 — 완전한 축퇴는 아니다**: 총용량은 이 방향을 따라 변하므로
 **형상 2 + 측정 총용량 1 = 3** 으로 원리적 복원은 가능하다. 남는 문제는
-유일성이 아니라 **조건수**이고, 원전 Fig. 9 가 그 조건수가 대부분의 SOC 창과
-대부분의 regime 에서 매우 나쁘다는 것을 CRLB 로 보여 준다.
+유일성이 아니라 **조건수**이고, 원전 Fig. 9 가 LFP 셀에서 그 조건수가 대부분의 SOC 창과
+대부분의 regime 에서 매우 나쁘다는 것을 CRLB 로 보여 준다 (NMC 셀은 훨씬 낫다).
 
 ## ★ 그 방향을 **그리는** 법 (2026-09-03 추가)
 
@@ -71,13 +71,13 @@ Lin 은 `nullspace` 0회, Schaeffer 는 `identifiability` 0회).
 즉 **Schaeffer 의 `𝒩(X)` 와 Lin 의 `C_θ⁻¹` 의 영/최소 고유공간은 같은 대상**
 이다. 우리 비선형 문제에서는 `X` 자리에 **Jacobian `J(θ)`** 가 들어간다.
 
-**절차 (미실행, 값이 싸다)** — 원전 식 (19)·(23) 을 그대로 옮긴 것:
+**절차 (값이 싸다 · 1–2 단계는 2026-09-03 Phase 1c 가 실행했다 — [[np-lip-ocv-reparametrization]])** — 원전 식 (19)·(23) 을 그대로 옮긴 것:
 
 ```
 1. 동작점 θ₀ 에서 J = ∂(모델 곡선)/∂θ 를 수치 미분으로 구한다
 2. JᵀJ 를 고유분해 → 최소 고유벡터 u_min 과 고유값 스펙트럼
    ⟹ 예측: u_min 이 위 절의 (1−LLI, 1−LAM_NE, 1−LAM_PE) 방향과 정렬해야 한다
-      (해석해의 수치 검증. 이 위키가 그 방향을 인쇄만 하고 확인한 적이 없다)
+      (해석해의 수치 검증 — Phase 1c 가 했다: 이 측정의 분해능 안에서 Lin 의 방향과 같다)
 3. θ₀ ± t·u_min 을 따라 곡선을 그려 겹쳐 보인다 (원전 Fig. 1b 의 우리 판)
    대조군으로 θ₀ ± t·u_max 도 함께 그린다
 4. t 를 로그로 쓸며 목적함수 증가량을 그린다 → flat valley 의 폭을 물리 단위로
@@ -177,9 +177,9 @@ n₁ = ( −N ,  0 ,  0 , +1 , −1 )
 n₂ = ( +1 , −1 , +1 ,  0 ,  0 )
 ```
 
-`[재현]` 두 방향 모두 네 창 좌표(및 평행이동 불변 관측 셋)와 **총용량을 정확히
-불변**으로 둔다. `n₁` 은 [[dubarry-mechanistic-mode-synthesis]] 가 준
-`{LAM_liNE = x} ≡ {LAM_deNE = x, LLI = LR·x}` 의 계수까지 확인해 주고,
+`[재현]` 두 방향 모두 평행이동 불변 관측 셋과 **총용량을 정확히
+불변**으로 둔다 (네 창 좌표까지 그대로인 것은 `n₁` 뿐이고 `n₂` 는 넷을 같은 만큼 민다). `n₁` 은 [[dubarry-mechanistic-mode-synthesis]] 가 준
+`{LAM_liNE = x} ≡ {LAM_deNE = x, LLI = LR·x}` 와 같은 방향이고 (2026-09-04 정정: 계수는 로딩비가 아니라 재료가 제거되는 프레임이 정한다 — [[halfcell-window-parametrization-lineage]]),
 둘을 합치면 **[[birkl-ocv-degradation-diagnostic]] 의 3-파라미터 좌표가 정확히
 `ℝ⁵/span{n₁,n₂}`** 다 (`[재현]` 두 방향을 그 세 좌표에 넣으면 전부 0).
 
@@ -212,10 +212,10 @@ imprecise solution**."
 **중복 관측이 목적함수 지형을 나쁘게 만드는** 세 번째 경로다. ⚠ 그 원전의
 목적함수는 `L^∞`(또는 합 — 원문 안에서 불일치, raw digest §10 ③)이고 우리는
 `L²` 이므로 **메커니즘을 그대로 옮길 수 없다.** 그럼에도 우리 2026-08-20
-dQ/dV 결과(항을 더했더니 나빠졌다)에 대해 [[np-lip-ocv-reparametrization]] 의
+dQ/dV 결과(공정 paired 실행 · `warm_start=False` 에서 항을 더했더니 나빠졌다)에 대해 [[np-lip-ocv-reparametrization]] 원전 요약본의
 점검 B2("자유도를 못 늘린다")와 **경쟁하는 두 번째 설명**을 준다. 우리는 참값과
 목적함수 값을 둘 다 저장하므로 이 페이지의 flat valley ↔ multimodal 구분으로
-**갈라낼 수 있다** (미실행).
+**갈라낼 수 있다** (미실행 — 단 그 목적함수는 다봉 비율이 커서 flat valley 가 있어도 관측되지 않는다는 경고가 `degradation-degeneracy/docs/RESULTS.md` 에 있다).
 
 ## ★ 초기값이 답을 지배하는 것을 통제 대조군으로 본 사례 (2026-09-03 추가)
 
@@ -249,7 +249,7 @@ warm start 는 초기값으로 가지를 고르는 장치라 위 Table 5 의 "�
 ## 판정 방법 (요약)
 정답을 아는 합성 격자에서 복원 오차 |err| 와 tol(2%p) 기반 degenerate 판정,
 clean 바이어스 보정, 복원가능군 한정 집계. PE·NE 가 같은 부호로 묶이는
-flat 방향의 비율이 "LAM_PE ≈ LAM_NE 는 수학" 가설의 직접 증거 후보.
+flat 방향의 비율은 진단 참고로만 본다 — "LAM_PE ≈ LAM_NE 는 수학" 가설과 부호가 반대라 그 증거로 쓸 수 없다 (F33).
 
 ## 인접하지만 다른 분해 (혼동 주의)
 - [[thermo-kinetic-loss-partition]] — 전압 손실을 **열역학 ΔE / 동역학 η** 로
@@ -259,7 +259,7 @@ flat 방향의 비율이 "LAM_PE ≈ LAM_NE 는 수학" 가설의 직접 증거 
   남는다. 원전 자신이 그 셋을 가르는 것을 "Hard to decouple" 이라고 인쇄한다.
 
 - [[piml-physics-injection-points]] — 위 Navidi 2024 처럼 **정답 자체가 이
-  적합의 산물**인 파이프라인이 이 계보에 다섯 편 있다. 그 여섯째 자리(라벨)는
+  적합의 산물**인 파이프라인을 다룬다 (Sun (Xiong) 2025 도 같은 자리 · 2026-10-02 추가). 그 쪽이 세는 '네 편' (2026-12-24 에 다섯 → 넷) 은 적합 불확실성을 적지 않은 적합값에서 물리 결론을 뽑는 편의 수다. 그 여섯째 자리(라벨)는
   방법 간 비교로는 원리적으로 검출되지 않는다.
 
 - [[pocv-nonequilibrium-mode-bias]] (2026-10-06) — 같은 증상 (적합은 그대로 ·
@@ -282,14 +282,14 @@ flat 방향의 비율이 "LAM_PE ≈ LAM_NE 는 수학" 가설의 직접 증거 
 여기 적힌 축퇴는 **액체셀 5-파라미터**(`a_PE b_PE a_NE b_NE γ_Si`)의 것이다.
 전고체는 음극(Li-In·Li 금속·무음극)의 OCP 가 평탄해서 `a_NE`·`b_NE`·`γ_Si` 셋의
 민감도가 **정확히 0** 이 된다 — 축퇴가 심해지는 게 아니라 **파라미터가 3 개로 줄고
-이 페이지의 최악 축퇴가 사라진다.** 대신 `LAM_PE ↔ 접촉 손실`이 그 자리를 차지한다.
+이 페이지의 최악 축퇴가 사라진다** (노트의 표기 '5 → 3' — 표에서 민감도가 남는 축은 `a_PE`·`b_PE` 둘이고, 셋째가 무엇인지는 노트가 정하지 않았다). 대신 `LAM_PE ↔ 접촉 손실`이 그 자리를 차지한다.
 물음과 수집 지침은 [[assb-contact-loss-vs-lampe]], 실측은
 `bms-balancing/docs/ASSB_TRANSFER_NOTE.md` §1.
 
 ★ **2026-09-22 (`assb` 14호 Oh 2025)** — Q4(유일성) 계보에 **역문제가 없는 형태**의 표본이
 들어왔다: `E(x)` 를 적합하지 않고 `−F(∂E/∂T)_P`·`F(∂E/∂P)_T` 를 직접 재므로 조건수·프로파일이
 **정의될 자리가 없다** — 그 대신 **귀속의 유일성**(ΔS 변화 = 비균질인가 재료 변화인가)을
-아무도 묻지 않는다 (`identifiab*`·`uncertaint*` 0). `[재현]` ΔS 의 SOC 축 적분이 전·후에
+아무도 묻지 않는다 (`identifiab*`·`uncertaint*` 0). `[도표]` ΔS 의 곡선 평균이 전·후에
 ≈ −3.5 → +1.5 로 부호가 바뀌는데 비균질만으로는 총합이 안 변한다(sum rule) — 논문은 이 뺄셈을
 안 한다. 계보: 안 쟀다(1–7) → 이름(8) → 지문(9) → 명제(10) → 재료만(11) → 0(12·13) →
 **역문제 부재(14)**. Q4 **0/14**. → [[assb-maxwell-ocv-derivative-channels]].
@@ -346,7 +346,7 @@ applied to simulated immittance data" 이고 ASB 실험 적용은 0 이다.**
 
 ★★★ **그리고 이 계보에서 처음으로 "축퇴의 폭" 을 잴 재료가 지면에 있다** —
 `[도표]` Fig. S3 가 **같은 셀에서 계측 경로만 바꿔** DRT 봉우리를 **−15 % ~ +69 %**
-움직인다. 그런데 **같은 논문 본문의 개입 효과가 −10 ~ −25 %** 로 **그 폭 안**이다.
+움직인다. 그런데 **같은 논문 본문의 개입 효과가 −10 ~ −25 %** 로 **크기가 그 폭 안**이다.
 `[해석]` 우리 어휘로는 **nuisance 하나에 대한 근최적 폭의 1 점 표본**이고
 ([[near-optimal-set-width-measurement]]), **논문은 그것을 "폭" 이라고 부르지도,
 본문의 점추정 옆에 놓지도 않는다** (`uncertaint*`·`uniqu*`·`regulariz*`·
@@ -397,7 +397,7 @@ high-fidelity, cell-level models of chemo-mechanical stress evolution. These mod
 [[mode-identifiability-unmeasured-lineage]] — 이 계보가 축퇴를 세 번 인쇄하고도
 (Dubarry 식 · Birkl 산문 · Marongiu 식) 한 번도 null 을 풀지 않았다는 것, 그리고
 위 "그리는 법" 의 기계가 옆 논문에 있는데 **두 논문이 서로를 인용하지 않는다**는 것.
-- [[pyprobe]] — 같은 electrode balancing 피팅을 구현한 외부 도구. **2026-10-01 실측**: 우리 합성 truth 에서 범위 자르기 → RMSE 하강 + 답 1–2 %p 이동 (flat valley) · 초기값 → RMSE 2–4 배 먼 골 (multimodal) · dVdQ target 불안정 — 두 구분이 한 도구에서 함께 보인다
+- [[pyprobe]] — 같은 electrode balancing 피팅을 구현한 외부 도구. **2026-10-01 실측**: 우리 합성 truth 에서 범위 자르기 → RMSE 하강 + 답 0.4–3.3 %p 이동 (flat valley) · 초기값 → RMSE 2–4 배 먼 골 (multimodal) · dVdQ target 불안정 — 두 구분이 한 도구에서 함께 보인다
 - [[ocvfit]] — 같은 계열 (반쪽전지 OCP 로 전지 OCV · `n_li` · `Q_pe` · `Q_ne`). 2026-10-13 1차 대조 (실행 0): 식별 판정을 출력에 둔다 — 잔차 상관 보정 프로파일 구간 +
   기준 곡선 섭동 예산 → 반폭 > 1 %p 면 '구간만'. 위 'LFP 평탄부' 절의 현상을 '식별 불가' 로 막는 설계지만, 모드마다 따로 구간을 내므로 축퇴 방향 (두 모드의 공분산) 은 보여 주지 않는다 · watch.
   **2026-10-13 E1 실측** (우리 DFN 0.05 C truth 72 평가 + 자기 모델 합성 대조군): 우리 곡선에서는 '식별 가능' 0 / 216 (잔차 상관 ≈ 0.96 → 구간 수십 배 · 위험 판정 0) ·

@@ -2,13 +2,15 @@
 title: 근최적 집합의 폭을 재는 법 (표집·Hessian 이 못 답하는 것)
 description: "유도량이 근최적 집합 위에서 훑는 범위를 직접 미는 방법 — 등방 표집이 참 폭 40 %p 를 0.00 %p 로 보고한 반례에서 나왔다"
 created: 2026-09-14
-updated: 2026-10-13
+updated: 2026-12-24
 type: concept
 tags: [research, degradation, design]
 sources: [raw/transcripts/2026-09-14-bms-handoff-width-and-wiki-candidates.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md, raw/articles/2026-10-13-github-research-briefing.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: prescriptive
 evidenceScope: user-original
 ---
@@ -39,8 +41,8 @@ evidenceScope: user-original
 
 **Hessian 도 같은 뿌리의 한계를 다른 형태로 갖는다.** 둘 다 최적점 **국소**
 정보다. `degradation-degeneracy/src/hessian.py` 는 이 사실을 스스로 적어 두고
-있다 (docstring: "이 지표는 결론 근거가 아니다 — 참고 진단으로만 쓴다", 17차
-발견 7). 비매끄러운 목적함수에서 수치 Hessian 이 수렴하지 않는 실측
+있다 (docstring: "이 지표는 결론 근거가 아니다 (F33 / 17차 발견 7). 참고
+진단으로만 쓴다."). 비매끄러운 목적함수에서 수치 Hessian 이 수렴하지 않는 실측
 (조건수 중앙값이 eps 1e-3 / 1e-4 / 1e-5 에서 12.8 / 229 / 17381) 도 같은 자리에
 적혀 있다.
 
