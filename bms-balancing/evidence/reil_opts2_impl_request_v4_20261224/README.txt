@@ -29,15 +29,15 @@ COBYQA 옵션 v2 구현 요청서 v4 (순서의 2b) 의 계산 근거와 인용 
 v1 때의 계산 (design_calc.py — 요청서 §4-3 의 식 전체) 과 사전 등록한 봉인 바이트 둘 (expected_v2_*.json) 은 `../reil_opts2_impl_request_20261223/`, v2 때의 계산 (design_calc_v2.py) 은
 `../reil_opts2_impl_request_v2_20261223/`, v3 때의 모형과 표는 `../reil_opts2_impl_request_v3_20261223/` 에 그대로 있다.
 
-다시 돌리기 (저장소 뿌리에서 · 오른쪽은 이 컨테이너 (코어 넷) 에서 걸린 시간):
+다시 돌리기 (저장소 뿌리에서 · 오른쪽은 이 컨테이너 (코어 넷) 에서 걸린 시간 · 메모리는 `--checks` 가 가장 많이 써서 작업자까지 더해 2.7 GiB):
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py           1 분
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.py           1 분
-  python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.py --checks  3 분
+  python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.py --checks  2 분
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.py --shape   5 초
-  python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py                 3 분
+  python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py                 4 분
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/random_runs_v4.py           1 분
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/cases_v4.py                 12 초
-  python3.11 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/cost_v4.py               10 분
+  python3.11 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/cost_v4.py               5 분
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/check_request.py            20 초
 
 모형과 이 표들이 판정기 v4 를 대신하지 않는다. v4 가 이 규칙대로 도는지는 승인 뒤의 시험이, 식이 실제 COBYQA 와 같은지는 시험 T2 가 처음 확인한다.

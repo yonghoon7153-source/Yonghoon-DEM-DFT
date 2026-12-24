@@ -321,10 +321,19 @@ def placed(job):
     return outcome(job)
 
 
-def by_case(key):
-    """이 확인 하나를 뺀 판정기를 거부 경우가 알아채는가 — 그 확인에 걸리던 경우의 판정이 적힌 것과 달라진다."""
-    skip = frozenset([key])
-    return any(any(v[0] is False and (k, *v[1:4]) == key for k, v in got.items()) and not J.holds(want, J.judge(rec, pin, skip)) for want, rec, pin, got in J.JOB["tests"])
+def by_normal(name):
+    """정상 기록 하나가 부르는 확인들."""
+    used = set()
+    J.judge(J.NORMAL[name](), used=used)
+    return used
+
+
+def by_case(i):
+    """거부 경우 하나 → (부르는 확인들, 그것 하나를 빼면 판정이 적힌 것과 달라지는 확인들). 걸리지 않은 확인은 빼도 판정이 같다."""
+    case, used = CASES[i], set()
+    rec, pin = J.build(case)
+    held = {(k, *v[1:4]) for k, v in J.judge(rec, pin, used=used).items() if v[0] is False}
+    return used, {key for key in held if not J.holds(case[1], J.judge(rec, pin, frozenset([key])))}
 
 
 def by_table(arg):
@@ -335,9 +344,16 @@ def by_table(arg):
 
 
 def by_fact(arg):
-    """사본 표의 한 칸만 바꾼 기록 — 판정의 번호 · 이름이 달라진다."""
-    key, jobs = arg
-    return any(F.refused(job, frozenset([key])).get(key[0], (None, None))[:2] != key[1:3] for job in jobs)
+    """사본 표의 사실 하나 — 한 칸만 바꾼 기록에서 그것 하나를 빼면 판정의 번호 · 이름이 달라지는 확인들 (아직 남은 것만 본다)."""
+    fact, left = arg
+    out = set()
+    for _ in F.prepare([fact]):
+        for job in F.one_changes(fact):
+            for item, where in F.refused(job).items():
+                key = (item, *where)
+                if key in left - out and F.refused(job, frozenset([key])).get(item, (None, None))[:2] != where[:2]:
+                    out.add(key)
+    return out
 
 
 def held_at(jobs, got):
@@ -354,16 +370,11 @@ def checks():
     global F
     F = load("facts_v4")
     ALLOWED.update(registered(json.loads(TABLE.read_text(encoding="utf-8")), all_jobs(paths())))
-    used = set()
-    for make in J.NORMAL.values():
-        J.judge(make(), used=used)
-    tests = [(c[1], *J.build(c)) for c in J.FOLDER_REFUSE + J.DIRECT_REFUSE + J.MORE_REFUSE]
-    J.JOB["tests"] = [(w, rec, pin, J.judge(rec, pin, used=used)) for w, rec, pin in tests]
-    F.prepare()
-    keys = sorted(used)
-    with multiprocessing.get_context("fork").Pool(4) as pool:
-        case = [k for k, ok in zip(keys, pool.map(by_case, keys, chunksize=2)) if ok]
-        left = [k for k in keys if k not in case]
+    with multiprocessing.get_context("fork").Pool(4) as pool:           # 기록은 작업자마다 하나씩 짓고 내려놓는다 (모두 들고 있으면 15 GiB 를 넘는다)
+        tests = pool.map(by_case, range(len(CASES)), chunksize=2)
+        keys = sorted(set().union(*pool.map(by_normal, J.NORMAL, chunksize=1), *(used for used, _ in tests)))
+        noticed = set().union(*(hit for _, hit in tests))
+        case, left = [k for k in keys if k in noticed], [k for k in keys if k not in noticed]
         seen = []
         for hows in (KINDS[:1], KINDS[1:]):                            # 값만 바꾼 기록부터 — 거기서 알아챈 확인은 나머지를 보지 않는다 (답은 같다)
             names = {f"{k[0]} {k[1]} {k[2]}" for k in left}
@@ -371,9 +382,8 @@ def checks():
             at = held_at(jobs, pool.map(placed, jobs, chunksize=16))
             hit = [k for k, ok in zip(left, pool.map(by_table, [(k, at.get(k, [])) for k in left], chunksize=1)) if ok]
             seen, left = seen + hit, [k for k in left if k not in hit]
-        jobs = F.one_changes()
-        at = held_at(jobs, pool.map(F.refused, jobs, chunksize=16)) if left else {}
-        more = [k for k, ok in zip(left, pool.map(by_fact, [(k, at.get(k, [])) for k in left], chunksize=1)) if ok]
+        noticed = set().union(*pool.map(by_fact, [(fact, frozenset(left)) for fact in F.facts_of()], chunksize=1))
+        more = [k for k in left if k in noticed]
     left = [k for k in left if k not in more]
     print(f"확인을 하나씩 뺀 판정기 {len(keys)} — 거부 경우 {len(tests)} 가 알아챔 {len(case)} · 칸 표가 더 알아챔 {len(seen)} · 사본 표가 더 알아챔 {len(more)} · "
           f"알아채지 못함 {len(left)}")
@@ -412,6 +422,7 @@ def shape():
 
 
 ALLOWED = {}
+CASES = J.FOLDER_REFUSE + J.DIRECT_REFUSE + J.MORE_REFUSE
 
 if __name__ == "__main__":
     gc.disable()

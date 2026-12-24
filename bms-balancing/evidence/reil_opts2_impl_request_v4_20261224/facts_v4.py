@@ -7,6 +7,7 @@
   다. 목록이 빠짐없는가 — 칸 표 (FIELD_TABLE_v4.json) 에서 한 칸만 바꿔도 거부되는 칸은 모두 위의 어느 사실에 들어야 한다.
 
 usage (저장소 뿌리에서): python3 -I -B …/facts_v4.py [--write] [가 | 나 | 다]"""
+import functools
 import gc
 import importlib.util
 import itertools
@@ -528,7 +529,7 @@ pinned("끝 기록을 기록 한도 안에 다 썼는가", into(lambda: J.folder
 
 
 # ================================================================ 4. 계산
-STATE = {}
+STATE = {}                                                             # 사실 → (기록들, 다른 칸들, 고정값). 기록은 지금 보는 사실의 것만 있다
 
 
 def trial(job):
@@ -581,10 +582,11 @@ def mixes(fact, rng):
     return sorted(s for s in out if 0 < len(s) < len(changes))
 
 
-def for_test():
+def for_test(facts):
     """등록 시험이 쓰는 기록 (요청서 §6-1) — 자리의 이름마다 처음 칸 하나 · 파일마다 그 파일의 자리 전부를, 두 방향으로. 고정한 사실은 모두 함께까지. 위의 두 함수가 만드는 것의 일부다."""
     out = {}
-    for fact, (recs, changes, _) in STATE.items():
+    for fact in facts:
+        recs, changes, _ = STATE[fact]
         by_file, all_of = {}, tuple(range(len(changes)))
         for i, (path, _, _) in enumerate(changes):
             by_file.setdefault(path[0], []).append(i)
@@ -594,43 +596,65 @@ def for_test():
     return list(out)
 
 
-def prepare(which="가나"):
-    base = J.folder()
-    if "가" in which:
-        for name, a, b, same in PAIRS:
-            recs = [base if a is J.folder and not same else a(), b()]
-            for path, _, v in diff(*recs) if same else ():
-                if set(path) & set(same):
-                    put(recs[0], path, v if v is GONE else J.clone(v))
-            STATE["가", name] = (recs, diff(*recs), J.PIN_SMALL)
-    if "나" in which:
-        stopped = J.NORMAL["stopped"]()
-        for name, find, a in PINNED:
-            rec = stopped if a == "stopped" else base if a is J.folder else J.NORMAL[a]() if isinstance(a, str) else a()
-            STATE["나", name] = ([rec], [(p, None, v) for p, v in find(rec)], J.PIN_SMALL)
+def facts_of(which="가나"):
+    return [(part, row[0]) for part, rows in (("가", PAIRS), ("나", PINNED)) if part in which for row in rows]
+
+
+@functools.cache
+def shared(name):
+    """여러 사실이 함께 쓰는 바탕 기록 — 바꾼 것은 그때마다 되돌린다."""
+    return J.folder() if name == "folder" else J.NORMAL[name]()
+
+
+def made(fact):
+    """→ (기록들, 다른 칸들) — 갈리는 사실은 기록이 둘, 고정한 사실은 하나."""
+    part, name = fact
+    if part == "가":
+        _, a, b, same = next(row for row in PAIRS if row[0] == name)
+        recs = [shared("folder") if a is J.folder and not same else a(), b()]
+        for path, _, v in diff(*recs) if same else ():
+            if set(path) & set(same):
+                put(recs[0], path, v if v is GONE else J.clone(v))
+        return recs, diff(*recs)
+    _, find, a = next(row for row in PINNED if row[0] == name)
+    rec = shared("stopped") if a == "stopped" else shared("folder") if a is J.folder else J.NORMAL[a]() if isinstance(a, str) else a()
+    return [rec], [(p, None, v) for p, v in find(rec)]
+
+
+def prepare(facts):
+    """사실마다 기록과 다른 칸을 STATE 에 넣고 그 사실을 낸다. 다음으로 넘어가면 기록과 값은 내려놓고 자리만 남긴다 (모두 들고 있으면 작업자까지 12 GiB 를 넘게 쓴다)."""
+    for fact in facts:
+        recs, changes = made(fact)
+        STATE[fact] = (recs, changes, J.PIN_SMALL)
+        yield fact
+        STATE[fact] = ([None] * len(recs), [(p, None, None) for p, *_ in changes], J.PIN_SMALL)
+        del recs, changes
 
 
 def run(pool, jobs):
-    return dict(zip(jobs, pool.map(trial, jobs, chunksize=8)))
+    return dict(zip(jobs, pool.map(trial, jobs, chunksize=4)))
 
 
 def main(which):
-    prepare(which)
     rng, doc = random.Random(20261224), json.loads(TABLE.read_text(encoding="utf-8")) if TABLE.exists() else {}
-    with multiprocessing.get_context("fork").Pool(4) as pool:
-        whole = [(k, 0, tuple(range(len(STATE[k][1])))) for k in STATE if k[0] == "나"]
-        jobs = [(k, way, ids) for k in STATE for ids in [(i,) for i in some_of(k)] + mixes(k, rng) for way in range(len(STATE[k][0]))] + whole
-        same = [(k, way, ()) for k in STATE for way in range(len(STATE[k][0]))]
-        base = {j: v for j, v in run(pool, same).items() if v != "받아들임"}
-        assert not base, ("앞뒤가 맞지 않는 바탕", [(j[0], j[1], v[:200]) for j, v in base.items()][:6])
-        record = {j: once(j) for j in jobs}
-        seen = run(pool, dict.fromkeys(record.values()))
+    record, seen, whole = {}, {}, []
+    for k in prepare(facts_of(which)):
+        ways = range(len(STATE[k][0]))
+        jobs = [(k, way, ids) for ids in [(i,) for i in some_of(k)] + mixes(k, rng) for way in ways]
+        if k[0] == "나":
+            whole.append((k, 0, tuple(range(len(STATE[k][1])))))
+            jobs.append(whole[-1])
+        record.update((j, once(j)) for j in jobs)
+        with multiprocessing.get_context("fork").Pool(4) as pool:
+            base = {j: v for j, v in run(pool, [(k, way, ()) for way in ways]).items() if v != "받아들임"}
+            assert not base, ("앞뒤가 맞지 않는 바탕", [(j[0], j[1], v[:200]) for j, v in base.items()])
+            seen.update(run(pool, dict.fromkeys(record[j] for j in jobs)))
     got = {j: seen[r] for j, r in record.items()}
     if set(which) & set("가나"):
         report(got, record, doc)
     bad = [(j[0][1], j[1], [pattern(STATE[j[0]][1][i][0]) for i in j[2]][:12]) for j, v in got.items() if v == "받아들임"]
     print(f"일부만 바꾼 기록 {len(seen) - len(whole)} · 등록한 값을 모두 바꾼 기록 {len(whole)} — 받아들인 것 {len(bad)}")
-    test = for_test()
+    test = for_test(STATE)
     assert set(test) <= set(seen)
     print("등록 시험이 쓰는 것 " + " · ".join(f"{title} {sum(j[0][0] == part for j in test)}" for part, title in (("가", "갈리는 사실"), ("나", "고정한 사실")) if part in which) + " (모두 위에 들어 있다)")
     if "다" in which:
@@ -676,9 +700,9 @@ def uncovered():
 
 
 # ================================================================ 6. 확인을 하나씩 뺄 때 쓰는 것 (field_table_v4.py --checks 가 부른다)
-def one_changes():
+def one_changes(fact):
     """한 칸만 바꾼 기록의 목록."""
-    return [(fact, way, i) for fact, (recs, _, _) in STATE.items() for way in range(len(recs)) for i in some_of(fact)]
+    return [(fact, way, i) for way in range(len(STATE[fact][0])) for i in some_of(fact)]
 
 
 def refused(job, skip=frozenset()):

@@ -2188,12 +2188,12 @@ JOB = {}
 def survives(key):
     """이 확인 하나를 뺀 판정기에서 시험의 단언이 하나도 깨지지 않는가 — 그 확인에 처음 걸린 경우만 다시 판정한다 (다른 경우의 결과는 바뀔 수 없다)."""
     skip = frozenset([key])
-    return all(holds(want, judge(rec, pin, skip)) for want, rec, pin, got in JOB["tests"]
+    return all(holds(want, judge(*make(), skip)) for want, make, got in JOB["tests"]
                if any(v[0] is False and (k, v[1], v[2], v[3]) == key for k, v in got.items()))
 
 
 def leave_one_out(tests, keys):
-    """tests = [(기대, 기록, 고정값, 결과)] → 하나 빼도 모두 통과하는 확인. 정상 기록은 확인을 빼도 늘 받아들여지므로 따로 보지 않는다."""
+    """tests = [(기대, 기록과 고정값을 짓는 함수, 결과)] → 하나 빼도 모두 통과하는 확인. 정상 기록은 확인을 빼도 늘 받아들여지므로 따로 보지 않는다."""
     JOB["tests"] = tests
     with multiprocessing.get_context("fork").Pool(4) as pool:
         return [k for k, ok in zip(keys, pool.map(survives, keys, chunksize=2)) if ok]
@@ -2215,8 +2215,8 @@ def wrong_judge(k):
     assert text.count(old) == 1, old
     space = {"__name__": "wrong", "__file__": __file__}
     exec(compile(text.replace(old, new), "wrong", "exec"), space)
-    small = sum(not holds(want, space["judge"](rec, pin)) for want, rec, pin, _ in JOB["tests"])
-    return small, [f"{name} ({got[1]} {got[2]})" for name, rec in JOB["full"].items() for got in [space["judge"](rec, PIN)["start_match"]] if got[0] is not True]
+    small = sum(not holds(want, space["judge"](*make())) for want, make, _ in JOB["tests"])
+    return small, [f"{name} ({got[1]} {got[2]})" for name, make in FULL.items() for got in [space["judge"](make(), PIN)["start_match"]] if got[0] is not True]
 
 
 MARK_TESTS = "# ================================================================ 4. "
@@ -2237,22 +2237,22 @@ def tell(name, got):
 
 
 def main():
-    gc.disable()                                                        # 순환 참조를 만들지 않는다 — 큰 기록 수십 개를 들고 있을 때 빠르다
-    used, tests = set(), []
+    gc.disable()                                                        # 순환 참조를 만들지 않는다
+    used, tests = set(), []                                             # 시험의 기록은 들고 있지 않고 쓸 때마다 다시 짓는다 (모두 들고 있으면 작업자까지 12 GiB 를 넘게 쓴다)
     print(f"A. 정상 기록 {len(NORMAL)} — 모두 받아들여야 한다 (앞의 {len(FOLDER_ACCEPT)} 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)")
     for name, make in NORMAL.items():
         rec = make()
         got = judge(rec, used=used)
         print(tell(name, got))
         assert all(v[0] for v in got.values()) and rec["END_RECORD"]["validity"]["valid"] is (name != "waves_zero" and not name.startswith("invalid_")), name
-        tests.append(({}, rec, PIN_SMALL, got))
+        tests.append(({}, lambda make=make: (make(), PIN_SMALL), got))
     print("B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야 한다 ([ ] 안은 바꾼 기록 · 파일의 sha256 은 그 뒤에 맞춘다)")
     for tag, cases in (("폴더의 사본으로도 보는 것", FOLDER_REFUSE), ("확인 함수를 바로 불러서만 보는 것", DIRECT_REFUSE), ("v4 에서 더한 것", MORE_REFUSE)):
         print(f"  {tag} {len(cases)}")
         for case in cases:
             rec, pin = build(case)
             got = judge(rec, pin, used=used)
-            tests.append((case[1], rec, pin, got))
+            tests.append((case[1], lambda case=case: build(case), got))
             print(f"    {case[0]}: {show(got)} [{touched(case, rec, pin)}]")
             assert holds(case[1], got), (case[0], case[1], got)
     whole, n = NORMAL["complete"](), 0
@@ -2269,9 +2269,8 @@ def main():
           f"위의 거부 {sum(bool(want) for want, *_ in tests)} 만으로는 {len(left)} 을 알아채지 못한다. 칸 표와 사본 표를 더하면 어떻게 되는지는 field_table_v4.py 가 본다")
     print(wrap([label(k) for k in left]))
     print("D. 77 unit 전체 크기의 합성 기록과 틀린 판정기")
-    JOB["full"] = {name: make() for name, make in FULL.items()}
-    for name, rec in JOB["full"].items():
-        got = judge(rec, PIN)
+    for name, make in FULL.items():
+        got = judge(make(), PIN)
         print(tell(name, got))
         assert all(v[0] for v in got.values()), name
     with multiprocessing.get_context("fork").Pool(4) as pool:

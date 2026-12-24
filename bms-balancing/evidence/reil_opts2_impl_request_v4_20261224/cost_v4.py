@@ -51,12 +51,8 @@ def fields(J):
 
 def facts(J):
     fv, n = load("facts_v4"), 0
-    pairs, pinned = fv.PAIRS, fv.PINNED
-    for one in pairs + pinned:                                          # 사실 하나의 기록만 들고 있는다 (모두 들고 있으면 3 GiB 를 넘는다)
-        fv.PAIRS, fv.PINNED = [x for x in pairs if x is one], [x for x in pinned if x is one]
-        fv.STATE.clear()
-        fv.prepare()
-        jobs = fv.for_test()
+    for fact in fv.prepare(fv.facts_of()):                              # 사실 하나의 기록만 들고 있는다 (한 프로세스가 모두 들고 있으면 3 GiB 를 넘는다)
+        jobs = fv.for_test([fact])
         assert jobs and all(fv.trial(j) != "받아들임" for j in jobs)
         n += len(jobs)
     return n
