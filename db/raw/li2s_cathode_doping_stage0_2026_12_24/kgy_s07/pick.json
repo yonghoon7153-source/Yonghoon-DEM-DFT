@@ -1,0 +1,249 @@
+{
+ "schema": "li2s_s06_pick/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "e41be446f257ca58bb22f6909f8300d8a33b5753b7e31a3d068cb8cba0d7e45a",
+ "tool": "ffa4357d6e719d72",
+ "uma_records_sha256": "8380c962bbd58b6e4c35e92ef8593f534c9acb1301e5d026fddbf0e8af57c846",
+ "failed_phases": [],
+ "volume_guard": {
+  "decision": "D-2026-12-24-li2s-stage0-volume-guard",
+  "limits": [
+   0.6666666666666666,
+   1.5
+  ],
+  "dropped": [
+   {
+    "name": "I__mp-639751",
+    "material_id": "mp-639751",
+    "volume_ratio": 2.37662515276332
+   }
+  ]
+ },
+ "lp": {
+  "Se": {
+   "chemsys": "Li-S-Se",
+   "target": {
+    "Li": 54,
+    "S": 26,
+    "Se": 1
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 26.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "Li2Se__mp-2286",
+     "alpha": 1.0,
+     "material_id": "mp-2286"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -323.17095729499613,
+   "n_vertices": 12,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 0.08041623289557,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 8
+  },
+  "CuI": {
+   "chemsys": "Cu-I-Li-S",
+   "target": {
+    "Li": 52,
+    "Cu": 1,
+    "S": 26,
+    "I": 1
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 24.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "Li3CuS2__mp-1177695",
+     "alpha": 1.0,
+     "material_id": "mp-1177695"
+    },
+    {
+     "name": "LiI__mp-570935",
+     "alpha": 1.0,
+     "material_id": "mp-570935"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -318.0001022627102,
+   "n_vertices": 837,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.08765063764703,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 33
+  },
+  "Zr8c": {
+   "chemsys": "Li-S-Zr",
+   "target": {
+    "Li": 50,
+    "Zr": 1,
+    "S": 27
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 25.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "ZrS2__mp-1186",
+     "alpha": 1.0,
+     "material_id": "mp-1186"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -321.46993690117165,
+   "n_vertices": 100,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.54186012531858,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 19
+  },
+  "Zr4b": {
+   "chemsys": "Li-S-Zr",
+   "target": {
+    "Li": 50,
+    "Zr": 1,
+    "S": 27
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 25.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "ZrS2__mp-1186",
+     "alpha": 1.0,
+     "material_id": "mp-1186"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -321.46993690117165,
+   "n_vertices": 100,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.76022949777752,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 19
+  }
+ },
+ "jobs": [
+  {
+   "job": "VC_mp_1186",
+   "dir": "mp_1186",
+   "prefix": "vc_mp_1186",
+   "kind": "vcrelax",
+   "bin": "pw",
+   "input": "vcrelax.in",
+   "out": "vcrelax.out",
+   "material_id": "mp-1186",
+   "name": "ZrS2__mp-1186",
+   "formula": "ZrS2",
+   "n_fu": 1,
+   "nat": 3,
+   "nelec": 24,
+   "kpts": [
+    8,
+    8,
+    5
+   ],
+   "input_sha256": "c61907b7c00ec79e77cb259f07307d50bb3156dcf70a757b5d10966b69080be8",
+   "alpha_max": 1.0,
+   "used_by": [
+    "Zr8c",
+    "Zr4b"
+   ]
+  },
+  {
+   "job": "VC_mp_2286",
+   "dir": "mp_2286",
+   "prefix": "vc_mp_2286",
+   "kind": "vcrelax",
+   "bin": "pw",
+   "input": "vcrelax.in",
+   "out": "vcrelax.out",
+   "material_id": "mp-2286",
+   "name": "Li2Se__mp-2286",
+   "formula": "Li2Se",
+   "n_fu": 1,
+   "nat": 3,
+   "nelec": 12,
+   "kpts": [
+    8,
+    8,
+    8
+   ],
+   "input_sha256": "976cac9c3558623dfce98846f4dc069b1374fb6590d815045df878767e3fd523",
+   "alpha_max": 1.0,
+   "used_by": [
+    "Se"
+   ]
+  },
+  {
+   "job": "VC_mp_570935",
+   "dir": "mp_570935",
+   "prefix": "vc_mp_570935",
+   "kind": "vcrelax",
+   "bin": "pw",
+   "input": "vcrelax.in",
+   "out": "vcrelax.out",
+   "material_id": "mp-570935",
+   "name": "LiI__mp-570935",
+   "formula": "LiI",
+   "n_fu": 2,
+   "nat": 4,
+   "nelec": 20,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "ad02bbf4eafb505fec532a4c4bc5bb87ec66b184e32b1a25d13a5a50c348cc03",
+   "alpha_max": 1.0,
+   "used_by": [
+    "CuI"
+   ]
+  },
+  {
+   "job": "VC_mp_1177695",
+   "dir": "mp_1177695",
+   "prefix": "vc_mp_1177695",
+   "kind": "vcrelax",
+   "bin": "pw",
+   "input": "vcrelax.in",
+   "out": "vcrelax.out",
+   "material_id": "mp-1177695",
+   "name": "Li3CuS2__mp-1177695",
+   "formula": "Li3CuS2",
+   "n_fu": 2,
+   "nat": 12,
+   "nelec": 80,
+   "kpts": [
+    5,
+    5,
+    7
+   ],
+   "input_sha256": "c0a4ed70bd54e24af0e8d0292869209187b072c8170ef0a5ab4cd1a3f36b00c7",
+   "alpha_max": 1.0,
+   "used_by": [
+    "CuI"
+   ]
+  }
+ ]
+}

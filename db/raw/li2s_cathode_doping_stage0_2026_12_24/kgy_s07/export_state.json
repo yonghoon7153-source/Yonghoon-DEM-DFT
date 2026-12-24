@@ -1,0 +1,9 @@
+{
+ "mode": "S06",
+ "uma_records": 155,
+ "uma_tasks": 155,
+ "jobs": 4,
+ "outputs": 4,
+ "collect": true,
+ "verdict": "판정 S0-6 · S0-7 기준 채움 (UMA 155/155 · 미수렴 상 0 · vc-relax ok 4/4 · 부피 규칙으로 뺀 상 I__mp-639751 (2.38)) — G0 판정은 회수 뒤 저장소에서 (도구 g0 · 문턱은 카드 §4)"
+}

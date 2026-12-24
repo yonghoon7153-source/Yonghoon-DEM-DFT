@@ -1,0 +1,49 @@
+&CONTROL
+    calculation     = 'vc-relax'
+    prefix          = 'vc_mp_570935'
+    outdir          = './tmp'
+    pseudo_dir      = '../pseudo'
+    tprnfor         = .true.
+    tstress         = .true.
+    forc_conv_thr   = 1.0d-3
+/
+&SYSTEM
+    ibrav           = 0
+    nat             = 4
+    ntyp            = 2
+    ecutwfc         = 60.0
+    ecutrho         = 480.0
+    tot_charge      = 0.0
+    occupations     = 'smearing'
+    smearing        = 'gaussian'
+    degauss         = 0.005
+/
+&ELECTRONS
+    conv_thr        = 1.0d-8
+    mixing_beta     = 0.3
+    electron_maxstep = 200
+/
+&IONS
+    ion_dynamics    = 'bfgs'
+/
+&CELL
+    cell_dofree     = 'all'
+/
+
+ATOMIC_SPECIES
+  I    126.904  i_pbe_v1.uspp.F.UPF
+  Li     6.940  li_pbe_v1.4.uspp.F.UPF
+
+CELL_PARAMETERS angstrom
+      4.5440692500     0.0000000100     0.0000000000
+     -2.2720331100     3.9352804000    -0.0000000000
+      0.0000000000     0.0000000000     7.2916975600
+
+ATOMIC_POSITIONS angstrom
+  Li     -0.0000012600     2.6235215800     7.2686679000
+  Li      2.2720374000     1.3117588300     3.6228191200
+  I      -0.0000012600     2.6235215800     2.7574162500
+  I       2.2720374000     1.3117588300     6.4032650300
+
+K_POINTS automatic
+  7 7 4 0 0 0

@@ -1,0 +1,2372 @@
+{
+ "schema": "li2s_s067_collect/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "e41be446f257ca58bb22f6909f8300d8a33b5753b7e31a3d068cb8cba0d7e45a",
+ "tool": "ffa4357d6e719d72",
+ "lp": {
+  "Se": {
+   "chemsys": "Li-S-Se",
+   "target": {
+    "Li": 54,
+    "S": 26,
+    "Se": 1
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 26.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "Li2Se__mp-2286",
+     "alpha": 1.0,
+     "material_id": "mp-2286"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -323.17095729499613,
+   "n_vertices": 12,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 0.08041623289557,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 8
+  },
+  "CuI": {
+   "chemsys": "Cu-I-Li-S",
+   "target": {
+    "Li": 52,
+    "Cu": 1,
+    "S": 26,
+    "I": 1
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 24.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "Li3CuS2__mp-1177695",
+     "alpha": 1.0,
+     "material_id": "mp-1177695"
+    },
+    {
+     "name": "LiI__mp-570935",
+     "alpha": 1.0,
+     "material_id": "mp-570935"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -318.0001022627102,
+   "n_vertices": 837,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.08765063764703,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 33
+  },
+  "Zr8c": {
+   "chemsys": "Li-S-Zr",
+   "target": {
+    "Li": 50,
+    "Zr": 1,
+    "S": 27
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 25.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "ZrS2__mp-1186",
+     "alpha": 1.0,
+     "material_id": "mp-1186"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -321.46993690117165,
+   "n_vertices": 100,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.54186012531858,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 19
+  },
+  "Zr4b": {
+   "chemsys": "Li-S-Zr",
+   "target": {
+    "Li": 50,
+    "Zr": 1,
+    "S": 27
+   },
+   "winner": [
+    {
+     "name": "Li2S__host_uma",
+     "alpha": 25.0,
+     "material_id": "mp-1153"
+    },
+    {
+     "name": "ZrS2__mp-1186",
+     "alpha": 1.0,
+     "material_id": "mp-1186"
+    }
+   ],
+   "near_ties": [],
+   "E_min_eV": -321.46993690117165,
+   "n_vertices": 100,
+   "E1_raw_uma": {
+    "status": "ok",
+    "value": 1.76022949777752,
+    "unit": "eV/cluster"
+   },
+   "n_formulas": 19
+  }
+ },
+ "failed_phases": [],
+ "volume_guard": {
+  "decision": "D-2026-12-24-li2s-stage0-volume-guard",
+  "limits": [
+   0.6666666666666666,
+   1.5
+  ],
+  "dropped": [
+   {
+    "name": "I__mp-639751",
+    "material_id": "mp-639751",
+    "volume_ratio": 2.37662515276332
+   }
+  ]
+ },
+ "host": {
+  "status": "ok",
+  "value": -12.001348343915183,
+  "unit": "eV/cell"
+ },
+ "phases": {
+  "mp-1096929": {
+   "formula": "Zr64S127",
+   "n_fu": 1,
+   "nat": 191,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -1365.8416112603602,
+    "unit": "eV/cell"
+   },
+   "start_eV": -1365.5750728095188,
+   "n_steps": 31,
+   "fmax_final": 0.04796462572494481,
+   "volume_ratio": 0.9944149161178192
+  },
+  "mp-583072": {
+   "formula": "S",
+   "n_fu": 104,
+   "nat": 104,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -427.7974669015158,
+    "unit": "eV/cell"
+   },
+   "start_eV": -426.44531880612726,
+   "n_steps": 211,
+   "fmax_final": 0.04944292000750438,
+   "volume_ratio": 1.1304426594513564
+  },
+  "mp-1196831": {
+   "formula": "S",
+   "n_fu": 80,
+   "nat": 80,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -330.2554535970286,
+    "unit": "eV/cell"
+   },
+   "start_eV": -330.231502687664,
+   "n_steps": 23,
+   "fmax_final": 0.046696500019486165,
+   "volume_ratio": 1.0020793710284732
+  },
+  "mp-558964": {
+   "formula": "S",
+   "n_fu": 80,
+   "nat": 80,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -330.0110154245221,
+    "unit": "eV/cell"
+   },
+   "start_eV": -329.0264411248063,
+   "n_steps": 135,
+   "fmax_final": 0.04790723379295452,
+   "volume_ratio": 1.1368368545586782
+  },
+  "mp-556269": {
+   "formula": "S",
+   "n_fu": 72,
+   "nat": 72,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -295.4477663148087,
+    "unit": "eV/cell"
+   },
+   "start_eV": -294.53966915791693,
+   "n_steps": 118,
+   "fmax_final": 0.04955948142126404,
+   "volume_ratio": 1.1322350554023162
+  },
+  "mp-766480": {
+   "formula": "LiCuS",
+   "n_fu": 24,
+   "nat": 72,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -283.9057000838585,
+    "unit": "eV/cell"
+   },
+   "start_eV": -283.35620310446427,
+   "n_steps": 18,
+   "fmax_final": 0.04930652672164194,
+   "volume_ratio": 1.0057044267871444
+  },
+  "mp-766483": {
+   "formula": "Li7(Cu6S5)2",
+   "n_fu": 2,
+   "nat": 58,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -231.959101795562,
+    "unit": "eV/cell"
+   },
+   "start_eV": -231.91317991200128,
+   "n_steps": 12,
+   "fmax_final": 0.04639401518806781,
+   "volume_ratio": 1.0021114852403692
+  },
+  "mp-83": {
+   "formula": "S",
+   "n_fu": 56,
+   "nat": 56,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -228.98729450194077,
+    "unit": "eV/cell"
+   },
+   "start_eV": -228.04946663821954,
+   "n_steps": 130,
+   "fmax_final": 0.04538318211185151,
+   "volume_ratio": 1.1556417197748095
+  },
+  "mp-557869": {
+   "formula": "S",
+   "n_fu": 48,
+   "nat": 48,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -198.53700903061363,
+    "unit": "eV/cell"
+   },
+   "start_eV": -197.9270144444886,
+   "n_steps": 68,
+   "fmax_final": 0.048376366308060005,
+   "volume_ratio": 1.1199403072427279
+  },
+  "mp-766521": {
+   "formula": "Li10Cu4S9",
+   "n_fu": 2,
+   "nat": 46,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -181.8663152969904,
+    "unit": "eV/cell"
+   },
+   "start_eV": -181.86154755144238,
+   "n_steps": 3,
+   "fmax_final": 0.048109961047338085,
+   "volume_ratio": 1.000059815958533
+  },
+  "mp-624299": {
+   "formula": "Cu7S4",
+   "n_fu": 4,
+   "nat": 44,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -177.8325810536714,
+    "unit": "eV/cell"
+   },
+   "start_eV": -177.6473042585435,
+   "n_steps": 15,
+   "fmax_final": 0.04484385414359786,
+   "volume_ratio": 1.028134143020101
+  },
+  "mp-557488": {
+   "formula": "S",
+   "n_fu": 36,
+   "nat": 36,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -148.4955173317779,
+    "unit": "eV/cell"
+   },
+   "start_eV": -148.01682458888146,
+   "n_steps": 57,
+   "fmax_final": 0.04988085218909248,
+   "volume_ratio": 1.1323249298430453
+  },
+  "mp-766453": {
+   "formula": "Li2Cu4S3",
+   "n_fu": 4,
+   "nat": 36,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -141.6584860980578,
+    "unit": "eV/cell"
+   },
+   "start_eV": -141.53431920653054,
+   "n_steps": 15,
+   "fmax_final": 0.04777806555217572,
+   "volume_ratio": 1.008901356325713
+  },
+  "mp-32899": {
+   "formula": "Li2S",
+   "n_fu": 11,
+   "nat": 33,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -129.5633359978889,
+    "unit": "eV/cell"
+   },
+   "start_eV": -129.5522875974783,
+   "n_steps": 9,
+   "fmax_final": 0.04404724899068609,
+   "volume_ratio": 0.9985087449027317
+  },
+  "mp-723352": {
+   "formula": "Li2S",
+   "n_fu": 11,
+   "nat": 33,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -129.57883468289074,
+    "unit": "eV/cell"
+   },
+   "start_eV": -129.39209664815317,
+   "n_steps": 30,
+   "fmax_final": 0.04787289734352372,
+   "volume_ratio": 0.9931607984299997
+  },
+  "mp-542605": {
+   "formula": "Se",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -112.25048117728598,
+    "unit": "eV/cell"
+   },
+   "start_eV": -111.93126500909406,
+   "n_steps": 35,
+   "fmax_final": 0.04127989288542061,
+   "volume_ratio": 1.0933919774748422
+  },
+  "mp-666931": {
+   "formula": "S",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -132.4279099554593,
+    "unit": "eV/cell"
+   },
+   "start_eV": -132.06752044871396,
+   "n_steps": 21,
+   "fmax_final": 0.047783209882504875,
+   "volume_ratio": 1.000721987450658
+  },
+  "mp-96": {
+   "formula": "S",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -132.3726687167631,
+    "unit": "eV/cell"
+   },
+   "start_eV": -131.95371109330196,
+   "n_steps": 52,
+   "fmax_final": 0.045393023518612886,
+   "volume_ratio": 1.1282837976241757
+  },
+  "mp-684898": {
+   "formula": "Cu18S11",
+   "n_fu": 1,
+   "nat": 29,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -116.4564490480946,
+    "unit": "eV/cell"
+   },
+   "start_eV": -115.14319454775729,
+   "n_steps": 66,
+   "fmax_final": 0.04379837612609127,
+   "volume_ratio": 1.0303769539037377
+  },
+  "mp-561513": {
+   "formula": "S",
+   "n_fu": 28,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -115.47054549042583,
+    "unit": "eV/cell"
+   },
+   "start_eV": -115.06266977025153,
+   "n_steps": 54,
+   "fmax_final": 0.04761538958924094,
+   "volume_ratio": 1.1557570569763551
+  },
+  "mp-684710": {
+   "formula": "Cu9S5",
+   "n_fu": 2,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -111.45486502450757,
+    "unit": "eV/cell"
+   },
+   "start_eV": -111.35809594759921,
+   "n_steps": 12,
+   "fmax_final": 0.03328928882295433,
+   "volume_ratio": 1.0132105463739811
+  },
+  "mp-774762": {
+   "formula": "Li2Cu2S3",
+   "n_fu": 4,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -111.97243333542737,
+    "unit": "eV/cell"
+   },
+   "start_eV": -111.90755726324576,
+   "n_steps": 17,
+   "fmax_final": 0.0489537351862274,
+   "volume_ratio": 1.0031155123436437
+  },
+  "mp-558014": {
+   "formula": "S",
+   "n_fu": 24,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -99.09651275034275,
+    "unit": "eV/cell"
+   },
+   "start_eV": -98.71476477831469,
+   "n_steps": 56,
+   "fmax_final": 0.049461356932861765,
+   "volume_ratio": 1.183404181030336
+  },
+  "mp-753737": {
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -95.1316334105222,
+    "unit": "eV/cell"
+   },
+   "start_eV": -95.12631020637001,
+   "n_steps": 5,
+   "fmax_final": 0.04771910409806817,
+   "volume_ratio": 1.000470160553198
+  },
+  "mp-753748": {
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -94.98670391190812,
+    "unit": "eV/cell"
+   },
+   "start_eV": -94.89500832079892,
+   "n_steps": 15,
+   "fmax_final": 0.04254625684419253,
+   "volume_ratio": 0.9994140545337875
+  },
+  "mp-1178012": {
+   "formula": "Li2CuS2",
+   "n_fu": 4,
+   "nat": 20,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -79.32622064287963,
+    "unit": "eV/cell"
+   },
+   "start_eV": -79.31851668829428,
+   "n_steps": 4,
+   "fmax_final": 0.032945375473410934,
+   "volume_ratio": 1.0004853818494153
+  },
+  "mp-1178005": {
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "nat": 18,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -71.6846249091572,
+    "unit": "eV/cell"
+   },
+   "start_eV": -71.6669634438591,
+   "n_steps": 11,
+   "fmax_final": 0.04960243830918474,
+   "volume_ratio": 1.002378028264409
+  },
+  "mp-756163": {
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "nat": 18,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -71.70816721065775,
+    "unit": "eV/cell"
+   },
+   "start_eV": -71.6581959319857,
+   "n_steps": 16,
+   "fmax_final": 0.049419108482243,
+   "volume_ratio": 1.012347988928159
+  },
+  "mp-542333": {
+   "formula": "Cu9S5",
+   "n_fu": 1,
+   "nat": 14,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -55.5944333534125,
+    "unit": "eV/cell"
+   },
+   "start_eV": -55.573568395568905,
+   "n_steps": 10,
+   "fmax_final": 0.0416038372999611,
+   "volume_ratio": 1.0124601532382767
+  },
+  "mp-1068": {
+   "formula": "CuS2",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -49.220419499024395,
+    "unit": "eV/cell"
+   },
+   "start_eV": -49.19885234050879,
+   "n_steps": 10,
+   "fmax_final": 0.03569644502127391,
+   "volume_ratio": 1.0189395634525464
+  },
+  "mp-1125": {
+   "formula": "Li2S",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.308935160251814,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.30614042665136,
+   "n_steps": 6,
+   "fmax_final": 0.049980367375518274,
+   "volume_ratio": 1.0026561216812873
+  },
+  "mp-1177695": {
+   "formula": "Li3CuS2",
+   "n_fu": 2,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -48.12394632624757,
+    "unit": "eV/cell"
+   },
+   "start_eV": -48.114550465809806,
+   "n_steps": 19,
+   "fmax_final": 0.04628188126744919,
+   "volume_ratio": 1.0089205627780207
+  },
+  "mp-2468774": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.75279895190509,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.75223693055395,
+   "n_steps": 3,
+   "fmax_final": 0.0496527360295089,
+   "volume_ratio": 0.999464128153128
+  },
+  "mp-555599": {
+   "formula": "CuS",
+   "n_fu": 6,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -49.63591817625373,
+    "unit": "eV/cell"
+   },
+   "start_eV": -49.57505654380913,
+   "n_steps": 13,
+   "fmax_final": 0.044654733795913754,
+   "volume_ratio": 1.0294829836294535
+  },
+  "mp-618991": {
+   "formula": "Cu2S",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.883754912510625,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.83558235661445,
+   "n_steps": 9,
+   "fmax_final": 0.02853828064271418,
+   "volume_ratio": 1.0250398717622324
+  },
+  "mp-753508": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.44651516959923,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.44069907028359,
+   "n_steps": 7,
+   "fmax_final": 0.04985190176578188,
+   "volume_ratio": 1.001460188222393
+  },
+  "mp-753826": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.743117341619076,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.74152826627195,
+   "n_steps": 3,
+   "fmax_final": 0.04214008534270111,
+   "volume_ratio": 1.0001693905383
+  },
+  "mp-853967": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -48.10600035293963,
+    "unit": "eV/cell"
+   },
+   "start_eV": -48.083925127546685,
+   "n_steps": 11,
+   "fmax_final": 0.04427795463895628,
+   "volume_ratio": 1.0190185232382212
+  },
+  "mp-867701": {
+   "formula": "Li6CuS4",
+   "n_fu": 1,
+   "nat": 11,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -43.298372887163474,
+    "unit": "eV/cell"
+   },
+   "start_eV": -43.2975353258596,
+   "n_steps": 3,
+   "fmax_final": 0.04241763333852833,
+   "volume_ratio": 0.9994995774970442
+  },
+  "mp-884085": {
+   "formula": "Li2CuS2",
+   "n_fu": 2,
+   "nat": 10,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -39.6656032640997,
+    "unit": "eV/cell"
+   },
+   "start_eV": -39.66282834596624,
+   "n_steps": 4,
+   "fmax_final": 0.039996509875943234,
+   "volume_ratio": 1.00003195647009
+  },
+  "mp-555760": {
+   "formula": "S",
+   "n_fu": 9,
+   "nat": 9,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -36.89538346168913,
+    "unit": "eV/cell"
+   },
+   "start_eV": -36.72193822320942,
+   "n_steps": 43,
+   "fmax_final": 0.04989031547703063,
+   "volume_ratio": 1.174822361081989
+  },
+  "mp-22895": {
+   "formula": "CuI",
+   "n_fu": 4,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -22.24125643232123,
+    "unit": "eV/cell"
+   },
+   "start_eV": -22.216228087420177,
+   "n_steps": 8,
+   "fmax_final": 0.033391483048466626,
+   "volume_ratio": 1.025178661771531
+  },
+  "mp-567337": {
+   "formula": "Li",
+   "n_fu": 8,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -15.228476706126953,
+    "unit": "eV/cell"
+   },
+   "start_eV": -15.228476706126953,
+   "n_steps": 0,
+   "fmax_final": 0.0066934668899661905,
+   "volume_ratio": 1.0
+  },
+  "mp-766486": {
+   "formula": "LiCuS2",
+   "n_fu": 2,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -32.00915141758165,
+    "unit": "eV/cell"
+   },
+   "start_eV": -32.00826957098852,
+   "n_steps": 3,
+   "fmax_final": 0.03277603024503159,
+   "volume_ratio": 1.000384419285008
+  },
+  "mp-994911": {
+   "formula": "S",
+   "n_fu": 8,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -33.25697306765811,
+    "unit": "eV/cell"
+   },
+   "start_eV": -33.23499611383475,
+   "n_steps": 8,
+   "fmax_final": 0.043815052306131134,
+   "volume_ratio": 1.0039100261758669
+  },
+  "mp-1222722": {
+   "formula": "Li(ZrS2)2",
+   "n_fu": 1,
+   "nat": 7,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -46.47679612955104,
+    "unit": "eV/cell"
+   },
+   "start_eV": -46.47257425824008,
+   "n_steps": 8,
+   "fmax_final": 0.04660030216976639,
+   "volume_ratio": 1.0057010699916011
+  },
+  "mp-1225835": {
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.844728360250564,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.821812064233473,
+   "n_steps": 15,
+   "fmax_final": 0.04814640251494984,
+   "volume_ratio": 1.0288854213192817
+  },
+  "mp-147": {
+   "formula": "Se",
+   "n_fu": 6,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -20.89649024335447,
+    "unit": "eV/cell"
+   },
+   "start_eV": -20.834102205025232,
+   "n_steps": 27,
+   "fmax_final": 0.04998447483537255,
+   "volume_ratio": 1.0649296381336366
+  },
+  "mp-2724538": {
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.861280158013262,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.861280158013262,
+   "n_steps": 0,
+   "fmax_final": 0.04730680321406048,
+   "volume_ratio": 1.0
+  },
+  "mp-7": {
+   "formula": "S",
+   "n_fu": 6,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -24.480354718538294,
+    "unit": "eV/cell"
+   },
+   "start_eV": -24.375867814097248,
+   "n_steps": 31,
+   "fmax_final": 0.039590026048910654,
+   "volume_ratio": 1.2573251827547285
+  },
+  "mp-849086": {
+   "formula": "CuS2",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -24.628611734397,
+    "unit": "eV/cell"
+   },
+   "start_eV": -24.61233495569661,
+   "n_steps": 11,
+   "fmax_final": 0.047448242020602036,
+   "volume_ratio": 1.025796837521464
+  },
+  "mp-1225731": {
+   "formula": "Cu3S2",
+   "n_fu": 1,
+   "nat": 5,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -19.837593536039744,
+    "unit": "eV/cell"
+   },
+   "start_eV": -19.827151304441273,
+   "n_steps": 6,
+   "fmax_final": 0.02484540177360929,
+   "volume_ratio": 1.0197425907081263
+  },
+  "mp-33218": {
+   "formula": "CuI4",
+   "n_fu": 1,
+   "nat": 5,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -9.168439093202426,
+    "unit": "eV/cell"
+   },
+   "start_eV": -9.168322426857436,
+   "n_steps": 1,
+   "fmax_final": 0.0472134616147573,
+   "volume_ratio": 0.9998639442343935
+  },
+  "mp-1007922": {
+   "formula": "CuI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -10.968853783069342,
+    "unit": "eV/cell"
+   },
+   "start_eV": -10.880293859735062,
+   "n_steps": 27,
+   "fmax_final": 0.03525901605781376,
+   "volume_ratio": 1.3171047344699491
+  },
+  "mp-1206759": {
+   "formula": "LiZrS2",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -24.762841662414047,
+    "unit": "eV/cell"
+   },
+   "start_eV": -24.76072826705373,
+   "n_steps": 4,
+   "fmax_final": 0.04402594168235741,
+   "volume_ratio": 1.0030963565084325
+  },
+  "mp-23153": {
+   "formula": "I",
+   "n_fu": 4,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -6.101587469454348,
+    "unit": "eV/cell"
+   },
+   "start_eV": -6.017345123274016,
+   "n_steps": 19,
+   "fmax_final": 0.041234304973183415,
+   "volume_ratio": 1.1864488208404345
+  },
+  "mp-569346": {
+   "formula": "CuI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.120951396991327,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.109712274036216,
+   "n_steps": 6,
+   "fmax_final": 0.018629187315517867,
+   "volume_ratio": 1.0263613775155584
+  },
+  "mp-570935": {
+   "formula": "LiI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.811537691244022,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.807413020682867,
+   "n_steps": 7,
+   "fmax_final": 0.04595009106778546,
+   "volume_ratio": 1.0162257562705685
+  },
+  "mp-7859": {
+   "formula": "ZrS",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -31.19625354661943,
+    "unit": "eV/cell"
+   },
+   "start_eV": -31.194867121264863,
+   "n_steps": 4,
+   "fmax_final": 0.04990515695498404,
+   "volume_ratio": 0.9977445097689831
+  },
+  "mp-974058": {
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -13.249751606990419,
+    "unit": "eV/cell"
+   },
+   "start_eV": -13.235327346507049,
+   "n_steps": 6,
+   "fmax_final": 0.005602962083787898,
+   "volume_ratio": 1.03084402643183
+  },
+  "mp-976411": {
+   "formula": "Li",
+   "n_fu": 4,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -7.610300736693951,
+    "unit": "eV/cell"
+   },
+   "start_eV": -7.608680596971066,
+   "n_steps": 8,
+   "fmax_final": 0.04797078764307318,
+   "volume_ratio": 0.9934804439504384
+  },
+  "mp-1018134": {
+   "formula": "Li",
+   "n_fu": 3,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -5.70725705296405,
+    "unit": "eV/cell"
+   },
+   "start_eV": -5.70725705296405,
+   "n_steps": 0,
+   "fmax_final": 0.0358554857954229,
+   "volume_ratio": 1.0
+  },
+  "mp-1147667": {
+   "formula": "CuI2",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -6.550302880549299,
+    "unit": "eV/cell"
+   },
+   "start_eV": -6.521795527004899,
+   "n_steps": 14,
+   "fmax_final": 0.015801736148453614,
+   "volume_ratio": 1.0982181058619456
+  },
+  "mp-1186": {
+   "formula": "ZrS2",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -21.436228303292076,
+    "unit": "eV/cell"
+   },
+   "start_eV": -21.425536602491714,
+   "n_steps": 12,
+   "fmax_final": 0.04964808467660271,
+   "volume_ratio": 1.0320921605313838
+  },
+  "mp-1213016": {
+   "formula": "CuI2",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -6.5149011651830655,
+    "unit": "eV/cell"
+   },
+   "start_eV": -6.494649142990429,
+   "n_steps": 17,
+   "fmax_final": 0.04288072484933321,
+   "volume_ratio": 0.9911633891356468
+  },
+  "mp-14": {
+   "formula": "Se",
+   "n_fu": 3,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -10.519318292972157,
+    "unit": "eV/cell"
+   },
+   "start_eV": -10.502853622508232,
+   "n_steps": 14,
+   "fmax_final": 0.047010708163998376,
+   "volume_ratio": 1.0220946580581778
+  },
+  "mp-684604": {
+   "formula": "CuS2",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -12.083012208916012,
+    "unit": "eV/cell"
+   },
+   "start_eV": -12.052855962547344,
+   "n_steps": 20,
+   "fmax_final": 0.044605140281301,
+   "volume_ratio": 1.0525990156258187
+  },
+  "mp-1057216": {
+   "formula": "LiS",
+   "n_fu": 1,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -7.303951020516688,
+    "unit": "eV/cell"
+   },
+   "start_eV": -7.302754077252057,
+   "n_steps": 4,
+   "fmax_final": 0.042871276317370595,
+   "volume_ratio": 0.9944659018450491
+  },
+  "mp-1925": {
+   "formula": "ZrS",
+   "n_fu": 1,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -15.402302843352668,
+    "unit": "eV/cell"
+   },
+   "start_eV": -15.396914563044032,
+   "n_steps": 3,
+   "fmax_final": 0.020164052484983562,
+   "volume_ratio": 0.9795114816261075
+  },
+  "mp-760381": {
+   "formula": "CuS",
+   "n_fu": 1,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -8.248127907924497,
+    "unit": "eV/cell"
+   },
+   "start_eV": -8.241903073518705,
+   "n_steps": 4,
+   "fmax_final": 0.033396086664609775,
+   "volume_ratio": 1.0300284293942967
+  },
+  "mp-1010136": {
+   "formula": "Cu",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -3.716229222574092,
+    "unit": "eV/cell"
+   },
+   "start_eV": -3.709040735184945,
+   "n_steps": 8,
+   "fmax_final": 0.026819824578916043,
+   "volume_ratio": 1.035525597561481
+  },
+  "mp-30": {
+   "formula": "Cu",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -3.7502642432353417,
+    "unit": "eV/cell"
+   },
+   "start_eV": -3.744401324710373,
+   "n_steps": 2,
+   "fmax_final": 0.020908596951751467,
+   "volume_ratio": 1.030301565216537
+  },
+  "mp-639751": {
+   "formula": "I",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -2.580983937777482,
+    "unit": "eV/cell"
+   },
+   "start_eV": -1.3909352258074392,
+   "n_steps": 18,
+   "fmax_final": 0.027228708295147418,
+   "volume_ratio": 2.37662515276332
+  },
+  "mp-998890": {
+   "formula": "Cu",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -3.716451868270638,
+    "unit": "eV/cell"
+   },
+   "start_eV": -3.7092005311820087,
+   "n_steps": 2,
+   "fmax_final": 0.046989370710381735,
+   "volume_ratio": 1.033566778403876
+  },
+  "mp-1024087": {
+   "formula": "Zr63S128",
+   "n_fu": 1,
+   "nat": 191,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -1354.2885054921371,
+    "unit": "eV/cell"
+   },
+   "start_eV": -1354.1491385736056,
+   "n_steps": 20,
+   "fmax_final": 0.047367945738055105,
+   "volume_ratio": 1.0003958630845835
+  },
+  "mp-581212": {
+   "formula": "Cu2S",
+   "n_fu": 48,
+   "nat": 144,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -576.5581864211288,
+    "unit": "eV/cell"
+   },
+   "start_eV": -576.3590324643059,
+   "n_steps": 18,
+   "fmax_final": 0.046548367992724396,
+   "volume_ratio": 1.0073439512154012
+  },
+  "mp-561370": {
+   "formula": "S",
+   "n_fu": 88,
+   "nat": 88,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -362.1390224786271,
+    "unit": "eV/cell"
+   },
+   "start_eV": -361.00502848911543,
+   "n_steps": 122,
+   "fmax_final": 0.04819606371270962,
+   "volume_ratio": 1.13323156846395
+  },
+  "mp-1977409": {
+   "formula": "S",
+   "n_fu": 80,
+   "nat": 80,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -330.1533484502274,
+    "unit": "eV/cell"
+   },
+   "start_eV": -329.18271889577767,
+   "n_steps": 153,
+   "fmax_final": 0.04868005069285395,
+   "volume_ratio": 1.1288996925657708
+  },
+  "mp-555915": {
+   "formula": "S",
+   "n_fu": 72,
+   "nat": 72,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -296.6722102669726,
+    "unit": "eV/cell"
+   },
+   "start_eV": -295.6412229484939,
+   "n_steps": 112,
+   "fmax_final": 0.049924855778420596,
+   "volume_ratio": 1.1424423370053416
+  },
+  "mp-766467": {
+   "formula": "LiCuS",
+   "n_fu": 24,
+   "nat": 72,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -286.4902046838098,
+    "unit": "eV/cell"
+   },
+   "start_eV": -285.65792457826285,
+   "n_steps": 29,
+   "fmax_final": 0.03515150971463611,
+   "volume_ratio": 0.9703861177151607
+  },
+  "mp-570481": {
+   "formula": "Se",
+   "n_fu": 64,
+   "nat": 64,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -224.71783376678468,
+    "unit": "eV/cell"
+   },
+   "start_eV": -224.04475538513088,
+   "n_steps": 74,
+   "fmax_final": 0.04887106113697162,
+   "volume_ratio": 1.0926215863066229
+  },
+  "mp-684749": {
+   "formula": "Zr3S4",
+   "n_fu": 8,
+   "nat": 56,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -426.7513888943482,
+    "unit": "eV/cell"
+   },
+   "start_eV": -426.62688728682275,
+   "n_steps": 25,
+   "fmax_final": 0.04917849532383977,
+   "volume_ratio": 1.0027017942135532
+  },
+  "mp-673649": {
+   "formula": "Zr23S32",
+   "n_fu": 1,
+   "nat": 55,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -415.5205046446089,
+    "unit": "eV/cell"
+   },
+   "start_eV": -415.2599592646054,
+   "n_steps": 25,
+   "fmax_final": 0.04597024199681768,
+   "volume_ratio": 0.9948883209012372
+  },
+  "mp-766506": {
+   "formula": "Li3CuS2",
+   "n_fu": 8,
+   "nat": 48,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -191.64571775908948,
+    "unit": "eV/cell"
+   },
+   "start_eV": -191.64571775908948,
+   "n_steps": 0,
+   "fmax_final": 0.039187306307172966,
+   "volume_ratio": 1.0
+  },
+  "mp-27191": {
+   "formula": "Zr9S2",
+   "n_fu": 4,
+   "nat": 44,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -366.63495281646567,
+    "unit": "eV/cell"
+   },
+   "start_eV": -366.5076298956844,
+   "n_steps": 22,
+   "fmax_final": 0.045479709199230674,
+   "volume_ratio": 0.9947475324279275
+  },
+  "mp-1197374": {
+   "formula": "Zr2S",
+   "n_fu": 12,
+   "nat": 36,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -294.28426504093795,
+    "unit": "eV/cell"
+   },
+   "start_eV": -294.2659831575031,
+   "n_steps": 5,
+   "fmax_final": 0.04652686054769087,
+   "volume_ratio": 0.9994529036709101
+  },
+  "mp-766447": {
+   "formula": "Li2Cu4S3",
+   "n_fu": 4,
+   "nat": 36,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -141.65176316282015,
+    "unit": "eV/cell"
+   },
+   "start_eV": -141.59220232195435,
+   "n_steps": 13,
+   "fmax_final": 0.04162463049668737,
+   "volume_ratio": 1.0006901429609363
+  },
+  "mp-685158": {
+   "formula": "Cu16I19",
+   "n_fu": 1,
+   "nat": 35,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -93.23002720848129,
+    "unit": "eV/cell"
+   },
+   "start_eV": -93.20271376067808,
+   "n_steps": 13,
+   "fmax_final": 0.038928093688893335,
+   "volume_ratio": 1.0060152631618513
+  },
+  "mp-685100": {
+   "formula": "Cu14I19",
+   "n_fu": 1,
+   "nat": 33,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -83.65106616552487,
+    "unit": "eV/cell"
+   },
+   "start_eV": -83.63852797119401,
+   "n_steps": 20,
+   "fmax_final": 0.049869449194028206,
+   "volume_ratio": 0.9993712459569003
+  },
+  "mp-542461": {
+   "formula": "Se",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -112.20143763142491,
+    "unit": "eV/cell"
+   },
+   "start_eV": -111.83878426323709,
+   "n_steps": 39,
+   "fmax_final": 0.04949336977698983,
+   "volume_ratio": 1.0980638230468813
+  },
+  "mp-557031": {
+   "formula": "S",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -131.11933230821495,
+    "unit": "eV/cell"
+   },
+   "start_eV": -130.69417894271905,
+   "n_steps": 50,
+   "fmax_final": 0.04884448604460189,
+   "volume_ratio": 1.125509581110286
+  },
+  "mp-77": {
+   "formula": "S",
+   "n_fu": 32,
+   "nat": 32,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -132.3238687664984,
+    "unit": "eV/cell"
+   },
+   "start_eV": -131.87425134631826,
+   "n_steps": 52,
+   "fmax_final": 0.04447986986546176,
+   "volume_ratio": 1.135881066262657
+  },
+  "mp-1193856": {
+   "formula": "Zr21S8",
+   "n_fu": 1,
+   "nat": 29,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -238.35911712125124,
+    "unit": "eV/cell"
+   },
+   "start_eV": -238.32141455345038,
+   "n_steps": 14,
+   "fmax_final": 0.0450194518515343,
+   "volume_ratio": 1.0006237613473872
+  },
+  "mp-557559": {
+   "formula": "S",
+   "n_fu": 28,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -114.5033052396081,
+    "unit": "eV/cell"
+   },
+   "start_eV": -114.09445547631793,
+   "n_steps": 54,
+   "fmax_final": 0.04806552218439602,
+   "volume_ratio": 1.1420909904415022
+  },
+  "mp-684621": {
+   "formula": "Cu13I15",
+   "n_fu": 1,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -75.2958452525863,
+    "unit": "eV/cell"
+   },
+   "start_eV": -75.26057191896957,
+   "n_steps": 13,
+   "fmax_final": 0.04725015602460617,
+   "volume_ratio": 1.010743580899198
+  },
+  "mp-774745": {
+   "formula": "Li3CuS3",
+   "n_fu": 4,
+   "nat": 28,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -110.99839672653536,
+    "unit": "eV/cell"
+   },
+   "start_eV": -110.95487434865724,
+   "n_steps": 12,
+   "fmax_final": 0.04860413469112742,
+   "volume_ratio": 0.9980811988404131
+  },
+  "mp-1219328": {
+   "formula": "SeS7",
+   "n_fu": 3,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -96.97949103590145,
+    "unit": "eV/cell"
+   },
+   "start_eV": -96.65356097612803,
+   "n_steps": 65,
+   "fmax_final": 0.047081113278782,
+   "volume_ratio": 1.155585243227726
+  },
+  "mp-753714": {
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -94.47783199013628,
+    "unit": "eV/cell"
+   },
+   "start_eV": -94.47646893197768,
+   "n_steps": 2,
+   "fmax_final": 0.04985647238191636,
+   "volume_ratio": 0.9998928656265758
+  },
+  "mp-753741": {
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "nat": 24,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -94.59101524464523,
+    "unit": "eV/cell"
+   },
+   "start_eV": -94.56083534482187,
+   "n_steps": 12,
+   "fmax_final": 0.04549752587093481,
+   "volume_ratio": 1.0017880658160834
+  },
+  "mp-757177": {
+   "formula": "Li6CuS4",
+   "n_fu": 2,
+   "nat": 22,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -87.00256077075142,
+    "unit": "eV/cell"
+   },
+   "start_eV": -87.00131643575995,
+   "n_steps": 2,
+   "fmax_final": 0.04656534499808299,
+   "volume_ratio": 0.9999018340559063
+  },
+  "mp-557376": {
+   "formula": "S",
+   "n_fu": 20,
+   "nat": 20,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -82.16536017232448,
+    "unit": "eV/cell"
+   },
+   "start_eV": -81.91712285846958,
+   "n_steps": 58,
+   "fmax_final": 0.047129654299558905,
+   "volume_ratio": 1.1332106787729732
+  },
+  "mp-753623": {
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "nat": 18,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -70.65794264666256,
+    "unit": "eV/cell"
+   },
+   "start_eV": -70.63662951628454,
+   "n_steps": 11,
+   "fmax_final": 0.04554388864582888,
+   "volume_ratio": 0.9993642058067134
+  },
+  "mp-1103820": {
+   "formula": "Zr3S4",
+   "n_fu": 2,
+   "nat": 14,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -102.55856416454836,
+    "unit": "eV/cell"
+   },
+   "start_eV": -102.549705707209,
+   "n_steps": 7,
+   "fmax_final": 0.03975822473155224,
+   "volume_ratio": 0.9929676521305172
+  },
+  "mp-1215375": {
+   "formula": "Zr5S8",
+   "n_fu": 1,
+   "nat": 13,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -94.88508283945971,
+    "unit": "eV/cell"
+   },
+   "start_eV": -94.86887977238814,
+   "n_steps": 9,
+   "fmax_final": 0.04052076777387846,
+   "volume_ratio": 0.9970201850425072
+  },
+  "mp-1103107": {
+   "formula": "Li",
+   "n_fu": 12,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -22.31970652457297,
+    "unit": "eV/cell"
+   },
+   "start_eV": -22.26801625148878,
+   "n_steps": 15,
+   "fmax_final": 0.04176023090022288,
+   "volume_ratio": 1.0025198460663858
+  },
+  "mp-1147712": {
+   "formula": "CuS2",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -49.213869262632016,
+    "unit": "eV/cell"
+   },
+   "start_eV": -48.88545733947266,
+   "n_steps": 64,
+   "fmax_final": 0.0470001694665894,
+   "volume_ratio": 0.8891537462964144
+  },
+  "mp-1407369": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -48.10513091089244,
+    "unit": "eV/cell"
+   },
+   "start_eV": -48.096453984011006,
+   "n_steps": 14,
+   "fmax_final": 0.04125521403422652,
+   "volume_ratio": 1.0017288529871096
+  },
+  "mp-504": {
+   "formula": "CuS",
+   "n_fu": 6,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -49.63045545806722,
+    "unit": "eV/cell"
+   },
+   "start_eV": -49.57195492492252,
+   "n_steps": 13,
+   "fmax_final": 0.045161768545225446,
+   "volume_ratio": 1.029229314663165
+  },
+  "mp-570136": {
+   "formula": "CuI",
+   "n_fu": 6,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -33.43305111362471,
+    "unit": "eV/cell"
+   },
+   "start_eV": -33.36126181304902,
+   "n_steps": 26,
+   "fmax_final": 0.045003923624003656,
+   "volume_ratio": 1.0592086448910016
+  },
+  "mp-753371": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.58712203117085,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.58712203117085,
+   "n_steps": 0,
+   "fmax_final": 0.031371907877328055,
+   "volume_ratio": 1.0
+  },
+  "mp-753605": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.82904517933532,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.82828279806164,
+   "n_steps": 2,
+   "fmax_final": 0.04799530094182318,
+   "volume_ratio": 1.0001231890552142
+  },
+  "mp-774736": {
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -48.102399832756845,
+    "unit": "eV/cell"
+   },
+   "start_eV": -48.100961382524524,
+   "n_steps": 3,
+   "fmax_final": 0.04897433101007894,
+   "volume_ratio": 1.0003064893113562
+  },
+  "mp-861228": {
+   "formula": "Li3CuS2",
+   "n_fu": 2,
+   "nat": 12,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -47.4298453880541,
+    "unit": "eV/cell"
+   },
+   "start_eV": -47.4298453880541,
+   "n_steps": 0,
+   "fmax_final": 0.03057223430960378,
+   "volume_ratio": 1.0
+  },
+  "mp-754086": {
+   "formula": "Li2CuS2",
+   "n_fu": 2,
+   "nat": 10,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -39.66427636996352,
+    "unit": "eV/cell"
+   },
+   "start_eV": -39.6632172655894,
+   "n_steps": 3,
+   "fmax_final": 0.048470847667488624,
+   "volume_ratio": 1.000052185187181
+  },
+  "mp-995393": {
+   "formula": "LiS4",
+   "n_fu": 2,
+   "nat": 10,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -39.332657230740196,
+    "unit": "eV/cell"
+   },
+   "start_eV": -39.25327750898113,
+   "n_steps": 22,
+   "fmax_final": 0.0476919347610298,
+   "volume_ratio": 1.0042318813295779
+  },
+  "mp-1185338": {
+   "formula": "LiCu3",
+   "n_fu": 2,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -26.60059140005758,
+    "unit": "eV/cell"
+   },
+   "start_eV": -26.562950536921186,
+   "n_steps": 9,
+   "fmax_final": 0.03039744755446707,
+   "volume_ratio": 1.0369962524507539
+  },
+  "mp-32750": {
+   "formula": "CuI",
+   "n_fu": 4,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -22.241670065616706,
+    "unit": "eV/cell"
+   },
+   "start_eV": -22.217760769793024,
+   "n_steps": 8,
+   "fmax_final": 0.034790972527195686,
+   "volume_ratio": 1.0249228460177042
+  },
+  "mp-673245": {
+   "formula": "CuI",
+   "n_fu": 4,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -22.231441542080393,
+    "unit": "eV/cell"
+   },
+   "start_eV": -22.213998163543156,
+   "n_steps": 10,
+   "fmax_final": 0.04923588802797933,
+   "volume_ratio": 1.006605079975596
+  },
+  "mp-9921": {
+   "formula": "ZrS3",
+   "n_fu": 2,
+   "nat": 8,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -51.63121338493556,
+    "unit": "eV/cell"
+   },
+   "start_eV": -51.59647234416839,
+   "n_steps": 25,
+   "fmax_final": 0.04747980314222009,
+   "volume_ratio": 1.0343478925310023
+  },
+  "mp-1215543": {
+   "formula": "Zr3S4",
+   "n_fu": 1,
+   "nat": 7,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -53.28019575527552,
+    "unit": "eV/cell"
+   },
+   "start_eV": -53.27343495966726,
+   "n_steps": 15,
+   "fmax_final": 0.04766689739349563,
+   "volume_ratio": 1.001556344516014
+  },
+  "mp-1077723": {
+   "formula": "Zr",
+   "n_fu": 6,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -51.09237358770609,
+    "unit": "eV/cell"
+   },
+   "start_eV": -51.0709963194642,
+   "n_steps": 12,
+   "fmax_final": 0.049964272489079684,
+   "volume_ratio": 0.9939454008223005
+  },
+  "mp-1225993": {
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.931160782029323,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.69623132747387,
+   "n_steps": 30,
+   "fmax_final": 0.039981599292376026,
+   "volume_ratio": 0.8564747284338933
+  },
+  "mp-2014814": {
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.947115816493852,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.88307045130932,
+   "n_steps": 27,
+   "fmax_final": 0.04771883782431526,
+   "volume_ratio": 1.0765118149931958
+  },
+  "mp-2831205": {
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.515513576709466,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.515513576709466,
+   "n_steps": 0,
+   "fmax_final": 0.049918742477397166,
+   "volume_ratio": 1.0
+  },
+  "mp-774712": {
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.74063480575845,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.737831484395414,
+   "n_steps": 10,
+   "fmax_final": 0.043049394360654074,
+   "volume_ratio": 1.0079358284507205
+  },
+  "mp-861189": {
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "nat": 6,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -23.851013784708535,
+    "unit": "eV/cell"
+   },
+   "start_eV": -23.599031920109528,
+   "n_steps": 35,
+   "fmax_final": 0.04447208206369832,
+   "volume_ratio": 0.9949051538945478
+  },
+  "mp-2766484": {
+   "formula": "CuI4",
+   "n_fu": 1,
+   "nat": 5,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -10.228374508285096,
+    "unit": "eV/cell"
+   },
+   "start_eV": -10.123283099573577,
+   "n_steps": 21,
+   "fmax_final": 0.04946310024128161,
+   "volume_ratio": 1.122324981856849
+  },
+  "mp-752881": {
+   "formula": "Li2CuS2",
+   "n_fu": 1,
+   "nat": 5,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -19.827759162916653,
+    "unit": "eV/cell"
+   },
+   "start_eV": -19.82673382647318,
+   "n_steps": 3,
+   "fmax_final": 0.04975613303844756,
+   "volume_ratio": 1.0004322411972777
+  },
+  "mp-1185312": {
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -13.3239657789548,
+    "unit": "eV/cell"
+   },
+   "start_eV": -13.311564244022374,
+   "n_steps": 5,
+   "fmax_final": 0.04881062449730271,
+   "volume_ratio": 1.022624070134503
+  },
+  "mp-22863": {
+   "formula": "CuI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.099722315363751,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.064134743851781,
+   "n_steps": 24,
+   "fmax_final": 0.04554003766484844,
+   "volume_ratio": 1.0802643066587574
+  },
+  "mp-568273": {
+   "formula": "LiI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.64967494839438,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.647593529196955,
+   "n_steps": 6,
+   "fmax_final": 0.04323828027325801,
+   "volume_ratio": 1.009974981015433
+  },
+  "mp-570081": {
+   "formula": "CuI",
+   "n_fu": 2,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.142702582777304,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.122297035774722,
+   "n_steps": 19,
+   "fmax_final": 0.0456837453204555,
+   "volume_ratio": 1.0481901935490716
+  },
+  "mp-753722": {
+   "formula": "LiCuS2",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -16.014816711088322,
+    "unit": "eV/cell"
+   },
+   "start_eV": -16.010461888489996,
+   "n_steps": 9,
+   "fmax_final": 0.0457956208452767,
+   "volume_ratio": 0.9916050125061119
+  },
+  "mp-862658": {
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -13.34285050211842,
+    "unit": "eV/cell"
+   },
+   "start_eV": -13.325478370204078,
+   "n_steps": 6,
+   "fmax_final": 0.008930047410031356,
+   "volume_ratio": 1.0342578928007233
+  },
+  "mp-975882": {
+   "formula": "Li3Cu",
+   "n_fu": 1,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -9.460817043579585,
+    "unit": "eV/cell"
+   },
+   "start_eV": -9.458239376280545,
+   "n_steps": 6,
+   "fmax_final": 0.04696967446769928,
+   "volume_ratio": 1.0109309350430296
+  },
+  "mp-989695": {
+   "formula": "Cu",
+   "n_fu": 4,
+   "nat": 4,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -14.996846551980514,
+    "unit": "eV/cell"
+   },
+   "start_eV": -14.97554321801314,
+   "n_steps": 5,
+   "fmax_final": 0.024761191628790074,
+   "volume_ratio": 1.032999410319986
+  },
+  "mp-1063005": {
+   "formula": "Li",
+   "n_fu": 3,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -5.680428447971607,
+    "unit": "eV/cell"
+   },
+   "start_eV": -5.680428447971607,
+   "n_steps": 0,
+   "fmax_final": 0.01906537725083957,
+   "volume_ratio": 1.0
+  },
+  "mp-1153": {
+   "formula": "Li2S",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -12.000673112528439,
+    "unit": "eV/cell"
+   },
+   "start_eV": -12.000147414232366,
+   "n_steps": 3,
+   "fmax_final": 0.044819792005017206,
+   "volume_ratio": 1.0033978649013091
+  },
+  "mp-12087": {
+   "formula": "Cu2S",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.714579209144247,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.712163556347603,
+   "n_steps": 4,
+   "fmax_final": 0.027492959028871177,
+   "volume_ratio": 1.0107793357881565
+  },
+  "mp-1225811": {
+   "formula": "Cu2S",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.885755491835894,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.87507863408197,
+   "n_steps": 11,
+   "fmax_final": 0.04793087070855399,
+   "volume_ratio": 1.0273316662388658
+  },
+  "mp-2286": {
+   "formula": "Li2Se",
+   "n_fu": 1,
+   "nat": 3,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -11.135900353201368,
+    "unit": "eV/cell"
+   },
+   "start_eV": -11.133385856317634,
+   "n_steps": 5,
+   "fmax_final": 0.04256839186556722,
+   "volume_ratio": 1.0125921490135608
+  },
+  "mp-10173": {
+   "formula": "Li",
+   "n_fu": 2,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -3.8059190685175643,
+    "unit": "eV/cell"
+   },
+   "start_eV": -3.8052100585980018,
+   "n_steps": 5,
+   "fmax_final": 0.04550754680984333,
+   "volume_ratio": 0.9991500614990293
+  },
+  "mp-131": {
+   "formula": "Zr",
+   "n_fu": 2,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -17.060176427291676,
+    "unit": "eV/cell"
+   },
+   "start_eV": -17.045373955382928,
+   "n_steps": 4,
+   "fmax_final": 0.04016110256309582,
+   "volume_ratio": 0.9990469243558436
+  },
+  "mp-22899": {
+   "formula": "LiI",
+   "n_fu": 1,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -5.831952636936941,
+    "unit": "eV/cell"
+   },
+   "start_eV": -5.829303704461197,
+   "n_steps": 5,
+   "fmax_final": 0.030009024531265766,
+   "volume_ratio": 1.0203788893659427
+  },
+  "mp-989782": {
+   "formula": "Cu",
+   "n_fu": 2,
+   "nat": 2,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -7.493511796741862,
+    "unit": "eV/cell"
+   },
+   "start_eV": -7.48195228662942,
+   "n_steps": 10,
+   "fmax_final": 0.034601661211431496,
+   "volume_ratio": 1.0343474806195163
+  },
+  "mp-135": {
+   "formula": "Li",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -1.9037685120960939,
+    "unit": "eV/cell"
+   },
+   "start_eV": -1.9037685120960939,
+   "n_steps": 0,
+   "fmax_final": 0.006082153503489509,
+   "volume_ratio": 1.0
+  },
+  "mp-51": {
+   "formula": "Li",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -1.9021413113239758,
+    "unit": "eV/cell"
+   },
+   "start_eV": -1.9021413113239758,
+   "n_steps": 0,
+   "fmax_final": 0.026406256384537963,
+   "volume_ratio": 1.0
+  },
+  "mp-8635": {
+   "formula": "Zr",
+   "n_fu": 1,
+   "nat": 1,
+   "state": "ok",
+   "energy": {
+    "status": "ok",
+    "value": -8.4834439667249,
+    "unit": "eV/cell"
+   },
+   "start_eV": -8.4834439667249,
+   "n_steps": 0,
+   "fmax_final": 0.02095834302866637,
+   "volume_ratio": 1.0
+  }
+ }
+}

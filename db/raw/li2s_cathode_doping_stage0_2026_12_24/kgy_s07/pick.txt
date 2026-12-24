@@ -1,0 +1,8 @@
+JOBS=4
+JOB_LIST=VC_mp_1186 VC_mp_2286 VC_mp_570935 VC_mp_1177695
+FAILED=0
+DROPPED=I__mp-639751 (2.38)
+LP_Se=Li2S__host_uma + Li2Se__mp-2286
+LP_CuI=Li2S__host_uma + Li3CuS2__mp-1177695 + LiI__mp-570935
+LP_Zr8c=Li2S__host_uma + ZrS2__mp-1186
+LP_Zr4b=Li2S__host_uma + ZrS2__mp-1186

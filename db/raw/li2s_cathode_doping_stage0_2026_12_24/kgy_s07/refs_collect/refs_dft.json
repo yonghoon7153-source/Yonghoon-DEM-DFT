@@ -1,0 +1,69 @@
+{
+ "schema": "li2s_s067_collect/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "e41be446f257ca58bb22f6909f8300d8a33b5753b7e31a3d068cb8cba0d7e45a",
+ "tool": "ffa4357d6e719d72",
+ "li2s": {
+  "energy_eV_fu": -725.7439469908984,
+  "source": "db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out",
+  "sha256": "0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e"
+ },
+ "jobs": {
+  "mp-1186": {
+   "job": "VC_mp_1186",
+   "name": "ZrS2__mp-1186",
+   "n_fu": 1,
+   "state": "ok",
+   "flags": [],
+   "reason": null,
+   "energy": {
+    "status": "ok",
+    "value": -2009.4837898512562,
+    "unit": "eV/cell"
+   },
+   "energy_eV_fu": -2009.4837898512562
+  },
+  "mp-2286": {
+   "job": "VC_mp_2286",
+   "name": "Li2Se__mp-2286",
+   "n_fu": 1,
+   "state": "ok",
+   "flags": [],
+   "reason": null,
+   "energy": {
+    "status": "ok",
+    "value": -990.8550255961557,
+    "unit": "eV/cell"
+   },
+   "energy_eV_fu": -990.8550255961557
+  },
+  "mp-570935": {
+   "job": "VC_mp_570935",
+   "name": "LiI__mp-570935",
+   "n_fu": 2,
+   "state": "ok",
+   "flags": [],
+   "reason": null,
+   "energy": {
+    "status": "ok",
+    "value": -2185.2242365493016,
+    "unit": "eV/cell"
+   },
+   "energy_eV_fu": -1092.6121182746508
+  },
+  "mp-1177695": {
+   "job": "VC_mp_1177695",
+   "name": "Li3CuS2__mp-1177695",
+   "n_fu": 2,
+   "state": "ok",
+   "flags": [],
+   "reason": null,
+   "energy": {
+    "status": "ok",
+    "value": -13493.139085528239,
+    "unit": "eV/cell"
+   },
+   "energy_eV_fu": -6746.569542764119
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "uma": {
+  "tasks": 155,
+  "wall_s_sum": 308.0,
+  "slowest": [
+   [
+    "phase:mp-583072",
+    22.628
+   ],
+   [
+    "phase:mp-1977409",
+    15.618
+   ],
+   [
+    "phase:mp-558964",
+    13.136
+   ],
+   [
+    "phase:mp-561370",
+    13.052
+   ],
+   [
+    "phase:mp-83",
+    11.744
+   ],
+   [
+    "phase:mp-556269",
+    11.525
+   ],
+   [
+    "phase:mp-555915",
+    10.923
+   ],
+   [
+    "phase:mp-570481",
+    6.972
+   ],
+   [
+    "phase:mp-557869",
+    5.912
+   ],
+   [
+    "phase:mp-684898",
+    5.752
+   ]
+  ]
+ },
+ "jobs": [
+  {
+   "job": "VC_mp_1186",
+   "state": "ok",
+   "wall_s": 139.65,
+   "ram": "361.43 MB"
+  },
+  {
+   "job": "VC_mp_2286",
+   "state": "ok",
+   "wall_s": 154.62,
+   "ram": "308.30 MB"
+  },
+  {
+   "job": "VC_mp_570935",
+   "state": "ok",
+   "wall_s": 66.4,
+   "ram": "622.63 MB"
+  },
+  {
+   "job": "VC_mp_1177695",
+   "state": "ok",
+   "wall_s": 1878.58,
+   "ram": "1.53 GB"
+  }
+ ],
+ "dft_used_s": 2260,
+ "gpu": {
+  "mem_used_MiB_max": 7607,
+  "samples": 88,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}
