@@ -2158,6 +2158,139 @@ def check_us_spelling(verbose=True, text=None):
     return errs, warns
 
 
+#: ★ 규칙 P (2026-12-24 · 1저자 *"가장 좋은건 우리의 가장 큰 힘인 이 litdb로 사고하는거니까"* · *"가장 상위에 박아두고
+#    원칙을 지킬 수 있음 좋을듯"*) — **계산을 등록할 때마다 '근거 논문' 절.**  네 가지를 본다:
+#    ① 자리 — CLAUDE.md 의 첫 절이 이 원칙이고, 스킬 · 물려 놓은 자리가 끊기지 않았다 (규칙이 조용히 사라지면 빨개진다)
+#    ② 근거 지도 (docs/design_basis.md) — 줄마다 판정이 있고, 논문 이름이 서랍에 있고, 인용문이 digest 의 그 줄에 그대로 있다
+#    ③ 새 등록 문서 — 이 규칙보다 뒤에 생긴 것은 절이 있고 비어 있지 않다 (꼴 · 반례 = litdb_sync.basis_problems · P-1–P-25)
+#    ④ 잡을 내는 새 폴더 — 등록이 없는 개발 계산도 절 하나 (또는 절이 있는 문서를 가리키는 줄 `근거 논문 = `…``)
+#    '새 것' = 규칙이 생기기 바로 앞 커밋 (P_BORN) 에 없던 파일이다 — 날짜로 거르지 않는다 (옛 폴더 안의 새 판을 놓친다).
+#    남의 판정문 · 우리가 보낸 요청서 · 돌아온 자료는 뺀다 (_P_NOT_OURS · 뺀 수를 찍는다).
+#    ⚠ 못 막는 것: 이름에 등록이 없고 잡도 내지 않는 글 · scripts/ 에만 있는 발사 도구 · 맞는 논문을 골랐는가 · 해석이 옳은가.
+#      그것은 사람과 반박 창 몫이다 (요청서가 이 절을 가리킨다 — relay 스킬).
+#    ⚠ GPU 기계의 러너가 발사 전에 이 검사기를 부른다 → 논문 가지가 없는 사본에서는 이름 확인만 **경고**로 내린다 (꼴은 그대로 오류).
+P_BORN = '3a056e55e41dc375442ed15bc180e3f618aa86d2'
+P_MAP, P_QUOTES = 'docs/design_basis.md', 'docs/design_basis_quotes.tsv'
+P_SKILL = '.claude/skills/litdb-first/SKILL.md'
+P_LINKS = ('CLAUDE.md', 'AGENTS.md', '.claude/commands/kickoff.md', '.claude/skills/relay/SKILL.md', '.claude/agents/litdb-curator.md')
+_P_REG = re.compile(r'prereg|registration|등록|amendment|addendum', re.I)
+_P_NOT_OURS = re.compile(r'^docs/(?:data|collab|claude_md_archive)/|(?:^|/)(?:rebuttal|codex|agy|antigravity)[_-]', re.I)
+_P_JOB = re.compile(r'^\s*#SBATCH\b|(?:^|[;&|(\s])sbatch\s+[-"$\w/~]', re.M)
+_P_JOBFILE = re.compile(r'\.(?:sh|sbatch|slurm|py|txt)$')
+_P_POINT = re.compile(r'^\W*근거 논문\W*[=:—–]\s*`(docs/[^`]+\.md)`', re.M)
+
+
+def p_targets(files, old, read):
+    """→ (절이 있어야 할 새 등록 문서, 잡을 내는 새 폴더, 뺀 문서)."""
+    new = [f for f in files if f not in old and f.startswith('docs/')]
+    named = [f for f in new if f.endswith('.md') and _P_REG.search(f)]
+    skip = [f for f in named if _P_NOT_OURS.search(f)]
+    jobs = set()
+    for f in new:
+        if _P_JOBFILE.search(f) and not _P_NOT_OURS.search(f) and _P_JOB.search(read(f) or ''):
+            part = f.split('/')[:-1]
+            k = max((i for i, x in enumerate(part, 1) if re.search(r'20\d{6}', x)), default=len(part))
+            jobs.add('/'.join(part[:k]))                     # 날짜가 붙은 폴더까지가 한 계산이다
+    return [f for f in named if f not in skip], sorted(jobs), skip
+
+
+def p_file_problems(targets, read, files, at):
+    """→ (문제, 정보).  잡 폴더는 그 폴더의 글 하나에 절이 있거나, 절이 있는 문서를 가리키면 된다."""
+    import litdb_sync as LS
+    docs, jobs, _ = targets
+    errs, info = [], {'ok': 0, 'exempt': [], 'unseen': set()}
+
+    def one(f):
+        bad, i = LS.basis_problems(read(f) or '', at)
+        if i['unseen']:
+            info['unseen'].add(i['pin'])
+        return bad, i
+    for f in docs:
+        m = _P_POINT.search(read(f) or '')
+        bad, i = one(m[1]) if m and not LS.basis_section(read(f) or '') else one(f)
+        errs += [x.replace('| ', f'| {f}: ', 1) for x in bad]
+        info['ok'] += not bad
+        if i['exempt']:
+            info['exempt'].append(f"{f} — {i['exempt'][:80]}")
+    for d in jobs:
+        why = []
+        for f in (x for x in files if x.startswith(d + '/') and x.endswith('.md')):
+            t = read(f) or ''
+            m = _P_POINT.search(t)
+            tgt = f if LS.basis_section(t) else m[1] if m else None
+            if tgt:
+                why.append([] if read(tgt) and not one(tgt)[0] else [tgt])
+        if [] in why:
+            info['ok'] += 1
+        else:
+            errs.append(f"P_JOB| {d}: 잡을 내는 폴더인데 '근거 논문' 절이 없다"
+                        + (f" (가리킨 {why[0][0]} 의 절이 없거나 틀렸다)" if why else ' (절 하나 · 또는 `근거 논문 = `docs/…md`` 한 줄)'))
+    return errs, info
+
+
+def p_place_problems(read):
+    """원칙이 맨 위 · 스킬 · 물려 놓은 자리에 그대로 있는가."""
+    errs = []
+    cm = read('CLAUDE.md') or ''
+    top = re.search(r'^## (.*)\n((?:(?!## ).*\n)*)', cm, re.M)
+    if not top or 'litdb' not in top[1] or any(x not in top[2] for x in (P_SKILL, P_MAP, '근거 논문', '규칙 P')):
+        errs.append("P_TOP| CLAUDE.md 의 첫 절이 'litdb 로 먼저 생각한다' 가 아니다 (스킬 · 지도 · 근거 논문 · 규칙 P 를 가리켜야 한다)")
+    if not re.match(r'---\nname: litdb-first\n', read(P_SKILL) or ''):
+        errs.append(f'P_SKILL| {P_SKILL} 이 없거나 이름이 litdb-first 가 아니다')
+    errs += [f'P_LINK| {f} 가 litdb-first 스킬을 가리키지 않는다' for f in P_LINKS if 'litdb-first' not in (read(f) or '')]
+    return errs
+
+
+def _p_read(rel):
+    p = os.path.join(ROOT, rel)
+    if not os.path.isfile(p) or os.path.getsize(p) > 4_000_000:
+        return None
+    with open(p, encoding='utf-8', errors='replace') as f:
+        return f.read()
+
+
+def check_registration_basis(verbose=True):
+    """→ (문제 목록, 경고).  규칙 P — 등록마다 근거 논문."""
+    import litdb_sync as LS
+    errs, warns = p_place_problems(_p_read), []
+    git = lambda *a: _sp.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
+    ls = git('-c', 'core.quotepath=off', 'ls-files', '-co', '--exclude-standard', 'docs')
+    if ls.returncode:
+        return errs + ['P_GIT| git ls-files 가 안 된다 — 새 등록을 셀 수 없다: ' + ls.stderr.strip()[:120]], warns
+    files = [f for f in ls.stdout.split('\n') if f and os.path.isfile(os.path.join(ROOT, f))]
+    born = git('-c', 'core.quotepath=off', 'ls-tree', '-r', '--name-only', P_BORN, 'docs')
+    if born.returncode:                                       # 얕은 사본: 규칙이 생긴 커밋이 없다 → 경로 날짜로 가른다
+        warns.append(f'규칙 P: 커밋 {P_BORN[:9]} 이 없어 새 문서를 경로 날짜로 가렸다')
+        old = {f for f in files if max(re.findall(r'20\d{6}', f), default='0') < '20261225'}
+    else:
+        old = set(born.stdout.split('\n'))
+    tg = p_targets(files, old, _p_read)
+    e, info = p_file_problems(tg, _p_read, files, LS.slugs_at)
+    errs += e
+    m = _p_read(P_MAP)
+    rows = quotes = 0
+    if m is None:
+        errs.append(f'P_MAP| 근거 지도 {P_MAP} 가 없다')
+    else:
+        e, i = LS.basis_problems(m, LS.slugs_at, draft=True)
+        errs += [x.replace('| ', f'| {P_MAP}: ', 1) for x in e]
+        rows = i['rows']
+        if i['unseen']:
+            info['unseen'].add(i['pin'])
+        elif i['pin']:
+            e, quotes = LS.quote_problems(_p_read(P_QUOTES) or '', LS.digest_lines, m)
+            errs += [x.replace('| ', f'| {P_QUOTES}: ', 1) for x in e]
+    warns += [f'규칙 P: 논문 가지 판 {x} 이 이 저장소에 없어 논문 이름은 확인하지 못했다 (python3 scripts/litdb_sync.py --fetch)'
+              for x in sorted(info['unseen'])]
+    if verbose:
+        for x in info['exempt']:
+            print(f'  · 해당 없음: {x}')
+        if not errs:
+            print(f'  ✓ 근거 지도 {rows} 줄 (인용문 {quotes} 개가 원문 줄과 같다) · 새 등록 {len(tg[0])} · 새 잡 폴더 {len(tg[1])} '
+                  f'· 남의 글 {len(tg[2])} 개는 뺐다')
+    return errs, warns
+
+
 def run_all(verbose=True):
     errs, warns = [], []
     for title, fn in (('규칙 I — 본체 ↔ 폴백 사본 패리티', check_copy_parity),
@@ -2175,7 +2308,8 @@ def run_all(verbose=True):
                        check_entrypoint_smoke),
                       ('규칙 F — 지역 import 그림자 (조용한 기능 꺼짐)', check_local_import_shadows),
                       ('규칙 N — 킷 러너의 재하율 라벨이 실물인가', check_kit_rate_label),
-                      ('규칙 O — 원고 산문은 미국식 철자', check_us_spelling)):
+                      ('규칙 O — 원고 산문은 미국식 철자', check_us_spelling),
+                      ("규칙 P — 등록마다 '근거 논문' (litdb 로 먼저 생각한다)", check_registration_basis)):
         if verbose:
             print(f'\n{title}')
         e, w = fn(verbose=verbose)
@@ -2241,6 +2375,80 @@ def _selftest():
                                               'realistic and centered')[0] == [])
     chk('O-4: 백틱 안의 코드 식별자는 안 잡는다 (`--fibre-buckle` · `fibre_stamp`)',
         check_us_spelling(verbose=False, text='run with `--fibre-buckle` and read `fibre_stamp`')[0] == [])
+
+    # ── 규칙 P — 등록마다 근거 논문 (1저자 12-24) · 합성 글만 쓴다 (논문 가지가 없는 GPU 기계에서도 돈다) ──────────
+    import litdb_sync as _LS
+    _have = {'otani2025_friction', 'bazzoun2025_sweep', 'dem_stress_review'}
+    _at = lambda pin: _have if pin == '71a7b01cd' else None
+    _hd = '| 우리가 고른 것 | 값 | 문헌 | 판정 · 할 일 |\n|---|---|---|---|\n'
+    _r1 = '| SE–SE 마찰 | 0.5 | 0.4–0.5 (`otani2025_friction` L31 · `bazzoun2025_sweep` L88) | 범위 안 |\n'
+    _r2 = '| 유지 시간 | 0.2 µs | 못 찾음 | 근거 없음 — 유지 시간 두 배로 확인 |\n'
+    _pin, _say = '논문 가지 판 `71a7b01cd`\n\n', '\n**미리 본 답** — 기공률 12 % 앞뒤 (문헌 범위 10–13 %)\n'
+    _doc = lambda body, h='## 3. 근거 논문': '# 등록 — 시험\n\n' + h + '\n' + body + '\n## 4. 다음\n본문\n'
+    _good = _doc(_pin + _hd + _r1 + _r2 + _say)
+    _c = lambda t, at=_at, **k: {x.split('|', 1)[0] for x in _LS.basis_problems(t, at, **k)[0]}
+    chk('P-1: 리포가 지금 통과한다', check_registration_basis(verbose=False)[0] == [])
+    chk('P-2: 제대로 쓴 절은 통과한다', _c(_good) == set())
+    chk('P-3: 절이 없으면 잡는다', _c('# 등록\n본문\n') == {'P_NO_SECTION'})
+    chk('P-4: 제목만 있고 비어 있으면 잡는다', 'P_EMPTY' in _c(_doc('')))
+    chk('P-5: 서랍에 없는 논문 이름을 잡는다', _c(_good.replace('otani2025_friction', 'otani2025_frictoin')) == {'P_SLUG'})
+    chk('P-6: 판정이 없는 줄을 잡는다', _c(_good.replace('| 범위 안 |', '| 괜찮음 |')) == {'P_VERDICT'})
+    chk("P-7: '다름' · '근거 없음' 에 할 일이 없으면 잡는다",
+        _c(_good.replace('근거 없음 — 유지 시간 두 배로 확인', '근거 없음')) == {'P_ACTION'}
+        and _c(_good.replace('| 범위 안 |', '| 다름 |')) == {'P_ACTION'})
+    chk("P-8: 논문 없이 '맞음' 이라고 쓰면 잡는다",
+        _c(_doc(_pin + _hd + _r1 + '| 온도 | 25 °C | 다들 그렇게 한다 | 맞음 |\n' + _say)) == {'P_NO_PAPER'})
+    chk('P-9: 미리 본 답이 없으면 잡는다', _c(_doc(_pin + _hd + _r1)) == {'P_PREDICT'})
+    chk('P-10: 어느 판의 서랍을 봤는지 없으면 잡는다', _c(_doc(_hd + _r1 + _say)) == {'P_PIN'})
+    chk("P-11: '해당 없음' 은 이유가 있어야 통과한다",
+        _c(_doc('해당 없음 — 속도만 재는 시험이라 물리 값을 새로 고르지 않는다\n')) == set()
+        and 'P_EMPTY' in _c(_doc('해당 없음\n')))
+    chk('P-12: 코드 블록 · 주석 안의 절은 절이 아니다',
+        _c('# 등록\n```\n' + _good + '```\n') == {'P_NO_SECTION'}
+        and _c('# 등록\n<!--\n' + _good + '-->\n') == {'P_NO_SECTION'})
+    chk('P-13: 절이 둘이면 잡는다', 'P_TWICE' in _c(_good + _good))
+    chk('P-14: 칸 수가 다른 줄을 잡는다', _c(_good.replace(_r1, _r1.replace(' | 0.5 |', ' |'))) == {'P_CELLS'})
+    chk('P-15: 논문 가지가 안 보이면 오류가 아니라 못 봤다는 표지 (서버) · 꼴은 그대로 본다',
+        _c(_good, lambda pin: None) == set() and _LS.basis_problems(_good, lambda pin: None)[1]['unseen']
+        and _c(_good.replace('| 범위 안 |', '| 괜찮음 |'), lambda pin: None) == {'P_VERDICT'})
+    chk("P-16: '읽는 중' 은 지도에서만 된다",
+        _c(_good.replace('| 범위 안 |', '| 읽는 중 |')) == {'P_VERDICT'}
+        and _c(_good.replace('| 범위 안 |', '| 읽는 중 |'), draft=True) == set())
+    _old = {'docs/reviews/a_20261201/registration.md', 'docs/reviews/a_20261201/run.sh'}
+    _sb = {'docs/reviews/b_20261226/run.sh': '#!/bin/bash\n#SBATCH -n 4\n', 'docs/reviews/c_20261226/look.sh': 'squeue -u me\n',
+           'docs/reviews/d_20261226/run.sh': 'sbatch --parsable job.sh\n', 'docs/reviews/d_20261226/README.md': '근거 논문 = `docs/reviews/n_prereg_20261226.md`\n',
+           'docs/reviews/n_prereg_20261226.md': _good, 'docs/reviews/a_20261201/registration.md': 'x', 'docs/reviews/a_20261201/registration_v2.md': 'x',
+           'docs/reviews/a_20261201/run.sh': '#SBATCH\n', 'docs/reviews/codex_review_z_prereg_20261226.md': 'x', 'docs/data/ret_20261226/job.sbatch': '#SBATCH\n'}
+    _tg = p_targets(sorted(_sb), _old, _sb.get)
+    chk('P-17: 새 등록은 날짜와 무관하게 잡고 (옛 폴더 안의 새 판도) · 옛 등록 · 남의 판정문은 두고 본다',
+        _tg[0] == ['docs/reviews/a_20261201/registration_v2.md', 'docs/reviews/n_prereg_20261226.md'])
+    chk('P-18: 잡을 내는 새 폴더를 잡는다 (옛 파일 · 감시만 하는 것 · 돌아온 자료는 아님)',
+        _tg[1] == ['docs/reviews/b_20261226', 'docs/reviews/d_20261226'])
+    _pf = lambda drop=(), **edit: p_file_problems(_tg, {**{k: v for k, v in _sb.items() if k not in drop}, **edit}.get, sorted(_sb), _at)[0]
+    chk('P-19: 절 없는 등록 · 절 없는 잡 폴더를 이름을 대고 잡는다 · 가리키는 줄은 통과한다',
+        [x.split('|', 1)[0] + ' ' + x.split('| ', 1)[1].split(':')[0] for x in _pf()]
+        == ['P_NO_SECTION docs/reviews/a_20261201/registration_v2.md', 'P_JOB docs/reviews/b_20261226'])
+    chk('P-20: 가리키는 문서에 절이 없으면 잡는다',
+        any(x.startswith('P_JOB') and 'd_20261226' in x for x in _pf(drop=('docs/reviews/n_prereg_20261226.md',))))
+    _cm = open(os.path.join(ROOT, 'CLAUDE.md'), encoding='utf-8').read()
+    _top = _cm.index('\n## '); _nxt = _cm.index('\n## ', _top + 1); _aft = _cm.index('\n## ', _nxt + 1)
+    _pl = lambda **k: {x.split('|', 1)[0] for x in p_place_problems(lambda q: k.get(q.replace('/', '_').replace('.', '_').replace('-', '_'),
+                                                                                  open(os.path.join(ROOT, q), encoding='utf-8').read()))}
+    chk('P-21: 맨 위 블록 · 스킬 · 물려 놓은 자리가 지금 그대로다', _pl() == set())
+    chk('P-22: 맨 위 블록을 지우거나 아래로 내리면 잡는다',
+        _pl(CLAUDE_md=_cm[:_top] + _cm[_nxt:]) == {'P_TOP'} and _pl(CLAUDE_md=_cm[:_top] + _cm[_nxt:_aft] + _cm[_top:_nxt] + _cm[_aft:]) == {'P_TOP'})
+    chk('P-23: 스킬 이름이 바뀌거나 물린 자리가 끊기면 잡는다',
+        _pl(_claude_skills_litdb_first_SKILL_md='---\nname: x\n---\n') == {'P_SKILL'} and _pl(AGENTS_md='x') == {'P_LINK'})
+    _q = '# 논문 가지 판 71a7b01cd\notani2025_friction\t2\tμ = 0.5\n'
+    _dg = lambda pin, slug: ['# 제목', '| 마찰 | μ = 0.5 |', '끝'] if slug == 'otani2025_friction' else None
+    chk('P-24: 인용문이 그 줄에 그대로 있어야 한다',
+        _LS.quote_problems(_q, _dg)[0] == [] and _LS.quote_problems(_q.replace('\t2\t', '\t3\t'), _dg)[0] != []
+        and _LS.quote_problems(_q.replace('0.5', '0.6'), _dg)[0] != [] and _LS.quote_problems(_q.replace('friction', 'x'), _dg)[0] != [])
+    chk('P-26: 지도가 대는 원문 줄은 인용문 표에 있어야 한다 (줄 · 범위)',
+        _LS.quote_problems(_q, _dg, '`otani2025_friction` L2 · `otani2025_friction` L1–L3')[0] == []
+        and [x.split('|')[0] for x in _LS.quote_problems(_q, _dg, '(`otani2025_friction` L2, L3)')[0]] == ['P_UNQUOTED'])
+    chk('P-25: 지도에서 같은 번호를 두 번 쓰면 잡는다',
+        'P_TWICE_ID' in _c(_good.replace(_r2, _r2.replace('유지 시간', 'SE–SE 마찰')), draft=True))
 
     from scipy import ndimage
     chk('A: 프로브가 6-face 를 거동으로 읽는다',

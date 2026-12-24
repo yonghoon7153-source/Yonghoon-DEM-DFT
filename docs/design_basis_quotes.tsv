@@ -1,0 +1,104 @@
+# 근거 지도 (docs/design_basis.md) 의 숫자가 선 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (그대로) · 검사 = scripts/check_method_discipline.py 규칙 P
+# 논문 가지 판 fd7f11038
+arzt1982_particle_coordination_densification_spheres	49	Z = Z₀ + 9.5(D − D₀) (D < 0.85)
+arzt1982_particle_coordination_densification_spheres	51	a = 3(D − D₀) ± 8 %
+arzt1982_particle_coordination_densification_spheres	54	P_eff = f/a = 4πp/[a(D)Z(D)D]
+bazzoun2025_dem_parameter_sensitivity_assb_cathode	42	| **E_SE** | **20.5 GPa** (범위 15–200 sweep) | LPSCl |
+bazzoun2025_dem_parameter_sensitivity_assb_cathode	45	| **마찰 μ (SE-SE/CAM-CAM/CAM-SE)** | **모두 0.4 (범위 0.2–0.6)**
+cantor2020_compaction_model_highly_deformable_particles	43	P/E 0.5 에서 φ 0.985 → 0.973 (μ 0 → 0.8 · 판독)
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	92	| D50 | **≈9.9 µm** | ≈1.2–1.4 | **≈1.59 µm** | [판독] |
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	105	| 110 | **13.78 ± 0.17 %** | 21.84 ± 0.15 % | **23.75 ± 1.21 %** |
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	106	| 220 | 7.88 ± 0.23 | 13.84 ± 0.38 | 15.82 ± 0.91 |
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	107	| 330 | 4.94 ± 0.30 | 8.04 ± 0.68 | 9.28 ± 0.44 |
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	108	| 440 | **1.73 ± 0.32** | 3.69 ± 0.85 | **6.19 ± 0.46** |
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	110	**일축 냉간 가압 110–440 MPa · 2 분**
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	113	선형 BD **5.74** · SE-2 **9.62** · ND **11.06 %**
+cronau2021_stack_pressure_ionic_conductivity	656	| 시료 | 97.34 | 194.69 | 292.03 | 389.30 | 486.73 |
+cronau2021_stack_pressure_ionic_conductivity	658	| µC-Li₆PS₅Cl (■ 초록) | ≈1.35 (GC 원과 겹침) | 1.47 | 1.54 |
+cronau2021_stack_pressure_ionic_conductivity	659	| GC-Li₆PS₅Cl (● 초록) | ≈1.35 | 1.37 | 1.46 | 1.50 | 1.47 |
+damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0	35	B 18.71 · G 12.49 · E 30.65 GPa · ν 0.227
+deng2016_elastic_superionic_electrolytes_dft	106	| **28.7** | **8.1** | **22.1** | **0.37** | **0.28** |
+doux2020_stack_pressure_assb	205	평균 82.1 %** (이론밀도 1.860 g/cm³ 기준, 실측 1.522 g/cm³)
+faka2026_particle_size_consolidation_strain_lpscl	80	| 40 µm | 64.9 | 77.8 | 83.2 | **87.1** |
+faka2026_particle_size_consolidation_strain_lpscl	81	| 62.0 | 75.0 | 81.0 | **84.0** |
+faka2026_particle_size_consolidation_strain_lpscl	82	| 57.4 | 69.2 | 74.0 | **77.5** |
+faka2026_particle_size_consolidation_strain_lpscl	83	| 47.5 | 61.9 | 68.5 | **73.7** | 77.6 | 80.7 |
+faka2026_particle_size_consolidation_strain_lpscl	85	300 MPa 가압 중 공극 12.9 · 16.0 · 22.5 · 26.3 %
+faka2026_particle_size_consolidation_strain_lpscl	108	입자 **20 000** · NVE · 측방 주기 · z 상하 강체 벽
+harthong2009_high_density_compaction_dem_voronoi_contact_law	131	For a relative density higher than about 0.8, the mutual influence of the contacts cannot be neglected
+harthong2009_high_density_compaction_dem_voronoi_contact_law	137	when the relative density is less than 0.85
+kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review	188	Adhesion and friction, two of the key variables directly related to maintaining coherent interfaces, are among the most poorly understood.
+korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens	148	**510 MPa 30 분**: σ 변화 없음 · μ-CT 에서는 *"the densification is still ongoing at the particle level"*
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	54	The particle size distribution of the Li6PS5Cl powder was 0.93 μm, with a standard deviation of 0.57 μm
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	58	| 가압 — 냉간 | **~20 °C · 300 MPa · 가압 중 시간 ~5 분** |
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	62	**상태 = 다이 밖 · 하중 제거 · 작동압 사다리 (~6 h, 최대 8 MPa) 뒤 · Cu 박 제거**
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	75	| 5 | 150 | 0.24 | 1.084 | 0.137 | 1.75 | 95.6 | 1.748 |
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	78	**2.4 % (0.6 – 4.4)** | **12.6 % (10.9 – 14.4)** | **14.0 % (12.3 – 15.7)**
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	78	| **평균 20 °C (n=4)** | | | | | 1.600 ± 0.029 |
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	137	| E (= 감소 탄성률 E_r 그대로) | **10.6 GPa (SD 3.7)** | **22.1 GPa (SD 4.9)** |
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	138	| H | **0.72 GPa (± 0.16)** | **0.78 GPa (± 0.25)** |
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	69	| **32.3** | **650** | 310 MPa | 103 MPa |
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	70	| **34.0 (±0.15)** | **570** | 294 MPa | 98 MPa |
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	71	| **29.1 (±0.14)** | **675** | 344 MPa | 115 MPa |
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	87	| ε (%) | 47 | 35 | 29 | 24 | 21 | 18 | **14.9** | 12.6 | 10.3 |
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	94	The theoretical densities of Li6PS5Cl and Li6PS5Br were calculated to be 1.64 g/cm3 and 1.90 g/cm3, respectively.
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	111	| H (GPa) | **1.68 (±0.11)** | **1.41 (±0.24)** |
+lin2024_solid_electrolyte_pore_arrangement_filament_failure	61	| regular | 300 | 15.4 | 0.92 | 15 ± 2 |
+lin2024_solid_electrolyte_pore_arrangement_filament_failure	63	| fine | 100 | 9.5 | **2.81** | 11 ± 2 |
+lin2024_solid_electrolyte_pore_arrangement_filament_failure	64	| fine | 300 | 7.6 | 1.08 | 10 ± 2 |
+lin2024_solid_electrolyte_pore_arrangement_filament_failure	65	| fine | 500 | 6.1 | 0.80 | 4.9 ± 1.5 |
+miss2026_insitu_conductivity_porosity_pressure_compaction	73	**1.87 g/cm³** (SI ref 1 = Adeli 2019)
+miss2026_insitu_conductivity_porosity_pressure_compaction	95	| 250 | 0.5925 | 0.603125 | +1.79 % |
+miss2026_insitu_conductivity_porosity_pressure_compaction	96	| **300** | **0.588** | **0.5975** | **+1.62 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	97	| 350 | 0.575625 | 0.588125 | +2.17 % |
+miss2026_insitu_conductivity_porosity_pressure_compaction	98	| 400 | 0.566875 | 0.5825 | **+2.76 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	125	| 100 | 0.1554 | 0.1567 | **0.1579** | 0.1581 |
+miss2026_insitu_conductivity_porosity_pressure_compaction	129	| **300** | 0.0671 | 0.0713 | **0.0755** | **0.0764** | **0.0861** | **0.0874** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	131	| 400 | 0.0308 | 0.0367 | **0.0426** | 0.0430 | 0.0626 | 0.0629 |
+miss2026_insitu_conductivity_porosity_pressure_compaction	142	| SE | 0.566875 | 0.5825 | **0.6036 mm** | **+6.5 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	174	| 10–400 MPa (13 점) | 4.57 | **219 MPa** | 0.984 |
+miss2026_insitu_conductivity_porosity_pressure_compaction	175	| 100–400 MPa (7 점) | 4.11 | **243 MPa** | 0.985 |
+ning2023_dendrite_initiation_propagation_li_ssb	75	| 탄성 계수 E | **28.0 ± 1.8 GPa** | 나노압입 Berkovich
+ning2023_dendrite_initiation_propagation_li_ssb	76	| 경도 H | **921 ± 196 MPa** | 나노압입 | 실측 |
+ohno2020_interlab_ionic_conductivity_argyrodite	56	| **(2)** | **Li₆PS₅Cl** | **9.85910(10)** | **1.86** |
+ohno2020_interlab_ionic_conductivity_argyrodite	61	D 의 피크노미터 밀도(Li₆PS₅Cl) = **1.874 g cm⁻³**
+ohno2020_interlab_ionic_conductivity_argyrodite	85	| 50 · 1.0 | 1.77 · **95** | **2.6** | 0.390 | 0.35 |
+ohno2020_interlab_ionic_conductivity_argyrodite	91	| 300 · 1.40 | 1.70 · 91 | **2.98** | 0.352 | 0.11 |
+ohno2020_interlab_ionic_conductivity_argyrodite	170	**86.7 ± 5.3 %** ⇒ **공극 13.3 ± 5.3 %**, 범위 81–95 % (DERIVED)
+papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation	139	| **LPSCl** | **2.39 ± 0.26** | 2.48 ± 0.31 | **1.87 ± 0.37** |
+papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation	216	**깊이의 7.0 %** · 150 s 동안 접촉 응력이 11 % 풀린다 (0.888)
+papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation	353	변형률 속도 10 배당 접촉 응력 ≈11 % [카드 산술]
+perera2024_fracture_toughening_solid_electrolytes_thesis	96	| Li₆PS₅Cl (LPSC) | 83.8 % | **14.0** | **571** |
+perera2024_fracture_toughening_solid_electrolytes_thesis	133	| 순 LPSCl | **37.8 ± 0.8** | **1.62 ± 0.04** | **0.669 ± 0.033** |
+puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups	258	high pressure (>300 MPa) and long compression times (in the order of several hours) are required to densify
+schneider2023_particle_size_pressure_transport	103	μ **1.0** (*"Since we do not have further information on that we used a value from the middle of the range"* 0.05–2.0)
+schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite	101	| 이론 밀도 | **1.87 g/cm³** (XRD 격자상수 · S14 · ref 63 과 일치)
+schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite	121	300 MPa 보간: ρ_rel 81.0 % · 기공 19.0 %
+shi2026_argyrodite_stack_pressure_viscoplastic_deformation	69	| 22.1 | 0.30 | 0.35 | 0.00001 | 4 |
+so2021_dem_mold_pressure_assb_coldpress	27	초기 ~0.30 → ~0.85 @ ~300 MPa → ~0.98 @ 600 MPa
+so2021_dem_mold_pressure_assb_coldpress	38	| **E_SE (LPS)** | **24 GPa** | Sakuda et al. [12] |
+so2021_dem_mold_pressure_assb_coldpress	41	| **H_SE (LPS hardness)** | **1.9 GPa** | McGrogan [8] |
+so2021_dem_mold_pressure_assb_coldpress	43	| μ (마찰계수) | 0.5 | This study | stated (Table 1) | |
+so2021_dem_mold_pressure_assb_coldpress	45	| 입자수 / aggregate | ~45,000 입자; aggregate 크기 20 µm |
+so2022_dem_contact_model_assb_compaction_sintering	45	| 입자수 (mono / coated) | 1,846 SE (mono) / 10,746 AM + 27,263 SE (coated) |
+so2022_dem_contact_model_assb_compaction_sintering	47	| 도메인 | 10×10 µm (mono) / 20×20 µm (coated) |
+song2025_porous_argyrodite_modulus_fracture_toughness	43	| **영률 E** | **4.7 ± 1.1 GPa** (평균 ± 산포) |
+song2025_porous_argyrodite_modulus_fracture_toughness	51	| 다공도 | **13 ± 2 %** (겉보기/이론 밀도) |
+swinkels1983_hip_densification_plastic_yield_creep_mechanisms	380	| 0.30 GPa | MPM `--sigma-y` (Hencky 편차 변형 문턱) | 1.000 | 0.826 (**17.4 %**) |
+swinkels1983_hip_densification_plastic_yield_creep_mechanisms	386	→ σ_y **181 · 220 MPa** (3σ_y 543 · 661 MPa)
+swinkels1983_hip_densification_plastic_yield_creep_mechanisms	391	② 이 논문 식 (7) ↔ (10) 의 K₁ = 3/2 (p.1836) 로 읽으면 σ_y = K₁·P_y = **207 MPa** ③ 새 모델의 할선 K₁ 0.72 로 읽으면 **99 MPa** — **4.5 배** 퍼진다
+torii2025_lpscl_mechanical_anisotropy_dft	38	| **E (Young, VRH)** [GPa] | **27.4** | 22.1 |
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	85	≈0.755 (가운데 = 200) · ≈0.752 (= 220)
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	117	| 100 | 6 | **545** [인쇄] (판독 546) | **15.3 ± 0.5** [인쇄]
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	119	**24.0 ± 1.0** [인쇄] (판독 24.00)
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	119	| 400 | 15 | **665** [인쇄] (판독 666 · 입경 문장은 670)
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	140	An initial indentation depth of ~350 nm increases to ~425 nm after 30 s and nearly 500 nm after 120 s.
+varkey2026_multicontact_elastoplastic_dem	19	188.2/170.3/152.7/143.5 vs 186/171/154/145 µm | 100–350 MPa | stated(Fig9) | <1 % 일치 |
+varkey2026_multicontact_elastoplastic_dem	24	| E_SE / E_CAM | **10.58** / 140 GPa | | stated(Table1) |
+varkey2026_multicontact_elastoplastic_dem	41	압축 plate(strain rate 0.283 s⁻¹ benchmark / 0.00707 m/s 압밀)
+varkey2026_multicontact_elastoplastic_dem	42	36,442 / 72,964 입자. 압력 100–350 MPa.
+wang2024_hot_pressed_lpscl_pressure_invariant_conductivity	27	Compared to the theoretical density of LPSCl (1.64 g cm−3), the 0.180 g pellet shows nearly 100 % densification
+wang2024_hot_pressed_lpscl_pressure_invariant_conductivity	94	밀도 **1.50 / 1.56 / 1.60 / 1.66 / 1.69**
+wang2024_hot_pressed_lpscl_pressure_invariant_conductivity	114	| **S4b 20 °C · 300 MPa** | **1.418** | 1.002 | 86.5 % | **13.5 %** | 76.2 % | **23.8 %** | 판독 |
+yano2026_se_psd_width_ionic_tortuosity_dem	189	E **21 GPa** (연화 없음) · COR 0.25 · 정지마찰 0.5 · 구름마찰 0.01
+yano2026_se_psd_width_ionic_tortuosity_dem	197	**위 펀치 25 mm/s 하강** · 400 MPa (그림 10 본문)

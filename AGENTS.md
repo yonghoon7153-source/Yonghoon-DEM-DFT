@@ -17,6 +17,12 @@
 - agy 판정 = Antigravity 표지 (Codex verified 아님).
 - 주소 · 포트 · 계정 · 홈 경로는 리포 · 쪽지 · ZIP 에 쓰지 않는다 (리포 공개).
 
+## 근거 논문 (1저자 12-24)
+
+- 설계 · 등록은 우리 논문 서랍 (litdb) 에서 시작한다.  하는 법과 절의 꼴 = `.claude/skills/litdb-first/SKILL.md` (`litdb-first`) · 우리 값마다의 근거 = `docs/design_basis.md`.
+- 반박 창은 등록의 '근거 논문' 절도 본다: 그 논문이 정말 그 말을 하는가 (정본 서랍 가지 `claude/friendly-meitner-lldvar` 의 `litdb/papers/<이름>.md` 그 줄) · 빠진 반대 논문이 있는가 · 정의 · 조건이 같은가 · 판정이 후하지 않은가.
+- 실무를 맡은 창도 같은 순서로 일하고, 새 등록에는 이 절을 쓴다.
+
 ## DEM/MPM cross-review
 
 - 기본은 한쪽이 구현하고 다른 쪽이 독립 검증한다. 같은 파일을 동시에 수정하지 않는다.

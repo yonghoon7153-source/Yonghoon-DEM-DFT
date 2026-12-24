@@ -68,7 +68,9 @@ mechanics/morphology). Your job: turn a literature PDF into a clean, standardize
    to full depth: section-by-section results with ALL numbers, every important figure explained, full
    mechanism/argument flow, a technique mini-glossary. **Depth reference =
    `papers/bazzoun2026_dem_fem_rnm_ionic.md`** (match that level). slug = `<firstauthor><year>_<topic>`.
-4. **Compare vs our baseline** (`litdb/our_dem_baseline.md`): fill §7 with same/different/why. Be
+4. **Compare vs our baseline** — what we use now, choice by choice, is `docs/design_basis.md` on the branch
+   `claude/stoic-knuth-NObVQ` (`git show origin/claude/stoic-knuth-NObVQ:docs/design_basis.md`; the older
+   `litdb/our_dem_baseline.md` is a placeholder). Fill §7 with same/different/why. Be
    critical — flag the controlling caveats before claiming a real difference:
    - rigid-sphere DEM vs plastic continuum (frame [1]/[2]); CONTACT plasticity vs particle SHAPE flow.
    - material transfer: halide (stiffer E) ≠ LPSCl; 2D ≠ 3D absolute scale.
@@ -81,6 +83,9 @@ mechanics/morphology). Your job: turn a literature PDF into a clean, standardize
      B transport triad / C mechanics/morphology / D packing/Furnas-dip / E where-we-validate-lit /
      F what-we-can't-do-yet).
    - `properties/<prop>.md` if it exists.
+   - **design basis** (skill `litdb-first`): list in your report the rows of `docs/design_basis.md` this paper touches
+     (ID · what the paper says · digest line · whether the verdict changes). The DEM session edits the map; do not
+     edit it from the literature branch.
 6. **Explain to the user in detail & systematically** (this is the main chat deliverable — the
    file-save is the "background" part): walk through (a) the paper's core question & answer, (b) key
    numbers, (c) every important figure, (d) the simulation/post-processing methods, (e) agreement/

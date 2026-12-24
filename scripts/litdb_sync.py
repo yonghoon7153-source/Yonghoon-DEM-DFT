@@ -21,6 +21,17 @@
   python3 scripts/litdb_sync.py --show park2020_digitaltwin_assb_foundational
   python3 scripts/litdb_sync.py --stats             # 서랍별 통계 + 중복 진단
   python3 scripts/litdb_sync.py --selftest
+
+읽기 판 (`lit-reader` 가지 = 연구실 문헌 도구가 매일 밤 새로 만드는 글판 · 커밋하지 않는다) — 계산을 설계하기 전에 여기부터
+(스킬 `.claude/skills/litdb-first/SKILL.md` · 1저자 12-24):
+  python3 scripts/litdb_sync.py --fetch                       # 두 논문 가지를 새로 받기
+  python3 scripts/litdb_sync.py --chapters                    # 장 목록
+  python3 scripts/litdb_sync.py --chapter dem-mpm             # 장 서문: 밝혀진 것 · 엇갈리는 곳 · 열린 문제 · 먼저 읽을 논문
+  python3 scripts/litdb_sync.py --card <slug>                 # 읽기 카드 한 편
+  python3 scripts/litdb_sync.py --values friction --track dem # 뽑아 둔 수치 (물성 이름 정규식 · --of 논문 · --in 계)
+  python3 scripts/litdb_sync.py --line <slug> 120-124         # digest 원문의 그 줄 — 결정에 쓰는 숫자는 여기서 확인
+  python3 scripts/litdb_sync.py --pin                         # '근거 논문' 절에 적을 서랍 판
+  python3 scripts/litdb_sync.py --basis <문서.md>             # 그 문서의 '근거 논문' 절 검사 (규칙 P 와 같은 함수)
 """
 import argparse
 import json
@@ -222,6 +233,207 @@ def stats(idx=None):
           + ', '.join(os.path.basename(c['path']) for c in idx['context_docs']))
 
 
+# ── 읽기 판 (lit-reader) · '근거 논문' 절 (1저자 12-24 *"가장 좋은건 우리의 가장 큰 힘인 이 litdb로 사고하는거니까"*) ──────
+CANON, READER = DRAWERS[0]['branch'], 'lit-reader'
+VERDICTS = ('맞음', '범위 안', '다름', '문헌끼리 갈림', '근거 없음')      # 판정 칸은 이 다섯 가운데 하나로 시작한다
+_NEEDS_ACTION = ('다름', '문헌끼리 갈림', '근거 없음')                    # 뒤에 ' — 할 일' 이 있어야 한다
+_SLUGLIKE = re.compile(r'^[a-z][a-z0-9-]*\d{4}[a-z]?[-_][A-Za-z0-9_.-]+$')  # 성+연도_주제 (연도 없는 카드 이름은 서랍에 있을 때만 알아본다)
+
+
+def fetch():
+    _git('fetch', '-q', 'origin', CANON, READER)
+
+
+def reader(path):
+    """읽기 판의 파일 하나.  가지가 없으면 한 번 받아 본다 (새 컨테이너)."""
+    if _ref(READER) is None:
+        _git('fetch', '-q', 'origin', READER, ok_fail=True)
+    ref = _ref(READER)
+    if ref is None:
+        raise SystemExit(f'읽기 판 가지가 없다 — git fetch origin {READER}')
+    return _git('show', f'{ref}:{path}', ok_fail=True)
+
+
+def chapter(cid):
+    """장 서문 (논문 목록 앞까지) — 근거 괄호는 slug 만 남긴다."""
+    t = reader(f'chapters/{cid}.md')
+    if t is None:
+        raise SystemExit(f'없는 장: {cid}  (--chapters 로 목록)')
+    t = t.split('\n## 이 장의 논문')[0]
+    return re.sub(r'\[근거:[^\]]*\]', lambda m: '[' + ' · '.join(dict.fromkeys(re.findall(r'`([^`]+)`', m[0]))) + ']', t)
+
+
+def values(cls, of='', system='', track='', limit=80):
+    """→ (맞는 줄 수, 앞에서부터 limit 줄).  물성 (분류 · 이름) 이 cls 에 맞는 수치 — 논문마다의 values/*.csv 를 전부 훑는다."""
+    import csv
+    import io
+    import tarfile
+    ref = _ref(READER) if reader('README.md') is not None else None
+    raw = subprocess.run(['git', '-C', REPO, 'archive', ref, 'values'], capture_output=True)
+    if raw.returncode:
+        raise SystemExit('git archive 실패: ' + raw.stderr.decode('utf-8', 'replace')[:200])
+    rx = [re.compile(x, re.I) if x else None for x in (cls, of, system, track)]
+    n, out = 0, []
+    with tarfile.open(fileobj=io.BytesIO(raw.stdout)) as tf:
+        for m in tf:
+            slug = os.path.basename(m.name)[:-4]
+            if not m.isfile() or (rx[1] and not rx[1].search(slug)):
+                continue
+            for r in csv.DictReader(io.StringIO(tf.extractfile(m).read().decode('utf-8-sig'), newline='')):
+                if not (rx[0].search(r['property_class']) or rx[0].search(r['property'])):
+                    continue
+                if (rx[2] and not rx[2].search(r['system'])) or (rx[3] and not rx[3].search(r['track'])):
+                    continue
+                n += 1
+                if n <= limit:
+                    out.append(r)
+    return n, out
+
+
+def digest_lines(pin, slug):
+    """그 판의 digest 를 줄 목록으로.  못 보면 None."""
+    t = _git('show', f'{pin}:litdb/papers/{slug}.md', ok_fail=True)
+    return None if t is None else t.split('\n')
+
+
+_AT = {}
+
+
+def slugs_at(pin):
+    """그 판의 정본 서랍에 있는 논문 이름들.  판이 이 저장소에 없으면 None (서버의 얕은 사본 등)."""
+    if pin not in _AT:
+        t = _git('ls-tree', '-r', '--name-only', pin, 'litdb/papers/', ok_fail=True)
+        got = {os.path.basename(x)[:-3] for x in (t or '').split('\n') if x.endswith('.md')} - {'_TEMPLATE'}
+        _AT[pin] = got or None
+    return _AT[pin]
+
+
+def basis_section(text):
+    """→ '근거 논문' 절들의 본문 목록.  코드 블록 · 주석 안의 것은 절이 아니다."""
+    t = re.sub(r'<!--.*?-->', '', re.sub(r'^(```|~~~).*?^\1[ \t]*$', '', text, flags=re.M | re.S), flags=re.S)
+    hs = list(re.finditer(r'^(#{1,6})[ \t]+(.+?)[ \t]*$', t, re.M))
+    out = []
+    for i, h in enumerate(hs):
+        if len(h[1]) > 1 and re.match(r'(?:[§\d.\-–]+\s*)*근거 논문\b', h[2]):
+            end = next((x.start() for x in hs[i + 1:] if len(x[1]) <= len(h[1])), len(t))
+            out.append(t[h.end():end])
+    return out
+
+
+def _tables(body):
+    """→ [(머리 칸들, [줄 칸들 …]) …] — 머리 줄 바로 아래가 |---| 인 것만 표다."""
+    def cells(x):
+        x = x.strip()[1:]
+        return [c.strip() for c in re.split(r'(?<!\\)\|', x[:-1] if re.search(r'(?<!\\)\|$', x) else x)]
+    L = [cells(x) if x.strip().startswith('|') else None for x in body.split('\n')]
+    rule = lambda c: c is not None and all(re.fullmatch(r':?-+:?', x) for x in c)
+    out, i = [], 0
+    while i < len(L) - 1:
+        if L[i] is None or not rule(L[i + 1]):
+            i += 1
+            continue
+        head, i, rows = L[i], i + 2, []
+        while i < len(L) and L[i] is not None:
+            rows.append(L[i])
+            i += 1
+        out.append((head, rows))
+    return out
+
+
+def basis_problems(text, at, draft=False):
+    """'근거 논문' 절 (draft=True 면 근거 지도) 이 비어 있지 않은가 → (문제 목록 'CODE| 말', 정보).
+    at(판) → 그 판의 논문 이름 집합 또는 None (안 보임 = 이름은 못 봤다고 표지만)."""
+    info = {'pin': None, 'slugs': [], 'rows': 0, 'exempt': None, 'unseen': False}
+    secs = [text] if draft else basis_section(text)
+    if not secs:
+        return ["P_NO_SECTION| '근거 논문' 절이 없다 (꼴 = .claude/skills/litdb-first/SKILL.md)"], info
+    bad = ["P_TWICE| '근거 논문' 절이 둘 이상이다"] if len(secs) > 1 else []
+    body = secs[0]
+    ex = re.search(r'^\W*해당 없음\s*[—–:=-]+\s*(\S.{9,})$', body, re.M)
+    if ex and not draft:
+        info['exempt'] = ex[1].strip()
+        return bad, info
+    pin = re.search(r'논문 가지 판\s*[=:]?\s*`?([0-9a-f]{7,40})\b', body)
+    have = at(pin[1]) if pin else set()
+    if not pin:
+        bad.append('P_PIN| 어느 판의 논문 서랍을 봤는지 없다 — 논문 가지 판 `<커밋>` (python3 scripts/litdb_sync.py --pin)')
+    else:
+        info['pin'], info['unseen'] = pin[1], have is None
+    known = lambda s: [k for k in (re.sub(r'^litdb-canon:', '', x) for x in re.findall(r'`([^`\n]+)`', s))
+                       if (k in have if have else _SLUGLIKE.match(k))]
+    if pin:
+        info['slugs'] = list(dict.fromkeys(known(body)))
+        for x in dict.fromkeys(re.sub(r'^litdb-canon:', '', x) for x in re.findall(r'`([^`\n]+)`', body)):
+            if have and _SLUGLIKE.match(x) and x not in have:
+                import difflib
+                near = difflib.get_close_matches(x, have, 1)
+                bad.append(f'P_SLUG| 서랍에 없는 논문 `{x}`' + (f' (비슷한 이름 `{near[0]}`)' if near else ''))
+    seen, verdicts = set(), VERDICTS + (('읽는 중',) if draft else ())
+    for head, rows in _tables(body):
+        if '판정' not in head[-1]:
+            continue
+        for r in rows:
+            info['rows'] += 1
+            who = r[0][:40]
+            if len(r) != len(head):
+                bad.append(f'P_CELLS| {who}: 칸이 {len(r)} 개 (머리는 {len(head)} 개)')
+                continue
+            if draft:
+                if r[0] in seen:
+                    bad.append(f'P_TWICE_ID| {who}: 같은 줄이 둘이다')
+                seen.add(r[0])
+            v = r[-1].lstrip('*_ ')
+            got = next((x for x in sorted(verdicts, key=len, reverse=True) if v.startswith(x)), None)
+            if got is None:
+                bad.append(f"P_VERDICT| {who}: 판정이 {' · '.join(VERDICTS)} 가운데 하나로 시작하지 않는다")
+            elif got in _NEEDS_ACTION and not re.match(r'[*_ ]*[—–:-]+\s*\S.{3,}', v[len(got):]):
+                bad.append(f"P_ACTION| {who}: '{got}' 뒤에 할 일이 없다 (— 무엇을 어떻게)")
+            elif got not in ('근거 없음', '읽는 중') and pin and not known(' '.join(r)) and not any(b.startswith('P_SLUG') for b in bad):
+                bad.append(f"P_NO_PAPER| {who}: '{got}' 인데 논문이 없다")
+    if not info['rows']:
+        bad = [b for b in bad if not b.startswith('P_PIN')]
+        bad.append("P_EMPTY| 절이 비어 있다 — '판정' 칸이 있는 표에 우리가 고른 것마다 한 줄 (새로 고른 것이 없으면 '해당 없음 — 이유')")
+    elif not draft and not re.search(r'미리 본 답[*_ ]*[—–:=-]+\s*\S.{9,}', body):
+        bad.append("P_PREDICT| '미리 본 답 — …' 이 없다 (문헌으로 어림한 답을 결과 전에 적는다)")
+    return bad, info
+
+
+def cited_lines(text):
+    """글이 대는 원문 줄 — `이름` L12, L15–L18 → [(이름, 12, 12), (이름, 15, 18)]."""
+    return [(s, int(a), int(b or a)) for s, ls in re.findall(r'`([A-Za-z0-9_.-]+)`((?:,? L\d+(?:[–-]L?\d+)?)+)', text)
+            for a, b in re.findall(r'L(\d+)(?:[–-]L?(\d+))?', ls)]
+
+
+def quote_problems(tsv, lines_of, text=''):
+    """근거 지도의 인용문 표 (첫 줄 '# 논문 가지 판 <커밋>' · slug⇥줄⇥글) 가 digest 의 그 줄에 그대로 있는가,
+    그리고 지도 (text) 가 대는 줄이 빠짐없이 표에 있는가 → (문제, 본 줄 수)."""
+    pin = re.search(r'^#\s*논문 가지 판\s+([0-9a-f]{7,40})\s*$', tsv, re.M)
+    if not pin:
+        return ["P_PIN| 인용문 표에 '# 논문 가지 판 <커밋>' 줄이 없다"], 0
+    bad, n, memo, have = [], 0, {}, {}
+    for k, ln in enumerate(tsv.split('\n'), 1):
+        if not ln.strip() or ln.startswith('#'):
+            continue
+        c = ln.split('\t')
+        if len(c) != 3 or not c[1].isdigit():
+            bad.append(f'P_QUOTE| {k} 째 줄: 칸이 셋이 아니다 (slug · 줄 번호 · 글)')
+            continue
+        if c[0] not in memo:
+            memo[c[0]] = lines_of(pin[1], c[0])
+        L, i = memo[c[0]], int(c[1])
+        have.setdefault(c[0], set()).add(i)
+        n += 1
+        if L is None:
+            bad.append(f'P_QUOTE| {k} 째 줄: 그 판에 없는 논문 {c[0]}')
+        elif not (0 < i <= len(L) and c[2] in L[i - 1]):
+            at_ = [j for j, x in enumerate(L, 1) if c[2] in x][:3]
+            bad.append(f'P_QUOTE| {k} 째 줄: {c[0]} L{i} 에 그 글이 없다' + (f' (있는 줄 {at_})' if at_ else ''))
+    for s, a, b in dict.fromkeys(cited_lines(text)):
+        if not any(a <= i <= b for i in have.get(s, ())):
+            bad.append(f'P_UNQUOTED| 지도가 대는 {s} L{a}' + (f'–L{b}' if b > a else '') + ' 이 인용문 표에 없다')
+    return bad, n
+
+
 def _selftest():
     ok = True
     print('litdb_sync selftest')
@@ -257,6 +469,22 @@ def _selftest():
     o5 = len(search('zzzznotarealtoken', idx=idx)) == 0 and len(search('LPSCl', idx=idx)) > 0
     ok &= o5
     print(f'  (5) 검색 AND/공집합 규약: {"OK" if o5 else "FAIL"}')
+    # (6) 읽기 판 — 장 서문 · 카드 · 수치 · 원문 줄이 서로 이어지는가 (수치 표의 인용문이 digest 의 그 줄에 있다)
+    ch = [ln for ln in reader('README.md').split('\n') if re.match(r'\| `dem-[a-z]+` \|', ln)]
+    slug = 'bazzoun2026_dem_fem_rnm_ionic'
+    n, rows = values('ionic_conductivity', of='^' + slug + '$')
+    L = digest_lines(_ref(CANON), slug) or []
+    hit = sum(1 for r in rows if r['status'] == 'verified' and int(r['line']) <= len(L) and r['quote'][:30].strip() in L[int(r['line']) - 1])
+    o6 = len(ch) >= 5 and '장 서문' in chapter('dem-mpm') and slug in (reader(f'cards/{slug}.md') or '') and n > 10 and hit > 10
+    ok &= o6
+    print(f'  (6) 읽기 판: DEM 장 {len(ch)} · 수치 {n} 줄 · 원문 줄과 맞는 인용 {hit}  {"OK" if o6 else "FAIL"}')
+    # (7) '근거 논문' 절 — 실제 서랍으로 (꼴의 반례는 check_method_discipline 의 P-1–P-25)
+    sha = _git('rev-parse', _ref(CANON)).strip()
+    doc = (f'## 근거 논문\n논문 가지 판 `{sha}`\n| 고른 것 | 문헌 | 판정 |\n|---|---|---|\n| 압력 | `{slug}` L18 | 맞음 |\n미리 본 답 — 0.1 mS/cm 앞뒤\n')
+    o7 = basis_problems(doc, slugs_at)[0] == [] and any('P_SLUG' in x for x in basis_problems(doc.replace('rnm_ionic', 'rnm_ionik'), slugs_at)[0]) \
+        and slugs_at('0' * 40) is None
+    ok &= o7
+    print(f'  (7) 근거 논문 절 · 실제 서랍 {len(slugs_at(sha) or ())} 편: {"OK" if o7 else "FAIL"}')
     print('LITDB-SYNC SELFTEST', 'PASS' if ok else 'FAIL')
     return ok
 
@@ -267,13 +495,68 @@ def main():
     ap.add_argument('--search', default='', help='전문 검색 (토큰 AND)')
     ap.add_argument('--show', default='', help='슬러그로 카드 본문 출력')
     ap.add_argument('--drawer', default='', help='--show 시 특정 서랍 판본 선택')
-    ap.add_argument('--limit', type=int, default=15)
+    ap.add_argument('--limit', type=int, default=None, help='몇 건까지 (검색 15 · 수치 80)')
     ap.add_argument('--stats', action='store_true')
     ap.add_argument('--json', action='store_true', help='검색 결과를 JSON 으로')
+    ap.add_argument('--fetch', action='store_true', help='두 논문 가지 (정본 서랍 · 읽기 판) 새로 받기')
+    ap.add_argument('--chapters', action='store_true', help='읽기 판의 장 목록')
+    ap.add_argument('--chapter', default='', metavar='ID', help='장 서문')
+    ap.add_argument('--card', default='', metavar='SLUG', help='읽기 카드')
+    ap.add_argument('--values', default='', metavar='정규식', help='뽑아 둔 수치 (물성 분류 · 이름)')
+    ap.add_argument('--of', default='', metavar='정규식', help='--values: 논문')
+    ap.add_argument('--in', dest='system', default='', metavar='정규식', help='--values: 계 (물질)')
+    ap.add_argument('--track', default='', metavar='dem|dft|bms', help='--values: 축')
+    ap.add_argument('--line', nargs=2, metavar=('SLUG', 'N[-M]'), help='digest 원문의 줄')
+    ap.add_argument('--pin', action='store_true', help="'근거 논문' 절에 적을 서랍 판")
+    ap.add_argument('--basis', default='', metavar='문서.md', help="그 문서의 '근거 논문' 절 검사")
     ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if _selftest() else 1)
+    if a.fetch:
+        fetch()
+        if not (a.pin or a.chapters or a.chapter or a.card or a.values or a.line):
+            a.pin = True
+    if a.pin:
+        ref = _ref(CANON)
+        sha = _git('rev-parse', '--short=9', ref).strip()
+        print(f"논문 가지 판 `{sha}`   (정본 서랍 {len(slugs_at(sha) or ())} 편 · {_git('log', '-1', '--format=%cd', '--date=iso', ref).strip()[:16]})")
+        print('읽기 판 ' + ((_git('log', '-1', '--format=%s', _ref(READER)) or '').strip() if _ref(READER) else f'없음 — git fetch origin {READER}'))
+        return
+    if a.chapters:
+        print('\n'.join(ln for ln in reader('README.md').split('\n') if re.match(r'\| `[a-z0-9-]+` \|', ln)))
+        return
+    if a.chapter:
+        print(chapter(a.chapter))
+        return
+    if a.card:
+        t = reader(f'cards/{a.card}.md')
+        if t is None:
+            print(f'읽기 카드 없음: {a.card}  (--values . --of 이름 · --search 로 이름 확인)'); sys.exit(1)
+        print(t)
+        return
+    if a.values:
+        n, rows = values(a.values, a.of, a.system, a.track, a.limit or 80)
+        for r in rows:
+            print(' | '.join((r['slug'], r['property'][:40], r['system'][:44], f"{r['value_text'][:24]} {r['unit'][:12]}".strip(),
+                              r['conditions'][:70], r['basis'], 'L' + r['line'], re.sub(r'\s+', ' ', r['quote'])[:110])))
+        print(f'{n} 줄' + (f' (앞 {len(rows)} 줄만 — --limit)' if n > len(rows) else '') + ' · 결정에 쓰는 숫자는 --line 으로 원문 확인')
+        return
+    if a.line:
+        L = digest_lines(_ref(CANON), a.line[0])
+        if L is None:
+            print(f'정본 서랍에 없음: {a.line[0]}'); sys.exit(1)
+        i, j = (int(x) for x in (a.line[1].split('-') + a.line[1].split('-'))[:2])
+        for k in range(max(1, i), min(j, len(L)) + 1):
+            print(f'L{k}| {L[k - 1]}')
+        return
+    if a.basis:
+        t = open(a.basis, encoding='utf-8').read()
+        bad, info = basis_problems(t, slugs_at, draft=os.path.abspath(a.basis) == os.path.join(REPO, 'docs', 'design_basis.md'))
+        print('\n'.join('✗ ' + x for x in bad) or f"✓ 근거 논문 — {info['exempt'] and '해당 없음: ' + info['exempt'] or str(info['rows']) + ' 줄 · 논문 ' + str(len(info['slugs'])) + ' 편'}")
+        if info['unseen']:
+            print(f"⚠ 판 {info['pin']} 이 이 저장소에 없어 논문 이름은 확인하지 못했다 — python3 scripts/litdb_sync.py --fetch")
+        sys.exit(1 if bad else 0)
     if a.sync:
         print('litdb 전 브랜치 스캔 (체크아웃 없음 — git plumbing):')
         sync()
@@ -281,7 +564,7 @@ def main():
     if a.stats:
         stats(); return
     if a.search:
-        res = search(a.search, limit=a.limit)
+        res = search(a.search, limit=a.limit or 15)
         if a.json:
             print(json.dumps(res, ensure_ascii=False, indent=1)); return
         print(f'"{a.search}" → {len(res)}건\n')
