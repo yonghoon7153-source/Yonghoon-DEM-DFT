@@ -1,0 +1,1014 @@
+...................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF       [100%]
+=================================== FAILURES ===================================
+________________ test_sampling_matches_c1_and_current_regressor ________________
+
+    def test_sampling_matches_c1_and_current_regressor():
+        import c1_analyze as ca
+        for dt in K.DTS:
+>           idx, i_t = F.sampling(dt, NP, CUR)
+                       ^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:312: AttributeError
+________________ test_ta3_reduced_chi2_equals_direct[0.0001-N0] ________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N0', dt = 0.0001
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.0001, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+________________ test_ta3_reduced_chi2_equals_direct[0.0001-N1] ________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N1', dt = 0.0001
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.0001, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+________________ test_ta3_reduced_chi2_equals_direct[0.0001-N2] ________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N2', dt = 0.0001
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.0001, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[0.01-N0] _________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N0', dt = 0.01
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.01, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[0.01-N1] _________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N1', dt = 0.01
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.01, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[0.01-N2] _________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N2', dt = 0.01
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.01, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[1.0-N0] __________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N0', dt = 1.0
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[1.0-N1] __________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N1', dt = 1.0
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta3_reduced_chi2_equals_direct[1.0-N2] __________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N2', dt = 1.0
+
+    @pytest.mark.parametrize("panel", ["N0", "N1", "N2"])
+    @pytest.mark.parametrize("dt", [1e-4, 1e-2, 1.0])
+    def test_ta3_reduced_chi2_equals_direct(toy_nodes, panel, dt):
+        rng = np.random.default_rng(5)
+        for r, sig in ((0.2, 1e-4), (5.0, 1e-3)):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+__________________ test_projection_comes_before_the_gram[N1] ___________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N1'
+
+    @pytest.mark.parametrize("panel", ["N1", "N2"])
+    def test_projection_comes_before_the_gram(toy_nodes, panel):
+        """성긴 표집 (Δt 1 s) 에서 군더더기를 뺀 신호는 원래의 1e-5 배쯤이다 — Gram 을 만든 뒤에 빼면 유효숫자가 사라진다. 기준 = 긴 부동소수."""
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, 0.2, 1.0, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+__________________ test_projection_comes_before_the_gram[N2] ___________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+panel = 'N2'
+
+    @pytest.mark.parametrize("panel", ["N1", "N2"])
+    def test_projection_comes_before_the_gram(toy_nodes, panel):
+        """성긴 표집 (Δt 1 s) 에서 군더더기를 뺀 신호는 원래의 1e-5 배쯤이다 — Gram 을 만든 뒤에 빼면 유효숫자가 사라진다. 기준 = 긴 부동소수."""
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, 0.2, 1.0, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+___________ test_ta3_nuisance_estimates_have_the_right_sign_and_size ___________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_ta3_nuisance_estimates_have_the_right_sign_and_size(toy_nodes):
+        for panel in ("N1", "N2"):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, 5.0, 1e-3, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.001, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_ta4_interval_is_the_root_of_the_profile _________________
+
+    def test_ta4_interval_is_the_root_of_the_profile():
+        s0, sig = [0.31, 0.5012, 0.7], [0.13, 1e-4, 0.004]                                          # 가운데 것은 격자 한 칸 (0.005) 보다 훨씬 좁다
+        fun = _analytic(s0, sig, c=7.0)
+>       r = _sets(fun, 3, [[7.0 + 3.84, 7.0 + 5.99]] * 3, [7.0] * 3, [[s] for s in s0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:384: in _sets
+    xs = [np.unique(np.concatenate([F.S_GRID, e])) for e in extra]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7ff7fc95e2f0>
+
+>   xs = [np.unique(np.concatenate([F.S_GRID, e])) for e in extra]
+                                    ^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'S_GRID'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:384: AttributeError
+_________________________ test_ta4_two_wells_and_walls _________________________
+
+    def test_ta4_two_wells_and_walls():
+        fun = _analytic([0.2], [0.05], second=(0.8, 0.03, 1.0))
+>       p = _sets(fun, 1, [[3.84]], [0.0], [[0.2, 0.8]])[0][0]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:403: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:384: in _sets
+    xs = [np.unique(np.concatenate([F.S_GRID, e])) for e in extra]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7ff7fd348af0>
+
+>   xs = [np.unique(np.concatenate([F.S_GRID, e])) for e in extra]
+                                    ^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'S_GRID'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:384: AttributeError
+__ test_batched_fit_equals_the_literal_calculation[r0.2-dt0.0001-sv0.0001-N0] __
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (0.2, 0.0001, 0.0001, 'N0', (-0.375, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.0001, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+__ test_batched_fit_equals_the_literal_calculation[r5.0-dt0.0001-sv0.001-N2] ___
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (5.0, 0.0001, 0.001, 'N2', (-1.0, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.0001, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+___ test_batched_fit_equals_the_literal_calculation[r0.2-dt0.001-sv0.001-N1] ___
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (0.2, 0.001, 0.001, 'N1', (-0.5, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.001, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+___ test_batched_fit_equals_the_literal_calculation[r5.0-dt0.01-sv0.0001-N1] ___
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (5.0, 0.01, 0.0001, 'N1', (0.0, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.01, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+___ test_batched_fit_equals_the_literal_calculation[r0.2-dt0.1-sv0.0001-N0] ____
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (0.2, 0.1, 0.0001, 'N0', (-0.5, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.1, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+____ test_batched_fit_equals_the_literal_calculation[r5.0-dt0.1-sv0.001-N1] ____
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (5.0, 0.1, 0.001, 'N1', (0.0, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.1, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_____ test_batched_fit_equals_the_literal_calculation[r0.2-dt1-sv0.001-N2] _____
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (0.2, 1.0, 0.001, 'N2', (-1.0, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 1.0, panel = 'N2'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+____ test_batched_fit_equals_the_literal_calculation[r5.0-dt1-sv0.0001-N0] _____
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+case = (5.0, 1.0, 0.0001, 'N0', (-0.375, -1.0))
+
+    @pytest.mark.parametrize("case", CASES, ids=lambda c: f"r{c[0]}-dt{c[1]:g}-sv{c[2]:g}-{c[3]}")
+    def test_batched_fit_equals_the_literal_calculation(toy_nodes, case):
+        r, dt, sig, panel, truth = case
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 1.0, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_________________ test_w_profile_box_ends_and_product_interval _________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_w_profile_box_ends_and_product_interval(toy_nodes):
+        for r, dt, sig, panel in ((5.0, 1e-2, 1e-3, "N1"), (0.2, 1.0, 1e-3, "N1"), (0.2, 1e-1, 1e-3, "N0")):
+>           B, idx, i_t, Vn, U = _unit(toy_nodes, r, dt, panel)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:454: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.01, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+________________ test_touch_uses_the_two_dimensional_threshold _________________
+
+    def test_touch_uses_the_two_dimensional_threshold():
+>       assert F.touches(np.array([10.0 + 5.0, 10.0 + 5.99, 10.0 + 6.0]), 10.0).tolist() == [True, True, False]
+               ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'touches'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:473: AttributeError
+___________________ test_s_axis_cuts_the_w_range_to_the_box ____________________
+
+    def test_s_axis_cuts_the_w_range_to_the_box():
+>       lo, hi = F.AX_S.rng(np.array([-1.0, -0.5, 0.0, 1.0, 2.0, 4.0]))
+                 ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'AX_S'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:477: AttributeError
+____________________ test_one_percent_set_and_coverage_flag ____________________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_one_percent_set_and_coverage_flag(toy_nodes):
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, 0.2, 1e-1, "N0")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.1, panel = 'N0'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_______ test_crb_matches_profile_width_when_the_problem_is_nearly_linear _______
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_crb_matches_profile_width_when_the_problem_is_nearly_linear(toy_nodes):
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, 0.2, 1e-4, "N1")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 0.2, dt = 0.0001, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+________ test_ta7_data_block_uses_the_seed_rule_and_is_shared_by_panels ________
+
+    def test_ta7_data_block_uses_the_seed_rule_and_is_shared_by_panels():
+        v = toy(0.0, -1.0)[::50]
+>       Y, sig, m = F.data_block(v, "s0", "G05|Wa10|SOC0.8|lin+", 1e-2)
+                    ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'data_block'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:511: AttributeError
+___________ test_multistart_records_and_reaches_the_profile_minimum ____________
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_multistart_records_and_reaches_the_profile_minimum(toy_nodes):
+>       B, idx, i_t, Vn, U = _unit(toy_nodes, 5.0, 1e-3, "N1")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+r = 5.0, dt = 0.001, panel = 'N1'
+
+    def _unit(toy_nodes, r, dt, panel):
+        B, V = toy_nodes
+>       idx, i_t = F.sampling(dt, NP, CUR)
+                   ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sampling'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:277: AttributeError
+_______________________ test_ta6_classes_use_spread_in_s _______________________
+
+    def test_ta6_classes_use_spread_in_s():
+        mk = lambda ch, s: [{"i": i, "warm": False, "chi2": c, "coord": [x]} for i, (c, x) in enumerate(zip(ch, s))]     # noqa: E731
+>       assert F.classify(mk([1.0] * 8, [0.3, 0.35] * 4))["cls"] == "unique_min"                    # 퍼짐 0.05 는 아직 좁음
+               ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'classify'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:540: AttributeError
+_________________ test_group_loader_puts_nodes_in_basis_order __________________
+
+toy_out = PosixPath('/tmp/pytest-of-root/pytest-6/toy0')
+
+    def test_group_loader_puts_nodes_in_basis_order(toy_out):
+>       g = F.load_group(toy_out, "G05", 0.1, "std")
+            ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'load_group'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:566: AttributeError
+_________________________ test_task_shapes_and_values __________________________
+
+toy_out = PosixPath('/tmp/pytest-of-root/pytest-6/toy0')
+toy_nodes = (<c2a_nodes.Basis object at 0x7ff7fc985650>, {0.2: array([[3.99625   , 3.99617765, 3.99610797, ..., 3.99975171, 3.9997...6],
+       [3.99625   , 3.99584766, 3.9955048 , ..., 3.99379271, 3.99379319,
+        3.99379366]], shape=(55, 16902))})
+
+    def test_task_shapes_and_values(toy_out, toy_nodes):
+>       g = F.load_group(toy_out, "G05", 0.1, "std")
+            ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'load_group'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:582: AttributeError
+_______________ test_z_from_five_nodes_has_the_meaning_of_z_cell _______________
+
+toy_out = PosixPath('/tmp/pytest-of-root/pytest-6/toy0')
+
+    def test_z_from_five_nodes_has_the_meaning_of_z_cell(toy_out):
+>       g = F.load_group(toy_out, "G05", 0.1, "std")
+            ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'load_group'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:596: AttributeError
+_________________ test_ta5_separation_needs_eighteen_of_twenty _________________
+
+    def test_ta5_separation_needs_eighteen_of_twenty():
+>       assert _v("s1", k=18, a=0)["verdict"] == "분리" and _v("s1", k=17, a=20)["verdict"] == "경계"
+               ^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:622: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+truth = 's1', k = 18, a = 0, w = 0.2, touch = 0, panel = 'N1'
+
+    def _v(truth, k=20, a=20, w=0.2, touch=0, panel="N1"):
+        lam = lambda n: np.array([3.85] * n + [3.84] * (20 - n))                                     # noqa: E731 — 3.84 자체는 배제가 아니다
+>       return J.verdict(truth, lam(k), lam(a), np.full(20, w), np.arange(20) < touch, panel)
+               ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'verdict'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:618: AttributeError
+________________ test_ta5_non_separation_uses_the_median_width _________________
+
+    def test_ta5_non_separation_uses_the_median_width():
+>       assert _v("s1", k=0, w=0.9)["verdict"] == "비분리" and _v("s1", k=0, w=0.8999)["verdict"] == "경계"
+               ^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:632: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+truth = 's1', k = 0, a = 20, w = 0.9, touch = 0, panel = 'N1'
+
+    def _v(truth, k=20, a=20, w=0.2, touch=0, panel="N1"):
+        lam = lambda n: np.array([3.85] * n + [3.84] * (20 - n))                                     # noqa: E731 — 3.84 자체는 배제가 아니다
+>       return J.verdict(truth, lam(k), lam(a), np.full(20, w), np.arange(20) < touch, panel)
+               ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'verdict'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:618: AttributeError
+_________ test_product_not_visible_label_is_never_counted_as_separated _________
+
+    def test_product_not_visible_label_is_never_counted_as_separated():
+        for n, lab in ((0, False), (1, False), (2, True), (20, True)):
+            for panel in ("N1", "N2"):
+>               v = _v("s1", k=20, touch=n, panel=panel)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:642: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+truth = 's1', k = 20, a = 20, w = 0.2, touch = 0, panel = 'N1'
+
+    def _v(truth, k=20, a=20, w=0.2, touch=0, panel="N1"):
+        lam = lambda n: np.array([3.85] * n + [3.84] * (20 - n))                                     # noqa: E731 — 3.84 자체는 배제가 아니다
+>       return J.verdict(truth, lam(k), lam(a), np.full(20, w), np.arange(20) < touch, panel)
+               ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'verdict'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:618: AttributeError
+_____________________ test_rule5_n0_pools_all_realizations _____________________
+
+    def test_rule5_n0_pools_all_realizations():
+        t = np.zeros((4, 48, 20), bool)
+        t.ravel()[:192] = True
+>       assert J.rule5_n0(t)["stop"] is False and J.rule5_n0(t)["n"] == 192                          # 5 % 정확히는 넘은 것이 아니다
+               ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'rule5_n0'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:652: AttributeError
+______________ test_general_sentence_boundary_and_pure_needs_both ______________
+
+    def test_general_sentence_boundary_and_pure_needs_both():
+>       assert J.enough(44) and not J.enough(43)
+               ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'enough'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:658: AttributeError
+______________ test_coverage_flag_boundary_and_which_truths_count ______________
+
+    def test_coverage_flag_boundary_and_which_truths_count():
+>       assert not J.coverage_low(0.90) and J.coverage_low(0.8999)
+                   ^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'coverage_low'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:666: AttributeError
+____________ test_sentences_are_verbatim_and_carry_their_conditions ____________
+
+    def test_sentences_are_verbatim_and_carry_their_conditions():
+>       s = J.sentence("pure", 1e-3, 1e-4, "N1", conditions=["격자 몫 (SOC0.8|taf-)", "구간 보정 이상"])
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sentence'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:672: AttributeError
+______________ test_rule2a_positions_only_at_the_finest_condition ______________
+
+    def test_rule2a_positions_only_at_the_finest_condition():
+        ok = dict(s_hat=0.5 + 1e-3, s_true=0.5, w_hat=-1.0 - 1e-4, chi2_min=1e-6, chi2_true=1e-6)
+        f = lambda dt=1e-4, sig=1e-4, **k: J.rule2a(dt, sig, **{**ok, **k})                          # noqa: E731
+>       assert f() and not f(s_hat=0.50101) and not f(w_hat=-1.000101) and not f(chi2_min=1.01e-6, chi2_true=1.5e-6)
+               ^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:685: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dt = 0.0001, sig = 0.0001, k = {}
+
+>   f = lambda dt=1e-4, sig=1e-4, **k: J.rule2a(dt, sig, **{**ok, **k})                          # noqa: E731
+                                       ^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'rule2a'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:684: AttributeError
+______________ test_rule2b_counts_opposite_hypothesis_exclusions _______________
+
+    def test_rule2b_counts_opposite_hypothesis_exclusions():
+        lam = np.array([3.85] * 15 + [3.84] * 5)
+>       r = J.rule2b(5.0, lam_K_s1=lam, lam_A_s0=lam)
+            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'rule2b'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:693: AttributeError
+__________ test_s10_interpolation_error_is_the_raw_voltage_difference __________
+
+toy_out = PosixPath('/tmp/pytest-of-root/pytest-6/toy0')
+
+    def test_s10_interpolation_error_is_the_raw_voltage_difference(toy_out):
+>       g = F.load_group(toy_out, "G05", 0.1, "std")
+            ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'load_group'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:701: AttributeError
+_________________________ test_s11_comparison_function _________________________
+
+    def test_s11_comparison_function():
+        std = dict(lam_K=0.0, lam_A=50.0, s_hat=0.0, chi2_min=0.0)
+        f = lambda **k: J.s11_compare(0.0, std, {**dict(lam_K=0.5, lam_A=49.0, s_hat=0.02, chi2_min=30.0), **k})       # noqa: E731
+>       assert f()["pass"] and f()["grid_share"]                                                    # χ²_min 은 통과 조건이 아니라 '격자 몫' 표지
+               ^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:717: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = {}
+
+>   f = lambda **k: J.s11_compare(0.0, std, {**dict(lam_K=0.5, lam_A=49.0, s_hat=0.02, chi2_min=30.0), **k})       # noqa: E731
+                    ^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:716: AttributeError
+__________ test_conditions_attach_by_pulse_type_panel_and_observation __________
+
+    def test_conditions_attach_by_pulse_type_panel_and_observation():
+        std = dict(lam_K=0.0, lam_A=50.0, s_hat=0.0, chi2_min=0.0)
+>       rows = [dict(variant="a", truth="s0", pulse=2, panel="N1", dt=1e-4, sigma=1e-4, **J.s11_compare(0.0, std, dict(std, chi2_min=1.5))),
+                                                                                          ^^^^^^^^^^^^^
+                dict(variant="a", truth="s0", pulse=5, panel="N1", dt=1e-2, sigma=1e-4, **J.s11_compare(0.0, std, dict(std, lam_A=1.0))),
+                dict(variant="a", truth="s0", pulse=7, panel="N1", dt=1e-2, sigma=1e-4, **J.s11_compare(0.0, std, dict(std, chi2_min=9.0))),
+                dict(variant="b", truth="s1", pulse=9, panel="N1", dt=1e-4, sigma=1e-4, **J.s11_compare(0.0, std, dict(std, chi2_min=2.0)))]
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:726: AttributeError
+______________ test_cross_table_counts_pairs_and_width_comparison ______________
+
+    def test_cross_table_counts_pairs_and_width_comparison():
+        c1 = {"c1": "가른다", "c2": "경계", "c3": "못 가른다"}
+>       t = J.cross_table(c1, {"c1": "분리", "c2": "분리", "c3": "비분리"})
+            ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'cross_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:738: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_sampling_matches_c1_and_current_regressor
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.0001-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.0001-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.0001-N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.01-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.01-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[0.01-N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[1.0-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[1.0-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_reduced_chi2_equals_direct[1.0-N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_projection_comes_before_the_gram[N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_projection_comes_before_the_gram[N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta3_nuisance_estimates_have_the_right_sign_and_size
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta4_interval_is_the_root_of_the_profile
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta4_two_wells_and_walls
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r0.2-dt0.0001-sv0.0001-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r5.0-dt0.0001-sv0.001-N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r0.2-dt0.001-sv0.001-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r5.0-dt0.01-sv0.0001-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r0.2-dt0.1-sv0.0001-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r5.0-dt0.1-sv0.001-N1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r0.2-dt1-sv0.001-N2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_batched_fit_equals_the_literal_calculation[r5.0-dt1-sv0.0001-N0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_w_profile_box_ends_and_product_interval
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_touch_uses_the_two_dimensional_threshold
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_s_axis_cuts_the_w_range_to_the_box
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_one_percent_set_and_coverage_flag
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_crb_matches_profile_width_when_the_problem_is_nearly_linear
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta7_data_block_uses_the_seed_rule_and_is_shared_by_panels
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_multistart_records_and_reaches_the_profile_minimum
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta6_classes_use_spread_in_s
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_group_loader_puts_nodes_in_basis_order
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_task_shapes_and_values
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_z_from_five_nodes_has_the_meaning_of_z_cell
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta5_separation_needs_eighteen_of_twenty
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta5_non_separation_uses_the_median_width
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_product_not_visible_label_is_never_counted_as_separated
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_rule5_n0_pools_all_realizations
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_general_sentence_boundary_and_pure_needs_both
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_coverage_flag_boundary_and_which_truths_count
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_sentences_are_verbatim_and_carry_their_conditions
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_rule2a_positions_only_at_the_finest_condition
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_rule2b_counts_opposite_hypothesis_exclusions
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_s10_interpolation_error_is_the_raw_voltage_difference
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_s11_comparison_function
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_conditions_attach_by_pulse_type_panel_and_observation
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_cross_table_counts_pairs_and_width_comparison
+47 failed, 19 passed in 3.82s

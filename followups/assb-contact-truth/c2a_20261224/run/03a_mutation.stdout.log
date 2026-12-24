@@ -1,0 +1,14 @@
+0 잡힘 면적 몫의 c_dl 배수를 빠뜨림 | 1 failed, 16 deselected in 1.47s
+1 잡힘 k0 배수에 곱 P 가 아니라 j0 몫만 씀 | 1 failed, 16 deselected in 1.90s
+2 잡힘 M1 의 β 를 1 로 | 1 failed, 18 deselected in 1.39s
+3 잡힘 잡음 열쇠에서 실현 번호를 빠뜨림 | 1 failed, 18 deselected in 1.77s
+4 잡힘 스플라인 u 쪽 끝 조건을 natural 로 | 1 failed, 18 deselected in 1.31s
+5 잡힘 스플라인 w 쪽 끝 조건을 natural 로 | 1 failed, 18 deselected in 1.24s
+6 잡힘 가중치의 w 미분 차수에 u 차수를 씀 | 1 failed, 4 passed, 13 deselected in 1.79s
+7 잡힘 기준 마디의 자리를 한 줄 앞으로 | 1 failed, 15 deselected in 1.79s
+8 잡힘 Li 수지 문턱을 열 배로 | 1 failed, 18 deselected in 1.41s
+9 잡힘 해법 실패 비율의 부등호 (초과 → 이상) | 1 failed, 18 deselected in 1.28s
+10 잡힘 이미 푼 묶음을 다시 풂 | 1 failed, 18 deselected in 1.43s
+11 잡힘 대체 뒤 확인점을 옮기지 않음 | 1 failed, 18 deselected in 1.63s
+12 잡힘 벽시계 상한을 보지 않음 | 1 failed, 18 deselected in 1.63s
+변이 13 개 가운데 13 개 잡힘

@@ -1,0 +1,64 @@
+0 잡힘 면적 몫의 c_dl 배수를 빠뜨림 | 1 failed, 70 deselected in 4.60s
+1 잡힘 k0 배수에 곱 P 가 아니라 j0 몫만 씀 | 1 failed, 70 deselected in 4.36s
+2 잡힘 M1 의 β 를 1 로 | 1 failed, 72 deselected in 4.16s
+3 잡힘 잡음 열쇠에서 실현 번호를 빠뜨림 | 1 failed, 72 deselected in 3.86s
+4 잡힘 스플라인 u 쪽 끝 조건을 natural 로 | 1 failed, 72 deselected in 4.82s
+5 잡힘 스플라인 w 쪽 끝 조건을 natural 로 | 1 failed, 72 deselected in 4.61s
+6 잡힘 가중치의 w 미분 차수에 u 차수를 씀 | 1 failed, 4 passed, 67 deselected in 3.60s
+7 잡힘 기준 마디의 자리를 한 줄 앞으로 | 1 failed, 69 deselected in 3.72s
+8 잡힘 Li 수지 문턱을 열 배로 | 1 failed, 72 deselected in 5.72s
+9 잡힘 해법 실패 비율의 부등호 (초과 → 이상) | 1 failed, 72 deselected in 4.49s
+10 잡힘 이미 푼 묶음을 다시 풂 | 1 failed, 72 deselected in 9.35s
+11 잡힘 대체 뒤 확인점을 옮기지 않음 | 1 failed, 72 deselected in 5.65s
+12 잡힘 벽시계 상한을 보지 않음 | 1 failed, 72 deselected in 5.82s
+13 잡힘 ΔR0 회귀자의 부호 | 1 failed, 72 deselected in 4.38s
+14 잡힘 전류 회귀자가 휴지에도 켜짐 | 1 failed, 72 deselected in 5.86s
+15 잡힘 군더더기 사영을 Gram 을 만든 뒤에 | 1 failed, 71 deselected in 5.41s
+16 잡힘 군더더기 사영을 마디에서 빠뜨림 | 1 failed, 1 passed, 64 deselected in 5.81s
+17 잡힘 구간 끝을 한 칸 밖 격자점으로 | 1 failed, 63 deselected in 5.67s
+18 못 잡음 (rc 0) 다듬은 최소를 구간 계산에 넣지 않음 (한 칸보다 좁은 구간) | 8 passed, 65 deselected in 47.91s
+19 잡힘 Λ_K ↔ Λ_A 뒤바뀜 | 1 failed, 65 deselected in 9.79s
+20 잡힘 s 축에서 w 범위 자르기를 빠뜨림 (s > 0) | 1 failed, 65 deselected in 7.27s
+21 잡힘 s 축에서 w 범위 자르기를 빠뜨림 (s < 0) | 1 failed, 65 deselected in 6.11s
+22 잡힘 w 끝 닿음의 문턱을 3.84 로 | 1 failed, 72 deselected in 5.81s
+23 잡힘 구간의 문턱 3.84 ↔ 5.99 | 1 failed, 65 deselected in 8.68s
+24 잡힘 덮음률의 부등호 | 1 failed, 72 deselected in 6.75s
+25 잡힘 χ²_min 을 격자점에서만 찾음 | 1 failed, 65 deselected in 6.54s
+26 잡힘 안 변수의 다듬기를 뺌 (격자 최소 그대로) | 1 failed, 65 deselected in 4.86s
+27 잡힘 안 변수의 2 차 도함수에서 섞인 항을 빠뜨림 (수렴이 느려질 뿐 — n_bad 로 드러나야) | 1 failed, 65 deselected in 6.37s
+28 잡힘 J 의 1 % 를 χ² 의 1 % 로 | 1 failed, 72 deselected in 4.51s
+29 잡힘 잡음 seed 에 σ_V 를 넣지 않음 | 1 failed, 72 deselected in 6.50s
+30 잡힘 다중 시작의 좌표를 s 대신 u 로 | 1 failed, 72 deselected in 4.76s
+31 잡힘 다중 시작을 상자 가운데에서 시작 | 1 failed, 72 deselected in 4.78s
+32 잡힘 도달 판정에서 χ² 조건을 빠뜨림 | 1 failed, 72 deselected in 3.31s
+33 잡힘 CRB 의 델타법에서 w 몫을 빠뜨림 | 1 failed, 72 deselected in 3.50s
+34 잡힘 S10 의 오차를 1 mV 기준으로 | 1 failed, 72 deselected in 5.75s
+35 잡힘 ②(b)′ 의 z 에서 K 선을 u = −1 로 | 1 failed, 72 deselected in 5.56s
+36 잡힘 마디를 기저의 차례와 다르게 읽음 | 1 failed, 71 deselected in 5.37s
+37 잡힘 두 갈래 폭을 섞인 실현과 맞댐 | 1 failed, 72 deselected in 17.37s
+38 잡힘 오적합 truth 의 잡음 열쇠에 본 truth 이름을 씀 | 1 failed, 72 deselected in 9.75s
+39 잡힘 분리 18 → 17 | 1 failed, 72 deselected in 4.96s
+40 잡힘 표지 칸을 '분리' 로 셈 | 1 failed, 72 deselected in 4.73s
+41 잡힘 '곱도 안 보임' 을 셋부터 | 1 failed, 72 deselected in 4.78s
+42 잡힘 '곱도 안 보임' 을 하나부터 | 1 failed, 72 deselected in 4.28s
+43 잡힘 N0 에도 표지를 닮 | 1 failed, 72 deselected in 4.00s
+44 잡힘 섞인 truth 를 한쪽만 배제해도 분리로 | 1 failed, 72 deselected in 4.89s
+45 잡힘 비분리에 평균을 씀 | 1 failed, 72 deselected in 5.14s
+46 잡힘 N0 의 5 % 부등호 (초과 → 이상) | 1 failed, 72 deselected in 7.02s
+47 잡힘 44 → 43 칸 | 1 failed, 72 deselected in 4.11s
+48 잡힘 순수 문장에 한쪽 truth 만 요구 | 1 failed, 72 deselected in 4.90s
+49 잡힘 덮음률 표지의 부등호 | 1 failed, 72 deselected in 4.93s
+50 잡힘 ②(a) 에서 자리를 묻지 않음 | 1 failed, 72 deselected in 3.89s
+51 잡힘 ②(a) 에서 자리를 모든 Δt 에서 물음 | 1 failed, 72 deselected in 4.53s
+52 잡힘 ②(b)′ 15 → 14 | 1 failed, 72 deselected in 4.37s
+53 잡힘 ②(b)′ 를 한쪽 truth 로만 봄 | 1 failed, 72 deselected in 4.49s
+54 잡힘 S11 에서 Λ_K 뒤집힘을 보지 않음 | 1 failed, 72 deselected in 4.20s
+55 잡힘 S11 의 치우침을 부호 있는 값으로 | 1 failed, 72 deselected in 4.62s
+56 잡힘 격자 몫을 제 Δt 에만 닮 | 1 failed, 72 deselected in 4.41s
+57 잡힘 S10′ 의 방향을 뒤바꿈 | 1 failed, 72 deselected in 7.38s
+58 잡힘 표에서 판의 축을 고정 | 1 failed, 72 deselected in 13.30s
+59 잡힘 표에서 truth 와 σ 의 차례를 바꿈 | 1 failed, 72 deselected in 12.59s
+60 잡힘 중단이 걸려도 문장을 냄 | 1 failed, 72 deselected in 12.17s
+61 잡힘 구간 보정 이상을 문장에 달지 않음 | 1 failed, 72 deselected in 9.94s
+62 잡힘 두 갈래 폭이 좁게 나와도 통과 | 1 failed, 72 deselected in 3.17s
+변이 63 개 가운데 62 개 잡힘

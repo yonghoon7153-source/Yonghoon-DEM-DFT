@@ -1,0 +1,106 @@
+[
+ {
+  "i": 0,
+  "name": "면적 몫의 c_dl 배수를 빠뜨림",
+  "file": "c2_knobs.py",
+  "test": "test_ta1",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 1.47s"
+ },
+ {
+  "i": 1,
+  "name": "k0 배수에 곱 P 가 아니라 j0 몫만 씀",
+  "file": "c2_knobs.py",
+  "test": "test_ta1",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 1.90s"
+ },
+ {
+  "i": 2,
+  "name": "M1 의 β 를 1 로",
+  "file": "c2_knobs.py",
+  "test": "test_ta1_truths_and_misfit_truths",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.39s"
+ },
+ {
+  "i": 3,
+  "name": "잡음 열쇠에서 실현 번호를 빠뜨림",
+  "file": "c2_knobs.py",
+  "test": "test_ta7_noise_key_and_seed_rule",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.77s"
+ },
+ {
+  "i": 4,
+  "name": "스플라인 u 쪽 끝 조건을 natural 로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_cubic_polynomials_are_exact_and_derivatives_match",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.31s"
+ },
+ {
+  "i": 5,
+  "name": "스플라인 w 쪽 끝 조건을 natural 로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_cubic_polynomials_are_exact_and_derivatives_match",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.24s"
+ },
+ {
+  "i": 6,
+  "name": "가중치의 w 미분 차수에 u 차수를 씀",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2",
+  "status": "잡힘",
+  "tail": "1 failed, 4 passed, 13 deselected in 1.79s"
+ },
+ {
+  "i": 7,
+  "name": "기준 마디의 자리를 한 줄 앞으로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_weights_reproduce_nodes_and_sum_to_one",
+  "status": "잡힘",
+  "tail": "1 failed, 15 deselected in 1.79s"
+ },
+ {
+  "i": 8,
+  "name": "Li 수지 문턱을 열 배로",
+  "file": "c2a_nodes.py",
+  "test": "test_li_rule_stops_at_the_first_bad_bundle",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.41s"
+ },
+ {
+  "i": 9,
+  "name": "해법 실패 비율의 부등호 (초과 → 이상)",
+  "file": "c2a_nodes.py",
+  "test": "test_failure_fraction_rule_and_failures_are_recorded",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.28s"
+ },
+ {
+  "i": 10,
+  "name": "이미 푼 묶음을 다시 풂",
+  "file": "c2a_nodes.py",
+  "test": "test_solve_list_writes_each_bundle_and_skips_done",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.43s"
+ },
+ {
+  "i": 11,
+  "name": "대체 뒤 확인점을 옮기지 않음",
+  "file": "c2a_nodes.py",
+  "test": "test_checkpoints_are_never_nodes",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.63s"
+ },
+ {
+  "i": 12,
+  "name": "벽시계 상한을 보지 않음",
+  "file": "c2a_nodes.py",
+  "test": "test_wallclock_and_disk_stop_before_the_next_bundle",
+  "status": "잡힘",
+  "tail": "1 failed, 18 deselected in 1.63s"
+ }
+]

@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/c2a_plumb.py /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a/plumb_toy2
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T12:16:21Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 6acfcbef9dbb64c7a9c7d105f7ff0277e70e859a
+copy_dirty: 0
+disk_free_start: 56272408576
+end_utc: 2026-12-24T12:27:05Z
+rc: 0
+elapsed_s: 643.98
+disk_free_end: 56210100224
+mem_peak_B: 4215005184

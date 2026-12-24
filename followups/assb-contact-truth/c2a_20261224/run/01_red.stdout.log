@@ -1,0 +1,207 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+___________________ test_ta1_pure_ends_equal_c1_arms_exactly ___________________
+
+    def test_ta1_pure_ends_equal_c1_arms_exactly():
+        for k in (2, 3, 4, 5, 6):
+            w = -k / 4
+>           assert K.knobs_uw(0.0, w, base=BASE) == tr.knob_inputs("K", 2.0 ** w, base=BASE)        # s = 0
+                   ^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'knobs_uw'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:43: AttributeError
+__________________ test_ta1_multipliers_and_unchanged_inputs ___________________
+
+    def test_ta1_multipliers_and_unchanged_inputs():
+        before = dict(BASE)
+>       d = K.knobs_uw(-0.5, -1.25, base=BASE)
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'knobs_uw'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:50: AttributeError
+______________________ test_ta1_truths_and_misfit_truths _______________________
+
+    def test_ta1_truths_and_misfit_truths():
+>       assert [(n, K.truth_uw(n)) for n in K.TRUTHS] == [("s0", (0.0, -1.0)), ("s0.5", (-0.5, -1.0)), ("s1", (-1.0, -1.0)),
+                                            ^^^^^^^^
+                                                          ("s0.375", (-0.375, -1.0))]
+E       AttributeError: 'NoneType' object has no attribute 'TRUTHS'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:62: AttributeError
+_______________________ test_ta7_noise_key_and_seed_rule _______________________
+
+    def test_ta7_noise_key_and_seed_rule():
+>       key = K.noise_key("s0.375", "G05|Wa0.1|SOC0.8|lin+", 1e-4, 1e-3, 7)
+              ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'noise_key'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:76: AttributeError
+___________________ test_ta7_cells_are_the_c1a_judging_cells ___________________
+
+    def test_ta7_cells_are_the_c1a_judging_cells():
+        with open(HERE.parent / "c1_20261124" / "run6_tables" / "c1a_verdicts.csv") as fh:
+            c1 = {r["cell"] for r in csv.DictReader(fh) if r["f"] == "0.5"}
+>       assert len(K.cells()) == 48 and set(K.cells()) == c1
+                   ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'cells'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:87: AttributeError
+__________________________ test_node_lists_and_order ___________________________
+
+    def test_node_lists_and_order():
+>       std = N.node_list("std")
+              ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'node_list'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:96: AttributeError
+_____________________ test_node_lists_after_the_substitute _____________________
+
+    def test_node_lists_after_the_substitute():
+>       std = set(N.node_list("std"))
+                  ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'node_list'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:105: AttributeError
+_______________________ test_checkpoints_are_never_nodes _______________________
+
+    def test_checkpoints_are_never_nodes():
+>       std = set(N.node_list("std"))
+                  ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'node_list'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:118: AttributeError
+__________________ test_file_names_are_unique_and_parse_back ___________________
+
+    def test_file_names_are_unique_and_parse_back():
+        names = {}
+        for g in ("std", "u", "w", "uw"):
+>           for u, w in N.node_list(g) + N.checkpoints(g):
+                        ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'node_list'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:134: AttributeError
+______________ test_solve_list_writes_each_bundle_and_skips_done _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_solve_list_writes_each_bu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f47fef5ed10>
+
+    def test_solve_list_writes_each_bundle_and_skips_done(tmp_path, monkeypatch):
+        calls = []
+>       monkeypatch.setattr(N, "bundle", _fake_bundle(calls))
+E       AttributeError: None has no attribute 'bundle'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:155: AttributeError
+__________________ test_li_rule_stops_at_the_first_bad_bundle __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_li_rule_stops_at_the_firs0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f47feeb6910>
+
+    def test_li_rule_stops_at_the_first_bad_bundle(tmp_path, monkeypatch):
+        calls = []
+>       monkeypatch.setattr(N, "bundle", _fake_bundle(calls, li=1.01e-6))
+E       AttributeError: None has no attribute 'bundle'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:172: AttributeError
+_____________ test_failure_fraction_rule_and_failures_are_recorded _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_failure_fraction_rule_and0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f47ff872a50>
+
+    def test_failure_fraction_rule_and_failures_are_recorded(tmp_path, monkeypatch):
+>       assert N.fail_over(12, 250) is False and N.fail_over(13, 250) is True                       # 5 % 초과만
+               ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'fail_over'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:180: AttributeError
+_____________ test_wallclock_and_disk_stop_before_the_next_bundle ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wallclock_and_disk_stop_b0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f47fef5ba50>
+
+    def test_wallclock_and_disk_stop_before_the_next_bundle(tmp_path, monkeypatch):
+        calls = []
+>       monkeypatch.setattr(N, "bundle", _fake_bundle(calls))
+E       AttributeError: None has no attribute 'bundle'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:193: AttributeError
+_____________ test_ta2_weights_reproduce_nodes_and_sum_to_one[std] _____________
+
+g = 'std'
+
+    @pytest.mark.parametrize("g", ["std", "u", "w", "uw"])
+    def test_ta2_weights_reproduce_nodes_and_sum_to_one(g):
+>       B = N.Basis(*N.grid_axes(g))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:210: AttributeError
+______________ test_ta2_weights_reproduce_nodes_and_sum_to_one[u] ______________
+
+g = 'u'
+
+    @pytest.mark.parametrize("g", ["std", "u", "w", "uw"])
+    def test_ta2_weights_reproduce_nodes_and_sum_to_one(g):
+>       B = N.Basis(*N.grid_axes(g))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:210: AttributeError
+______________ test_ta2_weights_reproduce_nodes_and_sum_to_one[w] ______________
+
+g = 'w'
+
+    @pytest.mark.parametrize("g", ["std", "u", "w", "uw"])
+    def test_ta2_weights_reproduce_nodes_and_sum_to_one(g):
+>       B = N.Basis(*N.grid_axes(g))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:210: AttributeError
+_____________ test_ta2_weights_reproduce_nodes_and_sum_to_one[uw] ______________
+
+g = 'uw'
+
+    @pytest.mark.parametrize("g", ["std", "u", "w", "uw"])
+    def test_ta2_weights_reproduce_nodes_and_sum_to_one(g):
+>       B = N.Basis(*N.grid_axes(g))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:210: AttributeError
+__________ test_ta2_cubic_polynomials_are_exact_and_derivatives_match __________
+
+    def test_ta2_cubic_polynomials_are_exact_and_derivatives_match():
+>       B = N.Basis(*N.grid_axes("std"))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:219: AttributeError
+_______ test_ta2_derivative_weights_match_numeric_for_a_smooth_function ________
+
+    def test_ta2_derivative_weights_match_numeric_for_a_smooth_function():
+>       B = N.Basis(*N.grid_axes("std"))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Basis'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:234: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta1_pure_ends_equal_c1_arms_exactly
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta1_multipliers_and_unchanged_inputs
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta1_truths_and_misfit_truths
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta7_noise_key_and_seed_rule
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta7_cells_are_the_c1a_judging_cells
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_node_lists_and_order
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_node_lists_after_the_substitute
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_checkpoints_are_never_nodes
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_file_names_are_unique_and_parse_back
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_solve_list_writes_each_bundle_and_skips_done
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_li_rule_stops_at_the_first_bad_bundle
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_failure_fraction_rule_and_failures_are_recorded
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_wallclock_and_disk_stop_before_the_next_bundle
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_weights_reproduce_nodes_and_sum_to_one[std]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_weights_reproduce_nodes_and_sum_to_one[u]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_weights_reproduce_nodes_and_sum_to_one[w]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_weights_reproduce_nodes_and_sum_to_one[uw]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_cubic_polynomials_are_exact_and_derivatives_match
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_ta2_derivative_weights_match_numeric_for_a_smooth_function
+19 failed in 2.09s

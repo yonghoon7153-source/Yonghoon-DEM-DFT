@@ -1,0 +1,13 @@
+T0 (C2a): 2026-12-24T11:47:32Z  (C2a 코드 첫 줄을 쓰기 직전 · 작성 시간 포함 · 상한 T0 + 4 h)
+승인: DESIGN_C2_v1.md §12-5 (규칙 정정 넷) · 계산 전에 고정한 읽기 §12-6 (커밋 cf20f0ae)
+repo_head: 0bd9d14ae49d15455d20253f2f1307dc032cc3e7
+repo_dirty (다른 작업의 파일 · 이 폴더 밖): 6
+design_sha256: 9f8699930a3661df977d32a16b340f0923826604a9b83b459afdd90d6c07db39
+copy_base: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+copy_dirty: 0
+pip_freeze sha256: 2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68
+diff e9b1d29..HEAD degradation-degeneracy lines: 0
+disk_free: 56577228800
+mem_total_kB: 16473148
+nproc: 4
+loadavg: 0.19 0.16 0.10

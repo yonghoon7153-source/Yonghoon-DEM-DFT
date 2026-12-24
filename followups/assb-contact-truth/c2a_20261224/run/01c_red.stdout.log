@@ -1,0 +1,116 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-11-N2-0] _
+
+Wa = 10.0, p = 11, panel = 'N2', m = 0
+
+    @pytest.mark.parametrize("Wa,p,panel,m", [(10.0, 11, "N2", 0), (10.0, 11, "N1", 0), (10.0, 2, "N1", 1), (0.1, 11, "N2", 1)])
+    def test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell(Wa, p, panel, m):
+        """재현 시험 (규칙 고정 2 뒤에 찾은 결함): s 격자 한 칸 안에서 가장 낮은 w 골이 바뀌면, 이웃 해를 이은 한 점에서만 출발한 다듬기는
+        다른 골에 갇혀 χ²_min 이 글자대로 한 값보다 4e-4 … 1.7e-3 높았다."""
+        B = N.Basis(*N.grid_axes("std"))
+        uu, ww = (a.ravel() for a in np.meshgrid(B.u, B.w, indexing="ij"))
+        sgn, kd, dt, sig = (1 if K.PULSES[p][2] == "+" else -1), 2e-3 * (1.5 if Wa < 1 else 1.0), 0.1, 1e-4
+        v = lambda a, b: 4.0 + sgn * (toy(a, b, 5.0, kd=kd) - 4.0) * (1.0 + 0.1 * p)                # noqa: E731
+        idx, i_t = F.sampling(dt, NP, F.current(p))
+        Vn, X = np.array([v(a, b)[idx] for a, b in zip(uu, ww)]), _X(panel, i_t)
+        y = ob.noisy(v(-0.5, -1.0)[idx], sig, K.noise_seed("s0.5", K.cell_name("G05", Wa, K.PULSES[p]), dt, sig, m))
+        o = F.fit_block(F.Unit(Vn, i_t, panel, B), y[:, None], np.array([sig]), keep=True)
+        j = int(np.argmin(o["prof_s"][0]))
+        lit = lambda s: _literal_prof(y, Vn, B, X, float(s), sig)[0]                                # noqa: E731
+        z = min(minimize_scalar(lit, bounds=(a, b), method="bounded", options={"xatol": 1e-12}).fun for a, b in zip(F.S_GRID[j - 1:j + 1], F.S_GRID[j:j + 2]))
+>       assert o["chi2_min"][0] == pytest.approx(min(z, o["prof_s"][0].min()), abs=1e-6)
+E       assert np.float64(711.7691651948326) == 711.7674305291837 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 711.7691651948326
+E         Expected: 711.7674305291837 ± 1.0e-06
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:487: AssertionError
+_ test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-11-N1-0] _
+
+Wa = 10.0, p = 11, panel = 'N1', m = 0
+
+    @pytest.mark.parametrize("Wa,p,panel,m", [(10.0, 11, "N2", 0), (10.0, 11, "N1", 0), (10.0, 2, "N1", 1), (0.1, 11, "N2", 1)])
+    def test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell(Wa, p, panel, m):
+        """재현 시험 (규칙 고정 2 뒤에 찾은 결함): s 격자 한 칸 안에서 가장 낮은 w 골이 바뀌면, 이웃 해를 이은 한 점에서만 출발한 다듬기는
+        다른 골에 갇혀 χ²_min 이 글자대로 한 값보다 4e-4 … 1.7e-3 높았다."""
+        B = N.Basis(*N.grid_axes("std"))
+        uu, ww = (a.ravel() for a in np.meshgrid(B.u, B.w, indexing="ij"))
+        sgn, kd, dt, sig = (1 if K.PULSES[p][2] == "+" else -1), 2e-3 * (1.5 if Wa < 1 else 1.0), 0.1, 1e-4
+        v = lambda a, b: 4.0 + sgn * (toy(a, b, 5.0, kd=kd) - 4.0) * (1.0 + 0.1 * p)                # noqa: E731
+        idx, i_t = F.sampling(dt, NP, F.current(p))
+        Vn, X = np.array([v(a, b)[idx] for a, b in zip(uu, ww)]), _X(panel, i_t)
+        y = ob.noisy(v(-0.5, -1.0)[idx], sig, K.noise_seed("s0.5", K.cell_name("G05", Wa, K.PULSES[p]), dt, sig, m))
+        o = F.fit_block(F.Unit(Vn, i_t, panel, B), y[:, None], np.array([sig]), keep=True)
+        j = int(np.argmin(o["prof_s"][0]))
+        lit = lambda s: _literal_prof(y, Vn, B, X, float(s), sig)[0]                                # noqa: E731
+        z = min(minimize_scalar(lit, bounds=(a, b), method="bounded", options={"xatol": 1e-12}).fun for a, b in zip(F.S_GRID[j - 1:j + 1], F.S_GRID[j:j + 2]))
+>       assert o["chi2_min"][0] == pytest.approx(min(z, o["prof_s"][0].min()), abs=1e-6)
+E       assert np.float64(712.5951754934133) == 712.5939441261371 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 712.5951754934133
+E         Expected: 712.5939441261371 ± 1.0e-06
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:487: AssertionError
+_ test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-2-N1-1] _
+
+Wa = 10.0, p = 2, panel = 'N1', m = 1
+
+    @pytest.mark.parametrize("Wa,p,panel,m", [(10.0, 11, "N2", 0), (10.0, 11, "N1", 0), (10.0, 2, "N1", 1), (0.1, 11, "N2", 1)])
+    def test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell(Wa, p, panel, m):
+        """재현 시험 (규칙 고정 2 뒤에 찾은 결함): s 격자 한 칸 안에서 가장 낮은 w 골이 바뀌면, 이웃 해를 이은 한 점에서만 출발한 다듬기는
+        다른 골에 갇혀 χ²_min 이 글자대로 한 값보다 4e-4 … 1.7e-3 높았다."""
+        B = N.Basis(*N.grid_axes("std"))
+        uu, ww = (a.ravel() for a in np.meshgrid(B.u, B.w, indexing="ij"))
+        sgn, kd, dt, sig = (1 if K.PULSES[p][2] == "+" else -1), 2e-3 * (1.5 if Wa < 1 else 1.0), 0.1, 1e-4
+        v = lambda a, b: 4.0 + sgn * (toy(a, b, 5.0, kd=kd) - 4.0) * (1.0 + 0.1 * p)                # noqa: E731
+        idx, i_t = F.sampling(dt, NP, F.current(p))
+        Vn, X = np.array([v(a, b)[idx] for a, b in zip(uu, ww)]), _X(panel, i_t)
+        y = ob.noisy(v(-0.5, -1.0)[idx], sig, K.noise_seed("s0.5", K.cell_name("G05", Wa, K.PULSES[p]), dt, sig, m))
+        o = F.fit_block(F.Unit(Vn, i_t, panel, B), y[:, None], np.array([sig]), keep=True)
+        j = int(np.argmin(o["prof_s"][0]))
+        lit = lambda s: _literal_prof(y, Vn, B, X, float(s), sig)[0]                                # noqa: E731
+        z = min(minimize_scalar(lit, bounds=(a, b), method="bounded", options={"xatol": 1e-12}).fun for a, b in zip(F.S_GRID[j - 1:j + 1], F.S_GRID[j:j + 2]))
+>       assert o["chi2_min"][0] == pytest.approx(min(z, o["prof_s"][0].min()), abs=1e-6)
+E       assert np.float64(725.2229155957609) == 725.2225238840657 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 725.2229155957609
+E         Expected: 725.2225238840657 ± 1.0e-06
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:487: AssertionError
+_ test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[0.1-11-N2-1] _
+
+Wa = 0.1, p = 11, panel = 'N2', m = 1
+
+    @pytest.mark.parametrize("Wa,p,panel,m", [(10.0, 11, "N2", 0), (10.0, 11, "N1", 0), (10.0, 2, "N1", 1), (0.1, 11, "N2", 1)])
+    def test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell(Wa, p, panel, m):
+        """재현 시험 (규칙 고정 2 뒤에 찾은 결함): s 격자 한 칸 안에서 가장 낮은 w 골이 바뀌면, 이웃 해를 이은 한 점에서만 출발한 다듬기는
+        다른 골에 갇혀 χ²_min 이 글자대로 한 값보다 4e-4 … 1.7e-3 높았다."""
+        B = N.Basis(*N.grid_axes("std"))
+        uu, ww = (a.ravel() for a in np.meshgrid(B.u, B.w, indexing="ij"))
+        sgn, kd, dt, sig = (1 if K.PULSES[p][2] == "+" else -1), 2e-3 * (1.5 if Wa < 1 else 1.0), 0.1, 1e-4
+        v = lambda a, b: 4.0 + sgn * (toy(a, b, 5.0, kd=kd) - 4.0) * (1.0 + 0.1 * p)                # noqa: E731
+        idx, i_t = F.sampling(dt, NP, F.current(p))
+        Vn, X = np.array([v(a, b)[idx] for a, b in zip(uu, ww)]), _X(panel, i_t)
+        y = ob.noisy(v(-0.5, -1.0)[idx], sig, K.noise_seed("s0.5", K.cell_name("G05", Wa, K.PULSES[p]), dt, sig, m))
+        o = F.fit_block(F.Unit(Vn, i_t, panel, B), y[:, None], np.array([sig]), keep=True)
+        j = int(np.argmin(o["prof_s"][0]))
+        lit = lambda s: _literal_prof(y, Vn, B, X, float(s), sig)[0]                                # noqa: E731
+        z = min(minimize_scalar(lit, bounds=(a, b), method="bounded", options={"xatol": 1e-12}).fun for a, b in zip(F.S_GRID[j - 1:j + 1], F.S_GRID[j:j + 2]))
+>       assert o["chi2_min"][0] == pytest.approx(min(z, o["prof_s"][0].min()), abs=1e-6)
+E       assert np.float64(747.2908792080658) == 747.2907034962965 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 747.2908792080658
+E         Expected: 747.2907034962965 ± 1.0e-06
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py:487: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-11-N2-0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-11-N1-0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[10.0-2-N1-1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/test_c2a.py::test_minimum_is_found_when_the_inner_valley_switches_inside_one_cell[0.1-11-N2-1]
+4 failed, 77 deselected in 5.16s

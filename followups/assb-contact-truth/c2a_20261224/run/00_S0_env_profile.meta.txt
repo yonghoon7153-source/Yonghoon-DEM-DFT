@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B -m tools.env_profile
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T11:48:22Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 0bd9d14ae49d15455d20253f2f1307dc032cc3e7
+copy_dirty: 0
+disk_free_start: 56570171392
+end_utc: 2026-12-24T11:48:32Z
+rc: 0
+elapsed_s: 9.66
+disk_free_end: 56570105856
+mem_peak_B: 56791040

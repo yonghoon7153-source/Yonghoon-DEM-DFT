@@ -1,0 +1,506 @@
+[
+ {
+  "i": 0,
+  "name": "면적 몫의 c_dl 배수를 빠뜨림",
+  "file": "c2_knobs.py",
+  "test": "test_ta1",
+  "status": "잡힘",
+  "tail": "1 failed, 70 deselected in 4.60s"
+ },
+ {
+  "i": 1,
+  "name": "k0 배수에 곱 P 가 아니라 j0 몫만 씀",
+  "file": "c2_knobs.py",
+  "test": "test_ta1",
+  "status": "잡힘",
+  "tail": "1 failed, 70 deselected in 4.36s"
+ },
+ {
+  "i": 2,
+  "name": "M1 의 β 를 1 로",
+  "file": "c2_knobs.py",
+  "test": "test_ta1_truths_and_misfit_truths",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.16s"
+ },
+ {
+  "i": 3,
+  "name": "잡음 열쇠에서 실현 번호를 빠뜨림",
+  "file": "c2_knobs.py",
+  "test": "test_ta7_noise_key_and_seed_rule",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 3.86s"
+ },
+ {
+  "i": 4,
+  "name": "스플라인 u 쪽 끝 조건을 natural 로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_cubic_polynomials_are_exact_and_derivatives_match",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.82s"
+ },
+ {
+  "i": 5,
+  "name": "스플라인 w 쪽 끝 조건을 natural 로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_cubic_polynomials_are_exact_and_derivatives_match",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.61s"
+ },
+ {
+  "i": 6,
+  "name": "가중치의 w 미분 차수에 u 차수를 씀",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2",
+  "status": "잡힘",
+  "tail": "1 failed, 4 passed, 67 deselected in 3.60s"
+ },
+ {
+  "i": 7,
+  "name": "기준 마디의 자리를 한 줄 앞으로",
+  "file": "c2a_nodes.py",
+  "test": "test_ta2_weights_reproduce_nodes_and_sum_to_one",
+  "status": "잡힘",
+  "tail": "1 failed, 69 deselected in 3.72s"
+ },
+ {
+  "i": 8,
+  "name": "Li 수지 문턱을 열 배로",
+  "file": "c2a_nodes.py",
+  "test": "test_li_rule_stops_at_the_first_bad_bundle",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.72s"
+ },
+ {
+  "i": 9,
+  "name": "해법 실패 비율의 부등호 (초과 → 이상)",
+  "file": "c2a_nodes.py",
+  "test": "test_failure_fraction_rule_and_failures_are_recorded",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.49s"
+ },
+ {
+  "i": 10,
+  "name": "이미 푼 묶음을 다시 풂",
+  "file": "c2a_nodes.py",
+  "test": "test_solve_list_writes_each_bundle_and_skips_done",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 9.35s"
+ },
+ {
+  "i": 11,
+  "name": "대체 뒤 확인점을 옮기지 않음",
+  "file": "c2a_nodes.py",
+  "test": "test_checkpoints_are_never_nodes",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.65s"
+ },
+ {
+  "i": 12,
+  "name": "벽시계 상한을 보지 않음",
+  "file": "c2a_nodes.py",
+  "test": "test_wallclock_and_disk_stop_before_the_next_bundle",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.82s"
+ },
+ {
+  "i": 13,
+  "name": "ΔR0 회귀자의 부호",
+  "file": "c2a_fit.py",
+  "test": "test_ta3_nuisance_estimates_have_the_right_sign_and_size",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.38s"
+ },
+ {
+  "i": 14,
+  "name": "전류 회귀자가 휴지에도 켜짐",
+  "file": "c2a_fit.py",
+  "test": "test_sampling_matches_c1_and_current_regressor",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.86s"
+ },
+ {
+  "i": 15,
+  "name": "군더더기 사영을 Gram 을 만든 뒤에",
+  "file": "c2a_fit.py",
+  "test": "test_projection_comes_before_the_gram",
+  "status": "잡힘",
+  "tail": "1 failed, 71 deselected in 5.41s"
+ },
+ {
+  "i": 16,
+  "name": "군더더기 사영을 마디에서 빠뜨림",
+  "file": "c2a_fit.py",
+  "test": "test_ta3_reduced_chi2_equals_direct",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 64 deselected in 5.81s"
+ },
+ {
+  "i": 17,
+  "name": "구간 끝을 한 칸 밖 격자점으로",
+  "file": "c2a_fit.py",
+  "test": "test_ta4 or test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 63 deselected in 5.67s"
+ },
+ {
+  "i": 18,
+  "name": "다듬은 최소를 구간 계산에 넣지 않음 (한 칸보다 좁은 구간)",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "못 잡음 (rc 0)",
+  "tail": "8 passed, 65 deselected in 47.91s"
+ },
+ {
+  "i": 19,
+  "name": "Λ_K ↔ Λ_A 뒤바뀜",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 9.79s"
+ },
+ {
+  "i": 20,
+  "name": "s 축에서 w 범위 자르기를 빠뜨림 (s > 0)",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 7.27s"
+ },
+ {
+  "i": 21,
+  "name": "s 축에서 w 범위 자르기를 빠뜨림 (s < 0)",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 6.11s"
+ },
+ {
+  "i": 22,
+  "name": "w 끝 닿음의 문턱을 3.84 로",
+  "file": "c2a_fit.py",
+  "test": "test_touch_uses_the_two_dimensional_threshold",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.81s"
+ },
+ {
+  "i": 23,
+  "name": "구간의 문턱 3.84 ↔ 5.99",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 8.68s"
+ },
+ {
+  "i": 24,
+  "name": "덮음률의 부등호",
+  "file": "c2a_fit.py",
+  "test": "test_one_percent_set_and_coverage_flag",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 6.75s"
+ },
+ {
+  "i": 25,
+  "name": "χ²_min 을 격자점에서만 찾음",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 6.54s"
+ },
+ {
+  "i": 26,
+  "name": "안 변수의 다듬기를 뺌 (격자 최소 그대로)",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 4.86s"
+ },
+ {
+  "i": 27,
+  "name": "안 변수의 2 차 도함수에서 섞인 항을 빠뜨림 (수렴이 느려질 뿐 — n_bad 로 드러나야)",
+  "file": "c2a_fit.py",
+  "test": "test_batched",
+  "status": "잡힘",
+  "tail": "1 failed, 65 deselected in 6.37s"
+ },
+ {
+  "i": 28,
+  "name": "J 의 1 % 를 χ² 의 1 % 로",
+  "file": "c2a_fit.py",
+  "test": "test_one_percent_set_and_coverage_flag",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.51s"
+ },
+ {
+  "i": 29,
+  "name": "잡음 seed 에 σ_V 를 넣지 않음",
+  "file": "c2a_fit.py",
+  "test": "test_ta7_data_block",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 6.50s"
+ },
+ {
+  "i": 30,
+  "name": "다중 시작의 좌표를 s 대신 u 로",
+  "file": "c2a_fit.py",
+  "test": "test_multistart_records",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.76s"
+ },
+ {
+  "i": 31,
+  "name": "다중 시작을 상자 가운데에서 시작",
+  "file": "c2a_fit.py",
+  "test": "test_multistart_records",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.78s"
+ },
+ {
+  "i": 32,
+  "name": "도달 판정에서 χ² 조건을 빠뜨림",
+  "file": "c2a_fit.py",
+  "test": "test_ta6_classes_use_spread_in_s",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 3.31s"
+ },
+ {
+  "i": 33,
+  "name": "CRB 의 델타법에서 w 몫을 빠뜨림",
+  "file": "c2a_fit.py",
+  "test": "test_crb",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 3.50s"
+ },
+ {
+  "i": 34,
+  "name": "S10 의 오차를 1 mV 기준으로",
+  "file": "c2a_fit.py",
+  "test": "test_s10",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.75s"
+ },
+ {
+  "i": 35,
+  "name": "②(b)′ 의 z 에서 K 선을 u = −1 로",
+  "file": "c2a_fit.py",
+  "test": "test_z_from_five_nodes",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.56s"
+ },
+ {
+  "i": 36,
+  "name": "마디를 기저의 차례와 다르게 읽음",
+  "file": "c2a_fit.py",
+  "test": "test_group_loader or test_task_shapes",
+  "status": "잡힘",
+  "tail": "1 failed, 71 deselected in 5.37s"
+ },
+ {
+  "i": 37,
+  "name": "두 갈래 폭을 섞인 실현과 맞댐",
+  "file": "c2a_fit.py",
+  "test": "test_multistart_task_and_two_way_rows",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 17.37s"
+ },
+ {
+  "i": 38,
+  "name": "오적합 truth 의 잡음 열쇠에 본 truth 이름을 씀",
+  "file": "c2a_fit.py",
+  "test": "test_misfit_task",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 9.75s"
+ },
+ {
+  "i": 39,
+  "name": "분리 18 → 17",
+  "file": "c2a_judge.py",
+  "test": "test_ta5_separation_needs_eighteen_of_twenty",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.96s"
+ },
+ {
+  "i": 40,
+  "name": "표지 칸을 '분리' 로 셈",
+  "file": "c2a_judge.py",
+  "test": "test_product_not_visible_label",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.73s"
+ },
+ {
+  "i": 41,
+  "name": "'곱도 안 보임' 을 셋부터",
+  "file": "c2a_judge.py",
+  "test": "test_product_not_visible_label",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.78s"
+ },
+ {
+  "i": 42,
+  "name": "'곱도 안 보임' 을 하나부터",
+  "file": "c2a_judge.py",
+  "test": "test_product_not_visible_label",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.28s"
+ },
+ {
+  "i": 43,
+  "name": "N0 에도 표지를 닮",
+  "file": "c2a_judge.py",
+  "test": "test_product_not_visible_label",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.00s"
+ },
+ {
+  "i": 44,
+  "name": "섞인 truth 를 한쪽만 배제해도 분리로",
+  "file": "c2a_judge.py",
+  "test": "test_ta5_separation_needs_eighteen_of_twenty",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.89s"
+ },
+ {
+  "i": 45,
+  "name": "비분리에 평균을 씀",
+  "file": "c2a_judge.py",
+  "test": "test_ta5_non_separation_uses_the_median_width",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 5.14s"
+ },
+ {
+  "i": 46,
+  "name": "N0 의 5 % 부등호 (초과 → 이상)",
+  "file": "c2a_judge.py",
+  "test": "test_rule5_n0_pools_all_realizations",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 7.02s"
+ },
+ {
+  "i": 47,
+  "name": "44 → 43 칸",
+  "file": "c2a_judge.py",
+  "test": "test_general_sentence_boundary_and_pure_needs_both",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.11s"
+ },
+ {
+  "i": 48,
+  "name": "순수 문장에 한쪽 truth 만 요구",
+  "file": "c2a_judge.py",
+  "test": "test_general_sentence_boundary_and_pure_needs_both",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.90s"
+ },
+ {
+  "i": 49,
+  "name": "덮음률 표지의 부등호",
+  "file": "c2a_judge.py",
+  "test": "test_coverage_flag_boundary_and_which_truths_count",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.93s"
+ },
+ {
+  "i": 50,
+  "name": "②(a) 에서 자리를 묻지 않음",
+  "file": "c2a_judge.py",
+  "test": "test_rule2a",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 3.89s"
+ },
+ {
+  "i": 51,
+  "name": "②(a) 에서 자리를 모든 Δt 에서 물음",
+  "file": "c2a_judge.py",
+  "test": "test_rule2a",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.53s"
+ },
+ {
+  "i": 52,
+  "name": "②(b)′ 15 → 14",
+  "file": "c2a_judge.py",
+  "test": "test_rule2b_counts",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.37s"
+ },
+ {
+  "i": 53,
+  "name": "②(b)′ 를 한쪽 truth 로만 봄",
+  "file": "c2a_judge.py",
+  "test": "test_rule2b_counts",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.49s"
+ },
+ {
+  "i": 54,
+  "name": "S11 에서 Λ_K 뒤집힘을 보지 않음",
+  "file": "c2a_judge.py",
+  "test": "test_s11_comparison_function",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.20s"
+ },
+ {
+  "i": 55,
+  "name": "S11 의 치우침을 부호 있는 값으로",
+  "file": "c2a_judge.py",
+  "test": "test_s11_comparison_function",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.62s"
+ },
+ {
+  "i": 56,
+  "name": "격자 몫을 제 Δt 에만 닮",
+  "file": "c2a_judge.py",
+  "test": "test_conditions_attach",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 4.41s"
+ },
+ {
+  "i": 57,
+  "name": "S10′ 의 방향을 뒤바꿈",
+  "file": "c2a_judge.py",
+  "test": "test_s10",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 7.38s"
+ },
+ {
+  "i": 58,
+  "name": "표에서 판의 축을 고정",
+  "file": "c2a_judge.py",
+  "test": "test_final_tables_keep_the_axis_order",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 13.30s"
+ },
+ {
+  "i": 59,
+  "name": "표에서 truth 와 σ 의 차례를 바꿈",
+  "file": "c2a_judge.py",
+  "test": "test_final_tables_keep_the_axis_order",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 12.59s"
+ },
+ {
+  "i": 60,
+  "name": "중단이 걸려도 문장을 냄",
+  "file": "c2a_judge.py",
+  "test": "test_final_stop_withholds_sentences",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 12.17s"
+ },
+ {
+  "i": 61,
+  "name": "구간 보정 이상을 문장에 달지 않음",
+  "file": "c2a_judge.py",
+  "test": "test_final_sentences_labels_and_conditions",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 9.94s"
+ },
+ {
+  "i": 62,
+  "name": "두 갈래 폭이 좁게 나와도 통과",
+  "file": "c2a_judge.py",
+  "test": "test_cross_table_counts_pairs_and_width_comparison",
+  "status": "잡힘",
+  "tail": "1 failed, 72 deselected in 3.17s"
+ }
+]

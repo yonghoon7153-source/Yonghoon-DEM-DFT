@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/mutate_c2a.py /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a/mut /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/run/03_mutation.json --jobs 4
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T12:05:07Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 0bd9d14ae49d15455d20253f2f1307dc032cc3e7
+copy_dirty: 0
+disk_free_start: 55403347968
+end_utc: 2026-12-24T12:07:35Z
+rc: 1
+elapsed_s: 147.45
+disk_free_end: 55898537984
+mem_peak_B: 1442795520

@@ -1,0 +1,12 @@
+argv: bash /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/c2a_cells.sh check --grid uw
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T13:48:27Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 6acfcbef9dbb64c7a9c7d105f7ff0277e70e859a
+copy_dirty: 0
+disk_free_start: 55687757824
+end_utc: 2026-12-24T13:51:53Z
+rc: 0
+elapsed_s: 206.19
+disk_free_end: 55662055424
+mem_peak_B: 4662206464

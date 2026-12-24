@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/c2a_s11_check.py --nodes /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a/out --rows /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a/out/fit/s11_rows.json --tables /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/tables --grid uw
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T14:01:45Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 6acfcbef9dbb64c7a9c7d105f7ff0277e70e859a
+copy_dirty: 0
+disk_free_start: 55409188864
+end_utc: 2026-12-24T14:02:45Z
+rc: 0
+elapsed_s: 59.22
+disk_free_end: 55408525312
+mem_peak_B: 616116224

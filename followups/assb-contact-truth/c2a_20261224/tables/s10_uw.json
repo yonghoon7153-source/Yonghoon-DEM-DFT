@@ -1,0 +1,14 @@
+{
+ "grid": "uw",
+ "pass": true,
+ "max_err": 0.0010572358429564689,
+ "max_err_by_side": {
+  "u": 0.0010572358429564689,
+  "w": 8.126991836405727e-05
+ },
+ "limit": 0.1,
+ "n": 288,
+ "n_over": 0,
+ "substitute": null,
+ "offnode_max_abs_bias": 0.0
+}
