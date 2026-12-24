@@ -4431,12 +4431,126 @@
     });
   }
 
+  function initGuideDictionary() {
+    var grid = document.getElementById("mkt-dict-grid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-mkt-dict-card]"));
+    var searchEl = document.getElementById("mkt-dict-search");
+    var clearEl = document.getElementById("mkt-dict-clear");
+    var countEl = document.getElementById("mkt-dict-count");
+    var emptyEl = document.getElementById("mkt-dict-empty");
+    var resetEl = document.getElementById("mkt-dict-reset");
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mkt-dict-cat]"));
+    var kwBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mkt-dict-kw]"));
+    var total = cards.length;
+    var activeCat = "all";
+
+    function norm(s) {
+      return String(s || "").toLowerCase().replace(/\s+/g, "");
+    }
+    var searchHay = cards.map(function (card) {
+      var raw = card.getAttribute("data-dict-search") || card.textContent || "";
+      return { raw: raw.toLowerCase(), compact: norm(raw) };
+    });
+
+    function setCat(cat) {
+      activeCat = cat || "all";
+      catBtns.forEach(function (b) {
+        var on = b.getAttribute("data-mkt-dict-cat") === activeCat;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function applyFilter() {
+      var qRaw = searchEl ? String(searchEl.value || "").trim().toLowerCase() : "";
+      var qCompact = norm(qRaw);
+      var tokens = qRaw ? qRaw.split(/\s+/).filter(Boolean) : [];
+      if (clearEl) clearEl.hidden = !qRaw;
+
+      var shown = 0;
+      cards.forEach(function (card, idx) {
+        var cat = card.getAttribute("data-dict-cat") || "";
+        var catOk = activeCat === "all" || cat === activeCat;
+        var qOk = true;
+        if (qRaw) {
+          var hay = searchHay[idx];
+          qOk = hay.compact.indexOf(qCompact) >= 0 || tokens.every(function (tk) {
+            return hay.raw.indexOf(tk) >= 0 || hay.compact.indexOf(norm(tk)) >= 0;
+          });
+        }
+        var vis = catOk && qOk;
+        card.hidden = !vis;
+        if (vis) shown++;
+      });
+
+      if (countEl) {
+        countEl.textContent = (activeCat === "all" && !qRaw)
+          ? ("전체 " + total + "개")
+          : ("표시 " + shown + "/" + total + "개");
+      }
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      grid.hidden = shown === 0;
+    }
+
+    catBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setCat(btn.getAttribute("data-mkt-dict-cat") || "all");
+        applyFilter();
+      });
+    });
+
+    kwBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kw = btn.getAttribute("data-mkt-dict-kw") || "";
+        setCat("all");
+        if (searchEl) {
+          searchEl.value = kw;
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchEl.value) {
+          e.preventDefault();
+          searchEl.value = "";
+          applyFilter();
+        }
+      });
+    }
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        if (searchEl) {
+          searchEl.value = "";
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    }
+    if (resetEl) {
+      resetEl.addEventListener("click", function () {
+        setCat("all");
+        if (searchEl) {
+          searchEl.value = "";
+          try { searchEl.focus(); } catch (_) {}
+        }
+        applyFilter();
+      });
+    }
+    applyFilter();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMisc();
     initHomeIndexCharts();
     initHomeSurgePanel();
     initCmdk();
     initScreenerPage();
+    initGuideDictionary();
     initFaqBell();
     initFaqPage();
 

@@ -2489,3 +2489,53 @@ def test_codex63_r22_hardening_all_p0_p1_p2(tmp_path, monkeypatch):
         )
         res_node = subprocess.run([node_bin, "-e", js_probe], capture_output=True, text=True, encoding="utf-8", timeout=15, check=False)
         assert res_node.returncode == 0 and "P2_02_OK" in res_node.stdout, res_node.stderr
+
+
+def test_kr_and_us_guide_term_dictionaries():
+    """국장(/guide)과 미장(/us/guide) 초보자 용어 설명집(각 36개·6카테고리) 데이터 무결성, SSR, 검색/필터 JS 검증."""
+    from webapp import app as webapp_app
+    from webapp import content as C
+    from webapp import us_content as UC
+
+    # 1) 데이터 무결성 (KR 36개, US 36개, 공백·원시 백틱 없음)
+    for label, cats, items, kws in (
+        ("kr", C.KR_TERM_DICT_CATEGORIES, C.KR_TERM_DICTIONARY, C.KR_TERM_QUICK_KWS),
+        ("us", UC.US_TERM_DICT_CATEGORIES, UC.US_TERM_DICTIONARY, UC.US_TERM_QUICK_KWS),
+    ):
+        cat_ids = {c["id"] for c in cats}
+        assert len(cat_ids) == 6, f"{label} expected 6 categories"
+        assert len(items) >= 36, f"{label} expected >=36 terms"
+        assert len(kws) >= 8, f"{label} expected >=8 quick keywords"
+        seen = set()
+        for it in items:
+            assert it["id"] not in seen, f"Duplicate id {it['id']} in {label}"
+            seen.add(it["id"])
+            assert it["cat"] in cat_ids, f"Unknown cat {it['cat']} in {label}"
+            for fld in ("term", "alias", "cat_label", "short", "desc", "tip", "keywords"):
+                val = str(it.get(fld) or "").strip()
+                assert val, f"Empty {fld} in {label}.{it['id']}"
+                assert "`" not in val, f"Raw backtick in {label}.{it['id']}.{fld}"
+
+    # 2) SSR HTML 검증 (/guide 및 /us/guide)
+    client = webapp_app.app.test_client()
+    r_kr = client.get("/guide")
+    assert r_kr.status_code == 200
+    h_kr = r_kr.get_data(as_text=True)
+    assert 'id="guide-dictionary"' in h_kr and 'id="mkt-dict-search"' in h_kr
+    assert h_kr.count("data-mkt-dict-card") == len(C.KR_TERM_DICTIONARY)
+    for tok in ("매수 · 매도 · 체결", "PER (주가수익비율)", "PBR (주가순자산비율)", "RSI (상대강도지수)", "공매도", "유상증자", "ISA"):
+        assert tok in h_kr
+
+    r_us = client.get("/us/guide")
+    assert r_us.status_code == 200
+    h_us = r_us.get_data(as_text=True)
+    assert 'id="guide-dictionary"' in h_us and 'id="mkt-dict-search"' in h_us
+    assert h_us.count("data-mkt-dict-card") == len(UC.US_TERM_DICTIONARY)
+    for tok in ("티커 (Ticker)", "필라델피아 반도체지수 (SOX)", "연준 (Fed) · FOMC", "SEC EDGAR · 10-K", "해외주식 양도소득세", "SPY · VOO · QQQ"):
+        assert tok in h_us
+
+    # 3) app.js initGuideDictionary & app.css webkit cancel button hide 확인
+    app_js = (Path(__file__).resolve().parent.parent / "webapp" / "static" / "js" / "app.js").read_text(encoding="utf-8")
+    app_css = (Path(__file__).resolve().parent.parent / "webapp" / "static" / "css" / "app.css").read_text(encoding="utf-8")
+    assert "function initGuideDictionary()" in app_js and "initGuideDictionary();" in app_js
+    assert ".mkt-dict-search::-webkit-search-cancel-button" in app_css

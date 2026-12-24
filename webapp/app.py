@@ -584,6 +584,9 @@ def guide():
         title="초보자 가이드 · 분석 기준",
         S=snap,
         glossary=C.BEGINNER_GLOSSARY,
+        term_dict=C.KR_TERM_DICTIONARY,
+        term_dict_cats=C.KR_TERM_DICT_CATEGORIES,
+        term_quick_kws=C.KR_TERM_QUICK_KWS,
         runs=runs,
         job_state=_job_state,
     )
@@ -1323,6 +1326,9 @@ def us_guide():
             title="미장 초보자 가이드 · 분석 기준",
             S=snap,
             glossary=UC.US_BEGINNER_GLOSSARY,
+            term_dict=UC.US_TERM_DICTIONARY,
+            term_dict_cats=UC.US_TERM_DICT_CATEGORIES,
+            term_quick_kws=UC.US_TERM_QUICK_KWS,
             runs=runs,
             job_state=_us_job_state,
         )
