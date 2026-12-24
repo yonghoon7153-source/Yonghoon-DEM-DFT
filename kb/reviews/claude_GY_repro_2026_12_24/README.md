@@ -1,6 +1,7 @@
-# GY — Codex 회신의 우리 재현 (2026-12-24 · 처분은 두 회신이 모인 뒤 대조표에)
+# GY — Codex 회신의 우리 재현 (2026-12-24 · 처분은 `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md`)
 
 요청서 `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` · 대상 카드 `db/properties/agc_li_diffusion_estimand_2026_12_23.json` (`bd1c70d1c`) · 회신 `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md`.
+agy (⚑보조) 회신의 재현은 `kb/reviews/claude_GY_repro_2026_12_24/README_agy.md` 에 따로 있다.
 리뷰어의 스크립트를 쓰지 않고 우리 카드 · 도구 · 기록으로 따로 셈했다 (셈법도 다르다). 에너지 계산 0 건. 카드 · 도구는 안 고쳤다.
 
 `python3 -B kb/reviews/claude_GY_repro_2026_12_24/repro.py` (numpy · scipy · 10 초쯤) → `repro.json`. 카드와 도구를 고친 뒤에는 `bd1c70d1c` 의 worktree 에서 돌린다.

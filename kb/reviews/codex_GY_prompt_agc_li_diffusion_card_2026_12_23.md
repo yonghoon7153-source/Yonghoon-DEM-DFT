@@ -7,7 +7,7 @@ letter: GY
 track: agc-li-diffusion
 channel: codex
 kind: prompt
-status: 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 하는 중 — 본문 sha256 6fab81d8817bec8fced2d87c7fa269d784ae39dd83bd45f7b0e5abc3ff2ee372 · 리뷰 대상 bd1c70d1c
+status: 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 (kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md) · 사용자 답 대기 — 본문 sha256 6fab81d8817bec8fced2d87c7fa269d784ae39dd83bd45f7b0e5abc3ff2ee372 · 리뷰 대상 bd1c70d1c
 confidence: medium
 verificationStatus: unverified
 explored: false

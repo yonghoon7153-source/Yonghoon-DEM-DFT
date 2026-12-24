@@ -7,7 +7,7 @@ letter: GY
 track: agc-li-diffusion
 channel: codex
 kind: reply
-status: "수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 13 파일 → kb/reviews/codex_GY_reply_evidence_2026_12_24/ · ZIP 안 SHA256SUMS 12 일치) · 우리 재현 → kb/reviews/claude_GY_repro_2026_12_24/ (열세 항목 다 재현) · agy 회신도 같은 날 옴 → 대조표 하는 중 · 카드는 안 고침 · 비준 아님"
+status: "수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 13 파일 → kb/reviews/codex_GY_reply_evidence_2026_12_24/ · ZIP 안 SHA256SUMS 12 일치) · 우리 재현 → kb/reviews/claude_GY_repro_2026_12_24/ (열세 항목 다 재현) · agy 회신도 같은 날 옴 → 대조표 kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md · 카드는 안 고침 · 비준 아님"
 confidence: medium
 verificationStatus: unverified
 explored: false

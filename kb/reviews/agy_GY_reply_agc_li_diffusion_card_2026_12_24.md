@@ -7,7 +7,7 @@ letter: GY
 track: agc-li-diffusion
 channel: agy
 kind: reply
-status: "수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파일 → kb/reviews/agy_GY_reply_evidence_2026_12_24/ · ZIP 안 SHA256SUMS 16 일치) · ⚑보조 — Codex 와 같은 무게로 '확인됨' 처리하지 않는다 · 우리 재현과 대조표는 하는 중 · 카드는 안 고침 · 비준 아님"
+status: "수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파일 → kb/reviews/agy_GY_reply_evidence_2026_12_24/ · ZIP 안 SHA256SUMS 16 일치) · ⚑보조 — Codex 와 같은 무게로 '확인됨' 처리하지 않는다 · 우리 재현 → kb/reviews/claude_GY_repro_2026_12_24/README_agy.md (열여덟 항목: 맞다 9 · 반만 9) · 대조표 → kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md · 카드는 안 고침 · 비준 아님"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` · 증거 `kb/reviews/agy_GY_reply_evidence_2026_12_24/` (ZIP sha256 `4b1a16c7e307dbec…`) · 같은 글에 대한 Codex 회신 `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md`
+요청: `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` · 증거 `kb/reviews/agy_GY_reply_evidence_2026_12_24/` (ZIP sha256 `4b1a16c7e307dbec…`) · 같은 글에 대한 Codex 회신 `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md` · 대조표 `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md`
 
 > 아래는 증거 ZIP 의 `agy_GY_reply_agc_li_diffusion_2026_12_24.md` 원문 그대로다. 사용자가 같이 붙여 넣은 한국어 요약은 이 글을 줄인 것이라 따로 싣지 않는다.
 > 대상은 커밋 `bd1c70d1c` 의 카드다. 회신은 다른 검토자의 회신을 보지 않았다고 적었다.
