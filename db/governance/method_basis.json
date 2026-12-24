@@ -1,0 +1,1478 @@
+{
+ "schema": "method_basis/v2",
+ "purpose": "우리가 쓰는 값 · 방법 · 문턱마다 근거 논문과 문헌의 범위를 한 줄씩 붙인다. 근거가 없으면 없다고 적는다 (사용자 2026-12-24).",
+ "rules": [
+  "인용 (quote) 은 litdb/papers/<slug>.md 의 글을 그대로 옮긴다 — tools/litdb/basis.py check 가 글자까지 대조한다.",
+  "문헌 값은 소환값이다. 우리 쪽 (ours) 에는 설정 · 문턱 · 정의만 적고 계산 결과는 적지 않는다 (결과는 litdb/our_dft_baseline.md · 원장).",
+  "판정 = 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음 (DEM 세션과 같은 다섯). 뒤의 셋은 할 일 (action) 을 적고, '근거 없음' 은 찾은 말 (searched) 도 적는다.",
+  "refs 의 how = 잰 값 · 계산한 값 · 쓴 선례 · 권고 · 서술. '그 값을 쓴 선례' 는 '잰 값' 이 아니다.",
+  "봉인된 카드는 고치지 않는다. 새 카드의 근거_논문 칸이 여기 id 를 부른다."
+ ],
+ "since": "2026-12-25",
+ "updated": "2026-12-24",
+ "논문_가지_판": "f2fafc38d",
+ "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 전체를 통독한 것은 아니다.",
+ "items": [
+  {
+   "id": "gap.fixed_nscf",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "띠틈을 읽는 법",
+   "ours": "PBE 고정 점유 nscf 의 VBM · CBM 고유값. DOS 문턱으로 읽지 않는다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §4",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl: PBE 고유값 2.16 eV · PBE DOS/PDOS 판독 1.88–1.9 eV · 혼성 범함수 (HSE06 · 0 GPa) 2.9–3.9 eV (무질서 · 혼합 비율에 따라)",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 54,
+     "how": "계산한 값",
+     "lit": "2.16 eV · PBE 띠 구조 고유값",
+     "quote": "PBE, `Fig. 1c,d` 밴드구조 고유값"
+    },
+    {
+     "slug": "lu2025_tailoring_cl_rich_anode_licl",
+     "line": 50,
+     "how": "계산한 값",
+     "lit": "1.88 eV · PBE PDOS 판독",
+     "quote": "LPSCl 1.88 eV"
+    },
+    {
+     "slug": "sundar2025_oxide_coating_screening_lpscl",
+     "line": 68,
+     "how": "계산한 값",
+     "lit": "3.92 eV · HSE06 (혼합 0.32)",
+     "quote": "HSE06** (mixing 0.32)"
+    },
+    {
+     "slug": "cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse",
+     "line": 91,
+     "how": "계산한 값",
+     "lit": "3.25 (질서) · 2.86 eV (무질서 75 %) · HSE06 · 0 GPa",
+     "quote": "3.25 / 3.23 / 3.15 / 3.11 / 3.07 / 2.95"
+    }
+   ],
+   "action": "고유값끼리만 견준다. HSE 값과 같은 축에 놓지 않는다 (0.7–1.8 eV 높다). 논문 값을 옮길 때는 판독법을 같이 적는다."
+  },
+  {
+   "id": "cell.fixed_eos",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "argyrodite 의 DFT 이완",
+   "ours": "셀 모양은 고정하고 부피만 등방으로 훑어 (EOS · BM3) V₀ 를 잡은 뒤 이온만 이완한다. vc-relax 를 쓰지 않는다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §3-1",
+    "kb/methodology/eos_fitting.md"
+   ],
+   "range": "셀까지 푼 논문 둘: 입방이 P1 로 깨지며 부피가 −8.6 % 줄거나, 도핑 셀 부피가 실험 +1.03 % 인데 계산 +22.8 % 로 부푼다. EOS 로 부피를 잡은 논문은 한 편 (Murnaghan)",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "wu2026_ta_argyrodite_selfpassivating",
+     "line": 88,
+     "how": "계산한 값",
+     "lit": "도핑 셀 부피 +22.8 % (실험 +1.03 %)",
+     "quote": "실험 +1.03 % 와 22배 불일치"
+    },
+    {
+     "slug": "baer2026_li_metal_argyrodite_interface_stability_transport",
+     "line": 70,
+     "how": "계산한 값",
+     "lit": "셀까지 이완 → P1 · 부피 −8.6 %",
+     "quote": "이완 부피 −8.6 %"
+    },
+    {
+     "slug": "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+     "line": 199,
+     "how": "쓴 선례",
+     "lit": "Murnaghan EOS · 부피 6 점",
+     "quote": "Murnaghan**, 6점, V/V₀ 0.96–1.02"
+    }
+   ],
+   "action": "방법 문장에 \"고정 셀 + EOS\" 를 적는다. 셀까지 푼 논문의 격자 · 탄성 · 장벽과 같은 표에 놓지 않는다."
+  },
+  {
+   "id": "cell.pressure_2gpa",
+   "track": "공통 · argyrodite",
+   "kind": "문턱",
+   "what": "EOS 를 건너뛰는 압력 문턱",
+   "ours": "|P| ≤ 2 GPa 이고 −P²V/(2B) 보정이 결론을 못 바꾸면 EOS 를 돌리지 않는다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md",
+    "CLAUDE.md"
+   ],
+   "range": "이런 문턱을 적은 논문을 못 찾았다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "잔류 압력 · residual pressure · Pulay · 압력 보정",
+   "action": "우리 계산 하나 (압력 어림과 EOS 가 0.002 eV 안에서 같았다) 로 정한 규칙이다. 쓸 때마다 보정 전 · 후를 같이 싣는다."
+  },
+  {
+   "id": "md.temperatures",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "MLIP-MD 의 온도",
+   "ours": "600 · 800 · 1000 K 세 점. 400 · 500 K 는 뺀다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §6",
+    "kb/methodology/md_conductivity_protocol.md"
+   ],
+   "range": "첫 원리 MD 는 보통 600 K 이상 · argyrodite MLIP-MD 는 400–1000 K 와 700–1300 K",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "nolan2018_computation_accelerated_design_review",
+     "line": 289,
+     "how": "서술",
+     "lit": "보통 600 K 이상",
+     "quote": "typically 600 K or higher"
+    },
+    {
+     "slug": "baer2026_li_metal_argyrodite_interface_stability_transport",
+     "line": 72,
+     "how": "쓴 선례",
+     "lit": "400 · 600 · 800 · 1000 K · 1 ns",
+     "quote": "400 · 600 · 800 · 1000 K"
+    },
+    {
+     "slug": "chang2026_performance_based_mlip_selection_sse",
+     "line": 282,
+     "how": "쓴 선례",
+     "lit": "전도도용 700 · 900 · 1100 · 1300 K",
+     "quote": "700 / 900 / 1100 / 1300 K"
+    }
+   ],
+   "action": "저온을 넣으려면 홉 수부터 센다 (아래 md.replicas)."
+  },
+  {
+   "id": "md.msd_window",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "MSD 를 맞추는 구간",
+   "ours": "2–50 ps 고정 (200–400 ps 궤적 · 자유 절편)",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §6",
+    "tools/convention_check.py"
+   ],
+   "range": "문헌의 하한은 고정 시간이 아니라 고정 변위다 (이온당 MSD 4.5 Å² = 0.5 a²). 시작을 5 ps 로 둔 논문도 있다. 50 ps 조각끼리는 같은 재료 · 같은 온도에서 4.2 배 벌어진다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "he2018_statistical_variances_diffusional_aimd",
+     "line": 412,
+     "how": "권고",
+     "lit": "하한 = MSD 가 4.5 Å² 를 처음 넘는 시각",
+     "quote": "고정 시간이 아니라 고정 변위"
+    },
+    {
+     "slug": "he2018_statistical_variances_diffusional_aimd",
+     "line": 339,
+     "how": "계산한 값",
+     "lit": "1200 K · 50 ps 조각 10 개의 MSD 가 50–210 Å²",
+     "quote": "10곡선이 ≈50 ~ ≈210 Å² (4.2배)"
+    },
+    {
+     "slug": "baer2026_li_metal_argyrodite_interface_stability_transport",
+     "line": 72,
+     "how": "쓴 선례",
+     "lit": "확산 구간 시작 5 ps · 1 ns",
+     "quote": "확산 구간 시작 5 ps"
+    }
+   ],
+   "action": "이 창은 계끼리 같은 잣대라는 뜻으로만 쓴다. MSD 하한 (≥ 3 Å²) 과 기울기 게이트를 같이 건다. 절대 D 는 쓰지 않는다."
+  },
+  {
+   "id": "md.replicas",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "반복 수와 오차",
+   "ours": "시드 3 개 이상으로 견주고, 한 시드의 비율은 쓰지 않는다",
+   "where": [
+    "kb/methodology/beta_gate_seed_policy.md",
+    "kb/methodology/computational_methods_canonical.md §6"
+   ],
+   "range": "상대 오차 50 % 아래로 가려면 유효 홉 55 회가 필요하다 · 같은 argyrodite 의 독립 구간 넷이 2.75 배 벌어진다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "he2018_statistical_variances_diffusional_aimd",
+     "line": 137,
+     "how": "권고",
+     "lit": "오차 < 50 % ↔ 유효 홉 > 55",
+     "quote": "RSD < 50 % | N_eff > 55"
+    },
+    {
+     "slug": "fang2022_argyrodite_transport_beyond_paddlewheel",
+     "line": 104,
+     "how": "계산한 값",
+     "lit": "300 K · 독립 구간 넷이 2.75 배",
+     "quote": "최대 2.75배** 벌어진다"
+    }
+   ],
+   "action": "홉이 모자라면 시드를 늘려도 값이 되지 않는다. 유효 홉 수를 같이 적는다."
+  },
+  {
+   "id": "md.relative_only",
+   "track": "공통 · argyrodite",
+   "kind": "해석",
+   "what": "전도도 · 활성화 에너지를 쓰는 법",
+   "ours": "Nernst–Einstein (Haven = 1) 은 절대값으로 쓰지 않고 계끼리의 차로만 쓴다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §6",
+    "kb/methodology/md_axis_status_2026_09_07.md"
+   ],
+   "range": "잰 Haven 비 0.23–0.3 · 계산 0.72–0.88 · 상온 외삽 오차는 두 자릿수까지 · MLIP-MD 가 실험보다 3.3–6.3 배 높다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+     "line": 86,
+     "how": "잰 값",
+     "lit": "NMR · 임피던스로 잰 Haven 비 0.23–0.3",
+     "quote": "H_R=D*/D_σ; T-둔감(Fig S6)"
+    },
+    {
+     "slug": "baer2026_li_metal_argyrodite_interface_stability_transport",
+     "line": 75,
+     "how": "계산한 값",
+     "lit": "MLIP-MD 0.72–0.88 (digest 계산)",
+     "quote": "0.74 · 0.88 · 0.72 · 0.79"
+    },
+    {
+     "slug": "nolan2018_computation_accelerated_design_review",
+     "line": 291,
+     "how": "서술",
+     "lit": "상온 외삽 오차 최대 두 자릿수",
+     "quote": "can be as large as two orders of magnitude"
+    },
+    {
+     "slug": "jang2025_thioarsenate_argyrodite_mlip_mechanism",
+     "line": 117,
+     "how": "계산한 값",
+     "lit": "실험보다 6.3 · 3.3 배 크다",
+     "quote": "51.3 vs 15.4 = **3.3× 과대**"
+    }
+   ],
+   "action": "원고에는 상대 차이만 쓴다. 이 네 편이 그 근거다."
+  },
+  {
+   "id": "mlip.uma",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "UMA-s-1p1 (omat) 을 쓰는 범위",
+   "ours": "LPSCl 계열 MD · 계면 이완 · 도펀트 훑기. 결론에 쓰는 에너지는 DFT 로 다시 본다",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §6-3",
+    "db/properties/li2s_cathode_doping_stage0_g0_2026_12_24.json"
+   ],
+   "range": "Li 화합물|Li 계면 여섯: 계면 에너지 오차 < 10 (평균 < 5) meV/atom. 부착 일 W 는 24 계면에서 RMSE 0.38 J/m² 이고 여러 모델이 평균 0.26 J/m² 높게 준다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "agarwal2026_umlip_applicability_domain_ssb_interfaces",
+     "line": 138,
+     "how": "계산한 값",
+     "lit": "계면 에너지 오차 < 10 · 평균 < 5 meV/atom",
+     "quote": "모든 계에서 < 10 meV/atom · 평균 < 5 meV/atom"
+    },
+    {
+     "slug": "agarwal2026_umlip_applicability_domain_ssb_interfaces",
+     "line": 195,
+     "how": "계산한 값",
+     "lit": "부착 일 RMSE 0.38 J/m² (24 계면)",
+     "quote": "W_adh RMSE (24 계면)**: UMA 0.38"
+    },
+    {
+     "slug": "agarwal2026_umlip_applicability_domain_ssb_interfaces",
+     "line": 196,
+     "how": "계산한 값",
+     "lit": "여러 모델 평균 0.26 J/m² 높게",
+     "quote": "W_adh 를 0.26 J/m² 높게"
+    }
+   ],
+   "action": "UMA 의 W 는 순서와 차로만 쓴다. 같은 부호로 치우친다는 것 (계면이 더 안정해 보인다) 을 적는다. 도핑 셀은 우리 0 단계 대조로 따로 확인했다."
+  },
+  {
+   "id": "mlip.not_li3n",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "UMA 를 Li₃N 에 쓰지 않는다",
+   "ours": "Li₃N 은 DFT 로만 한다",
+   "where": [
+    "CLAUDE.md",
+    "kb/methodology/computational_methods_canonical.md §6-3"
+   ],
+   "range": "UMA 의 Li₃N 오차를 적은 논문을 못 찾았다. (다른 모델 SevenNet 을 LPSCl 로 미세조정하면 Li₃N 오차가 0.286 eV/atom 까지 커진다는 논문은 있다 — kim2026_reewc)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "Li₃N × UMA · MAE · RMSE · 오차 · 편향",
+   "action": "우리 대조 계산에서 나온 규칙이다. 같은 계를 잰 논문이 나오면 다시 본다."
+  },
+  {
+   "id": "bvse.brown_b037",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "BVSE 의 식과 상수",
+   "ours": "b = 0.37 고정 Brown 꼴 결합가 합 · (합 − 1)² · R₀ = S 2.105 · Cl 2.249 · O 1.466",
+   "where": [
+    "kb/concepts/bvse.md",
+    "tools/comp1_v3"
+   ],
+   "range": "문헌의 BVSE 는 softBV 의 에너지 (eV) 장벽이다: Li₂SiS₃ 0.228 eV · Li₉S₃N 0.185 eV",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "huang2022_li2sis3_anomalous_conductivity_bvse",
+     "line": 217,
+     "how": "계산한 값",
+     "lit": "n-Li₂SiS₃ 유효 3D 장벽 0.228 eV",
+     "quote": "유효 3D 장벽 = 0.228 eV"
+    },
+    {
+     "slug": "honrao2021_interpretable_ml_sse_anode_coatings",
+     "line": 182,
+     "how": "계산한 값",
+     "lit": "Li₉S₃N 0.185 eV (그림) · softBV",
+     "quote": "GB 예측 / softBV"
+    }
+   ],
+   "action": "우리 것은 에너지가 아니다. 채널 비율은 우리 계끼리만 견주고 문헌의 BVSE 장벽과 같은 축에 놓지 않는다. S · Cl 의 R₀ 는 출처를 못 찾았다."
+  },
+  {
+   "id": "esw.operating_window",
+   "track": "공통 · argyrodite",
+   "kind": "해석",
+   "what": "양극 쪽 산화를 판단하는 전압",
+   "ours": "셀 작동 창 2.5–4.25 V (vs Li/Li⁺) 안의 분해 산물 · 부동태로 판단한다. 열역학 산화 개시만으로 \"불안정\" 이라고 쓰지 않는다",
+   "where": [
+    "kb/concepts/se_redox_frontier.md",
+    "kb/methodology/esw_grandpotential_staircase_explained.md"
+   ],
+   "range": "Li₆PS₅Cl 의 계산 산화 개시 2.01–2.3 V · 잰 겉보기 개시 2.3–3.0 V → 작동 창의 아래 끝이거나 그 밑이다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "zhu2015_esw_grand_potential_origin",
+     "line": 36,
+     "how": "계산한 값",
+     "lit": "계산 1.71–2.01 V",
+     "quote": "1.71–2.01 V** (0.30 V)"
+    },
+    {
+     "slug": "schwietert2021_intrinsic_vs_decomposition_window_sse",
+     "line": 78,
+     "how": "계산한 값",
+     "lit": "분해 기준 2.01 · 리튬 넣고 빼기 기준 2.19 V",
+     "quote": "1.72 / 2.01 | 0.29 | 1.11 / 2.19"
+    },
+    {
+     "slug": "banerjee2020_interfaces_interphases_assb_review",
+     "line": 76,
+     "how": "계산한 값",
+     "lit": "계산 2.3 V",
+     "quote": "산화 개시 **2.3 V** vs Li/Li⁺"
+    },
+    {
+     "slug": "cao2026_dual_binder_18um_sulfide_electrolyte_film",
+     "line": 136,
+     "how": "잰 값",
+     "lit": "CV 개시 ≈ 2.3–2.4 (그림) · 본문 ∼2.6 V",
+     "quote": "∼2.6 V vs Li/Li⁺"
+    },
+    {
+     "slug": "kansara2026_experiment_computation_integration_assb_review",
+     "line": 113,
+     "how": "서술",
+     "lit": "실험 2.5–3.0 V 위 (리뷰 서술)",
+     "quote": "2.5–3.0 V vs Li/Li⁺ 위에서 산화"
+    }
+   ],
+   "action": "계산 개시와 잰 개시를 나란히 적고, 창 안에서 어떤 상이 생기는지로 문장을 쓴다."
+  },
+  {
+   "id": "neb.hop_count",
+   "track": "공통 · argyrodite",
+   "kind": "해석",
+   "what": "장벽에 붙이는 홉 수 검산",
+   "ours": "Γ = ν₀·exp(−Ea/kT) · ν₀ = 10¹³ s⁻¹ (가정)",
+   "where": [
+    "tools/sei/collect_neb.py",
+    "db/governance/decisions.json"
+   ],
+   "range": "argyrodite MD 에서 Ea 를 되짚을 때 같은 ν₀ = 10¹³ s⁻¹ 를 쓴 논문이 있다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "deklerk2016_diffusion_site_disorder_argyrodite",
+     "line": 50,
+     "how": "쓴 선례",
+     "lit": "식 2 · ν₀ = 10¹³ s⁻¹",
+     "quote": "Ea (MD, eq 2, ν₀=10¹³ s⁻¹)"
+    }
+   ],
+   "action": "차수 검산으로만 쓴다. 잰 시도 진동수로 바꾸려면 그 논문을 먼저 받는다."
+  },
+  {
+   "id": "md.observation_window",
+   "track": "공통 · argyrodite",
+   "kind": "해석",
+   "what": "짧은 MD 의 \"반응 없음\"",
+   "ours": "관측창 한 줄 (기대 사건 1 회 · 95 % 검출 장벽) 을 같이 싣는다",
+   "where": [
+    "tools/sei/collect_neb.py",
+    "db/governance/decisions.json"
+   ],
+   "range": "5 ps · 298 K 의 무반응을 안정의 근거로 쓴 논문이 있다 (관측창 표시 없음)",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "kim2026_electrolyte_interfacial_reactivity_alloying_anode_pulverization",
+     "line": 41,
+     "how": "쓴 선례",
+     "lit": "5 ps · 298 K 무반응 → \"안정\"",
+     "quote": "5 ps · 298 K 에서 분해가 안 보였다는 것"
+    }
+   ],
+   "action": "문헌의 \"무반응\" 을 인용할 때도 \"안정\" 으로 옮기지 않고 온도 · 시간으로 관측창을 먼저 셈한다."
+  },
+  {
+   "id": "ads.coordination",
+   "track": "공통 · argyrodite",
+   "kind": "해석",
+   "what": "2 eV 넘는 흡착 에너지",
+   "ours": "공개 구조가 있으면 결합 자리의 배위수부터 센다",
+   "where": [
+    "db/governance/decisions.json"
+   ],
+   "range": "SiO₂–TFSI⁻ 3.11 eV 의 자리는 산소가 하나뿐인 1 배위 Si 였다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal",
+     "line": 41,
+     "how": "계산한 값",
+     "lit": "3.11 eV = 1 배위 Si 자리",
+     "quote": "산소가 하나뿐인 1-배위 Si"
+    }
+   ],
+   "action": "저배위 자리의 값은 표면의 흡착 세기로 인용하지 않는다."
+  },
+  {
+   "id": "site.compute_all",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "도펀트가 앉는 자리",
+   "ours": "Li 자리와 P 자리 등 후보를 다 계산해 견준다. 규칙표만으로 정하지 않는다",
+   "where": [
+    "kb/methodology/dopant_site_preference_literature.md",
+    "db/properties/b2o3_site_dft_estimand_2026_11_23.json"
+   ],
+   "range": "Zn 은 중성자 · X 선 정련에서 Li 자리 (48h) 뿐. Nd 는 정련 없이 P 자리로 \"추정\" 한 논문이 있다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "line": 37,
+     "how": "잰 값",
+     "lit": "Zn = Li 자리 (T5, 48h) · 정련",
+     "quote": "Zn 자리 (정련) | T5 (48h · Li 자리) 만"
+    },
+    {
+     "slug": "xu2026_ndo_codoping_argyrodite",
+     "line": 85,
+     "how": "서술",
+     "lit": "Nd³⁺ → P⁵⁺ (4b) · 추정만",
+     "quote": "Nd³⁺→P⁵⁺(4b) \"inferred\""
+    }
+   ],
+   "action": "정련으로 확인한 자리와 추정한 자리를 갈라 인용한다."
+  },
+  {
+   "id": "site.k_probe_002",
+   "track": "공통 · argyrodite",
+   "kind": "문턱",
+   "what": "B 자리 판정에서 k 격자를 올리는 문턱",
+   "ours": "k [4,4,1] 단일점과의 차 |ΔD| > 0.02 eV/B 면 두 구조를 더 촘촘한 격자로 다시 낸다",
+   "where": [
+    "db/properties/b2o3_site_dft_estimand_2026_11_23.json"
+   ],
+   "range": "자리 에너지 차의 오차를 이렇게 정한 논문을 못 찾았다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "자리 선호 · site preference · 치환 에너지 · k 격자 수렴",
+   "action": "우리가 결과 전에 정한 규칙이다. 자리 차 자체가 이 문턱보다 작으면 순서를 매기지 않는다."
+  },
+  {
+   "id": "elastic.strain_05",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "탄성 상수를 내는 변형",
+   "ours": "±0.5 % 변형 · 이온 이완 · 응력에서",
+   "where": [
+    "kb/methodology/computational_methods_canonical.md §2",
+    "kb/methodology/elastic_constants.md"
+   ],
+   "range": "최대 1 % (그 위에서는 Li 가 자리를 옮긴다) · PBE 는 Li₂S 의 C₁₁ 을 저온 실험보다 12 % 낮게 준다 (83.6 대 95.4 GPa)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament",
+     "line": 342,
+     "how": "쓴 선례",
+     "lit": "PBE · 최대 변형 1 %",
+     "quote": "이 논문 (VASP PBE, 최대 변형 1 %)"
+    },
+    {
+     "slug": "deng2016_elastic_superionic_electrolytes_dft",
+     "line": 48,
+     "how": "계산한 값",
+     "lit": "Li₂S · PBE · C₁₁ 83.6 GPa",
+     "quote": "5.721 | 83.6 | 18.9"
+    },
+    {
+     "slug": "deng2016_elastic_superionic_electrolytes_dft",
+     "line": 51,
+     "how": "잰 값",
+     "lit": "Li₂S · 실험 10–15 K · C₁₁ 95.4 GPa",
+     "quote": "5.689 | 95.4 | 20.9"
+    }
+   ],
+   "action": "변형 크기는 그대로 둔다. 실험과 맞댈 때는 PBE 가 무르게 나온다는 것을 적는다."
+  },
+  {
+   "id": "cascade.g1_relative_hull",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "문턱",
+   "what": "구조 안정 문턱",
+   "ours": "도핑 셀이 무도핑보다 안정한가 (UMA 상대 Δe < 0)",
+   "where": [
+    "db/properties/cascade_screening_funnel_v2.json"
+   ],
+   "range": "문헌은 절대 껍질 거리로 자른다: 5 (코팅) · 30 (argyrodite) · 50 meV/atom (가넷 · Ag 도핑 argyrodite)",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "xiao2019_cathode_coating_screening",
+     "line": 47,
+     "how": "쓴 선례",
+     "lit": "< 5 meV/atom",
+     "quote": "E_hull<5 meV/atom"
+    },
+    {
+     "slug": "jang2025_thioarsenate_argyrodite_mlip_mechanism",
+     "line": 136,
+     "how": "쓴 선례",
+     "lit": "< 30 meV/atom",
+     "quote": "Ehull < 30 meV/atom"
+    },
+    {
+     "slug": "choi2025_silver_exsolution_argyrodite_anode_free",
+     "line": 76,
+     "how": "쓴 선례",
+     "lit": "< 50 meV/atom",
+     "quote": "전부 < 50 (저자 기준"
+    },
+    {
+     "slug": "kansara2026_experiment_computation_integration_assb_review",
+     "line": 290,
+     "how": "쓴 선례",
+     "lit": "≤ 0.050 eV/atom (LLZO)",
+     "quote": "≤ 0.050 eV/atom"
+    }
+   ],
+   "action": "질문이 다르다 (있을 수 있나 ↔ 도핑이 도와주나). 문헌 문턱과 나란히 세지 않는다."
+  },
+  {
+   "id": "cascade.g3_ox_onset",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "문턱",
+   "what": "산화 개시 문턱",
+   "ours": "무도핑 셀의 개시 (2.14 V) 보다 나빠지지 않는가",
+   "where": [
+    "db/properties/cascade_screening_funnel_v2.json",
+    "kb/concepts/se_redox_frontier.md"
+   ],
+   "range": "코팅 훑기의 문턱은 V_ox ≥ 4.0 V · 황화물의 계산 개시는 1.71–2.01 V 라 그 문턱을 그대로 쓰면 하나도 안 남는다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "xiao2019_cathode_coating_screening",
+     "line": 77,
+     "how": "쓴 선례",
+     "lit": "V_red ≤ 2.7 · V_ox ≥ 4.0 V",
+     "quote": "V_ox ≥ 4.0 V"
+    },
+    {
+     "slug": "zhu2015_esw_grand_potential_origin",
+     "line": 36,
+     "how": "계산한 값",
+     "lit": "Li₆PS₅Cl 1.71–2.01 V",
+     "quote": "Li₆PS₅Cl 창** | **1.71–2.01 V"
+    }
+   ],
+   "action": "코팅용 절대 문턱을 도펀트에 쓰지 않는다. 우리 문턱은 상대 판정이라고 적는다."
+  },
+  {
+   "id": "cascade.g4_li_proxy",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "문턱",
+   "what": "Li 이동 대용 지표의 문턱",
+   "ours": "BVSE 지표 > 0.30 · 막힘 < 0.60",
+   "where": [
+    "db/properties/cascade_screening_funnel_v2.json"
+   ],
+   "range": "대용 지표에 절대 문턱을 준 논문을 못 찾았다. 값싼 모델로 순위만 매기고 위쪽을 정밀 계산으로 다시 본 논문은 있다 (kahle2020)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "BVSE 문턱 · BVSE 기준 · 채널 비율",
+   "action": "0.30 은 우리 분포의 빈 구간에서 정한 값이다. 순위로만 쓰고 \"문헌 문턱\" 이라고 부르지 않는다."
+  },
+  {
+   "id": "li2s.gap_difference",
+   "track": "Li₂S 양극 도핑",
+   "kind": "방법",
+   "what": "도핑이 띠틈을 바꾸는지 읽는 법",
+   "ours": "같은 셀 · 같은 설정의 PBE 고정 점유 고유값끼리 뺀다 (도핑 − 무도핑)",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+    "tools/doping/li2s_stage0_gap.py"
+   ],
+   "range": "무도핑 Li₂S 의 계산값이 판독법에 따라 3.04–4.2 eV 로 갈린다 · 고유값이라고 적은 논문은 한 편이고 Se 치환의 차를 −27 meV 로 준다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "wang2026_dual_conductivity_li2sexs1x_cathode",
+     "line": 145,
+     "how": "계산한 값",
+     "lit": "3.418 → 3.391 eV (Se) · PBE 고유값",
+     "quote": "PBE 띠 구조 고유값 · DOS 문턱 판독 아님"
+    },
+    {
+     "slug": "pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode",
+     "line": 114,
+     "how": "계산한 값",
+     "lit": "3.39 eV · PBE · 전체 DOS",
+     "quote": "Li₂S 3.39 eV"
+    },
+    {
+     "slug": "hong2026_high_valence_cation_lattice_expansion_li2s_cathode",
+     "line": 132,
+     "how": "계산한 값",
+     "lit": "≈ 3.4 eV (그림) · PBE · 판독법 안 적힘",
+     "quote": "PBE · 판독법 미기재"
+    },
+    {
+     "slug": "li2025_cubr2_dualdoping_argyrodite",
+     "line": 68,
+     "how": "계산한 값",
+     "lit": "3.04 eV · PDOS",
+     "quote": "3.04 eV** | 3.90 (marginal)"
+    },
+    {
+     "slug": "liyaru_gaf3_codoping_argyrodite",
+     "line": 172,
+     "how": "계산한 값",
+     "lit": "4.2 eV · PBE DOS",
+     "quote": "4.2 eV** | **3.90"
+    }
+   ],
+   "action": "절대 띠틈은 논문과 견주지 않고 차만 쓴다. 도핑 셀의 차를 견줄 논문이 거의 없다는 것을 적는다."
+  },
+  {
+   "id": "li2s.gap_threshold_010",
+   "track": "Li₂S 양극 도핑",
+   "kind": "문턱",
+   "what": "\"띠틈이 넓어졌다\" 의 문턱",
+   "ours": "무도핑보다 +0.10 eV 이상이면 넓어진 것으로 본다 (G1)",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json"
+   ],
+   "range": "도핑에 따른 띠틈 변화의 문턱을 준 논문을 못 찾았다. 찾은 변화는 Se 의 −0.03 eV 하나뿐이다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "띠틈 변화 · 밴드갭 변화 · ΔE_g × Li₂S",
+   "action": "결과 전에 정한 규칙이라 그대로 판정한다. 문장으로 쓸 때는 우리 문턱이라고 밝힌다."
+  },
+  {
+   "id": "li2s.neutral_compensated",
+   "track": "Li₂S 양극 도핑",
+   "kind": "방법",
+   "what": "도핑 셀의 전하 맞추기",
+   "ours": "공공으로 보상한 중성 셀 (Zr + 3 V_Li 등). 하전 셀 · 배경 전하를 쓰지 않는다",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json"
+   ],
+   "range": "문헌의 Zr 도핑 셀은 전자가 남아 E_F 가 띠 안에 있다 (보상 안 함) · Se 논문은 공공 · 전하를 적지 않았다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "hong2026_high_valence_cation_lattice_expansion_li2s_cathode",
+     "line": 133,
+     "how": "쓴 선례",
+     "lit": "Zr 셀 = 전자가 남는 금속성",
+     "quote": "금속성 / 전자가 남는 셀"
+    },
+    {
+     "slug": "wang2026_dual_conductivity_li2sexs1x_cathode",
+     "line": 309,
+     "how": "서술",
+     "lit": "공공 · 전하 안 적힘",
+     "quote": "공공 · 전하 | 미기재"
+    }
+   ],
+   "action": "문헌의 \"도핑하면 금속성\" 을 우리 셀과 견주지 않는다. 보상 방식이 다르다고 적는다."
+  },
+  {
+   "id": "li2s.barrier_direction",
+   "track": "Li₂S 양극 도핑",
+   "kind": "해석",
+   "what": "Li 이동 장벽을 쓰는 법",
+   "ours": "공공을 옮기는 홉의 장벽을 같은 셀 · 같은 방법끼리 견준다. 크기는 논문과 맞추지 않는다",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json"
+   ],
+   "range": "Li₂S 의 계산 장벽이 0.42 eV 와 1.71 eV 로 네 배 갈린다. 두 편 다 셀 크기 · 공공 · 전하가 없다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "gao2024_cu_i_codoped_li2s_redox_kinetics",
+     "line": 125,
+     "how": "계산한 값",
+     "lit": "벌크 1.71 eV",
+     "quote": "bulk | **1.71** (본문) · 최대 = 이미지 3"
+    },
+    {
+     "slug": "wang2026_dual_conductivity_li2sexs1x_cathode",
+     "line": 338,
+     "how": "계산한 값",
+     "lit": "0.42 → 0.22 eV (Se)",
+     "quote": "0.42 eV → Γ ≈ 7.9×10⁵"
+    }
+   ],
+   "action": "문헌 장벽을 기준점으로 쓰지 않는다. 셀과 공공을 적은 논문 (받을 목록) 을 먼저 읽는다."
+  },
+  {
+   "id": "li2s.cell_and_k",
+   "track": "Li₂S 양극 도핑",
+   "kind": "방법",
+   "what": "도핑 셀의 크기와 k 격자",
+   "ours": "프리미티브 3×3×3 (81 원자) · 도펀트 하나 · 4×4×4 셀로 크기 탐침",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json"
+   ],
+   "range": "Li₂S 도핑을 계산한 논문 셋이 모두 셀 크기를 적지 않았다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "Li₂S × 초격자 · supercell · 셀 크기 · 원자 수",
+   "action": "크기 효과는 우리 탐침 (192 원자) 으로만 말한다. Matsuda 2024 · Landgraf 2025 를 1 단계 결과 전에 읽는다."
+  },
+  {
+   "id": "li2s.no_polaron",
+   "track": "Li₂S 양극 도핑",
+   "kind": "해석",
+   "what": "정공 · 폴라론을 다루지 않는다",
+   "ours": "E4 는 완전히 리튬화된 상태의 띠틈이다. 전자 전도도를 말하지 않는다",
+   "where": [
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json"
+   ],
+   "range": "Li₂S 의 폴라론을 다룬 논문이 라이브러리에 없다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "폴라론 · polaron × Li₂S",
+   "action": "띠틈이 좁아졌다고 전자가 잘 흐른다고 쓰지 않는다. Park 2018 을 받는 것이 먼저다."
+  },
+  {
+   "id": "zn.level_of_theory",
+   "track": "Zn 배터리",
+   "kind": "방법",
+   "what": "덩어리 계산의 수준",
+   "ours": "r2SCAN-3c + SMD (물) · 순서는 ωB97X-D4/def2-TZVPP 단일점으로 확인",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "B3LYP/def2-TZVPP/SMD · ωB97X-V/def2-TZVPD/SMD · BP86/def2-SVP/C-PCM · B97-3c + 연속 용매",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn",
+     "line": 32,
+     "how": "쓴 선례",
+     "lit": "NWChem · B3LYP/def2-TZVPP · SMD",
+     "quote": "NWChem 7.2 · B3LYP · def2-TZVPP · SMD ε 78.4"
+    },
+    {
+     "slug": "li2023_eutectic_electrolyte_solvation_anodeless_zn",
+     "line": 16,
+     "how": "쓴 선례",
+     "lit": "ωB97X-V/def2-TZVPD/SMD",
+     "quote": "ωB97X-V/def2-TZVPD/SMD 한 점"
+    },
+    {
+     "slug": "cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2",
+     "line": 25,
+     "how": "쓴 선례",
+     "lit": "BP86/def2-SVP · C-PCM",
+     "quote": "BP86/def2-SVP (RI · def2/J)"
+    },
+    {
+     "slug": "qu2026_stepwise_desolvation_porous_carbon_zn_edlc",
+     "line": 251,
+     "how": "쓴 선례",
+     "lit": "B97-3c + 이름 없는 연속 용매",
+     "quote": "B97-3c 덩어리 + 이름 없는 implicit 용매"
+    }
+   ],
+   "action": "r2SCAN-3c 를 쓴 Zn 논문은 아직 없다. 그래서 문헌 재현 한 줄은 논문과 같은 B3LYP 로 따로 낸다."
+  },
+  {
+   "id": "zn.exchange_reaction",
+   "track": "Zn 배터리",
+   "kind": "방법",
+   "what": "교환 에너지의 식",
+   "ours": "[Zn(H₂O)₆]²⁺ + L → [Zn(H₂O)₅L] + H₂O · ΔG 와 바인더끼리의 차",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "같은 식이다 (첫 껍질 물 하나 ↔ 작용기). choi2026 은 ΔE 만, li2023 은 ΔG 와 물의 기준까지 준다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn",
+     "line": 19,
+     "how": "쓴 선례",
+     "lit": "첫 껍질 물 하나 → 작용기 · ΔE",
+     "quote": "첫 껍질 물 하나를 작용기로 바꾸는 에너지"
+    },
+    {
+     "slug": "li2023_eutectic_electrolyte_solvation_anodeless_zn",
+     "line": 20,
+     "how": "쓴 선례",
+     "lit": "물 ↔ 리간드 교환 · ΔG",
+     "quote": "우리 주 보고량 (물 ↔ 리간드 교환) 을 거꾸로 쓴 것"
+    }
+   ],
+   "action": "ΔE 와 ΔG 를 섞어 견주지 않는다."
+  },
+  {
+   "id": "zn.step1_reference",
+   "track": "Zn 배터리",
+   "kind": "값",
+   "what": "문헌을 되살리는 기준점",
+   "ours": "프로피온산 음이온의 교환 ΔE = −0.44 ± 0.10 eV (1 단계)",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "−0.44 eV (B3LYP/def2-TZVPP/SMD · 단자리 · 물 여섯)",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn",
+     "line": 279,
+     "how": "계산한 값",
+     "lit": "COO⁻ −0.44 eV",
+     "quote": "COO⁻ −0.44 eV"
+    }
+   ],
+   "action": "한 편의 값 하나라 \"문헌과 맞는다 · 어긋난다\" 까지만 말한다. 실험 안정도 상수 (아세트산) 를 둘째 기준으로 쓴다."
+  },
+  {
+   "id": "zn.water_reference",
+   "track": "Zn 배터리",
+   "kind": "방법",
+   "what": "물의 기준 상태",
+   "ours": "양쪽의 물 수를 같게 두고, 나온 물은 물속 (55.34 M) 기준으로 센다",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "물 수를 양쪽에서 같게 두라는 권고가 있다. 물 기준을 안 적은 논문은 보정만으로 값이 다섯 배에서 열 배 바뀐다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg",
+     "line": 24,
+     "how": "권고",
+     "lit": "물 수를 같게 두면 이온 순서가 0.14 eV 안에서 맞는다",
+     "quote": "물 수를 양쪽에서 같게 둔다"
+    },
+    {
+     "slug": "wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode",
+     "line": 21,
+     "how": "서술",
+     "lit": "물의 표준 상태가 안 적혔다",
+     "quote": "물의 표준 상태가 안 적혀 있다"
+    }
+   ],
+   "action": "물의 기준을 안 적은 논문 값은 옮기지 않는다."
+  },
+  {
+   "id": "zn.desolvation_wording",
+   "track": "Zn 배터리",
+   "kind": "해석",
+   "what": "탈용매화 단계 에너지로 말할 수 있는 것",
+   "ours": "단계 에너지는 장벽이 아니다. 절대 부호로 \"저절로 떨어진다\" 고 쓰지 않는다",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "첫 물을 떼는 에너지가 기체 +1.14 eV 에서 연속 용매 0.00 eV 로 바뀐다 · 여섯을 한꺼번에 떼는 기체상 값 (19.1 eV) 을 장벽처럼 쓴 논문이 있다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg",
+     "line": 26,
+     "how": "계산한 값",
+     "lit": "기체 +1.14 → 물속 0.00 eV",
+     "quote": "기체 +1.14 eV → SMD 물 **0.00 eV**"
+    },
+    {
+     "slug": "wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2",
+     "line": 28,
+     "how": "계산한 값",
+     "lit": "기체상 여섯 다 떼는 합 · 끝 상태가 다름",
+     "quote": "기체에서 여럿 다 떼는 합은 같은 축에 안 놓는다"
+    }
+   ],
+   "action": "끝 상태 · 물 수 · 전하가 같은 것끼리만 견준다."
+  },
+  {
+   "id": "zn.start_structures",
+   "track": "Zn 배터리",
+   "kind": "방법",
+   "what": "시작 구조를 고르는 법",
+   "ours": "값싼 방법 (xTB) 으로 수백 개를 훑고 0.15 eV 안의 것을 ORCA 로 다시 이완한다",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+    "tools/zn/zn_funnel.py"
+   ],
+   "range": "값싼 모델 (UMA) 의 배좌 순위는 뻣뻣한 리간드에서 84 % · 유연한 리간드에서 53 % 만 믿을 만하다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "kalikadien2026_uma_tm_catalyst_conformer_ranking",
+     "line": 34,
+     "how": "권고",
+     "lit": "순위 신뢰율 84 % → 53 %",
+     "quote": "84 %(강직) → 53 %(유연)"
+    }
+   ],
+   "action": "하나만 골라 쓰지 않고 여럿을 정밀 계산으로 다시 본다. \"전역 최저\" 라고 쓰지 않는다."
+  },
+  {
+   "id": "zn.iodine_binding",
+   "track": "Zn 배터리",
+   "kind": "해석",
+   "what": "요오드종 결합 에너지를 견주는 법",
+   "ours": "I₂ · I₃⁻ 를 같은 용매 · 같은 토막 전하에서 견준다",
+   "where": [
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
+   ],
+   "range": "I₃⁻ 결합이 −0.18 eV (중성 토막 · 물속) 에서 −3.3 eV (양이온 토막 · 기체) 까지 갈린다. 차이는 거의 전하에서 온다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "meng2026_phase_inversion_binder_ultrathick_zn_iodine",
+     "line": 91,
+     "how": "계산한 값",
+     "lit": "PVP 단량체–I₃⁻ −0.18 eV · SMD",
+     "quote": "PVP 단량체–I₃⁻ (ESP 지도 · 양으로 분극된"
+    },
+    {
+     "slug": "kang2025_dynamic_cathode_interlayer_self_discharge_zn_i2",
+     "line": 23,
+     "how": "계산한 값",
+     "lit": "TMA⁺–I₃⁻ ≈ −3.34 eV (그림)",
+     "quote": "전하가 값을 정한다는 증거로 쓴다"
+    },
+    {
+     "slug": "wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2",
+     "line": 19,
+     "how": "계산한 값",
+     "lit": "기체상 · 토막 전하 −1 · 0 · +1",
+     "quote": "기체상 전하–전하 쿨롱 항"
+    }
+   ],
+   "action": "전하가 다른 토막의 값을 \"흡착이 세다\" 로 읽지 않는다. 기체상 값과 같은 축에 놓지 않는다."
+  },
+  {
+   "id": "gb.relaxed_separation",
+   "track": "계면 · 입계 (W_ad · DEM 03)",
+   "kind": "방법",
+   "what": "입계를 떼는 일의 정의",
+   "ours": "공개된 쌍정 구조를 우리 설정으로 다시 이완한 뒤 이완한 두 면으로 뗀 일 (PBE · vdW 없음). 떼기만 한 값은 따로 적는다",
+   "where": [
+    "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json"
+   ],
+   "range": "Li₆PS₅Cl 입계를 떼는 일을 계산한 논문은 한 편이다: 가장 약한 입계 0.11 J/m² · 벌크 벽개 0.43 J/m² · 입계는 법선 방향만 이완 · 진공 ≥ 15 Å",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes",
+     "line": 87,
+     "how": "계산한 값",
+     "lit": "가장 약한 입계 0.11 · 벽개 0.43 J/m²",
+     "quote": "{111} 화학량론 · σ 0.32 / γ 0.22"
+    },
+    {
+     "slug": "xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes",
+     "line": 38,
+     "how": "쓴 선례",
+     "lit": "PBE · 진공 ≥ 15 Å · 입계는 z 만 이완",
+     "quote": "슬랩은 격자를 벌크에 고정 · 입계는 z 만 이완"
+    },
+    {
+     "slug": "xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes",
+     "line": 39,
+     "how": "쓴 선례",
+     "lit": "면내 이동 40 × 40 을 정전 에너지로 훑고 하나만 계산",
+     "quote": "40 × 40** 격자에서 Ewald 에너지로 훑고"
+    }
+   ],
+   "action": "쌍정형 · 0 K · 맞물림 한 자리의 값이라고 적는다 (논문도 면내 이동을 정전 에너지로 한 자리만 골랐다). 값의 폭은 이 논문의 11 개 면이 유일한 비교다."
+  },
+  {
+   "id": "gb.traction_law",
+   "track": "계면 · 입계 (W_ad · DEM 03)",
+   "kind": "해석",
+   "what": "떼는 일을 DEM 의 최대 인장력으로 옮기는 식",
+   "ours": "T_n,max = √(2 K_n W) — 세모꼴 (선형) 힘–변위 법칙",
+   "where": [
+    "kb/projects/dem_request03_lpscl_gb_2026_12_07.md"
+   ],
+   "range": "황화물 전해질의 계면 박리 모델이 같은 선형 traction–separation 법칙을 쓴다",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "bucci2018_mechanical_instability_interface_delamination",
+     "line": 131,
+     "how": "쓴 선례",
+     "lit": "선형 traction–separation",
+     "quote": "선형 traction-separation 법칙"
+    }
+   ],
+   "action": "K_n 과 W 의 출처를 같이 적는다. 이 식은 가정이지 계산 결과가 아니다."
+  },
+  {
+   "id": "gb.stress_rule_001",
+   "track": "계면 · 입계 (W_ad · DEM 03)",
+   "kind": "문턱",
+   "what": "남은 응력을 무시하는 문턱",
+   "ours": "σ_zz² c/(2B) ≤ 0.01 J/m² 면 통과",
+   "where": [
+    "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json"
+   ],
+   "range": "이런 문턱을 적은 논문을 못 찾았다 (xie2024 는 남은 응력을 보고하지 않는다)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "응력 보정 · 잔류 응력 × DFT 입계",
+   "action": "결과 전에 정한 규칙이다. 넘으면 두 점을 더 계산한다."
+  },
+  {
+   "id": "gb.control_005",
+   "track": "계면 · 입계 (W_ad · DEM 03)",
+   "kind": "문턱",
+   "what": "설정 점검의 통과선",
+   "ours": "논문 구조를 우리 설정으로 다시 계산해 논문 값과 0.05 J/m² 안이면 통과",
+   "where": [
+    "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json"
+   ],
+   "range": "코드 사이의 차를 이 양으로 적은 논문을 못 찾았다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "W_ad · W_sep · 분리 일 × 코드 비교 · 재현",
+   "action": "가장 약한 입계 (0.11 J/m²) 의 절반 크기라 작지 않다. 문장에는 실제 차를 적는다."
+  },
+  {
+   "id": "wad.d3",
+   "track": "계면 · 입계 (W_ad · DEM 03)",
+   "kind": "방법",
+   "what": "금속 · 흑연 계면의 분산 보정",
+   "ours": "PBE + D3(BJ) 두 몸을 주로 하고, D3 를 뺀 값을 민감도로 같이 낸다",
+   "where": [
+    "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json"
+   ],
+   "range": "그래핀–금속은 LDA 로, Ag–Li 합금 계면은 PBE 만으로 (분산 언급 없음) 계산한 논문이 있다. 방법에 따라 도핑 부호까지 바뀐다고 경고한다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "giovannetti2008_doping_graphene_metal_contacts",
+     "line": 35,
+     "how": "쓴 선례",
+     "lit": "LDA · 거리에 따라 도핑 부호가 뒤집힌다",
+     "quote": "에너지값(ΔE)은 LDA 의 산물이다"
+    },
+    {
+     "slug": "xie2024_agc_buffer_layer_lithiation_delithiation_mechanism",
+     "line": 188,
+     "how": "서술",
+     "lit": "PBE · 분산 보정 안 적힘",
+     "quote": "(ref 87) · vdW 보정 **미기재**"
+    }
+   ],
+   "action": "범함수가 다른 W 를 같은 줄에 놓지 않는다."
+  },
+  {
+   "id": "agc.order_threshold_010",
+   "track": "Ag–C 리튬 확산",
+   "kind": "문턱",
+   "what": "장벽의 순서를 매기는 문턱",
+   "ours": "두 장벽의 차가 0.10 eV 보다 작으면 순서를 매기지 않는다",
+   "where": [
+    "db/properties/agc_li_diffusion_estimand_2026_12_23.json"
+   ],
+   "range": "리튬이 든 흑연 표면 위 홉의 장벽이 논문마다 0.22–0.29 eV 로 갈린다 (폭 0.07 eV)",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "zhou2025_superionic_surface_li_transport_lithiated_ketjen_black_carbon",
+     "line": 132,
+     "how": "계산한 값",
+     "lit": "Li₁₃C₉₆ 0.222–0.226 eV",
+     "quote": "본문 \"0.222–0.226\""
+    },
+    {
+     "slug": "yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer",
+     "line": 214,
+     "how": "계산한 값",
+     "lit": "LiC₆ ≈ 0.281 eV (그림)",
+     "quote": "Li₃Bi(111) ≈0.287 · LiC₆ ≈0.281"
+    },
+    {
+     "slug": "ahn2026_cej_agno3_pvp_li3n_anodefree",
+     "line": 102,
+     "how": "계산한 값",
+     "lit": "LiC₆(0001) 0.290 eV · UMA NEB + DFT 단일점",
+     "quote": "LiC₆ (0001) 확산장벽"
+    }
+   ],
+   "action": "문턱 0.10 eV 는 이 폭보다 조금 크다. 태영의 답을 기다리는 동안 카드는 그대로 둔다."
+  },
+  {
+   "id": "value.gap",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "띠틈",
+   "ours": "PBE 고정 점유 nscf 고유값",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl · PBE 로 읽은 값 1.88 (PDOS) – 2.16 eV (고유값) · Cl 1.5 는 1.99 eV (고유값 · 한 편)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 54,
+     "how": "계산한 값",
+     "lit": "2.16 eV · 고유값",
+     "quote": "PBE, `Fig. 1c,d` 밴드구조 고유값"
+    },
+    {
+     "slug": "lu2025_tailoring_cl_rich_anode_licl",
+     "line": 50,
+     "how": "계산한 값",
+     "lit": "1.88 eV · PDOS",
+     "quote": "LPSCl 1.88 eV"
+    }
+   ],
+   "action": ""
+  },
+  {
+   "id": "value.e_vrh",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "탄성률 E (VRH)",
+   "ours": "이온까지 이완한 탄성 상수의 VRH 평균 (PBE)",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl · 계산 22.1 (PBEsol) – 30.7 GPa (PBE0) · 눌러 잰 값 28.0 (소결 다결정) · 24.0 GPa (찬 펠릿) · Cl 1.5 는 계산 26.5 GPa (한 편)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "deng2016_elastic_superionic_electrolytes_dft",
+     "line": 106,
+     "how": "계산한 값",
+     "lit": "22.1 GPa · ν 0.37 · PBEsol",
+     "quote": "C₁₁ 39.9·C₁₂ 23.1·C₄₄ 7.8"
+    },
+    {
+     "slug": "damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0",
+     "line": 35,
+     "how": "계산한 값",
+     "lit": "30.65 GPa · ν 0.227 · PBE0",
+     "quote": "B 18.71 · G 12.49 · E 30.65 GPa"
+    },
+    {
+     "slug": "ning2023_dendrite_initiation_propagation_li_ssb",
+     "line": 75,
+     "how": "잰 값",
+     "lit": "28.0 ± 1.8 GPa · 나노압입 · 소결 다결정",
+     "quote": "28.0 ± 1.8 GPa"
+    },
+    {
+     "slug": "var2026_sulfide_se_mechanical_properties_local_indentation_pellet",
+     "line": 119,
+     "how": "잰 값",
+     "lit": "24.0 ± 1.0 GPa · 압입 · 400 MPa 찬 펠릿",
+     "quote": "24.0 ± 1.0** [인쇄]"
+    },
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 57,
+     "how": "계산한 값",
+     "lit": "28.60 → 26.47 GPa (Cl 1.0 → 1.5) · 방법 안 적힘",
+     "quote": "E (Young) | **28.60** GPa"
+    }
+   ],
+   "action": ""
+  },
+  {
+   "id": "value.e_vrh_vs_cl",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "Cl 을 늘릴 때 E 의 방향",
+   "ours": "커진다고 적어 두었다. 다만 두 조성의 값은 비교 묶음이 다르다 (레지스트리)",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "조금 준다 (28.6 → 26.5 GPa · Cl 1.0 → 1.5). 부피 탄성률이 줄어드는 방향은 우리와 같다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 57,
+     "how": "계산한 값",
+     "lit": "28.60 → 26.47 GPa · 방법 안 적힘",
+     "quote": "E (Young) | **28.60** GPa"
+    }
+   ],
+   "action": "\"Cl 을 늘리면 단단해진다\" 고 쓰지 않는다. 같은 설정으로 낸 쌍이 생기면 다시 본다."
+  },
+  {
+   "id": "value.b0",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "부피 탄성률 B₀",
+   "ours": "부피만 바꾼 EOS (BM3)",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl · 계산 18.7 (PBE0) – 28.7 GPa (PBEsol) · Cl 을 늘리면 준다 (28.6 → 16.2)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+     "line": 72,
+     "how": "계산한 값",
+     "lit": "23.66 GPa · Murnaghan EOS",
+     "quote": "Pristine Li₆PS₅Cl** | **23.66"
+    },
+    {
+     "slug": "deng2016_elastic_superionic_electrolytes_dft",
+     "line": 106,
+     "how": "계산한 값",
+     "lit": "28.7 GPa · 탄성 상수에서",
+     "quote": "C₁₁ 39.9·C₁₂ 23.1·C₄₄ 7.8"
+    },
+    {
+     "slug": "damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0",
+     "line": 35,
+     "how": "계산한 값",
+     "lit": "18.71 GPa · PBE0",
+     "quote": "B 18.71 · G 12.49 · E 30.65 GPa"
+    },
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 55,
+     "how": "계산한 값",
+     "lit": "28.63 → 16.16 GPa (Cl 1.5) · 방법 안 적힘",
+     "quote": "B (체적탄성률) | **28.63** GPa"
+    }
+   ],
+   "action": ""
+  },
+  {
+   "id": "value.ea_md",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "Li 이동 활성화 에너지 (MD)",
+   "ours": "MLIP-MD (UMA) 600 · 800 · 1000 K",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl 이 S/Cl 섞임에 따라 0.41–0.53 (0 %) · 0.18–0.29 (12.5–25 %) · 0.16–0.29 eV (50 %)",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "kim2024_mtp_argyrodite_disorder_gb",
+     "line": 65,
+     "how": "계산한 값",
+     "lit": "섞임 0 % · AIMD 0.452 · MTP 0.529 eV (PBE)",
+     "quote": "23 / 452 / 0.0033 | 23 / 529 / 0.007"
+    },
+    {
+     "slug": "kim2024_mtp_argyrodite_disorder_gb",
+     "line": 66,
+     "how": "계산한 값",
+     "lit": "25 % · AIMD 0.193 · MTP 0.219 eV (PBE)",
+     "quote": "4 / 193 / 9.1 | 4 / 219 / 25.1"
+    },
+    {
+     "slug": "kim2024_mtp_argyrodite_disorder_gb",
+     "line": 67,
+     "how": "계산한 값",
+     "lit": "50 % · AIMD 0.160 · MTP 0.217 eV (PBE)",
+     "quote": "0 / 160 / 23.3 | 0 / 217 / 34.2"
+    },
+    {
+     "slug": "feng2020_li_deficient_argyrodite_cl_disorder",
+     "line": 157,
+     "how": "계산한 값",
+     "lit": "0 % · AIMD 0.41 eV",
+     "quote": "Li₄₈P₈S₄₀Cl₈ (104 원자) | **0.41**"
+    },
+    {
+     "slug": "feng2020_li_deficient_argyrodite_cl_disorder",
+     "line": 158,
+     "how": "계산한 값",
+     "lit": "12.5 % · AIMD 0.18 eV",
+     "quote": "Cl 7 + S 1 | 104 원자 | **0.18**"
+    },
+    {
+     "slug": "gilgonzalez2022_synergistic_cl_constricted_esw",
+     "line": 33,
+     "how": "계산한 값",
+     "lit": "Cl 1.0 → 1.5 에서 0.43 → 0.230 eV · AIMD",
+     "quote": "LPSCl1.0 **0.43**, LPSCl1.5 **0.230**"
+    }
+   ],
+   "action": "섞임 비율과 함께만 적는다. 계끼리의 차로만 쓴다."
+  },
+  {
+   "id": "value.d600",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "600 K 확산 계수",
+   "ours": "MLIP-MD (UMA) · MSD 2–50 ps",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "같은 논문 안에서도 섞임 0 % 3.1×10⁻⁷ → 12.5 % 4.5×10⁻⁶ → Cl 1.75 2.1×10⁻⁵ cm²/s (그림에서 읽음)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "feng2020_li_deficient_argyrodite_cl_disorder",
+     "line": 157,
+     "how": "계산한 값",
+     "lit": "3.1×10⁻⁷ · 섞임 없음 · AIMD",
+     "quote": "2.4×10⁻⁷ / 3.1×10⁻⁷ / 3.6×10⁻⁵"
+    },
+    {
+     "slug": "feng2020_li_deficient_argyrodite_cl_disorder",
+     "line": 158,
+     "how": "계산한 값",
+     "lit": "4.5×10⁻⁶ · 12.5 % · AIMD",
+     "quote": "3.6×10⁻⁶ / 4.5×10⁻⁶ / 4.1×10⁻⁵"
+    },
+    {
+     "slug": "feng2020_li_deficient_argyrodite_cl_disorder",
+     "line": 159,
+     "how": "계산한 값",
+     "lit": "2.1×10⁻⁵ · Cl 1.75 · AIMD",
+     "quote": "1.15×10⁻⁵ / 2.1×10⁻⁵ / 1.2×10⁻⁴"
+    }
+   ],
+   "action": "폭이 두 자릿수라 \"맞는다\" 는 뜻이 아니다. 절대값으로 쓰지 않는다."
+  },
+  {
+   "id": "value.icohp_licl",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "Li–Cl 결합 세기 (ICOHP)",
+   "ours": "LOBSTER",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "argyrodite 의 Li–Cl ICOHP 를 적은 논문을 못 찾았다 (Li–S 합을 적은 논문은 한 편 — kim2026_moisture_surface_degradation_lpscl_dryroom)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "ICOHP · COHP × Li₆PS₅Cl · argyrodite",
+   "action": "값을 문헌과 견주지 않는다. 두 조성의 차만 쓴다."
+  },
+  {
+   "id": "value.ox_onset",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "산화 개시 (grand potential)",
+   "ours": "LiS₄ 를 넣은 값과 뺀 값을 함께",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl · 계산 2.01–2.3 V",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "zhu2015_esw_grand_potential_origin",
+     "line": 36,
+     "how": "계산한 값",
+     "lit": "2.01 V",
+     "quote": "Li₆PS₅Cl 창** | **1.71–2.01 V"
+    },
+    {
+     "slug": "schwietert2021_intrinsic_vs_decomposition_window_sse",
+     "line": 78,
+     "how": "계산한 값",
+     "lit": "분해 2.01 · 리튬 넣고 빼기 2.19 V",
+     "quote": "1.72 / 2.01 | 0.29 | 1.11 / 2.19"
+    },
+    {
+     "slug": "banerjee2020_interfaces_interphases_assb_review",
+     "line": 76,
+     "how": "계산한 값",
+     "lit": "2.3 V",
+     "quote": "산화 개시 **2.3 V** vs Li/Li⁺"
+    }
+   ],
+   "action": "어떤 상을 뺐는지 같이 적는다."
+  },
+  {
+   "id": "value.red_limit",
+   "track": "우리 기준값 (값은 litdb/our_dft_baseline.md)",
+   "kind": "값",
+   "what": "환원 한계 (grand potential)",
+   "ours": "창의 아래 끝",
+   "where": [
+    "litdb/our_dft_baseline.md",
+    "db/properties/canonical_registry.json"
+   ],
+   "range": "Li₆PS₅Cl · 계산 1.71–1.72 V",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "zhu2015_esw_grand_potential_origin",
+     "line": 36,
+     "how": "계산한 값",
+     "lit": "1.71 V",
+     "quote": "Li₆PS₅Cl 창** | **1.71–2.01 V"
+    },
+    {
+     "slug": "schwietert2021_intrinsic_vs_decomposition_window_sse",
+     "line": 78,
+     "how": "계산한 값",
+     "lit": "1.72 V",
+     "quote": "1.72 / 2.01 | 0.29 | 1.11 / 2.19"
+    }
+   ],
+   "action": ""
+  }
+ ]
+}

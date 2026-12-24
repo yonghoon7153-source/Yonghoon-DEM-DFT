@@ -2,10 +2,21 @@
 
 전고체전지(황화물 SE) 계산 캠페인 repo. 아래 규칙은 세션이 바뀌어도 유지되는 표준이다.
 
-## 여기서 시작 (새 세션·압축 후 6줄)
+## ⭐⭐⭐ 맨 먼저 — litdb 로 생각한다 (사용자 2026-12-24 *"가장 좋은건 우리의 가장 큰 힘인 이 litdb로 사고하는거니까"*)
+
+**값 · 방법 · 판정선을 고르거나, 계산을 등록하거나, 결과를 풀이하거나, 반박 창에 보내기 전에 — 먼저 우리 논문 서랍에서 답을 찾는다.** 하는 법 = 프로젝트 스킬 `litdb-first` (`.claude/skills/litdb-first/SKILL.md`).
+1. **근거 지도** `kb/methodology/method_literature_basis.md` (원장 `db/governance/method_basis.json`) — 우리가 쓰는 값 · 방법마다 한 줄: 근거 논문 · 문헌의 범위 · 판정 (맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음). 근거가 없으면 '근거 없음' 이라고 적는다. 우리 계산값의 판정은 `litdb/our_dft_baseline.md` 의 판정 칸.
+2. **등록마다 '근거 논문' 칸** — 새 카드의 `근거_논문` = 고른 것 ↔ 문헌 표 + '미리 본 답' (결과 전에 문헌으로 어림한 답) + '논문 가지 판'. 비어 있으면 검사에서 걸린다 (`tools/litdb/basis.py check` — `kb_wiki.py lint` 와 저장 훅이 부른다 · 이름 날짜 2026-12-25 부터). 반박 요청서도 '근거 논문' 절을 두거나 그 카드를 가리킨다.
+3. **순서 = litdb → 설계 → 등록 → 계산 → 문헌과 견줌 → 근거 지도 고침 → 반박 창.** 리뷰는 litdb 로 먼저 생각한 다음이다.
+
+찾기 = `python3 tools/litdb/basis.py` 의 `find` (수치 · 카드 · 빠진 논문) · `show` (장 서문 · 카드) · `draft` (지도의 줄을 카드 칸으로). 결정에 쓰는 숫자는 digest 원문의 그 줄로 확인하고, **잰 값과 그 값을 쓴 선례를 따로** 적는다. 문헌 DB 사이트의 글자판 = `lit-reader` 가지 (밤마다 새로 나온다 · 읽기만 — 커밋 · 합치기 금지).
+⛔ 근거를 억지로 늘리지 않는다 (사용자 12-24 *"억지로 막 늘리진 말고 근거가 있어야되용"*) · 봉인했거나 돌고 있는 계산을 문헌 때문에 고치지 않는다. 이 꼴은 DEM 세션과 같다 (1저자 12-24 *"가장 권고하는 방향으로 통일하자"*).
+
+## 여기서 시작 (새 세션·압축 후 7줄)
 
 | 묻는 것 | 정본 |
 |---|---|
+| **근거** — 왜 이 값 · 방법인가 | `kb/methodology/method_literature_basis.md` (원장 `db/governance/method_basis.json` · 근거 없는 줄이 맨 위에 모여 있다) |
 | **지금 상태** — 뭘 이어서 하나 | `kb/open_items.md` 의 **⏭ 절**(머리에 최종 갱신일). 통째로 읽지 말고 grep |
 | **판정** — 결정됐나 | `db/governance/decisions.json` (`decision_state: active` 만 유효. proposed 는 아직 아니다) |
 | **값** — 숫자가 뭔가 | `db/properties/canonical_registry.json` (값·status·`comparison_group`·`prohibitions`) |

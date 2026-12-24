@@ -84,7 +84,7 @@
 | Dopant | q | r(Å) | site(s) | conf | reason/ref |
 |---|---|---|---|---|---|
 | N | -3 | 1.46 | S_16e | analogy | N³⁻→PS4 S by analogy to LiPON N→O; NO direct LPSCl report (Li3N batch) |
-| O | -2 | 1.4 | S_16e, S_4a | cited | Lee 2025 (ScienceDirect S2405829725000790): site-selective O at Wyckoff 16e of PS4; S_4a secondary |
+| O | -2 | 1.4 | S_16e, S_4a | cited | Park 2025 (Energy Storage Mater. 75, 104078 · 옛 표기 Lee 2025 는 첫 저자 오기): site-selective O at Wyckoff 16e of PS4; S_4a secondary |
 | Se | -2 | 1.98 | S_16e, S_4a | standard | Se→S isovalent chalcogen substitution (standard) |
 | Te | -2 | 2.21 | S_16e, S_4a | standard | Te→S isovalent chalcogen substitution (standard) |
 

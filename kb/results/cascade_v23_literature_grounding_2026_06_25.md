@@ -12,7 +12,7 @@
 |---|---|
 | **site 메커니즘** 고가전자(Si/Ge/Sn/Ti/Nb/Ta/V/Sb)→**P_4b**, RE/3가/2가→**Li-site** | `dopant_site_preference_literature.md`: Si/Sn(cited DOI 10.3390/ma16072751), Ge/Ti/Nb/Ta/V/Sb(standard isovalent→P⁵⁺); Al(cited 7.29mS/cm)·Y·Ca·Ba·Nd·La(cited)→Li. **거의 완전 일치.** |
 | **Hf/Zr가 trade-off 탈출(Li-site)** | 문헌: Hf⁴⁺/Zr⁴⁺ **amphoteric**(charge→P, radius 0.71≈Li→Li). 우리 HfO₂→Li_24g·저-blocking 정확히 설명. |
-| **O는 deep spectator·S_16e 자리** | Lee 2025(cited, S2405829725000790): O가 PS₄의 16e Wyckoff에 site-selective. |
+| **O는 deep spectator·S_16e 자리** | Park 2025(cited, Energy Storage Mater. 75, 104078 · 옛 표기 Lee 2025 는 첫 저자 오기): O가 PS₄의 16e Wyckoff에 site-selective. |
 | **late-TM(Fe/Co/Ni/Mn) 회피** | 문헌: 3d-TM **격자치환 미확인 — FeS/CoS/NiS 상분리 위험**. 우리 "창 붕괴"에 더해 **상분리까지 = 이중으로 나쁨**. |
 | **O-doping 작동** | ACS AMI 2021(Pham, acsami.1c14573): **Li₆PS₄.₇₅ClO₀.₂₅ = 4.7 mS/cm > 무도핑 4.2**, x=0.25 최적. |
 | **co-doping 방법론** | Al-Cl(Choi 2022, 7.29mS/cm)·**ZrCl₄**(Bull.KCS 2025, P-site Zr+Cl halide 이중역할)·F+I dual-anion(JPCC 2023). |

@@ -314,6 +314,17 @@ def cmd_lint():
     except Exception as _e:                                      # noqa: BLE001
         errors.append("47 표지 검사 실패: %r" % _e)
 
+    # litdb 먼저 (사용자 2026-12-24) — 근거 원장 · 표 · 새 카드의 근거_논문 칸 · 새 요청서의 litdb 절.
+    #   검사가 못 돌면 오류다 (조용히 건너뛰면 칸이 비어도 초록이 된다).
+    try:
+        sys.path.insert(0, str(REPO / "tools" / "litdb"))
+        import basis as _basis
+        _be, _bw = _basis.run_check(REPO)
+        errors += ["litdb 근거: " + x for x in _be]
+        warnings += ["litdb 근거: " + x for x in _bw]
+    except Exception as _e:                                      # noqa: BLE001
+        errors.append("litdb 근거 검사 실패: %r" % _e)
+
     # litdb INDEX 커버리지 (경고 — litdb 는 자체 관리).
     # INDEX 가 여럿이다 (INDEX.md=DFT/전지 · INDEX_DEM.md=DEM …) — 전부 합쳐서 본다.
     idx_files = sorted((REPO / "litdb").glob("INDEX*.md"))

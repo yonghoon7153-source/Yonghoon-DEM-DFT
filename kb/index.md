@@ -1,12 +1,13 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 885
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 886
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 676건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 677건)
+- 2026-12-24 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
 - 2026-12-24 · `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…
@@ -26,7 +27,6 @@
 - 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
-- 2026-12-23 · `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` — GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -57,7 +57,7 @@
 - `kb/physics/vacancy_effects.md` — Vacancy Effects in Argyrodite
 - `kb/physics/vacancy_mechanism_corrected_2026_05_08.md` — Vacancy + Halogen Distribution → Adhesion: Corrected Mechanism
 
-## methodology/ (59)
+## methodology/ (60)
 - `kb/methodology/PHASE1_QUICKSTART_doping.md` — Phase 1 Quickstart Guide
 - `kb/methodology/adhesion_calibration_decision_2026_05_17.md` — Adhesion Calibration Decision — 2026-05-17
 - `kb/methodology/adhesion_energy.md` — Adhesion Energy (Wad) Calculation
@@ -101,6 +101,7 @@
 - `kb/methodology/md_adaptive_v2_protocol_2026_08_27.md` — MD 생산길이 표준 — `MDadaptive-v2` (200 ps 고정을 순차 연장으로 바꾼다)  (2026-08-27 · 채택)
 - `kb/methodology/md_axis_status_2026_09_07.md` — MD 축 현황 — 무엇이 살아있고 무엇이 죽었나 (2026-09-07 정리)  (2026-09-07 · 정본 색인)
 - `kb/methodology/md_conductivity_protocol.md` — MD 이온전도도 추출 프로토콜 (논문용 — 고정 설정)
+- `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌  (2026-12-24 · 사용 중)
 - `kb/methodology/microstructure_ml_transfer_to_cascade_2026_08_25.md` — 미세구조 ML 세미나에서 cascade 로 이전 가능한 것 — 화학이 아니라 설계·평가 방법론  (2026-08-25 · 진행)
 - `kb/methodology/modelC_v2_slab_fix.md` — modelC v2 Slab Construction — Convention Fix
 - `kb/methodology/name_vs_substance_2026_09_09.md` — 이름과 실체가 갈린다 — 하루에 여섯 번 (2026-09-09)  (2026-09-09 · 진행)

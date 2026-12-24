@@ -295,7 +295,7 @@ LITERATURE_SITES = {
     # entries (B, Ce, Re, Bi, 3d-TM Cr/Mn/Fe/Co/Ni) → those now fall back to
     # the radius filter (honest "radius heuristic, no direct LPSCl report").
     # ---- Anions (S²⁻ / Cl⁻ sublattice) ----
-    'O':  {'sites': ['S_16e', 'S_4a'],  'confidence': 'cited',    'ref': 'Lee 2025 (ScienceDirect S2405829725000790): site-selective O at Wyckoff 16e of PS4; S_4a secondary'},
+    'O':  {'sites': ['S_16e', 'S_4a'],  'confidence': 'cited',    'ref': 'Park 2025 (Energy Storage Mater. 75, 104078): site-selective O at Wyckoff 16e of PS4; S_4a secondary'},
     'Se': {'sites': ['S_16e', 'S_4a'],  'confidence': 'standard', 'ref': 'Se→S isovalent chalcogen substitution (standard)'},
     'Te': {'sites': ['S_16e', 'S_4a'],  'confidence': 'standard', 'ref': 'Te→S isovalent chalcogen substitution (standard)'},
     'F':  {'sites': ['Cl_4d'],          'confidence': 'cited',    'ref': 'ACS AMI 2024 16(24) 31341 fluorine-like / LiF-doped argyrodite (F→Cl⁻ 4d)'},

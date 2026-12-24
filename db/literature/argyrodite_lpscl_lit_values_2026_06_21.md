@@ -27,7 +27,7 @@
 | 값 | 조성 | 방법 | 출처 |
 |---|---|---|---|
 | **Cl⁻ 38.5%@4a / 61.5%@4d** | LPSCl | XRD/Rietveld | Hanghofer 2019 |
-| Cl⁻ 39%@4a / 62%@4d | LPSCl | 중성자+MEM | Gautam *ChemComm* 2021, 10.1039/D1CC03083C |
+| Cl⁻ 39%@4a / 62%@4d | LPSCl | 중성자+MEM | Zhao *Chem. Commun.* 2021, 10.1039/D1CC03083C (옛 표기 Gautam 은 첫 저자 오기) |
 | **~40–50% disorder가 Li 연결성 최대** | LPSCl | uMLIP-MD | arXiv:2502.09970 |
 | σ 최적 disorder window 37.5–50% | LPSCl | NNP-MD | Lee/Han *Chem.Mater.* 2025, 10.1021/acs.chemmater.4c01152 |
 | 이온반지름 S²⁻=1.84, Cl⁻=1.81 Å (유사→혼합) | — | — | Kraft 2017 |

@@ -16,6 +16,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/collab/check_collab_registry.py\" --hook 2>/dev/null || true",
             "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/litdb/basis.py\" --hook 2>/dev/null || true",
+            "timeout": 15
           }
         ]
       }
