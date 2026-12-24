@@ -2,7 +2,7 @@
 title: 22p 결과는 물리인가 fitting degeneracy 인가
 description: "Is the seminar 22p LLI/LAM decomposition (LAM_PE=LAM_NE=13%, LLI=17%) real physics or an artifact of non-identifiability"
 created: 2026-08-11
-updated: 2026-11-06
+updated: 2026-12-24
 type: research-question
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/repositories/degradation-degeneracy-audit.md, raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md, raw/papers/2026-09-21-siwon-kim-si-gr-ica-lam-si-gitt-ocp.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/cui2024_electrode-utilization-formation-cycle-life.md, raw/papers/navidi2024_piml-degradation-diagnostics-comparison.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/natterer2026_re-halfcell-anode-potential-aging.md, raw/papers/bizeray2019_spm-identifiability-parameter-estimation.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md, raw/articles/2026-10-13-github-research-briefing.md, raw/repositories/2026-10-13-ocvfit-on-synthetic-truth.md]
@@ -31,11 +31,14 @@ feedsInto: "세미나 재발표 결론 + degradation-degeneracy/docs/RESULTS.md 
 ## 가설
 LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극이 같은 부호로
 묶이는 degeneracy** 의 산물이다 (귀무: 실제로 대칭 열화).
+(부호 정정: 정본은 22p 가설을 "한 전극을 과대평가한 만큼 다른 전극을 과소평가" — 두 오차의 부호가 **반대** — 로
+적는다 · `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md` §6 · F33.)
 
 ## Evidence For (가설 지지)
 - (방향성 관측, 인용 금지 등급) 이전 coarse/이전-세대 실행에서 grid 기준 fitting
   의 상당 비율이 degenerate 로 판정되고, flat 방향에서 PE·NE 동부호 결합이
-  관찰됨 — 정확한 비율은 clean 본 실행 후 확정.
+  관찰됨 — 정확한 비율은 clean 본 실행 후 확정. (본 실행 뒤 정정: 정본에 남은 기록에서는 이 동부호 결합이
+  거의 나오지 않았고, 부호가 반대인 22p 가설에는 적용할 수 없는 지표다 — `degradation-degeneracy/docs/RESULTS.md` · F33.)
 - **[2026-08-20, 본 실행 후]** 22p 동작점 근방의 참 격차 0 칸에서 **거짓 분리가
   실제로 관측**된다. 즉 두 전극이 같다고 복원되는 것이 자동으로 물리는 아니고,
   반대로 다르다고 복원되는 것도 참 격차의 증거가 아니다. 비율은
@@ -68,7 +71,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   **1 마이너스 값의 비**로만 결정된다고 적는다 (식 16). 따라오는 결과 둘:
   1. **정확한 null 방향**: pristine 에서 `LLI = LAM_PE = LAM_NE = x` 인 모든 `x`
      에 대해 곡선 형상이 **글자 그대로 pristine 과 같다** (총용량만 `1−x` 배).
-     이 카드의 가설이 말하는 "PE·NE 가 같은 부호로 묶이는 flat 방향" 의
+     이 카드의 가설이 말하는 "PE·NE 가 같은 부호로 묶이는 flat 방향" (부호는 위 가설 절의 정정 참조) 의
      **3차원 일반형**이며, 격자에 truth 쌍으로 직접 심어 시험할 수 있다.
   2. **22p 삼중항의 형상 정보는 스칼라 하나다.** 세미나 22p 값
      (LAM_PE ≈ LAM_NE ≈ 13 %, LLI ≈ 17 %) 을 식 (16) 에 넣으면
@@ -118,7 +121,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   "구별 불가능" 이 아니라 "조건수가 나쁘다" 가 정확한 진술이다.
 
 - **[2026-09-03 (6)] "목적함수 값이 낮은 해가 참에 가깝다" 가 반증됐다
-  (그림판).** 같은 원전 `[도표]` Fig. 4a·4b·5a·5b 범례의 NRMSE 순서:
+  (그림판).** 같은 원전 `[도표]` Fig. 4b·5a·5b 범례의 NRMSE 순서
+  (Fig. 4a 에서는 반대로 참계수가 가장 낮다):
   Fig. 4b 에서 PLS **0.108 %** < nullspace 보정 **0.118 %** < **참계수
   0.127 %**. 참계수가 **가장 나쁘다** (적합 모형이 잡음을 먹었기 때문).
   `[해석]` 이 카드가 다루는 22p 분해도 목적함수 최소점에서 읽은 값이다.
@@ -129,7 +133,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   야생 실측이 나왔다** (Schmitt 2022, `raw/papers/schmitt2022_sic-ocp-shape-change-degradation-modes.md`).
   본 실행이 새로 드러낸 축 (a)(모델 오차 민감도)의 **실셀 대응물**이다.
   같은 셀·같은 데이터·같은 추정기에 **음극 half-cell OCP 곡선만 바꿔** 넣으면
-  (pristine ↔ 그 열화 상태에서 실제로 측정한 것) `[인쇄]`
+  (pristine 곡선 ↔ 그 열화 상태에 맞춰 `γ_Si` 를 정한 blend 모델 곡선 — 실제로 측정한 aged 곡선으로는
+  `[도표]` ≈13.0 · ≈5.3 · ≈14.2 % · 9.6 mV) `[인쇄]`
   **LAM_an 15.5 % ↔ 13.1 %**, `[도표]` **LAM_cat ≈2.3 % ↔ ≈6.5 %**,
   **LLI ≈13.2 % ↔ ≈14.2 %** 로 갈리는데 **full-cell OCV 재구성 RMSE 는
   9.9 ↔ 8.2 mV** 밖에 안 움직인다. 심지어 "충전 종료를 제한하는 전극이 어느
@@ -187,8 +192,9 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 - **[2026-09-23, Bizeray et al. 2019 — 액체셀 SPM 식별성 원전, 형식 유비만]** 2전극 측정에는
   **전극 맞바꿈 대칭**이 있다는 것이 식으로 인쇄돼 있다: 선형화 SPM 전달함수
   `β₊ f(s, τ_d⁺) − β₋ f(s, τ_d⁻) − R_ct` 는 `β₊ = −β₋` 일 때 두 전극의 확산 시간상수를
-  맞바꿔도 같고(`[인쇄]` "the anode and cathode dynamics cannot be distinguished … the measured
-  voltage is the difference between the anode and cathode OCV"), 합성 데이터 75 % DoD 손실
+  맞바꿔도 같고(`[인쇄]` "the measured
+  voltage is the difference between the anode and cathode OCV and not the absolute voltage of the
+  electrode with respect to a reference electrode"), 합성 데이터 75 % DoD 손실
   등고선에 **참값과 맞바꾼 점의 두 최소**가 그대로 보인다(Fig. 2). 처방은 전극마다 기울기가
   번갈아 큰 **상보적 작동점을 합치는 것**. **범위 한정 2개**: (a) 대상은 **동역학**(`τ_d`)이지
   모드 축이 아니다 — 이 편은 전극 용량 `Q_th`(LAM)와 정렬 `x⁰`(LLI)을 **기준극 입력으로 가정**했다.
@@ -208,9 +214,9 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 - **[2026-10-02] 같은 창 대수의 적합값이 ML 학습 라벨이 되면 — 세 모드가 함께 자라는 라벨 궤적과 라벨 불연속**
   (Sun, Xiong, Wang, Li, Sun 2025 *J. Energy Chem.* 107, 894 — 2026-10-02 논문 세미나 3번째 논문,
   `raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md` §4.4). 라벨 = 신품 1/20 C 코인셀 OCP 를 고정하고
-  **1–2 C 사이클 CC 충전 곡선**에 `p0, n0, Q_PE, Q_NE` + 상수 `R` 을 PSO 로 맞춘 값(식 1–4, 맞춤 RMSE 7.52 · 6.55 mV)
+  **1–2 C 사이클 CC 충전 곡선**(원문은 조건을 적지 않는다 — 그림 대조로 한 판정, `[해석]`)에 `p0, n0, Q_PE, Q_NE` + 상수 `R` 을 PSO 로 맞춘 값(식 1–4, 맞춤 RMSE 7.52 · 6.55 mV)
   — 유일성 · 오차막대 · 다중 시작 0 (`[재현]` 어휘 전수, 합자 · 하이픈 정규화 후). `[도표·벡터]` 2 C 두 군의 시험
-  표적 최대가 세 모드 모두 30–39 % (25 °C: LLI 30.9 · LAM_PE 28.9 · LAM_NE 32.5; 35 °C: 33.5 · 38.9 · 32.7) — 22p 의
+  표적 최대가 세 모드 모두 29–39 % (25 °C: LLI 30.9 · LAM_PE 28.9 · LAM_NE 32.5; 35 °C: 33.5 · 38.9 · 32.7) — 22p 의
   "세 값이 비슷하다" 와 같은 모양이 적합값으로 대량 생산되어 **'ground truth' 로 DNN 에 들어간다.** 그리고 35 °C
   LAM_PE 표적이 6.09 → 14.40 % 로 **건너뛰는** 간극(238 표본 중 그 사이 0 개)을 DNN 예측은 연속으로 잇는다 —
   맞춤의 basin 전환 징후. `[해석]` 이 카드의 가설에 **형식 유비 + multimodal 징후 한 건**을 더한다.
@@ -245,7 +251,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   걸리려면 22p 셀이 blend 음극이고 맞춤이 `φ_Si` 를 열었어야 하며 (2026-09-21 덱의 코드는 열었다), **22p 맞춤의 가지 · 율 · 창**이
   무엇이었는지가 먼저 정해져야 한다 — 미확인.
 - **[2026-10-13 · 외부 정황 · 원자료 비공개]** 2026-10-07 BML 연구세미나 — 22p 연구의 **직접 후속**이다. 덱과 녹취는 사용자 결정으로 이
-  저장소에 두지 않는다 (공개 저장소 · 협업 셀 자료). 그래서 수치 없이 정성 관측만 적는다.
+  저장소에 두지 않는다 (공개 저장소 · 협업 셀 자료). 그래서 수치 없이 정성 관측만 적는다 — 아래 1–3 의 관측은
+  저장소 자료로 대조할 수 없다 (미확인).
   1. **바로 위 (c) 의 일부가 풀렸다.** 22p 셀은 Si–graphite blend 음극이다. 22p 맞춤은 `γ_Si` (= `φ_Si`) 를 열지 않은 측정 half-cell 곡선
      기반이었다 (세미나 진술 · 세부 미확인). 후속판은 `γ_Si` 를 연 5 매개 (Schmitt 처방 ③ · [[halfcell-ocp-shape-invariance]]) 를 최종
      방법으로 채택했다. **full-cell 맞춤의 가지 · 율 · 창은 여전히 덱에 없다.**
@@ -287,10 +294,10 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   정답이 fitting 이 아니라 **독립적인 제작 설계값**이라는 점에서, 이 카드가
   지금까지 받은 근거 중 유일하게 "적어도 큰 신호에서는 분해가 실물을 되짚는다"
   는 방향이다. **다만 무게는 제한적이다**: (a) 정답 6점뿐, (b) 오차 막대가
-  추정 분산이 아니고, (c) 잃은 활물질이 "가위로 잘라낸 균일한 조각"이라 원전의
+  추정 분산이 아니고, (c) 잃은 활물질이 펀치로 잘라낸 균일한 조각이라 원전의
   핵심 가정(열화가 개별 상에 다르게 작용하지 않는다)을 구조적으로 시험하지
-  못하며, (d) 6셀 중 4셀에서 **없어야 할 LAM_PE 가 일관되게 6–10%p 새어
-  나온다** — 저자는 셀별 제작 아티팩트로 설명하지만 "LAM_PE 방향이 잘 안
+  못하며, (d) 6셀 중 4셀에서 **LAM_PE 가 참값보다 일관되게 6–10%p 크게
+  나온다** (셋은 참값 0 · 하나는 13 → ≈20) — 저자는 셀별 제작 아티팩트로 설명하지만 "LAM_PE 방향이 잘 안
   갈린다"는 축퇴 해석도 같은 데이터를 설명하고, 원전은 그 대안을 검토하지
   않는다.
 - **[2026-09-10] ★★ 축퇴 방향 바로 옆에 앉은 실셀을 기준전극이 실제로 분해했다.**
@@ -302,7 +309,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   **LAM_neg ≈ 8.2 % · LAM_pos ≈ 8.1 % · LLI ≈ 9.3 %**.
   `[재현]` 이 삼중항을 [[np-lip-ocv-reparametrization]] 식 (16) 좌표로 옮기면
   `r_N/P` 는 **0.11 %**, `z₀⁺` 는 **1.31 %** 밖에 안 움직였다 —
-  **1년치 열화 전체가 full-cell OCV 형상이 거의 못 보는 방향을 따라 갔다.**
+  **500 EFC 까지의 열화 전체가 full-cell OCV 형상이 거의 못 보는 방향을 따라 갔다.**
   그런데 half-cell 채널은 그 셋을 갈라서 보고한다.
   `[해석]` **이 카드의 가설에 대한 반대 근거다.** "세 모드가 비슷하게 나온다"는
   것이 **자동으로 축퇴의 산물은 아니다** — 최적화가 아예 없는 절차에서도
@@ -336,7 +343,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   - 파이프라인이 낸 결론 1은 **철회**, 2는 모집단 **한정**, 3은 축소됐다. 즉
     "22p 는 degeneracy 다"도 "물리다"도 지금 근거로는 단정할 수 없다.
   - 새로 드러난 축 둘: (a) **모델 오차 민감도** — half-cell OCP 의 PE 쪽 전압
-    왜곡이 수 mV 수준에서 분해를 무너뜨린다. (★ 여기 있던 "NE·stoichiometry
+    왜곡이 수 mV 수준에서 분해를 무너뜨린다 (정정: 관측된 전이는 5–10 mV 사이이고 5 mV 까지는
+    무해했다 — `degradation-degeneracy/docs/09_22P_GAP.md` §7.10). (★ 여기 있던 "NE·stoichiometry
     축은 훨씬 둔감" 은 20차에 철회했다 — 축 순위는 폐기 다리를 분자에 쓴
     비교였다: 철회[AXIS_RANK].) (b) **최적화 예산** — 예산이 부족하면 좌표
     원점이 오염될 수 있다. 한때 "왜곡의 상전이" 로 읽었던 현상이 실제로는
@@ -372,7 +380,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      그 제약이 없다. **우리가 관측한 degeneracy 의 일부가 원전에 없는
      자유도에서 올 수 있다** — 검증 가능한 가설이며, 답이 이 카드의 "어떤
      조건에서 분해가 의미를 갖는가" 에 직접 들어온다. 반대로 원안은 절대
-     전압을 등식으로 쓰므로 우리가 이미 관측한 **OCP 수 mV 왜곡 민감도**가 더
+     전압을 등식으로 쓰므로 우리가 이미 관측한 **OCP 왜곡 민감도**(전이 5–10 mV)가 더
      나쁘게 나타날 개연성이 있다. 둘 다 미실측.
   3. **인용 확인 항목 하나 열림**: `degradation-degeneracy/docs/02_CODE_AUDIT.md`
      와 `docs/04_PROMPTS.md` 의 `LLI = (1−α_PE) + (β_PE − β_NE)` 에 붙은
@@ -388,20 +396,23 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   1. **식별 가능성 어휘 전수 확인 (합자 정규화 후, 13쪽 61,578자)**:
      `identifiab` **0** · `degenerat` **0** · `non-unique` **0** · `ill-posed` **0** ·
      `collinear` **0** · `confidence` **0** · `inverse` **0**. `uniqu` 7회는
-     **전부 "unique/novel technique"** 의 자화자찬 어휘이고 수학적 유일성 주장이
+     **전부 "독창적인/특이한"** 의 뜻이고 (주로 "unique/novel technique" 자화자찬) 수학적 유일성 주장이
      아니다. **정량 진단(상관·Hessian·신뢰구간·노이즈 스윕)은 0개.**
      → Birkl 때와 같은 결론: **원전 계열은 식별 가능성을 정량으로 재지 않는다.**
      다만 Birkl 과 마찬가지로 **부정하지도 않는다** — `ambigu` 3회가 전부 축퇴
      논의이고, 저자들은 **LAM_liPE ↔ LLI 를 이름 붙여 구별 불가로 인정**한다
      ("it is difficult to distinguish between LAM_liPE and LLI unambiguously",
-     원인은 LFP 의 평탄 plateau). 유일 식별 가능한 것은 LAM_deNE 뿐이라고 적는다.
+     원인은 LFP 의 평탄 plateau). 뚜렷이 식별된다고 적은 것은 LAM_deNE 하나다
+     ("can be unambiguously identified").
   2. **★ 우리가 재는 축퇴가 2012년 식 안에 해석적으로 예측돼 있다.** Dubarry
      식 (5)+(8') 은 세 모드(`LAM_liNE`,`LAM_dePE`,`LLI`)를 **단 하나의 스칼라
      offset 에 덧셈으로** 넣는다. 여기서 곧바로
      `{LAM_liNE = x} ≡ {LAM_deNE = x, LLI = LR·x}` 가 나온다 (두 시나리오가
-     `LR`·`OFS` 를 모두 같게 만든다). 지금까지 우리가 본 축퇴는 **수치적으로
+     `LR`·`OFS` 를 모두 같게 만든다 — `[해석]` 원문에 없는 우리 유도이고, 2026-09-04 정정: 계수는
+     로딩비가 아니라 재료가 제거되는 프레임이 정한다, [[halfcell-window-parametrization-lineage]]). 지금까지 우리가 본 축퇴는 **수치적으로
      발견된 것**인데, 이것은 **닫힌 형태로 예측된 축퇴 방향**이다 — 격자에 그
-     방향의 truth 쌍을 심어 **직접** 시험할 수 있다. 검증력이 다르다. 미실행.
+     방향의 truth 쌍을 심어 **직접** 시험할 수 있다. 검증력이 다르다. 당시 미실행
+     (이후 Phase 1m 이 곡선 대조까지 했다 — `mode-observability/docs/PHASE1M_NOTES.md`).
   3. **자유도 계보가 이 카드의 가설 하나를 더 선명하게 만든다**: Dubarry **2**
      (`LR`,`OFS`) → Birkl **3** (`[LLI,LAM_PE,LAM_NE]`) → 우리 창 모델 **4**
      (α_PE,β_PE,α_NE,β_NE). "우리가 관측하는 degeneracy 의 일부가 원전에 없는
@@ -609,7 +620,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      2σ 내외**다. 실제 셀의 잡음이 어느 쪽인지가 22p 판정을 **직접** 지배한다 —
      이것이 이 카드에 필요한 **새 입력**이고, 지금 우리에게 없다.
   3. `[해석]` **12.04° 의 틈이 B1 점검의 첫 단서다.** `u_min` 이 `(1,1,1)` 에서
-     LAM_NE 쪽으로 기울었다(0.395 vs 0.577). 유한 전류와 음극 제한이 함께
+     LAM_NE 성분이 작은 쪽으로 기울었다(0.395 vs 0.577). 유한 전류와 음극 제한이 함께
      작용한 것으로 읽히지만 **몫이 갈리지 않는다.** 무전류 OCV 곡선으로 같은
      계산을 하면 갈린다 (Phase 1c 다음 단계 1번).
 
@@ -635,8 +646,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 
   | | σ1 | σ2 | σ3 | σ4 | σ3/σ1 | σ4/σ1 |
   |---|---|---|---|---|---|---|
-  | 스텝 2e−3 | 49.47 | 12.82 | 2.567 | 1.661 | 0.0519 | 0.0336 |
-  | 스텝 1e−2 | 42.26 | 12.36 | 2.323 | 1.174 | 0.0550 | 0.0278 |
+  | 스텝 2e−3 | 49.47 | 12.82 | 2.568 | 1.661 | 0.0519 | 0.0336 |
+  | 스텝 1e−2 | 42.26 | 12.36 | 2.322 | 1.174 | 0.0550 | 0.0278 |
 
   `[해석]` **"자유도가 2로 붕괴" 는 아니다.** Lin 의 redundancy 지적이 그대로
   오면 σ3·σ4 가 거의 0 이어야 하는데 **σ3/σ1 ≈ 0.05 · σ4/σ1 ≈ 0.03** 이고,
@@ -684,7 +695,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   2. **이 논문 자신도 4-파라미터 DVA 적합에 오차막대가 없다** (Figure 8,
      `[Q_NE, Q_PE, SOC_NE,0, SOC_PE,0]`, optimizer 1종, 반복 시작점 비교 없음) —
      Rhyu SI Note S11·Birkl 2017·Dubarry 2012 와 같은 패턴의 **네 번째 야생
-     사례**. 다만 이 논문은 half-cell 곡선이 **실측(해체 전극)**이라 Rhyu 의
+     사례** (단 Dubarry 2012 는 정방향 전용이라 적합이 없다 — 식별 가능성을 재지 않는 점만 같다). 다만 이 논문은 half-cell 곡선이 **실측(해체 전극)**이라 Rhyu 의
      범용 OCV 다항식 모델보다 물리적으로 더 직접적이고, **Table S3 의 독립
      반쪽전지 측정**(DVA 적합이 아니라 별도 실측)이 DVA 가 추론한 방향과
      일치한다는 교차검증이 있다 — Birkl 2017 의 코인셀 검증과 같은 계열의
@@ -762,15 +773,15 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      것과 달리, 그 축이 **선택지 목록 자체에 없었다**는 뜻이다.
 
   5. **정황 하나 — 총량은 쉽고 전극별 분해는 어렵다** (`[도표, Fig. 8]`,
-     본문에는 수치가 **하나도 인쇄돼 있지 않다**): 일곱 모델 전부에서
-     `Q` 는 0.55–1.37 % (기준선 NN 제외), `LII` 는 1.45–3.87 % 인데
+     본문에는 수치가 **하나도 인쇄돼 있지 않다**): 일곱 모델 가운데 기준선 NN 을 뺀 여섯에서
+     `Q` 는 0.55–1.37 %, `LII` 는 1.45–3.87 % 인데
      `m_p`·`m_n` 은 **3.68–9.85 %** 다. `[해석]` 이 위키가
      [[np-lip-ocv-reparametrization]] 에서 예측한 형태(형상 2 + 총용량 1)와
      같은 방향이지만 **증명이 아니다** — `m_p, m_n` 이 어려운 이유가 관측
      가능성인지 궤적의 비단조성인지 이 논문은 가르지 않고, 정답이 사람의
      적합이라 "어렵다"의 일부는 사람의 재현성일 수 있다.
 
-  - **인용 금지 4건** (전부 자기 그림이 반증한다 — raw digest §7 표 I3–I7):
+  - **인용 금지 4건** (전부 자기 그림이 반증한다 — raw digest §6 표 I3–I6):
     ① `[인쇄, §6.3]` "all the PIML methods exhibited improved error rates" ↔
     co-kriging `Q` **1.37 vs 기준선 0.93**. ② `[인쇄, §7.2.2]` co-kriging
     용량 예측 "near-zero error rate" ↔ 1.37 %. ③ `[인쇄, §7.2.1]` PINN 이
@@ -846,11 +857,12 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      보다 나쁘다. 원인은 관측 중복 — `[인쇄]` 평탄역 VA 와 IIA 가 "decrease
      **proportionally**" 하므로 관측의 **유효 rank 는 2**이고, 남는 셋째가
      `[인쇄]` "the algorithm can **enter a closed loop**" 를 만든다.
-     `[해석]` 2026-08-20 의 "dQ/dV 항을 더했더니 나빠졌다" 에 대해
-     [[np-lip-ocv-reparametrization]] 점검 B2("자유도를 못 늘린다")와
+     `[해석]` 2026-08-20 의 "dQ/dV 항을 더했더니 나빠졌다" (공정 paired 실행 · `warm_start=False`) 에 대해
+     [[np-lip-ocv-reparametrization]] 원전 요약본의 점검 B2("자유도를 못 늘린다")와
      **경쟁하는 두 번째 설명**이다 — 전자는 정보 상한, 후자는 수렴 경로.
      우리는 목적함수 값을 저장하므로 [[fitting-degeneracy]] 의
-     flat valley ↔ multimodal 로 **갈라낼 수 있다** (미실행).
+     flat valley ↔ multimodal 로 **갈라낼 수 있다** (미실행 — 단 그 목적함수는 다봉 비율이 커서 flat valley 가
+     있어도 관측되지 않는다는 경고가 `degradation-degeneracy/docs/RESULTS.md` 에 있다).
      ⚠ 그 논문의 노름은 `L^∞`(또는 합 — 원문 안에서 불일치, raw §10 ③),
      우리는 `L²` 이므로 메커니즘을 그대로 옮기면 안 된다.
 
@@ -869,7 +881,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 
   - **LFP 라는 화학이 준 부수 정박점 하나** (이 카드에 직접 닿지는 않는다):
     `[도표, Fig. 8c]` 신선셀 vs 노화셀(SoH 77–89 %)의 OCV 차이가
-    **SoC 45–65 % 에서 1–3 mV** 이고 양 끝에서만 32–38 mV 다. 즉 LFP 에서는
+    **SoC 45–65 % 에서 1–3 mV** 이고 SoC 20–30 % · 75–85 % 에서 최대 ≈32 · ≈38 mV 다. 즉 LFP 에서는
     열화 전체가 중간 SoC 에 거의 전압 흔적을 안 남긴다 — 우리 σ = 5 mV 층이면
     통째로 묻힌다. **화학이 다르므로 우리 NMC811 격자에 옮겨 쓰면 안 되고**,
     "평탄한 화학에서 전압 관측이 얼마나 죽는가" 의 첫 실측 크기로만 등재한다.
@@ -885,7 +897,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      `[0.5686, 0.5225, 0.6354]`, 조건수 16.31.
      `[해석]` **22p 의 축퇴는 Lin 의 닫힌 형태 축퇴와 사실상 같은 방향**이라는
      뜻이고, 그러므로 Lin 의 정리를 이 카드에 적용할 근거가 pristine 근방
-     분석보다 **강하다.** 위 [2026-09-03 (11)] 이 "국소 분석이라 22p 에서
+     분석보다 **강하다.** Phase 1c 노트의 한계 (a) 가 "국소 분석이라 22p 에서
      회전할 수 있다" 고 유보한 자리가 닫혔다 — 회전하고, **Lin 쪽으로** 회전한다.
 
   2. **다만 "12.04°" 를 점 추정으로 인용하면 안 된다** (Phase 1h 훑기). 동작점
@@ -924,7 +936,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   `wiki/raw/papers/mohtat2019_electrode-soh-estimability-expansion.md` (조판본,
   *J. Power Sources* **427**, 101–111). Lin 이 `[인쇄]` "use Fisher information to
   quantify the parametric identifiability" 로 지목한 선행자이고, 위
-  [2026-09-03 (11)] 이 열어 둔 "제약을 더 걸면 22p 가 갈리는가" 의 **원조**다.
+  [2026-09-04] 3번이 다룬 "제약을 더 걸면 22p 가 갈리는가" 의 **원조**다.
 
   1. **닫힌 것 — "제약을 더 걸어라" 는 그의 처방이 아니었다.** 원전 문제 (P) 는
      제약을 **하나만**(`U_p(y₁₀₀) − U_n(x₁₀₀) = V_max`) 걸고, 실제 기여는
@@ -1000,7 +1012,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
      `Δθ = [+0.69, −8.24, −3.24] %p`, `‖Δθ‖ = 8.884 %p` — **최대 σ 의 173배**.
      `[해석]` **`LAM_PE` 가 참값 12 %p 에서 −8.24 %p 어긋나고, 그 값에 붙는 막대는
      0.013 %p 다.** 틀린 값을 아주 좁은 막대와 함께 보고하게 된다. 22p 척도에서
-     편향이 **측정하려는 양과 같은 크기**다. 위 (2) 3번의 "출구가 닫혔다" 가
+     편향이 **측정하려는 양과 같은 크기**다. 위 (2) 의 '이 카드에 대한 함의' 가 적은 "출구 하나가 더 닫혔고" 가
      이제 정량이 됐다.
 
   **이 카드에 대한 함의**: 읽기 B 쪽으로 **약하게** 민다 — 세 값이 개별적으로
@@ -1023,7 +1035,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   **경계**: 다른 셀·다른 추정기·다른 좌표(`θ`)의 수치이므로 **우리 22p 삼중항의
   다봉성을 보인 것이 아니다.** 이 계보에서 그 현상이 **실재한다**는 것까지가 주장이다.
   ★ 같은 편이 준 두 번째 단서 — **관측 창의 위치가 어느 전극을 보이게 하는지 고른다**
-  (폭이 같은 두 창에서 NE 오차가 2배 차이, Table IV). 우리가 아직 안 흔든 축이고,
+  (폭이 같은 두 창에서 NE 오차가 1.7–2.0배 차이, Table IV). 우리가 아직 안 흔든 축이고,
   판별 실험 후보다 (비교표: [[halfcell-window-parametrization-lineage]]).
 
 - **[2026-09-10] Schmitt 2022 흡수 — 이 카드에 새 축이 붙었다: 좌표의 불완전성.**
@@ -1047,7 +1059,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   - **반대 근거 1건**: 축퇴 방향 근처의 실셀을 **최적화 없는** half-cell 절차가
     분해했고, 세 모드가 비슷하게 나오는 것에 **물리적 통로**(원문 식 20,
     LAM → LLI)가 하나 제시된다.
-  - **Gap 하나의 출처 확정**: 이 계보에 파라미터 민감도·식별 가능성 분석이
+  - **Gap 하나의 출처 확정**: 자기 노화 모델과 견줄 모델에 파라미터 민감도 분석이
     **존재하지 않는다**는 진술이 2026년 4월 게재 논문에 인쇄돼 있다
     (`[인쇄, §3.3.2]` "as of today, **no such parametric analyses exist for the
     presented model or comparable ones in the literature**"). 저자들은
@@ -1069,8 +1081,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
     없으므로 도금 셀에서는 잔차 어깨가 남거나 `a_NE` 가 오염된다 — 어느 쪽인지는
     우리 합성 프레임으로 잴 수 있다 (미실행). 새 개념 페이지
     [[rate-independent-li-plating-signature]].
-  - **좌표의 불완전성 축(2026-09-10 Schmitt)의 두 번째 야생 사례**: 순수 graphite
-    에서도 도금이 생기면 음극 곡선이 아핀 변환 밖으로 나간다 (Fig. 4b). 처방은
+  - **좌표의 불완전성 축(2026-09-10 Schmitt)의 두 번째 야생 사례**: graphite 음극
+    (순수 여부는 원문에 없다) 에서도 도금이 생기면 음극 곡선이 아핀 변환 밖으로 나간다 (Fig. 4b). 처방은
     또 "늘리고 안 잰다" — 자유도 4 → 8, `identifiab*`·`uniqu*`·`uncertaint*` 0회.
   - **경계 하나**: LFP 의 평탄 양극은 `Q_PE` 를 구조적으로 비식별로 만든다 (양극
     창 상단은 컷오프에 고정, 하단은 창 밖). 이 축퇴는 NMC 로 옮기면 사라지므로
@@ -1086,8 +1098,8 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
     비율로 열화했다" 를 적합 밖에서 판정할 **측정의 종류**가 이것이다 (기준전극
     [[reference-electrode-halfcell-dma]] 에 이어 두 번째 형태).
   - **줄였다가 늘린다**: 비유일성을 인쇄해 4 개로 줄인 뒤 사전믿음 등식(파괴 확률
-    균일)으로 li/de 를 다시 가른다 — `LAM_liNE/LAM_NE ≈ 0.36` 은 구성(순환 구간 중점
-    0.39)이다. Birkl 이 포기한 자리를 가정으로 메운 것이며 검증되지 않았다.
+    균일)으로 li/de 를 다시 가른다 — `LAM_liNE/LAM_NE ≈ 0.36` 은 구성(순환 구간 중점 —
+    신품 0.39 → 말기 0.35 — 의 가중)이다. Birkl 이 포기한 자리를 가정으로 메운 것이며 검증되지 않았다.
   - **정답 축의 층위**: IC 직접 진단의 "1.79 % / 1.62 %" 는 **OCV 적합값 대비**다.
     재료 라벨은 OCV 법에만(4+4 셀) 대조됐다. 인용 시 반드시 축을 붙인다.
   [[mode-identifiability-unmeasured-lineage]] §9 신설, 계보 16 → 17편.
@@ -1104,10 +1116,10 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
     랜덤 포레스트의 정답 축이 되므로 시급성도 붙었다.
   - **목적함수 대조군이 하나 생겼다.** 덱 p.7 이 `L_euc = (1/N) Σ min_j sqrt((Q_i −
     Q̂_j)² + ((V_i − V̂_j)/s)²)` (점-대-곡선 거리, dV/dQ 판도 동형) 를 인쇄하고
-    "fitting quality 향상" 이라 적는다 — 비교 수치 없이. `[해석]` 가로(Q) 어긋남을
+    p.5 에 "fitting quality 향상" 이라 적는다 — 비교 수치 없이. `[해석]` 가로(Q) 어긋남을
     싸게 만드는 손실은 dV/dQ 특징점의 **가로 위치**(= Birkl·Natterer 가 모드를 읽는
     바로 그 신호)에 무뎌지므로, 곡선 일치는 좋아지고 **근최적 폭은 넓어진다**는
-    예측이 선다. 우리 2026-08-20 "dQ/dV 항을 더했더니 나빠졌다" 와 **paired** 로 같은
+    예측이 선다. 우리 2026-08-20 "dQ/dV 항을 더했더니 나빠졌다" (`warm_start=False`) 와 **paired** 로 같은
     격자에서 `L_MSE` vs `L_euc` 의 (곡선 RMSE, 복원 오차, 폭) 세 축을 재 볼 수 있다
     (미실행; `s`·`w` 는 덱에 없어 스윕해야 한다).
   - **유효범위 표기가 한 단계 더 좁아진다.** 2026-09-10 에 "우리 축퇴는 형상 불변이
@@ -1139,7 +1151,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 
 - **[2026-10-02] Sun (Xiong) 2025 흡수 (2026-10-02 논문 세미나 3번째 논문 · 사용자 공급) — Evidence For 1건, 그리고
   값싼 판정 실험 하나가 우리 쪽으로 넘어왔다.** `active` 유지. 이 편의 라벨 맞춤은 우리 창 대수 + 상수 `R` 이고 관측이
-  1–2 C CC 충전 곡선이다 → 우리 RESULTS 가 "pOCV 급 상한" 이라 적은 바깥(운용 율)을 재는 실험이 생겼다: 합성 truth 의
+  1–2 C CC 충전 곡선이다 → 우리 RESULTS 가 "pOCV 급 측정에서의 상한" 이라 적은 바깥(운용 율)을 재는 실험이 생겼다: 합성 truth 의
   1 C · 2 C 곡선에 이 편의 5-매개 맞춤을 다중 시작으로 걸어 라벨 오차의 방향(`(1,1,1)` 공통 모드 · `R ↔ p0 ↔ LLI`)을 잰다
   (digest §17.4 실험 1, 미실행). 이 편은 [[mode-identifiability-unmeasured-lineage]] 표의 18 번째 행이다 — 형태: "적합값에
   'ground truth' 라는 이름을 붙여 침묵을 지운다".
@@ -1206,7 +1218,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   - **E-src**: Si OCV 출처 불일치 → RMSE 순위가 모드 정확도 순위와 맞는가.
 - **[2026-11-06]** 같은 연구실의 두 번째 후속 세미나 (2026-11-06 · BML) 와 질의응답 녹취를 받았다. 2026-10-13 결정대로 덱 · 녹취 · 수치는 저장소에
   두지 않는다. 이번에는 질의응답에서 **특허 준비**가 언급돼 방법 세부 (피처 정의 · 손실함수 설계) 도 적지 않는다. **status 는 `active` 유지**
-  (새 근거 0 · 우리 truth 로 잰 것 없음). 이 카드에 닿는 정성 관측 셋:
+  (새 근거 0 · 우리 truth 로 잰 것 없음). 이 카드에 닿는 정성 관측 셋 (저장소 자료로 대조할 수 없다 — 미확인):
   ① Si 몫을 여는 적합에서 다중 시작 횟수에 따라 음극 LAM 이 두 값 사이를 오갔고, 앞 사이클 해에서 시작하는 warm start 로 추세가 매끄러워졌다.
   초기 사이클에서는 Si 손실이 음수로 나오기도 했다. `[해석]` 다중 시작의 변동은 식별 문제의 신호이고, warm start 는 그중 한 가지를 고를 뿐
   푼 것이 아니다 ([[fitting-degeneracy]] "초기값이 답을 지배" 절과 같은 구조).
@@ -1225,6 +1237,6 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
 ### 이 카드가 속한 논지 (2026-09-03)
 
 이 질문이 왜 아직 열려 있는가를 계보 전체로 넓혀 방어한 문서:
-[[mode-identifiability-unmeasured-lineage]] — **13편 중 분해의 유일성을 잰 편이
-하나도 없다.** 이 카드의 Evidence 는 그 논지의 §5·§6 으로 들어가 있고, 거기
-Counter-arguments (a)~(e) 가 보존돼 있다.
+[[mode-identifiability-unmeasured-lineage]] — **모드 좌표에서, 축퇴의 방향까지, 추정기로
+잰 논문은 하나도 없다** (2026-09-03 의 "13편 중 하나도 없다" 를 그 쪽이 좁힌 문장이고, 편수도 그 뒤 늘었다). 이 카드의 Evidence 는 그 논지의 §5·§6 으로 들어가 있고, 거기
+Counter-arguments (a)~(h) 가 보존돼 있다.

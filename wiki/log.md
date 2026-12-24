@@ -4193,3 +4193,11 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 뜻: 19호 `P1` 꼭짓점이 측정 상한 밖인 것은 세 셀 가운데 (b)(c) 둘 · 21호가 남긴 경쟁 설명 셋 가운데 빠졌던 '정렬 어긋남' · 4호가 잰 것은 `θ_AM` 이 아니라 재가압 뒤의 용량.
 - 인용과 표지: 인용 열하나 (요약본에 없는 앞머리 · 문장을 빼거나 생략 표시를 넣음) · 인쇄값과 그림에서 읽은 값의 표지 셋 · 번호와 셀 순서의 표시 넷 · 귀속 둘 · '가장 이르다' 다섯 곳에 '흡수 당시' 를 붙임 (뒤에 더 이른 편이 들어왔다).
 - 건드린 쪽: [[assb-contact-loss-vs-lampe]] · [[assb-lampe-contact-product-degeneracy]] · [[assb-li-in-reference-potential-window]] · [[assb-interphase-vs-contact-loss-attribution]] · [[composite-cathode-percolation-utilization]] · [[assb-tortuosity-factor-effective-conductivity-split]]. `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 22p 카드 — raw · 정본 RESULTS 와 끝까지 대조 (고침 41 · 판정은 `unverified` 그대로)
+- [[22p-physics-or-degeneracy]] — 요약본 · 정본 RESULTS · 철회 원장 · `mode-observability` 결과와 대조 약 500건, 고침 40. 무거운 셋:
+  가설의 부호 — 카드는 두 전극 오차가 '같은 부호' 로 묶인다고 적었는데 정본은 반대다 (한쪽 과대 · 다른 쪽 과소 · `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md` §6 · F33). 근거로 든 '동부호 결합 관찰됨' 도 정본의 표에서는 거의 나오지 않고, 이 가설에 쓰지 말라고 적혀 있다.
+  OCP 왜곡 문턱 '수 mV' → 5–10 mV 사이 (철회된 옛 문턱이 남아 있었다) · Schmitt 2022 의 네 값은 측정 곡선이 아니라 `γ_Si` 를 맞춘 blend 모델의 값.
+- 원자료를 저장소에 두지 않기로 한 세미나 관측 여섯은 대조할 수 없어 `unverified` 로 둔다 — 그 문장들에는 '미확인' 표지를 달았다.
+- 고치지 않고 남긴 것 (1저자 판단): Lin 의 `(1,1,1)` 방향을 '이 가설의 방향' 으로 읽는 63–82행의 해석은 정본의 부호로는 방향이 다르다 — 71행에 정정 자리만 가리켰다. `explored` 는 건드리지 않았다.
+- [[birkl-ocv-degradation-diagnostic]] — 같은 옛 문턱 문구 하나를 5–10 mV 로 고침.
