@@ -1,9 +1,9 @@
 ---
 title: Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기)
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [li2s-cathode, li2s-doping, stage0, s0-6, s0-7, paste-blocks, kgy, uma, qe, gpu, vc-relax, e1, g0]
-status: 준비 (12-23 · 결과 전) · 봉인 0ddb3b2d… · 계획 e41be446… · 상한 = 카드의 vc-relax ≤ 6 잡 안에서 vc-relax 10 GPU-h · UMA 6 시간 · ⏭ 사용자가 시작 줄을 붙인다
+status: ⏸ S0-6 (UMA) 끝 · 고르기에서 멈춤 (12-24 09:06 · 이긴 상에 전자 홀수인 구리 금속 · DFT 0 시간) · 봉인 0ddb3b2d… · 계획 e41be446… · 상한 = 카드의 vc-relax ≤ 6 잡 안에서 vc-relax 10 GPU-h · UMA 6 시간 · ⏭ 사용자가 올리기 줄을 붙인다 → 이긴 상 목록을 보고 결정
 confidence: medium
 verificationStatus: unverified
 explored: false

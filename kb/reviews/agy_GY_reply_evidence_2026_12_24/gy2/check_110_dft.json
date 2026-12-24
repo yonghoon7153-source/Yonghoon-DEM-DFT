@@ -1,0 +1,323 @@
+{
+  "LiC6|Li3Ag(110)_up_to_8pct": [
+    {
+      "nP": 9,
+      "nL": 5,
+      "area_A2": 144.1,
+      "aspect_P": 1.13,
+      "strain_pct": 6.03,
+      "eps_pct": [
+        -6.03,
+        5.77
+      ],
+      "2L_4pl": {
+        "atoms": 198,
+        "nelec": 1022,
+        "GB": 44.4
+      },
+      "3L_5pl": {
+        "atoms": 281,
+        "nelec": 1405,
+        "GB": 63.7
+      }
+    },
+    {
+      "nP": 9,
+      "nL": 5,
+      "area_A2": 144.1,
+      "aspect_P": 2.65,
+      "strain_pct": 6.03,
+      "eps_pct": [
+        -6.03,
+        5.77
+      ],
+      "2L_4pl": {
+        "atoms": 198,
+        "nelec": 1022,
+        "GB": 44.4
+      },
+      "3L_5pl": {
+        "atoms": 281,
+        "nelec": 1405,
+        "GB": 63.7
+      }
+    },
+    {
+      "nP": 7,
+      "nL": 4,
+      "area_A2": 112.1,
+      "aspect_P": 2.08,
+      "strain_pct": 6.95,
+      "eps_pct": [
+        -6.95,
+        3.85
+      ],
+      "2L_4pl": {
+        "atoms": 156,
+        "nelec": 808,
+        "GB": 31.6
+      },
+      "3L_5pl": {
+        "atoms": 221,
+        "nelec": 1109,
+        "GB": 43.3
+      }
+    }
+  ],
+  "LiC12|LiAg(110)_up_to_8pct": [
+    {
+      "nP": 9,
+      "nL": 10,
+      "area_A2": 144.1,
+      "aspect_P": 1.13,
+      "strain_pct": 4.31,
+      "eps_pct": [
+        -2.78,
+        4.31
+      ],
+      "2L_4pl": {
+        "atoms": 198,
+        "nelec": 1342,
+        "GB": 43.1
+      },
+      "3L_5pl": {
+        "atoms": 272,
+        "nelec": 1778,
+        "GB": 63.9
+      }
+    },
+    {
+      "nP": 8,
+      "nL": 9,
+      "area_A2": 128.1,
+      "aspect_P": 2.31,
+      "strain_pct": 4.42,
+      "eps_pct": [
+        -4.08,
+        4.42
+      ],
+      "2L_4pl": {
+        "atoms": 177,
+        "nelec": 1203,
+        "GB": 36.5
+      },
+      "3L_5pl": {
+        "atoms": 243,
+        "nelec": 1593,
+        "GB": 53.0
+      }
+    },
+    {
+      "nP": 7,
+      "nL": 8,
+      "area_A2": 112.1,
+      "aspect_P": 2.08,
+      "strain_pct": 6.01,
+      "eps_pct": [
+        -6.01,
+        4.9
+      ],
+      "2L_4pl": {
+        "atoms": 156,
+        "nelec": 1064,
+        "GB": 30.6
+      },
+      "3L_5pl": {
+        "atoms": 214,
+        "nelec": 1408,
+        "GB": 43.0
+      }
+    },
+    {
+      "nP": 8,
+      "nL": 10,
+      "area_A2": 128.1,
+      "aspect_P": 1.73,
+      "strain_pct": 6.02,
+      "eps_pct": [
+        -6.02,
+        -4.08
+      ],
+      "2L_4pl": {
+        "atoms": 185,
+        "nelec": 1291,
+        "GB": 37.5
+      },
+      "3L_5pl": {
+        "atoms": 253,
+        "nelec": 1703,
+        "GB": 53.8
+      }
+    },
+    {
+      "nP": 8,
+      "nL": 10,
+      "area_A2": 128.1,
+      "aspect_P": 1.8,
+      "strain_pct": 6.02,
+      "eps_pct": [
+        -6.02,
+        -4.08
+      ],
+      "2L_4pl": {
+        "atoms": 185,
+        "nelec": 1291,
+        "GB": 37.5
+      },
+      "3L_5pl": {
+        "atoms": 253,
+        "nelec": 1703,
+        "GB": 53.8
+      }
+    },
+    {
+      "nP": 9,
+      "nL": 10,
+      "area_A2": 144.1,
+      "aspect_P": 2.65,
+      "strain_pct": 6.84,
+      "eps_pct": [
+        -5.08,
+        6.84
+      ],
+      "2L_4pl": {
+        "atoms": 198,
+        "nelec": 1342,
+        "GB": 43.1
+      },
+      "3L_5pl": {
+        "atoms": 272,
+        "nelec": 1778,
+        "GB": 63.9
+      }
+    }
+  ],
+  "LiC6|Li(110)_up_to_8pct": [
+    {
+      "nP": 8,
+      "nL": 15,
+      "area_A2": 128.1,
+      "aspect_P": 1.73,
+      "strain_pct": 2.36,
+      "eps_pct": [
+        0.29,
+        2.36
+      ],
+      "2L_4pl": {
+        "atoms": 165,
+        "nelec": 591,
+        "GB": 37.6
+      },
+      "3L_5pl": {
+        "atoms": 236,
+        "nelec": 852,
+        "GB": 52.0
+      }
+    },
+    {
+      "nP": 8,
+      "nL": 15,
+      "area_A2": 128.1,
+      "aspect_P": 1.0,
+      "strain_pct": 2.36,
+      "eps_pct": [
+        0.29,
+        2.36
+      ],
+      "2L_4pl": {
+        "atoms": 165,
+        "nelec": 591,
+        "GB": 37.6
+      },
+      "3L_5pl": {
+        "atoms": 236,
+        "nelec": 852,
+        "GB": 52.0
+      }
+    },
+    {
+      "nP": 6,
+      "nL": 12,
+      "area_A2": 96.1,
+      "aspect_P": 1.32,
+      "strain_pct": 3.81,
+      "eps_pct": [
+        -3.81,
+        0.05
+      ],
+      "2L_4pl": {
+        "atoms": 127,
+        "nelec": 453,
+        "GB": 26.0
+      },
+      "3L_5pl": {
+        "atoms": 181,
+        "nelec": 651,
+        "GB": 35.2
+      }
+    },
+    {
+      "nP": 4,
+      "nL": 8,
+      "area_A2": 64.1,
+      "aspect_P": 1.15,
+      "strain_pct": 4.53,
+      "eps_pct": [
+        -4.53,
+        0.81
+      ],
+      "2L_4pl": {
+        "atoms": 85,
+        "nelec": 303,
+        "GB": 15.5
+      },
+      "3L_5pl": {
+        "atoms": 121,
+        "nelec": 435,
+        "GB": 20.5
+      }
+    },
+    {
+      "nP": 8,
+      "nL": 16,
+      "area_A2": 128.1,
+      "aspect_P": 2.31,
+      "strain_pct": 4.53,
+      "eps_pct": [
+        -4.53,
+        0.81
+      ],
+      "2L_4pl": {
+        "atoms": 169,
+        "nelec": 603,
+        "GB": 38.2
+      },
+      "3L_5pl": {
+        "atoms": 241,
+        "nelec": 867,
+        "GB": 52.9
+      }
+    },
+    {
+      "nP": 9,
+      "nL": 18,
+      "area_A2": 144.1,
+      "aspect_P": 2.65,
+      "strain_pct": 4.73,
+      "eps_pct": [
+        -4.73,
+        1.02
+      ],
+      "2L_4pl": {
+        "atoms": 190,
+        "nelec": 678,
+        "GB": 45.0
+      },
+      "3L_5pl": {
+        "atoms": 271,
+        "nelec": 975,
+        "GB": 62.9
+      }
+    }
+  ]
+}

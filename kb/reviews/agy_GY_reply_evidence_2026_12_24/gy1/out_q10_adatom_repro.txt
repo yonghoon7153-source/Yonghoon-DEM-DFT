@@ -1,0 +1,19 @@
+=== Q10 REPRODUCTION OF P0 DEFECTS IN adatom_diffusion.py ===
+
+[REPRO BUG 1 - P0] adatom_diffusion.py:196-200 discards relaxed substrate in site_*.xyz:
+  True relaxed site energy (saved in sites.json) : -0.1513 eV (u* = 0.275 A)
+  Written site_0.xyz energy (bare slab u=0!)     : +0.0000 eV (MISMATCH = +0.1513 eV!)
+  True NEB rel profile (7 img) : [0.0, 0.0949, 0.273, 0.3563, 0.273, 0.0949, 0.0] -> barrier = 0.3563 eV
+  Buggy NEB rel profile (7 img): [0.0, -0.0563, 0.1218, 0.205, 0.1218, -0.0563, 0.0] -> barrier = 0.2050 eV (ERROR = -0.1513 eV!)
+  Buggy NEB interior_min = -0.0563 eV => FALSE VALLEY FLAG = True!
+
+[REPRO BUG 2 - P0] adatom_diffusion.py:67-78,167 clusters by 2D xy distance ONLY:
+  Site 1 (surface/top-wall z=14.5 A) vs Site 2 (subsurface/bottom-wall z=11.8 A):
+  pbc_xy_dist = 0.071 A < cluster_tol (0.6 A) => MERGED INTO ONE SITE despite 3D dist = 2.701 A (dz = 2.70 A)!
+
+[REPRO BUG 3 - P0] adatom_diffusion.py:205-211 hop_pairs on 1-unique-site cell:
+  len(sites) = 1 => hop_pairs = [] (ZERO candidate hops; cannot represent periodic self-hop 0 -> 0 + a_1!)
+
+[REPRO BUG 4 - P1] adatom_diffusion.py:349,355 stage_drag ignores PBC/MIC:
+  posA=[0.2, 2.5], posB=[4.8, 2.5] in Lx=5.0 A cell:
+  True MIC distance = 0.40 A (midpoint at x=0.0/5.0 A), but stage_drag drags distance = 4.60 A through x=2.50 A (wrong side of cell)!

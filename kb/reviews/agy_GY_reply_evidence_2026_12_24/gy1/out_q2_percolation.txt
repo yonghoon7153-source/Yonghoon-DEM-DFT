@@ -1,0 +1,17 @@
+=== Q2 PROBE: 1D vs 2D PERCOLATION & HOMOLOGY BASIS INVARIANCE ===
+
+[Case A] Anisotropic (110) / interface trough (0.12 eV along a1, 0.35 eV across a2)
+  Homology exact: E_perc_1D = 0.120 eV (dir (1, 0)), E_perc_2D = 0.350 eV
+  Card 2D max rule reports: 0.350 eV (hides 0.12 eV 1D channel by +0.230 eV, 7723x slower @ 298 K)
+  Vs LiC6(0001) = 0.285 eV: 1D => alloy/gap FASTER by +0.165 eV; 2D max => SLOWER by -0.065 eV (ORDER FLIP!)
+
+[Case B] Diagonal <111> 1D channel on rectangular (110) cell: winding (1,1) at 0.10 eV, cross-hop at 0.34 eV
+  Homology exact  : E_perc_1D = 0.100 eV (dir (1, 1), rank=1), E_perc_2D = 0.340 eV (rank=2)
+  Naive axis check: E_a1 = 0.100 eV, E_a2 = 0.100 eV => FALSELY claims 2D max = 0.100 eV (error -0.240 eV!)
+
+[Case C] Same lattice as Case A under unimodular cell shear T=[[1,0],[1,1]] (det=1)
+  Homology exact  : E_perc_1D = 0.120 eV (dir (1, 1)), E_perc_2D = 0.350 eV [STRICTLY INVARIANT]
+  Naive axis check: E_a1 = 0.120 eV, E_a2 = 0.120 eV => naive 2D max jumps 0.350 -> 0.120 eV [BASIS-DEPENDENT BUG!]
+
+[Case D] 2-cell zig-zag glide channel (winding (2,0) at 0.14 eV, transverse (0,1) at 0.29 eV)
+  Homology exact  : E_perc_1D = 0.140 eV (dir (1, 0)), E_perc_2D = 0.290 eV

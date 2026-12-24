@@ -1,0 +1,1552 @@
+[0.01s] sandbox ready
+[16.41s] cells_check done
+[24.72s] matcher done
+[31.58s] memory/budget done
+[47.94s] mutation done
+[47.94s] q7/q3 done
+Wrote /tmp/gy_agy_probe_2/audit_gy2_report.json
+cells_check --check: {'rc': 0, 'stdout': '✅ 저장된 수 · 카드 = 다시 셈한 값', 'stderr': ''}
+cells_check --selftest rc: 0
+hnf_check: {
+  "n_max": 60,
+  "all_match_sigma1": true,
+  "all_unique": true,
+  "old_hnf2_missing_examples": {
+    "2": {
+      "sigma1": 3,
+      "old_raw_len": 3,
+      "old_unique_len": 2,
+      "missing": 1,
+      "duplicates": 1
+    },
+    "3": {
+      "sigma1": 4,
+      "old_raw_len": 4,
+      "old_unique_len": 2,
+      "missing": 2,
+      "duplicates": 2
+    },
+    "4": {
+      "sigma1": 7,
+      "old_raw_len": 7,
+      "old_unique_len": 4,
+      "missing": 3,
+      "duplicates": 3
+    },
+    "5": {
+      "sigma1": 6,
+      "old_raw_len": 6,
+      "old_unique_len": 2,
+      "missing": 4,
+      "duplicates": 4
+    },
+    "6": {
+      "sigma1": 12,
+      "old_raw_len": 12,
+      "old_unique_len": 6,
+      "missing": 6,
+      "duplicates": 6
+    },
+    "7": {
+      "sigma1": 8,
+      "old_raw_len": 8,
+      "old_unique_len": 2,
+      "missing": 6,
+      "duplicates": 6
+    },
+    "8": {
+      "sigma1": 15,
+      "old_raw_len": 15,
+      "old_unique_len": 6,
+      "missing": 9,
+      "duplicates": 9
+    },
+    "9": {
+      "sigma1": 13,
+      "old_raw_len": 13,
+      "old_unique_len": 5,
+      "missing": 8,
+      "duplicates": 8
+    },
+    "12": {
+      "sigma1": 28,
+      "old_raw_len": 28,
+      "old_unique_len": 12,
+      "missing": 16,
+      "duplicates": 16
+    },
+    "16": {
+      "sigma1": 31,
+      "old_raw_len": 31,
+      "old_unique_len": 10,
+      "missing": 21,
+      "duplicates": 21
+    },
+    "20": {
+      "sigma1": 42,
+      "old_raw_len": 42,
+      "old_unique_len": 14,
+      "missing": 28,
+      "duplicates": 28
+    }
+  },
+  "brute_force_gl2z_verified": true
+}
+lagrange_aspect_bugs: [
+  {
+    "pair": "LiC6|Li3Ag(110)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 521,
+    "alloy_max_leaked_aspect": 84.853,
+    "matched_cells_violating_max_aspect_2p6": [],
+    "n_matched_cells_violating_max_aspect": 0
+  },
+  {
+    "pair": "LiC6|Li3Ag(111)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 253,
+    "alloy_max_leaked_aspect": 51.962,
+    "matched_cells_violating_max_aspect_2p6": [],
+    "n_matched_cells_violating_max_aspect": 0
+  },
+  {
+    "pair": "LiC12|LiAg(110)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 482,
+    "alloy_max_leaked_aspect": 42.426,
+    "matched_cells_violating_max_aspect_2p6": [],
+    "n_matched_cells_violating_max_aspect": 0
+  },
+  {
+    "pair": "LiC12|LiAg(111)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 254,
+    "alloy_max_leaked_aspect": 51.962,
+    "matched_cells_violating_max_aspect_2p6": [],
+    "n_matched_cells_violating_max_aspect": 0
+  },
+  {
+    "pair": "LiC6|Li(110)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 503,
+    "alloy_max_leaked_aspect": 56.569,
+    "matched_cells_violating_max_aspect_2p6": [
+      {
+        "area": 160.128,
+        "strain": 1.684,
+        "len_A": [
+          21.5,
+          7.4478
+        ],
+        "aspect": 2.887
+      },
+      {
+        "area": 224.179,
+        "strain": 0.802,
+        "len_A": [
+          30.1,
+          7.4478
+        ],
+        "aspect": 4.041
+      },
+      {
+        "area": 240.192,
+        "strain": 2.328,
+        "len_A": [
+          32.4643,
+          7.4478
+        ],
+        "aspect": 4.359
+      },
+      {
+        "area": 256.205,
+        "strain": 2.36,
+        "len_A": [
+          29.7913,
+          8.6
+        ],
+        "aspect": 3.464
+      },
+      {
+        "area": 288.231,
+        "strain": 1.516,
+        "len_A": [
+          38.7,
+          7.4478
+        ],
+        "aspect": 5.196
+      }
+    ],
+    "n_matched_cells_violating_max_aspect": 8
+  },
+  {
+    "pair": "LiC6|Li(111)",
+    "partner_aspect_leaks": 36,
+    "partner_max_leaked_aspect": 17.321,
+    "alloy_aspect_leaks": 249,
+    "alloy_max_leaked_aspect": 51.962,
+    "matched_cells_violating_max_aspect_2p6": [
+      {
+        "area": 192.154,
+        "strain": 2.36,
+        "len_A": [
+          22.7535,
+          8.6
+        ],
+        "aspect": 2.646
+      },
+      {
+        "area": 256.205,
+        "strain": 2.36,
+        "len_A": [
+          29.7913,
+          8.6
+        ],
+        "aspect": 3.464
+      },
+      {
+        "area": 320.256,
+        "strain": 2.36,
+        "len_A": [
+          37.4865,
+          8.6
+        ],
+        "aspect": 4.359
+      }
+    ],
+    "n_matched_cells_violating_max_aspect": 3
+  }
+]
+uma_comparison: {
+  "LiC6|Li3Ag(110)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 208.2,
+        "strain_pct": 2.77,
+        "atoms": 400,
+        "alloy_planes": 5
+      },
+      {
+        "area_A2": 320.3,
+        "strain_pct": 1.23,
+        "atoms": 620,
+        "alloy_planes": 5
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 13,
+        "nL": 7,
+        "area_A2": 208.2,
+        "strain_pct": 2.77,
+        "eps_pct": [
+          -0.213,
+          2.766
+        ],
+        "aspect_P": 1.648,
+        "atoms_card_formula": 400,
+        "atoms_true": 400,
+        "alloy_planes": 5,
+        "orient": "mirror"
+      },
+      {
+        "nP": 20,
+        "nL": 11,
+        "area_A2": 320.3,
+        "strain_pct": 1.23,
+        "eps_pct": [
+          -0.819,
+          1.226
+        ],
+        "aspect_P": 1.443,
+        "atoms_card_formula": 620,
+        "atoms_true": 620,
+        "alloy_planes": 5,
+        "orient": "mirror"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 13,
+        "nL": 7,
+        "area_A2": 208.2,
+        "strain_pct": 2.77,
+        "eps_pct": [
+          -0.213,
+          2.766
+        ],
+        "aspect_P": 1.648,
+        "atoms_card_formula": 400,
+        "atoms_true": 400,
+        "alloy_planes": 5,
+        "orient": "mirror"
+      },
+      {
+        "nP": 20,
+        "nL": 11,
+        "area_A2": 320.3,
+        "strain_pct": 1.23,
+        "eps_pct": [
+          -0.819,
+          1.226
+        ],
+        "aspect_P": 1.443,
+        "atoms_card_formula": 620,
+        "atoms_true": 620,
+        "alloy_planes": 5,
+        "orient": "mirror"
+      }
+    ]
+  },
+  "LiC6|Li3Ag(111)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 208.2,
+        "strain_pct": 1.16,
+        "atoms": 392,
+        "alloy_planes": 11
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 13,
+        "nL": 12,
+        "area_A2": 208.2,
+        "strain_pct": 1.16,
+        "eps_pct": [
+          -1.164,
+          -1.164
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 392,
+        "atoms_true": 392,
+        "alloy_planes": 11,
+        "orient": "mirror"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 13,
+        "nL": 12,
+        "area_A2": 208.2,
+        "strain_pct": 1.16,
+        "eps_pct": [
+          -1.164,
+          -1.164
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 392,
+        "atoms_true": 392,
+        "alloy_planes": 11,
+        "orient": "mirror"
+      }
+    ]
+  },
+  "LiC12|LiAg(110)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 256.2,
+        "strain_pct": 2.07,
+        "atoms": 500,
+        "alloy_planes": 5
+      },
+      {
+        "area_A2": 288.2,
+        "strain_pct": 1.74,
+        "atoms": 560,
+        "alloy_planes": 5
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 16,
+        "nL": 18,
+        "area_A2": 256.2,
+        "strain_pct": 2.07,
+        "eps_pct": [
+          -1.873,
+          2.068
+        ],
+        "aspect_P": 1.258,
+        "atoms_card_formula": 500,
+        "atoms_true": 484,
+        "alloy_planes": 5,
+        "orient": "proper"
+      },
+      {
+        "nP": 18,
+        "nL": 20,
+        "area_A2": 288.2,
+        "strain_pct": 1.74,
+        "eps_pct": [
+          -0.32,
+          1.735
+        ],
+        "aspect_P": 1.323,
+        "atoms_card_formula": 560,
+        "atoms_true": 542,
+        "alloy_planes": 5,
+        "orient": "proper"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 16,
+        "nL": 18,
+        "area_A2": 256.2,
+        "strain_pct": 2.07,
+        "eps_pct": [
+          -1.873,
+          2.068
+        ],
+        "aspect_P": 1.258,
+        "atoms_card_formula": 500,
+        "atoms_true": 484,
+        "alloy_planes": 5,
+        "orient": "proper"
+      },
+      {
+        "nP": 18,
+        "nL": 20,
+        "area_A2": 288.2,
+        "strain_pct": 1.74,
+        "eps_pct": [
+          -0.32,
+          1.735
+        ],
+        "aspect_P": 1.323,
+        "atoms_card_formula": 560,
+        "atoms_true": 542,
+        "alloy_planes": 5,
+        "orient": "proper"
+      }
+    ]
+  },
+  "LiC12|LiAg(111)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 208.2,
+        "strain_pct": 0.17,
+        "atoms": 392,
+        "alloy_planes": 11
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 13,
+        "nL": 12,
+        "area_A2": 208.2,
+        "strain_pct": 0.17,
+        "eps_pct": [
+          -0.167,
+          -0.167
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 392,
+        "atoms_true": 379,
+        "alloy_planes": 11,
+        "orient": "mirror"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 13,
+        "nL": 12,
+        "area_A2": 208.2,
+        "strain_pct": 0.17,
+        "eps_pct": [
+          -0.167,
+          -0.167
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 392,
+        "atoms_true": 379,
+        "alloy_planes": 11,
+        "orient": "mirror"
+      }
+    ]
+  },
+  "LiC6|Li(110)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 128.1,
+        "strain_pct": 2.36,
+        "atoms": 235,
+        "alloy_planes": 5
+      },
+      {
+        "area_A2": 224.2,
+        "strain_pct": 0.8,
+        "atoms": 415,
+        "alloy_planes": 5
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 8,
+        "nL": 15,
+        "area_A2": 128.1,
+        "strain_pct": 2.36,
+        "eps_pct": [
+          0.292,
+          2.36
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 235,
+        "atoms_true": 235,
+        "alloy_planes": 5,
+        "orient": "proper"
+      },
+      {
+        "nP": 19,
+        "nL": 36,
+        "area_A2": 304.2,
+        "strain_pct": 1.18,
+        "eps_pct": [
+          0.406,
+          1.177
+        ],
+        "aspect_P": 2.36,
+        "atoms_card_formula": 560,
+        "atoms_true": 560,
+        "alloy_planes": 5,
+        "orient": "mirror"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 8,
+        "nL": 15,
+        "area_A2": 128.1,
+        "strain_pct": 2.36,
+        "eps_pct": [
+          0.292,
+          2.36
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 235,
+        "atoms_true": 235,
+        "alloy_planes": 5,
+        "orient": "proper"
+      },
+      {
+        "nP": 14,
+        "nL": 27,
+        "area_A2": 224.2,
+        "strain_pct": 0.8,
+        "eps_pct": [
+          -0.802,
+          0.613
+        ],
+        "aspect_P": 4.041,
+        "atoms_card_formula": 415,
+        "atoms_true": 415,
+        "alloy_planes": 5,
+        "orient": "proper"
+      }
+    ]
+  },
+  "LiC6|Li(111)": {
+    "cells_check_uma": [
+      {
+        "area_A2": 64.1,
+        "strain_pct": 2.36,
+        "atoms": 110,
+        "alloy_planes": 10
+      },
+      {
+        "area_A2": 144.1,
+        "strain_pct": 0.52,
+        "atoms": 250,
+        "alloy_planes": 10
+      }
+    ],
+    "exact_strict_aspect2p6": [
+      {
+        "nP": 4,
+        "nL": 3,
+        "area_A2": 64.0,
+        "strain_pct": 2.36,
+        "eps_pct": [
+          2.36,
+          2.36
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 110,
+        "atoms_true": 110,
+        "alloy_planes": 10,
+        "orient": "mirror"
+      },
+      {
+        "nP": 9,
+        "nL": 7,
+        "area_A2": 144.1,
+        "strain_pct": 0.52,
+        "eps_pct": [
+          0.515,
+          0.515
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 250,
+        "atoms_true": 250,
+        "alloy_planes": 10,
+        "orient": "mirror"
+      }
+    ],
+    "exact_no_aspect_cap": [
+      {
+        "nP": 4,
+        "nL": 3,
+        "area_A2": 64.0,
+        "strain_pct": 2.36,
+        "eps_pct": [
+          2.36,
+          2.36
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 110,
+        "atoms_true": 110,
+        "alloy_planes": 10,
+        "orient": "mirror"
+      },
+      {
+        "nP": 9,
+        "nL": 7,
+        "area_A2": 144.1,
+        "strain_pct": 0.52,
+        "eps_pct": [
+          0.515,
+          0.515
+        ],
+        "aspect_P": 1.0,
+        "atoms_card_formula": 250,
+        "atoms_true": 250,
+        "alloy_planes": 10,
+        "orient": "mirror"
+      }
+    ]
+  }
+}
+dft_small_search_under_22GB: {
+  "LiC6|Li3Ag(110)": [],
+  "LiC6|Li3Ag(111)": [
+    {
+      "nP": 1,
+      "nL": 1,
+      "area_A2": 16.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 8,
+      "atoms": 29,
+      "nelec": 137,
+      "V_A3": 502.2,
+      "gpu_est_GB": 3.6,
+      "orient": "mirror"
+    },
+    {
+      "nP": 2,
+      "nL": 2,
+      "area_A2": 32.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.732,
+      "npl_dft": 8,
+      "atoms": 57,
+      "nelec": 271,
+      "V_A3": 1004.8,
+      "gpu_est_GB": 7.7,
+      "orient": "proper"
+    },
+    {
+      "nP": 2,
+      "nL": 2,
+      "area_A2": 32.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.732,
+      "npl_dft": 8,
+      "atoms": 57,
+      "nelec": 271,
+      "V_A3": 1004.8,
+      "gpu_est_GB": 7.7,
+      "orient": "mirror"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 2.646,
+      "npl_dft": 8,
+      "atoms": 85,
+      "nelec": 405,
+      "V_A3": 1507.0,
+      "gpu_est_GB": 12.4,
+      "orient": "proper"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 8,
+      "atoms": 85,
+      "nelec": 405,
+      "V_A3": 1507.0,
+      "gpu_est_GB": 12.4,
+      "orient": "proper"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 2.646,
+      "npl_dft": 8,
+      "atoms": 85,
+      "nelec": 405,
+      "V_A3": 1507.0,
+      "gpu_est_GB": 12.4,
+      "orient": "mirror"
+    },
+    {
+      "nP": 4,
+      "nL": 4,
+      "area_A2": 64.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 8,
+      "atoms": 113,
+      "nelec": 539,
+      "V_A3": 2009.3,
+      "gpu_est_GB": 17.7,
+      "orient": "mirror"
+    },
+    {
+      "nP": 4,
+      "nL": 4,
+      "area_A2": 64.0,
+      "strain_pct": 5.04,
+      "eps_pct": [
+        -5.042,
+        -5.042
+      ],
+      "aspect_P": 1.155,
+      "npl_dft": 8,
+      "atoms": 113,
+      "nelec": 539,
+      "V_A3": 2009.3,
+      "gpu_est_GB": 17.7,
+      "orient": "proper"
+    }
+  ],
+  "LiC12|LiAg(110)": [],
+  "LiC12|LiAg(111)": [
+    {
+      "nP": 1,
+      "nL": 1,
+      "area_A2": 16.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 12,
+      "atoms": 32,
+      "nelec": 210,
+      "V_A3": 554.4,
+      "gpu_est_GB": 4.0,
+      "orient": "mirror"
+    },
+    {
+      "nP": 2,
+      "nL": 2,
+      "area_A2": 32.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.732,
+      "npl_dft": 12,
+      "atoms": 63,
+      "nelec": 417,
+      "V_A3": 1109.1,
+      "gpu_est_GB": 8.7,
+      "orient": "proper"
+    },
+    {
+      "nP": 2,
+      "nL": 2,
+      "area_A2": 32.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.732,
+      "npl_dft": 12,
+      "atoms": 63,
+      "nelec": 417,
+      "V_A3": 1109.1,
+      "gpu_est_GB": 8.7,
+      "orient": "mirror"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 2.646,
+      "npl_dft": 12,
+      "atoms": 94,
+      "nelec": 624,
+      "V_A3": 1663.4,
+      "gpu_est_GB": 14.0,
+      "orient": "mirror"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 2.646,
+      "npl_dft": 12,
+      "atoms": 94,
+      "nelec": 624,
+      "V_A3": 1663.4,
+      "gpu_est_GB": 14.0,
+      "orient": "mirror"
+    },
+    {
+      "nP": 3,
+      "nL": 3,
+      "area_A2": 48.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 12,
+      "atoms": 94,
+      "nelec": 624,
+      "V_A3": 1663.4,
+      "gpu_est_GB": 14.0,
+      "orient": "mirror"
+    },
+    {
+      "nP": 4,
+      "nL": 4,
+      "area_A2": 64.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 12,
+      "atoms": 125,
+      "nelec": 831,
+      "V_A3": 2217.8,
+      "gpu_est_GB": 20.1,
+      "orient": "mirror"
+    },
+    {
+      "nP": 4,
+      "nL": 4,
+      "area_A2": 64.0,
+      "strain_pct": 4.08,
+      "eps_pct": [
+        -4.083,
+        -4.083
+      ],
+      "aspect_P": 1.155,
+      "npl_dft": 12,
+      "atoms": 125,
+      "nelec": 831,
+      "V_A3": 2217.8,
+      "gpu_est_GB": 20.1,
+      "orient": "proper"
+    }
+  ],
+  "LiC6|Li(110)": [
+    {
+      "nP": 4,
+      "nL": 8,
+      "area_A2": 64.0,
+      "strain_pct": 4.53,
+      "eps_pct": [
+        -4.533,
+        0.812
+      ],
+      "aspect_P": 1.155,
+      "npl_dft": 5,
+      "atoms": 121,
+      "nelec": 435,
+      "V_A3": 2216.2,
+      "gpu_est_GB": 20.5,
+      "orient": "mirror"
+    },
+    {
+      "nP": 4,
+      "nL": 8,
+      "area_A2": 64.0,
+      "strain_pct": 4.53,
+      "eps_pct": [
+        -4.533,
+        0.812
+      ],
+      "aspect_P": 1.155,
+      "npl_dft": 5,
+      "atoms": 121,
+      "nelec": 435,
+      "V_A3": 2216.2,
+      "gpu_est_GB": 20.5,
+      "orient": "proper"
+    }
+  ],
+  "LiC6|Li(111)": [
+    {
+      "nP": 4,
+      "nL": 3,
+      "area_A2": 64.0,
+      "strain_pct": 2.36,
+      "eps_pct": [
+        2.36,
+        2.36
+      ],
+      "aspect_P": 1.0,
+      "npl_dft": 10,
+      "atoms": 111,
+      "nelec": 405,
+      "V_A3": 2165.6,
+      "gpu_est_GB": 19.1,
+      "orient": "mirror"
+    }
+  ]
+}
+memory_and_budget: {
+  "memory_ref_card_C128Li1_52_520": {
+    "nat": 129,
+    "nelec": 515,
+    "nbnd": 309,
+    "V_A3": 2359.4,
+    "model_GB": 17.5,
+    "cpu_est_GB": 20.1,
+    "gpu_gabia_GB": 23.2
+  },
+  "memory_ref_card_C128Li1_60_480_as_60_600": {
+    "nat": 129,
+    "nelec": 515,
+    "nbnd": 309,
+    "V_A3": 2359.4,
+    "model_GB": 21.7,
+    "cpu_est_GB": 25.0,
+    "gpu_gabia_GB": 28.7
+  },
+  "memory_ref_actual_hBN_graphene_52_520": {
+    "nat": 129,
+    "nelec": 515,
+    "nbnd": 309,
+    "dense": 100,
+    "V_A3": 2359.4,
+    "model_GB": 14.3,
+    "cpu_est_GB": 16.4,
+    "gpu_gabia_GB": 18.9
+  },
+  "memory_ref_actual_hBN_graphene_60_480": {
+    "nat": 129,
+    "nelec": 515,
+    "nbnd": 309,
+    "dense": 100,
+    "V_A3": 2359.4,
+    "model_GB": 13.4,
+    "cpu_est_GB": 15.4,
+    "gpu_gabia_GB": 17.7
+  },
+  "poisson_gap_sensitivity_LiC6_Li3Ag111_129at": {
+    "card_baseline (dz=0.95, gap=2.5)": {
+      "nat": 129,
+      "nelec": 651,
+      "nbnd": 390,
+      "V_A3": 2264.2,
+      "model_GB": 16.1,
+      "cpu_est_GB": 18.5,
+      "gpu_gabia_GB": 21.3
+    },
+    "elastic_nu0p34 (dz=0.972, gap=3.5)": {
+      "nat": 129,
+      "nelec": 651,
+      "nbnd": 390,
+      "V_A3": 2343.8,
+      "model_GB": 16.7,
+      "cpu_est_GB": 19.2,
+      "gpu_gabia_GB": 22.0
+    },
+    "vol_conserving (dz=1.025, gap=3.5)": {
+      "nat": 129,
+      "nelec": 651,
+      "nbnd": 390,
+      "V_A3": 2381.1,
+      "model_GB": 16.9,
+      "cpu_est_GB": 19.5,
+      "gpu_gabia_GB": 22.4
+    },
+    "vol_conserving_widegap (dz=1.025, gap=4.0)": {
+      "nat": 129,
+      "nelec": 651,
+      "nbnd": 390,
+      "V_A3": 2413.1,
+      "model_GB": 17.2,
+      "cpu_est_GB": 19.7,
+      "gpu_gabia_GB": 22.7
+    }
+  },
+  "odd_electron_dft_cells_count": 13,
+  "even_electron_dft_cells_count": 1,
+  "odd_electron_dft_cells": [
+    [
+      "graphite(0001) 4x4 \u00b7 3 sheets + Li",
+      97,
+      387
+    ],
+    [
+      "LiC12(0001) 2x2 \u00b7 3 sheets (one filled, one empty gallery) + Li",
+      77,
+      303
+    ],
+    [
+      "LiC6(0001) 2x2 \u00b7 4 sheets + Li",
+      109,
+      423
+    ],
+    [
+      "LiAg(110) 3x2 \u00b7 5 planes + Li",
+      61,
+      663
+    ],
+    [
+      "Li3Ag(111) 2x2 \u00b7 12 planes + Li",
+      49,
+      339
+    ],
+    [
+      "Li3Ag(110) 1x2 \u00b7 5 planes + Li",
+      41,
+      283
+    ],
+    [
+      "bulk LiAg 3x3x3 (one Li vacancy)",
+      53,
+      591
+    ],
+    [
+      "bulk Li3Ag primitive 3x3x3 (one Li vacancy)",
+      107,
+      753
+    ],
+    [
+      "bulk Li 3x3x3 (one vacancy)",
+      53,
+      159
+    ],
+    [
+      "LiC6 | Li3Ag(111) 2x2 \u00b7 2 sheets \u00b7 8 planes + Li",
+      85,
+      431
+    ],
+    [
+      "LiC6 | Li3Ag(111) 2x2 \u00b7 3 sheets \u00b7 12 planes + Li",
+      129,
+      651
+    ],
+    [
+      "LiC12 | LiAg(111) 2x2 \u00b7 3 sheets \u00b7 12 planes + Li",
+      125,
+      831
+    ],
+    [
+      "LiC6 2x2 | Li(111) r3xr3 \u00b7 3 sheets \u00b7 10 planes + Li",
+      111,
+      405
+    ]
+  ],
+  "k_grid_checks": {
+    "LiC6_2x2_b_invA": 0.8436,
+    "LiC6_2x2_nk_ceil_at_0p20": 5,
+    "LiC6_2x2_nk_round_at_0p20": 4,
+    "graphite_4x4_b_invA": 0.7355,
+    "graphite_4x4_nk_ceil_at_0p20": 4
+  },
+  "decision_card_sha256_match": true,
+  "decision_card_sha256_recorded": "68c95c4cb921e65313a2926f0d040bd190369c8fcf57ea9576dd9e4b195b7945",
+  "decision_card_sha256_actual": "68c95c4cb921e65313a2926f0d040bd190369c8fcf57ea9576dd9e4b195b7945",
+  "stage1_exact_sum": 87.1,
+  "stage1_reported": {
+    "start_grid": 21.6,
+    "hops": 19.5,
+    "md": 30.5,
+    "other_face_end_state": 12.5,
+    "registry_layer_strain_host": 3.0,
+    "total": 87.0
+  },
+  "stage1_omitted_2nd_carrier_md_h": 19.1,
+  "stage2_scf_steps_per_12h_saddle_relax": 4.8
+}
+mutation_tests: {
+  "mutation_tests": [
+    {
+      "mutation": "0_baseline_unmodified",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "1_prose_dft_strain_mutated_to_99p9",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "2_prose_silver_share_and_maxwell_mutated",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "3_prose_budget_mutated_to_999h",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "4_machine_checks_T_K_600_and_order_min_0p5",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "5_machine_checks_cost_cap_total_10_inconsistent",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "6_duplicate_json_key_in_card_from_cells_check",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "7_duplicate_json_key_in_cells_check_json",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "8_from_cells_check_stage1_mutated_88",
+      "rc": 1,
+      "caught": true,
+      "stdout": "\u26d4 \ub2e4\ub974\ub2e4:\n  \uce74\ub4dc/stage1_gpu_h_estimate 88.0 \u2260 87.0"
+    },
+    {
+      "mutation": "9_cells_check_json_dft_atom_mutated",
+      "rc": 1,
+      "caught": true,
+      "stdout": "\u26d4 \ub2e4\ub974\ub2e4:\n  /dft_cells[0]/atoms 999 \u2260 97"
+    },
+    {
+      "mutation": "10a_stored_0_mutated_to_False_in_cells_check_json",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    },
+    {
+      "mutation": "11_delete_strain_max_pct_in_card",
+      "rc": 1,
+      "caught": true,
+      "stdout": "\u26d4 \ub2e4\ub974\ub2e4:\n  \uce74\ub4dc\uc758 \ubcc0\ud615 \ud55c\ub3c4 (uma) \ub97c \ub118\ub294 \uc140\uc774 \uc788\ub2e4: 2.77 %\n  \uce74\ub4dc\uc758 \ubcc0\ud615 \ud55c\ub3c4 (dft_small) \ub97c \ub118\ub294 \uc140\uc774 \uc788\ub2e4: 5.04 %"
+    },
+    {
+      "mutation": "12_lower_strain_max_pct_uma_to_2p5",
+      "rc": 1,
+      "caught": true,
+      "stdout": "\u26d4 \ub2e4\ub974\ub2e4:\n  \uce74\ub4dc\uc758 \ubcc0\ud615 \ud55c\ub3c4 (uma) \ub97c \ub118\ub294 \uc140\uc774 \uc788\ub2e4: 2.77 %"
+    },
+    {
+      "mutation": "13_lower_gpu_est_max_GB_to_21p0",
+      "rc": 1,
+      "caught": true,
+      "stdout": "\u26d4 \ub2e4\ub974\ub2e4:\n  DFT \uc140\uc758 \uba54\ubaa8\ub9ac \uc5b4\ub9bc\uc774 \uce74\ub4dc\uc758 \uc0c1\ud55c\uc744 \ub118\ub294\ub2e4"
+    },
+    {
+      "mutation": "14_mutate_controls_metal_hops",
+      "rc": 0,
+      "caught": false,
+      "stdout": "\u2705 \uc800\uc7a5\ub41c \uc218 \u00b7 \uce74\ub4dc = \ub2e4\uc2dc \uc148\ud55c \uac12"
+    }
+  ],
+  "diff_bool_asymmetry": {
+    "diff(0, False)": [],
+    "diff(False, 0)": [],
+    "diff(1, True)": [],
+    "diff(True, 1)": []
+  }
+}
+q7_silver_fraction_and_hs: {
+  "V_C_A3_per_C": {
+    "graphite": 8.796,
+    "LiC12": 9.375,
+    "LiC6": 9.914
+  },
+  "V_AG_A3_per_Ag": {
+    "Ag": 17.051,
+    "LiAg": 31.855,
+    "Li9Ag4_gamma3": 55.089,
+    "Li3Ag": 65.659,
+    "Li10Ag3_gamma2": 75.563,
+    "Li12Ag_gamma1": 240.376
+  },
+  "card_table_reproduced": {
+    "1:9": {
+      "start": {
+        "f": 0.0197,
+        "maxwell": 1.06
+      },
+      "mid": {
+        "f": 0.034,
+        "maxwell": 1.106
+      },
+      "end": {
+        "f": 0.0643,
+        "maxwell": 1.206
+      }
+    },
+    "1:3": {
+      "start": {
+        "f": 0.0569,
+        "maxwell": 1.181
+      },
+      "mid": {
+        "f": 0.0956,
+        "maxwell": 1.317
+      },
+      "end": {
+        "f": 0.1708,
+        "maxwell": 1.618
+      }
+    },
+    "1:1": {
+      "start": {
+        "f": 0.1532,
+        "maxwell": 1.543
+      },
+      "mid": {
+        "f": 0.2407,
+        "maxwell": 1.951
+      },
+      "end": {
+        "f": 0.3819,
+        "maxwell": 2.854
+      }
+    }
+  },
+  "sensitivity_1to3": {
+    "card_baseline_CB1p9_noPVDF": {
+      "start": {
+        "f": 0.0569,
+        "maxwell": 1.18
+      },
+      "mid": {
+        "f": 0.0956,
+        "maxwell": 1.32
+      },
+      "end": {
+        "f": 0.1708,
+        "maxwell": 1.62
+      }
+    },
+    "CB1p8_5wtPVDF_park2025": {
+      "start": {
+        "f": 0.0514,
+        "maxwell": 1.16
+      },
+      "mid": {
+        "f": 0.0871,
+        "maxwell": 1.29
+      },
+      "end": {
+        "f": 0.1571,
+        "maxwell": 1.56
+      }
+    },
+    "CB1p9_no_C_expansion": {
+      "start": {
+        "f": 0.0569,
+        "maxwell": 1.18
+      },
+      "mid": {
+        "f": 0.1012,
+        "maxwell": 1.34
+      },
+      "end": {
+        "f": 0.1884,
+        "maxwell": 1.7
+      }
+    },
+    "graphite_2p267_10wtPVDF_spencerjolly2023": {
+      "start": {
+        "f": 0.0571,
+        "maxwell": 1.18
+      },
+      "mid": {
+        "f": 0.0968,
+        "maxwell": 1.32
+      },
+      "end": {
+        "f": 0.1739,
+        "maxwell": 1.63
+      }
+    },
+    "graphite_2p267_noPVDF": {
+      "start": {
+        "f": 0.0671,
+        "maxwell": 1.22
+      },
+      "mid": {
+        "f": 0.112,
+        "maxwell": 1.38
+      },
+      "end": {
+        "f": 0.1973,
+        "maxwell": 1.74
+      }
+    },
+    "gamma_phases_CB1p9_LiC6": {
+      "LiAg": {
+        "V_per_Ag_A3": 31.86,
+        "V_ratio_vs_Ag": 1.87,
+        "f_1to3": 0.0909,
+        "maxwell_1to3": 1.3
+      },
+      "Li9Ag4_gamma3": {
+        "V_per_Ag_A3": 55.09,
+        "V_ratio_vs_Ag": 3.23,
+        "f_1to3": 0.1474,
+        "maxwell_1to3": 1.52
+      },
+      "Li3Ag": {
+        "V_per_Ag_A3": 65.66,
+        "V_ratio_vs_Ag": 3.85,
+        "f_1to3": 0.1708,
+        "maxwell_1to3": 1.62
+      },
+      "Li10Ag3_gamma2": {
+        "V_per_Ag_A3": 75.56,
+        "V_ratio_vs_Ag": 4.43,
+        "f_1to3": 0.1916,
+        "maxwell_1to3": 1.71
+      },
+      "Li12Ag_gamma1": {
+        "V_per_Ag_A3": 240.38,
+        "V_ratio_vs_Ag": 14.1,
+        "f_1to3": 0.4299,
+        "maxwell_1to3": 3.26
+      }
+    },
+    "porous_29pct_electrode_vol_share_start": 0.0382
+  },
+  "HS_bounds_divergence_at_f_0p171": [
+    {
+      "dQ_eV": 0.05,
+      "R_kalloy_over_kC": 7.0,
+      "HS_lower": 1.386,
+      "HS_upper": 1.8,
+      "upper_over_lower": 1.3,
+      "asymptote_2f_over_3mf_times_R": 0.8
+    },
+    {
+      "dQ_eV": 0.1,
+      "R_kalloy_over_kC": 49.0,
+      "HS_lower": 1.575,
+      "HS_upper": 6.8,
+      "upper_over_lower": 4.3,
+      "asymptote_2f_over_3mf_times_R": 5.9
+    },
+    {
+      "dQ_eV": 0.15,
+      "R_kalloy_over_kC": 343.2,
+      "HS_lower": 1.611,
+      "HS_upper": 42.4,
+      "upper_over_lower": 26.3,
+      "asymptote_2f_over_3mf_times_R": 41.4
+    },
+    {
+      "dQ_eV": 0.2,
+      "R_kalloy_over_kC": 2402.7,
+      "HS_lower": 1.617,
+      "HS_upper": 291.0,
+      "upper_over_lower": 180.0,
+      "asymptote_2f_over_3mf_times_R": 290.1
+    },
+    {
+      "dQ_eV": 0.3,
+      "R_kalloy_over_kC": 117774.1,
+      "HS_lower": 1.618,
+      "HS_upper": 14221.4,
+      "upper_over_lower": 8789.8,
+      "asymptote_2f_over_3mf_times_R": 14220.5
+    },
+    {
+      "dQ_eV": 0.4,
+      "R_kalloy_over_kC": 5772973.2,
+      "HS_lower": 1.618,
+      "HS_upper": 697051.2,
+      "upper_over_lower": 430820.7,
+      "asymptote_2f_over_3mf_times_R": 697050.3
+    }
+  ],
+  "park2025_GITT_ceiling_cm2_s": 5.5003948332559046e-09,
+  "park2025_GITT_check": {
+    "C_only": {
+      "D_cm2_s": 4.45e-10,
+      "ratio_vs_C": 1.0,
+      "L2_over_D_s": 1164.9,
+      "tau_over_L2_D": 0.103,
+      "D_over_GITT_ceiling": 0.081
+    },
+    "Ag_200nm": {
+      "D_cm2_s": 1.59e-09,
+      "ratio_vs_C": 3.57,
+      "L2_over_D_s": 326.0,
+      "tau_over_L2_D": 0.368,
+      "D_over_GITT_ceiling": 0.289
+    },
+    "Ag_50nm": {
+      "D_cm2_s": 3.14e-09,
+      "ratio_vs_C": 7.06,
+      "L2_over_D_s": 165.1,
+      "tau_over_L2_D": 0.727,
+      "D_over_GITT_ceiling": 0.571
+    }
+  }
+}
+q3_phase_thermodynamics: {
+  "mp_ag_profile_raw": [
+    {
+      "mu_Li_eV": -1.9089,
+      "dmu_Li_eV": 0.0,
+      "evolution_Li": 3.0,
+      "reaction": "Ag + 3 Li -> Li3Ag",
+      "V_vs_Li": 0.0
+    },
+    {
+      "mu_Li_eV": -1.9809,
+      "dmu_Li_eV": -0.072,
+      "evolution_Li": 1.6,
+      "reaction": "Ag + 1.6 Li -> 0.2 Li8Ag5",
+      "V_vs_Li": 0.072
+    },
+    {
+      "mu_Li_eV": -2.0485,
+      "dmu_Li_eV": -0.1396,
+      "evolution_Li": 1.0,
+      "reaction": "Ag + Li -> LiAg",
+      "V_vs_Li": 0.14
+    },
+    {
+      "mu_Li_eV": -2.2783,
+      "dmu_Li_eV": -0.3694,
+      "evolution_Li": 0.3333,
+      "reaction": "Ag + 0.3333 Li -> 0.3333 LiAg3",
+      "V_vs_Li": 0.369
+    },
+    {
+      "mu_Li_eV": -2.5008,
+      "dmu_Li_eV": -0.5919,
+      "evolution_Li": -0.0,
+      "reaction": "Ag -> Ag",
+      "V_vs_Li": 0.592
+    }
+  ],
+  "mp_phase_windows_V": [
+    {
+      "phase": "Ag (fcc)",
+      "x_Li_per_Ag": 0.0,
+      "V_min": 0.5919,
+      "V_max": null
+    },
+    {
+      "phase": "LiAg3",
+      "x_Li_per_Ag": 0.3333,
+      "V_min": 0.3694,
+      "V_max": 0.5919
+    },
+    {
+      "phase": "LiAg (B2)",
+      "x_Li_per_Ag": 1.0,
+      "V_min": 0.1396,
+      "V_max": 0.3694
+    },
+    {
+      "phase": "Li8Ag5 (gamma-brass)",
+      "x_Li_per_Ag": 1.6,
+      "V_min": 0.072,
+      "V_max": 0.1396
+    },
+    {
+      "phase": "Li3Ag (D03)",
+      "x_Li_per_Ag": 3.0,
+      "V_min": 0.0,
+      "V_max": 0.072
+    }
+  ],
+  "liag_metastability_in_mid_window": {
+    "LiAg_to_Li8Ag5_at_0p072V_eV_per_Li": -0.0676,
+    "LiAg_to_Li8Ag5_at_0p105V_eV_per_Li": -0.0346,
+    "LiAg_to_Li8Ag5_at_0p140V_eV_per_Li": 0.0004,
+    "LiAg_to_Li3Ag_avg_voltage_V": 0.0923
+  }
+}

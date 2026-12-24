@@ -19696,6 +19696,116 @@
         }
       ],
       "_note": "proposed — 사용자 비준 대기. 고를 거리 셋 (할지 · 이완 규칙 · 반박) 은 카드 §9."
+    },
+    {
+      "id": "D-2026-12-24-zn-binder-cluster-amend1",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend1_step2_order",
+      "amends": [
+        "D-2026-12-23-zn-binder-cluster"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 분리막의 바인더 토막 (PAA 사슬 1–4 · 산 · 가운데 –COO⁻) 홀로 · [Zn(H₂O)₅] 와 · I₃⁻ 와 — 2 단계부터의 시작 구조와 고르는 차례"
+        ],
+        "tasks": [
+          "ligand_exchange_free_energy",
+          "stepwise_desolvation_energy",
+          "electrostatic_potential_map",
+          "iodine_species_binding_energy"
+        ],
+        "methods": [
+          "GFN2-xTB (COSMO 물) 이완 → 점수 (g-xTB 기체 + GFN2 의 물 효과) → r2SCAN-3c · SMD 단일점 → 이완 → 진동 (ORCA 6.1.1)"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 1 (2 단계 결과 전): 1 단계가 기준 밖인 채로 2 단계를 연다 · 시작 수와 고르는 차례 · 줄여도 되는지 확인 · 사슬 길이 · I₃⁻ 시작 · 전하가 다른 비교의 문턱 · Zn 반지름 확인 · 상한 3 주",
+      "statement": "글 전문은 계획 문서 kb/projects/zn_step2_plan_and_cost_2026_12_24.md §3 이고, 여기 적은 것이 요지다. 보고량 · 계산 수준 · 그 밖의 판정 규칙은 카드 그대로다. ⓪ 1 단계의 문헌 시험이 기준을 벗어난 채 (교환 ΔE −0.592 eV · 기준 −0.44 ± 0.10 · 까닭 = 프로그램마다 연속 용매 셈법이 다름) 2 단계를 연다 (카드 §4 '차이를 적은 채 계속할지 사용자가 정한다'). ① 시작 수: 묶음마다 토막과 I₃⁻ 종 120 · Zn 이 붙은 종 480 (묶음 둘 · 카드의 두 배 규칙은 그대로). GFN2-xTB 로 COSMO 물에서 이완하고 (바퀴 상한 600) 결합이 바뀐 것과 겹치는 것을 지운 뒤, 묶음마다 점수가 낮은 24 개를 넘긴다. 점수 = g-xTB 기체 + (GFN2 CPCM-X 물 − GFN2 기체) — machine.score_check 의 확인을 넘을 때만 쓰고, 못 넘으면 이완 에너지로 줄을 세운다. 넘긴 구조를 r2SCAN-3c · SMD 단일점으로 다시 세워 묶음마다 그 최저에서 0.15 eV 안을 적어도 둘 · 많아야 넷 이완하고, 진동은 묶음마다 최저와 0.05 eV 안의 둘째까지 한다. ② 줄여도 되는지 먼저 본다: 여덟 종 (사슬 1 의 여섯 종 · 주 숫자의 종 [Zn(H₂O)₅ · 가운데 –COO⁻ 토막 (n 3)]⁺ · 맨 –COO⁻ 토막 (n 3)) 은 카드의 고르기 (xTB 순위로 묶음마다 넷) 도 같이 하고, 줄인 고르기의 최저 G 가 0.02 eV 넘게 높은 종이 하나라도 있으면 줄이지 않는다. ③ 사슬 길이: n 1 · 2 · 3 을 라세모 하나로 먼저 내고, 2 → 3 의 변화가 셋 (ΔG_ex · 바인더 차 · I₃⁻ 결합) 다 0.05 eV 안이면 n 3 으로 굳힌다. 하나라도 넘으면 n 4 를 더해 카드의 원래 규칙으로 정한다. n 4 를 안 냈으면 'n 2 → 3 의 변화가 문턱 안이다' 로만 쓴다. ④ I₃⁻ 종은 곧은 I₃⁻ 를 닿는 거리에 난수로 놓고 토막과 함께 이완한다. DFT 이완에서 5 Å 밖으로 떠나면 '이 자리에는 붙지 않는다' 로 적는다. I₂ 도 같다. ⑤ 전하가 다른 작용기끼리 순서를 말하는 문턱을 0.05 → 0.10 eV 로 넓히고, –COO⁻ 를 δ 만큼 옮긴 값에도 같은 문턱을 쓴다 (δ = −0.38 eV → –COO⁻ 가 중성 바인더보다 세다는 말은 받은 값의 차가 0.48 eV 를 넘을 때만). ⑥ 3 단계의 교환 에너지와 4 단계의 단계별 값은 마지막 구조에서 연속 용매의 Zn 반지름을 2.10 → 1.39 Å 로 바꾼 단일점 차를 함께 내고, 바인더 사이의 차가 부호를 바꾸거나 문턱을 넘나들면 '가르지 못한다' 로 적는다. 상한: hit2 와 kgy 의 CPU 를 같이 써서 3 주 — 넘을 것 같으면 멈추고 묻는다. 이 항목이 active 가 되기 전에는 2 단계를 시작하지 않는다 (러너 tools/zn/zn_funnel.py 가 이 원장의 machine.rule 을 대조한다).",
+      "rationale": "카드의 시작 12 개로는 두 묶음의 최저가 45–63 % 에서 0.05 eV 넘게 어긋났고 (사슬 3 토막 240 개로 잰 것), 카드대로 다 이완하면 hit2 한 대로 58 일이라 (가운데 어림) 단일점으로 먼저 세우고 낮은 것만 이완한다 — 줄이면 22–37 일이고 kgy 의 CPU 를 같이 쓰면 더 짧다. 이 차례는 이 방법을 만든 쪽의 프로그램 CENSO 와 같은 꼴이고, 우리 계에서 되는지는 ② 로 확인한다. ALPB 물은 I₃⁻ 를 수소에 (1.96 Å), –COO⁻ 를 옆 –COOH 의 탄소에 (1.8–2.1 Å) 잘못 붙였고 COSMO 물에서는 둘 다 사라졌다 (같은 시작 16 개씩). GFN2 의 에너지 차례는 주 숫자의 종에서 DFT 와의 차가 표준편차 0.11 eV 였다 (구조 14 개 · 새 점수 0.04). 전하가 다른 비교의 문턱을 넓히는 것은 같은 구조의 교환 에너지가 프로그램 둘에서 0.09 eV 달랐기 때문이다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "바인더의 보고량은 0 건. 본 것: 0 · 1 단계의 값 (물 · 프로판산 이온 · 아세트산 이온) · 같은 종 안에서 모양끼리 견준 단일점 (사슬 1 의 Zn 종 21 개 · 주 숫자의 종 14 개 · r2SCAN-3c 를 PySCF 로) — 새 점수는 이 35 개와 산의 꼴 넷을 보고 골랐으므로 처음 보는 구조로 다시 확인한다 (machine.score_check).",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "rule": {
+          "starts": {
+            "L": 120,
+            "ZnL": 480,
+            "I3L": 120
+          },
+          "pass": 24,
+          "sp_window_eV": 0.15,
+          "opt_min": 2,
+          "opt_max": 4,
+          "freq_window_eV": 0.05,
+          "freq_max": 2,
+          "card_top": 4,
+          "check_eV": 0.02,
+          "width_eV": 0.05,
+          "push_A": 0.3
+        },
+        "start_search": {
+          "tool": "tools/zn/zn_search.py",
+          "relax": "GFN2-xTB · --opt tight · --cosmo water · --cycles 600",
+          "program": "xtb 6.7.1 (26dd68d · g-xTB 포함 판) · grimme-lab/g-xtb 의 xtb-6.7.1-gxtb-140526-linux-x86_64.tar.xz · sha256 cdfb81164f8d3300fc451dbbf2414528b533e71f7a30ec824b564cd30d6d9e5c"
+        },
+        "score_check": {
+          "정한_때": "2026-12-23 23:21 UTC — DFT 값 0 건일 때",
+          "구조": "주 숫자의 종에서 처음 보는 모양 21 개",
+          "넘어야_할_것": [
+            "점수와 DFT 의 차의 표준편차 ≤ 0.07 eV 이고 GFN2 · ALPB 이완 에너지의 것보다 작다",
+            "구조 35 개 전부에서 점수로 낮은 넷 가운데 하나가 DFT 최저의 0.03 eV 안에 든다"
+          ],
+          "못_넘으면": "이완 에너지 (GFN2 · COSMO 물) 로 줄을 세운다"
+        },
+        "cap": "3 주 (hit2 + kgy CPU)"
+      },
+      "depends_on": [
+        "D-2026-12-23-zn-binder-cluster"
+      ],
+      "evidence": [
+        "kb/projects/zn_step2_plan_and_cost_2026_12_24.md",
+        "kb/projects/zn_battery_mof808_paa_track_2026_12_21.md",
+        "tools/zn/zn_search.py",
+        "tools/zn/zn_funnel.py",
+        "tools/zn/zn_cost.py",
+        "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/SHA256SUMS",
+        "db/raw/zn_nwchem_check_2026_12_23/README.txt",
+        "db/raw/zn_pyscf_check_2026_12_24/README.txt",
+        "db/raw/zn_start_search_trial_2026_12_24/README.txt"
+      ],
+      "reopen_criteria": [
+        "우리 도구의 셈이 틀린 것이 드러난다",
+        "② 의 확인에서 줄이면 안 된다고 나온다 (그때 고르는 길은 이 항목에 적힌 대로)",
+        "2 단계의 DFT 값을 본 뒤에 시작 수 · 창 · 문턱을 결과에 맞춰 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (실험 · 원고 · 사용자 확인 2026-12-21) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다 (CEI · [혁주] · Li₂S 양극 도핑과 같은 꼴)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-24",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-24",
+          "state": "proposed",
+          "by": "claude",
+          "note": "1 단계가 끝난 뒤 사용자에게 묻는 셋 (2 단계를 여는가 · 개정 1 · 상한 3 주) 을 한 항목으로 냄 · 2 단계 계산 0 건 · 비준 전에 돌리는 것 없음 (러너가 거부한다)"
+        }
+      ]
     }
   ]
 }

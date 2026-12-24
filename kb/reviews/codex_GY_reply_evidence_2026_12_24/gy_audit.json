@@ -1,0 +1,177 @@
+{
+  "01_hnf": {
+    "old3_unique": 2,
+    "new3": [
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    "count_and_uniqueness_to": 60,
+    "brute_to": 10,
+    "bases": 31960
+  },
+  "02_count": {
+    "if_one_filled_gallery": {
+      "LiC12|LiAg(110)": {
+        "nP": 16,
+        "reported": 500,
+        "one_gallery_host": 484
+      },
+      "LiC12|LiAg(111)": {
+        "nP": 13,
+        "reported": 392,
+        "one_gallery_host": 379
+      }
+    },
+    "I3_outer_C_large": 78,
+    "I3_outer_C_small": 24,
+    "I3_planes": [
+      11,
+      12
+    ]
+  },
+  "03_history_not_a_new_test": {
+    "end_vs_min": [
+      0.2866,
+      0.3088
+    ],
+    "errors": [
+      0.0456,
+      0.0678
+    ],
+    "passes": [
+      true,
+      false
+    ],
+    "old_vgcf": {
+      "Li_in_gallery_1L1L": {
+        "Ea_forward_eV": 0.356724
+      },
+      "Li_in_gallery_2L2L": {
+        "Ea_forward_eV": 0.147314
+      },
+      "Li_on_graphene_2L": {
+        "Ea_forward_eV": 0.284807
+      }
+    }
+  },
+  "04_MIC": {
+    "returned": 5.607174,
+    "enumerated": 3.798631,
+    "shift": [
+      1,
+      0
+    ],
+    "cutoff": 4
+  },
+  "05_volume_HS": {
+    "verified_scenarios": 9,
+    "one_to_three": {
+      "start": {
+        "alloy_volume_share": 0.057,
+        "separated_silver_factor": 1.18
+      },
+      "mid": {
+        "alloy_volume_share": 0.096,
+        "separated_silver_factor": 1.32
+      },
+      "end": {
+        "alloy_volume_share": 0.171,
+        "separated_silver_factor": 1.62
+      }
+    },
+    "synthetic_cubic_noncontact": {
+      "f": 0.143424,
+      "lower_bound": 5.75943,
+      "Maxwell": 1.50232,
+      "HS_3D": [
+        1.50231,
+        100417.66743
+      ]
+    },
+    "nan_returned": true,
+    "f0_extreme_contrast": [
+      1e-20,
+      0.0
+    ]
+  },
+  "06_synthetic_not_material_data": {
+    "rows_phi_mV_deltaQ_meV_deltaEm_meV": [
+      [
+        0,
+        -250,
+        -120
+      ],
+      [
+        20,
+        -250,
+        null
+      ],
+      [
+        40,
+        -290,
+        130
+      ],
+      [
+        60,
+        -330,
+        null
+      ],
+      [
+        72,
+        -330,
+        -120
+      ]
+    ],
+    "grand_energy_meV": {
+      "-1": 120,
+      "0": 0,
+      "1": 100,
+      "2": -40
+    },
+    "alternative_paths_meV": {
+      "toy_model": [
+        300,
+        320
+      ],
+      "toy_reference": [
+        310,
+        140
+      ]
+    }
+  },
+  "07_synthetic_cycles": {
+    "diagonal_rank": 1,
+    "two_diagonals_rank": 2,
+    "two_diagonals_index": 2,
+    "unconnected_xy_max_rank": 1
+  },
+  "08_partial_check": {
+    "unchanged_check_for_mutated_synthetic_prose_order_and_stage2_cap": true
+  },
+  "09_budget_and_window": {
+    "if_all_four_relax_and_three_extra_scf_h": 180.5,
+    "stage2_cap_h": 180,
+    "poisson_one_and_95_eV": [
+      0.23811,
+      0.20029
+    ]
+  }
+}

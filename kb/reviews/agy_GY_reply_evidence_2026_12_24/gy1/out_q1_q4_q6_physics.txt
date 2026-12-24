@@ -1,0 +1,63 @@
+=== Q1: THERMODYNAMICS, FERMI-DIRAC SATURATION, COVERAGE & HOST RULE ===
+
+[Q1.1] Extra-Li: E_f(phi=0.105V)=0.6050, E_m=0.2800, Q=E_f+E_m=0.8850 == E_perc-E_host-E_bcc+e*phi=0.8850 (diff=0.0e+00)
+[Q1.1] Vacancy : E_f(phi=0.105V)=0.3950, E_m=0.1000, Q=E_f+E_m=0.4950 == E_perc+E_bcc-E_host-e*phi=0.4950 (diff=1.0e-14)
+
+[Q1.2] Lithiophilic trap anti-correlation (E_m vs Q opposite signs):
+  Clean C6 : E_f = 0.50 eV, E_m = 0.28 eV => Q = 0.78 eV
+  Trap Gap : E_f = 0.10 eV, E_m = 0.38 eV => Q = 0.48 eV
+  Delta(Gap - C6): Delta_E_m = +0.10 eV (Gap SLOWER), Delta_Q = -0.30 eV (Gap FASTER!)
+
+[Q1.3] Dilute Boltzmann exp(-E_f/kT) vs Fermi-Dirac 1/(1+exp(E_f/kT)) at 298.15 K:
+  E_f = +0.30 eV : c_Boltz = 8.491e-06, c_FD = 8.491e-06, ratio = 1.00x (dQ_err = +0.0 meV)
+  E_f = +0.10 eV : c_Boltz = 0.0204, c_FD = 0.01999, ratio = 1.02x (dQ_err = +0.5 meV)
+  E_f = +0.05 eV : c_Boltz = 0.1428, c_FD = 0.125, ratio = 1.14x (dQ_err = +3.4 meV)
+  E_f = +0.00 eV : c_Boltz = 1, c_FD = 0.5, ratio = 2.00x (dQ_err = +17.8 meV)
+  E_f = -0.05 eV : c_Boltz = 7.001, c_FD = 0.875, ratio = 8.00x (dQ_err = +53.4 meV)
+
+[Q1.4] Host rule max_li_changes=3 coverage & monolayer mismatch:
+  DFT 2x2 LiC6|Li3Ag(111): area= 64.1 A^2, 3 Li => d_sigma=0.0468 Li/A^2, max ML fraction = 3/4 = 75.0%
+  UMA LiC6|Li3Ag(111)    : area=208.2 A^2, 3 Li => d_sigma=0.0144 Li/A^2, max ML fraction = 3/13 = 23.1%
+  UMA LiC12|LiAg(110)    : area=256.2 A^2, 3 Li => d_sigma=0.0117 Li/A^2, max ML fraction = 3/16 = 18.8%
+
+=== Q4: STRAIN, ELASTIC ENERGY, POLAR (111) STACKING & RESIDUAL FORCE ===
+
+[Q4.1] D03 Li3Ag (Fm-3m) (111) atomic plane stacking (x+y+z mod 1):
+  h = 0.00: 4 atoms -> ['Ag'] (4 Ag, 0 Li) [100% PURE ELEMENT PLANE]
+  h = 0.25: 4 atoms -> ['Li'] (0 Ag, 4 Li) [100% PURE ELEMENT PLANE]
+  h = 0.50: 4 atoms -> ['Li'] (0 Ag, 4 Li) [100% PURE ELEMENT PLANE]
+  h = 0.75: 4 atoms -> ['Li'] (0 Ag, 4 Li) [100% PURE ELEMENT PLANE]
+  => 4-plane polar repeat [Ag, Li, Li, Li]! UMA 11-plane slab is NON-STOICHIOMETRIC (11 % 4 = 3); DFT 12-plane slab is POLAR!
+
+[Q4.1b] B2 LiAg (Pm-3m) (111) stacking: h=0.0 -> 100% Ag; h=0.5 -> 100% Li (2-plane polar repeat).
+  => UMA 11-plane slab is NON-STOICHIOMETRIC (Li6Ag5 or Li5Ag6); DFT 12-plane slab is POLAR!
+
+[Q4.2] Biaxial strain elastic & p*dV estimates for small DFT interface cells:
+  LiC6|Li3Ag(111) 3L/12P: eps=-5.04% -> dA/A=-9.83%, eps_zz=+4.96%
+    M~75 GPa -> sigma_||~-3.76 GPa, |p_eff|~2.51 GPa
+    Elastic E: 19.4 meV/at (0.93 eV/slab); |p*dV_m(3-7 A^3)|~0.047-0.110 eV; |p*Omega|~0.26 eV
+  LiC12|LiAg(111) 3L/12P: eps=-4.08% -> dA/A=-7.99%, eps_zz=+4.39%
+    M~108 GPa -> sigma_||~-4.39 GPa, |p_eff|~2.93 GPa
+    Elastic E: 17.8 meV/at (0.86 eV/slab); |p*dV_m(3-7 A^3)|~0.055-0.128 eV; |p*Omega|~0.29 eV
+  LiC6|Li(111)    3L/10P: eps=+2.36% -> dA/A=+4.78%, eps_zz=-2.66%
+    M~17 GPa -> sigma_||~+0.41 GPa, |p_eff|~0.27 GPa
+    Elastic E: 1.2 meV/at (0.04 eV/slab); |p*dV_m(3-7 A^3)|~0.005-0.012 eV; |p*Omega|~0.03 eV
+
+[Q4.3] Residual DFT force gate (fmax = 0.15 eV/A) relaxation energy scale:
+  N_eff= 1 atoms at F_rms=0.15 eV/A (k=1.5 eV/A^2) => dE_relax ~ 0.007 eV
+  N_eff=10 atoms at F_rms=0.10 eV/A (k=1.5 eV/A^2) => dE_relax ~ 0.033 eV
+  N_eff=20 atoms at F_rms=0.08 eV/A (k=1.5 eV/A^2) => dE_relax ~ 0.043 eV
+
+=== Q6: D3(BJ) BIAS (FREE SURFACE vs GAP), ERROR PROPAGATION, 400 K PREMELTING ===
+
+[Q6.1] Analytical Grimme PBE-D3(BJ) pair-energy difference (Li in LiC6|Li3Ag gap vs free LiC6 surface):
+  C6(Li)=15.0 a.u.: E_D3(free C6) = -0.180 eV, extra E_D3(alloy wall in gap) = -0.107 eV (total gap = -0.287 eV)
+  C6(Li)=30.0 a.u.: E_D3(free C6) = -0.254 eV, extra E_D3(alloy wall in gap) = -0.183 eV (total gap = -0.437 eV)
+  C6(Li)=60.0 a.u.: E_D3(free C6) = -0.360 eV, extra E_D3(alloy wall in gap) = -0.323 eV (total gap = -0.683 eV)
+  => Dropping D3 (4th sign-rule line 'PBE without D3') selectively penalizes the GAP relative to FREE SURFACE by +0.10 to +0.25 eV in E_f and Q!
+
+[Q6.2] Propagated difference uncertainty sqrt(2*(s_uma^2 + s_grid^2 + s_layer^2 + s_strain^2 + s_k^2)):
+  At s_uma = 0.05 eV (no DFT relax): sigma_diff = 0.098 eV (vs order_min = 0.100 eV -> ~1.0 sigma!)
+  At s_uma = 0.10 eV (edge of stop): sigma_diff = 0.157 eV (EXCEEDS order_min = 0.100 eV!)
+
+[Q6.3] MD T = 400 K vs bulk Li T_m = 453.65 K => T/T_m = 0.882 (surface premelting regime 0.75-0.85 T_m = 340-386 K!)

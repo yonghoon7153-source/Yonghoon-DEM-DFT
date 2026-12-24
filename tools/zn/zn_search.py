@@ -2,22 +2,22 @@
 """zn_search.py — Zn 바인더 덩어리 계산 2 단계부터의 **시작 구조 훑기** (카드 3 절 '고르는 규칙' 의 첫 단 · ORCA 에 넣기 전 · 결과 아님).
 
   python3 tools/zn/zn_search.py list [--n 1 2 3 4]                         # 종 이름표 (전하 · 원자 수)
-  python3 tools/zn/zn_search.py run --xtb /절대/xtb --out D (--species 이름… | --n 1 2 3 [--tact first|all]) [--k 120] [--top 12] [--jobs 4]
+  python3 tools/zn/zn_search.py run --xtb /절대/xtb --out D (--species 이름… | --n 1 2 3 [--tact first|all]) [--k 120] [--top 24] [--jobs 4]
   python3 tools/zn/zn_search.py --selftest                                  # rdkit · xtb 없이 도는 검사 (음성 포함)
 
-종마다 하는 일: 난수 시작을 두 묶음 (A · B · 묶음마다 K 개 · 난수 씨앗이 따로) 으로 만들어 GFN2-xTB (ALPB 물) 로 이완한다 →
-  결합이 바뀐 것 (양성자 이동) 을 버린다 → 배위 꼴로 가른다 → 묶음 안에서 겹치는 것을 지운다 → 꼴마다 낮은 것부터 --top 개를 쓴다 (다음 = r2SCAN-3c 단일점).
-  시작 하나 = RDKit ETKDGv3 배좌 하나 (입체 배열이 맞는 것만 · –COOH 의 H 는 셋에 하나꼴로 바깥쪽) + 거기에 난수로 놓은 [Zn(H₂O)₅].
-  K 가 120 인 까닭 (12-24 시험 · 사슬 3 음이온 · xTB 에너지로): 두 묶음의 최저가 0.05 eV 넘게 어긋나는 일이 묶음마다 12 개면 셋에 둘, 96 개면 서른에 하나다.
-  ⚠ I₃⁻ 종은 **토막만** xTB 로 이완하고, 낮은 배좌부터 돌아가며 곧은 I₃⁻ 를 닿는 거리에 난수로 놓아 --top 자리를 만든다 — xTB (GFN2 · GFN1 · GFN-FF) 가 음이온 토막 옆의
-    요오드를 수소에 1.7–2.3 Å 까지 붙이기 때문이다 (12-24 시험 · 그 자리에서 3.3 Å 로 물리면 r2SCAN-3c 에너지가 1.5 eV 내려간다). 자리의 순위는 DFT 단일점이 정한다.
+종마다 하는 일: 난수 시작을 두 묶음 (A · B · 묶음마다 K 개 · 난수 씨앗이 따로) 으로 만들어 GFN2-xTB (물 = COSMO) 로 이완한다 →
+  결합이 바뀐 것 (양성자 이동) 을 버린다 → 배위 꼴로 가른다 → 묶음 안에서 겹치는 것을 지운다 → 꼴마다 점수가 낮은 것부터 --top 개를 쓴다 (다음 = r2SCAN-3c 단일점).
+  시작 하나 = RDKit ETKDGv3 배좌 하나 (입체 배열이 맞는 것만 · –COOH 의 H 는 셋에 하나꼴로 바깥쪽) + 거기에 난수로 놓은 [Zn(H₂O)₅] 또는 막 닿게 놓은 곧은 I₃⁻.
+  점수 = g-xTB (기체) + [GFN2-xTB 의 CPCM-X 물 − GFN2-xTB 기체]. 이완에 쓴 에너지로 줄을 세우지 않는다.
+  왜 이 물 모형 · 이 점수인가 (2026-12-24 시험 · db/raw/zn_start_search_trial_2026_12_24): GFN2-xTB 의 ALPB 물은 I₃⁻ 를 수소에 1.96 Å 까지 · –COO⁻ 를 옆 –COOH 의 탄소에 1.8–2.1 Å 까지 붙인다 (COSMO 는 안 그런다).
+    그 에너지로 세운 줄은 바깥쪽을 보는 –COOH 를 하나에 0.16–0.20 eV 씩 불리하게 매긴다 (r2SCAN-3c/SMD 는 0.03–0.04).
 
 종 이름: [zn_|i3_]paa<사슬 수><배열>_<h|m> — h = 카복실기가 모두 산 · m = 가운데 하나가 –COO⁻ (짝수 사슬은 앞쪽 가운데).
   예: paa3rr_m (전하 −1) · zn_paa3rr_m = [Zn(H₂O)₅(토막)]⁺ · i3_paa3rr_m = 토막 + I₃⁻ (전하 −2).
 
 ⛔ 이 도구가 못 하는 것
   · 전역 최저를 찾지 않는다 — '정한 규칙으로 찾은 것 가운데 낮은 것' 이다. 얼마나 못 믿는지는 A 와 B 의 최저 차 (훑기 폭) 로 본다 — 그 차는 r2SCAN-3c 로 이완한 뒤에 낸다.
-  · GFN2-xTB 의 에너지를 적지 않는다. 고르는 데만 쓰고 기록에는 순위만 남는다 (Zn–O 가 짧아 값은 못 쓴다).
+  · xTB 의 에너지를 SEARCH.json 에 적지 않는다. 고르는 데만 쓰고 순위만 남는다 (이어 돌리려고 ROWS.jsonl 에 둔 것은 입력으로 옮기지 않는다).
   · PVDF · 셀룰로스 · 이웃한 –COO⁻ 둘 · I₂ · Zn 을 단 –COO⁻ + I₃⁻ 는 아직 못 만든다 (3 · 6 단계 앞에서 더한다).
   · ORCA 입력을 만들지도, 봉인하지도 않는다.
 """
@@ -28,21 +28,27 @@ import math
 import multiprocessing
 import os
 import random
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from zn_starts import (acetate, add, bonded, carboxylate, dist, dyads, methyl, mul, oh_count, rand_unit, random_complex,  # noqa: E402
-                       read_xyz, rot, shell, sub, unit, xtb_opt, xyz_text)
+                       read_xyz, rot, shell, sub, unit, xyz_text)
 
 TACT = {1: [""], 2: ["r", "m"], 3: ["rr", "mm"], 4: ["rrr", "mmm"]}      # 앞의 것이 'first'
 MAIN = {"L": "free", "ZnL": "cn6_l1", "I3L": "i3"}                        # 주 숫자에 쓰는 꼴 (카드 2 절 ①: 여섯 ↔ 여섯 · 단자리)
 SAME_E, SAME_D = 1.0e-4, 0.10                                            # 겹침: 에너지 차 (Eh) 와 무거운 원자 거리 목록의 최대 차 (Å) 가 둘 다 작다
 I_I, I_I_MAX = 2.93, 3.40                                                # 놓을 때의 I–I · 이보다 길면 깨진 것
 ANTI = 1 / 3                                                             # –COOH 마다 이 확률로 H 를 바깥쪽 (H–O–C=O 180°) 으로 돌린다 — RDKit 배좌는 다 안쪽 (0°) 이라 옆 –COO⁻ 에 수소 결합하는 꼴이 시작에서 통째로 빠진다
-SQUEEZE = 2.20                                                           # 결합도 1–3 도 아닌 C · O 둘이 이보다 가까우면 버린다 (xTB 가 –COO⁻ 를 옆 –COOH 의 탄소에 1.8–2.0 Å 까지 붙인다)
+SQUEEZE = 2.20                                                           # 결합도 1–3 도 아닌 C · O 둘이 이보다 가까우면 버린다 (ALPB 물이면 –COO⁻ 가 옆 –COOH 의 탄소에 1.8–2.0 Å 까지 붙는다 — COSMO 에서는 안 나왔지만 그물은 둔다)
 CONTACT = {"OH": 2.65, "H": 3.05, "C": 3.70, "O": 3.50}                  # I₃⁻ 를 놓는 거리 (Å): O–H 의 H · 다른 H · C · O (반데르발스 합 근처 · O–H···I 는 수소 결합)
+RELAX = ["--gfn", "2", "--opt", "tight", "--cosmo", "water", "--cycles", "600"]      # 기본 상한 (3N 바퀴쯤 · 219) 으로는 Zn 착물의 시작 960 개 가운데 열여덟이 덜 끝난 채 버려졌다
+AGAIN = ("✗ 이완 실패", "✗ 점수를 못 냄")                                # 기계 탓일 수도 있는 까닭 — 이어 돌릴 때 한 번 더 해 본다
+SCORE = [(1, ["--gxtb"]), (1, ["--gfn", "2", "--cpcmx", "water"]), (-1, ["--gfn", "2"])]      # 부호 · 단일점 — 더한 것이 점수
 
 
 def parse_name(name):
@@ -208,13 +214,13 @@ def same(a, b):
 
 
 def choose(rows, top):
-    """rows = [{'batch', 'k', 'state', 'e', 'atoms'}] → 고른 줄 (묶음 · 꼴 안에서 겹침을 지우고 낮은 것부터 top 개).
+    """rows = [{'batch', 'k', 'state', 'e' (이완 에너지 — 겹침 비교용), 's' (점수 — 차례), 'atoms'}] → 고른 줄 (묶음 · 꼴 안에서 겹침을 지우고 점수가 낮은 것부터 top 개).
     B 의 구조가 A 에서 이미 고른 것과 같으면 'same_as' 만 적는다 (DFT 를 한 번만 하려고)."""
     out = []
     for b in sorted({r["batch"] for r in rows}):
         for st in sorted({r["state"] for r in rows if r["batch"] == b and not r["state"].startswith("✗")}):
             kept = []
-            for r in sorted((r for r in rows if r["batch"] == b and r["state"] == st), key=lambda r: (r["e"], r["k"])):
+            for r in sorted((r for r in rows if r["batch"] == b and r["state"] == st), key=lambda r: (r["s"], r["k"])):
                 if any(same((r["e"], r["atoms"]), (g["e"], g["atoms"])) for g in kept):
                     r["겹침"] = True
                     continue
@@ -228,33 +234,78 @@ def choose(rows, top):
 
 
 # ── 돌리기 ──────────────────────────────────────────────────────────────────
-def _one(job):
-    """시작 하나를 만들어 이완한다. I₃⁻ 종은 토막만 (전하도 토막 것) — I₃⁻ 는 고른 배좌에 나중에 놓는다 (poses)."""
-    xtb, sp, batch, k = job
-    seed, kind = seed_of(sp["name"], batch, k), "L" if sp["kind"] == "I3L" else sp["kind"]
-    out = {"batch": batch, "k": k, "e": None, "atoms": None, "ver": ""}
+def call(xtb, atoms, chrg, args, timeout=7200):
+    """빈 임시 폴더에서 xtb 를 한 번 부른다 → (에너지 Eh, 출력, 이완한 구조 | None). 오류 · 시간 초과 · 에너지 줄 없음이면 None."""
+    d = tempfile.mkdtemp(prefix="zn_xtb_")
     try:
-        a = rd_ligand(sp, seed)
-        a = put_zn(a, random.Random(seed + 1)) if kind == "ZnL" else a
-        r = xtb_opt(xtb, a, sp["q"] + (sp["kind"] == "I3L"), True)
-        st = state_of(kind, a, r[0] if r else None)
+        open(os.path.join(d, "s.xyz"), "w").write(xyz_text(atoms, "start"))
+        env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_STACKSIZE="1G")
+        p = subprocess.run([xtb, "s.xyz", "--chrg", str(chrg), "--norestart"] + args, cwd=d, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           timeout=timeout, encoding="utf-8", errors="replace")
+        e, f = re.findall(r"TOTAL ENERGY\s+(-?\d+\.\d+)", p.stdout), os.path.join(d, "xtbopt.xyz")
+        return None if p.returncode or not e else (float(e[-1]), p.stdout, read_xyz(f) if os.path.exists(f) else None)
+    except subprocess.TimeoutExpired:
+        return None
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def relax(xtb, atoms, chrg):
+    """GFN2-xTB 이완 → (구조, 에너지, 판). 끝까지 안 갔으면 None."""
+    r = call(xtb, atoms, chrg, RELAX)
+    if not r or r[2] is None or "GEOMETRY OPTIMIZATION CONVERGED" not in r[1]:
+        return None
+    v = re.search(r"xtb version (\S+ \([0-9a-f]+\))", r[1])      # 'compiled by …' (만든 기계 이름) 은 안 적는다
+    return r[2], r[0], v.group(1) if v else ""
+
+
+def score(xtb, atoms, chrg):
+    """차례를 세우는 점수 (Eh) — 단일점 셋의 합. 하나라도 안 나오면 None."""
+    r = [call(xtb, atoms, chrg, a) for _, a in SCORE]
+    return None if None in r else sum(g * x[0] for (g, _), x in zip(SCORE, r))
+
+
+def _one(job):
+    """시작 하나를 만들어 이완하고 점수를 낸다."""
+    xtb, sp, batch, k = job
+    seed = seed_of(sp["name"], batch, k)
+    out = {"batch": batch, "k": k, "e": None, "s": None, "atoms": None, "ver": ""}
+    try:
+        a, rng = rd_ligand(sp, seed), random.Random(seed + 1)
+        a = put_zn(a, rng) if sp["kind"] == "ZnL" else put_i3(a, rng) if sp["kind"] == "I3L" else a
+        r = relax(xtb, a, sp["q"])
+        st = state_of(sp["kind"], a, r[0] if r else None)
         if r:
             out.update(e=r[1], atoms=r[0], ver=r[2])
+        if not st.startswith("✗"):
+            out["s"] = score(xtb, r[0], sp["q"])
+            st = "✗ 점수를 못 냄" if out["s"] is None else st
     except RuntimeError as e:
         st = f"✗ 시작 못 만듦 ({e})"
     return dict(out, state=st)
 
 
-def poses(sp, confs, top):
-    """I₃⁻ 종: 묶음마다 고른 토막 배좌를 낮은 것부터 돌아가며 I₃⁻ 를 난수로 놓아 top 자리 (배좌가 하나뿐이어도 자리는 top 개다)."""
-    out = []
-    for b in sorted({c["batch"] for c in confs}):
-        mine = [c for c in confs if c["batch"] == b]
-        for i in range(top):
-            c = mine[i % len(mine)]
-            at = put_i3(c["atoms"], random.Random(seed_of(sp["name"] + "|I3", b, i)))
-            out.append(dict(c, atoms=at, state=pattern("I3L", at), tag=f"{b}{i + 1}", conf=c["tag"], same_as=None))
-    return out
+def relaxed(xtb, d, sp, k, pool):
+    """묶음마다 k 개의 줄. 끝난 시작은 d/ROWS.jsonl 에 쌓아 두고, 끊겼다 다시 부르면 (또는 k 를 늘리면) 남은 것과 AGAIN 만 한다 — 설정이 다르면 거부한다."""
+    f, L, have, cfg = os.path.join(d, "ROWS.jsonl"), [], {}, {"종": sp["name"], "이완": RELAX, "점수": SCORE, "xtb": hashlib.sha256(open(xtb, "rb").read()).hexdigest()}
+    cfg = json.loads(json.dumps(cfg))
+    if os.path.exists(f):
+        L = open(f, encoding="utf-8").read().split("\n")[:-1]      # 끊긴 마지막 줄 (줄바꿈이 없다) 은 버린다
+        if not L or json.loads(L[0]) != cfg:
+            raise ValueError(f"{f}: 다른 설정으로 만든 기록이다 — 새 폴더에서 한다")
+        have = {(r["batch"], r["k"]): dict(r, atoms=[(e, p) for e, p in r["atoms"]] if r["atoms"] else None) for r in map(json.loads, L[1:])
+                if r["state"] not in AGAIN}
+    with open(f, "r+" if L else "w", encoding="utf-8") as g:
+        if L:                                          # 온전한 줄까지만 두고 잇는다
+            g.truncate(len(("\n".join(L) + "\n").encode()))
+            g.seek(0, 2)
+        else:
+            g.write(json.dumps(cfg, ensure_ascii=False) + "\n")
+        for r in pool.imap_unordered(_one, [(xtb, sp, b, i) for b in "AB" for i in range(k) if (b, i) not in have], chunksize=1):
+            g.write(json.dumps(r, ensure_ascii=False) + "\n")
+            g.flush()
+            have[r["batch"], r["k"]] = r
+    return [have[b, i] for b in "AB" for i in range(k)]
 
 
 def write(out, sp, rows, picks, k, top, extra):
@@ -264,16 +315,15 @@ def write(out, sp, rows, picks, k, top, extra):
         if p["same_as"]:
             continue
         fn = f"{sp['name']}_{p['state']}_{p['tag']}.xyz"
-        txt = xyz_text(p["atoms"], f"{sp['name']} start, {p['state']}, batch {p['batch']} rank {p['rank']}, " + ("fragment relaxed with GFN2-xTB ALPB water, rigid I3- placed at contact" if sp["kind"] == "I3L" else "GFN2-xTB ALPB water (rank only)"))
+        txt = xyz_text(p["atoms"], f"{sp['name']} start, {p['state']}, batch {p['batch']} rank {p['rank']}, relaxed with GFN2-xTB COSMO water, ranked by g-xTB + CPCM-X (rank only)")
         open(os.path.join(d, fn), "w", encoding="ascii").write(txt)
         files[p["tag"] + "|" + p["state"]] = {"file": fn, "sha256": hashlib.sha256(txt.encode()).hexdigest()}
     doc = {"종": sp["name"], "전하": sp["q"], "스핀_다중도": 1, "원자수": n_atoms(sp), "K_묶음마다": k, "묶음마다_쓴_수": top, "주_꼴": MAIN[sp["kind"]],
-           "순위의_뜻": "토막 배좌의 xTB 순위 (I₃⁻ 자리는 DFT 단일점이 가른다)" if sp["kind"] == "I3L" else "xTB 순위",
+           "순위의_뜻": "xTB 순위 — g-xTB 기체 + GFN2-xTB 의 CPCM-X 물 (GFN2-xTB · COSMO 물로 이완한 구조에서)",
            "시작": [{"묶음": r["batch"], "번호": r["k"], "씨앗": seed_of(sp["name"], r["batch"], r["k"]), "이완_뒤": r["state"],
                     **({"겹침": True} if r.get("겹침") else {})} for r in sorted(rows, key=lambda r: (r["batch"], r["k"]))],
-           "고른_것": [{"이름표": p["tag"], "꼴": p["state"], "묶음_순위": p["rank"], "번호": p["k"], "같은_구조": p["same_as"], **({"토막_배좌": p["conf"]} if "conf" in p else {}),
-                      **files.get(p["tag"] + "|" + p["state"], {})} for p in picks],
-           "_설명": "시작 구조의 출처 — 결과가 아니다. GFN2-xTB 는 이완 · 순위에만 썼고 에너지는 적지 않는다. '같은_구조' 는 A 에서 이미 쓴 구조라 DFT 를 다시 안 한다.",
+           "고른_것": [{"이름표": p["tag"], "꼴": p["state"], "묶음_순위": p["rank"], "번호": p["k"], "같은_구조": p["same_as"], **files.get(p["tag"] + "|" + p["state"], {})} for p in picks],
+           "_설명": "시작 구조의 출처 — 결과가 아니다. xTB 는 이완 · 순위에만 썼고 에너지는 적지 않는다. '같은_구조' 는 A 에서 이미 쓴 구조라 DFT 를 다시 안 한다.",
            "_도구": "tools/zn/zn_search.py", **extra}
     open(os.path.join(d, "SEARCH.json"), "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return doc
@@ -285,9 +335,9 @@ def run(xtb, out, todo, k, top, jobs, extra=None):
     with ctx.Pool(jobs) as pool:
         for name in todo:
             sp = parse_name(name)
-            rows = pool.map(_one, [(xtb, sp, b, i) for b in "AB" for i in range(k)], chunksize=1)
+            os.makedirs(os.path.join(out, name), exist_ok=True)
+            rows = relaxed(xtb, os.path.join(out, name), sp, k, pool)
             picks = choose(rows, top)
-            picks = poses(sp, picks, top) if sp["kind"] == "I3L" else picks
             ver = next((r["ver"] for r in rows if r["ver"]), "")
             write(out, sp, rows, picks, k, top, dict(extra or {}, xtb=ver))
             cnt = {}
@@ -306,16 +356,20 @@ def run(xtb, out, todo, k, top, jobs, extra=None):
 # ── selftest ────────────────────────────────────────────────────────────────
 FAKE_XTB = r'''#!{py}
 import re, sys, os
-a = sys.argv[1:]; L = open(a[0]).read().splitlines(); n = int(L[0])
-q = int(a[a.index("--chrg") + 1]); mode = os.environ.get("FAKE_XTB", "")
+a = sys.argv[1:]; L = open(a[0]).read().splitlines(); n = int(L[0]); mode = os.environ.get("FAKE_XTB", "")
 open(os.path.abspath(__file__) + ".log", "a").write(" ".join([str(n)] + a[1:]) + "\n")
 rows = [l.split() for l in L[2:2 + n]]
-if mode == "fail": print("nothing converged"); sys.exit(1)
-if mode == "proton":
-    h = next(i for i, r in enumerate(rows) if r[0] == "H"); rows[h][1] = str(float(rows[h][1]) + 9.0)
-open("xtbopt.xyz", "w").write("\n".join([str(n), "x"] + [" ".join(r) for r in rows]) + "\n")
-e = -10.0 - sum(abs(float(r[1])) for r in rows) * 1e-3
-print("   * xtb version 6.7.1 (edcfbbe) compiled by 'x@y'"); print("GEOMETRY OPTIMIZATION CONVERGED"); print("| TOTAL ENERGY  %.10f Eh |" % e); print("charge", q)
+if mode == "fail": print("nothing converged"); sys.exit(0)
+x = sum(abs(float(r[1])) for r in rows) * 1e-3
+e = -10.0 - x if "--opt" in a else -20.0 + 3 * x if "--gxtb" in a else -11.0 - 0.5 * x if "--cpcmx" in a else -10.5 + 0.5 * x
+print("   * xtb version 6.7.1 (edcfbbe) compiled by 'x@y'"); print("| TOTAL ENERGY  %.10f Eh |" % (e + 1.0)); print("| TOTAL ENERGY  %.10f Eh |" % e)
+if mode == "noscore" and "--gxtb" in a: sys.exit(1)
+if "--opt" in a:
+    for r in rows: r[1] = "%.6f" % (float(r[1]) + 0.5)
+    if mode == "proton":
+        h = next(i for i, r in enumerate(rows) if r[0] == "H"); rows[h][1] = str(float(rows[h][1]) + 9.0)
+    open("xtbopt.xyz", "w").write("\n".join([str(n), "x"] + [" ".join(r) for r in rows]) + "\n")
+    print("GEOMETRY OPTIMIZATION CONVERGED" if mode != "short" else "FAILED TO CONVERGE GEOMETRY OPTIMIZATION")
 '''
 
 
@@ -393,25 +447,20 @@ def selftest():
     chk(same((-1.0, a1), (-1.00005, rot1)) and not same((-1.0, a1), (-1.01, rot1)) and not same((-1.0, a1), (-1.0, a2)), "겹침: 돌린 같은 구조 = 겹침 · 에너지가 다르거나 원자가 다르면 아니다")
     b1 = [(e, add(p_, [0.0, 0.0, 0.5]) if i == ch3 else p_) for i, (e, p_) in enumerate(a1)]
     chk(not same((-1.0, a1), (-1.0, b1)), "⛔음성: 에너지가 같아도 원자 하나가 0.5 Å 다르면 겹침이 아니다")
-    rows = [dict(batch="A", k=0, state="free", e=-1.0, atoms=a1), dict(batch="A", k=1, state="free", e=-1.00002, atoms=rot1),
-            dict(batch="A", k=2, state="free", e=-0.9, atoms=b1), dict(batch="A", k=3, state="✗ 양성자 이동", e=-5.0, atoms=a1),
-            dict(batch="B", k=0, state="free", e=-1.00001, atoms=a1), dict(batch="B", k=1, state="free", e=-0.8, atoms=a2)]
+    rows = [dict(batch="A", k=0, state="free", e=-1.0, s=-7.0, atoms=a1), dict(batch="A", k=1, state="free", e=-1.00002, s=-7.00001, atoms=rot1),
+            dict(batch="A", k=2, state="free", e=-0.9, s=-7.2, atoms=b1), dict(batch="A", k=3, state="✗ 양성자 이동", e=-5.0, s=None, atoms=a1),
+            dict(batch="B", k=0, state="free", e=-1.00001, s=-7.0, atoms=a1), dict(batch="B", k=1, state="free", e=-1.8, s=-6.0, atoms=a2)]
     pk = choose(rows, 4)
-    chk([(x["tag"], x["k"], x["same_as"]) for x in pk] == [("A1", 1, None), ("A2", 2, None), ("B1", 0, "A1"), ("B2", 1, None)],
-        "고르기: 묶음마다 겹침을 지우고 낮은 것부터 · 버린 것은 안 고른다 · B 의 같은 구조는 A1 을 가리킨다")
+    chk([(x["tag"], x["k"], x["same_as"]) for x in pk] == [("A1", 2, None), ("A2", 1, None), ("B1", 0, "A2"), ("B2", 1, None)],
+        "고르기: 묶음마다 겹침을 지우고 **점수** 가 낮은 것부터 (이완 에너지 차례가 아니다) · 버린 것은 안 고른다 · B 의 같은 구조는 A2 를 가리킨다")
     chk([x["tag"] for x in choose(rows, 1)] == ["A1", "B1"], "고르기: top 1 이면 묶음마다 하나")
     with tempfile.TemporaryDirectory() as t:
         d = write(t, parse_name("paa1_m"), rows, pk, 4, 4, {})
         got = {g["이름표"]: (g["같은_구조"], g.get("file")) for g in d["고른_것"]}
-        chk(sorted(os.listdir(os.path.join(t, "paa1_m"))) == ["SEARCH.json", "paa1_m_free_A1.xyz", "paa1_m_free_A2.xyz", "paa1_m_free_B2.xyz"] and got["B1"] == ("A1", None)
-            and [g["번호"] for g in d["시작"] if g.get("겹침")] == [0], "쓰기: A 와 같은 B 의 구조는 파일을 또 쓰지 않고 A1 을 가리킨다 · 겹친 시작을 기록한다")
-    mix = [dict(batch="A", k=0, state="cn5_l1", e=-9.0, atoms=w_out), dict(batch="A", k=1, state="cn6_l1", e=-1.0, atoms=z)]
+        chk(sorted(os.listdir(os.path.join(t, "paa1_m"))) == ["SEARCH.json", "paa1_m_free_A1.xyz", "paa1_m_free_A2.xyz", "paa1_m_free_B2.xyz"] and got["B1"] == ("A2", None)
+            and [g["번호"] for g in d["시작"] if g.get("겹침")] == [0], "쓰기: A 와 같은 B 의 구조는 파일을 또 쓰지 않고 A2 를 가리킨다 · 겹친 시작을 기록한다")
+    mix = [dict(batch="A", k=0, state="cn5_l1", e=-9.0, s=-9.0, atoms=w_out), dict(batch="A", k=1, state="cn6_l1", e=-1.0, s=-1.0, atoms=z)]
     chk([(x["state"], x["rank"]) for x in choose(mix, 4)] == [("cn5_l1", 1), ("cn6_l1", 1)], "배위 꼴이 다르면 따로 순위를 매긴다 (낮은 cn5 가 cn6 을 밀어내지 않는다)")
-    sp3 = parse_name("i3_paa1_m")
-    cf = [dict(batch=b, k=0, e=0.0, atoms=acid, tag=f"{b}{i}", rank=i, state="free", same_as=None) for b, i in (("A", 1), ("A", 2), ("B", 1))]
-    ps_ = poses(sp3, cf, 3)
-    chk([(q_["tag"], q_["conf"]) for q_ in ps_] == [("A1", "A1"), ("A2", "A2"), ("A3", "A1"), ("B1", "B1"), ("B2", "B1"), ("B3", "B1")] and len({str(q_["atoms"][-1]) for q_ in ps_}) == 6
-        and all(q_["state"] == "i3" and len(q_["atoms"]) == 8 for q_ in ps_) and poses(sp3, cf, 3) == ps_, "I₃⁻ 자리: 낮은 배좌부터 돌아가며 묶음마다 top 개 · 배좌가 하나뿐이어도 자리는 다 다르다 · 다시 불러도 같다")
     # ⑥ 가짜 xtb 로 끝까지
     global rd_ligand
     keep = rd_ligand
@@ -429,16 +478,41 @@ def selftest():
             txt = json.dumps(d, ensure_ascii=False)
             chk("Eh" not in txt and "에너지는 적지 않는다" in txt and not any(isinstance(v, float) for g in d["시작"] + d["고른_것"] for v in g.values()), "기록에 xTB 에너지가 없다 (순위만)")
             calls = open(x + ".log").read().splitlines()
-            want = {13: "--chrg -1 ", 29: "--chrg 1 "}      # 원자 수 → 전하 (I₃⁻ 종도 토막 13 원자 · −1 로만 들어간다)
-            chk(len(calls) == 18 and all(want.get(int(c.split()[0]), "?") in c and "--gfn 2 " in c and c.endswith("--alpb water") for c in calls), "xtb 에 종마다 맞는 전하 · GFN2 · 물 (ALPB) 을 넘기고 요오드는 안 넘긴다")
+            want = {13: "--chrg -1 ", 29: "--chrg 1 ", 16: "--chrg -2 "}      # 원자 수 → 전하 (토막 · Zn 착물 · 토막 + I₃⁻)
+            tail = [c.split("--norestart ", 1)[1] for c in calls]
+            chk(len(calls) == 72 and all(want.get(int(c.split()[0]), "?") in c for c in calls) and tail.count("--gfn 2 --opt tight --cosmo water --cycles 600") == 18
+                and all(tail.count(f_) == 18 for f_ in ("--gxtb", "--gfn 2 --cpcmx water", "--gfn 2")) and not any("--alpb" in c for c in calls), "xtb 에 종마다 맞는 전하 · 시작마다 COSMO 물 이완 하나와 점수의 단일점 셋")
+            wide = lambda n_, tag: sum(abs(p_[0]) for _, p_ in read_xyz(os.path.join(o, n_, next(g["file"] for g in json.load(open(os.path.join(o, n_, "SEARCH.json"), encoding="utf-8"))["고른_것"] if g["이름표"] == tag))))
+            chk(all(wide(n_, b_ + "1") < wide(n_, b_ + "2") for n_ in ("zn_paa1_m", "i3_paa1_m") for b_ in "AB"), "순위는 점수로 (가짜 xtb 의 점수는 이완 에너지와 거꾸로 커진다)")
+            sums = [(r_["s"], sum(abs(p_[0]) for _, p_ in r_["atoms"]) * 1e-3) for r_ in map(json.loads, open(os.path.join(o, "zn_paa1_m", "ROWS.jsonl"), encoding="utf-8").read().splitlines()[1:])]
+            chk(len(sums) == 6 and all(abs(s_ - ((-20.0 + 3 * x_) + (-11.0 - 0.5 * x_) - (-10.5 + 0.5 * x_))) < 1e-7 for s_, x_ in sums), "점수 = g-xTB 기체 + (GFN2 의 CPCM-X 물 − GFN2 기체) · 이완한 구조에서 · 출력의 마지막 에너지")
             d3 = json.load(open(os.path.join(o, "i3_paa1_m", "SEARCH.json"), encoding="utf-8"))
             f3 = [read_xyz(os.path.join(o, "i3_paa1_m", g["file"])) for g in d3["고른_것"]]
             chk(len(f3) == 4 and all(pattern("I3L", q_) == "i3" and contact_gap([x_ for x_ in q_ if x_[0] == "I"], [x_ for x_ in q_ if x_[0] != "I"]) >= -1e-6 for q_ in f3) and d3["전하"] == -2
-                and "토막 배좌" in d3["순위의_뜻"] and [g["토막_배좌"] for g in d3["고른_것"]] == ["A1", "A2", "B1", "B2"] and {g["이완_뒤"] for g in d3["시작"]} == {"free"}, "I₃⁻ 종은 이완한 토막 배좌마다 I₃⁻ 를 놓아 쓰고, 어느 배좌인지와 순위의 뜻을 적는다")
+                and "CPCM-X" in d3["순위의_뜻"] and len({str(q_[-1]) for q_ in f3}) == 4 and {g["이완_뒤"] for g in d3["시작"]} == {"i3"}, "I₃⁻ 종: 시작마다 I₃⁻ 를 닿게 놓고 통째로 이완해 같은 점수로 줄을 세운다")
             f0 = os.path.join(o, "zn_paa1_m", d["고른_것"][0]["file"])
             chk(hashlib.sha256(open(f0, "rb").read()).hexdigest() == d["고른_것"][0]["sha256"] and shell(read_xyz(f0))["cn"] == 6, "쓴 파일 = 기록한 해시 · 첫 껍질 여섯")
-            os.environ["FAKE_XTB"] = "fail"
-            chk(run(x, o + "2", ["paa1_m"], 2, 2, 1) == 1, "⛔음성: 이완이 다 실패하면 실패로 끝난다")
+            # 이어 돌리기 — 마지막 줄이 쓰다 끊긴 기록에서 남은 것만
+            rf, before = os.path.join(o, "zn_paa1_m", "ROWS.jsonl"), open(os.path.join(o, "zn_paa1_m", "SEARCH.json"), "rb").read()
+            whole = open(rf, encoding="utf-8").read()
+            open(rf, "w", encoding="utf-8").write(whole[:-40])
+            open(x + ".log", "w").close()
+            rc = run(x, o, ["zn_paa1_m"], 3, 2, 2)
+            n1 = len(open(x + ".log").read().splitlines())
+            chk(rc == 0 and n1 == 4 and open(os.path.join(o, "zn_paa1_m", "SEARCH.json"), "rb").read() == before and sorted(open(rf, encoding="utf-8").read().splitlines()) == sorted(whole.splitlines()),
+                "이어 돌리기: 쓰다 끊긴 시작 하나만 다시 하고 답은 글자 그대로 같다")
+            open(x + ".log", "w").close()
+            rc = run(x, o, ["zn_paa1_m"], 4, 2, 2)
+            chk(rc == 0 and len(open(x + ".log").read().splitlines()) == 8 and json.load(open(os.path.join(o, "zn_paa1_m", "SEARCH.json"), encoding="utf-8"))["K_묶음마다"] == 4, "시작 수를 늘리면 늘어난 둘만 새로 한다")
+            y = x + "b"; open(y, "w").write(open(x).read() + "# 다른 판\n"); os.chmod(y, 0o755)
+            chk(refuses(lambda: run(y, o, ["zn_paa1_m"], 4, 2, 1)), "⛔음성: 다른 xtb 로 만든 기록은 잇지 않는다")
+            for mode, why in (("fail", "✗ 이완 실패"), ("short", "✗ 이완 실패"), ("noscore", "✗ 점수를 못 냄")):
+                os.environ["FAKE_XTB"] = mode
+                rc = run(x, o + mode, ["paa1_m"], 2, 2, 1)
+                got = {g["이완_뒤"] for g in json.load(open(os.path.join(o + mode, "paa1_m", "SEARCH.json"), encoding="utf-8"))["시작"]}
+                os.environ.pop("FAKE_XTB")
+                rc2 = run(x, o + mode, ["paa1_m"], 2, 2, 1)
+                chk(rc == 1 and got == {why} and rc2 == 0, f"⛔음성: {why[2:]} ({mode}) 이면 고르지 않고 실패로 끝난다 · 다시 부르면 그 시작을 한 번 더 한다")
             os.environ["FAKE_XTB"] = "proton"
             rc = run(x, o + "3", ["zn_paa1_m"], 2, 2, 1)
             d = json.load(open(os.path.join(o + "3", "zn_paa1_m", "SEARCH.json"), encoding="utf-8"))
@@ -502,7 +576,7 @@ def main():
     ap.add_argument("cmd", nargs="?", choices=["list", "run"]); ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--xtb"); ap.add_argument("--out"); ap.add_argument("--species", nargs="*")
     ap.add_argument("--n", nargs="*", type=int, choices=[1, 2, 3, 4]); ap.add_argument("--tact", choices=["first", "all"], default="all")
-    ap.add_argument("--k", type=int, default=120); ap.add_argument("--top", type=int, default=12, help="묶음마다 쓸 수 (꼴마다)"); ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--k", type=int, default=120); ap.add_argument("--top", type=int, default=24, help="묶음마다 쓸 수 (꼴마다)"); ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args()
     if a.selftest:
         return selftest()

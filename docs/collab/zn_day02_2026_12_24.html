@@ -117,9 +117,9 @@ ol.refs li:target { background: var(--note-bg); }
 
 <section class="summary" aria-label="요약">
 <p><strong>맞은 것.</strong> 물만 두른 Zn²⁺ 는 미리 정한 기준 넷을 다 넘었다. 물이 여섯 개 붙고, 물과의 거리와 첫 물을 떼는 에너지가 문헌과 맞는다.</p>
-<p><strong>어긋난 것.</strong> 문헌의 교환 에너지를 다시 내 보는 시험은 −0.59 eV 가 나와서, 정해 둔 범위 (−0.44 ± 0.10 eV) 를 벗어났다. 까닭은 찾았다. 주변의 물을 흉내 내는 방식이 프로그램마다 조금씩 다르다.</p>
-<p><strong>그래서.</strong> 물속 에너지의 절대값은 결론에 쓰지 않는다. 같은 설정으로 계산한 바인더끼리의 차이를 쓴다.</p>
-<p><strong>다음에 할 것.</strong> 아세트산 이온을 실험값과 맞대는 계산이 돌고 있다. 그 결과까지 보고 PAA 토막으로 넘어갈지 정한다.</p>
+<p><strong>어긋난 것.</strong> 문헌의 교환 에너지를 다시 내 보는 시험은 −0.59 eV 가 나와서, 정해 둔 범위 (−0.44 ± 0.10 eV) 를 벗어났다. 까닭은 찾았다. 주변의 물을 흉내 내는 방식이 프로그램마다 조금씩 다르다. 실험값이 있는 아세트산 이온은 실험보다 0.38 eV 세게 붙는 것으로 나왔다.</p>
+<p><strong>그래서.</strong> 물속 에너지의 절대값은 결론에 쓰지 않는다. 같은 설정으로 계산한 바인더끼리의 차이를 쓴다. 음전하를 띤 –COO⁻ 를 전하 없는 바인더와 견줄 때는 차이가 0.5 eV 쯤 되어야 순서를 말한다.</p>
+<p><strong>다음에 할 것.</strong> 작은 분자로 방법을 확인하는 일은 끝났다. 다음은 PAA 토막이고, 계산량과 규칙을 정하고 시작한다.</p>
 <p><strong>물어볼 것.</strong> PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량은 얼마인지, 전해질의 pH 를 잰 적이 있는지. 교환 에너지를 구하기 전에 필요하다.</p>
 </section>
 
@@ -133,7 +133,7 @@ ol.refs li:target { background: var(--note-bg); }
 <tr><th scope="row">Zn–O 거리, 물속 계산</th><td data-k="값" class="num">2.12 Å</td><td data-k="범위" class="num">2.05–2.15 Å <a class="ref" href="#ref-2">[2]</a></td><td data-k="결과" class="ready">맞음</td></tr>
 <tr><th scope="row">첫 물을 떼는 에너지, 용매를 뺀 계산</th><td data-k="값" class="num">+1.26 eV</td><td data-k="범위" class="num">+1.14 ± 0.15 eV <a class="ref" href="#ref-1">[1]</a></td><td data-k="결과" class="ready">맞음</td></tr>
 <tr><th scope="row">프로판산 이온의 교환 에너지, 그 논문의 방법으로</th><td data-k="값" class="num">−0.59 eV</td><td data-k="범위" class="num">−0.44 ± 0.10 eV <a class="ref" href="#ref-3">[3]</a></td><td data-k="결과" class="off">벗어남</td></tr>
-<tr><th scope="row">아세트산 이온의 교환 에너지, 우리 방법으로</th><td data-k="값" class="wait">계산 중</td><td data-k="범위">실험값 <a class="ref" href="#ref-4">[4]</a> 과의 차이를 적는다</td><td data-k="결과" class="wait">대기</td></tr>
+<tr><th scope="row">아세트산 이온의 교환 에너지, 우리 방법으로</th><td data-k="값" class="num">−0.44 eV</td><td data-k="범위">실험 −0.06 eV <a class="ref" href="#ref-4">[4]</a>, 차이만 적는다</td><td data-k="결과">차이 0.38 eV</td></tr>
 </tbody>
 </table>
 
@@ -162,7 +162,14 @@ ol.refs li:target { background: var(--note-bg); }
 </figure>
 
 <p>구조와 방법이 같은데 프로그램만 바꿔서 0.09 eV 가 달라졌다. 나눠 보면 분자 자체의 몫은 두 프로그램이 0.01 eV 안에서 같고, 차이는 주변의 물을 흉내 내는 부분에서 나온다. 문헌 값과의 나머지 0.06 eV 는 구조가 달라서 생겼을 수 있는데, 논문에 구조가 하나만 실려 있어 확인하지 못했다.</p>
-<p>계산을 잘못 넣은 것은 아니다. 그래도 결과를 보고 나서 기준을 넓히지는 않으므로 이 줄은 '벗어남' 으로 남긴다. 프로판산 이온이 다른 각도로 붙은 모양도 하나 더 계산하고 있다. 그쪽이 더 안정하면 값은 지금보다 더 음수가 된다.</p>
+<p>계산을 잘못 넣은 것은 아니다. 그래도 결과를 보고 나서 기준을 넓히지는 않으므로 이 줄은 '벗어남' 으로 남긴다. 프로판산 이온이 다른 각도로 붙은 모양도 계산했는데 같은 값이 나왔다.</p>
+
+<h2 id="acetate">아세트산 이온은 실험보다 세게 붙는다</h2>
+<p>아세트산 이온은 Zn²⁺ 와 결합하는 세기를 실험으로 잰 값이 있다. 그래서 계산을 실제 값과 맞대 볼 수 있다. 이번에는 바인더에 쓸 우리 방법으로 계산했다.</p>
+<p class="eq">[Zn(H₂O)₆]²⁺ + CH₃COO⁻ → [Zn(H₂O)₅(CH₃COO)]⁺ + H₂O</p>
+<p>자유 에너지가 우리 계산은 −0.44 eV, 실험은 −0.06 eV 다. 붙는다는 방향은 같고, 세기는 계산이 0.38 eV 크다. 음이온은 전하가 산소 둘에 몰려 있어서, 주변의 물을 매질로 대신하면 물이 붙잡아 주는 몫이 모자라게 잡힌다. 차이의 대부분이 여기서 온다고 본다. 3 단계에서 –COO⁻ 곁의 물 둘을 원자로 넣어 이 몫을 직접 재 본다.</p>
+<p>네 가지 모양에서 시작했다. 산소 하나가 Zn²⁺ 에 붙고 다른 산소가 옆의 물과 수소 결합하는 모양이 가장 안정하다. 산소 둘이 다 붙은 모양은 0.06 eV, 물 하나가 밀려난 모양은 0.18 eV 높다.</p>
+<p>이 차이는 –COO⁻ 와 전하 없는 바인더를 견줄 때 그대로 남는다. 전하가 같은 것끼리 견줄 때는 양쪽에 같이 들어가 대부분 지워진다.</p>
 
 <h2 id="solvent">물속의 값은 설정 하나로도 움직인다</h2>
 <p>계산에서는 Zn²⁺ 에 붙은 물만 원자로 넣고, 그 바깥의 물은 균일한 매질로 대신한다. 매질은 분자의 겉면부터 시작하는데, 이 겉면은 원자마다 정해 둔 반지름으로 그린다. Zn 의 반지름이 프로그램마다 다르다. ORCA 와 NWChem 은 2.10 Å, Gaussian 과 PySCF 는 1.39 Å 이다.</p>
@@ -183,17 +190,17 @@ ol.refs li:target { background: var(--note-bg); }
 <li>'첫 물을 떼는 데 0.52 eV 가 든다' 고 적지 않는다. '바인더가 붙으면 그 에너지가 얼마나 달라지나' 를 적는다.</li>
 <li>바인더끼리는 같은 프로그램, 같은 설정으로 계산한 값만 견준다.</li>
 <li>결론이 되는 차이는 Zn 반지름을 둘 다 넣어 계산해 본다. 순서가 바뀌면 '이 계산으로는 가르지 못한다' 고 적는다.</li>
-<li>음전하를 띤 –COO⁻ 와 전하가 없는 바인더를 견줄 때는 차이가 0.10 eV 를 넘어야 순서를 말한다. 1일차에 정한 0.05 eV 보다 넓히는 것이다. 프로그램만 바꿔도 0.09 eV 가 달라졌기 때문이다.</li>
+<li>음전하를 띤 –COO⁻ 가 전하 없는 바인더보다 세게 붙는다고 말하려면 차이가 0.48 eV 를 넘어야 한다. 실험과의 차이 0.38 eV 를 빼고도 0.10 eV 가 남아야 하기 때문이다.</li>
 </ul>
-<p>뒤의 두 줄은 제안이고 아직 정하지 않았다. 바인더의 값이 나오기 전에 정한다.</p>
+<p>실험과의 차이를 빼고 보는 것은 1일차에 정한 규칙이다. Zn 반지름을 둘 다 넣어 보는 것과 0.10 eV 는 제안이고, 바인더의 값이 나오기 전에 정한다. 1일차에는 0.05 eV 로 적었는데, 프로그램만 바꿔도 0.09 eV 가 달라져서 넓히려고 한다.</p>
 
 <h2 id="status">지금 어디까지 왔나</h2>
 <table class="steps">
 <thead><tr><th scope="col">단계</th><th scope="col">하는 계산</th><th scope="col">나온 것과 남은 것</th><th scope="col">지금</th></tr></thead>
 <tbody>
 <tr><th scope="row">0 단계</th><td>물만 두른 Zn²⁺</td><td class="until">기준 넷을 다 넘었다</td><td class="state ready">끝</td></tr>
-<tr><th scope="row">1 단계</th><td>작은 카복실산 이온 둘을 문헌과 실험에 맞대기</td><td class="until">프로판산 이온은 범위 밖이고 까닭을 찾았다. 아세트산 이온이 남았다</td><td class="state">계산 중</td></tr>
-<tr><th scope="row">2 단계</th><td>PAA 사슬을 반복 단위 하나에서 넷까지 늘리기</td><td class="until">1 단계가 끝나면 넘어갈지 정한다</td><td class="state wait">대기</td></tr>
+<tr><th scope="row">1 단계</th><td>작은 카복실산 이온 둘을 문헌과 실험에 맞대기</td><td class="until">프로판산 이온은 범위 밖이고 까닭을 찾았다. 아세트산 이온은 실험보다 0.38 eV 세게 붙는다</td><td class="state ready">끝</td></tr>
+<tr><th scope="row">2 단계</th><td>PAA 사슬을 반복 단위 하나에서 넷까지 늘리기</td><td class="until">계산량과 규칙을 정하고 시작한다</td><td class="state wait">대기</td></tr>
 <tr><th scope="row">3 단계</th><td>교환 에너지. PAA (–COOH, –COO⁻), PVDF, 셀룰로스</td><td class="until">PAA 를 어떤 상태로 쓰는지 알아야 한다</td><td class="state wait">대기</td></tr>
 <tr><th scope="row">4 – 6 단계</th><td>단계별 탈용매화 에너지, ESP 지도, 요오드종 결합 에너지</td><td class="until">3 단계 다음에 한다</td><td class="state wait">대기</td></tr>
 </tbody>
@@ -207,7 +214,7 @@ ol.refs li:target { background: var(--note-bg); }
 </ul>
 
 <h2 id="method">계산 방법</h2>
-<p>프로그램은 ORCA 6.1.1 이고, 물만 두른 Zn²⁺ 는 r2SCAN-3c, 프로판산 이온은 선행 연구의 방법인 B3LYP/def2-TZVPP 로 계산했다. 주변의 물은 연속 용매 모형 SMD 로 둔다. 프로그램을 바꾼 비교는 ORCA 가 낸 구조를 그대로 넣은 단일점 계산이다. 그림 2 는 NWChem 7.2.3, 그림 3 의 1.39 Å 값은 PySCF 2.15.1 로 구했다. PySCF 에 2.10 Å 를 넣으면 ORCA 와 0.01 eV 안에서 같다.</p>
+<p>프로그램은 ORCA 6.1.1 이고, 물만 두른 Zn²⁺ 와 아세트산 이온은 r2SCAN-3c, 프로판산 이온은 선행 연구의 방법인 B3LYP/def2-TZVPP 로 계산했다. 주변의 물은 연속 용매 모형 SMD 로 둔다. 프로그램을 바꾼 비교는 ORCA 가 낸 구조를 그대로 넣은 단일점 계산이다. 그림 2 는 NWChem 7.2.3, 그림 3 의 1.39 Å 값은 PySCF 2.15.1 로 구했다. PySCF 에 2.10 Å 를 넣으면 ORCA 와 0.01 eV 안에서 같다. 아세트산 이온의 자유 에너지는 298 K 이고 물의 농도 55.34 M 를 넣었다. 실험값은 25 °C, 이온 세기 0.1 M 에서 잰 결합 상수 (log K 0.93) 로 셈했다.</p>
 
 <h2 id="refs">참고 문헌</h2>
 <ol class="refs">

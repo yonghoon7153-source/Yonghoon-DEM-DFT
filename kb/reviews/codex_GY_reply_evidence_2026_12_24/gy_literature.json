@@ -1,0 +1,24 @@
+{
+  "commit": "bd1c70d1c3648ee762d0cc4f2d97edbb697118e2",
+  "notes_indices_and_crops_git_blob_ids": {
+    "litdb/papers/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer.md": "297ae27868791707b5b838d15438cdb79726a94f",
+    "litdb/papers/kim2026_agc_anodeless_lowtemp_pouch.md": "eadf1fb242f61577848942fc4a9950ec485077d0",
+    "litdb/papers/park2025_li_kinetics_agc_porous_interlayer_reservoir_free.md": "b69a2e1de0f4820a91801473afc914cf4e5dff75",
+    "litdb/papers/spencerjolly2023_ag_graphite_interlayer_operando_xrd.md": "52ab0182730756b69a57c8d32cbbbcfda49e851e",
+    "litdb/papers/lu2026_li_ag_interface_thermodynamics_kinetics.md": "6e369073e02d9e4f6bc213e2eadbde0ebfbe5d7a",
+    "litdb/papers/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide.md": "0df1eac0ebf31dea600dad1d04846dd3b2e3cc59",
+    "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/figures.json": "0bab70c70a4b4b74088b2030086e94868ea9b460",
+    "litdb/figures/kim2026_agc_anodeless_lowtemp_pouch/figures.json": "1dcd489a2523c7e01fb3c5e7be8c15470332a80c",
+    "litdb/figures/park2025_li_kinetics_agc_porous_interlayer_reservoir_free/figures.json": "c184393e7db3464372325b1468856e281c9c8dd1",
+    "litdb/figures/spencerjolly2023_ag_graphite_interlayer_operando_xrd/figures.json": "6021756bdc803bcaf0ebfdc7c7db07270853e7be",
+    "litdb/figures/lu2026_li_ag_interface_thermodynamics_kinetics/figures.json": "1658623486be1d831354e2d61654f35638e9e970",
+    "litdb/figures/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide/figures.json": "d952b6fdad35689d0f7f3a3cf6f2ab8ac542269a",
+    "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/fig_2.png": "fe6bf62edda52613ef8c335331bd55ef0d3eac16",
+    "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/txt_s3_dft_method.png": "75c2449771466167ea00b08b17deef17b2e9c3c0",
+    "litdb/figures/kim2026_agc_anodeless_lowtemp_pouch/fig_2.png": "1d8635ce27dfff3e8882699f59f2be03f570e550",
+    "litdb/figures/park2025_li_kinetics_agc_porous_interlayer_reservoir_free/fig_S9.png": "3a7a0ea30b9d281e4bfeddf35a4bc06c4a74eee1",
+    "litdb/figures/spencerjolly2023_ag_graphite_interlayer_operando_xrd/fig_2.png": "de539551ce231a361b8cb2e4c66befb1a12112e8",
+    "litdb/figures/lu2026_li_ag_interface_thermodynamics_kinetics/tab_1.png": "a3f00c12c339edba3f14cade2bfe316cb3820fb3",
+    "litdb/figures/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide/fig_8.png": "d8395dcd7fffe72434d361c01f5ffcb9f95e0a9c"
+  }
+}

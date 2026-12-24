@@ -1,0 +1,102 @@
+{
+  "commit": "bd1c70d1c",
+  "count": 16,
+  "figures": [
+    {
+      "file": "yuan2026_fig2_neb_xrd_xps_sem.png",
+      "repo_rel_source": "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/fig_2.png",
+      "bytes": 2314489,
+      "purpose": "Yuan 2026 Fig. 2: XRD/XPS (LiC6 by XPS only), DFT models (2d) & CI-NEB barriers (2e: LiC6 ~0.281, Li3Bi(111) ~0.287, interface ~0.135 eV)"
+    },
+    {
+      "file": "yuan2026_txt_s3_dft_method.png",
+      "repo_rel_source": "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/txt_s3_dft_method.png",
+      "bytes": 181121,
+      "purpose": "Yuan 2026 SI p.3 DFT method: VASP PBE+D3 520 eV 3x3x1, no cell size/strain/path details"
+    },
+    {
+      "file": "yuan2026_txt_p3_neb_superhighway.png",
+      "repo_rel_source": "litdb/figures/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer/txt_p3_neb_superhighway.png",
+      "bytes": 102445,
+      "purpose": "Yuan 2026 p.3 text claim for NEB diffusion superhighway"
+    },
+    {
+      "file": "kim2026_fig2_xafs_xrd_phases.png",
+      "repo_rel_source": "litdb/figures/kim2026_agc_anodeless_lowtemp_pouch/fig_2.png",
+      "bytes": 956960,
+      "purpose": "Kim 2026 Fig. 2: operando QEXAFS & ex situ XRD phase map (45 C end = delta + Li3Ag; 25 C = beta, gamma3, Li3Ag, gamma2, delta)"
+    },
+    {
+      "file": "kim2026_fig5_dft_barriers.png",
+      "repo_rel_source": "litdb/figures/kim2026_agc_anodeless_lowtemp_pouch/fig_5.png",
+      "bytes": 2434482,
+      "purpose": "Kim 2026 Fig. 5d: DFT barrier chart showing Li 0.75 eV vs Li4Ag 0.09, Li3Ag 0.12, Li2Ag 0.20 (contradicts Fig. S11)"
+    },
+    {
+      "file": "kim2026_figS11_neb_table.png",
+      "repo_rel_source": "litdb/figures/kim2026_agc_anodeless_lowtemp_pouch/fig_S11.png",
+      "bytes": 121969,
+      "purpose": "Kim 2026 Fig. S11: NEB image table showing bcc Li = 0.6360 eV (not 0.75) and hcp Li2Ag/Li3Ag/Li4Ag (not D03) with asymmetric endpoints"
+    },
+    {
+      "file": "park2025_figS9_gitt_diffusivity.png",
+      "repo_rel_source": "litdb/figures/park2025_li_kinetics_agc_porous_interlayer_reservoir_free/fig_S9.png",
+      "bytes": 323697,
+      "purpose": "Park 2025 Fig. S9: GITT D (0-0.2 V: 4.45e-10, 1.59e-9 [3.6x], 3.14e-9 [7.1x] cm2/s at same 1:3 Ag:C) and sloping CB GITT curves"
+    },
+    {
+      "file": "park2025_fig4_xrd_ag50_ag200.png",
+      "repo_rel_source": "litdb/figures/park2025_li_kinetics_agc_porous_interlayer_reservoir_free/fig_4.png",
+      "bytes": 71221,
+      "purpose": "Park 2025 Fig. 4: XRD after 1 mAh/cm2 showing Ag+LiAg+Li9Ag4 (200 nm) and Li9Ag4+Li10Ag3 (50 nm) + 36 deg peak (no Li3Ag)"
+    },
+    {
+      "file": "park2025_figS13_porosity_29pct.png",
+      "repo_rel_source": "litdb/figures/park2025_li_kinetics_agc_porous_interlayer_reservoir_free/fig_S13.png",
+      "bytes": 1913814,
+      "purpose": "Park 2025 Fig. S13: Cryo-FIB-SEM initial 2D porosity ~29% after 380 MPa pressing"
+    },
+    {
+      "file": "spencerjolly2023_fig1_operando_xrd_charge.png",
+      "repo_rel_source": "litdb/figures/spencerjolly2023_ag_graphite_interlayer_operando_xrd/fig_1.png",
+      "bytes": 1205890,
+      "purpose": "Spencer-Jolly 2023 Fig. 1: operando PXRD charge (~105 mV LiC12 has LixAg only; LiAg forms ONLY after LiC6; then Li9Ag4 -> Li10Ag3; no Li3Ag)"
+    },
+    {
+      "file": "spencerjolly2023_fig2_licx_ag_reactivity.png",
+      "repo_rel_source": "litdb/figures/spencerjolly2023_ag_graphite_interlayer_operando_xrd/fig_2.png",
+      "bytes": 157572,
+      "purpose": "Spencer-Jolly 2023 Fig. 2: LiC12+Ag produces NO LiAg; ONLY LiC6+Ag forms LiAg + LiC12"
+    },
+    {
+      "file": "hiraoka2025_fig3_operando_raman_spectra.png",
+      "repo_rel_source": "litdb/figures/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide/fig_3.png",
+      "bytes": 493679,
+      "purpose": "Hiraoka 2025 Fig. 3: operando Raman of disordered CB (broad D/G, no 2D band; D/G vanish at high SOC / post-short)"
+    },
+    {
+      "file": "hiraoka2025_fig4_dg_shift_vs_voltage.png",
+      "repo_rel_source": "litdb/figures/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide/fig_4.png",
+      "bytes": 1039294,
+      "purpose": "Hiraoka 2025 Fig. 4: D/G shift vs full-cell voltage (no reference electrode, no LiC6 staging/quantification)"
+    },
+    {
+      "file": "hiraoka2025_fig8_cb_intercalation_schematic.png",
+      "repo_rel_source": "litdb/figures/hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide/fig_8.png",
+      "bytes": 259905,
+      "purpose": "Hiraoka 2025 Fig. 8: disordered CB schematic (locally ordered layers + functional groups; no DFT/basal-plane claim in paper)"
+    },
+    {
+      "file": "lu2026_tab1_bulk_vacancy_barriers.png",
+      "repo_rel_source": "litdb/figures/lu2026_li_ag_interface_thermodynamics_kinetics/tab_1.png",
+      "bytes": 55272,
+      "purpose": "Lu & Trinkle 2026 Table 1: VASP PBE (no D3) bulk vacancy barriers (v_Ag 0.57, Li_Ag 0.21, v_Li 0.038, Ag_Li 0.14 eV) vs MACE-MP-0"
+    },
+    {
+      "file": "lu2026_fig4_interface_vacancy_mep.png",
+      "repo_rel_source": "litdb/figures/lu2026_li_ag_interface_thermodynamics_kinetics/fig_4.png",
+      "bytes": 119629,
+      "purpose": "Lu & Trinkle 2026 Fig. 4: interfacial vacancy migration paths FCC(111) vs FCC(100)"
+    }
+  ]
+}

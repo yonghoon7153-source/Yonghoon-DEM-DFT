@@ -11,7 +11,7 @@
 
 차례 (종마다 · 규칙 = RULE = 카드 개정 1 · 훑기의 시작 수와 넘기는 수도 여기 든다): ① 시작 구조 전부를 r2SCAN-3c · 물속 단일점으로 다시 세운다 ② 묶음마다 그 최저에서 sp_window 안의 것을 낮은 차례로 이완한다 (적어도 opt_min · 많아야 opt_max ·
   쓸 구조가 opt_min 이 안 되면 opt_max 까지 채운다) ③ 이완한 것 가운데 묶음마다 가장 낮은 것과, freq_window 안이면 둘째까지 진동 (같은 구조로 모인 것은 한 번만) ④ 허수 모드가 imag_limit 아래면 그 모드로 한 번 밀어 이완 · 진동을 다시.
-  mode = both 인 종은 카드의 원래 고르기 (xTB 순위로 묶음마다 넷 · 이완한 것 모두 진동 · I₃⁻ 종은 단일점 순위) 도 같이 돌려 두 규칙의 답을 견준다.
+  mode = both 인 종은 카드의 원래 고르기 (xTB 순위로 묶음마다 넷 · 이완한 것 모두 진동) 도 같이 돌려 두 규칙의 답을 견준다.
   줄인 규칙의 최저 G 가 카드 것보다 check_eV 넘게 높은 종이 하나라도 있으면 나머지 (mode = reduced) 를 시작하지 않고 멈춘다 (개정 1 ② · 사용자가 정한 뒤 --past_check).
   다음에 할 잡은 plan() 하나가 정한다 — 끝난 결과만 보고 정하므로 멈췄다 다시 붙여도 같은 차례로 이어지고, 읽을 때도 같은 함수가 고른 까닭을 다시 낸다.
 종료 코드: 0 끝 · 2 시작 거부 · 3 기계가 바쁨 · 4 기술적으로 멈춤 (메모리 · MPI · 판 · 입력 · 모르는 오류 → 고친 뒤 --retry) · 5 규칙 · 상한에 걸려 멈춤.
@@ -241,7 +241,7 @@ def plan(s, R, G, start):
         near = sum(E[x] <= E[line[0]] + RULE["sp_window_eV"] / EV for x in line)
         take["줄임", b] = fill(line, near, lambda x: R("opt", x) is not None, lambda x: usable("opt", x), RULE["opt_min"])
         if s["mode"] == "both":
-            take["카드", b] = sorted((x for x in v if x in E), key=lambda x: (E[x], v[x]) if s["kind"] == "I3L" else v[x])[:RULE["card_top"]]
+            take["카드", b] = sorted((x for x in v if x in E), key=v.get)[:RULE["card_top"]]
     todo = [("opt", x) for x in dict.fromkeys(y for v in take.values() for y in v) if R("opt", x) is None]
     if todo:
         return todo, rec
@@ -261,8 +261,7 @@ def plan(s, R, G, start):
     if need:
         return need, rec
     val = {x: v for x, (_, v) in got.items() if v}
-    if s["kind"] != "I3L":                              # I₃⁻ 종의 순위는 자리의 번호일 뿐이다
-        rec["단일점_최저의_xTB_순위"] = first
+    rec["단일점_최저의_xTB_순위"] = first
     rec["답"] = min(val.values(), key=lambda v: v["G"], default=None)
     for rule in dict.fromkeys(r for r, _ in take):
         low = {b: min((val[x]["G"] for x in freq[rule, b] if x in val), default=None) for b in mine}
@@ -630,12 +629,6 @@ def selftest():
         chk(r["줄여도_된다"] is want and abs(r["두_규칙의_차_eV"] + gA1) < 1e-9 and r["답"]["이름표"] == "A1", ("" if want else "⛔음성: ") + f"두 규칙: 카드만 찾은 {lab} → " + ("줄여도 된다" if want else "줄이지 않는다") + " · 답은 둘 가운데 낮은 것")
     d, r = sim(spec("both"), far, why={("fq", f"{b}{i}"): "scf" for b in "AB" for i in (1, 2)})
     chk(r["줄여도_된다"] is False and r["두_규칙의_차_eV"] is None and r["답"]["이름표"] == "A3", "⛔음성: 한 규칙에 쓸 값이 없으면 '줄여도 된다' 로 읽지 않는다")
-    s = spec("both", "I3L"); s["kind"], s["main"] = "I3L", "free"      # 꼴은 여기서 안 본다 — 카드 고르기의 차례만
-    import unittest.mock as um
-    with um.patch.object(sys.modules[__name__], "state_of", lambda *a: "free"):
-        d, r = sim(s, two([3.0, 2.0, 1.0, 0.5, 0.0], [0, 1, 2, 3, 4]))
-    chk(r["고른_것"]["카드"]["이완"]["A"] == ["A5", "A4", "A3", "A2"], "I₃⁻ 종은 카드 고르기도 단일점 순위로 (xTB 순위가 없다)")
-    chk("단일점_최저의_xTB_순위" not in r and "xTB 순위" not in "\n".join(lines(r)), "I₃⁻ 종에는 xTB 순위 줄이 없다")
     one = {"name": "i3", "kind": "ref", "main": "ref", "mode": "ref", "tags": [{"tag": "R1", "batch": "R", "rank": 1, "same_as": None}]}
     d, r = sim(dict(one), {"R1": -1.0}); d2, r2 = sim(dict(one), {}, why={("opt", "R1"): "scf"})
     chk(d == [("opt", "R1")] and abs(r["답"]["E"] + 1.0 / EV) < 1e-12 and r2["답"] is None and "opt R1" in r2["버린_것"], "기준 분자: 이완 하나 · ⛔음성: 안 되면 값이 없다")

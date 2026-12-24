@@ -1,0 +1,39 @@
+=== Q5/Q8/Q10 PROGRAMMATIC AUDIT AT COMMIT bd1c70d1c ===
+
+[1] Electron parity across all 14 DFT cells in cells_check.json (card sets spin OFF / nspin=1):
+  graphite(0001) 4x4 · 3 sheets + Li                             | nelec=387 (ODD ) | bare_host=384 (EVEN) | est=15.7 GB
+  LiC12(0001) 2x2 · 3 sheets (one filled, one empty gallery) + Li | nelec=303 (ODD ) | bare_host=300 (EVEN) | est=10.9 GB
+  LiC6(0001) 2x2 · 4 sheets + Li                                 | nelec=423 (ODD ) | bare_host=420 (EVEN) | est=14.7 GB
+  LiAg(110) 3x2 · 5 planes + Li                                  | nelec=663 (ODD ) | bare_host=660 (EVEN) | est=17.6 GB
+  Li3Ag(111) 2x2 · 12 planes + Li                                | nelec=339 (ODD ) | bare_host=336 (EVEN) | est=15.0 GB
+  Li3Ag(110) 1x2 · 5 planes + Li                                 | nelec=283 (ODD ) | bare_host=280 (EVEN) | est=11.3 GB
+  Li(110) 3x3 · 7 planes + Li                                    | nelec=192 (EVEN) | bare_host=189 (ODD ) | est=20.4 GB
+  bulk LiAg 3x3x3 (one Li vacancy)                               | nelec=591 (ODD ) | bare_host=594 (EVEN) | est= 7.2 GB
+  bulk Li3Ag primitive 3x3x3 (one Li vacancy)                    | nelec=753 (ODD ) | bare_host=756 (EVEN) | est=18.8 GB
+  bulk Li 3x3x3 (one vacancy)                                    | nelec=159 (ODD ) | bare_host=162 (EVEN) | est= 9.5 GB
+  LiC6 | Li3Ag(111) 2x2 · 2 sheets · 8 planes + Li               | nelec=431 (ODD ) | bare_host=428 (EVEN) | est=15.0 GB
+  LiC6 | Li3Ag(111) 2x2 · 3 sheets · 12 planes + Li              | nelec=651 (ODD ) | bare_host=648 (EVEN) | est=21.3 GB
+  LiC12 | LiAg(111) 2x2 · 3 sheets · 12 planes + Li              | nelec=831 (ODD ) | bare_host=828 (EVEN) | est=20.2 GB
+  LiC6 2x2 | Li(111) r3xr3 · 3 sheets · 10 planes + Li           | nelec=405 (ODD ) | bare_host=402 (EVEN) | est=19.1 GB
+  => 13/14 carrier cells are ODD-electron; 14/14 pairs have an ODD-electron member!
+
+[2] Stage-0 benchmark cross-check:
+  Card lic6_surface_1_24_eV: {'ours_dft': [0.287, 0.29], 'tol': 0.05}
+  diffusion.json lic6_0001_dft_scf: method='DFT SCF on UMA-NEB geometry (7 images)', endpoint=0.287, effective=0.309, asym=-0.022
+  diffusion.json lic6_0001_uma: method='UMA-oc20 + CI-NEB', barrier=0.241 eV (NO D3!)
+  vgcf_hbn_neb.json: 2L_gr=0.2848/0.2864, 1L1L=0.3567, 2L2L=0.1473
+  vgcf_hbn_neb.json D3 correction note present: True (actually D3(BJ)+ATM 3-body, PAW 60/480, nspin=2, no dipole!)
+  vgcf_hbn_neb.json h-BN corrugation warning: h-BN sheets show 0.27-0.37 A out-of-plane spread in EVERY cell, vs 0.02-0.11 A for graphene. A relaxed free-st...
+
+[3] UMA vs DFT alloy plane counts in cells_check.json:
+  UMA LiC6|Li3Ag(111)   : planes=11, stoich_repeat=4, rem=3 (NON-STOICHIOMETRIC!)
+  UMA LiC12|LiAg(111)   : planes=11, stoich_repeat=2, rem=1 (NON-STOICHIOMETRIC!)
+  UMA LiC6|Li(111)      : planes=10, stoich_repeat=1, rem=0 (ok)
+  UMA LiC6|Li(111)      : planes=10, stoich_repeat=1, rem=0 (ok)
+
+[4] Stage-2 GPU-h audit (card assumes 50 SCF x 2.5 h + 4 saddles x 12 h = 173 h vs 180 h cap):
+  Card estimate : 173.0 GPU-h (only 7.0 h / 3.9% headroom vs 180 h cap)
+  Realistic low : 212.0 GPU-h (+32.0 h OVER Stage-2 cap!)
+  Realistic high: 320.0 GPU-h (+140.0 h OVER Stage-2 cap!)
+  Proposed 6-model core (drop B1/B3/B0, defer A0/I0/C12b, trim C-surface MD):
+    Stage 0 (~18 h, incl. Q4 9-point strain/facet DFT test ~5 h) + Stage 1 (~65-75 h) + Stage 2 (~125-145 h) = ~210-238 GPU-h (fits safely inside 320 h cap!)

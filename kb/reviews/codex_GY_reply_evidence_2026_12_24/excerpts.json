@@ -1,0 +1,418 @@
+{
+  "card": {
+    "T_K": 298.15,
+    "nu0_s-1_assumed": 10000000000000.0,
+    "order_min_eV": 0.1,
+    "flat_floor_eV": 0.1,
+    "verdict_axes": [
+      "Q",
+      "E_m"
+    ],
+    "unconditional_sentence_needs_both_axes": true,
+    "controls": {
+      "uma_tasks_measured": [
+        "omat",
+        "oc20"
+      ],
+      "uma_task_if_both_pass": "omat",
+      "two_layer_graphene_surface_eV": {
+        "ours_dft": 0.285,
+        "tol": 0.05
+      },
+      "gap_between_sheets_eV": {
+        "ours_dft": {
+          "1L|1L": 0.357,
+          "2L|2L": 0.147
+        },
+        "tol": 0.1,
+        "if_missed": "맞닿은 모형의 DFT 확인을 둘에서 넷으로"
+      },
+      "lic6_surface_1_24_eV": {
+        "ours_dft": [
+          0.287,
+          0.29
+        ],
+        "tol": 0.05
+      },
+      "coverage_direction": "E_m(1/54) > E_m(1/12)",
+      "metal_hops_eV": {
+        "v_Ag": 0.57,
+        "Li_in_Ag": 0.21,
+        "Ag_in_Li": 0.14,
+        "v_Li": 0.038
+      },
+      "metal_tol_eV": 0.1,
+      "metal_order": [
+        "v_Ag",
+        "Li_in_Ag",
+        "Ag_in_Li",
+        "v_Li"
+      ],
+      "lattice_tol_pct": 1.0
+    },
+    "uma_map": {
+      "relax_fmax_eV_A": 0.02,
+      "neb_images": 7,
+      "neb_fmax_eV_A": 0.03,
+      "start_grid_A": [
+        0.8,
+        0.55
+      ],
+      "grid_change_max_eV": 0.02,
+      "extra_layer_change_max_eV": 0.03,
+      "strain_change_max_eV": 0.03,
+      "imaginary_modes_at_deciding_saddle": 1,
+      "md": {
+        "T_K": 400,
+        "ps": 100,
+        "dt_fs": 2
+      }
+    },
+    "dft": {
+      "ecutwfc_Ry": 52,
+      "ecutrho_Ry": 520,
+      "k_spacing_A-1": 0.2,
+      "degauss_Ry": 0.01,
+      "conv_thr": 1e-08,
+      "uma_minus_dft_pass_eV": 0.05,
+      "uma_minus_dft_stop_eV": 0.1,
+      "k_change_max_eV": 0.01,
+      "residual_force_max_eV_A": 0.15,
+      "gpu_est_max_GB": 22
+    },
+    "host": {
+      "registry_starts": 12,
+      "max_li_changes": 3,
+      "host_atom_shift_max_A": 1.5,
+      "lower_energy_reset_eV": 0.02,
+      "max_resets": 2
+    },
+    "strain_max_pct": {
+      "uma": 3.0,
+      "dft_small": 6.0
+    },
+    "cost_cap_gpu_h": {
+      "stage0": 20,
+      "stage1": 120,
+      "stage2": 180,
+      "total": 320
+    },
+    "from_cells_check": {
+      "factor_at_0.10_eV": 49.0,
+      "kT_ln10_298K_eV": 0.0592,
+      "alloy_share_1to3": {
+        "start": 0.057,
+        "mid": 0.096,
+        "end": 0.171
+      },
+      "separated_factor_1to3": {
+        "start": 1.18,
+        "mid": 1.32,
+        "end": 1.62
+      },
+      "separated_factor_1to1_end": 2.85,
+      "largest_used_dft_cell_GB": 21.3,
+      "largest_strain_pct": {
+        "uma": 2.77,
+        "dft_small": 5.04
+      },
+      "stage1_gpu_h_estimate": 87.0
+    }
+  },
+  "cells": {
+    "schema": "agc_li_diffusion_cells_check/v1",
+    "date": "2026-12-23",
+    "energies_computed": 0,
+    "lattice_note": "0 단계 전 어림 격자: LiC6 · LiC12 √3 셀 4.30 Å · Li 3.43 · LiAg 3.17 · Li3Ag 6.404 (bcc 로 3.202) Å",
+    "contact_cells_uma": {
+      "LiC6|Li3Ag(110)": [
+        {
+          "area_A2": 208.2,
+          "strain_pct": 2.77,
+          "atoms": 400,
+          "alloy_planes": 5
+        },
+        {
+          "area_A2": 320.3,
+          "strain_pct": 1.23,
+          "atoms": 620,
+          "alloy_planes": 5
+        }
+      ],
+      "LiC6|Li3Ag(111)": [
+        {
+          "area_A2": 208.2,
+          "strain_pct": 1.16,
+          "atoms": 392,
+          "alloy_planes": 11
+        }
+      ],
+      "LiC12|LiAg(110)": [
+        {
+          "area_A2": 256.2,
+          "strain_pct": 2.07,
+          "atoms": 500,
+          "alloy_planes": 5
+        },
+        {
+          "area_A2": 288.2,
+          "strain_pct": 1.74,
+          "atoms": 560,
+          "alloy_planes": 5
+        }
+      ],
+      "LiC12|LiAg(111)": [
+        {
+          "area_A2": 208.2,
+          "strain_pct": 0.17,
+          "atoms": 392,
+          "alloy_planes": 11
+        }
+      ],
+      "LiC6|Li(110)": [
+        {
+          "area_A2": 128.1,
+          "strain_pct": 2.36,
+          "atoms": 235,
+          "alloy_planes": 5
+        },
+        {
+          "area_A2": 224.2,
+          "strain_pct": 0.8,
+          "atoms": 415,
+          "alloy_planes": 5
+        }
+      ],
+      "LiC6|Li(111)": [
+        {
+          "area_A2": 64.1,
+          "strain_pct": 2.36,
+          "atoms": 110,
+          "alloy_planes": 10
+        },
+        {
+          "area_A2": 144.1,
+          "strain_pct": 0.52,
+          "atoms": 250,
+          "alloy_planes": 10
+        }
+      ]
+    },
+    "largest_strain_pct": {
+      "uma": 2.77,
+      "dft_small": 5.04
+    },
+    "stage1_gpu_h_estimate": {
+      "start_grid": 21.6,
+      "hops": 19.5,
+      "md": 30.5,
+      "other_face_end_state": 12.5,
+      "registry_layer_strain_host": 3.0,
+      "total": 87.0
+    },
+    "dft_cells": [
+      {
+        "cell": "graphite(0001) 4x4 · 3 sheets + Li",
+        "atoms": 97,
+        "electrons": 387,
+        "V_A3": 1828.5,
+        "gpu_est_GB": 15.7,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "LiC12(0001) 2x2 · 3 sheets (one filled, one empty gallery) + Li",
+        "atoms": 77,
+        "electrons": 303,
+        "V_A3": 1413.0,
+        "gpu_est_GB": 10.9,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "LiC6(0001) 2x2 · 4 sheets + Li",
+        "atoms": 109,
+        "electrons": 423,
+        "V_A3": 1671.7,
+        "gpu_est_GB": 14.7,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "LiAg(110) 3x2 · 5 planes + Li",
+        "atoms": 61,
+        "electrons": 663,
+        "V_A3": 2043.5,
+        "gpu_est_GB": 17.6,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "Li3Ag(111) 2x2 · 12 planes + Li",
+        "atoms": 49,
+        "electrons": 339,
+        "V_A3": 1787.8,
+        "gpu_est_GB": 15.0,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "Li3Ag(110) 1x2 · 5 planes + Li",
+        "atoms": 41,
+        "electrons": 283,
+        "V_A3": 1395.3,
+        "gpu_est_GB": 11.3,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "Li(110) 3x3 · 7 planes + Li",
+        "atoms": 64,
+        "electrons": 192,
+        "V_A3": 2212.6,
+        "gpu_est_GB": 20.4,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "bulk LiAg 3x3x3 (one Li vacancy)",
+        "atoms": 53,
+        "electrons": 591,
+        "V_A3": 860.1,
+        "gpu_est_GB": 7.2,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "bulk Li3Ag primitive 3x3x3 (one Li vacancy)",
+        "atoms": 107,
+        "electrons": 753,
+        "V_A3": 1772.8,
+        "gpu_est_GB": 18.8,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "bulk Li 3x3x3 (one vacancy)",
+        "atoms": 53,
+        "electrons": 159,
+        "V_A3": 1089.5,
+        "gpu_est_GB": 9.5,
+        "alloy_strain_pct": 0.0
+      },
+      {
+        "cell": "LiC6 | Li3Ag(111) 2x2 · 2 sheets · 8 planes + Li",
+        "atoms": 85,
+        "electrons": 431,
+        "V_A3": 1783.8,
+        "gpu_est_GB": 15.0,
+        "alloy_strain_pct": -5.04
+      },
+      {
+        "cell": "LiC6 | Li3Ag(111) 2x2 · 3 sheets · 12 planes + Li",
+        "atoms": 129,
+        "electrons": 651,
+        "V_A3": 2264.2,
+        "gpu_est_GB": 21.3,
+        "alloy_strain_pct": -5.04
+      },
+      {
+        "cell": "LiC12 | LiAg(111) 2x2 · 3 sheets · 12 planes + Li",
+        "atoms": 125,
+        "electrons": 831,
+        "V_A3": 2228.3,
+        "gpu_est_GB": 20.2,
+        "alloy_strain_pct": -4.08
+      },
+      {
+        "cell": "LiC6 2x2 | Li(111) r3xr3 · 3 sheets · 10 planes + Li",
+        "atoms": 111,
+        "electrons": 405,
+        "V_A3": 2165.7,
+        "gpu_est_GB": 19.1,
+        "alloy_strain_pct": 2.36
+      }
+    ],
+    "memory_reference": {
+      "cell": "2L|2L graphene gap + Li (129 atoms) — 이 3090 에서 실제로 돌았다 (60/480 Ry)",
+      "gpu_est_GB_at_52_520": 23.2
+    },
+    "silver_share": {
+      "1:9": {
+        "start": {
+          "alloy_volume_share": 0.02,
+          "separated_silver_factor": 1.06
+        },
+        "mid": {
+          "alloy_volume_share": 0.034,
+          "separated_silver_factor": 1.11
+        },
+        "end": {
+          "alloy_volume_share": 0.064,
+          "separated_silver_factor": 1.21
+        }
+      },
+      "1:3": {
+        "start": {
+          "alloy_volume_share": 0.057,
+          "separated_silver_factor": 1.18
+        },
+        "mid": {
+          "alloy_volume_share": 0.096,
+          "separated_silver_factor": 1.32
+        },
+        "end": {
+          "alloy_volume_share": 0.171,
+          "separated_silver_factor": 1.62
+        }
+      },
+      "1:1": {
+        "start": {
+          "alloy_volume_share": 0.153,
+          "separated_silver_factor": 1.54
+        },
+        "mid": {
+          "alloy_volume_share": 0.241,
+          "separated_silver_factor": 1.95
+        },
+        "end": {
+          "alloy_volume_share": 0.382,
+          "separated_silver_factor": 2.85
+        }
+      }
+    },
+    "threshold": {
+      "kT_ln10_298K_eV": 0.0592,
+      "factor_at_0.10_eV": 49.0
+    }
+  },
+  "functions": {
+    "sublattices": "def sublattices(n):\n    \"\"\"지수 n 인 2 차원 부분격자 전부 (행 Hermite 꼴 [[a, 0], [b, n/a]] · 0 ≤ b < a) — σ(n) 개.\"\"\"\n    return [np.array([[a, 0], [b, n // a]]) for a in range(1, n + 1) if n % a == 0 for b in range(a)]",
+    "hs_bounds": "def hs_bounds(k1, k2, f2):\n    \"\"\"등방 두 상 섞임의 Hashin–Shtrikman 아래 · 위 한계 (3 차원). f2 = 상 2 의 부피 몫.\"\"\"\n    if not (0.0 <= f2 <= 1.0) or k1 <= 0 or k2 <= 0:\n        raise ValueError(\"몫은 0–1 · 전도는 양수여야 한다\")\n    if k1 == k2:\n        return k1, k1\n    lo, hi, f_hi = (k1, k2, f2) if k1 < k2 else (k2, k1, 1 - f2)\n    f_lo = 1 - f_hi\n    low = lo + f_hi / (1 / (hi - lo) + f_lo / (3 * lo)) if f_hi > 0 else lo\n    up = hi + f_lo / (1 / (lo - hi) + f_hi / (3 * hi)) if f_lo > 0 else hi\n    return low, up",
+    "separated_factor": "def separated_factor(f):\n    \"\"\"고르게 떨어져 흩어진 합금이 무한히 빠를 때 층 전체가 빨라지는 배수 (Maxwell 식 = 아래 한계의 극한).\n    ⚠ 위쪽 끝이 아니다 — 합금끼리 닿거나 이어지면 이보다 커진다.\"\"\"\n    return (1 + 2 * f) / (1 - f)",
+    "diff": "def diff(a, b, path=\"\"):\n    if isinstance(a, dict) and isinstance(b, dict):\n        out = [path + \"/\" + k + \" 한쪽에만 있다\" for k in sorted(set(a) ^ set(b))]\n        for k in sorted(set(a) & set(b)):\n            out += diff(a[k], b[k], path + \"/\" + k)\n        return out\n    if isinstance(a, list) and isinstance(b, list):\n        if len(a) != len(b):\n            return [path + \" 길이 다름\"]\n        return [x for i, (p, q) in enumerate(zip(a, b)) for x in diff(p, q, \"%s[%d]\" % (path, i))]\n    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):\n        return [] if abs(a - b) <= 1e-6 + 1e-9 * abs(a) else [\"%s %r ≠ %r\" % (path, a, b)]\n    return [] if a == b else [\"%s %r ≠ %r\" % (path, a, b)]",
+    "card_lines": "def card_lines(fresh, card):\n    \"\"\"카드가 옮겨 적은 수 (machine_checks.from_cells_check) 가 다시 셈한 값과 같은가.\"\"\"\n    want = (card.get(\"machine_checks\") or {}).get(\"from_cells_check\")\n    if not want:\n        return [\"카드에 machine_checks.from_cells_check 가 없다\"]\n    big = max(c[\"gpu_est_GB\"] for c in fresh[\"dft_cells\"])\n    have = {\"factor_at_0.10_eV\": fresh[\"threshold\"][\"factor_at_0.10_eV\"], \"kT_ln10_298K_eV\": fresh[\"threshold\"][\"kT_ln10_298K_eV\"],\n            \"alloy_share_1to3\": {s: fresh[\"silver_share\"][\"1:3\"][s][\"alloy_volume_share\"] for s in (\"start\", \"mid\", \"end\")},\n            \"separated_factor_1to3\": {s: fresh[\"silver_share\"][\"1:3\"][s][\"separated_silver_factor\"] for s in (\"start\", \"mid\", \"end\")},\n            \"separated_factor_1to1_end\": fresh[\"silver_share\"][\"1:1\"][\"end\"][\"separated_silver_factor\"],\n            \"largest_used_dft_cell_GB\": big, \"largest_strain_pct\": fresh[\"largest_strain_pct\"],\n            \"stage1_gpu_h_estimate\": fresh[\"stage1_gpu_h_estimate\"][\"total\"]}\n    mc, bad = card[\"machine_checks\"], []\n    lim = mc.get(\"strain_max_pct\") or {}\n    for k, v in fresh[\"largest_strain_pct\"].items():\n        if not v <= lim.get(k, -1):\n            bad.append(\"카드의 변형 한도 (%s) 를 넘는 셀이 있다: %.2f %%\" % (k, v))\n    if not fresh[\"stage1_gpu_h_estimate\"][\"total\"] <= (mc.get(\"cost_cap_gpu_h\") or {}).get(\"stage1\", -1):\n        bad.append(\"1 단계 시간 어림이 카드의 상한을 넘는다\")\n    if not big <= (mc.get(\"dft\") or {}).get(\"gpu_est_max_GB\", -1):\n        bad.append(\"DFT 셀의 메모리 어림이 카드의 상한을 넘는다\")\n    return bad + diff(want, have, \"카드\")",
+    "pbc_xy_dist": "def pbc_xy_dist(p, q, cell):\n    \"\"\"Minimum-image in-plane distance between two cartesian points.\"\"\"\n    d = np.array(p[:2]) - np.array(q[:2])\n    # use 2D part of cell\n    A = cell[:2, :2]\n    try:\n        f = np.linalg.solve(A.T, d)\n    except np.linalg.LinAlgError:\n        return np.linalg.norm(d)\n    f -= np.round(f)\n    d2 = A.T @ f\n    return np.linalg.norm(d2)",
+    "hnf2": "def hnf2(n):\n    out = []\n    for a in range(1, n + 1):\n        if n % a:\n            continue\n        d = n // a\n        for b in range(d):\n            out.append(np.array([[a, 0], [b, d]]))\n    return out"
+  },
+  "lic6": {
+    "lic6_0001_uma": {
+      "barrier_eV": 0.241
+    },
+    "lic6_0001_dft_scf": {
+      "endpoint_barrier_eV": 0.287,
+      "effective_barrier_eV": 0.309,
+      "rel_energies_eV": [
+        0.0,
+        0.1674,
+        0.2818,
+        0.2866,
+        0.2764,
+        0.1583,
+        -0.0222
+      ]
+    }
+  },
+  "vgcf": {
+    "Li_in_gallery_1L1L": {
+      "Ea_forward_eV": 0.356724
+    },
+    "Li_in_gallery_2L2L": {
+      "Ea_forward_eV": 0.147314
+    },
+    "Li_on_graphene_2L": {
+      "Ea_forward_eV": 0.284807
+    }
+  }
+}

@@ -1,13 +1,13 @@
 ---
 title: "GY 프롬프트 — Ag–C 리튬 확산 카드 (리튬이 든 탄소 면 · Li–Ag 합금 면 · 맞닿은 틈 × 리튬화 세 상태) — 재는 양이 맞나 · 이 모형으로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)"
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [review, ag-c, lithiated-carbon, li-ag, diffusion, neb, uma, dft, estimand-card, codex, agy, prompt, letter]
 letter: GY
 track: agc-li-diffusion
 channel: codex
 kind: prompt
-status: 보낼 글 준비 12-23 — 본문 sha256 6fab81d8817bec8fced2d87c7fa269d784ae39dd83bd45f7b0e5abc3ff2ee372 · 리뷰 대상 bd1c70d1c
+status: 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 하는 중 — 본문 sha256 6fab81d8817bec8fced2d87c7fa269d784ae39dd83bd45f7b0e5abc3ff2ee372 · 리뷰 대상 bd1c70d1c
 confidence: medium
 verificationStatus: unverified
 explored: false
