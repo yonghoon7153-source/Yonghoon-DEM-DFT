@@ -1,6 +1,6 @@
 # batch 344 — 정독 질문 a–n 의 근거 (한 편 · 2026-12-24 · N-260)
 
-대상: `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` · N-260 (1저자 12-24 업로드 · 듀엣2) · 본문 13 쪽 + SI 3 쪽 + SI ZIP (POSCAR 26 + README)
+대상: `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` · N-260 (2026-12-24 · 듀엣2) · 본문 13 쪽 + SI 3 쪽 + SI ZIP (POSCAR 26 + README)
 서지: Jeremiah Thomas, Sesha Sai Behara, Anton Van der Ven, *Thermodynamic and Kinetic Properties of the Lithium−Silver System*, *Chem. Mater.* 2024, 36 (18), 8936–8948 · DOI 10.1021/acs.chemmater.4c01903
 
 이론 (DFT + CE-MC + CI-NEB) — Li–Ag 금속 합금 벌크 · DEM 0 · MPM 0 · 실험 0. 쪽 = PDF 쪽 (인쇄 쪽 = 8935 + n).
@@ -55,7 +55,7 @@
 
 ## m — 받아들일 통찰
 
-- [m] `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` | 무엇: 0 K 에너지 차가 수렴 목표 (1 meV/atom) 와 같은 크기인 상 (x = 0.75 의 D0₃ · D0₂₂ · HCP · 2.8 meV/atom) 은 하나만 골라 쓰지 않고 셋을 다 재서 '그 구조에서의 값' 으로 적는다 · 자리: 흐름 밖: Ag–C 층 Li–Ag 합금 계산 (구조 고르기) · 왜: p.4 · `Fig. 2` 삽도 · `Fig. 6` · 카드 §8 ①
+- [m] `thomas2024_li_ag_alloy_phase_stability_bain_burgers_vacancy_diffusion` | 무엇: 0 K 에너지 차가 수렴 목표 (1 meV/atom) 와 같은 자릿수인 상 (x = 0.75 의 D0₃ · D0₂₂ · HCP · 2.8 meV/atom) 은 하나만 골라 쓰지 않고 셋을 다 재서 '그 구조에서의 값' 으로 적는다 · 자리: 흐름 밖: Ag–C 층 Li–Ag 합금 계산 (구조 고르기) · 왜: p.4 · `Fig. 2` 삽도 · `Fig. 6` · 카드 §8 ①
 - [m] 같은 slug | 무엇: B2 · D0₃ 처럼 부분격자가 나뉜 질서 합금에서는 Li 최근접 홉이 불안정할 수 있어 (제자리로 돌아감) 2 원자 홉 · 2NN 홉 · 다른 원자 (Ag) 의 홉을 같이 열거한다 · 자리: 흐름 밖: 합금 NEB 설계 · 왜: p.8–9 · `Fig. 11` · `Fig. 13` · 카드 §5.6 · §5.8
 - [m] 같은 slug | 무엇: 장벽은 KRA 하나로 말하지 않고 공공 형성 에너지와 짝으로 (실효 Q ≈ ΔΩ + KRA) 보고한다 — D0₃ Li 의 KRA 0.05 도 Q ≈ 0.36 eV · FCC 속 Li Q ≈ 1.0 eV · 비대칭 홉은 앞뒤 장벽을 따로 적는다 · 자리: 흐름 밖: 확산 계산 보고 꼴 · 왜: 식 (1) · `Fig. 9a` · `Fig. 11a` · 카드 §3e · §3f [카드 산술]
 - [m] 같은 slug | 무엇: 볼록 껍질 · 준안정 이완 구조 26 개가 SI ZIP 에 있어 Ag–C 층 계산의 출발 구조 · 격자 대조로 쓸 수 있다 (B2 a 3.173 Å · Ag 원자당 부피 × 1.79 · × 3.77 · × 6.65) · 자리: 흐름 밖: Ag–C 층 계산 셀 준비 · 부피 팽창 어림 · 왜: 카드 §3g · §3h [ZIP]
@@ -69,4 +69,4 @@
 
 ## 카드 문제
 
-- `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` 35 · 184 행: Li–Ag 합금 상 이름 'Li₈Ag₃' 를 'Thomas 2024 의 전압과 맞춰' 붙였다고 적는데, Thomas 2024 에는 Li₈Ag₃ 상이 없다 (γ3 = Li₈Ag₅ · 볼록 껍질 · ZIP · `Fig. 8`). Palmer 원문 (SI p.22) 의 표기인지 그 카드의 옮김 실수인지 확인 필요 — 고치지 않음.
+- `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` 35 · 184 행: Li–Ag 합금 상 이름 'Li₈Ag₃' 를 'Thomas 2024 의 전압과 맞춰' 붙였다고 적는데, Thomas 2024 에는 Li₈Ag₃ 상이 없다 (γ3 = Li₈Ag₅ · 볼록 껍질 · ZIP · `Fig. 8`). 확인됨: Palmer 원문 (SI p.22 · 그림 S21 캡션) 이 Li₈Ag₃ 로 인쇄했고, 그 카드 35 · 184 행은 이제 원문 표기로 적고 원문 오기로 보인다고 표시했다 — 더 할 일 없음.

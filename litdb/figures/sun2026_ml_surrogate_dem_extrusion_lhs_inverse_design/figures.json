@@ -37,7 +37,7 @@
    "label": "2",
    "page": 7,
    "file": "fig_2.png",
-   "caption": "Fig. 2. (a) Schematic illustration of the strategy used to construct the time-series analysis dataset. The four approaches and their corresponding input configurations are shown, where y represents the temporal evolution of the considered microstructural property of the extruded filament. (b) Four representative simulations showing the time-dependent evolution of microstructural void fraction. respectively, and the remaining components capturing 15.0%, 13.6%, and 9.6%. The cumulative explained variance reaches 61.8% for the first three components and 90.4% for the first five, indicating that no single direction dominates the variability of the input space. This balanced distribution demonstrates that the inputs do not collapse onto a small number of dominant modes and therefore exhibit no strong redundancy. The PCA results are consistent with the low pairwise Spearman corre­ lations and ",
+   "caption": "Fig. 2. (a) Schematic illustration of the strategy used to construct the time-series analysis dataset. The four approaches and their corresponding input configurations are shown, where y represents the temporal evolution of the considered microstructural property of the extruded filament. (b) Four representative simulations showing the time-dependent evolution of microstructural void fraction.",
    "rotated_deg": 0,
    "bbox": [
     51.7,
@@ -205,13 +205,13 @@
     558.7,
     420.7
    ],
-   "w": 1999,
-   "h": 1133,
-   "dpi": 300,
+   "w": 3466,
+   "h": 1963,
+   "dpi": 520,
    "src": "1. Sup Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
-   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭 위쪽에 SI 제목 줄 ('Ion Battery Electrode Dry Manufacturing') 이 섞여 그림 배치 사각형 위 (y 149) 부터 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "recrop": "2026-12-24 듀엣2 재검토: 칸 안 글자가 읽히게 520 dpi 로 다시 자름 (PyMuPDF clip)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
    "caption_note": "2026-12-24 듀엣2: 도구가 붙인 캡션 뒤 본문 글 · 쪽 번호를 떼고 원 캡션만 남김"
   },
   {
@@ -228,13 +228,14 @@
     558.7,
     734.7
    ],
-   "w": 1999,
-   "h": 1144,
-   "dpi": 300,
+   "w": 3466,
+   "h": 1983,
+   "dpi": 520,
    "src": "1. Sup Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "blank": 0.799,
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 칸 안 글자가 읽히게 520 dpi 로 다시 자름 (PyMuPDF clip)"
   },
   {
    "key": "fS3",
@@ -250,14 +251,15 @@
     558.7,
     325.1
    ],
-   "w": 1999,
-   "h": 1144,
-   "dpi": 300,
+   "w": 3466,
+   "h": 1982,
+   "dpi": 520,
    "src": "1. Sup Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "blank": 0.784,
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
-   "caption_note": "2026-12-24 듀엣2: 도구가 붙인 캡션 뒤 본문 글 · 쪽 번호를 떼고 원 캡션만 남김"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "caption_note": "2026-12-24 듀엣2: 도구가 붙인 캡션 뒤 본문 글 · 쪽 번호를 떼고 원 캡션만 남김",
+   "recrop": "2026-12-24 듀엣2 재검토: 칸 안 글자가 읽히게 520 dpi 로 다시 자름 (PyMuPDF clip)"
   },
   {
    "key": "fS4",
@@ -659,43 +661,85 @@
    "label": "txt_p6_four_approaches_no_outlier_removal",
    "page": 6,
    "file": "txt_p6_four_approaches_no_outlier_removal.png",
-   "caption": "시계열 네 방식 A1–A4 · 이 부분은 이상치를 빼지 않고 모든 경우를 넣었다 (앞 단에서 이어지는 문단 · 첫 낱말 \"performance,\" 는 앞 단 끝 문장의 이음)",
+   "caption": "시계열 네 방식 A1–A4 · 이 부분은 이상치를 빼지 않고 모든 경우를 넣었다 (p.6 왼쪽 단 끝 줄 → 오른쪽 단을 이어 붙임)",
    "rotated_deg": 0,
    "bbox": [
-    306.0,
-    52.1,
-    560.5,
-    230.9
+    37.0,
+    734.1,
+    291.5,
+    744.1
    ],
    "w": 1061,
-   "h": 746,
+   "h": 789,
    "dpi": 300,
    "src": "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      37.0,
+      734.1,
+      291.5,
+      744.1
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      306.0,
+      52.1,
+      560.5,
+      230.9
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x13",
    "kind": "text",
    "label": "txt_p7_pca_variance",
-   "page": 7,
+   "page": 6,
    "file": "txt_p7_pca_variance.png",
-   "caption": "PCA — PC1–PC3 23.3 · 20.8 · 17.8 % · 나머지 15.0 · 13.6 · 9.6 % · 누적 61.8 % (셋) · 90.4 % (다섯)",
+   "caption": "PCA — PC1–PC3 23.3 · 20.8 · 17.8 % · 나머지 15.0 · 13.6 · 9.6 % · 누적 61.8 % (셋) · 90.4 % (다섯) (p.6 끝 세 줄 + p.7 왼쪽 단을 이어 붙임)",
    "rotated_deg": 0,
    "bbox": [
-    37.0,
-    600.5,
-    291.5,
-    737.4
+    306.0,
+    713.1,
+    560.5,
+    744.1
    ],
    "w": 1061,
-   "h": 571,
+   "h": 701,
    "dpi": 300,
    "src": "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      306.0,
+      713.1,
+      560.5,
+      744.1
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      37.0,
+      600.5,
+      291.5,
+      737.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x14",
@@ -703,7 +747,7 @@
    "label": "txt_p7_void_fraction_definition_bc045",
    "page": 7,
    "file": "txt_p7_void_fraction_definition_bc045.png",
-   "caption": "다섯 성질 정의 — ⚠ void fraction 을 '복셀 입자 부피 / 전체 부피' 로 적음 (그 정의면 고체 분율) · BC 초기 질량 분율 0.45 (→ 다음 단으로 이어짐)",
+   "caption": "다섯 성질 정의 — ⚠ void fraction 을 '복셀 입자 부피 / 전체 부피' 로 적음 (그 정의면 고체 분율) · BC 초기 질량 분율 0.45 로 다가감 · 굴곡도 = 기공 경로의 복잡함 (이온 수송) · 연결도 = BC 입자의 이어짐 (p.7 오른쪽 단 → p.8 왼쪽 단을 이어 붙임)",
    "rotated_deg": 0,
    "bbox": [
     306.0,
@@ -712,12 +756,33 @@
     737.4
    ],
    "w": 1061,
-   "h": 571,
+   "h": 881,
    "dpi": 300,
    "src": "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      306.0,
+      600.5,
+      560.5,
+      737.4
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      37.0,
+      518.7,
+      291.5,
+      593.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x15",
@@ -837,15 +902,18 @@
    "rotated_deg": 0,
    "bbox": [
     37.0,
-    271.8,
+    273.4,
     291.5,
-    440.1
+    483.6
    ],
    "w": 1061,
-   "h": 702,
+   "h": 876,
    "dpi": 300,
    "src": "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
-   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi) · 검토 뒤 잘린 첫 줄 / 끝 줄까지 늘려 다시 자름"
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi) · 검토 뒤 잘린 첫 줄 / 끝 줄까지 늘려 다시 자름",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인"
   },
   {
    "key": "x21",
@@ -875,21 +943,42 @@
    "label": "txt_p6_lhs70_plus11_spearman_pca",
    "page": 6,
    "file": "txt_p6_lhs70_plus11_spearman_pca.png",
-   "caption": "3.1.1 — LHS 70 + 전작 11 = 81 · 산점도 · 주변 분포 · Spearman [−0.21, 0.21] · 평균 |ρ| 0.113 · 전작 경우가 섞여 생긴 '이상' 표본 · PCA PC1–PC3 23.3 · 20.8 · 17.8 % (→ 다음 쪽으로 이어짐 · PCA 나머지 = txt_p7_pca_variance)",
+   "caption": "3.1.1 — LHS 70 + 전작 11 = 81 · 산점도 · 주변 분포 · Spearman [−0.21, 0.21] · 평균 |ρ| 0.113 · 전작 경우가 섞여 생긴 '이상' 표본 · PCA PC1–PC3 23.3 · 20.8 · 17.8 % · 나머지 15.0 · 13.6 · 9.6 % (p.6 오른쪽 단 → p.7 왼쪽 단을 이어 붙임)",
    "rotated_deg": 0,
    "bbox": [
     306.0,
-    397.9,
+    399.6,
     560.5,
     744.1
    ],
    "w": 1061,
-   "h": 1443,
+   "h": 2007,
    "dpi": 300,
    "src": "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      306.0,
+      399.6,
+      560.5,
+      744.1
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      37.0,
+      600.5,
+      291.5,
+      737.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "v1_01",

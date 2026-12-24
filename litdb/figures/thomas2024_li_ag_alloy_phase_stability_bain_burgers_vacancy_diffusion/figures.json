@@ -542,17 +542,18 @@
    "rotated_deg": 0,
    "bbox": [
     315,
-    234,
-    555,
-    342
+    233.4,
+    556.8,
+    341.2
    ],
-   "w": 1055,
-   "h": 506,
+   "w": 1063,
+   "h": 505,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x04",
@@ -582,21 +583,44 @@
    "label": "txt_p3_gamma3_gamma1_gnome",
    "page": 3,
    "file": "txt_p3_gamma3_gamma1_gnome.png",
-   "caption": "FCC 는 x = 0.4 까지 · B2 x = 0.5 · γ3-Li₈Ag₅ x = 0.62 · γ1-Li₁₁Ag₂ x = 0.85 바닥 상태 · Xie · Braga 가 놓침 · GNoME 에 있음 · γ3 자리 바꿈 열거로 독립 발견 · Freeth–Raynor γ 는 볼록 껍질 밖",
+   "caption": "빨간 삼각 = 구조 공공이 있지만 γ-brass 유래가 아닌 구조 · FCC 는 x = 0.4 까지 (Xie · Braga 와 같음) · B2 x = 0.5 · γ3-Li₈Ag₅ x = 0.62 · γ1-Li₁₁Ag₂ x = 0.85 바닥 상태 · 저자 말로는 Xie · Braga 가 놓침 · GNoME 에 있음 · γ3 자리 바꿈 열거로 독립 발견 · Freeth–Raynor γ 는 볼록 껍질 밖",
    "rotated_deg": 0,
    "bbox": [
     51,
-    338,
-    291,
-    513
+    304.8,
+    292.8,
+    513.2
    ],
-   "w": 1055,
-   "h": 785,
+   "w": 1063,
+   "h": 971,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 3,
+     "clip": [
+      250.3,
+      293.6,
+      292.8,
+      304.6
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 3,
+     "clip": [
+      51,
+      304.8,
+      292.8,
+      513.2
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x06",
@@ -608,17 +632,40 @@
    "rotated_deg": 0,
    "bbox": [
     315,
-    536,
-    555,
-    700
+    535.4,
+    556.8,
+    700.6
    ],
-   "w": 1055,
-   "h": 740,
+   "w": 1063,
+   "h": 837,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 3,
+     "clip": [
+      315,
+      267.8,
+      556.8,
+      289.6
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 3,
+     "clip": [
+      315,
+      535.4,
+      556.8,
+      700.6
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x07",
@@ -648,7 +695,7 @@
    "label": "txt_p6_ce_mc_suppress_hcp_fcc",
    "page": 6,
    "file": "txt_p6_ce_mc_suppress_hcp_fcc.png",
-   "caption": "CE 는 FCC · BCC · γ3 (Ag 자리에 Li 허용) 에만 · 실험을 따라 HCP 는 빼고 x > 0.5 의 FCC 는 누른 채 몬테카를로",
+   "caption": "MC 에 쓴 CE = FCC · BCC · γ3 (Ag 자리에 Li 허용) · 실험을 따라 HCP 는 빼고 x > 0.5 의 FCC 는 누른 채 몬테카를로",
    "rotated_deg": 0,
    "bbox": [
     51,
@@ -675,16 +722,39 @@
    "bbox": [
     51,
     447,
-    291,
-    645
+    292.8,
+    645.4
    ],
-   "w": 1055,
-   "h": 880,
+   "w": 1063,
+   "h": 973,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 6,
+     "clip": [
+      51,
+      191.6,
+      292.8,
+      213
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 6,
+     "clip": [
+      51,
+      447,
+      292.8,
+      645.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x10",
@@ -736,21 +806,44 @@
    "label": "txt_si_p2_hcp_shimizu_suppressed",
    "page": 2,
    "file": "txt_si_p2_hcp_shimizu_suppressed.png",
-   "caption": "SI p.2 — x = 0.75 부근 HCP 셋 = Shimizu 의 Li–Au 껍질 구조 (x = 0.67 · 0.75 · 0.8) · x = 1 은 FCC Li · Li 쪽 상 사이 에너지 차 아주 작음 · 유한 온도 계산에서 HCP 는 전 조성 · FCC 는 x > 0.5 에서 누름",
+   "caption": "SI p.1–2 — x = 0.75 부근 HCP 셋 = Shimizu 의 Li–Au 껍질 구조 (x = 0.67 · 0.75 · 0.8) · x = 1 은 FCC Li · Li 쪽 상 사이 에너지 차 아주 작음 · 유한 온도 계산에서 HCP 는 전 조성 · FCC 는 x > 0.5 에서 누름",
    "rotated_deg": 0,
    "bbox": [
-    54,
+    53.4,
     326,
-    562,
-    359
+    563,
+    360.4
    ],
-   "w": 2172,
-   "h": 194,
+   "w": 2179,
+   "h": 249,
    "dpi": 300,
    "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 1,
+     "clip": [
+      143,
+      669.4,
+      563,
+      680
+     ]
+    },
+    {
+     "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 2,
+     "clip": [
+      53.4,
+      326,
+      563,
+      360.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x13",
@@ -758,21 +851,44 @@
    "label": "txt_p7_dilute_tracer_1e-20",
    "page": 7,
    "file": "txt_p7_dilute_tracer_1e-20.png",
-   "caption": "식 (2) 매개변수 — g = 2 · f = 0.78 · x_Va ~10⁻¹³ · r = 2.93 × 10⁻⁸ cm · ν* = 10¹³ Hz → 실온 Li 추적자 D ~10⁻²⁰ cm²/s · FCC 고용체 형성 매우 느림",
+   "caption": "식 (2) 와 매개변수 — D* = x_Va g r² f ν* exp(−ΔE_B / k_B T) · g = 2 · f = 0.78 · x_Va ~10⁻¹³ · r = 2.93 × 10⁻⁸ cm · ν* = 10¹³ Hz → 실온 Li 추적자 D ~10⁻²⁰ cm²/s · FCC 고용체 형성 매우 느림",
    "rotated_deg": 0,
    "bbox": [
     315,
-    424,
-    555,
-    579
+    387.8,
+    556.8,
+    579.2
    ],
-   "w": 1055,
-   "h": 701,
+   "w": 1063,
+   "h": 898,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 7,
+     "clip": [
+      369.2,
+      377.2,
+      556.8,
+      387.6
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 7,
+     "clip": [
+      315,
+      387.8,
+      556.8,
+      579.2
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x14",
@@ -824,21 +940,44 @@
    "label": "txt_p9_gamma3_structural_vacancy_1p01_0p74",
    "page": 9,
    "file": "txt_p9_gamma3_structural_vacancy_1p01_0p74.png",
-   "caption": "γ3 구조 공공으로 들어가는 2NN 홉 — Ag 1.01 eV · 자리 바꾼 Li 0.74 eV → 구조 공공은 제자리 · 열 공공으로 확산",
+   "caption": "p.8–9 — γ3 구조 공공은 아주 안정 · 최근접 껍질 (A · J) 에서 들어가는 홉은 불안정 · 팔면체에서 들어가는 2NN 홉은 Ag 1.01 eV · 자리 바꾼 Li 0.74 eV → 구조 공공은 제자리 · 열 공공으로 확산",
    "rotated_deg": 0,
    "bbox": [
     51,
-    568,
-    291,
-    667
+    568.2,
+    292.8,
+    667.4
    ],
-   "w": 1055,
-   "h": 468,
+   "w": 1063,
+   "h": 698,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 8,
+     "clip": [
+      315,
+      700.4,
+      556.8,
+      755.2
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 9,
+     "clip": [
+      51,
+      568.2,
+      292.8,
+      667.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x17",
@@ -850,17 +989,40 @@
    "rotated_deg": 0,
    "bbox": [
     315,
-    326,
-    555,
+    325.4,
+    556.8,
     457
    ],
-   "w": 1055,
-   "h": 602,
+   "w": 1063,
+   "h": 653,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 9,
+     "clip": [
+      489,
+      70.8,
+      556.8,
+      81.4
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 9,
+     "clip": [
+      315,
+      325.4,
+      556.8,
+      457
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x18",
@@ -873,16 +1035,39 @@
    "bbox": [
     315,
     59,
-    555,
-    313
+    556.8,
+    313.2
    ],
-   "w": 1055,
-   "h": 1114,
+   "w": 1063,
+   "h": 1160,
    "dpi": 300,
    "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 10,
+     "clip": [
+      160,
+      744.8,
+      292.8,
+      755.4
+     ]
+    },
+    {
+     "src": "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 10,
+     "clip": [
+      315,
+      59,
+      556.8,
+      313.2
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x19",
@@ -912,21 +1097,44 @@
    "label": "txt_si_p1_hull_18_freeth_raynor_36_34_31",
    "page": 1,
    "file": "txt_si_p1_hull_18_freeth_raynor_36_34_31.png",
-   "caption": "SI p.1 — 0 K 볼록 껍질 18 구조 · FCC 9 · B2 와 128 원자 자리 바꿈 x = 0.49 · 0.51 · γ3 · γ1 · Freeth–Raynor Li₉Ag₄ · Li₁₀Ag₃ · Li₁₂Ag 는 36 · 34 · 31 meV/atom 위 · 바뀐 Li₁₂Ag 9 meV/atom 위",
+   "caption": "SI p.1–2 — 0 K 볼록 껍질 18 구조 · FCC 9 · B2 와 128 원자 자리 바꿈 x = 0.49 · 0.51 · γ3 · γ1 · Freeth–Raynor Li₉Ag₄ · Li₁₀Ag₃ · Li₁₂Ag 는 36 · 34 · 31 meV/atom 위 · 바뀐 Li₁₂Ag 9 meV/atom 위 · HCP 셋 = Shimizu 의 Li–Au 껍질 구조 (x = 0.67 · 0.75 · 0.8) · x = 1 은 FCC Li",
    "rotated_deg": 0,
    "bbox": [
-    54,
-    487,
-    562,
+    53.4,
+    486.2,
+    563,
     680
    ],
-   "w": 2172,
-   "h": 860,
+   "w": 2179,
+   "h": 917,
    "dpi": 300,
    "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 사방 6 pt 흰 여백)",
    "viewed": true,
-   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 (모아 붙임 + 원 크기) 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "parts": [
+    {
+     "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 1,
+     "clip": [
+      53.4,
+      486.2,
+      563,
+      680
+     ]
+    },
+    {
+     "src": "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
+     "page": 2,
+     "clip": [
+      53.4,
+      326,
+      563,
+      337.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   }
  ],
  "missing_labels": [],
