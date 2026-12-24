@@ -267,3 +267,5 @@ evidenceScope: single-source
     판정 요약 `db/properties/li2s_cathode_doping_stage0_g0_2026_12_24.json` · 숫자는 `db/raw/li2s_cathode_doping_stage0_2026_12_24/g0/g0_verdict.json` 에만 있다. 판정을 두 번 돌려 같은 파일이 나왔다.
     쓸 수 있는 말은 하나다: 이 결정과 이 도펀트 셋에서, 고정한 분해 반응 (UMA 가 고른 것) 과 고른 홉 둘에 대해 UMA 와 DFT 가 미리 정한 문턱 안에서 맞는다. 도펀트의 순위는 아직 없다.
     ⏭ ① **E4** (띠틈 · 고정 점유 nscf 4×4×4 · kgy GPU) → **G1 판정**: Zr 와 Cu/I 의 띠틈이 둘 다 0.10 eV 넘게 넓어지면 새 순위 없이 닫고, 하나만 넓어지면 사용자가 정한다 ② 1 단계 UMA 시간 상한 개정 (사용자 결정) ③ 1 단계.
+  · 🟡 **12-24 S0-8 (띠틈) 시작 줄 준비 끝** — 노트 `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` (근거 논문 표 · 미리 본 답 · 결과 전 기준 · 시작 · watch · 올리기). 셀 다섯 × (SCF → nscf) = 열 잡 · 어림 2–3 GPU-h · 상한 10.
+    도구: `tools/doping/li2s_stage0_gap.py` · `tools/doping/li2s_gap_kgy.sh` · 시험 `tools/doping/test_stage0_s08_kgy_blocks.sh`. 비준된 카드 안의 조각이라 새 결정은 없다. ⏭ 사용자가 kgy 에 시작 줄 한 번 → 끝나면 올리기 → 여기서 G1.
