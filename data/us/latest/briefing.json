@@ -1,1088 +1,874 @@
 {
-  "date": "2026-12-24",
-  "as_of_date": "2026-12-23",
-  "generated_at": "2026-12-24 09:19 KST",
-  "market_line": "S&P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · SOX 9,831.27 (+1.75%) · 미10년 5.03% (+0.34%) · VIX 15.68 (-9.63%) · 공포·탐욕 49(중립) · 기술 5/5 충족 322종목",
+  "date": "2026-12-25",
+  "as_of_date": "2026-12-24",
+  "generated_at": "2026-12-25 07:31 KST",
+  "market_line": "S&P500 7,430.93 (+0.71%) · 나스닥 25,187.15 (+0.63%) · SOX 9,743.25 (-0.90%) · 미10년 5.03% (+0.00%) · VIX 14.82 (-5.48%) · 공포·탐욕 54(중립) · 기술 5/5 충족 213종목",
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
-    "as_of_date": "2026-12-23",
-    "updated_at": "2026-12-24 09:36 KST",
+    "as_of_date": "2026-12-24",
+    "updated_at": "2026-12-25 07:31 KST",
     "indices": [
       {
         "id": "SPX",
         "name": "S&P 500",
-        "close": 7378.44,
-        "change_pct": 0.82,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 06:31 KST",
+        "close": 7430.93,
+        "change_pct": 0.71,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 03:41 KST",
         "session": ""
       },
       {
         "id": "IXIC",
         "name": "나스닥",
-        "close": 25028.96,
-        "change_pct": 1.14,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 07:15 KST",
+        "close": 25187.15,
+        "change_pct": 0.63,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 04:15 KST",
         "session": ""
       },
       {
         "id": "DJI",
         "name": "다우존스",
-        "close": 50106.46,
-        "change_pct": 0.65,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 06:35 KST",
+        "close": 50539.15,
+        "change_pct": 0.86,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 03:50 KST",
         "session": ""
       },
       {
         "id": "SOX",
         "name": "반도체 SOX",
-        "close": 9831.27,
-        "change_pct": 1.75,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 07:15 KST",
+        "close": 9743.25,
+        "change_pct": -0.9,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 04:15 KST",
         "session": ""
       },
       {
         "id": "RUT",
         "name": "러셀 2000",
-        "close": 2688.78,
-        "change_pct": 0.44,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 06:30 KST",
+        "close": 2701.4,
+        "change_pct": 0.47,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 03:22 KST",
         "session": ""
       },
       {
         "id": "VIX",
         "name": "VIX 공포",
-        "close": 15.68,
-        "change_pct": -9.63,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 06:15 KST",
+        "close": 14.82,
+        "change_pct": -5.48,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 03:15 KST",
         "session": ""
       },
       {
         "id": "US10Y",
         "name": "미 10년 국채",
         "close": 5.03,
-        "change_pct": 0.34,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 04:59 KST",
+        "change_pct": 0.0,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 04:59 KST",
         "session": ""
       },
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 106.35,
-        "change_pct": 0.23,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 08:04 KST",
+        "close": 106.06,
+        "change_pct": -0.29,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 07:00 KST",
         "session": ""
       },
       {
         "id": "WTI",
         "name": "WTI 유가",
-        "close": 81.22,
-        "change_pct": -0.09,
-        "trade_date": "2026-12-23",
-        "observed_at": "12-24 09:25 KST",
+        "close": 80.93,
+        "change_pct": -0.44,
+        "trade_date": "2026-12-24",
+        "observed_at": "12-25 03:44 KST",
         "session": ""
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1334.48,
-        "change_pct": -0.14,
+        "close": 1333.0,
+        "change_pct": -0.25,
         "trade_date": "2026-12-23",
-        "observed_at": "12-24 09:36 KST",
+        "observed_at": "12-25 07:19 KST",
         "session": ""
       }
     ],
     "breadth": {
       "IXIC": {
         "exchange": "NASDAQ",
-        "rise": 584,
+        "rise": 626,
         "upper": 0,
-        "steady": 4,
-        "fall": 311,
+        "steady": 13,
+        "fall": 260,
         "lower": 0,
         "total": 899,
         "source": "Naver 해외주식 (NASDAQ 상위 899종목)"
       },
       "SPX": {
         "exchange": "NYSE",
-        "rise": 698,
+        "rise": 755,
         "upper": 0,
-        "steady": 3,
-        "fall": 198,
+        "steady": 7,
+        "fall": 137,
         "lower": 0,
         "total": 899,
         "source": "Naver 해외주식 (NYSE 상위 899종목)"
       }
     },
     "fear_greed": {
-      "score": 48.7,
+      "score": 54.3,
       "rating": "neutral",
       "rating_ko": "중립",
-      "previous_close": 44.1,
-      "previous_1_week": 28.2,
-      "previous_1_month": 14.9,
-      "timestamp": "2026-12-23T23:59:41",
+      "previous_close": 48.7,
+      "previous_1_week": 37.4,
+      "previous_1_month": 11.0,
+      "timestamp": "2026-12-24T22:14:50",
       "source": "CNN Fear & Greed"
     }
   },
   "hot_topics": [
     {
-      "topic": "워싱턴·무역·AI 규제",
-      "headline": "미·중 무역휴전 6개월 연장 합의…트럼프, 대중 AI칩 규제법 제동·거부권 시사",
-      "hook": "미국과 중국이 무역휴전을 내년 7월까지 6개월 연장하기로 합의하고 트럼프 대통령이 의회의 대중국 AI칩 수출통제 강화 법안에 제동·거부권 행사 가능성을 시사하면서 뉴욕 3대지수와 반도체주가 하루 만에 일제히 반등했습니다.",
-      "summary": "미·중 무역휴전 6개월 연장과 트럼프 대통령의 대중 AI칩 수출통제법 제동 시사가 겹치며 관세·규제 공포가 빠르게 진정됐습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "전일(12-22) 미 하원의 대중 AI칩 수출통제 강화 법안 통과 여파로 필라델피아 반도체지수(SOX)가 -4.57% 급락하며 투자심리가 얼어붙었습니다."
-        },
-        {
-          "label": "전개",
-          "text": "스콧 베선트 미 재무장관과 트럼프 대통령이 내년 7월까지 미·중 무역휴전 6개월 연장을 발표하고, 트럼프가 의회 반도체 규제 법안에 제동·거부권 가능성을 시사하자 12-23 마감 기준 다우(+0.65%, 50,106.46)·S&P500(+0.82%, 7,378.44)·나스닥(+1.14%, 25,028.96)·SOX(+1.75%, 9,831.27)가 일제히 반등했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "관세 전면전은 6개월 유예됐지만, 의회 내 초당적 대중 기술 규제 기류와 중국의 희토류·핵심광물 수출 보복 검토가 남아 있어 실제 서명·거부권 여부가 핵심 변수입니다."
-        }
-      ],
-      "overview": "미·중 무역휴전 6개월 연장과 트럼프 대통령의 대중 AI칩 수출통제법 제동 시사로 전일 급락했던 뉴욕증시와 반도체주가 하루 만에 반등하며 다우 5만선을 회복했습니다.",
-      "facts": [
-        "매일경제·CNBC·Bloomberg에 따르면 미·중 양국은 내년 1월 만료 예정이던 무역휴전을 내년 7월까지 6개월 연장하기로 합의했으며, 베선트 재무장관과 트럼프 대통령이 직접 확인했습니다.",
-        "연합인포맥스·인포스탁데일리는 트럼프 대통령이 의회의 대중국 반도체 수출통제 강화 법안에 제동을 걸며 거부권 행사 가능성을 시사한 점이 뉴욕 3대지수 반등의 직접 촉매가 됐다고 전했습니다.",
-        "12-23 마감 기준 다우 50,106.46(+0.65%) 5만선 회복, S&P500 7,378.44(+0.82%), 나스닥 25,028.96(+1.14%), SOX 9,831.27(+1.75%), VIX 15.68(-9.63%)을 기록했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "미·중 관세 갈등 6개월 유예와 백악관의 대중 칩 규제법 제동 시사로 최악의 공급망 충돌 시나리오가 한발 물러섰습니다.",
-        "bear": "의회 초당파의 기술 통제 압박과 중국의 희토류 수출 제한 경고가 여전히 살아 있어 정책 헤드라인 변동성은 반복될 수 있습니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "NVDA",
-          "name": "엔비디아"
-        },
-        {
-          "code": "AVGO",
-          "name": "브로드컴"
-        },
-        {
-          "code": "ASML",
-          "name": "ASML"
-        },
-        {
-          "code": "SOXX",
-          "name": "SOXX"
-        }
-      ],
-      "beginner_tip": "정책 뉴스 하나로 하루 -4.57% 급락 뒤 다음 날 +1.75% 반등처럼 진폭이 클 때는 헤드라인 단타보다 12-24 크리스마스 이브 조기 폐장(ET 오후 1시) 전후 거래량과 종가 안착 여부를 함께 확인하세요.",
-      "credibility": "높음",
-      "credibility_note": "백악관·베선트 재무장관 공식 발표 및 CNBC·Bloomberg·매일경제·연합인포맥스 다수 외신·국내 보도와 12-23 마감 지수 수치 교차 확인 완료.",
-      "news_count": 6,
+      "topic": "반도체·메모리·공급망",
+      "headline": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑]",
+      "hook": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑] 한국경제",
+      "summary": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑] 한국경제",
+      "news_count": 7,
       "video_count": 3,
       "news_urls": [
-        "https://www.mk.co.kr/news/world/12241918",
-        "https://www.mk.co.kr/news/world/12241841",
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE1VOHhDSG5SUW15RlN4S1JZZ1pwWmt1bmxOLXRqQzVMYVhpSlhoWXlzamRoRGJUTFNRTTlqOVh4T1ctcHYxRUpyQWc0OUZZTnpadHZicFdHMEdpUWFmUnpNZlZxVm9RZ0RETU83YXozTGp6REtaX1E?oc=5",
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTE1lWXUwaUZzbl9WbkZxNG9TaFpLM2czNG1FczVQTVZvNHVLUWRyclpaMWJKVlNZWHl0OVZVeDVsdjVzNFZVYWptRGVqLTFZZlF3eXZxNHBjVUx4aEFWTmxxalZSaVZOdWVTWFlRTGZ1ZUo?oc=5",
-        "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xQ3FqWVd6b21RN2dQNWp2Z1dWSUpEOGxnSWY2TDk0OVh6VFBPNWFWVldIMVpMeUJYNFZNMWQ0dHplR2VGa3V3a2JIX1QxRU9RRGt0V000ci1IbU0xdjlQTVZhMklIcmYyNDlsbTJlaXXSAXNBVV95cUxNVUNSeVZfRmxjNW41aDYyY2xlYWN0QUxyaGx0bzVzRFIzSTJsb3Q4d19xZ1JhcDRma2lJel9oVU85OUxVUVd6dVVQbVNySUVFUDNkR3VuUjFRWmE3eXVaZnNCZmhiVy1rb2RFS0hjSGlnaFE0?oc=5"
+        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9seTJrYXdmMEhWQUstLW81LW1yWWRrUVJZdXB5c0RFbzM0NW9jd0VHVnk3ZTJldmZxeFROM01RX0g3dnBEZGJkc3RVc0tOTTFLZk05enFnbkFJUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9wNlNiZEs4VkVNSW51bzFSOWRhS2pyZExpeTVuRmFtanRaMUZqLXZLQzZQS2hFSUhCeHdDVWpBYzQ2ZXRZS18yekxpQ2s5WVBWdVE?oc=5",
+        "https://www.mk.co.kr/news/economy/12242401",
+        "https://www.mk.co.kr/news/world/12242556",
+        "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBrdDVoSHNnSGUyYTluTVdLRzNwLVJHZ19BS2tBQmtCQmJ4NE5IRmdVT3JMNXo1cGdZVkVDRlYteXhUYXRtZVRTSVdYT0ItaU42YUZYWTdUVGdHTDZKTUxMYXlGck9ZbW1m?oc=5",
+        "https://www.mk.co.kr/news/world/12241958",
+        "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html"
       ],
       "video_ids": [
-        "-wFEKiG71Rk",
-        "zm1AD3S-L4s",
-        "Kuj7cUYWpMo"
+        "_Tc_Bp2b3KI",
+        "PtTIZRexI20",
+        "PyFZU2zriLQ"
       ],
-      "lead_url": "https://www.mk.co.kr/news/world/12241918",
+      "lead_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9seTJrYXdmMEhWQUstLW81LW1yWWRrUVJZdXB5c0RFbzM0NW9jd0VHVnk3ZTJldmZxeFROM01RX0g3dnBEZGJkc3RVc0tOTTFLZk05enFnbkFJUQ?oc=5",
+      "lead_source": "한국경제",
+      "published": "2026-12-25 07:22",
+      "sources": [
+        {
+          "source": "한국경제",
+          "title": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑]",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9seTJrYXdmMEhWQUstLW81LW1yWWRrUVJZdXB5c0RFbzM0NW9jd0VHVnk3ZTJldmZxeFROM01RX0g3dnBEZGJkc3RVc0tOTTFLZk05enFnbkFJUQ?oc=5"
+        },
+        {
+          "source": "매일경제 마켓",
+          "title": "산타랠리 문턱서 美증시 한주간 반도체만 뒷걸음",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9wNlNiZEs4VkVNSW51bzFSOWRhS2pyZExpeTVuRmFtanRaMUZqLXZLQzZQS2hFSUhCeHdDVWpBYzQ2ZXRZS18yekxpQ2s5WVBWdVE?oc=5"
+        },
+        {
+          "source": "매일경제 국제",
+          "title": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
+          "url": "https://www.mk.co.kr/news/economy/12242401"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "한국경제TV",
+          "title": "엔비디아가 ‘핵심 파트너’로 꼽은 한국 스타트업… 피지컬 AI의 판도를 바꿀 로봇 손, 그 두뇌의 비밀 (류중희 대표) | 킥",
+          "url": "https://www.youtube.com/watch?v=_Tc_Bp2b3KI",
+          "video_id": "_Tc_Bp2b3KI"
+        },
+        {
+          "channel": "한국경제TV",
+          "title": "연말 앞두고 짐 싸는 개인·외국인…오후장 체크포인트 '주목' #미중무역 #반도체투자 #미국PCE물가지수",
+          "url": "https://www.youtube.com/watch?v=PtTIZRexI20",
+          "video_id": "PtTIZRexI20"
+        },
+        {
+          "channel": "한국경제TV",
+          "title": "[LIVE] 美中, 무역휴전 연장에 반도체 반등 l 금리 부담 뚫고 2027년 날아갈 주도주는? l 한밤의 증시포차 l 여의주",
+          "url": "https://www.youtube.com/watch?v=PyFZU2zriLQ",
+          "video_id": "PyFZU2zriLQ"
+        }
+      ]
+    },
+    {
+      "topic": "워싱턴·AI 규제·지정학",
+      "headline": "트럼프 \"보호 받으려면 美제품 사라\"",
+      "hook": "\"우리 제품을 사지 않으면 우리는 그들을 지원하지 않을 것이다.\" 도널드 트럼프 미국 대통령이 23일(현지시간) 미국의 군사적 보호를 받으려면 미국산 제품을 구매하라고 동맹국들을 ..",
+      "summary": "\"우리 제품을 사지 않으면 우리는 그들을 지원하지 않을 것이다.\" 도널드 트럼프 미국 대통령이 23일(현지시간) 미국의 군사적 보호를 받으려면 미국산 제품을 구매하라고 동맹국들을 ..",
+      "news_count": 5,
+      "video_count": 2,
+      "news_urls": [
+        "https://www.mk.co.kr/news/world/12242507",
+        "https://www.mk.co.kr/news/world/12242508",
+        "https://www.mk.co.kr/news/world/12242493",
+        "https://www.mk.co.kr/news/world/12241970",
+        "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+      ],
+      "video_ids": [
+        "MjfxvXNzsLc",
+        "Xg3Gzysp6ZU"
+      ],
+      "lead_url": "https://www.mk.co.kr/news/world/12242507",
       "lead_source": "매일경제 국제",
-      "published": "2026-12-24 08:36",
+      "published": "2026-12-24 17:40",
       "sources": [
         {
           "source": "매일경제 국제",
-          "title": "“중국과 사이 아주 좋다” 거듭 강조한 트럼프…무역휴전 6개월 연장",
-          "url": "https://www.mk.co.kr/news/world/12241918"
+          "title": "트럼프 \"보호 받으려면 美제품 사라\"",
+          "url": "https://www.mk.co.kr/news/world/12242507"
         },
         {
           "source": "매일경제 국제",
-          "title": "미·중 무역휴전 6개월 연장 합의…내년 7월까지 관세 갈등 유예",
-          "url": "https://www.mk.co.kr/news/world/12241841"
+          "title": "미중 사이에 낀 韓반도체 …'매치법' 中공장 예외 적용 주목",
+          "url": "https://www.mk.co.kr/news/world/12242508"
         },
         {
-          "source": "인포스탁데일리",
-          "title": "[1224개장체크] 美 증시, 반도체 규제 제동 및 거부권 행사 시사에 상승",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1VOHhDSG5SUW15RlN4S1JZZ1pwWmt1bmxOLXRqQzVMYVhpSlhoWXlzamRoRGJUTFNRTTlqOVh4T1ctcHYxRUpyQWc0OUZZTnpadHZicFdHMEdpUWFmUnpNZlZxVm9RZ0RETU83YXozTGp6REtaX1E?oc=5"
+          "source": "매일경제 국제",
+          "title": "베네수 대통령 생포하더니 이젠 쿠바 압박…살해 검토까지 한다는 트럼프",
+          "url": "https://www.mk.co.kr/news/world/12242493"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "CNBC Television",
+          "title": "Pres. Trump reportedly plans to sign sweeping exports bill despite reservations",
+          "url": "https://www.youtube.com/watch?v=MjfxvXNzsLc",
+          "video_id": "MjfxvXNzsLc"
+        },
+        {
+          "channel": "삼프로TV",
+          "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
+          "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
+          "video_id": "Xg3Gzysp6ZU"
+        }
+      ]
+    },
+    {
+      "topic": "미국증시·글로벌",
+      "headline": "[인사] KB자산운용",
+      "hook": "미국증시·글로벌 관련 주요 외신·국내 보도 7건 집계",
+      "summary": "미국증시·글로벌 관련 주요 외신·국내 보도 7건 집계",
+      "news_count": 7,
+      "video_count": 3,
+      "news_urls": [
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279",
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451251",
+        "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories",
+        "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+        "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html"
+      ],
+      "video_ids": [
+        "yki9mVN9xSs",
+        "Hr_pwAyuEa0",
+        "_uxkXe05C20"
+      ],
+      "lead_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279",
+      "lead_source": "연합인포맥스",
+      "published": "2026-12-25 02:30",
+      "sources": [
+        {
+          "source": "연합인포맥스",
+          "title": "[인사] KB자산운용",
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279"
+        },
+        {
+          "source": "연합인포맥스",
+          "title": "[인사] 디에스자산운용",
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451251"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
+          "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories"
         }
       ],
       "videos": [
         {
           "channel": "Yahoo Finance",
-          "title": "Trump says the US-China Busan trade agreement is getting a six-month extension.",
-          "url": "https://www.youtube.com/shorts/-wFEKiG71Rk",
-          "video_id": "-wFEKiG71Rk"
+          "title": "SK Hynix Commits $10 Billion to AI Fund as Questions Grow Over 2028",
+          "url": "https://www.youtube.com/watch?v=yki9mVN9xSs",
+          "video_id": "yki9mVN9xSs"
+        },
+        {
+          "channel": "Yahoo Finance",
+          "title": "Former CFTC chairman says nothing you do with money is private anymore",
+          "url": "https://www.youtube.com/watch?v=Hr_pwAyuEa0",
+          "video_id": "Hr_pwAyuEa0"
         },
         {
           "channel": "Bloomberg Television",
-          "title": "Why the US-China Trade Truce Was Extended by Six Months",
-          "url": "https://www.youtube.com/watch?v=zm1AD3S-L4s",
-          "video_id": "zm1AD3S-L4s"
-        },
-        {
-          "channel": "CNBC Television",
-          "title": "Bessent and Greer announce six-month extension of U.S.-China trade truce",
-          "url": "https://www.youtube.com/watch?v=Kuj7cUYWpMo",
-          "video_id": "Kuj7cUYWpMo"
+          "title": "Christmas Eve: U.S.-China Trade Truce & Ukraine Ceasefire",
+          "url": "https://www.youtube.com/watch?v=_uxkXe05C20",
+          "video_id": "_uxkXe05C20"
         }
       ]
     },
     {
-      "topic": "반도체·메모리·공급망",
-      "headline": "SOX +1.75% 반등 속 엇갈린 월가…거스트너 '엔비디아·코어위브 재매수' vs 75달러 경고·ASML 로비",
-      "hook": "지난 5월 AI 비중을 줄였던 알티미터캐피털 브래드 거스트너가 급락 후 엔비디아와 코어위브를 다시 매수하며 엔비디아가 4%대 반등했지만, ASML의 대중 규제 반대 로비와 월가 일각의 75달러 약세 경고도 동시에 부각됐습니다.",
-      "summary": "유명 기관의 저가 재매수가 반도체 투심을 되살렸으나 중국 희토류 보복 우려와 장비 규제 갈등이 상단을 시험하고 있습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "전일 AI칩 수출통제법과 신용등급 강등 이슈로 반도체 섹터가 급락하자 월가에서는 '과매도 매수 기회'와 '밸류에이션 추가 조정' 의견이 정면 충돌했습니다."
-        },
-        {
-          "label": "전개",
-          "text": "브래드 거스트너 알티미터캐피털 CEO가 CNBC에서 '외면하기 어려울 만큼 싸졌다'며 엔비디아·코어위브 재매수를 공개했고, ASML은 중국 장비 판매·유지보수를 막는 미 법안에 반대 로비를 예고했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "중국의 희토류 수출 제한 경고와 일부 약세론자의 엔비디아 75달러 하락 경고가 남아 있어, 반등이 단기 숏커버인지 추세 전환인지는 AI 인프라 설비투자 지속성에 달려 있습니다."
-        }
-      ],
-      "overview": "엔비디아 4%대 반등과 거스트너의 재매수 선언으로 반도체 투자심리가 숨을 돌렸지만, ASML의 규제 반대 로비·중국 희토류 보복 경고·월가 약세 전망이 공존하는 구간입니다.",
-      "facts": [
-        "CNBC(12-23)에 따르면 지난 5월 AI 익스포저를 축소했던 브래드 거스트너 알티미터 CEO가 최근 급락으로 밸류에이션 매력이 커졌다며 엔비디아와 코어위브 재매수에 나섰습니다.",
-        "CNBC는 네덜란드 장비사 ASML이 대중 반도체 장비 판매·서비스 제한 조항에 맞서 워싱턴 반대 로비에 착수할 계획이라고 보도했습니다.",
-        "MarketWatch는 중국이 미국의 칩 수출통제에 맞서 희토류·핵심광물 수출 제한을 검토하면서 희토류 관련주가 급등했다고 전했고, KB Think는 월가 일부에서 엔비디아 75달러 하락 가능성 경고도 나왔다고 소개했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "AI 인프라 대표주에 대한 기관 저가 매수 유입과 트럼프의 규제 제동 시사가 반도체 섹터 하방을 지지했습니다.",
-        "bear": "중국의 희토류 보복 카드와 장비사 규제 리스크, 일부 약세론자의 실적 둔화 우려가 변동성을 키우고 있습니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "NVDA",
-          "name": "엔비디아"
-        },
-        {
-          "code": "CRWV",
-          "name": "코어위브"
-        },
-        {
-          "code": "ASML",
-          "name": "ASML"
-        },
-        {
-          "code": "AMD",
-          "name": "AMD"
-        }
-      ],
-      "beginner_tip": "같은 날에도 '저가 재매수'와 '급락 경고'가 동시에 나옵니다. 유명 매니저의 발언은 투자 아이디어 참고용으로만 보고, 실제 매출 성장과 20일선 안착 여부를 함께 확인하세요.",
-      "credibility": "보통",
-      "credibility_note": "거스트너 매수 발언·ASML 로비 계획·SOX +1.75% 반등은 CNBC·마감 지표 확인 완료; 75달러 경고 및 희토류 보복 검토는 개별 의견·외신 관측 수준이라 '보통' 유지.",
-      "news_count": 5,
-      "video_count": 2,
+      "topic": "뉴욕증시·지수",
+      "headline": "느낌이 쎄합니다..미국 증시 조정을 대비하세요",
+      "hook": "느낌이 쎄합니다..미국 증시 조정을 대비하세요 연합인포맥스",
+      "summary": "느낌이 쎄합니다..미국 증시 조정을 대비하세요 연합인포맥스",
+      "news_count": 6,
+      "video_count": 3,
       "news_urls": [
-        "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-        "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
-        "https://www.marketwatch.com/story/rare-earth-stocks-surge-as-china-weighs-banning-critical-mineral-exports-threatening-new-u-s-trade-war-fe6a5c3f?mod=mw_rss_topstories",
-        "https://news.google.com/rss/articles/CBMickFVX3lxTE5PWklmdlNkQ0J5ZXRzMklDbUpXX3I1X1B4b0Z4eERxMDdiTTJ2V3RlazZHSXIyNWk0TG1QeXY3VzFZTnlmbm5EeWdjdDBxXzNicXZtdWMxbXRLNnJtamE1V18tem12dVhtNW12VVcxVUp5QQ?oc=5",
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpaWcycjk5VUVEWE5IRy1mNEtHM0F0TGRfeEJyX2hYZ0xmTmhaMERxdlo2VE1qdzVoLTlmYWxleXZuRWNZbWI5UWN5bWxPd1h4MlpqbmJwWEppa2RleDRmeWNfODZUU1pZOWU1ekl3V0jSAXRBVV95cUxQMXhTalRKRmxGaGVtc2FSeHNtNUlPci1Qa0Q4TjlzTDhhY1hHc0tiaW03RE5IUVI5LU1GZW1uRm1fMlNtMFNZOHRIdDlYSUpKVG1IMEVsYlJ4UmJfaUxBMEdUZ0tMUHUtR3RpTVlxRFJvczZhTA?oc=5"
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTE55R29WV1FlZnlqVzdwbEtrcFJ2VUtHcmt0TmpidGJvQkpfNnlRcndGY21yV1ZCeVJ6NjF6NzlQWU1RYWlTRVViM0tfMmtCUTBGVnFFTE5RNVNacllNeEFKQXIwSU5hT21sWkpDQ1Q3aEo2V1ktLXc?oc=5",
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUMlF3MjJiZUxqc2JDMmZoRnJkejJqRVEtNmRzX3BkQWF5ZW5IRGxFbzNod1M3RG5sWlliMDFPN21CMUJkamNEenVxcW40UXQybkl4eFR1NkFsekXSAWBBVV95cUxNeEY0aE5LcXc5RGpDck4wREhlSnFGb3Axdk9ENEd3cFRST1RzUnpRQjFkZHN2alhhTEVDVURDZC1kT1FiRldoMG5HX3h3RnJ6c0htRm9DcWNLd3pwbGlRYm4?oc=5",
+        "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
+        "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html"
       ],
       "video_ids": [
-        "hDgvp1P5IMY",
-        "WhAYZZPeVdg"
+        "gzBn5HX9-4I",
+        "rwxsStPrFGo",
+        "gv04_aSCzGs"
       ],
-      "lead_url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-      "lead_source": "CNBC Tech",
-      "published": "2026-12-24 06:37",
+      "lead_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5",
+      "lead_source": "연합인포맥스",
+      "published": "2026-12-25 07:04",
       "sources": [
         {
-          "source": "CNBC Tech",
-          "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
-          "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html"
+          "source": "연합인포맥스",
+          "title": "느낌이 쎄합니다..미국 증시 조정을 대비하세요",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5"
         },
         {
-          "source": "CNBC Tech",
-          "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-          "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html"
+          "source": "인포스탁데일리",
+          "title": "[1225주요일정] 국내·홍콩·대만·영국·프랑스·독일·미국 증시 휴장",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55R29WV1FlZnlqVzdwbEtrcFJ2VUtHcmt0TmpidGJvQkpfNnlRcndGY21yV1ZCeVJ6NjF6NzlQWU1RYWlTRVViM0tfMmtCUTBGVnFFTE5RNVNacllNeEFKQXIwSU5hT21sWkpDQ1Q3aEo2V1ktLXc?oc=5"
         },
         {
-          "source": "MarketWatch",
-          "title": "U.S. and China extend trade truce by six months as tensions mount over chip-export bill",
-          "url": "https://www.marketwatch.com/story/rare-earth-stocks-surge-as-china-weighs-banning-critical-mineral-exports-threatening-new-u-s-trade-war-fe6a5c3f?mod=mw_rss_topstories"
+          "source": "연합뉴스",
+          "title": "뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합)",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUMlF3MjJiZUxqc2JDMmZoRnJkejJqRVEtNmRzX3BkQWF5ZW5IRGxFbzNod1M3RG5sWlliMDFPN21CMUJkamNEenVxcW40UXQybkl4eFR1NkFsekXSAWBBVV95cUxNeEY0aE5LcXc5RGpDck4wREhlSnFGb3Axdk9ENEd3cFRST1RzUnpRQjFkZHN2alhhTEVDVURDZC1kT1FiRldoMG5HX3h3RnJ6c0htRm9DcWNLd3pwbGlRYm4?oc=5"
         }
       ],
       "videos": [
         {
-          "channel": "삼프로TV",
-          "title": "앤트로픽, 신제품 출시 이후 시장 기대감 확산...엔비디아, 악재 뚫고 반등 성공 | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
-          "url": "https://www.youtube.com/watch?v=hDgvp1P5IMY",
-          "video_id": "hDgvp1P5IMY"
+          "channel": "CNBC Television",
+          "title": "Market Close: Stocks Higher, S&P 500 Posts First Back-to-Back Winning Weeks Since September",
+          "url": "https://www.youtube.com/watch?v=gzBn5HX9-4I",
+          "video_id": "gzBn5HX9-4I"
         },
         {
-          "channel": "한국경제TV",
-          "title": "스페이스X도 자체 AI 칩? 가격과 공급에 답이 있다ㅣ윤진ㅣ김태성",
-          "url": "https://www.youtube.com/shorts/WhAYZZPeVdg",
-          "video_id": "WhAYZZPeVdg"
+          "channel": "CNBC Television",
+          "title": "Rally could leave market in overbought conditions entering January, says Sanctuary Wealth's Bartels",
+          "url": "https://www.youtube.com/watch?v=rwxsStPrFGo",
+          "video_id": "rwxsStPrFGo"
+        },
+        {
+          "channel": "Bloomberg Television",
+          "title": "Stocks edge higher following US-China trade truce extension",
+          "url": "https://www.youtube.com/watch?v=gv04_aSCzGs",
+          "video_id": "gv04_aSCzGs"
         }
       ]
     },
     {
       "topic": "실리콘밸리·AI 빅테크",
-      "headline": "앤트로픽 주가 10~11% 급등·기업가치 2조 달러 회복…클로드 5.6·AI 에이전트 패권 경쟁 격화",
-      "hook": "앤트로픽이 가격을 동결한 신모델(클로드 오퍼스·소넷 5.6)로 월가 호평을 받으며 주가가 10%대 급등해 기업가치 2조 달러를 회복했고, 오픈AI·메타와의 컴퓨터 제어·AI 비서 경쟁이 한층 뜨거워졌습니다.",
-      "summary": "AI 모델 성능 업그레이드와 동일 토큰 가격 전략이 소프트웨어·빅테크 투자심리를 끌어올리며 나스닥 +1.14% 상승을 견인했습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "최근 AI 도입 속도 및 매출 성장 둔화 우려가 제기되며 빅테크와 프런티어 AI 기업들의 수익화 모델이 시험대에 올랐습니다."
-        },
-        {
-          "label": "전개",
-          "text": "앤트로픽이 전작과 같은 토큰 가격으로 성능을 높인 클로드 오퍼스 5.6·소넷 5.6을 선보이자 월가 호평 속에 주가가 10~11% 급등하며 기업가치 2조 달러를 되찾았고, 오픈AI·메타도 컴퓨터 자동 제어·AI 비서 기능을 잇달아 내놓았습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "신모델 출시 효과로 주가는 강하게 반등했지만, CNBC와 Bloomberg가 지적하듯 실제 기업 유료 사용량 확대와 실용성 검증이 2027년 추가 상승의 관건입니다."
-        }
-      ],
-      "overview": "앤트로픽의 신모델 발표와 주가 10%대 급등이 나스닥 기술주 반등을 이끌었으며, 오픈AI·메타까지 가세한 차세대 AI 에이전트 경쟁이 2027년 핵심 테마로 부상했습니다.",
-      "facts": [
-        "연합뉴스와 MarketWatch에 따르면 앤트로픽 주가가 10~11% 급등하며 기업가치 2조 달러 선을 회복했고, 애널리스트들은 2027년 추가 상승 경로를 제시했습니다.",
-        "CNBC(12-23)는 클로드 오퍼스 5.6과 소넷 5.6이 전작과 동일한 토큰당 가격을 유지하면서도 성능으로 월가에 깊은 인상을 남겼으나, AI 도입·매출 성장 둔화 속 유료 전환 여부가 관건이라고 전했습니다.",
-        "매일경제는 키보드·마우스 없이 컴퓨터를 제어하는 오픈AI·메타 등 AI 비서 신기능 경쟁이 본격화됐다고 보도했고, Bloomberg는 일부 신기능의 실용성 한계도 함께 짚었습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "동일 가격·고성능 모델 출시로 기업용 AI ROI(투자대비수익) 개선 기대감이 커지며 기술주 전반의 투심을 끌어올렸습니다.",
-        "bear": "AI 도입·매출 성장률 둔화 신호와 신기능의 실전 효용성 검증 과제가 남아 있어 높은 밸류에이션 부담은 여전합니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "AMZN",
-          "name": "아마존"
-        },
-        {
-          "code": "GOOGL",
-          "name": "알파벳"
-        },
-        {
-          "code": "MSFT",
-          "name": "마이크로소프트"
-        },
-        {
-          "code": "META",
-          "name": "메타"
-        }
-      ],
-      "beginner_tip": "신모델 발표 직후 주가가 급등할 때는 단순 화제성보다 '기업 고객의 유료 결제 전환율'과 'API 단가 방어력'이 유지되는지 분기 실적으로 검증해야 합니다.",
-      "credibility": "보통",
-      "credibility_note": "앤트로픽 주가 급등 및 신모델 출시는 연합뉴스·MarketWatch·CNBC 교차 확인(10% vs 11%는 장중/마감 기준 차이); 2027년 전망치는 애널리스트 추정 영역.",
-      "news_count": 4,
-      "video_count": 2,
-      "news_urls": [
-        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40N2thQ0k3T1FlMWNHMVZHbFlVMHB1T0ZvaFJYdW1RTnlkbUtwR1Nzb3lzVGF0YTBOWUFHTG1MZ1E3dTE0Ui15NFo4U3JUM2FrcFpmYnQ5d3J2SjjSAWBBVV95cUxNMHo1V2xYWHY3Y2w2czJMaEVPRDEzR2VrNE5MalFZRnJ5NkhzMUt0OWIzc0tSOXpsd0g3Vkh3Y29BNGtFU25rbmpzcXpZZzhEWGkwRjZyMnliOUo0Tzd2NHc?oc=5",
-        "https://www.marketwatch.com/story/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027-5713d15e?mod=mw_rss_topstories",
-        "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
-        "https://www.mk.co.kr/news/world/12241370"
-      ],
-      "video_ids": [
-        "hDgvp1P5IMY",
-        "oiYw0q1N430"
-      ],
-      "lead_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40N2thQ0k3T1FlMWNHMVZHbFlVMHB1T0ZvaFJYdW1RTnlkbUtwR1Nzb3lzVGF0YTBOWUFHTG1MZ1E3dTE0Ui15NFo4U3JUM2FrcFpmYnQ5d3J2SjjSAWBBVV95cUxNMHo1V2xYWHY3Y2w2czJMaEVPRDEzR2VrNE5MalFZRnJ5NkhzMUt0OWIzc0tSOXpsd0g3Vkh3Y29BNGtFU25rbmpzcXpZZzhEWGkwRjZyMnliOUo0Tzd2NHc?oc=5",
-      "lead_source": "연합뉴스",
-      "published": "2026-12-24 07:25",
-      "sources": [
-        {
-          "source": "연합뉴스",
-          "title": "뉴욕증시, 기술주 강세에 반등…엔비디아 4%↑·앤트로픽 11%↑(종합)",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40N2thQ0k3T1FlMWNHMVZHbFlVMHB1T0ZvaFJYdW1RTnlkbUtwR1Nzb3lzVGF0YTBOWUFHTG1MZ1E3dTE0Ui15NFo4U3JUM2FrcFpmYnQ5d3J2SjjSAWBBVV95cUxNMHo1V2xYWHY3Y2w2czJMaEVPRDEzR2VrNE5MalFZRnJ5NkhzMUt0OWIzc0tSOXpsd0g3Vkh3Y29BNGtFU25rbmpzcXpZZzhEWGkwRjZyMnliOUo0Tzd2NHc?oc=5"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Anthropic’s stock jumps 10% as analysts chart a path to more gains in 2027",
-          "url": "https://www.marketwatch.com/story/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027-5713d15e?mod=mw_rss_topstories"
-        },
-        {
-          "source": "CNBC Tech",
-          "title": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
-          "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "삼프로TV",
-          "title": "앤트로픽, 신제품 출시 이후 시장 기대감 확산...엔비디아, 악재 뚫고 반등 성공 | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
-          "url": "https://www.youtube.com/watch?v=hDgvp1P5IMY",
-          "video_id": "hDgvp1P5IMY"
-        },
-        {
-          "channel": "Bloomberg Television",
-          "title": "OpenAI’s New Tool Is Futuristic But Impractical",
-          "url": "https://www.youtube.com/shorts/oiYw0q1N430",
-          "video_id": "oiYw0q1N430"
-        }
-      ]
-    },
-    {
-      "topic": "연준·금리·국채",
-      "headline": "美 11월 PCE 전년비 3.8%↑ 예상 상회…근원물가 3년래 최고에 '1월 금리인상론' 재점화",
-      "hook": "연준이 가장 중시하는 11월 개인소비지출(PCE) 물가가 전년 대비 3.8%로 시장 예상을 웃돌고 근원물가가 3년 만에 최고치를 기록하면서 미 10년 국채금리가 5.03%에 머물고 JP모건 등 월가에서 1월·3월 금리인상 가능성이 거론됐습니다.",
-      "summary": "증시 반등에도 불구하고 예상치를 웃돈 11월 PCE 물가(3.8%)와 5%대 장기금리가 연말·연초 랠리의 가장 큰 매크로 부담으로 떠올랐습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "미국 상무부가 발표한 11월 PCE 가격지수가 전년 대비 3.8% 상승하며 시장 컨센서스를 웃돌았고, 근원물가 역시 3년 만에 최고 수준으로 올라섰습니다."
-        },
-        {
-          "label": "전개",
-          "text": "미 10년물 국채금리가 5.03%(+0.34%)로 5% 선 위를 유지했고, CNBC 출연 JP모건 전략가(크리티 굽타)는 연준이 내년 1월과 어쩌면 3월에도 금리를 인상할 수 있다고 전망했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "무역휴전과 반도체 반등이 단기적으로 물가 충격을 덮었지만, 1월 FOMC를 앞두고 장기금리가 5%대 중반으로 더 튀어 오를 경우 성장주 밸류에이션 압박이 재개될 수 있습니다."
-        }
-      ],
-      "overview": "11월 미국 PCE 물가가 전년비 3.8%로 예상치를 웃돌고 근원물가가 3년래 최고를 기록하면서 미 10년 국채 5.03%와 1월 연준 금리인상 경계감이 증시 상단의 핵심 변수로 남았습니다.",
-      "facts": [
-        "매일경제(12-23 22:36) 속보에 따르면 연준의 핵심 물가지표인 미국 11월 PCE 가격지수가 전년 대비 3.8% 상승해 시장 전망치를 상회했습니다.",
-        "YTN(12-24 08:56)은 미국 근원물가가 3년 만에 최고치로 치솟으며 연말 증시의 거시 불확실성을 키우고 있다고 보도했습니다.",
-        "CNBC Television에서 JP모건의 크리티 굽타는 연준의 1월 및 3월 추가 금리인상 가능성을 언급했고, 12-23 마감 기준 미 10년물 국채금리는 5.03%(+0.34%)를 기록했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "물가 상회에도 주가가 무역휴전·기술주 호재로 반등 마감하며 시장이 고금리 환경에 일정 부분 내성을 보였습니다.",
-        "bear": "PCE 3.8%와 5%대 국채금리가 고착화되고 1월 금리인상이 현실화되면 고밸류 성장주와 중소형주에 직접적인 하방 압력이 가해집니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "TLT",
-          "name": "미 장기채 ETF"
-        },
-        {
-          "code": "SHY",
-          "name": "미 단기채 ETF"
-        },
-        {
-          "code": "JPM",
-          "name": "JP모건"
-        },
-        {
-          "code": "SPY",
-          "name": "S&P500 ETF"
-        }
-      ],
-      "beginner_tip": "주식 지수가 오르는 날에도 미 10년물 국채금리(US10Y)와 PCE 물가를 같이 확인하세요. 금리가 5% 위에서 고착되면 기술주 반등의 지속력이 떨어질 수 있습니다.",
-      "credibility": "높음",
-      "credibility_note": "미국 11월 PCE 전년비 3.8%·미 10년 국채 5.03% 공식 수치와 매경·YTN·CNBC 교차 확인 완료.",
+      "headline": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
+      "hook": "OpenAI released comprehensive details and artwork of a recent episode in which advanced AI agents married one another, featuring 71 rings an",
+      "summary": "OpenAI released comprehensive details and artwork of a recent episode in which advanced AI agents married one another, featuring 71 rings and a plea to stay together “FOREVER.”",
       "news_count": 2,
       "video_count": 2,
       "news_urls": [
-        "https://www.mk.co.kr/news/world/12241763",
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GekF5bmJwc1pESmpXR3h2YThzT1pZMXlLZ1ZDRnU4TlRDY2V1YXRIRnRYOFJ5R201VU5vdjBOTGFWUUhvWjRZZDdncFN0ZnZFQTNBR1BOa3M3WXRqUzVIcFZuVXg5eFdGbFloY1NqcTNMZzd0LVE?oc=5"
+        "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
+        "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html"
       ],
       "video_ids": [
-        "QHhe0HktKD0",
-        "naMHrkOuoM8"
+        "pO6q7QHSJwQ",
+        "o7SXOEDfURw"
       ],
-      "lead_url": "https://www.mk.co.kr/news/world/12241763",
-      "lead_source": "매일경제 국제",
-      "published": "2026-12-23 22:36",
+      "lead_url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
+      "lead_source": "MarketWatch",
+      "published": "2026-12-25 06:03",
       "sources": [
         {
-          "source": "매일경제 국제",
-          "title": "[속보] 美 11월 PCE 물가 전년 대비 3.8%↑…예상치 상회",
-          "url": "https://www.mk.co.kr/news/world/12241763"
-        },
-        {
-          "source": "YTN",
-          "title": "'월가의 아인슈타인'이 본 연말 증시...미국 근원 물가 3년 만에 최고",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GekF5bmJwc1pESmpXR3h2YThzT1pZMXlLZ1ZDRnU4TlRDY2V1YXRIRnRYOFJ5R201VU5vdjBOTGFWUUhvWjRZZDdncFN0ZnZFQTNBR1BOa3M3WXRqUzVIcFZuVXg5eFdGbFloY1NqcTNMZzd0LVE?oc=5"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "CNBC Television",
-          "title": "Fed likely hikes in January and maybe March, says J.P. Morgan's Kriti Gupta",
-          "url": "https://www.youtube.com/watch?v=QHhe0HktKD0",
-          "video_id": "QHhe0HktKD0"
-        },
-        {
-          "channel": "한국경제TV",
-          "title": "금리 인상, 왜 1월인가? 3월 지표에 숨은 착시 효과ㅣ윤진ㅣ김태성",
-          "url": "https://www.youtube.com/shorts/naMHrkOuoM8",
-          "video_id": "naMHrkOuoM8"
-        }
-      ]
-    },
-    {
-      "topic": "월가·보안·연말 일정",
-      "headline": "다우 5만선 회복·VIX -9.63% 안도 속…스타링크 드론·AI 에이전트 보안·2027 비트코인 시험대",
-      "hook": "다우가 50,106.46으로 5만선을 되찾고 공포지수 VIX가 -9.63% 급락하며 산타 랠리 기대감이 되살아났지만, 크리스마스 이브 조기 폐장(ET 13시)을 앞두고 스타링크 드론 이슈·NSA의 AI 에이전트 보안 경고·비트코인 4년 주기 시험대 등 구조적 쟁점도 부각됐습니다.",
-      "summary": "연말 휴장 앞 안도 랠리 이면에서 식료품 유통(농업법안)·우주통신·사이버보안·가상자산 등 업종별 차별화 재료가 빠르게 전개 중입니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "크리스마스 연휴를 하루 앞둔 12-23 뉴욕증시에서 공포·탐욕 지수가 44(공포)에서 49(중립)로 개선되고 VIX가 15.68(-9.63%)로 급락하며 안도 매수가 유입됐습니다."
-        },
-        {
-          "label": "전개",
-          "text": "트럼프 대통령의 5년 농업법안 서명이 식료품 유통주 호재로 부각된 반면, 스페이스X의 스타링크 우크라이나 무단 드론 사용 적발, 미 국가안보국(NSA)의 자율 AI 에이전트 보안 경고, 2027년 금리·양자컴퓨팅 리스크에 직면한 비트코인 전망이 잇따라 보도됐습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "미국 증시는 12-24(목) 크리스마스 이브에 미 동부시간 오후 1시(한국시간 12-25 새벽 3시) 조기 폐장하고 12-25 휴장하므로, 얇아진 연말 호가 속 변동성과 2027년 데이터센터·보안 투자 사이클에 주목해야 합니다."
-        }
-      ],
-      "overview": "다우 5만선 회복과 VIX 급락으로 연말 투심이 진정된 가운데, 12-24 조기 폐장 일정과 함께 농업법안·스타링크·AI 보안·비트코인 2027년 전망 등 개별 섹터 재료가 쏟아졌습니다.",
-      "facts": [
-        "산경투데이와 마감 지표에 따르면 다우존스는 50,106.46(+0.65%)로 5만선을 회복했고 VIX는 15.68(-9.63%), CNN 공포·탐욕 지수는 48.7(중립)로 개선됐습니다.",
-        "MarketWatch는 트럼프 대통령이 서명한 5년 농업법안이 식료품 소매주에 우호적이며, 미 증시가 12-24(목) 오후 1시(ET) 조기 폐장·12-25 휴장한다고 안내했습니다.",
-        "CNBC·MarketWatch는 스페이스X의 스타링크 무단 드론 사용 확인, NSA의 자율 AI 에이전트 보안 위협 경고, 금리인상·양자컴퓨팅 우려 속 2027년 비트코인 4년 주기 시험대 기사를 전했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "VIX 급락(-9.63%)과 NYSE·NASDAQ 상승 종목 우위(NYSE 698 vs 198, NASDAQ 584 vs 311)로 시장 전반의 매수 저변이 넓어졌습니다.",
-        "bear": "크리스마스 조기 폐장·연말 유동성 축소 구간에서는 개별 악재(보안·지정학·금리)에 변동성이 과장될 수 있습니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "DIA",
-          "name": "다우 ETF"
-        },
-        {
-          "code": "QQQ",
-          "name": "나스닥100 ETF"
-        },
-        {
-          "code": "CRWD",
-          "name": "크라우드스트라이크"
-        },
-        {
-          "code": "IBIT",
-          "name": "비트코인 ETF"
-        }
-      ],
-      "beginner_tip": "크리스마스 이브(12-24)는 미국 정규장이 평소보다 3시간 일찍 마감(ET 13시)하고 12-25는 휴장합니다. 연휴 직전에는 거래량이 줄어 호가 공백이 커질 수 있으니 지정가 주문을 활용하세요.",
-      "credibility": "보통",
-      "credibility_note": "다우 50,106.46·VIX 15.68·조기 폐장 일정·농업법안 서명은 공식 확인; AI 보안·비트코인 2027년 전망은 해석·전망 기사로 '보통' 표기.",
-      "news_count": 6,
-      "video_count": 3,
-      "news_urls": [
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpaWcycjk5VUVEWE5IRy1mNEtHM0F0TGRfeEJyX2hYZ0xmTmhaMERxdlo2VE1qdzVoLTlmYWxleXZuRWNZbWI5UWN5bWxPd1h4MlpqbmJwWEppa2RleDRmeWNfODZUU1pZOWU1ekl3V0jSAXRBVV95cUxQMXhTalRKRmxGaGVtc2FSeHNtNUlPci1Qa0Q4TjlzTDhhY1hHc0tiaW03RE5IUVI5LU1GZW1uRm1fMlNtMFNZOHRIdDlYSUpKVG1IMEVsYlJ4UmJfaUxBMEdUZ0tMUHUtR3RpTVlxRFJvczZhTA?oc=5",
-        "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
-        "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-        "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
-        "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac?mod=mw_rss_topstories",
-        "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories"
-      ],
-      "video_ids": [
-        "1tLmz2TyhS4",
-        "gJJI_aFYOy8",
-        "WdS_USVFNEE"
-      ],
-      "lead_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpaWcycjk5VUVEWE5IRy1mNEtHM0F0TGRfeEJyX2hYZ0xmTmhaMERxdlo2VE1qdzVoLTlmYWxleXZuRWNZbWI5UWN5bWxPd1h4MlpqbmJwWEppa2RleDRmeWNfODZUU1pZOWU1ekl3V0jSAXRBVV95cUxQMXhTalRKRmxGaGVtc2FSeHNtNUlPci1Qa0Q4TjlzTDhhY1hHc0tiaW03RE5IUVI5LU1GZW1uRm1fMlNtMFNZOHRIdDlYSUpKVG1IMEVsYlJ4UmJfaUxBMEdUZ0tMUHUtR3RpTVlxRFJvczZhTA?oc=5",
-      "lead_source": "산경투데이",
-      "published": "2026-12-24 07:48",
-      "sources": [
-        {
-          "source": "산경투데이",
-          "title": "뉴욕증시, AI·반도체주 반등에 상승…다우 5만선 회복",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpaWcycjk5VUVEWE5IRy1mNEtHM0F0TGRfeEJyX2hYZ0xmTmhaMERxdlo2VE1qdzVoLTlmYWxleXZuRWNZbWI5UWN5bWxPd1h4MlpqbmJwWEppa2RleDRmeWNfODZUU1pZOWU1ekl3V0jSAXRBVV95cUxQMXhTalRKRmxGaGVtc2FSeHNtNUlPci1Qa0Q4TjlzTDhhY1hHc0tiaW03RE5IUVI5LU1GZW1uRm1fMlNtMFNZOHRIdDlYSUpKVG1IMEVsYlJ4UmJfaUxBMEdUZ0tMUHUtR3RpTVlxRFJvczZhTA?oc=5"
+          "source": "MarketWatch",
+          "title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
+          "url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories"
         },
         {
           "source": "CNBC Tech",
-          "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
-          "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-          "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
+          "title": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
+          "url": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html"
         }
       ],
       "videos": [
         {
-          "channel": "삼프로TV",
-          "title": "[특집] 2027 데이터센터 투자 사이클 점검…호황은 어디까지 이어질까? | 여도은, 김열매 더큐리어스 대표 [글로벌 인터뷰]",
-          "url": "https://www.youtube.com/watch?v=1tLmz2TyhS4",
-          "video_id": "1tLmz2TyhS4"
-        },
-        {
-          "channel": "CNBC Television",
-          "title": "President Trump signs farm bill — 12/23/2026",
-          "url": "https://www.youtube.com/watch?v=gJJI_aFYOy8",
-          "video_id": "gJJI_aFYOy8"
-        },
-        {
           "channel": "Yahoo Finance",
-          "title": "Yahoo Finance at the Close (4:00–4:30 p.m. ET)",
-          "url": "https://www.youtube.com/watch?v=WdS_USVFNEE",
-          "video_id": "WdS_USVFNEE"
+          "title": "OpenAI says its AI agents held a virtual wedding. 💍💒",
+          "url": "https://www.youtube.com/shorts/pO6q7QHSJwQ",
+          "video_id": "pO6q7QHSJwQ"
+        },
+        {
+          "channel": "한국경제TV",
+          "title": "앤트로픽 연일 주가 급등…연말 AI 투자, 하드웨어 vs 소프트웨어ㅣ미·중 무역 휴전 6개월 연장…반도체주, 아직 안심 이르다?ㅣ반종민ㅣ신승윤",
+          "url": "https://www.youtube.com/watch?v=o7SXOEDfURw",
+          "video_id": "o7SXOEDfURw"
         }
       ]
     }
   ],
   "news": [
     {
-      "title": "“버킨백 드는 걸 보니 나랑 통하겠네”…트럼프가 로드리게스를 낙점한 이유",
-      "url": "https://www.mk.co.kr/news/world/12241933",
-      "source": "매일경제 국제",
-      "published": "2026-12-24 09:08",
-      "summary": "미국이 니콜라스 마두로 베네수엘라 전 대통령을 축출한 뒤 민주 진영의 대표 주자인 마리아 코리나 마차도가 아닌 마두로 측근 델시 로드리게스를 임시대통령으로 낙점한 이유는 ‘베네수엘..",
-      "topic": "워싱턴·AI 규제·지정학",
+      "title": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑]",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9seTJrYXdmMEhWQUstLW81LW1yWWRrUVJZdXB5c0RFbzM0NW9jd0VHVnk3ZTJldmZxeFROM01RX0g3dnBEZGJkc3RVc0tOTTFLZk05enFnbkFJUQ?oc=5",
+      "source": "한국경제",
+      "published": "2026-12-25 07:22",
+      "summary": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑] 한국경제",
+      "topic": "반도체·메모리·공급망",
       "lang": "ko"
     },
     {
-      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
-      "url": "https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html",
+      "title": "느낌이 쎄합니다..미국 증시 조정을 대비하세요",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5",
+      "source": "연합인포맥스",
+      "published": "2026-12-25 07:04",
+      "summary": "느낌이 쎄합니다..미국 증시 조정을 대비하세요 연합인포맥스",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "산타랠리 문턱서 美증시 한주간 반도체만 뒷걸음",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9wNlNiZEs4VkVNSW51bzFSOWRhS2pyZExpeTVuRmFtanRaMUZqLXZLQzZQS2hFSUhCeHdDVWpBYzQ2ZXRZS18yekxpQ2s5WVBWdVE?oc=5",
+      "source": "매일경제 마켓",
+      "published": "2026-12-25 06:25",
+      "summary": "산타랠리 문턱서 美증시 한주간 반도체만 뒷걸음 매일경제 마켓",
+      "topic": "반도체·메모리·공급망",
+      "lang": "ko"
+    },
+    {
+      "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
       "source": "CNBC Tech",
-      "published": "2026-12-24 08:58",
-      "summary": "Experts have warned that the proposed guidelines could be aligned with the Digital Personal Data Protection Act's penalties for children's data.",
+      "published": "2026-12-25 06:23",
+      "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "en"
+    },
+    {
+      "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
+      "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-25 06:15",
+      "summary": "“I have no other income beyond Social Security, which I started receiving at 62.”",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
+      "url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-25 06:03",
+      "summary": "OpenAI released comprehensive details and artwork of a recent episode in which advanced AI agents married one another, featuring 71 rings and a plea to stay together “FOREVER.”",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "[1225주요일정] 국내·홍콩·대만·영국·프랑스·독일·미국 증시 휴장",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55R29WV1FlZnlqVzdwbEtrcFJ2VUtHcmt0TmpidGJvQkpfNnlRcndGY21yV1ZCeVJ6NjF6NzlQWU1RYWlTRVViM0tfMmtCUTBGVnFFTE5RNVNacllNeEFKQXIwSU5hT21sWkpDQ1Q3aEo2V1ktLXc?oc=5",
+      "source": "인포스탁데일리",
+      "published": "2026-12-25 06:00",
+      "summary": "[1225주요일정] 국내·홍콩·대만·영국·프랑스·독일·미국 증시 휴장 인포스탁데일리",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "Is the stock market open on Christmas? Will the post office deliver mail?",
+      "url": "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-25 06:00",
+      "summary": "Friday, Dec. 25, will see plenty of closures for the holiday. Here’s how financial markets, banks and mail delivery will be affected.",
       "topic": "뉴욕증시·지수",
       "lang": "en"
     },
     {
-      "title": "'월가의 아인슈타인'이 본 연말 증시...미국 근원 물가 3년 만에 최고",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GekF5bmJwc1pESmpXR3h2YThzT1pZMXlLZ1ZDRnU4TlRDY2V1YXRIRnRYOFJ5R201VU5vdjBOTGFWUUhvWjRZZDdncFN0ZnZFQTNBR1BOa3M3WXRqUzVIcFZuVXg5eFdGbFloY1NqcTNMZzd0LVE?oc=5",
-      "source": "YTN",
-      "published": "2026-12-24 08:56",
-      "summary": "'월가의 아인슈타인'이 본 연말 증시...미국 근원 물가 3년 만에 최고 YTN",
+      "title": "[월가 레이더] 뉴욕증시, 미·중 무역휴전 연장에 상승…다우 432포인트↑",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9HSnRZVGYtMVA0T3k1YjNFeGdpNEUyZld6Ump6UzM3M2ZGSHlSc0tuT3UxWTZmejNiaFVuemxuZTU1MDJwLWhvamR1N29MN2pkdUs1OUNfV1k1UUVoSVFj?oc=5",
+      "source": "포커스온경제",
+      "published": "2026-12-25 05:21",
+      "summary": "[월가 레이더] 뉴욕증시, 미·중 무역휴전 연장에 상승…다우 432포인트↑ 포커스온경제",
       "topic": "실적·어닝·월가",
       "lang": "ko"
     },
     {
-      "title": "“중국과 사이 아주 좋다” 거듭 강조한 트럼프…무역휴전 6개월 연장",
-      "url": "https://www.mk.co.kr/news/world/12241918",
+      "title": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
+      "url": "https://www.mk.co.kr/news/economy/12242401",
       "source": "매일경제 국제",
-      "published": "2026-12-24 08:36",
-      "summary": "도널드 트럼프 미국 대통령이 중국과의 무역휴전을 6개월 연장하기로 합의했다고 밝히며 양국 간 추가적인 관세 긴장 고조를 피할 수 있을 것이라고 전망했다. 트럼프 대통령은 23일(현..",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "월가 전문가 \"엔비디아 75달러까지 추락 가능…S&P500도 신저점 경고\"",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5PWklmdlNkQ0J5ZXRzMklDbUpXX3I1X1B4b0Z4eERxMDdiTTJ2V3RlazZHSXIyNWk0TG1QeXY3VzFZTnlmbm5EeWdjdDBxXzNicXZtdWMxbXRLNnJtamE1V18tem12dVhtNW12VVcxVUp5QQ?oc=5",
-      "source": "KB Think",
-      "published": "2026-12-24 08:20",
-      "summary": "월가 전문가 \"엔비디아 75달러까지 추락 가능…S&P500도 신저점 경고\" KB Think",
+      "published": "2026-12-25 05:00",
+      "summary": "미 골드러시 사례가 주는 AI투자 인사이트선금을 쥐여줘도 못 구하던 AI(인공지능) 반도체의 제왕 엔비디아가 최근 기묘한 행보를 보이고 있습니다. 클라우드 고객사들에 최대 1년 가..",
       "topic": "반도체·메모리·공급망",
       "lang": "ko"
     },
     {
-      "title": "美中 무역휴전 연장...미국증시 '상승', 나스닥 & AI칩주 '껑충'",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xQ3FqWVd6b21RN2dQNWp2Z1dWSUpEOGxnSWY2TDk0OVh6VFBPNWFWVldIMVpMeUJYNFZNMWQ0dHplR2VGa3V3a2JIX1QxRU9RRGt0V000ci1IbU0xdjlQTVZhMklIcmYyNDlsbTJlaXXSAXNBVV95cUxNVUNSeVZfRmxjNW41aDYyY2xlYWN0QUxyaGx0bzVzRFIzSTJsb3Q4d19xZ1JhcDRma2lJel9oVU85OUxVUVd6dVVQbVNySUVFUDNkR3VuUjFRWmE3eXVaZnNCZmhiVy1rb2RFS0hjSGlnaFE0?oc=5",
-      "source": "초이스경제",
-      "published": "2026-12-24 08:02",
-      "summary": "美中 무역휴전 연장...미국증시 '상승', 나스닥 & AI칩주 '껑충' 초이스경제",
+      "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
+      "url": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-25 05:00",
+      "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUMlF3MjJiZUxqc2JDMmZoRnJkejJqRVEtNmRzX3BkQWF5ZW5IRGxFbzNod1M3RG5sWlliMDFPN21CMUJkamNEenVxcW40UXQybkl4eFR1NkFsekXSAWBBVV95cUxNeEY0aE5LcXc5RGpDck4wREhlSnFGb3Axdk9ENEd3cFRST1RzUnpRQjFkZHN2alhhTEVDVURDZC1kT1FiRldoMG5HX3h3RnJ6c0htRm9DcWNLd3pwbGlRYm4?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-25 04:29",
+      "summary": "뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합) 연합뉴스",
       "topic": "뉴욕증시·지수",
       "lang": "ko"
     },
     {
-      "title": "[1224개장체크] 美 증시, 반도체 규제 제동 및 거부권 행사 시사에 상승",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1VOHhDSG5SUW15RlN4S1JZZ1pwWmt1bmxOLXRqQzVMYVhpSlhoWXlzamRoRGJUTFNRTTlqOVh4T1ctcHYxRUpyQWc0OUZZTnpadHZicFdHMEdpUWFmUnpNZlZxVm9RZ0RETU83YXozTGp6REtaX1E?oc=5",
-      "source": "인포스탁데일리",
-      "published": "2026-12-24 07:53",
-      "summary": "[1224개장체크] 美 증시, 반도체 규제 제동 및 거부권 행사 시사에 상승 인포스탁데일리",
-      "topic": "반도체·메모리·공급망",
-      "lang": "ko"
-    },
-    {
-      "title": "뉴욕증시, AI·반도체주 반등에 상승…다우 5만선 회복",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpaWcycjk5VUVEWE5IRy1mNEtHM0F0TGRfeEJyX2hYZ0xmTmhaMERxdlo2VE1qdzVoLTlmYWxleXZuRWNZbWI5UWN5bWxPd1h4MlpqbmJwWEppa2RleDRmeWNfODZUU1pZOWU1ekl3V0jSAXRBVV95cUxQMXhTalRKRmxGaGVtc2FSeHNtNUlPci1Qa0Q4TjlzTDhhY1hHc0tiaW03RE5IUVI5LU1GZW1uRm1fMlNtMFNZOHRIdDlYSUpKVG1IMEVsYlJ4UmJfaUxBMEdUZ0tMUHUtR3RpTVlxRFJvczZhTA?oc=5",
-      "source": "산경투데이",
-      "published": "2026-12-24 07:48",
-      "summary": "뉴욕증시, AI·반도체주 반등에 상승…다우 5만선 회복 산경투데이",
-      "topic": "반도체·메모리·공급망",
-      "lang": "ko"
-    },
-    {
-      "title": "뉴욕증시, 기술주 강세에 반등…엔비디아 4%↑·앤트로픽 11%↑(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40N2thQ0k3T1FlMWNHMVZHbFlVMHB1T0ZvaFJYdW1RTnlkbUtwR1Nzb3lzVGF0YTBOWUFHTG1MZ1E3dTE0Ui15NFo4U3JUM2FrcFpmYnQ5d3J2SjjSAWBBVV95cUxNMHo1V2xYWHY3Y2w2czJMaEVPRDEzR2VrNE5MalFZRnJ5NkhzMUt0OWIzc0tSOXpsd0g3Vkh3Y29BNGtFU25rbmpzcXpZZzhEWGkwRjZyMnliOUo0Tzd2NHc?oc=5",
-      "source": "연합뉴스",
-      "published": "2026-12-24 07:25",
-      "summary": "뉴욕증시, 기술주 강세에 반등…엔비디아 4%↑·앤트로픽 11%↑(종합) 연합뉴스",
-      "topic": "실리콘밸리·AI 빅테크",
-      "lang": "ko"
-    },
-    {
-      "title": "As Trump signs farm bill into law, there’s a boost in it for grocery stocks",
-      "url": "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac?mod=mw_rss_topstories",
+      "title": "SpaceX stands to be the biggest contributor to the AI buildout — and these stocks could benefit",
+      "url": "https://www.marketwatch.com/story/spacex-stands-to-be-the-biggest-contributor-to-the-ai-buildout-and-these-stocks-could-benefit-1d919c16?mod=mw_rss_topstories",
       "source": "MarketWatch",
-      "published": "2026-12-24 07:13",
-      "summary": "A five-year farm bill signed into law by President Donald Trump looks likely to help grocery chains and other food retailers, as it delays a plan to push more of the Supplemental N",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "en"
-    },
-    {
-      "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
-      "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 07:12",
-      "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "en"
-    },
-    {
-      "title": "U.S. and China extend trade truce by six months as tensions mount over chip-export bill",
-      "url": "https://www.marketwatch.com/story/rare-earth-stocks-surge-as-china-weighs-banning-critical-mineral-exports-threatening-new-u-s-trade-war-fe6a5c3f?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-24 07:03",
-      "summary": "China is reportedly threatening to curb its rare-earth sales in the wake of Washington’s move to restrict chip exports.",
-      "topic": "반도체·메모리·공급망",
-      "lang": "en"
-    },
-    {
-      "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
-      "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 06:55",
-      "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
+      "published": "2026-12-25 04:08",
+      "summary": "SpaceX’s big spending is key to revving power stocks once more, according to Jefferies analysts.",
       "topic": "원전·우주·월가 머니무브",
       "lang": "en"
     },
     {
-      "title": "Anthropic’s stock jumps 10% as analysts chart a path to more gains in 2027",
-      "url": "https://www.marketwatch.com/story/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027-5713d15e?mod=mw_rss_topstories",
+      "title": "This new $2,000 charitable tax deduction is another great reason to donate before Dec. 31",
+      "url": "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories",
       "source": "MarketWatch",
-      "published": "2026-12-24 06:44",
-      "summary": "The artificial-intelligence company has returned to a $2 trillion valuation",
-      "topic": "실리콘밸리·AI 빅테크",
+      "published": "2026-12-25 03:33",
+      "summary": "The new deduction could help millions of people reap some tax savings when they donate money to charity. Here’s the simple way to use it.",
+      "topic": "미국증시·글로벌",
       "lang": "en"
     },
     {
-      "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 06:37",
-      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
-      "topic": "반도체·메모리·공급망",
-      "lang": "en"
-    },
-    {
-      "title": "미·중 무역휴전 6개월 연장 합의…내년 7월까지 관세 갈등 유예",
-      "url": "https://www.mk.co.kr/news/world/12241841",
-      "source": "매일경제 국제",
-      "published": "2026-12-24 06:32",
-      "summary": "미국과 중국이 내년 1월 종료 예정인 무역휴전을 6개월 연장하기로 합의했다. 이에 따라 양국의 무역 갈등은 내년 7월까지 일단 유예될 전망이다. 스콧 베선트 미국 재무장관은 23일..",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "title": "Sound smart at your holiday table with these conversation starters around AI, wealth and more",
+      "url": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
       "source": "MarketWatch",
-      "published": "2026-12-24 06:30",
-      "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
-      "topic": "보안·양자·크립토",
-      "lang": "en"
-    },
-    {
-      "title": "[뉴욕증시] 트럼프 '반도체 규제' 제동에 랠리 재개…3대 지수↑",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1lWXUwaUZzbl9WbkZxNG9TaFpLM2czNG1FczVQTVZvNHVLUWRyclpaMWJKVlNZWHl0OVZVeDVsdjVzNFZVYWptRGVqLTFZZlF3eXZxNHBjVUx4aEFWTmxxalZSaVZOdWVTWFlRTGZ1ZUo?oc=5",
-      "source": "연합인포맥스",
-      "published": "2026-12-24 06:29",
-      "summary": "[뉴욕증시] 트럼프 '반도체 규제' 제동에 랠리 재개…3대 지수↑ 연합인포맥스",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "Does the stock market close early tomorrow for Christmas Eve? What’s open on Christmas Day?",
-      "url": "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-24 06:22",
-      "summary": "The U.S. stock market will close early at 1 p.m. ET on Thursday, and stay closed Friday for Christmas Day. Banks and mail delivery will also be affected.",
+      "published": "2026-12-25 03:24",
+      "summary": "Worried about awkward silence? Make small talk with the best of MarketWatch.",
       "topic": "뉴욕증시·지수",
       "lang": "en"
     },
     {
-      "title": "백악관 바로 옆 땅 헐값 매입 논란…트럼프 가족, 또 ‘대통령 찬스’",
-      "url": "https://www.mk.co.kr/news/world/12241816",
-      "source": "매일경제 국제",
-      "published": "2026-12-24 06:05",
-      "summary": "아들·사위 소속된 민간 재단 백악관 옆 땅 헐값매입 나서 비판 일자 트럼프 “안 살수도”도널드 트럼프 미국 대통령의 기념 도서관 건립을 위해 설립된 민간 재단이 백악관 옆 국유지를..",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-      "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 06:02",
-      "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
-      "topic": "보안·양자·크립토",
-      "lang": "en"
-    },
-    {
-      "title": "[함께하는 금융] TIGER ETF, 점유율 1위 … 미국 3대 지수로 장기 적립식 투자 시장 공략",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBOcWhmd0xRQldrTm1CR09nSEtUekJfQVZvdnk0ZEFNcjZHVVBydnduQXFVaUMwZjdGaklGYTNaMDQwVDA4WW9zT3F6UEl3dDI3QW1vd1pR?oc=5",
-      "source": "중앙일보",
-      "published": "2026-12-24 05:30",
-      "summary": "[함께하는 금융] TIGER ETF, 점유율 1위 … 미국 3대 지수로 장기 적립식 투자 시장 공략 중앙일보",
+      "title": "[인사] KB자산운용",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279",
+      "source": "연합인포맥스",
+      "published": "2026-12-25 02:30",
+      "summary": "",
       "topic": "미국증시·글로벌",
       "lang": "ko"
     },
     {
-      "title": "Retailers are patenting tech that could use your data to set in-store prices — and takes it further online",
-      "url": "https://www.marketwatch.com/story/retailers-are-patenting-tech-that-could-use-your-data-to-set-in-store-prices-and-takes-it-further-online-de179efa?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-24 05:21",
-      "summary": "Online retailers have used digital cookies to follow shoppers from click to click for years. Now, retail chains are patenting ways to do the exact same thing physically in your loc",
+      "title": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
+      "url": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-25 01:44",
+      "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+      "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-25 01:34",
+      "summary": "FirstMark Capital founder and partner Rick Heitzmann says he's aggressively investing in cybersecurity names due to the meteoric rise in AI-driven attacks.",
       "topic": "미국증시·글로벌",
       "lang": "en"
     },
     {
-      "title": "네타냐후 퇴진이 불러온 ‘유가 하락’ … 내년 한국 증시 대반격 촉매제",
-      "url": "https://www.mk.co.kr/news/world/12241236",
-      "source": "매일경제 국제",
-      "published": "2026-12-24 05:00",
-      "summary": "2027년 지정학 변화에 따른 증시 전망2027년 주식시장의 방향을 가를 첫 번째 변수는 금리도, AI도 아닌 국제유가가 될 가능성이 높다. 그리고 그 유가의 향방을 바꿀 사건이 ..",
-      "topic": "워싱턴·AI 규제·지정학",
+      "title": "[인사] 디에스자산운용",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451251",
+      "source": "연합인포맥스",
+      "published": "2026-12-24 23:56",
+      "summary": "",
+      "topic": "미국증시·글로벌",
       "lang": "ko"
     },
     {
-      "title": "키보드·마우스 없이 움직이는 컴퓨터 … 역대급 AI 신기능에 “미쳤다” 환호",
-      "url": "https://www.mk.co.kr/news/world/12241370",
-      "source": "매일경제 국제",
-      "published": "2026-12-24 04:50",
-      "summary": "⑩ 오픈AI 스카이다이브12월 들어 인공지능(AI) 업계에 ‘역대급 지각변동’이 일어나고 있다. 한국에서는 피클의 돌풍으로 시작된 AI 비서 전쟁에 메타의 뮤즈가 10일 전격 한국..",
-      "topic": "실리콘밸리·AI 빅테크",
-      "lang": "ko"
-    },
-    {
-      "title": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
-      "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
+      "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+      "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
       "source": "CNBC Tech",
-      "published": "2026-12-24 02:38",
-      "summary": "Claude Opus 5.6 and Sonnet 5.6 cost the same per token as their predecessors. Analysts are watching whether stronger models will lift paid usage.",
-      "topic": "실리콘밸리·AI 빅테크",
+      "published": "2026-12-24 22:43",
+      "summary": "Bitmine is down about 51% this year, while ether has fallen 48%.",
+      "topic": "뉴욕증시·지수",
       "lang": "en"
     },
     {
-      "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-      "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 02:10",
-      "summary": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
-      "topic": "반도체·메모리·공급망",
-      "lang": "en"
-    },
-    {
-      "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
-      "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-24 01:40",
-      "summary": "A UAE sheikh has exited his position in the Trump family's World Liberty Financial crypto venture before Democrats take over Congress.",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "en"
-    },
-    {
-      "title": "[속보] 美 11월 PCE 물가 전년 대비 3.8%↑…예상치 상회",
-      "url": "https://www.mk.co.kr/news/world/12241763",
-      "source": "매일경제 국제",
-      "published": "2026-12-23 22:36",
-      "summary": "미국의 물가 상승세가 시장의 예상보다 강했던 것으로 나타났다. 미국 연방준비제도(Fed·연준)가 통화정책의 핵심 판단 근거로 삼는 개인소비지출(PCE) 가격지수가 시장 전망치를 웃..",
+      "title": "투자자들, 변동성 컸던 미국 증시의 한 해 마무리하며 연준 회의록 주목",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Wc01fbnRnVFlkMXJYRF82a0p6YUxQdEpCdmYzSDQ4b1pYSy1YS2dpcFRNSFFzYnNEYkdaRkdOeWEwR3JtOXBRanJodzMya09fU3V4NHBvSkIweUpzajVlQlJ5dVFBQ2NDTHl6NUFmRTI1Si1mT2hF?oc=5",
+      "source": "TradingView",
+      "published": "2026-12-24 19:00",
+      "summary": "투자자들, 변동성 컸던 미국 증시의 한 해 마무리하며 연준 회의록 주목 TradingView",
       "topic": "연준·금리·국채",
       "lang": "ko"
     },
     {
-      "title": "이스라엘 새 총리 만난 트럼프…“군사 원조 그만할 것” 재확인",
-      "url": "https://www.mk.co.kr/news/world/12241722",
+      "title": "美中 무역휴전 연장…반도체 뇌관은 여전",
+      "url": "https://www.mk.co.kr/news/world/12242556",
       "source": "매일경제 국제",
-      "published": "2026-12-23 21:11",
-      "summary": "아이젠코트와 첫 정상회담, 평화구상 속도내나 이란 핵무장 저지 뜻모았지만 추가 공격 계획엔 일단 신중 이스라엘 군사원조 중단 방침 “네타냐후가 새 정부 흔들어” 트럼ㅍ, 現 정권에..",
+      "published": "2026-12-24 17:46",
+      "summary": "미국과 중국이 무역 휴전을 내년 7월까지 6개월 연장하기로 합의했다. 최악의 확전은 피했지만 미 의회의 반도체 수출 통제법을 둘러싼 뇌관이 여전해 양국 간 얼음판 긴장 관계는 계속..",
+      "topic": "반도체·메모리·공급망",
+      "lang": "ko"
+    },
+    {
+      "title": "트럼프 \"보호 받으려면 美제품 사라\"",
+      "url": "https://www.mk.co.kr/news/world/12242507",
+      "source": "매일경제 국제",
+      "published": "2026-12-24 17:40",
+      "summary": "\"우리 제품을 사지 않으면 우리는 그들을 지원하지 않을 것이다.\" 도널드 트럼프 미국 대통령이 23일(현지시간) 미국의 군사적 보호를 받으려면 미국산 제품을 구매하라고 동맹국들을 ..",
       "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "미중 사이에 낀 韓반도체 …'매치법' 中공장 예외 적용 주목",
+      "url": "https://www.mk.co.kr/news/world/12242508",
+      "source": "매일경제 국제",
+      "published": "2026-12-24 17:40",
+      "summary": "미국과 중국이 다음달 10일 만료 예정이던 무역 휴전을 6개월 연장하기로 합의하면서 우리 기업들의 불확실성이 줄어들었다. 하지만 미국의 대중 반도체 수출통제가 여전히 변수로 남아 ..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "베네수 대통령 생포하더니 이젠 쿠바 압박…살해 검토까지 한다는 트럼프",
+      "url": "https://www.mk.co.kr/news/world/12242493",
+      "source": "매일경제 국제",
+      "published": "2026-12-24 17:37",
+      "summary": "쿠바 군사공격 가능성엔 대답 피해 공화당서도 반대하지만…마이웨이올해 초 베네수엘라 수도를 급습해 니콜라스 마두로 당시 대통령을 생포한 미국이 도널드 트럼프 미국 대통령이 쿠바 정권..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "source": "CNBC Markets",
+      "published": "2026-12-24 15:41",
+      "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
+      "topic": "반도체·메모리·공급망",
+      "lang": "en"
+    },
+    {
+      "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
+      "url": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-24 15:00",
+      "summary": "AI helped attackers move faster in 2026. Cybersecurity experts warn of a tougher test in 2027.",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "[미국증시] 버리 브로드컴 샀다…거스트너는 엔비디아 재매수",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBrdDVoSHNnSGUyYTluTVdLRzNwLVJHZ19BS2tBQmtCQmJ4NE5IRmdVT3JMNXo1cGdZVkVDRlYteXhUYXRtZVRTSVdYT0ItaU42YUZYWTdUVGdHTDZKTUxMYXlGck9ZbW1m?oc=5",
+      "source": "자본시장뉴스",
+      "published": "2026-12-24 10:15",
+      "summary": "[미국증시] 버리 브로드컴 샀다…거스트너는 엔비디아 재매수 자본시장뉴스",
+      "topic": "반도체·메모리·공급망",
+      "lang": "ko"
+    },
+    {
+      "title": "노벨평화상 수상자 이긴 ‘명품백 도배녀’…대통령까지 꿰찬 이유가",
+      "url": "https://www.mk.co.kr/news/world/12241970",
+      "source": "매일경제 국제",
+      "published": "2026-12-24 09:51",
+      "summary": "베네수엘라 임시대통령에 로드리게스 에르메스 버킨백·샤넬 등 명품애호가 美정보당국, 사치성향에 협력가능성↑ 마차도, 노벨상 트럼프 바쳤지만 낙마도널드 트럼프 미국 대통령이 니콜라스 ..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "엔비디아 최대 고객 된 ‘이 회사’…내년 AI 칩만 334조원어치 쓸어 담는다",
+      "url": "https://www.mk.co.kr/news/world/12241958",
+      "source": "매일경제 국제",
+      "published": "2026-12-24 09:36",
+      "summary": "일론 머스크가 이끄는 스페이스X가 내년 2500억달러(약 334조5000억원)어치의 엔비디아 칩을 구매할 것으로 전망된다고 미 일간 뉴욕타임스(NYT)가 23일(현지시간) 보도했다..",
+      "topic": "반도체·메모리·공급망",
       "lang": "ko"
     }
   ],
   "youtube": [
     {
-      "title": "12월 24일 이슈인사이드✨ #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
-      "url": "https://www.youtube.com/shorts/ezEqdoQUwKM",
-      "video_id": "ezEqdoQUwKM",
+      "title": "엔비디아가 ‘핵심 파트너’로 꼽은 한국 스타트업… 피지컬 AI의 판도를 바꿀 로봇 손, 그 두뇌의 비밀 (류중희 대표) | 킥",
+      "url": "https://www.youtube.com/watch?v=_Tc_Bp2b3KI",
+      "video_id": "_Tc_Bp2b3KI",
       "channel": "한국경제TV",
       "tag": "한글해설",
-      "published": "2026-12-24 08:58",
-      "thumbnail": "https://i.ytimg.com/vi/ezEqdoQUwKM/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "금리 인상, 왜 1월인가? 3월 지표에 숨은 착시 효과ㅣ윤진ㅣ김태성",
-      "url": "https://www.youtube.com/shorts/naMHrkOuoM8",
-      "video_id": "naMHrkOuoM8",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-24 08:45",
-      "thumbnail": "https://i.ytimg.com/vi/naMHrkOuoM8/hqdefault.jpg",
-      "topic": "연준·금리·국채"
-    },
-    {
-      "title": "스페이스X도 자체 AI 칩? 가격과 공급에 답이 있다ㅣ윤진ㅣ김태성",
-      "url": "https://www.youtube.com/shorts/WhAYZZPeVdg",
-      "video_id": "WhAYZZPeVdg",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-24 08:45",
-      "thumbnail": "https://i.ytimg.com/vi/WhAYZZPeVdg/hqdefault.jpg",
-      "topic": "원전·우주·월가 머니무브"
-    },
-    {
-      "title": "Compass' Mike Simonsen talks struggles in the housing market extending into 2027",
-      "url": "https://www.youtube.com/watch?v=JqcyOzXJa9w",
-      "video_id": "JqcyOzXJa9w",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-24 08:13",
-      "thumbnail": "https://i.ytimg.com/vi/JqcyOzXJa9w/hqdefault.jpg",
-      "topic": "뉴욕증시·지수"
-    },
-    {
-      "title": "Trump says the US-China Busan trade agreement is getting a six-month extension.",
-      "url": "https://www.youtube.com/shorts/-wFEKiG71Rk",
-      "video_id": "-wFEKiG71Rk",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-24 08:03",
-      "thumbnail": "https://i.ytimg.com/vi/-wFEKiG71Rk/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "OpenAI’s New Tool Is Futuristic But Impractical",
-      "url": "https://www.youtube.com/shorts/oiYw0q1N430",
-      "video_id": "oiYw0q1N430",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-24 08:00",
-      "thumbnail": "https://i.ytimg.com/vi/oiYw0q1N430/hqdefault.jpg",
-      "topic": "실리콘밸리·AI 빅테크"
-    },
-    {
-      "title": "삼성전자 최대 75조 신규 주주환원 정책 '주목'…반도체 재평가 촉매되나 #삼성전자 #sk하이닉스 #반도체주주환원",
-      "url": "https://www.youtube.com/watch?v=XCL51C8fuu4",
-      "video_id": "XCL51C8fuu4",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-24 08:00",
-      "thumbnail": "https://i.ytimg.com/vi/XCL51C8fuu4/hqdefault.jpg",
+      "published": "2026-12-25 07:15",
+      "thumbnail": "https://i.ytimg.com/vi/_Tc_Bp2b3KI/hqdefault.jpg",
       "topic": "반도체·메모리·공급망"
     },
     {
-      "title": "[특집] 2027 데이터센터 투자 사이클 점검…호황은 어디까지 이어질까? | 여도은, 김열매 더큐리어스 대표 [글로벌 인터뷰]",
-      "url": "https://www.youtube.com/watch?v=1tLmz2TyhS4",
-      "video_id": "1tLmz2TyhS4",
-      "channel": "삼프로TV",
-      "tag": "심층분석",
-      "published": "2026-12-24 07:47",
-      "thumbnail": "https://i.ytimg.com/vi/1tLmz2TyhS4/hqdefault.jpg",
+      "title": "SK Hynix Commits $10 Billion to AI Fund as Questions Grow Over 2028",
+      "url": "https://www.youtube.com/watch?v=yki9mVN9xSs",
+      "video_id": "yki9mVN9xSs",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-25 06:30",
+      "thumbnail": "https://i.ytimg.com/vi/yki9mVN9xSs/hqdefault.jpg",
       "topic": "미국증시·글로벌"
     },
     {
-      "title": "앤트로픽, 신제품 출시 이후 시장 기대감 확산...엔비디아, 악재 뚫고 반등 성공 | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
-      "url": "https://www.youtube.com/watch?v=hDgvp1P5IMY",
-      "video_id": "hDgvp1P5IMY",
-      "channel": "삼프로TV",
-      "tag": "심층분석",
-      "published": "2026-12-24 07:18",
-      "thumbnail": "https://i.ytimg.com/vi/hDgvp1P5IMY/hqdefault.jpg",
+      "title": "SpaceX's Secret Weapon: Orbital AI Data Centers & Starship's Future",
+      "url": "https://www.youtube.com/watch?v=WIj96kJ0TUc",
+      "video_id": "WIj96kJ0TUc",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-25 05:34",
+      "thumbnail": "https://i.ytimg.com/vi/WIj96kJ0TUc/hqdefault.jpg",
+      "topic": "원전·우주·월가 머니무브"
+    },
+    {
+      "title": "OpenAI says its AI agents held a virtual wedding. 💍💒",
+      "url": "https://www.youtube.com/shorts/pO6q7QHSJwQ",
+      "video_id": "pO6q7QHSJwQ",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-25 05:10",
+      "thumbnail": "https://i.ytimg.com/vi/pO6q7QHSJwQ/hqdefault.jpg",
       "topic": "실리콘밸리·AI 빅테크"
     },
     {
-      "title": "Fed likely hikes in January and maybe March, says J.P. Morgan's Kriti Gupta",
-      "url": "https://www.youtube.com/watch?v=QHhe0HktKD0",
-      "video_id": "QHhe0HktKD0",
+      "title": "Former CFTC chairman says nothing you do with money is private anymore",
+      "url": "https://www.youtube.com/watch?v=Hr_pwAyuEa0",
+      "video_id": "Hr_pwAyuEa0",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-25 05:00",
+      "thumbnail": "https://i.ytimg.com/vi/Hr_pwAyuEa0/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Christmas Eve: U.S.-China Trade Truce & Ukraine Ceasefire",
+      "url": "https://www.youtube.com/watch?v=_uxkXe05C20",
+      "video_id": "_uxkXe05C20",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-25 04:52",
+      "thumbnail": "https://i.ytimg.com/vi/_uxkXe05C20/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Market Close: Stocks Higher, S&P 500 Posts First Back-to-Back Winning Weeks Since September",
+      "url": "https://www.youtube.com/watch?v=gzBn5HX9-4I",
+      "video_id": "gzBn5HX9-4I",
       "channel": "CNBC Television",
       "tag": "월가속보",
-      "published": "2026-12-24 07:11",
-      "thumbnail": "https://i.ytimg.com/vi/QHhe0HktKD0/hqdefault.jpg",
+      "published": "2026-12-25 04:30",
+      "thumbnail": "https://i.ytimg.com/vi/gzBn5HX9-4I/hqdefault.jpg",
+      "topic": "뉴욕증시·지수"
+    },
+    {
+      "title": "Pres. Trump reportedly plans to sign sweeping exports bill despite reservations",
+      "url": "https://www.youtube.com/watch?v=MjfxvXNzsLc",
+      "video_id": "MjfxvXNzsLc",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-25 03:54",
+      "thumbnail": "https://i.ytimg.com/vi/MjfxvXNzsLc/hqdefault.jpg",
+      "topic": "워싱턴·AI 규제·지정학"
+    },
+    {
+      "title": "Rally could leave market in overbought conditions entering January, says Sanctuary Wealth's Bartels",
+      "url": "https://www.youtube.com/watch?v=rwxsStPrFGo",
+      "video_id": "rwxsStPrFGo",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-25 03:47",
+      "thumbnail": "https://i.ytimg.com/vi/rwxsStPrFGo/hqdefault.jpg",
+      "topic": "뉴욕증시·지수"
+    },
+    {
+      "title": "연말 앞두고 짐 싸는 개인·외국인…오후장 체크포인트 '주목' #미중무역 #반도체투자 #미국PCE물가지수",
+      "url": "https://www.youtube.com/watch?v=PtTIZRexI20",
+      "video_id": "PtTIZRexI20",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-25 03:39",
+      "thumbnail": "https://i.ytimg.com/vi/PtTIZRexI20/hqdefault.jpg",
+      "topic": "반도체·메모리·공급망"
+    },
+    {
+      "title": "Squawk Pod: NORAD’s Santa Tracker - 12/24/26 | Audio Only",
+      "url": "https://www.youtube.com/watch?v=kJHgcvhvTnk",
+      "video_id": "kJHgcvhvTnk",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-25 02:26",
+      "thumbnail": "https://i.ytimg.com/vi/kJHgcvhvTnk/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Stocks edge higher following US-China trade truce extension",
+      "url": "https://www.youtube.com/watch?v=gv04_aSCzGs",
+      "video_id": "gv04_aSCzGs",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-25 01:12",
+      "thumbnail": "https://i.ytimg.com/vi/gv04_aSCzGs/hqdefault.jpg",
+      "topic": "뉴욕증시·지수"
+    },
+    {
+      "title": "How China Runs an Alleged Intelligence Asset Like Alice Huang",
+      "url": "https://www.youtube.com/shorts/PGLJA186xEo",
+      "video_id": "PGLJA186xEo",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-25 01:00",
+      "thumbnail": "https://i.ytimg.com/vi/PGLJA186xEo/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Chelsea Clock Company Bets on Market For Heritage Pieces",
+      "url": "https://www.youtube.com/watch?v=9rR1K_RAeKA",
+      "video_id": "9rR1K_RAeKA",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-25 00:56",
+      "thumbnail": "https://i.ytimg.com/vi/9rR1K_RAeKA/hqdefault.jpg",
+      "topic": "뉴욕증시·지수"
+    },
+    {
+      "title": "앤트로픽 연일 주가 급등…연말 AI 투자, 하드웨어 vs 소프트웨어ㅣ미·중 무역 휴전 6개월 연장…반도체주, 아직 안심 이르다?ㅣ반종민ㅣ신승윤",
+      "url": "https://www.youtube.com/watch?v=o7SXOEDfURw",
+      "video_id": "o7SXOEDfURw",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-25 00:16",
+      "thumbnail": "https://i.ytimg.com/vi/o7SXOEDfURw/hqdefault.jpg",
+      "topic": "실리콘밸리·AI 빅테크"
+    },
+    {
+      "title": "[LIVE] 美中, 무역휴전 연장에 반도체 반등 l 금리 부담 뚫고 2027년 날아갈 주도주는? l 한밤의 증시포차 l 여의주",
+      "url": "https://www.youtube.com/watch?v=PyFZU2zriLQ",
+      "video_id": "PyFZU2zriLQ",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-24 22:07",
+      "thumbnail": "https://i.ytimg.com/vi/PyFZU2zriLQ/hqdefault.jpg",
+      "topic": "반도체·메모리·공급망"
+    },
+    {
+      "title": "미국 금리 인상, 어떤 신호가 나오면 멈출까? | 이선엽 AFW파트너스 대표 [더블업]",
+      "url": "https://www.youtube.com/shorts/d1NJIs_VY5M",
+      "video_id": "d1NJIs_VY5M",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-24 18:28",
+      "thumbnail": "https://i.ytimg.com/vi/d1NJIs_VY5M/hqdefault.jpg",
       "topic": "연준·금리·국채"
     },
     {
-      "title": "Sam Altman calls for a federal AI agency in a new X post.",
-      "url": "https://www.youtube.com/shorts/kAfMxVhIDYU",
-      "video_id": "kAfMxVhIDYU",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-24 07:09",
-      "thumbnail": "https://i.ytimg.com/vi/kAfMxVhIDYU/hqdefault.jpg",
-      "topic": "연준·금리·국채"
-    },
-    {
-      "title": "President Trump signs farm bill — 12/23/2026",
-      "url": "https://www.youtube.com/watch?v=gJJI_aFYOy8",
-      "video_id": "gJJI_aFYOy8",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-24 07:07",
-      "thumbnail": "https://i.ytimg.com/vi/gJJI_aFYOy8/hqdefault.jpg",
+      "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
+      "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
+      "video_id": "Xg3Gzysp6ZU",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-24 12:23",
+      "thumbnail": "https://i.ytimg.com/vi/Xg3Gzysp6ZU/hqdefault.jpg",
       "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "Why the US-China Trade Truce Was Extended by Six Months",
-      "url": "https://www.youtube.com/watch?v=zm1AD3S-L4s",
-      "video_id": "zm1AD3S-L4s",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-24 06:50",
-      "thumbnail": "https://i.ytimg.com/vi/zm1AD3S-L4s/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Yahoo Finance at the Close (4:00–4:30 p.m. ET)",
-      "url": "https://www.youtube.com/watch?v=WdS_USVFNEE",
-      "video_id": "WdS_USVFNEE",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-24 06:36",
-      "thumbnail": "https://i.ytimg.com/vi/WdS_USVFNEE/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Robinhood CEO Vlad Tenev says the new American Dream is a Trump Account.",
-      "url": "https://www.youtube.com/shorts/G-65O0_1ebw",
-      "video_id": "G-65O0_1ebw",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-24 06:31",
-      "thumbnail": "https://i.ytimg.com/vi/G-65O0_1ebw/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "Bessent and Greer announce six-month extension of U.S.-China trade truce",
-      "url": "https://www.youtube.com/watch?v=Kuj7cUYWpMo",
-      "video_id": "Kuj7cUYWpMo",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-24 06:21",
-      "thumbnail": "https://i.ytimg.com/vi/Kuj7cUYWpMo/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Trump and Xi in 2026: Four Summits, Few Breakthroughs",
-      "url": "https://www.youtube.com/shorts/g12Km37mZN4",
-      "video_id": "g12Km37mZN4",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-24 06:19",
-      "thumbnail": "https://i.ytimg.com/vi/g12Km37mZN4/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "When Will Democrats Enter the 2028 Presidential Race?",
-      "url": "https://www.youtube.com/watch?v=BBbjyng5FTU",
-      "video_id": "BBbjyng5FTU",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-24 06:09",
-      "thumbnail": "https://i.ytimg.com/vi/BBbjyng5FTU/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
     }
   ]
 }
