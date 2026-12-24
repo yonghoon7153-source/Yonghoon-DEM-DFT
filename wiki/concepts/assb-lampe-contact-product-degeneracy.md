@@ -481,9 +481,9 @@ LPSI·LPSCl 두 전해질, **1.0 C × 50 사이클 열화**).
 
 18호는 우리 물음을 **문장으로 인쇄하고 가르지 않는다**:
 
-> `[인쇄]` "R3 drastically increased (6 times larger) … These results suggest that the
+> `[인쇄]` LPSI 의 R3 6 배 증가를 두고 "These results suggest that the
 > **chemical composition at the interface or the contact area** between the NCM523 and
-> electrolyte particles changed."
+> electrolyte particles **changed**."
 
 **면적만 잃으면** `R ∝ 1/θ` · `C ∝ θ` ⇒ **`C` 비 = 1/(R 비)**.
 **고유 동역학만 나빠지면** `C` 비 = **1.00**.

@@ -18,10 +18,12 @@ feedsInto: "bms-balancing/docs/ASSB_TRANSFER_NOTE.md — 그리고 그것이 새
 # ASSB 에서 OCV 적합이 LAM_PE 와 접촉 손실을 가를 수 있는가
 
 > **ASSB 섹션의 닻이다.** 이 주제의 논문은 `assb` 태그를 달고 여기로 링크한다.
-> 액체셀 계열(현재 `raw/papers/` 20 편)과 **섞지 않는다** — 음극 축이 다르다.
+> 액체셀 계열(2026-09-16 개설 때 `raw/papers/` 20 편)과 **섞지 않는다** — 음극 축이 다르다.
 >
 > ⚠ **보류 항목이다** (2026-09-16 사용자 결정): 지금 프로젝트가 끝난 뒤에 착수한다.
 > 지금 하는 일은 **자료를 모으고 물음을 벼려 두는 것**까지다.
+> → **2026-11-24 사용자 결정**: 문헌 흡수는 117호에서 멈췄고 합성 truth 를 독립 흐름으로 시작했다
+> (상태판 `followups/assb-contact-truth/STATUS.md`).
 
 ## 질문
 
@@ -81,7 +83,7 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
    → **1–3 호의 공백은 같은 한 조각이다: cohesive zone / phase-field damage.**
    → ★ **4호(Shi 2020)가 모형 대신 실측으로 시간축을 줬다** — void 부피분율이 사이클
    **0/10/50** 에 **2.87 → 3.23 → 9.50 vol%**. 모양은 **부드럽지 않고 계단**이다
-   (`[인쇄]` "does **not progress gradually** … the majority … occurs at **later cycles
+   (`[인쇄]` "does **not progress gradually** … the majority … **likely** occurs at **later cycles
    and over a short period**"). ⚠ 3 점 · 각 점 **다른 셀** · 반복 0 이고, 그 "계단" 이
    **검출 한계의 산물일 수 있다** (같은 논문이 `[인쇄]` "very small microfractures …
    **undetectable by the tomography**").
@@ -163,7 +165,7 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
    [[ag-c-interlayer-lithium-phase-path]].
 4. **압력**이 상태변수다 (액체셀에 없던 것). 열화 모드가 압력 의존이면 "상태" 의
    정의부터 다시 해야 한다.
-   ⚠ **`assb` 1–3 호가 `pressure` 0 회였다.** 3호(Liu 2024)는 계면 접촉 역학을 **본체로**
+   ⚠ **`assb` 1–3 호가 스택 압력 0 회였다** (`pressure` 낱말은 1·2호 0 회 · 3호는 argyrodite 전도도 논의와 참고문헌 제목에만). 3호(Liu 2024)는 계면 접촉 역학을 **본체로**
    다루면서도 스택 압력을 쓰지 않는다 — 대신 전해질 **탄성률·항복강도**가 그 자리를
    차지한다. `[해석]` 둘은 다른 축이다(재료 물성 vs 외부 경계조건).
    → ✅ **4호가 깼다. 그리고 압력이 상태변수를 넘어 `분리 연산자`가 된다** —
@@ -201,7 +203,7 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
 ## 들어올 논문에서 뽑을 것 (수집 지침)
 
 `assb` 태그를 달 논문을 읽을 때 **이 축들을 먼저 찾는다.** 없으면 "없다" 고 적는다 —
-없다는 사실도 이 계보의 관측이다 (액체셀 17 편 중 유일성을 잰 논문이 0 편이었던 것처럼).
+없다는 사실도 이 계보의 관측이다 (액체셀 17 편 중 유일성을 **모드 좌표에서** 잰 논문이 0 편이었던 것처럼 — 파라미터 좌표의 식별성은 Mohtat 2019 · Lee 2020 · Lin & Khoo 2024(국소)가 쟀다).
 
 | # | 뽑을 것 | 왜 |
 |---|---|---|
@@ -727,7 +729,8 @@ Q3 은 층 둘(**measured-bundle-with-declared-constant** · **regression-SD-onl
 | LGPS \| LPSCl | **≈75 mV** (−968 … −893) | +0.20 … −0.70 | **≈83 Ω** | 29.3 Ω |
 
 ★★★★ **"4전극이 3전극보다 무엇을 더 재는가" 의 정량 답이 여기 있다**:
-**상대극 가지가 관심 신호보다 2–18 배 크다.**
+**상대극 가지가 관심 신호보다 2–18 배 크다.** ⚠ 위 표 LGPS \| LPSI 의 ≈221 Ω 은 같은 행의 값으로는 안 나온다
+(`[재현]` 126 mV ÷ 0.475 mA ≈ 265 Ω → 끝값 ≈22 배 · 전류 범위는 요약본의 CV 검산 ≈210 ↔ 220 Ω 과 맞는다 · 2026-12-24 대조).
 ★ **비선형의 실체**: `[도표]` LGPS\|LPSCl 에서 `E_CE` 의 극값이 **t ≈ 23 s · 124 s** 인데
 CV 의 반전은 **50 s · 150 s** 다 — **27 초 앞서고, 하강 구간이 상승 구간의 1/4** 이다.
 ★★ **그리고 이것은 재고 고갈이 아니라 가역 분극이다** (`[재현]` CV 반주기 통과 전하가
@@ -891,8 +894,8 @@ the **increases in the contact areas** of SE particles and SE pellets". **값은
 
 ### 1. ★★★★ 이 카드의 물음이 **지면에 문장으로 인쇄된다 — 그리고 갈리지 않는다**
 
-> `[인쇄]` "R3 drastically increased (6 times larger) during the durability tests.
-> These results suggest that **the chemical composition at the interface or the contact area**
+> `[인쇄]` LPSI 의 R3 6 배 증가를 두고
+> "These results suggest that the **chemical composition at the interface or the contact area**
 > between the NCM523 and electrolyte particles **changed**."
 
 **이 계보에서 처음으로, 실험 논문이 우리 물음의 두 항(계면 화학 ↔ 접촉 면적)을
@@ -1705,7 +1708,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
 |---|---|---|
 | **K–K / Lin-KK 사전 검증** | ref. 41–43 (Boukamp; **Schönleber Lin-KK**, KIT 2015 — 소프트웨어) | 적합 **전에** 데이터가 선형·정상·인과인지 판정 |
 | **DRT 로 시상수 개수를 먼저 정한다** | ref. 62 Pang 2019 — `[인쇄]` "**unambiguously identified three semicircles**" | 개수를 **데이터가** 정하게 한다 |
-| **조건을 바꿔 시상수를 벌린 뒤 구속으로 되가져온다** | ★ ref. 82 Bron (−130 °C 에서 `R_gb` 동정 → 실온 추적) · ref. 28 Krauskopf (400 MPa 로 `R_int` 제거 → `GB` 노출) | **여기(excitation)를 늘려 축퇴를 깬다** |
+| **조건을 바꿔 시상수를 벌린 뒤 구속으로 되가져온다** | ★ ref. 82 Bron (−130 ~ −140 °C 에서 `R_gb` 동정 → 실온 추적) · ref. 28 Krauskopf (400 MPa 로 `R_int` 제거 → `GB` 노출) | **여기(excitation)를 늘려 축퇴를 깬다** |
 | **상보 대칭셀 쌍으로 전극을 귀속** | ref. 70 Iriyama · ref. 126 Ohta · ★ ref. 161 He (LFP 대칭셀 + Li 대칭셀 두 개로 **어느 계면이 변했는지 확정**) | 주파수 추론 대신 **직접 분리** |
 | **AIC 로 회로를 순위 매긴다** | ref. 51,52 (Akaike 1974; **Ingdal 2019**) | 과적합을 **정보량 기준**으로 벌한다. ⚠ **실험 적용 0** |
 
@@ -1714,9 +1717,9 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
 
 | 사례 | 조건 | 개수 변화 |
 |---|---|---|
-| `[도표]` Fig. 8 (Bron, 황화물 5 종) | 동일 −130 °C | **5 중 3 만** `R_gb` 가 분해된다 — 입계는 **5 개 모두에 존재**한다 |
+| `[도표]` Fig. 8 (Bron, 황화물 5 종) | −130 °C (b 패널만 −140 °C) | **5 중 3 만** `R_gb` 가 분해된다 — 입계는 **5 개 모두에 존재**한다 |
 | `[도표]` Fig. 7 아래 인셋 (LGPS) | 27 °C | **원호 0 개** — 절편뿐인데 σ = 12 mS cm⁻¹ 가 거기서 나온다 |
-| `[도표]` Fig. 11a (Krauskopf, LLZO) | 1 → 400 MPa | `R_int` 가 사라지자 **`GB` 원호가 나타난다** |
+| `[도표]` Fig. 11a (Krauskopf, LLZO) | 압력 증가(`[도표]` "Increasing force", 시작 값 미표기) → 400 MPa(인셋) | `R_int` 가 사라지자 **`GB` 원호가 나타난다** |
 | `[인쇄]` Aziz (PEO) | 60 °C 초과 | **상경계 임피던스가 완전히 소멸** |
 | ★ `[인쇄]` Larfaillou (LiPON) | **60 h / 60 °C 보관 노화** | **RQ 3 개 → 4 개**, 새 RQ 의 귀속은 `[인쇄]` "Li\|LiPON interface **and/or** in the LCO bulk" |
 
@@ -1874,7 +1877,7 @@ e202514910; 서울대 + HMG-SNU JBRC). 컴파일: [[assb-maxwell-ocv-derivative-
    부호: 균일 `LAM_PE`·완전 고립 접촉 손실은 둘 다 **아핀**이라 ΔS(x) 모양 불변(**새 행 = 0**);
    void 는 `dE/dP` 를 움직인다(**새 행 ≠ 0**, 이 편의 주장) ⇒ **분리 후보 행은 volumetry**이고
    **엔트로피메트리는 아니다** — 이 편은 반대로 ΔS 를 주 진단으로 둔다. ⚠ 실측 0, 우리 명제.
-3. ⚠ **경고 (Against 쪽 단서)**: `[인쇄]` ΔS 는 "contact loss **as well as** … interfacial
+3. ⚠ **경고 (Against 쪽 단서)**: `[인쇄]` ΔS 는 "contact loss … **as well as** … interfacial
    resistance" 를 한 신호로 받는다 — **이 편 스스로 우리 쌍을 합친 채널이라 정의한다.**
    그리고 volumetry 의 `dE/dP` 는 `[재현]` **압력 구간에 2 배 의존**(0.44 ↔ 0.23 mV/MPa,
    신품끼리)하고 **전·후 측정의 SOC 가 171 mV 다르다**(D7) — 관측 추가의 "새 행" 이
@@ -2015,8 +2018,8 @@ aqueous solution using biochar derived from rambutan peel**". **배터리 논문
 
 **For 쪽 근거 — 지면이 갈림을 인쇄한다:**
 
-> `[인쇄]` "R3 drastically increased (6 times larger) during the durability tests.
-> These results suggest that **the chemical composition at the interface or the contact area**
+> `[인쇄]` LPSI 의 R3 6 배 증가를 두고
+> "These results suggest that **the chemical composition at the interface or the contact area**
 > between the NCM523 and electrolyte particles changed."
 
 **전극 분해된 임피던스 + 단면 SEM/EDX + 원소 맵을 다 갖춘 실측 논문이, 자기 관측량
@@ -2358,7 +2361,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/nam2018_three-electrode-assb-failure-modes-li-in-depletion.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "the overall discharge is ended by termination of Li–In CEs, not Sn WEs" · 적재 4 → 10 mg cm⁻² 에서 Sn 용량 534 → 307 mAh g⁻¹(액체 958) · "Li-depleted indium layer is formed at the top of the CE, impeding further movement of Li⁺ ions" · "NCM being in touch with Li metal will be chemically lithiated by consuming the as-contacted Li metal, which is the opposite direction to charge and causes leakage of current. Consequently, significant imbalance in the amount of charge and discharge … (or low coulombic efficiency)" — 쿨롱 효율 99.0 → 88.7 · 80.3 · 82.5 %(0.2 → 0.5 · 1 · 2 C, 50–60 µm SE) ↔ 99.5–99.8 %(730 µm).
+**① 원전이 인쇄한 것.** `[인쇄]` "the overall discharge is ended by termination of Li–In CEs, not Sn WEs" · 적재 4 → 10 mg cm⁻² 에서 Sn 용량 534 → 307 mAh g⁻¹(액체 958) · "Li-depleted indium layer is formed at the top of the CE, impeding further movement of Li⁺ ions" · "NCM … will be chemically lithiated by consuming the as-contacted Li metal, which is the opposite direction to charge and causes leakage of current" — 쿨롱 효율 99.0 → 88.7 · 80.3 · 82.5 %(0.2 → 0.5 · 1 · 2 C, 50–60 µm SE) ↔ 99.5–99.8 %(730 µm).
 **② 카드 물음으로 (`[해석]`).** 2전극 곡선이 보여 주는 두 신호가 **둘 다 다른 이름의 것**이다: 적재 의존 용량 부족은 `LAM`(작업전극)의 서명이지만 **상대극의 표면 접근성**이고(17호 "겉보기 `LAM_PE` 가 상대극" 의 2018 원형), 쿨롱 효율 저하는 `LLI` 대리의 서명이지만 **연성 단락 누설**이다(Li 는 NCM 으로 돌아간다). 3전극 없이는 둘 다 모드 라벨을 잘못 받는다. 그리고 첫 사이클 끝을 **양극이 낸다**(NCM 79.1 % < Gr 92.5 %) — 액체셀과 반대라 음극 여유 Li 가 작은 `LLI` 를 용량에서 가린다.
 **③ ⚠ 이 편이 주지 않는 것.** 양극 `LAM` ↔ 접촉 분석(0 — SEM 정성 부정 한 줄) · EIS · 옴 보상(배면형 RE 라 분리막 옴 전부가 상대극 채널로; "Gr < 0 V" 는 반전 계단 절반 안) · 고갈층 대조군 · 정량 · 반복 · 누설 전류의 크기. 기준 전위 교체 대조(Fig. S2)는 수를 싣지 않았다.
 
@@ -2374,7 +2377,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/fukunishi2023_graphite-three-electrode-impedance-cyclability.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "The differential plots (dQ/dP) … indicate that every peak intensity corresponding to the graphite staging is decreased. This means that capacity decrease mainly resulted from the loss of the active material." · "The doubled RCT suggests the decrease in the electrode−electrolyte interface area (for ionic paths) caused by the solid electrolyte decomposition. The decrease in the CPE constant (CPEx-T and CPECT-T) also suggests the loss of contact area." · Table 3(`R` · CPE-T · CPE-P 전후 ±) · Table 2(`Ea` 전후). 그리고 R-LTO 쪽: "a small potential shift of ca. 10 mV (negative direction) seen in both the graphite and Li−In electrodes, which could be caused by the change of the R-LTO reference electrode potential".
+**① 원전이 인쇄한 것.** `[인쇄]` "every peak intensity corresponding to the graphite staging is decreased. This means that capacity decrease mainly resulted from the loss of the active material." · `R_CT` 배증을 두고 "the decrease in the electrode−electrolyte interface area (for ionic paths) caused by the solid electrolyte decomposition" · "The decrease in the CPE constant (CPEx-T and CPECT-T) also suggests the loss of contact area."(⚠ Table 3 의 `CPE_X-T` 는 거꾸로 ×5.2 증가) · Table 3(`R` · CPE-T · CPE-P 전후 ±) · Table 2(`Ea` 전후). 그리고 R-LTO 쪽: "a small potential shift of ca. 10 mV (negative direction) seen in both the graphite and Li−In electrodes, which could be caused by the change of the R-LTO reference electrode potential".
 **② 카드 물음으로 (`[해석]`).** 상대극이 Li 저장소인 반쪽전지에서는 WE 용량에 `LLI` 가 없다 ⇒ 저율 용량 손실(`[도표]` ×0.75–0.78)은 `(1−LAM_NE)(1−u)` **한 곱**이고, 원전은 그 곱에 dQ/dV **높이**로 이름 하나를 붙였다(`[도표]` 봉우리 비 0.53–0.70 · 0.21 V ×1.03 — 균일 비례 모양이 아니다). 같은 셀 `R_CT` 호의 면적 서명(`[재현]` `C` ×0.43 ± 0.2 ≈ 1/`R` ×0.47)은 용량 손실보다 크다 — 1단계를 믿는 한 **면적 손실의 일부는 피복이지 고립이 아니고**, `LAM_NE` ↔ 고립은 **이 편의 어떤 채널로도 안 갈린다.** 카드 물음의 양극 구조가 **음극에서 그대로** 선다. 그리고 표류: 두 평탄 증인이 **같이** 움직인 것(공통 모드 ≈−14 mV, `[도표]`)을 원전이 기준극 탓일 수 있다고 인쇄 — ≈10 mV 급 기준 이동은 21호 척도로 활성 질량 몇 % 에 해당해 **완전지 분해의 `LAM`/`LLI` 흉내 크기**다.
 **③ ⚠ 이 편이 주지 않는 것.** 양극 `LAM_PE`(양극 없음) · 봉우리 넓이 · 셀 반복 · 운전 압력 · 단면 영상(`θ`) · 흑연 BET. 1단계 ↔ 3-a 가 같은 호에서 충돌하고(`Ea` 22 → 27.5), 그 호의 `C`(20–46 mF)는 이중층 상한의 수백 배라 **면적 서명 자체가 조건부**다.
 
@@ -2438,7 +2441,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "MgSiGr achieved an impressive average CE of 99.2 % for the 75 cycles" · "capacity retention of 83.7 %" · "maintained 64.7 % of the original capacity after 75 cycles under the challenging conditions of low stack pressure, room temperature, and a low N/P ratio of 0.66" · "the interfacial stability, the most critical factor for the cyclability of ASSBs operating at low stack pressure, highly depends on the lithiation kinetics of the anode" · 연성 단락은 "additional parallel resistance … (rSS) … which reduces RB and RCT accordingly".
+**① 원전이 인쇄한 것.** `[인쇄]` MgSiGr(20 MPa) "impressive average CE of 99.2 % for the 75 cycles" · "capacity retention of 83.7 %" · "maintained 64.7 % of the original capacity after 75 cycles under the challenging conditions of low stack pressure, room temperature, and a low N/P ratio of 0.66" · "the interfacial stability, the most critical factor for the cyclability of ASSBs operating at low stack pressure, highly depends on the lithiation kinetics of the anode" · 연성 단락은 "additional parallel resistance … (rSS) … which reduces RB and RCT accordingly".
 **② 카드 물음으로 (`[해석]`).** (a) **N/P < 1 과충전 셀에서 2전극 곡선의 대부분은 양극 반쪽 곡선이다**(도금 구간 음극이 평탄) — `LLI` 는 슬리피지가 아니라 끝점 이동으로만 나타나고, 끝을 누가 내는지가 정해지지 않으면 `LLI` ↔ `LAM_PE` 가 같은 "용량 축 절단" 으로 보인다(45 · 48호 경로의 무음극형 판). (b) 그 끝을 정할 대리로 흔히 쓰는 CE 가 이 지면에서 스스로 깨진다: `[재현]` 3 MPa 누적 충–방 결손 ≈575 mAh g⁻¹ 는 NCM811 Li 재고 ≈275 의 ≈2 배, 20 MPa 도 결손 ≈95 ↔ 손실 ≈27 — **CE 결손을 `LLI` 로 넣으면 OCV 적합이 받는 `LLI` 사전값이 틀린 크기로 들어간다.** (c) 조건 간 CE 비교는 면적당 결손으로 바꿔야 한다 — 이 편의 두 압력은 CE 로 ×≈7, 면적당으로 ×≈1.8.
 **③ ⚠ 이 편이 주지 않는 것.** 양극 채널 전부 · 끝 전극 · 3전극 · 반복 · 압력 계측 · 3 MPa CE 수치(그림만). ② 의 결손은 화소 판독(±1 %p) 위의 우리 계산이다.
 
@@ -2462,7 +2465,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/hlushkou2018_void-space-ion-transport-composite-cathode.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` 식 (3) `τ_cond = (σ_ion,electrolyte/σ_ion,composite)·ε` · "an ionic conductivity-based tortuosity of τcond = 1.6 ± 0.1 was obtained" · "The corresponding value of τdiff … is 1.74, close to the ionic conductivity-based tortuosity" · "The small difference … is most likely caused by the small amount of mechanically stabilizing resin" · 무공극 가상 구조 "decrease the tortuosity … from 1.74 to 1.27" · "The voids not only reduced the volume fraction … but also transformed the geometry of the solid electrolyte phase into a far more tortuous one" · void 상 = "all space occupied by the stabilizing resin and residual voids".
+**① 원전이 인쇄한 것.** `[인쇄]` 식 (3) `τ_cond = (σ_ion,electrolyte/σ_ion,composite)·ε` · `τ_cond` 1.6 ± 0.1 에 모의 `τ_diff` 1.74 가 "close to" · 차이는 "most likely caused by the small amount of mechanically stabilizing resin" · 무공극 가상 구조에서 `τ_diff` 1.74 → 1.27 · void 가 "not only reduced the volume fraction … but also transformed the geometry … into a far more tortuous one" · void 상 = "all space occupied by the stabilizing resin and residual voids".
 **② 카드 물음으로 (`[해석]`).** (a) **void 는 수송 곱으로 들어간다** — 가상 치환(void → SE, LCO 고정)이 한 구조에서 void 의 경로 효과를 떼고(`[재현]` `ε/τ` ×1.71), 모의에 계면이 없어 **접촉 효과(`φ`)는 구성상 0** 이다. [[assb-tortuosity-factor-effective-conductivity-split]] 표 둘째 줄("경로 좁아짐 → `σ_eff` ↓")에 수가 붙은 첫 표본이고, 14호 D12(void 는 용량에 안 보임)와 방향이 맞는다. (b) **두 경로의 대조는 `τ` 가 아니라 곱으로 해야 판정이 된다** — EIS 쪽 `ε` 가 미인쇄라 `τ_cond` 1.6 은 `ε` ≈0.65 를 전제하고(`[재현]`), 관측 곱으로는 EIS 0.406 ↔ 모의 0.309(×1.31). 24호(두 경로 차 → "진화")와 같은 구조로 차이를 한 원인("수지")에 배정했다. (c) **구조 계산이 곱을 푸는 것은 같은 시편일 때다** — 54호 명제의 조건. 합성 truth 에서 `ε`·`τ` 를 구조로 줄 때 그 구조가 비교 대상 시편의 것인지를 먼저 적는다.
 **③ ⚠ 이 편이 주지 않는 것.** `θ` · `φ` · `u` · 연결성 · 열화 시계열 · 용량 · 압력 축 · 불확실성(`τ_diff` ± 0, n = 1). 인용 원전(Thorat 2009 · Landesfeind 2016)과 같은 권의 Kaiser 2018 은 열람하지 않았다.
 
@@ -2518,7 +2521,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "The absolute pressure change is shown after subtracting the baseline" · "The pressure change follow the cell potential during charge and discharge process, and the change is almost linearly with the amount of charge transferred. During the initial charge, the pressure change is as high as 1.25 MPa, reflecting the volume expansion of both the LiCoO2 in the cathode during delithiation and the In/InLi composite at the anode upon lithiation" · Fig. 1b 캡션 "The observed decrease in capacity correlates well with the decrease of pressure peaks with cycling, and is indicative of irreversible processes at the electrode/electrolyte interfaces and particle contact loss due to the 'breathing' of the SSB" · "a 20 times smaller pressure change is observed … the observed pressure increase is solely due to the expansion of the cathode active material" · "without any pressure confinement of the SSB, the contact between electrode particles and interfaces cannot be maintained … This loss of connectivity gives rise to capacity losses and an increase in the overpotential, as seen in the present study (Fig. 1)" · "external confinement is of paramount importance in preventing cell bending and maintaining cathode/SE contact".
+**① 원전이 인쇄한 것.** `[인쇄]` "The absolute pressure change is shown after subtracting the baseline" · "The pressure change follow the cell potential during charge and discharge process, and the change is almost linearly with the amount of charge transferred. During the initial charge, the pressure change is as high as 1.25 MPa, reflecting the volume expansion of both the LiCoO2 in the cathode during delithiation and the In/InLi composite at the anode upon lithiation" · Fig. 1b 캡션 용량 감소가 압력 봉우리 감소와 "correlates well" · "indicative of irreversible processes at the electrode/electrolyte interfaces and particle contact loss due to the 'breathing' of the SSB" · "a 20 times smaller pressure change is observed … the observed pressure increase is solely due to the expansion of the cathode active material" · "without any pressure confinement of the SSB, the contact between electrode particles and interfaces cannot be maintained … This loss of connectivity gives rise to capacity losses and an increase in the overpotential, as seen in the present study (Fig. 1)" · "external confinement is of paramount importance in preventing cell bending and maintaining cathode/SE contact".
 **② 카드 물음으로 (`[해석]`).** (a) **압력은 Δx 의 합이다** — 양극 몫은 Δx 를 겪은 활성 LCO 부피에 비례하므로 고립 입자(`θ`)와 구조 열화(`LAM_PE`)를 **같은 서명**으로 본다; 용량과 다르게 보는 것은 Δx 없는 전하(부반응 · 누설)와 강성 `k_eff` 뿐 ⇒ 곱 축퇴에 관측 하나와 미지수 하나를 같이 더한다([[assb-operando-pressure-signal-attribution]]). (b) **이 셀의 신호는 ≈90–95 % 음극(In)** 이다(`[재현]` LTO 교체) — 카드 물음의 양극 몫은 LTO 셀에서 ≈0.067 MPa · 잡음 ≈±0.005 수준이고, 그 진폭은 11 사이클 평탄(용량 −9 %). (c) **"진폭 ↔ 감쇠 상관" 은 비례가 아니다** — `[도표]` 비 +14 %(보정) · 원시 충전 상승 평탄(용량 −20 %); 진폭 감소의 크기는 기저선 규약 몫(첫 충전 ≈0.20 MPa)과 같다. (d) **접촉 손실의 근거는 무가압 셀**이고 그것을 ≈62 MPa 구속 셀의 감쇠로 옮긴다(D15) — 같은 지면의 감쇠 원인 목록(In 계면 · 입자/코팅 균열 · SE 분해)에는 접촉 손실이 없다.
 **③ ⚠ 이 편이 주지 않는 것.** 운전 스택 압력 값(본문) · 지그 강성 · 기저선 정의 · 셀 수 · 접촉 측정 · 사이클 축 EIS · 양극 쪽 사후 관측 · 압력 추정 수치(ESI 가 약속하고 "not possible" 로 끝낸다). 그림 12 장은 전부 봤다. 인용 원전([28] Busche 2016 · [27] Zhang W. submitted · [31] Kondrakov 2017 · [33] Takada 1996 · [19] Whiteley 2015)은 열람하지 않았다.
 
@@ -2542,7 +2545,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/nam2018_dry-vs-slurry-mixed-electrodes-binder-gitt-coverage.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "Third and most importantly, the slurry-mixed electrodes significantly underperformed the dry-mixed electrodes … the gap … was 18–35 mA h g−1" · "The presence of insulating polymeric binders that partially block contacts between active materials and SEs … could be responsible" · "the resistance value extracted from the amplitude of the semicircle … is an extensive property dependent on the interfacial contact area" · "The contact areas between NCM622 and SE particles (S) were obtained by the GITT measurements" · "The chemical diffusion coefficient (D) of 1.72 × 10−11 cm2 s−1 for NCM622 was obtained from a GITT result using a NCM622/Li cell with LE" · "The low value indicates incompleteness of solid-solid contacts … might be attributed to micro-voids in the inner regions of NCM622 particles … and/or to inaccurate factors used for the governing equation" · 분극이 "perfectly agree with the discharge capacities …, the rate performances …, and the EIS spectra" · "Damage to SEs by mechanical impacts during the premixing process also cannot be ruled out" · "stable cycling performance at 0.025C".
+**① 원전이 인쇄한 것.** `[인쇄]` "Third and most importantly, the slurry-mixed electrodes significantly underperformed the dry-mixed electrodes … the gap … was 18–35 mA h g−1" · "The presence of insulating polymeric binders that partially block contacts between active materials and SEs … could be responsible" · "the resistance value extracted from the amplitude of the semicircle … is an extensive property dependent on the interfacial contact area" · NCM622 와 SE 의 접촉 면적 `S` 는 GITT(식 (1))로 얻었다 · "The chemical diffusion coefficient (D) of 1.72 × 10−11 cm2 s−1 for NCM622 was obtained from a GITT result using a NCM622/Li cell with LE" · "The low value indicates incompleteness of solid-solid contacts … might be attributed to micro-voids in the inner regions of NCM622 particles … and/or to inaccurate factors used for the governing equation" · 분극이 "perfectly agree with the discharge capacities …, the rate performances …, and the EIS spectra" · "Damage to SEs by mechanical impacts during the premixing process also cannot be ruled out" · "stable cycling performance at 0.025C".
 **② 카드 물음으로 (`[해석]`).** (a) **GITT 피복률은 `θ` 가 아니다** — `[재현]` 질량이 약분되어 피복률 = 1.2355 × ΔE_s/ΔE_t, 통째 고립도 약분 → 연결 입자 위의 부분 피복 `φ`; 절대값은 `√D_LE` · BET · `V_m` 이 정한다(BET 내면 몫만으로 최고값 25.2 % 와 같은 자릿수). (b) **두 곱이 서로를 지지하지 않는다** — 같은 전극의 `R2`(∝ 1/(`j₀`·S))와 `φ`(∝ S)의 곱이 ×3.9 퍼진다(80 wt% `R2` ×4.26 ↔ `1/φ` ×1.10) ⇒ 공정 손잡이(바인더)는 면적 인자만 움직이지 않는다 — 합성 truth 에서 "접촉 손실 = 면적 노브" 하나로 두면 이런 관측 쌍을 못 낸다. (c) **첫 충전 상한** — 통째 고립은 첫 충전 · 첫 방전을 같이 깎으므로 공정 사이 첫 충전 차가 `θ` 몫의 상한이다: 바인더 ≤21 %(70 · 80 wt%) · ≤42 %(85 wt% L) · 예비혼합 ≤29 % ⇒ "poorer ionic contacts" 의 용량 몫은 대부분 방전 쪽 `η`(부분 피복 · 수송)이다 — OCV 적합의 용량 스케일에 들어갈 몫(`θ`)은 작고, 율 · 첫 충방전 비대칭이 가를 수 있는 쪽이 크다. (d) 사이클 축은 용량뿐 — 예비혼합(초기 접촉이 큰) 전극이 더 빨리 주는 한 곡선이 `θ₀` ↔ `dθ/dN` 짝의 후보(기구 측정 0).
 **③ ⚠ 이 편이 주지 않는 것.** 셀 수 · 산포 · 적재 기준 · 운전 압력 · Li-In 질량 · 환산 오프셋 · CPE 값(`C`) · SOC · 사이클 해상 EIS · 공극률 · 복합체 부분 전도도 · GITT 펄스 SOC · 액체셀 `D` 에 쓴 면적 · 파우치 층 수. 그림 24 항목 중 22 를 봤다(안 연 2 는 쪽 전체 자동 표 크롭). 인용 원전([16] Park 2016 · [21] Kim 2017 · [22] Choi 2017 · [53] Gaberscek 2008 · [55] Sun 2012 · [12] Han 2017)은 열람하지 않았다.
 
@@ -6595,6 +6598,8 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   (FIB-SEM 토모그래피 + EIS + 용량곡선), **5호(Doux 2020)도 실험 논문이다**
   (X-선 토모그래피 + XRD + EIS + 압력 실계측). 다만 **원자료(raw data)** 를 받은 것은
   아니고 **논문에 인쇄된 값과 그림을 읽은 것**이다.
+  → **2026-12-24 덧붙임**: 그 뒤 60호(Source Data 14 시트)와 90호(보충 ZIP)는
+  ASSB 셀의 원자료까지 읽었다.
 - "OCV 로 못 가른다" 를 **결론으로 적지 않았다** — 그것이 이 물음이다.
 - 액체셀 결론(`LAM_NE 최광 · LLI 최협`)을 ASSB 로 **옮기지 않는다.** 음극 축이
   아예 다르므로 모집단이 다르다.
@@ -6631,7 +6636,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ±1–3, 가로 ≈1/4 자릿수. 이 값들을 정본으로 인용하지 않는다.
 - ★ **2026-09-22 (12호 Sadegh Kouhestani 2022) — 세 가지를 주장하지 않는다.**
   ① **이 종설의 어느 수치도 이 카드의 근거로 쓰지 않는다** — `0.4–1 MPa`·EV 판매 통계·
-  `40–70 °C` 전부 재인용이고, 인용번호 오류가 21 건이라 **귀속 자체가 불확실**하다.
+  `40–70 °C` 전부 재인용이고, 어긋남이 21 건(D1–D21)이고 그 가운데 인용 번호 오류가 많아(D4–D12) **귀속 자체가 불확실**하다.
   ② **"PHM 분야가 LAM 과 접촉 손실을 같은 것으로 본다" 고 일반화하지 않는다.** 확인된 것은
   **이 종설 한 편의 §2.2 정의 문장**이고, 그 원전(Hu 2020 *Joule*)이 같은 정의를 쓰는지는
   원전을 받아야 안다.
