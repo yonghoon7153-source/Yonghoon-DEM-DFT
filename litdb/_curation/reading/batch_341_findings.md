@@ -43,7 +43,7 @@
 
 ## j — 가압 · 탈압과 닿는 한계
 
-- [j] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 시험 압력이 20 MPa (σ · Li 셀) · 50 MPa (무음극) 둘뿐 · 반쪽 전지 압력이 원문 안에서 20 ↔ 50 MPa 로 갈림 · ≤ 2 MPa 시험 없음 → 낮은 압력 접촉 근거로 인용 불가 | 카드 §8 · p.11–12 | [본문] | 압력을 바꾼 시험 없음
+- [j] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 시험 압력이 20 MPa (σ · Li 셀) · 50 MPa (무음극) 둘뿐 · 반쪽 전지는 안정화 20 · 사이클 50 MPa · ≤ 2 MPa 시험 없음 → 낮은 압력 접촉 근거로 인용 불가 | 카드 §8 · p.11–12 | [본문] | 압력을 바꾼 시험 없음
 
 ## k — DEM 의 한계
 
@@ -55,7 +55,7 @@
 
 ## m — 받아들일 통찰
 
-- [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` (Fadillah 2026 Adv. Mater.) | 수분 내성은 유지율과 노출 뒤 절대 σ 를 따로 적는다 — 이 논문은 유지율 30 ↔ > 92 % 이지만 처음 σ 가 5.7 ↔ 2.4 라 24 h 뒤 절대 σ 는 1.7 ↔ 2.2 mS/cm | 흐름 밖: 수분 시험 · SE 코팅 비교표 | 카드 §3c · p.4 | [본문] · [카드 산술]
+- [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` (Fadillah 2026 Adv. Mater.) | 수분 내성은 유지율과 노출 뒤 절대 σ 를 따로 적는다 — 이 논문은 유지율 30 ↔ > 92 % 이지만 처음 σ 가 5.7 ↔ 2.4 라 24 h 뒤 절대 σ 는 본문 값으로 1.7 ↔ 2.2 mS/cm (원자료 저항으로는 ≈1.9 배 차이) | 흐름 밖: 수분 시험 · SE 코팅 비교표 | 카드 §3c · p.4 | [본문] · [카드 산술]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 산 형태 유기 코팅제 (포스폰산) 는 SE 의 Li 를 빼앗아 σ 를 떨어뜨린다 (5 OPA 0.8 mS/cm) — 미리 Li 염으로 만들어 쓰는 것이 처방 · 카복실산 코팅 (`qian2026`) 에서도 같은 점검 거리 | 흐름 밖: 계면 · 코팅 설계 | 카드 §3b · §6.1 · p.3–4 | [본문]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | Aurbach 평균 CE 는 원자료의 구간 시간 비로 재현된다 ((10 + 9.55)/(10 + 9.99) = 97.8 %) — 우리 Li\|Cu 시험도 저장분 · 돌린 양 · 남은 양을 시간으로 함께 남기면 검산된다 | 흐름 밖: Li 금속 시험 설계 · 보고 | 카드 §4 · 식 (6) · p.11 | [SI 원자료]
 - [m] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 함정: 대칭 셀을 CCD 보다 높은 전류 (1.0 > 0.8 mA/cm²) 로 돌리면 맨 셀의 "첫 사이클 단락" 은 예정된 결과 — 비교군의 시험 전류를 CCD 아래로 맞춰야 수명 비교가 된다 | 흐름 밖: Li 금속 시험 설계 | 카드 §6.2 · p.6 | [카드 해석]
