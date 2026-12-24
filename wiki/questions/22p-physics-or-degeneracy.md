@@ -507,7 +507,7 @@ LAM_PE ≈ LAM_NE 는 물리가 아니라 **flat valley 방향에서 두 전극�
   3. **이 카드의 질문에 그들이 답하지 **않은** 세 자리가 확정됐다.**
      (a) `[인쇄]` "any statements based on sensitivity gradients are **only valid
      locally**" — 전역 축퇴는 `[인쇄]` "we will report our findings in **future
-     work**", (b) **추정기를 노이즈 아래서 한 번도 돌리지 않는다** (Fig. 8·9 는 참값에서 평가한
+     work**", (b) **추정기를 한 번도 돌리지 않는다** (Fig. 8·9 는 참값에서 평가한
      CRLB 이고 복원 오차·국소최소 분포가 없다), (c) **오차공분산 `C_θ` 를
      계산해 놓고 `sqrt(diag)` 만 그린다** — 축퇴의 **방향**(비대각·최소 고유벡터)을
      손에 쥔 채 한 번도 표시하지 않는다. **우리 프로젝트가 서 있는 자리가 정확히
