@@ -115,6 +115,8 @@ async function fetchYahooOne(target) {
     const rawCloses = (res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close) || [];
     const lastRawVal = rawCloses.length ? parseFiniteNum(rawCloses[rawCloses.length - 1]) : null;
     const lastRawIsNull = rawCloses.length > 0 && (lastRawVal === null || lastRawVal <= 0);
+    const prevRawVal = rawCloses.length >= 2 ? parseFiniteNum(rawCloses[rawCloses.length - 2]) : null;
+    const prevSlotIsNull = !lastRawIsNull && rawCloses.length >= 2 && (prevRawVal === null || prevRawVal <= 0);
     const closes = rawCloses
       .map(parseFiniteNum)
       .filter((v) => v !== null && v > 0);
@@ -124,9 +126,26 @@ async function fetchYahooOne(target) {
       : (closes.length ? closes[closes.length - 1] : null);
     // P1-G: When the latest bar slot is null ([95, 100, null]) and regularMarketPrice is live (105),
     // closes[closes.length - 1] (100) IS yesterday's prior close — NOT closes[closes.length - 2] (95)!
+    // Also when yesterday's slot is null ([..., t-2, null, t]), fetch range=1d for authoritative chartPreviousClose.
     const metaPrev = parseFiniteNum(meta.previousClose) ?? parseFiniteNum(meta.chartPreviousClose);
     let prev = null;
-    if (lastRawIsNull && regPrice !== null && regPrice > 0 && closes.length >= 1) {
+    if (prevSlotIsNull) {
+      try {
+        const d1 = await fetchJsonSafe(
+          `https://query1.finance.yahoo.com/v8/finance/chart/${enc}?range=1d&interval=1d`,
+          { "User-Agent": UA, Accept: "application/json" },
+          4500
+        );
+        const m1 = (d1 && d1.chart && d1.chart.result && d1.chart.result[0] && d1.chart.result[0].meta) || {};
+        const p1 = parseFiniteNum(m1.previousClose) ?? parseFiniteNum(m1.chartPreviousClose);
+        if (p1 !== null && p1 > 0) prev = p1;
+      } catch {
+        // fallback below
+      }
+    }
+    if (prev !== null) {
+      // resolved via range=1d
+    } else if (lastRawIsNull && regPrice !== null && regPrice > 0 && closes.length >= 1) {
       prev = closes[closes.length - 1];
     } else if (closes.length >= 2) {
       prev = closes[closes.length - 2];

@@ -762,6 +762,31 @@ def test_us_r3_python_macro_and_breadth_exact_trade_date(tmp_path):
     assert item["change_pct"] == 5.0
     assert item["session"] == ""
 
+    # 2b. Interior null gap ([10125.62, None, 9831.26]) fetches range=1d for authoritative chartPreviousClose (9662.64 -> +1.75%)
+    fake_gap = {
+        "chart": {"result": [{
+            "meta": {"regularMarketPrice": 9831.265, "chartPreviousClose": 9369.93, "marketState": "CLOSED", "gmtoffset": -18000},
+            "timestamp": [1734705000, 1734791400, 1734877800],
+            "indicators": {"quote": [{"open": [10100.0, None, 9750.0], "high": [10150.0, None, 9850.0], "low": [10050.0, None, 9700.0], "close": [10125.62, None, 9831.26]}]},
+        }]}
+    }
+    fake_1d = {
+        "chart": {"result": [{
+            "meta": {"regularMarketPrice": 9831.265, "chartPreviousClose": 9662.635, "marketState": "CLOSED", "gmtoffset": -18000},
+        }]}
+    }
+    class _RGap:
+        def __init__(self, d): self._d = d; self.status_code = 200
+        def json(self): return self._d
+    class _SGap:
+        def get(self, url, timeout=10):
+            return _RGap(fake_1d if "range=1d" in url else fake_gap)
+    with patch.object(us_collector, "_session", return_value=_SGap()):
+        item_gap = us_collector._fetch_yahoo_macro_item("SOX", "^SOX", "반도체 SOX", "pt")
+    assert item_gap is not None
+    assert item_gap["close"] == 9831.27
+    assert item_gap["change_pct"] == 1.75
+
 
 def test_us_r4_uncommitted_prewrite_and_fast_exchange_guard(tmp_path):
     """P0-D (uncommitted before snapshot + missing release.json -> None/409) + P0-E (failed universe does not poison DB & Fast/promote enforces exchange coverage)."""

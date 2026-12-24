@@ -32,6 +32,7 @@ NOISE_KEYWORDS = (
     # MarketWatch personal-finance family drama / advice columns (non-market noise)
     "my brother", "my sister", "my wife", "my husband", "my parents", "my son ", "my daughter",
     "am i selfish", "do i say yes", "i retired at", "christmas gifts", "bookmarked: news stories",
+    "holiday gifts", "529 plan", "travel hack", "spring-break", "국립공원", "미국 관광",
     "조던 카드", "낙찰", "신규 상장", "22일 상장",
 )
 
@@ -44,6 +45,7 @@ _US_INDEX_RECAP_RE = re.compile(
 # 한국어 피드에서 국내 증시 전용 기사(코스피·코스닥·국내증권사 내부 등)가 미장 브리핑에 혼입되지 않도록 차단
 KR_DOMESTIC_ONLY_KWS = (
     "코스피", "코스닥", "메리츠증권", "삼성액티브자산운용", "키움증권", "미래에셋증권",
+    "하나증권", "신한투자증권", "한국투자증권", "nh투자증권", "kb증권", "은행채", "lcr의 덫",
     "한국거래소", "국민연금", "금융감독원", "한국은행", "국내 증시", "국장",
 )
 

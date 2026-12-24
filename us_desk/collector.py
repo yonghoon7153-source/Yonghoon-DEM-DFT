@@ -1042,6 +1042,8 @@ def _fetch_yahoo_macro_item(
 
         last_raw_val = _parse_float(closes[-1]) if closes else None
         last_raw_is_null = bool(closes) and (last_raw_val is None or last_raw_val <= 0)
+        prev_raw_val = _parse_float(closes[-2]) if len(closes) >= 2 else None
+        prev_slot_is_null = (not last_raw_is_null) and len(closes) >= 2 and (prev_raw_val is None or prev_raw_val <= 0)
         live_reg_price = _parse_float(meta.get("regularMarketPrice"))
         reg_price = (
             live_reg_price
@@ -1050,7 +1052,23 @@ def _fetch_yahoo_macro_item(
         )
         meta_prev = _parse_float(meta.get("previousClose")) or _parse_float(meta.get("chartPreviousClose"))
         prev_close: float | None = None
-        if last_raw_is_null and live_reg_price is not None and live_reg_price > 0 and len(raw_closes) >= 1:
+        if prev_slot_is_null:
+            # Yahoo multi-day charts occasionally leave yesterday's bar as null ([..., t-2, null, t]);
+            # range=1d&interval=1d always carries the authoritative 1-day prior close in chartPreviousClose.
+            try:
+                url_1d = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(ysym, safe='^-=.')}?range=1d&interval=1d"
+                r1d = _session().get(url_1d, timeout=6)
+                if r1d.status_code == 200:
+                    res1d = ((r1d.json().get("chart") or {}).get("result") or [None])[0] or {}
+                    m1d = res1d.get("meta") or {}
+                    p1d = _parse_float(m1d.get("previousClose")) or _parse_float(m1d.get("chartPreviousClose"))
+                    if p1d is not None and p1d > 0:
+                        prev_close = p1d
+            except Exception:
+                pass
+        if prev_close is not None:
+            pass
+        elif last_raw_is_null and live_reg_price is not None and live_reg_price > 0 and len(raw_closes) >= 1:
             prev_close = raw_closes[-1]
         elif len(raw_closes) >= 2 and raw_closes[-2] > 0:
             prev_close = raw_closes[-2]
