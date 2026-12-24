@@ -180,13 +180,13 @@ evidenceScope: multi-source-primary
 사후는 전부 **ML 가중치**의 사후다. 이 편이 보태는 것은 도구가 아니라 **분류**다: aleatory(`[인쇄]` "irreducible") ↔ epistemic(`[인쇄]` "reducible", model-form · parameter) · CI ⊂ PI ⊂ TI.
 `[해석]` 식별성의 폭은 이 두 칸 어디에도 안 맞는다 — **데이터량에 따라 줄지 않는 파라미터 불확실성**이다. 그래서 이 분류는 식별성의 증거를 못 줄 뿐 아니라, 폭을 "데이터 부족" 으로 **오독하게 만든다**.
 가장 가까운 것은 이 편이 재인용한 Gasper 2021(`[인쇄]` "model parameter uncertainty can be very large when … too many fittable parameters are included") — **부트스트랩 파라미터 분포**는 우리 폭과 같은 종류의 대상이다(원전 미열람, 액체 · 수명 모델 계수).
-그리고 `[인쇄]` "This would require the probing … of posterior results (not just posterior-predictive results and not just looking at RMSE)" — 이 편에서 우리 입장에 가장 가까운 문장이지만 대상은 가중치다.
+그리고 `[인쇄]` "This would require the probing … of posterior results (not just posterior-predictive results and not just looking at RMSE …)" — 이 편에서 우리 입장에 가장 가까운 문장이지만 대상은 가중치다.
 ⇒ 처방 목록에 한 줄: **불확실성 문헌의 "parameter uncertainty" 를 보면 무엇의 파라미터인지(물리 ↔ ML 가중치)와 데이터를 늘리면 줄어드는지를 먼저 적는다.**
 
 ## ★★★ 37호 — 첫 줄 스윕이 **항등 쌍의 한쪽만** 흔든다, 그리고 "minimal" 이 무엇의 minimal 인가
 
 `raw/papers/li2024_assb-composite-cathode-model-contact-area-edl.md` (Li et al. 2024, *eTransportation* 20, 100315 — 9호가 위임한 원형 모델).
-`[인쇄]` "through a parameter sensitivity analysis, we offer strategic guidelines for optimizing battery performance" — Fig. 11, **0.4 C 한 율 · OAT 6 판**(`R_s` ×0.5/×1.5 · `A_eff` 1.0/0.3 · `L_SE` ×0.1 · `ε_p` 0.32). 첫 줄(설계)이다. `identifiab` 0.
+`[인쇄]` "through a parameter sensitivity analysis, we offer strategic guidelines for optimizing battery performance" (요약본에 없는 문장 — 2026-12-24 대조에서 다시 확인하지 못했다) — Fig. 11, **0.4 C 한 율 · OAT 6 판**(`R_s` ×0.5/×1.5 · `A_eff` 1.0/0.3 · `L_SE` ×0.1 · `ε_p` 0.32). 첫 줄(설계)이다. `identifiab` 0.
 `[해석]` 이 편에서 스윕 그림이 공짜 야코비안으로 주는 것은 둘이다:
 1. **`A_eff` 판은 짝(`k_p`)을 흔들지 않았다** — 식 (8) · (5) 에서 `A_eff ↔ k_p` 는 정확한 스케일 대칭이라 두 열은 **정확히 평행**하다. 짝을 흔들지 않은 스윕은 그 평행을 보여 줄 수 없다(27호 처방 5 의 "보상은 교호작용 지수로 안 보인다" 와 같은 맹점, OAT 판).
 2. **"minimal deviation" 은 용량 끝점의 말이다** — `[재현]` 인쇄 파라미터로 0.4 C 중간 SOC 전압은 `A_eff` 1.0 에서 +61 mV · 0.3 에서 −37 mV(`[도표]` Fig. 11b/e ≈60 · ≈35 mV) = 그 율 RMSE(11.5 mV)의 3–5 배. **데이터(전압)에 대한 열은 0 이 아니다** — 다만 `k_p` 열과 평행이다. 설계 KPI(용량)로 읽은 "둔감" 을 식별성의 0 열로 옮기면 틀린다.

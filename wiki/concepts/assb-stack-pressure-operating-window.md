@@ -695,7 +695,7 @@ NCM811–Li₆PS₅Cl 복합양극을 **SE 입도만** 바꿔(coarse ↔ fine) *
 
 ### 3. 요구치 — 여섯 번째 인쇄, **처음으로 원전이 지목된다**
 
-`[인쇄]` "Based on the literature, the upper limit of the stack pressure is suggested to be **1 MPa practically**,[22]" — ref 22 = **Wang, Kazyak, Dasgupta, Sakamoto, *Joule* 2021, 5, 1371–1390**.
+`[인쇄]` "… the upper limit of the stack pressure is suggested to be **1 MPa practically**,[22]" — ref 22 = **Wang, Kazyak, Dasgupta, Sakamoto, *Joule* 2021, 5, 1371–1390**.
 위 33호 절 표(8호 <≈1 · 12호 0.4–1 · 13호 <5 · 25호 ≤5 · 33호 <2 MPa, **확인된 원전 0**)에 여섯 번째 값이 붙고, **원전 지목이 하나 생긴다**(미열람 — 확인 편 여전히 0).
 
 ### 4. ⚠ 정정 — 25호 digest 의 "모델상 25 MPa" 는 이 편의 명제가 아니다
