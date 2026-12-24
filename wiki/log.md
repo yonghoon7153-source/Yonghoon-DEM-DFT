@@ -4201,3 +4201,10 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 원자료를 저장소에 두지 않기로 한 세미나 관측 여섯은 대조할 수 없어 `unverified` 로 둔다 — 그 문장들에는 '미확인' 표지를 달았다.
 - 고치지 않고 남긴 것 (1저자 판단): Lin 의 `(1,1,1)` 방향을 '이 가설의 방향' 으로 읽는 63–82행의 해석은 정본의 부호로는 방향이 다르다 — 71행에 정정 자리만 가리켰다. `explored` 는 건드리지 않았다.
 - [[birkl-ocv-degradation-diagnostic]] — 같은 옛 문턱 문구 하나를 5–10 mV 로 고침.
+
+## [2026-12-24] verify | PVS · SEV 분리 카드와 ISC 카드 — raw · 정본 산출물과 끝까지 대조 (고침 51 · 두 쪽 verified)
+- [[pvs-sev-lli-lampe-separability]] — 요약본 스물 · Phase 1 · 1b 산출물 · 저장소 문서와 대조 약 315건, 고침 36. 무거운 셋:
+  'H1 쪽 근거 하나' 는 같은 날 Phase 1b 의 연속 추적이 뒤집었는데 카드에 없었다 (`mode-observability/docs/PHASE1B_NOTES.md`) · 'LAM_PE ≥ 0.08 은 봉우리가 창을 벗어나 NaN' 은 틀렸다 — 정본 `pvs.csv` 3,069행에 NaN 은 0 이고 빈칸은 합성 격자에 없는 조건이다 · Cui 2026 항목은 H1 과 H2 가 뒤바뀌어 있었다.
+- [[isc-detection-vs-balancing-masking]] — 요약본 둘 · 브리핑 다섯 · MSC 문서와 대조 약 92건, 고침 13. 능동 ↔ 수동 서명의 차이는 0.317 Ah 다 — 적혀 있던 0.714 Ah 는 능동 쪽 부호를 뒤집은 환류 항이다. 브리핑 인용 넷의 문구를 정본대로 고쳤다.
+- [[mode-identifiability-unmeasured-lineage]] — 두 줄: 'PVS 가 사정권 안' 은 정규화 곡선에서 계산할 때만이다 (세미나의 PVS 는 Ah 축 · 2026-09-22).
+- 고치지 않고 남긴 것: 위키 밖 문서 둘 (`mode-observability/docs/PHASE1_NOTES.md` 주의 3 의 같은 NaN 문장 · `PHASE1B_NOTES.md` 커버리지 표가 격자에 없는 조건을 추적 실패와 섞어 셈) · Phase 1b 의 새 가설 H3 를 카드에 둘지 (1저자 판단) · 두 카드의 `sources` 에 빠진 자료. 원 논문 PDF 가 아니라 저장된 요약본과 맞춘 것이다. `explored` 는 건드리지 않았다.

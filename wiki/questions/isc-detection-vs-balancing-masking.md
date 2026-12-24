@@ -2,13 +2,15 @@
 title: 팩 ISC/누설 검출에서 균등화 전류가 관측을 덮는가
 description: "In a liquid-cell pack, when detecting/quantifying an internal short or leakage, does the balancing current mask the observation — and if so, what separates leakage from self-discharge spread, capacity spread and the balancer itself"
 created: 2026-09-22
-updated: 2026-10-13
+updated: 2026-12-24
 type: research-question
 tags: [battery, research, pack-fault]
 sources: [raw/papers/lai2025_balanced-capacity-isc-detection-modules.md, raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md, raw/articles/2026-10-13-github-research-briefing.md, raw/articles/2026-10-07-github-research-briefing.md]
 confidence: low
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: empirical
 evidenceScope: multi-source-primary
 status: open
@@ -40,7 +42,7 @@ feedsInto: "bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md — §3 후보 원인 �
 2. **그 위에 조작이 겹친다.** 균등화기가 전하를 실어 보내 전압 격차를 **지운다.** 본진에서
    pOCV 필터링·목적함수 항 추가가 관측을 바꾸는 것과 같은 자리이고, `assb` 계열의 조작 쌍
    (율 스윕 · 재가압)에 대응하는 것이 여기서는 **수동 ↔ 능동 균등화** 쌍이다.
-3. **유일성을 아무도 재지 않았다** — 그리고 잴 재료가 지면에 있다 (아래 Evidence).
+3. **유일성을 아무도 재지 않았다** (흡수한 1호 기준) — 그리고 잴 재료가 지면에 있다 (아래 Evidence).
 
 ★ **그리고 이 데이터셋에는 본진이 계속 못 가졌던 것이 있다** — 정답 라벨이 **설계값**이다
 (ISC 저항 55/110/165/220/330 Ω 을 알고 심었다; `NEW_MODEL_REQUIREMENTS.md` §5 의
@@ -59,7 +61,7 @@ feedsInto: "bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md — §3 후보 원인 �
   equivalent current sensor"). 그러면 "덮는" 자리는 사라지지 않고 **SoH 오차 · dead-band ·
   전압≠SoC** 로 옮겨간다 — 그 세 자리의 크기를 재는 것이 이 카드의 일이다.
 - 경쟁 방법(Kong 2018, [39])의 약점이 `[인쇄]` "**Sensitive to balancing**" 이다 — 이 물음이
-  문헌에 이미 인쇄돼 있고, 아무도 폭을 재지 않았다.
+  문헌에 이미 인쇄돼 있고, 흡수한 1호도 그 폭을 결과 표에 붙이지 않았다.
 
 ## 가설
 
@@ -95,8 +97,8 @@ feedsInto: "bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md — §3 후보 원인 �
     with the **same voltage may not necessarily share same SoC**" · SoH 추정 "typical error of
     about **2 %**" → 권고 `[인쇄]` "**longer profile (e.g., > 10 h)**".
   - `[도표]` Fig. 3 vs 4: **같은 누설 셀의 서명 부호가 균등화 방식에 따라 반대**다 (능동 +0.23 Ah
-    / 수동 −0.08 Ah, 55 Ω). `[재현]` 공개 데이터로 그 차이가 **환류 전하 0.714 Ah(6 셀 공통)**
-    임을 확인 — 데이터셋 entity [[isc-balancing-dataset-est-d-24-12331]].
+    / 수동 −0.08 Ah, 55 Ω). `[재현]` 공개 데이터로 능동 쪽 + 부호가 #1 의 방전 −0.485 Ah 를 **환류 전하 0.714 Ah(6 셀 공통)**
+    가 넘어선 결과임을 확인 — 데이터셋 entity [[isc-balancing-dataset-est-d-24-12331]].
   - `[도표]` Fig. 8: Test 5 에서 **SoH 민감도가 능동 ≈0.13 %/% ↔ 수동 ≈6 %/% (≈45 배)** —
     본문은 `[인쇄]` "less influenced by the balancing method" 라 적는다. ⚠ 프로토콜 혼입(P4).
   - `[도표]` Fig. 5(b): 충전 구간이 있는 프로파일에서 **누설 셀이 최소 방전 셀이 아니다** —
@@ -107,11 +109,11 @@ feedsInto: "bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md — §3 후보 원인 �
   H2 의 null 방향 경쟁 원인인 **정상 자기방전**이 Si 함유 셀에서 얼마나 크고 얼마나 흔들리는지를 실측으로 준다.
   - 정상 Li ‖ Si 반쪽전지 0.06 V 유지 전류(저자 해석: SEI 균열 · 용해 뒤의 보수 전류) 180 h `[데이터]`
     **0.088–0.250 mA/Ah**(≈C/11,300–C/4,000) — SEI 화학만으로 ×2.8 · 나노 표면적 ×1.65–2.5 · 전해액 양 ×1.27(셀 하나씩).
-    단일 문턱은 셀 화학 · 공정 차를 누설로 읽는다(`bms-balancing/docs/MSC_SEMINAR_2026-09-23_APPLICATION.md` §0 F1 의 실측 표본).
-  - 시간 모양 `[재현]`: 늦은 꼬리 `I ∝ t⁻ⁿ`, n = 0.14–0.73 · 흑연은 60 h 뒤 사실상 평탄 — 같은 문서 §3 P3 의
+    단일 문턱은 셀 화학 · 공정 차를 누설로 읽는다(`bms-balancing/docs/MSC_SEMINAR_2026-09-23_APPLICATION.md` §1 F1 의 실측 표본).
+  - 시간 모양 `[재현]`: 늦은 꼬리 `I ∝ t⁻ⁿ`, n = 0.14–0.73 · 흑연은 60 h 뒤 사실상 평탄 — `[해석]` 같은 문서 §3 P3 의
     "부반응 = 감쇠 ↔ 단락 = 일정" 이 180 h 창에서는 거의 안 갈린다 · 처음 수십 h 는 가역 이완이 지배(180 h 누적의 59–82 %).
   - 풀셀(µ-Si/n-Si ‖ NMC811 · 4.1 V · 1 달 개회로 · 코인셀 · 온도 미인쇄) `[재현]`: 보관 손실 중 **다음 사이클에 돌아오는
-    몫 3.0–10.2 pp**(≈4×10⁻⁵–1.4×10⁻⁴ C 등가) · 같은 조건 3 셀 간 Qd/Qc 산포 **≤10.7 pp** — "회복 가능한 보관 손실" 은
+    몫 3.0–10.2 pp**(≈4×10⁻⁵–1.4×10⁻⁴ C 등가) · 같은 조건 3 셀 간 Qd/Qc 산포 **≤10.7 pp** — `[해석]` "회복 가능한 보관 손실" 은
     내부 단락의 서명이기도 하다(정상 셀 기준선 · 이 편은 회복분의 기구를 귀속하지 않는다).
   - ⚠ 조건: 반쪽전지 · 한 전위 · 한 연구실 화학계 · 온도 미인쇄. 반쪽전지 저전위 유지에서는 단락이 **반대 부호**로 들어간다
     (`[해석]` — [[potentiostatic-hold-current-attribution]]). **팩 · 균등화 자료가 아니다** — 이 카드의 물음(균등화가 덮는가)에는
@@ -142,21 +144,21 @@ feedsInto: "bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md — §3 후보 원인 �
   검출+정량/폭 없음 · 균등화 영향 · 누설=derived), **17 열은 논문 무언급으로 미해결.**
   P1~P6 채움표 1 행. 공개 데이터 2 파일로 Fig. 3/4 재현 확인. 재현 불가 원장(`165_passive`)
   → entity.
-- [2026-10-01] 탐색 음성 1 회 (단일 출처) — GitHub 연구 브리핑 첫 회가 "바로 신뢰할 만한 미세단락 전용 분류기를
-  찾지 못했다" 고 보고. 브리핑의 후보 [[pyprobe]] 는 열화 피팅 도구이지 ISC 판별 도구가 아니다 ("적합도가 좋다고
-  미세단락까지 입증되는 건 아니다"). 앞으로의 브리핑은 [[daily-github-briefing-triage]] ③ 축으로 이 카드에 들어온다.
+- [2026-10-01] 탐색 음성 1 회 (단일 출처) — GitHub 연구 브리핑 첫 회가 "바로 신뢰할 만한 미세단락 전용 분류기" 를
+  찾지 못했다고 보고. 브리핑의 후보 [[pyprobe]] 는 열화 피팅 도구이지 ISC 판별 도구가 아니다 ("적합도가 좋다고
+  미세단락까지 입증되는 건 아니에요"). 앞으로의 브리핑은 [[daily-github-briefing-triage]] ③ 축으로 이 카드에 들어온다.
 - [2026-10-02] Evidence 추가 — **H2 쪽 · 셀 화학 근거**(Zhang 2026 *Nat. Energy* · 2026-10-02 논문 세미나 1번째 · 액체 Si):
   정상 SEI 유지 전류의 크기 · 시간 모양 · 잡음과 풀셀 보관의 회복분 · 셀 간 산포. 경계: digest 에 `pack-fault` 태그를
   붙이지 않았다(열화 기구 페이지 — SCHEMA 경계 ②) · 채움표 행 없음 · 카드 status 그대로(open). 새 개념
   [[potentiostatic-hold-current-attribution]] — 유지 전류 = 가역 이완 + 부반응 + 단락, 단락의 부호는 셀 구성에 따라 다르다.
-- [2026-10-03] 탐색 음성 2 회째 (단일 출처) — GitHub 브리핑 (2026-10-02 조사분) 이 "추가 추천할 만큼 검증된 실제 미세단락 전용 새 도구는 확인하지 못했다" 고 보고. 후보 둘은 ISC 판별 도구가 아니다: [[pyimpspec]] (EIS · DRT — 브리핑도 "피크만으로 미세단락 원인을 확정할 수 없다") · [[isu-uconn-lfp-gr-emulated-degradation]] (모사 LLI/LAM · 단락 라벨 없음).
+- [2026-10-03] 탐색 음성 2 회째 (단일 출처) — GitHub 브리핑 (2026-10-02 조사분) 이 "추가 추천할 만큼 검증된 실제 미세단락 전용 새 도구는 확인하지 못했어요" 라고 보고. 후보 둘은 ISC 판별 도구가 아니다: [[pyimpspec]] (EIS · DRT — 브리핑도 "피크만으로 LLI/LAM·미세단락 원인을 확정할 수 없어요") · [[isu-uconn-lfp-gr-emulated-degradation]] (모사 LLI/LAM · 단락 라벨 없음).
 - [2026-10-07 · 기록은 2026-10-13] 탐색 — **데이터 후보 1 (브리핑 주장 · 미대조)**: public-battery-field-data v1.0.0 (Xie 현장 데이터 로더 · 코드 MIT · 원본 데이터 CC BY 4.0 ·
   관리자 집계 271 팩 중 MSC 라벨 24 셀 · 22 팩 · 저용량 28 셀) — 미세단락 ↔ 저용량 · 저SOC 혼동 검증 후보. 고장 시작 시점 · 누설저항 정답은 없다 (브리핑).
   raw `raw/articles/2026-10-07-github-research-briefing.md` 는 그날 저장만 되고 log · 이 카드 라우팅이 빠져 있었다 — 이 줄로 메운다.
-- [2026-10-13] 탐색 3 회째 — **비교 대상 후보 1 (채택 아님)** · 1차 대조 (코드 읽기만 · 실행 0 · `raw/articles/2026-10-13-github-research-briefing.md`):
+- [2026-10-13] 탐색 3 회째 (위 2026-10-07 줄과, 카드에 줄이 없는 2026-10-05 브리핑의 "새 후보는 없었어요" 는 세지 않은 수) — **비교 대상 후보 1 (채택 아님)** · 1차 대조 (코드 읽기만 · 실행 0 · `raw/articles/2026-10-13-github-research-briefing.md`):
   Short-circuit-resistance-estimator (Jia · Xu 2023 *J. Energy Chem.* 79 의 코드 · MIT · 마지막 커밋 2024-06-04) — **외부 병렬저항을 붙여 모사한** 실험으로 누설저항을 회귀한다
-  (자연 발생 내부단락 아님). 원문에서 확인한 데이터 누출 셋: 겹치는 창 (간격 10 < 창 길이) · 30 개 실험 파일의 창을 섞은 무작위 90/10 분할 (실험 · 셀 단위 분리 없음) ·
-  분할 전 전체 입력으로 정규화 통계 (`Training in hpc.py:74–75`) → 원 정확도를 새 셀 성능으로 받지 않는다. 쓴다면 **셀 · 실험 단위 분할로 다시 재는 비교 기준**으로만
+  (자연 발생 내부단락 아님). 원문에서 확인한 데이터 누출 셋: 겹치는 창 (간격 10 · 창 길이 10 · 20 · 30 가운데 20 · 30 에서) · 30 개 실험 파일의 창을 섞은 무작위 90/10 분할 (실험 · 셀 단위 분리 없음) ·
+  분할 전 전체 입력으로 정규화 통계 (`Training in hpc.py:65–75`) → 원 정확도를 새 셀 성능으로 받지 않는다. 쓴다면 **셀 · 실험 단위 분할로 다시 재는 비교 기준**으로만
   (P1 라벨 층위 = 외부 저항 설계값 — 1호와 같은 designed-R 계열 · 논문 원문은 읽지 않아 채움표 행은 없다 · 데이터 라이선스 별도 확인 필요). 같은 브리핑의 PyBaMM #5875 (SEI · 도금 발열 추가 · 미병합) 는 정상 열화의 발열을 단락 신호로
   오인하지 않게 하는 **열 신호 기준선** 후보 — 이 카드의 관측 채널 (전압 · 전류) 밖이라 watch 만.
 

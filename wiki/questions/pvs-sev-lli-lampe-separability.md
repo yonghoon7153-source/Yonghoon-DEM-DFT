@@ -2,13 +2,15 @@
 title: PVS·SEV 는 LLI 와 LAM_PE 를 가르는가
 description: "Do the two physics-inspired features add an independent direction separating LLI from LAM_PE, or do they share one contrast"
 created: 2026-09-03
-updated: 2026-10-06
+updated: 2026-12-24
 type: research-question
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md, raw/papers/2026-09-21-siwon-kim-si-gr-ica-lam-si-gitt-ocp.md, raw/transcripts/2026-09-03-voice-memo-007-degradation-mode-ml.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/wang2025_interpretable-ml-battery-prognosis.md, raw/papers/kim2023_graphite-heterogeneity-lifetime.md, raw/papers/su2024_drt-soh-health-features.md, raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/zhang2020_eis-gpr-capacity-rul.md, raw/papers/tao2025_nondestructive-degradation-decoupling.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/navidi2024_piml-degradation-diagnostics-comparison.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/natterer2026_re-halfcell-anode-potential-aging.md, raw/papers/sun2025_dl-eis-degradation-mode-diagnostics.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: empirical
 evidenceScope: multi-source-primary
 status: open
@@ -65,8 +67,8 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   민다.**~~ → **[2026-09-03 (6)] 철회.** 원전([[zhang2020-eis-aging-dataset]] 을
   쓴 Su et al. 2024, *J. Energy Storage* 90, 111770, DOI 10.1016/j.est.2024.111770)
   을 직접 확인한 결과 **이 항목은 H1 의 근거가 되지 못한다**. 세 가지가 드러났다:
-  - **(a) Su 는 LLI 도 LAM 도 재지 않는다.** 본문 전체에서 두 약어는 네 번
-    나오고 **전부 수치 없는 서술**이다. half-cell OCP fitting·ICA/DVA 분해·
+  - **(a) Su 는 LLI 도 LAM 도 재지 않는다.** 본문 전체에서 두 모드는 네 곳에서만
+    언급되고 **전부 수치 없는 서술**이다. half-cell OCP fitting·ICA/DVA 분해·
     해체분석·모드 시뮬레이션 어느 것도 없다.
   - **(b) 문제의 문장은 상속된 인용이다.** Su 원문
     `[인쇄, p.6]`: "These trends are **in line with the fact that** the loss of
@@ -78,7 +80,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   - **(c) Su 자신의 그림이 그 문장과 어긋난다.** Su 가 "charge transfer" 로
     이름 붙인 peak 은 **p₂** 인데, Fig. 5 에서 p₂ 는 5셀 중 4셀에서 노화와
     함께 **감소**한다 (Fig. 7 의 γ(lnτ_p₂) 대 SOH 상관이 4셀에서 **양수**).
-    증가하는 것은 저자가 "확산" 이라 부른 **p₃** 다. τ↔f 환산으로는 p₃ ≈
+    증가하는 것은 저자가 "확산" 이라 부른 **p₃** 다. `[해석]` τ↔f 환산으로는 p₃ ≈
     5–16 Hz 로 오히려 전하전달 대역이어서, 가장 정합적인 재해석은
     **저자의 peak 귀속이 한 칸 밀렸다**는 것이다. 어느 쪽이든 이 논문의
     peak↔과정 대응은 인용에 쓸 수 없다.
@@ -103,13 +105,14 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   importance 가 아니라 **모델 구조에서** 나온다.
 
   **같은 논리가 우리 쪽 실측 하나를 설명한다**: [[22p-physics-or-degeneracy]] 의
-  2026-08-20 결과 "dQ/dV 항을 더한 목적함수가 더 나빴다" 는 우연이 아니라
+  2026-08-20 결과 (dQ/dV 항을 더해도 "사전 지정한 aggregate raw-degeneracy endpoint 에서는
+  개선이 관측되지 않았다" — 21차 리뷰 뒤 그 카드가 정한 인용 가능한 형태) 는 우연이 아니라
   **구조적 필연일 수 있다** (그 카드 Status Log (10) 의 점검 항목 B2. 미검증).
 
   **범위 한정 3개 — 이 항목을 과대 인용하지 않기 위해 명시한다**:
   (a) 정리는 **SOC 로 정규화된** 곡선에 대한 것이다. PVS 를 **Ah 축** dQ/dV 에서
   계산하면 총용량 정보가 섞여 들어와 셋째 숫자를 실을 수 있다 — 세미나가 어느
-  축을 썼는지 원문에 인쇄돼 있지 않다 (**새 Gap**).
+  축을 썼는지 원문에 인쇄돼 있지 않다 (**새 Gap** — 2026-09-22 에 닫힘: Ah 축).
   (b) rank 를 못 늘린다는 것과 **조건수를 못 고친다**는 것은 다르다. 재가중은
   노이즈 대비 유효 정보를 바꿀 수 있다 — 다만 null 방향은 못 바꾼다.
   (c) **SEV 에는 적용되지 않는다.** SEV 는 동역학(전하전달 저항) 축이고 Lin 의
@@ -126,7 +129,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   일곱 모델을 같은 데이터에서 견준다. 결과 (`[도표, Fig. 8]` — **본문에는
   성능 수치가 하나도 인쇄돼 있지 않다**):
 
-  | 대상 | 일곱 모델 중 범위 (RMSPE %) |
+  | 대상 | 일곱 모델 중 범위 (RMSPE % · 기준선 NN 제외) |
   |---|---|
   | `Q` (총용량) | **0.55 – 1.37** (기준선 NN 5.72 제외) |
   | `LII` (리튬 재고 지표) | **1.45 – 3.87** |
@@ -163,7 +166,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
 
   `[인쇄]` 이유도 인쇄돼 있다 — 관측 셋 중 둘이 **비례한다**("if during the
   battery lifetime the length of one of the two plateaus decreases, **the other
-  one will decrease proportionally**"), 그래서 셋째를 넣으면 "the change of one
+  one will decrease proportionally**" — 각주 1: LAM_Pe 가 없을 때의 가정), 그래서 셋째를 넣으면 "the change of one
   of the degradation modes can generate a reduction of the error related to a
   single plateau but **the increase of the other ones** … the algorithm can
   **enter a closed loop and converge to an imprecise solution**."
@@ -208,7 +211,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   전에 같은 검사를 할 수 있다 ([[constrained-crb-identifiability]]).
   **범위 한정 3개**: (a) 대상이 **LLI/LAM 이 아니다** — 논문은 LLI·LAM 을 식
   (16)·(20) 으로 정의해 놓고 §5 이후 어휘 전수 기준 **0회**로 다시 쓰지 않는다.
-  (b) **추정기를 한 번도 돌리지 않는다** — 참값에서 평가한 CRB 하한이지 복원
+  (b) **추정기를 노이즈 아래서 한 번도 돌리지 않는다** — 참값에서 평가한 CRB 하한이지 복원
   오차가 아니다. (c) 화학이 graphite/LFP 하나이고 노이즈는 `σ_V=10 mV,
   σ_t=5 μm` 한 점 고정이다. 근거:
   `raw/papers/mohtat2019_electrode-soh-estimability-expansion.md`.
@@ -219,7 +222,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   (LLI · LAM_PE · LAM_NE)을 회귀하고, 저자는 주의 가중치로 "LLI ↔ 319.60–1598.01 Hz + 0.32–9.91 Hz", "LAM_PE ↔
   0.1–0.32 Hz + 12.40–251.1 Hz" 를 읽는다 (`[인쇄]`). `[재현·벡터]` 그 네 범위는 43 점 축을 **빈틈없이 나누는 상보
   분할**(6 + 16 + 14 + 8 점, 0.32 Hz 하나만 공유)이고, 노화에 따른 두 모드의 가중치 변화는 **r = −0.962** 의
-  거울상이며 부호가 바뀌는 마디 세 곳이 같은 격자 구간에 있다. 2 C 패널(그림 12)에서는 LAM_PE 와 LAM_NE 의 주의
+  거울상이며 부호가 바뀌는 마디 세 곳 중 둘은 같은 격자 구간에, 가운데 하나(≈10 Hz)는 이웃한 구간에 있다. 2 C 패널(그림 12)에서는 LAM_PE 와 LAM_NE 의 주의
   지도가 사실상 같고(`[도표]`), SI 표 S2 도 둘 다 "Related to R_ct and Y0" 다.
   `[해석]` **H1 의 형식 — 두 모드를 따로 재는 것처럼 보이지만 실은 대비 하나 — 가 동역학(kinetic) 관측에서 다시
   나온다.** 이 카드의 논지(아래 "이 카드가 속한 논지")가 SEV 를 "동역학 축이라 Lin 정리 사정권 밖" 으로 따로 둔
@@ -266,7 +269,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   방향에 정보를 주지 않는다" 의 근거가 아니라 **"PVS 가 그 모형에서 고유하게
   기여한 몫이 작다"** 까지만 말한다. 두 진술은 다르다.
   **범위 한정**: 원전은 **선형회귀 계수**를 다루고 permutation importance 를
-  다루지 않는다 (그 용어 0회). 위 확장은 `[해석]` 이며, 판정 가능한 형태는
+  다루지 않는다 (요약본에 다룬 기록이 없다 — 그 용어를 센 기록도 없어 횟수는 미확인). 위 확장은 `[해석]` 이며, 판정 가능한 형태는
   이 카드가 이미 적어 둔 **agnostic 기준선 paired 비교** (2026-09-03 (7)) 다.
 
 - **[2026-09-10] ★ 서명의 *부호* 가 아니라 *모양* 이 다른 관측 쌍 — 실물 사례.**
@@ -274,7 +277,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   의 OAAT 분석(원문 Fig. 7·8, 500 사이클 노화 후 DFN)에서 두 열화 경로가 음극
   표면 전위에 남기는 자취의 **기하가 다르다**:
   - **LAM**: `ε_s`↓ → 비표면적 `a`↓ → 국소 전류밀도↑ → **곡선 전체가 아래로
-    평행이동**. `[도표, Fig. 7]` Δ ≈ **+2 mV**(0.2 C) / **+4 mV**(0.5 C) /
+    평행이동**. `[도표, Fig. 7]` LAM 을 끄면 Δ ≈ **+2 mV**(0.2 C) / **+4 mV**(0.5 C) /
     **+5~7 mV**(0.75 C) — **C-rate 에 비례해 커진다**.
   - **양극 저항(pSEI)**: 양극 분극↑ → full-cell 4.2 V **조기 도달** → 음극
     리튬화가 **짧게 잘린다**. 세로 이동이 아니라 **종료점의 가로 이동**이다.
@@ -324,11 +327,11 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   면적(= 음극 최상단 stage 용량)도 양극 손실이 컷오프를 당기면 **같은 방향으로**
   줄어든다. 원문이 "Peak C 면적 = LLI" 를 쓸 수 있었던 것은 **코인셀·XRD 가 LAM_PE ≈ 0
   을 먼저 확인**했기 때문이다 — 원문의 부호표(Fig. 11·12)에 LAM_PE 열이 아예 없다
-  (스윕하지 않았다). 이 카드의 H2("같은 대비 하나를 잰다") 를 **LFP·양극 제한 regime 에
-  한해** 지지한다. NMC 계열은 양극 곡률이 있어 이 항등식이 성립하지 않으므로 22p 셀에
+  (스윕하지 않았다). 이 카드의 H1("하나의 대비만 잰다") 을 **LFP·양극 제한 regime 에
+  한해** 지지한다 (H1 쪽 근거라 이 절의 방향과는 반대다). NMC 계열은 양극 곡률이 있어 이 항등식이 성립하지 않으므로 22p 셀에
   직접 옮기지 않는다. 개념 페이지 [[ic-peak-area-direct-mode-readout-lfp]].
 
-## 이 질문에 답하는 방법 (설계, 미실행)
+## 이 질문에 답하는 방법 (설계 — PVS 감도만 Phase 1 · 1b 로 실행, SEV 와 판정은 미실행)
 
 **[2026-09-03 (9)] 후보 관측이 하나 늘었다 — 전류 축.** 아래 세 경로(PVS·SEV·
 제약 추가) 밖에 **네 번째**가 있다: 같은 셀을 **서로 다른 전류**에서 관측하는
@@ -357,7 +360,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
 
 **[2026-09-03 (10)] 위 3번 설계의 정정**: `(PVS, SEV)` 의 2×3 Jacobian 을 그냥
 계산하면 안 된다. PVS 는 곡선의 함수이므로 그 행은 **구조적으로
-`span{∇r_N/P, ∇z₀⁺}` 안에 갇힌다** (위 Evidence For 의 따름정리). 따라서
+`span{∇r_N/P, ∇z₀⁺}` 안에 갇힌다** (위 Evidence For 의 따름정리 — 정규화 곡선일 때; 2026-09-22: 세미나 PVS 는 Ah 축이라 총용량 성분이 더해진다). 따라서
 - PVS 행만으로는 둘째 특이값이 작게 나오는 것이 **자명**하고 그것은 H1 의 증거가
   아니다 — 좌표계가 만든 결과다.
 - 의미 있는 판정은 **`(r_N/P, z₀⁺)` 좌표에서** 하는 것이다: PVS 가 그 2차원 안의
@@ -382,7 +385,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
     ([[birkl-ocv-degradation-diagnostic]], Birkl et al. 2017) 에도 추정값의
     신뢰구간·파라미터 상관·노이즈 스윕이 **전무하다**. 원전의 유일한 오차
     수치 5.4% 는 **코인셀 제작 재현성**이지 추정 불확실성이 아니며, 논문이
-    §4.3 에서 그렇게 명시한다. 즉 이 계열의 라벨은 **한 번도 오차 막대를 가진
+    §4.3 에서 그렇게 명시한다. `[해석]` 즉 이 계열의 라벨은 **한 번도 오차 막대를 가진
     적이 없다** — 세미나에 요구할 것이 아니라 우리가 만들어 공급할 것이다.
   - **[2026-09-03 (2)] 이 공백은 ML 쪽 분야 리뷰도 인지하지 못한다.**
     [[interpretable-ml-battery-prognosis-taxonomy]] (Wang et al. 2025,
@@ -392,7 +395,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
     **사후 해석 도구의 신뢰도** 문제로만 두 번 나오고, "feature 가 공선이면
     모델이 target 을 결정하지 못한다" 는 진술은 없다. 저자들이 미해결로 두는
     세 challenge(해석의 깊이 · 해석의 검증 · 데이터 양과 질) 중 **라벨의
-    적절성 축은 없다**. 즉 이 Gap 은 한 발표의 누락이 아니라 **두 계보
+    적절성 축은 없다**. `[해석]` 즉 이 Gap 은 한 발표의 누락이 아니라 **두 계보
     (전기화학 진단 / ML 예후)가 만나는 지점의 구조적 공백**이며, 이 카드의
     무게는 그만큼 커진다.
 - ~~**[2026-09-03] PVS 의 물리 귀속이 문헌과 어긋난다.**~~ → **[2026-09-03 (5)]
@@ -403,21 +406,21 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   "**the absolute value at the ridge**" 로 정의하는 **절대 peak 높이**이고,
   peak−valley 진폭(`ΔPeak_S2`)은 valley 노이즈 때문에 **버려진 변형**이다
   (ρ 0.75 → 0.82). 리뷰 Fig. 5c 에 그려진 화살표는 그 버린 쪽이다.
-  (b) **화학이 다르다** — LFP‖Gr(2상 평탄 OCP) 이라 dV/dQ 극값 구조가 사실상
+  (b) **화학이 다르다** — `[해석]` LFP‖Gr(2상 평탄 OCP) 이라 dV/dQ 극값 구조가 사실상
   흑연의 것이다. 음극 단일 귀속은 그 화학에서 강제된 것이지 일반 법칙이 아니다.
-  (c) **좌표를 맞추면 오히려 일치한다** — dV/dQ 의 **ridge** 는 dQ/dV 의
+  (c) `[해석]` **좌표를 맞추면 오히려 일치한다** — dV/dQ 의 **ridge** 는 dQ/dV 의
   **valley** 이므로, Kim 의 `Peak_S2` 는 세미나의 `Valley2`(graphite stage-2
   단일상)와 **같은 종류의 특징**이고 둘 다 음극에 귀속된다. 세미나가 양극에
   붙이는 `Peak2`(dQ/dV 의 peak)는 Kim 이 쓰지 않는 쪽이다.
   → **이 Gap 은 H1/H2 판정에 무게를 싣지 않는다.** 대신 아래 새 Gap 이 열린다.
-- **[2026-09-03 (5)] ★ DV/IC 극값 진폭이 열화 모드 이외의 상태변수를 싣는다.**
+- **[2026-09-03 (5)] ★ DV/IC 극값 진폭이 열화 모드 이외의 상태변수를 싣는다 (가능성 — 모드 조합 차이와는 이 데이터로 못 가른다).**
   같은 원전 Fig. S2a(직접 봄): **같은 SOH 80 % 에서** 사이클 조건에 따라
   ΔPeak_S2 가 **0.083 ~ 0.253 V Ah⁻¹ (약 3배)** 로 갈린다 (1C@45 °C 는 오히려
   증가, 2C@25 °C 는 급감). 저자는 이것을 "공간적 리튬화 불균일성" 으로 읽지만,
   같은 데이터는 "**열화 모드 조합이 다르다**"로도 설명된다 — 그 논문은 LLI/LAM
-  을 한 번도 재지 않으므로(약어 0회) 둘을 구분할 수 없다. **PVS 에 대한 함의**:
+  을 한 번도 재지 않으므로(약어 0회) 둘을 구분할 수 없다. **PVS 에 대한 함의** `[해석]`:
   세미나 p.8 의 모드 스윕은 1D P2D(전극면 방향 분산 없음) 위에서 계산된 것이고,
-  실측 셀의 PVS 에는 이 성분이 섞여 들어온다. 즉 PVS 를 모드 관측으로 쓸 때의
+  실측 셀의 PVS 에는 이 성분이 섞여 들어올 수 있다. 즉 PVS 를 모드 관측으로 쓸 때의
   위협은 "어느 전극인가" 가 아니라 "**모드 이외의 상태변수가 같은 축을
   흔든다**" 쪽이다. 이 성분의 크기는 아직 아무도 정량하지 않았고, 우리 합성
   truth 파이프라인은 **모드를 고정한 채** 그 상한을 계산할 수 있다.
@@ -442,7 +445,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   - 둘 다 저자의 0.75 문턱을 통과하지 못해 **health feature 에서 탈락**했다.
     저자는 상관계수의 **절대값**만 보므로 이 부호 뒤집힘을 진단하지 못하고,
     "cell consistency 차이" 로만 부른다.
-  - 원인의 일부가 Su Fig. 1 에 그림으로 보인다: cell1/cell5 는 **R_∞ 증가
+  - `[해석]` 원인의 일부가 Su Fig. 1 에 그림으로 보인다: cell1/cell5 는 **R_∞ 증가
     주도**(스펙트럼 평행이동), cell3 는 **반원 성장 주도**(R_∞ 고정),
     cell2/cell6 는 **둘 다 거의 안 변한다** — 같은 조건에서 임피던스 열화
     경로가 셋으로 갈린다.
@@ -519,7 +522,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   [[fused-lasso-feature-design-framework]] 는 프로토콜 파라미터만 쓰는
   **agnostic 모형 52개**를 별도 기준선으로 세우고, 설계 feature 모형이 그것을
   이기는지로 판정한다 — 그리고 agnostic 의 구조적 한계를 스스로 인쇄한다
-  (`[인쇄]` 특정 템플릿에만 적용 가능 · "**no cell-to-cell variability**").
+  (`[인쇄]` 특정 템플릿에만 적용 가능 · "**does not capture any cell-to-cell variability**").
   `[해석]` **이 카드의 Evidence For 2번(“LAM_PE 분리가 SOH + window 로 설명될
   여지가 크다”)을 판정 가능한 실험으로 바꾸는 설계가 이것이다**: 프로토콜
   파라미터만 쓴 기준 모형의 LAM_PE MAE 를 먼저 재고, 물리 feature 를 넣었을 때
@@ -528,7 +531,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   뒤집힌 사례.** 같은 논문 SI Fig. S5e (직접 봄): 5개 inner fold 의 fused-lasso
   계수 β 가 **3.45–3.60 V 구간에서만** 크게 갈리고 부호가
   뒤집힌다 (3.48 V 부근 β^(2) ≈ −0.70 vs β^(5) ≈ +0.37, 근사 판독 — 설계 feature 의
-  전압은 3.57–3.67 V 라 이 구간의 위쪽 끝에 걸친다). 논문은 이 그림을
+  전압은 3.57–3.67 V 라 이 구간의 위쪽 끝에 걸친다). 4.37 V 의 큰 점프도 크기는 fold 마다 두 배 이상 다르다 (부호는 같다). 논문은 이 그림을
   **강건성의 증거**로 제시하는데, 그 "robustness" 는 곡선 형상의 DTW 비율
   (< 0.7) 로 정의돼 있어 **국소 부호 안정성을 재지 않는다**.
   `[해석]` PVS 와 SEV 도 **특정 전압창/특정 SOC 지점**의 대비를 쓰는 feature
@@ -557,7 +560,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
 - **SEV 의 정량 모드 스윕**이 없다 (p.11 은 모식도).
 - LAM_NE 를 Si loss / Gr loss 로 쪼개면(원문 p.15 point 2) **미지수가 4개로
   늘어난다.** p.8 에서 Si loss 와 Gr loss 는 PVS 를 같은 방향(↓)으로 움직이고
-  크기만 다르다 — 새 독립 관측 없이 쪼개면 식별성은 반드시 나빠진다. 이
+  크기와 포화(Gr 은 15 % 이후 평탄)가 다를 뿐이다 — `[해석]` 새 독립 관측 없이 쪼개면 식별성은 반드시 나빠진다. 이
   귀결은 아직 정량화되지 않았다.
   - **[2026-09-03] 이 패턴의 문헌 전례가 있다.**
     [[birkl-ocv-degradation-diagnostic]] 은 LAM 을 lithiated/delithiated 로
@@ -638,13 +641,18 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   `mode-observability/docs/PHASE1_NOTES.md`):
   - **22p 동작점 근방에서 ∂PVS/∂모드 세 개가 동부호** → 거기서 PVS 는
     LLI↔LAM_PE 방향을 주지 않는다 (H1 쪽 근거 하나).
+    → 같은 날 Phase 1b 가 뒤집었다: 극값을 연속 추적하면 22p 근방 감도가 (LLI, LAM_PE, LAM_NE) =
+    (+88.6, −0.1, +25.7) Ah/V² 로 동부호가 아니고, Phase 1 의 비단조는 창내 극값 갈아타기였다 — 그 노트는 H1 을
+    우리 모델 안에서는 지지하지 않는다고 적는다 (방향성 관측 · 인용 금지 등급 · `mode-observability/docs/PHASE1B_NOTES.md`).
   - 단, pristine 에서는 LLI 와 LAM_PE 가 **반대 부호**로 나와 세미나 p.8 과
     다르다 — 부호 구조가 동작점 의존이고, LLI 단독 스윕이 비단조라 feature
     tracking 실패 가능성을 먼저 배제해야 한다 (검증 전 인용 금지).
   - PVS 값이 valley 정의(인접 −20.0 vs 창내 전역 최소 −11.3)에 민감 —
     세미나 p.15 discussion point 3 이 실측으로 확인된 셈.
-  - LAM_PE ≥ 0.08 에서 peak 이 창을 벗어나 NaN — PVS 류의 구조적 커버리지
-    한계.
+  - ~~LAM_PE ≥ 0.08 에서 peak 이 창을 벗어나 NaN — PVS 류의 구조적 커버리지
+    한계.~~ → 2026-12-24 대조: 정본 `pvs.csv` 에 NaN 은 0 이고 LAM_PE ≥ 0.08 조건도 값이 다 있다.
+    LAM_PE 단독 스윕이 0.08 부터 빈 것은 그 조건(`LAM_PE − LLI ≥ 0.08`)이 양극 리튬 농도 한계 때문에
+    격자에 없어서다 — 창 이탈이 아니다.
 - [2026-09-03 (3)] open 유지 — 라벨 절차의 **원전**을 흡수
   ([[birkl-ocv-degradation-diagnostic]]). 이 카드에 준 것은 새 증거가 아니라
   **Gap 두 개의 출처 확정**이다 (위 Gap 절의 2026-09-03 항목 둘): 라벨
@@ -677,13 +685,13 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   흡수 ([[dv-peak-heterogeneity-descriptor]], Kim et al. 2023). 이 카드에 준 것 셋:
   - **Gap 1건 닫음**: "PVS 의 물리 귀속이 문헌과 어긋난다" 는 **전제가 거짓**
     이었다. (a) 그 논문의 대표 descriptor 는 peak−valley 진폭이 아니라 **ridge
-    절대 높이**이고 진폭 변형은 valley 노이즈 때문에 폐기됐다, (b) 셀이
-    **LFP‖Gr** 이라 음극 단일 귀속이 화학에 의해 강제된다, (c) `dQ/dV = 1/(dV/dQ)`
+    절대 높이**이고 진폭 변형은 valley 노이즈 때문에 폐기됐다, (b) `[해석]` 셀이
+    **LFP‖Gr** 이라 음극 단일 귀속이 화학에 의해 강제된다, (c) `[해석]` `dQ/dV = 1/(dV/dQ)`
     로 좌표를 맞추면 그 descriptor 는 세미나의 **Valley2**(음극)에 대응해
     **오히려 일치**한다. 세미나의 양극 귀속(Peak2)은 그 논문이 쓰지 않는 쪽이다.
     → 이 Gap 은 H1/H2 어느 쪽에도 무게를 싣지 않는다.
   - **새 Gap 2건**: (1) DV/IC 극값 진폭이 **모드 이외의 상태변수**를 싣는다
-    (같은 SOH 80 % 에서 조건에 따라 3배 변동, 원전 Fig. S2a 직접 봄) —
+    (가능성 — 모드 조합 차이와 못 가른다; 같은 SOH 80 % 에서 조건에 따라 3배 변동, 원전 Fig. S2a 직접 봄) —
     귀속 논쟁보다 무거운 위협이다. (2) valley 를 쓰는 feature 의 노이즈
     취약성에 **문헌 전례**가 생겼다 (원전은 valley 를 버리는 쪽을 택했고 그래서
     성능이 올랐다).
@@ -769,10 +777,10 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
     이 state I~IX 아홉 개를 전부 정의하고 **적·녹 점으로 DC 전류 유무**까지
     준다: **II·III·VI·VII 은 전류가 흐르는 중에 측정**된다. 따라서 평형
     임피던스로 쓸 수 있는 SOC 는 **0 %(I·VIII·IX) 와 100 %(IV·V) 두 점뿐**이고,
-    중간 SOC(III ≈40 %, VII ≈57 %)는 DC 바이어스 상태다. SEV 는 R_ct 의
+    중간 SOC(III ≈40 %, VII ≈57 % — `[해석]` 어림, 원문에 SOC 수치 없음)는 DC 바이어스 상태다. SEV 는 R_ct 의
     **stoichiometry 의존성**을 읽는 feature 이므로 이 데이터로는 **곡선이 아니라
     양 끝점 대비**만 얻는다. 대신 `IV vs V`·`VIII vs IX` 라는 **완화 시간 대비**
-    축이 새로 보인다 (아무도 안 썼다).
+    축이 새로 보인다 (`[해석]` 읽은 범위에서 아무도 안 썼다).
   - **Gap 1건 추가 — 관측 선택 자체의 비식별성 (SEV 축에 직접 걸린다).**
     원전의 ARD 는 120 예측자 중 `[인쇄]` "**only two salient frequencies**"
     (17.80 · 2.16 Hz, SI Fig. 3b 로 **허수부** 확정) 만 남기고 그것에
@@ -875,7 +883,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
     계산했는가" 는 이 논문의 **z-scoring 논쟁과 같은 종류의 문제**다. 원전은
     같은 데이터·같은 방법에서 **좌표 선택이 결론을 뒤집는 것**을 두 번 보인다:
     참계수가 상수면 z-scoring 이 돕고(Fig. 4), 참계수가 데이터 스케일을
-    따라가면 z-scoring 이 해친다(Fig. 5) — 그리고 `[인쇄]` **어느 쪽인지는
+    따라가면 z-scoring 이 해친다(Fig. 5) — 그리고 `[해석]` **어느 쪽인지는
     데이터가 말해 주지 않는다.** `[해석]` feature 를 정의하는 축(정규화 여부)이
     **사전지식 주입 지점**이라는 뜻이고, 세미나 원문에 그 지점이 인쇄돼 있지
     않다는 사실의 무게가 커진다.
@@ -945,7 +953,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   2. **"답하는 방법" 3번의 사전검사에 기계적 판정이 하나 생겼다**:
      새 관측 `g(θ)` 의 **감도 열이 0인지** 를 먼저 본다. Mohtat 식 (39) 는
      "관측이 파라미터에 대해 **상수 기울기**를 가지면 그 열은 항등적으로 0"
-     을 닫힌 형태로 준다 (LFP 양극 팽창이 실제 그 경우다). 2026-09-03 (13)
+     을 닫힌 형태로 준다 (LFP 양극 팽창이 실제 그 경우다 — `[해석]`, 논문은 이 0 을 적지 않는다). 2026-09-03 (13)
      에서 붙인 "기존 관측과의 상관·유효 rank 를 먼저 본다" 와 짝을 이룬다 —
      **하나는 새 행이 0인가, 하나는 새 행이 기존 행과 독립인가.**
      개념 페이지로 분리했다: [[constrained-crb-identifiability]].
@@ -988,7 +996,7 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
   는 경계다. 새 개념 페이지 [[rate-independent-li-plating-signature]].
 
 - [2026-09-11] open 유지 — Cui 2026 (LFP 직접 진단, 재료 라벨) 흡수. Evidence Against
-  1건(LFP·양극 제한 regime 에서 LLI ↔ LAM_liPE 가 OCV·IC 어느 관측에서도 같은 자리 —
+  1건(실린 절은 Against 지만 방향은 H1 지지 — LFP·양극 제한 regime 에서 LLI ↔ LAM_liPE 가 OCV·IC 어느 관측에서도 같은 자리 —
   이 위키의 유도) + Gap 1건(부호표에 LAM_PE 열 부재, 정답 축 적합값). 이 카드의 두
   후보 중 **PVS(ICA 유래) 쪽에만** 걸린다. 가져올 것 하나: 원문은 단독 스윕과 **복합
   스윕을 같은 그림에** 그려 de/li 상쇄를 드러냈다 — 우리 부호표에는 복합 스윕이 없다.
@@ -1007,12 +1015,12 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
     Lin 따름정리의 엄밀형은 적용되지 않고 총용량 정보가 섞인다 — 그 정보는 이미
     입력 SOH 다.
   - **이 카드 밖으로 간 것**: Si OCP 의 **방향 의존**(충/방전 GITT-OCV 의 최적 fit
-    OCP 가 다르다, γ_Si 25.7 ↔ 30.5 %) 은 관측이 아니라 라벨 생성기의 전제 문제라
+    OCP 가 다르다; γ_Si 25.7 ↔ 30.5 % 는 같은 방전 데이터에서 Si OCP 출처만 바꾼 차이) 은 관측이 아니라 라벨 생성기의 전제 문제라
     [[halfcell-ocp-shape-invariance]] 에 "세 번째 파괴 방식" 으로 붙였고,
     `(γ_Si, α_NE)` 축퇴 지도의 실행 동기는 [[22p-physics-or-degeneracy]] 에 적었다.
   - **SEV 는 이 덱에 한 번도 나오지 않는다.** 두 후보 중 PVS 쪽만 움직였다.
-  - **어휘**: 8쪽 전체에 `uncertainty`·`identifiab*`·`unique`·`error bar` **0** —
-    이 계보의 발표 두 편 모두 0 이다.
+  - **진단**: 8쪽 전체에 오차 막대 · 초기값 민감도 · 파라미터 상관 · 식별 가능성 진단이 **0** —
+    이 계보의 발표 두 편 모두 라벨에 오차 막대나 식별 가능성 진단이 없다.
 
 - **[2026-10-02] Sun (Xiong) 2025 흡수 (2026-10-02 논문 세미나 3번째 논문 · 사용자 공급; EIS + 시뮬 사전학습 + 적합
   라벨 DNN) — Evidence For(H1) 1건.** `open` 유지. EIS 라는 **동역학 관측**에서 LLI · LAM_PE 주의 패턴이 한 노화
@@ -1032,5 +1040,5 @@ H2 가 참일 수 있음에 주의한다 — 부호가 같다고 벡터가 평�
 
 [[mode-identifiability-unmeasured-lineage]] §Counter-arguments (e) 가 이 카드의
 전제를 갈랐다 — **PVS 는 Lin 의 2 자유도 정리 사정권 안**(같은 정규화 곡선의
-함수라 rank 를 못 늘린다)이고 **SEV 는 동역학 축이라 밖**이다. 두 후보를 한
+함수라 rank 를 못 늘린다 — 단 2026-09-22: 세미나의 PVS 는 **Ah 축**에서 계산돼 엄밀형이 그대로 적용되지 않는다)이고 **SEV 는 동역학 축이라 밖**이다. 두 후보를 한
 묶음으로 다루면 안 된다.

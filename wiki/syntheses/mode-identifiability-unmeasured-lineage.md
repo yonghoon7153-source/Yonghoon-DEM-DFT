@@ -371,7 +371,7 @@ Zhang 의 "두 주파수") 유일성이 다시 필요해진다. 논지의 사정
 
 **(e) 관측을 늘리면 갈린다는 반론.** → 두 방향에서 약해졌다. Lin 의 2 자유도
 정리에서 **같은 정규화 곡선에서 파생된 관측이 rank 를 못 늘린다**는 것이 따라
-나오고(`[해석]` — Lin 이 적은 말은 아니다 · PVS 가 사정권 안), Marongiu 는 **상관된 관측을 더하면 지형이 나빠진다**는 것을 실측했다
+나오고(`[해석]` — Lin 이 적은 말은 아니다 · PVS 는 정규화 곡선에서 계산할 때만 사정권 안 — 세미나 PVS 는 Ah 축이라 엄밀형이 그대로 적용되지 않는다, 2026-09-22), Marongiu 는 **상관된 관측을 더하면 지형이 나빠진다**는 것을 실측했다
 (평탄역 3개 0.98 % > 2개 0.78 %). 다만 **SEV 는 동역학 축이라 두 논거의 사정권
 밖**이다 — 그쪽은 열려 있다.
 
@@ -751,7 +751,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
 - [[22p-physics-or-degeneracy]] — 이 논지가 답을 미루는 그 질문. §5·§6 이 카드의
   Evidence 로 들어가 있다.
 - [[pvs-sev-lli-lampe-separability]] — (e) 가 이 카드의 전제를 갈랐다 (PVS 는
-  사정권 안, SEV 는 밖).
+  정규화 곡선일 때만 사정권 안 — 세미나 PVS 는 Ah 축(2026-09-22), SEV 는 밖).
 - [[fitting-degeneracy]] — flat valley / multimodal 구분에 **세 번째 경로**(중복
   관측)가 §6 에서 붙었다.
 - [[np-lip-ocv-reparametrization]] · [[nullspace-coefficient-interpretation]] —
