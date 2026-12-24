@@ -6659,5 +6659,12 @@
   "pdfs": [
    "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf"
   ]
+ },
+ "zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction": {
+  "figures": 30,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf"
+  ]
  }
 }

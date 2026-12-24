@@ -974,3 +974,7 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-24] Williams JG, Patel Y, Blackman BRK (2010) A fracture mechanics analysis of cutting and machining. Eng Fract Mech 77(2):293–308 — S = S_a + μN 의 전단 부착 세기 S_a 를 nairn2018 이 가져온 곳 · S_a 를 어떻게 정의하고 재는지 (nairn2018 ref 19) — 카드 없음 확인
 - [듀엣2 · 12-24] Nairn JA (2007) Numerical implementation of imperfect interfaces. Comput Mater Sci 40:525–536 — 균열면에 접촉 · 불완전 계면을 넣은 MPM 의 앞선 논문 · 계면이 벌어지는 법칙 (nairn2018 ref 12) — 카드 없음 확인
 - [듀엣2 · 12-24] (낮음) Pan XF, Xu AG, Zhang GC, Zhang P, Zhu JS, Ma S, Zhang X (2008) Three-dimensional multi-mesh material point method for solving collision problems. Commun Theor Phys 49:1129–1138 — 물체마다 격자를 두는 3D MPM 접촉 · 힘 방식 (nairn2018 ref 15) — 카드 없음 확인
+- [듀엣2 · 12-24] Huang, C. Y. and Daehn, G. S., Acta mater., 1996, 44(3), 1035. — 0 근처 ↔ 414 MPa · 1–100 Hz 로 금속 + 세라믹 (≤ 40 vol%) 가루를 되풀이해 누른 앞선 실험 · 부피 어긋남 설명의 원전 (zavaliangos2000 ref 3 · 서지 일부만) — 카드 없음 확인
+- [듀엣2 · 12-24] Huang, C. Y. and Daehn, G. S., Acta mater., 1997, 45(10), 4283. — 위 논문의 짝 · 반복 가압의 기전을 저자들의 말로 확인할 자리 (zavaliangos2000 ref 4 · 서지 일부만) — 카드 없음 확인
+- [듀엣2 · 12-24] Besson, J. and Evans, A. G., Acta metall. mater., 1992, 40(9), 2247. — 단단한 입자가 무른 가루의 압밀을 막는 앞선 연구 (zavaliangos2000 ref 6 · 서지 일부만) — 카드 없음 확인
+- [듀엣2 · 12-24] (낮음) Zavaliangos, A. and Wen, J., in Mechanics of Deformation and Flow of Particulate Materials. ASCE, New York, 1997, pp. 105–117. — martinbouvard2003 카드가 옮긴 "Zavaliangos 결정격자 접촉력 비 4.4 · 9.6" 의 원전일 수 있다 (미확인 · zavaliangos2000 ref 7) — 카드 없음 확인
