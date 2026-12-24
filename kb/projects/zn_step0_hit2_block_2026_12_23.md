@@ -63,7 +63,7 @@ watch -n 30 'bash $HOME/work/zn_day1_repo/tools/zn/watch_zn_gabia.sh $HOME/work/
 watch 의 러너 줄이 `끝` 이나 `멈춤` 이 되면 붙여요. 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 저장소에 새 폴더 하나로 올려요. 끝에서 GitHub 아이디와 토큰을 물어요 (토큰은 화면에 안 보여요).
 
 ```bash
-set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/zn_collect.py > $W/.git/zn_collect.py && echo "e558f5ad31a73ca7a7cd65a5b683e83eba440acd3dcd963d4a4e01aabc787d6b  $W/.git/zn_collect.py" | sha256sum -c --quiet - && python3 -I -X utf8 $W/.git/zn_collect.py --work $HOME/work/runs/zn_binder_cluster_2026_12_23 --repo $W || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (계산 결과는 그대로 있다)"
+set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/zn_collect.py > $W/.git/zn_collect.py && echo "ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  $W/.git/zn_collect.py" | sha256sum -c --quiet - && python3 -I -X utf8 $W/.git/zn_collect.py --work $HOME/work/runs/zn_binder_cluster_2026_12_23 --repo $W || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (계산 결과는 그대로 있다)"
 ```
 
 - 파동함수 같은 큰 파일은 hit2 에 두고 개수만 적어요. 원본의 지문은 같이 올려요.

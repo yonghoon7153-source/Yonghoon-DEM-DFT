@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 886
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 888
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 677건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 679건)
 - 2026-12-24 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
@@ -21,12 +21,12 @@
 - 2026-12-24 · `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트) · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …
 - 2026-12-24 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 - 2026-12-24 · `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기) · ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 …
+- 2026-12-24 · `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` — Li₂S 양극 도핑 0 단계 — kgy S0-8 (띠틈 E4 · 다섯 셀 SCF → 고정 점유 nscf · 시작 · watch · 올리기) · 🟡 준비 끝 · 결과 전 — 비준된 0 단계 카드 (E4) 의 마지막…
 - 2026-12-24 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-24 · `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄 · 준비됨 (가짜 ibb 에서 시험) — 사용자가 붙이면 점검 잡 하나가…
 - 2026-12-24 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
+- 2026-12-24 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · 준비됨 (가짜 기계 셋에서 시험) — 사용자가 붙이면 시작한다
 - 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
-- 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
-- 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -713,7 +713,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (119)
+## projects/ (121)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -797,6 +797,7 @@
 - `kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-3 블록 (UMA NEB 15 경로 · E3 줄 · G0 ⑥ 고르기 · watch · 회수)  (2026-12-17 · 블록 준비 (12-17 · 결과 전) · 메인 검토 반영 12-17 …)
 - `kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-4 · S0-5 블록 (DFT E4 이온 이완 4 · DFT NEB 두 경로 · watch · 잠깐 멈춤 · 회수)  (2026-12-22 · 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판…)
 - `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기)  (2026-12-24 · ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 …)
+- `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` — Li₂S 양극 도핑 0 단계 — kgy S0-8 (띠틈 E4 · 다섯 셀 SCF → 고정 점유 nscf · 시작 · watch · 올리기)  (2026-12-24 · 🟡 준비 끝 · 결과 전 — 비준된 0 단계 카드 (E4) 의 마지막…)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
@@ -833,6 +834,7 @@
 - `kb/projects/zn_step0_kgy_block_2026_12_23.md` — Zn 배터리 ORCA 를 kgy 의 CPU 에서 — 점검 한 줄 · 이어 돌리는 한 줄  (2026-12-23 · 점검 줄은 언제든 붙여도 된다 (검사용 · ≈ 2 분) · 이어 돌리…)
 - `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄  (2026-12-24 · 준비됨 (가짜 ibb 에서 시험) — 사용자가 붙이면 점검 잡 하나가…)
 - `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구  (2026-12-24 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …)
+- `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄  (2026-12-24 · 준비됨 (가짜 기계 셋에서 시험) — 사용자가 붙이면 시작한다)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)
