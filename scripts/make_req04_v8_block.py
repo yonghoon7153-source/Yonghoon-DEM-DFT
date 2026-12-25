@@ -303,7 +303,8 @@ def selftest() -> int:
         push("seal")
         r = sh(v8 + 'start "GO"\n')
         note("GO 글이 꼴이 아니면 거부", "거부" in r.stdout and not (base / "out").exists(), r.stdout)
-        r = sh(go, V8_TEST_SLOW="8")
+        #  끊는 때를 시계에 맞추지 않는다 (SELF-280): 8 초짜리 가짜 침대는 기계가 바쁘면 끊기 전에 끝난다 → 끊을 때까지 끝나지 않게 둔다
+        r = sh(go, V8_TEST_SLOW="600")
         note("시작 — 뒤에서 돈다고 말한다", "뒤에서 돈다" in r.stdout, r.stdout)
         r = sh(v8 + "status\n")
         note("그 창이 닫힌 뒤에도 돈다", "도는 중" in r.stdout.split("\n")[0], r.stdout)
@@ -311,12 +312,16 @@ def selftest() -> int:
         note("두 번 시작하지 않는다", "이미 도는 중" in r.stdout, r.stdout)
         r = sh(text)
         note("도는 동안 블록을 다시 붙여도 코드를 바꾸지 않는다", "침대가 도는 중" in r.stdout and (base / "checked").exists(), r.stdout)
-        sh1("pkill", "-9", "-f", str(fake))                    # 전원이 나간 것처럼
-        time.sleep(1)
-        r = sh(v8 + "status\n")
+        for x in (fake, lammps):                               # 전원이 나간 것처럼 — 가짜 LAMMPS 도 함께
+            sh1("pkill", "-9", "-f", str(x))
+        for _ in range(120):
+            r = sh(v8 + "status\n")
+            if "도는 중" not in r.stdout.split("\n")[0]:
+                break
+            time.sleep(0.5)
         note("끊기면 그렇게 말하고 할 일을 말한다", "끊긴 침대 2" in r.stdout and "start 줄을 다시" in r.stdout, r.stdout)
         sh(go)
-        for _ in range(120):
+        for _ in range(600):
             time.sleep(0.5)
             r = sh(v8 + "status\n")
             if "다 끝났다" in r.stdout:
