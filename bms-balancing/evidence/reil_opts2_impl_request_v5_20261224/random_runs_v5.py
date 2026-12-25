@@ -123,7 +123,7 @@ def normal(g):
         elif r["unit"] == corner and run in met:
             J.at_the_corner(met, unit=corner)(r)
 
-    tweak.held = held
+    tweak.held, tweak.zero = held, {n for _, n in zero}                # 두 실행을 섞을 때 건드리지 않을 행 (`neighbour`)
     dl, odd, y, z = J.deadlines(), {"words": tuple(g.randrange(240) for _ in range(3))}, g.random(), random.Random(f"{seed} 크기")
     if y < 0.04:
         dl["t_rec0"] = dl["D_clean"] + 900.0 * g.random()
@@ -631,8 +631,8 @@ def neighbour(kw, stop, ran, g):
         ways.append(("끝까지 비우지 못한 큐", dict(kw, stop=lambda s: {**kw["stop"](s), "garbled": True})))
     unit, run = g.choice(FIRST), g.randrange(1, 128)
     _, region, cell = unit.split("|")
-    while (region, run) in kw["tweak"].held:                           # 멈출 때 하던 작업과 평가를 함께하는 행은 두고 다음 run 을 고른다 — 그 작업은 이미 여러 번 평가했다
-        run = 1 + run % 127
+    while (region, run) in kw["tweak"].held or run in kw["tweak"].zero:      # 멈출 때 하던 작업과 평가를 함께하는 행 (그 작업은 이미 여러 번 평가했다) 과, 값이 0 이어서 ρ 를 못 돌리게 만든 행은 두고 다음 run 을
+        run = 1 + run % 127                                            # 고른다
 
     def more(n, *same):
         """그 행과 이 칸들이 같은 행이 모두 평가 n 번 뒤에 오류로 끝난다 — 이미 더 일찍 함께 끝난 행은 그대로 둔다."""
@@ -666,13 +666,21 @@ def blended(kw, stop, ran, g):
     for p in (0.2, 0.5, 0.8):
         some_of = [n for n in names if g.random() < p]
         left, moved = [n for n in bound if n not in some_of], [n for n in bound if n in some_of]
-        if any(all(".exitcodes." in n or n in F.IN_A_SIZE for n in part) for part in (left, moved)):      # 종료 코드는 남은 작업자를 센 뒤에 읽고 (:362 · :367), 산출의 크기에는 폴더에 먼저 있던 것이 들어 있다 —
-            continue                                                   # 그것만 그대로이거나 그것만 바뀐 기록은 다른 정상 기록이다 (모두 그대로이거나 모두 바뀐 것도 섞은 것이 아니다)
+        if not left or not moved or all(".exitcodes." in n for n in left):      # 종료 코드는 남은 작업자를 센 뒤에 읽는다 (:362 · :367) — 그것만 그대로인 기록은 다른 정상 기록이다
+            continue
         saved = [F.put(a, c[0], c[2]) for n in some_of for c in names[n]]
         said = F.judged(a, J.PIN_SMALL)
+        if said == "받아들임" and any(all(says_nothing(n, names[n]) for n in part) for part in (left, moved)):      # 받아들였는데 그런 칸만 다르다 — 거짓이 아니라 다른 정상 기록이다
+            F.undo(saved)
+            continue
         out.append((name, len(some_of), said, tuple(some_of) if said == "받아들임" and len(some_of) < 20 else ()))
         F.undo(saved)
     return out
+
+
+def says_nothing(name, changes):
+    """그것만 달라도 다른 정상 기록인 칸 — 종료 코드 · 산출의 크기 (폴더에 먼저 있던 것이 들어 있다) · 0.1 ms 도 안 되게 어긋난 시각."""
+    return ".exitcodes." in name or name in F.IN_A_SIZE or all(type(x) is type(y) is float and abs(x - y) < 1e-4 for _, x, y in changes)
 
 
 def loose(name, stop):

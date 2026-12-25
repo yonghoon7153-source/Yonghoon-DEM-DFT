@@ -51,15 +51,15 @@ B. 같은 실행에 변조 하나씩 600 (변조의 종류 49) — 적힌 항목
    시작점 · 돌아온 행을 재평가의 오류로 적음 12: 6 row_result 12
    시작점 · 돌려준 점을 상자 밖으로 옮김 17: 6 row_type 17
    시작점 · stderr 파일의 크기가 적힌 것과 다름 11: 13 output_size 11
-C. 일어난 일 하나만 다른 두 실행을 섞은 기록 812 — 거부 812 · 받아들임 0
+C. 일어난 일 하나만 다른 두 실행을 섞은 기록 816 — 거부 816 · 받아들임 0
    한 번도 불리지 않은 행들 117: options_binding 3 rule_wave + 4 unit_verdict 25 · options_binding 3 rule_wave + 2 valid_value 18 · options_binding 3 rule_wave + 4 line_time 15 · options_binding 3 rule_wave + 5 rows_copy 12 · 5 rows_copy 11 · options_binding 3 rule_wave + 2 rho_value 8
    끝까지 비우지 못한 큐 60: 8 handoff_list 10 · 4 line_time 9 · 5 row_form 7 · 4 unit_verdict 6 · 9 rule_copy 5 · 9 operation_copy 5
    늦은 반환 76: 8 handoff_list 42 · 12 deadline_copy 23 · 12 valid_pieces 5 · 12 launcher_copy 4 · 12 handoff_reason 1 · 12 run_a_copy 1
    처음 아홉 평가 안에서 함께 끝난 행들 120: options_binding 3 rule_wave + 5 rows_copy 25 · options_binding 3 rule_wave + 4 line_time 23 · options_binding 3 rule_wave + 2 valid_value 18 · options_binding 3 rule_wave + 4 unit_verdict 15 · 5 rows_copy 14 · options_binding 3 rule_wave + 2 rho_value 6
    끝에서 달라진 입력 103: 12 identity_copy 44 · 8 handoff_list 32 · 12 valid_pieces 15 · 12 run_a_copy 7 · 12 launcher_copy 4 · 14 file_copy 1
    끝나지 않은 작업자 46: 4 line_time 12 · 9 rule_copy 11 · 9 operation_copy 8 · 8 handoff_list 8 · 12 deadline_copy 3 · 9 post_items 2
-   끝 기록을 쓴 뒤에 넘긴 용량 113: 9 resources_copy 75 · 12 run_a_copy 26 · 2 stop 6 · 12 launcher_copy 3 · 5 rows_copy 2 · 4 row_reason 1
+   끝 기록을 쓴 뒤에 넘긴 용량 114: 9 resources_copy 76 · 12 run_a_copy 26 · 2 stop 6 · 12 launcher_copy 3 · 5 rows_copy 2 · 4 row_reason 1
    멈춘 까닭 45: options_binding 3 rule_wave + 2 stop 15 · 2 stop 12 · options_binding 3 rule_wave + 5 rows_copy 7 · options_binding 3 rule_wave + 4 row_reason 3 · options_binding 3 rule_wave + 9 operation_copy 2 · options_binding 3 rule_wave + 4 line_time 2
-   끝난 작업 하나 51: options_binding 3 rule_wave + 2 stop 10 · 5 row_form 6 · options_binding 3 rule_wave + 4 row_reason 5 · options_binding 3 rule_wave + 5 row_form 5 · 4 row_reason 5 · options_binding 3 rule_wave + 4 unit_verdict 5
+   끝난 작업 하나 54: options_binding 3 rule_wave + 2 stop 10 · 5 row_form 6 · options_binding 3 rule_wave + 4 row_reason 5 · options_binding 3 rule_wave + 5 row_form 5 · 4 row_reason 5 · options_binding 3 rule_wave + 4 unit_verdict 5
    오류로 끝난 행 하나 69: options_binding 3 rule_wave + 5 rows_copy 21 · options_binding 3 rule_wave + 4 line_time 14 · options_binding 3 rule_wave + 4 unit_verdict 11 · options_binding 3 rule_wave + 2 valid_value 8 · 5 rows_copy 8 · 4 unit_verdict 3
    부분 기록의 첫 평가 12: 5 rows_copy 12
