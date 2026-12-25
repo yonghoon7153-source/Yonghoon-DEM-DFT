@@ -6,9 +6,9 @@
     "name": "과천시",
     "zone": "경기 동남",
     "sale_eok": 22.8,
-    "jeonse_eok": 10.68,
-    "jeonse_ratio": 46.8,
-    "gap_eok": 12.12,
+    "jeonse_eok": 10.65,
+    "jeonse_ratio": 46.7,
+    "gap_eok": 12.15,
     "pyeong_man": 6850,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
@@ -21,9 +21,9 @@
     "complex_min_eok": 19.5,
     "complex_max_eok": 26.8,
     "sale_idx": 101.66,
-    "jeonse_idx": 104.48,
+    "jeonse_idx": 104.51,
     "wow_sale_pct": 0.0,
-    "wow_jeonse_pct": 0.19,
+    "wow_jeonse_pct": 0.03,
     "m1_sale_pct": 0.0,
     "y1_sale_pct": 2.63,
     "dd_2y_pct": 0.0,
@@ -46,8 +46,8 @@
     "complex_count": 4,
     "top_dong": "원문동·별양동",
     "top_complex": "과천 푸르지오 써밋",
-    "m1_jeonse_pct": 0.77,
-    "y1_jeonse_pct": 2.41,
+    "m1_jeonse_pct": 0.45,
+    "y1_jeonse_pct": 2.89,
     "highways": [
       "제2경인고속도로",
       "과천봉담도시고속화도로"
@@ -55,11 +55,10 @@
     "bridges": [],
     "beginner_tip": "'경기도의 강남'으로 불리는 준강남 최상급지! 관악산·청계산 숲세권과 신축 재건축 3기 완료, GTX-C 정부과천청사역 호재로 서울 웬만한 구보다 시세가 높습니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.19%)",
+      "주간 전세 동반 강세 (+0.03%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -110,10 +109,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.05,
       99.05,
       99.59,
       99.88,
@@ -164,10 +163,10 @@
       101.66,
       101.66,
       101.66,
+      101.66,
       101.66
     ],
     "jeonse_series_52w": [
-      102.01,
       101.57,
       100.63,
       100.12,
@@ -218,7 +217,8 @@
       104.04,
       104.24,
       104.28,
-      104.48
+      104.48,
+      104.51
     ],
     "admin_dong_map": {
       "별양동": "원문동·별양동",
@@ -230,9 +230,9 @@
       {
         "name": "원문동·별양동",
         "sale_eok": 24.5,
-        "jeonse_eok": 11.49,
-        "jeonse_ratio": 46.9,
-        "gap_eok": 13.01,
+        "jeonse_eok": 11.45,
+        "jeonse_ratio": 46.7,
+        "gap_eok": 13.05,
         "commute": "강남 16분 · 사당 9분",
         "summary": "과천 푸르지오 써밋·래미안 슈르 핵심 신축 벨트",
         "complexes": [
@@ -244,12 +244,12 @@
             "year": 2020,
             "pre_completion": false,
             "sale_eok": 26.8,
-            "jeonse_eok": 12.6,
-            "jeonse_ratio": 47.0,
+            "jeonse_eok": 12.56,
+            "jeonse_ratio": 46.9,
             "station": "4호선 과천역 3분",
             "tag": "경기도 대장주",
             "note": "스카이라운지·과천 신축 시세 최고봉",
-            "gap_eok": 14.2
+            "gap_eok": 14.24
           },
           {
             "name": "과천 위버필드",
@@ -259,12 +259,12 @@
             "year": 2021,
             "pre_completion": false,
             "sale_eok": 24.5,
-            "jeonse_eok": 11.59,
-            "jeonse_ratio": 47.3,
+            "jeonse_eok": 11.55,
+            "jeonse_ratio": 47.1,
             "station": "4호선 정부과천청사 3분",
             "tag": "GTX-C 초역세권",
             "note": "2,128세대 대단지·관악산 뷰",
-            "gap_eok": 12.91
+            "gap_eok": 12.95
           },
           {
             "name": "래미안 슈르",
@@ -274,21 +274,21 @@
             "year": 2008,
             "pre_completion": false,
             "sale_eok": 20.5,
-            "jeonse_eok": 10.08,
-            "jeonse_ratio": 49.2,
+            "jeonse_eok": 10.04,
+            "jeonse_ratio": 49.0,
             "station": "4호선 정부과천청사 5분",
             "tag": "2,899세대 대단지",
             "note": "과천 실거래 기준점·쾌적한 평지",
-            "gap_eok": 10.42
+            "gap_eok": 10.46
           }
         ]
       },
       {
         "name": "갈현동(지식정보타운)",
         "sale_eok": 19.2,
-        "jeonse_eok": 9.27,
-        "jeonse_ratio": 48.3,
-        "gap_eok": 9.93,
+        "jeonse_eok": 9.24,
+        "jeonse_ratio": 48.1,
+        "gap_eok": 9.96,
         "commute": "강남 22분 · 인덕원 6분",
         "summary": "과천지식정보타운 신축 택지 + 4호선 신설역 예정",
         "complexes": [
@@ -300,20 +300,20 @@
             "year": 2022,
             "pre_completion": false,
             "sale_eok": 19.5,
-            "jeonse_eok": 9.47,
-            "jeonse_ratio": 48.6,
+            "jeonse_eok": 9.44,
+            "jeonse_ratio": 48.4,
             "station": "4호선 과천정보타운(예정)",
             "tag": "지정타 신축",
             "note": "대기업 IT사옥 직주근접 신도시",
-            "gap_eok": 10.03
+            "gap_eok": 10.06
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4335,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=과천시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4111700000": {
     "kb_code": "4111700000",
@@ -321,27 +321,27 @@
     "sido": "경기",
     "name": "수원시 영통구",
     "zone": "경기 남부",
-    "sale_eok": 11.33,
-    "jeonse_eok": 6.65,
+    "sale_eok": 11.31,
+    "jeonse_eok": 6.64,
     "jeonse_ratio": 58.7,
-    "gap_eok": 4.68,
-    "pyeong_man": 3460,
+    "gap_eok": 4.67,
+    "pyeong_man": 3454,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      9.51,
-      10.32,
-      16.19,
-      17.7
+      9.49,
+      10.3,
+      16.16,
+      17.67
     ],
-    "complex_min_eok": 9.51,
-    "complex_max_eok": 17.7,
-    "sale_idx": 124.17,
-    "jeonse_idx": 114.52,
-    "wow_sale_pct": 0.17,
-    "wow_jeonse_pct": 0.22,
-    "m1_sale_pct": 1.17,
-    "y1_sale_pct": 24.82,
+    "complex_min_eok": 9.49,
+    "complex_max_eok": 17.67,
+    "sale_idx": 124.45,
+    "jeonse_idx": 114.69,
+    "wow_sale_pct": 0.23,
+    "wow_jeonse_pct": 0.15,
+    "m1_sale_pct": 0.98,
+    "y1_sale_pct": 24.96,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -363,8 +363,8 @@
     "complex_count": 4,
     "top_dong": "이의동·원천동(광교)",
     "top_complex": "광교 중흥S클래스",
-    "m1_jeonse_pct": 0.74,
-    "y1_jeonse_pct": 14.93,
+    "m1_jeonse_pct": 0.68,
+    "y1_jeonse_pct": 14.99,
     "highways": [
       "영동고속도로",
       "용인서울고속도로"
@@ -372,14 +372,13 @@
     "bridges": [],
     "beginner_tip": "광교신도시(경기도청·광교호수공원·신분당선)와 삼성전자 수원사업장(매탄·망포·영통) 고소득 일자리가 결합된 경기 남부 핵심 주거지입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.17%)",
-      "최근 4주 매매 상승 (+1.17%)",
-      "주간 전세 동반 강세 (+0.22%)",
+      "주간 매매 상승 (+0.23%)",
+      "최근 4주 매매 상승 (+0.98%)",
+      "주간 전세 동반 강세 (+0.15%)",
       "단지·지역 참고 전세가율 하방 지지 (58.7%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -430,10 +429,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.47,
       99.59,
       99.75,
       99.87,
@@ -484,10 +483,10 @@
       123.25,
       123.46,
       123.95,
-      124.17
+      124.17,
+      124.45
     ],
     "jeonse_series_52w": [
-      99.64,
       99.74,
       99.82,
       99.89,
@@ -538,7 +537,8 @@
       113.91,
       114.01,
       114.27,
-      114.52
+      114.52,
+      114.69
     ],
     "admin_dong_map": {
       "영통1동": "망포동·영통동",
@@ -553,10 +553,10 @@
     "dongs": [
       {
         "name": "이의동·원천동(광교)",
-        "sale_eok": 15.38,
+        "sale_eok": 15.35,
         "jeonse_eok": 8.26,
-        "jeonse_ratio": 53.7,
-        "gap_eok": 7.12,
+        "jeonse_ratio": 53.8,
+        "gap_eok": 7.09,
         "commute": "강남 33분 · 판교 18분",
         "summary": "광교호수공원·신분당선 광교중앙역 경기 남부 최선호 신도시",
         "complexes": [
@@ -567,13 +567,13 @@
             "households": 2231,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 17.7,
-            "jeonse_eok": 9.27,
+            "sale_eok": 17.67,
+            "jeonse_eok": 9.26,
             "jeonse_ratio": 52.4,
             "station": "신분당 광교중앙 9분",
             "tag": "광교 호수뷰 대장",
             "note": "광교호수공원 영구 조망·어뮤즈스퀘어",
-            "gap_eok": 8.43
+            "gap_eok": 8.41
           },
           {
             "name": "자연앤힐스테이트",
@@ -582,22 +582,22 @@
             "households": 1764,
             "year": 2012,
             "pre_completion": false,
-            "sale_eok": 16.19,
+            "sale_eok": 16.16,
             "jeonse_eok": 8.66,
-            "jeonse_ratio": 53.5,
+            "jeonse_ratio": 53.6,
             "station": "신분당 광교중앙 3분",
             "tag": "초역세권 대장",
             "note": "갤러리아·경기도청·초품아 최강 입지",
-            "gap_eok": 7.53
+            "gap_eok": 7.5
           }
         ]
       },
       {
         "name": "망포동·영통동",
-        "sale_eok": 9.31,
+        "sale_eok": 9.29,
         "jeonse_eok": 5.84,
-        "jeonse_ratio": 62.7,
-        "gap_eok": 3.47,
+        "jeonse_ratio": 62.9,
+        "gap_eok": 3.45,
         "commute": "삼성전자 5분 · 판교 32분",
         "summary": "삼성디지털시티 도보권·영통 학원가·신축 대단지",
         "complexes": [
@@ -608,13 +608,13 @@
             "households": 1783,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 9.51,
+            "sale_eok": 9.49,
             "jeonse_eok": 5.94,
-            "jeonse_ratio": 62.5,
+            "jeonse_ratio": 62.6,
             "station": "수인분당 망포역 9분",
             "tag": "삼성 직주근접",
             "note": "망포 신축 브랜드 타운 핵심",
-            "gap_eok": 3.57
+            "gap_eok": 3.55
           },
           {
             "name": "힐스테이트 영통",
@@ -623,21 +623,21 @@
             "households": 2140,
             "year": 2017,
             "pre_completion": false,
-            "sale_eok": 10.32,
-            "jeonse_eok": 6.25,
+            "sale_eok": 10.3,
+            "jeonse_eok": 6.24,
             "jeonse_ratio": 60.6,
             "station": "수인분당 망포역 6분",
             "tag": "2,140세대 대장",
             "note": "망포역·이마트트레이더스 인접",
-            "gap_eok": 4.07
+            "gap_eok": 4.06
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2751,127.0569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 영통구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4117100000": {
     "kb_code": "4117100000",
@@ -657,15 +657,15 @@
     ],
     "complex_min_eok": 8.83,
     "complex_max_eok": 8.83,
-    "sale_idx": 110.27,
-    "jeonse_idx": 106.66,
-    "wow_sale_pct": 0.02,
-    "wow_jeonse_pct": 0.02,
+    "sale_idx": 110.4,
+    "jeonse_idx": 106.75,
+    "wow_sale_pct": 0.12,
+    "wow_jeonse_pct": 0.09,
     "m1_sale_pct": 0.37,
-    "y1_sale_pct": 10.71,
+    "y1_sale_pct": 10.73,
     "dd_2y_pct": 0.0,
-    "signal_score": 3,
-    "signal_label": "회복·실수요",
+    "signal_score": 5,
+    "signal_label": "상승·강세",
     "reg_status": "non_regulated",
     "speculative_zone": false,
     "adjusted_zone": false,
@@ -683,20 +683,21 @@
     "complex_count": 1,
     "top_dong": "안양동(덕천)",
     "top_complex": "래미안 안양 메가트리아",
-    "m1_jeonse_pct": 0.44,
-    "y1_jeonse_pct": 7.59,
+    "m1_jeonse_pct": 0.48,
+    "y1_jeonse_pct": 7.52,
     "highways": [
       "제2경인고속도로"
     ],
     "bridges": [],
     "beginner_tip": "1호선 안양·명학역과 월곶판교선(안양·만안역 예정) 호재, 래미안 안양 메가트리아가 중심입니다.",
     "signal_reasons": [
+      "주간 매매 상승 (+0.12%)",
       "최근 4주 매매 상승 (+0.37%)",
+      "주간 전세 동반 강세 (+0.09%)",
       "단지·지역 참고 전세가율 하방 지지 (61.6%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -747,10 +748,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.61,
       99.7,
       99.78,
       99.92,
@@ -801,10 +802,10 @@
       110.0,
       110.21,
       110.26,
-      110.27
+      110.27,
+      110.4
     ],
     "jeonse_series_52w": [
-      99.14,
       99.28,
       99.44,
       99.65,
@@ -855,7 +856,8 @@
       106.24,
       106.53,
       106.64,
-      106.66
+      106.66,
+      106.75
     ],
     "admin_dong_map": {
       "안양1동": "안양동(덕천)",
@@ -884,19 +886,19 @@
             "year": 2016,
             "pre_completion": false,
             "sale_eok": 8.83,
-            "jeonse_eok": 5.42,
-            "jeonse_ratio": 61.4,
+            "jeonse_eok": 5.43,
+            "jeonse_ratio": 61.5,
             "station": "1호선 안양역 9분",
             "tag": "4,250세대 대장",
             "note": "월판선 수혜·초품아 브랜드 매머드 단지",
-            "gap_eok": 3.41
+            "gap_eok": 3.4
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4039,126.9113,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 만안구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   }
 }

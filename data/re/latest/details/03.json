@@ -5,32 +5,32 @@
     "sido": "서울",
     "name": "강동구",
     "zone": "동남권",
-    "sale_eok": 15.18,
-    "jeonse_eok": 7.66,
-    "jeonse_ratio": 50.5,
-    "gap_eok": 7.52,
-    "pyeong_man": 4555,
+    "sale_eok": 15.15,
+    "jeonse_eok": 7.62,
+    "jeonse_ratio": 50.3,
+    "gap_eok": 7.53,
+    "pyeong_man": 4544,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      14.48,
-      16.78,
-      17.78,
-      18.38,
-      19.18,
-      24.47
+      14.45,
+      16.74,
+      17.74,
+      18.34,
+      19.13,
+      24.41
     ],
-    "complex_min_eok": 14.48,
-    "complex_max_eok": 24.47,
-    "sale_idx": 110.55,
-    "jeonse_idx": 113.44,
-    "wow_sale_pct": -0.16,
+    "complex_min_eok": 14.45,
+    "complex_max_eok": 24.41,
+    "sale_idx": 110.37,
+    "jeonse_idx": 113.46,
+    "wow_sale_pct": -0.15,
     "wow_jeonse_pct": 0.02,
-    "m1_sale_pct": -0.11,
-    "y1_sale_pct": 11.88,
-    "dd_2y_pct": -0.25,
-    "signal_score": 2,
-    "signal_label": "보합·관망",
+    "m1_sale_pct": -0.35,
+    "y1_sale_pct": 11.51,
+    "dd_2y_pct": -0.41,
+    "signal_score": 1,
+    "signal_label": "조정·눌림",
     "reg_status": "regulated",
     "speculative_zone": true,
     "adjusted_zone": true,
@@ -50,8 +50,8 @@
     "complex_count": 6,
     "top_dong": "둔촌동",
     "top_complex": "올림픽파크포레온",
-    "m1_jeonse_pct": 0.76,
-    "y1_jeonse_pct": 14.39,
+    "m1_jeonse_pct": 0.25,
+    "y1_jeonse_pct": 14.09,
     "highways": [
       "올림픽대로",
       "수도권제1순환고속도로",
@@ -66,11 +66,9 @@
     ],
     "beginner_tip": "강남4구이자 12,032세대 올림픽파크포레온(둔촌주공)과 고덕 신축 타운으로 '신축 갈아타기' 수요가 강합니다. 대단지 입주 물량 소화 후 전세가 흐름을 주목하세요.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.02%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -121,10 +119,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      98.81,
       98.99,
       99.23,
       99.61,
@@ -175,10 +173,10 @@
       110.77,
       110.83,
       110.73,
-      110.55
+      110.55,
+      110.37
     ],
     "jeonse_series_52w": [
-      99.17,
       99.44,
       99.56,
       99.75,
@@ -229,7 +227,8 @@
       113.17,
       113.35,
       113.41,
-      113.44
+      113.44,
+      113.46
     ],
     "admin_dong_map": {
       "명일1동": "명일동",
@@ -243,9 +242,9 @@
     "dongs": [
       {
         "name": "둔촌동",
-        "sale_eok": 22.77,
-        "jeonse_eok": 10.68,
-        "jeonse_ratio": 46.9,
+        "sale_eok": 22.72,
+        "jeonse_eok": 10.63,
+        "jeonse_ratio": 46.8,
         "gap_eok": 12.09,
         "commute": "강남 22분 · 잠실 12분",
         "summary": "올림픽파크포레온 1.2만 세대 신흥 대장지",
@@ -257,9 +256,9 @@
             "households": 12032,
             "year": 2024,
             "pre_completion": false,
-            "sale_eok": 24.47,
-            "jeonse_eok": 11.29,
-            "jeonse_ratio": 46.1,
+            "sale_eok": 24.41,
+            "jeonse_eok": 11.23,
+            "jeonse_ratio": 46.0,
             "station": "5·9호선 둔촌오륜·둔촌동",
             "tag": "1.2만 세대 대장",
             "note": "대한민국 최대 신축·강남4구 시세 선도",
@@ -272,22 +271,22 @@
             "households": 800,
             "year": 2010,
             "pre_completion": false,
-            "sale_eok": 14.48,
-            "jeonse_eok": 7.66,
-            "jeonse_ratio": 52.9,
+            "sale_eok": 14.45,
+            "jeonse_eok": 7.62,
+            "jeonse_ratio": 52.7,
             "station": "5호선 길동역 7분",
             "tag": "가성비 실거주",
             "note": "올림픽공원 생활권 합리적 가격대",
-            "gap_eok": 6.82
+            "gap_eok": 6.83
           }
         ]
       },
       {
         "name": "고덕동",
-        "sale_eok": 18.18,
-        "jeonse_eok": 8.87,
-        "jeonse_ratio": 48.8,
-        "gap_eok": 9.31,
+        "sale_eok": 18.14,
+        "jeonse_eok": 8.82,
+        "jeonse_ratio": 48.6,
+        "gap_eok": 9.32,
         "commute": "강남 30분 · 여의도 40분",
         "summary": "고덕그라시움·아르테온 쾌적한 신축 대단지 택지",
         "complexes": [
@@ -298,9 +297,9 @@
             "households": 4932,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 19.18,
-            "jeonse_eok": 9.27,
-            "jeonse_ratio": 48.3,
+            "sale_eok": 19.13,
+            "jeonse_eok": 9.22,
+            "jeonse_ratio": 48.2,
             "station": "5호선 상일동역 3분",
             "tag": "고덕 5천세대 대장",
             "note": "9호선 연장 호재·신축 대단지 커뮤니티",
@@ -313,21 +312,21 @@
             "households": 4066,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 18.38,
-            "jeonse_eok": 8.87,
-            "jeonse_ratio": 48.3,
+            "sale_eok": 18.34,
+            "jeonse_eok": 8.82,
+            "jeonse_ratio": 48.1,
             "station": "5호선 상일동역 2분",
             "tag": "초역세권 신축",
             "note": "고덕비즈밸리 직주근접 신축 대단지",
-            "gap_eok": 9.51
+            "gap_eok": 9.52
           }
         ]
       },
       {
         "name": "명일동",
-        "sale_eok": 16.48,
-        "jeonse_eok": 7.96,
-        "jeonse_ratio": 48.3,
+        "sale_eok": 16.44,
+        "jeonse_eok": 7.92,
+        "jeonse_ratio": 48.2,
         "gap_eok": 8.52,
         "commute": "강남 28분 · 잠실 16분",
         "summary": "강동 대표 학군(한영외고·배재고)과 5호선 역세권",
@@ -339,13 +338,13 @@
             "households": 1900,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 17.78,
-            "jeonse_eok": 8.67,
-            "jeonse_ratio": 48.8,
+            "sale_eok": 17.74,
+            "jeonse_eok": 8.62,
+            "jeonse_ratio": 48.6,
             "station": "5호선 명일역 2분",
             "tag": "초역세권 신축",
             "note": "명일역 초인접·학군 선호도 최상",
-            "gap_eok": 9.11
+            "gap_eok": 9.12
           },
           {
             "name": "삼익그린2차",
@@ -354,21 +353,21 @@
             "households": 2400,
             "year": 1983,
             "pre_completion": false,
-            "sale_eok": 16.78,
-            "jeonse_eok": 6.25,
+            "sale_eok": 16.74,
+            "jeonse_eok": 6.22,
             "jeonse_ratio": 37.2,
             "station": "5호선 명일역 5분",
             "tag": "대단지 재건축",
             "note": "명일동 재건축 대장 기대주",
-            "gap_eok": 10.53
+            "gap_eok": 10.52
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5505,127.1467,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강동구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4122000000": {
     "kb_code": "4122000000",
@@ -380,7 +379,7 @@
     "jeonse_eok": 3.53,
     "jeonse_ratio": 65.4,
     "gap_eok": 1.87,
-    "pyeong_man": 1612,
+    "pyeong_man": 1611,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
@@ -388,13 +387,13 @@
     ],
     "complex_min_eok": 7.0,
     "complex_max_eok": 7.0,
-    "sale_idx": 97.45,
-    "jeonse_idx": 104.42,
+    "sale_idx": 97.44,
+    "jeonse_idx": 104.59,
     "wow_sale_pct": -0.01,
-    "wow_jeonse_pct": 0.23,
-    "m1_sale_pct": -0.02,
-    "y1_sale_pct": -2.69,
-    "dd_2y_pct": -9.44,
+    "wow_jeonse_pct": 0.16,
+    "m1_sale_pct": -0.04,
+    "y1_sale_pct": -2.7,
+    "dd_2y_pct": -9.39,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "non_regulated",
@@ -416,7 +415,7 @@
     "top_dong": "고덕동(고덕신도시)·지제동",
     "top_complex": "고덕 자연앤자이",
     "m1_jeonse_pct": 0.78,
-    "y1_jeonse_pct": 4.41,
+    "y1_jeonse_pct": 4.61,
     "highways": [
       "경부고속도로",
       "평택제천고속도로"
@@ -424,11 +423,10 @@
     "bridges": [],
     "beginner_tip": "삼성전자 평택캠퍼스와 SRT·GTX-A/C 연장 추진 평택지제역이 핵심입니다. 다만 신규 입주 물량을 반드시 함께 점검하세요.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.23%)",
+      "주간 전세 동반 강세 (+0.16%)",
       "단지·지역 참고 전세가율 하방 지지 (65.4%)"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -479,10 +477,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      100.15,
       100.15,
       100.09,
       100.07,
@@ -533,10 +531,10 @@
       97.48,
       97.48,
       97.47,
-      97.45
+      97.45,
+      97.44
     ],
     "jeonse_series_52w": [
-      100.0,
       99.98,
       99.98,
       99.95,
@@ -587,7 +585,8 @@
       103.78,
       104.02,
       104.18,
-      104.42
+      104.42,
+      104.59
     ],
     "admin_dong_map": {
       "고덕동": "고덕동(고덕신도시)·지제동"
@@ -622,7 +621,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0157,126.9949,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=평택시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   }
 }

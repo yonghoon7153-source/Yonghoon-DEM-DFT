@@ -5,30 +5,30 @@
     "sido": "서울",
     "name": "관악구",
     "zone": "서남권",
-    "sale_eok": 10.65,
+    "sale_eok": 10.64,
     "jeonse_eok": 6.22,
-    "jeonse_ratio": 58.4,
-    "gap_eok": 4.43,
-    "pyeong_man": 3224,
+    "jeonse_ratio": 58.5,
+    "gap_eok": 4.42,
+    "pyeong_man": 3222,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
       10.24,
       10.44,
-      12.05,
+      12.04,
       12.65
     ],
     "complex_min_eok": 10.24,
     "complex_max_eok": 12.65,
-    "sale_idx": 114.78,
-    "jeonse_idx": 110.66,
-    "wow_sale_pct": 0.21,
-    "wow_jeonse_pct": 0.15,
-    "m1_sale_pct": 0.43,
-    "y1_sale_pct": 16.57,
+    "sale_idx": 114.81,
+    "jeonse_idx": 110.68,
+    "wow_sale_pct": 0.03,
+    "wow_jeonse_pct": 0.01,
+    "m1_sale_pct": 0.36,
+    "y1_sale_pct": 16.29,
     "dd_2y_pct": 0.0,
-    "signal_score": 5,
-    "signal_label": "상승·강세",
+    "signal_score": 3,
+    "signal_label": "회복·실수요",
     "reg_status": "regulated",
     "speculative_zone": true,
     "adjusted_zone": true,
@@ -47,22 +47,19 @@
     "complex_count": 4,
     "top_dong": "봉천동",
     "top_complex": "e편한세상 서울대입구",
-    "m1_jeonse_pct": 0.36,
-    "y1_jeonse_pct": 11.02,
+    "m1_jeonse_pct": 0.34,
+    "y1_jeonse_pct": 10.88,
     "highways": [
       "강남순환도시고속도로"
     ],
     "bridges": [],
     "beginner_tip": "2호선 봉천·서울대입구·신림역에서 강남역까지 15~20분 컷! 2030 직장인 실거주와 전세 수요가 서울에서 가장 활발한 구 중 하나입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.21%)",
-      "최근 4주 매매 상승 (+0.43%)",
-      "주간 전세 동반 강세 (+0.15%)",
-      "단지·지역 참고 전세가율 하방 지지 (58.4%)",
+      "최근 4주 매매 상승 (+0.36%)",
+      "단지·지역 참고 전세가율 하방 지지 (58.5%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -113,10 +110,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      98.46,
       98.72,
       99.14,
       99.66,
@@ -167,10 +164,10 @@
       114.4,
       114.51,
       114.53,
-      114.78
+      114.78,
+      114.81
     ],
     "jeonse_series_52w": [
-      99.68,
       99.82,
       99.9,
       99.94,
@@ -221,7 +218,8 @@
       110.3,
       110.41,
       110.5,
-      110.66
+      110.66,
+      110.68
     ],
     "admin_dong_map": {
       "보라매동": "봉천동",
@@ -249,10 +247,10 @@
     "dongs": [
       {
         "name": "봉천동",
-        "sale_eok": 11.55,
+        "sale_eok": 11.54,
         "jeonse_eok": 6.72,
         "jeonse_ratio": 58.2,
-        "gap_eok": 4.83,
+        "gap_eok": 4.82,
         "commute": "강남 18분 · 여의도 18분",
         "summary": "2호선 서울대입구·봉천역 대단지 밀집(e편한세상·관악푸르지오)",
         "complexes": [
@@ -264,12 +262,12 @@
             "year": 2019,
             "pre_completion": false,
             "sale_eok": 12.65,
-            "jeonse_eok": 7.23,
-            "jeonse_ratio": 57.2,
+            "jeonse_eok": 7.22,
+            "jeonse_ratio": 57.1,
             "station": "2호선 봉천역 6분",
             "tag": "관악 신축 대장",
             "note": "2호선 강남 출퇴근 최강 신축 대단지",
-            "gap_eok": 5.42
+            "gap_eok": 5.43
           },
           {
             "name": "관악 드림타운",
@@ -319,21 +317,21 @@
             "households": 997,
             "year": 2025,
             "pre_completion": false,
-            "sale_eok": 12.05,
+            "sale_eok": 12.04,
             "jeonse_eok": 6.92,
-            "jeonse_ratio": 57.4,
+            "jeonse_ratio": 57.5,
             "station": "2호선 봉천역 8분",
             "tag": "초신축",
             "note": "상도·봉천 생활권 신축 브랜드 단지",
-            "gap_eok": 5.13
+            "gap_eok": 5.12
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4670,126.9465,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=관악구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "1130500000": {
     "kb_code": "1130500000",
@@ -341,26 +339,26 @@
     "sido": "서울",
     "name": "강북구",
     "zone": "동북권",
-    "sale_eok": 8.94,
+    "sale_eok": 8.93,
     "jeonse_eok": 5.33,
-    "jeonse_ratio": 59.6,
-    "gap_eok": 3.61,
-    "pyeong_man": 2733,
+    "jeonse_ratio": 59.7,
+    "gap_eok": 3.6,
+    "pyeong_man": 2729,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      8.24,
-      10.55,
-      10.65
+      8.23,
+      10.53,
+      10.63
     ],
-    "complex_min_eok": 8.24,
-    "complex_max_eok": 10.65,
-    "sale_idx": 116.47,
-    "jeonse_idx": 118.97,
-    "wow_sale_pct": 0.01,
-    "wow_jeonse_pct": 0.03,
-    "m1_sale_pct": 0.47,
-    "y1_sale_pct": 16.84,
+    "complex_min_eok": 8.23,
+    "complex_max_eok": 10.63,
+    "sale_idx": 116.51,
+    "jeonse_idx": 119.07,
+    "wow_sale_pct": 0.03,
+    "wow_jeonse_pct": 0.09,
+    "m1_sale_pct": 0.33,
+    "y1_sale_pct": 16.8,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -382,21 +380,20 @@
     "complex_count": 3,
     "top_dong": "미아동",
     "top_complex": "꿈의숲 효성해링턴 플레이스",
-    "m1_jeonse_pct": 0.58,
-    "y1_jeonse_pct": 19.23,
+    "m1_jeonse_pct": 0.57,
+    "y1_jeonse_pct": 19.3,
     "highways": [
       "내부순환로"
     ],
     "bridges": [],
     "beginner_tip": "4호선 미아사거리역(도심 20분대)과 북서울꿈의숲 주변 신축이 서울 9억 이하 내 집 마련의 핵심 선택지입니다.",
     "signal_reasons": [
-      "최근 4주 매매 상승 (+0.47%)",
-      "주간 전세 동반 강세 (+0.03%)",
-      "단지·지역 참고 전세가율 하방 지지 (59.6%)",
+      "최근 4주 매매 상승 (+0.33%)",
+      "주간 전세 동반 강세 (+0.09%)",
+      "단지·지역 참고 전세가율 하방 지지 (59.7%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -447,10 +444,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.69,
       99.75,
       99.8,
       99.84,
@@ -501,10 +498,10 @@
       116.13,
       116.28,
       116.47,
-      116.47
+      116.47,
+      116.51
     ],
     "jeonse_series_52w": [
-      99.78,
       99.81,
       99.88,
       99.9,
@@ -555,7 +552,8 @@
       118.4,
       118.58,
       118.93,
-      118.97
+      118.97,
+      119.07
     ],
     "admin_dong_map": {
       "번1동": "번동·수유동",
@@ -573,10 +571,10 @@
     "dongs": [
       {
         "name": "미아동",
-        "sale_eok": 10.25,
+        "sale_eok": 10.23,
         "jeonse_eok": 6.03,
-        "jeonse_ratio": 58.8,
-        "gap_eok": 4.22,
+        "jeonse_ratio": 58.9,
+        "gap_eok": 4.2,
         "commute": "광화문 20분 · 혜화 12분",
         "summary": "미아뉴타운(SK북한산시티·래미안트리베라) 대단지 밀집",
         "complexes": [
@@ -587,13 +585,13 @@
             "households": 1028,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 10.65,
+            "sale_eok": 10.63,
             "jeonse_eok": 6.24,
-            "jeonse_ratio": 58.6,
+            "jeonse_ratio": 58.7,
             "station": "4호선 미아사거리 9분",
             "tag": "강북 신축 대장",
             "note": "북서울꿈의숲 바로 앞 쾌적 신축",
-            "gap_eok": 4.41
+            "gap_eok": 4.39
           },
           {
             "name": "SK 북한산시티",
@@ -602,22 +600,22 @@
             "households": 3830,
             "year": 2004,
             "pre_completion": false,
-            "sale_eok": 8.24,
+            "sale_eok": 8.23,
             "jeonse_eok": 4.93,
-            "jeonse_ratio": 59.8,
+            "jeonse_ratio": 59.9,
             "station": "우이신설 솔샘역 3분",
             "tag": "3,830세대 가성비",
             "note": "서울 8억대 초역세권 매머드 대단지",
-            "gap_eok": 3.31
+            "gap_eok": 3.3
           }
         ]
       },
       {
         "name": "번동·수유동",
-        "sale_eok": 8.44,
+        "sale_eok": 8.43,
         "jeonse_eok": 5.03,
-        "jeonse_ratio": 59.6,
-        "gap_eok": 3.41,
+        "jeonse_ratio": 59.7,
+        "gap_eok": 3.4,
         "commute": "광화문 24분 · 창동 8분",
         "summary": "북서울꿈의숲 인접·4호선 수유역 상권",
         "complexes": [
@@ -628,21 +626,21 @@
             "households": 497,
             "year": 2025,
             "pre_completion": false,
-            "sale_eok": 10.55,
+            "sale_eok": 10.53,
             "jeonse_eok": 6.03,
-            "jeonse_ratio": 57.2,
+            "jeonse_ratio": 57.3,
             "station": "우이신설 삼양사거리 3분",
             "tag": "초신축",
             "note": "신축 브랜드 희소성·4호선 인접",
-            "gap_eok": 4.52
+            "gap_eok": 4.5
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6438,127.0111,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강북구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4117300000": {
     "kb_code": "4117300000",
@@ -650,27 +648,27 @@
     "sido": "경기",
     "name": "안양시 동안구",
     "zone": "경기 서남",
-    "sale_eok": 10.71,
+    "sale_eok": 10.68,
     "jeonse_eok": 6.43,
-    "jeonse_ratio": 60.0,
-    "gap_eok": 4.28,
-    "pyeong_man": 3282,
+    "jeonse_ratio": 60.2,
+    "gap_eok": 4.25,
+    "pyeong_man": 3274,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      9.7,
-      11.31,
-      11.92,
-      12.32
+      9.67,
+      11.28,
+      11.89,
+      12.29
     ],
-    "complex_min_eok": 9.7,
-    "complex_max_eok": 12.32,
-    "sale_idx": 121.42,
-    "jeonse_idx": 108.99,
-    "wow_sale_pct": 0.17,
-    "wow_jeonse_pct": 0.08,
-    "m1_sale_pct": 1.0,
-    "y1_sale_pct": 23.14,
+    "complex_min_eok": 9.67,
+    "complex_max_eok": 12.29,
+    "sale_idx": 121.53,
+    "jeonse_idx": 109.05,
+    "wow_sale_pct": 0.09,
+    "wow_jeonse_pct": 0.06,
+    "m1_sale_pct": 0.74,
+    "y1_sale_pct": 23.0,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -691,8 +689,8 @@
     "complex_count": 4,
     "top_dong": "평촌동·호계동",
     "top_complex": "평촌 더샵 아이파크",
-    "m1_jeonse_pct": 0.44,
-    "y1_jeonse_pct": 10.65,
+    "m1_jeonse_pct": 0.43,
+    "y1_jeonse_pct": 10.61,
     "highways": [
       "수도권제1순환고속도로",
       "제2경인고속도로"
@@ -700,14 +698,13 @@
     "bridges": [],
     "beginner_tip": "평촌 학원가(수도권 남부 2대 학군) + 인덕원 쿼드러플 역세권(4호선·GTX-C·월판선·인동선) + 평촌 1기 신도시 선도지구 호재가 집중된 곳입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.17%)",
-      "최근 4주 매매 상승 (+1.00%)",
-      "주간 전세 동반 강세 (+0.08%)",
-      "단지·지역 참고 전세가율 하방 지지 (60.0%)",
+      "주간 매매 상승 (+0.09%)",
+      "최근 4주 매매 상승 (+0.74%)",
+      "주간 전세 동반 강세 (+0.06%)",
+      "단지·지역 참고 전세가율 하방 지지 (60.2%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -758,10 +755,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      98.6,
       98.8,
       98.9,
       99.47,
@@ -812,10 +809,10 @@
       120.63,
       120.88,
       121.21,
-      121.42
+      121.42,
+      121.53
     ],
     "jeonse_series_52w": [
-      98.5,
       98.59,
       98.9,
       99.44,
@@ -866,7 +863,8 @@
       108.58,
       108.65,
       108.9,
-      108.99
+      108.99,
+      109.05
     ],
     "admin_dong_map": {
       "관양동": "관양동(인덕원)",
@@ -880,10 +878,10 @@
     "dongs": [
       {
         "name": "평촌동·호계동",
-        "sale_eok": 11.51,
+        "sale_eok": 11.48,
         "jeonse_eok": 6.83,
-        "jeonse_ratio": 59.3,
-        "gap_eok": 4.68,
+        "jeonse_ratio": 59.5,
+        "gap_eok": 4.65,
         "commute": "강남 26분 · 과천 7분",
         "summary": "평촌 학원가 + 4호선 범계/평촌역 + 선도지구 꿈마을",
         "complexes": [
@@ -894,13 +892,13 @@
             "households": 1174,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 11.92,
+            "sale_eok": 11.89,
             "jeonse_eok": 7.03,
-            "jeonse_ratio": 59.0,
+            "jeonse_ratio": 59.1,
             "station": "4호선 범계역 10분",
             "tag": "평촌 신축 대장",
             "note": "평촌 학원가 도보권 신축 대단지",
-            "gap_eok": 4.89
+            "gap_eok": 4.86
           },
           {
             "name": "꿈마을 라이프",
@@ -909,22 +907,22 @@
             "households": 760,
             "year": 1992,
             "pre_completion": false,
-            "sale_eok": 11.31,
+            "sale_eok": 11.28,
             "jeonse_eok": 6.03,
-            "jeonse_ratio": 53.3,
+            "jeonse_ratio": 53.5,
             "station": "4호선 평촌역 8분",
             "tag": "1기신도시 선도지구",
             "note": "평촌 학원가 최인접 재건축 선도지구",
-            "gap_eok": 5.28
+            "gap_eok": 5.25
           }
         ]
       },
       {
         "name": "관양동(인덕원)",
-        "sale_eok": 11.51,
+        "sale_eok": 11.48,
         "jeonse_eok": 6.73,
-        "jeonse_ratio": 58.5,
-        "gap_eok": 4.78,
+        "jeonse_ratio": 58.6,
+        "gap_eok": 4.75,
         "commute": "강남 22분 · 판교 12분(월판선 예정)",
         "summary": "인덕원역 4중 환승(4호선·GTX-C·월판선·인동선) 수혜",
         "complexes": [
@@ -935,13 +933,13 @@
             "households": 1459,
             "year": 2016,
             "pre_completion": false,
-            "sale_eok": 12.32,
+            "sale_eok": 12.29,
             "jeonse_eok": 7.03,
-            "jeonse_ratio": 57.1,
+            "jeonse_ratio": 57.2,
             "station": "4호선 평촌역 6분",
             "tag": "관양 대표 준신축",
             "note": "관양동 평지 브랜드 대단지·인덕원 생활권",
-            "gap_eok": 5.29
+            "gap_eok": 5.26
           },
           {
             "name": "인덕원 마을 삼성",
@@ -950,21 +948,21 @@
             "households": 814,
             "year": 1998,
             "pre_completion": false,
-            "sale_eok": 9.7,
-            "jeonse_eok": 5.83,
-            "jeonse_ratio": 60.1,
+            "sale_eok": 9.67,
+            "jeonse_eok": 5.82,
+            "jeonse_ratio": 60.2,
             "station": "4호선 인덕원역 7분",
             "tag": "인덕원 역세권",
             "note": "4호선·GTX-C·월판선 환승 수혜 실거주",
-            "gap_eok": 3.87
+            "gap_eok": 3.85
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4008,126.9556,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 동안구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4128500000": {
     "kb_code": "4128500000",
@@ -972,26 +970,26 @@
     "sido": "경기",
     "name": "고양시 일산동구",
     "zone": "경기 서북",
-    "sale_eok": 8.37,
+    "sale_eok": 8.38,
     "jeonse_eok": 5.13,
-    "jeonse_ratio": 61.3,
-    "gap_eok": 3.24,
-    "pyeong_man": 2582,
+    "jeonse_ratio": 61.2,
+    "gap_eok": 3.25,
+    "pyeong_man": 2583,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      8.57,
-      12.16
+      8.58,
+      12.17
     ],
-    "complex_min_eok": 8.57,
-    "complex_max_eok": 12.16,
-    "sale_idx": 97.25,
-    "jeonse_idx": 102.83,
-    "wow_sale_pct": -0.04,
-    "wow_jeonse_pct": 0.17,
-    "m1_sale_pct": -0.32,
-    "y1_sale_pct": -2.82,
-    "dd_2y_pct": -3.98,
+    "complex_min_eok": 8.58,
+    "complex_max_eok": 12.17,
+    "sale_idx": 97.13,
+    "jeonse_idx": 102.94,
+    "wow_sale_pct": -0.13,
+    "wow_jeonse_pct": 0.11,
+    "m1_sale_pct": -0.27,
+    "y1_sale_pct": -2.93,
+    "dd_2y_pct": -4.11,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "non_regulated",
@@ -1014,7 +1012,7 @@
     "top_dong": "장항동·마두동",
     "top_complex": "킨텍스 원시티",
     "m1_jeonse_pct": 0.62,
-    "y1_jeonse_pct": 2.8,
+    "y1_jeonse_pct": 2.91,
     "highways": [
       "자유로",
       "수도권제1순환고속도로"
@@ -1024,11 +1022,10 @@
     ],
     "beginner_tip": "일산호수공원·정발산 쾌적한 녹지 환경과 GTX-A 킨텍스/대곡역 개통(서울역 16분!) + 1기 신도시 백송·강촌 선도지구 재건축이 핵심 변수입니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.17%)",
-      "단지·지역 참고 전세가율 하방 지지 (61.3%)"
+      "주간 전세 동반 강세 (+0.11%)",
+      "단지·지역 참고 전세가율 하방 지지 (61.2%)"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -1079,10 +1076,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      100.07,
       100.05,
       100.02,
       100.01,
@@ -1133,10 +1130,10 @@
       97.39,
       97.31,
       97.29,
-      97.25
+      97.25,
+      97.13
     ],
     "jeonse_series_52w": [
-      100.03,
       100.03,
       100.02,
       100.02,
@@ -1187,7 +1184,8 @@
       102.31,
       102.41,
       102.65,
-      102.83
+      102.83,
+      102.94
     ],
     "admin_dong_map": {
       "마두1동": "장항동·마두동",
@@ -1212,13 +1210,13 @@
             "households": 2038,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 12.16,
+            "sale_eok": 12.17,
             "jeonse_eok": 6.84,
             "jeonse_ratio": 56.2,
             "station": "GTX-A 킨텍스역 6분",
             "tag": "일산 신축 대장",
             "note": "GTX-A 초수혜·호수공원 인접 랜드마크",
-            "gap_eok": 5.32
+            "gap_eok": 5.33
           },
           {
             "name": "강촌마을 동아",
@@ -1227,21 +1225,21 @@
             "households": 740,
             "year": 1993,
             "pre_completion": false,
-            "sale_eok": 8.57,
+            "sale_eok": 8.58,
             "jeonse_eok": 5.03,
-            "jeonse_ratio": 58.7,
+            "jeonse_ratio": 58.6,
             "station": "3호선 마두역 4분",
             "tag": "1기신도시 선도지구",
             "note": "일산 재건축 선도지구 핵심 통합구역",
-            "gap_eok": 3.54
+            "gap_eok": 3.55
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6796,126.7977,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 일산동구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4131000000": {
     "kb_code": "4131000000",
@@ -1249,25 +1247,25 @@
     "sido": "경기",
     "name": "구리시",
     "zone": "경기 동북",
-    "sale_eok": 9.49,
+    "sale_eok": 9.46,
     "jeonse_eok": 5.72,
-    "jeonse_ratio": 60.3,
-    "gap_eok": 3.77,
-    "pyeong_man": 2906,
+    "jeonse_ratio": 60.5,
+    "gap_eok": 3.74,
+    "pyeong_man": 2900,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      10.7,
-      11.1
+      10.67,
+      11.07
     ],
-    "complex_min_eok": 10.7,
-    "complex_max_eok": 11.1,
-    "sale_idx": 117.66,
-    "jeonse_idx": 113.01,
-    "wow_sale_pct": 0.18,
-    "wow_jeonse_pct": 0.07,
-    "m1_sale_pct": 0.92,
-    "y1_sale_pct": 18.29,
+    "complex_min_eok": 10.67,
+    "complex_max_eok": 11.07,
+    "sale_idx": 117.73,
+    "jeonse_idx": 113.1,
+    "wow_sale_pct": 0.06,
+    "wow_jeonse_pct": 0.09,
+    "m1_sale_pct": 0.68,
+    "y1_sale_pct": 18.24,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1289,8 +1287,8 @@
     "complex_count": 2,
     "top_dong": "수택동·교문동(갈매)",
     "top_complex": "e편한세상 인창 어반포레",
-    "m1_jeonse_pct": 0.43,
-    "y1_jeonse_pct": 14.1,
+    "m1_jeonse_pct": 0.35,
+    "y1_jeonse_pct": 14.14,
     "highways": [
       "강변북로",
       "수도권제1순환고속도로",
@@ -1302,14 +1300,13 @@
     ],
     "beginner_tip": "8호선 별내선(구리·장자호수공원·동구릉역) 개통으로 잠실역까지 15~20분대 직결! 강변북로 초입 한강변 준서울 입지입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.18%)",
-      "최근 4주 매매 상승 (+0.92%)",
-      "주간 전세 동반 강세 (+0.07%)",
-      "단지·지역 참고 전세가율 하방 지지 (60.3%)",
+      "주간 매매 상승 (+0.06%)",
+      "최근 4주 매매 상승 (+0.68%)",
+      "주간 전세 동반 강세 (+0.09%)",
+      "단지·지역 참고 전세가율 하방 지지 (60.5%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -1360,10 +1357,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.47,
       99.57,
       99.6,
       99.88,
@@ -1414,10 +1411,10 @@
       116.93,
       117.17,
       117.46,
-      117.66
+      117.66,
+      117.73
     ],
     "jeonse_series_52w": [
-      99.05,
       99.09,
       99.38,
       99.74,
@@ -1468,7 +1465,8 @@
       112.71,
       112.77,
       112.93,
-      113.01
+      113.01,
+      113.1
     ],
     "admin_dong_map": {
       "교문1동": "수택동·교문동(갈매)",
@@ -1481,10 +1479,10 @@
     "dongs": [
       {
         "name": "수택동·교문동(갈매)",
-        "sale_eok": 10.09,
-        "jeonse_eok": 6.03,
+        "sale_eok": 10.07,
+        "jeonse_eok": 6.02,
         "jeonse_ratio": 59.8,
-        "gap_eok": 4.06,
+        "gap_eok": 4.05,
         "commute": "잠실 16분(8호선) · 강남 26분",
         "summary": "8호선 구리역·장자호수공원역 잠실 초인접 신축",
         "complexes": [
@@ -1495,13 +1493,13 @@
             "households": 632,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 10.7,
-            "jeonse_eok": 6.23,
-            "jeonse_ratio": 58.2,
+            "sale_eok": 10.67,
+            "jeonse_eok": 6.22,
+            "jeonse_ratio": 58.3,
             "station": "8·경의 구리역 5분",
             "tag": "8호선 환승 신축",
             "note": "잠실 16분 직통·롯데백화점 인접",
-            "gap_eok": 4.47
+            "gap_eok": 4.45
           },
           {
             "name": "힐스테이트 구리역",
@@ -1510,21 +1508,21 @@
             "households": 565,
             "year": 2024,
             "pre_completion": false,
-            "sale_eok": 11.1,
-            "jeonse_eok": 6.43,
-            "jeonse_ratio": 57.9,
+            "sale_eok": 11.07,
+            "jeonse_eok": 6.42,
+            "jeonse_ratio": 58.0,
             "station": "8·경의 구리역 6분",
             "tag": "초신축",
             "note": "구리역 더블역세권 최신 브랜드 단지",
-            "gap_eok": 4.67
+            "gap_eok": 4.65
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5996,127.1314,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구리시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4148000000": {
     "kb_code": "4148000000",
@@ -1545,13 +1543,13 @@
     ],
     "complex_min_eok": 7.99,
     "complex_max_eok": 8.59,
-    "sale_idx": 98.36,
-    "jeonse_idx": 102.95,
+    "sale_idx": 98.34,
+    "jeonse_idx": 103.01,
     "wow_sale_pct": -0.02,
-    "wow_jeonse_pct": 0.04,
-    "m1_sale_pct": -0.11,
-    "y1_sale_pct": -1.94,
-    "dd_2y_pct": -4.88,
+    "wow_jeonse_pct": 0.06,
+    "m1_sale_pct": -0.09,
+    "y1_sale_pct": -1.83,
+    "dd_2y_pct": -4.86,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "non_regulated",
@@ -1572,8 +1570,8 @@
     "complex_count": 2,
     "top_dong": "동패동·목동동(운정)",
     "top_complex": "운정신도시 아이파크",
-    "m1_jeonse_pct": 0.19,
-    "y1_jeonse_pct": 3.01,
+    "m1_jeonse_pct": 0.22,
+    "y1_jeonse_pct": 3.05,
     "highways": [
       "자유로",
       "서울문산고속도로"
@@ -1581,11 +1579,10 @@
     "bridges": [],
     "beginner_tip": "GTX-A 운정중앙역 개통으로 서울역까지 22분 컷! 운정신도시 초역세권 대단지가 경기 서북부 시세를 선도합니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.04%)",
+      "주간 전세 동반 강세 (+0.06%)",
       "단지·지역 참고 전세가율 하방 지지 (63.2%)"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -1636,10 +1633,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      100.31,
       100.17,
       100.15,
       100.11,
@@ -1690,10 +1687,10 @@
       98.43,
       98.38,
       98.38,
-      98.36
+      98.36,
+      98.34
     ],
     "jeonse_series_52w": [
-      99.94,
       99.96,
       99.96,
       100.0,
@@ -1744,7 +1741,8 @@
       102.78,
       102.83,
       102.91,
-      102.95
+      102.95,
+      103.01
     ],
     "admin_dong_map": {
       "운정3동": "동패동·목동동(운정)"
@@ -1794,8 +1792,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8556,126.8098,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=파주시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4111300000": {
     "kb_code": "4111300000",
@@ -1803,24 +1801,24 @@
     "sido": "경기",
     "name": "수원시 권선구",
     "zone": "경기 남부",
-    "sale_eok": 6.46,
-    "jeonse_eok": 4.33,
+    "sale_eok": 6.45,
+    "jeonse_eok": 4.32,
     "jeonse_ratio": 67.0,
     "gap_eok": 2.13,
-    "pyeong_man": 1927,
+    "pyeong_man": 1924,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      7.67
+      7.66
     ],
-    "complex_min_eok": 7.67,
-    "complex_max_eok": 7.67,
-    "sale_idx": 113.43,
-    "jeonse_idx": 111.88,
-    "wow_sale_pct": 0.08,
-    "wow_jeonse_pct": 0.05,
-    "m1_sale_pct": 0.89,
-    "y1_sale_pct": 13.87,
+    "complex_min_eok": 7.66,
+    "complex_max_eok": 7.66,
+    "sale_idx": 113.63,
+    "jeonse_idx": 111.99,
+    "wow_sale_pct": 0.18,
+    "wow_jeonse_pct": 0.1,
+    "m1_sale_pct": 0.74,
+    "y1_sale_pct": 13.93,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1842,7 +1840,7 @@
     "complex_count": 1,
     "top_dong": "호매실동·권선동",
     "top_complex": "수원 아이파크 시티 7단지",
-    "m1_jeonse_pct": 0.66,
+    "m1_jeonse_pct": 0.38,
     "y1_jeonse_pct": 12.45,
     "highways": [
       "과천봉담로"
@@ -1850,14 +1848,13 @@
     "bridges": [],
     "beginner_tip": "수원역 GTX-C 예정 수혜와 호매실 신분당선 연장 기대, 6억대 신축 대단지가 포진해 있습니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.08%)",
-      "최근 4주 매매 상승 (+0.89%)",
-      "주간 전세 동반 강세 (+0.05%)",
+      "주간 매매 상승 (+0.18%)",
+      "최근 4주 매매 상승 (+0.74%)",
+      "주간 전세 동반 강세 (+0.10%)",
       "단지·지역 참고 전세가율 하방 지지 (67.0%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -1908,10 +1905,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.62,
       99.74,
       99.82,
       99.96,
@@ -1962,10 +1959,10 @@
       112.8,
       113.12,
       113.34,
-      113.43
+      113.43,
+      113.63
     ],
     "jeonse_series_52w": [
-      99.49,
       99.6,
       99.78,
       99.92,
@@ -2016,7 +2013,8 @@
       111.57,
       111.65,
       111.82,
-      111.88
+      111.88,
+      111.99
     ],
     "admin_dong_map": {
       "호매실동": "호매실동·권선동",
@@ -2026,9 +2024,9 @@
     "dongs": [
       {
         "name": "호매실동·권선동",
-        "sale_eok": 7.06,
-        "jeonse_eok": 4.63,
-        "jeonse_ratio": 65.6,
+        "sale_eok": 7.05,
+        "jeonse_eok": 4.62,
+        "jeonse_ratio": 65.5,
         "gap_eok": 2.43,
         "commute": "수원역 12분 · 사당 38분",
         "summary": "호매실 택지지구·권선 아이파크시티",
@@ -2040,9 +2038,9 @@
             "households": 1596,
             "year": 2016,
             "pre_completion": false,
-            "sale_eok": 7.67,
-            "jeonse_eok": 4.93,
-            "jeonse_ratio": 64.3,
+            "sale_eok": 7.66,
+            "jeonse_eok": 4.92,
+            "jeonse_ratio": 64.2,
             "station": "1호선 세류역 10분",
             "tag": "미니신도시 대단지",
             "note": "장다리천·권선 대표 브랜드 타운",
@@ -2053,8 +2051,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2607,126.9795,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 권선구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4127300000": {
     "kb_code": "4127300000",
@@ -2063,9 +2061,9 @@
     "name": "안산시 단원구",
     "zone": "경기 서남",
     "sale_eok": 6.5,
-    "jeonse_eok": 4.3,
-    "jeonse_ratio": 66.2,
-    "gap_eok": 2.2,
+    "jeonse_eok": 4.31,
+    "jeonse_ratio": 66.3,
+    "gap_eok": 2.19,
     "pyeong_man": 1940,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
@@ -2074,13 +2072,13 @@
     ],
     "complex_min_eok": 8.2,
     "complex_max_eok": 8.2,
-    "sale_idx": 101.89,
-    "jeonse_idx": 103.59,
-    "wow_sale_pct": -0.0,
+    "sale_idx": 101.91,
+    "jeonse_idx": 103.66,
+    "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.06,
     "m1_sale_pct": 0.01,
-    "y1_sale_pct": 2.04,
-    "dd_2y_pct": -0.02,
+    "y1_sale_pct": 2.03,
+    "dd_2y_pct": 0.0,
     "signal_score": 3,
     "signal_label": "회복·실수요",
     "reg_status": "non_regulated",
@@ -2102,8 +2100,8 @@
     "complex_count": 1,
     "top_dong": "고잔동·초지동",
     "top_complex": "안산 센트럴 푸르지오",
-    "m1_jeonse_pct": 0.11,
-    "y1_jeonse_pct": 3.74,
+    "m1_jeonse_pct": 0.14,
+    "y1_jeonse_pct": 3.77,
     "highways": [
       "영동고속도로",
       "서해안고속도로"
@@ -2112,11 +2110,10 @@
     "beginner_tip": "4호선·신안산선(예정) 중앙역과 고잔 신도시 재건축 신축이 안산 시세를 이끕니다.",
     "signal_reasons": [
       "주간 전세 동반 강세 (+0.06%)",
-      "단지·지역 참고 전세가율 하방 지지 (66.2%)",
+      "단지·지역 참고 전세가율 하방 지지 (66.3%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -2167,10 +2164,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.85,
       99.89,
       99.91,
       99.96,
@@ -2221,10 +2218,10 @@
       101.9,
       101.89,
       101.89,
-      101.89
+      101.89,
+      101.91
     ],
     "jeonse_series_52w": [
-      99.86,
       99.9,
       99.97,
       100.0,
@@ -2275,7 +2272,8 @@
       103.52,
       103.53,
       103.53,
-      103.59
+      103.59,
+      103.66
     ],
     "admin_dong_map": {
       "고잔동": "고잔동·초지동",
@@ -2312,8 +2310,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3219,126.7899,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안산시 단원구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4115000000": {
     "kb_code": "4115000000",
@@ -2322,25 +2320,25 @@
     "name": "의정부시",
     "zone": "경기 북부",
     "sale_eok": 5.81,
-    "jeonse_eok": 3.92,
-    "jeonse_ratio": 67.5,
-    "gap_eok": 1.89,
-    "pyeong_man": 1735,
+    "jeonse_eok": 3.91,
+    "jeonse_ratio": 67.3,
+    "gap_eok": 1.9,
+    "pyeong_man": 1734,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      7.62
+      7.61
     ],
-    "complex_min_eok": 7.62,
-    "complex_max_eok": 7.62,
-    "sale_idx": 101.21,
-    "jeonse_idx": 105.21,
-    "wow_sale_pct": 0.05,
-    "wow_jeonse_pct": 0.11,
-    "m1_sale_pct": 0.23,
-    "y1_sale_pct": 1.27,
-    "dd_2y_pct": 0.0,
-    "signal_score": 5,
+    "complex_min_eok": 7.61,
+    "complex_max_eok": 7.61,
+    "sale_idx": 101.2,
+    "jeonse_idx": 105.24,
+    "wow_sale_pct": -0.02,
+    "wow_jeonse_pct": 0.03,
+    "m1_sale_pct": 0.16,
+    "y1_sale_pct": 1.25,
+    "dd_2y_pct": -0.02,
+    "signal_score": 4,
     "signal_label": "상승·강세",
     "reg_status": "non_regulated",
     "speculative_zone": false,
@@ -2361,8 +2359,8 @@
     "complex_count": 1,
     "top_dong": "의정부동·민락동",
     "top_complex": "의정부역 센트럴자이&위브캐슬",
-    "m1_jeonse_pct": 0.5,
-    "y1_jeonse_pct": 5.47,
+    "m1_jeonse_pct": 0.34,
+    "y1_jeonse_pct": 5.4,
     "highways": [
       "수도권제1순환고속도로",
       "동부간선도로"
@@ -2370,14 +2368,12 @@
     "bridges": [],
     "beginner_tip": "의정부역 GTX-C 정차 확정과 7호선 연장(탑석·민락) 기대, 5~6억대 서울 북부 출퇴근지입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.05%)",
-      "최근 4주 매매 상승 (+0.23%)",
-      "주간 전세 동반 강세 (+0.11%)",
-      "단지·지역 참고 전세가율 하방 지지 (67.5%)",
+      "최근 4주 매매 상승 (+0.16%)",
+      "주간 전세 동반 강세 (+0.03%)",
+      "단지·지역 참고 전세가율 하방 지지 (67.3%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -2428,10 +2424,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.94,
       99.95,
       99.97,
       99.99,
@@ -2482,10 +2478,10 @@
       101.04,
       101.13,
       101.16,
-      101.21
+      101.21,
+      101.2
     ],
     "jeonse_series_52w": [
-      99.75,
       99.85,
       99.88,
       99.9,
@@ -2536,7 +2532,8 @@
       104.89,
       105.02,
       105.1,
-      105.21
+      105.21,
+      105.24
     ],
     "admin_dong_map": {
       "의정부2동": "의정부동·민락동",
@@ -2545,9 +2542,9 @@
     "dongs": [
       {
         "name": "의정부동·민락동",
-        "sale_eok": 6.62,
-        "jeonse_eok": 4.32,
-        "jeonse_ratio": 65.3,
+        "sale_eok": 6.61,
+        "jeonse_eok": 4.31,
+        "jeonse_ratio": 65.2,
         "gap_eok": 2.3,
         "commute": "창동 14분 · 강남(GTX-C 예정)",
         "summary": "의정부역 초고층 신축 + 민락2지구 택지",
@@ -2559,20 +2556,20 @@
             "households": 2473,
             "year": 2022,
             "pre_completion": false,
-            "sale_eok": 7.62,
+            "sale_eok": 7.61,
             "jeonse_eok": 4.72,
-            "jeonse_ratio": 61.9,
+            "jeonse_ratio": 62.0,
             "station": "1호선 의정부역 6분",
             "tag": "의정부 신축 대장",
             "note": "GTX-C 의정부역 도보권 2,473세대",
-            "gap_eok": 2.9
+            "gap_eok": 2.89
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.7363,127.0683,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의정부시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   }
 }

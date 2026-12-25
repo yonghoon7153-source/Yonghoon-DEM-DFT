@@ -1,0 +1,153 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2026-12-25 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [137, 123],
+      "text": "은마 30억 깨지고\n잠실도 40억 뚝!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [317, 126],
+      "text": "강남 재건축이?\n드디어 기회인가?!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [523, 123],
+      "text": "25억 초과 집은\n주담대 최대 2억!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [704, 125],
+      "text": "현금 27억을\n어디서 구해?!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [135, 504],
+      "text": "집값은 4주째 하락\n전세수급 110.6!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [316, 504],
+      "text": "살 엄두 안 나니\n전세로 몰리네…",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [522, 504],
+      "text": "서울 평균 16.42억\n노도강·경기 보자!",
+      "font_size": 21,
+      "min_size": 16,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [704, 503],
+      "text": "경기 6.46억이야\n15억↓ 한도 6억!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [137, 888],
+      "text": "DSR 3.0%p엔\n5년 주기형 추천!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [319, 887],
+      "text": "변동형보다 금리\n부담이 확 준다며?",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [520, 888],
+      "text": "성탄절엔 일단\n예산부터 꽉 잡자!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [703, 885],
+      "text": "무리는 금물! 한도\n맞는 동네 임장 고!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [215, 269],
+      "text": "은마 76㎡\n29.55억↓",
+      "weight": "bold",
+      "ink_rgba": [200, 75, 49, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    },
+    {
+      "seed": [603, 271],
+      "text": "25억 초과\n한도 2억",
+      "weight": "bold",
+      "ink_rgba": [200, 75, 49, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    },
+    {
+      "seed": [215, 651],
+      "text": "매매 100.8\n전세 110.6↑",
+      "weight": "bold",
+      "ink_rgba": [39, 60, 88, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    }
+  ],
+  "screens": []
+}

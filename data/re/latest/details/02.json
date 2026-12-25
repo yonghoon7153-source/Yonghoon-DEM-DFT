@@ -5,33 +5,33 @@
     "sido": "서울",
     "name": "송파구",
     "zone": "동남권",
-    "sale_eok": 22.6,
-    "jeonse_eok": 10.64,
-    "jeonse_ratio": 47.1,
-    "gap_eok": 11.96,
-    "pyeong_man": 6791,
+    "sale_eok": 22.56,
+    "jeonse_eok": 10.66,
+    "jeonse_ratio": 47.3,
+    "gap_eok": 11.9,
+    "pyeong_man": 6778,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      18.44,
-      20.32,
-      21.61,
-      23.79,
-      24.98,
-      27.56,
-      27.76,
-      29.54,
-      31.23
+      18.4,
+      20.28,
+      21.57,
+      23.75,
+      24.94,
+      27.51,
+      27.71,
+      29.49,
+      31.17
     ],
-    "complex_min_eok": 18.44,
-    "complex_max_eok": 31.23,
-    "sale_idx": 105.33,
-    "jeonse_idx": 110.37,
+    "complex_min_eok": 18.4,
+    "complex_max_eok": 31.17,
+    "sale_idx": 104.95,
+    "jeonse_idx": 110.74,
     "wow_sale_pct": -0.36,
-    "wow_jeonse_pct": 0.04,
-    "m1_sale_pct": -0.86,
-    "y1_sale_pct": 6.6,
-    "dd_2y_pct": -1.27,
+    "wow_jeonse_pct": 0.33,
+    "m1_sale_pct": -1.05,
+    "y1_sale_pct": 5.96,
+    "dd_2y_pct": -1.62,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "regulated",
@@ -55,8 +55,8 @@
     "complex_count": 9,
     "top_dong": "잠실동",
     "top_complex": "잠실 엘스",
-    "m1_jeonse_pct": 0.41,
-    "y1_jeonse_pct": 11.15,
+    "m1_jeonse_pct": 0.6,
+    "y1_jeonse_pct": 11.38,
     "highways": [
       "올림픽대로",
       "수도권제1순환고속도로"
@@ -69,11 +69,10 @@
     ],
     "beginner_tip": "강남3구 중 매매·전세 거래량이 가장 풍부해 유동성이 뛰어납니다. 잠실 엘리트(엘스·리센츠·트리지움)와 헬리오시티가 시세 풍향계 역할을 합니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.04%)",
+      "주간 전세 동반 강세 (+0.33%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -124,10 +123,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      98.81,
       99.05,
       99.51,
       99.7,
@@ -178,10 +177,10 @@
       106.06,
       105.87,
       105.71,
-      105.33
+      105.33,
+      104.95
     ],
     "jeonse_series_52w": [
-      99.3,
       99.42,
       99.86,
       99.93,
@@ -232,7 +231,8 @@
       110.07,
       110.12,
       110.33,
-      110.37
+      110.37,
+      110.74
     ],
     "admin_dong_map": {
       "석촌동": "가락동",
@@ -252,10 +252,10 @@
     "dongs": [
       {
         "name": "잠실동",
-        "sale_eok": 26.97,
-        "jeonse_eok": 12.25,
-        "jeonse_ratio": 45.4,
-        "gap_eok": 14.72,
+        "sale_eok": 26.91,
+        "jeonse_eok": 12.27,
+        "jeonse_ratio": 45.6,
+        "gap_eok": 14.64,
         "commute": "강남 12분 · 삼성 6분",
         "summary": "잠실 한강벨트·MICE 스포츠콤플렉스 핵심 수혜",
         "complexes": [
@@ -266,13 +266,13 @@
             "households": 5678,
             "year": 2008,
             "pre_completion": false,
-            "sale_eok": 27.56,
-            "jeonse_eok": 12.85,
-            "jeonse_ratio": 46.6,
+            "sale_eok": 27.51,
+            "jeonse_eok": 12.88,
+            "jeonse_ratio": 46.8,
             "station": "2호선 잠실새내역 3분",
             "tag": "잠실 대표 대단지",
             "note": "5,678세대 한강·종합운동장 최인접",
-            "gap_eok": 14.71
+            "gap_eok": 14.63
           },
           {
             "name": "리센츠",
@@ -281,13 +281,13 @@
             "households": 5563,
             "year": 2008,
             "pre_completion": false,
-            "sale_eok": 27.76,
-            "jeonse_eok": 12.95,
-            "jeonse_ratio": 46.6,
+            "sale_eok": 27.71,
+            "jeonse_eok": 12.98,
+            "jeonse_ratio": 46.8,
             "station": "2호선 잠실새내역 2분",
             "tag": "한강·초품아",
             "note": "초·중·고 단지 내 완비·높은 환금성",
-            "gap_eok": 14.81
+            "gap_eok": 14.73
           },
           {
             "name": "잠실 주공5단지",
@@ -296,22 +296,22 @@
             "households": 3930,
             "year": 1978,
             "pre_completion": false,
-            "sale_eok": 31.23,
-            "jeonse_eok": 8.23,
-            "jeonse_ratio": 26.4,
+            "sale_eok": 31.17,
+            "jeonse_eok": 8.25,
+            "jeonse_ratio": 26.5,
             "station": "2·8호선 잠실역 2분",
             "tag": "잠실 대표 재건축",
             "note": "최고 70층 정비계획·한강 조망 핵심",
-            "gap_eok": 23.0
+            "gap_eok": 22.92
           }
         ]
       },
       {
         "name": "가락동",
-        "sale_eok": 22.31,
-        "jeonse_eok": 10.54,
-        "jeonse_ratio": 47.2,
-        "gap_eok": 11.77,
+        "sale_eok": 22.26,
+        "jeonse_eok": 10.56,
+        "jeonse_ratio": 47.4,
+        "gap_eok": 11.7,
         "commute": "강남 18분 · 수서 7분",
         "summary": "9,510세대 헬리오시티 중심의 송파 실거주 허브",
         "complexes": [
@@ -322,13 +322,13 @@
             "households": 9510,
             "year": 2018,
             "pre_completion": false,
-            "sale_eok": 23.79,
-            "jeonse_eok": 11.25,
-            "jeonse_ratio": 47.3,
+            "sale_eok": 23.75,
+            "jeonse_eok": 11.27,
+            "jeonse_ratio": 47.5,
             "station": "8호선 송파역 3분",
             "tag": "9,510세대 미니신도시",
             "note": "국내 최대 단일 대단지·전세·매매 거래 최다",
-            "gap_eok": 12.54
+            "gap_eok": 12.48
           },
           {
             "name": "래미안 파크팰리스",
@@ -337,22 +337,22 @@
             "households": 919,
             "year": 2007,
             "pre_completion": false,
-            "sale_eok": 20.32,
-            "jeonse_eok": 9.84,
-            "jeonse_ratio": 48.4,
+            "sale_eok": 20.28,
+            "jeonse_eok": 9.86,
+            "jeonse_ratio": 48.6,
             "station": "3·8호선 가락시장 6분",
             "tag": "경찰병원·생활권",
             "note": "실거주 만족도 높은 가락동 중대형",
-            "gap_eok": 10.48
+            "gap_eok": 10.42
           }
         ]
       },
       {
         "name": "신천동",
-        "sale_eok": 26.57,
-        "jeonse_eok": 12.05,
-        "jeonse_ratio": 45.4,
-        "gap_eok": 14.52,
+        "sale_eok": 26.52,
+        "jeonse_eok": 12.07,
+        "jeonse_ratio": 45.5,
+        "gap_eok": 14.45,
         "commute": "강남 14분 · 잠실 3분",
         "summary": "잠실역·롯데월드타워·한강공원 도보권 신축 대거 입주",
         "complexes": [
@@ -363,13 +363,13 @@
             "households": 6864,
             "year": 2008,
             "pre_completion": false,
-            "sale_eok": 24.98,
-            "jeonse_eok": 11.85,
-            "jeonse_ratio": 47.4,
+            "sale_eok": 24.94,
+            "jeonse_eok": 11.87,
+            "jeonse_ratio": 47.6,
             "station": "2호선 잠실나루역 2분",
             "tag": "6,864세대 한강권",
             "note": "올림픽공원·아산병원·한강 3박자",
-            "gap_eok": 13.13
+            "gap_eok": 13.07
           },
           {
             "name": "잠실 래미안 아이파크",
@@ -378,22 +378,22 @@
             "households": 2678,
             "year": 2025,
             "pre_completion": false,
-            "sale_eok": 29.54,
-            "jeonse_eok": 13.56,
-            "jeonse_ratio": 45.9,
+            "sale_eok": 29.49,
+            "jeonse_eok": 13.58,
+            "jeonse_ratio": 46.0,
             "station": "8호선 몽촌토성역 3분",
             "tag": "잠실 신축 대장",
             "note": "진주아파트 재건축 신축 랜드마크",
-            "gap_eok": 15.98
+            "gap_eok": 15.91
           }
         ]
       },
       {
         "name": "문정동",
-        "sale_eok": 19.63,
-        "jeonse_eok": 9.54,
-        "jeonse_ratio": 48.6,
-        "gap_eok": 10.09,
+        "sale_eok": 19.59,
+        "jeonse_eok": 9.56,
+        "jeonse_ratio": 48.8,
+        "gap_eok": 10.03,
         "commute": "강남 20분 · 판교 18분",
         "summary": "문정 법조단지·올림픽훼밀리 재건축 기대",
         "complexes": [
@@ -404,13 +404,13 @@
             "households": 4494,
             "year": 1988,
             "pre_completion": false,
-            "sale_eok": 21.61,
-            "jeonse_eok": 9.24,
-            "jeonse_ratio": 42.8,
+            "sale_eok": 21.57,
+            "jeonse_eok": 9.26,
+            "jeonse_ratio": 42.9,
             "station": "3·8호선 가락시장 4분",
             "tag": "대단지 재건축",
             "note": "4,494세대 안전진단 통과·탄천 조망",
-            "gap_eok": 12.37
+            "gap_eok": 12.31
           },
           {
             "name": "문정 래미안",
@@ -419,21 +419,21 @@
             "households": 1696,
             "year": 2004,
             "pre_completion": false,
-            "sale_eok": 18.44,
-            "jeonse_eok": 9.44,
-            "jeonse_ratio": 51.2,
+            "sale_eok": 18.4,
+            "jeonse_eok": 9.46,
+            "jeonse_ratio": 51.4,
             "station": "8호선 문정역 7분",
             "tag": "실거주 대단지",
             "note": "문정동 대표 안정 실거주 단지",
-            "gap_eok": 9.0
+            "gap_eok": 8.94
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5049,127.1155,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=송파구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4111100000": {
     "kb_code": "4111100000",
@@ -441,25 +441,25 @@
     "sido": "경기",
     "name": "수원시 장안구",
     "zone": "경기 남부",
-    "sale_eok": 7.27,
-    "jeonse_eok": 4.65,
-    "jeonse_ratio": 64.0,
-    "gap_eok": 2.62,
-    "pyeong_man": 2170,
+    "sale_eok": 7.26,
+    "jeonse_eok": 4.66,
+    "jeonse_ratio": 64.2,
+    "gap_eok": 2.6,
+    "pyeong_man": 2168,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
       7.67,
-      10.7
+      10.69
     ],
     "complex_min_eok": 7.67,
-    "complex_max_eok": 10.7,
-    "sale_idx": 114.09,
-    "jeonse_idx": 111.94,
-    "wow_sale_pct": 0.14,
-    "wow_jeonse_pct": 0.07,
-    "m1_sale_pct": 0.98,
-    "y1_sale_pct": 14.4,
+    "complex_max_eok": 10.69,
+    "sale_idx": 114.41,
+    "jeonse_idx": 112.42,
+    "wow_sale_pct": 0.28,
+    "wow_jeonse_pct": 0.43,
+    "m1_sale_pct": 0.89,
+    "y1_sale_pct": 14.64,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -480,22 +480,21 @@
     "complex_count": 2,
     "top_dong": "정자동·천천동",
     "top_complex": "화서역 파크 푸르지오",
-    "m1_jeonse_pct": 1.17,
-    "y1_jeonse_pct": 12.37,
+    "m1_jeonse_pct": 1.21,
+    "y1_jeonse_pct": 12.76,
     "highways": [
       "영동고속도로"
     ],
     "bridges": [],
     "beginner_tip": "정자동 화서역 스타필드 수원(화서역 파크 푸르지오)과 신분당선 연장 호재가 핵심입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.14%)",
-      "최근 4주 매매 상승 (+0.98%)",
-      "주간 전세 동반 강세 (+0.07%)",
-      "단지·지역 참고 전세가율 하방 지지 (64.0%)",
+      "주간 매매 상승 (+0.28%)",
+      "최근 4주 매매 상승 (+0.89%)",
+      "주간 전세 동반 강세 (+0.43%)",
+      "단지·지역 참고 전세가율 하방 지지 (64.2%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -546,10 +545,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.73,
       99.8,
       99.84,
       99.88,
@@ -600,10 +599,10 @@
       113.4,
       113.57,
       113.93,
-      114.09
+      114.09,
+      114.41
     ],
     "jeonse_series_52w": [
-      99.62,
       99.7,
       99.73,
       99.89,
@@ -654,7 +653,8 @@
       111.08,
       111.38,
       111.86,
-      111.94
+      111.94,
+      112.42
     ],
     "admin_dong_map": {
       "정자1동": "정자동·천천동",
@@ -665,10 +665,10 @@
     "dongs": [
       {
         "name": "정자동·천천동",
-        "sale_eok": 9.29,
+        "sale_eok": 9.28,
         "jeonse_eok": 5.67,
-        "jeonse_ratio": 61.0,
-        "gap_eok": 3.62,
+        "jeonse_ratio": 61.1,
+        "gap_eok": 3.61,
         "commute": "수원역 10분 · 사당 35분",
         "summary": "화서역 스타필드 수원 신축 타운",
         "complexes": [
@@ -679,13 +679,13 @@
             "households": 2355,
             "year": 2021,
             "pre_completion": false,
-            "sale_eok": 10.7,
-            "jeonse_eok": 6.27,
-            "jeonse_ratio": 58.6,
+            "sale_eok": 10.69,
+            "jeonse_eok": 6.28,
+            "jeonse_ratio": 58.7,
             "station": "1호선 화서역 4분",
             "tag": "장안구 대장",
             "note": "스타필드 수원 바로 옆 신축 대단지",
-            "gap_eok": 4.43
+            "gap_eok": 4.41
           },
           {
             "name": "천천 푸르지오",
@@ -707,8 +707,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3140,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 장안구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4137000000": {
     "kb_code": "4137000000",
@@ -720,20 +720,20 @@
     "jeonse_eok": 3.42,
     "jeonse_ratio": 68.1,
     "gap_eok": 1.6,
-    "pyeong_man": 1500,
+    "pyeong_man": 1499,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      5.83
+      5.82
     ],
-    "complex_min_eok": 5.83,
-    "complex_max_eok": 5.83,
-    "sale_idx": 102.66,
-    "jeonse_idx": 105.97,
-    "wow_sale_pct": 0.16,
-    "wow_jeonse_pct": 0.29,
-    "m1_sale_pct": 0.45,
-    "y1_sale_pct": 2.63,
+    "complex_min_eok": 5.82,
+    "complex_max_eok": 5.82,
+    "sale_idx": 102.74,
+    "jeonse_idx": 106.08,
+    "wow_sale_pct": 0.08,
+    "wow_jeonse_pct": 0.1,
+    "m1_sale_pct": 0.42,
+    "y1_sale_pct": 2.71,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -755,21 +755,20 @@
     "top_dong": "세교동·수청동",
     "top_complex": "오산대역 더샵 센트럴시티",
     "m1_jeonse_pct": 0.57,
-    "y1_jeonse_pct": 5.97,
+    "y1_jeonse_pct": 6.07,
     "highways": [
       "경부고속도로"
     ],
     "bridges": [],
     "beginner_tip": "동탄2신도시 바로 남쪽 세교2신도시 신축과 1호선 오산대·세마역 가성비 주거지입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.16%)",
-      "최근 4주 매매 상승 (+0.45%)",
-      "주간 전세 동반 강세 (+0.29%)",
+      "주간 매매 상승 (+0.08%)",
+      "최근 4주 매매 상승 (+0.42%)",
+      "주간 전세 동반 강세 (+0.10%)",
       "단지·지역 참고 전세가율 하방 지지 (68.1%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -820,10 +819,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      100.03,
       100.03,
       100.02,
       100.01,
@@ -874,10 +873,10 @@
       102.31,
       102.44,
       102.49,
-      102.66
+      102.66,
+      102.74
     ],
     "jeonse_series_52w": [
-      100.0,
       100.01,
       100.01,
       100.01,
@@ -928,7 +927,8 @@
       105.48,
       105.59,
       105.67,
-      105.97
+      105.97,
+      106.08
     ],
     "admin_dong_map": {
       "신장2동": "세교동·수청동"
@@ -950,20 +950,20 @@
             "households": 596,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 5.83,
+            "sale_eok": 5.82,
             "jeonse_eok": 3.82,
-            "jeonse_ratio": 65.5,
+            "jeonse_ratio": 65.6,
             "station": "1호선 오산대역 6분",
             "tag": "세교 신축 대장",
             "note": "동탄 생활권 공유 5억대 신축",
-            "gap_eok": 2.01
+            "gap_eok": 2.0
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1635,127.0511,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=오산시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   }
 }

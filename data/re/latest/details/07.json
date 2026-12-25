@@ -9,7 +9,7 @@
     "jeonse_eok": 6.86,
     "jeonse_ratio": 59.7,
     "gap_eok": 4.63,
-    "pyeong_man": 3509,
+    "pyeong_man": 3508,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
@@ -20,12 +20,12 @@
     ],
     "complex_min_eok": 10.28,
     "complex_max_eok": 14.62,
-    "sale_idx": 123.71,
-    "jeonse_idx": 114.05,
-    "wow_sale_pct": 0.12,
+    "sale_idx": 123.93,
+    "jeonse_idx": 114.22,
+    "wow_sale_pct": 0.17,
     "wow_jeonse_pct": 0.15,
-    "m1_sale_pct": 0.83,
-    "y1_sale_pct": 25.59,
+    "m1_sale_pct": 0.81,
+    "y1_sale_pct": 25.45,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -46,8 +46,8 @@
     "complex_count": 4,
     "top_dong": "성복동·풍덕천동",
     "top_complex": "성복역 롯데캐슬 골드타운",
-    "m1_jeonse_pct": 0.84,
-    "y1_jeonse_pct": 15.4,
+    "m1_jeonse_pct": 0.81,
+    "y1_jeonse_pct": 15.11,
     "highways": [
       "경부고속도로",
       "용인서울고속도로"
@@ -55,14 +55,13 @@
     "bridges": [],
     "beginner_tip": "신분당선(동천·수지구청·성복·상현)으로 강남역까지 25~30분 직결! 분당·판교 바로 아래 학군 우수·전세가율 탄탄한 실거주 명당입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.12%)",
-      "최근 4주 매매 상승 (+0.83%)",
+      "주간 매매 상승 (+0.17%)",
+      "최근 4주 매매 상승 (+0.81%)",
       "주간 전세 동반 강세 (+0.15%)",
       "단지·지역 참고 전세가율 하방 지지 (59.7%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -113,10 +112,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      98.5,
       98.79,
       99.3,
       99.54,
@@ -167,10 +166,10 @@
       122.93,
       123.25,
       123.57,
-      123.71
+      123.71,
+      123.93
     ],
     "jeonse_series_52w": [
-      98.83,
       99.22,
       99.57,
       99.9,
@@ -221,7 +220,8 @@
       113.3,
       113.54,
       113.88,
-      114.05
+      114.05,
+      114.22
     ],
     "admin_dong_map": {
       "풍덕천1동": "성복동·풍덕천동",
@@ -276,10 +276,10 @@
       },
       {
         "name": "동천동·상현동",
-        "sale_eok": 11.7,
+        "sale_eok": 11.69,
         "jeonse_eok": 7.06,
-        "jeonse_ratio": 60.3,
-        "gap_eok": 4.64,
+        "jeonse_ratio": 60.4,
+        "gap_eok": 4.63,
         "commute": "판교 8분 · 강남 24분",
         "summary": "판교 2정거장 동천역 + 광교 맞닿은 상현역",
         "complexes": [
@@ -318,8 +318,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3332,127.0721,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 수지구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4146100000": {
     "kb_code": "4146100000",
@@ -327,11 +327,11 @@
     "sido": "경기",
     "name": "용인시 처인구",
     "zone": "경기 남부",
-    "sale_eok": 5.23,
-    "jeonse_eok": 3.42,
-    "jeonse_ratio": 65.4,
-    "gap_eok": 1.81,
-    "pyeong_man": 1560,
+    "sale_eok": 5.22,
+    "jeonse_eok": 3.43,
+    "jeonse_ratio": 65.7,
+    "gap_eok": 1.79,
+    "pyeong_man": 1559,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
@@ -339,12 +339,12 @@
     ],
     "complex_min_eok": 5.83,
     "complex_max_eok": 5.83,
-    "sale_idx": 104.75,
-    "jeonse_idx": 107.36,
-    "wow_sale_pct": 0.26,
-    "wow_jeonse_pct": 0.36,
-    "m1_sale_pct": 0.54,
-    "y1_sale_pct": 5.06,
+    "sale_idx": 104.8,
+    "jeonse_idx": 107.52,
+    "wow_sale_pct": 0.04,
+    "wow_jeonse_pct": 0.14,
+    "m1_sale_pct": 0.44,
+    "y1_sale_pct": 4.89,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -365,8 +365,8 @@
     "complex_count": 1,
     "top_dong": "역북동·고림동",
     "top_complex": "용인 역북 명지대역 동원로얄듀크",
-    "m1_jeonse_pct": 0.72,
-    "y1_jeonse_pct": 8.4,
+    "m1_jeonse_pct": 0.74,
+    "y1_jeonse_pct": 7.99,
     "highways": [
       "영동고속도로",
       "세종포천고속도로"
@@ -374,14 +374,13 @@
     "bridges": [],
     "beginner_tip": "남사·이동 삼성 시스템반도체 국가산단 & 원삼 SK하이닉스 반도체 클러스터 초대형 일자리 축입니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.26%)",
-      "최근 4주 매매 상승 (+0.54%)",
-      "주간 전세 동반 강세 (+0.36%)",
-      "단지·지역 참고 전세가율 하방 지지 (65.4%)",
+      "주간 매매 상승 (+0.04%)",
+      "최근 4주 매매 상승 (+0.44%)",
+      "주간 전세 동반 강세 (+0.14%)",
+      "단지·지역 참고 전세가율 하방 지지 (65.7%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -432,10 +431,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      99.71,
       99.91,
       99.96,
       100.0,
@@ -486,10 +485,10 @@
       104.34,
       104.42,
       104.48,
-      104.75
+      104.75,
+      104.8
     ],
     "jeonse_series_52w": [
-      99.04,
       99.56,
       99.71,
       99.81,
@@ -540,7 +539,8 @@
       106.73,
       106.79,
       106.97,
-      107.36
+      107.36,
+      107.52
     ],
     "admin_dong_map": {
       "역북동": "역북동·고림동",
@@ -576,8 +576,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2036,127.2529,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 처인구+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   },
   "4125000000": {
     "kb_code": "4125000000",
@@ -598,12 +598,12 @@
     "complex_min_eok": 3.8,
     "complex_max_eok": 3.8,
     "sale_idx": 98.84,
-    "jeonse_idx": 102.14,
-    "wow_sale_pct": -0.01,
-    "wow_jeonse_pct": 0.09,
-    "m1_sale_pct": 0.0,
-    "y1_sale_pct": -1.3,
-    "dd_2y_pct": -6.69,
+    "jeonse_idx": 102.31,
+    "wow_sale_pct": 0.0,
+    "wow_jeonse_pct": 0.17,
+    "m1_sale_pct": -0.0,
+    "y1_sale_pct": -1.26,
+    "dd_2y_pct": -6.55,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "non_regulated",
@@ -623,19 +623,18 @@
     "complex_count": 1,
     "top_dong": "지행동",
     "top_complex": "지행역 센트레빌 파크뷰",
-    "m1_jeonse_pct": 0.46,
-    "y1_jeonse_pct": 2.28,
+    "m1_jeonse_pct": 0.37,
+    "y1_jeonse_pct": 2.46,
     "highways": [
       "세종포천고속도로"
     ],
     "bridges": [],
     "beginner_tip": "1호선 지행역·덕정역 인접 3억대 저가 진입 지역입니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.09%)",
+      "주간 전세 동반 강세 (+0.17%)",
       "단지·지역 참고 전세가율 하방 지지 (69.1%)"
     ],
     "dates_52w": [
-      "2025-12-15",
       "2025-12-22",
       "2025-12-29",
       "2026-01-05",
@@ -686,10 +685,10 @@
       "2026-11-23",
       "2026-11-30",
       "2026-12-07",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-21"
     ],
     "sale_series_52w": [
-      100.14,
       100.1,
       100.0,
       100.0,
@@ -740,10 +739,10 @@
       98.84,
       98.85,
       98.86,
+      98.84,
       98.84
     ],
     "jeonse_series_52w": [
-      99.86,
       99.86,
       100.0,
       100.0,
@@ -794,7 +793,8 @@
       101.94,
       102.01,
       102.05,
-      102.14
+      102.14,
+      102.31
     ],
     "admin_dong_map": {
       "송내동": "지행동"
@@ -829,7 +829,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9165,127.0779,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동두천시+아파트+시세+실거래가",
-    "run_id": 28,
-    "release_tag": "re_run_0028_20261224"
+    "run_id": 195,
+    "release_tag": "re_run_0195_20261225"
   }
 }
