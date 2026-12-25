@@ -1,7 +1,7 @@
-A. 정상 기록 64 — 모두 받아들여야 한다 (앞의 7 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)
+A. 정상 기록 77 — 모두 받아들여야 하고, 저마다 제 이름이 말하는 일이 기록에 있어야 한다 (앞의 7 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)
   complete: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   stopped: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
-  no_call_row: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,279 · 미관측 1 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  no_call_row: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,271 · 미관측 9 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   stopped_no_call_partial: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 119
   rho_precondition: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   last_wave_not_started: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
@@ -28,34 +28,47 @@ A. 정상 기록 64 — 모두 받아들여야 한다 (앞의 7 은 폴더 시�
   memory_stop: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   late_memory_sample: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   dead_worker: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  dead_worker_with_a_long_text: start_match 참 · options_binding 참 · 대조 1,151 (관측 일치 1,151 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 0
   slow_unit_in_a_stopped_wave: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   rows_without_a_witness: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   last_task_seen_too_late: start_match 참 · options_binding 참 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   first_notice_came_after_the_stop: start_match 참 · options_binding 참 · 대조 1,027 (관측 일치 1,027 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 121
-  task_finished_just_after_the_stop: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  task_finished_just_after_the_stop: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,030 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
   workers_saw_the_deadline_too: start_match 참 · options_binding 참 · 대조 1,033 (관측 일치 1,033 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
   failed_memory_sample: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   memory_gap_during_a_disk_sample: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   cost_stop_when_a_unit_was_slow_too: start_match 참 · options_binding 참 · 대조 1,279 (관측 일치 1,279 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 0
   rows_accepted_within_the_tolerance: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rows_that_failed_early_together: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  row_cut_before_its_warnings: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  same_result_from_other_starts: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  many_rows_at_one_corner: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  optimizer_failed_after_the_ninth_evaluation: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_after_an_early_failure_was_recorded: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_in_util: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_in_the_optimizer: start_match 참 · options_binding 참 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  row_stopped_in_the_evaluation_that_failed_in_the_others: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   notices_piled_up: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   error_read_long_after: start_match 참 · options_binding 참 · 대조 701 (관측 일치 700 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 192
   notices_lost_at_the_stop: start_match 참 · options_binding 참 · 대조 136 (관측 일치 136 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 757
+  notices_held_back_at_the_stop: start_match 참 · options_binding 참 · 대조 441 (관측 일치 441 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 452
   dead_worker_while_the_others_went_on: start_match 참 · options_binding 참 · 대조 706 (관측 일치 706 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 187
   request_path_written_another_way: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   ledger_grew_after_the_precheck: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  warnings_of_another_environment: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_disk_stop: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_output_over_the_limit_in_a_wave: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   invalid_rule_error: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
   invalid_bad_wall_time: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_two_bad_wall_times: start_match 참 · options_binding 참 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_format_error: start_match 참 · options_binding 참 · 대조 1,043 (관측 일치 1,043 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 105
   invalid_process_left_behind: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_queue_left_unread: start_match 참 · options_binding 참 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_child_killed_at_the_limit: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_output_over_the_limit_after_a_wave: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_disk_check_failed_after_a_wave: start_match 참 · options_binding 참 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_input_changed_at_the_end: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_arrays_changed_at_the_end: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
-  invalid_seal_changed_at_the_end: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_inputs_not_read_again_at_the_end: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_returned_too_late: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   invalid_too_large_after_the_end_record: start_match 참 · options_binding 참 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
@@ -155,7 +168,7 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     all_documented_false: start_match 참 · options_binding 거짓 2 all_documented [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
     options_error_without_a_field: start_match 참 · options_binding 거짓 3 options_error [END_RECORD]
     identity_with_problems: start_match 참 · options_binding 거짓 4 identity (문제 없음) [HEADER]
-  v4 에서 더한 것 58
+  v4 에서 더한 것 60
     returned_partial_made_an_unnumbered_event: start_match 거짓 7 entry_task (번호 없는 항목의 꼴) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
     returned_partial_made_a_worker_event: start_match 거짓 7 structural_reason · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
     first_of_two_events_erased: start_match 거짓 7 structural_reason · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
@@ -192,12 +205,14 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     late_return_called_valid: start_match 거짓 12 valid_pieces (유효성) · options_binding 참 [END_RECORD · RUN_A · META]
     changed_input_not_listed: start_match 거짓 12 identity_copy (changed) · options_binding 참 [IDENTITY]
     arrays_changed_at_the_end_not_told: start_match 거짓 12 arrays_copy (IDENTITY.end) · options_binding 참 [IDENTITY]
-    seal_changed_at_the_end_not_told: start_match 거짓 12 identity_copy (changed) · options_binding 거짓 4 seal_copy (IDENTITY.end) [IDENTITY]
+    seal_changed_at_the_end: start_match 참 · options_binding 거짓 3 meta (END_RECORD) [기록을 다시 만듦]
+    seal_changed_at_the_end_not_told: start_match 거짓 12 identity_copy (changed) · options_binding 거짓 3 meta (END_RECORD) [기록을 다시 만듦]
+    seal_changed_at_the_end_but_the_options_as_before: start_match 참 · options_binding 거짓 4 seal_copy (IDENTITY.end) [기록을 다시 만듦]
     options_not_read_again_at_the_end: start_match 참 · options_binding 거짓 3 meta (END_RECORD) [기록을 다시 만듦]
     deadline_moved_in_all_three: start_match 거짓 12 deadline_copy (식) · options_binding 참 [HEADER · OPERATION · END_RECORD]
     recording_began_late_without_a_wave: start_match 거짓 12 deadline_copy (wave 0 의 t_rec0) · options_binding 참 [HEADER · OPERATION · END_RECORD]
     no_wave_although_the_preparation_was_in_time: start_match 거짓 12 prep_time (END_RECORD) · options_binding 참 [HEADER · OPERATION · END_RECORD]
-    returned_point_moved_out_of_the_box: start_match 거짓 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 참 [STORE_A · ROWS_A]
+    returned_point_moved_out_of_the_box: start_match 거짓 6 row_type (수와 점) · options_binding 참 [STORE_A · ROWS_A]
     uncalled_line_with_samples: start_match 거짓 4 uncalled_line (칸의 이름) · options_binding 참 [SUPERVISOR_A]
     called_line_without_its_exit_codes: start_match 거짓 4 called_line (칸의 이름) · options_binding 참 [SUPERVISOR_A]
     wave_returned_before_it_began: start_match 거짓 4 line_time (차례) · options_binding 참 [SUPERVISOR_A · OPERATION]
@@ -214,7 +229,7 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     span_of_the_long_unit_changed_in_both: start_match 거짓 9 post_items · options_binding 참 [SUPERVISOR_A · RULE_A]
     integrity_called_bad_in_all_three: start_match 거짓 11 integrity_copy (ok) · options_binding 참 [STORE_A · ROW_INTEGRITY_A · END_RECORD]
     missing_columns_listed_for_a_good_row: start_match 거짓 11 integrity_copy (structural) · options_binding 참 [STORE_A · ROW_INTEGRITY_A]
-  v5 에서 더한 것 147
+  v5 에서 더한 것 211
     rule_event_after_a_partial: start_match 거짓 7 entry_task (규칙의 사건은 맨 앞에 하나) · options_binding 참 [SUPERVISOR_A]
     second_partial_replaced_by_a_rule_event: start_match 거짓 7 entry_task (규칙의 사건은 맨 앞에 하나) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
     undetermined_only_in_the_rule_record: start_match 거짓 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5) · options_binding 참 [STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
@@ -259,7 +274,7 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     disk_sample_of_the_memory_gap_lost: start_match 거짓 13 loop_relation (디스크 표본의 때) · options_binding 참 [SUPERVISOR_A · RESOURCES · OPERATION]
     tick_before_the_memory_gap_lost: start_match 거짓 13 loop_relation (규칙을 부른 수) · options_binding 참 [RULE_A]
     recording_finished_before_it_began: start_match 거짓 12 deadline_copy (차례) · options_binding 참 [RUN_A]
-    preparation_longer_than_the_time_it_had: start_match 거짓 12 deadline_copy (차례) · options_binding 참 [HEADER]
+    preparation_longer_than_the_time_it_had: start_match 거짓 12 deadline_copy (준비의 끝) · options_binding 참 [HEADER]
     no_call_note_reworded: start_match 거짓 6 no_call_note · options_binding 참 [STORE_A · ROWS_A]
     more_nonfinite_values_than_evaluations: start_match 거짓 6 row_type (수와 점) · options_binding 참 [STORE_A · ROWS_A]
     structural_error_in_a_finished_row: start_match 거짓 6 row_type (오류의 꼴) · options_binding 참 [STORE_A · ROWS_A]
@@ -308,7 +323,6 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     converged_without_a_finite_value: start_match 거짓 6 row_result (끝난 까닭) · options_binding 참 [STORE_A · ROWS_A]
     converged_against_the_constraint: start_match 거짓 6 row_result (끝난 까닭) · options_binding 참 [STORE_A · ROWS_A]
     value_not_finite_without_such_an_evaluation: start_match 거짓 6 row_type (수와 점) · options_binding 참 [STORE_A · ROWS_A]
-    labels_counted_although_the_reevaluation_failed: start_match 거짓 6 row_type (수와 점) · options_binding 참 [STORE_A · ROWS_A]
     launcher_told_nothing_of_the_changed_source: start_match 거짓 14 file_copy (launcher 가 다시 견준 IDENTITY) · options_binding 참 [META]
     smallest_cost_told_as_the_median: start_match 거짓 13 loop_relation (tick 과 행) · options_binding 참 [RULE_A]
     slow_unit_not_told_in_a_cost_stop: start_match 거짓 13 loop_relation (unit 이 닫힌 때) · options_binding 참 [RULE_A]
@@ -339,6 +353,8 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     best_rows_told_as_failed_before_the_first_evaluation: start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 [기록을 다시 만듦]
     output_of_a_wave_smaller_than_before: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [SUPERVISOR_A · RESOURCES · OPERATION]
     late_return_told_as_in_time_in_the_table_of_deadlines: start_match 거짓 12 deadline_copy (마지막 반환 뒤) · options_binding 참 [HEADER · OPERATION · END_RECORD · RUN_A · META]
+    late_return_told_as_just_in_time: start_match 거짓 12 deadline_copy (마지막 반환 뒤) · options_binding 참 [기록을 다시 만듦]
+    late_return_after_a_wave_that_was_not_called: start_match 거짓 12 launcher_copy (정리 마감) · options_binding 참 [기록을 다시 만듦]
     data_of_another_digest: start_match 거짓 12 header_copy (읽은 자료) · options_binding 참 [HEADER]
     half_cell_of_another_digest: start_match 거짓 12 header_copy (읽은 자료) · options_binding 참 [HEADER]
     another_number_of_points: start_match 거짓 12 header_copy (읽은 자료) · options_binding 참 [HEADER]
@@ -357,13 +373,80 @@ B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야
     late_return_told_as_in_time: start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 [META]
     last_wave_told_as_not_started: start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 [META]
     time_out_of_the_launcher_not_told: start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 [META]
-    time_out_of_the_launcher_made_up: start_match 거짓 12 launcher_copy (rc) · options_binding 참 [META]
+    time_out_of_the_launcher_made_up: start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 [META]
     waiting_limit_shortened: start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 [META]
     memory_stop_made_up: start_match 거짓 12 launcher_copy (메모리) · options_binding 참 [META]
     ledger_sha256_of_the_precheck_without_its_form: start_match 거짓 12 approval_copy (원장의 sha256) · options_binding 참 [PRECHECK]
     approval_names_another_request_in_both: start_match 거짓 14 argv_copy (승인한 요청서의 자리) · options_binding 참 [HEADER · PRECHECK]
+    row_never_evaluated_told_as_evaluated: start_match 거짓 6 row_type (경고와 평가 수) · options_binding 참 [STORE_A · ROWS_A · ROW_INTEGRITY_A]
+    partial_never_evaluated_told_as_evaluated: start_match 거짓 7 partial_type (경고와 평가 수) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    option_warning_told_as_an_error_of_the_reevaluation: start_match 거짓 7 partial_type (경고와 평가 수) · options_binding 참 [기록을 다시 만듦]
+    option_warning_left_in_the_trace_of_another_error: start_match 거짓 7 entry_form (작업의 사건) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    error_of_a_row_without_its_trace: start_match 거짓 6 row_type (오류의 꼴) · options_binding 참 [STORE_A · ROWS_A]
+    spent_budget_told_as_converged: start_match 거짓 6 row_type (경고와 평가 수) · options_binding 참 [기록을 다시 만듦]
+    warnings_counted_without_a_text: start_match 거짓 6 row_type (경고의 수) · options_binding 참 [STORE_A · ROWS_A · WARNINGS]
+    late_end_moved_inside_900_s_with_its_cpu_left: start_match 거짓 6 row_type (수와 점) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION · END_RECORD · RUN_A]
+    late_end_moved_a_little_inside_900_s: start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION · END_RECORD · RUN_A]
+    slow_task_told_as_shorter_than_its_notices: start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참 [기록을 다시 만듦]
+    unread_queue_told_as_read: start_match 거짓 13 loop_relation (돌아오기까지 걸린 시간) · options_binding 참 [기록을 다시 만듦]
+    queue_left_unread_although_everyone_ended_by_itself: start_match 거짓 13 loop_relation (깨진 큐) · options_binding 참 [SUPERVISOR_A]
+    worker_failed_in_a_wave_without_a_stop: start_match 거짓 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 참 [SUPERVISOR_A]
+    process_left_behind_told_as_gone: start_match 거짓 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 참 [기록을 다시 만듦]
+    process_left_behind_made_up: start_match 거짓 13 loop_relation (돌아오기까지 걸린 시간) · options_binding 참 [기록을 다시 만듦]
+    finished_wave_told_as_never_begun: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [기록을 다시 만듦]
+    median_of_a_tick_dropped: start_match 거짓 13 loop_relation (비용의 투영) · options_binding 참 [RULE_A]
+    preparation_told_as_shorter: start_match 거짓 12 deadline_copy (준비의 끝) · options_binding 참 [HEADER]
+    output_at_the_end_smaller_than_after_the_last_wave: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [RUN_A · META]
+    output_of_the_launcher_smaller_than_of_the_runner: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [META]
+    output_of_the_launcher_larger_than_what_was_written: start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 [META]
+    output_over_the_limit_told_as_under: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [RUN_A · META]
+    output_over_the_limit_before_the_end_record_not_told: start_match 거짓 13 output_size (끝 기록을 쓰기 전) · options_binding 참 [기록을 다시 만듦]
+    reevaluation_error_on_a_point_that_has_a_value: start_match 거짓 6 row_result (재평가의 오류) · options_binding 참 [기록을 다시 만듦]
+    returned_after_too_few_evaluations: start_match 거짓 6 row_type (수와 점) · options_binding 참 [기록을 다시 만듦]
+    budget_spent_in_too_few_iterations: start_match 거짓 6 row_type (수와 점) · options_binding 참 [기록을 다시 만듦]
+    converged_before_the_radius_could_shrink: start_match 거짓 6 row_result (끝난 까닭) · options_binding 참 [기록을 다시 만듦]
+    converged_over_the_tolerance_of_the_constraint: start_match 거짓 6 row_result (끝난 까닭) · options_binding 참 [기록을 다시 만듦]
+    returned_point_just_outside_the_box: start_match 거짓 6 row_type (수와 점) · options_binding 참 [기록을 다시 만듦]
+    returned_point_that_is_not_a_number: start_match 거짓 6 row_type (수와 점) · options_binding 참 [기록을 다시 만듦]
+    value_far_from_the_one_of_the_neighbouring_point: start_match 거짓 6 row_result (두 번 적힌 수) · options_binding 참 [기록을 다시 만듦]
+    unclassified_end_with_a_good_result: start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unclassified_end_with_the_status_of_the_budget: start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 [기록을 다시 만듦]
+    early_failure_in_one_objective_only: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    minimum_made_from_a_row_that_failed_early: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    early_failures_of_two_kinds: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    row_never_called_alone: start_match 거짓 7 twin_rows (불리지 않음) · options_binding 참 [기록을 다시 만듦]
+    one_point_with_two_values: start_match 거짓 7 twin_rows (같은 점의 값) · options_binding 참 [기록을 다시 만듦]
+    many_starts_with_one_result: start_match 거짓 7 twin_rows (다른 시작점의 같은 점) · options_binding 참 [기록을 다시 만듦]
+    many_starts_with_one_point_and_other_counts: start_match 거짓 7 twin_rows (다른 시작점의 같은 점) · options_binding 참 [기록을 다시 만듦]
+    many_starts_with_one_point_on_an_edge: start_match 거짓 7 twin_rows (다른 시작점의 같은 점) · options_binding 참 [기록을 다시 만듦]
+    failure_in_the_ninth_evaluation_alone: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    early_failure_told_by_a_partial_alone: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    value_left_in_a_partial_that_failed: start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    early_failure_told_as_an_error_of_the_optimizer: start_match 거짓 6 row_type (오류의 꼴) · options_binding 참 [기록을 다시 만듦]
+    error_of_the_optimizer_told_as_from_util: start_match 거짓 6 row_type (오류의 꼴) · options_binding 참 [기록을 다시 만듦]
+    early_failure_of_the_optimizer_alone: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    stop_in_util_told_as_ours: start_match 거짓 7 entry_form (작업의 사건) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    early_failure_before_an_evaluation_already_begun: start_match 거짓 7 twin_rows (처음 아홉 평가) · options_binding 참 [기록을 다시 만듦]
+    error_in_our_code_told_as_of_the_optimizer: start_match 거짓 6 row_type (오류의 꼴) · options_binding 참 [기록을 다시 만듦]
+    stop_in_our_code_told_as_of_the_optimizer: start_match 거짓 7 entry_form (작업의 사건) · options_binding 참 [기록을 다시 만듦]
+    error_of_the_optimizer_in_a_stop_during_the_reevaluation: start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    sizes_told_as_smaller_than_the_stderr_file: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [기록을 다시 만듦]
+    run_told_as_without_a_wave_with_its_output_left: start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 [END_RECORD · RUN_A · META · 재료]
+    lengths_of_the_watch_lines_missing: start_match 거짓 13 unreadable (TypeError) · options_binding 참 [재료]
+    watch_line_longer_than_told: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [재료]
+    child_ended_by_a_signal_in_time: start_match 거짓 12 launcher_copy (rc) · options_binding 참 [META]
+    no_exit_code_although_the_child_ended: start_match 거짓 12 launcher_copy (rc) · options_binding 참 [기록을 다시 만듦]
+    stderr_file_larger_than_told: start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 [재료]
+    stderr_file_smaller_than_told: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [재료]
+    stderr_file_missing: start_match 거짓 13 unreadable (TypeError) · options_binding 참 [재료]
+    state_text_longer_than_told: start_match 거짓 13 output_size (줄지 않음) · options_binding 참 [재료]
+    optimizer_printed_its_radius: start_match 참 · options_binding 거짓 6 printed_option [재료]
   읽지 못하거나 꼴이 다른 파일 15 × 5 = 75 — 그 파일을 읽는 항목만 거짓이고 (없으면 1 unreadable) 예외로 끝나지 않는다 (옵션 항목이 읽지 않는 것 ROWS_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RESOURCES · OPERATION · RUN_A)
-C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 439 (시작점 386 · 옵션 53) 가운데 위의 거부 294 만으로는 258 을 알아채지 못한다. 칸 표와 사실 표를 더하면 어떻게 되는지는 field_table_v5.py 가 본다
+  우리가 고른 폭 안의 거짓 — 받아들인다 (인계가 늘어난다). 폭을 넘긴 같은 거짓은 거부한다
+    slow_unit_in_a_stopped_wave — unit 의 마지막 행이 첫 시작에서 끝난 때 (s): 참 900.017 · 899.000 으로 적으면 받아들임 (인계 +1) · 898.000 으로 적으면 start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참
+    invalid_returned_too_late — 마지막 wave 가 돌아온 뒤 26177.4 s 에, 정리 마감을 3.720 s 넘겨 기록을 시작한 실행: 마감의 몇 초 앞에 시작했다고 적고 나머지를 맞춰 고쳐도 거부한다 — 0.5 s 앞 12 deadline_copy (마지막 반환 뒤) · 60.0 s 앞 12 deadline_copy (마지막 반환 뒤) · 600.0 s 앞 12 deadline_copy (마지막 반환 뒤) · 6000.0 s 앞 12 deadline_copy (마지막 반환 뒤) · 26000.0 s 앞 12 deadline_copy (마지막 반환 뒤) · 26113.7 s 앞 12 deadline_copy (마지막 반환 뒤) · 26173.2 s 앞 12 launcher_copy (기다린 시간)
+    waves_zero — 돌아온 행이 있었는데 wave 를 부른 적이 없다고 적고 산출은 그대로 둔 것: 행 38 개 몫까지 받아들임 (인계 +0) · 39 개부터 start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참
+C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 454 (시작점 400 · 옵션 54) 가운데 위의 거부 360 만으로는 258 을 알아채지 못한다. 칸 표와 사실 표를 더하면 어떻게 되는지는 field_table_v5.py 가 본다
      옵션 1 options_file (MANIFEST 의 항목) · 옵션 1 options_file (적어 둔 값) · 옵션 1 record_files (HEADER.json) · 옵션 1 record_files (IDENTITY.json) · 옵션 1 record_files (RULE_A.json)
      옵션 3 maxfev (HEADER) · 옵션 3 maxfev (HEADER.options) · 옵션 3 maxfev (RULE_A.rules) · 옵션 3 maxfev (RULE_A.waves) · 옵션 3 maxfev (부르지 않은 wave)
      옵션 4 identity (맞아야 할 MANIFEST) · 옵션 4 identity (읽은 MANIFEST) · 옵션 4 seal_copy (HEADER.approval) · 옵션 4 seal_copy (HEADER.argv) · 옵션 4 seal_copy (HEADER.arrays)
@@ -378,32 +461,32 @@ C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 439 (시작점 
      시작점 4 post_checks (목록) · 시작점 4 uncalled_line (까닭 = 중지) · 시작점 4 uncalled_line (표지) · 시작점 4 unit_verdict (P4) · 시작점 4 unit_verdict (미완 표시)
      시작점 4 unit_verdict (이름) · 시작점 5 row_identity (objective) · 시작점 5 row_identity (region) · 시작점 5 row_identity (row) · 시작점 5 row_identity (run_id)
      시작점 5 row_identity (seed) · 시작점 5 row_identity (unit) · 시작점 5 row_identity (worker) · 시작점 5 row_identity (x0) · 시작점 6 first_call_note
-     시작점 6 row_result (목적함수의 조각) · 시작점 6 start_type (start_fixed) · 시작점 6 start_type (start_moved) · 시작점 6 start_type (start_moved_any) · 시작점 6 start_type (start_projected)
-     시작점 6 start_value (start_fixed) · 시작점 6 start_value (start_moved_any) · 시작점 6 start_value (start_projected) · 시작점 7 pair (중지 오류) · 시작점 7 partial_eval_count
-     시작점 7 partial_first_call (값) · 시작점 7 partial_first_call (형) · 시작점 7 partial_first_call_note · 시작점 7 partial_identity (objective) · 시작점 7 partial_identity (region)
-     시작점 7 partial_identity (row) · 시작점 7 partial_identity (run_id) · 시작점 7 partial_identity (seed) · 시작점 7 partial_identity (unit) · 시작점 7 partial_identity (worker)
-     시작점 7 partial_no_call_note · 시작점 7 partial_start_type (start_fixed) · 시작점 7 partial_start_type (start_moved) · 시작점 7 partial_start_type (start_moved_any) · 시작점 7 partial_start_type (start_projected)
-     시작점 7 partial_start_type (x_base) · 시작점 7 partial_start_value (start_fixed) · 시작점 7 partial_start_value (start_moved) · 시작점 7 partial_start_value (start_moved_any) · 시작점 7 partial_start_value (start_projected)
-     시작점 8 handoff_list (뺀 것) · 시작점 9 line_limits (HEADER) · 시작점 9 line_limits (RESOURCES) · 시작점 9 line_limits (감시 줄) · 시작점 9 operation_copy (waves 의 칸)
-     시작점 9 operation_copy (waves.first_unit) · 시작점 9 operation_copy (waves.global_stop_returned) · 시작점 9 operation_copy (waves.global_stop_supervise) · 시작점 9 operation_copy (waves.line_ok) · 시작점 9 operation_copy (waves.n_post_checks)
-     시작점 9 operation_copy (waves.n_tasks) · 시작점 9 operation_copy (waves.reason) · 시작점 9 operation_copy (waves.remaining) · 시작점 9 operation_copy (waves.supervise_called) · 시작점 9 operation_copy (waves.t0)
-     시작점 9 operation_copy (waves.t0_utc) · 시작점 9 operation_copy (waves.t_return) · 시작점 9 operation_copy (waves.task_ids) · 시작점 9 operation_copy (waves.wave) · 시작점 9 resources_copy
-     시작점 9 resources_copy (표본의 형) · 시작점 9 rule_copy (post_checks) · 시작점 9 rule_copy (units) · 시작점 9 rule_copy (waves 의 수) · 시작점 9 rule_copy (waves.p4_failures)
-     시작점 9 rule_copy (waves.p5_units) · 시작점 9 rule_copy (waves.reason) · 시작점 9 rule_copy (waves.supervise_called) · 시작점 9 rule_copy (waves.wave) · 시작점 9 rule_record (errors)
-     시작점 9 rule_record (params) · 시작점 9 rule_record (stop) · 시작점 9 rule_record (ticks) · 시작점 9 rule_record (unit_reasons) · 시작점 9 stop_text (중단 행의 지난 시간)
-     시작점 10 stage_copy (END_RECORD) · 시작점 10 stage_copy (OPERATION) · 시작점 10 store_copy (events) · 시작점 10 store_copy (seq) · 시작점 10 store_copy (summaries)
-     시작점 11 counts_copy (END_RECORD) · 시작점 11 counts_copy (global_stops) · 시작점 11 counts_copy (identities) · 시작점 11 counts_copy (not_run) · 시작점 11 counts_copy (not_run 의 까닭)
-     시작점 11 counts_copy (not_run_runs) · 시작점 11 counts_copy (planned_runs) · 시작점 11 counts_copy (planned_units) · 시작점 11 counts_copy (row_count_mismatch) · 시작점 11 counts_copy (run_states)
-     시작점 11 counts_copy (run_units) · 시작점 11 counts_copy (unaccounted_runs) · 시작점 11 counts_copy (unaccounted_units) · 시작점 11 counts_copy (unfit_units) · 시작점 11 counts_copy (unit_classes)
-     시작점 11 experiment_copy (executed_runs) · 시작점 11 experiment_copy (global_stops) · 시작점 11 experiment_copy (not_run) · 시작점 11 experiment_copy (persistent_stop) · 시작점 11 experiment_copy (post_checks)
-     시작점 11 experiment_copy (run_states) · 시작점 11 experiment_copy (unfit_units) · 시작점 11 experiment_copy (unit_classes) · 시작점 11 experiment_copy (unit_verdicts) · 시작점 11 integrity_copy (END_RECORD)
-     시작점 11 integrity_copy (STORE_A) · 시작점 11 rows_copy (ROWS_A.n_rows) · 시작점 11 warnings_copy · 시작점 12 approval_copy (HEADER.approval) · 시작점 12 approval_copy (HEADER.consumed_binding)
-     시작점 12 approval_copy (IDENTITY 의 세 해시) · 시작점 12 approval_copy (PRECHECK.consumed) · 시작점 12 approval_copy (PRECHECK.inputs) · 시작점 12 approval_copy (입력의 sha256 · 크기) · 시작점 12 approval_copy (한도)
-     시작점 12 arrays_copy (HEADER.approval) · 시작점 12 arrays_copy (HEADER.arrays) · 시작점 12 arrays_copy (HEADER.consumed_binding) · 시작점 12 arrays_copy (HEADER.inputs_start) · 시작점 12 arrays_copy (HEADER.inputs_start 의 기대값)
-     시작점 12 arrays_copy (IDENTITY.end 의 기대값) · 시작점 12 arrays_copy (IDENTITY.start) · 시작점 12 arrays_copy (IDENTITY.start 의 기대값) · 시작점 12 arrays_copy (PRECHECK.approval) · 시작점 12 arrays_copy (PRECHECK.consumed)
-     시작점 12 arrays_copy (PRECHECK.inputs) · 시작점 12 arrays_copy (npy 넷) · 시작점 12 deadline_copy (HEADER) · 시작점 12 deadline_copy (HEADER 의 시작 시각) · 시작점 12 deadline_copy (OPERATION)
-     시작점 12 handoff_reason · 시작점 12 header_copy (gates) · 시작점 12 header_copy (units) · 시작점 12 identity_copy (HEADER) · 시작점 12 identity_copy (launcher 가 읽은 자료 파일)
-     시작점 12 identity_copy (끝의 나머지 칸) · 시작점 12 launcher_copy (child_result) · 시작점 12 launcher_copy (rc) · 시작점 12 launcher_copy (stage 의 여섯) · 시작점 12 launcher_copy (기다리는 한도)
+     시작점 6 row_result (목적함수의 조각) · 시작점 6 row_result (재평가의 오류) · 시작점 6 start_type (start_fixed) · 시작점 6 start_type (start_moved) · 시작점 6 start_type (start_moved_any)
+     시작점 6 start_type (start_projected) · 시작점 6 start_value (start_fixed) · 시작점 6 start_value (start_moved_any) · 시작점 6 start_value (start_projected) · 시작점 7 pair (중지 오류)
+     시작점 7 partial_eval_count · 시작점 7 partial_first_call (값) · 시작점 7 partial_first_call (형) · 시작점 7 partial_first_call_note · 시작점 7 partial_identity (objective)
+     시작점 7 partial_identity (region) · 시작점 7 partial_identity (row) · 시작점 7 partial_identity (run_id) · 시작점 7 partial_identity (seed) · 시작점 7 partial_identity (unit)
+     시작점 7 partial_identity (worker) · 시작점 7 partial_no_call_note · 시작점 7 partial_start_type (start_fixed) · 시작점 7 partial_start_type (start_moved) · 시작점 7 partial_start_type (start_moved_any)
+     시작점 7 partial_start_type (start_projected) · 시작점 7 partial_start_type (x_base) · 시작점 7 partial_start_value (start_fixed) · 시작점 7 partial_start_value (start_moved) · 시작점 7 partial_start_value (start_moved_any)
+     시작점 7 partial_start_value (start_projected) · 시작점 8 handoff_list (뺀 것) · 시작점 9 line_limits (HEADER) · 시작점 9 line_limits (RESOURCES) · 시작점 9 line_limits (감시 줄)
+     시작점 9 operation_copy (waves 의 칸) · 시작점 9 operation_copy (waves.first_unit) · 시작점 9 operation_copy (waves.global_stop_returned) · 시작점 9 operation_copy (waves.global_stop_supervise) · 시작점 9 operation_copy (waves.line_ok)
+     시작점 9 operation_copy (waves.n_post_checks) · 시작점 9 operation_copy (waves.n_tasks) · 시작점 9 operation_copy (waves.reason) · 시작점 9 operation_copy (waves.remaining) · 시작점 9 operation_copy (waves.supervise_called)
+     시작점 9 operation_copy (waves.t0) · 시작점 9 operation_copy (waves.t0_utc) · 시작점 9 operation_copy (waves.t_return) · 시작점 9 operation_copy (waves.task_ids) · 시작점 9 operation_copy (waves.wave)
+     시작점 9 resources_copy · 시작점 9 resources_copy (표본의 형) · 시작점 9 rule_copy (post_checks) · 시작점 9 rule_copy (units) · 시작점 9 rule_copy (waves 의 수)
+     시작점 9 rule_copy (waves.p4_failures) · 시작점 9 rule_copy (waves.p5_units) · 시작점 9 rule_copy (waves.reason) · 시작점 9 rule_copy (waves.supervise_called) · 시작점 9 rule_copy (waves.wave)
+     시작점 9 rule_record (errors) · 시작점 9 rule_record (params) · 시작점 9 rule_record (stop) · 시작점 9 rule_record (ticks) · 시작점 9 rule_record (unit_reasons)
+     시작점 9 stop_text (중단 행의 지난 시간) · 시작점 10 stage_copy (END_RECORD) · 시작점 10 stage_copy (OPERATION) · 시작점 10 store_copy (events) · 시작점 10 store_copy (seq)
+     시작점 10 store_copy (summaries) · 시작점 11 counts_copy (END_RECORD) · 시작점 11 counts_copy (global_stops) · 시작점 11 counts_copy (identities) · 시작점 11 counts_copy (not_run)
+     시작점 11 counts_copy (not_run 의 까닭) · 시작점 11 counts_copy (not_run_runs) · 시작점 11 counts_copy (planned_runs) · 시작점 11 counts_copy (planned_units) · 시작점 11 counts_copy (row_count_mismatch)
+     시작점 11 counts_copy (run_states) · 시작점 11 counts_copy (run_units) · 시작점 11 counts_copy (unaccounted_runs) · 시작점 11 counts_copy (unaccounted_units) · 시작점 11 counts_copy (unfit_units)
+     시작점 11 counts_copy (unit_classes) · 시작점 11 experiment_copy (executed_runs) · 시작점 11 experiment_copy (global_stops) · 시작점 11 experiment_copy (not_run) · 시작점 11 experiment_copy (persistent_stop)
+     시작점 11 experiment_copy (post_checks) · 시작점 11 experiment_copy (run_states) · 시작점 11 experiment_copy (unfit_units) · 시작점 11 experiment_copy (unit_classes) · 시작점 11 experiment_copy (unit_verdicts)
+     시작점 11 integrity_copy (END_RECORD) · 시작점 11 integrity_copy (STORE_A) · 시작점 11 rows_copy (ROWS_A.n_rows) · 시작점 11 warnings_copy · 시작점 12 approval_copy (HEADER.approval)
+     시작점 12 approval_copy (HEADER.consumed_binding) · 시작점 12 approval_copy (IDENTITY 의 세 해시) · 시작점 12 approval_copy (PRECHECK.consumed) · 시작점 12 approval_copy (PRECHECK.inputs) · 시작점 12 approval_copy (입력의 sha256 · 크기)
+     시작점 12 approval_copy (한도) · 시작점 12 arrays_copy (HEADER.approval) · 시작점 12 arrays_copy (HEADER.arrays) · 시작점 12 arrays_copy (HEADER.consumed_binding) · 시작점 12 arrays_copy (HEADER.inputs_start)
+     시작점 12 arrays_copy (HEADER.inputs_start 의 기대값) · 시작점 12 arrays_copy (IDENTITY.end 의 기대값) · 시작점 12 arrays_copy (IDENTITY.start) · 시작점 12 arrays_copy (IDENTITY.start 의 기대값) · 시작점 12 arrays_copy (PRECHECK.approval)
+     시작점 12 arrays_copy (PRECHECK.consumed) · 시작점 12 arrays_copy (PRECHECK.inputs) · 시작점 12 arrays_copy (npy 넷) · 시작점 12 deadline_copy (HEADER) · 시작점 12 deadline_copy (HEADER 의 시작 시각)
+     시작점 12 deadline_copy (OPERATION) · 시작점 12 handoff_reason · 시작점 12 header_copy (gates) · 시작점 12 header_copy (units) · 시작점 12 identity_copy (HEADER)
+     시작점 12 identity_copy (launcher 가 읽은 자료 파일) · 시작점 12 identity_copy (끝의 나머지 칸) · 시작점 12 launcher_copy (child_result) · 시작점 12 launcher_copy (stage 의 여섯) · 시작점 12 launcher_copy (기다리는 한도)
      시작점 12 launcher_copy (사전 대조) · 시작점 12 launcher_copy (사후 대조) · 시작점 12 launcher_copy (용량 확인) · 시작점 12 launcher_copy (인계 허용) · 시작점 12 prep_time (OPERATION)
      시작점 12 run_a_copy (handoff) · 시작점 12 run_a_copy (ok) · 시작점 12 run_a_copy (record) · 시작점 12 run_a_copy (record 의 상태) · 시작점 12 run_a_copy (store_publish)
      시작점 12 run_a_copy (validity) · 시작점 12 runner_copy (calls) · 시작점 12 runner_copy (line_errors) · 시작점 12 runner_copy (ok) · 시작점 12 runner_copy (persistent_stop)
@@ -416,16 +499,19 @@ C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 439 (시작점 
      시작점 14 file_copy (META.postcheck.extra_executed) · 시작점 14 file_copy (META.postcheck.frame) · 시작점 14 file_copy (META.postcheck.modules) · 시작점 14 file_copy (PRECHECK.data) · 시작점 14 file_copy (PRECHECK.extra_executed)
      시작점 14 file_copy (PRECHECK.frame) · 시작점 14 file_copy (PRECHECK.modules) · 시작점 14 file_copy (PRECHECK.sources) · 시작점 14 file_copy (SOURCES_A_FRAME) · 시작점 14 file_copy (봉인의 lock)
      시작점 14 file_copy (이름) · 시작점 14 list_copy (HEADER.record_files) · 시작점 14 list_copy (META.postcheck.run_files)
-  앞에서 지난 행과 wave 를 다시 보지 않는 빠른 길과 매번 다시 보는 길 — 같은 결과 358 / 358 (까닭과 쓴 확인의 이름까지)
-D. 77 unit 전체 크기의 합성 기록과 틀린 판정기
+  앞에서 지난 행과 wave 를 다시 보지 않는 빠른 길과 매번 다시 보는 길 — 같은 결과 437 / 437 (까닭과 쓴 확인의 이름까지)
+D. 77 unit 전체 크기의 기록과 틀린 판정기 — full_20261208 은 2026-12-08 실행의 행과 감시 줄에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 것이다 (그 실행의 반경 1.0 에서 한 점으로 모여 돌려준 점이 비트까지 같은 행은 1e-9 씩 떼어 놓았다)
   full_complete: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
   full_stopped_at_row_9: start_match 참 · options_binding 참 · 대조 6,790 (관측 일치 6,789 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
   full_without_the_rho_of_row_10: start_match 참 · options_binding 참 · 대조 6,912 (관측 일치 6,912 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
-  A2 행의 예측에 A0 의 상자를 씀: 줄인 표의 시험 358 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_complete (6 start_value) · full_stopped_at_row_9 (6 start_value) · full_without_the_rho_of_row_10 (6 start_value)
-  ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음: 줄인 표의 시험 358 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_without_the_rho_of_row_10 (2 rho_not_run_without_cause)
-  인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례): 줄인 표의 시험 358 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_complete (8 handoff_list) · full_stopped_at_row_9 (8 handoff_list) · full_without_the_rho_of_row_10 (8 handoff_list)
-  중지 뒤의 ρ 인지를 이름의 글자 차례로 가름: 줄인 표의 시험 358 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_stopped_at_row_9 (2 rho_not_run_without_cause)
+  full_with_a_long_first_wave: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  full_20261208: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  2026-12-08 의 결과를 한 점으로 모인 행까지 그대로 두고 반경 0.1 의 것이라고 적은 기록: start_match 거짓 7 twin_rows (다른 시작점의 같은 점) · options_binding 참 — 시작점이 다른데 돌려준 점이 비트까지 같은 행이 unit 55 모두에 있다: 적은 곳 36 · 많은 곳 104, 돌아온 행의 79 – 93 %
+  A2 행의 예측에 A0 의 상자를 씀: 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_complete (6 start_value) · full_stopped_at_row_9 (6 start_value) · full_without_the_rho_of_row_10 (6 start_value) · full_with_a_long_first_wave (6 start_value) · full_20261208 (6 start_value)
+  ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음: 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_without_the_rho_of_row_10 (2 rho_not_run_without_cause) · full_20261208 (2 rho_denominators)
+  인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례): 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_complete (8 handoff_list) · full_stopped_at_row_9 (8 handoff_list) · full_without_the_rho_of_row_10 (8 handoff_list) · full_with_a_long_first_wave (8 handoff_list) · full_20261208 (8 handoff_list)
+  중지 뒤의 ρ 인지를 이름의 글자 차례로 가름: 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_stopped_at_row_9 (2 rho_not_run_without_cause)
+  디스크 표본의 간격을 메모리 표본을 재기 시작한 때부터 셈: 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_20261208 (13 loop_relation)
+  긴 wave 의 첫 표본부터 감시가 돌아올 때까지 바깥 단계 실행기가 쓰는 파일을 봐주지 않음: 줄인 표의 시험 437 가운데 깨진 것 0 · 전체 크기에서 거부한 정상 기록 full_with_a_long_first_wave (13 output_size)
 E. 짓는 함수와 실제 기록 — 2026-12-08 실행의 행과 감시 줄만 넣고 지은 것을 원본과 견줌
   같은 기록 15 / 15: STORE_A · ROWS_A · SUPERVISOR_A · HEADER · IDENTITY · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · RESOURCES · OPERATION · END_RECORD · RUN_A · META · PRECHECK
-F. 같은 실행의 행에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 기록
-  2026-12-08: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0

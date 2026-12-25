@@ -3,7 +3,7 @@
 보는 것
   1. 요청서가 적은 sha256 · 크기 = 지금 파일의 바이트. 요청서에 나오는 모든 sha256 (64 자리와 앞 8 자리) 을 이 도구가 아는가
   2. 요청서가 적은 줄 번호에 그 내용이 실제로 있는가. 요청서에 나오는 모든 줄 번호가 확인 목록에 들어 있는가. 파일 이름을 붙인 줄 번호는 그 파일의 것으로 확인했는가.
-     §4-11 의 관계 스물다섯이 드는 줄은 따로 하나씩 본다
+     §4-11 의 관계 스물아홉이 드는 줄은 따로 하나씩 본다
   3. 요청서의 숫자와 표 = 계산의 출력 (v1 의 design_calc · v2 의 design_calc_v2 · 이 폴더의 *.out.txt 와 JSON 셋)
   4. 판정기 규칙의 번호와 이름 = 모형 (judge_model_v5.py 가 정상 기록과 거부 경우에서 실제로 부르는 확인). 정상 기록과 거부 경우의 이름 = 모형의 것
   5. 시험 표의 이름 수 · 매개변수 수 · 경우 이름의 수 · COBYQA 호출의 합 · 실행 목록의 합. 영역의 상자 시험에 글자로 적은 값 = 모형의 계산
@@ -80,14 +80,14 @@ PINS = [
     ("docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md", None, "de3c74f3fe02e5f602c5d95323eb04a82e2f7699e0588e47f915c6d6104e79ad"),
     ("docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md", None, "498a9e4f6d8ffe8abada24c164dbbbee9a997dce4494069d5b8a73d717ccf699"),
     ("docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md", None, "4815f21e17f08d69ecf95db267bc6f35599c05b4329e61088186d4f4061345b9"),
-    (EV5 + "judge_model_v5.py", 276236, "34c0bf4d78a1a2476bb096592f8c29c5f344ea32f598eb2470785ac9847a39cf"),
-    (EV5 + "loop_v5.py", 66892, "2ce92219a26622c21b727cb98c97ec34ec1ec760e7438eb7eab52c847cb52a9e"),
-    (EV5 + "field_table_v5.py", 29310, "7e015161fdcba08ca4d640a8780ba55d088c4976ce190ed57ea8b2da5f6d2893"),
-    (EV5 + "FIELD_TABLE_v5.json", 390229, "1799290e0760df02a7f7788a934c37e44ab9fb9d893a54b40cfcc55669eb000f"),
-    (EV5 + "copies_v5.py", 16441, "9012e45649e009131004f12c974d4e508d47ab1a7268ea05c72bba8275bc11ee"),
-    (EV5 + "COPIES_v5.json", 421131, "f7f44f30ca1222edd2620992c011ba68fc28b0ab8e02c3cf743e92ce7e69cdf6"),
-    (EV5 + "facts_v5.py", 63070, "f27e8c1e1ee0cbb1de84a901e267caeb03d422f06b2a6d5ef4f6a612b3479a09"),
-    (EV5 + "FACTS_v5.json", 206249, "a614370b9246a98623405dc181e992eceb3576c025c79f2cce28b32d03d3fdd7"),
+    (EV5 + "judge_model_v5.py", 340549, "0170e02d890fe8c63eb0a52821e00edd0923892c09deaf4a72783961df0d126a"),
+    (EV5 + "loop_v5.py", 73575, "4a43a670365690f91142351eb4521d6417907732cd775306368a81a6e325e44a"),
+    (EV5 + "field_table_v5.py", 30206, "117c685931a95e936eecbd384cac883c3ee268702c61a0297e53fc1b52ad6bcb"),
+    (EV5 + "FIELD_TABLE_v5.json", 398367, "3d5134e459d29c67a60e3fef7248ab5250bc8ffad1c1818142203668d6fb04ec"),
+    (EV5 + "copies_v5.py", 16489, "8eaf50f0c73417c132cf66052406b015122d74d64fc043af067a8cef0f487c86"),
+    (EV5 + "COPIES_v5.json", 457066, "8ad5d9bc81fde4cc1565db3881a6bea2ffb2baec4e2072ccd3241ff6c909a621"),
+    (EV5 + "facts_v5.py", 84647, "026ffdf237ff2c58ccd5b30ef58fc83661d76708bf654f07badec91dd9ab78c0"),
+    (EV5 + "FACTS_v5.json", 266754, "36e87854717992a54643ac1e2fb3f050a65112963c8adb57e9ddad438daed97c"),
     ("tests/c4a_callcount.py", None, "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"),
     ("docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt", 46813, "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"),
     ("docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt", 42583, "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"),
@@ -146,6 +146,7 @@ JU, OU = "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt", "docs/REIL_C4A_OUTER_DR
 T0B2, TA, TC = "tests/test_reil_c4_0b2.py", "tests/test_reil_c4a.py", "tests/test_c4a_callcount.py"
 T5, T6 = "tests/test_reil_c5_pilot.py", "tests/test_reil_c6_profile.py"
 MON, CNT, P0 = "scripts/reil_c4_monitor.py", "tests/c4a_callcount.py", "scripts/reil_p0.py"
+OUTER = "evidence/reil_c4a_20261208/00_outer.py"                # 2026-12-08 실행의 바깥 감시 — 글로만 읽는다
 LINES = [
     (C6, 32, 33, r"^COBYQA_OPTIONS = \{.*\n.*\"initial_tr_radius\": 1\.0"), (C6, 32, 32, r"^COBYQA_OPTIONS = \{"),
     (C6, 149, 149, r"^def cobyqa_options\(\)"), (C6, 156, 156, r"for name, value in COBYQA_OPTIONS\.items\(\)"),
@@ -210,18 +211,34 @@ LINES = [
     (MON, 315, 318, r"stop_rule is not None(?s:.*)apply_rule\((?s:.*)break"), (MON, 339, 339, r"작업자가 마감 \("),
     (MON, 255, 255, r"return rss_w\.stale\(now\) or disk_w\.stale\(now\)"), (MON, 314, 314, r"reason = fresh\(clock\(\) - t0\)"), (MON, 330, 330, r"if reason is None and clock\(\) >= deadline_abs:"),
     (MON, 333, 333, r"reason = fresh\(clock\(\) - t0\)"), (MON, 341, 341, r"reason = fresh\(clock\(\) - t0\)"),
-    (H, 655, 655, r"^def classify\("), (H, 655, 676, r"^def classify\((?s:.*)\"traceback\": \["), (H, 788, 803, r"w = witness\((?s:.*)INFEASIBLE_RETURN(?s:.*)out\.update\(lab\)"),
+    (H, 655, 655, r"^def classify\("), (H, 655, 676, r"^def classify\((?s:.*)\"traceback\": \["),
     (H, 823, 846, r"^    def fun\(x\):$|^    def fun\(x\):\n(?s:.*)err = info"), (H, 837, 873, r"res = minimize\(fun(?s:.*)notify\(\"returned\""), (H, 856, 873, r"if box\.unknown_option:(?s:.*)notify\(\"returned\""),
     (H, 1026, 1083, r"^class _WarnBox:(?s:.*)warnings_n_truncated"),
     (H, 467, 480, r"^def jv_jd\((?s:.*)np\.sqrt(?s:.*)^def rho\((?s:.*)return max\("), (H, 474, 480, r"^def rho\((?s:.*)return float\(\"nan\"\)(?s:.*)return max\("), (H, 807, 878, r"^def _run_local\((?s:.*)^    return row$"),
     (H, 836, 848, r"with warnings\.catch_warnings\(\)(?s:.*)res = minimize\(fun(?s:.*)row\.update\(n_eval="), (H, 856, 859, r"if box\.unknown_option:(?s:.*)raise mon\.Structural"), (H, 875, 875, r"row\.update\(_assess\("),
     (H, 998, 1008, r"comp = r\[\"row\"\], r\[\"region\"\], r\[\"components\"\](?s:.*)comp\[o\] < m(?s:.*)hat\[\"final\"\]"), (H, 1018, 1018, r"^WARN_UNKNOWN_OPTION = \"Unknown solver options\""),
     (HB, 941, 972, r"^def _read_cell_region\((?s:.*)rho_list = "), (LA, 764, 775, r"p\.wait\(timeout=timeout\)(?s:.*)rec\[\"timed_out\"\] = True(?s:.*)rec\[\"wait_s\"\]"),
+    (LA, 754, 771, r"^def _run_child\((?s:.*)^    t = clock\(\)$(?s:.*)p = popen\((?s:.*)t_c0 = clock\(\)\n    rec\[\"wait_s\"\] = round\(t_c0 - t, 3\)$"),
     (LA, 1104, 1104, r"timeout = max\(0\.0, t_l0 \+ child_wait_s - clock\(\)\)"), (LA, 1143, 1143, r"child_maxrss_kib=resource\.getrusage\("), (RUN, 306, 306, r"^def _stderr_bytes\(\)"),
     (RUN, 703, 703, r"same_request = \(Path\(bms\) / rel\)\.resolve\(\) == Path\(request\)\.resolve\(\)"), (RUN, 832, 845, r"^    def __call__\(self, snap\)(?s:.*)except Exception(?s:.*)return reason"),
-    (RUN, 1520, 1545, r"^def validity_a\((?s:.*)if not \(v or \{\}\)\.get\(\"integrity_ok\"\)\](?s:.*)return \{\"valid\": not reasons"), (C5, 187, 187, r"^def termination_of\(res\)"),
+    (RUN, 1520, 1545, r"^def validity_a\((?s:.*)if not \(v or \{\}\)\.get\(\"integrity_ok\"\)\](?s:.*)return \{\"valid\": not reasons"),
+    # 아래는 보내기 전 정정 (원장 §229) 에서 새로 든 줄이다
+    (RUN, 1785, 1803, r"^    ctx = \{\"util\": util(?s:.*)^    header = \{(?s:.*)\"implementation_basis\": \{\"path\": IMPL_REQUEST(?s:.*)\"header\": header"), (RUN, 1798, 1798, r"\"prepare_elapsed_s\": clock\(\) - t_a0\}"),
+    (RUN, 1952, 1952, r"^    t_run0 = clock\(\)$"), (RUN, 2031, 2031, r"for k in h\.c5\.BLAS_VARS:"), (LA, 377, 378, r"\"OMP_NUM_THREADS\": \"1\"(?s:.*)\"OPENBLAS_NUM_THREADS\": \"1\", \"MKL_NUM_THREADS\": \"1\""),
+    (H, 814, 814, r"^    t0, c0 = time\.monotonic\(\), time\.process_time\(\)$"), (H, 877, 877, r"cpu=time\.process_time\(\) - c0, state=\"COMPLETED\"\)$"),
+    (OUTER, 47, 47, r"^SLICE_S_A = 6600\.0 "), (OUTER, 423, 423, r"\"slice_end_epoch\": slice_end\}$"), (OUTER, 488, 488, r"publish\(watch_part\(ev, name, k, \"begin\"\), begin_bytes\)"), (OUTER, 501, 501, r"publish\(target, dump\(doc\)\)"),
+    (MON, 292, 301, r"dead = \[w for w, p in procs\.items\(\)(?s:.*)drain\(\)(?s:.*)비정상 종료 (?s:.*)continue$"), (MON, 336, 337, r"== n_workers:(?s:.*)drain\(\)$"),
+    (RUN, 60, 63, r"^PREP_S = 900\.0 (?s:.*)^MEASURE_A = 25_800\.0 (?s:.*)^CLEAN_S = 600\.0 (?s:.*)^RECORD_S = 900\.0 "), (RUN, 736, 740, r"D_clean \+ RECORD_S\}(?s:.*)d_meas = t_run0 \+ MEASURE_A(?s:.*)\"D_rec\": d_clean \+ RECORD_S\}"),
+    (RUN, 1905, 1905, r"\"stderr_bytes_at_end\": _stderr_bytes\(\)"), (C5, 73, 73, r"^STRUCTURAL = \(MemoryError, OSError, KeyboardInterrupt, SystemExit, RecursionError\)$"),
+    (C5, 187, 194, r"^def termination_of\(res\)(?s:.*)return \"converged\"(?s:.*)MAX_EVAL_WARNING(?s:.*)return \"budget\"(?s:.*)return \"unclassified\"$"),
+    (H, 547, 594, r"^def j_vs\((?s:.*)np\.linspace\((?s:.*)^    return rec$"), (H, 712, 723, r"^def _evaluate\((?s:.*)jv, jd = jv_jd\((?s:.*)return rho\(jv, jd, den\[0\], den\[1\]\)"),
+    (H, 88, 88, r"^_OURS = frozenset\(.*__file__, e3a\.__file__, mon\.__file__, c5\.__file__, str\(HERE\.with_name\(\"reil_c4_hb\.py\"\)\)"), (H, 860, 863, r"^    if err is not None:\n        row\.update\(termination=\"solver_error\", witness=\"invalid:SOLVER_ERROR\"(?s:.*)n_out_NE=None\)$"),
+    (H, 860, 875, r"^    if err is not None:\n        row\.update\(termination=\"solver_error\"(?s:.*)^    else:\n        x = row\[\"x\"\](?s:.*)^        row\.update\(_assess\(task, ctx, x, prob, acc\)\)$"),
+    (H, 824, 828, r"^    def fun\(x\):\n        count\[\"n\"\] \+= 1\n(?s:.*)progress\(count\[\"n\"\]\)\n        v = _evaluate\("),
+    (OUTER, 132, 133, r"^    os\.link\(tmp, path\)\n    os\.unlink\(tmp\)$"),
+    (H, 773, 792, r"^def _assess\((?s:.*)value, comp = _evaluate\((?s:.*)w = witness\((?s:.*)\"witness\": w"), (H, 828, 828, r"v = _evaluate\(task, ctx, prob\[\"full\"\]\(x\), model_run\)\[0\]"),
 ] + [(TC, n, n, r"-I(?!.*-B)") for n in (38, 44, 179, 197, 256, 275, 541, 599, 643, 729)]
-REL_LINES = [                                            # §4-11 의 관계 스물다섯이 드는 줄 (관계의 차례)
+REL_LINES = [                                            # §4-11 의 관계 스물아홉이 드는 줄 (관계의 차례)
     (MON, 281, 343, r"while reason is None:(?s:.*)rss_w\.observe(?s:.*)apply_rule\((?s:.*)disk_w\.observe(?s:.*)t_stop = clock\(\)"), (MON, 319, 335, r"if ta - last_disk_try >= disk_every:(?s:.*)disk_w\.observe(?s:.*)break"),
     (MON, 302, 341, r"tb = clock\(\)(?s:.*)rss_w\.observe(?s:.*)apply_rule\((?s:.*)disk_w\.observe(?s:.*)정상 종료 직전"), (MON, 290, 290, r"if clock\(\) >= deadline_abs:"), (MON, 311, 311, r"clock\(\) >= deadline_abs:"), (MON, 330, 330, r"clock\(\) >= deadline_abs:"),
     (RUN, 853, 871, r"done = snap\.get(?s:.*)excluded_solver_error(?s:.*)n_rem = sum\(1 for t in planned if t not in done\)"), (RUN, 59, 59, r"^COST_MIN_SAMPLES = 8 "),
@@ -233,11 +250,20 @@ REL_LINES = [                                            # §4-11 의 관계 스
     (MON, 182, 190, r"\"structural\", tid(?s:.*)\"worker_end\"(?s:.*)\"origin\": \"worker\""), (MON, 224, 234, r"\"origin\": \"ours\", \"stage\": \"stop_rule\""), (MON, 264, 272, r"def drain\((?s:.*)except queue\.Empty:(?s:.*)return False"),
     (MON, 353, 367, r"p\.kill\(\)(?s:.*)alive_after = sum\((?s:.*)\"exitcodes\""), (MON, 204, 204, r"n_eval_observed"), (MON, 336, 342, r"== n_workers:(?s:.*)drain\(\)(?s:.*)break"),
     (MON, 275, 281, r"전에 시작하지 못했다(?s:.*)while reason is None:"), (MON, 162, 190, r"^def worker_loop\((?s:.*)for task in tasks:(?s:.*)\"origin\": \"worker\""), (MON, 281, 300, r"handle\(q\.get\(timeout=tick\)\)(?s:.*)drain\(\)(?s:.*)비정상 종료 "),
-    (H, 873, 873, r"^        notify\(\"returned\", \{"), (MON, 281, 285, r"while reason is None:(?s:.*)handle\(q\.get\(timeout=tick\)\)(?s:.*)except queue\.Empty"),
+    (H, 873, 873, r"^        notify\(\"returned\", \{"),
+    (MON, 344, 364, r"if reason is not None:(?s:.*)limits\[\"grace\"\](?s:.*)p\.kill\(\)(?s:.*)p\.join\(5\)(?s:.*)p\.join\(limits\[\"grace\"\]\)(?s:.*)drain\(0\.1\)(?s:.*)alive_after = "),
+    (MON, 360, 360, r"^    drained_ok = drain\(0\.1\)$"), (MON, 367, 367, r"\"exitcodes\": \{w: p\.exitcode"),
+    (MON, 357, 367, r"^    else:(?s:.*)p\.join\(limits\[\"grace\"\]\)(?s:.*)\"exitcodes\": \{w: p\.exitcode"), (MON, 281, 285, r"while reason is None:(?s:.*)handle\(q\.get\(timeout=tick\)\)(?s:.*)except queue\.Empty"),
     (MON, 314, 316, r"reason = fresh\((?s:.*)rule_snapshot\(tasks, ev, shared_prog, clock\(\) - t0, t0\)"), (RUN, 794, 825, r"def _unit_tick\((?s:.*)in_progress(?s:.*)미완 (?s:.*)unobserved"),
     (MON, 281, 289, r"handle\(q\.get\(timeout=tick\)\)(?s:.*)if ev\[\"structural\"\]:(?s:.*)구조 오류: (?s:.*)break"), (MON, 264, 301, r"def drain\((?s:.*)while reason is None:(?s:.*)비정상 종료 (?s:.*)continue"), (MON, 343, 343, r"^    t_stop = clock\(\)$"),
 ]
-CQ_LINES = [("main.py", 1441, 1474, r"^def _build_result\((?s:.*)penalty\)(?s:.*)result\.success = (?s:.*)result\.nfev = pb\.n_eval"),
+CQ_LINES = [("main.py", 1441, 1449, r"^def _build_result\((?s:.*)penalty\)(?s:.*)success and maxcv <= options\[Options\.FEASIBILITY_TOL\]"), ("main.py", 1467, 1467, r"LINALG_ERROR: \"A linear algebra error occurred\""),
+            ("main.py", 1471, 1471, r"result\.x = pb\.build_x\(x\)$"), ("main.py", 515, 524, r"if verbose:(?s:.*)Initial trust-region radius(?s:.*)Final trust-region radius(?s:.*)print\(\)$"),
+            ("main.py", 567, 576, r"except np\.linalg\.LinAlgError:(?s:.*)_build_result\((?s:.*)ExitStatus\.LINALG_ERROR"), ("main.py", 650, 650, r"fun_val, cub_val, ceq_val = _eval\($"),
+            ("main.py", 683, 683, r"pb\.type == \"nonlinearly constrained\"$"), ("main.py", 840, 840, r"fun_val, cub_val, ceq_val = _eval\(pb, framework, step, options\)$"), ("settings.py", 79, 79, r"Options\.NPT\.value: lambda n: 2 \* n \+ 1"),
+            ("framework.py", 1081, 1112, r"def enhance_resolution\(self, options\)(?s:.*)DECREASE_RADIUS_FACTOR\] \* self\._radius(?s:.*)self\.resolution"),
+            ("models.py", 33, 91, r"max_radius = 0\.5 \* np\.min\((?s:.*)for k in range\(1, options\[Options\.NPT\]\)(?s:.*)self\._lhs_cache = None$"), ("models.py", 655, 677, r"self\._interpolation = Interpolation\((?s:.*)for k in range\(options\[Options\.NPT\]\):(?s:.*)raise MaxEvalError(?s:.*)= pb\(\n"),
+            ("problem.py", 806, 806, r"x_full = self\.build_x\(x\)$"), ("problem.py", 1130, 1148, r"def build_x\(self, x\)(?s:.*)return self\._orig_bounds\.project\(x_full\)$"), ("problem.py", 1146, 1148, r"x \* self\._scaling_factor(?s:.*)self\._orig_bounds\.project\(x_full\)$"),
             ("main.py", 1426, 1427, r"if pb\.n_eval >= options\[Options\.MAX_EVAL\]:\n        raise MaxEvalError"),
             ("main.py", 1451, 1468, r"RADIUS_SUCCESS: \"The lower bound for the trust-region \"(?s:.*)MAX_EVAL_WARNING(?s:.*)MAX_ITER_WARNING(?s:.*)linear algebra"),
             ("main.py", 983, 988, r"options\[Options\.RHOBEG\] < options\[Options\.RHOEND\]"),
@@ -394,13 +420,27 @@ def numbers():
     NUM["뺌알아챔"] = str(n(NUM["확인"]) - n(x[4]))
     assert len(FT.OVERLAP) <= n(NUM["뺌겹침"])
     NUM["겹침글"] = " / ".join(f"{'옵션' if k[0] == 'options_binding' else '시작점'} {k[1]} `{k[2]}` — {v}" for k, v in FT.OVERLAP.items())
-    for k, name in (("전체완주", "full_complete"), ("전체중단", "full_stopped_at_row_9"), ("전체건너뜀", "full_without_the_rho_of_row_10")):
+    for k, name in (("전체완주", "full_complete"), ("전체중단", "full_stopped_at_row_9"), ("전체건너뜀", "full_without_the_rho_of_row_10"), ("전체긴", "full_with_a_long_first_wave"), ("전체실제", "full_20261208")):
         NUM[k] = one(rf"  {name}: start_match 참 · options_binding 참 · 대조 ([\d,]+) ", jm)
+    NUM["전체수"] = str(len(J.FULL))
+    assert list(J.FULL) == ["full_complete", "full_stopped_at_row_9", "full_without_the_rho_of_row_10", "full_with_a_long_first_wave", "full_20261208"]
     w = re.findall(r"줄인 표의 시험 (\d+) 가운데 깨진 것 (\d+) · 전체 크기에서 거부한 정상 기록 (.+)", jm)
-    assert len(w) == 4 and {v[1] for v in w} == {"0"} and n(w[0][0]) == n(NUM["정상"]) + n(NUM["거부"]) and all(v[2].strip() for v in w)
+    assert len(w) == len(J.WRONG) == 6 and {v[1] for v in w} == {"0"} and n(w[0][0]) == n(NUM["정상"]) + n(NUM["거부"]) and all(v[2].strip() for v in w)
     NUM["줄인시험"] = w[0][0]
     assert one(r"같은 기록 (15) / 15", jm)
-    NUM["실제행"] = one(r"  2026-12-08: start_match 참 · options_binding 참 · 대조 [\d,]+ \(관측 일치 ([\d,]+) ", jm)
+    NUM["실제행"] = one(r"  full_20261208: start_match 참 · options_binding 참 · 대조 [\d,]+ \(관측 일치 ([\d,]+) ", jm)
+
+    NUM["이름조건"] = str(len(J.SHOWS))
+    assert set(J.SHOWS) == set(J.NORMAL) | set(J.FULL)                     # 정상 기록마다 이름이 말하는 일이 정말 있는지 본다
+    a, b, more, d = one(r"slow_unit_in_a_stopped_wave — [^:]+: 참 ([\d.]+) · ([\d.]+) 으로 적으면 받아들임 \(인계 \+(\d+)\) · ([\d.]+) 으로 적으면 start_match 거짓 13 loop_relation \(쉬지 않는 작업자\)", jm)
+    assert more == "1" and float(b) <= 900 < float(a)
+    NUM["늦은끝"], NUM["당긴끝"], NUM["많이당긴끝"] = a, f"{float(b):g}", f"{float(d):g}"
+    gap, NUM["늦은반환"], told = one(r"invalid_returned_too_late — 마지막 wave 가 돌아온 뒤 ([\d.]+) s 에, 정리 마감을 ([\d.]+) s 넘겨 기록을 시작한 실행: 마감의 몇 초 앞에 시작했다고 적고 나머지를 맞춰 고쳐도 거부한다 — (.+)", jm)
+    told = re.findall(r"([\d.]+) s 앞 12 (deadline_copy|launcher_copy) \((마지막 반환 뒤|기다린 시간)\)", told)
+    assert float(told[0][0]) == 0.5 and abs(float(gap) - float(NUM["늦은반환"]) - 0.5 - float(told[-1][0])) < 0.11 and len(told) == 7 and {v[1] for v in told} == {"deadline_copy", "launcher_copy"}
+    NUM["늦은반환"], NUM["당긴자리"] = f"{float(NUM['늦은반환']):g}", {7: "일곱"}[len(told)]
+    NUM["남은산출"], NUM["남은산출거부"] = one(r"waves_zero — 돌아온 행이 있었는데 wave 를 부른 적이 없다고 적고 산출은 그대로 둔 것: 행 (\d+) 개 몫까지 받아들임 \(인계 \+0\) · (\d+) 개부터 start_match 거짓 13 output_size \(돌아온 행의 수\) · options_binding 참", jm)
+    assert n(NUM["남은산출거부"]) == n(NUM["남은산출"]) + 1
 
     # ---------------------------------------------------------------- 이 판에서 더한 경우를 v4 의 모형에
     two = [tuple(map(n, v)) for v in re.findall(r"(?m)^== .+? (\d+) — v4 의 규칙이 받아들임 (\d+) · 거부 (\d+) · 넣을 수 없음 (\d+)$", a4)]
@@ -430,9 +470,9 @@ def numbers():
     NUM["변조"], NUM["변조종류"] = one(r"B\. 같은 실행에 변조 하나씩 (\d+) \(변조의 종류 (\d+)\) — 적힌 항목이 거짓 (?:\1) · 놓침 0", rr)
     NUM["섞은"] = c(one(r"C\. .*? 두 실행을 섞은 기록 (\d+) — 거부 (?:\1) · 받아들임 0", rr))
     NUM["재생틱"], same = one(r"(?m)^tick ([\d,]+) / ([\d,]+)$", rp)
-    NUM["띄움"], NUM["쉰시간"], _, _, NUM["오래된행"], _ = one(r"폭 5\.0 s 에 견준 2026-12-08 의 실제 \(최대\) — wave 의 시작에서 작업자가 시작을 알리기까지 ([\d.]+) s · 작업 사이에 쉰 시간 ([\d.]+) s \([\d,]+ 곳\) · 시작을 알리고 첫 작업까지 ([\d.]+) s · 마지막 작업에서 끝을 알리기까지 ([\d.]+) s · "
+    NUM["띄움"], NUM["쉰시간"], NUM["첫작업"], NUM["끝알림"], NUM["오래된행"], _ = one(r"폭 5\.0 s 에 견준 2026-12-08 의 실제 \(최대\) — wave 의 시작에서 작업자가 시작을 알리기까지 ([\d.]+) s · 작업 사이에 쉰 시간 ([\d.]+) s \([\d,]+ 곳\) · 시작을 알리고 첫 작업까지 ([\d.]+) s · 마지막 작업에서 끝을 알리기까지 ([\d.]+) s · "
                                                         r"그때까지 끝났는데 세지 않은 행의 나이 ([\d.]+) s · 한 바퀴 ([\d.]+) s", rp)
-    NUM["뒤처리"], NUM["기록시간"], NUM["메모리비"], _, NUM["틈"] = one(r"launcher 의 폭 60 s 와 64 MiB — 실행기가 산 시간보다 더 기다린 것 ([\d.]+) s · 마지막 wave 가 돌아온 때에서 마지막 쓰기까지 ([\d.]+) s · 메모리 표본의 최대 ÷ \(가장 컸던 프로세스 × 5\) = ([\d.]+) · 사전 대조까지 쓴 시간 ([\d.]+) s \(한도는 300 s\) · "
+    NUM["뒤처리"], NUM["기록시간"], NUM["반환기록"], NUM["마감앞"], NUM["메모리비"], _, NUM["틈"] = one(r"launcher 의 폭 60 s 와 64 MiB — 실행기가 산 시간보다 더 기다린 것 ([\d.]+) s · 마지막 wave 가 돌아온 때에서 마지막 쓰기까지 ([\d.]+) s \(기록을 시작하기까지 ([\d.]+) s\) · 기록을 시작한 때에서 launcher 가 본 끝까지 ([\d.]+) s · 메모리 표본의 최대 ÷ \(가장 컸던 프로세스 × 5\) = ([\d.]+) · 사전 대조까지 쓴 시간 ([\d.]+) s \(한도는 300 s\) · "
                                               r"폭을 두지 않은 wave 사이의 틈 ([\d.]+) s", rp)
     at, whole, low, high, turns = one(r"통지를 1 s 다 기다린 바퀴 ([\d,]+) / ([\d,]+) — ([\d.]+) – ([\d.]+) s \(빈 큐로 세는 것은 1\.0 이상 1\.2 s 미만\) · 나머지 바퀴와 통지의 수 (.+?) · 한 tick 에 새로 센 완료는 많아야 2", rp)
     turns = [v.split("/") for v in turns.split(" · ")]
@@ -440,12 +480,39 @@ def numbers():
     NUM["기다린바퀴"], NUM["기다린길이"], NUM["기다린최대"], NUM["바퀴통지"] = f"{at} / {whole}", f"{low} – {high}", f"{float(high):.2f}", " / ".join(turns[0])
     NUM["끝표본"] = one(r"마지막 표본에서 멈출 때까지 길어야 ([\d.]+) s \(봐주는 것 7\.0 s\)", rp)
     NUM["끝의크기"], NUM["덩어리"], NUM["돌아온행"], NUM["평가수"], NUM["평가경고"] = one(r"산출의 크기 — 끝의 stderr ([\d,]+) B = ([\d,]+) × \(돌아온 행 ([\d,]+) \+ 셀 11\) True · .*? 그 wave 의 돌아온 행 12 / 12 · 평가 ([\d,]+) 번 · 평가마다의 경고 \[(\d+)\]", rp)
+    _, NUM["돌아옴"] = one(r"멈춘 때에서 돌아온 때까지 ([\d.]+) – ([\d.]+) s \(12 wave 모두 중지 없이 끝났고 남은 작업자가 없다 — 위쪽 끝은 20\.1 s\)", rp)
+    NUM["돌아옴"] = f"{float(NUM['돌아옴']):.3f}"
+    NUM["사슬"], chain, NUM["끝더함"] = one(r"크기의 사슬 — .*? 첫 디스크 표본과 같은 곳 (\d+) / (\d+) · .*? 끝 기록을 쓴 뒤의 [\d,]+ B 와 같음 True · launcher 가 잰 [\d,]+ B 는 .*? 저장소 상태 글 ([\d,]+) B 를 더한 것 True", rp)
+    assert NUM["사슬"] == chain and NUM["끝더함"] == c(J.AFTER_BYTES)
+    a, NUM["줄인자리"], NUM["줄인거부"], b, d = one(r"줄인 표의 온전한 기록 complete .*? 모두에 맞는 덩어리의 크기 \(([\d, ]+)\) · 돌아온 행 하나를 숨기면 (\d+) 자리 가운데 (\d+) · 지어내면 (\d+) 자리 가운데 (\d+) 를 크기만으로 거부", rp)
+    assert (b, d) == (NUM["줄인자리"], NUM["줄인거부"])
     hid, made_up = one(r"돌아온 행 하나를 숨기면 — ([\d,]+) 자리 가운데 끝의 수까지 보면 (?:\1) ", rp), one(r"돌아온 행 하나를 지어내면 — ([\d,]+) 자리 가운데 끝의 수까지 보면 (?:\1) ", rp)
+    NUM["덩어리줄"], NUM["덩어리경로"], NUM["덩어리나머지"], most, NUM["덩어리한도"] = one(r"한 덩어리의 글 — 경로로 시작하는 줄 (\d+) \(경로 (\d+) 자\) 과 나머지 (\d+) B\. 판정기가 두는 위쪽 끝 ([\d,]+) B 는 경로가 ([\d,]+) 자일 때까지다", rp)
+    assert n(most) == J.LOOP.BLOCK_MOST == 8 << 10 and n(NUM["덩어리줄"]) * n(NUM["덩어리경로"]) + n(NUM["덩어리나머지"]) == n(NUM["덩어리"]) == J.LOOP.BLOCK
+    NUM["긴덩어리"] = c(J.LOOP.BLOCK + J.LONGER_PATH)
+    assert J.LONGER_PATH == n(NUM["덩어리줄"]) * 132
+    NUM["적은경고"] = one(r"평가 한 번이 경고를 (열다섯) 내는 환경", J.another_environment.__doc__) and "15"
     assert hid == made_up and n(NUM["끝의크기"]) == n(NUM["덩어리"]) * (n(NUM["돌아온행"]) + 11) and n(NUM["돌아온행"]) < n(NUM["실제행"])      # 나머지는 오류로 끝난 행이다 (경고가 없다)
     NUM["크기자리"] = hid
     NUM["멈춘표본"], NUM["숨긴앞"], NUM["숨긴뒤"] = one(r"첫 wave 를 디스크 표본 (\d+) 곳에서 멈춘 것으로 보면 — 오류로 적어도 크기가 맞는 행: 먼저 끝난 것부터 (\d+ – \d+) · 멈추기 10 s 앞까지 끝난 것 가운데 늦게 끝난 것부터 (\d+ – \d+) ", rp)
     assert NUM["재생틱"] == same and len(re.findall(r"어긋난 관계 0 .*? 규칙 기록 전체가 같음 True", rp)) == 12
     NUM["격자"], NUM["격자옛"] = map(c, one(r"([\d,]+) 쌍 — 받음 (?:\1) · 요청서 v4 의 식이 거부했을 것 ([\d,]+) · 첫 표본이 0\.0 초에 끝난 줄도 받음 True", rp))
+
+    # 두 번째 정정에서 더한 규칙 — 그 실행의 돌아온 행 (재생 7) 과, 반경을 속인 기록 (모형의 D)
+    NUM["평가수범위"], NUM["반복수범위"], NUM["어긴최대"] = one(r"돌아온 행 " + NUM["돌아온행"] + r" — 평가 수 ([\d,]+ – [\d,]+) · 반복 수 ([\d,]+ – [\d,]+) · 평가 수가 9 – 9 \+ 2 × 반복 수의 밖 0 · 반복 6 미만 0 · 상자 밖의 점 0 · "
+                                                                r"간격 제약을 어긴 만큼의 최대 ([\d.e-]+) \(봐주는 것 2e-12\) · `fun` 과 `value` 가 다른 행 0 · 재평가의 오류 0", rp)
+    assert 0 < float(NUM["어긴최대"]) < 1e-14
+    NUM["같은묶음"], NUM["일찍묶음"], NUM["같은점묶음"], NUM["같은점행"] = one(r"자료 행 · 상자 · run 이 같은 묶음 ([\d,]+) 가운데 처음 9 평가 안에서 오류가 난 묶음 ([\d,]+) · 어긋남 0 · 한 번도 불리지 않은 행 0 · "
+                                                                            r"돌려준 점이 비트까지 같은 묶음 ([\d,]+) \(행 ([\d,]+)\) · 거기서 값이나 라벨이 다른 것 0", rp)
+    NUM["같은시작묶음"], NUM["같은시작행"], NUM["꼭짓점행"], NUM["꼭짓점시작"] = one(r"반경 1\.0 에서 시작점이 같아지는 묶음 ([\d,]+) \(행 ([\d,]+)\) — 결과가 다른 묶음 0\. 그 시작점이 다른데 돌려준 점이 비트까지 같은 행 0 · 꼭짓점에서 끝난 행 (\d+) \(그 실행의 시작점은 (\d+) 가지\)\. "
+                                                                                           r".*? 마지막 자리가 받아들이는가 False", rp)
+    NUM["섞인적"], NUM["섞인많"], NUM["남은합"] = one(r"다른 반경의 결과를 섞은 기록 — 그 실행의 unit 마다 돌려준 점 가운데 서로 다른 것 (\d+) – (\d+) · 되살린 정상 기록 \(한 점에 모인 행은 떼어 놓은 것\) 에 반경 1\.0 의 결과 그대로 남은 행 unit 마다 \d+ – \d+ · 모두 ([\d,]+)", rp)
+    NUM["섞임받음"] = one(r"작은 정상 기록의 J_V\|A0\|1 128 행 가운데 (\d+) 행을 그 결과로 적음 \(겹친 점의 행은 많아야 7\) → 받아들임", rp)
+    NUM["섞임거부"] = one(r"작은 정상 기록의 J_V\|A0\|1 128 행 가운데 (\d+) 행을 그 결과로 적음 \(겹친 점의 행은 많아야 8\) → start_match 거짓 7 twin_rows \(다른 시작점의 같은 점\) · options_binding 참", rp)
+    one(r"(네 unit \(J_V\|A0\|1 · J_D\|A0\|1 · J_V\|A0\|2 · J_D\|A0\|2\) 에 점마다 한 행씩 \d+ 행 → 받아들임 · 그 기록의 ρ 의 분모 넷 가운데 반경 1\.0 의 최솟값인 것 4)", rp)
+    NUM["분모unit"], NUM["분모끝"] = one(r"ρ 의 분모를 정하는 unit (\d+) — 가장 작은 값의 행이 끝자리가 갈리는 좌표에 놓인 것 (\d+) \(", rp)
+    NUM["한점unit"], NUM["한점적은"], NUM["한점많은"], NUM["한점비"] = one(r"적은 기록: start_match 거짓 7 twin_rows \(다른 시작점의 같은 점\) · options_binding 참 — .*? 비트까지 같은 행이 unit (\d+) 모두에 있다: 적은 곳 (\d+) · 많은 곳 (\d+), 돌아온 행의 (\d+ – \d+) %", jm)
+    assert (J.POINTS, J.ROUNDS, J.SAME_POINT, J.SAME_ENDS, J.PRINTED) == (9, 6, 1e-9, 8, "trust-region radius") and (J.KEPT, J.GAP) == (J.Fraction(1, 10 ** 12), J.Fraction(1, 10 ** 4))
 
     # ---------------------------------------------------------------- 사본 표
     hard = one(r"1\. 정상 기록 " + NUM["정상"] + r" — 두 곳 이상에 적힌 값 [\d,]+ · 자리 [\d,]+ · 적힌 자리의 이름이 다른 묶음 ([\d,]+) · 자리의 이름 ([\d,]+)", cp)
@@ -483,14 +550,25 @@ def numbers():
     x = one(r"(?m)^라\. .*? 받아들이는 조각 — 갈리는 사실 (\d+) 에서 0 \(판정한 기록 (\d+)\) · 고정한 사실 (\d+) 에서 0 \(판정한 기록 (\d+)\) · 일부러 두 사실을 묶은 짝에서는 찾는다$", fp)
     assert (n(x[0]), n(x[2])) == (len(G), len(P)) and fp.count("따로 바뀔 수 있음") >= 1 and fp.index("따로 바뀔 수 있음") > fp.index("(시험) 두 사실을 한 줄로 묶은 것")
     NUM["모든사실"], NUM["조각기록"] = str(len(G) + len(P)), c(n(x[1]) + n(x[3]))
+    x = one(r"(?m)^   산출의 크기를 적은 칸만 \(같은 때에 잰 것끼리 묶은 넷의 모든 조합 — 판정한 기록 (\d+)\) 바꿔도 받아들이는 사실 (\d+) — 위에 세지 않았다\.", fp)
+    only = [m[1] for m in re.finditer(r"(?m)^   ([^\n]+): 자리 \d+ · 판정한 기록 \d+ · 조각 0\n      산출의 크기를 적은 칸만: ", fp)]
+    assert n(x[1]) == len(only) <= 9 and len(set(only)) == len(only)
+    NUM["크기만기록"], NUM["크기만사실"], NUM["크기만이름"] = c(n(x[0])), x[1], " · ".join(f"'{v}'" for v in only)
     NUM["갈리는한칸"], NUM["갈리는섞음"] = c(sum(v["하나씩"] for v in G.values())), c(sum(v["여럿씩"] for v in G.values()))
     NUM["고정한칸"], NUM["고정섞음"] = c(sum(v["하나씩"] for v in P.values())), c(sum(v["여럿씩"] for v in P.values()))
     NUM["시험갈리는"], NUM["시험고정"] = map(c, one(r"등록 시험이 쓰는 것 갈리는 사실 (\d+) · 고정한 사실 (\d+) ", fa))
+    NUM["맞춘기록"], NUM["맞춘사실"], NUM["맞춘거부"] = map(c, one(r"(?m)^마\. 맞춘 칸에 다른 쪽의 값을 남긴 기록 (\d+) \(사실 (\d+)\) — 거부 (\d+)\. 받아들인 것은 이름마다 까닭이 있다$", fa))
+    two = re.findall(r"(?m)^   (.+?) 를 다른 쪽의 것으로 남겨도 두 방향 모두 받아들이는 사실 (\d+) — 그 칸들은 그 사실을 말하지 않는다: (.+)$", fa)
+    assert len(two) == 2 and "그 짝에서만" in two[0][0] and [v[1] for v in two] == ["1", "1"]
+    TOLD_BY = {"다른 시계": {"utc", "t0_utc", "start_utc", "end_utc"}, "폭": {"t_return", "t_rec0", "final_snapshot", "wait_s", "child_maxrss_kib", "prepare_elapsed_s", "t_stop", "worker_end", "cpu", "stderr_bytes"},
+               "따로": {"rss", "disk", "exitcodes", "structural", "run_files"}, "한쪽": {"message", "traceback"}}      # §4-10 의 (마) 가 네 갈래로 적은 이름 — 받아들인 이름이 달라지면 글을 다시 본다
+    assert {k for k, v in F["맞춘 칸"].items() if v["받아들임"] and not k.startswith("(")} == set().union(*TOLD_BY.values())
+    NUM["맞춘짝둘"], NUM["맞춘짝글"], NUM["맞춘모두둘"], NUM["맞춘모두글"] = *two[0][1:], *two[1][1:]
     FIFTEEN = ("STORE_A", "ROWS_A", "SUPERVISOR_A", "HEADER", "IDENTITY", "COUNTS", "ROW_INTEGRITY_A", "WARNINGS", "RULE_A", "RESOURCES", "OPERATION", "END_RECORD", "RUN_A", "META", "PRECHECK")
     FAMILY = (("중지의 까닭 — ", "중지의 까닭 — ", "중지의 까닭 (이것인가, 뒤의 것인가)"), ("비용 규칙의 tick — ", "비용 규칙의 tick — ", "비용 규칙의 tick 의 수"), ("비용 규칙의 설명 글 — ", "비용 규칙의 설명 글 — ", "비용 규칙의 설명 글"),
               ("입력의 기대 sha256 — ", "입력의 기대 sha256 — ", "입력의 기대 sha256"), ("자료 파일의 크기 — ", "자료 파일의 크기 — ", "자료 파일의 크기"),
               ("소스 목록 밖 파일의 ", "소스 목록 밖 파일의 ", "소스 목록 밖에서 실행되는 파일의 기대값"), ("파일의 자리 — ", "파일의 자리 — ", "파일의 자리"),
-              ("부르지 않은 wave 의 ", "부르지 않은 wave 의 ", "부르지 않은 wave 의 계획"), *((h, "wave 의 ", "wave 의 계획") for h in ("wave 의 번호", "wave 의 작업", "wave 의 첫 unit")))
+              ("산출 용량이 상한 안인가 — ", "산출 용량이 상한 안인가 — ", "산출 용량이 상한 안인가 (P6)"), ("부르지 않은 wave 의 ", "부르지 않은 wave 의 ", "부르지 않은 wave 의 계획"), *((h, "wave 의 ", "wave 의 계획") for h in ("wave 의 번호", "wave 의 작업", "wave 의 첫 unit")))
 
     def files_of(places):
         got = {p.split(".")[0].split("[")[0] for p in places}
@@ -534,12 +612,13 @@ def numbers():
     RESULT = (
         ("시작점", ("완료 작업의 x0", "완료 작업의 run 번호", "완료 작업의 unit", "완료 작업의 나머지 신원 (목적 · 영역 · 셀 · seed)", "완료 작업의 예측 시작점과 첫 평가점", "부분 기록 작업의 x0", "부분 기록 작업의 예측 시작점과 첫 평가점",
                  "완료 행이 첫 평가를 했는가", "부분 기록이 첫 평가를 했는가", "배열 MANIFEST 의 sha256", "배열 네 파일이 봉인과 같은가")),
-        ("옵션", ("봉인 MANIFEST 의 sha256", "옵션 표의 sha256", "옵션의 세대", "initial_tr_radius 의 값", "나머지 옵션 여섯의 값", "maxfev", "최적화기가 모른다고 한 옵션이 있는가", "봉인의 대조가 통과했는가", "끝에서 옵션을 다시 읽었는가")),
+        ("옵션", ("봉인 MANIFEST 의 sha256", "옵션 표의 sha256", "옵션의 세대", "initial_tr_radius 의 값", "나머지 옵션 여섯의 값", "maxfev", "최적화기가 모른다고 한 옵션이 있는가", "부분 기록에서 최적화기가 모른다고 한 옵션이 있는가", "봉인의 대조가 통과했는가", "끝에서 옵션을 다시 읽었는가")),
         ("인계 목록", ("unit 이 다 끝났는가 (마지막 작업 하나)", "작업이 끝났는가 (멈춘 바로 뒤)", "작업 넷이 마감 바로 뒤에 끝났는가", "부분 기록을 돌려받았는가", "unit 이 900 s 를 넘겼는가 (마지막 작업이 마감 앞에 끝났는가)", "마지막 wave 를 불렀는가", "wave 를 하나라도 불렀는가",
-                  "ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가)", "J_Vs 의 미실행 분류", "ρ 의 미실행 분류", "계획한 unit 의 목록", "첫 셀의 끝점 관문의 판정", "행의 시각이 맞는가 (P4)", "작업자가 남았는가 (P1)",
-                  "wave 뒤에 다시 잰 용량이 상한 안인가 (P6)", "정리 마감 안에 돌아왔는가 (D_clean)", "끝에서 입력이 달라졌는가", "끝 기록을 쓴 뒤에 잰 산출 용량이 상한 안인가", "끝 기록을 기록 한도 안에 다 썼는가",
-                  "launcher 의 용량 확인이 통과했는가", "launcher 의 사후 대조가 통과했는가", "launcher 자신의 오류가 없는가", "사전 대조가 통과했는가", "STORE_A 의 게시가 성공했는가")),
-        ("다음 단계가 읽는 값", ("완료 행의 다시 계산한 값 (분모가 아닌 행)", "ρ 의 분모의 값", "ρ 행의 값", "ρ 행의 두 성분 가운데 값을 정하지 않은 쪽", "완료 행의 점이 허용 안인가 (증인인가)", "완료 행이 오류로 끝났는가", "완료 행이 수렴했는가, 평가 수를 다 썼는가", "완료 행의 평가 수")),
+                  "ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가)", "J_Vs 의 미실행 분류", "ρ 의 미실행 분류", "계획한 unit 의 목록", "첫 셀의 끝점 관문의 판정", "행의 시각이 맞는가 (P4)", "작업자가 남았는가 (P1)", "멈추면서 큐를 끝까지 비웠는가",
+                  "wave 뒤에 다시 잰 여유가 하한 위인가 (P6)", "산출 용량이 상한 안인가 — wave 뒤에 다시 잰 것 (P6)", "정리 마감 안에 돌아왔는가 (D_clean)", "끝에서 입력이 달라졌는가", "산출 용량이 상한 안인가 — 끝 기록을 쓰기 전", "산출 용량이 상한 안인가 — 끝 기록을 쓴 뒤", "끝 기록을 기록 한도 안에 다 썼는가",
+                  "산출 용량이 상한 안인가 — launcher 의 확인", "launcher 의 사후 대조가 통과했는가", "launcher 자신의 오류가 없는가", "사전 대조가 통과했는가", "STORE_A 의 게시가 성공했는가")),
+        ("다음 단계가 읽는 값", ("완료 행의 다시 계산한 값 (분모가 아닌 행)", "ρ 의 분모의 값", "ρ 행의 값", "ρ 행의 두 성분 가운데 값을 정하지 않은 쪽", "완료 행의 점이 허용 안인가 (증인인가)", "완료 행이 오류로 끝났는가", "완료 행이 수렴했는가, 평가 수를 다 썼는가", "완료 행의 평가 수",
+                  "완료 행을 다시 계산했는가 (재평가의 오류)", "완료 행의 점이 유한한가", "완료 행의 점이 상자 안인가", "같은 점을 돌려준 두 행의 값", "처음 아홉 평가 안에서 오류가 났는가 (자료 행 · 상자 · run 이 같은 행 셋)", "최적화기가 목적함수를 불렀는가 (상자 · run 이 같은 모든 행)")),
     )
 
     def result_table():
@@ -560,7 +639,7 @@ def numbers():
     NUM["표결과"] = result_table()
     NUM["표관계"] = "\n".join(["| 번호 | 관계 | 언제나 성립하는 것 | 소스 |", "|---|---|---|---|"]
                            + [f"| {i} | {r[0]} | {r[1]} | {r[2].replace('reil_c4_monitor.py', 'MON').replace('reil_c4a_run.py', 'RUN').replace('reil_c4_h.py', 'ROW')} |" for i, r in enumerate(J.LOOP.RELATIONS, 1)])
-    assert len(J.LOOP.RELATIONS) == 25 and [r[0] for r in J.LOOP.RELATIONS[21:]] == list(J.LOOP.WITH_A_WIDTH) and J.LOOP.WIDTH == 5.0 and (J.LEFT_OVER_S, J.LEFT_OVER_B) == (60.0, 64 << 20)
+    assert len(J.LOOP.RELATIONS) == 29 and [r[0] for r in J.LOOP.RELATIONS[23:]] == list(J.LOOP.WITH_A_WIDTH) and J.LOOP.WIDTH == 5.0 and (J.LEFT_OVER_S, J.LEFT_OVER_B) == (60.0, 64 << 20)
 
     # ---------------------------------------------------------------- 거부 경우의 표 (cases_v5.out.txt 에서)
 
@@ -650,10 +729,10 @@ def numbers():
     by_name = {a: b for a, b, *_ in times}
     assert by_name["칸 하나씩"] == NUM["칸기록"] and by_name["사본의 자리를 하나씩"] == NUM["사본한자리"]
     assert n(by_name["사실의 자리를 일부만"]) == n(NUM["시험갈리는"]) + n(NUM["시험고정"])
-    assert n(by_name["직접 부르기 (정상 · 거부 · 깨짐 · 전체 크기)"]) == n(NUM["정상"]) + n(NUM["거부"]) + n(NUM["깨짐"]) + 3
+    assert n(by_name["직접 부르기 (정상 · 거부 · 깨짐 · 전체 크기)"]) == n(NUM["정상"]) + n(NUM["거부"]) + n(NUM["깨짐"]) + n(NUM["전체수"])
     whole = sum(n(t[2]) for t in times)
     guess = 2 * whole + 5 * 120.6
-    NUM["시간합"], NUM["시간이름"], NUM["시간어림"], NUM["시간상한"] = c(whole), str(3 + 15 + 2 + 1 + 3), c(math.ceil(guess)), c(math.ceil(guess / 600) * 600)
+    NUM["시간합"], NUM["시간이름"], NUM["시간어림"], NUM["시간상한"] = c(whole), str(3 + 15 + 2 + 1 + n(NUM["전체수"])), c(math.ceil(guess)), c(math.ceil(guess / 600) * 600)
 
     # ---------------------------------------------------------------- 시험 이름의 수 — 요청서 §6-1 의 표에서 센다
     return NUM
@@ -669,6 +748,8 @@ def test_names(text):
 TEMPLATES = [
     '더 있었다.** 이 판에서 더한 거부 경우 ⟦새경우⟧ 를 v4 의 모형에 넣어 보면 ⟦옛받음⟧ 을 받아들인다. 그 가운데 ⟦옛받음우리⟧ 은 두 창의 회신에 없던 것으로,',
     '(2026-12-08 에는 끝난 행이 길어야 ⟦오래된행⟧ s 안에 세어졌다). 그래서',
+    "보지 않고 있었다 (2026-12-08 에는 ⟦반환기록⟧ s 다). 그래서 정리 마감을 ⟦늦은반환⟧ s 넘겨 무효가 된 실행을 '마감",
+    '산출의 크기를 적은 칸만 다른 기록은 사실 ⟦크기만사실⟧ 에서 받아들인다 — 이 기록만으로는',
     '비용 규칙은 2026-12-08 의 tick ⟦재생틱⟧ 을 그대로 되살린다 | §3-4',
     '이상에 적힌 값을 기계가 모두 뽑음 (묶음 ⟦묶음⟧). 한 곳만 바꿔도 받는 자리에는',
     "항목이 본다' 가 있었고 틀린 것이 있었다 | ⟦칸안봄⟧ (⟦칸일부⟧) · 남은 까닭 ⟦까닭⟧ 가지 — 다섯은 '이 기록만으로는",
@@ -677,10 +758,18 @@ TEMPLATES = [
     '모두 맞는 차례를 찾아 넣음 | 적힌 tick ⟦재생틱⟧ 이 글자까지 같고, 규칙의 기록',
     '그 실행의 산출의 크기 | 끝의 stderr ⟦끝의크기⟧ B = ⟦덩어리⟧ × (돌려준 행 ⟦돌아온행⟧ + 셀 11). wave 마다의 늘어남도 열둘 모두 ⟦덩어리⟧ × 돌려준 행. 돌려준 행 하나를',
     '돌려준 행 하나를 숨기거나 지어낸 것은 본 ⟦크기자리⟧ 자리에서 모두 거부 (§4-7',
+    '것과 **바이트까지** 같다 — wave 사이 ⟦사슬⟧ 곳, 마지막 wave 에서 끝',
+    '뒤까지, 거기서 launcher 가 잰 것까지 (⟦끝더함⟧ B — 실행기의 마지막 출력',
+    '| 그 실행의 돌아온 행 ⟦돌아온행⟧ 에서 본 행 하나와 여러 행의',
+    "규칙 (§4-7 의 6 · 7) | 평가 수 ⟦평가수범위⟧ · 반복 수 ⟦반복수범위⟧. 평가 수가 '9 이상, 9",
+    '0 이고, 간격 제약을 어긴 만큼은 많아야 ⟦어긴최대⟧ 다. 자료 행 · 상자 · run 이 같은 묶음 ⟦같은묶음⟧ (처음 아홉 평가에서 오류가 난 것 ⟦일찍묶음⟧) 에서 오류가 어긋난 것 0.',
+    '어긋난 것 0. 돌려준 점이 비트까지 같은 묶음 ⟦같은점묶음⟧ (행 ⟦같은점행⟧) 에서 값이나 라벨이 다른 것',
+    '0. 반경 1.0 에서 시작점이 같아지는 묶음 ⟦같은시작묶음⟧ (행 ⟦같은시작행⟧) 의 결과는 모두 같다 | 〃',
     '기록 (오류로 끝난 행도 있는 것) 의 칸 ⟦꼴칸⟧ 와 실제 기록의 칸 | 합성에만 있는 것 ⟦꼴합성만⟧ 은 모두 2b 가 더하는 칸이고, 실제에만 있는 것 ⟦꼴실제만⟧ 는 그 실행에서 난 경고의 글이다',
+    '멈춘 때보다 뒤에 끝난 행이 있다) | 기록 ⟦이름조건⟧ (정상 ⟦정상⟧ · 전체 크기 ⟦전체수⟧) 에 조건을 하나씩 적어 두고',
     '| 정상 기록 ⟦정상⟧ (드물지만 있을 수 있는 중지와,',
-    '건너뜀) | 두 항목 모두 참 · 대조한 시작점 ⟦전체완주⟧ · ⟦전체중단⟧ · ⟦전체건너뜀⟧ | 〃 D |',
-    '지은 기록 | 두 항목 모두 참 · 관측 일치 ⟦실제행⟧ | 〃 F |',
+    '것) | 두 항목 모두 참 · 대조한 시작점 ⟦전체완주⟧ · ⟦전체중단⟧ · ⟦전체건너뜀⟧ · ⟦전체긴⟧ | 〃 D |',
+    '아래 줄) | 두 항목 모두 참 · 관측 일치 ⟦실제행⟧ | 〃 D 의 `full_20261208`',
     '| 무작위로 만든 정상 실행 ⟦무작위⟧ (멈추지 않은 것과 멈춘 꼴 ⟦멈춘꼴⟧ · 작업자마다 다른 진도 ·',
     '넘게 뒤에 읽었거나 잃은 통지가 있는 실행 ⟦쌓인실행⟧ · 평가가 없거나 오류로 끝난',
     '없거나 오류로 끝난 행 · 건너뛴 ρ — 행 ⟦무작위행⟧) | 두 항목 모두 참 · 잘못',
@@ -696,10 +785,14 @@ TEMPLATES = [
     'v4 의 모형이 받던 322 자리는 지금 견줌 ⟦옛견줌⟧ · 밝힘 ⟦옛밝힘⟧ | `copies_v5.py`',
     '빠짐없는가** — 한 칸만 바꿔도 거부되는 칸 ⟦본칸⟧ 가지 (아래 칸 표) 를 위의',
     '**한 줄이 정말 한 사실인가** — 사실 ⟦모든사실⟧ 마다, 자리 하나에서 시작해',
-    '필요한 자리만 더해 가며 찾음 (판정한 기록 ⟦조각기록⟧ · §4-10) | 모두를 바꾸기',
+    '자리와 겹치는 것만도 바꿔 봄 (판정한 기록 ⟦조각기록⟧ · §4-10) | 모두를 바꾸기',
+    '빼고 센다 — 따로 모두 보았고 (판정한 기록 ⟦크기만기록⟧), 사실 ⟦크기만사실⟧ 에서 받아들인다 (§4-10',
+    '한꺼번에, 다른 쪽에서 본 값을 남긴 기록 ⟦맞춘기록⟧ (사실 ⟦맞춘사실⟧) | 거부 ⟦맞춘거부⟧. 받아들인 것은 이름마다 까닭이',
+    '두 기록에서 정말 갈리는가 — 갈리는 사실 ⟦갈리는⟧ 마다 그 사실을 적는 칸을 하나씩',
     '| 거부 경우 ⟦거부⟧ (폴더로도 보는 ⟦폴더경우⟧ · 함수를 바로 부르는 ⟦바로모두⟧ — 이 판에서 더한 것 ⟦새경우⟧) | 모두 적힌 항목 · 번호',
     '| 이 판에서 더한 거부 경우 ⟦새경우⟧ 를 **v4 의 모형** 이',
     '정상 기록에 넣어 봄 | v4 가 받아들임 ⟦옛받음⟧ · 이미 거부 ⟦옛거부⟧ · 넣을 수 없음 ⟦옛없음⟧ (v4 에 그런 정상 기록이나',
+    '적혔는데 돌려준 점이 비트까지 같은 행이 unit ⟦한점unit⟧ 모두에 있다 — unit 마다 ⟦한점적은⟧ – ⟦한점많은⟧ 행, 돌아온 행의 ⟦한점비⟧ % | `judge_model_v5.py`',
     '`{}` · `[]` · 글자 · 0) 로 바꾼 ⟦깨짐⟧ | 그 파일을 읽는 항목만 거짓',
     '| 열다섯 기록의 칸 ⟦칸⟧ 가지를 하나씩 바꿈 — 값 (수는',
     '· 빠짐, 처음과 마지막 자리 (바꾼 기록 ⟦칸기록⟧) | 거부 ⟦칸거부⟧. 칸으로 세면 모두 거부 ⟦칸셋다⟧ · 일부만 거부 ⟦칸일부⟧ · 보지 않음 ⟦칸안봄⟧. 뒤의 둘은 까닭 ⟦까닭⟧ 가지로 모두 설명된다 — 다섯은',
@@ -707,15 +800,23 @@ TEMPLATES = [
     '다른 무작위 실행 두 개의 칸을 섞은 기록 ⟦섞은⟧ | 모두 거부 | 〃 C |',
     '| 확인 ⟦확인⟧ 를 하나씩 뺀 모형 | 거부 경우 ⟦거부⟧ 이 알아채는 것 ⟦뺌거부⟧ · 칸 표가 더 알아채는 것 ⟦뺌칸표⟧ · 사실 표가 더 알아채는 것 ⟦뺌사실⟧. 남은 ⟦뺌겹침⟧ 는 다른 확인과 겹친다 (§9',
     '판정과, 매번 다시 계산하는 판정 | 정상 ⟦정상⟧ 과 거부 ⟦거부⟧ 에서 결과 · 까닭 · 쓴 확인의',
-    '글자 차례로) | 줄인 unit 표의 시험 ⟦줄인시험⟧ 은 넷 모두 통과시키고, 전체',
+    '봐주지 않음) | 줄인 unit 표의 시험 ⟦줄인시험⟧ 은 여섯 모두 통과시키고, 전체',
     '나므로 (2026-12-08 에는 평가마다 ⟦평가경고⟧ 개씩이었다 — `reil_c4_h.py:836–848`),',
+    '목적함수를 평가할 때 난다. 2026-12-08 의 ⟦실제행⟧ 행 (평가 ⟦평가수⟧ 번) 에서 글은 §4-7 의',
+    '그 글이 붙은 꼴이다) 수는 평가마다 정확히 ⟦평가경고⟧ 이다. 그 수는 적어 두지 않고,',
     '지금의 규칙은 그것을 내지 않는다 (§9 의 ⟦못나는글⟧). `entry_form` —',
-    '넘지 않으며** (2026-12-08 에는 ⟦기록시간⟧ s — 늦게 돌아와 무효인 실행을',
+    '— 2026-12-08 에 꼭짓점에서 끝난 ⟦꼭짓점행⟧ 행은 실제 시작점이 ⟦꼭짓점시작⟧ 가지였다. 반경 1.0 에서는',
+    '적으면 그런 행이 unit 마다 돌아온 행의 ⟦한점비⟧ % 다. 반경 0.1 에서는',
+    '에는 마지막 반환에서 `t_rec0` 까지 ⟦반환기록⟧ s, 마지막 쓰기까지 ⟦기록시간⟧ s 다). 또 준비에 걸린 시간',
     '폭이다 (2026-12-08 의 실행에서는 ⟦뒤처리⟧ s 이고, 표본의 최대가 그 다섯 배의 ⟦메모리비⟧ 다). 끝내지 못한 작업자가',
     '는다. 2026-12-08 에는 한 덩어리가 ⟦덩어리⟧ B 이고, 끝의 stderr ⟦끝의크기⟧ B 는 ⟦덩어리⟧ × (돌려준 행 ⟦돌아온행⟧ + 준비에서 관문을 계산한 셀',
+    '둘. 2026-12-08 에는 wave 사이 ⟦사슬⟧ 곳과 끝의 둘이 **바이트까지**',
+    '2026-12-08 의 한 덩어리는 경로로 시작하는 줄 ⟦덩어리줄⟧ (경로 ⟦덩어리경로⟧ 자) 과 나머지 ⟦덩어리나머지⟧ B 이므로 (`replay_v5.py`',
+    '(`replay_v5.py` 의 6), 경로가 ⟦덩어리한도⟧ 자를 넘어야 이 끝을 넘는다.',
     '오류로 끝났다고 적거나 하나를 지어내면, 본 ⟦크기자리⟧ 자리에서 모두 거부된다. 멈춘',
     '— 그 실행의 첫 wave 를 디스크 표본 ⟦멈춘표본⟧ 곳에서 멈춘 것으로 보면, 먼저 끝난 행부터 ⟦숨긴앞⟧ 개, 멈추기 10 s 앞까지',
     '10 s 앞까지 끝난 것 가운데 늦은 쪽부터는 ⟦숨긴뒤⟧ 개까지는 오류로 적어도 크기가',
+    "적이 없다' 고 고쳐 적으면, 남은 산출이 행 ⟦남은산출⟧ 개 몫까지면 맞고 ⟦남은산출거부⟧ 개 몫부터 거부한다 (`judge_model_v5.py`",
     '않는 칸도 적어 둔다.** 열다섯 기록의 칸 ⟦칸⟧ 가지 가운데 ⟦칸안봄⟧ 은 두 항목이 보지 않고, ⟦칸일부⟧ 은 바꿔 본 것 (값 · 형',
     '판에서는 그런 까닭을 쓰지 않는다. 남은 까닭 ⟦까닭⟧ 가지 가운데 다섯은 **이 기록만으로는',
     '(§3-4) 에서 한 칸만 바꿔도 거부되는 칸 ⟦본칸⟧ 가지를 모두 이 목록과 맞춰',
@@ -731,15 +832,31 @@ TEMPLATES = [
     '⟦표모두⟧',
     '322 (원장 §225 표 17) 는 지금 견줌 ⟦옛견줌⟧ · 밝힘 ⟦옛밝힘⟧ 이다.',
     '⟦표결과⟧',
+    '칸을 모두, 저마다 두 방향으로. 그런 기록이 ⟦맞춘기록⟧ (사실 ⟦맞춘사실⟧) 이고 ⟦맞춘거부⟧ 을 거부한다. 받아들인 것에는',
+    "남겼을 때 두 방향 모두 받아들이는 사실은 ⟦맞춘짝둘⟧ 이고, 그것은 '⟦맞춘짝글⟧' 이다 — 거기서 맞춘 칸은",
+    "시간뿐이다. 늘 맞추는 시계까지 모두 남기면 ⟦맞춘모두둘⟧ 이고, 그것은 '⟦맞춘모두글⟧' 이다 — 거기서 맞춘 칸은",
     '바뀌어도 모른다. 칸 표가 받아들인 칸 전부이고 (⟦칸안봄⟧ + 일부 ⟦칸일부⟧), 까닭은 ⟦까닭⟧ 가지다.',
     '⟦표까닭⟧',
-    '실행에서는 위에 적은 만큼 (먼저 끝난 행 ⟦숨긴앞⟧ · 늦게 끝난 행 ⟦숨긴뒤⟧) 까지는 가리지 못한다. 감시',
+    '들어 있다. 예: 마지막 작업이 첫 시작에서 ⟦늦은끝⟧ s 에 끝난 unit 을 ⟦당긴끝⟧ s 에 끝났다고 적고 그 행의',
+    '받아들인다 (unit 하나가 더 인계된다). ⟦많이당긴끝⟧ s 로 적으면 그 작업자가 끝을',
+    '마감 앞이어야 하기 때문이다. 정리 마감을 ⟦늦은반환⟧ s 넘긴 실행을 그 마감의 0.5',
+    '마지막 wave 가 돌아온 0.5 s 뒤까지 ⟦당긴자리⟧ 자리에 돌아왔다고 적고 실행기의',
+    '이다 (2026-12-08 의 기록에서 본 ⟦크기자리⟧ 자리 모두). 행이 많은 wave',
+    'unit 표의 온전한 기록에서는 크기만으로는 ⟦줄인자리⟧ 자리 가운데 ⟦줄인거부⟧ 이고, 멈춘 실행에서는 §4-7',
+    '실행에서는 §4-7 에 적은 만큼 (먼저 끝난 행 ⟦숨긴앞⟧ · 늦게 끝난 행 ⟦숨긴뒤⟧) 까지는 가리지 못한다. wave',
+    '이미 남겼는지도 적히지 않는다. 그래서 사실 ⟦크기만사실⟧ (⟦크기만이름⟧) 에서는 다른 것을 모두 그대로',
+    '1.0) 에서 서로 다른 점은 unit 마다 ⟦섞인적⟧ – ⟦섞인많⟧ 개다. 작은 정상 기록의 unit',
+    'unit 하나 (128 행) 에 그렇게 섞어 보면 ⟦섞임받음⟧ 행까지 받아들이고 ⟦섞임거부⟧ 행부터 거부한다. ρ 의 분모를',
+    '거기에는 반경 1.0 의 결과 그대로인 행이 ⟦남은합⟧ 들어 있다. 그 실행의 결과를',
+    '(2026-12-08 에는 분모를 정하는 unit ⟦분모unit⟧ 가운데 ⟦분모끝⟧ 의 가장 좋은 행이 그 자리였다',
     '넣어 비용 규칙을 다시 돌리면 적힌 tick ⟦재생틱⟧ 과 규칙의 기록 전체가 그대로',
-    '전체가 그대로 나온다 (§3-4). 정상 기록 ⟦정상⟧ · 전체 크기 셋 · 무작위 정상 실행 ⟦무작위⟧ 에서도 어긋난 것이 없다. 구현한',
+    '전체가 그대로 나온다 (§3-4). 정상 기록 ⟦정상⟧ · 전체 크기 ⟦전체수⟧ · 무작위 정상 실행 ⟦무작위⟧ 에서도 어긋난 것이 없다. 구현한',
     '첫 wave 에서는 그런 바퀴와 통지의 수가 ⟦바퀴통지⟧ 이고 뒤의 열하나에서는 같다).',
-    '수 | 끝났는데 아직 세지 않은 행의 나이 ⟦오래된행⟧ s · 띄운 때부터 시작을 알리기까지 ⟦띄움⟧ s · 작업 사이에 쉰 시간 ⟦쉰시간⟧ s (모두 최대) |',
+    '수 | 끝났는데 아직 세지 않은 행의 나이 ⟦오래된행⟧ s · 띄운 때부터 시작을 알리기까지 ⟦띄움⟧ s (모두 최대) |',
+    '실제의 90 배쯤이다 | 작업 사이에 쉰 시간 ⟦쉰시간⟧ s · 시작을 알리고 첫 작업까지 ⟦첫작업⟧ s · 마지막 작업에서 끝을 알리기까지 ⟦끝알림⟧ s (모두 최대) |',
     '기다린다) | 마지막 표본에서 멈출 때까지 ⟦끝표본⟧ s (최대) |',
     '기다린 바퀴로 세지 않는다 | 다 기다린 바퀴 ⟦기다린바퀴⟧ — ⟦기다린길이⟧ s |',
+    '받지 않는다 | 멈춘 때에서 돌아온 때까지 ⟦돌아옴⟧ s (최대) |',
     '⟦표관계⟧',
     '않는다). `accepts` — 정상 기록 ⟦정상⟧ 을 모두 받아들임 / `refuses`',
     '받아들임 / `refuses` — 거부 경우 ⟦거부⟧ 에서 두 항목의 참 · 거짓',
@@ -748,6 +865,8 @@ TEMPLATES = [
     '것까지). `diverging` — 갈리는 사실 ⟦갈리는⟧ · 기록 ⟦시험갈리는⟧ / `pinned` — 고정한 사실 ⟦고정⟧ · 기록 ⟦시험고정⟧. 모두 거부이고, 한 칸만 바꾼',
     '`copies_v5.py` 로 하나씩 바꿔 넣는다 (기록 ⟦사본한자리⟧). 이름마다 처음 칸과 마지막',
     '크기 · 시각. `valid` — 유효한 실행 ⟦유효기록⟧ / `invalid` — 유효하지 않은 실행 ⟦무효기록⟧. 비용 규칙 안의 예외 (`invalid_rule_error`)',
+    '`full_with_a_long_first_wave` — 참 · ⟦전체긴⟧ (첫 wave 가 바깥 단계',
+    '/ `full_20261208` — 참 · ⟦전체실제⟧ (2026-12-08 의 실제',
     '- 함수는 ⟦함수⟧, 시험 이름 (매개변수마다) 은 모두 ⟦새이름⟧ 이다. 실제 COBYQA 호출의',
     '프로세스로 재었다 (이 컨테이너 · 파이썬 ⟦시간판⟧ · 네 묶음을 나란히):',
     '⟦표시간⟧',
@@ -764,7 +883,8 @@ TEMPLATES = [
     '**정상 기록 ⟦정상⟧** (`accepts`). 모두',
     '비용 규칙으로는 나오지 않는다 · §9 의 ⟦못나는글⟧) · `two_partials`.',
     '보았다는 까닭의 글은 나올 수 없다 (§9 의 ⟦못나는글⟧). 작업자도 마감을 본 기록은',
-    '일부러 틀리게 쓴 모형 넷은 줄인 표의 시험 ⟦줄인시험⟧ 을 모두 통과했고, 전체 크기의',
+    '경고가 하나 적은 환경에서 돌림 — 한 덩어리가 ⟦긴덩어리⟧ B 이고 경고는 평가마다 ⟦적은경고⟧. 두 수를 2026-12-08',
+    '일부러 틀리게 쓴 모형 여섯은 줄인 표의 시험 ⟦줄인시험⟧ 을 모두 통과했고, 전체 크기의',
     '수집되는 이름은 352 + ⟦새이름⟧ + 44 + 20 = **⟦전체이름⟧** 이고 (C5 의 44 는',
     '`test_reil_c6_profile.py` — 이름 240 + ⟦새이름⟧ = **⟦RED이름⟧**.',
     '· 고친 시험 · 허용표 · 기대 이름 목록 ⟦전체이름⟧ · RED 기대 목록을 커밋한다.',
@@ -772,22 +892,25 @@ TEMPLATES = [
     '만든다 (2026-12-08 의 352 + 새 ⟦새이름⟧ + C5 44 + C6 20).',
     '2. M2 에서 수집한 이름 ⟦전체이름⟧ 이 M1 의 기대 목록과 순서까지',
     '기록에서 칸으로 본다: `items` = M2 의 ⟦전체이름⟧ (순서까지 · 중복 0) ·',
-    '60 s 넘게 걸림 (2026-12-08 에는 ⟦기록시간⟧ s). 산출의 크기 (§4-7',
+    '60 s 넘게 걸림 (2026-12-08 에는 ⟦기록시간⟧ s) · 정리 마감의 바로 앞에',
+    '실행이다. 2026-12-08 에는 그 사이가 ⟦마감앞⟧ s 였다). 산출의 크기 (§4-7',
     '행마다 다름 (2026-12-08 에는 평가 ⟦평가수⟧ 번이 모두 같은 경고 ⟦평가경고⟧ 이었다) · 행과 무관한 글이',
+    '단계 실행기의 감시 파일은 봐준다) · 경로가 ⟦덩어리한도⟧ 자를 넘는 곳에서 돌림 (다시',
     "만 그렇지 않다 — 그런 바퀴의 실제 최대는 ⟦기다린최대⟧ s 다. ⑪ 최적화기가 '모르는",
+    '(2026-12-08 에는 7,040 행 모두 정확히 ⟦평가경고⟧ 이었다. 새 반경에서도 그런지는',
     '않는 파일 · 모형이 틀린 것. 보지 않는 칸 ⟦칸안봄⟧ 과 일부만 보는 칸 ⟦칸일부⟧ 의 까닭도 거기 있다.',
     '계산은 모형에서만 했다** (§3-4). 확인 ⟦확인⟧ 가운데 ⟦뺌알아챔⟧ 은 빼면 등록한 기대값과 달라진다. 나머지 ⟦뺌겹침⟧ 은 다른 확인이 같은 것을 본다: ⟦겹침글⟧. 만든 판정기의 코드를 일부러',
     '다루지 않는 것.** 칸 표의 바탕은 정상 기록 ⟦바탕⟧ 이고, 등록한 정상 기록 ⟦정상⟧ 에 나오는 칸을 모두 덮는다.',
     '바꿨다. 여러 칸을 함께 바꾼 기록은 거부 경우 ⟦거부⟧ · 무작위 변조 ⟦변조종류⟧ 종류 · 사본 표 · 사실 표',
-    '확인은 v3 의 141 · v4 의 334 에서 ⟦확인⟧ 로 늘었다 (시작점 ⟦확인시작⟧ · 옵션 ⟦확인옵션⟧). 적힌 자리를 모두 맞춰 보고,',
-    '거부할 위험도 는다. 그 위험은 정상 기록 ⟦정상⟧ · 전체 크기 셋 · 2026-12-08',
-    '2026-12-08 의 행 7,040 · 무작위 정상 실행 ⟦무작위⟧ 으로 보았고 잘못 거부한 것은',
+    'v3 의 141 · v4 의 334 개에서 ⟦확인⟧ 개로 늘었다 (시작점 ⟦확인시작⟧ · 옵션 ⟦확인옵션⟧). 적힌 자리를 모두 맞춰 보고,',
+    '거부할 위험도 는다. 그 위험은 정상 기록 ⟦정상⟧ · 전체 크기 ⟦전체수⟧ (2026-12-08 의 행',
+    '7,040 으로 지은 것까지) · 무작위 정상 실행 ⟦무작위⟧ 으로 보았고 잘못 거부한 것은',
     '묶는다 (2026-12-08 에는 가장 긴 틈이 ⟦틈⟧ s 다). 벽시계의 글 (UTC)',
     '과 0.0 초를 가른다. 0.1 초 격자의 ⟦격자⟧ 쌍을 모두 받는다 (v4 의 식은 ⟦격자옛⟧ 을 거부했다 · `replay_v5.py`',
     "§6-1 의 '오래 걸리는 것' — 새 시험 ⟦새이름⟧ 가운데 무엇을 재고 무엇을 재지",
     '`test_t05_judge_copied_values`. 322 자리는 견줌 ⟦옛견줌⟧ · 밝힘 ⟦옛밝힘⟧ |',
     '넓으면 거짓을 받는다. §6-1 의 정상 기록 ⟦정상⟧ 에 없는 꼴을 실행기가 낼 수',
-    "기록만으로는 알 수 없는 것' 과 칸 표의 까닭 ⟦까닭⟧ 가지에 잘못 넣은 것이 있는가",
+    "기록만으로는 알 수 없는 것' 과 칸 표의 까닭 ⟦까닭⟧ 가지, 같게 맞춘 칸의 까닭",
 ]
 PAIR = {"은": "은는", "는": "은는", "이": "이가", "가": "이가", "을": "을를", "를": "을를", "과": "과와", "와": "과와"}
 
@@ -799,11 +922,16 @@ def fill(m):
 
 
 NUM = numbers()
-ok(set(counted) == {NUM["끝의크기"], NUM["덩어리"], f"{J.LOOP.OTHER_WORDS:,}"}, f"파일의 크기도 산출의 크기도 아닌 바이트 수 {sorted(set(counted))}")
+# 파일의 크기가 아닌 바이트 수 — 끝의 크기 · 한 덩어리와 그 안의 경로가 아닌 몫 · 경로가 더 긴 환경의 덩어리 · 행과 무관한 글 · 감시 파일 둘 · launcher 가 쟀을 때 더 있던 것 · 경고의 글을 자르는 자리 · 폴더 시험에서 일부러 늘리는 파일 둘 (봐주는 것보다 커야 한다)
+later = re.findall(r"저장소 상태 글 ([\d,]+) B 를 더한 것 True", (HERE / "replay_v5.out.txt").read_text(encoding="utf-8"))
+key_at = re.findall(r"(?m)^WARN_KEY_BYTES = (\d+)$", (BMS / H).read_text(encoding="utf-8"))
+longer = re.findall(r"`(?:stderr|state_text)_longer` — [^/]*? 뒤에 ([\d,]+) B →", req)
+ok(len(later) == len(key_at) == 1 and len(longer) == 2 and all(int(x.replace(",", "")) > J.LOOP.OTHER_WORDS for x in longer), f"바이트 수의 근거 {later} · {key_at} · {longer}")
+ok(set(counted) == {NUM["끝의크기"], NUM["덩어리"], NUM["덩어리나머지"], NUM["긴덩어리"], f"{J.LOOP.OTHER_WORDS:,}", f"{J.LOOP.WATCH_BYTES:,}", *later, *key_at, *longer}, f"근거를 모르는 바이트 수 — 적힌 것 {sorted(set(counted))}")
 funcs, all_names, _ = test_names(req.replace(re.search(r"- 함수는 \d+, 시험 이름", req)[0], "- 함수는 ⟦함수⟧, 시험 이름"))
 NUM.update(함수=str(funcs), 새이름=str(all_names), 전체이름=str(352 + all_names + 44 + 20), RED이름=str(240 + all_names))
 rel_table = dict(re.findall(r"(?m)^\| (\d+) \| [^|]+ \| [^|]+ \| ((?:MON|RUN):[^|]+) \|$", req.split("### 4-11.")[1].split("\n## §5")[0]))
-ok(len(rel_table) == len(J.LOOP.RELATIONS) == 25, f"§4-11 의 관계 {len(rel_table)}")
+ok(len(rel_table) == len(J.LOOP.RELATIONS) == 29, f"§4-11 의 관계 {len(rel_table)}")
 SHORT_NAME = {"MON": MON, "RUN": RUN, "ROW": H, "cobyqa/main.py": "main.py"}
 ok(f"- MON = `{MON}` · RUN = `{RUN}` · ROW = `{H}`" in req, "§4-11 의 줄임말")
 told_lines = set()
@@ -882,6 +1010,12 @@ for x in re.findall(r"`([a-z0-9_]+)`", called[1]):
 ok("정확히 28 이름" in part and "정확히 15 이름 (부른 줄에만 있는 13 을 뺀 것)" in part and [len(J.LINE_KEYS | J.CALLED_KEYS), len(J.LINE_KEYS), len(J.CALLED_KEYS)] == [28, 15, 13],
    "감시 줄의 칸 이름 28 · 15")
 ok(len(J.FINISHED) == 48, "완료 행의 칸 이름 48")
+NUMBER = {6: "여섯", 7: "일곱", 8: "여덟", 16: "열여섯"}                                   # 글자로 적은 판정기의 수
+ok(f"**{NUMBER[J.SAME_ENDS]} 이상이면 거짓이다**" in items[7] and f"한 unit 에 {NUMBER[J.SAME_ENDS]} 이상이면 거짓" in req and f"한 점에 모인 행을 {NUMBER[J.SAME_ENDS - 1]}이 될 때까지 더해도 받아들인다" in req and f"뿐이고, {NUMBER[J.SAME_ENDS]}부터 거부한다" in req
+   and f"같은 점에서 끝난 행을 세는 {NUMBER[J.SAME_ENDS]} ·" in part, "시작점이 다른데 같은 점에서 끝난 행을 세는 수")
+ok(f"한꺼번에 적히는 {NUMBER[len(J.FAILED)]} 칸" in part and f"실행기는 {NUMBER[len(J.FAILED)]} 칸을 한꺼번에 채우므로" in items[7], "오류를 받은 뒤 한꺼번에 적는 칸의 수")
+ours = re.search(r"우리 파일 다섯 \(((?:`[a-z0-9_]+\.py`(?: · )?)+) —", items[6])
+ok(ours is not None and tuple(re.findall(r"`([a-z0-9_]+\.py)`", ours[1])) == J.OUR_FILES and f"파일 이름 {NUMBER[len(J.OUR_FILES) + 1]} (우리 파일 다섯" in part, "난 곳을 가르는 파일의 이름")
 ok(len(J.PARTS) == 15 and len(J.READS["options_binding"][1]) == 9 and "시작점 항목은 열다섯과 `mat` 을 모두 읽는다. 옵션 항목은 `mat` 과 여덟" in part, "두 항목이 읽는 기록")
 eight = re.search(r"옵션 항목은 `mat` 과 여덟 \(([^()]*)\)", part)[1]
 ok(set(re.findall(r"`(\w+)`", eight)) == set(J.READS["options_binding"][1]) - {"mat"}, f"옵션 항목이 읽는 여덟 {eight}")
@@ -897,8 +1031,9 @@ def names_in(cell):
 normal = list(J.NORMAL)
 bullets = re.findall(r"^- (.*?): (.*)$", req.split(f"**정상 기록 {len(normal)}** (`accepts`)")[1].split("\n\n")[1], re.M)
 listed_ = [names_in(re.split(r"`\. ", b)[0] + "`") for _, b in bullets]                  # 목록이 끝난 뒤의 설명에 나오는 이름은 세지 않는다
-heads = ("일곱", "나머지 열", "열셋", "열다섯", "열일곱", "둘")
-ok([len(x) for x in listed_] == [7, 10, 13, 15, 17, 2] and [w in h for (h, _), w in zip(bullets, heads)] == [True] * 6, f"정상 기록의 묶음 {[len(x) for x in listed_]}")
+heads = ("일곱", "나머지 열", "열셋", "스물일곱", "열여덟", "둘")
+ok(J.LOOP.BLOCK_MOST == 8 << 10 and f"{J.LOOP.BLOCK_MOST:,} (8 KiB)" in req and len(re.findall(r"(?<!\d)8 KiB", req)) == 5, "한 덩어리의 위쪽 끝")
+ok([len(x) for x in listed_] == [7, 10, 13, 27, 18, 2] and [w in h for (h, _), w in zip(bullets, heads)] == [True] * 6, f"정상 기록의 묶음 {[len(x) for x in listed_]}")
 ok(listed_[0] == normal[:7] == list(J.FOLDER_ACCEPT) and sorted(sum(listed_, [])) == sorted(normal), f"정상 기록의 이름 {sorted(set(normal) ^ set(sum(listed_, [])))}")
 ok(set(listed_[0] + listed_[1]) == set(re.findall(r"^  ([a-z0-9_]+): start_match 참", (BMS / "evidence/reil_opts2_impl_request_v3_20261223/judge_model_v3.out.txt").read_text(encoding="utf-8").split("\nB. ")[0], re.M)), "v3 에 있던 정상 열일곱")
 v4_normal = set(re.findall(r"^  ([a-z0-9_]+): start_match 참", (BMS / "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.out.txt").read_text(encoding="utf-8").split("\nB. ")[0], re.M))
@@ -1035,9 +1170,11 @@ for what, cell, sec, where in extra_rows:                 # 적은 경우가 실
             at = (m[1] is not None, int(m[2])) if m[2] else at
             want.add((*at, m[3]))
     ok(told == want, f"우리가 찾아 더한 것 — {what}: 걸린 자리 {sorted(map(str, told))} · 적은 자리 {sorted(map(str, want))}")
-ok(len(extra_rows) == 9, f"우리가 찾아 더한 것의 줄 {len(extra_rows)}")
-back = re.search(r"(?m)^\| 거꾸로 — [^|]+ \| ([^|]+) \|", extra)[1]
-ok(set(re.findall(r"`([a-z0-9_]+)`", back)) <= set(J.NORMAL), "거꾸로의 줄에 적은 정상 기록")
+ok(len(extra_rows) == 9 + 9 + 8 + 4 + 5 and [extra.count(x) for x in ("**한 번 커밋한 뒤, 보내기 전에 더 찾아 막은 것**", "**그 정정판을 새 검토자 셋이 다시 보고 더 찾아 막은 것**",
+                                                                      "**거기서 더한 규칙만 새 검토자 둘이 좁게 한 번 더 보고, 우리도 다시 보며 막은 것**",
+                                                                      "**그 고침만 새 검토자 하나가 마지막으로 보고, 우리도 다시 보며 막은 것**")] == [1, 1, 1, 1], f"우리가 찾아 더한 것의 줄 {len(extra_rows)}")
+back = re.findall(r"(?m)^\| 거꾸로 — [^|]+ \| ([^|]+) \|", extra)
+ok(len(back) == 6 and all(set(re.findall(r"`([a-z0-9_]+)`", x)) <= set(J.NORMAL) | set(J.FULL) for x in back), "거꾸로의 줄에 적은 정상 기록")
 for no, cell in re.findall(r"(?m)^\| (\d+) \| [^|]+ \| (.+) \|$", new):       # '반례 = ' 와 '거부 = ' 에 적은 경우는 그 칸에 적힌 확인이나 관계에 걸린다 · '받는 꼴' 은 정상 기록이다
     for word, some in re.findall(r"(반례|거부|받는 꼴(?: 셋)?) = ((?:`[a-z0-9_]+`(?: · )?)+)", cell):
         for x in re.findall(r"`([a-z0-9_]+)`", some):
@@ -1065,7 +1202,7 @@ for a, (last, no) in SETS.items():
 for a, lo, b, hi, no in re.findall(r"(?<![A-Z\d])([A-Z]{1,2})(\d+)–([A-Z]{1,2})(\d+)(?!\d)(?: \(§(\d+))?", req):
     if a in SETS:
         ok((lo, b, int(hi)) == ("1", a, SETS[a][0]) and no in ("", str(SETS[a][1])), f"결정의 묶음 {a}{lo}–{b}{hi}" + (f" (§{no})" if no else ""))
-PY_HERE = {p.name for d in (HERE, V1, V2, BMS / "scripts", BMS / "tests", BMS.parent / "degradation-degeneracy" / "tools") for p in d.glob("*.py")}
+PY_HERE = {p.name for d in (HERE, V1, V2, BMS / "scripts", BMS / "tests", BMS / "evidence/reil_c4a_20261208", BMS.parent / "degradation-degeneracy" / "tools") for p in d.glob("*.py")}
 PY_NEW = {"run_stage.py", "check_records.py", "test_reil_c4a_opts2.py"}                                        # 구현 단계에서 새로 지을 것
 PY_OUT = {"framework.py", "main.py", "math.py", "models.py", "problem.py", "settings.py", "_cobyqa_py.py", "_minimize.py", "util_LFP.py"}          # COBYQA · SciPy 의 원문과, 열지 않는 util
 told = set(re.findall(r"(?<![A-Za-z0-9_])([A-Za-z0-9_]+\.py)(?!\.txt)(?![A-Za-z0-9_])", req))

@@ -41,7 +41,7 @@ OUTSIDE = tuple(f for f in J.PARTS if f not in ("STORE_A", "ROWS_A"))
 APART = {tuple(f"{f}.{k}" for f in ("ROWS_A.rows[]", "STORE_A.phase_a.<unit>[]")): "완료 행의 수다. 그대로 둔 셋은 멈춘 작업의 부분 기록이고, 다른 작업의 수가 우연히 같을 뿐이다"
          for k in ("n_nonfinite", "nit")}                              # {자리의 이름들: 까닭} — 값은 같지만 다른 사실인 것
 TOGETHER = (                                                           # 모두 함께 바꾸면 받아들이는 묶음의 갈래 — (이름, 왜 이 기록만으로는 알 수 없는가, 자리의 이름의 꼴)
-    ("행에 적힌 관측", "최적화기와 목적함수가 그때 낸 값이다. 판정기는 목적함수를 다시 계산하지 않는다", (r"^ROWS_A\.rows\[\]\.(x\[\]|fun|nit|n_nonfinite)$", r"^ROWS_A\.rows\[\]\.structural_partial\.(warnings|n_|fun|x\[\]|stop_error)")),
+    ("행에 적힌 관측", "최적화기와 목적함수가 그때 낸 값과 오류다. 판정기는 목적함수를 다시 계산하지 않는다", (r"^ROWS_A\.rows\[\]\.(x\[\]|fun|nit|n_nonfinite|error\.(type|message|traceback\[\]))$", r"^ROWS_A\.rows\[\]\.structural_partial\.(warnings|n_|nit$|fun|x\[\]|stop_error)")),
     ("시각", "그때 시계를 한 번 읽은 값이다. 다른 시각과의 앞뒤와 한도만 정해진다", (r"\.t_(a0|run0|rec0|return|start|start_rel)$", r"\.t0_utc$", r"\.closed_at\.", r"\.ticks\[\]\[\]$")),
     ("잰 메모리와 디스크 용량", "그때 한 번 잰 값이다", (r"\.resources\.",)),
     ("승인 절과, 그 절이 가리키는 파일의 자리 · 해시", "실행 요청서 · 원장 · 두 목록은 이 기록 밖에 있다. launcher 와 실행기가 시작 전에 저장소의 것과 견준다",

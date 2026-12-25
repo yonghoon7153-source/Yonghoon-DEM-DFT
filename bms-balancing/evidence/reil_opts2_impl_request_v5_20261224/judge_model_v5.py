@@ -1,12 +1,12 @@
 """2b 구현 요청서 v5 의 계산 근거 2 — 판정기 규칙의 모형. 구현이 아니다 (판정기 v4 와 시험은 아직 없다).
 
-요청서 v5 §4-7 의 두 항목 (`start_match` · `options_binding`) 을 글자대로 옮긴 작은 판정기로 여섯을 본다.
+요청서 v5 §4-7 의 두 항목 (`start_match` · `options_binding`) 을 글자대로 옮긴 작은 판정기로 다섯을 본다.
   A. 정상인 기록을 거부하지 않는가 (드물지만 정상인 중지, 유효하지 않지만 앞뒤가 맞는 기록까지)
   B. 요청서의 거부 경우가 적힌 번호와 이름에서 걸리는가 · 두 창이 v2 – v4 에서 든 반례가 막히는가
   C. 확인을 하나씩 뺀 판정기를 이 경우들이 알아채는가 (칸 표와 사실 표까지 더한 결과는 field_table_v5.py)
-  D. 77 unit 전체 크기의 합성 기록 셋 · 줄인 unit 표가 가리는 '틀린 판정기' 를 이 셋이 알아채는가
+  D. 77 unit 전체 크기의 기록 다섯을 거부하지 않는가 — 넷은 가짜 값이고, 하나는 2026-12-08 실행 (행 7,040) 의 값에 2b 가 더하는 칸을 채운 것이다 (한 점으로 모인 행은 떼어 놓음) · 줄인 unit 표가 가리는 '틀린 판정기' 여섯을 이 다섯이 알아채는가 ·
+     그 실행의 결과를 그대로 반경 0.1 의 것이라고 적은 기록은 거부하는가
   E. 짓는 함수가 실제 기록과 같은가 — 2026-12-08 실행의 행과 감시 줄만 넣고 나머지를 지어 열다섯 기록과 견준다
-  F. 그 기록 전체 (unit 77 · 행 7,040) 에 2b 가 더하는 칸만 계산해 채운 것도 거부하지 않는가
 
 v4 와 다른 것: 기록의 시각 · 표본 · tick · 행의 상태 · 멈춘 까닭을 손으로 채우지 않는다. 한 wave 에서 일어난 일만 정하면 loop_v5.py (감시 루프의 글을 옮긴 것) 가 만든다.
 기록의 꼴은 2026-12-08 실행 기록에서 가져오고, 값은 가짜로 채운다. 표준 라이브러리만 쓰고 커밋된 파일만 읽는다.
@@ -27,6 +27,7 @@ import pickle
 import re
 import struct
 import sys
+import types
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
@@ -83,11 +84,14 @@ CALLED_KEYS = {"deadline_rel", "drain_ok", "exitcodes", "global_stop", "limits",
 RETURNED = ("x", "fun", "status", "message", "nfev", "nit", "n_out_PE", "n_out_NE")      # 최적화 오류로 끝난 행에서만 null 인 칸
 ASSESSED = ("value", "components", "reeval_error", "residuals", "feasibility_class", "active")      # 그 행에서 함께 null 인 재평가 칸
 GIVEN = ("x", "fun", "status", "message", "nfev", "nit", "termination", "error")      # 최적화기가 돌아오자마자 행에 한꺼번에 적는 여덟 칸 (reil_c4_h.py:850–855)
+FAILED = {**dict.fromkeys(RETURNED + ASSESSED), "termination": "solver_error", "witness": "invalid:SOLVER_ERROR"}      # 오류를 받은 행에 한꺼번에 적는 열여섯 칸 (reil_c4_h.py:860–863)
 FINISHED = {"task_id", "run_id", "unit", "objective", "region", "row", "seed", "x0", "worker", "state", "termination", "witness", "error", "options_received", "n_eval",
             "n_nonfinite", "t_start_rel", "t_start", "t_end", "wall", "cpu", *RETURNED, *ASSESSED, *WARN, "x_base", "start_moved", "start_moved_any", "start_fixed",
             "start_projected", "x_first", "x_first_note"}               # 완료 행의 칸 마흔여덟 (라벨만 실패한 행에는 label_error 가 하나 더 있다)
 VARS = ("m_P", "m_N", "d_P", "d_N")                                    # 점의 네 좌표의 이름 (reil_c4_h.py:55)
 MAXITER = 4000
+USUAL = tuple("RuntimeWarning: " + k for k in ("divide by zero encountered in divide", "invalid value encountered in add", "invalid value encountered in divide"))
+# ↑ 평가 한 번이 늘 내는 경고의 글 셋. 2026-12-08 의 7,040 행 (평가 998,046 번) 에서 글은 이 셋뿐이고 수는 평가 한 번에 정확히 열여섯이다 — util 을 열어 본 것이 아니라 그 기록에서 잰 것이다
 UNKNOWN_OPTION = "Unknown solver options"                              # 최적화기가 옵션 하나라도 모르면 내는 경고의 글 (reil_c4_h.py:1018) — 실행기는 이 글을 보면 전체를 멈춘다
 LEFT_OVER_S, LEFT_OVER_B = 60.0, 64 * 1024 * 1024                      # 우리가 고른 두 폭 — 자식을 띄우고 끝내는 데 드는 시간 (2026-12-08 의 실행에서 0.973 s) · 메모리를 재는 두 방법의 어긋남
 WORKERS = int(os.environ.get("REIL_WORKERS", "4"))                     # 나누어 세는 프로세스의 수 — 다른 계산과 기기를 나눠 쓸 때 줄인다 (결과는 같다)
@@ -123,6 +127,12 @@ FLAGS = ("--venv", "--seal", "--seal-manifest-sha256", "--arrays", "--xlsx", "--
          "--approval-section", "--work", "--evidence", "--out")          # launcher 가 자식에게 주는 인자 열넷의 차례 (reil_c4a_launch.py:793–800)
 ENDED = {0: ("converged", "The lower bound for the trust-region radius has been reached"), 5: ("budget", "The maximum number of function evaluations has been exceeded"),
          6: ("budget", "The maximum number of iterations has been exceeded")}      # 돌려받은 상태 → 끝난 까닭 (cobyqa/settings.py:13–21 · main.py:1451–1468) — 이 문제에서 날 수 있는 셋
+NO_SOLUTION = [-2, "A linear algebra error occurred"]                  # 최적화기의 선형 계산이 실패한 끝 — 분류하지 못한 종료이고 실행 전체가 멈춘다
+POINTS, ROUNDS = 9, 6                                                  # 최적화기가 늘 먼저 평가하는 점의 수 (cobyqa/models.py:72–84 · :660–677) · 반경이 0.1 에서 1e-06 까지 줄어드는 데 드는 반복의 최소 (framework.py:1081–1112)
+KEPT, GAP = Fraction(OPT["feasibility_tol"]), Fraction(1, 10 ** 4)     # 최적화기가 제약을 지켰다고 보는 폭 · 두 어긋남의 간격 (d_P − d_N 의 하한 — 영역 A0 · A1)
+SAME_POINT = 1e-9                                                      # 우리가 고른 폭 — 마지막 자리만 다른 두 점의 값이 다를 수 있는 비율 (`told_twice`)
+SAME_ENDS = 8                                                          # 우리가 고른 수 — 한 unit 에서 시작점이 다른데 돌려준 점이 비트까지 같은 행이 이만큼이면 우연으로 보지 않는다
+PRINTED = "trust-region radius"                                        # 최적화기가 `disp` 를 켰을 때 실행마다 찍는 글 (cobyqa/main.py:515–524)
 
 
 # ================================================================ 2. 계획 · 시작점의 식 · 읽기
@@ -415,6 +425,8 @@ def start_match(rec, pin, need):
                 o = need.once("row_done", need.prints[id(r)] + sides[x["region"]], lambda: row_done(need, r, x, boxes))
                 count[u]["checked"] += 1
                 count[u]["observed" if o else "unobserved"] += 1
+    rate = [warnings_a_call(r, r["error"]) for rs in pa.values() for r in rs if r["state"] == "COMPLETED" and r["n_eval"]]
+    need("row_type", "경고와 평가 수", one_rate(rate))
     # 7. 구조 중지의 부분 기록
     need.at(7)
     task = {x["task_id"]: x for u in order for x in by[u]}
@@ -436,7 +448,9 @@ def start_match(rec, pin, need):
             need("pair", "중지 오류", same(e["partial"], "stop_error", {k: v for k, v in e.items() if k not in ("task_id", "partial", "t")}))
             q, r = e["partial"], row[tid]
             need("partial_type", "수와 경고", partial_counts(q))
-            need("partial_type", "돌려받은 칸", partial_given(q))
+            need("partial_type", "돌려받은 칸", partial_given(q, boxes[task[tid]["region"]]))
+            rate += [warnings_a_call(q, q.get("error") or q["stop_error"])] if "warnings" in q and q["n_eval"] else []      # 끊긴 평가는 먼저 적어 둔 오류의 것이다
+            need("partial_type", "경고와 평가 수", one_rate(rate))
             need("partial_type", "시작한 때", type(q["t_start"]) is float and r["t_start_rel"] <= q["t_start"] - ln["t0"] and q["t_start"] <= e["t"])
             need("entry_form", "작업의 사건", event_ok(e))
             times[tid] = times.get(tid, 0) + 1
@@ -466,6 +480,7 @@ def start_match(rec, pin, need):
     for n in count.values():
         for k, v in n.items():
             seen[k] += v + (n["partials"] if k == "checked" else 0)          # 견준 시작점의 전체 수 = 완료 행 + 부분 기록
+    need.once("twin_rows", print_of(*(need.prints[id(r)] for r in row.values())), lambda: twin_rows(need, pa, task))
     # 8. 인계와 셈
     need.at(8)
     verdict = {u: v for ln in ls for u, v in ln["units"].items()}
@@ -493,12 +508,13 @@ def row_done(need, r, x, boxes):
     o = start_fields(need, r, x, boxes, "", False)
     e = r["termination"] == "solver_error"
     need("row_result", "", (r.get("error", 0) is None) != e and all((r.get(k, 0) is None) == e for k in RETURNED) and (not e or all(r.get(k, 0) is None for k in ASSESSED)))
-    need("row_result", "목적함수의 조각", e or (r["components"] is None) == (x["objective"] != "rho" or r["reeval_error"] is not None))
-    need("row_result", "끝난 까닭", e or ended_ok(r) and (r["termination"] != "converged" or num(r["fun"]) and r["feasibility_class"] in ("exact_feasible", "numerically_accepted")))
+    need("row_result", "재평가의 오류", same(r, "reeval_error", None))      # 다시 계산하는 점은 최적화기가 이미 값을 얻은 그 점이다 (cobyqa/problem.py:806 · main.py:1471 · reil_c4_h.py:781 · :828)
+    need("row_result", "목적함수의 조각", e or (r["components"] is None) == (x["objective"] != "rho"))
+    need("row_result", "끝난 까닭", e or ended_ok(r))
     need("row_result", "칸의 이름", set(r) - {"label_error"} == FINISHED and ("label_error" not in r or not e and r["n_out_PE"] == r["n_out_NE"] == "미확인"))
-    need("row_result", "두 번 적힌 수", e or same(r, "nfev", r["n_eval"]) and (r["reeval_error"] is not None or eq(r["fun"], r["value"])))
-    need("row_type", "수와 점", numbers_ok(r, e))
-    need("row_type", "오류의 꼴", all(r.get(k) is None or fault_ok(r[k], stage) for k, stage in (("error", "optimize"), ("reeval_error", "reeval"), ("label_error", "label"))))
+    need("row_result", "두 번 적힌 수", e or same(r, "nfev", r["n_eval"]) and told_twice(r, boxes[x["region"]]))
+    need("row_type", "수와 점", numbers_ok(r, e, boxes[x["region"]]))
+    need("row_type", "오류의 꼴", all(r.get(k) is None or fault_ok(r[k], stage) for k, stage in (("error", "optimize"), ("label_error", "label"))))
     need("row_type", "경고의 수", warned(r))
     need("row_witness", "잔차 · 등급 · 활성 경계", e or eq([r["residuals"], r["feasibility_class"], r["active"]],
                                                   residuals_of(tuple(r["x"]), *map(tuple, boxes[x["region"]]), x["region"] != "A2")))
@@ -531,39 +547,122 @@ def start_fields(need, r, x, boxes, tag, partial):
     return False
 
 
+def twin_rows(need, pa, task):
+    """7 — 여러 행이 함께 적은 같은 사실. 최적화기가 처음 평가하는 아홉 점은 시작점 · 상자 · 반경으로만 정해지고 (cobyqa/models.py:33–91 · :660–677) util 은 그 점과 자료 행만 보므로 (reil_c4_h.py:712–723),
+    자료 행 · 상자 · run 이 같은 J_V · J_D · ρ 의 행은 처음 아홉 평가를 함께 한다 — 그 사이에서 난 오류도 함께 겪는다. `fun` 을 부르기 전에 난 오류는 영역과 run 만 본다. 돌려준 점이 비트까지 같으면
+    다시 계산한 값과 라벨도 같다."""
+    fell, passed, silent, called, told, ends, same_end = {}, {}, {}, set(), {}, {}, Counter()
+    for u, rs in pa.items():
+        kind, region, row = u.split("|")
+        for r in (r for r in rs if r["state"] != "NOT_STARTED"):
+            run, whole, q = task[r["task_id"]]["run_id"], r["state"] == "COMPLETED", r.get("structural_partial", {})
+            n = r["n_eval"] if whole else max(q.get("n_eval", 0), int(re.search("[0-9]+", r["n_eval_observed"])[0]))
+            e, returned = (r if whole else q).get("error"), r["termination"] != "solver_error" if whole else q.get("x") is not None      # 부분 기록도 최적화기의 오류를 먼저 적었을 수 있다
+            if e and n == 0:
+                silent.setdefault((region, run), []).append(e)
+            elif n:
+                called.add((region, run))
+            if kind != "J_Vs":                                        # 끝점 관문이 막는 목적함수 — 평가가 다르다 (reil_c4_h.py:547)
+                at = row, BOX_OF[region], run
+                passed[at] = max(passed.get(at, 0), POINTS if returned else n if e and not called_by(e) else n - 0.5)      # 지나온 자리 — n 째를 하던 중이면 그것을 시작한 자리까지다
+                if e and n and (n < POINTS or n == POINTS and called_by(e)):      # 아홉째를 마친 뒤 최적화기 자신이 낸 오류만은 함께 겪지 않는다 — 그때부터는 목적함수의 값을 본다
+                    fell.setdefault(at, []).append([n + (not called_by(e)) / 2, e])         # 평가 안에서 난 것은 n, 평가를 n 번 마친 뒤 (다음 것을 시작하기 전) 에 난 것은 n + 1/2
+            if whole and returned:
+                if not cornered(r):
+                    ends.setdefault((u, marshal.dumps(r["x"], 2)), []).append(tuple(r["x_base"]))
+                for k, v in {**(r["components"] if kind == "rho" else {kind: r["value"]}), "라벨": [r["n_out_PE"], r["n_out_NE"], r.get("label_error")]}.items():
+                    told.setdefault((row, marshal.dumps(r["x"], 2), k), []).append(v)
+    need("twin_rows", "처음 아홉 평가", all(passed[at] < v[0][0] and all(eq(w, v[0]) for w in v[1:]) for at, v in fell.items()))
+    need("twin_rows", "불리지 않음", not called & set(silent) and all(eq(w, v[0]) for v in silent.values() for w in v[1:]))
+    need("twin_rows", "같은 점의 값", all(eq(w, v[0]) for v in told.values() for w in v[1:]))
+    # 반경이 1.0 이면 여러 시작점이 한 점으로 모여 돌려준 점도 비트까지 같다 (2026-12-08 에는 unit 마다 돌아온 행의 79 – 93 %). 시작점이 서로 다르면 그럴 까닭이 없다
+    for (u, _), v in ends.items():
+        same_end[u] += len(v) if len(set(v)) > 1 else 0
+    need("twin_rows", "다른 시작점의 같은 점", all(n < SAME_ENDS for n in same_end.values()))
+
+
+def cornered(r):
+    """돌려준 점이 꼭짓점인가 — 상자의 끝과 간격 제약이 네 좌표를 모두 정하는 점에는 어디서 떠나도 비트까지 같은 자리에 닿는다."""
+    return len(r["active"]["bounds"]) + bool(r["active"]["g"]) >= 4
+
+
 def called_by(e):
     """그 오류가 나려면 `fun` 이 불렸어야 하는가 — util 은 `fun` 과 재평가 · 라벨에서만 불리고, 재평가와 라벨은 최적화기가 돌아온 뒤이며 (평가 없이는 돌아오지 않는다 —
     cobyqa/problem.py:1214), 추적 줄에 `fun` 이 있으면 그 안에서 난 것이다. 거꾸로는 말하지 않는다: 최적화기 자신의 오류는 불린 뒤에도 난다 (reil_c4_h.py:655–676 · :823–846)."""
     return e["origin"] == "util" or e["stage"] in ("reeval", "label") or any(t.startswith("reil_c4_h.py:") and t.endswith(":fun") for t in e["traceback"])
 
 
-def numbers_ok(r, error):
+def numbers_ok(r, error, box):
     """행을 만드는 코드가 형과 범위를 정해 적는 칸 (reil_c4_h.py:726 · :807–878) — 값은 최적화기와 시계가 주므로 이 기록만으로는 알 수 없다. 목적함수의 값은 제곱근이거나
     제곱근 둘의 비 가운데 큰 것이라 음수가 없다 (:468–480)."""
     if not (type(r["cpu"]) is float and r["cpu"] >= 0 and type(r["n_nonfinite"]) is int and 0 <= r["n_nonfinite"] <= r["n_eval"]):
         return False
-    if error:
-        return True
-    # 외삽 라벨은 다시 계산이 되고 점이 유한할 때만 센다 (reil_c4_h.py:788–803)
-    if not returned_ok(r) or (r["reeval_error"] is not None or r["residuals"] is None) and not (r["n_out_PE"] == r["n_out_NE"] == "미확인" and "label_error" not in r):
+    # 계산은 한 가닥으로 하므로 (reil_c4a_launch.py:377–378 · reil_c4a_run.py:2031) 프로세서를 쓴 시간이 걸린 시간보다 길 수 없다 (reil_c4_h.py:814 · :877 · 두 시계의 어긋남과 통지를 보내는 가닥의 몫으로 1 s 를 봐준다)
+    if num(r["t_start"]) and num(r["t_end"]) and r["cpu"] > r["t_end"] - r["t_start"] + LOOP.SOON:
         return False
-    got = [*([r["value"]] if r["reeval_error"] is None else []), *(r["components"] or {}).values()]
-    return (all(type(v) is float and not v < 0 for v in got) and (r["components"] is None or sorted(r["components"]) == ["J_D", "J_V"]) and (r["value"] is None) == (r["reeval_error"] is not None)
-            and all(r[k] == "미확인" or type(r[k]) is int and r[k] >= 0 for k in ("n_out_PE", "n_out_NE")))
+    return error or (returned_ok(r, box) and all(type(v) is float and not v < 0 for v in (r["value"], *(r["components"] or {}).values()))
+                     and (r["components"] is None or sorted(r["components"]) == ["J_D", "J_V"]) and all(r[k] == "미확인" or type(r[k]) is int and r[k] >= 0 for k in ("n_out_PE", "n_out_NE")))
 
 
 def ended_ok(r):
-    """돌아온 까닭 — 상태 번호 · 글 · 종류가 하나로 정해지고, 예산으로 끝났으면 그 예산을 다 썼다 (reil_c5_pilot.py:187 · cobyqa/main.py:1451)."""
-    return (type(r["status"]) is int and (r["termination"], r["message"]) == ENDED.get(r["status"]) and (r["status"] != 5 or same(r, "nfev", MAXFEV))
-            and (r["status"] != 6 or same(r, "nit", MAXITER)))
+    """돌아온 까닭 — 상태 번호 · 글 · 종류가 하나로 정해진다. 예산으로 끝났으면 그 예산을 다 썼고, '수렴' 이면 반경이 다 줄 만큼 반복했으며 값이 유한하고 간격 제약을 지켰다 (reil_c5_pilot.py:187 ·
+    cobyqa/main.py:1441–1470)."""
+    s = r["status"]
+    return (type(s) is int and (r["termination"], r["message"]) == ENDED.get(s) and (s != 0 or shrunk(r) and num(r["fun"]) and over_by(r) <= 2 * KEPT) and (s != 5 or same(r, "nfev", MAXFEV))
+            and (s != 6 or same(r, "nit", MAXITER)))
 
 
-def returned_ok(r):
-    """최적화기가 돌려준 점과 수 — 형 · 범위, 그리고 서로 정해지는 것: 평가 수는 하나이고, 돌려준 값은 평가한 값 가운데 하나라 음수가 없고 유한하지 않으면 그런 평가가
-    있었으며 그때는 '수렴' 이 아니다 (reil_c4_h.py:829 · :853 · cobyqa/main.py:1447)."""
-    fine = num(r["fun"])
-    return (all(type(v) is float for v in (r["fun"], *r["x"])) and not r["fun"] < 0 and len(r["x"]) == 4 and type(r["nit"]) is int and 0 <= r["nit"] <= MAXITER and same(r, "nfev", r["n_eval"])
-            and (r["n_nonfinite"] < r["n_eval"] if fine else r["n_nonfinite"] > 0) and (fine or r["termination"] != "converged"))
+def odd_end(q):
+    """분류하지 못한 끝 (`unclassified`) — 최적화기의 선형 계산이 실패했거나, 반경은 다 줄었는데 돌려줄 점의 값이 유한하지 않거나 그 점이 간격 제약을 어겼다. 나머지 끝은 모두 분류된다
+    (reil_c5_pilot.py:187 · cobyqa/main.py:1441–1470). 어긴 만큼은 최적화기가 축척한 좌표에서 재므로 위아래로 절반과 두 배까지 봐준다."""
+    return eq([q["status"], q["message"]], NO_SOLUTION) or eq([q["status"], q["message"]], [0, ENDED[0][1]]) and shrunk(q) and (not num(q["fun"]) or over_by(q) >= KEPT / 2)
+
+
+def told_twice(r, box):
+    """최적화기가 적은 값 (`fun`) 과 그 점을 다시 계산한 값 (`value`) — 같은 점의 같은 계산이라 비트까지 같다. 다만 축척을 되돌린 아래 끝이 상자의 끝과 마지막 자리에서 다른 좌표가 넷 있고
+    (A0 의 m_P · d_P, A1 · A2 의 m_P · m_N), 돌려준 점이 거기에 있으면 평가한 점은 상자의 끝 자신이었을 수 있다 (cobyqa/problem.py:736–737 · :806 · :1146–1148)."""
+    edge = any(v == 0.5 * (b + a) - 0.5 * (b - a) != a for v, a, b in zip(r["x"], *box))
+    return eq(r["fun"], r["value"]) or edge and num(r["fun"]) and num(r["value"]) and abs(r["fun"] - r["value"]) <= SAME_POINT * r["value"]
+
+
+def shrunk(r):
+    return type(r["nit"]) is int and r["nit"] >= ROUNDS
+
+
+def over_by(r):
+    """돌려준 점이 간격 제약을 어긴 만큼 (제약이 없는 영역이면 0) — 유한하지 않은 점은 `returned_ok` 가 거부한다."""
+    return max(GAP - Fraction(r["x"][2]) + Fraction(r["x"][3]), Fraction(0)) if r["region"] != "A2" and all(map(num, r["x"][2:])) else Fraction(0)
+
+
+def returned_ok(r, box):
+    """최적화기가 돌려준 점과 수 — 형 · 범위, 그리고 서로 정해지는 것: 점은 늘 상자로 되돌린 것이고 (cobyqa/problem.py:1130–1148), 평가 수는 하나이며 처음의 아홉에 반복마다 많아야 둘을 더한 것이고
+    (models.py:660–677 · main.py:650 · :683 · :840), 돌려준 값은 평가한 값 가운데 하나라 음수가 없고 유한하지 않으면 그런 평가가 있었다 (reil_c4_h.py:829 · :853)."""
+    return (all(type(v) is float for v in (r["fun"], *r["x"])) and not r["fun"] < 0 and len(r["x"]) == 4 and all(a <= v <= b for v, a, b in zip(r["x"], *box))
+            and type(r["nit"]) is int and 0 <= r["nit"] <= MAXITER and same(r, "nfev", r["n_eval"]) and POINTS <= r["nfev"] <= POINTS + 2 * r["nit"]
+            and (r["n_nonfinite"] < r["n_eval"] if num(r["fun"]) else r["n_nonfinite"] > 0))
+
+
+def own_kind(e):
+    """돌려받은 바로 뒤에 우리 코드가 스스로 세우는 두 중지 가운데 무엇인가 — 아니면 None."""
+    return e["type"] if (e["stage"], e["origin"]) == ("optimize", "optimizer") and e["type"] in OWN_STOPS else None
+
+
+def trace_ok(places, own=False):
+    """오류가 지나온 자리 — `파일:줄:함수` 가 하나에서 여섯까지다 (reil_c4_h.py:655–676). 우리가 세우는 두 중지 (own) 의 글은 다른 칸에서 정해진다 (`own_stop`)."""
+    return type(places) is list and len(places) <= 6 and all(type(t) is str for t in places) and (own or places != [] and all(re.fullmatch(r"[^:/]+:(\d+|None):[^:]+", t) for t in places))
+
+
+OUR_FILES = ("reil_c4_h.py", "reil_c4_e3a.py", "reil_c4_monitor.py", "reil_c5_pilot.py", "reil_c4_hb.py")      # 오류가 난 곳을 가를 때 '우리' 로 보는 파일 다섯 (reil_c4_h.py:88)
+
+
+def origin_ok(e):
+    """오류가 난 곳과 추적 줄 — 안쪽 (끝) 에서부터 처음 나오는 그들 또는 우리 파일의 자리가 난 곳을 정한다: util 의 자리면 util 이고 우리 자리면 util 이 아니다. 그 우리 자리가 맨 안쪽 줄이면
+    최적화기를 지나지 않았으므로 ours 다. 추적 줄은 끝의 여섯뿐이라 거기에 둘 다 없으면 말하지 않는다 (reil_c4_h.py:655–676)."""
+    files = [t.split(":")[0] for t in reversed(e["traceback"])]
+    first = next((f for f in files if f in (*OUR_FILES, "util_LFP.py")), None)
+    if first is None or first == "util_LFP.py":
+        return first is None or e["origin"] == "util"
+    return e["origin"] == "ours" if files[0] == first else e["origin"] != "util"
 
 
 def event_ok(e):
@@ -575,20 +674,34 @@ def event_ok(e):
     if e["task_id"] is None:
         return own == FAULT - {"traceback"} - ({"stage"} if e["origin"] == "worker" else set())
     return (own == FAULT and e["stage"] in ("optimize", "reeval", "label", "ours") and e["origin"] in ("ours", "util", "optimizer")
-            and type(e["traceback"]) is list and len(e["traceback"]) <= 6 and all(type(t) is str for t in e["traceback"]))
+            and trace_ok(e["traceback"], own_kind(e) is not None) and origin_ok(e))
 
 
 def fault_ok(v, stage):
-    """전체 중지로 가지 않은 오류 하나 — 종류와 단계가 정해져 있고, 재평가와 라벨의 것은 그들 코드에서 난 것뿐이다 (reil_c4_h.py:672–676)."""
+    """전체 중지로 가지 않은 오류 하나 — 종류와 단계가 정해져 있고, 라벨의 것은 그들 코드에서 난 것뿐이다 (reil_c4_h.py:672–676)."""
     return (set(v) == FAULT and [v["kind"], v["stage"]] == ["local", stage] and v["origin"] in ("util", "optimizer")[:2 if stage == "optimize" else 1]
-            and all(type(t) is str for t in (v["type"], v["message"], *v["traceback"])) and type(v["traceback"]) is list and len(v["traceback"]) <= 6)
+            and all(type(t) is str for t in (v["type"], v["message"])) and trace_ok(v["traceback"]) and origin_ok(v))
 
 
 def warned(r):
     """경고 여섯 칸의 앞뒤 — 저장한 글은 스물까지 하나씩 차례대로이고, 고유 수와 '정확함' 은 나머지에서 정해진다 (reil_c4_h.py:1076–1083)."""
     kept, exact, (total, distinct, over, cut) = r["warnings"], r["warnings_distinct_exact"], (r["warnings_n_" + k] for k in ("total", "distinct", "overflow", "truncated"))
     return (type(kept) is list and all(type(k) is str for k in kept) and kept == sorted(set(kept)) and len(kept) <= 20 and all(type(v) is int and v >= 0 for v in (total, distinct, over, cut))
-            and distinct == len(kept) + (over > 0) and exact is (over == 0 and cut == 0) and (over == 0 or len(kept) == 20) and total >= max(len(kept) + over, cut))
+            and distinct == len(kept) + (over > 0) and exact is (over == 0 and cut == 0) and (over == 0 or len(kept) == 20) and total >= max(len(kept) + over, cut) and (total > 0) == (kept != []))
+
+
+def warnings_a_call(q, e):
+    """행 (또는 부분 기록) 하나에 맞는, 평가 한 번이 내는 경고의 수 → (가장 작은 수, 가장 큰 수). e = 거기서 난 오류 (없으면 None).
+    오류로 끊긴 마지막 평가와 값이 유한하지 않은 평가는 몇 번을 냈는지 모르고, 그런 평가나 다른 글이 섞였으면 아래쪽은 말하지 않는다 (0)."""
+    other, total = sum(k not in USUAL for k in q["warnings"]), q["warnings_n_total"]
+    cut = e is not None and e["stage"] == "optimize" and (called_by(e) or e["origin"] == "ours" and not any(t.endswith(":_run_local") for t in e["traceback"]))
+    whole = q["n_eval"] - q["n_nonfinite"] - cut
+    return 0 if other or q["n_nonfinite"] or q["warnings_n_overflow"] or q["warnings_n_truncated"] else -(-total // q["n_eval"]), (total - other) // whole if whole > 0 else math.inf
+
+
+def one_rate(rate):
+    """평가 한 번이 내는 경고의 수가 실행 안에서 하나로 맞는가."""
+    return max((a for a, _ in rate), default=0) <= min((b for _, b in rate), default=0)
 
 
 def partial_counts(q):
@@ -599,20 +712,22 @@ def partial_counts(q):
             and (not have[2] or warned(q)))
 
 
-def partial_given(q):
+def partial_given(q, box):
     """최적화기가 돌려준 여덟 칸이 부분 기록에 있는가 — 최적화 중에 끝났으면 없고 재평가 · 라벨에서 끝났으면 있다. 돌려받은 바로 뒤에 멈추는 둘 (모르는 옵션의 경고 ·
     분류하지 못한 종료) 은 단계가 "optimize" 여도 있고, 우리 코드의 오류는 앞에서도 뒤에서도 난다. 오류를 받은 뒤면 그 칸 하나만 있다 (reil_c4_h.py:840–873 · :776–801)."""
     have, e = tuple(k for k in GIVEN if k in q), q["stop_error"]
-    own = e["type"] if (e["stage"], e["origin"]) == ("optimize", "optimizer") and e["type"] in OWN_STOPS else None
+    own = own_kind(e)
     may = {"reeval": (GIVEN,), "label": (GIVEN,), "ours": ((), ("error",), GIVEN), "optimize": {None: ((),), "OptimizeWarning": (("error",), GIVEN), "UnclassifiedTermination": (GIVEN,)}[own]}
     if have not in may[e["stage"]] or own is not None and [e["message"], e["traceback"]] != own_stop(q, own):
         return False
-    if have == ("error",) and not (type(q["error"]) is dict and fault_ok(q["error"], "optimize")):
+    if have == ():
+        return True
+    if q["error"] is not None:                                       # 오류를 받은 뒤 — 그 칸 하나거나, 나머지 열여섯 칸까지 한꺼번에 채운 뒤다
+        return type(q["error"]) is dict and fault_ok(q["error"], "optimize") and (have != GIVEN or e["stage"] == "ours" and all(k in q and eq(q[k], v) for k, v in FAILED.items()))
+    if have != GIVEN:
         return False
-    if have != GIVEN or q["error"] is not None:                      # 돌아오지 않았거나 오류로 끝난 뒤 — 견줄 결과가 없다
-        return have != GIVEN or e["stage"] == "ours"
     odd = q["termination"] == "unclassified"
-    return returned_ok(q) and (odd if own == "UnclassifiedTermination" else ended_ok(q) or odd and own is not None)
+    return returned_ok(q, box) and (own is not None and odd_end(q) if odd else own != "UnclassifiedTermination" and ended_ok(q))
 
 
 OWN_STOPS = ("OptimizeWarning", "UnclassifiedTermination")
@@ -728,9 +843,7 @@ def residuals_of(x, lo, hi, gap):
 
 
 def witness_of(r):
-    if r["reeval_error"] is not None:
-        return "invalid:REEVAL_ERROR"
-    if not num(r["value"]) or r["residuals"] is None:
+    if not num(r["value"]):
         return "invalid:NONFINITE"
     return "valid" if r["feasibility_class"] in ("exact_feasible", "numerically_accepted") else "invalid:INFEASIBLE_RETURN"
 
@@ -1052,9 +1165,8 @@ def validity_copies(rec, need, units, table, per_wave):
     need("deadline_copy", "식", dl["D_prep"] == dl["t_a0"] + TIMES["prep"] and dl["D_meas"] == dl["t_run0"] + TIMES["measure"]
          and dl["D_clean"] == dl["D_meas"] + TIMES["clean"] and dl["D_rec"] == dl["D_clean"] + TIMES["record"])
     need("deadline_copy", "wave 0 의 t_rec0", bool(ls) or dl["t_rec0"] == dl["t_run0"])
-    need("deadline_copy", "차례", dl["t_a0"] <= dl["t_run0"] <= dl["t_rec0"] <= a["record"]["final_snapshot"] and 0 <= h["prepare_elapsed_s"] <= dl["t_run0"] - dl["t_a0"])
-    # 마지막 wave 가 늦게 돌아왔는데 (무효 · 인계 0) 제때 돌아왔다고 적으면, 그 뒤로 기록을 쓰는 데 든 시간이 길어진다 (2026-12-08 에는 2.84 s)
-    need("deadline_copy", "마지막 반환 뒤", a["handoff"]["units"] == [] or a["record"]["final_snapshot"] - dl["t_rec0"] <= LEFT_OVER_S)
+    need("deadline_copy", "차례", dl["t_a0"] <= dl["t_run0"] <= dl["t_rec0"] <= a["record"]["final_snapshot"] and h["prepare_elapsed_s"] >= 0)
+    need("deadline_copy", "준비의 끝", 0 <= dl["t_run0"] - dl["t_a0"] - h["prepare_elapsed_s"] <= LOOP.SOON)      # HEADER 를 만들고 바로 실행을 시작한다 (reil_c4a_run.py:1798 · :1952)
     for f in ("HEADER", "OPERATION"):
         need("deadline_copy", f, same(rec[f], "deadlines", dl))
     need("deadline_copy", "HEADER 의 시작 시각", same(h, "t_a0", dl["t_a0"]))
@@ -1087,7 +1199,7 @@ def validity_copies(rec, need, units, table, per_wave):
     need("valid_pieces", "runner_a", run["problems"] == told and run["ok"] is (told == []))
     before, pub, rows = end["records_before_end"], end["store_publish"], a["record"]
     need("valid_pieces", "파일 이름", before["expected"] == names and before["file_set_ok"] is (before["names"] == [k for k in names if k != "END_RECORD.json"]))
-    need("valid_pieces", "STORE_A 게시", eq([pub["ok"], pub["error"], pub["sha256"], pub["bytes"]], [True, None, before["files"].get("STORE_A.json"), rec["mat"]["store_bytes"]]))      # 그 파일을 읽었으므로 게시는 성공이어야 한다
+    need("valid_pieces", "STORE_A 게시", eq([pub["ok"], pub["error"], pub["sha256"], pub["bytes"]], [True, None, before["files"].get("STORE_A.json"), rec["mat"]["sizes"]["STORE_A.json"]]))      # 그 파일을 읽었으므로 게시는 성공이어야 한다
     missing, broken = [u for u in table if u not in units], [u for us in per_wave for u in us if ri["units"][u]["integrity_ok"] is not True]
     told_at = lambda state: [text[:600] for ok, text in (             # noqa: E731 — 끝 기록을 쓰기 전의 상태와 다 쓴 뒤의 상태에 같은 글을 쓴다 (reil_c4a_run.py:1890 · :1924)
         (pre["ok"], f"사전 대조 — {'; '.join(pre['problems'])}"), (end["row_integrity_ok"], f"ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit {broken[:10]} (전체 {len(broken)})"),
@@ -1097,6 +1209,9 @@ def validity_copies(rec, need, units, table, per_wave):
         (dl["t_rec0"] <= dl["D_clean"], f"D_clean — 마지막 wave 의 반환 t_rec0 {dl['t_rec0']:.3f} > D_clean {dl['D_clean']:.3f}")) if ok is not True]
     fails = told_at(before["record_state"])
     need("valid_pieces", "유효성", eq(val, {"valid": fails == [], "reasons": fails}))
+    # 마지막 wave 가 늦게 돌아왔는데 (무효 · 인계 0) 제때 돌아왔다고 적으면, 그 뒤로 기록을 쓰는 데 든 시간이 길어진다. 기록을 시작한 때 (t_rec0) 가 아니라 감시 줄에 적힌 때에서 잰다 (2026-12-08 에는 2.85 s)
+    came_back = ls[-1].get("t_return", ls[-1]["t0"]) if ls else dl["t_run0"]
+    need("deadline_copy", "마지막 반환 뒤", a["handoff"]["units"] == [] or a["record"]["final_snapshot"] - came_back <= LEFT_OVER_S)
     # 인계에서 뺀 까닭
     left, why = unfinished_of(s["phase_a"], [u for u in units if u not in s["not_run"]])
     for u, got in end["handoff"]["excluded"].items():
@@ -1124,7 +1239,9 @@ def validity_copies(rec, need, units, table, per_wave):
         [text, ["size"] * (first or over) + ["time"] * late, state]))
     child, terms = meta["child"], meta["stage"]["terms"]
     need("launcher_copy", "child_result", same(meta, "child_result", {"ok": a["ok"], "stop": None, "kind": None, "valid": val["valid"], "reasons": val["reasons"], "record_state": rows["state"]}))
-    need("launcher_copy", "rc", type(child["rc"]) is int and child["rc"] == (0 if val["valid"] else 2))
+    # 대기 한도를 넘긴 자식은 launcher 가 신호로 끝낸다 — 그 신호가 닿기 앞에 스스로 끝났을 수도 있고, 10 s 안에 끝나지 않으면 종료 코드가 없다 (reil_c4a_launch.py:717–731 · :764–774)
+    late, gone = child["timed_out"] is True, child["exited_after_kill"] is True
+    need("launcher_copy", "rc", child["rc"] is None if late and not gone else eq(child["rc"], 0 if val["valid"] else 2) or late and eq(child["rc"], -9))
     need("launcher_copy", "stage 의 여섯", eq(terms, {"precheck_ok": rec["PRECHECK"]["ok"] is True, "child_ok": val["valid"], "rc_0": child["rc"] == 0, "timeout_false": child["timed_out"] is False,
                                                    "postcheck_ok": meta["postcheck"]["ok"] is True and meta["errors"] == [], "check4_ok": meta["check4"]["ok"] is True}))
     pc, post, c4 = rec["PRECHECK"], meta["postcheck"], meta["check4"]
@@ -1148,30 +1265,51 @@ def validity_copies(rec, need, units, table, per_wave):
     need("launcher_copy", "사후 대조", post["ok"] is (post["problems"] == []) and eq(meta["first_error"], (meta["errors"] or [None])[0]))
     need("launcher_copy", "용량 확인", same(c4, "limit", LIMITS["disk_new"]) and type(c4["bytes"]) is int and c4["ok"] is (c4["bytes"] <= c4["limit"] and c4["errors"] == []))
     need("launcher_copy", "인계 허용", meta["stage"]["complete"] is all(v is True for v in terms.values()) and meta["handoff_allowed"] is meta["stage"]["complete"])
+    # launcher 는 자식을 띄우기 앞에서부터 잰다 — 실행기가 정말 끝난 때는 t_a0 + wait_s 보다 늦을 수 없고 정리 마감을 넘겨 돌아온 실행은 그것이 마감을 넘는다 (reil_c4a_launch.py:754–771)
+    need("launcher_copy", "정리 마감", not (meta["handoff_allowed"] and a["handoff"]["units"]) or dl["t_a0"] + wait <= dl["D_clean"])
 
 
 def relations(rec, need, per_wave):
-    """13 — 감시 루프와 비용 규칙의 코드 때문에 성립하는 관계 (loop_v5.py 의 `RELATIONS` — 기록을 짓는 쪽도 이 목록으로 스스로를 본다). 스물하나는 어떤 실행에서도 성립하고, 넷에는 우리가 고른
-    수가 들어 있다. 부르지 않은 wave 에는 볼 것이 없다."""
-    pa, told, least, most, before, spare = rec["STORE_A"]["phase_a"], [], CELLS, CELLS, 0, LOOP.OTHER_WORDS
+    """13 — 감시 루프와 비용 규칙의 코드 때문에 성립하는 관계 (loop_v5.py 의 `RELATIONS` — 기록을 짓는 쪽도 이 목록으로 스스로를 본다). 스물셋은 어떤 실행에서도 성립하고, 여섯에는 우리가 고른
+    것이 들어 있다. 부르지 않은 wave 에는 볼 것이 없다."""
+    pa, m, dl, run = rec["STORE_A"]["phase_a"], rec["mat"], rec["END_RECORD"]["deadlines"], rec["RUN_A"]["record"]
 
     def look(ln, one, rows):
         view = LOOP.View(ln, one, rows)
         for name, _, _, holds in LOOP.RELATIONS:
             need("loop_relation", name, holds(view))
         return LOOP.grown(view)
-    # 산출의 크기 — 돌아온 행마다 그 점을 경고를 모으는 기록기 밖에서 다시 평가하며 같은 경고를 stderr 파일에 한 덩어리 적는다. 덩어리의 크기는 적혀 있지 않지만 실행 안에서는 하나다
-    for us, ln, w, o in zip(per_wave, rec["SUPERVISOR_A"], rec["RULE_A"]["waves"], rec["OPERATION"]["waves"]):
+    # 산출의 크기 — 돌아온 행마다 그 점을 경고를 모으는 기록기 밖에서 다시 평가하며 같은 경고를 stderr 파일에 한 덩어리 적는다. 덩어리의 크기는 적혀 있지 않지만 실행 안에서는 하나다.
+    # 실행기와 launcher 가 잰 크기는 모두 앞에서 잰 것에, 그사이에 쓴 파일 (감시 줄 · run/ 의 파일 · launcher 의 두 글) 과 이 덩어리와 몇 마디를 더한 것이다.
+    # at = 앞에서 마지막으로 잰 것 · back = 그 뒤로 적혔을 수 있는 덩어리의 (가장 적은 수, 가장 많은 수) · left = 끝내지 못한 작업자 — 하던 것을 하나씩 더 적을 수 있다 · wrote = 그때까지 쓴 파일
+    told, least, most, spare, at, back, left, wrote, words = [], CELLS, CELLS, LOOP.OTHER_WORDS, None, (0, 0), 0, 0, LOOP.OTHER_WORDS
+    then, long_lines = [ln["t0"] for ln in rec["SUPERVISOR_A"][1:]] + [dl["t_rec0"]], [n for n, _ in zip(m["line_bytes"], rec["SUPERVISOR_A"], strict=True)]      # 감시 줄의 길이는 판정기가 파일에서 잰다
+    for us, ln, w, o, long, later in zip(per_wave, rec["SUPERVISOR_A"], rec["RULE_A"]["waves"], rec["OPERATION"]["waves"], long_lines, then):
         if ln["supervise_called"] is True:
             rows = [r for u in us for r in pa[u]]
-            inside, first, rest, whole = need.once("loop_relation", print_of([ln, w["stop_rule"]], *(need.prints[id(r)] for r in rows)), lambda: look(ln, w["stop_rule"], rows))
-            least, most, spare, told, p6 = least + whole[0], most + whole[1], max(spare, LOOP.other_words(ln)), told + inside, o["resources"]["p6"]
-            if first is not None and p6 is not None and p6["new"] <= LIMITS["disk_new"]:
-                told.append((p6["new"] - first, *rest))
-                need("output_size", "줄지 않음", before <= first <= p6["new"])
-                before = p6["new"]
-    err = rec["END_RECORD"]["stderr_bytes_at_end"]
+            inside, whole = need.once("loop_relation", print_of([ln, w["stop_rule"]], *(need.prints[id(r)] for r in rows)), lambda: look(ln, w["stop_rule"], rows))
+            mine, p6, words = [(n - wrote, a, b, ln["t0"] + x, ln["t0"] + y) for n, a, b, x, y in inside], o["resources"]["p6"], LOOP.other_words(ln)
+            chain = [at] * (at is not None) + mine
+            told += [LOOP.between(a, b, words) for a, b in zip(chain, chain[1:])] + [LOOP.between(mine[0], b, words) for b in mine[2:]]
+            at, back, left = chain[-1] if chain else None, whole, ln["owned_alive_after"]
+            if p6 is not None:                                        # 감시가 돌아온 뒤에 다시 잰 것 — 이 뒤로는 끝내지 못한 작업자만 적는다
+                new = (p6["new"] - wrote, *whole, ln["t_return"], later)
+                told += [LOOP.between(a, new, words) for a in {*mine[:1], *chain[-1:]}]
+                at, back, words = (new[0], 0, 0, *new[3:]), (0, left), LOOP.OTHER_WORDS
+            least, most, spare = least + whole[0], most + whole[1], max(spare, LOOP.other_words(ln))
+        wrote += long
+    err, size, last, over = rec["END_RECORD"]["stderr_bytes_at_end"], run["output_bytes_after"], m["sizes"]["END_RECORD.json"], rec["END_RECORD"]["records_before_end"]["record_state"] != "COMPLETE"
     need("output_size", "stderr 의 형", err["regular_file"] is True and type(err["bytes"]) is int)
+    wrote, snap = wrote + sum(m["sizes"][n] for n in RECORDED), run["final_snapshot"]
+    # 끝에서 잰 셋 — 끝 기록을 쓰기 전 (상한을 넘었을 때만 그 글에 적힌다) · 쓴 뒤 · launcher 가 자식이 끝난 뒤에
+    ends = [(int(re.search("산출 ([0-9]+) B", run["problems"][0])[1]) - wrote, dl["t_rec0"], snap)] if over else []
+    ends.append((size - wrote - last, dl["t_rec0"], snap))
+    ends.append((rec["META"]["check4"]["bytes"] - wrote - last - m["after_bytes"], snap, max(snap, dl["t_a0"] + rec["META"]["child"]["wait_s"]) + LEFT_OVER_S))      # 끝내지 못한 작업자가 있으면 자식은 한참 뒤에 끝난다
+    told += [LOOP.between(at, (ends[0][0], *back, *ends[0][1:]), words)] if at is not None else []
+    told += [LOOP.between((n, 0, 0, *when), (more, 0, left, *next_)) for (n, *when), (more, *next_) in zip(ends, ends[1:])]
+    told.append((m["stderr_bytes"] - err["bytes"], 0, left, LOOP.OTHER_WORDS))      # 판정기가 잰 그 파일의 크기 — 실행기는 끝 기록을 쓰기 전에 쟀다 (reil_c4a_run.py:306 · :1905)
+    need("output_size", "줄지 않음", all(v[0] >= 0 for v in told) and ends[-2][0] >= err["bytes"])
+    need("output_size", "끝 기록을 쓰기 전", over or left or size - last - LOOP.OTHER_WORDS - LOOP.watched(snap - dl["t_rec0"]) <= LIMITS["disk_new"])
     warned = any(r["state"] == "COMPLETED" and r["termination"] != "solver_error" and r["warnings_n_total"] > 0 for rs in pa.values() for r in rs)
     need("output_size", "돌아온 행의 수", LOOP.block_range([*told, (err["bytes"], least, most, spare)], int(warned)) is not None)
 
@@ -1288,13 +1426,13 @@ def warnings_of(rows):
 
 
 def input_places(rec, name):
-    """입력 하나 (봉인 · 배열의 MANIFEST) 의 sha256 이 적힌 곳 — HEADER · IDENTITY · launcher 의 두 기록. 끝에서 다시 읽은 값은 그 파일이 그대로일 때만 같은 값이다 — 달라졌거나
-    읽지 못한 실행은 무효이고 (인계 0), 그 기록이 앞뒤가 맞는지는 `identity_copy` 가 본다."""
+    """입력 하나 (봉인 · 배열의 MANIFEST) 의 sha256 이 적힌 곳 — HEADER · IDENTITY · launcher 의 두 기록. 배열의 것을 끝에서 다시 읽은 값은 그 파일이 그대로일 때만 같은 값이다 — 달라졌거나
+    읽지 못한 실행은 무효이고 (인계 0), 그 기록이 앞뒤가 맞는지는 `identity_copy` 가 본다. 봉인은 끝에서 달라졌으면 옵션을 말할 수 없으므로 그 기록도 받지 않는다."""
     h, ident, pc, seal = rec["HEADER"], rec["IDENTITY"], rec["PRECHECK"], name == "C6_MANIFEST.json"
     out = {"HEADER.approval": h["approval"]["binding"]["inputs"][name]["sha256"], "HEADER.consumed_binding": h["consumed_binding"]["inputs"][name]["sha256"],
            "HEADER.arrays": h["arrays"]["c6_manifest_sha256" if seal else "manifest_sha256"], "PRECHECK.approval": pc["approval"]["binding"]["inputs"][name]["sha256"],
            "PRECHECK.consumed": pc["consumed"]["inputs"][name]["sha256"], "PRECHECK.inputs": pc["inputs"][name]["sha256"]}
-    same_at_the_end = name in ident["end"] and name not in ident["changed"]
+    same_at_the_end = name in ident["end"] and (seal or name not in ident["changed"])
     for where, d in (("HEADER.inputs_start", h["inputs_start"]), ("IDENTITY.start", ident["start"]), *[("IDENTITY.end", ident["end"])] * same_at_the_end):
         out[where], out[where + " 의 기대값"] = d[name]["sha256"], d[name]["expected"]["sha256"]
     if seal:
@@ -1364,6 +1502,7 @@ def options_binding(rec, pin, need):
             need("unknown_option", "부분 기록", q["stop_error"]["type"] != "OptimizeWarning" and not any(UNKNOWN_OPTION in k for k in q.get("warnings", ())))
     words = [end["runner"]["persistent_stop"], *(e[k] for ln in rec["SUPERVISOR_A"] for e in ln.get("structural", ()) for k in ("type", "message"))]
     need("unknown_option", "멈춘 까닭과 사건", not any(k in str(v) for v in words for k in ("OptimizeWarning", UNKNOWN_OPTION)))
+    need("printed_option", "", PRINTED not in m["printed"])           # `disp` 가 켜졌으면 실행마다 반경 둘을 찍는다 — run-a 의 출력 가운데 마지막 줄 앞의 글
     return {}
 
 
@@ -1416,13 +1555,19 @@ PRE, GATE = "NOT_RUN:RHO_PRECONDITION", "NOT_RUN:ENDPOINT_GATE"
 HASHES = {n: "sha256 — " + n for n in RECORDED + ("END_RECORD.json",)}   # 파일의 해시는 모두 맞춰 두었다고 본다 (맞지 않는 경우는 1 의 거부 경우로 따로 본다)
 
 
+SIZES = {n: (RUN / n).stat().st_size for n in RECORD_ORDER}            # 파일의 크기 — 지은 기록에도 2026-12-08 의 것을 그대로 쓴다. 해시처럼 모두 맞춰 두었다고 본다
+LINE_BYTES = [len(x) for x in (RUN / "SUPERVISOR_A.jsonl").read_bytes().splitlines(keepends=True)]
+AFTER_BYTES = len((RUN.parent / "07_phase_a.stdout.log").read_bytes().splitlines(keepends=True)[-1]) + (RUN.parent / "07_phase_a.porcelain_end.txt").stat().st_size
+SAID_BEFORE = "".join((RUN.parent / "07_phase_a.stdout.log").read_text(encoding="utf-8").splitlines(keepends=True)[:-1])      # 요약 줄 앞에 찍힌 글 (2026-12-08 에는 두 줄)
+# ↑ 실행기가 산출을 마지막으로 잰 뒤 launcher 가 다시 재기까지 같은 폴더에 늘어나는 것 — 실행기 출력의 마지막 줄과 launcher 의 git 상태 (reil_c4a_launch.py:1113 · :1126)
+
+
 def clone(o):
     return pickle.loads(pickle.dumps(o, -1))
 
 
 def _shape(pick):
-    r = next(r for rs in REAL["STORE_A"]["phase_a"].values() for r in rs if pick(r))
-    return dict(r, warnings=r["warnings"][:1], warnings_n_distinct=1)
+    return next(r for rs in REAL["STORE_A"]["phase_a"].values() for r in rs if pick(r))
 
 
 SHAPE = {"one": _shape(lambda r: r["objective"] == "J_V" and r["witness"] == "valid"), "rho": _shape(lambda r: r["objective"] == "rho"),
@@ -1436,12 +1581,13 @@ def box_of(region):
 
 
 def done(x, pa):
-    """완료 행 하나 (시각은 빼고) — 가짜 값은 run_id 만으로 정한다 (unit 을 맞바꿔도 분모가 같다) · J_V 의 최소 1.0 · J_D 의 최소 2.0 · ρ 는 두 비 가운데 큰 쪽이 행마다 다르다."""
+    """완료 행 하나 (시각은 빼고) — 가짜 값은 run_id 만으로 정한다 (unit 을 맞바꿔도 분모가 같다) · J_V 의 최소 1.0 · J_D 의 최소 2.0 · ρ 는 두 비 가운데 큰 쪽이 행마다 다르다. 점은 시작점과 목적함수가
+    다르면 다르다."""
     r = clone(SHAPE["rho" if x["objective"] == "rho" else "one"])
     r.update({k: clone(x[k]) for k in ("task_id",) + ROW_ID}, options_received=dict(OPT), **clone(predict(x["x0"], *box_of(x["region"]))))
     r.update(x_first=list(r["x_base"]), x_first_note=None)
-    r["residuals"], r["feasibility_class"], r["active"] = clone(residuals_of(tuple(r["x"]), *map(tuple, box_of(x["region"])), x["region"] != "A2"))
     i = x["run_id"]
+    at_point(r, [r["x"][0] + 1e-6 * (i + 128 * ("J_V", "J_D", "rho", "J_Vs").index(x["objective"])), *r["x"][1:]])
     v = (2.0 if x["objective"] == "J_D" else 1.0) + i / 1000
     if x["objective"] == "rho":
         j0 = [best(pa[f"{d}|A0|{x['row']}"]) for d in ("J_V", "J_D")]
@@ -1451,12 +1597,18 @@ def done(x, pa):
     return r
 
 
+def at_point(r, x):
+    """돌려준 점을 바꾸고, 점에서 정해지는 세 칸을 다시 적는다."""
+    r["x"] = list(x)
+    r["residuals"], r["feasibility_class"], r["active"] = clone(residuals_of(tuple(x), *map(tuple, box_of(r["region"])), r["region"] != "A2"))
+
+
 STARTED = ("x_base", "start_moved", "start_moved_any", "start_fixed", "start_projected", "x_first", "x_first_note")
 
 
-def heard(shape, n):
+def heard(n):
     """평가 n 번의 경고 여섯 칸 — 실제 기록의 7,040 행은 모두 평가 한 번에 열여섯이다. 평가가 없으면 경고도 없다."""
-    return dict(zip(WARN, (shape["warnings"][:n], 16 * n, min(n, 1), True, 0, 0)))
+    return dict(zip(WARN, (list(USUAL) if n else [], 16 * n, len(USUAL) if n else 0, True, 0, 0)))
 
 
 def solver_error(r, n_eval):
@@ -1464,23 +1616,25 @@ def solver_error(r, n_eval):
     keep = {k: r[k] for k in ("task_id",) + ROW_ID + STARTED + ("options_received", "t_start_rel", "t_start", "t_end", "wall", "cpu")}
     r.clear()
     r.update(clone(SHAPE["error"]), **keep)
-    r.update(heard(SHAPE["error"], n_eval), n_eval=n_eval)
+    r.update(heard(n_eval), n_eval=n_eval)
     if n_eval == 0:
         r.update(x_first=None, x_first_note=NO_CALL, error=dict(r["error"], origin="optimizer", message="합성", traceback=["reil_c4_h.py:840:_run_local", "_minimize.py:772:minimize"]))
 
 
+LONG = 1200                                                           # 평가 수를 다 쓴 행의 반복 수 — 처음의 아홉에 반복마다 많아야 둘이라 996 보다 적을 수 없다
+
+
 def out_of_budget(r):
     """평가 수를 다 쓰고 끝난 완료 행 (상태 5)."""
-    r.update(heard(SHAPE["one"], MAXFEV), status=5, message=ENDED[5][1], termination="budget", n_eval=MAXFEV, nfev=MAXFEV)
+    r.update(heard(MAXFEV), status=5, message=ENDED[5][1], termination="budget", n_eval=MAXFEV, nfev=MAXFEV, nit=LONG)
 
 
 def over_the_gap(r):
     """평가 수를 다 쓰고도 두 어긋남의 간격 제약 (d_P − d_N ≥ 1e-4 — 영역 A0 · A1) 을 지키는 점을 찾지 못한 행. 상자는 최적화기가 늘 지키고, 제약을 어긴 채로는 '수렴' 이 되지 않는다
     (cobyqa/problem.py:182–203 · main.py:1446–1450) — 그래서 돌려준 점이 증인이 되지 못하는 꼴은 이것뿐이다."""
     out_of_budget(r)
-    lo, hi = box_of(r["region"])
-    r["x"][2:] = [lo[2], lo[2] + 0.25]
-    r["residuals"], r["feasibility_class"], r["active"] = clone(residuals_of(tuple(r["x"]), tuple(lo), tuple(hi), True))
+    low = box_of(r["region"])[0][2]
+    at_point(r, [*r["x"][:2], low, low + 0.25])
     r["witness"] = "invalid:INFEASIBLE_RETURN"
 
 
@@ -1502,7 +1656,7 @@ def partial(x, pa, n_eval, t_start, error):
     q = {k: r[k] for k in ("task_id",) + ROW_ID + STARTED + ("options_received",)}
     q.update(t_start=t_start, stop_error=clone(error))
     if n_eval or error["stage"] == "optimize":
-        q.update(heard(r, n_eval), n_eval=n_eval, n_nonfinite=0)
+        q.update(heard(n_eval), n_eval=n_eval, n_nonfinite=0)
     if error["type"] == "OptimizeWarning":                            # 최적화기가 평가를 시작하기 전에 한 번 내는 경고 — 실행기는 이것을 보고 멈춘다
         q.update(warnings=sorted([*q["warnings"], f"OptimizeWarning: {UNKNOWN_OPTION}: 합성"]), warnings_n_total=q["warnings_n_total"] + 1, warnings_n_distinct=q["warnings_n_distinct"] + 1)
     if n_eval and (error["stage"] != "optimize" or error["type"] in OWN_STOPS):
@@ -1551,11 +1705,18 @@ def slow_disk(s):
 
 
 def disk(s):
-    return {"disk": after(s.at - s.t0, ([LIMITS["disk_new"] + 1, 2 * LIMITS["disk_free"]], 0.00071, None))}
+    """디스크의 여유가 하한보다 적다 — 산출이 상한을 넘어 멈추는 것은 `filled` 가 짓는다."""
+    return {"disk": after(s.at - s.t0, ((LOOP.AS_IT_IS, LIMITS["disk_free"] - 4096), 0.00071, None))}
 
 
 def worker_died(s):
     return {"died": {1: (s.at, -9)}}
+
+
+def worker_crashed(s):
+    """작업자 하나가 `worker_loop` 가 잡지 못한 예외로 죽는다 — 파이썬이 stderr 에 긴 글을 적고 종료 코드 1 로 끝나며, 그사이에 디스크 표본이 한 번 든다."""
+    x = next(x for x in s.run({})[0]["samples"]["disk"] if x["t_before"] > s.at - s.t0)
+    return {"died": {1: (s.t0 + x["t_after"] + 0.004, 1)}, "others": ((s.t0 + x["t_before"] - 0.002, 9216, True),)}
 
 
 def worker_broke(s):
@@ -1607,9 +1768,10 @@ def first_notice_late(s):
     return {"late": {tid: stop + 0.00004 - begin}}
 
 
-def one_finishes_after(cause):
-    """다른 까닭으로 멈춘 바로 뒤, 끝내기 전에 한 작업이 끝나 완료 행이 온다."""
-    return lambda s: dict(cause(s), until={s.busy[2]: s.run(cause(s))[1] + 0.00003})
+def one_finishes_after(cause, w=2, wait=0.0009):
+    """다른 까닭으로 멈춘 바로 뒤, 끝내라는 신호가 닿기 전에 작업자 w 의 작업이 끝나 완료 행이 온다. 그 작업은 1.1 ms 앞에 `returned` 를 알려 감시를 깨우므로 (감시는 그 통지를 버리고 표본을 잰다)
+    멈추는 것도 그만큼 앞선다 — 신호는 멈추고 wait 초 뒤에 닿는다. 신호가 곧 닿으면 (wait = 0.0002) 그 작업은 끝나지 못한다."""
+    return lambda s: dict(cause(s), until={s.busy[w]: s.run(cause(s))[1] + 0.00003}, grace=wait)
 
 
 def last_task_ends(s, over, late=0.0):
@@ -1689,18 +1851,19 @@ CALM = {}                                                              # 아무 
 
 
 def folder(hide=None, stop_wave=None, stop=nothing_else, partials=(), done_first=5, afterwards=False, uncalled=False, tweak=None, units=SMALL, rest=None, happens=None,
-           wall=pace, changed=(), dl=None, error=STOP_ERROR, errors=None, p6=None, told=None, odd=None):
+           wall=pace, changed=(), dl=None, error=STOP_ERROR, errors=None, p6=None, told=None, odd=None, first=LOOP.FIRST_SIZE, words=None):
     """실행 기록 하나 — 행과 감시 줄은 감시 루프를 옮긴 글이 만들고, 나머지는 `books` 가 거기서 짓는다.
     hide = {unit: 미실행의 까닭} (J_Vs 는 늘 미실행) · stop_wave = 작업자 넷이 각자의 다음 작업을 끝내지 못한 wave 의 번호 (그래서 전역 중지가 난다 — 뒤의 ρ 는 hide 로 준다) ·
     stop = 그 wave 에서 더 일어난 일 · done_first = 그 전에 끝난 작업의 수 (또는 작업자마다의 수 넷) · partials = {작업 번호: 부분 기록의 평가 수} — 그 작업은 구조 오류로 끝난다 (`error` · 작업마다
     다르면 `errors`) · afterwards = 그 오류가 다른 까닭으로 멈춘 바로 뒤에 온다 · uncalled = 마지막 wave 를 남은 시간이 모자라 부르지 않음 · rest = 마지막 wave 의 남은 시간 ·
     happens = {wave: 그 wave 에서 일어난 일} (작업은 모두 끝난다) · tweak(행) = 작업자가 돌려준 완료 행을 고침 · wall = 작업마다 걸리는 시간 · changed = 끝에서 달라진 입력 ·
     dl = 마감 시각 (`t_first` = 첫 wave 를 시작한 시각 · `t_rec0` = 마지막 wave 가 돌아온 시각을 따로 정할 때) ·
-    p6 = {wave: 뒤에 다시 잰 용량} · told = {wave: 필수 증거 (P2) · 행 신원 (P3) 의 실패 항목들} · odd = `books` 의 것."""
+    p6 = {wave: 뒤에 다시 잰 것 (산출의 크기와 여유) 을 바꾸는 함수, 재지 못했으면 None} · told = {wave: 필수 증거 (P2) · 행 신원 (P3) 의 실패 항목들} · odd = `books` 의 것 ·
+    first = 첫 wave 를 시작할 때의 산출 크기 · words = {wave: (그 wave 의 마지막 표본 뒤 다시 잴 때까지, 다시 잰 뒤에) 행과 무관하게 적힌 바이트}."""
     hide, dl = {**{u: GATE for u in units if u.startswith("J_Vs|")}, **(hide or {})}, dict(dl or deadlines())
     p, partials, pa, lines, rules, p6s = plan(units, hide, MAT["npy"]), dict(partials), {}, [], [], []
     t0 = dl.pop("t_first", dl["t_run0"] + 0.1142)
-    size, shown = LOOP.FIRST_SIZE, CELLS                               # 지금까지의 산출 크기 · 그 가운데 경고 덩어리의 수
+    size, shown, said = first, CELLS, 0                                # 지금까지의 산출 크기 · stderr 의 경고 덩어리의 수 · stderr 의 다른 글
     HEARD.clear()
     for k, tasks in enumerate(p):
         n, last = k + 1, k == len(p) - 1
@@ -1715,20 +1878,22 @@ def folder(hide=None, stop_wave=None, stop=nothing_else, partials=(), done_first
             pa.update({u: [{"task_id": x["task_id"], "worker": x["worker"], "state": "NOT_STARTED", "t_start_rel": None, "interrupt_reason": why} for x in tasks if x["unit"] == u] for u in us})
             verdicts, _, post = after_wave(n, us, pa, t0)
             lines.append({**ident, "supervise_called": False, "reason": why, "units": verdicts, "post_checks": post, "global_stop_returned": why})
+            size += LOOP.LINE_SIZE
             continue
-        key = (id(tasks), t0, left, wall, size)
+        key = (id(tasks), t0, left, wall, size, LOOP.BLOCK)
         if not halted and k not in (happens or {}) and tweak is None and key in CALM:
-            line, rows, one, heard, grown = pickle.loads(CALM[key])
+            line, rows, one, heard, (grown, other, crash) = pickle.loads(CALM[key])
         else:
-            line, rows, one, heard, grown = played(k, tasks, t0, left, pa, tweak, wall, halted and (stop, partials, done_first, afterwards, error, errors or {}), (happens or {}).get(k), size)
+            line, rows, one, heard, (grown, other, crash) = played(k, tasks, t0, left, pa, tweak, wall, halted and (stop, partials, done_first, afterwards, error, errors or {}), (happens or {}).get(k), size)
             if not halted and k not in (happens or {}) and tweak is None:
-                CALM[key] = pickle.dumps((line, rows, one, heard, grown), -1)
+                CALM[key] = pickle.dumps((line, rows, one, heard, (grown, other, crash)), -1)
         HEARD.append(heard)
         for r, x in zip(rows, tasks):
             pa.setdefault(x["unit"], []).append(r)
-        shown, size = shown + (grown - size) // LOOP.BLOCK, grown + LOOP.LINE_SIZE
-        again = (p6 or {}).get(n, dict)                               # p6 = {wave: 잰 것을 그렇게 바꾸는 함수, 또는 잰 것 대신 적을 값}
-        again = again(P6, new=grown) if callable(again) else again
+        spoken = (words or {}).get(n, (0, 0))
+        shown, said, size = shown + (grown - size - other) // LOOP.BLOCK, said + crash, grown + sum(spoken) + LOOP.LINE_SIZE
+        again = (p6 or {}).get(n, dict)
+        again = again and again(P6, new=grown + spoken[0])
         ln = {**ident, "supervise_called": True, "reason": None, "limits": dict(LIMITS, measure=left), **line}
         verdicts, _, post = after_wave(n, us, pa, t0, ln, again, (told or {}).get(n, ()), one)
         returned = ln["global_stop"] if ln["global_stop"] is not None or not post else post_text(post, n)
@@ -1738,7 +1903,7 @@ def folder(hide=None, stop_wave=None, stop=nothing_else, partials=(), done_first
         p6s.append(again)
         t0 = ln["t_return"] + 0.0385 + 0.004 * LOOP.wobble(n)
     dl.setdefault("t_rec0", lines[-1].get("t_return", lines[-1]["t0"]) + 0.0007)
-    rec = on_disk(books(units, hide, pa, lines, rules, p6s, BLANK, dl, HASHES, changed, odd=odd, shown=shown))
+    rec = on_disk(books(units, hide, pa, lines, rules, p6s, BLANK, dl, HASHES, changed, odd=odd, shown=shown, size=size, said=said), sum((odd or {}).get("words", (0, 0, 0))[1:]))
     wrong = audit(rec)
     assert not wrong, wrong
     return rec
@@ -1746,7 +1911,7 @@ def folder(hide=None, stop_wave=None, stop=nothing_else, partials=(), done_first
 
 def played(k, tasks, t0, left, pa, tweak, wall, halted, happens, size):
     """wave 하나를 돌린다 → (감시 줄의 칸, 행, 규칙 기록, 규칙을 부른 것, 산출의 크기). size = 그 wave 를 시작할 때의 크기."""
-    made, over, busy, seen, cause = {}, {}, {}, {}, {}
+    made, over, busy, seen, cause, count = {}, {}, {}, {}, {}, {}
 
     def row_of(x, t_start, t_end):
         tid = x["task_id"]
@@ -1756,6 +1921,7 @@ def played(k, tasks, t0, left, pa, tweak, wall, halted, happens, size):
         r = dict(made[tid], t_start=t_start, t_end=t_end, wall=t_end - t_start, cpu=0.98 * (t_end - t_start))
         if tweak:
             tweak(r)
+        count[tid] = r["n_eval"]
         return r
     if halted:
         stop, partials, done_first, afterwards, error, errors = halted
@@ -1775,12 +1941,12 @@ def played(k, tasks, t0, left, pa, tweak, wall, halted, happens, size):
     line, t_stop, started, back, rule = s.run(cause)
     assert (line["global_stop"] is None) == (not halted) or happens or tweak, line["global_stop"]
     # 끝났는데 완료 통지를 읽지 못한 작업의 평가 수는 진행 표지에 그대로 남아 있다
-    return line, LOOP.states(tasks, line, t_stop, t0, started, back, lambda tid: seen.get(tid, made[tid]["n_eval"] if over.get(tid, LOOP.INF) <= t_stop else 1)), rule.record(FIXED), rule.heard(), rule.size
+    return line, LOOP.states(tasks, line, t_stop, t0, started, back, lambda tid: seen.get(tid, count[tid] if over.get(tid, LOOP.INF) <= t_stop else min(1, count.get(tid, 1)))), rule.record(FIXED), rule.heard(), rule.size
 
 
 def failing(x, pa, n_eval, error, t_start, t):
     """구조 오류로 끝난 작업이 큐에 넣는 것 (scripts/reil_c4_monitor.py:182–185)."""
-    q = partial(x, pa, n_eval, t_start, dict(error, traceback=came_by(error["stage"], n_eval)))
+    q = partial(x, pa, n_eval, t_start, dict(error, traceback=error["traceback"] or came_by(error["stage"], n_eval)))
     return dict(clone(q["stop_error"]), partial=q, t=t)
 
 
@@ -1794,9 +1960,11 @@ def audit(rec):
     return out
 
 
-def on_disk(made):
-    """파일로 쓰고 읽은 것처럼 칸마다 따로 있는 기록 — 같은 객체를 두 파일이 나누어 가지면 한 곳만 바꾼 기록을 만들 수 없다."""
-    return {"mat": dict(MAT, rec_sha=dict(HASHES), store_bytes=REAL["END_RECORD"]["store_publish"]["bytes"]), **{k: marshal.loads(marshal.dumps(v, 2)) for k, v in made.items()}}
+def on_disk(made, later=0):
+    """파일로 쓰고 읽은 것처럼 칸마다 따로 있는 기록 — 같은 객체를 두 파일이 나누어 가지면 한 곳만 바꾼 기록을 만들 수 없다. later = 실행기가 stderr 의 크기를 적은 뒤 그 파일에 더 적힌 바이트."""
+    return {"mat": dict(MAT, rec_sha=dict(HASHES), sizes=dict(SIZES), line_bytes=[LOOP.LINE_SIZE] * len(made["SUPERVISOR_A"]), after_bytes=AFTER_BYTES, printed=SAID_BEFORE,
+                        stderr_bytes=made["END_RECORD"]["stderr_bytes_at_end"]["bytes"] + later),
+            **{k: marshal.loads(marshal.dumps(v, 2)) for k, v in made.items()}}
 
 
 def defects(r):
@@ -1879,19 +2047,20 @@ def post_text(fails, k):
     return ("runner_a 사후 검사 — " + text + f" · wave {k} 실패 {len(fails)} 건")[:400]
 
 
-def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=True, odd=None, shown=None):
+def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=True, odd=None, shown=None, size=LOOP.FIRST_SIZE, said=0):
     """기록기가 행과 감시 줄에서 계산해 적는 것 — `stage_a` · `rho_wave` · `plan_counts` (reil_c4_hb.py) · `RunnerA` · `_finish_a` (reil_c4a_run.py) · `_child_result` ·
     `stage_verdict` (reil_c4a_launch.py) 의 글을 옮긴 것. hide = {unit: 미실행의 까닭} · p6s = wave 뒤에 다시 잰 용량 · base = 계산과 관계없는 칸을 가져올 기록 ·
     shas = 파일의 sha256 · changed = 끝에서 달라진 입력 · new = 2b 가 더하는 칸 ·
-    shown = 그때까지 stderr 에 적힌 경고 덩어리의 수 (없으면 base 의 크기를 그대로 둔다) ·
+    shown = 그때까지 stderr 에 적힌 경고 덩어리의 수 (없으면 base 의 크기를 그대로 둔다) · size = 마지막 감시 줄을 쓴 뒤의 산출 크기 — 끝에서 잰 것은 거기에 그 뒤에 쓴 파일을 더한 것이다 ·
     odd = 실행이 끝날 때 어긋난 것 {이름: 글이나 수} — stage 단계의 예외 · supervise 감시 호출의 예외 · line 감시 줄 쓰기의 오류 · reread 입력을 다시 읽지 못함 ·
-    options 옵션을 다시 읽지 못함 · publish 게시의 오류 · stray run/ 의 모르는 파일 · bytes 끝 기록을 쓰기 전에 잰 산출 용량 · last_bytes 쓴 뒤에 잰 용량 · last_time 끝 기록을 다 쓴 시각."""
+    options 옵션을 다시 읽지 못함 · same_options 봉인이 달라졌는데 옵션은 그대로라고 적음 · unsaid 끝 기록을 쓰기 전에 상한을 넘은 것을 적지 않음 ·
+    words 끝에서 세 번 재는 것 앞마다 행과 무관하게 적힌 바이트 · publish 게시의 오류 · stray run/ 의 모르는 파일 (빈 것) · last_time 끝 기록을 다 쓴 시각."""
     s, h, ident, cnt, warn, rule, res, op, end, run_a, meta, precheck = (clone(base[n]) for n in (
         "STORE_A", "HEADER", "IDENTITY", "COUNTS", "WARNINGS", "RULE_A", "RESOURCES", "OPERATION", "END_RECORD", "RUN_A", "META", "PRECHECK"))
     stop, events, sums, den, nr, rho, wave1, todo, odd = None, [], {}, {}, {}, [], [], iter(lines), odd or {}
     planned = list(units) if lines else []
     if shown is not None:
-        end["stderr_bytes_at_end"]["bytes"] = shown * LOOP.BLOCK
+        end["stderr_bytes_at_end"]["bytes"] = shown * LOOP.BLOCK + said
 
     def event(kind, key, **kw):
         events.append({"seq": len(events) + 1, "kind": kind, "key": key, **kw})
@@ -2024,6 +2193,11 @@ def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=Tr
     if link:
         meta["postcheck"].update(identity_link=link, problems=list(link), ok=False)
         meta["stage"]["terms"]["postcheck_ok"] = False
+    if "C6_MANIFEST.json" in changed and "same_options" not in odd and "reread" not in odd:      # 옵션도 그 봉인에서 다시 만든다 — 시작 값과 달라진다 (요청서 §4-5)
+        end["options"] = dict(end["options"], seal_manifest_sha256=ident["end"]["C6_MANIFEST.json"]["sha256"])
+        odd = dict(odd, options="시작 값과 다르다")
+    elif "options" in odd:
+        end.update(options=None, options_error=odd["options"])
     h.update(t_a0=dl["t_a0"], deadlines=dl, units=list(units), inputs_start=clone(ident["start"]))
     if h["prepare_elapsed_s"] is None:                                 # 준비가 끝나 HEADER 를 만든 때 — 실행을 시작하기 바로 앞이다
         h["prepare_elapsed_s"] = dl["t_run0"] - dl["t_a0"] - 0.0002
@@ -2037,7 +2211,13 @@ def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=Tr
     kept = [n for n in RECORDED if "publish" not in odd or n != "STORE_A.json"]
     there = sorted([n for n in expected if n != "END_RECORD.json" and (n in kept or n == "SUPERVISOR_A.jsonl")] + [odd[k] for k in ("stray",) if k in odd])
     set_ok, over = there == [n for n in expected if n != "END_RECORD.json"], "OUTPUT_LIMIT_EXCEEDED"
-    before = {"files": {n: shas[n] for n in kept}, "names": there, "expected": expected, "file_set_ok": set_ok, "record_state": over if "bytes" in odd else "COMPLETE"}
+    # 끝 기록을 쓰기 전과 다 쓴 뒤, 그리고 launcher 가 자식이 끝난 뒤에 용량을 한 번씩 잰다 (reil_c4_monitor.py:397–410 · reil_c4a_run.py:1883 · :1916 · reil_c4a_launch.py:1126) — 뒤의 둘은
+    # 끝 기록에 적히지 못한다
+    spoken = odd.get("words", (0, 0, 0))
+    n0 = size + sum(SIZES[n] for n in kept) + spoken[0]
+    n = n0 + SIZES["END_RECORD.json"] + spoken[1]
+    first_over, over_end, seen_after = n0 > LIMITS["disk_new"] and "unsaid" not in odd, n > LIMITS["disk_new"], n + AFTER_BYTES + spoken[2]
+    before = {"files": {n: shas[n] for n in kept}, "names": there, "expected": expected, "file_set_ok": set_ok, "record_state": over if first_over else "COMPLETE"}
 
     def invalid(state):
         """무효의 까닭 (`validity_a` :1518) — 끝 기록을 쓰기 전과 다 쓴 뒤에 한 번씩, 그때의 기록 상태로."""
@@ -2060,26 +2240,22 @@ def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=Tr
     end["experiment"].update(stage_a=clone(stage), persistent_stop=persistent, post_checks=len(post), unit_verdicts={u: v["p5"] for u, v in verdicts.items()}, not_run=clone(nr),
                              unit_classes=dict(classes), run_states=dict(states), executed_runs=states["COMPLETED"], global_stops=list(stops), unfit_units=unfit)
     end.update(store_publish=pub, records_before_end=before)
-    if "options" in odd:
-        end.update(options=None, options_error=odd["options"])
     end.update(validity={"valid": not reasons, "reasons": reasons}, deadlines=dl, prep_exceeded=late, waves=len(lines), handoff={"units": sorted(ready), "excluded": out},
                counts_for_validity={"unaccounted_units": lost, "unaccounted_runs": 128 * len(lost), "row_count_mismatch": 0, "plan_units_missing_from_store": lost},
                runner=dict(run, line_errors=clone(broken_line), supervise_errors=clone(broken_call)), row_integrity_ok=ri["ok"], pre=pre)
     # 실행기 밖 — run-a 의 출력 요약과 launcher 의 끝 기록
-    # 끝 기록을 쓰기 전과 다 쓴 뒤에 용량과 시각을 한 번씩 잰다 (reil_c4_monitor.py:397–410 · reil_c4a_run.py:1883 · :1916) — 뒤의 것은 끝 기록에 적히지 못한다
-    size = lambda n: f"최종 쓰기 뒤 산출 {n} B > 상한 {LIMITS['disk_new']} B — 성공으로 종결하지 않는다"  # noqa: E731
+    too_big = lambda n: f"최종 쓰기 뒤 산출 {n} B > 상한 {LIMITS['disk_new']} B — 성공으로 종결하지 않는다"  # noqa: E731
     snap = odd.get("last_time", run_a["record"]["final_snapshot"] if run_a["record"]["final_snapshot"] is not None else dl["t_rec0"] + 0.8137)
-    n = odd["bytes"] + 4096 if "bytes" in odd else odd.get("last_bytes", run_a["record"]["output_bytes_after"])
-    late_end, over_end = snap > dl["D_rec"], n > LIMITS["disk_new"]
+    late_end = snap > dl["D_rec"]
     if meta["child"]["wait_s"] is None:                                # 지은 기록 — 자식이 산 시간과 UTC 의 글도 그 실행의 길이를 따른다
         meta["child"]["wait_s"], h["start_utc"] = round(snap - dl["t_a0"] + 1.0187, 3), clock(dl["t_run0"] - 0.004, dl)
         meta["postcheck"]["utc"], meta["end_utc"] = clock(snap + 0.5182, dl), clock(snap + 0.5192, dl)
     most = max((x["value"] for ln in lines if ln["supervise_called"] for x in ln["samples"]["rss"] if x["value"] is not None), default=0)
     meta["child_maxrss_kib"] = max(meta["child_maxrss_kib"], most // 4096)      # 큰 메모리 표본이 있던 실행에서는 다섯 프로세스 가운데 하나가 그 넷 가운데 하나만큼은 썼다
-    state = "RECORD_INCOMPLETE" if late_end else over if over_end or "bytes" in odd else "COMPLETE"
+    state = "RECORD_INCOMPLETE" if late_end else over if over_end else "COMPLETE"
     run_a["record"].update(files={n: shas[n] for n in (*kept, "END_RECORD.json")}, names=sorted([*there, "END_RECORD.json"]), file_set_ok=set_ok, state=state, final_snapshot=snap, output_bytes_after=n,
-                           limit_violations=["size"] * (over_end or "bytes" in odd) + ["time"] * late_end, problems=[size(odd[k]) for k in ("bytes",) if k in odd]
-                           + [f"최종 snapshot {snap:.3f} s > 기록 한도 {dl['D_rec']} s — 파일 · 해시는 보존하고 미완으로 둔다"] * late_end + [size(n)] * over_end)
+                           limit_violations=["size"] * over_end + ["time"] * late_end, problems=[too_big(n0)] * first_over
+                           + [f"최종 snapshot {snap:.3f} s > 기록 한도 {dl['D_rec']} s — 파일 · 해시는 보존하고 미완으로 둔다"] * late_end + [too_big(n)] * over_end)
     if invalid(state) and not reasons:                                # 끝 기록까지 쓴 뒤에야 무효가 되었다 — 인계도 그때 비운다
         out, ready = {u: ["실행 유효성 false — 인계 0"] for u in pa}, []
     reasons = invalid(state)
@@ -2088,9 +2264,8 @@ def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=Tr
     meta["child"]["rc"] = 2 if reasons else 0
     meta["postcheck"]["run_files"] = list(run_a["record"]["names"])
     meta["stage"]["terms"].update(child_ok=not reasons, rc_0=not reasons)
-    if over_end:                                                      # launcher 도 바로 뒤에 같은 폴더를 다시 잰다 (reil_c4a_launch.py:1126)
-        meta["check4"].update(bytes=n + 3663, ok=False)
-        meta["stage"]["terms"]["check4_ok"] = False
+    meta["check4"].update(bytes=seen_after, ok=seen_after <= LIMITS["disk_new"])
+    meta["stage"]["terms"]["check4_ok"] = meta["check4"]["ok"]
     meta["stage"]["complete"] = meta["handoff_allowed"] = all(meta["stage"]["terms"].values())
     return {"STORE_A": s, "ROWS_A": {"rows": clone(rows), "n_rows": len(rows), "order": "STORE_A.phase_a 의 unit 순 · 행 순 (원행 그대로 — 고치지 않는다)"}, "SUPERVISOR_A": lines, "HEADER": h,
             "IDENTITY": ident, "COUNTS": cnt, "ROW_INTEGRITY_A": ri, "WARNINGS": warn, "RULE_A": rule, "RESOURCES": res, "OPERATION": op, "END_RECORD": end,
@@ -2133,7 +2308,7 @@ BLANK["HEADER"]["implementation_basis"]["opts_path"] = BASIS["opts_path"]
 def waves_zero():
     """준비가 마감을 넘겨 한 wave 도 부르지 않은 실행 (유효하지 않다 — 계획한 unit 이 저장된 기록에 없다)."""
     HEARD.clear()
-    return on_disk(books(SMALL, {}, {}, [], [], [], BLANK, deadlines(late=True), HASHES))
+    return on_disk(books(SMALL, {}, {}, [], [], [], BLANK, deadlines(late=True), HASHES, shown=CELLS))
 
 
 # ================================================================ 5. 정상 기록 — 앞의 일곱은 요청서 §6-1 의 폴더 시험에도 쓴다
@@ -2146,6 +2321,19 @@ SHORT = 62.7341                                                       # 마지�
 def halt(stop=nothing_else, partials=(), **kw):
     """둘째 ρ wave 에서 다섯 작업을 끝내고 네 작업자가 다음 작업 (1029–1032) 을 하던 때 멈춘 실행."""
     return folder(AFTER1, 2, stop, partials, **kw)
+
+
+def sizes_of(rec):
+    """그 기록이 잰 산출의 크기 — (wave, 표본의 차례) · (wave, "p6") · 끝 기록을 쓰기 전 "before" (글에는 상한을 넘었을 때만 적힌다) · 쓴 뒤 "after" · launcher "check4"."""
+    called = [(ln, o["resources"]["p6"]) for ln, o in zip(rec["SUPERVISOR_A"], rec["OPERATION"]["waves"]) if ln["supervise_called"]]
+    out = {(ln["wave"], i): x["value"][0] for ln, _ in called for i, x in enumerate(ln["samples"]["disk"]) if x["value"] is not None}
+    n = rec["RUN_A"]["record"]["output_bytes_after"]
+    return {**out, **{(ln["wave"], "p6"): p6["new"] for ln, p6 in called if p6}, "before": n - SIZES["END_RECORD.json"], "after": n, "check4": rec["META"]["check4"]["bytes"]}
+
+
+def filled(where, over, make=folder, **kw):
+    """증거 폴더가 처음부터 거의 차 있어, `where` 를 잴 때 상한을 over 바이트 넘는 실행. 얼마나 느는지는 끝난 행의 수로 정해지므로, 한 번 지어 보고 처음의 크기를 정한다."""
+    return make(**kw, first=LOOP.FIRST_SIZE + LIMITS["disk_new"] + over - sizes_of(make(**kw))[where])
 
 
 def rows_of(rec):
@@ -2178,7 +2366,8 @@ def partial_of_a_task_that_never_began(rec, tid=1151):
 
 
 def no_witness(row):
-    return lambda r: solver_error(r, 6) if r["unit"] == f"J_D|A0|{row}" else None
+    """J_D 의 행이 모두 util 의 오류로 끝난다 — 처음 아홉 평가를 함께하는 J_V 의 행은 돌아왔으므로 그 뒤의 평가에서 난 오류다."""
+    return lambda r: solver_error(r, 12) if r["unit"] == f"J_D|A0|{row}" else None
 
 
 def zero_value(r):
@@ -2186,37 +2375,133 @@ def zero_value(r):
         r.update(value=0.0, fun=0.0)
 
 
-def never_called(unit, ids):
-    return lambda r: solver_error(r, 0) if r["unit"] == unit and r["run_id"] in ids else None
+def never_called(region, ids):
+    """최적화기가 `fun` 을 부르기 전에 낸 오류 — 거기까지는 상자 · 제약 · 시작점만 보므로, 그 영역과 run 의 행이 모두 같은 오류로 끝난다."""
+    return lambda r: solver_error(r, 0) if r["region"] == region and r["run_id"] in ids else None
 
 
-def no_value(q, point=False):
-    """모든 평가가 비유한이던 행 — 돌려받은 값도 다시 계산한 값도 NaN 이라 평가 수를 다 쓰고 끝난다 (값이 유한하지 않으면 '수렴' 이 아니다 — cobyqa/main.py:1447). point = 돌려받은 점까지 비유한."""
+def failed_early_together(r):
+    """처음 아홉 평가 안에서 난 util 의 오류 — 자료 행 · 상자 · run 이 같은 J_V · J_D · ρ 의 행 셋이 같은 평가에서 같은 오류로 끝난다 (2026-12-08 에는 그런 묶음이 946)."""
+    if (r["row"], r["region"], r["run_id"]) == (1, "A0", 7):
+        solver_error(r, 4)
+
+
+def failed_early_by_the_optimizer(r):
+    """그 셋이 넷째 평가를 마친 뒤, 다섯째를 시작하기 전에 최적화기 자신의 오류로 끝났다."""
+    failed_early_together(r)
+    if (r["row"], r["region"], r["run_id"]) == (1, "A0", 7):
+        its_own_error(r)
+
+
+def during(n, make, tid=1031):
+    """멈출 때 그 작업은 n 째 평가를 하던 중이었다."""
+    return lambda: changed_after(make(), lambda rec: on_row(rec, tid, lambda r: r.update(n_eval_observed=f"≥ {n} · 미확인")))
+
+
+def failed_early_before_its_warnings(r):
+    """그 셋이 끊긴 평가의 경고를 내기 전에 끝났다 — 같은 평가라 경고의 수도 같다."""
+    failed_early_together(r)
+    if (r["row"], r["region"], r["run_id"]) == (1, "A0", 7):
+        r.update(heard(3))
+
+
+def its_own_error(r):
+    """그 행의 오류를 최적화기 자신이 낸 것으로 — 첫 모형을 세우던 자리다 (cobyqa/models.py:705–710). `fun` 도 util 도 지나지 않았다."""
+    r["error"].update(origin="optimizer", message="합성", traceback=["_minimize.py:772:minimize", "_cobyqa_py.py:72:_minimize_cobyqa", "main.py:526:minimize", "framework.py:58:__init__", "models.py:706:__init__", "models.py:292:__init__"])
+
+
+IN_THE_OPTIMIZER = ["reil_c4_h.py:840:_run_local", "_minimize.py:772:minimize", "_cobyqa_py.py:72:_minimize_cobyqa", "main.py:605:minimize"]      # 반복을 하던 최적화기 자신의 오류가 지나온 자리
+
+
+def optimizer_failed_after_the_ninth(r):
+    """아홉 평가를 마친 뒤 최적화기 자신이 낸 오류 — 거기서부터는 목적함수의 값을 보므로, 같은 아홉 점을 평가한 다른 목적함수의 행은 겪지 않는다."""
+    if r["task_id"] == 391:
+        solver_error(r, POINTS)
+        its_own_error(r)
+
+
+def ended_by_its_error(q):
+    """작업 하나의 오류를 적은 바로 뒤 우리 코드가 멈춘 부분 기록 — 돌려받은 것이 없어 그 칸들은 있지만 모두 None 이다 (reil_c4_h.py:860–863)."""
+    q.update({k: clone(SHAPE["error"][k]) for k in (*GIVEN, *RETURNED[-2:], *ASSESSED, "witness")})
+
+
+IN_THE_SOLVER = dict(STOP_ERROR, origin="optimizer", traceback=IN_THE_OPTIMIZER)      # 최적화기 안에서 난 전체 중지 (메모리가 모자람)
+WHILE_COPYING = dict(STOP_ERROR, stage="reeval", traceback=["reil_c4_h.py:781:_assess", "copy.py:146:deepcopy", "copy.py:231:_deepcopy_dict"])      # 우리 코드가 부른 표준 라이브러리 안에서 난 것 — 난 곳은 ours 인데 맨 안쪽 줄은 우리 파일이 아니다
+IN_UTIL = dict(STOP_ERROR, origin="util", traceback=clone(SHAPE["error"]["error"]["traceback"]))      # util 안에서 난 전체 중지
+CORNER = [1.1, 0.5, 0.5, 0.4999]                                       # 영역 A0 의 꼭짓점 하나 — 상자의 끝 셋과 간격 제약이 정한다 (2026-12-08 에 J_D|A0|4 의 세 행이 여기서 끝났다)
+
+
+def at_the_corner(ids, x=CORNER, unit="J_D|A0|1"):
+    """시작점이 다른 행들이 꼭짓점 하나에서 끝난다 — 네 좌표를 제약이 모두 정하므로 돌려준 점이 비트까지 같다."""
+    def f(r):
+        if r["unit"] == unit and r["run_id"] in ids:
+            at_point(r, x)
+            r.update(value=3.0, fun=3.0)
+    return f
+
+
+def one_place_other_counts(r):
+    """시작점이 다른 여덟 행이 한 점에서 끝났고 반복 수만 저마다 다르다."""
+    one_place(range(20, 28))(r)
+    if r["unit"] == "J_V|A0|1" and 20 <= r["run_id"] < 28:
+        r["nit"] += r["run_id"] - 20
+
+
+def cut_before_its_warnings(r):
+    """util 의 오류로 끊긴 마지막 평가는 경고를 내기 전에 끝났을 수 있다 — 그 행의 경고는 그 평가를 뺀 수의 몫이다."""
+    if r["task_id"] == 391:
+        solver_error(r, 12)
+        r["warnings_n_total"] -= 16
+
+
+def one_place(ids, unit="J_V|A0|1"):
+    """시작점이 다른 행 몇이 비트까지 같은 결과로 끝난다."""
+    def f(r):
+        if r["unit"] == unit and r["run_id"] in ids:
+            at_point(r, [SHAPE["one"]["x"][0] + 1e-6 * min(ids), *r["x"][1:]])
+            r.update(fun=1.0 + min(ids) / 1000, value=1.0 + min(ids) / 1000)
+    return f
+
+
+def held_back(s, begin=11.0, held=4.6, stop=15.3):
+    """작업자 하나의 통지를 보내는 실이 5 s 가 못 되게 멎은 사이에 메모리로 멈춘다 — 그 작업자의 일은 기록에 남지 않지만, 다른 통지를 다 읽은 때에서 5 s 앞부터의 것뿐이다."""
+    tid = next(x["task_id"] for x in s.tasks if x["worker"] == 2 and s.begins[x["task_id"]] >= begin)
+    return {"late": {tid: held}, "rss": after(stop, (LIMITS["rss"] + 4096, 0.00031, None))}
+
+
+def no_value(q):
+    """모든 평가가 비유한이던 행 — 돌려받은 값도 다시 계산한 값도 NaN 이라 평가 수를 다 쓰고 끝난다 (값이 유한하지 않으면 '수렴' 이 아니다 — cobyqa/main.py:1447)."""
     out_of_budget(q)
+    at_point(q, [q["x"][0] + 1e-3, *q["x"][1:]])                       # 값이 있는 다른 행의 점과 같을 수 없다
     q.update(fun=float("nan"), value=float("nan"), n_nonfinite=q["n_eval"], witness="invalid:NONFINITE")
     if q["components"] is not None:                                   # ρ 의 값은 두 성분 가운데 하나라도 유한하지 않으면 NaN 이다 (reil_c4_h.py:474–480)
         q["components"]["J_D"] = float("nan")
-    if point:
-        q.update(x=[float("nan"), *q["x"][1:]], residuals=None, feasibility_class="nonfinite", active=None, n_out_PE="미확인", n_out_NE="미확인")
 
 
 def not_reevaluated(r):
-    """돌려받은 점을 다시 계산하다가 util 이 오류를 낸 행 — 라벨도 세지 않는다."""
+    """돌려받은 점을 다시 계산하다가 util 이 오류를 냈다고 적은 행 — 최적화기가 값을 얻은 그 점이라 그럴 수 없다 (거부 경우에만 쓴다)."""
     e = SHAPE["error"]["error"]
     r.update(value=None, components=None, reeval_error=dict(e, stage="reeval", traceback=[*came_by("reeval", 1), *e["traceback"][1:]]), witness="invalid:REEVAL_ERROR", n_out_PE="미확인", n_out_NE="미확인")
 
 
+def no_point(r):
+    """유한하지 않은 점을 돌려받았다고 적은 행 — 최적화기는 상자 안의 점만 돌려준다 (거부 경우에만 쓴다)."""
+    no_value(r)
+    r.update(x=[float("nan"), *r["x"][1:]], residuals=None, feasibility_class="nonfinite", active=None, n_out_PE="미확인", n_out_NE="미확인")
+
+
 def other_witnesses(r):
-    """돌아온 점이 증인이 되지 못한 완료 행 넷 — 재평가 오류 · 비유한 값 · 비유한 점 · 허용을 넘은 잔차."""
-    if r["unit"] == "J_V|A1|0" and r["run_id"] in (1, 2, 3, 4):
-        {1: not_reevaluated, 2: no_value, 3: functools.partial(no_value, point=True), 4: over_the_gap}[r["run_id"]](r)
+    """돌아온 점이 증인이 되지 못한 완료 행 둘 — 비유한 값 · 간격 제약을 어긴 점. 다른 까닭은 없다 (`witness_of`)."""
+    if r["unit"] == "J_V|A1|0" and r["run_id"] in (1, 2):
+        {1: no_value, 2: over_the_gap}[r["run_id"]](r)
 
 
 def within_the_tolerance(r):
-    """돌려준 점이 적힌 십진수의 경계를 실수의 끝자리만큼 넘은 행 둘 — 1.1 도 1e-4 의 간격도 실수로 정확히 쓸 수 없다. 등급은 `numerically_accepted` 이고 증인이다 (2026-12-08 의 돌아온 5,141 행 가운데 333 이 이렇다)."""
-    if r["unit"] == "J_V|A0|1" and r["run_id"] in (1, 2):
-        r["x"] = [1.1, *r["x"][1:]] if r["run_id"] == 1 else [*r["x"][:2], 0.2501, 0.25]
-        r["residuals"], r["feasibility_class"], r["active"] = clone(residuals_of(tuple(r["x"]), *map(tuple, box_of(r["region"])), True))
+    """돌려준 점이 적힌 십진수의 경계를 실수의 끝자리만큼 넘은 행 둘 — 1.1 도 1e-4 의 간격도 실수로 정확히 쓸 수 없다. 등급은 `numerically_accepted` 이고 증인이다 (2026-12-08 의 돌아온 5,141 행 가운데 333 이 이렇다).
+    셋째 행은 아래 끝 0.6 의 바로 위 숫자를 돌려받았는데 평가한 점은 0.6 자신이어서, 두 번 적힌 값의 마지막 자리가 다르다 (`told_twice`)."""
+    if r["unit"] == "J_V|A0|1" and r["run_id"] in (1, 2, 3):
+        at_point(r, {1: [1.1, *r["x"][1:]], 2: [*r["x"][:2], 0.2501, 0.25], 3: [0.6000000000000001, *r["x"][1:]]}[r["run_id"]])
+        r["fun"] = math.nextafter(r["value"], 9.0) if r["run_id"] == 3 else r["fun"]
 
 
 def returned_an_error(q):
@@ -2252,16 +2537,11 @@ def request_by_another_path(rec):
         one["path"] = one["path"].replace("/", "//", 1)
 
 
-def launcher_says_no(term):
-    """run-a 가 끝난 뒤 launcher 의 확인 하나가 떨어진 끝 기록 (reil_c4a_launch.py:976 · :1028 · :1133)."""
-    def f(rec):
-        m = rec["META"]
-        if term == "check4_ok":
-            m["check4"].update(ok=False, bytes=2 * LIMITS["disk_new"])
-        else:
-            m["postcheck"].update(ok=False, problems=[f"pycache 폴더에 남은 것 ['{m['pycache_prefix']}/tmp']"])
-        m["stage"]["terms"][term] = m["stage"]["complete"] = m["handoff_allowed"] = False
-    return f
+def launcher_says_no(rec):
+    """run-a 가 끝난 뒤 launcher 의 사후 대조가 떨어진 끝 기록 (reil_c4a_launch.py:976 · :1028 · :1133)."""
+    m = rec["META"]
+    m["postcheck"].update(ok=False, problems=[f"pycache 폴더에 남은 것 ['{m['pycache_prefix']}/tmp']"])
+    m["stage"]["terms"]["postcheck_ok"] = m["stage"]["complete"] = m["handoff_allowed"] = False
 
 
 def launcher_error(rec):
@@ -2282,6 +2562,17 @@ def child_timed_out(rec, rc=-9):
     m["stage"]["complete"] = m["handoff_allowed"] = False
 
 
+def killed_at_the_limit(rec, gone=True):
+    """끝내지 못한 작업자가 있으면 실행기는 기록과 요약을 다 쓰고도 끝나지 못한다 (파이썬은 끝날 때 남은 자식을 기다린다) — launcher 가 대기 한도에서 끊고, 그 작업자는 그러고도 남는다. 그사이 바깥 단계
+    실행기는 같은 폴더에 파일을 네 번 썼다. gone = 실행기 자신은 10 s 안에 끝났는가 (아니면 종료 코드가 없다) (reil_c4_monitor.py:274 · reil_c4a_launch.py:712–775 · :1008–1017)."""
+    child_timed_out(rec)
+    m, left = rec["META"], {"status": "alive", "alive": [[4242, "D"]], "zombies": [], "errors": [], "observations": 50}
+    m["child"].update(kill=m["child"]["kill"] * 2, group_first=left, group=clone(left), exited_after_kill=gone, rc=-9 if gone else None)
+    m["postcheck"].update(ok=False, problems=["자식 프로세스 그룹 상태 'alive' — 비어 있음이 확인되지 않았다"] + ["자식 대기 기한 뒤 자식이 제한 시간 안에 끝나지 않았다 (미종료)"] * (not gone))
+    m["stage"]["terms"]["postcheck_ok"] = False
+    m["check4"]["bytes"] += 4 * LOOP.WATCH_BYTES
+
+
 def read_back(rec):
     """판정기처럼 파일마다 따로 읽은 기록 (NaN 의 같음은 객체가 아니라 글로 본다)."""
     return {k: v if k == "mat" else json.loads(json.dumps(v)) for k, v in rec.items()}
@@ -2295,7 +2586,7 @@ def changed_after(rec, fn):
 def last_fails(r):
     """마지막 작업이 최적화 오류로 끝남 — 돌아왔다는 통지 없이 완료 행만 온다."""
     if r["task_id"] == 1279:
-        solver_error(r, 6)
+        solver_error(r, 12)
 
 
 def bad_count(r):
@@ -2304,6 +2595,18 @@ def bad_count(r):
         r["n_eval"] = float(r["n_eval"])
 
 
+def another_environment():
+    """경고의 글에 적히는 파일의 경로가 132 자 더 길고, 평가 한 번이 경고를 열다섯 내는 환경 — 덩어리의 크기와 평가마다의 경고 수는 적어 두지 않고 기록에서 찾는다."""
+    def fewer(r):
+        r["warnings_n_total"] = r["warnings_n_total"] // 16 * 15
+    kept, LOOP.BLOCK = LOOP.BLOCK, LOOP.BLOCK + LONGER_PATH
+    try:
+        return folder(tweak=fewer, first=LOOP.FIRST_SIZE + CELLS * LONGER_PATH)
+    finally:
+        LOOP.BLOCK = kept
+
+
+LONGER_PATH = 7 * 132                                                  # 한 덩어리는 경고 일곱 줄이고 줄마다 경로가 하나 든다 (2026-12-08 의 기록 — 167 자)
 KEY_ERROR = dict(STOP_ERROR, type="KeyError")
 OPTION_WARNING, UNCLASSIFIED = (dict(STOP_ERROR, origin="optimizer", type=k) for k in OWN_STOPS)
 RULE_EVENT = {"task_id": None, "kind": "structural", "origin": "ours", "stage": "stop_rule", "type": "ValueError", "message": "합성", "t": 1.0}
@@ -2314,7 +2617,7 @@ hasty = functools.partial(pace, c=0.00025)                            # 통지�
 NORMAL = {
     "complete": folder,
     "stopped": lambda: halt(partials={PT: 3}),
-    "no_call_row": lambda: folder(tweak=never_called("J_V|A0|1", {7})),
+    "no_call_row": lambda: folder(tweak=never_called("A0", {7})),
     "stopped_no_call_partial": lambda: halt(partials={PT: 0}),
     "rho_precondition": lambda: folder({"rho|A0|1": PRE}, tweak=no_witness(1)),
     "last_wave_not_started": lambda: folder(uncalled=True),
@@ -2326,13 +2629,13 @@ NORMAL = {
     "measurement_deadline": lambda: halt(rest=SHORT),
     "late_structural_after_the_deadline": lambda: halt(partials={PT: 3}, afterwards=True, rest=SHORT),
     "partial_with_nan": lambda: read_back(changed_after(halt(partials={PT: MAXFEV}, error=dict(STOP_ERROR, stage="label")), lambda r: on_part(r, PT, lambda q: q.update(
-        {**heard(q, MAXFEV), "status": 5, "message": ENDED[5][1], "termination": "budget", "fun": float("nan"), "n_nonfinite": MAXFEV})))),
+        {**heard(MAXFEV), "status": 5, "message": ENDED[5][1], "termination": "budget", "nit": LONG, "fun": float("nan"), "n_nonfinite": MAXFEV})))),
     "first_notice_failed": lambda: changed_after(halt(partials={PT: 1}), lambda r: on_row(r, PT, lambda q: q.__setitem__("n_eval_observed", "≥ 0 · 미확인"))),
     "stop_rule_event": lambda: halt(rule_raised),
     "two_partials": lambda: halt(partials={1029: 3, 1030: 2}),
     # v4 에서 더한 것 — 감시 · 규칙이 멈추는 나머지 까닭과 부분 기록의 다른 꼴
     "partial_without_a_count": lambda: halt(partials={PT: 0}, error=dict(STOP_ERROR, stage="ours")),
-    "stopped_in_reevaluation": lambda: halt(partials={PT: SHAPE["rho"]["n_eval"]}, error=dict(STOP_ERROR, stage="reeval")),
+    "stopped_in_reevaluation": lambda: halt(partials={PT: SHAPE["rho"]["n_eval"]}, error=WHILE_COPYING),
     "stopped_by_an_unclassified_end": lambda: halt(partials={PT: SHAPE["rho"]["n_eval"]}, error=UNCLASSIFIED),
     "two_different_errors": lambda: halt(partials={1029: 3, 1030: 2}, errors={1030: KEY_ERROR}),
     "rule_event_before_a_partial": lambda: halt(rule_raised, {PT: 3}, afterwards=True),
@@ -2343,6 +2646,7 @@ NORMAL = {
     "memory_stop": lambda: halt(memory),
     "late_memory_sample": lambda: halt(late_sample),
     "dead_worker": lambda: halt(worker_died),
+    "dead_worker_with_a_long_text": lambda: halt(worker_crashed, done_first=(32, 31, 32, 32)),
     "slow_unit_in_a_stopped_wave": lambda: folder(rest=900.0231, wall=quick, happens={3: ends_with_the_deadline}, tweak=last_fails),
     "rows_without_a_witness": lambda: read_back(folder(tweak=other_witnesses)),
     # v5 에서 더한 것 — 통지가 늦게 온 것 · 멈추는 사이에 끝난 것 · 나머지 까닭
@@ -2354,41 +2658,175 @@ NORMAL = {
     "memory_gap_during_a_disk_sample": lambda: halt(slow_disk),
     "cost_stop_when_a_unit_was_slow_too": lambda: folder(rest=900.0231, wall=quick, happens={3: ends_with_the_deadline}),
     "rows_accepted_within_the_tolerance": lambda: folder(tweak=within_the_tolerance),
+    # 여러 행이 함께 겪거나 우연히 같은 것 · 끊긴 평가
+    "rows_that_failed_early_together": lambda: folder(tweak=failed_early_together),
+    "row_cut_before_its_warnings": lambda: folder(tweak=cut_before_its_warnings),
+    "same_result_from_other_starts": lambda: folder(tweak=one_place(range(20, 20 + SAME_ENDS - 1))),
+    "many_rows_at_one_corner": lambda: folder(tweak=at_the_corner(range(20, 60))),
+    "optimizer_failed_after_the_ninth_evaluation": lambda: folder(tweak=optimizer_failed_after_the_ninth),
+    "stopped_after_an_early_failure_was_recorded": lambda: changed_after(halt(partials={1031: 4}, error=dict(STOP_ERROR, stage="ours"), tweak=failed_early_before_its_warnings), lambda r: on_part(r, 1031, lambda q: (ended_by_its_error(q), q.update(heard(3))))),
+    "stopped_in_util": lambda: halt(partials={PT: 3}, error=IN_UTIL),
+    "stopped_in_the_optimizer": lambda: halt(partials={PT: 12}, error=IN_THE_SOLVER),
+    "row_stopped_in_the_evaluation_that_failed_in_the_others": during(4, lambda: halt(tweak=failed_early_together)),
     # 통지가 쌓이는 실행 — 감시는 한 바퀴에 하나씩 읽는다
     "notices_piled_up": lambda: folder(happens={0: piled_up}, wall=hasty),
     "error_read_long_after": lambda: folder(ALL_RHO, 0, piled_up, {700: 3}, 700, wall=hasty),
     "notices_lost_at_the_stop": lambda: folder(ALL_RHO, happens={0: piled_up_then_memory}, wall=hasty),
+    "notices_held_back_at_the_stop": lambda: folder(ALL_RHO, happens={0: held_back}, wall=functools.partial(pace, c=0.0006)),
     "dead_worker_while_the_others_went_on": lambda: folder(ALL_RHO, happens={0: died_early}, wall=hasty),
     # 같은 것을 달리 적었거나, launcher 와 실행기가 따로 읽은 사이에 달라진 것
     "request_path_written_another_way": lambda: changed_after(folder(), request_by_another_path),
     "ledger_grew_after_the_precheck": lambda: changed_after(folder(), put("PRECHECK", "approval", "ledger_sha256", value=sha(b"before the last section"))),
+    "warnings_of_another_environment": another_environment,
     # 유효하지 않지만 (인계 0) 앞뒤가 맞는 기록 — 무효는 판정기의 다른 항목이 말한다
     "invalid_disk_stop": lambda: halt(disk),
+    "invalid_output_over_the_limit_in_a_wave": lambda: filled((3, 1), 924, halt),
     "invalid_rule_error": lambda: halt(rule_error),
     "invalid_bad_wall_time": lambda: folder(AFTER1, tweak=bad_wall),
     "invalid_two_bad_wall_times": lambda: folder(ALL_RHO, tweak=two_bad_walls),
     "invalid_format_error": lambda: read_back(folder(AFTER1, tweak=no_wall)),
     "invalid_process_left_behind": lambda: folder(AFTER1, happens={2: leftover_process}),
     "invalid_queue_left_unread": lambda: halt(broken_queue),
-    "invalid_output_over_the_limit_after_a_wave": lambda: folder(AFTER1, p6={3: dict(P6, new=LIMITS["disk_new"] + 4096)}),
+    "invalid_child_killed_at_the_limit": lambda: changed_after(folder(AFTER1, happens={2: leftover_process}), killed_at_the_limit),
+    "invalid_output_over_the_limit_after_a_wave": lambda: filled((3, "p6"), 1, hide=AFTER1),
     "invalid_disk_check_failed_after_a_wave": lambda: folder(AFTER1, p6={3: None}),
     "invalid_input_changed_at_the_end": lambda: folder(changed=("scripts/reil_p0.py",)),
     "invalid_arrays_changed_at_the_end": lambda: folder(changed=("ARRAYS_MANIFEST.json",)),
-    "invalid_seal_changed_at_the_end": lambda: folder(changed=("C6_MANIFEST.json",)),
     "invalid_inputs_not_read_again_at_the_end": lambda: folder(odd={"reread": "OSError: 합성"}),
     "invalid_returned_too_late": lambda: folder(dl=dict(deadlines(), t_rec0=deadlines()["D_clean"] + 3.7204)),
-    "invalid_too_large_after_the_end_record": lambda: folder(odd={"last_bytes": LIMITS["disk_new"] + 8192}),
+    "invalid_too_large_after_the_end_record": lambda: filled("after", 8192),
     "invalid_too_late_after_the_end_record": lambda: folder(odd={"last_time": deadlines()["D_rec"] + 2.3051}),
-    "invalid_too_large_and_too_late_after_the_end_record": lambda: folder(odd={"last_bytes": LIMITS["disk_new"] + 8192, "last_time": deadlines()["D_rec"] + 2.3051}),
+    "invalid_too_large_and_too_late_after_the_end_record": lambda: filled("after", 8192, odd={"last_time": deadlines()["D_rec"] + 2.3051}),
     # 실행은 유효한데 launcher 의 뒤쪽 확인이 떨어진 기록 — 인계를 막는 것은 launcher 의 기록을 보는 다른 항목이다
-    "launcher_size_check_failed": lambda: changed_after(folder(), launcher_says_no("check4_ok")),
-    "launcher_postcheck_failed": lambda: changed_after(folder(), launcher_says_no("postcheck_ok")),
+    "launcher_size_check_failed": lambda: filled("check4", 1024),
+    "launcher_postcheck_failed": lambda: changed_after(folder(), launcher_says_no),
 }
 FOLDER_ACCEPT = tuple(NORMAL)[:7]
 FIRST9 = 128 * 44 + 128 * 9                                           # 77 unit 에서 행 9 의 ρ wave 가 시작하는 작업 번호
+
+
+
+def with_the_outer_files(s):
+    """바깥 단계 실행기가 6,600 s 마다 같은 폴더에 파일 둘을 쓴다 — 첫 wave 가 길면 그 안에 두 번 든다 (evidence/reil_c4a_20261208/00_outer.py:423 · :488)."""
+    return {"others": tuple((REAL["HEADER"]["t_a0"] + LOOP.WATCH_EVERY * k, LOOP.WATCH_BYTES, False) for k in (1, 2))}
+
+
+def every_row_out_of_budget(r):
+    """첫 wave 의 행마다 평가 수를 다 쓴다 — 오래 걸려도 비용 규칙이 멈추지 않는다."""
+    return None if r["unit"].startswith("rho|") else out_of_budget(r)
+
+
 FULL = {"full_complete": lambda: folder(units=UNITS),
         "full_stopped_at_row_9": lambda: folder({"rho|A0|10": PRE}, 10, partials={FIRST9 + 5: 3}, units=UNITS),
-        "full_without_the_rho_of_row_10": lambda: folder({"rho|A0|10": PRE}, tweak=no_witness(10), units=UNITS)}
+        "full_without_the_rho_of_row_10": lambda: folder({"rho|A0|10": PRE}, tweak=no_witness(10), units=UNITS),
+        "full_with_a_long_first_wave": lambda: folder(units=UNITS, tweak=every_row_out_of_budget, happens={0: with_the_outer_files}, wall=lambda x: pace(x) if x["objective"] == "rho" else 9.5),
+        "full_20261208": lambda: rebuilt(True)}                         # 2026-12-08 실행의 행과 감시 줄에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 것 (한 점으로 모인 행만 `apart` 로 떼어 놓는다)
+
+
+def seen_in(rec):
+    """기록 하나에서 눈에 보이는 것 — 정상 기록이 받아들여진 것만으로는, 그 기록에 제 이름이 말하는 일이 정말 들어 있는지 알 수 없다."""
+    v, lines, end = types.SimpleNamespace(rec=rec), rec["SUPERVISOR_A"], rec["RUN_A"]["record"]
+    v.lines, v.rows, v.ln = lines, rows_of(rec)[0], lines[-1] if lines else {}
+    v.n, v.text, v.why = Counter(r["state"] for r in v.rows), v.ln.get("global_stop_returned") or "", " · ".join(rec["RUN_A"]["validity"]["reasons"])
+    v.whole = set(v.n) == {"COMPLETED"}
+    v.quiet = v.whole and not v.text and not v.why
+    v.told = [(e["task_id"], e.get("stage"), e.get("type"), (e.get("partial") or {}).get("n_eval")) for ln in lines for e in ln.get("structural") or []]
+    v.post = [(f["check"], f["value"]["item"]) for ln in lines for f in ln["post_checks"]]
+    v.held = {u: x["reason"] for u, x in rec["STORE_A"]["not_run"].items()}
+    v.codes = sorted(set((v.ln.get("exitcodes") or {}).values()), key=str)
+    v.after = [r["task_id"] for r in v.rows if r["state"] == "COMPLETED" and v.ln.get("t_stop") and r["t_end"] - v.ln["t0"] > v.ln["t_stop"]]      # 멈춘 뒤에 끝난 행 (마지막 wave)
+    v.rss, v.disk = ((v.ln.get("samples") or {}).get(k) or [] for k in ("rss", "disk"))
+    v.sizes = (end["output_bytes_after"], rec["META"]["check4"]["bytes"], end["limit_violations"])
+    return v
+
+
+ONE_ERROR, HERE, FULL_AT = "MemoryError", "단계 경계 — 측정 마감", FIRST9 + 5
+SHOWS = {                                                              # 정상 기록의 이름 → 그 일이 기록에 있는가
+    "complete": lambda v: v.quiet and len(v.rows) == 1280,
+    "stopped": lambda v: v.told == [(PT, "optimize", ONE_ERROR, 3)],
+    "no_call_row": lambda v: v.quiet and [r["n_eval"] for r in v.rows].count(0) == 9,
+    "stopped_no_call_partial": lambda v: v.told == [(PT, "optimize", ONE_ERROR, 0)],
+    "rho_precondition": lambda v: v.quiet and "J_D None" in v.held["rho|A0|1"],
+    "last_wave_not_started": lambda v: v.ln["supervise_called"] is False and v.n["NOT_STARTED"] == 128,
+    "first_wave_stop_no_call": lambda v: len(v.lines) == 1 and v.told == [(1, "optimize", ONE_ERROR, 0)] and not v.n["COMPLETED"],
+    "waves_zero": lambda v: not v.lines and not v.rows,
+    "zero_denominator_rho_not_run": lambda v: v.quiet and "J_D 0.0" in v.held["rho|A0|0"],
+    "first_wave_stop_midway": lambda v: len(v.lines) == 1 and v.told == [(300, "optimize", ONE_ERROR, 2)] and v.n["COMPLETED"] == 300,
+    "stopped_after_all_rows_finished": lambda v: v.whole and "초과 (완료 하한)" in v.text,
+    "measurement_deadline": lambda v: v.text.startswith(HERE) and not v.told,
+    "late_structural_after_the_deadline": lambda v: v.text.startswith(HERE) and v.told == [(PT, "optimize", ONE_ERROR, 3)],
+    "partial_with_nan": lambda v: [q["structural_partial"]["fun"] for q in v.rows if "structural_partial" in q][0] != [q["structural_partial"]["fun"] for q in v.rows if "structural_partial" in q][0],
+    "first_notice_failed": lambda v: v.told == [(PT, "optimize", ONE_ERROR, 1)] and [q["n_eval_observed"] for q in v.rows if "structural_partial" in q] == ["≥ 0 · 미확인"],
+    "stop_rule_event": lambda v: v.told == [(None, "stop_rule", "ValueError", None)],
+    "two_partials": lambda v: v.told == [(1029, "optimize", ONE_ERROR, 3), (1030, "optimize", ONE_ERROR, 2)],
+    "partial_without_a_count": lambda v: v.told == [(PT, "ours", ONE_ERROR, None)],
+    "stopped_in_reevaluation": lambda v: v.told == [(PT, "reeval", ONE_ERROR, SHAPE["rho"]["n_eval"])],
+    "stopped_by_an_unclassified_end": lambda v: v.told == [(PT, "optimize", "UnclassifiedTermination", SHAPE["rho"]["n_eval"])],
+    "two_different_errors": lambda v: len(v.told) == 2 and v.told[0][2] != v.told[1][2],
+    "rule_event_before_a_partial": lambda v: [t[0] for t in v.told] == [None, PT],
+    "worker_event": lambda v: v.told == [(None, None, "RuntimeError", None)],
+    "wave_that_never_began": lambda v: v.ln["supervise_called"] and "전에 시작하지 못했다" in v.text and v.n["NOT_STARTED"] == 128,
+    "cost_stop": lambda v: v.text.startswith("비용 중단"),
+    "unit_over_900_s": lambda v: "초과 (진행 중)" in v.text and v.n["NOT_STARTED"] > 0,
+    "memory_stop": lambda v: v.text.startswith("메모리 표본") and v.rss[-1]["value"] > LIMITS["rss"] and not v.after,
+    "late_memory_sample": lambda v: v.text.startswith("메모리 늦은 성공 표본") and v.rss[-1]["latency"] > LIMITS["rss_gap"],
+    "dead_worker": lambda v: v.text.startswith("작업자 1 비정상 종료") and -9 in v.codes,
+    "dead_worker_with_a_long_text": lambda v: v.text.startswith("작업자 1 비정상 종료") and 1 in v.codes and (v.disk[-1]["value"][0] - v.disk[-2]["value"][0]) % LOOP.BLOCK == 9216 % LOOP.BLOCK,
+    "slow_unit_in_a_stopped_wave": lambda v: v.whole and v.text.startswith(HERE) and ("P5", "EXCEEDED_900") in v.post,
+    "rows_without_a_witness": lambda v: not v.text and {r["witness"] for r in v.rows} == {"valid", "invalid:NONFINITE", "invalid:INFEASIBLE_RETURN"},
+    "last_task_seen_too_late": lambda v: v.whole and "초과 (진행 중)" in v.text and "미완 1 " in v.text and not v.post,
+    "first_notice_came_after_the_stop": lambda v: "초과 (진행 중)" in v.text and f"첫 시작 {min(r['t_start_rel'] for r in v.rows if r['task_id'] >= PT - 5 and r.get('t_start_rel') is not None):.3f}" not in v.text,
+    "task_finished_just_after_the_stop": lambda v: v.text.startswith("메모리 표본") and len(v.after) == 1,
+    "workers_saw_the_deadline_too": lambda v: v.text.startswith(HERE) and len(v.ln["worker_deadline"]) > 0,
+    "failed_memory_sample": lambda v: v.text.startswith("메모리 감시 실패") and v.rss[-1]["error"] is not None,
+    "memory_gap_during_a_disk_sample": lambda v: v.text.startswith("메모리 공백 (확인") and v.disk[-1]["latency"] > LIMITS["rss_gap"],
+    "cost_stop_when_a_unit_was_slow_too": lambda v: v.text.startswith("비용 중단") and "rho|A0|2" in v.rec["RULE_A"]["rules"][-1]["unit_reasons"],
+    "rows_accepted_within_the_tolerance": lambda v: [r["feasibility_class"] for r in v.rows].count("numerically_accepted") == 2 and sum(r["fun"] != r["value"] for r in v.rows) == 1,
+    "rows_that_failed_early_together": lambda v: v.quiet and [(r["unit"], r["run_id"]) for r in v.rows if r["n_eval"] == 4] == [("J_D|A0|1", 7), ("J_V|A0|1", 7), ("rho|A0|1", 7)],
+    "row_cut_before_its_warnings": lambda v: v.quiet and [r["n_eval"] - r["warnings_n_total"] // 16 for r in v.rows].count(1) == 1,
+    "same_result_from_other_starts": lambda v: v.quiet and max(Counter(str([r["unit"], r["x"]]) for r in v.rows).values()) == 7,
+    "many_rows_at_one_corner": lambda v: v.quiet and sum(r["x"] == CORNER for r in v.rows) == 40,
+    "optimizer_failed_after_the_ninth_evaluation": lambda v: v.quiet and [r["unit"] for r in v.rows if r["error"] and (r["n_eval"], r["error"]["origin"]) == (9, "optimizer")] == ["J_V|A0|1"],
+    "stopped_after_an_early_failure_was_recorded": lambda v: v.told == [(1031, "ours", ONE_ERROR, 4)] and [r["structural_partial"]["termination"] for r in v.rows if "structural_partial" in r] == ["solver_error"]
+        and [(r["unit"], r["warnings_n_total"]) for r in v.rows if r["state"] == "COMPLETED" and r["n_eval"] == 4] == [("J_D|A0|1", 48), ("J_V|A0|1", 48)],
+    "stopped_in_util": lambda v: v.told == [(PT, "optimize", ONE_ERROR, 3)] and "(util · optimize)" in v.text,
+    "stopped_in_the_optimizer": lambda v: v.told == [(PT, "optimize", ONE_ERROR, 12)] and "(optimizer · optimize)" in v.text,
+    "row_stopped_in_the_evaluation_that_failed_in_the_others": lambda v: {r["task_id"]: (r["state"], r.get("n_eval"), r.get("n_eval_observed")) for r in v.rows if r["task_id"] in (391, 519, 1031)}
+        == {391: ("COMPLETED", 4, None), 519: ("COMPLETED", 4, None), 1031: ("STARTED_INTERRUPTED", None, "≥ 4 · 미확인")},
+    "notices_piled_up": lambda v: v.quiet and max(ln["samples"]["rss"][-1]["t_after"] - max(r["t_end"] - ln["t0"] for u in ln["units"] for r in v.rec["STORE_A"]["phase_a"][u]) for ln in v.lines) > 5.0,
+    "error_read_long_after": lambda v: v.told == [(700, "optimize", ONE_ERROR, 3)] and v.ln["t_stop"] - (v.ln["structural"][0]["t"] - v.ln["t0"]) > 5.0,
+    "notices_lost_at_the_stop": lambda v: v.text.startswith("메모리 표본") and v.ln["t_stop"] - max(r["t_end"] - v.ln["t0"] for r in v.rows if r["state"] == "COMPLETED") > 5.0,
+    "notices_held_back_at_the_stop": lambda v: v.text.startswith("메모리 표본") and 4.0 < v.ln["t_stop"] - max(r["t_end"] - v.ln["t0"] for r in v.rows if r["state"] == "COMPLETED" and r["worker"] == 2) < 5.0,
+    "dead_worker_while_the_others_went_on": lambda v: v.text.startswith("작업자 1 비정상 종료") and v.ln["t_stop"] - 2.0 > 5.0,
+    "request_path_written_another_way": lambda v: v.quiet and "/../" in v.rec["META"]["request"],
+    "ledger_grew_after_the_precheck": lambda v: v.quiet and v.rec["PRECHECK"]["approval"]["ledger_sha256"] != v.rec["HEADER"]["approval"]["ledger_sha256"],
+    "warnings_of_another_environment": lambda v: v.quiet and {r["warnings_n_total"] / r["n_eval"] for r in v.rows} == {15.0} and v.rec["mat"]["stderr_bytes"] == (LOOP.BLOCK + LONGER_PATH) * (CELLS + 1280),
+    "invalid_disk_stop": lambda v: v.text.startswith("디스크 표본:") and v.disk[-1]["value"][1] < LIMITS["disk_free"],
+    "invalid_output_over_the_limit_in_a_wave": lambda v: v.text.startswith("디스크 표본:") and v.disk[-1]["value"][0] > LIMITS["disk_new"],
+    "invalid_rule_error": lambda v: v.text.startswith("StopRule_A 내부 예외") and "내부 예외 1 회" in v.why,
+    "invalid_bad_wall_time": lambda v: v.whole and v.post == [("P4", "wall"), ("P5", "UNDETERMINED")],
+    "invalid_two_bad_wall_times": lambda v: v.whole and v.post == [("P4", "wall")] * 2 + [("P5", "UNDETERMINED")] * 2,
+    "invalid_format_error": lambda v: v.text.startswith("비용 표본 형식 오류") and ("P4", "format") in v.post,
+    "invalid_process_left_behind": lambda v: v.whole and v.ln["owned_alive_after"] == 1 and v.post == [("P1", "owned_alive_after")],
+    "invalid_queue_left_unread": lambda v: v.ln["drain_ok"] is False and v.post == [("P1", "drain_ok")],
+    "invalid_child_killed_at_the_limit": lambda v: v.ln["owned_alive_after"] == 1 and v.rec["META"]["child"]["rc"] == -9 and v.rec["META"]["child"]["group"]["status"] == "alive",
+    "invalid_output_over_the_limit_after_a_wave": lambda v: v.whole and v.post == [("P6", "disk_new")],
+    "invalid_disk_check_failed_after_a_wave": lambda v: v.whole and v.post == [("P6", "sample_error")],
+    "invalid_input_changed_at_the_end": lambda v: v.whole and v.why == "사전 대조 — 끝 식별 변화 ['scripts/reil_p0.py']",
+    "invalid_arrays_changed_at_the_end": lambda v: v.whole and v.why == "사전 대조 — 끝 식별 변화 ['ARRAYS_MANIFEST.json']",
+    "invalid_inputs_not_read_again_at_the_end": lambda v: v.whole and all(n in v.why for n in ("ARRAYS_MANIFEST.json", "LFP_Data.xlsx", "scripts/reil_p0.py")),
+    "invalid_returned_too_late": lambda v: v.whole and v.why.startswith("D_clean — "),
+    "invalid_too_large_after_the_end_record": lambda v: v.whole and v.sizes[2] == ["size"] and v.sizes[0] > LIMITS["disk_new"],
+    "invalid_too_late_after_the_end_record": lambda v: v.whole and v.sizes[2] == ["time"],
+    "invalid_too_large_and_too_late_after_the_end_record": lambda v: v.whole and v.sizes[2] == ["size", "time"],
+    "launcher_size_check_failed": lambda v: v.quiet and v.sizes[0] <= LIMITS["disk_new"] < v.sizes[1],
+    "launcher_postcheck_failed": lambda v: v.quiet and v.rec["META"]["postcheck"]["ok"] is False,
+    "full_complete": lambda v: v.quiet and len(v.rows) == 7040,
+    "full_stopped_at_row_9": lambda v: v.told == [(FULL_AT, "optimize", ONE_ERROR, 3)] and len(v.lines) == 11,
+    "full_without_the_rho_of_row_10": lambda v: v.quiet and "J_D None" in v.held["rho|A0|10"],
+    "full_with_a_long_first_wave": lambda v: v.quiet and v.lines[0]["t_stop"] > 2 * LOOP.WATCH_EVERY,
+    "full_20261208": lambda v: v.quiet and [r["termination"] for r in v.rows].count("solver_error") == 1899,
+}
 
 
 # ================================================================ 6. 거부 경우 — (이름, {항목: (번호, 이름)}, 바탕, 바꾸는 함수). 행은 두 파일 · 부분 기록은 세 곳을 함께 바꾼다
@@ -2528,7 +2966,7 @@ FOLDER_REFUSE = [                                                      # 요청�
     ("partial_missing_in_row", S(7, "pair"), "stopped", lambda r: on_row(r, PT, lambda q: q.pop("structural_partial") and None)),
     ("partial_missing_in_line", S(7, "pair"), "stopped", lambda r: r["SUPERVISOR_A"][-1]["structural"].clear()),
     ("partial_no_call_with_value", S(7, "partial_no_call_value"), "stopped_no_call_partial", lambda r: on_part(r, PT, lambda q: q.__setitem__("x_first", list(q["x_base"])))),
-    ("unit_never_observed", S(8, "handoff_unobserved"), None, lambda: folder(tweak=never_called("J_V|A1|0", range(128)))),
+    ("unit_never_observed", S(8, "handoff_unobserved"), None, lambda: folder(tweak=never_called("A1", range(128)))),
     ("seal_manifest", {**S(1, "seal_manifest"), **O(1, "seal_manifest")}, "complete", put("mat", "seal_sha", value="다름")),
     ("options_file", O(1, "options_file"), "complete", put("mat", "opt_sha", value="다름")),
     ("planned_value", O(2, "planned"), "complete", lambda r: table(r, lambda t: t["options"]["final_tr_radius"].__setitem__("planned", "1e-05"))),
@@ -2901,12 +3339,15 @@ MORE_REFUSE = [
     ("late_return_called_valid", S(12, "valid_pieces"), "invalid_returned_too_late", made_valid),
     ("changed_input_not_listed", S(12, "identity_copy"), "invalid_input_changed_at_the_end", put("IDENTITY", "changed", value=[])),
     ("arrays_changed_at_the_end_not_told", S(12, "arrays_copy"), "invalid_arrays_changed_at_the_end", put("IDENTITY", "changed", value=[])),
-    ("seal_changed_at_the_end_not_told", {**S(12, "identity_copy"), **O(4, "seal_copy")}, "invalid_seal_changed_at_the_end", put("IDENTITY", "changed", value=[])),
+    ("seal_changed_at_the_end", O(3, "meta"), None, lambda: folder(changed=("C6_MANIFEST.json",))),
+    ("seal_changed_at_the_end_not_told", {**S(12, "identity_copy"), **O(3, "meta")}, None,
+     lambda: changed_after(folder(changed=("C6_MANIFEST.json",)), put("IDENTITY", "changed", value=[]))),
+    ("seal_changed_at_the_end_but_the_options_as_before", O(4, "seal_copy"), None, lambda: folder(changed=("C6_MANIFEST.json",), odd={"same_options": True})),
     ("options_not_read_again_at_the_end", O(3, "meta"), None, lambda: folder(odd={"options": "ValueError: 합성"})),
     ("deadline_moved_in_all_three", S(12, "deadline_copy"), "complete", later_clean),
     ("recording_began_late_without_a_wave", S(12, "deadline_copy"), "waves_zero", later_record),
     ("no_wave_although_the_preparation_was_in_time", S(12, "prep_time"), "waves_zero", zero_waves_in_time),
-    ("returned_point_moved_out_of_the_box", S(6, "row_witness"), "complete", lambda r: on_row(r, 140, lambda q: q["x"].__setitem__(0, 9.0))),
+    ("returned_point_moved_out_of_the_box", S(6, "row_type"), "complete", lambda r: on_row(r, 140, lambda q: q["x"].__setitem__(0, 9.0))),
     ("uncalled_line_with_samples", S(4, "uncalled_line"), "last_wave_not_started", put("SUPERVISOR_A", -1, "samples", value={"rss": [], "disk": []})),
     ("called_line_without_its_exit_codes", S(4, "called_line"), "complete", lambda r: r["SUPERVISOR_A"][0].pop("exitcodes") and None),
     ("wave_returned_before_it_began", S(4, "line_time"), "complete", returned_at(-0.5)),
@@ -3278,9 +3719,10 @@ CLOCKS = (("META", "child", "wait_s"), ("META", "child_maxrss_kib"), ("META", "e
 
 
 def rebooked(change, kept=CLOCKS):
-    """행 (STORE_A) · 감시 줄 · 규칙 기록만 고치고 (change), 거기서 계산되는 것은 실행기가 적는 대로 모두 다시 짓는다 — launcher 가 잰 것 · UTC 의 글 · 끝에 잰 stderr 의 크기 (kept) 는 바탕의 것이 남는다.
-    change 가 마감 시각의 표를 돌려주면 그것을 쓴다."""
+    """행 (STORE_A) · 감시 줄 · 규칙 기록만 고치고 (change), 거기서 계산되는 것은 실행기가 적는 대로 모두 다시 짓는다 — launcher 가 잰 것 · UTC 의 글 (kept) 과 끝에서 잰 산출의 크기는 바탕의 것이
+    남는다. change 가 마감 시각의 표를 돌려주면 그것을 쓴다."""
     def f(rec):
+        size = rec["RUN_A"]["record"]["output_bytes_after"] - sum(SIZES[n] for n in ("END_RECORD.json", *RECORDED))
         dl = change(rec) or rec["END_RECORD"]["deadlines"]
         s, given, p6 = rec["STORE_A"], iter(rec["RULE_A"]["rules"]), {w["wave"]: w["resources"]["p6"] for w in rec["OPERATION"]["waves"] if w["supervise_called"]}
         lines, pa = [], {}
@@ -3291,10 +3733,10 @@ def rebooked(change, kept=CLOCKS):
             verdicts, _, post = after_wave(ln["wave"], us, pa, ln["t0"], *seen)
             back = ln["global_stop_returned"] if not seen else ln["global_stop"] if ln["global_stop"] is not None or not post else post_text(post, ln["wave"])
             lines.append({**ln, "units": verdicts, "post_checks": post, "global_stop_returned": back})
-        new = on_disk(books(rec["HEADER"]["units"], {u: d["category"] for u, d in s["not_run"].items()}, pa, lines, rec["RULE_A"]["rules"], list(p6.values()), BLANK, dl, HASHES))
+        new = on_disk(books(rec["HEADER"]["units"], {u: d["category"] for u, d in s["not_run"].items()}, pa, lines, rec["RULE_A"]["rules"], list(p6.values()), BLANK, dl, HASHES, size=size))
         for path in kept:
             put(*path, value=functools.reduce(dict.__getitem__, path, rec))(new)
-        rec.update(new)
+        rec.update(new, mat=dict(new["mat"], stderr_bytes=rec["mat"]["stderr_bytes"]))      # stderr 의 파일은 그대로다
     return f
 
 
@@ -3355,7 +3797,7 @@ def last_wave_hidden():
         r["OPERATION"]["waves"].pop()
         r["STORE_A"]["not_run"][u] = {"category": PRE, "reason": None}
         return dict(dl, t_rec0=ln["t_return"] + 0.0101)
-    rebooked(cut, (*CLOCKS, ("RUN_A", "record", "final_snapshot"), ("RUN_A", "record", "output_bytes_after"), ("META", "check4", "bytes")))(rec)
+    rebooked(cut, (*CLOCKS, ("RUN_A", "record", "final_snapshot")))(rec)
     return rec
 
 
@@ -3383,7 +3825,7 @@ def uncalled(r, tid=391, note=None):
 
 def uncalled_partial():
     """같은 것을 돌려받은 부분 기록에서."""
-    place = ["cobyqa/main.py:300:_eval", "reil_c4_h.py:840:_run_local"]
+    place = ["reil_c4_h.py:840:_run_local", "_minimize.py:772:minimize", "main.py:300:_eval"]
     rec = halt(partials={PT: 6}, error=dict(STOP_ERROR, origin="optimizer"))
     on_part(rec, PT, lambda q: (q.update(n_eval=0, x_first=None, x_first_note=NO_CALL), q["stop_error"].__setitem__("traceback", place)))
     rec["SUPERVISOR_A"][-1]["structural"][0]["traceback"] = place
@@ -3410,12 +3852,13 @@ def next_unit_was_slow(rec):
     rs[3] = {"task_id": 387, "worker": 3, "state": "STARTED_INTERRUPTED", "t_start_rel": began, "n_eval_observed": "≥ 1 · 미확인", "elapsed_s": ln["t_stop"] - began, "interrupt_reason": ln["global_stop"]}
 
 
-def end_moved_inside(rec, by=600.0):
-    """900 s 를 넘긴 unit 의 마지막 끝 시각을 그 한도의 by 초 안쪽으로 옮긴다."""
+def end_moved_inside(rec, by=600.0, cpu=True):
+    """900 s 를 넘긴 unit 의 마지막 끝 시각을 그 한도의 by 초 안쪽으로 옮긴다 — cpu 가 참이면 그 행의 프로세스 시간도 걸린 시간에 맞춘다."""
     rs = rec["STORE_A"]["phase_a"]["rho|A0|2"]
     r = max(rs, key=lambda r: r["t_end"])
     r["t_end"] = rec["SUPERVISOR_A"][-1]["t0"] + min(q["t_start_rel"] for q in rs) + 900.0 - by
     r["wall"] = r["t_end"] - r["t_start"]
+    r["cpu"] = min(r["cpu"], r["wall"]) if cpu else r["cpu"]
 
 
 def never_began(rec):
@@ -3502,7 +3945,7 @@ def error_as_the_deadline(rec):
     """작업자 하나의 예외로 1 s 만에 멈춘 wave 를 '측정 마감까지 돌았다' 로."""
     ln = rec["SUPERVISOR_A"][-1]
     ln["t_stop"] = ln["deadline_rel"] + 0.5
-    ln["t_return"] = ln["t0"] + ln["t_stop"] + 0.01
+    ln["t_return"] = ln["t0"] + ln["t_stop"] + 0.11
     stopped_by(rec, LOOP.edge_text(ln["limits"]["measure"], "한 바퀴의 처음"))
     return dict(rec["END_RECORD"]["deadlines"], t_rec0=ln["t_return"] + 0.0007)
 
@@ -3531,7 +3974,7 @@ def warned_in_the_partial(rec):
 
 def stopped_by_a_warning(after_an_error=False):
     """모르는 옵션이라는 경고를 받아 전체를 멈춘 실행 — 앞뒤가 맞지만 옵션이 그대로 쓰인 실행이 아니다. after_an_error = 최적화기가 오류로 끝난 뒤에 멈춘 것."""
-    rec = halt(partials={PT: 6 if after_an_error else SHAPE["rho"]["n_eval"]}, error=OPTION_WARNING)
+    rec = halt(partials={PT: 12 if after_an_error else SHAPE["rho"]["n_eval"]}, error=OPTION_WARNING)
     if after_an_error:
         on_part(rec, PT, returned_an_error)
     return rec
@@ -3554,6 +3997,101 @@ def value_over_the_true_denominator():
     was = next(r for r in true["STORE_A"]["phase_a"]["rho|A0|0"] if r["task_id"] == 910)
     on_row(rec, 910, lambda q: q.update(value=was["value"], fun=was["fun"]))
     return rec
+
+
+ENDINGS = ("t_return", "t_rec0", "final_snapshot", "wait_s", "start_utc", "end_utc", "utc")      # 할 일이 끝난 뒤에 적는 시각
+
+
+def trace_of_a_warning(rec):
+    """모르는 옵션의 경고가 부분 기록의 추적 줄 네 자리에만 남은 기록."""
+    left = [f"OptimizeWarning: {UNKNOWN_OPTION}: 합성", *SHAPE["one"]["warnings"][:2]]
+    on_part(rec, PT, lambda q: q["stop_error"].__setitem__("traceback", list(left)))
+    entry(rec, PT)["traceback"] = list(left)
+
+
+def trace_in_util(rec):
+    """멈춘 오류의 추적 줄은 util 안을 말하는데 난 곳은 우리 코드라고 적은 기록 (네 자리 모두)."""
+    on_part(rec, PT, lambda q: q["stop_error"].__setitem__("traceback", list(IN_UTIL["traceback"])))
+    entry(rec, PT)["traceback"] = list(IN_UTIL["traceback"])
+
+
+def told_otherwise(truth, story, kept):
+    """truth 의 실행을 story 의 실행이라고 적은 기록 — 이름이 kept 에 든 칸에만 참인 실행에서 본 것이 그대로 남는다."""
+    def leave(x, y):
+        for k in [k for k in y if k in x] if isinstance(y, dict) else range(min(len(x), len(y))):
+            if k in kept:
+                y[k] = clone(x[k])
+            elif isinstance(y[k], (dict, list)) and type(x[k]) is type(y[k]):
+                leave(x[k], y[k])
+    a, b = truth(), story()
+    for n in PARTS:
+        leave(a[n], b[n])
+    return b
+
+
+def the_row(rec, tid):
+    return next(r for rs in rec["STORE_A"]["phase_a"].values() for r in rs if r["task_id"] == tid)
+
+
+def told_as_evaluated(rec):
+    """평가하기 전에 오류로 끝난 행을 '여섯 번 평가했고 첫 점은 예측과 같다' 고 적는다 — 경고의 수 0 은 그대로다."""
+    r = the_row(rec, 391)
+    r.update(n_eval=6, x_first=list(r["x_base"]), x_first_note=None)
+
+
+def partial_told_as_evaluated(rec):
+    """첫 평가 앞에 멈춘 부분 기록을 '한 번 평가했고 첫 점은 예측과 같다' 고 적는다 — 경고의 수 0 은 그대로다."""
+    on_part(rec, PT, lambda q: q.update(n_eval=1, x_first=list(q["x_base"]), x_first_note=None))
+
+
+def told_as_shorter(rec, by=3.0):
+    """그 작업의 시작 통지는 그대로 두고, 계산은 by 초 뒤에 시작했다고 적는다 — 걸린 시간이 그만큼 짧아진다."""
+    r = the_row(rec, SLOW_ONE)
+    r.update(t_start=r["t_start"] + by, wall=r["t_end"] - (r["t_start"] + by), cpu=0.98)
+
+
+def smaller_at_the_end(rec, by=200000):
+    """끝에서 잰 산출의 크기 둘을 마지막 wave 뒤에 잰 것보다 작게."""
+    rec["RUN_A"]["record"]["output_bytes_after"] -= by
+    rec["META"]["check4"]["bytes"] -= by
+
+
+def output_of_a_run_left(rec, rows=1280):
+    """행이 rows 개 돌아온 실행을 wave 를 부른 적이 없는 실행으로 고쳐 적었는데, 그 행들이 stderr 에 적은 글은 남았다 — 끝에서 잰 크기 셋과 그 파일 자신이 말한다."""
+    for par, k in ((rec["mat"], "stderr_bytes"), (rec["END_RECORD"]["stderr_bytes_at_end"], "bytes"), (rec["RUN_A"]["record"], "output_bytes_after"), (rec["META"]["check4"], "bytes")):
+        par[k] += rows * LOOP.BLOCK
+    return rec
+
+
+def under_the_limit_after_all(rec):
+    """끝 기록을 쓴 뒤 상한을 넘어 무효가 된 실행의 끝 기록 둘 (run-a 의 요약 · launcher) 을, 보통의 실행의 것으로 바꾼다 — 유효하고 인계한 실행이 된다."""
+    story = folder()
+    rec.update({n: story[n] for n in ("RUN_A", "META")})
+
+
+def no_median(t, one):
+    t[5] = t[7] = None
+
+
+def at_task(tid, fn):
+    """그 작업의 완료 행 하나만 고쳐 지은 기록 — 거기서 계산되는 사본은 모두 맞다."""
+    return lambda: folder(tweak=lambda r: fn(r) and None if r["task_id"] == tid else None)
+
+
+def unclassified_budget():
+    """평가 수를 다 쓴 끝을 '분류하지 못한 끝' 이라고 적은 부분 기록 — 상태 5 는 늘 예산으로 분류된다. 멈춘 까닭의 글도 모두 그렇게 적는다."""
+    rec = halt(partials={PT: MAXFEV}, error=UNCLASSIFIED)
+    on_part(rec, PT, lambda q: q.update(status=5, message=ENDED[5][1], nit=LONG))
+    reword(f"status 0 · {ENDED[0][1]}", f"status 5 · {ENDED[5][1]}")(rec)
+    return rec
+
+
+def ended_with(rc):
+    """자식의 종료 코드만 바꾸고 launcher 의 판정을 거기에 맞춘다."""
+    def f(rec):
+        m = rec["META"]
+        m["child"]["rc"], m["stage"]["terms"]["rc_0"], m["stage"]["complete"], m["handoff_allowed"] = rc, False, False, False
+    return f
 
 
 def wait_of(name):
@@ -3667,8 +4205,7 @@ V5_REFUSE = [
     ("converged_without_a_finite_value", S(6, "row_result"), "complete",
      lambda r: on_row(r, 140, lambda q: q.update(value=float("nan"), fun=float("nan"), n_nonfinite=q["n_eval"], witness="invalid:NONFINITE"))),
     ("converged_against_the_constraint", S(6, "row_result"), "complete", lambda r: on_row(r, 140, converged_against_the_gap)),
-    ("value_not_finite_without_such_an_evaluation", S(6, "row_type"), "rows_without_a_witness", lambda r: on_row(r, 130, lambda q: q.__setitem__("n_nonfinite", 0))),
-    ("labels_counted_although_the_reevaluation_failed", S(6, "row_type"), "rows_without_a_witness", lambda r: on_row(r, 129, lambda q: q.update(n_out_PE=0, n_out_NE=0))),
+    ("value_not_finite_without_such_an_evaluation", S(6, "row_type"), "rows_without_a_witness", lambda r: on_row(r, 129, lambda q: q.__setitem__("n_nonfinite", 0))),
     ("launcher_told_nothing_of_the_changed_source", S(14, "file_copy"), "invalid_input_changed_at_the_end", launcher_sees_nothing),
     # 요청서의 글과 모형과 원문을 한 줄씩 다시 견주다가 더한 것
     ("smallest_cost_told_as_the_median", S(13, "loop_relation"), "complete", smallest_cost_as_the_median),
@@ -3707,6 +4244,8 @@ V5_REFUSE = [
     ("best_rows_told_as_failed_before_the_first_evaluation", S(13, "output_size"), None, made(NORMAL["notices_piled_up"], rebooked(best_told_as_failed))),
     ("output_of_a_wave_smaller_than_before", S(13, "output_size"), "complete", rebooked(smaller_than_before)),
     ("late_return_told_as_in_time_in_the_table_of_deadlines", S(12, "deadline_copy"), "invalid_returned_too_late", returned_in_time),
+    ("late_return_told_as_just_in_time", S(12, "deadline_copy"), None, lambda: returned_sooner(0.5)),
+    ("late_return_after_a_wave_that_was_not_called", S(12, "launcher_copy"), None, made(lambda: returned_after_an_uncalled_wave(30.0), wait_of("invalid_returned_too_late"))),
     ("data_of_another_digest", S(12, "header_copy"), "complete", put("HEADER", "consumed", "models", "3", value=ZERO)),
     ("half_cell_of_another_digest", S(12, "header_copy"), "complete", put("HEADER", "consumed", "halfcell", value=ZERO)),
     ("another_number_of_points", S(12, "header_copy"), "complete", put("HEADER", "p0_binding", "rows", 3, "n_points", value=1000)),
@@ -3730,7 +4269,109 @@ V5_REFUSE = [
     ("memory_stop_made_up", S(12, "launcher_copy"), "memory_stop", put("META", "child_maxrss_kib", value=REAL["META"]["child_maxrss_kib"])),
     ("ledger_sha256_of_the_precheck_without_its_form", S(12, "approval_copy"), "complete", put("PRECHECK", "approval", "ledger_sha256", value="0")),
     ("approval_names_another_request_in_both", S(14, "argv_copy"), "complete", in_both(*NESTED, "execution_request", "path", value="docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md")),
+    # 새 검토자가 이 모형에서 받아들여지는 것을 보인 거짓 기록과 그 이웃 — 이야기는 바꾸고, 참인 실행이 남긴 것 (경고의 수 · 기다린 시간 · 프로세스 시간 · 산출의 크기) 은 그대로 둔 것
+    ("row_never_evaluated_told_as_evaluated", S(6, "row_type"), "no_call_row", rebooked(told_as_evaluated)),
+    ("partial_never_evaluated_told_as_evaluated", S(7, "partial_type"), "stopped_no_call_partial", rebooked(partial_told_as_evaluated)),
+    ("option_warning_told_as_an_error_of_the_reevaluation", S(7, "partial_type"), None, lambda: told_otherwise(stopped_by_a_warning, NORMAL["stopped_in_reevaluation"], ("warnings_n_total",))),
+    ("option_warning_left_in_the_trace_of_another_error", S(7, "entry_form"), "stopped_in_reevaluation", trace_of_a_warning),
+    ("error_of_a_row_without_its_trace", S(6, "row_type"), "no_call_row", lambda r: on_row(r, 391, lambda q: q["error"].__setitem__("traceback", []))),
+    ("spent_budget_told_as_converged", S(6, "row_type"), None,
+     lambda: told_otherwise(lambda: folder(tweak=lambda r: out_of_budget(r) if r["task_id"] == 640 else None), folder, ("warnings_n_total", "n_total_sum"))),
+    ("warnings_counted_without_a_text", S(6, "row_type"), "complete", rebooked(lambda r: the_row(r, 140).update(warnings=[], warnings_n_distinct=0, warnings_distinct_exact=True))),
+    ("late_end_moved_inside_900_s_with_its_cpu_left", S(6, "row_type"), "slow_unit_in_a_stopped_wave", rebooked(lambda r: end_moved_inside(r, cpu=False))),
+    ("late_end_moved_a_little_inside_900_s", S(13, "loop_relation"), "slow_unit_in_a_stopped_wave", rebooked(lambda r: end_moved_inside(r, 4.5))),
+    ("slow_task_told_as_shorter_than_its_notices", S(13, "loop_relation"), None, made(one_slow_row, rebooked(told_as_shorter))),
+    ("unread_queue_told_as_read", S(13, "loop_relation"), None, lambda: told_otherwise(NORMAL["invalid_queue_left_unread"], NORMAL["memory_stop"], ENDINGS)),
+    ("queue_left_unread_although_everyone_ended_by_itself", S(13, "loop_relation"), "invalid_queue_left_unread", put("SUPERVISOR_A", -1, "exitcodes", value=dict.fromkeys("0123", 0))),
+    ("worker_failed_in_a_wave_without_a_stop", S(13, "loop_relation"), "complete", put("SUPERVISOR_A", 1, "exitcodes", "2", value=1)),
+    ("process_left_behind_told_as_gone", S(13, "loop_relation"), None, lambda: told_otherwise(lambda: folder(happens={3: leftover_process}), folder, ENDINGS)),
+    ("process_left_behind_made_up", S(13, "loop_relation"), None, lambda: told_otherwise(folder, lambda: folder(happens={3: leftover_process}), ENDINGS)),
+    ("finished_wave_told_as_never_begun", S(13, "output_size"), None,
+     lambda: told_otherwise(lambda: folder(rest=61.0082, wall=quick), lambda: folder(rest=61.0082, wall=quick, happens={3: never_ready}), ("p6", "output_bytes_after", "check4", "stderr_bytes_at_end"))),
+    ("median_of_a_tick_dropped", S(13, "loop_relation"), "complete", tick_at(0, 200, no_median)),
+    ("preparation_told_as_shorter", S(12, "deadline_copy"), "complete", lambda r: later(r["HEADER"], "prepare_elapsed_s", -5.0)),
+    ("output_at_the_end_smaller_than_after_the_last_wave", S(13, "output_size"), "complete", smaller_at_the_end),
+    ("output_of_the_launcher_smaller_than_of_the_runner", S(13, "output_size"), "complete", lambda r: later(r["META"]["check4"], "bytes", -4096)),
+    ("output_of_the_launcher_larger_than_what_was_written", S(13, "output_size"), "complete", lambda r: later(r["META"]["check4"], "bytes", 500000)),
+    ("output_over_the_limit_told_as_under", S(13, "output_size"), "invalid_too_large_after_the_end_record", under_the_limit_after_all),
+    ("output_over_the_limit_before_the_end_record_not_told", S(13, "output_size"), None, lambda: filled("after", 20000, odd={"unsaid": True})),
+    # 두 번째 검토자들이 받아들여지는 것을 보인 거짓 기록과 그 이웃 — 사본은 모두 맞고, 최적화기와 util 의 코드로는 나올 수 없는 결과다
+    ("reevaluation_error_on_a_point_that_has_a_value", S(6, "row_result"), None, at_task(140, not_reevaluated)),
+    ("returned_after_too_few_evaluations", S(6, "row_type"), None, at_task(140, lambda r: r.update(heard(8), n_eval=8, nfev=8))),
+    ("budget_spent_in_too_few_iterations", S(6, "row_type"), None, at_task(140, lambda r: (out_of_budget(r), r.update(nit=995)))),
+    ("converged_before_the_radius_could_shrink", S(6, "row_result"), None, at_task(140, lambda r: r.update(heard(15), n_eval=15, nfev=15, nit=5))),
+    ("converged_over_the_tolerance_of_the_constraint", S(6, "row_result"), None, at_task(384, lambda r: at_point(r, [*r["x"][:2], 0.25 + 1e-4 - 5e-11, 0.25]))),
+    ("returned_point_just_outside_the_box", S(6, "row_type"), None, at_task(384, lambda r: at_point(r, [1.1 + 5e-11, *r["x"][1:]]))),
+    ("returned_point_that_is_not_a_number", S(6, "row_type"), None, at_task(140, no_point)),
+    ("value_far_from_the_one_of_the_neighbouring_point", S(6, "row_result"), None,
+     at_task(384, lambda r: (at_point(r, [0.6000000000000001, *r["x"][1:]]), r.update(fun=r["value"] * (1 + 1e-6))))),
+    ("unclassified_end_with_a_good_result", S(7, "partial_type"), "stopped_by_an_unclassified_end", lambda r: on_part(r, PT, lambda q: q["x"].__setitem__(3, 0.0))),
+    ("unclassified_end_with_the_status_of_the_budget", S(7, "partial_type"), None, unclassified_budget),
+    ("early_failure_in_one_objective_only", S(7, "twin_rows"), None, at_task(391, lambda r: solver_error(r, 6))),
+    ("minimum_made_from_a_row_that_failed_early", S(7, "twin_rows"), None, lambda: folder(tweak=lambda r: r.update(value=0.5, fun=0.5) if r["task_id"] == 391 else failed_early_together(r))),
+    ("early_failures_of_two_kinds", S(7, "twin_rows"), None, lambda: folder(tweak=lambda r: (failed_early_together(r), r["task_id"] == 391 and r["error"].update(message="다른 글"))[0])),
+    ("row_never_called_alone", S(7, "twin_rows"), None, at_task(391, lambda r: solver_error(r, 0))),
+    ("one_point_with_two_values", S(7, "twin_rows"), None, at_task(392, lambda r: at_point(r, [SHAPE["one"]["x"][0] + 1e-6 * 7, *r["x"][1:]]))),
+    ("many_starts_with_one_result", S(7, "twin_rows"), None, lambda: folder(tweak=one_place(range(20, 20 + SAME_ENDS)))),
+    # 셋째 차례의 검토자가 받아들여지는 것을 보인 거짓 기록과 그 이웃
+    ("many_starts_with_one_point_and_other_counts", S(7, "twin_rows"), None, lambda: folder(tweak=one_place_other_counts)),
+    ("many_starts_with_one_point_on_an_edge", S(7, "twin_rows"), None, lambda: folder(tweak=at_the_corner(range(20, 20 + SAME_ENDS), [1.0, *CORNER[1:]]))),
+    ("failure_in_the_ninth_evaluation_alone", S(7, "twin_rows"), None, at_task(391, lambda r: solver_error(r, POINTS))),
+    ("early_failure_told_by_a_partial_alone", S(7, "twin_rows"), None,
+     lambda: changed_after(halt(partials={1031: 4}, error=dict(STOP_ERROR, stage="ours")), lambda r: on_part(r, 1031, ended_by_its_error))),
+    ("value_left_in_a_partial_that_failed", S(7, "partial_type"), "stopped_after_an_early_failure_was_recorded", lambda r: on_part(r, 1031, lambda q: q.update(value=0.5))),
+    ("early_failure_told_as_an_error_of_the_optimizer", S(6, "row_type"), None, at_task(391, lambda r: (solver_error(r, 6), r["error"].update(origin="optimizer")))),
+    ("error_of_the_optimizer_told_as_from_util", S(6, "row_type"), None, at_task(391, lambda r: (solver_error(r, 12), r["error"].update(traceback=list(IN_THE_OPTIMIZER))))),
+    ("early_failure_of_the_optimizer_alone", S(7, "twin_rows"), None, at_task(391, lambda r: (solver_error(r, 6), its_own_error(r)))),
+    ("stop_in_util_told_as_ours", S(7, "entry_form"), "stopped", trace_in_util),
+    # 넷째 차례의 검토자가 보인 것 — 하던 평가의 자리 · 맨 안쪽 줄 · 재평가에서 멈춘 작업이 적을 수 없는 오류
+    ("early_failure_before_an_evaluation_already_begun", S(7, "twin_rows"), None, during(5, lambda: halt(tweak=failed_early_by_the_optimizer))),
+    ("error_in_our_code_told_as_of_the_optimizer", S(6, "row_type"), None,
+     at_task(391, lambda r: (solver_error(r, 12), r["error"].update(origin="optimizer", traceback=[*IN_THE_OPTIMIZER, "reil_c4_h.py:717:_evaluate"])))),
+    ("stop_in_our_code_told_as_of_the_optimizer", S(7, "entry_form"), None, lambda: halt(partials={PT: 3}, error=dict(STOP_ERROR, origin="optimizer"))),
+    ("error_of_the_optimizer_in_a_stop_during_the_reevaluation", S(7, "partial_type"), "stopped_in_reevaluation", lambda r: on_part(r, PT, ended_by_its_error)),
+    ("sizes_told_as_smaller_than_the_stderr_file", S(13, "output_size"), None, lambda: folder(first=-4096)),
+    ("run_told_as_without_a_wave_with_its_output_left", S(13, "output_size"), "waves_zero", output_of_a_run_left),
+    ("lengths_of_the_watch_lines_missing", S(13, "unreadable"), "complete", lambda r: r["mat"].update(line_bytes=None)),
+    ("watch_line_longer_than_told", S(13, "output_size"), "complete", lambda r: later(r["mat"]["line_bytes"], 1, 4096)),
+    ("child_ended_by_a_signal_in_time", S(12, "launcher_copy"), "complete", ended_with(-9)),
+    ("no_exit_code_although_the_child_ended", S(12, "launcher_copy"), None, made(folder, child_timed_out, ended_with(None))),
+    ("stderr_file_larger_than_told", S(13, "output_size"), "complete", lambda r: later(r["mat"], "stderr_bytes", 1100)),
+    ("stderr_file_smaller_than_told", S(13, "output_size"), "complete", lambda r: later(r["mat"], "stderr_bytes", -1)),
+    ("stderr_file_missing", S(13, "unreadable"), "complete", lambda r: r["mat"].update(stderr_bytes=None)),
+    ("state_text_longer_than_told", S(13, "output_size"), "complete", lambda r: later(r["mat"], "after_bytes", 4096)),
+    ("optimizer_printed_its_radius", O(6, "printed_option"), "complete", lambda r: later(r["mat"], "printed", "Starting the optimization procedure.\nInitial trust-region radius: 1.0.\n")),
 ]
+
+
+def ended_sooner(by):
+    """900 s 를 조금 넘긴 unit 의 마지막 행을 한도의 by 초 앞에 끝났다고 적고 나머지를 모두 맞춘 기록."""
+    rec = NORMAL["slow_unit_in_a_stopped_wave"]()
+    rebooked(lambda r: end_moved_inside(r, by))(rec)
+    return rec
+
+
+def returned_after_an_uncalled_wave(by):
+    """남은 시간이 없어 마지막 wave 를 부르지 못했고, 정리 마감의 by 초 앞에 돌아온 실행 (그 앞의 wave 뒤에 오래 멎어 있었다)."""
+    dl = deadlines()
+    return folder(uncalled=True, rest=by + 0.0107 - TIMES["clean"], dl=dict(dl, t_rec0=dl["D_clean"] - by))
+
+
+def returned_sooner(by):
+    """정리 마감을 넘겨 돌아온 실행을 그 마감의 by 초 앞에 돌아왔다고 적고 나머지를 모두 맞춘 기록."""
+    rec = NORMAL["invalid_returned_too_late"]()
+    rebooked(lambda r: dict(r["END_RECORD"]["deadlines"], t_rec0=r["END_RECORD"]["deadlines"]["D_clean"] - by))(rec)
+    return rec
+
+
+def end_of_the_unit(rec):
+    rs = rec["STORE_A"]["phase_a"]["rho|A0|2"]
+    return max(r["t_end"] for r in rs) - rec["SUPERVISOR_A"][-1]["t0"] - min(r["t_start_rel"] for r in rs)
+
+
+WITHIN = (                                                             # 우리가 고른 폭 안의 거짓 — (말, 바탕, 재는 것, 짓는 것, 폭 안, 폭 밖, 폭 밖에서 걸리는 확인)
+    ("unit 의 마지막 행이 첫 시작에서 끝난 때 (s)", "slow_unit_in_a_stopped_wave", end_of_the_unit, ended_sooner, 1.0, 2.0, S(13, "loop_relation")),
+)
 BASE = {}
 
 
@@ -3765,17 +4406,40 @@ def show(got):
 
 
 # ================================================================ 7. 출력
-def rebuilt(new):
-    """2026-12-08 실행의 행과 감시 줄 (규칙 기록 · 뒤의 용량 재측정 포함) 만 넣고 나머지를 지은 기록. new = 2b 가 더하는 칸까지 채움."""
+def apart(rs):
+    """한 unit 에서 돌려준 점이 비트까지 같은 행들을 1e-9 씩 떼어 놓는다 (값은 그대로 · 꼭짓점의 행은 두고). 2026-12-08 의 반경은 1.0 이어서 여러 시작점이 한 점으로 모였고 돌려준 점도 같다 — 그대로 두면 반경 0.1 의 기록이 아니다."""
+    seen = Counter()
+    for r in (r for r in rs if r["x"] is not None and not cornered(r)):
+        key = marshal.dumps(r["x"], 2)
+        if seen[key]:
+            at_point(r, [r["x"][0] + (1e-9 if r["x"][0] < 0.8 else -1e-9) * seen[key], *r["x"][1:]])
+        seen[key] += 1
+
+
+def copied_ends(rs):
+    """그 unit 에서 시작점이 다른데 돌려준 점이 비트까지 같은 행의 수 (꼭짓점의 행은 빼고) — `twin_rows` 의 마지막 자리와 같은 것을 따로 센다."""
+    seen = {}
+    for r in (r for r in rs if r["x"] is not None and not cornered(r)):
+        seen.setdefault(json.dumps(r["x"]), []).append(r["x_base"])
+    return sum(len(v) for v in seen.values() if any(x != v[0] for x in v))
+
+
+def rebuilt(new, as_it_was=False):
+    """2026-12-08 실행의 행과 감시 줄 (규칙 기록 · 뒤의 용량 재측정 포함) 만 넣고 나머지를 지은 기록. new = 2b 가 더하는 칸까지 채움 — 그때는 한 점으로 모인 행을 떼어 놓는다 (as_it_was = 그대로 둔다:
+    반경 1.0 의 결과를 반경 0.1 의 것이라고 적은 거짓 기록이 된다)."""
     s, hashes = REAL["STORE_A"], REAL["RUN_A"]["record"]["files"]
     pa = {u: clone(s["phase_a"][u]) for ln in REAL_LINES for u in dict.fromkeys(ln["task_unit"][k] for k in sorted(ln["task_unit"], key=int))}
     if new:
         for r in (r for rs in pa.values() for r in rs):
             r.update(clone(predict(r["x0"], *box_of(r["region"]))), options_received=dict(OPT))
             r.update(x_first=list(r["x_base"]), x_first_note=None)
+        for rs in pa.values() if not as_it_was else ():
+            apart(rs)
     docs = books(REAL["HEADER"]["units"], {u: d["category"] for u, d in s["not_run"].items()}, pa, clone(REAL_LINES), clone(REAL["RULE_A"]["rules"]),
-                 [w["resources"]["p6"] for w in REAL["OPERATION"]["waves"]], BLANK if new else REAL, REAL["END_RECORD"]["deadlines"], hashes, new=new)
-    return {"mat": dict(MAT, rec_sha={n: hashes[n] for n in HASHES}, store_bytes=REAL["END_RECORD"]["store_publish"]["bytes"]), **docs}
+                 [w["resources"]["p6"] for w in REAL["OPERATION"]["waves"]], BLANK if new else REAL, REAL["END_RECORD"]["deadlines"], hashes, new=new,
+                 size=REAL["OPERATION"]["waves"][-1]["resources"]["p6"]["new"] + LINE_BYTES[-1])
+    return {"mat": dict(MAT, rec_sha={n: hashes[n] for n in HASHES}, sizes=dict(SIZES), line_bytes=list(LINE_BYTES), after_bytes=AFTER_BYTES, printed=SAID_BEFORE,
+                        stderr_bytes=(RUN.parent / "07_phase_a.stderr.log").stat().st_size), **docs}
 
 
 JOB = {}
@@ -3806,22 +4470,29 @@ def both_ways(i):
     return got[0] == got[1] == got[2]
 
 
-# 줄인 unit 표 (행 0–2 · 영역 A0 · A1) 가 가리는 틀린 판정기 — (까닭, 바꿀 글, 바꾼 글)
+# 줄인 unit 표 (행 0–2 · 영역 A0 · A1) 의 시험은 모두 지나고 전체 크기의 정상 기록에서만 드러나는 틀린 판정기 — (까닭, 파일, 바꿀 글, 바꾼 글 …)
 WRONG = [
-    ("A2 행의 예측에 A0 의 상자를 씀", 'boxes = {r: m["box"]["boxes"][k] for r, k in BOX_OF.items()}', 'boxes = {r: m["box"]["boxes"][BOX_OF["A0"] if r == "A2" else k] for r, k in BOX_OF.items()}'),
-    ("ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음", 'kind, _, row = u.split("|")', 'kind, row = u.split("|")[0], u[-1]'),
-    ("인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례)", '    ho = end["handoff"]\n', '    ho = end["handoff"]\n    ready.sort(key=lambda u: (u.split("|")[:2], int(u.split("|")[2])))\n'),
-    ("중지 뒤의 ρ 인지를 이름의 글자 차례로 가름", "units.index(last) < units.index(u)", "last < u"),
+    ("A2 행의 예측에 A0 의 상자를 씀", "judge_model_v5", 'boxes = {r: m["box"]["boxes"][k] for r, k in BOX_OF.items()}', 'boxes = {r: m["box"]["boxes"][BOX_OF["A0"] if r == "A2" else k] for r, k in BOX_OF.items()}'),
+    ("ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음", "judge_model_v5", 'kind, _, row = u.split("|")', 'kind, row = u.split("|")[0], u[-1]'),
+    ("인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례)", "judge_model_v5", '    ho = end["handoff"]\n', '    ho = end["handoff"]\n    ready.sort(key=lambda u: (u.split("|")[:2], int(u.split("|")[2])))\n'),
+    ("중지 뒤의 ρ 인지를 이름의 글자 차례로 가름", "judge_model_v5", "units.index(last) < units.index(u)", "last < u"),
+    ("디스크 표본의 간격을 메모리 표본을 재기 시작한 때부터 셈", "loop_v5", 'last, k = x["t_after"], k + 1', 'last, k = x["t_before"], k + 1',
+     'since = INF if last is None else x["t_after"] - last', 'since = INF if last is None else x["t_before"] - last'),
+    ("긴 wave 의 첫 표본부터 감시가 돌아올 때까지 바깥 단계 실행기가 쓰는 파일을 봐주지 않음", "judge_model_v5", '*whole, ln["t_return"], later)', '*whole, ln["t0"], ln["t0"])'),
 ]
 
 
 def wrong_judge(k):
-    """틀린 판정기 하나로 줄인 표의 시험과 전체 크기의 셋을 모두 돌린다 → (줄인 표에서 깨진 단언의 수, 전체 크기에서 거부한 기록)."""
-    _, old, new = WRONG[k]
-    text = Path(__file__).read_text(encoding="utf-8").split(MARK_TESTS)[0]
-    assert text.count(old) == 1, old
-    space = {"__name__": "wrong", "__file__": __file__}
-    exec(compile(text.replace(old, new), "wrong", "exec"), space)
+    """틀린 판정기 하나로 줄인 표의 시험과 전체 크기의 기록을 모두 돌린다 → (줄인 표에서 깨진 단언의 수, 전체 크기에서 거부한 기록)."""
+    _, name, *pairs = WRONG[k]
+    texts = {n: (Path(__file__).parent / f"{n}.py").read_text(encoding="utf-8").split(MARK_TESTS)[0] for n in ("loop_v5", "judge_model_v5")}
+    for old, new in zip(pairs[::2], pairs[1::2]):
+        assert texts[name].count(old) == 1, old
+        texts[name] = texts[name].replace(old, new)
+    loop, space = types.ModuleType("wrong_loop"), {"__name__": "wrong", "__file__": __file__}
+    exec(compile(texts["loop_v5"], "wrong_loop", "exec"), loop.__dict__)
+    exec(compile(texts["judge_model_v5"], "wrong", "exec"), space)
+    space["LOOP"] = loop
     small = sum(not holds(want, space["judge"](*make())) for want, make, _ in JOB["tests"])
     return small, [f"{name} ({got[1]} {got[2]})" for name, make in FULL.items() for got in [space["judge"](make(), PIN)["start_match"]] if got[0] is not True]
 
@@ -3846,12 +4517,13 @@ def tell(name, got):
 def main():
     gc.disable()                                                        # 순환 참조를 만들지 않는다
     used, tests = set(), []                                             # 시험의 기록은 들고 있지 않고 쓸 때마다 다시 짓는다 (모두 들고 있으면 작업자까지 12 GiB 를 넘게 쓴다)
-    print(f"A. 정상 기록 {len(NORMAL)} — 모두 받아들여야 한다 (앞의 {len(FOLDER_ACCEPT)} 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)")
+    assert set(SHOWS) == set(NORMAL) | set(FULL)
+    print(f"A. 정상 기록 {len(NORMAL)} — 모두 받아들여야 하고, 저마다 제 이름이 말하는 일이 기록에 있어야 한다 (앞의 {len(FOLDER_ACCEPT)} 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)")
     for name, make in NORMAL.items():
         rec = make()
         got = judge(rec, used=used)
         print(tell(name, got))
-        assert all(v[0] for v in got.values()) and rec["RUN_A"]["validity"]["valid"] is (name != "waves_zero" and not name.startswith("invalid_")), name
+        assert all(v[0] for v in got.values()) and rec["RUN_A"]["validity"]["valid"] is (name != "waves_zero" and not name.startswith("invalid_")) and SHOWS[name](seen_in(rec)), name
         tests.append(({}, lambda make=make: (make(), PIN_SMALL), got))
     print("B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야 한다 ([ ] 안은 바꾼 기록 · 파일의 sha256 은 그 뒤에 맞춘다)")
     for tag, cases in (("폴더의 사본으로도 보는 것", FOLDER_REFUSE), ("확인 함수를 바로 불러서만 보는 것", DIRECT_REFUSE), ("v4 에서 더한 것", MORE_REFUSE), ("v5 에서 더한 것", V5_REFUSE)):
@@ -3870,6 +4542,22 @@ def main():
             assert all(got[item][0] is (name not in READS[item][1]) for item in READS) and (value is not None or all(v[0] or v[1:3] == (1, "unreadable") for v in got.values())), (name, value, got)
     print(f"  읽지 못하거나 꼴이 다른 파일 {len(PARTS)} × 5 = {n} — 그 파일을 읽는 항목만 거짓이고 (없으면 1 unreadable) 예외로 끝나지 않는다 "
           f"(옵션 항목이 읽지 않는 것 {' · '.join(p for p in PARTS if p not in READS['options_binding'][1])})")
+    print("  우리가 고른 폭 안의 거짓 — 받아들인다 (인계가 늘어난다). 폭을 넘긴 같은 거짓은 거부한다")
+    for what, base, measure, tell_it, inside, outside, want in WITHIN:
+        true, lie, far = NORMAL[base](), tell_it(inside), tell_it(outside)
+        assert all(v[0] for v in judge(lie, PIN_SMALL).values()) and holds(want, judge(far, PIN_SMALL)), what
+        more = [u for u in lie["RUN_A"]["handoff"]["units"] if u not in true["RUN_A"]["handoff"]["units"]]
+        assert more and measure(true) > measure(lie) > measure(far)
+        print(f"    {base} — {what}: 참 {measure(true):.3f} · {measure(lie):.3f} 으로 적으면 받아들임 (인계 +{len(more)}) · {measure(far):.3f} 으로 적으면 {show(judge(far, PIN_SMALL))}")
+    late = NORMAL["invalid_returned_too_late"]()
+    end, back = late["END_RECORD"]["deadlines"], late["SUPERVISOR_A"][-1]["t_return"]
+    sooner = (0.5, 60.0, 600.0, 6000.0, 26000.0, end["D_clean"] - back - 60.0, end["D_clean"] - back - 0.5)      # 돌아온 바로 뒤 (0.5 s) 까지
+    told = [judge(returned_sooner(by), PIN_SMALL) for by in sooner]
+    assert not any(v["start_match"][0] for v in told)
+    print(f"    invalid_returned_too_late — 마지막 wave 가 돌아온 뒤 {end['t_rec0'] - back:.1f} s 에, 정리 마감을 {end['t_rec0'] - end['D_clean']:.3f} s 넘겨 기록을 시작한 실행: 마감의 몇 초 앞에 시작했다고 적고 나머지를 맞춰 고쳐도 거부한다 — "
+          + " · ".join(f"{by:.1f} s 앞 {v['start_match'][1]} {v['start_match'][2]} ({v['start_match'][3]})" for by, v in zip(sooner, told)))
+    first = next(n for n in range(1, 1281) if not judge(output_of_a_run_left(NORMAL["waves_zero"](), n))["start_match"][0])      # 한 덩어리의 위쪽 끝 (loop_v5.py 의 `BLOCK_MOST`)
+    print(f"    waves_zero — 돌아온 행이 있었는데 wave 를 부른 적이 없다고 적고 산출은 그대로 둔 것: 행 {first - 1} 개 몫까지 받아들임 (인계 +0) · {first} 개부터 {show(judge(output_of_a_run_left(NORMAL['waves_zero'](), first)))}")
     keys = sorted(used)
     left = leave_one_out(tests, keys)
     print(f"C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 {len(keys)} (시작점 {sum(k[0] == 'start_match' for k in keys)} · 옵션 {sum(k[0] != 'start_match' for k in keys)}) 가운데 "
@@ -3879,11 +4567,17 @@ def main():
         same_way = pool.map(both_ways, range(len(tests)), chunksize=4)
     print(f"  앞에서 지난 행과 wave 를 다시 보지 않는 빠른 길과 매번 다시 보는 길 — 같은 결과 {sum(same_way)} / {len(tests)} (까닭과 쓴 확인의 이름까지)")
     assert all(same_way)
-    print("D. 77 unit 전체 크기의 합성 기록과 틀린 판정기")
+    print("D. 77 unit 전체 크기의 기록과 틀린 판정기 — full_20261208 은 2026-12-08 실행의 행과 감시 줄에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 것이다 (그 실행의 반경 1.0 에서 한 점으로 모여 돌려준 점이 비트까지 같은 행은 1e-9 씩 떼어 놓았다)")
     for name, make in FULL.items():
-        got = judge(make(), PIN)
+        rec = make()
+        got = judge(rec, PIN)
         print(tell(name, got))
-        assert all(v[0] for v in got.values()), name
+        assert all(v[0] for v in got.values()) and SHOWS[name](seen_in(rec)), name
+    lie = rebuilt(True, as_it_was=True)
+    got, many = judge(lie, PIN), sorted((copied_ends(rs), sum(r["x"] is not None for r in rs)) for rs in lie["STORE_A"]["phase_a"].values())
+    print(f"  2026-12-08 의 결과를 한 점으로 모인 행까지 그대로 두고 반경 0.1 의 것이라고 적은 기록: {show(got)} — 시작점이 다른데 돌려준 점이 비트까지 같은 행이 unit {len(many)} 모두에 있다: 적은 곳 {many[0][0]} · 많은 곳 {many[-1][0]}, "
+          f"돌아온 행의 {100 * min(n / m for n, m in many):.0f} – {100 * max(n / m for n, m in many):.0f} %")
+    assert holds(S(7, "twin_rows"), got)
     with multiprocessing.get_context("fork").Pool(WORKERS) as pool:
         for (why, *_), (small, full) in zip(WRONG, pool.map(wrong_judge, range(len(WRONG)))):
             print(f"  {why}: 줄인 표의 시험 {len(tests)} 가운데 깨진 것 {small} · 전체 크기에서 거부한 정상 기록 {' · '.join(full)}")
@@ -3893,10 +4587,6 @@ def main():
     same_files = [n for n in PARTS if canon(got[n]) == canon(real[n])]
     print(f"  같은 기록 {len(same_files)} / {len(PARTS)}: {' · '.join(same_files)}")
     assert len(same_files) == len(PARTS)
-    print("F. 같은 실행의 행에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 기록")
-    got = judge(rebuilt(True), PIN)
-    print(tell("2026-12-08", got))
-    assert all(v[0] for v in got.values())
 
 
 if __name__ == "__main__":

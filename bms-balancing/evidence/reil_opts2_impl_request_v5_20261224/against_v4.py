@@ -38,10 +38,12 @@ def one(case):
         fn(rec)
     except (KeyError, IndexError, AssertionError, StopIteration, TypeError, AttributeError, ValueError) as e:
         return "넣을 수 없음", f"바탕 {base} 에 그 자리가 없다 ({e.__class__.__name__})"
-    pin = rec.pop("pin", V4.PIN_SMALL)
-    if all(V4.eq(rec[k], v) for k, v in pickle.loads(before).items()):
+    pin, was = rec.pop("pin", V4.PIN_SMALL), pickle.loads(before)
+    rec["mat"] = {k: rec["mat"].get(k, v) for k, v in was["mat"].items()}  # 재료의 칸은 v4 의 것이다 — 이 판의 도우미가 다시 지으면 파일의 크기를 다른 이름으로 담는다
+    if all(V4.eq(rec[k], v) for k, v in was.items()):
         return "넣을 수 없음", f"바탕 {base} 가 바뀌지 않는다"
     got = V4.judge(rec, pin)
+    assert not any(name == "unreadable" for _, _, name, *_ in got.values()), (name, got)
     return ("받아들임", "") if all(v[0] for v in got.values()) else ("거부", V4.show(got))
 
 

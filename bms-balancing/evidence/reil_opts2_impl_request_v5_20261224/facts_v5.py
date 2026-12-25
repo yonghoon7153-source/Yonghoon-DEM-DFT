@@ -6,9 +6,14 @@ copies_v5.py 가 기계로 뽑아 따로 본다. 여기는 한 사실이 곳마�
       자리를 A → B · B → A 로 하나씩, 여럿씩 바꾼다. 모두 바꾸면 B 가 되므로 받아들인다 — 이 기록만으로는 알 수 없는 것이다.
   나. 고정한 사실 — 맞는 값이 하나뿐이다. 그 값이 적힌 자리를 하나씩, 여럿씩, 그리고 모두 함께 바꾼다. 모두 바꿔도 거부해야 한다.
   다. 목록이 빠짐없는가 — 칸 표 (FIELD_TABLE_v5.json) 에서 한 칸만 바꿔도 거부되는 칸은 모두 위의 어느 사실이나 사본 표 (COPIES_v5.json) 에 들어야 한다.
-  라. 한 사실로 적은 자리들 가운데 따로 바뀔 수 있는 조각이 있는가 — 가 · 나 의 '여럿씩' 은 묶음과 뽑기라 조각을 놓칠 수 있다. 깨진 확인을 따라가며 찾는다 (따로 돌린다).
+  라. 한 사실로 적은 자리들 가운데 따로 바뀔 수 있는 조각이 있는가 — 가 · 나 의 '여럿씩' 은 묶음과 뽑기라 조각을 놓칠 수 있다. 깨진 확인을 따라가며 찾고, 다른 줄의 자리와 겹치는 것만도 바꿔 본다
+      (한 줄에 다른 사실이 통째로 들어 있으면 거기서 드러난다). 따로 돌린다.
+      산출의 크기를 적은 칸만 바뀐 것은 조각으로 세지 않고 따로 적는다 — 그 폴더에 실행 전부터 있던 것이 얼마였는지는 기록에 없다.
+  마. 맞춘 칸에 그 사실의 자국이 남는가 — 가 의 두 기록은 그 사실이 아닌 관측을 같은 값으로 맞춘 것이라, 맞춘 칸이 사실은 그 사실을 말하는 칸이면 가 에서 보이지 않는다. 맞추기 전의 두 기록에서
+      이야기는 한쪽 것으로 적고 맞추는 칸에만 다른 쪽에서 본 값을 남긴다 — 이름 하나씩 · 끝난 뒤의 시각을 모두 · 그 짝에서만 맞춘 칸을 모두 · 맞추는 칸을 모두, 두 방향으로. 받아들인 칸은 이름마다
+      까닭 (WHY) 이 있어야 한다.
 
-usage (저장소 뿌리에서): python3 -I -B …/facts_v5.py [--write] [가 | 나 | 다] · python3 -I -B …/facts_v5.py --pieces (라)"""
+usage (저장소 뿌리에서): python3 -I -B …/facts_v5.py [--write] [가 | 나 | 다 | 마] · python3 -I -B …/facts_v5.py --pieces (라)"""
 import functools
 import gc
 import importlib.util
@@ -88,13 +93,36 @@ def judged(rec, pin):
 
 # ================================================================ 2. 갈리는 사실 — (이름, A, B). 두 기록은 그 사실만 다르다
 PAIRS = []
-CLOCKS = ("t0_utc", "start_utc", "end_utc", "utc")                      # 벽시계의 글 — 실행의 길이를 따라 달라지지만 다른 시계라 이 기록의 시각과 견줄 수 없다
-OUTSIDE = ("wait_s", "child_maxrss_kib")                                # launcher 가 밖에서 잰 시간과 메모리 — 이 기록과는 폭 안에서만 견준다
-AFTERWARDS = ("t_return", "t_rec0", "final_snapshot")                   # 할 일이 끝난 뒤에 적는 시각 — 더 늦을 수 있다
-PREPARED = ("prepare_elapsed_s",)                                      # 준비에 걸린 시간 — 더 짧을 수 있다
-
-
-END_SIZE = "stderr_bytes_at_end"                                       # 끝에서 잰 stderr 의 크기 — 하던 작업의 글이 들었는지는 어디에도 적히지 않아 판정기도 폭 안에서만 견준다 (13 output_size). 멈춘 wave 뒤에 다시 잰 크기 (p6) 도 같다
+CLOCKS = ("t0_utc", "start_utc", "end_utc", "utc")
+OUTSIDE = ("wait_s", "child_maxrss_kib")
+AFTERWARDS = ("t_return", "t_rec0", "final_snapshot")
+PREPARED = ("prepare_elapsed_s",)
+END_SIZE = ("stderr_bytes_at_end", "stderr_bytes")                      # 실행기가 끝에서 잰 stderr 의 크기 · 판정기가 잰 그 파일의 크기 (`mat`)
+ROUNDS = ("ticks", "n_calls", "rss", "rss_samples")                    # 감시가 몇 바퀴를 돌았는가 — 멈춘 까닭과 따로 정해지는 사실이다 (따로 한 줄을 둔다)
+STOPPED_AT = ("t_stop", "elapsed_s")                                   # 멈춘 시각과 거기서 나온 중단 행의 지난 시간 — 멈춘 까닭과 따로 정해지는 사실이다 (따로 한 줄을 둔다)
+CLUES = ("origin", "message", "traceback")
+# 맞춘 칸에 다른 쪽의 값이 남아도 받아들이는 까닭 — 이름마다 하나 (마 가 이 목록 밖의 이름을 받아들이면 멈춘다)
+WHY = {
+    **dict.fromkeys(CLOCKS, "벽시계의 글 — 실행 도중에 맞춰질 수 있는 다른 시계라 이 기록의 시각과 견주지 않는다"),
+    **dict.fromkeys(AFTERWARDS, "할 일이 끝난 뒤에 적는 시각 — 더 늦을 수 있어 폭 안에서만 견준다"),
+    "prepare_elapsed_s": "준비에 걸린 시간 — 측정을 시작한 시각과 1 s 안에서만 견준다",
+    "wait_s": "launcher 가 밖에서 잰 시간 — 자식을 띄우고 끝내는 데 드는 폭 안에서만 견준다",
+    "child_maxrss_kib": "launcher 가 밖에서 잰 메모리 — 표본 사이에 더 컸을 수 있다",
+    **dict.fromkeys(END_SIZE, "끝에서 잰 stderr 의 크기 — 덩어리의 크기를 몇 바이트 안에서만 알아 행 하나의 차이는 말하지 못한다 (그 차이는 wave 안의 표본과 뒤에 다시 잰 크기가 말한다). 실제 파일의 크기는 그 값과 맞아야 한다"),
+    **dict.fromkeys(ROUNDS, "감시가 언제 몇 바퀴를 돌았는가 — 그 사실과 따로 정해진다"),
+    "disk": "같은 바퀴의 표본을 언제 쟀는가 — 그 사실과 따로 정해진다",
+    "closed_at": "끝 통지를 읽은 tick 의 시각 — 끝난 시각과 따로 한 줄을 둔다",
+    **dict.fromkeys(("t_end", "wall", "last_end_rel", "span_s"), "마지막 작업이 끝난 시각과 걸린 시간 — 그 통지를 읽은 때와 따로 한 줄을 둔다"),
+    "t_stop": "멈춘 시각 — 마지막 표본 뒤라는 것과 폭만 정해진다. 중단 행의 지난 시간과 함께 움직이고, 따로 한 줄을 둔다",
+    "elapsed_s": "중단 행의 지난 시간 — 멈춘 시각에서 시작한 시각을 뺀 것이라 그것과 함께 움직인다. 따로 한 줄을 둔다",
+    "worker_end": "작업자가 끝난 시각 — 마지막 작업보다 뒤라는 것과 폭만 정해진다. 멈춘 뒤에 끝난 작업자의 통지는 있기도 없기도 하다",
+    "worker_deadline": "작업자가 마감을 보았다는 통지 — 멈춘 뒤의 통지는 있기도 없기도 하다",
+    "cpu": "프로세스 시간 — 걸린 시간보다 길 수 없다는 것만 정해진다",
+    "exitcodes": "종료 코드는 멈추거나 남은 수를 센 뒤에 읽는다 — 그 사이에 끝나거나 죽을 수 있다",
+    "structural": "멈춘 뒤에 비운 통지에도 작업자의 예외가 있을 수 있다. 오류가 난 때는 멈추기 앞일 수도 바로 뒤일 수도 있다",
+    "run_files": "launcher 의 파일 목록은 나중에 센 것이다 — 그 사이에 없어졌을 수 있다",
+    **dict.fromkeys(CLUES, "오류가 지나온 자리에 목적함수가 있으면 평가한 것이지만, 없다고 평가하지 않은 것은 아니다"),
+}
 
 
 def pair(name, a, b, same=(), back=(), own=()):
@@ -110,14 +138,16 @@ def evened(rule, x, y):
     return {"A": x, "B": y}[rule] if rule in "AB" else min(x, y) if rule == "짧은 쪽" else max(x, y)
 
 
-def waits_apart(recs, rules):
-    """launcher 가 기다린 시간이 그 사실 자체인가 — 한쪽만 시간을 넘겼거나, 실행이 끝난 때가 그 사실이고 폭보다 더 다르다."""
+def far_apart(name, x, y, recs, rules):
+    """맞추는 이름이어도 그 사실을 말하는 칸인가 — 돌아온 시각이 끝내지 못한 작업자 하나를 기다리는 시간보다 더 다르다 (멈춘 때가 크게 다른 두 실행이다). launcher 가 기다린 시간은 한쪽만 시간을 넘겼거나,
+    실행이 끝난 때가 그 사실이고 폭보다 더 다르다."""
+    if name == "t_return":
+        return abs(x - y) >= J.LOOP.GRACE
     (a, b) = (r["META"]["child"] for r in recs)
-    return a["timed_out"] is not b["timed_out"] or rules["final_snapshot"] is None and abs(a["wait_s"] - b["wait_s"]) >= J.LEFT_OVER_S - 10.0
+    return name == "wait_s" and (a["timed_out"] is not b["timed_out"] or rules["final_snapshot"] is None and abs(a["wait_s"] - b["wait_s"]) >= J.LEFT_OVER_S - 10.0)
 
 
 RHO2 = 1200                                                            # 마지막 ρ wave 의 한 작업
-ROUNDS = ("ticks", "n_calls", "rss", "rss_samples")                    # 감시가 몇 바퀴를 돌았는가 — 멈춘 까닭과 따로 정해지는 사실이다 (따로 한 줄을 둔다)
 OVER = (J.LIMITS["rss"] + 4096, 0.00031, None)                         # 상한을 넘은 메모리 표본
 
 
@@ -159,7 +189,7 @@ def where(rec, test, only_files=J.PARTS):
     return out
 
 
-# ---------------------------------------------------------------- 멈춘 까닭 — 까닭이 다르면 멈춘 시각도 조금 다르다. 두 실행이 끝만 다르게, 마감의 바로 앞 (또는 같은 바퀴) 에 놓는다
+# ---------------------------------------------------------------- 멈춘 까닭 — 두 실행이 끝만 다르게, 마감의 바로 앞 (또는 같은 바퀴) 에 놓는다. 까닭이 다르면 멈춘 시각도 조금 다르다: 한쪽의 시각이 두 까닭에 다 맞으면 그것으로 맞춘다
 def at_the_end(cause, key="rss", back=1, early=0.00001):
     """마감에 멈출 실행에서 그 표본을 재던 (끝에서 back 째) 때에 일어난 일."""
     def f(s):
@@ -168,9 +198,9 @@ def at_the_end(cause, key="rss", back=1, early=0.00001):
     return f
 
 
-def cause(name, stop, same=(), back=(), **kw):
-    """중지의 까닭 하나와 측정 마감."""
-    pair(f"중지의 까닭 — {name}인가, 마감인가", lambda: J.halt(stop, rest=J.SHORT, **kw), lambda: J.halt(rest=J.SHORT), same, back)
+def cause(name, stop, same=STOPPED_AT, back=(), **both):
+    """중지의 까닭 하나와 측정 마감. both = 두 실행에 다 있는 것."""
+    pair(f"중지의 까닭 — {name}인가, 마감인가", lambda: J.halt(stop, rest=J.SHORT, **both), lambda: J.halt(rest=J.SHORT, afterwards=True, **both), same, back)
 
 
 def beaten(happens):
@@ -181,8 +211,8 @@ def beaten(happens):
     return f
 
 
-def rival(name, a, b, **even):
-    pair(f"중지의 까닭 — {name}인가, 같은 바퀴의 메모리 상한인가", a, b, **even)
+def rival(name, a, b, same=STOPPED_AT, **even):
+    pair(f"중지의 까닭 — {name}인가, 같은 바퀴의 메모리 상한인가", a, b, same, **even)
 
 
 def sample(key, value, first=False):
@@ -198,11 +228,6 @@ def edge_during(key):
     return f
 
 
-def finishes_after(happens, w):
-    """다른 까닭으로 멈춘 바로 뒤에 작업자 w 의 작업이 끝난다."""
-    return lambda s: dict(happens(s), until={s.busy[w]: s.run(happens(s))[1] + 0.00003})
-
-
 def with_(happens, **more):
     return lambda s: dict(happens(s), **more)
 
@@ -216,73 +241,81 @@ def ends_later(dt):
 
 
 cause("메모리 상한", at_the_end(J.memory))
-cause("디스크 한도 (실행 무효)", at_the_end(J.disk, "disk"))
+cause("디스크 한도 (실행 무효)", at_the_end(J.disk, "disk"), back=ROUNDS)
 cause("메모리 표본의 예외", at_the_end(J.failed_sample))
-cause("메모리의 첫 표본 지연", sample("rss", (880000000, 5.3172, None), first=True))
-cause("메모리의 늦은 성공 표본", at_the_end(J.late_sample))
+cause("메모리의 첫 표본 지연", sample("rss", (880000000, 5.3172, None), first=True), ())       # 처음에 멈춘 실행이라 시각도 그 까닭의 것이다
+cause("메모리의 늦은 성공 표본", at_the_end(J.late_sample), (), STOPPED_AT)
 cause("디스크 표본을 재는 동안의 메모리 공백", at_the_end(J.slow_disk, "disk", 2))
-cause("디스크 표본의 예외", at_the_end(sample("disk", (None, 0.00071, "OSError: 합성")), "disk"))
-cause("디스크의 첫 표본 지연", sample("disk", (J.LOOP.AS_IT_IS, 15.3172, None), first=True))
-cause("디스크의 늦은 성공 표본", at_the_end(sample("disk", (J.LOOP.AS_IT_IS, 15.3172, None)), "disk"), back=ROUNDS)
-cause("작업의 구조 오류", at_the_end(J.nothing_else), partials={J.PT: 3}, back=("n_eval_observed",))      # 감시가 그때까지 본 평가 수
+cause("디스크 표본의 예외", at_the_end(sample("disk", (None, 0.00071, "OSError: 합성")), "disk"), back=ROUNDS)
+cause("디스크의 첫 표본 지연", sample("disk", (J.LOOP.AS_IT_IS, 15.3172, None), first=True), ())
+cause("디스크의 늦은 성공 표본", at_the_end(sample("disk", (J.LOOP.AS_IT_IS, 15.3172, None)), "disk"), (), ROUNDS)      # 표본 하나가 15 s 걸려, 멈춘 시각도 그 까닭의 것이다
+cause("작업의 구조 오류", at_the_end(J.nothing_else), back=("structural",), partials={J.PT: 3})      # 오류는 두 실행에 다 있다 — 마감에 멈춘 실행은 멈춘 뒤에 비운 통지에서 읽는다
 cause("작업자 자체의 예외", at_the_end(J.worker_broke, early=0.4), back=("structural", *ROUNDS))   # 마감에 멈춘 뒤에 비운 통지에도 작업자의 예외가 있을 수 있다
 cause("작업자의 비정상 종료", at_the_end(J.worker_died, early=0.4), back=("exitcodes", *ROUNDS))    # 종료 코드는 멈춘 뒤에 읽는다 — 마감에 멈춘 뒤 죽은 작업자도 같은 코드를 남긴다
 cause("비용 규칙 안의 예외 (실행 무효)", at_the_end(J.rule_error))
-cause("비용 규칙이 던진 예외 (우리 구조 오류)", at_the_end(J.rule_raised), same=("n_calls", "ticks"))        # 예외가 난 호출의 tick 은 남기도 안 남기도 한다
+cause("비용 규칙이 던진 예외 (우리 구조 오류)", at_the_end(J.rule_raised), ("n_calls", "ticks", *STOPPED_AT))        # 예외가 난 호출의 tick 은 남기도 안 남기도 한다
 rival("비용 투영", lambda: J.folder(J.AFTER1, happens={2: J.slow_evaluations}), lambda: J.folder(J.AFTER1, happens={2: beaten(J.slow_evaluations)}))
-rival("비용 표본의 형식 오류 (실행 무효)", lambda: J.read_back(J.folder(J.AFTER1, tweak=J.no_wall)), lambda: J.read_back(J.folder(J.AFTER1, tweak=J.no_wall, happens={2: beaten(J.nothing_else)})))
+rival("비용 표본의 형식 오류 (실행 무효)", lambda: J.read_back(J.folder(J.AFTER1, tweak=J.no_wall)), lambda: J.read_back(J.folder(J.AFTER1, tweak=J.no_wall, happens={2: beaten(J.nothing_else)})), (), back=STOPPED_AT)
 rival("진행 중인 unit 의 900 s 초과", J.halt, lambda: J.halt(beaten(J.nothing_else)))
 rival("다 끝난 unit 의 900 s 초과 (완료 하한)", lambda: J.folder(J.ALL_RHO, happens={0: J.just_over}), lambda: J.folder(J.ALL_RHO, happens={0: beaten(J.just_over)}), same=("t_stop",))      # 중단 행이 없으면 멈춘 시각은 마지막 표본 뒤라는 것만 정해진다
-rival("다 끝난 unit 의 900 s 미확인 (완료 관측 지연)", lambda: J.folder(J.ALL_RHO, happens={0: J.seen_too_late}), lambda: J.folder(J.ALL_RHO, happens={0: beaten(J.seen_too_late)}), back=("t_stop",))
+rival("다 끝난 unit 의 900 s 미확인 (완료 관측 지연)", lambda: J.folder(J.ALL_RHO, happens={0: J.seen_too_late}), lambda: J.folder(J.ALL_RHO, happens={0: beaten(J.seen_too_late)}), (), back=("t_stop",))
 for key, name in (("rss", "메모리"), ("disk", "디스크")):
     pair(f"마감을 {name} 표본 뒤에 보았는가, 한 바퀴의 처음에 보았는가", lambda key=key: J.halt(at_the_end(edge_during(key), key), rest=J.SHORT), lambda: J.halt(rest=J.SHORT),
-         same=(key,), back=ROUNDS if key == "disk" else ())             # 마감을 다시 본 시각은 표본의 끝보다 뒤지만 적히지 않는다 — 표본의 끝이 마감 앞이어도 맞다
+         same=(key, *STOPPED_AT), back=ROUNDS if key == "disk" else ())     # 마감을 다시 본 시각은 표본의 끝보다 뒤지만 적히지 않는다 — 표본의 끝이 마감 앞이어도 맞다
 pair("멈춘 시각 (중단 행의 지난 시간)", lambda: J.halt(J.memory), lambda: J.halt(sample("rss", OVER[:1] + (0.00071, None))), back=("rss",))
 # ---------------------------------------------------------------- 작업과 unit 이 어디까지 갔는가
-pair("마지막 wave 를 불렀는가", lambda: J.folder(uncalled=True), lambda: J.folder(rest=61.0082, happens={3: J.never_ready}), back=(END_SIZE,))
-pair("wave 를 하나라도 불렀는가", J.NORMAL["waves_zero"], J.folder, same=(END_SIZE,))
-pair("부른 wave 가 시작했는가", lambda: J.folder(J.AFTER1, rest=61.0082, happens={2: J.never_ready}), lambda: J.halt(done_first=0, rest=61.0082), same=("t_stop", "p6", END_SIZE))
+pair("마지막 wave 를 불렀는가", lambda: J.folder(uncalled=True), lambda: J.folder(rest=61.0082, happens={3: J.never_ready}))
+pair("wave 를 하나라도 불렀는가", J.NORMAL["waves_zero"], J.folder, own=("t_rec0", "final_snapshot", "prepare_elapsed_s"))      # 준비가 마감 (900 s) 을 넘긴 실행이라 준비에 걸린 시간과 끝난 때도 그 사실이다
+pair("부른 wave 가 시작했는가", lambda: J.folder(J.AFTER1, rest=61.0082, happens={2: J.never_ready}), lambda: J.halt(done_first=0, rest=61.0082), same=("t_stop",))
 pair("작업의 시작 통지가 왔는가", lambda: J.halt(J.memory), lambda: J.halt(with_(J.memory, late={1032: 1e6})), same=ROUNDS)
-pair("작업이 끝났는가 (멈춘 바로 뒤)", lambda: J.halt(J.memory), lambda: J.halt(J.one_finishes_after(J.memory)), same=("rss", "p6", END_SIZE))
-pair("작업 넷이 마감 바로 뒤에 끝났는가", lambda: J.halt(rest=J.SHORT), lambda: J.halt(J.all_see_the_deadline, rest=J.SHORT), same=("p6", END_SIZE), back=("worker_deadline", "worker_end", "t_stop"))   # 끝난 뒤의 통지는 강제로 끝나기 앞이면 있고 뒤면 없다
-pair("unit 이 다 끝났는가 (마지막 작업 하나)", lambda: J.halt(J.memory, done_first=(32, 32, 32, 31)), lambda: J.halt(finishes_after(J.memory, 3), done_first=(32, 32, 32, 31)), same=("rss", "p6", END_SIZE))
+# 멈춘 바로 뒤에 끝난 것 — 두 실행은 끝내라는 신호가 그 작업의 완료 앞에 닿았는가 뒤에 닿았는가만 다르다. 멈춘 뒤에 끝난 작업자의 통지는 있기도 없기도 하다
+pair("작업이 끝났는가 (멈춘 바로 뒤)", lambda: J.halt(J.one_finishes_after(J.memory, wait=0.0002)), lambda: J.halt(J.one_finishes_after(J.memory)), back=("worker_end",))
+pair("작업 넷이 마감 바로 뒤에 끝났는가", lambda: J.halt(rest=J.SHORT), lambda: J.halt(J.all_see_the_deadline, rest=J.SHORT), same=END_SIZE, back=("worker_deadline", "worker_end", "t_stop"))   # 끝난 뒤의 통지는 강제로 끝나기 앞이면 있고 뒤면 없다
+pair("unit 이 다 끝났는가 (마지막 작업 하나)", *(lambda t=t: J.halt(J.one_finishes_after(J.memory, 3, t), done_first=(32, 32, 32, 31)) for t in (0.0002, 0.0009)), back=("worker_end",))
 pair("unit 이 900 s 를 넘겼는가 (마지막 작업이 마감 앞에 끝났는가)", lambda: J.folder(rest=900.0231, wall=J.quick, happens={3: lambda s: J.last_task_ends(s, -0.0002)}),
-     lambda: J.folder(rest=900.0231, wall=J.quick, happens={3: J.ends_with_the_deadline}), back=("rss",))
+     lambda: J.folder(rest=900.0231, wall=J.quick, happens={3: J.ends_with_the_deadline}), STOPPED_AT, back=("rss",))
 pair("부분 기록을 돌려받았는가", lambda: J.halt(partials={1029: 3, 1030: 1}), lambda: J.halt(partials={1029: 3}))
 # 첫 평가를 했는가 — 오류가 지나온 자리와 경고는 한쪽으로만 말한다 (`fun` 이 있으면 불린 것이지만, 없다고 안 불린 것은 아니다). 그 한쪽은 거부 경우 셋이 따로 본다
-CLUES = ("origin", "message", "traceback", *J.WARN, "WARNINGS")
-pair("부분 기록이 첫 평가를 했는가", J.NORMAL["first_notice_failed"], lambda: J.halt(partials={J.PT: 0}), CLUES)
+pair("부분 기록이 첫 평가를 했는가", J.NORMAL["first_notice_failed"], lambda: J.halt(partials={J.PT: 0}), ("traceback",))
 # ---------------------------------------------------------------- 완료 행 하나
 pair("완료 행이 첫 평가를 했는가", lambda: J.folder(tweak=one(140, lambda r: J.solver_error(r, 6))), lambda: J.folder(tweak=one(140, lambda r: J.solver_error(r, 0))), CLUES)
-pair("완료 행이 오류로 끝났는가", J.folder, lambda: J.folder(tweak=one(140, lambda r: J.solver_error(r, r["n_eval"]))), ("workers", "worker_end", "t_stop", "p6"), back=(END_SIZE,))   # 오류로 끝난 작업은 통지가 하나 적어 뒤의 시각이 조금씩 달라진다
-pair("완료 행이 수렴했는가, 평가 수를 다 썼는가", J.folder, lambda: J.folder(tweak=one(12, J.out_of_budget)), (*J.WARN, "WARNINGS"))
-pair("완료 행의 평가 수", J.folder, lambda: J.folder(tweak=one(140, lambda r: r.update(n_eval=70, nfev=70))))
+pair("완료 행이 오류로 끝났는가", J.folder, lambda: J.folder(tweak=one(RHO2, lambda r: J.solver_error(r, r["n_eval"]))), ("worker_end", "t_stop"), back=END_SIZE)   # 오류로 끝난 작업은 통지가 하나 적어 뒤의 시각이 조금씩 달라진다 — 그래서 마지막 wave 의 행이다 (앞의 것이면 그 뒤 wave 의 시작 시각까지 달라진다)
+pair("완료 행이 수렴했는가, 평가 수를 다 썼는가", lambda: J.folder(tweak=one(12, lambda r: r.update(J.heard(J.MAXFEV), n_eval=J.MAXFEV, nfev=J.MAXFEV, nit=J.LONG))), lambda: J.folder(tweak=one(12, J.out_of_budget)))      # 평가 수와 반복 수는 두 실행이 같다 — 마지막 평가에서 수렴했거나, 한 번 더 부르려다 멈췄다
+pair("완료 행의 평가 수", J.folder, lambda: J.folder(tweak=one(140, lambda r: r.update(J.heard(70), n_eval=70, nfev=70))))
 pair("완료 행의 점이 허용 안인가 (증인인가)", lambda: J.folder(tweak=one(140, J.out_of_budget)), lambda: J.folder(tweak=one(140, J.over_the_gap)))
-pair("완료 행의 값이 유한한가", lambda: J.folder(tweak=one(140, J.out_of_budget)), lambda: J.folder(tweak=one(140, J.no_value)))
-LABELS = ("n_out_PE", "n_out_NE")                                      # 외삽 라벨은 다시 계산이 된 행에서도 '미확인' 일 수 있다 (reil_c5_pilot.py:264)
-pair("완료 행의 점이 유한한가", lambda: J.folder(tweak=one(140, J.no_value)), lambda: J.folder(tweak=one(140, lambda r: J.no_value(r, True))), LABELS)
-pair("완료 행을 다시 계산했는가", J.folder, lambda: J.folder(tweak=one(140, J.not_reevaluated)), LABELS)
-pair("완료 행의 다시 계산한 값 (분모가 아닌 행)", J.folder, lambda: J.folder(tweak=valued(140, 5.0)))
+pair("완료 행의 값이 유한한가", lambda: J.folder(tweak=one(140, lambda r: (J.out_of_budget(r), J.at_point(r, [r["x"][0] + 1e-3, *r["x"][1:]])))), lambda: J.folder(tweak=one(140, J.no_value)))
+pair("완료 행의 다시 계산한 값 (분모가 아닌 행)", J.folder, lambda: J.folder(tweak=valued(396, 5.0)))      # 같은 점을 돌려준 행이 없는 것 — 있으면 아래의 짝이다
 pair("ρ 의 분모의 값", J.folder, lambda: J.folder(tweak=valued(256, 1.5)))
 pair("ρ 행의 값", J.folder, lambda: J.folder(tweak=one(RHO2, better_rho)))
 pair("ρ 행의 두 성분 가운데 값을 정하지 않은 쪽", J.folder, lambda: J.folder(tweak=one(RHO2, lower_part)))
-pair("ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가)", lambda: J.folder(tweak=only(lambda r: r["unit"] == "J_D|A0|2" and r["run_id"], lambda r: J.solver_error(r, 6))),
+pair("ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가)", lambda: J.folder(tweak=only(lambda r: r["unit"] == "J_D|A0|2" and r["run_id"], lambda r: J.solver_error(r, 12))),
      lambda: J.folder({"rho|A0|2": J.PRE}, tweak=J.no_witness(2)))
-pair("완료 행의 경고", J.folder, lambda: J.folder(tweak=one(140, lambda r: r.update(warnings=["합성"], warnings_n_total=9, warnings_n_distinct=1, warnings_distinct_exact=False, warnings_n_truncated=2))),
-     ("warnings_n_distinct",))
+# 여러 행이 함께 말하는 것 — 최적화기의 처음 아홉 평가는 시작점과 상자만 보고 (cobyqa/models.py:22–91), util 은 같은 자료의 같은 점에서 같은 것을 낸다
+pair("처음 아홉 평가 안에서 오류가 났는가 (자료 행 · 상자 · run 이 같은 행 셋)", lambda: J.folder(tweak=only(lambda r: r["region"] == "A0" and r["row"] == 1 and r["run_id"] == 7, lambda r: J.solver_error(r, 12))),
+     lambda: J.folder(tweak=J.failed_early_together))
+pair("완료 행의 오류가 난 곳 — util 인가, 최적화기 자신인가", *(lambda e=e: J.folder(tweak=one(140, lambda r: (J.solver_error(r, 12), r["error"].update(e)))) for e in ({}, {"origin": "optimizer", "traceback": list(J.IN_THE_OPTIMIZER)})))
+pair("멈춘 오류가 난 곳 — 우리 코드인가, util 인가", J.NORMAL["stopped"], J.NORMAL["stopped_in_util"])
+pair("최적화기가 목적함수를 불렀는가 (상자 · run 이 같은 모든 행)", lambda: J.folder(tweak=only(lambda r: r["region"] == "A0" and r["run_id"] == 7, lambda r: J.solver_error(r, 12))), J.NORMAL["no_call_row"], CLUES)
+pair("같은 점을 돌려준 두 행의 값", *(lambda v=v: J.folder(tweak=only(lambda r: r["task_id"] in (391, 392), lambda r: (J.at_point(r, [J.SHAPE["one"]["x"][0] + 5e-4, *r["x"][1:]]), r.update(value=v, fun=v)))) for v in (5.0, 6.0)))
+pair("완료 행의 경고 (한 번 난 다른 경고)", J.folder, lambda: J.folder(tweak=one(140, lambda r: r.update(warnings=[*r["warnings"], "합성"], warnings_n_total=r["warnings_n_total"] + 1, warnings_n_distinct=r["warnings_n_distinct"] + 1))))
+pair("경고의 글을 240 B 에서 잘랐는가 (남은 글은 같다)", *(lambda cut=cut: J.folder(tweak=one(140, lambda r: r.update(warnings=[*r["warnings"], "하" * 80], warnings_n_total=r["warnings_n_total"] + 1,
+                                                                                    warnings_n_distinct=r["warnings_n_distinct"] + 1, warnings_n_truncated=cut, warnings_distinct_exact=not cut))) for cut in (0, 1)))
+pair("멈추면서 큐를 끝까지 비웠는가", lambda: J.halt(J.memory), lambda: J.halt(J.broken_queue))
 pair("마지막 작업의 끝 시각과 걸린 시간", J.folder, lambda: J.folder(happens={3: ends_later(0.0007)}), ("t_stop", "cpu", "worker_end", "closed_at", "ticks", "rss"))
 pair("unit 을 닫은 tick 의 시각 (끝 통지를 읽은 때)", J.folder, lambda: J.folder(happens={3: ends_later(0.0007)}), ("t_stop", "cpu"), back=("t_end", "wall", "last_end_rel", "span_s", "worker_end"))
 # ---------------------------------------------------------------- 사후 검사와 실행의 유효성
 pair("행의 시각이 맞는가 (P4)", J.folder, lambda: J.folder(tweak=one(RHO2, lambda r: r.update(wall=0.5))))
 pair("작업자가 남았는가 (P1)", J.folder, lambda: J.folder(happens={3: J.leftover_process}), back=("exitcodes",))   # 남은 수를 센 뒤에 종료 코드를 읽는다 — 그 사이에 끝났을 수 있다
-pair("wave 뒤에 다시 잰 용량이 상한 안인가 (P6)", J.folder, lambda: J.folder(p6={4: {"new": J.LIMITS["disk_new"] + 1, "free": J.P6["free"]}}))
-pair("정리 마감 안에 돌아왔는가 (D_clean)", lambda: J.folder(dl=dict(J.deadlines(), t_rec0=J.deadlines()["D_clean"] - 3.7204)), J.NORMAL["invalid_returned_too_late"], own=("t_return", "t_rec0"))
+pair("wave 뒤에 다시 잰 여유가 하한 위인가 (P6)", J.folder, lambda: J.folder(p6={4: lambda p6, new: dict(p6, new=new, free=J.LIMITS["disk_free"] - 4096)}))
+# 산출의 크기가 상한을 1 바이트 넘었는가 — 두 실행은 행과 무관한 글 1 바이트가 재기 바로 앞에 적혔는가 바로 뒤에 적혔는가만 다르다 (그 뒤에 잰 것은 모두 같다)
+pair("산출 용량이 상한 안인가 — wave 뒤에 다시 잰 것 (P6)", lambda: J.filled((4, "p6"), 0, words={4: (0, 1)}), lambda: J.filled((4, "p6"), 1, words={4: (1, 0)}))
+pair("산출 용량이 상한 안인가 — 끝 기록을 쓰기 전", *(lambda w=w: J.filled("before", 1, odd={"words": w}) for w in ((0, 1, 0), (1, 0, 0))), same=("stderr_bytes",))      # 그 1 바이트는 어느 쪽이든 끝내 파일에 들어 있다
+pair("산출 용량이 상한 안인가 — 끝 기록을 쓴 뒤", lambda: J.filled("after", 0, odd={"words": (0, 0, 1)}), lambda: J.filled("after", 1, odd={"words": (0, 1, 0)}))
+pair("산출 용량이 상한 안인가 — launcher 의 확인", lambda: J.filled("check4", 0), lambda: J.filled("check4", 1, odd={"words": (0, 0, 1)}), back=("stderr_bytes",))      # 그 1 바이트는 증거 폴더의 다른 파일에 적혔을 수도 있다
+pair("정리 마감 안에 돌아왔는가 (D_clean)", J.folder, J.NORMAL["invalid_returned_too_late"], own=("t_return", "t_rec0", "final_snapshot"))      # 인계한 실행에서는 마지막 wave 가 돌아온 뒤 60 s 안에 다 쓴다 — 마감을 넘긴 실행은 그보다 훨씬 늦다
 pair("끝에서 입력이 달라졌는가", J.folder, J.NORMAL["invalid_input_changed_at_the_end"])
 pair("run/ 에 모르는 파일이 있는가", J.folder, lambda: J.folder(odd={"stray": "memo.txt"}), back=("run_files",))   # launcher 의 목록은 나중의 것이다 — 그 사이에 없어졌을 수 있다
-pair("끝 기록을 쓰기 전에 잰 산출 용량이 상한 안인가", J.folder, lambda: J.folder(odd={"bytes": J.LIMITS["disk_new"] + 1}), back=("check4", "check4_ok"))      # launcher 의 확인도 나중의 것이다
-pair("끝 기록을 쓴 뒤에 잰 산출 용량이 상한 안인가", J.folder, J.NORMAL["invalid_too_large_after_the_end_record"], back=("check4", "check4_ok"))
 pair("끝 기록을 기록 한도 안에 다 썼는가", J.folder, J.NORMAL["invalid_too_late_after_the_end_record"], own=("final_snapshot",))
-pair("launcher 의 용량 확인이 통과했는가", J.folder, J.NORMAL["launcher_size_check_failed"])
 pair("launcher 의 사후 대조가 통과했는가", J.folder, J.NORMAL["launcher_postcheck_failed"])
 pair("launcher 자신의 오류가 없는가", J.folder, lambda: J.changed_after(J.folder(), J.launcher_error))
 # ---------------------------------------------------------------- 시각과 표본 — 이 기록만으로는 맞는 값을 알 수 없는 것
@@ -309,7 +342,7 @@ def rewritten(test, fn):
     return lambda: J.changed_after(J.folder(), change)
 
 
-def one_sample(key, i, j, dv):
+def one_sample(key, i, j, dv, base=J.folder):
     """둘째 wave 의 표본 하나의 값 — 요약 두 곳까지. i = 요약에 쓰이는 것을 고르는 함수."""
     def change(rec):
         xs = rec["SUPERVISOR_A"][1]["samples"][key]
@@ -319,7 +352,7 @@ def one_sample(key, i, j, dv):
         else:
             x["value"][j] += dv
         J.sums(rec, 1)
-    return lambda: J.changed_after(J.folder(), change)
+    return lambda: J.changed_after(base(), change)
 
 
 def tick_time(rec):
@@ -354,9 +387,10 @@ pair("wave 가 돌아온 시각", J.folder, rewritten(lambda p: p[-1] == "t_retu
 pair("비용 규칙의 tick 하나의 시각 (표본 사이)", J.folder, lambda: J.changed_after(J.folder(), tick_time))
 pair("감시가 한 바퀴를 더 돌았는가", J.folder, lambda: J.changed_after(J.folder(), one_round_fewer))
 pair("메모리 표본의 값 (상한 안)", J.folder, one_sample("rss", max, None, 4096))
-pair("디스크 표본의 새 산출 (상한 안)", J.folder, one_sample("disk", max, 0, 512))      # 행과 무관한 글로 봐주는 바이트 안
+said_at = lambda *w: lambda: J.folder(words={2: w})                   # noqa: E731 — 행과 무관한 글 512 바이트가 언제 적혔는가 (봐주는 1,024 바이트 안)
+pair("디스크 표본의 새 산출 (상한 안)", said_at(512, 0), one_sample("disk", max, 0, 512, said_at(512, 0)))
 pair("디스크 표본의 여유 (하한 위)", J.folder, one_sample("disk", min, 1, -4096))
-pair("wave 뒤에 다시 잰 새 산출 (상한 안)", J.folder, lambda: J.folder(p6={2: lambda p6, new: dict(p6, new=new + 512)}))
+pair("wave 뒤에 다시 잰 새 산출 (상한 안)", said_at(0, 512), said_at(512, 0))
 pair("wave 뒤에 다시 잰 여유 (하한 위)", J.folder, lambda: J.folder(p6={2: lambda p6, new: dict(p6, new=new, free=p6["free"] - 4096)}))
 
 
@@ -446,6 +480,7 @@ pinned("배열 MANIFEST 의 sha256", swapped(J.PIN["arrays"], "0" * 64))
 pinned("옵션의 세대", swapped(J.GEN, "cobyqa-opts-v1"))
 pinned("initial_tr_radius 의 값", keyed("initial_tr_radius", 1.0))
 pinned("최적화기가 모른다고 한 옵션이 있는가", into(lambda: J.changed_after(J.folder(), J.reword(J.SHAPE["one"]["warnings"][0], f"OptimizeWarning: {J.UNKNOWN_OPTION}: 합성"))), J.folder)
+pinned("부분 기록에서 최적화기가 모른다고 한 옵션이 있는가", into(J.stopped_by_a_warning), "stopped_in_reevaluation")
 pinned("나머지 옵션 여섯의 값", both(*(keyed(k, v) for k, v in OTHERS.items())))
 pinned("maxfev", both(keyed("maxfev", 400), lambda rec: [(p, v.replace(f"maxfev {J.MAXFEV}", "maxfev 400")) for p, v in where(rec, lambda v: isinstance(v, str) and f"maxfev {J.MAXFEV}" in v)]), "cost_stop")
 pinned("완료 작업의 x0", of_task(140, ("x0", 0), 1.25))
@@ -473,7 +508,13 @@ pinned("감시 호출이 예외로 끝났는가", into(lambda: J.folder(odd={"su
 pinned("감시 줄 쓰기가 실패했는가", into(lambda: J.folder(odd={"line": "OSError: 합성"})), J.folder)
 pinned("단계가 예외로 끝났는가", into(lambda: J.folder(odd={"stage": "RuntimeError: 합성"})), J.folder)
 pair("launcher 가 시간 초과로 적었는가 (자식은 스스로 끝남)", J.folder, lambda: J.changed_after(J.folder(), timed_out))
-pinned("자식이 신호로 끝났는가 (launcher 의 종료 코드)", into(lambda: J.changed_after(J.folder(), J.child_timed_out)), lambda: J.changed_after(J.folder(), timed_out))
+pair("자식이 신호로 끝났는가 (대기 한도를 넘긴 뒤)", lambda: J.changed_after(J.folder(), timed_out), lambda: J.changed_after(J.folder(), J.child_timed_out))
+pinned("자식의 종료 코드 (대기 한도 안에 끝난 자식)", into(lambda: J.changed_after(J.folder(), J.ended_with(-9))), J.folder)
+# 최적화기의 코드로는 하나뿐인 것 — 돌려준 점은 상자 안의 수이고, 값을 얻은 점이라 다시 계산해도 오류가 없다
+pinned("완료 행의 점이 상자 안인가", into(lambda: J.folder(tweak=one(384, lambda r: J.at_point(r, [1.1 + 5e-11, *r["x"][1:]])))), J.folder)
+pinned("완료 행의 점이 유한한가", lambda rec: [c for c in into(lambda: J.folder(tweak=one(140, J.no_point)))(rec) if c[0][-1] not in ("n_out_PE", "n_out_NE")],      # 외삽 라벨은 유한한 점에서도 '미확인' 일 수 있다
+       lambda: J.folder(tweak=one(140, J.no_value)))
+pinned("완료 행을 다시 계산했는가 (재평가의 오류)", into(lambda: J.folder(tweak=one(140, J.not_reevaluated))), J.folder)
 
 
 def at_wave(n, key, new, others=()):
@@ -570,6 +611,7 @@ pinned("모듈을 찾은 방법", both(under(("PRECHECK", "probe", "specs"), but
                           bumped(("PRECHECK", "probe", "specs", "scripts", "origin"), ("PRECHECK", "probe", "specs", "scripts", "locations", 0))), J.folder)
 # 커밋의 값은 이 기록만으로는 알 수 없다 — 시작과 끝을 똑같이 바꾸면 앞뒤가 맞는 기록이다 (copies_v5.py). 여기서는 꼴이 틀린 값 (줄여 적은 것) 으로 바꾼다
 pinned("저장소의 기록", both(under(("META", "records"), but=("err", "out")), lambda rec: [(("META", "records", f"head_{w}", "out"), rec["META"]["records"]["head_start"]["out"][:12]) for w in ("start", "end")]), J.folder)
+pinned("중지 없이 끝난 wave 의 종료 코드", fixed((("SUPERVISOR_A", 1, "exitcodes", "2"), 1)), J.folder)
 pinned("단계의 이름", bumped(("META", "step"), ("META", "name"), ("PRECHECK", "step")), J.folder)
 pinned("다른 단계의 셈", both(under(("COUNTS", "plan_counts", "unresolved")), bumped(("COUNTS", "plan_counts", "phase_b"), ("COUNTS", "plan_counts", "not_run_b_units"))), J.folder)
 pinned("원장과 구현 기준 문서의 이름", bumped(("HEADER", "ledger"), ("HEADER", "implementation_basis", "path"), ("HEADER", "implementation_basis", "opts_path")), J.folder)
@@ -632,6 +674,34 @@ def once(job):
     return min(job, (fact, 1 - way, tuple(i for i in range(len(changes)) if i not in those)), key=lambda j: (len(j[2]), j[1]))
 
 
+ROW, END, RUNNER = "STORE_A.phase_a.<unit>[].", "END_RECORD.", "RUN_A.record."
+TELLS = (                                                              # 사실의 이름이 이렇게 시작하면 → 그 사실을 적는 칸. 두 기록이 거기서 갈리지 않으면 그 짝은 이름과 다른 것을 견준 것이다
+    ("중지의 까닭 — ", "SUPERVISOR_A[].global_stop"), ("마감을 ", "SUPERVISOR_A[].global_stop"), ("멈춘 시각", "SUPERVISOR_A[].t_stop"),
+    ("마지막 wave 를 불렀는가", "SUPERVISOR_A[].supervise_called"), ("wave 를 하나라도 불렀는가", "SUPERVISOR_A"), ("부른 wave 가 시작했는가", "SUPERVISOR_A[].workers.<번호>"),
+    ("작업의 시작 통지가 왔는가", ROW + "state"), ("작업이 끝났는가", ROW + "state"), ("작업 넷이 마감 바로 뒤에 끝났는가", ROW + "state"),
+    ("unit 이 다 끝났는가", "SUPERVISOR_A[].units.<unit>.p5"), ("unit 이 900 s 를 넘겼는가", "RULE_A.rules[].unit_reasons.<unit>"),
+    ("부분 기록을 돌려받았는가", ROW + "structural_partial"), ("부분 기록이 첫 평가를 했는가", ROW + "structural_partial.n_eval"), ("완료 행이 첫 평가를 했는가", ROW + "n_eval"),
+    ("완료 행이 오류로 끝났는가", ROW + "termination"), ("완료 행이 수렴했는가", ROW + "termination"), ("완료 행의 평가 수", ROW + "n_eval"), ("완료 행의 점이 허용 안인가", ROW + "feasibility_class"),
+    ("완료 행의 값이 유한한가", ROW + "value"), ("완료 행의 다시 계산한 값", ROW + "value"),
+    ("처음 아홉 평가 안에서 오류가 났는가", ROW + "n_eval"), ("완료 행의 오류가 난 곳", ROW + "error.origin"), ("멈춘 오류가 난 곳", "SUPERVISOR_A[].structural[].origin"), ("최적화기가 목적함수를 불렀는가", ROW + "x_first_note"), ("같은 점을 돌려준 두 행의 값", ROW + "value"),
+    ("ρ 의 분모의 값", "STORE_A.rho_denominators.<unit>[]"), ("ρ 행의 값", ROW + "value"), ("ρ 행의 두 성분", ROW + "components.J_D"), ("ρ 를 돌렸는가", "STORE_A.not_run.<unit>"),
+    ("완료 행의 경고", ROW + "warnings"), ("경고의 글을 240 B 에서 잘랐는가", ROW + "warnings_n_truncated"), ("멈추면서 큐를 끝까지 비웠는가", "SUPERVISOR_A[].drain_ok"), ("마지막 작업의 끝 시각과 걸린 시간", ROW + "t_end"), ("unit 을 닫은 tick", "RULE_A.rules[].closed_at.<unit>"),
+    ("행의 시각이 맞는가", ROW + "wall"), ("작업자가 남았는가", "SUPERVISOR_A[].owned_alive_after"), ("wave 뒤에 다시 잰 여유가 하한 위인가", "RESOURCES.waves[].resources.p6.free"),
+    ("산출 용량이 상한 안인가 — wave 뒤에", "RESOURCES.waves[].resources.p6.new"), ("산출 용량이 상한 안인가 — 끝 기록을 쓰기 전", END + "records_before_end.record_state"),
+    ("산출 용량이 상한 안인가 — 끝 기록을 쓴 뒤", RUNNER + "output_bytes_after"), ("산출 용량이 상한 안인가 — launcher", "META.check4.bytes"), ("정리 마감 안에 돌아왔는가", END + "deadlines.t_rec0"),
+    ("끝에서 입력이 달라졌는가", "IDENTITY.changed"), ("run/ 에 모르는 파일이 있는가", END + "records_before_end.file_set_ok"), ("끝 기록을 기록 한도 안에 다 썼는가", RUNNER + "final_snapshot"),
+    ("launcher 의 사후 대조가 통과했는가", "META.postcheck.ok"), ("launcher 자신의 오류가 없는가", "META.errors"), ("단계의 시작 시각", "HEADER.t_a0"), ("측정을 시작한 시각", "HEADER.deadlines.t_run0"),
+    ("마지막 wave 가 돌아온 시각", END + "deadlines.t_rec0"), ("wave 의 시작 시각과 남은 시간", "SUPERVISOR_A[].t0"), ("wave 의 시작 시각 (UTC", "SUPERVISOR_A[].t0_utc"), ("wave 가 돌아온 시각", "SUPERVISOR_A[].t_return"),
+    ("비용 규칙의 tick 하나의 시각", "RULE_A.rules[].ticks"), ("감시가 한 바퀴를 더 돌았는가", "RULE_A.rules[].n_calls"), ("메모리 표본의 값", "SUPERVISOR_A[].samples.rss"),
+    ("디스크 표본의 ", "SUPERVISOR_A[].samples.disk"), ("wave 뒤에 다시 잰 새 산출", "RESOURCES.waves[].resources.p6.new"), ("wave 뒤에 다시 잰 여유 (하한 위)", "RESOURCES.waves[].resources.p6.free"),
+    ("끝에서 입력을 다시 읽었는가", "IDENTITY.rehash_error"), ("launcher 가 시간 초과로 적었는가", "META.child.timed_out"), ("자식이 신호로 끝났는가", "META.child.rc"))
+
+
+def told_by(name):
+    """그 사실을 적는 칸의 이름 — 앞에서 맞는 것 하나."""
+    return next(cell for start, cell in TELLS if name.startswith(start))
+
+
 def places_of(fact):
     """자리의 이름 → 칸 번호들 (행 128 개의 같은 칸은 이름이 하나다)."""
     out = {}
@@ -685,17 +755,22 @@ def shared(name):
     return J.folder() if name == "folder" else J.NORMAL[name]()
 
 
+def evened_cells(recs, rules):
+    """맞추는 칸 → [(이름, 경로, (A 의 값, B 의 값), 함께 쓸 값)]. 한쪽에만 있는 시각은 그 사실을 따라간다 (부르지 않은 wave 에는 돌아온 시각이 없다)."""
+    return [(k, path, (x, y), evened(rules[k], x, y)) for path, x, y in diff(*recs) for k in [next((k for k in path if rules.get(k)), None)]
+            if k and (rules[k] in "AB" or GONE not in (x, y) and not far_apart(k, x, y, recs, rules))]
+
+
 def made(fact):
     """→ (기록들, 다른 칸들) — 갈리는 사실은 기록이 둘, 고정한 사실은 하나."""
     part, name = fact
     if part == "가":
         _, a, b, rules = next(row for row in PAIRS if row[0] == name)
         recs = [shared("folder") if a is J.folder else a(), b()]
-        away = [(path, (x, y), evened(rule, x, y)) for path, x, y in diff(*recs) for rule in [next((rules[k] for k in path if rules.get(k)), None)]
-                if rule and (rule in "AB" or GONE not in (x, y) and not (path[-1] == "wait_s" and waits_apart(recs, rules)))]      # 한쪽에만 있는 시각은 그 사실을 따라간다 (부르지 않은 wave 에는 돌아온 시각이 없다)
+        away = evened_cells(recs, rules)
         if away and a is J.folder:                                     # 함께 쓰는 기록은 그대로 둔다
             recs[0] = a()
-        for path, had, v in away:
+        for _, path, had, v in away:
             for rec, x in zip(recs, had):
                 if x is not v:
                     put(rec, path, v if v is GONE else J.clone(v))
@@ -724,6 +799,7 @@ def main(which):
     record, seen, whole = {}, {}, []
     for k in prepare(facts_of(which)):
         ways = range(len(STATE[k][0]))
+        assert k[0] == "나" or told_by(k[1]) in places_of(k), ("짝이 이름과 다른 것을 견준다", k[1], told_by(k[1]), list(places_of(k)))
         jobs = [(k, way, ids) for ids in [(i,) for i in some_of(k)] + mixes(k, rng) for way in ways]
         if k[0] == "나":
             whole.append((k, 0, tuple(range(len(STATE[k][1])))))
@@ -734,6 +810,10 @@ def main(which):
             assert not base, ("앞뒤가 맞지 않는 바탕", [(j[0], j[1], v[:200]) for j, v in base.items()])
             seen.update(run(pool, dict.fromkeys(record[j] for j in jobs)))
     got = {j: seen[r] for j, r in record.items()}
+    if "마" in which:
+        every_trace(doc)
+    if not set(which) & set("가나다"):
+        return
     if set(which) & set("가나"):
         report(got, record, doc)
     bad = [(j[0][1], j[1], [pattern(STATE[j[0]][1][i][0]) for i in j[2]][:12]) for j, v in got.items() if v == "받아들임"]
@@ -754,7 +834,8 @@ def report(got, record, doc):
         if not any(k[0] == part for k in STATE):
             continue
         doc[title] = {}
-        print(f"{part}. {title} — 자리 = 이름 (칸 수) · 거부 = 하나씩 + 여럿씩 바꾼 기록 가운데 거부된 수 / 만든 수 (같은 기록은 한 번만 센다)")
+        print(f"{part}. {title} — 자리 = 이름 (칸 수) · 거부 = 하나씩 + 여럿씩 바꾼 기록 가운데 거부된 수 / 만든 수 (같은 기록은 한 번만 센다)" +
+              (" · 적는 칸 = 그 사실을 적는 칸 (짝마다 두 기록이 거기서 갈리는지 먼저 본다)" if part == "가" else ""))
         for k in (k for k in STATE if k[0] == part):
             all_of, names = tuple(range(len(STATE[k][1]))), places_of(k)
             one = {j: v for j, v in got.items() if j[0] == k and len(j[2]) == 1 and (len(all_of) > 1 or part == "가")}
@@ -765,7 +846,7 @@ def report(got, record, doc):
             if part == "나":
                 doc[title][k[1]]["모두 함께"] = got[k, 0, all_of]
             print(f"   {k[1]}: 자리 {len(names)} ({len(all_of)} 칸 · 파일 {len({c[0][0] for c in STATE[k][1]})}) · "
-                  f"거부 {sum(v != '받아들임' for v in few.values())}/{len(few)} + {sum(v != '받아들임' for v in many.values())}/{len(many)}" + (f" · 모두 함께 → {got[k, 0, all_of]}" if part == "나" else ""))
+                  f"거부 {sum(v != '받아들임' for v in few.values())}/{len(few)} + {sum(v != '받아들임' for v in many.values())}/{len(many)}" + (f" · 모두 함께 → {got[k, 0, all_of]}" if part == "나" else f" · 적는 칸 {told_by(k[1])}"))
 
 
 # ================================================================ 5. 목록이 빠짐없는가
@@ -784,7 +865,62 @@ def uncovered():
     return out
 
 
-# ================================================================ 6. 확인을 하나씩 뺄 때 쓰는 것 (field_table_v5.py --checks 가 부른다)
+# ================================================================ 6. 맞춘 칸에 그 사실의 자국이 남는가
+def left_over(name):
+    """한 사실의 맞추기 전의 두 기록에서 — 이야기는 한쪽 (way) 것으로 적고 맞추는 칸에만 다른 쪽에서 본 값을 남긴 기록의 판정 → [(이름, 칸의 수, 방향, 판정, 남긴 값 − 이야기의 값의 끝 둘)]."""
+    _, a, b, rules = next(row for row in PAIRS if row[0] == name)
+    recs, cells, out = [a(), b()], {}, []
+    bad = [v for v in (judged(r, J.PIN_SMALL) for r in recs) if v != "받아들임"]
+    assert not bad, ("맞추기 전의 기록이 앞뒤가 맞지 않는다", name, bad)
+    for path, x, y in diff(*recs):                                     # 한쪽에만 있는 것까지 — 맞추지 않는 그 사실 자체 (own) 는 뺀다
+        k = next((k for k in path if rules.get(k)), None)
+        if k:
+            cells.setdefault(k, []).append((path, (x, y)))
+    late = (*CLOCKS, *AFTERWARDS, "wait_s")
+    groups = {k: [k] for k in cells} | {title: ks for title, ks in ((TIMES, [k for k in cells if k in late]), (HERE_ONLY, [k for k in cells if k not in (*late, *PREPARED, *OUTSIDE)]), (EVERY, list(cells)))
+                                        if len(ks) > 1}
+    for title, ks in groups.items():
+        some = [c for k in ks for c in cells[k]]
+        for way in (0, 1):
+            saved = [put(recs[way], path, had[1 - way] if had[1 - way] is GONE else J.clone(had[1 - way])) for path, had in some]
+            try:
+                got = judged(recs[way], J.PIN_SMALL)
+            finally:
+                undo(saved)
+            apart = [had[1 - way] - had[way] for _, had in some if all(type(v) in (int, float) for v in had)] if title == ks[0] else []
+            out.append((title, ks, way, got, (min(apart), max(apart)) if apart else None))
+    return name, out
+
+
+TIMES, HERE_ONLY, EVERY = GROUPS = "(끝난 뒤의 시각 모두)", "(그 짝에서만 맞춘 칸 모두)", "(맞춘 칸 모두)"
+
+
+def every_trace(doc):
+    """마. 받아들인 것마다 까닭이 있는가 — 이름마다 모아 찍는다."""
+    with multiprocessing.get_context("fork").Pool(J.WORKERS) as pool:
+        got = pool.map(left_over, [row[0] for row in PAIRS], chunksize=1)
+    names, rows = {}, [(fact, *v) for fact, out in got for v in out]
+    for fact, title, ks, way, v, apart in rows:
+        names.setdefault(title, []).append((fact, way, v == "받아들임", apart))
+        assert v != "받아들임" or set(ks) <= set(WHY), (fact, title, set(ks) - set(WHY))
+    print(f"마. 맞춘 칸에 다른 쪽의 값을 남긴 기록 {len(rows)} (사실 {sum(bool(out) for _, out in got)}) — 거부 {sum(v[4] != '받아들임' for v in rows)}. 받아들인 것은 이름마다 까닭이 있다")
+    doc["맞춘 칸"] = table = {}
+    for title in sorted(names, key=lambda t: (GROUPS.index(t) + 1 if t in GROUPS else 0, t)):
+        ones = names[title]
+        yes, facts = [v for v in ones if v[2]], {v[0] for v in ones}
+        both = [f for f in facts if all(v[2] for v in ones if v[0] == f)]
+        wide = [x for v in yes if v[3] for x in v[3]]
+        table[title] = {"사실": len(facts), "거부": len(ones) - len(yes), "받아들임": {f: [w for g, w, ok, _ in ones if g == f and ok] for f in sorted(facts) if any(v[2] for v in ones if v[0] == f)},
+                        "남긴 값 − 이야기의 값": [min(wide), max(wide)] if wide else None, "까닭": WHY.get(title)}
+        print(f"   {title}: 사실 {len(facts)} · 거부 {len(ones) - len(yes)}/{len(ones)} · 두 방향 모두 받아들인 사실 {len(both)}" + (f" · 받아들인 차이 {min(wide):+.6g} … {max(wide):+.6g}" if wide else "")
+              + (f" · 까닭 — {WHY[title]}" if yes and title in WHY else ""))
+    assert set(WHY) <= set(names), ("맞출 일이 없던 이름", set(WHY) - set(names))
+    for title in (HERE_ONLY, EVERY):
+        whole = sorted(f for f in {v[0] for v in names[title]} if all(v[2] for v in names[title] if v[0] == f))
+        print(f"   {title} 를 다른 쪽의 것으로 남겨도 두 방향 모두 받아들이는 사실 {len(whole)} — 그 칸들은 그 사실을 말하지 않는다: " + (" · ".join(whole) or "없음"))
+
+
+# ================================================================ 7. 확인을 하나씩 뺄 때 쓰는 것 (field_table_v5.py --checks 가 부른다)
 def one_changes(fact):
     """한 칸만 바꾼 기록의 목록."""
     return [(fact, way, i) for way in range(len(STATE[fact][0])) for i in some_of(fact)]
@@ -801,7 +937,7 @@ def refused(job, skip=frozenset()):
         undo(saved)
 
 
-# ================================================================ 7. 한 사실로 적은 자리들 가운데 따로 바뀔 수 있는 것이 있는가
+# ================================================================ 8. 한 사실로 적은 자리들 가운데 따로 바뀔 수 있는 것이 있는가
 class Told(set):
     """판정기에 '빼는 확인' 으로 준다 — 깨진 확인에서 그치지 않고 모두 모으며 끝까지 본다."""
     __hash__ = object.__hash__
@@ -834,9 +970,10 @@ def once_told(self, what, content, look):
 
 def pieces(fact):
     """한 사실의 자리 가운데 모두가 아닌 일부만 바꿔도 받아들이는 것을, 깨진 확인을 따라가며 찾는다 → (자리의 수, 판정한 기록의 수, [자리들의 이름]).
-    ① 자리 하나만 바꿨을 때 같은 확인을 깨는 자리끼리 이어 묶고, 묶음이 둘 이상이면 하나씩 바꿔 본다. ② 자리 하나에서 시작해, 깨진 확인 하나를 고치는 데 꼭 필요한 자리들을 더해 간다.
-    모두를 바꾸기 전에 깨진 확인이 없어지면 그것이 조각이다."""
+    ① 자리 하나만 바꿨을 때 같은 확인을 깨는 자리끼리 이어 묶고, 묶음이 둘 이상이면 하나씩 바꿔 본다. ② 다른 사실마다 그 자리와 겹치는 것만 바꿔 본다 (`WHERE`). ③ 자리 하나에서 시작해, 깨진 확인
+    하나를 고치는 데 꼭 필요한 자리들을 더해 간다 — 어느 확인을 고를지와 어느 자리부터 덜어 낼지는 섞는다. 모두를 바꾸기 전에 깨진 확인이 없어지면 그것이 조각이다. 한 사실에서 기록 `ENOUGH` 까지 본다."""
     recs, changes, pin = STATE[fact]
+    rng = random.Random(fact[1])
     names, cells = zip(*places_of(fact).items())
     whole, ways, known, near, found, walked = frozenset(range(len(names))), range(len(recs)), {}, {}, {}, set()
 
@@ -855,26 +992,29 @@ def pieces(fact):
             known[key] = frozenset(told) | {(item, *map(str, v[1:4])) for item, v in got.items() if not v[0]}
         return known[key]
 
+    def mixed(these, key=None):
+        these = sorted(these, key=key)
+        rng.shuffle(these)
+        return these
+
     def mend(way, some):
-        """깨진 확인 하나를 고치는 자리들 → 없어도 되는 것을 반씩 덜어 낸 것. 고칠 수 있는 것이 없으면 None."""
-        bad = sorted(broken(way, some), key=repr)
-        for c in bad:
+        """깨진 확인 하나를 고치는 자리들. 그 확인을 깨는 자리가 적으면 하나나 둘로 고쳐지는지부터 보고, 아니면 모두 더한 뒤 없어도 되는 것을 반씩 덜어 낸다. 고칠 수 있는 것이 없으면 None."""
+        for c in mixed(broken(way, some), key=repr):
+            left = mixed(near.get(c, whole) - some)
+            for more in itertools.chain(itertools.combinations(left, 1) if len(left) <= 24 else (), itertools.combinations(left, 2) if len(left) <= 10 else ()):
+                if c not in broken(way, some | set(more)):
+                    return set(more)
             for more in (near.get(c, whole) - some, whole - some):
                 if more and c not in broken(way, some | more):
                     size = len(more) // 2
                     while size:
-                        order = sorted(more)
+                        order = mixed(more)
                         for i in range(0, len(order), size):
                             rest = more - set(order[i:i + size])
                             if rest and c not in broken(way, some | rest):
                                 more = rest
                         size //= 2
                     return more
-        for c in bad:                                                  # 한 확인이 여러 가지를 함께 보면 모두 바꿨을 때 다른 까닭으로 깨진다 — 하나씩 · 둘씩 더해 본다
-            left = sorted(near.get(c, whole) - some)
-            for more in itertools.chain(itertools.combinations(left, 1), itertools.combinations(left, 2) if len(left) <= 14 else ()):
-                if c not in broken(way, some | set(more)):
-                    return set(more)
         return None
 
     def note(way, some):
@@ -889,45 +1029,95 @@ def pieces(fact):
     lumps = []
     for ps in near.values():
         lumps = [g for g in lumps if not g & ps] + [ps.union(*(g for g in lumps if g & ps))]
+    shared_with = {frozenset(p for p in whole if names[p] in other) for f, two in WHERE.items() if f != fact for other in two} - {frozenset()}
     for way in ways:
-        for g in lumps:
+        for g in [*lumps, *sorted(shared_with, key=sorted)]:
             note(way, g)
-        for p in whole:
-            some = frozenset({p})
-            while (way, some) not in walked:
-                walked.add((way, some))
-                more = mend(way, some) if broken(way, some) else None
-                if more is None:
-                    note(way, some)
-                    break
-                some |= more
-    return len(names), len(known), list(found.values())
+    for way, p in mixed((way, p) for way in ways for p in whole):
+        some = frozenset({p})
+        while (way, some) not in walked and len(known) < ENOUGH:
+            walked.add((way, some))
+            more = mend(way, some) if broken(way, some) else None
+            if more is None:
+                note(way, some)
+                break
+            some |= more
+    return len(names), len(known), [found[k] for k in sorted(found, key=sorted)]
+
+
+WHERE = {}                                                             # 사실 → (그 자리의 이름들, 맞춘 칸까지 더한 것)
+ENOUGH = 2500
+
+
+def where_of(fact):
+    """→ (사실, 그 자리의 이름들과, 그 짝에서 같게 맞춘 칸까지 더한 이름들). 다른 줄에 묶여 들어 있을 때는 맞춘 시계들도 함께 움직인다."""
+    for _ in prepare([fact]):
+        mine = frozenset(places_of(fact))
+    if fact[0] == "나":
+        return fact, (mine,)
+    _, a, b, rules = next(row for row in PAIRS if row[0] == fact[1])
+    return fact, (mine, mine | {pattern(path) for _, path, *_ in evened_cells([a(), b()], rules)})
+
+
+# 산출의 크기를 적은 칸 — 같은 때에 잰 것끼리: 감시의 표본 · wave 뒤에 다시 잰 것 · 끝 기록을 쓴 뒤 · launcher. 모두 그 폴더에 실행 전부터 있던 것까지 든 수다
+SIZES = (("SUPERVISOR_A[].samples.disk", "RESOURCES.waves[].resources.disk_new_max", "OPERATION.waves[].resources.disk_new_max"),
+         ("RESOURCES.waves[].resources.p6.new", "OPERATION.waves[].resources.p6.new"), ("RUN_A.record.output_bytes_after",), ("META.check4.bytes",))
+IN_A_SIZE = {c for g in SIZES for c in g}
+
+
+def only_sizes(fact):
+    """산출의 크기를 적은 칸만 바꿔 본다 — 묶음 넷의 모든 조합 → (판정한 기록의 수, [받아들인 자리들의 이름]). 다른 것이 모두 그대로인데 받아들이면, 먼저 있던 것이 다르거나 첫 표본을 잴 때 하던 행이 글을
+    이미 적은 실행이다. 돌려준 행의 수는 그 늘어남과 stderr 의 크기가 말한다 (stderr 의 칸이 든 조각은 봐주지 않는다)."""
+    recs, changes, pin = STATE[fact]
+    cells, looked, out = places_of(fact), 0, []
+    here = [g for g in ([c for c in g if c in cells] for g in SIZES) if g]
+    for way in range(len(recs)):
+        for some in (s for k in range(1, len(here) + 1) for s in itertools.combinations(here, k)):
+            names = [c for g in some for c in g]
+            if len(names) == len(cells):
+                continue
+            told, saved = Told(), [put(recs[way], changes[i][0], changes[i][2 - way]) for i in sorted(i for c in names for i in cells[c])]
+            try:
+                got, looked = J.judge(recs[way], pin, told), looked + 1
+            finally:
+                undo(saved)
+            if not told and all(v[0] for v in got.values()) and names not in out:
+                out.append(names)
+    return looked, out
 
 
 def pieces_of(fact):
     for _ in prepare([fact]):
-        return fact, *pieces(fact)
+        return fact, *pieces(fact), *only_sizes(fact)
 
 
 def search():
     """라. 사실마다 조각을 찾는다. 이 방법이 찾을 줄 아는지는 두 사실을 일부러 한 줄로 묶은 짝에서 본다."""
     J.Need.once = once_told
     pair("(시험) 두 사실을 한 줄로 묶은 것 — 마지막 작업이 끝난 때와 그 통지를 읽은 때", J.folder, lambda: J.folder(happens={3: ends_later(0.0007)}), ("t_stop", "cpu"))
-    lump, tally = ("가", PAIRS[-1][0]), {"가": [0, 0, 0], "나": [0, 0, 0]}
+    lump, tally, alone, tried = ("가", PAIRS[-1][0]), {"가": [0, 0, 0], "나": [0, 0, 0]}, 0, 0
     with multiprocessing.get_context("fork").Pool(J.WORKERS) as pool:
-        for fact, n, looked, got in pool.imap(pieces_of, facts_of(), chunksize=1):
+        WHERE.update(v for v in pool.imap(where_of, facts_of(), chunksize=1) if v[0] != lump)
+    with multiprocessing.get_context("fork").Pool(J.WORKERS) as pool:
+        for fact, n, looked, got, more, sizes in pool.imap(pieces_of, facts_of(), chunksize=1):
+            assert all(sorted(names) in map(sorted, sizes) for names in got if set(names) <= IN_A_SIZE), (fact, got, sizes)
+            got = [names for names in got if not set(names) <= IN_A_SIZE]
             print(f"   {fact[1]}: 자리 {n} · 판정한 기록 {looked} · 조각 {len(got)}", flush=True)
             for names in got:
                 print("      따로 바뀔 수 있음:", " · ".join(names[:12]) + (f" 등 {len(names)}" if len(names) > 12 else ""), flush=True)
+            for names in sizes:
+                print("      산출의 크기를 적은 칸만:", " · ".join(names), flush=True)
             if fact != lump:
                 tally[fact[0]] = [a + b for a, b in zip(tally[fact[0]], (1, looked, len(got)))]
+                alone, tried = alone + bool(sizes), tried + more
             else:
                 assert got, "두 사실을 묶은 짝에서 조각을 찾지 못했다"
     print("라. 한 사실로 적은 자리들 가운데 일부만 바꿔도 받아들이는 조각 — " + " · ".join(f"{title} {tally[part][0]} 에서 {tally[part][2]} (판정한 기록 {tally[part][1]})" for part, title in (("가", "갈리는 사실"), ("나", "고정한 사실")))
           + " · 일부러 두 사실을 묶은 짝에서는 찾는다")
+    print(f"   산출의 크기를 적은 칸만 (같은 때에 잰 것끼리 묶은 넷의 모든 조합 — 판정한 기록 {tried}) 바꿔도 받아들이는 사실 {alone} — 위에 세지 않았다. 그 폴더에 실행 전부터 있던 것이 얼마였는지는 기록에 없다")
     assert not any(v[2] for v in tally.values())
 
 
 if __name__ == "__main__":
     gc.disable()
-    search() if "--pieces" in sys.argv else main("".join(a for a in sys.argv[1:] if a in ("가", "나", "다")) or "가나다")
+    search() if "--pieces" in sys.argv else main("".join(a for a in sys.argv[1:] if a in ("가", "나", "다", "마")) or "가나다마")

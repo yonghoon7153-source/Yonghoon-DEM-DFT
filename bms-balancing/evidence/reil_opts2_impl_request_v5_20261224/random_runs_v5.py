@@ -2,8 +2,8 @@
 
 judge_model_v5.py 와 facts_v5.py 의 기록은 일어난 일을 손으로 고른 것이다. 여기서는 일어난 일을 번호 (seed) 마다 무작위로 정해 셋을 본다.
   A. 정상 실행 — 두 항목이 모두 참이어야 한다. 섞는 것: 멈추지 않음 · 감시와 규칙이 멈추는 까닭들 · 시작하지 않은 마지막 wave / 작업자마다 다른 진도 / 평가 하나의 시간 · 표본에 걸린 시간 ·
-     늦게 온 시작 통지 · 읽는 것보다 빨리 쌓이는 통지 / 평가가 없는 행 · 평가 뒤 오류로 끝난 행 · 허용을 넘은 점 / 증인이 없거나 분모가 0 이라 건너뛴 ρ / 멈춘 바로 뒤에 온 구조 오류 · 첫 통지가 실패한 부분 기록 /
-     끝에서 달라진 입력 · 늦은 반환 · 끝 기록을 쓴 뒤에 넘긴 용량과 시각
+     늦게 온 시작 통지 · 읽는 것보다 빨리 쌓이는 통지 · 끝내라는 신호를 듣지 않거나 끝나지 않는 작업자 · 끝까지 비우지 못한 큐 · 죽으며 남긴 긴 글 / 평가가 없는 행 · 평가 뒤 오류로 끝난 행 · 허용을 넘은 점 / 증인이 없거나 분모가 0 이라 건너뛴 ρ / 멈춘 바로 뒤에 온 구조 오류 · 첫 통지가 실패한 부분 기록 /
+     끝에서 달라진 입력 · 늦은 반환 · 끝 기록을 쓴 뒤에 넘긴 시각 · 처음의 산출 크기 · 상한을 넘은 산출 (wave 뒤 · 끝 기록의 앞과 뒤 · launcher) · 행과 무관하게 적힌 몇 마디
   B. 같은 실행에 변조 하나 — 적힌 항목이 거짓이어야 한다. 변조는 기록의 사본끼리 (STORE_A · ROWS_A · 감시 줄) 맞춰 바꾼다
   C. 일어난 일 하나만 다른 두 실행의 칸을 섞은 기록 — 거부해야 한다
 
@@ -35,8 +35,15 @@ LOOP = J.LOOP
 FIRST = [u for u in J.SMALL if u.split("|")[0] in ("J_V", "J_D")]
 RHO = [u for u in J.SMALL if u.startswith("rho|")]
 MIX = ("행", "첫 wave 에서 멈춘 실행", "ρ 를 하나라도 건너뛴 실행", "평가가 없는 행이 든 실행", "돌려받은 부분 기록", "돌려받지 못한 행", "인계할 unit 이 없는 실행", "끝 기록을 쓴 뒤에 무효가 된 실행",
-       "통지를 5 s 넘게 뒤에 읽었거나 잃은 실행")
-STOPS = {"nothing": J.nothing_else, "memory": J.memory, "late": J.late_sample, "failed": J.failed_sample, "slow_disk": J.slow_disk, "disk": J.disk, "died": J.worker_died,
+       "통지를 5 s 넘게 뒤에 읽었거나 잃은 실행", "신호를 듣지 않은 작업자를 기다린 실행", "끝나지 않은 작업자가 남은 실행", "큐를 끝까지 비우지 못한 실행", "산출이 상한을 넘은 실행")
+
+
+def crashed(s, n=9216):
+    """작업자 1 이 잡지 못한 예외로 죽으며 stderr 에 글을 적는다."""
+    return {"died": {1: (s.at, 1)}, "others": ((s.at - 0.002, n, True),)}
+
+
+STOPS = {"nothing": J.nothing_else, "memory": J.memory, "late": J.late_sample, "failed": J.failed_sample, "slow_disk": J.slow_disk, "disk": J.disk, "died": J.worker_died, "crashed": crashed,
          "broke": J.worker_broke, "raised": J.rule_raised, "error": J.rule_error}                             # 네 작업자가 다음 작업을 하던 wave 에서 일어난 일
 HAPPENS = {"slow": J.slow_evaluations, "over": J.just_over, "unseen": J.seen_too_late, "left": J.leftover_process}      # 작업이 모두 끝나는 (또는 비용 규칙이 멈추는) wave 에서 일어난 일
 TOLD = (("구조 오류: .*\\(ours · stop_rule\\)", "규칙이 던진 예외"), ("구조 오류: .*\\(worker ", "작업자 자신의 예외"), ("구조 오류: ", "작업의 구조 오류"), ("메모리 표본 ", "메모리 상한"),
@@ -54,8 +61,8 @@ def told(g):
 
 
 # ================================================================ 1. 정상 실행
-def noisy(cause, tasks_late, slow, seed, piled=(0.0, LOOP.INF)):
-    """그 wave 의 원인에 더한 여느 어긋남 — 표본마다 걸린 시간과, 몇 작업의 늦은 시작 통지. piled = (한 바퀴에 더 드는 시간, 큐의 관이 담는 통지의 수)."""
+def noisy(cause, tasks_late, slow, seed, piled=(0.0, LOOP.INF), more=None):
+    """그 wave 의 원인에 더한 여느 어긋남 — 표본마다 걸린 시간과, 몇 작업의 늦은 시작 통지. piled = (한 바퀴에 더 드는 시간, 큐의 관이 담는 통지의 수) · more = 멈춘 뒤의 작업자와 큐에서 일어난 일."""
     drag, pipe = piled
 
     def f(s):
@@ -65,13 +72,16 @@ def noisy(cause, tasks_late, slow, seed, piled=(0.0, LOOP.INF)):
             own, plain = c.get(key), {"rss": lambda k: 870000000 + 4096 * g.randrange(4000), "disk": lambda k: LOOP.AS_IT_IS}[key]
             least = 0.0002 + drag * (key == "rss")
             c[key] = lambda k, now, own=own, plain=plain, big=big, least=least: own and own(k, now) or (plain(k), least + big * g.random() ** 6, None)
+        c.update(more or {})
+        if g.random() < 0.1:                                           # 바깥 단계 실행기가 같은 폴더에 쓰는 두 파일
+            c["others"] = (*c.get("others", ()), (s.t0 + g.random() * max(s.begins.values(), default=1.0), LOOP.WATCH_BYTES, False))
         c["late"] = {**{t: 0.002 + 3.0 * g.random() ** 4 for t in g.sample(sorted(s.begins), min(tasks_late, len(s.begins)))}, **c.get("late", {})}
         return c
     return f
 
 
 def normal(g):
-    """→ (folder 의 인자, 돈 ρ). 실행기의 차례 (첫 wave → ρ 하나씩 · 멈추면 뒤의 ρ 는 미실행) 를 따른다."""
+    """→ (built 의 인자, 돈 ρ). 실행기의 차례 (첫 wave → ρ 하나씩 · 멈추면 뒤의 ρ 는 미실행) 를 따른다."""
     hide, spoil = {}, {}
     for u in RHO:
         x, dep = g.random(), f"{g.choice(('J_V', 'J_D'))}|A0|{u.split('|')[2]}"
@@ -80,27 +90,53 @@ def normal(g):
             spoil[dep] = None if x < 0.12 else g.randrange(128)      # None = 유효한 증인이 하나도 없음 · 번호 = 그 행의 값이 0
     ran = [u for u in RHO if u not in hide]
     seed = g.random()
-    never, failed, out = g.choice((0, 0.002, 0.05)), g.choice((0, 0.01, 0.2)), g.choice((0, 0.01))
+    never, early, failed, out = g.choice((0, 0.002, 0.05)), g.choice((0, 0.01, 0.1)), g.choice((0, 0.01, 0.2)), g.choice((0, 0.01))
+    place = random.Random(f"{seed} 같은 곳")
+    there, those = place.choice(FIRST), set(place.sample(range(1, 128), place.choice((0, 0, 2, 5, J.SAME_ENDS - 1))))      # 시작점이 다른데 비트까지 같은 점에서 끝난 행들
+    corner, met = place.choice([u for u in FIRST if "|A0|" in u]), set(place.sample(range(1, 128), place.choice((0, 0, 0, 12, 60))))      # 꼭짓점 하나에서 함께 끝난 행들
+    zero, held = {(int(u.split("|")[2]), n) for u, n in spoil.items() if n is not None}, set()      # held = 멈출 때 하던 작업의 (상자, run) — 불리지 않는 작업이면 곧바로 끝났을 것이다
+
+    def luck(*key):
+        """같은 일을 함께 겪는 행은 같은 수를 받는다 — 중지의 꼴을 바꿔도 같은 행은 같다."""
+        return random.Random(f"{seed} {key}").random()
 
     def tweak(r):
-        bad, x = spoil.get(r["unit"], -1), random.Random(f"{seed} {r['task_id']}").random()      # 행마다 따로 정한다 — 중지의 꼴을 바꿔도 같은 행은 같다
-        if bad is None:
-            J.solver_error(r, 5)
-        elif bad == r["run_id"]:
+        bad, run, x = spoil.get(r["unit"], -1), r["run_id"], luck(r["task_id"])
+        shared, first9 = luck(r["region"], run), luck(r["region"], r["row"], run)      # 한 번도 불리지 않는 것은 상자와 run 이, 처음 아홉 평가의 오류는 거기에 자료 행까지 같은 행이 함께 겪는다
+        if shared < never and run not in {n for _, n in zero} and (r["region"], run) not in held:
+            J.solver_error(r, 0)
+        elif first9 < early and (r["row"], run) not in zero and (r["region"], run) not in held:
+            J.solver_error(r, 1 + int(first9 * 1e6) % J.POINTS)
+        elif bad is None:
+            J.solver_error(r, 12)
+        elif bad == run:
+            J.at_point(r, [r["x"][0] + 2e-3, *r["x"][1:]])
             r.update(value=0.0, fun=0.0)
-        elif x < never + failed:
-            J.solver_error(r, 0 if x < never else 1 + int(x * 1e6) % 40)
-        elif x > 1 - out and r["run_id"]:
+        elif x < failed:
+            J.solver_error(r, J.POINTS + int(x * 1e6) % 41)
+            if r["n_eval"] == J.POINTS:
+                J.its_own_error(r)                                     # 아홉 평가를 마친 뒤 최적화기 자신이 낸 오류 — 이 행만 겪는다
+        elif x > 1 - out and run:
             no_witness_left(r, x)
+        elif r["unit"] == there and run in those:
+            J.one_place(those, there)(r)
+        elif r["unit"] == corner and run in met:
+            J.at_the_corner(met, unit=corner)(r)
 
-    dl, odd, y = J.deadlines(), {}, g.random()
+    tweak.held = held
+    dl, odd, y, z = J.deadlines(), {"words": tuple(g.randrange(240) for _ in range(3))}, g.random(), random.Random(f"{seed} 크기")
     if y < 0.04:
         dl["t_rec0"] = dl["D_clean"] + 900.0 * g.random()
-    elif y < 0.10:
-        odd = {**({"last_bytes": J.LIMITS["disk_new"] + 4096 * g.randrange(1, 9999)} if y < 0.08 else {}), **({"last_time": dl["D_rec"] + 60.0 * g.random()} if y > 0.06 else {})}
+    elif y < 0.08:
+        odd["last_time"] = dl["D_rec"] + 60.0 * g.random()
+    where = z.choice(("p6", "before", "after", "check4")) if z.random() < 0.08 else None      # 상한을 넘는 때 — 끝 기록은 14 KB 쯤, launcher 의 두 글은 3.7 KB 쯤이라 그 앞에서는 넘지 않는다
+    sizes = {"full": (where, 1 + z.randrange({"p6": 6000, "before": 20_000_000, "after": 13000, "check4": 3000}[where]))} if where else {"first": J.CELLS * LOOP.BLOCK + z.choice((0, z.randrange(1_000_000), z.randrange(50_000_000)))}      # 처음의 stderr 는 이미 있다
+    sizes["words"] = {n: (z.randrange(240), z.randrange(240)) for n in range(1, 9)}
     kind = g.choice(("none", "none", "none", "partials", "partials", "uncalled", "never", "short", "short", *STOPS, *HAPPENS))
     kind = "none" if kind in ("uncalled", "never", "short") and not ran else kind
-    kw = {"hide": hide, "tweak": tweak, "changed": ("scripts/reil_p0.py",) * (g.random() < 0.04), "dl": dl, "odd": odd, "wall": functools.partial(J.pace, c=g.choice((0.0006, 0.0039, 0.011)))}
+    kw = {**sizes, "hide": hide, "tweak": tweak, "changed": ("scripts/reil_p0.py",) * (g.random() < 0.04), "dl": dl, "odd": odd, "wall": functools.partial(J.pace, c=g.choice((0.0006, 0.0039, 0.011)))}
+    if kind == "unseen" or kind == "uncalled" and where == "p6":       # 900 s 까지 돌아야 하는 실행 (한도를 넘길 폴더에서는 디스크 표본이 먼저 멈춘다) · 남은 시간이 없어 다음 wave 를 부르지 않은 실행 (용량으로 멈췄으면 그것이 까닭이다)
+        kw.pop("full", None)
     slow, late = g.choice((0.0, 0.3, 1.2)), g.choice((0, 0, 1, 7))
     q, piled, hasty = random.Random(f"{seed} 쌓임"), (0.0, LOOP.INF), {}
     if kind not in ("never", "slow", "over", "unseen") and q.random() < PILED:      # 작업이 0.01 – 0.13 s 에 끝나고 감시의 한 바퀴는 0.01 – 0.06 s 가 든다
@@ -122,37 +158,52 @@ def normal(g):
     if min(counts) == 32 * (1 if k else len(FIRST)):
         counts[g.randrange(4)] = 0
     busy = [start + 4 * n + w for w, n in enumerate(counts) if n < 32 * (1 if k else len(FIRST))]
+    held.update(((FIRST[t // 128] if not k else RHO[0]).split("|")[1], t % 128) for w, n in enumerate(counts) for t in (start + 4 * n + w, start + 4 * (n - 1) + w) if start <= t < start + 128 * (1 if k else len(FIRST)))
     g.shuffle(busy)
     n = g.randrange(1, len(busy) + 1) if kind == "partials" else g.choice((0, 0, 0, 1))
     if kind == "short":
         kw.update(rest=60.0001 + 60.0 * g.random(), wall=functools.partial(J.pace, c=0.0002))
     stop = g.choice((J.nothing_else, J.all_see_the_deadline)) if kind == "short" else STOPS.get(kind, J.nothing_else)
+    if kind == "crashed":
+        stop = functools.partial(crashed, n=z.randrange(16000))
     if kind in STOPS and kind not in ("nothing", "broke") and g.random() < 0.2 and 2 in {t % 4 for t in busy} and not n:
         stop = J.one_finishes_after(stop)
-    if kind == "broke" and 1 not in {t % 4 for t in busy} or kind == "died" and 1 not in {t % 4 for t in busy}:
+    if kind in ("broke", "died", "crashed") and 1 not in {t % 4 for t in busy}:
         stop = J.nothing_else                                          # 작업자 1 이 이미 끝났다
-    kw.update(stop_wave=k, stop=noisy(stop, late, slow, seed, piled), done_first=tuple(counts), **hasty)
+    w, end = z.choice(busy) % 4, z.random()                            # 하던 작업이 있어 감시가 끝내야 하는 작업자
+    more = {**({"stubborn": (w,)} if end < 0.12 else {"lingers": (w,)} if end < 0.18 else {}), **({"garbled": True} if z.random() < 0.06 else {})}
+    kw.update(stop_wave=k, stop=noisy(stop, late, slow, seed, piled, more), done_first=tuple(counts), **hasty)
     if stop is J.worker_broke:
         busy = [t for t in busy if t % 4 != 1]
         n = min(n, len(busy))
     if n:
-        ps = {t: g.choice((0, 0, 1, 2, 30)) for t in busy[:n]}
+        ps = {t: g.choice((0, 0, 1, 2, 30, 30)) for t in busy[:n]}
         kw.update(partials=ps, afterwards=kind != "partials" or g.random() < 0.15, errors={t: broken(g, m) for t, m in ps.items()})
     return kw, ran
 
 
 def no_witness_left(r, x):
-    """증인이 되지 못한 완료 행 — 비유한 값 · 비유한 점 · 재평가 오류, 간격 제약이 있는 영역이면 그것을 어긴 점도."""
-    ways = [J.no_value, functools.partial(J.no_value, point=True), J.not_reevaluated] + [J.over_the_gap] * (r["region"] != "A2")
+    """증인이 되지 못한 완료 행 — 비유한 값, 간격 제약이 있는 영역이면 그것을 어긴 점도."""
+    ways = [J.no_value] + [J.over_the_gap] * (r["region"] != "A2")
     ways[int(x * 1e6) % len(ways)](r)
 
 
 def broken(g, n):
-    """평가 n 번 뒤에 멈춘 구조 오류 — 최적화 중 · 재평가 · 라벨 · 우리 코드 · 분류하지 못한 종료 (평가가 없으면 최적화 중이거나 세기 전이다). 모르는 옵션의 경고로 멈춘 것은
+    """평가 n 번 뒤에 멈춘 구조 오류 — 최적화 중 · 재평가 · 라벨 · 우리 코드 · 분류하지 못한 종료 (최적화기는 아홉 번은 평가해야 돌아오므로 그보다 적으면 최적화 중이거나 세기 전이다). 모르는 옵션의 경고로 멈춘 것은
     정상이 아니라 거부하는 기록이다."""
-    e = g.choice((J.STOP_ERROR, J.KEY_ERROR))
-    more = [dict(e, stage="ours"), *([dict(e, stage="reeval"), dict(e, stage="label"), J.UNCLASSIFIED] if n else [])]
-    return e if g.random() < 0.6 else g.choice(more)
+    e = g.choice((J.STOP_ERROR, J.KEY_ERROR, *[J.IN_UTIL] * (n > 0), *[J.IN_THE_SOLVER] * (n > J.POINTS)))
+    more = [dict(e, stage="ours", origin="ours", traceback=[]), *([J.WHILE_COPYING, dict(e, stage="reeval", origin="ours", traceback=[]), dict(e, stage="label", origin="ours", traceback=[]), J.UNCLASSIFIED] if n else [])]
+    return e if g.random() < 0.6 or 0 < n < J.POINTS else g.choice(more)
+
+
+def built(kw):
+    """실행 기록 — `folder` 의 인자에 full = (어디를 잴 때, 상한을 넘는 바이트) 가 있으면 그만큼 찬 폴더에서 시작한 실행이다."""
+    where, over = kw.get("full") or (None, 0)
+    kw = {k: v for k, v in kw.items() if k != "full"}
+    if where is None:
+        return J.folder(**kw)
+    sizes = J.sizes_of(J.folder(**kw))                                 # 얼마나 느는지는 끝난 행의 수로 정해진다
+    return J.folder(**kw, first=LOOP.FIRST_SIZE + J.LIMITS["disk_new"] + over - sizes[where if where in sizes else max(k for k in sizes if k[1] == "p6")])
 
 
 def finish(rec, kw, g):
@@ -194,6 +245,10 @@ def seen(r):
 
 def unseen(r):
     return ended(r) and r["n_eval"] == 0
+
+
+def returned(r):
+    return ended(r) and r["termination"] != "solver_error"
 
 
 def row(pick, fn):
@@ -340,7 +395,7 @@ def denominator(rec, kw, stop, ran, g):
 
 def rho_hidden(rec, kw, stop, ran, g):
     """까닭 없이 숨긴 ρ — 멈추지 않은 실행에서 돈 ρ 하나를 처음부터 미실행으로 적고 나머지를 모두 거기에 맞춘 기록."""
-    return J.folder(**dict(kw, hide={**kw["hide"], g.choice(ran): J.PRE}, happens=None)) if stop is None and ran else None
+    return built(dict(kw, hide={**kw["hide"], g.choice(ran): J.PRE}, happens=None)) if stop is None and ran else None
 
 
 def rho_forced(rec, kw, stop, ran, g):
@@ -348,7 +403,7 @@ def rho_forced(rec, kw, stop, ran, g):
     if stop is not None or not kw["hide"]:
         return None
     u = g.choice(sorted(kw["hide"]))
-    return J.folder(**dict(kw, hide={k: v for k, v in kw["hide"].items() if k != u}, happens=None))
+    return built(dict(kw, hide={k: v for k, v in kw["hide"].items() if k != u}, happens=None))
 
 
 def fewer(q, g):
@@ -451,8 +506,8 @@ def stopped_later(rec, k, ln, ones, g):
 
 
 def one_argument(rec, kw, stop, ran, g):
-    """명령줄 인자 하나의 값을 — 자식과 launcher 의 기록에서 함께."""
-    J.argument(g.choice(J.FLAGS), "0" * 64)(rec)
+    """명령줄 인자 하나의 값을 — 자식과 launcher 의 기록에서 함께 (봉인의 해시를 준 인자는 옵션 항목의 몫이라 뺀다)."""
+    J.argument(g.choice([f for f in J.FLAGS if f != "--seal-manifest-sha256"]), "0" * 64)(rec)
     return rec
 
 
@@ -460,6 +515,26 @@ def one_file_hash(rec, kw, stop, ran, g):
     """파일 하나의 sha256 을 표 하나에서만."""
     where = g.choice((rec["PRECHECK"]["modules"], rec["PRECHECK"]["extra_executed"], rec["PRECHECK"]["frame"]["rows"], rec["META"]["postcheck"]["modules"], rec["HEADER"]["sources"]["files"]))
     where[g.choice(sorted(where))]["sha256"] = "0" * 64
+    return rec
+
+
+def one_less_alive(rec, k, ln, ones, g):
+    """끝나지 않은 작업자의 수를 하나 다르게 — 기다린 시간과 맞지 않는다."""
+    ln["owned_alive_after"] += 1 if ln["owned_alive_after"] == 0 else -1
+    return True
+
+
+def smaller_in_the_end(rec, kw, stop, ran, g):
+    """끝에서 잰 두 크기를 함께 줄임 — 쓴 파일의 길이보다 덜 늘었다."""
+    n = 1 + g.randrange(5_000_000)
+    rec["RUN_A"]["record"]["output_bytes_after"] -= 1100 + n
+    rec["META"]["check4"]["bytes"] -= 1100 + n
+    return rec
+
+
+def another_stderr(rec, kw, stop, ran, g):
+    """stderr 파일이 적힌 것보다 크거나 작다."""
+    rec["mat"]["stderr_bytes"] += g.choice((-1, 1)) * (1100 + g.randrange(100_000))
     return rec
 
 
@@ -507,6 +582,13 @@ BREAK = {                                                              # 이름:
     "멈춘 시각만 옮김": (START, loop_of(stopped_later)),
     "명령줄 인자 하나를 두 기록에서 바꿈": (START, one_argument),
     "파일 하나의 해시를 표 하나에서 바꿈": (START, one_file_hash),
+    "평가한 행의 경고를 하나 더 셈": (START, row(seen, lambda r, g: r.update(warnings_n_total=r["warnings_n_total"] + 1))),
+    "프로세스 시간을 걸린 시간보다 길게 적음": (START, row(ended, lambda r, g: r.update(cpu=r["wall"] + 1.0 + 9.0 * g.random()))),
+    "끝나지 않은 작업자의 수를 바꿈": (START, loop_of(one_less_alive)),
+    "끝에서 잰 산출의 크기를 줄임": (START, smaller_in_the_end),
+    "돌아온 행을 재평가의 오류로 적음": (START, row(returned, lambda r, g: J.not_reevaluated(r))),
+    "돌려준 점을 상자 밖으로 옮김": (START, row(returned, lambda r, g: J.at_point(r, [J.box_of(r["region"])[1][0] + 1e-9, *r["x"][1:]]))),
+    "stderr 파일의 크기가 적힌 것과 다름": (START, another_stderr),
 }
 
 
@@ -531,22 +613,40 @@ def neighbour(kw, stop, ran, g):
             ways.append(("끝난 작업 하나", dict(kw, done_first=tuple(v - (i == w) for i, v in enumerate(n)))))
     if kw.get("partials"):
         t = g.choice(sorted(kw["partials"]))
-        if kw["errors"][t]["stage"] in ("optimize", "ours") and kw["errors"][t]["type"] not in J.OWN_STOPS:
-            ways.append(("부분 기록의 첫 평가", dict(kw, partials={**kw["partials"], t: 0 if kw["partials"][t] else 1})))
+        e, n = kw["errors"][t], kw["partials"][t]
+        few = int(J.called_by(e))                                      # 목적함수 안에서 난 오류는 적어도 한 번은 센 뒤다
+        if (e["stage"] == "optimize" or e["stage"] == "ours" and n) and e["type"] not in J.OWN_STOPS:      # 우리 코드의 오류는 한 번도 세기 전이거나 돌려받은 뒤다 — 한 번 평가한 뒤에는 나지 않는다
+            ways.append(("부분 기록의 첫 평가", dict(kw, partials={**kw["partials"], t: few if n > few else few + 1})))
         if len(kw["partials"]) > 1:
             ways.append(("돌려받은 부분 기록 하나", dict(kw, partials={k: v for k, v in kw["partials"].items() if k != t})))
     if "t_rec0" not in kw["dl"]:
         ways.append(("늦은 반환", dict(kw, dl=dict(J.deadlines(), t_rec0=J.deadlines()["D_clean"] + 1.5))))
     if not kw["changed"]:
         ways.append(("끝에서 달라진 입력", dict(kw, changed=("scripts/reil_p0.py",))))
-    if not kw["odd"]:
-        ways.append(("끝 기록을 쓴 뒤에 넘긴 용량", dict(kw, odd={"last_bytes": J.LIMITS["disk_new"] + 1})))
+    if "full" not in kw and "last_time" not in kw["odd"]:
+        ways.append(("끝 기록을 쓴 뒤에 넘긴 용량", dict({k: v for k, v in kw.items() if k != "first"}, full=("after", 1))))
+    if halted and kw.get("rest") is None:
+        w = g.choice([w for w, n in enumerate(kw["done_first"]) if n < 32 * (1 if kw["stop_wave"] else len(FIRST))])
+        ways.append(("끝나지 않은 작업자", dict(kw, stop=lambda s: {**kw["stop"](s), "stubborn": (), "lingers": (w,)})))
+        ways.append(("끝까지 비우지 못한 큐", dict(kw, stop=lambda s: {**kw["stop"](s), "garbled": True})))
     unit, run = g.choice(FIRST), g.randrange(1, 128)
+    _, region, cell = unit.split("|")
+    while (region, run) in kw["tweak"].held:                           # 멈출 때 하던 작업과 평가를 함께하는 행은 두고 다음 run 을 고른다 — 그 작업은 이미 여러 번 평가했다
+        run = 1 + run % 127
 
-    def one_more(fn):
-        return lambda r: fn(r) if r["unit"] == unit and r["run_id"] == run and r["termination"] == "converged" else kw["tweak"](r)
-    ways.append(("오류로 끝난 행 하나", dict(kw, tweak=one_more(lambda r: J.solver_error(r, 3)))))
-    ways.append(("평가가 없는 행 하나", dict(kw, tweak=one_more(lambda r: J.solver_error(r, 0)))))
+    def more(n, *same):
+        """그 행과 이 칸들이 같은 행이 모두 평가 n 번 뒤에 오류로 끝난다 — 이미 더 일찍 함께 끝난 행은 그대로 둔다."""
+        here = {"unit": unit, "run_id": run, "region": region, "row": int(cell)}
+
+        def tweak(r):
+            was = J.clone(r)
+            kw["tweak"](was)
+            hit = all(r[k] == here[k] for k in same) and (n == 0 or was["n_eval"] > 0 and (n < J.POINTS or was["termination"] == "converged"))
+            J.solver_error(r, n) if hit else kw["tweak"](r)
+        return dict(kw, tweak=tweak)
+    ways.append(("오류로 끝난 행 하나", more(J.POINTS + 3, "unit", "run_id")))
+    ways.append(("처음 아홉 평가 안에서 함께 끝난 행들", more(3, "region", "row", "run_id")))
+    ways.append(("한 번도 불리지 않은 행들", more(0, "region", "run_id")))
     return g.choice(ways)
 
 
@@ -554,7 +654,7 @@ def blended(kw, stop, ran, g):
     """→ [(일어난 일, 섞인 이름의 수, 판정)] — 두 실행의 다른 칸을 이름으로 묶어 일부만 옮긴 기록 셋."""
     name, other = neighbour(kw, stop, ran, g)
     try:
-        a, b = J.folder(**kw), J.folder(**other)
+        a, b = built(kw), built(other)
     except (AssertionError, StopIteration, KeyError, IndexError):      # 만들 수 없는 짝 (멈춘 wave 의 뒤가 바뀌는 등)
         return []
     if not all(v[0] for r in (a, b) for v in J.judge(r).values()):
@@ -565,8 +665,9 @@ def blended(kw, stop, ran, g):
     bound = [n for n in names if not loose(n, stop)]
     for p in (0.2, 0.5, 0.8):
         some_of = [n for n in names if g.random() < p]
-        if not 0 < sum(n in bound for n in some_of) < len(bound):
-            continue
+        left, moved = [n for n in bound if n not in some_of], [n for n in bound if n in some_of]
+        if any(all(".exitcodes." in n or n in F.IN_A_SIZE for n in part) for part in (left, moved)):      # 종료 코드는 남은 작업자를 센 뒤에 읽고 (:362 · :367), 산출의 크기에는 폴더에 먼저 있던 것이 들어 있다 —
+            continue                                                   # 그것만 그대로이거나 그것만 바뀐 기록은 다른 정상 기록이다 (모두 그대로이거나 모두 바뀐 것도 섞은 것이 아니다)
         saved = [F.put(a, c[0], c[2]) for n in some_of for c in names[n]]
         said = F.judged(a, J.PIN_SMALL)
         out.append((name, len(some_of), said, tuple(some_of) if said == "받아들임" and len(some_of) < 20 else ()))
@@ -575,9 +676,9 @@ def blended(kw, stop, ran, g):
 
 
 def loose(name, stop):
-    """한쪽으로만 말하는 칸 (오류가 지나온 자리 · 출처 · 글과 경고), 벽시계, launcher 가 밖에서 잰 것과 끝 기록을 쓴 때 (폭 60 s 안) — 그것만 다른 기록은 다른 정상 기록이다
-    (facts_v5.py 의 `CLUES` · `CLOCKS` · `OUTSIDE`). 멈춘 실행에서는 끝의 stderr 크기도 — 끝내진 작업자가 마지막 점을 다시 평가하던 중이었는지는 적히지 않는다."""
-    free = {*F.CLUES, *F.CLOCKS, *F.OUTSIDE, "final_snapshot", *(["stderr_bytes_at_end"] if stop else [])}
+    """한쪽으로만 말하는 칸 (오류가 지나온 자리 · 출처 · 글), 벽시계, launcher 가 밖에서 잰 것과 끝난 뒤의 시각 — 그것만 다른 기록은 다른 정상 기록이다 (facts_v5.py 의 `WHY` 에 까닭이 있다).
+    멈춘 실행에서는 끝의 stderr 크기도 — 끝내진 작업자가 마지막 점을 다시 평가하던 중이었는지는 적히지 않는다."""
+    free = {*F.CLUES, *F.CLOCKS, *F.OUTSIDE, *F.AFTERWARDS, *(F.END_SIZE if stop else [])}
     return bool(set(re.split(r"[.\[\]]+", name)) & free) and not name.endswith("[].message")
 
 
@@ -587,12 +688,14 @@ def one(seed):
     LOOP.SALT = 7919 * seed + 1                                        # 실행마다 다른 어긋남
     J.CALM.clear()
     kw, ran = normal(g)
-    rec = finish(J.folder(**kw), kw, g)
+    rec = finish(built(kw), kw, g)
     a = J.judge(rec)
     n = a[START][4] or {}
-    stop = rec["END_RECORD"]["runner"]["persistent_stop"]
+    stop, called = rec["END_RECORD"]["runner"]["persistent_stop"], [ln for ln in rec["SUPERVISOR_A"] if ln["supervise_called"]]
     mix = (sum(map(len, rec["STORE_A"]["phase_a"].values())), len(rec["SUPERVISOR_A"]) == 1 and stop is not None, any(u in kw["hide"] for u in RHO), bool(n.get("unobserved")),
-           n.get("partials", 0), n.get("not_returned", 0), not rec["RUN_A"]["handoff"]["units"], rec["END_RECORD"]["validity"]["valid"] is not rec["RUN_A"]["validity"]["valid"], behind(rec))
+           n.get("partials", 0), n.get("not_returned", 0), not rec["RUN_A"]["handoff"]["units"], rec["END_RECORD"]["validity"]["valid"] is not rec["RUN_A"]["validity"]["valid"], behind(rec),
+           any(ln["owned_alive_after"] == 0 and ln["t_return"] - ln["t0"] - ln["t_stop"] > LOOP.GRACE for ln in called), any(ln["owned_alive_after"] for ln in called),
+           not all(ln["drain_ok"] for ln in called), rec["META"]["check4"]["bytes"] > J.LIMITS["disk_new"])
     names, rare = list(BREAK), [k for k, fits in RARE.items() if fits(kw, stop, ran, n)]
     first = rare[seed // 2 % len(rare)] if rare and seed % 2 == 0 else names[seed % len(names)]
     names.remove(first)                                                # 변조를 돌아가며 고르고, 바꿀 자리가 없으면 나머지에서 무작위로 고른다

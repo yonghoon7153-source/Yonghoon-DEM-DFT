@@ -1,20 +1,20 @@
-0. 바탕 23 — 정상 기록 64 의 칸 1765 을 모두 덮는다
-1. 칸 1765 (파일별 STORE_A 500 · ROWS_A 3 · SUPERVISOR_A 185 · HEADER 226 · IDENTITY 25 · COUNTS 42 · ROW_INTEGRITY_A 19 · WARNINGS 12 · RULE_A 156 · RESOURCES 19 · OPERATION 75 · END_RECORD 119 · RUN_A 40 · META 151 · PRECHECK 193) · 바꾼 기록 9143 = 거부 8715 + 받아들임 428
-   모두 거부 1638 · 일부만 거부 81 · 보지 않음 46 — 까닭 7 가지 · 까닭 없는 칸 0
-   표는 FIELD_TABLE_v5.json · sha256 1799290e0760df02a7f7788a934c37e44ab9fb9d893a54b40cfcc55669eb000f
+0. 바탕 25 — 정상 기록 77 의 칸 1801 을 모두 덮는다
+1. 칸 1801 (파일별 STORE_A 509 · ROWS_A 3 · SUPERVISOR_A 201 · HEADER 226 · IDENTITY 25 · COUNTS 42 · ROW_INTEGRITY_A 19 · WARNINGS 14 · RULE_A 156 · RESOURCES 19 · OPERATION 75 · END_RECORD 119 · RUN_A 40 · META 160 · PRECHECK 193) · 바꾼 기록 9475 = 거부 9029 + 받아들임 446
+   모두 거부 1674 · 일부만 거부 72 · 보지 않음 55 — 까닭 7 가지 · 까닭 없는 칸 0
+   표는 FIELD_TABLE_v5.json · sha256 3d5134e459d29c67a60e3fef7248ab5250bc8ffad1c1818142203668d6fb04ec
 2. 일부만 보는 칸
    STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].cpu: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_result · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].t_start_rel: 값 start_match 4 unit_verdict · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
-   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x[]: 값 start_match 10 store_copy / start_match 6 row_witness · 형 start_match 6 row_type · 아래로 start_match 10 store_copy / start_match 6 row_witness · 바로 위 start_match 10 store_copy / 받아들임 · 바로 아래 start_match 10 store_copy / start_match 6 row_witness — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x[]: 값 start_match 10 store_copy / start_match 6 row_witness · 형 start_match 6 row_type · 아래로 start_match 10 store_copy / start_match 6 row_type · 바로 위 start_match 10 store_copy / 받아들임 · 바로 아래 start_match 10 store_copy / start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 그 밖|phase_a.<unit>[].cpu: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · 그 밖|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_NE: 값 받아들임 / start_match 7 twin_rows · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_PE: 값 받아들임 / start_match 7 twin_rows · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_result · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · 그 밖|phase_a.<unit>[].t_start_rel: 값 start_match 4 unit_verdict · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|완료 · 그 밖|phase_a.<unit>[].x[]: 값 받아들임 · 형 start_match 6 row_type · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · ρ|phase_a.<unit>[].components.J_V: 값 start_match 2 rho_value · 형 start_match 6 row_type / start_match 2 valid_value · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 start_match 2 rho_value · 바로 아래 받아들임 — 최적화기가 돌려준 값
@@ -23,15 +23,15 @@
    STORE_A|완료 · ρ|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · ρ|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · ρ|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 — 최적화기가 돌려준 값
-   STORE_A|완료 · ρ|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].nit: 값 받아들임 · 형 start_match 6 row_result · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · ρ|phase_a.<unit>[].t_start_rel: 값 start_match 4 unit_verdict · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 9 rule_copy / start_match 13 loop_relation · 바로 위 start_match 9 rule_copy / 받아들임 · 바로 아래 start_match 9 rule_copy / 받아들임 — 감시가 그때 본 값
-   STORE_A|완료 · ρ|phase_a.<unit>[].x[]: 값 받아들임 / start_match 6 row_witness · 형 start_match 6 row_type · 아래로 받아들임 / start_match 6 row_witness · 바로 위 받아들임 · 바로 아래 받아들임 / start_match 6 row_witness — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].x[]: 값 받아들임 / start_match 6 row_witness · 형 start_match 6 row_type · 아래로 받아들임 / start_match 6 row_type · 바로 위 받아들임 · 바로 아래 받아들임 / start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].t_start_rel: 값 start_match 7 partial_type · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 아래로 start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].elapsed_s: 값 start_match 9 stop_text · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 아래로 start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.t_start: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 읽지 못함 · 아래로 start_match 7 partial_type · 바로 위 받아들임 · 바로 아래 받아들임 — 부분 기록의 수와 점
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings[]: 값 받아들임 · 형 start_match 7 partial_type — 부분 기록의 수와 점
-   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_total: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 받아들임 — 부분 기록의 수와 점
-   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_eval: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 start_match 7 partial_eval_bound — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_total: 값 start_match 7 partial_type · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 받아들임 — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_eval: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 start_match 7 partial_type — 부분 기록의 수와 점
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_nonfinite: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 start_match 7 partial_type — 부분 기록의 수와 점
    STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].t_start_rel: 값 start_match 9 stop_text · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 아래로 start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].n_eval_observed: 값 start_match 13 loop_relation · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 글 속의 수 받아들임 — 감시가 그때 본 값
@@ -43,14 +43,13 @@
    SUPERVISOR_A|부른 wave|[].samples.disk[].gap_since_valid: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    SUPERVISOR_A|부른 wave|[].workers.<번호>.t: 값 start_match 13 loop_relation · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    SUPERVISOR_A|부른 wave|[].worker_end.<번호>.t: 값 받아들임 / start_match 13 loop_relation · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
-   SUPERVISOR_A|부른 wave|[].t_stop: 값 받아들임 / start_match 9 stop_text · 형 start_match 읽지 못함 · 빠짐 start_match 4 called_line · 아래로 받아들임 / start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
-   SUPERVISOR_A|부른 wave|[].exitcodes.<번호>: 값 받아들임 · 형 start_match 13 loop_relation · 빠짐 start_match 13 loop_relation · 아래로 받아들임 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].t_stop: 값 start_match 13 loop_relation / start_match 9 stop_text · 형 start_match 읽지 못함 · 빠짐 start_match 4 called_line · 아래로 받아들임 / start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].exitcodes.<번호>: 값 start_match 13 loop_relation / 받아들임 · 형 start_match 13 loop_relation · 빠짐 start_match 13 loop_relation · 아래로 start_match 13 loop_relation / 받아들임 — 감시가 그때 본 값
    SUPERVISOR_A|부른 wave|[].structural[].t: 값 start_match 13 loop_relation · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    HEADER||prepare_elapsed_s: 값 start_match 12 deadline_copy · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
-   END_RECORD||stderr_bytes_at_end.bytes: 값 받아들임 · 형 start_match 13 output_size · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 끝에서 잰 시각과 용량
+   END_RECORD||stderr_bytes_at_end.bytes: 값 start_match 13 output_size · 형 start_match 13 output_size · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 끝에서 잰 시각과 용량
    RUN_A||record.final_snapshot: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 끝에서 잰 시각과 용량
-   RUN_A||record.output_bytes_after: 값 받아들임 · 형 start_match 12 run_a_copy · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — 끝에서 잰 시각과 용량
-   META||check4.bytes: 값 받아들임 · 형 start_match 12 launcher_copy · 빠짐 start_match 읽지 못함 · 아래로 받아들임 — launcher 가 그때 본 값
+   META||check4.bytes: 값 받아들임 · 형 start_match 12 launcher_copy · 빠짐 start_match 읽지 못함 · 아래로 start_match 13 output_size — launcher 가 그때 본 값
    META||child.group: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — launcher 가 그때 본 값
    META||child.group.observations: 값 받아들임 · 형 start_match 12 launcher_copy · 빠짐 start_match 읽지 못함 · 아래로 start_match 12 launcher_copy — launcher 가 그때 본 값
    META||child.timeout_s: 값 받아들임 · 형 start_match 12 launcher_copy · 빠짐 start_match 읽지 못함 · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — launcher 가 그때 본 값
@@ -60,10 +59,6 @@
    PRECHECK||approval.ledger_sha256: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — launcher 가 그때 본 값
    PRECHECK||seal_lock.lock_first_line: 값 받아들임 · 형 start_match 14 file_copy · 빠짐 start_match 읽지 못함 · 글 속의 수 start_match 14 file_copy — launcher 가 그때 본 값
    STORE_A|완료 · 평가 0|phase_a.<unit>[].cpu: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 최적화기가 돌려준 값
-   STORE_A|완료 · 평가 0|phase_a.<unit>[].error.message: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 평가 0|phase_a.<unit>[].error.traceback: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 읽지 못함 — 최적화기가 돌려준 값
-   STORE_A|완료 · 평가 0|phase_a.<unit>[].error.traceback[]: 값 받아들임 · 형 start_match 읽지 못함 · 글 속의 수 받아들임 — 최적화기가 돌려준 값
-   STORE_A|완료 · 평가 0|phase_a.<unit>[].error.type: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 평가 0|phase_a.<unit>[].t_start_rel: 값 start_match 4 unit_verdict · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].t_start_rel: 값 start_match 7 partial_type · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 아래로 start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
    STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].elapsed_s: 값 start_match 9 stop_text · 형 start_match 읽지 못함 · 빠짐 start_match 5 row_form · 아래로 start_match 9 stop_text · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
@@ -73,22 +68,18 @@
    STORE_A|완료 · 오류|phase_a.<unit>[].error.traceback: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 오류|phase_a.<unit>[].error.traceback[]: 값 받아들임 · 형 start_match 6 row_type · 글 속의 수 받아들임 — 최적화기가 돌려준 값
    STORE_A|완료 · 오류|phase_a.<unit>[].error.type: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 오류|phase_a.<unit>[].n_eval: 값 받아들임 · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 받아들임 — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].n_eval: 값 받아들임 · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 오류|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_result · 아래로 start_match 6 row_type — 최적화기가 돌려준 값
    STORE_A|완료 · 오류|phase_a.<unit>[].t_start_rel: 값 start_match 4 unit_verdict · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
-   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x[]: 값 받아들임 · 형 start_match 7 partial_type · 아래로 받아들임 · 바로 위 받아들임 · 바로 아래 받아들임 — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x[]: 값 받아들임 · 형 start_match 7 partial_type · 아래로 받아들임 / start_match 7 partial_type · 바로 위 받아들임 · 바로 아래 받아들임 / start_match 7 partial_type — 부분 기록의 수와 점
    STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.nit: 값 받아들임 · 형 start_match 7 partial_type · 빠짐 start_match 7 partial_type · 아래로 받아들임 — 부분 기록의 수와 점
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.message: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type · 글 속의 수 받아들임 — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.traceback: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.traceback[]: 값 받아들임 · 형 start_match 6 row_type · 글 속의 수 받아들임 — 최적화기가 돌려준 값
-   STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.type: 값 받아들임 · 형 start_match 6 row_type · 빠짐 start_match 6 row_type — 최적화기가 돌려준 값
    SUPERVISOR_A|부른 wave|[].worker_deadline.<번호>: 값 start_match 읽지 못함 · 형 start_match 읽지 못함 · 빠짐 start_match 13 loop_relation / 받아들임 — 감시가 그때 본 값
    SUPERVISOR_A|부른 wave|[].worker_deadline.<번호>.t: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 · 아래로 start_match 13 loop_relation · 바로 위 받아들임 · 바로 아래 받아들임 — 감시가 그때 본 값
 3. 받아들이는 칸의 까닭 — (보지 않는 칸 + 일부만 보는 칸)
-   최적화기가 돌려준 값 (0 + 36): 실험 자료로 다시 계산해야 맞는지 알 수 있는데 판정기는 자료를 열지 않는다. 점은 잔차 · 등급 · 닿은 경계 · 증인과 맞는지, 수는 형과 범위를 본다 (6). 다음 단계가 읽는 목적함수 값과 ρ 의 분모는 서로 견준다 (6 · 5). ρ 행의 두 성분은 값에서 되짚는다 — 값을 정한 쪽은 정확히 견주고, 다른 쪽은 그보다 크지 않다는 것만 본다 (C4-B 가 마지막 분모로 다시 나눌 때 읽는 값이다).
+   최적화기가 돌려준 값 (0 + 28): 실험 자료로 다시 계산해야 맞는지 알 수 있는데 판정기는 자료를 열지 않는다. 점은 상자 안인지, 잔차 · 등급 · 닿은 경계 · 증인과 맞는지를, 수는 형과 범위 (평가 9 ≤ `nfev` ≤ 9 + 2 × `nit`) 를 본다 (6). 같은 자료의 같은 점을 돌려준 두 행은 값과 성분도 같아야 한다 (7). 평가 수는 경고의 수와 견준다 (실행 안에서 평가 하나에 나는 경고의 수는 같다 — 오류로 끝난 행은 마지막 평가 하나의 폭이 있다). 다음 단계가 읽는 목적함수 값과 ρ 의 분모는 서로 견준다 (6 · 5). ρ 행의 두 성분은 값에서 되짚는다 — 값을 정한 쪽은 정확히 견주고, 다른 쪽은 그보다 크지 않다는 것만 본다 (C4-B 가 마지막 분모로 다시 나눌 때 읽는 값이다).
    부분 기록의 수와 점 (0 + 8): 작업자가 구조 오류와 함께 돌려준 것이다. 세 곳의 사본이 서로 같은지 (7 의 `pair`) 와 형 · 범위, 돌려받은 칸끼리 맞는지를 본다 — 평가 수는 감시가 본 하한이거나 그보다 하나 크고, 시작한 때는 시작 통지 뒤 · 받은 때 앞이다. 끝나지 않은 작업의 값이라 다음 단계는 읽지 않는다. 여기서는 세 곳을 함께 바꿨다.
    감시가 그때 본 값 (1 + 25): 표본의 값 · 첫 표본의 공백 · 작업자의 번호와 시작 · 끝 시각 · 작업의 시작 통지와 구조 사건의 시각 · 돌려받지 못한 작업의 평가 수 · 멈춘 시각 · 끝을 알린 뒤의 종료 코드 · 준비에 걸린 시간이다. 멈춘 까닭과 요약에 쓰인 것은 9 가 견주고, 산출의 크기는 돌려준 행의 수와 폭 안에서 견준다 (13). 나머지는 다른 시각과의 앞뒤 (12 · 13) 만 볼 수 있다. 중단 행의 지난 시간은 반올림의 여유 1 µs 안에서 견준다.
    적기만 하는 옛 값 (3 + 0): 배열을 봉인한 때의 C6 세대와, 이 단계가 쓰지 않는 배열의 표시다. 실행기도 견주지 않고 적기만 한다.
-   launcher 가 그때 본 값 (24 + 9): 시각 · 프로세스 번호 · 메모리와 디스크의 양 · 그 기기의 자리와 이름이다. 판정에 쓰이는 것 (종료 코드 · 시간 초과 · 정리 · 한도 · 사후 대조) 은 12 와 14 가 견주고, 기다린 시간과 한도 · 쓴 메모리는 실행기의 기록과 폭 안에서만 견준다 (12). 원장은 실행기가 따로 다시 읽으므로, 그 사이에 뒤에 글이 붙었으면 파일의 sha256 이 다를 수 있다 (승인 절은 12 가 견준다).
-   끝에서 잰 시각과 용량 (0 + 3): 시각과 산출의 양은 한도 안이면 받는다. 넘으면 `state` · 유효성 · 인계와 맞지 않는다 (12). stderr 의 크기는 돌려준 행의 수에서 나오는 크기와 폭 안에서 견준다 (13).
+   launcher 가 그때 본 값 (33 + 9): 시각 · 프로세스 번호 · 메모리와 디스크의 양 · 그 기기의 자리와 이름이다. 판정에 쓰이는 것 (종료 코드 · 시간 초과 · 정리 · 한도 · 사후 대조) 은 12 와 14 가 견주고, 기다린 시간과 한도 · 쓴 메모리는 실행기의 기록과 폭 안에서만 견준다 (12). 한도에서 끊은 자식의 신호와 남은 프로세스는 적기만 한다 — 그런 실행은 인계가 없다. 자식이 끝난 뒤에 잰 산출은 실행기가 잰 것에 그 뒤에 쓴 두 글의 길이를 더한 것보다 작지 않고 1 KiB 안이다 (13). 원장은 실행기가 따로 다시 읽으므로, 그 사이에 뒤에 글이 붙었으면 파일의 sha256 이 다를 수 있다 (승인 절은 12 가 견준다).
+   끝에서 잰 시각과 용량 (0 + 2): 끝의 시각은 마지막 wave 가 돌아온 뒤이고, 인계가 있으면 거기서 60 s 안이다. 기록 한도를 넘었으면 `state` · 유효성 · 인계가 그것과 맞아야 한다 (12). stderr 의 크기는 돌려준 행의 수에서 나오는 크기와 폭 안에서 견주고, 산출의 크기를 넘지 않는다 (13).
    설명 글 (18 + 0): 사람이 읽는 글이다. 어느 단계도 읽지 않는다.

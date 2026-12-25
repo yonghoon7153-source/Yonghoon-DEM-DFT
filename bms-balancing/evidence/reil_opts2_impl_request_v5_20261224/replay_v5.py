@@ -8,12 +8,15 @@
      구현한 뒤 요청서 §6-1 의 `test_t05_synthetic_records_match_the_runner` 가 이것을 실행기의 `StopRule_A` 에 넣는다
   4. 첫 표본의 때 — 감시가 적는 산술 그대로 (reil_c4_monitor.py:57–75) 만든 첫 표본을, 새 판정기의 `stop_shown` 이 모두 받는가 (요청서 v4 의 식은 끝자리 오차 때문에 일부를 거부했다)
   5. 우리가 고른 수 (감시 고리의 5 s 와 1.2 s · launcher 의 60 s 와 64 MiB) 에 견준 그 실행의 실제 값 — 정상 실행에서 얼마나 떨어져 있는가
-  6. 산출의 크기 — 돌아온 행마다 stderr 파일이 같은 바이트씩 늘었는가. 돌아온 행 하나를 숨기거나 지어내면 크기가 그것을 말하는가 (끝까지 돈 실행에서 · 멈춘 실행처럼 끝의 수를 쓰지 못할 때)
+  6. 산출의 크기 — 잰 크기들 사이의 늘어남이 그사이에 쓴 파일의 길이와 바이트까지 같은가 · 돌아온 행마다 stderr 파일이 같은 바이트씩 늘었는가. 돌아온 행 하나를 숨기거나 지어내면 크기가 그것을 말하는가 (끝까지 돈 실행에서 · 멈춘 실행처럼 끝의 수를 쓰지 못할 때)
+  7. 돌아온 행의 수와 점 · 여러 행이 함께 적은 같은 사실 (6 `row_type` · `row_result` · 7 `twin_rows`) — 그 실행의 행에서 어긋난 것이 있는가
+  8. 못 막는 것 — 반경 1.0 의 결과를 반경 0.1 의 기록에 얼마나 섞으면 받아들이는가 (7 `twin_rows` 는 점이 겹친 행만 센다)
 
 usage (저장소 뿌리에서): python3 -I -B …/replay_v5.py"""
 import bisect
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -188,17 +191,38 @@ def widths(J, store, rules, lines):
     meta, end = J.REAL["META"], J.REAL["RUN_A"]["record"]["final_snapshot"]
     more, spent = meta["child"]["wait_s"] - (end - J.REAL["HEADER"]["t_a0"]), meta["child_wait_s"] - meta["child"]["timeout_s"]
     share = max(x["value"] for line in lines for x in line["samples"]["rss"]) / (5 * 1024 * meta["child_maxrss_kib"])
-    gaps, wrote = [b["t0"] - a["t_return"] for a, b in zip(lines, lines[1:])], end - J.REAL["END_RECORD"]["deadlines"]["t_rec0"]
+    gaps, wrote, began = [b["t0"] - a["t_return"] for a, b in zip(lines, lines[1:])], end - lines[-1]["t_return"], J.REAL["END_RECORD"]["deadlines"]["t_rec0"] - lines[-1]["t_return"]
     print(f"폭 {LOOP.WIDTH} s 에 견준 2026-12-08 의 실제 (최대) — wave 의 시작에서 작업자가 시작을 알리기까지 {max(born):.3f} s · 작업 사이에 쉰 시간 {max(idle):.3f} s ({len(idle):,} 곳) · 시작을 알리고 첫 작업까지 {max(first):.3f} s · 마지막 작업에서 끝을 알리기까지 {max(last):.4f} s · "
           f"그때까지 끝났는데 세지 않은 행의 나이 {max(old):.3f} s · 한 바퀴 {max(turn):.3f} s")
     print(f"통지를 1 s 다 기다린 바퀴 {len(waits)} / {sum(n for n, _, _ in rounds):,} — {min(waits):.4f} – {max(waits):.4f} s (빈 큐로 세는 것은 1.0 이상 {LOOP.LONGEST_WAIT} s 미만) · "
           f"나머지 바퀴와 통지의 수 {' · '.join(f'{b:,}/{c:,}' for _, b, c in rounds)} · 한 tick 에 새로 센 완료는 많아야 {max(most)}")
     print(f"'다 읽었다' 고 말할 수 있는 때가 늦은 정도 — 1 번 wave 가운뎃값 {lag[0][len(lag[0]) // 2]:.2f} s · 최대 {lag[0][-1]:.1f} s · 나머지 wave 의 최대 {max(x[-1] for x in lag[1:]):.2f} s · "
           f"마지막 표본에서 멈출 때까지 길어야 {max(since):.2f} s (봐주는 것 {LOOP.AFTER_LAST} s)")
-    print(f"launcher 의 폭 {J.LEFT_OVER_S:.0f} s 와 {J.LEFT_OVER_B >> 20} MiB — 실행기가 산 시간보다 더 기다린 것 {more:.3f} s · 마지막 wave 가 돌아온 때에서 마지막 쓰기까지 {wrote:.2f} s · 메모리 표본의 최대 ÷ (가장 컸던 프로세스 × 5) = {share:.2f} · 사전 대조까지 쓴 시간 {spent:.3f} s (한도는 300 s) · "
+    back = [line["t_return"] - line["t0"] - line["t_stop"] for line in lines]
+    print(f"멈춘 때에서 돌아온 때까지 {min(back):.4f} – {max(back):.4f} s ({len(back)} wave 모두 중지 없이 끝났고 남은 작업자가 없다 — 위쪽 끝은 {LOOP.GRACE + LOOP.LAST_DRAIN} s)")
+    assert all(line["global_stop"] is None and line["owned_alive_after"] == 0 and line["drain_ok"] for line in lines) and LOOP.LAST_DRAIN <= min(back) and max(back) < LOOP.GRACE / 5
+    print(f"launcher 의 폭 {J.LEFT_OVER_S:.0f} s 와 {J.LEFT_OVER_B >> 20} MiB — 실행기가 산 시간보다 더 기다린 것 {more:.3f} s · 마지막 wave 가 돌아온 때에서 마지막 쓰기까지 {wrote:.2f} s (기록을 시작하기까지 {began:.4f} s) · 기록을 시작한 때에서 launcher 가 본 끝까지 {wrote - began + more:.2f} s · 메모리 표본의 최대 ÷ (가장 컸던 프로세스 × 5) = {share:.2f} · 사전 대조까지 쓴 시간 {spent:.3f} s (한도는 300 s) · "
           f"폭을 두지 않은 wave 사이의 틈 {max(gaps):.2f} s")
-    assert max(*born, *idle, *first, *last, *old) < LOOP.WIDTH / 5 and 0 < more < J.LEFT_OVER_S / 5 and 0 < wrote < J.LEFT_OVER_S / 5 and share < 1 and spent < 300 / 5
+    assert max(*born, *idle, *first, *last, *old) < LOOP.WIDTH / 5 and 0 < more < J.LEFT_OVER_S / 5 and 0 < began < wrote < J.LEFT_OVER_S / 5 and share < 1 and spent < 300 / 5
     assert max(waits) < LOOP.LONGEST_WAIT and max(since) < LOOP.AFTER_LAST / 5
+
+
+def chain(J, lines):
+    """잰 크기들 사이의 늘어남이 그사이에 쓴 파일의 길이와 바이트까지 같은가 — 커밋된 파일 그대로."""
+    waves = json.loads((RUN / "OPERATION.json").read_bytes())["waves"]
+    long = [len(x) for x in (RUN / "SUPERVISOR_A.jsonl").read_bytes().splitlines(keepends=True)]
+    again, end, seen = [w["resources"]["p6"]["new"] for w in waves], J.REAL["RUN_A"]["record"]["output_bytes_after"], J.REAL["META"]["check4"]["bytes"]
+    apart = [ln["samples"]["disk"][0]["value"][0] - n - more for ln, n, more in zip(lines[1:], again, long)]
+    files = {n: (RUN / n).stat().st_size for n in (*J.RECORDED, "END_RECORD.json")}
+    print(f"크기의 사슬 — wave 뒤에 다시 잰 것에 감시 줄의 길이를 더한 것이 다음 wave 의 첫 디스크 표본과 같은 곳 {sum(v == 0 for v in apart)} / {len(apart)} · 마지막으로 다시 잰 것 {again[-1]:,} B 에 줄 하나와 파일 {len(files)} 개의 "
+          f"길이를 더한 것이 끝 기록을 쓴 뒤의 {end:,} B 와 같음 {again[-1] + long[-1] + sum(files.values()) == end} · launcher 가 잰 {seen:,} B 는 거기에 실행기의 마지막 출력 줄과 launcher 의 저장소 상태 글 {J.AFTER_BYTES:,} B 를 더한 것 "
+          f"{end + J.AFTER_BYTES == seen}")
+    assert not any(apart) and again[-1] + long[-1] + sum(files.values()) == end and end + J.AFTER_BYTES == seen
+
+
+def growths(marks):
+    """잰 차례의 크기 (`LOOP.grown` 의 꼴) → 판정기가 보는 늘어남 — 이웃한 둘 사이와, 맨 앞의 것에서 하나씩."""
+    return [LOOP.between(a, b) for a, b in zip(marks, marks[1:])] + [LOOP.between(marks[0], b) for b in marks[2:]]
 
 
 def told_as_failed(rows, some):
@@ -206,29 +230,37 @@ def told_as_failed(rows, some):
     return [dict(r, termination="solver_error") if i in some else r for i, r in enumerate(rows)]
 
 
-def sizes(J):
-    """산출의 크기와 돌아온 행의 수 — 그 실행의 값과, 행 하나를 숨기거나 지어냈을 때."""
-    rec, waves, told, whole = J.rebuilt(True), [], [], []
+def sizes(J, rec, small=None):
+    """산출의 크기와 돌아온 행의 수 — 그 실행의 값과, 행 하나를 숨기거나 지어냈을 때. small = 줄인 표의 온전한 기록 (거기서는 한 줄만 적는다)."""
+    waves, told, whole = [], [], []
     for ln, w, o in zip(rec["SUPERVISOR_A"], rec["RULE_A"]["waves"], rec["OPERATION"]["waves"]):
         rows = [r for u in ln["units"] for r in rec["STORE_A"]["phase_a"][u]]
         waves.append((ln, w["stop_rule"], rows, o["resources"]["p6"]["new"]))
 
     def seen(k, rows):
         ln, one, _, p6 = waves[k]
-        inside, first, rest, all_of = LOOP.grown(LOOP.View(ln, one, rows))
-        return [*inside, (p6 - first, *rest)], all_of
+        inside, all_of = LOOP.grown(LOOP.View(ln, one, rows))
+        return growths([*inside, (p6, *all_of, ln["t_return"] - ln["t0"], ln["t_return"] - ln["t0"])]), all_of
     for k, (ln, _, rows, p6) in enumerate(waves):
         a, b = seen(k, rows)
         told, whole = [*told, a], [*whole, b]
     back = [sum(r["termination"] != "solver_error" for r in rows) for _, _, rows, _ in waves]
     grew = [p6 - ln["samples"]["disk"][0]["value"][0] for ln, _, _, p6 in waves]
     end, least, most = rec["END_RECORD"]["stderr_bytes_at_end"]["bytes"], J.CELLS + sum(a for a, _ in whole), J.CELLS + sum(b for _, b in whole)
+    ends = [*(x for a in told for x in a), (end, least, most, LOOP.OTHER_WORDS)]
     block = end // (sum(back) + J.CELLS)
     tries = [(r["n_eval"], r["warnings_n_total"]) for _, _, rows, _ in waves for r in rows if r["n_eval"]]
     same = {w // n for n, w in tries}
-    print(f"산출의 크기 — 끝의 stderr {end:,} B = {block:,} × (돌아온 행 {sum(back):,} + 셀 {J.CELLS}) {end == block * (sum(back) + J.CELLS)} · wave 마다 첫 디스크 표본에서 wave 뒤에 다시 잰 것까지 = {block:,} × 그 wave 의 돌아온 행 "
-          f"{sum(g == block * n for g, n in zip(grew, back))} / {len(waves)} · 평가 {sum(n for n, _ in tries):,} 번 · 평가마다의 경고 {sorted(same)}")
-    print(f"   모두에 맞는 덩어리의 크기 — 끝의 수 없이 {LOOP.block_range([x for a in told for x in a], 1)} · 끝의 수까지 {LOOP.block_range([*(x for a in told for x in a), (end, least, most, LOOP.OTHER_WORDS)], 1)}")
+    if small is None:
+        print(f"산출의 크기 — 끝의 stderr {end:,} B = {block:,} × (돌아온 행 {sum(back):,} + 셀 {J.CELLS}) {end == block * (sum(back) + J.CELLS)} · wave 마다 첫 디스크 표본에서 wave 뒤에 다시 잰 것까지 = {block:,} × 그 wave 의 돌아온 행 "
+              f"{sum(g == block * n for g, n in zip(grew, back))} / {len(waves)} · 평가 {sum(n for n, _ in tries):,} 번 · 평가마다의 경고 {sorted(same)}")
+        print(f"   모두에 맞는 덩어리의 크기 — 끝의 수 없이 {LOOP.block_range([x for a in told for x in a], 1)} · 끝의 수까지 {LOOP.block_range(ends, 1)}")
+        paths = [len(p) for p in re.findall(rb"(?m)^(/[^:\n]*):\d+: ", (RUN.parent / "07_phase_a.stderr.log").read_bytes())]
+        lines, long = len(paths) // (sum(back) + J.CELLS), max(paths)
+        rest = block - lines * long
+        print(f"   한 덩어리의 글 — 경로로 시작하는 줄 {lines} (경로 {long} 자) 과 나머지 {rest} B. 판정기가 두는 위쪽 끝 {LOOP.BLOCK_MOST:,} B 는 경로가 {(LOOP.BLOCK_MOST - rest) // lines:,} 자일 때까지다")
+        assert min(paths) == long and len(paths) == lines * (sum(back) + J.CELLS)
+    words = []
     for what, d in (("숨기면", -1), ("지어내면", 1)):
         caught = {True: 0, False: 0}
         for k, (_, _, rows, _) in enumerate(waves):
@@ -244,8 +276,13 @@ def sizes(J):
                 caught[True] += LOOP.block_range([*rest, *here, (end, least + d, most + d, LOOP.OTHER_WORDS)], 1) is None
                 tried = caught.setdefault("n", 0) + 1
                 caught["n"] = tried
-        print(f"   돌아온 행 하나를 {what} — {caught['n']} 자리 가운데 끝의 수까지 보면 {caught[True]} · 끝의 수 없이 {caught[False]} 을 거부")
-        assert caught[True] == caught["n"]
+        words.append(f"{what} {caught['n']} 자리 가운데 {caught[True]}")
+        if small is None:
+            print(f"   돌아온 행 하나를 {what} — {caught['n']} 자리 가운데 끝의 수까지 보면 {caught[True]} · 끝의 수 없이 {caught[False]} 을 거부")
+            assert caught[True] == caught["n"]
+    if small is not None:
+        print(f"   줄인 표의 온전한 기록 {small} (가장 큰 wave 의 행 {max(len(rows) for _, _, rows, _ in waves):,} — 전체 크기에서는 5,632) — 모두에 맞는 덩어리의 크기 {LOOP.block_range(ends, 1)} · 돌아온 행 하나를 {' · '.join(words)} 를 크기만으로 거부")
+        return
     assert len(same) == 1 and all(w == n * min(same) for n, w in tries)
     assert end == block * (sum(back) + J.CELLS) == LOOP.BLOCK * (sum(back) + J.CELLS) and all(g == block * n for g, n in zip(grew, back))
 
@@ -265,14 +302,101 @@ def sizes_if_stopped(J):
         back = [i for i, r in enumerate(then) if r["state"] == "COMPLETED" and r["termination"] != "solver_error"]
 
         def fits(some):
-            inside, first, rest, (least, most) = LOOP.grown(LOOP.View(cut, rule, told_as_failed(then, some)))
-            return LOOP.block_range([*inside, (x["value"][0] - first, *rest), (LOOP.BLOCK * (J.CELLS + len(back)), J.CELLS + least, J.CELLS + most, LOOP.OTHER_WORDS)], 1) is not None
+            inside, (least, most) = LOOP.grown(LOOP.View(cut, rule, told_as_failed(then, some)))
+            told = growths([*inside, (x["value"][0], least, most, at, at)])
+            return LOOP.block_range([*told, (LOOP.BLOCK * (J.CELLS + len(back)), J.CELLS + least, J.CELLS + most, LOOP.OTHER_WORDS)], 1) is not None
         assert fits(set())
         back.sort(key=lambda i: then[i]["t_end"])
         old = [i for i in back if then[i]["t_end"] - ln["t0"] <= at - 2 * LOOP.WIDTH]
         got.append([next((n for n in range(len(order)) if not fits(set(order[:n + 1]))), len(order)) for order in (back, old[::-1])])
     print(f"   첫 wave 를 디스크 표본 {len(got)} 곳에서 멈춘 것으로 보면 — 오류로 적어도 크기가 맞는 행: 먼저 끝난 것부터 {min(a for a, _ in got)} – {max(a for a, _ in got)} · "
           f"멈추기 {2 * LOOP.WIDTH:.0f} s 앞까지 끝난 것 가운데 늦게 끝난 것부터 {min(b for _, b in got)} – {max(b for _, b in got)} (그 뒤에 끝난 것은 보지 않음)")
+
+
+def rows_and_twins(J, store):
+    """그 실행의 행에서 — 돌아온 행마다의 수와 점, 그리고 여러 행이 함께 적은 같은 사실. 시작점은 그 실행의 반경 1.0 으로 다시 구한다."""
+    rows = [(u, r) for u, rs in store["phase_a"].items() for r in rs]
+    back = [(u, r) for u, r in rows if r["termination"] != "solver_error"]
+    evals, turns, over = [r["nfev"] for _, r in back], [r["nit"] for _, r in back], [float(J.over_by(r)) for _, r in back]
+    outside = sum(not all(a <= v <= b for v, a, b in zip(r["x"], *J.box_of(r["region"]))) for _, r in back)
+    print(f"돌아온 행 {len(back):,} — 평가 수 {min(evals):,} – {max(evals):,} · 반복 수 {min(turns):,} – {max(turns):,} · 평가 수가 {J.POINTS} – {J.POINTS} + 2 × 반복 수의 밖 {sum(not J.POINTS <= e <= J.POINTS + 2 * t for e, t in zip(evals, turns))} · "
+          f"반복 {J.ROUNDS} 미만 {sum(t < J.ROUNDS for t in turns)} · 상자 밖의 점 {outside} · 간격 제약을 어긴 만큼의 최대 {max(over):.3g} (봐주는 것 {float(2 * J.KEPT):g}) · `fun` 과 `value` 가 다른 행 {sum(not J.eq(r['fun'], r['value']) for _, r in back)} · "
+          f"재평가의 오류 {sum(r['reeval_error'] is not None for _, r in back)}")
+    assert all(J.POINTS <= e <= J.POINTS + 2 * t and t >= J.ROUNDS for e, t in zip(evals, turns)) and not outside and max(over) <= 2 * J.KEPT
+    task = {r["task_id"]: r for _, r in rows}
+    seen = {}
+
+    def need(name, where, ok, extra=None):
+        seen[where] = ok
+    J.twin_rows(need, {u: [dict(r, x_base=[u, r["run_id"]]) for r in rs] for u, rs in store["phase_a"].items()}, task)      # 시작점의 칸이 아직 없는 기록 — 저마다 다르다고 적으면 마지막 자리는 거짓이어야 한다
+    group, points, starts, ends, old, froms = {}, {}, {}, {}, J.RADIUS, set()
+    J.RADIUS, cache = 1.0, dict(J.CACHE)
+    J.CACHE.clear()
+    for u, r in rows:
+        kind, region, row = u.split("|")
+        group.setdefault((row, J.BOX_OF[region], r["run_id"]), []).append(r)
+        begin = json.dumps(J.predict(r["x0"], *J.box_of(region))["x_base"])
+        starts.setdefault((u, begin), []).append(json.dumps([r[k] for k in ("x", "fun", "nfev", "nit", "n_eval", "error")]))
+        if r["x"] is not None:
+            if J.cornered(r):
+                froms.add((u, begin))
+            ends.setdefault((u, json.dumps(r["x"])), []).append(begin)
+            points.setdefault((row, json.dumps(r["x"])), []).append(r)
+    J.RADIUS = old
+    J.CACHE.clear()
+    J.CACHE.update(cache)
+    early = sum(any(r["error"] is not None and r["n_eval"] <= J.POINTS for r in rs) for rs in group.values())
+    print(f"여러 행이 함께 적은 같은 사실 — 자료 행 · 상자 · run 이 같은 묶음 {len(group):,} 가운데 처음 {J.POINTS} 평가 안에서 오류가 난 묶음 {early:,} · 어긋남 {0 if seen['처음 아홉 평가'] else '있음'} · 한 번도 불리지 않은 행 "
+          f"{sum(r['n_eval'] == 0 for _, r in rows)} · 돌려준 점이 비트까지 같은 묶음 {sum(len(v) > 1 for v in points.values()):,} (행 {sum(len(v) for v in points.values() if len(v) > 1):,}) · 거기서 값이나 라벨이 다른 것 "
+          f"{0 if seen['같은 점의 값'] else '있음'}")
+    same = [v for v in starts.values() if len(v) > 1]
+    strangers, corners = sum(len(v) for v in ends.values() if len(set(v)) > 1), sum(J.cornered(r) for _, r in back)
+    print(f"반경 1.0 에서 시작점이 같아지는 묶음 {len(same):,} (행 {sum(map(len, same)):,}) — 결과가 다른 묶음 {sum(len(set(v)) > 1 for v in same)}. 그 시작점이 다른데 돌려준 점이 비트까지 같은 행 {strangers} · 꼭짓점에서 끝난 행 {corners} (그 실행의 시작점은 {len(froms)} 가지). "
+          f"그 행들의 시작점이 저마다 달랐다고 적으면 7 `twin_rows` 의 마지막 자리가 받아들이는가 {seen['다른 시작점의 같은 점']}")
+    lowest = {u: min((r for r in rs if r["witness"] == "valid"), key=lambda r: r["value"]) for u, rs in store["phase_a"].items() if u.startswith(("J_V|A0|", "J_D|A0|"))}
+    loose = [f"{u} 의 run {r['run_id']}" for u, r in lowest.items() if J.told_twice(dict(r, fun=r["value"] * (1 + J.SAME_POINT / 2)), J.box_of("A0"))]      # `fun` 을 그만큼 다르게 적어도 받아들이는 행
+    print(f"ρ 의 분모를 정하는 unit {len(lowest)} — 가장 작은 값의 행이 끝자리가 갈리는 좌표에 놓인 것 {len(loose)} ({' · '.join(loose)}): 거기서는 두 번 적힌 값을 상대 {J.SAME_POINT:g} 안에서 다르게 적어도 받아들인다")
+    assert seen == {"처음 아홉 평가": True, "불리지 않음": True, "같은 점의 값": True, "다른 시작점의 같은 점": False} and not any(len(set(v)) > 1 for v in same) and not strangers
+
+
+RESULT = ("x", "fun", "value", "status", "message", "termination", "nfev", "nit", "n_eval", "n_nonfinite", "residuals", "feasibility_class", "active", "witness", "n_out_PE", "n_out_NE")
+
+
+def mixed(J, store):
+    """반경 1.0 의 결과를 그대로 옮겨 적은 행이 섞인 기록 — 세는 것은 점이 겹친 행뿐이라, 서로 다른 점 하나에 한 행씩이면 몇 행이든 받아들인다."""
+    real, back = store["phase_a"], {u: [r for r in rs if r["x"] is not None] for u, rs in store["phase_a"].items()}
+    apart = {u: len({json.dumps(r["x"]) for r in rs}) for u, rs in back.items() if rs}
+    left = {u: sum(J.eq(r["x"], was["x"]) and J.eq(r["fun"], was["fun"]) and r["nfev"] == was["nfev"] for r, was in zip(*(sorted(s[u], key=lambda r: r["run_id"]) for s in (J.rebuilt(True)["STORE_A"]["phase_a"], real)))
+                       if was["x"] is not None) for u in apart}
+    print(f"다른 반경의 결과를 섞은 기록 — 그 실행의 unit 마다 돌려준 점 가운데 서로 다른 것 {min(apart.values())} – {max(apart.values())} · 되살린 정상 기록 (한 점에 모인 행은 떼어 놓은 것) 에 반경 1.0 의 결과 그대로 남은 행 unit 마다 "
+          f"{min(left.values())} – {max(left.values())} · 모두 {sum(left.values()):,}")
+
+    def told(units, more):
+        """unit 마다 점이 서로 다른 행 하나씩과, 가장 큰 무리 하나에서 more 행을 더 반경 1.0 의 결과로 적은 기록."""
+        some = {}
+        for u in units:
+            same = {}
+            for r in back[u]:
+                same.setdefault(json.dumps(r["x"]), []).append(r)
+            most = max((v for v in same.values() if not J.cornered(v[0])), key=len)
+            some[u] = {r["run_id"]: r for r in [v[0] for v in same.values()] + most[1:1 + more]}
+
+        def put(r):
+            if r["run_id"] in some.get(r["unit"], ()):
+                was = some[r["unit"]][r["run_id"]]
+                r.update({k: J.clone(was[k]) for k in (*RESULT, *J.WARN)})
+        rec = J.folder(tweak=put)
+        return sum(map(len, some.values())), rec, J.judge(rec)
+    u, four = "J_V|A0|1", ("J_V|A0|1", "J_D|A0|1", "J_V|A0|2", "J_D|A0|2")
+    for more in (0, J.SAME_ENDS - 2, J.SAME_ENDS - 1):
+        n, _, got = told((u,), more)
+        print(f"   작은 정상 기록의 {u} 128 행 가운데 {n} 행을 그 결과로 적음 (겹친 점의 행은 많아야 {more + 1}) → {J.show(got) if not all(v[0] for v in got.values()) else '받아들임'}")
+        assert all(v[0] for v in got.values()) == (more < J.SAME_ENDS - 1)
+    n, rec, got = told(four, 0)
+    dens = rec["STORE_A"]["rho_denominators"]
+    low = {u: min(r["value"] for r in back[u] if r["witness"] == "valid") for u in four}
+    taken = sum(J.eq(low[f"{o}|A0|{row}"], v) for row in (1, 2) for o, v in zip(("J_V", "J_D"), dens[f"rho|A0|{row}"]))
+    print(f"   네 unit ({' · '.join(four)}) 에 점마다 한 행씩 {n} 행 → {'받아들임' if all(v[0] for v in got.values()) else J.show(got)} · 그 기록의 ρ 의 분모 넷 가운데 반경 1.0 의 최솟값인 것 {taken}")
 
 
 def main():
@@ -296,8 +420,12 @@ def main():
     normals(J)
     first_samples(J)
     widths(J, store, rules, lines)
-    sizes(J)
+    chain(J, lines)
+    rows_and_twins(J, store)
+    mixed(J, store)
+    sizes(J, J.rebuilt(True))
     sizes_if_stopped(J)
+    sizes(J, J.NORMAL["complete"](), "complete")
 
 
 if __name__ == "__main__":

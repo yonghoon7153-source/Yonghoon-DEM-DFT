@@ -76,7 +76,7 @@
    거부   rule_event_with_a_partial (바탕 stop_rule_event) — start_match 거짓 7 entry_task (번호 없는 항목의 꼴) · options_binding 참
    거부   recording_began_later_in_a_run_without_waves (바탕 waves_zero) — start_match 거짓 12 deadline_copy (wave 0 의 t_rec0) · options_binding 참
    받아들임 module_row_not_ok_in_the_precheck (바탕 complete)
-== 두 창이 적지 않은 것 · 이 판을 쓰면서 우리가 찾은 것 70 — v4 의 규칙이 받아들임 33 · 거부 5 · 넣을 수 없음 32
+== 두 창이 적지 않은 것 · 이 판을 쓰면서 우리가 찾은 것 134 — v4 의 규칙이 받아들임 29 · 거부 4 · 넣을 수 없음 101
    넣을 수 없음 memory_gap_shorter_than_the_samples_say (바탕 memory_gap_during_a_disk_sample) — 바탕 memory_gap_during_a_disk_sample 가 v4 에 없다
    받아들임 memory_gap_told_as_the_deadline (바탕 measurement_deadline)
    받아들임 one_more_round_after_the_sample_over_the_limit (바탕 memory_stop)
@@ -93,7 +93,6 @@
    받아들임 converged_without_a_finite_value (바탕 complete)
    받아들임 converged_against_the_constraint (바탕 complete)
    넣을 수 없음 value_not_finite_without_such_an_evaluation (바탕 rows_without_a_witness) — 바탕 rows_without_a_witness 가 바뀌지 않는다
-   넣을 수 없음 labels_counted_although_the_reevaluation_failed (바탕 rows_without_a_witness) — 바탕 rows_without_a_witness 가 바뀌지 않는다
    넣을 수 없음 launcher_told_nothing_of_the_changed_source (바탕 invalid_input_changed_at_the_end) — 바탕 invalid_input_changed_at_the_end 가 바뀌지 않는다
    받아들임 smallest_cost_told_as_the_median (바탕 complete)
    넣을 수 없음 slow_unit_not_told_in_a_cost_stop (바탕 cost_stop_when_a_unit_was_slow_too) — 바탕 cost_stop_when_a_unit_was_slow_too 가 v4 에 없다
@@ -101,42 +100,44 @@
    넣을 수 없음 error_before_the_option_warning_told_as_structural (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 broken_units_in_the_order_of_their_letters (바탕 invalid_two_bad_wall_times) — 바탕 invalid_two_bad_wall_times 가 v4 에 없다
    거부   partial_of_a_task_that_never_began (바탕 stopped) — start_match 거짓 7 partial_identity (task_id) · options_binding 참
-   받아들임 rows_of_a_slow_unit_made_up (바탕 unit_over_900_s)
+   넣을 수 없음 rows_of_a_slow_unit_made_up (바탕 unit_over_900_s) — 바탕 unit_over_900_s 에 그 자리가 없다 (KeyError)
    넣을 수 없음 last_row_of_a_slow_unit_made_up (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 next_unit_told_as_the_slow_one (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 late_end_moved_inside_900_s (바탕 slow_unit_in_a_stopped_wave) — 바탕 slow_unit_in_a_stopped_wave 에 그 자리가 없다 (KeyError)
-   받아들임 running_tasks_told_as_never_begun (바탕 unit_over_900_s)
-   거부   slow_unit_told_as_a_dead_worker (바탕 unit_over_900_s) — start_match 거짓 9 stop_text (감시) · options_binding 참
-   받아들임 error_told_as_the_deadline (바탕 worker_event)
-   받아들임 error_told_as_the_deadline_without_the_clock_of_the_launcher (바탕 worker_event)
+   넣을 수 없음 running_tasks_told_as_never_begun (바탕 unit_over_900_s) — 바탕 unit_over_900_s 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 slow_unit_told_as_a_dead_worker (바탕 unit_over_900_s) — 바탕 unit_over_900_s 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 error_told_as_the_deadline (바탕 worker_event) — 바탕 worker_event 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 error_told_as_the_deadline_without_the_clock_of_the_launcher (바탕 worker_event) — 바탕 worker_event 에 그 자리가 없다 (KeyError)
    넣을 수 없음 structural_error_long_before_the_stop (바탕 None) — 바탕 None 가 v4 에 없다
-   받아들임 last_word_of_a_worker_dropped (바탕 two_partials)
-   받아들임 running_tasks_told_as_never_begun_in_a_busy_wave (바탕 stopped)
+   넣을 수 없음 last_word_of_a_worker_dropped (바탕 two_partials) — 바탕 two_partials 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 running_tasks_told_as_never_begun_in_a_busy_wave (바탕 stopped) — 바탕 stopped 에 그 자리가 없다 (KeyError)
    넣을 수 없음 slow_row_told_as_ended_early (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 worker_told_as_resting_before_a_slow_task (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 last_finished_task_never_counted (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 error_long_before_the_stop_in_a_busy_wave (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 piled_up_notices_told_as_counted_at_once (바탕 notices_piled_up) — 바탕 notices_piled_up 가 v4 에 없다
-   거부   rows_of_a_slow_unit_spread_over_its_900_s (바탕 unit_over_900_s) — start_match 거짓 9 stop_text (감시) · options_binding 참
+   넣을 수 없음 rows_of_a_slow_unit_spread_over_its_900_s (바탕 unit_over_900_s) — 바탕 unit_over_900_s 에 그 자리가 없다 (KeyError)
    넣을 수 없음 last_wave_hidden_behind_a_dead_worker (바탕 None) — 바탕 None 가 v4 에 없다
-   받아들임 rows_of_a_slow_unit_squeezed_into_its_last_moments (바탕 unit_over_900_s)
-   받아들임 rows_made_up_before_a_memory_stop (바탕 memory_stop)
+   넣을 수 없음 rows_of_a_slow_unit_squeezed_into_its_last_moments (바탕 unit_over_900_s) — 바탕 unit_over_900_s 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 rows_made_up_before_a_memory_stop (바탕 memory_stop) — 바탕 memory_stop 에 그 자리가 없다 (KeyError)
    넣을 수 없음 best_rows_told_as_failed_before_the_first_evaluation (바탕 None) — 바탕 None 가 v4 에 없다
-   받아들임 output_of_a_wave_smaller_than_before (바탕 complete)
+   넣을 수 없음 output_of_a_wave_smaller_than_before (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
    받아들임 late_return_told_as_in_time_in_the_table_of_deadlines (바탕 invalid_returned_too_late)
+   넣을 수 없음 late_return_told_as_just_in_time (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 late_return_after_a_wave_that_was_not_called (바탕 None) — 바탕 None 가 v4 에 없다
    받아들임 data_of_another_digest (바탕 complete)
    받아들임 half_cell_of_another_digest (바탕 complete)
    받아들임 another_number_of_points (바탕 complete)
    넣을 수 없음 evaluations_not_told_but_their_warnings (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 evaluations_not_told_but_their_warnings_in_a_partial (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 option_warning_told_as_an_exception_of_the_worker (바탕 None) — 바탕 None 가 v4 에 없다
-   받아들임 option_warning_in_a_second_event (바탕 two_partials)
-   받아들임 option_warning_only_in_a_partial (바탕 stopped)
+   넣을 수 없음 option_warning_in_a_second_event (바탕 two_partials) — 바탕 two_partials 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 option_warning_only_in_a_partial (바탕 stopped) — 바탕 stopped 에 그 자리가 없다 (KeyError)
    넣을 수 없음 value_over_another_denominator (바탕 None) — 바탕 None 가 v4 에 없다
-   받아들임 objective_below_zero (바탕 complete)
+   넣을 수 없음 objective_below_zero (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
    넣을 수 없음 denominator_below_zero (바탕 None) — 바탕 None 가 v4 에 없다
    받아들임 two_evaluations_not_told (바탕 stopped)
-   받아들임 unknown_option_in_every_row (바탕 complete)
+   넣을 수 없음 unknown_option_in_every_row (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
    넣을 수 없음 stopped_by_an_option_warning (바탕 None) — 바탕 None 가 v4 에 없다
    넣을 수 없음 stopped_by_an_option_warning_after_an_error (바탕 None) — 바탕 None 가 v4 에 없다
    받아들임 late_return_told_as_in_time (바탕 complete)
@@ -147,3 +148,66 @@
    넣을 수 없음 memory_stop_made_up (바탕 memory_stop) — 바탕 memory_stop 가 바뀌지 않는다
    거부   ledger_sha256_of_the_precheck_without_its_form (바탕 complete) — start_match 거짓 12 approval_copy (HEADER.approval) · options_binding 참
    받아들임 approval_names_another_request_in_both (바탕 complete)
+   넣을 수 없음 row_never_evaluated_told_as_evaluated (바탕 no_call_row) — 바탕 no_call_row 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 partial_never_evaluated_told_as_evaluated (바탕 stopped_no_call_partial) — 바탕 stopped_no_call_partial 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 option_warning_told_as_an_error_of_the_reevaluation (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 option_warning_left_in_the_trace_of_another_error (바탕 stopped_in_reevaluation)
+   받아들임 error_of_a_row_without_its_trace (바탕 no_call_row)
+   넣을 수 없음 spent_budget_told_as_converged (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 warnings_counted_without_a_text (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 late_end_moved_inside_900_s_with_its_cpu_left (바탕 slow_unit_in_a_stopped_wave) — 바탕 slow_unit_in_a_stopped_wave 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 late_end_moved_a_little_inside_900_s (바탕 slow_unit_in_a_stopped_wave) — 바탕 slow_unit_in_a_stopped_wave 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 slow_task_told_as_shorter_than_its_notices (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 unread_queue_told_as_read (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 queue_left_unread_although_everyone_ended_by_itself (바탕 invalid_queue_left_unread) — 바탕 invalid_queue_left_unread 가 v4 에 없다
+   받아들임 worker_failed_in_a_wave_without_a_stop (바탕 complete)
+   넣을 수 없음 process_left_behind_told_as_gone (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 process_left_behind_made_up (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 finished_wave_told_as_never_begun (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 median_of_a_tick_dropped (바탕 complete) — 바탕 complete 에 그 자리가 없다 (IndexError)
+   받아들임 preparation_told_as_shorter (바탕 complete)
+   받아들임 output_at_the_end_smaller_than_after_the_last_wave (바탕 complete)
+   받아들임 output_of_the_launcher_smaller_than_of_the_runner (바탕 complete)
+   받아들임 output_of_the_launcher_larger_than_what_was_written (바탕 complete)
+   넣을 수 없음 output_over_the_limit_told_as_under (바탕 invalid_too_large_after_the_end_record) — 바탕 invalid_too_large_after_the_end_record 가 v4 에 없다
+   넣을 수 없음 output_over_the_limit_before_the_end_record_not_told (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 reevaluation_error_on_a_point_that_has_a_value (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 returned_after_too_few_evaluations (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 budget_spent_in_too_few_iterations (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 converged_before_the_radius_could_shrink (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 converged_over_the_tolerance_of_the_constraint (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 returned_point_just_outside_the_box (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 returned_point_that_is_not_a_number (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 value_far_from_the_one_of_the_neighbouring_point (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 unclassified_end_with_a_good_result (바탕 stopped_by_an_unclassified_end) — 바탕 stopped_by_an_unclassified_end 가 v4 에 없다
+   넣을 수 없음 unclassified_end_with_the_status_of_the_budget (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 early_failure_in_one_objective_only (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 minimum_made_from_a_row_that_failed_early (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 early_failures_of_two_kinds (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 row_never_called_alone (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 one_point_with_two_values (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 many_starts_with_one_result (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 many_starts_with_one_point_and_other_counts (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 many_starts_with_one_point_on_an_edge (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 failure_in_the_ninth_evaluation_alone (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 early_failure_told_by_a_partial_alone (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 value_left_in_a_partial_that_failed (바탕 stopped_after_an_early_failure_was_recorded) — 바탕 stopped_after_an_early_failure_was_recorded 가 v4 에 없다
+   넣을 수 없음 early_failure_told_as_an_error_of_the_optimizer (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 error_of_the_optimizer_told_as_from_util (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 early_failure_of_the_optimizer_alone (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 stop_in_util_told_as_ours (바탕 stopped)
+   넣을 수 없음 early_failure_before_an_evaluation_already_begun (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 error_in_our_code_told_as_of_the_optimizer (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 stop_in_our_code_told_as_of_the_optimizer (바탕 None) — 바탕 None 가 v4 에 없다
+   받아들임 error_of_the_optimizer_in_a_stop_during_the_reevaluation (바탕 stopped_in_reevaluation)
+   넣을 수 없음 sizes_told_as_smaller_than_the_stderr_file (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 run_told_as_without_a_wave_with_its_output_left (바탕 waves_zero) — 바탕 waves_zero 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 lengths_of_the_watch_lines_missing (바탕 complete) — 바탕 complete 가 바뀌지 않는다
+   넣을 수 없음 watch_line_longer_than_told (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
+   거부   child_ended_by_a_signal_in_time (바탕 complete) — start_match 거짓 12 launcher_copy (rc) · options_binding 참
+   넣을 수 없음 no_exit_code_although_the_child_ended (바탕 None) — 바탕 None 가 v4 에 없다
+   넣을 수 없음 stderr_file_larger_than_told (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 stderr_file_smaller_than_told (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 stderr_file_missing (바탕 complete) — 바탕 complete 가 바뀌지 않는다
+   넣을 수 없음 state_text_longer_than_told (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)
+   넣을 수 없음 optimizer_printed_its_radius (바탕 complete) — 바탕 complete 에 그 자리가 없다 (KeyError)

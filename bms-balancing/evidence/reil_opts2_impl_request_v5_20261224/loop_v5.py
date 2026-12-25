@@ -5,8 +5,8 @@ v4 까지는 '정상' 기록의 칸을 손으로 채웠고, 그래서 실행기�
 아래 글은 `worker_loop` · `Watch` · `supervise` · `_states` (scripts/reil_c4_monitor.py:162 · :48 · :237 · :193) 와 `StopRule_A`
 (scripts/reil_c4a_run.py:744) 를 읽고 그 차례대로 옮겨 적은 것이다 (그 파일들을 부르거나 import 하지 않는다). 시계만 가상이다.
 
-`RELATIONS` = 그 코드 때문에 성립하는 관계. 정상 기록을 짓는 쪽 (judge_model_v5.py 의 `folder`) 과 판정기 (항목 13) 가 같은 목록을 쓴다. 스물하나는 시계가 맞는 한 어떤 실행에서도
-성립하고, 넷 (`WITH_A_WIDTH`) 에는 우리가 고른 수 (`WIDTH` 와 그 아래의 상수) 가 들어 있다 — 코드가 보장하는 수가 아니다."""
+`RELATIONS` = 그 코드 때문에 성립하는 관계. 정상 기록을 짓는 쪽 (judge_model_v5.py 의 `folder`) 과 판정기 (항목 13) 가 같은 목록을 쓴다. 스물셋은 시계가 맞는 한 어떤 실행에서도
+성립하고, 여섯 (`WITH_A_WIDTH`) 에는 우리가 고른 것 (`WIDTH` 와 그 아래의 상수) 이 들어 있다 — 코드가 보장하는 수가 아니다."""
 import bisect
 import itertools
 import math
@@ -14,6 +14,7 @@ import re
 from collections import Counter
 
 INF = math.inf
+GRACE, KILL_WAIT, LAST_DRAIN = 20.0, 5.0, 0.1                            # 감시가 작업자를 기다리는 두 시간과, 마지막으로 큐를 비울 때 아무것도 오지 않아야 하는 시간 (reil_c4a_run.py:71 · reil_c4_monitor.py:356 · :360)
 BLOCK, FIRST_SIZE, LINE_SIZE = 1849, 159392, 87045                     # 다시 평가한 행 하나가 stderr 에 적는 바이트 · 첫 디스크 표본의 크기 · 감시 줄 하나의 길이 (2026-12-08 의 실행 — 짓는 쪽만 쓴다)
 SALT = 0                                                               # 어긋남의 씨 — 0 이 여느 때의 것이고, 무작위 실행 (random_runs_v5.py) 만 실행마다 바꾼다
 _PRIME = 2654435761
@@ -35,8 +36,9 @@ def crew(tasks, t0, deadline_abs, wave, row_of, cause, n_workers=4):
     """`worker_loop` (:162–190) 넷이 큐에 넣는 것 → {작업자: ([(넣은 시각, 종류, 열쇠, 내용)], 끝난 시각, 종료 코드)}. 감시가 멈추라고 하기 전까지는 감시와 무관하다.
 
     cause — wall(x) 걸리는 시간 (inf 면 끝나지 않음) · until {작업: 그 일이 끝나는 시각} (wall 보다 앞선다) · fails {작업: 구조 오류를 만드는 함수} · paused = 시작하기 전에 멎은 작업 ·
-    broke {작업자: (작업, 사건)} 그 작업 도중 작업자 자신의 예외 · died {작업자: (시각, 종료 코드)} · lingers = 끝을 알리고도 끝나지 않는 작업자 · garbled = 멈춘 뒤 큐에 깨진 글이 남음 · skew = 마감을 볼 때 작업자 시계가 앞선 정도
-    (방어 분기를 보려는 것 — 시계는 하나다) · late {작업: 시작 통지가 늦은 시간}"""
+    broke {작업자: (작업, 사건)} 그 작업 도중 작업자 자신의 예외 · died {작업자: (시각, 종료 코드)} · lingers = 끝을 알리고도 끝나지 않는 작업자 · stubborn = 끝내라는 신호 (SIGTERM) 를 듣지 않아 20 s 뒤에 죽인 작업자 · garbled = 멈춘 뒤 큐에 깨진 글이 남음 (강제로 끝났거나 죽은 작업자가 있을 때만) · skew = 마감을 볼 때 작업자 시계가 앞선 정도
+    (방어 분기를 보려는 것 — 시계는 하나다) · late {작업: 시작 통지가 늦은 시간} ·
+    others = 산출 폴더에 행과 무관하게 적힌 것 ((시각, 바이트, stderr 에 적혔는가), …)"""
     out = {}
     skew, paused, fails, late, until = cause.get("skew", 0.0), cause.get("paused", ()), cause.get("fails", {}), cause.get("late", {}), cause.get("until", {})
     for w in range(n_workers):
@@ -269,7 +271,8 @@ class Rule:
 def supervise(tasks, t0, limits, sent, rule, cause, wave, tick=1.0, disk_every=5.0, n_workers=4):
     """`supervise` (:237–343) 의 글을 가상 시계로 → (감시 줄에 적히는 칸들, 시작 통지 {작업: 시각}, 완료 행 {작업: 행}).
 
-    cause — rss(k, 시각) · disk(k, 시각) → (값, 걸린 시간, 오류) 또는 None (여느 때의 값) · rule(k, 시각) → "raise" 규칙이 예외를 던짐 · "error" 규칙 안의 예외 · setup = 감시를 준비한 시간"""
+    cause — rss(k, 시각) · disk(k, 시각) → (값, 걸린 시간, 오류) 또는 None (여느 때의 값) · rule(k, 시각) → "raise" 규칙이 예외를 던짐 · "error" 규칙 안의 예외 · setup = 감시를 준비한 시간 ·
+    watch = 바깥 단계 실행기가 같은 폴더에 파일 둘을 쓴 때"""
     now = t0 + cause.get("setup", 0.0038)
     ends = {w: v[1] for w, v in sent.items()}
     codes = {w: v[2] for w, v in sent.items()}
@@ -284,7 +287,7 @@ def supervise(tasks, t0, limits, sent, rule, cause, wave, tick=1.0, disk_every=5
     def size(at=INF):
         """그때의 산출 크기 — 멈춘 뒤에는, 멈추기 전에 시작해 죽기 전에 적은 것만 는다."""
         n = bisect.bisect_right(wrote, (at, INF)) if state["stop"] == INF else sum(t <= state["kill"].get(w, INF) and began <= state["stop"] for t, began, w in wrote)
-        return cause.get("size", FIRST_SIZE) + BLOCK * n
+        return cause.get("size", FIRST_SIZE) + BLOCK * n + sum(b for t, b, _ in cause.get("others", ()) if t <= at)
 
     def clock():
         state["now"] += 0.0000031
@@ -335,7 +338,8 @@ def supervise(tasks, t0, limits, sent, rule, cause, wave, tick=1.0, disk_every=5
         special = cause.get(which)
         got = special(k, state["now"] - t0) if special else None
         got = got or ((880000000 + 4096 * (97 * k % 4001), 0.00021 + 0.00012 * wobble(wave, k, 4), None) if which == "rss" else (AS_IT_IS, 0.0006 + 0.0003 * wobble(wave, k, 5), None))
-        return ([size(state["now"]), 24982720512 - 28672 * k], *got[1:]) if got[0] == AS_IT_IS else got
+        new, free = got[0] if isinstance(got[0], (list, tuple)) else (got[0], 24982720512 - 28672 * k)
+        return ([size(state["now"]), free], *got[1:]) if new == AS_IT_IS else got
 
     deadline_abs, measure = t0 + float(limits["measure"]), limits["measure"]
     rss_w, disk_w = Watch("메모리", limits["rss_gap"], clock() - t0), Watch("디스크", limits["disk_gap"], clock() - t0)
@@ -344,8 +348,8 @@ def supervise(tasks, t0, limits, sent, rule, cause, wave, tick=1.0, disk_every=5
     def fresh(at):
         return rss_w.stale(at) or disk_w.stale(at)
     if clock() >= deadline_abs:
-        reason, running = edge_text(measure, "시작 전"), False
-        inbox, ends, codes = [], dict.fromkeys(range(n_workers), INF), dict.fromkeys(range(n_workers))
+        reason, running = edge_text(measure, "시작 전"), False        # 작업자를 띄우기 앞에서 그친다 — 통지도 다시 평가한 것도 없다
+        inbox, wrote[:], ends, codes = [], [], dict.fromkeys(range(n_workers), INF), dict.fromkeys(range(n_workers))
     while reason is None:
         get(tick)
         if ev["structural"]:
@@ -413,17 +417,24 @@ def supervise(tasks, t0, limits, sent, rule, cause, wave, tick=1.0, disk_every=5
         for w in range(n_workers):
             if ends[w] > t_stop or last_of.get(w, -1) >= state["at"] + pipe:      # 할 일을 마쳤어도 통지를 다 보내지 못한 작업자는 아직 살아 있다
                 state["kill"][w] = t_stop + cause.get("grace", 0.0002) + 0.00005 * w
-                if w not in cause.get("lingers", ()):
+                if w in cause.get("stubborn", ()):
+                    ends[w], codes[w] = t_stop + GRACE + 0.0031 + 0.0007 * w, -9
+                elif w in cause.get("lingers", ()):
+                    ends[w] = INF
+                else:
                     ends[w], codes[w] = state["kill"][w] + 0.004, -15
-        state["now"] = max([state["now"]] + [v for v in ends.values() if v < INF]) + 0.001
-    elif running:
-        state["now"] = max([state["now"]] + [v for v in ends.values() if v < INF]) + 20.0 * any(v == INF for v in ends.values()) + 0.0005
-    drained = not cause.get("garbled") and drain(0.1)                   # 강제로 끝난 작업자가 쓰다 만 글이 있으면 거기서 그친다 (:264–272)
+        left = sum(v == INF for v in ends.values())                    # 모두에게 20 s 를 함께 주고, 그래도 남은 것은 하나씩 죽이며 5 s 씩 더 기다린다 (:344–356)
+        state["now"] = max([state["now"], *(t_stop + GRACE for _ in range(left))] + [v for v in ends.values() if v < INF]) + KILL_WAIT * left + 0.001
+    elif running:                                                      # 끝내라고 하지 않고 하나씩 20 s 까지 기다린다 (:357–359)
+        state["now"] = max([state["now"]] + [v for v in ends.values() if v < INF]) + GRACE * sum(v == INF for v in ends.values()) + 0.0005
+    cut_off = running and any(ends[w] == INF or codes[w] != 0 for w in range(n_workers))      # 쓰다 만 글은 강제로 끝났거나 죽은 작업자만 남긴다 — 스스로 끝나는 작업자는 큐에 넣은 것을 다 보낸 뒤에 끝난다
+    drained = not (cause.get("garbled") and cut_off) and drain(LAST_DRAIN)      # 그런 글이 있으면 거기서 그친다 (:264–272)
     alive = sum(v == INF for v in ends.values()) if running else 0
     line = {"global_stop": reason, "samples": {"rss": rss_w.samples, "disk": disk_w.samples}, "workers": ev["worker_start"], "worker_end": ev["worker_end"],
             "worker_deadline": ev["worker_deadline"], "structural": ev["structural"], "owned_alive_after": alive, "drain_ok": drained, "t_stop": t_stop - t0,
             "deadline_rel": deadline_abs - t0, "exitcodes": {str(w): None if ends[w] == INF else codes[w] for w in range(n_workers)}, "t_return": clock()}
-    rule.size = size()                                                  # 감시가 돌아온 뒤에 다시 잰 산출의 크기 — 줄에는 적히지 않고 자원 기록에 적힌다 (reil_c4a_run.py:1248)
+    others = cause.get("others", ())                                   # 감시가 돌아온 뒤에 다시 잰 산출의 크기 (줄에는 적히지 않고 자원 기록에 적힌다 — reil_c4a_run.py:1248) · 그 가운데 행과 무관한 것 · 그 가운데 stderr 의 것
+    rule.size = (size(), sum(b for _, b, _ in others), sum(b for _, b, mine in others if mine))
     return line, t_stop, ev["started"], ev["done"]
 
 
@@ -450,9 +461,12 @@ def states(tasks, line, t_stop, t0, started, done, seen):
 # ================================================================ 실행기의 코드 때문에 성립하는 관계 — 정상 기록을 짓는 쪽과 판정기의 항목 13 이 함께 쓴다
 SLACK = 1e-6                                                           # 디스크 표본의 간격 5 s 는 절대 시각으로, 기록은 wave 시작부터의 시각으로 재므로 끝자리만 다를 수 있다
 WIDTH = 5.0                                                            # '곧' 의 길이 — 감시가 스스로 참는 메모리 표본의 공백 (`rss_gap` reil_c4a_run.py:71) 과 같게 우리가 골랐다. 2026-12-08 의 실행에서는 가장 긴 것이 0.89 s 였다
-WITH_A_WIDTH = ("완료 통지가 늦은 정도", "쉬지 않는 작업자", "멈출 일이 난 뒤", "마지막 표본 뒤")      # 우리가 고른 수를 쓰는 관계
+WITH_A_WIDTH = ("완료 통지가 늦은 정도", "쉬지 않는 작업자", "멈출 일이 난 뒤", "마지막 표본 뒤", "돌아온 때의 위쪽 끝", "스스로 끝난 작업자의 코드")      # 우리가 고른 것을 쓰는 관계
+SOON = 1.0                                                             # 한 작업이 끝나고 그 작업자가 다음 말을 할 때까지 · 작업의 시작을 알리고 그 시각을 적을 때까지 — 우리가 골랐다. 2026-12-08 에는 가장 긴 것이 0.011 s 였다
 AFTER_LAST = WIDTH + 2.0                                               # 마지막 표본에서 멈출 때까지 — 감시가 멎은 동안에 기다림 1 s 가 두 번 더해질 수 있다 (통지를 기다리고, 끝난 작업자를 보고 큐를 비운 뒤에 또 기다린다)
 PIPE_NOTICES = 16                                                      # 관은 64 KiB = 열여섯 쪽이고 한 쪽보다 작은 통지는 많아야 한 쪽을 새로 쓴다 — 이보다 적게 밀려 있으면 관이 차지 않았다 (2026-12-08 의 가장 큰 통지는 1.3 KB)
+WATCH_BYTES, WATCH_EVERY = 757, 6600.0                                 # 바깥 단계 실행기가 같은 폴더에 6,600 s 마다 새로 쓰는 두 파일의 크기 (evidence/reil_c4a_20261208/00_outer.py:47 · :423 · :488 — 456 + 301 B)
+BLOCK_MOST = 8192                                                      # 한 덩어리의 위쪽 끝 — 경고 일곱 줄에 경로가 하나씩 들어, 경로가 167 자이면 1,849 B 이고 1,073 자를 넘어야 이것을 넘는다
 OTHER_WORDS, LAST_WORDS = 1024, 16384                                  # 산출의 크기에서 행과 무관한 글로 봐주는 바이트 — 한 덩어리 (1,849) 보다 작다 · 스스로 비정상으로 끝난 작업자가 있으면 죽을 때의 글까지 (2026-12-08 에는 0)
 LONGEST_WAIT = 1.2                                                     # 1 s 를 다 기다렸으면 1.0 s 를 조금 넘긴다 (2026-12-08 에 스물여덟 번 · 1.0014 – 1.0551 s). 이보다 길면 감시 자신이 밀린 것일 수 있어 어느 쪽으로도 세지 않는다
 RULE_WORDS = ("비용 중단 — ", "비용 표본 형식 오류 — ", "unit ", "StopRule_A 내부 예외 — ")
@@ -515,12 +529,12 @@ class View:
         self.most, self.least = self._notices()
         self.waited, self.read_by = self._turns()
 
-    def too_long(self, a, b):
-        """a 에서 b 까지가 `WIDTH` 를 넘는가 — 감시가 아무것도 적지 않은 가장 긴 사이는 뺀다. 기계가 통째로 멎었다면 그동안은 작업자도 멎어 있었다."""
-        if not b - a > WIDTH:
+    def too_long(self, a, b, width=WIDTH):
+        """a 에서 b 까지가 `width` 를 넘는가 — 감시가 아무것도 적지 않은 가장 긴 사이는 뺀다. 기계가 통째로 멎었다면 그동안은 작업자도 멎어 있었다."""
+        if not b - a > width:
             return False
         inner = [a, *self.marks[bisect.bisect_right(self.marks, a):bisect.bisect_left(self.marks, b)], b]
-        return (b - a) - max(y - x for x, y in zip(inner, inner[1:])) > WIDTH
+        return (b - a) - max(y - x for x, y in zip(inner, inner[1:])) > width
 
     def _notices(self):
         """감시가 읽을 수 있던 통지의 때 → (많게 센 것, 적게 센 것). 작업마다 시작 · 최적화가 돌아옴 (reil_c4_h.py:873 — 최적화 오류로 끝난 행에는 없다) · 완료의 셋이고, 작업자마다 시작 · 마감 · 끝이다.
@@ -585,33 +599,39 @@ def other_words(ln):
     return LAST_WORDS if any(c not in (0, -15, -9, None) for c in ln["exitcodes"].values()) else OTHER_WORDS
 
 
+def watched(seconds):
+    """그 길이의 사이에 바깥 단계 실행기가 폴더에 더 쓸 수 있는 바이트 — 한 번은 `OTHER_WORDS` 안에 든다."""
+    return WATCH_BYTES * int(max(seconds, 0.0) // WATCH_EVERY)
+
+
 def grown(v):
-    """산출의 크기가 말하는 것 → (표본마다 [그 wave 의 첫 디스크 표본에서 는 바이트, 그사이에 다시 평가를 마친 행의 가장 적은 수, 가장 많은 수, 봐주는 바이트] 의 목록, 첫 표본의 크기, 감시가 돌아온 뒤의 같은 셋, 그 wave
+    """산출의 크기가 말하는 것 → (한도 안의 디스크 표본마다 [크기, 그때까지 다시 평가를 마친 행의 가장 적은 수, 가장 많은 수, 재기 시작한 때, 다 잰 때] 의 목록, 그 wave
     전체의 가장 적은 수와 가장 많은 수). 최적화가 돌아온 행은 경고를 모으는 기록기 밖에서 그 점을 한 번 더 평가하고 (reil_c4_h.py:873–875), 그때의 경고는 stderr 파일로 간다. 그 덩어리는 평가마다 같다.
     끝내진 작업자의 것은 통지가 사라졌을 수 있다 — 하던 작업은 늘, 시작도 적히지 않은 작업은 감시가 읽었다고 말할 수 없는 때부터 센다."""
     valid = [(x["t_before"], x["t_after"], x["value"][0]) for x in v.disk if x["value"] is not None and x["value"][0] <= v.ln["limits"]["disk_new"]]
     back = [r for r in v.rows if r["state"] == "COMPLETED" and r["termination"] != "solver_error"]
-    sure = sorted(r["t_end"] - v.t0 for r in back if number(r["t_end"]) and r["reeval_error"] is None)
+    sure = sorted(r["t_end"] - v.t0 for r in back if number(r["t_end"]))
     may = sorted(r["t_start_rel"] for r in (*back, *(r for r in v.rows if r["state"] == "STARTED_INTERRUPTED")))
-    unheard, known = sum(r["state"] == "NOT_STARTED" for r in v.rows), v.read_by[-1] - WIDTH if v.read_by else -INF
+    unheard = 0 if v.stage == "never" else sum(r["state"] == "NOT_STARTED" for r in v.rows)      # 시작하지 못한 wave 에는 작업자가 없었다
+    known = v.read_by[-1] - WIDTH if v.read_by else -INF
 
     def least(t):
         return bisect.bisect_right(sure, t)
 
     def most(t):
         return bisect.bisect_right(may, t) + unheard * (t > known)
-    whole = (least(INF), most(INF))
-    if not valid:
-        return [], None, None, whole
-    a, b, first = valid[0]
-    return ([(n - first, max(0, least(x) - most(b)), most(y) - least(a), OTHER_WORDS) for x, y, n in valid[1:]], first,
-            (max(0, whole[0] - most(b)), whole[1] - least(a), other_words(v.ln)), whole)
+    return [(n, least(x), most(y), x, y) for x, y, n in valid], (least(INF), most(INF))
+
+
+def between(old, new, spare=OTHER_WORDS):
+    """두 번 잰 크기 (`grown` 의 꼴) 사이 → (는 바이트, 그사이에 적힌 덩어리의 가장 적은 수, 가장 많은 수, 봐주는 바이트)."""
+    return new[0] - old[0], max(0, new[1] - old[2]), new[2] - old[1], spare + watched(new[4] - old[3])
 
 
 def block_range(told, low):
-    """모든 늘어남에 맞는 한 덩어리의 크기 → (가장 작은 것, 가장 큰 것) · 없으면 None. 덩어리의 크기는 실행 환경의 경로에 따라 다르므로 기록에서 찾는다.
-    told = `grown` 의 것들 · low = 행에 경고가 적혀 있으면 1 (덩어리가 비어 있을 수 없다)."""
-    high = INF
+    """모든 늘어남에 맞는 한 덩어리의 크기 → (가장 작은 것, 가장 큰 것) · 없으면 None. 덩어리의 크기는 실행 환경의 경로에 따라 다르므로 기록에서 찾는다 (`BLOCK_MOST` 까지 —
+    끝이 없으면, 돌아온 행이 하나도 없다고 적은 기록에서 stderr 가 아무리 커도 맞는 크기가 있다). told = `between` 의 것들 · low = 행에 경고가 적혀 있으면 1 (덩어리가 비어 있을 수 없다)."""
+    high = BLOCK_MOST
     for n, least, most, spare in told:
         if n < 0 or most <= 0 and n > spare:
             return None
@@ -762,6 +782,32 @@ def exit_codes(v):
     return alive != 0 or v.ln["drain_ok"] is not True or len(silent) <= sum(e["task_id"] is None and e.get("origin") == "worker" for e in v.ln["structural"])
 
 
+def least_wait(ln, left):
+    """끝내지 못한 작업자가 left 명일 때, 감시가 멈춘 뒤에 적어도 기다리는 시간 (:344–360)."""
+    grace = ln["limits"]["grace"]
+    return LAST_DRAIN * (ln["drain_ok"] is True) + (0.0 if not left else grace + KILL_WAIT * left if ln["global_stop"] is not None else grace * left)
+
+
+def back_no_sooner(v):
+    """멈춘 때에서 돌아온 때까지는 기다렸다고 적은 만큼보다 짧지 않다."""
+    return v.ln["t_return"] - v.t0 - v.ln["t_stop"] >= least_wait(v.ln, v.ln["owned_alive_after"]) - SLACK
+
+
+def back_in_time(v):
+    """끝내지 못한 작업자가 한 명 더 있었으면 기다렸을 시간보다는 짧다."""
+    return v.ln["t_return"] - v.t0 - v.ln["t_stop"] < least_wait(v.ln, v.ln["owned_alive_after"] + 1)
+
+
+def broken_queue(v):
+    """깨진 글은 보내다가 죽은 (또는 아직 끝나지 않은) 작업자의 것이다."""
+    return v.ln["drain_ok"] is True or any(c != 0 for c in v.ln["exitcodes"].values())
+
+
+def left_by_themselves(v):
+    """중지 없이 끝난 wave 에서는 감시가 아무도 끝내지 않는다."""
+    return v.g is not None or all(c is None or c == 0 for c in v.ln["exitcodes"].values())
+
+
 def seen_so_far(v):
     """하던 작업의 평가 수는 '적어도 N' 이고 N 은 상한을 넘지 않는다."""
     for r in v.rows:
@@ -825,10 +871,11 @@ def always_busy(v):
                 return False
             free = began
         for r in (r for r in rs if r["state"] != "NOT_STARTED"):
-            if free is not None and v.too_long(free, r["t_start_rel"]):
+            began = r["structural_partial"]["t_start"] if "structural_partial" in r else r.get("t_start")
+            if free is not None and v.too_long(free, r["t_start_rel"], SOON) or number(began) and v.too_long(r["t_start_rel"], began - v.t0, SOON):
                 return False
             free = r["t_end"] - v.t0 if r["state"] == "COMPLETED" and number(r["t_end"]) else None
-        if free is not None and (v.was_read(free) if last is None else v.too_long(free, last)):
+        if free is not None and (v.was_read(free) if last is None else v.too_long(free, last, SOON)):
             return False
     return True
 
@@ -856,11 +903,11 @@ def stops_after_the_last_mark(v):
 MON, RUN = "reil_c4_monitor.py", "reil_c4a_run.py"
 RELATIONS = (                                                          # (이름, 글, 근거가 되는 줄, 함수)
     ("표본의 차례", "한 바퀴마다 메모리 표본 → 규칙 → 디스크 표본의 차례이고, 시각이 거꾸로 가지 않으며 모두 멈춘 시각보다 뒤가 아니다", MON + ":281–343", lambda v: "차례" not in v.wrong),
-    ("디스크 표본의 때", "디스크 표본은 첫 바퀴와, 마지막으로 잰 바퀴의 메모리 표본에서 5 s 가 지난 바퀴에만 있고 (끝자리의 여유 1 µs), 그런 바퀴에는 반드시 있다. 마지막 바퀴만 다르다 — 메모리 표본이나 규칙에서 멈췄으면 없고, 디스크 표본에서 멈췄으면 있고, 공백 확인에서 멈췄으면 규칙을 부르기 앞일 때 없다", MON + ":319–335", lambda v: "디스크" not in v.wrong),
+    ("디스크 표본의 때", "디스크 표본은 첫 바퀴와, 마지막으로 잰 바퀴의 메모리 표본이 끝난 때 (`t_after`) 에서 이 바퀴의 메모리 표본이 끝난 때까지 5 s 가 지난 바퀴에만 있고 (끝자리의 여유 1 µs), 그런 바퀴에는 반드시 있다. 마지막 바퀴만 다르다 — 메모리 표본이나 규칙에서 멈췄으면 없고, 디스크 표본에서 멈췄으면 있고, 공백 확인에서 멈췄으면 규칙을 부르기 앞일 때 없다", MON + ":319–335", lambda v: "디스크" not in v.wrong),
     ("규칙을 부른 수", "규칙은 메모리 표본마다 한 번 부르고 tick 하나를 남긴다. 마지막 바퀴만 다르다 — 메모리 표본에서 멈췄으면 tick 이 없고, 규칙의 구조 사건에서 멈췄으면 있을 수도 없을 수도 있다. 공백 확인에서 멈췄으면 규칙을 부르기 앞 (tick 도 디스크 표본도 없다), 디스크 표본의 뒤 (둘 다 있다), 네 작업자가 끝난 뒤 (tick 이 있다) 의 하나다. 표본이 하나도 없는 것은 시작하지 못했거나 한 바퀴의 처음에 멈춘 wave 뿐이다", MON + ":302–341", calls),
     ("마감과 표본", "표본마다 (스스로 중지의 까닭이 된 것은 빼고) 바로 뒤에 마감을 다시 본다 — 거기서 멈추지 않은 표본은 모두 측정 마감 안에 끝났다", MON + ":290 · :311 · :330", inside_the_deadline),
-    ("tick 의 셈", "완료 = 적격 + 뺀 것 + 형식 오류 · 남은 것 = 계획 − 완료 · 모두 0 이상의 정수다", RUN + ":853–871", tick_sums),
-    ("비용의 투영", "중앙값과 투영은 적격 표본이 8 이상인 tick 에만 있다 · 투영 = 지금 + (남은 것 × maxfev × 중앙값) ÷ 작업자 수 (이 차례로 계산한 실수와 정확히 같다)", RUN + ":59 · :872–876", projection),
+    ("tick 의 셈", "규칙 안의 예외로 끝난 tick (칸이 모두 비어 있다) 을 뺀 모든 tick 에서, 완료 = 적격 + 뺀 것 + 형식 오류 · 남은 것 = 계획 − 완료 · 모두 0 이상의 정수다", RUN + ":853–871", tick_sums),
+    ("비용의 투영", "중앙값과 투영은 적격 표본이 8 이상인 tick 에는 반드시 있고 나머지 tick 에는 없다 · 투영 = 지금 + (남은 것 × maxfev × 중앙값) ÷ 작업자 수 (이 차례로 계산한 실수와 정확히 같다)", RUN + ":59 · :872–876", projection),
     ("멈춘 종류의 차례", "형식 오류의 수가 0 이 아니면 형식 오류, 아니고 투영이 규칙의 마감보다 크면 (같으면 아니다) 비용이라고 적는다. 둘 다 아닌데 unit 의 까닭이 적혀 있으면 마지막 tick 은 unit 이다. 나머지 tick 에는 아무것도 적지 않는다. 까닭이 적힌 tick 과 규칙 안의 예외는 마지막 tick 에만 있다", RUN + ":864–888 · " + MON + ":315–318", kinds_in_order),
     ("tick 은 줄지 않음", "시각과 완료 · 적격 · 뺀 것 · 형식 오류의 수는 뒤의 tick 에서 줄지 않는다", MON + ":257–262 · " + RUN + ":853–863", never_shrinks),
     ("tick 과 행", "규칙이 센 적격 · 뺀 것 · 형식 오류의 수는 그때까지 끝난 행의 수를 등급마다 넘지 않는다. 적격 m 개의 위쪽 중앙값 (오름차순으로 0 부터 세어 ⌊m/2⌋ 째) 은, 그때까지 끝난 적격 행이 k 개면 그 k 개의 비용을 오름차순으로 놓은 ⌊m/2⌋ 째부터 ⌊m/2⌋ + (k − m) 째까지 가운데 하나다 (늦게 온 통지가 k − m 개다)", MON + ":200–201 · " + RUN + ":855–875", not_ahead_of_the_rows),
@@ -876,11 +923,15 @@ RELATIONS = (                                                          # (이름
     ("중지 없이 끝난 wave", "네 작업자가 모두 끝을 알렸고 (마감을 본 작업자도 구조 사건도 없다) 그 알림은 모두 마지막 tick 까지 왔다. 마지막 tick 이 모든 완료를 보았고 모든 unit 이 닫혔다", MON + ":336–342", ended_quietly),
     ("시작하지 못한 wave", "표본 · tick · 사건 · 작업자의 기록이 하나도 없고 행은 모두 시작 안 함이다", MON + ":275–281", never_started),
     ("바퀴와 통지", "한 바퀴는 통지를 하나 읽거나 1 s 를 다 기다린다. 그래서 앞 바퀴의 마지막 시각에서 이 바퀴의 메모리 표본을 시작한 때까지 (기다린 길이) 가 1.0 s 가 안 되는 바퀴의 수는 그때까지 보낼 수 있던 통지의 수를 넘지 않는다. 첫 작업자가 마지막 말을 하기 전까지는 규칙이 센 완료가 한 바퀴에 많아야 하나씩 늘고, 그 완료의 통지 (돌아온 행은 셋, 최적화 오류로 끝난 행은 둘) 와 작업자의 시작 하나를 더한 수가 바퀴의 수를 넘지 않는다", MON + ":162–190 · :281–300 · reil_c4_h.py:873", one_notice_a_round),
-    # 아래 넷에는 우리가 고른 수가 들어 있다
+    ("돌아오기까지 걸린 시간", "감시는 멈춘 뒤에 작업자들이 끝나기를 기다리고 큐를 비운다. 큐를 끝까지 비웠으면 적어도 0.1 s 동안 아무것도 오지 않은 것이다. 끝내지 못한 작업자가 k 명이면, 멈춘 wave 에서는 넷에게 함께 준 20 s 와 한 명마다 5 s 를, 중지 없이 끝난 wave 에서는 한 명마다 20 s 를 더 기다렸다. 멈춘 때에서 돌아온 때까지는 그 합보다 짧지 않다 (여유 1 µs)", MON + ":264–272 · :344–364", back_no_sooner),
+    ("깨진 큐", "큐를 끝까지 비우지 못한 것 (`drain_ok` 가 거짓) 은 통지를 보내다가 죽은 작업자의 깨진 글 때문이다 — 스스로 끝나는 작업자는 큐에 넣은 것을 다 보낸 뒤에 끝난다. 그런 wave 에는 종료 코드가 0 이 아니거나 없는 작업자가 있다", MON + ":264–272 · :360 · :367", broken_queue),
+    # 아래 여섯에는 우리가 고른 것이 들어 있다
     ("완료 통지가 늦은 정도", "통지는 들어온 차례로 읽으므로, 읽은 수에서 '여기까지 보낸 것은 다 읽었다' 고 말할 수 있는 때가 바퀴마다 정해진다 (기다린 길이가 1.0 s 이상 1.2 s 미만이면 다 기다린 바퀴로 보고, 기다리기 시작한 때가 그때다. 관을 채울 만큼 — 열여섯 — 밀려 있었으면 그 뒤로 5 s 가 지나야 센다). 규칙은 그때보다 5 s 앞까지 끝난 행을 모두 세었다. unit 마다도 그렇다 — 모두 끝났으면 닫혔거나 900 s 의 까닭이 적혔고, 그 까닭의 '미완' 은 그때까지 끝난 행을 뺀 수를 넘지 않는다", MON + ":281–285 · :314–316 · " + RUN + ":794–825", counted_in_time),
-    ("쉬지 않는 작업자", "작업자는 띄운 때부터 마지막 말까지 5 s 넘게 쉬지 않는다 (감시도 아무것도 적지 않은 가장 긴 사이는 뺀다). 앞의 작업이 끝났는데 다음 작업의 시작도 마지막 말도 적혀 있지 않으면, 그 통지를 읽기 전에 멈춘 것이다 — 22 의 '다 읽었다' 고 말할 수 있는 때가 그 끝에서 5 s 를 넘지 않는다", MON + ":162–190 · :281–285", always_busy),
-    ("멈출 일이 난 뒤", "구조 오류를 읽은 바퀴와, 네 작업자의 마지막 말을 다 읽은 바퀴에서 멈춘다 — 22 의 '다 읽었다' 고 말할 수 있는 때가 그 오류나 마지막 말에서 5 s 를 넘지 않는다 (마지막 말을 읽은 바퀴는 표본까지 재므로 그 앞 바퀴의 때로 본다)", MON + ":281–289 · :336–342", stops_when_told),
-    ("마지막 표본 뒤", "마지막 표본이나 tick 에서 (공백을 확인하고 멈췄으면 그 공백의 끝에서) 7 s 안에 멈춘다 — 감시가 멎을 수 있는 5 s 에 기다림 1 s 두 번을 더한 것이다. 말없이 끝난 작업자를 보면 큐가 빌 때까지 통지를 읽으므로, 비정상 종료나 구조 오류로 멈췄으면 멈추기 전에 보낸 마지막 통지에서 7 s 안이어도 된다", MON + ":264–301 · :343", stops_after_the_last_mark),
+    ("쉬지 않는 작업자", "작업자는 띄운 때에서 5 s 안에 시작을 알리고, 그 뒤로는 마지막 말까지 1 s 넘게 쉬지 않는다 — 시작을 알린 때에서 첫 작업까지, 한 작업의 끝에서 다음 작업의 시작이나 마지막 말까지, 작업의 시작을 알린 때에서 행에 적힌 시작까지가 그렇다 (감시도 아무것도 적지 않은 가장 긴 사이는 뺀다). 앞의 작업이 끝났는데 다음 작업의 시작도 마지막 말도 적혀 있지 않으면, 그 통지를 읽기 전에 멈춘 것이다 — 24 의 '다 읽었다' 고 말할 수 있는 때가 그 끝에서 5 s 를 넘지 않는다", MON + ":162–190 · :281–285", always_busy),
+    ("멈출 일이 난 뒤", "구조 오류를 읽은 바퀴와, 네 작업자의 마지막 말을 다 읽은 바퀴에서 멈춘다 — 24 의 '다 읽었다' 고 말할 수 있는 때가 그 오류나 마지막 말에서 5 s 를 넘지 않는다 (마지막 말을 읽은 바퀴는 표본까지 재므로 그 앞 바퀴의 때로 본다)", MON + ":281–289 · :336–342", stops_when_told),
+    ("마지막 표본 뒤", "시작하지 못한 wave 를 빼고, 마지막 표본이나 tick 에서 (공백을 확인하고 멈췄으면 그 공백의 끝에서) 7 s 안에 멈춘다 — 감시가 멎을 수 있는 5 s 에 기다림 1 s 두 번을 더한 것이다. 말없이 끝난 작업자를 보면 큐가 빌 때까지 통지를 읽으므로, 비정상 종료나 구조 오류로 멈췄으면 멈추기 전에 보낸 마지막 통지에서 7 s 안이어도 된다", MON + ":264–301 · :343", stops_after_the_last_mark),
+    ("돌아온 때의 위쪽 끝", "멈춘 때에서 돌아온 때까지는, 끝내지 못한 작업자가 적힌 것보다 한 명 더 있었으면 기다렸을 시간 (22 의 식) 보다 짧다 — 남은 작업자가 없으면 멈춘 wave 에서 25.1 s, 중지 없이 끝난 wave 에서 20.1 s 다 (2026-12-08 에는 가장 긴 것이 0.134 s 였다)", MON + ":344–364", back_in_time),
+    ("스스로 끝난 작업자의 코드", "중지 없이 끝난 wave 에서는 감시가 작업자를 끝내지 않으므로 종료 코드가 0 이거나 없다 — 마지막 말을 한 작업자를 밖에서 죽이지 않았고 끝나는 길에 넘어지지도 않았다고 본다", MON + ":182–190 · :357–367", left_by_themselves),
 )
 
 

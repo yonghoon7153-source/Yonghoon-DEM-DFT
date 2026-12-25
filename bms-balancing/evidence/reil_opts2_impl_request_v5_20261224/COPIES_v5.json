@@ -153,6 +153,9 @@
 "META.argv[]",
 "META.check4.limit",
 "META.check4.roots[]",
+"META.child.group.alive[][]",
+"META.child.group_first.alive[][]",
+"META.child.kill[].utc",
 "META.child_result.reasons[]",
 "META.child_result.record_state",
 "META.cwd",
@@ -313,9 +316,17 @@
 "RESOURCES.waves[].resources.rss_max",
 "RESOURCES.waves[].resources.rss_samples",
 "ROWS_A.n_rows",
+"ROWS_A.rows[].error.message",
+"ROWS_A.rows[].error.stage",
+"ROWS_A.rows[].error.traceback[]",
+"ROWS_A.rows[].error.type",
 "ROWS_A.rows[].fun",
 "ROWS_A.rows[].interrupt_reason",
 "ROWS_A.rows[].message",
+"ROWS_A.rows[].structural_partial.error.message",
+"ROWS_A.rows[].structural_partial.error.stage",
+"ROWS_A.rows[].structural_partial.error.traceback[]",
+"ROWS_A.rows[].structural_partial.error.type",
 "ROWS_A.rows[].structural_partial.message",
 "ROWS_A.rows[].structural_partial.stop_error.kind",
 "ROWS_A.rows[].structural_partial.stop_error.message",
@@ -329,6 +340,7 @@
 "ROWS_A.rows[].structural_partial.unit",
 "ROWS_A.rows[].structural_partial.warnings[]",
 "ROWS_A.rows[].structural_partial.warnings_n_total",
+"ROWS_A.rows[].structural_partial.witness",
 "ROWS_A.rows[].structural_partial.x0[]",
 "ROWS_A.rows[].structural_partial.x[]",
 "ROWS_A.rows[].structural_partial.x_base[]",
@@ -341,6 +353,7 @@
 "ROWS_A.rows[].value",
 "ROWS_A.rows[].warnings[]",
 "ROWS_A.rows[].warnings_n_total",
+"ROWS_A.rows[].witness",
 "ROWS_A.rows[].x0[]",
 "ROWS_A.rows[].x[]",
 "ROWS_A.rows[].x_base[]",
@@ -433,9 +446,17 @@
 "STORE_A.options.generation",
 "STORE_A.options.seal_manifest_sha256",
 "STORE_A.options.sealed_sha256",
+"STORE_A.phase_a.<unit>[].error.message",
+"STORE_A.phase_a.<unit>[].error.stage",
+"STORE_A.phase_a.<unit>[].error.traceback[]",
+"STORE_A.phase_a.<unit>[].error.type",
 "STORE_A.phase_a.<unit>[].fun",
 "STORE_A.phase_a.<unit>[].interrupt_reason",
 "STORE_A.phase_a.<unit>[].message",
+"STORE_A.phase_a.<unit>[].structural_partial.error.message",
+"STORE_A.phase_a.<unit>[].structural_partial.error.stage",
+"STORE_A.phase_a.<unit>[].structural_partial.error.traceback[]",
+"STORE_A.phase_a.<unit>[].structural_partial.error.type",
 "STORE_A.phase_a.<unit>[].structural_partial.message",
 "STORE_A.phase_a.<unit>[].structural_partial.stop_error.kind",
 "STORE_A.phase_a.<unit>[].structural_partial.stop_error.message",
@@ -449,6 +470,7 @@
 "STORE_A.phase_a.<unit>[].structural_partial.unit",
 "STORE_A.phase_a.<unit>[].structural_partial.warnings[]",
 "STORE_A.phase_a.<unit>[].structural_partial.warnings_n_total",
+"STORE_A.phase_a.<unit>[].structural_partial.witness",
 "STORE_A.phase_a.<unit>[].structural_partial.x0[]",
 "STORE_A.phase_a.<unit>[].structural_partial.x[]",
 "STORE_A.phase_a.<unit>[].structural_partial.x_base[]",
@@ -461,6 +483,7 @@
 "STORE_A.phase_a.<unit>[].value",
 "STORE_A.phase_a.<unit>[].warnings[]",
 "STORE_A.phase_a.<unit>[].warnings_n_total",
+"STORE_A.phase_a.<unit>[].witness",
 "STORE_A.phase_a.<unit>[].x0[]",
 "STORE_A.phase_a.<unit>[].x[]",
 "STORE_A.phase_a.<unit>[].x_base[]",
@@ -504,6 +527,10 @@
 "SUPERVISOR_A[].structural[].kind",
 "SUPERVISOR_A[].structural[].message",
 "SUPERVISOR_A[].structural[].origin",
+"SUPERVISOR_A[].structural[].partial.error.message",
+"SUPERVISOR_A[].structural[].partial.error.stage",
+"SUPERVISOR_A[].structural[].partial.error.traceback[]",
+"SUPERVISOR_A[].structural[].partial.error.type",
 "SUPERVISOR_A[].structural[].partial.message",
 "SUPERVISOR_A[].structural[].partial.stop_error.kind",
 "SUPERVISOR_A[].structural[].partial.stop_error.message",
@@ -517,6 +544,7 @@
 "SUPERVISOR_A[].structural[].partial.unit",
 "SUPERVISOR_A[].structural[].partial.warnings[]",
 "SUPERVISOR_A[].structural[].partial.warnings_n_total",
+"SUPERVISOR_A[].structural[].partial.witness",
 "SUPERVISOR_A[].structural[].partial.x0[]",
 "SUPERVISOR_A[].structural[].partial.x[]",
 "SUPERVISOR_A[].structural[].partial.x_base[]",
@@ -535,7 +563,9 @@
 "SUPERVISOR_A[].units.<unit>.p5",
 "SUPERVISOR_A[].worker_deadline.<번호>.next_task",
 "SUPERVISOR_A[].workers.<번호>.pid",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "묶음": [
 {
@@ -3130,7 +3160,7 @@
 "OPERATION.waves[].resources.p6.new",
 "RESOURCES.waves[].resources.p6.new"
 ],
-"받아들임"
+"start_match 13 output_size"
 ]
 ]
 },
@@ -4176,7 +4206,9 @@
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
 "SUPERVISOR_A[].structural[].partial.task_id": "start_match 7 pair",
 "SUPERVISOR_A[].structural[].task_id": "start_match 7 pair",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -4255,6 +4287,42 @@
 "SUPERVISOR_A[].structural[].partial.task_id",
 "SUPERVISOR_A[].structural[].task_id",
 "WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+],
+"start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].structural_partial.task_id",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"SUPERVISOR_A[].structural[].partial.task_id",
+"SUPERVISOR_A[].structural[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].structural_partial.task_id",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"SUPERVISOR_A[].structural[].partial.task_id",
+"SUPERVISOR_A[].structural[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "start_match 5 task_order"
 ]
@@ -4605,32 +4673,74 @@
 {
 "기록": "no_call_row",
 "견줌": {
-"OPERATION.waves[].task_ids[]": "start_match 9 operation_copy",
-"ROWS_A.rows[].task_id": "start_match 5 rows_copy",
-"STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
-"SUPERVISOR_A[].task_ids[]": "start_match 4 line_plan",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"ROWS_A.rows[].x0[]": "start_match 5 rows_copy",
+"ROWS_A.rows[].x_base[]": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].x0[]": "start_match 5 row_identity",
+"STORE_A.phase_a.<unit>[].x_base[]": "start_match 5 rows_copy",
+"SUPERVISOR_A[].task_run_x0.<번호>[][]": "start_match 4 line_plan"
 },
 "밝힘": {},
 "함께": [
 [
 [
-"OPERATION.waves[].task_ids[]",
-"ROWS_A.rows[].task_id",
-"STORE_A.phase_a.<unit>[].task_id",
-"SUPERVISOR_A[].task_ids[]"
+"ROWS_A.rows[].x0[]",
+"STORE_A.phase_a.<unit>[].x0[]",
+"SUPERVISOR_A[].task_run_x0.<번호>[][]"
 ],
 "start_match 4 line_plan"
 ],
 [
 [
-"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].x_base[]",
+"STORE_A.phase_a.<unit>[].x0[]",
+"STORE_A.phase_a.<unit>[].x_base[]",
+"SUPERVISOR_A[].task_run_x0.<번호>[][]"
+],
+"start_match 4 line_plan"
+]
+]
+},
+{
+"기록": "no_call_row",
+"견줌": {
+"ROWS_A.rows[].task_id": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id"
+],
+"start_match 5 task_order"
+],
+[
+[
 "ROWS_A.rows[].task_id",
 "STORE_A.phase_a.<unit>[].task_id",
-"SUPERVISOR_A[].task_ids[]",
 "WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
 ],
-"start_match 4 line_plan"
+"start_match 5 task_order"
+],
+[
+[
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 5 task_order"
+],
+[
+[
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
+],
+"start_match 5 task_order"
 ]
 ]
 },
@@ -4828,7 +4938,9 @@
 "END_RECORD.experiment.run_states.COMPLETED": "start_match 11 experiment_copy",
 "ROWS_A.n_rows": "start_match 11 rows_copy",
 "STORE_A.next_task_id": "start_match 3 next_task_id",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -4872,7 +4984,9 @@
 "END_RECORD.experiment.run_states.COMPLETED",
 "ROWS_A.n_rows",
 "STORE_A.next_task_id",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "start_match 3 next_task_id"
 ]
@@ -4916,7 +5030,9 @@
 "STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
 "SUPERVISOR_A[].task_ids[]": "start_match 4 line_plan",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -4985,6 +5101,38 @@
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
 "SUPERVISOR_A[].task_ids[]",
 "WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"SUPERVISOR_A[].task_ids[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"SUPERVISOR_A[].task_ids[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "start_match 4 line_plan"
 ]
@@ -5255,7 +5403,7 @@
 "RESOURCES.waves[].resources.p6.new",
 "SUPERVISOR_A[].samples.disk[].value[]"
 ],
-"받아들임"
+"start_match 13 output_size"
 ]
 ]
 },
@@ -5805,7 +5953,9 @@
 "ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
 "STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -5864,6 +6014,34 @@
 "STORE_A.phase_a.<unit>[].task_id",
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
 "WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+],
+"start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "start_match 5 task_order"
 ]
@@ -6000,7 +6178,7 @@
 "STORE_A.phase_a.<unit>[].warnings_n_total",
 "SUPERVISOR_A[].structural[].partial.warnings_n_total"
 ],
-"start_match 11 warnings_copy"
+"start_match 6 row_type"
 ]
 ]
 },
@@ -6306,6 +6484,111 @@
 ]
 },
 {
+"기록": "dead_worker_with_a_long_text",
+"견줌": {
+"COUNTS.plan_counts.phase_a.executed_runs": "start_match 11 counts_copy",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED": "start_match 11 counts_copy",
+"END_RECORD.experiment.executed_runs": "start_match 11 experiment_copy",
+"END_RECORD.experiment.run_states.COMPLETED": "start_match 11 experiment_copy",
+"OPERATION.waves[].task_ids[]": "start_match 9 operation_copy",
+"ROWS_A.rows[].task_id": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
+"SUPERVISOR_A[].task_ids[]": "start_match 4 line_plan",
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]",
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 4 line_plan"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"OPERATION.waves[].task_ids[]",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].task_ids[]",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
+],
+"start_match 4 line_plan"
+]
+]
+},
+{
 "기록": "slow_unit_in_a_stopped_wave",
 "견줌": {
 "HEADER.units[]": "start_match 12 header_copy",
@@ -6481,7 +6764,9 @@
 "END_RECORD.experiment.run_states.COMPLETED": "start_match 11 experiment_copy",
 "ROWS_A.rows[].task_id": "start_match 5 rows_copy",
 "STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -6532,6 +6817,30 @@
 "WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
 ],
 "start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add"
+],
+"start_match 5 task_order"
+],
+[
+[
+"COUNTS.plan_counts.phase_a.executed_runs",
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED",
+"END_RECORD.experiment.executed_runs",
+"END_RECORD.experiment.run_states.COMPLETED",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
+],
+"start_match 5 task_order"
 ]
 ]
 },
@@ -6547,7 +6856,9 @@
 "STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
 "SUPERVISOR_A[].worker_deadline.<번호>.next_task": "start_match 13 loop_relation",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add": "start_match 11 warnings_copy",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide": "start_match 11 warnings_copy"
 },
 "밝힘": {},
 "함께": [
@@ -6606,7 +6917,9 @@
 "STORE_A.phase_a.<unit>[].task_id",
 "STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
 "SUPERVISOR_A[].worker_deadline.<번호>.next_task",
-"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide"
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in add",
+"WARNINGS.keys.RuntimeWarning: invalid value encountered in divide"
 ],
 "start_match 5 task_order"
 ]
@@ -6672,6 +6985,185 @@
 "RULE_A.waves[].stop_rule.unit_reasons.<unit>"
 ],
 "start_match 9 rule_record"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.message": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.message": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.message": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.message": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.message": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.message",
+"ROWS_A.rows[].structural_partial.error.message",
+"STORE_A.phase_a.<unit>[].error.message",
+"STORE_A.phase_a.<unit>[].structural_partial.error.message",
+"SUPERVISOR_A[].structural[].partial.error.message"
+],
+"받아들임"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.stage": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.stage": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.stage": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.stage": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.stage": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.stage",
+"ROWS_A.rows[].structural_partial.error.stage",
+"STORE_A.phase_a.<unit>[].error.stage",
+"STORE_A.phase_a.<unit>[].structural_partial.error.stage"
+],
+"start_match 6 row_type"
+],
+[
+[
+"ROWS_A.rows[].error.stage",
+"ROWS_A.rows[].structural_partial.error.stage",
+"STORE_A.phase_a.<unit>[].error.stage",
+"STORE_A.phase_a.<unit>[].structural_partial.error.stage",
+"SUPERVISOR_A[].structural[].partial.error.stage"
+],
+"start_match 6 row_type"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.traceback[]": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.traceback[]": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.traceback[]": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.traceback[]": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.traceback[]": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.traceback[]",
+"ROWS_A.rows[].structural_partial.error.traceback[]",
+"STORE_A.phase_a.<unit>[].error.traceback[]",
+"STORE_A.phase_a.<unit>[].structural_partial.error.traceback[]",
+"SUPERVISOR_A[].structural[].partial.error.traceback[]"
+],
+"받아들임"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.type": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.type": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.type": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.type": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.type": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.type",
+"ROWS_A.rows[].structural_partial.error.type",
+"STORE_A.phase_a.<unit>[].error.type",
+"STORE_A.phase_a.<unit>[].structural_partial.error.type",
+"SUPERVISOR_A[].structural[].partial.error.type"
+],
+"받아들임"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].structural_partial.witness": "start_match 5 rows_copy",
+"ROWS_A.rows[].witness": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.witness": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].witness": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.witness": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.witness",
+"ROWS_A.rows[].witness",
+"STORE_A.phase_a.<unit>[].structural_partial.witness",
+"STORE_A.phase_a.<unit>[].witness",
+"SUPERVISOR_A[].structural[].partial.witness"
+],
+"start_match 6 row_witness"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].structural_partial.task_id": "start_match 5 rows_copy",
+"ROWS_A.rows[].task_id": "start_match 5 rows_copy",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].task_id": "start_match 5 task_order",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]": "start_match 11 integrity_copy",
+"SUPERVISOR_A[].structural[].partial.task_id": "start_match 7 pair",
+"SUPERVISOR_A[].structural[].task_id": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].task_id"
+],
+"start_match 5 task_order"
+],
+[
+[
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].task_id"
+],
+"start_match 5 task_order"
+],
+[
+[
+"ROWS_A.rows[].structural_partial.task_id",
+"ROWS_A.rows[].task_id",
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete[]",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"SUPERVISOR_A[].structural[].partial.task_id",
+"SUPERVISOR_A[].structural[].task_id"
+],
+"start_match 5 task_order"
+],
+[
+[
+"ROWS_A.rows[].structural_partial.task_id",
+"ROWS_A.rows[].task_id",
+"STORE_A.phase_a.<unit>[].structural_partial.task_id",
+"STORE_A.phase_a.<unit>[].task_id",
+"STORE_A.row_integrity.units.<unit>.legit_incomplete[]",
+"SUPERVISOR_A[].structural[].partial.task_id",
+"SUPERVISOR_A[].structural[].task_id"
+],
+"start_match 5 task_order"
 ]
 ]
 },
@@ -6797,6 +7289,23 @@
 "SUPERVISOR_A[].task_unit.<번호>"
 ],
 "start_match 2 planned_units"
+]
+]
+},
+{
+"기록": "notices_held_back_at_the_stop",
+"견줌": {
+"OPERATION.waves[].resources.rss_samples": "start_match 9 resources_copy",
+"RESOURCES.waves[].resources.rss_samples": "start_match 9 resources_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"OPERATION.waves[].resources.rss_samples",
+"RESOURCES.waves[].resources.rss_samples"
+],
+"start_match 9 resources_copy"
 ]
 ]
 },
@@ -7001,7 +7510,9 @@
 "기록": "invalid_disk_stop",
 "견줌": {
 "OPERATION.waves[].resources.disk_new_max": "start_match 9 resources_copy",
+"OPERATION.waves[].resources.p6.new": "start_match 9 resources_copy",
 "RESOURCES.waves[].resources.disk_new_max": "start_match 9 resources_copy",
+"RESOURCES.waves[].resources.p6.new": "start_match 9 resources_copy",
 "RULE_A.post_checks[].value.first_over.new": "start_match 9 rule_copy",
 "SUPERVISOR_A[].post_checks[].value.first_over.new": "start_match 9 rule_copy",
 "SUPERVISOR_A[].samples.disk[].value[]": "start_match 9 resources_copy"
@@ -7011,7 +7522,9 @@
 [
 [
 "OPERATION.waves[].resources.disk_new_max",
+"OPERATION.waves[].resources.p6.new",
 "RESOURCES.waves[].resources.disk_new_max",
+"RESOURCES.waves[].resources.p6.new",
 "RULE_A.post_checks[].value.first_over.new",
 "SUPERVISOR_A[].post_checks[].value.first_over.new",
 "SUPERVISOR_A[].samples.disk[].value[]"
@@ -7074,6 +7587,92 @@
 "OPERATION.runner.problems[]"
 ],
 "start_match 12 valid_pieces"
+]
+]
+},
+{
+"기록": "invalid_output_over_the_limit_in_a_wave",
+"견줌": {
+"HEADER.approval.binding.limits_a.disk_new": "start_match 12 approval_copy",
+"HEADER.consumed_binding.limits_a.disk_new": "start_match 12 approval_copy",
+"HEADER.limits_a.disk_new": "start_match 9 line_limits",
+"META.check4.limit": "start_match 12 launcher_copy",
+"PRECHECK.approval.binding.limits_a.disk_new": "start_match 12 approval_copy",
+"PRECHECK.consumed.limits_a.disk_new": "start_match 12 approval_copy",
+"RESOURCES.limits_a.disk_new": "start_match 9 line_limits",
+"RULE_A.post_checks[].value.limit": "start_match 9 rule_copy",
+"SUPERVISOR_A[].limits.disk_new": "start_match 9 line_limits",
+"SUPERVISOR_A[].post_checks[].value.limit": "start_match 9 rule_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"HEADER.approval.binding.limits_a.disk_new",
+"HEADER.limits_a.disk_new",
+"RESOURCES.limits_a.disk_new",
+"RULE_A.post_checks[].value.limit",
+"SUPERVISOR_A[].limits.disk_new",
+"SUPERVISOR_A[].post_checks[].value.limit"
+],
+"start_match 9 line_limits"
+],
+[
+[
+"HEADER.consumed_binding.limits_a.disk_new",
+"HEADER.limits_a.disk_new",
+"RESOURCES.limits_a.disk_new",
+"RULE_A.post_checks[].value.limit",
+"SUPERVISOR_A[].limits.disk_new",
+"SUPERVISOR_A[].post_checks[].value.limit"
+],
+"start_match 9 line_limits"
+],
+[
+[
+"HEADER.approval.binding.limits_a.disk_new",
+"HEADER.consumed_binding.limits_a.disk_new",
+"HEADER.limits_a.disk_new",
+"META.check4.limit",
+"PRECHECK.approval.binding.limits_a.disk_new",
+"PRECHECK.consumed.limits_a.disk_new",
+"RESOURCES.limits_a.disk_new",
+"RULE_A.post_checks[].value.limit",
+"SUPERVISOR_A[].limits.disk_new",
+"SUPERVISOR_A[].post_checks[].value.limit"
+],
+"start_match 9 line_limits"
+]
+]
+},
+{
+"기록": "invalid_output_over_the_limit_in_a_wave",
+"견줌": {
+"OPERATION.waves[].resources.disk_new_max": "start_match 9 resources_copy",
+"OPERATION.waves[].resources.p6.new": "start_match 9 resources_copy",
+"RESOURCES.waves[].resources.disk_new_max": "start_match 9 resources_copy",
+"RESOURCES.waves[].resources.p6.new": "start_match 9 resources_copy",
+"RULE_A.post_checks[].value.first_over.new": "start_match 9 rule_copy",
+"RULE_A.post_checks[].value.new": "start_match 9 rule_copy",
+"SUPERVISOR_A[].post_checks[].value.first_over.new": "start_match 9 rule_copy",
+"SUPERVISOR_A[].post_checks[].value.new": "start_match 9 rule_copy",
+"SUPERVISOR_A[].samples.disk[].value[]": "start_match 9 resources_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"OPERATION.waves[].resources.disk_new_max",
+"OPERATION.waves[].resources.p6.new",
+"RESOURCES.waves[].resources.disk_new_max",
+"RESOURCES.waves[].resources.p6.new",
+"RULE_A.post_checks[].value.first_over.new",
+"RULE_A.post_checks[].value.new",
+"SUPERVISOR_A[].post_checks[].value.first_over.new",
+"SUPERVISOR_A[].post_checks[].value.new",
+"SUPERVISOR_A[].samples.disk[].value[]"
+],
+"start_match 9 stop_text"
 ]
 ]
 },
@@ -7454,59 +8053,21 @@
 ]
 },
 {
-"기록": "invalid_output_over_the_limit_after_a_wave",
-"견줌": {
-"HEADER.approval.binding.limits_a.disk_new": "start_match 12 approval_copy",
-"HEADER.consumed_binding.limits_a.disk_new": "start_match 12 approval_copy",
-"HEADER.limits_a.disk_new": "start_match 9 line_limits",
-"META.check4.limit": "start_match 12 launcher_copy",
-"PRECHECK.approval.binding.limits_a.disk_new": "start_match 12 approval_copy",
-"PRECHECK.consumed.limits_a.disk_new": "start_match 12 approval_copy",
-"RESOURCES.limits_a.disk_new": "start_match 9 line_limits",
-"RULE_A.post_checks[].value.limit": "start_match 9 rule_copy",
-"SUPERVISOR_A[].limits.disk_new": "start_match 9 line_limits",
-"SUPERVISOR_A[].post_checks[].value.limit": "start_match 9 rule_copy"
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {},
+"밝힘": {
+"META.child.group.alive[][]": "launcher 가 그때 본 값",
+"META.child.group_first.alive[][]": "launcher 가 그때 본 값"
 },
-"밝힘": {},
-"함께": [
-[
-[
-"HEADER.approval.binding.limits_a.disk_new",
-"HEADER.limits_a.disk_new",
-"RESOURCES.limits_a.disk_new",
-"RULE_A.post_checks[].value.limit",
-"SUPERVISOR_A[].limits.disk_new",
-"SUPERVISOR_A[].post_checks[].value.limit"
-],
-"start_match 9 line_limits"
-],
-[
-[
-"HEADER.consumed_binding.limits_a.disk_new",
-"HEADER.limits_a.disk_new",
-"RESOURCES.limits_a.disk_new",
-"RULE_A.post_checks[].value.limit",
-"SUPERVISOR_A[].limits.disk_new",
-"SUPERVISOR_A[].post_checks[].value.limit"
-],
-"start_match 9 line_limits"
-],
-[
-[
-"HEADER.approval.binding.limits_a.disk_new",
-"HEADER.consumed_binding.limits_a.disk_new",
-"HEADER.limits_a.disk_new",
-"META.check4.limit",
-"PRECHECK.approval.binding.limits_a.disk_new",
-"PRECHECK.consumed.limits_a.disk_new",
-"RESOURCES.limits_a.disk_new",
-"RULE_A.post_checks[].value.limit",
-"SUPERVISOR_A[].limits.disk_new",
-"SUPERVISOR_A[].post_checks[].value.limit"
-],
-"start_match 9 line_limits"
-]
-]
+"함께": []
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {},
+"밝힘": {
+"META.child.kill[].utc": "launcher 가 그때 본 값"
+},
+"함께": []
 },
 {
 "기록": "invalid_output_over_the_limit_after_a_wave",
@@ -7853,157 +8414,6 @@
 "PRECHECK.inputs.<파일>.sha256"
 ],
 "start_match 12 arrays_copy"
-]
-]
-},
-{
-"기록": "invalid_seal_changed_at_the_end",
-"견줌": {
-"END_RECORD.options.seal_manifest_sha256": "options_binding 3 meta",
-"HEADER.approval.binding.inputs.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"HEADER.argv[]": "options_binding 4 seal_copy",
-"HEADER.arrays.c6_manifest_sha256": "options_binding 4 seal_copy",
-"HEADER.consumed_binding.inputs.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"HEADER.identity.manifest_sha256_actual": "options_binding 4 identity",
-"HEADER.identity.manifest_sha256_expected": "options_binding 4 identity",
-"HEADER.identity.record.seal_manifest_sha256": "options_binding 4 seal_copy",
-"HEADER.inputs_start.<파일>.expected.sha256": "options_binding 4 seal_copy + start_match 12 identity_copy",
-"HEADER.inputs_start.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 identity_copy",
-"HEADER.options.seal_manifest_sha256": "options_binding 3 meta",
-"IDENTITY.end.<파일>.expected.sha256": "start_match 12 identity_copy",
-"IDENTITY.start.<파일>.expected.sha256": "options_binding 4 seal_copy + start_match 12 identity_copy",
-"IDENTITY.start.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"META.argv[]": "options_binding 4 seal_copy",
-"PRECHECK.approval.binding.inputs.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"PRECHECK.consumed.inputs.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"PRECHECK.inputs.<파일>.sha256": "options_binding 4 seal_copy + start_match 12 approval_copy",
-"PRECHECK.seal_lock.manifest_sha256": "options_binding 4 seal_copy",
-"STORE_A.options.seal_manifest_sha256": "options_binding 3 meta"
-},
-"밝힘": {},
-"함께": [
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
-],
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.argv[]",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.identity.manifest_sha256_actual",
-"HEADER.identity.manifest_sha256_expected",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
-],
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.arrays.c6_manifest_sha256",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.identity.manifest_sha256_actual",
-"HEADER.identity.manifest_sha256_expected",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
-],
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.identity.manifest_sha256_actual",
-"HEADER.identity.manifest_sha256_expected",
-"HEADER.identity.record.seal_manifest_sha256",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
-],
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.identity.manifest_sha256_actual",
-"HEADER.identity.manifest_sha256_expected",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"META.argv[]",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
-],
-[
-[
-"END_RECORD.options.seal_manifest_sha256",
-"HEADER.approval.binding.inputs.<파일>.sha256",
-"HEADER.consumed_binding.inputs.<파일>.sha256",
-"HEADER.identity.manifest_sha256_actual",
-"HEADER.identity.manifest_sha256_expected",
-"HEADER.inputs_start.<파일>.expected.sha256",
-"HEADER.inputs_start.<파일>.sha256",
-"HEADER.options.seal_manifest_sha256",
-"IDENTITY.end.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.expected.sha256",
-"IDENTITY.start.<파일>.sha256",
-"PRECHECK.approval.binding.inputs.<파일>.sha256",
-"PRECHECK.consumed.inputs.<파일>.sha256",
-"PRECHECK.inputs.<파일>.sha256",
-"PRECHECK.seal_lock.manifest_sha256",
-"STORE_A.options.seal_manifest_sha256"
-],
-"options_binding 3 meta"
 ]
 ]
 },
@@ -9594,15 +10004,15 @@
 {
 "기록": "complete",
 "견줌": {
+"SUPERVISOR_A[].exitcodes.<번호>": "start_match 13 loop_relation",
 "SUPERVISOR_A[].task_run_x0.<번호>[]": "start_match 4 line_plan",
 "SUPERVISOR_A[].worker_assignment.<번호>": "start_match 4 line_plan"
 },
-"밝힘": {
-"SUPERVISOR_A[].exitcodes.<번호>": "감시가 그때 본 값"
-},
+"밝힘": {},
 "함께": [
 [
 [
+"SUPERVISOR_A[].exitcodes.<번호>",
 "SUPERVISOR_A[].task_run_x0.<번호>[]",
 "SUPERVISOR_A[].worker_assignment.<번호>"
 ],
@@ -11769,7 +12179,7 @@
 "STORE_A.phase_a.<unit>[].structural_partial.warnings_n_total",
 "SUPERVISOR_A[].structural[].partial.warnings_n_total"
 ],
-"받아들임"
+"start_match 7 partial_type"
 ]
 ]
 },
@@ -12996,36 +13406,6 @@
 {
 "기록": "partial_with_nan",
 "견줌": {
-"ROWS_A.rows[].nit": "start_match 5 rows_copy",
-"ROWS_A.rows[].structural_partial.nit": "start_match 5 rows_copy",
-"STORE_A.phase_a.<unit>[].nit": "start_match 5 rows_copy",
-"STORE_A.phase_a.<unit>[].structural_partial.nit": "start_match 5 rows_copy",
-"SUPERVISOR_A[].structural[].partial.nit": "start_match 7 pair"
-},
-"밝힘": {},
-"함께": [
-[
-[
-"ROWS_A.rows[].nit",
-"STORE_A.phase_a.<unit>[].nit"
-],
-"받아들임"
-],
-[
-[
-"ROWS_A.rows[].nit",
-"ROWS_A.rows[].structural_partial.nit",
-"STORE_A.phase_a.<unit>[].nit",
-"STORE_A.phase_a.<unit>[].structural_partial.nit",
-"SUPERVISOR_A[].structural[].partial.nit"
-],
-"받아들임"
-]
-]
-},
-{
-"기록": "partial_with_nan",
-"견줌": {
 "ROWS_A.rows[].structural_partial.stop_error.stage": "start_match 5 rows_copy",
 "STORE_A.phase_a.<unit>[].structural_partial.stop_error.stage": "start_match 5 rows_copy",
 "SUPERVISOR_A[].structural[].partial.stop_error.stage": "start_match 7 pair",
@@ -13098,6 +13478,25 @@
 "SUPERVISOR_A[].structural[].partial.nfev"
 ],
 "start_match 7 partial_type"
+]
+]
+},
+{
+"기록": "partial_with_nan",
+"견줌": {
+"ROWS_A.rows[].structural_partial.nit": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.nit": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.nit": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.nit",
+"STORE_A.phase_a.<unit>[].structural_partial.nit",
+"SUPERVISOR_A[].structural[].partial.nit"
+],
+"받아들임"
 ]
 ]
 },
@@ -13249,6 +13648,36 @@
 ]
 },
 {
+"기록": "stopped_in_reevaluation",
+"견줌": {
+"ROWS_A.rows[].nit": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.nit": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].nit": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.nit": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.nit": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].nit",
+"STORE_A.phase_a.<unit>[].nit"
+],
+"받아들임"
+],
+[
+[
+"ROWS_A.rows[].nit",
+"ROWS_A.rows[].structural_partial.nit",
+"STORE_A.phase_a.<unit>[].nit",
+"STORE_A.phase_a.<unit>[].structural_partial.nit",
+"SUPERVISOR_A[].structural[].partial.nit"
+],
+"받아들임"
+]
+]
+},
+{
 "기록": "wave_that_never_began",
 "견줌": {
 "OPERATION.waves[].resources.rss_max": "start_match 9 resources_copy",
@@ -13296,6 +13725,395 @@
 "RESOURCES.waves[].resources.disk_free_min"
 ],
 "start_match 9 resources_copy"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].components": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.components": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].components": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.components": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.components": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].components",
+"ROWS_A.rows[].structural_partial.components",
+"STORE_A.phase_a.<unit>[].components",
+"STORE_A.phase_a.<unit>[].structural_partial.components"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].components",
+"ROWS_A.rows[].structural_partial.components",
+"STORE_A.phase_a.<unit>[].components",
+"STORE_A.phase_a.<unit>[].structural_partial.components",
+"SUPERVISOR_A[].structural[].partial.components"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].reeval_error": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.reeval_error": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].reeval_error": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.reeval_error": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.reeval_error": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].reeval_error",
+"ROWS_A.rows[].structural_partial.reeval_error",
+"STORE_A.phase_a.<unit>[].reeval_error",
+"STORE_A.phase_a.<unit>[].structural_partial.reeval_error"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].reeval_error",
+"ROWS_A.rows[].structural_partial.reeval_error",
+"STORE_A.phase_a.<unit>[].reeval_error",
+"STORE_A.phase_a.<unit>[].structural_partial.reeval_error",
+"SUPERVISOR_A[].structural[].partial.reeval_error"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].active": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.active": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].active": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.active": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.active": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].active",
+"ROWS_A.rows[].structural_partial.active",
+"STORE_A.phase_a.<unit>[].active",
+"STORE_A.phase_a.<unit>[].structural_partial.active"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].active",
+"ROWS_A.rows[].structural_partial.active",
+"STORE_A.phase_a.<unit>[].active",
+"STORE_A.phase_a.<unit>[].structural_partial.active",
+"SUPERVISOR_A[].structural[].partial.active"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.kind": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.kind": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.kind": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.kind": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.kind": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.kind",
+"ROWS_A.rows[].structural_partial.error.kind",
+"STORE_A.phase_a.<unit>[].error.kind",
+"STORE_A.phase_a.<unit>[].structural_partial.error.kind"
+],
+"start_match 6 row_type"
+],
+[
+[
+"ROWS_A.rows[].error.kind",
+"ROWS_A.rows[].structural_partial.error.kind",
+"STORE_A.phase_a.<unit>[].error.kind",
+"STORE_A.phase_a.<unit>[].structural_partial.error.kind",
+"SUPERVISOR_A[].structural[].partial.error.kind"
+],
+"start_match 6 row_type"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].error.origin": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.error.origin": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].error.origin": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.error.origin": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.error.origin": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].error.origin",
+"ROWS_A.rows[].structural_partial.error.origin",
+"STORE_A.phase_a.<unit>[].error.origin",
+"STORE_A.phase_a.<unit>[].structural_partial.error.origin"
+],
+"start_match 6 row_type"
+],
+[
+[
+"ROWS_A.rows[].error.origin",
+"ROWS_A.rows[].structural_partial.error.origin",
+"STORE_A.phase_a.<unit>[].error.origin",
+"STORE_A.phase_a.<unit>[].structural_partial.error.origin",
+"SUPERVISOR_A[].structural[].partial.error.origin"
+],
+"start_match 6 row_type"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].feasibility_class": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.feasibility_class": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].feasibility_class": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.feasibility_class": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.feasibility_class": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].feasibility_class",
+"ROWS_A.rows[].structural_partial.feasibility_class",
+"STORE_A.phase_a.<unit>[].feasibility_class",
+"STORE_A.phase_a.<unit>[].structural_partial.feasibility_class"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].feasibility_class",
+"ROWS_A.rows[].structural_partial.feasibility_class",
+"STORE_A.phase_a.<unit>[].feasibility_class",
+"STORE_A.phase_a.<unit>[].structural_partial.feasibility_class",
+"SUPERVISOR_A[].structural[].partial.feasibility_class"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].message": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.message": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].message": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.message": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.message": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].message",
+"ROWS_A.rows[].structural_partial.message",
+"STORE_A.phase_a.<unit>[].message",
+"STORE_A.phase_a.<unit>[].structural_partial.message"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].message",
+"ROWS_A.rows[].structural_partial.message",
+"STORE_A.phase_a.<unit>[].message",
+"STORE_A.phase_a.<unit>[].structural_partial.message",
+"SUPERVISOR_A[].structural[].partial.message"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].n_out_NE": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.n_out_NE": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].n_out_NE": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_NE": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.n_out_NE": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].n_out_NE",
+"ROWS_A.rows[].structural_partial.n_out_NE",
+"STORE_A.phase_a.<unit>[].n_out_NE",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_NE"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].n_out_NE",
+"ROWS_A.rows[].structural_partial.n_out_NE",
+"STORE_A.phase_a.<unit>[].n_out_NE",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_NE",
+"SUPERVISOR_A[].structural[].partial.n_out_NE"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].n_out_PE": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.n_out_PE": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].n_out_PE": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_PE": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.n_out_PE": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].n_out_PE",
+"ROWS_A.rows[].structural_partial.n_out_PE",
+"STORE_A.phase_a.<unit>[].n_out_PE",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_PE"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].n_out_PE",
+"ROWS_A.rows[].structural_partial.n_out_PE",
+"STORE_A.phase_a.<unit>[].n_out_PE",
+"STORE_A.phase_a.<unit>[].structural_partial.n_out_PE",
+"SUPERVISOR_A[].structural[].partial.n_out_PE"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].residuals": "start_match 5 rows_copy",
+"ROWS_A.rows[].structural_partial.residuals": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].residuals": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.residuals": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.residuals": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].residuals",
+"ROWS_A.rows[].structural_partial.residuals",
+"STORE_A.phase_a.<unit>[].residuals",
+"STORE_A.phase_a.<unit>[].structural_partial.residuals"
+],
+"start_match 6 row_result"
+],
+[
+[
+"ROWS_A.rows[].residuals",
+"ROWS_A.rows[].structural_partial.residuals",
+"STORE_A.phase_a.<unit>[].residuals",
+"STORE_A.phase_a.<unit>[].structural_partial.residuals",
+"SUPERVISOR_A[].structural[].partial.residuals"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].structural_partial.value": "start_match 5 rows_copy",
+"ROWS_A.rows[].value": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.value": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].value": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.value": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.value",
+"ROWS_A.rows[].value",
+"STORE_A.phase_a.<unit>[].structural_partial.value",
+"STORE_A.phase_a.<unit>[].value",
+"SUPERVISOR_A[].structural[].partial.value"
+],
+"start_match 6 row_result"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].structural_partial.warnings_n_total": "start_match 5 rows_copy",
+"ROWS_A.rows[].warnings_n_total": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.warnings_n_total": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].warnings_n_total": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.warnings_n_total": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.warnings_n_total",
+"ROWS_A.rows[].warnings_n_total",
+"STORE_A.phase_a.<unit>[].structural_partial.warnings_n_total",
+"STORE_A.phase_a.<unit>[].warnings_n_total",
+"SUPERVISOR_A[].structural[].partial.warnings_n_total"
+],
+"start_match 11 warnings_copy"
+]
+]
+},
+{
+"기록": "stopped_after_an_early_failure_was_recorded",
+"견줌": {
+"ROWS_A.rows[].structural_partial.x": "start_match 5 rows_copy",
+"ROWS_A.rows[].x": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].structural_partial.x": "start_match 5 rows_copy",
+"STORE_A.phase_a.<unit>[].x": "start_match 5 rows_copy",
+"SUPERVISOR_A[].structural[].partial.x": "start_match 7 pair"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"ROWS_A.rows[].structural_partial.x",
+"ROWS_A.rows[].x",
+"STORE_A.phase_a.<unit>[].structural_partial.x",
+"STORE_A.phase_a.<unit>[].x",
+"SUPERVISOR_A[].structural[].partial.x"
+],
+"start_match 6 row_result"
 ]
 ]
 },
@@ -13574,6 +14392,213 @@
 [
 "END_RECORD.runner.ok",
 "OPERATION.runner.ok"
+],
+"start_match 12 valid_pieces"
+],
+[
+[
+"END_RECORD.runner.ok",
+"META.child_result.ok",
+"OPERATION.runner.ok",
+"RUN_A.ok"
+],
+"start_match 12 valid_pieces"
+]
+]
+},
+{
+"기록": "invalid_output_over_the_limit_in_a_wave",
+"견줌": {
+"END_RECORD.pre.ok": "start_match 12 valid_pieces",
+"END_RECORD.store_publish.ok": "start_match 12 valid_pieces",
+"HEADER.identity.ok": "options_binding 4 identity",
+"HEADER.inputs_start.<파일>.ok": "start_match 12 identity_copy",
+"IDENTITY.end.<파일>.ok": "start_match 12 identity_copy",
+"IDENTITY.start.<파일>.ok": "start_match 12 identity_copy",
+"META.postcheck.data.<파일>.ok": "start_match 12 identity_copy",
+"META.postcheck.extra_executed.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.frame.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.modules.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.ok": "start_match 12 launcher_copy",
+"PRECHECK.data.<파일>.ok": "start_match 12 identity_copy",
+"PRECHECK.extra_executed.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.frame.rows.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.modules.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.ok": "start_match 12 launcher_copy",
+"ROW_INTEGRITY_A.ok": "start_match 11 integrity_copy",
+"RUN_A.store_publish.ok": "start_match 12 run_a_copy",
+"STORE_A.row_integrity.ok": "start_match 11 integrity_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"END_RECORD.pre.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"ROW_INTEGRITY_A.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"ROW_INTEGRITY_A.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.extra_executed.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.frame.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.modules.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.extra_executed.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.frame.rows.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.postcheck.data.<파일>.ok",
+"META.postcheck.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.modules.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+]
+]
+},
+{
+"기록": "invalid_output_over_the_limit_in_a_wave",
+"견줌": {
+"END_RECORD.runner.ok": "start_match 12 runner_copy",
+"META.check4.ok": "start_match 12 launcher_copy",
+"META.child_result.ok": "start_match 12 launcher_copy",
+"OPERATION.runner.ok": "start_match 12 runner_copy",
+"RUN_A.ok": "start_match 12 run_a_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"END_RECORD.runner.ok",
+"OPERATION.runner.ok"
+],
+"start_match 12 valid_pieces"
+],
+[
+[
+"END_RECORD.runner.ok",
+"META.check4.ok",
+"OPERATION.runner.ok",
+"RUN_A.ok"
 ],
 "start_match 12 valid_pieces"
 ],
@@ -14056,6 +15081,266 @@
 "start_match 9 post_items"
 ]
 ]
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {
+"END_RECORD.pre.ok": "start_match 12 valid_pieces",
+"END_RECORD.store_publish.ok": "start_match 12 valid_pieces",
+"HEADER.identity.ok": "options_binding 4 identity",
+"HEADER.inputs_start.<파일>.ok": "start_match 12 identity_copy",
+"IDENTITY.end.<파일>.ok": "start_match 12 identity_copy",
+"IDENTITY.start.<파일>.ok": "start_match 12 identity_copy",
+"META.check4.ok": "start_match 12 launcher_copy",
+"META.postcheck.data.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.extra_executed.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.frame.<파일>.ok": "start_match 14 file_copy",
+"META.postcheck.modules.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.data.<파일>.ok": "start_match 12 identity_copy",
+"PRECHECK.extra_executed.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.frame.rows.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.modules.<파일>.ok": "start_match 14 file_copy",
+"PRECHECK.ok": "start_match 12 launcher_copy",
+"ROW_INTEGRITY_A.ok": "start_match 11 integrity_copy",
+"RUN_A.store_publish.ok": "start_match 12 run_a_copy",
+"STORE_A.row_integrity.ok": "start_match 11 integrity_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"END_RECORD.pre.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"ROW_INTEGRITY_A.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"ROW_INTEGRITY_A.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"PRECHECK.data.<파일>.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"META.postcheck.data.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"META.postcheck.extra_executed.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"META.postcheck.frame.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"META.postcheck.modules.<파일>.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.extra_executed.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.frame.rows.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+],
+[
+[
+"END_RECORD.pre.ok",
+"END_RECORD.store_publish.ok",
+"HEADER.identity.ok",
+"HEADER.inputs_start.<파일>.ok",
+"IDENTITY.end.<파일>.ok",
+"IDENTITY.start.<파일>.ok",
+"META.check4.ok",
+"PRECHECK.data.<파일>.ok",
+"PRECHECK.modules.<파일>.ok",
+"PRECHECK.ok",
+"ROW_INTEGRITY_A.ok",
+"RUN_A.store_publish.ok",
+"STORE_A.row_integrity.ok"
+],
+"options_binding 4 identity + start_match 11 integrity_copy"
+]
+]
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {
+"END_RECORD.runner.ok": "start_match 12 runner_copy",
+"META.child_result.ok": "start_match 12 launcher_copy",
+"META.postcheck.ok": "start_match 12 launcher_copy",
+"OPERATION.runner.ok": "start_match 12 runner_copy",
+"RUN_A.ok": "start_match 12 run_a_copy"
+},
+"밝힘": {},
+"함께": [
+[
+[
+"END_RECORD.runner.ok",
+"OPERATION.runner.ok"
+],
+"start_match 12 valid_pieces"
+],
+[
+[
+"END_RECORD.runner.ok",
+"META.child_result.ok",
+"OPERATION.runner.ok",
+"RUN_A.ok"
+],
+"start_match 12 valid_pieces"
+],
+[
+[
+"END_RECORD.runner.ok",
+"META.postcheck.ok",
+"OPERATION.runner.ok",
+"RUN_A.ok"
+],
+"start_match 12 valid_pieces"
+]
+]
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {},
+"밝힘": {
+"META.child.group.status": "launcher 가 그때 본 값",
+"META.child.group_first.status": "launcher 가 그때 본 값"
+},
+"함께": []
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {},
+"밝힘": {
+"META.child.group.alive[][]": "launcher 가 그때 본 값",
+"META.child.group_first.alive[][]": "launcher 가 그때 본 값"
+},
+"함께": []
+},
+{
+"기록": "invalid_child_killed_at_the_limit",
+"견줌": {},
+"밝힘": {
+"META.child.group.observations": "launcher 가 그때 본 값",
+"META.child.group_first.observations": "launcher 가 그때 본 값"
+},
+"함께": []
 },
 {
 "기록": "invalid_disk_check_failed_after_a_wave",

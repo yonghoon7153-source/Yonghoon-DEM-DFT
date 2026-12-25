@@ -36,7 +36,8 @@ FILES = {f: tuple(i for i in J.READS if f in J.READS[i][1]) for f in J.PARTS}
 BASES = ("stopped", "no_call_row", "stopped_no_call_partial", "rho_precondition", "last_wave_not_started", "waves_zero", "stopped_after_all_rows_finished", "partial_with_nan",
          "stopped_in_reevaluation", "stopped_by_an_unclassified_end", "rows_without_a_witness", "workers_saw_the_deadline_too", "invalid_disk_stop", "invalid_rule_error", "invalid_bad_wall_time", "invalid_format_error",
          "invalid_process_left_behind", "invalid_queue_left_unread", "invalid_output_over_the_limit_after_a_wave", "invalid_disk_check_failed_after_a_wave",
-         "invalid_input_changed_at_the_end", "invalid_too_large_after_the_end_record", "launcher_postcheck_failed")      # 이 묶음이 정상 기록 모두의 칸을 덮는다 (`covered`)
+         "invalid_input_changed_at_the_end", "invalid_too_large_after_the_end_record", "invalid_child_killed_at_the_limit", "launcher_postcheck_failed",
+         "stopped_after_an_early_failure_was_recorded")      # 이 묶음이 정상 기록 모두의 칸을 덮는다 (`covered`)
 KINDS = ("값", "형", "빠짐")                                         # 칸마다. 수의 '값' 은 위로 (정수 1 · 실수 0.001)
 DOWN, NEXT = ("아래로",), ("바로 위", "바로 아래")                       # 수는 아래로 같은 만큼도 · 실수는 바로 다음 수와 바로 앞 수로도 — 한쪽만 막거나 여유를 두고 견주는 칸이 드러난다
 INSIDE = ("글 속의 수",)                                               # 수가 든 글은 그 마지막 수만 1 크게도 — 글의 꼴만 보는 칸이 드러난다
@@ -205,13 +206,13 @@ def proven(cites):
         assert text_ in line, (path, no, text_, line)
 
 
-reason("최적화기가 돌려준 값", "실험 자료로 다시 계산해야 맞는지 알 수 있는데 판정기는 자료를 열지 않는다. 점은 잔차 · 등급 · 닿은 경계 · 증인과 맞는지, 수는 형과 범위를 본다 (6). 다음 단계가 읽는 목적함수 값과 ρ 의 분모는 "
+reason("최적화기가 돌려준 값", "실험 자료로 다시 계산해야 맞는지 알 수 있는데 판정기는 자료를 열지 않는다. 점은 상자 안인지, 잔차 · 등급 · 닿은 경계 · 증인과 맞는지를, 수는 형과 범위 (평가 9 ≤ `nfev` ≤ 9 + 2 × `nit`) 를 본다 (6). 같은 자료의 같은 점을 돌려준 두 행은 값과 성분도 같아야 한다 (7). 평가 수는 경고의 수와 견준다 (실행 안에서 평가 하나에 나는 경고의 수는 같다 — 오류로 끝난 행은 마지막 평가 하나의 폭이 있다). 다음 단계가 읽는 목적함수 값과 ρ 의 분모는 "
        "서로 견준다 (6 · 5). ρ 행의 두 성분은 값에서 되짚는다 — 값을 정한 쪽은 정확히 견주고, 다른 쪽은 그보다 크지 않다는 것만 본다 (C4-B 가 마지막 분모로 다시 나눌 때 읽는 값이다)",
-       [ROW + r"(x\[\]|nit|n_nonfinite|n_out_[NP]E|cpu|(error|reeval_error)\.(type|message|traceback(\[\])?))", r"STORE_A\|완료 · 오류\|phase_a\.<unit>\[\]\.n_eval",
+       [ROW + r"(x\[\]|nit|n_nonfinite|n_out_[NP]E|cpu|error\.(type|message|traceback(\[\])?))", r"STORE_A\|완료 · 오류\|phase_a\.<unit>\[\]\.n_eval",
         r"STORE_A\|완료 · ρ\|phase_a\.<unit>\[\]\.components\.J_[VD]"])
 reason("부분 기록의 수와 점", "작업자가 구조 오류와 함께 돌려준 것이다. 세 곳의 사본이 서로 같은지 (7 의 `pair`) 와 형 · 범위, 돌려받은 칸끼리 맞는지를 본다 — 평가 수는 감시가 본 하한이거나 그보다 하나 크고, "
        "시작한 때는 시작 통지 뒤 · 받은 때 앞이다. 끝나지 않은 작업의 값이라 다음 단계는 읽지 않는다. 여기서는 세 곳을 함께 바꿨다",
-       [CUT + r"(n_eval|n_nonfinite|t_start|warnings\[\]|warnings_n_total|x\[\]|fun|nit)"])
+       [CUT + r"(n_eval|n_nonfinite|t_start|warnings\[\]|warnings_n_total|x\[\]|fun|nit|error\.(type|message|traceback\[\]))"])
 reason("감시가 그때 본 값", "표본의 값 · 첫 표본의 공백 · 작업자의 번호와 시작 · 끝 시각 · 작업의 시작 통지와 구조 사건의 시각 · 돌려받지 못한 작업의 평가 수 · 멈춘 시각 · 끝을 알린 뒤의 종료 코드 · 준비에 걸린 시간이다. "
        "멈춘 까닭과 요약에 쓰인 것은 9 가 견주고, 산출의 크기는 돌려준 행의 수와 폭 안에서 견준다 (13). 나머지는 다른 시각과의 앞뒤 (12 · 13) 만 볼 수 있다. "
        "중단 행의 지난 시간은 반올림의 여유 1 µs 안에서 견준다",
@@ -219,11 +220,12 @@ reason("감시가 그때 본 값", "표본의 값 · 첫 표본의 공백 · 작
         ROW + "t_start_rel", r"STORE_A\|중단 · [^|]+\|phase_a\.<unit>\[\]\.(t_start_rel|elapsed_s)", r"STORE_A\|중단 · 돌려받지 못함\|phase_a\.<unit>\[\]\.n_eval_observed", r"HEADER\|\|prepare_elapsed_s"])
 reason("적기만 하는 옛 값", "배열을 봉인한 때의 C6 세대와, 이 단계가 쓰지 않는 배열의 표시다. 실행기도 견주지 않고 적기만 한다", [r"HEADER\|\|(arrays\.arrays_json_c6_(manifest_sha256|note)|h_arrays)"])
 reason("launcher 가 그때 본 값", "시각 · 프로세스 번호 · 메모리와 디스크의 양 · 그 기기의 자리와 이름이다. 판정에 쓰이는 것 (종료 코드 · 시간 초과 · 정리 · 한도 · 사후 대조) 은 12 와 14 가 견주고, 기다린 시간과 "
-       "한도 · 쓴 메모리는 실행기의 기록과 폭 안에서만 견준다 (12). 원장은 실행기가 따로 다시 읽으므로, 그 사이에 뒤에 글이 붙었으면 파일의 sha256 이 다를 수 있다 (승인 절은 12 가 견준다)",
+       "한도 · 쓴 메모리는 실행기의 기록과 폭 안에서만 견준다 (12). 한도에서 끊은 자식의 신호와 남은 프로세스는 적기만 한다 — 그런 실행은 인계가 없다. 자식이 끝난 뒤에 잰 산출은 실행기가 잰 것에 그 뒤에 쓴 두 글의 길이를 더한 것보다 작지 않고 1 KiB 안이다 (13). 원장은 실행기가 따로 다시 읽으므로, 그 사이에 뒤에 글이 붙었으면 파일의 sha256 이 다를 수 있다 (승인 절은 12 가 견준다)",
        [r"META\|\|((start|end)_utc|child_maxrss_kib|disk_free_(start|end)_bytes|env_removed_names(\[\])?|postcheck(\.utc|\.problems\[\])?|check4\.bytes|records\.(head|porcelain)_(start|end)\.err)",
-        r"META\|\|child(\.(cleanup_s|pgid|start_utc|timeout_s|wait_s|group|group\.(observations|zombies)))?", r"PRECHECK\|\|(utc|git|approval\.ledger_sha256|probe\.(path|meta_path)(\[\])?|probe\.sitecustomize|seal_lock\.lock_first_line)",
+        r"META\|\|child(\.(cleanup_s|pgid|start_utc|timeout_s|wait_s|group|group\.(status|observations|zombies|alive\[\]\[\])|group_first\..+|kill\[\]\.(utc|result)))?", r"PRECHECK\|\|(utc|git|approval\.ledger_sha256|probe\.(path|meta_path)(\[\])?|probe\.sitecustomize|seal_lock\.lock_first_line)",
         r"HEADER\|\|(start_utc|identity\.record\.executable)"])
-reason("끝에서 잰 시각과 용량", "시각과 산출의 양은 한도 안이면 받는다. 넘으면 `state` · 유효성 · 인계와 맞지 않는다 (12). stderr 의 크기는 돌려준 행의 수에서 나오는 크기와 폭 안에서 견준다 (13)", [r"RUN_A\|\|record\.(final_snapshot|output_bytes_after)", r"END_RECORD\|\|stderr_bytes_at_end(\.(bytes|regular_file))?"])
+reason("끝에서 잰 시각과 용량", "끝의 시각은 마지막 wave 가 돌아온 뒤이고, 인계가 있으면 거기서 60 s 안이다. 기록 한도를 넘었으면 `state` · 유효성 · 인계가 그것과 맞아야 한다 (12). stderr 의 크기는 돌려준 행의 수에서 나오는 크기와 폭 안에서 견주고, 산출의 "
+       "크기를 넘지 않는다 (13)", [r"RUN_A\|\|record\.final_snapshot", r"END_RECORD\|\|stderr_bytes_at_end(\.(bytes|regular_file))?"])
 reason("설명 글", "사람이 읽는 글이다. 어느 단계도 읽지 않는다",
        [r"HEADER\|\|(kind|identity\.(full_c6_check|note)|implementation_basis\.note)", r"END_RECORD\|\|(kind|validity_scope|experiment\.note|stderr_bytes_at_end\.note)", r"META\|\|stage\.rule",
         r"(RULE_A|RESOURCES)\|\|note", r"ROWS_A\|\|order", r"WARNINGS\|\|(scope|reeval_warnings)", r"COUNTS\|\|plan_counts\.phase_a\.(note|identity(\.(units|runs))?)"])
@@ -427,7 +429,7 @@ def kinds(doc):
 
 def shape():
     real = dict(J.REAL, ROWS_A=J.load("ROWS_A.json"), SUPERVISOR_A=J.REAL_LINES)
-    made = J.folder(units=J.UNITS, tweak=lambda r: J.solver_error(r, 6) if r["unit"] == "J_V|A1|0" else None)   # 실제 기록처럼 오류로 끝난 행이 있는 것
+    made = J.folder(units=J.UNITS, tweak=lambda r: J.solver_error(r, 12) if r["unit"] == "J_V|A1|0" else None)   # 실제 기록처럼 오류로 끝난 행이 있는 것
     added, only_real, total = [], [], 0
     for f in J.PARTS:
         x, y = kinds(real[f]), kinds(made[f])
@@ -441,7 +443,7 @@ def shape():
     for f, ps in names.items():
         print(f"   2b 가 더함 · {f} {len(ps)}: " + " · ".join(ps))
     left = sorted({f"{f}: {p}" for f, p in only_real})
-    print("   실제에만: " + " · ".join(left))
+    print("   실제에만: " + (" · ".join(left) or "없음"))
     assert all(f == "WARNINGS" and p.startswith("keys.RuntimeWarning") for f, p in only_real), left
     assert all(re.search(r"(^|\.)(options|options_error|start|start_\w+|x_base|x_first|x_first_note|options_received|options_generation|opts_path)([.\[]|$)", p) for _, p in added), names
 
