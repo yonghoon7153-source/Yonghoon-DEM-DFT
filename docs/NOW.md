@@ -1,17 +1,17 @@
 # 지금 (NOW) — 이 한 장부터 본다
 
-> 고친 때 2026-12-24 20:58 KST · 하나라도 바뀌면 같은 커밋에서 고친다 · 60 줄 아래 · 지난 것은 지우고 `docs/session_20260923_progress.md` 에 남긴다.
+> 고친 때 2026-12-26 09:00 KST · 하나라도 바뀌면 같은 커밋에서 고친다 · 60 줄 아래 · 지난 것은 지우고 `docs/session_20260923_progress.md` 에 남긴다.
 > 공개 리포다 — 서버 주소 · 계정 · 사람 이름 · 미출판 숫자를 쓰지 않는다 (접속 줄은 대화에서만).
 
 **큰 그림** — 복합 양극을 3D 로 누르고 놓는 한 모델을 만드는 중 (수영 트랙 · `docs/reviews/suyoung_3d_foundation_20261222/roadmap.md`): ① 접촉 규칙 ✅ → ② GPU 시험 (넷 중 셋 ✅) → **③ 순수 전해질의 항복 맞추기 ← 지금** → ④ 격자가 답을 바꾸나 (s101 · s202) → ⑤ 복합 전극 한 벌 (누르기 · 유지 · 놓기).
-**가지** — `claude/stoic-knuth-NObVQ` · 쥔 쪽 = 본 세션.  커밋하면 곧바로 백업 가지로, 본 가지는 밤 게이트 (매일 02:50 쯤) 가 통과한 것만 올린다.
+**가지** — `claude/stoic-knuth-NObVQ` · 쥔 쪽 = 본 세션.  커밋하면 곧바로 백업 가지로, 본 가지는 밤 게이트 (매일 02:50 쯤) 가 통과한 것만 올린다 (12-25 · 26 은 바쁜 기계에서 흔들리는 시험 하나 때문에 못 올림 → 12-26 아침 고침 `SELF-280` · 본 가지 끝 `f18236d35`).
 
 ## 도는 계산
 
 | 무엇 | 자리 | 끝나는 때 (어림) | 끝나면 |
 |---|---|---|---|
 | ③ 순수 전해질 항복 (봉인 · `docs/reviews/suyoung_3d_stage3_pure_se_20261223/`) | ibb GPU 한 장 · 잡 437036–437040 | 12-28 저녁 | `s3_tool.sh collect` → 업로드 → `scripts/suyoung_3d_stage3_judge.py <묶음> --save <폴더> --firm` |
-| 코팅 r3 아홉 팔 (`docs/reviews/coating_stage3b0_r3_run_20261216/`) | ibb CPU 9 코어 · 잡 436862 | 12-25 09:25 전 | `r3_run.sh bundle` → 업로드 → `scripts/coating_mpm_stage3b0_r3.py` 의 `--verify-out` · `--evaluate-only` → 반박 두 창 → 봉인 |
+| 코팅 r3 아홉 팔 (`docs/reviews/coating_stage3b0_r3_run_20261216/`) | ibb CPU 9 코어 · 잡 436862 | **12-25 09:25 까지 끝났을 것** (화면 아직) | `r3_run.sh bundle` → 업로드 → `scripts/coating_mpm_stage3b0_r3.py` 의 `--verify-out` · `--evaluate-only` → 반박 두 창 → 봉인 |
 | ② 의 마지막 하나 (흔들기) | ibb · 잡 436851 **멈춰 둠** | ③ 뒤 | `scontrol release 436851` → `gpu2_tool.sh collect` → `scripts/suyoung_3d_engine_gpu2_judge.py` → `SELF-272` |
 
 카드 나눔 (ibb) = DFT 넷 · 우리 하나 (같은 노드).  DFT 잡을 멈추라고 하지 않는다 · 도는 잡의 서버 코드 폴더를 건드리지 않는다 · kgy 에 새 잡을 낼 때는 DFT 쪽에 먼저 알리고 (`docs/ibb_gpu_20261203/README.md` §13), 그 기계의 파이썬 3.8.10 · numpy 1.24.4 · scipy 1.10.1 에서 도는 코드를 보낸다.
@@ -28,7 +28,8 @@
 ## 1저자를 기다리는 것
 
 - ③ 중간 묶음 `stage3_return_partial.tgz` 올리기 (12-24 에 묶음) → 뚜껑이 300 MPa 를 넘겨 쳤는지 본다.
-- 코팅 r3 이 끝났는지 (12-25 아침 상태 화면).
+- 코팅 r3 이 끝났는지 (상태 화면 → 묶음).
+- 금지한 피복 값을 화면 · COMSOL 내보내기에서 고칠지 (`SELF-279` · 권고 = 고친다 · 고치면 전에 내보낸 값과 달라진다).
 - W_ad: 요청자의 답 (펠릿 v8 보냄 12-24) — 그 전에는 새 계산을 하지 않는다.  논문 78 편 = 1저자가 듀엣 세션에서 넣는 중.
 
 ## 다음 할 일 (세션 몫)
