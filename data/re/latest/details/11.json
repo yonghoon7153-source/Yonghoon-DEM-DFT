@@ -363,8 +363,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5315,126.9803,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용산구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   },
   "1111000000": {
     "kb_code": "1111000000",
@@ -683,8 +683,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5943,126.9774,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=종로구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   },
   "1153000000": {
     "kb_code": "1153000000",
@@ -1006,8 +1006,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4945,126.8569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구로구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   },
   "1154500000": {
     "kb_code": "1154500000",
@@ -1331,8 +1331,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4603,126.9017,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=금천구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   },
   "1132000000": {
     "kb_code": "1132000000",
@@ -1642,8 +1642,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6694,127.0324,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=도봉구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   },
   "4113500000": {
     "kb_code": "4113500000",
@@ -2015,7 +2015,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3794,127.1060,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 분당구+아파트+시세+실거래가",
-    "run_id": 195,
-    "release_tag": "re_run_0195_20261225"
+    "run_id": 197,
+    "release_tag": "re_run_0197_20261226"
   }
 }
