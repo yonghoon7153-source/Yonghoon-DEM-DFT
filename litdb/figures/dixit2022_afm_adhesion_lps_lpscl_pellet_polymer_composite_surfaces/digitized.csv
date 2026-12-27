@@ -1,0 +1,1266 @@
+figure,series,quantity,x,x_unit,value,unit,note
+1b,LPSCl,conductivity,70,degC,0.0136,S/cm,marker centre; +-4 %
+1b,LPSCl,conductivity,60,degC,0.00988,S/cm,marker centre; +-4 %
+1b,LPSCl,conductivity,50,degC,0.00738,S/cm,marker centre; +-4 %
+1b,LPSCl,conductivity,40,degC,0.00519,S/cm,marker centre; +-4 %
+1b,LPSCl,conductivity,30,degC,0.00431,S/cm,marker centre; +-4 %
+1b,LPSCl,conductivity,20,degC,0.00349,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,70,degC,0.00293,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,60,degC,0.00246,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,50,degC,0.00175,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,40,degC,0.00122,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,30,degC,0.000818,S/cm,marker centre; +-4 %
+1b,LPS,conductivity,20,degC,0.000537,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,70,degC,2.92e-05,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,60,degC,1.65e-05,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,50,degC,7.55e-06,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,40,degC,2.86e-06,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,30,degC,1.01e-06,S/cm,marker centre; +-4 %
+1b,LPS composite,conductivity,20,degC,3.27e-07,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,70,degC,6.57e-06,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,60,degC,4.19e-06,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,50,degC,1.85e-06,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,40,degC,9.93e-07,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,30,degC,4.4e-07,S/cm,marker centre; +-4 %
+1b,LPSCl composite,conductivity,20,degC,1.88e-07,S/cm,marker centre; +-4 %
+1b,LPS,k x slope of log10(sigma) (no ln10),,,0.131,eV,card arithmetic
+1b,LPS,k x slope of ln(sigma),,,0.302,eV,card arithmetic
+1b,LPSCl,k x slope of log10(sigma) (no ln10),,,0.103,eV,card arithmetic
+1b,LPSCl,k x slope of ln(sigma),,,0.237,eV,card arithmetic
+1b,LPS composite,k x slope of log10(sigma) (no ln10),,,0.343,eV,card arithmetic
+1b,LPS composite,k x slope of ln(sigma),,,0.791,eV,card arithmetic
+1b,LPSCl composite,k x slope of log10(sigma) (no ln10),,,0.271,eV,card arithmetic
+1b,LPSCl composite,k x slope of ln(sigma),,,0.625,eV,card arithmetic
+5a,LPS,Ra as shown,,,356.0,nm,colour to height from the colour bar; card arithmetic
+5a,LPS,Rq as shown,,,419.0,nm,colour to height from the colour bar; card arithmetic
+5a,LPS,Ra plane removed,,,219.0,nm,colour to height from the colour bar; card arithmetic
+5a,LPS,Rq plane removed,,,273.0,nm,colour to height from the colour bar; card arithmetic
+S4a,LPS,Ra as shown,,,233.0,nm,colour to height from the colour bar; card arithmetic
+S4a,LPS,Rq as shown,,,290.0,nm,colour to height from the colour bar; card arithmetic
+S4a,LPS,Ra plane removed,,,233.0,nm,colour to height from the colour bar; card arithmetic
+S4a,LPS,Rq plane removed,,,289.0,nm,colour to height from the colour bar; card arithmetic
+S4b,LPS,Ra as shown,,,237.0,nm,colour to height from the colour bar; card arithmetic
+S4b,LPS,Rq as shown,,,283.0,nm,colour to height from the colour bar; card arithmetic
+S4b,LPS,Ra plane removed,,,126.0,nm,colour to height from the colour bar; card arithmetic
+S4b,LPS,Rq plane removed,,,156.0,nm,colour to height from the colour bar; card arithmetic
+S4c,LPS,Ra as shown,,,245.0,nm,colour to height from the colour bar; card arithmetic
+S4c,LPS,Rq as shown,,,282.0,nm,colour to height from the colour bar; card arithmetic
+S4c,LPS,Ra plane removed,,,94.0,nm,colour to height from the colour bar; card arithmetic
+S4c,LPS,Rq plane removed,,,125.0,nm,colour to height from the colour bar; card arithmetic
+S4d,LPS,Ra as shown,,,631.0,nm,colour to height from the colour bar; card arithmetic
+S4d,LPS,Rq as shown,,,744.0,nm,colour to height from the colour bar; card arithmetic
+S4d,LPS,Ra plane removed,,,408.0,nm,colour to height from the colour bar; card arithmetic
+S4d,LPS,Rq plane removed,,,501.0,nm,colour to height from the colour bar; card arithmetic
+S4e,LPS,Ra as shown,,,293.0,nm,colour to height from the colour bar; card arithmetic
+S4e,LPS,Rq as shown,,,324.0,nm,colour to height from the colour bar; card arithmetic
+S4e,LPS,Ra plane removed,,,90.4,nm,colour to height from the colour bar; card arithmetic
+S4e,LPS,Rq plane removed,,,111.0,nm,colour to height from the colour bar; card arithmetic
+5b,LPSCl,Ra as shown,,,106.0,nm,colour to height from the colour bar; card arithmetic
+5b,LPSCl,Rq as shown,,,134.0,nm,colour to height from the colour bar; card arithmetic
+5b,LPSCl,Ra plane removed,,,100.0,nm,colour to height from the colour bar; card arithmetic
+5b,LPSCl,Rq plane removed,,,123.0,nm,colour to height from the colour bar; card arithmetic
+S6a,LPSCl,Ra as shown,,,95.3,nm,colour to height from the colour bar; card arithmetic
+S6a,LPSCl,Rq as shown,,,143.0,nm,colour to height from the colour bar; card arithmetic
+S6a,LPSCl,Ra plane removed,,,88.3,nm,colour to height from the colour bar; card arithmetic
+S6a,LPSCl,Rq plane removed,,,127.0,nm,colour to height from the colour bar; card arithmetic
+S6b,LPSCl,Ra as shown,,,90.1,nm,colour to height from the colour bar; card arithmetic
+S6b,LPSCl,Rq as shown,,,119.0,nm,colour to height from the colour bar; card arithmetic
+S6b,LPSCl,Ra plane removed,,,65.1,nm,colour to height from the colour bar; card arithmetic
+S6b,LPSCl,Rq plane removed,,,90.1,nm,colour to height from the colour bar; card arithmetic
+S6c,LPSCl,Ra as shown,,,244.0,nm,colour to height from the colour bar; card arithmetic
+S6c,LPSCl,Rq as shown,,,272.0,nm,colour to height from the colour bar; card arithmetic
+S6c,LPSCl,Ra plane removed,,,122.0,nm,colour to height from the colour bar; card arithmetic
+S6c,LPSCl,Rq plane removed,,,155.0,nm,colour to height from the colour bar; card arithmetic
+S6d,LPSCl,Ra as shown,,,104.0,nm,colour to height from the colour bar; card arithmetic
+S6d,LPSCl,Rq as shown,,,148.0,nm,colour to height from the colour bar; card arithmetic
+S6d,LPSCl,Ra plane removed,,,97.0,nm,colour to height from the colour bar; card arithmetic
+S6d,LPSCl,Rq plane removed,,,136.0,nm,colour to height from the colour bar; card arithmetic
+S6e,LPSCl,Ra as shown,,,95.9,nm,colour to height from the colour bar; card arithmetic
+S6e,LPSCl,Rq as shown,,,143.0,nm,colour to height from the colour bar; card arithmetic
+S6e,LPSCl,Ra plane removed,,,89.2,nm,colour to height from the colour bar; card arithmetic
+S6e,LPSCl,Rq plane removed,,,128.0,nm,colour to height from the colour bar; card arithmetic
+5c,LPS composite,Ra as shown,,,44.0,nm,colour to height from the colour bar; card arithmetic
+5c,LPS composite,Rq as shown,,,50.9,nm,colour to height from the colour bar; card arithmetic
+5c,LPS composite,Ra plane removed,,,5.0,nm,colour to height from the colour bar; card arithmetic
+5c,LPS composite,Rq plane removed,,,7.6,nm,colour to height from the colour bar; card arithmetic
+S5a,LPS composite,Ra as shown,,,62.3,nm,colour to height from the colour bar; card arithmetic
+S5a,LPS composite,Rq as shown,,,72.6,nm,colour to height from the colour bar; card arithmetic
+S5a,LPS composite,Ra plane removed,,,5.7,nm,colour to height from the colour bar; card arithmetic
+S5a,LPS composite,Rq plane removed,,,8.9,nm,colour to height from the colour bar; card arithmetic
+S5b,LPS composite,Ra as shown,,,65.7,nm,colour to height from the colour bar; card arithmetic
+S5b,LPS composite,Rq as shown,,,78.0,nm,colour to height from the colour bar; card arithmetic
+S5b,LPS composite,Ra plane removed,,,6.8,nm,colour to height from the colour bar; card arithmetic
+S5b,LPS composite,Rq plane removed,,,11.0,nm,colour to height from the colour bar; card arithmetic
+S5c,LPS composite,Ra as shown,,,43.8,nm,colour to height from the colour bar; card arithmetic
+S5c,LPS composite,Rq as shown,,,51.6,nm,colour to height from the colour bar; card arithmetic
+S5c,LPS composite,Ra plane removed,,,5.2,nm,colour to height from the colour bar; card arithmetic
+S5c,LPS composite,Rq plane removed,,,7.4,nm,colour to height from the colour bar; card arithmetic
+S5d,LPS composite,Ra as shown,,,65.5,nm,colour to height from the colour bar; card arithmetic
+S5d,LPS composite,Rq as shown,,,78.3,nm,colour to height from the colour bar; card arithmetic
+S5d,LPS composite,Ra plane removed,,,7.4,nm,colour to height from the colour bar; card arithmetic
+S5d,LPS composite,Rq plane removed,,,12.2,nm,colour to height from the colour bar; card arithmetic
+S5e,LPS composite,Ra as shown,,,62.7,nm,colour to height from the colour bar; card arithmetic
+S5e,LPS composite,Rq as shown,,,73.3,nm,colour to height from the colour bar; card arithmetic
+S5e,LPS composite,Ra plane removed,,,5.8,nm,colour to height from the colour bar; card arithmetic
+S5e,LPS composite,Rq plane removed,,,9.8,nm,colour to height from the colour bar; card arithmetic
+5d,LPSCl composite,Ra as shown,,,23.2,nm,colour to height from the colour bar; card arithmetic
+5d,LPSCl composite,Rq as shown,,,28.0,nm,colour to height from the colour bar; card arithmetic
+5d,LPSCl composite,Ra plane removed,,,16.2,nm,colour to height from the colour bar; card arithmetic
+5d,LPSCl composite,Rq plane removed,,,20.5,nm,colour to height from the colour bar; card arithmetic
+S7a,LPSCl composite,Ra as shown,,,63.2,nm,colour to height from the colour bar; card arithmetic
+S7a,LPSCl composite,Rq as shown,,,76.0,nm,colour to height from the colour bar; card arithmetic
+S7a,LPSCl composite,Ra plane removed,,,30.2,nm,colour to height from the colour bar; card arithmetic
+S7a,LPSCl composite,Rq plane removed,,,36.5,nm,colour to height from the colour bar; card arithmetic
+S7b,LPSCl composite,Ra as shown,,,60.4,nm,colour to height from the colour bar; card arithmetic
+S7b,LPSCl composite,Rq as shown,,,75.3,nm,colour to height from the colour bar; card arithmetic
+S7b,LPSCl composite,Ra plane removed,,,36.3,nm,colour to height from the colour bar; card arithmetic
+S7b,LPSCl composite,Rq plane removed,,,43.1,nm,colour to height from the colour bar; card arithmetic
+S7c,LPSCl composite,Ra as shown,,,44.2,nm,colour to height from the colour bar; card arithmetic
+S7c,LPSCl composite,Rq as shown,,,56.7,nm,colour to height from the colour bar; card arithmetic
+S7c,LPSCl composite,Ra plane removed,,,32.1,nm,colour to height from the colour bar; card arithmetic
+S7c,LPSCl composite,Rq plane removed,,,38.6,nm,colour to height from the colour bar; card arithmetic
+S7d,LPSCl composite,Ra as shown,,,30.5,nm,colour to height from the colour bar; card arithmetic
+S7d,LPSCl composite,Rq as shown,,,41.0,nm,colour to height from the colour bar; card arithmetic
+S7d,LPSCl composite,Ra plane removed,,,24.7,nm,colour to height from the colour bar; card arithmetic
+S7d,LPSCl composite,Rq plane removed,,,30.7,nm,colour to height from the colour bar; card arithmetic
+S7e,LPSCl composite,Ra as shown,,,46.4,nm,colour to height from the colour bar; card arithmetic
+S7e,LPSCl composite,Rq as shown,,,54.6,nm,colour to height from the colour bar; card arithmetic
+S7e,LPSCl composite,Ra plane removed,,,6.6,nm,colour to height from the colour bar; card arithmetic
+S7e,LPSCl composite,Rq plane removed,,,9.3,nm,colour to height from the colour bar; card arithmetic
+6c,LPSCl,25 %,,,13.8,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,median,,,22.0,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,75 %,,,34.0,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,lower whisker,,,6.5,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,upper whisker,,,53.8,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,top of violin,,,90,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,25 %,,,16.8,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,median,,,20.4,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,75 %,,,27.7,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,lower whisker,,,9.4,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,upper whisker,,,40.5,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl composite,top of violin,,,49,nN,+-1 nN (LPS composite +-2)
+6c,LPS,25 %,,,20.1,nN,+-1 nN (LPS composite +-2)
+6c,LPS,median,,,23.8,nN,+-1 nN (LPS composite +-2)
+6c,LPS,75 %,,,30.5,nN,+-1 nN (LPS composite +-2)
+6c,LPS,lower whisker,,,11,nN,+-1 nN (LPS composite +-2)
+6c,LPS,upper whisker,,,39,nN,+-1 nN (LPS composite +-2)
+6c,LPS,top of violin,,,175,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,25 %,,,56,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,median,,,93.6,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,75 %,,,196,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,lower whisker,,,21,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,upper whisker,,,308,nN,+-1 nN (LPS composite +-2)
+6c,LPS composite,top of violin,,,320,nN,+-1 nN (LPS composite +-2)
+6c,LPSCl,violin width,90.2,nN,3,px,outline
+6c,LPSCl,violin width,88.0,nN,3,px,outline
+6c,LPSCl,violin width,85.7,nN,5,px,outline
+6c,LPSCl,violin width,83.5,nN,7,px,outline
+6c,LPSCl,violin width,81.3,nN,9,px,outline
+6c,LPSCl,violin width,79.0,nN,11,px,outline
+6c,LPSCl,violin width,76.8,nN,13,px,outline
+6c,LPSCl,violin width,74.6,nN,13,px,outline
+6c,LPSCl,violin width,72.3,nN,13,px,outline
+6c,LPSCl,violin width,70.1,nN,11,px,outline
+6c,LPSCl,violin width,67.8,nN,9,px,outline
+6c,LPSCl,violin width,65.6,nN,7,px,outline
+6c,LPSCl,violin width,63.4,nN,7,px,outline
+6c,LPSCl,violin width,61.1,nN,7,px,outline
+6c,LPSCl,violin width,58.9,nN,9,px,outline
+6c,LPSCl,violin width,56.7,nN,13,px,outline
+6c,LPSCl,violin width,54.4,nN,15,px,outline
+6c,LPSCl,violin width,52.2,nN,21,px,outline
+6c,LPSCl,violin width,49.9,nN,25,px,outline
+6c,LPSCl,violin width,47.7,nN,32,px,outline
+6c,LPSCl,violin width,45.5,nN,38,px,outline
+6c,LPSCl,violin width,43.2,nN,45,px,outline
+6c,LPSCl,violin width,41.0,nN,53,px,outline
+6c,LPSCl,violin width,38.8,nN,62,px,outline
+6c,LPSCl,violin width,36.5,nN,71,px,outline
+6c,LPSCl,violin width,34.3,nN,81,px,outline
+6c,LPSCl,violin width,32.0,nN,89,px,outline
+6c,LPSCl,violin width,29.8,nN,97,px,outline
+6c,LPSCl,violin width,27.6,nN,107,px,outline
+6c,LPSCl,violin width,25.3,nN,113,px,outline
+6c,LPSCl,violin width,23.1,nN,124,px,outline
+6c,LPSCl,violin width,20.8,nN,131,px,outline
+6c,LPSCl,violin width,18.6,nN,134,px,outline
+6c,LPSCl,violin width,16.4,nN,134,px,outline
+6c,LPSCl,violin width,14.1,nN,131,px,outline
+6c,LPSCl,violin width,11.9,nN,121,px,outline
+6c,LPSCl,violin width,9.7,nN,104,px,outline
+6c,LPSCl,violin width,7.4,nN,85,px,outline
+6c,LPSCl,violin width,5.2,nN,62,px,outline
+6c,LPSCl,violin width,2.9,nN,45,px,outline
+6c,LPSCl,violin width,0.7,nN,87,px,outline
+6c,LPSCl composite,violin width,49.2,nN,3,px,outline
+6c,LPSCl composite,violin width,47.0,nN,4,px,outline
+6c,LPSCl composite,violin width,44.7,nN,9,px,outline
+6c,LPSCl composite,violin width,42.5,nN,15,px,outline
+6c,LPSCl composite,violin width,40.2,nN,23,px,outline
+6c,LPSCl composite,violin width,38.0,nN,29,px,outline
+6c,LPSCl composite,violin width,35.8,nN,34,px,outline
+6c,LPSCl composite,violin width,33.5,nN,38,px,outline
+6c,LPSCl composite,violin width,31.3,nN,45,px,outline
+6c,LPSCl composite,violin width,29.1,nN,49,px,outline
+6c,LPSCl composite,violin width,26.8,nN,55,px,outline
+6c,LPSCl composite,violin width,24.6,nN,63,px,outline
+6c,LPSCl composite,violin width,22.3,nN,75,px,outline
+6c,LPSCl composite,violin width,20.1,nN,89,px,outline
+6c,LPSCl composite,violin width,17.9,nN,91,px,outline
+6c,LPSCl composite,violin width,15.6,nN,85,px,outline
+6c,LPSCl composite,violin width,13.4,nN,69,px,outline
+6c,LPSCl composite,violin width,11.1,nN,47,px,outline
+6c,LPSCl composite,violin width,8.9,nN,27,px,outline
+6c,LPSCl composite,violin width,6.7,nN,16,px,outline
+6c,LPSCl composite,violin width,4.4,nN,7,px,outline
+6c,LPSCl composite,violin width,2.2,nN,4,px,outline
+6c,LPS,violin width,174.5,nN,4,px,outline
+6c,LPS,violin width,172.3,nN,4,px,outline
+6c,LPS,violin width,170.0,nN,4,px,outline
+6c,LPS,violin width,167.8,nN,4,px,outline
+6c,LPS,violin width,165.6,nN,4,px,outline
+6c,LPS,violin width,163.3,nN,5,px,outline
+6c,LPS,violin width,161.1,nN,6,px,outline
+6c,LPS,violin width,158.9,nN,6,px,outline
+6c,LPS,violin width,156.6,nN,6,px,outline
+6c,LPS,violin width,154.4,nN,6,px,outline
+6c,LPS,violin width,152.1,nN,8,px,outline
+6c,LPS,violin width,149.9,nN,8,px,outline
+6c,LPS,violin width,147.7,nN,10,px,outline
+6c,LPS,violin width,145.4,nN,10,px,outline
+6c,LPS,violin width,143.2,nN,10,px,outline
+6c,LPS,violin width,141.0,nN,10,px,outline
+6c,LPS,violin width,138.7,nN,10,px,outline
+6c,LPS,violin width,136.5,nN,10,px,outline
+6c,LPS,violin width,134.2,nN,10,px,outline
+6c,LPS,violin width,132.0,nN,10,px,outline
+6c,LPS,violin width,129.8,nN,10,px,outline
+6c,LPS,violin width,127.5,nN,8,px,outline
+6c,LPS,violin width,125.3,nN,8,px,outline
+6c,LPS,violin width,123.0,nN,7,px,outline
+6c,LPS,violin width,120.8,nN,6,px,outline
+6c,LPS,violin width,118.6,nN,6,px,outline
+6c,LPS,violin width,116.3,nN,6,px,outline
+6c,LPS,violin width,114.1,nN,6,px,outline
+6c,LPS,violin width,111.9,nN,4,px,outline
+6c,LPS,violin width,109.6,nN,4,px,outline
+6c,LPS,violin width,107.4,nN,4,px,outline
+6c,LPS,violin width,105.1,nN,4,px,outline
+6c,LPS,violin width,102.9,nN,4,px,outline
+6c,LPS,violin width,100.7,nN,4,px,outline
+6c,LPS,violin width,98.4,nN,4,px,outline
+6c,LPS,violin width,96.2,nN,4,px,outline
+6c,LPS,violin width,94.0,nN,4,px,outline
+6c,LPS,violin width,91.7,nN,4,px,outline
+6c,LPS,violin width,89.5,nN,4,px,outline
+6c,LPS,violin width,87.2,nN,4,px,outline
+6c,LPS,violin width,85.0,nN,4,px,outline
+6c,LPS,violin width,82.8,nN,4,px,outline
+6c,LPS,violin width,80.5,nN,3,px,outline
+6c,LPS,violin width,78.3,nN,4,px,outline
+6c,LPS,violin width,76.1,nN,4,px,outline
+6c,LPS,violin width,73.8,nN,4,px,outline
+6c,LPS,violin width,71.6,nN,5,px,outline
+6c,LPS,violin width,69.3,nN,6,px,outline
+6c,LPS,violin width,67.1,nN,6,px,outline
+6c,LPS,violin width,64.9,nN,8,px,outline
+6c,LPS,violin width,62.6,nN,10,px,outline
+6c,LPS,violin width,60.4,nN,12,px,outline
+6c,LPS,violin width,58.1,nN,14,px,outline
+6c,LPS,violin width,55.9,nN,17,px,outline
+6c,LPS,violin width,53.7,nN,22,px,outline
+6c,LPS,violin width,51.4,nN,26,px,outline
+6c,LPS,violin width,49.2,nN,33,px,outline
+6c,LPS,violin width,47.0,nN,38,px,outline
+6c,LPS,violin width,44.7,nN,45,px,outline
+6c,LPS,violin width,42.5,nN,53,px,outline
+6c,LPS,violin width,40.2,nN,61,px,outline
+6c,LPS,violin width,38.0,nN,70,px,outline
+6c,LPS,violin width,35.8,nN,78,px,outline
+6c,LPS,violin width,33.5,nN,84,px,outline
+6c,LPS,violin width,31.3,nN,92,px,outline
+6c,LPS,violin width,29.1,nN,96,px,outline
+6c,LPS,violin width,26.8,nN,100,px,outline
+6c,LPS,violin width,24.6,nN,102,px,outline
+6c,LPS,violin width,22.3,nN,102,px,outline
+6c,LPS,violin width,20.1,nN,100,px,outline
+6c,LPS,violin width,17.9,nN,96,px,outline
+6c,LPS,violin width,15.6,nN,90,px,outline
+6c,LPS,violin width,13.4,nN,84,px,outline
+6c,LPS,violin width,11.1,nN,76,px,outline
+6c,LPS,violin width,8.9,nN,66,px,outline
+6c,LPS,violin width,6.7,nN,58,px,outline
+6c,LPS,violin width,4.4,nN,49,px,outline
+6c,LPS,violin width,2.2,nN,42,px,outline
+6c,LPS,violin width,-0.0,nN,34,px,outline
+6c,LPS composite,violin width,320.0,nN,11,px,outline
+6c,LPS composite,violin width,317.8,nN,12,px,outline
+6c,LPS composite,violin width,315.5,nN,12,px,outline
+6c,LPS composite,violin width,313.3,nN,12,px,outline
+6c,LPS composite,violin width,311.0,nN,14,px,outline
+6c,LPS composite,violin width,308.8,nN,14,px,outline
+6c,LPS composite,violin width,306.6,nN,14,px,outline
+6c,LPS composite,violin width,304.3,nN,14,px,outline
+6c,LPS composite,violin width,302.1,nN,14,px,outline
+6c,LPS composite,violin width,299.8,nN,14,px,outline
+6c,LPS composite,violin width,297.6,nN,14,px,outline
+6c,LPS composite,violin width,295.4,nN,15,px,outline
+6c,LPS composite,violin width,293.1,nN,16,px,outline
+6c,LPS composite,violin width,290.9,nN,16,px,outline
+6c,LPS composite,violin width,288.7,nN,16,px,outline
+6c,LPS composite,violin width,286.4,nN,17,px,outline
+6c,LPS composite,violin width,284.2,nN,17,px,outline
+6c,LPS composite,violin width,281.9,nN,17,px,outline
+6c,LPS composite,violin width,279.7,nN,18,px,outline
+6c,LPS composite,violin width,277.5,nN,18,px,outline
+6c,LPS composite,violin width,275.2,nN,18,px,outline
+6c,LPS composite,violin width,273.0,nN,19,px,outline
+6c,LPS composite,violin width,270.8,nN,20,px,outline
+6c,LPS composite,violin width,268.5,nN,20,px,outline
+6c,LPS composite,violin width,266.3,nN,21,px,outline
+6c,LPS composite,violin width,264.0,nN,21,px,outline
+6c,LPS composite,violin width,261.8,nN,22,px,outline
+6c,LPS composite,violin width,259.6,nN,22,px,outline
+6c,LPS composite,violin width,257.3,nN,23,px,outline
+6c,LPS composite,violin width,255.1,nN,24,px,outline
+6c,LPS composite,violin width,252.9,nN,24,px,outline
+6c,LPS composite,violin width,250.6,nN,24,px,outline
+6c,LPS composite,violin width,248.4,nN,26,px,outline
+6c,LPS composite,violin width,246.1,nN,26,px,outline
+6c,LPS composite,violin width,243.9,nN,26,px,outline
+6c,LPS composite,violin width,241.7,nN,27,px,outline
+6c,LPS composite,violin width,239.4,nN,28,px,outline
+6c,LPS composite,violin width,237.2,nN,29,px,outline
+6c,LPS composite,violin width,234.9,nN,30,px,outline
+6c,LPS composite,violin width,232.7,nN,31,px,outline
+6c,LPS composite,violin width,230.5,nN,32,px,outline
+6c,LPS composite,violin width,228.2,nN,32,px,outline
+6c,LPS composite,violin width,226.0,nN,34,px,outline
+6c,LPS composite,violin width,223.8,nN,34,px,outline
+6c,LPS composite,violin width,221.5,nN,34,px,outline
+6c,LPS composite,violin width,219.3,nN,34,px,outline
+6c,LPS composite,violin width,217.0,nN,36,px,outline
+6c,LPS composite,violin width,214.8,nN,36,px,outline
+6c,LPS composite,violin width,212.6,nN,37,px,outline
+6c,LPS composite,violin width,210.3,nN,37,px,outline
+6c,LPS composite,violin width,208.1,nN,38,px,outline
+6c,LPS composite,violin width,205.9,nN,39,px,outline
+6c,LPS composite,violin width,203.6,nN,39,px,outline
+6c,LPS composite,violin width,201.4,nN,40,px,outline
+6c,LPS composite,violin width,199.1,nN,40,px,outline
+6c,LPS composite,violin width,196.9,nN,40,px,outline
+6c,LPS composite,violin width,194.7,nN,41,px,outline
+6c,LPS composite,violin width,192.4,nN,41,px,outline
+6c,LPS composite,violin width,190.2,nN,41,px,outline
+6c,LPS composite,violin width,187.9,nN,41,px,outline
+6c,LPS composite,violin width,185.7,nN,42,px,outline
+6c,LPS composite,violin width,183.5,nN,42,px,outline
+6c,LPS composite,violin width,181.2,nN,42,px,outline
+6c,LPS composite,violin width,179.0,nN,42,px,outline
+6c,LPS composite,violin width,176.8,nN,42,px,outline
+6c,LPS composite,violin width,174.5,nN,41,px,outline
+6c,LPS composite,violin width,172.3,nN,41,px,outline
+6c,LPS composite,violin width,170.0,nN,41,px,outline
+6c,LPS composite,violin width,167.8,nN,41,px,outline
+6c,LPS composite,violin width,165.6,nN,41,px,outline
+6c,LPS composite,violin width,163.3,nN,41,px,outline
+6c,LPS composite,violin width,161.1,nN,40,px,outline
+6c,LPS composite,violin width,158.9,nN,40,px,outline
+6c,LPS composite,violin width,156.6,nN,40,px,outline
+6c,LPS composite,violin width,154.4,nN,40,px,outline
+6c,LPS composite,violin width,152.1,nN,40,px,outline
+6c,LPS composite,violin width,149.9,nN,40,px,outline
+6c,LPS composite,violin width,147.7,nN,40,px,outline
+6c,LPS composite,violin width,145.4,nN,40,px,outline
+6c,LPS composite,violin width,143.2,nN,40,px,outline
+6c,LPS composite,violin width,141.0,nN,40,px,outline
+6c,LPS composite,violin width,138.7,nN,40,px,outline
+6c,LPS composite,violin width,136.5,nN,40,px,outline
+6c,LPS composite,violin width,134.2,nN,41,px,outline
+6c,LPS composite,violin width,132.0,nN,41,px,outline
+6c,LPS composite,violin width,129.8,nN,42,px,outline
+6c,LPS composite,violin width,127.5,nN,42,px,outline
+6c,LPS composite,violin width,125.3,nN,43,px,outline
+6c,LPS composite,violin width,123.0,nN,44,px,outline
+6c,LPS composite,violin width,120.8,nN,44,px,outline
+6c,LPS composite,violin width,118.6,nN,44,px,outline
+6c,LPS composite,violin width,116.3,nN,46,px,outline
+6c,LPS composite,violin width,114.1,nN,46,px,outline
+6c,LPS composite,violin width,111.9,nN,47,px,outline
+6c,LPS composite,violin width,109.6,nN,49,px,outline
+6c,LPS composite,violin width,107.4,nN,50,px,outline
+6c,LPS composite,violin width,105.1,nN,51,px,outline
+6c,LPS composite,violin width,102.9,nN,52,px,outline
+6c,LPS composite,violin width,100.7,nN,54,px,outline
+6c,LPS composite,violin width,98.4,nN,54,px,outline
+6c,LPS composite,violin width,96.2,nN,56,px,outline
+6c,LPS composite,violin width,94.0,nN,57,px,outline
+6c,LPS composite,violin width,91.7,nN,58,px,outline
+6c,LPS composite,violin width,89.5,nN,60,px,outline
+6c,LPS composite,violin width,87.2,nN,61,px,outline
+6c,LPS composite,violin width,85.0,nN,62,px,outline
+6c,LPS composite,violin width,82.8,nN,64,px,outline
+6c,LPS composite,violin width,80.5,nN,64,px,outline
+6c,LPS composite,violin width,78.3,nN,65,px,outline
+6c,LPS composite,violin width,76.1,nN,66,px,outline
+6c,LPS composite,violin width,73.8,nN,66,px,outline
+6c,LPS composite,violin width,71.6,nN,67,px,outline
+6c,LPS composite,violin width,69.3,nN,67,px,outline
+6c,LPS composite,violin width,67.1,nN,69,px,outline
+6c,LPS composite,violin width,64.9,nN,69,px,outline
+6c,LPS composite,violin width,62.6,nN,69,px,outline
+6c,LPS composite,violin width,60.4,nN,69,px,outline
+6c,LPS composite,violin width,58.1,nN,69,px,outline
+6c,LPS composite,violin width,55.9,nN,69,px,outline
+6c,LPS composite,violin width,53.7,nN,68,px,outline
+6c,LPS composite,violin width,51.4,nN,67,px,outline
+6c,LPS composite,violin width,49.2,nN,66,px,outline
+6c,LPS composite,violin width,47.0,nN,66,px,outline
+6c,LPS composite,violin width,44.7,nN,64,px,outline
+6c,LPS composite,violin width,42.5,nN,64,px,outline
+6c,LPS composite,violin width,40.2,nN,63,px,outline
+6c,LPS composite,violin width,38.0,nN,62,px,outline
+6c,LPS composite,violin width,35.8,nN,60,px,outline
+6c,LPS composite,violin width,33.5,nN,58,px,outline
+6c,LPS composite,violin width,31.3,nN,56,px,outline
+6c,LPS composite,violin width,29.1,nN,54,px,outline
+6c,LPS composite,violin width,26.8,nN,53,px,outline
+6c,LPS composite,violin width,24.6,nN,51,px,outline
+6c,LPS composite,violin width,22.3,nN,49,px,outline
+6c,LPS composite,violin width,20.1,nN,46,px,outline
+6c,LPS composite,violin width,17.9,nN,44,px,outline
+6c,LPS composite,violin width,15.6,nN,43,px,outline
+6c,LPS composite,violin width,13.4,nN,41,px,outline
+6c,LPS composite,violin width,11.1,nN,38,px,outline
+6c,LPS composite,violin width,8.9,nN,36,px,outline
+6c,LPS composite,violin width,6.7,nN,34,px,outline
+6c,LPS composite,violin width,4.4,nN,33,px,outline
+6c,LPS composite,violin width,2.2,nN,31,px,outline
+6c,LPS composite,violin width,-0.0,nN,29,px,outline
+6b,retrace (orange),force,5.0,nm,395.6,nN,+-1.5 nN
+6b,retrace (orange),force,10.0,nm,394.6,nN,+-1.5 nN
+6b,retrace (orange),force,16.0,nm,393.2,nN,+-1.5 nN
+6b,trace (blue),force,21.0,nm,396.1,nN,+-1.5 nN
+6b,retrace (orange),force,21.0,nm,392.3,nN,+-1.5 nN
+6b,trace (blue),force,26.0,nm,392.6,nN,+-1.5 nN
+6b,retrace (orange),force,26.0,nm,395.3,nN,+-1.5 nN
+6b,trace (blue),force,32.0,nm,392.0,nN,+-1.5 nN
+6b,retrace (orange),force,32.0,nm,395.2,nN,+-1.5 nN
+6b,trace (blue),force,37.0,nm,391.8,nN,+-1.5 nN
+6b,retrace (orange),force,37.0,nm,395.5,nN,+-1.5 nN
+6b,trace (blue),force,43.0,nm,391.6,nN,+-1.5 nN
+6b,retrace (orange),force,43.0,nm,395.5,nN,+-1.5 nN
+6b,trace (blue),force,48.0,nm,391.3,nN,+-1.5 nN
+6b,retrace (orange),force,48.0,nm,393.9,nN,+-1.5 nN
+6b,trace (blue),force,53.0,nm,389.0,nN,+-1.5 nN
+6b,retrace (orange),force,53.0,nm,392.9,nN,+-1.5 nN
+6b,trace (blue),force,59.0,nm,389.0,nN,+-1.5 nN
+6b,retrace (orange),force,59.0,nm,391.4,nN,+-1.5 nN
+6b,trace (blue),force,64.0,nm,388.2,nN,+-1.5 nN
+6b,retrace (orange),force,64.0,nm,391.1,nN,+-1.5 nN
+6b,trace (blue),force,70.0,nm,386.8,nN,+-1.5 nN
+6b,retrace (orange),force,70.0,nm,390.5,nN,+-1.5 nN
+6b,trace (blue),force,75.0,nm,385.7,nN,+-1.5 nN
+6b,retrace (orange),force,75.0,nm,390.3,nN,+-1.5 nN
+6b,trace (blue),force,80.0,nm,384.8,nN,+-1.5 nN
+6b,retrace (orange),force,80.0,nm,390.3,nN,+-1.5 nN
+6b,trace (blue),force,86.0,nm,385.9,nN,+-1.5 nN
+6b,retrace (orange),force,86.0,nm,390.0,nN,+-1.5 nN
+6b,trace (blue),force,91.0,nm,387.2,nN,+-1.5 nN
+6b,retrace (orange),force,91.0,nm,390.6,nN,+-1.5 nN
+6b,trace (blue),force,97.0,nm,389.0,nN,+-1.5 nN
+6b,retrace (orange),force,97.0,nm,391.4,nN,+-1.5 nN
+6b,trace (blue),force,102.0,nm,389.7,nN,+-1.5 nN
+6b,retrace (orange),force,102.0,nm,391.5,nN,+-1.5 nN
+6b,trace (blue),force,108.0,nm,388.6,nN,+-1.5 nN
+6b,retrace (orange),force,108.0,nm,391.2,nN,+-1.5 nN
+6b,retrace (orange),force,113.0,nm,391.5,nN,+-1.5 nN
+6b,retrace (orange),force,118.0,nm,389.2,nN,+-1.5 nN
+6b,retrace (orange),force,124.0,nm,388.9,nN,+-1.5 nN
+6b,retrace (orange),force,129.0,nm,388.9,nN,+-1.5 nN
+6b,retrace (orange),force,135.0,nm,389.2,nN,+-1.5 nN
+6b,retrace (orange),force,140.0,nm,390.1,nN,+-1.5 nN
+6b,retrace (orange),force,145.0,nm,390.8,nN,+-1.5 nN
+6b,retrace (orange),force,151.0,nm,392.0,nN,+-1.5 nN
+6b,retrace (orange),force,156.0,nm,391.2,nN,+-1.5 nN
+6b,retrace (orange),force,162.0,nm,390.9,nN,+-1.5 nN
+6b,retrace (orange),force,167.0,nm,392.8,nN,+-1.5 nN
+6b,trace (blue),force,173.0,nm,391.6,nN,+-1.5 nN
+6b,retrace (orange),force,173.0,nm,393.6,nN,+-1.5 nN
+6b,retrace (orange),force,178.0,nm,394.4,nN,+-1.5 nN
+6b,retrace (orange),force,183.0,nm,394.9,nN,+-1.5 nN
+6b,retrace (orange),force,189.0,nm,396.4,nN,+-1.5 nN
+6b,retrace (orange),force,194.0,nm,397.6,nN,+-1.5 nN
+6b,trace (blue),force,200.0,nm,395.9,nN,+-1.5 nN
+6b,retrace (orange),force,200.0,nm,398.3,nN,+-1.5 nN
+6b,retrace (orange),force,205.0,nm,402.4,nN,+-1.5 nN
+6b,trace (blue),force,210.0,nm,401.4,nN,+-1.5 nN
+6b,retrace (orange),force,210.0,nm,403.2,nN,+-1.5 nN
+6b,trace (blue),force,216.0,nm,404.0,nN,+-1.5 nN
+6b,retrace (orange),force,216.0,nm,405.7,nN,+-1.5 nN
+6b,trace (blue),force,221.0,nm,405.5,nN,+-1.5 nN
+6b,retrace (orange),force,221.0,nm,406.8,nN,+-1.5 nN
+6b,trace (blue),force,227.0,nm,404.3,nN,+-1.5 nN
+6b,retrace (orange),force,227.0,nm,408.0,nN,+-1.5 nN
+6b,trace (blue),force,232.0,nm,407.5,nN,+-1.5 nN
+6b,retrace (orange),force,232.0,nm,411.3,nN,+-1.5 nN
+6b,trace (blue),force,237.0,nm,409.1,nN,+-1.5 nN
+6b,retrace (orange),force,237.0,nm,413.0,nN,+-1.5 nN
+6b,trace (blue),force,243.0,nm,409.8,nN,+-1.5 nN
+6b,retrace (orange),force,243.0,nm,414.0,nN,+-1.5 nN
+6b,trace (blue),force,248.0,nm,409.9,nN,+-1.5 nN
+6b,retrace (orange),force,248.0,nm,414.9,nN,+-1.5 nN
+6b,trace (blue),force,254.0,nm,410.6,nN,+-1.5 nN
+6b,retrace (orange),force,254.0,nm,415.7,nN,+-1.5 nN
+6b,trace (blue),force,259.0,nm,411.6,nN,+-1.5 nN
+6b,retrace (orange),force,259.0,nm,416.1,nN,+-1.5 nN
+6b,trace (blue),force,265.0,nm,412.3,nN,+-1.5 nN
+6b,retrace (orange),force,265.0,nm,416.6,nN,+-1.5 nN
+6b,trace (blue),force,270.0,nm,413.0,nN,+-1.5 nN
+6b,retrace (orange),force,270.0,nm,416.1,nN,+-1.5 nN
+6b,trace (blue),force,275.0,nm,413.2,nN,+-1.5 nN
+6b,retrace (orange),force,275.0,nm,416.0,nN,+-1.5 nN
+6b,trace (blue),force,281.0,nm,413.2,nN,+-1.5 nN
+6b,retrace (orange),force,281.0,nm,416.8,nN,+-1.5 nN
+6b,trace (blue),force,286.0,nm,413.2,nN,+-1.5 nN
+6b,retrace (orange),force,286.0,nm,417.3,nN,+-1.5 nN
+6b,trace (blue),force,292.0,nm,413.4,nN,+-1.5 nN
+6b,retrace (orange),force,292.0,nm,417.2,nN,+-1.5 nN
+6b,trace (blue),force,297.0,nm,412.1,nN,+-1.5 nN
+6b,retrace (orange),force,297.0,nm,416.2,nN,+-1.5 nN
+6b,trace (blue),force,302.0,nm,411.7,nN,+-1.5 nN
+6b,retrace (orange),force,302.0,nm,415.7,nN,+-1.5 nN
+6b,trace (blue),force,308.0,nm,410.2,nN,+-1.5 nN
+6b,retrace (orange),force,308.0,nm,415.2,nN,+-1.5 nN
+6b,trace (blue),force,313.0,nm,409.5,nN,+-1.5 nN
+6b,retrace (orange),force,313.0,nm,413.8,nN,+-1.5 nN
+6b,trace (blue),force,319.0,nm,406.0,nN,+-1.5 nN
+6b,retrace (orange),force,319.0,nm,409.5,nN,+-1.5 nN
+6b,trace (blue),force,324.0,nm,403.7,nN,+-1.5 nN
+6b,retrace (orange),force,324.0,nm,408.6,nN,+-1.5 nN
+6b,trace (blue),force,330.0,nm,404.6,nN,+-1.5 nN
+6b,retrace (orange),force,330.0,nm,407.0,nN,+-1.5 nN
+6b,trace (blue),force,335.0,nm,403.5,nN,+-1.5 nN
+6b,retrace (orange),force,335.0,nm,405.9,nN,+-1.5 nN
+6b,trace (blue),force,340.0,nm,400.8,nN,+-1.5 nN
+6b,retrace (orange),force,340.0,nm,404.2,nN,+-1.5 nN
+6b,trace (blue),force,346.0,nm,396.0,nN,+-1.5 nN
+6b,retrace (orange),force,346.0,nm,399.7,nN,+-1.5 nN
+6b,trace (blue),force,351.0,nm,395.9,nN,+-1.5 nN
+6b,retrace (orange),force,351.0,nm,399.1,nN,+-1.5 nN
+6b,trace (blue),force,357.0,nm,395.1,nN,+-1.5 nN
+6b,retrace (orange),force,357.0,nm,398.4,nN,+-1.5 nN
+6b,trace (blue),force,362.0,nm,392.2,nN,+-1.5 nN
+6b,retrace (orange),force,362.0,nm,396.6,nN,+-1.5 nN
+6b,trace (blue),force,367.0,nm,395.0,nN,+-1.5 nN
+6b,retrace (orange),force,367.0,nm,395.2,nN,+-1.5 nN
+6b,trace (blue),force,373.0,nm,393.2,nN,+-1.5 nN
+6b,retrace (orange),force,373.0,nm,393.0,nN,+-1.5 nN
+6b,trace (blue),force,378.0,nm,392.3,nN,+-1.5 nN
+6b,retrace (orange),force,378.0,nm,393.2,nN,+-1.5 nN
+6b,trace (blue),force,384.0,nm,389.2,nN,+-1.5 nN
+6b,retrace (orange),force,384.0,nm,392.7,nN,+-1.5 nN
+6b,trace (blue),force,389.0,nm,389.1,nN,+-1.5 nN
+6b,retrace (orange),force,389.0,nm,391.8,nN,+-1.5 nN
+6b,trace (blue),force,394.0,nm,390.0,nN,+-1.5 nN
+6b,retrace (orange),force,394.0,nm,391.2,nN,+-1.5 nN
+6b,trace (blue),force,400.0,nm,391.2,nN,+-1.5 nN
+6b,retrace (orange),force,400.0,nm,391.2,nN,+-1.5 nN
+6b,retrace (orange),force,405.0,nm,388.9,nN,+-1.5 nN
+6b,retrace (orange),force,411.0,nm,386.9,nN,+-1.5 nN
+6b,trace (blue),force,416.0,nm,390.9,nN,+-1.5 nN
+6b,retrace (orange),force,416.0,nm,385.9,nN,+-1.5 nN
+6b,trace (blue),force,422.0,nm,389.9,nN,+-1.5 nN
+6b,retrace (orange),force,422.0,nm,385.8,nN,+-1.5 nN
+6b,trace (blue),force,427.0,nm,390.9,nN,+-1.5 nN
+6b,retrace (orange),force,427.0,nm,386.5,nN,+-1.5 nN
+6b,trace (blue),force,432.0,nm,389.1,nN,+-1.5 nN
+6b,retrace (orange),force,432.0,nm,385.6,nN,+-1.5 nN
+6b,trace (blue),force,438.0,nm,388.7,nN,+-1.5 nN
+6b,retrace (orange),force,438.0,nm,386.9,nN,+-1.5 nN
+6b,trace (blue),force,443.0,nm,389.9,nN,+-1.5 nN
+6b,retrace (orange),force,443.0,nm,386.1,nN,+-1.5 nN
+6b,trace (blue),force,449.0,nm,390.9,nN,+-1.5 nN
+6b,retrace (orange),force,449.0,nm,387.5,nN,+-1.5 nN
+6b,trace (blue),force,454.0,nm,390.8,nN,+-1.5 nN
+6b,retrace (orange),force,454.0,nm,387.9,nN,+-1.5 nN
+6b,trace (blue),force,459.0,nm,391.9,nN,+-1.5 nN
+6b,retrace (orange),force,459.0,nm,386.6,nN,+-1.5 nN
+6b,retrace (orange),force,465.0,nm,390.0,nN,+-1.5 nN
+6b,retrace (orange),force,470.0,nm,390.9,nN,+-1.5 nN
+6b,retrace (orange),force,476.0,nm,391.5,nN,+-1.5 nN
+6b,retrace (orange),force,481.0,nm,392.8,nN,+-1.5 nN
+6b,retrace (orange),force,486.0,nm,392.9,nN,+-1.5 nN
+6b,retrace (orange),force,492.0,nm,393.2,nN,+-1.5 nN
+6b,retrace (orange),force,497.0,nm,394.9,nN,+-1.5 nN
+6b,trace (blue),force,503.0,nm,397.0,nN,+-1.5 nN
+6b,retrace (orange),force,503.0,nm,395.8,nN,+-1.5 nN
+6b,trace (blue),force,508.0,nm,399.4,nN,+-1.5 nN
+6b,retrace (orange),force,508.0,nm,396.4,nN,+-1.5 nN
+6b,retrace (orange),force,514.0,nm,398.6,nN,+-1.5 nN
+6b,retrace (orange),force,519.0,nm,404.6,nN,+-1.5 nN
+6b,retrace (orange),force,524.0,nm,404.3,nN,+-1.5 nN
+6b,trace (blue),force,530.0,nm,411.5,nN,+-1.5 nN
+6b,retrace (orange),force,530.0,nm,403.8,nN,+-1.5 nN
+6b,retrace (orange),force,535.0,nm,406.5,nN,+-1.5 nN
+6b,retrace (orange),force,541.0,nm,407.9,nN,+-1.5 nN
+6b,retrace (orange),force,546.0,nm,408.8,nN,+-1.5 nN
+6b,retrace (orange),force,551.0,nm,409.8,nN,+-1.5 nN
+6b,retrace (orange),force,557.0,nm,409.6,nN,+-1.5 nN
+6b,trace (blue),force,562.0,nm,404.2,nN,+-1.5 nN
+6b,retrace (orange),force,562.0,nm,411.2,nN,+-1.5 nN
+6b,trace (blue),force,568.0,nm,408.7,nN,+-1.5 nN
+6b,retrace (orange),force,568.0,nm,410.7,nN,+-1.5 nN
+6b,example point,adhesion,,,10.1,nN,"inset, 10 nN per tick; +-0.5"
+6b,trace,highest force shown,598,nm,693,nN,+-3
+S8,curve 2 blue,force,5.0,nm,36.6,nN,+-3 nN
+S8,curve 2 red,force,5.0,nm,42.9,nN,+-3 nN
+S8,curve 2 red,force,7.0,nm,37.7,nN,+-3 nN
+S8,curve 1 magenta,force,7.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 red,force,9.0,nm,37.7,nN,+-3 nN
+S8,curve 1 green,force,9.0,nm,-3.1,nN,+-3 nN
+S8,curve 1 magenta,force,9.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 blue,force,11.0,nm,31.6,nN,+-3 nN
+S8,curve 2 red,force,13.0,nm,34.1,nN,+-3 nN
+S8,curve 2 blue,force,15.0,nm,26.6,nN,+-3 nN
+S8,curve 2 red,force,15.0,nm,31.6,nN,+-3 nN
+S8,curve 2 red,force,19.0,nm,22.9,nN,+-3 nN
+S8,curve 2 red,force,21.0,nm,23.2,nN,+-3 nN
+S8,curve 1 green,force,21.0,nm,1.9,nN,+-3 nN
+S8,curve 2 blue,force,23.0,nm,18.1,nN,+-3 nN
+S8,curve 2 red,force,23.0,nm,24.2,nN,+-3 nN
+S8,curve 2 blue,force,28.0,nm,14.3,nN,+-3 nN
+S8,curve 2 red,force,28.0,nm,20.4,nN,+-3 nN
+S8,curve 2 blue,force,30.0,nm,10.5,nN,+-3 nN
+S8,curve 2 red,force,30.0,nm,20.2,nN,+-3 nN
+S8,curve 2 blue,force,32.0,nm,10.5,nN,+-3 nN
+S8,curve 2 red,force,32.0,nm,19.0,nN,+-3 nN
+S8,curve 1 green,force,32.0,nm,-0.6,nN,+-3 nN
+S8,curve 2 blue,force,34.0,nm,10.7,nN,+-3 nN
+S8,curve 2 red,force,34.0,nm,15.3,nN,+-3 nN
+S8,curve 2 red,force,36.0,nm,15.3,nN,+-3 nN
+S8,curve 2 red,force,38.0,nm,10.5,nN,+-3 nN
+S8,curve 2 red,force,40.0,nm,9.6,nN,+-3 nN
+S8,curve 2 red,force,42.0,nm,9.3,nN,+-3 nN
+S8,curve 2 blue,force,44.0,nm,-4.3,nN,+-3 nN
+S8,curve 1 green,force,44.0,nm,4.4,nN,+-3 nN
+S8,curve 2 blue,force,46.0,nm,-4.3,nN,+-3 nN
+S8,curve 1 green,force,46.0,nm,6.8,nN,+-3 nN
+S8,curve 2 blue,force,48.0,nm,-4.3,nN,+-3 nN
+S8,curve 2 blue,force,50.0,nm,-4.4,nN,+-3 nN
+S8,curve 2 blue,force,52.0,nm,-9.4,nN,+-3 nN
+S8,curve 2 red,force,52.0,nm,-3.1,nN,+-3 nN
+S8,curve 2 blue,force,55.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 red,force,55.0,nm,-4.1,nN,+-3 nN
+S8,curve 2 blue,force,57.0,nm,-13.1,nN,+-3 nN
+S8,curve 2 red,force,57.0,nm,-4.3,nN,+-3 nN
+S8,curve 2 blue,force,59.0,nm,-14.1,nN,+-3 nN
+S8,curve 2 red,force,59.0,nm,-4.4,nN,+-3 nN
+S8,curve 2 blue,force,61.0,nm,-17.1,nN,+-3 nN
+S8,curve 2 red,force,61.0,nm,-9.2,nN,+-3 nN
+S8,curve 2 blue,force,63.0,nm,-19.0,nN,+-3 nN
+S8,curve 2 red,force,63.0,nm,-9.2,nN,+-3 nN
+S8,curve 2 blue,force,65.0,nm,-18.0,nN,+-3 nN
+S8,curve 2 red,force,67.0,nm,-13.0,nN,+-3 nN
+S8,curve 2 blue,force,69.0,nm,-21.8,nN,+-3 nN
+S8,curve 2 red,force,69.0,nm,-12.9,nN,+-3 nN
+S8,curve 2 blue,force,71.0,nm,-21.7,nN,+-3 nN
+S8,curve 2 red,force,71.0,nm,-13.1,nN,+-3 nN
+S8,curve 2 blue,force,73.0,nm,-22.9,nN,+-3 nN
+S8,curve 2 red,force,73.0,nm,-14.2,nN,+-3 nN
+S8,curve 2 red,force,75.0,nm,-16.7,nN,+-3 nN
+S8,curve 2 blue,force,77.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 red,force,77.0,nm,-16.8,nN,+-3 nN
+S8,curve 2 blue,force,79.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,79.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 magenta,force,79.0,nm,-7.2,nN,+-3 nN
+S8,curve 2 blue,force,81.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,81.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 magenta,force,81.0,nm,-7.8,nN,+-3 nN
+S8,curve 2 blue,force,83.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,83.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 green,force,83.0,nm,4.3,nN,+-3 nN
+S8,curve 2 blue,force,86.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,86.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 green,force,86.0,nm,6.8,nN,+-3 nN
+S8,curve 1 magenta,force,86.0,nm,-6.6,nN,+-3 nN
+S8,curve 2 blue,force,88.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,88.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 blue,force,90.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 red,force,90.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 magenta,force,90.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,92.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,92.0,nm,-24.4,nN,+-3 nN
+S8,curve 2 blue,force,94.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,94.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 red,force,96.0,nm,-26.5,nN,+-3 nN
+S8,curve 2 red,force,98.0,nm,-26.8,nN,+-3 nN
+S8,curve 2 red,force,100.0,nm,-26.6,nN,+-3 nN
+S8,curve 1 green,force,100.0,nm,0.4,nN,+-3 nN
+S8,curve 2 red,force,102.0,nm,-26.8,nN,+-3 nN
+S8,curve 2 red,force,104.0,nm,-26.6,nN,+-3 nN
+S8,curve 2 red,force,106.0,nm,-26.7,nN,+-3 nN
+S8,curve 1 green,force,106.0,nm,-5.6,nN,+-3 nN
+S8,curve 2 red,force,108.0,nm,-26.6,nN,+-3 nN
+S8,curve 1 green,force,108.0,nm,-4.7,nN,+-3 nN
+S8,curve 2 red,force,110.0,nm,-26.6,nN,+-3 nN
+S8,curve 1 green,force,110.0,nm,-5.6,nN,+-3 nN
+S8,curve 2 red,force,112.0,nm,-26.6,nN,+-3 nN
+S8,curve 2 red,force,114.0,nm,-26.7,nN,+-3 nN
+S8,curve 2 red,force,117.0,nm,-26.7,nN,+-3 nN
+S8,curve 1 green,force,117.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 red,force,119.0,nm,-26.6,nN,+-3 nN
+S8,curve 1 green,force,119.0,nm,-9.3,nN,+-3 nN
+S8,curve 1 green,force,121.0,nm,-9.5,nN,+-3 nN
+S8,curve 2 red,force,123.0,nm,-21.7,nN,+-3 nN
+S8,curve 1 green,force,123.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,125.0,nm,-21.7,nN,+-3 nN
+S8,curve 1 green,force,125.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,127.0,nm,-21.7,nN,+-3 nN
+S8,curve 1 green,force,127.0,nm,-15.5,nN,+-3 nN
+S8,curve 1 magenta,force,129.0,nm,-13.0,nN,+-3 nN
+S8,curve 1 magenta,force,131.0,nm,-11.7,nN,+-3 nN
+S8,curve 1 magenta,force,133.0,nm,-13.0,nN,+-3 nN
+S8,curve 1 green,force,135.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,135.0,nm,-18.0,nN,+-3 nN
+S8,curve 1 green,force,137.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,137.0,nm,-15.5,nN,+-3 nN
+S8,curve 1 green,force,139.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,139.0,nm,-15.2,nN,+-3 nN
+S8,curve 2 red,force,141.0,nm,-13.1,nN,+-3 nN
+S8,curve 2 red,force,143.0,nm,-14.2,nN,+-3 nN
+S8,curve 1 magenta,force,143.0,nm,-22.9,nN,+-3 nN
+S8,curve 1 green,force,146.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,146.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 blue,force,148.0,nm,-3.1,nN,+-3 nN
+S8,curve 2 red,force,148.0,nm,-9.3,nN,+-3 nN
+S8,curve 1 green,force,148.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 blue,force,150.0,nm,-3.1,nN,+-3 nN
+S8,curve 2 red,force,150.0,nm,-9.5,nN,+-3 nN
+S8,curve 1 green,force,150.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 blue,force,152.0,nm,-3.1,nN,+-3 nN
+S8,curve 2 red,force,152.0,nm,-9.2,nN,+-3 nN
+S8,curve 1 green,force,152.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,152.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 red,force,154.0,nm,-8.3,nN,+-3 nN
+S8,curve 1 magenta,force,154.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,156.0,nm,-0.6,nN,+-3 nN
+S8,curve 2 red,force,156.0,nm,-8.3,nN,+-3 nN
+S8,curve 1 magenta,force,156.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,158.0,nm,1.9,nN,+-3 nN
+S8,curve 2 red,force,158.0,nm,-5.6,nN,+-3 nN
+S8,curve 1 magenta,force,158.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,160.0,nm,5.5,nN,+-3 nN
+S8,curve 2 red,force,160.0,nm,-4.3,nN,+-3 nN
+S8,curve 1 green,force,160.0,nm,-35.3,nN,+-3 nN
+S8,curve 1 magenta,force,160.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 blue,force,162.0,nm,4.7,nN,+-3 nN
+S8,curve 1 green,force,162.0,nm,-36.7,nN,+-3 nN
+S8,curve 1 magenta,force,162.0,nm,-27.9,nN,+-3 nN
+S8,curve 2 blue,force,164.0,nm,5.6,nN,+-3 nN
+S8,curve 2 blue,force,166.0,nm,11.8,nN,+-3 nN
+S8,curve 1 magenta,force,166.0,nm,-32.8,nN,+-3 nN
+S8,curve 2 blue,force,168.0,nm,11.8,nN,+-3 nN
+S8,curve 2 red,force,168.0,nm,5.4,nN,+-3 nN
+S8,curve 1 green,force,168.0,nm,-41.6,nN,+-3 nN
+S8,curve 1 magenta,force,168.0,nm,-34.2,nN,+-3 nN
+S8,curve 2 blue,force,170.0,nm,13.0,nN,+-3 nN
+S8,curve 2 red,force,170.0,nm,5.5,nN,+-3 nN
+S8,curve 1 magenta,force,170.0,nm,-34.0,nN,+-3 nN
+S8,curve 2 blue,force,172.0,nm,15.2,nN,+-3 nN
+S8,curve 2 red,force,172.0,nm,8.1,nN,+-3 nN
+S8,curve 1 green,force,172.0,nm,-45.2,nN,+-3 nN
+S8,curve 1 magenta,force,172.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,174.0,nm,17.9,nN,+-3 nN
+S8,curve 2 red,force,174.0,nm,10.5,nN,+-3 nN
+S8,curve 1 green,force,174.0,nm,-45.2,nN,+-3 nN
+S8,curve 1 magenta,force,174.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,177.0,nm,18.3,nN,+-3 nN
+S8,curve 2 red,force,177.0,nm,11.8,nN,+-3 nN
+S8,curve 1 green,force,177.0,nm,-46.2,nN,+-3 nN
+S8,curve 1 magenta,force,177.0,nm,-38.9,nN,+-3 nN
+S8,curve 2 blue,force,179.0,nm,22.8,nN,+-3 nN
+S8,curve 2 red,force,179.0,nm,14.3,nN,+-3 nN
+S8,curve 1 green,force,179.0,nm,-48.9,nN,+-3 nN
+S8,curve 1 magenta,force,179.0,nm,-39.1,nN,+-3 nN
+S8,curve 2 blue,force,181.0,nm,24.2,nN,+-3 nN
+S8,curve 2 red,force,181.0,nm,16.7,nN,+-3 nN
+S8,curve 1 green,force,181.0,nm,-51.1,nN,+-3 nN
+S8,curve 1 magenta,force,181.0,nm,-43.9,nN,+-3 nN
+S8,curve 2 blue,force,183.0,nm,26.6,nN,+-3 nN
+S8,curve 2 red,force,183.0,nm,18.1,nN,+-3 nN
+S8,curve 1 green,force,183.0,nm,-51.1,nN,+-3 nN
+S8,curve 1 magenta,force,183.0,nm,-44.0,nN,+-3 nN
+S8,curve 2 blue,force,185.0,nm,27.9,nN,+-3 nN
+S8,curve 2 red,force,185.0,nm,18.2,nN,+-3 nN
+S8,curve 1 green,force,185.0,nm,-50.2,nN,+-3 nN
+S8,curve 1 magenta,force,185.0,nm,-42.7,nN,+-3 nN
+S8,curve 2 blue,force,187.0,nm,30.4,nN,+-3 nN
+S8,curve 2 red,force,187.0,nm,21.7,nN,+-3 nN
+S8,curve 1 green,force,187.0,nm,-54.1,nN,+-3 nN
+S8,curve 1 magenta,force,187.0,nm,-47.7,nN,+-3 nN
+S8,curve 2 blue,force,189.0,nm,32.8,nN,+-3 nN
+S8,curve 2 red,force,189.0,nm,23.1,nN,+-3 nN
+S8,curve 1 green,force,189.0,nm,-54.3,nN,+-3 nN
+S8,curve 1 magenta,force,189.0,nm,-47.7,nN,+-3 nN
+S8,curve 2 blue,force,191.0,nm,34.1,nN,+-3 nN
+S8,curve 2 red,force,191.0,nm,26.6,nN,+-3 nN
+S8,curve 1 green,force,191.0,nm,-55.1,nN,+-3 nN
+S8,curve 1 magenta,force,191.0,nm,-48.6,nN,+-3 nN
+S8,curve 2 blue,force,193.0,nm,36.7,nN,+-3 nN
+S8,curve 2 red,force,193.0,nm,27.8,nN,+-3 nN
+S8,curve 1 green,force,193.0,nm,-55.1,nN,+-3 nN
+S8,curve 1 magenta,force,193.0,nm,-47.7,nN,+-3 nN
+S8,curve 2 blue,force,195.0,nm,37.6,nN,+-3 nN
+S8,curve 1 green,force,195.0,nm,-54.3,nN,+-3 nN
+S8,curve 1 magenta,force,195.0,nm,-47.7,nN,+-3 nN
+S8,curve 2 blue,force,197.0,nm,39.0,nN,+-3 nN
+S8,curve 2 red,force,197.0,nm,31.6,nN,+-3 nN
+S8,curve 1 green,force,197.0,nm,-54.3,nN,+-3 nN
+S8,curve 1 magenta,force,197.0,nm,-16.0,nN,+-3 nN
+S8,curve 2 blue,force,199.0,nm,41.5,nN,+-3 nN
+S8,curve 2 red,force,199.0,nm,33.0,nN,+-3 nN
+S8,curve 2 blue,force,201.0,nm,42.5,nN,+-3 nN
+S8,curve 2 red,force,201.0,nm,35.7,nN,+-3 nN
+S8,curve 1 magenta,force,201.0,nm,-29.6,nN,+-3 nN
+S8,curve 2 blue,force,203.0,nm,45.2,nN,+-3 nN
+S8,curve 2 red,force,203.0,nm,35.6,nN,+-3 nN
+S8,curve 1 magenta,force,203.0,nm,-54.0,nN,+-3 nN
+S8,curve 2 blue,force,206.0,nm,46.5,nN,+-3 nN
+S8,curve 2 red,force,206.0,nm,37.8,nN,+-3 nN
+S8,curve 1 magenta,force,206.0,nm,-53.8,nN,+-3 nN
+S8,curve 2 blue,force,208.0,nm,50.4,nN,+-3 nN
+S8,curve 2 red,force,208.0,nm,40.5,nN,+-3 nN
+S8,curve 1 green,force,208.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,208.0,nm,-52.7,nN,+-3 nN
+S8,curve 2 blue,force,210.0,nm,50.4,nN,+-3 nN
+S8,curve 2 red,force,210.0,nm,40.4,nN,+-3 nN
+S8,curve 1 green,force,210.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,210.0,nm,-53.5,nN,+-3 nN
+S8,curve 2 blue,force,212.0,nm,50.5,nN,+-3 nN
+S8,curve 2 red,force,212.0,nm,41.4,nN,+-3 nN
+S8,curve 1 green,force,212.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,212.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,214.0,nm,54.9,nN,+-3 nN
+S8,curve 2 red,force,214.0,nm,45.2,nN,+-3 nN
+S8,curve 1 green,force,214.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,214.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,216.0,nm,55.0,nN,+-3 nN
+S8,curve 2 red,force,216.0,nm,45.3,nN,+-3 nN
+S8,curve 1 green,force,216.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,216.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,218.0,nm,54.9,nN,+-3 nN
+S8,curve 2 red,force,218.0,nm,45.4,nN,+-3 nN
+S8,curve 1 green,force,218.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,218.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,220.0,nm,59.9,nN,+-3 nN
+S8,curve 2 red,force,220.0,nm,50.3,nN,+-3 nN
+S8,curve 1 green,force,220.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,220.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,222.0,nm,60.2,nN,+-3 nN
+S8,curve 2 red,force,222.0,nm,52.7,nN,+-3 nN
+S8,curve 1 green,force,222.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,222.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,224.0,nm,60.3,nN,+-3 nN
+S8,curve 2 red,force,224.0,nm,53.9,nN,+-3 nN
+S8,curve 1 green,force,224.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,224.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,226.0,nm,60.2,nN,+-3 nN
+S8,curve 2 red,force,226.0,nm,53.9,nN,+-3 nN
+S8,curve 1 green,force,226.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,226.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,228.0,nm,65.0,nN,+-3 nN
+S8,curve 2 red,force,228.0,nm,58.9,nN,+-3 nN
+S8,curve 1 green,force,228.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,228.0,nm,-18.9,nN,+-3 nN
+S8,curve 2 blue,force,230.0,nm,65.0,nN,+-3 nN
+S8,curve 2 red,force,230.0,nm,58.9,nN,+-3 nN
+S8,curve 1 green,force,230.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,230.0,nm,-22.7,nN,+-3 nN
+S8,curve 2 blue,force,232.0,nm,65.1,nN,+-3 nN
+S8,curve 2 red,force,232.0,nm,58.9,nN,+-3 nN
+S8,curve 1 green,force,232.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,232.0,nm,-21.4,nN,+-3 nN
+S8,curve 2 blue,force,234.0,nm,69.9,nN,+-3 nN
+S8,curve 2 red,force,234.0,nm,61.3,nN,+-3 nN
+S8,curve 1 green,force,234.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,234.0,nm,-21.1,nN,+-3 nN
+S8,curve 2 blue,force,237.0,nm,70.0,nN,+-3 nN
+S8,curve 2 red,force,237.0,nm,63.8,nN,+-3 nN
+S8,curve 1 green,force,237.0,nm,-59.2,nN,+-3 nN
+S8,curve 1 magenta,force,237.0,nm,-52.7,nN,+-3 nN
+S8,curve 2 blue,force,239.0,nm,69.8,nN,+-3 nN
+S8,curve 2 red,force,239.0,nm,63.0,nN,+-3 nN
+S8,curve 1 green,force,239.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,239.0,nm,-7.7,nN,+-3 nN
+S8,curve 2 red,force,241.0,nm,63.8,nN,+-3 nN
+S8,curve 1 magenta,force,241.0,nm,-53.8,nN,+-3 nN
+S8,curve 2 red,force,243.0,nm,67.7,nN,+-3 nN
+S8,curve 1 magenta,force,243.0,nm,-54.0,nN,+-3 nN
+S8,curve 2 red,force,245.0,nm,68.9,nN,+-3 nN
+S8,curve 1 magenta,force,245.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,247.0,nm,68.8,nN,+-3 nN
+S8,curve 1 magenta,force,247.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,249.0,nm,71.3,nN,+-3 nN
+S8,curve 1 magenta,force,249.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,251.0,nm,73.6,nN,+-3 nN
+S8,curve 1 magenta,force,251.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,253.0,nm,73.6,nN,+-3 nN
+S8,curve 1 magenta,force,253.0,nm,-53.9,nN,+-3 nN
+S8,curve 1 magenta,force,255.0,nm,-53.8,nN,+-3 nN
+S8,curve 2 red,force,257.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,257.0,nm,-13.0,nN,+-3 nN
+S8,curve 2 blue,force,259.0,nm,72.5,nN,+-3 nN
+S8,curve 2 red,force,259.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,259.0,nm,-22.0,nN,+-3 nN
+S8,curve 2 blue,force,261.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,261.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,261.0,nm,-16.2,nN,+-3 nN
+S8,curve 2 blue,force,263.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,263.0,nm,78.7,nN,+-3 nN
+S8,curve 2 blue,force,265.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,265.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,265.0,nm,-12.5,nN,+-3 nN
+S8,curve 2 blue,force,268.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,268.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,268.0,nm,-16.4,nN,+-3 nN
+S8,curve 2 blue,force,270.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,270.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,270.0,nm,-11.0,nN,+-3 nN
+S8,curve 2 blue,force,272.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,272.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,272.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,274.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,274.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,274.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,276.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,276.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,276.0,nm,-37.8,nN,+-3 nN
+S8,curve 1 magenta,force,276.0,nm,-6.5,nN,+-3 nN
+S8,curve 2 blue,force,278.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,278.0,nm,78.7,nN,+-3 nN
+S8,curve 2 blue,force,280.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,280.0,nm,78.7,nN,+-3 nN
+S8,curve 1 magenta,force,280.0,nm,-15.3,nN,+-3 nN
+S8,curve 2 blue,force,282.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,282.0,nm,78.7,nN,+-3 nN
+S8,curve 2 blue,force,284.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,284.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,284.0,nm,-34.1,nN,+-3 nN
+S8,curve 2 blue,force,286.0,nm,69.9,nN,+-3 nN
+S8,curve 2 red,force,286.0,nm,77.6,nN,+-3 nN
+S8,curve 2 blue,force,288.0,nm,68.9,nN,+-3 nN
+S8,curve 2 red,force,288.0,nm,77.6,nN,+-3 nN
+S8,curve 1 green,force,288.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,288.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,290.0,nm,68.9,nN,+-3 nN
+S8,curve 2 red,force,290.0,nm,77.6,nN,+-3 nN
+S8,curve 1 green,force,290.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,290.0,nm,-37.8,nN,+-3 nN
+S8,curve 2 blue,force,292.0,nm,68.8,nN,+-3 nN
+S8,curve 2 red,force,292.0,nm,77.6,nN,+-3 nN
+S8,curve 1 green,force,292.0,nm,-27.1,nN,+-3 nN
+S8,curve 1 magenta,force,292.0,nm,-36.4,nN,+-3 nN
+S8,curve 2 blue,force,294.0,nm,64.9,nN,+-3 nN
+S8,curve 2 red,force,294.0,nm,74.8,nN,+-3 nN
+S8,curve 1 green,force,294.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,297.0,nm,64.8,nN,+-3 nN
+S8,curve 2 red,force,297.0,nm,72.7,nN,+-3 nN
+S8,curve 1 green,force,297.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 blue,force,299.0,nm,63.8,nN,+-3 nN
+S8,curve 2 red,force,299.0,nm,73.5,nN,+-3 nN
+S8,curve 1 green,force,299.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,299.0,nm,-32.8,nN,+-3 nN
+S8,curve 2 blue,force,301.0,nm,60.0,nN,+-3 nN
+S8,curve 2 red,force,301.0,nm,73.8,nN,+-3 nN
+S8,curve 2 blue,force,303.0,nm,60.0,nN,+-3 nN
+S8,curve 2 red,force,303.0,nm,73.6,nN,+-3 nN
+S8,curve 1 magenta,force,303.0,nm,-26.9,nN,+-3 nN
+S8,curve 2 blue,force,305.0,nm,60.1,nN,+-3 nN
+S8,curve 2 red,force,305.0,nm,72.5,nN,+-3 nN
+S8,curve 1 magenta,force,305.0,nm,-26.8,nN,+-3 nN
+S8,curve 2 blue,force,307.0,nm,57.6,nN,+-3 nN
+S8,curve 2 red,force,307.0,nm,70.0,nN,+-3 nN
+S8,curve 2 blue,force,309.0,nm,55.0,nN,+-3 nN
+S8,curve 2 red,force,309.0,nm,68.9,nN,+-3 nN
+S8,curve 1 magenta,force,309.0,nm,-22.8,nN,+-3 nN
+S8,curve 2 blue,force,311.0,nm,55.0,nN,+-3 nN
+S8,curve 2 red,force,311.0,nm,64.9,nN,+-3 nN
+S8,curve 1 magenta,force,311.0,nm,-21.7,nN,+-3 nN
+S8,curve 2 blue,force,313.0,nm,54.9,nN,+-3 nN
+S8,curve 2 red,force,313.0,nm,64.9,nN,+-3 nN
+S8,curve 1 magenta,force,313.0,nm,-22.9,nN,+-3 nN
+S8,curve 2 blue,force,315.0,nm,50.4,nN,+-3 nN
+S8,curve 2 red,force,315.0,nm,62.7,nN,+-3 nN
+S8,curve 1 magenta,force,315.0,nm,-19.2,nN,+-3 nN
+S8,curve 2 blue,force,317.0,nm,50.3,nN,+-3 nN
+S8,curve 2 red,force,317.0,nm,60.0,nN,+-3 nN
+S8,curve 1 magenta,force,317.0,nm,-18.1,nN,+-3 nN
+S8,curve 2 blue,force,319.0,nm,50.3,nN,+-3 nN
+S8,curve 2 red,force,319.0,nm,60.1,nN,+-3 nN
+S8,curve 1 magenta,force,319.0,nm,-18.1,nN,+-3 nN
+S8,curve 2 blue,force,321.0,nm,46.3,nN,+-3 nN
+S8,curve 2 red,force,321.0,nm,57.7,nN,+-3 nN
+S8,curve 2 blue,force,323.0,nm,45.1,nN,+-3 nN
+S8,curve 2 red,force,323.0,nm,55.0,nN,+-3 nN
+S8,curve 1 magenta,force,323.0,nm,-14.1,nN,+-3 nN
+S8,curve 2 blue,force,325.0,nm,41.5,nN,+-3 nN
+S8,curve 1 magenta,force,325.0,nm,-13.0,nN,+-3 nN
+S8,curve 2 blue,force,328.0,nm,40.4,nN,+-3 nN
+S8,curve 2 red,force,328.0,nm,50.1,nN,+-3 nN
+S8,curve 1 magenta,force,328.0,nm,-13.3,nN,+-3 nN
+S8,curve 2 blue,force,330.0,nm,37.7,nN,+-3 nN
+S8,curve 2 red,force,330.0,nm,46.4,nN,+-3 nN
+S8,curve 2 blue,force,332.0,nm,35.6,nN,+-3 nN
+S8,curve 2 red,force,332.0,nm,45.1,nN,+-3 nN
+S8,curve 1 magenta,force,332.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 blue,force,334.0,nm,36.6,nN,+-3 nN
+S8,curve 2 red,force,334.0,nm,41.5,nN,+-3 nN
+S8,curve 2 blue,force,336.0,nm,31.6,nN,+-3 nN
+S8,curve 2 red,force,336.0,nm,39.0,nN,+-3 nN
+S8,curve 2 blue,force,338.0,nm,29.1,nN,+-3 nN
+S8,curve 2 red,force,338.0,nm,37.6,nN,+-3 nN
+S8,curve 2 blue,force,340.0,nm,26.6,nN,+-3 nN
+S8,curve 2 red,force,340.0,nm,34.1,nN,+-3 nN
+S8,curve 2 blue,force,342.0,nm,25.4,nN,+-3 nN
+S8,curve 2 red,force,342.0,nm,34.1,nN,+-3 nN
+S8,curve 2 blue,force,344.0,nm,23.0,nN,+-3 nN
+S8,curve 2 red,force,344.0,nm,32.8,nN,+-3 nN
+S8,curve 2 blue,force,346.0,nm,20.3,nN,+-3 nN
+S8,curve 2 red,force,346.0,nm,28.1,nN,+-3 nN
+S8,curve 2 blue,force,348.0,nm,18.2,nN,+-3 nN
+S8,curve 2 red,force,348.0,nm,27.9,nN,+-3 nN
+S8,curve 2 blue,force,350.0,nm,15.3,nN,+-3 nN
+S8,curve 2 red,force,350.0,nm,27.8,nN,+-3 nN
+S8,curve 2 blue,force,352.0,nm,14.3,nN,+-3 nN
+S8,curve 2 red,force,352.0,nm,23.0,nN,+-3 nN
+S8,curve 2 blue,force,354.0,nm,10.4,nN,+-3 nN
+S8,curve 2 red,force,354.0,nm,20.5,nN,+-3 nN
+S8,curve 2 blue,force,356.0,nm,4.4,nN,+-3 nN
+S8,curve 2 red,force,356.0,nm,17.9,nN,+-3 nN
+S8,curve 2 blue,force,359.0,nm,5.6,nN,+-3 nN
+S8,curve 2 red,force,359.0,nm,14.3,nN,+-3 nN
+S8,curve 2 red,force,361.0,nm,12.9,nN,+-3 nN
+S8,curve 2 red,force,363.0,nm,10.6,nN,+-3 nN
+S8,curve 2 blue,force,367.0,nm,-4.3,nN,+-3 nN
+S8,curve 1 green,force,367.0,nm,6.8,nN,+-3 nN
+S8,curve 2 blue,force,369.0,nm,-4.2,nN,+-3 nN
+S8,curve 1 green,force,369.0,nm,6.8,nN,+-3 nN
+S8,curve 2 blue,force,371.0,nm,-9.4,nN,+-3 nN
+S8,curve 1 green,force,371.0,nm,6.8,nN,+-3 nN
+S8,curve 2 blue,force,373.0,nm,-9.4,nN,+-3 nN
+S8,curve 2 red,force,373.0,nm,-2.3,nN,+-3 nN
+S8,curve 2 blue,force,375.0,nm,-14.0,nN,+-3 nN
+S8,curve 2 red,force,375.0,nm,-4.5,nN,+-3 nN
+S8,curve 2 blue,force,377.0,nm,-14.3,nN,+-3 nN
+S8,curve 2 red,force,377.0,nm,-8.1,nN,+-3 nN
+S8,curve 1 magenta,force,377.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 blue,force,379.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,379.0,nm,-7.2,nN,+-3 nN
+S8,curve 2 blue,force,381.0,nm,-18.0,nN,+-3 nN
+S8,curve 2 red,force,381.0,nm,-11.7,nN,+-3 nN
+S8,curve 2 blue,force,383.0,nm,-18.0,nN,+-3 nN
+S8,curve 1 magenta,force,383.0,nm,-15.5,nN,+-3 nN
+S8,curve 1 magenta,force,385.0,nm,-18.0,nN,+-3 nN
+S8,curve 2 red,force,388.0,nm,-16.8,nN,+-3 nN
+S8,curve 1 magenta,force,388.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 red,force,390.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 red,force,392.0,nm,-22.9,nN,+-3 nN
+S8,curve 2 red,force,394.0,nm,-21.5,nN,+-3 nN
+S8,curve 2 red,force,396.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 red,force,398.0,nm,-26.5,nN,+-3 nN
+S8,curve 2 red,force,400.0,nm,-26.8,nN,+-3 nN
+S8,curve 2 red,force,404.0,nm,-30.4,nN,+-3 nN
+S8,curve 2 red,force,406.0,nm,-30.4,nN,+-3 nN
+S8,curve 2 red,force,410.0,nm,-35.4,nN,+-3 nN
+S8,curve 1 green,force,410.0,nm,-4.6,nN,+-3 nN
+S8,curve 2 red,force,412.0,nm,-35.4,nN,+-3 nN
+S8,curve 1 green,force,412.0,nm,-4.7,nN,+-3 nN
+S8,curve 2 red,force,414.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,414.0,nm,-9.1,nN,+-3 nN
+S8,curve 2 red,force,416.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,416.0,nm,-9.3,nN,+-3 nN
+S8,curve 2 red,force,419.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,419.0,nm,-9.5,nN,+-3 nN
+S8,curve 2 red,force,421.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,421.0,nm,-9.4,nN,+-3 nN
+S8,curve 2 red,force,423.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,423.0,nm,-9.5,nN,+-3 nN
+S8,curve 2 red,force,425.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,425.0,nm,-9.6,nN,+-3 nN
+S8,curve 2 red,force,427.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,427.0,nm,-9.4,nN,+-3 nN
+S8,curve 2 red,force,429.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,429.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,431.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,431.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,433.0,nm,-35.5,nN,+-3 nN
+S8,curve 1 green,force,433.0,nm,-15.5,nN,+-3 nN
+S8,curve 2 red,force,435.0,nm,-36.5,nN,+-3 nN
+S8,curve 1 magenta,force,435.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 red,force,437.0,nm,-35.3,nN,+-3 nN
+S8,curve 1 magenta,force,437.0,nm,-17.1,nN,+-3 nN
+S8,curve 2 red,force,439.0,nm,-36.6,nN,+-3 nN
+S8,curve 1 magenta,force,439.0,nm,-11.8,nN,+-3 nN
+S8,curve 2 blue,force,441.0,nm,-26.6,nN,+-3 nN
+S8,curve 2 red,force,441.0,nm,-35.3,nN,+-3 nN
+S8,curve 1 magenta,force,441.0,nm,-14.4,nN,+-3 nN
+S8,curve 2 blue,force,443.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,443.0,nm,-22.4,nN,+-3 nN
+S8,curve 2 blue,force,445.0,nm,-25.4,nN,+-3 nN
+S8,curve 1 magenta,force,445.0,nm,-21.6,nN,+-3 nN
+S8,curve 1 magenta,force,448.0,nm,-18.2,nN,+-3 nN
+S8,curve 2 blue,force,450.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 red,force,450.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,450.0,nm,-19.3,nN,+-3 nN
+S8,curve 2 blue,force,452.0,nm,-20.4,nN,+-3 nN
+S8,curve 2 red,force,452.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,452.0,nm,-19.0,nN,+-3 nN
+S8,curve 2 red,force,454.0,nm,-27.9,nN,+-3 nN
+S8,curve 1 magenta,force,454.0,nm,-19.3,nN,+-3 nN
+S8,curve 2 blue,force,456.0,nm,-18.0,nN,+-3 nN
+S8,curve 1 magenta,force,456.0,nm,-21.7,nN,+-3 nN
+S8,curve 2 blue,force,458.0,nm,-18.0,nN,+-3 nN
+S8,curve 1 magenta,force,458.0,nm,-21.6,nN,+-3 nN
+S8,curve 2 blue,force,460.0,nm,-13.0,nN,+-3 nN
+S8,curve 2 red,force,460.0,nm,-20.4,nN,+-3 nN
+S8,curve 1 magenta,force,460.0,nm,-20.1,nN,+-3 nN
+S8,curve 1 magenta,force,462.0,nm,-25.4,nN,+-3 nN
+S8,curve 2 red,force,464.0,nm,-14.1,nN,+-3 nN
+S8,curve 1 magenta,force,464.0,nm,-26.7,nN,+-3 nN
+S8,curve 2 red,force,466.0,nm,-14.2,nN,+-3 nN
+S8,curve 1 magenta,force,466.0,nm,-18.4,nN,+-3 nN
+S8,curve 2 red,force,468.0,nm,-9.3,nN,+-3 nN
+S8,curve 1 magenta,force,468.0,nm,-29.3,nN,+-3 nN
+S8,curve 2 red,force,470.0,nm,-9.3,nN,+-3 nN
+S8,curve 1 magenta,force,470.0,nm,-31.5,nN,+-3 nN
+S8,curve 1 magenta,force,472.0,nm,-29.1,nN,+-3 nN
+S8,curve 2 blue,force,474.0,nm,1.9,nN,+-3 nN
+S8,curve 2 red,force,474.0,nm,-4.5,nN,+-3 nN
+S8,curve 2 red,force,476.0,nm,-4.3,nN,+-3 nN
+S8,curve 1 magenta,force,476.0,nm,-35.2,nN,+-3 nN
+S8,curve 1 magenta,force,479.0,nm,-36.5,nN,+-3 nN
+S8,curve 2 blue,force,481.0,nm,4.7,nN,+-3 nN
+S8,curve 1 magenta,force,481.0,nm,-39.1,nN,+-3 nN
+S8,curve 2 blue,force,483.0,nm,5.6,nN,+-3 nN
+S8,curve 1 magenta,force,483.0,nm,-40.2,nN,+-3 nN
+S8,curve 2 blue,force,485.0,nm,11.8,nN,+-3 nN
+S8,curve 2 red,force,485.0,nm,4.3,nN,+-3 nN
+S8,curve 1 magenta,force,485.0,nm,-38.9,nN,+-3 nN
+S8,curve 2 blue,force,487.0,nm,11.8,nN,+-3 nN
+S8,curve 2 red,force,487.0,nm,4.3,nN,+-3 nN
+S8,curve 1 green,force,487.0,nm,-45.2,nN,+-3 nN
+S8,curve 1 magenta,force,487.0,nm,-38.8,nN,+-3 nN
+S8,curve 1 green,force,489.0,nm,-45.2,nN,+-3 nN
+S8,curve 1 magenta,force,489.0,nm,-15.4,nN,+-3 nN
+S8,curve 2 blue,force,491.0,nm,14.3,nN,+-3 nN
+S8,curve 2 red,force,491.0,nm,10.6,nN,+-3 nN
+S8,curve 2 red,force,493.0,nm,15.1,nN,+-3 nN
+S8,curve 1 magenta,force,493.0,nm,-44.1,nN,+-3 nN
+S8,curve 1 magenta,force,495.0,nm,-45.3,nN,+-3 nN
+S8,curve 2 red,force,497.0,nm,18.0,nN,+-3 nN
+S8,curve 1 magenta,force,497.0,nm,-48.9,nN,+-3 nN
+S8,curve 2 blue,force,499.0,nm,24.2,nN,+-3 nN
+S8,curve 2 red,force,499.0,nm,18.0,nN,+-3 nN
+S8,curve 1 magenta,force,499.0,nm,-34.3,nN,+-3 nN
+S8,curve 1 magenta,force,501.0,nm,-32.6,nN,+-3 nN
+S8,curve 2 blue,force,503.0,nm,29.1,nN,+-3 nN
+S8,curve 2 red,force,503.0,nm,21.7,nN,+-3 nN
+S8,curve 1 magenta,force,503.0,nm,-29.5,nN,+-3 nN
+S8,curve 1 magenta,force,505.0,nm,-31.0,nN,+-3 nN
+S8,curve 2 blue,force,507.0,nm,34.1,nN,+-3 nN
+S8,curve 2 red,force,507.0,nm,26.6,nN,+-3 nN
+S8,curve 1 green,force,507.0,nm,-55.1,nN,+-3 nN
+S8,curve 1 magenta,force,507.0,nm,-10.5,nN,+-3 nN
+S8,curve 2 red,force,510.0,nm,31.6,nN,+-3 nN
+S8,curve 1 green,force,510.0,nm,-54.2,nN,+-3 nN
+S8,curve 1 magenta,force,510.0,nm,-47.7,nN,+-3 nN
+S8,curve 2 red,force,514.0,nm,36.7,nN,+-3 nN
+S8,curve 1 magenta,force,514.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,516.0,nm,37.6,nN,+-3 nN
+S8,curve 1 magenta,force,516.0,nm,-53.8,nN,+-3 nN
+S8,curve 2 red,force,518.0,nm,40.4,nN,+-3 nN
+S8,curve 1 green,force,518.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,518.0,nm,-53.7,nN,+-3 nN
+S8,curve 2 red,force,520.0,nm,41.5,nN,+-3 nN
+S8,curve 1 green,force,520.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,520.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,522.0,nm,41.5,nN,+-3 nN
+S8,curve 1 green,force,522.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,522.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,524.0,nm,45.3,nN,+-3 nN
+S8,curve 1 green,force,524.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,524.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,526.0,nm,51.4,nN,+-3 nN
+S8,curve 2 red,force,526.0,nm,45.1,nN,+-3 nN
+S8,curve 1 green,force,526.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,526.0,nm,-24.2,nN,+-3 nN
+S8,curve 2 blue,force,528.0,nm,54.9,nN,+-3 nN
+S8,curve 2 red,force,528.0,nm,50.3,nN,+-3 nN
+S8,curve 1 green,force,528.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,528.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,530.0,nm,55.0,nN,+-3 nN
+S8,curve 2 red,force,530.0,nm,51.4,nN,+-3 nN
+S8,curve 1 green,force,530.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,530.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,532.0,nm,60.2,nN,+-3 nN
+S8,curve 1 green,force,532.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,532.0,nm,-55.1,nN,+-3 nN
+S8,curve 2 blue,force,534.0,nm,60.1,nN,+-3 nN
+S8,curve 2 red,force,534.0,nm,53.9,nN,+-3 nN
+S8,curve 1 magenta,force,534.0,nm,-30.0,nN,+-3 nN
+S8,curve 2 red,force,536.0,nm,53.9,nN,+-3 nN
+S8,curve 1 magenta,force,536.0,nm,-57.6,nN,+-3 nN
+S8,curve 2 red,force,539.0,nm,60.1,nN,+-3 nN
+S8,curve 1 magenta,force,539.0,nm,-53.9,nN,+-3 nN
+S8,curve 2 red,force,541.0,nm,61.3,nN,+-3 nN
+S8,curve 1 magenta,force,541.0,nm,-54.0,nN,+-3 nN
+S8,curve 2 red,force,543.0,nm,64.0,nN,+-3 nN
+S8,curve 1 magenta,force,543.0,nm,-54.0,nN,+-3 nN
+S8,curve 2 red,force,545.0,nm,65.1,nN,+-3 nN
+S8,curve 1 magenta,force,545.0,nm,-53.8,nN,+-3 nN
+S8,curve 2 red,force,547.0,nm,69.9,nN,+-3 nN
+S8,curve 1 green,force,547.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,547.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,549.0,nm,69.8,nN,+-3 nN
+S8,curve 1 green,force,549.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,549.0,nm,-53.5,nN,+-3 nN
+S8,curve 2 red,force,551.0,nm,68.8,nN,+-3 nN
+S8,curve 1 green,force,551.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,551.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,553.0,nm,71.3,nN,+-3 nN
+S8,curve 1 green,force,553.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,553.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,555.0,nm,73.5,nN,+-3 nN
+S8,curve 1 green,force,555.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,555.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,557.0,nm,73.6,nN,+-3 nN
+S8,curve 1 green,force,557.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,557.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 red,force,559.0,nm,72.6,nN,+-3 nN
+S8,curve 1 green,force,559.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,559.0,nm,-52.7,nN,+-3 nN
+S8,curve 2 red,force,561.0,nm,73.5,nN,+-3 nN
+S8,curve 1 green,force,561.0,nm,-60.1,nN,+-3 nN
+S8,curve 1 magenta,force,561.0,nm,-53.7,nN,+-3 nN
+S8,curve 2 red,force,563.0,nm,74.8,nN,+-3 nN
+S8,curve 1 magenta,force,563.0,nm,-53.6,nN,+-3 nN
+S8,curve 2 blue,force,565.0,nm,72.4,nN,+-3 nN
+S8,curve 2 red,force,565.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,565.0,nm,-55.1,nN,+-3 nN
+S8,curve 1 magenta,force,565.0,nm,-11.7,nN,+-3 nN
+S8,curve 2 blue,force,567.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,567.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,567.0,nm,-54.3,nN,+-3 nN
+S8,curve 2 blue,force,570.0,nm,72.3,nN,+-3 nN
+S8,curve 2 red,force,570.0,nm,78.7,nN,+-3 nN
+S8,curve 1 green,force,570.0,nm,-55.1,nN,+-3 nN
+S8,curve 1 magenta,force,570.0,nm,-6.9,nN,+-3 nN
+S8,curve 2,retrace minimum near contact,,,67,nN,+-3
+S8,curve 2,trace minus retrace at that minimum,,,10-21,nN,range over the flat minimum
+S8,curve 2,highest force,,,420,nN,+-5
+S8,curve 1,retrace minimum near contact,,,-55,nN,+-3
+S8,curve 1,trace minus retrace at that minimum,,,8-14,nN,range over the flat minimum
+S8,curve 1,highest force,,,270,nN,+-5
+S8,adhesion map,colour bar lower end,,,-24.7,nN,printed
+S8,adhesion map,colour bar upper end,,,158.0,nN,printed

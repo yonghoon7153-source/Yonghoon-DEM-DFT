@@ -1,0 +1,390 @@
+# Dawson 2019 Chem. Mater. 31 5296 - digitized. Fig. 4, S4, S6 = vector coordinates; Fig. 1, 3, 5, 6, S1, S2, S3 = embedded rasters with axis ticks
+# checks: 400 K bulk 3.40e-4 / 9.17e-5 vs printed 3.42e-4 / 9.18e-5; 800 K 2.16 nm3 3.39e-2 / 6.20e-3 vs printed 3.38e-2 / 6.20e-3; Fig. 4 = means of Tables S6, S7
+# Na3PO4 poly 2.16 nm3 at 400 K lies below the axis of Fig. 3b and S3b (printed 2.24e-5 = log10 -4.65)
+figure,panel,series,x_name,x,y_name,y,y_err,how
+Fig. 1,,Na3PS4 bulk 10% Na vacancy,T (K),400,log10 sigma (S/cm),-3.469,0.01,raster; same points as Fig. 3 bulk
+Fig. 1,,Na3PS4 bulk 10% Na vacancy,T (K),500,log10 sigma (S/cm),-3.134,0.01,raster; same points as Fig. 3 bulk
+Fig. 1,,Na3PS4 bulk 10% Na vacancy,T (K),800,log10 sigma (S/cm),-1.713,0.01,raster; same points as Fig. 3 bulk
+Fig. 1,,Na3PO4 bulk 10% Na vacancy,T (K),400,log10 sigma (S/cm),-4.036,0.01,raster; same points as Fig. 3 bulk
+Fig. 1,,Na3PO4 bulk 10% Na vacancy,T (K),700,log10 sigma (S/cm),-2.343,0.01,raster; same points as Fig. 3 bulk
+Fig. 3,a,Na3PS4 bulk 10% Na vacancy,T (K),800,log10 sigma (S/cm),-1.705,0.02,raster template
+Fig. 3,a,Na3PS4 poly 108 nm3,T (K),800,log10 sigma (S/cm),-1.546,0.02,raster template
+Fig. 3,a,Na3PS4 poly 21.6 nm3,T (K),800,log10 sigma (S/cm),-1.555,0.02,raster template
+Fig. 3,a,Na3PS4 poly 2.16 nm3,T (K),800,log10 sigma (S/cm),-1.47,0.02,raster template
+Fig. 3,a,Na3PS4 bulk 10% Na vacancy,T (K),700,log10 sigma (S/cm),-2.245,0.02,raster template
+Fig. 3,a,Na3PS4 poly 108 nm3,T (K),700,log10 sigma (S/cm),-1.966,0.02,raster template
+Fig. 3,a,Na3PS4 poly 21.6 nm3,T (K),700,log10 sigma (S/cm),-1.982,0.02,raster template
+Fig. 3,a,Na3PS4 poly 2.16 nm3,T (K),700,log10 sigma (S/cm),-1.902,0.02,raster template
+Fig. 3,a,Na3PS4 bulk 10% Na vacancy,T (K),600,log10 sigma (S/cm),-2.645,0.02,raster template
+Fig. 3,a,Na3PS4 poly 108 nm3,T (K),600,log10 sigma (S/cm),-2.416,0.02,raster template
+Fig. 3,a,Na3PS4 poly 21.6 nm3,T (K),600,log10 sigma (S/cm),-2.506,0.02,raster template
+Fig. 3,a,Na3PS4 poly 2.16 nm3,T (K),600,log10 sigma (S/cm),-2.241,0.02,raster template
+Fig. 3,a,Na3PS4 bulk 10% Na vacancy,T (K),500,log10 sigma (S/cm),-3.132,0.02,raster template
+Fig. 3,a,Na3PS4 poly 108 nm3,T (K),500,log10 sigma (S/cm),-2.965,0.02,raster template
+Fig. 3,a,Na3PS4 poly 21.6 nm3,T (K),500,log10 sigma (S/cm),-3.0,0.02,raster template
+Fig. 3,a,Na3PS4 poly 2.16 nm3,T (K),500,log10 sigma (S/cm),-2.824,0.02,raster template
+Fig. 3,a,Na3PS4 bulk 10% Na vacancy,T (K),400,log10 sigma (S/cm),-3.468,0.02,raster template
+Fig. 3,a,Na3PS4 poly 108 nm3,T (K),400,log10 sigma (S/cm),-3.416,0.02,raster template
+Fig. 3,a,Na3PS4 poly 21.6 nm3,T (K),400,log10 sigma (S/cm),-3.405,0.02,raster template
+Fig. 3,a,Na3PS4 poly 2.16 nm3,T (K),400,log10 sigma (S/cm),-3.21,0.02,raster template
+Fig. 3,b,Na3PO4 bulk 10% Na vacancy,T (K),800,log10 sigma (S/cm),-1.799,0.02,raster template
+Fig. 3,b,Na3PO4 poly 108 nm3,T (K),800,log10 sigma (S/cm),-2.022,0.02,raster template
+Fig. 3,b,Na3PO4 poly 21.6 nm3,T (K),800,log10 sigma (S/cm),-1.954,0.02,raster template
+Fig. 3,b,Na3PO4 poly 2.16 nm3,T (K),800,log10 sigma (S/cm),-2.208,0.02,raster template
+Fig. 3,b,Na3PO4 bulk 10% Na vacancy,T (K),700,log10 sigma (S/cm),-2.343,0.02,raster template
+Fig. 3,b,Na3PO4 poly 108 nm3,T (K),700,log10 sigma (S/cm),-2.562,0.02,raster template
+Fig. 3,b,Na3PO4 poly 21.6 nm3,T (K),700,log10 sigma (S/cm),-2.489,0.02,raster template
+Fig. 3,b,Na3PO4 poly 2.16 nm3,T (K),700,log10 sigma (S/cm),-2.598,0.02,raster template
+Fig. 3,b,Na3PO4 bulk 10% Na vacancy,T (K),600,log10 sigma (S/cm),-2.678,0.02,raster template
+Fig. 3,b,Na3PO4 poly 108 nm3,T (K),600,log10 sigma (S/cm),-3.288,0.02,raster template
+Fig. 3,b,Na3PO4 poly 21.6 nm3,T (K),600,log10 sigma (S/cm),-3.024,0.02,raster template
+Fig. 3,b,Na3PO4 poly 2.16 nm3,T (K),600,log10 sigma (S/cm),-3.223,0.02,raster template
+Fig. 3,b,Na3PO4 bulk 10% Na vacancy,T (K),500,log10 sigma (S/cm),-3.309,0.02,raster template
+Fig. 3,b,Na3PO4 poly 108 nm3,T (K),500,log10 sigma (S/cm),-3.713,0.02,raster template
+Fig. 3,b,Na3PO4 poly 21.6 nm3,T (K),500,log10 sigma (S/cm),-3.558,0.02,raster template
+Fig. 3,b,Na3PO4 poly 2.16 nm3,T (K),500,log10 sigma (S/cm),-3.638,0.02,raster template
+Fig. 3,b,Na3PO4 bulk 10% Na vacancy,T (K),400,log10 sigma (S/cm),-4.037,0.02,raster template
+Fig. 3,b,Na3PO4 poly 108 nm3,T (K),400,log10 sigma (S/cm),-4.268,0.02,raster template
+Fig. 3,b,Na3PO4 poly 21.6 nm3,T (K),400,log10 sigma (S/cm),-4.297,0.02,raster template
+Fig. S3,a,Na3PS4 poly 43.2 nm3,T (K),400,log10 sigma (S/cm),-3.44,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 43.2 nm3,T (K),500,log10 sigma (S/cm),-3.08,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 43.2 nm3,T (K),600,log10 sigma (S/cm),-2.51,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 43.2 nm3,T (K),700,log10 sigma (S/cm),-2.02,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 43.2 nm3,T (K),800,log10 sigma (S/cm),-1.6,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 10.8 nm3,T (K),400,log10 sigma (S/cm),-3.29,0.03,raster by eye at 3x
+Fig. S3,a,Na3PS4 poly 10.8 nm3,T (K),600,log10 sigma (S/cm),-2.42,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 43.2 nm3,T (K),400,log10 sigma (S/cm),-4.275,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 43.2 nm3,T (K),500,log10 sigma (S/cm),-3.7,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 43.2 nm3,T (K),600,log10 sigma (S/cm),-3.145,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 43.2 nm3,T (K),700,log10 sigma (S/cm),-2.55,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 43.2 nm3,T (K),800,log10 sigma (S/cm),-1.94,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 10.8 nm3,T (K),400,log10 sigma (S/cm),-4.355,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 10.8 nm3,T (K),500,log10 sigma (S/cm),-3.51,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 10.8 nm3,T (K),600,log10 sigma (S/cm),-3.07,0.03,raster by eye at 3x
+Fig. S3,b,Na3PO4 poly 10.8 nm3,T (K),800,log10 sigma (S/cm),-1.93,0.03,raster by eye at 3x
+Fig. 4,,Na3PS4,grain volume (nm3),2.16,Ea (eV),0.275,0.0005,vector
+Fig. 4,,Na3PS4,grain volume (nm3),10.8,Ea (eV),0.274,0.0005,vector
+Fig. 4,,Na3PS4,grain volume (nm3),21.6,Ea (eV),0.291,0.0005,vector
+Fig. 4,,Na3PS4,grain volume (nm3),43.2,Ea (eV),0.293,0.0005,vector
+Fig. 4,,Na3PS4,grain volume (nm3),108,Ea (eV),0.295,0.0005,vector
+Fig. 4,,Na3PO4,grain volume (nm3),2.16,Ea (eV),0.384,0.0005,vector
+Fig. 4,,Na3PO4,grain volume (nm3),10.8,Ea (eV),0.372,0.0005,vector
+Fig. 4,,Na3PO4,grain volume (nm3),21.6,Ea (eV),0.364,0.0005,vector
+Fig. 4,,Na3PO4,grain volume (nm3),43.2,Ea (eV),0.36,0.0005,vector
+Fig. 4,,Na3PO4,grain volume (nm3),108,Ea (eV),0.353,0.0005,vector
+Fig. 4,,Na3PS4 bulk line,,,Ea (eV),0.269,0.0005,vector
+Fig. 4,,Na3PO4 bulk line,,,Ea (eV),0.341,0.0005,vector
+Fig. S4,a,Na3PS4 bulk,T (K),400,log10 sigma (S/cm),-3.462,0.01,vector
+Fig. S4,a,Na3PS4 bulk,T (K),500,log10 sigma (S/cm),-3.131,0.01,vector
+Fig. S4,a,Na3PS4 bulk,T (K),600,log10 sigma (S/cm),-2.644,0.01,vector
+Fig. S4,a,Na3PS4 bulk,T (K),700,log10 sigma (S/cm),-2.245,0.01,vector
+Fig. S4,a,Na3PS4 bulk,T (K),800,log10 sigma (S/cm),-1.703,0.01,vector
+Fig. S4,a,Na3PS4 poly 976.56 nm3,T (K),400,log10 sigma (S/cm),-3.333,0.01,vector
+Fig. S4,a,Na3PS4 poly 976.56 nm3,T (K),600,log10 sigma (S/cm),-2.231,0.01,vector
+Fig. S4,a,Na3PS4 poly 976.56 nm3,T (K),800,log10 sigma (S/cm),-1.625,0.01,vector
+Fig. S4,a,Na3PS4 poly 195.31 nm3,T (K),400,log10 sigma (S/cm),-3.241,0.01,vector
+Fig. S4,a,Na3PS4 poly 195.31 nm3,T (K),600,log10 sigma (S/cm),-2.249,0.01,vector
+Fig. S4,a,Na3PS4 poly 195.31 nm3,T (K),800,log10 sigma (S/cm),-1.478,0.01,vector
+Fig. S4,a,Na3PS4 poly 19.53 nm3,T (K),400,log10 sigma (S/cm),-3.218,0.01,vector
+Fig. S4,a,Na3PS4 poly 19.53 nm3,T (K),600,log10 sigma (S/cm),-2.24,0.01,vector
+Fig. S4,a,Na3PS4 poly 19.53 nm3,T (K),800,log10 sigma (S/cm),-1.404,0.01,vector
+Fig. S4,b,Na3PO4 bulk,T (K),400,log10 sigma (S/cm),-4.036,0.01,vector
+Fig. S4,b,Na3PO4 bulk,T (K),500,log10 sigma (S/cm),-3.306,0.01,vector
+Fig. S4,b,Na3PO4 bulk,T (K),600,log10 sigma (S/cm),-2.677,0.01,vector
+Fig. S4,b,Na3PO4 bulk,T (K),700,log10 sigma (S/cm),-2.341,0.01,vector
+Fig. S4,b,Na3PO4 bulk,T (K),800,log10 sigma (S/cm),-1.799,0.01,vector
+Fig. S4,b,Na3PO4 poly 976.56 nm3,T (K),400,log10 sigma (S/cm),-4.142,0.01,vector
+Fig. S4,b,Na3PO4 poly 976.56 nm3,T (K),600,log10 sigma (S/cm),-3.145,0.01,vector
+Fig. S4,b,Na3PO4 poly 976.56 nm3,T (K),800,log10 sigma (S/cm),-1.882,0.01,vector
+Fig. S4,b,Na3PO4 poly 195.31 nm3,T (K),400,log10 sigma (S/cm),-4.252,0.01,vector
+Fig. S4,b,Na3PO4 poly 195.31 nm3,T (K),600,log10 sigma (S/cm),-3.191,0.01,vector
+Fig. S4,b,Na3PO4 poly 195.31 nm3,T (K),800,log10 sigma (S/cm),-1.786,0.01,vector
+Fig. S4,b,Na3PO4 poly 19.53 nm3,T (K),400,log10 sigma (S/cm),-4.417,0.01,vector
+Fig. S4,b,Na3PO4 poly 19.53 nm3,T (K),600,log10 sigma (S/cm),-2.883,0.01,vector
+Fig. S4,b,Na3PO4 poly 19.53 nm3,T (K),800,log10 sigma (S/cm),-1.763,0.01,vector
+Fig. S6,,Na3PO4 bulk 3% Na vacancy,T (K),400,log10 sigma (S/cm),-4.233,0.01,vector
+Fig. S6,,Na3PO4 bulk 3% Na vacancy,T (K),600,log10 sigma (S/cm),-3.045,0.01,vector
+Fig. S6,,Na3PO4 bulk 3% Na vacancy,T (K),800,log10 sigma (S/cm),-1.822,0.01,vector
+Fig. S6,,Na3PS4 bulk 3% Na vacancy,T (K),400,log10 sigma (S/cm),-3.619,0.01,vector
+Fig. S6,,Na3PS4 bulk 3% Na vacancy,T (K),600,log10 sigma (S/cm),-2.741,0.01,vector
+Fig. S6,,Na3PS4 bulk 3% Na vacancy,T (K),800,log10 sigma (S/cm),-1.678,0.01,vector
+Fig. 5,Na-Na Na3PS4,bulk,first peak r (A),3.35,g(r),1.71,0.03,raster by eye
+Fig. 5,Na-Na Na3PS4,108,first peak r (A),3.24,g(r),1.95,0.02,raster
+Fig. 5,Na-Na Na3PS4,2.16,first peak r (A),3.26,g(r),1.99,0.02,raster
+Fig. 5,Na-Na Na3PO4,bulk,first peak r (A),3.11,g(r),1.87,0.03,raster by eye
+Fig. 5,Na-Na Na3PO4,108,first peak r (A),3.02,g(r),1.86,0.02,raster
+Fig. 5,Na-Na Na3PO4,2.16,first peak r (A),2.95,g(r),1.98,0.02,raster
+Fig. 5,Na-P Na3PS4,bulk,first peak r (A),4.06,g(r),5.21,0.03,raster by eye
+Fig. 5,Na-P Na3PS4,108,first peak r (A),4.08,g(r),4.34,0.02,raster
+Fig. 5,Na-P Na3PS4,2.16,first peak r (A),4.1,g(r),4.4,0.02,raster
+Fig. 5,Na-P Na3PO4,bulk,first peak r (A),3.47,g(r),4.39,0.03,raster by eye
+Fig. 5,Na-P Na3PO4,108,first peak r (A),3.41,g(r),3.6,0.02,raster
+Fig. 5,Na-P Na3PO4,2.16,first peak r (A),3.21,g(r),3.45,0.02,raster
+Fig. 5,Na-S Na3PS4,bulk,first peak r (A),2.45,g(r),4.07,0.03,raster by eye
+Fig. 5,Na-S Na3PS4,108,first peak r (A),2.45,g(r),3.93,0.03,raster by eye
+Fig. 5,Na-S Na3PS4,2.16,first peak r (A),2.45,g(r),3.93,0.02,raster
+Fig. 5,Na-O Na3PO4,bulk,first peak r (A),2.35,g(r),4.9,0.02,raster
+Fig. 5,Na-O Na3PO4,108,first peak r (A),2.35,g(r),4.85,0.02,raster
+Fig. 5,Na-O Na3PO4,2.16,first peak r (A),2.35,g(r),4.71,0.02,raster
+Fig. 6,Na-Na Na3PS4,bulk,r (A),3.5,n(r),2.13,0.07,raster
+Fig. 6,Na-Na Na3PS4,bulk,r (A),4.0,n(r),3.87,0.07,raster
+Fig. 6,Na-Na Na3PS4,bulk,r (A),4.5,n(r),5.21,0.07,raster
+Fig. 6,Na-Na Na3PS4,bulk,r (A),4.95,n(r),6.31,0.07,raster
+Fig. 6,Na-Na Na3PS4,108,r (A),3.5,n(r),2.96,0.07,raster
+Fig. 6,Na-Na Na3PS4,108,r (A),4.0,n(r),4.92,0.07,raster
+Fig. 6,Na-Na Na3PS4,108,r (A),4.5,n(r),6.43,0.07,raster
+Fig. 6,Na-Na Na3PS4,108,r (A),4.95,n(r),7.83,0.07,raster
+Fig. 6,Na-Na Na3PS4,2.16,r (A),3.5,n(r),2.77,0.07,raster
+Fig. 6,Na-Na Na3PS4,2.16,r (A),4.0,n(r),4.63,0.07,raster
+Fig. 6,Na-Na Na3PS4,2.16,r (A),4.5,n(r),6.04,0.07,raster
+Fig. 6,Na-Na Na3PS4,2.16,r (A),4.95,n(r),7.36,0.07,raster
+Fig. 6,Na-Na Na3PO4,bulk,r (A),3.5,n(r),4.49,0.07,raster
+Fig. 6,Na-Na Na3PO4,bulk,r (A),4.0,n(r),6.69,0.07,raster
+Fig. 6,Na-Na Na3PO4,bulk,r (A),4.5,n(r),8.43,0.07,raster
+Fig. 6,Na-Na Na3PO4,bulk,r (A),4.95,n(r),10.7,0.07,raster
+Fig. 6,Na-Na Na3PO4,108,r (A),3.5,n(r),5.11,0.07,raster
+Fig. 6,Na-Na Na3PO4,108,r (A),4.0,n(r),7.26,0.07,raster
+Fig. 6,Na-Na Na3PO4,108,r (A),4.5,n(r),9.6,0.07,raster
+Fig. 6,Na-Na Na3PO4,108,r (A),4.95,n(r),12.4,0.07,raster
+Fig. 6,Na-Na Na3PO4,2.16,r (A),3.5,n(r),5.49,0.07,raster
+Fig. 6,Na-Na Na3PO4,2.16,r (A),4.0,n(r),7.6,0.07,raster
+Fig. 6,Na-Na Na3PO4,2.16,r (A),4.5,n(r),10.37,0.07,raster
+Fig. 6,Na-Na Na3PO4,2.16,r (A),4.95,n(r),13.45,0.07,raster
+Fig. 6,Na-P Na3PS4,bulk,r (A),4.0,n(r),1.28,0.02,raster
+Fig. 6,Na-P Na3PS4,bulk,r (A),4.5,n(r),3.48,0.02,raster
+Fig. 6,Na-P Na3PS4,bulk,r (A),4.95,n(r),4.0,0.02,raster
+Fig. 6,Na-P Na3PS4,108,r (A),4.0,n(r),1.21,0.02,raster
+Fig. 6,Na-P Na3PS4,108,r (A),4.5,n(r),3.05,0.02,raster
+Fig. 6,Na-P Na3PS4,108,r (A),4.95,n(r),3.59,0.02,raster
+Fig. 6,Na-P Na3PS4,2.16,r (A),4.0,n(r),1.04,0.02,raster
+Fig. 6,Na-P Na3PS4,2.16,r (A),4.5,n(r),2.95,0.02,raster
+Fig. 6,Na-P Na3PS4,2.16,r (A),4.95,n(r),3.51,0.02,raster
+Fig. 6,Na-P Na3PO4,bulk,r (A),3.5,n(r),2.58,0.02,raster
+Fig. 6,Na-P Na3PO4,bulk,r (A),4.0,n(r),4.02,0.02,raster
+Fig. 6,Na-P Na3PO4,bulk,r (A),4.5,n(r),4.31,0.02,raster
+Fig. 6,Na-P Na3PO4,bulk,r (A),4.95,n(r),4.68,0.02,raster
+Fig. 6,Na-P Na3PO4,108,r (A),3.5,n(r),2.44,0.02,raster
+Fig. 6,Na-P Na3PO4,108,r (A),4.0,n(r),3.81,0.02,raster
+Fig. 6,Na-P Na3PO4,108,r (A),4.5,n(r),4.15,0.02,raster
+Fig. 6,Na-P Na3PO4,108,r (A),4.95,n(r),4.62,0.02,raster
+Fig. 6,Na-P Na3PO4,2.16,r (A),3.5,n(r),2.32,0.02,raster
+Fig. 6,Na-P Na3PO4,2.16,r (A),4.0,n(r),3.57,0.02,raster
+Fig. 6,Na-P Na3PO4,2.16,r (A),4.5,n(r),3.99,0.02,raster
+Fig. 6,Na-P Na3PO4,2.16,r (A),4.95,n(r),4.59,0.02,raster
+Fig. 6,Na-S Na3PS4,bulk,r (A),3.5,n(r),3.87,0.12,raster
+Fig. 6,Na-S Na3PS4,bulk,r (A),4.0,n(r),4.9,0.12,raster
+Fig. 6,Na-S Na3PS4,bulk,r (A),4.5,n(r),7.5,0.12,raster
+Fig. 6,Na-S Na3PS4,bulk,r (A),4.95,n(r),10.81,0.12,raster
+Fig. 6,Na-S Na3PS4,108,r (A),3.5,n(r),3.75,0.12,raster
+Fig. 6,Na-S Na3PS4,108,r (A),4.0,n(r),4.78,0.12,raster
+Fig. 6,Na-S Na3PS4,108,r (A),4.5,n(r),7.18,0.12,raster
+Fig. 6,Na-S Na3PS4,108,r (A),4.95,n(r),10.45,0.12,raster
+Fig. 6,Na-S Na3PS4,2.16,r (A),3.5,n(r),3.91,0.12,raster
+Fig. 6,Na-S Na3PS4,2.16,r (A),4.0,n(r),5.02,0.12,raster
+Fig. 6,Na-S Na3PS4,2.16,r (A),4.5,n(r),7.54,0.12,raster
+Fig. 6,Na-S Na3PS4,2.16,r (A),4.95,n(r),10.85,0.12,raster
+Fig. 6,Na-O Na3PO4,bulk,r (A),3.5,n(r),6.3,0.12,raster
+Fig. 6,Na-O Na3PO4,bulk,r (A),4.5,n(r),15.51,0.12,raster
+Fig. 6,Na-O Na3PO4,bulk,r (A),4.95,n(r),20.33,0.12,raster
+Fig. 6,Na-O Na3PO4,108,r (A),3.5,n(r),6.42,0.12,raster
+Fig. 6,Na-O Na3PO4,108,r (A),4.0,n(r),9.97,0.12,raster
+Fig. 6,Na-O Na3PO4,108,r (A),4.5,n(r),15.71,0.12,raster
+Fig. 6,Na-O Na3PO4,108,r (A),4.95,n(r),20.97,0.12,raster
+Fig. 6,Na-O Na3PO4,2.16,r (A),3.5,n(r),6.58,0.12,raster
+Fig. 6,Na-O Na3PO4,2.16,r (A),4.0,n(r),9.81,0.12,raster
+Fig. 6,Na-O Na3PO4,2.16,r (A),4.5,n(r),15.91,0.12,raster
+Fig. 6,Na-O Na3PO4,2.16,r (A),4.95,n(r),21.49,0.12,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),2,MSD (A^2),5.54,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),3,MSD (A^2),6.65,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),4,MSD (A^2),6.65,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),5,MSD (A^2),7.02,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),6,MSD (A^2),7.02,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),7,MSD (A^2),7.76,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),8,MSD (A^2),8.13,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),9,MSD (A^2),8.13,1.11,raster
+Fig. S1,a,Na3PS4 bulk 400 K,t (ns),9.75,MSD (A^2),8.13,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),1,MSD (A^2),6.65,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),2,MSD (A^2),9.24,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),3,MSD (A^2),9.98,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),4,MSD (A^2),9.98,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),5,MSD (A^2),11.09,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),6,MSD (A^2),11.09,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),7,MSD (A^2),12.19,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),8,MSD (A^2),12.93,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),9,MSD (A^2),13.67,1.11,raster
+Fig. S1,a,Na3PS4 bulk 500 K,t (ns),9.75,MSD (A^2),14.41,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),1,MSD (A^2),11.09,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),2,MSD (A^2),14.41,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),3,MSD (A^2),17.0,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),4,MSD (A^2),19.58,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),5,MSD (A^2),21.8,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),6,MSD (A^2),24.76,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),7,MSD (A^2),26.97,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),8,MSD (A^2),29.19,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),9,MSD (A^2),31.78,1.11,raster
+Fig. S1,a,Na3PS4 bulk 600 K,t (ns),9.75,MSD (A^2),32.89,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),1,MSD (A^2),23.28,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),2,MSD (A^2),35.1,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),3,MSD (A^2),45.45,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),4,MSD (A^2),55.8,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),5,MSD (A^2),63.19,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),6,MSD (A^2),70.95,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),7,MSD (A^2),79.08,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),8,MSD (A^2),87.21,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),9,MSD (A^2),94.23,1.11,raster
+Fig. S1,a,Na3PS4 bulk 700 K,t (ns),9.75,MSD (A^2),101.25,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),1,MSD (A^2),48.04,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),2,MSD (A^2),82.4,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),3,MSD (A^2),110.85,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),4,MSD (A^2),138.94,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),5,MSD (A^2),165.91,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),6,MSD (A^2),196.95,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),7,MSD (A^2),227.62,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),8,MSD (A^2),254.23,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),9,MSD (A^2),279.72,1.11,raster
+Fig. S1,a,Na3PS4 bulk 800 K,t (ns),9.75,MSD (A^2),298.2,1.11,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),4,MSD (A^2),2.08,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),5,MSD (A^2),2.08,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),6,MSD (A^2),2.6,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),7,MSD (A^2),2.6,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),8,MSD (A^2),2.6,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),9,MSD (A^2),2.94,0.52,raster
+Fig. S1,b,Na3PO4 bulk 400 K,t (ns),9.75,MSD (A^2),2.77,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),1,MSD (A^2),2.25,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),2,MSD (A^2),3.12,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),3,MSD (A^2),3.29,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),4,MSD (A^2),3.81,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),5,MSD (A^2),3.64,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),6,MSD (A^2),4.33,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),7,MSD (A^2),4.33,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),8,MSD (A^2),4.33,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),9,MSD (A^2),4.68,0.52,raster
+Fig. S1,b,Na3PO4 bulk 500 K,t (ns),9.75,MSD (A^2),4.68,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),1,MSD (A^2),3.64,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),2,MSD (A^2),4.68,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),3,MSD (A^2),5.2,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),4,MSD (A^2),5.72,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),5,MSD (A^2),6.41,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),6,MSD (A^2),7.1,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),7,MSD (A^2),7.79,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),8,MSD (A^2),8.31,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),9,MSD (A^2),9.01,0.52,raster
+Fig. S1,b,Na3PO4 bulk 600 K,t (ns),9.75,MSD (A^2),9.18,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),1,MSD (A^2),8.31,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),2,MSD (A^2),11.43,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),3,MSD (A^2),15.76,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),4,MSD (A^2),19.4,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),5,MSD (A^2),23.04,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),6,MSD (A^2),26.15,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),7,MSD (A^2),29.45,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),8,MSD (A^2),32.91,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),9,MSD (A^2),35.85,0.52,raster
+Fig. S1,b,Na3PO4 bulk 700 K,t (ns),9.75,MSD (A^2),37.24,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),1,MSD (A^2),17.49,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),2,MSD (A^2),31.18,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),3,MSD (A^2),45.38,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),4,MSD (A^2),62.36,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),5,MSD (A^2),78.12,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),6,MSD (A^2),93.53,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),7,MSD (A^2),107.04,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),8,MSD (A^2),119.52,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),9,MSD (A^2),130.6,0.52,raster
+Fig. S1,b,Na3PO4 bulk 800 K,t (ns),9.75,MSD (A^2),139.78,0.52,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),1,MSD (A^2),6.47,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),4,MSD (A^2),11.01,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),5,MSD (A^2),11.65,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),6,MSD (A^2),14.24,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),7,MSD (A^2),14.24,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),8,MSD (A^2),14.24,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),9,MSD (A^2),14.24,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 400 K,t (ns),9.75,MSD (A^2),13.6,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),1,MSD (A^2),11.65,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),2,MSD (A^2),13.6,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),3,MSD (A^2),15.54,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),4,MSD (A^2),16.83,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),5,MSD (A^2),19.42,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),6,MSD (A^2),20.72,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),7,MSD (A^2),20.72,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),8,MSD (A^2),23.31,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),9,MSD (A^2),24.6,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 500 K,t (ns),9.75,MSD (A^2),25.9,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),1,MSD (A^2),22.66,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),2,MSD (A^2),29.13,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),3,MSD (A^2),35.61,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),4,MSD (A^2),41.43,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),5,MSD (A^2),46.61,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),6,MSD (A^2),53.09,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),7,MSD (A^2),59.56,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),8,MSD (A^2),64.74,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),9,MSD (A^2),71.21,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 600 K,t (ns),9.75,MSD (A^2),76.39,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),1,MSD (A^2),40.14,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),2,MSD (A^2),60.21,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),3,MSD (A^2),80.28,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),4,MSD (A^2),99.05,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),5,MSD (A^2),113.29,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),6,MSD (A^2),130.13,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),7,MSD (A^2),146.96,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),8,MSD (A^2),163.14,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),9,MSD (A^2),179.33,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 700 K,t (ns),9.75,MSD (A^2),191.63,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),1,MSD (A^2),80.92,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),2,MSD (A^2),131.42,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),3,MSD (A^2),185.8,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),4,MSD (A^2),237.6,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),5,MSD (A^2),294.57,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),6,MSD (A^2),344.42,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),7,MSD (A^2),389.73,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),8,MSD (A^2),446.06,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),9,MSD (A^2),495.91,1.94,raster
+Fig. S2,a,Na3PS4 poly 2.16 nm3 800 K,t (ns),9.75,MSD (A^2),535.4,1.94,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),1,MSD (A^2),2.77,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),2,MSD (A^2),2.96,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),3,MSD (A^2),2.96,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),4,MSD (A^2),3.14,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),5,MSD (A^2),3.51,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),6,MSD (A^2),3.51,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),7,MSD (A^2),3.79,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),8,MSD (A^2),3.88,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),9,MSD (A^2),4.07,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 400 K,t (ns),9.75,MSD (A^2),4.07,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),1,MSD (A^2),3.79,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),2,MSD (A^2),4.62,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),3,MSD (A^2),4.81,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),4,MSD (A^2),5.18,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),5,MSD (A^2),5.36,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),6,MSD (A^2),5.55,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),7,MSD (A^2),5.83,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),8,MSD (A^2),6.01,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),9,MSD (A^2),6.1,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 500 K,t (ns),9.75,MSD (A^2),6.1,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),1,MSD (A^2),4.9,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),2,MSD (A^2),6.01,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),3,MSD (A^2),6.84,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),4,MSD (A^2),7.58,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),5,MSD (A^2),7.95,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),6,MSD (A^2),8.23,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),7,MSD (A^2),8.51,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),8,MSD (A^2),8.69,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),9,MSD (A^2),9.25,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 600 K,t (ns),9.75,MSD (A^2),9.62,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),1,MSD (A^2),8.23,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),2,MSD (A^2),11.28,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),3,MSD (A^2),13.32,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),4,MSD (A^2),15.17,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),5,MSD (A^2),17.2,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),6,MSD (A^2),18.87,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),7,MSD (A^2),20.72,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),8,MSD (A^2),21.92,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),9,MSD (A^2),23.31,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 700 K,t (ns),9.75,MSD (A^2),24.32,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),1,MSD (A^2),16.92,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),2,MSD (A^2),26.17,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),3,MSD (A^2),32.65,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),4,MSD (A^2),39.21,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),5,MSD (A^2),45.41,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),6,MSD (A^2),51.98,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),7,MSD (A^2),57.25,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),8,MSD (A^2),62.98,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),9,MSD (A^2),68.81,0.28,raster
+Fig. S2,b,Na3PO4 poly 2.16 nm3 800 K,t (ns),9.75,MSD (A^2),72.69,0.28,raster

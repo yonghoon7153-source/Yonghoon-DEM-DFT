@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 510편 · 생성 2026-12-27
+> digest 512편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -81,7 +81,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (121편)
+## 접촉역학 · 소성 (DEM 이론) (122편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -116,6 +116,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `deng2021_mechanical_surface_energy_tester_bond_number` | A study of particle adhesion for cohesive powders using a novel mechanical surface energy tester — 분말 단층 (≤ 20 mg) 을 ⌀40 mm 원판에 뿌려 떨어뜨리고, 멈출 때의 감속도와 그때 떨어져 나간 질량 분율을 잰다 · "Bond 수"  | experiment (drop-impact detachment "mechanical surface energ | 2026-10-13 | 🖼 22 |
 | `devasconcelos2016_grid_indentation_nmc532_cbpvdf_composite_electrode` | NMC532 · PVDF · CB (90 : 5 : 5 wt%) 양극 (액체계 LIB 용 · 캘린더링 안 함 · 기공 56 %) 의 상별 탄성률 · 경도 — 단일 입자 targeted 압입 (깊이 창 75–150 nm) E 138.73 ± 18.78 · H 8.89 ± 1.86 GPa · 별도 CB/PVDF (50/50  | exp (instrumented nanoindentation: Keysight G200 Berkovich,  | 2026-11-12 | 🖼 40 |
 | `devasconcelos2019_insitu_nanoindentation_nmc532_liquid_electrolyte` | NMC532 이차입자 응집체 · 소결 펠릿 · PVDF · CB/PVDF 의 건조 ↔ 액체 전해질 (1 M LiPF₆-PC · 1 h) 속 나노압입 — 응집체 E 113 → 108 · H 7.8 → 7.8 GPa · 펠릿 200 → 201 · 14.0 → 13.9 GPa (깊이 85 nm · 평균 · 차이 없음) · 응집 | exp (instrumented nanoindentation inside an Ar glovebox, dry | 2026-11-12 | 🖼 63 |
+| `dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces` | Li₆PS₅Cl 과 Li₃PS₄ 펠릿 겉에서 AFM 탐침을 떼는 힘은 중앙값 약 22 · 24 nN 로 이 자료로는 가를 수 없고, 탐침 재질 · 교정 방법 · 누른 힘이 적혀 있지 않아 점착 입력이 아니라 방법의 선례다 (Li₃PS₄ 고분자 복합 막만 94 nN 로 뚜렷이 크다) — Dixit · Muralidharan | experiment (AFM tip pull-off force on cold-pressed powder pe | 2026-12-28 | 🖼 34 |
 | `dmt1975_adhesion_contact_deformation` | Effect of Contact Deformations on the Adhesion of Particles (DMT 이론) — Derjaguin, Muller, Toporov (J. Colloid Interface Sci. 1975) | continuum (점착 접촉역학 이론) | 2026-06-26 | 🖼 2 |
 | `doux2020_pressure_effects_sulfide_se_jmca` | 냉간 성형압 50–370 MPa ↔ 순수 Li₆PS₅Cl (NEI) 펠릿의 상대밀도 · 이온전도도와 작동 적층압 2–70 MPa ↔ 전극 접촉 — densification 은 250 MPa 위에서 둔해지고 (상대밀도 68.3 → 75.4 → ≈77 % · σ 0.99 → 2.06 → 2.28 mS/cm · 진밀도 분모는  | experiment (순수 LPSCl powder 펠릿 cold-press 성형압 · 적층압 load cel | 2026-11-12 | 🖼 36 |
 | `egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity` | 점착이 혼합 균질도를 높이는 것은 점착 그 자체가 아니라 '정렬 부착' (운반체마다 같은 수의 미분) 뿐이다 — 미분이 운반체에 무작위로 붙으면 ('무작위 부착' · 운반체당 개수 = Poisson 요동) 정제 함량 변동 C_dose = 100√(1/(n₁·n₂)) = 100√(1/n) 이 무작위 혼합의 C_R 과 같다  | theory (powder mixing statistics — ordered vs random adhesio | 2026-11-24 | 🖼 30 |
@@ -460,7 +461,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (96편)
+## 기타 (97편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -541,6 +542,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` | Evaluation of elastic modulus of Li₂S–P₂S₅ glassy solid electrolyte by ultrasonic sound velocity measurement and compression test — Sakuda, Hayashi, Takigawa, Higashi, Tatsumisago  | exp · powder compaction 펠릿 (가루 상온 · 열간 일축 가압) · 초음파 음속 (종파 · | 2026-12-18 | 🖼 19 |
 | `sakuda2013_sulfide_mechanical_property` | 황화물 SE의 "유리한 기계적 물성" — 상온 가압소결·Young's modulus·이온전도도 — Sakuda (Sci. Rep. 2013) | DEM | 2026-07-28 | 🖼 9 |
 | `sakuda2017_assb_electrode_sheets_slurry_coating_sulfide` | Li₃PS₄–SBS 자립 시트를 330·410 MPa로 성형하면 상대밀도 80·85%, 25 °C 이온전도도 0.1·0.2 mS cm⁻¹ — 제조압 두 점은 수송의 결과 전 대조에 쓸 수 있지만 측정 중 스택압 곡선은 아니며, 양극 반쪽 셀의 결합제 임피던스와도 별개다 — Sakuda et al. (Journal of T | 실험 · 황화물 유리 전해질/복합전극 슬러리 코팅 · 시트 성형압–상대밀도–이온전도도 · 반쪽 셀 EIS 및 | 2026-11-30 | 🖼 9 |
+| `sammis1986_brittle_porous_solids_compression_crack_growth_from_pores` | 둥근 구멍이 든 취성 고체는 눌러도 구멍의 두 극에 인장이 생겨 누르는 축에 나란히 갈라진다 — 옆 압력이 축 압력의 1/3 (원통 구멍) · 약 0.28–0.29 (구 기공 · ν 0.25) 에 닿으면 그 인장이 사라진다 — ⚠ 구멍 둘레 응력장은 앞선 해를 가져온 것이고, 이 논문이 낸 것은 균열의 K_I · 안정 성 | 이론 (선형 탄성 파괴 역학 · 보 굽힘 · continuum damage) + 시편 실험 (유리 · PMM | 2026-12-28 | 🖼 82 |
 | `schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode` | 375 MPa 로 미리 누른 NCM82 + Li₆PS₅Cl 양극 (70 : 30 wt · 탄소 없음) 은 빼지 않고 50 MPa 로 내리면 전자 유효 전도도만 거의 절반이 되고 이온은 거의 그대로지만, 2 MPa 까지 뺐다가 50 MPa 를 다시 걸면 전자는 1/4–1/3 만 남고 이온도 15–23 % 준다 (빼지 않고  | experiment (대칭 셀 impedance · T형 tlm · 스택압 2–375 MPa 세 번 오르내림 | 2026-12-27 | 🖼 50 |
 | `shenouda2020_dem_metal_powder_am_liggghts_tutorial` | 금속분말 AM을 위한 DEM 해석 + LIGGGHTS-PUBLIC 시뮬레이션 튜토리얼 — Shenouda & Hoff (LLNL 기술보고서 2020) | DEM (LIGGGHTS-PUBLIC; AM 분말 흐름/안식각 + 단계별 튜토리얼) | 2026-06-26 | 🖼 26 |
 | `shi2026_argyrodite_stack_pressure_viscoplastic_deformation` | Stack pressure effects and viscoplastic deformation in argyrodite solid-state electrolyte — Shi et al. (Matter 2026, 9, 102767) | exp + FEM (Li/LPSCl/Li 대칭셀 CCD · 영전류 유지 · nanoindentation ·  | 2026-11-24 | 🖼 25 |

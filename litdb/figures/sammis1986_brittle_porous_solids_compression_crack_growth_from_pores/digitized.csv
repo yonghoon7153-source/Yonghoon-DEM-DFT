@@ -1,0 +1,340 @@
+figure,series,kind,x_name,x,y_name,y,read_error
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.1476,-s1*sqrt(pi a)/KIC,1.793,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.2483,-s1*sqrt(pi a)/KIC,2.232,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.3439,-s1*sqrt(pi a)/KIC,2.688,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.4468,-s1*sqrt(pi a)/KIC,3.132,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.5465,-s1*sqrt(pi a)/KIC,3.553,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.5964,-s1*sqrt(pi a)/KIC,3.99,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.6464,-s1*sqrt(pi a)/KIC,4.249,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.7053,-s1*sqrt(pi a)/KIC,4.335,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.727,-s1*sqrt(pi a)/KIC,4.663,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.788,-s1*sqrt(pi a)/KIC,4.917,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.7853,-s1*sqrt(pi a)/KIC,5.168,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.8314,-s1*sqrt(pi a)/KIC,5.522,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.9012,-s1*sqrt(pi a)/KIC,5.842,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.9509,-s1*sqrt(pi a)/KIC,6.039,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,0.9966,-s1*sqrt(pi a)/KIC,6.368,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,1.0694,-s1*sqrt(pi a)/KIC,6.671,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,1.136,-s1*sqrt(pi a)/KIC,7.2,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,1.1592,-s1*sqrt(pi a)/KIC,8.031,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,1.3391,-s1*sqrt(pi a)/KIC,8.697,L 2%; y 2%
+4,glass t=51 a=4.8 mm (square),marker,L=l/a,1.496,-s1*sqrt(pi a)/KIC,9.232,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.2987,-s1*sqrt(pi a)/KIC,3.768,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.4249,-s1*sqrt(pi a)/KIC,3.949,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.532,-s1*sqrt(pi a)/KIC,4.206,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.5944,-s1*sqrt(pi a)/KIC,4.349,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.6821,-s1*sqrt(pi a)/KIC,4.74,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.8176,-s1*sqrt(pi a)/KIC,5.083,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,0.9164,-s1*sqrt(pi a)/KIC,5.468,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.0169,-s1*sqrt(pi a)/KIC,5.747,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.0985,-s1*sqrt(pi a)/KIC,6.203,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.2109,-s1*sqrt(pi a)/KIC,6.476,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.3391,-s1*sqrt(pi a)/KIC,6.829,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.4083,-s1*sqrt(pi a)/KIC,7.444,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.491,-s1*sqrt(pi a)/KIC,7.928,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.6052,-s1*sqrt(pi a)/KIC,8.471,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.6938,-s1*sqrt(pi a)/KIC,9.082,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.8607,-s1*sqrt(pi a)/KIC,9.482,L 2%; y 2%
+4,glass t=61 a=10 mm (circle),marker,L=l/a,1.9899,-s1*sqrt(pi a)/KIC,10.132,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,1.0117,-s1*sqrt(pi a)/KIC,4.782,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,1.2633,-s1*sqrt(pi a)/KIC,5.138,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,1.6525,-s1*sqrt(pi a)/KIC,5.205,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,2.0296,-s1*sqrt(pi a)/KIC,5.555,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,2.6286,-s1*sqrt(pi a)/KIC,5.89,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,3.9391,-s1*sqrt(pi a)/KIC,6.085,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,5.0177,-s1*sqrt(pi a)/KIC,6.286,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,6.1018,-s1*sqrt(pi a)/KIC,6.431,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,7.1781,-s1*sqrt(pi a)/KIC,6.558,L 2%; y 2%
+5,PMMA t=25 a=5 mm (triangle),marker,L=l/a,8.4443,-s1*sqrt(pi a)/KIC,6.775,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.2918,-s1*sqrt(pi a)/KIC,1.926,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.3985,-s1*sqrt(pi a)/KIC,2.23,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.4038,-s1*sqrt(pi a)/KIC,2.533,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.5009,-s1*sqrt(pi a)/KIC,2.933,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.5682,-s1*sqrt(pi a)/KIC,3.245,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.6112,-s1*sqrt(pi a)/KIC,3.578,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.6956,-s1*sqrt(pi a)/KIC,3.946,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,0.7995,-s1*sqrt(pi a)/KIC,4.117,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,1.1027,-s1*sqrt(pi a)/KIC,4.451,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,1.1437,-s1*sqrt(pi a)/KIC,4.798,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,1.1941,-s1*sqrt(pi a)/KIC,5.256,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,1.3634,-s1*sqrt(pi a)/KIC,5.239,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,1.7834,-s1*sqrt(pi a)/KIC,5.815,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,2.3956,-s1*sqrt(pi a)/KIC,6.412,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,2.9717,-s1*sqrt(pi a)/KIC,6.755,L 2%; y 2%
+5,PMMA t=50 a=10 mm (circle),marker,L=l/a,4.5126,-s1*sqrt(pi a)/KIC,7.447,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.5043,-s1*sqrt(pi a)/KIC,3.555,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.5552,-s1*sqrt(pi a)/KIC,3.985,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.5913,-s1*sqrt(pi a)/KIC,4.198,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.7286,-s1*sqrt(pi a)/KIC,4.437,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.7734,-s1*sqrt(pi a)/KIC,4.69,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.821,-s1*sqrt(pi a)/KIC,4.973,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.8571,-s1*sqrt(pi a)/KIC,5.223,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.8831,-s1*sqrt(pi a)/KIC,5.467,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.925,-s1*sqrt(pi a)/KIC,5.722,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,0.9852,-s1*sqrt(pi a)/KIC,6.008,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,1.0633,-s1*sqrt(pi a)/KIC,6.309,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,1.2633,-s1*sqrt(pi a)/KIC,6.867,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,1.3679,-s1*sqrt(pi a)/KIC,7.499,L 2%; y 2%
+5,PMMA t=50 a=5 mm (square),marker,L=l/a,1.5986,-s1*sqrt(pi a)/KIC,8.135,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,0.2662,-s1*sqrt(pi a)/KIC,2.666,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,0.3962,-s1*sqrt(pi a)/KIC,3.003,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,0.5917,-s1*sqrt(pi a)/KIC,3.716,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,0.8021,-s1*sqrt(pi a)/KIC,4.737,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,0.9933,-s1*sqrt(pi a)/KIC,5.799,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,1.2343,-s1*sqrt(pi a)/KIC,6.912,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,1.6127,-s1*sqrt(pi a)/KIC,8.351,L 2%; y 2%
+7,isolated hole (dashed),line,L=l/a,2.0859,-s1*sqrt(pi a)/KIC,9.402,L 2%; y 2%
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.6305,-s1*sqrt(pi a)/KIC,2.362,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.6809,-s1*sqrt(pi a)/KIC,2.476,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.7183,-s1*sqrt(pi a)/KIC,2.767,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.7256,-s1*sqrt(pi a)/KIC,3.03,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.8021,-s1*sqrt(pi a)/KIC,2.951,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.8047,-s1*sqrt(pi a)/KIC,3.156,L 3%; y 3% (cluster partly hidden)
+7,"hole 1, a=7.5 mm (triangle)",marker,L=l/a,0.9016,-s1*sqrt(pi a)/KIC,3.994,L 3%; y 3% (cluster partly hidden)
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,0.5212,-s1*sqrt(pi a)/KIC,1.67,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,0.652,-s1*sqrt(pi a)/KIC,1.776,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,0.7861,-s1*sqrt(pi a)/KIC,1.926,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,0.9046,-s1*sqrt(pi a)/KIC,1.966,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,0.9704,-s1*sqrt(pi a)/KIC,2.034,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.0479,-s1*sqrt(pi a)/KIC,2.076,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.1779,-s1*sqrt(pi a)/KIC,2.098,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.251,-s1*sqrt(pi a)/KIC,2.237,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.3197,-s1*sqrt(pi a)/KIC,2.329,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.3645,-s1*sqrt(pi a)/KIC,2.425,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.4395,-s1*sqrt(pi a)/KIC,2.551,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.6899,-s1*sqrt(pi a)/KIC,3.251,L 2%; y 2%
+7,"hole 2, a=5 mm (open circle)",marker,L=l/a,1.9446,-s1*sqrt(pi a)/KIC,3.796,L 2%; y 2%
+7,"hole 3, a=5 mm (filled circle)",marker,L=l/a,0.3897,-s1*sqrt(pi a)/KIC,2.249,L 2%; y 2%
+7,"hole 3, a=5 mm (filled circle)",marker,L=l/a,0.5194,-s1*sqrt(pi a)/KIC,2.267,L 2%; y 2%
+7,"hole 3, a=5 mm (filled circle)",marker,L=l/a,0.8183,-s1*sqrt(pi a)/KIC,2.537,L 2%; y 2%
+7,"hole 3, a=5 mm (filled circle)",marker,L=l/a,0.9801,-s1*sqrt(pi a)/KIC,3.244,L 2%; y 2%
+7,"hole 3, a=5 mm (filled circle)",marker,L=l/a,1.1203,-s1*sqrt(pi a)/KIC,3.801,L 2%; y 2%
+14,theory t/a=inf,line,L=l/a,0.1023,-s1*sqrt(pi a)/KIC,3.939,L 2%; y 3%
+14,theory t/a=inf,line,L=l/a,0.1614,-s1*sqrt(pi a)/KIC,3.682,L 2%; y 3%
+14,theory t/a=inf,line,L=l/a,0.4018,-s1*sqrt(pi a)/KIC,4.35,L 2%; y 3%
+14,theory t/a=inf,line,L=l/a,1.0,-s1*sqrt(pi a)/KIC,9.482,L 2%; y 3%
+14,theory t/a=inf,line,L=l/a,2.4891,-s1*sqrt(pi a)/KIC,36.788,L 2%; y 3%
+14,theory t/a=inf,line,L=l/a,4.0359,-s1*sqrt(pi a)/KIC,92.897,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,0.1023,-s1*sqrt(pi a)/KIC,2.787,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,0.1614,-s1*sqrt(pi a)/KIC,2.663,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,0.4018,-s1*sqrt(pi a)/KIC,3.275,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,1.5562,-s1*sqrt(pi a)/KIC,9.6,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,3.927,-s1*sqrt(pi a)/KIC,28.291,L 2%; y 3%
+14,theory t/a=10,line,L=l/a,10.8553,-s1*sqrt(pi a)/KIC,97.791,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,0.1023,-s1*sqrt(pi a)/KIC,2.483,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,0.1614,-s1*sqrt(pi a)/KIC,2.394,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,0.4018,-s1*sqrt(pi a)/KIC,2.931,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,2.0741,-s1*sqrt(pi a)/KIC,10.961,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,3.927,-s1*sqrt(pi a)/KIC,22.966,L 2%; y 3%
+14,theory t/a=5,line,L=l/a,14.4676,-s1*sqrt(pi a)/KIC,96.017,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,0.1023,-s1*sqrt(pi a)/KIC,2.098,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,0.1614,-s1*sqrt(pi a)/KIC,2.077,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,0.4018,-s1*sqrt(pi a)/KIC,2.422,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,1.0,-s1*sqrt(pi a)/KIC,4.266,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,2.4891,-s1*sqrt(pi a)/KIC,10.027,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,6.1955,-s1*sqrt(pi a)/KIC,26.564,L 2%; y 3%
+14,theory t/a=2,line,L=l/a,24.3298,-s1*sqrt(pi a)/KIC,95.921,L 2%; y 3%
+15,plastic plateau t/a=10,line,L=l/a,3.9015,-s1*sqrt(pi a)/KIC,9.01,y 2%
+15,plastic plateau t/a=10,line,L=l/a,9.6305,-s1*sqrt(pi a)/KIC,9.06,y 2%
+15,plastic plateau t/a=10,line,L=l/a,23.7718,-s1*sqrt(pi a)/KIC,9.031,y 2%
+15,plastic plateau t/a=5,line,L=l/a,4.2705,-s1*sqrt(pi a)/KIC,7.213,y 2%
+15,plastic plateau t/a=5,line,L=l/a,9.6305,-s1*sqrt(pi a)/KIC,7.253,y 2%
+15,plastic plateau t/a=5,line,L=l/a,23.7718,-s1*sqrt(pi a)/KIC,7.262,y 2%
+15,elastic+buckling t/a=10 peak,line,L=l/a,12.9761,-s1*sqrt(pi a)/KIC,79.843,L 3%; y 3%
+15,elastic+buckling t/a=5 peak,line,L=l/a,8.9995,-s1*sqrt(pi a)/KIC,42.427,L 3%; y 3%
+11,lambda=0,line,L=l/a,0.1046,-s1*sqrt(pi a)/KIC,3.953,L 2%; y 3%
+11,lambda=0,line,L=l/a,0.1788,-s1*sqrt(pi a)/KIC,3.668,L 2%; y 3%
+11,lambda=0,line,L=l/a,0.4369,-s1*sqrt(pi a)/KIC,4.622,L 2%; y 3%
+11,lambda=0,line,L=l/a,1.0677,-s1*sqrt(pi a)/KIC,9.949,L 2%; y 3%
+11,lambda=0,line,L=l/a,1.6692,-s1*sqrt(pi a)/KIC,19.632,L 2%; y 3%
+11,lambda=0,line,L=l/a,3.5677,-s1*sqrt(pi a)/KIC,71.024,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.1046,-s1*sqrt(pi a)/KIC,5.966,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.1367,-s1*sqrt(pi a)/KIC,5.759,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.2795,-s1*sqrt(pi a)/KIC,7.011,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.4369,-s1*sqrt(pi a)/KIC,9.822,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.683,-s1*sqrt(pi a)/KIC,21.427,L 2%; y 3%
+11,lambda=0.1,line,L=l/a,0.8464,-s1*sqrt(pi a)/KIC,70.919,L 2%; y 3%
+11,lambda=0.2,line,L=l/a,0.1046,-s1*sqrt(pi a)/KIC,11.914,L 2%; y 3%
+11,lambda=0.2,line,L=l/a,0.1788,-s1*sqrt(pi a)/KIC,13.825,L 2%; y 3%
+11,lambda=0.2,line,L=l/a,0.2795,-s1*sqrt(pi a)/KIC,24.432,L 2%; y 3%
+11,lambda=0.2,line,L=l/a,0.3753,-s1*sqrt(pi a)/KIC,70.86,L 2%; y 3%
+11,lambda=-0.02 peak,line,L=l/a,4.0795,-s1*sqrt(pi a)/KIC,19.894,L 5%; y 3%
+11,lambda=-0.05 peak,line,L=l/a,2.9179,-s1*sqrt(pi a)/KIC,9.312,L 5%; y 3%
+11,lambda=-0.1 peak,line,L=l/a,2.2618,-s1*sqrt(pi a)/KIC,5.312,L 5%; y 3%
+11,lambda=-0.2 peak,line,L=l/a,1.6692,-s1*sqrt(pi a)/KIC,3.044,L 5%; y 3%
+13,onset of plasticity t/a=inf,line,L=l/a,1.1462,-s1*sqrt(pi a)/KIC,11.807,y 2%; axis bottom printed 0.1 read as 1.0
+13,onset of plasticity t/a=10,line,L=l/a,1.1462,-s1*sqrt(pi a)/KIC,9.192,y 2%
+13,onset of plasticity t/a=5,line,L=l/a,1.003,-s1*sqrt(pi a)/KIC,7.321,y 2%
+13,onset of plasticity t/a=2,line,L=l/a,0.7345,-s1*sqrt(pi a)/KIC,4.77,y 2%
+13,peak t/a=10,line,L=l/a,14.949,-s1*sqrt(pi a)/KIC,79.534,L 4%; y 2%
+13,peak t/a=5,line,L=l/a,10.0595,-s1*sqrt(pi a)/KIC,42.675,L 4%; y 2%
+13,peak t/a=2,line,L=l/a,5.5653,-s1*sqrt(pi a)/KIC,15.301,L 4%; y 2%
+18,lambda=0 (thick line),line,L=l/a,0.1135,-s1*sqrt(pi a)/KIC,7.396,L 3%; y 4%
+18,lambda=0 (thick line),line,L=l/a,0.1487,-s1*sqrt(pi a)/KIC,7.252,L 3%; y 4%
+18,lambda=0 (thick line),line,L=l/a,0.4388,-s1*sqrt(pi a)/KIC,11.189,L 3%; y 4%
+18,lambda=0 (thick line),line,L=l/a,0.9028,-s1*sqrt(pi a)/KIC,22.183,L 3%; y 4%
+18,lambda=0 (thick line),line,L=l/a,1.1833,-s1*sqrt(pi a)/KIC,33.967,L 3%; y 4%
+18,lambda=0 (thick line),line,L=l/a,1.7597,-s1*sqrt(pi a)/KIC,74.395,L 3%; y 4%
+18,"experiment bar: left end, centre",bar,L=l/a,0.825,-s1*sqrt(pi a)/KIC,55.01,L 3%; y 4%
+18,"experiment bar: right end, centre",bar,L=l/a,2.0698,-s1*sqrt(pi a)/KIC,55.526,L 3%; y 4%
+18,experiment bar: top,bar,L=l/a,1.295,-s1*sqrt(pi a)/KIC,60.146,y 4%
+18,experiment bar: bottom,bar,L=l/a,1.295,-s1*sqrt(pi a)/KIC,51.002,y 4%
+18,lambda=0.1,line,L=l/a,0.106,-s1*sqrt(pi a)/KIC,13.071,L 3%; y 4%
+18,lambda=0.1,line,L=l/a,0.1781,-s1*sqrt(pi a)/KIC,14.75,L 3%; y 4%
+18,lambda=0.1,line,L=l/a,0.2796,-s1*sqrt(pi a)/KIC,21.636,L 3%; y 4%
+18,lambda=0.1,line,L=l/a,0.429,-s1*sqrt(pi a)/KIC,73.328,L 3%; y 4%
+18,lambda=0.05,line,L=l/a,0.1135,-s1*sqrt(pi a)/KIC,9.491,L 3%; y 4%
+18,lambda=0.05,line,L=l/a,0.1781,-s1*sqrt(pi a)/KIC,10.011,L 3%; y 4%
+18,lambda=0.05,line,L=l/a,0.3059,-s1*sqrt(pi a)/KIC,13.444,L 3%; y 4%
+18,lambda=0.05,line,L=l/a,0.5256,-s1*sqrt(pi a)/KIC,26.369,L 3%; y 4%
+18,lambda=0.05,line,L=l/a,0.7045,-s1*sqrt(pi a)/KIC,72.077,L 3%; y 4%
+18,lambda=-0.02 peak,line,L=l/a,2.4346,-s1*sqrt(pi a)/KIC,27.135,L 5%; y 4%
+18,lambda=-0.05 peak,line,L=l/a,1.6973,-s1*sqrt(pi a)/KIC,12.505,L 5%; y 4%
+18,lambda=-0.1 peak,line,L=l/a,1.157,-s1*sqrt(pi a)/KIC,7.074,L 5%; y 4%
+20 upper,f_A=0.01,line,L=l/a,0.3827,-s1*sqrt(pi a)/KIC,3.461,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,0.5283,-s1*sqrt(pi a)/KIC,3.947,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,0.8942,-s1*sqrt(pi a)/KIC,5.246,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,1.1257,-s1*sqrt(pi a)/KIC,6.136,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,1.6816,-s1*sqrt(pi a)/KIC,7.76,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,3.1209,-s1*sqrt(pi a)/KIC,9.289,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,5.2827,-s1*sqrt(pi a)/KIC,8.466,L 1%; y 2%
+20 upper,f_A=0.01,line,L=l/a,9.5499,-s1*sqrt(pi a)/KIC,6.567,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,0.3311,-s1*sqrt(pi a)/KIC,2.949,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,0.5283,-s1*sqrt(pi a)/KIC,3.399,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,1.0199,-s1*sqrt(pi a)/KIC,4.462,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,2.1521,-s1*sqrt(pi a)/KIC,5.633,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,3.1727,-s1*sqrt(pi a)/KIC,5.676,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,5.2827,-s1*sqrt(pi a)/KIC,4.978,L 1%; y 2%
+20 upper,f_A=0.03,line,L=l/a,9.5499,-s1*sqrt(pi a)/KIC,3.889,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,0.2665,-s1*sqrt(pi a)/KIC,2.384,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,0.5283,-s1*sqrt(pi a)/KIC,2.698,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,0.734,-s1*sqrt(pi a)/KIC,2.979,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,1.9692,-s1*sqrt(pi a)/KIC,3.439,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,2.6915,-s1*sqrt(pi a)/KIC,3.345,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,5.2827,-s1*sqrt(pi a)/KIC,2.78,L 1%; y 2%
+20 upper,f_A=0.1,line,L=l/a,9.0902,-s1*sqrt(pi a)/KIC,2.207,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,0.2463,-s1*sqrt(pi a)/KIC,1.843,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,0.3802,-s1*sqrt(pi a)/KIC,1.902,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,0.734,-s1*sqrt(pi a)/KIC,2.111,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,1.4172,-s1*sqrt(pi a)/KIC,2.195,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,1.9692,-s1*sqrt(pi a)/KIC,2.135,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,3.3884,-s1*sqrt(pi a)/KIC,1.88,L 1%; y 2%
+20 upper,f_A=0.3,line,L=l/a,4.9954,-s1*sqrt(pi a)/KIC,1.645,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,0.1054,E/E0,1.0,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,0.734,E/E0,0.987,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,1.4172,E/E0,0.968,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,2.7362,E/E0,0.872,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,5.2827,E/E0,0.623,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,7.3403,E/E0,0.469,L 1%; y 2%
+20 lower,f_A=0.01,line,L=l/a,9.5499,E/E0,0.354,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,0.3802,E/E0,0.992,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,1.0199,E/E0,0.929,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,1.9692,E/E0,0.794,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,2.7362,E/E0,0.672,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,3.8019,E/E0,0.523,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,5.2827,E/E0,0.37,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,7.3403,E/E0,0.23,L 1%; y 2%
+20 lower,f_A=0.03,line,L=l/a,9.3633,E/E0,0.144,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,0.1054,E/E0,0.946,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,0.1969,E/E0,0.938,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,0.3802,E/E0,0.908,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,0.5283,E/E0,0.872,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,0.734,E/E0,0.81,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,1.0199,E/E0,0.721,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,1.4172,E/E0,0.609,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,1.9692,E/E0,0.475,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,2.7362,E/E0,0.341,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,3.8019,E/E0,0.219,L 1%; y 2%
+20 lower,f_A=0.1,line,L=l/a,5.6419,E/E0,0.111,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.1054,E/E0,0.689,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.1969,E/E0,0.648,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.2736,E/E0,0.612,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.3802,E/E0,0.561,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.5283,E/E0,0.498,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,0.734,E/E0,0.419,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,1.0199,E/E0,0.323,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,1.327,E/E0,0.253,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,1.9692,E/E0,0.152,L 1%; y 2%
+20 lower,f_A=0.3,line,L=l/a,2.562,E/E0,0.106,L 1%; y 2%
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),2.6819,-s1*sqrt(pi a)/KIC,2.744,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),5.9526,-s1*sqrt(pi a)/KIC,5.974,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),7.5879,-s1*sqrt(pi a)/KIC,7.256,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),9.2232,-s1*sqrt(pi a)/KIC,8.449,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),11.1856,-s1*sqrt(pi a)/KIC,9.154,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),12.4939,-s1*sqrt(pi a)/KIC,8.795,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),15.7645,-s1*sqrt(pi a)/KIC,7.564,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),19.0352,-s1*sqrt(pi a)/KIC,6.808,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),22.3058,-s1*sqrt(pi a)/KIC,6.321,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),25.5765,-s1*sqrt(pi a)/KIC,6.038,x 0.1; y 0.05
+21,f_A=0.01,line,s1*sqrt(pi a)*E0/(KIC*E),32.7719,-s1*sqrt(pi a)/KIC,5.718,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),4.6443,-s1*sqrt(pi a)/KIC,4.59,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),5.9526,-s1*sqrt(pi a)/KIC,5.244,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),8.4056,-s1*sqrt(pi a)/KIC,5.782,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),11.1856,-s1*sqrt(pi a)/KIC,5.449,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),15.7645,-s1*sqrt(pi a)/KIC,4.795,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),22.3058,-s1*sqrt(pi a)/KIC,4.192,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),28.8471,-s1*sqrt(pi a)/KIC,3.859,x 0.1; y 0.05
+21,f_A=0.03,line,s1*sqrt(pi a)*E0/(KIC*E),37.3508,-s1*sqrt(pi a)/KIC,3.718,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),2.6819,-s1*sqrt(pi a)/KIC,2.577,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),4.6443,-s1*sqrt(pi a)/KIC,3.321,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),7.0973,-s1*sqrt(pi a)/KIC,3.513,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),9.2232,-s1*sqrt(pi a)/KIC,3.436,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),15.7645,-s1*sqrt(pi a)/KIC,3.064,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),22.3058,-s1*sqrt(pi a)/KIC,2.756,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),32.1177,-s1*sqrt(pi a)/KIC,2.449,x 0.1; y 0.05
+21,f_A=0.1,line,s1*sqrt(pi a)*E0/(KIC*E),41.4718,-s1*sqrt(pi a)/KIC,2.321,x 0.1; y 0.05
+22,lambda=0.2 (f_A=0.03),line,L=l/a,0.2098,-s1*sqrt(pi a)/KIC,6.994,L 1.5%; y 1.5%
+22,lambda=0.2 (f_A=0.03),line,L=l/a,0.3337,-s1*sqrt(pi a)/KIC,8.86,L 1.5%; y 1.5%
+22,lambda=0.2 (f_A=0.03),line,L=l/a,0.4615,-s1*sqrt(pi a)/KIC,11.418,L 1.5%; y 1.5%
+22,lambda=0.2 (f_A=0.03),line,L=l/a,0.5568,-s1*sqrt(pi a)/KIC,11.035,L 1.5%; y 1.5%
+22,lambda=0.2 (f_A=0.03),line,L=l/a,0.6788,-s1*sqrt(pi a)/KIC,10.774,L 1.5%; y 1.5%
+22,lambda=0.15 (f_A=0.03),line,L=l/a,0.2454,-s1*sqrt(pi a)/KIC,5.264,L 1.5%; y 1.5%
+22,lambda=0.15 (f_A=0.03),line,L=l/a,0.3337,-s1*sqrt(pi a)/KIC,5.935,L 1.5%; y 1.5%
+22,lambda=0.15 (f_A=0.03),line,L=l/a,0.4695,-s1*sqrt(pi a)/KIC,7.391,L 1.5%; y 1.5%
+22,lambda=0.15 (f_A=0.03),line,L=l/a,0.6834,-s1*sqrt(pi a)/KIC,10.483,L 1.5%; y 1.5%
+22,lambda=0.15 (f_A=0.03),line,L=l/a,0.898,-s1*sqrt(pi a)/KIC,10.097,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,0.2813,-s1*sqrt(pi a)/KIC,4.214,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,0.4695,-s1*sqrt(pi a)/KIC,5.283,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,0.6605,-s1*sqrt(pi a)/KIC,6.785,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,0.9781,-s1*sqrt(pi a)/KIC,9.758,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,1.3073,-s1*sqrt(pi a)/KIC,9.239,L 1.5%; y 1.5%
+22,lambda=0.1 (f_A=0.03),line,L=l/a,1.5773,-s1*sqrt(pi a)/KIC,9.083,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,0.3012,-s1*sqrt(pi a)/KIC,3.443,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,0.4695,-s1*sqrt(pi a)/KIC,3.99,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,0.9292,-s1*sqrt(pi a)/KIC,6.124,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,1.6888,-s1*sqrt(pi a)/KIC,8.777,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,2.2573,-s1*sqrt(pi a)/KIC,8.169,L 1.5%; y 1.5%
+22,lambda=0.05 (f_A=0.03),line,L=l/a,2.7704,-s1*sqrt(pi a)/KIC,8.368,L 1.5%; y 1.5%
+22,lambda=0.02 (f_A=0.03),line,L=l/a,0.3181,-s1*sqrt(pi a)/KIC,3.139,L 1.5%; y 1.5%
+22,lambda=0.02 (f_A=0.03),line,L=l/a,0.6605,-s1*sqrt(pi a)/KIC,4.059,L 1.5%; y 1.5%
+22,lambda=0.02 (f_A=0.03),line,L=l/a,1.3073,-s1*sqrt(pi a)/KIC,5.778,L 1.5%; y 1.5%
+22,lambda=0.02 (f_A=0.03),line,L=l/a,2.4168,-s1*sqrt(pi a)/KIC,7.271,L 1.5%; y 1.5%
+22,lambda=0.02 (f_A=0.03),line,L=l/a,3.8977,-s1*sqrt(pi a)/KIC,6.885,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,0.3429,-s1*sqrt(pi a)/KIC,2.972,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,0.6605,-s1*sqrt(pi a)/KIC,3.726,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,1.3073,-s1*sqrt(pi a)/KIC,5.09,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,2.5008,-s1*sqrt(pi a)/KIC,5.799,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,3.6405,-s1*sqrt(pi a)/KIC,5.605,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,6.2859,-s1*sqrt(pi a)/KIC,4.707,L 1.5%; y 1.5%
+22,lambda=0 (f_A=0.03),line,L=l/a,9.372,-s1*sqrt(pi a)/KIC,3.939,L 1.5%; y 1.5%
+9,cylinder (dashed),line,X=x/a-1,0.0604,-szz/s1,0.757,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.1007,-szz/s1,0.598,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.1946,-szz/s1,0.398,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.2617,-szz/s1,0.258,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.3456,-szz/s1,0.156,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.5302,-szz/s1,0.055,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,0.6879,-szz/s1,0.002,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,1.0,-szz/s1,-0.036,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,1.4698,-szz/s1,-0.042,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,2.0067,-szz/s1,-0.039,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,2.9463,-szz/s1,-0.03,x 0.02; y 0.01
+9,cylinder (dashed),line,X=x/a-1,3.3826,-szz/s1,-0.024,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.0503,-stt/s1,0.398,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.1443,-stt/s1,0.201,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.2114,-stt/s1,0.138,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.3456,-stt/s1,0.042,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.5134,-stt/s1,0.0,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),0.7987,-stt/s1,-0.021,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),1.1342,-stt/s1,-0.024,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),1.604,-stt/s1,-0.02,x 0.02; y 0.01
+9,sphere (full),line,r/a-1 (axis printed R),2.0067,-stt/s1,-0.015,x 0.02; y 0.01

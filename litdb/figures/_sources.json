@@ -7033,5 +7033,36 @@
    "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
    "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf"
   ]
+ },
+ "yan2022_creep_stress_void_formation_li_se_stripping_flux_competition": {
+  "figures": 44,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "58._How_does_the_creep_stress_regulate_void_formation_at_the_lithium-solid_electrolyte_interface_during_stripping.pdf",
+   "58._Sup_How_does_the_creep_stress_regulate_void_formation_at_the_lithium-solid_electrolyte_interface_during_stripping.pdf"
+  ]
+ },
+ "sammis1986_brittle_porous_solids_compression_crack_growth_from_pores": {
+  "figures": 82,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "59._The_failure_of_brittle_porous_solids_under_compressive_stress_states.pdf"
+  ]
+ },
+ "dawson2019_grain_boundaries_na3ps4_na3po4_polycrystal_md": {
+  "figures": 44,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "60._Sup_Toward_understanding_the_different_influences_of_grain_boundaries_on_ion_transport_in_sulfide_and_oxide_solid_electrolytes.pdf",
+   "60._Toward_understanding_the_different_influences_of_grain_boundaries_on_ion_transport_in_sulfide_and_oxide_solid_electrolytes.pdf"
+  ]
+ },
+ "dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces": {
+  "figures": 34,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "61._Differences_in_the_interfacial_mechanical_properties_of_thiophosphate_and_argyrodite_solid_electrolytes_and_their_composites.pdf",
+   "61._Sup_Differences_in_the_interfacial_mechanical_properties_of_thiophosphate_and_argyrodite_solid_electrolytes_and_their_composites.pdf"
+  ]
  }
 }
