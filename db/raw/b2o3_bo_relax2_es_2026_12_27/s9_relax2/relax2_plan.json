@@ -1,0 +1,230 @@
+{
+ "kind": "b2o3_bo_relax2_plan/v1",
+ "contract": {
+  "stage": "9_relax2 (카드 개정 6 · 9 단계 단일점 2 번 후보 고정셀 이온 이완)",
+  "card": "db/properties/b2o3_bo_placement_estimand_2026_11_09.json#개정_6_9단계_2번후보_이완_2026_11_23",
+  "card_digest": "07b532a3d35765fbe5a6fc9d236ead6b77afe99f0370ef0be41d027e2caa1858",
+  "decision": "D-2026-11-23-b2o3-bo-placement-amend6-relax2",
+  "order": [
+   "F_P",
+   "F_B",
+   "F_free"
+  ],
+  "slots": {
+   "F_P": "q1_FP",
+   "F_B": "q2_FB",
+   "F_free": "q3_Ffree"
+  },
+  "targets": {
+   "F_B": {
+    "sp_job": "sp_FB_2_cfg0015",
+    "name": "cfg0015_E-2254.436_O-bo4",
+    "rank": 15,
+    "job": "rx_FB_cfg0015"
+   },
+   "F_P": {
+    "sp_job": "sp_FP_2_cfg0019",
+    "name": "cfg0019_E-2254.209_O-distributed",
+    "rank": 19,
+    "job": "rx_FP_cfg0019"
+   },
+   "F_free": {
+    "sp_job": "sp_Ffree_2_cfg0017",
+    "name": "cfg0017_E-2254.242_O-free_s",
+    "rank": 17,
+    "job": "rx_Ffree_cfg0017"
+   }
+  },
+  "stage9_sha256": {
+   "relax_verdict.json": "ede4ba0881123626fbddd6dc0c130b2b2a6140726bf13664c9ae67f9f873c4d4",
+   "kprobe_verdict.json": "fad487830bbc210a21d7fb1fa7e9dc7df5984e33b30a8c0d0151948187f7f1ba",
+   "sp_verdict.json": "77e382268d4876cc5b2002fa6fd7bf26aa626edfbea518513bc8b28e30c60d98",
+   "dft_plan.json": "5224375fb9e9d8dc0716bdd2e3ad5ea0c42b59e0b0650356c33e495afce89ee1"
+  },
+  "family_value": "가족 값 = 그 가족 두 후보 (대표 · 2 번) 이완 에너지 중 낮은 것 — B 조합마다 다시 고른다 (가족 안 두 후보는 같은 B)",
+  "margin_eV": 0.1,
+  "B_range_GPa": [
+   21.7,
+   32.5
+  ],
+  "P_max_GPa": 2.0,
+  "unit": "eV/B₂O₃ (셀에 B₂O₃ 하나 · 9 단계와 같다) · 총에너지 절대값은 판정 · 서술에 안 쓴다",
+  "reading_rule": "가족 값 = 그 가족 두 후보 (대표 · 2 번) 이완 에너지 중 낮은 것. 순서 · 승자–차저 · 0.10 eV 판정. 압력 어림: 후보마다 ΔE_V ≈ −P²V/(2B) · B 를 가족별로 21.7 · 32.5 GPa 중 하나로 독립인 2³ 조합 (가족 안 두 후보는 같은 B) · 조합마다 보정 뒤 가족 최저 → 모든 후보 |P| ≤ 2 GPa 이고 모든 조합에서 순서 · 0.10 판정이 같을 때만 결론 (9 단계 규칙과 같은 꼴). 기준 셀 · V₀ · 단위 eV/B₂O₃ 는 9 단계와 같다",
+  "cases": {
+   "(a)": "F_B 최저 · 차 ≥ 0.10 (모든 조합) → 허용 문장 추가: '가족마다 단일점 최저 둘을 공통 기준 셀에서 이온 이완한 DFT 비교에서도 F_B 가 가장 낮다 (차 … eV/B₂O₃ · 압력 보정 범위 …)' · 10 단계 · 11a · 11b 그대로",
+   "(b)": "F_B 최저지만 차 < 0.10 (어느 조합에서든) → '두 후보 이완 기준으로는 가족을 못 가른다' · 10 단계 · 11b 서술은 '대표 하나 이완 기준으로 고름' 조건부 · 다음은 사용자 결정",
+   "(c)": "다른 가족이 최저 → 11b · 12 결과는 'F_B 가족 (대표 이완 기준으로 고름)' 조건부로만 서술 · 다시 고르기 등은 사용자 결정 (자동으로 안 바꿈)",
+   "(d)": "|P| > 2 GPa 후보가 있거나 압력 보정 조합에 따라 순서 · 판정이 갈리면 → 판정 보류 · 그 셀 EOS 는 새 결정"
+  },
+  "prohibited": [
+   "'가족 전체 DFT 최저' · 'DFT 바닥상태 배치' — 가족마다 후보 둘뿐",
+   "'자유 셀에서 가장 안정' — 고정 기준 셀 비교",
+   "0.10 eV 를 정확도로 (판정 여유일 뿐)",
+   "9 단계 대표 이완 판정을 이 결과로 소급해 바꾸기",
+   "총에너지 절대값 · 원자당 정규화 (카드 5 금지 그대로)"
+  ],
+  "record_rule": "가족 안 두 후보 차 (이완 뒤) · 잡마다 P · V · BFGS 걸음 · 마지막 힘 성분 최대 · 출력 sha256 · 이완 구조 xyz — 가족 안 퍼짐은 판정에 안 쓴다 · 9 단계 대표 이완 판정 (relax_verdict.json) 은 그대로 두고 이 판독은 따로 (relax2_verdict.json)",
+  "runner": "tools/doping/run_force_check_scf.sh (e2d6f728) · GPU_EXCLUSIVE=1 MIN_FREE_MIB=45000 · 슬롯마다 한 번 (q1_FP → q2_FB → q3_Ffree)"
+ },
+ "tools": {
+  "relax2_tool": {
+   "path": "/data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py",
+   "sha256": "697d1c01918cc5b1d00d7a4c02abfa8a14784104e3c9722648166ff06fe96657"
+  },
+  "pinned_dft_tool": {
+   "path": "/data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft.py",
+   "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+  },
+  "readout_tool": {
+   "path": "/data/work/wt_b2o3_chain/tools/doping/b2o3_bo_readout.py",
+   "sha256": "872d91f7508ad21c3d67f373bee228bd894994b731a77f69525818db3a8967cf"
+  }
+ },
+ "stage9_dir_rel": "../s9_v6",
+ "stage9": {
+  "relax_verdict.json": {
+   "rel": "../s9_v6/relax_verdict.json",
+   "sha256": "ede4ba0881123626fbddd6dc0c130b2b2a6140726bf13664c9ae67f9f873c4d4"
+  },
+  "kprobe_verdict.json": {
+   "rel": "../s9_v6/kprobe_verdict.json",
+   "sha256": "fad487830bbc210a21d7fb1fa7e9dc7df5984e33b30a8c0d0151948187f7f1ba"
+  },
+  "sp_verdict.json": {
+   "rel": "../s9_v6/sp_verdict.json",
+   "sha256": "77e382268d4876cc5b2002fa6fd7bf26aa626edfbea518513bc8b28e30c60d98"
+  },
+  "dft_plan.json": {
+   "rel": "../s9_v6/dft_plan.json",
+   "sha256": "5224375fb9e9d8dc0716bdd2e3ad5ea0c42b59e0b0650356c33e495afce89ee1"
+  }
+ },
+ "host": {
+  "rel": "../../../wt_b2o3_chain/db/structures/modelc_V0_k663.xyz",
+  "sha256": "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6"
+ },
+ "pseudo": {
+  "dir": "/data/work/pseudo",
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "reference_cell": {
+  "host_sha256": "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6",
+  "host_volume_A3": 2432.7643618683283,
+  "scale": 1.0004883193215959,
+  "cellpar": [
+   7.010518725806259,
+   14.02104660741648,
+   35.05261990753391,
+   60.00001003364052,
+   59.999988432423876,
+   60.00001388949467
+  ],
+  "V0_A3": 2436.33,
+  "volume_A3": 2436.33
+ },
+ "jobs": [
+  {
+   "order": 1,
+   "family": "F_P",
+   "slot": "q1_FP",
+   "job": "rx_FP_cfg0019",
+   "name": "cfg0019_E-2254.209_O-distributed",
+   "rank": 19,
+   "parent_sp_job": "sp_FP_2_cfg0019",
+   "structure": {
+    "rel": "../s8_anneal/cfg0019_E-2254.209_O-distributed/post_relax.xyz",
+    "sha256": "f399c6c024f0f5025eed994e0a73253fe865d1b4bb8e09f8e80e1b7f2f01cbe1"
+   },
+   "input_sha256": "27d3db46aa666c1d15c191fefec3e104396a16189d73f8ac93480f8e349496fb"
+  },
+  {
+   "order": 2,
+   "family": "F_B",
+   "slot": "q2_FB",
+   "job": "rx_FB_cfg0015",
+   "name": "cfg0015_E-2254.436_O-bo4",
+   "rank": 15,
+   "parent_sp_job": "sp_FB_2_cfg0015",
+   "structure": {
+    "rel": "../s8_anneal/cfg0015_E-2254.436_O-bo4/post_relax.xyz",
+    "sha256": "d288e7d1d27fe13d7cdd50641b9c21d74aff7a496a55d6000064cd6b52b1183a"
+   },
+   "input_sha256": "ba4bde9ac7c4c9724e31dc380726ffd1ed7eecc9cd67998f908fac5c13eff578"
+  },
+  {
+   "order": 3,
+   "family": "F_free",
+   "slot": "q3_Ffree",
+   "job": "rx_Ffree_cfg0017",
+   "name": "cfg0017_E-2254.242_O-free_s",
+   "rank": 17,
+   "parent_sp_job": "sp_Ffree_2_cfg0017",
+   "structure": {
+    "rel": "../s8_anneal/cfg0017_E-2254.242_O-free_s/post_relax.xyz",
+    "sha256": "a3fa9967f70e6bb04d094af7bb4e6edf9ea5742b0f24a85e1ef4bb3df58a4168"
+   },
+   "input_sha256": "f215a37cbc471d9e85d575139b9819929858f6e53bde4eecd5935ba5cfdef7e7"
+  }
+ ],
+ "control": {
+  "relax_verdict_sha256": "ede4ba0881123626fbddd6dc0c130b2b2a6140726bf13664c9ae67f9f873c4d4",
+  "keys_compared": [
+   "corrected_gap_range_eV",
+   "decision",
+   "electronic_targets",
+   "eos",
+   "eos_input",
+   "k_main",
+   "kind",
+   "prev",
+   "reference_cell",
+   "rel_base",
+   "relaxed",
+   "rows",
+   "scope"
+  ],
+  "not_rederived": [
+   "stage10 (10 단계 고르기 · 8 단계 기록이 필요 — 파일 sha256 고정으로만)",
+   "tools 경로 (sha256 만 · bind_stage9)"
+  ],
+  "result": "같음"
+ },
+ "rel_base": "stage9 · host · jobs 의 structure rel 은 이 계획 폴더 기준 · 잡 입력은 <slot>/relax/<job>/scf.in"
+}

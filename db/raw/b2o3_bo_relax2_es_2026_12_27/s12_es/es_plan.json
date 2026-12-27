@@ -1,0 +1,257 @@
+{
+ "kind": "b2o3_bo_es_plan/v1",
+ "card": "db/properties/b2o3_bo_placement_estimand_2026_11_09.json#개정_1_셀구축_v1_2026_11_09/단계별_값/12a_12b_띠틈_DOS",
+ "tools": {
+  "es_tool": {
+   "path": "/data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py",
+   "sha256": "dfdb6e44708da203730629afae5521b4da1a7d87072744ce4d07b511669194f4"
+  },
+  "pinned_dft_tool": {
+   "path": "/data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft.py",
+   "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+  },
+  "extract_gap": {
+   "path": "/data/work/wt_b2o3_chain/tools/sei/extract_gap.py",
+   "sha256": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431"
+  }
+ },
+ "contract": {
+  "stage": "12a_12b",
+  "card": "db/properties/b2o3_bo_placement_estimand_2026_11_09.json#개정_1_셀구축_v1_2026_11_09/단계별_값/12a_12b_띠틈_DOS",
+  "status": "제안 — 운영값 · 기계 · 순서 · 비용은 사용자 비준 전 (설계 = 개정 1 v1.3 active)",
+  "ecutwfc": 52.0,
+  "ecutrho": 520.0,
+  "nspin": 1,
+  "nosym": true,
+  "tot_charge": 0.0,
+  "composition": {
+   "B": 2,
+   "Cl": 16,
+   "Li": 58,
+   "O": 3,
+   "P": 8,
+   "S": 41
+  },
+  "nat": 128,
+  "nelec": 596,
+  "nocc": 298,
+  "scf": {
+   "calculation": "scf",
+   "occupations": "fixed",
+   "k": [
+    3,
+    2,
+    1
+   ],
+   "nk": 4,
+   "nbnd": null,
+   "conv_thr": 1e-08,
+   "mixing_mode": "plain",
+   "mixing_beta": 0.3,
+   "electron_maxstep": 200,
+   "diagonalization": "david",
+   "disk_io": "medium",
+   "tprnfor": false,
+   "tstress": false
+  },
+  "nscf": {
+   "calculation": "nscf",
+   "occupations": "fixed",
+   "k": [
+    7,
+    4,
+    2
+   ],
+   "nk": 30,
+   "nbnd": 388,
+   "conv_thr": 1e-10,
+   "diagonalization": "david",
+   "disk_io": "medium"
+  },
+  "dos": {
+   "ngauss": 0,
+   "degauss_Ry": 0.0036749,
+   "DeltaE_eV": 0.01
+  },
+  "projwfc": {
+   "ngauss": 0,
+   "degauss_Ry": 0.0036749,
+   "DeltaE_eV": 0.01
+  },
+  "window_eV": [
+   -8.0,
+   0.0
+  ],
+  "grid_eV": 0.01,
+  "reference": "각 가족 자기 VBM (같은 nscf 고유값 · es_gap.json 과 같은 값)",
+  "gap_match_eV": 0.002,
+  "eig_match_eV": 0.002,
+  "k_match": 1e-05,
+  "valence_count_tol": 1.0,
+  "runner_gap_tol_eV": 0.0001,
+  "qe_version": "7.4.1",
+  "comparison_group": "gap-fixedocc-eigenvalue-v1",
+  "structure_source": "9 단계 ③ 이완 출력의 최종 crystal 좌표 × 이완 입력 셀 (기준 셀 V₀) — relaxed/*.xyz 와 바이트까지 같아야"
+ },
+ "stage9": {
+  "relax_verdict": {
+   "rel": "../s9_v6/relax_verdict.json",
+   "sha256": "ede4ba0881123626fbddd6dc0c130b2b2a6140726bf13664c9ae67f9f873c4d4"
+  },
+  "kprobe_verdict": {
+   "rel": "../s9_v6/kprobe_verdict.json",
+   "sha256": "fad487830bbc210a21d7fb1fa7e9dc7df5984e33b30a8c0d0151948187f7f1ba"
+  },
+  "sp_verdict": {
+   "rel": "../s9_v6/sp_verdict.json",
+   "sha256": "77e382268d4876cc5b2002fa6fd7bf26aa626edfbea518513bc8b28e30c60d98"
+  },
+  "dft_plan": {
+   "rel": "../s9_v6/dft_plan.json",
+   "sha256": "5224375fb9e9d8dc0716bdd2e3ad5ea0c42b59e0b0650356c33e495afce89ee1"
+  }
+ },
+ "stage9_dir_rel": "../s9_v6",
+ "pseudo": {
+  "dir": "/data/work/pseudo",
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": "es_FB_cfg0040",
+   "family": "F_B",
+   "name": "cfg0040_E-2252.241_O-bo4",
+   "rank": 40,
+   "relax_job": "rx_FB_cfg0040",
+   "relaxed_xyz": {
+    "rel": "../s9_v6/relaxed/rx_FB_cfg0040.xyz",
+    "sha256": "6164c87e6f9e5ffbb36d0cfe6083c2bb37cda6410f91f399af3a57b90c98a702"
+   },
+   "relax_output": {
+    "rel": "../s9_v6/relax/rx_FB_cfg0040/scf.out",
+    "sha256": "a0905118120ff51b4e26c7fa7cdd84b776105fdc161e31bd018a9326a5e4b18f"
+   },
+   "relax_input": {
+    "rel": "../s9_v6/relax/rx_FB_cfg0040/scf.in",
+    "sha256": "b21dbb066a0c9608454c5d5d39b02889f11c31a79820e5bbb152f83bc63450c4"
+   },
+   "parent_structure": {
+    "rel": "../s8_anneal/cfg0040_E-2252.241_O-bo4/post_relax.xyz",
+    "sha256": "3b35bcead8073fc2a17d9c2503e426c018fe296d637d238994c875ad55ccc904"
+   },
+   "parent_sp_job": "sp_FB_1_cfg0040",
+   "inputs": {
+    "02_scf.in": "f40ff88acdf8ab4dcf532bf43d2580a9b5618aab52ec735aa43ef14399eba5d5",
+    "03_nscf_gap.in": "d45c14691a99861f8b0afe95dc238c37ee978d69c9806d3b3062acb254a00c74",
+    "05_dos.in": "bf9f332277f57a75517faccdcecf714e203bbe50a960bf9e3db22539d0dbad3c",
+    "06_projwfc.in": "c0830e524852d2675e3f0094e0af757d0771ba72db2c6aa084a36834eb81eebd",
+    "01_NONE.json": "708fedef8ccbc848f4e133a16baffde5a9293cb2e1396ca912af30e22b4eef2a",
+    "04_NONE.json": "476d5c2dbed1393dbfc272c20dabdb54d837d9db940affb69653ffcb2654161c"
+   }
+  },
+  {
+   "job": "es_FP_cfg0015",
+   "family": "F_P",
+   "name": "cfg0015_E-2254.436_O-distributed",
+   "rank": 15,
+   "relax_job": "rx_FP_cfg0015",
+   "relaxed_xyz": {
+    "rel": "../s9_v6/relaxed/rx_FP_cfg0015.xyz",
+    "sha256": "f33a38bc42340223b1f8e142ae3e57f61d8e88057a4b4a440fa9e00b69ae11d2"
+   },
+   "relax_output": {
+    "rel": "../s9_v6/relax/rx_FP_cfg0015/scf.out",
+    "sha256": "7a8f77eea85f9d5c3bc38ac2993af34a71c192da9993cb05d82d4384b47fc616"
+   },
+   "relax_input": {
+    "rel": "../s9_v6/relax/rx_FP_cfg0015/scf.in",
+    "sha256": "446437fd4c526f06919990e163e0245235ec77d451932028e2db80fe5247c9d6"
+   },
+   "parent_structure": {
+    "rel": "../s8_anneal/cfg0015_E-2254.436_O-distributed/post_relax.xyz",
+    "sha256": "b84492ad7353007927bb4dd128b530f08b2b4231cabfcc53e4fb34db9dc7fad1"
+   },
+   "parent_sp_job": "sp_FP_1_cfg0015",
+   "inputs": {
+    "02_scf.in": "3ef7bc172f35a98a4ff1549ff371c71b0791a52ae2787ec974ffe67e7dbc07a6",
+    "03_nscf_gap.in": "ca68a70da97a39175653b41ddbf410307547e94f26de805087d8c5153401cd12",
+    "05_dos.in": "5ea5939dfdaee5230a344eb32b3013ddbae091e0ce3a20fe822beaf4fc9fa4fe",
+    "06_projwfc.in": "efec8818c7eda052a5ef955310341f5823cc039927fd000fa934066d9fe91416",
+    "01_NONE.json": "92732a02f33822763cd1ea15c3e5fcedd6f58adeed6fe221ef80b1963446d9e3",
+    "04_NONE.json": "aa7b22a5b4cfd0db1a8e202b5b86ce3028769e3ce1663fe4d2c347879236d84b"
+   }
+  },
+  {
+   "job": "es_Ffree_cfg0039",
+   "family": "F_free",
+   "name": "cfg0039_E-2252.471_O-free_s",
+   "rank": 39,
+   "relax_job": "rx_Ffree_cfg0039",
+   "relaxed_xyz": {
+    "rel": "../s9_v6/relaxed/rx_Ffree_cfg0039.xyz",
+    "sha256": "120107e3a0df90beb28c772411c1b61c583c78b8c193551c0f0d847c3026c209"
+   },
+   "relax_output": {
+    "rel": "../s9_v6/relax/rx_Ffree_cfg0039/scf.out",
+    "sha256": "bc510b6f29f8756118432fc80536e2267f5c0cb53c1f855e0009f5ee4dbeeec9"
+   },
+   "relax_input": {
+    "rel": "../s9_v6/relax/rx_Ffree_cfg0039/scf.in",
+    "sha256": "2e3f2c266bb046ee976203c20d281fc10224008ca148ec99afe09d1ca19b1103"
+   },
+   "parent_structure": {
+    "rel": "../s8_anneal/cfg0039_E-2252.471_O-free_s/post_relax.xyz",
+    "sha256": "4214ac5b9c2ab133c2c928d2f1154fef2a9d38d1985eca7484a28d784b936b82"
+   },
+   "parent_sp_job": "sp_Ffree_1_cfg0039",
+   "inputs": {
+    "02_scf.in": "6e140f81134bb2cd841f41f86258c4bfd9152c9fb6b10685ac22081d67eb5fdd",
+    "03_nscf_gap.in": "2d8b11444d4940bad161e6909d9f8759aef983562cdb8cddfa1f41e262fd9966",
+    "05_dos.in": "eaafda043c3486609fe05d91966e181632e7f14af73c345cde20021fd9ee857b",
+    "06_projwfc.in": "dffbcc81cc0c6f4829eb4ed8782e13c01683728680898b55c5a4ff9d3c5659a7",
+    "01_NONE.json": "403ca08c4856aa2a83308de7e810c4088281064e2969aba0faa0ad0e60f98154",
+    "04_NONE.json": "95b409da9755eb432f83133e3ed6ae1000a774a09ffc37d145575b78036c3341"
+   }
+  }
+ ],
+ "probe_inputs": null,
+ "runner": "tools/sei/run_sei_dft.sh — WORK=<이 폴더>/es · 01_NONE.json · 04_NONE.json 표지 (02 → 03 → 05 → 06)",
+ "rel_base": "stage9 · jobs 의 rel 은 이 계획 폴더 기준 · 입력 sha256 은 es/<잡>/<파일> 텍스트"
+}

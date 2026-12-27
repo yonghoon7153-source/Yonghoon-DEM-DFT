@@ -1,0 +1,8 @@
+&DOS
+    prefix = 'es_Ffree_cfg0039'
+    outdir = './tmp'
+    fildos = 'es_Ffree_cfg0039.dos'
+    ngauss = 0
+    degauss = 0.0036749
+    DeltaE = 0.01
+/

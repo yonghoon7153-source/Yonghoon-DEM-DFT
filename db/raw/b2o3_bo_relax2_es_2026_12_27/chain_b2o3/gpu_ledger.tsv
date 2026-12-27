@@ -1,0 +1,13 @@
+# 원장 — 9 단계 실제 100.72 GPU-h 가 바탕 · 줄: start <epoch> <단계> <잡> / end <epoch> <단계> <잡> <초> <결과> · 상한 230
+start 1797936555 relax2 rx_FP_cfg0019
+end 1798048634 relax2 rx_FP_cfg0019 112076 rc0
+start 1798080437 relax2 rx_FB_cfg0015
+end 1798181447 relax2 rx_FB_cfg0015 101007 rc0
+start 1798181449 relax2 rx_Ffree_cfg0017
+end 1798261865 relax2 rx_Ffree_cfg0017 80414 rc0
+start 1798261873 es es_FB_cfg0040
+end 1798285717 es es_FB_cfg0040 23844 rc0
+start 1798285728 es es_FP_cfg0015
+end 1798309618 es es_FP_cfg0015 23890 rc0
+start 1798309628 es es_Ffree_cfg0039
+end 1798333458 es es_Ffree_cfg0039 23830 rc0

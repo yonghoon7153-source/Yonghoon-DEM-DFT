@@ -1,0 +1,10 @@
+{
+ "why": "04 (DOS 용 nscf) 없음 — 05 dos.x · 06 projwfc.x 는 03 (fixed-occ nscf 7×4×2) 의 파동함수를 읽는다 (카드 12a_12b: 같은 nscf 로 띠틈 · DOS/PDOS)",
+ "lineage": {
+  "relax_output_sha256": "7a8f77eea85f9d5c3bc38ac2993af34a71c192da9993cb05d82d4384b47fc616",
+  "relaxed_xyz_sha256": "f33a38bc42340223b1f8e142ae3e57f61d8e88057a4b4a440fa9e00b69ae11d2",
+  "relax_job": "rx_FP_cfg0015",
+  "family": "F_P"
+ },
+ "by": "b2o3_bo_dft_es.py prepare"
+}

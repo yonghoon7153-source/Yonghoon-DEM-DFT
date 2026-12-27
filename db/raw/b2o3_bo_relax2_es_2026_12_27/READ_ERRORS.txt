@@ -1,0 +1,6 @@
+== es (rc 1)
+⛔ 출력 검사 실패 3 건 — 판독하지 않는다 (아무것도 안 썼다):
+  es_FB_cfg0040: 03: ethr ['1.00E-13'] ≠ 0.1·conv_thr/nelec = 1.68e-14 (다른 conv_thr 의 nscf)
+  es_FP_cfg0015: 03: ethr ['1.00E-13'] ≠ 0.1·conv_thr/nelec = 1.68e-14 (다른 conv_thr 의 nscf)
+  es_Ffree_cfg0039: 03: ethr ['1.00E-13'] ≠ 0.1·conv_thr/nelec = 1.68e-14 (다른 conv_thr 의 nscf)
+

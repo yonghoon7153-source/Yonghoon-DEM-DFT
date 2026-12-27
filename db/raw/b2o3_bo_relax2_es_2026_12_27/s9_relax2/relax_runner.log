@@ -1,0 +1,42 @@
+[12-22 19:49:15] GPU 빌드 → 랭크 1 (GPU 하나당 랭크 하나)
+[12-22 19:49:15] MPI 를 바이너리에서 읽었다: /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/lib/libmpi.so.40
+[12-22 19:49:15]   prefix=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi · mpirun=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun
+[12-22 19:49:15]   ⚠ libnvomp + libgomp 동시 링크 — OMP_NUM_THREADS=1 로 고정(libgomp: TODO 회피)
+[12-22 19:49:15] 코어: 물리 10 · 논리 20 → 랭크 1
+[12-22 19:49:15] 설정 균일성 ✓ (1점 동일 · key e112fb05)
+               occupations = 'smearing'
+               mixing_mode = 'plain'
+               electron_maxstep = 200
+[12-22 19:49:15] 점 1개 · /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun --oversubscribe -np 1 · pw.x=/data/apps/qe-7.4.1-gpu/bin/pw.x · pseudo=/data/work/pseudo
+[12-22 19:49:15]   VRAM 여유 48539 MiB (문턱 45000)
+[12-22 19:49:15]   GPU 독점 확인 (다른 compute 프로세스 0)
+[12-24 02:57:11] ✓ rx_FP_cfg0019  1867분
+[12-24 02:57:11] 끝 — 완료 1 · 건너뜀 0 · 실패 0 · 총 1867분
+[12-24 11:47:17] GPU 빌드 → 랭크 1 (GPU 하나당 랭크 하나)
+[12-24 11:47:18] MPI 를 바이너리에서 읽었다: /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/lib/libmpi.so.40
+[12-24 11:47:18]   prefix=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi · mpirun=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun
+[12-24 11:47:18]   ⚠ libnvomp + libgomp 동시 링크 — OMP_NUM_THREADS=1 로 고정(libgomp: TODO 회피)
+[12-24 11:47:18] 코어: 물리 10 · 논리 20 → 랭크 1
+[12-24 11:47:18] 설정 균일성 ✓ (1점 동일 · key e112fb05)
+               occupations = 'smearing'
+               mixing_mode = 'plain'
+               electron_maxstep = 200
+[12-24 11:47:18] 점 1개 · /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun --oversubscribe -np 1 · pw.x=/data/apps/qe-7.4.1-gpu/bin/pw.x · pseudo=/data/work/pseudo
+[12-24 11:47:18]   VRAM 여유 48539 MiB (문턱 45000)
+[12-24 11:47:18]   GPU 독점 확인 (다른 compute 프로세스 0)
+[12-25 15:50:44] ✓ rx_FB_cfg0015  1683분
+[12-25 15:50:44] 끝 — 완료 1 · 건너뜀 0 · 실패 0 · 총 1683분
+[12-25 15:50:49] GPU 빌드 → 랭크 1 (GPU 하나당 랭크 하나)
+[12-25 15:50:49] MPI 를 바이너리에서 읽었다: /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/lib/libmpi.so.40
+[12-25 15:50:49]   prefix=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi · mpirun=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun
+[12-25 15:50:49]   ⚠ libnvomp + libgomp 동시 링크 — OMP_NUM_THREADS=1 로 고정(libgomp: TODO 회피)
+[12-25 15:50:49] 코어: 물리 10 · 논리 20 → 랭크 1
+[12-25 15:50:49] 설정 균일성 ✓ (1점 동일 · key e112fb05)
+               occupations = 'smearing'
+               mixing_mode = 'plain'
+               electron_maxstep = 200
+[12-25 15:50:49] 점 1개 · /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun --oversubscribe -np 1 · pw.x=/data/apps/qe-7.4.1-gpu/bin/pw.x · pseudo=/data/work/pseudo
+[12-25 15:50:49]   VRAM 여유 48539 MiB (문턱 45000)
+[12-25 15:50:49]   GPU 독점 확인 (다른 compute 프로세스 0)
+[12-26 14:11:03] ✓ rx_Ffree_cfg0017  1340분
+[12-26 14:11:03] 끝 — 완료 1 · 건너뜀 0 · 실패 0 · 총 1340분

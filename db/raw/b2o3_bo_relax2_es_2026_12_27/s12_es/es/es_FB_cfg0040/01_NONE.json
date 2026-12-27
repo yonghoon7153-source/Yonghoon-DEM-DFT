@@ -1,0 +1,10 @@
+{
+ "why": "이완 없음 — 기하는 9 단계 ③ 고정셀 이온 이완의 최종 좌표 (02 · 03 입력에 이미 있다)",
+ "lineage": {
+  "relax_output_sha256": "a0905118120ff51b4e26c7fa7cdd84b776105fdc161e31bd018a9326a5e4b18f",
+  "relaxed_xyz_sha256": "6164c87e6f9e5ffbb36d0cfe6083c2bb37cda6410f91f399af3a57b90c98a702",
+  "relax_job": "rx_FB_cfg0040",
+  "family": "F_B"
+ },
+ "by": "b2o3_bo_dft_es.py prepare"
+}

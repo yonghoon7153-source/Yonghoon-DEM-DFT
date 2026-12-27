@@ -1,0 +1,51 @@
+=== [12-01 19:37:38] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FP_cfg0019
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FP_cfg0019 · 대기 (scf.out 없음)
+=== [12-01 19:37:40] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FB_cfg0015
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FB_cfg0015 · 대기 (scf.out 없음)
+=== [12-01 19:37:42] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_Ffree_cfg0017
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_Ffree_cfg0017 · 대기 (scf.out 없음)
+=== [12-01 19:37:43] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --decision D-2026-12-01-b2o3-bo-placement-amend7-es
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2', 'D-2026-12-01-b2o3-bo-placement-amend7-es']
+  1 rx_FP_cfg0019 · 대기 (scf.out 없음)
+  2 rx_FB_cfg0015 · 대기 (scf.out 없음)
+  3 rx_Ffree_cfg0017 · 대기 (scf.out 없음)
+=== [12-01 19:37:45] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FP_cfg0019
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FP_cfg0019 · 대기 (scf.out 없음)
+=== [12-24 02:57:11] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FP_cfg0019
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FP_cfg0019 · 완료 (판 고정 이완 출력 검사 통과)
+=== [12-24 02:57:14] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FB_cfg0015
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FB_cfg0015 · 대기 (scf.out 없음)
+=== [12-25 15:50:44] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_FB_cfg0015
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_FB_cfg0015 · 완료 (판 고정 이완 출력 검사 통과)
+=== [12-25 15:50:47] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_Ffree_cfg0017
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_Ffree_cfg0017 · 대기 (scf.out 없음)
+=== [12-26 14:11:03] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --job rx_Ffree_cfg0017
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2']
+  rx_Ffree_cfg0017 · 완료 (판 고정 이완 출력 검사 통과)
+=== [12-26 14:11:05] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_relax2.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s9_relax2/relax2_plan.json --decision D-2026-12-01-b2o3-bo-placement-amend7-es
+  계획 결속 OK · sha256 78c283e5b57c91ba · 입력 바이트 = 계획 · 대조 잡 같음 · 결정 active ['D-2026-11-23-b2o3-bo-placement-amend6-relax2', 'D-2026-12-01-b2o3-bo-placement-amend7-es']
+  1 rx_FP_cfg0019 · 완료 (판 고정 이완 출력 검사 통과)
+  2 rx_FB_cfg0015 · 완료 (판 고정 이완 출력 검사 통과)
+  3 rx_Ffree_cfg0017 · 완료 (판 고정 이완 출력 검사 통과)
+=== [12-26 14:11:08] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py prepare --stage9 /data/work/runs/b2o3_bo_2026_11_09/s9_v6 --pseudo_dir /data/work/pseudo --out_dir /data/work/runs/b2o3_bo_2026_11_09/s12_es
+  계획 /data/work/runs/b2o3_bo_2026_11_09/s12_es/es_plan.json · sha256 c2973a6f63954efc
+  F_B    es_FB_cfg0040 ← rx_FB_cfg0040 (이완 출력 a0905118120ff51b · 구조 6164c87e6f9e5ffb)
+  F_P    es_FP_cfg0015 ← rx_FP_cfg0015 (이완 출력 7a8f77eea85f9d5c · 구조 f33a38bc42340223)
+  F_free es_Ffree_cfg0039 ← rx_Ffree_cfg0039 (이완 출력 bc510b6f29f87561 · 구조 120107e3a0df90be)
+  ⚠ 운영값은 제안 (개정 7 비준 전) — GPU run 은 비준 뒤
+=== [12-26 14:11:09] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s12_es/es_plan.json
+  계획 결속 OK · sha256 c2973a6f63954efc · 잡 ['es_FB_cfg0040', 'es_FP_cfg0015', 'es_Ffree_cfg0039'] · 입력 바이트 = 계획
+=== [12-26 14:11:11] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s12_es/es_plan.json
+  계획 결속 OK · sha256 c2973a6f63954efc · 잡 ['es_FB_cfg0040', 'es_FP_cfg0015', 'es_Ffree_cfg0039'] · 입력 바이트 = 계획
+=== [12-26 20:48:42] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s12_es/es_plan.json
+  계획 결속 OK · sha256 c2973a6f63954efc · 잡 ['es_FB_cfg0040', 'es_FP_cfg0015', 'es_Ffree_cfg0039'] · 입력 바이트 = 계획
+=== [12-27 03:27:03] /data/apps/miniforge3/envs/uma/bin/python /data/work/wt_b2o3_chain/tools/doping/b2o3_bo_dft_es.py check --plan /data/work/runs/b2o3_bo_2026_11_09/s12_es/es_plan.json
+  계획 결속 OK · sha256 c2973a6f63954efc · 잡 ['es_FB_cfg0040', 'es_FP_cfg0015', 'es_Ffree_cfg0039'] · 입력 바이트 = 계획

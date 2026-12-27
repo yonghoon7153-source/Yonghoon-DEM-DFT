@@ -1,0 +1,37 @@
+{
+ "schema": "b2o3_chain_finish/v1",
+ "collected": "2026-12-28T01:13:53+09:00",
+ "tip": "0f2ee43ea3bfee42e30fffd37d44c110d322f6de",
+ "tool_sha256": "a120118fb64b94a2392eebdb6edbaa9e69bd10e4067e5aed66f5a91cf122eb60",
+ "redactions": 0,
+ "reading": {
+  "relax2": {
+   "rc": 0,
+   "had_verdict_before": true
+  },
+  "es": {
+   "rc": 1,
+   "had_verdict_before": false
+  }
+ },
+ "left_on_machine": {
+  "s12_es/es/es_FB_cfg0040": {
+   "pdos_atm_files": 314,
+   "pdos_atm_bytes": 65850164,
+   "pdos_atm_list_sha256": "7a9e139604e3494ac9412092f1879a2a9a00ffe62ee8039b4228f541ed72db49",
+   "tmp": true
+  },
+  "s12_es/es/es_FP_cfg0015": {
+   "pdos_atm_files": 314,
+   "pdos_atm_bytes": 65988214,
+   "pdos_atm_list_sha256": "f9eb5aa5e7dcc6713ebaa0adebac25256834e409d2aef9e23676f092b44cb4b8",
+   "tmp": true
+  },
+  "s12_es/es/es_Ffree_cfg0039": {
+   "pdos_atm_files": 314,
+   "pdos_atm_bytes": 65762314,
+   "pdos_atm_list_sha256": "98e956ed22be5f3c44d00ad3c0aad57725c002340f1b6d49ae3296094188ed0e",
+   "tmp": true
+  }
+ }
+}
