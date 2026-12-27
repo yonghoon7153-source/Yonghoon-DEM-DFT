@@ -1,0 +1,727 @@
+{
+ "slug": "kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. X-ray computational tomography images (a) without and (b) with an imaging solid electrolyte particle. The applied pressure was 10 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    578,
+    292,
+    746
+   ],
+   "w": 1285,
+   "h": 840,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 이웃 글이 섞여 캡션 끝 줄까지 다시 잘랐다",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. (a) Stress–strain characteristics of solid electrolytes comprising volume fractions of Li6PS5Cl:Li6PS5Cl0.5I0.5 of 100:0, 50:50, and 0:100. (b) XRD pattern of Li6PS5Cl0.5I0.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    51,
+    562,
+    375
+   ],
+   "w": 1290,
+   "h": 1620,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 이웃 글이 섞여 캡션 끝 줄까지 다시 잘랐다",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f2a",
+   "kind": "figure",
+   "label": "2a",
+   "page": 2,
+   "file": "fig_2a.png",
+   "caption": "응력–변형 (세 조성) + 점선",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    51,
+    562,
+    217
+   ],
+   "w": 1290,
+   "h": 830,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f2b",
+   "kind": "figure",
+   "label": "2b",
+   "page": 2,
+   "file": "fig_2b.png",
+   "caption": "Li6PS5Cl0.5I0.5 의 XRD (Li6PS5Cl · Li6PS5I 자리)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    226,
+    562,
+    339
+   ],
+   "w": 1290,
+   "h": 565,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) Increase in ratio of contact area to applied pressure (dRc/dp) as a function of initial contact ratio (Rc). Particle X-ray computational tomography three-dimensional images (topside) and two-dimensional CT raw images (bottom side) of (b) low and (c) high initial contact ratio particles (yellow: non-contact area; purple: contact area).",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    51,
+    562,
+    672
+   ],
+   "w": 1290,
+   "h": 3105,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 이웃 글이 섞여 캡션 끝 줄까지 다시 잘랐다",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f3a",
+   "kind": "figure",
+   "label": "3a",
+   "page": 3,
+   "file": "fig_3a.png",
+   "caption": "dRc/dp ↔ 처음 접촉 비 (점 · 오차막대 · 점선)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    51,
+    562,
+    209
+   ],
+   "w": 1290,
+   "h": 790,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f3b",
+   "kind": "figure",
+   "label": "3b",
+   "page": 3,
+   "file": "fig_3b.png",
+   "caption": "처음 접촉 비가 낮은 입자 (16.5 → 94.1 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    238,
+    562,
+    399
+   ],
+   "w": 1290,
+   "h": 805,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f3c",
+   "kind": "figure",
+   "label": "3c",
+   "page": 3,
+   "file": "fig_3c.png",
+   "caption": "처음 접촉 비가 높은 입자 (14.6 → 94.1 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    420,
+    562,
+    596
+   ],
+   "w": 1290,
+   "h": 880,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. (a) Increase in ratio of sphericity to applied pressure (dSp/dp) as a function of initial sphericity (Sp). Three-dimensional images and two-dimensional images of X-ray computational tomography of particles with (b) low and (c) high initial sphericity (left-side images show surface rendering; middle images show sliced depictions; right-side images show two-dimensional raw CT image).",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    51,
+    292,
+    628
+   ],
+   "w": 1285,
+   "h": 2885,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 이웃 글이 섞여 캡션 끝 줄까지 다시 잘랐다",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f4a",
+   "kind": "figure",
+   "label": "4a",
+   "page": 4,
+   "file": "fig_4a.png",
+   "caption": "dSp/dp ↔ 처음 구형도 (점 · 오차막대 · 점선)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    51,
+    292,
+    208
+   ],
+   "w": 1285,
+   "h": 785,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f4b",
+   "kind": "figure",
+   "label": "4b",
+   "page": 4,
+   "file": "fig_4b.png",
+   "caption": "처음 구형도가 낮은 입자 (16.5 → 106 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    241,
+    292,
+    385
+   ],
+   "w": 1285,
+   "h": 720,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "f4c",
+   "kind": "figure",
+   "label": "4c",
+   "page": 4,
+   "file": "fig_4c.png",
+   "caption": "처음 구형도가 높은 입자 (16.5 → 94.1 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    421,
+    292,
+    562
+   ],
+   "w": 1285,
+   "h": 705,
+   "dpi": 360,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "패널만 따로 (판독에 쓴 자리)",
+   "viewed_how": "열어서 축 · 눈금 · 범례 · 패널 이름 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Correlation coefficients of influence of pressure on sphericity and contact ratio.",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    657,
+    292,
+    746
+   ],
+   "w": 1429,
+   "h": 495,
+   "dpi": 400,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "recrop": "도구 크롭은 쪽 전체였다 → 제목 줄부터 별표 설명까지 다시 잘랐다",
+   "viewed_how": "열어서 제목 · 머리 행 · 값 · 음의 부호 · 별표를 원문과 맞춰 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 2,
+   "file": "eq_1_sphericity.png",
+   "caption": "구형도: 같은 부피인 구의 겉넓이 ÷ 입자 겉넓이",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    440,
+    562,
+    480
+   ],
+   "w": 1435,
+   "h": 223,
+   "dpi": 400,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "식 번호별 손 크롭",
+   "viewed_how": "열어서 기호 · 지수 · 식 번호가 다 들어갔는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "2",
+   "page": 2,
+   "file": "eq_2_contact_ratio.png",
+   "caption": "접촉 비: 이웃과 닿은 겉넓이 ÷ 입자 겉넓이",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    486,
+    562,
+    511
+   ],
+   "w": 1435,
+   "h": 139,
+   "dpi": 400,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "식 번호별 손 크롭",
+   "viewed_how": "열어서 기호 · 지수 · 식 번호가 다 들어갔는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "3",
+   "page": 3,
+   "file": "eq_3_correlation.png",
+   "caption": "상관계수 (피어슨)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    76,
+    292,
+    111
+   ],
+   "w": 1429,
+   "h": 195,
+   "dpi": 400,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "식 번호별 손 크롭",
+   "viewed_how": "열어서 기호 · 지수 · 식 번호가 다 들어갔는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p1",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 (접촉 넓이와 구형도가 늘었다고 적음)",
+   "rotated_deg": 0,
+   "bbox": [
+    199,
+    281,
+    562,
+    349
+   ],
+   "w": 1664,
+   "h": 313,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p1",
+   "page": 1,
+   "file": "txt_p1_motivation_dem_sphere.png",
+   "caption": "동기: 낱알 거동 자료 없음 · 구로 둔 DEM 을 넘어야 함 (단이 갈려 둘을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    587,
+    292,
+    651
+   ],
+   "w": 1183,
+   "h": 923,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "bbox_more": [
+    [
+     304,
+     378,
+     562,
+     515
+    ]
+   ],
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p1",
+   "page": 1,
+   "file": "txt_p1_cell_pressure_range.png",
+   "caption": "같은 장치 · 0–100 MPa (마지막 낱말은 다음 쪽으로 이어진다)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    608,
+    562,
+    651
+   ],
+   "w": 1183,
+   "h": 198,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_imaging_particle_mechanics_sigma.png",
+   "caption": "요오드 입자 · 분해능 1.0 µm · 75–150 µm · 1 % · 가루층 응력–변형 · 전도도",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    52,
+    292,
+    441
+   ],
+   "w": 1179,
+   "h": 1784,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_definition_sp_rc.png",
+   "caption": "구형도와 접촉 비의 정의 문장 (단이 갈려 둘을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    473,
+    292,
+    569
+   ],
+   "w": 1183,
+   "h": 682,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "bbox_more": [
+    [
+     304,
+     384.5,
+     562,
+     437
+    ]
+   ],
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_statistics_160_images_40_particles.png",
+   "caption": "160 장 · 40 입자 · 처음 값과 기울기 · p 값 (상관 세기의 나머지 기준은 다음 쪽으로 이어진다)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    513,
+    562,
+    744
+   ],
+   "w": 1183,
+   "h": 1059,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_table1_three_correlations.png",
+   "caption": "표 1 설명: 낮은 p 값 셋 · 처음 접촉 비와 크기는 상관 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    143,
+    292,
+    268.5
+   ],
+   "w": 1179,
+   "h": 576,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_drc_low_high.png",
+   "caption": "처음 접촉 비 30 % 앞뒤의 기울기",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    269,
+    292,
+    342
+   ],
+   "w": 1179,
+   "h": 336,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_particle_strain_not_seen.png",
+   "caption": "접촉면의 변화 · 입자의 변형은 보이지 않는다",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    342.3,
+    292,
+    467
+   ],
+   "w": 1179,
+   "h": 573,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_contact_resistance_arrangement.png",
+   "caption": "접촉 저항 무시 [6] · 배열과 흔들기 (가정)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    468,
+    292,
+    603
+   ],
+   "w": 1179,
+   "h": 619,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_dsp_low_high.png",
+   "caption": "처음 구형도 0.45 앞뒤의 기울기 (단이 갈려 둘을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    603.5,
+    292,
+    636
+   ],
+   "w": 1183,
+   "h": 393,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "bbox_more": [
+    [
+     304,
+     682,
+     562,
+     735
+    ]
+   ],
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_internal_void_collapse_hollows.png",
+   "caption": "내부 빈틈이 닫힘 · 표면의 금과 패임 (단이 갈려 둘을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    655,
+    292,
+    739
+   ],
+   "w": 1183,
+   "h": 821,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "bbox_more": [
+    [
+     304,
+     53,
+     562,
+     147.5
+    ]
+   ],
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_dem_initial_shape.png",
+   "caption": "DEM 은 처음 모양을 넣어야 한다 · 입자 사이 작용은 못 다룸",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    148,
+    562,
+    252
+   ],
+   "w": 1183,
+   "h": 477,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_two_phenomena.png",
+   "caption": "전도도가 느는 두 길",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    252.5,
+    562,
+    336
+   ],
+   "w": 1183,
+   "h": 383,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_conclusions.png",
+   "caption": "결론 네 가지",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    346,
+    562,
+    608
+   ],
+   "w": 1183,
+   "h": 1202,
+   "dpi": 330,
+   "src": "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf",
+   "manual_crop": "근거 문단",
+   "viewed_how": "열어서 처음과 끝이 문장 중간에서 끊기지 않았는지 봤다 (2026-12-27)",
+   "viewed": true
+  }
+ ]
+}

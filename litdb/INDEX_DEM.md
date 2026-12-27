@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 498편 · 생성 2026-12-27
+> digest 499편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -79,7 +79,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (117편)
+## 접촉역학 · 소성 (DEM 이론) (118편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -139,6 +139,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `kim2024_lgps_particle_size_pellet_indentation_elastic_recovery_hardness` | 550 MPa 로 누른 LGPS 펠릿을 지름 1.2 mm 구로 20 N 까지 50 번 눌렀다 뗐다 — 인쇄값은 가는 가루 (0.46 µm) 가 굵은 가루 (1.32 µm) 보다 탄성계수가 낮고 (15.0 ↔ 21.7 GPa) 경도가 높다 (0.51 ↔ 0.41 GPa) — ⚠ 되돌아온 깊이는 두 펠릿을 가를 수 없고 (구 | experiment (cold-pressed powder pellet densification 550 MPa | 2026-12-27 | 🖼 30 |
 | `kissel2026_mechanofusion_derived_cathode_composite_microstructures_scalable` | 메카노퓨전 (Hosokawa Picoline + Nobilta · 1,000–10,000 rpm · 5–60 min) 으로 단결정 NCM82 위에 Li₃InCl₆ (+ CB) 껍질 — TEM 두께 ≈5 nm (99:1:0) · ≈100 nm (80:20:1) · XPS 피복률 γ 0.53 → 1.00 · 저압 (3.45  | exp + DEM (메카노퓨전 건식 코팅 · SEM/EDX · 입자 분할 AI · (S)TEM · SPED  | 2026-10-13 | 🖼 46 |
 | `kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation` | 순수 황화물 SE 를 누른 채 (in situ · ≤ 103 MPa) X 선 CT 로 본 densification (입자 파쇄 → 틈 메움 → 상온 가압 소결) 과 XCT 복셀 유한체적 σ_ion ↔ EIS — 주 재료 Li₆PS₅Br (75–150 µm 체 분급) · 계산 ÷ 실측 1.80 (8.7 MPa) → 1.07 | experiment + image-based simulation (in situ XCT 가압 셀 · EIS  | 2026-11-12 | 🖼 44 |
+| `kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity` | 황화물 가루층 속에 섞은 요오드 입자를 누르는 동안 하나씩 따라 본 CT — 두 판 사이의 낱알 압축이 아니라서 힘–변위 대조점은 없다 — ≈15 → ≈94–106 MPa 에 가루층은 얇아지지만 입자의 변형은 사진에 보이지 않고 (저자의 말 · 두 입자 · 94 MPa 까지), 닿은 겉넓이의 몫 (접촉 비) 과 입자 안  | experiment (in situ X-ray CT · sulfide powder compaction · 입 | 2026-12-27 | 🖼 31 |
 | `kogutetsion2002_ep_sphere_rigid_flat` | 변형 탄소성 구 ↔ 강체 평판 접촉의 탄소성 FEM 해석 (KE 모델) — Kogut & Etsion (J. Appl. Mech. 2002) | FEM (continuum, single-contact) | 2026-06-26 | 🖼 8 |
 | `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` | 순수 Li₆PS₅Cl (NEI) 을 누른 채 (in situ · 76.2 → 510 MPa) 싱크로트론 μ-CT + EIS 로 본 '냉간 소결' — 큰 (2 차) 입자 파쇄 · 입자 개수 · 형상 · 기하 tortuosity · 30 분 유지 · 76.2 MPa 로 감압 · 저온 EIS + DRT 로 벌크 ↔ 입계 분리  | experiment (in situ μ-CT + EIS 가압 셀 · 저온 EIS DRT/CNLS impeda | 2026-11-12 | 🖼 64 |
 | `lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model` | 같은 50% 피복에서도 접촉이 한쪽에 몰리면 NMC955가 먼저 국소 수축한다 — 2C에서 급수축 기준 도달 1,211초 대 균일 접촉 1,480초, 작은 LPSCl을 쓴 전극은 100사이클 뒤에도 CAM 둘레 피복 78.8%를 유지한다(큰 LPSCl 57.2%, 히스토그램 표기 57.3%) — 박리 위험은 3D 단입자  | 3D 단입자 전기화학–확산–탄성 FEM + 가압 전 2D 자유낙하 DEM + 단면 SEM 피복 통계·전기화학 | 2026-11-29 | 🖼 31 |
