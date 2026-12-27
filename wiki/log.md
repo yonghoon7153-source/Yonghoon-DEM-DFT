@@ -4442,3 +4442,12 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 범위: 1D 균질 truth · 모형을 아는 적합 · 이중층 용량이 접촉 면적에 비례한다는 가정 (R5) 아래. 실제 셀에서 갈린다는 뜻이 아니다. [[assb-lampe-contact-product-degeneracy]] 의 처방 표는 바꾸지 않았다.
 - 하지 않은 것: RUN_SCOPE 변경 0 · C1 · C2b · 멈춘 기록 수정 0 · 수치 복사 0 · C3 시작 0 · R5 를 직접 잰 논문 찾기 0 (사용자 결정 대기).
 - 근거 [[assb-synthetic-truth-contact-loss-requirements]] · [[near-optimal-set-width-measurement]].
+
+## [2026-12-27] ingest | 이중층 용량과 실제 접촉 면적 (요구 R5) 문헌 찾기 — 요약본 다섯 · 개념 하나 · R5 는 가정으로 유지
+- 사용자 결정 "C2 닫고 논문 찾기" (2026-12-27). 등급표는 찾기 전에 `followups/assb-contact-truth/DESIGN_C2_v1.md` §12-10 에 먼저 커밋했다 (`b25fd16e`). 최근 24 개월을 먼저, 고전을 나중에 찾았다. 새 계산 · 맞춤 · 원자료 처리 0 — `[재현]` 은 인쇄된 수의 비와 지수뿐이다.
+- **결과**: 활물질과 고체 전해질의 면에서 접촉 면적을 따로 재어 '용량이 그 면적에 비례한다' 를 보인 논문을 **찾지 못했다** (없다는 뜻이 아니다). 새 후보 하나 (Ohashi · Kobayashi 2025) 는 본문을 못 열어 판정 보류. 저장된 요약본 146편을 같은 표로 다시 매기니 18호가 세 조건을 글자대로 채우는데, 거기서는 용량이 면적을 따라가지 않는다 (약한 맞춤 — 반증 아님).
+  다른 계면에는 맞은 예가 있다 (액체 · Li 금속 · 연료전지). 그러나 액체의 기준 논문 (Oswald 2020) 도 303 사이클 뒤 자료에서는 2.5 배 어긋난다. ⇒ R5 는 가정으로 남고, C2a 의 두 배율을 '면적' · '교환전류' 로 부를 때는 "R5 를 가정하면" 을 붙인다.
+- 새 요약본 다섯: [[assb-double-layer-capacitance-vs-contact-area]] 의 근거 — `raw/papers/oswald2020_ncm-capacitance-vs-bet-area-cracking.md` · `raw/papers/krauskopf2019_li-mg-llzo-interface-capacitance-contact-loss.md` · `raw/papers/doppler2016_ni-ysz-pattern-electrode-capacitance-area.md` · `raw/papers/burton2026_contact-area-from-cpe-capacitance-ctta-argyrodite.md` · `raw/papers/miyahara2026_hard-carbon-particle-size-interfacial-capacitance-assb.md`. 공개본을 읽기 도구로 글자만 봤다 (그림 못 봄 · PDF 보관 안 함 · 못 받은 쪽은 각 머리에 적음). 영어 인용문은 받은 글자와 기계로 대조했다. `assb` 번호는 매기지 않았다 (117호에서 멈춤).
+- 새 개념 쪽 하나: [[assb-double-layer-capacitance-vs-contact-area]] (`unverified`). 갱신: [[assb-synthetic-truth-contact-loss-requirements]] R5 줄 (Oswald 2020 '미흡수' 를 닫음) · [[assb-lampe-contact-product-degeneracy]] 18호 검사 A 에 한 줄 · [[assb-contact-loss-vs-lampe]] 상태 기록 한 항목 (채움표 칸 이동 0) · 색인. 이 세 쪽의 `verifiedAt` 은 2026-12-24 그대로다 — 새 줄은 원문 대조를 따로 받지 않았다.
+- 본문만 일부 읽었거나 초록 · 발췌만 본 논문은 요약본을 만들지 않고 개념 쪽 표에 읽은 만큼을 적었다. 못 연 것의 목록과 각각이 정해 줄 것도 그 쪽에 있다.
+- 옮기지 않은 것: 통째로 고립된 몫 (θ) 의 자료일 수 있는 Gamo 등 2026 (*Adv. Sci.* 13, e76825 · 공개) — 안 읽음, C3 를 하게 되면 먼저 볼 것.
