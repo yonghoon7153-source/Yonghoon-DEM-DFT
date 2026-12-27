@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 479편 · 생성 2026-12-27
+> digest 481편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -41,7 +41,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | 체 분급한 Li₆PS₅Cl (Ampcera 0.5–150 µm → <20 · 20–50 · 50–150 µm) 의 입도 등급이 순수 SE 이온 전도 · 복합양극 유효 이온 전도 · 전도도 기반 tortuosity · Li 금속 반쪽셀에 미치는 영향 — 임피던스 연구 — Yadav · Davoisne · Morcrette  | experiment (체 분급 LPSCl · SS 차단전극 EIS · Li\|SE\|복합양극\|SE\|Li 대칭셀  | 2026-10-30 | 🖼 6 |
 | `yano2026_se_psd_width_ionic_tortuosity_dem` | Li₆PS₅Cl 입도 분포 폭이 복합양극 이온 경로 tortuosity 에 미치는 영향 — 원 분말 (넓은 PSD) ↔ 습식 볼밀 분말 (좁은 PSD) 혼합 4 조성 · 차단전극 EIS + EDEM-EEPA DEM + A∗ 최단 경로 (입자 수 보정 τ∗) — Yano · Hofer · Ohsaki (교신) · … · K | experiment + DEM (EDEM 2024.1 EEPA · A* shortest-path τ_geo  | 2026-10-30 | 🖼 17 |
 
-## MPM · 연속체 (30편)
+## MPM · 연속체 (31편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `devaucorbeil2020_mpm_after_25_years_review` | MPM after 25 years: theory, implementation, applications (리뷰) — de Vaucorbeil, Nguyen, Sinaie, Wu (Adv. Appl. Mech. 2020) | MPM 리뷰(review) | 2026-06-26 | — |
 | `gritton2017_mpm_chemomechanical_coupling_silicon_anode` | MPM 에 확산을 얹은 화학–역학 양방향 결합 — 입자에 실은 농도 · 응력 의존 확산계수 · 리튬화 자유 변형률을 변형률 속도에 더하는 hypoelastic–plastic + 밀도를 올려 준정적으로 (질량 스케일링) · 3D 규소 나노기둥의 리튬화 → 탈리튬화 한 바퀴 ★★ 접촉 없음 (한 속도장 = 붙음) · 정량 검 | MPM (명시적 CPDI-MPM · Uintah — 입자에 실은 정규화 농도의 확산 풀이 + 응력 의존 확산 | 2026-11-11 | 🖼 66 |
 | `guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison` | 암시적 MPM (격자 변위 증분의 Newton 반복 + 사다리꼴 시간 적분) — 준정적은 질량 행렬 · 관성항을 빼서 · 2D 평면변형률 초탄성 빌릿 50 % 압축이 암시 FE (NIKE3D) 와 가로 변위 2.1 % (정적) · 2.5 % (동적 판 50 cm/s) 로 맞고 명시 MPM 은 같은 동적 문제에서 6.7 % | MPM (방법 논문 — 암시 MPM · Newton 증분-반복 · 사다리꼴 (요약은 Newmark) 시간 적 | 2026-11-12 | 🖼 53 |
+| `guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone` | MPM 알갱이 사이 결합을 응집 영역으로 넣는 법 — 끊어지는 결합은 누르기만 하는 시험에서만 풀었고, 압력을 내리는 시험에서는 끊김 변위를 20 µm 로 크게 두었다 · 결합은 누르기와 풀기가 끝난 뒤 한 번만 심는다 — ⚠ 탄성 알갱이 · 소성 없음 · 격자 수렴 없음 · "강도" 240 GPa 는 기울기를 정하는 수 | MPM method (cohesive zones for bonded grains · penalty conta | 2026-12-27 | 🖼 73 |
 | `homel2017_mpm_field_gradient_partitioning_fracture_self_contact` | MPM 에서 속도장을 알갱이 수만큼 늘리지 않는 접촉 — 손상장 (또는 표면 표지) 의 기울기로 노드마다 물질을 두 속도장으로 나눠 마찰 접촉 · 분리 · 파괴 · '자기 접촉' ★★★ 후보 A′ 의 '장 2 개' 길 + R7 (AM 파괴) 부품 — Homel & Herbold (IJNME 2017) | MPM (명시적 CPDI-MPM · 손상장 / 표면 표지장의 기울기로 노드마다 두 속도장 분할 (DFG pa | 2026-11-10 | 🖼 36 |
 | `hu2018_mls_mpm_cpic_two_way_rigid_coupling` | MLS-MPM 의 원전 — 형상함수 기울기 없이 APIC 의 C_p 로 힘 · 변형구배 (전달 2 배) + CPIC: 색칠 거리장으로 격자 한 장에서 변위 불연속 · 강체 양방향 결합 ★★★ 우리 Taichi MPM 의 뿌리 · 후보 A / A′-0 부품 — Hu, Fang 외 5 인 (ACM TOG 2018) | MPM (명시적 MLS-MPM · APIC/PolyPIC 전달의 MLS 유도 + CPIC 색칠 거리장 · 강 | 2026-11-10 | 🖼 37 |
 | `klar2016_dp_sand_animation` | 모래(sand) 애니메이션을 위한 Drucker-Prager 탄소성 — Klár (ACM TOG 2016, SIGGRAPH) | MPM | 2026-06-26 | 🖼 18 |
@@ -437,7 +438,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (88편)
+## 기타 (89편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -519,6 +520,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `strauss2020_conductive_additive_argyrodite_ssb_cycling` | 같은 1 wt% 도전재라도 LiNbO₃ 코팅 NCM622–Li₆PS₅Cl 펠릿에서 Super C65는 무첨가보다 방전용량과 율특성을 높이고, Ketjenblack은 첫 효율 78%·50회 유지율 73%·가장 큰 계면저항을 보인다 — 탄소의 전도 이득과 전해질 분해를 구별하는 실험이지 압밀 모델은 아니다 — Strauss  | 실험 · 냉간 압축 펠릿 전고체전지 · 양극 도전재 대조 · 충방전/EIS/SEM–EDS/XPS/XRD | 2026-11-29 | 🖼 13 |
 | `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models — Tarasevich & Eserkepov (EPL 2026, 153, 51001) | theory (평균장 해석식) + 시뮬레이션 (2D 무작위 선분 망 · '기억' 모형) · Q3D 자료는 r | 2026-12-01 | 🖼 5 |
 | `thiel1981_comment_ordered_random_mixture_nomenclature` | ‘ordered’는 더 균일하다는 뜻이 아니다 — 응집체 해체는 완전 ordered 혼합의 세 조건 중 하나이며, 혼합 유형과 표본 조성의 균일도를 따로 써야 한다는 논평 · 새 실험 없음 — W. J. Thiel 외 (Powder Technology, 1981) | Letter to the Editor · 분말 혼합 명명법 논평 · 신규 실험·시뮬레이션 없음 | 2026-11-29 | — |
+| `vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct` | 500 MPa 로 다 누른 Li₆PS₅Cl 펠릿을 ≈10 MPa 로 한 번 더 눌렀다 뺄 때 천천히 (5.5 × 10⁻⁵ s⁻¹) 하면 CCD 가 ≈3 배 · 이온 전도도가 1.05 → 1.60 mS/cm 라는 보고 — 그러나 바꾼 것은 첫 압밀의 속도가 아니고, 실험 쪽 기공 숫자가 없고, 2 시간 유지는 CCD 를 올 | experiment + DEM (LIGGGHTS · Hertz + SJKR cohesive contact · | 2026-12-27 | 🖼 45 |
 | `walther2020_carbon_additive_decomposition_thiophosphate_cathode` | VGCF는 NCM622를 전자망에 더 연결하지만 전위를 가한 VGCF–β-Li₃PS₄ 접촉 자체도 분해 자리다 — NCM 없는 대조 전극의 CV·XPS, 복합 양극의 긴 황 사슬 조각, 62회 뒤 뒤집힌 용량 이득을 함께 읽어야 한다 — Walther et al. (Chemistry of Materials, 2020) | 실험 · 펠릿형 ASSB · VGCF 유무 장기 사이클 · NCM 없는 CV 대조 · 사후 XPS 및 표면/ | 2026-11-29 | 🖼 18 |
 | `wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni` | LCO · NMC333/532/622/811 의 전자·이온 전도도를 Ni 함량의 함수로 분리 측정 (SPS 치밀 펠릿 · 이온차단 Ag 전극) — Wang et al. (J. Power Sources 2018, Univ. of Washington) | experiment (impedance + DC polarization, SPS-sintered pellet | 2026-09-25 | 🖼 20 |
 | `wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode` | 먼저 반응한 곳의 평형전위가 얼마나 떨어지는지가 다음 반응의 폭을 정한다 — 전도도 비는 초기 우세면을, OCV–SOC 기울기는 편재의 지속을 설명하지만, 방전 중간에 전극 중앙을 지나는 피크는 저전류 NMC811의 고정된 내부 최대를 입증하지 않는다 — Fan Wang · Journal of The Electrochem | 이론 · Li 금속 반쪽전지 정전류 방전 P2D + 두 구역 등가회로 · 수송/반응 계산 (DEM·MPM·가 | 2026-11-29 | 🖼 8 |

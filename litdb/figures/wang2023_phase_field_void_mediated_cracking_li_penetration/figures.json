@@ -1,0 +1,1412 @@
+{
+ "slug": "wang2023_phase_field_void_mediated_cracking_li_penetration",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+  "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Numerical model and experimental veriﬁcation: a) left: the voids in Li/Li6PS5Cl interface obtained in Bruce’s experiments;[4b] right: the schematic for the model, blue arrows represent the stack pressure, the red line denotes the ﬁxed boundary, and the green lines for periodic bound- ary, the radius of semicircle region for void is R, in discharging case and stack pressure at 5 and 10 MPa, R = 5 μm, in charging case, R = 10 μm; b) current density, j0 versus applied voltage Vapply for experiment and simulation, respectively, and the inset ﬁgure shows j0 versus time for applied voltage at 20 and 2 mV; left ﬁgures in c,d) are the cracks after plating observed by Ning et al.,[7] right ﬁgures in c,d) are the cracks obtained in our simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    74.5,
+    549.3,
+    413.4
+   ],
+   "w": 2085,
+   "h": 1413,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Void’s evolution in discharge process with stack pressure at 1MPa: a–f) are the morphology and lithium ions concentration, respectively, at 1, 5, and 7s.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.7,
+    75.4,
+    546.4,
+    387.1
+   ],
+   "w": 2087,
+   "h": 1299,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Cracks and dendrites’ formation and evolution in charge process with stack pressure at 1 MPa: a) the initial morphology at 0s of cell; b) the relation between the crack length in SSE (Li6PS5Cl) versus time for crack 1 and crack 2 at 2.5s noted in inset ﬁgure c), respectively; d–f) are the order parameters (p1); g–i) are the order parameter of lithium (p1+2p3), j–l) are the dimensionless strain energy distribution (𝜉/𝜉cr) at 0.8, 1.5, and 2s.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    74.5,
+    549.3,
+    325.3
+   ],
+   "w": 2085,
+   "h": 1046,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Analysis of critical current density (CCD): a) the voltage (V) versus time (s) at constant current density ranging from 15 to 25A m−2, b,c) are the morphology (p1+2p2) for the current density at 17 and 18A m−2 at 20s, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.7,
+    76.2,
+    546.4,
+    320.2
+   ],
+   "w": 2087,
+   "h": 1018,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Cell performance with stack pressure at 5 and 10MPa: a,b) are the morphology with and without the consideration of electrochemical re- action at 5 MPa at 0.6 and 0.5s, respectively. c,d) are at 10 MPa, respec- tively, at 0.8 and 0.31s. The radius of the void is 5 μm for these four models.",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    479.4,
+    546.4,
+    722.5
+   ],
+   "w": 1021,
+   "h": 1014,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Inhibition of cracks by applying lateral stress: a) possible set for the ASSLBs cell; b) schematic for our model, the lateral stress is added, and the others are the same as Figure 1a; c) lithium’s morphology. d–i) are, respectively, the morphology and dimensionless strain energy (𝜉/𝜉cr) with 3 GPa lateral stress at 1.5, 2.5, and 5 s.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    74.5,
+    549.3,
+    448.9
+   ],
+   "w": 2085,
+   "h": 1561,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Figure 7. The map for cell design to eliminate crack: the map of 103𝜉cr/E versus −𝜎22/E for three diﬀerent partial molar volume in SSE 13.4, 17.9, and 22.4 cm3 mol−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    75.4,
+    546.4,
+    323.6
+   ],
+   "w": 1021,
+   "h": 1035,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Figure 8. The stability map for fracture toughness and corresponding CCD: the map of applied current density J versus 103𝜉cr/E for partial mo- lar volume 22.4 cm3 mol−1 in SSE, where blue dot and black dot represent the upper bound and lower bound of CCD at corresponding 103𝜉cr/E.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    75.4,
+    293.5,
+    351.5
+   ],
+   "w": 1019,
+   "h": 1151,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 7,
+   "file": "fig_S1.png",
+   "caption": "Figure S1 Relation between cr and KIc: (a) simulation result of a standard test with a pre-notched specimen under an applied tensile stress of 21 MPa, (b) the enlarged view of strain energy distribution near the crack tip, and (c) the simulated relation between 107cr and KIc 2 .",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    126.2,
+    509.1,
+    405.7
+   ],
+   "w": 1761,
+   "h": 1166,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 9,
+   "file": "fig_S2.png",
+   "caption": "Figure S2 The simulation results and its fitted line of L versus Vapply. Secondly, in ref. [9] it points out that diffusion in pore surfaces is speedier than that in the bulk lithium, therefore, a higher mobility coefficient for the void is used in this model, i.e., 3 1 = 2. In this work, we assume that 3is 100 times higher than L, that is DR = 100, which gives rise to the results shown in Figure 2. And for different DRs, e.g., 5, 10, and 50, the morphology of the maintained void",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    286.3,
+    509.1,
+    627.7
+   ],
+   "w": 1761,
+   "h": 1424,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 10,
+   "file": "fig_S3.png",
+   "caption": "Figure S3 Void’s aintain d o phology in dis ha g p o ss with stack pressure at 1 MPa for DR at (a) 5, (b) 10 and (c) 50.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    187.2,
+    509.1,
+    376.9
+   ],
+   "w": 1761,
+   "h": 791,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 빼고 잘랐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 10,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Parameters used in the simulation (SI 인쇄 9–10 쪽 · 두 쪽에 걸친 표 전체)",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    457.4,
+    527.3,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      67.8,
+      457.4,
+      527.3,
+      756.4
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      67.8,
+      70.3,
+      527.3,
+      481.1
+     ]
+    }
+   ],
+   "w": 1916,
+   "h": 2972,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 Fig. S3 와 본문이 섞이고 둘째 쪽 (탄성 · Lk · Lcr · γ · δ · 크리프) 이 빠졌다 → 두 쪽을 이어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 9,
+   "file": "eq_01_free_energy.png",
+   "caption": "식 1 (p.9) · 전체 자유 에너지 = 역학 + 화학 + 계면 + 전기",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    396.4,
+    548.0,
+    421.0
+   ],
+   "w": 1361,
+   "h": 137,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 9,
+   "file": "eq_02_order_parameters.png",
+   "caption": "식 2 · 3 (p.9) · 질서 변수 p1 (Li) · p2 (SSE) · p3 (보이드 · 균열) 를 포화 농도로 나눈 농도로 정의 · 농도 변수 다섯",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    483.7,
+    548.0,
+    551.4
+   ],
+   "w": 1361,
+   "h": 377,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 9,
+   "file": "eq_04_electric_energy.png",
+   "caption": "식 4 (p.9) · 전기 에너지 밀도",
+   "rotated_deg": 0,
+   "bbox": [
+    302.4,
+    704.8,
+    548.0,
+    723.4
+   ],
+   "w": 1365,
+   "h": 104,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 10,
+   "file": "eq_05_interface_energy.png",
+   "caption": "식 5 (p.10) · 계면 에너지 밀도",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    160.1,
+    290.5,
+    188.0
+   ],
+   "w": 1366,
+   "h": 156,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 10,
+   "file": "eq_06_chemical_energy.png",
+   "caption": "식 6 (p.10) · 화학 에너지 밀도 (이중 우물 + 이상 용액)",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    223.6,
+    290.5,
+    316.0
+   ],
+   "w": 1366,
+   "h": 514,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 10,
+   "file": "eq_07_mechanical_energy.png",
+   "caption": "식 7 (p.10) · 역학 에너지 f_mech = g(p3)(ξ − ξcr) + ξcr",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    377.8,
+    290.5,
+    392.2
+   ],
+   "w": 1366,
+   "h": 81,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 10,
+   "file": "eq_08_strain_energy.png",
+   "caption": "식 8 (p.10) · 변형 에너지 밀도 ξ = ½ ε_el (D ε_el)",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    406.6,
+    290.5,
+    427.8
+   ],
+   "w": 1366,
+   "h": 119,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 10,
+   "file": "eq_09_chemical_strain.png",
+   "caption": "식 9 (p.10) · 화학 변형 ε_mis = Ω (c_Li+ − c0) I — 균열을 여는 응력의 원천",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    508.2,
+    290.5,
+    526.9
+   ],
+   "w": 1366,
+   "h": 105,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 10,
+   "file": "eq_10_total_strain.png",
+   "caption": "식 10 (p.10) · 전체 변형률 (작은 변형)",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    637.0,
+    290.5,
+    655.6
+   ],
+   "w": 1366,
+   "h": 105,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 10,
+   "file": "eq_11_li_creep.png",
+   "caption": "식 11 (p.10) · Li 멱법칙 크리프",
+   "rotated_deg": 0,
+   "bbox": [
+    44.9,
+    699.7,
+    290.5,
+    725.9
+   ],
+   "w": 1366,
+   "h": 146,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 10,
+   "file": "eq_12_allen_cahn_li.png",
+   "caption": "식 12 (p.10) · p1 (Li) 의 Allen–Cahn 식 · Lk3 h13 항 = Li|보이드 면의 반응",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    130.4,
+    553.6,
+    276.1
+   ],
+   "w": 1401,
+   "h": 811,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 10,
+   "file": "eq_13_allen_cahn_sse_crack.png",
+   "caption": "식 13 (p.10) · p2 (SSE) 의 Allen–Cahn 식 · 마지막 항이 균열 (Lcr h23 H(σI) dg/dp3 (ξ − ξcr))",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    291.4,
+    553.6,
+    414.2
+   ],
+   "w": 1401,
+   "h": 684,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq-14",
+   "page": 10,
+   "file": "eq_14_nernst_planck.png",
+   "caption": "식 14 (p.10) · Li+ 의 Nernst–Planck 식",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    532.0,
+    546.4,
+    556.5
+   ],
+   "w": 1361,
+   "h": 137,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq-15",
+   "page": 10,
+   "file": "eq_15_poisson.png",
+   "caption": "식 15 (p.10) · 전하가 0 이 아닌 Poisson 식",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    624.3,
+    546.4,
+    637.8
+   ],
+   "w": 1361,
+   "h": 76,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 11,
+   "file": "eq_16_equilibrium.png",
+   "caption": "식 16 (p.11) · 힘 평형",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    94.0,
+    293.1,
+    106.7
+   ],
+   "w": 1357,
+   "h": 71,
+   "dpi": 400,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS10",
+   "kind": "equation",
+   "label": "eq-S10",
+   "page": 4,
+   "file": "eq_S10_excess_potential.png",
+   "caption": "식 S9 · S10 (SI 인쇄 3 쪽) · 초과 전기화학 퍼텐셜 = 전기화학 + 탄성 (−g Ω tr σ) + 파괴",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    216.8,
+    508.2,
+    400.2
+   ],
+   "w": 2342,
+   "h": 1020,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS11",
+   "kind": "equation",
+   "label": "eq-S11",
+   "page": 4,
+   "file": "eq_S11_net_reaction_rate.png",
+   "caption": "식 S11 (SI 인쇄 3 쪽) · 알짜 반응 속도 · 넷째 항이 균열",
+   "rotated_deg": 0,
+   "bbox": [
+    160.9,
+    490.4,
+    508.2,
+    640.4
+   ],
+   "w": 1930,
+   "h": 834,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eSH",
+   "kind": "equation",
+   "label": "eq-SH",
+   "page": 5,
+   "file": "eq_S_gate_functions.png",
+   "caption": "번호 없는 식 (SI 인쇄 4 쪽) · 인장일 때만 1 인 H(σI) 와 되돌림을 막는 Ψ(ξ)",
+   "rotated_deg": 0,
+   "bbox": [
+    156.7,
+    147.4,
+    440.5,
+    186.4
+   ],
+   "w": 1578,
+   "h": 218,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS13",
+   "kind": "equation",
+   "label": "eq-S13",
+   "page": 5,
+   "file": "eq_S13_allen_cahn_sse.png",
+   "caption": "식 S13 (SI 인쇄 4 쪽) · p2 식 (본문 식 13 에 없는 Ψ(ξ) 가 들어 있다)",
+   "rotated_deg": 0,
+   "bbox": [
+    98.3,
+    517.6,
+    509.1,
+    646.3
+   ],
+   "w": 2284,
+   "h": 716,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eSL",
+   "kind": "equation",
+   "label": "eq-SL",
+   "page": 6,
+   "file": "eq_S_mobility_coefficients.png",
+   "caption": "번호 없는 식 (SI 인쇄 5 쪽) · Ls · Lk · Lcr · Λ 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    88.1,
+    127.1,
+    423.5,
+    407.4
+   ],
+   "w": 1864,
+   "h": 1559,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS14",
+   "kind": "equation",
+   "label": "eq-S14",
+   "page": 8,
+   "file": "eq_S14_S15_constant_current.png",
+   "caption": "식 S14 · S15 (SI 인쇄 7 쪽) · 일정 전류를 거는 법 · C0 = 전류–전압 관계를 맞추는 상수",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    555.7,
+    509.1,
+    657.3
+   ],
+   "w": 2347,
+   "h": 565,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS16",
+   "kind": "equation",
+   "label": "eq-S16",
+   "page": 9,
+   "file": "eq_S16_mobility_vs_voltage.png",
+   "caption": "식 S16 (SI 인쇄 8 쪽) · Lη = 4.87 V − 5.37×10⁻⁴",
+   "rotated_deg": 0,
+   "bbox": [
+    203.3,
+    146.5,
+    509.1,
+    183.8
+   ],
+   "w": 1700,
+   "h": 208,
+   "dpi": 400,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p2_faraday",
+   "kind": "text",
+   "label": "p2-faraday",
+   "page": 2,
+   "file": "txt_p2_faraday_stress_vs_this_model.png",
+   "caption": "p.2 — 앞선 모델의 Faraday 응력 (균열 끝이 늘 Li 로 찼다는 가정) 과 다르다고 적은 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    46.6,
+    293.9,
+    290.5,
+    501.5
+   ],
+   "w": 1017,
+   "h": 866,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p2_model",
+   "kind": "text",
+   "label": "p2-setup",
+   "page": 2,
+   "file": "txt_p2_model_setup_boundary_2d.png",
+   "caption": "p.2 — 50 × 100 µm · R 5 µm · 1 MPa · 아래 고정 · 옆 주기 · 2D 평면 변형",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    415.1,
+    545.5,
+    643.8
+   ],
+   "w": 1017,
+   "h": 954,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3_valid",
+   "kind": "text",
+   "label": "p3-validation",
+   "page": 3,
+   "file": "txt_p3_40mV_validation.png",
+   "caption": "p.3 — 40 mV = 40 A/m² · 0.8 · 1.1 s 의 균열이 실험과 \"very similar\"",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    436.7,
+    293.1,
+    655.6
+   ],
+   "w": 1018,
+   "h": 913,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3_strip",
+   "kind": "text",
+   "label": "p3-stripping",
+   "page": 3,
+   "file": "txt_p3_stripping_void_growth.png",
+   "caption": "p.3 — R 5 µm · DR 100 · 40 mV · 1 MPa 에서 보이드가 자라 5–7 s 에 멈춘다",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    523.5,
+    548.0,
+    720.8
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      303.2,
+      523.5,
+      548.0,
+      720.8
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      44.9,
+      403.2,
+      289.7,
+      413.4
+     ]
+    }
+   ],
+   "w": 1021,
+   "h": 878,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p4_nocrack",
+   "kind": "text",
+   "label": "p4-no-crack",
+   "page": 4,
+   "file": "txt_p4_no_crack_in_stripping.png",
+   "caption": "p.4 — 박리 때 전해질은 압축이라 갈라지지 않는다 · 도금 때 반대가 된다",
+   "rotated_deg": 0,
+   "bbox": [
+    46.6,
+    545.1,
+    290.5,
+    721.7
+   ],
+   "w": 1017,
+   "h": 737,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p4_xi",
+   "kind": "text",
+   "label": "p4-xi-cr",
+   "page": 4,
+   "file": "txt_p4_xi_cr_KIc_two_cracks.png",
+   "caption": "p.4 — ξcr 6 MJ/m³ ↔ K_Ic 0.22 · R 10 µm · 균열 둘 가운데 하나만 자란다",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    524.3,
+    546.4,
+    655.6
+   ],
+   "w": 1021,
+   "h": 548,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5_contract",
+   "kind": "text",
+   "label": "p5-contraction",
+   "page": 5,
+   "file": "txt_p5_li_depletion_tension.png",
+   "caption": "p.5 — Li+ 부족 → 수축 → 인장 · ξ 가 ξcr 의 거의 네 배",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    415.1,
+    293.1,
+    578.5
+   ],
+   "w": 1018,
+   "h": 682,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5_ccd",
+   "kind": "text",
+   "label": "p5-ccd",
+   "page": 5,
+   "file": "txt_p5_ccd_three_types.png",
+   "caption": "p.5 — 전압 곡선 세 갈래 · CCD 17–18 A/m²",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    622.6,
+    293.1,
+    721.7
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      49.1,
+      622.6,
+      293.1,
+      721.7
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      304.9,
+      338.0,
+      548.9,
+      546.4
+     ]
+    }
+   ],
+   "w": 1018,
+   "h": 1295,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5_sub",
+   "kind": "text",
+   "label": "p5-subsurface",
+   "page": 5,
+   "file": "txt_p5_p6_crack_starts_subsurface.png",
+   "caption": "p.5–6 — 균열은 표면이 아니라 표면 바로 아래에서 시작한다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.9,
+    644.6,
+    548.9,
+    721.7
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      304.9,
+      644.6,
+      548.9,
+      721.7
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      46.6,
+      338.0,
+      290.5,
+      349.8
+     ]
+    }
+   ],
+   "w": 1018,
+   "h": 385,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p7_stack",
+   "kind": "text",
+   "label": "p7-stack",
+   "page": 7,
+   "file": "txt_p7_stack_pressure_harmful.png",
+   "caption": "p.7 — 5 · 10 MPa 결과와 \"적층 압력이 얼마든 CCD 를 넘으면 갈라진다\" 는 주장",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    501.5,
+    293.1,
+    720.8
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      49.1,
+      501.5,
+      293.1,
+      720.8
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      304.9,
+      469.3,
+      548.9,
+      502.3
+     ]
+    }
+   ],
+   "w": 1018,
+   "h": 1065,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p8_lateral",
+   "kind": "text",
+   "label": "p8-lateral",
+   "page": 7,
+   "file": "txt_p7_p8_lateral_3GPa.png",
+   "caption": "p.7–8 — 옆 압력 3 GPa · 세라믹은 1–5 GPa 를 견딘다는 근거 · 40 A/m² 에서도 안 갈라짐",
+   "rotated_deg": 0,
+   "bbox": [
+    304.9,
+    700.5,
+    548.9,
+    721.7
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      304.9,
+      700.5,
+      548.9,
+      721.7
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      46.6,
+      74.5,
+      290.5,
+      183.8
+     ]
+    }
+   ],
+   "w": 1018,
+   "h": 558,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p8_xi1",
+   "kind": "text",
+   "label": "p8-xi-below-1",
+   "page": 8,
+   "file": "txt_p8_strain_energy_below_one.png",
+   "caption": "p.8 — 옆 압력이 있으면 보이드 옆 ξ/ξcr 이 1 보다 작다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    46.6,
+    183.8,
+    290.5,
+    360.8
+   ],
+   "w": 1017,
+   "h": 739,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p8_range",
+   "kind": "text",
+   "label": "p8-range",
+   "page": 8,
+   "file": "txt_p8_xi_cr_range.png",
+   "caption": "p.8 — ξcr 1.8×10⁶–1.6×10⁸ J/m³ ↔ K_Ic 0.1–1 · 무차원 축",
+   "rotated_deg": 0,
+   "bbox": [
+    46.6,
+    525.2,
+    290.5,
+    721.7
+   ],
+   "w": 1017,
+   "h": 820,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p9_ccd",
+   "kind": "text",
+   "label": "p9-infinite-ccd",
+   "page": 9,
+   "file": "txt_p9_infinite_ccd_threshold.png",
+   "caption": "p.9 — CCD 의 위아래 한계 · 10³ξcr/E ≈ 1.6 에서 무한대 · K_Ic ≈ 1.1",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    399.0,
+    293.1,
+    617.5
+   ],
+   "w": 1018,
+   "h": 911,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_charge",
+   "kind": "text",
+   "label": "p10-charge",
+   "page": 10,
+   "file": "txt_p10_charge_accumulation_allowed.png",
+   "caption": "p.10 — 전하가 쌓이는 것을 허용한다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    644.6,
+    546.4,
+    722.5
+   ],
+   "w": 1021,
+   "h": 326,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_strain",
+   "kind": "text",
+   "label": "p10-chem-strain",
+   "page": 10,
+   "file": "txt_p10_chemical_strain_precedents.png",
+   "caption": "p.10 — 화학 변형 가정의 선례 (LiPON 모델 · SOFC)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.6,
+    533.6,
+    290.5,
+    608.6
+   ],
+   "w": 1017,
+   "h": 313,
+   "dpi": 300,
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sK",
+   "kind": "text",
+   "label": "SI6-KIc",
+   "page": 6,
+   "file": "txt_SI5_SI6_KIc_xi_relation.png",
+   "caption": "SI 인쇄 5–6 쪽 — 노치 시험 모의로 ξcr ↔ K_Ic 를 정한 방법",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    576.0,
+    509.1,
+    736.9
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      86.8,
+      576.0,
+      509.1,
+      736.9
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      86.8,
+      74.5,
+      509.1,
+      116.9
+     ]
+    }
+   ],
+   "w": 1761,
+   "h": 861,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sTwo",
+   "kind": "text",
+   "label": "SI6-two-sets",
+   "page": 7,
+   "file": "txt_SI6_SI7_equivalent_sets_arbitrary.png",
+   "caption": "SI 인쇄 6–7 쪽 — \"currently arbitrary\" · 같은 결과를 낸다는 두 벌 · 낮은 Ω 로 대신 계산했다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    432.8,
+    509.1,
+    734.8
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      86.8,
+      432.8,
+      509.1,
+      734.8
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      86.8,
+      74.5,
+      509.1,
+      118.6
+     ]
+    }
+   ],
+   "w": 1761,
+   "h": 1456,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sOmega",
+   "kind": "text",
+   "label": "SI7-omega",
+   "page": 8,
+   "file": "txt_SI7_omega_5percent_estimate.png",
+   "caption": "SI 인쇄 7 쪽 — 농도 5 % 가정으로 Ω 의 자릿수를 정한 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    122.0,
+    510.8,
+    375.2
+   ],
+   "w": 1768,
+   "h": 1056,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sDR",
+   "kind": "text",
+   "label": "SI8-DR",
+   "page": 9,
+   "file": "txt_SI8_SI9_DR_arbitrary.png",
+   "caption": "SI 인쇄 8–9 쪽 — DR = Lk3/Lη 라는 정의 · \"arbitrarily determined\"",
+   "rotated_deg": 0,
+   "bbox": [
+    86.8,
+    628.5,
+    509.1,
+    748.0
+   ],
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      86.8,
+      628.5,
+      509.1,
+      748.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      86.8,
+      74.5,
+      509.1,
+      186.4
+     ]
+    }
+   ],
+   "w": 1761,
+   "h": 978,
+   "dpi": 300,
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS4",
+   "why": "끝 번호 — 본문이 Fig. S4 까지 가리키는데 추출 최대는 3 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "16._Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "16._Sup_Modeling_of_Void-Mediated_Cracking_and_Lithium_Penetration_in_All-Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문은 인쇄 쪽 1–12 와 같다 · SI 는 인쇄 쪽 = PDF 쪽 − 1).  f<N> · fS<N> 그림 · tS1 표 · e<…> 식 · x_… 근거 문단 (parts = 단이나 쪽을 넘는 조각).",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 240,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금으로 맞춰 읽음 (벡터 자료 없음).  되살려 본 것: Fig. 8 의 가로 값 11 개가 ξcr 2·4·6…×10⁶ J/m³ ÷ 22.1 GPa 와 0.005 안에서 맞고 6×10⁶ 의 점이 본문 CCD 17–18 A/m² 와 같다 · Fig. S1c 직선에 6×10⁶ 을 넣으면 K_Ic 0.21 (본문 0.22) · Fig. S2 는 식 S16 과 맞는다."
+ }
+}

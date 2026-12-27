@@ -1,0 +1,245 @@
+# Wang 2023 (10.1002/adfm.202303484) 판독 자료 · 모든 그림이 PDF 에 박힌 래스터다 (벡터 자료 없음) · 원 래스터 픽셀에서 축 눈금으로 직선 맞춤
+# 기호는 색 덩이의 가운데, 곡선은 세로 한 줄의 색 띠 가운데, 넓이는 같은 그림의 색 막대로 값을 되돌려 문턱을 넘은 픽셀을 셌다
+# 오차: Fig. 1b ±0.1 A/m² (겹친 기호 ±0.3) · Fig. 3b ±0.3 µm · ±0.02 s · Fig. 4a ±10 mV (t ≤ 3 s 는 곡선이 붙어 ±40 mV) · Fig. 7 ±0.0001 · ±0.005 · Fig. 8 ±0.005 · ±0.1 A/m² · Fig. S1c ±0.003 · ±0.05 · Fig. S2 ±0.1 mV · ±0.0005
+# 넓이는 폭 50 µm = 패널 폭으로 환산 · 문턱 (p1+2p3 > 1.5) 을 바꾸면 ±10 % 움직인다 · ξ/ξcr 색 판독 ±0.5 (Fig. 6) · ±0.3 (Fig. 3j) · ±1 (Fig. 3k)
+figure,series,x,y,note
+Fig1b,experiment,1,1,mV · A/m2 · 모의 기호와 겹침
+Fig1b,simulation,1,1.0,mV · A/m2
+Fig1b,experiment,2,2,mV · A/m2 · 모의 기호와 겹침
+Fig1b,simulation,2,2.0,mV · A/m2
+Fig1b,experiment,5,5,mV · A/m2 · 모의 기호와 겹침
+Fig1b,simulation,5,5.0,mV · A/m2
+Fig1b,experiment,10,10.0,mV · A/m2
+Fig1b,simulation,10,9.4,mV · A/m2
+Fig1b,experiment,15,15.0,mV · A/m2
+Fig1b,simulation,15,14.5,mV · A/m2
+Fig1b,experiment,20,20.0,mV · A/m2
+Fig1b,simulation,20,20.9,mV · A/m2
+Fig1b_inset,20 mV,0-400,19.9-21.7,s · A/m2 · 띠 전체 폭 (선 굵기 포함) · 평균 20.8
+Fig2abc,void_area,1,55.0,s · µm2 · p1+2p3>1.5 · 처음 반원 R 5 µm = 39.3
+Fig2abc,void_area,5,207.4,s · µm2 · p1+2p3>1.5 · 처음 반원 R 5 µm = 39.3
+Fig2abc,void_area,7,246.8,s · µm2 · p1+2p3>1.5 · 처음 반원 R 5 µm = 39.3
+Fig2abc,void_width,1,12.3,s · µm
+Fig2abc,void_height,1,5.9,s · µm
+Fig2abc,void_width,5,34.3,s · µm
+Fig2abc,void_height,5,11.3,s · µm
+Fig2abc,void_width,7,35.1,s · µm
+Fig2abc,void_height,7,11.8,s · µm
+Fig2abc,li_top_drop,5,1.7,s · µm · 점선 테두리에서 Li 윗면까지 · ±0.5
+Fig2abc,li_top_drop,7,6.7,s · µm · 점선 테두리에서 Li 윗면까지 · ±0.5
+Fig2abc,li_thickness,1,50.2,s · µm · 폭 끝에서 Li 윗면부터 Li|SSE 면까지 · ±0.5
+Fig2abc,li_thickness,5,49.3,s · µm · 폭 끝에서 Li 윗면부터 Li|SSE 면까지 · ±0.5
+Fig2abc,li_thickness,7,44.6,s · µm · 폭 끝에서 Li 윗면부터 Li|SSE 면까지 · ±0.5
+Fig2ef,c_Li+ 폭 평균 5 s,5,0.201,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 5 s,10,0.182,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 5 s,20,0.139,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 5 s,30,0.096,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 5 s,40,0.057,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 7 s,5,0.163,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 7 s,10,0.148,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 7 s,20,0.112,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 7 s,30,0.08,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 폭 평균 7 s,40,0.053,전해질 표면에서 깊이 µm · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 최대,5,0.27,s · 색 막대 값 · ±0.01
+Fig2ef,c_Li+ 최대,7,0.22,s · 색 막대 값 · ±0.01
+Fig3b,crack 1,0.8,0,s · µm · 균열 2 와 겹침
+Fig3b,crack 1,1,1.1,s · µm · 균열 2 와 겹침
+Fig3b,crack 1,1.3,1.9,s · µm · 균열 2 와 겹침
+Fig3b,crack 1,1.5,3.8,s · µm · 균열 2 와 겹침
+Fig3b,crack 1,1.6,5.3,s · µm · 균열 2 와 겹침
+Fig3b,crack 1,1.7,7.4,s · µm
+Fig3b,crack 1,1.8,10.0,s · µm
+Fig3b,crack 1,1.9,12.7,s · µm
+Fig3b,crack 1,2,16.8,s · µm
+Fig3b,crack 1,2.1,20.3,s · µm
+Fig3b,crack 1,2.2,22.8,s · µm
+Fig3b,crack 1,2.3,26.6,s · µm
+Fig3b,crack 1,2.4,29.9,s · µm
+Fig3b,crack 1,2.5,32.4,s · µm
+Fig3b,crack 2,0.8,0,s · µm
+Fig3b,crack 2,1,1.1,s · µm
+Fig3b,crack 2,1.3,1.9,s · µm
+Fig3b,crack 2,1.5,3.8,s · µm
+Fig3b,crack 2,1.6,5.3,s · µm
+Fig3b,crack 2,1.7,6.7,s · µm
+Fig3b,crack 2,1.8,8.5,s · µm
+Fig3b,crack 2,1.9,10.5,s · µm
+Fig3b,crack 2,2,11.2,s · µm
+Fig3b,crack 2,2.1,11.5,s · µm
+Fig3b,crack 2,2.2,11.5,s · µm
+Fig3b,crack 2,2.3,11.8,s · µm
+Fig3b,crack 2,2.4,12.0,s · µm
+Fig3b,crack 2,2.5,12.2,s · µm
+Fig3cghi,void_area,0.8,143.2,s · µm2 · p1+2p3>1.5 · 처음 반원 R 10 µm = 157.1
+Fig3cghi,void_area,1.5,121.9,s · µm2 · p1+2p3>1.5 · 처음 반원 R 10 µm = 157.1
+Fig3cghi,void_area,2,105.3,s · µm2 · p1+2p3>1.5 · 처음 반원 R 10 µm = 157.1
+Fig3cghi,void_area,2.5,92.3,s · µm2 · p1+2p3>1.5 · 처음 반원 R 10 µm = 157.1
+Fig3j,xi/xicr 가운데,1,2.3,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),1,3.3,깊이 µm · 0.8 s
+Fig3k,xi/xicr 가운데,1,6.3,깊이 µm (값이 1 을 넘는 첫 자리부터) · 1.5 s · ±1 · 보이드 밖 Li/SSE 면부터 재면 6.4
+Fig3k,xi/xicr 가운데,2,6.7,깊이 µm (값이 1 을 넘는 첫 자리부터) · 1.5 s · ±1 · 보이드 밖 Li/SSE 면부터 재면 7.1
+Fig3k,xi/xicr 균열 자리 (x 20 · 30 µm),2,13,깊이 µm · 1.5 s · ±1
+Fig3k,xi/xicr 보이드 밖 (x 2.5–10 µm),1,7.1,깊이 µm · 1.5 s · ±1
+Fig3k,xi/xicr 보이드 밖 (x 2.5–10 µm),2,6.5,깊이 µm · 1.5 s · ±1
+Fig3k,xi/xicr 색 막대 끝,1.5,25,s
+Fig3l,xi/xicr 색 막대 끝,2,98,s
+Fig3j,xi/xicr 가운데,2,2.2,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),2,2.7,깊이 µm · 0.8 s
+Fig3j,xi/xicr 가운데,5,1.8,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),5,1.7,깊이 µm · 0.8 s
+Fig3j,xi/xicr 가운데,8,1.4,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),8,1.1,깊이 µm · 0.8 s
+Fig3j,xi/xicr 가운데,12,0.9,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),12,0.7,깊이 µm · 0.8 s
+Fig3j,xi/xicr 가운데,20,0.3,전해질 표면에서 깊이 µm · 0.8 s
+Fig3j,xi/xicr 보이드 가장자리 (x 37 µm),20,0.3,깊이 µm · 0.8 s
+Fig4a,15 A/m2,4,615,s · mV
+Fig4a,15 A/m2,6,778,s · mV
+Fig4a,15 A/m2,8,863,s · mV
+Fig4a,15 A/m2,10,882,s · mV
+Fig4a,15 A/m2,12,864,s · mV
+Fig4a,15 A/m2,14,832,s · mV
+Fig4a,15 A/m2,16,789,s · mV
+Fig4a,15 A/m2,18,744,s · mV
+Fig4a,15 A/m2,20,695,s · mV · 19.9 s 에서 읽음
+Fig4a,16 A/m2,4,661,s · mV
+Fig4a,16 A/m2,6,839,s · mV
+Fig4a,16 A/m2,8,925,s · mV
+Fig4a,16 A/m2,10,937,s · mV
+Fig4a,16 A/m2,12,913,s · mV
+Fig4a,16 A/m2,14,873,s · mV
+Fig4a,16 A/m2,16,827,s · mV
+Fig4a,16 A/m2,18,775,s · mV
+Fig4a,16 A/m2,20,718,s · mV · 19.9 s 에서 읽음
+Fig4a,17 A/m2,4,709,s · mV
+Fig4a,17 A/m2,6,900,s · mV
+Fig4a,17 A/m2,8,986,s · mV
+Fig4a,17 A/m2,9,995,s · mV
+Fig4a,17 A/m2,10,992,s · mV
+Fig4a,17 A/m2,12,964,s · mV
+Fig4a,17 A/m2,14,921,s · mV
+Fig4a,17 A/m2,16,869,s · mV
+Fig4a,17 A/m2,18,811,s · mV
+Fig4a,17 A/m2,20,748,s · mV · 19.9 s 에서 읽음
+Fig4a,18 A/m2,4,760,s · mV
+Fig4a,18 A/m2,6,962,s · mV
+Fig4a,18 A/m2,8,1044,s · mV
+Fig4a,18 A/m2,9,1048,s · mV
+Fig4a,18 A/m2,10,1041,s · mV
+Fig4a,18 A/m2,12,1002,s · mV
+Fig4a,18 A/m2,14,937,s · mV
+Fig4a,18 A/m2,16,907,s · mV
+Fig4a,18 A/m2,17,903,s · mV
+Fig4a,18 A/m2,18,904,s · mV
+Fig4a,18 A/m2,20,921,s · mV · 19.9 s 에서 읽음
+Fig4a,20 A/m2,2,439,s · mV
+Fig4a,20 A/m2,3,695,s · mV
+Fig4a,20 A/m2,4,867,s · mV
+Fig4a,20 A/m2,6,1087,s · mV
+Fig4a,20 A/m2,8,1162,s · mV
+Fig4a,20 A/m2,10,1137,s · mV
+Fig4a,20 A/m2,12,1109,s · mV
+Fig4a,20 A/m2,14,1082,s · mV
+Fig4a,20 A/m2,16,1118,s · mV
+Fig4a,20 A/m2,18,1155,s · mV
+Fig4a,20 A/m2,20,1083,s · mV · 19.9 s 에서 읽음
+Fig4a,22 A/m2,2,495,s · mV
+Fig4a,22 A/m2,3,780,s · mV
+Fig4a,22 A/m2,4,975,s · mV
+Fig4a,22 A/m2,6,1216,s · mV
+Fig4a,22 A/m2,8,1269,s · mV
+Fig4a,22 A/m2,10,1281,s · mV
+Fig4a,22 A/m2,12,1269,s · mV
+Fig4a,22 A/m2,14,1310,s · mV
+Fig4a,22 A/m2,16,1377,s · mV
+Fig4a,22 A/m2,18,1315,s · mV
+Fig4a,22 A/m2,20,1224,s · mV · 19.9 s 에서 읽음
+Fig4a,25 A/m2,2,587,s · mV
+Fig4a,25 A/m2,3,918,s · mV
+Fig4a,25 A/m2,4,1156,s · mV
+Fig4a,25 A/m2,6,1407,s · mV
+Fig4a,25 A/m2,8,1505,s · mV
+Fig4a,25 A/m2,10,1567,s · mV
+Fig4a,25 A/m2,11,1623,s · mV
+Fig4a,25 A/m2,13,1773,s · mV
+Fig4a,25 A/m2,13.6,1798,s · mV · 곡선 끝
+Fig4b,void_core_area 17 A/m2,20,13,s · µm2 · p1+2p2<0.5 (핵만 · 문턱이 달라 위 넓이와 바로 견주지 않는다) · 폭 3.6 높이 5.3 µm
+Fig4c,crack_length 18 A/m2,20,38,s · µm · p1+2p2<1.6 · ±1 · 처음 떨어진 자리부터
+Fig6def,void_area,1.5,104.4,s · µm2 · p1+2p3>1.5 · 옆 압력 3 GPa
+Fig6def,void_area,2.5,82.3,s · µm2 · p1+2p3>1.5 · 옆 압력 3 GPa
+Fig6def,void_area,5,35.2,s · µm2 · p1+2p3>1.5 · 옆 압력 3 GPa
+Fig6ghi,xi/xicr 보이드 가장자리 (x 13.5 · 36.5 µm) 1.5 s,1,10.4,깊이 µm
+Fig6ghi,xi/xicr 보이드 밖 (x 2.5–10 µm) 1.5 s,1,8.2,깊이 µm
+Fig6ghi,xi/xicr 보이드 밖 (x 2.5–10 µm) 1.5 s,2,8.5,깊이 µm
+Fig6ghi,xi/xicr 색 막대 끝,1.5,14,s · 2.5 · 5 s 도 14
+Fig6ghi,xi/xicr 가운데 1.5 s,1,2.8,깊이 µm (값이 1 을 넘는 첫 자리부터) · 보이드 밖 Li/SSE 면부터 재면 4.7
+Fig6ghi,xi/xicr 가운데 1.5 s,2,3.5,깊이 µm (값이 1 을 넘는 첫 자리부터) · 보이드 밖 Li/SSE 면부터 재면 5.5
+Fig6ghi,xi/xicr 가운데 1.5 s,4,5.4,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 1.5 s,8,8.7,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 1.5 s,15,11.7,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 1.5 s,25,13.3,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 1.5 s,35,13.8,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,1,5.6,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,2,7.0,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,4,6.2,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,8,5.7,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,15,6.0,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,25,8.0,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 2.5 s,35,10.5,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,1,3.4,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,2,3.4,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,4,5.6,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,8,5.4,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,15,4.8,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,25,6.1,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig6ghi,xi/xicr 가운데 5 s,35,8.9,깊이 µm (값이 1 을 넘는 첫 자리부터)
+Fig7,Omega 13.4,0,0.543,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 13.4,0.0043,0.272,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 13.4,0.0116,0.091,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 17.9,0.0087,0.905,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 17.9,0.0121,0.543,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 17.9,0.0172,0.272,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 22.4,0.0114,0.905,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 22.4,0.0153,0.543,-sigma22/E · 1000 xi_cr/E
+Fig7,Omega 22.4,0.0212,0.272,-sigma22/E · 1000 xi_cr/E
+Fig8,no crack (파랑),0.0905,11,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.0905,12,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.181,14,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.181,15,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.2715,17,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.2715,18,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.362,19,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.362,20,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.453,20,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.453,21,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.543,21,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.543,22,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.633,22,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.633,23,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.724,24,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.724,25,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),0.905,26,1000 xi_cr/E · A/m2
+Fig8,crack (검정),0.905,27,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),1.086,28,1000 xi_cr/E · A/m2
+Fig8,crack (검정),1.086,29,1000 xi_cr/E · A/m2
+Fig8,no crack (파랑),1.448,39,1000 xi_cr/E · A/m2
+Fig8,crack (검정),1.448,40,1000 xi_cr/E · A/m2
+Fig8,빨간 곡선 끝,1.5,45,곡선이 그림 위쪽 끝에 닿는 자리 (기호 없음)
+FigS1c,simulation,0.0122,0.18,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.0473,0.6,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.073,0.99,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.1054,1.41,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.1432,2.01,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.1878,2.51,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.2365,3.0,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,0.2932,4.0,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS1c,simulation,1.1703,16.0,K_Ic^2 MPa2 m · xi_cr 1e7 J/m3
+FigS2,simulation,1,0.005,mV · L_eta 1/s
+FigS2,simulation,2,0.01,mV · L_eta 1/s
+FigS2,simulation,5,0.025,mV · L_eta 1/s
+FigS2,simulation,10,0.045,mV · L_eta 1/s
+FigS2,simulation,15,0.07,mV · L_eta 1/s
+FigS2,simulation,20,0.1,mV · L_eta 1/s
+FigS3,void_area,5,139,반응 계수 비 (DR) · µm2 · p1+2p3>1.5 · 패널 폭을 50 µm 로 봄 · ±10 %
+FigS3,void_area,10,157,반응 계수 비 (DR) · µm2 · p1+2p3>1.5 · 패널 폭을 50 µm 로 봄 · ±10 %
+FigS3,void_area,50,246,반응 계수 비 (DR) · µm2 · p1+2p3>1.5 · 패널 폭을 50 µm 로 봄 · ±10 %

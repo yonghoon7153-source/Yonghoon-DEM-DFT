@@ -1,0 +1,1179 @@
+{
+ "slug": "vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+  "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Mechanisms of solid electrolyte densification. (a) Schematic representation of the uni-axial pressing for a granular solid electrolyte (top) and an SEM micrograph showing the particle morphology of the LPSCl powder (bottom). (b) Illustration comparing two distinct compaction pathways. Simple fast compression (top path) results in limited particle deformation and bulk displacement. Slow creeping densification (bottom path) allows for significant particle deformation via granular creep (highlighted in red), leading to more effective local arrangements and higher final density.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    566.0,
+    413.0
+   ],
+   "w": 2151,
+   "h": 1576,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Granular-scale deformation and densification mechanisms under uni-axial compression. (a) Particle displacement magnitude after uni-axial compression for different strain rates (1E-3 s− 1 and 5E-6 s− 1 ), shown alongside the pristine granular bed. (b) Spatiotemporal evolution of local porosity during compaction at different strain rates. The left panel shows porosity evolution along the normalized height (z/H), while the right panel shows porosity along the normalized radial distance (r/R). (c) Profiles of local porosity as a function of normalized height (z/H) (left) and normalized radial distance (r/R) (right) at a normalized time of 1.0 ( Δ𝑡∕𝑡𝑐 = 1 ) for different strain rates. (d) Temporal evolution of the mean vertical velocity (left) and mean radial velocity (right) for different strain rates, illustrating the impact of strain rate on particle kinematics. (e) Analysis of fo",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    566.0,
+    647.0
+   ],
+   "w": 2151,
+   "h": 2551,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Microstructure characterization of LPSCl at varying strain rates. (a,b) Solid body XCT reconstruction of LPSCl pellet; (a) Pellet cold pressed at 300 MPa for 15 min; and (b) Pellet cold pressed at 300 MPa for 15 min then mechanically loaded and unloaded to 10% strain at 5 . 5 × 10− 5 s− 1 strain rate. (c,d) XCT visualization showing macro-scale density variations (not individual pores); (c) Pellet cold pressed at 300 MPa for 15 min showing heterogeneous regions of lower X-ray attenuation; and (d) Pellet cold pressed at 300 MPa for 15 min then mechanically loaded and unloaded to 10% strain at 5 . 5 × 10− 5 s− 1 strain rate. (e,f) SEM cross-section of LPSCl pellet. (e) Pellet cold pressed at 500 MPa for 15 min; and (f) Pellet cold pressed at 500 MPa for 15 min, then mechanically loaded and unloaded to 10% strain at 5 . 5 × 10− 5 s− 1 strain rate.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    566.0,
+    443.0
+   ],
+   "w": 2151,
+   "h": 1701,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Mechanical and Electrochemical results of LPSCl; (a) Stress versus strain curve during the compression-decompression test at different strain rates (inset shows the Hysteresis of the stress versus strain curves as a function of the strain rate); (b) EIS Nyquist plot from 3 MHz to 10 mHz of Li-metal symmetrical cells processed at 5 . 5 × 10− 5 s− 1 , 2 . 8 × 10− 4 s− 1 , and 1 . 4 × 10− 3 s− 1 strain rates, along with a control sample; (c) CCD results of control, and cells processed at 5 . 5 × 10− 5 s− 1 , 2 . 8 × 10− 4 s− 1 , and 1 . 4 × 10− 3 s− 1 strain rates; and (d) CCD as a function of the strain rate.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    566.0,
+    413.0
+   ],
+   "w": 2151,
+   "h": 1576,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Stress versus strain curve during the compression- decompression test at different strain rates (inset shows the Hysteresis of the stress vs strain curves as a function of the strain rate). Continuous lines represent results obtained from numerical simulations, while dashed lines correspond to experimental data.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    305.0,
+    285.0
+   ],
+   "w": 1063,
+   "h": 1043,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 Pressure history of the cell during different stages of the process. The stages include: (I) initial pellet formation (duration: 15 s, strain rate: 6 . 7 × 10− 2 s− 1 ); (II) Fabrication pressure hold (duration: 900 s); (III) compression (loading) (duration: 1800 s, strain rate: 5 . 5 × 10− 5 s− 1 ); (IV) decompression (unloading) (duration: 1800 s, strain rate: 5 . 5 × 10− 5",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    35.0,
+    305.0,
+    258.0
+   ],
+   "w": 1063,
+   "h": 930,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Fig. 1. Profiles of local porosity as a function of normalized height (𝑧/𝐻) (left) and normalized radial distance (𝑟/𝑅) (right) at a normalized time of 0.0 (Δ𝑡/𝑡𝑐= 0) for 1E-3 s-1 and 5E-6 s-1 strain rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    542.0,
+    331.0
+   ],
+   "w": 1984,
+   "h": 1105,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Fig. 2. Temporal evolution of the spatially averaged velocity of the particles at different strain rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    362.0,
+    542.0,
+    616.0
+   ],
+   "w": 1984,
+   "h": 1059,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Fig. 3. Evolution of the force magnitude normalized by the maximum force in the system: for the 5E-6 [1/s] (left) and 1E-3 [1/s] (right) strain rates. Colors show the initial (blue), middle (green), and final (red) states during the compression-decompression process.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    542.0,
+    342.0
+   ],
+   "w": 1984,
+   "h": 1150,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Fig. 4. Compression and decompression states for different strain rates at high cohesive surface energy; (a) Spatial average velocity of the grains as a function of time; and (b) Temporal evolution of the packing fraction for different strain rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    374.0,
+    542.0,
+    615.0
+   ],
+   "w": 1984,
+   "h": 1005,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 4,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Fig. 5. SEM cross-section of LPSCl pellet under different processing conditions. (a) Pellet cold pressed at 500 MPa for 15 minutes. (b) Pellet cold pressed at 500 MPa for 15 minutes, then mechanically loaded and unloaded to 10% strain at 1.4E-3 [1/s] strain rate. (c) 2.8E- 4 [1/s] strain rate. (d) 5.5E-5 [1/s] strain rate.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    550.0,
+    247.0
+   ],
+   "w": 2017,
+   "h": 755,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 4,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Fig. 6. Equivalent circuit model for EIS fitting.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    280.0,
+    542.0,
+    518.0
+   ],
+   "w": 1984,
+   "h": 993,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 5,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Fig. 7. Electrochemical results of Li/LPSCl/Li symmetrical cells were the SE with strain rate-controlled fabrication are compared to holding the fabrication pressure for 2 hours (SE cold pressed to 500 MPa for and removed after a 2h period). (a) EIS from 3 MHz to 10 mHz. (b) CCD test with 1 hour charge and 1 hour discharge with steps of 0.15 mA/cm2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    550.0,
+    326.0
+   ],
+   "w": 2017,
+   "h": 1084,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 5,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Fig. 8. Controlled compression strain rate setup. (a) Photo of UTM with testing apparatus. (b) Labeled schematic of testing apparatus.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    358.0,
+    543.0,
+    571.0
+   ],
+   "w": 1988,
+   "h": 889,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 6,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Fig. 9. (a) Schematic of LPSCl pellet configuration during mechanical loading. (b) Varying strain rates provided by UTM mechanical loading, where is τn normalized time.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    550.0,
+    297.0
+   ],
+   "w": 2017,
+   "h": 963,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 6,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Fig. 10. Lithium metal symmetrical cell configuration schematic and relevant parameters table.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    330.0,
+    546.0,
+    589.0
+   ],
+   "w": 2000,
+   "h": 1080,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 7,
+   "file": "tab_S1.png",
+   "caption": "Supplementary Table 1. Equivalent Circuit Fitting Parameters for Fig. 4 Nyquist Plots Strain Rate (s-1) 5.5E-5 2.8E-4 1.4E-3 ThicknessSE (mm) 0.92 0.95 0.97 R0 (Ω) 159.5 164.5 192.4 RHF (Ω) 46.01 63.87 429.2 𝐹 CPEHF ( 𝑠(1−𝛼𝐻𝐹)) 8.86E-3 23.0E-9 0.024 αHF 0.549 0.769 0.305 RLF (Ω) 26.46 155.8 59.89 𝐹 CPELF ( 𝑠(1−𝛼𝐿𝐹)) 0.30E-6 0.016 1.22E-9 αLF 0.694 0.311 0.942 𝛺 CPEW ( √𝑠) -0.027 4.60E-12 0.37E-3 χ2 32.04 97.84 75.09 𝜒√𝑁 ⁄ 0.835 1.428 1.251",
+   "rotated_deg": 0,
+   "bbox": [
+    88.0,
+    68.0,
+    530.0,
+    394.0
+   ],
+   "w": 1843,
+   "h": 1359,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 7,
+   "file": "tab_S2.png",
+   "caption": "Supplementary Table 2. Simulation Parameters Description Units SE (LPSCL) Young's Modulus (E) GPa 22.11 Poisson's ratio (ν) 0.31 Density (ρ) g/cm3 1.642 Coefficient of Friction (µ) 0.1* Coefficient of Rolling Friction (µr) 0.1* Coefficient of Restitution (e) 0.1* Cohesion Energy Density (CED) J/m3 1E-2* *Numerical values obtained from benchmark tests comparing stress strain curves from experiments",
+   "rotated_deg": 0,
+   "bbox": [
+    88.0,
+    416.0,
+    530.0,
+    590.0
+   ],
+   "w": 1843,
+   "h": 726,
+   "dpi": 300,
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "auto_fallback": "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)",
+   "recrop": "도구 크롭에 캡션이 없거나 표가 섞여 다시 자름 (캡션 끝 줄까지)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq01",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 3,
+   "file": "eq_01_viscous_number.png",
+   "caption": "식 (1) I = t_m/t_M = α·ε̇·d²·√(ρK)/γ — 두 시간 척도의 비",
+   "rotated_deg": 0,
+   "bbox": [
+    120.0,
+    578.0,
+    303.0,
+    614.0
+   ],
+   "w": 1018,
+   "h": 201,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq00",
+   "kind": "equation",
+   "label": "본문 줄",
+   "page": 3,
+   "file": "eq_00_microscale_time_inline.png",
+   "caption": "본문 줄 안의 미시 시간 t_m ∝ d³√(ρK)/F_c",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    410.0,
+    303.0,
+    449.0
+   ],
+   "w": 1407,
+   "h": 218,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqA1",
+   "kind": "equation",
+   "label": "(A1)",
+   "page": 14,
+   "file": "eq_A1_definition.png",
+   "caption": "식 (A1) I = t_m/t_M",
+   "rotated_deg": 0,
+   "bbox": [
+    405.0,
+    519.0,
+    564.0,
+    547.0
+   ],
+   "w": 884,
+   "h": 156,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqA2",
+   "kind": "equation",
+   "label": "(A2)–(A3)",
+   "page": 15,
+   "file": "eq_A2_A3_pi_groups.png",
+   "caption": "식 (A2) 변수 다섯 · 식 (A3) 무차원 묶음 Π1 · Π2",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    219.0,
+    303.0,
+    335.0
+   ],
+   "w": 1407,
+   "h": 646,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqA4",
+   "kind": "equation",
+   "label": "(A4)–(A5)",
+   "page": 15,
+   "file": "eq_A4_A5_microscale_time.png",
+   "caption": "식 (A4) 일반 꼴 f · 식 (A5) f 를 일차로 둔 t_m",
+   "rotated_deg": 0,
+   "bbox": [
+    105.0,
+    356.0,
+    303.0,
+    448.0
+   ],
+   "w": 1101,
+   "h": 512,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqA6",
+   "kind": "equation",
+   "label": "(A6)–(A7)",
+   "page": 15,
+   "file": "eq_A6_A7_cohesive_force.png",
+   "caption": "식 (A6) F_c 로 쓴 I · 식 (A7) F_c = (3/4)πγd",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    476.0,
+    303.0,
+    557.0
+   ],
+   "w": 1407,
+   "h": 451,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqA8",
+   "kind": "equation",
+   "label": "(A8)",
+   "page": 15,
+   "file": "eq_A8_final.png",
+   "caption": "식 (A8) = 식 (1)",
+   "rotated_deg": 0,
+   "bbox": [
+    120.0,
+    597.0,
+    303.0,
+    629.0
+   ],
+   "w": 1018,
+   "h": 179,
+   "dpi": 400,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "txt_p01_abstract_ccd_claim",
+   "kind": "text",
+   "label": "txt_p01_abstract_ccd_claim",
+   "page": 1,
+   "file": "txt_p01_abstract_ccd_claim.png",
+   "caption": "초록 전체 — 속도 · CCD 주장",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    346.0,
+    556.0,
+    517.0
+   ],
+   "w": 2067,
+   "h": 714,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p02_intro_ccd_sigma_values",
+   "kind": "text",
+   "label": "txt_p02_intro_ccd_sigma_values",
+   "page": 2,
+   "file": "txt_p02_intro_ccd_sigma_values.png",
+   "caption": "서론 끝 — CCD 2.98 ↔ 0.83 · σ 1.60 ↔ 1.11 (결과 절은 1.05)",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    38.0,
+    305.0,
+    51.0
+   ],
+   "w": 1072,
+   "h": 693,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      309.0,
+      589.0,
+      566.0,
+      739.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      49.0,
+      38.0,
+      305.0,
+      51.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p02_granular_creep_definition",
+   "kind": "text",
+   "label": "txt_p02_granular_creep_definition",
+   "page": 2,
+   "file": "txt_p02_granular_creep_definition.png",
+   "caption": "입자 덩이 크리프 = 입자 재배열이고 확산 크리프가 아니라는 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    38.0,
+    566.0,
+    221.5
+   ],
+   "w": 1072,
+   "h": 1170,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      49.0,
+      645.0,
+      305.0,
+      739.0
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      309.0,
+      38.0,
+      566.0,
+      221.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p03_macro_time_strain_rate",
+   "kind": "text",
+   "label": "txt_p03_macro_time_strain_rate",
+   "page": 3,
+   "file": "txt_p03_macro_time_strain_rate.png",
+   "caption": "t_M = 1/ε̇ 의 정의와 1000 s 예",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    178.0,
+    305.0,
+    318.0
+   ],
+   "w": 1067,
+   "h": 584,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p03_regimes_creep_threshold",
+   "kind": "text",
+   "label": "txt_p03_regimes_creep_threshold",
+   "page": 3,
+   "file": "txt_p03_regimes_creep_threshold.png",
+   "caption": "0 < I < I_th 를 크리프 영역이라 한 문장 (I_th 값 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    244.0,
+    566.0,
+    407.0
+   ],
+   "w": 1072,
+   "h": 680,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p04_soft_sphere_spherical_assumption",
+   "kind": "text",
+   "label": "txt_p04_soft_sphere_spherical_assumption",
+   "page": 4,
+   "file": "txt_p04_soft_sphere_spherical_assumption.png",
+   "caption": "겹치는 구 모형 · 구 모양 가정의 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    427.0,
+    305.0,
+    625.0
+   ],
+   "w": 1072,
+   "h": 1089,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      309.0,
+      680.0,
+      566.0,
+      740.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      49.0,
+      427.0,
+      305.0,
+      625.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_final_porosity_claim",
+   "kind": "text",
+   "label": "txt_p06_final_porosity_claim",
+   "page": 6,
+   "file": "txt_p06_final_porosity_claim.png",
+   "caption": "Fig. 2c — 느린 쪽의 기공이 낮다는 문장 (숫자 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    38.0,
+    305.0,
+    121.0
+   ],
+   "w": 1072,
+   "h": 468,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      309.0,
+      714.0,
+      566.0,
+      740.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      49.0,
+      38.0,
+      305.0,
+      121.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_force_angle_50_17_percent",
+   "kind": "text",
+   "label": "txt_p06_force_angle_50_17_percent",
+   "page": 6,
+   "file": "txt_p06_force_angle_50_17_percent.png",
+   "caption": "힘사슬 각도 변화 \"nearly 50 %\" · \"approximately 17 %\"",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    175.0,
+    566.0,
+    430.0
+   ],
+   "w": 1072,
+   "h": 1063,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p06_high_cohesion_locked",
+   "kind": "text",
+   "label": "txt_p06_high_cohesion_locked",
+   "page": 6,
+   "file": "txt_p06_high_cohesion_locked.png",
+   "caption": "점착이 크면 재배열이 막힌다는 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    439.0,
+    566.0,
+    671.0
+   ],
+   "w": 1072,
+   "h": 967,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p07_xct_resolution_and_trend",
+   "kind": "text",
+   "label": "txt_p07_xct_resolution_and_trend",
+   "page": 7,
+   "file": "txt_p07_xct_resolution_and_trend.png",
+   "caption": "XCT 화소 650 nm 로는 기공을 못 가른다 · 냉간 가압 6.7 × 10⁻² s⁻¹ 를 빠른 쪽으로 둔 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    462.0,
+    566.0,
+    510.0
+   ],
+   "w": 1072,
+   "h": 1130,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      49.0,
+      519.0,
+      305.0,
+      739.0
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      309.0,
+      462.0,
+      566.0,
+      510.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p08_hysteresis_interpretation",
+   "kind": "text",
+   "label": "txt_p08_hysteresis_interpretation",
+   "page": 8,
+   "file": "txt_p08_hysteresis_interpretation.png",
+   "caption": "이력 면적과 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    577.0,
+    305.0,
+    728.0
+   ],
+   "w": 1067,
+   "h": 630,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p08_asr_conductivity_values",
+   "kind": "text",
+   "label": "txt_p08_asr_conductivity_values",
+   "page": 8,
+   "file": "txt_p08_asr_conductivity_values.png",
+   "caption": "면적 저항 · 이온 전도도 넷",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    427.0,
+    566.0,
+    659.0
+   ],
+   "w": 1072,
+   "h": 967,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p09_ccd_values_two_hour_hold",
+   "kind": "text",
+   "label": "txt_p09_ccd_values_two_hour_hold",
+   "page": 9,
+   "file": "txt_p09_ccd_values_two_hour_hold.png",
+   "caption": "CCD 넷 · 2 시간 유지 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    38.0,
+    305.0,
+    258.0
+   ],
+   "w": 1072,
+   "h": 1180,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      309.0,
+      668.0,
+      566.0,
+      728.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      49.0,
+      38.0,
+      305.0,
+      258.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p09_conclusion_porosity_claim",
+   "kind": "text",
+   "label": "txt_p09_conclusion_porosity_claim",
+   "page": 9,
+   "file": "txt_p09_conclusion_porosity_claim.png",
+   "caption": "결론 — \"confirmed that low strain rates lead to lower porosity\"",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    543.0,
+    305.0,
+    683.0
+   ],
+   "w": 1067,
+   "h": 584,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p09_future_work_powder_state",
+   "kind": "text",
+   "label": "txt_p09_future_work_powder_state",
+   "page": 9,
+   "file": "txt_p09_future_work_powder_state.png",
+   "caption": "앞으로 할 일 — 다져지지 않은 가루에서 시작하는 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    382.0,
+    566.0,
+    510.0
+   ],
+   "w": 1072,
+   "h": 534,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p10_calibration_young_modulus",
+   "kind": "text",
+   "label": "txt_p10_calibration_young_modulus",
+   "page": 10,
+   "file": "txt_p10_calibration_young_modulus.png",
+   "caption": "맞춘 값과 맞춘 대상 · E = 22.1 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    302.0,
+    305.0,
+    499.0
+   ],
+   "w": 1072,
+   "h": 1468,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      309.0,
+      577.0,
+      566.0,
+      729.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      49.0,
+      302.0,
+      305.0,
+      499.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p10_dem_setup_500MPa_timestep",
+   "kind": "text",
+   "label": "txt_p10_dem_setup_500MPa_timestep",
+   "page": 10,
+   "file": "txt_p10_dem_setup_500MPa_timestep.png",
+   "caption": "입자 5 만 개 · 500 MPa · 시간 간격 20 ps",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    38.0,
+    566.0,
+    98.0
+   ],
+   "w": 1072,
+   "h": 1231,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘는 문단이라 두 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      49.0,
+      508.0,
+      305.0,
+      740.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      309.0,
+      38.0,
+      566.0,
+      98.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p10_pellet_start_reason",
+   "kind": "text",
+   "label": "txt_p10_pellet_start_reason",
+   "page": 10,
+   "file": "txt_p10_pellet_start_reason.png",
+   "caption": "가루가 아니라 펠릿에서 시작한 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    107.0,
+    566.0,
+    144.0
+   ],
+   "w": 1072,
+   "h": 155,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p10_strain_rate_test",
+   "kind": "text",
+   "label": "txt_p10_strain_rate_test",
+   "page": 10,
+   "file": "txt_p10_strain_rate_test.png",
+   "caption": "10 % 변형까지 눌렀다 뺀 시험의 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    359.0,
+    566.0,
+    636.0
+   ],
+   "w": 1072,
+   "h": 1155,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p11_xct_samples",
+   "kind": "text",
+   "label": "txt_p11_xct_samples",
+   "page": 11,
+   "file": "txt_p11_xct_samples.png",
+   "caption": "XCT 시료 둘 · 300 MPa · 14.3 mg",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    180.0,
+    566.0,
+    331.0
+   ],
+   "w": 1072,
+   "h": 630,
+   "dpi": 300,
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
