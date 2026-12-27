@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 516편 · 생성 2026-12-27
+> digest 517편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -465,7 +465,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (97편)
+## 기타 (98편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -485,6 +485,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` | Li₆PS₅Cl 을 PBE0 (CRYSTAL · TZVP) 로 — 입방 F-43m 은 Γ 허수 진동 두 모드 (F1 · F2) 를 가진 준안정 구조 (P1 의사 입방 24 개가 0.831 eV/f.u. 낮다) · QHA 열팽창 (부피 α 6.55 × 10⁻⁵ K⁻¹ · 298 K) · VRH 탄성 (B 18.71 · G  | DFT (CRYSTAL periodic code · PBE0 global hybrid · Ahlrichs T | 2026-11-24 | 🖼 40 |
 | `deysher2022_transport_mechanical_aspects_assb_review` | Transport and mechanical aspects of all-solid-state lithium batteries — Deysher & Ridley, Meng (Materials Today Physics 2022) [REVIEW] | REVIEW (전달 + 역학, 실험 특성화 중심 — 자체 시뮬레이션 없음) | 2026-06-26 | 🖼 6 |
 | `doux2020_stack_pressure_assb` | Doux 2020 (Adv. Energy Mater. 10, 1903253) — Stack Pressure: 작동압력(operating) vs 제조압력(fabrication)의 정전적(canonical) LPSCl 앵커 | DEM | 2026-07-28 | — |
+| `duong2004_afm_surface_force_moisture_glass_bead_segregation` | 물기 있는 유리구슬 겉에서 AFM 바늘을 떼는 힘과 섞개의 갈라짐 지표를 한 그림에 겹친 실험: 물 0 → 0.3 부피% 에 힘 약 0.45 → 0.83 µN, 물 0 → 0.35 부피% 에 RSD 0.95 → 0.22 — 잰 것은 바늘과 큰 구슬 겉 사이의 힘이라 쌍별 점착 비가 아니고, 예측이 아니라 상관이다 — Du | experiment (AFM pull-off force of a conical tip on moist gla | 2026-12-28 | 🖼 20 |
 | `egermann1980_suggestions_nomenclature_powder_mixtures` | 분말 조성의 표준편차가 무작위 기준과 같아도 입자 배열까지 무작위인 것은 아니다 — Egermann은 ‘ordered’를 부착 기전이 아니라 무작위보다 높은 균질도로 한정하고, 같은 균질도에 구조가 남으면 ‘pseudorandom’이라 부르자고 제안했다 — Egermann · Powder Technology · 1980 | Short Communication · 분말 혼합물 명명 제안 (신규 실험·DEM 없음) | 2026-11-29 | 🖼 1 |
 | `egermann1983_ordered_vs_interactive_mixture_nomenclature` | '정렬 (ordered)' 은 혼합 정도 (σ < σ_R) 에만 쓰고, 상호작용하는 성분의 혼합 유형 은 'interactive' / 'non-interactive' 로 부르자 — 분말 혼합 용어 정리 제안 (2 쪽 단신): 정렬과 상호작용은 같은 말이 아니다 · 혼합 조작은 무질서화 과정이라 정렬 혼합물을 만들기 어렵다 | nomenclature note (powder mixing terminology — 'ordered' res | 2026-10-13 | 🖼 6 |
 | `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` | 저전류 반쪽셀 전위곡선만으로 LFP 전극의 입도분포(PSD) 를 역산하고, 그 PSD 를 다입자 모델에 넣어 풀셀(Sony 26650 LFP/흑연) 전압을 재현 — 크기의존 스피노달 간극 (regular solution × Ferguson–Bazant 핵생성 관계) · Eizenhammer · Jossen (J. Elec | continuum (many-particle regular-solution model + physicoche | 2026-09-29 | 🖼 15 |
