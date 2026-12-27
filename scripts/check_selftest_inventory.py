@@ -569,6 +569,15 @@ def related(root: str, changed, keys):
     return [key for key in keys if any(map(reads, reached(key[0])))]
 
 
+def gate_tests(root: str):
+    """check_all.sh 가 파일 이름만으로 부르는 시험 (test_* · 인자 없음) — 웹앱 시험은 등재표가 아니라 여기에 있다 (2026-12-27)."""
+    fp = os.path.join(root, CHECK_ALL)
+    if not os.path.exists(fp):
+        return []
+    pat = re.compile(r"run '[^']*'\s+(?:python3|bash|node)\s+((?:scripts|webapp)/(?:\S*/)?test_\S+\.(?:py|sh|mjs))\s*(?:#.*)?$")
+    return sorted({(m.group(1), '') for m in map(pat.match, open(fp, encoding='utf-8').read().splitlines()) if m})
+
+
 def run_fast(root: str, timeout: int = 180, workers: int = 6, since: str | None = None):
     """등재된 `fast` 를 전부 돌린다 — 이것이 레인이다.
 
@@ -580,12 +589,13 @@ def run_fast(root: str, timeout: int = 180, workers: int = 6, since: str | None 
     inv = load_inventory(root)
     eps = set(entry_points(root))
     todo = sorted(k for k, v in inv.items() if v['klass'] == 'fast' and k in eps)
-    if not todo:
+    if not todo and since is None:
         print('⛔ 등재에 fast 가 하나도 없다 — 등재가 비었거나 경로가 어긋났다')
         return 1
     if since is not None:
         changed = changed_files(root, since)
-        todo = related(root, changed, todo)
+        named = {p for p, _ in todo}
+        todo = related(root, changed, todo + [k for k in gate_tests(root) if k[0] not in named])
         print(f'바뀐 파일 {len(changed)} → 읽는 자기검사 {len(todo)}: ' + ' · '.join(p for p, _ in todo))
         if not todo:
             return 0
@@ -594,10 +604,10 @@ def run_fast(root: str, timeout: int = 180, workers: int = 6, since: str | None 
         p, fl = key
         cmd = (['bash', p] if p.endswith('.sh')
                else ['node', p] if p.endswith('.mjs') else [sys.executable, p])
-        lim = inv[key].get('timeout') or timeout     # 등재별 제한이 있으면 그것이 우선
+        lim = inv.get(key, {}).get('timeout') or timeout     # 등재별 제한이 있으면 그것이 우선
         t = time.time()
         try:
-            r = subprocess.run(cmd + [fl], cwd=root, capture_output=True,
+            r = subprocess.run(cmd + ([fl] if fl else []), cwd=root, capture_output=True,
                                text=True, timeout=lim)
             rc, out = r.returncode, r.stdout + r.stderr
         except subprocess.TimeoutExpired:
@@ -614,6 +624,11 @@ def run_fast(root: str, timeout: int = 180, workers: int = 6, since: str | None 
                 print(f'  ✗ {p} {fl}  rc={rc}')
             elif sec > 20:
                 print(f'  · {p} {fl}  {sec:.0f}s (느려졌다 — 등재를 slow 로 옮길 것)')
+    if since is not None and bad:                    # 함께 돌면 캐시 파일을 서로 지우는 시험이 있다 → 게이트처럼 혼자서 한 번 더
+        again = [(k, one(k)) for k in [(p, fl) for p, fl, _, _ in bad]]
+        for (p, fl), (_, rc, sec, _out) in again:
+            print(f'  · {p} {fl}  혼자서 다시 → ' + ('통과 (함께 돌 때만 실패)' if rc == 0 else f'rc={rc}'))
+        bad = [(p, fl, rc, out) for (p, fl), (_, rc, _s, out) in again if rc]
     print(f'fast 자기검사 {len(todo) - len(bad)}/{len(todo)} 통과  '
           f'({time.time() - t0:.0f}s)')
     for p, fl, rc, out in bad:
@@ -908,6 +923,13 @@ def _selftest():
     chk('⑥a2 설명 글과 주석에만 적힌 이름은 읽는 것이 아니다', 'told' not in _hit('docs/reviews/campaign_20260101/plan.md'))
     chk('⑥c 흔한 이름 (README.md) 은 그 이름만으로 걸리지 않는다', _hit('docs/reviews/other_20260202/README.md') == [], str(_hit('docs/reviews/other_20260202/README.md')))
     chk('⑥d 시험 자신이 바뀌면 걸린다 · 바뀐 것이 없으면 빈 목록', _hit('scripts/other.py') == ['other'] and _hit() == [])
+    #  게이트에 파일 이름으로 직접 적힌 시험 (웹앱 시험 등 · 등재표 밖) 도 본다 · 함께 돌려 실패한 것은 혼자서 한 번 더
+    os.makedirs(os.path.join(r6, 'webapp')); os.makedirs(os.path.join(r6, 'docs', 'reviews'))
+    _w6 = lambda rel, x: open(os.path.join(r6, rel), 'w', encoding='utf-8').write(x)
+    _w6('scripts/check_all.sh', "run 'web: page' python3 webapp/test_page.py  # 메모\nrun 'web: once' python3 webapp/test_once.py\nrun 'x' python3 webapp/test_args.py --quick\nrun 'y' python3 scripts/reads.py --selftest\n")
+    _w6('webapp/test_page.py', "P = 'campaign_20260101'\n"); _w6('webapp/test_args.py', "P = 'campaign_20260101'\n")
+    _w6('webapp/test_once.py', "import os, sys\nP = 'campaign_20260101'\nf = __file__ + '.seen'\nif not os.path.exists(f):\n    open(f, 'w').close(); sys.exit(1)\n")
+    chk('★⑥g 게이트에 직접 적힌 시험을 찾는다 (인자가 붙은 줄은 빼고)', gate_tests(r6) == [('webapp/test_once.py', ''), ('webapp/test_page.py', '')], str(gate_tests(r6)))
     _git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=r6, capture_output=True, text=True, check=True)
     _git('init', '-q'); _git('add', '-A'); _git('commit', '-qm', 'one')
     with open(os.path.join(r6, 'scripts', 'helper.py'), 'a', encoding='utf-8') as _f:
@@ -915,6 +937,15 @@ def _selftest():
     with open(os.path.join(r6, '새 글.md'), 'w', encoding='utf-8') as _f:
         _f.write('x\n')
     chk('★⑥e 바뀐 파일 = 고친 것 + 아직 넣지 않은 새 파일 (한글 이름도)', changed_files(r6) == ['scripts/helper.py', '새 글.md'], str(changed_files(r6)))
+    _w6(INVENTORY, ''); os.makedirs(os.path.join(r6, 'docs', 'reviews', 'campaign_20260101')); _w6('docs/reviews/campaign_20260101/plan.md', 'x\n')
+    with contextlib.redirect_stdout(io.StringIO()) as _o:
+        _rc = run_fast(r6, workers=2, since='HEAD')
+    chk('★⑥h 바뀐 글을 읽는 웹앱 시험이 돌고, 함께 돌 때만 실패한 것은 혼자서 다시 돌려 통과로 센다 (그렇게 적는다)',
+        _rc == 0 and 'webapp/test_page.py' in _o.getvalue() and '혼자서 다시' in _o.getvalue(), _o.getvalue()[-300:])
+    _w6('webapp/test_page.py', "P = 'campaign_20260101'\nraise SystemExit(1)\n")
+    with contextlib.redirect_stdout(io.StringIO()) as _o:
+        _rc = run_fast(r6, workers=2, since='HEAD')
+    chk('★⑥i 혼자서도 실패하면 실패다', _rc == 1 and 'webapp/test_page.py' in _o.getvalue(), _o.getvalue()[-300:])
     _real = _repo_root()
     if os.path.exists(os.path.join(_real, INVENTORY)):
         _all = [k for k, v in load_inventory(_real).items() if v['klass'] == 'fast']
