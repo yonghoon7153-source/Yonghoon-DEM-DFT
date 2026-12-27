@@ -1,0 +1,1584 @@
+{
+ "slug": "lin2025_phase_field_li_deposition_se_cracking_mechanical_constraint_llzo",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+  "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic diagram of the spatial distribution of order parameter ﬁeld, p, and fracture order parameter, 𝜃.",
+   "rotated_deg": 0,
+   "bbox": [
+    113.6,
+    72,
+    478.4,
+    411
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      113.6,
+      72,
+      478.4,
+      411
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      46,
+      411.5,
+      430,
+      424.5
+     ]
+    }
+   ],
+   "w": 1601,
+   "h": 1476,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Schematic diagram of the theoretical model. a) Constitutive relationship under the large-strain framework: This framework accounts for both chemical strain and viscoplastic deformation. Chemical strain arises from the electroplating reaction, where Li atoms are deposited in quantities exceeding the stoichiometric amount of Li metal within a conﬁned space. Consequently, the constitutive relationship describes the deformation behavior associated with electroplating, wherein excess Li atoms are interstitially inserted into the host lattice, leading to compression of defect sidewalls. b) Plating reaction kinetics: This subﬁgure illustrates concentration changes driven by the migration of Li ions and atoms, as well as deposition reactions. Variations in Li atom concentration induce chemical strain. c) Phase-ﬁeld evolution equation for the electroplating process: Li deposition follow",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    72,
+    549.5,
+    553
+   ],
+   "w": 2090,
+   "h": 2005,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Entire process of morphology and volume evolution of deposited Li in low electric-potential plating with variable constraint; the inset of Figure 3 quantitatively plots the critical time for root-growth to shank-expansion, tc, versus bias electric-potential, 𝜑apply, and spring constant, ks.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    73,
+    546.5,
+    361
+   ],
+   "w": 2087,
+   "h": 1201,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Figure 4. a) Evolution of current. b) Plating induced cracking in high electric-potential with ridge constraints for the particles tightly constrained by other particles. c) Height of crack and Li dendrite with time. d) Evolution of tensile stress, 𝜎11, at the tip of defect-crack system. And the inset of (a) depicts the evolution of current before cracking in details.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    73,
+    549.5,
+    575
+   ],
+   "w": 2088,
+   "h": 2092,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 11,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Evolution of tensile stress at the defect tip under diﬀerent bias electric potentials before cracking. b) Critical bias electric potential as a function of defect size. c) Tensile stress at the defect tip as a function of defect size and applied bias electric potential at the termination of the reaction. d) Critical fracture time as a function of defect size and applied bias electric potential. e) Process of plating-induced cracking for three diﬀerent cases. f) Relationship between the time of crack penetration and the time of short-circuiting as a function of the stiﬀness and fracture energy density of the SE, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    73,
+    549.5,
+    538
+   ],
+   "w": 2088,
+   "h": 1938,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 12,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Evolution curves illustrating: a) The deposited Li volume over time. b) The deposition current density over time. c) The process of Li dendrite growth and SE cracking; and d) the evolution of Li dendrite and crack length over time. The inset in (d) presents the evolution curve of the maximum tensile stress at the crack tip over time.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    73,
+    546.5,
+    392
+   ],
+   "w": 2087,
+   "h": 1330,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 13,
+   "file": "fig_7.png",
+   "caption": "Figure 7. a) Growth of Li within CNTs. b) Stress evolution at the defect tip during plating. c) Evolution of stress at the defect tip after long-term plating and comparison with the localized fracture strength of SE as a function of defect size.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    73,
+    549.5,
+    487
+   ],
+   "w": 2088,
+   "h": 1726,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 20,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 (a) the initial distribution of order parameter field, p, the geometry size of domain and the boundary condition for low electric-potential plating with variable constraints, and (b) the corresponding finite element mesh with a maximum size of 0.04 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    72,
+    524,
+    360
+   ],
+   "w": 1934,
+   "h": 1200,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 20,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 Schematic diagram of the transition from (a) root–growth to (b) shank–expansion for the low electric-potential plating scenario with variable constraints; and (c) the stress evolution of mises stress in Li during plating",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    366,
+    524,
+    735
+   ],
+   "parts": [
+    {
+     "page": 20,
+     "bbox": [
+      60,
+      366,
+      524,
+      735
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      60,
+      79,
+      524,
+      99
+     ]
+    }
+   ],
+   "w": 1934,
+   "h": 1630,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 22,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 (a) the initial distribution of order parameter field, p, the geometry size of domain and the boundary condition for high electric-potential plating with ridge constraints; and (b) the corresponding finite element mesh with the minimum size of 0.0004 μm. In this scenario the LLZO particles are tightly constrained by other particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    75,
+    524,
+    539
+   ],
+   "w": 1934,
+   "h": 1934,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 22,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 Schematic diagram of plating induced cracking in high electric-potential with ridge constraints for the particles tightly constrained by other particles",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    551,
+    524,
+    736
+   ],
+   "parts": [
+    {
+     "page": 22,
+     "bbox": [
+      60,
+      551,
+      524,
+      736
+     ]
+    },
+    {
+     "page": 23,
+     "bbox": [
+      60,
+      79,
+      524,
+      132
+     ]
+    }
+   ],
+   "w": 1934,
+   "h": 1001,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 도구가 놓친 그림 (설명문이 다음 쪽) 을 두 쪽 이어 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 23,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 Distribution of (a) electric potential, φ, and its gradient of |∇φ| = (φx² + φy²)^0.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    143,
+    524,
+    394
+   ],
+   "w": 1934,
+   "h": 1047,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 23,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 (a) the initial distribution of order parameter field, p, the geometry size of domain and the boundary condition for high electric-potential plating with ridge constraints; and (b) the corresponding finite element mesh with the minimum size of 0.0004 μm. In this scenario CC is in contact with isolated LLZO particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    430,
+    524,
+    720
+   ],
+   "w": 1934,
+   "h": 1209,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 24,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 Schematic diagram of plating induced cracking in high electric-potential with ridge constraints for isolated LLZO particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    76,
+    524,
+    328
+   ],
+   "w": 1934,
+   "h": 1051,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 25,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 (a) the initial distribution of order parameter field, p, the geometry size of domain and the boundary condition for high electric-potential plating without constraints, and (b) the corresponding finite element mesh with the minimum size of 0.0004 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    365,
+    524,
+    724
+   ],
+   "parts": [
+    {
+     "page": 25,
+     "bbox": [
+      60,
+      365,
+      524,
+      724
+     ]
+    },
+    {
+     "page": 26,
+     "bbox": [
+      60,
+      79,
+      524,
+      164
+     ]
+    }
+   ],
+   "w": 1934,
+   "h": 1860,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 도구가 놓친 그림 (설명문이 다음 쪽) 을 두 쪽 이어 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 26,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 Schematic diagram of high–velocity plating by using CNTs as CC.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    172,
+    524,
+    392
+   ],
+   "w": 1934,
+   "h": 918,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문이 빠지거나 이웃 글이 섞임 → 그림과 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 17,
+   "file": "tab_S1.png",
+   "caption": "Table S1. 계산에 쓴 매개변수 (SI p.17–19 · 세 쪽을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    372,
+    524,
+    741
+   ],
+   "parts": [
+    {
+     "page": 17,
+     "bbox": [
+      60,
+      372,
+      524,
+      741
+     ]
+    },
+    {
+     "page": 18,
+     "bbox": [
+      60,
+      68,
+      524,
+      720
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      60,
+      68,
+      524,
+      188
+     ]
+    }
+   ],
+   "w": 1934,
+   "h": 4772,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 표 세 쪽을 이음",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 3,
+   "file": "eq_01.png",
+   "caption": "식 (1) — 큰 변형 구성식: Cauchy 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    604,
+    549.5,
+    641
+   ],
+   "w": 1370,
+   "h": 207,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "2",
+   "page": 4,
+   "file": "eq_02.png",
+   "caption": "식 (2) — 탄성 에너지 = 부피 + 접선 강성",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    659,
+    291.5,
+    692
+   ],
+   "w": 1365,
+   "h": 184,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "3",
+   "page": 4,
+   "file": "eq_03.png",
+   "caption": "식 (3) — 부피 강성: 균열 (χ) 과 틈 (h4) 은 η 배로 무르게",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    476.5,
+    546.5,
+    495
+   ],
+   "w": 1368,
+   "h": 103,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "4",
+   "page": 4,
+   "file": "eq_04.png",
+   "caption": "식 (4) — Li 표면에 더하는 접선 방향의 작은 강성 ηC₁",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    501,
+    546.5,
+    564
+   ],
+   "w": 1368,
+   "h": 351,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "5",
+   "page": 5,
+   "file": "eq_05.png",
+   "caption": "식 (5) — 도금 반응 속도 (Bazant)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.3,
+    243.5,
+    294,
+    319
+   ],
+   "w": 1366,
+   "h": 421,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "6",
+   "page": 5,
+   "file": "eq_06.png",
+   "caption": "식 (6) — 과잉 화학 퍼텐셜 차: 전위 + 역학",
+   "rotated_deg": 0,
+   "bbox": [
+    48.3,
+    436,
+    294,
+    494
+   ],
+   "w": 1366,
+   "h": 323,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "7",
+   "page": 5,
+   "file": "eq_07.png",
+   "caption": "식 (7) — 뿌리 성장 때의 상 변화 (접촉 Mises ≤ Li 항복)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    140,
+    549.5,
+    343
+   ],
+   "w": 1370,
+   "h": 1129,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "8",
+   "page": 5,
+   "file": "eq_08.png",
+   "caption": "식 (8) — SE 안 Li⁺ 의 반응 – 확산",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    513,
+    549.5,
+    605
+   ],
+   "w": 1370,
+   "h": 512,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "9",
+   "page": 6,
+   "file": "eq_09.png",
+   "caption": "식 (9) — 전위",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    109,
+    291.5,
+    127
+   ],
+   "w": 1368,
+   "h": 101,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "10",
+   "page": 6,
+   "file": "eq_10.png",
+   "caption": "식 (10) — 점소성 흐름 때의 상 변화 (접촉 응력 > Li 항복)",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    236,
+    291.5,
+    341
+   ],
+   "w": 1368,
+   "h": 584,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "11",
+   "page": 6,
+   "file": "eq_11.png",
+   "caption": "식 (11) — Li 원자의 반응 – 확산 (응력 기울기)",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    458,
+    291.5,
+    587
+   ],
+   "w": 1368,
+   "h": 718,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "12",
+   "page": 6,
+   "file": "eq_12.png",
+   "caption": "식 (12) — ★ 균열 상장 θ",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    101,
+    546.5,
+    131
+   ],
+   "w": 1368,
+   "h": 167,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "13",
+   "page": 8,
+   "file": "eq_13.png",
+   "caption": "식 (13) — ★ 국부 파괴 강도 ↔ 결함 크기",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    691.5,
+    546.5,
+    725.5
+   ],
+   "w": 1368,
+   "h": 190,
+   "dpi": 400,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS3",
+   "kind": "equation",
+   "label": "S3",
+   "page": 2,
+   "file": "eq_S03.png",
+   "caption": "식 (S3) — Li 점소성 (Norton 꼴 · 항복 문턱)",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    655,
+    524,
+    724
+   ],
+   "w": 2579,
+   "h": 385,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS4",
+   "kind": "equation",
+   "label": "S4",
+   "page": 3,
+   "file": "eq_S04.png",
+   "caption": "식 (S4) — 끼어든 Li 원자의 부피 변형",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    333,
+    524,
+    383
+   ],
+   "w": 2579,
+   "h": 278,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS15",
+   "kind": "equation",
+   "label": "S15",
+   "page": 6,
+   "file": "eq_S15.png",
+   "caption": "식 (S15) — 네 상의 계면 에너지",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    172,
+    532,
+    215
+   ],
+   "w": 2623,
+   "h": 240,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS50",
+   "kind": "equation",
+   "label": "S50",
+   "page": 13,
+   "file": "eq_S50.png",
+   "caption": "식 (S50) — 강한 구속 때의 상 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    598,
+    524,
+    637
+   ],
+   "w": 2579,
+   "h": 217,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS51",
+   "kind": "equation",
+   "label": "S51",
+   "page": 14,
+   "file": "eq_S51.png",
+   "caption": "식 (S51) 과 M12 — Li 이 균열 안으로만 자라게 하는 이동도",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    96,
+    524,
+    161
+   ],
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      60,
+      96,
+      524,
+      161
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      60,
+      165,
+      524,
+      260
+     ]
+    }
+   ],
+   "w": 2579,
+   "h": 899,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS61",
+   "kind": "equation",
+   "label": "S61–S62",
+   "page": 16,
+   "file": "eq_S61_S62.png",
+   "caption": "식 (S61) · (S62) — 균열 상장과 구동력 Y = σ1²/2E",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    266,
+    524,
+    305
+   ],
+   "parts": [
+    {
+     "page": 16,
+     "bbox": [
+      60,
+      266,
+      524,
+      305
+     ]
+    },
+    {
+     "page": 16,
+     "bbox": [
+      60,
+      435,
+      524,
+      476
+     ]
+    }
+   ],
+   "w": 2579,
+   "h": 455,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS63",
+   "kind": "equation",
+   "label": "S63",
+   "page": 24,
+   "file": "eq_S63.png",
+   "caption": "식 (S63) — 균열 벽이 물러나는 뿌리 성장",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    398,
+    524,
+    573
+   ],
+   "w": 2579,
+   "h": 973,
+   "dpi": 400,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p2n",
+   "kind": "text",
+   "label": "p2-ning",
+   "page": 2,
+   "file": "txt_p2_ning_7MPa_35_170_cycles.png",
+   "caption": "p.2 — 시작과 퍼짐 두 단계 · 7 MPa 35 회 ↔ 0.1 MPa 170 회",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    348.8,
+    291.5,
+    535.5
+   ],
+   "w": 1026,
+   "h": 779,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p2g",
+   "kind": "text",
+   "label": "p2-gap",
+   "page": 2,
+   "file": "txt_p2_earlier_models_not_separate.png",
+   "caption": "p.2 — 앞선 모형은 Li 침투와 균열을 따로 풀지 않았다",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    622.8,
+    291.5,
+    711.5
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      45.5,
+      622.8,
+      291.5,
+      711.5
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      300.5,
+      72,
+      546.5,
+      107.3
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      300.5,
+      107.3,
+      447.3,
+      117.9
+     ]
+    }
+   ],
+   "w": 1026,
+   "h": 571,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3o",
+   "kind": "text",
+   "label": "p3-overlap",
+   "page": 3,
+   "file": "txt_p3_theta_p2_overlap.png",
+   "caption": "p.3 — θ 의 정의 · θ 와 p2 를 겹치게 두고 다른 식으로 푼다",
+   "rotated_deg": 0,
+   "bbox": [
+    520.1,
+    291.5,
+    549.5,
+    303.3
+   ],
+   "w": 1028,
+   "h": 921,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      520.1,
+      291.5,
+      549.5,
+      303.3
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      303,
+      303.3,
+      549.5,
+      512
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x_p3k",
+   "kind": "text",
+   "label": "p3-key",
+   "page": 3,
+   "file": "txt_p3_two_independent_processes_contact.png",
+   "caption": "p.3 — 두 과정을 따로 · 응력은 접촉에서 · 시작과 퍼짐의 두 모형",
+   "rotated_deg": 0,
+   "bbox": [
+    215.0,
+    316.3,
+    294,
+    326.4
+   ],
+   "w": 1024,
+   "h": 824,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      215.0,
+      316.3,
+      294,
+      326.4
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      48.3,
+      326.4,
+      294,
+      502.6
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      48.3,
+      502.6,
+      84.0,
+      513.4
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x_p4f",
+   "kind": "text",
+   "label": "p4-friction",
+   "page": 4,
+   "file": "txt_p4_frictionless_tangential_stiffness.png",
+   "caption": "p.4 — 마찰 없음 · 접선 강성은 수치 근사",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    436,
+    291.5,
+    656
+   ],
+   "w": 1026,
+   "h": 918,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p6s",
+   "kind": "text",
+   "label": "p6-spring",
+   "page": 6,
+   "file": "txt_p6_gao_experiment_spring.png",
+   "caption": "p.6 — Gao 의 실험 · F = ks Δl · σsp = ks Δl",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    389.5,
+    546.5,
+    700.5
+   ],
+   "w": 1026,
+   "h": 1297,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p7r",
+   "kind": "text",
+   "label": "p7-rate",
+   "page": 7,
+   "file": "txt_p7_elongation_rate_overpotential.png",
+   "caption": "p.7 — 적층 응력이 커져도 성장 속도가 그대로인 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    198.0,
+    568,
+    294,
+    579.2
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      198.0,
+      568,
+      294,
+      579.2
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      48.3,
+      579.2,
+      294,
+      722.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      303,
+      565,
+      549.5,
+      689
+     ]
+    }
+   ],
+   "w": 1028,
+   "h": 1171,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p8y",
+   "kind": "text",
+   "label": "p8-yield",
+   "page": 8,
+   "file": "txt_p8_stack_stress_50MPa_three_times.png",
+   "caption": "p.8 — 전환 때 적층 응력 50 MPa · 부피 속도 약 세 배",
+   "rotated_deg": 0,
+   "bbox": [
+    160.2,
+    381.5,
+    291.5,
+    392.6
+   ],
+   "w": 1026,
+   "h": 871,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      160.2,
+      381.5,
+      291.5,
+      392.6
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      45.5,
+      392.6,
+      291.5,
+      590
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x_p8d",
+   "kind": "text",
+   "label": "p8-defect",
+   "page": 8,
+   "file": "txt_p8_defect_width_5nm.png",
+   "caption": "p.8 — 결함 폭 5 nm · 깊이만 바꿈",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    441.5,
+    546.5,
+    541.5
+   ],
+   "w": 1026,
+   "h": 418,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p9g",
+   "kind": "text",
+   "label": "p9-gpa",
+   "page": 9,
+   "file": "txt_p9_tensile_GPa_20nm_1p05s.png",
+   "caption": "p.9 — 약 20 nm 결함 · 1.05 s · 균열 0.24 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    48.3,
+    587,
+    294,
+    722.5
+   ],
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      48.3,
+      587,
+      294,
+      722.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      303,
+      589.5,
+      549.5,
+      722.5
+     ]
+    }
+   ],
+   "w": 1028,
+   "h": 1129,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10w",
+   "kind": "text",
+   "label": "p10-wedge",
+   "page": 10,
+   "file": "txt_p10_wedge_opening_0p3s_simultaneous.png",
+   "caption": "p.10 — 쐐기 열림 · 0.3 s 안 관통 · 두 단계 사이 0.05 s",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    73.5,
+    291.5,
+    404.5
+   ],
+   "w": 1026,
+   "h": 1380,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10e",
+   "kind": "text",
+   "label": "p10-scenarios",
+   "page": 10,
+   "file": "txt_p10_three_scenarios_E_Gf.png",
+   "caption": "p.10 — 세 경우 · 1.0/1.1 → 3.0/3.2 s \"only marginally\"",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    73.5,
+    546.5,
+    369.5
+   ],
+   "w": 1026,
+   "h": 1234,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10i",
+   "kind": "text",
+   "label": "p10-isolated",
+   "page": 10,
+   "file": "txt_p10_isolated_particle_Li_stops.png",
+   "caption": "p.10 — 외딴 입자: 관통 뒤 Li 길이가 멈춘다",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    492,
+    546.5,
+    722.8
+   ],
+   "w": 1026,
+   "h": 1064,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름 (문장 처음부터 끝까지 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      300.5,
+      492,
+      546.5,
+      722.8
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      48.3,
+      556.8,
+      294,
+      579.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x_p11c",
+   "kind": "text",
+   "label": "p11-conclusion",
+   "page": 11,
+   "file": "txt_p11_reduce_constraint_conclusion.png",
+   "caption": "p.11 — 구속을 줄이라는 결론 · 접촉이 좋다는 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    48.3,
+    578,
+    294,
+    722.5
+   ],
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      48.3,
+      578,
+      294,
+      722.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      303,
+      556,
+      549.5,
+      613
+     ]
+    }
+   ],
+   "w": 1028,
+   "h": 850,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p12c",
+   "kind": "text",
+   "label": "p12-cnt",
+   "page": 12,
+   "file": "txt_p12_CNT_165nm.png",
+   "caption": "p.12 — CNT · 포화 응력 · 165 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    534,
+    291.5,
+    722.5
+   ],
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      45.5,
+      534,
+      291.5,
+      722.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      300.5,
+      413.5,
+      546.5,
+      448
+     ]
+    }
+   ],
+   "w": 1026,
+   "h": 939,
+   "dpi": 300,
+   "src": "50._Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_s16",
+   "kind": "text",
+   "label": "SI16-irreversible",
+   "page": 16,
+   "file": "txt_SI16_irreversible_H.png",
+   "caption": "SI p.16 — 되돌아오지 않게 하는 H = max(Y)",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    486,
+    524,
+    645
+   ],
+   "w": 1934,
+   "h": 663,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_s17",
+   "kind": "text",
+   "label": "SI17-numerics",
+   "page": 17,
+   "file": "txt_SI17_numerics_timestep.png",
+   "caption": "SI p.17 — 293 K · Newton–Raphson · 시간 간격",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    143,
+    524,
+    360
+   ],
+   "w": 1934,
+   "h": 905,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_s21",
+   "kind": "text",
+   "label": "SI21-bc",
+   "page": 21,
+   "file": "txt_SI21_constrained_vs_isolated_bc.png",
+   "caption": "SI p.21 — 묶인 입자와 외딴 입자의 경계 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    143,
+    524,
+    395
+   ],
+   "w": 1934,
+   "h": 1051,
+   "dpi": 300,
+   "src": "50._Sup_Comprehensive_Study_of_Li_Deposition_and_Solid_Electrolyte_Cracking_by_Integrating_Simulation_and_Experimental_Data.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 열어서 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문 = 인쇄 1–14 · SI = 아래쪽 인쇄 쪽 1–27).  f<N> · fS<N> 그림 · tS1 표 · e<…> 식 · x_… 근거 문단 (parts = 단이나 쪽을 넘는 조각).",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 385,
+  "method": "PDF 에 박힌 원 래스터 (폭 1500 px 안팎) 에서 축 눈금으로 맞춰 읽음 (벡터 자료 없음).  되살려 본 것: Fig. 5b 여섯 점 ↔ 인쇄식 0.06 V 안 · Fig. 5c 의 끝 점 다섯 (15–25 nm) ↔ 식 13 (K 0.95 · 1.12) 0.03 GPa 안 · Fig. 5f 끝값 ↔ 본문 1.0 · 1.1 · 3.0 · 3.2 s"
+ }
+}
