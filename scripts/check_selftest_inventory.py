@@ -502,11 +502,79 @@ def run(root: str, verbose: bool = True):
 #  ⑤ 초안 — **실제로 돌려서** 등급을 정한다
 # ══════════════════════════════════════════════════════════════════════
 
-def run_fast(root: str, timeout: int = 180, workers: int = 6):
+def changed_files(root: str, rev: str = 'HEAD'):
+    """`rev` 뒤로 바뀐 파일 + 아직 넣지 않은 새 파일."""
+    git = lambda *a: subprocess.run(['git', *a, '-z'], cwd=root, capture_output=True, text=True, check=True).stdout.split('\0')
+    return sorted({x for x in git('diff', '--name-only', rev) + git('ls-files', '-o', '--exclude-standard') if x})
+
+
+def related(root: str, changed, keys):
+    """`keys` 가운데 `changed` 를 읽는 자기검사 (2026-12-27 · SELF-281: 도구와 짝인 글을 바꾸고 그 시험을 돌리지 않아 밤 게이트가 막힐 뻔했다).
+
+    읽는다 = 시험이나 그것이 import 하는 리포 모듈이 ① 바뀐 파일 자신이거나 ② 그 경로 · 파일 이름 · 폴더 이름을 코드의 문자열로 적는다 (설명 글 · 주석은 세지 않는다).  흔한 이름 (README.md · docs) 은 경로로만 센다.
+    이 그물에 걸리지 않는 것 = 이름을 조각내 만드는 시험 · 트리 전체를 훑는 검사 → 밤 게이트가 본다.  트리가 깨끗해야 통과하는 시험 (wsl_network_smoke) 이 걸리면 커밋한 뒤에 돌린다."""
+    changed, words = set(changed), set()
+    for c in changed:
+        folder, name = os.path.split(c)
+        words.add(c)
+        words.update(w for w in (name, os.path.basename(folder)) if len(w) >= 9 and w.lower() not in ('readme.md', 'verdict.md') and ('_' in w or name.endswith('.py') and w == name))
+        if name.endswith('.py'):
+            words.add(name)
+    local = {f[:-3]: f'{b}/{f}' for b in ('scripts', 'webapp') if os.path.isdir(os.path.join(root, b)) for f in os.listdir(os.path.join(root, b)) if f.endswith('.py')}
+    src = {}
+
+    def text(rel):
+        if rel not in src:
+            fp = os.path.join(root, rel)
+            src[rel] = open(fp, encoding='utf-8', errors='replace').read() if os.path.exists(fp) else ''
+        return src[rel]
+
+    said = {}
+
+    def strings(rel):
+        """코드의 문자열만 (설명 글 · 주석 빼고).  파이썬이 아니거나 못 읽는 파일은 글 전체."""
+        if rel not in said:
+            try:
+                tree = ast.parse(text(rel)) if rel.endswith('.py') else None
+            except SyntaxError:
+                tree = None
+            if tree is None:
+                said[rel] = text(rel)
+            else:
+                told = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+                said[rel] = '\n'.join(n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in told)
+        return said[rel]
+
+    calls = {}
+
+    def called(rel):
+        if rel not in calls:
+            calls[rel] = [local[m] for m in (_all_imports(text(rel)) if rel.endswith('.py') else ()) if m in local]
+        return calls[rel]
+
+    def reached(start):
+        seen, queue = set(), [start]
+        while queue:
+            rel = queue.pop()
+            if rel not in seen:
+                seen.add(rel)
+                queue += called(rel)
+        return seen
+    hit = {}
+
+    def reads(rel):
+        if rel not in hit:
+            hit[rel] = rel in changed or any(w in strings(rel) for w in words)
+        return hit[rel]
+    return [key for key in keys if any(map(reads, reached(key[0])))]
+
+
+def run_fast(root: str, timeout: int = 180, workers: int = 6, since: str | None = None):
     """등재된 `fast` 를 전부 돌린다 — 이것이 레인이다.
 
     ★ 손목록 대신 **등재를 읽어** 돈다.  새 검사기를 만들면 등재만 하면 자동으로 돌고,
       목록이 낡을 자리가 없다 (규칙 K 의 10개짜리 손목록이 낡은 것이 계기다).
+    since: 그 커밋 뒤로 바뀐 파일을 읽는 것만 (커밋 전 점검 · 전수는 여전히 게이트가 돈다).
     """
     import concurrent.futures as cf
     inv = load_inventory(root)
@@ -515,6 +583,12 @@ def run_fast(root: str, timeout: int = 180, workers: int = 6):
     if not todo:
         print('⛔ 등재에 fast 가 하나도 없다 — 등재가 비었거나 경로가 어긋났다')
         return 1
+    if since is not None:
+        changed = changed_files(root, since)
+        todo = related(root, changed, todo)
+        print(f'바뀐 파일 {len(changed)} → 읽는 자기검사 {len(todo)}: ' + ' · '.join(p for p, _ in todo))
+        if not todo:
+            return 0
 
     def one(key):
         p, fl = key
@@ -820,6 +894,34 @@ def _selftest():
     chk('★⑤e 등재 제한 5 s 면 같은 시험이 통과 (rc 0) — 드라이버 기본값보다 등재가 우선',
         _rc == 0, _o.getvalue()[-200:])
 
+    #  ── ⑥ --related: 바꾼 파일을 읽는 시험만 (2026-12-27 · SELF-281) ──
+    r6 = tempfile.mkdtemp(); os.makedirs(os.path.join(r6, 'scripts')); _st = "ap.add_argument('--selftest')\n"
+    for _n, _src in (('reads.py', "P = 'docs/reviews/campaign_20260101/plan.md'\n"), ('globs.py', "D = 'campaign_20260101'\n"), ('helper.py', 'X = 1\n'),
+                     ('uses.py', 'import helper\n'), ('far.py', 'import uses\n'), ('calls.py', "C = ['python3', 'scripts/helper.py']\n"), ('other.py', "R = 'README.md'\n"),
+                     ('told.py', '"""campaign_20260101 만 설명에 적는다"""\n#  campaign_20260101\ndef f():\n    """campaign_20260101"""\n')):
+        with open(os.path.join(r6, 'scripts', _n), 'w', encoding='utf-8') as _f:
+            _f.write(_src + ('' if _n == 'helper.py' else _st))
+    _keys = [(f'scripts/{_n}.py', '--selftest') for _n in ('reads', 'globs', 'uses', 'far', 'calls', 'other', 'told')]
+    _hit = lambda *c: sorted(k[0][8:-3] for k in related(r6, c, _keys))
+    chk('★⑥a 바뀐 글을 이름으로 읽는 시험과 그 폴더를 훑는 시험이 걸린다', _hit('docs/reviews/campaign_20260101/plan.md') == ['globs', 'reads'], str(_hit('docs/reviews/campaign_20260101/plan.md')))
+    chk('★⑥b 바뀐 모듈을 import 하거나 (여러 다리 건너도) 이름으로 부르는 시험이 걸린다', _hit('scripts/helper.py') == ['calls', 'far', 'uses'], str(_hit('scripts/helper.py')))
+    chk('⑥a2 설명 글과 주석에만 적힌 이름은 읽는 것이 아니다', 'told' not in _hit('docs/reviews/campaign_20260101/plan.md'))
+    chk('⑥c 흔한 이름 (README.md) 은 그 이름만으로 걸리지 않는다', _hit('docs/reviews/other_20260202/README.md') == [], str(_hit('docs/reviews/other_20260202/README.md')))
+    chk('⑥d 시험 자신이 바뀌면 걸린다 · 바뀐 것이 없으면 빈 목록', _hit('scripts/other.py') == ['other'] and _hit() == [])
+    _git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=r6, capture_output=True, text=True, check=True)
+    _git('init', '-q'); _git('add', '-A'); _git('commit', '-qm', 'one')
+    with open(os.path.join(r6, 'scripts', 'helper.py'), 'a', encoding='utf-8') as _f:
+        _f.write('Y = 2\n')
+    with open(os.path.join(r6, '새 글.md'), 'w', encoding='utf-8') as _f:
+        _f.write('x\n')
+    chk('★⑥e 바뀐 파일 = 고친 것 + 아직 넣지 않은 새 파일 (한글 이름도)', changed_files(r6) == ['scripts/helper.py', '새 글.md'], str(changed_files(r6)))
+    _real = _repo_root()
+    if os.path.exists(os.path.join(_real, INVENTORY)):
+        _all = [k for k, v in load_inventory(_real).items() if v['klass'] == 'fast']
+        _got = related(_real, ['docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md'], _all)
+        chk('★⑥f 이 리포: 단계 ④ 등록 글을 바꾸면 단계 ④ 시험이 걸린다 (12-27 에 놓친 것) · 전부가 걸리지는 않는다',
+            ('scripts/test_suyoung_3d_stage4.py', '--selftest') in _got and len(_got) < len(_all) // 4, f'{len(_got)}/{len(_all)}')
+
     print(f'check_selftest_inventory selftest: {ok}/{ok + len(bad)} PASS')
     for b in bad:
         print('  ✗', b)
@@ -836,6 +938,8 @@ def main(argv=None):
                     help='진입점을 실제로 돌려 등재 초안을 찍는다 (사람이 검토해 커밋)')
     ap.add_argument('--run-fast', action='store_true',
                     help='등재된 fast 를 전부 돌린다 (check_all·CI 가 이것을 부른다)')
+    ap.add_argument('--related', nargs='?', const='HEAD', metavar='REV',
+                    help='REV (기본 HEAD) 뒤로 바뀐 파일을 읽는 fast 만 돌린다 — 커밋한 뒤 올리기 전에 HEAD~1 로')
     ap.add_argument('--timeout', type=int, default=90)
     a = ap.parse_args(argv)
     if a.selftest:
@@ -843,6 +947,8 @@ def main(argv=None):
     root = a.root or _repo_root()
     if a.run_fast:
         return run_fast(root)
+    if a.related is not None:
+        return run_fast(root, workers=4, since=a.related)
     if a.draft:
         draft(root, a.timeout)
         return 0
