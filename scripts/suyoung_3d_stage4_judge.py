@@ -248,6 +248,12 @@ def report(r, tgz=None):
     return out
 
 
+def kept(r, run):
+    """What stays of a reading in the repository (the return itself does not go there): the means, the loads and volumes by height and by grain, the pairs of AM grains, what the map adds up to."""
+    g = r.read[run]
+    return dict(g["window"], loads=g["loads"], am_volume_share=rn.am_volume_share(g["loads"]), force_by_size_mpa=force_by_size(g["loads"], r.plan["box"]["d_am_um"]), pairs=g["pairs"], map=r.maps[run])
+
+
 def told_beside(r):
     """The readings that have no line (registration_draft.md 5)."""
     p = r.plan
@@ -258,7 +264,20 @@ def told_beside(r):
         out += (f"| {rn.named(run)} | {rn.am_volume_share(g['loads']):.3f} · {g['window']['share']:.3f} | {100 * g['window']['p_inside_gpa'] / g['window']['p_lid_gpa'] - 100:+.2f} % | {min(force):.0f} · {statistics.median(force):.0f} · {max(force):.0f} | {' · '.join(map(str, above(force)))} | "
                 f"{2 * sum(q <= NEIGHBOUR_UM for q in gaps) / n_am:.2f} | {' · '.join(f'{q:.3f}' for q in gaps[:10]) or '–'} | {m['filled']:.3f} · {g['window']['solid']:.3f} · {m['am']:.3f} |\n")
     return out + ("\n- 힘 ÷ 지름² = 알갱이 하나의 (세로 응력 × 부피) 의 합 ÷ 지름³.  우리 AM 은 깨지지 않는다: 넘는 알이 많을수록 AM 이 지는 몫은 위쪽 끝이다.\n- 틈 = 두 알갱이의 겉면 점 사이의 가장 짧은 거리.  점의 간격이 0.7 칸이라 맞닿은 쌍도 0 이 아니다.\n"
-                  "- 지도의 찬 몫은 칸 하나하나를 차거나 빈 것으로 센 값이라 고체 몫과 조금 다르다.\n")
+                  "- 지도의 찬 몫은 칸 하나하나를 차거나 빈 것으로 센 값이라 고체 몫과 조금 다르다.\n") + same_pairs(r)
+
+
+def same_pairs(r):
+    """The gap of the same pair of AM grains on every grid: the pairs that carry force lie within a cell of each other.  Listed when that is so on any of the three (a cell of the coarsest)."""
+    p, grids = r.plan, r.plan["walk"]["grids"]
+    cell = 1.0 / rn.cells_of(p, dict(cells=grids[0]))
+    out = f"- 맞닿은 AM 쌍의 틈, 같은 쌍을 격자마다 ({' · '.join(map(str, grids))} 칸 · µm · 어느 격자에서든 {cell:.3f} 안에 든 쌍):\n"
+    for k in p["packs"]:
+        gap = {c: {(q[0], q[1]): q[3] for q in r.read[f"{k}_c{c}"]["pairs"]} for c in grids if f"{k}_c{c}" in r.read}
+        near_ = sorted({pair for each in gap.values() for pair, v in each.items() if v <= cell})
+        if near_:
+            out += f"  - {k}: " + " / ".join(f"{a}–{b} " + " · ".join(f"{gap[c][a, b]:.3f}" if (a, b) in gap.get(c, {}) else "–" for c in grids) for a, b in near_) + "\n"
+    return out
 
 
 def main(argv=None):
@@ -279,7 +298,7 @@ def main(argv=None):
         a.save.mkdir(parents=True, exist_ok=True)
         (a.save / "judge_stage4.md").write_text(text, encoding="utf-8")
         keep = ("ending", "grid", "packings", "why", "next", "beside", "scatter", "left", "pairs", "between", "again", "friction", "speed", "old", "se", "table")
-        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], **{k: r.walk.get(k) for k in keep}, readings={k: v["window"] for k, v in r.read.items()}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], **{k: r.walk.get(k) for k in keep}, readings={k: kept(r, k) for k in r.read}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if r.walk["ending"] in ("EIGHT", "TWELVE") else 1
 
 

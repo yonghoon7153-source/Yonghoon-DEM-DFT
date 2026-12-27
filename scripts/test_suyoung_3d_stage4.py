@@ -1492,6 +1492,17 @@ class Judge(Temp):
         self.assertEqual(row[7], "0.800 · 0.800 · 0.669")                                                    # the map: how much of it is filled, the solid fraction, AM of the solid in the middle half
         self.assertIn("판정 없음", text)
 
+    def test_the_gap_of_the_same_pair_on_every_grid(self):
+        """Pairs that lie within one cell of the coarsest grid (0.125 um) on any of the three, each with its gap on 8, 12 and 14 cells; a pair that is no neighbour on a grid has none there."""
+        def change(f):
+            f["out/readings/s202_c12.json"]["pairs"] = [[0, 1, 6.02, 0.015], [2, 3, 6.1, 0.125], [4, 5, 6.2, 0.126]]
+            f["out/readings/s202_c14.json"]["pairs"] = [[0, 1, 6.02, 0.011], [0, 2, 6.4, 0.4]]
+        text = self.judged(change=change)[1]
+        self.assertIn("  - s202: 0–1 0.020 · 0.015 · 0.011 / 2–3 – · 0.125 · –\n", text)
+        self.assertIn("  - s101: 0–1 0.020 · 0.020 · 0.020\n", text)
+        text = self.judged(look=True, without=RUNS[4:])[1]                                                    # two grids so far
+        self.assertIn("  - s202: 0–1 0.020 · 0.020 · –\n", text)
+
     def test_the_grains_that_a_crushing_test_would_break(self):
         """Above, not at, 67 and 207 MPa."""
         self.assertEqual(jd.above([66.9, 67.0, 67.1, 207.0, 207.1, 400.0]), [4, 2])
@@ -1555,6 +1566,10 @@ class Judge(Temp):
         self.assertEqual((j["ending"], j["grid"], j["packings"], j["yield_gpa"]), ("EIGHT", 8, 8, dict(mu05=0.392, mu00=0.451)))
         self.assertAlmostEqual(j["left"]["s202"]["share"]["on"]["8"], 0.0231, 3)
         self.assertEqual((len(j["readings"]), len(j["table"])), (14, 19))
+        q = j["readings"]["s202_c14"]                                                                        # what has no line is kept too: the return itself does not go into the repository
+        self.assertAlmostEqual(q["share"], 0.947, 3)
+        self.assertEqual((len(q["force_by_size_mpa"]), q["pairs"][0], sorted(q["map"]), len(q["loads"]["am_um3"]), len(q["loads"]["se"])), (16, [0, 1, 6.02, 0.02], ["am", "filled"], 20, 20))
+        self.assertAlmostEqual(q["am_volume_share"], 2 / 3, 9)
         self.assertIn("8 칸으로 됨", (self.d / "kept/judge_stage4.md").read_text())
 
 
