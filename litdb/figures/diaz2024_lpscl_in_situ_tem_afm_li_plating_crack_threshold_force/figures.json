@@ -1,0 +1,1066 @@
+{
+ "slug": "diaz2024_lpscl_in_situ_tem_afm_li_plating_crack_threshold_force",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+  "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. A) Schematic of the experimental setup. B) SEM image of the surface of the LPSCl pellet before the Li plating experiment with micropores (pink circles) and the shallow void between the SE particles (dashed yellow line). C) The delaminated SE pellet after the cell short. Only the pellet is shown; current collectors and Li-metal electrodes were peeled oﬀon both sides. D) The detailed analysis of the broken SE pellet. The four layers were obtained by applying a small shear to the broken pellet. Layer 1 was close to the anode plating side, with the darkest spots. Layer 2 fractured into multiple smaller pieces. E) SEM image of layer 1 in the area with the darkest spots. Two diﬀerent types of dendrites are observed: Type 1 is a clustered structure with deposited Li near the pores along the LPSCl pellet direction. Type 2 is a webbed structure with Li growing laterally along the particle/grain boundaries. The characteristic morphology of both types is highlighted in the enlarged SEM images in the last column.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    66,
+    554,
+    508
+   ],
+   "w": 2126,
+   "h": 1842,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. A) Schematic illustration of the in-situ TEM setup showing the AFM cantilever attached to a gold rod via a conductive epoxy approaching the SE on Li metal scratched onto a tungsten rod. B) Magniﬁed view of the cantilever approaching the SE. C) The geometry of the crack was measured during the experiment. The orange arrow represents the movement of Li ions toward the cantilever tip that eventually deposits as Li metal. D) Schematic of cantilever displacement due to Li dendrite growth upon biasing. E–G) TEM snapshots from the video shown at diﬀerent timestamps. Initially, the cantilever and LPSCl SE were aligned to obtain contact. At 118 s Li plating had occurred and the crack started to open. The red arrowheads in images F and G point to an open area in the expanded crack. At 578 s Li plating continued to widen the crack. The scale bar is 200 nm. H) Force evolution and change in the crack geometry during Li plating and crack growth.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    64,
+    550,
+    732
+   ],
+   "w": 2109,
+   "h": 2784,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3. A) Schematic illustration of the conducting cantilever approaching a defect on the LPSCl surface (left) and the corresponding TEM image (right). The solid line is the axis of piezo displacement to push the particle against the cantilever tip. B) Initial alignment of the cantilever inside the crack. Dimensions of the crack width “w” and length “l” are labeled. C) After 27 s, the crack began to open. D) Crack growth and Li deposition were easily seen after 267 s. The outline of the plated Li is indicated by the dashed lines. The dash-dotted lines indicate the initial crack length, l, from image B as a reference, and the scale bar is 500 nm. E) Force evolution and change in the crack geometry during the initial Li plating and crack growth. The force necessary for crack growth was 34 nN.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    64,
+    552,
+    704
+   ],
+   "w": 2109,
+   "h": 2668,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. A) Force evolution and change in the crack geometry during the second crack growth after additional compression was applied. B–G) Snapshots of the crack opening process. Dimensions of the crack width “w” and length “l” are labeled in B. Outline of the plated Li is indicated by the red dotted pattern. The green dash-dotted lines indicate the initial crack length, l, from image B as a reference, and the scale bar is 500 nm.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    64,
+    293,
+    462
+   ],
+   "w": 1038,
+   "h": 1659,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. A) Simulation model of Li6PS5Cl. B) Modulus versus Li concentration of LPSCl SE. C) Stress–strain curve of the LPSCl with stoichiometric and ±4% Li concentrations. The yield stress drops signiﬁcantly upon a 4% deviation from the stoichiometric Li amount. D) Structural changes of LPSCl during the tensile deformation at diﬀerent Li concentrations.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    64,
+    552,
+    435
+   ],
+   "w": 2109,
+   "h": 1547,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. In situ TEM observation of the lithium plating at the defect and the growth force measured by the displacement of the AFM cantilever. Plated lithium is marked by the dashed line.",
+   "rotated_deg": 0,
+   "bbox": [
+    273,
+    388,
+    540,
+    712
+   ],
+   "w": 1113,
+   "h": 1351,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. In situ TEM observation of multiple lithium plating and stripping process.",
+   "rotated_deg": 0,
+   "bbox": [
+    78,
+    428,
+    546,
+    678
+   ],
+   "w": 1950,
+   "h": 1042,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Three experiments measuring the maximum forces of dendrites grown through LPS. (A) Maximum force was 46 nN. (B) Maximum force was 87 nN. (C) Maximum force was 219 nN. (D) Energy dispersion X-ray (EDS) spectrum of the LPS.",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    92,
+    542,
+    467
+   ],
+   "w": 993,
+   "h": 1563,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. (A) A pillar grown on an LPSCl particle. (B) Electron diffraction pattern of the pillar in (A). The diffraction spots match with the lattice planes of crystalline Li. Faint rings corresponds to the lattice planes of Li2O.",
+   "rotated_deg": 0,
+   "bbox": [
+    236,
+    543,
+    556,
+    725
+   ],
+   "w": 1334,
+   "h": 759,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. (a) TEM image, (b) electron diffraction pattern, and (c) EDS spectrum of a LPS sample after 5.3 s of air exposure.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    70,
+    546,
+    225
+   ],
+   "w": 1967,
+   "h": 647,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. TEM image (left) and electron diffraction pattern (right) of a LPS sample after 15 s of air exposure.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    232,
+    546,
+    396
+   ],
+   "w": 1967,
+   "h": 684,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Temporal evolution of LPS samples during electron beam exposure and electron diffraction pattern after the beam exposure at beam current of (a) 27.5 and (b) 10.2 e-/Å2s.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    70,
+    546,
+    302
+   ],
+   "w": 1967,
+   "h": 968,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Force evolution and change in the geometries of the crack under Li plating.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    74,
+    546,
+    270
+   ],
+   "w": 1967,
+   "h": 817,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Force evolution and change in the geometries of the crack when external force was applied to the crack wall.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    506,
+    546,
+    713
+   ],
+   "w": 1967,
+   "h": 863,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 8,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Effect of biasing and electron beam on the plating and shrinking behavior of lithium.",
+   "rotated_deg": 0,
+   "bbox": [
+    308,
+    70,
+    546,
+    357
+   ],
+   "w": 992,
+   "h": 1197,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Effect of force, biasing, and lithium plating on crack growth.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    74,
+    546,
+    375
+   ],
+   "w": 1967,
+   "h": 1255,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Atomic structure of the stochiometric LPS under tension seen from multiple orientations. Lines A-C track changing lengths between a selected Li atom and its surrounding atoms as the structure is strained.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    248,
+    546,
+    722
+   ],
+   "w": 1967,
+   "h": 1976,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 11,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Atomic structure of the LPS with -4% Li under tension seen from multiple orientations. Lines A-D track changing lengths between a selected Li atom and its surrounding atoms as the structure is strained. Bonds are labeled in both the second and third rows to visualize the bonds hidden behind some atoms when seen from certain orientations.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    180,
+    546,
+    716
+   ],
+   "w": 1967,
+   "h": 2234,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 12,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Atomic structure of the LPS with +4% Li under tension seen from multiple orientations. Lines A-D track changing lengths between a selected Li atom and its surrounding atoms as the structure is strained.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    160,
+    546,
+    702
+   ],
+   "w": 1967,
+   "h": 2259,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 13,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Change in the length of the selected bonds under tension for the three structures shown in (A) Figures S11, (B) S12, and (C) S13.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    74,
+    546,
+    250
+   ],
+   "w": 1967,
+   "h": 734,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 13,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Electron charge distribution on the [100] plane at the location of the Li atom specified in image (A) at Ɛ=0%. (A) -4% Li, (B) stoichiometric, and (C) +4% Li structures at the zero strain (left column), the maximum stress (middle column), and after the stress drop (right column). The results show both addition and removal of Li to the stoichiometry causes the disorder in both electronic and atomic structures leading to the formation of voids and lowered mechanical strength.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    255,
+    546,
+    714
+   ],
+   "w": 1967,
+   "h": 1913,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 14,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Nyquist plots from sequential EIS measurements (with time interval of 2 ℎ) of Li|LPSCl|Li symmetric cell. All the intermediate curves (dashed lines) are enveloped by the initial (𝑡= 0 ℎ, black solid line) and final (𝑡= 16 ℎ, blue solid line) curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    74,
+    546,
+    331
+   ],
+   "w": 1967,
+   "h": 1072,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄과 여백을 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 14,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Summary of experimental conditions for in situ TEM tests. * Negative and positive biasing for plating and stripping, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    364,
+    546,
+    687
+   ],
+   "w": 2000,
+   "h": 1347,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 제목과 각주까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p01_abstract",
+   "kind": "text",
+   "label": "초록 전체 — \"훨씬 작은 응력\" · \"충방전 중 강도 감소\"",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "초록 전체 — \"훨씬 작은 응력\" · \"충방전 중 강도 감소\"",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    199,
+    378,
+    407
+   ],
+   "w": 1367,
+   "h": 867,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p02_tem_setup",
+   "kind": "text",
+   "label": "TEM 안 시험의 시료 (시판 가루 <10 µm) · 캔틸레버 · 힘 셈",
+   "page": 2,
+   "file": "txt_p02_tem_setup.png",
+   "caption": "TEM 안 시험의 시료 (시판 가루 <10 µm) · 캔틸레버 · 힘 셈",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    206,
+    551,
+    536
+   ],
+   "w": 1038,
+   "h": 1376,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p02_dft_method",
+   "kind": "text",
+   "label": "원자 단위 계산의 모델 · 늘리는 법 · PBE · 520 eV · 2×2×2 (p.2 와 p.3 의 두 조각을 이어 붙임)",
+   "page": 2,
+   "file": "txt_p02_dft_method.png",
+   "caption": "원자 단위 계산의 모델 · 늘리는 법 · PBE · 520 eV · 2×2×2 (p.2 와 p.3 의 두 조각을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     579,
+     551,
+     722
+    ],
+    [
+     47,
+     524,
+     296,
+     557
+    ]
+   ],
+   "w": 1039,
+   "h": 735,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p03_cell_density",
+   "kind": "text",
+   "label": "16 h 뒤 단락 · 상대밀도 95 % · 500 MPa · 흠",
+   "page": 3,
+   "file": "txt_p03_cell_density.png",
+   "caption": "16 h 뒤 단락 · 상대밀도 95 % · 500 MPa · 흠",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     524,
+     551,
+     688.6
+    ],
+    [
+     302,
+     688.6,
+     374.0,
+     699.5
+    ]
+   ],
+   "w": 1038,
+   "h": 741,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (마지막 줄은 문장 끝에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_force_33nN",
+   "kind": "text",
+   "label": "120 s 의 균열 · 캔틸레버가 움직이지 않음 · 33 nN · 0.9 MPa",
+   "page": 5,
+   "file": "txt_p05_force_33nN.png",
+   "caption": "120 s 의 균열 · 캔틸레버가 움직이지 않음 · 33 nN · 0.9 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    129,
+    551,
+    383
+   ],
+   "w": 1038,
+   "h": 1059,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_current_sun",
+   "kind": "text",
+   "label": "석출 전류 0.17 pA · 0.8 mA/cm² · 무른 캔틸레버 시험",
+   "page": 5,
+   "file": "txt_p05_current_sun.png",
+   "caption": "석출 전류 0.17 pA · 0.8 mA/cm² · 무른 캔틸레버 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    381,
+    551,
+    580
+   ],
+   "w": 1038,
+   "h": 830,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "식 (번호 없음)",
+   "page": 6,
+   "file": "eq_01_griffith_stress.png",
+   "caption": "σc = K_IC/√(πa) 와 340 · 270 MPa · 윗값이라는 유보 (원문 식 번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    74,
+    292,
+    252
+   ],
+   "w": 1030,
+   "h": 742,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식과 그 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_threshold_34nN",
+   "kind": "text",
+   "label": "I · II 단계 · 34 nN · 0.3 · 0.04 MPa",
+   "page": 6,
+   "file": "txt_p06_threshold_34nN.png",
+   "caption": "I · II 단계 · 34 nN · 0.3 · 0.04 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     45,
+     480,
+     292,
+     722
+    ],
+    [
+     300,
+     75.2,
+     321.5,
+     85.8
+    ]
+   ],
+   "w": 1030,
+   "h": 1062,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (마지막 줄 (\"face.\") 은 오른쪽 단의 첫 줄에서 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_compression",
+   "kind": "text",
+   "label": "II 단계 뒤와 빠른 누름 · 244 nN",
+   "page": 6,
+   "file": "txt_p06_compression.png",
+   "caption": "II 단계 뒤와 빠른 누름 · 244 nN",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    74,
+    547,
+    295
+   ],
+   "w": 1030,
+   "h": 922,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_stripping",
+   "kind": "text",
+   "label": "둘째 성장 · 567 s 에 전압을 뒤집음 · \"implies\"",
+   "page": 6,
+   "file": "txt_p06_stripping.png",
+   "caption": "둘째 성장 · 567 s 에 전압을 뒤집음 · \"implies\"",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    293,
+    547,
+    602
+   ],
+   "w": 1030,
+   "h": 1289,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_may_be_related",
+   "kind": "text",
+   "label": "강도 감소를 Li 농도와 잇는 문장 (\"may be related\")",
+   "page": 6,
+   "file": "txt_p06_may_be_related.png",
+   "caption": "강도 감소를 Li 농도와 잇는 문장 (\"may be related\")",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     300,
+     645,
+     547,
+     710.8
+    ],
+    [
+     300,
+     710.8,
+     528.8,
+     722
+    ]
+   ],
+   "w": 1030,
+   "h": 331,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (마지막 줄은 문장 끝에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p08_modulus",
+   "kind": "text",
+   "label": "탄성계수 26 · 1.9 · 31 GPa · \"explains\"",
+   "page": 8,
+   "file": "txt_p08_modulus.png",
+   "caption": "탄성계수 26 · 1.9 · 31 GPa · \"explains\"",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    480,
+    292,
+    558
+   ],
+   "w": 1030,
+   "h": 325,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p08_strength_4pct",
+   "kind": "text",
+   "label": "±4 % 의 뜻과 세기 감소",
+   "page": 8,
+   "file": "txt_p08_strength_4pct.png",
+   "caption": "±4 % 의 뜻과 세기 감소",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     45,
+     558.3,
+     292,
+     623.1
+    ],
+    [
+     45,
+     623.1,
+     216.4,
+     634
+    ]
+   ],
+   "w": 1030,
+   "h": 325,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (마지막 줄은 문장 끝에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p08_interface_50pct",
+   "kind": "text",
+   "label": "계면 Li 농도가 50 % 넘게 변할 수 있다는 인용",
+   "page": 8,
+   "file": "txt_p08_interface_50pct.png",
+   "caption": "계면 Li 농도가 50 % 넘게 변할 수 있다는 인용",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    326,
+    547,
+    602
+   ],
+   "w": 1030,
+   "h": 1151,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_boundaries",
+   "kind": "text",
+   "label": "입자 사이 경계와 결합의 질",
+   "page": 9,
+   "file": "txt_p09_boundaries.png",
+   "caption": "입자 사이 경계와 결합의 질",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    447,
+    295,
+    612
+   ],
+   "w": 1030,
+   "h": 688,
+   "dpi": 300,
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp04_flat_stress",
+   "kind": "text",
+   "label": "흠 없는 면 세 시험의 응력",
+   "page": 4,
+   "file": "txt_sp04_flat_stress.png",
+   "caption": "흠 없는 면 세 시험의 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     68,
+     342,
+     298,
+     472
+    ],
+    [
+     68,
+     474,
+     556,
+     536
+    ]
+   ],
+   "w": 2034,
+   "h": 801,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (그림을 비켜 두 조각을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp07_residual_motion",
+   "kind": "text",
+   "label": "빠른 누름 · 조작기의 남은 움직임",
+   "page": 7,
+   "file": "txt_sp07_residual_motion.png",
+   "caption": "빠른 누름 · 조작기의 남은 움직임",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    283,
+    547,
+    434
+   ],
+   "w": 1997,
+   "h": 630,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp08_beam_bias",
+   "kind": "text",
+   "label": "0 V 에서 빔만으로 자람 · +5 V 로 빠짐",
+   "page": 8,
+   "file": "txt_sp08_beam_bias.png",
+   "caption": "0 V 에서 빔만으로 자람 · +5 V 로 빠짐",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    378,
+    547,
+    507
+   ],
+   "w": 1997,
+   "h": 538,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp09_hypothesis",
+   "kind": "text",
+   "label": "빼는 동안의 균열 · \"may affect\" · 가설",
+   "page": 9,
+   "file": "txt_sp09_hypothesis.png",
+   "caption": "빼는 동안의 균열 · \"may affect\" · 가설",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    389,
+    547,
+    524
+   ],
+   "w": 1997,
+   "h": 564,
+   "dpi": 300,
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "mS1",
+   "kind": "movie_frame",
+   "label": "Movie S1",
+   "page": null,
+   "file": "mov_S1_frames.png",
+   "caption": "Movie S1 (Sup4 · Fig. 2 의 시험) · 재생 0 · 10 · 25 · 42.5 s.  눈금자 200 nm · 시각 표시 없음.  첫 화면에 이미 틈이 벌어져 있어 Fig. 2F (120 s) 에 가깝다",
+   "rotated_deg": 0,
+   "w": 1768,
+   "h": 602,
+   "src": "25. Sup4) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mp4",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  },
+  {
+   "key": "mS2",
+   "kind": "movie_frame",
+   "label": "Movie S2",
+   "page": null,
+   "file": "mov_S2_frames.png",
+   "caption": "Movie S2 (Sup6 · Fig. 3 · 4 의 시험) · 화면에 찍힌 시계로 적음.  Plating 이름표가 사라지고 (7:45:05) 다시 붙고 (7:46:00) 사라지고 (7:48:33) Stripping 이 붙는 (7:49:40) 앞뒤 장면",
+   "rotated_deg": 0,
+   "w": 2260,
+   "h": 1204,
+   "src": "25. Sup6) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mp4",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  },
+  {
+   "key": "mS3",
+   "kind": "movie_frame",
+   "label": "Movie S3–S5",
+   "page": null,
+   "file": "mov_S3_S4_S5_frames.png",
+   "caption": "Movie S3 (Sup2 · Fig. S3A) · S4 (Sup3 · Fig. S3B) · S5 (Sup5 · Fig. S3C) 의 첫 장면과 뒤 장면 · 화면에 찍힌 시계로 적음 · 흠이 없는 면",
+   "rotated_deg": 0,
+   "w": 2272,
+   "h": 1204,
+   "src": "25. Sup2) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mp4 · 25. Sup3) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mp4 · 25. Sup5) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mpg",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  },
+  {
+   "key": "mS6",
+   "kind": "movie_frame",
+   "label": "Movie S6",
+   "page": null,
+   "file": "mov_S6_frames.png",
+   "caption": "Movie S6 (Sup7 · Fig. S10) · 화면에 찍힌 시계로 적음.  Fig. S10 이 0 V 라고 적은 구간에 영상은 Plating 이라고 적는다",
+   "rotated_deg": 0,
+   "w": 2272,
+   "h": 1204,
+   "src": "25. Sup5) Accelerated Li Penetration and Crack Propagation Due to Mechanical Degradation of Sulfide-Based Solid Electrolyte.mpg",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문은 인쇄 쪽과 같다 · SI 는 인쇄 쪽이 없다).  f<N> · fS<N> 그림 · tS1 표 · e1 식 · x_… 근거 문단 · mS<N> 영상 장면.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 278,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금을 맞춰 표식의 가운데를 읽음.  되살린 인쇄값: 33 · 34 · 244 · 274 · 37 nN · 147 · 216 nm · 26 · 1.9 · 31 GPa."
+ }
+}

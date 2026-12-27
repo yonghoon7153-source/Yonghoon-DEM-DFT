@@ -1,0 +1,279 @@
+figure,series,x,x_unit,y,y_unit,y_error,note
+Fig. 2H,crack depth change,0,s,0,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,60,s,0,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,120,s,146.7,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,180,s,166.7,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,240,s,177.8,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,300,s,186.8,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,360,s,200.0,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,540,s,206.7,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,660,s,215.6,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,780,s,262.3,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack depth change,840,s,342.2,nm,1,printed labels in Fig. 2F/G 147 and 216 nm recovered
+Fig. 2H,crack width change,60,s,0,nm,1,
+Fig. 2H,crack width change,120,s,11.2,nm,1,
+Fig. 2H,crack width change,180,s,24.5,nm,1,
+Fig. 2H,crack width change,240,s,35.7,nm,1,
+Fig. 2H,crack width change,300,s,44.5,nm,1,
+Fig. 2H,crack width change,360,s,53.4,nm,1,
+Fig. 2H,crack width change,540,s,62.3,nm,1,
+Fig. 2H,crack width change,660,s,73.4,nm,1,
+Fig. 2H,crack width change,780,s,78.0,nm,1,
+Fig. 2H,crack width change,840,s,77.9,nm,1,
+Fig. 2H,force,0,s,0,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,60,s,0,nN,0.2,zero means below about 4 nN (first non-zero point 4.2 nN); printed maximum 33 nN recovered
+Fig. 2H,force,120,s,0,nN,0.2,zero means below about 4 nN (first non-zero point 4.2 nN); printed maximum 33 nN recovered
+Fig. 2H,force,180,s,4.2,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,240,s,8.3,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,300,s,16.7,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,360,s,26.7,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,540,s,33.3,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,660,s,33.3,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,780,s,33.3,nN,0.2,printed maximum 33 nN recovered
+Fig. 2H,force,840,s,33.3,nN,0.2,printed maximum 33 nN recovered
+Fig. 3E,force,0,s,0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,15,s,12.1,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,27,s,24.2,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,47,s,33.5,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,72,s,34.9,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,107,s,40.2,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,146,s,44.3,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,167,s,44.3,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,197,s,45.6,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,242,s,47.0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,267,s,51.0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,287,s,51.0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,317,s,51.0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,force,347,s,51.0,nN,0.3,printed threshold 34 nN recovered at 47 s
+Fig. 3E,crack length change,15,s,0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,27,s,0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,47,s,8.1,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,72,s,16.3,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,107,s,28.5,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,146,s,44.7,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,167,s,57.0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,197,s,69.1,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,242,s,73.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,267,s,73.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,287,s,73.1,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,317,s,77.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack length change,347,s,77.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,15,s,0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,27,s,0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,47,s,12.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,72,s,16.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,107,s,32.5,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,146,s,56.9,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,167,s,65.1,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,197,s,77.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,242,s,113.8,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,267,s,122.0,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,287,s,134.2,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,317,s,142.3,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. 3E,crack width change,347,s,166.7,nm,0.5,values fall on multiples of about 4.07 nm
+Fig. S9,force,347,s,51.0,nN,1,printed 244 nN recovered
+Fig. S9,force,348,s,92.5,nN,1,printed 244 nN recovered
+Fig. S9,force,350,s,179.8,nN,1,printed 244 nN recovered
+Fig. S9,force,352,s,208,nN,1,printed 244 nN recovered
+Fig. S9,force,357,s,226.6,nN,1,printed 244 nN recovered
+Fig. S9,force,377,s,244.1,nN,1,printed 244 nN recovered
+Fig. S9,crack width change,347,s,166.6,nm,0.7,
+Fig. S9,crack width change,348,s,166.6,nm,0.7,
+Fig. S9,crack width change,350,s,166.6,nm,0.7,
+Fig. S9,crack width change,352,s,166.6,nm,0.7,
+Fig. S9,crack width change,357,s,178.8,nm,0.7,
+Fig. S9,crack width change,377,s,178.8,nm,0.7,
+Fig. S9,crack length change,347,s,77.3,nm,0.7,
+Fig. S9,crack length change,348,s,77.3,nm,0.7,
+Fig. S9,crack length change,350,s,77.3,nm,0.7,
+Fig. S9,crack length change,352,s,77.3,nm,0.7,
+Fig. S9,crack length change,357,s,81.4,nm,0.7,
+Fig. S9,crack length change,377,s,81.4,nm,0.7,
+Fig. 4A,force,377,s,244.4,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,389,s,250.9,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,407,s,254.8,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,417,s,257.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,427,s,257.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,437,s,261.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,447,s,265.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,457,s,265.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,467,s,265.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,487,s,265.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,507,s,265.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,527,s,272.3,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,547,s,273.7,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,567,s,273.7,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,587,s,273.7,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,607,s,269.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,627,s,268.3,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,647,s,267.0,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,667,s,267.0,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,675,s,267.0,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,687,s,268.3,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,707,s,268.3,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,727,s,264.3,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,747,s,262.9,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,767,s,262.9,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,787,s,260.2,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,807,s,257.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,827,s,253.6,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,847,s,250.9,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,867,s,248.1,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,887,s,248.2,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,force,897,s,248.2,nN,0.5,printed maximum 274 nN recovered; values fall on steps of about 1.34 nN
+Fig. 4A,crack width change,377,s,178.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,389,s,186.4,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,407,s,215.0,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,417,s,215.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,427,s,227.6,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,437,s,236.0,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,447,s,235.9,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,457,s,247.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,467,s,255.9,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,487,s,280.6,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,507,s,292.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,527,s,305.2,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,547,s,321.4,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,567,s,345.4,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,587,s,361.9,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,607,s,366.0,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,627,s,374.4,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,647,s,386.3,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,675,s,414.5,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,707,s,422.5,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,727,s,435.1,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,747,s,439.0,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,767,s,443.3,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,787,s,471.2,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,807,s,471.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,827,s,483.7,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,847,s,492.1,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,867,s,496.2,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,887,s,512.5,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack width change,897,s,512.5,nm,1.5,the 667 and 687 s points overlap neighbours and are left out
+Fig. 4A,crack length change,377,s,81.4,nm,1.5,
+Fig. 4A,crack length change,389,s,81.0,nm,1.5,
+Fig. 4A,crack length change,407,s,81.4,nm,1.5,
+Fig. 4A,crack length change,417,s,81.4,nm,1.5,
+Fig. 4A,crack length change,427,s,81.9,nm,1.5,
+Fig. 4A,crack length change,437,s,81.4,nm,1.5,
+Fig. 4A,crack length change,447,s,85.4,nm,1.5,
+Fig. 4A,crack length change,457,s,93.6,nm,1.5,
+Fig. 4A,crack length change,467,s,97.5,nm,1.5,
+Fig. 4A,crack length change,487,s,97.3,nm,1.5,
+Fig. 4A,crack length change,507,s,97.4,nm,1.5,
+Fig. 4A,crack length change,527,s,109.5,nm,1.5,
+Fig. 4A,crack length change,547,s,121.6,nm,1.5,
+Fig. 4A,crack length change,567,s,121.5,nm,1.5,
+Fig. 4A,crack length change,587,s,121.6,nm,1.5,
+Fig. 4A,crack length change,607,s,121.7,nm,1.5,
+Fig. 4A,crack length change,627,s,121.6,nm,1.5,
+Fig. 4A,crack length change,647,s,121.7,nm,1.5,
+Fig. 4A,crack length change,667,s,121.5,nm,1.5,
+Fig. 4A,crack length change,675,s,133.8,nm,1.5,
+Fig. 4A,crack length change,687,s,133.9,nm,1.5,
+Fig. 4A,crack length change,707,s,134.0,nm,1.5,
+Fig. 4A,crack length change,727,s,142.2,nm,1.5,
+Fig. 4A,crack length change,747,s,142.1,nm,1.5,
+Fig. 4A,crack length change,767,s,142.0,nm,1.5,
+Fig. 4A,crack length change,787,s,150.3,nm,1.5,
+Fig. 4A,crack length change,807,s,150.3,nm,1.5,
+Fig. 4A,crack length change,827,s,154.2,nm,1.5,
+Fig. 4A,crack length change,847,s,154.1,nm,1.5,
+Fig. 4A,crack length change,867,s,154.2,nm,1.5,
+Fig. 4A,crack length change,887,s,154.2,nm,1.5,
+Fig. 4A,crack length change,897,s,154.2,nm,1.5,
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-5,x,1.9,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-3.75,x,4.8,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-2.5,x,16.4,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-1.25,x,26.6,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-1,x,29.2,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-0.75,x,27.1,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-0.5,x,27.0,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,-0.25,x,25.4,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,0,x,25.8,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,0.25,x,30.7,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,0.5,x,25.4,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,0.75,x,29.7,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,1,x,25.0,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5B,modulus vs x in Li6+xPS5Cl,1.25,x,31.2,GPa,0.3,"printed 26, 1.9 and 31 GPa recovered"
+Fig. 5C,stoichiometric,0.01,strain,0.27,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.02,strain,0.56,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.03,strain,0.8,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.04,strain,1.07,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.05,strain,1.4,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.1,strain,2.85,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.15,strain,4.48,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.2,strain,5.99,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.25,strain,7.34,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.3,strain,8.3,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.35,strain,8.74,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.4,strain,8.74,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.45,strain,8.41,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,stoichiometric,0.5,strain,7.96,GPa,0.05,points below 0.05 partly hidden by other markers
+Fig. 5C,4% Li added,0.01,strain,0.35,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.02,strain,0.35,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.03,strain,0.56,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.04,strain,0.81,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.05,strain,1.0,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.1,strain,1.53,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.15,strain,2.84,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.2,strain,4.0,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.25,strain,3.54,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li added,0.3,strain,0.64,GPa,0.05,points below 0.05 and at 0.25 partly hidden
+Fig. 5C,4% Li removed,0.01,strain,0.28,GPa,0.05,
+Fig. 5C,4% Li removed,0.02,strain,0.47,GPa,0.05,
+Fig. 5C,4% Li removed,0.03,strain,0.66,GPa,0.05,
+Fig. 5C,4% Li removed,0.04,strain,0.85,GPa,0.05,
+Fig. 5C,4% Li removed,0.05,strain,1.11,GPa,0.05,
+Fig. 5C,4% Li removed,0.1,strain,1.93,GPa,0.05,
+Fig. 5C,4% Li removed,0.15,strain,2.23,GPa,0.05,
+Fig. 5C,4% Li removed,0.2,strain,3.0,GPa,0.05,
+Fig. 5C,4% Li removed,0.25,strain,3.54,GPa,0.05,
+Fig. 5C,4% Li removed,0.3,strain,2.72,GPa,0.05,
+Fig. 5C,4% Li removed,0.35,strain,1.92,GPa,0.05,
+Fig. 5C,4% Li removed,0.4,strain,1.5,GPa,0.05,
+Fig. S1,force,0,s,0,nN,0.7,printed 37 nN recovered
+Fig. S1,force,2,s,37.0,nN,0.7,printed 37 nN recovered
+Fig. S1,force,7,s,50.9,nN,0.7,printed 37 nN recovered
+Fig. S1,force,10,s,132.1,nN,0.7,printed 37 nN recovered
+Fig. S1,force,23,s,236.0,nN,0.7,printed 37 nN recovered
+Fig. S1,force,38,s,227.2,nN,0.7,printed 37 nN recovered
+Fig. S1,force,52,s,234.1,nN,0.7,printed 37 nN recovered
+Fig. S1,force,62,s,234.1,nN,0.7,printed 37 nN recovered
+Fig. S15A,bond B (stoichiometric),0,%,2.32,angstrom,0.03,
+Fig. S15A,bond B (stoichiometric),30,%,2.79,angstrom,0.03,
+Fig. S15A,bond B (stoichiometric),35,%,2.97,angstrom,0.03,
+Fig. S15A,bond B (stoichiometric),50,%,3.61,angstrom,0.03,
+Fig. S15A,bonds A and C (stoichiometric),0,%,2.41,angstrom,0.03,
+Fig. S15A,bonds A and C (stoichiometric),30,%,2.5,angstrom,0.03,
+Fig. S15A,bonds A and C (stoichiometric),35,%,2.47,angstrom,0.03,
+Fig. S15A,bonds A and C (stoichiometric),50,%,2.39,angstrom,0.03,
+Fig. S15B,bond D (-4% Li),0,%,2.49,angstrom,0.03,
+Fig. S15B,bond D (-4% Li),20,%,2.73,angstrom,0.03,
+Fig. S15B,bond D (-4% Li),25,%,2.84,angstrom,0.03,
+Fig. S15B,bond D (-4% Li),40,%,4.71,angstrom,0.03,
+Fig. S15B,bond A (-4% Li),0,%,2.53,angstrom,0.03,
+Fig. S15B,bond A (-4% Li),20,%,2.63,angstrom,0.03,
+Fig. S15B,bond A (-4% Li),25,%,2.66,angstrom,0.03,
+Fig. S15B,bond A (-4% Li),40,%,2.48,angstrom,0.03,
+Fig. S15B,bond C (-4% Li),0,%,2.68,angstrom,0.03,
+Fig. S15B,bond C (-4% Li),20,%,2.33,angstrom,0.03,
+Fig. S15B,bond C (-4% Li),25,%,2.31,angstrom,0.03,
+Fig. S15B,bond C (-4% Li),40,%,2.32,angstrom,0.03,
+Fig. S15B,bond B (-4% Li),0,%,2.43,angstrom,0.04,
+Fig. S15B,bond B (-4% Li),20,%,2.38,angstrom,0.04,
+Fig. S15B,bond B (-4% Li),25,%,2.35,angstrom,0.04,
+Fig. S15B,bond B (-4% Li),40,%,2.31,angstrom,0.04,
+Fig. S15C,bond B (+4% Li),0,%,2.37,angstrom,0.04,
+Fig. S15C,bond B (+4% Li),15,%,2.4,angstrom,0.04,
+Fig. S15C,bond B (+4% Li),20,%,2.47,angstrom,0.04,
+Fig. S15C,bond B (+4% Li),30,%,5.27,angstrom,0.04,
+Fig. S15C,bond D (+4% Li),0,%,2.62,angstrom,0.04,
+Fig. S15C,bond D (+4% Li),15,%,4.08,angstrom,0.04,
+Fig. S15C,bond D (+4% Li),20,%,4.14,angstrom,0.04,
+Fig. S15C,bond D (+4% Li),30,%,2.38,angstrom,0.04,
+Fig. S15C,bond C (+4% Li),0,%,2.46,angstrom,0.04,
+Fig. S15C,bond C (+4% Li),15,%,2.47,angstrom,0.04,
+Fig. S15C,bond C (+4% Li),20,%,2.5,angstrom,0.04,
+Fig. S15C,bond C (+4% Li),30,%,2.44,angstrom,0.04,
