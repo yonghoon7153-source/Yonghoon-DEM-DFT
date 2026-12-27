@@ -329,6 +329,33 @@ def run(root: str, verbose: bool = True):
     #  ★ allowlist 의 **확인 가능한 주장**이 거짓이면 그것도 오류다 (R19 Q5)
     if allow_bad:
         tot['missing'].append(('(allowlist)', f'확인 실패 {len(allow_bad)}건'))
+    #  ★ 예외가 **쓸모없어졌는지** 도 본다 — 파일이 생겼는데 등재가 남아 있으면
+    #    그 등재는 거짓말이 되고, 다음 사람이 "없는 게 정상" 으로 읽는다.
+    #  ★ `generated` 는 로컬에 **생기는 것이 정상**이다 (gitignore 대상).  실측:
+    #    selftest 를 돌리면 `litdb_cache/…` 가 생겨 옳은 등재가 "낡았다" 고 찍혔다.
+    #    그 종류에 대해서는 존재가 아니라 **커밋되지 않는가**를 본다.
+    stale = [a for a, (k, _r, _w) in allow.items()
+             if k != 'generated' and os.path.exists(os.path.join(root, a))]
+    leaked = []
+    for a, (k, _r, _w) in allow.items():
+        if k != 'generated' or not os.path.exists(os.path.join(root, a)):
+            continue
+        _ig = subprocess.run(['git', '-C', root, 'check-ignore', '-q', a],
+                             capture_output=True)
+        _tr = subprocess.run(['git', '-C', root, 'ls-files', '--error-unmatch', a],
+                             capture_output=True)
+        if _ig.returncode != 0 or _tr.returncode == 0:
+            leaked.append(a)
+    if leaked:
+        print(f'\n⛔ generated 인데 gitignore 밖이거나 커밋돼 있다 {len(leaked)}건')
+        for a in leaked:
+            print(f'  {a}')
+        tot['missing'].append(('(allowlist)', f'generated 누수 {len(leaked)}건'))
+    if stale:
+        print(f'\n⛔ 이제 존재하는데 예외로 남은 등재 {len(stale)}건 — 지울 것')
+        for a in stale:
+            print(f'  {a}')
+        tot['missing'].append(('(allowlist)', f'낡은 등재 {len(stale)}건'))
     if verbose:
         print(f'문서 {n}개 · 커밋 {len(shas)}개 · SHA 예외 {len(exceptions)}건')
         if stale_exc:
@@ -350,38 +377,11 @@ def run(root: str, verbose: bool = True):
         print(f'  · 다른 브랜치 {len(tot["cross"])}  (litdb/·kb/ — 정상)')
         print(f'  · 판단 보류   {len(tot["unsure"])}  (오류로 세지 않는다)')
         print(f'  · 등재 예외   {len(tot.get("allowed", []))}  ({ALLOWLIST})')
-        #  ★ 예외가 **쓸모없어졌는지** 도 본다 — 파일이 생겼는데 등재가 남아 있으면
-        #    그 등재는 거짓말이 되고, 다음 사람이 "없는 게 정상" 으로 읽는다.
-        #  ★ `generated` 는 로컬에 **생기는 것이 정상**이다 (gitignore 대상).  실측:
-        #    selftest 를 돌리면 `litdb_cache/…` 가 생겨 옳은 등재가 "낡았다" 고 찍혔다.
-        #    그 종류에 대해서는 존재가 아니라 **커밋되지 않는가**를 본다.
-        stale = [a for a, (k, _r, _w) in allow.items()
-                 if k != 'generated' and os.path.exists(os.path.join(root, a))]
-        leaked = []
-        for a, (k, _r, _w) in allow.items():
-            if k != 'generated' or not os.path.exists(os.path.join(root, a)):
-                continue
-            _ig = subprocess.run(['git', '-C', root, 'check-ignore', '-q', a],
-                                 capture_output=True)
-            _tr = subprocess.run(['git', '-C', root, 'ls-files', '--error-unmatch', a],
-                                 capture_output=True)
-            if _ig.returncode != 0 or _tr.returncode == 0:
-                leaked.append(a)
-        if leaked:
-            print(f'\n⛔ generated 인데 gitignore 밖이거나 커밋돼 있다 {len(leaked)}건')
-            for a in leaked:
-                print(f'  {a}')
-            tot['missing'].append(('(allowlist)', f'generated 누수 {len(leaked)}건'))
-        if stale:
-            print(f'\n⛔ 이제 존재하는데 예외로 남은 등재 {len(stale)}건 — 지울 것')
-            for a in stale:
-                print(f'  {a}')
-            tot['missing'].append(('(allowlist)', f'낡은 등재 {len(stale)}건'))
-        for k, label in (('missing', '없는 경로'), ('bad_sha', '없는 커밋'), ('bad_hash', '64 자 아닌 해시')):
-            if tot[k]:
-                print(f'\n── {label} ──')
-                for rel, x in tot[k]:
-                    print(f'  {rel}  →  {x}')
+    for k, label in (('missing', '없는 경로'), ('bad_sha', '없는 커밋'), ('bad_hash', '64 자 아닌 해시')):
+        if tot[k]:
+            print(f'\n── {label} ──')
+            for rel, x in tot[k]:
+                print(f'  {rel}  →  {x}')
     return (1 if (tot['missing'] or tot['bad_sha'] or tot['bad_hash']) else 0), tot
 
 
@@ -690,6 +690,27 @@ def _selftest():
         chk('SELF-116 얕은 클론 판정은 그대로 (보통 저장소 = 얕지 않음)', is_shallow(rp) is False)
     else:
         chk('SELF-116 도달 기준 (git 픽스처를 만들 수 없음 — 실패로 센다)', False, str(reach))
+
+    #  ── 조용한 모드 = 말수만 적다 (2026-12-27): 답은 같고, 깨진 것의 이름은 늘 찍는다 ──
+    import contextlib, io as _io
+    rq = tempfile.mkdtemp(prefix='refs_q_'); os.makedirs(os.path.join(rq, 'docs', 'reviews')); os.makedirs(os.path.join(rq, 'scripts'))
+    with open(os.path.join(rq, 'docs', 'note.md'), 'w', encoding='utf-8') as f:
+        f.write('`scripts/ghost_quiet.py` 를 본다\n')
+    for c in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'one']):
+        subprocess.run(['git', *c], cwd=rq, check=True)
+
+    def said(verbose):
+        with contextlib.redirect_stdout(_io.StringIO()) as o:
+            rc = run(rq, verbose=verbose)[0]
+        return rc, o.getvalue()
+    chk('★ 조용한 모드도 깨진 참조의 이름과 자리를 찍는다', said(False)[0] == 1 and 'scripts/ghost_quiet.py' in said(False)[1] and 'docs/note.md' in said(False)[1], said(False)[1][-200:])
+    with open(os.path.join(rq, 'docs', 'note.md'), 'w', encoding='utf-8') as f:
+        f.write('`scripts/here.py` 를 본다\n')
+    open(os.path.join(rq, 'scripts', 'here.py'), 'w').close()
+    with open(os.path.join(rq, ALLOWLIST), 'w', encoding='utf-8') as f:
+        f.write('scripts/here.py\tabsent\t-\t시험\n')
+    subprocess.run(['git', 'add', '-A'], cwd=rq, check=True)
+    chk('★ 낡은 예외 등재는 두 모드에서 똑같이 잡힌다 (게이트와 CI 는 조용한 모드다)', said(True)[0] == said(False)[0] == 1, f'{said(True)[0]} {said(False)[0]}')
 
     print(f'check_doc_refs selftest: {ok}/{ok + len(bad)} PASS')
     for b in bad:
