@@ -1137,3 +1137,5 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-28] Y. Wang, T. Liu, J. Kumar, ACS Appl. Mater. Interfaces 2020, 12, 34771. — 적층압이 높으면 박리 공극이 준다는 실험의 하나 (yan2022_creep_stress p.2) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) K. Tantratian, H. Yan, K. Ellwood, E. T. Harrison, L. Chen, n.d., DOI 10.1002/aenm.202003417. — 같은 저자의 앞선 모형 · 전해질의 역학 퍼텐셜 유도 (yan2022_creep_stress SI p.3) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) H. Schmalzried, J. Janek, Ber. Bunsengesellschaft/Phys. Chem. Chem. Phys. 1998, 102, 127. — 금속 – 전해질 계면의 빈자리 이완 식의 출처 (yan2022_creep_stress p.4 식 2) — 카드 없음 확인
+- [듀엣2 · 12-28] M. F. Ashby and S. D. Hallam, Acta metall. 34, 497 (1986). — 짝 논문: 작은 균열에서 자라는 균열 (sammis1986 이 p.512 에서 든 문헌) · 판 시험의 조건과 굽힘 실측도 이 논문으로 돌린다 (p.512 · 516) — 카드 없음 확인
+- [듀엣2 · 12-28] J. N. Goodier, Trans. Am. Soc. Mech. Engrs 55, 39 (1933). — 구 기공 둘레 탄성 응력 해의 출처 (sammis1986 이 p.518 · 525 에서 든 문헌) · 받을 목록 59 번의 까닭 "보이드 둘레 응력의 원전" 은 이쪽 — 카드 없음 확인
