@@ -6808,5 +6808,12 @@
   "pdfs": [
    "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf"
   ]
+ },
+ "sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric": {
+  "figures": 52,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "27._Influence_of_fabric_on_stress_distribution_in_gap-graded_soil.pdf"
+  ]
  }
 }
