@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 475편 · 생성 2026-12-24
+> digest 476편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -435,7 +435,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (86편)
+## 기타 (87편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -484,6 +484,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `li2007_tunneling_resistance_cnt_composites` | Dominant role of tunneling resistance in the electrical conductivity of carbon nanotube–based composites — Li (APL 2007) · 교차 CNT 사이 절연막의 Simmons 터널 저항 + 몬테카를로 퍼콜레이션 망 — 막 1.0 nm ≈ | simulation (Monte-Carlo percolation network of straight CNTs | 2026-11-03 | 🖼 4 |
 | `lindblad2005_surface_area_weighted_local_configurations` | Surface area estimation of digitized 3D objects using weighted local configurations — Lindblad (Image and Vision Computing 2005) · 2×2×2 이웃 (m-cube) 13 경우에 넓이 가중을 주는 국소 추정기 — 평면 불편 | method (digital geometry — 2×2×2 configuration-weighted surf | 2026-11-03 | 🖼 18 |
 | `luan2025_graded_cathode_400whkg_pouch` | Luan 2025 (Adv. Funct. Mater. 36, e26239) — 이온/전자 flux 에 맞춘 전하운반체 공간분포로 만든 graded 복합양극 → 5 Ah 파우치 404 Wh/kg ★ 우리 Phase-5(층상 양극) + 백로그 A7(graded-z) 의 실험적 실현판 | exp + FEM (COMSOL phase-field) | 2026-08-11 | 🖼 7 |
+| `martin2003_unloading_powder_compacts_springback_tensile_strength_dem` | 완전 소성 구 4000 개를 눌렀다 빼는 DEM — 되돌아옴은 접촉 압력 ÷ 환산 영률 (p0/E*) 에 비례한다: p0/E* 0.018 인 금속 꼴에서 부피 1.6 → 3.5 % (누른 채 상대밀도 0.70 → 0.95 · 그림 판독 · 본문은 정수로 2 → 4 %) · 접촉은 부착이 약할수록 많이 잃어 8–63 % · | DEM 3D (구 · 주기 경계 · 4000 개) · powder compaction (등방 · 닫힌 다이) | 2026-12-27 | 🖼 56 |
 | `masias2019_li_metal_elastic_plastic_creep_properties` | Elastic, plastic, and creep mechanical properties of lithium metal — Masias et al. (J. Mater. Sci. 54, 2585–2600 (2019)) | exp (Li 금속 역학 — 다결정 Li 막대 99.9 % · 초음파 펄스-에코 (5 MHz contact  | 2026-11-24 | 🖼 15 |
 | `matsusaka2010_triboelectric_charging_powders_review` | Triboelectric charging of powders: A review — 분말은 손대는 공정마다 마찰 대전된다 · 전하 이동 기전 (전자 · 이온 · 물질) · 축전기 모형 Δq = k_c·C·V 와 전하 완화 (Paschen) 모형 이 반복 충돌에서 같은 지수식 q = q₀e^{−n/n₀} + q∞(1 − e^ | review (triboelectric / contact charging of powders: electro | 2026-10-13 | 🖼 92 |
 | `minnmann2022_designing_cathodes_solidstate` | Minnmann 2022 (Adv. Energy Mater. 12, 2201425) — "Designing Cathodes and Cathode Active Materials for Solid-State Batteries" (설계 Perspective) | DEM | 2026-07-28 | 🖼 7 |

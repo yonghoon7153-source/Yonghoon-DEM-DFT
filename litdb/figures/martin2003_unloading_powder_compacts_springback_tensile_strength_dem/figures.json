@@ -1,0 +1,1425 @@
+{
+ "slug": "martin2003_unloading_powder_compacts_springback_tensile_strength_dem",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Schematic of a contact undergoing unloading. The initial contact at the end of plastic loading is characterised by its radius a0, while the current contact radius during the unloading process is a. The indentation recovered from unloading is h_u for two contacting particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    438.1,
+    267.0,
+    671.5
+   ],
+   "w": 1266,
+   "h": 1298,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Evolution of N_u/N_0 with h̃_u at the end of the unloading process for two values of χ. h̃_u never reaches unity since the contact snaps when N_u/N_0 attains an extremum in tensile conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    89.3,
+    267.0,
+    367.6
+   ],
+   "w": 1266,
+   "h": 1547,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Evolution of N_u/N_0 with h/h_0 during a typical loading-unloading process at a contact. Material parameters are E = 120 GPa, ν = 0.34, Σ = 400 MPa, μ = 0.1, R = 150 µm, w = 0.5 J/m2 (χ ≈ 5·10⁻⁴) and h_0/R = 0.15 that would be typical of a metallic powder compacted to 0.80 relative density. The tensile part of the unloading is barely detectable (N_u/N_0 at failure is approximately –3·10⁻⁴ for these material parameters).",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    89.0,
+    505.8,
+    397.0
+   ],
+   "w": 1265,
+   "h": 1712,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Typical macroscopic pressure-density curves during loading and unloading from various initial relative densities obtained after isostatic compaction. Material parameters are those used in Fig. 3.",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    89.4,
+    505.8,
+    377.0
+   ],
+   "w": 1265,
+   "h": 1599,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Evolution of the normalized bulk strain, ε̃_u, with χ̄ for different sets of material parameters (Table 1) and various initial relative densities obtained after isostatic compaction. The no adhesion limit (Eq. (19)) is attained for very small values of χ̄, while the fully adhesive limit (χ̄ ≈ 2) leads to ε̃_u = 0. Eq. (21) gives the effect of adhesive contacts on the bulk strain.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    381.6,
+    267.0,
+    671.0
+   ],
+   "w": 1266,
+   "h": 1608,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Contact loss at the completion of unloading versus χ̄ for different sets of material parameters (Table 1) and various initial relative densities obtained after isostatic compaction. The initial (before unloading) coordination numbers are denoted Z_0 and listed in front of each curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    89.2,
+    267.0,
+    362.0
+   ],
+   "w": 1266,
+   "h": 1517,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Evolution of the contact size versus χ̄ at the end of unloading for different sets of material parameters (Table 1) and various initial relative densities obtained after isostatic compaction. (a/a_0)_0 refers to the solution of Eq. (20) that gives the value of a/a_0 at zero load while (a/a_0)_snap refers to the value of a/a_0 when the contact snaps (Eq. (13)).",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    88.9,
+    505.8,
+    371.0
+   ],
+   "w": 1265,
+   "h": 1569,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Evolution of the tensile strength in isostatic conditions normalised by p_0 versus χ̄ for different sets of material parameters (Table 1) and various initial relative densities before unloading. The lines indicate the experimental data from Pavier and Doremus on an iron base powder [25] for which χ̄ is estimated: particle diameter 80 µm, E = 210 GPa, Σ = 370 MPa, D_0 = 0.73–0.92, a_0 is calculated from Eqs. (5) and (16) and w is estimated to range in between 0.5 J/m² (lhs line) and 1 J/m² (rhs line) [1].",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    89.4,
+    267.0,
+    421.5
+   ],
+   "w": 1266,
+   "h": 1846,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Illustration of the two types of kinematics imposed during unloading after closed die compaction. The simulation is for a sample unloaded from 0.75 relative density with χ̄ ≈ 10⁻³.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.3,
+    405.5,
+    267.0,
+    671.0
+   ],
+   "w": 1266,
+   "h": 1476,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 11,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Ratio of the axial to transverse springback as a function of the initial relative density, D_0, for the two types of kinematics illustrated in Fig. 9. The ratio is essentially independent of χ̄.",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    406.5,
+    505.8,
+    671.0
+   ],
+   "w": 1265,
+   "h": 1470,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Springback of a mixture of soft and hard particles normalised by the springback of a homogeneous agglomerate with soft particles only. Φ_2 represents the volume fraction of hard particles relative to the total volume of the compact prior to unloading. ε_u⁰ is the springback for the homogeneous compact made of soft particles only.",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    371.5,
+    505.8,
+    671.0
+   ],
+   "w": 1265,
+   "h": 1665,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 13,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. Loss of tensile strength under isostatic conditions due to the presence of hard elastic particles. p_f⁰ is the failure pressure for the homogeneous compact made of soft particles only.",
+   "rotated_deg": 0,
+   "bbox": [
+    278.1,
+    89.1,
+    505.8,
+    357.0
+   ],
+   "w": 1265,
+   "h": 1489,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "400 dpi 원본을 열어 축 · 범례 · 화살표 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table 1. Material parameters used for the DEM simulations. (w 0.01–0.1–0.5–1–5–10–50 J/m² · E 120–1200 GPa · Σ (p0/3) 300–400 MPa · R 15–150 µm · μ 0.1)",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    92,
+    505,
+    166
+   ],
+   "w": 2584,
+   "h": 412,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표 제목부터 끝줄까지만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 제목 · 머리 행 · 값 행 · 단위를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 2,
+   "file": "eq_01_reduced_radius.png",
+   "caption": "식 1 · 두 입자의 환산 반지름 r_pq = r_p r_q/(r_p + r_q)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    495.0,
+    503.0,
+    526.6
+   ],
+   "w": 1240,
+   "h": 176,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 2,
+   "file": "eq_02_reduced_modulus.png",
+   "caption": "식 2 · 환산 영률 E_pq = ((1−ν_p²)/E_p + (1−ν_q²)/E_q)⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    527.6,
+    503.0,
+    562.4
+   ],
+   "w": 1240,
+   "h": 194,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 2,
+   "file": "eq_03_contact_yield_minimum.png",
+   "caption": "식 3 · 접촉의 항복 Σ_pq = min(Σ_p, Σ_q)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    562.4,
+    503.0,
+    580.0
+   ],
+   "w": 1240,
+   "h": 99,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 3,
+   "file": "eq_04_plastic_contact_force.png",
+   "caption": "식 4 · 소성 접촉력 N_p = 3πΣ_pq a²",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    132.4,
+    264.0,
+    151.6
+   ],
+   "w": 1240,
+   "h": 108,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 3,
+   "file": "eq_05_contact_radius_indentation.png",
+   "caption": "식 5 · 접촉 반지름과 눌림 πa² = 2πc² r_pq h",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    167.6,
+    264.0,
+    187.6
+   ],
+   "w": 1240,
+   "h": 112,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 3,
+   "file": "eq_06_adhesion_parameter_chi.png",
+   "caption": "식 6 · 부착 매개변수 χ = (π/(2π−4))·wE_pq/(p0² a0)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    264.8,
+    503.0,
+    295.4
+   ],
+   "w": 1240,
+   "h": 171,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 3,
+   "file": "eq_07_surface_displacement_inside.png",
+   "caption": "식 7 · 균일 압력을 받은 원의 표면 변위 (r ≤ a)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    623.5,
+    503.0,
+    668.0
+   ],
+   "w": 1240,
+   "h": 249,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 4,
+   "file": "eq_08_surface_displacement_outside.png",
+   "caption": "식 8 · 표면 변위 (r > a)",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    95.0,
+    264.0,
+    189.0
+   ],
+   "w": 1240,
+   "h": 523,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 4,
+   "file": "eq_09_centre_distance.png",
+   "caption": "식 9 · 두 입자의 중심 거리 l_pq = r_p + r_q − h0 + h_u(a)",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    292.6,
+    264.0,
+    311.8
+   ],
+   "w": 1240,
+   "h": 108,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 4,
+   "file": "eq_10_recovered_indentation.png",
+   "caption": "식 10 · 되돌아온 눌림 h_u(a) = (2p0a0/E_pq)√(1−(a/a0)²)",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    364.6,
+    264.0,
+    401.2
+   ],
+   "w": 1240,
+   "h": 204,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 4,
+   "file": "eq_11_unloading_force.png",
+   "caption": "식 11 · 빼는 동안의 접촉력 N_u(a) — 첫 항 부착 없음 · 둘째 항 부착 인력",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    160.5,
+    503.0,
+    232.5
+   ],
+   "w": 1240,
+   "h": 401,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 4,
+   "file": "eq_12_normalised_unloading_force.png",
+   "caption": "식 12 · 규격화한 접촉력 N_u/N0 (χ 로 씀)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    326.5,
+    503.0,
+    409.5
+   ],
+   "w": 1240,
+   "h": 462,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 4,
+   "file": "eq_13_snap_radius.png",
+   "caption": "식 13 · 떨어지는 순간의 (a/a0)_snap = (9(π−2)/4)^(1/3) χ^(1/3)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    509.0,
+    503.0,
+    546.6
+   ],
+   "w": 1240,
+   "h": 210,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq-14",
+   "page": 5,
+   "file": "eq_14_coulomb_sliding.png",
+   "caption": "식 14 · 미끄럼 접선력 T = −μNt",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    611.0,
+    503.0,
+    630.5
+   ],
+   "w": 1240,
+   "h": 109,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq-15",
+   "page": 6,
+   "file": "eq_15_macroscopic_stress.png",
+   "caption": "식 15 · 거시 응력 텐서",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    607.0,
+    264.0,
+    650.0
+   ],
+   "w": 1240,
+   "h": 240,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 6,
+   "file": "eq_16_indentation_density_onset.png",
+   "caption": "식 16 · 빼기 직전의 평균 눌림 h0 과 상대밀도 D0",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    314.6,
+    503.0,
+    347.6
+   ],
+   "w": 1240,
+   "h": 185,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq-17",
+   "page": 6,
+   "file": "eq_17_indentation_density_unloading.png",
+   "caption": "식 17 · 빼는 동안의 눌림 h0 − h_u(a) 와 상대밀도 D",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    436.0,
+    503.0,
+    468.6
+   ],
+   "w": 1240,
+   "h": 182,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq-18",
+   "page": 6,
+   "file": "eq_18_bulk_strain_cohesionless.png",
+   "caption": "식 18 · 부착 없는 부피 되돌아옴 ε̂_u⁰ = ln(D0/D)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    545.0,
+    503.0,
+    577.6
+   ],
+   "w": 1240,
+   "h": 182,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq-19",
+   "page": 6,
+   "file": "eq_19_bulk_strain_approximation.png",
+   "caption": "식 19 · ε̂_u⁰ 의 근사 (p0/E_pq 에 비례)",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    621.0,
+    503.0,
+    671.0
+   ],
+   "w": 1240,
+   "h": 278,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq-20",
+   "page": 7,
+   "file": "eq_20_zero_load_radius.png",
+   "caption": "식 20 · 하중 0 에서의 a/a0",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    324.5,
+    264.0,
+    394.8
+   ],
+   "w": 1240,
+   "h": 392,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eq-21",
+   "page": 7,
+   "file": "eq_21_bulk_strain_adhesive.png",
+   "caption": "식 21 · 부착이 있을 때의 부피 되돌아옴",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    471.5,
+    264.0,
+    508.5
+   ],
+   "w": 1240,
+   "h": 206,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e22",
+   "kind": "equation",
+   "label": "eq-22",
+   "page": 11,
+   "file": "eq_22_proportional_unloading_rate.png",
+   "caption": "식 22 · 비례 빼기의 세 방향 변형 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    90.8,
+    264.0,
+    110.0
+   ],
+   "w": 1240,
+   "h": 108,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq-23",
+   "page": 11,
+   "file": "eq_23_nonproportional_switch.png",
+   "caption": "식 23 · 비비례 빼기에서 축 방향만 빼기를 멈추는 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    282.4,
+    264.0,
+    301.4
+   ],
+   "w": 1240,
+   "h": 107,
+   "dpi": 400,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p01_abstract",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "초록 — 해석식이 모사와 잘 맞고, 접촉 손실 · 접촉 면적 · 등방 인장 강도 · 폐쇄 다이 · 단단한 입자를 다룬다 (숫자 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    305.5,
+    503.0,
+    431.0
+   ],
+   "w": 1926,
+   "h": 524,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p02_continuum_and_2d_limits",
+   "page": 2,
+   "file": "txt_p02_continuum_and_2d_limits.png",
+   "caption": "거시 (다공체 연속체) 접근은 접촉이 떨어지는 것을 못 다룬다 · Wu 의 FEM 은 2D 육각 · 정사각 배열에 그친다",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    131.8,
+    264.0,
+    275.6
+   ],
+   "w": 930,
+   "h": 600,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p03_loading_regimes_p0_no_adhesion",
+   "page": 3,
+   "file": "txt_p03_loading_regimes_p0_no_adhesion.png",
+   "caption": "c² = 1.43 · 두 영역만 (Hertz · 완전 소성) · 중간 영역과 누를 때의 부착을 무시 · a0 · N0 의 정의 · p0 = 3Σ",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    187.6,
+    264.0,
+    479.0
+   ],
+   "w": 930,
+   "h": 1215,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p03_chi_meaning_limits_w_range",
+   "page": 3,
+   "file": "txt_p03_chi_meaning_limits_w_range.png",
+   "caption": "특이 모델만 씀 · χ 의 뜻과 경계 (0.0085 · 0.1 · 2) · w 의 뜻과 전형 범위 0.01–10 J/m²",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    92.0,
+    503.0,
+    573.6
+   ],
+   "w": 930,
+   "h": 2007,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p04_p05_elastic_contacts_fraction",
+   "page": 4,
+   "file": "txt_p04_p05_elastic_contacts_fraction.png",
+   "caption": "소성에 못 이른 접촉은 Hertz 로 뺀다 · 그 몫 20 % (0.65) → 2 % (0.70) · 첫 소성 접촉 0.637",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      280.0,
+      634.4,
+      503.0,
+      671.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      41.0,
+      378.6,
+      264.0,
+      515.0
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 736,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p05_dem_scheme_periodic_4000",
+   "page": 5,
+   "file": "txt_p05_dem_scheme_periodic_4000.png",
+   "caption": "양해적 적분 · 질량 키우기 · 변형 속도 10⁻⁵ s⁻¹ · 주기 경계 · 4000 개 (400 개와 같음) · 붙음 또는 미끄럼",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      41.0,
+      547.0,
+      264.0,
+      671.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      280.0,
+      414.6,
+      503.0,
+      610.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 1349,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p06_contact_pressure_friction_rotation",
+   "page": 6,
+   "file": "txt_p06_contact_pressure_friction_rotation.png",
+   "caption": "마찰 없는 접촉식의 한계 (압력 +7 % · 면적 −8 %) · 회전을 넣지 않은 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    119.8,
+    264.0,
+    604.0
+   ],
+   "w": 930,
+   "h": 2018,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p06_density_definition_onset",
+   "page": 6,
+   "file": "txt_p06_density_definition_onset.png",
+   "caption": "D0 = 빼기 직전의 상대밀도 · Di = 0.637 · 부착이 없을 때 a = 0 까지 뺀 부피 변형률",
+   "rotated_deg": 0,
+   "bbox": [
+    280.0,
+    191.0,
+    503.0,
+    545.0
+   ],
+   "w": 930,
+   "h": 1476,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p07_eq19_neglects_p0_over_e",
+   "page": 7,
+   "file": "txt_p07_eq19_neglects_p0_over_e.png",
+   "caption": "식 19 가 뺀 것 (부착 · 분리 · 재배열) · p0/E_pq 에 비례 · 부착이 있으면 평균 N_u = 0 을 끝으로 본다",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    92.0,
+    264.0,
+    324.0
+   ],
+   "w": 930,
+   "h": 967,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p07_p08_chi_bar_average_limit",
+   "page": 7,
+   "file": "txt_p07_p08_chi_bar_average_limit.png",
+   "caption": "χ̄ = 평균 a0 로 셈한 χ · 분포가 좁음 · 작은 접촉의 소성은 무시할 만함 · χ̄ < 0.1 로 제한",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      280.0,
+      490.4,
+      503.0,
+      671.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      41.0,
+      178.0,
+      264.0,
+      206.0
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 885,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p08_strain_definition_fit_friction",
+   "page": 8,
+   "file": "txt_p08_strain_definition_fit_friction.png",
+   "caption": "ε_u = 거시 압력이 0 이 될 때의 부피 변형률 · 식 21 과의 일치와 그 예외 · 2 % → 4 % · μ 0.2 의 효과",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      41.0,
+      205.6,
+      264.0,
+      374.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      280.0,
+      178.0,
+      503.0,
+      481.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 1983,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p08_p09_contact_loss_and_size",
+   "page": 8,
+   "file": "txt_p08_p09_contact_loss_and_size.png",
+   "caption": "접촉 손실 ΔZ · 마지막 배위수는 밀도에 따라 늘어난다는 문장 · χ < 0.01 에서 손실이 큼 · 재가압 곡선의 S 꼴 · 접촉 크기 · 떨어지는 차례",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      280.0,
+      523.0,
+      503.0,
+      671.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      41.0,
+      379.0,
+      264.0,
+      671.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      280.0,
+      379.0,
+      503.0,
+      443.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 2132,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p09_p10_strength_definition",
+   "page": 9,
+   "file": "txt_p09_p10_strength_definition.png",
+   "caption": "강도 p_f = 등방 인장 압력의 극값 · 국소화는 범위 밖 · 경화 없음이라 p0 = 3Σ",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      280.0,
+      487.0,
+      503.0,
+      671.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      41.0,
+      451.0,
+      264.0,
+      490.2
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 945,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p10_size_effect_experiment",
+   "page": 10,
+   "file": "txt_p10_size_effect_experiment.png",
+   "caption": "입경 효과 (되돌아옴은 χ̄ > 10⁻² 에서만 · 강도는 전 구간) · 단순 인장 실험과 비교 · w 0.5–1 J/m² 는 가정",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      41.0,
+      490.6,
+      264.0,
+      671.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      280.0,
+      92.0,
+      503.0,
+      276.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 1536,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p11_closed_die_kinematics",
+   "page": 11,
+   "file": "txt_p11_closed_die_kinematics.png",
+   "caption": "폐쇄 다이에서 빼는 두 길 (비례 · 비비례) · σ_ii/σ33 = 0.55–0.7 · 실제 다이 조건을 재현하지는 않음",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      41.0,
+      109.6,
+      264.0,
+      389.6
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      280.0,
+      92.0,
+      503.0,
+      167.0
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 1495,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p11_p12_closed_die_bulk_and_ratio",
+   "page": 11,
+   "file": "txt_p11_p12_closed_die_bulk_and_ratio.png",
+   "caption": "부피 되돌아옴은 등방과 거의 같고 빼는 길과 무관 · 축/반경 비는 길에 따라 다름 · Kuroki 실험 약 6",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      280.0,
+      167.6,
+      503.0,
+      384.0
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      41.0,
+      92.0,
+      264.0,
+      120.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 1036,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p12_composite_assumptions",
+   "page": 12,
+   "file": "txt_p12_composite_assumptions.png",
+   "caption": "단단한 입자 = 영률 10 배 탄성구 · 단단–단단 Hertz · 부착 없음 · 무름–단단 같은 w · f2 와 Φ2 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    163.6,
+    264.0,
+    598.2
+   ],
+   "w": 930,
+   "h": 1812,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p12_p13_hard_phase_springback",
+   "page": 12,
+   "file": "txt_p12_p13_hard_phase_springback.png",
+   "caption": "무름–단단 접촉의 5 % 미만이 되눌림 · Φ2 > 0.30 에서 되돌아옴이 커짐 · 접촉 종류별 되돌아온 눌림 (절반 · 2–4 배)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      41.0,
+      598.6,
+      264.0,
+      671.0
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      280.0,
+      92.0,
+      503.0,
+      360.0
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      41.0,
+      92.0,
+      264.0,
+      370.4
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 2608,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p13_hard_phase_strength",
+   "page": 13,
+   "file": "txt_p13_hard_phase_strength.png",
+   "caption": "단단한 상 10 % 미만에서 강도 1.5–2 배 감소 · χ̄ < 10⁻³ 은 보이지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    41.0,
+    370.6,
+    264.0,
+    539.6
+   ],
+   "w": 930,
+   "h": 705,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p13_p14_limits_walls_density_normal_only",
+   "page": 13,
+   "file": "txt_p13_p14_limits_walls_density_normal_only.png",
+   "caption": "한계 — 벽 마찰 · 0.85–0.90 위의 접촉 간섭 · p0 ≈ 2.4Σ · 법선 방향 분리에만 맞는 접촉식",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      280.0,
+      502.6,
+      503.0,
+      671.0
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      41.0,
+      92.0,
+      264.0,
+      563.6
+     ]
+    }
+   ],
+   "w": 930,
+   "h": 2682,
+   "dpi": 300,
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -6673,5 +6673,12 @@
   "pdfs": [
    "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf"
   ]
+ },
+ "martin2003_unloading_powder_compacts_springback_tensile_strength_dem": {
+  "figures": 56,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf"
+  ]
  }
 }
