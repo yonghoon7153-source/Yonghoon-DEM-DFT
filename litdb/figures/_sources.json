@@ -7048,5 +7048,13 @@
   "pdfs": [
    "59._The_failure_of_brittle_porous_solids_under_compressive_stress_states.pdf"
   ]
+ },
+ "dawson2019_grain_boundaries_na3ps4_na3po4_polycrystal_md": {
+  "figures": 44,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "60._Sup_Toward_understanding_the_different_influences_of_grain_boundaries_on_ion_transport_in_sulfide_and_oxide_solid_electrolytes.pdf",
+   "60._Toward_understanding_the_different_influences_of_grain_boundaries_on_ion_transport_in_sulfide_and_oxide_solid_electrolytes.pdf"
+  ]
  }
 }
