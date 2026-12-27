@@ -1,0 +1,1465 @@
+{
+ "slug": "martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Indentation of two spherical particles of radius R initially not contacting. λ0 is the stretch ratio at the end of the compaction stage.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    202
+   ],
+   "w": 2034,
+   "h": 690,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Schematic of a contact history during a typical load–unload–reload sequence in the Discrete element code.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    537.5
+   ],
+   "w": 2034,
+   "h": 2554,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 13,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Effective Young’s modulus versus relative density. Experimental data from Carnavas and Page (1998) on stainless steel and copper powders and from Pavier and Dorémus (1997) on a iron based powder. The curves correspond to the model results for compacts obtained isostatically (Eq. (27)) or in close die (numerical solution or approximated solution (Eq. (33))). The DEM results are obtained from isostatic and close die compaction.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    374
+   ],
+   "w": 2034,
+   "h": 1645,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 14,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Effective Poisson’s ratio versus relative density. Experimental data from Carnavas and Page (1998) on stainless steel and copper powders. The curves correspond to the model results for compacts obtained isostatically (ν = 0.25) or in close die (numerical solution (continuous line) or approximated solution (dotted line, ν = 0.2). The DEM results are obtained from isostatic and close die compaction.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    349
+   ],
+   "w": 2034,
+   "h": 1506,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 15,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Load–unload–reload sequence of a compact in close die conditions. Note the small hysteresis at the end of the reloading curve before plasticity reactivates at contacts. Elastic effective properties are calculated at the onset of the unloading stage.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    334
+   ],
+   "w": 2034,
+   "h": 1423,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 17,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Failure lines in the stress space for a cohesionless compact (χ = 0) and for a compact with some cohesion (χ = 0.05). Points on the solid lines indicate the most compressive stress state at which all contacts in the compact (regardless of their orientation) are unloading.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    347
+   ],
+   "w": 2034,
+   "h": 1495,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 19,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Comparison between the failure lines predicted under the mean field assumption and the DEM simulated failure points for D0 = 0.80 for a cohesionless compact (χ = 0) and for a compact with some cohesion (χ = 0.05).",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    345.5
+   ],
+   "w": 2034,
+   "h": 1487,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 20,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Evolution of the failure pressure (normalized by the compaction pressure P̂) with χ̄. The results from the mean field approximation are illustrated both from Eq. (37) and its approximation for small values of χ (Eq. (39)). The results from DEM are well fitted by the power law Pf/P̂ = χ̄^1.2 (Eq. (40)). The point (χ = 2, Pf = P̂) corresponds to the case for which the decohesion of contacts is characterized by bulk plastic flow.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    374.5
+   ],
+   "w": 2034,
+   "h": 1648,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 21,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Evolution of the x3 stress component at failure (normalized by Σ0) versus χ̄ in close die conditions from DEM simulations. Experimental data points are from Pavier and Dorémus (1997) on an iron based powder and from German (1977) on Al and Cu powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    337.5
+   ],
+   "w": 2034,
+   "h": 1442,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 23,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Yield surfaces for cohesionless compacts obtained in isostatic (a–c) and in close die (d–f) conditions. DEM simulations of the present work are represented by the black symbols. The DEM simulated points of Heyliger and McMeeking (2001) (×) are included for comparison for D0 = 0.80 together with the model of Storåkers et al. (1999) (− − −).",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    78,
+    420,
+    628
+   ],
+   "w": 2034,
+   "h": 3056,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 3,
+   "file": "eq_01_reduced_modulus.png",
+   "caption": "식 1 · 환산 영률 E* = E0/[2(1 − ν0²)]",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    487,
+    420,
+    514
+   ],
+   "w": 2034,
+   "h": 151,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 3,
+   "file": "eq_02_hertz_force.png",
+   "caption": "식 2 · 탄성 접촉력 (Hertz)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    543.5,
+    420,
+    576
+   ],
+   "w": 2034,
+   "h": 181,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 3,
+   "file": "eq_03_plastic_contact_force.png",
+   "caption": "식 3 · 소성 접촉력 N_p = 3πΣ0a²",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    604,
+    420,
+    620
+   ],
+   "w": 2034,
+   "h": 90,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 4,
+   "file": "eq_04_contact_radius_indentation.png",
+   "caption": "식 4 · 접촉 반지름과 눌림 πa² = πc²Rh (c² = 1.45)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    247,
+    420,
+    261.5
+   ],
+   "w": 2034,
+   "h": 81,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 4,
+   "file": "eq_05_cohesion_parameter_chi.png",
+   "caption": "식 5 · 부착 매개변수 χ",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    441,
+    420,
+    468
+   ],
+   "w": 2034,
+   "h": 150,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 5,
+   "file": "eq_06_recovered_indentation.png",
+   "caption": "식 6 · 되돌아온 눌림 h_u",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    105,
+    420,
+    131
+   ],
+   "w": 2034,
+   "h": 145,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 5,
+   "file": "eq_07_unloading_force.png",
+   "caption": "식 7 · 빼는 힘 N_u/N0 = f(x)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    160,
+    420,
+    194
+   ],
+   "w": 2034,
+   "h": 190,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 5,
+   "file": "eq_08_snap_radius.png",
+   "caption": "식 8 · 떨어지는 반지름 비 x_c",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    246,
+    420,
+    279
+   ],
+   "w": 2034,
+   "h": 184,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 7,
+   "file": "eq_09_macroscopic_stress.png",
+   "caption": "식 9 · 거시 응력 텐서",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    355.5,
+    420,
+    389
+   ],
+   "w": 2034,
+   "h": 187,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 8,
+   "file": "eq_12_indentation_initial_new.png",
+   "caption": "식 12 · 누른 끝의 눌림 h0 (처음 접촉 · 새 접촉)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    307,
+    420,
+    335
+   ],
+   "w": 2034,
+   "h": 157,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 8,
+   "file": "eq_13_x_initial_new.png",
+   "caption": "식 13 · 빼는 동안의 x_i · x_n",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    377,
+    420,
+    447
+   ],
+   "w": 2034,
+   "h": 390,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 9,
+   "file": "eq_16_radial_distribution.png",
+   "caption": "식 16 · 누적 분포 G(r̂) = Z_i + C(r̂/2R − 1)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    307,
+    420,
+    335
+   ],
+   "w": 2034,
+   "h": 157,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq-17",
+   "page": 9,
+   "file": "eq_17_stress_all_unloading.png",
+   "caption": "식 17 · 모든 접촉이 풀릴 때의 거시 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    378,
+    420,
+    445
+   ],
+   "w": 2034,
+   "h": 373,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq-18",
+   "page": 9,
+   "file": "eq_18_sigma11.png",
+   "caption": "식 18 · 축대칭 σ11",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    547,
+    420,
+    617
+   ],
+   "w": 2034,
+   "h": 390,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq-19",
+   "page": 10,
+   "file": "eq_19_sigma33.png",
+   "caption": "식 19 · 축대칭 σ33",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    76,
+    420,
+    145
+   ],
+   "w": 2034,
+   "h": 384,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq-20",
+   "page": 10,
+   "file": "eq_20_lambda0_isostatic.png",
+   "caption": "식 20 · 등방 누르기의 늘임비 λ0 = (Di/D0)^{1/3}",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    285,
+    420,
+    314
+   ],
+   "w": 2034,
+   "h": 162,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq-23",
+   "page": 10,
+   "file": "eq_23_x_onset.png",
+   "caption": "식 23 · 빼기 시작의 x_i",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    454,
+    420,
+    485
+   ],
+   "w": 2034,
+   "h": 173,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq-24",
+   "page": 10,
+   "file": "eq_24_springback_cohesionless.png",
+   "caption": "식 24 · 부착 없는 되돌아옴 ε̂_u⁰",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    523,
+    420,
+    551
+   ],
+   "w": 2034,
+   "h": 157,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e27",
+   "kind": "equation",
+   "label": "eq-27",
+   "page": 11,
+   "file": "eq_27_young_isostatic.png",
+   "caption": "식 27 · ★ 등방 압밀체의 유효 영률",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    144,
+    420,
+    185
+   ],
+   "w": 2034,
+   "h": 228,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq-28",
+   "page": 11,
+   "file": "eq_28_new_contact_term_k.png",
+   "caption": "식 28 · 새 접촉 항 k",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    205,
+    420,
+    235
+   ],
+   "w": 2034,
+   "h": 168,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq-29",
+   "page": 11,
+   "file": "eq_29_lambda0_die.png",
+   "caption": "식 29 · 닫힌 다이의 늘임비 λ0(φ)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    444,
+    420,
+    481
+   ],
+   "w": 2034,
+   "h": 207,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e31",
+   "kind": "equation",
+   "label": "eq-31",
+   "page": 12,
+   "file": "eq_31_dsigma11_die.png",
+   "caption": "식 31 · 다이 압밀체의 옆 응력 증분 (어림)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    96,
+    420,
+    125
+   ],
+   "w": 2034,
+   "h": 162,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e32",
+   "kind": "equation",
+   "label": "eq-32",
+   "page": 12,
+   "file": "eq_32_dsigma33_die.png",
+   "caption": "식 32 · 축 : 옆 = 4 : 1",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    136,
+    420,
+    150
+   ],
+   "w": 2034,
+   "h": 79,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e33",
+   "kind": "equation",
+   "label": "eq-33",
+   "page": 12,
+   "file": "eq_33_young_die.png",
+   "caption": "식 33 · ★ 다이 압밀체의 유효 영률 (어림)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    307,
+    420,
+    336
+   ],
+   "w": 2034,
+   "h": 162,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e34",
+   "kind": "equation",
+   "label": "eq-34",
+   "page": 16,
+   "file": "eq_34_tensile_deformation_gradient.png",
+   "caption": "식 34 · 인장 변형 기울기 F1",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    110,
+    420,
+    163
+   ],
+   "w": 2034,
+   "h": 295,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e35",
+   "kind": "equation",
+   "label": "eq-35",
+   "page": 16,
+   "file": "eq_35_lambda1.png",
+   "caption": "식 35 · 늘임비 λ1",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    191,
+    420,
+    220
+   ],
+   "w": 2034,
+   "h": 162,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e36",
+   "kind": "equation",
+   "label": "eq-36",
+   "page": 16,
+   "file": "eq_36_critical_stretch.png",
+   "caption": "식 36 · 파단이 나는 임계 늘임 γ_c",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    297,
+    420,
+    327
+   ],
+   "w": 2034,
+   "h": 167,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e37",
+   "kind": "equation",
+   "label": "eq-37",
+   "page": 16,
+   "file": "eq_37_tensile_strength.png",
+   "caption": "식 37 · 등방 인장 강도 P_f = P̂ f(x_c)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    601,
+    420,
+    619
+   ],
+   "w": 2034,
+   "h": 101,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e38",
+   "kind": "equation",
+   "label": "eq-38",
+   "page": 17,
+   "file": "eq_38_compaction_pressure.png",
+   "caption": "식 38 · 누른 압력 P̂ (새 접촉 뺌)",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    392,
+    420,
+    426
+   ],
+   "w": 2034,
+   "h": 190,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e39",
+   "kind": "equation",
+   "label": "eq-39",
+   "page": 17,
+   "file": "eq_39_strength_small_chi.png",
+   "caption": "식 39 · 강도의 어림과 입경 의존",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    486,
+    420,
+    527
+   ],
+   "w": 2034,
+   "h": 228,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e40",
+   "kind": "equation",
+   "label": "eq-40",
+   "page": 19,
+   "file": "eq_40_strength_power_law.png",
+   "caption": "식 40 · DEM 맞춤 P_f = P̂ χ̄^1.2",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    381.5,
+    420,
+    399.5
+   ],
+   "w": 2034,
+   "h": 101,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e41",
+   "kind": "equation",
+   "label": "eq-41",
+   "page": 21,
+   "file": "eq_41_limit_orientation.png",
+   "caption": "식 41 · 풀리는 접촉의 한계 방향 φ_m",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    593,
+    420,
+    621
+   ],
+   "w": 2034,
+   "h": 156,
+   "dpi": 400,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p03_springback_not_treated",
+   "page": 3,
+   "file": "txt_p03_springback_not_treated.png",
+   "caption": "되돌아옴의 크기는 앞 논문 (2003) 의 일이고 여기서는 더 다루지 않는다",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    79,
+    420,
+    127
+   ],
+   "w": 1525,
+   "h": 201,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p04_chi_limits_w_range",
+   "page": 4,
+   "file": "txt_p04_chi_limits_w_range.png",
+   "caption": "p0 = 3Σ0 · w 0.1–10 J/m² · χ < 0.1 탄성 · > 2 소성 · 0.1–2 는 다루지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    473.5,
+    420,
+    618
+   ],
+   "w": 1525,
+   "h": 603,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p05_p06_p07_contact_history",
+   "page": 5,
+   "file": "txt_p05_p06_p07_contact_history.png",
+   "caption": "4000 개 · 첫 소성 접촉 0.637 · 배위수 6.2 · 접촉 이력 1–8 단계와 다시 닿는 규칙",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      54,
+      342,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      54,
+      557.5,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      54,
+      79,
+      420,
+      114
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 1549,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p07_friction_no_shear_no_rotation",
+   "page": 7,
+   "file": "txt_p07_friction_no_shear_no_rotation.png",
+   "caption": "μ 0.1 · 전단 파괴 없음 · 회전 없음 · 마찰의 영향 1 %",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    115,
+    420,
+    353.5
+   ],
+   "w": 1525,
+   "h": 994,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p11_E_independent_of_yield",
+   "page": 11,
+   "file": "txt_p11_E_independent_of_yield.png",
+   "caption": "E 는 Σ0 에 기대지 않고 뺄 때 처음에만 맞다",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    241.5,
+    420,
+    290
+   ],
+   "w": 1525,
+   "h": 203,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p12_isotropic_hooke_die",
+   "page": 12,
+   "file": "txt_p12_isotropic_hooke_die.png",
+   "caption": "다이 압밀체에 등방 Hooke 를 댄 까닭 · ν 0.2",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    194,
+    420,
+    301
+   ],
+   "w": 1525,
+   "h": 447,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p12_fig3_comparison",
+   "page": 12,
+   "file": "txt_p12_fig3_comparison.png",
+   "caption": "ν0 0.33 · 실험은 위쪽 두 곡선과 견줄 것 · reasonable agreement · 실험의 Di 는 0.64 보다 낮다",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    342.5,
+    420,
+    583
+   ],
+   "w": 1525,
+   "h": 1003,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p13_p14_p15_dem_elastic",
+   "page": 13,
+   "file": "txt_p13_p14_p15_dem_elastic.png",
+   "caption": "DEM 의 E · ν 와 재배열의 몫 · 재배열을 끄면 평균장과 맞음",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      54,
+      499,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      54,
+      379,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 15,
+     "bbox": [
+      54,
+      355,
+      420,
+      378.5
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 1591,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p15_strength_picture",
+   "page": 15,
+   "file": "txt_p15_strength_picture.png",
+   "caption": "작은 접촉부터 떨어진다 · 변형 쏠림을 뺀 그림",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    425,
+    420,
+    556.5
+   ],
+   "w": 1525,
+   "h": 549,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p16_failure_assumption",
+   "page": 16,
+   "file": "txt_p16_failure_assumption.png",
+   "caption": "처음 접촉이 떨어질 때를 파단으로 본다는 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    230,
+    420,
+    292
+   ],
+   "w": 1525,
+   "h": 259,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p17_p18_size_dependence_die_limits",
+   "page": 17,
+   "file": "txt_p17_p18_size_dependence_die_limits.png",
+   "caption": "강도 ∝ 1/입경 · E*/Σ0 · 다이에서는 평균장을 못 쓰는 까닭",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 17,
+     "bbox": [
+      54,
+      534,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 18,
+     "bbox": [
+      54,
+      79,
+      420,
+      199
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 851,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p18_dem_strength_procedure",
+   "page": 18,
+   "file": "txt_p18_dem_strength_procedure.png",
+   "caption": "χ̄ 의 정의 · 응력 극값 = 파단 · 부착 ↔ 무부착 차이가 작다",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    236,
+    420,
+    498.5
+   ],
+   "w": 1525,
+   "h": 1095,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p18_p19_power_law",
+   "page": 18,
+   "file": "txt_p18_p19_power_law.png",
+   "caption": "P_f = P̂ χ̄^1.2 · 평균장이 큰 까닭 = 접촉이 차례로 떨어짐 · χ > 2",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 18,
+     "bbox": [
+      54,
+      499,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      54,
+      366,
+      420,
+      498
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 1046,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p19_p20_experiment_comparison",
+   "page": 19,
+   "file": "txt_p19_p20_experiment_comparison.png",
+   "caption": "철 단순 인장 0.73–0.92 · German 의 굽힘 · w ≈1 J/m² 가정 · broad agreement",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 19,
+     "bbox": [
+      54,
+      498.5,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 20,
+     "bbox": [
+      54,
+      393,
+      420,
+      512.5
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 997,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p22_p24_yield_definition",
+   "page": 22,
+   "file": "txt_p22_p24_yield_definition.png",
+   "caption": "첫 소성 접촉으로 정하지 않은 까닭 · 0.01 % 어긋남 · 다이는 9 % 낮게",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 22,
+     "bbox": [
+      54,
+      355,
+      420,
+      618
+     ]
+    },
+    {
+     "page": 24,
+     "bbox": [
+      54,
+      79,
+      420,
+      102.5
+     ]
+    }
+   ],
+   "w": 1525,
+   "h": 1195,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p24_isostatic_surface_cohesion_friction",
+   "page": 24,
+   "file": "txt_p24_isostatic_surface_cohesion_friction.png",
+   "caption": "등방 항복면 · 꼭짓점 · 부착은 항복을 크게 바꾸지 않음 · μ 0.2",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    102.5,
+    420,
+    402.5
+   ],
+   "w": 1525,
+   "h": 1251,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p24_die_anisotropy_lateral_ratio",
+   "page": 24,
+   "file": "txt_p24_die_anisotropy_lateral_ratio.png",
+   "caption": "옆 ÷ 축 0.5 → 0.65 ↔ 평균장 0.33 · 재배열",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    402,
+    420,
+    615.5
+   ],
+   "w": 1525,
+   "h": 890,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p25_nonlinear_unloading_w",
+   "page": 25,
+   "file": "txt_p25_nonlinear_unloading_w.png",
+   "caption": "빼는 뒤쪽은 비선형 · 강성은 크게 줄 것으로 내다봄 (자료 없음) · w 1 J/m² · 변형 쏠림 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    103,
+    420,
+    353
+   ],
+   "w": 1525,
+   "h": 1042,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p25_anelastic_overestimate_impingement",
+   "page": 25,
+   "file": "txt_p25_anelastic_overestimate_impingement.png",
+   "caption": "이력은 과대일 것 · 접촉끼리 부딪힘 D0 0.85 부터",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    353.5,
+    420,
+    545
+   ],
+   "w": 1525,
+   "h": 799,
+   "dpi": 300,
+   "src": "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  }
+ ]
+}

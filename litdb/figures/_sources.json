@@ -6836,5 +6836,12 @@
   "pdfs": [
    "30._Contact_mechanics_models_for_surface_engineering_of_fine_powders_A_review_connecting_particle_adhesion_to_bulk_properties_through_Bond_number.pdf"
   ]
+ },
+ "martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem": {
+  "figures": 61,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf"
+  ]
  }
 }
