@@ -1,12 +1,12 @@
 argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/mis_visible.py --out /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/out --tables /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/tables
 cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
-start_utc: 2026-12-27T06:50:37Z
+start_utc: 2026-12-27T07:24:22Z
 copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
-repo_head: 6159add137ff575c0c21a4a6b2a2d8e0ee8d3cb3
+repo_head: 884c06bcda2f4063ee63166f7c82ae8d74c00c4d
 copy_dirty: 0
-disk_free_start: 54511505408
-end_utc: 2026-12-27T06:50:41Z
+disk_free_start: 54475632640
+end_utc: 2026-12-27T07:24:26Z
 rc: 0
-elapsed_s: 3.66
-disk_free_end: 54511706112
-mem_peak_B: 224468992
+elapsed_s: 3.87
+disk_free_end: 54475624448
+mem_peak_B: 223510528

@@ -7,3 +7,13 @@
 {"t": 30.48, "total_B": 350224384}
 {"t": 35.55, "total_B": 350261248}
 {"summary": true, "peak_B": 608923648, "n_samples": 200, "duration_s": 40.62, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}
+{"t": 0.0, "total_B": 12242944}
+{"t": 5.09, "total_B": 351662080}
+{"t": 10.16, "total_B": 351666176}
+{"t": 15.24, "total_B": 365039616}
+{"t": 20.32, "total_B": 512970752}
+{"t": 25.4, "total_B": 345083904}
+{"t": 30.47, "total_B": 349741056}
+{"t": 35.55, "total_B": 349806592}
+{"t": 40.63, "total_B": 353480704}
+{"summary": true, "peak_B": 605626368, "n_samples": 203, "duration_s": 41.24, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}

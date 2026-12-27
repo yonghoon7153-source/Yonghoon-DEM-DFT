@@ -36,10 +36,10 @@ def cells():
 
 
 def compact():
-    """한눈 지도 — 48 칸 가운데 '분리' 칸 수 (순수 = 순수 `j₀` · 순수 면적 가운데 적은 쪽). 굵은 글씨 = 44 이상 (문장이 선 자리). 값이 같은 줄은 묶는다."""
+    """한눈 지도 — 48 칸 가운데 '분리' 칸 수. 앞 = 손실의 종류 (순수 `j₀` · 순수 면적 가운데 적은 쪽) · 뒤 = 반반 손실. 굵은 글씨 = 44 이상 (문장이 선 자리). 값이 같은 줄은 묶는다. 폰에서도 읽히게 네 열로 둔다."""
     M = {(r["truth"], f(r["dt"]), f(r["sigma"]), r["panel"]): int(r["분리"]) for r in rd("split_width_map.csv")}
     b, rows = (lambda n: f"**{n}**" if n >= 44 else str(n)), []
-    v = lambda dt, sg: [*(b(min(M[("s0", dt, sg, p)], M[("s1", dt, sg, p)])) for p in RP.PANELS), *(b(M[("s0.5", dt, sg, p)]) for p in RP.PANELS)]          # noqa: E731
+    v = lambda dt, sg: [f"{b(min(M[('s0', dt, sg, p)], M[('s1', dt, sg, p)]))} / {b(M[('s0.5', dt, sg, p)])}" for p in RP.PANELS]                          # noqa: E731
     for dt in RP.DTS:
         x = [([sg], v(dt, sg)) for sg in RP.SIGS]
         for sgs, c in [(list(RP.SIGS), x[0][1])] if x[0][1] == x[1][1] else x:
@@ -48,7 +48,7 @@ def compact():
                 rows[-1][0] += f" · {dt_(dt)}"
             else:
                 rows.append([dt_(dt), sg, *c])
-    return md(["읽는 간격", "전압 잡음", *(f"손실의 종류 — {PN[p]}" for p in RP.PANELS), *(f"반반 손실 — {PN[p]}" for p in RP.PANELS)], rows)
+    return md(["읽는 간격 — 전압 잡음", *(PN[p] for p in RP.PANELS)], [[f"{r[0]} — {r[1]}", *r[2:]] for r in rows])
 
 
 def where():
@@ -89,12 +89,19 @@ def why_not():
 
 
 def mis_visible():
-    """M2 · N1 만 — 모형이 틀렸을 때 χ² 로 보이는가 · 안 보이면 무엇으로 읽히는가 (칸 48). M1 은 모든 줄이 '안 보임' 이라 글로만 적는다."""
+    """M2 · N1 만 — 모형이 틀렸을 때 χ² 로 드러나는가 · 안 드러나면 판정 규칙의 '곱도 안 보임' 표지에 걸리는가 · 둘 다 아니면 무엇으로 읽히는가 (칸 48). M1 은 모든 줄이 '안 드러남' 이라 글로만 적는다."""
     if not (RP.T / "mis_visible.csv").exists():
         return "(하지 않음)"
-    rows = [[dt_(r["dt"]), sg_(r["sigma"]), r["보임"], r["안 보이고 둘 다 배제"], r["안 보이고 순수 면적만 남음"], r["안 보이고 순수 j0 만 남음"], r["안 보이고 둘 다 남음"],
-             f"{f(r['ŝ 중앙']):.2f} ({f(r['ŝ 최소']):.2f} – {f(r['ŝ 최대']):.2f})"] for r in rd("mis_visible.csv") if (r["arm"], r["panel"]) == ("M2", "N1")]
-    return md(["읽는 간격", "잡음", "보임", "안 보임 — 섞인 손실로 읽힘", "안 보임 — 면적 손실로 읽힘 (옳음)", "안 보임 — 교환전류 손실로 읽힘", "안 보임 — 못 가름", "ŝ 중앙 (최소 – 최대) · 참값 1"], rows)
+    rows, KEY = [], (("둘 다 배제", "섞임"), ("순수 면적만 남음", "면적만"), ("순수 j0 만 남음", "교환전류"), ("둘 다 남음", "못 가름"))
+    for r in rd("mis_visible.csv"):
+        if (r["arm"], r["panel"]) != ("M2", "N1"):
+            continue
+        lab = {n: int(r["표지: " + k]) for k, n in KEY}
+        q = {n: int(r["안 보이고 " + k]) - lab[n] for k, n in KEY}                                       # 표지도 없는 칸
+        assert q["교환전류"] == q["못 가름"] == 0 and int(r["보임"]) + sum(lab.values()) + sum(q.values()) == 48
+        inside = " · ".join(f"{n} {v}" for n, v in lab.items() if v)
+        rows.append([f"{dt_(r['dt'])} — {sg_(r['sigma'])}", r["보임"], f"{sum(lab.values())} ({inside})" if inside else "0", q["섞임"], q["면적만"], f"{f(r['ŝ 중앙']):.2f} ({f(r['ŝ 최소']):.2f} – {f(r['ŝ 최대']):.2f})"])
+    return md(["읽는 간격 — 잡음", "χ² 로 드러남", "표지에 걸림", "**조용히 섞임**", "면적만 남음", "ŝ (참값 1)"], rows)
 
 
 def signal_time():
