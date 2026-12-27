@@ -134,98 +134,81 @@
   },
   "hot_topics": [
     {
-      "topic": "미국증시·글로벌",
-      "headline": "美, 쿠바 코앞에 군함 이어 공중급유기 급파",
-      "hook": "미국이 쿠바를 곧 타격할 수 있다는 관측이 나오는 가운데 공중급유기와 헬기 탑재가 가능한 해상기지함 등 미군 병력이 쿠바 인근에 집결하면서 카리브해에서의 긴장감이 고조되고 있다. ..",
-      "summary": "미국이 쿠바를 곧 타격할 수 있다는 관측이 나오는 가운데 공중급유기와 헬기 탑재가 가능한 해상기지함 등 미군 병력이 쿠바 인근에 집결하면서 카리브해에서의 긴장감이 고조되고 있다. ..",
-      "news_count": 8,
+      "topic": "워싱턴·반도체 규제",
+      "headline": "트럼프 '대중 칩통제법 서명 않겠다…발효는 허용' vs 올해 마지막 3거래일 산타랠리 시험대",
+      "hook": "2026년 마지막 3거래일을 앞두고 트럼프 대통령이 대중 반도체 수출통제 법안의 서명을 거부하면서도 발효는 허용하겠다고 밝혀 산타랠리 기대와 반도체 규제 리스크가 정면 충돌하고 있습니다.",
+      "summary": "미 의회를 만장일치로 통과한 대중 칩통제법에 대해 트럼프 대통령이 서명 보류·발효 허용 입장을 내놓으면서, SOX(-0.90%) 약세를 딛고 연말 산타랠리가 이어질지가 최대 관건입니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "직전 마감(12-24) 기준 S&P500(7,430.93, +0.71%)·나스닥(25,187.15, +0.63%)·다우(50,539.15, +0.86%)는 올랐지만, 필라델피아 반도체지수(SOX)만 9,743.25(-0.90%)로 나홀로 하락하며 연말 마지막 3거래일에 들어섰습니다."
+        },
+        {
+          "label": "전개",
+          "text": "매일경제·한국경제TV에 따르면 트럼프 대통령은 미 의회를 만장일치로 통과한 대중 칩통제법에 대해 '중국과의 관계와 미국산 대두·밀 구매 약속에 타격을 준다'며 서명하지 않겠다고 밝히면서도, 거부권 없이 법안 발효 자체는 허용하겠다는 입장을 취했습니다. 중국은 단호히 대응하겠다고 반발했습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "CNBC 인베스팅클럽과 서울경제는 올해 마지막 3거래일 동안 산타랠리 기대감과 대중 칩 수출통제·배당락·미국 국채금리(5.03%) 변수가 충돌하며 반도체와 비테크 업종 간 순환매가 나타나는지 주목했습니다."
+        }
+      ],
+      "overview": "트럼프 대통령의 대중 칩통제법 발효 허용과 중국의 반발 속에, 올해 마지막 3거래일 뉴욕증시가 반도체(-0.90%) 약세를 뚫고 산타랠리를 이어갈지 시험대에 올랐습니다.",
+      "facts": [
+        "최신 마감(12-24) 기준 S&P500 7,430.93(+0.71%), 나스닥 25,187.15(+0.63%), 다우존스 50,539.15(+0.86%), 러셀2000 2,701.40(+0.47%)가 상승했으나 SOX는 9,743.25(-0.90%)로 하락했습니다.",
+        "매일경제(12-28)는 트럼프 대통령이 의회 통과 대중 칩통제법에 직접 서명하지 않되 발효는 허용하겠다고 밝혔다고 보도했고, 매일경제(12-27)는 미국의 제재 속에서도 중국 내 AI 사용량이 3년 새 1만 배 급증했다고 전했습니다.",
+        "CNBC(12-27)와 서울경제(12-28), 한국경제TV(hJS55CDZi0w·gBrYmMIL-mg)는 연말 마지막 3거래일 핵심 변수로 산타랠리 기대와 미·중 반도체 수출통제 갈등·배당락을 꼽았습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "S&P500이 9월 이후 첫 2주 연속 상승을 기록했고 VIX(14.82)·공포탐욕(54.3 중립)이 안정돼 비테크·가치주 중심의 연말 순환매가 산타랠리를 지탱할 수 있습니다.",
+        "bear": "서명은 안 했더라도 대중 칩통제법 발효가 허용되고 중국이 보복에 나설 경우 엔비디아 등 반도체 밸류체인에 추가 밸류에이션 부담이 가해질 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "NVDA",
+          "name": "엔비디아"
+        },
+        {
+          "code": "AVGO",
+          "name": "브로드컴"
+        },
+        {
+          "code": "ASML",
+          "name": "ASML"
+        },
+        {
+          "code": "SOXX",
+          "name": "SOXX 반도체 ETF"
+        }
+      ],
+      "beginner_tip": "미국 대통령은 의회 통과 법안에 서명하지 않고 10일(휴일 제외)간 두어도 거부권을 쓰지 않으면 자동 발효될 수 있습니다. 법안 자체의 실제 시행 범위와 기업 가이던스 영향을 분리해 확인하세요.",
+      "credibility": "높음",
+      "credibility_note": "직전 마감 지수(SPX·IXIC·DJI·SOX) 및 매일경제·서울경제·CNBC·한국경제TV·CNBC TV 복수 보도·영상으로 교차 검증 완료.",
+      "news_count": 4,
       "video_count": 3,
       "news_urls": [
-        "https://www.mk.co.kr/news/world/12243719",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451315",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279",
-        "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
-        "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
-        "https://www.marketwatch.com/story/i-work-full-time-im-69-have-a-4-000-a-month-income-and-146-000-in-debt-how-do-i-recover-5d2af4ac?mod=mw_rss_topstories",
-        "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-        "https://www.cnbc.com/2026/12/24/job-interview-ai-skills-2027.html"
+        "https://www.mk.co.kr/news/world/12243829",
+        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00VFRiTVFsZTVSWXd6UG9LRG5aRldwUmZCTnNwNnJKYzMxY3RpV1lvQ0tmMzgwVzNnM3BFdHhKTWhLOGlnV3kzd0Y3YjROZ2VSOGfSAVNBVV95cUxPQ1phNkpxZXRHUkpSYzFUNWl0dzYtNXJZbzZBRXV2dHBfX1pyQTNFcDFVV1lnQWtXVkViSm5FNlJOQUdlM0lndkVvZk1aX01kTGpHYw?oc=5",
+        "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html",
+        "https://www.mk.co.kr/news/world/12243720"
       ],
       "video_ids": [
-        "6i-ArmG9L7g",
-        "s_t9kQyUKfM",
-        "-F3d0a7Xlb4"
+        "gBrYmMIL-mg",
+        "hJS55CDZi0w",
+        "MjfxvXNzsLc"
       ],
-      "lead_url": "https://www.mk.co.kr/news/world/12243719",
+      "lead_url": "https://www.mk.co.kr/news/world/12243829",
       "lead_source": "매일경제 국제",
-      "published": "2026-12-27 17:12",
+      "published": "2026-12-28 07:07",
       "sources": [
         {
           "source": "매일경제 국제",
-          "title": "美, 쿠바 코앞에 군함 이어 공중급유기 급파",
-          "url": "https://www.mk.co.kr/news/world/12243719"
+          "title": "트럼프 “대중 칩통제법 서명하지 않겠다…발효는 허용”",
+          "url": "https://www.mk.co.kr/news/world/12243829"
         },
-        {
-          "source": "연합인포맥스",
-          "title": "韓 밸류업 어디까지 왔나…ACGA \"이사회 역할 여전히 불분명\"",
-          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451315"
-        },
-        {
-          "source": "연합인포맥스",
-          "title": "[인사] KB자산운용",
-          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451279"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "Bloomberg Television",
-          "title": "Why Botswana Wants More of De Beers as Diamond Demand Slumps",
-          "url": "https://www.youtube.com/watch?v=6i-ArmG9L7g",
-          "video_id": "6i-ArmG9L7g"
-        },
-        {
-          "channel": "Bloomberg Television",
-          "title": "Christmas Sunday Special",
-          "url": "https://www.youtube.com/watch?v=s_t9kQyUKfM",
-          "video_id": "s_t9kQyUKfM"
-        },
-        {
-          "channel": "Yahoo Finance",
-          "title": "This fast food chain turned taste testing into a science",
-          "url": "https://www.youtube.com/watch?v=-F3d0a7Xlb4",
-          "video_id": "-F3d0a7Xlb4"
-        }
-      ]
-    },
-    {
-      "topic": "반도체·메모리·공급망",
-      "headline": "올해 마지막 3거래일…美 금리·반도체 규제에 쏠린 눈 [주간 증시 전망]",
-      "hook": "올해 마지막 3거래일…美 금리·반도체 규제에 쏠린 눈 [주간 증시 전망] 서울경제",
-      "summary": "올해 마지막 3거래일…美 금리·반도체 규제에 쏠린 눈 [주간 증시 전망] 서울경제",
-      "news_count": 3,
-      "video_count": 3,
-      "news_urls": [
-        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00VFRiTVFsZTVSWXd6UG9LRG5aRldwUmZCTnNwNnJKYzMxY3RpV1lvQ0tmMzgwVzNnM3BFdHhKTWhLOGlnV3kzd0Y3YjROZ2VSOGfSAVNBVV95cUxPQ1phNkpxZXRHUkpSYzFUNWl0dzYtNXJZbzZBRXV2dHBfX1pyQTNFcDFVV1lnQWtXVkViSm5FNlJOQUdlM0lndkVvZk1aX01kTGpHYw?oc=5",
-        "https://www.mk.co.kr/news/stock/12243524",
-        "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html"
-      ],
-      "video_ids": [
-        "hJS55CDZi0w",
-        "dmjfRijRUAU",
-        "yki9mVN9xSs"
-      ],
-      "lead_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00VFRiTVFsZTVSWXd6UG9LRG5aRldwUmZCTnNwNnJKYzMxY3RpV1lvQ0tmMzgwVzNnM3BFdHhKTWhLOGlnV3kzd0Y3YjROZ2VSOGfSAVNBVV95cUxPQ1phNkpxZXRHUkpSYzFUNWl0dzYtNXJZbzZBRXV2dHBfX1pyQTNFcDFVV1lnQWtXVkViSm5FNlJOQUdlM0lndkVvZk1aX01kTGpHYw?oc=5",
-      "lead_source": "서울경제",
-      "published": "2026-12-28 06:15",
-      "sources": [
         {
           "source": "서울경제",
           "title": "올해 마지막 3거래일…美 금리·반도체 규제에 쏠린 눈 [주간 증시 전망]",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00VFRiTVFsZTVSWXd6UG9LRG5aRldwUmZCTnNwNnJKYzMxY3RpV1lvQ0tmMzgwVzNnM3BFdHhKTWhLOGlnV3kzd0Y3YjROZ2VSOGfSAVNBVV95cUxPQ1phNkpxZXRHUkpSYzFUNWl0dzYtNXJZbzZBRXV2dHBfX1pyQTNFcDFVV1lnQWtXVkViSm5FNlJOQUdlM0lndkVvZk1aX01kTGpHYw?oc=5"
-        },
-        {
-          "source": "매일경제 국제",
-          "title": "하이닉스·엔비디아 ‘역대 최대 자사주 매입’의 함정, 주식은 거의 안 줄었다 [매플 인뎁스]",
-          "url": "https://www.mk.co.kr/news/stock/12243524"
         },
         {
           "source": "CNBC Tech",
@@ -236,10 +219,100 @@
       "videos": [
         {
           "channel": "한국경제TV",
+          "title": "[🔴12/28 #당잠사] 산타랠리 기대 속 반도체만 ‘주춤’ | 트럼프 “반도체 수출통제법 거부 없이 곧 서명할 것” | 중 “단호히 대응할 것” | #엔비디아 #브로드컴 #알파벳",
+          "url": "https://www.youtube.com/watch?v=gBrYmMIL-mg",
+          "video_id": "gBrYmMIL-mg"
+        },
+        {
+          "channel": "한국경제TV",
           "title": "美 증시, 26년 마지막주 변수ㅣ미중 반도체 갈등 · 배당락 '주목' ㅣ 뉴욕인사이트_김선형 ㅣ261228",
           "url": "https://www.youtube.com/watch?v=hJS55CDZi0w",
           "video_id": "hJS55CDZi0w"
         },
+        {
+          "channel": "CNBC Television",
+          "title": "Pres. Trump reportedly plans to sign sweeping exports bill despite reservations",
+          "url": "https://www.youtube.com/watch?v=MjfxvXNzsLc",
+          "video_id": "MjfxvXNzsLc"
+        }
+      ]
+    },
+    {
+      "topic": "반도체·메모리·자사주",
+      "headline": "SK하이닉스 美 166만원 vs 韓 117만원 괴리…엔비디아·하이닉스 '역대 최대 자사주 매입'의 함정",
+      "hook": "SK하이닉스 미국 나스닥 ADR 환산가가 국내 주가보다 40% 넘게 비싼 가운데, 엔비디아와 SK하이닉스의 대규모 자사주 매입에도 실제 유통 주식 수는 거의 줄지 않았다는 분석이 나왔습니다.",
+      "summary": "AI 반도체 공급망의 대표주자인 엔비디아·SK하이닉스를 둘러싸고 ADR 수급 괴리, 임직원 주식보상(SBC)에 따른 자사주 소각 착시, 맞춤형 칩(브로드컴) 부상 논쟁이 동시에 불거졌습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "데일리25 보도에 따르면 미국 나스닥에서 거래되는 SK하이닉스 ADR 환산 가격은 약 166만 원대인 반면 한국 본주는 약 117만 원대로 40%가 넘는 가격 괴리가 이어지고 있습니다."
+        },
+        {
+          "label": "전개",
+          "text": "매일경제(매플 인뎁스)는 SK하이닉스가 8월부터 12월 16일까지 넉 달간 60조 원(4,000만 주) 규모 자사주를 매입하고 엔비디아도 역대 최대 자사주 매입을 단행했지만, 미국 빅테크의 대규모 주식보상(SBC) 물량 상쇄와 매입 종료 후 수급 공백 때문에 실제 유통 주식 감소 효과가 제한적이라고 짚었습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "한국경제TV(dmjfRijRUAU)와 Yahoo Finance(yki9mVN9xSs)는 빅테크의 맞춤형 AI 칩(브로드컴) 채택 확대 속에 AI 칩 호황의 지속 가능성과 실질 주당순이익(EPS) 희석 여부를 핵심 관전 포인트로 제시했습니다."
+        }
+      ],
+      "overview": "미국 ADR 프리미엄(166만 원 vs 117만 원)이 말해주듯 글로벌 AI 메모리 수요는 뜨겁지만, 대규모 자사주 매입 이면의 주식보상(SBC) 상쇄와 맞춤형 칩 경쟁 구도를 냉정히 따져야 할 시점입니다.",
+      "facts": [
+        "데일리25(12-28)는 미국 시장 내 제한된 ADR 전환 한도 때문에 미국 내 SK하이닉스 가격이 한국(약 117만 원) 대비 약 166만 원 수준으로 40% 이상 높게 형성된 구조적 괴리를 설명했습니다.",
+        "매일경제(12-27)는 엔비디아·SK하이닉스의 역대 최대 자사주 매입이 스톡옵션·주식보상 상쇄 및 매입 종료 이후 수급 공백 위험을 안고 있다고 분석했습니다.",
+        "한국경제TV(dmjfRijRUAU)는 엔비디아 GPU 대안으로 부상한 브로드컴 맞춤형 칩 흐름을, Yahoo Finance(yki9mVN9xSs)는 AI 칩 붐의 지속 가능성을 집중 점검했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "ADR 프리미엄이 보여주듯 미국 기관·개인 투자자의 AI 메모리·반도체 노출 수요가 강하고, 빅테크의 맞춤형 ASIC·HBM 투자가 이어지고 있습니다.",
+        "bear": "자사주 매입 발표액이 곧바로 유통주식 수 순감으로 이어지지 않으며, 매입 종료 시 수급 버퍼가 약해져 SOX(-0.90%) 변동성이 커질 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "NVDA",
+          "name": "엔비디아"
+        },
+        {
+          "code": "AVGO",
+          "name": "브로드컴"
+        },
+        {
+          "code": "MU",
+          "name": "마이크론"
+        },
+        {
+          "code": "AMD",
+          "name": "AMD"
+        }
+      ],
+      "beginner_tip": "미국 기업의 자사주 매입(Buyback) 뉴스를 볼 때는 '매입 승인 금액'만 보지 말고 분기 보고서(10-Q)에서 실제 희석주식수(Diluted Shares)가 줄었는지 꼭 함께 확인하세요.",
+      "credibility": "높음",
+      "credibility_note": "매일경제·데일리25 보도와 한국경제TV·Yahoo Finance 영상으로 확인 완료.",
+      "news_count": 2,
+      "video_count": 2,
+      "news_urls": [
+        "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5",
+        "https://www.mk.co.kr/news/stock/12243524"
+      ],
+      "video_ids": [
+        "dmjfRijRUAU",
+        "yki9mVN9xSs"
+      ],
+      "lead_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5",
+      "lead_source": "데일리25",
+      "published": "2026-12-28 03:40",
+      "sources": [
+        {
+          "source": "데일리25",
+          "title": "[증시 PICK] 미국에선 166만원인데 한국에선 117만원…SK하이닉스 주가 왜 이렇게 다를까",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5"
+        },
+        {
+          "source": "매일경제 국제",
+          "title": "하이닉스·엔비디아 ‘역대 최대 자사주 매입’의 함정, 주식은 거의 안 줄었다 [매플 인뎁스]",
+          "url": "https://www.mk.co.kr/news/stock/12243524"
+        }
+      ],
+      "videos": [
         {
           "channel": "한국경제TV",
           "title": "엔비디아 대신 브로드컴? 선택을 바꾼 건 맞춤형 칩ㅣ반종민ㅣ신승윤",
@@ -255,130 +328,192 @@
       ]
     },
     {
-      "topic": "워싱턴·AI 규제·지정학",
-      "headline": "트럼프 “대중 칩통제법 서명하지 않겠다…발효는 허용”",
-      "hook": "법안 필요성 부정하며 “中과 관계 타격” 중국의 미국산 대두·밀 등 구매약속 언급 “적대적·모욕적 법안 탓 모든 것 물거품”도널드 트럼프 미국 대통령이 미 의회를 만장일치로 통과한..",
-      "summary": "법안 필요성 부정하며 “中과 관계 타격” 중국의 미국산 대두·밀 등 구매약속 언급 “적대적·모욕적 법안 탓 모든 것 물거품”도널드 트럼프 미국 대통령이 미 의회를 만장일치로 통과한..",
-      "news_count": 3,
-      "video_count": 2,
+      "topic": "실리콘밸리·AI 빅테크·보안",
+      "headline": "앤트로픽, 스페이스X 꺾고 시총 6위 육박…구글도 AI 암호 해독 제한·NSA '자율 AI 보안 경고'",
+      "hook": "앤트로픽이 스페이스X를 바짝 추격하며 시총 6위권에 올라선 가운데, AI의 암호 해독·자율 공격 우려가 커지자 구글도 제미나이의 암호 관련 수학 연구를 제한하고 나섰습니다.",
+      "summary": "AI 빅테크 기업가치가 스페이스X와 6위를 다툴 만큼 치솟는 동시에, AI가 인터넷 암호를 뚫거나 자율형 에이전트가 계좌를 탈취할 수 있다는 국가안보국(NSA)·빅테크 보안 경고가 확산되고 있습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "삼프로TV(s1Caoa0lxbc)에 따르면 상장 후 급등한 앤트로픽이 글로벌 시가총액 6위권에서 스페이스X와 치열한 순위 경쟁을 벌이며 연말 AI 소프트웨어 주도 장세를 상징하고 있습니다."
+        },
+        {
+          "label": "전개",
+          "text": "그러나 기술 고도화의 이면에서 매일경제(12-28)는 앤트로픽에 이어 구글도 미 정부와 협의를 거쳐 제미나이 신모델에서 인터넷 암호 해독 및 암호 체계 근간을 흔드는 수학 연구를 차단했다고 보도했습니다. MarketWatch는 미 NSA가 스스로 진화하는 '불량 AI 에이전트(Rogue AI)'의 보안 방어선 돌파 위험을 경고했다고 전했고, 매일경제(12-27)는 북한 해커가 AI 딥페이크 영상통화로 4억 달러(약 5,361억 원) 이상 가상화폐를 탈취한 사례를 보도했습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "Bloomberg TV(ApaUNkKQNVs)의 챗GPT 메모리 프라이버시 우려와 CNBC의 AI 피싱 가속화 보도까지 맞물리며, 빅테크 AI 규제·양자내성암호(PQC)·사이버보안 투자가 2027년 핵심 수혜 축으로 부상하고 있습니다."
+        }
+      ],
+      "overview": "AI 모델 기업가치가 세계 6위권으로 도약한 한편, 구글의 제미나이 암호 연구 제한과 NSA의 자율 AI 경고·딥페이크 해킹 피해가 부각되며 AI 보안·PQC 전환이 핵심 이슈로 떠올랐습니다.",
+      "facts": [
+        "매일경제(12-28)는 구글이 앤트로픽에 이어 미 정부와 협의해 제미나이의 암호 해독 및 암호 기반 수학 연구를 제한하되 양자내성암호(PQC) 등 방어 목적은 허용했다고 보도했습니다.",
+        "MarketWatch(12-28)와 CNBC(12-25)는 미 NSA의 자율 AI 에이전트 보안 경고 및 AI 기반 피싱·자격증명 탈취 가속화를 다뤘고, 매일경제(12-27)는 북한 해커의 AI 악용 4억 달러 가상화폐 탈취를 전했습니다.",
+        "삼프로TV(s1Caoa0lxbc)는 앤트로픽의 시가총액 6위권 도약 흐름을, CNBC 인베스팅클럽(12-25)은 메타 스마트글라스 차질에도 견조한 이브 빅테크 랠리를 분석했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "AI 모델 상용화 속도가 시가총액 재평가로 이어지고, 양자내성암호(PQC)·엔터프라이즈 사이버보안 기업의 구조적 수주 확대가 기대됩니다.",
+        "bear": "자율 AI 에이전트 사고·프라이버시 논란(ChatGPT 메모리 등)과 정부 안전장치 규제가 강화되면 신모델 출시 속도나 수익화 비용이 늘어날 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "GOOGL",
+          "name": "알파벳"
+        },
+        {
+          "code": "CRWD",
+          "name": "크라우드스트라이크"
+        },
+        {
+          "code": "PANW",
+          "name": "팔로알토 네트웍스"
+        },
+        {
+          "code": "META",
+          "name": "메타"
+        }
+      ],
+      "beginner_tip": "AI 기술이 빨라질수록 '공격(해킹)'과 '방어(보안)'가 동시에 커집니다. 빅테크 AI 모델 경쟁뿐만 아니라 기업 보안 지출이 집중되는 사이버보안·클라우드 인프라 종목도 함께 살펴보세요.",
+      "credibility": "높음",
+      "credibility_note": "매일경제·MarketWatch·CNBC·삼프로TV·Bloomberg TV의 12-25~28 보도 및 영상으로 교차 검증 완료.",
+      "news_count": 5,
+      "video_count": 3,
       "news_urls": [
-        "https://www.mk.co.kr/news/world/12243829",
-        "https://www.mk.co.kr/news/world/12243720",
-        "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+        "https://www.mk.co.kr/news/it/12243830",
+        "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+        "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+        "https://www.mk.co.kr/news/world/12243723",
+        "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html"
       ],
       "video_ids": [
-        "gBrYmMIL-mg",
-        "MjfxvXNzsLc"
+        "s1Caoa0lxbc",
+        "ApaUNkKQNVs",
+        "WIj96kJ0TUc"
       ],
-      "lead_url": "https://www.mk.co.kr/news/world/12243829",
+      "lead_url": "https://www.mk.co.kr/news/it/12243830",
       "lead_source": "매일경제 국제",
-      "published": "2026-12-28 07:07",
+      "published": "2026-12-28 07:16",
       "sources": [
         {
           "source": "매일경제 국제",
-          "title": "트럼프 “대중 칩통제법 서명하지 않겠다…발효는 허용”",
-          "url": "https://www.mk.co.kr/news/world/12243829"
+          "title": "AI가 인터넷 암호 풀까…구글도 제미나이 수학 연구 제한",
+          "url": "https://www.mk.co.kr/news/it/12243830"
         },
         {
-          "source": "매일경제 국제",
-          "title": "中 AI 사용량 3년새 1만배 급증",
-          "url": "https://www.mk.co.kr/news/world/12243720"
+          "source": "MarketWatch",
+          "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+          "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
         },
         {
           "source": "CNBC Tech",
-          "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-          "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+          "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+          "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html"
         }
       ],
       "videos": [
         {
-          "channel": "한국경제TV",
-          "title": "[🔴12/28 #당잠사] 산타랠리 기대 속 반도체만 ‘주춤’ | 트럼프 “반도체 수출통제법 거부 없이 곧 서명할 것” | 중 “단호히 대응할 것” | #엔비디아 #브로드컴 #알파벳",
-          "url": "https://www.youtube.com/watch?v=gBrYmMIL-mg",
-          "video_id": "gBrYmMIL-mg"
+          "channel": "삼프로TV",
+          "title": "산타랠리가 시작된 뉴욕증시?...앤트로픽, 스페이스X 꺾고 시가총액 6위 등극 | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
+          "url": "https://www.youtube.com/watch?v=s1Caoa0lxbc",
+          "video_id": "s1Caoa0lxbc"
         },
         {
-          "channel": "CNBC Television",
-          "title": "Pres. Trump reportedly plans to sign sweeping exports bill despite reservations",
-          "url": "https://www.youtube.com/watch?v=MjfxvXNzsLc",
-          "video_id": "MjfxvXNzsLc"
+          "channel": "Bloomberg Television",
+          "title": "Privacy Concerns Over ChatGPT’s Memory Feature",
+          "url": "https://www.youtube.com/watch?v=ApaUNkKQNVs",
+          "video_id": "ApaUNkKQNVs"
+        },
+        {
+          "channel": "Yahoo Finance",
+          "title": "SpaceX's Secret Weapon: Orbital AI Data Centers & Starship's Future",
+          "url": "https://www.youtube.com/watch?v=WIj96kJ0TUc",
+          "video_id": "WIj96kJ0TUc"
         }
       ]
     },
     {
-      "topic": "연준·금리·국채",
-      "headline": "고금리·中 부동산 침체에 세계 실질 집값 4년째 하락",
-      "hook": "세계적인 인플레이션과 고금리 여파가 이어지면서 글로벌 실질 주택가격이 관련 통계 작성 이후 최장기간 하락세를 기록했다. 영국 파이낸셜타임스(FT)는 26일(현지시간) 국제결제은행(..",
-      "summary": "세계적인 인플레이션과 고금리 여파가 이어지면서 글로벌 실질 주택가격이 관련 통계 작성 이후 최장기간 하락세를 기록했다. 영국 파이낸셜타임스(FT)는 26일(현지시간) 국제결제은행(..",
-      "news_count": 4,
-      "video_count": 0,
-      "news_urls": [
-        "https://www.mk.co.kr/news/world/12243783",
-        "https://www.mk.co.kr/news/world/12243758",
-        "https://www.mk.co.kr/news/world/12243723",
-        "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyS09LQWFKYkw5NjR6ZkxmdVlxU1Q2V1BhV1NqZy1sSVBkak5rWHNvdDNsNW0tdS1CQ1ZqRG5DUlp0Rjg0LXZfbm9TVFlMbDJtQWtqQWszRUtocTk4Y290RVBqbjVKYXJT?oc=5"
-      ],
-      "video_ids": [],
-      "lead_url": "https://www.mk.co.kr/news/world/12243783",
-      "lead_source": "매일경제 국제",
-      "published": "2026-12-27 18:47",
-      "sources": [
+      "topic": "2027 월가 전망·산타랠리",
+      "headline": "2027년 S&P500 전망 '7,000 vs 9,000' 금융위기 이후 최대 격차…'AI 버블 확률 70%' 경계론",
+      "hook": "월가의 2027년 S&P500 목표치가 7,000~9,000으로 금융위기 이후 두 번째로 크게 갈린 가운데, 역사적 상승 확률(74.1%)과 AI 버블·조정 경고가 팽팽히 맞서고 있습니다.",
+      "summary": "S&P500이 9월 이후 첫 2주 연속 상승(7,430.93)에 성공했으나, 4년 연속 산타랠리 불발 우려와 2027년 지수 전망 극단적 양극화 속에 변동성 대비 목소리가 커졌습니다.",
+      "story_arc": [
         {
-          "source": "매일경제 국제",
-          "title": "고금리·中 부동산 침체에 세계 실질 집값 4년째 하락",
-          "url": "https://www.mk.co.kr/news/world/12243783"
+          "label": "발단",
+          "text": "CNBC TV(gzBn5HX9-4I)에 따르면 S&P500은 직전 주간 상승으로 9월 이후 첫 2주 연속 상승에 성공했고, MarketWatch는 역사적 통계상 2027년 증시 추가 상승 확률이 74.1%라고 분석했습니다."
         },
         {
-          "source": "매일경제 국제",
-          "title": "크리스마스트리 한 그루 100~250달러…값의 비밀은 ‘재고 위험’ [언팩 아메리카]",
-          "url": "https://www.mk.co.kr/news/world/12243758"
+          "label": "전개",
+          "text": "반면 KBS 뉴스와 전남일보가 전한 월가 2027년 S&P500 전망치는 최저 7,000에서 최고 9,000까지 벌어져 금융위기 이후 두 번째로 큰 격차를 기록했습니다. 삼프로TV(Oc5Bdnnr-Ws) 인터뷰에서 아카디안자산운용 오웬 라몬트 수석부사장은 'AI 버블 확률을 1년 만에 30%에서 70%로 높였다'고 밝혔습니다."
         },
         {
-          "source": "매일경제 국제",
-          "title": "얼굴까지 훔치는 北해커들 … AI동원해 코인 4억弗 훔쳐",
-          "url": "https://www.mk.co.kr/news/world/12243723"
+          "label": "관전 포인트",
+          "text": "MarketWatch의 '4년 연속 산타랠리 불발' 경계와 연합인포맥스·삼프로TV(OsW74dgPOl4)의 2027년 상반기 변동성 경고 속에, 기술 5/5 충족 213종목 중심의 선별적 대응이 요구됩니다."
         }
       ],
-      "videos": []
-    },
-    {
-      "topic": "뉴욕증시·지수",
-      "headline": "[증시 PICK] 미국에선 166만원인데 한국에선 117만원…SK하이닉스 주가 왜 이렇게 다를까",
-      "hook": "[증시 PICK] 미국에선 166만원인데 한국에선 117만원…SK하이닉스 주가 왜 이렇게 다를까 데일리25",
-      "summary": "[증시 PICK] 미국에선 166만원인데 한국에선 117만원…SK하이닉스 주가 왜 이렇게 다를까 데일리25",
-      "news_count": 8,
-      "video_count": 1,
+      "overview": "월가 전략가들의 2027년 S&P500 목표가 7,000~9,000으로 극명하게 갈렸습니다. 역사적 강세장 지속 확률(74.1%)과 AI 과잉투자·거품 확률(70%) 경계가 공존하는 국면입니다.",
+      "facts": [
+        "KBS 뉴스·전남일보(12-25)에 따르면 월가의 2027년 S&P500 전망치가 7,000~9,000으로 양극화되며 글로벌 금융위기 이후 두 번째로 큰 전망 격차를 보였습니다.",
+        "삼프로TV(Oc5Bdnnr-Ws·OsW74dgPOl4)는 아카디안자산운용 수석부사장의 'AI 버블 확률 30%→70%' 상향 발언과 2027년 상반기 변동성 경계를 전했습니다.",
+        "MarketWatch(12-27~28)는 산타랠리가 4년 연속 빗나갈 수 있다는 우려와 함께, 장기 통계상 2027년 상승 확률이 74.1%라는 반론을 함께 보도했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "S&P500 2주 연속 상승과 NYSE(755 상승/137 하락)·NASDAQ(626 상승/260 하락)의 견조한 시장 폭, 74.1%의 역사적 상승 확률이 강세론을 뒷받침합니다.",
+        "bear": "7,000~9,000으로 갈린 극단적 전망 격차와 AI 버블 확률 70% 지적, VIX(14.82) 저변동성 구간의 안도 심리는 1월 조정 시 낙폭을 키울 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "SPY",
+          "name": "SPDR S&P 500"
+        },
+        {
+          "code": "QQQ",
+          "name": "인베스코 QQQ"
+        },
+        {
+          "code": "DIA",
+          "name": "SPDR 다우존스"
+        },
+        {
+          "code": "VIXY",
+          "name": "ProShares 단기 VIX"
+        }
+      ],
+      "beginner_tip": "월가 전망이 7,000과 9,000으로 극단적으로 갈릴 때는 한쪽 시나리오에 올인하기보다, 현금 비중과 배당·실적 기반(SEC 재무 4/4) 종목으로 분산해 변동성을 방어하는 것이 유리합니다.",
+      "credibility": "보통",
+      "credibility_note": "S&P500 2주 연속 상승·전망 격차 집계는 사실 확인됐으나, 2027년 지수 목표(7,000~9,000)와 AI 버블 확률(70%)은 기관·전문가 예측 영역이므로 '보통'으로 분류.",
+      "news_count": 5,
+      "video_count": 3,
       "news_urls": [
-        "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5",
-        "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5CNUU4cGZqVllHUVpyUVZsWGU4RmVjcWFCMUtUanJyZEk0a29HNTA3VXVZR1Z0V2EzV0MycFhSbENDZ3daTWd1SnVld1JITWxycFlRek4zLU1pYzdpTlE?oc=5",
         "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ITDM3ZTlBLVh5TjhtODBMVk9ZMlNrMUVJX00wNldvT2VVbUFTdEx0NWV1N2R1cW9XcDkwWVZjemdrM3RpRnJVRmlIUW9LNzJCclZMSG9mSzVnMXZ1UGJxVUpwQXJtZVBLcExkR0s4SQ?oc=5",
         "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aOFRWN2Z6dGxlcm5tRWNqZms5UXJtMjZrdkUwMVpOZ2k3cVBPM0c4VXpuczRGcTJMZUZYUDJpbVhqNTczYjJ4QUIxMTRhQzZQVklHNV9BWm92RUU?oc=5",
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5",
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE55R29WV1FlZnlqVzdwbEtrcFJ2VUtHcmt0TmpidGJvQkpfNnlRcndGY21yV1ZCeVJ6NjF6NzlQWU1RYWlTRVViM0tfMmtCUTBGVnFFTE5RNVNacllNeEFKQXIwSU5hT21sWkpDQ1Q3aEo2V1ktLXc?oc=5",
-        "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
-        "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories"
+        "https://www.marketwatch.com/story/wall-streets-big-year-end-worry-will-santa-skip-town-for-the-4th-year-in-a-row-341b81b7?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories",
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCUTdTMXBHQmlnWldiMmpmbDZvSDZfcUIzVTJZblNTZU54UVpkR0VWNzBibTQ4ZTBlNko0bzlDT28tLVRick1OMVhqUGxoVWtRa3Rhc3h6LXo5bkdFNGd6VGJnWGEzWWh5Z1c3dFZIMzPSAXRBVV95cUxNZ213U3hxLWIxazVGR1VIMkRQNTdUeF8xM3JsYnpqTUZMLWN1djVQU3l1RnowWm9LS1FFdklXRHhvYklXUWlBX3BNQWFBdzBXNU9lTjBXOG5VS1BrUUZFOWNlc3VVbEtZM183QTVfSTM2N3FqQQ?oc=5"
       ],
       "video_ids": [
-        "gzBn5HX9-4I"
+        "gzBn5HX9-4I",
+        "Oc5Bdnnr-Ws",
+        "OsW74dgPOl4"
       ],
-      "lead_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5",
-      "lead_source": "데일리25",
-      "published": "2026-12-28 03:40",
+      "lead_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ITDM3ZTlBLVh5TjhtODBMVk9ZMlNrMUVJX00wNldvT2VVbUFTdEx0NWV1N2R1cW9XcDkwWVZjemdrM3RpRnJVRmlIUW9LNzJCclZMSG9mSzVnMXZ1UGJxVUpwQXJtZVBLcExkR0s4SQ?oc=5",
+      "lead_source": "전남일보|진일보",
+      "published": "2026-12-25 11:34",
       "sources": [
-        {
-          "source": "데일리25",
-          "title": "[증시 PICK] 미국에선 166만원인데 한국에선 117만원…SK하이닉스 주가 왜 이렇게 다를까",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JUHo2RGI4REVxb3RRUDVRQlFqYkZVZ3RocHNYRmpFTW9fT1FQUktZdGpnUFRIbkxJUmRycGhjcWQzd0ZvMkEzZU1fRHp3MUw3RVo3WTNTaEY5ZjRvMHFnaHhMeVRoTmpEcmlQX0xB?oc=5"
-        },
-        {
-          "source": "다나와 자동차",
-          "title": "중국 자율주행 스타트업 포니에이아이, 미국 나스닥 상장",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5CNUU4cGZqVllHUVpyUVZsWGU4RmVjcWFCMUtUanJyZEk0a29HNTA3VXVZR1Z0V2EzV0MycFhSbENDZ3daTWd1SnVld1JITWxycFlRek4zLU1pYzdpTlE?oc=5"
-        },
         {
           "source": "전남일보|진일보",
           "title": "내년 미국 증시 전망 양극화…S&P500 7000~9000",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ITDM3ZTlBLVh5TjhtODBMVk9ZMlNrMUVJX00wNldvT2VVbUFTdEx0NWV1N2R1cW9XcDkwWVZjemdrM3RpRnJVRmlIUW9LNzJCclZMSG9mSzVnMXZ1UGJxVUpwQXJtZVBLcExkR0s4SQ?oc=5"
+        },
+        {
+          "source": "KBS 뉴스",
+          "title": "내년 미국 증시 전망 ‘극과 극’…격차 금융위기 이후 두번째",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aOFRWN2Z6dGxlcm5tRWNqZms5UXJtMjZrdkUwMVpOZ2k3cVBPM0c4VXpuczRGcTJMZUZYUDJpbVhqNTczYjJ4QUIxMTRhQzZQVklHNV9BWm92RUU?oc=5"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Wall Street’s big year-end worry: Will Santa skip town for the 4th year in a row?",
+          "url": "https://www.marketwatch.com/story/wall-streets-big-year-end-worry-will-santa-skip-town-for-the-4th-year-in-a-row-341b81b7?mod=mw_rss_topstories"
         }
       ],
       "videos": [
@@ -387,6 +522,108 @@
           "title": "Market Close: Stocks Higher, S&P 500 Posts First Back-to-Back Winning Weeks Since September",
           "url": "https://www.youtube.com/watch?v=gzBn5HX9-4I",
           "video_id": "gzBn5HX9-4I"
+        },
+        {
+          "channel": "삼프로TV",
+          "title": "“AI 버블 확률 30%에서 70%로” 월가 석학이 1년 만에 생각을 바꾼 이유 | 오웬 라몬트 아카디안자산운용 수석부사장 [주말인터뷰]",
+          "url": "https://www.youtube.com/watch?v=Oc5Bdnnr-Ws",
+          "video_id": "Oc5Bdnnr-Ws"
+        },
+        {
+          "channel": "삼프로TV",
+          "title": "30년 월가 베테랑이 2027년 상반기 변동성을 경계하는 이유｜박명석, 박지원, 타이 웡 [Global Money Talk]",
+          "url": "https://www.youtube.com/watch?v=OsW74dgPOl4",
+          "video_id": "OsW74dgPOl4"
+        }
+      ]
+    },
+    {
+      "topic": "연준·거시·지정학",
+      "headline": "미 10년 금리 5.03% 속 4분기 GDP 전망 0.8%로 뚝…글로벌 실질 집값 4년째 하락·카리브해 군사 긴장",
+      "hook": "미국 10년물 국채금리가 5.03%에 머무는 가운데 4분기 GDP 성장률 추정치가 0.8%로 급락하고 글로벌 실질 집값이 최장 4년 연속 하락했으며, 미군의 쿠바 인근 병력 집결로 지정학 긴장도 높아졌습니다.",
+      "summary": "서비스 소비 둔화로 경기 모멘텀이 식고 고금리가 부동산을 짓누르는 가운데, WTI 유가($80.63)와 미 10년 금리(5.03%), 카리브해 군사 긴장이 연초 거시 변수로 부각됐습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "미 10년물 국채금리가 5.03%로 높은 수준을 유지하는 가운데 자본시장뉴스(12-27)는 미국 4분기 GDP 성장률 전망치가 서비스 소비 둔화 영향으로 0.8%까지 급락했다고 전했습니다."
+        },
+        {
+          "label": "전개",
+          "text": "매일경제(12-27)는 BIS·FT 통계를 인용해 고금리와 중국 부동산 침체 여파로 글로벌 실질 주택가격이 통계 작성(2008년) 이후 최장기간인 4년(16분기) 연속 하락했다고 보도했고, CNBC TV(Zwg7ylUnxuw)도 주택건설주 부진을 조명했습니다. 동시에 매일경제는 미국이 쿠바 인근에 해상기지함에 이어 공중급유기를 급파하며 카리브해 군사 긴장이 고조됐다고 전했습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "WTI 유가 80.63달러(-0.81%)·달러인덱스 106.12(+0.06%)·원/달러 1,332.78원(-0.02%) 흐름 속에서, 경기 둔화(GDP 0.8%)가 연준 긴축 완화로 이어질지 스태그플레이션 우려를 키울지가 핵심입니다."
+        }
+      ],
+      "overview": "서비스 소비 냉각(4분기 GDP 전망 0.8%)과 5%대 장기금리, 4년 연속 실질 집값 하락, 쿠바 인근 미군 증강 등 거시·지정학 압력이 겹치며 금리와 유가 민감 섹터의 경계감이 커지고 있습니다.",
+      "facts": [
+        "직전 마감(12-24) 기준 미 10년 국채금리는 5.03%(+0.00%), 달러인덱스는 106.12(+0.06%), WTI 유가는 80.63달러(-0.81%), 원/달러 환율(12-27 기준)은 1,332.78원(-0.02%)을 기록했습니다.",
+        "자본시장뉴스(12-27)는 서비스 소비 둔화로 미국 4분기 GDP 전망이 0.8%로 낮아졌다고 전했고, 매일경제(12-27)는 글로벌 실질 집값이 4년 연속 하락해 최장 하락 기록을 썼다고 보도했습니다.",
+        "매일경제(12-27)는 미군의 쿠바 인근 군함·공중급유기 급파를, CNBC(12-25)는 UAE 왕족의 트럼프 일가 크립토 뱅크 지분 49% 포기 소식을 각각 전했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "소비 둔화와 실질 주택가격 하락은 인플레이션 압력을 점진적으로 낮춰 향후 연준(Fed)의 금리 부담 완화 기대를 자극할 수 있습니다.",
+        "bear": "미 10년 금리 5.03% 고착과 0.8% 성장 전망이 맞물리면 경기 둔화 속 고금리 부담이 커지고, 카리브해 지정학 충돌 시 유가($80.63) 재반등 위험이 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "TLT",
+          "name": "미국 장기국채 ETF"
+        },
+        {
+          "code": "XHB",
+          "name": "SPDR 주택건설 ETF"
+        },
+        {
+          "code": "XLE",
+          "name": "SPDR 에너지 ETF"
+        },
+        {
+          "code": "IWM",
+          "name": "러셀 2000 ETF"
+        }
+      ],
+      "beginner_tip": "미 10년 국채금리(5.03%)가 높은 상태에서 성장률 전망이 꺾이면 금리 민감주(주택건설·중소형주)가 먼저 흔들립니다. 채권 ETF(TLT)와 유가(WTI)의 동시 움직임을 체크하세요.",
+      "credibility": "높음",
+      "credibility_note": "마감 금리·환율·유가 수치 및 매일경제·자본시장뉴스·CNBC 보도와 CNBC TV 영상으로 교차 검증 완료.",
+      "news_count": 4,
+      "video_count": 1,
+      "news_urls": [
+        "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyS09LQWFKYkw5NjR6ZkxmdVlxU1Q2V1BhV1NqZy1sSVBkak5rWHNvdDNsNW0tdS1CQ1ZqRG5DUlp0Rjg0LXZfbm9TVFlMbDJtQWtqQWszRUtocTk4Y290RVBqbjVKYXJT?oc=5",
+        "https://www.mk.co.kr/news/world/12243783",
+        "https://www.mk.co.kr/news/world/12243719",
+        "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+      ],
+      "video_ids": [
+        "Zwg7ylUnxuw"
+      ],
+      "lead_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyS09LQWFKYkw5NjR6ZkxmdVlxU1Q2V1BhV1NqZy1sSVBkak5rWHNvdDNsNW0tdS1CQ1ZqRG5DUlp0Rjg0LXZfbm9TVFlMbDJtQWtqQWszRUtocTk4Y290RVBqbjVKYXJT?oc=5",
+      "lead_source": "자본시장뉴스",
+      "published": "2026-12-27 10:10",
+      "sources": [
+        {
+          "source": "자본시장뉴스",
+          "title": "[미국증시] GDP 전망 0.8%로 뚝…서비스 소비 식었다",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyS09LQWFKYkw5NjR6ZkxmdVlxU1Q2V1BhV1NqZy1sSVBkak5rWHNvdDNsNW0tdS1CQ1ZqRG5DUlp0Rjg0LXZfbm9TVFlMbDJtQWtqQWszRUtocTk4Y290RVBqbjVKYXJT?oc=5"
+        },
+        {
+          "source": "매일경제 국제",
+          "title": "고금리·中 부동산 침체에 세계 실질 집값 4년째 하락",
+          "url": "https://www.mk.co.kr/news/world/12243783"
+        },
+        {
+          "source": "매일경제 국제",
+          "title": "美, 쿠바 코앞에 군함 이어 공중급유기 급파",
+          "url": "https://www.mk.co.kr/news/world/12243719"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "CNBC Television",
+          "title": "Crying Home Builders",
+          "url": "https://www.youtube.com/watch?v=Zwg7ylUnxuw",
+          "video_id": "Zwg7ylUnxuw"
         }
       ]
     }
