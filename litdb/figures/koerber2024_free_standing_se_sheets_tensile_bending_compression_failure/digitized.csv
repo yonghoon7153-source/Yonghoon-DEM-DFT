@@ -1,0 +1,492 @@
+# Körber et al. 2024, J. Energy Storage 83, 110643 — 그림 판독 (PDF 벡터 좌표를 축 눈금에 맞춤 · 2026-12-27)
+# 막대: 테두리 선의 가운데를 읽음. 인쇄된 최대 · 최소 · 평균과 0.5 % 안에서 맞는다 (예: Fig. 5b 354.6 · 148.8 · 192.6 · 241.2 MPa, Fig. 4c 559.6 · 564.5 MPa). 본문 글자 두세 자리로만 인쇄된 값은 그 반올림 안에서 맞는다.
+# Fig. 3g u2 는 축 위에서 잘려 하한이다 (본문 105.4 MPa).
+# 곡선: Fig. 5a 는 굵은 선의 테두리에서 측정점 (변형 0.139 % 마다 · u3 0.208 % · 응력 0.01 MPa 눈금) 을 잡고 그 사이를 곧게 이은 값 (±0.01 MPa). 점선 곡선 (v1–v3) 에서 선분이 통째로 빠진 칸은 이웃 사이를 이은 값 (±0.03 MPa). Fig. 5e 는 굵은 선의 가운데 (응력 ±0.1 MPa · 변형 ±0.3 %p).
+# Fig. 5a v3 은 마지막 선분이 3.10 % 에서 끝난다 (막대는 3.33 % · 나머지는 점선의 빈 칸).
+# Fig. 5a 곡선 끝 응력은 Fig. 5c 막대보다 0.10 MPa 작다 (예압 0.1 MPa 만큼).
+figure,material,sample,quantity,strain_percent,value,unit
+Fig. 2b,PEO/PO,u1,Young modulus,,2.0485,MPa
+Fig. 2b,PEO/PO,u2,Young modulus,,2.1804,MPa
+Fig. 2b,PEO/PO,u3,Young modulus,,1.7282,MPa
+Fig. 2b,PEO/PO,v1,Young modulus,,1.7218,MPa
+Fig. 2b,PEO/PO,v2,Young modulus,,1.9656,MPa
+Fig. 2b,PEO/PO,v3,Young modulus,,1.9879,MPa
+Fig. 2c,PEO/PO,u1,tensile strength,,1.2513,MPa
+Fig. 2c,PEO/PO,u2,tensile strength,,1.1638,MPa
+Fig. 2c,PEO/PO,u3,tensile strength,,1.7325,MPa
+Fig. 2c,PEO/PO,v1,tensile strength,,1.9025,MPa
+Fig. 2c,PEO/PO,v2,tensile strength,,1.7813,MPa
+Fig. 2c,PEO/PO,v3,tensile strength,,1.5713,MPa
+Fig. 2d,PEO/PO,u1,elongation at break,,61.086,%
+Fig. 2d,PEO/PO,u2,elongation at break,,53.378,%
+Fig. 2d,PEO/PO,u3,elongation at break,,100.25,%
+Fig. 2d,PEO/PO,v1,elongation at break,,110.5,%
+Fig. 2d,PEO/PO,v2,elongation at break,,90.628,%
+Fig. 2d,PEO/PO,v3,elongation at break,,79.044,%
+Fig. 2f,PEO/PO,c1,compression modulus,,4.2815,MPa
+Fig. 2f,PEO/PO,c2,compression modulus,,4.1524,MPa
+Fig. 2f,PEO/PO,c3,compression modulus,,3.7494,MPa
+Fig. 2g,PEO/PO,c1,tangent modulus,,25.255,MPa
+Fig. 2g,PEO/PO,c2,tangent modulus,,30.875,MPa
+Fig. 2g,PEO/PO,c3,tangent modulus,,31.034,MPa
+Fig. 2h,PEO/PO,c1,compression strength,,14.875,MPa
+Fig. 2h,PEO/PO,c2,compression strength,,14.943,MPa
+Fig. 2h,PEO/PO,c3,compression strength,,15.294,MPa
+Fig. 2i,PEO/PO,c1,compression at break,,92.833,%
+Fig. 2i,PEO/PO,c2,compression at break,,86.222,%
+Fig. 2i,PEO/PO,c3,compression at break,,87.5,%
+Fig. 3b,LICGC,u1,bending modulus,,144.61,GPa
+Fig. 3b,LICGC,u2,bending modulus,,144.73,GPa
+Fig. 3b,LICGC,u3,bending modulus,,147.67,GPa
+Fig. 3b,LICGC,v1,bending modulus,,146.41,GPa
+Fig. 3b,LICGC,v2,bending modulus,,145.2,GPa
+Fig. 3b,LICGC,v3,bending modulus,,145.21,GPa
+Fig. 3c,LICGC,u1,bending strength,,109.84,MPa
+Fig. 3c,LICGC,u2,bending strength,,124.47,MPa
+Fig. 3c,LICGC,u3,bending strength,,118.96,MPa
+Fig. 3c,LICGC,v1,bending strength,,96.682,MPa
+Fig. 3c,LICGC,v2,bending strength,,146.47,MPa
+Fig. 3c,LICGC,v3,bending strength,,111.91,MPa
+Fig. 3d,LICGC,u1,elongation at break (tensile fibre),,0.067759,%
+Fig. 3d,LICGC,u2,elongation at break (tensile fibre),,0.075976,%
+Fig. 3d,LICGC,u3,elongation at break (tensile fibre),,0.072062,%
+Fig. 3d,LICGC,v1,elongation at break (tensile fibre),,0.059616,%
+Fig. 3d,LICGC,v2,elongation at break (tensile fibre),,0.089498,%
+Fig. 3d,LICGC,v3,elongation at break (tensile fibre),,0.068537,%
+Fig. 3f,LAGP,u1,bending modulus,,128.21,GPa
+Fig. 3f,LAGP,u2,bending modulus,,137.82,GPa
+Fig. 3f,LAGP,u3,bending modulus,,127.54,GPa
+Fig. 3f,LAGP,v1,bending modulus,,136.37,GPa
+Fig. 3f,LAGP,v2,bending modulus,,129.59,GPa
+Fig. 3f,LAGP,v3,bending modulus,,133.36,GPa
+Fig. 3g,LAGP,u1,bending strength,,72.911,MPa
+Fig. 3g,LAGP,u2,bending strength,,104.81,MPa
+Fig. 3g,LAGP,u3,bending strength,,66.618,MPa
+Fig. 3g,LAGP,v1,bending strength,,82.183,MPa
+Fig. 3g,LAGP,v2,bending strength,,85.566,MPa
+Fig. 3g,LAGP,v3,bending strength,,63.482,MPa
+Fig. 3h,LAGP,u1,elongation at break (tensile fibre),,0.052273,%
+Fig. 3h,LAGP,u2,elongation at break (tensile fibre),,0.068602,%
+Fig. 3h,LAGP,u3,elongation at break (tensile fibre),,0.046147,%
+Fig. 3h,LAGP,v1,elongation at break (tensile fibre),,0.053265,%
+Fig. 3h,LAGP,v2,elongation at break (tensile fibre),,0.056929,%
+Fig. 3h,LAGP,v3,elongation at break (tensile fibre),,0.042149,%
+Fig. 3j,LATP,u1,bending modulus,,76.202,GPa
+Fig. 3j,LATP,u2,bending modulus,,92.93,GPa
+Fig. 3j,LATP,u3,bending modulus,,86.894,GPa
+Fig. 3j,LATP,v1,bending modulus,,98.645,GPa
+Fig. 3j,LATP,v2,bending modulus,,98.862,GPa
+Fig. 3j,LATP,v3,bending modulus,,115.16,GPa
+Fig. 3k,LATP,u1,bending strength,,28.35,MPa
+Fig. 3k,LATP,u2,bending strength,,44.309,MPa
+Fig. 3k,LATP,u3,bending strength,,59.242,MPa
+Fig. 3k,LATP,v1,bending strength,,59.269,MPa
+Fig. 3k,LATP,v2,bending strength,,62.185,MPa
+Fig. 3k,LATP,v3,bending strength,,101.59,MPa
+Fig. 3l,LATP,u1,elongation at break (tensile fibre),,0.034902,%
+Fig. 3l,LATP,u2,elongation at break (tensile fibre),,0.040637,%
+Fig. 3l,LATP,u3,elongation at break (tensile fibre),,0.058444,%
+Fig. 3l,LATP,v1,elongation at break (tensile fibre),,0.05528,%
+Fig. 3l,LATP,v2,elongation at break (tensile fibre),,0.057906,%
+Fig. 3l,LATP,v3,elongation at break (tensile fibre),,0.071394,%
+Fig. 4b,LICGC,c1,compression modulus,,11986,MPa
+Fig. 4b,LICGC,c2,compression modulus,,11983,MPa
+Fig. 4b,LICGC,c3,compression modulus,,11945,MPa
+Fig. 4c,LICGC,c1,compression stress at tool limit,,559.56,MPa
+Fig. 4c,LICGC,c2,compression stress at tool limit,,564.27,MPa
+Fig. 4c,LICGC,c3,compression stress at tool limit,,564.49,MPa
+Fig. 4d,LICGC,c1,compression strain at tool limit,,4.9452,%
+Fig. 4d,LICGC,c2,compression strain at tool limit,,5.1115,%
+Fig. 4d,LICGC,c3,compression strain at tool limit,,5.141,%
+Fig. 4f,LAGP,c1,compression modulus,,6429.2,MPa
+Fig. 4f,LAGP,c2,compression modulus,,6520.5,MPa
+Fig. 4f,LAGP,c3,compression modulus,,7088.7,MPa
+Fig. 4g,LAGP,c1,compression stress first plate failure,,280,MPa
+Fig. 4g,LAGP,c2,compression stress first plate failure,,280.2,MPa
+Fig. 4g,LAGP,c3,compression stress first plate failure,,303.8,MPa
+Fig. 4h,LAGP,c1,compression strain first plate failure,,4.9999,%
+Fig. 4h,LAGP,c2,compression strain first plate failure,,4.7999,%
+Fig. 4h,LAGP,c3,compression strain first plate failure,,4.9,%
+Fig. 4j,LATP,c1,compression modulus,,7463.9,MPa
+Fig. 4j,LATP,c2,compression modulus,,8774.9,MPa
+Fig. 4j,LATP,c3,compression modulus,,8411,MPa
+Fig. 4k,LATP,c1,compression stress first plate failure,,489,MPa
+Fig. 4k,LATP,c2,compression stress first plate failure,,567,MPa
+Fig. 4k,LATP,c3,compression stress first plate failure,,664,MPa
+Fig. 4l,LATP,c1,compression strain first plate failure,,8.9999,%
+Fig. 4l,LATP,c2,compression strain first plate failure,,7.7,%
+Fig. 4l,LATP,c3,compression strain first plate failure,,9.5,%
+Fig. 5b,Li6PS5Cl sheet,u1,Young modulus,,270.01,MPa
+Fig. 5b,Li6PS5Cl sheet,u2,Young modulus,,354.61,MPa
+Fig. 5b,Li6PS5Cl sheet,u3,Young modulus,,148.81,MPa
+Fig. 5b,Li6PS5Cl sheet,v1,Young modulus,,241.21,MPa
+Fig. 5b,Li6PS5Cl sheet,v2,Young modulus,,192.61,MPa
+Fig. 5b,Li6PS5Cl sheet,v3,Young modulus,,216.01,MPa
+Fig. 5c,Li6PS5Cl sheet,u1,tensile strength,,3.7301,MPa
+Fig. 5c,Li6PS5Cl sheet,u2,tensile strength,,3.7201,MPa
+Fig. 5c,Li6PS5Cl sheet,u3,tensile strength,,3.3001,MPa
+Fig. 5c,Li6PS5Cl sheet,v1,tensile strength,,3.6201,MPa
+Fig. 5c,Li6PS5Cl sheet,v2,tensile strength,,3.2601,MPa
+Fig. 5c,Li6PS5Cl sheet,v3,tensile strength,,3.0901,MPa
+Fig. 5d,Li6PS5Cl sheet,u1,elongation at break,,3.4723,%
+Fig. 5d,Li6PS5Cl sheet,u2,elongation at break,,2.5001,%
+Fig. 5d,Li6PS5Cl sheet,u3,elongation at break,,2.5001,%
+Fig. 5d,Li6PS5Cl sheet,v1,elongation at break,,2.639,%
+Fig. 5d,Li6PS5Cl sheet,v2,elongation at break,,4.1668,%
+Fig. 5d,Li6PS5Cl sheet,v3,elongation at break,,3.3334,%
+Fig. 5f,Li6PS5Cl sheet,c1,compression modulus,,9.3465,MPa
+Fig. 5f,Li6PS5Cl sheet,c2,compression modulus,,7.6366,MPa
+Fig. 5f,Li6PS5Cl sheet,c3,compression modulus,,7.432,MPa
+Fig. 5g,Li6PS5Cl sheet,c1,tangent modulus,,33.12,MPa
+Fig. 5g,Li6PS5Cl sheet,c2,tangent modulus,,19.662,MPa
+Fig. 5g,Li6PS5Cl sheet,c3,tangent modulus,,19.036,MPa
+Fig. 5h,Li6PS5Cl sheet,c1,compression stress at tool limit,,16.424,MPa
+Fig. 5h,Li6PS5Cl sheet,c2,compression stress at tool limit,,16.458,MPa
+Fig. 5h,Li6PS5Cl sheet,c3,compression stress at tool limit,,16.554,MPa
+Fig. 5i,Li6PS5Cl sheet,c1,compression strain at tool limit,,38.222,%
+Fig. 5i,Li6PS5Cl sheet,c2,compression strain at tool limit,,56.278,%
+Fig. 5i,Li6PS5Cl sheet,c3,compression strain at tool limit,,56.389,%
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.10,0.058,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.20,0.142,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.30,0.255,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.40,0.414,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.50,0.614,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.60,0.839,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.70,1.085,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.80,1.351,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),0.90,1.627,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.00,1.910,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.10,2.198,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.20,2.460,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.30,2.694,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.40,2.897,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.50,3.048,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.60,3.163,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.70,3.232,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.80,3.240,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),1.90,3.260,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.00,3.278,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.10,3.294,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.20,3.315,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.30,3.342,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.40,3.371,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.50,3.400,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.60,3.436,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.70,3.468,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.80,3.496,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),2.90,3.525,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),3.00,3.548,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),3.10,3.566,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),3.20,3.581,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),3.30,3.603,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (tension curve),3.40,3.620,MPa
+Fig. 5a,Li6PS5Cl sheet,u1,stress (last drawn point),3.47,3.630,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.10,0.079,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.20,0.189,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.30,0.335,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.40,0.536,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.50,0.774,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.60,1.032,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.70,1.323,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.80,1.913,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),0.90,2.307,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.00,2.592,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.10,2.851,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.20,3.053,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.30,3.215,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.40,3.331,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.50,3.338,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.60,3.350,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.70,3.367,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.80,3.389,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),1.90,3.417,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),2.00,3.448,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),2.10,3.480,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),2.20,3.513,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),2.30,3.548,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (tension curve),2.40,3.584,MPa
+Fig. 5a,Li6PS5Cl sheet,u2,stress (last drawn point),2.50,3.620,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.10,0.005,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.20,0.010,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.30,0.063,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.40,0.120,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.50,0.198,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.60,0.280,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.70,0.397,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.80,0.527,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),0.90,0.682,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.00,0.850,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.10,1.026,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.20,1.209,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.30,1.401,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.40,1.602,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.50,1.808,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.60,2.019,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.70,2.229,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.80,2.435,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),1.90,2.633,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),2.00,2.806,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),2.10,2.952,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),2.20,2.967,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),2.30,2.989,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (tension curve),2.40,3.094,MPa
+Fig. 5a,Li6PS5Cl sheet,u3,stress (last drawn point),2.50,3.200,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.10,0.007,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.20,0.045,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.30,0.112,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.40,0.213,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.50,0.368,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.60,0.550,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.70,0.753,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.80,0.991,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),0.90,1.243,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.00,1.504,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.10,1.770,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.20,2.050,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.30,2.320,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.40,2.573,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.50,2.782,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.60,2.949,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.70,3.086,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.80,3.194,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),1.90,3.282,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.00,3.324,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.10,3.332,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.20,3.347,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.30,3.368,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.40,3.394,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.50,3.400,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (tension curve),2.60,3.486,MPa
+Fig. 5a,Li6PS5Cl sheet,v1,stress (last drawn point),2.64,3.520,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.10,0.007,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.20,0.010,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.30,0.024,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.40,0.089,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.50,0.172,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.60,0.284,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.70,0.430,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.80,0.618,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),0.90,0.819,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.00,1.034,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.10,1.264,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.20,1.501,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.30,1.739,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.40,1.975,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.50,2.198,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.60,2.385,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.70,2.541,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.80,2.663,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),1.90,2.674,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.00,2.694,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.10,2.714,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.20,2.735,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.30,2.762,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.40,2.791,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.50,2.823,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.60,2.856,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.70,2.888,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.80,2.918,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),2.90,2.954,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.00,2.984,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.10,3.004,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.20,3.024,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.30,3.045,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.40,3.060,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.50,3.074,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.60,3.088,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.70,3.101,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.80,3.112,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),3.90,3.123,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),4.00,3.136,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (tension curve),4.10,3.150,MPa
+Fig. 5a,Li6PS5Cl sheet,v2,stress (last drawn point),4.17,3.160,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.00,0.000,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.10,0.036,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.20,0.094,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.30,0.176,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.40,0.291,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.50,0.442,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.60,0.613,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.70,0.802,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.80,1.018,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),0.90,1.239,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.00,1.466,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.10,1.704,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.20,1.928,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.30,2.134,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.40,2.316,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.50,2.460,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.60,2.573,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.70,2.642,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.80,2.650,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),1.90,2.664,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.00,2.682,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.10,2.704,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.20,2.725,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.30,2.752,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.40,2.781,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.50,2.810,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.60,2.839,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.70,2.868,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.80,2.896,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),2.90,2.925,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (tension curve),3.00,2.942,MPa
+Fig. 5a,Li6PS5Cl sheet,v3,stress (last drawn point),3.10,2.956,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),2,0.07,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),4,0.27,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),6,0.44,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),8,0.63,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),10,0.85,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),12,1.14,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),14,1.59,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),16,2.16,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),18,2.82,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),20,3.53,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),22,4.50,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),24,5.77,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),26,7.17,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),28,8.64,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),30,10.15,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),32,11.68,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),34,13.21,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),36,14.76,MPa
+Fig. 5e,Li6PS5Cl sheet,c1,stress (compression curve),38,16.12,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),2,0.21,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),4,0.37,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),6,0.52,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),8,0.67,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),10,0.82,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),12,1.04,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),14,1.30,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),16,1.66,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),18,2.05,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),20,2.46,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),22,2.90,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),24,3.36,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),26,3.89,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),28,4.48,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),30,5.16,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),32,5.85,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),34,6.57,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),36,7.29,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),38,8.05,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),40,8.84,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),42,9.66,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),44,10.52,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),46,11.40,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),48,12.33,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),50,13.27,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),52,14.25,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),54,15.27,MPa
+Fig. 5e,Li6PS5Cl sheet,c2,stress (compression curve),56,16.24,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),2,0.20,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),4,0.34,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),6,0.49,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),8,0.64,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),10,0.80,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),12,0.96,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),14,1.18,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),16,1.46,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),18,1.84,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),20,2.24,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),22,2.67,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),24,3.13,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),26,3.64,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),28,4.22,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),30,4.90,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),32,5.64,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),34,6.40,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),36,7.16,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),38,7.96,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),40,8.78,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),42,9.63,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),44,10.50,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),46,11.40,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),48,12.33,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),50,13.28,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),52,14.28,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),54,15.28,MPa
+Fig. 5e,Li6PS5Cl sheet,c3,stress (compression curve),56,16.30,MPa
+Fig. 4a,LICGC,c1,stress (compression curve),1,100,MPa
+Fig. 4a,LICGC,c1,stress (compression curve),2,219,MPa
+Fig. 4a,LICGC,c1,stress (compression curve),3,341,MPa
+Fig. 4a,LICGC,c1,stress (compression curve),4,459,MPa
+Fig. 4a,LICGC,c2,stress (compression curve),1,100,MPa
+Fig. 4a,LICGC,c2,stress (compression curve),2,223,MPa
+Fig. 4a,LICGC,c2,stress (compression curve),3,344,MPa
+Fig. 4a,LICGC,c2,stress (compression curve),4,459,MPa
+Fig. 4a,LICGC,c2,stress (compression curve),5,562,MPa
+Fig. 4a,LICGC,c3,stress (compression curve),1,92,MPa
+Fig. 4a,LICGC,c3,stress (compression curve),2,219,MPa
+Fig. 4a,LICGC,c3,stress (compression curve),3,338,MPa
+Fig. 4a,LICGC,c3,stress (compression curve),4,452,MPa
+Fig. 4a,LICGC,c3,stress (compression curve),5,561,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),1,19,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),2,62,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),3,130,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),4,212,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),5,280,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),6,320,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),7,340,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),8,344,MPa
+Fig. 4e,LAGP,c1,stress (compression curve),9,324,MPa
+Fig. 4e,LAGP,c2,stress (compression curve),1,18,MPa
+Fig. 4e,LAGP,c2,stress (compression curve),2,59,MPa
+Fig. 4e,LAGP,c2,stress (compression curve),3,127,MPa
+Fig. 4e,LAGP,c2,stress (compression curve),4,214,MPa
+Fig. 4e,LAGP,c2,stress (compression curve),5,282,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),1,24,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),2,73,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),3,149,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),4,237,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),5,308,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),6,335,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),7,357,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),8,361,MPa
+Fig. 4e,LAGP,c3,stress (compression curve),9,360,MPa
+Fig. 4i,LATP,c1,stress (compression curve),1,36,MPa
+Fig. 4i,LATP,c1,stress (compression curve),2,92,MPa
+Fig. 4i,LATP,c1,stress (compression curve),3,168,MPa
+Fig. 4i,LATP,c1,stress (compression curve),4,247,MPa
+Fig. 4i,LATP,c1,stress (compression curve),5,323,MPa
+Fig. 4i,LATP,c1,stress (compression curve),6,391,MPa
+Fig. 4i,LATP,c1,stress (compression curve),7,444,MPa
+Fig. 4i,LATP,c1,stress (compression curve),8,489,MPa
+Fig. 4i,LATP,c1,stress (compression curve),9,513,MPa
+Fig. 4i,LATP,c1,stress (compression curve),10,549,MPa
+Fig. 4i,LATP,c1,stress (compression curve),11,578,MPa
+Fig. 4i,LATP,c1,stress (compression curve),12,607,MPa
+Fig. 4i,LATP,c1,stress (compression curve),13,636,MPa
+Fig. 4i,LATP,c1,stress (compression curve),14,673,MPa
+Fig. 4i,LATP,c1,stress (compression curve),15,707,MPa
+Fig. 4i,LATP,c1,stress (compression curve),16,747,MPa
+Fig. 4i,LATP,c2,stress (compression curve),1,30,MPa
+Fig. 4i,LATP,c2,stress (compression curve),2,86,MPa
+Fig. 4i,LATP,c2,stress (compression curve),3,166,MPa
+Fig. 4i,LATP,c2,stress (compression curve),4,257,MPa
+Fig. 4i,LATP,c2,stress (compression curve),5,348,MPa
+Fig. 4i,LATP,c2,stress (compression curve),6,437,MPa
+Fig. 4i,LATP,c2,stress (compression curve),7,520,MPa
+Fig. 4i,LATP,c2,stress (compression curve),8,581,MPa
+Fig. 4i,LATP,c2,stress (compression curve),9,625,MPa
+Fig. 4i,LATP,c2,stress (compression curve),10,663,MPa
+Fig. 4i,LATP,c2,stress (compression curve),11,689,MPa
+Fig. 4i,LATP,c2,stress (compression curve),12,724,MPa
+Fig. 4i,LATP,c2,stress (compression curve),13,770,MPa
+Fig. 4i,LATP,c3,stress (compression curve),1,32,MPa
+Fig. 4i,LATP,c3,stress (compression curve),2,86,MPa
+Fig. 4i,LATP,c3,stress (compression curve),3,162,MPa
+Fig. 4i,LATP,c3,stress (compression curve),4,247,MPa
+Fig. 4i,LATP,c3,stress (compression curve),5,335,MPa
+Fig. 4i,LATP,c3,stress (compression curve),6,422,MPa
+Fig. 4i,LATP,c3,stress (compression curve),7,505,MPa
+Fig. 4i,LATP,c3,stress (compression curve),8,583,MPa
+Fig. 4i,LATP,c3,stress (compression curve),9,645,MPa
+Fig. 4i,LATP,c3,stress (compression curve),10,675,MPa
+Fig. 4i,LATP,c3,stress (compression curve),11,714,MPa
+Fig. 4i,LATP,c3,stress (compression curve),12,753,MPa

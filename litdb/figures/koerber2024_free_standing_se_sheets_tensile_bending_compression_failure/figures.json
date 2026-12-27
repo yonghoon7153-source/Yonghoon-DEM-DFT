@@ -1,0 +1,848 @@
+{
+ "slug": "koerber2024_free_standing_se_sheets_tensile_bending_compression_failure",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Material specimens for mechanical testing a) Cut-outs of pressure, tensile and bending specimens from raw material sheets. b) Tensile and bending material specimens orientated based on ASTM D882–18 [38] with varying material thickness h. c) Stack of single 15 mm diameter specimens for pressure testing with overall height 1.5 mm.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    581,
+    561,
+    743.5
+   ],
+   "w": 2915,
+   "h": 904,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Unidirectional tensile and compression test results of PEO/PO a) Stress–strain curves in u- and v-direction b) Young's modulus in the u- and v-direction c) Tensile Strength in the u- and v-direction d) Elongation at break in the u- and v-direction e) Stress–strain curves for compression f) Compression modulus g) Tangent modulus for compression h) Compression strength i) Compression at break.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    52.5,
+    561,
+    398.8
+   ],
+   "w": 2915,
+   "h": 1925,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Unidirectional bending test results of LICGC a) Stress–strain curves in u- and v-direction b) Bending modulus in the u- and v-direction c) Bending strength in the u- and v-direction d) Elongation at break in the u- and v-direction. Unidirectional bending test results of LAGP e) Stress–strain curves in u- and v-direction f) Bending modulus in the u- and v-direction g) Bending strength in the u- and v-direction h) Elongation at break in the u- and v-direction. Unidirectional bending test results of LATP i) Stress–strain curves in u- and v-direction j) Bending modulus in the u- and v-direction k) Bending strength in the u- and v-direction l) Elongation at break in the u- and v-direction.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    52,
+    561,
+    367.6
+   ],
+   "w": 2915,
+   "h": 1755,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Compression test results of LICGC a) Stress–strain curves b) Compression modulus c) Compression strength d) Elongation at tool limit. Compression test results of LAGP e) Stress–strain curves f) Compression modulus g) Compression strength h) Elongation at break. Compression test results of LATP i) Stress–strain curves j) Compression modulus k) Compression strength l) Compression at break.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    450,
+    561,
+    744.2
+   ],
+   "w": 2915,
+   "h": 1635,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Unidirectional tensile and compression test results of the sulfide material a) Stress–strain curves in u- and v-direction b) Young's modulus in the u- and v- direction c) Tensile strength in the u- and v-direction d) Elongation at break in the u- and v-direction e) Stress–strain curves for compression f) Compression modulus g) Tangent modulus for compression h) Maximum compression strength i) Maximum compression strain.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    399.5,
+    561,
+    744.2
+   ],
+   "w": 2915,
+   "h": 1916,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 List of tested materials with thickness h and the corresponding test procedures to determine the mechanical properties.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    632,
+    292.5,
+    744
+   ],
+   "w": 1423,
+   "h": 623,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 3,
+   "file": "tab_2.png",
+   "caption": "Table 2 Formulas to calculate the mechanical properties from tensile test results in accordance with DIN EN ISO 527-1 [42].",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    642,
+    561,
+    744
+   ],
+   "w": 1420,
+   "h": 568,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 4,
+   "file": "tab_3.png",
+   "caption": "Table 3 Formulas to calculate the mechanical properties from the 4-point bending test results in accordance with DIN EN 843–1/2 [43,44] and Kato et al. [47]",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    53,
+    561,
+    129
+   ],
+   "w": 2915,
+   "h": 423,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 4,
+   "file": "tab_4.png",
+   "caption": "Table 4 Formulas to calculate the mechanical properties from the compression test results in ASTM D1621–16 and DIN EN ISO 3386-2 [48,49].",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    684,
+    561,
+    744
+   ],
+   "w": 2915,
+   "h": 334,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 5,
+   "file": "tab_5.png",
+   "caption": "Table 5 Average mechanical characterization values for the solid-state electrolytes PEO/ PO, LICGC, LAGP, LATP and sulfide under tensile and bending load.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    416.5,
+    292.5,
+    543
+   ],
+   "w": 1423,
+   "h": 704,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 5,
+   "file": "tab_6.png",
+   "caption": "Table 6 Average mechanical characterization values for the solid-state electrolytes PEO/ PO, LICGC, LAGP, LATP and sulfide under compression load.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    640.5,
+    561,
+    744.5
+   ],
+   "w": 1420,
+   "h": 579,
+   "dpi": 400,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "recrop": "도구 크롭은 캡션이 빠졌거나 쪽 전체였다 → PDF 좌표로 그림 (표) + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p02_oxide_sheets_compositions_and_thickness",
+   "kind": "text",
+   "label": "p02_oxide_sheets_compositions_and_thickness",
+   "page": 2,
+   "file": "txt_p02_oxide_sheets_compositions_and_thickness.png",
+   "caption": "시료 셋의 조성 (LAGP 화학식에 Ti 가 들어 있음) · 고분자와 황화물의 이름",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    457.9,
+    292.5,
+    535
+   ],
+   "parts": [
+    [
+     2,
+     36.5,
+     457.9,
+     292.5,
+     535
+    ]
+   ],
+   "w": 1067,
+   "h": 313,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p03_sulfide_sheet_slurry_process",
+   "kind": "text",
+   "label": "p03_sulfide_sheet_slurry_process",
+   "page": 3,
+   "file": "txt_p03_sulfide_sheet_slurry_process.png",
+   "caption": "2.3 황화물 시트 만들기 — 바인더 이름 · 양 · 입경 · 밀도 없음 · 열처리 뒤에 도포한다고 적힌 차례",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    51.3,
+    292.5,
+    221.3
+   ],
+   "parts": [
+    [
+     3,
+     36.5,
+     51.3,
+     292.5,
+     221.3
+    ]
+   ],
+   "w": 1067,
+   "h": 700,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p03_property_list_and_test_choice",
+   "kind": "text",
+   "label": "p03_property_list_and_test_choice",
+   "page": 3,
+   "file": "txt_p03_property_list_and_test_choice.png",
+   "caption": "3.1 구하는 물성 목록 (항복 강도 포함) · 시험 고르기",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    271.4,
+    292.5,
+    399.4
+   ],
+   "parts": [
+    [
+     3,
+     36.5,
+     271.4,
+     292.5,
+     399.4
+    ]
+   ],
+   "w": 1067,
+   "h": 525,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p03_compression_stack_15mm",
+   "kind": "text",
+   "label": "p03_compression_stack_15mm",
+   "page": 3,
+   "file": "txt_p03_compression_stack_15mm.png",
+   "caption": "압축 시료 = ⌀15 mm 원판을 ≈1.5 mm 로 쌓은 더미",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    501.5,
+    292.5,
+    577.3
+   ],
+   "parts": [
+    [
+     3,
+     36.5,
+     501.5,
+     292.5,
+     577.3
+    ]
+   ],
+   "w": 1067,
+   "h": 307,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p03_tensile_method_preload_speed",
+   "kind": "text",
+   "label": "p03_tensile_method_preload_speed",
+   "page": 3,
+   "file": "txt_p03_tensile_method_preload_speed.png",
+   "caption": "3.2 인장 조건 — L0 30 mm · 예압 0.1 MPa · 25 mm/min · 변형은 시험기에서 바로",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    51.3,
+    561,
+    263.5
+   ],
+   "parts": [
+    [
+     3,
+     305.5,
+     51.3,
+     561,
+     263.5
+    ]
+   ],
+   "w": 1066,
+   "h": 876,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p03_p04_compression_method",
+   "kind": "text",
+   "label": "p03_p04_compression_method",
+   "page": 3,
+   "file": "txt_p03_p04_compression_method.png",
+   "caption": "압축 조건 — 예하중 100 N · 0.5 mm/min · 멈춤 = 재료의 파손 (두 조각을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    565.7,
+    561,
+    631.0
+   ],
+   "parts": [
+    [
+     3,
+     305.5,
+     565.7,
+     561,
+     631.0
+    ],
+    [
+     4,
+     36.5,
+     139.5,
+     292.5,
+     225.7
+    ]
+   ],
+   "w": 1067,
+   "h": 625,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p04_ambient_testing_crosshead_compensation",
+   "kind": "text",
+   "label": "p04_ambient_testing_crosshead_compensation",
+   "page": 4,
+   "file": "txt_p04_ambient_testing_crosshead_compensation.png",
+   "caption": "3.5 대기 중 시험기 — 변형은 가로대 이동 · 보정 곡선을 뺌",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    367.8,
+    292.5,
+    516.8
+   ],
+   "parts": [
+    [
+     4,
+     36.5,
+     367.8,
+     292.5,
+     516.8
+    ]
+   ],
+   "w": 1067,
+   "h": 612,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p04_glovebox_rig_3kN_validation",
+   "kind": "text",
+   "label": "p04_glovebox_rig_3kN_validation",
+   "page": 4,
+   "file": "txt_p04_glovebox_rig_3kN_validation.png",
+   "caption": "3.6 글러브박스 시험기 — 공칭 하중 3 kN · 강철 보정 · 알루미늄 검정",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    555.2,
+    292.5,
+    672.9
+   ],
+   "parts": [
+    [
+     4,
+     36.5,
+     555.2,
+     292.5,
+     672.9
+    ]
+   ],
+   "w": 1067,
+   "h": 482,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p04_air_pockets_between_layers",
+   "kind": "text",
+   "label": "p04_air_pockets_between_layers",
+   "page": 4,
+   "file": "txt_p04_air_pockets_between_layers.png",
+   "caption": "4.1.2 압축 곡선 앞이 휘는 까닭으로 층 사이 공기 주머니를 든다 (PEO/PO)",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    536.9,
+    561,
+    665.0
+   ],
+   "parts": [
+    [
+     4,
+     305.5,
+     536.9,
+     561,
+     665.0
+    ]
+   ],
+   "w": 1066,
+   "h": 526,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p06_latp_scatter_isotropic",
+   "kind": "text",
+   "label": "p06_latp_scatter_isotropic",
+   "page": 6,
+   "file": "txt_p06_latp_scatter_isotropic.png",
+   "caption": "LATP 굽힘 — 85.4 ↔ 104.3 GPa · 더 시험해야 한다는 유보 · \"isotropic\"",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    482.3,
+    561,
+    735.9
+   ],
+   "parts": [
+    [
+     6,
+     305.5,
+     482.3,
+     561,
+     735.9
+    ]
+   ],
+   "w": 1066,
+   "h": 1048,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p07_licgc_not_broken_tool_limit",
+   "kind": "text",
+   "label": "p07_licgc_not_broken_tool_limit",
+   "page": 7,
+   "file": "txt_p07_licgc_not_broken_tool_limit.png",
+   "caption": "LICGC 는 압축에서 깨지지 않음 · 시험기 한계 · 564.8 MPa · 5.1 %",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    166.4,
+    292.5,
+    388.6
+   ],
+   "parts": [
+    [
+     7,
+     36.5,
+     166.4,
+     292.5,
+     388.6
+    ]
+   ],
+   "w": 1067,
+   "h": 917,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p07_bending_16_times_compression",
+   "kind": "text",
+   "label": "p07_bending_16_times_compression",
+   "page": 7,
+   "file": "txt_p07_bending_16_times_compression.png",
+   "caption": "굽힘 계수가 압축 계수의 16 배라는 문장과 풀이 (두 조각을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    386.1,
+    292.5,
+    440.9
+   ],
+   "parts": [
+    [
+     7,
+     36.5,
+     386.1,
+     292.5,
+     440.9
+    ],
+    [
+     7,
+     305.5,
+     51.3,
+     561,
+     127.1
+    ]
+   ],
+   "w": 1067,
+   "h": 538,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p07_lagp_first_plate_failure",
+   "kind": "text",
+   "label": "p07_lagp_first_plate_failure",
+   "page": 7,
+   "file": "txt_p07_lagp_first_plate_failure.png",
+   "caption": "LAGP — 0.8 % 까지 휨 · 첫 장이 깨질 때를 최대로 잡음",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    124.5,
+    561,
+    294.4
+   ],
+   "parts": [
+    [
+     7,
+     305.5,
+     124.5,
+     561,
+     294.4
+    ]
+   ],
+   "w": 1066,
+   "h": 700,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p08_oxide_porosity_grain_size_note",
+   "kind": "text",
+   "label": "p08_oxide_porosity_grain_size_note",
+   "page": 8,
+   "file": "txt_p08_oxide_porosity_grain_size_note.png",
+   "caption": "제법 · 기공 · 결정립이 산화물 값에 영향을 줄 수 있다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    166.4,
+    292.5,
+    304.9
+   ],
+   "parts": [
+    [
+     8,
+     36.5,
+     166.4,
+     292.5,
+     304.9
+    ]
+   ],
+   "w": 1067,
+   "h": 568,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p08_sulfide_tensile_results",
+   "kind": "text",
+   "label": "p08_sulfide_tensile_results",
+   "page": 8,
+   "file": "txt_p08_sulfide_tensile_results.png",
+   "caption": "4.3.1 황화물 인장 — 두 기울기 · 꺾인 점 = 파손 · E · 강도 · 늘어남 (두 조각을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    353.5,
+    292.5,
+    387.4
+   ],
+   "parts": [
+    [
+     8,
+     36.5,
+     353.5,
+     292.5,
+     387.4
+    ],
+    [
+     8,
+     305.5,
+     51.3,
+     561,
+     284.0
+    ]
+   ],
+   "w": 1067,
+   "h": 1104,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p08_p09_sulfide_compression_results",
+   "kind": "text",
+   "label": "p08_p09_sulfide_compression_results",
+   "page": 8,
+   "file": "txt_p08_p09_sulfide_compression_results.png",
+   "caption": "4.3.2 황화물 압축 — 계수 · 접선 계수 · 3 kN 한계 · 깨지지 않음 (두 조각을 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    305.5,
+    302.3,
+    561,
+    378.2
+   ],
+   "parts": [
+    [
+     8,
+     305.5,
+     302.3,
+     561,
+     378.2
+    ],
+    [
+     9,
+     36.5,
+     51.3,
+     292.5,
+     179.4
+    ]
+   ],
+   "w": 1067,
+   "h": 843,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p09_sulfide_summary_limits_binder",
+   "kind": "text",
+   "label": "p09_sulfide_summary_limits_binder",
+   "page": 9,
+   "file": "txt_p09_sulfide_summary_limits_binder.png",
+   "caption": "황화물 정리 — 압축 한계는 정하지 못함 · 바인더 조성을 보아야 함",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    176.8,
+    292.5,
+    346.8
+   ],
+   "parts": [
+    [
+     9,
+     36.5,
+     176.8,
+     292.5,
+     346.8
+    ]
+   ],
+   "w": 1067,
+   "h": 700,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  },
+  {
+   "key": "txt_p09_conclusion_sulfide_3kN_dendrite",
+   "kind": "text",
+   "label": "p09_conclusion_sulfide_3kN_dendrite",
+   "page": 9,
+   "file": "txt_p09_conclusion_sulfide_3kN_dendrite.png",
+   "caption": "결론 — \"handled well\" 과 3 kN 유보 · 덴드라이트에 영률을 쓴다는 말 · 상세 모델",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    669.1,
+    292.5,
+    744.9
+   ],
+   "parts": [
+    [
+     9,
+     36.5,
+     669.1,
+     292.5,
+     744.9
+    ],
+    [
+     9,
+     305.5,
+     51.3,
+     561,
+     263.1
+    ]
+   ],
+   "w": 1067,
+   "h": 1192,
+   "dpi": 300,
+   "src": "18. Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단만 손으로 자름",
+   "viewed": true,
+   "viewed_how": "잘라 낸 PNG 를 직접 열어 봄"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}
