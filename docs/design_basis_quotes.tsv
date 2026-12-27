@@ -386,6 +386,9 @@ lee2025_heckel_argyrodite_powder_densification_nanoindentation	111	| H (GPa) | *
 lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model	223	초기 94.8/83.1%, 2C 100사이클 후 78.8/57.2%(저피복 패널 57.3%)
 lee2026_mechanical_halogen_argyrodite_drycoating	83	**60 G** (G = 9.81 m s⁻²), **30 min**, **NCM : SE = 100 : 2 wt**
 lee2026_mechanical_halogen_argyrodite_drycoating	94	| AFM | **Park Systems NX-10**, **드라이룸**, 실리콘 프로브 **PPP-NCHR** |
+lee2026_mechanical_halogen_argyrodite_drycoating	96	| 나노압입 | 단결정 다이아몬드 팁 **NM-RC-SEM**, 인가하중 **60 µN**, **바이어스 5 V**, 압입 후 잔류 자국 토포그래피 스캔 → 접촉반경 c → **σ_ys = 3P/(2πc²)** (SI Note 1, Du 2001 Langmuir) |
+lee2026_mechanical_halogen_argyrodite_drycoating	127	| **E (GPa, AFM-FS)** | 8.0 | 7.6 | **18.3** | 16.5 ± 0.3 | 15.8 | Fig. 3e, Fig. S8 |
+lee2026_mechanical_halogen_argyrodite_drycoating	128	| **σ_ys (MPa, 나노압입)** | 92 | 78 | **120** | 102 ± 15 | 100 | Fig. 3e, Fig. S9 |
 lee2026_mechanical_halogen_argyrodite_drycoating	129	| **W_ad (aJ, AFM-FS)** | 194 | 180 | **316** | 298 ± 11 | 249 |
 lee2026_mechanical_halogen_argyrodite_drycoating	130	| **W_ad (J m⁻², 계산)** | 0.78 | 0.70 | **1.95** | 1.68 | 1.39 |
 lee2026_mechanical_halogen_argyrodite_drycoating	211	분율 **0.193 / 0.246 / 0.094 / 0.095 / 0.122**
