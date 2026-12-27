@@ -6925,5 +6925,12 @@
   "pdfs": [
    "43._On_elastic-plastic_normal_contact_force_models__with_and_without_adhesion.pdf"
   ]
+ },
+ "lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation": {
+  "figures": 46,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf"
+  ]
  }
 }

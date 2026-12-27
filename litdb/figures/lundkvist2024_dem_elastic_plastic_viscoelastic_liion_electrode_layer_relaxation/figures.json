@@ -1,0 +1,1234 @@
+{
+ "slug": "lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Cumulative distribution and distribution density of the particle size distribution by volume.",
+   "rotated_deg": 0,
+   "bbox": [
+    118.6,
+    520.1,
+    476.5,
+    746.7
+   ],
+   "w": 1492,
+   "h": 945,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. A SEM image displaying the polished indentation surface of the electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    118.6,
+    524.3,
+    476.5,
+    746.7
+   ],
+   "w": 1492,
+   "h": 928,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. The normalised hardness and area parameter as a function of the loading parameter Λ in the three loading regions.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    50.0,
+    499.8,
+    238.0
+   ],
+   "w": 1686,
+   "h": 784,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. The RVE of the positive electrode for the different steps in the simulation process: (I) random packing, (II) uncalendered electrode layer, (III) calendering process, (IV) in-plane mechanical loading and relaxation. Figure adapted from [36].",
+   "rotated_deg": 0,
+   "bbox": [
+    33.9,
+    407.4,
+    561.2,
+    746.3
+   ],
+   "w": 2198,
+   "h": 1413,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) Calendering pressure to calendering surface height and, (b) in-plane unloading stiffness at various strain levels for the three materials. Results show mean and standard deviation with a comparison to a reference simulation, taken from [36].",
+   "rotated_deg": 0,
+   "bbox": [
+    33.9,
+    160.9,
+    561.2,
+    746.3
+   ],
+   "w": 2198,
+   "h": 2440,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Number of particle contacts at strain levels during mechanical loading. Results show mean and standard deviation with a comparison to a reference simulation, taken from [36].",
+   "rotated_deg": 0,
+   "bbox": [
+    33.9,
+    52.5,
+    561.2,
+    338.8
+   ],
+   "w": 2198,
+   "h": 1194,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Relaxation behaviour of the layer in (a) tension and (b) compression for both sets of Prony series. Results show mean and standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.8,
+    55.1,
+    544.2,
+    657.7
+   ],
+   "w": 2057,
+   "h": 2512,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Relaxation behaviour of the layer in (a) tension and (b) compression for both sets of Prony series with stress normalisation disregarding the initial stress state. Results show mean and standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.9,
+    133.4,
+    561.2,
+    746.3
+   ],
+   "w": 2198,
+   "h": 2555,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Relaxation of layer at various strain levels in (a) tension and (b) compression. Results show mean and standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    82.6,
+    55.1,
+    512.5,
+    641.6
+   ],
+   "w": 1792,
+   "h": 2445,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 캡션을 빼거나 잘라 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 7,
+   "file": "tab_1.png",
+   "caption": "Table 1 Material properties for the active material.",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    53.4,
+    291.4,
+    120.7
+   ],
+   "w": 1427,
+   "h": 375,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 3,
+   "file": "eq_01_unloading_stiffness.png",
+   "caption": "식 1 · Oliver–Pharr 제하 강성 S 와 환산 탄성계수",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    372.7,
+    560.3,
+    396.4
+   ],
+   "w": 1424,
+   "h": 133,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 3,
+   "file": "eq_02_area_function.png",
+   "caption": "식 2 · 투영 접촉 넓이 함수 A = F(h_c)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    461.6,
+    560.3,
+    476.0
+   ],
+   "w": 1424,
+   "h": 81,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 4,
+   "file": "eq_03_reduced_modulus.png",
+   "caption": "식 3 · 환산 탄성계수 (시료 + 압자)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    68.6,
+    291.4,
+    90.6
+   ],
+   "w": 1427,
+   "h": 123,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 4,
+   "file": "eq_04_hardness.png",
+   "caption": "식 4 · 경도 H = P_max / A",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    166.9,
+    291.4,
+    188.0
+   ],
+   "w": 1427,
+   "h": 118,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 4,
+   "file": "eq_05_tabor.png",
+   "caption": "식 5 · 경도 → 항복 H = 3σ_Y",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    356.6,
+    291.4,
+    369.3
+   ],
+   "w": 1427,
+   "h": 71,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 4,
+   "file": "eq_06_normalised_hardness.png",
+   "caption": "식 6 · 정규화 경도 H̄ = F/(πa²σ_rep)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    141.5,
+    560.3,
+    166.0
+   ],
+   "w": 1424,
+   "h": 138,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 4,
+   "file": "eq_07_area_parameter.png",
+   "caption": "식 7 · 접촉 넓이 매개변수 c² = a²/(2hR)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    188.9,
+    560.3,
+    212.6
+   ],
+   "w": 1424,
+   "h": 133,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 4,
+   "file": "eq_08_loading_parameter.png",
+   "caption": "식 8 · 하중 매개변수 Λ = E a/((1−ν²)σ_rep R)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    285.5,
+    560.3,
+    309.2
+   ],
+   "w": 1424,
+   "h": 133,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 5,
+   "file": "eq_09_hbar_regions.png",
+   "caption": "식 9 · 세 구간의 H̄(Λ) · H̄_max = 3",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    245.6,
+    291.4,
+    308.3
+   ],
+   "w": 1427,
+   "h": 349,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 5,
+   "file": "eq_10_c2_regions.png",
+   "caption": "식 10 · 세 구간의 c²(Λ)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    352.8,
+    291.4,
+    386.3
+   ],
+   "w": 1427,
+   "h": 186,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 5,
+   "file": "eq_11_x_definition.png",
+   "caption": "식 11 · 식 10 의 x",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    408.3,
+    291.4,
+    431.2
+   ],
+   "w": 1427,
+   "h": 128,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 5,
+   "file": "eq_12_force_overlap_master.png",
+   "caption": "식 12 · 네 상수 거듭제곱 힘–겹침 식",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    626.0,
+    291.4,
+    652.2
+   ],
+   "w": 1427,
+   "h": 147,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 5,
+   "file": "eq_13_force_normalisation.png",
+   "caption": "식 13 · F_i 의 정규화 (σ_Y · R*)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    672.6,
+    291.4,
+    698.8
+   ],
+   "w": 1427,
+   "h": 147,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq-14",
+   "page": 6,
+   "file": "eq_14_binder_normal_force.png",
+   "caption": "식 14 · 바인더 법선 힘 — 물려받는 적분",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    118.6,
+    560.3,
+    144.8
+   ],
+   "w": 1424,
+   "h": 147,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq-15",
+   "page": 6,
+   "file": "eq_15_prony_series.png",
+   "caption": "식 15 · E(t) 의 Prony 급수",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    230.0,
+    560.3,
+    258.4
+   ],
+   "w": 1424,
+   "h": 159,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 7,
+   "file": "eq_16_binder_tangential_force.png",
+   "caption": "식 16 · 바인더 접선 힘",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    53.4,
+    560.3,
+    79.6
+   ],
+   "w": 1424,
+   "h": 147,
+   "dpi": 400,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p03_psd_measurement",
+   "page": 3,
+   "file": "txt_p03_psd_measurement.png",
+   "caption": "입도 재는 법과 x10–x99 (부피 기준)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    398.5,
+    291.4,
+    514.2
+   ],
+   "w": 1071,
+   "h": 574,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 3,
+     "bbox": [
+      34.7,
+      398.5,
+      291.4,
+      514.2
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      304.1,
+      53.4,
+      560.3,
+      75.0
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p03_sample_composition",
+   "page": 3,
+   "file": "txt_p03_sample_composition.png",
+   "caption": "압입 시료 — NMC622 86 : PVDF 7 : CB 7 wt% · 층 두께 111 µm · 이온빔 연마 단면",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    106.7,
+    560.3,
+    263.4
+   ],
+   "w": 1068,
+   "h": 654,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p03_indentation_protocol",
+   "page": 3,
+   "file": "txt_p03_indentation_protocol.png",
+   "caption": "압입 규약 — Berkovich · 깊이 200–300 nm · 20 nm/s · 10 초 유지 · 50 nm/s 제하",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    263.4,
+    560.3,
+    368.0
+   ],
+   "w": 1068,
+   "h": 437,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p04_modulus_hardness_values",
+   "page": 4,
+   "file": "txt_p04_modulus_hardness_values.png",
+   "caption": "E 47 ± 3.6 · H 7.2 ± 0.75 GPa · 10 µm 보다 큰 입자 · 넓이 재기의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    194.8,
+    291.4,
+    351.5
+   ],
+   "w": 1071,
+   "h": 654,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p04_tabor_accurate",
+   "page": 4,
+   "file": "txt_p04_tabor_accurate.png",
+   "caption": "H = 3σ_Y 가 이 물성에서도 정확하다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    376.5,
+    291.4,
+    408.3
+   ],
+   "w": 1071,
+   "h": 134,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p05_unloading_hertz",
+   "page": 5,
+   "file": "txt_p05_unloading_hertz.png",
+   "caption": "놓기는 Hertz 탄성 (앞 논문 [36] 의 방식)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    704.8,
+    291.4,
+    736.5
+   ],
+   "w": 1071,
+   "h": 221,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 5,
+     "bbox": [
+      34.7,
+      704.8,
+      291.4,
+      736.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      304.1,
+      247.3,
+      560.3,
+      268.1
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p05_framework_steps",
+   "page": 5,
+   "file": "txt_p05_framework_steps.png",
+   "caption": "입자 5000 개 · 단단한 바닥 · 세 단계 (쌓기 → 압연 → 면내 하중)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    268.1,
+    560.3,
+    498.5
+   ],
+   "w": 1068,
+   "h": 961,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p05_reference_binder_materials",
+   "page": 5,
+   "file": "txt_p05_reference_binder_materials.png",
+   "caption": "기준 계산 · 바인더 원기둥 b_t/R 0.5 · b_r/R 1.75 · E 2 GPa · 두 재료 · 네 번 되풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    498.5,
+    560.3,
+    744.1
+   ],
+   "w": 1071,
+   "h": 1115,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 5,
+     "bbox": [
+      304.1,
+      498.5,
+      560.3,
+      744.1
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      34.7,
+      53.4,
+      291.4,
+      75.0
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p06_pressure_stiffness_contacts",
+   "page": 6,
+   "file": "txt_p06_pressure_stiffness_contacts.png",
+   "caption": "새 접촉식의 압력 · 면내 강성 · 접촉 수",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    75.0,
+    291.4,
+    263.4
+   ],
+   "w": 1071,
+   "h": 786,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p06_viscoelastic_binder",
+   "page": 6,
+   "file": "txt_p06_viscoelastic_binder.png",
+   "caption": "바인더 점탄성 (소성 없음) 과 대응 원리",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    293.9,
+    291.4,
+    399.0
+   ],
+   "w": 1071,
+   "h": 699,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 6,
+     "bbox": [
+      34.7,
+      293.9,
+      291.4,
+      399.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      304.1,
+      53.4,
+      560.3,
+      115.6
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p07_damper",
+   "page": 7,
+   "file": "txt_p07_damper.png",
+   "caption": "감쇠 항 0.25 · 0.001 s 와 배수 0.75",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    84.3,
+    560.3,
+    148.7
+   ],
+   "w": 1071,
+   "h": 575,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 7,
+     "bbox": [
+      304.1,
+      84.3,
+      560.3,
+      148.7
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      34.7,
+      348.1,
+      291.4,
+      421.4
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p08_prony1_pvdf",
+   "page": 8,
+   "file": "txt_p08_prony1_pvdf.png",
+   "caption": "Prony 1 — 순수 PVDF 필름의 값",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    421.4,
+    291.4,
+    547.2
+   ],
+   "w": 1071,
+   "h": 525,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p08_relaxation_protocol",
+   "page": 8,
+   "file": "txt_p08_relaxation_protocol.png",
+   "caption": "이완 계산의 차례 · 정규화 · 쉬게 함 2×10⁵ s · 실험 1.65 % 여섯 시간",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    547.2,
+    291.4,
+    693.7
+   ],
+   "w": 1071,
+   "h": 611,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p08_time_mass_scaling",
+   "page": 8,
+   "file": "txt_p08_time_mass_scaling.png",
+   "caption": "시간 상수 10⁻² 배 · 질량 키우기",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    693.7,
+    291.4,
+    736.5
+   ],
+   "w": 1071,
+   "h": 485,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 8,
+     "bbox": [
+      34.7,
+      693.7,
+      291.4,
+      736.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      304.1,
+      348.1,
+      560.3,
+      421.4
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p08_prony1_results",
+   "page": 8,
+   "file": "txt_p08_prony1_results.png",
+   "caption": "실험 41 · 33 % ↔ Prony 1 7.8 · 8.4 %",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    421.4,
+    560.3,
+    515.4
+   ],
+   "w": 1068,
+   "h": 393,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p08_prony2_inputs",
+   "page": 8,
+   "file": "txt_p08_prony2_inputs.png",
+   "caption": "Prony 2 를 전극 실험의 평균에서 가져옴",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    515.4,
+    560.3,
+    620.5
+   ],
+   "w": 1068,
+   "h": 439,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p08_prony2_results_reservation",
+   "page": 8,
+   "file": "txt_p08_prony2_results_reservation.png",
+   "caption": "Prony 2 26 · 27 % 와 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    620.5,
+    560.3,
+    736.5
+   ],
+   "w": 1071,
+   "h": 749,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 8,
+     "bbox": [
+      304.1,
+      620.5,
+      560.3,
+      736.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      34.7,
+      667.5,
+      291.4,
+      731.0
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p09_normalisation",
+   "page": 9,
+   "file": "txt_p09_normalisation.png",
+   "caption": "정규화에 따라 인장 · 압축의 차례가 바뀜 · 남은 면내 압축 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    720.4,
+    291.4,
+    741.2
+   ],
+   "w": 1071,
+   "h": 531,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 9,
+     "bbox": [
+      34.7,
+      720.4,
+      291.4,
+      741.2
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      304.1,
+      667.5,
+      560.3,
+      741.2
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      34.7,
+      53.4,
+      291.4,
+      85.6
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p10_strain_level",
+   "page": 10,
+   "file": "txt_p10_strain_level.png",
+   "caption": "변형 크기의 영향과 저자가 든 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    85.1,
+    291.4,
+    116.5
+   ],
+   "w": 1071,
+   "h": 353,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 10,
+     "bbox": [
+      34.7,
+      85.1,
+      291.4,
+      116.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      304.1,
+      53.4,
+      560.3,
+      106.3
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p11_conclusions",
+   "page": 11,
+   "file": "txt_p11_conclusions.png",
+   "caption": "결론 두 줄",
+   "rotated_deg": 0,
+   "bbox": [
+    34.7,
+    650.5,
+    291.4,
+    725.1
+   ],
+   "w": 1071,
+   "h": 585,
+   "dpi": 300,
+   "src": "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf",
+   "stitched": [
+    {
+     "page": 11,
+     "bbox": [
+      34.7,
+      650.5,
+      291.4,
+      725.1
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      304.1,
+      650.5,
+      560.3,
+      715.8
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "모음 그림으로 키워 열어 축 · 패널 · 캡션 (식은 번호, 문단은 첫 줄과 끝 줄) 과 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}
