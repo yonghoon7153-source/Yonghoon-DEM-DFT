@@ -1,0 +1,931 @@
+{
+ "slug": "ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct",
+ "dpi": 300,
+ "maxpx": 3200,
+ "generated": "2026-12-27",
+ "sources": [
+  "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+  "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | In situ phase-contrast XCT of a Li/Li6PS5Cl/Li cell showing lithium plating-induced spallation. a, Voltage versus time for the symmetric Li/ Li6PS5Cl/Li cell cycled at 7 MPa and 1.25 mA cm−2, with a capacity of 0.5 mAh cm−2. Each colour represents half a cycle. The numbers correspond to the different stages of cycling at which XCT scans, shown in b(iii)–(viii), were collected. b, Virtual image slices taken along planes parallel to and at 5 pixels (8.15 µm) beneath each lithium electrode (positions indicated by red and blue arrows in c). The slices are as follows: slices taken at the electrodes to be plated (i) and stripped (ii), before passing a current; plated interface (iii) and stripped interface (iv), after the first half cycle; and the evolution of the first interface to be plated, after successive cycles ((v)–(viii)). Spallation cracks formed after plating are highlighted by the yellow dashed circles. Light grey discs were superimposed onto the virtual image slices to mark the position of lithium electrodes. c, (i) Cross-sectional image slice along the red dashed line in b(iii) reveals the spallations at the edge of the lithium electrode and 100 µm into the electrolyte. (ii) A magnified image from the cross-sectional image slice of the pristine cell at the position of c(iii), showing no pre-existing defects. (iii) A magnified image shows a vertical crack under spallation, indicating correlation between spallation and vertical cracking. The wave-like feature on the right-hand side of the Li electrode corresponds to the edge of the Li metal, where it contacts with the polymer insulating ring used to constrain and define the footprint of the Li electrode. d, Cross-sectional image slice taken from XCT scan of cycled Li/Li3N/Li symmetric cell, showing a spallation at the edge of the lithium electrode, and a vertical crack under the spallation.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    140,
+    518,
+    748
+   ],
+   "w": 2163,
+   "h": 3113,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 3,
+     "bbox": [
+      85,
+      140,
+      518,
+      748
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      38,
+      618,
+      557,
+      751
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 놓침 (그림은 PDF 3쪽 · 설명문은 2쪽) → 손으로 잘라 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Maximum normal 3D strain map from digital volume correlation analysis. Images from a plane parallel and adjacent to the plated electrode showing the maps of maximum normal 3D strain at each point on the plane (colour map) and displacement (arrows) of the electrolyte at different stages of cycling, obtained from DVC analysis of the in situ XCT scans.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    53,
+    557,
+    658
+   ],
+   "w": 2163,
+   "h": 2522,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | In situ phase-contrast XCT virtual cross-sections during a single plating of a Li/Li6PS5Cl/Li cell and analysis of lithium deposition in the cracks showing that cracks propagate ahead of Li. a, Virtual cross-sectional image slices of the pristine cell (i) and after 0.2 mAh cm−2 (ii), 0.4 mAh cm−2 (iii), 0.6 mAh cm−2 (iv), 0.8 mAh cm−2 (v) and 1.0 mAh cm−2 (vi) of charge passed; plated electrode at the top. b, Magnified images of the regions defined by the boxes in a(i)–(vi). c, Voltage versus charge passed showing increasing polarization and no short circuit (no sudden drop in voltage) even when the crack has propagated across the entire electrolyte. d, Measured greyscale profiles across the crack at the region indicated by the red lines in b showing the accumulation of lithium (vertical arrows) inside the spallation crack during Li plating. e, Magnified image from a(vi) showing where the greyscale values were determined for the spallation crack (red box) and different parts of the vertical crack (blue and yellow boxes) after passage of 1.0 mAh cm−2. f, Greyscale analysis showing the amount of lithium in the regions of the crack identified by the boxes after passage of 1.0 mAh cm−2. The colours in the histogram plot correspond to the colours of the boxes in e. The error bars are determined as described in the Methods. There is no lithium in the lower region of the vertical crack (yellow) even after passage of 1.0 mAh cm−2, when the crack has formed across the entire electrolyte from the plated to the stripped electrode. Current density, 1 mA cm−2; cell pressure, 1.5 MPa. The combination of a relatively low pressure and 1 mA cm−2 was employed because it was found to induce lithium penetration even in the first plating28.",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    56,
+    526,
+    655
+   ],
+   "w": 2163,
+   "h": 3068,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 5,
+     "bbox": [
+      74,
+      56,
+      526,
+      655
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      38,
+      58,
+      557,
+      189
+     ]
+    }
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구가 6쪽의 Fig. 4 를 Fig. 3 으로 자름 → 5쪽 그림과 6쪽 설명문을 다시 잘라 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | The 3D volume rendered images from the in situ XCT of cracks and deposited lithium inside the crack upon lithium plating, showing crack propagation ahead of lithium penetration. a–e, Rendering of a segment of the cell (approximately 1 × 1 × 1 mm3) after 0.2 mAh cm−2 (a), 0.4 mAh cm−2 (b), 0.6 mAh cm−2 (c), 0.8 mAh cm−2 (d) and 1.0 mAh cm−2 (e) of charge passed. In this case grey represents the empty crack and green the lithium. The location of the virtual cross-section in Fig. 3a is shown by the orange dashed line in a. The crack formed across the entire electrolyte from plated (top surface) to stripped (bottom surface) electrode before being fully filled with Li. Crack propagation ahead of Li ingress is in accord with the absence of a short circuit even when the crack reaches the stripped electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    204,
+    557,
+    531
+   ],
+   "w": 2163,
+   "h": 1363,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Diffraction mapping showing distribution of lithium dendrites preferentially at the electrode edges and their association with the spallation cracks. Data collected on the Li/Li6PS5Cl/Li cell cycled at 1.5 mA cm−2 and a capacity of 1 mAh cm−2 at 7 MPa pressure for five cycles until a short circuit occurred. a, Schematic of X-ray diffraction mapping employing a 40 × 40 grid, with each grid segment being 100 × 100 µm2 and no overlap. b, X-ray diffraction data collected at the edge (i) and the centre (ii) of the electrode. A yellow diamond identifies the lithium {110} peak, which is strong at the electrode edge (from grid segment shown in red in a) and not detectable at the centre (grid segment shown in blue in a). c, Diffraction intensity of lithium {110} peak plotted at each grid position revealing the distribution of lithium dendrites. The dashed black circle marks the position ",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    54,
+    557,
+    529
+   ],
+   "w": 2163,
+   "h": 1980,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 | Slices and volume rendered image from in situ XCT revealing the correlation between spallation and pre-existing pores inside the electrolyte. a, Spallation imaged by XCT parallel and adjacent to the plated electrode (i), and two virtual cross-sectional views ((ii) and (iii)). b, The spalled electrolyte is segmented out, rendered and shown in grey, with the pores present in the pristine electrolyte within the cracking region shown in purple.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    53,
+    557,
+    238
+   ],
+   "w": 2163,
+   "h": 772,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. Powder X-ray diffraction pattern of Li6PS5Cl: after sintering at 300 °C. 1",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    345,
+    530,
+    668
+   ],
+   "w": 1926,
+   "h": 1347,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. The impedance of the cell measured at pristine, and after the 1st, 2nd, 3rd, 4th, and 5th plating of the initially plated electrode. The impedance increases significantly after 1st plating due to void formation at the initially stripped electrode; and decreases gradually in the subsequent cycles as the number of spallations increases, until reaching a steady state after the 4th plating.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    155,
+    530,
+    624
+   ],
+   "w": 1926,
+   "h": 1955,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Virtual cross-sectional image slice from ex-situ X-ray CT on a cycled Na/Na- beta’’-Alumina/Na symmetric cell. It clearly reveals a piece of electrolyte (cone-shaped piece) completely spalled out from the bulk electrolyte, and a transverse crack propagation underneath the spallation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    148,
+    532,
+    424
+   ],
+   "w": 1934,
+   "h": 1151,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Virtual cross-sectional image slice from ex-situ XCT scan of a cycled Li/Li3N/Li symmetric cell. A spallation and associated transverse crack propagation were observed at the edge of the lithium electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    148,
+    530,
+    436
+   ],
+   "w": 1926,
+   "h": 1201,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. In-situ X-ray CT virtual cross-setions from a different region during a single plating of a Li/Li6PS5Cl/Li cell showing the early stages of spallation formation. Virtual cross-sectional image slices of (i) the pristine cell and after (ii) 0.185 mAh cm-2, (iii) 0.370 mAh cm-2 of charge passed.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    344
+   ],
+   "w": 1926,
+   "h": 1143,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. SEM cross-section showing spallation within Li6PS5Cl electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    450
+   ],
+   "w": 1926,
+   "h": 1584,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. Continuous grayscale line profile of lithium from inside the vertical crack to inside the spallation crack, showing an increase in the average attenuation coefficient when moving towards the plated electrode. a. magnified virtual cross-sectional image slice of the cell, after 1.0 mAh cm-2 of charge passed. The position and direction of the grayscale line profile are shown (red arrows). b. measured grayscale profile of lithium inside the crack along the red arrows (red curve), linear fitting of the grayscale profile (blue dashed line), showing the average attenuation coefficient increases vertically towards the plated electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    431
+   ],
+   "w": 1926,
+   "h": 1505,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. Current density contour plots for a symmetric Li/Li6PS5Cl/Li cell with a lithium electrode diameter 2 mm, electrolyte diameter 5 mm, and thickness 1 mm, representing our practical cell dimensions. A void is introduced to the Li/Li6PS5Cl interface at the centre of electrode to simulate the effect of poor local contact on current flux distribution. a. current density distribution inside the electrolyte viewed perpendicular to the Li/Li6PS5Cl interface. b. current density distribution viewed in cross-section. c. distribution of electric field lines with the plated electrode shown at the bottom and stripped electrode at the top. d. current density distribution inside the electrolyte around the void at the Li/Li6PS5Cl interface viewed perpendicular to the interface. e. current density distribution viewed in cross-",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    76,
+    530,
+    764
+   ],
+   "w": 1926,
+   "h": 3022,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 9,
+     "bbox": [
+      68,
+      76,
+      530,
+      764
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      68,
+      72,
+      530,
+      103
+     ]
+    }
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 설명문 끝 줄까지 넣어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1121_claim",
+   "kind": "text",
+   "label": "p1121_claim",
+   "page": 1,
+   "file": "txt_p1121_claim.png",
+   "caption": "결론 요약: 균열 앞끝이 Li 보다 앞서고 Li 는 균열 끝에 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    485.3,
+    558,
+    642.5
+   ],
+   "w": 1078,
+   "h": 657,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1122_polarization_impedance",
+   "kind": "text",
+   "label": "p1122_polarization_impedance",
+   "page": 2,
+   "file": "txt_p1122_polarization_impedance.png",
+   "caption": "분극과 임피던스가 준다 → Li 가 균열에 들어간다는 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    390.8,
+    297.5,
+    516.5
+   ],
+   "w": 1082,
+   "h": 525,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1122_other_electrolytes_20um",
+   "kind": "text",
+   "label": "p1122_other_electrolytes_20um",
+   "page": 2,
+   "file": "txt_p1122_other_electrolytes_20um.png",
+   "caption": "Li₃N · Na-β″-알루미나에서도 보임 · 겉에서 ~20 µm 아래에서 시작",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    149.3,
+    558,
+    359.0
+   ],
+   "w": 1078,
+   "h": 875,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1124_crack_sequence",
+   "kind": "text",
+   "label": "p1124_crack_sequence",
+   "page": 4,
+   "file": "txt_p1124_crack_sequence.png",
+   "caption": "전하량마다 균열이 자라는 순서 (0.2 · 0.4 · 0.8 mAh/cm²)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    674.3,
+    297.5,
+    747.5
+   ],
+   "w": 1082,
+   "h": 622,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 4,
+     "bbox": [
+      38,
+      674.3,
+      297.5,
+      747.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      299.5,
+      674.3,
+      558,
+      747.5
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1125_greyscale_logic",
+   "kind": "text",
+   "label": "p1125_greyscale_logic",
+   "page": 5,
+   "file": "txt_p1125_greyscale_logic.png",
+   "caption": "단락이 없음과 회색값을 Li 로 읽는 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    663.8,
+    297.5,
+    747.5
+   ],
+   "w": 1082,
+   "h": 710,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 5,
+     "bbox": [
+      38,
+      663.8,
+      297.5,
+      747.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      299.5,
+      663.8,
+      558,
+      747.5
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1126_li_only_at_top",
+   "kind": "text",
+   "label": "p1126_li_only_at_top",
+   "page": 6,
+   "file": "txt_p1126_li_only_at_top.png",
+   "caption": "1.0 mAh/cm² 에서 Li 는 횡단 균열의 위쪽에만 · 뒤에서 민다",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    548.3,
+    297.5,
+    747.5
+   ],
+   "w": 1082,
+   "h": 1103,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 6,
+     "bbox": [
+      38,
+      548.3,
+      297.5,
+      747.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      299.5,
+      548.3,
+      558,
+      611.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1126_3d_li_by_charge",
+   "kind": "text",
+   "label": "p1126_3d_li_by_charge",
+   "page": 6,
+   "file": "txt_p1126_3d_li_by_charge.png",
+   "caption": "3D 그림: 0.2 · 0.4 · 0.6 mAh/cm² 에서 저자가 적은 Li 의 자리 (0.4 에는 균열 위쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    611.3,
+    558,
+    747.5
+   ],
+   "w": 1082,
+   "h": 799,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "stacked_from": [
+    {
+     "page": 6,
+     "bbox": [
+      299.5,
+      611.3,
+      558,
+      747.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      38,
+      548.3,
+      297.5,
+      590.1
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      38,
+      590.1,
+      204.0,
+      600.5
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1127_contrary_to_models",
+   "kind": "text",
+   "label": "p1127_contrary_to_models",
+   "page": 7,
+   "file": "txt_p1127_contrary_to_models.png",
+   "caption": "Li 는 균열 뒤쪽에 갇혀 있다 · 대부분의 모형 예측과 다르다",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    548.3,
+    297.5,
+    674.0
+   ],
+   "w": 1082,
+   "h": 525,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1128_long_dendrite",
+   "kind": "text",
+   "label": "p1128_long_dendrite",
+   "page": 8,
+   "file": "txt_p1128_long_dendrite.png",
+   "caption": "덴드라이트는 가장자리에 많고 긴 것 하나가 단락을 냈다고 읽음",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    252.2,
+    297.5,
+    304.5
+   ],
+   "w": 1082,
+   "h": 219,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1128_dendrite_spallation_link",
+   "kind": "text",
+   "label": "p1128_dendrite_spallation_link",
+   "page": 8,
+   "file": "txt_p1128_dendrite_spallation_link.png",
+   "caption": "멀리 자란 덴드라이트는 모두 쪼개짐과 이어져 있다 · 가장자리와 보이드",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    304.7,
+    297.5,
+    610.3
+   ],
+   "w": 1082,
+   "h": 1274,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1128_porosity",
+   "kind": "text",
+   "label": "p1128_porosity",
+   "page": 8,
+   "file": "txt_p1128_porosity.png",
+   "caption": "기공 4.12 % ↔ 1.55 % 와 뺀 작은 기공",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    254.3,
+    558,
+    390.5
+   ],
+   "w": 1078,
+   "h": 569,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p1128_conclusion",
+   "kind": "text",
+   "label": "p1128_conclusion",
+   "page": 8,
+   "file": "txt_p1128_conclusion.png",
+   "caption": "결론 문단: 응력 해소 · 기공 길 · 가장자리 · 보강 제안",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    390.8,
+    558,
+    663.5
+   ],
+   "w": 1078,
+   "h": 1137,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_synthesis",
+   "kind": "text",
+   "label": "p10_synthesis",
+   "page": 10,
+   "file": "txt_p10_synthesis.png",
+   "caption": "합성: 1 t · 600 °C · 갈아서 다시 1 t · 300 °C 15 분",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    65.0,
+    297.5,
+    177.5
+   ],
+   "w": 1082,
+   "h": 470,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_cell_assembly",
+   "kind": "text",
+   "label": "p10_cell_assembly",
+   "page": 10,
+   "file": "txt_p10_cell_assembly.png",
+   "caption": "셀 조립: Li 50 µm 두께 · 지름 2 mm · 고분자 고리",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    220.2,
+    297.5,
+    289.2
+   ],
+   "w": 1082,
+   "h": 288,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_xct_conditions",
+   "kind": "text",
+   "label": "p10_xct_conditions",
+   "page": 10,
+   "file": "txt_p10_xct_conditions.png",
+   "caption": "in situ CT 조건: 35 keV · 1.63 µm · 4.2 × 3.5 mm² · 멈추고 찍음",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    349.3,
+    297.5,
+    487.9
+   ],
+   "w": 1082,
+   "h": 578,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_diffraction_conditions",
+   "kind": "text",
+   "label": "p10_diffraction_conditions",
+   "page": 10,
+   "file": "txt_p10_diffraction_conditions.png",
+   "caption": "회절 지도 조건: 54 keV · 100 × 100 µm² · 40 × 40",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    495.5,
+    297.5,
+    608.0
+   ],
+   "w": 1082,
+   "h": 470,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_greyscale_method",
+   "kind": "text",
+   "label": "p10_greyscale_method",
+   "page": 10,
+   "file": "txt_p10_greyscale_method.png",
+   "caption": "회색값은 7 화소보다 넓은 곳만 · 15 화소 줄 평균",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    616.6,
+    297.5,
+    703.0
+   ],
+   "w": 1082,
+   "h": 360,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_pore_density_method",
+   "kind": "text",
+   "label": "p10_pore_density_method",
+   "page": 10,
+   "file": "txt_p10_pore_density_method.png",
+   "caption": "기공 두 값의 정의와 분모",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    80.6,
+    558,
+    167.0
+   ],
+   "w": 1078,
+   "h": 361,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_exsitu_xct",
+   "kind": "text",
+   "label": "p10_exsitu_xct",
+   "page": 10,
+   "file": "txt_p10_exsitu_xct.png",
+   "caption": "사후 CT 조건: Na-β″-알루미나 4.67 µm · Li₃N 3.85 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    176.3,
+    558,
+    263.7
+   ],
+   "w": 1078,
+   "h": 365,
+   "dpi": 300,
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp10_current_fe",
+   "kind": "text",
+   "label": "sp10_current_fe",
+   "page": 10,
+   "file": "txt_sp10_current_fe.png",
+   "caption": "전류 분포 유한요소: 라플라스 · 가장자리 3 배 넘음 · 100 µm · 보이드 5 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    124.7,
+    532,
+    656.7
+   ],
+   "w": 1942,
+   "h": 2218,
+   "dpi": 300,
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문 인쇄 쪽 = 1120 + PDF 쪽 · 1–9쪽 · 10쪽 방법은 인쇄 번호 없음 · SI 는 PDF 쪽). f<N> · fS<N> 그림 · x_… 근거 문단. 번호 붙은 식과 표는 원문에 없다.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 167,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금 (벡터 · 래스터) 으로 맞춰 읽음. 되살려 본 것: 반주기 끝 시각 1,383 s (0.5 mAh/cm² ÷ 1.25 mA/cm² = 1,440 s) · Li {110} 2θ 5.29° (54 keV 에서 셈한 5.30°) · Fig. S7b 직선 맞춤."
+ }
+}

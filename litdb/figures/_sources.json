@@ -6961,5 +6961,13 @@
   "pdfs": [
    "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf"
   ]
+ },
+ "ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct": {
+  "figures": 34,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "49._Sup_Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf",
+   "49._Visualizing_plating-induced_cracking_in_lithium-anode_solid-electrolyte_cells.pdf"
+  ]
  }
 }
