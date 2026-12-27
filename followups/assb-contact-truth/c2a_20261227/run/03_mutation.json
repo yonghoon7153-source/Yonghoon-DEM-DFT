@@ -1,0 +1,74 @@
+[
+ {
+  "i": 0,
+  "name": "옛 규칙으로 되돌림 (두 배제 모두)",
+  "status": "잡힘",
+  "tail": "1 failed in 1.38s"
+ },
+ {
+  "i": 1,
+  "name": "순수 j0 truth 에서 자기 가설을 봄",
+  "status": "잡힘",
+  "tail": "1 failed in 1.36s"
+ },
+ {
+  "i": 2,
+  "name": "순수 면적 truth 에서 자기 가설을 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed in 1.36s"
+ },
+ {
+  "i": 3,
+  "name": "섞인 truth 에서 Λ_A 를 빠뜨림",
+  "status": "잡힘",
+  "tail": "1 failed, 3 passed in 1.34s"
+ },
+ {
+  "i": 4,
+  "name": "섞인 truth 에서 Λ_K 를 빠뜨림",
+  "status": "잡힘",
+  "tail": "1 failed, 2 passed in 1.35s"
+ },
+ {
+  "i": 5,
+  "name": "섞인 truth 에서 둘 다 뒤집혀야 실패",
+  "status": "잡힘",
+  "tail": "1 failed, 2 passed in 1.39s"
+ },
+ {
+  "i": 6,
+  "name": "배제를 아예 보지 않음",
+  "status": "잡힘",
+  "tail": "1 failed in 1.37s"
+ },
+ {
+  "i": 7,
+  "name": "치우침을 부호 있는 값으로",
+  "status": "잡힘",
+  "tail": "1 failed, 4 passed in 1.36s"
+ },
+ {
+  "i": 8,
+  "name": "치우침을 보지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 4 passed in 1.36s"
+ },
+ {
+  "i": 9,
+  "name": "뒤집힘 표시를 쓰는 배제로만 줄임 (자기 가설의 '격자 몫' 이 사라짐)",
+  "status": "잡힘",
+  "tail": "1 failed in 1.35s"
+ },
+ {
+  "i": 10,
+  "name": "단계가 새 함수를 쓰지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 8 passed in 1.70s"
+ },
+ {
+  "i": 11,
+  "name": "규칙이 없는 truth 를 조용히 받음",
+  "status": "잡힘",
+  "tail": "1 failed, 7 passed in 1.36s"
+ }
+]

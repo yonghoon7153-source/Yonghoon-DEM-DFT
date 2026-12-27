@@ -1,0 +1,32 @@
+2026-12-27T05:46:47Z
+# 규칙 고정 3 — S11 (a)′ 의 둘째 조건 하나만 바뀜 (설계서 §12-8). 시험 9 통과 (01_red 9 실패 → 02_green) · 변이 12 / 12 (03_mutation) · 옛 시험 81 통과 (02b_old_tests) · 푼 묶음 834 파일 sha 같음 (04_bundles_check). 적합 · 판정 코드는 규칙 고정 2c 의 파일 그대로다.
+b8b46453cf9ec997aa7c66af2be4d82c5a80cbb45aba2be4629d5e99ff2f171a  followups/assb-contact-truth/DESIGN_C2_v1.md
+d970b75144b0d3dbb309b5f55a4d636784bb33b3f36615d05d7f7a6badd1f76e  followups/assb-contact-truth/c2a_20261227/c2a_judge3.py
+6e36108b43519c71fb0d57aa42b5ca20b24fdcb26df33f37fc5e42fef4c11ed8  followups/assb-contact-truth/c2a_20261227/test_c2a3.py
+12c2d72df6b0c664596181be17e5cf1e714f6eb2b5d5c8a206227f29b6adac2b  followups/assb-contact-truth/c2a_20261227/mutate_c2a3.py
+12ddbf42bce3872516cb1c486c830bae513f5489e2cf21fd8d0b03967af1bf72  followups/assb-contact-truth/c2a_20261227/c2a_run4.sh
+33b028dbc0217bfbaab28798c0ded88fe29522f3d024ced3d451657c1e827fd1  followups/assb-contact-truth/c2a_20261227/c2a_run5.sh
+2ce4acd5b8eeb6c37c0edb3bd9707fc30de5b8efdc063c1b9c423883b4c1754d  followups/assb-contact-truth/c2a_20261224/c2_knobs.py
+720042b26bcc30276b4fcbf8671e9407dda2cad5a0e2c8233fd089417fccd58c  followups/assb-contact-truth/c2a_20261224/c2a_nodes.py
+18cb326fc265f4b9aef978a168031c440d75f593809a9423d64380a0eb929854  followups/assb-contact-truth/c2a_20261224/c2a_fit.py
+01385c4ea82b295ff9f84f512559fda3d39400d95c30ea0befc518742235e2bf  followups/assb-contact-truth/c2a_20261224/c2a_judge.py
+47ace6f100f81ea3520bd548bd5975246bf8b33f4655da47c5ae46e9926989e5  followups/assb-contact-truth/c2a_20261224/test_c2a.py
+83b0b33cc96eb5c736fdd54543e2dad07c110c9ff45190136738094ceac8e9db  followups/assb-contact-truth/c2a_20261224/c2a_cells.sh
+bc00446e014d6604b34cf4c0671b121ef0f44e63c5a5aa2bb6607675f6627c42  followups/assb-contact-truth/c2a_20261224/c2a_crosscheck.py
+477d758bc9d4a50b9e3ba0eb8811016eb0c06986a73811b724e75bcf4d77ae92  followups/assb-contact-truth/c2a_20261224/LARGE_OUTPUTS_SHA256.txt
+b9b9b7d21721ce4bb8e5879a789a31c204aa84ea97e198901ecde00eb3898f88  followups/assb-contact-truth/c2_20261224/c2_width.py
+8b081311d8db4e083001d8f6fe6e50b66bb23b67ab3bce7c453395ab7a8671e4  followups/assb-contact-truth/c1_20261124/c1_truth.py
+4020ae899976181b031de66889170bf9fdc7d8da59cd9755d3578a05fdd61bf9  followups/assb-contact-truth/c1_20261124/c1_observe.py
+2bd4aabbcd1c316abd5686d44a64e5d31445123ef4e546354ce644f07aae9e82  followups/assb-contact-truth/c1_20261124/c1_grid.py
+6a578df5e4b0aaa685e4a2b3d130183bb7524ae8e3933a200a8301a4963d1169  followups/assb-contact-truth/c1_20261124/c1_analyze.py
+a21d15677bad3e403208d1d246385596e03275a474a03619c783b6da025ea821  followups/assb-contact-truth/c1_20261124/c1_memguard.py
+533bc84aa9ed97de16061814143fccb8ac076ee1b2f555206b80a7245e98ca00  followups/assb-contact-truth/c1_20261124/run_step.sh
+17f70b60524e882742bafd3a1f49d47aae2b813a321bbb0a1d4a02564397d4b4  followups/assb-contact-truth/c1_20261124/spikes6/s6_registered.json
+e4e3b578966a7717165062aca1b6ceecf4d7130180084319ca85860bff45cbd8  followups/assb-contact-truth/c1_20261124/run6_tables/c1a_verdicts.csv
+2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68  pip_freeze.txt
+# --- 규칙 고정 3 의 읽기 (②(a) 와 본 적합을 보기 전에 적는다) ---
+# a  규칙 고정 2 의 읽기 16 개 (c2a_20261224/run/09_rules_fixed.txt) 를 그대로 쓴다. 3 번만 §12-8 의 글로 바뀐다. 4 번 ('격자 몫' 의 자리) 은 판정 관측 (Δt 0.1 ms · σ_V 0.1 mV) 에도 똑같이 적용한다 — 거기서 자기 가설이 뒤집힌 펄스 종류도 조건에 든다.
+# b  이번 S11 의 통과는 새 증거로 세지 않는다. 옛 표 (c2a_20261224/tables/s11.csv) 와 값이 같은지만 본다 (같은 묶음 · 같은 코드이므로 같아야 한다).
+# c  ②(a) 에서 어긋나면 멈춘다. 본 적합의 값을 보지 않는다.
+# d  본 적합의 표를 본 뒤에는 이 규칙들을 다시 고치지 않는다. 고쳐야 할 까닭이 나오면 적고 멈춘다.
+# e  이 시각까지 본 것: 2026-12-24 의 S10 · S11 표뿐이다. ②(a) · 본 적합 · 다중 시작 · 판정 · M2 · M1 의 수치는 하나도 없다.

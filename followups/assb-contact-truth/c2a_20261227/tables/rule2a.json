@@ -1,0 +1,10 @@
+{
+ "pass": true,
+ "n": 2160,
+ "n_fail": 0,
+ "max_abs_ds_finest": 0.0,
+ "max_abs_dw_finest": 2.4424906541753444e-15,
+ "max_chi2_min": 8.489575603309982e-22,
+ "max_chi2_true_minus_min": 0.0,
+ "fails": []
+}

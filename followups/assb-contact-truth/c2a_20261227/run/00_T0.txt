@@ -1,0 +1,12 @@
+T0 (C2a 이어가기): 2026-12-27T05:43:50Z  (새 폴더의 코드 첫 줄을 쓰기 직전 · 작성 시간 포함 · 상한 T0 + 4 h)
+승인: DESIGN_C2_v1.md §12-8 (S11 (a)′ 의 둘째 조건 정정 · 커밋 e72144cf) · 나머지 규칙과 읽기는 §2-8 · §6 · §12-5 · §12-6 과 c2a_20261224/run/09_rules_fixed.txt
+repo_head: e72144cfe28e979896b3f8fae8a35bdaef4ae48b
+repo_dirty: 1
+design_sha256: b8b46453cf9ec997aa7c66af2be4d82c5a80cbb45aba2be4629d5e99ff2f171a
+copy_base: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+copy_dirty: 0
+diff e9b1d29..HEAD degradation-degeneracy lines: 0
+disk_free: 54849708032
+mem_total_kB: 16473216
+nproc: 4  (nproc 은 OMP_NUM_THREADS=1 을 따라 1 로 나와서 --all 로 적음)
+loadavg: 0.10 0.07 0.02

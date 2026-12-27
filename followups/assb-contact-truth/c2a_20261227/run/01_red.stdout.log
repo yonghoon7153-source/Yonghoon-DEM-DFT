@@ -1,0 +1,202 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+__ test_pure_truth_is_judged_on_the_opposite_hypothesis_only[0.0-lam_K-lam_A] __
+
+s = 0.0, own = 'lam_K', opposite = 'lam_A'
+
+    @pytest.mark.parametrize("s, own, opposite", [(0.0, "lam_K", "lam_A"), (1.0, "lam_A", "lam_K")])
+    def test_pure_truth_is_judged_on_the_opposite_hypothesis_only(s, own, opposite):
+>       r = _cmp(s, **{own: 3.85})                                                                  # 참인 가설이 새로 배제됨 → 통과 · 뒤집힘은 남는다 (문장의 '격자 몫')
+            ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 0.0, k = {'lam_K': 3.85}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+__ test_pure_truth_is_judged_on_the_opposite_hypothesis_only[1.0-lam_A-lam_K] __
+
+s = 1.0, own = 'lam_A', opposite = 'lam_K'
+
+    @pytest.mark.parametrize("s, own, opposite", [(0.0, "lam_K", "lam_A"), (1.0, "lam_A", "lam_K")])
+    def test_pure_truth_is_judged_on_the_opposite_hypothesis_only(s, own, opposite):
+>       r = _cmp(s, **{own: 3.85})                                                                  # 참인 가설이 새로 배제됨 → 통과 · 뒤집힘은 남는다 (문장의 '격자 몫')
+            ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 1.0, k = {'lam_A': 3.85}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+___________________ test_mixed_truth_still_needs_both[lam_K] ___________________
+
+which = 'lam_K'
+
+    @pytest.mark.parametrize("which", ["lam_K", "lam_A"])
+    def test_mixed_truth_still_needs_both(which):
+>       r = _cmp(0.5, **{which: 3.84})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 0.5, k = {'lam_K': 3.84}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+___________________ test_mixed_truth_still_needs_both[lam_A] ___________________
+
+which = 'lam_A'
+
+    @pytest.mark.parametrize("which", ["lam_K", "lam_A"])
+    def test_mixed_truth_still_needs_both(which):
+>       r = _cmp(0.5, **{which: 3.84})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 0.5, k = {'lam_A': 3.84}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+_________ test_bias_limit_is_unchanged_and_chi2_is_only_recorded[0.0] __________
+
+s = 0.0
+
+    @pytest.mark.parametrize("s", [0.0, 0.5, 1.0])
+    def test_bias_limit_is_unchanged_and_chi2_is_only_recorded(s):
+>       assert _cmp(s, s_hat=s + 0.02)["pass"] and _cmp(s, s_hat=s - 0.02)["pass"]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 0.0, k = {'s_hat': 0.02}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+_________ test_bias_limit_is_unchanged_and_chi2_is_only_recorded[0.5] __________
+
+s = 0.5
+
+    @pytest.mark.parametrize("s", [0.0, 0.5, 1.0])
+    def test_bias_limit_is_unchanged_and_chi2_is_only_recorded(s):
+>       assert _cmp(s, s_hat=s + 0.02)["pass"] and _cmp(s, s_hat=s - 0.02)["pass"]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 0.5, k = {'s_hat': 0.52}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+_________ test_bias_limit_is_unchanged_and_chi2_is_only_recorded[1.0] __________
+
+s = 1.0
+
+    @pytest.mark.parametrize("s", [0.0, 0.5, 1.0])
+    def test_bias_limit_is_unchanged_and_chi2_is_only_recorded(s):
+>       assert _cmp(s, s_hat=s + 0.02)["pass"] and _cmp(s, s_hat=s - 0.02)["pass"]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 1.0, k = {'s_hat': 1.02}
+
+    def _cmp(s, **k):
+>       return S.s11_compare(s, dict(STD[s], s_hat=s, chi2_min=0.0), dict(dict(STD[s], s_hat=s, chi2_min=0.0), **k))
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:37: AttributeError
+____________________ test_a_truth_without_a_rule_is_refused ____________________
+
+    def test_a_truth_without_a_rule_is_refused():
+        with pytest.raises(KeyError):
+>           S.s11_compare(0.375, dict(STD[0.5], s_hat=0.375, chi2_min=0.0), dict(STD[0.5], s_hat=0.375, chi2_min=0.0))
+            ^^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 's11_compare'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:67: AttributeError
+_______________ test_the_s11_step_really_uses_the_narrowed_rule ________________
+
+tmp_path = PosixPath('/tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/tmp/pytest-of-root/pytest-0/test_the_s11_step_really_uses_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd984777650>
+
+    def test_the_s11_step_really_uses_the_narrowed_rule(tmp_path, monkeypatch):
+        """단계 전체 (main → run_s11 → 종료 코드 · json · 문장 조건) — 순수 truth 의 자기 가설이 뒤집힌 줄은 멈춤이 아니라 그 관측의 '격자 몫' 이다."""
+        (tmp_path / "n" / "fine").mkdir(parents=True)
+        for v in N.FINE:
+            for t in N.FINE_TRUTHS:
+                np.savez(tmp_path / "n" / "fine" / f"{v}_{t}.npz", V=np.zeros((12, 3)))
+        monkeypatch.setattr(J, "s11_compare", J.s11_compare)                                        # 끝나면 원래 함수로 되돌린다
+        monkeypatch.setattr(F, "load_group", lambda out, sh, wa, grid: {"shape": sh, "Wa": wa, "truth": {t: None for t in K.TRUTHS}})
+    
+        def go(truth, field, value):
+            def change(r):
+                if (r["name"], r["pulse"], r["panel"], r["dt"], r["sigma"]) == (f"a/{truth}", 5, "N2", 1e-4, 1e-4):
+                    r[field] = value
+            monkeypatch.setattr(F, "noise_free", _fake_noise_free(change))
+            rc = S.main(["s11", "--nodes", str(tmp_path / "n"), "--fit", str(tmp_path / "f"), "--tables", str(tmp_path / "t"), "--grid", "uw"])
+            return rc, json.loads((tmp_path / "t" / "s11.json").read_text()), J.grid_conditions(json.loads((tmp_path / "f" / "s11_rows.json").read_text()))
+        for truth, field in (("s1", "lam_A"), ("s0", "lam_K")):                                     # 자기 가설
+>           rc, j, cond = go(truth, field, 4.0)
+                          ^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+truth = 's1', field = 'lam_A', value = 4.0
+
+    def go(truth, field, value):
+        def change(r):
+            if (r["name"], r["pulse"], r["panel"], r["dt"], r["sigma"]) == (f"a/{truth}", 5, "N2", 1e-4, 1e-4):
+                r[field] = value
+        monkeypatch.setattr(F, "noise_free", _fake_noise_free(change))
+>       rc = S.main(["s11", "--nodes", str(tmp_path / "n"), "--fit", str(tmp_path / "f"), "--tables", str(tmp_path / "t"), "--grid", "uw"])
+             ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'main'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py:98: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_pure_truth_is_judged_on_the_opposite_hypothesis_only[0.0-lam_K-lam_A]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_pure_truth_is_judged_on_the_opposite_hypothesis_only[1.0-lam_A-lam_K]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_mixed_truth_still_needs_both[lam_K]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_mixed_truth_still_needs_both[lam_A]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_bias_limit_is_unchanged_and_chi2_is_only_recorded[0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_bias_limit_is_unchanged_and_chi2_is_only_recorded[0.5]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_bias_limit_is_unchanged_and_chi2_is_only_recorded[1.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_a_truth_without_a_rule_is_refused
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/test_c2a3.py::test_the_s11_step_really_uses_the_narrowed_rule
+9 failed in 6.50s

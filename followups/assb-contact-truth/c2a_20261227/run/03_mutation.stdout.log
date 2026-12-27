@@ -1,0 +1,13 @@
+0 잡힘 옛 규칙으로 되돌림 (두 배제 모두) | 1 failed in 1.38s
+1 잡힘 순수 j0 truth 에서 자기 가설을 봄 | 1 failed in 1.36s
+2 잡힘 순수 면적 truth 에서 자기 가설을 봄 | 1 failed, 1 passed in 1.36s
+3 잡힘 섞인 truth 에서 Λ_A 를 빠뜨림 | 1 failed, 3 passed in 1.34s
+4 잡힘 섞인 truth 에서 Λ_K 를 빠뜨림 | 1 failed, 2 passed in 1.35s
+5 잡힘 섞인 truth 에서 둘 다 뒤집혀야 실패 | 1 failed, 2 passed in 1.39s
+6 잡힘 배제를 아예 보지 않음 | 1 failed in 1.37s
+7 잡힘 치우침을 부호 있는 값으로 | 1 failed, 4 passed in 1.36s
+8 잡힘 치우침을 보지 않음 | 1 failed, 4 passed in 1.36s
+9 잡힘 뒤집힘 표시를 쓰는 배제로만 줄임 (자기 가설의 '격자 몫' 이 사라짐) | 1 failed in 1.35s
+10 잡힘 단계가 새 함수를 쓰지 않음 | 1 failed, 8 passed in 1.70s
+11 잡힘 규칙이 없는 truth 를 조용히 받음 | 1 failed, 7 passed in 1.36s
+변이 12 개 가운데 12 개 잡힘

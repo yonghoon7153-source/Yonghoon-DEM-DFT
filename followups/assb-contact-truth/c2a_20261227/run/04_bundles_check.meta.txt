@@ -1,0 +1,12 @@
+argv: python3 -I -B /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/check_bundles.py /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/LARGE_OUTPUTS_SHA256.txt
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-27T05:45:01Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: e72144cfe28e979896b3f8fae8a35bdaef4ae48b
+copy_dirty: 0
+disk_free_start: 54848335872
+end_utc: 2026-12-27T05:45:48Z
+rc: 0
+elapsed_s: 46.59
+disk_free_end: 54597861376
+mem_peak_B: 18350080

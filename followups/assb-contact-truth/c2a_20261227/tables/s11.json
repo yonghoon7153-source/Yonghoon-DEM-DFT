@@ -1,0 +1,15 @@
+{
+ "pass": true,
+ "n_judged": 108,
+ "n_fail": 0,
+ "max_abs_bias": 0.0032189840300990667,
+ "bias_limit": 0.02,
+ "n_flip_opposite": 0,
+ "n_flip_own": 35,
+ "max_chi2_min_a": 554.7569930460097,
+ "max_chi2_min_b": 2894.2139505809696,
+ "max_abs_bias_b": 0.012461898753592578,
+ "fails": [],
+ "n_flip_other_obs_a": 18,
+ "n_flip_b": 66
+}
