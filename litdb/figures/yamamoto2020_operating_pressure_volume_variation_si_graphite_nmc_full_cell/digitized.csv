@@ -1,0 +1,292 @@
+figure,series,x_name,x,y_name,y,unit,note
+S4,r-LPS pellet 80 mg,P_MPa,24.5,R_over_m,4.39,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,33.2,R_over_m,3.29,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,42.0,R_over_m,2.69,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,50.7,R_over_m,2.4,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,56.4,R_over_m,2.06,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,63.2,R_over_m,1.95,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,70.1,R_over_m,1.91,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,72.1,R_over_m,1.89,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,74.9,R_over_m,1.91,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,77.7,R_over_m,1.88,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,80.4,R_over_m,1.86,ohm/mg,marker centre; +-0.02; +-0.2 MPa
+S4,r-LPS pellet 80 mg,P_MPa,330,R_over_m,1.9,ohm/mg,dotted line = measured while 330 MPa applied
+2e,Si/NMC75,cycle,1,R_SE_over_m,1.91,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC75,cycle,2,R_SE_over_m,2.01,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC75,cycle,3,R_SE_over_m,2.07,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC75,cycle,45,R_SE_over_m,2.63,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC50,cycle,1,R_SE_over_m,3.09,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC50,cycle,2,R_SE_over_m,3.05,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC50,cycle,3,R_SE_over_m,3.11,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Si/NMC50,cycle,45,R_SE_over_m,4.53,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC75,cycle,1,R_SE_over_m,1.9,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC75,cycle,2,R_SE_over_m,1.96,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC75,cycle,3,R_SE_over_m,1.99,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC75,cycle,45,R_SE_over_m,2.5,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC50,cycle,1,R_SE_over_m,2.64,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC50,cycle,2,R_SE_over_m,2.72,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC50,cycle,3,R_SE_over_m,2.75,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2e,Graphite/NMC50,cycle,45,R_SE_over_m,3.48,ohm/mg,inset (cycles 1-3) +-0.02; main +-0.03; Si/NMC75 marker partly hidden by triangle
+2f,Si/NMC75,cycle,1,R_NMC/SE_times_m,0.196,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC75,cycle,2,R_NMC/SE_times_m,0.228,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC75,cycle,3,R_NMC/SE_times_m,0.251,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC75,cycle,45,R_NMC/SE_times_m,1.024,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC50,cycle,1,R_NMC/SE_times_m,0.345,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC50,cycle,2,R_NMC/SE_times_m,0.347,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC50,cycle,3,R_NMC/SE_times_m,0.38,ohm*g,inset +-0.003; main +-0.005
+2f,Si/NMC50,cycle,45,R_NMC/SE_times_m,1.666,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC75,cycle,1,R_NMC/SE_times_m,0.168,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC75,cycle,2,R_NMC/SE_times_m,0.183,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC75,cycle,3,R_NMC/SE_times_m,0.195,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC75,cycle,45,R_NMC/SE_times_m,0.627,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC50,cycle,1,R_NMC/SE_times_m,0.258,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC50,cycle,2,R_NMC/SE_times_m,0.288,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC50,cycle,3,R_NMC/SE_times_m,0.309,ohm*g,inset +-0.003; main +-0.005
+2f,Graphite/NMC50,cycle,45,R_NMC/SE_times_m,0.875,ohm*g,inset +-0.003; main +-0.005
+2g,Si/NMC75,cycle,1,R_total,39.8,ohm,inset +-0.5; main +-1
+2g,Si/NMC75,cycle,2,R_total,43.6,ohm,inset +-0.5; main +-1
+2g,Si/NMC75,cycle,3,R_total,47.2,ohm,inset +-0.5; main +-1
+2g,Si/NMC75,cycle,45,R_total,128,ohm,inset +-0.5; main +-1
+2g,Si/NMC50,cycle,1,R_total,67.8,ohm,inset +-0.5; main +-1
+2g,Si/NMC50,cycle,2,R_total,68.0,ohm,inset +-0.5; main +-1
+2g,Si/NMC50,cycle,3,R_total,72.0,ohm,inset +-0.5; main +-1
+2g,Si/NMC50,cycle,45,R_total,215,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC75,cycle,1,R_total,40.0,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC75,cycle,2,R_total,41.6,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC75,cycle,3,R_total,43.2,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC75,cycle,45,R_total,95,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC50,cycle,1,R_total,58.0,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC50,cycle,2,R_total,61.5,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC50,cycle,3,R_total,64.6,ohm,inset +-0.5; main +-1
+2g,Graphite/NMC50,cycle,45,R_total,131,ohm,inset +-0.5; main +-1
+2cd,Si/NMC75,point,cycle1 left end of arc,Zreal,21.0,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC75,point,cycle1 minimum,Zreal,40.0,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC75,point,cycle45 left end of arc,Zreal,29.5,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC75,point,cycle45 minimum,Zreal,127,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC50,point,cycle1 left end of arc,Zreal,34.5,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC50,point,cycle1 minimum,Zreal,68.3,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC50,point,cycle45 left end of arc,Zreal,52.5,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Si/NMC50,point,cycle45 minimum,Zreal,211,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC75,point,cycle1 left end of arc,Zreal,22.4,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC75,point,cycle1 minimum,Zreal,40.0,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC75,point,cycle45 left end of arc,Zreal,29.6,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC75,point,cycle45 minimum,Zreal,97,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC50,point,cycle1 left end of arc,Zreal,32.1,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC50,point,cycle1 minimum,Zreal,58.3,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC50,point,cycle45 left end of arc,Zreal,42.5,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2cd,Graphite/NMC50,point,cycle45 minimum,Zreal,133,ohm,eye on enlarged raster; +-0.5 (cycle 1) / +-2 (cycle 45)
+2ab,Si/NMC75,cycle,1,discharge_capacity,145.8,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC75,cycle,2,discharge_capacity,139.1,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC75,cycle,3,discharge_capacity,132.6,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC75,cycle,45,discharge_capacity,88.0,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC75,cycle,1,charge_capacity,187,mAh/g-NMC,curve end at 4.2 V; +-1.5
+2ab,Si/NMC50,cycle,1,discharge_capacity,127.4,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC50,cycle,2,discharge_capacity,123.6,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC50,cycle,3,discharge_capacity,119.6,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC50,cycle,45,discharge_capacity,80.7,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Si/NMC50,cycle,1,charge_capacity,168,mAh/g-NMC,curve end at 4.2 V; +-1.5
+2ab,Graphite/NMC75,cycle,1,discharge_capacity,144.8,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC75,cycle,2,discharge_capacity,140.3,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC75,cycle,3,discharge_capacity,135.6,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC75,cycle,45,discharge_capacity,114.7,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC75,cycle,1,charge_capacity,180,mAh/g-NMC,curve end at 4.2 V; +-1.5
+2ab,Graphite/NMC50,cycle,1,discharge_capacity,124.8,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC50,cycle,2,discharge_capacity,122.6,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC50,cycle,3,discharge_capacity,118.8,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC50,cycle,45,discharge_capacity,93.5,mAh/g-NMC,curve end at 2.5 V; +-0.7
+2ab,Graphite/NMC50,cycle,1,charge_capacity,166,mAh/g-NMC,curve end at 4.2 V; +-1.5
+3a,Si/NMC75,cycle (rate test),1,discharge_capacity,133.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),2,discharge_capacity,129.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),3,discharge_capacity,125.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),4,discharge_capacity,121.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),5,discharge_capacity,118.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),6,discharge_capacity,110.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),7,discharge_capacity,108.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),8,discharge_capacity,106.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),9,discharge_capacity,104.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),10,discharge_capacity,102.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),11,discharge_capacity,88.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),12,discharge_capacity,86.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),13,discharge_capacity,84.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),14,discharge_capacity,83.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),15,discharge_capacity,82.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),16,discharge_capacity,64.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),17,discharge_capacity,63.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),18,discharge_capacity,62.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),19,discharge_capacity,61.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),20,discharge_capacity,60.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),21,discharge_capacity,34.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),22,discharge_capacity,33.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),23,discharge_capacity,33.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),24,discharge_capacity,32.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),25,discharge_capacity,32.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),26,discharge_capacity,19.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),27,discharge_capacity,19.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),28,discharge_capacity,18.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),29,discharge_capacity,18.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),30,discharge_capacity,18.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),31,discharge_capacity,11.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),32,discharge_capacity,11.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),33,discharge_capacity,11.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),34,discharge_capacity,11.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),35,discharge_capacity,11.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),36,discharge_capacity,93.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),37,discharge_capacity,91.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),38,discharge_capacity,89.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC75,cycle (rate test),39,discharge_capacity,88.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),1,discharge_capacity,123.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),2,discharge_capacity,117.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),3,discharge_capacity,112.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),4,discharge_capacity,109.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),5,discharge_capacity,105.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),6,discharge_capacity,98.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),7,discharge_capacity,95.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),8,discharge_capacity,94.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),9,discharge_capacity,92.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),10,discharge_capacity,90.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),11,discharge_capacity,73.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),12,discharge_capacity,72.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),13,discharge_capacity,71.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),14,discharge_capacity,70.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),15,discharge_capacity,69.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),16,discharge_capacity,43.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),17,discharge_capacity,43.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),18,discharge_capacity,42.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),19,discharge_capacity,42.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),20,discharge_capacity,42.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),21,discharge_capacity,17.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),22,discharge_capacity,17.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),23,discharge_capacity,17.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),24,discharge_capacity,16.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),25,discharge_capacity,16.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),26,discharge_capacity,8.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),27,discharge_capacity,8.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),28,discharge_capacity,8.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),29,discharge_capacity,8.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),30,discharge_capacity,8.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),31,discharge_capacity,4.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),32,discharge_capacity,4.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),33,discharge_capacity,4.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),34,discharge_capacity,4.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),35,discharge_capacity,4.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),36,discharge_capacity,88.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),37,discharge_capacity,84.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),38,discharge_capacity,82.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Si/NMC50,cycle (rate test),39,discharge_capacity,81.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),1,discharge_capacity,137.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),2,discharge_capacity,135.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),3,discharge_capacity,132.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),4,discharge_capacity,130.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),5,discharge_capacity,128.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),6,discharge_capacity,121.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),7,discharge_capacity,120.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),8,discharge_capacity,119.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),9,discharge_capacity,118.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),10,discharge_capacity,118.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),11,discharge_capacity,101.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),12,discharge_capacity,101.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),13,discharge_capacity,100.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),14,discharge_capacity,100.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),15,discharge_capacity,99.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),16,discharge_capacity,81.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),17,discharge_capacity,80.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),18,discharge_capacity,80.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),19,discharge_capacity,79.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),20,discharge_capacity,79.2,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),21,discharge_capacity,52.3,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),22,discharge_capacity,49.8,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),23,discharge_capacity,49.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),24,discharge_capacity,49.6,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),25,discharge_capacity,49.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),26,discharge_capacity,29.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),27,discharge_capacity,28.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),28,discharge_capacity,27.7,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),29,discharge_capacity,27.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),30,discharge_capacity,27.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),31,discharge_capacity,17.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),32,discharge_capacity,17.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),33,discharge_capacity,17.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),34,discharge_capacity,17.4,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),35,discharge_capacity,17.0,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),36,discharge_capacity,119.1,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),37,discharge_capacity,116.5,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC75,cycle (rate test),38,discharge_capacity,114.9,mAh/g-NMC,marker bounding-box centre; +-0.7
+3a,Graphite/NMC50,cycle (rate test),1,discharge_capacity,121.4,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),2,discharge_capacity,118.2,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),3,discharge_capacity,116.4,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),4,discharge_capacity,113.9,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),5,discharge_capacity,111.5,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),6,discharge_capacity,104.4,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),7,discharge_capacity,102.9,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),10,discharge_capacity,99.1,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),11,discharge_capacity,78.7,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),15,discharge_capacity,76.9,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),16,discharge_capacity,57.2,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),20,discharge_capacity,53.7,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),21,discharge_capacity,23.4,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),25,discharge_capacity,21.2,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),36,discharge_capacity,98.8,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),37,discharge_capacity,95.6,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+3a,Graphite/NMC50,cycle (rate test),38,discharge_capacity,93.6,mAh/g-NMC,open triangle bounding-box centre; +-1 (cycle 1 partly hidden)
+1d,Si/Li-In75,cycle,1,discharge_capacity,3350,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,20,discharge_capacity,2650,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,50,discharge_capacity,2500,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,100,discharge_capacity,2260,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,140,discharge_capacity,2130,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,200,discharge_capacity,1945,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,300,discharge_capacity,1775,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,400,discharge_capacity,1690,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In75,cycle,465,discharge_capacity,1615,mAh/g-Si,+-60; cycle 1 discharge marker hidden behind charge markers (+-80)
+1d,Si/Li-In50,cycle,1,discharge_capacity,2250,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,20,discharge_capacity,1245,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,50,discharge_capacity,1090,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,100,discharge_capacity,945,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,140,discharge_capacity,880,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,200,discharge_capacity,800,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,300,discharge_capacity,725,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,400,discharge_capacity,680,mAh/g-Si,+-60; cycle 1 +-100
+1d,Si/Li-In50,cycle,465,discharge_capacity,655,mAh/g-Si,+-60; cycle 1 +-100
+1e,Graphite/Li-In75,cycle,1,discharge_capacity,368,mAh/g-graphite,+-4
+1e,Graphite/Li-In75,cycle,38,discharge_capacity,364,mAh/g-graphite,+-4
+1e,Graphite/Li-In75,cycle,60,discharge_capacity,358,mAh/g-graphite,+-4
+1e,Graphite/Li-In75,cycle,100,discharge_capacity,351,mAh/g-graphite,+-4
+1e,Graphite/Li-In75,cycle,140,discharge_capacity,344,mAh/g-graphite,+-4
+1e,Graphite/Li-In50,cycle,1,discharge_capacity,341,mAh/g-graphite,+-4
+1e,Graphite/Li-In50,cycle,38,discharge_capacity,337,mAh/g-graphite,+-4
+1e,Graphite/Li-In50,cycle,60,discharge_capacity,327,mAh/g-graphite,+-4
+1e,Graphite/Li-In50,cycle,100,discharge_capacity,312,mAh/g-graphite,+-4
+1e,Graphite/Li-In50,cycle,140,discharge_capacity,297,mAh/g-graphite,+-4
+1f,NMC/Li-In75,cycle,1,discharge_capacity,158.6,mAh/g-NMC,+-1.5
+1f,NMC/Li-In75,cycle,36,discharge_capacity,152.7,mAh/g-NMC,+-1.5
+1f,NMC/Li-In75,cycle,60,discharge_capacity,141,mAh/g-NMC,+-1.5
+1f,NMC/Li-In75,cycle,100,discharge_capacity,126.4,mAh/g-NMC,+-1.5
+1f,NMC/Li-In75,cycle,140,discharge_capacity,116.9,mAh/g-NMC,+-1.5
+1f,NMC/Li-In75,cycle,149,discharge_capacity,114.4,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,1,discharge_capacity,135.9,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,36,discharge_capacity,130.8,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,60,discharge_capacity,123.3,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,100,discharge_capacity,111.3,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,140,discharge_capacity,101.4,mAh/g-NMC,+-1.5
+1f,NMC/Li-In50,cycle,149,discharge_capacity,99.5,mAh/g-NMC,+-1.5
+S5,NMC/Li-In75,cycle,1,coulombic_efficiency,90.0,%,+-0.2
+S5,NMC/Li-In75,cycle,2,coulombic_efficiency,99.5,%,+-0.2
+S5,NMC/Li-In75,cycle,3,coulombic_efficiency,99.8,%,+-0.2
+S5,NMC/Li-In50,cycle,1,coulombic_efficiency,86.0,%,+-0.2
+S5,NMC/Li-In50,cycle,2,coulombic_efficiency,100,%,+-0.2
+S5,NMC/Li-In50,cycle,3,coulombic_efficiency,100,%,+-0.2
+S5,Si/NMC75,cycle,1,coulombic_efficiency,78.4,%,+-0.2
+S5,Si/NMC75,cycle,2,coulombic_efficiency,94.3,%,+-0.2
+S5,Si/NMC75,cycle,3,coulombic_efficiency,95.1,%,+-0.2
+S5,Si/NMC50,cycle,1,coulombic_efficiency,75.9,%,+-0.2
+S5,Si/NMC50,cycle,2,coulombic_efficiency,95.5,%,+-0.2
+S5,Si/NMC50,cycle,3,coulombic_efficiency,95.5,%,+-0.2
+S5,Graphite/NMC75,cycle,1,coulombic_efficiency,80.5,%,+-0.2
+S5,Graphite/NMC75,cycle,2,coulombic_efficiency,95.7,%,+-0.2
+S5,Graphite/NMC75,cycle,3,coulombic_efficiency,96.3,%,+-0.2
+S5,Graphite/NMC50,cycle,1,coulombic_efficiency,75.3,%,+-0.2
+S5,Graphite/NMC50,cycle,2,coulombic_efficiency,94.7,%,+-0.2
+S5,Graphite/NMC50,cycle,3,coulombic_efficiency,94.9,%,+-0.2
+5a,Si/NMC50 3rd,view,one image,Si_layer_thickness,23.0,um,drawn arrow (a b) or by eye at mid view (c d); +-1.5
+5b,Si/NMC75 3rd,view,one image,Si_layer_thickness,21.3,um,drawn arrow (a b) or by eye at mid view (c d); +-1.5
+5c,Si/NMC50 150th,view,one image,Si_layer_thickness,24,um,drawn arrow (a b) or by eye at mid view (c d); +-1.5
+5d,Si/NMC75 150th,view,one image,Si_layer_thickness,18,um,drawn arrow (a b) or by eye at mid view (c d); +-1.5

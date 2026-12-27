@@ -6874,5 +6874,13 @@
   "pdfs": [
    "35._In_situ_X-ray_computational_tomography_measurement_of_single_particle_behavior_of_sulfide_solid_electrolyte_under_high-pressure_compression.pdf"
   ]
+ },
+ "yamamoto2020_operating_pressure_volume_variation_si_graphite_nmc_full_cell": {
+  "figures": 35,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "36._Effects_of_volume_variations_under_different_compressive_pressures_on_the_performance_and_microstructure_of_all-solid-state_batteries.pdf",
+   "36._Sup_Effects_of_volume_variations_under_different_compressive_pressures_on_the_performance_and_microstructure_of_all-solid-state_batteries.pdf"
+  ]
  }
 }
