@@ -6932,5 +6932,13 @@
   "pdfs": [
    "44._Discrete_element_modelling_of_the_elastic-plastic_and_viscoelastic_properties_of_a_lithium-ion_battery_electrode_layer.pdf"
   ]
+ },
+ "so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation": {
+  "figures": 50,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "45._Role_of_Pressure_and_Expansion_on_the_Degradation_in_Solid-State_Silicon_Batteries_Implementing_Electrochemistry_in_Particle_Dynamics.pdf",
+   "45._Sup1_Role_of_Pressure_and_Expansion_on_the_Degradation_in_Solid-State_Silicon_Batteries_Implementing_Electrochemistry_in_Particle_Dynamics.pdf"
+  ]
  }
 }

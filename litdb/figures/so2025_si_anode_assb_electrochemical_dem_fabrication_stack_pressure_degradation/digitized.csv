@@ -1,0 +1,608 @@
+figure,series,x_name,x,y_name,y,unit,method,error,note
+2a,fab330_init15,인쇄된 B,-,B,2.17,GPa,인쇄,-,그림 안 글자
+2a,fab330_init15 charge1,x_LixSi,0.03454,stack_pressure,22.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,0.3907,stack_pressure,85.86,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,0.6033,stack_pressure,129.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,0.8154,stack_pressure,172.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,1.098,stack_pressure,233.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,1.381,stack_pressure,295.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,1.665,stack_pressure,361.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,1.878,stack_pressure,411.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,2.237,stack_pressure,497.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,2.455,stack_pressure,551.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,2.745,stack_pressure,618.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,3.105,stack_pressure,706.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,3.249,stack_pressure,737.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 charge1,x_LixSi,3.306,stack_pressure,730.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,3.306,stack_pressure,730.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,3.224,stack_pressure,599.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,2.94,stack_pressure,482.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,2.586,stack_pressure,349,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,2.304,stack_pressure,256.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,2.092,stack_pressure,197.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,1.81,stack_pressure,132.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,1.598,stack_pressure,95.21,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,1.385,stack_pressure,65.81,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,1.1,stack_pressure,37.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,0.8864,stack_pressure,21.84,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,0.658,stack_pressure,8.999,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,0.5507,stack_pressure,0.01082,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 discharge1,x_LixSi,0.5408,stack_pressure,7.669,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init15 turn1,x_LixSi,3.306,stack_pressure,730.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn2,x_LixSi,0.5408,stack_pressure,7.669,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn3,x_LixSi,3.264,stack_pressure,657.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn4,x_LixSi,0.5875,stack_pressure,10.68,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn5,x_LixSi,3.257,stack_pressure,658.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn6,x_LixSi,0.5457,stack_pressure,8.157,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn7,x_LixSi,3.246,stack_pressure,656.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn8,x_LixSi,0.5811,stack_pressure,10.82,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn9,x_LixSi,3.247,stack_pressure,656,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15 turn10,x_LixSi,0.5715,stack_pressure,9.93,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init15,최고,-,stack_pressure_max,748,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2a,fab330_init50,인쇄된 B,-,B,2.45,GPa,인쇄,-,그림 안 글자
+2a,fab330_init50 charge1,x_LixSi,0.03279,stack_pressure,57.81,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,0.3199,stack_pressure,121,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,0.6032,stack_pressure,191.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,0.8865,stack_pressure,265,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,1.099,stack_pressure,318.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,1.382,stack_pressure,390.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,1.664,stack_pressure,462.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,1.876,stack_pressure,516.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,2.162,stack_pressure,588.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,2.379,stack_pressure,645.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,2.671,stack_pressure,719.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,2.96,stack_pressure,793.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,3.236,stack_pressure,864.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 charge1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,3.305,stack_pressure,850.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,3.021,stack_pressure,724.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,2.737,stack_pressure,600.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,2.455,stack_pressure,478.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,2.173,stack_pressure,367.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,1.961,stack_pressure,295.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,1.678,stack_pressure,214.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,1.394,stack_pressure,150.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,1.181,stack_pressure,114.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,0.8953,stack_pressure,75.58,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,0.6805,stack_pressure,51.35,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,0.3937,stack_pressure,26.51,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 discharge1,x_LixSi,0.2698,stack_pressure,20.85,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init50 turn1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn2,x_LixSi,0.2698,stack_pressure,20.85,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn3,x_LixSi,3.249,stack_pressure,845.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn4,x_LixSi,0.2671,stack_pressure,20.77,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn5,x_LixSi,3.262,stack_pressure,853.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn6,x_LixSi,0.2785,stack_pressure,21.19,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn7,x_LixSi,3.262,stack_pressure,843.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn8,x_LixSi,0.2609,stack_pressure,18.53,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn9,x_LixSi,3.264,stack_pressure,852.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50 turn10,x_LixSi,0.2803,stack_pressure,13.65,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init50,최고,-,stack_pressure_max,879.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2a,fab330_init150,인쇄된 B,-,B,2.65,GPa,인쇄,-,그림 안 글자
+2a,fab330_init150 charge1,x_LixSi,0.03208,stack_pressure,159.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,0.2498,stack_pressure,216.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,0.5318,stack_pressure,293.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,0.8144,stack_pressure,371.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,1.027,stack_pressure,429.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,1.379,stack_pressure,524.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,1.662,stack_pressure,601.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,1.873,stack_pressure,660.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,2.087,stack_pressure,718.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,2.376,stack_pressure,797.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,2.667,stack_pressure,871.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,2.956,stack_pressure,952.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,3.252,stack_pressure,1036,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 charge1,x_LixSi,3.331,stack_pressure,1031,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,3.331,stack_pressure,1031,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,3.32,stack_pressure,1022,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,3.038,stack_pressure,879.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,2.756,stack_pressure,736.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,2.403,stack_pressure,563,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,2.123,stack_pressure,440,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,1.842,stack_pressure,329.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,1.63,stack_pressure,261.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,1.346,stack_pressure,187.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,1.133,stack_pressure,143.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,0.8475,stack_pressure,98.43,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,0.5603,stack_pressure,63.09,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,0.2764,stack_pressure,35.35,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 discharge1,x_LixSi,0.2086,stack_pressure,37.28,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2a,fab330_init150 turn1,x_LixSi,3.331,stack_pressure,1031,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn2,x_LixSi,0.2086,stack_pressure,37.28,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn3,x_LixSi,3.299,stack_pressure,1017,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn4,x_LixSi,0.2127,stack_pressure,32.21,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn5,x_LixSi,3.301,stack_pressure,1023,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn6,x_LixSi,0.2136,stack_pressure,32.58,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn7,x_LixSi,3.304,stack_pressure,1030,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn8,x_LixSi,0.2161,stack_pressure,29.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn9,x_LixSi,3.308,stack_pressure,1017,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150 turn10,x_LixSi,0.2342,stack_pressure,21.49,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2a,fab330_init150,최고,-,stack_pressure_max,1054,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2b,fab100_init50,인쇄된 B,-,B,1.39,GPa,인쇄,-,그림 안 글자
+2b,fab100_init50 charge1,x_LixSi,0.0339,stack_pressure,56.85,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,0.2493,stack_pressure,82.07,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,0.5324,stack_pressure,127.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,0.8161,stack_pressure,164.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,1.028,stack_pressure,192.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,1.24,stack_pressure,222.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,1.525,stack_pressure,263.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,1.739,stack_pressure,296.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,1.956,stack_pressure,331.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,2.319,stack_pressure,389.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,2.538,stack_pressure,426.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,2.755,stack_pressure,466.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,3.115,stack_pressure,536.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 charge1,x_LixSi,3.187,stack_pressure,537.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,3.187,stack_pressure,537.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,3.184,stack_pressure,524.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,2.823,stack_pressure,409.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,2.468,stack_pressure,300.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,2.256,stack_pressure,242.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,1.972,stack_pressure,176.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,1.688,stack_pressure,123.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,1.402,stack_pressure,84.62,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,1.115,stack_pressure,56.57,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,0.8263,stack_pressure,35.43,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,0.6087,stack_pressure,23.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,0.3814,stack_pressure,14.36,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,0.2971,stack_pressure,5.974,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 discharge1,x_LixSi,0.2713,stack_pressure,13.63,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab100_init50 turn1,x_LixSi,3.187,stack_pressure,537.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn2,x_LixSi,0.2713,stack_pressure,13.63,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn3,x_LixSi,3.129,stack_pressure,520.2,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn4,x_LixSi,0.3212,stack_pressure,14.47,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn5,x_LixSi,3.085,stack_pressure,510.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn6,x_LixSi,0.3288,stack_pressure,14.23,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn7,x_LixSi,3.074,stack_pressure,506.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn8,x_LixSi,0.3254,stack_pressure,15.32,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn9,x_LixSi,3.053,stack_pressure,505.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50 turn10,x_LixSi,0.3484,stack_pressure,15.18,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab100_init50,최고,-,stack_pressure_max,551.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2b,fab330_init50 (2b),인쇄된 B,-,B,2.22,GPa,인쇄,-,그림 안 글자
+2b,fab330_init50 (2b) charge1,x_LixSi,0.03266,stack_pressure,57.81,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,0.3198,stack_pressure,121,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,0.6032,stack_pressure,191.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,0.8864,stack_pressure,265,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,1.17,stack_pressure,336.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,1.311,stack_pressure,372.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,1.664,stack_pressure,462.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,1.947,stack_pressure,534,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,2.162,stack_pressure,588.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,2.452,stack_pressure,664,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,2.743,stack_pressure,739.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,3.032,stack_pressure,813.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,3.246,stack_pressure,868.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) charge1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,3.305,stack_pressure,850.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,3.021,stack_pressure,724.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,2.667,stack_pressure,568,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,2.454,stack_pressure,478.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,2.102,stack_pressure,342.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,1.819,stack_pressure,252.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,1.536,stack_pressure,180.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,1.252,stack_pressure,125.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,0.9665,stack_pressure,84.95,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,0.752,stack_pressure,59.21,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,0.4651,stack_pressure,31.54,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,0.2686,stack_pressure,15.11,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) discharge1,x_LixSi,0.2634,stack_pressure,23.12,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab330_init50 (2b) turn1,x_LixSi,3.312,stack_pressure,870,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn2,x_LixSi,0.2634,stack_pressure,23.12,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn3,x_LixSi,3.249,stack_pressure,845.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn4,x_LixSi,0.2669,stack_pressure,19.73,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn5,x_LixSi,3.262,stack_pressure,853.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn6,x_LixSi,0.2784,stack_pressure,21.19,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn7,x_LixSi,3.262,stack_pressure,843.7,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn8,x_LixSi,0.2609,stack_pressure,18.75,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn9,x_LixSi,3.264,stack_pressure,852.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b) turn10,x_LixSi,0.2802,stack_pressure,13.65,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab330_init50 (2b),최고,-,stack_pressure_max,879.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2b,fab1000_init50,인쇄된 B,-,B,3.72,GPa,인쇄,-,그림 안 글자
+2b,fab1000_init50 charge1,x_LixSi,0.03282,stack_pressure,62.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,0.3911,stack_pressure,201.8,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,0.6748,stack_pressure,331.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,1.029,stack_pressure,493.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,1.313,stack_pressure,619.3,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,1.524,stack_pressure,710,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,1.807,stack_pressure,837.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,2.09,stack_pressure,960.6,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,2.376,stack_pressure,1073,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,2.664,stack_pressure,1185,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,2.954,stack_pressure,1305,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,3.171,stack_pressure,1389,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,3.297,stack_pressure,1428,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 charge1,x_LixSi,3.31,stack_pressure,1410,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,3.31,stack_pressure,1410,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,3.308,stack_pressure,1404,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,3.015,stack_pressure,1141,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,2.733,stack_pressure,958.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,2.452,stack_pressure,783.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,2.1,stack_pressure,582.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,1.816,stack_pressure,445.4,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,1.603,stack_pressure,359.5,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,1.32,stack_pressure,263.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,1.036,stack_pressure,183.1,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,0.7515,stack_pressure,115.9,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,0.4653,stack_pressure,60.69,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,0.2931,stack_pressure,30.67,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 discharge1,x_LixSi,0.222,stack_pressure,31.14,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,
+2b,fab1000_init50 turn1,x_LixSi,3.31,stack_pressure,1410,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn2,x_LixSi,0.222,stack_pressure,31.14,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn3,x_LixSi,3.306,stack_pressure,1367,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn4,x_LixSi,0.2327,stack_pressure,29.26,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn5,x_LixSi,3.301,stack_pressure,1362,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn6,x_LixSi,0.2308,stack_pressure,28.39,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn7,x_LixSi,3.284,stack_pressure,1353,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn8,x_LixSi,0.2321,stack_pressure,27.66,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn9,x_LixSi,3.301,stack_pressure,1356,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50 turn10,x_LixSi,0.2441,stack_pressure,35.93,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,되돌아서는 점 (홀수 = 충전 끝 · 짝수 = 방전 끝)
+2b,fab1000_init50,최고,-,stack_pressure_max,1432,MPa,벡터 선의 두 가장자리 가운데,±3 MPa,첫 충전
+2c,fab330_init15,최소,-,electronic_percolation_min,<0.5 (축 밖),-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2c,fab330_init50,최소,-,electronic_percolation_min,0.82,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2c,fab330_init150,최소,-,electronic_percolation_min,0.76,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2d,fab100,최소,-,electronic_percolation_min,<0.5 (축 밖),-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2d,fab330,최소,-,electronic_percolation_min,0.82,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2d,fab1000,최소,-,electronic_percolation_min,0.88,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2e,iso15,최소,-,electronic_percolation_min,0.96,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2e,iso50,최소,-,electronic_percolation_min,0.97,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2e,iso150,최소,-,electronic_percolation_min,1.00,-,벡터 선의 두 가장자리 가운데,±0.01,모든 회차 가운데 최소
+2f,fab100 CA있음,최소,-,electronic_percolation_min,0.20,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+2f,fab330 CA있음,최소,-,electronic_percolation_min,0.85,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+2f,fab1000 CA있음,최소,-,electronic_percolation_min,0.92,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+2f,fab100 CA없음,최소,-,electronic_percolation_min,0.07,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+2f,fab330 CA없음,최소,-,electronic_percolation_min,0.11,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+2f,fab1000 CA없음,최소,-,electronic_percolation_min,0.13,-,벡터 선의 두 가장자리 가운데,±0.01,첫 회차
+3a,fab330_init15,x_LixSi,0.05,contact_area,3.61,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3a,fab330_init15,x_LixSi,1,contact_area,8.32,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3a,fab330_init15,x_LixSi,3.3,contact_area,24.6,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3a,fab330_init15,x_LixSi,0.57,contact_area,1.3,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3a,fab330_init50,x_LixSi,0.05,contact_area,5.09,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3a,fab330_init50,x_LixSi,1,contact_area,10.8,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3a,fab330_init50,x_LixSi,3.31,contact_area,29.2,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3a,fab330_init50,x_LixSi,0.28,contact_area,1.9,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3a,fab330_init150,x_LixSi,0.05,contact_area,6.92,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3a,fab330_init150,x_LixSi,1,contact_area,14,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3a,fab330_init150,x_LixSi,3.33,contact_area,34.4,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3a,fab330_init150,x_LixSi,0.23,contact_area,2.5,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3b,fab100_init50,x_LixSi,0.05,contact_area,3.03,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3b,fab100_init50,x_LixSi,1,contact_area,6.56,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3b,fab100_init50,x_LixSi,3.19,contact_area,19.3,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3b,fab100_init50,x_LixSi,0.34,contact_area,1.2,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3b,fab330_init50 (3b),x_LixSi,0.05,contact_area,5.04,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3b,fab330_init50 (3b),x_LixSi,1,contact_area,10.8,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3b,fab330_init50 (3b),x_LixSi,3.31,contact_area,28.9,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3b,fab330_init50 (3b),x_LixSi,0.28,contact_area,1.9,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3b,fab1000_init50,x_LixSi,0.05,contact_area,6.8,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 시작
+3b,fab1000_init50,x_LixSi,1,contact_area,16.5,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 도중
+3b,fab1000_init50,x_LixSi,3.31,contact_area,40,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),첫 충전 끝
+3b,fab1000_init50,x_LixSi,0.26,contact_area,2.8,1e-10 m2,원 래스터 색 분리,±3 % (끝 ±4 % · 최소 ±0.1),방전 끝의 가장 작은 값 (회차가 겹침)
+3c,fab330_iso15,x_LixSi,0.03,contact_area,3.4,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),시작
+3c,fab330_iso15,x_LixSi,1.07,contact_area,1.6,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),첫 충전 끝 (굽은 곳 1.4–1.9)
+3c,fab330_iso15,x_LixSi,0.72,contact_area,1,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),둘째 회차부터 위쪽
+3c,fab330_iso15,x_LixSi,0.3,contact_area,0.5,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),둘째 회차부터 아래쪽
+3c,fab330_iso50,x_LixSi,0.05,contact_area,4.87,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),시작
+3c,fab330_iso50,x_LixSi,1.81,contact_area,3.6,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),첫 충전 끝
+3c,fab330_iso50,x_LixSi,1.4,contact_area,2.7,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),둘째 회차부터 위쪽
+3c,fab330_iso50,x_LixSi,0.2,contact_area,1.1,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),둘째 회차부터 아래쪽
+3c,fab330_iso150,x_LixSi,0.05,contact_area,6.86,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),시작
+3c,fab330_iso150,x_LixSi,1,contact_area,8.69,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),첫 충전 도중
+3c,fab330_iso150,x_LixSi,2.78,contact_area,9.7,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),첫 충전 끝
+3c,fab330_iso150,x_LixSi,0.1,contact_area,3.4,1e-10 m2,원 래스터 색 분리,±4 % (15 MPa ±10 %),방전 끝 최소
+3d,fab330_init15 cycle1,z 2–18 um,-,area_fraction_AM,0.545,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle1,z 2–18 um,-,area_fraction_SE,0.194,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle1,z 2–18 um,-,area_fraction_CA,0.059,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle1,z 2–18 um,-,area_fraction_black,0.202,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle2,z 2–18 um,-,area_fraction_AM,0.549,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle2,z 2–18 um,-,area_fraction_SE,0.183,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle2,z 2–18 um,-,area_fraction_CA,0.049,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init15 cycle2,z 2–18 um,-,area_fraction_black,0.22,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle1,z 2–18 um,-,area_fraction_AM,0.562,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle1,z 2–18 um,-,area_fraction_SE,0.207,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle1,z 2–18 um,-,area_fraction_CA,0.062,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle1,z 2–18 um,-,area_fraction_black,0.169,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle2,z 2–18 um,-,area_fraction_AM,0.542,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle2,z 2–18 um,-,area_fraction_SE,0.178,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle2,z 2–18 um,-,area_fraction_CA,0.062,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3d,fab330_init50 cycle2,z 2–18 um,-,area_fraction_black,0.218,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle1,z 2–18 um,-,area_fraction_AM,0.57,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle1,z 2–18 um,-,area_fraction_SE,0.185,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle1,z 2–18 um,-,area_fraction_CA,0.05,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle1,z 2–18 um,-,area_fraction_black,0.195,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle2,z 2–18 um,-,area_fraction_AM,0.516,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle2,z 2–18 um,-,area_fraction_SE,0.157,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle2,z 2–18 um,-,area_fraction_CA,0.054,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab100_init50 cycle2,z 2–18 um,-,area_fraction_black,0.273,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle1,z 2–18 um,-,area_fraction_AM,0.57,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle1,z 2–18 um,-,area_fraction_SE,0.203,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle1,z 2–18 um,-,area_fraction_CA,0.064,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle1,z 2–18 um,-,area_fraction_black,0.163,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle2,z 2–18 um,-,area_fraction_AM,0.546,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle2,z 2–18 um,-,area_fraction_SE,0.178,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle2,z 2–18 um,-,area_fraction_CA,0.064,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3e,fab330_init50 (3e) cycle2,z 2–18 um,-,area_fraction_black,0.213,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle1,z 2–18 um,-,area_fraction_AM,0.507,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle1,z 2–18 um,-,area_fraction_SE,0.169,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle1,z 2–18 um,-,area_fraction_CA,0.055,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle1,z 2–18 um,-,area_fraction_black,0.269,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle2,z 2–18 um,-,area_fraction_AM,0.456,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle2,z 2–18 um,-,area_fraction_SE,0.169,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle2,z 2–18 um,-,area_fraction_CA,0.057,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso15 cycle2,z 2–18 um,-,area_fraction_black,0.319,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle1,z 2–18 um,-,area_fraction_AM,0.538,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle1,z 2–18 um,-,area_fraction_SE,0.189,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle1,z 2–18 um,-,area_fraction_CA,0.062,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle1,z 2–18 um,-,area_fraction_black,0.211,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle2,z 2–18 um,-,area_fraction_AM,0.513,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle2,z 2–18 um,-,area_fraction_SE,0.167,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle2,z 2–18 um,-,area_fraction_CA,0.061,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+3f,fab330_iso50 cycle2,z 2–18 um,-,area_fraction_black,0.258,-,단면 그림의 화소 수 (가장 가까운 색),단면 하나 · 절대값 ±0.05 이상,검은 몫에는 입자 테두리 선이 들어 있어 기공률이 아니다
+1f,fab100_init50,SOC,10,AM_area_per_width,11.9,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1f,fab100_init50,SOC,30,AM_area_per_width,16.9,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1f,fab100_init50,SOC,50,AM_area_per_width,19.8,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1f,fab100_init50,SOC,70,AM_area_per_width,26.6,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1f,fab100_init50,SOC,86,AM_area_per_width,29.5,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1g,fab330_init50,SOC,10,AM_area_per_width,11.6,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1g,fab330_init50,SOC,30,AM_area_per_width,16.5,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1g,fab330_init50,SOC,50,AM_area_per_width,20.2,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1g,fab330_init50,SOC,70,AM_area_per_width,25.1,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1g,fab330_init50,SOC,88,AM_area_per_width,28.7,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1h,fab330_iso50,SOC,10,AM_area_per_width,11.5,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1h,fab330_iso50,SOC,30,AM_area_per_width,16.5,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+1h,fab330_iso50,SOC,48,AM_area_per_width,20.8,um,단면 그림의 채도로 센 AM 화소 (첫 충전),±0.5 um · 단면 하나,넓이 ÷ 폭 = 구의 합집합 두께
+4d,fab330_init15,cycle,1,charge_capacity,3011,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init15,cycle,2,charge_capacity,2472,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init15,cycle,3,charge_capacity,2397,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init15,cycle,4,charge_capacity,2462,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init15,cycle,5,charge_capacity,2394,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init50,cycle,1,charge_capacity,3067,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init50,cycle,2,charge_capacity,2737,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init50,cycle,3,charge_capacity,2738,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init50,cycle,4,charge_capacity,2735,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init50,cycle,5,charge_capacity,2731,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init150,cycle,1,charge_capacity,3075,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init150,cycle,2,charge_capacity,2812,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init150,cycle,3,charge_capacity,2803,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init150,cycle,4,charge_capacity,2815,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4d,fab330_init150,cycle,5,charge_capacity,2812,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab100_init50,cycle,1,charge_capacity,2884,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab100_init50,cycle,2,charge_capacity,2542,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab100_init50,cycle,3,charge_capacity,2475,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab100_init50,cycle,4,charge_capacity,2471,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab100_init50,cycle,5,charge_capacity,2406,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab330_init50,cycle,1,charge_capacity,3067,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab330_init50,cycle,2,charge_capacity,2737,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab330_init50,cycle,3,charge_capacity,2738,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab330_init50,cycle,4,charge_capacity,2735,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab330_init50,cycle,5,charge_capacity,2731,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab1000_init50,cycle,1,charge_capacity,3006,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab1000_init50,cycle,2,charge_capacity,2799,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab1000_init50,cycle,3,charge_capacity,2803,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab1000_init50,cycle,4,charge_capacity,2802,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4e,fab1000_init50,cycle,5,charge_capacity,2799,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso15,cycle,1,charge_capacity,894,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso15,cycle,2,charge_capacity,1,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso15,cycle,3,charge_capacity,135,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso15,cycle,4,charge_capacity,135,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso15,cycle,5,charge_capacity,135,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso50,cycle,1,charge_capacity,1575,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso50,cycle,2,charge_capacity,1156,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso50,cycle,3,charge_capacity,1088,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso50,cycle,4,charge_capacity,1018,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso50,cycle,5,charge_capacity,1086,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso150,cycle,1,charge_capacity,2540,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso150,cycle,2,charge_capacity,2393,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso150,cycle,3,charge_capacity,2327,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso150,cycle,4,charge_capacity,2396,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4f,fab330_iso150,cycle,5,charge_capacity,2260,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,1,charge_capacity,3785,mAh/g,벡터 표식 중심,±20,마지막 표식 · Fig. 4d 의 세모와 같은 값
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,2,charge_capacity,2681,mAh/g,벡터 표식 중심,±20,마지막 표식 · Fig. 4d 의 세모와 같은 값
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,3,charge_capacity,2641,mAh/g,벡터 표식 중심,±20,마지막 표식 · Fig. 4d 의 세모와 같은 값
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,1,discharge_capacity,2847,mAh/g,벡터 표식 중심,±20,마지막 표식 · 원 논문 인쇄값 2849 (1회)
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,2,discharge_capacity,2617,mAh/g,벡터 표식 중심,±20,마지막 표식 · 원 논문 인쇄값 2849 (1회)
+4a,Yamamoto 2020 (50 MPa) 실험,cycle,3,discharge_capacity,2396,mAh/g,벡터 표식 중심,±20,마지막 표식 · 원 논문 인쇄값 2849 (1회)
+4a,fab330_init50 계산,cycle,1,charge_capacity_curve_end,2791,mAh/g,벡터 선의 두 가장자리 가운데,±15,1회는 Fig. 4d 의 3067 과 다름
+4a,fab330_init50 계산,cycle,1,discharge_capacity_curve_end,2844,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4a,fab330_init50 계산,cycle,2,charge_capacity_curve_end,2739,mAh/g,벡터 선의 두 가장자리 가운데,±15,1회는 Fig. 4d 의 3067 과 다름
+4a,fab330_init50 계산,cycle,2,discharge_capacity_curve_end,2782,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+4a,fab330_init50 계산,cycle,3,charge_capacity_curve_end,2741,mAh/g,벡터 선의 두 가장자리 가운데,±15,1회는 Fig. 4d 의 3067 과 다름
+4a,fab330_init50 계산,cycle,3,discharge_capacity_curve_end,2781,mAh/g,벡터 선의 두 가장자리 가운데,±15,
+S3a,fab330_init15,cycle,1,discharge_capacity,2552,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init15,cycle,2,discharge_capacity,2482,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init15,cycle,3,discharge_capacity,2468,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init15,cycle,4,discharge_capacity,2467,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init15,cycle,5,discharge_capacity,2512,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init50,cycle,1,discharge_capacity,2833,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init50,cycle,2,discharge_capacity,2771,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init50,cycle,3,discharge_capacity,2768,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init50,cycle,4,discharge_capacity,2787,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init50,cycle,5,discharge_capacity,2826,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init150,cycle,1,discharge_capacity,2963,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init150,cycle,2,discharge_capacity,2873,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init150,cycle,3,discharge_capacity,2873,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init150,cycle,4,discharge_capacity,2873,mAh/g,벡터 꼭짓점,±5,
+S3a,fab330_init150,cycle,5,discharge_capacity,2912,mAh/g,벡터 꼭짓점,±5,
+S3b,fab100_init50,cycle,1,discharge_capacity,2629,mAh/g,벡터 꼭짓점,±5,
+S3b,fab100_init50,cycle,2,discharge_capacity,2599,mAh/g,벡터 꼭짓점,±5,
+S3b,fab100_init50,cycle,3,discharge_capacity,2548,mAh/g,벡터 꼭짓점,±5,
+S3b,fab100_init50,cycle,4,discharge_capacity,2545,mAh/g,벡터 꼭짓점,±5,
+S3b,fab100_init50,cycle,5,discharge_capacity,2502,mAh/g,벡터 꼭짓점,±5,
+S3b,fab330_init50,cycle,1,discharge_capacity,2833,mAh/g,벡터 꼭짓점,±5,
+S3b,fab330_init50,cycle,2,discharge_capacity,2771,mAh/g,벡터 꼭짓점,±5,
+S3b,fab330_init50,cycle,3,discharge_capacity,2768,mAh/g,벡터 꼭짓점,±5,
+S3b,fab330_init50,cycle,4,discharge_capacity,2787,mAh/g,벡터 꼭짓점,±5,
+S3b,fab330_init50,cycle,5,discharge_capacity,2826,mAh/g,벡터 꼭짓점,±5,
+S3b,fab1000_init50,cycle,1,discharge_capacity,2903,mAh/g,벡터 꼭짓점,±5,
+S3b,fab1000_init50,cycle,2,discharge_capacity,2907,mAh/g,벡터 꼭짓점,±5,
+S3b,fab1000_init50,cycle,3,discharge_capacity,2899,mAh/g,벡터 꼭짓점,±5,
+S3b,fab1000_init50,cycle,4,discharge_capacity,2835,mAh/g,벡터 꼭짓점,±5,
+S3b,fab1000_init50,cycle,5,discharge_capacity,2896,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso15,cycle,1,discharge_capacity,528,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso15,cycle,2,discharge_capacity,289,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso15,cycle,3,discharge_capacity,269,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso15,cycle,4,discharge_capacity,269,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso15,cycle,5,discharge_capacity,265,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso50,cycle,1,discharge_capacity,1569,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso50,cycle,2,discharge_capacity,1178,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso50,cycle,3,discharge_capacity,1178,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso50,cycle,4,discharge_capacity,1175,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso50,cycle,5,discharge_capacity,1174,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso150,cycle,1,discharge_capacity,2574,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso150,cycle,2,discharge_capacity,2462,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso150,cycle,3,discharge_capacity,2400,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso150,cycle,4,discharge_capacity,2420,mAh/g,벡터 꼭짓점,±5,
+S3c,fab330_iso150,cycle,5,discharge_capacity,2404,mAh/g,벡터 꼭짓점,±5,
+5a,fab330_init15,cycles,0,damage,0.041,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init15,cycles,0.45,damage,0.174,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5a,fab330_init15,cycles,1,damage,0.185,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init15,cycles,5,damage,0.208,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init50,cycles,0,damage,0.04,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init50,cycles,0.45,damage,0.182,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5a,fab330_init50,cycles,1,damage,0.19,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init50,cycles,5,damage,0.215,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init150,cycles,0,damage,0.041,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init150,cycles,0.45,damage,0.191,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5a,fab330_init150,cycles,1,damage,0.202,-,원 래스터 눈금 보정,±0.003,
+5a,fab330_init150,cycles,5,damage,0.228,-,원 래스터 눈금 보정,±0.003,
+5b,fab100_init50,cycles,0,damage,0.012,-,원 래스터 눈금 보정,±0.003,
+5b,fab100_init50,cycles,0.45,damage,0.142,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5b,fab100_init50,cycles,1,damage,0.148,-,원 래스터 눈금 보정,±0.003,
+5b,fab100_init50,cycles,5,damage,0.175,-,원 래스터 눈금 보정,±0.003,
+5b,fab330_init50,cycles,0,damage,0.039,-,원 래스터 눈금 보정,±0.003,
+5b,fab330_init50,cycles,0.45,damage,0.183,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5b,fab330_init50,cycles,1,damage,0.191,-,원 래스터 눈금 보정,±0.003,
+5b,fab330_init50,cycles,5,damage,0.215,-,원 래스터 눈금 보정,±0.003,
+5b,fab1000_init50,cycles,0,damage,0.11,-,원 래스터 눈금 보정,±0.003,
+5b,fab1000_init50,cycles,0.45,damage,0.25,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5b,fab1000_init50,cycles,1,damage,0.266,-,원 래스터 눈금 보정,±0.003,
+5b,fab1000_init50,cycles,5,damage,0.293,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso15,cycles,0,damage,0.041,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso15,cycles,0.45,damage,0.056,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5c,fab330_iso15,cycles,1,damage,0.056,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso15,cycles,5,damage,0.057,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso50,cycles,0,damage,0.041,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso50,cycles,0.45,damage,0.09,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5c,fab330_iso50,cycles,1,damage,0.092,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso50,cycles,5,damage,0.103,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso150,cycles,0,damage,0.041,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso150,cycles,0.45,damage,0.182,-,원 래스터 눈금 보정,±0.003,0.45 = 첫 충전 끝의 꺾인 곳
+5c,fab330_iso150,cycles,1,damage,0.19,-,원 래스터 눈금 보정,±0.003,
+5c,fab330_iso150,cycles,5,damage,0.282,-,원 래스터 눈금 보정,±0.003,
+5e,조건 안 적힘 cycle0,z_um,0.8,damage,0.14,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,0.8,damage,0.29,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,2.4,damage,0.15,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,2.4,damage,0.46,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,4,damage,0.13,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,4,damage,0.35,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,5.5,damage,0.08,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,5.5,damage,0.28,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,7.2,damage,0.08,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,7.2,damage,0.27,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,9,damage,0.1,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,9,damage,0.37,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,10.5,damage,0.1,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,10.5,damage,0.31,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,12,damage,0.1,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,12,damage,0.37,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,13.7,damage,0.09,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,13.7,damage,0.31,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,15.5,damage,0.05,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,15.5,damage,0.32,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,17,damage,0.05,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,17,damage,0.4,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,18.5,damage,0.07,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,18.5,damage,0.29,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,20,damage,0.07,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,20,damage,0.24,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,21.7,damage,0.06,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,21.7,damage,0.38,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,23.3,damage,0.05,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,23.3,damage,0.35,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,25,damage,0.05,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,25,damage,0.31,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,26.5,damage,0.03,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,26.5,damage,0.26,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,28,damage,0.01,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,28,damage,0.32,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle0,z_um,29.8,damage,-,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,29.8,damage,0.26,-,눈 판독,±0.01,
+5e,조건 안 적힘 cycle5,z_um,31.3,damage,0.05,-,눈 판독,±0.01,맨 위 칸 (30.5–32 um)
+6a,fab100_init50,첫 충전 끝,-,eta_act,-0.121,V,벡터 점선 · 선의 좌표,±0.003,
+6a,fab100_init50,첫 충전 끝,-,eta_conc,-0.041,V,벡터 점선 · 선의 좌표,±0.003,
+6a,fab100_init50,첫 충전 끝,-,eta_Li+,-0.06,V,벡터 점선 · 선의 좌표,±0.003,
+6a,fab100_init50,첫 충전 끝,-,eta_sigma,-0.054,V,벡터 점선 · 선의 좌표,±0.003,
+6b,fab330_init50,첫 충전 끝,-,eta_act,-0.098,V,벡터 점선 · 선의 좌표,±0.003,
+6b,fab330_init50,첫 충전 끝,-,eta_conc,-0.045,V,벡터 점선 · 선의 좌표,±0.003,
+6b,fab330_init50,첫 충전 끝,-,eta_Li+,-0.042,V,벡터 점선 · 선의 좌표,±0.003,
+6b,fab330_init50,첫 충전 끝,-,eta_sigma,-0.083,V,벡터 점선 · 선의 좌표,±0.003,
+6c,fab1000_init50,첫 충전 끝,-,eta_act,-0.082,V,벡터 점선 · 선의 좌표,±0.003,
+6c,fab1000_init50,첫 충전 끝,-,eta_conc,-0.032,V,벡터 점선 · 선의 좌표,±0.003,
+6c,fab1000_init50,첫 충전 끝,-,eta_Li+,-0.024,V,벡터 점선 · 선의 좌표,±0.003,
+6c,fab1000_init50,첫 충전 끝,-,eta_sigma,-0.133,V,벡터 점선 · 선의 좌표,±0.003,
+6d,fab330_init15,첫 충전 끝,-,eta_act,-0.108,V,벡터 점선 · 선의 좌표,±0.003,
+6d,fab330_init15,첫 충전 끝,-,eta_conc,-0.047,V,벡터 점선 · 선의 좌표,±0.003,
+6d,fab330_init15,첫 충전 끝,-,eta_Li+,-0.047,V,벡터 점선 · 선의 좌표,±0.003,
+6d,fab330_init15,첫 충전 끝,-,eta_sigma,-0.071,V,벡터 점선 · 선의 좌표,±0.003,
+6e,isobaric (x 끝 1.83 → 50 MPa 로 읽음),첫 충전 끝,-,eta_act,-0.211,V,벡터 점선 · 선의 좌표,±0.003,
+6e,isobaric (x 끝 1.83 → 50 MPa 로 읽음),첫 충전 끝,-,eta_conc,-0.028,V,벡터 점선 · 선의 좌표,±0.003,
+6e,isobaric (x 끝 1.83 → 50 MPa 로 읽음),첫 충전 끝,-,eta_Li+,-0.077,V,벡터 점선 · 선의 좌표,±0.003,
+6e,isobaric (x 끝 1.83 → 50 MPa 로 읽음),첫 충전 끝,-,eta_sigma,-0.008,V,벡터 점선 · 선의 좌표,±0.003,
+6f,fab330_init15,x_LixSi,0.02557,diffusion_length,4.216,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6f,fab330_init15,x_LixSi,3.305,diffusion_length,2.044,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6f,fab330_init15,x_LixSi,0.5922,diffusion_length,15.27,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6f,fab330_init50,x_LixSi,0.02593,diffusion_length,2.981,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6f,fab330_init50,x_LixSi,3.317,diffusion_length,1.745,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6f,fab330_init50,x_LixSi,0.2991,diffusion_length,8.826,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6f,fab330_init150,x_LixSi,0.0257,diffusion_length,2.126,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6f,fab330_init150,x_LixSi,3.332,diffusion_length,1.513,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6f,fab330_init150,x_LixSi,0.2604,diffusion_length,6.546,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6g,fab100_init50,x_LixSi,0.0445,diffusion_length,4.95,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6g,fab100_init50,x_LixSi,3.192,diffusion_length,2.555,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6g,fab100_init50,x_LixSi,0.3586,diffusion_length,14.62,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6g,fab330_init50,x_LixSi,0.02593,diffusion_length,2.98,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6g,fab330_init50,x_LixSi,3.317,diffusion_length,1.744,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6g,fab330_init50,x_LixSi,0.28,diffusion_length,8.689,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6g,fab1000_init50,x_LixSi,0.02557,diffusion_length,2.195,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6g,fab1000_init50,x_LixSi,3.309,diffusion_length,1.279,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6g,fab1000_init50,x_LixSi,0.2666,diffusion_length,5.898,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6h,fab330_iso15,x_LixSi,0.02567,diffusion_length,4.216,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6h,fab330_iso15,x_LixSi,1.077,diffusion_length,18.19,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6h,fab330_iso15,x_LixSi,0.6139,diffusion_length,38.9,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6h,fab330_iso50,x_LixSi,0.02567,diffusion_length,2.964,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6h,fab330_iso50,x_LixSi,1.827,diffusion_length,10.37,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6h,fab330_iso50,x_LixSi,0.2713,diffusion_length,15.29,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+6h,fab330_iso150,x_LixSi,0.02567,diffusion_length,2.119,um,벡터 선의 두 가장자리 가운데,±3 %,시작
+6h,fab330_iso150,x_LixSi,2.783,diffusion_length,4.857,um,벡터 선의 두 가장자리 가운데,±3 %,첫 충전 끝
+6h,fab330_iso150,x_LixSi,1.6,diffusion_length,5.209,um,벡터 선의 두 가장자리 가운데,±3 %,가장 긴 곳
+7b,Hertzberg 실측,phi_Li,0,E,92,GPa,벡터 표식 중심,±1,
+7b,Hertzberg 실측,phi_Li,0.39,E,58,GPa,벡터 표식 중심,±1,
+7b,Hertzberg 실측,phi_Li,0.53,E,70,GPa,벡터 표식 중심,±1,
+7b,Hertzberg 실측,phi_Li,0.67,E,68,GPa,벡터 표식 중심,±1,
+7b,Hertzberg 실측,phi_Li,0.78,E,12,GPa,벡터 표식 중심,±1,
+7b,Hertzberg 실측,phi_Li,1,E,5,GPa,벡터 표식 중심,±1,
+7c,Hertzberg 실측,phi_Li,0,H,5,GPa,벡터 표식 중심,±0.05,
+7c,Hertzberg 실측,phi_Li,0.39,H,3.25,GPa,벡터 표식 중심,±0.05,
+7c,Hertzberg 실측,phi_Li,0.53,H,2.7,GPa,벡터 표식 중심,±0.05,
+7c,Hertzberg 실측,phi_Li,0.78,H,1.5,GPa,벡터 표식 중심,±0.05,
+S2b,0.014C charge1,x_LixSi,0.08,contact_area,4.978,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.014C charge1,x_LixSi,0.3,contact_area,6.391,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.014C charge1,x_LixSi,1,contact_area,10.23,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.014C charge1,x_LixSi,2,contact_area,17.67,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.014C charge1,x_LixSi,3,contact_area,25.77,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.014C,x_LixSi,3.306,contact_area,28.16,1e-10 m2,벡터 꼭짓점,±1 %,첫 충전 끝
+S2b,0.014C,x_LixSi,0.1922,contact_area,1.485,1e-10 m2,벡터 꼭짓점,±1 %,가장 작은 값
+S2b,0.041C (기준) charge1,x_LixSi,0.05,contact_area,5.028,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.041C (기준) charge1,x_LixSi,0.3,contact_area,6.619,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.041C (기준) charge1,x_LixSi,1,contact_area,10.79,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.041C (기준) charge1,x_LixSi,2,contact_area,18.62,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.041C (기준) charge1,x_LixSi,3,contact_area,26.56,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.041C (기준),x_LixSi,3.305,contact_area,29.76,1e-10 m2,벡터 꼭짓점,±1 %,첫 충전 끝
+S2b,0.041C (기준),x_LixSi,0.2813,contact_area,1.904,1e-10 m2,벡터 꼭짓점,±1 %,가장 작은 값
+S2b,0.137C charge1,x_LixSi,0.08,contact_area,4.955,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.137C charge1,x_LixSi,0.3,contact_area,6.438,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.137C charge1,x_LixSi,1,contact_area,10.45,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.137C charge1,x_LixSi,2,contact_area,17.98,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.137C charge1,x_LixSi,3,contact_area,25.35,1e-10 m2,벡터 꼭짓점,±1 %,
+S2b,0.137C,x_LixSi,3.163,contact_area,27.21,1e-10 m2,벡터 꼭짓점,±1 %,첫 충전 끝
+S2b,0.137C,x_LixSi,0.4831,contact_area,1.626,1e-10 m2,벡터 꼭짓점,±1 %,가장 작은 값
