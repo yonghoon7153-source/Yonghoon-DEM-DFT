@@ -24,6 +24,8 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU; no registered 
 from __future__ import annotations
 
 import contextlib
+import dataclasses
+from fractions import Fraction
 import functools
 import hashlib
 import io
@@ -95,8 +97,12 @@ def text_of(name):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-BASE = dict(s101_c12=0.840, s101_c14=0.846, s202_c12=0.800, s202_c14=0.808, s101_c12_half=0.843, s202_c12_half=0.796, s202_c12_mu00=0.812)
-SOLID = dict(s101_c12=0.8000, s101_c14=0.8020, s202_c12=0.8100, s202_c14=0.8130, s101_c12_half=0.8010, s202_c12_half=0.8090, s202_c12_mu00=0.8050)
+BASE = dict(s202_c8=0.953, s101_c8=0.941, s202_c12=0.948, s101_c12=0.937, s202_c14=0.947, s101_c14=0.936)                      # the six base runs, about where the text expects them
+OFF = dict(s202_c8_x=0.002, s202_c8_y=-0.001, s202_c8_xy=0.003, s101_c8_xy=-0.002, s202_c8_mu00=0.010, s202_c8_am025=-0.012, s202_c8_slow=0.004, s202_c12_xy=0.001)      # the others: so far from their base run
+SOLID = dict(s202_c8=0.8040, s101_c8=0.8035, s202_c12=0.8000, s101_c12=0.7998, s202_c14=0.7996, s101_c14=0.7995)
+SOLID_OFF = dict(s202_c8_x=0.0004, s202_c8_y=-0.0003, s202_c8_xy=0.0005, s101_c8_xy=-0.0004, s202_c8_mu00=0.0060, s202_c8_am025=0.0030, s202_c8_slow=0.0030, s202_c12_xy=0.0002)
+RUNS = ["s202_c8", "s101_c8", "s202_c12", "s101_c12", "s202_c8_x", "s202_c8_y", "s202_c8_xy", "s101_c8_xy", "s202_c8_mu00", "s202_c8_am025", "s202_c8_slow", "s202_c14", "s202_c12_xy", "s101_c14"]
+REPEATS = ["s202_c8_x", "s202_c8_y", "s202_c8_xy", "s101_c8_xy", "s202_c12_xy"]
 WEIGHTS = np.array([9, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1], float)
 
 
@@ -104,13 +110,17 @@ def grains_of(share):
     return (share * WEIGHTS / WEIGHTS.sum()).tolist()
 
 
-def seen(change=None, grains=None, solid=None, without=(), failed=()):
-    """Made-up readings of all runs: change {run: share}, grains {run: 16 shares}, solid {run: ..}."""
-    out = {}
-    for run, share in {**BASE, **(change or {})}.items():
-        out[run] = dict(failed=0, share=share, solid={**SOLID, **(solid or {})}[run], porosity_pct=20.0, grains=(grains or {}).get(run, grains_of(share)))
-    for run in failed:
-        out[run] = dict(failed=1)
+def values_of(base, off, change=None, away=None):
+    """{run: number} of all fourteen: change {base run: another number}, away {other run: so far from its base}."""
+    whole = {**base, **(change or {})}
+    return {**whole, **{run: whole["_".join(run.split("_")[:2])] + d for run, d in {**off, **(away or {})}.items()}}
+
+
+def seen(change=None, off=None, solid=None, solid_off=None, grains=None, without=(), failed=()):
+    """Made-up readings of all runs.  change, solid: {base run: number}; off, solid_off: {repeat or arm: so far from its base run}; grains: {run: 16 shares}."""
+    share, much = values_of(BASE, OFF, change, off), values_of(SOLID, SOLID_OFF, solid, solid_off)
+    out = {run: dict(failed=0, share=share[run], solid=much[run], porosity_pct=20.0, grains=(grains or {}).get(run, grains_of(share[run]))) for run in RUNS}
+    out.update({run: dict(failed=1) for run in failed})
     return {k: v for k, v in out.items() if k not in without}
 
 
@@ -118,44 +128,64 @@ class Plan(Temp):
     def test_the_numbers_are_those_of_the_registration(self):
         """Nobody can move a number of the program alone: the text says the same."""
         p, text = mk.plan(), text_of("registration_draft.md")
-        line = p["walk"]["lines"]
-        self.assertEqual(line, dict(share=0.05, solid=0.01, few_grains=5, se_part=0.10))
-        self.assertEqual((p["walk"]["tries"], p["target_gpa"], p["damp_hold"], p["mu_am"]), (1, 0.30, 0.05, dict(am=0.25, se=0.25)))
-        for words in ("0.05", "0.025", "0.01", "0.005", "10 %", "297–303 MPa", "12,380", "14,440", "DEVELOPMENT_DATA_ONLY", "physics_result: false", "s101", "s202", "반 칸", "마찰 0.5", "마찰 0", "Mach 2 × 10⁻⁴", "3 %"):
+        self.assertEqual(p["walk"]["lines"], dict(left_over=0.05, scatter=0.016, repeats_lost=2, old=dict(share=0.05, solid=0.01), friction=dict(share=0.05, solid=0.01), speed=dict(share=0.025, solid=0.005), se_part=0.10, few_grains=5, mean=0.05))
+        self.assertEqual((p["walk"]["grids"], p["walk"]["tries"], p["target_gpa"], p["damp_hold"]), ([8, 12, 14], 1, 0.30, 0.05))
+        self.assertEqual((p["read_if"], p["map_voxel_um"], p["pairs_within"]), (dict(recount=0.001, inside=0.01), 0.125, 1.2))
+        for words in ("두 충전 모두 **0.05 안** 인 가장 성긴 격자", "| 흔들림 | 0.016 보다 작음 |", "| 전의 선 · 12 ↔ 14 칸 | AM 몫 0.05 · 고체 몫 0.01 |", "남은 오차가 그 몫의 10 % 안일 때만", "| 속도 절반 | 고체 몫 0.005 · AM 몫 0.025 안 |",
+                      "마찰의 팔이 AM 몫 0.05 · 고체 몫 0.01 을 넘김", "바탕 여섯 가운데 하나라도, 또는 되풀이를 셋 못 읽음", "가 5 이하", "0.001 안에서 맞을 것", "1 % 안에서 맞을 것", "0.125 µm 칸마다", "297–303 MPa", "둘의 차 3 MPa · 기공 변화 0.1 %p",
+                      "8 칸 8,260 걸음 · 12 칸 12,380 · 14 칸 14,440", "67 · 207 MPa", "DEVELOPMENT_DATA_ONLY", "physics_result: false", "## 근거 논문"):
             self.assertIn(words, text)
-        self.assertEqual([(q["run"], q["pack"], q["cells"], q["mu"], q["shift"]) for q in p["walk"]["runs"]],
-                         [("s202_c14", "s202", 14, 0.5, 0.0), ("s202_c12", "s202", 12, 0.5, 0.0), ("s101_c14", "s101", 14, 0.5, 0.0), ("s101_c12", "s101", 12, 0.5, 0.0), ("s202_c12_half", "s202", 12, 0.5, 0.5), ("s202_c12_mu00", "s202", 12, 0.0, 0.0),
-                          ("s101_c12_half", "s101", 12, 0.5, 0.5)])
+        self.assertEqual({c: q["steps"] for c, q in p["still"].items()}, {"8": 8260, "12": 12380, "14": 14440})
         self.assertEqual((p["engine"]["transfer"], p["engine"]["contact_rule"], p["engine"]["touch_rule"], p["engine"]["wall_touch_rule"], p["env"]), ("double", "simultaneous", "local_gap", "local_gap", dict(TI_FAST_MATH="0")))
         self.assertIs(p["physics_result"], False)
         self.assertIn("DEVELOPMENT_DATA_ONLY", p["label"])
 
-    def test_beds_and_lines_are_those_of_wave_1h(self):
-        """The pins of the packings, the box and the two lines stand in its registration."""
+    def test_the_fourteen_runs(self):
+        """What every run is, in the order in which the cards take them, and that the text counts them so."""
+        with filled():
+            p = mk.plan()
+        still, half = [0.0, 0.0], 0.5
+        want = [("s202_c8", 8, 0.5, 0.5, still, "main"), ("s101_c8", 8, 0.5, 0.5, still, "main"), ("s202_c12", 12, 0.5, 0.5, still, "main"), ("s101_c12", 12, 0.5, 0.5, still, "main"),
+                ("s202_c8_x", 8, 0.5, 0.5, [half, 0.0], "main"), ("s202_c8_y", 8, 0.5, 0.5, [0.0, half], "main"), ("s202_c8_xy", 8, 0.5, 0.5, [half, half], "main"), ("s101_c8_xy", 8, 0.5, 0.5, [half, half], "main"),
+                ("s202_c8_mu00", 8, 0.0, 0.5, still, "main"), ("s202_c8_am025", 8, 0.5, 0.25, still, "main"), ("s202_c8_slow", 8, 0.5, 0.5, still, "half"), ("s202_c14", 14, 0.5, 0.5, still, "main"),
+                ("s202_c12_xy", 12, 0.5, 0.5, [half, half], "main"), ("s101_c14", 14, 0.5, 0.5, still, "main")]
+        self.assertEqual([(q["run"], q["cells"], q["mu"], q["mu_am"], q["shift"], q["lid"]) for q in p["walk"]["runs"]], want)
+        self.assertEqual([q["run"] for q in p["walk"]["runs"]], RUNS)
+        self.assertTrue(all(q["pack"] == q["run"][:4] for q in p["walk"]["runs"]))
+        text = text_of("registration_draft.md")
+        self.assertIn("## 2. 돌리는 것 — 런 열넷", text)
+        self.assertIn("8 칸 둘 → 12 칸 둘 → 8 칸의 나머지 → 14 칸 s202 → 12 칸 되풀이 → 14 칸 s101", text)
+        self.assertEqual(sum(int(m) for m in re.findall(r"(?m)^\| [^|]+ \| (\d) \| ", text.split("## 2. ")[1].split("## ")[0])), 14)
+        self.assertEqual([sum(q["cells"] == c for q in p["walk"]["runs"]) for c in (8, 12, 14)], [9, 3, 2])
+
+    def test_beds_are_those_of_wave_1h(self):
+        """The pins of the packings, the box and the old line stand in its registration."""
         text = (ROOT / "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md").read_text(encoding="utf-8")
         for k, words in (("s101", "60db4631…f68bb23c"), ("s202", "99f8d360…b842ce68")):
             self.assertIn(words, text)
             self.assertEqual((mk.PACKS[k]["sha256"][:8], mk.PACKS[k]["sha256"][-8:]), tuple(words.split("…")))
-        for words in ("RVE `20 × 20 × 18 µm` · AM 16 (`d_am = 6.0 µm`) · SE 2,555 (`d_se = 1.0 µm`) · `80:20 wt%`", r"`\|ΔΦ\| < 0.01`", r"`\|Δf_AM\| < 0.05`", "`μ_AM_AM = 0.25` · `μ_AM_SE = 0.25`", "[240, 240, 232]", "[280, 280, 269]", "43,276,147", "69,020,179"):
+        for words in ("RVE `20 × 20 × 18 µm` · AM 16 (`d_am = 6.0 µm`) · SE 2,555 (`d_se = 1.0 µm`) · `80:20 wt%`", r"`\|ΔΦ\| < 0.01`", r"`\|Δf_AM\| < 0.05`", "[240, 240, 232]", "[280, 280, 269]", "43,276,147", "69,020,179"):
             self.assertIn(words, text)
         b = mk.BOX
         self.assertEqual((b["lx_um"], b["ly_um"], b["lz_um"], b["d_am_um"], b["d_se_um"], b["am_wt_frac"], b["n_am_target"], b["dens_gen"]), (20.0, 20.0, 18.0, 6.0, 1.0, 0.80, 16, "lab20261014"))
-        self.assertEqual((mk.COUNTED[12]["points"], mk.COUNTED[14]["points"], mk.COUNTED[12]["grid"], mk.COUNTED[14]["grid"]), (43276147, 69020179, [240, 240, 232], [280, 280, 269]))
+        self.assertEqual({c: (q["points"], q["grid"]) for c, q in mk.COUNTED.items()}, {8: (12802895, [160, 160, 158]), 12: (43276147, [240, 240, 232]), 14: (69020179, [280, 280, 269])})
 
     def test_the_lid_is_that_of_stage_3(self):
-        """Lid program, servo, damping, windows of the stop rule, line for lost surface points: those of the plan inside the block that was sealed and pasted.  The stretch of the rule lasts
-        as long in time, not in steps."""
+        """Both lid programs, servo, damping, windows of the stop rule, line for lost surface points: those of the plan inside the block that was sealed and pasted.  The stretch of the rule
+        lasts as long in time, not in steps."""
         sealed_block = (mk3.FOLDER / mk3.FIRM["block"]).read_text(encoding="utf-8")
         q = json.loads(re.search(r"plan\.json\" <<'(\w+)'\n(.*?)\n\1\n", sealed_block, re.S)[2])
         p = json.loads(json.dumps(mk.plan()))
         self.assertEqual({k: p[k] for k in ("servo_mean_frames", "damp_hold", "target_gpa", "engine", "lost_share", "pace")}, {k: q[k] for k in ("servo_mean_frames", "damp_hold", "target_gpa", "engine", "lost_share", "pace")})
-        self.assertEqual(p["lids"], dict(main=q["lids"]["main"]))
-        self.assertEqual((p["lids"]["main"]["servo_kp"], p["servo_mean_frames"], p["lost_share"]), (4.0, 20, 0.03))
+        self.assertEqual(p["lids"], q["lids"])
+        main, half = p["lids"]["main"], p["lids"]["half"]
+        self.assertEqual((main["servo_kp"], p["servo_mean_frames"], p["lost_share"]), (4.0, 20, 0.03))
+        self.assertEqual((half["mach"], half["slow_at"], half["slow_factor"] / main["slow_factor"], half["servo_kp"] * half["slow_factor"]), (main["mach"], main["slow_at"], 0.5, main["servo_kp"] * main["slow_factor"]))      # half as fast after 30 MPa, the hold as firm
         self.assertIn(q["variant"], p["lid_of"])
         for c, v in p["still"].items():
             self.assertEqual({k: a for k, a in v.items() if k != "steps"}, {k: a for k, a in q["still"].items() if k != "steps"})
             self.assertEqual(v["steps"] % 20, 0)
-            self.assertAlmostEqual(v["steps"] / mk.step_ratio() * 12 / int(c), q["still"]["steps"], delta=10)
+            self.assertAlmostEqual(v["steps"] / mk.step_ratio() * 12 / int(c), q["still"]["steps"], delta=13)
         self.assertEqual(p["hold_steps"] * 2, q["hold_most"])                                                 # the engine counts in steps of 6 cells
         self.assertAlmostEqual(mk.step_ratio(), 1.2378, 4)
 
@@ -172,23 +202,23 @@ class Plan(Temp):
         """The way of the lid in one step and the length of the hold are those of the old program's clock (NumPy)."""
         import suyoung_3d_am_benchmark as old
         p = mk.plan()
-        for c in (12, 14):
+        for c in (8, 12, 14):
             k = old.compute_3way_physical_clock_schedule(am_model="full_mpm", lx_um=20.0, d_se_um=1.0, cells_per_d_se=c, e_se_gpa=22.06, nu_se=0.36, e_am_gpa=140.0, nu_am=0.25, platen_mach=p["lids"]["main"]["mach"], hold_steps=p["hold_steps"], dens_gen="lab20261014")
             self.assertAlmostEqual(k["v_wall"] * k["dt"] * 20.0, p["beds"][f"s101@{c}"]["um_per_step"], 12)
             self.assertAlmostEqual(k["v_wall"] / k["cfl_se"]["c_p"], 0.01, 12)
-            self.assertAlmostEqual(k["hold_steps_eff"] / p["still"][str(c)]["steps"], 20.0, delta=0.02)          # the longest hold = twenty stretches of the stop rule, as in stage 3
+            self.assertAlmostEqual(k["hold_steps_eff"] / p["still"][str(c)]["steps"], 20.0, delta=0.03)          # the longest hold = twenty stretches of the stop rule, as in stage 3
 
     def test_the_blanks(self):
-        """As long as stage 3 has not given its values nothing can be run; with them every run has the value of its friction; no value for friction 0: no such run."""
+        """As long as stage 3 has not given its values nothing can be run; with them every run has the value of the friction between its SE grains; no value for friction 0: no such run."""
         with filled(mu05=None, mu00=None):
             p = mk.plan()
             self.assertEqual({q["sy"] for q in p["walk"]["runs"]}, {None})
-            self.assertEqual(len(p["walk"]["runs"]), 7)
+            self.assertEqual(len(p["walk"]["runs"]), 14)
         with filled():
             self.assertEqual({(q["mu"], q["sy"]) for q in mk.plan()["walk"]["runs"]}, {(0.5, 0.392), (0.0, 0.451)})
+            self.assertEqual([q["run"] for q in mk.plan()["walk"]["runs"] if q["sy"] == 0.451], ["s202_c8_mu00"])
         with filled(mu00=None):
-            self.assertEqual([q["run"] for q in mk.plan()["walk"]["runs"] if not q["mu"]], [])
-            self.assertEqual(len(mk.plan()["walk"]["runs"]), 6)
+            self.assertEqual([q["run"] for q in mk.plan()["walk"]["runs"]], [q for q in RUNS if q != "s202_c8_mu00"])
 
     def test_the_blanks_of_the_text(self):
         """The text has two blanks as long as fill.json has them, and the same numbers once it has numbers."""
@@ -230,37 +260,66 @@ class Plan(Temp):
         self.assertIn("stage 3 ended with HOLD", str(c.exception))
 
     def test_the_table_of_the_registration(self):
-        """Steps, hours and memory of the beds, and the sums for one card (the usual case) and two, as they stand in the text."""
+        """Points, memory, steps, time per step and hours of the beds, how many runs, and the sums for one card, as they stand in the text."""
         with filled():
             p = mk.plan()
-        text = text_of("registration_draft.md")
-        for c in (12, 14):
+        text, runs = text_of("registration_draft.md"), p["walk"]["runs"]
+        for c in (8, 12, 14):
             q = p["beds"][f"s202@{c}"]
-            row = next(r for r in text.splitlines() if r.startswith(f"| {c} 칸 |")).strip("| ").split(" | ")
-            hours = s3.hours_of(p, dict(pack="s202", cells=c, lid="main"))
+            self.assertEqual(q, p["beds"][f"s101@{c}"])
+            row = next(r for r in text.splitlines() if re.match(rf"\| {c} 칸 \| [\d.]+ \|", r)).strip("| ").split(" | ")
             gb = rn.fields_gb(q, q["colours"], q["list_fraction"], q["grid"][2])
             self.assertEqual((row[1], row[2], row[4]), (f"{q['points'] / 1e6:.1f}", f"{gb:.1f}", f"{q['ms']:.0f}"), row)
             self.assertEqual(int(row[3]), round((q["steps_load"] + q["steps_hold"]) / 1000))
-            self.assertAlmostEqual(float(row[5]), hours, delta=0.051)
-        one, two = (lanes_at_work(p, n)[0] for n in (1, 2))
-        self.assertIn(f"카드 하나 = **{one:.0f} 시간** · 카드 둘 = **{two:.0f} 시간**", text)
-        self.assertIn(f"1.5 배 느리면 {lanes_at_work(p, 1, pace=1.5)[0]:.0f} · {lanes_at_work(p, 2, pace=1.5)[0]:.0f} 시간", text)
-        pair, base = (lanes_at_work(p, 1, p["walk"]["runs"][:n])[0] for n in (2, 4))
-        self.assertIn(f"첫 짝 (s202 의 12 ↔ 14 칸) 은 {pair:.0f} 시간, 바탕 넷은 {base:.0f} 시간 뒤", text)
-        self.assertLess(lanes_at_work(p, 1, pace=1.5)[0], mk.HOURS * mk.LINKS[1])                              # one line of jobs is long enough even then
-        self.assertLess(lanes_at_work(p, 2, pace=1.5)[0], mk.HOURS * mk.LINKS[2])
+            hours = f"{s3.hours_of(p, dict(pack='s202', cells=c, lid='main')):.1f}"
+            self.assertEqual(row[5], hours + (f" (절반 속도 {s3.hours_of(p, dict(pack='s202', cells=c, lid='half')):.1f})" if c == 8 else ""))
+            self.assertEqual(int(row[6]), sum(q["cells"] == c for q in runs))
+        self.assertEqual(p["beds"]["s202@8"]["ms"], 98.8)                                                     # measured (block 2c)
+        self.assertIn("평균 98.8 ↔ 식 67.7 ms", (ROOT / "docs/data/suyoung_3d_gpu2_b2c_early_20261224/README.md").read_text(encoding="utf-8"))
+        for c in (12, 14):
+            self.assertAlmostEqual(p["beds"][f"s202@{c}"]["ms"], 1.46 * 1.39 * (2.0 + 3.65 * mk.COUNTED[c]["points"] / 1e6), delta=0.051)
+        one, first = lanes_at_work(p, 1)[0], lanes_at_work(p, 1, runs[:4])[0]
+        self.assertIn(f"카드 하나로 **{one:.0f} 시간 (닷새)** · 첫 넷은 {first:.0f} 시간", text)
+        self.assertIn(f"카드 {one:.0f} 시간을 단계 ③ 바로 뒤에", text)
+        self.assertIn(f"첫 넷 ({first:.0f} 시간) 에서 답의 윤곽이 나온다", text)
+        self.assertIn(f"8 칸이면 한 런이 {s3.hours_of(p, runs[0]):.1f} 시간, 12 칸이면 {s3.hours_of(p, runs[2]):.1f} 시간", text)
+        for cards in (1, 2, 3):                                                                              # the jobs of a line are enough even when everything takes a fifth longer
+            self.assertLess(lanes_at_work(p, cards, pace=1.2)[0], mk.HOURS * mk.LINKS[cards], cards)
+
+    def test_the_disk(self):
+        """States on the disk at the worst moment: of every run that is over the last one, of every run that is pressed three (two on the way and the one that is being written)."""
+        with filled():
+            p = mk.plan()
+        state = lambda q: (p["beds"][rn.key(q)]["points"] * (24 + 12 + 36 + 36) + p["beds"][rn.key(q)]["marks"] * 24) / 1e9
+        sizes = {c: state(dict(pack="s202", cells=c)) for c in (8, 12, 14)}
+        self.assertEqual({c: round(v, 1) for c, v in sizes.items()}, {8: 1.4, 12: 4.7, 14: 7.5})
+        for cards in (1, 2):
+            most, free, done, going = 0.0, [0.0] * cards, 0.0, []
+            for q in p["walk"]["runs"]:                                                                      # the lanes take them in this order
+                i = free.index(min(free))
+                t = free[i]
+                done += sum(s for end, s in going if end <= t)
+                going = [(end, s) for end, s in going if end > t] + [(t + s3.hours_of(p, q), state(q))]
+                free[i] = t + s3.hours_of(p, q)
+                most = max(most, done + 3 * sum(s for _, s in going))
+            self.assertLess(most + 5, mk.DISK_GB, cards)
+        self.assertGreater(p["disk_gb"], 3 * sizes[14] + 5)                                                    # to begin one more run
+        self.assertIn(f"모두 약 {sum(state(q) for q in p['walk']['runs']):.0f} GB", text_of("run.md"))
 
     def test_the_arithmetic_of_the_lines(self):
-        """What the text says about chance: normal errors."""
-        inside = lambda line, spread: math.erf(line / spread / math.sqrt(2))
-        self.assertAlmostEqual(1 - inside(0.05, 0.025), 1 / 20, delta=0.006)                                   # a difference that scatters by half the line crosses it one time in twenty
-        self.assertAlmostEqual(inside(0.025, 0.05), 0.4, delta=0.02)                                          # scatter as large as the line: one repeat misses it four times in ten,
-        self.assertAlmostEqual(inside(0.025, 0.05) ** 2, 0.15, delta=0.005)                                    # two repeats one and a half times
-        self.assertAlmostEqual((1 / 14) / (1 / 12 - 1 / 14), 6.0, 9)                                          # what is left at 14 cells, first and second order
-        self.assertAlmostEqual((1 / 14 ** 2) / (1 / 12 ** 2 - 1 / 14 ** 2), 2.8, delta=0.05)
-        self.assertEqual(rn.LEFT_AT_14, (2.8, 6.0))
-        for words in ("스무 번에 한 번", "열에 넷", "열에 하나 반", "6 배", "2.8 배"):
-            self.assertIn(words, text_of("registration_draft.md"))
+        """What the text says: an error that goes with the size of the cell; what the line leaves for difference and scatter; the two sums of chance."""
+        text = text_of("registration_draft.md")
+        self.assertIn("× 1.56 (12 칸에서 쓸 때) 또는 × 2.33 (8 칸에서 쓸 때)", text)
+        self.assertEqual((f"{rn.factor(12, 8, 14):.2f}", f"{rn.factor(8, 8, 14):.2f}"), ("1.56", "2.33"))
+        self.assertIn("8 ↔ 14 칸 차의 0.22 배 + 흔들림의 두 배보다 작음", text)
+        self.assertIn(f"× {rn.factor(12, 12, 14):g} (12 칸) · × {rn.factor(8, 12, 14):g} (8 칸)", text)
+        self.assertIn("12 칸이면 차와 흔들림을 더해 0.032, 8 칸이면 0.021 안이어야 한다", text)
+        self.assertEqual((f"{0.05 / rn.factor(12, 8, 14):.3f}", f"{0.05 / rn.factor(8, 8, 14):.3f}"), ("0.032", "0.021"))
+        self.assertAlmostEqual(2 * 0.016 * rn.factor(12, 8, 14), 0.05, delta=0.0003)                            # scatter of 0.016 fills the line all by itself
+        old = {c: v for c, v in zip((8, 12, 16), (0.928, 0.923, 0.921))}                                      # small beds of block 1: how the difference shrinks
+        self.assertAlmostEqual((1 / 8 - 1 / 12) / (1 / 12 - 1 / 16), 2.0, 9)
+        self.assertAlmostEqual((1 / 64 - 1 / 144) / (1 / 144 - 1 / 256), 2.9, delta=0.05)
+        self.assertGreater(old[8] - old[12], 2 * (old[12] - old[16]))
 
 
 def lanes_at_work(p, cards, runs=None, pace=1.0):
@@ -277,9 +336,12 @@ def lanes_at_work(p, cards, runs=None, pace=1.0):
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Weigh(unittest.TestCase):
+    """The lines of registration_draft.md 3 and the answers of 4, from made-up readings."""
+
     def setUp(self):
         with filled():
-            self.p = mk.plan()
+            self.p = json.loads(json.dumps(mk.plan()))
+        self.line = self.p["walk"]["lines"]
 
     def ending(self, **k):
         w = rn.walk(self.p, seen(**k))
@@ -287,48 +349,180 @@ class Weigh(unittest.TestCase):
         return w
 
     def test_every_run_has_a_name_in_words(self):
-        self.assertEqual([rn.named(q) for q in ("s202_c14", "s101_c12_half", "s202_c12_mu00")], ["s202 · 14 칸", "s101 · 12 칸 · 반 칸 옮김", "s202 · 12 칸 · 마찰 0"])
+        self.assertEqual([rn.named(q) for q in RUNS], ["s202 · 8 칸", "s101 · 8 칸", "s202 · 12 칸", "s101 · 12 칸", "s202 · 8 칸 · x 로 반 칸 옮김", "s202 · 8 칸 · y 로 반 칸 옮김", "s202 · 8 칸 · x · y 로 반 칸 옮김", "s101 · 8 칸 · x · y 로 반 칸 옮김",
+                                                       "s202 · 8 칸 · SE 끼리 마찰 0", "s202 · 8 칸 · AM 이 낀 마찰 0.25", "s202 · 8 칸 · 판 절반 속도", "s202 · 14 칸", "s202 · 12 칸 · x · y 로 반 칸 옮김", "s101 · 14 칸"])
 
     def test_the_order_and_the_end(self):
         """All runs may start at any time, in the order of the plan; it ends when each was read or broke down, never before."""
         w = rn.walk(self.p, {})
-        self.assertEqual([q["run"] for q in w["runs"]], [q["run"] for q in self.p["walk"]["runs"]])
-        self.assertEqual((w["ending"], w["last"], w["why"], w["next"]), (None, True, [], []))
+        self.assertEqual([q["run"] for q in w["runs"]], RUNS)
+        self.assertEqual((w["ending"], w["last"], w["why"], w["next"], w["beside"]), (None, True, [], [], []))
         full = seen()
-        for n in range(len(self.p["walk"]["runs"])):
-            some = {q["run"]: full[q["run"]] for q in self.p["walk"]["runs"][:n]}
+        for n in range(14):
+            some = {q: full[q] for q in RUNS[:n]}
             w = rn.walk(self.p, some)
-            self.assertIsNone(w["ending"])
-            self.assertEqual(len(w["runs"]), 7 - n)
-        self.assertEqual(rn.walk(self.p, dict(some, s101_c12_half=dict(failed=1)))["ending"], "SAME")             # one repeat is enough; what broke down is told
-        self.assertIn("스스로 멈춘 런: s101 · 12 칸 · 반 칸 옮김", rn.walk(self.p, dict(some, s101_c12_half=dict(failed=1)))["why"])
+            self.assertEqual((w["ending"], w["next"], [q["run"] for q in w["runs"]]), (None, [], RUNS[n:]))
+        w = rn.walk(self.p, dict(full, s202_c8_x=dict(failed=1)))                                              # a repeat fewer is no reason to stop; what broke down is told
+        self.assertEqual((w["ending"], w["runs"], w["broke"]), ("EIGHT", [], ["s202_c8_x"]))
+        self.assertIn("스스로 멈춘 런: s202 · 8 칸 · x 로 반 칸 옮김", w["why"])
 
-    def test_the_share_does_not_hang_on_the_grid(self):
+    def test_the_factors(self):
+        """An error that falls with the size of the cell, in units of the difference between two grids: by hand, as fractions."""
+        size = lambda n: Fraction(1, n)
+        for used, a, b, want in ((8, 8, 14, Fraction(7, 3)), (12, 8, 14, Fraction(14, 9)), (8, 12, 14, Fraction(21, 2)), (12, 12, 14, Fraction(7))):
+            self.assertEqual(size(used) / (size(a) - size(b)), want)
+            self.assertEqual(rn.factor(used, a, b), float(want))
+        self.assertEqual((size(12) - size(14)) / (size(8) - size(14)), Fraction(2, 9))
+
+    def test_an_error_that_goes_with_the_cell_is_found(self):
+        """Readings of 0.9 + 0.4 / cells: what is left on 8 cells is 0.05, on 12 it is 0.0333, whatever the sign."""
+        for sign in (1, -1):
+            q = rn.left_over({c: 0.9 + sign * 0.4 / c for c in (8, 12, 14)}, 0.0)
+            self.assertAlmostEqual(q["on"][8], 0.05, 12)
+            self.assertAlmostEqual(q["on"][12], 0.4 / 12, 12)
+
+    def test_three_points_that_are_not_in_a_line(self):
+        """By hand.  First case: 12 cells lie far from both others; the largest difference counts (0.190), not the pair of close grids alone (0.156)."""
+        q = rn.left_over({8: 0.80, 12: 0.9223, 14: 0.90}, 0.0)
+        self.assertFalse(q["in_line"])
+        self.assertAlmostEqual(q["far"], 0.1223, 12)
+        self.assertAlmostEqual(q["on"][12], 0.1902, 4)
+        self.assertAlmostEqual(7 * 0.0223, 0.1561, 9)
+        self.assertAlmostEqual(q["on"][8], 0.2854, 4)
+        q = rn.left_over({8: 0.900, 12: 0.910, 14: 0.900}, 0.0)                                               # here the close grids say more: 7 and 10.5 times their difference
+        self.assertFalse(q["in_line"])
+        self.assertAlmostEqual(q["on"][12], 0.070, 12)
+        self.assertAlmostEqual(q["on"][8], 0.105, 12)
+        q = rn.left_over({8: 0.900, 12: 0.910, 14: 0.900}, 0.006)                                             # the same within the scatter: the plain rule, (0.010 + 2 x 0.006) x 14/9
+        self.assertTrue(q["in_line"])
+        self.assertAlmostEqual(q["on"][12], 0.022 * 14 / 9, 12)
+        self.assertAlmostEqual(q["on"][8], 0.022 * 7 / 3, 12)
+
+    def test_the_edge_of_in_a_line(self):
+        """|f12 - f14| smaller than 2/9 |f8 - f14| + 2 r; on it is not smaller.  From zero, so that the differences are exact."""
+        for far, r in ((0.09, 0.0), (0.09, 0.004), (0.0, 0.004)):
+            edge = 2 / 9 * far + 2 * r
+            for d, inside in ((edge * (1 - 1e-9), True), (edge, False), (edge * (1 + 1e-9), False)):
+                q = rn.left_over({8: far, 12: d, 14: 0.0}, r)
+                self.assertIs(q["in_line"], inside, (far, r, d))
+                self.assertAlmostEqual(q["edge"], edge, 15)
+                plain = (far + 2 * r if far else d + 2 * r) * 14 / 9
+                self.assertAlmostEqual(q["on"][12], plain if inside else max(plain, 7 * d), 9)
+        self.assertGreater(7 * 0.02, (0.09 + 0.0) * 14 / 9 * 0.99)                                             # (at the edge without scatter the two counts meet: 7 x 2/9 = 14/9)
+
+    def test_the_largest_difference(self):
+        """Whichever pair of grids it is."""
+        for f, far in (({8: 0.93, 12: 0.95, 14: 0.955}, 0.025), ({8: 0.93, 12: 0.96, 14: 0.955}, 0.030), ({8: 0.95, 12: 0.93, 14: 0.96}, 0.030)):
+            for sign in (1, -1):
+                self.assertAlmostEqual(rn.left_over({c: sign * v for c, v in f.items()}, 0.002)["far"], far + 0.004, 12)
+
+    def test_the_scatter(self):
+        """Root mean square of what each repeat differs from its own base run on its own grid; over those that exist."""
         w = self.ending()
-        self.assertEqual((w["ending"], w["solid"]), ("SAME", "SAME"))
-        self.assertAlmostEqual(w["grid"]["s202"]["share"], 0.008)
-        said = " ".join(w["next"])
-        for words in ("단계 ⑤ 는 12 칸 · 지금 상자로 간다", "두 충전의 몫이 0.040 다르다", "충전 5 개쯤", "14 칸에서 남았을 몫은 0.022–0.048 까지일 수 있다", "고체 몫도 선 안이다", "SE 가 지는 몫은 두 격자에서 4 % 다르다 (선 10 %) → 단계 ⑤ 에서 SE 압력을 말해도 된다", "단계 ⑤ 는 마찰 0.5 하나로"):
+        self.assertAlmostEqual(w["scatter"]["share"], math.sqrt((2 ** 2 + 1 ** 2 + 3 ** 2 + 2 ** 2 + 1 ** 2) / 5) * 1e-3, 12)
+        self.assertAlmostEqual(w["scatter"]["solid"], math.sqrt((4 ** 2 + 3 ** 2 + 5 ** 2 + 4 ** 2 + 2 ** 2) / 5) * 1e-4, 12)
+        self.assertEqual((w["scatter"]["n"], w["scatter"]["of"], list(w["again"])), (5, 5, REPEATS))
+        self.assertAlmostEqual(w["again"]["s202_c12_xy"]["share"], 0.001, 12)                                   # beside 12 cells, not beside 8
+        self.assertAlmostEqual(w["again"]["s101_c8_xy"]["share"], -0.002, 12)
+        w = self.ending(failed=["s202_c8_y", "s202_c12_xy"])
+        self.assertAlmostEqual(w["scatter"]["share"], math.sqrt((2 ** 2 + 3 ** 2 + 2 ** 2) / 3) * 1e-3, 12)
+        self.assertEqual((w["scatter"]["n"], w["ending"]), (3, "EIGHT"))
+
+    def test_eight_cells_will_do(self):
+        w = self.ending()
+        r = math.sqrt(19 / 5) * 1e-3
+        self.assertEqual((w["ending"], w["grid"], w["packings"]), ("EIGHT", 8, 8))
+        for k, d in (("s202", 0.006), ("s101", 0.005)):
+            self.assertTrue(w["left"][k]["share"]["in_line"])
+            self.assertAlmostEqual(w["left"][k]["share"]["on"][8], (d + 2 * r) * 7 / 3, 12)
+            self.assertAlmostEqual(w["left"][k]["share"]["on"][12], (d + 2 * r) * 14 / 9, 12)
+        said, why, beside = (" ".join(w[k]) for k in ("next", "why", "beside"))
+        for words in ("단계 ⑤ 는 8 칸 · 충전 여덟", "순수 SE 기공이 8 칸에서도 창 안인지", "접촉 넓이와 되돌아옴은 8 ↔ 12 칸 한 짝으로 따로"):
             self.assertIn(words, said)
+        for words in ("s202: 8 · 12 · 14 칸의 AM 몫 0.953 · 0.948 · 0.947 → 남은 오차 8 칸 0.023 · 12 칸 0.015 (선 0.05)", "흔들림 (되풀이 5 개 가운데 5 개): AM 몫 0.0019 (선 0.016)"):
+            self.assertIn(words, why)
+        for words in ("전의 선 · 12 ↔ 14 칸", "s202 AM 몫 -0.001 · 고체 몫 -0.0004 선 안", "고체 몫에는 ± 를 붙여 적는다 (8 칸)", "SE 끼리의 마찰 0.5 → 0", "단계 ⑤ 는 마찰 0.5 하나로", "단계 ⑤ 의 판은 지금 속도 그대로"):
+            self.assertIn(words, beside)
+
+    def test_twelve_cells(self):
+        w = self.ending(change=dict(s202_c8=0.930))
+        r = math.sqrt(19 / 5) * 1e-3
+        self.assertEqual((w["ending"], w["grid"]), ("TWELVE", 12))
+        self.assertAlmostEqual(w["left"]["s202"]["share"]["on"][8], (0.018 + 2 * r) * 7 / 3, 12)
+        self.assertGreater(w["left"]["s202"]["share"]["on"][8], 0.05)
+        self.assertLess(w["left"]["s202"]["share"]["on"][12], 0.05)
+        self.assertIn("단계 ⑤ 는 12 칸 · 충전 셋에서 시작", w["next"][0])
+        self.assertNotIn("8 ↔ 12 칸 한 짝", " ".join(w["next"]))
+
+    def test_both_packings_have_to_meet_the_line(self):
+        for k in ("s101", "s202"):
+            low = {"s101": 0.918, "s202": 0.929}[k]                                                          # 0.019 under 12 cells: too much for 8 cells, not for 12
+            self.assertEqual(self.ending(change={f"{k}_c8": low})["ending"], "TWELVE", k)
+            self.assertEqual(self.ending(change={f"{k}_c8": low - 0.02})["ending"], "GRID", k)
 
     def test_both_sides_of_the_line(self):
-        """Smaller than 0.05 in both packings; exactly 0.05 is not smaller."""
-        for d, ending in ((0.0499, "SAME"), (-0.0499, "SAME"), (-0.0501, "GRID")):
-            for k in ("s101", "s202"):
-                self.assertEqual(self.ending(change={f"{k}_c12": 0.75, f"{k}_c14": 0.75 + d, f"{k}_c12_half": 0.75})["ending"], ending, (d, k))
-        w = self.ending(change=dict(s101_c12=0.80, s101_c14=0.86, s202_c12=0.80, s202_c14=0.74, s101_c12_half=0.80, s202_c12_half=0.80))
-        self.assertEqual(w["ending"], "GRID")                                                                 # two packings that go opposite ways do not make up for each other
-        for d, half, ending in ((0.05, 0.0, "GRID"), (0.0, 0.025, "SCATTER"), (0.0, 0.0, "SAME")):              # from zero, so that the difference is the line to the last digit
-            self.assertEqual(self.ending(change=dict(s101_c12=0.0, s101_c14=d, s101_c12_half=half))["ending"], ending)
+        """0.05 with the numbers of the plan, no scatter: 0.0214 between the grids meets it on 8 cells, 0.0215 does not; on 12 cells 0.0321 and 0.0322."""
+        quiet = {q: 0.0 for q in REPEATS}
+        for d, ending in ((0.0214, "EIGHT"), (0.0215, "TWELVE"), (0.0321, "TWELVE"), (0.0322, "GRID")):
+            for sign in (1, -1):
+                w = self.ending(change=dict(s202_c8=0.9 + sign * d, s202_c12=0.9, s202_c14=0.9), off=quiet)
+                self.assertEqual((w["ending"], w["scatter"]["share"]), (ending, 0.0), (d, sign))
+
+    def test_exactly_on_the_line(self):
+        """What is left over may be as large as the line: the line is put on the very number, and a hair below it."""
+        for ending, other, change, cells in (("EIGHT", "TWELVE", dict(s202_c8=0.955), 8), ("TWELVE", "GRID", dict(s202_c8=0.930), 12)):
+            left = self.ending(change=change)["left"]
+            most = max(q["share"]["on"][cells] for q in left.values())
+            for line, want in ((most, ending), (math.nextafter(most, 0.0), other), (math.nextafter(most, 1.0), ending)):
+                self.p["walk"]["lines"]["left_over"] = line
+                self.assertEqual(self.ending(change=change)["ending"], want, (ending, line))
 
     def test_the_scatter_decides_first(self):
-        """A repeat that differs by half a line or more: nothing is said about the grid, whatever the pairs say."""
-        for d, ending in ((0.0249, "SAME"), (0.0251, "SCATTER"), (-0.026, "SCATTER")):
-            self.assertEqual(self.ending(change=dict(s202_c12_half=0.800 + d))["ending"], ending)
-        w = self.ending(change=dict(s202_c14=0.90, s202_c12_half=0.84))
-        self.assertEqual(w["ending"], "SCATTER")
+        """From 0.016 on nothing is said about the grid, even where 12 cells would still meet their line; exactly 0.016 is too much."""
+        flat = {q: 0.9 for q in BASE}
+        for d, ending in ((0.0159, "TWELVE"), (0.0161, "SCATTER"), (-0.0161, "SCATTER")):
+            w = self.ending(change=flat, off={q: d for q in REPEATS})
+            self.assertEqual(w["ending"], ending, d)
+            self.assertAlmostEqual(w["scatter"]["share"], abs(d), 12)
+        self.assertLess(0.0161 * 2 * 14 / 9, 0.0501)                                                          # (as good as on the line of what is left over)
+        zero, step = {q: 0.0 for q in BASE}, 2.0 ** -6                                                        # exact arithmetic: five squares of a power of two
+        for line, ending in ((step, "SCATTER"), (math.nextafter(step, 0.0), "SCATTER"), (math.nextafter(step, 1.0), "TWELVE")):
+            self.line["scatter"] = line
+            self.assertEqual(self.ending(change=zero, off={q: step for q in REPEATS})["ending"], ending, line)
+
+    def test_what_scatter_asks_for(self):
+        w = self.ending(off=dict(s202_c8_x=0.05))
+        self.assertEqual((w["ending"], w["grid"], w["packings"]), ("SCATTER", None, 8))
         self.assertIn("격자 이야기를 하지 않는다", w["next"][0])
-        self.assertIn("말하지 않는다", " ".join(w["next"]))
+        self.assertIn("± 와 함께만", " ".join(w["next"]))
+        self.assertIn("충전 여덟이나 더 큰 상자", " ".join(w["next"]))
+        self.assertIn("SE 압력을 말하지 않는다", " ".join(w["beside"]))
+        self.assertIn("고른 격자가 없어 12 칸에서 셈", " ".join(w["beside"]))
+
+    def test_held_back(self):
+        """Each of the six base runs is needed, and three of the five repeats."""
+        for run in BASE:
+            w = self.ending(failed=[run])
+            self.assertEqual((w["ending"], w["grid"], w["packings"]), ("HOLD", None, None), run)
+            self.assertIn(f"바탕 여섯이 다 있지 않다: {rn.named(run)}", w["why"])
+            self.assertEqual(w["next"], ["단계 ⑤ 로 가지 않는다.  까닭을 먼저 본다"])
+        for n, ending in ((1, "EIGHT"), (2, "EIGHT"), (3, "HOLD"), (5, "HOLD")):
+            for lost in (REPEATS[:n], REPEATS[-n:]):
+                w = self.ending(failed=lost)
+                self.assertEqual(w["ending"], ending, lost)
+        self.assertIn("되풀이 5 개 가운데 5 개를 못 읽었다 (2 개까지는 된다)", " ".join(w["why"]))
+        w = self.ending(failed=["s202_c8_mu00", "s202_c8_am025", "s202_c8_slow"])                               # the arms decide nothing about the grid
+        self.assertEqual(w["ending"], "EIGHT")
+        self.assertEqual(sum("읽지 못했다" in q for q in w["beside"]), 3)
+
+    def test_the_order_of_the_endings(self):
+        """Where two would do, the first of the list is said: held back, scatter, eight, twelve, grid."""
+        loud, far = dict(s202_c8_x=0.05), dict(s202_c8=0.80)
+        self.assertEqual(self.ending(off=loud, failed=["s101_c14"])["ending"], "HOLD")
+        self.assertEqual(self.ending(off=loud, change=far)["ending"], "SCATTER")
+        w = self.ending()                                                                                    # both grids meet the line: the coarser one
+        self.assertTrue(all(q["share"]["on"][c] <= 0.05 for q in w["left"].values() for c in (8, 12)))
+        self.assertEqual(w["ending"], "EIGHT")
 
     def test_which_grains(self):
         """1: one grain alone.  16: all alike.  About 10: drawn at random."""
@@ -339,78 +533,214 @@ class Weigh(unittest.TestCase):
         rng = np.random.default_rng(1)
         n = [rn.few_or_many(a, (np.array(a) + 0.003 * rng.standard_normal(16)).tolist())[0] for _ in range(4000)]
         self.assertAlmostEqual(np.mean(n), 16 * 2 / math.pi, delta=0.4)
-        self.assertLess(np.mean(np.array(n) <= self.p["walk"]["lines"]["few_grains"]), 0.02)                    # chance alone seldom looks like a few grains
+        self.assertLess(np.mean(np.array(n) <= self.line["few_grains"]), 0.02)                                # chance alone seldom looks like a few grains
         self.assertEqual(rn.few_or_many(a, a), (0.0, 0.0))
 
     def test_few_grains_or_many(self):
-        g = grains_of(0.80)
-        few = [g[0] + 0.05, g[1] + 0.02] + g[2:]
-        w = self.ending(change=dict(s202_c14=0.87), grains=dict(s202_c14=few))
-        self.assertEqual((w["ending"], w["many"]), ("GRID", False))
-        self.assertIn("몇 알갱이가 만든 차다 (2 알갱이): 12 칸 그대로 · 충전 여덟", w["next"][0])
-        w = self.ending(change=dict(s202_c14=0.87), grains=dict(s202_c14=[q + 0.07 / 16 for q in g]))
-        self.assertEqual((w["ending"], w["many"]), ("GRID", True))
-        self.assertIn("여러 알갱이가 함께 움직였다 (16 알갱이)", w["next"][0])
-        self.assertIn("16 칸", w["next"][1])
-        for q in (w["next"]):
-            self.assertNotIn("말해도 된다", q)
+        """Asked of the two grids that lie furthest apart, in the packing that is over the line."""
+        g = grains_of(0.90)
+        one, all_ = [g[0] - 0.05] + g[1:], [q - 0.05 / 16 for q in g]
+        flat = dict(s202_c8=0.85, s202_c12=0.90, s202_c14=0.899)                                              # 8 and 12 cells lie furthest apart
+        w = self.ending(change=flat, grains=dict(s202_c8=one, s202_c12=g, s202_c14=[q - 0.001 / 16 for q in g]))
+        self.assertEqual((w["ending"], w["many"], w["grid"], w["packings"]), ("GRID", False, 12, 8))
+        self.assertIn("몇 알갱이가 만든 차다 (s202 · 8 → 12 칸 · 1 알갱이): 12 칸 · 충전 여덟 · 몫은 충전의 평균으로만", w["next"][0])
+        w = self.ending(change=flat, grains=dict(s202_c8=all_, s202_c12=g, s202_c14=[g[0] - 0.001] + g[1:]))    # the pair 12 and 14 alone would say: one grain
+        self.assertEqual((w["ending"], w["many"], w["grid"], w["packings"]), ("GRID", True, 12, None))
+        self.assertIn("여러 알갱이가 함께 움직였다 (s202 · 8 → 12 칸 · 16 알갱이): 단계 ⑤ 에서 AM 몫과 SE 압력을 말하지 않는다", w["next"][0])
+        self.assertIn("16 칸", " ".join(w["next"]))
+        self.assertNotIn("말해도 된다", " ".join(w["next"] + w["beside"]))
+        w = self.ending(change=dict(flat, s202_c12=0.899, s202_c14=0.90), grains=dict(s202_c8=one, s202_c12=[q - 0.001 / 16 for q in g], s202_c14=g))      # 8 and 14 furthest apart
+        self.assertIn("s202 · 8 → 14 칸 · 1 알갱이", w["next"][0])
+        self.assertFalse(w["many"])                                                                          # s101 lies inside the line: that its small differences come from all grains is no matter
+        w = self.ending(change=dict(flat, s101_c8=0.88), grains=dict(s202_c8=one, s202_c12=g, s202_c14=g))      # both over the line, one of them by many grains
+        self.assertTrue(w["many"])
+        w = self.ending(change=dict(flat, s101_c8=0.918), grains=dict(s202_c8=one, s202_c12=g, s202_c14=g))     # s101 is too far off for 8 cells but not for 12: it is not asked
+        self.assertEqual((w["ending"], w["meets"]["s101"], w["many"]), ("GRID", {8: False, 12: True}, False))
+        low = [g[0] - 0.05] + g[1:]                                                                          # the largest difference is a fall: its size counts, not its sign
+        w = self.ending(change=dict(s202_c8=0.90, s202_c12=0.85, s202_c14=0.851), grains=dict(s202_c8=g, s202_c12=low, s202_c14=[q + 0.001 / 16 for q in low]))
+        self.assertIn("s202 · 8 → 12 칸 · 1 알갱이", w["next"][0])
+        self.assertFalse(w["many"])
 
-    def test_the_solid_fraction_has_its_own_word(self):
-        w = self.ending(solid=dict(s202_c14=0.8201))
-        self.assertEqual((w["ending"], w["solid"]), ("SAME", "GRID"))
-        self.assertIn("고체 몫은 격자에 달렸다", " ".join(w["next"]))
-        w = self.ending(solid=dict(s101_c12_half=0.8051))
-        self.assertEqual((w["ending"], w["solid"]), ("SAME", "SCATTER"))
+    def test_the_edge_of_few(self):
+        """Five grains alike are few; the line is not smaller than five."""
+        g, step = [0.0625] * 16, 2.0 ** -6                                                                   # exact arithmetic
+        for n, many in ((5, False), (6, True)):
+            low = [q - step if i < n else q for i, q in enumerate(g)]
+            w = self.ending(change=dict(s202_c8=1.0 - n * step, s202_c12=1.0, s202_c14=1.0), grains=dict(s202_c8=low, s202_c12=g, s202_c14=g))
+            self.assertEqual((w["ending"], w["many"], w["pairs"]["s202"]["8-12"]["grains"]), ("GRID", many, n))
+
+    def test_the_old_line(self):
+        """12 against 14 cells: 0.05 of the share and 0.01 of the solid, smaller, as registered before.  It is told and chooses nothing."""
+        for change, solid, met in ((dict(s202_c14=0.0499), {}, True), (dict(s202_c14=0.05), {}, False), (dict(s202_c14=-0.05), {}, False), ({}, dict(s202_c14=0.00999), True), ({}, dict(s202_c14=0.01), False), ({}, dict(s202_c14=-0.01), False)):
+            w = self.ending(change={**{q: 0.0 for q in BASE}, **change}, solid={**{q: 0.0 for q in SOLID}, **solid})
+            self.assertEqual({k: q["met"] for k, q in w["old"].items()}, dict(s101=True, s202=met), (change, solid))
+        w = self.ending(solid=dict(s202_c14=0.85))
+        self.assertEqual((w["ending"], w["old"]["s202"]["met"]), ("EIGHT", False))
+        self.assertIn("선 밖", next(q for q in w["beside"] if q.startswith("전의 선")))
+
+    def test_the_solid_fraction_chooses_nothing(self):
+        """What is left over of it is told as a plus-minus on the grid that was chosen."""
+        r = math.sqrt((16 + 9 + 25 + 16 + 4) / 5) * 1e-4
+        for change, cells, k in (({}, 8, 7 / 3), (dict(s202_c8=0.930), 12, 14 / 9)):
+            w = self.ending(change=change, solid=dict(s202_c8=0.8600))
+            self.assertEqual((w["ending"], w["grid"]), ("EIGHT" if cells == 8 else "TWELVE", cells))
+            self.assertAlmostEqual(w["left"]["s202"]["solid"]["on"][cells], (0.0604 + 2 * r) * k, 12)
+            self.assertIn(f"고체 몫에는 ± 를 붙여 적는다 ({cells} 칸): s101 ±{(0.0040 + 2 * r) * k:.4f} · s202 ±{(0.0604 + 2 * r) * k:.4f}", w["beside"])
 
     def test_what_se_carries(self):
-        """An AM share of 0.90 -> 0.93 lies inside the line, but SE then carries 30 % less: no word about the pressure on SE."""
-        w = self.ending(change=dict(s202_c12=0.90, s202_c14=0.93, s202_c12_half=0.90, s202_c12_mu00=0.90, s101_c12=0.90, s101_c14=0.90, s101_c12_half=0.90))
-        self.assertEqual(w["ending"], "SAME")
-        self.assertAlmostEqual(w["grid"]["s202"]["se_part"], 0.30)
-        self.assertIn("SE 가 지는 몫은 두 격자에서 30 % 다르다 (선 10 %) → 단계 ⑤ 에서 SE 압력을 말하지 않는다", w["next"])
-        w = self.ending(change={q: 0.30 + 0.06 * (q == "s202_c14") for q in seen()})                            # AM carries little: 0.06 is 9 % of the part of SE, but the grid is in the share
-        self.assertEqual(w["ending"], "GRID")
-        self.assertIn("SE 가 지는 몫은 두 격자에서 9 % 다르다 (선 10 %) → 단계 ⑤ 에서 SE 압력을 말하지 않는다", w["next"])
+        """The pressure on SE may be told when what is left over is at most a tenth of what SE carries, in both packings, on the grid that was chosen."""
+        said = lambda w: next(q for q in w["beside"] if q.startswith("SE 가 지는 몫"))
+        w = self.ending()                                                                                    # SE carries 0.047: a tenth is 0.0047
+        self.assertEqual({k: q["met"] for k, q in w["se"].items()}, dict(s101=False, s202=False))
+        self.assertAlmostEqual(w["se"]["s202"]["part"], 0.047, 12)
+        self.assertIn("SE 압력을 말하지 않는다", said(w))
+        low = {q: v - 0.50 for q, v in BASE.items()}                                                          # SE carries more than half
+        w = self.ending(change=low)
+        self.assertEqual((w["ending"], {k: q["met"] for k, q in w["se"].items()}), ("EIGHT", dict(s101=True, s202=True)))
+        self.assertIn("SE 압력을 말해도 된다", said(w))
+        w = self.ending(change=dict(low, s101_c8=0.941, s101_c12=0.937, s101_c14=0.936))                         # one packing is not enough
+        self.assertEqual({k: q["met"] for k, q in w["se"].items()}, dict(s101=False, s202=True))
+        self.assertIn("SE 압력을 말하지 않는다", said(w))
+        part, left = 1 - low["s202_c8"], self.ending(change=low)["left"]["s202"]["share"]["on"][8]              # exactly a tenth is still a tenth
+        for line, met in ((left / part, True), (left / part * (1 - 1e-12), False)):
+            self.line["se_part"] = line
+            self.assertIs(self.ending(change=low)["se"]["s202"]["met"], met)
+        self.line["se_part"] = 0.10
+        w = self.ending(change={**{q: 0.30 for q in BASE}, "s202_c8": 0.255, "s101_c8": 0.255})                  # AM carries little: 0.07 is less than a tenth of the rest, but the grid is in the share
+        self.assertEqual((w["ending"], {k: q["met"] for k, q in w["se"].items()}), ("GRID", dict(s101=False, s202=False)))
+        w = self.ending(change={**{q: 0.10 for q in BASE}, "s202_c8": 0.0565, "s101_c8": 0.0565}, off={q: 0.0 for q in REPEATS})
+        self.assertEqual((w["ending"], {k: q["met"] for k, q in w["se"].items()}), ("GRID", dict(s101=True, s202=True)))
+        self.assertIn("SE 압력을 말하지 않는다", said(w))
 
-    def test_the_run_without_friction(self):
-        w = self.ending(change=dict(s202_c12_mu00=0.86))
-        self.assertEqual(w["ending"], "SAME")                                                                 # it never decides about the grid
-        self.assertIn("단계 ⑤ 는 두 마찰을 다 돈다", " ".join(w["next"]))
-        w = self.ending(solid=dict(s202_c12_mu00=0.83))                                                        # the share the same, the porosity not: both frictions as well
-        self.assertEqual(w["ending"], "SAME")
-        self.assertIn("단계 ⑤ 는 두 마찰을 다 돈다", " ".join(w["next"]))
-        w = self.ending(failed=["s202_c12_mu00"])
-        self.assertEqual((w["ending"], w["zero"]), ("SAME", None))
-        self.assertNotIn("마찰", " ".join(w["next"]))
+    def test_the_friction_arms(self):
+        """Each beside its base run: more than 0.05 of the share or more than 0.01 of the solid, and both values of that friction are needed.  It never decides about the grid."""
+        zero = dict(change={q: 0.0 for q in BASE}, solid={q: 0.0 for q in SOLID})
+        for run, words in (("s202_c8_mu00", "SE 끼리의 마찰 0.5 → 0"), ("s202_c8_am025", "AM 이 낀 마찰 0.5 → 0.25")):
+            other = "s202_c8_am025" if run.endswith("mu00") else "s202_c8_mu00"
+            for share, solid, over in ((0.05, 0.0, False), (0.0501, 0.0, True), (-0.0501, 0.0, True), (0.0, 0.01, False), (0.0, 0.0101, True), (0.0, -0.0101, True), (0.0, 0.0, False)):
+                w = self.ending(**zero, off={run: share, other: 0.0}, solid_off={run: solid, other: 0.0})
+                self.assertEqual(({k: not q["met"] for k, q in w["friction"].items()}, w["ending"]), ({run: over, other: False}, "EIGHT"), (run, share, solid))
+                said = next(q for q in w["beside"] if q.startswith(words))
+                self.assertIn("단계 ⑤ 는 그 마찰의 두 값을 다 돈다" if over else "단계 ⑤ 는 마찰 0.5 하나로", said)
 
-    def test_held_back(self):
-        w = self.ending(failed=["s101_c14"])
-        self.assertEqual((w["ending"], w["share"]), ("HOLD", None))
-        self.assertIn("바탕 넷이 다 있지 않다: s101 · 14 칸", w["why"])
-        w = self.ending(failed=["s101_c12_half", "s202_c12_half"])
-        self.assertEqual(w["ending"], "HOLD")
-        self.assertIn("되풀이가 하나도 없어 흔들림을 모른다", w["why"])
+    def test_the_speed_arm(self):
+        """Half the speed: 0.005 of the solid and 0.025 of the share; both, or stage 5 presses at half the speed."""
+        zero = dict(change={q: 0.0 for q in BASE}, solid={q: 0.0 for q in SOLID})
+        for share, solid, met in ((0.025, 0.0, True), (0.0251, 0.0, False), (-0.0251, 0.0, False), (0.0, 0.005, True), (0.0, 0.0051, False), (0.0, -0.0051, False), (0.0251, 0.0051, False)):
+            w = self.ending(**zero, off=dict(s202_c8_slow=share), solid_off=dict(s202_c8_slow=solid))
+            self.assertEqual((w["speed"]["s202_c8_slow"]["met"], w["ending"]), (met, "EIGHT"), (share, solid))
+            self.assertIn("단계 ⑤ 의 판은 지금 속도 그대로" if met else "단계 ⑤ 의 판을 절반 속도로", next(q for q in w["beside"] if q.startswith("30 MPa 뒤의 판을 절반 속도로")))
 
     def test_how_many_packings(self):
-        """The 95 % interval of a mean of n packings (Student), when the spread is that of two packings so far apart."""
+        """The 95 % interval of a mean of n packings (Student), when the spread is that of two packings so far apart; taken on the grid that was chosen."""
         for d, n in ((0.0, 3), (0.028, 3), (0.029, 5), (0.056, 5), (0.058, 8), (0.084, 8), (0.086, None)):
             self.assertEqual(rn.packings_for(d, 0.05), n, d)
-        text = text_of("registration_draft.md")
-        self.assertIn("0.028 넘게 다르면 다섯, 0.056 을 넘으면 여덟, 0.084 를 넘으면 상자부터", text)
+        self.assertIn("0.028 넘게 다르면 다섯, 0.056 을 넘으면 여덟, 0.084 를 넘으면 상자부터", text_of("registration_draft.md"))
+        twelve = dict(s202_c8=0.930, s202_c12=0.948, s202_c14=0.947)
+        for d, n, words in ((0.02, 3, "셋에서 시작"), (0.04, 5, "충전 다섯"), (0.07, 8, "충전 여덟"), (0.09, None, "상자부터 키운다")):
+            w = self.ending(change=dict(twelve, s101_c8=0.948 - d, s101_c12=0.948 - d, s101_c14=0.948 - d))
+            self.assertEqual((w["ending"], w["packings"]), ("TWELVE", n), d)
+            self.assertIn(words, " ".join(w["next"]))
+            self.assertIn(f"두 충전의 몫이 12 칸에서 {d:.3f} 다르다", " ".join(w["next"]))
+        w = self.ending(change=dict(s101_c8=0.940, s101_c12=0.941, s101_c14=0.946, s202_c8=0.930))               # on 12 cells they differ by 0.007, on 8 by 0.010, on 14 by 0.001
+        self.assertIn("12 칸에서 0.007 다르다", " ".join(w["next"]))
+        w = self.ending(change=dict(twelve, s101_c8=0.917, s101_c12=0.918, s101_c14=0.921))                    # 0.030 on 12 cells asks for five; the 0.026 on 14 would ask for three
+        self.assertEqual((w["ending"], w["packings"]), ("TWELVE", 5))
+        w = self.ending(change=dict(s101_c8=0.853, s101_c12=0.852, s101_c14=0.851))                             # eight cells: eight packings, however far apart; that they are too few is told
+        self.assertEqual((w["ending"], w["packings"]), ("EIGHT", 8))
+        self.assertIn("8 칸에서 0.100 다르다", " ".join(w["next"]))
+        self.assertIn("여덟으로도", " ".join(w["next"]))
+        self.assertNotIn("여덟으로도", " ".join(self.ending()["next"]))
+
+    def test_numbers_that_are_none(self):
+        """NaN, inf or nothing in a reading: that run was not read, whatever it is."""
+        for bad in (math.nan, math.inf, -math.inf, None):
+            for what in ("share", "solid", "grains"):
+                a = seen()
+                a["s202_c12"][what] = [bad] + a["s202_c12"]["grains"][1:] if what == "grains" else bad
+                w = rn.walk(self.p, a)
+                self.assertEqual((w["ending"], w["runs"]), ("HOLD", []), (bad, what))
+                self.assertIn("바탕 여섯이 다 있지 않다: s202 · 12 칸", w["why"])
+                a = seen()
+                a["s202_c8_x"][what] = [bad] + a["s202_c8_x"]["grains"][1:] if what == "grains" else bad
+                w = rn.walk(self.p, a)
+                self.assertEqual((w["ending"], w["scatter"]["n"]), ("EIGHT", 4))
+                a = seen()
+                a["s202_c8_slow"][what] = [bad] + a["s202_c8_slow"]["grains"][1:] if what == "grains" else bad
+                self.assertIsNone(rn.walk(self.p, a)["speed"]["s202_c8_slow"])
+        json.dumps(w, allow_nan=False)
+
+    def test_after_the_first_four(self):
+        """What is known then, without an ending: the readings, the largest difference so far, and that at least so much is left over."""
+        full = seen(change=dict(s202_c8=0.965))
+        w = rn.walk(self.p, {q: full[q] for q in RUNS[:4]})
+        self.assertEqual((w["ending"], len(w["runs"])), (None, 10))
+        said = rn.meaning(self.p, w)
+        self.assertTrue(said.startswith("아직 끝이 아니다"))
+        for words in ("s202: AM 몫 8 칸 0.965 · 12 칸 0.948 → 가장 큰 차 0.017 → 남은 오차는 적어도 8 칸 0.040 · 12 칸 0.026 (선 0.05)", "s101: AM 몫 8 칸 0.941 · 12 칸 0.937 → 가장 큰 차 0.004", "14 칸과 되풀이가 오면 커질 수 있다"):
+            self.assertIn(words, said)
+        for words in (*rn.ENDINGS.values(), "단계 ⑤", "흔들림 (되풀이"):
+            self.assertNotIn(words, said)
+        said = rn.meaning(self.p, rn.walk(self.p, {q: full[q] for q in RUNS[:11]}))                              # then the rest of 8 cells
+        for words in ("흔들림 (되풀이 5 개 가운데 4 개): AM 몫 0.0021 (선 0.016)", "SE 끼리의 마찰 0.5 → 0", "30 MPa 뒤의 판을 절반 속도로"):
+            self.assertIn(words, said)
+        self.assertNotIn("단계 ⑤", said)
+        said = rn.meaning(self.p, rn.walk(self.p, {q: full[q] for q in RUNS[:1]}))
+        self.assertIn("s202: AM 몫 8 칸 0.965", said)
+        self.assertNotIn("가장 큰 차", said)
+        self.assertIn("아직 없음", rn.meaning(self.p, rn.walk(self.p, {})))
+
+    def test_what_is_told_so_far_is_a_floor(self):
+        """Nothing that comes in later can bring what is left over below what was told."""
+        rng = np.random.default_rng(7)
+        for _ in range(300):
+            f, r = {c: float(v) for c, v in zip((8, 12, 14), rng.uniform(0.85, 1.0, 3))}, float(rng.uniform(0, 0.02))
+            told = rn.at_least({8: f[8], 12: f[12]}, [8, 12, 14])
+            for c, v in rn.left_over(f, r)["on"].items():
+                self.assertGreaterEqual(v, told[c] - 1e-15)
+            for c, v in rn.at_least(f, [8, 12, 14]).items():                                                 # with all three grids and no scatter it is the first of the two counts
+                self.assertAlmostEqual(v, rn.factor(c, 8, 14) * (max(f.values()) - min(f.values())), 15)
 
     def test_the_text_of_every_ending(self):
-        for k in (dict(), dict(change=dict(s202_c14=0.87)), dict(change=dict(s202_c12_half=0.84)), dict(failed=["s101_c14"])):
+        g = grains_of(0.90)
+        cases = dict(EIGHT=dict(), TWELVE=dict(change=dict(s202_c8=0.930)), GRID=dict(change=dict(s202_c8=0.85, s202_c12=0.90, s202_c14=0.90), grains=dict(s202_c8=[g[0] - 0.05] + g[1:], s202_c12=g, s202_c14=g)), SCATTER=dict(off=dict(s202_c8_x=0.05)), HOLD=dict(failed=["s101_c14"]))
+        self.assertEqual(list(rn.ENDINGS), ["EIGHT", "TWELVE", "GRID", "SCATTER", "HOLD"])
+        for ending, k in cases.items():
             w = self.ending(**k)
             said = rn.meaning(self.p, w)
-            self.assertTrue(said.startswith(rn.ENDINGS[w["ending"]]))
+            self.assertEqual(w["ending"], ending)
+            self.assertTrue(said.startswith(rn.ENDINGS[ending]))
             self.assertIn("→", said)
-        half = {k: v for k, v in seen().items() if k in ("s202_c12", "s202_c14")}
-        self.assertIn("s202: 12 → 14 칸에서 AM 몫 +0.008 (선 0.05) 선 안", rn.meaning(self.p, rn.walk(self.p, half)))
-        self.assertIn("아직 없음", rn.meaning(self.p, rn.walk(self.p, {})))
+            self.assertNotRegex(said, "nan|None|inf")
+            self.assertGreaterEqual(len(w["beside"]), 4)
+        self.assertNotIn("단계 ⑤ 는", said)                                                                   # held back: nothing is asked of stage 5
+
+    def test_the_table_of_the_lines(self):
+        """One row per line; what it says is what the ending was made of."""
+        w = self.ending(change=dict(s202_c8=0.930))
+        rows = {a: (line, value, met) for a, line, value, met in w["table"]}
+        self.assertEqual(rows["s202 · 남은 오차 · 8 칸"], ("≤ 0.05", "0.0511", False))
+        self.assertEqual(rows["s202 · 남은 오차 · 12 칸"], ("≤ 0.05", "0.0341", True))
+        self.assertEqual(rows["흔들림 · AM 몫"], ("< 0.016", "0.0019", True))
+        self.assertEqual(rows["s101 · 전의 선 · 12 ↔ 14 칸 · 고체 몫"], ("< 0.01", "-0.0003", True))
+        self.assertEqual(rows["s202 · 8 칸 · 판 절반 속도 · 고체 몫"], ("≤ 0.005", "+0.0030", True))
+        self.assertEqual(len(rows), 2 * (2 + 1 + 2 + 1) + 1 + 2 * 2 + 2)
+        w = self.ending(failed=["s202_c14"])
+        rows = {a: (value, met) for a, _, value, met in w["table"]}
+        self.assertEqual(rows["s202 · 남은 오차 · 8 칸"], ("–", None))
+        self.assertIsNotNone(rows["s101 · 남은 오차 · 8 칸"][1])
+
+    def test_without_a_run_for_friction_0(self):
+        with filled(mu00=None):
+            self.p = json.loads(json.dumps(mk.plan()))
+        a = seen(without=["s202_c8_mu00"])
+        w = rn.walk(self.p, a)
+        self.assertEqual((w["ending"], w["runs"], list(w["friction"])), ("EIGHT", [], ["s202_c8_am025"]))
+        self.assertNotIn("SE 끼리의 마찰", " ".join(w["beside"]))
 
     def test_the_pace_on_the_screen(self):
         """From the lines of the log since the engine was started last.  A run that was cut goes on inside a frame: its first line stands for one step or for twenty."""
-        line = lambda what, step, s: f"{what} step {step} height 12.000 um lid 0.0450 floor 0.0440 GPa unsolved 0 painted 0 {s:.3f} s/step\n"
+        line = lambda what, step, s, h=12.0: f"{what} step {step} height {h:.3f} um lid 0.0450 floor 0.0440 GPa unsolved 0 painted 0 {s:.3f} s/step\n"
         spec, q = next(q for q in self.p["walk"]["runs"] if q["run"] == "s202_c12"), self.p["beds"]["s202@12"]
         with tempfile.TemporaryDirectory() as d, guest(d):
             (s3.OUT / "beds").mkdir(parents=True)
@@ -424,6 +754,12 @@ class Weigh(unittest.TestCase):
                 self.assertGreater(hours, 0)
                 log.write_text(s3.ENGINE_STARTS + "\n" + line("load", 40000, wait / first))                  # nothing to measure yet: the pace of the table
                 self.assertIn(f"걸음마다 {q['ms']:.0f} ms", rn.progress(self.p, spec, log, 1.0)[0])
+            main, slow = (next(q for q in self.p["walk"]["runs"] if q["run"] == name) for name in ("s202_c8", "s202_c8_slow"))
+            log.write_text(s3.ENGINE_STARTS + "\n" + line("load", 40000, 0.1, h=13.0))                        # after 30 MPa the slow lid needs twice the steps for the rest of the way
+            a, b = (rn.progress(self.p, q, log, 1.0)[1] for q in (main, slow))
+            bed = self.p["beds"]["s202@8"]
+            way = (13.0 - bed["solid_um"] / 0.80) / (0.5 * bed["um_per_step"])
+            self.assertAlmostEqual(b - a, way * bed["ms"] / 3.6e6, 6)
 
     def test_why_a_run_has_ended(self):
         log = "[Taichi] version 1.7.3, commit 5ec301be, linux\nroom: colours [5, 7]\n"
@@ -479,6 +815,32 @@ class Reading(unittest.TestCase):
         a, s = (np.sum(band & q) * one[k] for k, q in (("am", bed.body < 2), ("se", bed.body >= 2)))
         self.assertAlmostEqual(share, a / (a + s), 6)
         self.assertAlmostEqual(p, (a + s) / (4.0 * 2.0), 6)
+        volume = 1e-3 * 8.0 * (1 - float(np.float32(0.004)))                                                  # and what a point stands for now: 0.4 % less than before
+        for k, kind in (("am", bed.body < 2), ("se", bed.body >= 2)):
+            np.testing.assert_allclose(t[f"{k}_um3"], np.bincount(at[kind], minlength=20) * volume, rtol=1e-6)
+        n = [np.sum(band & (bed.body < 2)), np.sum(band)]
+        self.assertAlmostEqual(rn.am_volume_share(t), n[0] / n[1], 6)
+        now = np.empty(len(z), np.float32)
+        rn.loads(bed, z, F1, 4.0, chunk=3000, now=now)
+        np.testing.assert_allclose(now, volume, rtol=1e-6)
+
+    def test_a_ball_between_two_plates(self):
+        """Pressed by a force F, every level of it carries F: the sum of -tau_zz x volume is F x d, whatever the stress does.  By hand: a ball of 6 um, F = 0.02 GPa um2, in every level the
+        stress F / its area and nothing in the other directions.  So F / d^2, the number that a crushing test gives, is that sum / d^3: here 0.556 MPa."""
+        R, step, F = 3.0, 0.1, 0.02
+        o = (np.arange(-30, 30) + 0.5) * step
+        q = np.stack(np.meshgrid(o, o, o, indexing="ij"), -1).reshape(-1, 3)
+        q = q[(q ** 2).sum(1) <= R * R]
+        push = F / (math.pi * (R * R - q[:, 2] ** 2))
+        strain = np.column_stack([push * AM.nu / AM.e_gpa, push * AM.nu / AM.e_gpa, -push / AM.e_gpa])
+        F1 = np.zeros((len(q), 3, 3))
+        F1[:, [0, 1, 2], [0, 1, 2]] = np.expm1(strain)
+        bed = bed_of(len(q), (AM, SE), [0], lx=8.0)
+        bed.body_pvol[:] = step ** 3 / 8.0 ** 3
+        t = rn.loads(bed, q[:, 2] + R, F1, 2 * R)
+        self.assertAlmostEqual(t["grains_whole"][0] / (F * 2 * R), 1.0, delta=0.01)
+        self.assertAlmostEqual(jd.force_by_size(t, 2 * R)[0] / (1e3 * F / (2 * R) ** 2), 1.0, delta=0.01)
+        self.assertAlmostEqual(jd.force_by_size(t, 2 * R)[0], 0.556, delta=0.006)
 
     def test_turned_and_sheared(self):
         """A turned stretch: the stress turns with it.  F = R U: tau = R tau(U) R^T, whatever the rotation; U may be anything symmetric."""
@@ -502,8 +864,11 @@ class Reading(unittest.TestCase):
     def test_points_behind_the_walls_are_in_no_slice(self):
         bed = bed_of(10, (AM, SE), [0])
         t = rn.loads(bed, np.array([-0.1, 2.1] * 5), np.full((10, 3, 3), 0.0) + np.diag([0, 0, -0.01]), 2.0)
-        self.assertEqual((sum(t["am"]), t["grains_band"][0]), (0.0, 0.0))
+        self.assertEqual((sum(t["am"]), t["grains_band"][0], sum(t["am_um3"])), (0.0, 0.0, 0.0))
         self.assertGreater(t["grains_whole"][0], 0.0)
+        self.assertAlmostEqual(t["behind"]["am"], t["grains_whole"][0], 12)                                    # but they are told
+        self.assertAlmostEqual(t["behind_um3"]["am"], 10 * 1e-3 * 8.0 * 0.99, 12)
+        self.assertEqual((t["behind"]["se"], t["behind_um3"]["se"]), (0.0, 0.0))
 
     def test_the_band_is_the_middle_half(self):
         self.assertEqual((rn.BAND[0] / rn.SLICES, rn.BAND[1] / rn.SLICES), (0.25, 0.75))
@@ -518,6 +883,103 @@ class Reading(unittest.TestCase):
         self.assertAlmostEqual(mean["share"], 0.5 + 0.001 * 94.5)
         self.assertEqual((mean["frames"], round(mean["share_lowest"], 6), round(mean["share_highest"], 6), round(mean["am_share_lid"], 9), mean["am_share_floor"]), (10, 0.59, 0.599, 0.4, None))
         np.testing.assert_allclose(mean["grains_lid"], [0.1, 0.2])
+        rows[-1]["am_share_inside"] = None                                                                   # one frame without a share (a material that pulls): there is no mean of it
+        self.assertEqual([rn.window_of(rows, 200)[1][k] for k in ("share", "share_lowest", "share_highest")], [None] * 3)
+
+    def test_when_a_run_is_read(self):
+        """The two conditions of the text: at the last moment the share by another formula within 0.001; the load inside within 1 % of the lid, in the mean.  Just inside, on it, just outside."""
+        with filled():
+            p = mk.plan()
+        mean = dict(share=0.95, solid=0.8, p_lid_gpa=0.3, p_inside_gpa=0.3)
+        end = dict(am_share_inside=0.0, p_inside_gpa=1.0)
+        self.assertIsNone(rn.why_not_read(p, mean, end, 0.0, 1.0))
+        for far, read in ((0.000999, True), (0.001, True), (0.001001, False), (-0.001001, False)):
+            why = rn.why_not_read(p, mean, end, far, 1.0)
+            self.assertEqual(why is None, read, far)
+            self.assertTrue(read or why.startswith("READING_DIFFERS: "), why)
+        self.assertIn("READING_DIFFERS", rn.why_not_read(p, mean, end, 0.0, 1.0011))                              # the pressure by the other formula as well
+        for inside, read in ((0.3 * 1.0099, True), (0.3 * 0.9901, True), (0.3 * 1.0101, False), (0.3 * 0.9899, False)):
+            why = rn.why_not_read(p, dict(mean, p_inside_gpa=inside), end, 0.0, 1.0)
+            self.assertEqual(why is None, read, inside)
+            self.assertTrue(read or why.startswith("LOADS_DO_NOT_AGREE: "), why)
+        exact = dict(mean, p_lid_gpa=1.0, p_inside_gpa=1.0 + 2.0 ** -7)                                        # exactly on the line is within it
+        for line, read in ((2.0 ** -7, True), (math.nextafter(2.0 ** -7, 0.0), False)):
+            self.assertEqual(rn.why_not_read(dict(p, read_if=dict(p["read_if"], inside=line)), exact, end, 0.0, 1.0) is None, read)
+        for k in ("share", "solid", "p_inside_gpa", "p_lid_gpa"):
+            for bad in (None, math.nan, math.inf):
+                self.assertTrue(rn.why_not_read(p, dict(mean, **{k: bad}), end, 0.0, 1.0).startswith("NO_NUMBER: "), (k, bad))
+        for bad in (math.nan, math.inf):
+            self.assertIsNotNone(rn.why_not_read(p, mean, end, bad, 1.0))
+            self.assertIsNotNone(rn.why_not_read(p, mean, dict(end, am_share_inside=bad), 0.0, 1.0))
+        self.assertIsNotNone(rn.why_not_read(p, mean, dict(end, am_share_inside=None), 0.0, 1.0))
+
+    def test_the_map_by_hand(self):
+        """Voxels of 0.5 um in a box of 2 x 1 um under a lid at 0.9 um: 4 x 2 x 2 of them, half of one is 0.0625 um3."""
+        rows = [(0.1, 0.1, 0.1, 0, 0.03), (0.2, 0.1, 0.1, 0, 0.03), (0.3, 0.3, 0.4, 1, 0.07),                    # more volume wins, not more points
+                (0.6, 0.1, 0.1, 2, 0.0624),                                                                  # less than half: empty
+                (1.1, 0.1, 0.1, 2, 0.03125), (1.2, 0.1, 0.1, 2, 0.03125),                                    # just half: not empty
+                (1.6, 0.1, 0.1, 2, 0.03125), (1.7, 0.1, 0.1, 0, 0.03125), (1.8, 0.1, 0.1, 1, 0.03125),         # three alike: the lowest number
+                (0.1, 0.6, 0.1, 1, 0.03), (0.1, 0.7, 0.1, 2, 0.04),                                           # half is asked of all of them together
+                (2.0, 1.0, 0.6, 1, 0.07),                                                                    # on the far border = on the near one
+                (-0.1, -0.1, 0.6, 2, 0.07),                                                                  # across the border
+                (0.6, 0.1, 0.95, 0, 0.07),                                                                   # above the lid but in the layer that it cuts
+                (0.6, 0.1, -0.01, 0, 0.5), (0.6, 0.1, 1.0, 0, 0.25)]                                          # under the floor, above that layer: in no voxel
+        x, body, volume = np.array([q[:3] for q in rows]), np.array([q[3] for q in rows], np.int32), np.array([q[4] for q in rows])
+        want = np.zeros((4, 2, 2), np.uint16)
+        want[0, 0, 0], want[2, 0, 0], want[3, 0, 0], want[0, 1, 0], want[0, 0, 1], want[3, 1, 1], want[1, 0, 1] = 2, 3, 1, 3, 2, 3, 1
+        for chunk in (1, 3, 1000):
+            got, outside = rn.grain_map(x, body, volume, (2.0, 1.0), 0.9, 0.5, chunk=chunk)
+            self.assertEqual((got.dtype, got.shape), (np.uint16, (4, 2, 2)))
+            np.testing.assert_array_equal(got, want)
+            self.assertAlmostEqual(outside, 0.75, 12)
+        self.assertEqual(rn.grain_map(x, body, volume, (2.0, 1.0), 1.0, 0.5)[0].shape, (4, 2, 2))               # a lid on the border of a layer opens no new one
+        self.assertEqual(rn.grain_map(x, body, volume, (2.0, 1.0), 1.001, 0.5)[0].shape, (4, 2, 3))
+        with self.assertRaises(ValueError):
+            rn.grain_map(x, body, volume, (2.1, 1.0), 0.9, 0.5)
+        with self.assertRaises(ValueError):
+            rn.grain_map(x, body + 65535, volume, (2.0, 1.0), 0.9, 0.5)
+
+    def test_a_ball_on_the_map(self):
+        """A ball of 2 um filled with points as a bed is (two per cell and axis, 8 cells per um): its voxels hold as much as it does, wherever it stands."""
+        o = (np.arange(-16, 16) + 0.5) * 0.0625
+        q = np.stack(np.meshgrid(o, o, o, indexing="ij"), -1).reshape(-1, 3)
+        q = q[(q ** 2).sum(1) <= 1.0]
+        for middle in ((2.0, 2.0, 2.0), (0.03, 3.98, 1.71), (1.234, 0.5, 2.345)):
+            x = (np.array(middle) + q) % np.array([4.0, 4.0, 1e9])
+            got, outside = rn.grain_map(x, np.full(len(x), 3, np.int32), np.full(len(x), 4 / 3 * math.pi / len(x)), (4.0, 4.0), 4.0, 0.125)
+            self.assertEqual((set(np.unique(got)), outside), ({0, 4}, 0.0))
+            self.assertAlmostEqual(np.count_nonzero(got) * 0.125 ** 3 / (4 / 3 * math.pi), 1.0, delta=0.05)           # (voxels that are just half full go one way or the other)
+
+    def test_the_middle_of_a_grain(self):
+        """Across the border of the box it is still one grain; up and down there is no border."""
+        cloud = np.array([[9.8, 4.0, 1.0], [0.4, 4.2, 3.0], [9.9, 4.1, 2.0], [0.3, 3.7, 2.0]])
+        c = rn.middle_of(cloud, (10.0, 5.0))
+        np.testing.assert_allclose(c, [0.1, 4.0, 2.0], atol=1e-12)
+
+    def test_the_nearest_points(self):
+        """Exact, whatever the clouds look like: against every distance."""
+        rng = np.random.default_rng(11)
+        by_hand = lambda p, q: min(float(np.linalg.norm(q - a, axis=1).min()) for a in p)
+        turn = (1 + math.sqrt(5)) * math.pi
+        ball = lambda n, r: r * np.column_stack([np.cos(turn * (i := np.arange(n) + 0.5)) * np.sin(a := np.arccos(1 - 2 * i / n)), np.sin(turn * i) * np.sin(a), np.cos(a)])
+        for p, q in ((rng.normal(size=(40, 3)), rng.normal(size=(70, 3)) + 1.0), (ball(3000, 1.0), ball(2500, 1.0) + [2.05, 0.1, 0.0]), (ball(3000, 1.0) * [1.0, 1.0, 0.8], ball(3000, 1.0) * [1.1, 1.0, 1.0] + [0.2, 0.1, 1.9]),
+                     (np.vstack([ball(2000, 1.0), [[0.0, 3.0, 0.0]]]), np.vstack([ball(2000, 1.0) + [2.3, 0.0, 0.0], [[2.3, 3.5, 0.0]]])), (np.zeros((1, 3)), np.array([[0.0, 3.0, 4.0]]))):          # (one point that has left its grain: it counts too)
+            self.assertAlmostEqual(rn.nearest(p, q, sample=50), by_hand(p, q), 12)
+            self.assertAlmostEqual(rn.nearest(q, p), by_hand(p, q), 12)
+
+    def test_the_pairs_of_am_grains(self):
+        """Centres closer than 1.2 diameters, across the borders in x and y and not from top to bottom; the distance of their surfaces."""
+        i = np.arange(4000) + 0.5
+        a, turn = np.arccos(1 - 2 * i / 4000), (1 + math.sqrt(5)) * math.pi * i
+        ball = np.column_stack([np.cos(turn) * np.sin(a), np.sin(turn) * np.sin(a), np.cos(a)])
+        centres = {0: [0.5, 5.0, 5.0], 1: [8.2, 5.0, 5.0], 2: [8.2, 7.39, 5.0], 3: [0.5, 0.2, 9.0], 4: [0.5, 8.0, 9.0], 5: [5.0, 5.0, 0.5], 6: [5.0, 5.0, 9.6], 7: [5.0, 7.41, 0.5]}
+        got = {(q[0], q[1]): q[2:] for q in rn.am_pairs({k: np.array(c) for k, c in centres.items()}, {k: ball for k in centres}, (10.0, 10.0), 2.4)}
+        self.assertEqual({k: round(q[0], 6) for k, q in got.items()}, {(0, 1): 2.3, (1, 2): 2.39, (3, 4): 2.2})                                    # 5 and 7 lie 2.41 apart, 5 and 6 only across the lid
+        for k, gap in (((0, 1), 0.3), ((1, 2), 0.39), ((3, 4), 0.2)):
+            self.assertTrue(gap - 1e-9 <= got[k][1] < gap + 0.01, (k, got[k]))
+        both = rn.am_pairs({0: np.array([0.5, 1.0, 1.0]), 1: np.array([2.5, 1.0, 1.0])}, {0: ball, 1: ball * [1.0, 1.0, 1.0] + [0.2, 0.0, 0.0]}, (4.3, 9.0), 2.4)      # a box so narrow that they meet on both sides
+        self.assertEqual(len(both), 1)
+        self.assertTrue(0.1 - 1e-9 <= both[0][3] < 0.11, both)                                                 # 2.0 apart and pushed 0.2 away on one side (0.2 left), 2.3 less 0.2 on the other: 0.1
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -532,20 +994,30 @@ class Room(Temp):
         """The poured bed: all layers, the colours it needs and one or more to spare."""
         for k, q in self.p["beds"].items():
             gb = rn.fields_gb(q, q["colours"], q["list_fraction"], q["grid"][2])
-            self.assertLess(gb, self.p["fields_gb"], k)
-            need = [2, 6] if k.endswith("12") else [2, 5]                                                      # counted from the packings with the engine's own rule (trial.md)
+            self.assertLess(gb, q["pool_gb"] - 1, k)
+            need = {"8": [2, 6], "12": [2, 6], "14": [2, 5]}[k.split("@")[1]]                                  # counted from the packings with the engine's own rule (trial.md; 8 cells: the pressed bed needs 5 + 13 at most)
             self.assertTrue(all(a > b for a, b in zip(q["colours"], need)))
         self.assertGreater(rn.fields_gb(self.p["beds"]["s202@14"], [6, 11], 0.35, 269), 25.8)                  # with the engine's usual room 14 cells do not fit a card of 24 GiB
         card = 24135 * 2 ** 20 / 1e9                                                                         # free on an idle card (block 1)
         largest = 69020179 * 36 / 1e9                                                                        # the strain of the points passes through the card's memory once more when it is saved
-        self.assertLess(self.p["fields_gb"] + largest + 0.6, card)
-        self.assertLess(self.p["fields_gb_most"] + largest + 0.5, card)
+        self.assertEqual({k: q["pool_gb"] for k, q in self.p["beds"].items()}, {f"{k}@{c}": pool for k in ("s101", "s202") for c, pool in ((8, 12), (12, 22), (14, 22))})
+        self.assertLess(22 + largest + 0.5, card)
         self.assertGreater(24135, self.p["memory_mib"])
+
+    def test_eight_cells_as_in_block_2c(self):
+        """Colours, lists and pool of the bed that has run on the card (three times, block 2c): its command line, and the engine's own numbers for what it left out."""
+        args = g2.mk.items_of_block_2c()[1]["num_base"]["args"]
+        q = self.p["beds"]["s101@8"]
+        self.assertEqual((args[args.index("--cells") + 1], args[args.index("--gpu-mem-gb") + 1], "--colours" in args, "--list-fraction" in args), ("8", str(q["pool_gb"]), False, False))
+        text = (HERE / "suyoung_3d_engine_v2.py").read_text(encoding="utf-8")
+        self.assertIn("return (8, 24) if cells < 8 else (8, 18) if cells < 12 else (6, 11)", text)
+        self.assertIn('("--list-fraction", float, 0.35, "room for the lists of nodes")', text)
+        self.assertEqual((q["colours"], q["list_fraction"]), ([8, 18], 0.35))
 
     def test_the_formula_is_that_of_the_registered_bed(self):
         """Counted from the shapes; the registered bed at 8 cells: 7.9 GB of fields, and the card said 7.7 GiB (block 2c)."""
-        q = dict(points=12802895, marks=1286457, grid=[160, 160, 158], lid_cells=149, bodies=2571)
-        gb = rn.fields_gb(q, [8, 18], 0.35, 158)
+        q = self.p["beds"]["s101@8"]
+        gb = rn.fields_gb(q, q["colours"], q["list_fraction"], q["grid"][2])
         self.assertAlmostEqual(gb, 7.88, 2)
         self.assertLess(abs(7.7 - gb * 1e9 / 2 ** 30), 0.5)
 
@@ -555,15 +1027,17 @@ class Room(Temp):
         return f
 
     def test_what_a_start_gets(self):
-        spec = self.p["walk"]["runs"][0]
+        coarse, spec = (next(q for q in self.p["walk"]["runs"] if q["run"] == run) for run in ("s202_c8", "s202_c14"))
+        self.assertEqual(rn.room_for(self.p, coarse, {}, None), ([8, 18], 0.35, 158, None))
+        self.assertEqual(rn.room_for(self.p, coarse, dict(colours=[8, 20]), self.state(110.5 / 160, [8, 18]))[:3], ([9, 22], 0.35, 118))
         self.assertEqual(rn.room_for(self.p, spec, {}, None), ([3, 7], 0.15, 269, None))
         got = rn.room_for(self.p, spec, {}, self.state(200.5 / 280, [3, 7]))
         self.assertEqual(got[:3], ([3, 7], 0.22, 208))                                                       # cut and gone on: the layers up to the lid and eight more, longer lists
         self.assertEqual(got[3][0].shape, (1, 3))
         got = rn.room_for(self.p, spec, dict(colours=[3, 8]), self.state(200.5 / 280, [3, 7]))
         self.assertEqual((got[0], got[2]), ([4, 9], 208))                                                    # more colours: what is needed and as many to spare as the card allows
-        self.assertLessEqual(rn.fields_gb(self.p["beds"]["s202@14"], *got[:3]), self.p["fields_gb"])
-        self.assertGreater(rn.fields_gb(self.p["beds"]["s202@14"], [4, 10], 0.15, 208), self.p["fields_gb"])
+        self.assertLessEqual(rn.fields_gb(self.p["beds"]["s202@14"], *got[:3]), 21)
+        self.assertGreater(rn.fields_gb(self.p["beds"]["s202@14"], [4, 10], 0.15, 208), 21)
         got = rn.room_for(self.p, spec, dict(colours=[3, 8]), self.state(150.5 / 280, [3, 7]))
         self.assertEqual(got[0], [4, 10])
         got = rn.room_for(self.p, spec, dict(colours=[3, 8]), self.state(150.5 / 280, [4, 10]))                 # gone on later: never fewer than the state has
@@ -575,7 +1049,7 @@ class Room(Temp):
         self.assertIn("NO_ROOM_ON_THE_CARD: s202 · 14 칸", str(c.exception))
         got = rn.room_for(self.p, spec, dict(colours=[4, 10]), self.state(195.5 / 280, [3, 7]))                 # nothing to spare: the bare need may go up to the edge
         self.assertEqual(got[0], [4, 10])
-        self.assertTrue(self.p["fields_gb"] < rn.fields_gb(self.p["beds"]["s202@14"], *got[:3]) <= self.p["fields_gb_most"])
+        self.assertTrue(21 < rn.fields_gb(self.p["beds"]["s202@14"], *got[:3]) <= 22)
         got = rn.room_for(self.p, spec, {}, self.state(100.5 / 280, [3, 7], high=120.2 / 280))                  # a point above the lid is inside the grid all the same
         self.assertEqual(got[2], 128)
 
@@ -585,7 +1059,7 @@ class Room(Temp):
         q = self.p["beds"]["s202@14"]
         for height, lists, colours in ((16.0, 0.15, 11), (14.0, 0.20, 12), (12.0, 0.25, 13), (10.5, 0.25, 15)):
             layers = int(height * 14) + 7 + 8
-            self.assertLess(rn.fields_gb(q, [4, colours - 4], lists, layers), self.p["fields_gb"], height)
+            self.assertLess(rn.fields_gb(q, [4, colours - 4], lists, layers), 21, height)
 
     def test_what_the_engine_says(self):
         rec = dict(room={})
@@ -596,6 +1070,16 @@ class Room(Temp):
         text = (HERE / "suyoung_3d_engine_v2.py").read_text(encoding="utf-8")
         self.assertIn('raise NoRoom("COLOURS_NOT_ENOUGH: needed now " + ", ".join(f"{m.name} {q}" for m, q in zip(self.bed.materials, need)) + f"; there', text)
         self.assertIn('list_fraction {more:.2f} at least, it was {self.list_fraction:g}', text)
+
+
+@dataclasses.dataclass
+class FakeBed:
+    """As much of a bed as make_bed() touches."""
+    info: dict
+    x: np.ndarray
+    mx: np.ndarray
+    dx: float
+    area: float
 
 
 class Press(Temp):
@@ -624,13 +1108,112 @@ class Press(Temp):
             p = mk.plan()
         for spec in p["walk"]["runs"]:
             heard, lost, still = self.asked(p, spec)
+            slow = spec["run"] == "s202_c8_slow"
             self.assertEqual({k: heard[k] for k in ("target_gpa", "platen_mach", "slow_at", "slow_factor", "servo_kp", "stop_after", "damp_hold", "hold_steps", "resume", "name")},
-                             dict(target_gpa=0.30, platen_mach=0.01, slow_at=0.10, slow_factor=0.5, servo_kp=4.0, stop_after="hold", damp_hold=0.05, hold_steps=100000, resume=None, name=spec["run"]))
+                             dict(target_gpa=0.30, platen_mach=0.01, slow_at=0.10, slow_factor=0.25 if slow else 0.5, servo_kp=8.0 if slow else 4.0, stop_after="hold", damp_hold=0.05, hold_steps=100000, resume=None, name=spec["run"]))
             c = spec["cells"]
-            self.assertEqual(heard["engine_options"], dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double", n_colours={12: (6, 11), 14: (3, 7)}[c], list_fraction={12: 0.35, 14: 0.15}[c]))
-            self.assertEqual((heard["start"], heard["bed"].spec), (("cuda", None, 22), spec))
-            self.assertEqual(still.args[1:], (dict(steps={12: 12380, 14: 14440}[c], pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), 20))
+            self.assertEqual(heard["engine_options"], dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double", n_colours={8: (8, 18), 12: (6, 11), 14: (3, 7)}[c], list_fraction={8: 0.35, 12: 0.35, 14: 0.15}[c]))
+            self.assertEqual((heard["start"], heard["bed"].spec), (("cuda", None, 12 if c == 8 else 22), spec))
+            self.assertEqual(still.args[1:], (dict(steps={8: 8260, 12: 12380, 14: 14440}[c], pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), 20))
             self.assertEqual(lost.args[1], 0.03)
+
+    def test_every_bed(self):
+        """Friction and yield that go into the bed of every run, and where it stands in the grid; the surface points of two places are never mixed up."""
+        made, kept = [], []
+
+        def bed_from_packing(**k):
+            q = p["packs"][next(a for a, v in p["packs"].items() if v["seed"] == k["seed"])]
+            made.append(k)
+            return FakeBed(info=dict(pack_sha256=q["sha256"], n_am=q["n_am"], n_se=q["n_se"]), x=np.array([[0.1, 0.2, 0.3], [0.999, 0.999, 0.4]], np.float32), mx=np.array([[0.5, 0.6, 0.7]]), dx=1.0 / (20 * k["cells_per_d_se"]), area=1.0)
+        eng = types.SimpleNamespace(bed_from_packing=bed_from_packing, material_am=lambda: "AM", material_se=lambda sigma_y_gpa: ("SE", sigma_y_gpa))
+        with filled():
+            p = json.loads(json.dumps(mk.plan()))
+        with mock.patch.object(rn, "kept_marks", lambda bed, name: kept.append(name) or bed):
+            beds = {q["run"]: (q, rn.make_bed(eng, p, q)) for q in p["walk"]["runs"]}
+        for (run, (q, bed)), k in zip(beds.items(), made):
+            am = 0.25 if run == "s202_c8_am025" else 0.5
+            se = 0.0 if run == "s202_c8_mu00" else 0.5
+            self.assertEqual((k["cells_per_d_se"], k["mu_am_am"], k["mu_am_se"], k["mu_se_se"], k["materials"]), (q["cells"], am, am, se, ("AM", ("SE", 0.451 if run == "s202_c8_mu00" else 0.392))), run)
+            self.assertEqual({a: k[a] for a in mk.BOX}, mk.BOX)
+            part = {"x": (0.5, 0.0), "y": (0.0, 0.5), "xy": (0.5, 0.5)}.get(run.split("_")[-1], (0.0, 0.0))
+            for a, first in ((bed.x, np.array([[0.1, 0.2, 0.3], [0.999, 0.999, 0.4]], np.float32).astype(float)), (bed.mx, np.array([[0.5, 0.6, 0.7]]))):
+                np.testing.assert_allclose(a, np.column_stack([(first[:, i] + d * bed.dx) % 1.0 if d else first[:, i] for i, d in enumerate((*part, 0.0))]), atol=1e-15)
+            self.assertEqual((bed.info.get("shifted_cells"), bed.info["pack"]), (list(part) if any(part) else None, q["pack"]))
+        places = {(q["pack"], q["cells"], *q["shift"]) for q in p["walk"]["runs"]}
+        self.assertEqual(len(set(kept)), len(places))                                                         # runs that share a place share the points: friction and speed change nothing about them
+        self.assertEqual(kept[RUNS.index("s202_c8")], kept[RUNS.index("s202_c8_slow")])
+
+
+class Finish(Temp):
+    """The end of press(): a run whose lid stands still already.  State, frames and receipt are made up from strains that are known; the bed is one of points alone."""
+
+    def finished(self, by=1.0, share_by=0.0):
+        """Folder of a run that only has to be read.  by: load inside / lid pressure; share_by: what the engine's share is off."""
+        run = self.d / f"run_{time.time_ns()}"
+        with filled():
+            p = json.loads(json.dumps(mk.plan()))
+        p.update(box=dict(p["box"], lx_um=4.0, ly_um=4.0, d_am_um=2.0), map_voxel_um=0.25, still={"8": dict(steps=200)}, packs=dict(s202=dict(seed=1, n_am=2, n_se=1, sha256="0" * 64)))
+        rng = np.random.default_rng(1)
+        body, z = np.repeat([0, 1, 2], 4000), rng.uniform(0.0, 3.0, 12000)
+        x = np.column_stack([rng.uniform(0.0, 4.0, (12000, 2)), z])
+        x[:4000, 0], x[4000:8000, 0] = 0.5 + rng.uniform(-0.4, 0.4, 4000), 2.6 + rng.uniform(-0.4, 0.4, 4000)
+        x[:8000, 1] = 1.0 + rng.uniform(-0.4, 0.4, 8000)
+        F1 = np.zeros((12000, 3, 3), np.float32)
+        F1[:, 2, 2] = -0.004
+        marks = np.vstack([[[0.9, 1.0, 1.5], [0.1, 1.0, 1.5]], [[2.2, 1.0, 1.5], [3.0, 1.0, 1.5]], [[3.5, 3.5, 1.0]]])
+        bed = types.SimpleNamespace(info=dict(n_am=2, n_se=1), materials=(AM, SE), body=body, body_material=np.array([0, 0, 1]), body_pvol=np.full(3, 0.8 * 48.0 / 12000 / 64.0), lx_um=4.0, ly_um=4.0, z_floor=0.125, mbody=np.array([0, 0, 1, 1, 2]), nz=99,
+                                    fingerprint=lambda materials=True: "bed", bodies_of=lambda name: np.array([0, 1]))
+        table = rn.loads(bed, z, F1, 3.0)
+        share, inside = rn.share_of(table, 16.0)
+        box = lambda q: q / 4.0 + np.array([0.0, 0.0, 0.125])
+        beds = run / "out/beds"
+        beds.mkdir(parents=True)
+        (run / "plan.json").write_text(json.dumps(p))
+        np.savez(beds / "s202_c8.part1.state_end_hold.npz", bed=np.array("bed"), x=box(x), mx=box(marks), F=F1, host=np.array([3.0 / 4.0 + 0.125, 400.0]))
+        solid = 0.8 * 0.996
+        rows = [dict(steps=20 * (i + 1), phase="hold", lid_height_um=3.0, p_lid_gpa=inside / by, p_floor_gpa=inside / by, p_inside_gpa=inside, porosity=0.2, solid_fraction=solid, am_share_inside=share + share_by, am_share_lid=0.5, am_share_floor=0.5, am_lid_gpa=[0.1, 0.1], am_floor_gpa=[0.1, 0.1],
+                     surface_points_lost=0) for i in range(20)]
+        (beds / "s202_c8.part1.frames.jsonl").write_text("".join(json.dumps(q) + "\n" for q in rows))
+        report = dict(ended="hold", steps_load=0, steps_hold=400, still=dict(met=True), slowed=None, early=0, start_porosity_pct=60.0)
+        (beds / "s202_c8.json").write_text(json.dumps(dict(bed=dict(pack_sha256="0" * 64), bed_sha256="b", points=12000, surface_points=5, parts=[dict(schedule=report, frames="s202_c8.part1.frames.jsonl", used_to_step=400, settings=dict(code_sha256="c", transfer="double"), fast_math=False)])))
+        with guest(run), mock.patch.object(s3, "engine", lambda: types.SimpleNamespace(Engine=type("Engine", (), dict(frame=lambda self: {})), RunFiles=type("RunFiles", (), dict(begin=lambda *a: None)), start=None, LidSchedule=object)), \
+                mock.patch.object(rn, "make_bed", lambda e, q, s: bed), mock.patch("sys.stdout", io.StringIO()) as said:
+            s3.note(dict(s3.ledger("s202_c8"), spec=p["walk"]["runs"][0]))
+            before = signal.getsignal(signal.SIGTERM)
+            try:
+                code = rn.press("s202_c8")
+            finally:
+                signal.signal(signal.SIGTERM, before)
+        return run, code, said.getvalue(), table
+
+    def test_it_is_read(self):
+        """The reading, its map and its pairs: numbers that are known."""
+        run, code, said, table = self.finished()
+        self.assertEqual(code, 0, said)
+        got = json.loads((run / "out/readings/s202_c8.json").read_text())
+        for k in ("am", "se", "am_um3", "se_um3", "grains_whole"):
+            np.testing.assert_allclose(got["loads"][k], table[k], rtol=1e-6)
+        self.assertAlmostEqual(sum(got["loads"]["am_um3"]) + sum(got["loads"]["se_um3"]), 0.8 * 0.996 * 48.0, 4)
+        self.assertAlmostEqual(rn.am_volume_share(got["loads"]), 2 / 3, delta=0.02)
+        self.assertEqual([q[:2] for q in got["pairs"]], [[0, 1]])                                              # centres 1.9 apart on one side and 2.1 on the other, both under 1.2 x 2
+        self.assertAlmostEqual(got["pairs"][0][3], 1.1, 5)                                                    # 3.0 to 0.1 across the border (1.1), 0.9 to 2.2 inside (1.3)
+        raw = (run / "out/maps/s202_c8.npz").read_bytes()
+        self.assertEqual((got["map"]["sha256"], got["map"]["bytes"], got["map"]["voxel_um"], got["map"]["outside_um3"]), (hashlib.sha256(raw).hexdigest(), len(raw), 0.25, 0.0))
+        with np.load(io.BytesIO(raw), allow_pickle=False) as q:
+            self.assertEqual((q["grain"].shape, q["grain"].dtype, float(q["voxel_um"]), q["is_am"].tolist(), str(q["run"]), bool(q["physics_result"])), ((16, 16, 12), np.uint16, 0.25, [True, True, False], "s202_c8", False))
+            self.assertAlmostEqual(float(q["height_um"]), 3.0, 9)
+            self.assertEqual(set(np.unique(q["grain"])), {0, 1, 2, 3})
+            self.assertEqual(set(np.unique(q["grain"][1:3, 3:5])) - {0}, {1})                                  # where the first grain lies
+        self.assertEqual([q.name for q in (run / "out/maps").iterdir()], ["s202_c8.npz"])
+
+    def test_it_is_not_read(self):
+        """Loads 1.1 % apart, or a share that the points do not confirm: exit code 6, which the lane books as a run that broke down (not done again); no reading, no map."""
+        for how, words in ((dict(by=0.989), "LOADS_DO_NOT_AGREE"), (dict(by=1.011), "LOADS_DO_NOT_AGREE"), (dict(share_by=0.0011), "READING_DIFFERS")):
+            run, code, said, _ = self.finished(**how)
+            self.assertEqual((code, (run / "out/readings").exists(), (run / "out/maps").exists()), (s3.NOT_STILL, False, False), said)
+            self.assertRegex(rn.reason(dict(status="FAILED", why=said)), f"^{words}: ")
+        self.assertEqual(self.finished(by=0.991)[1], 0)
+        self.assertIn('status = "FAILED" if code in (3, 5, NOT_STILL) else "CRASHED"', Path(s3.__file__).read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -659,12 +1242,27 @@ def made_up_run(p, spec, share, solid=0.80, porosity_pct=19.0, grains=None):
     s = end["am_share_inside"]
     g = np.array(grains if grains is not None else grains_of(share)[:p["packs"][spec["pack"]]["n_am"]])
     band = (g / g.sum() * s * whole / 2).tolist()
-    return rows, report, dict(height_um=end["lid_height_um"], am=[s * whole / 20] * 20, se=[(1 - s) * whole / 20] * 20, grains_band=band, grains_whole=[2 * q for q in band], grains_height_um=[5.0] * len(band))
+    filled = end["solid_fraction"] * area * end["lid_height_um"]                                                # AM fills two thirds of the solid, everywhere alike
+    return rows, report, dict(height_um=end["lid_height_um"], am=[s * whole / 20] * 20, se=[(1 - s) * whole / 20] * 20, grains_band=band, grains_whole=[2 * q for q in band], grains_height_um=[5.0] * len(band),
+                              am_um3=[filled / 30] * 20, se_um3=[filled / 60] * 20, behind=dict(am=0.0, se=0.0), behind_um3=dict(am=0.0, se=0.0))
+
+
+@functools.lru_cache(maxsize=None)
+def made_up_map(sides, height, voxel, n_am, n_se, run):
+    """The bytes of a map whose middle is AM and whose rest is SE, four fifths of it filled."""
+    shape = (round(sides[0] / voxel), round(sides[1] / voxel), math.ceil(height / voxel - 1e-9))
+    grain = np.zeros(shape, np.uint16)
+    grain[: round(0.8 * shape[0])] = 1 + n_am + n_se - 1
+    for i in range(n_am):
+        grain[i * round(0.8 * shape[0]) // n_am: (i + 1) * round(0.8 * shape[0]) // n_am, : round(shape[1] * 2 / 3)] = 1 + i
+    out = io.BytesIO()
+    np.savez_compressed(out, label=np.array("DEVELOPMENT_DATA_ONLY"), physics_result=np.array(False), run=np.array(run), voxel_um=np.array(voxel), height_um=np.array(height), sides_um=np.array(sides), is_am=np.arange(n_am + n_se) < n_am, grain=grain)
+    return out.getvalue()
 
 
 def made_up_settings(p, spec):
-    lid = p["lids"]["main"]
-    return dict(contact="simultaneous", touch="local_gap", wall_touch="local_gap", transfer="double", friction=[[0.25, 0.25], [0.25, spec["mu"]]], code_sha256=p["code"]["files"][mk.ENGINE], old_program_sha256=p["code"]["files"][jd.OLD], target_gpa=p["target_gpa"],
+    lid = p["lids"][spec["lid"]]
+    return dict(contact="simultaneous", touch="local_gap", wall_touch="local_gap", transfer="double", friction=[[spec["mu_am"], spec["mu_am"]], [spec["mu_am"], spec["mu"]]], code_sha256=p["code"]["files"][mk.ENGINE], old_program_sha256=p["code"]["files"][jd.OLD], target_gpa=p["target_gpa"],
                 platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], damp_hold=p["damp_hold"], hold_steps=p["hold_steps"], material_0_AM_e_gpa=140.0, material_0_AM_nu=0.25, material_0_AM_sigma_y_gpa=10.0,
                 material_0_AM_rho=4.85 / 1.64, material_1_SE_e_gpa=22.06, material_1_SE_nu=0.36, material_1_SE_sigma_y_gpa=spec["sy"], material_1_SE_rho=1.0)
 
@@ -675,21 +1273,24 @@ def made_up_files(p, spec, name, share, plan_sha256, arch="cuda", **k):
     q, pack, run = p["beds"][rn.key(spec)], p["packs"][spec["pack"]], spec["run"]
     cells, n = rn.cells_of(p, spec), rows[-1]["steps"]
     part = dict(part=1, run=name, id=f"{name}.1", frames=f"{name}.part1.frames.jsonl", status="OK", exit_code=0, go_on_from=f"{name}.part1.state_end_hold.npz", first_step=1, last_step=n, used_to_step=n, schedule=report, arch=arch, fast_math=False, settings=made_up_settings(p, spec), s_per_step=0.2)
-    bed = dict(kind="packing", pack=spec["pack"], pack_sha256=pack["sha256"], seed=pack["seed"], n_se=pack["n_se"], n_am=pack["n_am"], cells_per_d_se=cells, **({"shifted_cells": spec["shift"]} if spec["shift"] else {}))
+    bed = dict(kind="packing", pack=spec["pack"], pack_sha256=pack["sha256"], seed=pack["seed"], n_se=pack["n_se"], n_am=pack["n_am"], cells_per_d_se=cells, **({"shifted_cells": spec["shift"]} if any(spec["shift"]) else {}))
     receipt = dict(name=name, bed=bed, bed_sha256="b" * 64, points=q["points"], surface_points=q["marks"], grid=[round(p["box"]["lx_um"] * cells), round(p["box"]["ly_um"] * cells), 160], status="OK", exit_code=0, go_on_from=part["go_on_from"], parts=[part])
     window, mean = rn.window_of(rows, p["still"][str(spec["cells"])]["steps"])
     s, inside = rn.share_of(table, p["box"]["lx_um"] * p["box"]["ly_um"])
     reading = dict(label=p["label"], physics_result=False, run=run, spec=spec, engine_name=name, plan_sha256=plan_sha256, engine_sha256=p["code"]["files"][mk.ENGINE], transfer="double", fast_math=False, pack_sha256=pack["sha256"], bed_sha256="b" * 64, points=q["points"], surface_points=q["marks"],
                    steps=n, steps_load=report["steps_load"], steps_hold=report["steps_hold"], still=report["still"], slowed=report["slowed"], early=report["early"], start_porosity_pct=report["start_porosity_pct"], window=mean, at_end=dict(share=s, p_inside_gpa=inside, lost=0), loads=table,
-                   state=dict(file="", bytes=0, sha256=""), read="t")
+                   pairs=[[0, 1, 6.02, 0.02], [0, 2, 6.5, 0.5], [1, 2, 7.1, 1.1]] if pack["n_am"] > 2 else [], state=dict(file="", bytes=0, sha256=""), read="t")
+    raw = made_up_map((p["box"]["lx_um"], p["box"]["ly_um"]), table["height_um"], p["map_voxel_um"], pack["n_am"], pack["n_se"], run)
+    reading["map"] = dict(file=f"{name}.npz", bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), voxel_um=p["map_voxel_um"], outside_um3=0.0)
     with mock.patch.object(s3, "CURVE", rn.CURVE):
         curve = s3.curve_text(rows)
     return {f"out/beds/{name}.json": receipt, f"out/curves/{name}.csv": curve, f"out/windows/{name}.txt": "".join(json.dumps(q) + "\n" for q in window), f"out/readings/{run}.json": reading,
-            f"out/clock/{run}.1.json": dict(memory_used_mib=21000, steps=n, s_per_step=0.2, colours=[4, 9], list_fraction=0.2, layers=170), f"out/clock/{run}.now.json": dict(memory_used_mib=21000, step=1000, colours=[3, 7], layers=269)}
+            f"out/maps/{name}.npz": raw, f"out/clock/{run}.1.json": dict(memory_used_mib=21000, steps=n, s_per_step=0.2, colours=[4, 9], list_fraction=0.2, layers=170), f"out/clock/{run}.now.json": dict(memory_used_mib=21000, step=1000, colours=[3, 7], layers=269)}
 
 
-def made_up_return(folder, change=lambda f: None, shares=None, grains=None, failed=(), without=(), solid=None, **fill):
-    """A return of the real plan with made-up numbers.  change: last touch on the files before they are packed by the runner's own function."""
+def made_up_return(folder, change=lambda f: None, shares=None, off=None, grains=None, failed=(), without=(), solid=None, solid_off=None, **fill):
+    """A return of the real plan with made-up numbers (shares, off, solid, solid_off: as for seen).  change: last touch on the files before they are packed by the runner's own function."""
+    share, much = values_of(BASE, OFF, shares, off), values_of(SOLID, SOLID_OFF, solid, solid_off)
     with filled(**fill):
         p = json.loads(json.dumps(mk.plan()))
         plan_text = mk.plan_text(mk.plan())
@@ -704,13 +1305,13 @@ def made_up_return(folder, change=lambda f: None, shares=None, grains=None, fail
                                          attempts=[dict(log=f"{run}.1.log", seconds=3600.0, exit_code=5 if lost else 0, engine_name=run, status="FAILED" if lost else "DONE", why="")])
         f[f"out/claims/{run}.1/end.json"] = dict(status="FAILED" if lost else "DONE")
         if not lost:
-            f.update(made_up_files(p, spec, run, {**BASE, **(shares or {})}[run], sha, solid={**SOLID, **(solid or {})}[run], grains=(grains or {}).get(run)))
+            f.update(made_up_files(p, spec, run, share[run], sha, solid=much[run], grains=(grains or {}).get(run)))
     change(f)
     root = Path(folder) / f"made_up_{time.time_ns()}"
     for name, doc in f.items():
         g = root / name
         g.parent.mkdir(parents=True, exist_ok=True)
-        g.write_text(doc if isinstance(doc, str) else json.dumps(doc), encoding="utf-8")
+        g.write_bytes(doc if isinstance(doc, bytes) else (doc if isinstance(doc, str) else json.dumps(doc)).encode())
     target = root / "stage4_return.tgz"
     with guest(root), mock.patch.dict(os.environ, HOME=str(root / "nobody"), USER="zz", LOGNAME="zz"), mock.patch("getpass.getuser", return_value="zz"), mock.patch("socket.gethostname", return_value="zz"), mock.patch("sys.stdout", io.StringIO()) as said:
         if s3.pack(target, partial=True):
@@ -725,71 +1326,83 @@ class Judge(Temp):
             r = jd.Return(t, look=look)
             return r, jd.report(r, t)
 
-    def refused(self, change, *words, **k):
-        t = made_up_return(self.d, change, **k)
+    def refused(self, change, *words, only=None, **k):
+        """only: the runs that come back (a run is looked at before it is asked whether all are there; so a case takes a tenth of the time)."""
+        t = made_up_return(self.d, change, **(dict(without=[q for q in RUNS if q not in only]) if only else {}), **k)
         with self.assertRaises(jd.Refused) as c, filled():
             jd.Return(t)
         for q in words:
             self.assertIn(q, str(c.exception))
 
-    def test_the_share_does_not_hang_on_the_grid(self):
+    def test_eight_cells_will_do(self):
         r, text = self.judged()
-        self.assertEqual((r.walk["ending"], len(r.read)), ("SAME", 7))
-        for run, share in BASE.items():
+        self.assertEqual((r.walk["ending"], len(r.read)), ("EIGHT", 14))
+        for run, share in values_of(BASE, OFF).items():
             self.assertAlmostEqual(r.read[run]["window"]["share"], share, delta=1e-4)
-        for words in ("## 격자와 무관 (선 안) — 이 두 격자 사이에서만 한 말이다.  수렴이 아니다", "DEVELOPMENT_DATA_ONLY", "physics_result false", "마찰 0.5 에서 0.392 GPa · 마찰 0 에서 0.451 GPa", "| s202 · 12 → 14 칸 · AM 몫 (안쪽) | < 0.05 | +0.0080 | 예 |", "단계 ⑤ 는 12 칸 · 지금 상자로 간다",
-                      "| s202 · 12 칸 · 반 칸 옮김 · AM 몫 | < 0.025 | -0.0040 | 예 |", "| s202 · 14 칸 | **0.80", "카드 시간 모두 7.0", "2.8 … 6 배]: s101 0.017 … 0.036 · s202 0.022 … 0.048", "4 + 9 · 170", "| 0.000 | 3.0 → 6.0 |"):
+        for words in ("## 8 칸으로 됨 — 남은 오차가 두 충전 모두 선 안이다.  수렴했다는 말이 아니다", "DEVELOPMENT_DATA_ONLY", "physics_result false", "마찰 0.5 에서 0.392 GPa · 마찰 0 에서 0.451 GPa", "| s202 · 남은 오차 · 8 칸 | ≤ 0.05 | 0.0231 | 예 |", "단계 ⑤ 는 8 칸 · 충전 여덟",
+                      "**늘 함께 적는 것**", "| 흔들림 · AM 몫 | < 0.016 | 0.0019 | 예 |", "| s202 · 14 칸 | **0.94", "- 되풀이 (s202 · 12 칸 · x · y 로 반 칸 옮김) − 바탕: AM 몫 +0.0010", "- 충전 사이 (8 칸 · s202 − s101): AM 몫 +0.0120", "카드 시간 모두 14.0", "4 + 9 · 170", "| 0.000 | 3.0 → 6.0 |",
+                      "| s202 · 8 칸 · 판 절반 속도 | **0.95"):
             self.assertIn(words, text)
-        self.assertNotIn("**아니오**", text)
+        self.assertNotIn("**아니오**", text.split("남은 오차 ÷ SE")[0])
+        self.assertEqual(sum(q.startswith("| s202 · 8 → 12 칸 |") for q in text.splitlines()), 1)
 
     def test_the_other_endings(self):
-        g = grains_of(0.80)
-        for k, ending, words in ((dict(shares=dict(s202_c14=0.87), grains=dict(s202_c14=[q + 0.07 / 16 for q in g])), "GRID", "여러 알갱이가 함께 움직였다"), (dict(shares=dict(s202_c14=0.87), grains=dict(s202_c14=[g[0] + 0.07] + g[1:])), "GRID", "몇 알갱이가 만든 차다"),
-                                 (dict(shares=dict(s202_c12_half=0.84)), "SCATTER", "격자 이야기를 하지 않는다"), (dict(failed=["s101_c14"]), "HOLD", "바탕 넷이 다 있지 않다: s101 · 14 칸")):
+        g = grains_of(0.90)
+        flat = dict(s202_c8=0.85, s202_c12=0.90, s202_c14=0.90)
+        for k, ending, words in ((dict(shares=dict(s202_c8=0.930)), "TWELVE", "단계 ⑤ 는 12 칸 · 충전 셋에서 시작"), (dict(shares=flat, grains=dict(s202_c8=[q - 0.05 / 16 for q in g], s202_c12=g, s202_c14=g)), "GRID", "여러 알갱이가 함께 움직였다"),
+                                 (dict(shares=flat, grains=dict(s202_c8=[g[0] - 0.05] + g[1:], s202_c12=g, s202_c14=g)), "GRID", "몇 알갱이가 만든 차다"), (dict(off=dict(s202_c8_x=0.04)), "SCATTER", "격자 이야기를 하지 않는다"),
+                                 (dict(failed=["s101_c14"]), "HOLD", "바탕 여섯이 다 있지 않다: s101 · 14 칸")):
             r, text = self.judged(**k)
             self.assertEqual(r.walk["ending"], ending)
+            self.assertIn(f"## {jd.SAYS[ending]}", text)
             self.assertIn(words, text)
         self.assertIn("스스로 멈춘 런 (다시 하지 않는다): s101 · 14 칸: SURFACE_POINTS_LOST", text)
 
     def test_without_a_value_for_friction_0(self):
         r, text = self.judged(mu00=None)
-        self.assertEqual((r.walk["ending"], len(r.read), r.walk["zero"]), ("SAME", 6, None))
+        self.assertEqual((r.walk["ending"], len(r.read), list(r.walk["friction"])), ("EIGHT", 13, ["s202_c8_am025"]))
         self.assertNotIn("마찰 0 에서", text)
 
     def test_unfinished(self):
-        self.refused(lambda f: None, "NOT_FINISHED", "s101_c12_half", without=["s101_c12_half"])
-        r, text = self.judged(look=True, without=["s101_c12_half", "s202_c12_mu00"])
+        self.refused(lambda f: None, "NOT_FINISHED", "s101_c14", without=["s101_c14"])
+        r, text = self.judged(look=True, without=RUNS[4:])                                                    # the first four
         self.assertIsNone(r.walk["ending"])
-        self.assertIn("덜 끝난 묶음 — 판정이 아니다", text)
-        r, text = self.judged(look=True, without=[q for q in BASE if q != "s202_c12"])
+        for words in ("덜 끝난 묶음 — 판정이 아니다", "- 지금까지: 아직 끝이 아니다", "  - s202: AM 몫 8 칸 0.953 · 12 칸 0.948 → 가장 큰 차 0.005", "| s202 · 남은 오차 · 8 칸 | ≤ 0.05 | – | – |"):
+            self.assertIn(words, text)
+        for words in ("단계 ⑤ 에서**", "늘 함께 적는 것"):
+            self.assertNotIn(words, text)
+        r, text = self.judged(look=True, without=[q for q in RUNS if q != "s202_c12"])
         self.assertEqual(len(r.read), 1)
 
     def test_returns_of_something_else_are_refused(self):
         part = lambda f, name="s202_c12": f[f"out/beds/{name}.json"]["parts"][0]
         cases = [(lambda f: part(f)["settings"].update(code_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: part(f)["settings"].update(transfer="single"), "OTHER_TRANSFER"), (lambda f: part(f).update(fast_math=True), "OTHER_ARITHMETIC"), (lambda f: part(f).update(arch="x64"), "ANOTHER_PROCESSOR"),
-                 (lambda f: part(f)["settings"].update(friction=[[0.25, 0.25], [0.25, 0.0]]), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(material_1_SE_sigma_y_gpa=0.30), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(material_0_AM_e_gpa=100.0), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["settings"].update(friction=[[0.5, 0.5], [0.5, 0.0]]), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(friction=[[0.25, 0.25], [0.25, 0.5]]), "OTHER_SETTINGS"),
+                 (lambda f: part(f, "s202_c8_am025")["settings"].update(friction=[[0.5, 0.5], [0.5, 0.5]]), "OTHER_SETTINGS"), (lambda f: part(f, "s202_c8_slow")["settings"].update(slow_factor=0.5, servo_kp=4.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(material_1_SE_sigma_y_gpa=0.30), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(material_0_AM_e_gpa=100.0), "OTHER_SETTINGS"),
                  (lambda f: part(f)["settings"].update(servo_kp=0.5), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(hold_steps=400), "OTHER_SETTINGS"), (lambda f: part(f).update(changed=dict(damp_hold=[0.05, 0.0])), "OTHER_SETTINGS"),
                  (lambda f: part(f)["schedule"].update(servo_mean_frames=1), "OTHER_LID_PROGRAM"), (lambda f: part(f)["schedule"].update(still_rule=dict(steps=200)), "OTHER_LID_PROGRAM"),
-                 (lambda f: f["out/beds/s202_c12.json"]["bed"].update(seed=101), "ANOTHER_PACKING"), (lambda f: f["out/beds/s202_c12_half.json"]["bed"].pop("shifted_cells"), "ANOTHER_PACKING"), (lambda f: f["out/beds/s202_c12.json"]["bed"].update(shifted_cells=0.5), "ANOTHER_PACKING"),
+                 (lambda f: f["out/beds/s202_c12.json"]["bed"].update(seed=101), "ANOTHER_PACKING"), (lambda f: f["out/beds/s202_c12_xy.json"]["bed"].pop("shifted_cells"), "ANOTHER_PACKING"), (lambda f: f["out/beds/s202_c12.json"]["bed"].update(shifted_cells=[0.5, 0.5]), "ANOTHER_PACKING"),
+                 (lambda f: f["out/beds/s202_c8_x.json"]["bed"].update(shifted_cells=[0.0, 0.5]), "ANOTHER_PACKING"),
                  (lambda f: f["out/beds/s202_c14.json"].update(grid=[240, 240, 160]), "ANOTHER_PACKING"), (lambda f: f["out/beds/s202_c14.json"].update(points=1), "ANOTHER_PACKING"), (lambda f: f["out/readings/s202_c12.json"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"),
                  (lambda f: f["out/readings/s202_c12.json"].update(plan_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: f["out/door.1.json"].update(probe=dict(arch="x64")), "ANOTHER_PROCESSOR"),
-                 (lambda f: f.pop("out/plan.sha256") and f.update({"plan.json": f["plan.json"].replace('"share": 0.05', '"share": 0.06')}), "ANOTHER_PLAN")]
+                 (lambda f: f.pop("out/plan.sha256") and f.update({"plan.json": f["plan.json"].replace('"left_over": 0.05', '"left_over": 0.06')}), "ANOTHER_PLAN")]
+        some = ["s202_c12", "s202_c14", "s202_c12_xy", "s202_c8_x", "s202_c8_am025", "s202_c8_slow"]
         for change, words in cases:
-            self.refused(change, words)
+            self.refused(change, words, only=some)
 
         def stray(f):
             for a in ("runs", "readings"):
                 f[f"out/{a}/s303_c12.json"] = dict(f[f"out/{a}/s202_c12.json"], run="s303_c12")
-        self.refused(stray, "RUN_NOBODY_ASKED_FOR", "s303_c12")
-        self.refused(lambda f: f["out/runs/s202_c12.json"].update(spec=dict(f["out/runs/s202_c12.json"]["spec"], sy=0.4)), "OTHER_RUN_THAN_ASKED_FOR")
-        for name in ("out/readings/s202_c12.json", "out/curves/s202_c12.csv", "out/windows/s202_c12.txt", "out/beds/s202_c12.json"):
-            self.refused(lambda f: f.pop(name), "MISSING")
+        self.refused(stray, "RUN_NOBODY_ASKED_FOR", "s303_c12", only=["s202_c12"])
+        self.refused(lambda f: f["out/runs/s202_c12.json"].update(spec=dict(f["out/runs/s202_c12.json"]["spec"], sy=0.4)), "OTHER_RUN_THAN_ASKED_FOR", only=["s202_c12"])
+        for name in ("out/readings/s202_c12.json", "out/curves/s202_c12.csv", "out/windows/s202_c12.txt", "out/beds/s202_c12.json", "out/maps/s202_c12.npz"):
+            self.refused(lambda f: f.pop(name), "MISSING", only=["s202_c12"])
 
     def test_the_numbers_are_counted_again(self):
         """Whatever the reading says, its raw frames and the table of the loads must say it too."""
         name = "s101_c14"
-        self.refused(lambda f: f[f"out/readings/{name}.json"]["window"].update(share=0.80), "READING_DIFFERS", "means")
-        self.refused(lambda f: f[f"out/readings/{name}.json"]["window"].update(solid=0.81), "READING_DIFFERS", "means")
+        self.refused(lambda f: f[f"out/readings/{name}.json"]["window"].update(share=0.80), "READING_DIFFERS", "means", only=[name])
+        self.refused(lambda f: f[f"out/readings/{name}.json"]["window"].update(solid=0.81), "READING_DIFFERS", "means", only=[name])
 
         def frames(touch):
             def change(f):
@@ -797,11 +1410,11 @@ class Judge(Temp):
                 touch(rows)
                 f[f"out/windows/{name}.txt"] = "".join(json.dumps(q) + "\n" for q in rows)
             return change
-        self.refused(frames(lambda r: r[5].update(am_share_inside=0.2)), "READING_DIFFERS", "and the curve")
-        self.refused(frames(lambda r: r.pop(5)), "FRAMES_MISSING")
-        self.refused(frames(lambda r: r.pop(0)), "FRAMES_MISSING")
-        self.refused(lambda f: f[f"out/readings/{name}.json"]["loads"]["am"].__setitem__(7, 0.0), "READING_DIFFERS")
-        self.refused(lambda f: f[f"out/readings/{name}.json"]["loads"]["grains_band"].__setitem__(7, 0.0), "READING_DIFFERS", "do not add up")
+        self.refused(frames(lambda r: r[5].update(am_share_inside=0.2)), "READING_DIFFERS", "and the curve", only=[name])
+        self.refused(frames(lambda r: r.pop(5)), "FRAMES_MISSING", only=[name])
+        self.refused(frames(lambda r: r.pop(0)), "FRAMES_MISSING", only=[name])
+        self.refused(lambda f: f[f"out/readings/{name}.json"]["loads"]["am"].__setitem__(7, 0.0), "READING_DIFFERS", only=[name])
+        self.refused(lambda f: f[f"out/readings/{name}.json"]["loads"]["grains_band"].__setitem__(7, 0.0), "READING_DIFFERS", "do not add up", only=[name])
 
         def together(share):                                                                                  # the recount agrees with itself and with the pressure, but not with the engine
             def change(f):
@@ -814,7 +1427,66 @@ class Judge(Temp):
                 t["grains_band"] = [q * band / sum(t["grains_band"]) for q in t["grains_band"]]
                 got["at_end"]["share"] = rn.share_of(t, 400.0)[0]
             return change
-        self.refused(together(BASE[name] + 0.02), "READING_DIFFERS", "loads by height: share 0.866")
+        self.refused(together(BASE[name] + 0.02), "READING_DIFFERS", "loads by height: share 0.956", only=[name])
+        got = lambda f: f[f"out/readings/{name}.json"]
+        self.refused(lambda f: got(f)["loads"]["grains_whole"].__setitem__(3, 0.0), "READING_DIFFERS", "do not add up", only=[name])
+        self.refused(lambda f: got(f)["loads"]["am_um3"].__setitem__(7, 0.0), "READING_DIFFERS", "solid fraction", only=[name])
+        self.refused(lambda f: got(f)["loads"]["behind_um3"].update(se=9.0), "READING_DIFFERS", "solid fraction", only=[name])
+        for pair in ([1, 0, 6.02, 0.02], [0, 16, 6.02, 0.02], [0, 1, 7.21, 1.2], [0, 1, 6.0, 6.5], [0, 1, 6.0, -0.1], [0, 1, 6.0, None]):
+            self.refused(lambda f: got(f).update(pairs=[pair]), "READING_DIFFERS", "pairs", only=[name])
+        self.refused(lambda f: got(f).update(pairs=[[0, 1, 6.02, 0.02]] * 2), "READING_DIFFERS", "pairs", only=[name])
+
+    def test_a_load_that_does_not_agree_is_no_reading(self):
+        """The runner does not read such a run; a return that has it as read is refused.  1.1 % less inside than under the lid, and every number agrees with every other."""
+        def less(*a, whole=made_up_run, by=0.989, **k):
+            rows, report, table = whole(*a, **k)
+            for q in rows:
+                q["p_inside_gpa"] = q["p_lid_gpa"] * by
+            factor = rows[-1]["p_inside_gpa"] * 400.0 * rows[-1]["lid_height_um"] / (sum(table["am"]) + sum(table["se"]))
+            return rows, report, dict(table, **{q: [factor * v for v in table[q]] for q in ("am", "se", "grains_band", "grains_whole")})
+        with mock.patch.dict(globals(), made_up_run=less):
+            self.refused(lambda f: None, "LOADS_DO_NOT_AGREE", only=["s202_c12"])
+        with mock.patch.dict(globals(), made_up_run=lambda *a, **k: less(*a, by=0.991, **k)):
+            self.assertEqual(self.judged()[0].walk["ending"], "EIGHT")
+
+    def test_the_map(self):
+        """Its bytes are those the runner noted, its make is that of the plan."""
+        name = "out/maps/s202_c14.npz"
+
+        def other(**new):
+            def change(f):
+                with np.load(io.BytesIO(f[name])) as q:
+                    a = {k: q[k] for k in q.files}
+                out = io.BytesIO()
+                np.savez_compressed(out, **{k: v(a[k]) if callable(v) else v for k, v in {**a, **new}.items()})
+                f[name] = out.getvalue()
+                f["out/readings/s202_c14.json"]["map"]["sha256"] = hashlib.sha256(f[name]).hexdigest()
+            return change
+        self.refused(lambda f: f.update({name: f["out/maps/s202_c12.npz"]}), "MAP_DIFFERS", "its bytes", only=["s202_c12", "s202_c14"])
+        for new in (dict(voxel_um=0.25), dict(height_um=lambda a: a + 0.01), dict(is_am=lambda a: ~a), dict(grain=lambda a: a[:, :, 1:]), dict(grain=lambda a: a.astype(np.uint32)), dict(grain=lambda a: a + np.uint16(2))):
+            self.refused(other(**new), "MAP_DIFFERS", only=["s202_c12", "s202_c14"])
+        self.refused(lambda f: (f.update({name: b"no zip"}), f["out/readings/s202_c14.json"]["map"].update(sha256=hashlib.sha256(b"no zip").hexdigest())), "NOT_READABLE", only=["s202_c12", "s202_c14"])
+        self.refused(lambda f: f.update({"out/maps/s303_c8.npz": f[name]}), "READING_WITHOUT_ITS_RUN", "s303_c8", only=["s202_c12", "s202_c14"])
+
+    def test_what_is_told_beside_the_answer(self):
+        """The readings without a line: by hand from the made-up numbers of one run."""
+        r, text = self.judged()
+        table = text.split("### 함께 남기는 것")[1]
+        row = next(q for q in table.splitlines() if q.startswith("| s202 · 14 칸 |")).strip("| ").split(" | ")
+        g, box = r.read["s202_c14"], mk.BOX
+        self.assertEqual(row[1], "0.667 · 0.947")                                                            # AM: two thirds of the solid, and what it carries
+        self.assertEqual(row[2], f"{100 * g['window']['p_inside_gpa'] / g['window']['p_lid_gpa'] - 100:+.2f} %")
+        force = [1e3 * q / 216 for q in g["loads"]["grains_whole"]]
+        self.assertEqual(row[3], f"{min(force):.0f} · {np.median(force):.0f} · {max(force):.0f}")
+        self.assertEqual(row[4], f"{sum(q > 67 for q in force)} · {sum(q > 207 for q in force)}")
+        self.assertAlmostEqual(np.mean(force), 1e3 * 0.2998 * 0.947 * 400 * g["loads"]["height_um"] / 16 / 216, delta=1.0)        # all of them together: share x pressure x area x height / d^3
+        self.assertEqual((row[5], row[6]), ("0.25", "0.020 · 0.500 · 1.100"))                                  # two pairs with a gap up to 0.65 um: 2 x 2 / 16 neighbours; the gaps of the nearest
+        self.assertEqual(row[7], "0.800 · 0.800 · 0.669")                                                    # the map: how much of it is filled, the solid fraction, AM of the solid in the middle half
+        self.assertIn("판정 없음", text)
+
+    def test_the_grains_that_a_crushing_test_would_break(self):
+        """Above, not at, 67 and 207 MPa."""
+        self.assertEqual(jd.above([66.9, 67.0, 67.1, 207.0, 207.1, 400.0]), [4, 2])
 
     def test_the_porosity_is_that_of_the_height(self):
         """Half a per cent of the solid gone from the bed, and every frame agrees with every other: only the grains of the plan can tell."""
@@ -824,7 +1496,7 @@ class Judge(Temp):
                 q["porosity"] += 0.005 * (1 - q["porosity"])
             return rows, report, table
         with mock.patch.dict(globals(), made_up_run=lighter):
-            self.refused(lambda f: None, "SOLID_MISSING")
+            self.refused(lambda f: None, "SOLID_MISSING", only=["s202_c12"])
 
     def test_the_lid_is_looked_at_as_in_stage_3(self):
         def rows(name, touch):
@@ -834,9 +1506,10 @@ class Judge(Temp):
                 touch(body)
                 f[f"out/curves/{name}.csv"] = "\n".join([lines[0]] + [",".join(q[k] for k in rn.CURVE) for q in body]) + "\n"
             return change
-        self.refused(rows("s202_c14", lambda b: [q.update(lid_v=b[0]["lid_v"]) for q in b if q["phase"] == "load"]), "OTHER_LID_PROGRAM", "30 MPa")
-        self.refused(rows("s202_c14", lambda b: b.pop(200)), "FRAMES_MISSING")
-        self.refused(rows("s202_c14", lambda b: [q.update(p_lid_gpa="0.29") for q in b[-450:]]), "NOT_STILL")
+        self.refused(rows("s202_c14", lambda b: [q.update(lid_v=b[0]["lid_v"]) for q in b if q["phase"] == "load"]), "OTHER_LID_PROGRAM", "30 MPa", only=["s202_c14"])
+        self.refused(rows("s202_c8_slow", lambda b: [q.update(lid_v=str(2 * float(q["lid_v"]))) for q in b if q["phase"] == "load" and not q["lid_v"] == b[0]["lid_v"]]), "OTHER_LID_PROGRAM", "30 MPa", only=["s202_c8_slow"])      # as fast as the others
+        self.refused(rows("s202_c14", lambda b: b.pop(200)), "FRAMES_MISSING", only=["s202_c14"])
+        self.refused(rows("s202_c14", lambda b: [q.update(p_lid_gpa="0.29") for q in b[-450:]]), "NOT_STILL", only=["s202_c14"])
 
     def test_changed_files_are_refused(self):
         good = made_up_return(self.d)
@@ -853,8 +1526,8 @@ class Judge(Temp):
                     tf.addfile(m, io.BytesIO(raw))
             return t
         with filled():
-            self.assertEqual(jd.Return(again(lambda f: None)).walk["ending"], "SAME")
-            for how, words in ((lambda f: f.update({"out/readings/s202_c12.json": f["out/readings/s202_c12.json"].replace(b"0.8", b"0.7")}), "FILES_CHANGED"), (lambda f: f.update(more=b"x"), "FILES_CHANGED"), (lambda f: f.pop("MANIFEST.json"), "MISSING")):
+            self.assertEqual(jd.Return(again(lambda f: None)).walk["ending"], "EIGHT")
+            for how, words in ((lambda f: f.update({"out/readings/s202_c12.json": f["out/readings/s202_c12.json"].replace(b"0.9", b"0.8")}), "FILES_CHANGED"), (lambda f: f.update(more=b"x"), "FILES_CHANGED"), (lambda f: f.pop("MANIFEST.json"), "MISSING")):
                 with self.assertRaises(jd.Refused) as c:
                     jd.Return(again(how))
                 self.assertIn(words, str(c.exception))
@@ -866,12 +1539,15 @@ class Judge(Temp):
     def test_command_line(self):
         with filled(), mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()) as wrong:
             self.assertEqual(jd.main([str(made_up_return(self.d)), "--save", str(self.d / "kept")]), 0)
-            self.assertEqual(jd.main([str(made_up_return(self.d, shares=dict(s202_c14=0.9)))]), 1)
+            self.assertEqual(jd.main([str(made_up_return(self.d, shares=dict(s202_c8=0.930)))]), 0)                  # 12 cells: an answer too
+            self.assertEqual(jd.main([str(made_up_return(self.d, shares=dict(s202_c8=0.85)))]), 1)
             self.assertEqual(jd.main([str(made_up_return(self.d, without=["s202_c12"]))]), 2)
             self.assertIn("--look", wrong.getvalue())
         j = json.loads((self.d / "kept/judge_stage4.json").read_text())
-        self.assertEqual((j["ending"], j["packings"], j["yield_gpa"]), ("SAME", 5, dict(mu05=0.392, mu00=0.451)))
-        self.assertIn("격자와 무관", (self.d / "kept/judge_stage4.md").read_text())
+        self.assertEqual((j["ending"], j["grid"], j["packings"], j["yield_gpa"]), ("EIGHT", 8, 8, dict(mu05=0.392, mu00=0.451)))
+        self.assertAlmostEqual(j["left"]["s202"]["share"]["on"]["8"], 0.0231, 3)
+        self.assertEqual((len(j["readings"]), len(j["table"])), (14, 19))
+        self.assertIn("8 칸으로 됨", (self.d / "kept/judge_stage4.md").read_text())
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -884,8 +1560,9 @@ def stand_in_press(run):
     spec, name = rec["spec"], rec["engine_name"]
     with open(s3.RUN / "pressed.txt", "a") as fh:
         fh.write(f"{run} {os.environ.get('SLURM_JOB_ID')}\n")
-    f = made_up_files(p, spec, name, BASE[run], s3.sha256(s3.RUN / "plan.json"), arch="x64", solid=SOLID[run])
-    rows = made_up_run(p, spec, BASE[run], solid=SOLID[run])[0]
+    share, much = (values_of(*q)[run] for q in ((BASE, OFF), (SOLID, SOLID_OFF)))
+    f = made_up_files(p, spec, name, share, s3.sha256(s3.RUN / "plan.json"), arch="x64", solid=much)
+    rows = made_up_run(p, spec, share, solid=much)[0]
     before = s3.receipt_of(name) or dict(parts=[], go_on_from=None)
     done = json.loads((s3.BEDS / before["go_on_from"]).read_text())["done"] if before["go_on_from"] else 0
     n = 1 + len(before["parts"])
@@ -916,6 +1593,8 @@ def stand_in_press(run):
                     print("COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7")
                     return save(i, "stopped_step_500", "COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7", 4)
         save(len(rows), "end_hold", "OK", 0, part["schedule"])
+    (s3.OUT / "maps").mkdir(parents=True, exist_ok=True)
+    (s3.OUT / "maps" / f"{name}.npz").write_bytes(f[f"out/maps/{name}.npz"])
     for k in (f"out/windows/{name}.txt", f"out/readings/{run}.json"):
         s3.write(s3.RUN / k, f[k])
     s3.write(s3.OUT / "clock" / f"{run}.{len(rec['attempts'])}.json", dict(memory_used_mib=None, steps=20 * (len(rows) - done), s_per_step=0.05, colours=[3, 7], list_fraction=0.2, layers=200))
@@ -988,27 +1667,45 @@ class Lanes(Temp):
     def test_one_lane_does_everything_once(self):
         self.assertEqual(self.call("over")[0], s3.LEFT)
         said = self.call("status")[1]
-        for words in ("도는 것: 없음", "아직 없음", "다음: s202 · 14 칸 / s202 · 12 칸 / s101 · 14 칸", "= 카드 하나면 ", "읽은 런 0 개 / 7"):
+        for words in ("도는 것: 없음", "아직 없음", "다음: s202 · 8 칸 / s101 · 8 칸 / s202 · 12 칸 / s101 · 12 칸 / s202 · 8 칸 · x 로 반 칸 옮김", "= 카드 하나면 115 ", "읽은 런 0 개 / 14"):
             self.assertIn(words, said)
         self.answers(crowded=["s202_c14"])
         code, said = self.call("lane 1")
         self.assertEqual(code, 0, said)
-        self.assertEqual(self.pressed(), ["s202_c14"] + [q["run"] for q in json.loads((self.here / "plan.json").read_text())["walk"]["runs"]])
+        self.assertEqual(self.pressed(), [q for run in RUNS for q in [run] * (2 if run == "s202_c14" else 1)])
         self.assertEqual((self.item("s202_c14")["room"], [q["exit_code"] for q in self.item("s202_c14")["attempts"]]), (dict(colours=[4, 9]), [4, 0]))          # more room was no failure
         code, said = self.call("over")
-        self.assertEqual((code, said.splitlines()[0]), (0, "격자와 무관 (선 안)"))
+        self.assertEqual((code, said.splitlines()[0]), (0, "8 칸으로 됨"))
         r, text = self.judged()
-        self.assertEqual((r.walk["ending"], len(r.read)), ("SAME", 7))
+        self.assertEqual((r.walk["ending"], len(r.read)), ("EIGHT", 14))
         said = self.call("status")[1]
-        for words in ("s202 · 14 칸   AM 몫 0.808 (뚜껑 0.71 · 바닥 0.61) · 고체 몫 0.8130", "지금까지의 뜻: 격자와 무관 (선 안)", "→ 단계 ⑤ 는 12 칸", "더 시작할 런이 없다 → collect", "읽은 런 7 개 / 7"):
+        for words in ("s202 · 14 칸   AM 몫 0.947 (뚜껑 0.85 · 바닥 0.75) · 고체 몫 0.7996", "지금까지의 뜻: 8 칸으로 됨", "→ 단계 ⑤ 는 8 칸", "+ 전의 선", "더 시작할 런이 없다 → collect", "읽은 런 14 개 / 14"):
             self.assertIn(words, said)
-        self.assertEqual(len(list((self.here / "out/beds").glob("*.npz"))), 7)                                 # of every run the state at the end of its hold
+        self.assertEqual(len(list((self.here / "out/beds").glob("*.npz"))), 14)                                # of every run the state at the end of its hold
         self.assertEqual(self.call("lane 1", job="2")[0], 0)                                                  # the next job of the line: nothing left
-        self.assertEqual(len(self.pressed()), 8)
+        self.assertEqual(len(self.pressed()), 15)
+
+    def test_the_screen_after_the_first_four(self):
+        """What is known so far, without an ending, and what comes next."""
+        with guest(self.here):
+            p = s3.plan()
+            for spec in p["walk"]["runs"][:4]:
+                run = spec["run"]
+                for name, doc in made_up_files(p, spec, run, BASE[run], s3.sha256(s3.RUN / "plan.json"), arch="x64", solid=SOLID[run]).items():
+                    if name.startswith("out/readings"):
+                        s3.write(s3.RUN / name, doc)
+                s3.note(dict(s3.ledger(run), spec=spec, status="DONE", attempts=[dict(seconds=3600.0, engine_name=run)]))
+        code, said = self.call("status")
+        self.assertEqual(code, 0, said)
+        for words in ("읽은 런 4 개 / 14", "지금까지의 뜻: 아직 끝이 아니다", "s202: AM 몫 8 칸 0.953 · 12 칸 0.948 → 가장 큰 차 0.005 → 남은 오차는 적어도 8 칸 0.012 · 12 칸 0.008 (선 0.05)", "다음: s202 · 8 칸 · x 로 반 칸 옮김"):
+            self.assertIn(words, said)
+        for words in ("단계 ⑤", "더 시작할 런이 없다"):
+            self.assertNotIn(words, said)
+        self.assertEqual(self.call("over")[0], s3.LEFT)
 
     def test_two_lanes_and_cuts(self):
         """Cut again and again: no run twice, nothing left out, the numbers of a run in one go."""
-        self.answers(seconds=1.2)                                                                            # seven runs on two lanes: more than one round of 2.6 s on any machine
+        self.answers(seconds=0.6)                                                                            # fourteen runs on two lanes: more than one round of 2.6 s on any machine
         (self.here / "queue.txt").write_text("".join(f"{i}\n" for i in range(100, 200)))
         for i in range(30):
             ps = [self.start(f"lane {k}", job=100 + 2 * i + k) for k in (1, 2)]
@@ -1026,16 +1723,16 @@ class Lanes(Temp):
                 break
         self.assertGreater(i, 0)
         ends = [json.loads(f.read_text())["status"] for f in (self.here / "out/claims").glob("*/end.json")]
-        self.assertEqual(ends.count("DONE"), 7)
+        self.assertEqual(ends.count("DONE"), 14)
         self.assertIn("CUT", ends)
         r, _ = self.judged()
         whole = self.d / "whole"
         self.prepare(whole)
         self.assertEqual(self.call("lane 1", folder=whole)[0], 0)
-        for run in BASE:
+        for run in RUNS:
             for name in (f"out/curves/{run}.csv", f"out/windows/{run}.txt"):
                 self.assertEqual((self.here / name).read_text(), (whole / name).read_text(), name)
-        self.assertEqual(r.walk["ending"], "SAME")
+        self.assertEqual(r.walk["ending"], "EIGHT")
 
     def test_a_run_that_breaks_down_is_not_done_again(self):
         self.answers(breaks=["s202_c14"])
@@ -1043,7 +1740,7 @@ class Lanes(Temp):
         self.assertEqual(code, 0, said)
         self.assertEqual(self.pressed().count("s202_c14"), 1)
         self.assertEqual((self.item("s202_c14")["status"], self.item("s202_c14")["failed"]), ("FAILED", 1))
-        self.assertEqual(len(set(self.pressed())), 7)                                                         # the others go on
+        self.assertEqual(len(set(self.pressed())), 14)                                                        # the others go on
         said = self.call("status")[1]
         for words in ("지금까지의 뜻: 보류", "스스로 멈춘 런 (다시 하지 않는다): s202 · 14 칸 — SURFACE_POINTS_LOST"):
             self.assertIn(words, said)
@@ -1057,6 +1754,27 @@ class Lanes(Temp):
         f = self.here / "plan.json"
         f.write_text(f.read_text().replace('"mu05": 0.392', '"mu05": null'))
         self.assertIn("항복이 비어 있다", self.call("word 0.392")[1])
+
+    def test_the_maps_go_home(self):
+        """What is packed: the texts as in stage 3 and one map for every run that was read, with their sums; no state, no frames; a refusal is passed on."""
+        self.assertEqual(self.call("lane 1")[0], 0)
+        (self.here / "jobs.txt").write_text("1 1 t -\n")
+        (self.here / "out/maps/half.npz.77.tmp").write_bytes(b"x")                                            # one that is being written
+        code, said = self.call("pack back.tgz")
+        self.assertEqual(code, 0, said)
+        self.assertRegex(said, r"^PACKED back\.tgz · 파일 \d+ 개 · [\d.]+ MB · sha256 [0-9a-f]{64} · 끝: 8 칸으로 됨\n$")
+        self.assertIn(hashlib.sha256((self.here / "back.tgz").read_bytes()).hexdigest(), said)
+        with tarfile.open(self.here / "back.tgz") as tf:
+            files = {m.name: tf.extractfile(m).read() for m in tf}
+        self.assertEqual(sorted(q for q in files if not q.endswith((".json", ".csv", ".log", ".out", ".txt", "SHA256SUMS"))), sorted(f"out/maps/{run}.npz" for run in RUNS))
+        self.assertEqual(files["out/maps/s202_c8.npz"], (self.here / "out/maps/s202_c8.npz").read_bytes())
+        self.assertEqual({q.split("  ")[1]: q.split("  ")[0] for q in files["SHA256SUMS"].decode().splitlines()}, {k: hashlib.sha256(v).hexdigest() for k, v in files.items() if k != "SHA256SUMS"})
+        self.assertEqual(sorted(q.name for q in self.here.glob("back.tgz*")), ["back.tgz"])
+        whole = self.d / "part"
+        self.prepare(whole)
+        code, said = self.call("pack back.tgz", folder=whole)
+        self.assertEqual((code, list(whole.glob("back.tgz*"))), (1, []))
+        self.assertIn("NOT_FINISHED", said)
 
     def test_another_plan_in_the_same_folder(self):
         s3.write(self.here / "out/plan.sha256", "0" * 64 + "\n")
@@ -1185,7 +1903,7 @@ class Paste(Temp):
         self.assertIn(f"1저자의 GO 뒤에 내는 줄 (카드 하나 · 둘이면 끝에 2): bash ~/{mk.RUN_FOLDER}/s4_tool.sh start <항복>\n", said)
         for name in (str(c.home), "acct1234"):
             self.assertNotIn(name, said)
-        self.assertIn("다음: s202 · 14 칸", c.tool("status").stdout)
+        self.assertIn("다음: s202 · 8 칸 / s101 · 8 칸", c.tool("status").stdout)
 
     def test_nothing_starts_without_the_word(self):
         c = self.ready()
@@ -1244,7 +1962,7 @@ class Paste(Temp):
     def test_damaged_paste_does_nothing(self):
         with filled():
             text = with_repository(mk.block())
-        for damaged in (text.replace('"share": 0.05', '"share": 0.06', 1), text.replace("--dependency=afterany", "--dependency=afterok", 1), text.replace('"mu05": 0.392', '"mu05": 0.393', 1)):
+        for damaged in (text.replace('"left_over": 0.05', '"left_over": 0.06', 1), text.replace("--dependency=afterany", "--dependency=afterok", 1), text.replace('"mu05": 0.392', '"mu05": 0.393', 1)):
             self.assertNotEqual(damaged, text)
             c = Cluster(self.d / f"h{hashlib.md5(damaged.encode()).hexdigest()}", g2.SHIM)
             r = c.paste(damaged)
@@ -1272,19 +1990,19 @@ class Paste(Temp):
                     g.parent.mkdir(parents=True, exist_ok=True)
                     g.write_bytes(tf.extractfile(m).read())
         r = c.tool("start 0.392")
-        self.assertIn("낼 것이 없음 — 끝: 격자와 무관 (선 안)", r.stdout)
+        self.assertIn("낼 것이 없음 — 끝: 8 칸으로 됨", r.stdout)
         r = c.tool("collect")
         self.assertIn(f"✅ 가져올 묶음 하나: ~/{mk.RUN_FOLDER}/stage4_return.tgz", r.stdout, r.stdout + r.stderr)
         with filled():
-            self.assertEqual(jd.Return(c.home / mk.RUN_FOLDER / "stage4_return.tgz").walk["ending"], "SAME")
+            self.assertEqual(jd.Return(c.home / mk.RUN_FOLDER / "stage4_return.tgz").walk["ending"], "EIGHT")
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 @unittest.skipIf(SELFTEST, "takes 5 GB of memory and a minute")
 class Counted(unittest.TestCase):
-    def test_the_four_registered_beds(self):
-        for c in (12, 14):
+    def test_the_six_registered_beds(self):
+        for c in (8, 12, 14):
             for k, q in mk.PACKS.items():
                 got = mk.counted(mk.BOX, q["seed"], c)
                 self.assertEqual(got, {a: mk.bed_numbers(c)[a] for a in got}, (k, c))
@@ -1300,8 +2018,8 @@ class Beds(Temp):
 
     def setUp(self):
         super().setUp()
-        self.p = mk.plan("same")
-        self.spec = dict(run="s202_c12", pack="s202", cells=12, mu=0.5, sy=0.6, shift=0.0, lid="main")
+        self.p = mk.plan("wide")
+        self.spec = next(q for q in self.p["walk"]["runs"] if q["run"] == "s202_c12")
 
     def folder(self, name, **beds):
         run = self.d / name
@@ -1379,6 +2097,27 @@ class Beds(Temp):
         self.assertAlmostEqual(sum(a["loads"]["grains_band"]), sum(a["loads"]["am"][5:15]), 9)
         self.assertGreater(a["window"]["share"], 0.3)
         self.assertEqual(len((one / "out/windows/s202_c12.txt").read_text().splitlines()), 10)
+        # what is kept beside it (the same bytes after the cuts: 'map' above has their fingerprint): the volumes add up to the engine's own solid fraction, the pairs are those of all surface points
+        t, box = a["loads"], self.p["box"]
+        solid = (sum(t["am_um3"]) + sum(t["se_um3"]) + sum(t["behind_um3"].values())) / (box["lx_um"] * box["ly_um"] * t["height_um"])
+        self.assertAlmostEqual(solid, whole[-1]["solid_fraction"], delta=1e-6)
+        self.assertAlmostEqual(sum(t["grains_whole"]), sum(t["am"]) + t["behind"]["am"], 9)
+        with np.load(one / "out/maps/s202_c12.npz") as q:
+            self.assertEqual((q["grain"].shape[:2], int(q["is_am"].sum()), len(q["is_am"])), ((10, 10), 4, 9))
+            self.assertEqual(set(np.unique(q["grain"])) - {0}, set(range(1, 10)))                               # every grain is on it
+            self.assertAlmostEqual(np.count_nonzero(q["grain"]) * 0.25 ** 3 / (box["lx_um"] * box["ly_um"] * t["height_um"]), solid, delta=0.12)
+        import suyoung_3d_engine_v2 as eng
+        with guest(one):
+            bed = rn.make_bed(eng, self.p, self.spec)
+        with np.load(next((one / "out/beds").glob("*state_end_hold.npz"))) as st:
+            mx = (st["mx"] - [0, 0, bed.z_floor]) * bed.lx_um
+        self.assertGreater(len(a["pairs"]), 0)
+        for i, j, middles, gap in a["pairs"]:
+            p, q = mx[bed.mbody == i], mx[bed.mbody == j]
+            away = p[:, None] - q[None]
+            away[..., :2] -= np.round(away[..., :2] / 2.5) * 2.5
+            self.assertAlmostEqual(gap, float(np.sqrt((away ** 2).sum(-1)).min()), 5)
+            self.assertLess(middles, 1.2 * 1.2)
 
     def test_a_painted_bed_on_a_lower_grid(self):
         """More grains than colours, painted again and again on the way.  Once in one go on the whole grid; once stopped on the way and gone on with more colours on the layers below the
@@ -1388,7 +2127,7 @@ import sys, json
 sys.path.insert(0, %r)
 import numpy as np, suyoung_3d_engine_v2 as eng, suyoung_3d_stage4_run as rn
 eng.start('cpu', threads=1)
-bed = eng.bed_from_packing(cells_per_d_se=4, seed=404, lx_um=4.0, ly_um=4.0, lz_um=5.5, d_am_um=2.0, n_am_target=4, mu_se_se=0.5)
+bed = eng.bed_from_packing(cells_per_d_se=4, seed=3, lx_um=4.0, ly_um=4.0, lz_um=5.5, d_am_um=2.0, n_am_target=4, mu_se_se=0.5)
 def go(b, name, colours, frames, resume=None):
     return eng.run_bed(b, %r, name=name, target_gpa=0.30, platen_mach=0.03, slow_at=0.10, slow_factor=0.5, stop_after='hold', hold_steps=10, damp_hold=0.05, max_frames=frames, resume=resume,
                        engine_options=dict(touch_rule='local_gap', wall_touch_rule='local_gap', transfer='double', n_colours=colours, list_fraction=1.2))
@@ -1416,7 +2155,7 @@ print(json.dumps(dict(status=[one['status'], a['status'], b['status']], layers=[
         self.assertGreater(q["most"], 0.01)
 
     def test_the_bed_half_a_cell_further(self):
-        """Exactly half a cell in x and y, every point and surface point; up and down and the packing as they are.  A whole cell further nothing changes but the rounding."""
+        """Exactly half a cell in x, in y or in both, every point and surface point; up and down and the packing as they are.  A whole cell further nothing changes but the rounding."""
         code = """
 import sys, json
 sys.path.insert(0, %r)
@@ -1432,7 +2171,7 @@ def run(b):
         rows.append((sim.frame()['p_lid_gpa'], sim.readings()['solid_fraction']))
     return np.array(rows)
 base = run(bed)
-for name, cells in (('half', 0.5), ('whole', 1.0)):
+for name, cells in (('x', (0.5, 0.0)), ('y', (0.0, 0.5)), ('xy', (0.5, 0.5)), ('whole', (1.0, 1.0))):
     b = rn.shifted(bed, cells)
     d = [(np.asarray(q, float) - np.asarray(p, float)) * bed.nx for q, p in ((b.x, bed.x), (b.mx, bed.mx))]
     out[name] = dict(name=b.fingerprint(materials=False), info=b.info.get('shifted_cells'), pack=b.info['pack_sha256'] == bed.info['pack_sha256'], up=max(float(np.abs(q[:, 2]).max()) for q in d),
@@ -1444,12 +2183,13 @@ print(json.dumps(out))
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])
         q = json.loads(r.stdout.splitlines()[-1])
         self.assertGreater(q["most"], 0.05)                                                                  # the lid has met the grains
-        for name, cells in (("half", 0.5), ("whole", 1.0)):
+        for name, cells in (("x", [0.5, 0.0]), ("y", [0.0, 0.5]), ("xy", [0.5, 0.5]), ("whole", [1.0, 1.0])):
             self.assertEqual((q[name]["info"], q[name]["pack"], q[name]["inside"], q[name]["up"]), (cells, True, True, 0.0))
             self.assertLess(q[name]["side"], 1e-9)
-            self.assertNotEqual(q[name]["name"], q["name"])
+        self.assertEqual(len({q["name"], *(q[name]["name"] for name in ("x", "y", "xy", "whole"))}), 5)
         self.assertLess(q["whole"]["pressure"], 1e-4 * q["most"])
-        self.assertGreater(q["half"]["pressure"], 20 * q["whole"]["pressure"])
+        for name in ("x", "y", "xy"):
+            self.assertGreater(q[name]["pressure"], 20 * q["whole"]["pressure"])
 
     def test_surface_points_of_another_processor(self):
         """The last digit of a sine differs between processors: the points of the first start are kept, whoever comes next takes them, and the bed keeps its name.  Another bed is refused."""
@@ -1462,7 +2202,7 @@ print(json.dumps(out))
             self.assertEqual(rn.kept_marks(other, "a").fingerprint(), first.fingerprint())
             self.assertEqual(first.fingerprint(), bed.fingerprint())
             with self.assertRaises(SystemExit):
-                rn.kept_marks(rn.shifted(bed, 0.5), "a")
+                rn.kept_marks(rn.shifted(bed, (0.5, 0.5)), "a")
             with mock.patch.object(os, "link", side_effect=OSError("no links here")):
                 self.assertEqual(rn.kept_marks(bed, "b").fingerprint(), bed.fingerprint())
             self.assertEqual(sorted(f.name for f in (self.d / "run/out/marks").iterdir()), ["a.npy", "b.npy"])
@@ -1556,16 +2296,16 @@ class EndToEnd(Temp):
             jd.Return(self.run_ / "stage4_return.tgz")
         return back
 
-    def test_same(self):
-        """Two cards beside another calculation.  Short jobs: cut again and again, the next one in the line goes on, on a lower grid.  One node goes down."""
-        self.paste("same")
+    def test_wide(self):
+        """Lines so wide that 8 cells will do.  Two cards beside another calculation.  Short jobs: cut again and again, the next one in the line goes on, on a lower grid.  One node goes down."""
+        self.paste("wide")
         env = dict(FAKE_LIMIT_S="75", FAKE_LEAD_S="15")
         self.assertNotEqual(self.say("start    (without the author's word)", self.c.tool("start")).returncode, 0)
         r = self.say("start 0.6 2    (jobs of 75 s, SIGTERM 15 s before)", self.c.tool("start 0.6 2", **env))
         self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
         t0, killed = time.time(), None
         while killed is None:                                                                                # a node goes down: every process of one job is gone in the middle of a run that has a state on the way
-            self.assertLess(time.time() - t0, 600)
+            self.assertLess(time.time() - t0, 900)
             time.sleep(0.1)
             for f in (self.run_ / "out/runs").glob("*.json") if (self.run_ / "out/runs").exists() else []:
                 rec = json.loads(f.read_text())
@@ -1576,8 +2316,8 @@ class EndToEnd(Temp):
                     os.killpg(q["pid"], signal.SIGKILL)
                     break
         self.said.append(f"(the node of job {killed[1]} went down while it pressed {killed[0]})\n")
-        for i in range(40):
-            if i % 2 == 0:
+        for i in range(90):
+            if i % 4 == 0:
                 self.say("status", self.c.tool("status"))
             t0 = time.time()
             while any(q["state"] in ("PENDING", "RUNNING") for q in self.c.jobs().values()) and time.time() - t0 < 60:
@@ -1589,15 +2329,15 @@ class EndToEnd(Temp):
         self.assertIn("낼 것이 없음", r.stdout, "\n".join(self.said))
         self.say("status", self.c.tool("status"))
         self.assertLessEqual(max(q.get("beside", 0) for q in self.c.jobs().values()), 1)                          # never more than two of ours at a time
-        back = self.finish("same", "SAME", "이 기계에서 만든 아주 작은 시험이다")
-        self.assertEqual(len(back.read), 7)
+        back = self.finish("wide", "EIGHT", "이 기계에서 만든 아주 작은 시험이다")
+        self.assertEqual((len(back.read), len(back.maps)), (14, 14))
         ends = {d.name: json.loads((d / "end.json").read_text())["status"] if (d / "end.json").exists() else "LOST" for d in (self.run_ / "out/claims").iterdir()}
         self.assertIn("LOST", ends.values())
         self.assertGreaterEqual(sum(v == "CUT" for v in ends.values()), 2, ends)
         self.assertEqual(sorted(q.rsplit(".", 1)[0] for q, v in ends.items() if v == "DONE"), sorted(back.read))    # every run done exactly once
         ref, compared = self.d / "in_one_go", []                                                              # what was cut or lost has the numbers of the same run in one go
         shutil.copytree(self.run_, ref, ignore=shutil.ignore_patterns("out", "logs", "ticache", "*.tgz"))
-        for run in sorted({q.rsplit(".", 1)[0] for q, v in ends.items() if v in ("CUT", "LOST")})[:3]:
+        for run in sorted({q.rsplit(".", 1)[0] for q, v in ends.items() if v in ("CUT", "LOST")}, key=lambda q: (not q == "s202_c8_slow", q))[:4]:
             with guest(ref):
                 s3.note(dict(s3.ledger(run), spec=self.item(run)["spec"], attempts=[{}], room=dict(list_fraction=2.0, colours=[4, 5])))
             q = subprocess.run([g2.SERVER_PYTHON, "-B", "s3_run.py", "press", run], cwd=ref, env=dict(self.c.env, TI_FAST_MATH="0", TI_SKIP_VERSION_CHECK="ON", TI_OFFLINE_CACHE_FILE_PATH=str(self.d / "cache")), capture_output=True, text=True, timeout=1800)
@@ -1621,11 +2361,19 @@ class EndToEnd(Temp):
     def test_tight(self):
         """Lines that nothing meets, one card, and a run that breaks down: it is not done again, the rest goes on, the ending says so."""
         self.paste("tight")
-        self.say("start 0.6    (s101_c12_half made to break down)", self.c.tool("start 0.6", FAKE_BREAK="s101_c12_half:9"))
-        self.c.wait(2400)
+        self.say("start 0.6    (s101_c8_xy made to break down)", self.c.tool("start 0.6", FAKE_BREAK="s101_c8_xy:9"))
+        t0 = time.time()
+        while not all((self.run_ / f"out/readings/{run}.json").exists() for run in RUNS[:4]):                     # the outline of the answer: no word about an ending
+            self.assertLess(time.time() - t0, 1800, "\n".join(self.said))
+            time.sleep(1)
+        said = self.say("status    (after the first four)", self.c.tool("status")).stdout
+        self.assertIn("지금까지의 뜻: 아직 끝이 아니다", said)
+        self.assertIn("남은 오차는 적어도", said)
+        self.assertNotIn("단계 ⑤", said)
+        self.c.wait(3600)
         self.say("status", self.c.tool("status"))
-        back = self.finish("tight", "SCATTER", "흔들림이 큼", "스스로 멈춘 런 (다시 하지 않는다): s101 · 12 칸 · 반 칸 옮김")
-        self.assertEqual((len(back.read), self.item("s101_c12_half")["failed"], len([q for q in self.item("s101_c12_half")["attempts"] if q["exit_code"] == 5])), (6, 1, 1))
+        back = self.finish("tight", "SCATTER", "흔들림이 큼", "스스로 멈춘 런 (다시 하지 않는다): s101 · 8 칸 · x · y 로 반 칸 옮김")
+        self.assertEqual((len(back.read), self.item("s101_c8_xy")["failed"], len([q for q in self.item("s101_c8_xy")["attempts"] if q["exit_code"] == 5])), (13, 1, 1))
 
 
 def main():
@@ -1636,7 +2384,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Weigh", "Reading", "Room", "Press", "Judge", "Blocks"]
+        argv += ["Plan", "Weigh", "Reading", "Room", "Press", "Finish", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 

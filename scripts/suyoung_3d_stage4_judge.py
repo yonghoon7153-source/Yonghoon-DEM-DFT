@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reads what stage 4 (the load share of AM inside pressed beds on two grids) brought back and says how it ended.  DEVELOPMENT_DATA_ONLY, physics_result false.
+"""Reads what stage 4 (how many cells across an SE grain are enough: the load share of AM inside pressed beds on three grids) brought back and says how it ended.  DEVELOPMENT_DATA_ONLY,
+physics_result false.
 
     python3 scripts/suyoung_3d_stage4_judge.py stage4_return.tgz [--save FOLDER]     the ending, the lines that led to it, what it asks of stage 5, the readings
     ... --look                                                                       a return that is not finished: the readings so far, no ending
@@ -9,21 +10,27 @@ The lines are those of docs/reviews/suyoung_3d_stage4_grid_20261224/registration
 said by the same function that the screen on the cluster asked (weigh, scripts/suyoung_3d_stage4_run.py), from the readings counted here again:
   - the lid: 30 MPa, 300 MPa, and the stop rule asked once more of all frames (as in stage 3, scripts/suyoung_3d_stage3_judge.py)
   - the share, the solid fraction: means once more from the raw frames of the stretch in which the lid stood still; those frames must be the last ones of the curve
-  - the share at the end once more from the table of the loads by height, which the runner took from the strain of the points by another formula than the engine's
+  - the share at the end once more from the table of the loads by height, which the runner took from the strain of the points by another formula than the engine's; the solid fraction from the
+    volumes in it; and the two conditions under which a run is read at all (why_not_read)
+Beside the answer it tells, without a line: how much of the solid is AM in the middle half of the height, force / diameter^2 of every AM grain (the sum of -tau_zz x volume over a grain that is
+squeezed by a force F is F x d), how near neighbouring AM grains came, and what the grain maps (out/maps/RUN.npz) add up to.
 Refused (exit 2, nothing is judged): files missing, changed or added; another plan, engine, transfer, arithmetic, processor, packing, place in the grid, material or lid program than the plan
-says; a run that is not in the plan.
-Exit 0: the share does not hang on the grid (inside the lines).  1: another ending.  Needs NumPy only.
+says; a run that is not in the plan, or one that may not be read.
+Exit 0: a grid is enough (8 or 12 cells).  1: another ending.  Needs NumPy only.
 """
 from __future__ import annotations
 
 import argparse
 import copy
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
 import re
+import statistics
 import sys
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -37,6 +44,7 @@ Refused, need, tick = three.Refused, three.need, three.tick
 OLD = "scripts/suyoung_3d_am_benchmark.py"
 AM = dict(e_gpa=140.0, nu=0.25, sigma_y_gpa=10.0, rho=4.85 / 1.64)
 SE = dict(e_gpa=22.06, nu=0.36, rho=1.0)
+BREAKS_MPA, NEIGHBOUR_UM = (67.0, 207.0), 0.65           # force / diameter^2 at which single particles broke (sharp tip, flat plate); gap up to which two AM grains count as neighbours: docs/design_basis.md C2 and 7
 near = lambda a, b, by=1e-6: a is None and b is None or a is not None and b is not None and abs(a - b) <= by * max(1.0, abs(a), abs(b))
 
 
@@ -59,8 +67,9 @@ class Return(three.Return):
         for run, q in self.runs.items():
             need(run in asked, "RUN_NOBODY_ASKED_FOR", run)
             need(q["spec"] in (asked[run], None), "OTHER_RUN_THAN_ASKED_FOR", run)
+        self.maps = {}                                                                # {run: what its map adds up to}
         self.read = {run: self._run(run) for run, q in self.runs.items() if q["status"] == "DONE"}
-        stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read]
+        stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read or q.startswith("out/maps/") and Path(q).stem not in {v["engine_name"] for v in self.read.values()}]
         need(look or not stray, "READING_WITHOUT_ITS_RUN", *stray[:3])
         self.seen = {run: dict(failed=q["failed"], **(rn.told(self.read[run]) if run in self.read else {})) for run, q in self.runs.items()}
         self.walk = rn.walk(self.plan, self.seen)
@@ -79,9 +88,9 @@ class Return(three.Return):
         spec, name = got["spec"], got["engine_name"]
         need(got["run"] == run == spec["run"] and spec == rec["spec"] and name == rec["engine_name"], "ANOTHER_RUN", run)
         need(got["label"] == p["label"] and got["physics_result"] is False, "ANOTHER_LABEL", run)
-        receipt, lid, k, cells = self.json(f"out/beds/{name}.json"), p["lids"]["main"], p["packs"][spec["pack"]], rn.cells_of(p, spec)
+        receipt, lid, k, cells = self.json(f"out/beds/{name}.json"), p["lids"][spec["lid"]], p["packs"][spec["pack"]], rn.cells_of(p, spec)
         want = dict(code_sha256=p["code"]["files"][mk.ENGINE], old_program_sha256=p["code"]["files"][OLD], transfer=p["engine"]["transfer"], contact=p["engine"]["contact_rule"], touch=p["engine"]["touch_rule"],
-                    wall_touch=p["engine"]["wall_touch_rule"], friction=[[p["mu_am"]["am"], p["mu_am"]["se"]], [p["mu_am"]["se"], spec["mu"]]], target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"],
+                    wall_touch=p["engine"]["wall_touch_rule"], friction=[[spec["mu_am"], spec["mu_am"]], [spec["mu_am"], spec["mu"]]], target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"],
                     servo_kp=lid["servo_kp"], damp_hold=p["damp_hold"], hold_steps=p["hold_steps"], **{f"material_0_AM_{q}": v for q, v in AM.items()}, **{f"material_1_SE_{q}": v for q, v in dict(SE, sigma_y_gpa=spec["sy"]).items()})
         for q in receipt["parts"]:
             need(q["arch"] == self.arch, "ANOTHER_PROCESSOR", run, q["arch"])
@@ -93,7 +102,7 @@ class Return(three.Return):
                 need(near(have, v, 1e-12) if isinstance(v, float) and isinstance(have, (int, float)) else have == v, "OTHER_SETTINGS", run, f"{a} = {have}, the plan says {v}")
             need(not q.get("changed"), "OTHER_SETTINGS", run, f"changed on the way: {q.get('changed')}")
         need((got["engine_sha256"], got["transfer"], got["fast_math"], got["plan_sha256"]) == (want["code_sha256"], want["transfer"], False, self.manifest["plan_sha256"]), "ANOTHER_ENGINE", run, "the reading says otherwise")
-        bed = dict(kind="packing", pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=k["n_se"], n_am=k["n_am"], cells_per_d_se=cells, shifted_cells=spec["shift"] or None)
+        bed = dict(kind="packing", pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=k["n_se"], n_am=k["n_am"], cells_per_d_se=cells, shifted_cells=spec["shift"] if any(spec["shift"]) else None)
         need({q: receipt["bed"].get(q) for q in bed} == bed and got["pack_sha256"] == k["sha256"] and receipt["bed_sha256"] == got["bed_sha256"] and receipt["grid"][:2] == [round(p["box"][q] * cells) for q in ("lx_um", "ly_um")], "ANOTHER_PACKING", run)
         q = p["beds"][rn.key(spec)]
         need((receipt["points"], receipt["surface_points"]) == (q["points"], q["marks"]), "ANOTHER_PACKING", run, "points")
@@ -101,6 +110,8 @@ class Return(three.Return):
         view.plan = dict(p, still=p["still"][str(spec["cells"])], hold_most=10 ** 9)
         three.Return._lid(view, run, spec, receipt, got)
         self._share(run, got)
+        self._pairs(run, got)
+        self.maps[run] = self._map(run, got)
         return got
 
     def _share(self, run, got):
@@ -117,34 +128,67 @@ class Return(three.Return):
             need(a["phase"] == "hold" and all(near(a[k], b[k], 1e-7) for k in ("p_lid_gpa", "p_floor_gpa", "p_inside_gpa", "am_share_inside", "solid_fraction", "porosity", "lid_height_um")), "READING_DIFFERS", run, f"frame {a['steps']} and the curve")
         mean = rn.window_of(rows, steps)[1]
         need(set(mean) == set(got["window"]) and all(all(near(a, b, 1e-9) for a, b in zip(v, got["window"][k])) and len(v) == len(got["window"][k]) if isinstance(v, list) else near(v, got["window"][k], 1e-9) for k, v in mean.items()), "READING_DIFFERS", run, "means")
-        table, end = got["loads"], rows[-1]
+        table, end, n_am = got["loads"], rows[-1], p["packs"][spec["pack"]]["n_am"]
+        need(all(len(table[k]) == rn.SLICES for k in ("am", "se", "am_um3", "se_um3")) and near(table["height_um"], end["lid_height_um"], 1e-6), "READING_DIFFERS", run, "the table by height")
         share, inside = rn.share_of(table, area)
-        need(len(table["am"]) == len(table["se"]) == rn.SLICES and near(table["height_um"], end["lid_height_um"], 1e-6) and near(share, got["at_end"]["share"], 1e-9) and abs(share - end["am_share_inside"]) < 1e-3
-             and abs(inside / end["p_inside_gpa"] - 1.0) < 1e-3, "READING_DIFFERS", run, f"loads by height: share {share:.5f}, {inside:.5f} GPa; the frame says {end['am_share_inside']:.5f}, {end['p_inside_gpa']:.5f}")
-        need(len(table["grains_band"]) == p["packs"][spec["pack"]]["n_am"] and near(sum(table["grains_band"]), sum(table["am"][rn.BAND[0]:rn.BAND[1]]), 1e-6), "READING_DIFFERS", run, "the loads of the grains do not add up")
+        why = rn.why_not_read(p, mean, end, share, inside)
+        need(why is None, "NO_READING", run, why)
+        need(near(share, got["at_end"]["share"], 1e-9), "READING_DIFFERS", run, f"share at the end {share:.5f}, noted {got['at_end']['share']:.5f}")
+        need(len(table["grains_band"]) == len(table["grains_whole"]) == n_am and near(sum(table["grains_band"]), sum(table["am"][rn.BAND[0]:rn.BAND[1]]), 1e-6) and near(sum(table["grains_whole"]), sum(table["am"]) + table["behind"]["am"], 1e-6),
+             "READING_DIFFERS", run, "the loads of the grains do not add up")
+        solid = (sum(table["am_um3"]) + sum(table["se_um3"]) + sum(table["behind_um3"].values())) / (area * table["height_um"])
+        need(abs(solid - end["solid_fraction"]) < 1e-4, "READING_DIFFERS", run, f"solid fraction from the volumes {solid:.5f}, the frame says {end['solid_fraction']:.5f}")
         need(abs(1.0 - p["beds"][rn.key(spec)]["solid_um"] / end["lid_height_um"] - end["porosity"]) < 1e-4, "SOLID_MISSING", run)
+
+
+    def _pairs(self, run, got):
+        """Pairs of AM grains: every one once, their numbers in order, distances that can be."""
+        p, n_am = self.plan, self.plan["packs"][got["spec"]["pack"]]["n_am"]
+        number = lambda q: isinstance(q, (int, float)) and math.isfinite(q)
+        need(all(len(q) == 4 and all(map(number, q)) and 0 <= q[0] < q[1] < n_am and 0.0 <= q[3] <= q[2] < p["pairs_within"] * p["box"]["d_am_um"] for q in got["pairs"]) and len({(q[0], q[1]) for q in got["pairs"]}) == len(got["pairs"]),
+             "READING_DIFFERS", run, "pairs of AM grains")
+
+    def _map(self, run, got):
+        """The grain map of a run is the one that was noted, made as the plan says.  Returns what it adds up to: part of the volume under the lid that is filled, part of the solid in the middle half
+        of the height that is AM."""
+        import numpy as np
+        p, name, pack = self.plan, f"out/maps/{got['engine_name']}.npz", self.plan["packs"][got["spec"]["pack"]]
+        need(name in self.files, "MISSING", name)
+        need(hashlib.sha256(self.files[name]).hexdigest() == got["map"]["sha256"], "MAP_DIFFERS", run, "its bytes are not those that were noted")
+        try:
+            with np.load(io.BytesIO(self.files[name]), allow_pickle=False) as q:
+                grain, is_am, voxel, height = q["grain"], q["is_am"], float(q["voxel_um"]), float(q["height_um"])
+        except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile) as exc:
+            raise Refused(f"NOT_READABLE: {name}: {type(exc).__name__}: {exc}") from exc
+        shape = (round(p["box"]["lx_um"] / voxel), round(p["box"]["ly_um"] / voxel), math.ceil(got["loads"]["height_um"] / voxel - 1e-9))
+        need(voxel == p["map_voxel_um"] and near(height, got["loads"]["height_um"], 1e-9) and grain.dtype == np.uint16 and grain.shape == shape and is_am.tolist() == [i < pack["n_am"] for i in range(pack["n_am"] + pack["n_se"])]
+             and int(grain.max()) <= len(is_am), "MAP_DIFFERS", run, f"{grain.dtype} {grain.shape}, voxels of {voxel} um, height {height}")
+        thick = np.minimum(voxel, height - voxel * np.arange(shape[2]))                                       # the lid cuts the uppermost layer
+        full, am = np.count_nonzero(grain, axis=(0, 1)), np.append(False, is_am)[grain].sum((0, 1))
+        middle = np.abs(voxel * (np.arange(shape[2]) + 0.5) - 0.5 * height) <= 0.25 * height
+        return dict(filled=float((full * thick).sum() / (shape[0] * shape[1] * height)), am=float(am[middle].sum() / max(1, full[middle].sum())))
+
+
+def force_by_size(table, d_um):
+    """Force / diameter^2 of every AM grain (MPa), as a crushing test gives it: the sum of -tau_zz x volume over the whole grain is force x diameter."""
+    return [1e3 * q / d_um ** 3 for q in table["grains_whole"]]
+
+
+def above(force):
+    """How many grains lie above each of the two strengths."""
+    return [sum(q > limit for q in force) for limit in BREAKS_MPA]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # What it says
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def differences(w, line):
-    """Rows of the table of the lines: what, line, value, met."""
-    rows, half = [], 0.5
-    for k, q in w["grid"].items():
-        rows += [(f"{k} · 12 → 14 칸 · AM 몫 (안쪽)", f"< {line['share']:g}", "–" if q is None else f"{q['share']:+.4f}", None if q is None else abs(q["share"]) < line["share"]),
-                 (f"{k} · 12 → 14 칸 · 고체 몫", f"< {line['solid']:g}", "–" if q is None else f"{q['solid']:+.4f}", None if q is None else abs(q["solid"]) < line["solid"]),
-                 (f"{k} · 12 → 14 칸 · SE 가 지는 몫의 차", f"< {100 * line['se_part']:g} %", "–" if q is None else f"{100 * q['se_part']:.1f} %", None if q is None else q["se_part"] < line["se_part"])]
-    for k, q in w["again"].items():
-        rows += [(f"{k} · 12 칸 · 반 칸 옮김 · AM 몫", f"< {half * line['share']:g}", "–" if q is None else f"{q['share']:+.4f}", None if q is None else abs(q["share"]) < half * line["share"]),
-                 (f"{k} · 12 칸 · 반 칸 옮김 · 고체 몫", f"< {half * line['solid']:g}", "–" if q is None else f"{q['solid']:+.4f}", None if q is None else abs(q["solid"]) < half * line["solid"])]
-    return rows
+SAYS = dict(EIGHT="8 칸으로 됨 — 남은 오차가 두 충전 모두 선 안이다.  수렴했다는 말이 아니다", TWELVE="12 칸으로 됨 — 8 칸은 모자라고 12 칸은 두 충전 모두 선 안이다.  수렴했다는 말이 아니다", GRID="격자에 달림 — 12 칸으로도 남은 오차가 선을 넘는다",
+            SCATTER="흔들림이 큼 — 격자 이야기를 하지 않는다", HOLD="보류 — 까닭을 먼저 본다")
 
 
 def report(r, tgz=None):
     p, w = r.plan, r.walk
-    line = p["walk"]["lines"]
     out = "# 단계 ④ AM 하중 몫과 격자 — 판정\n\n"
     out += f"> {p['label']} · physics_result false" + (f" · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}" if tgz else "") + "\n> 기준 = `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 그대로 · 정밀한 셈 · 고친 엔진 (배정밀도로 옮김)\n"
     y = p["yield_gpa"]
@@ -152,19 +196,16 @@ def report(r, tgz=None):
     if p["arch"] != "cuda":
         out += "> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**\n"
     if w["ending"]:
-        what = dict(SAME="격자와 무관 (선 안) — 이 두 격자 사이에서만 한 말이다.  수렴이 아니다", GRID="격자에 달림 — AM 몫이 12 칸과 14 칸에서 선보다 크게 다르다", SCATTER="흔들림이 큼 — 격자 이야기를 하지 않는다", HOLD="보류 — 까닭을 먼저 본다")[w["ending"]]
-        out += f"\n## {what}\n\n" + "".join(f"- {q}\n" for q in w["why"]) + "\n**단계 ⑤ 에서**\n\n" + "".join(f"- {q}\n" for q in w["next"])
+        out += f"\n## {SAYS[w['ending']]}\n\n" + "".join(f"- {q}\n" for q in w["why"]) + "\n**단계 ⑤ 에서**\n\n" + "".join(f"- {q}\n" for q in w["next"]) + "\n**늘 함께 적는 것**\n\n" + "".join(f"- {q}\n" for q in w["beside"])
     else:
-        out += "\n## 덜 끝난 묶음 — 판정이 아니다\n\n- 아직 돌 런: " + " / ".join(rn.named(q["run"]) for q in w["runs"]) + "\n"
-    out += "\n### 선\n\n| 무엇 | 선 | 값 | 선 안인가 |\n|---|---|---|---|\n" + "".join(f"| {a} | {b} | {c} | {tick(d)} |\n" for a, b, c, d in differences(w, line))
+        out += "\n## 덜 끝난 묶음 — 판정이 아니다\n\n- 아직 돌 런: " + " / ".join(rn.named(q["run"]) for q in w["runs"]) + f"\n- 지금까지: {rn.meaning(p, w)}\n".replace("\n    · ", "\n  - ")
+    out += "\n### 선\n\n| 무엇 | 선 | 값 | 선 안인가 |\n|---|---|---|---|\n" + "".join(f"| {a} | {b} | {c} | {tick(d)} |\n" for a, b, c, d in w["table"])
     for c, q in w["between"].items():
         if q:
             out += f"\n- 충전 사이 ({c} 칸 · s202 − s101): AM 몫 {q['share']:+.4f} · 고체 몫 {q['solid']:+.4f}"
-    if w["zero"]:
-        out += f"\n- 마찰 0 − 마찰 0.5 ({rn.named(w['zero']['one'])}): AM 몫 {w['zero']['share']:+.4f} · 고체 몫 {w['zero']['solid']:+.4f}"
-    left = [(k, abs(q["share"])) for k, q in w["grid"].items() if q]
-    if left:
-        out += "\n- 14 칸에서 칸이 0 이 될 때까지 남았을 AM 몫 [산술 · 오차가 칸의 제곱 … 한 제곱으로 준다고 치면 12 → 14 의 차의 2.8 … 6 배]: " + " · ".join(f"{k} {rn.LEFT_AT_14[0] * d:.3f} … {rn.LEFT_AT_14[1] * d:.3f}" for k, d in left)
+    for run, q in w["again"].items():
+        if q:
+            out += f"\n- 되풀이 ({rn.named(run)}) − 바탕: AM 몫 {q['share']:+.4f} · 고체 몫 {q['solid']:+.4f}"
     out += "\n\n### 읽은 것 (뚜껑이 멈춘 동안의 평균)\n\n| 런 | AM 몫: 안쪽 | 그 사이 가장 낮은 · 높은 | 뚜껑 · 바닥 | 고체 몫 | 기공 % | 높이 µm | 뚜껑 · 안쪽 · 바닥 MPa | 유지 (걸음) | 30 MPa 때 기공 % | 못 푼 마디 (한 걸음에) | 잃은 겉면 점 % | 겉면 점이 없는 쌍 (한 프레임에 · 유지의 처음 10 % → 마지막 10 %) |\n" + "|---" * 13 + "|\n"
     two = lambda q: "–" if q is None else f"{q:.3f}"
     for q in p["walk"]["runs"]:
@@ -182,9 +223,10 @@ def report(r, tgz=None):
     for run, g in r.read.items():
         t = g["loads"]
         out += f"| {rn.named(run)} | " + " | ".join(f"{sum(t['am'][2 * i:2 * i + 2]) / (sum(t['am'][2 * i:2 * i + 2]) + sum(t['se'][2 * i:2 * i + 2])):.2f}" for i in range(10)) + " |\n"
+    out += told_beside(r)
     n_am = max(k["n_am"] for k in p["packs"].values())
     out += f"\n### 어느 알갱이가 만든 차인가 (AM 알갱이마다 침대 안쪽 하중의 몫 × 1000)\n\n| 짝 | " + " | ".join(map(str, range(n_am))) + f" | 몇 알갱이 (1–{n_am}) | 같은 쪽 (0–1) |\n" + "|---" * (n_am + 3) + "|\n"
-    for words, q in [(f"{k} · 12 → 14 칸", q) for k, q in w["grid"].items()] + [(f"{k} · 반 칸 옮김", q) for k, q in w["again"].items()] + [("마찰 0.5 → 0", w["zero"])]:
+    for words, q in [(rn.two_grids(q), q) for each in w["pairs"].values() for q in each.values() if q] + [(rn.named(run), q) for kind in ("again", "friction", "speed") for run, q in w[kind].items()]:
         if q:
             out += f"| {words} | " + " | ".join(f"{1e3 * (b - a):+.0f}" for a, b in zip(r.seen[q["one"]]["grains"], r.seen[q["two"]]["grains"])) + f" | {q['grains']:.1f} | {q['same_way']:.2f} |\n"
     broke = [f"{rn.named(run)}: {rn.reason(q)}".replace("|", "/") for run, q in r.runs.items() if q["failed"]]
@@ -205,6 +247,19 @@ def report(r, tgz=None):
     return out
 
 
+def told_beside(r):
+    """The readings that have no line (registration_draft.md 5)."""
+    p = r.plan
+    out = (f"\n### 함께 남기는 것 (판정 없음)\n\n| 런 | AM: 안쪽 절반의 고체 가운데 부피 몫 · 지는 몫 | 안쪽 하중 − 뚜껑 압력 | AM 알갱이의 힘 ÷ 지름² (MPa): 가장 작은 · 가운데 · 가장 큰 | {BREAKS_MPA[0]:g} · {BREAKS_MPA[1]:g} MPa 를 넘는 알 | AM 끼리 이웃 (틈 {NEIGHBOUR_UM:g} µm 안 · 알마다) "
+           "| 가장 가까운 AM 쌍 열의 틈 (µm) | 지도: 찬 몫 · 고체 몫 · 안쪽 절반의 AM 부피 몫 |\n") + "|---" * 8 + "|\n"
+    for run, g in r.read.items():
+        force, gaps, n_am, m = force_by_size(g["loads"], p["box"]["d_am_um"]), sorted(q[3] for q in g["pairs"]), p["packs"][g["spec"]["pack"]]["n_am"], r.maps[run]
+        out += (f"| {rn.named(run)} | {rn.am_volume_share(g['loads']):.3f} · {g['window']['share']:.3f} | {100 * g['window']['p_inside_gpa'] / g['window']['p_lid_gpa'] - 100:+.2f} % | {min(force):.0f} · {statistics.median(force):.0f} · {max(force):.0f} | {' · '.join(map(str, above(force)))} | "
+                f"{2 * sum(q <= NEIGHBOUR_UM for q in gaps) / n_am:.2f} | {' · '.join(f'{q:.3f}' for q in gaps[:10]) or '–'} | {m['filled']:.3f} · {g['window']['solid']:.3f} · {m['am']:.3f} |\n")
+    return out + ("\n- 힘 ÷ 지름² = 알갱이 하나의 (세로 응력 × 부피) 의 합 ÷ 지름³.  우리 AM 은 깨지지 않는다: 넘는 알이 많을수록 AM 이 지는 몫은 위쪽 끝이다.\n- 틈 = 두 알갱이의 겉면 점 사이의 가장 짧은 거리.  점의 간격이 0.7 칸이라 맞닿은 쌍도 0 이 아니다.\n"
+                  "- 지도의 찬 몫은 칸 하나하나를 차거나 빈 것으로 센 값이라 고체 몫과 조금 다르다.\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("tgz")
@@ -222,9 +277,9 @@ def main(argv=None):
     if a.save is not None:
         a.save.mkdir(parents=True, exist_ok=True)
         (a.save / "judge_stage4.md").write_text(text, encoding="utf-8")
-        keep = ("ending", "why", "next", "share", "solid", "grid", "again", "zero", "between", "packings")
+        keep = ("ending", "grid", "packings", "why", "next", "beside", "scatter", "left", "pairs", "between", "again", "friction", "speed", "old", "se", "table")
         (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], **{k: r.walk.get(k) for k in keep}, readings={k: v["window"] for k, v in r.read.items()}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0 if r.walk["ending"] == "SAME" else 1
+    return 0 if r.walk["ending"] in ("EIGHT", "TWELVE") else 1
 
 
 if __name__ == "__main__":
