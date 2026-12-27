@@ -1,0 +1,354 @@
+fig,series,x,x_unit,y,y_unit,note
+1c,J_diffusion (평평한 계면),0.1,mA/cm2,0.00941,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+1c,J_diffusion (평평한 계면),0.2,mA/cm2,0.0157,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+1c,J_diffusion (평평한 계면),0.5,mA/cm2,0.0448,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+1c,J_diffusion (평평한 계면),1,mA/cm2,0.114,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+1c,J_diffusion (평평한 계면),2,mA/cm2,0.249,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+1c,J_diffusion (평평한 계면),3.5,mA/cm2,0.346,umol/cm2/s,표식 ±2 % · 가로는 위 축 (c/c0) 이라 전류는 Fig. S3b 와 짝지음
+2e,계산 (1D),1.188,MPa (적층압),1.208,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),1.994,MPa (적층압),2.01,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),2.99,MPa (적층압),3.052,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),4.994,MPa (적층압),5.007,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),6.991,MPa (적층압),7.025,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),9.987,MPa (적층압),10.08,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),12,MPa (적층압),12.04,MPa (계면 압축 응력),±2 %
+2e,계산 (1D),14.97,MPa (적층압),15.18,MPa (계면 압축 응력),±2 %
+2e,Chen 2020,2,MPa (적층압),785,MPa (계면 압축 응력),
+2e,Zhang X 2020,5.3,MPa (적층압),30,MPa (계면 압축 응력),막대 3.1–40
+2e,Tu 2020,9.1,MPa (적층압),5.6,MPa (계면 압축 응력),
+2e,He 2019,10.1,MPa (적층압),92,MPa (계면 압축 응력),
+2e,Zhang L 2020,16.1,MPa (적층압),64,MPa (계면 압축 응력),막대 9.9–126
+2f,Wang 2019,0.4468,MPa,0.001208,umol/cm2/s,표식 중심 · SI p.12 의 인쇄값 0.4/2/3/7 MPa 와 0.05–0.15 MPa 차이
+2f,Wang 2019,2.06,MPa,0.00451,umol/cm2/s,표식 중심 · SI p.12 의 인쇄값 0.4/2/3/7 MPa 와 0.05–0.15 MPa 차이
+2f,Kasemchainan 2019,3.067,MPa,0.001992,umol/cm2/s,표식 중심 · SI p.12 의 인쇄값 0.4/2/3/7 MPa 와 0.05–0.15 MPa 차이
+2f,Kasemchainan 2019,7.149,MPa,0.01103,umol/cm2/s,표식 중심 · SI p.12 의 인쇄값 0.4/2/3/7 MPa 와 0.05–0.15 MPa 차이
+2f,맞춘 선,0.09643,MPa,0.002548,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,1.382,MPa,0.003442,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,2.989,MPa,0.004993,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,4.597,MPa,0.007202,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,6.204,MPa,0.01039,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,7.811,MPa,0.01515,umol/cm2/s,기울기 0.231 /MPa
+2f,맞춘 선,8.775,MPa,0.01886,umol/cm2/s,기울기 0.231 /MPa
+3a,공극 모서리의 봉우리,0.5,um (P_length = P_depth),-7.8,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3a,공극 모서리의 봉우리,1,um (P_length = P_depth),-6.5,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3a,공극 모서리의 봉우리,2,um (P_length = P_depth),-5.55,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3a,공극 모서리의 봉우리,3,um (P_length = P_depth),-5.25,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3b,공극 모서리의 봉우리,2,um (P_depth · P_length 2),-5.55,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3b,공극 모서리의 봉우리,3,um (P_depth · P_length 2),-4.6,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3b,공극 모서리의 봉우리,4,um (P_depth · P_length 2),-4,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3b,공극 모서리의 봉우리,6,um (P_depth · P_length 2),-3.55,MPa,3 MPa · 0.5 mA/cm2 · ±0.1
+3c,봉우리,0.5,um (P_length),0.68,mA/cm2,±0.01
+3c,먼 곳,0.5,um (P_length),0.51,mA/cm2,곡선 끝 (2.6–10 um) · ±0.005
+3c,봉우리,1,um (P_length),0.695,mA/cm2,±0.01
+3c,먼 곳,1,um (P_length),0.525,mA/cm2,곡선 끝 (2.6–10 um) · ±0.005
+3c,봉우리,2,um (P_length),0.73,mA/cm2,±0.01
+3c,먼 곳,2,um (P_length),0.55,mA/cm2,곡선 끝 (2.6–10 um) · ±0.005
+3c,봉우리,3,um (P_length),0.765,mA/cm2,±0.01
+3c,먼 곳,3,um (P_length),0.584,mA/cm2,곡선 끝 (2.6–10 um) · ±0.005
+3d,봉우리,2,um (P_depth),0.73,mA/cm2,±0.01
+3d,봉우리,3,um (P_depth),0.685,mA/cm2,±0.01
+3d,봉우리,4,um (P_depth),0.66,mA/cm2,±0.01
+3d,봉우리,6,um (P_depth),0.63,mA/cm2,±0.01
+3e,봉우리,1,um (P_length),256,V/m,±2
+3e,먼 곳,1,um (P_length),201,V/m,±2
+3e,봉우리,3,um (P_length),282,V/m,±2
+3e,먼 곳,3,um (P_length),223,V/m,±2
+3f,봉우리,2,um (P_depth),271,V/m,±2
+3f,먼 곳,2,um (P_depth),210,V/m,±2
+3f,봉우리,6,um (P_depth),239,V/m,±2
+3f,먼 곳,6,um (P_depth),213,V/m,±2
+3i,경계선 (점선),0.213,um (P_length),4.15,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.235,um (P_length),3.79,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.284,um (P_length),2.96,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.306,um (P_length),2.48,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.37,um (P_length),1.52,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.425,um (P_length),1.1,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,경계선 (점선),0.5,um (P_length),1,um (P_depth),3 MPa · 0.5 mA/cm2 · ±0.02 um
+3i,theta (P_depth 2),2,um (P_length),-0.155,theta,색 막대로 되돌림 · ±0.02
+3i,theta (P_depth 1.5),1.2,um (P_length),-0.08,theta,색 막대로 되돌림 · ±0.02
+3i,theta (P_depth 1.05),1,um (P_length),-0.065,theta,색 막대로 되돌림 · ±0.02
+3i,theta (P_depth 2.5),0.6,um (P_length),-0.155,theta,색 막대로 되돌림 · ±0.02
+3i,theta (P_depth 1.5),0.25,um (P_length),0.17,theta,색 막대로 되돌림 · ±0.02
+3i,theta (P_depth 5.5),2.9,um (P_length),-0.2,theta,색 막대로 되돌림 · ±0.02
+4a,적층압 3 MPa,-7.9,um,-1.101,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-7,um,-1.206,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-6,um,-1.364,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-5,um,-1.469,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-4,um,-1.731,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-3.5,um,-1.941,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-3,um,-2.424,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-2.6,um,-2.935,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-2.3,um,-3.568,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 3 MPa,-2.1,um,-4.78,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-7.9,um,-2.098,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-7,um,-2.098,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-6,um,-2.308,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-5,um,-2.517,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-4,um,-2.872,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-3.5,um,-3.189,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-3,um,-3.84,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-2.6,um,-4.716,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-2.3,um,-5.825,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 5 MPa,-2.1,um,-8.098,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-7.9,um,-4.406,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-7,um,-4.51,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-6,um,-4.615,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-5,um,-4.93,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-4,um,-5.664,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-3.5,um,-6.231,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-3,um,-7.418,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-2.6,um,-9.222,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-2.3,um,-11.44,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 10 MPa,-2.1,um,-16.66,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-7.9,um,-6.766,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-7,um,-6.818,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-6,um,-7.08,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-5,um,-7.5,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-4,um,-8.411,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-3.5,um,-9.273,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-3,um,-10.98,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-2.6,um,-13.78,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-2.3,um,-16.91,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,적층압 15 MPa,-2.1,um,-25.94,MPa,0.5 mA/cm2 · 왼쪽 반 · ±0.1
+4a,공극 모서리의 봉우리,3,MPa (적층압),-5.6,MPa,±0.2
+4a,공극 모서리의 봉우리,5,MPa (적층압),-9.7,MPa,±0.2
+4a,공극 모서리의 봉우리,10,MPa (적층압),-20.5,MPa,보라 선에 가려 보이는 데까지 · 실제는 더 깊을 수 있음
+4a,공극 모서리의 봉우리,15,MPa (적층압),-30.7,MPa,±0.2
+4b,전류 0.1 mA/cm2,-7.9,um,-1.297,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.1 mA/cm2,-6,um,-1.53,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.1 mA/cm2,-4,um,-1.997,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.1 mA/cm2,-3,um,-2.66,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.5 mA/cm2,-7.9,um,-1.18,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.5 mA/cm2,-6,um,-1.348,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.5 mA/cm2,-4,um,-1.763,MPa,적층압 3 MPa · ±0.05
+4b,전류 0.5 mA/cm2,-3,um,-2.459,MPa,적층압 3 MPa · ±0.05
+4b,전류 1 mA/cm2,-7.9,um,-1.115,MPa,적층압 3 MPa · ±0.05
+4b,전류 1 mA/cm2,-6,um,-1.258,MPa,적층압 3 MPa · ±0.05
+4b,전류 1 mA/cm2,-4,um,-1.686,MPa,적층압 3 MPa · ±0.05
+4b,전류 1 mA/cm2,-3,um,-2.308,MPa,적층압 3 MPa · ±0.05
+4b,전류 2 mA/cm2,-7.9,um,-1.076,MPa,적층압 3 MPa · ±0.05
+4b,전류 2 mA/cm2,-6,um,-1.216,MPa,적층압 3 MPa · ±0.05
+4b,전류 2 mA/cm2,-4,um,-1.608,MPa,적층압 3 MPa · ±0.05
+4b,전류 2 mA/cm2,-3,um,-2.206,MPa,적층압 3 MPa · ±0.05
+4b,모서리의 봉우리 (2.0 mA/cm2),-2,um,-6.2,MPa,다른 전류의 봉우리는 가려짐
+4c,15 MPa (다른 압력은 ±0.02 안),-7.9,um,0.5498,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-7,um,0.5511,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-6,um,0.5536,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-5,um,0.5585,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-4,um,0.5659,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-3.5,um,0.5755,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-3,um,0.5893,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-2.6,um,0.6075,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-2.3,um,0.6406,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-2.1,um,0.6684,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-1.9,um,0.7201,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-1.5,um,0.6404,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-1.2,um,0.5159,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-0.9,um,0.4163,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-0.6,um,0.3095,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),-0.3,um,0.1449,mA/cm2,±0.01
+4c,15 MPa (다른 압력은 ±0.02 안),0,um,0.1375,mA/cm2,±0.01
+4d,전류 0.1 mA/cm2,-7.9,um,0.1102,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-6,um,0.1157,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-4,um,0.1157,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-3,um,0.1213,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-2.1,um,0.1268,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-1.9,um,0.1449,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-1.5,um,0.1268,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-1.2,um,0.1102,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-0.9,um,0.08829,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,-0.6,um,0.06063,mA/cm2,±0.02
+4d,전류 0.1 mA/cm2,0,um,0.04961,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-7.9,um,0.5512,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-6,um,0.5567,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-4,um,0.5622,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-3,um,0.5843,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-2.1,um,0.6391,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-1.9,um,0.7104,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-1.5,um,0.6234,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-1.2,um,0.5078,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-0.9,um,0.4248,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,-0.6,um,0.3087,mA/cm2,±0.02
+4d,전류 0.5 mA/cm2,0,um,0.1323,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-7.9,um,1.102,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-6,um,1.113,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-4,um,1.135,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-3,um,1.169,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-2.1,um,1.278,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-1.9,um,1.429,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-1.5,um,1.242,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-1.2,um,1.005,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-0.9,um,0.8499,mA/cm2,±0.02
+4d,전류 1 mA/cm2,-0.6,um,0.6174,mA/cm2,±0.02
+4d,전류 1 mA/cm2,0,um,0.2756,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-7.9,um,2.21,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-6,um,2.232,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-4,um,2.279,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-3,um,2.353,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-2.1,um,2.573,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-1.9,um,2.789,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-1.5,um,2.517,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-1.2,um,2.064,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-0.9,um,1.688,mA/cm2,±0.02
+4d,전류 2 mA/cm2,-0.6,um,1.246,mA/cm2,±0.02
+4d,전류 2 mA/cm2,0,um,0.5512,mA/cm2,±0.02
+4e,적분 J_creep,2.1,MPa,4.958e-06,umol/cm/s,±3 %
+4e,적분 J_creep,3,MPa,5.621e-06,umol/cm/s,±3 %
+4e,적분 J_creep,4,MPa,6.484e-06,umol/cm/s,±3 %
+4e,적분 J_creep,5,MPa,7.468e-06,umol/cm/s,±3 %
+4e,적분 J_creep,6,MPa,8.783e-06,umol/cm/s,±3 %
+4e,적분 J_creep,7,MPa,1.035e-05,umol/cm/s,±3 %
+4e,적분 J_creep,8,MPa,1.26e-05,umol/cm/s,±3 %
+4e,적분 J_creep,9,MPa,1.515e-05,umol/cm/s,±3 %
+4e,적분 J_creep,10,MPa,1.84e-05,umol/cm/s,±3 %
+4e,적분 J_creep,11,MPa,2.312e-05,umol/cm/s,±3 %
+4e,적분 J_creep,12,MPa,2.927e-05,umol/cm/s,±3 %
+4e,적분 J_creep,13,MPa,3.84e-05,umol/cm/s,±3 %
+4e,적분 J_creep,14,MPa,5.084e-05,umol/cm/s,±3 %
+4e,적분 J_creep,14.9,MPa,6.608e-05,umol/cm/s,±3 %
+4e,적분 J_migration,0.12,mA/cm2,1.201e-06,umol/cm/s,±3 %
+4e,적분 J_migration,0.2,mA/cm2,2.039e-06,umol/cm/s,±3 %
+4e,적분 J_migration,0.5,mA/cm2,5.115e-06,umol/cm/s,±3 %
+4e,적분 J_migration,1,mA/cm2,1.033e-05,umol/cm/s,±3 %
+4e,적분 J_migration,1.5,mA/cm2,1.64e-05,umol/cm/s,±3 %
+4e,적분 J_migration,2,mA/cm2,2.592e-05,umol/cm/s,±3 %
+4e,적분 J_migration,2.5,mA/cm2,3.511e-05,umol/cm/s,±3 %
+4e,적분 J_migration,3,mA/cm2,4.745e-05,umol/cm/s,±3 %
+4e,적분 J_migration,3.5,mA/cm2,6.357e-05,umol/cm/s,±3 %
+4f,경계선 (P_length 2),3,MPa,0.46,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),3.5,MPa,0.44,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),4,MPa,0.455,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),5,MPa,0.52,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),6,MPa,0.63,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),7,MPa,0.75,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),8,MPa,0.89,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),10,MPa,1.34,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),12,MPa,1.96,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서 · 2 mA/cm2 의 임계 압력은 Fig. 4f · 4g 로 12.0–12.1 MPa
+4f,경계선 (P_length 2),13,MPa,2.55,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),14,MPa,3.13,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,경계선 (P_length 2),14.5,MPa,3.46,mA/cm2,±0.02 · 10 MPa 는 이름표를 피해 Fig. 4g 에서
+4f,실험 점,2.14,MPa,0.47,mA/cm2,표식 중심 ±0.1 MPa · 인쇄값 2 MPa · 0.4
+4f,실험 점,6.85,MPa,1.02,mA/cm2,표식 중심 · 인쇄값 7 MPa · 1.0
+4f,theta (0.5 mA/cm2),3,MPa,-0.06,theta,색 막대로 되돌림 · 색띠 한 칸이 약 0.07 이라 ±0.04
+4f,theta (1.0 mA/cm2 · 표식에 가려 둘레 색으로),7,MPa,-0.15,theta,색 막대로 되돌림 · 색띠 한 칸이 약 0.07 이라 ±0.04
+4g,P_length 1 um,2.197,MPa,0.5405,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,3.497,MPa,0.4811,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,4.295,MPa,0.4909,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,4.964,MPa,0.5373,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,5.694,MPa,0.6174,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,6.508,MPa,0.7779,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,7.28,MPa,0.923,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,7.943,MPa,1.072,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,8.502,MPa,1.271,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,9.1,MPa,1.53,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,9.593,MPa,1.841,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,10.11,MPa,2.292,mA/cm2,표식 중심 ±0.03
+4g,P_length 1 um,10.58,MPa,2.97,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,2.469,MPa,0.4484,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,3.137,MPa,0.465,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,3.67,MPa,0.4596,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,4.559,MPa,0.4793,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,5.375,MPa,0.5115,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,5.979,MPa,0.5523,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,6.713,MPa,0.6859,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,7.331,MPa,0.7639,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,7.947,MPa,0.8595,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,8.421,MPa,0.9269,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,9.097,MPa,1.06,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,9.634,MPa,1.206,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,10.09,MPa,1.341,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,10.64,MPa,1.485,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,11.09,MPa,1.648,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,11.67,MPa,1.861,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,12.24,MPa,2.097,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,12.74,MPa,2.35,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,13.25,MPa,2.639,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,13.7,MPa,2.913,mA/cm2,표식 중심 ±0.03
+4g,P_length 2 um,14.44,MPa,3.306,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,2.705,MPa,0.4088,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,3.547,MPa,0.4292,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,4.021,MPa,0.4353,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,4.806,MPa,0.4722,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,5.533,MPa,0.4973,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,6.307,MPa,0.5255,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,6.982,MPa,0.6024,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,7.613,MPa,0.6946,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,8.363,MPa,0.7966,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,9.117,MPa,0.901,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,9.799,MPa,1.03,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,10.31,MPa,1.164,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,10.91,MPa,1.302,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,11.52,MPa,1.473,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,12.06,MPa,1.627,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,13.12,MPa,2.007,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,13.58,MPa,2.24,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,14.18,MPa,2.56,mA/cm2,표식 중심 ±0.03
+4g,P_length 3 um,14.8,MPa,2.934,mA/cm2,표식 중심 ±0.03
+5a,8 um 에서의 응력,0.026,mS/cm,-1.26,MPa,
+5a,8 um 에서의 응력,26,mS/cm,-1.16,MPa,
+5b,8 um 에서의 응력,0.1,mA/cm2 (교환 전류),-1.08,MPa,±0.05
+5b,8 um 에서의 응력,0.24,mA/cm2 (교환 전류),-1.17,MPa,±0.05
+5b,8 um 에서의 응력,2.4,mA/cm2 (교환 전류),-1.44,MPa,±0.05
+5b,8 um 에서의 응력,24,mA/cm2 (교환 전류),-1.55,MPa,±0.05
+5b,모서리의 봉우리,0.1,mA/cm2 (교환 전류),-6.05,MPa,±0.1
+5b,모서리의 봉우리,0.24,mA/cm2 (교환 전류),-5.6,MPa,±0.1
+5b,모서리의 봉우리,24,mA/cm2 (교환 전류),-5.4,MPa,±0.1
+5c,봉우리,0.026,mS/cm,0.757,mA/cm2,±0.005
+5c,봉우리,26,mS/cm,0.728,mA/cm2,±0.005
+5d,봉우리,0.24,mA/cm2 (교환 전류),0.73,mA/cm2,±0.005
+5d,봉우리,2.4,mA/cm2 (교환 전류),0.76,mA/cm2,±0.005
+5d,봉우리,24,mA/cm2 (교환 전류),0.985,mA/cm2,±0.005
+5e,theta (교환 전류 0.24 mA/cm2),0.26,mS/cm,-0.162,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 0.5 mA/cm2),1,mS/cm,-0.155,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 2 mA/cm2),3.2,mS/cm,-0.155,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 8 mA/cm2),3.2,mS/cm,-0.171,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 10 mA/cm2),1,mS/cm,-0.181,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 14 mA/cm2),1,mS/cm,-0.188,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 19 mA/cm2),0.4,mS/cm,-0.193,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 19 mA/cm2),3,mS/cm,-0.196,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 0.3 mA/cm2),9.8,mS/cm,-0.142,theta,색 막대로 되돌림 · ±0.005
+5e,theta (교환 전류 19 mA/cm2),9.5,mS/cm,-0.193,theta,색 막대로 되돌림 · ±0.005
+5e,LPS 네모의 왼아래,0.31,mS/cm,1.2,mA/cm2 (교환 전류),±0.05
+5e,LPS 네모의 오른위,3.3,mS/cm,20,mA/cm2 (교환 전류),±0.05
+5e,LLZO 네모의 왼아래,0,mS/cm,0.14,mA/cm2 (교환 전류),±0.05
+5e,LLZO 네모의 오른위,2.84,mS/cm,1.7,mA/cm2 (교환 전류),±0.05
+5e,LAGP 네모의 왼아래,0.1,mS/cm,0.65,mA/cm2 (교환 전류),±0.05
+5e,LAGP 네모의 오른위,1.97,mS/cm,2.95,mA/cm2 (교환 전류),±0.05
+6e,길이/깊이,0,박리 횟수 (0 = 계산),4.08,-,계산 · 본문은 4.2
+6e,길이/깊이,1,박리 횟수 (0 = 계산),4.05,-,Jolly 2020 첫 박리 · 막대 3.55–4.5
+6e,길이/깊이,9,박리 횟수 (0 = 계산),3.85,-,Jolly 2020 아홉째 · 막대 3.55–4.1
+6e,길이/깊이,11,박리 횟수 (0 = 계산),7.6,-,Kasemchainan 2019 · 막대 3.9–11.2
+S3b,c_vac,0.1,mA/cm2,2.1,mol/L,±0.3
+S3b,c_vac,0.2,mA/cm2,3.6,mol/L,±0.3
+S3b,c_vac,0.5,mA/cm2,10.1,mol/L,±0.3
+S3b,c_vac,1,mA/cm2,25.5,mol/L,±0.3
+S3b,c_vac,2,mA/cm2,55.6,mol/L,±0.3
+S3b,c_vac,3.5,mA/cm2,76.9,mol/L,±0.3
+S7a,봉우리,2,um,1.33,chi,
+S7b,L_chi,0.2,um (P_length),2,um,±0.1
+S7b,L_chi,0.5,um (P_length),5,um,±0.1
+S7b,L_chi,1,um (P_length),10,um,±0.1
+S7b,L_chi,2,um (P_length),16,um,±0.1
+S7b,L_chi,3,um (P_length),20,um,±0.1
+S7c,L_chi,0.5,um (P_depth),16,um,±0.05
+S7c,L_chi,1,um (P_depth),16,um,±0.05
+S7c,L_chi,1.5,um (P_depth),16,um,±0.05
+S7c,L_chi,2,um (P_depth),16,um,±0.05
+S7c,L_chi,3,um (P_depth),16,um,±0.05
+S9,J_total,-3,um,0.007788,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-2.83,um,0.007521,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-2.54,um,0.007301,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-2.25,um,0.006438,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-2.08,um,0.003829,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-2,um,0.004007,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.91,um,0.009027,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.82,um,0.009678,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.61,um,0.01012,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.51,um,0.008719,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.3,um,0.009226,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-1.19,um,0.006932,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-0.94,um,0.007007,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-0.8,um,0.003952,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-0.52,um,0.003815,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,-0.39,um,0.0004863,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001
+S9,J_total,0,um,0.0002603,umol/cm2/s,1.0 mA/cm2 · 3 MPa · ±0.0001

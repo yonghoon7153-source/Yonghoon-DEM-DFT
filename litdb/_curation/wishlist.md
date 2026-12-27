@@ -1134,3 +1134,6 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-27] Lewis, J. A. et al. Interphase morphology between a solid-state electrolyte and lithium controls cell failure. ACS Energy Lett. 4, 591–599 (2019). — 계면층이 자라는 셀의 실패 · 같은 그룹의 앞 논문 (lewis2021_operando_xct p.504) — 카드 없음 확인
 - [듀엣2 · 12-27] Zheng, B. et al. Unraveling (electro)-chemical stability and interfacial reactions of Li10SnP2S12 in all-solid-state Li batteries. Nano Energy 67, 104252 (2020). — Li₁₀SnP₂S₁₂ 계면층의 성분 (lewis2021_operando_xct p.504) — 카드 없음 확인
 - [듀엣2 · 12-27] Mistry, A. & Mukherjee, P. P. Molar volume mismatch: a malefactor for irregular metallic electrodeposition with solid electrolytes. J. Electrochem. Soc. 167, 082510 (2020). — Li 부분 몰부피 어긋남의 계산 (lewis2021_operando_xct p.509) — 카드 없음 확인
+- [듀엣2 · 12-28] Y. Wang, T. Liu, J. Kumar, ACS Appl. Mater. Interfaces 2020, 12, 34771. — 적층압이 높으면 박리 공극이 준다는 실험의 하나 (yan2022_creep_stress p.2) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) K. Tantratian, H. Yan, K. Ellwood, E. T. Harrison, L. Chen, n.d., DOI 10.1002/aenm.202003417. — 같은 저자의 앞선 모형 · 전해질의 역학 퍼텐셜 유도 (yan2022_creep_stress SI p.3) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) H. Schmalzried, J. Janek, Ber. Bunsengesellschaft/Phys. Chem. Chem. Phys. 1998, 102, 127. — 금속 – 전해질 계면의 빈자리 이완 식의 출처 (yan2022_creep_stress p.4 식 2) — 카드 없음 확인
