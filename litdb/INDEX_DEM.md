@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 505편 · 생성 2026-12-27
+> digest 506편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -79,7 +79,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (120편)
+## 접촉역학 · 소성 (DEM 이론) (121편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -183,6 +183,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `swinkels1983_hip_densification_plastic_yield_creep_mechanisms` | 열간 등방 가압 (HIP) 의 치밀화 기전 — 납 · 주석 · PMMA 분말을 기름 압력 용기에서 누르며 밀도를 연속으로 잼 (납 3.52–10.35 · 주석 1.38–13.79 MPa · 27–150 °C · 24 h) · 첫 30 s = 소성 항복 · 그 뒤 = 멱법칙 크리프 (압력 지수 6.5) · 옛 모델 (배위수 | theory + exp (hot-isostatic pressing of lead · tin · PMMA po | 2026-11-16 | 🖼 81 |
 | `thakur2014_eepa_adhesive_elastoplastic_dem` | EEPA 점착 탄소성 접촉모델 (면적의존 점착) — 응집 분말의 미시역학 — Thakur (Granular Matter 2014) | DEM (contact-LAW theory + uniaxial calibration) | 2026-06-26 | 🖼 22 |
 | `thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography` | 초고압 (≈3.8 GPa) in situ 치밀화 — 비정질 Li₃PS₄ (LPS) 와 결정 Li₆PS₅Cl (LPSCl): 파리–에든버러 프레스 (UToPEC · 준등방 가압) 에서 X-선 흡수 밀도 · 단층촬영 (1.277 µm) · 에너지분산 XRD · 중성자 회절 + 실험실 EIS · 결합원자가 (BVEL) — 두  | experiment (in situ 고압 — PE 프레스 UToPEC · Beer–Lambert 흡수 밀도  | 2026-10-13 | 🖼 23 |
+| `thornton2017_elastic_plastic_normal_contact_models_adhesion_restitution` | 구 하나가 벽에 부딪칠 때의 반발계수로 가려낸 탄소성 접촉식 — 완전 소성 구라면 뺄 때의 강성은 최대 겹침의 제곱근을 따라야 하고, 접촉은 겹침이 0 이 되기 전에 떨어져야 한다 (압밀 · 여러 접촉 · 큰 변형은 시험하지 않음) — Thornton · Cummins · Cleary (Powder Technol. 201 | contact model comparison for DEM of powder and granular medi | 2026-12-27 | 🖼 49 |
 | `thorntonning1998_adhesive_elastoplastic_contact` | 점착 탄소성 구의 stick/bounce — 항복압 캡(p_y) 접촉 LAW의 정의서 — Thornton & Ning (Powder Technology 1998) | DEM (contact-LAW theory) | 2026-06-26 | 🖼 10 |
 | `thorntonyin1991_oblique_impact_elastic_spheres_adhesion` | 탄성 구 두 개의 비스듬한 충돌 — 접착 없으면 Hertz + Mindlin–Deresiewicz 증분 접선 법칙, 접착 (JKR) 이면 '벗겨진 뒤 미끄러진다' 는 새 미끄럼 기준 T = μ(P + 2Pc) — Thornton & Yin (Powder Technology 1991) | DEM (contact-LAW theory: Hertz normal + Mindlin-Deresiewicz  | 2026-11-12 | 🖼 90 |
 | `tian2017_contact_area_loss_assb_simulation` | 접촉 면적 손실 → 방전 용량 (1-D Newman 전기화학 · Li \| LiPON-like Li₃PO₄ 1500 nm \| LiCoO₂ 320 nm 박막 셀 · 접촉 인자 γ = A/A₀ 1 → 0.75 · 0.1–20 C) 과 압력 → 실접촉 면적 (Persson 다척도 탄성 접촉 · 무점착 · 박막 Li₃PO₄–LiC | continuum — 1-D Newman-type electrochemical FEM (Li / LiPON- | 2026-11-17 | 🖼 67 |

@@ -6918,5 +6918,12 @@
   "pdfs": [
    "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf"
   ]
+ },
+ "thornton2017_elastic_plastic_normal_contact_models_adhesion_restitution": {
+  "figures": 49,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "43._On_elastic-plastic_normal_contact_force_models__with_and_without_adhesion.pdf"
+  ]
  }
 }
