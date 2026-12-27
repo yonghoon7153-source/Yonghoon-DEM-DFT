@@ -1,0 +1,125 @@
+figure,panel,series,quantity,x,x_unit,y,y_unit,error,note
+5,A,bare,arc end (right minimum),767,ohm,43,ohm (-Im Z),±5,본 그림
+5,A,bare,arc top,432,ohm,270,ohm (-Im Z),±5,
+5,A,0.5 mol%,arc start (left minimum),72,ohm,,ohm,±3,인셋
+5,A,0.5 mol%,arc end (right minimum),184,ohm,5,ohm (-Im Z),±3,인셋
+5,A,0.5 mol%,arc top,127,ohm,37,ohm (-Im Z),±5,
+5,A,1.0 mol%,arc start (left minimum),84,ohm,,ohm,±3,인셋
+5,A,1.0 mol%,arc end (right minimum),193,ohm,6,ohm (-Im Z),±3,인셋
+5,A,1.0 mol%,arc top,135,ohm,33,ohm (-Im Z),±5,
+5,A,1.5 mol%,arc start (left minimum),75,ohm,,ohm,±3,인셋
+5,A,1.5 mol%,arc end (right minimum),267,ohm,7,ohm (-Im Z),±3,인셋
+5,A,1.5 mol%,arc top,177,ohm,60,ohm (-Im Z),±5,
+5,A,bare,data point,138,ohm,91,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,150,ohm,106,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,164,ohm,124,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,182,ohm,145,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,205,ohm,168,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,233,ohm,194,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,270,ohm,220,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,371,ohm,262,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,432,ohm,270,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,495,ohm,265,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,552,ohm,249,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,602,ohm,225,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,641,ohm,196,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,671,ohm,168,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,693,ohm,141,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,710,ohm,118,ohm (-Im Z),±5,서로 떨어진 표식만
+5,A,bare,data point,721,ohm,99,ohm (-Im Z),±5,서로 떨어진 표식만
+5,B,bare,abs Z,0.1,Hz,847,ohm,±5,세로축 이름은 |Z′|
+5,B,bare,abs Z,1,Hz,769,ohm,±5,세로축 이름은 |Z′|
+5,B,bare,abs Z,10,Hz,720,ohm,±5,세로축 이름은 |Z′|
+5,B,bare,abs Z,100,Hz,399,ohm,±5,세로축 이름은 |Z′|
+5,B,bare,abs Z,1000,Hz,137,ohm,±5,세로축 이름은 |Z′|
+5,B,0.5 mol%,abs Z,0.1,Hz,212,ohm,±5,세로축 이름은 |Z′|
+5,B,0.5 mol%,abs Z,1,Hz,192,ohm,±5,세로축 이름은 |Z′|
+5,B,0.5 mol%,abs Z,10,Hz,184,ohm,±5,세로축 이름은 |Z′|
+5,B,0.5 mol%,abs Z,100,Hz,171,ohm,±5,세로축 이름은 |Z′|
+5,B,0.5 mol%,abs Z,1000,Hz,117,ohm,±5,세로축 이름은 |Z′|
+5,B,1.5 mol%,abs Z,0.1,Hz,293,ohm,±5,세로축 이름은 |Z′|
+5,B,1.5 mol%,abs Z,1,Hz,270,ohm,±5,세로축 이름은 |Z′|
+5,B,1.5 mol%,abs Z,10,Hz,260,ohm,±5,세로축 이름은 |Z′|
+5,B,1.5 mol%,abs Z,100,Hz,223,ohm,±5,세로축 이름은 |Z′|
+5,B,1.5 mol%,abs Z,1000,Hz,128,ohm,±5,세로축 이름은 |Z′|
+5,B,1.0 mol%,abs Z,1,Hz,198,ohm,±5,0.5 mol% 표식과 겹침
+5,B,1.0 mol%,abs Z,10,Hz,190,ohm,±5,겹침
+5,B,0.5 mol%,abs Z,100000,Hz,73,ohm,±3,오른쪽 축에 반쯤 걸린 표식
+5,B,1.0 mol%,abs Z,100000,Hz,85,ohm,±3,오른쪽 축에 반쯤 걸린 표식
+6,,bare,discharge capacity to 2.5 V,0.05,mA/cm2,103,mAh/g(NCA),±1,맨 NCA 0.05 의 인쇄값 103 과 맞음
+6,,bare,discharge capacity to 2.5 V,0.5,mA/cm2,51.5,mAh/g(NCA),±1,
+6,,bare,discharge capacity to 2.5 V,1,mA/cm2,24.5,mAh/g(NCA),±1,
+6,,0.5 mol%,discharge capacity to 2.5 V,0.05,mA/cm2,120.6,mAh/g(NCA),±1,
+6,,0.5 mol%,discharge capacity to 2.5 V,0.5,mA/cm2,90.5,mAh/g(NCA),±1,
+6,,0.5 mol%,discharge capacity to 2.5 V,1,mA/cm2,74.1,mAh/g(NCA),±1,
+6,,1.0 mol%,discharge capacity to 2.5 V,0.05,mA/cm2,116.8,mAh/g(NCA),±1,
+6,,1.0 mol%,discharge capacity to 2.5 V,0.5,mA/cm2,86.5,mAh/g(NCA),±1,
+6,,1.0 mol%,discharge capacity to 2.5 V,1,mA/cm2,68.0,mAh/g(NCA),±1,
+6,,1.5 mol%,discharge capacity to 2.5 V,0.05,mA/cm2,117.5,mAh/g(NCA),±1,
+6,,1.5 mol%,discharge capacity to 2.5 V,0.5,mA/cm2,73.0,mAh/g(NCA),±1,
+6,,1.5 mol%,discharge capacity to 2.5 V,1,mA/cm2,49.3,mAh/g(NCA),±1,
+6,,bare,cell voltage at 10 mAh/g,0.05,mA/cm2,3.76,V,±0.02,
+6,,bare,cell voltage at 10 mAh/g,0.5,mA/cm2,3.23,V,±0.02,
+6,,bare,cell voltage at 10 mAh/g,1,mA/cm2,2.83,V,±0.02,
+6,,0.5 mol%,cell voltage at 10 mAh/g,0.05,mA/cm2,3.87,V,±0.02,
+6,,0.5 mol%,cell voltage at 10 mAh/g,0.5,mA/cm2,3.68,V,±0.02,
+6,,0.5 mol%,cell voltage at 10 mAh/g,1,mA/cm2,3.5,V,±0.02,
+6,,1.0 mol%,cell voltage at 10 mAh/g,0.05,mA/cm2,3.87,V,±0.02,
+6,,1.0 mol%,cell voltage at 10 mAh/g,0.5,mA/cm2,3.66,V,±0.02,
+6,,1.0 mol%,cell voltage at 10 mAh/g,1,mA/cm2,3.48,V,±0.02,
+6,,1.5 mol%,cell voltage at 10 mAh/g,0.05,mA/cm2,3.87,V,±0.02,
+6,,1.5 mol%,cell voltage at 10 mAh/g,0.5,mA/cm2,3.58,V,±0.02,
+6,,1.5 mol%,cell voltage at 10 mAh/g,1,mA/cm2,3.34,V,±0.02,
+7,,bare,capacity retention ratio,5,cycle,0.973,1,±0.005,
+7,,bare,capacity retention ratio,10,cycle,0.942,1,±0.005,
+7,,bare,capacity retention ratio,20,cycle,0.907,1,±0.005,
+7,,bare,capacity retention ratio,30,cycle,0.876,1,±0.005,
+7,,bare,capacity retention ratio,40,cycle,0.85,1,±0.005,
+7,,bare,capacity retention ratio,50,cycle,0.825,1,±0.005,
+7,,bare,capacity retention ratio,60,cycle,0.812,1,±0.005,
+7,,bare,capacity retention ratio,70,cycle,0.788,1,±0.005,
+7,,bare,capacity retention ratio,80,cycle,0.774,1,±0.005,
+7,,bare,capacity retention ratio,90,cycle,0.753,1,±0.005,
+7,,bare,capacity retention ratio,99,cycle,0.741,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,5,cycle,1.0,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,10,cycle,0.993,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,20,cycle,0.984,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,30,cycle,0.977,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,40,cycle,0.97,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,50,cycle,0.96,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,60,cycle,0.95,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,70,cycle,0.942,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,80,cycle,0.932,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,90,cycle,0.925,1,±0.005,
+7,,0.5 mol%,capacity retention ratio,99,cycle,0.918,1,±0.005,
+8,,bare,Rct2,1,cycle,247,ohm,±5,Table 1 의 247 과 맞음
+8,,bare,Rct2,10,cycle,444,ohm,±5,
+8,,bare,Rct2,20,cycle,548,ohm,±5,
+8,,bare,Rct2,30,cycle,694,ohm,±5,
+8,,bare,Rct2,40,cycle,774,ohm,±5,
+8,,bare,Rct2,50,cycle,624,ohm,±5,
+8,,0.5 mol%,Rct2,1,cycle,88,ohm,±5,Table 1 의 88.3 과 맞음
+8,,0.5 mol%,Rct2,10,cycle,117,ohm,±5,
+8,,0.5 mol%,Rct2,20,cycle,122,ohm,±5,
+8,,0.5 mol%,Rct2,30,cycle,160,ohm,±5,
+8,,0.5 mol%,Rct2,40,cycle,151,ohm,±5,
+8,,0.5 mol%,Rct2,50,cycle,174,ohm,±5,
+11,,(A) single side coated,discharge capacity to 2.5 V,,,126,mAh,±3,
+11,,(B) both sides coated,discharge capacity to 2.5 V,,,367,mAh,±3,
+11,,(B) x 3P stacked,discharge capacity to 2.5 V,,,1060,mAh,±3,
+12,25 C,single cell,discharge capacity to 2.5 V,1,cycle,110.4,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,25 C,single cell,discharge capacity to 2.5 V,20,cycle,103.5,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,25 C,single cell,discharge capacity to 2.5 V,40,cycle,100.1,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,25 C,single cell,discharge capacity to 2.5 V,60,cycle,97.0,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,25 C,single cell,discharge capacity to 2.5 V,80,cycle,94.5,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,25 C,single cell,discharge capacity to 2.5 V,100,cycle,94.0,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,1,cycle,126.7,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,20,cycle,117.8,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,40,cycle,111.9,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,60,cycle,108.1,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,80,cycle,105.5,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+12,60 C,single cell,discharge capacity to 2.5 V,100,cycle,103.7,mAh,±0.5,회차는 캡션 (20 회마다) 과 화살표로 배정
+3,,0.5 mol%,thickness between yellow lines,,,7.8,nm,±0.3,눈금자 10 nm = 164 px · 두 선의 중심선 사이 수직 거리 128 px
+9,,cathode,bracket height,,,481,px,±5,눈금자 없음
+9,,SE,bracket height,,,340,px,±5,눈금자 없음
+9,,anode,bracket height,,,96,px,±5,눈금자 없음
