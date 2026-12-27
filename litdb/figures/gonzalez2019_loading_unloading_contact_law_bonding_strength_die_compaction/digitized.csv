@@ -1,0 +1,1352 @@
+figure,panel,series,x_name,x,y_name,y,unit,how
+Fig. 3,a,FE circle,gamma/D %,0.0029,a/R,0.0074,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.0082,a/R,0.0122,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.0237,a/R,0.0203,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.0505,a/R,0.0275,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.0742,a/R,0.0323,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.124,a/R,0.0001,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.1596,a/R,0.0499,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.2023,a/R,0.0593,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.2849,a/R,0.0001,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.3029,a/R,0.0527,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.3231,a/R,0.0621,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.3231,a/R,0.075,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.366,a/R,0.0762,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.4063,a/R,0.0845,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.4518,a/R,0.0001,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.4874,a/R,0.0751,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.4874,a/R,0.0937,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.5074,a/R,0.0874,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.525,a/R,0.0903,-,raster ring centre
+Fig. 3,a,FE circle,gamma/D %,0.5675,a/R,0.0973,-,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.0184,P/(pi R^2),0.1504,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.0412,P/(pi R^2),0.2802,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.0708,P/(pi R^2),0.7381,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.0815,P/(pi R^2),0.5741,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.089,P/(pi R^2),1.0457,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.1282,P/(pi R^2),0.0205,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.1611,P/(pi R^2),0.7108,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.2011,P/(pi R^2),1.9411,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.2846,P/(pi R^2),0.0205,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.3042,P/(pi R^2),0.4101,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.3222,P/(pi R^2),3.39,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.3242,P/(pi R^2),1.0184,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.3618,P/(pi R^2),2.5972,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.405,P/(pi R^2),4.4289,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.4504,P/(pi R^2),0.0205,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.4849,P/(pi R^2),1.0184,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.4849,P/(pi R^2),5.6318,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.5057,P/(pi R^2),1.859,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.5257,P/(pi R^2),2.8227,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.5661,P/(pi R^2),5.0235,MPa,raster ring centre
+Fig. 3,b,FE circle,gamma/D %,0.6061,P/(pi R^2),7.4703,MPa,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,-0.0252,P/(R^2 kappa),-0,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.023,P/(R^2 kappa),0.0001,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.075,P/(R^2 kappa),0.0006,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.1173,P/(R^2 kappa),0.0011,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.1603,P/(R^2 kappa),0.0018,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.2085,P/(R^2 kappa),0.0024,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.2557,P/(R^2 kappa),0.0031,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.305,P/(R^2 kappa),0.0039,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.3518,P/(R^2 kappa),0.0048,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.4,P/(R^2 kappa),0.0057,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.4134,P/(R^2 kappa),-0,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.4475,P/(R^2 kappa),0.0066,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.4742,P/(R^2 kappa),-0,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.4905,P/(R^2 kappa),0.0075,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.5165,P/(R^2 kappa),-0.0004,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.538,P/(R^2 kappa),0.0085,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.5506,P/(R^2 kappa),-0.0008,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.5907,P/(R^2 kappa),0.0094,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.5929,P/(R^2 kappa),-0.0013,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.6334,P/(R^2 kappa),0.0105,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.6449,P/(R^2 kappa),-0.0006,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.6842,P/(R^2 kappa),0.0002,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.685,P/(R^2 kappa),0.0114,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.7173,P/(R^2 kappa),0.0014,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.728,P/(R^2 kappa),0.0124,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.7414,P/(R^2 kappa),0.0026,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.7711,P/(R^2 kappa),0.0133,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.7814,P/(R^2 kappa),0.0039,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8045,P/(R^2 kappa),0.0053,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8193,P/(R^2 kappa),0.0143,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8386,P/(R^2 kappa),0.0066,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8616,P/(R^2 kappa),0.0152,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8672,P/(R^2 kappa),0.0079,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.8868,P/(R^2 kappa),0.0094,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9061,P/(R^2 kappa),0.0163,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.915,P/(R^2 kappa),0.0107,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9403,P/(R^2 kappa),0.0123,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9447,P/(R^2 kappa),0.0172,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9633,P/(R^2 kappa),0.0137,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9878,P/(R^2 kappa),0.0183,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,0.9922,P/(R^2 kappa),0.0149,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,1.0152,P/(R^2 kappa),0.0163,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,1.0349,P/(R^2 kappa),0.0175,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,1.0349,P/(R^2 kappa),0.0191,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,1.0583,P/(R^2 kappa),0.0189,-,raster ring centre
+Fig. 3,c,FE circle,gamma/D %,1.0827,P/(R^2 kappa),0.0203,-,raster ring centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,1.3886,P/(R^2 kappa),0.0858,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,2.6652,P/(R^2 kappa),0.1766,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,3.9642,P/(R^2 kappa),0.2782,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,5.4199,P/(R^2 kappa),0.3797,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,6.6965,P/(R^2 kappa),0.4519,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,7.9955,P/(R^2 kappa),0.5534,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,9.1153,P/(R^2 kappa),0.7018,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,9.4177,P/(R^2 kappa),0.6176,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,10.414,P/(R^2 kappa),0.802,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,10.728,P/(R^2 kappa),0.6376,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,10.728,P/(R^2 kappa),0.7084,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,11.691,P/(R^2 kappa),0.9677,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,12.139,P/(R^2 kappa),0.7779,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,12.676,P/(R^2 kappa),1.1213,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,13.438,P/(R^2 kappa),0.7886,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,13.539,P/(R^2 kappa),1.2817,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,13.595,P/(R^2 kappa),0.8461,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,14.401,P/(R^2 kappa),1.4487,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,14.961,P/(R^2 kappa),0.9062,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,15.263,P/(R^2 kappa),1.6224,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,15.834,P/(R^2 kappa),1.7921,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,16.125,P/(R^2 kappa),0.9757,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,16.26,P/(R^2 kappa),1.9805,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,16.842,P/(R^2 kappa),2.1676,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,17.111,P/(R^2 kappa),2.372,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,17.447,P/(R^2 kappa),2.5644,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,17.559,P/(R^2 kappa),1.0612,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,17.716,P/(R^2 kappa),2.7702,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,17.984,P/(R^2 kappa),2.9559,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,18.141,P/(R^2 kappa),3.1483,-,raster symbol centre
+Fig. 3,d,FE triaxial,gamma/D %,18.298,P/(R^2 kappa),3.3541,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,18.835,P/(R^2 kappa),1.0772,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,18.992,P/(R^2 kappa),1.1307,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,20.134,P/(R^2 kappa),1.2175,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,20.269,P/(R^2 kappa),1.1534,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,20.985,P/(R^2 kappa),1.1721,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,21.59,P/(R^2 kappa),1.2857,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,22.441,P/(R^2 kappa),1.2269,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,23.046,P/(R^2 kappa),1.3739,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,23.897,P/(R^2 kappa),1.291,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,24.434,P/(R^2 kappa),1.4914,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,25.196,P/(R^2 kappa),1.3592,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,25.756,P/(R^2 kappa),1.5796,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,26.618,P/(R^2 kappa),1.43,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,27.189,P/(R^2 kappa),1.6758,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,27.906,P/(R^2 kappa),1.5195,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,28.645,P/(R^2 kappa),1.7988,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,29.339,P/(R^2 kappa),1.5516,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,29.922,P/(R^2 kappa),1.9324,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,30.649,P/(R^2 kappa),1.6545,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,31.064,P/(R^2 kappa),2.0553,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,31.937,P/(R^2 kappa),1.7239,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,32.251,P/(R^2 kappa),2.2076,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,33.236,P/(R^2 kappa),1.8081,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,33.527,P/(R^2 kappa),2.3439,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,34.524,P/(R^2 kappa),1.8749,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,34.826,P/(R^2 kappa),2.5176,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,35.946,P/(R^2 kappa),1.9431,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,35.946,P/(R^2 kappa),2.71,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,36.977,P/(R^2 kappa),2.8757,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,37.245,P/(R^2 kappa),2.0486,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,38.007,P/(R^2 kappa),3.0681,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,38.701,P/(R^2 kappa),2.1355,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,38.97,P/(R^2 kappa),3.2552,-,raster symbol centre
+Fig. 3,d,FE lateral confinement,gamma/D %,39.72,P/(R^2 kappa),3.4476,-,raster symbol centre
+Fig. 3,d,FE uniaxial or overlapped,gamma/D %,39.821,P/(R^2 kappa),2.2544,-,raster symbol centre
+Fig. 5,a,xi_B=0,chi,0.0201,P_C ratio,1.0289,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,0.0201,P_C ratio,1.0231,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,0.0201,P_C ratio,1.0173,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,0.0201,P_C ratio,1.0115,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,0.0201,P_C ratio,1.0058,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,0.0201,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,0.1,P_C ratio,1.0062,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,0.1,P_C ratio,1.0048,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,0.1,P_C ratio,1.0034,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,0.1,P_C ratio,1.0022,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,0.1,P_C ratio,1.0011,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,0.1,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,0.2,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,0.2,P_C ratio,0.9972,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,0.2,P_C ratio,0.9946,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,0.2,P_C ratio,0.9924,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,0.2,P_C ratio,0.9904,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,0.2,P_C ratio,0.9887,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,0.5,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,0.5,P_C ratio,0.9887,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,0.5,P_C ratio,0.9788,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,0.5,P_C ratio,0.97,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,0.5,P_C ratio,0.962,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,0.5,P_C ratio,0.9549,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,1,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,1,P_C ratio,0.9784,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,1,P_C ratio,0.9607,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,1,P_C ratio,0.9455,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,1,P_C ratio,0.9324,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,1,P_C ratio,0.9208,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,2,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,2,P_C ratio,0.9637,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,2,P_C ratio,0.937,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,2,P_C ratio,0.9157,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,2,P_C ratio,0.8978,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,2,P_C ratio,0.8824,-,vector path sampled
+Fig. 5,a,xi_B=0,chi,3.4,P_C ratio,1,-,vector path sampled
+Fig. 5,a,xi_B=0.005,chi,3.4,P_C ratio,0.9496,-,vector path sampled
+Fig. 5,a,xi_B=0.01,chi,3.4,P_C ratio,0.9167,-,vector path sampled
+Fig. 5,a,xi_B=0.015,chi,3.4,P_C ratio,0.8914,-,vector path sampled
+Fig. 5,a,xi_B=0.02,chi,3.4,P_C ratio,0.8708,-,vector path sampled
+Fig. 5,a,xi_B=0.025,chi,3.4,P_C ratio,0.8532,-,vector path sampled
+Fig. 5,b,xi_B=0,chi,0.1,a_C ratio,1,-,vector path sampled
+Fig. 5,b,xi_B=0.005,chi,0.1,a_C ratio,0.9972,-,vector path sampled
+Fig. 5,b,xi_B=0.01,chi,0.1,a_C ratio,0.9945,-,vector path sampled
+Fig. 5,b,xi_B=0.015,chi,0.1,a_C ratio,0.9919,-,vector path sampled
+Fig. 5,b,xi_B=0.02,chi,0.1,a_C ratio,0.9895,-,vector path sampled
+Fig. 5,b,xi_B=0.025,chi,0.1,a_C ratio,0.9872,-,vector path sampled
+Fig. 5,b,xi_B=0,chi,0.2,a_C ratio,1,-,vector path sampled
+Fig. 5,b,xi_B=0.005,chi,0.2,a_C ratio,0.9942,-,vector path sampled
+Fig. 5,b,xi_B=0.01,chi,0.2,a_C ratio,0.9888,-,vector path sampled
+Fig. 5,b,xi_B=0.015,chi,0.2,a_C ratio,0.9837,-,vector path sampled
+Fig. 5,b,xi_B=0.02,chi,0.2,a_C ratio,0.9789,-,vector path sampled
+Fig. 5,b,xi_B=0.025,chi,0.2,a_C ratio,0.9744,-,vector path sampled
+Fig. 5,b,xi_B=0,chi,0.5,a_C ratio,1,-,vector path sampled
+Fig. 5,b,xi_B=0.005,chi,0.5,a_C ratio,0.9874,-,vector path sampled
+Fig. 5,b,xi_B=0.01,chi,0.5,a_C ratio,0.9765,-,vector path sampled
+Fig. 5,b,xi_B=0.015,chi,0.5,a_C ratio,0.9667,-,vector path sampled
+Fig. 5,b,xi_B=0.02,chi,0.5,a_C ratio,0.958,-,vector path sampled
+Fig. 5,b,xi_B=0.025,chi,0.5,a_C ratio,0.95,-,vector path sampled
+Fig. 5,b,xi_B=0,chi,1,a_C ratio,1,-,vector path sampled
+Fig. 5,b,xi_B=0.005,chi,1,a_C ratio,0.9791,-,vector path sampled
+Fig. 5,b,xi_B=0.01,chi,1,a_C ratio,0.9627,-,vector path sampled
+Fig. 5,b,xi_B=0.015,chi,1,a_C ratio,0.9492,-,vector path sampled
+Fig. 5,b,xi_B=0.02,chi,1,a_C ratio,0.9375,-,vector path sampled
+Fig. 5,b,xi_B=0.025,chi,1,a_C ratio,0.9273,-,vector path sampled
+Fig. 5,b,xi_B=0,chi,2,a_C ratio,1,-,vector path sampled
+Fig. 5,b,xi_B=0.005,chi,2,a_C ratio,0.9679,-,vector path sampled
+Fig. 5,b,xi_B=0.01,chi,2,a_C ratio,0.9468,-,vector path sampled
+Fig. 5,b,xi_B=0.015,chi,2,a_C ratio,0.9306,-,vector path sampled
+Fig. 5,b,xi_B=0.02,chi,2,a_C ratio,0.9173,-,vector path sampled
+Fig. 5,b,xi_B=0.025,chi,2,a_C ratio,0.9059,-,vector path sampled
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,-0.02439,P/Pmax,-0.0034484,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.018981,P/Pmax,0.0082593,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.066295,P/Pmax,0.031675,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.10967,P/Pmax,0.055095,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.14909,P/Pmax,0.084364,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.19247,P/Pmax,0.11949,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.23584,P/Pmax,0.15461,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.27921,P/Pmax,0.19558,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.32258,P/Pmax,0.23656,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.36595,P/Pmax,0.27754,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.40932,P/Pmax,0.32437,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.45269,P/Pmax,0.37121,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.49606,P/Pmax,0.41804,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.53943,P/Pmax,0.45901,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.58281,P/Pmax,0.51169,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.63012,P/Pmax,0.55853,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.66955,P/Pmax,0.60536,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.70898,P/Pmax,0.65218,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.75235,P/Pmax,0.70488,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.79178,P/Pmax,0.74584,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.83515,P/Pmax,0.79853,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.87063,P/Pmax,0.84536,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.914,P/Pmax,0.89219,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.95343,P/Pmax,0.93903,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,1.0007,P/Pmax,0.99757,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.97709,P/Pmax,0.92731,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.95737,P/Pmax,0.85707,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.93766,P/Pmax,0.79853,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.914,P/Pmax,0.73414,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.89035,P/Pmax,0.66974,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.86669,P/Pmax,0.60536,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.84698,P/Pmax,0.52925,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.81938,P/Pmax,0.46486,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.79572,P/Pmax,0.39462,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.77206,P/Pmax,0.32437,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.74052,P/Pmax,0.25997,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.71686,P/Pmax,0.19558,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.68532,P/Pmax,0.12534,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.66166,P/Pmax,0.066802,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.62618,P/Pmax,0.014118,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.59463,P/Pmax,-0.032718,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.54732,P/Pmax,-0.061982,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.50789,P/Pmax,-0.038571,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.47241,P/Pmax,-0.015156,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.43692,P/Pmax,-0.0034484,-,vector symbol centre
+Fig. 7,a,FE (Du 2008),gamma/gamma_max,0.38172,P/Pmax,-0.0034484,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,-0.0046511,a/amax,0.031675,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,-0.00071148,a/amax,0.084364,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.015062,a/amax,0.13119,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.39749,a/amax,0.59364,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.04266,a/amax,0.19558,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.070258,a/amax,0.23071,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.093914,a/amax,0.27169,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.12545,a/amax,0.31266,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.16094,a/amax,0.35364,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.20036,a/amax,0.39462,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.23585,a/amax,0.4356,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.27527,a/amax,0.48242,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.3147,a/amax,0.51755,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.35412,a/amax,0.55267,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.42115,a/amax,0.6112,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.46846,a/amax,0.65218,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.51577,a/amax,0.69316,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.56702,a/amax,0.72829,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.61039,a/amax,0.7634,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.6577,a/amax,0.79268,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.70501,a/amax,0.82194,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.75233,a/amax,0.85707,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.79963,a/amax,0.88048,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.843,a/amax,0.90975,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.88637,a/amax,0.93903,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.92974,a/amax,0.96243,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.97311,a/amax,0.98001,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.96522,a/amax,0.99757,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.90214,a/amax,0.98001,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.84695,a/amax,0.94487,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.79963,a/amax,0.90975,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.76415,a/amax,0.87464,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.72867,a/amax,0.82194,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.70501,a/amax,0.76926,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.68136,a/amax,0.71657,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.6577,a/amax,0.66974,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.64193,a/amax,0.61706,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.62616,a/amax,0.57023,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.61433,a/amax,0.51755,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.6025,a/amax,0.46486,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.58279,a/amax,0.41804,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.57096,a/amax,0.37121,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.5552,a/amax,0.33607,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.55125,a/amax,0.28339,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.54731,a/amax,0.23071,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.54731,a/amax,0.17803,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.54731,a/amax,0.12534,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.54731,a/amax,0.072652,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.54731,a/amax,0.019967,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.51971,a/amax,0.0024102,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.46452,a/amax,0.0024102,-,vector symbol centre
+Fig. 7,b,FE (Du 2008),gamma/gamma_max,0.40932,a/amax,0.0024102,-,vector symbol centre
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.5,P/Pmax,-2.7623e-05,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.55,P/Pmax,-0.052226,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.6,P/Pmax,-0.043608,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.65,P/Pmax,-0.0043117,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.7,P/Pmax,0.056655,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.75,P/Pmax,0.13448,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.8,P/Pmax,0.22595,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.85,P/Pmax,0.32864,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.9,P/Pmax,0.44063,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,0.95,P/Pmax,0.56022,-,vector path
+Fig. 7,a,law unloading xi_B=0,gamma/gamma_max,1,P/Pmax,0.99605,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.5,P/Pmax,-2.7623e-05,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.55,P/Pmax,-0.052473,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.6,P/Pmax,-0.043005,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.65,P/Pmax,-0.0017421,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.7,P/Pmax,0.062827,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.75,P/Pmax,0.14698,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.8,P/Pmax,0.24996,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.85,P/Pmax,0.3752,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.9,P/Pmax,0.53614,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,0.95,P/Pmax,0.76445,-,vector path
+Fig. 7,a,law unloading xi_B=0.01,gamma/gamma_max,1,P/Pmax,0.99994,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.5,P/Pmax,-2.7623e-05,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.55,P/Pmax,-0.053506,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.6,P/Pmax,-0.041086,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.65,P/Pmax,0.0067166,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.7,P/Pmax,0.08227,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.75,P/Pmax,0.18319,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.8,P/Pmax,0.31007,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.85,P/Pmax,0.465,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.9,P/Pmax,0.64724,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,0.95,P/Pmax,0.84,-,vector path
+Fig. 7,a,law unloading xi_B=0.05,gamma/gamma_max,1,P/Pmax,0.99994,-,vector path
+Fig. 12,a,mean coordination number,rho_max in-die,0.50091,Z,4.6586,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.50987,Z,4.9513,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.51883,Z,5.1269,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.52958,Z,5.3025,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.54033,Z,5.5074,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.55109,Z,5.683,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.56184,Z,5.8586,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.57259,Z,6.0342,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.58514,Z,6.2098,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.59768,Z,6.3562,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.61202,Z,6.5318,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.62456,Z,6.7074,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.6389,Z,6.8537,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.65503,Z,7.0001,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.67116,Z,7.1464,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.68729,Z,7.322,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.70521,Z,7.4977,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.72313,Z,7.644,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.74284,Z,7.8196,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.76256,Z,7.9952,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.78406,Z,8.1708,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.80736,Z,8.3172,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.83066,Z,8.4635,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.85754,Z,8.6391,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.88442,Z,8.8147,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.91309,Z,8.9903,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.94356,Z,9.1659,-,vector symbol centre
+Fig. 12,a,mean coordination number,rho_max in-die,0.97761,Z,9.3416,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.50089,Z,4.6586,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.50985,Z,4.922,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.51881,Z,5.0684,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.52957,Z,5.2733,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.54032,Z,5.4781,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.55107,Z,5.683,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.56182,Z,5.8586,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.57258,Z,6.0635,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.58512,Z,6.2391,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.59766,Z,6.3855,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.612,Z,6.5611,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.62455,Z,6.7074,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.63888,Z,6.883,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.65501,Z,7.0586,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.67114,Z,7.205,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.68727,Z,7.3513,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.70519,Z,7.4977,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.72311,Z,7.6733,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.74283,Z,7.8196,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.76254,Z,7.9952,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.78404,Z,8.1708,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.80734,Z,8.3172,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.83064,Z,8.4928,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.85752,Z,8.6684,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.8844,Z,8.8147,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.91308,Z,8.9903,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.94354,Z,9.1659,-,vector symbol centre
+Fig. 12,b,mean coordination number,rho_max in-die,0.97759,Z,9.3416,-,vector symbol centre
+Fig. 13,a,Material 1 die wall loading,relative density,0.55,pressure,0.27261,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.6,pressure,1.1851,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.65,pressure,2.8731,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.7,pressure,4.9374,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.75,pressure,7.4116,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.8,pressure,9.8904,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.85,pressure,12.643,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.9,pressure,15.481,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,0.95,pressure,18.502,MPa,vector path
+Fig. 13,a,Material 1 die wall loading,relative density,1,pressure,21.652,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.55,pressure,1.682,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.6,pressure,5.0468,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.65,pressure,10.166,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.7,pressure,15.527,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.75,pressure,22.566,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.8,pressure,30.714,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.85,pressure,39.924,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.9,pressure,49.423,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,0.95,pressure,58.938,MPa,vector path
+Fig. 13,a,Material 1 punch loading,relative density,1,pressure,68.086,MPa,vector path
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.66632,pressure,3.4823,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.6662,pressure,3.0341,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.66608,pressure,2.8707,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.66584,pressure,2.7152,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.66369,pressure,1.725,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6663,relative density,0.6572,pressure,0.73719,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.66632,pressure,11.791,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.6662,pressure,8.8037,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.66608,pressure,7.7872,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.66584,pressure,6.7573,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.6656,pressure,5.8476,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.66381,pressure,2.203,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.66309,pressure,1.0531,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.6625,pressure,0.58415,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6663,relative density,0.6572,pressure,3.3495e-06,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.68695,pressure,4.3628,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.68683,pressure,3.8512,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.6867,pressure,3.7457,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.68644,pressure,3.5677,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.68619,pressure,3.4238,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.68352,pressure,2.1348,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.6869,relative density,0.67888,pressure,1.1348,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68695,pressure,14.3,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68683,pressure,11.035,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.6867,pressure,10.131,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68644,pressure,8.875,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68581,pressure,6.8348,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68378,pressure,2.5634,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68302,pressure,1.4238,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.68214,pressure,0.54574,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.6869,relative density,0.67888,pressure,0.00061742,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.7089,pressure,5.4018,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.70876,pressure,4.8762,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.70862,pressure,4.7665,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.70835,pressure,4.5787,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.70781,pressure,4.278,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.70457,pressure,2.6585,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7089,relative density,0.69924,pressure,1.6463,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.7089,pressure,16.921,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70876,pressure,13.409,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70862,pressure,12.332,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70835,pressure,11.235,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.7074,pressure,8.0811,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70524,pressure,3.2829,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70403,pressure,1.5665,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.70323,pressure,0.7689,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7089,relative density,0.69924,pressure,0.001827,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.73229,pressure,6.4872,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.73215,pressure,6.0122,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.732,pressure,5.8969,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.73171,pressure,5.6774,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.73056,pressure,5.1756,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.72682,pressure,3.1945,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7323,relative density,0.72115,pressure,2.1683,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.73229,pressure,19.68,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.73215,pressure,16.173,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.732,pressure,15.128,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.73171,pressure,13.862,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.73027,pressure,9.4165,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.72782,pressure,3.9348,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.72639,pressure,1.9287,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.7254,pressure,0.81708,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7323,relative density,0.72115,pressure,0.00061742,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75728,pressure,7.7445,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75713,pressure,7.3347,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75698,pressure,7.2195,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75667,pressure,7.039,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75482,pressure,6.186,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.75068,pressure,3.8677,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7573,relative density,0.74448,pressure,2.8238,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75728,pressure,23.554,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75713,pressure,19.579,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75698,pressure,18.229,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75667,pressure,16.929,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75497,pressure,11.571,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75205,pressure,4.6988,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.75038,pressure,2.1994,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.74946,pressure,1.0811,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7573,relative density,0.74448,pressure,0.00059881,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.78404,pressure,9.0896,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.78387,pressure,8.5786,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.78371,pressure,8.4695,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.78337,pressure,8.3488,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.78089,pressure,7.2689,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.7763,pressure,4.5171,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.7840,relative density,0.77032,pressure,3.3792,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.78404,pressure,27.9,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.78387,pressure,23.465,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.78371,pressure,22.115,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.78337,pressure,20.418,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.78139,pressure,13.554,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.77793,pressure,5.3854,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.77614,pressure,2.5823,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.775,pressure,1.2963,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.7840,relative density,0.77032,pressure,0.02011,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.81276,pressure,10.556,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.81258,pressure,10.094,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.81241,pressure,10.002,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.81205,pressure,9.8781,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.80867,pressure,8.3945,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.80341,pressure,5.2226,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8128,relative density,0.79563,pressure,4.0683,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.81276,pressure,33.014,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.81258,pressure,27.702,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.81241,pressure,26.129,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.81205,pressure,24.47,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.80974,pressure,16.32,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.80568,pressure,6.386,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.80358,pressure,3.1787,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.80219,pressure,1.4305,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8128,relative density,0.79563,pressure,0.001827,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.84367,pressure,12.293,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.84348,pressure,11.78,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.84329,pressure,11.606,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.84291,pressure,11.465,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.83908,pressure,9.7274,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.83266,pressure,6.0701,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8437,relative density,0.82284,pressure,4.7902,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.84367,pressure,38.862,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.84348,pressure,33.187,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.84329,pressure,31.171,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.8431,pressure,30.074,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.84291,pressure,29.285,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.84003,pressure,19.216,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.83529,pressure,7.325,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.83285,pressure,3.7805,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.83116,pressure,1.7878,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8437,relative density,0.82284,pressure,0.0011943,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.87702,pressure,14.129,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.8768,pressure,13.598,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.87659,pressure,13.482,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.87618,pressure,13.314,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.87102,pressure,11.276,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.8641,pressure,6.9951,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.8770,relative density,0.85471,pressure,5.6031,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.87702,pressure,44.986,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.8768,pressure,38.243,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.87659,pressure,36.486,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.87639,pressure,35.138,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.87618,pressure,34.271,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.87287,pressure,22.342,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.86734,pressure,8.9,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.8645,pressure,4.336,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.86269,pressure,2.1671,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.8770,relative density,0.85471,pressure,0.00058951,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.91311,pressure,16.224,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.91288,pressure,15.66,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.91265,pressure,15.573,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.91221,pressure,15.461,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.90661,pressure,12.912,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.89716,pressure,8.0238,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9131,relative density,0.88768,pressure,7.0817,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.91311,pressure,52.01,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.91288,pressure,44.276,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.91265,pressure,42.066,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.91243,pressure,40.64,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.91221,pressure,38.92,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.9084,pressure,25.977,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.90197,pressure,10.017,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.8989,pressure,5.0427,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.89694,pressure,2.6,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9131,relative density,0.88768,pressure,0.00061742,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.9523,pressure,18.638,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.95206,pressure,18.093,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.95181,pressure,18.121,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.95132,pressure,18.046,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.94452,pressure,14.863,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.9345,pressure,9.3073,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9523,relative density,0.92123,pressure,8.0408,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.9523,pressure,59.322,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.95206,pressure,50.13,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.95181,pressure,47.356,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.95132,pressure,44.024,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.94718,pressure,29.54,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.93972,pressure,11.735,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.93615,pressure,5.8524,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.93355,pressure,2.7537,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9523,relative density,0.92123,pressure,0.00061742,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.995,pressure,21.326,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.99472,pressure,20.83,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.99446,pressure,20.833,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.99392,pressure,20.777,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.98571,pressure,16.915,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.97351,pressure,10.578,MPa,vector vertex
+Fig. 13,a,Material 1 die wall unloading from 0.9950,relative density,0.96012,pressure,9.3719,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.995,pressure,67.163,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.99472,pressure,57.258,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.99446,pressure,54.754,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.99419,pressure,53.153,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.99392,pressure,51.333,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.98887,pressure,33.386,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.98022,pressure,13.376,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.97583,pressure,6.575,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.97275,pressure,3.3177,MPa,vector vertex
+Fig. 13,a,Material 1 punch unloading from 0.9950,relative density,0.96012,pressure,0.00060812,MPa,vector vertex
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.6663,(rho_max-rho)/rho_max,0.0076,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.6869,(rho_max-rho)/rho_max,0.0086,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.7089,(rho_max-rho)/rho_max,0.0097,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.7323,(rho_max-rho)/rho_max,0.0113,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.7573,(rho_max-rho)/rho_max,0.0125,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.7840,(rho_max-rho)/rho_max,0.0140,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.8128,(rho_max-rho)/rho_max,0.0155,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.8437,(rho_max-rho)/rho_max,0.0179,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.8770,(rho_max-rho)/rho_max,0.0196,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.9131,(rho_max-rho)/rho_max,0.0216,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.9523,(rho_max-rho)/rho_max,0.0234,-,vector path interpolated
+Fig. 13,a,Material 1 recovery down to 1 % of peak pressure,rho_max,0.9950,(rho_max-rho)/rho_max,0.0263,-,vector path interpolated
+Fig. 13,c,Material 2 die wall loading,relative density,0.55,pressure,1.5968,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.6,pressure,8.0008,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.65,pressure,19.634,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.7,pressure,33.663,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.75,pressure,49.713,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.8,pressure,66.793,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.85,pressure,85.084,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.9,pressure,105.48,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,0.95,pressure,126.28,MPa,vector path
+Fig. 13,c,Material 2 die wall loading,relative density,1,pressure,148.12,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.55,pressure,9.6436,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.6,pressure,30.319,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.65,pressure,56.76,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.7,pressure,89.529,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.75,pressure,134.44,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.8,pressure,183.35,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.85,pressure,237.15,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.9,pressure,293.55,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,0.95,pressure,350.61,MPa,vector path
+Fig. 13,c,Material 2 punch loading,relative density,1,pressure,406.89,MPa,vector path
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.66632,pressure,24.124,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.6662,pressure,21.509,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.66608,pressure,20.513,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.66584,pressure,19.745,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.6656,pressure,19.021,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.66321,pressure,12.022,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6663,relative density,0.65814,pressure,6.0586,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66632,pressure,68.283,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.6662,pressure,52.01,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66608,pressure,46.584,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66584,pressure,40.558,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66536,pressure,33.307,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66333,pressure,12.904,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66238,pressure,6.5524,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.66167,pressure,2.9085,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6663,relative density,0.65814,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.68695,pressure,29.715,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.68683,pressure,27.618,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.6867,pressure,26.656,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.68644,pressure,25.979,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.68568,pressure,23.74,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.68289,pressure,14.608,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.6869,relative density,0.67776,pressure,8.5244,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68695,pressure,79.796,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68683,pressure,64.778,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.6867,pressure,59.06,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68644,pressure,52.306,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68555,pressure,39.263,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68315,pressure,15.278,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68201,pressure,7.2731,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.68126,pressure,3.7536,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.6869,relative density,0.67776,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.7089,pressure,36.198,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.70876,pressure,33.289,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.70862,pressure,32.707,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.70835,pressure,31.65,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.7074,pressure,28.954,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.7039,pressure,17.667,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7089,relative density,0.69647,pressure,10.526,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.7089,pressure,95.491,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70876,pressure,77.261,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70862,pressure,70.804,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70835,pressure,64.482,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70726,pressure,47.429,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70444,pressure,17.839,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70296,pressure,8.6854,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.70203,pressure,4.0536,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7089,relative density,0.69647,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.73229,pressure,43.858,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.73215,pressure,40.987,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.732,pressure,40.474,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.73171,pressure,39.399,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.73012,pressure,34.844,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.72625,pressure,21.461,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7323,relative density,0.71989,pressure,13.935,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.73229,pressure,117.65,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.73215,pressure,97.313,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.732,pressure,90.739,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.73171,pressure,83.041,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.73027,pressure,57.695,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.72711,pressure,22.851,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.72554,pressure,10.965,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.7244,pressure,5.5573,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7323,relative density,0.71989,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75728,pressure,52.251,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75713,pressure,48.699,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75698,pressure,48.088,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75667,pressure,47.107,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75466,pressure,41.718,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.75038,pressure,26.06,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7573,relative density,0.74299,pressure,17.294,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75728,pressure,142.41,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75713,pressure,114.1,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75698,pressure,106.4,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75667,pressure,98.916,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75497,pressure,69.67,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.75129,pressure,27.472,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.74931,pressure,13.921,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.7481,pressure,7.0097,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7573,relative density,0.74299,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.78404,pressure,61.013,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.78387,pressure,57.596,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.78371,pressure,56.956,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.78337,pressure,55.705,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.78089,pressure,48.519,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.77549,pressure,30.377,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.7840,relative density,0.76585,pressure,21.194,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.78404,pressure,166.64,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.78387,pressure,139.05,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.78371,pressure,129,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.78337,pressure,122.11,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.78106,pressure,82.383,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.77679,pressure,31.954,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.77484,pressure,16.295,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.77338,pressure,8.0743,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.7840,relative density,0.76585,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.81276,pressure,71.491,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.81258,pressure,67.928,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.81241,pressure,67.273,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.81205,pressure,66.304,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.80867,pressure,56.66,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.80271,pressure,35.407,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8128,relative density,0.79205,pressure,25.555,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.81276,pressure,196.13,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.81258,pressure,163.55,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.81241,pressure,155.47,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.81205,pressure,144.84,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.80938,pressure,94.222,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.80446,pressure,38.718,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.80201,pressure,19.189,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.80028,pressure,8.9487,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8128,relative density,0.79205,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.84367,pressure,82.54,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.84348,pressure,80.071,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.84329,pressure,79.504,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.84291,pressure,78.457,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.83851,pressure,65.634,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.83191,pressure,40.979,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8437,relative density,0.81684,pressure,30.549,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.84367,pressure,229.5,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.84348,pressure,192.97,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.84329,pressure,184.06,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.8431,pressure,178.47,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.84291,pressure,172.02,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.83984,pressure,114.05,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.83397,pressure,43.332,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.83135,pressure,22.859,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.82911,pressure,10.727,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8437,relative density,0.81684,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.87702,pressure,96.102,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.8768,pressure,92.861,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.87659,pressure,92.016,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.87618,pressure,91.237,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.87081,pressure,75.849,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.86309,pressure,47.598,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.8770,relative density,0.85078,pressure,37.321,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.87702,pressure,267.93,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.8768,pressure,227.44,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.87659,pressure,215.93,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.87639,pressure,207.85,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.87618,pressure,203.56,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.87245,pressure,132.62,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.86592,pressure,52.95,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.86269,pressure,26.356,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.86008,pressure,12.322,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.8770,relative density,0.85078,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.91311,pressure,110.97,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.91288,pressure,107.74,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.91265,pressure,106.92,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.91221,pressure,105.93,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.90617,pressure,88.229,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.89694,pressure,55.156,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9131,relative density,0.87446,pressure,41.78,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.91311,pressure,308.32,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.91288,pressure,262.62,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.91265,pressure,250.57,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.91243,pressure,242.4,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.91221,pressure,235.73,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.90795,pressure,152.59,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.89999,pressure,58.873,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.89607,pressure,29.173,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.89347,pressure,14.422,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9131,relative density,0.87446,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.9523,pressure,127.17,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.95206,pressure,124.45,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.95181,pressure,124.21,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.95132,pressure,122.96,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.94404,pressure,101.44,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.93355,pressure,62.733,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9523,relative density,0.9153,pressure,48.746,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.9523,pressure,352.88,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.95206,pressure,297.77,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.95181,pressure,282.48,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.95157,pressure,275.59,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.95132,pressure,264.98,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.94645,pressure,174.54,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.93781,pressure,69.355,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.93308,pressure,33.289,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.9298,pressure,17.371,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9523,relative density,0.9153,pressure,0,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.995,pressure,145.98,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.99472,pressure,142.43,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.99446,pressure,142.33,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.99392,pressure,141.51,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.98492,pressure,115.71,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.973,pressure,72.827,MPa,vector vertex
+Fig. 13,c,Material 2 die wall unloading from 0.9950,relative density,0.9559,pressure,60.004,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.995,pressure,401.85,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.99472,pressure,343.59,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.99446,pressure,327.24,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.99419,pressure,314.54,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.99392,pressure,312.55,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.98808,pressure,200.77,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.97789,pressure,78.121,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.97275,pressure,39.132,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.96867,pressure,18.973,MPa,vector vertex
+Fig. 13,c,Material 2 punch unloading from 0.9950,relative density,0.9559,pressure,0.010964,MPa,vector vertex
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.6663,(rho_max-rho)/rho_max,0.0086,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.6869,(rho_max-rho)/rho_max,0.0100,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.7089,(rho_max-rho)/rho_max,0.0118,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.7323,(rho_max-rho)/rho_max,0.0129,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.7573,(rho_max-rho)/rho_max,0.0148,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.7840,(rho_max-rho)/rho_max,0.0169,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.8128,(rho_max-rho)/rho_max,0.0186,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.8437,(rho_max-rho)/rho_max,0.0201,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.8770,(rho_max-rho)/rho_max,0.0228,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.9131,(rho_max-rho)/rho_max,0.0254,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.9523,(rho_max-rho)/rho_max,0.0283,-,vector path interpolated
+Fig. 13,c,Material 2 recovery down to 1 % of peak pressure,rho_max,0.9950,(rho_max-rho)/rho_max,0.0310,-,vector path interpolated
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.99552,recovery,0.036371,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.95235,recovery,0.033883,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.91278,recovery,0.029115,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.87681,recovery,0.026213,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.84444,recovery,0.025384,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.81206,recovery,0.021652,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.78329,recovery,0.020823,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.75631,recovery,0.016884,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.73113,recovery,0.015226,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.70955,recovery,0.013568,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.68617,recovery,0.012116,-,vector symbol centre
+Fig. 14,a,Material 1 eps_H,rho_max in-die,0.66638,recovery,0.011702,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.99552,recovery,0.035334,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.95235,recovery,0.033054,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.91278,recovery,0.028701,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.87681,recovery,0.025384,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.84444,recovery,0.024762,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.81206,recovery,0.022067,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.78329,recovery,0.020823,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.75631,recovery,0.017299,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.73113,recovery,0.015226,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.70954,recovery,0.014397,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.68617,recovery,0.011909,-,vector symbol centre
+Fig. 14,a,Material 1 eps_rho,rho_max in-die,0.66638,recovery,0.012116,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.9955,recovery,0.045474,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.95233,recovery,0.040304,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.91277,recovery,0.044182,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.87679,recovery,0.030739,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.84442,recovery,0.032807,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.81205,recovery,0.026085,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.78327,recovery,0.023758,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.75629,recovery,0.018847,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.73111,recovery,0.017037,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.70953,recovery,0.01652,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.68615,recovery,0.013418,-,vector symbol centre
+Fig. 14,b,Material 2 eps_H,rho_max in-die,0.66636,recovery,0.012642,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.9955,recovery,0.04444,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.95233,recovery,0.039528,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.91277,recovery,0.043147,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.87679,recovery,0.029963,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.84442,recovery,0.032031,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.81205,recovery,0.025826,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.78327,recovery,0.023241,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.75629,recovery,0.018847,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.73111,recovery,0.016778,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.70953,recovery,0.017295,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.68615,recovery,0.013418,-,vector symbol centre
+Fig. 14,b,Material 2 eps_rho,rho_max in-die,0.66636,recovery,0.012383,-,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.99732,pressure,9.3595,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.95431,pressure,8.0278,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.91488,pressure,7.0545,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.87904,pressure,5.6204,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.84499,pressure,4.8008,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.81453,pressure,4.0838,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.78585,pressure,3.3667,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.75897,pressure,2.8032,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.73388,pressure,2.1886,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.71058,pressure,1.6252,MPa,vector symbol centre
+Fig. 15,a,Material 1 residual radial,rho_max in-die (symbol centre),0.66757,pressure,0.75446,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.99374,pressure,3.6228,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.95073,pressure,3.213,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.9113,pressure,2.9569,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.87546,pressure,2.4447,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.84141,pressure,2.1374,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.81094,pressure,1.8813,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.78227,pressure,1.6252,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.75539,pressure,1.4203,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.7303,pressure,1.113,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.707,pressure,0.8569,MPa,vector symbol centre
+Fig. 15,a,Material 1 ejection/mu,rho_max in-die (symbol centre),0.66399,pressure,0.39592,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.99731,pressure,59.368,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.9543,pressure,48.782,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.91487,pressure,41.952,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.87903,pressure,37.171,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.84498,pressure,30.683,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.81451,pressure,25.56,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.78584,pressure,21.122,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.75896,pressure,17.365,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.73387,pressure,13.95,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.71057,pressure,10.536,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.68906,pressure,8.4864,MPa,vector symbol centre
+Fig. 15,b,Material 2 residual radial,rho_max in-die (symbol centre),0.66756,pressure,6.0961,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.99372,pressure,23.17,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.95072,pressure,19.755,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.91129,pressure,17.707,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.87545,pressure,16.341,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.8414,pressure,13.95,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.81093,pressure,11.901,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.78226,pressure,10.194,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.75537,pressure,8.4864,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.73028,pressure,7.1205,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.70699,pressure,5.7548,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.68548,pressure,4.7301,MPa,vector symbol centre
+Fig. 15,b,Material 2 ejection/mu,rho_max in-die (symbol centre),0.66397,pressure,3.3642,MPa,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-1.5546,count,19.666,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-1.3404,count,191.08,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-1.0188,count,615.25,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-0.80449,count,938.55,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-0.48311,count,1104,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,-0.16155,count,908.58,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,0.052575,count,1431.6,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,0.37414,count,1431.6,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,0.58826,count,1578.2,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,0.90983,count,1527.8,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,1.2312,count,1578.2,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,1.4455,count,1527.8,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,1.7671,count,1479,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,1.9812,count,1431.6,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,2.3028,count,1217.1,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,2.6241,count,1104,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,2.8383,count,1034.6,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,3.1598,count,908.58,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,3.3741,count,824.17,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,3.6955,count,723.77,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,4.0169,count,635.57,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,4.2312,count,490.12,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,4.5528,count,416.66,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,4.7669,count,390.46,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,5.0885,count,321.31,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,5.4098,count,264.41,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,5.6241,count,191.08,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,5.9455,count,157.24,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,6.1598,count,133.68,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,6.4814,count,96.595,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,6.8028,count,84.828,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,7.0169,count,59.344,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,7.3385,count,53.831,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,7.5528,count,47.273,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,7.8741,count,33.07,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,8.1955,count,24.687,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,8.4098,count,21.679,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,8.7314,count,17.27,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,8.9455,count,10.27,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,9.2671,count,6.1077,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,9.4812,count,6.1077,-,vector symbol centre
+Fig. 16,a,after compaction rho 0.7323,contact force N,10.338,count,5.1922,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-1.4831,count,29.358,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-1.2688,count,276.12,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-0.9473,count,780.78,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-0.73308,count,1648.1,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-0.41171,count,2682.8,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,-0.090142,count,3367.8,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,0.12417,count,4227.6,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,0.44564,count,3367.8,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,0.65986,count,2514.1,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,0.98123,count,1816.8,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,1.3028,count,1116.1,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,1.5169,count,806.55,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,1.8384,count,464.32,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,2.0526,count,324.82,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,2.3742,count,169.62,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,2.6955,count,85.754,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,2.9099,count,46.261,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,3.2314,count,28.419,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,3.4455,count,11.079,-,vector symbol centre
+Fig. 16,a,after unloading rho 0.7323,contact force N,3.7669,count,5.977,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-1.6259,count,35.675,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-1.4116,count,227.23,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-1.0901,count,806.55,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-0.87589,count,1758.7,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-0.55452,count,2862.9,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-0.23295,count,4227.6,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,-0.018832,count,5663.1,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,0.30283,count,3155.9,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,0.51705,count,1938.8,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,0.83842,count,1191,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,1.1598,count,755.82,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,1.3741,count,394.71,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,1.6956,count,267.3,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,1.9098,count,139.59,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,2.2314,count,59.99,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,2.5527,count,41.966,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,2.767,count,16.901,-,vector symbol centre
+Fig. 16,a,after ejection rho 0.7323,contact force N,3.0885,count,5.081,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-2.0894,count,5.1922,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-1.7679,count,110,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-1.3394,count,595.59,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-1.0179,count,1257.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-0.58941,count,1178.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,-0.16088,count,908.58,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,0.16059,count,1341.6,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,0.58922,count,1479,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,0.91059,count,1578.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,1.3392,count,1578.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,1.6606,count,1578.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,2.0892,count,1578.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,2.4106,count,1578.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,2.8391,count,1431.6,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,3.1606,count,1385.9,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,3.5892,count,1257.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,3.9107,count,1140.5,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,4.3392,count,1034.6,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,4.6608,count,969.54,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,5.0892,count,879.54,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,5.4106,count,772.33,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,5.8393,count,678.27,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,6.1606,count,615.25,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,6.5892,count,459.29,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,6.9106,count,444.62,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,7.3391,count,365.88,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,7.6606,count,311.04,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,8.0892,count,282.15,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,8.4106,count,232.2,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,8.8392,count,191.08,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,9.2677,count,147.35,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,9.5892,count,121.26,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,10.018,count,96.595,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,10.339,count,76.954,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,10.768,count,57.444,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,11.089,count,47.273,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,11.518,count,27.214,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,11.839,count,26.345,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,12.268,count,20.316,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,12.589,count,17.27,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,13.018,count,6.1077,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,13.339,count,6.1077,-,vector symbol centre
+Fig. 16,b,after compaction rho 0.8437,contact force N,13.768,count,5.1922,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-2.018,count,24.957,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-1.6966,count,276.12,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-1.268,count,980.11,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-0.94653,count,2002.8,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-0.518,count,2957.4,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,-0.089376,count,3478.9,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,0.232,count,4227.6,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,0.66062,count,3367.8,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,0.982,count,2682.8,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,1.4106,count,2068.9,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,1.732,count,1401,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,2.1606,count,980.11,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,2.482,count,642.52,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,2.9106,count,382.09,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,3.2321,count,250.49,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,3.6606,count,130.81,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,3.982,count,59.99,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,4.4106,count,33.431,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,4.732,count,19.246,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,5.1606,count,13.033,-,vector symbol centre
+Fig. 16,b,after unloading rho 0.8437,contact force N,5.4821,count,7.031,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-2.1608,count,25.781,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-1.8394,count,234.73,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-1.4108,count,1045.9,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-1.0893,count,2355.9,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-0.66082,count,3593.8,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,-0.23219,count,4660.3,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,0.089185,count,5137.3,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,0.51781,count,3155.9,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,0.83919,count,2137.2,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,1.2677,count,1356.3,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,1.5892,count,806.55,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,2.0178,count,464.32,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,2.3392,count,285.24,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,2.7678,count,135.13,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,3.0893,count,64.016,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,3.5178,count,38.07,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,3.8392,count,21.916,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,4.2678,count,8.0065,-,vector symbol centre
+Fig. 16,b,after ejection rho 0.8437,contact force N,4.5892,count,7.031,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,-2.1958,count,24.687,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,-1.7673,count,321.31,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,-1.2315,count,1217.1,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,-0.80295,count,1479,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,-0.37443,count,908.58,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,0.16136,count,1257.2,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,0.58989,count,1431.6,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,1.0184,count,1527.8,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,1.5542,count,1630.3,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,1.9827,count,1578.2,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,2.4114,count,1578.2,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,2.947,count,1527.8,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,3.3757,count,1431.6,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,3.8043,count,1298.8,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,4.34,count,1298.8,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,4.7686,count,1257.2,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,5.1971,count,1140.5,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,5.7329,count,1001.5,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,6.1615,count,969.54,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,6.59,count,851.43,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,7.1258,count,797.83,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,7.5543,count,747.67,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,7.9827,count,656.55,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,8.5186,count,615.25,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,8.9471,count,558.14,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,9.3757,count,506.33,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,9.9114,count,430.42,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,10.34,count,365.88,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,10.768,count,331.92,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,11.304,count,301.11,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,11.733,count,239.86,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,12.161,count,197.38,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,12.697,count,184.97,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,13.126,count,167.8,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,13.554,count,121.26,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,14.09,count,93.508,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,14.519,count,90.52,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,14.947,count,61.302,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,15.483,count,48.834,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,15.911,count,26.345,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,16.34,count,22.395,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,16.876,count,18.429,-,vector symbol centre
+Fig. 16,c,after compaction rho 0.995,contact force N,17.304,count,14.212,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,-2.1243,count,122.58,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,-1.6959,count,889.11,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,-1.16,count,2068.9,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,-0.73155,count,2862.9,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,-0.30292,count,3260.1,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,0.23276,count,3835,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,0.66139,count,3593.8,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,1.0899,count,2957.4,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,1.6256,count,2433.7,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,2.0541,count,1876.8,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,2.4828,count,1401,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,3.0184,count,948.79,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,3.4471,count,642.52,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,3.8757,count,369.88,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,4.4113,count,227.23,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,4.84,count,135.13,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,5.2684,count,70.568,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,5.8043,count,47.789,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,6.2328,count,30.327,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,6.6614,count,15.838,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,7.1971,count,7.031,-,vector symbol centre
+Fig. 16,c,after unloading rho 0.995,contact force N,7.6257,count,5.977,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,-2.2671,count,114.87,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,-1.8387,count,889.11,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,-1.3028,count,2355.9,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,-0.87436,count,3712.5,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,-0.44574,count,4511.3,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,0.08995,count,5137.3,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,0.51848,count,3712.5,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,0.94701,count,2514.1,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,1.4829,count,1702.5,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,1.9113,count,1080.4,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,2.34,count,663.73,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,2.8756,count,358.06,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,3.3043,count,212.94,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,3.7329,count,122.58,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,4.2686,count,52.68,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,4.6971,count,32.363,-,vector symbol centre
+Fig. 16,c,after ejection rho 0.995,contact force N,5.1256,count,19.881,-,vector symbol centre
+Fig. 17,a,f_avg after compaction 0.7323,,,value,1.85,N,printed
+Fig. 17,a,f_avg after unloading 0.7323,,,value,0.24,N,printed
+Fig. 17,a,f_avg after ejection 0.7323,,,value,0.08,N,printed
+Fig. 17,b,Z_avg after compaction 0.7323,,,value,7.73,-,glyph outline hidden by clip
+Fig. 17,b,Z_avg after unloading 0.7323,,,value,7.65,-,printed
+Fig. 17,b,Z_avg after ejection 0.7323,,,value,7.59,-,printed
+Fig. 18,a,f_avg after compaction 0.9950,,,value,4.04,N,printed
+Fig. 18,a,f_avg after unloading 0.9950,,,value,0.7,N,printed
+Fig. 18,a,f_avg after ejection 0.9950,,,value,0.24,N,printed
+Fig. 18,b,Z_avg after compaction 0.9950,,,value,9.42,-,glyph outline hidden by clip
+Fig. 18,b,Z_avg after unloading 0.9950,,,value,9.3,-,printed
+Fig. 18,b,Z_avg after ejection 0.9950,,,value,9.2,-,printed
+Fig. 19,a,Material 1 peak,rho_max in-die,0.7089,A_b,0.41734,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.7089,A_b,0.40805,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.7089,A_b,0.40597,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.7323,A_b,0.46863,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.7323,A_b,0.45686,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.7323,A_b,0.45412,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.7573,A_b,0.5236,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.7573,A_b,0.50865,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.7573,A_b,0.5049,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.7841,A_b,0.5824,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.7841,A_b,0.56402,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.7841,A_b,0.55929,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.8128,A_b,0.64321,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.8128,A_b,0.62122,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.8128,A_b,0.61554,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.8437,A_b,0.70889,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.8437,A_b,0.68076,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.8437,A_b,0.67364,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.877,A_b,0.77792,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.877,A_b,0.74421,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.877,A_b,0.73569,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.9131,A_b,0.85172,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.9131,A_b,0.81163,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.9131,A_b,0.79978,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.9523,A_b,0.92911,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.9523,A_b,0.88047,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.9523,A_b,0.86572,-,vector vertex
+Fig. 19,a,Material 1 peak,rho_max in-die,0.995,A_b,1.0106,-,vector vertex
+Fig. 19,a,Material 1 after unloading (step 250),rho_max in-die,0.995,A_b,0.95101,-,vector vertex
+Fig. 19,a,Material 1 after ejection (step 310),rho_max in-die,0.995,A_b,0.93515,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.7089,A_b,0.40609,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.7089,A_b,0.39226,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.7089,A_b,0.38866,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.7323,A_b,0.45695,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.7323,A_b,0.43873,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.7323,A_b,0.43375,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.7573,A_b,0.51125,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.7573,A_b,0.48921,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.7573,A_b,0.48254,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.7841,A_b,0.56969,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.7841,A_b,0.54049,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.7841,A_b,0.53188,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.8128,A_b,0.63203,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.8128,A_b,0.59652,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.8128,A_b,0.58529,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.8437,A_b,0.69764,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.8437,A_b,0.65377,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.8437,A_b,0.64067,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.877,A_b,0.76806,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.877,A_b,0.71523,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.877,A_b,0.69729,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.9131,A_b,0.84218,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.9131,A_b,0.77834,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.9131,A_b,0.75768,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.9523,A_b,0.91927,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.9523,A_b,0.84226,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.9523,A_b,0.81789,-,vector vertex
+Fig. 19,c,Material 2 peak,rho_max in-die,0.995,A_b,1.0007,-,vector vertex
+Fig. 19,c,Material 2 after unloading (step 250),rho_max in-die,0.995,A_b,0.91041,-,vector vertex
+Fig. 19,c,Material 2 after ejection (step 310),rho_max in-die,0.995,A_b,0.87881,-,vector vertex
+Fig. 19,b,Material 1,rho_min in-die,0.65682,A_b,0.31854,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.67833,A_b,0.35952,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.69983,A_b,0.40635,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.72134,A_b,0.45318,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.74464,A_b,0.50586,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.76793,A_b,0.55855,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.79482,A_b,0.61709,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.82349,A_b,0.67562,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.85396,A_b,0.73416,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.88801,A_b,0.79855,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.92205,A_b,0.86295,-,vector symbol centre
+Fig. 19,b,Material 1,rho_min in-die,0.95969,A_b,0.93319,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.65861,A_b,0.30686,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.67833,A_b,0.34783,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.69625,A_b,0.38881,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.71955,A_b,0.43563,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.74284,A_b,0.48246,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.76614,A_b,0.52929,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.79123,A_b,0.58782,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.81632,A_b,0.6405,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.85037,A_b,0.69903,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.87367,A_b,0.75757,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.91489,A_b,0.8161,-,vector symbol centre
+Fig. 19,d,Material 2,rho_min in-die,0.95611,A_b,0.88048,-,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.6568,E,0.86941,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.67831,E,1.2498,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.69982,E,1.2791,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.72132,E,1.4401,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.74462,E,1.5717,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.76792,E,1.5425,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.7948,E,1.7327,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.82348,E,1.7912,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.85395,E,1.9814,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.888,E,2.0985,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.92205,E,1.9961,GPa,vector symbol centre
+Fig. 20,a,Material 1,rho_min in-die,0.95969,E,2.1424,GPa,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.65681,nu,0.21366,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.67831,nu,0.19609,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.69982,nu,0.2078,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.72132,nu,0.20292,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.74462,nu,0.20195,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.76792,nu,0.21463,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.7948,nu,0.20975,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.82347,nu,0.20292,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.85394,nu,0.20292,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.88799,nu,0.19317,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.92204,nu,0.20878,-,vector symbol centre
+Fig. 20,b,Material 1,rho_min in-die,0.95967,nu,0.20488,-,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.65859,E,4.8586,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.67831,E,5.1756,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.69623,E,4.9854,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.71953,E,6.6342,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.74283,E,6.8878,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.76613,E,7.3317,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.79122,E,7.7756,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.81631,E,7.2049,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.85036,E,8.8536,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.87366,E,7.1414,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.91488,E,8.5999,GPa,vector symbol centre
+Fig. 20,c,Material 2,rho_min in-die,0.95252,E,9.1707,GPa,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.6586,nu,0.25489,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.67831,nu,0.26952,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.69623,nu,0.27537,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.71953,nu,0.24903,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.74283,nu,0.25781,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.76612,nu,0.24513,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.79121,nu,0.25196,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.8163,nu,0.26952,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.85036,nu,0.24903,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.87365,nu,0.27732,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.91487,nu,0.26757,-,vector symbol centre
+Fig. 20,d,Material 2,rho_min in-die,0.9525,nu,0.25586,-,vector symbol centre

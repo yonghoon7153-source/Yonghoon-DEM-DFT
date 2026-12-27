@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 486편 · 생성 2026-12-27
+> digest 487편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -78,7 +78,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (113편)
+## 접촉역학 · 소성 (DEM 이론) (114편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -119,6 +119,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `german2014_coordination_number_powder_densification` | 분말 치밀화 동안 배위수 (닿은 이웃 수) 는 상대밀도의 제곱으로 오른다 — 문헌 113 쌍 (최소 안정 · 무작위 느슨 / 조밀 충전 · 완전 치밀 · 다이 · 냉간 등압 압분 · 고상 / 액상 소결 · DEM · 모의) 의 맞춤 N_C = 2 + 11f² (표준오차 1.0 ≈ 측정 오차 ±1) · 세 고정점 ≈3 (f | review + data compilation (113 literature pairs of mean coor | 2026-11-16 | 🖼 43 |
 | `giannis2021_stress_based_multicontact_dem` | 입자 응력텐서 trace 로 모든 접촉을 서로 묶은 non-binary DEM 접촉모델 (MC-stress) — Giannis (Granular Matter 2021) | DEM (contact-LAW theory, non-binary multi-contact) | 2026-08-25 | — |
 | `gonzalez2012_nonlocal_contact_confined_granular` | 비국소(nonlocal) 접촉 정식화 — 구속된 입상계에서 "접촉은 서로 독립"이라는 Hertz 가정을 깨다 — Gonzalez & Cuitiño (J. Mech. Phys. Solids 2012) | DEM 접촉이론 (해석적 비국소 탄성 contact formulation + 자체 FEM 검증 + Tatar | 2026-08-25 | — |
+| `gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction` | 결합이 있는 탄소성 구의 누름–뺌 접촉식 — 상태 변수 둘 (a_P · a_B) 로 뺄 때의 힘 끊김을 없애 DEM 탈압 접촉식 후보가 된다 · ⚠ 국소 접촉 · 마찰 없음 · 같은 크기 구 전제라 누름식은 상대밀도 0.8–0.85 가 어림 한계이고, 제하식은 겹침 1.1 % 까지만 유한요소와 견줬으며, 계산에 넣은 결합 | contact law (탄소성 구 · 멱법칙 굳음 · adhesive solid bridge · 누름–뺌)  | 2026-12-27 | 🖼 72 |
 | `greenwood1966_constriction_resistance_microcontact_cluster_real_area` | 미세접촉 군집의 협착 저항 = 평행 항 ρ/2Σa + 상호작용 항 (미세접촉의 수 · 크기가 아니라 군집의 크기 = Holm 반지름 α 로 정해지는 ≈ ρ/2α) — 정전기 대응 · 자기 저항 ρ/4a · 점 상호 저항 ρ/2πs · 연립방정식 (3) · 최소 발열 시행 전류 상한 (식 4) · '접촉끼리 독립' 은 군집 | theory + numerical (constriction resistance of a cluster of  | 2026-11-13 | 🖼 39 |
 | `haervig2017_jkr_adhesion_rolling_reduced_stiffness_dem` | 강성을 낮춘 접착 DEM 에서 JKR 접착을 다시 맞추는 규칙 — 분리 에너지 일정 ⇒ γ_mod = γ(E_mod/E)^{2/5} (부록 A: γ^{5/3}/E^{2/3} 불변) · 구름 저항은 (a/a₀)^{3/2} 만 바꿈 · 충돌 시간 ∝ (E/E_mod)^{2/5} · 대가 = 떼는 힘이 (E_mod/E)^{2/ | DEM theory (adhesive JKR contact · simplified JKR + Hertz sp | 2026-11-13 | 🖼 65 |
 | `hamasaki2022_single_parallel_contact_mwcnt_conductivity` | Electrical conductivity of a single parallel contact between carbon nanotubes — Hamasaki (Nanoscale 2022) · TEM 안에서 두 MWCNT 의 나란한 겹침 길이를 바꿔 가며 잰 접합 저항 — 짧은 겹침은 R ∝ 1/x (G ∝ 길이) · 계 | exp (in-situ TEM nanomanipulation · two-terminal I–V vs over | 2026-11-03 | 🖼 8 |
