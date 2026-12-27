@@ -6843,5 +6843,13 @@
   "pdfs": [
    "31._Elasticity__fracture_and_yielding_of_cold_compacted_metal_powders.pdf"
   ]
+ },
+ "athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation": {
+  "figures": 33,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "32._Sup_Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf"
+  ]
  }
 }

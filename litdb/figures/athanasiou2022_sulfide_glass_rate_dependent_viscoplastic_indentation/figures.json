@@ -1,0 +1,1001 @@
+{
+ "slug": "athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+  "32._Sup_Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Instrumented indentation in mineral oil for mechanical characterization. (A) 광유에 잠근 시료와 Berkovich 유체 셀 압자 (B) 시료 1 (Umicore) (C) 시료 2 (Materion) 의 하중–변위 곡선 · 삽도 = 꼭대기 확대",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    381.0,
+    375.0
+   ],
+   "w": 1817,
+   "h": 1529,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Vickers toughness indentation tests. (A) 하중 꼴 (B) 시료 1 의 균열 (9.8 N · 15 s) (C) 균열 길이 ↔ 유지 시간 · 하중 (점마다 세 번 평균) (D) c^1.5/P ↔ 하중",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    381.0,
+    491.0
+   ],
+   "w": 1817,
+   "h": 2173,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Nanoindentation experiments for extracting elastic modulus and time-dependent mechanical response. (A) 부하 속도 0.7 · 1.0 · 2.0 mN/s (B) 유지 20 s · 65 s 의 하중–변위 (C) 하중 · 변위의 시간 곡선과 모델 (20 s 에 맞춤 · 65 s 로 견줌)",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    381.0,
+    480.0
+   ],
+   "w": 1817,
+   "h": 2112,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Ashby plot showing the yield strength and elastic modulus for various types of electrolyte materials",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    381.0,
+    338.0
+   ],
+   "w": 1817,
+   "h": 1323,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Mechanical contact between lithium metal electrode and the sulfide glass electrolyte. (A) 모델 (B) Mises 응력 (C) 닿은 넓이 분율 ↔ 스택압/Y_Li",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    549.0,
+    473.0
+   ],
+   "w": 2750,
+   "h": 2073,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Viscoplastic effects on dendritic cracking of the sulfide glass electrolyte. (A) 균열 모델 (B) G_tip ↔ 압력 · 압력 속도 (C) 시간에 따른 G_tip",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    549.0,
+    501.0
+   ],
+   "w": 2750,
+   "h": 2229,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 16,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Finite element modeling of Berkovich indentation of the sulfide glass bulk sample. 원기둥의 1/6 모델 · 경계 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    100.0,
+    381.0,
+    448.0
+   ],
+   "w": 1817,
+   "h": 1934,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Metal transfer container used for transferring samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    95.0,
+    530.0,
+    412.0
+   ],
+   "w": 2579,
+   "h": 1762,
+   "dpi": 400,
+   "src": "32._Sup_Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Indentation measurements over time. 9.8 N · 15 s 유지 균열 길이 ↔ 기름에 담근 시간 (20 · 40 · 60 분)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    413.0,
+    530.0,
+    692.0
+   ],
+   "w": 2579,
+   "h": 1551,
+   "dpi": 400,
+   "src": "32._Sup_Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 7,
+   "file": "tab_1.png",
+   "caption": "Table 1. Sulfide properties — E 10 GPa · ν 0.30 · Y_SE 0.20 GPa · D 0.0008 (단위 안 적힘) · n 4",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    103.0,
+    381.0,
+    143.0
+   ],
+   "w": 1817,
+   "h": 223,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "recrop": "도구 크롭에 쪽 머리글이 섞이거나 캡션 끝이 잘리거나 여백이 어긋나 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 5,
+   "file": "eq_01_peirce_overstress.png",
+   "caption": "식 (1) — σ/Y_SE = (1 + ε̇ᵖ/D)^(1/n)",
+   "rotated_deg": 0,
+   "bbox": [
+    180.0,
+    668.0,
+    381.0,
+    702.0
+   ],
+   "w": 1117,
+   "h": 189,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 8,
+   "file": "eq_02_energy_balance.png",
+   "caption": "식 (2) — G_tip = G_global − G_plastic",
+   "rotated_deg": 0,
+   "bbox": [
+    170.0,
+    692.0,
+    381.0,
+    709.0
+   ],
+   "w": 1173,
+   "h": 95,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 14,
+   "file": "eq_03_anstis_kic.png",
+   "caption": "식 (3) — K_IC = k (E/H)^(1/2) (F/c^(3/2)) · k 0.016",
+   "rotated_deg": 0,
+   "bbox": [
+    170.0,
+    510.0,
+    381.0,
+    541.0
+   ],
+   "w": 1173,
+   "h": 173,
+   "dpi": 400,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p02_samples_no_hardness",
+   "kind": "text",
+   "label": "txt_p02_samples_no_hardness",
+   "page": 3,
+   "file": "txt_p02_samples_no_hardness.png",
+   "caption": "시료 둘의 공급사 · 활 모양 제하 곡선으로는 경도와 영률을 셈할 수 없다는 문장 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    238.0,
+    381.0,
+    420.0
+   ],
+   "w": 1359,
+   "h": 1078,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      55.0,
+      238.0,
+      381.0,
+      420.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      55.0,
+      430.0,
+      381.0,
+      504.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p02_vickers_crack_scatter",
+   "kind": "text",
+   "label": "txt_p02_vickers_crack_scatter",
+   "page": 3,
+   "file": "txt_p02_vickers_crack_scatter.png",
+   "caption": "균열 시험의 조건 · c^1.5/P 의 산포를 크리프의 표지로 드는 문장 · 광유 1 시간 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    514.0,
+    381.0,
+    731.0
+   ],
+   "w": 1359,
+   "h": 1079,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      55.0,
+      514.0,
+      381.0,
+      731.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      55.0,
+      395.0,
+      381.0,
+      434.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p03_rate_overlap_hold_recovery",
+   "kind": "text",
+   "label": "txt_p03_rate_overlap_hold_recovery",
+   "page": 4,
+   "file": "txt_p03_rate_overlap_hold_recovery.png",
+   "caption": "1.0 과 2.0 mN/s 가 겹친다는 말 · 유지 (b–c) 와 5 % 하중 유지 (d–e) 의 뜻 · small compared with (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    543.0,
+    381.0,
+    736.0
+   ],
+   "w": 1359,
+   "h": 1224,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      55.0,
+      543.0,
+      381.0,
+      736.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      55.0,
+      512.0,
+      381.0,
+      610.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p04_constitutive_law_fit",
+   "kind": "text",
+   "label": "txt_p04_constitutive_law_fit",
+   "page": 5,
+   "file": "txt_p04_constitutive_law_fit.png",
+   "caption": "Peirce 꼴 · J2 · Y_SE 는 정적 항복 · Table 1 은 Berkovich 자료에 맞춘 값 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    619.0,
+    381.0,
+    670.0
+   ],
+   "w": 1359,
+   "h": 555,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      55.0,
+      619.0,
+      381.0,
+      670.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      55.0,
+      703.0,
+      381.0,
+      730.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      55.0,
+      495.0,
+      381.0,
+      545.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p05_modulus_yield_vs_literature",
+   "kind": "text",
+   "label": "txt_p05_modulus_yield_vs_literature",
+   "page": 6,
+   "file": "txt_p05_modulus_yield_vs_literature.png",
+   "caption": "E 10 GPa · Y 200 MPa · 앞선 값보다 약 40 % 낮음 · 까닭은 가리기 어려움 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    554.0,
+    381.0,
+    736.0
+   ],
+   "w": 1359,
+   "h": 933,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      55.0,
+      554.0,
+      381.0,
+      736.0
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      55.0,
+      160.0,
+      381.0,
+      199.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_polycrystalline_creep_loads",
+   "kind": "text",
+   "label": "txt_p06_polycrystalline_creep_loads",
+   "page": 7,
+   "file": "txt_p06_polycrystalline_creep_loads.png",
+   "caption": "결정질의 항복이 한 자릿수 넘게 높다는 문장 (ref 36) (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    208.0,
+    381.0,
+    378.0
+   ],
+   "w": 1359,
+   "h": 709,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p06_li_contact_model",
+   "kind": "text",
+   "label": "txt_p06_li_contact_model",
+   "page": 7,
+   "file": "txt_p06_li_contact_model.png",
+   "caption": "Li 접촉 유한요소: 조건 전부와 5Y_Li (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    590.0,
+    381.0,
+    738.0
+   ],
+   "w": 1359,
+   "h": 1915,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      55.0,
+      590.0,
+      381.0,
+      738.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      55.0,
+      364.0,
+      381.0,
+      403.0
+     ]
+    },
+    {
+     "page": 15,
+     "bbox": [
+      55.0,
+      100.0,
+      381.0,
+      367.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p07_crack_model_assumptions",
+   "kind": "text",
+   "label": "txt_p07_crack_model_assumptions",
+   "page": 8,
+   "file": "txt_p07_crack_model_assumptions.png",
+   "caption": "균열에 찬 Li 의 고른 압력 · G_tip 의 뜻 · 정성 모델이라는 유보 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    580.0,
+    381.0,
+    690.0
+   ],
+   "w": 1359,
+   "h": 1505,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      55.0,
+      580.0,
+      381.0,
+      690.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      55.0,
+      710.0,
+      381.0,
+      738.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      55.0,
+      483.0,
+      381.0,
+      701.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p09_elastic_baseline_p2",
+   "kind": "text",
+   "label": "txt_p09_elastic_baseline_p2",
+   "page": 10,
+   "file": "txt_p09_elastic_baseline_p2.png",
+   "caption": "압력과 전류의 관계는 없음 · 탄성 기준은 p² 에 비례 · 빠르면 탄성에 다가간다 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    518.0,
+    381.0,
+    724.0
+   ],
+   "w": 1359,
+   "h": 983,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      55.0,
+      518.0,
+      381.0,
+      724.0
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      55.0,
+      100.0,
+      381.0,
+      127.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p10_model_neglects",
+   "kind": "text",
+   "label": "txt_p10_model_neglects",
+   "page": 11,
+   "file": "txt_p10_model_neglects.png",
+   "caption": "80 MPa · 균열이 나는 과정은 셈하지 않음 · 빠뜨린 요인 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    136.0,
+    381.0,
+    354.0
+   ],
+   "w": 1359,
+   "h": 909,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p10_elastic_much_greater_17",
+   "kind": "text",
+   "label": "txt_p10_elastic_much_greater_17",
+   "page": 11,
+   "file": "txt_p10_elastic_much_greater_17.png",
+   "caption": "8 MPa/s 에 ~7 J/m² ↔ 완전 탄성은 17 J/m² 보다 훨씬 큼 (≫ · 글자층에는 부호가 깨져 있음) (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    363.0,
+    381.0,
+    605.0
+   ],
+   "w": 1359,
+   "h": 1009,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p10_fracture_limit_relaxation",
+   "kind": "text",
+   "label": "txt_p10_fracture_limit_relaxation",
+   "page": 11,
+   "file": "txt_p10_fracture_limit_relaxation.png",
+   "caption": "파괴 한계와의 견줌 · 압력을 멈춘 뒤 G_tip 이 준다 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    614.0,
+    381.0,
+    738.0
+   ],
+   "w": 1359,
+   "h": 791,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      55.0,
+      614.0,
+      381.0,
+      738.0
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      55.0,
+      100.0,
+      381.0,
+      163.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p11_summary_kic_not_general",
+   "kind": "text",
+   "label": "txt_p11_summary_kic_not_general",
+   "page": 12,
+   "file": "txt_p11_summary_kic_not_general.png",
+   "caption": "시험 네 단계 · E 10 GPa · Y 0.2 GPa · K 0.25 는 일반 물성이 아니라는 유보 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    507.0,
+    381.0,
+    689.0
+   ],
+   "w": 1359,
+   "h": 759,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p12_outlook_no_contact_gain",
+   "kind": "text",
+   "label": "txt_p12_outlook_no_contact_gain",
+   "page": 13,
+   "file": "txt_p12_outlook_no_contact_gain.png",
+   "caption": "보통 스택압에서는 접촉을 좋게 하지 않을 것 · 조금 바뀌면 달라질 수 있음 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    100.0,
+    381.0,
+    306.0
+   ],
+   "w": 1359,
+   "h": 859,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p12_sample_preparation",
+   "kind": "text",
+   "label": "txt_p12_sample_preparation",
+   "page": 13,
+   "file": "txt_p12_sample_preparation.png",
+   "caption": "용융 급랭 · 7:3 · 900 °C · 지름 28 mm · 두께 2 mm · 2.02 g · 풀림 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    483.0,
+    381.0,
+    736.0
+   ],
+   "w": 1359,
+   "h": 1279,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      55.0,
+      483.0,
+      381.0,
+      736.0
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      55.0,
+      100.0,
+      381.0,
+      151.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p13_berkovich_conditions",
+   "kind": "text",
+   "label": "txt_p13_berkovich_conditions",
+   "page": 14,
+   "file": "txt_p13_berkovich_conditions.png",
+   "caption": "장치 · 광유 · 다섯 자리 · 최대 깊이 2 µm · 20 mN · 1 mN/s (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    160.0,
+    381.0,
+    342.0
+   ],
+   "w": 1359,
+   "h": 759,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p13_vickers_anstis",
+   "kind": "text",
+   "label": "txt_p13_vickers_anstis",
+   "page": 14,
+   "file": "txt_p13_vickers_anstis.png",
+   "caption": "Vickers 조건 · 유지 15–1000 s · 식 (3) 과 기호 · 앞서 잰 경도와 탄성계수 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    352.0,
+    381.0,
+    569.0
+   ],
+   "w": 1359,
+   "h": 905,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p13_creep_protocol",
+   "kind": "text",
+   "label": "txt_p13_creep_protocol",
+   "page": 14,
+   "file": "txt_p13_creep_protocol.png",
+   "caption": "유지 20 · 65 s · 1 mN/s (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    579.0,
+    381.0,
+    653.0
+   ],
+   "w": 1359,
+   "h": 309,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p14_crack_fem_conditions",
+   "kind": "text",
+   "label": "txt_p14_crack_fem_conditions",
+   "page": 15,
+   "file": "txt_p14_crack_fem_conditions.png",
+   "caption": "블록 30 × 20 µm · 균열 10 µm · 끝 반지름 0.1 µm · J 적분 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    375.0,
+    381.0,
+    570.0
+   ],
+   "w": 1359,
+   "h": 813,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인"
+  },
+  {
+   "key": "txt_p14_berkovich_fem_conditions",
+   "kind": "text",
+   "label": "txt_p14_berkovich_fem_conditions",
+   "page": 15,
+   "file": "txt_p14_berkovich_fem_conditions.png",
+   "caption": "원기둥 R 20 · H 10 µm · 1/6 대칭 · 마찰 없음 · 바닥 고정 · 하중 이력 (파일 이름의 쪽 = 인쇄 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    578.0,
+    381.0,
+    736.0
+   ],
+   "w": 1359,
+   "h": 978,
+   "dpi": 300,
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 쪽을 넘어 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 (문단은 처음과 끝) 확인",
+   "parts": [
+    {
+     "page": 15,
+     "bbox": [
+      55.0,
+      578.0,
+      381.0,
+      736.0
+     ]
+    },
+    {
+     "page": 16,
+     "bbox": [
+      55.0,
+      468.0,
+      381.0,
+      542.0
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "32._Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "32._Sup_Rate-dependent_deformation_of_amorphous_sulfide_glass_electrolytes_for_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
