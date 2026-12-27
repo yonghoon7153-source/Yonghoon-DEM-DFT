@@ -1,0 +1,234 @@
+# 판독: PDF 에 박힌 원 래스터에서 눈금 화소를 맞춰 읽음 (2026-12-27). 표식 중심 ±2 px = Bo ±3 % · FFC ±0.6 % (가린 것은 비고). 곡선은 검은 화소 무리의 가운데
+figure,series,x_name,x,y_name,y,note
+Fig. 15,as received · API (circle),Bo_g (SCD),4398,FFC,6.722,띠 오른쪽 경계에 걸침 (그 높이의 경계 4.2e3 ± 0.2e3)
+Fig. 15,as received · API (circle),Bo_g (SCD),1.164e+04,FFC,4.301,
+Fig. 15,as received · API (circle),Bo_g (SCD),1.731e+04,FFC,3.672,별에 가림 · ±3 %
+Fig. 15,as received · API (circle),Bo_g (SCD),2.986e+04,FFC,3.739,
+Fig. 15,as received · API (circle),Bo_g (SCD),2.239e+04,FFC,3.208,
+Fig. 15,as received · API (circle),Bo_g (SCD),1.139e+05,FFC,2.989,SSA>2 테 · 띠 경계 위
+Fig. 15,as received · API (circle),Bo_g (SCD),4.801e+04,FFC,2.658,
+Fig. 15,as received · API (circle),Bo_g (SCD),1.13e+05,FFC,2.068,
+Fig. 15,as received · API (circle),Bo_g (SCD),1.605e+05,FFC,1.183,
+Fig. 15,as received · API (circle),Bo_g (SCD),1.556e+05,FFC,1.394,마름모에 거의 가림 · 위치 ±5 px · 종류는 원으로 보임
+Fig. 15,as received · lactose (square),Bo_g (SCD),435.6,FFC,13.41,
+Fig. 15,as received · lactose (square),Bo_g (SCD),1927,FFC,6.632,
+Fig. 15,as received · lactose (square),Bo_g (SCD),1.871e+04,FFC,2.514,
+Fig. 15,as received · lactose (square),Bo_g (SCD),2.616e+04,FFC,2.429,
+Fig. 15,as received · lactose (square),Bo_g (SCD),3.356e+04,FFC,1.956,
+Fig. 15,as received · lactose (square),Bo_g (SCD),4.618e+04,FFC,1.903,SSA>2 테
+Fig. 15,as received · lactose (square),Bo_g (SCD),1.52e+05,FFC,1.524,SSA>2 테
+Fig. 15,as received · MCC (triangle),Bo_g (SCD),279.5,FFC,10.96,
+Fig. 15,as received · MCC (triangle),Bo_g (SCD),857.5,FFC,9.358,
+Fig. 15,as received · MCC (triangle),Bo_g (SCD),1942,FFC,7.204,
+Fig. 15,as received · MCC (triangle),Bo_g (SCD),3.544e+04,FFC,2.339,
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),1.705e+04,FFC,3.366,
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),8.215e+04,FFC,1.811,SSA>2 테
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),4.014e+04,FFC,1.606,SSA>2 테
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),6.317e+05,FFC,1.537,SSA>2 테 · 가장 오른쪽 가루
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),1.735e+05,FFC,1.403,SSA>2 테
+Fig. 15,as received · inhalation (diamond),Bo_g (SCD),1.157e+05,FFC,1.351,SSA>2 테
+Fig. 15,industrial API-A (star),Bo_g (SCD),2132,FFC,8.028,띠 안
+Fig. 15,industrial API-A (star),Bo_g (SCD),1126,FFC,6.096,띠 밖 (아래)
+Fig. 15,industrial API-A (star),Bo_g (SCD),1701,FFC,5.285,띠 밖 (아래)
+Fig. 15,industrial API-A (star),Bo_g (SCD),4006,FFC,4.976,띠 안
+Fig. 15,industrial API-A (star),Bo_g (SCD),4198,FFC,4.526,띠 안
+Fig. 15,industrial API-A (star),Bo_g (SCD),5776,FFC,4.301,띠 안
+Fig. 15,industrial API-A (star),Bo_g (SCD),3677,FFC,4.05,띠 밖 (아래)
+Fig. 15,industrial API-A (star),Bo_g (SCD),1.871e+04,FFC,3.819,띠 안
+Fig. 15,industrial API-A (star),Bo_g (SCD),3853,FFC,3.315,띠 밖 (아래) · 등급도 어긋남
+Fig. 15,industrial API-A (star),Bo_g (SCD),1.054e+05,FFC,1.889,띠 안
+Fig. 15,coated A200 · below band,Bo_g (SCD),120.5,FFC,5.978,테 있는지 모름 · 네모에 가림
+Fig. 15,coated A200 · below band,Bo_g (SCD),128.3,FFC,4.327,테 없음
+Fig. 15,coated A200 · below band,Bo_g (SCD),870.9,FFC,5.784,테 없음 · 일부 가림
+Fig. 15,coated A200 · below band,Bo_g (SCD),1227,FFC,5.978,테 없음 · 별에 가림
+Fig. 15,coated A200 · below band,Bo_g (SCD),130.3,FFC,5.932,SSA>2 테 · 네모
+Fig. 15,coated A200 · below band,Bo_g (SCD),158.8,FFC,5.801,SSA>2 테 · 마름모
+Fig. 15,coated A200 · below band,Bo_g (SCD),590.1,FFC,5.766,SSA>2 테 · 마름모
+Fig. 15,coated A200 · below band,Bo_g (SCD),844.2,FFC,4.718,SSA>2 테 · 네모
+Fig. 15,coated A200 · below band,Bo_g (SCD),708,FFC,3.888,SSA>2 테 · 원
+Fig. 15,coated A200 · below band,Bo_g (SCD),1045,FFC,3.672,SSA>2 테 · 마름모
+Fig. 15,coated A200 · below band,Bo_g (SCD),281.6,FFC,3.02,SSA>2 테 · 마름모 · 가림
+Fig. 15,coated R972P · below band,Bo_g (SCD),131.3,FFC,7.032,테 없음 · 원
+Fig. 15,coated R972P · below band,Bo_g (SCD),827.3,FFC,6.374,테 없음 · 원
+Fig. 15,coated R972P · below band,Bo_g (SCD),1100,FFC,5.128,테 없음 · 원
+Fig. 15,coated R972P · below band,Bo_g (SCD),169.8,FFC,6.358,SSA>2 테 · 마름모
+Fig. 15,coated R972P · below band,Bo_g (SCD),159.5,FFC,5.136,SSA>2 테 · 네모
+Fig. 15,coated R972P · below band,Bo_g (SCD),763,FFC,6.032,SSA>2 테 · 마름모 · 가림
+Fig. 15,coated R972P · below band,Bo_g (SCD),1130,FFC,4.718,SSA>2 테 · 네모
+Fig. 15,coated R972P · below band,Bo_g (SCD),926.9,FFC,4.465,SSA>2 테 · 원
+Fig. 15,coated R972P · below band,Bo_g (SCD),1144,FFC,3.298,SSA>2 테 · 마름모
+Fig. 15,coated R972P · below band,Bo_g (SCD),316.5,FFC,3.089,SSA>2 테 · 마름모
+Fig. 15,coated A200 · in band,Bo_g (SCD),652.9,FFC,15.03,
+Fig. 15,coated A200 · in band,Bo_g (SCD),8.95,FFC,13.88,
+Fig. 15,coated A200 · in band,Bo_g (SCD),29.23,FFC,13.63,
+Fig. 15,coated A200 · in band,Bo_g (SCD),50.8,FFC,12.07,
+Fig. 15,coated A200 · in band,Bo_g (SCD),50.4,FFC,11.03,
+Fig. 15,coated A200 · in band,Bo_g (SCD),34.69,FFC,10.18,
+Fig. 15,coated A200 · in band,Bo_g (SCD),60.29,FFC,9.054,
+Fig. 15,coated A200 · in band,Bo_g (SCD),0.1117,FFC,13.59,세모
+Fig. 15,coated A200 · in band,Bo_g (SCD),1.094e+04,FFC,3.208,SSA>2 테 · 마름모
+Fig. 15,coated R972P · in band,Bo_g (SCD),0.1456,FFC,14.98,세모
+Fig. 15,coated R972P · in band,Bo_g (SCD),69.9,FFC,13.43,네모
+Fig. 15,coated R972P · in band,Bo_g (SCD),1586,FFC,7.75,원
+Fig. 15,coated R972P · in band,Bo_g (SCD),1.12e+04,FFC,3.442,SSA>2 테 · 마름모
+Fig. 15,coated R972P · in band,Bo_g (SCD),7.902,FFC,15.03,원
+Fig. 15,coated R972P · in band,Bo_g (SCD),9.378,FFC,15.03,원
+Fig. 15,coated R972P · in band,Bo_g (SCD),1.886,FFC,15.03,네모
+Fig. 15,coated R972P · in band,Bo_g (SCD),0.2957,FFC,15.03,네모 · 겹침
+Fig. 15,coated R972P · in band,Bo_g (SCD),0.423,FFC,15.03,세모 · 겹침
+Fig. 15,coated R972P · in band,Bo_g (SCD),32.09,FFC,15.1,마름모
+Fig. 15,coated R972P · in band,Bo_g (SCD),36.91,FFC,14.56,원 · 겹침
+Fig. 15,coated R972P · in band,Bo_g (SCD),59.82,FFC,15.03,네모 · 겹침
+Fig. 15,coated R972P · in band,Bo_g (SCD),106.4,FFC,15.03,겹친 묶음 가운데
+Fig. 15,coated R972P · in band,Bo_g (SCD),164.6,FFC,15.03,원 · 겹침
+Fig. 15,dashed line,Bo_g (SCD),636,FFC,10,꺾이는 점 · 점선 화소 181 개 직선 맞춤
+Fig. 15,dashed line,Bo_g (SCD),7.67e+05,FFC,1,아래 끝 · 기울기 -0.324
+Fig. 15,band left edge,Bo_g (SCD),609,FFC,8.4,
+Fig. 15,band right edge,Bo_g (SCD),2120,FFC,8.4,
+Fig. 15,band left edge,Bo_g (SCD),1210,FFC,6.72,
+Fig. 15,band right edge,Bo_g (SCD),4240,FFC,6.72,
+Fig. 15,band left edge,Bo_g (SCD),2320,FFC,5.28,
+Fig. 15,band right edge,Bo_g (SCD),9880,FFC,5.28,
+Fig. 15,band left edge,Bo_g (SCD),4750,FFC,4.06,
+Fig. 15,band right edge,Bo_g (SCD),2.89e+04,FFC,4.06,
+Fig. 15,band left edge,Bo_g (SCD),8000,FFC,3.11,
+Fig. 15,band right edge,Bo_g (SCD),9.16e+04,FFC,3.11,
+Fig. 15,band left edge,Bo_g (SCD),1.07e+04,FFC,2.76,
+Fig. 15,band right edge,Bo_g (SCD),1.79e+05,FFC,2.76,
+Fig. 15,band left edge,Bo_g (SCD),1.31e+04,FFC,2.51,
+Fig. 15,band right edge,Bo_g (SCD),3.09e+05,FFC,2.51,
+Fig. 15,band left edge,Bo_g (SCD),1.99e+04,FFC,2.07,
+Fig. 15,band right edge,Bo_g (SCD),9.6e+05,FFC,2.07,오른쪽 틀에 닿음
+Fig. 2c,DMT 2piR*dg,D (um),1.05,F (uN),0.0827,
+Fig. 2c,DMT 2piR*dg,D (um),10.5,F (uN),0.824,
+Fig. 2c,DMT 2piR*dg,D (um),95,F (uN),7.44,
+Fig. 2c,JKR 1.5piR*dg,D (um),1.05,F (uN),0.062,
+Fig. 2c,JKR 1.5piR*dg,D (um),10.5,F (uN),0.62,
+Fig. 2c,JKR 1.5piR*dg,D (um),95,F (uN),5.59,
+Fig. 3b,total,d (nm),1.3,F_rough/F_smooth,0.288,D 10 um
+Fig. 3b,total,d (nm),3,F_rough/F_smooth,0.0877,D 10 um
+Fig. 3b,total,d (nm),5.3,F_rough/F_smooth,0.0358,D 10 um
+Fig. 3b,total,d (nm),10.5,F_rough/F_smooth,0.0121,D 10 um
+Fig. 3b,total,d (nm),20,F_rough/F_smooth,0.0069,D 10 um
+Fig. 3b,total,d (nm),23,F_rough/F_smooth,0.00682,D 10 um
+Fig. 3b,total,d (nm),30,F_rough/F_smooth,0.00736,D 10 um
+Fig. 3b,total,d (nm),60,F_rough/F_smooth,0.0122,D 10 um
+Fig. 3b,total,d (nm),130,F_rough/F_smooth,0.0256,D 10 um
+Fig. 3b,total,d (nm),250,F_rough/F_smooth,0.0489,D 10 um
+Fig. 3b,total,d (nm),3000,F_rough/F_smooth,0.461,D 10 um
+Fig. 3b,total,d (nm),9000,F_rough/F_smooth,0.95,D 10 um
+Fig. 3c,d_opt,D (um),1.5,d_opt (nm),11.7,
+Fig. 3c,d_opt,D (um),3,d_opt (nm),14.9,
+Fig. 3c,d_opt,D (um),5,d_opt (nm),17.8,
+Fig. 3c,d_opt,D (um),10.5,d_opt (nm),23,
+Fig. 3c,d_opt,D (um),15,d_opt (nm),26.2,
+Fig. 3c,d_opt,D (um),30,d_opt (nm),32.9,
+Fig. 3c,d_opt,D (um),50.5,d_opt (nm),39.3,
+Fig. 3c,d_opt,D (um),70,d_opt (nm),44,
+Fig. 3c,d_opt,D (um),90,d_opt (nm),47.9,
+Fig. 3c,d_opt,D (um),99,d_opt (nm),49.4,
+Fig. 4b,one asperity,theta (rad),0.05,F (nN),1.04,
+Fig. 4b,two asperities,theta (rad),0.05,F (nN),1.3,
+Fig. 4b,multi,theta (rad),0.02,F (nN),3.93,
+Fig. 4b,multi,theta (rad),0.08,F (nN),3.4,
+Fig. 7,Chen,SAC (%),0.05,F (nN),131,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),0.2,F (nN),2.89,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),0.35,F (nN),2.06,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),1.3,F (nN),1.82,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),12,F (nN),1.78,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),25,F (nN),1.78,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),40,F (nN),0.837,D 10 um · d 20 nm
+Fig. 7,Chen,SAC (%),85,F (nN),0.837,D 10 um · d 20 nm
+Fig. 8,20 um deterministic,SAC (%),0.03,F (nN),260,
+Fig. 8,20 um deterministic,SAC (%),0.1,F (nN),4.44,
+Fig. 8,20 um deterministic,SAC (%),0.35,F (nN),2.18,
+Fig. 8,20 um deterministic,SAC (%),4,F (nN),2,
+Fig. 8,20 um deterministic,SAC (%),25,F (nN),1.98,
+Fig. 8,20 um deterministic,SAC (%),45,F (nN),0.883,
+Fig. 8,40 um deterministic,SAC (%),0.02,F (nN),519,
+Fig. 8,40 um deterministic,SAC (%),0.1,F (nN),3.21,
+Fig. 8,40 um deterministic,SAC (%),0.35,F (nN),2.55,
+Fig. 8,40 um deterministic,SAC (%),4,F (nN),2.41,
+Fig. 8,40 um deterministic,SAC (%),25,F (nN),2.39,
+Fig. 8,40 um deterministic,SAC (%),45,F (nN),0.98,
+Fig. 8,20 um probabilistic,SAC (%),0.005,F (nN),260,
+Fig. 8,20 um probabilistic,SAC (%),0.03,F (nN),49.4,
+Fig. 8,20 um probabilistic,SAC (%),0.1,F (nN),1.56,
+Fig. 8,20 um probabilistic,SAC (%),0.35,F (nN),0.518,
+Fig. 8,20 um probabilistic,SAC (%),1.7,F (nN),0.319,
+Fig. 8,20 um probabilistic,SAC (%),45,F (nN),0.26,
+Fig. 8,40 um probabilistic,SAC (%),0.005,F (nN),519,
+Fig. 8,40 um probabilistic,SAC (%),0.03,F (nN),19.1,
+Fig. 8,40 um probabilistic,SAC (%),0.1,F (nN),0.525,
+Fig. 8,40 um probabilistic,SAC (%),0.35,F (nN),0.489,
+Fig. 8,40 um probabilistic,SAC (%),1.7,F (nN),0.273,
+Fig. 8,40 um probabilistic,SAC (%),45,F (nN),0.259,
+Fig. 9,smooth/modified,D (um),1.03,F ratio,0.968,
+Fig. 9,smooth/modified,D (um),3,F ratio,2.78,
+Fig. 9,smooth/modified,D (um),10,F ratio,9.16,
+Fig. 9,smooth/modified,D (um),30,F ratio,27.1,
+Fig. 9,smooth/modified,D (um),95,F ratio,82.1,
+Fig. 9,200 nm/modified,D (um),1.03,F ratio,8.53,
+Fig. 9,200 nm/modified,D (um),3,F ratio,9.54,
+Fig. 9,200 nm/modified,D (um),10,F ratio,9.74,
+Fig. 9,200 nm/modified,D (um),30,F ratio,9.71,
+Fig. 9,200 nm/modified,D (um),95,F ratio,9.29,
+Fig. 9,power law/modified,D (um),1.03,F ratio,4.73,
+Fig. 9,power law/modified,D (um),3,F ratio,9.13,
+Fig. 9,power law/modified,D (um),10,F ratio,19.1,
+Fig. 9,power law/modified,D (um),30,F ratio,36.7,
+Fig. 9,power law/modified,D (um),95,F ratio,70.9,
+Fig. 10b,Fc/Fnc=1000,D (um),1,d (nm),24,쪽 그림에서 읽음 ±5 %
+Fig. 10b,Fc/Fnc=1000,D (um),10,d (nm),51,쪽 그림에서 읽음 ±5 %
+Fig. 10b,Fc/Fnc=1000,D (um),100,d (nm),110,쪽 그림에서 읽음 ±5 %
+Fig. 10b,Fc/Fnc=1,D (um),1,d (nm),2.2,쪽 그림에서 읽음 ±5 %
+Fig. 10b,Fc/Fnc=1,D (um),10,d (nm),4.9,쪽 그림에서 읽음 ±5 %
+Fig. 10b,Fc/Fnc=1,D (um),100,d (nm),10.9,쪽 그림에서 읽음 ±5 %
+Fig. 12a,no aggregation,SAC (%),0.035,F (nN),525,D 20 um · porosity 0.5
+Fig. 12a,no aggregation,SAC (%),0.35,F (nN),3.45,D 20 um · porosity 0.5
+Fig. 12a,no aggregation,SAC (%),12,F (nN),3.35,D 20 um · porosity 0.5
+Fig. 12a,no aggregation,SAC (%),45,F (nN),1.63,D 20 um · porosity 0.5
+Fig. 12a,dag 40 nm,SAC (%),0.035,F (nN),525,D 20 um · porosity 0.5
+Fig. 12a,dag 40 nm,SAC (%),0.7,F (nN),6.36,D 20 um · porosity 0.5
+Fig. 12a,dag 40 nm,SAC (%),12,F (nN),6.36,D 20 um · porosity 0.5
+Fig. 12a,dag 40 nm,SAC (%),95,F (nN),3.17,D 20 um · porosity 0.5
+Fig. 12a,dag 80 nm,SAC (%),0.35,F (nN),525,D 20 um · porosity 0.5
+Fig. 12a,dag 80 nm,SAC (%),2.5,F (nN),12.6,D 20 um · porosity 0.5
+Fig. 12a,dag 80 nm,SAC (%),45,F (nN),12.6,D 20 um · porosity 0.5
+Fig. 12a,dag 80 nm,SAC (%),95,F (nN),6.29,D 20 um · porosity 0.5
+Fig. 12a,dag 120 nm,SAC (%),0.7,F (nN),525,D 20 um · porosity 0.5
+Fig. 12a,dag 120 nm,SAC (%),12,F (nN),18.9,D 20 um · porosity 0.5
+Fig. 12a,dag 120 nm,SAC (%),75,F (nN),18.8,D 20 um · porosity 0.5
+Fig. 12c,Df 2.0,Np,100,d_agg (nm),398,
+Fig. 12c,Df 2.0,Np,150,d_agg (nm),488,
+Fig. 12c,Df 2.0,Np,175,d_agg (nm),526,
+Fig. 12c,Df 2.0,Np,199,d_agg (nm),561,
+Fig. 12c,Df 2.5,Np,100,d_agg (nm),268,
+Fig. 12c,Df 2.5,Np,150,d_agg (nm),315,
+Fig. 12c,Df 2.5,Np,175,d_agg (nm),334,
+Fig. 12c,Df 2.5,Np,199,d_agg (nm),353,
+Fig. 12c,Df 2.8,Np,150,d_agg (nm),261,
+Fig. 12c,Df 2.8,Np,175,d_agg (nm),276,
+Fig. 12c,Df 2.8,Np,199,d_agg (nm),290,
+Fig. 12d,Df 2.0,Np,15,porosity,0.733,
+Fig. 12d,Df 2.0,Np,100,porosity,0.899,
+Fig. 12d,Df 2.0,Np,175,porosity,0.924,
+Fig. 12d,Df 2.5,Np,15,porosity,0.503,
+Fig. 12d,Df 2.5,Np,100,porosity,0.66,
+Fig. 12d,Df 2.5,Np,175,porosity,0.697,
+Fig. 12d,Df 2.8,Np,100,porosity,0.435,
+Fig. 12d,Df 2.8,Np,175,porosity,0.458,
+Fig. 14a,Df 2.0,SAC (%),25,F (nN),23.9,D 20 um
+Fig. 14a,Df 2.0,SAC (%),75,F (nN),12,D 20 um
+Fig. 14a,Df 2.5,SAC (%),25,F (nN),19.5,D 20 um
+Fig. 14a,Df 2.5,SAC (%),75,F (nN),19.5,D 20 um
+Fig. 14a,Df 2.8,SAC (%),25,F (nN),17.8,D 20 um
+Fig. 14a,Df 2.8,SAC (%),75,F (nN),17.8,D 20 um
+Fig. 14b,Df 2.0,SAC (%),25,F (nN),41.7,D 20 um
+Fig. 14b,Df 2.0,SAC (%),75,F (nN),20.7,D 20 um
+Fig. 14b,Df 2.5,SAC (%),25,F (nN),30,D 20 um
+Fig. 14b,Df 2.5,SAC (%),75,F (nN),30,D 20 um
+Fig. 14b,Df 2.8,SAC (%),25,F (nN),26.3,D 20 um
+Fig. 14b,Df 2.8,SAC (%),75,F (nN),26.3,D 20 um
+Fig. 14a,no aggregation,SAC (%),12,F (nN),3.36,D 20 um
+Fig. 14a,no aggregation,SAC (%),45,F (nN),1.57,D 20 um

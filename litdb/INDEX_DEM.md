@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 493편 · 생성 2026-12-27
+> digest 494편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -79,7 +79,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (114편)
+## 접촉역학 · 소성 (DEM 이론) (115편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -182,6 +182,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `thorntonyin1991_oblique_impact_elastic_spheres_adhesion` | 탄성 구 두 개의 비스듬한 충돌 — 접착 없으면 Hertz + Mindlin–Deresiewicz 증분 접선 법칙, 접착 (JKR) 이면 '벗겨진 뒤 미끄러진다' 는 새 미끄럼 기준 T = μ(P + 2Pc) — Thornton & Yin (Powder Technology 1991) | DEM (contact-LAW theory: Hertz normal + Mindlin-Deresiewicz  | 2026-11-12 | 🖼 90 |
 | `tian2017_contact_area_loss_assb_simulation` | 접촉 면적 손실 → 방전 용량 (1-D Newman 전기화학 · Li \| LiPON-like Li₃PO₄ 1500 nm \| LiCoO₂ 320 nm 박막 셀 · 접촉 인자 γ = A/A₀ 1 → 0.75 · 0.1–20 C) 과 압력 → 실접촉 면적 (Persson 다척도 탄성 접촉 · 무점착 · 박막 Li₃PO₄–LiC | continuum — 1-D Newman-type electrochemical FEM (Li / LiPON- | 2026-11-17 | 🖼 67 |
 | `tovar2026_cold_spray_cathode_composite_dem_plastic_elastic_bond` | 냉간분무(cold spray) 양극 복합분말 증착을 탄소성(elastoplastic) 결합구 DEM 으로 — NMC622 단일입자 충돌: 기판 항복응력이 주로 지배 (영률이 그다음) · 사선 충돌은 증착을 죽인다 · PVDF 최소량 문턱 · 입자만 한 크레이터만 돕는다 — Tovar et al. (Surf. Coat. T | DEM (elastoplastic bonded-sphere, single-particle impact) +  | 2026-11-02 | 🖼 55 |
+| `tripathi2027_contact_models_fine_powder_adhesion_bond_number_review` | 매끈한 구의 반데르발스 힘으로 셈한 본드 수와 전단 시험 흐름 지수 (FFC) 를 이은 리뷰 — 받은 그대로의 제약 가루 27 가지는 한 직선 (FFC 가 본드 수의 −0.32 제곱) 둘레에 모이지만, 1 µm 입자는 그 직선의 끝 바깥이다. 코팅한 가루는 자리를 읽은 44 점 가운데 21 점이 90 % 띠 아래로 빠진다 | review of particle contact models (Hertz, JKR, DMT, Maugis-D | 2026-12-27 | 🖼 67 |
 | `vanlew2015_modifying_youngs_modulus_distribution` | 단일 pebble 압쇄실험의 E 분포로 DEM 입자별 Young률을 수정 (Hertz 접촉) — Van Lew (Fusion Eng. Des. 2015) | DEM (Hertz 접촉 + 단일입자 압쇄실험 → 입자별 E) | 2026-08-25 | 🖼 5 |
 | `varkey2026_multicontact_elastoplastic_dem` | 응력기반 multi-contact 탄소성 모델로 SE separator·양극 압밀 DEM — Varkey (Adv. Powder Tech. 2026) | DEM | 2026-06-23 | — |
 | `vu2019_soft_grain_compression_beyond_jamming_dic` | 무른 입자 (초탄성 실리콘 · 탄소성 한천 하이드로겔) 의 2D 일축 단계 압축 실험 — 재밍점을 지나 공칭 충전율 (packing fraction) 1.34 까지, 대변형 DIC 로 입자 내부 오른쪽 Cauchy–Green 변형장 · 접촉 판정 (경계 0.5 mm 근접 + 변형 1 % · contact criterion | experiment 2D (초탄성 실리콘 원기둥 · 탄소성 (elastoplastic) 한천 1 % 하이드로 | 2026-11-10 | 🖼 28 |
