@@ -1,5 +1,7 @@
 # Nd₂O₃-doped LPSCl1.6 — **최종 종합 (FINAL capstone)**
 
+> ⚠ **12-28 표시 — 이 쪽에서 뒤집힌 것**: ① 1 절의 'Nd–X 는 약하고 이온성' · 'Nd = 이온 spectator' 는 6월 Nd–S ICOHP 에 기댄 말이다. 그 값은 PP 탓에 약 8 배 작게 나왔다 (`D-2026-09-24-nd-icohp-close` · `HZ-nd-icohp-june-nds-pp` · 6월 값은 인용하지 않는다). P–O · P–S 값은 이 판정에 안 걸린다. ② 0 · 6 · 7 절의 창 너비 (0.40 · 0.90 V) 는 인용하지 않는다. 산화 시작 전위가 낮아진다는 말만 남는다 (`cei.esw.nd_narrows_window` · `HZ-esw-reduction-limit-facet-convention`). ③ 산물 띠틈은 2026-09-13 에 고친 값으로 본다 (`db/properties/sei_products.json` · 절연 · 전도 구분은 그대로다).
+
 작성 2026-06-24. Nd₂O₃-도핑 Li₅.₄PS₄.₄Cl₁.₆(modelc) 연구의 **단일 종합 문서**. 이 문서 하나로 전체 스토리 파악 + 모든 근거 파일 연결. 상세 허브: `nd2o3_master_findings_2026_06_18.md`.
 
 - **DFT 조성 (main track, Nd→Li)**: **Li₄.₈Nd₀.₂PS₄.₁O₀.₃Cl₁.₆** = Li₄₈Nd₂P₁₀O₃S₄₁Cl₁₆ (120-atom, net charge 0, x=0.20 과도핑).

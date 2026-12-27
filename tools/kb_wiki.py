@@ -10,6 +10,7 @@ kb/SCHEMA.md (2026-08-11 채택) 의 기계 검사기. llm-wiki-kit 의 lint.py 
   python3 tools/kb_wiki.py new questions my_question  # RQ 카드 스캐폴드
   python3 tools/kb_wiki.py env           # **낡을 수 있는 환경 주장** 목록 + 검증 스크립트
   python3 tools/kb_wiki.py env --script > /tmp/chk.sh   # 서버에서 돌릴 검사 스크립트
+  python3 tools/kb_wiki.py guard         # 훅 전용: Bash 명령이 push 면 lint 를 먼저 돌리고, 오류가 있으면 그 명령을 막는다
 
 설계 결정 (kb/methodology/llm_wiki_adoption_2026_08_11.md):
   · frontmatter 는 **새 문서부터** — 있는 문서만 깊이 검사, 레거시 199개는 소급 없음.
@@ -17,7 +18,9 @@ kb/SCHEMA.md (2026-08-11 채택) 의 기계 검사기. llm-wiki-kit 의 lint.py 
   · explored 는 사람만 바꾼다 — lint 는 값 검증만 하고 강제하지 않는다.
 """
 import datetime
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -158,6 +161,54 @@ def pool47_scan(root=None, exempt_lines=None, exempt_files=None, exempt_dirs=Non
                 found.append((rel, i, line.strip()))
     stale = [(f, s) for f, s, _w in exempt_lines if (f, s) not in used]
     return found, stale
+
+
+# ── 지금 한 장 (사용자 2026-12-28 *'네 가지 권고대로'*) ──────────────────────────────
+#   kb/NOW.md 는 새 세션과 압축 뒤에 CLAUDE.md 의 불러오기 줄로 저절로 읽힌다 — 묵거나 길어지면 오히려 해롭다.
+NOW_REL = "kb/NOW.md"
+NOW_IMPORT = "@kb/NOW.md"
+NOW_LINES, NOW_CHARS, NOW_DAYS = 60, 6000, 2
+NOW_DATE = re.compile(r"최종 갱신[^\d\n]*(\d{4}-\d{2}-\d{2})")
+#: 주소처럼 보이는 글 — IP · 계정@기계 · 포트 · 기계 이름 · 토큰 (공개 저장소라 어디에도 안 쓴다)
+NOW_ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|[\w.-]+@[\w-]+(?:\.[\w-]+)+|\b(?:root|kgy|bml)@|\bssh\s+-p\b|"
+                         r"\b\w+server\w*|\bserver\d\w*|\bDESKTOP-\w+|\bgh[pousr]_\w{10,}|github_pat_\w+", re.I)
+
+
+def now_scan(root=None, today=None):
+    """지금 한 장의 (오류, 경고). ⛔ 못 하는 것: 적힌 상태가 사실인지는 모른다 — 길이 · 날짜 · 주소 · 경로만 본다."""
+    root = Path(root or REPO)
+    today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    p, err, warn = root / NOW_REL, [], []
+    if not p.is_file():
+        return [f"{NOW_REL} 없음 — 지금 상태 한 장 (새 세션이 저절로 읽는다)"], warn
+    t = p.read_text(encoding="utf-8", errors="replace")
+    n = len(t.rstrip("\n").split("\n"))
+    if n > NOW_LINES:
+        err.append(f"{NOW_REL}: {n} 줄 > {NOW_LINES} — 지난 일은 kb/open_items.md 의 접힌 기록으로 옮긴다")
+    if len(t) > NOW_CHARS:
+        err.append(f"{NOW_REL}: {len(t):,} 자 > {NOW_CHARS:,} — 자세한 것은 트랙 줄로 옮긴다")
+    for i, line in enumerate(t.split("\n"), 1):
+        if NOW_ADDRESS.search(line):
+            err.append(f"{NOW_REL}:{i}: 주소 · 계정 · 토큰처럼 보이는 글 — 공개 저장소다")
+    err += [f"{NOW_REL}: 깨진 경로 — {x}" for x in sorted(set(PATH_RE.findall(t))) if not (root / x).exists()]
+    m = NOW_DATE.search(t)
+    try:
+        age = (today - datetime.date.fromisoformat(m.group(1))).days if m else None
+    except ValueError:
+        age = None
+    if age is None:
+        err.append(f"{NOW_REL}: '최종 갱신 YYYY-MM-DD' 가 없다")
+    elif age > NOW_DAYS:
+        warn.append(f"{NOW_REL}: {age} 일 묵었다 — 지금 상태를 고치고 날짜를 바꾼다")
+    c = root / "CLAUDE.md"
+    fence, seen = False, False
+    for line in (c.read_text(encoding="utf-8", errors="replace").split("\n") if c.is_file() else []):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        seen |= not fence and line.strip() == NOW_IMPORT
+    if not seen:
+        err.append(f"CLAUDE.md 에 불러오기 줄 `{NOW_IMPORT}` 이 없다 (한 줄에 그것만 · 백틱이나 코드 상자 안이면 안 불러온다)")
+    return err, warn
 
 
 def parse_fm(text):
@@ -324,6 +375,11 @@ def cmd_lint():
         warnings += ["litdb 근거: " + x for x in _bw]
     except Exception as _e:                                      # noqa: BLE001
         errors.append("litdb 근거 검사 실패: %r" % _e)
+
+    # 지금 한 장 (사용자 2026-12-28) — 없음 · 길이 · 주소 · 불러오기 줄은 오류 · 이틀 넘게 묵으면 경고.
+    _ne, _nw = now_scan()
+    errors += _ne
+    warnings += _nw
 
     # litdb INDEX 커버리지 (경고 — litdb 는 자체 관리).
     # INDEX 가 여럿이다 (INDEX.md=DFT/전지 · INDEX_DEM.md=DEM …) — 전부 합쳐서 본다.
@@ -1185,15 +1241,108 @@ def selftest_pool47():
     return 0 if ok[0] else 1
 
 
+#: Bash 명령이 push 인가 — `git … push` (stash push · 글 속의 push 는 아니다) 나 push 스크립트
+PUSH_RE = re.compile(r"\bgit\b(?:\s+-{1,2}[\w-]+(?:[= ]\S+)?)*\s+push\b|\bpush\.sh\b")
+
+
+def cmd_guard(stdin=None, lint=None):
+    """push 직전 검사 (.claude/settings.json 의 PreToolUse 훅). 종료 코드 2 = 그 명령을 막고 까닭을 돌려준다.
+
+    ⛔ 못 하는 것: Claude 의 Bash 도구로 하는 push 만 본다 — 사용자의 셸 · 원격 기계의 올리는 줄은 안 지나간다.
+       작업 폴더를 검사하므로 커밋한 것과 다를 수 있다. 논문이 정말 우리 선택을 받치는지는 보지 않는다.
+    """
+    try:
+        cmd = (json.loads((stdin or sys.stdin).read()).get("tool_input") or {}).get("command") or ""
+    except (ValueError, AttributeError):
+        return 0
+    if not PUSH_RE.search(cmd):
+        return 0
+    p = subprocess.run(lint or [sys.executable, "-B", str(Path(__file__).resolve()), "lint"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=str(REPO))
+    if p.returncode == 0:
+        return 0
+    bad = [x.strip() for x in p.stdout.split("\n") if x.startswith(" ✗")] or p.stdout.strip().split("\n")[-5:]
+    print("⛔ push 를 막았다 — kb 검사에 오류가 있다. 고친 뒤 다시 push 한다 (python3 tools/kb_wiki.py lint):", *bad[:12], *(["… 외 %d 개" % (len(bad) - 12)] if len(bad) > 12 else []), sep="\n", file=sys.stderr)
+    return 2
+
+
+def selftest_now():
+    """now_scan — 멀쩡한 한 장은 지나가고 · 틀린 것은 하나씩 걸린다."""
+    import tempfile
+    ok = [True]
+
+    def chk(c, m):
+        print(("  ✓ " if c else "  ✗ ") + m)
+        ok[0] &= bool(c)
+
+    day = datetime.date(2026, 12, 28)
+    good, claude = "# 지금\n\n최종 갱신 2026-12-28\n\n- gabia: 도는 중\n", "# 지침\n\n@kb/NOW.md\n"
+
+    def go(now=good, cl=claude, today=day):
+        with tempfile.TemporaryDirectory() as td:
+            r = Path(td)
+            (r / "kb").mkdir()
+            if now is not None:
+                (r / NOW_REL).write_text(now, encoding="utf-8")
+            (r / "CLAUDE.md").write_text(cl, encoding="utf-8")
+            return now_scan(r, today)
+
+    chk(go() == ([], []), "멀쩡한 한 장")
+    chk(go(good + "- 줄\n" * 55) == ([], []) and "60" in go(good + "- 줄\n" * 56)[0][0], "60 줄까지는 지나가고 61 줄은 오류")
+    chk(len(go(good + "가" * NOW_CHARS)[0]) == 1, "음성: 줄은 짧아도 글자가 많으면 오류")
+    chk("없음" in go(None)[0][0], "음성: 파일이 없으면 오류")
+    chk(len(go(good.replace("2026-12-28", "어제"))[0]) == 1 and len(go(good.replace("2026-12-28", "2026-13-41"))[0]) == 1, "음성: 날짜가 없거나 틀리면 오류")
+    chk(go(today=day + datetime.timedelta(2)) == ([], []) and len(go(today=day + datetime.timedelta(3))[1]) == 1, "이틀까지는 지나가고 사흘이면 경고")
+    for bad in ("서버 192.0.2.7 로", "someone@host.example.org", "root@서버", "ssh -p 2222 어디", "gpuserver12 에서", "server07 에서", "DESKTOP-AB12", "ghp_0123456789abcd"):
+        chk(len(go(good + bad + "\n")[0]) == 1, "음성: 주소처럼 보이는 글: " + bad)
+    chk(go(good + "3.5 배 · 12-28 00:17:50 · 192.0.2.1 판 · @kb 줄\n")[0] == [f"{NOW_REL}:6: 주소 · 계정 · 토큰처럼 보이는 글 — 공개 저장소다"], "네 마디 숫자는 주소로 본다 (한계)")
+    chk(go(good + "3.5 배 · 12-28 00:17:50 · 7.4.1 판 · `kb/NOW.md`\n") == ([], []), "보통 숫자 · 시각 · 판 번호 · 있는 경로는 지나간다")
+    chk(go(good + "`kb/없는쪽.md` · `tools/none.py`\n")[0] == [f"{NOW_REL}: 깨진 경로 — kb/없는쪽.md", f"{NOW_REL}: 깨진 경로 — tools/none.py"], "음성: 없는 경로를 대면 오류")
+    for cl in ("# 지침\n", "`@kb/NOW.md`\n", "```\n@kb/NOW.md\n```\n", "여기 @kb/NOW.md\n"):
+        chk(len(go(cl=cl)[0]) == 1, "음성: 불러오기 줄이 아니다: " + cl.replace("\n", "⏎"))
+    print("now selftest %s" % ("PASS" if ok[0] else "FAIL"))
+    return 0 if ok[0] else 1
+
+
+def selftest_guard():
+    """push 만 잡고 · 오류가 있을 때만 막는지."""
+    import io
+    ok = [True]
+
+    def chk(c, m):
+        print(("  ✓ " if c else "  ✗ ") + m)
+        ok[0] &= bool(c)
+
+    def go(cmd, code):
+        err, old = io.StringIO(), sys.stderr
+        sys.stderr = err
+        try:
+            rc = cmd_guard(io.StringIO(cmd if cmd.startswith("{bad") else json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}})), [sys.executable, "-c", "print('=== kb lint ===\\n ✗ 빈 칸'); raise SystemExit(%d)" % code])
+        finally:
+            sys.stderr = old
+        return rc, err.getvalue()
+
+    for c in ("git push -u origin x", "cd a && git push", "git -C /tmp/x push origin HEAD:y", "git -c a.b=c --no-pager push", "set -o pipefail; bash $S/push.sh msg.txt | tail -n 3", "for i in 1 2; do git push origin z && break; done"):
+        rc, e = go(c, 1)
+        chk(rc == 2 and "빈 칸" in e and "막았다" in e, "오류가 있으면 막는다: " + c)
+        chk(go(c, 0) == (0, ""), "오류가 없으면 지나간다: " + c[:40])
+    for c in ("git stash push", "git status", "echo push", "git log --oneline", "python3 tools/kb_wiki.py lint", "git commit -m 'later'", "ls push_notes"):
+        chk(go(c, 1) == (0, ""), "음성: push 가 아니면 검사하지 않는다: " + c)
+    chk(go("{bad json", 1) == (0, ""), "음성: 훅이 준 글이 깨져 있으면 막지 않는다")
+    print("guard selftest %s" % ("PASS" if ok[0] else "FAIL"))
+    return 0 if ok[0] else 1
+
+
 def main():
     if "--selftest" in sys.argv:
-        return selftest_env() or selftest_reviews() or selftest_paths() or selftest_pool47()
+        return selftest_env() or selftest_reviews() or selftest_paths() or selftest_pool47() or selftest_now() or selftest_guard()
     if len(sys.argv) < 2 or sys.argv[1] not in ("lint", "index", "new", "env",
-                                                "reviews"):
+                                                "reviews", "guard"):
         print(__doc__)
         return 1
     if sys.argv[1] == "lint":
         return cmd_lint()
+    if sys.argv[1] == "guard":
+        return cmd_guard()
     if sys.argv[1] == "index":
         return cmd_index()
     if sys.argv[1] == "reviews":

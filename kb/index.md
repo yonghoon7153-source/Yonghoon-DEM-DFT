@@ -7,13 +7,14 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 682건)
+- 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · gabia 여섯 종 시작 (12-28 00:17) · 요오드 네 종은…
+- 2026-12-28 · `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다 · 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 …
 - 2026-12-27 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · 제안 — 사용자가 고른 것만 옮긴다 (의무 줄 둘은 넣었다)
 - 2026-12-27 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ⏩ 사슬 끝 (2026-12-27 10:04 · 이완 셋 · 전자구조…
 - 2026-12-27 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-27 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
 - 2026-12-27 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · gabia 다섯 종 끝 (12-25 13:40 · 17.1 시간 · …
 - 2026-12-27 · `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄 · ⏸ 쓰지 않는다 — 12-27 에 gabia · kgy 로 옮겼다 (…
-- 2026-12-27 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · 줄 준비됨 (사용자가 붙인다) · ibb 줄은 붙이지 않는다 · 원장…
 - 2026-12-24 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
@@ -26,7 +27,6 @@
 - 2026-12-24 · `kb/reviews/codex_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — Codex GZ 회신 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류) · P0 다섯 (한 접촉에 어긋남이 고루 들지 않는다 · 자리마다 고른 간격 · 나누는 기준 · 평균 에너지와 파손 강도 · δ 와 빠진 자리) · P1 다섯 · P2 둘 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 15 파…
 - 2026-12-24 · `kb/projects/agc_li_diffusion_track_2026_12_23.md` — Ag–C 리튬 확산 (태영) — 리튬이 든 탄소와 Li–Ag 합금 곁에서 Li 가 움직이는 길 (2026-12-23 개설) · 계획 · 카드 초안 (proposed) · 반박 GY: 두 회신 다 …
 - 2026-12-24 · `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트) · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …
-- 2026-12-24 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -837,7 +837,7 @@
 - `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구  (2026-12-27 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …)
 - `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄  (2026-12-27 · gabia 다섯 종 끝 (12-25 13:40 · 17.1 시간 · …)
 - `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄  (2026-12-27 · ⏸ 쓰지 않는다 — 12-27 에 gabia · kgy 로 옮겼다 (…)
-- `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-27 · 줄 준비됨 (사용자가 붙인다) · ibb 줄은 붙이지 않는다 · 원장…)
+- `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · gabia 여섯 종 시작 (12-28 00:17) · 요오드 네 종은…)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)
@@ -862,7 +862,7 @@
 - `kb/syntheses/nd_doping_two_axis_verdict.md` — Nd₂O₃ 도핑 — 열역학 창과 전자구조가 **같은 방향으로** 진다  (2026-08-12 · 진행)
 - `kb/syntheses/sdcp_eads_revision_defense_2026_08_23.md` — SDCP E_ads — 리비전 방어 카드 (원고 v5, SI 미기재분)  (2026-09-14 · 확정 — 2026-08-23 사용자 결정: 이 두 항목은 SI 에 넣…)
 - `kb/syntheses/why_so3h_not_deprotonated_2026_08_29.md` — 왜 SO₃H 만 계산했나 — 원고에 그대로 쓸 근거 5  (2026-08-29 · 초안 — 1저자·공저자 확인 대기 (2026-08-29 all-sto…)
-- `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다  (2026-08-13 · 방어 중 — Li₃Nd c→c NEB **완료·인용 가능** (0.2…)
+- `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다  (2026-12-28 · 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 …)
 
 ## platforms/ (3)
 - `kb/platforms/literature_db_tools.md` — Literature DB 자동화 도구
@@ -954,4 +954,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 920개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 956개 (정본 목록: litdb/INDEX.md)

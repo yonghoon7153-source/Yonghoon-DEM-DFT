@@ -1,5 +1,7 @@
 # B₂O₃-doped 챔피언의 anode 계면 안정성 — Li-metal에선 **악화**, Li-In에선 **완화**
 
+> ⛔ **12-28 표시 — 이 쪽의 반응식은 인용하지 않는다**: 방향이 뒤집혀 있다. 0 V 는 전해질이 Li 를 받는 쪽인데 식은 Li 를 내놓고 Li₂S 대신 원소 S 를 남긴다 (`HZ-anode-b2o3-reaction-direction` · 다시 계산하는 조건은 그 항목의 fix). 산물 이름과 최소 띠틈은 이 금지 밖이지만 조건이 붙고, MP 판이 적혀 있지 않다 (`HZ-anode-b2o3-mp-unversioned`).
+
 **날짜** 2026-06-30 · **계기** 외부 peer-review #1(결정적 미계산) · **방법** open-Li 환원 profile (`get_element_profile`, esw와 동일 기구)
 **도구** `tools/oxidation/anode_interface_stability.py` · **데이터** `db/properties/anode_interface_b2o3.json` · **그림** `docs/figures/oxidation/b2o3_anode_interface.png`
 

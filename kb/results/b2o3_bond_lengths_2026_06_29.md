@@ -1,5 +1,7 @@
 # B₂O₃-doped LPSCl1.6 챔피언의 결합길이 분석 (+ 4a/4d Cl 부분별 Li–Cl)
 
+> ⛔ **12-28 표시 — 'MD 에서 더 잘 전도한다' 는 두 곳 (2 · 3 절) 은 뒤집혔다**: B₂O₃ 계의 MD 수송값은 축 전체를 닫았고 대신 쓸 값이 없다 (`D-2026-09-07-b2o3-md-closure-retrospective` · `HZ-b2o3-md-ea` · `HZ-singleseed-sigma-1p33x`). 결합길이 표는 그대로다. 다만 여기 잰 구조는 O 가 P 에 붙은 배치이고, 11월 DFT 는 O 가 B 에 붙은 배치를 더 낮게 봤다 (`db/properties/b2o3_bo_placement_stage1_runlog_2026_11_09.json` 의 9단계_판독_2026_11_20).
+
 **날짜** 2026-06-29 · **구조** `db/structures/b2o3_relaxV0.cif` (DFT V₀ 고정셀 relax, 128 atom Li₅₈P₈S₄₁Cl₁₆B₂O₃)
 **데이터** `db/properties/b2o3_bond_lengths.json`(핵심), `db/properties/b2o3_bond_lengths_full.json`(전체) · **그림** `docs/figures/cascade/b2o3_licl_distribution.png`
 **도구** `tools/comp1_v3/b2o3_all_bond_lengths.py` · **방법** pure-numpy 최근접쌍 거리 통계(정확 triclinic minimum-image, 격자병진 −1..1 탐색). Cl 4a/4d 분류 = 각 Cl의 Li 배위수 Z(≤3.4 Å) ≥5→4a(8면체), <5→4d(반자리 anti-site).

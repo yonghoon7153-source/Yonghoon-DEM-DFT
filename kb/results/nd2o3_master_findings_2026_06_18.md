@@ -1,5 +1,7 @@
 # Nd₂O₃-LPSCl1.6 — 종합 결과 + 메커니즘 (master findings, 문헌 매핑)
 
+> ⚠ **12-28 표시 — 이 쪽에서 뒤집힌 것**: ① 2b · 2d 절의 'Nd 는 약하고 이온성' · 'Nd 결합 효과 = 없음' 은 6월 Nd–S ICOHP 에 기댄 말이다. 그 값은 PP 탓에 약 8 배 작게 나왔다 (`D-2026-09-24-nd-icohp-close` · `HZ-nd-icohp-june-nds-pp` · 6월 값은 인용하지 않는다). P–O · P–S 값은 이 판정에 안 걸린다. ② 2 · 3 절의 창 너비 (0.40 · 0.90 V) 는 인용하지 않는다. 산화 시작 전위가 낮아진다는 말만 남는다 (`cei.esw.nd_narrows_window` · `HZ-esw-reduction-limit-facet-convention`). ③ 산물 띠틈은 2026-09-13 에 고친 값으로 본다 (`db/properties/sei_products.json` · 절연 · 전도 구분은 그대로다).
+
 작성 2026-06-18. 대상: Nd₂O₃-doped Li₅.₄PS₄.₄Cl₁.₆ (modelc). 실험 deck(Nd2O3Cl1.6_DFT.pdf) + 우리 DFT 종합.
 조성: Li₅.₄₊₂ₓP₁₋ₓNdₓS₄.₄₋₁.₅ₓO₁.₅ₓCl₁.₆ — **실험 최적 x=0.02** (Li₅.₄₄P₀.₉₈Nd₀.₀₂S₄.₃₇O₀.₀₃Cl₁.₆). **DFT는 x=0.2**(과도핑 영역, 효과 증폭용).
 

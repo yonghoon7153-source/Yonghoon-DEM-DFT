@@ -4,7 +4,7 @@
  "record_kind": "closure",
  "id": "b2o3-site-dft-closed-2026-12-24",
  "date": "2026-12-24",
- "status": "제안 — 사용자 비준 대기 (결정 D-2026-12-24-b2o3-site-dft-closed)",
+ "status": "closed — 사용자 (1저자 = 사용자) 승인 2026-12-28 · 결정 D-2026-12-24-b2o3-site-dft-closed (active) · 마감 내용은 12-24 제안 그대로다",
  "decision": "D-2026-12-24-b2o3-site-dft-closed",
  "citable": false,
  "results_seen": true,
@@ -76,6 +76,12 @@
    "at": "2026-12-24",
    "state": "proposed",
    "by": "claude"
+  },
+  {
+   "at": "2026-12-28",
+   "state": "closed",
+   "by": "사용자",
+   "note": "승인 — 본 세션의 질문 네 가지 ('① B₂O₃의 B 자리 비교를 '못 가른다'로 닫기 …') 에 '네 가지 권고대로' (00:23 KST) · 물음 앞에 닫는 까닭과 표를 함께 보였다"
   }
  ]
 }

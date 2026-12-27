@@ -17,15 +17,17 @@
 | 묻는 것 | 정본 |
 |---|---|
 | **근거** — 왜 이 값 · 방법인가 | `kb/methodology/method_literature_basis.md` (원장 `db/governance/method_basis.json` · 근거 없는 줄이 맨 위에 모여 있다) |
-| **지금 상태** — 뭘 이어서 하나 | `kb/open_items.md` 의 **⏭ 절**(머리에 최종 갱신일). 통째로 읽지 말고 grep |
+| **지금 상태** — 뭘 이어서 하나 | **`kb/NOW.md` 한 장** (아래 한 줄이 저절로 불러온다). 트랙마다 자세한 것은 `kb/open_items.md` 의 ⏭ 절 — 통째로 읽지 말고 grep |
 | **판정** — 결정됐나 | `db/governance/decisions.json` (`decision_state: active` 만 유효. proposed 는 아직 아니다) |
 | **값** — 숫자가 뭔가 | `db/properties/canonical_registry.json` (값·status·`comparison_group`·`prohibitions`) |
 | **금지** — 인용해도 되나 | `db/properties/citation_hazards.json` (BLOCKED / HOLD / CONDITIONAL / SUPERSEDED) |
 | **리뷰** — 회신 어디 있나 | `kb/reviews/INDEX.md` (회신 letter A→BI, prompt/reply 짝) · 반박은 Codex · agy 두 곳 (§반박 두 곳 규칙) |
 | **화면** — 남이 보는 표면 | `webapp/` (아래 §화면 규율) |
 
-- 원격 기계가 지금 뭘 돌리는지는 **최신 런북**: `kb/projects/restart_runbook_2026_09_07.md`.
-- 세션을 닫을 때 **`kb/open_items.md` ⏭ 절을 갱신한다** — 지금까지 아무도 안 시켜서 8일 낡았었다.
+@kb/NOW.md
+
+- 도는 계산 · 기다리는 답 · 다음 차례가 바뀔 때마다, 그리고 세션을 닫을 때 **`kb/NOW.md` 를 고친다** (60 줄 아래 · 이틀 넘게 묵으면 lint 가 경고한다). 트랙의 자세한 기록은 `kb/open_items.md` ⏭ 절의 그 트랙 줄에 적는다.
+- Claude 가 push 하기 직전에 kb 검사가 저절로 돈다 (`.claude/settings.json` → `tools/kb_wiki.py guard`). 오류가 있으면 막힌다 — 고치고 다시 한다 (사용자 2026-12-28).
 
 ## 소통
 - 한국어 대화체 **존댓말 (해요체)** 로 답한다 (사용자 2026-12-08 *'얌마 존댓말해'* — 반말로 답했다가 들음). 문어체/번역체("-했다") 금지. 짧고 구체적으로.

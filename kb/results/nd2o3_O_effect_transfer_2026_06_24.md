@@ -1,5 +1,7 @@
 # Nd₂O₃-LPSCl1.6 — **O 효과 중심** 정리 (transfer용)
 
+> ⚠ **12-28 표시 — 이 쪽에서 뒤집힌 것**: ① 첫 줄의 'Nd 는 이온 spectator' 는 6월 Nd–S ICOHP 에 기댄 말이다. 그 값은 PP 탓에 약 8 배 작게 나왔다 (`D-2026-09-24-nd-icohp-close` · `HZ-nd-icohp-june-nds-pp` · 6월 값은 인용하지 않는다). P–O · P–S 값은 이 판정에 안 걸린다. 'Nd 효과는 작다' 를 결합 세기로 말하지 않는다. ② 3a 표의 산물 띠틈은 2026-09-13 에 고친 값으로 본다 (`db/properties/sei_products.json` · 절연 · 전도 구분은 그대로다).
+
 작성 2026-06-24. **Nd 효과는 작다**(이온 spectator·갭 좁힘=단점) → 이 문서는 **이점의 주역인 O**만 추려 transfer용으로 재정리: ① O가 한 일(설명) + ② 근거 figure + ③ MP 결과.
 - 전체 종합/Nd 판정: `kb/results/nd2o3_master_findings_2026_06_18.md`, Nd-vs-O 분리설계: `kb/methodology/nd_vs_O_isolation_campaign_2026_06_18.md`.
 - 조성 Li₅.₄₊₂ₓP₁₋ₓNdₓS₄.₄₋₁.₅ₓO₁.₅ₓCl₁.₆ (실험 x=0.02 / DFT x=0.2 과도핑).

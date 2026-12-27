@@ -1,9 +1,9 @@
 ---
 title: Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다
 date: 2026-08-11
-updated: 2026-08-13
+updated: 2026-12-28
 tags: [sei, li3nd, xu2026, argyrodite, nd, rebuttal]
-status: 방어 중 — Li₃Nd c→c NEB **완료·인용 가능** (0.229 eV, CI, db 등록 2026-08-16) · 셀 수렴 미완(cc333 끝점만)
+status: 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 (10-26 결정 · 옛 '인용 가능' 은 뒤집힘)
 confidence: medium
 verificationStatus: verified
 verifiedAt: 2026-08-11
@@ -15,6 +15,8 @@ claimType: interpretive
 evidenceScope: multi-source-mixed
 targetVenue: Paper#2 SEI 절 + 공동연구 회신 (docs/collab/sei_reply_draft_2026_08_11.md)
 ---
+
+> ⛔ **12-28 표시 — 4 절의 '인용 가능' 은 뒤집혔다**: Li₃Nd 의 이동 장벽은 셀 크기에 수렴한 값이 아니다. SI 에 정해 둔 문장 그대로만 쓴다 (`D-2026-10-26-li3nd-neb-si-conditional` · `HZ-li3nd-neb-si-conditional`). 4 절의 `citable: true` 와 '인용 문안' 은 쓰지 않는다. 안정한 Li–Nd 합금 상이 없다는 논지 (Argument 1 – 3) 는 이 판정에 안 걸린다.
 
 ## Thesis
 

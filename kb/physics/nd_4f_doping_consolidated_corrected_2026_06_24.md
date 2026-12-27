@@ -1,5 +1,7 @@
 # Nd / 란탄족 4f 도핑 — 통합·교정 노트 (March 개념노트 + June DFT/MP 결합)
 
+> ⚠ **12-28 표시 — 이 쪽에서 뒤집힌 것**: ① 'Nd 는 결합이 약하고 이온성' (C4 · 5-2) 은 6월 Nd–S ICOHP 에 기댄 말이다. 그 값은 PP 탓에 약 8 배 작게 나왔다 (`D-2026-09-24-nd-icohp-close` · `HZ-nd-icohp-june-nds-pp` · 6월 값은 인용하지 않는다). P–O · P–S 값은 이 판정에 안 걸린다. ② 3 절 4 번의 '산화창↑' 은 계산과 맞지 않는다. Nd₂O₃ 를 넣은 조성은 산화 시작 전위가 낮아진다 (`cei.esw.nd_narrows_window`). ③ 산물 띠틈은 2026-09-13 에 고친 값으로 본다 (`db/properties/sei_products.json` · 절연 · 전도 구분은 그대로다). 4f 물리 절은 그대로다.
+
 > 작성 2026-06-24. **통합 대상**: `260318_Nd_4f_국소화_문제와_DFT_Band_Gap_한계`, `260320_란탄족_4f_Ce_Nd_도핑_COHP_ELF_EXAFS`(사용자 제공 개념노트).
 > **결합 대상(June 실측/계산)**: `kb/results/nd2o3_master_findings_2026_06_18.md`, `kb/results/nd2o3_O_effect_transfer_2026_06_24.md`, `kb/methodology/nd_vs_O_isolation_campaign_2026_06_18.md`, `db/properties/{electronic,nd_icohp}.json`, MP(`tools/oxidation/{oxophilicity_descriptor,sei_product_gaps}.py`).
 > **목적**: March 노트의 4f 물리는 대체로 옳음 → **그대로 유지(§2)** + **틀리거나 outdated된 부분 교정(§1)** + **MP/June 데이터·figure와 결합(§5)**.

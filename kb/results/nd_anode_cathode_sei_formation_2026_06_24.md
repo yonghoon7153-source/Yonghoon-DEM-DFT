@@ -1,5 +1,7 @@
 # 음극향·양극향 SEI 이점 — **formation energy로 본 산물 선택** (Nd₂O₃-LPSCl1.6)
 
+> ⚠ **12-28 표시 — 이 쪽에서 뒤집힌 것**: ① 3b 절의 창 너비 (0.40 · 0.90 V) 는 인용하지 않는다. 산화 시작 전위가 낮아진다는 말만 남는다 (`cei.esw.nd_narrows_window` · `HZ-esw-reduction-limit-facet-convention`). ② 산물 띠틈은 2026-09-13 에 고친 값으로 본다 (`db/properties/sei_products.json` · 절연 · 전도 구분은 그대로다).
+
 작성 2026-06-24. SEI 산물 band gap(MP)을 **이미 계산한 formation/안정성 에너지**와 엮어 **음극(anode)·양극(cathode)** 각각의 이점을 정리.
 - 전체 anode/cathode passivation 표·기전: `kb/results/nd2o3_master_findings_2026_06_18.md` §3·§4 — **여기선 중복하지 않고 formation-energy 연결만 추가.**
 - O 중심 정리: `nd2o3_O_effect_transfer_2026_06_24.md`. 데이터 store: `db/properties/sei_products.json`(新).

@@ -1,5 +1,7 @@
 # B₂O₃-doped 챔피언 — anode(Li, Li-In) + cathode 계면을 **하나의 전기화학 창**으로 통합
 
+> ⛔ **12-28 표시**: 0 V · 0.62 V 두 점은 반응식의 방향이 뒤집힌 파일에서 왔다 (`HZ-anode-b2o3-reaction-direction`). 식은 인용하지 않고, 산물 이름과 띠틈은 그 항목의 조건을 따른다. 'Li metal 에서 나쁘고 Li-In 에서 괜찮다' 는 결론도 다시 계산한 뒤에만 쓴다.
+
 **날짜** 2026-06-30 · **계기** "li, li-in, cathode 통합" · **그림** `docs/figures/oxidation/b2o3_interface_window_integrated.png`
 **도구** `tools/oxidation/plot_interface_window_integrated.py` · **데이터** `anode_interface_b2o3.json` + `b2o3_esw.json` + `b2o3_sei_gaps.json`
 
