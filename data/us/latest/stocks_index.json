@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-24",
-  "release_tag": "run32_20261227073034",
+  "release_tag": "run33_20261228073041",
   "count": 1991,
   "items": [
     {
@@ -53530,7 +53530,7 @@
       "dd_6m": -0.6,
       "dd_3m": -0.6,
       "dd_1m": -0.6,
-      "bars_count": 1011,
+      "bars_count": 1010,
       "has_5y": false,
       "has_1y": true,
       "fin_score": 0,

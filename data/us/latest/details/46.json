@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "CSCO": {
     "code": "CSCO",
@@ -2027,7 +2027,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "TXN": {
     "code": "TXN",
@@ -3042,7 +3042,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "AMAT": {
     "code": "AMAT",
@@ -4057,7 +4057,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "LITE": {
     "code": "LITE",
@@ -5067,7 +5067,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "ADSK": {
     "code": "ADSK",
@@ -6077,7 +6077,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "SWKS": {
     "code": "SWKS",
@@ -6930,7 +6930,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "FIVE": {
     "code": "FIVE",
@@ -7783,7 +7783,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "LULU": {
     "code": "LULU",
@@ -8636,7 +8636,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "HUT": {
     "code": "HUT",
@@ -9489,7 +9489,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "FSV": {
     "code": "FSV",
@@ -10342,7 +10342,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "LOPE": {
     "code": "LOPE",
@@ -11195,7 +11195,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "PHVS": {
     "code": "PHVS",
@@ -12048,7 +12048,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "TM": {
     "code": "TM",
@@ -13053,7 +13053,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "MFG": {
     "code": "MFG",
@@ -14058,7 +14058,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "UPS": {
     "code": "UPS",
@@ -15073,7 +15073,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "GFI": {
     "code": "GFI",
@@ -15926,7 +15926,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "EME": {
     "code": "EME",
@@ -16941,7 +16941,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "IHG": {
     "code": "IHG",
@@ -17794,7 +17794,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "HAL": {
     "code": "HAL",
@@ -18647,7 +18647,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "XYL": {
     "code": "XYL",
@@ -19500,7 +19500,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "FDXF": {
     "code": "FDXF",
@@ -20353,7 +20353,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "PKX": {
     "code": "PKX",
@@ -21206,7 +21206,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "QXO": {
     "code": "QXO",
@@ -22059,7 +22059,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "ACM": {
     "code": "ACM",
@@ -22912,7 +22912,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "BRX": {
     "code": "BRX",
@@ -23765,7 +23765,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "VIRT": {
     "code": "VIRT",
@@ -24608,7 +24608,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "INGM": {
     "code": "INGM",
@@ -25461,7 +25461,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "NOV": {
     "code": "NOV",
@@ -26314,7 +26314,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "BA.PRA": {
     "code": "BA.PRA",
@@ -27167,7 +27167,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "KLAR": {
     "code": "KLAR",
@@ -28020,7 +28020,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "VNT": {
     "code": "VNT",
@@ -28873,7 +28873,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "RYN": {
     "code": "RYN",
@@ -29726,7 +29726,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "BLDR": {
     "code": "BLDR",
@@ -30579,7 +30579,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "PATH": {
     "code": "PATH",
@@ -31432,7 +31432,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "LCTX": {
     "code": "LCTX",
@@ -32285,7 +32285,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "XHB": {
     "code": "XHB",
@@ -33120,7 +33120,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   },
   "SHY": {
     "code": "SHY",
@@ -33955,6 +33955,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run32_20261227073034"
+    "release_tag": "run33_20261228073041"
   }
 }
