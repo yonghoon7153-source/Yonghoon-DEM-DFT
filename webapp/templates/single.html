@@ -434,25 +434,35 @@
   {% set zip = 'mpm_input_' ~ case.id ~ '.zip' %}
   {% set DL = '/mnt/c/Users/안용훈/Downloads' %}
   {% set BR = 'claude/stoic-knuth-NObVQ' %}
+  <!-- 서버 주소 칸 — 이 파일은 공개 리포에 있어 명령에는 자리표시만 둔다 (SELF-282).  칸에 name 을 달지 않는다 (주소가 웹 주소줄 · 서버 기록에 남지 않게) -->
+  <form id="srv-form" onsubmit="return srvSave()" autocomplete="off"
+        style="display:flex; gap:8px 12px; align-items:center; flex-wrap:wrap; margin-top:14px; max-width:calc(100vw - 66px); font-size:0.85em; color:#cbd5e1">
+    <b>GPU 서버 주소</b>
+    <label>gabia <input id="srv-gabia" class="input" type="text" placeholder="계정@주소" spellcheck="false" autocapitalize="off" style="width:200px; padding:4px 8px"></label>
+    <label>kgy <input id="srv-kgy" class="input" type="text" placeholder="계정@주소" spellcheck="false" autocapitalize="off" style="width:200px; padding:4px 8px"></label>
+    <button class="btn btn-secondary btn-sm" type="submit">저장</button>
+    <span id="srv-status"></span>
+    <span style="flex-basis:100%; color:#64748b; font-size:0.92em">저장하면 이 화면의 명령에 모두 들어갑니다 · 이 브라우저에만 남고 리포에는 없습니다 · 빈칸으로 저장하면 지워집니다</span>
+  </form>
   <details open style="margin-top:12px">
     <summary style="cursor:pointer;color:#94a3b8;font-size:0.9em;font-weight:600">GPU 서버(gabia) — ① zip 받고 순서대로 복사 (업로드 / 실행 / 받기 분리)</summary>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># ⓪ gabia 최초 1회 (한 번만) — MPM worktree (DFT 브랜치 클론 안 건드림; 이미 있으면 skip)
-cd /root/work/Yonghoon-DEM-DFT && git fetch origin {{ BR }} && git worktree add -B mpmwork /root/work/mpm_run origin/{{ BR }}</pre></div>
+cd ~/work/Yonghoon-DEM-DFT && git fetch origin {{ BR }} && git worktree add -B mpmwork ~/work/mpm_run origin/{{ BR }}</pre></div>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 1) 업로드
-scp "{{ DL }}/{{ zip }}" root@121.78.116.27:/root/work/mpm_run/</pre></div>
+scp "{{ DL }}/{{ zip }}" 계정@gabia주소:~/work/mpm_run/</pre></div>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 2) 실행 — 복사=바로 실행 (detached → SSH 끊겨도 서버 런 계속)
-ssh root@121.78.116.27 'cd /root/work/mpm_run && git pull origin {{ BR }} && unzip -o {{ zip }} && bash run_mpm.sh'</pre></div>
+ssh 계정@gabia주소 'cd ~/work/mpm_run && git pull origin {{ BR }} && unzip -o {{ zip }} && bash run_mpm.sh'</pre></div>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 3) 완료 후 받기 → WSL (latest_run/ — run 끝나고 실행)
-scp root@121.78.116.27:/root/work/mpm_run/latest_run/mpm_payload.json root@121.78.116.27:/root/work/mpm_run/latest_run/mpm_metrics.json {{ DL }}/</pre></div>
+scp 계정@gabia주소:~/work/mpm_run/latest_run/mpm_payload.json 계정@gabia주소:~/work/mpm_run/latest_run/mpm_metrics.json {{ DL }}/</pre></div>
   </details>
   <details style="margin-top:8px">
     <summary style="cursor:pointer;color:#94a3b8;font-size:0.9em;font-weight:600">GPU 서버(kgy) — ① zip 받고 순서대로 복사 (업로드 / 실행 / 받기 분리)</summary>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 1) 업로드
-scp "{{ DL }}/{{ zip }}" kgy@59.12.161.91:~/work/_verify/Yonghoon-DEM-DFT/</pre></div>
+scp "{{ DL }}/{{ zip }}" 계정@kgy주소:~/work/_verify/Yonghoon-DEM-DFT/</pre></div>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 2) 실행 — 복사=바로 실행 (detached → SSH 끊겨도 서버 런 계속)
-ssh kgy@59.12.161.91 'cd ~/work/_verify/Yonghoon-DEM-DFT && git pull origin {{ BR }} && unzip -o {{ zip }} && bash run_mpm.sh'</pre></div>
+ssh 계정@kgy주소 'cd ~/work/_verify/Yonghoon-DEM-DFT && git pull origin {{ BR }} && unzip -o {{ zip }} && bash run_mpm.sh'</pre></div>
     <div class="cmd-block"><button class="cmd-copy" onclick="copyCmd(this)">복사</button><pre># 3) 완료 후 받기 → WSL (latest_run/ — run 끝나고 실행)
-scp kgy@59.12.161.91:~/work/_verify/Yonghoon-DEM-DFT/latest_run/mpm_payload.json kgy@59.12.161.91:~/work/_verify/Yonghoon-DEM-DFT/latest_run/mpm_metrics.json {{ DL }}/</pre></div>
+scp 계정@kgy주소:~/work/_verify/Yonghoon-DEM-DFT/latest_run/mpm_payload.json 계정@kgy주소:~/work/_verify/Yonghoon-DEM-DFT/latest_run/mpm_metrics.json {{ DL }}/</pre></div>
   </details>
   <details style="margin-top:8px">
     <summary style="cursor:pointer;color:#94a3b8;font-size:0.9em;font-weight:600">GPU 서버(runyourai V100 대여) 실행 명령어 — ① zip 받고 복사해서 사용</summary>
@@ -738,6 +748,47 @@ function fillMpmTable(m) {
   }
 }
 fillMpmTable(_INIT_MPM);
+
+// ── GPU 서버 주소 — 이 파일은 공개 리포에 있다 (SELF-282) → 명령에는 자리표시만 둔다.  적은 주소는 이 브라우저 (localStorage) 에만 남고,
+//    화면의 명령 (고정 블록 · 첨가제 카드) 은 모두 srvFill() 하나가 채운다.  회귀 = webapp/test_server_hosts_hidden.py
+const SRV = { key: 'mpm_gpu_srv', mark: { gabia: '계정@gabia주소', kgy: '계정@kgy주소' }, addr: {} };
+function srvOk(v) { return typeof v === 'string' && /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(v); }
+function srvFill() {
+  document.querySelectorAll('.cmd-block pre, .srv-head').forEach(p => {
+    if (p._srvText === undefined) p._srvText = p.textContent;      // 자리표시가 든 처음 글 — 고쳐 저장하면 여기서 다시 채운다
+    const t = Object.keys(SRV.mark).reduce((s, k) => s.split(SRV.mark[k]).join(SRV.addr[k] || SRV.mark[k]), p._srvText);
+    if (p.textContent !== t) p.textContent = t;                    // 글자로만 넣는다
+  });
+}
+function srvInit() {
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem(SRV.key)) || {}; } catch (e) {}   // 막혔거나 깨졌으면 없는 것으로 본다
+  SRV.addr = {};
+  for (const k in SRV.mark) {
+    if (srvOk(kept[k])) SRV.addr[k] = kept[k];
+    const box = document.getElementById('srv-' + k);               // 보관 화면에는 칸이 없다
+    if (box) box.value = SRV.addr[k] || '';
+  }
+  srvFill();
+}
+function srvSave() {
+  const say = (t, color) => { const e = document.getElementById('srv-status'); e.textContent = t; e.style.color = color; }, next = {};
+  for (const k in SRV.mark) {
+    const v = document.getElementById('srv-' + k).value.trim();
+    if (v && !srvOk(v)) { say(`✗ ${k} — 계정@주소 꼴이 아니라 저장하지 않았습니다`, '#ef4444'); return false; }
+    if (v) next[k] = v;                                            // 빈칸 = 지운다
+  }
+  SRV.addr = next;
+  srvFill();
+  const any = Object.keys(next).length > 0;
+  try {
+    if (any) localStorage.setItem(SRV.key, JSON.stringify(next)); else localStorage.removeItem(SRV.key);
+    say(any ? '✓ 저장했습니다 — 명령에 넣었습니다' : '✓ 지웠습니다', '#10b981');
+  } catch (e) { say('이 브라우저는 저장이 막혀 있습니다 — 새로고침하면 사라집니다', '#fbbf24'); }
+  return false;                                                    // 폼이 화면을 다시 열지 않게
+}
+srvInit();
+window.addEventListener('pageshow', e => { if (e.persisted) srvInit(); });   // 뒤로 가기로 돌아온 화면
 
 // copy a GPU-server command block to the clipboard
 function copyCmd(btn) {
@@ -1143,10 +1194,10 @@ function updateAdditiveGpuCmds() {
   const SERVERS = [                                          // gabia → kgy → 대여 order; add more here if needed
     // gabia's ~/work/Yonghoon-DEM-DFT is checked out to the DFT (b2o3run) branch → no MPM scripts there.
     // Use a one-time worktree on the MPM branch so it runs WITHOUT disturbing the DFT clone.
-    { name: 'gabia', ssh: 'root@121.78.116.27', wk: '/root/work/mpm_run',
+    { name: 'gabia', ssh: SRV.mark.gabia, wk: '~/work/mpm_run',
       lbl0: '# ⓪ gabia 최초 1회 — MPM worktree (DFT 브랜치 클론 안 건드림; 이미 있으면 skip)',
-      setup: `cd /root/work/Yonghoon-DEM-DFT && git fetch origin ${BR} && git worktree add -B mpmwork /root/work/mpm_run origin/${BR}` },
-    { name: 'kgy',   ssh: 'kgy@59.12.161.91',   wk: '~/work/_verify/Yonghoon-DEM-DFT', setup: '' },
+      setup: `cd ~/work/Yonghoon-DEM-DFT && git fetch origin ${BR} && git worktree add -B mpmwork ~/work/mpm_run origin/${BR}` },
+    { name: 'kgy',   ssh: SRV.mark.kgy,   wk: '~/work/_verify/Yonghoon-DEM-DFT', setup: '' },
     // runyourai 대여 V100(32GB): WSL ~/.ssh/config의 v100 별칭 사용 (HostName machine.runyour.ai —
     // 대여마다 실기계·호스트키·pem이 바뀜 → WSL에서 ~/.ssh/v100.pem 덮어쓰기(최신 pem) 먼저, 컨테이너엔 pip 없음).
     { name: 'runyourai(V100)', ssh: 'v100', wk: '~/Yonghoon-DEM-DFT',
@@ -1171,7 +1222,7 @@ function updateAdditiveGpuCmds() {
   let html = `<div style="margin-top:4px;color:#94a3b8;font-size:0.82em;font-weight:600">② ${recipe ? '첨가제' : '운전조건'} zip GPU 실행 명령어 — ${recipe ? 'recipe <code>' + esc(recipe) + '</code> · mixing ' + mix : '첨가제 없음(기본 레시피)'}${vox !== '0.4' ? ' · STEP3 vox ' + vox + 'µm' : ''}${opTxt}${s4txt ? ' · <b style="color:#4ade80">STEP4 ' + s4txt + ' 자동 연속</b>' : ' · STEP4 미선택(그리드 export까지)'} · 산출물은 <code>run_*/</code> 런 전용 폴더(latest_run 심링크)</div>`;
   for (const s of SERVERS) {
     const H = s.ssh, wk = s.wk;
-    html += `<div style="margin-top:8px;color:#a5b4fc;font-size:0.82em;font-weight:700">▸ ${s.name} (${esc(s.ssh)})</div>`
+    html += `<div class="srv-head" style="margin-top:8px;color:#a5b4fc;font-size:0.82em;font-weight:700">▸ ${s.name} (${esc(s.ssh)})</div>`
       + (s.setup ? blk(s.lbl0 || `# ⓪ ${s.name} 최초 1회 (한 번만)`, s.setup) : '')
       + blk(`# 1) 업로드 (② 버튼으로 zip 받은 뒤)`, `scp "${DL}/${zip}" ${H}:${wk}/`)
       + blk(`# 2) 실행 — 복사=바로 실행 (detached → SSH 끊겨도 서버 런 계속)${capTxt ? '\n#    ' + capTxt : ''}`
@@ -1184,6 +1235,7 @@ function updateAdditiveGpuCmds() {
             + (hasS4run ? `\n# ★STEP4 곡선/애니: 뷰어 → View Mode STEP4-v2 → 📂 교체 → ${DL}/step4_viz_*.json 선택` : ''));
   }
   el.innerHTML = html;
+  srvFill();                                                 // 저장한 서버 주소를 새 카드에도 넣는다
 }
 // Populate the GPU command card on load / back-forward restore.  Browsers restore the wt% inputs on
 // reload or bfcache WITHOUT firing oninput, so the card (and variant name) would otherwise stay blank

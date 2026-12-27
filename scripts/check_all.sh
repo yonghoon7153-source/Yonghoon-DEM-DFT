@@ -350,6 +350,7 @@ run 'webapp: dem_method_figs (2D DEM 방법 그림 정적 페이지 · 사이드
 run 'sync_dem_method_figs_to_webapp --check (웹앱 그림 사본 = docs/50kg/report_y4/figs/p0_dem_method 바이트 같음)'   python3 scripts/sync_dem_method_figs_to_webapp.py --check
 run 'webapp: mpm_lab_cmp_absent_phase (MPM lab 비교표 · 없는 상 = — · 참 0 유지 · 10-21)'   python3 webapp/test_mpm_lab_cmp_absent_phase.py
 run 'webapp: mpm_upload_status_coverage (올린 직후 상태 줄 · 응답 = 변형 후 피복 0.13 / 0.26 µm · 옛 세포-맞닿음 값 없음 · SELF-279 · 12-27)'   python3 webapp/test_mpm_upload_status_coverage.py
+run 'webapp: server_hosts_hidden (케이스 페이지의 서버 명령 = 자리표시 · 적은 주소는 그 브라우저에만 · 고정 블록과 첨가제 카드가 같은 함수로 채운다 · SELF-282 · 12-27)'   python3 webapp/test_server_hosts_hidden.py
 run 'webapp: field_color_denominator (필드 그림 색 분모 · SELF-45 뒤 payload 를 점군 p99.8 로 다시 나누지 않음 · SELF-206 · 11-30)'   python3 webapp/test_field_color_denominator.py
 #  ★ 2026-11-30 (PV3R-P203 = SELF-207 관찰 · PV3R-P2-02) — ⚖ 비교 필드 공동 컬러바 기준 = k 를 정한 지표 (p998 = j_top 큰 쪽 · 불변식 = 기준 패널 k = 1) ·
 #    부제 'p99.8-max (case A|B) · 클리핑 없음' · 새 출처 표지 _fieldSourceNote (면 아닌 접합 몫 부호 · 절대 둘 다 · 출처 블록).  고치기 전 7 / 13 → 21 / 0 · ≈ 0.2 s.
