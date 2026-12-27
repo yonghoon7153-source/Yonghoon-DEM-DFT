@@ -1,0 +1,220 @@
+figure,series,x,x_unit,y,y_unit,lo,hi,note
+Fig. 2c,5 wt% 20C,plateau,s,17.6,um,16.9,17.9,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2c,2 wt% 20C,plateau,s,12.8,um,12.5,13.1,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2c,0.5 wt% 20C,plateau,s,6.4,um,6.2,6.8,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2e,5 wt% 20C,plateau,s,17.4,um,16.7,17.7,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2e,5 wt% 50C,plateau,s,12.2,um,11.7,12.7,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2e,5 wt% 100C,plateau,s,4.1,um,3.8,4.5,다른 띠에 가려 보이는 띠의 가운데와 위아래
+Fig. 2e,5 wt% 150C,plateau,s,3.7,um,3.3,4.3,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대 · 일부 가려짐
+Fig. 2e,5 wt% 200C,plateau,s,2.9,um,2.7,3.0,13.5-18 s 창의 평균 · lo/hi = 그 창의 최소/최대
+Fig. 2c,5 wt% 20C 틈이 열린 시간,half height,-,7.0,s,,,반높이 폭 · 오차 ±0.3 s
+Fig. 2c,0.5 wt% 20C 틈이 열린 시간,half height,-,8.3,s,,,반높이 폭 · 오차 ±0.3 s
+Fig. 2e,5 wt% 20C 틈이 열린 시간,half height,-,7.1,s,,,반높이 폭 · 오차 ±0.3 s
+Fig. 2e,5 wt% 50C 틈이 열린 시간,half height,-,7.6,s,,,반높이 폭 · 오차 ±0.3 s
+Fig. 2e,5 wt% 200C 틈이 열린 시간,half height,-,10.0,s,,,반높이 폭 · 오차 ±0.3 s
+Fig. 2d,20C,0.5,wt% PTFE,13.3,% SB,8.8,17.8,네모 중심 · 막대 끝
+Fig. 2d,20C,1,wt% PTFE,23.3,% SB,21.7,24.9,네모 중심 · 막대 끝
+Fig. 2d,20C,2,wt% PTFE,30.2,% SB,28.0,32.5,네모 중심 · 막대 끝
+Fig. 2d,20C,3,wt% PTFE,36.5,% SB,34.0,39.1,네모 중심 · 막대 끝
+Fig. 2d,20C,4,wt% PTFE,41.0,% SB,38.7,43.3,네모 중심 · 막대 끝
+Fig. 2d,20C,5,wt% PTFE,41.3,% SB,37.9,44.6,네모 중심 · 막대 끝
+Fig. 2f,5 wt%,20,C,43.4,% SB,41.4,45.4,네모 중심 · 막대 끝
+Fig. 2f,5 wt%,50,C,38.3,% SB,35.6,41.4,네모 중심 · 막대 끝
+Fig. 2f,5 wt%,100,C,28.1,% SB,25.3,30.7,네모 중심 · 막대 끝
+Fig. 2f,5 wt%,150,C,17.6,% SB,16.1,19.0,네모 중심 · 막대 끝
+Fig. 2f,5 wt%,200,C,10.3,% SB,8.9,11.7,네모 중심 · 막대 끝 · 표지가 겹쳐 ±0.5
+Fig. 2f,2 wt%,20,C,30.4,% SB,28.4,32.4,네모 중심 · 막대 끝
+Fig. 2f,2 wt%,50,C,23.2,% SB,21.0,25.2,네모 중심 · 막대 끝
+Fig. 2f,2 wt%,100,C,17.3,% SB,14.1,20.6,네모 중심 · 막대 끝
+Fig. 2f,2 wt%,150,C,11.7,% SB,11.1,12.2,네모 중심 · 막대 끝
+Fig. 2f,2 wt%,200,C,7.7,% SB,4.3,11.2,네모 중심 · 막대 끝 · 표지가 겹쳐 ±0.5
+Fig. 2f,0.5 wt%,20,C,18.0,% SB,15.8,20.2,네모 중심 · 막대 끝
+Fig. 2f,0.5 wt%,50,C,17.4,% SB,15.8,19.0,네모 중심 · 막대 끝
+Fig. 2f,0.5 wt%,100,C,12.8,% SB,12.0,13.6,네모 중심 · 막대 끝
+Fig. 2f,0.5 wt%,150,C,6.8,% SB,5.2,8.2,네모 중심 · 막대 끝
+Fig. 2f,0.5 wt%,200,C,6.8,% SB,5.8,7.9,네모 중심 · 막대 끝 · 표지가 겹쳐 ±0.5
+Fig. 3b,5 wt% 20C,0.1,true strain,3.33,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,0.2,true strain,3.52,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,0.4,true strain,3.65,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,0.5,true strain,3.82,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,0.6,true strain,3.99,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,0.8,true strain,4.65,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,1.0,true strain,5.7,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,5 wt% 20C,1.2,true strain,7.19,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,0.1,true strain,1.43,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,0.2,true strain,1.59,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,0.4,true strain,1.67,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,0.6,true strain,1.8,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,0.8,true strain,2.08,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,1.0,true strain,2.58,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,1.2,true strain,3.44,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,2 wt% 20C,1.4,true strain,5.04,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,0.1,true strain,0.53,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,0.2,true strain,0.59,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,0.4,true strain,0.59,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,0.6,true strain,0.61,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,0.8,true strain,0.69,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,1.0,true strain,0.83,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,1.2,true strain,1.14,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,1.4,true strain,1.76,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,1 wt% 20C,1.6,true strain,3.05,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,0.1,true strain,0.25,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,0.2,true strain,0.29,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,0.4,true strain,0.29,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,0.6,true strain,0.31,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,0.8,true strain,0.35,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,1.0,true strain,0.41,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,1.2,true strain,0.52,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,1.4,true strain,0.71,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,1.6,true strain,1.25,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,1.8,true strain,2.15,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,2.0,true strain,3.52,MPa true stress,,,색 선 · ±0.05
+Fig. 3b,0.5 wt% 20C,2.1,true strain,4.17,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,0.1,true strain,1.82,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,0.2,true strain,1.84,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,0.4,true strain,1.82,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,0.6,true strain,1.97,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,1.0,true strain,2.87,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,1.4,true strain,4.62,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 35C,1.6,true strain,6.09,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,0.1,true strain,1.47,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,0.2,true strain,1.38,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,0.4,true strain,1.36,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,0.6,true strain,1.41,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,1.0,true strain,1.95,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,1.4,true strain,3.01,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 50C,1.8,true strain,5.17,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,0.1,true strain,0.97,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,0.2,true strain,0.96,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,0.4,true strain,0.97,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,0.6,true strain,1.04,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,1.0,true strain,1.41,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,1.4,true strain,2.29,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 100C,1.8,true strain,4.17,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,0.1,true strain,0.62,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,0.2,true strain,0.65,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,0.4,true strain,0.63,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,0.6,true strain,0.66,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,1.0,true strain,0.81,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,1.4,true strain,1.33,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,1.8,true strain,2.41,MPa true stress,,,색 선 · ±0.05
+Fig. 3e,5 wt% 200C,2.1,true strain,4.07,MPa true stress,,,색 선 · ±0.05
+Fig. 4a,1 wt% 멈추기 직전,0.111,eng strain,0.213,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.111,eng strain,0.099,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.167,eng strain,0.275,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.167,eng strain,0.125,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.222,eng strain,0.293,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.222,eng strain,0.137,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.278,eng strain,0.308,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.278,eng strain,0.143,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.333,eng strain,0.325,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.333,eng strain,0.155,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.389,eng strain,0.352,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.389,eng strain,0.16,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.444,eng strain,0.378,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.444,eng strain,0.175,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.5,eng strain,0.408,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.5,eng strain,0.199,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.556,eng strain,0.446,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.556,eng strain,0.219,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.611,eng strain,0.549,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.611,eng strain,0.29,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.667,eng strain,0.79,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 약 5분 뒤,0.667,eng strain,0.408,MPa eng stress,,,±0.01
+Fig. 4a,1 wt% 멈추기 직전,0.722,eng strain,1.194,MPa eng stress,,,±0.01 · 그림 위 끝에서 잘려 하한
+Fig. 4a,1 wt% 약 5분 뒤,0.722,eng strain,0.743,MPa eng stress,,,±0.01
+Fig. 4c,1 wt% 누른 채,0,eng strain,48.2,% XCT 기공 (PTFE 포함),47.6,48.8,네모 중심
+Fig. 4c,1 wt% 누른 채,0.028,eng strain,48.2,% XCT 기공 (PTFE 포함),,,네모 중심
+Fig. 4c,1 wt% 누른 채,0.056,eng strain,48.1,% XCT 기공 (PTFE 포함),47.2,49.0,네모 중심
+Fig. 4c,1 wt% 누른 채,0.111,eng strain,46.4,% XCT 기공 (PTFE 포함),45.7,47.2,네모 중심
+Fig. 4c,1 wt% 누른 채,0.167,eng strain,45.3,% XCT 기공 (PTFE 포함),45.0,45.6,네모 중심
+Fig. 4c,1 wt% 누른 채,0.222,eng strain,44.9,% XCT 기공 (PTFE 포함),44.6,45.2,네모 중심
+Fig. 4c,1 wt% 누른 채,0.278,eng strain,44.7,% XCT 기공 (PTFE 포함),44.0,45.4,네모 중심
+Fig. 4c,1 wt% 누른 채,0.333,eng strain,44.4,% XCT 기공 (PTFE 포함),44.1,44.7,네모 중심
+Fig. 4c,1 wt% 누른 채,0.389,eng strain,44.0,% XCT 기공 (PTFE 포함),43.5,44.5,네모 중심
+Fig. 4c,1 wt% 누른 채,0.444,eng strain,44.2,% XCT 기공 (PTFE 포함),43.9,44.4,네모 중심
+Fig. 4c,1 wt% 누른 채,0.5,eng strain,44.0,% XCT 기공 (PTFE 포함),,,네모 중심
+Fig. 4c,1 wt% 누른 채,0.556,eng strain,44.5,% XCT 기공 (PTFE 포함),44.2,44.8,네모 중심
+Fig. 4c,1 wt% 누른 채,0.611,eng strain,44.5,% XCT 기공 (PTFE 포함),44.1,45.0,네모 중심
+Fig. 4c,1 wt% 누른 채,0.667,eng strain,43.9,% XCT 기공 (PTFE 포함),43.4,44.3,네모 중심
+Fig. 4c,1 wt% 누른 채,0.722,eng strain,43.3,% XCT 기공 (PTFE 포함),42.5,44.0,네모 중심
+Fig. 4c,1 wt% 누른 채,0.778,eng strain,42.5,% XCT 기공 (PTFE 포함),42.2,42.8,네모 중심
+Fig. 4c,1 wt% 누른 채,0.833,eng strain,40.7,% XCT 기공 (PTFE 포함),39.9,41.4,네모 중심
+Fig. 4c,1 wt% 누른 채,0.889,eng strain,37.3,% XCT 기공 (PTFE 포함),35.5,39.0,네모 중심
+Fig. 4c,1 wt% 누른 채,0.917,eng strain,34.4,% XCT 기공 (PTFE 포함),33.3,35.5,네모 중심
+Fig. 5a,5 wt% 20C,0,s,4.9,MPa true stress,,,±0.03 · 첫 점은 눈으로 ±0.1
+Fig. 5a,5 wt% 20C,5,s,3.45,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 20C,10,s,3.21,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 20C,30,s,2.86,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 20C,60,s,2.61,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 20C,120,s,2.4,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 20C,177,s,2.28,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,0,s,2.3,MPa true stress,,,±0.03 · 첫 점은 눈으로 ±0.1
+Fig. 5a,5 wt% 50C,5,s,1.48,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,10,s,1.39,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,30,s,1.27,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,60,s,1.2,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,120,s,1.14,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 50C,177,s,1.1,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,0,s,1.65,MPa true stress,,,±0.03 · 첫 점은 눈으로 ±0.1
+Fig. 5a,5 wt% 100C,5,s,1.19,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,10,s,1.14,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,30,s,1.08,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,60,s,1.03,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,120,s,0.99,MPa true stress,,,±0.03
+Fig. 5a,5 wt% 100C,177,s,0.99,MPa true stress,,,±0.03
+Fig. S5,1 wt%,0.7,eng strain,1.0,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.75,eng strain,1.7,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.8,eng strain,3.2,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.85,eng strain,7.1,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.875,eng strain,11.5,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.9,eng strain,18.0,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.91,eng strain,21.7,MPa eng stress,,,±0.3
+Fig. S5,1 wt%,0.917,eng strain,25,MPa eng stress,,,±0.3 · 그림 위 끝
+Fig. S5,1 wt% 멈추기 직전,0.778,eng strain,2.3,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S5,1 wt% 약 5분 뒤,0.778,eng strain,1.6,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S5,1 wt% 멈추기 직전,0.833,eng strain,4.9,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S5,1 wt% 멈춤에서 위로 튄 끝,0.834,eng strain,8.5,MPa eng stress,,,±0.15 · 선 가운데 · 까닭 말 없음
+Fig. S5,1 wt% 약 5분 뒤,0.834,eng strain,4.3,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S5,1 wt% 멈추기 직전,0.889,eng strain,15.0,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S5,1 wt% 약 5분 뒤,0.889,eng strain,13.5,MPa eng stress,,,±0.15 · 선 가운데
+Fig. S8a,5 wt% 멈추기 직전,0.139,eng strain,0.8,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.139,eng strain,0.45,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.25,eng strain,0.71,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.25,eng strain,0.39,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.306,eng strain,0.7,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.306,eng strain,0.4,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.361,eng strain,0.71,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.361,eng strain,0.41,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.417,eng strain,0.73,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.417,eng strain,0.42,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.472,eng strain,0.75,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.472,eng strain,0.44,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.528,eng strain,0.8,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.528,eng strain,0.48,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.583,eng strain,0.88,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.583,eng strain,0.56,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 멈추기 직전,0.639,eng strain,1.22,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 약 5분 뒤,0.639,eng strain,0.82,MPa eng stress,,,±0.02
+Fig. S8a,5 wt% 마지막 멈춤 뒤,0.655,eng strain,1.4,MPa eng stress,,,±0.02 · 그림 위 끝에서 잘려 하한
+Fig. S8b,5 wt% 누른 채,0,eng strain,43.73,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.028,eng strain,43.69,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.056,eng strain,43.5,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.083,eng strain,42.73,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.111,eng strain,42.38,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.139,eng strain,42.05,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.167,eng strain,42.01,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.194,eng strain,41.91,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.25,eng strain,41.97,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.306,eng strain,42.13,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.361,eng strain,42.23,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.417,eng strain,41.82,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.472,eng strain,41.91,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.528,eng strain,41.7,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.583,eng strain,41.27,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S8b,5 wt% 누른 채,0.639,eng strain,40.92,% XCT 기공 (PTFE 포함),,,네모 중심 ±0.05
+Fig. S1d,5 wt% 20C,width,-,42,mm,,,사진 · 인쇄된 길이 화살표를 자로 씀 · ±1 mm · 처음 40
+Fig. S1d,2 wt% 20C,width,-,43,mm,,,사진 · 인쇄된 길이 화살표를 자로 씀 · ±1 mm · 처음 40
+Fig. S1d,0.5 wt% 20C,width,-,43,mm,,,사진 · 인쇄된 길이 화살표를 자로 씀 · ±1 mm · 처음 40
+Fig. S1d,5 wt% 100C,width,-,41,mm,,,사진 · 인쇄된 길이 화살표를 자로 씀 · ±1 mm · 처음 40
+Fig. S1d,5 wt% 200C,width,-,41,mm,,,사진 · 인쇄된 길이 화살표를 자로 씀 · ±1 mm · 처음 40

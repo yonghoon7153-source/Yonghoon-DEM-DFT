@@ -6777,5 +6777,13 @@
   "pdfs": [
    "22._Generalized_loading-unloading_contact_laws_for_elasto-plastic_spheres_with_bonding_strength.pdf"
   ]
+ },
+ "meyer2026_ptfe_dry_graphite_electrode_springback_viscoelastic_calendering": {
+  "figures": 53,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "23._Sup_Understanding_solvent-free_electrode_viscoelastic_behaviour_and_its_effect_on_springback_in_Li-ion_battery_manufacture.pdf",
+   "23._Understanding_solvent-free_electrode_viscoelastic_behaviour_and_its_effect_on_springback_in_Li-ion_battery_manufacture.pdf"
+  ]
  }
 }
