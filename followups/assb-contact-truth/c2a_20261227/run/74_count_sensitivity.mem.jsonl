@@ -1,0 +1,3 @@
+{"t": 0.02, "total_B": 12775424}
+{"t": 5.03, "total_B": 288161792}
+{"summary": true, "peak_B": 288694272, "n_samples": 40, "duration_s": 8.35, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}

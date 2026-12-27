@@ -1,0 +1,9 @@
+{
+ "n": 40,
+ "verdict_bits_differ": 0,
+ "max_abs_d_chi2_min": 4.160028765909374e-09,
+ "code_higher_than_mine_max": 4.160028765909374e-09,
+ "max_rel_d_lam": 5.168203642824665e-09,
+ "max_d_ends": 5.223373733542758e-09,
+ "max_abs_dW_vs_50pt": 0.013404014117202462
+}

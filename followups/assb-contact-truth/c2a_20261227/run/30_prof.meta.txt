@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/c2a_fit.py prof --nodes /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/out --out /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/out/fit --grid uw --jobs 3
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-27T05:56:15Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: e72144cfe28e979896b3f8fae8a35bdaef4ae48b
+copy_dirty: 0
+disk_free_start: 54595612672
+end_utc: 2026-12-27T06:15:43Z
+rc: 0
+elapsed_s: 1168.52
+disk_free_end: 54578917376
+mem_peak_B: 8826183680

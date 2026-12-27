@@ -1,0 +1,22 @@
+{
+ "files": 240,
+ "verdicts": 5760,
+ "map_rows": 120,
+ "map_mismatch": 0,
+ "cell_rows": 5760,
+ "cell_mismatch": 0,
+ "sentences_mine": 33,
+ "sentences_file": 33,
+ "sentences_equal": true,
+ "sentence_condition_mismatch": 0,
+ "rule5_max": 0,
+ "rule5_limit": 192.00000000000003,
+ "rule2b_applies": 659,
+ "rule2b_min_count": 19,
+ "rule2b_count_mismatch": 0,
+ "multistart_n": 38400,
+ "multistart_mismatch": 0,
+ "multistart_reached": 0.9972916666666667,
+ "multistart_table_equal": true,
+ "stops_file": []
+}

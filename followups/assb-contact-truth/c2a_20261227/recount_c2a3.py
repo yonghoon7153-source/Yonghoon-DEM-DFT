@@ -144,8 +144,9 @@ def count(a):
     rep["multistart_n"], rep["multistart_mismatch"], rep["multistart_reached"] = n_ms, nb, reach / n_ms
     rep["multistart_table_equal"] = all(S["multistart"]["by_verdict"][v][k] == by[v][i] for v in by for i, k in enumerate(names)) and abs(S["multistart"]["reached_frac"] - reach / n_ms) < 1e-9
     rep["stops_file"] = S["stops"]
-    print(json.dumps(rep, ensure_ascii=False, indent=1))
-    (T / "recount_count.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    txt = json.dumps(rep, ensure_ascii=False, indent=1, default=lambda x: x.item())                    # numpy 수를 파이썬 수로
+    print(txt)
+    (T / "recount_count.json").write_text(txt + "\n", encoding="utf-8")
     ok = not (rep["map_mismatch"] or rep["cell_mismatch"] or rep["sentence_condition_mismatch"] or rep["rule2b_count_mismatch"] or rep["multistart_mismatch"]) and rep["sentences_equal"] and rep["multistart_table_equal"]
     ok = ok and len(rows) == 120 and nc == 5760 and n_ms == 38400
     return 0 if ok else 1
@@ -284,25 +285,55 @@ def refit(a):
     return 0
 
 
+def z_five(target, fam, proj):
+    """C1 의 정의 그대로 따로: 다섯 마디 (w −1.5 … −0.5) 를 log f 의 이차식으로 잇되 반 칸마다 가장 가까운 세 마디를 쓴다. 최소 ‖target − V(f)‖."""
+    x, best = np.array([-1.5, -1.25, -1.0, -0.75, -0.5]), np.inf
+    t, F_ = proj(target), np.array([proj(v) for v in fam])
+    for k in range(8):                                                                                # 반 칸 여덟
+        lo, hi = -1.5 + 0.125 * k, -1.375 + 0.125 * k
+        near = np.sort(np.argsort(np.abs(x - 0.5 * (lo + hi)))[:3])
+        a, b, c = x[near]
+        L = lambda w: np.array([(w - b) * (w - c) / ((a - b) * (a - c)), (w - a) * (w - c) / ((b - a) * (b - c)), (w - a) * (w - b) / ((c - a) * (c - b))])   # noqa: E731
+        D = t[None, :] - F_[near]
+        G = D @ D.T                                                                                   # Σ L = 1 이므로 잔차 = Σ L_k (t − F_k)
+        f = lambda w: float(L(w) @ G @ L(w))                                                          # noqa: E731
+        g = np.linspace(lo, hi, 9)
+        v = [f(w) for w in g]
+        m = int(np.argmin(v))
+        best = min(best, min(v), minimize_scalar(f, bounds=(g[max(m - 1, 0)], g[min(m + 1, 8)]), method="bounded", options={"xatol": 1e-12}).fun)
+    return np.sqrt(max(best, 0.0))
+
+
 def zcheck(a):
+    """순수 두 가설 사이의 잡음 없는 거리 z (rule2b.csv) 를 두 길로 따로: 같은 정의 (다섯 마디 이차식) · 더 촘촘한 보간 (아홉 마디 스플라인)."""
     cur = json.loads((HERE.parent / "c1_20261124" / "spikes6" / "s6_registered.json").read_text())["pulse_I_A"]
-    T = {(r["cell"], f"{float(r['dt']):g}", f"{float(r['sigma']):g}", r["panel"]): float(r["z"]) for r in csv.DictReader(open(Path(a.tables) / "rule2b.csv", encoding="utf-8"))}
-    rows = []
+    T = {(r["cell"], f"{float(r['dt']):g}", f"{float(r['sigma']):g}", r["panel"]): r for r in csv.DictReader(open(Path(a.tables) / "rule2b.csv", encoding="utf-8"))}
+    same, spl, hit = [], [], []
     for c in range(4):
+        V = nodes(a.out, c)                                                                           # (u, w, 펄스, 시각)
+        five = [0, 2, 4, 6, 8]
         for p in range(12):
+            A_, K_ = np.array([V[8 + (w - 4), w, p] for w in five]), V[16][five, p]                   # 순수 면적 선 u = w · 순수 j₀ 선 u = 0
             for d in range(5):
                 idx, np_ = sample(float(DT[d]))
-                S = Surf(nodes(a.out, c)[:, :, p], idx)
+                S = Surf(V[:, :, p], idx)
                 for j in (0, 1):
                     X = regress(PANEL[j], np_, idx.size, cur[PULSES[p][1] + PULSES[p][2]])
+                    proj = (lambda v: v) if j == 0 else (lambda v: v - X[:, 0] * (X[:, 0] @ v) / (X[:, 0] @ X[:, 0]))
+                    z5 = min(z_five(A_[2][idx], K_[:, idx], proj), z_five(K_[2][idx], A_[:, idx], proj)) / 1e-3
                     lam = min(prof(chi2(S, data(a.out, c, p, "s1")[idx], X, 1e-3), 0.0), prof(chi2(S, data(a.out, c, p, "s0")[idx], X, 1e-3), 1.0))
-                    for s, q in (("0.001", 1.0), ("0.0001", 100.0)):
-                        rows.append(np.sqrt(lam * q) / T[(label(c, p), DT[d], s, PANEL[j])])
-    r = np.array(rows)
-    res = {"n": int(r.size), "z_mine_over_table_min": float(r.min()), "z_mine_over_table_max": float(r.max())}
+                    for s, q in (("0.001", 1.0), ("0.0001", 10.0)):
+                        r = T[(label(c, p), DT[d], s, PANEL[j])]
+                        same.append(z5 * q / float(r["z"]))
+                        spl.append(np.sqrt(lam) * q / float(r["z"]))
+                        if np.sqrt(lam) * q >= 5:
+                            hit.append(min(int(r["n_s1"]), int(r["n_s0"])))
+    same, spl = np.array(same), np.array(spl)
+    res = {"n": int(same.size), "z_same_def_over_table_min": float(same.min()), "z_same_def_over_table_max": float(same.max()), "z_spline_over_table_min": float(spl.min()), "z_spline_over_table_max": float(spl.max()),
+           "rule2b_applies_spline": len(hit), "rule2b_min_count_spline": min(hit)}
     print(json.dumps(res))
     (Path(a.tables) / "recount_z.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-    return 0
+    return 0 if max(abs(same.min() - 1), abs(same.max() - 1)) < 1e-5 else 1
 
 
 if __name__ == "__main__":

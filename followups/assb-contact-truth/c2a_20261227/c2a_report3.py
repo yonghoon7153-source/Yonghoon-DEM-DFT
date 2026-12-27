@@ -33,8 +33,18 @@ def cells():
     return [r for t in TS for r in rd(f"cells_{t.replace('.', 'p')}.csv")]
 
 
+def compact():
+    """한눈 지도 — 48 칸 가운데 '분리' 칸 수 (순수 = 순수 `j₀` · 순수 면적 가운데 적은 쪽). 굵은 글씨 = 44 이상 (문장이 선 자리)."""
+    M = {(r["truth"], f(r["dt"]), f(r["sigma"]), r["panel"]): int(r["분리"]) for r in rd("split_width_map.csv")}
+    b, rows = (lambda n: f"**{n}**" if n >= 44 else str(n)), []
+    for dt in RP.DTS:
+        for sg in RP.SIGS:
+            rows.append([dt_(dt), sg_(sg), *(b(min(M[("s0", dt, sg, p)], M[("s1", dt, sg, p)])) for p in RP.PANELS), *(b(M[("s0.5", dt, sg, p)]) for p in RP.PANELS)])
+    return md(["읽는 간격 Δt", "전압 잡음 σ_V", *(f"순수 손실의 종류 · {p}" for p in RP.PANELS), *(f"반반 손실 · {p}" for p in RP.PANELS)], rows)
+
+
 def where():
-    """(Δt · σ_V · 판) 마다 '분리' 칸이 어디인가 — Wa (10 · 0.1) × 펄스 진폭 (작음 · 큼), 저마다 12 칸 가운데."""
+    """(Δt · σ_V · 판) 마다 '분리' 칸이 어디인가 — 작은 진폭 · 큰 진폭 (Wa 10) · 작은 · 큰 (Wa 0.1), 저마다 12 칸 가운데."""
     R, out = cells(), []
     for pn in RP.PANELS:
         rows = []
@@ -46,9 +56,89 @@ def where():
                     n = [[r["verdict"] == "분리" for r in x if f"|{w}|" in r["cell"] and f"|{a}" in r["cell"]] for w in ("Wa10", "Wa0.1") for a in ("lin", "taf")]
                     assert [len(q) for q in n] == [12] * 4
                     c.append(" · ".join(str(sum(q)) for q in n))
-                rows.append(c)
-        out.append(f"판 {pn}\n\n" + md(["Δt", "σ_V", "순수 `j₀`", "순수 면적", "반반"], rows))
-    return "\n\n".join(out)
+                if len(set(c[2:])) > 1 or c[2] not in ("12 · 12 · 12 · 12", "0 · 0 · 0 · 0"):               # 모두 갈렸거나 하나도 안 갈린 줄은 뺀다
+                    rows.append([pn, *c])
+        out += rows
+    return md(["판", "Δt", "σ_V", "순수 `j₀`", "순수 면적", "반반"], out)
+
+
+def why_not():
+    """'분리' 가 아닌 칸을 둘로 — 배제는 18 / 20 을 넘었으나 '곱도 안 보임' 으로 빠진 것 · 배제 자체가 모자란 것."""
+    R, rows = cells(), []
+    for pn in ("N1", "N2"):
+        for dt in RP.DTS:
+            for sg in RP.SIGS:
+                c = []
+                for t in ("s0", "s1", "s0.5"):
+                    x = [r for r in R if r["truth"] == t and f(r["dt"]) == dt and f(r["sigma"]) == sg and r["panel"] == pn]
+                    y, z = sum(r["verdict"] == "분리" for r in x), sum(r["verdict"] != "분리" and int(r["n_ok"]) >= 18 for r in x)
+                    assert len(x) == 48 and all(r["label_P"] == "True" for r in x if r["verdict"] != "분리" and int(r["n_ok"]) >= 18)
+                    c.append((y, z, 48 - y - z))
+                if any(q[0] < 48 for q in c) and dt < 1:
+                    rows.append([pn, dt_(dt), sg_(sg), *(" · ".join(str(v) for v in q) for q in c)])
+    return md(["판", "Δt", "σ_V", "순수 `j₀`", "순수 면적", "반반"], rows)
+
+
+def mis_visible():
+    """N1 만 — 모형이 틀렸을 때 χ² 로 보이는가 · 안 보이면 무엇으로 읽히는가 (칸 48)."""
+    if not (RP.T / "mis_visible.csv").exists():
+        return "(하지 않음)"
+    rows = [[r["arm"], dt_(r["dt"]), sg_(r["sigma"]), r["보임"], r["안 보이고 둘 다 배제"], r["안 보이고 순수 면적만 남음"], r["안 보이고 순수 j0 만 남음"], r["안 보이고 둘 다 남음"],
+             f"{f(r['ŝ 중앙']):.2f} ({f(r['ŝ 최소']):.2f} – {f(r['ŝ 최대']):.2f})"] for r in rd("mis_visible.csv") if r["panel"] == "N1"]
+    return md(["자료", "Δt", "σ_V", "안 맞음이 χ² 로 보임", "안 보임 · 순수 가설 둘 다 배제 (섞인 손실로 읽힘)", "안 보임 · 순수 면적만 남음", "안 보임 · 순수 `j₀` 만 남음", "안 보임 · 둘 다 남음 (못 가름)", "ŝ 중앙 (최소 – 최대)"], rows)
+
+
+def signal_time():
+    """두 순수 가설을 가르는 신호가 전류를 바꾼 뒤 언제 나오나 (info_time.csv) — 칸 12 개의 최소 · 중앙 · 최대."""
+    X, rows = rd("info_time.csv"), []
+    for pn in ("N0", "N1"):
+        for wa, wn in (("Wa10", "반응 지배 (Wa 10)"), ("Wa0.1", "이온 전도 지배 (Wa 0.1)")):
+            for a, an in (("lin", "작음"), ("taf", "큼")):
+                x = [r for r in X if r["panel"] == pn and f"|{wa}|" in r["cell"] and f"|{a}" in r["cell"]]
+                assert len(x) == 12
+                q = lambda k, m: " · ".join(g3(m * z) for z in np.percentile([f(r[k]) for r in x], [0, 50, 100]))          # noqa: E731
+                rows.append([pn, wn, an, q("t50_s", 1e3), q("t90_s", 1e3), q("10ms_뒤_몫", 100), q("0.1s_뒤_몫", 100)])
+    return md(["판", "셀", "펄스 진폭", "신호의 절반이 나온 시각 [ms]", "90 % 가 나온 시각 [ms]", "10 ms 뒤에 나오는 몫 [%]", "0.1 s 뒤에 나오는 몫 [%]"], rows)
+
+
+def threshold_scan():
+    """문턱을 하나씩 옮겼을 때 일반 문장이 서는 자리의 수 (사후 · 판정 아님)."""
+    return md(["바꾼 문턱 (하나씩)", "손실의 종류를 가르는 문장", "반반 손실을 가르는 문장"], [[r["바꾼 것"], r["순수"], r["반반"]] for r in js("threshold_scan.json")])
+
+
+def sentences_full():
+    """선 문장 — summary.json 의 글 그대로."""
+    return "\n".join(f"{i + 1}. {s['text']} — '분리' 칸 {' · '.join(str(x) for x in s['n'])} / 48" for i, s in enumerate(js("summary.json")["sentences"])) or "(선 문장 없음)"
+
+
+def where_sentences():
+    """문장이 선 자리 (Δt · σ_V × 판) 와 '분리' 칸 수."""
+    S, rows = js("summary.json")["sentences"], []
+    for dt in RP.DTS:
+        for sg in RP.SIGS:
+            c = []
+            for pn in RP.PANELS:
+                x = {s["kind"]: " · ".join(str(q) for q in s["n"]) for s in S if (s["dt"], s["sigma"], s["panel"]) == (dt, sg, pn)}
+                c.append(" / ".join(f"{n} ({x[k]})" for k, n in (("pure", "종류"), ("mixed", "반반")) if k in x) or "—")
+            if any(q != "—" for q in c):
+                rows.append([dt_(dt), sg_(sg), *c])
+    return md(["Δt", "σ_V", "N0", "N1", "N2"], rows) if rows else "(선 문장 없음)"
+
+
+def conditions():
+    """문장에 더 붙은 조건을 판마다 묶는다 — 그 판의 문장이 모두 같으면 한 줄, 관측마다 다르면 따로."""
+    rows, S = [], js("summary.json")["sentences"]
+    for pn in RP.PANELS:
+        x = [s for s in S if s["panel"] == pn]
+        if not x:
+            continue
+        common = [c for c in x[0]["conditions"] if all(c in s["conditions"] for s in x)]
+        rows.append([pn, f"모든 문장 ({len(x)})", "<br>".join(c.replace("|", " ") for c in common) or "—"])
+        for s in x:
+            more = [c for c in s["conditions"] if c not in common]
+            if more:
+                rows.append([pn, f"{dt_(s['dt'])} · {sg_(s['sigma'])} · {'종류' if s['kind'] == 'pure' else '반반'}", "<br>".join(c.replace("|", " ") for c in more)])
+    return md(["판", "어느 문장", "더 붙는 조건"], rows) if rows else "(선 문장 없음)"
 
 
 def s11_obs():
@@ -151,11 +241,11 @@ def recount():
                      f"배제 판정이 다른 것 {sum(x['verdict_bits_differ'] for x in r)} · χ²_min 차 최대 {max(x['max_abs_d_chi2_min'] for x in r):.1e} · Λ 의 상대 차 최대 {max(x['max_rel_d_lam'] for x in r):.1e} · 구간 끝에서 3.84 와의 차 최대 {max(x['max_d_ends'] for x in r):.1e}"])
     if (T / "recount_z.json").exists():
         q = js("recount_z.json")
-        rows.append(["순수 두 가설 사이의 잡음 없는 거리 z", q["n"], f"따로 낸 값 ÷ 표의 값 {q['z_mine_over_table_min']:.6f} – {q['z_mine_over_table_max']:.6f}"])
+        rows.append(["순수 두 가설 사이의 잡음 없는 거리 z", q["n"], f"표와 같은 정의 (다섯 마디를 이차식으로 이음) 로 따로 낸 값 ÷ 표의 값 {q['z_same_def_over_table_min']:.6f} – {q['z_same_def_over_table_max']:.6f} (표는 유효 숫자 여섯 자리) · 더 촘촘한 보간 (아홉 마디 스플라인) 이면 {q['z_spline_over_table_min']:.2f} – {q['z_spline_over_table_max']:.2f} 배 — 그것으로 바꿔도 ②(b)′ 는 대상 {q['rule2b_applies_spline']} · 최소 {q['rule2b_min_count_spline']} / 20 으로 같다"])
     return md(["검산", "대상", "결과"], rows)
 
 
-RP.FRAG.update({"where": where, "s11_obs": s11_obs, "s11_reading": s11_reading, "rules": rules, "widths": widths, "crb": crb, "two_way": two_way, "recount": recount})
+RP.FRAG.update({"compact": compact, "where": where, "why_not": why_not, "mis_visible": mis_visible, "signal_time": signal_time, "threshold_scan": threshold_scan, "sentences_full": sentences_full, "where_sentences": where_sentences, "conditions": conditions, "s11_obs": s11_obs, "s11_reading": s11_reading, "rules": rules, "widths": widths, "crb": crb, "two_way": two_way, "recount": recount})
 
 if __name__ == "__main__":
     if sys.argv[1] == "--write":

@@ -1,0 +1,1129 @@
+{
+ "stops": [],
+ "grid": "uw",
+ "rule5_n0": {
+  "max_n": 0,
+  "of": 3840,
+  "pass": true
+ },
+ "rule2b": {
+  "n": 960,
+  "n_applies": 659,
+  "n_fail": 0,
+  "min_count": 19,
+  "pass": true,
+  "z_ratio_to_C1a_record": [
+   0.9881452455178287,
+   80.41118217261051
+  ],
+  "fails": []
+ },
+ "sentences": [
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 0.1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N1",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N1",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N2",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.0001,
+   "sigma": 0.001,
+   "panel": "N2",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 0.1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 1 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N1",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N1",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N2",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 1 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.001,
+   "sigma": 0.001,
+   "panel": "N2",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 1 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N1",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.01,
+   "sigma": 0.0001,
+   "panel": "N2",
+   "n": [
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) + ΔR0 · ΔV₀ 자유) · (Δt 10 ms · σ_V 0.1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.01,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 10 ms · σ_V 1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "mixed",
+   "dt": 0.01,
+   "sigma": 0.001,
+   "panel": "N0",
+   "n": [
+    46
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 10 ms · σ_V 1 mV) 관측 — 같은 조건에서 면적 · `j₀` 반반 손실을 순수 양끝과 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  },
+  {
+   "kind": "pure",
+   "dt": 0.1,
+   "sigma": 0.0001,
+   "panel": "N0",
+   "n": [
+    48,
+    48
+   ],
+   "conditions": [
+    "격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-)",
+    "두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)"
+   ],
+   "text": "R5 가정 아래 · 1D 균질 truth · 모형을 아는 적합 ((f_A, f_k) 자유) · (Δt 0.1 s · σ_V 0.1 mV) 관측에서 R_ct ×2 손실이 순수 면적인지 순수 `j₀` 인지 가른다. [백색 가우스 잡음 · 전류 정확 · 이상 평탄 상대극 · 단일 이온 SE · PyBaMM 26.8 · AD 는 대리 · 격자 몫 (SOC0.8|taf+, SOC0.8|taf-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|taf+, SOC0.2|taf-) · 두께 격자 몫 (SOC0.8|lin+, SOC0.8|lin-, SOC0.8|taf+, SOC0.8|taf-, SOC0.5|lin+, SOC0.5|lin-, SOC0.5|taf+, SOC0.5|taf-, SOC0.2|lin+, SOC0.2|lin-, SOC0.2|taf+, SOC0.2|taf-)]"
+  }
+ ],
+ "sentences_withheld_by_stop": 0,
+ "predictions": {
+  "P1": {
+   "C1a 가른다 칸": 724,
+   "그 가운데 C2a 분리가 아닌 칸": 0,
+   "by": {
+    "s0|dt0.0001|sv0.0001|N0": [
+     48,
+     0
+    ],
+    "s1|dt0.0001|sv0.0001|N0": [
+     48,
+     0
+    ],
+    "s0|dt0.0001|sv0.001|N0": [
+     48,
+     0
+    ],
+    "s1|dt0.0001|sv0.001|N0": [
+     48,
+     0
+    ],
+    "s0|dt0.001|sv0.0001|N0": [
+     38,
+     0
+    ],
+    "s1|dt0.001|sv0.0001|N0": [
+     38,
+     0
+    ],
+    "s0|dt0.001|sv0.001|N0": [
+     35,
+     0
+    ],
+    "s1|dt0.001|sv0.001|N0": [
+     35,
+     0
+    ],
+    "s0|dt0.01|sv0.0001|N0": [
+     8,
+     0
+    ],
+    "s1|dt0.01|sv0.0001|N0": [
+     8,
+     0
+    ],
+    "s0|dt0.01|sv0.001|N0": [
+     4,
+     0
+    ],
+    "s1|dt0.01|sv0.001|N0": [
+     4,
+     0
+    ],
+    "s0|dt0.1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s1|dt0.1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s0|dt0.1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s1|dt0.1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s0|dt0.0001|sv0.0001|N1": [
+     48,
+     0
+    ],
+    "s1|dt0.0001|sv0.0001|N1": [
+     48,
+     0
+    ],
+    "s0|dt0.0001|sv0.001|N1": [
+     48,
+     0
+    ],
+    "s1|dt0.0001|sv0.001|N1": [
+     48,
+     0
+    ],
+    "s0|dt0.001|sv0.0001|N1": [
+     38,
+     0
+    ],
+    "s1|dt0.001|sv0.0001|N1": [
+     38,
+     0
+    ],
+    "s0|dt0.001|sv0.001|N1": [
+     35,
+     0
+    ],
+    "s1|dt0.001|sv0.001|N1": [
+     35,
+     0
+    ],
+    "s0|dt0.01|sv0.0001|N1": [
+     8,
+     0
+    ],
+    "s1|dt0.01|sv0.0001|N1": [
+     8,
+     0
+    ],
+    "s0|dt0.01|sv0.001|N1": [
+     4,
+     0
+    ],
+    "s1|dt0.01|sv0.001|N1": [
+     4,
+     0
+    ],
+    "s0|dt0.1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s1|dt0.1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s0|dt0.1|sv0.001|N1": [
+     0,
+     0
+    ],
+    "s1|dt0.1|sv0.001|N1": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.001|N1": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.001|N1": [
+     0,
+     0
+    ]
+   }
+  },
+  "P2": {
+   "C1a z ≥ 5 칸": 1286,
+   "그 가운데 C2a 분리": 1284,
+   "by": {
+    "s0|dt0.0001|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.0001|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.0001|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.0001|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.001|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.001|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.001|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.001|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.01|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.01|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.01|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.01|sv0.001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.1|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s1|dt0.1|sv0.0001|N0": [
+     48,
+     48
+    ],
+    "s0|dt0.1|sv0.001|N0": [
+     19,
+     19
+    ],
+    "s1|dt0.1|sv0.001|N0": [
+     19,
+     19
+    ],
+    "s0|dt1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.0001|N0": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.001|N0": [
+     0,
+     0
+    ],
+    "s0|dt0.0001|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s1|dt0.0001|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s0|dt0.0001|sv0.001|N1": [
+     48,
+     48
+    ],
+    "s1|dt0.0001|sv0.001|N1": [
+     48,
+     48
+    ],
+    "s0|dt0.001|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s1|dt0.001|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s0|dt0.001|sv0.001|N1": [
+     48,
+     48
+    ],
+    "s1|dt0.001|sv0.001|N1": [
+     48,
+     48
+    ],
+    "s0|dt0.01|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s1|dt0.01|sv0.0001|N1": [
+     48,
+     48
+    ],
+    "s0|dt0.01|sv0.001|N1": [
+     28,
+     28
+    ],
+    "s1|dt0.01|sv0.001|N1": [
+     28,
+     28
+    ],
+    "s0|dt0.1|sv0.0001|N1": [
+     16,
+     16
+    ],
+    "s1|dt0.1|sv0.0001|N1": [
+     16,
+     16
+    ],
+    "s0|dt0.1|sv0.001|N1": [
+     4,
+     3
+    ],
+    "s1|dt0.1|sv0.001|N1": [
+     4,
+     3
+    ],
+    "s0|dt1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.0001|N1": [
+     0,
+     0
+    ],
+    "s0|dt1|sv0.001|N1": [
+     0,
+     0
+    ],
+    "s1|dt1|sv0.001|N1": [
+     0,
+     0
+    ]
+   },
+   "순수 문장이 선 (Δt · σ_V · 판)": [
+    [
+     0.0001,
+     0.0001,
+     "N0"
+    ],
+    [
+     0.0001,
+     0.0001,
+     "N1"
+    ],
+    [
+     0.0001,
+     0.0001,
+     "N2"
+    ],
+    [
+     0.0001,
+     0.001,
+     "N0"
+    ],
+    [
+     0.0001,
+     0.001,
+     "N1"
+    ],
+    [
+     0.0001,
+     0.001,
+     "N2"
+    ],
+    [
+     0.001,
+     0.0001,
+     "N0"
+    ],
+    [
+     0.001,
+     0.0001,
+     "N1"
+    ],
+    [
+     0.001,
+     0.0001,
+     "N2"
+    ],
+    [
+     0.001,
+     0.001,
+     "N0"
+    ],
+    [
+     0.001,
+     0.001,
+     "N1"
+    ],
+    [
+     0.001,
+     0.001,
+     "N2"
+    ],
+    [
+     0.01,
+     0.0001,
+     "N0"
+    ],
+    [
+     0.01,
+     0.0001,
+     "N1"
+    ],
+    [
+     0.01,
+     0.0001,
+     "N2"
+    ],
+    [
+     0.01,
+     0.001,
+     "N0"
+    ],
+    [
+     0.1,
+     0.0001,
+     "N0"
+    ]
+   ]
+  },
+  "P3": {
+   "dt0.01|sv0.0001|N0": {
+    "s0": 48,
+    "s1": 48,
+    "s0.5": 48
+   },
+   "dt0.01|sv0.0001|N1": {
+    "s0": 48,
+    "s1": 48,
+    "s0.5": 48
+   },
+   "dt0.01|sv0.0001|N2": {
+    "s0": 48,
+    "s1": 48,
+    "s0.5": 48
+   },
+   "dt0.01|sv0.001|N0": {
+    "s0": 48,
+    "s1": 48,
+    "s0.5": 46
+   },
+   "dt0.01|sv0.001|N1": {
+    "s0": 33,
+    "s1": 28,
+    "s0.5": 28
+   },
+   "dt0.01|sv0.001|N2": {
+    "s0": 33,
+    "s1": 28,
+    "s0.5": 28
+   }
+  },
+  "P4": {
+   "Δt ≥ 0.1 s 의 (truth · 칸 · σ_V · 판)": 2304,
+   "비분리": 1445,
+   "분리": 422,
+   "by": {
+    "dt0.1|sv0.0001|N0": {
+     "분리": 175,
+     "경계": 17,
+     "비분리": 0
+    },
+    "dt0.1|sv0.0001|N1": {
+     "분리": 71,
+     "경계": 109,
+     "비분리": 12
+    },
+    "dt0.1|sv0.0001|N2": {
+     "분리": 66,
+     "경계": 115,
+     "비분리": 11
+    },
+    "dt0.1|sv0.001|N0": {
+     "분리": 78,
+     "경계": 39,
+     "비분리": 75
+    },
+    "dt0.1|sv0.001|N1": {
+     "분리": 25,
+     "경계": 70,
+     "비분리": 97
+    },
+    "dt0.1|sv0.001|N2": {
+     "분리": 7,
+     "경계": 87,
+     "비분리": 98
+    },
+    "dt1|sv0.0001|N0": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    },
+    "dt1|sv0.0001|N1": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    },
+    "dt1|sv0.0001|N2": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    },
+    "dt1|sv0.001|N0": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    },
+    "dt1|sv0.001|N1": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    },
+    "dt1|sv0.001|N2": {
+     "분리": 0,
+     "경계": 0,
+     "비분리": 192
+    }
+   }
+  },
+  "P5": {
+   "s0|dt0.0001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0|dt0.0001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0|dt0.001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0|dt0.001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0.5|dt0.0001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0.5|dt0.0001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0.5|dt0.001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s0.5|dt0.001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s1|dt0.0001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s1|dt0.0001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s1|dt0.001|sv0.0001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   },
+   "s1|dt0.001|sv0.001": {
+    "N0": 48,
+    "N1": 48,
+    "N2": 48
+   }
+  }
+ },
+ "multistart": {
+  "by_verdict": {
+   "분리": {
+    "unique_min": 6116,
+    "flat_valley": 23,
+    "multimodal": 0,
+    "other": 17261
+   },
+   "경계": {
+    "unique_min": 1527,
+    "flat_valley": 1321,
+    "multimodal": 0,
+    "other": 1992
+   },
+   "비분리": {
+    "unique_min": 7046,
+    "flat_valley": 2833,
+    "multimodal": 5,
+    "other": 276
+   }
+  },
+  "reached_frac": 0.9972916666666667,
+  "n": 38400,
+  "below_profile_1e-6": 0,
+  "max_below": 1.000444171950221e-10
+ },
+ "two_way": {
+  "n": 576,
+  "n_ok": 576,
+  "n_error": 0,
+  "n_narrow": 0,
+  "n_wide": 0
+ },
+ "diagnostics": {
+  "profiles": 115200,
+  "n_bad_total": 0,
+  "axis_gap": [
+   -9.99591520667309e-11,
+   0.00024383194563881716
+  ],
+  "max_pieces": 1,
+  "cells_both": 0,
+  "nonfinite": 0
+ }
+}
