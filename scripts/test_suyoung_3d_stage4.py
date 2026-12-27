@@ -1296,7 +1296,7 @@ def stand_in_fit(k):
     own.mkdir(parents=True, exist_ok=True)
     (own / "s202_c14.part1.state_step_400.npz").write_text("of the trial")
     what, t0 = how["fit"][min(int(k), len(how["fit"])) - 1], time.monotonic()
-    while time.monotonic() - t0 < (600 if what == "hangs" else how["fit_s"]):
+    while time.monotonic() - t0 < (60 if what == "hangs" else how["fit_s"]):
         if came:
             return 143
         time.sleep(0.01)
@@ -1420,6 +1420,13 @@ class Fit(Temp):
         self.assertEqual(([q["claim"] for q in self.rec()["attempts"]], s3.seen_so_far(), self.left()), ([1, 2, 3], {}, []))
         shutil.rmtree(s3.OUT)
         self.assertEqual(self.attempt("host"), "BROKEN")                                                      # the memory of the machine, not that of the card
+
+    def test_what_a_lost_one_has_left_goes(self):
+        """The machine of the first attempt was lost and with it nobody was there to clear up: the second one does, before it begins."""
+        s3.write(s3.OUT / "fit/1/beds/s202_c14.part1.state_step_400.npz", "of an attempt that was lost")
+        self.assertEqual(len(self.left()), 1)
+        self.assertEqual(self.attempt("fits", k=2), "FITS")
+        self.assertEqual((self.left(), (s3.OUT / "fit").exists()), ([], False))
 
     def test_it_asks_for_more_room(self):
         """As a run would: the same again with more colours, in a new process; that is no attempt that broke.  Asked again and again: broken."""
@@ -2791,15 +2798,15 @@ print(json.dumps(out))
         import suyoung_3d_engine_v2 as eng
         bed = eng.bed_from_packing(cells_per_d_se=4, seed=5, **mk.TINY_BOX)
         with guest(self.d / "run"):
-            first = rn.kept_marks(bed, "a")
+            first = rn.kept_marks(bed, "a", s3.OUT)
             other = rn.dataclasses.replace(bed, mx=bed.mx * (1.0 + 2.3e-16 * np.random.default_rng(1).integers(-1, 2, bed.mx.shape)))
             self.assertNotEqual(other.fingerprint(), bed.fingerprint())
-            self.assertEqual(rn.kept_marks(other, "a").fingerprint(), first.fingerprint())
+            self.assertEqual(rn.kept_marks(other, "a", s3.OUT).fingerprint(), first.fingerprint())
             self.assertEqual(first.fingerprint(), bed.fingerprint())
             with self.assertRaises(SystemExit):
-                rn.kept_marks(rn.shifted(bed, (0.5, 0.5)), "a")
+                rn.kept_marks(rn.shifted(bed, (0.5, 0.5)), "a", s3.OUT)
             with mock.patch.object(os, "link", side_effect=OSError("no links here")):
-                self.assertEqual(rn.kept_marks(bed, "b").fingerprint(), bed.fingerprint())
+                self.assertEqual(rn.kept_marks(bed, "b", s3.OUT).fingerprint(), bed.fingerprint())
             self.assertEqual(sorted(f.name for f in (self.d / "run/out/marks").iterdir()), ["a.npy", "b.npy"])
 
     def test_the_bytes_of_the_fields(self):

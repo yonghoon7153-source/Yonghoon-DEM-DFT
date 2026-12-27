@@ -3,7 +3,7 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  THE NUMBERS MEAN NOTHING (one or t
 
 $ (block pasted · tight)
 --- 점검 · 단계 ④ · 카드 1 장으로 · 잡마다 한 장 · 시간 한도 24 시간 ---
-충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도
+충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도 · 맨 먼저 5 분쯤 = 14 칸 침대가 카드에 들어가는지
   ✅ 항복이 채워져 있음 (단계 ③ 에서 온 값)
   ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
   ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
@@ -25,9 +25,10 @@ $ start 0.6    (s101_c8_xy made to break down)
 보기: watch -n 60 bash ~/suyoung3d_stage4_grid_20261224/s4_tool.sh status
 
 $ status    (after the first four)
-단계 ④ AM 하중 몫과 격자 · 12-27 02:26:10 · 개발 자료
-  카드 줄 1 · job 990001 도는 중 265s / 한도 24:00:00
+단계 ④ AM 하중 몫과 격자 · 12-27 04:00:11 · 개발 자료
+  카드 줄 1 · job 990001 도는 중 202s / 한도 24:00:00
   카드 줄 1 · 기다리는 잡 5 개 (앞 잡 다음)
+14 칸 시험: ✅ 카드에 들어간다 — 카드 메모리는 읽지 못함 · 걸음마다 8 ms → 14 칸 한 런 약 0 시간 [이른 어림: 알갱이가 닿을수록 걸음이 느려져 1.46 배로 셈]
 도는 것
   s202 · 8 칸 · x 로 반 칸 옮김 — 준비 중 (알갱이 놓기 · 셈 준비) · 이 런은 약 0.0 시간 더
 읽은 것 — 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 몫
@@ -44,8 +45,9 @@ $ status    (after the first four)
 지금까지 쓴 카드 시간 0.1 (끝난 것만) · 읽은 런 4 개 / 14
 
 $ status
-단계 ④ AM 하중 몫과 격자 · 12-27 02:34:24 · 개발 자료
+단계 ④ AM 하중 몫과 격자 · 12-27 04:05:54 · 개발 자료
   큐에 우리 잡 없음 (아래에 남은 것이 있으면 같은 start 줄)
+14 칸 시험: ✅ 카드에 들어간다 — 카드 메모리는 읽지 못함 · 걸음마다 8 ms → 14 칸 한 런 약 0 시간 [이른 어림: 알갱이가 닿을수록 걸음이 느려져 1.46 배로 셈]
 도는 것: 없음
 읽은 것 — 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 몫
   s202 · 8 칸   AM 몫 0.741 (뚜껑 0.63 · 바닥 0.74) · 고체 몫 0.5580 · 기공 44.0 %
@@ -76,16 +78,16 @@ $ status
     + SE 가 지는 몫 (고른 격자가 없어 12 칸에서 셈): s101 0.142 에 남은 오차 0.143 = 101 % · s202 0.210 에 남은 오차 0.147 = 70 % (선 10 %) → SE 압력을 말하지 않는다
 스스로 멈춘 런 (다시 하지 않는다): s101 · 8 칸 · x · y 로 반 칸 옮김 — SURFACE_POINTS_LOST: made up
 더 시작할 런이 없다 → collect
-지금까지 쓴 카드 시간 0.2 (끝난 것만) · 읽은 런 13 개 / 14
+지금까지 쓴 카드 시간 0.1 (끝난 것만) · 읽은 런 13 개 / 14
 
 $ collect
-PACKED stage4_return.tgz · 파일 245 개 · 0.3 MB · sha256 5c9e657d12c3d60525efa3e727518caf76cd8326f2c453f6a6c96d03d75ce244 · 끝: 흔들림이 큼
+PACKED stage4_return.tgz · 파일 250 개 · 0.3 MB · sha256 2b50faa71ec5cd8a90125d18989fc6489a905c23b2cf654d47472bd46446054e · 끝: 흔들림이 큼
 ✅ 가져올 묶음 하나: ~/suyoung3d_stage4_grid_20261224/stage4_return.tgz
 
 $ judge
 # 단계 ④ AM 하중 몫과 격자 — 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID / TINY_TRIAL tight · physics_result false · 묶음 sha256 5c9e657d12c3d60525efa3e727518caf76cd8326f2c453f6a6c96d03d75ce244
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID / TINY_TRIAL tight · physics_result false · 묶음 sha256 2b50faa71ec5cd8a90125d18989fc6489a905c23b2cf654d47472bd46446054e
 > 기준 = `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 그대로 · 정밀한 셈 · 고친 엔진 (배정밀도로 옮김)
 > 항복 (단계 ③) = 마찰 0.5 에서 0.6 GPa · 마찰 0 에서 0.7 GPa
 > 판 = 봉인한 단계 ③ · 둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)
@@ -147,3 +149,4 @@ $ judge
 (the tables of the readings: as in the other trial, left out here)
 
 - 스스로 멈춘 런 (다시 하지 않는다): s101 · 8 칸 · x · y 로 반 칸 옮김: SURFACE_POINTS_LOST: made up
+- 맨 앞의 시험 (읽는 값이 아니다) — 14 칸 시험: ✅ 카드에 들어간다 — 카드 메모리는 읽지 못함 · 걸음마다 8 ms → 14 칸 한 런 약 0 시간 [이른 어림: 알갱이가 닿을수록 걸음이 느려져 1.46 배로 셈]
