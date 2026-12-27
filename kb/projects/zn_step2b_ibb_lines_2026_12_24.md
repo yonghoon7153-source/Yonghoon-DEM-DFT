@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄"
 date: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, runbook]
-status: 열 종의 제출 줄 준비됨 (사용자가 붙인다) · 앞 여섯 종은 12-24 밤에 드린 줄로도 낼 수 있었다 · 요오드 네 종을 12-25 에 더했다
+status: ⏸ 쓰지 않는다 — 12-27 에 gabia · kgy 로 옮겼다 (사용자 자리에서 ibb 에 들어갈 수 없다) · 한 번도 내지 않았다 (12-27 11:03 큐 화면)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -16,6 +16,8 @@ evidenceScope: single-source
 ---
 
 # Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄
+
+> ⏸ **이 문서의 제출 줄은 붙이지 않아요.** 사용자 12-27 *'ibb는 지금 내 자리 ip가 바뀌어서 접속이 안돼 … 우선 kgy gabia에서 진행하자'*. 열 종은 `kb/projects/zn_step2b_own_machines_2026_12_27.md` 의 줄로 우리 기계에서 돌아요. 여기 줄을 붙이면 같은 계산이 두 번 돌아요 — 스크립트는 이것을 못 막아요 (비준된 개정 2 가 아직 살아 있어요).
 
 사용자 12-24 *'ibb 먼저 시작'* (카드 개정 2 · `D-2026-12-24-zn-binder-cluster-amend2`). 첫 묶음 (줄여도 되는지 확인하는 여덟 종) 의 답을 기다리지 않고 남은 열 종을 ibb CPU 에서 먼저 돌려요. **값은 첫 묶음을 읽은 뒤에만 읽어요.** 확인에 걸리면 카드가 정한 계산을 더 얹어요 — 돌린 것을 버리지 않아요.
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 계획 `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` · 첫 묶음 `kb/projects/zn_step2_start_lines_2026_12_24.md` · ibb 점검 `kb/projects/zn_step2_ibb_check_2026_12_24.md`.

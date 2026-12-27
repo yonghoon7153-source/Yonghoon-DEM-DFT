@@ -174,6 +174,7 @@ def t_gabia(H):
 
 def t_differ(H):
     H.setenv(FAKE_ORCA_E=hit2_e({"h2o_b3g_smd": 3e-6})); o = H.go(); chk("⛔ 다르다 h2o_b3g_smd" in o and "hit2 와 다르다" in o and "보내 주세요" in o and not os.path.exists(H.R) and H.calls() == PROBE, "⛔음성: 물 하나가 3e-6 Eh 다르면 시작하지 않는다")
+    time.sleep(1.1)      # 점검 폴더 이름이 초 단위다 — 같은 초에 두 번 붙이면 앞의 점검을 이어받는다 (사람은 그럴 수 없다)
     H.setenv(FAKE_ORCA_E=hit2_e(), FAKE_ORCA_PLAN="h2o_r2_smd=scf"); o = H.go(); chk("점검이 멈췄다" in o and "hit2 와 다르다" not in o and not os.path.exists(H.R), "⛔음성: 점검의 물 계산이 안 되면 시작하지 않는다")
 
 

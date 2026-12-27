@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄"
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 tags: [zn-battery, Zn 배터리, orca, hit2, gabia, kgy, cpu, runbook]
-status: gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) · hit2 (12-24 20:56 · 랭크 여덟) 에서 도는 중 · kgy 는 바빠서 걸어 두기 줄
+status: gabia 다섯 종 끝 (12-25 13:40 · 17.1 시간 · 랭크 다섯) · hit2 한 종 끝 (12-25 14:03 · 17.1 시간 · 랭크 여덟) → 올리기 차례 · kgy 세 종은 12-27 14:32 에 걸어 뒀다
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -17,7 +17,7 @@ evidenceScope: single-source
 
 # Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄
 
-사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟을 읽어야 나머지의 값을 봐요. 둘째 묶음 열 종은 ibb 에서 먼저 시작해요 (사용자 12-24 *'ibb 먼저 시작'* · 개정 2 · `kb/projects/zn_step2b_ibb_lines_2026_12_24.md`).
+사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟을 읽어야 나머지의 값을 봐요. 둘째 묶음 열 종은 이 답을 기다리지 않고 시작해요 (사용자 12-24 *'ibb 먼저 시작'* · 개정 2). 12-27 에 도는 곳을 ibb 에서 gabia · kgy 로 옮겼어요 (`kb/projects/zn_step2b_own_machines_2026_12_27.md`).
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 계획 `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` · 결정 `D-2026-12-24-zn-binder-cluster-amend1`.
 
 | 기계 | 종 | 어림 (시간) |
@@ -27,7 +27,7 @@ evidenceScope: single-source
 | kgy | paa1_m · i3_paa1_m · paa3rr_m | 33 (23 – 54) |
 
 - 종 하나는 한 기계에서 끝까지 돌아요 (개정 1). 가장 긴 종 하나가 hit2 에서 39 시간쯤이라 셋이면 충분해요. ibb 는 다음 묶음부터 써요 — 이 묶음에서는 하루 반이 하루 조금 넘게로 줄 뿐이에요.
-- 어림은 `tools/zn/zn_cost.py` 의 것이고 세 배쯤 틀릴 수 있어요.
+- 어림은 `tools/zn/zn_cost.py` 의 것이고 세 배쯤 틀릴 수 있어요. **잰 값 (12-25)**: hit2 17.1 시간 (어림의 0.44 배) · gabia 17.1 시간 (0.45 배).
 
 ## 시작하는 줄 — 기계마다 하나
 

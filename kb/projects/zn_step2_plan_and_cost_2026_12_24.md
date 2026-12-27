@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구"
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 tags: [zn-battery, Zn 배터리, orca, cost, conformer, screening, tool]
-status: ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 · 상한 2 주 · §6) · 점수의 눈가림 확인 통과 (12-24) · 시작 구조 만들기 전 확인 둘 끝 (12-24 · COSMO 그대로 · Zn 종은 두 걸음 · §4) · 첫 묶음 시작 (gabia · 12-24 20:33) · 둘째 묶음을 ibb 에서 먼저 (개정 2 · 사용자 12-24) · 열 종 봉인 · ibb 제출 줄 (앞 여섯 종 12-24 밤 · 요오드 네 종 12-25)
+status: ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 · 상한 2 주 · §6) · 점수의 눈가림 확인 통과 (12-24) · 시작 구조 만들기 전 확인 둘 끝 (12-24 · COSMO 그대로 · Zn 종은 두 걸음 · §4) · 첫 묶음 gabia · hit2 몫 끝 (12-25 · 어림의 0.45 배) · kgy 몫 걸어 둠 (12-27) · 둘째 묶음을 먼저 (개정 2 · 사용자 12-24) · 열 종 봉인 · 도는 곳을 ibb 에서 gabia · kgy 로 (12-27 · 개정 3 제안)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -105,7 +105,8 @@ evidenceScope: multi-source-mixed
 - **`tools/zn/zn_slurm.py`** — ibb 의 Slurm 잡 안에서 러너를 부르는 껍질. 러너는 기계 전체의 부하를 보고 비켜 가는데 ibb 노드에는 남의 잡이 늘 있어서, Slurm 이 준 몫만 보게 한다. 시험 29 · 깨뜨린 18 가지 모두 빨간불.
 - **`tools/zn/zn_ibb_check.sh`** — ORCA 를 옮긴 뒤 ibb 의 CPU 노드에 점검 잡 하나를 내는 줄 (`kb/projects/zn_step2_ibb_check_2026_12_24.md`). 가짜 ibb 에서 시험 37 · 깨뜨린 13 가지 모두 빨간불.
 - **`tools/zn/zn2_start.sh`** — hit2 · gabia · kgy 의 시작 · watch · 올리기 (`kb/projects/zn_step2_start_lines_2026_12_24.md`).
-- **`tools/zn/zn2_ibb.sh`** · `zn2_ibb.sbatch` · `zn2_ibb.py` — 둘째 묶음을 ibb 에 내고 · 보고 · 올리는 줄 (`kb/projects/zn_step2b_ibb_lines_2026_12_24.md`). 앞의 잡이 도는 동안 표에 줄을 더해 다시 붙이는 길까지 시험했다 (가짜 클러스터에서만).
+- **`tools/zn/zn2_ibb.sh`** · `zn2_ibb.sbatch` · `zn2_ibb.py` — 둘째 묶음을 ibb 에 내고 · 보고 · 올리는 줄 (`kb/projects/zn_step2b_ibb_lines_2026_12_24.md`). 앞의 잡이 도는 동안 표에 줄을 더해 다시 붙이는 길까지 시험했다 (가짜 클러스터에서만). ⏸ 한 번도 쓰지 않았다 — 12-27 에 우리 기계로 옮겼다.
+- **`tools/zn/zn2b_start.sh`** — 둘째 묶음을 gabia · kgy (또는 hit2) 에서 시작 · watch · 세우기 · 올리기 (`kb/projects/zn_step2b_own_machines_2026_12_27.md`). 첫 묶음이 돌거나 기계가 바쁘면 스스로 걸어 두고 비면 시작한다. 가짜 기계에서 시험 57 (kgy 는 옛 git · 옛 파이썬으로도) · 깨뜨린 15 가지 모두 빨간불.
 - 아직 없는 것: ESP 등치면 판독 (5 단계).
 
 **시험 운전 (12-24 · 클라우드에서 · 입력으로 쓰지 않는다)** — 원자료와 잰 스크립트는 `db/raw/zn_start_search_trial_2026_12_24/`. 줄인 2 단계의 18 종이 모두 두 묶음에서 쓸 구조를 냈고, 좌표에서 분자를 다시 만들어 보는 따로 된 검사에서 분자와 배열이 다 맞았다. 그 사이에 다섯을 고쳤다.
@@ -191,6 +192,8 @@ evidenceScope: multi-source-mixed
    12-24 아침까지는 hit2 와 kgy 둘로 3 주라고 적었다 — 사용자가 CPU 기계를 여럿 써도 된다고 해서 고쳤다.
 
 ⏩ **개정 2 (사용자 12-24 20:32 *'ibb 먼저 시작'* · `D-2026-12-24-zn-binder-cluster-amend2`)**: 둘째 묶음 (사슬 2 · 3 토막의 남은 열 종) 은 첫 묶음의 확인을 기다리지 않고 ibb 의 CPU 40 칸에서 시작한다. 규칙과 기준은 그대로다. 열 종의 값은 첫 묶음의 판독을 적은 뒤에만 읽는다. 첫 묶음이 떨어지면 버리지 않고 이완을 더한다.
+
+⏩ **개정 3 제안 (12-27 · `D-2026-12-27-zn-binder-cluster-amend3` · proposed)**: 사용자 12-27 *'ibb는 지금 내 자리 ip가 바뀌어서 접속이 안돼 … 우선 kgy gabia에서 진행하자'*. 도는 곳만 바꾼다 — gabia 여섯 종 (바인더 토막 셋 · 아연에 붙은 토막 셋), kgy 요오드 네 종 (첫 묶음이 끝난 뒤 저절로 · 사용자가 고르면 hit2). 어림은 첫 묶음에서 잰 비 0.45 를 곱해 gabia 21 – 38 시간 · kgy 17 – 31 시간 · hit2 13 – 24 시간이다.
 
 **ibb 를 보는 줄** (검사용 · 보기만 한다 · 끝에 1 분짜리 확인 잡 하나를 CPU 한 칸으로 내서 CPU 이름을 읽는다 · 90 초 안에 자리가 안 나면 저절로 거둔다):
 
