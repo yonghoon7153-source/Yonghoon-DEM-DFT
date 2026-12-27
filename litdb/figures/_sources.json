@@ -6695,5 +6695,13 @@
   "pdfs": [
    "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf"
   ]
+ },
+ "schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode": {
+  "figures": 50,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf"
+  ]
  }
 }

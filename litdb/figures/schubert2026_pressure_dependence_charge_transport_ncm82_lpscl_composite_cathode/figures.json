@@ -1,0 +1,1337 @@
+{
+ "slug": "schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode",
+ "dpi": 300,
+ "maxpx": 2991,
+ "generated": "2026-12-27",
+ "sources": [
+  "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+  "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "figures": [
+  {
+   "key": "fTOC",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_TOC.png",
+   "caption": "그래픽 초록 (원문에 캡션 없음): 압력이 클수록 σ_eff 가 커지고 전자 쪽이 더 가파르다는 모식",
+   "rotated_deg": 0,
+   "bbox": [
+    325,
+    250,
+    558.5,
+    357.5
+   ],
+   "w": 1298,
+   "h": 599,
+   "dpi": 400,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "초록 옆 그림 — 캡션이 없어 도구가 잡지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 왼쪽 모식 셋과 오른쪽 그래프가 다 들어온 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic illustration of powder preparation and employed symmetric cell configurations. Three powder fractions (denoted as SE-L, SE-M and SE-S) were obtained by solvent-assisted sieving, and one powder fraction (SE-WM) was obtained by solvent-assisted milling. EIS was performed at different stack pressures using three different multi-layer cell stacks to determine σion of the pure SE materials as well as σel,eff and σion,eff of NCM:LPSCl composites.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    349.5
+   ],
+   "w": 2137,
+   "h": 1224,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 가루 만드는 두 칸 · 셀 세 가지 · 동그라미 확대 셋 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Colored SEM images of SE powders and results of particle size analysis. SEM images are sections of larger high-resolution images (see Figure S1) which contain 15,000−25,000 particles. a) SE-L, b) SE-M, c) SE-S; d) SE-WM. e) Cumulative particle size distributions as obtained by deep-learning assisted analysis of SEM images. Grey dashed lines indicate the mesh widths of the employed sieves, solid lines mark the D50-values corresponding to the powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    293
+   ],
+   "w": 2137,
+   "h": 988,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: SEM 네 칸 · 누적 분포와 D50 표지 넷 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. FIB-SEM images of NCM:LPSCl cathode composites with different LPSCl particle sizes. NCM particles appear bright, whereas LPSCl particles appear dark. a) SE-L, b) SE-M, c) SE-S; d) SE-WM.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    231
+   ],
+   "w": 2137,
+   "h": 730,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 단면 넷과 눈금자 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. a) Evolution of σion of SE pellets measured with (carbon-CC|SE|carbon-CC) cells for different stack pressures (impedance spectra are depicted in Figure S6). The dark gray line depicts the stack pressure for each pressure step. The colored lines are the average of 2−3 samples and shaded areas indicate minimum and maximum values of these samples. b) Evolution of σion for the second pressure cycle (pressure steps 15−39) normalized to the maximum value. Increasing and decreasing pressure are indicated by right-pointing and left-pointing arrows, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    235.5,
+    559.5,
+    461
+   ],
+   "w": 2137,
+   "h": 940,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: a (압력 단계 + σ) · b (정규화) · 범례 · 축 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Impedance spectra of ion blocking (carbon-CC|composite|carbon-CC) cells and corresponding fits. Depicted are exemplary spectra recorded during increasing pressure of the second pressure cycle. b) Evolution of σel,eff of the composites for different stack pressures. The gray line depicts the stack pressure for each pressure step. Lines are the average of 2−3 samples and shaded areas indicate minimum and maximum values of these samples. c) Evolution of σel,eff for the second pressure cycle (pressure steps 15−39) normalized to the maximum value (the evolution of σel of the CAM is depicted in Figure S14). Increasing and decreasing pressure are indicated by right-pointing and left-pointing arrows, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    459.5
+   ],
+   "w": 2137,
+   "h": 1682,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: a · b · c 세 칸과 범례 · 축 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Resistance of the In/(InLi)x|SE interface at different stack pressures for (In/(InLi)x|SE|In/(InLi)x) cells without prior pressurization of the In/(InLi)x layer (blue) and with prior pressurization of the In/(InLi)x layer at 375 MPa (red). Lines are the average of three samples and shaded areas indicate minimum and maximum values of these samples. When the cell is not pressurized beforehand, poor spectrum quality prevents fitting with a R-(R-CPE) equivalent circuit below 50 MPa. Note that the fit value was divided by two to account for the symmetric configuration.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    295,
+    349
+   ],
+   "w": 1035,
+   "h": 1222,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 압력 단계 칸 · 두 곡선과 음영 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7. a) Impedance spectra of electron blocking (In/(InLi)x|SE|composite|SE|In/(InLi)x) cells and corresponding fits. Depicted are exemplary spectra recorded during increasing pressure of second pressure cycle. b) σion,eff of the composites for different stack pressures. The gray line depicts the stack pressure for each pressure step. Lines are the average of 2−3 samples and shaded areas indicate minimum and maximum values of these samples. c) σion,eff for the second pressure cycle (pressure steps 15−39) normalized to the maximum value. Increasing and decreasing pressure are indicated by right-pointing and left-pointing arrows, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    479.5
+   ],
+   "w": 2137,
+   "h": 1765,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: a · b · c 세 칸과 범례 · 축 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 11,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Electrochemical cycling performance of SSB cells. Circles are the average of two cells and shaded areas indicate minimum and maximum values of these cells. a) Cathode without carbon nanofibers. b) Cathode with 3 wt % carbon nanofibers. SE-WM was used as catholyte. The areal capacity is 3.2 mAh cm−2.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559.5,
+    240
+   ],
+   "w": 2137,
+   "h": 767,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: a · b 와 율 표지 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 12,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Schematic depiction of the influence of stack pressure on the effective electronic and ionic conductivities for different composites.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    295,
+    317
+   ],
+   "w": 1035,
+   "h": 1088,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 모식 전체 · 캡션 끝 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: SEM images of LPSCl powders used for particle size analysis. The color overlay represents the result of a deep learning-based instance segmentation. An individual color is assigned to each identified particle. The untreated LPSCl powder (a) exhibits a broad distribution of particle sizes. Wet sieving allows to separate the untreated powder into three powder fractions SE-L (b), SE-M (c) and SE-S (d). An additional powder fraction SE-WM (e) with comparable particle sizes to SE-S is obtained by wet milling of the untreated powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    772
+   ],
+   "w": 1938,
+   "h": 2942,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 다섯 칸과 눈금자 · 캡션 여섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Cumulative size distributions as obtained by analysis of segmented SEM images. Number-based distributions (a) and area-based distributions (b) can be directly extracted from the segmentation. For calculation of the volume-based distribution (c) spherical particles with the equivalent diameter were assumed. The equivalent diameter corresponds to a circle with the same area as the particle.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    382
+   ],
+   "w": 1938,
+   "h": 1317,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 세 칸과 체 눈 점선 · 캡션 다섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Segmented FIB-SEM images of composite cathodes depicting CAM (grey), SE (yellow), and pores (black). (a) SE-L. (b) SE-M. (c) SE-S. (d) SE-WM. For the segmentation, a machine learning-based method was used which has been used for the segmentation of composite cathodes by Minnmann et al. and was described in this study in detail.[1] In short, a pre-trained convolutional neural network is used for feature extraction. A random forest classifier is subsequently used for pixelwise classification. The segmentation was performed in Python using Keras and Scikit-learn.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    574
+   ],
+   "w": 1938,
+   "h": 2117,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 분할 영상 넷 · 캡션 일곱 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Phase fractions extracted from the segmented images for (a) CAM, (b) SE, and (c) pores. The 70:30 weight ratio yields approximately equal CAM and SE volume fractions. The porosity is similar for all samples and in the range of 12% to 13%. We note that the microstructural representativity of a single image is limited and the determined phase fractions will deviate from that in the composite. This limitation is most pronounced for SE-L, where CAM and SE fractions differ considerably from the expected values. As pores are predominantly located between CAM particles, an underestimation of the porosity of this sample is expected as well.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    385
+   ],
+   "w": 1938,
+   "h": 1330,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 막대 세 칸 · 캡션 여덟 줄 (12 % – 13 % 문장까지) (2026-12-27)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Chord length distributions (CLD) for (a) CAM phase, and (b) SE phase. The determination of CLDs from the segmentations was implemented in Python using the PoreSpy library.[2] The chord lengths of the CAM phase are mostly below 5 µm, which is consistent with the CAM particle size (D50 = 3-5 µm). The SE particle size does not influence the CLDs of the CAM phase, as SE particles and pores both result in a truncation of the cords. While the broad CLD confirms large SE particles for SE-L, differences of SE-M, SE-S and SE-WM are only weakly pronounced. As described above, the microstructural representativity of a single image is limited and the determined CLDs will deviate from that in the composite.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    408,
+    531,
+    741
+   ],
+   "w": 1938,
+   "h": 1388,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 두 칸 · 캡션 여덟 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Impedance spectra of LPSCl pellets in an ion blocking symmetric cell configuration measured at 2 MPa, 50 MPa, 150 MPa and 375 MPa. (a) untreated. (b) SE-L. (c) SE-M. (d) SE-S. (e) SE-WM. For determination of the ionic conductivity σion the spectra were fitted with an equivalent circuit (R-CPE). The cell stack comprises the SE pellet (yellow) confined on both sides by a carbon-coated aluminum foil disc (black) and hard-metal pistons (grey).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    399
+   ],
+   "w": 1938,
+   "h": 1388,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 다섯 칸 · 캡션 다섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Impedance spectra of LPSCl pellets in an ion blocking symmetric cell configuration measured at 2 MPa, 50 MPa, 150 MPa and 375 MPa when the pellet is in direct contact to the hard-metal piston (a) and when a carbon-coated aluminum foil disc is placed on both sides (b). (c) At stack pressures below 50 MPa to 100 MPa the overall resistance is significantly decreased which is attributed to mitigation of the contact resistance by the additional carbon layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    424,
+    531,
+    755.5
+   ],
+   "w": 1938,
+   "h": 1382,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 세 칸 · 캡션 여섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: Estimation of the pellet thickness using the CompreDrive stepper motor position. The measurement setup comprises a stepper motor which increases or decreases the steps to control the pressure. To estimate the sample thickness the steps driven by the motor were monitored and a conversion factor of 2.848 nm step−1 was used to calculate the thickness change. To account for an expected length change of the measurement setup itself under applied pressure, an identical measurement protocol was performed with an empty cell and used for baseline subtraction.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    400
+   ],
+   "w": 1938,
+   "h": 1392,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 두 곡선 · 캡션 일곱 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Relative density of a LPSCl (untreated) pellet (a) and a composite (b) when the pressure is increased from 2 MPa to 375 MPa. Estimated thickness change compared to the initial pellet thickness of the LPSCl pellet (c) and the composite (d). Lines are the average of two samples and shaded areas indicate minimum and maximum values of both samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    554.5
+   ],
+   "w": 1938,
+   "h": 2036,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 네 칸 · 캡션 네 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: Calculated Mo-Kα X-ray diffractrogram of LPSCl (black) and measured diffractrograms of untreated LPSCl (blue), sieved LPSCl (red) and milled LPSCl (green). The milled sample shows a slight peak broadening which indicates a lower crystallinity.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    349
+   ],
+   "w": 1938,
+   "h": 1180,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 네 회절선 · 캡션 세 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 10,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: Individual measurements of σion for three SE-WM samples. One sample shows distinctly different values at low pressures but σion agrees well at higher pressures with the other two samples. This is attributed to a poor contact between sample surface and current collector due to a kinked, i.e., non-planar, carbon-coated aluminum foil disc or a stuck piston.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    374,
+    531,
+    673.5
+   ],
+   "w": 1938,
+   "h": 1249,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 세 시료 곡선 · 캡션 네 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 11,
+   "file": "fig_S12.png",
+   "caption": "Figure S12: Impedance spectra of composite pellets in an ion blocking symmetric cell configuration measured at 2 MPa, 50 MPa, 150 MPa and 375 MPa when the pellet is in direct contact to the hard-metal piston (a) and when a carbon-coated aluminum foil disc is placed on both sides (c). (b) and (d) are enlarged views of (a) and (c), respectively. In line with results of SE pellets, the carbon layer results in a reduction of the impedance. In contrast to SE pellets, a reduction is also visible at stack pressures above 100 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    354.5
+   ],
+   "w": 1938,
+   "h": 1203,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 네 칸 · 캡션 여섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 11,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Transmission line models used for determining effective electronic conductivity σel,eff (a) and effective ionic conductivity σion,eff (b) from impedance spectra of symmetric cell configurations.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    380,
+    531,
+    698.5
+   ],
+   "w": 1938,
+   "h": 1328,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 등가회로 둘 · 캡션 세 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 12,
+   "file": "fig_S14.png",
+   "caption": "Figure S14: Pressure dependence of the electronic conductivity σel of the CAM.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    292
+   ],
+   "w": 1938,
+   "h": 942,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 곡선 하나 · 캡션 한 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 12,
+   "file": "fig_S15.png",
+   "caption": "Figure S15: Electronic interface resistance r_el,int (a) and electronic bulk resistance r_el,bulk (b) as determined by fitting of the impedance spectra of composites in ion blocking (carbon-CC|composite|carbon-CC) cells. The colored lines are the average of 2-3 samples and shaded areas indicate minimum and maximum values of these samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    316,
+    531,
+    615.5
+   ],
+   "w": 1938,
+   "h": 1249,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 두 칸 · 캡션 네 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 13,
+   "file": "fig_S16.png",
+   "caption": "Figure S16: Normalized intensity of selected fragments as measured by time-of-flight secondary-ion mass spectrometry of NCM particles. The NCM powder was pressed into a pellet and the measurements were conducted at the pellet surface.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    336
+   ],
+   "w": 1938,
+   "h": 1125,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 네 조각 이온 곡선 · 캡션 세 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 13,
+   "file": "fig_S17.png",
+   "caption": "Figure S17: Impedance spectra of LPSCl pellets in an electron blocking symmetric cell configuration measured at 2 MPa, 50 MPa, 150 MPa and 375 MPa. When the In/(InLi)x-layer was not pressurized (a), the impedance shows a pronounced pressure dependence. The pressure dependence is considerably weaker when the whole cell stack is pressurized prior to the EIS measurement (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    390,
+    531,
+    659
+   ],
+   "w": 1938,
+   "h": 1121,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 두 칸 · 캡션 다섯 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 14,
+   "file": "fig_S18.png",
+   "caption": "Figure S18: σel,eff (a) and σion,eff (b) of the composites as a function of stack pressure and median particle size D50.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    303.5
+   ],
+   "w": 1938,
+   "h": 990,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 두 칸 · 범례 · 캡션 두 줄 (2026-12-27)"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 15,
+   "file": "fig_S19.png",
+   "caption": "Figure S19: First cycle charge (red) and discharge (blue) curves of SSB cells without and with 3 wt.% conductive carbon fibers in the composite cathode. (a) Without carbon at 125 MPa. (b) With carbon at 125 MPa. (c) Without carbon at 75 MPa. (d) With carbon at 75 MPa. (e) Without carbon at 5 MPa. (f) With carbon at 5 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    531,
+    604.5
+   ],
+   "w": 1938,
+   "h": 2244,
+   "dpi": 300,
+   "src": "12._Sup_Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 확인: 여섯 칸 · 캡션 네 줄 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 6,
+   "file": "eq_01_sigma_ion_constant_thickness.png",
+   "caption": "식 1 · σ_ion = l / (R_ion · A) — 두께 l 을 압력과 무관한 상수로 놓았다",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    56.5,
+    559,
+    92
+   ],
+   "w": 1368,
+   "h": 199,
+   "dpi": 400,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호 (1) 을 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p01_abstract",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "초록 — 전자 쪽은 압력에 매우 민감, 이온 쪽은 덜 민감, SE 입경은 압력 의존을 바꾸지 않는다",
+   "rotated_deg": 0,
+   "bbox": [
+    47.5,
+    250,
+    559,
+    463.5
+   ],
+   "w": 2133,
+   "h": 891,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p03_particle_size_volume_basis",
+   "page": 3,
+   "file": "txt_p03_particle_size_volume_basis.png",
+   "caption": "입경 — SEM 영상 분할, 최대 Feret 지름 축, 등가원 지름의 구로 놓은 부피 기준 D50 25 · 8.4 · 5.4 · 4.3 µm",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      47.5,
+      637.5,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      311.5,
+      356,
+      559,
+      377.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      311.5,
+      678,
+      559,
+      756.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      47.5,
+      467.5,
+      294.5,
+      590.3
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1470,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p03_symmetric_cells_fabrication",
+   "page": 3,
+   "file": "txt_p03_symmetric_cells_fabrication.png",
+   "caption": "대칭 셀 셋 — 70:30 섞기, 375 MPa 3 분 · 260 MPa 3 분 · 50 MPa 30 분 → 375 MPa 3 분",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      311.5,
+      378,
+      559,
+      756
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      73,
+      302.5,
+      294.5,
+      424
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 2096,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p04_ssb_cells_eis_protocol",
+   "page": 4,
+   "file": "txt_p04_ssb_cells_eis_protocol.png",
+   "caption": "전지 셀 만들기 · 임피던스 · 압력 순서 (2 → 150 → 2 → 375 → 2 → 150 → 2 MPa) · 셀 사이클 5 · 75 · 125 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    47.5,
+    432.8,
+    294.5,
+    756.5
+   ],
+   "w": 1031,
+   "h": 1350,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p05_fibsem_microstructure",
+   "page": 5,
+   "file": "txt_p05_fibsem_microstructure.png",
+   "caption": "FIB-SEM 단면 — SE-L 은 CAM 무리와 \"high residual porosity\", SE-S · SE-WM 은 고른 분포",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      47.5,
+      589.8,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      311.5,
+      467.5,
+      559,
+      535.5
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 995,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p05_measured_after_densification",
+   "page": 5,
+   "file": "txt_p05_measured_after_densification.png",
+   "caption": "다 누른 뒤에 스택압을 바꿔 잰다 (앞선 연구는 누르면서 잼) — 2–375 MPa 를 고른 까닭",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      311.5,
+      537.5,
+      559,
+      756.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      47.5,
+      59,
+      294.5,
+      91.7
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1066,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p06_sigma_ion_hysteresis",
+   "page": 6,
+   "file": "txt_p06_sigma_ion_hysteresis.png",
+   "caption": "순수 SE 의 σ_ion — 상대밀도 92–94 % 위의 평탄, 375 MPa 에서 뺄 때의 이력, 모델링이 통찰을 줄 수 있다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    47.5,
+    92.4,
+    294.5,
+    390
+   ],
+   "w": 1031,
+   "h": 1240,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p06_contact_resistance",
+   "page": 6,
+   "file": "txt_p06_contact_resistance.png",
+   "caption": "(1) 집전체 접촉 저항 — 탄소층이 2 MPa 저항을 ≈80 % 줄임, 남은 접촉 저항은 다 배제하지 못함",
+   "rotated_deg": 0,
+   "bbox": [
+    47.5,
+    389.8,
+    294.5,
+    693
+   ],
+   "w": 1031,
+   "h": 1264,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p06_thickness_constant",
+   "page": 6,
+   "file": "txt_p06_thickness_constant.png",
+   "caption": "(2) 두께 l 을 상수로 둠 — 변화는 \"below 10%\" 로 어림, σ_ion 을 조금 크게 잡는다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      47.5,
+      697.5,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      311.5,
+      58,
+      559,
+      188.6
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 806,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p06_se_particle_size_20_40",
+   "page": 6,
+   "file": "txt_p06_se_particle_size_20_40.png",
+   "caption": "입경과 σ_ion — 2 MPa 최소와 \"maximum value of 375 MPa\" 사이 20–40 %, 입경 영향은 \"negligible\"",
+   "rotated_deg": 0,
+   "bbox": [
+    311.5,
+    188.4,
+    559,
+    308.9
+   ],
+   "w": 1033,
+   "h": 503,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p06_se_wm_outlier",
+   "page": 6,
+   "file": "txt_p06_se_wm_outlier.png",
+   "caption": "SE-WM — 25 MPa 위에서 σ_ion 이 준다, 낮은 결정성, 결정성 시료는 적어도 100 MPa 아래에서 감소가 보고되지 않았다는 말, 시료 셋 가운데 하나를 이상치로 뺌",
+   "rotated_deg": 0,
+   "bbox": [
+    311.5,
+    309.8,
+    559,
+    683.5
+   ],
+   "w": 1033,
+   "h": 1558,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p07_sigma_el_fivefold_hysteresis",
+   "page": 7,
+   "file": "txt_p07_sigma_el_fivefold_hysteresis.png",
+   "caption": "σ_el,eff — 375 MPa 에서 다섯 배, 평탄 없음, 큰 이력, 2 MPa 에서 처음 값으로",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      311.5,
+      700.5,
+      559,
+      757.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      47.5,
+      59,
+      294.5,
+      335.5
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1406,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p08_interface_resistance_boron",
+   "page": 8,
+   "file": "txt_p08_interface_resistance_boron.png",
+   "caption": "CAM–CAM 계면 저항이 압력 의존을 지배 · 표면의 붕소층 가설 · 입자 속 저항은 거의 그대로",
+   "rotated_deg": 0,
+   "bbox": [
+    47.5,
+    336.2,
+    294.5,
+    556.5
+   ],
+   "w": 1031,
+   "h": 919,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p08_normalized_el_cam_pellet",
+   "page": 8,
+   "file": "txt_p08_normalized_el_cam_pellet.png",
+   "caption": "정규화한 σ_el,eff 가 SE 입경과 무관하고 순수 CAM 펠릿과 겹친다 · SE-WM 만 조금 높다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      47.5,
+      701,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      311.5,
+      59,
+      559,
+      304.3
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1270,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p08_in_inli_prepressing",
+   "page": 8,
+   "file": "txt_p08_in_inli_prepressing.png",
+   "caption": "In/(InLi)x|SE 계면 저항 — 미리 375 MPa 로 누르면 압력 의존이 약해진다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      311.5,
+      489.3,
+      559,
+      756.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      47.5,
+      359,
+      294.5,
+      447.8
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1500,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p09_sigma_ion_eff_stress_shielding",
+   "page": 9,
+   "file": "txt_p09_sigma_ion_eff_stress_shielding.png",
+   "caption": "σ_ion,eff — 100–150 MPa 아래 탄성 변형, CAM 이 응력을 가린다는 설명 (Ohashi 인용)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      47.5,
+      591,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      311.5,
+      59,
+      559,
+      225.3
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1399,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p09_se_particle_size_no_pressure_effect",
+   "page": 9,
+   "file": "txt_p09_se_particle_size_no_pressure_effect.png",
+   "caption": "입경은 σ_ion,eff 의 크기만 바꾸고 압력 의존에는 영향이 보이지 않았다는 말 · SE-WM 의 별난 압력 의존이 복합체에서는 사라진다는 말 · 저자의 범위 유보와 더 줄여도 비슷할 것이라는 기대",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      311.5,
+      225.2,
+      559,
+      756.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      47.5,
+      486.5,
+      294.5,
+      669.2
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 2991,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p10_cell_test_design",
+   "page": 10,
+   "file": "txt_p10_cell_test_design.png",
+   "caption": "셀 시험의 설계 — 5 · 75 · 125 MPa, 탄소 3 wt% 의 근거, SE-WM 을 고른 까닭",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      47.5,
+      699,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      311.5,
+      486.5,
+      559,
+      756.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      47.5,
+      246.5,
+      294.5,
+      303
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1631,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p11_cell_results_limits",
+   "page": 11,
+   "file": "txt_p11_cell_results_limits.png",
+   "caption": "셀 결과 — 5 MPa 무탄소 ≈20, 75 · 125 MPa ≈130, 탄소 넣으면 5 MPa ≈170 mAh/g · 대칭 셀이 못 담는 것",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      47.5,
+      303,
+      294.5,
+      756.8
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      311.5,
+      246.5,
+      559,
+      282.6
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 2057,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p12_conclusions",
+   "page": 12,
+   "file": "txt_p12_conclusions.png",
+   "caption": "결론 — σ_el,eff 는 꾸준히 늘고 σ_ion,eff 는 사이클 압력 위에서 크게 늘지 않는다 · 가려진 SE 자리",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      47.5,
+      348.5,
+      294.5,
+      756.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      311.5,
+      59,
+      559,
+      81.8
+     ]
+    }
+   ],
+   "w": 1033,
+   "h": 1811,
+   "dpi": 300,
+   "src": "12._Evaluating_the_Pressure_Dependence_of_Charge_Transport_in_Composite_Cathodes_for_Solid-State_Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  }
+ ]
+}
