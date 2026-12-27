@@ -1,0 +1,548 @@
+fig,series,x_name,x,y_name,y,unit,method
+5,simple mixture,pressure_MPa,180,sigma_ion,0.231,1e-5 S/cm,vector bar top
+5,simple mixture,pressure_MPa,180,sigma_e,5.36,1e-5 S/cm,vector bar top
+5,simple mixture,pressure_MPa,360,sigma_ion,0.6731,1e-5 S/cm,vector bar top
+5,simple mixture,pressure_MPa,360,sigma_e,8.396,1e-5 S/cm,vector bar top
+5,discrete (1 min),pressure_MPa,180,sigma_ion,0.6141,1e-5 S/cm,vector bar top
+5,discrete (1 min),pressure_MPa,180,sigma_e,0.8252,1e-5 S/cm,vector bar top
+5,discrete (1 min),pressure_MPa,360,sigma_ion,1.808,1e-5 S/cm,vector bar top
+5,discrete (1 min),pressure_MPa,360,sigma_e,2.469,1e-5 S/cm,vector bar top
+5,continuous (5 min),pressure_MPa,180,sigma_ion,0.6465,1e-5 S/cm,vector bar top
+5,continuous (5 min),pressure_MPa,180,sigma_e,0.2775,1e-5 S/cm,vector bar top
+5,continuous (5 min),pressure_MPa,360,sigma_ion,1.373,1e-5 S/cm,vector bar top
+5,continuous (5 min),pressure_MPa,360,sigma_e,1.452,1e-5 S/cm,vector bar top
+3,typical ion-blocking cell,Zre_ohm,52.9,-Zim,26.38,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,54.6,-Zim,27.52,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,56.3,-Zim,28.67,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,58,-Zim,30.41,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,60.3,-Zim,31.56,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,62,-Zim,32.72,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,64.3,-Zim,34.44,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,66.6,-Zim,36.16,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,69.4,-Zim,37.31,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,71.7,-Zim,39.05,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,74.5,-Zim,40.77,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,77.4,-Zim,42.52,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,80.2,-Zim,44.81,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,83.6,-Zim,46.53,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,86.5,-Zim,48.26,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,89.9,-Zim,50.57,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,93.9,-Zim,52.87,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,97.3,-Zim,54.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,101.3,-Zim,56.91,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,105.8,-Zim,59.2,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,109.8,-Zim,61.51,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,114.3,-Zim,63.24,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,118.9,-Zim,65.55,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,124,-Zim,67.84,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,129.1,-Zim,70.16,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,134.2,-Zim,72.46,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,139.9,-Zim,74.75,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,145.1,-Zim,77.07,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,151.3,-Zim,79.95,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,157,-Zim,82.24,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,163.8,-Zim,84.54,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,170.1,-Zim,86.86,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,176.9,-Zim,89.17,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,183.7,-Zim,90.88,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,191.1,-Zim,93.19,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,198.5,-Zim,95.5,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,206.5,-Zim,97.22,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,214.5,-Zim,98.96,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,222.4,-Zim,100.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,231,-Zim,101.3,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,239.5,-Zim,101.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,248,-Zim,103.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,256.5,-Zim,103.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,265.6,-Zim,104.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,274.2,-Zim,104.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,282.7,-Zim,103.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,291.8,-Zim,103,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,299.8,-Zim,101.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,308.9,-Zim,100.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,315.7,-Zim,99.53,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,324.2,-Zim,98.38,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,331.6,-Zim,96.66,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,339,-Zim,94.92,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,346.4,-Zim,93.77,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,353.2,-Zim,92.04,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,360,-Zim,89.75,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,366.9,-Zim,88.01,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,373.1,-Zim,86.28,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,379.4,-Zim,84.54,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,385.6,-Zim,82.24,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,391.9,-Zim,80.53,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,397,-Zim,79.38,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,402.7,-Zim,77.64,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,407.8,-Zim,75.91,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,412.9,-Zim,74.75,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,418,-Zim,73.04,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,423.2,-Zim,71.88,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,428.3,-Zim,70.74,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,432.8,-Zim,69.57,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,437.4,-Zim,68.99,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,441.9,-Zim,67.84,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,446.5,-Zim,66.69,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,451,-Zim,66.13,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,455,-Zim,65.55,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,459.6,-Zim,64.97,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,464.1,-Zim,64.39,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,468.7,-Zim,63.81,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,472.6,-Zim,63.81,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,477.2,-Zim,64.39,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,480.6,-Zim,63.81,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,485.2,-Zim,64.39,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,489.1,-Zim,64.39,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,493.1,-Zim,64.97,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,497.7,-Zim,65.55,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,501.7,-Zim,66.13,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,505.6,-Zim,67.27,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,510.2,-Zim,67.84,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,514.2,-Zim,69.57,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,519.3,-Zim,70.74,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,523.3,-Zim,71.88,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,527.8,-Zim,73.61,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,532.4,-Zim,75.33,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,537.5,-Zim,77.07,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,542.6,-Zim,79.38,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,547.7,-Zim,81.68,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,552.8,-Zim,83.98,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,557.4,-Zim,86.28,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,563.6,-Zim,89.75,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,569.3,-Zim,93.19,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,575,-Zim,96.07,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,580.7,-Zim,100.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,587.5,-Zim,103.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,594.3,-Zim,108.2,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,600.6,-Zim,112.2,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,607.4,-Zim,117.4,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,614.8,-Zim,122,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,623.4,-Zim,127.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,630.7,-Zim,133.5,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,639.3,-Zim,138.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,648.9,-Zim,145.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,657.5,-Zim,153.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,666.6,-Zim,159.4,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,677.4,-Zim,166.9,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,688.2,-Zim,175.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,698.4,-Zim,184.2,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,709.8,-Zim,192.3,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,723.4,-Zim,201.5,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,735.4,-Zim,212.4,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,747.3,-Zim,222.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,762.1,-Zim,232.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,777.5,-Zim,244.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,792.3,-Zim,259.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,807.6,-Zim,272.3,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,824.1,-Zim,285.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,844,-Zim,301.2,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,863.9,-Zim,319.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,883.2,-Zim,338,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,905.4,-Zim,357,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,932.1,-Zim,376,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,961.1,-Zim,397.9,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,991.3,-Zim,421,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1023.1,-Zim,443.4,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1060.7,-Zim,463,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1102.8,-Zim,483.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1147.7,-Zim,505.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1192.6,-Zim,523.5,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1243.2,-Zim,535.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1298.4,-Zim,546.5,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1355.8,-Zim,555.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1411.5,-Zim,559.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1467.3,-Zim,558.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1524.2,-Zim,551.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1581.6,-Zim,541.9,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1635.6,-Zim,528.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1687.9,-Zim,513.1,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1735.7,-Zim,491.8,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1782.3,-Zim,469.9,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1825,-Zim,445.7,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1864.2,-Zim,421,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1898.9,-Zim,395.6,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1933,-Zim,370.3,ohm,vector marker centre
+3,typical ion-blocking cell,Zre_ohm,1962.6,-Zim,343.8,ohm,vector marker centre
+3,arrow Re*Rion/(Re+Rion),-,-,Zre,477.4,ohm,vector arrow tip
+3,arrow Re,-,-,Zre,2115,ohm,vector arrow tip
+7,simple mixture 180 MPa,Zre_ohm,262.6,-Zim,60.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,266.2,-Zim,56.62,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,269,-Zim,52.72,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,271.8,-Zim,50.87,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,274.5,-Zim,44.72,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,277.3,-Zim,42.87,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,280.1,-Zim,39.79,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,282.8,-Zim,32.41,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,285.6,-Zim,30.77,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,288.4,-Zim,26.26,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,291.1,-Zim,20.72,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,293.9,-Zim,18.26,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,296.6,-Zim,13.33,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,299.4,-Zim,13.13,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,302.2,-Zim,10.87,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,304.9,-Zim,11.49,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,307.7,-Zim,11.69,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,310.5,-Zim,12.31,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,313.2,-Zim,12.72,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,316,-Zim,12.1,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,318.8,-Zim,11.69,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,321.5,-Zim,11.08,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,324.3,-Zim,10.05,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,327,-Zim,8.821,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,329.8,-Zim,9.641,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,332.6,-Zim,9.026,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,335.3,-Zim,6.974,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,338.1,-Zim,8.205,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,340.9,-Zim,9.641,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,343.6,-Zim,10.46,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,346.4,-Zim,11.69,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,349.1,-Zim,12.72,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,351.9,-Zim,12.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,354.7,-Zim,13.33,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,357.4,-Zim,13.95,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,360.2,-Zim,13.74,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,363,-Zim,13.74,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,365.7,-Zim,12.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,368.5,-Zim,13.13,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,371.2,-Zim,12.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,374,-Zim,12.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,376.8,-Zim,12.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,380,-Zim,16.41,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,382.8,-Zim,14.56,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,385.5,-Zim,15.38,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,388.3,-Zim,17.03,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,391.1,-Zim,18.26,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,393.8,-Zim,19.49,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,396.6,-Zim,20.92,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,399.3,-Zim,23.38,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,402.1,-Zim,25.44,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,404.9,-Zim,27.49,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,407.6,-Zim,29.54,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,410.4,-Zim,32.21,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,413.2,-Zim,34.67,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,Zre_ohm,415.9,-Zim,35.69,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,134.1,-Zim,35.51,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,136.8,-Zim,35.31,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,139.6,-Zim,35.1,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,142.4,-Zim,35.1,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,145.1,-Zim,35.51,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,147.9,-Zim,35.92,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,150.7,-Zim,36.33,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,153.4,-Zim,36.94,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,156.2,-Zim,37.55,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,158.9,-Zim,38.37,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,161.7,-Zim,38.98,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,164.5,-Zim,39.59,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,167.2,-Zim,40,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,170,-Zim,40.41,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,172.8,-Zim,41.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,175.5,-Zim,41.43,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,178.3,-Zim,42.04,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,181.1,-Zim,42.65,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,183.8,-Zim,42.86,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,186.6,-Zim,42.86,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,189.3,-Zim,43.27,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,192.1,-Zim,43.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,194.9,-Zim,43.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,197.6,-Zim,43.47,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,200.4,-Zim,43.47,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,203.2,-Zim,43.88,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,205.9,-Zim,43.88,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,208.7,-Zim,44.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,211.4,-Zim,43.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,214.2,-Zim,43.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,217,-Zim,43.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,219.7,-Zim,43.27,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,222.5,-Zim,43.06,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,225.3,-Zim,42.86,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,228,-Zim,42.45,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,230.8,-Zim,42.04,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,233.6,-Zim,42.04,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,236.3,-Zim,41.43,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,239.1,-Zim,41.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,241.8,-Zim,40.41,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,244.6,-Zim,40.41,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,247.4,-Zim,40,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,250.6,-Zim,38.98,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,253.4,-Zim,37.96,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,256.1,-Zim,37.76,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,258.9,-Zim,37.76,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,261.6,-Zim,36.53,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,264.4,-Zim,36.12,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,267.2,-Zim,35.71,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,269.9,-Zim,34.69,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,272.7,-Zim,33.47,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,275.5,-Zim,32.65,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,278.2,-Zim,31.84,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,281,-Zim,31.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,283.8,-Zim,30,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,286.5,-Zim,28.37,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,289.3,-Zim,26.94,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,292,-Zim,26.33,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,294.8,-Zim,24.69,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,297.6,-Zim,22.65,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,300.8,-Zim,21.63,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,303.6,-Zim,20,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,306.3,-Zim,18.37,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,309.1,-Zim,16.53,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,311.8,-Zim,15.1,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,314.6,-Zim,13.88,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,317.4,-Zim,12.65,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,320.1,-Zim,11.63,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,322.9,-Zim,11.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,325.7,-Zim,11.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,328.4,-Zim,11.02,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,331.2,-Zim,11.84,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,333.9,-Zim,12.04,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,336.7,-Zim,12.24,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,339.5,-Zim,13.27,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,342.2,-Zim,13.67,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,345,-Zim,14.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,347.8,-Zim,14.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,350.5,-Zim,14.49,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,353.3,-Zim,14.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,356.1,-Zim,14.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,358.8,-Zim,13.88,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,361.6,-Zim,13.47,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,364.3,-Zim,13.27,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,367.1,-Zim,13.27,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,369.9,-Zim,13.47,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,372.6,-Zim,14.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,375.4,-Zim,14.69,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,378.2,-Zim,15.51,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,380.9,-Zim,16.53,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,383.7,-Zim,18.37,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,386.4,-Zim,20,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,389.2,-Zim,21.84,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,392,-Zim,24.08,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,394.7,-Zim,27.55,ohm,raster trace (column centre)
+7,simple mixture 360 MPa,Zre_ohm,397.5,-Zim,30,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,188.2,-Zim,40.75,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,190.9,-Zim,38.05,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,193.5,-Zim,36.12,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,196.1,-Zim,34.45,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,199.3,-Zim,30.85,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,201.9,-Zim,28.15,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,204.5,-Zim,25.06,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,207.2,-Zim,22.75,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,209.8,-Zim,18.25,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,212.4,-Zim,15.42,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,215.1,-Zim,12.34,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,217.9,-Zim,10.67,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,220.6,-Zim,9.64,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,223.2,-Zim,8.74,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,225.8,-Zim,8.74,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,228.5,-Zim,8.226,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,231.1,-Zim,7.841,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,233.7,-Zim,7.584,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,236.4,-Zim,6.555,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,239,-Zim,5.398,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,241.6,-Zim,4.499,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,244.2,-Zim,4.37,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,246.9,-Zim,5.527,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,249.5,-Zim,6.812,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,252.1,-Zim,7.969,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,254.8,-Zim,8.355,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,257.4,-Zim,8.612,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,260,-Zim,8.74,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,262.7,-Zim,8.355,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,265.3,-Zim,8.098,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,267.9,-Zim,7.712,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,270.5,-Zim,7.584,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,273.2,-Zim,8.355,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,275.8,-Zim,8.74,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,278.4,-Zim,10.54,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,281.1,-Zim,11.57,ohm,raster trace (column centre)
+7,discrete (1 min) 180 MPa,Zre_ohm,283.7,-Zim,17.61,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,116.2,-Zim,12.15,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,118.8,-Zim,11,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,121.4,-Zim,8.184,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,124.1,-Zim,5.627,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,126.7,-Zim,4.22,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,129.3,-Zim,4.092,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,132,-Zim,3.836,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,134.6,-Zim,3.581,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,137.2,-Zim,2.941,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,139.8,-Zim,3.197,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,142.5,-Zim,4.348,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,145.1,-Zim,5.243,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,147.7,-Zim,5.371,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,150.4,-Zim,5.371,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,153,-Zim,5.115,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,155.6,-Zim,4.859,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,158.3,-Zim,5.243,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,160.9,-Zim,6.01,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,163.5,-Zim,7.417,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,166.1,-Zim,9.079,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,168.8,-Zim,11.25,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,171.4,-Zim,13.17,ohm,raster trace (column centre)
+7,discrete (1 min) 360 MPa,Zre_ohm,174,-Zim,15.22,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,174.3,-Zim,36.1,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,176.9,-Zim,35.2,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,179.5,-Zim,32.78,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,182.9,-Zim,29.97,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,185.6,-Zim,27.55,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,188.2,-Zim,25,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,190.8,-Zim,22.32,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,193.4,-Zim,20.03,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,196.1,-Zim,17.73,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,198.7,-Zim,15.94,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,201.3,-Zim,14.41,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,203.9,-Zim,13.27,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,206.6,-Zim,12.76,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,209.2,-Zim,12.37,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,211.8,-Zim,11.99,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,214.4,-Zim,11.35,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,217.1,-Zim,10.84,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,219.7,-Zim,10.84,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,222.3,-Zim,10.2,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,224.9,-Zim,9.694,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,227.6,-Zim,9.056,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,230.2,-Zim,8.291,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,232.8,-Zim,7.398,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,235.4,-Zim,6.25,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,238.1,-Zim,5.23,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,240.7,-Zim,4.592,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,243.3,-Zim,5.102,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,245.9,-Zim,5.995,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,248.6,-Zim,6.505,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,251.2,-Zim,6.76,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,253.8,-Zim,6.76,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,256.4,-Zim,6.633,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,259.1,-Zim,6.76,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,261.7,-Zim,7.398,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,264.3,-Zim,8.291,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,266.9,-Zim,9.821,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,269.6,-Zim,11.61,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,272.2,-Zim,14.16,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,274.8,-Zim,18.49,ohm,raster trace (column centre)
+7,continuous (5 min) 180 MPa,Zre_ohm,277.4,-Zim,20.54,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,107.3,-Zim,13.38,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,110,-Zim,12.5,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,112.6,-Zim,10.48,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,115.2,-Zim,8.712,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,117.8,-Zim,7.197,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,120.5,-Zim,6.818,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,123.1,-Zim,7.323,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,125.7,-Zim,7.702,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,128.3,-Zim,8.333,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,131,-Zim,8.838,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,133.6,-Zim,8.838,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,136.2,-Zim,8.838,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,138.8,-Zim,8.207,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,141.5,-Zim,7.323,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,144.1,-Zim,5.934,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,146.7,-Zim,4.672,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,149.3,-Zim,3.914,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,152,-Zim,4.04,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,154.6,-Zim,4.545,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,157.2,-Zim,5.051,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,159.8,-Zim,5.556,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,162.5,-Zim,5.934,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,165.1,-Zim,6.566,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,167.7,-Zim,7.449,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,170.3,-Zim,8.838,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,173,-Zim,10.23,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,175.6,-Zim,12.12,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,178.2,-Zim,14.02,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,180.8,-Zim,17.42,ohm,raster trace (column centre)
+7,continuous (5 min) 360 MPa,Zre_ohm,183.5,-Zim,21.84,ohm,raster trace (column centre)
+7,simple mixture 180 MPa,mark,100 kHz arrow,Zre,298.3,ohm,raster arrow tip
+7,simple mixture 180 MPa,mark,100 Hz arrow,Zre,331.2,ohm,raster arrow tip
+7,simple mixture 360 MPa,mark,100 kHz arrow,Zre,189.6,ohm,raster arrow tip
+7,simple mixture 360 MPa,mark,100 Hz arrow,Zre,321.3,ohm,raster arrow tip
+7,discrete (1 min) 180 MPa,mark,100 kHz arrow,Zre,216.9,ohm,raster arrow tip
+7,discrete (1 min) 180 MPa,mark,100 Hz arrow,Zre,242.7,ohm,raster arrow tip
+7,discrete (1 min) 360 MPa,mark,100 kHz arrow,Zre,126.3,ohm,raster arrow tip
+7,discrete (1 min) 360 MPa,mark,100 Hz arrow,Zre,139.2,ohm,raster arrow tip
+7,continuous (5 min) 180 MPa,mark,100 kHz arrow,Zre,201,ohm,raster arrow tip
+7,continuous (5 min) 180 MPa,mark,100 Hz arrow,Zre,238.6,ohm,raster arrow tip
+7,continuous (5 min) 360 MPa,mark,100 kHz arrow,Zre,118,ohm,raster arrow tip
+7,continuous (5 min) 360 MPa,mark,100 Hz arrow,Zre,149.7,ohm,raster arrow tip
+8a,simple mixture 180 MPa,C_rate,0.1,discharge capacity at 3.0 V,98.7,mAh/g,raster curve end
+8a,simple mixture 180 MPa,C_rate,0.5,discharge capacity at 3.0 V,41.7,mAh/g,raster curve end
+8a,simple mixture 180 MPa,C_rate,1,discharge capacity at 3.0 V,14.1,mAh/g,raster curve end
+8b,simple mixture 180 MPa,C_rate,0.1,charge capacity at 4.25 V,94.7,mAh/g,raster curve end
+8b,simple mixture 180 MPa,C_rate,0.5,charge capacity at 4.25 V,22.3,mAh/g,raster curve end
+8a,simple mixture 360 MPa,C_rate,0.1,discharge capacity at 3.0 V,115.6,mAh/g,raster curve end
+8a,simple mixture 360 MPa,C_rate,0.5,discharge capacity at 3.0 V,42.7,mAh/g,raster curve end
+8a,simple mixture 360 MPa,C_rate,1,discharge capacity at 3.0 V,18.6,mAh/g,raster curve end
+8b,simple mixture 360 MPa,C_rate,0.1,charge capacity at 4.25 V,110.5,mAh/g,raster curve end
+8b,simple mixture 360 MPa,C_rate,0.5,charge capacity at 4.25 V,46.7,mAh/g,raster curve end
+8b,simple mixture 360 MPa,C_rate,1,charge capacity at 4.25 V,4.3,mAh/g,raster curve end
+8a,discrete (1 min) 180 MPa,C_rate,0.1,discharge capacity at 3.0 V,135.3,mAh/g,raster curve end
+8a,discrete (1 min) 180 MPa,C_rate,0.5,discharge capacity at 3.0 V,107,mAh/g,raster curve end
+8a,discrete (1 min) 180 MPa,C_rate,1,discharge capacity at 3.0 V,71,mAh/g,raster curve end
+8a,discrete (1 min) 180 MPa,C_rate,2,discharge capacity at 3.0 V,23.9,mAh/g,raster curve end
+8b,discrete (1 min) 180 MPa,C_rate,0.1,charge capacity at 4.25 V,135.7,mAh/g,raster curve end
+8b,discrete (1 min) 180 MPa,C_rate,0.5,charge capacity at 4.25 V,86.9,mAh/g,raster curve end
+8b,discrete (1 min) 180 MPa,C_rate,1,charge capacity at 4.25 V,28.3,mAh/g,raster curve end
+8a,discrete (1 min) 360 MPa,C_rate,0.1,discharge capacity at 3.0 V,133.9,mAh/g,raster curve end
+8a,discrete (1 min) 360 MPa,C_rate,0.5,discharge capacity at 3.0 V,114,mAh/g,raster curve end
+8a,discrete (1 min) 360 MPa,C_rate,1,discharge capacity at 3.0 V,78,mAh/g,raster curve end
+8a,discrete (1 min) 360 MPa,C_rate,2,discharge capacity at 3.0 V,28.3,mAh/g,raster curve end
+8b,discrete (1 min) 360 MPa,C_rate,0.1,charge capacity at 4.25 V,133.6,mAh/g,raster curve end
+8b,discrete (1 min) 360 MPa,C_rate,0.5,charge capacity at 4.25 V,110.9,mAh/g,raster curve end
+8b,discrete (1 min) 360 MPa,C_rate,1,charge capacity at 4.25 V,78.5,mAh/g,raster curve end
+8a,continuous (5 min) 180 MPa,C_rate,0.1,discharge capacity at 3.0 V,104.9,mAh/g,raster curve end
+8a,continuous (5 min) 180 MPa,C_rate,0.5,discharge capacity at 3.0 V,87.3,mAh/g,raster curve end
+8a,continuous (5 min) 180 MPa,C_rate,1,discharge capacity at 3.0 V,62.9,mAh/g,raster curve end
+8a,continuous (5 min) 180 MPa,C_rate,2,discharge capacity at 3.0 V,25.4,mAh/g,raster curve end
+8b,continuous (5 min) 180 MPa,C_rate,0.1,charge capacity at 4.25 V,107,mAh/g,raster curve end
+8b,continuous (5 min) 180 MPa,C_rate,0.5,charge capacity at 4.25 V,76,mAh/g,raster curve end
+8b,continuous (5 min) 180 MPa,C_rate,1,charge capacity at 4.25 V,28.1,mAh/g,raster curve end
+8a,continuous (5 min) 360 MPa,C_rate,0.1,discharge capacity at 3.0 V,106.7,mAh/g,raster curve end
+8a,continuous (5 min) 360 MPa,C_rate,0.5,discharge capacity at 3.0 V,86.6,mAh/g,raster curve end
+8a,continuous (5 min) 360 MPa,C_rate,1,discharge capacity at 3.0 V,64.9,mAh/g,raster curve end
+8a,continuous (5 min) 360 MPa,C_rate,2,discharge capacity at 3.0 V,34.9,mAh/g,raster curve end
+8b,continuous (5 min) 360 MPa,C_rate,0.1,charge capacity at 4.25 V,107,mAh/g,raster curve end
+8b,continuous (5 min) 360 MPa,C_rate,0.5,charge capacity at 4.25 V,73.8,mAh/g,raster curve end
+8b,continuous (5 min) 360 MPa,C_rate,1,charge capacity at 4.25 V,38.5,mAh/g,raster curve end
+S1,original NCM,size_um,2.645,number frequency,0,%,vector polyline vertex
+S1,original NCM,size_um,2.933,number frequency,0,%,vector polyline vertex
+S1,original NCM,size_um,3.254,number frequency,2.786,%,vector polyline vertex
+S1,original NCM,size_um,3.618,number frequency,13.93,%,vector polyline vertex
+S1,original NCM,size_um,4.013,number frequency,18.59,%,vector polyline vertex
+S1,original NCM,size_um,4.451,number frequency,22.43,%,vector polyline vertex
+S1,original NCM,size_um,4.938,number frequency,20.94,%,vector polyline vertex
+S1,original NCM,size_um,5.477,number frequency,12.32,%,vector polyline vertex
+S1,original NCM,size_um,6.09,number frequency,6.629,%,vector polyline vertex
+S1,original NCM,size_um,6.755,number frequency,2.373,%,vector polyline vertex
+S1,original NCM,size_um,7.493,number frequency,0,%,vector polyline vertex
+S1,original NCM,size_um,8.311,number frequency,0,%,vector polyline vertex
+S1,simple mixture,size_um,2.645,number frequency,0,%,vector polyline vertex
+S1,simple mixture,size_um,2.933,number frequency,0,%,vector polyline vertex
+S1,simple mixture,size_um,3.254,number frequency,2.649,%,vector polyline vertex
+S1,simple mixture,size_um,3.618,number frequency,13.4,%,vector polyline vertex
+S1,simple mixture,size_um,4.013,number frequency,18.19,%,vector polyline vertex
+S1,simple mixture,size_um,4.451,number frequency,22.67,%,vector polyline vertex
+S1,simple mixture,size_um,4.938,number frequency,21.34,%,vector polyline vertex
+S1,simple mixture,size_um,5.477,number frequency,12.55,%,vector polyline vertex
+S1,simple mixture,size_um,6.09,number frequency,6.767,%,vector polyline vertex
+S1,simple mixture,size_um,6.755,number frequency,2.434,%,vector polyline vertex
+S1,simple mixture,size_um,7.493,number frequency,0,%,vector polyline vertex
+S1,simple mixture,size_um,8.311,number frequency,0,%,vector polyline vertex
+S1,discrete (1 min),size_um,2.645,number frequency,0,%,vector polyline vertex
+S1,discrete (1 min),size_um,2.933,number frequency,0,%,vector polyline vertex
+S1,discrete (1 min),size_um,3.254,number frequency,2.74,%,vector polyline vertex
+S1,discrete (1 min),size_um,3.618,number frequency,13.79,%,vector polyline vertex
+S1,discrete (1 min),size_um,4.013,number frequency,18.51,%,vector polyline vertex
+S1,discrete (1 min),size_um,4.451,number frequency,22.6,%,vector polyline vertex
+S1,discrete (1 min),size_um,4.938,number frequency,21.11,%,vector polyline vertex
+S1,discrete (1 min),size_um,5.477,number frequency,12.34,%,vector polyline vertex
+S1,discrete (1 min),size_um,6.09,number frequency,6.568,%,vector polyline vertex
+S1,discrete (1 min),size_um,6.755,number frequency,2.342,%,vector polyline vertex
+S1,discrete (1 min),size_um,7.493,number frequency,0,%,vector polyline vertex
+S1,discrete (1 min),size_um,8.311,number frequency,0,%,vector polyline vertex
+S1,continuous (5 min),size_um,2.645,number frequency,0,%,vector polyline vertex
+S1,continuous (5 min),size_um,2.933,number frequency,0,%,vector polyline vertex
+S1,continuous (5 min),size_um,3.254,number frequency,2.22,%,vector polyline vertex
+S1,continuous (5 min),size_um,3.618,number frequency,11.68,%,vector polyline vertex
+S1,continuous (5 min),size_um,4.013,number frequency,16.89,%,vector polyline vertex
+S1,continuous (5 min),size_um,4.451,number frequency,23.36,%,vector polyline vertex
+S1,continuous (5 min),size_um,4.938,number frequency,22.52,%,vector polyline vertex
+S1,continuous (5 min),size_um,5.477,number frequency,13.35,%,vector polyline vertex
+S1,continuous (5 min),size_um,6.09,number frequency,7.303,%,vector polyline vertex
+S1,continuous (5 min),size_um,6.755,number frequency,2.664,%,vector polyline vertex
+S1,continuous (5 min),size_um,7.493,number frequency,0,%,vector polyline vertex
+S1,continuous (5 min),size_um,8.311,number frequency,0,%,vector polyline vertex
