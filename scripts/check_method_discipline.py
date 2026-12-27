@@ -2296,7 +2296,10 @@ def check_registration_basis(verbose=True):
 #    ② 규칙 장 (.claude/rules/*.md) — 쉬는 트랙의 지킬 문단.  `paths:` 의 파일을 열 때 저절로 뜬다 → 맞는 파일이 없으면 안 열리는 서랍이다
 #    ③ 위키 — 08-11 뒤로 멈춘 쪽은 '그때의 글' 표지.  낡은 '확신 높음' 이 지금 말로 읽힌 사고를 막는다 (docs/reviews/harness_review_20261224.md §2)
 #    ④ CLAUDE.md 크기 — 다시 불어나면 경고 (12-16 에 462 → 205 kB, 12-24 에 다시 줄임)
-#    ⚠ 못 막는 것: 한 장의 내용이 참인가 · 옮긴 문단이 아직 지킬 것인가 (사람 몫 · `context_budget.py --moved` 는 글자만 본다).
+#    ⑤ 서버 주소 (12-27 · `SELF-282` · 1저자 "서버 주소 가리기") — webapp · scripts · .claude · wiki 와 docs 바로 아래 md 에서 git 이 아는 글 파일에
+#       계정@IPv4 나 IPv4 로 가는 ssh · scp 명령이 있으면 오류.  이 컴퓨터 · 사설망 · 문서 예시 대역은 괜찮다.  오류 글에는 첫 칸만 적는다 (CI 기록도 공개다)
+#    ⚠ 못 막는 것: 한 장의 내용이 참인가 · 옮긴 문단이 아직 지킬 것인가 (사람 몫 · `context_budget.py --moved` 는 글자만 본다)
+#       · 서버 이름 (도메인) · IPv6 · 명령도 계정도 없이 적은 주소 · docs 아래 폴더 · 이미 올라간 git 이력.
 Q_NOW = 'docs/NOW.md'
 Q_NOW_PARTS = ('도는 계산', '방금 확인한 것', '1저자를 기다리는 것', '다음 할 일', '보류')
 Q_NOW_LINES, Q_CLAUDE_KB, Q_WIKI_FROZEN = 60, 125, '2026-12-24'
@@ -2305,6 +2308,49 @@ Q_DECISION = tuple(f'wiki/{x}.md' for x in ('concepts/ese-softening-18x', 'conce
 _Q_WIKI_DIR = re.compile(r'^wiki/(?:concepts|entities|comparisons|guides|questions|syntheses)/[^/]+\.md$')
 _Q_BANNER = re.compile(r'^> ❄ \*\*(\d{4}-\d\d-\d\d) 시점의 글', re.M)
 _Q_PUBLIC = re.compile(r'\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:ssh|scp|rsync)\s')
+_Q_OPEN = re.compile(r'^(?:(?:webapp|scripts|\.claude|wiki)/|docs/[^/]+\.md$)')
+_Q_IPV4 = re.compile(r'(?<![\d.])(\d{1,3})(?:\.\d{1,3}){3}(?!\.?\d)')
+_Q_REMOTE = re.compile(r'\b(?:ssh|scp|sftp|rsync)\b')
+_Q_FREE = ('127.0.0.0/8', '10.0.0.0/8', '192.168.0.0/16', '172.16.0.0/12', '192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24')
+
+
+def _q_open_files():
+    """규칙 Q ⑤ 가 훑는 자리에서 git 이 아는 파일 (아직 add 하지 않은 내 파일은 공개되지 않으므로 보지 않는다)."""
+    ls = _sp.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, check=True)      # git 이 안 되면 멈춘다 (빈 목록으로 통과하지 않는다)
+    return [f for f in ls.stdout.decode('utf-8', 'surrogateescape').split('\0') if _Q_OPEN.match(f)]
+
+
+def _q_text(rel):
+    """글 파일의 내용 (크기 한도 없이) · 없거나 글이 아니면 (앞쪽에 NUL) None."""
+    p = os.path.join(ROOT, rel)
+    if not os.path.isfile(p):
+        return None
+    with open(p, 'rb') as f:
+        b = f.read()
+    return None if b'\0' in b[:8000] else b.decode('utf-8', 'replace').replace('\r\n', '\n')
+
+
+def q_address_problems(read, files):
+    """→ 문제.  규칙 Q ⑤ — 공개되는 글 파일에 서버 주소가 있는가 (파일마다 한 줄 · 주소는 첫 칸만)."""
+    import ipaddress
+    free, errs = [ipaddress.ip_network(x) for x in _Q_FREE], []
+    for f in files:
+        raw, bad = read(f) or '', {}
+        t = raw.replace('\\\n', '  ')                         # 이어 쓴 명령은 한 줄로 본다 (글자 수가 같아 줄 번호는 원문에서 센다)
+        for m in _Q_IPV4.finditer(t):
+            if t[max(m.start() - 1, 0):m.start()] != '@' and not _Q_REMOTE.search(t, t.rfind('\n', 0, m.start()) + 1, m.start()):
+                continue
+            try:
+                ip = ipaddress.ip_address(m[0])
+            except ValueError:                                  # 255 를 넘는 칸 = 주소가 아니다
+                continue
+            if not any(ip in n for n in free):
+                bad[raw.count('\n', 0, m.start()) + 1] = m[1] + '.x'
+        if bad:
+            at = sorted(bad)
+            errs.append(f"Q_PUBLIC| {f}:{at[0]}: 공개 리포인데 서버 주소 ({' · '.join(sorted(set(bad.values())))}) 가 적혀 있다 — "
+                        f"{' · '.join(map(str, at[:12]))}{' …' if len(at) > 12 else ''} 번째 줄.  자리표시로 바꾼다")
+    return errs
 
 
 def q_problems(read, files, now):
@@ -2324,7 +2370,8 @@ def q_problems(read, files, now):
         elif (old := (now - datetime.strptime(at[1], '%Y-%m-%d %H:%M')).total_seconds() / 86400) > 2:
             warns.append(f'규칙 Q: 지금 한 장이 {old:.1f} 일 묵었다 — 도는 계산 · 기다리는 것 · 보류를 지금 것으로 고친다 ({Q_NOW})')
         if m := _Q_PUBLIC.search(nw):
-            errs.append(f'Q_PUBLIC| {Q_NOW}: 공개 리포인데 주소 · 접속 줄처럼 보이는 글 ({m[0].strip()[:20]!r})')
+            seen = _Q_IPV4.sub(r'\1.x', m[0].strip())
+            errs.append(f'Q_PUBLIC| {Q_NOW}: 공개 리포인데 주소 · 접속 줄처럼 보이는 글 ({seen!r})')
     if not re.search(rf'^@{re.escape(Q_NOW)}\s*$', cm, re.M):
         errs.append(f'Q_IMPORT| CLAUDE.md 에 `@{Q_NOW}` 한 줄이 없다 (백틱 없이 · 줄 하나로) — 세션 시작 때 저절로 실리지 않는다')
     for f in (x for x in files if re.match(r'^\.claude/rules/.*\.md$', x)):
@@ -2351,17 +2398,19 @@ def q_problems(read, files, now):
     return errs, warns
 
 
-def check_now_and_layers(verbose=True):
-    """→ (문제, 경고).  규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지 · CLAUDE.md 크기."""
+def check_now_and_layers(verbose=True, text=_q_text):
+    """→ (문제, 경고).  규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지 · CLAUDE.md 크기 · 공개 글의 서버 주소."""
     from datetime import datetime, timedelta, timezone
     ls = _sp.run(['git', '-C', ROOT, '-c', 'core.quotepath=off', 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True)
     if ls.returncode:
         return ['Q_GIT| git ls-files 가 안 된다: ' + ls.stderr.strip()[:120]], []
     files = [f for f in ls.stdout.split('\n') if f and os.path.isfile(os.path.join(ROOT, f))]
     errs, warns = q_problems(_p_read, files, datetime.now(timezone(timedelta(hours=9))).replace(tzinfo=None))
+    pub = [f for f in _q_open_files() if os.path.isfile(os.path.join(ROOT, f))]
+    errs += q_address_problems(text, pub)
     if verbose and not errs:
         print(f'  ✓ 지금 한 장 · 규칙 장 {sum(f.startswith(".claude/rules/") for f in files)} · 위키 {sum(bool(_Q_WIKI_DIR.match(f)) for f in files)} 쪽의 표지 · CLAUDE.md '
-              f'{len((_p_read("CLAUDE.md") or "").encode()) / 1000:.0f} kB')
+              f'{len((_p_read("CLAUDE.md") or "").encode()) / 1000:.0f} kB · 서버 주소 없음 (글 자리 {len(pub)} 파일)')
     return errs, warns
 
 
@@ -2384,7 +2433,7 @@ def run_all(verbose=True):
                       ('규칙 N — 킷 러너의 재하율 라벨이 실물인가', check_kit_rate_label),
                       ('규칙 O — 원고 산문은 미국식 철자', check_us_spelling),
                       ("규칙 P — 등록마다 '근거 논문' (litdb 로 먼저 생각한다)", check_registration_basis),
-                      ('규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지', check_now_and_layers)):
+                      ('규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지 · 서버 주소', check_now_and_layers)):
         if verbose:
             print(f'\n{title}')
         e, w = fn(verbose=verbose)
@@ -3313,6 +3362,26 @@ def _selftest():
     chk('Q-10: 결정에 쓰이는 위키 여섯 쪽은 지도 줄이나 "지도에 줄 없음" 을 적는다',
         {x.split('|')[0] for x in q_problems({**_qf, Q_DECISION[0]: _wk.replace(' 지도 D1', '')}.get, [*_qf, Q_DECISION[0]], _dt(2026, 12, 25))[0]} == {'Q_LINK'})
     chk('Q-11: 지금 리포가 규칙 Q 를 지킨다', check_now_and_layers(verbose=False)[0] == [])
+    #  공개 글 파일의 서버 주소 (12-27) — 나쁜 보기의 주소는 여기서 이어 붙인다 (이 파일도 훑는 자리다 · 240. = 아무 기계에도 주지 않는 대역)
+    _ad = '.'.join(('240', '0', '0', '7'))
+    _qa = lambda text, f='webapp/a.html': q_address_problems({f: text}.get, [f])
+    chk('Q-12: 공개 글 파일에 계정@IPv4 나 IPv4 로 가는 ssh · scp 명령이 있으면 잡는다 (따옴표 안 · 이어 쓴 줄 · 한글 계정도)',
+        all([x.split('|')[0] for x in _qa(v)] == ['Q_PUBLIC'] for v in (f'scp "a b" root@{_ad}:/b/', f"  {{ ssh: 'kgy@{_ad}', wk: 1 }}", f'ssh -p 22 {_ad} ls',
+            f'scp -P 22 a \\\n    {_ad}:b', f'rsync -a x {_ad}:y', f'계정@{_ad}', f'# 접속: a@{_ad}', f'<pre>ssh a@{_ad} \'cd ~\'</pre>')))
+    chk('Q-13: 이 컴퓨터 · 사설망 · 문서 예시 주소, 명령도 계정도 없는 IPv4, 판 번호는 괜찮다',
+        all(_qa(f'ssh root@{a} ls\nscp x {a}:y\n') == [] for a in ('127.0.0.1', '10.1.2.3', '192.168.0.4', '172.16.0.1', '172.31.255.9', '192.0.2.10', '198.51.100.7', '203.0.113.9'))
+        and all(_qa(v) == [] for v in (f'bind {_ad}', f'ssh v100\nhttp://{_ad}:5002', 'three@0.160.0', 'a@1.2.3.4.5', 'a@1.2.3.400', 'ssh 계정@gabia주소', '')))
+    chk('Q-13b: 사설망 바로 바깥 (172.15. · 172.32. · 192.0.3.) 은 잡는다', all(_qa('a@' + '.'.join(v)) for v in (('172', '15', '0', '1'), ('172', '32', '0', '1'), ('192', '0', '3', '1'))))
+    chk('Q-14: 줄 번호를 말하고 주소는 첫 칸만 적는다 (CI 기록도 공개다 · 지금 한 장의 오류 글도)',
+        (lambda e: len(e) == 1 and 'webapp/a.html:2:' in e[0] and '2 · 5 번째 줄' in e[0] and '240.x' in e[0] and _ad not in e[0])(_qa(f'가\nssh a@{_ad} ls\n나\nscp \\\n  b@{_ad}:c d\n'))
+        and (lambda e: len(e) == 1 and '240.x' in e[0] and _ad not in e[0])(_q(docs_NOW_md=_nw + f'- {_ad} 에서\n')[0]))
+    chk('Q-15: 훑는 자리 = webapp · scripts · .claude · wiki 전부와 docs 바로 아래 md',
+        [f for f in ('webapp/t/a.html', 'scripts/a.sh', '.claude/rules/a.md', 'wiki/a.md', 'docs/a.md', 'docs/a.csv', 'docs/b/a.md', 'CLAUDE.md', 'xwebapp/a') if _Q_OPEN.match(f)]
+        == ['webapp/t/a.html', 'scripts/a.sh', '.claude/rules/a.md', 'wiki/a.md', 'docs/a.md'])
+    chk('Q-16: 규칙 Q 에 실제로 물려 있다 — 케이스 페이지에 주소가 들어오면 그 파일만 잡힌다 (빈 목록으로 통과하지 않는다)',
+        [x.split(':')[0] for x in check_now_and_layers(verbose=False, text=lambda f: f'ssh a@{_ad}' if f == 'webapp/templates/single.html' else None)[0]] == ['Q_PUBLIC| webapp/templates/single.html'])
+    chk('Q-17: 글 파일은 크기와 상관없이 읽고 그림은 읽지 않는다', all(_q_text(f) for f in ('webapp/templates/single.html', 'scripts/check_method_discipline.py'))
+        and (lambda v: v and all(_q_text(f) is None for f in v))([f for f in _q_open_files() if f.endswith('.png')]))
 
     print(f'\ncheck_method_discipline v3 selftest: {ok}/{ok + len(fail)} PASS'
           + (f'   FAILED: {fail}' if fail else ''))
