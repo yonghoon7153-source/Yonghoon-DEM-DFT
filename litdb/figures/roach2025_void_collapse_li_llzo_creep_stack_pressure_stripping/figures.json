@@ -1,0 +1,893 @@
+{
+ "slug": "roach2025_void_collapse_li_llzo_creep_stack_pressure_stripping",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+  "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Specimen geometry for compression tests. A compressive force F on the Li layer shortens it by the rate −Ḣ. An elliptical void with axes 2a and 2b exists at the Li/LLZO interface, with axis aligned along the y-axis; (b) Specimen geometry for stripping tests and for combined compression and stripping tests. A Li counter electrode is attached to the underside of the LLZO. Three potentials are measured: Φ1 of the upper stripping electrode, Φ2 of the lower counter-electrode and reference potential Φ3 of the LLZO. The potential Φ3 is measured by bonding a small Li contact patch (diameter 1 mm and height 0.1 mm) to the top surface of the LLZO pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    562,
+    406
+   ],
+   "w": 2205,
+   "h": 1484,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Creep response of all compression tests. Dead load (constant F) tests are shown for one test with no void (open circle) and for three tests with a void present (triangle). Data from six constant Ḣ tests are reported (x), all with voids at the Li/LLZO interface, and strain rates −Ḣ/H ranging from 1 × 10−2 s−1 to 6 × 10−5 s−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    452,
+    293.5,
+    744
+   ],
+   "w": 1086,
+   "h": 1217,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) Quartz/Li/quartz specimen, of Li dimension R0 = 1.25 mm, H0 = 566 μm, and initial void dimension b0 = 210 μm, and 2a0 = 340 μm. The quartz plates, not drawn to scale, were of height 5 mm and diameter 25 mm; (b) Void profile on Li/quartz interface at selected values of nominal strain −ΔH/H0 in thickness direction of the Li layer; (c) Change in void width at Li/quartz interface at selected values of −ΔH/H0; (d) evolution of void semi-width a/a0 versus through thickness nominal strain −ΔH/H0 at mid-length of the void, y = 0.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    562,
+    571
+   ],
+   "w": 2205,
+   "h": 2172,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Void traces at mid-length of void, at snapshots in through-thickness strain −ΔH/H0, for a representative set of compression samples. The geometry of each sample is given in Table 1. (a) Constant F test for an initial geometry R0/H0 = 3.3; (b) Constant F test for R0/H0 = 1.9. (c) Constant Ḣ sample for R0/H0 = 2.1; (d) Constant Ḣ sample for R0/H0 = 3.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    562,
+    412
+   ],
+   "w": 2205,
+   "h": 1509,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) Evolution of void area at mid-length of void with through-thickness strain −ΔH/H0, for the compression samples listed in Table 1. (b) Initial rate of collapse of void area versus aspect ratio of Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    293.5,
+    413
+   ],
+   "w": 1086,
+   "h": 1513,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Results of stripping tests. Normalized void area versus −ΔH/H0 for (a) sample 1, and (b) for sample 2. Void shape at mid-length of void at start and end of test (c) for sample 1, and (d) for sample 2. In parts (a) and (b) the area reduction due to stripping is estimated by removing a strip of height ΔHQ from the first void image (dash-dot line, labelled ‘migration’). In parts (c) and (d), the expected ΔHQ from Eq. (3) due to stripping over the duration of the test is shown for reference.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    562,
+    415
+   ],
+   "w": 2205,
+   "h": 1522,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Results of combined compression/stripping test. A dead load is applied to give an initial average pressure of 0.3 MPa on the Li upper electrode, that is the stripping electrode. A constant stripping current of initial density 0.1 mA/cm2 is applied. (a) Measured normalized void area versus −ΔH/H0. Predictions are included for the contribution from stripping, upon assuming migration of the void into the LLZO layer along with the Li (dash-dot line). Void collapse due to creep is also calculated by a finite element prediction (solid black). The combined prediction by linear summation is included (solid blue line). (b) Void shape at mid-length of void at selected values of −ΔH/H0.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    429,
+    562,
+    655
+   ],
+   "w": 2205,
+   "h": 943,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Finite element predictions of void collapse in Cu/Li/LLZO. (a) Computational model with a cylindrical void. (b) Comparison of predicted versus observed initial rate of void collapse. The black line has a slope of unity. (c) Contour plot of predicted rate of void collapse ȦH0/ḢA0 as a function of aspect ratio R0/H0 and ratio 2b0/H0 of void height to thickness of Li layer. Observed rates of void collapse are included for comparison, with rate given beside each data point.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    50,
+    293.5,
+    492
+   ],
+   "w": 1086,
+   "h": 1842,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Measured void width a(y=0) from y-axis (along void axis) and z-axis (through quartz) cameras.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    75,
+    530,
+    402
+   ],
+   "w": 1934,
+   "h": 1363,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: The computational model with a half-ellipse void cross-section.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    420,
+    530,
+    652
+   ],
+   "w": 1934,
+   "h": 967,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Voltage profiles in time for stripping samples and the combined stripping and compression sample.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    248,
+    530,
+    580
+   ],
+   "w": 1934,
+   "h": 1384,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Voltage profile for the top electrode of sample 1 for initial current sweep between -5 µA and 5 µA. Note the symmetry of the initial slope for plating (red) and stripping (blue) of the top electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    108,
+    530,
+    455
+   ],
+   "w": 1934,
+   "h": 1446,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1 Test parameters for samples in Fig. 4.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    427,
+    293.5,
+    507
+   ],
+   "w": 1086,
+   "h": 334,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 뒤의 본문이 섞이거나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 4,
+   "file": "eq_1_power_law_creep.png",
+   "caption": "식 (1): 일축 지수 크리프 — (ε̇/ε̇₀) = (σ/σ₀)ⁿ",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    160.5,
+    293.5,
+    188
+   ],
+   "w": 1086,
+   "h": 116,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 4,
+   "file": "eq_2_friction_hill_disc.png",
+   "caption": "식 (2): 미끄러지지 않는 두 판 사이 원판의 마찰 언덕 — 높이가 주는 빠르기와 힘의 관계 (Cheung, Cebon)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    238.5,
+    293.5,
+    268
+   ],
+   "w": 1086,
+   "h": 124,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 5,
+   "file": "eq_3_strip_height.png",
+   "caption": "식 (3): 전하량이 벗겨 낸 Li 의 높이 ΔH_Q",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    584,
+    562,
+    611
+   ],
+   "w": 1084,
+   "h": 113,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 6,
+   "file": "eq_4_multiaxial_creep.png",
+   "caption": "식 (4): 여러 축 응력에서의 크리프 변형률 속도 (폰 미제스)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    689.5,
+    562,
+    717
+   ],
+   "w": 1084,
+   "h": 116,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "(S.1)",
+   "page": 5,
+   "file": "eq_S1_half_impedance.png",
+   "caption": "식 (S.1): 벗기는 쪽 계면 저항 = 셀 전체 계면 저항의 절반이라는 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    664,
+    530,
+    692
+   ],
+   "w": 1934,
+   "h": 118,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 식을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "x1",
+   "page": 2,
+   "file": "txt_p2_vacancy_vs_flux_theory.png",
+   "caption": "p.2 — 빈자리 응축 설과 저자들의 반론, 불순물 둘레 전류 집중 설, 앞선 계산은 집중이 모자란다고 봄",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    52,
+    293.5,
+    251.5
+   ],
+   "w": 1086,
+   "h": 832,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "x2",
+   "page": 2,
+   "file": "txt_p2_10mpa_vs_1_2mpa.png",
+   "caption": "p.2 — 10 MPa 가 필요하다는 앞선 실험과 1–2 MPa 면 충분하다는 크리프 이론 · 직접 실험이 필요하다는 동기 · 1–50 µm 공극에 연속체가 맞는지는 열린 물음",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    252,
+    293.5,
+    491.5
+   ],
+   "w": 1086,
+   "h": 998,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "x3",
+   "page": 2,
+   "file": "txt_p2_no_repeats_temperature.png",
+   "caption": "p.2 — 28–29 °C 에서 되풀이 없이 한 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    52.5,
+    562,
+    84
+   ],
+   "w": 1084,
+   "h": 132,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "x4",
+   "page": 2,
+   "file": "txt_p2_wire_void_bonding.png",
+   "caption": "p.2 — 지름 200 µm Nb 철사로 공극을 내고 25 N (0.8–5.5 MPa) 으로 1–90 분 붙임 · 약 2 % 크리프",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    230.5,
+    562,
+    377
+   ],
+   "w": 1084,
+   "h": 611,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "x5",
+   "page": 3,
+   "file": "txt_p3_stripping_pressure_005.png",
+   "caption": "p.3 — 벗기기 시험의 평균 압력 0.05 MPa · 크리프가 거의 없는 값으로 고름 · 세 전극과 PEIS",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    459.5,
+    293.5,
+    648
+   ],
+   "w": 1086,
+   "h": 786,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "x6",
+   "page": 3,
+   "file": "txt_p3_size_effect_aspect50.png",
+   "caption": "p.3 — 크기 효과의 경계 200 µm · 실제 전지의 모양비 50 을 시험하지 못한 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    606.5,
+    562,
+    723
+   ],
+   "w": 1084,
+   "h": 486,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "x7",
+   "page": 4,
+   "file": "txt_p4_n5_sigma0.png",
+   "caption": "p.4 — n = 5 · σ0 = 1.0 MPa 와 앞선 문헌의 범위",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    305.5,
+    293.5,
+    399
+   ],
+   "w": 1086,
+   "h": 391,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "x8",
+   "page": 4,
+   "file": "txt_p4_initial_rate_definition.png",
+   "caption": "p.4 — 닫히는 빠르기 ȦH0/ḢA0 의 정의 (Fig. 5a 처음 기울기) 와 모양비의 경향",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    540.5,
+    562,
+    671
+   ],
+   "w": 1084,
+   "h": 544,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "x9",
+   "page": 5,
+   "file": "txt_p5_failure_7v.png",
+   "caption": "p.5 — 두 벗기기 시험은 7 V 에서 실패로 봄 · 전압이 오른 곳은 벗기는 계면 · 처음 계면 저항",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    582,
+    293.5,
+    707
+   ],
+   "w": 1086,
+   "h": 521,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "x10",
+   "page": 6,
+   "file": "txt_p6_no_flux_focussing.png",
+   "caption": "p.5–6 — 옮겨 감 직선과 산포 안에서 맞고 전류 집중의 흔적이 없다는 판단",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    678.5,
+    562,
+    742
+   ],
+   "w": 1086,
+   "h": 614,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      302,
+      678.5,
+      562,
+      742
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      33,
+      520.5,
+      293.5,
+      604
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "x11",
+   "page": 6,
+   "file": "txt_p6_combined_test.png",
+   "caption": "p.6 — 함께 시험의 조건 (0.3 MPa · 0.1 mA/cm² · 54 h · A/A0 0.2 · 2 V)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    639.5,
+    293.5,
+    744
+   ],
+   "w": 1086,
+   "h": 483,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      33,
+      639.5,
+      293.5,
+      744
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      302,
+      423.5,
+      562,
+      434.5
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "x12",
+   "page": 7,
+   "file": "txt_p7_small_strain.png",
+   "caption": "p.7 — 작은 변형 꼴을 쓴 까닭 · 유한 변형은 붙은 면의 움직이는 경계 때문에 어려웠음",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    716.5,
+    562,
+    744
+   ],
+   "w": 1086,
+   "h": 381,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      302,
+      716.5,
+      562,
+      744
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      33,
+      423.5,
+      293.5,
+      487
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "x13",
+   "page": 7,
+   "file": "txt_p7_l_definition_values.png",
+   "caption": "p.7 — l = κZ0 의 정의 (\"during stripping\") 와 세 시료의 a0/l",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    220.5,
+    562,
+    336
+   ],
+   "w": 1084,
+   "h": 482,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "x14",
+   "page": 7,
+   "file": "txt_p7_battery_range_a_over_l_10.png",
+   "caption": "p.7 — 전지의 a0/l 0.05–3 · 집중은 10 을 넘어야 뜻이 있음 · 전해질 안 전기장은 풀지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    337,
+    562,
+    523
+   ],
+   "w": 1084,
+   "h": 776,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "x15",
+   "page": 8,
+   "file": "txt_p8_conclusions.png",
+   "caption": "p.7–8 — 결론: 공극은 닫혔고 집중은 무시할 만함 · 작은 공극과 사이클은 남은 일",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    701,
+    562,
+    744.5
+   ],
+   "w": 1086,
+   "h": 776,
+   "dpi": 300,
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      302,
+      701,
+      562,
+      744.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      33,
+      667,
+      293.5,
+      743
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      302,
+      667,
+      562,
+      733
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "x16",
+   "page": 4,
+   "file": "txt_s4_fe_setup_extrapolation.png",
+   "caption": "SI p.4 — 유한요소 조건: 계산한 모양비 2 · 3 · 4 · 5 · 10 · 20 · 10 초를 푼 뒤 직선으로 이음",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    90,
+    530,
+    372
+   ],
+   "w": 1934,
+   "h": 1175,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "x17",
+   "page": 3,
+   "file": "txt_s3_camera_closure_caveat.png",
+   "caption": "SI p.3 — 옆 카메라는 끝에서 너무 일찍 닫혀 보임 · 닫힘 가까이의 값은 덜 믿을 만함",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    410,
+    530,
+    604
+   ],
+   "w": 1934,
+   "h": 809,
+   "dpi": 300,
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 = 인쇄 쪽 (본문 1–10 · SI 1–6).  f<N> · fS<N> 그림 · t1 표 · e<…> 식 · x<N> 근거 문단 (parts = 단이나 쪽을 넘는 조각).  SI 의 그림은 S1–S4 가 전부다 (추출 도구가 찾던 S5–S8 은 원문에 없음을 확인).",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 2863,
+  "method": "Fig. S3 · S4 는 PDF 벡터 경로, 나머지는 박힌 원 래스터에서 축 눈금으로 맞춤.  되살려 본 것: Fig. S4 의 기울기 × 넓이 = 0.060–0.061 Ω m² (인쇄 0.063) · Fig. 7a 의 Combined = creep + migration − 1 (±0.004) · Fig. 5b 와 8c 의 관찰값이 인쇄 이름표와 2 % 안."
+ }
+}

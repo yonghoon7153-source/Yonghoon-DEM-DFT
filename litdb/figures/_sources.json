@@ -6985,5 +6985,13 @@
    "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
    "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf"
   ]
+ },
+ "roach2025_void_collapse_li_llzo_creep_stack_pressure_stripping": {
+  "figures": 35,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "53._Sup_Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf",
+   "53._Void_growth_in_the_lithium_anode_of_a_solid_state_battery.pdf"
+  ]
  }
 }
