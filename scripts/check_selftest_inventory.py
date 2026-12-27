@@ -570,11 +570,12 @@ def related(root: str, changed, keys):
 
 
 def gate_tests(root: str):
-    """check_all.sh 가 파일 이름만으로 부르는 시험 (test_* · 인자 없음) — 웹앱 시험은 등재표가 아니라 여기에 있다 (2026-12-27)."""
+    """check_all.sh 가 파일 이름만으로 부르는 시험 (test_* · 인자 없음) — 웹앱 시험 65 개는 등재표가 아니라 여기에 있다 (모두 1 분쯤 · 2026-12-27).
+    같은 꼴의 `scripts/test_*` 는 몇 분씩 걸리는 것이 많아 고르지 않는다 → 밤 게이트의 몫이다."""
     fp = os.path.join(root, CHECK_ALL)
     if not os.path.exists(fp):
         return []
-    pat = re.compile(r"run '[^']*'\s+(?:python3|bash|node)\s+((?:scripts|webapp)/(?:\S*/)?test_\S+\.(?:py|sh|mjs))\s*(?:#.*)?$")
+    pat = re.compile(r"run '[^']*'\s+python3\s+(webapp/test_\S+\.py)\s*(?:#.*)?$")
     return sorted({(m.group(1), '') for m in map(pat.match, open(fp, encoding='utf-8').read().splitlines()) if m})
 
 
@@ -926,10 +927,10 @@ def _selftest():
     #  게이트에 파일 이름으로 직접 적힌 시험 (웹앱 시험 등 · 등재표 밖) 도 본다 · 함께 돌려 실패한 것은 혼자서 한 번 더
     os.makedirs(os.path.join(r6, 'webapp')); os.makedirs(os.path.join(r6, 'docs', 'reviews'))
     _w6 = lambda rel, x: open(os.path.join(r6, rel), 'w', encoding='utf-8').write(x)
-    _w6('scripts/check_all.sh', "run 'web: page' python3 webapp/test_page.py  # 메모\nrun 'web: once' python3 webapp/test_once.py\nrun 'x' python3 webapp/test_args.py --quick\nrun 'y' python3 scripts/reads.py --selftest\n")
+    _w6('scripts/check_all.sh', "run 'web: page' python3 webapp/test_page.py  # 메모\nrun 'web: once' python3 webapp/test_once.py\nrun 'x' python3 webapp/test_args.py --quick\nrun 'y' python3 scripts/reads.py --selftest\nrun 'long' python3 scripts/test_long.py\n")
     _w6('webapp/test_page.py', "P = 'campaign_20260101'\n"); _w6('webapp/test_args.py', "P = 'campaign_20260101'\n")
     _w6('webapp/test_once.py', "import os, sys\nP = 'campaign_20260101'\nf = __file__ + '.seen'\nif not os.path.exists(f):\n    open(f, 'w').close(); sys.exit(1)\n")
-    chk('★⑥g 게이트에 직접 적힌 시험을 찾는다 (인자가 붙은 줄은 빼고)', gate_tests(r6) == [('webapp/test_once.py', ''), ('webapp/test_page.py', '')], str(gate_tests(r6)))
+    chk('★⑥g 게이트에 직접 적힌 시험을 찾는다 (웹앱 시험만 · 인자가 붙은 줄과 오래 걸리는 scripts/test_* 는 빼고)', gate_tests(r6) == [('webapp/test_once.py', ''), ('webapp/test_page.py', '')], str(gate_tests(r6)))
     _git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=r6, capture_output=True, text=True, check=True)
     _git('init', '-q'); _git('add', '-A'); _git('commit', '-qm', 'one')
     with open(os.path.join(r6, 'scripts', 'helper.py'), 'a', encoding='utf-8') as _f:
