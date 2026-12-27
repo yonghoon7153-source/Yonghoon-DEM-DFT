@@ -9513,7 +9513,6 @@ def mpm_upload(case_id):
         json.dump(m, mf)
     return jsonify({'ok': True, 'mpm_metrics': m,
                     'porosity_mpm_pct': m.get('porosity_mpm_pct'),
-                    'coverage_AM_P_mpm_pct': m.get('coverage_AM_P_mpm_pct'),
                     'n_am': m.get('n_am'), 'se_surface_tris': m.get('se_surface_tris')})
 
 

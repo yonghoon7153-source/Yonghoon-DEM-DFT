@@ -69,6 +69,8 @@ STEP1 DEM → STEP2 MPM(킷 run_mpm.sh)
 comsol_pkg_<case>/
   manifest.json      schema_version·case·source(mpm|dem_stageE)·tau_convention·files·git·notes
   am_spheres.csv     id,x,y,z,r[µm],cls,σ_e[S/cm],f_cov_reaction/carbon/block,f_cov_source
+                     (입자별 측정이 없는 킷 = 클래스 평균: 변형 후 피복 0.13 µm 띠 → DEM 평균 → 0 + 경고 ·
+                      옛 복셀 맞닿음 값 coverage_*_mpm_pct 는 쓰지 않는다 · SELF-279 · 12-27)
   am_am_contacts.csv i,j,δ[µm],a_hertz[µm],g_holm[S]   (Hertz a=√(R*δ), Holm g=2σ_c·a)
   vgcf_fibres.csv    fibre_id,seq,x,y,z  (Ø0.15µm, σ100 S/cm; 부재 시 헤더만+사유)
   se_domain.json     σ_bulk_ion·κ_dom(S/cm·S/m 병기)·kdom_ratio·τ_full/τ_geo·φ_full/φ_geo·

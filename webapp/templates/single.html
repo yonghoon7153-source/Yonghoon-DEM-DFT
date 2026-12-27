@@ -566,6 +566,24 @@ scp v100:~/Yonghoon-DEM-DFT/latest_run/mpm_payload.json v100:~/Yonghoon-DEM-DFT/
 {% set _demp = (metrics.porosity_spheresum if (metrics and metrics.porosity_spheresum is defined and metrics.porosity_spheresum is not none) else (metrics.porosity if (metrics and metrics.porosity is defined) else none)) %}
 const _DEM_POR = {{ _demp | tojson }};   // DEM porosity (production sphere-sum) for the MPM↔DEM regime flag
 const _INIT_MPM = {{ (mpm_metrics or {}) | tojson }};
+// 변형 후 피복 (변형한 SE 의 모든 점 · 0.13 / 0.26 µm 띠) 과 강체 공의 짝 — 케이스 표와 올린 직후의 상태 줄이 같이 쓴다.
+// 세포-맞닿음 값 (coverage_*_mpm_pct) 은 격자에 묶여 수렴하지 않아 여기서 다루지 않는다 (docs/mpm_coverage_plastic_vs_rigid.md §1 · SELF-279).
+function mpmCovText(m, s) {
+  const f0 = v => (v == null || !isFinite(+v)) ? '–' : (+v).toFixed(0);
+  const h = m['coverage_' + s + '_hertz_pct'], tb = m['coverage_' + s + '_tabor_pct'];
+  const rh = m['coverage_' + s + '_rigid_hertz_pct'], rt = m['coverage_' + s + '_rigid_tabor_pct'];
+  if (h == null && tb == null) return null;
+  return `${f0(h)} / ${f0(tb)} %` + (rh != null ? `  (강체 ${f0(rh)}/${f0(rt)})` : '');
+}
+// 없는 상에도 생산자는 0.0 을 싣고 강체 짝은 비운다 → 그 상은 말하지 않는다 (참 0 이면 강체 짝이 있다).
+function mpmUploadStatus(j) {
+  if (!j.ok) return '✗ ' + (j.error || '실패');
+  const m = j.mpm_metrics || {};
+  const here = s => !(+m['coverage_' + s + '_hertz_pct'] === 0 && +m['coverage_' + s + '_tabor_pct'] === 0 && m['coverage_' + s + '_rigid_hertz_pct'] == null);
+  const cov = ['AM_P', 'AM_S'].filter(here).map(s => [s, mpmCovText(m, s)]).filter(q => q[1]).map(q => q[0] + ' ' + q[1]);
+  return `✓ porosity ${j.porosity_mpm_pct}% · ` + (cov.length ? '변형 후 피복 (0.13 / 0.26 µm) ' + cov.join(' · ') : '변형 후 피복 없음 (옛 킷)')
+    + ` · ${j.se_surface_tris} tris — 위 "MPM (압축 후)" 눌러보기`;
+}
 function fillMpmTable(m) {
   const box = document.getElementById('mpm-result-box');
   if (!box || !m || !Object.keys(m).length) return;
@@ -589,15 +607,9 @@ function fillMpmTable(m) {
   ['AM_P', 'AM_S'].forEach(s => {
     const cell = box.querySelector(`[data-cov="${s}"]`);
     if (!cell) return;
-    const h = m['coverage_' + s + '_hertz_pct'], tb = m['coverage_' + s + '_tabor_pct'];
-    const rh = m['coverage_' + s + '_rigid_hertz_pct'], rt = m['coverage_' + s + '_rigid_tabor_pct'];
-    const vox = m['coverage_' + s + '_mpm_pct'];
-    const f0 = v => (v == null ? '–' : (+v).toFixed(0));
-    if (h != null || tb != null) {
-      let txt = `${f0(h)} / ${f0(tb)} %`;
-      if (rh != null) txt += `  (강체 ${f0(rh)}/${f0(rt)})`;
-      cell.textContent = txt;
-    } else if (vox != null) cell.textContent = `${(+vox).toFixed(1)} % (voxel)`;
+    const txt = mpmCovText(m, s), vox = m['coverage_' + s + '_mpm_pct'];
+    if (txt) cell.textContent = txt;
+    else if (vox != null) cell.textContent = `${(+vox).toFixed(1)} % (voxel)`;
   });
   if (m.cov_hertz_um != null && m.cov_tabor_um != null)
     box.querySelectorAll('.cov-band-note').forEach(e =>
@@ -745,9 +757,7 @@ async function uploadMpm(e) {
   try {
     const r = await fetch('/results/{{ case.id }}/mpm-upload', { method: 'POST', body: fd });
     const j = await r.json();
-    status.textContent = j.ok
-      ? `✓ porosity ${j.porosity_mpm_pct}% · coverage AM_P ${j.coverage_AM_P_mpm_pct}% · ${j.se_surface_tris} tris — 위 "MPM (압축 후)" 눌러보기`
-      : '✗ ' + (j.error || '실패');
+    status.textContent = mpmUploadStatus(j);
     if (j.ok) fillMpmTable(j.mpm_metrics);
   } catch (err) { status.textContent = '✗ ' + err; }
   return false;

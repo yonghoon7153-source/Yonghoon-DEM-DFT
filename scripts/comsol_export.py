@@ -213,13 +213,17 @@ def build_am_rows(kit, trackb, notes):
     else:
         m = merged_metrics(kit)
         mi = kit['mpm_input'] or {}
-        # 클래스 평균 체인: MPM coverage(%) → DEM coverage(%) → 0.0(+경고 note).
+        # 클래스 평균 체인 (SELF-279 · 1저자 12-27): 변형 후 피복 0.13 µm 띠 (%) → DEM coverage(%) → 0.0(+경고 note).
+        # 띠를 0.13 µm 로 고른 까닭: 입자별 측정 (facewalk) 과 나란히 찍힌 런 기록 다섯 벌 모두에서 0.26 µm 보다 가깝다
+        #   (62.6 · 61.2 · 45.8 · 35.4 · 36.5 % ↔ 0.13 µm 53 · 53 · 66 · 66 · 66 % ↔ 0.26 µm 81 · 81 % 와, 뒤의 셋은 비슷한 킷에서 78 % 쯤 ·
+        #    docs/manuscript/_transcript_recovered_paragraphs_20260903.txt 의 'Track-B f_reaction' 줄).
+        # 세포-맞닿음 값 (coverage_*_mpm_pct) 은 격자에 묶여 수렴하지 않으므로 쓰지 않는다 (docs/mpm_coverage_plastic_vs_rigid.md §1).
         # f_cov_block 은 facewalk 없이는 미계측 → 0.0 하한으로 두되 PTFE 가 실재하면 경고.
         def cov_pct(cls_name):
-            for key, tag in ((f'coverage_{cls_name}_mpm_pct', 'mpm class mean'),
-                             (f'dem_coverage_{cls_name}_mean', 'dem class mean')):
-                v = m.get(key) if key.startswith('coverage') else mi.get(key)
-                if v is not None:
+            for src_of, key, tag in ((m, f'coverage_{cls_name}_hertz_pct', '변형 후 피복 (0.13 µm 띠)'),
+                                     (mi, f'dem_coverage_{cls_name}_mean', 'DEM 접촉 피복')):
+                v = src_of.get(key)
+                if v is not None and np.isfinite(float(v)):
                     return float(v), tag
             return None, None
         vals = {}
@@ -231,6 +235,12 @@ def build_am_rows(kit, trackb, notes):
                     notes.append(f'⚠ coverage 원천 부재({c}) — f_cov_reaction=0.0 은 placeholder '
                                  f'(§F1: 측정값 아님; MPM 재실행으로 facewalk 확보 권장)')
                 vals[c] = v / 100.0
+                notes.append(f'{c}: f_cov_reaction = 클래스 평균 {v:g} % — {tag}')
+                if m.get(f'coverage_{c}_hertz_pct') is None and m.get(f'coverage_{c}_mpm_pct') is not None:
+                    notes.append(f'{c}: 옛 복셀 맞닿음 피복 {float(m[f"coverage_{c}_mpm_pct"]):g} % 는 쓰지 않았다 (격자에 묶여 수렴하지 않음 · SELF-279)')
+        if any((m.get('additive_counts') or {}).values()):
+            notes.append('⚠ 첨가제가 활물질 표면을 차지한 몫은 이 클래스 평균에서 빠지지 않았다 → 입자별 측정보다 크게 나올 수 있다 '
+                         '(기록: 입자별 35–46 % ↔ 66 %) · f_cov_carbon 은 격자에 묶인 복셀 값이다 (대신할 값이 없음)')
         add_pct = {c: m.get(f'coverage_{c}_add_mpm_pct') for c in ('AM_P', 'AM_S')}
         # 리뷰 minor: carbon 원천 부재도 침묵하지 않는다 — VGCF/SuperP 실재 킷에서
         # f_cov_carbon=0.0 이 무경고로 나가면 mph 생성기가 "탄소 접점 없음" 으로 오독
@@ -905,6 +915,32 @@ def _selftest():
             manB['source'] == 'dem_stageE' and any('--save-fibre' in n for n in manB['notes']))
         chk('B: 접촉 0쌍 / 헤더만 vgcf', resB['n_contacts'] == 0 and resB['n_fibres'] == 0)
 
+        # ── 킷 B2–B4: 입자별 측정이 없을 때의 클래스 평균 (SELF-279 · 1저자 12-27) ──
+        #    변형 후 피복 0.13 µm 띠 → DEM 평균 → 0.0 자리채움.  세포-맞닿음 값 (coverage_*_mpm_pct) 은 어디에서도 쓰지 않는다.
+        def _cov_kit(name, metrics, dem=True):
+            kit = os.path.join(td, name); os.makedirs(kit)
+            _write_scaffold_lu(os.path.join(kit, 'am_scaffold.csv'), [[1, 0.010, 0.010, 0.0060, 0.006], [2, 0.030, 0.030, 0.0020, 0.002]])
+            mi = {'case': name, 'lateral_box': 0.05, 'dem_porosity_pct': 15.6, 'dem_thickness_um': 30.28}
+            if dem:
+                mi.update(dem_coverage_AM_P_mean=48.3, dem_coverage_AM_S_mean=51.8)
+            json.dump(mi, open(os.path.join(kit, 'mpm_input.json'), 'w'))
+            json.dump(dict({'porosity_mpm_pct': 15.9, 'thickness_mpm_um': 30.0}, **metrics), open(os.path.join(kit, 'mpm_metrics.json'), 'w'))
+            out = os.path.join(td, 'pkg_' + name); export(kit, out)
+            sph = _read_pkg_csv(os.path.join(out, 'am_spheres.csv'))
+            return [float(q['f_cov_reaction']) for q in sph], ' / '.join(json.load(open(os.path.join(out, 'manifest.json')))['notes']), sph[0]['f_cov_source']
+        _vox = {'coverage_AM_P_mpm_pct': 26.0, 'coverage_AM_S_mpm_pct': 27.0}
+        _new = {'coverage_AM_P_hertz_pct': 53.2, 'coverage_AM_P_tabor_pct': 81.0, 'coverage_AM_S_hertz_pct': 59.3, 'coverage_AM_S_tabor_pct': 83.0}
+        f, n, src = _cov_kit('kitB2', dict(_vox, **_new))
+        chk('★ B2 변형 후 피복 (0.13 µm 띠) 이 클래스 평균의 첫째다 — 옛 복셀 값 26 % 가 아니다', abs(f[0] - 0.532) < 1e-9 and abs(f[1] - 0.593) < 1e-9 and src == 'class_mean_fallback', str(f))
+        chk('B2 무엇을 썼는지 적는다', '0.13' in n and '변형 후 피복' in n, n[-300:])
+        f, n, _ = _cov_kit('kitB2a', dict(_vox, additive_counts={'VGCF': 10}, coverage_AM_P_add_mpm_pct=6.0, coverage_AM_S_add_mpm_pct=6.1, **_new))
+        chk('B2a 첨가제가 있으면 그 자리만큼 크게 나올 수 있다고 적는다 · 탄소 몫이 격자에 묶인 값임도', '첨가제' in n and '격자' in n, n[-400:])
+        f, n, _ = _cov_kit('kitB3', _vox)
+        chk('★ B3 옛 복셀 값만 있으면 DEM 평균으로 가고, 버린 것을 적는다', abs(f[0] - 0.483) < 1e-9 and abs(f[1] - 0.518) < 1e-9 and '쓰지 않' in n, f'{f} {n[-300:]}')
+        f, n, _ = _cov_kit('kitB4', _vox, dem=False)
+        chk('★ B4 DEM 값도 없으면 0.0 자리채움과 경고 — 옛 값으로 메우지 않는다', f == [0.0, 0.0] and 'placeholder' in n, f'{f} {n[-300:]}')
+        f, n, _ = _cov_kit('kitB5', dict(_vox, coverage_AM_P_hertz_pct=float('nan'), coverage_AM_S_hertz_pct=None))
+        chk('B5 숫자가 아닌 값은 없는 것으로 친다', abs(f[0] - 0.483) < 1e-9 and abs(f[1] - 0.518) < 1e-9, str(f))
         # ── 킷 C: per_particle 길이 3 ≠ 스피어 4 → SystemExit (조용한 재배열 금지) ──
         kitC = os.path.join(td, 'kitC'); os.makedirs(kitC)
         shutil.copy2(os.path.join(kitA, 'am_scaffold.csv'), os.path.join(kitC, 'am_scaffold.csv'))

@@ -46,6 +46,10 @@ the rigid spheres can't.  The historical problem: the value drifted with `--cov-
 ⇒ **Report PLASTIC (all-points deformed) and RIGID (analytic geometric).  Never report
 the voxel-adjacency 26 % — that is the one that does not converge.**
 
+2026-12-27 (SELF-279): the upload line of the case page and the class-mean fallback of `scripts/comsol_export.py` still used
+the voxel value; both now use PLASTIC.  The export takes the 0.13 µm band: in the five runs whose per-grain face walk is on
+record it lies closer to that measure than the 0.26 µm band.
+
 ---
 
 ## 2. Why the plastic increment is MODEST — and that is CORRECT
