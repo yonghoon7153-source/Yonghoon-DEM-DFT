@@ -6815,5 +6815,12 @@
   "pdfs": [
    "27._Influence_of_fabric_on_stress_distribution_in_gap-graded_soil.pdf"
   ]
+ },
+ "khala2023_dry_powder_coating_regime_map_stokes_bond_dem": {
+  "figures": 58,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "28._A_regime_map_for_dry_powder_coating_the_influence_of_material_properties_and_process_parameters.pdf"
+  ]
  }
 }
