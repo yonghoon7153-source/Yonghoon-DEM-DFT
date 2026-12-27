@@ -20334,6 +20334,224 @@
         "근거_발화": "사용자 2026-12-28 00:23 KST — 본 세션의 질문 '① B₂O₃의 B 자리 비교를 '못 가른다'로 닫기, ② Zn 둘째 묶음을 ibb 대신 gabia(여섯 종)와 kgy 또는 hit2(요오드 네 종)에서 돌리는 것으로 확정하기, ③ 하네스 A·C는 지금, B는 12-29부터 하기, ④ 제가 push하기 직전에 kb 검사를 자동으로 돌려 오류가 있으면 막기. 이 네 가지를 권고대로 진행할까요?' 에 '네 가지 권고대로'",
         "decision_digest": "sha256:7d35654bf7d9964fb543aefdb236e951736f92e6a1bf207c75a4e86816393803"
       }
+    },
+    {
+      "id": "D-2026-12-28-zn-binder-cluster-amend4",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend4_three_species_to_kgy",
+      "amends": [
+        "D-2026-12-27-zn-binder-cluster-amend3"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 분리막의 바인더 토막 — 2 단계의 둘째 묶음 (사슬 2 · 3 토막의 남은 열 종)"
+        ],
+        "tasks": [
+          "ligand_exchange_free_energy",
+          "iodine_species_binding_energy"
+        ],
+        "methods": [
+          "개정 1 의 차례 + 카드의 고르기 (GFN2-xTB COSMO 물 → 점수 → r2SCAN-3c · SMD 단일점 → 이완 → 진동 · ORCA 6.1.1)"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 4: 둘째 묶음의 아직 시작하지 않은 세 종을 kgy 로 옮긴다 (개정 3 의 '어디서' 만 바꾼다)",
+      "statement": "바꾸는 것은 도는 곳뿐이다. gabia = paa2r_m · paa2r_h · paa3rr_h · zn_paa2r_m, hit2 = i3_paa2r_m · i3_paa2r_h · i3_paa3rr_m, kgy = i3_paa3rr_h · zn_paa2r_h · zn_paa3rr_h. kgy 는 CPU 만 쓴다. 종 하나는 한 기계에서 끝까지 돈다 — 옮기는 세 종은 gabia · hit2 에서 시작하기 전에만 옮기고, 시작돼 있으면 옮기지 않고 묻는다. gabia · hit2 는 도는 런을 세우고 끝난 잡을 새 작업 폴더로 이어 쓴다 (돌던 잡 하나만 처음부터). 열 종 모두 두 고르기 (줄인 것 + 카드의 것) 로 돈다 — 이것은 새 결정이 아니라 개정 1 ② 와 개정 2 ③ 이 정한 일이다 (첫 묶음 판독 '줄이지 않는다'). 규칙 (시작 수 · 넘기는 수 · 창 · 문턱) 과 상한 2 주는 개정 1 그대로다.",
+      "rationale": "첫 묶음 판독이 '줄이지 않는다' 로 나와 이완 · 진동이 늘었다. 지금 나눈 대로면 gabia 60 시간 · hit2 41 시간이고, kgy 는 첫 묶음 세 종을 5.3 시간에 끝내고 비었다 (잰 속도는 gabia 의 두 배쯤). 세 종을 옮기면 gabia 24 · hit2 27 · kgy 26 시간으로 어림한다 — 첫 묶음의 잡마다의 잰 시간을 함수 수로 옮긴 것이라 두 배쯤 틀릴 수 있다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "둘째 묶음의 값 0 건. 첫 묶음 여덟 종은 '줄여도 되는가' 만 읽었다 (db/properties/zn_step2_first_set_reading_2026_12_28.json) — 교환 · 결합 에너지는 셈하지 않았다.",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "where": {
+          "gabia": [
+            "paa2r_m",
+            "paa2r_h",
+            "paa3rr_h",
+            "zn_paa2r_m"
+          ],
+          "hit2": [
+            "i3_paa2r_m",
+            "i3_paa2r_h",
+            "i3_paa3rr_m"
+          ],
+          "kgy": [
+            "i3_paa3rr_h",
+            "zn_paa2r_h",
+            "zn_paa3rr_h"
+          ]
+        },
+        "species": [
+          "paa2r_m",
+          "paa2r_h",
+          "paa3rr_h",
+          "zn_paa2r_m",
+          "i3_paa2r_m",
+          "i3_paa2r_h",
+          "i3_paa3rr_m",
+          "i3_paa3rr_h",
+          "zn_paa2r_h",
+          "zn_paa3rr_h"
+        ],
+        "set": "db/inputs/zn_step2d_2026_12_28",
+        "read_after": "첫 묶음의 판독을 커밋한 뒤 (12-28 에 적었다)"
+      },
+      "depends_on": [
+        "D-2026-12-23-zn-binder-cluster",
+        "D-2026-12-24-zn-binder-cluster-amend1",
+        "D-2026-12-24-zn-binder-cluster-amend2",
+        "D-2026-12-27-zn-binder-cluster-amend3"
+      ],
+      "evidence": [
+        "db/properties/zn_step2_first_set_reading_2026_12_28.json",
+        "kb/projects/zn_step2d_both_selections_2026_12_28.md",
+        "tools/zn/zn2d_start.sh"
+      ],
+      "reopen_criteria": [
+        "옮길 종이 이미 gabia 나 hit2 에서 시작돼 있다",
+        "kgy 를 다른 일에 써야 한다"
+      ],
+      "enforcement": "시작 스크립트 tools/zn/zn2d_start.sh 가 이 항목이 active 이고 machine.where 의 목록이 자기 표와 같을 때만 시작한다 · 규칙과 비준은 카드와 개정 1 의 문턱을 그대로 지난다",
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (계산 쪽 결정 = 사용자)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-28"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-28",
+          "state": "proposed",
+          "by": "claude",
+          "note": "첫 묶음 판독 뒤 기계마다의 어림 (지금대로 60 · 41 시간 / 옮기면 24 · 27 · 26 시간) 과 함께 물었다"
+        },
+        {
+          "at": "2026-12-28",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 채정)",
+          "note": "사용자 2026-12-28 02:05 KST — 본 세션의 질문 'Zn 세 종을 kgy로 옮겨서 돌릴까요?' 에 'kgy로 하자 ㅇㅇ' (이어서 '그게 권고인거지/' — 권고가 맞다고 답했다) · 물음 앞에 함께 보인 것: 확인 여덟 종의 답 · 두 나눔의 어림 표 · kgy 는 CPU 만 쓴다 · 끝난 잡은 다시 안 돈다 · 방법과 기준은 그대로"
+        }
+      ],
+      "_note": "active — 사용자 2026-12-28 02:05 KST — 본 세션의 질문 'Zn 세 종을 kgy로 옮겨서 돌릴까요?' 에 'kgy로 하자 ㅇㅇ'. 바꾸는 것은 도는 곳뿐이다. 요오드 네 종을 한 곳에서만 돌린다는 개정 3 의 말은 '종 하나는 한 기계에서' 로 읽는다 (셋은 hit2 · 하나는 kgy).",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-27T17:05:06Z",
+        "commit": "fdbc71290025ccf6d13ed26dd75d191a5933396d",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-28 02:05 KST — 본 세션의 질문 'Zn 세 종을 kgy로 옮겨서 돌릴까요?' 에 'kgy로 하자 ㅇㅇ'",
+        "decision_digest": "sha256:03fa4688d0410d53f189fdd7a55b178e49dea3ecf58c8eeab6f547223c7c1222"
+      }
+    },
+    {
+      "id": "D-2026-12-28-li2s-stage1-uma-cap",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "li2s_cathode.doping_screen",
+      "slot": "li2s_cathode_doping_screen_amend4_stage1_cap",
+      "applies_to": {
+        "systems": [
+          "Li₂S 반형석 (mp-1153 · SEI NEB 이완 구조) · 프리미티브 3×3×3 · 도펀트 1 개 + Li 공공 보상"
+        ],
+        "tasks": [
+          "dissolution_energy",
+          "dopant_vacancy_binding",
+          "vacancy_migration_barrier",
+          "doped_cell_gap_shift"
+        ],
+        "methods": [
+          "uma-s-1p1-omat"
+        ],
+        "use_cases": [
+          "screening"
+        ]
+      },
+      "title": "Li₂S 양극 도핑 거르기 — 개정 4 (1 단계 결과 전): 1 단계 UMA 의 시간 상한 = GPU 한 장의 벽시계 72 시간",
+      "statement": "① 1 단계 (새 도펀트 27 + 안쪽 대조 2 · 배치 33,224 개) 의 UMA 계산은 GPU 한 장의 벽시계 72 시간을 넘기지 않는다. ② 세는 것 = 배치 이완 · 경로 (NEB) · 기준상 · 큰 셀 (4×4×4) 다시 셈. ③ 세는 법 = 실행 폴더마다 GPU 를 쓴 벽시계의 합 — 한 장에서 두 조각을 같이 돌리면 한 번만 세고, 두 기계에서 돌리면 더한다. ④ 넘으면 새 잡을 시작하지 않고 멈춰서 사용자에게 묻는다. 도펀트 목록 · 배치 수 · 문턱을 시간에 맞춰 줄이지 않는다. ⑤ 이 승인은 시작이 아니다 — 시작 줄은 준비 (기준상 목록 · 계획 봉인 · 러너 · 시험) 뒤에 따로 낸다. DFT 는 이 상한에 들지 않는다.",
+      "rationale": "카드 §4 비용_상한 ('0 단계 실측 뒤 정한다 · 넘으면 멈추고 사용자 결정') 의 1 단계 몫이다. 0 단계 실측으로 옮긴 어림: 배치 이완 31.0 시간 (두 조각 동시 · S0-1 의 잰 벽시계와 셈의 비 1.002) + 공공이 있는 38 상태의 경로 2.9–7.2 + 기준상 1 쯤 = 35–39 시간. 큰 셀 규칙이 걸리면 6.9–12.0 시간이 붙어 많으면 51 시간쯤이다. 72 시간은 그 위의 여유다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "1 단계 계산 0 건. 어림에는 0 단계의 벽시계만 썼다 — 에너지 · 장벽은 쓰지 않았다.",
+      "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-08-li2s-cathode-doping-screen"
+      ],
+      "depends_on": [
+        "D-2026-12-08-li2s-cathode-doping-screen",
+        "D-2026-12-08-li2s-cathode-doping-amend1-open-decisions",
+        "D-2026-12-24-li2s-stage0-volume-guard"
+      ],
+      "machine": {
+        "cap_wall_h_one_gpu": 72,
+        "counts": [
+          "enumeration_relax",
+          "neb",
+          "reference_phases",
+          "supercell_444_redo"
+        ],
+        "on_exceed": "stop_and_ask"
+      },
+      "evidence": [
+        "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0/timings.json",
+        "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03/timings.json",
+        "db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07/timings.json",
+        "db/properties/li2s_cathode_doping_stage0_g1_2026_12_28.json",
+        "kb/projects/li2s_cathode_doping_track_2026_12_08.md"
+      ],
+      "reopen_criteria": [
+        "상한을 넘으면 멈추고 사용자 결정 — 올릴 때는 시간만 근거로 · 결과 (에너지 · 장벽) 를 보고 상한을 바꾸지 않는다"
+      ],
+      "track": {
+        "name": "Li₂S 양극 도핑",
+        "first_author": "재민 (실험 쪽 · 주간보고 작성자 · 사용자 확인 2026-12-08) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다 (CEI · [혁주] 와 같은 꼴)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-28"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-28",
+          "state": "proposed",
+          "by": "claude",
+          "note": "G1 통과 뒤 0 단계의 벽시계로 옮긴 어림과 함께 물었다"
+        },
+        {
+          "at": "2026-12-28",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 재민)",
+          "note": "사용자 2026-12-28 01:56 KST — 본 세션의 질문 'Li₂S 1단계 UMA 계산의 시간 상한을 72시간으로 정할까요?' 에 '상한 72시간 승인' · 물음 앞에 함께 보인 것: 도펀트 27 + 대조 2 · 배치 33,224 개 · GPU 한 장 35–39 시간 · 큰 셀 규칙이 걸리면 51 시간쯤 · 넘으면 목록을 줄이지 않고 멈춰서 묻는다 · 이 승인으로 계산이 시작되지는 않는다"
+        }
+      ],
+      "_note": "active — 사용자 2026-12-28 01:56 KST — 본 세션의 질문 'Li₂S 1단계 UMA 계산의 시간 상한을 72시간으로 정할까요?' 에 '상한 72시간 승인'. 승인한 것은 상한과 세는 법이다. 시작은 준비가 끝난 뒤 사용자가 시작 줄을 붙일 때이고, 그 줄의 러너가 이 상한을 센다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-27T16:56:40Z",
+        "commit": "fdbc71290025ccf6d13ed26dd75d191a5933396d",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-28 01:56 KST — 본 세션의 질문 'Li₂S 1단계 UMA 계산의 시간 상한을 72시간으로 정할까요?' 에 '상한 72시간 승인'",
+        "decision_digest": "sha256:8c4694d18f90f0b2bf28d769dfc1c14e27b1fd42f88c32ba353a8c87e12ba0ab"
+      }
     }
   ]
 }

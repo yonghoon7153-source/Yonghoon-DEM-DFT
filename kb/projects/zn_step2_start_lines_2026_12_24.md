@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄"
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, hit2, gabia, kgy, cpu, runbook]
-status: gabia 다섯 종 끝 (12-25 13:40 · 17.1 시간 · 랭크 다섯) · hit2 한 종 끝 (12-25 14:03 · 17.1 시간 · 랭크 여덟) → 올리기 차례 · kgy 세 종은 12-27 14:32 에 걸어 뒀다
+status: ✅ 끝 (12-28) — 세 기계 다 올라왔고 읽었다 = '줄이지 않는다' (`db/properties/zn_step2_first_set_reading_2026_12_28.json`) · 이 문서의 줄은 이제 붙이지 않는다 · 다음 줄 = `kb/projects/zn_step2d_both_selections_2026_12_28.md`
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

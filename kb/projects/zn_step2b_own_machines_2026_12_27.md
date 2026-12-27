@@ -3,7 +3,7 @@ title: "Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 �
 date: 2026-12-27
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, gabia, kgy, hit2, cpu, runbook]
-status: 둘째 묶음 열 종이 다 돈다 — gabia 여섯 종 (12-28 00:17 시작) · hit2 요오드 네 종 (12-28 01:21 시작) · ⛔ kgy 줄과 ibb 줄은 붙이지 않는다 · 원장 개정 3 active
+status: ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia 여섯 종 · hit2 요오드 네 종이 이 줄로 돌던 것을 새 줄이 세우고 끝난 잡부터 잇는다 → `kb/projects/zn_step2d_both_selections_2026_12_28.md`
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

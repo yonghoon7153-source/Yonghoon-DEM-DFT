@@ -6,29 +6,28 @@
 
 | 기계 | 지금 | 끝나면 |
 |---|---|---|
-| gabia | Zn 둘째 묶음 여섯 종 (CPU · 12-28 00:17 시작 · 어림 21 – 38 시간) · GPU 는 비었다 | 올리는 줄 `zn2b_start.sh gabia upload` |
-| kgy | Zn 첫 묶음 세 종 (12-27 14:32 에 걸어 둠 · 어림 12-28 새벽 끝) | 올리는 줄 `zn2_start.sh kgy upload` |
-| hit2 | Zn 둘째 묶음의 요오드 네 종 (12-28 01:21 시작 · 어림 13 – 24 시간) | 올리는 줄 `zn2b_start.sh hit2 upload` |
+| gabia | Zn 둘째 묶음 (CPU · 12-28 00:17 부터) → 새 줄로 네 종만 두 고르기로 잇는다 (어림 21 – 24 시간) · GPU 는 비었다 | 올리는 줄 `zn2d_start.sh gabia upload` |
+| hit2 | Zn 둘째 묶음의 요오드 (12-28 01:21 부터) → 새 줄로 세 종만 두 고르기로 잇는다 (어림 26 시간) | 올리는 줄 `zn2d_start.sh hit2 upload` |
+| kgy | 비었다 → 새 줄로 Zn 세 종 (CPU · 어림 26 시간) · GPU 는 비었다 | 올리는 줄 `zn2d_start.sh kgy upload` |
 | ibb | 입계 110 (436457 · 한도 12-30 10:34) → 응력 셋 (436859 · 436860 · 436861) → 입계 010 (436627) 이 저절로 이어진다 | ⚠ 사용자가 지금 못 들어간다 (학교에 문의 · 12-27) · 01-02 쯤까지 들어가야 회수한다 |
 
 ## 사용자를 기다리는 것
 
-1. **gabia 에 두 줄**: Zn 첫 묶음 올리기 (`zn2_start.sh gabia upload` · 한 번 더) · B₂O₃ 전자구조를 고친 판독기로 읽어 올리기 (`kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` (h))
-2. **kgy 에 한 줄**: Zn 첫 묶음 올리기 (`zn2_start.sh kgy upload` · 끝난 뒤)
-3. 태영의 답 (Ag–C) — 오면 두 물음을 다시 여쭙는다. 그 전에는 묻지 않는다
-4. 우주 사이트 첫 판의 장면 점수 — 급하지 않다
+1. **세 기계에 한 줄씩** (`kb/projects/zn_step2d_both_selections_2026_12_28.md`) — gabia 는 12-28 15:30, hit2 는 19:00 쯤 전에. 옛 줄 (`zn2b_start.sh`) 은 이제 붙이지 않는다
+2. 태영의 답 (Ag–C) — 오면 두 물음을 다시 여쭙는다. 그 전에는 묻지 않는다
+3. 우주 사이트 첫 판의 장면 점수 — 급하지 않다
 
 ## 다음 차례
 
-1. B₂O₃ 전자구조가 올라오면: 카드 개정 7 대로 읽는다 (이완 판정은 개정 6 의 (a) 로 끝났다)
-2. Li₂S 양극: G1 통과 (12-28) → 1 단계 UMA 시간 상한을 사용자에게 묻는다 → 1 단계
-3. Zn 첫 묶음 셋이 다 올라오면: '줄여도 되는가' 를 읽어 커밋한다. **그 뒤에만** 둘째 묶음을 읽는다 → 3일차 페이지
+1. Zn: `zn_paa3rr_m` 의 시작 수를 두 배로 (카드 3 절 · 훑기 폭이 0.05 eV 를 넘었다) → 봉인 → hit2 용 줄. 둘째 묶음이 다 올라오면 첫 묶음과 함께 읽는다 → 3일차 페이지
+2. Li₂S 양극: 1 단계 준비 (기준상 목록 · 계획 봉인 · 상한 72 시간을 세는 러너 · 판독 · 등록) → 시작 줄. 결과를 보기 전에 Matsuda 2024 · Landgraf 2025 를 읽는다 (아직 서랍에 없다)
+3. B₂O₃: 전자구조 판독 (12-28 올라옴) 을 카드 개정 7 대로 적고 DOS 그림
 4. ibb 에 들어갈 수 있으면: 110 화면 → 이완 회수 → 응력 셋 올리기 → 010 (`kb/projects/dem_req03_stress_jobs_2026_12_23.md` §6)
 5. 12-29 새벽부터: `CLAUDE.md` 의 기계 규칙을 기계별 파일로 나눈다 (승인됨 · `kb/methodology/harness_review_2026_12_27.md` B)
 
 ## 지금 건드리지 않는 것
 
-- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2_start.sh` · `tools/zn/zn2b_start.sh` 의 PINS) · B₂O₃ 전자구조 판독기 여섯과 `tools/doping/b2o3_chain_finish.py` · `tools/lib/job_collect.py` 는 (h) 가 올라올 때까지 · ibb 응력 · 010 의 도구는 회수할 때까지
-- **지우지 않는 폴더**: gabia `s12_es/es` (원자마다의 PDOS 가 여기만 있다) · ibb `state_gbrlx010r2` · `input_gbrlx010r2` · `gbrlx010r1_433743` · 대피 가지 (evac `220390aeb`)
+- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2b_start.sh` · `tools/zn/zn2d_start.sh` 의 PINS) · `tools/lib/job_collect.py` 와 ibb 응력 · 010 의 도구는 회수할 때까지
+- **지우지 않는 폴더**: gabia `s12_es/es` (원자마다의 PDOS 가 여기만 있다) · Zn 의 옛 작업 폴더 (`zn2b` · `zn2c`) · ibb `state_gbrlx010r2` · `input_gbrlx010r2` · `gbrlx010r1_433743` · 대피 가지 (evac `220390aeb`)
 - **닫은 것**: B₂O₃ 의 B 자리 (12-28) · 010 어긋남 (12-24) · 우주 HTCS 1호 (12-23) · li2s 유리 (11-16). 다시 여는 조건은 마감 기록에만 있다
 - **값을 옮기지 않는 것** (위치만): DEM 03 의 W · K1 의 α(T) · Li₂S 양극의 장벽 · 에너지 · 띠틈
