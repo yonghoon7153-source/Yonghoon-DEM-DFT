@@ -470,7 +470,7 @@
     "kb/methodology/dopant_site_preference_literature.md",
     "db/properties/b2o3_site_dft_estimand_2026_11_23.json"
    ],
-   "range": "Zn 은 중성자 · X 선 정련에서 Li 자리 (48h) 뿐. Nd 는 정련 없이 P 자리로 \"추정\" 한 논문이 있다",
+   "range": "Zn 은 중성자 · X 선 정련에서 Li 자리 (48h) 뿐. Nd 는 정련 없이 P 자리로 \"추정\" 한 논문이 있다. B³⁺ 는 Li 자리 몫으로 섞은 실험이 있지만 그 시료는 정련하지 않았다",
    "verdict": "문헌끼리 갈림",
    "refs": [
     {
@@ -486,6 +486,13 @@
      "how": "서술",
      "lit": "Nd³⁺ → P⁵⁺ (4b) · 추정만",
      "quote": "Nd³⁺→P⁵⁺(4b) \"inferred\""
+    },
+    {
+     "slug": "zhang2020_al_substitution_li6ps5br_argyrodite",
+     "line": 187,
+     "how": "쓴 선례",
+     "lit": "B³⁺ 를 Li 자리 몫으로 섞음 · B 시료는 정련 없음",
+     "quote": "Li₅.₄B₀.₂PS₅Cl | B (3+)"
     }
    ],
    "action": "정련으로 확인한 자리와 추정한 자리를 갈라 인용한다."

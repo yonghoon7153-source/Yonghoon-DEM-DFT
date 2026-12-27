@@ -17,6 +17,10 @@
   sulfide phase (FeS/CoS/NiS) may be more stable. Li_24g is a heuristic
   restriction (blocks radius's spurious P_4b), NOT a confirmed placement.
 - **radius-fallback (B,Ce,Bi)**: no literature claim; B³⁺→P_4b geometric only.
+  - 2026-12-28 note on B: one experiment batched B³⁺ as a Li-site share (Li5.4B0.2PS5Cl and Li5.4B0.2PS5Br,
+    `litdb/papers/zhang2020_al_substitution_li6ps5br_argyrodite.md`), but the B samples were not refined, so the site is
+    an assumption there too. Our own DFT comparison of the P and Li sites could not tell them apart
+    (`db/properties/b2o3_site_dft_closed_2026_12_24.json`). P_4b stays a starting guess, not a finding.
 
 ## Open items (paper-text, do not block batch)
 

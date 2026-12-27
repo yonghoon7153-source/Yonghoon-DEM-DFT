@@ -7905,6 +7905,11 @@ COLLAB_REPORTS = (
     {"slug": "zn-day02", "nav_parent": "/zn", "rel": "docs/collab/zn_day02_2026_12_24.html",
      "title": "Zn 분리막 바인더 계산 2일차 — 계산 방법이 맞는지 확인한 결과", "date": "2026-12-24",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "2일차: 물만 두른 Zn²⁺ 는 기준 넷을 넘음 · 프로판산 이온의 교환 에너지는 정해 둔 범위 밖 (까닭 = 프로그램마다 다른 연속 용매 셈법) · 바인더 값은 아직 없음", "earlier": ()},
+    # 2026-12-28 (사용자 '이거 관련해서 Zn 처럼 보고할 수 있게 html로 만들어줘') — B 자리 비교를 닫는 까닭.
+    #   그림 셋은 tools/doping/b2o3_site_figs.py 가 원자료에서 그린다 (손으로 고치지 않는다 · check 로 견준다).
+    {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html",
+     "title": "B₂O₃ 를 넣은 LPSCl1.6 에서 B 의 자리 — DFT 로도 못 가른다", "date": "2026-12-28",
+     "track": "B₂O₃ 도핑", "note": "B 가 P 자리와 Li 자리 가운데 어디에 앉는지 견준 계산의 마감 보고 — 차이가 결과 전에 정한 문턱 (B 하나당 0.10 eV) 안이다", "earlier": ()},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 
