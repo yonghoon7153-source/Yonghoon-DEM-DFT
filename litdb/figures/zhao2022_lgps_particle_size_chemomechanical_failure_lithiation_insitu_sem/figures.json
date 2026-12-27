@@ -1,0 +1,1690 @@
+{
+ "slug": "zhao2022_lgps_particle_size_chemomechanical_failure_lithiation_insitu_sem",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+  "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. In situ observation of electrochemical reaction between lithium and individual LGPS particle. (a) Schematic of an electrochemical device comprising a Li anode, an LGPS SE, and a W tip coated with In as the counterelectrode inside a FIB-SEM. (b−f) Time lapse SEM images showing the lithiation process of a LGPS particle with a size of 30 μm. The formation of cracks (b−d) and pulverization (d,e) are evident. (g−j) Lithiation-induced fracture and pulverization of LGPS particles. (g,h) Pulverization of an LGPS particle with a size of 30 μm. (i,j) Magniﬁcations of the boxed regions in (h), showing the interfaces between the lithiated and nonlithiated particles (yellow dashed lines). Green dashed line in (i) marks the boundary between pulverization and nonpulverization.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    58,
+    557,
+    536.5
+   ],
+   "w": 2113,
+   "h": 1995,
+   "dpi": 300,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Size-dependent fracture and pulverization of LGPS particles. The particle size in (a,e,i) is 10, 2.2, and 0.7 μm, respectively. Fracture and pulverization occurred when the particle size is over 3 μm (a−d). Fracture but not pulverization took place when the particle size is between 3 and 1 μm (e−h). No fracture or pulverization took place when the particle size is less than 1 μm (i−l). (m) Statistic showing the size-dependent electro-chemomechanical failure of LGPS particles. Three distinct size regimes were observed, namely, no fracture when D < 1 μm; fracture but not pulverization when 1 μm < D < 3 μm; fracture and pulverization when D > 3 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    58,
+    557,
+    529.5
+   ],
+   "w": 2113,
+   "h": 1966,
+   "dpi": 300,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Characterization of the LGPS particles. (a) The structural model. The pristine LGPS has a tetragonal structure with a = b = 8.71 Å and c = 12.61 Å and with a space group of P42/nmc. (b) X-ray diﬀraction pattern of the pristine LGPS powders. (c) A TEM bright ﬁled image of a LGPS particle. (d) Electron diﬀraction pattern corresponding to (c) showing the [11−3] zone axis of tetragonal LGPS. (e) Schematic of the in situ TEM experiments procedure. Lithium metal was scratched into a Cu grid. LGPS particles were drop casted onto the Cu grid with lithium metal. The electron beam was placed at the lithium metal where the LGPS particles were present nearby to initiate the chemical reaction between lithium and LGPS. The initial LGPS particle is single crystal (f,h). (f−i) In situ chemical lithiation of a LGPS particle. The starting particle (f) experienced signiﬁcant volume expansion after lithiation (g). The pristine single crystal LGPS (h) turned into Li2S (i) after lithiation. Low-loss (j) and core-loss (k) EELS of the pristine LGPS (red) and LGPS after lithiation (blue).",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    58,
+    557,
+    510.5
+   ],
+   "w": 2113,
+   "h": 1887,
+   "dpi": 300,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Theoretical modeling. (a) A schematic diagram showing the experimentally observed Li2S pulverization process. (b) A simpliﬁed theoretical model of the pulverization of a LGPS rod. The right image is a top view of the theoretical model. (c) The calculated critical size of pulverized Li2S particles (h) as a function of the diameter of the LGPS rod (D), compared with experimental data. The red star marks the point of h = D. (d) The elastic strain energy (black line) and the projected surface energy (yellow line) as a function of the ratio of the Li2S particle size to the diameter of the LGPS rod.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    58,
+    557,
+    315
+   ],
+   "w": 2113,
+   "h": 1072,
+   "dpi": 300,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Two sets of time lapse SEM images showing the fracture and pulverization of LGPS particles during electrochemical reaction with lithium. The particle size in (a) and (d) is 18 μm and 25 μm, respectively. As the reaction went on, the formation of cracks (b, e) and pulverization (c-f) are evident, which shows that the cracks were generated at the W tip and the LGPS contact and gradually extended downward until the whole particle was pulverized.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    93.5,
+    534,
+    473.5
+   ],
+   "w": 1859,
+   "h": 1584,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 절 제목 \"2. Supplementary Figures\" 가 섞이고 캡션이 빠졌다 → 그림 + 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Time lapse SEM images showing the fracture and pulverization process of a LGPS particle with a size of 20 μm during lithiation. In this case, the W tip was placed at the side of tge LGPS particle to avoid mechanical compression effect. As the reaction went on, the formation of cracks (a-c) and pulverization (d-f) were evident, which showed that the cracks spread from one end of the LGPS particle to the other end (noted that the W tip only rested on one side of the LGPS particle and did not exert downward pressure on the particle). (g) Schematic of the LGPS fracture.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    600
+   ],
+   "w": 1830,
+   "h": 2209,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Time lapse SEM images showing the fracture and pulverization process of a LGPS particle with a size of 3 μm during lithiation. Lithium dendrites (shaded in blue) grew underneath the W tip before cracking of the LGPS particle (a-c). (d-f) Upon further reaction, the lithium dendrites reacted with the LGPS and gradually decomposed, while the particle cracked (pointed out by yellow arrowheads) until it was completely pulverized.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    535,
+    461.5
+   ],
+   "w": 1864,
+   "h": 1632,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Two sets of time lapse SEM images showing the lithiation process of the LGPS particles. The particle size in (a) and (e) is 1.2 μm and 2.5 μm, respectively. Upon reaction, the formation of cracks (a-c, e-f, pointed out by yellow arrowheads) are evident, which provides fast channels for lithium dendrites penetration. Eventually, lithium dendrites grew out of the crack (c-d, f-h, lithium dendrites were shaded in blue). (i) Schematic of the LGPS decomposition, crack generation, and lithium dendrites penetration.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    519
+   ],
+   "w": 1830,
+   "h": 1872,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Three sets of in situ SEM images showing the electrochemical reactions between lithium and individual LGPS particles. The particle size in (a), (d) and (e) is 2.5, 2.2, and 2.8 μm, respectively. Upon reaction, the particles gradually swelled until the the expansion ceased (a-c, d-f, g-i). Lithiation-induced fracture (b, e, h, pointed out by yellow arrowheads) but not pulverization took place when the particle size is between 1 μm and 3 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    635.5
+   ],
+   "w": 1830,
+   "h": 2357,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Three sets of in situ SEM images showing the electrochemical reactions between lithium and individual LGPS particles. The particle size in (a), (d) and (e) is 0.9, 0.6, and 0.7 μm, respectively. Upon lithiation process, the particles gradually swelled until the expansion ceased (a-c, d-f, g-i). No fracture or pulverization took place when the particle size is less than 1 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    642
+   ],
+   "w": 1830,
+   "h": 2384,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Time lapse SEM images showing the lithiation process of the big particle in the LGPS pellet. Chemomechanical failure still persists even the LGPS particles are under confinement of the surrounding particles. (a) Schematic of the micro battery setup in FIB-SEM. (b, c) A top-view of the big particle in the LGPS pellet. (d-f) Time-lapse SEM images showing the formation of cracks in LGPS. The potential was kept at -0.4 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    389.5
+   ],
+   "w": 1830,
+   "h": 1332,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Two sets of time lapse SEM images showing the lithiation process of the loosely packed particles. The particle size in (a, b) and (e, f) is 1.3 μm and 0.9 μm, respectively. (b-d) Upon reaction, some cracks are formed but no pulverization took place in the large particle (1.3 μm). (f-h) Almost no cracks are formed in the small nanoparticle (0.9 μm).",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    408.5,
+    527,
+    719
+   ],
+   "w": 1830,
+   "h": 1294,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Photographs of the sample preparation process. (a, b) Fresh lithium was scratched into a Cu grid by pressing the Cu grid into a lithium foil, then the LGPS particles were casted onto the Cu grid (c). The samples were protected by argon using a vacuum transfer TEM holder and quickly transferred into TEM from the glove box to the TEM (d-f).",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70,
+    527,
+    417
+   ],
+   "w": 1830,
+   "h": 1447,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Schematic of the reaction between LGPS and lithium induced by electron beam irradiation on lithium.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    440.5,
+    527,
+    622.5
+   ],
+   "w": 1830,
+   "h": 759,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. The typical grain size of LGPS.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    74,
+    527,
+    342
+   ],
+   "w": 1830,
+   "h": 1117,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 11,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Statistic showing the volume expansion of LGPS particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    367,
+    527,
+    645.5
+   ],
+   "w": 1830,
+   "h": 1161,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 12,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. A sphereical model explaining the pulverization process of LGPS/Li2S particles. (a) A schematic diagram of the spherical model. (b) Stress distribution of the Li2S/LGPS system during the volume expansion.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    77,
+    527,
+    358.5
+   ],
+   "w": 1830,
+   "h": 1174,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 13,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. A simplified theoretical model of the pulverization of a LGPS rod, the right image is the top view of the theoretical model.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    145,
+    527,
+    319.5
+   ],
+   "w": 1830,
+   "h": 728,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 15,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. A schematic diagram of the spherical model.",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    318,
+    527,
+    440.5
+   ],
+   "w": 1830,
+   "h": 511,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 Table S1 과 3.2 절 제목이 섞였다 → 그림 + 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 15,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Material properties for FEA simulation[2,3].",
+   "rotated_deg": 0,
+   "bbox": [
+    125,
+    121.5,
+    490,
+    240
+   ],
+   "w": 1522,
+   "h": 494,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 마지막 행 (Li2S) 이 잘렸다 → 표 제목부터 끝 행까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 5,
+   "file": "eq_01_fracture_stress.png",
+   "caption": "식 1 (인쇄 p.415) · 파괴 응력 σ_c = K_IC (π d_c)^(−1/2) · d_c = 임계 결함 크기 (기공 · 결정립)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    595.5,
+    293,
+    617
+   ],
+   "w": 1351,
+   "h": 120,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 5,
+   "file": "eq_02_energy_balance_alpha.png",
+   "caption": "식 2 (p.415) · U_e = α E_s · 놓인 탄성 에너지 = α × 새 표면 에너지",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    536.5,
+    557,
+    554
+   ],
+   "w": 1351,
+   "h": 98,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 5,
+   "file": "eq_03_critical_fragment_size.png",
+   "caption": "식 3 (p.415) · 막대 모형의 조각 크기 h = αD(5γ_LS + γ_LGPS)/(u_e D + 4αγ_LS)",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    650,
+    557,
+    686
+   ],
+   "w": 1351,
+   "h": 201,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 6,
+   "file": "eq_04_sphere_critical_diameter.png",
+   "caption": "식 4 (p.416) · 구 모형의 임계 지름 D = 3α(γ_LGPS + γ_LS)/(2μ_e) — 바깥 압력 항이 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    455,
+    293,
+    489.5
+   ],
+   "w": 1351,
+   "h": 193,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eq-S1",
+   "page": 13,
+   "file": "eq_S01_energy_balance.png",
+   "caption": "SI 식 1 (SI p.13) · U_e = α E_s (본문 식 2 와 같다)",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    418.5,
+    527,
+    437
+   ],
+   "w": 2440,
+   "h": 103,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS2",
+   "kind": "equation",
+   "label": "eq-S2",
+   "page": 13,
+   "file": "eq_S02_number_of_fragments.png",
+   "caption": "SI 식 2 (SI p.13) · 한 층의 조각 수 N = πD²/4h²",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    582,
+    527,
+    623
+   ],
+   "w": 2440,
+   "h": 229,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS3",
+   "kind": "equation",
+   "label": "eq-S3",
+   "page": 14,
+   "file": "eq_S03_edge_fragments.png",
+   "caption": "SI 식 3 (SI p.14) · 가장자리 조각 수 N₄ = πD/h",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    70.5,
+    527,
+    105.5
+   ],
+   "w": 2440,
+   "h": 196,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS4",
+   "kind": "equation",
+   "label": "eq-S4",
+   "page": 14,
+   "file": "eq_S04_li2s_surface_energy.png",
+   "caption": "SI 식 4 (SI p.14) · 새 Li₂S 면 에너지 E_LS = (5N − N₄) h² γ_LS",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    128,
+    527,
+    149
+   ],
+   "w": 2440,
+   "h": 117,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS5",
+   "kind": "equation",
+   "label": "eq-S5",
+   "page": 14,
+   "file": "eq_S05_lgps_surface_energy.png",
+   "caption": "SI 식 5 (SI p.14) · 새 LGPS 면 에너지 E_LGPS = π(D/2)² γ_LGPS",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    223,
+    527,
+    261
+   ],
+   "w": 2440,
+   "h": 212,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS6",
+   "kind": "equation",
+   "label": "eq-S6",
+   "page": 14,
+   "file": "eq_S06_total_surface_energy.png",
+   "caption": "SI 식 6 (SI p.14) · E_s = (5πD²/4 − πDh) γ_LS + π(D/2)² γ_LGPS",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    339,
+    527,
+    379
+   ],
+   "w": 2440,
+   "h": 223,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS7a",
+   "kind": "equation",
+   "label": "eq-S7a",
+   "page": 14,
+   "file": "eq_S07a_elastic_energy_rod.png",
+   "caption": "SI 식 7 (SI p.14 · 번호가 두 번 쓰인 앞의 것) · U_e = u_e π(D/2)² h",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    410,
+    527,
+    448
+   ],
+   "w": 2440,
+   "h": 212,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS7b",
+   "kind": "equation",
+   "label": "eq-S7b",
+   "page": 14,
+   "file": "eq_S07b_critical_fragment_size.png",
+   "caption": "SI 식 7 (SI p.14 · 뒤의 것) · h = αD(5γ_LS + γ_LGPS)/(u_e D + 4αγ_LS) = 본문 식 3",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    504,
+    527,
+    544
+   ],
+   "w": 2440,
+   "h": 223,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS8",
+   "kind": "equation",
+   "label": "eq-S8",
+   "page": 15,
+   "file": "eq_S08_sphere_surface_energy.png",
+   "caption": "SI 식 8 (SI p.15) · 구를 반으로 가르는 면 E_s = π(D/2)² (γ_LGPS + γ_LS)",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    519,
+    527,
+    557
+   ],
+   "w": 2440,
+   "h": 212,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS9",
+   "kind": "equation",
+   "label": "eq-S9",
+   "page": 15,
+   "file": "eq_S09_sphere_elastic_energy.png",
+   "caption": "SI 식 9 (SI p.15) · U_e = u_e · (4/3)π(D/2)³",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    636,
+    527,
+    674
+   ],
+   "w": 2440,
+   "h": 212,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eS10",
+   "kind": "equation",
+   "label": "eq-S10",
+   "page": 16,
+   "file": "eq_S10_sphere_critical_diameter.png",
+   "caption": "SI 식 10 (SI p.16) · D = 3α(γ_LGPS + γ_LS)/(2μ_e) = 본문 식 4",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    75.5,
+    527,
+    114
+   ],
+   "w": 2440,
+   "h": 215,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "eSx",
+   "kind": "equation",
+   "label": "eq-Sx",
+   "page": 17,
+   "file": "eq_Sx_surface_energy_slab.png",
+   "caption": "SI 4 절 (SI p.17 · 번호 없음) · γ = (E_slab − nE_bulk)/2A → 13.0 (Li₂S) · 3.8 (LGPS) eV/nm² · \"in the range of the value in Ref.5\"",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    302.5,
+    527,
+    443
+   ],
+   "w": 2440,
+   "h": 782,
+   "dpi": 400,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 원문과 맞춰 봄"
+  },
+  {
+   "key": "x_p411_abstract",
+   "kind": "text",
+   "label": "p411-abstract",
+   "page": 1,
+   "file": "txt_p411_abstract.png",
+   "caption": "인쇄 p.411 — 초록 전문 — 3 µm 위 균열 · 부서짐, 1–3 µm 미세 균열, 1 µm 아래 \"no chemomechanical failure was observed\"",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    265.5,
+    557,
+    440
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      50,
+      265.5,
+      557,
+      440
+     ]
+    }
+   ],
+   "w": 2818,
+   "h": 970,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p412_pressed_no_crack",
+   "kind": "text",
+   "label": "p412-pressed-no-crack",
+   "page": 2,
+   "file": "txt_p412_pressed_no_crack.png",
+   "caption": "인쇄 p.412 — 장치 · 30 µm 입자 하나를 인듐을 씌운 W 탐침으로 눌러 Li 에 밀어 넣음 · \"compression did not fracture the LGPS particle\" · 전위를 건 뒤에 금",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    562.4,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      50,
+      562.4,
+      293,
+      755.0
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      314,
+      546.3,
+      557,
+      743.3
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 2183,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p413_side_contact_no_stress",
+   "kind": "text",
+   "label": "p413-side-contact-no-stress",
+   "page": 2,
+   "file": "txt_p413_side_contact_no_stress.png",
+   "caption": "인쇄 p.412–413 — 탐침을 옆에 붙인 대조 실험 — \"no significant stress was exerted\" · 그래도 같은 파괴 (Fig. S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    732.5,
+    557,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      314,
+      732.5,
+      557,
+      755.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      50,
+      539.1,
+      293,
+      595.6
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 457,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p413_crack_behind_reaction_front",
+   "kind": "text",
+   "label": "p413-crack-behind-reaction-front",
+   "page": 3,
+   "file": "txt_p413_crack_behind_reaction_front.png",
+   "caption": "인쇄 p.413 — 반응 전선 바로 뒤에 금 · 부서짐은 뒤늦게 · \"the crack and pulverization were caused by lithiation\"",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    595.9,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      50,
+      595.9,
+      293,
+      755.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      314,
+      535.0,
+      557,
+      618.3
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1365,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p413_414_li_dendrite_cracks",
+   "kind": "text",
+   "label": "p413-414-li-dendrite-cracks",
+   "page": 3,
+   "file": "txt_p413_414_li_dendrite_cracks.png",
+   "caption": "인쇄 p.413–414 — 탐침 밑에 석출된 Li 가 SE 와 반응 · 금으로 Li 덴드라이트가 자람 · 입경을 줄이면 피할 수 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    584.7,
+    557,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      314,
+      584.7,
+      557,
+      755.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      50,
+      519.9,
+      293,
+      586.8
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1336,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p414_size_regimes_pellet",
+   "kind": "text",
+   "label": "p414-size-regimes-pellet",
+   "page": 4,
+   "file": "txt_p414_size_regimes_pellet.png",
+   "caption": "인쇄 p.414 — 세 구간 서술 (\"cracks barely formed\" < 1 µm) · 통계 (Fig. 2m) · 고압으로 만든 펠릿에서도 같은 크기 효과 (압력 값 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    587.1,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      50,
+      587.1,
+      293,
+      755.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      314,
+      519.9,
+      557,
+      541.9
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1074,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p414_tem_single_crystal_700_800nm",
+   "kind": "text",
+   "label": "p414-tem-single-crystal-700-800nm",
+   "page": 4,
+   "file": "txt_p414_tem_single_crystal_700_800nm.png",
+   "caption": "인쇄 p.414 — 입자마다 단결정 (SAED) · 빔은 입자 옆 Li 에 · 700 → 800 nm 을 \"volume expansion of about 14%\" 라고 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    542.2,
+    557,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      314,
+      542.2,
+      557,
+      755.0
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1183,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p415_li2s_product",
+   "kind": "text",
+   "label": "p415-li2s-product",
+   "page": 5,
+   "file": "txt_p415_li2s_product.png",
+   "caption": "인쇄 p.415 — 생성물 = 나노결정 Li₂S · EELS 봉우리 · 12Li₂S + 2Li₃P + Li₃.₇₅Ge 는 인용값",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    324.5,
+    293,
+    533.9
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      50,
+      324.5,
+      293,
+      533.9
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1165,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p415_fracture_stress_116mpa",
+   "kind": "text",
+   "label": "p415-fracture-stress-116mpa",
+   "page": 5,
+   "file": "txt_p415_fracture_stress_116mpa.png",
+   "caption": "인쇄 p.415 — 반응 팽창이 응력을 만든다 · 식 1 · d_c 2.7 µm · K_IC 0.34 (참고 33) → 116 MPa · 리튬화 응력 GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    534.1,
+    293,
+    710.9
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      50,
+      534.1,
+      293,
+      710.9
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 983,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p415_layer_model_alpha",
+   "kind": "text",
+   "label": "p415-layer-model-alpha",
+   "page": 5,
+   "file": "txt_p415_layer_model_alpha.png",
+   "caption": "인쇄 p.415 — 막대 모형의 가정 (정육면체 조각 · 한 변 = 완충층 두께) · α > 1 의 뜻",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    711.1,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      50,
+      711.1,
+      293,
+      755.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      314,
+      324.5,
+      557,
+      646.1
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 2050,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p415_416_fea_volume_50pct",
+   "kind": "text",
+   "label": "p415-416-fea-volume-50pct",
+   "page": 5,
+   "file": "txt_p415_416_fea_volume_50pct.png",
+   "caption": "인쇄 p.415–416 — μ_e 는 FEA 로 · 물성은 참고 35 · 36 · 부피 팽창 50.0 % (Fig. S12)",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    689.2,
+    557,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      314,
+      689.2,
+      557,
+      755.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      50,
+      59.2,
+      293,
+      104.4
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 636,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p416_surface_energy_alpha15",
+   "kind": "text",
+   "label": "p416-surface-energy-alpha15",
+   "page": 6,
+   "file": "txt_p416_surface_energy_alpha15.png",
+   "caption": "인쇄 p.416 — 표면 에너지 13 · 3.8 eV/nm² · \"To fit the experimentally measured particle size, α = 15 was adopted\"",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    104.8,
+    293,
+    276.2
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      50,
+      104.8,
+      293,
+      276.2
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 953,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p416_smallest_0p87um_sphere",
+   "kind": "text",
+   "label": "p416-smallest-0p87um-sphere",
+   "page": 6,
+   "file": "txt_p416_smallest_0p87um_sphere.png",
+   "caption": "인쇄 p.416 — h = D → 0.87 µm 아래는 부서질 수 없다 · \"agrees well\" · 구 모형으로 바꾼 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    276.6,
+    293,
+    447.8
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      50,
+      276.6,
+      293,
+      447.8
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 952,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p416_1008nm_conclusions",
+   "kind": "text",
+   "label": "p416-1008nm-conclusions",
+   "page": 6,
+   "file": "txt_p416_1008nm_conclusions.png",
+   "caption": "인쇄 p.416 — 0.375 eV/nm³ → 1008 nm · 결론 전문 (\"always observed\" · \"neither crack nor fracture … was detected\" · \"may be mitigated\")",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    496.9,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      50,
+      496.9,
+      293,
+      755.0
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 1435,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_p418_refs_28_36",
+   "kind": "text",
+   "label": "p418-refs-28-36",
+   "page": 8,
+   "file": "txt_p418_refs_28_36.png",
+   "caption": "인쇄 p.418 — 참고문헌 28–36 (Liu 2012 · McGrogan 2017 · Glenn 1986 · Wang 2014 · Khachai 2008)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    550.3,
+    293,
+    755.0
+   ],
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      50,
+      550.3,
+      293,
+      755.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      314,
+      58.8,
+      557,
+      229.0
+     ]
+    }
+   ],
+   "w": 1351,
+   "h": 2102,
+   "dpi": 400,
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_s02_methods",
+   "kind": "text",
+   "label": "s02-methods",
+   "page": 2,
+   "file": "txt_s02_methods.png",
+   "caption": "SI p.2 — 방법 전문 — Helios G4 CX · Hefei Kejing LGPS · Keithley 2612B · W 탐침으로 Li 에 눌러 붙임 · TEM 은 빔을 ≈2 µm 떨어진 Li 에",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    71,
+    527,
+    678
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      88,
+      71,
+      527,
+      678
+     ]
+    }
+   ],
+   "w": 1830,
+   "h": 2530,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_s13_model_assumptions",
+   "kind": "text",
+   "label": "s13-model-assumptions",
+   "page": 13,
+   "file": "txt_s13_model_assumptions.png",
+   "caption": "SI p.13 — 3.1 절 — U_e = αE_s · 조각마다 새 면 다섯 · 가장자리는 넷",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    349,
+    527,
+    717
+   ],
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      88,
+      349,
+      527,
+      717
+     ]
+    }
+   ],
+   "w": 1830,
+   "h": 1534,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_s14_15_fea_conditions",
+   "kind": "text",
+   "label": "s14-15-fea-conditions",
+   "page": 14,
+   "file": "txt_s14_15_fea_conditions.png",
+   "caption": "SI p.14–15 — FEA 조건 — LGPS 길이 3D ≫ h · 바닥 고정 · C3D20 · 부피 팽창 50.0 %",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    551,
+    527,
+    708.5
+   ],
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      88,
+      551,
+      527,
+      708.5
+     ]
+    },
+    {
+     "page": 15,
+     "bbox": [
+      88,
+      76,
+      527,
+      116
+     ]
+    }
+   ],
+   "w": 1830,
+   "h": 843,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_s17_dft_settings",
+   "kind": "text",
+   "label": "s17-dft-settings",
+   "page": 17,
+   "file": "txt_s17_dft_settings.png",
+   "caption": "SI p.17 — 4 절 — 표면 에너지 계산 설정 (PBE · PAW · 400 eV · k 5×5×1 · 진공 > 15 Å) · 어느 면인지 안 적힘",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    79,
+    527,
+    443
+   ],
+   "parts": [
+    {
+     "page": 17,
+     "bbox": [
+      88,
+      79,
+      527,
+      443
+     ]
+    }
+   ],
+   "w": 1830,
+   "h": 1517,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "x_s17_19_movie_descriptions",
+   "kind": "text",
+   "label": "s17-19-movie-descriptions",
+   "page": 17,
+   "file": "txt_s17_19_movie_descriptions.png",
+   "caption": "SI p.17–19 — 영상 S1–S7 설명 (크기 · 배속 · 대응 그림)",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    492.5,
+    527,
+    707
+   ],
+   "parts": [
+    {
+     "page": 17,
+     "bbox": [
+      88,
+      492.5,
+      527,
+      707
+     ]
+    },
+    {
+     "page": 18,
+     "bbox": [
+      88,
+      71,
+      527,
+      716
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      88,
+      71,
+      527,
+      88
+     ]
+    }
+   ],
+   "w": 1830,
+   "h": 3689,
+   "dpi": 300,
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 첫 줄 · 끝 줄 · 잘린 글자 확인"
+  },
+  {
+   "key": "mS1",
+   "kind": "movie_frame",
+   "label": "Movie S1",
+   "page": null,
+   "file": "mov_S1.png",
+   "caption": "영상 S1 · LGPS 30 µm · −0.8 V · 끝에 In 을 씌운 W 탐침 (= Fig. 1b–f) · 대표 장면 여섯, 영상 시각 (s): 0.40 = Fig. 1b (인쇄 0 s) · 4.40 새 금 없음 (그림에 없음) · 4.72 첫 새 금 (그림에 없음) · 5.40 = Fig. 1c (인쇄 445 s) · 10.04 = Fig. 1e (인쇄 545 s) · 11.72 = Fig. 1f (인쇄 689 s) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (66) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup1) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS2",
+   "kind": "movie_frame",
+   "label": "Movie S2",
+   "page": null,
+   "file": "mov_S2.png",
+   "caption": "영상 S2 · LGPS 25 µm · −1 V · W 탐침 (= Fig. S1d–f) · 대표 장면 여섯, 영상 시각 (s): 0.00 닿기 전 — 이미 Li 쪽 아래에 금 (그림에 없음) · 1.04 = Fig. S1d (인쇄 0 s) · 1.72 새 금 없음 (그림에 없음) · 2.04 첫 새 금 (그림에 없음) · 7.40 = Fig. S1e (인쇄 463 s) · 11.04 = Fig. S1f (인쇄 879 s) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (82) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup2) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS3",
+   "kind": "movie_frame",
+   "label": "Movie S3",
+   "page": null,
+   "file": "mov_S3.png",
+   "caption": "영상 S3 · LGPS 3 µm · −0.5 V · W 탐침 (= Fig. S3a–f) · 대표 장면 여섯, 영상 시각 (s): 0.20 = Fig. S3a (인쇄 0 s) · 0.68 = Fig. S3b (인쇄 14 s) · 1.00 = Fig. S3c (인쇄 29 s) · 1.76 = Fig. S3d (인쇄 87 s) · 3.40 = Fig. S3e (인쇄 154 s) · 7.88 = Fig. S3f (인쇄 287 s) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (72) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup3) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS4",
+   "kind": "movie_frame",
+   "label": "Movie S4",
+   "page": null,
+   "file": "mov_S4.png",
+   "caption": "영상 S4 · LGPS 2.5 µm · −0.5 V · W 탐침 (= Fig. S4e–h) · 대표 장면 여섯, 영상 시각 (s): 0.00 = Fig. S4e (인쇄 0 s) · 0.76 금 없음 (그림에 없음) · 1.16 금이 보임 (그림에 없음) · 1.48 = Fig. S4f (인쇄 17 s) · 5.08 = Fig. S4g (인쇄 57 s) · 6.16 = Fig. S4h (인쇄 138 s) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (58) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup4) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS5",
+   "kind": "movie_frame",
+   "label": "Movie S5",
+   "page": null,
+   "file": "mov_S5.png",
+   "caption": "영상 S5 · LGPS 10 µm · −0.8 V · W 탐침 (= Fig. 2a–d) · 대표 장면 여섯, 영상 시각 (s): 0.00 닿기 전 (그림에 없음) · 0.40 = Fig. 2a (인쇄 0 s) · 0.72 닿은 바로 다음 화면 — 금이 입자를 가로지름 (그림에 없음) · 3.04 = Fig. 2b (인쇄 60 s) · 5.40 = Fig. 2c (인쇄 151 s) · 9.04 = Fig. 2d (인쇄 596 s) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (135) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup5) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS6",
+   "kind": "movie_frame",
+   "label": "Movie S6",
+   "page": null,
+   "file": "mov_S6.png",
+   "caption": "영상 S6 · LGPS 2.2 µm · −0.4 V · W 탐침 (= Fig. 2e–h) · 대표 장면 여섯, 영상 시각 (s): 0.68 = Fig. 2e (인쇄 0 s) · 1.36 = Fig. 2f (인쇄 51 s) · 1.96 = Fig. 2g (인쇄 78 s) · 2.28 위쪽 금이 가장 넓음 (그림에 없음) · 2.92 = Fig. 2h (인쇄 139 s) · 6.40 금이 선만 남음 (그림에 없음) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (32) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup6) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  },
+  {
+   "key": "mS7",
+   "kind": "movie_frame",
+   "label": "Movie S7",
+   "page": null,
+   "file": "mov_S7.png",
+   "caption": "영상 S7 · LGPS 0.7 µm · −0.5 V · W 탐침 (= Fig. 2i–l) · 대표 장면 여섯, 영상 시각 (s): 0.00 닿기 전 (그림에 없음) · 0.20 = Fig. 2i (인쇄 0 s) · 2.00 = Fig. 2j (인쇄 183 s) · 4.44 = Fig. 2k (인쇄 233 s) · 7.04 = Fig. 2l (인쇄 291 s) · 7.12 탐침을 뗀 뒤 (그림에 없음) [판독].  시각은 그 화면이 처음 나오는 영상 시각이다 — SI 배속 (74) 을 곱해도 그림에 인쇄된 초와 맞지 않아 실제 시간은 적지 않는다",
+   "rotated_deg": 0,
+   "w": 2920,
+   "h": 1606,
+   "src": "10. Sup7) Size-dependent chemomechanical failure of sulfide solid electrolyte particles during electrochemical reaction with lithium.avi",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 대표 장면 여섯 장을 뽑아 영상 시각과 (같은 장면이 그림에 있으면) 패널 · 인쇄된 초를 적고 한 장으로 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면 · 눈금자 · 적은 시각과 패널 이름 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문 인쇄 쪽 = 410 + PDF 쪽 · SI 는 인쇄 쪽 번호가 없어 PDF 쪽으로 부른다). f<N> · fS<N> 그림 · tS1 표 · e<N> · eS<N> 식 · x_… 근거 문단 (kind text · parts = 단이나 쪽을 넘는 조각) · mS<N> 영상 장면.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 169,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금 (Fig. 2m · 4c · 4d · S12) 과 눈금자 (Fig. 1–3 · S1–S8 · 영상 S7) 로 맞춰 읽음. 영상과 그림의 같은 장면은 화면끼리의 상호상관으로 찾음 (영상 시각 = 그 화면이 처음 나오는 때). 되살려 본 것: Fig. 4d 의 u_e 를 본문 식 3 (α = 15) 에 넣으면 Fig. 4c 의 점선이 대부분 5 % 안에서 나온다 (가장 가파른 4.3 µm 에서 8 %) · 식 4 에 인쇄값을 넣으면 1008 nm · 식 1 은 116.7 MPa."
+ }
+}

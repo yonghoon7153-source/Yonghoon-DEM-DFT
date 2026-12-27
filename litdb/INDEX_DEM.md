@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 476편 · 생성 2026-12-27
+> digest 477편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -376,7 +376,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (43편)
+## 화학-기계 열화 · 계면 (44편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -423,6 +423,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `vanpeene2026_4d_nano_holotomography_dvc_graphite_silicon_chemomechanics` | 흑연–Si 복합 음극 (액체 전해질 LIB · Li 금속 반쪽 셀 · 적층압 ≈ 23 kPa) 의 첫 화성 사이클을 중단-operando 싱크로트론 X 선 나노 홀로토모그래피 (복셀 50 nm · 한 장 9 분 · 13 상태) + DVC (창 4 µm · 입자 56 개 추적) 로 본 4D 화학기계 — 두께 60 → 75  | experiment (interrupted-operando synchrotron X-ray nano-holo | 2026-11-23 | 🖼 77 |
 | `wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` | 다결정 NMC811 2차입자 파괴강도 σ_F = P_f/D² — 평판 압축 207 ± 49 MPa · 원뿔-구형 팁 67 ± 21 MPa (pristine) → 3 사이클 뒤 36 ± 15 · 4.3 V 에서 11 ± 4 MPa, 큰 입자일수록 약함, 파괴 양식은 입계(intergranular) Mode I crackin | exp (in situ SEM micro-indentation of isolated secondary par | 2026-09-26 | 🖼 16 |
 | `yun2023_deciphering_degradation_halide_vs_sulfide` | 필독 / 우리-랩 / ★최애 — Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes: Interfacial reaction versus ionic transport — Yun, Shin, Hoan | exp (impedance decoupling, SSRM/FS local mapping) + FEM (vol | 2026-06-26 | 🖼 5 |
+| `zhao2022_lgps_particle_size_chemomechanical_failure_lithiation_insitu_sem` | LGPS (Li₁₀GeP₂S₁₂) 입자를 하나씩 Li 와 반응시키며 보면 3 µm 위는 부서지고, 1–3 µm 는 금이 가고, 1 µm 아래는 대체로 견딘다 — 저자가 든 응력의 원인은 누르는 힘이 아니라 반응 팽창 (부피 약 50 %) 이며, 누를 때의 파쇄 문턱은 재지 않았다 — Zhao · Zhao · … · Tan | 실험 (in situ FIB-SEM · W 탐침 contact 로 전위를 건 powder particle 하 | 2026-12-27 | 🖼 63 |
 
 ## Digital twin · ML 최적화 (6편)
 

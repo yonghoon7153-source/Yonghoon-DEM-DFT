@@ -1,0 +1,175 @@
+# Zhao et al., Nano Lett. 22 (2022) 411-418 (10.1021/acs.nanolett.1c04076) - 그림에서 읽은 값 (2026-12-27)
+# 방법: PDF 에 박힌 원 래스터 (Fig. 2 1500 x 1704 · Fig. 4 1275 x 810 · Fig. S12 948 x 562 화소) 에서 축 눈금으로 맞춤. 입자 크기는 눈금자로 축척을 잡고 외곽선을 손으로 따서 잼.
+# outcome: 0 = Non-Fracture · 1 = Crack · 2 = Pulverization (그림 범례 그대로). 겹쳐서 완전히 가려진 표지는 셀 수 없다.
+# 영상 시각 = 그 화면이 처음 나오는 때 (영상 시계). 그림과 같은 장면은 화면끼리의 상호상관으로 찾음. 영상 시각 x SI 배속은 그림에 인쇄된 초와 맞지 않아 실제 시간으로 쓰지 않는다.
+# 되살림: Fig. 4d 의 u_e 를 본문 식 3 (alpha 15 · gamma 13.0 · 3.8) 에 넣으면 Fig. 4c 의 점선이 대부분 5 % 안에서 나온다 (가장 가파른 4.3 um 에서 8 %).
+fig,series,x_name,x,x_unit,y_name,y,y_unit,read_error,note
+Fig. 2m,Non-Fracture,D,0.59,um,outcome,0,-,D 0.02 um,
+Fig. 2m,Non-Fracture,D,0.78,um,outcome,0,-,D 0.02 um,위에 겹친 표지는 0.03
+Fig. 2m,Non-Fracture,D,0.81,um,outcome,0,-,D 0.02 um,
+Fig. 2m,Non-Fracture,D,0.9,um,outcome,0,-,D 0.02 um,
+Fig. 2m,Non-Fracture,D,0.98,um,outcome,0,-,D 0.02 um,위에 겹친 표지는 0.03
+Fig. 2m,Non-Fracture,D,1.0,um,outcome,0,-,D 0.02 um,위에 겹친 표지는 0.03
+Fig. 2m,Non-Fracture,D,1.01,um,outcome,0,-,D 0.02 um,
+Fig. 2m,Crack,D,0.85,um,outcome,1,-,D 0.02 um,1 um 아래인데 Crack
+Fig. 2m,Crack,D,0.91,um,outcome,1,-,D 0.02 um,1 um 아래인데 Crack
+Fig. 2m,Crack,D,1.22,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.23,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.29,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.3,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.5,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.8,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,1.9,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,2.0,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,2.1,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,2.2,um,outcome,1,-,D 0.02 um,
+Fig. 2m,Crack,D,3.05,um,outcome,1,-,D 0.02 um,3 um 위인데 Crack 만
+Fig. 2m,Pulverization,D,2.6,um,outcome,2,-,D 0.02 um,3 um 아래인데 Pulverization
+Fig. 2m,Pulverization,D,3.0,um,outcome,2,-,D 0.02 um,
+Fig. 2m,Pulverization,D,3.5,um,outcome,2,-,D 0.02 um,
+Fig. 2m,Pulverization,D,3.6,um,outcome,2,-,D 0.02 um,
+Fig. 2m,Pulverization,D,8.0,um,outcome,2,-,D 1 um,4-40 구간은 눈금이 없고 축척이 다르다 - 직선으로 본 값 (화소 1133.5)
+Fig. 2m,Pulverization,D,8.9,um,outcome,2,-,D 1 um,4-40 구간은 눈금이 없고 축척이 다르다 - 직선으로 본 값 (화소 1143)
+Fig. 2m,Pulverization,D,11.3,um,outcome,2,-,D 1 um,4-40 구간은 눈금이 없고 축척이 다르다 - 직선으로 본 값 (화소 1169)
+Fig. 2m,Pulverization,D,20.2,um,outcome,2,-,D 1 um,4-40 구간은 눈금이 없고 축척이 다르다 - 직선으로 본 값 (화소 1266)
+Fig. 2m,Pulverization,D,30.3,um,outcome,2,-,D 1 um,4-40 구간은 눈금이 없고 축척이 다르다 - 직선으로 본 값 (화소 1376.5)
+Fig. 4c,experiment,D,2.31,um,h,1179,nm,h 10 nm,오차 막대 858-1660 nm
+Fig. 4c,experiment,D,2.97,um,h,889,nm,h 10 nm,오차 막대 650-1280 nm
+Fig. 4c,experiment,D,3.12,um,h,757,nm,h 10 nm,오차 막대 420-1100 nm
+Fig. 4c,experiment,D,3.2,um,h,889,nm,h 10 nm,오차 막대 455-1300 nm
+Fig. 4c,experiment,D,3.68,um,h,651,nm,h 10 nm,오차 막대 387-935 nm
+Fig. 4c,experiment,D,4.3,um,h,410,nm,h 10 nm,오차 막대 331-682 nm
+Fig. 4c,experiment,D,7.03,um,h,293,nm,h 10 nm,오차 막대 165-534 nm (아래 끝 가려짐)
+Fig. 4c,experiment,D,10.0,um,h,281,nm,h 10 nm,오차 막대 194-418 nm
+Fig. 4c,experiment,D,30.0,um,h,215,nm,h 10 nm,오차 막대 62-514 nm
+Fig. 4c,theory (dashed),D,0.94,um,h,986,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,1.24,um,h,1090,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,1.54,um,h,1138,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,2.44,um,h,1092,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,2.6,um,h,1067,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,2.74,um,h,1042,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,3.05,um,h,958,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,3.3,um,h,826,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,3.65,um,h,702,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,3.87,um,h,534,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,4.0,um,h,466,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,4.3,um,h,341,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,4.7,um,h,258,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,5.0,um,h,222,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,5.5,um,h,195,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,6.0,um,h,177,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,7.3,um,h,151,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,10.0,um,h,131,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,14.0,um,h,116,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,20.0,um,h,106,nm,h 10 nm,
+Fig. 4c,theory (dashed),D,30.0,um,h,98,nm,h 10 nm,
+Fig. 4c,red star,D,1.02,um,h,869,nm,D 0.03 um,본문은 이 점을 h = D = 0.87 um 라고 한다 - 그림에서는 D 가 1.0 근처
+Fig. 4d,elastic strain energy u_e (black),h/D,0.00105,-,u_e,11.744,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.002,-,u_e,11.052,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.003,-,u_e,10.591,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.005,-,u_e,9.855,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.007,-,u_e,9.234,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.01,-,u_e,8.541,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.015,-,u_e,7.568,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.02,-,u_e,6.827,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.03,-,u_e,5.664,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.05,-,u_e,4.156,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.07,-,u_e,3.212,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.1,-,u_e,2.318,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.15,-,u_e,1.603,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.2,-,u_e,1.218,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.3,-,u_e,0.868,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.4,-,u_e,0.688,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.5,-,u_e,0.57,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.6,-,u_e,0.485,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.7,-,u_e,0.422,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.8,-,u_e,0.38,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.9,-,u_e,0.326,eV/nm3,0.05,
+Fig. 4d,elastic strain energy u_e (black),h/D,0.98,-,u_e,0.316,eV/nm3,0.05,
+Fig. 4d,projected surface energy (orange),h/D,0.00105,-,Gamma,68.7,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.7
+Fig. 4d,projected surface energy (orange),h/D,0.002,-,Gamma,68.7,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.7
+Fig. 4d,projected surface energy (orange),h/D,0.005,-,Gamma,68.5,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.5
+Fig. 4d,projected surface energy (orange),h/D,0.007,-,Gamma,68.4,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.4
+Fig. 4d,projected surface energy (orange),h/D,0.01,-,Gamma,68.3,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.3
+Fig. 4d,projected surface energy (orange),h/D,0.015,-,Gamma,68.1,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 68.0
+Fig. 4d,projected surface energy (orange),h/D,0.02,-,Gamma,67.7,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 67.8
+Fig. 4d,projected surface energy (orange),h/D,0.03,-,Gamma,67.2,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 67.2
+Fig. 4d,projected surface energy (orange),h/D,0.05,-,Gamma,66.1,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 66.2
+Fig. 4d,projected surface energy (orange),h/D,0.07,-,Gamma,65.1,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 65.2
+Fig. 4d,projected surface energy (orange),h/D,0.1,-,Gamma,63.5,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 63.6
+Fig. 4d,projected surface energy (orange),h/D,0.15,-,Gamma,61.0,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 61.0
+Fig. 4d,projected surface energy (orange),h/D,0.2,-,Gamma,58.4,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 58.4
+Fig. 4d,projected surface energy (orange),h/D,0.3,-,Gamma,53.0,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 53.2
+Fig. 4d,projected surface energy (orange),h/D,0.4,-,Gamma,47.9,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 48.0
+Fig. 4d,projected surface energy (orange),h/D,0.5,-,Gamma,42.8,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 42.8
+Fig. 4d,projected surface energy (orange),h/D,0.6,-,Gamma,37.5,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 37.6
+Fig. 4d,projected surface energy (orange),h/D,0.7,-,Gamma,32.4,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 32.4
+Fig. 4d,projected surface energy (orange),h/D,0.8,-,Gamma,27.1,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 27.2
+Fig. 4d,projected surface energy (orange),h/D,0.9,-,Gamma,21.8,eV/nm2,0.3,5*13.0+3.8-4*13.0*(h/D) = 22.0
+Fig. S12,volume change,measurement,1,#,dV/V,61.3,%,0.2,
+Fig. S12,volume change,measurement,2,#,dV/V,78.0,%,0.2,
+Fig. S12,volume change,measurement,3,#,dV/V,53.5,%,0.2,
+Fig. S12,volume change,measurement,4,#,dV/V,48.3,%,0.2,
+Fig. S12,volume change,measurement,5,#,dV/V,25.4,%,0.2,
+Fig. S12,volume change,measurement,6,#,dV/V,20.1,%,0.2,
+Fig. S12,volume change,measurement,7,#,dV/V,65.2,%,0.2,
+Fig. S12,volume change,measurement,8,#,dV/V,41.9,%,0.2,
+Fig. S12,volume change,measurement,9,#,dV/V,39.1,%,0.2,
+Fig. S12,volume change,measurement,10,#,dV/V,40.7,%,0.2,
+Fig. S12,red dashed line,-,,,dV/V,46.7,%,0.2,"그림 글자는 ""Avg. ~ 50.0%"" - 막대 열 개의 평균은 47.4"
+Fig. 1b,particle size vs scale bar,printed size,30,um,area-equivalent diameter,24.12,um,10 %,최소 폭 20.73 - 최대 폭 30.04 um
+Fig. S2a,particle size vs scale bar,printed size,20,um,area-equivalent diameter,17.32,um,10 %,최소 폭 15.44 - 최대 폭 24.26 um
+Fig. 2a,particle size vs scale bar,printed size,10,um,area-equivalent diameter,9.64,um,10 %,최소 폭 8.53 - 최대 폭 11.44 um
+Fig. S3a,particle size vs scale bar,printed size,3,um,area-equivalent diameter,3.68,um,10 %,최소 폭 3.33 - 최대 폭 4.50 um
+Fig. S5g,particle size vs scale bar,printed size,2.8,um,area-equivalent diameter,2.19,um,10 %,최소 폭 1.94 - 최대 폭 2.69 um
+Fig. S5a,particle size vs scale bar,printed size,2.5,um,area-equivalent diameter,3.13,um,10 %,최소 폭 2.73 - 최대 폭 3.92 um
+Fig. S4e,particle size vs scale bar,printed size,2.5,um,area-equivalent diameter,2.3,um,10 %,최소 폭 1.94 - 최대 폭 2.90 um
+Fig. S5d,particle size vs scale bar,printed size,2.2,um,area-equivalent diameter,2.88,um,10 %,최소 폭 2.89 - 최대 폭 3.28 um
+Fig. 2e,particle size vs scale bar,printed size,2.2,um,area-equivalent diameter,1.76,um,10 %,최소 폭 1.32 - 최대 폭 2.36 um
+Fig. S4a,particle size vs scale bar,printed size,1.2,um,area-equivalent diameter,0.86,um,10 %,최소 폭 0.74 - 최대 폭 1.07 um
+Fig. S6a,particle size vs scale bar,printed size,0.9,um,area-equivalent diameter,1.29,um,10 %,최소 폭 1.23 - 최대 폭 1.54 um
+Fig. S8f,particle size vs scale bar,printed size,0.9,um,area-equivalent diameter,0.94,um,10 %,최소 폭 0.84 - 최대 폭 1.07 um
+Fig. S6g,particle size vs scale bar,printed size,0.7,um,area-equivalent diameter,0.79,um,10 %,최소 폭 0.64 - 최대 폭 0.99 um
+Fig. 2i,particle size vs scale bar,printed size,0.7,um,area-equivalent diameter,0.71,um,10 %,최소 폭 0.67 - 최대 폭 0.81 um
+Fig. S6d,particle size vs scale bar,printed size,0.6,um,area-equivalent diameter,0.78,um,10 %,최소 폭 0.71 - 최대 폭 1.04 um
+Fig. 3f,particle size vs scale bar,printed size,0.7,um,area-equivalent diameter,0.95,um,10 %,최소 폭 0.73 - 최대 폭 1.48 um
+Fig. 3g,particle size vs scale bar,printed size,0.8,um,area-equivalent diameter,1.11,um,10 %,최소 폭 0.81 - 최대 폭 1.77 um
+Movie S7,particle size vs scale bar,movie time,0.00,s,area-equivalent diameter,0.73,um,5 %,탐침이 닿기 전 화면 (가린 곳 없음)
+Movie S7,particle size vs scale bar,movie time,7.12,s,area-equivalent diameter,0.90,um,5 %,탐침을 뗀 뒤 화면 (가린 곳 없음) - 넓이 1.54 배 = 부피 약 1.9 배 (모든 방향으로 같게 늘었다고 볼 때)
+Movie S1,same scene as figure panel,printed time,0,s,movie time (frame start),0.40,s,1 frame (0.1-0.6 s),Fig. 1b · 상호상관 0.92 · x 66 = 26 s
+Movie S1,same scene as figure panel,printed time,445,s,movie time (frame start),5.40,s,1 frame (0.1-0.6 s),Fig. 1c · 상호상관 0.90 · x 66 = 356 s
+Movie S1,same scene as figure panel,printed time,484,s,movie time (frame start),6.40,s,1 frame (0.1-0.6 s),Fig. 1d · 상호상관 0.95 · x 66 = 422 s
+Movie S1,same scene as figure panel,printed time,545,s,movie time (frame start),10.04,s,1 frame (0.1-0.6 s),Fig. 1e · 상호상관 0.96 · x 66 = 663 s
+Movie S1,same scene as figure panel,printed time,689,s,movie time (frame start),11.72,s,1 frame (0.1-0.6 s),Fig. 1f · 상호상관 0.95 · x 66 = 774 s
+Movie S2,same scene as figure panel,printed time,0,s,movie time (frame start),1.04,s,1 frame (0.1-0.6 s),Fig. S1d · 상호상관 0.87 · x 82 = 85 s · 0.40-1.72 s 화면이 거의 같다
+Movie S2,same scene as figure panel,printed time,463,s,movie time (frame start),7.40,s,1 frame (0.1-0.6 s),Fig. S1e · 상호상관 0.89 · x 82 = 607 s
+Movie S2,same scene as figure panel,printed time,879,s,movie time (frame start),11.04,s,1 frame (0.1-0.6 s),Fig. S1f · 상호상관 0.98 · x 82 = 905 s
+Movie S3,same scene as figure panel,printed time,0,s,movie time (frame start),0.20,s,1 frame (0.1-0.6 s),Fig. S3a · 상호상관 0.88 · x 72 = 14 s
+Movie S3,same scene as figure panel,printed time,14,s,movie time (frame start),0.68,s,1 frame (0.1-0.6 s),Fig. S3b · 상호상관 0.91 · x 72 = 49 s
+Movie S3,same scene as figure panel,printed time,29,s,movie time (frame start),1.00,s,1 frame (0.1-0.6 s),Fig. S3c · 상호상관 0.93 · x 72 = 72 s
+Movie S3,same scene as figure panel,printed time,87,s,movie time (frame start),1.76,s,1 frame (0.1-0.6 s),Fig. S3d · 상호상관 0.78 · x 72 = 127 s
+Movie S3,same scene as figure panel,printed time,154,s,movie time (frame start),3.40,s,1 frame (0.1-0.6 s),Fig. S3e · 상호상관 0.93 · x 72 = 245 s
+Movie S3,same scene as figure panel,printed time,287,s,movie time (frame start),7.88,s,1 frame (0.1-0.6 s),Fig. S3f · 상호상관 0.95 · x 72 = 567 s · 7.56-7.88 s 화면이 거의 같다
+Movie S4,same scene as figure panel,printed time,0,s,movie time (frame start),0.00,s,1 frame (0.1-0.6 s),Fig. S4e · 상호상관 0.96 · x 58 = 0 s
+Movie S4,same scene as figure panel,printed time,17,s,movie time (frame start),1.48,s,1 frame (0.1-0.6 s),Fig. S4f · 상호상관 0.95 · x 58 = 86 s
+Movie S4,same scene as figure panel,printed time,57,s,movie time (frame start),5.08,s,1 frame (0.1-0.6 s),Fig. S4g · 상호상관 0.97 · x 58 = 295 s
+Movie S4,same scene as figure panel,printed time,138,s,movie time (frame start),6.16,s,1 frame (0.1-0.6 s),Fig. S4h · 상호상관 0.95 · x 58 = 357 s
+Movie S5,same scene as figure panel,printed time,0,s,movie time (frame start),0.40,s,1 frame (0.1-0.6 s),Fig. 2a · 상호상관 0.93 · x 135 = 54 s
+Movie S5,same scene as figure panel,printed time,60,s,movie time (frame start),3.04,s,1 frame (0.1-0.6 s),Fig. 2b · 상호상관 0.98 · x 135 = 410 s
+Movie S5,same scene as figure panel,printed time,151,s,movie time (frame start),5.40,s,1 frame (0.1-0.6 s),Fig. 2c · 상호상관 0.98 · x 135 = 729 s
+Movie S5,same scene as figure panel,printed time,596,s,movie time (frame start),9.04,s,1 frame (0.1-0.6 s),Fig. 2d · 상호상관 0.97 · x 135 = 1220 s
+Movie S6,same scene as figure panel,printed time,0,s,movie time (frame start),0.68,s,1 frame (0.1-0.6 s),Fig. 2e · 상호상관 0.89 · x 32 = 22 s
+Movie S6,same scene as figure panel,printed time,51,s,movie time (frame start),1.36,s,1 frame (0.1-0.6 s),Fig. 2f · 상호상관 0.87 · x 32 = 44 s
+Movie S6,same scene as figure panel,printed time,78,s,movie time (frame start),1.96,s,1 frame (0.1-0.6 s),Fig. 2g · 상호상관 0.87 · x 32 = 63 s
+Movie S6,same scene as figure panel,printed time,139,s,movie time (frame start),2.92,s,1 frame (0.1-0.6 s),Fig. 2h · 상호상관 0.91 · x 32 = 93 s
+Movie S7,same scene as figure panel,printed time,0,s,movie time (frame start),0.20,s,1 frame (0.1-0.6 s),Fig. 2i · 상호상관 0.89 · x 74 = 15 s
+Movie S7,same scene as figure panel,printed time,183,s,movie time (frame start),2.00,s,1 frame (0.1-0.6 s),Fig. 2j · 상호상관 0.85 · x 74 = 148 s
+Movie S7,same scene as figure panel,printed time,233,s,movie time (frame start),4.44,s,1 frame (0.1-0.6 s),Fig. 2k · 상호상관 0.88 · x 74 = 329 s
+Movie S7,same scene as figure panel,printed time,291,s,movie time (frame start),7.04,s,1 frame (0.1-0.6 s),Fig. 2l · 상호상관 0.86 · x 74 = 521 s
+Movie S1,tip contact to first new crack,contact frame (movie time),0.40,s,first new crack frame (movie time),4.72,s,1 frame (0.1-0.6 s),4.40 s 화면까지 새 금 없음
+Movie S2,tip contact to first new crack,contact frame (movie time),0.40,s,first new crack frame (movie time),2.04,s,1 frame (0.1-0.6 s),닿기 전 (0.00 s) 부터 Li 쪽 아래에 금이 있다 - 새 금만 셈
+Movie S3,tip contact to first new crack,contact frame (movie time),0.20,s,first new crack frame (movie time),1.64,s,1 frame (0.1-0.6 s),1.44 s 화면에 가는 선
+Movie S4,tip contact to first new crack,contact frame (movie time),0.00,s,first new crack frame (movie time),1.16,s,1 frame (0.1-0.6 s),첫 화면부터 닿아 있음 · 1.00 s 화면에 가는 선
+Movie S5,tip contact to first new crack,contact frame (movie time),0.40,s,first new crack frame (movie time),0.72,s,1 frame (0.1-0.6 s),닿은 바로 다음 화면 (그림에는 없는 장면)
+Movie S6,tip contact to first new crack,contact frame (movie time),0.36,s,first new crack frame (movie time),1.36,s,1 frame (0.1-0.6 s),
+Movie S7,tip contact to first new crack,contact frame (movie time),0.20,s,first new crack frame (movie time),,,1 frame (0.1-0.6 s),끝까지 금 없음

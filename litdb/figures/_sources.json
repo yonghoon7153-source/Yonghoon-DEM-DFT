@@ -6680,5 +6680,13 @@
   "pdfs": [
    "9._Unloading_of_powder_compacts_and_their_resulting_tensile_strength.pdf"
   ]
+ },
+ "zhao2022_lgps_particle_size_chemomechanical_failure_lithiation_insitu_sem": {
+  "figures": 63,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "10._Sup_Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf",
+   "10._Size-dependent_chemomechanical_failure_of_sulfide_solid_electrolyte_particles_during_electrochemical_reaction_with_lithium.pdf"
+  ]
  }
 }
