@@ -1,0 +1,501 @@
+{
+ "kind": "b2o3_bo_es_verdict/v1",
+ "tools": {
+  "es_tool": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/doping/b2o3_bo_dft_es.py",
+   "sha256": "9205e35c4af3515fef822c2c26a6d1d96a9869bf3235206b87e17fa58832fb80"
+  },
+  "pinned_dft_tool": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/doping/b2o3_bo_dft.py",
+   "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+  },
+  "extract_gap": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/sei/extract_gap.py",
+   "sha256": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431"
+  }
+ },
+ "plan": {
+  "rel": "es_plan.json",
+  "sha256": "c2973a6f63954efc384d30897c1bf5ad5c92e58fdb68dee4d4c55583177fa9ef"
+ },
+ "contract": {
+  "stage": "12a_12b",
+  "card": "db/properties/b2o3_bo_placement_estimand_2026_11_09.json#개정_1_셀구축_v1_2026_11_09/단계별_값/12a_12b_띠틈_DOS",
+  "status": "제안 — 운영값 · 기계 · 순서 · 비용은 사용자 비준 전 (설계 = 개정 1 v1.3 active)",
+  "ecutwfc": 52.0,
+  "ecutrho": 520.0,
+  "nspin": 1,
+  "nosym": true,
+  "tot_charge": 0.0,
+  "composition": {
+   "B": 2,
+   "Cl": 16,
+   "Li": 58,
+   "O": 3,
+   "P": 8,
+   "S": 41
+  },
+  "nat": 128,
+  "nelec": 596,
+  "nocc": 298,
+  "scf": {
+   "calculation": "scf",
+   "occupations": "fixed",
+   "k": [
+    3,
+    2,
+    1
+   ],
+   "nk": 4,
+   "nbnd": null,
+   "conv_thr": 1e-08,
+   "mixing_mode": "plain",
+   "mixing_beta": 0.3,
+   "electron_maxstep": 200,
+   "diagonalization": "david",
+   "disk_io": "medium",
+   "tprnfor": false,
+   "tstress": false
+  },
+  "nscf": {
+   "calculation": "nscf",
+   "occupations": "fixed",
+   "k": [
+    7,
+    4,
+    2
+   ],
+   "nk": 30,
+   "nbnd": 388,
+   "conv_thr": 1e-10,
+   "diagonalization": "david",
+   "disk_io": "medium"
+  },
+  "dos": {
+   "ngauss": 0,
+   "degauss_Ry": 0.0036749,
+   "DeltaE_eV": 0.01
+  },
+  "projwfc": {
+   "ngauss": 0,
+   "degauss_Ry": 0.0036749,
+   "DeltaE_eV": 0.01
+  },
+  "window_eV": [
+   -8.0,
+   0.0
+  ],
+  "grid_eV": 0.01,
+  "reference": "각 가족 자기 VBM (같은 nscf 고유값 · es_gap.json 과 같은 값)",
+  "gap_match_eV": 0.002,
+  "eig_match_eV": 0.002,
+  "k_match": 1e-05,
+  "valence_count_tol": 1.0,
+  "runner_gap_tol_eV": 0.0001,
+  "qe_version": "7.4.1",
+  "comparison_group": "gap-fixedocc-eigenvalue-v1",
+  "structure_source": "9 단계 ③ 이완 출력의 최종 crystal 좌표 × 이완 입력 셀 (기준 셀 V₀) — relaxed/*.xyz 와 바이트까지 같아야"
+ },
+ "rows": [
+  {
+   "family": "F_B",
+   "job": "es_FB_cfg0040",
+   "relax_job": "rx_FB_cfg0040",
+   "name": "cfg0040_E-2252.241_O-bo4",
+   "gap": {
+    "VBM_eV": 2.4466,
+    "CBM_eV": 4.4402,
+    "gap_eV": 1.9935999999999998,
+    "qe_homo_eV": 2.4466,
+    "qe_lumo_eV": 4.4402,
+    "qe_check": "일치",
+    "nk": 30,
+    "nbnd": 388,
+    "n_occ": 298,
+    "k_VBM_cart_2pi_alat": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "k_CBM_cart_2pi_alat": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direct": true,
+    "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold",
+    "davidson_not_converged_lines": 30
+   },
+   "scf": {
+    "scf_iterations": 27,
+    "homo_scf_eV": 2.4469,
+    "nk": 4,
+    "wall": "31m37.82s",
+    "gpu": true,
+    "sha256": "a23ea5da5ebf91292133121f174ed2c28f5f0a02bfb0bd920f56c0c7600db0c5"
+   },
+   "nscf": {
+    "nk": 30,
+    "nbnd": 388,
+    "davidson_not_converged_lines": 30,
+    "wall": "5h24m",
+    "gpu": true,
+    "sha256": "6b99eb5c709e39720ed984b5c88f4d3876db26ccbebf51919638f874d37ad2ee"
+   },
+   "projwfc": {
+    "eig_max_diff_eV": 5.000000000165983e-05,
+    "spilling": 0.0048,
+    "sha256": "facc3eb8065e698a123932107d50cf2e4e200bef6ed2a8f9a768b168219e6064"
+   },
+   "pdos": {
+    "pdos_tot_sha256": "752e3251c453221142a8eb0919b0a10ef723e682892531b86ba7e1fb2691a7a9",
+    "pdos_atm_files": 314,
+    "pdos_atm_digest": "0379d0d52e21fb87c649aaa9dc83d51547ccefdfbb603d54b4ce2970158e94a1",
+    "E_range_eV": [
+     -43.088,
+     9.362
+    ]
+   },
+   "valence_count": 596.0030206951706,
+   "window_stats": {
+    "total": {
+     "states_in_window": 357.1570614048985,
+     "mean_E_minus_VBM_eV": -2.6683930607925745
+    },
+    "Li": {
+     "states_in_window": 41.438452362056374,
+     "mean_E_minus_VBM_eV": -2.628446581176214
+    },
+    "P": {
+     "states_in_window": 18.50485974238466,
+     "mean_E_minus_VBM_eV": -5.061396215290445
+    },
+    "S": {
+     "states_in_window": 191.175728366928,
+     "mean_E_minus_VBM_eV": -2.2198525685306763
+    },
+    "Cl": {
+     "states_in_window": 85.21633771903583,
+     "mean_E_minus_VBM_eV": -2.9731958131473584
+    },
+    "B": {
+     "states_in_window": 3.308828358254645,
+     "mean_E_minus_VBM_eV": -4.321089890586696
+    },
+    "O": {
+     "states_in_window": 14.995005862560317,
+     "mean_E_minus_VBM_eV": -3.499820528640172
+    }
+   },
+   "outputs": {
+    "02_scf.out": {
+     "rel": "es/es_FB_cfg0040/02_scf.out",
+     "sha256": "a23ea5da5ebf91292133121f174ed2c28f5f0a02bfb0bd920f56c0c7600db0c5"
+    },
+    "03_nscf_gap.out": {
+     "rel": "es/es_FB_cfg0040/03_nscf_gap.out",
+     "sha256": "6b99eb5c709e39720ed984b5c88f4d3876db26ccbebf51919638f874d37ad2ee"
+    },
+    "05_dos.out": {
+     "rel": "es/es_FB_cfg0040/05_dos.out",
+     "sha256": "ccb6fa524e55c868c2d92e604a063b3d7f4881d562b7f12d363f24a29dde05bc"
+    },
+    "06_projwfc.out": {
+     "rel": "es/es_FB_cfg0040/06_projwfc.out",
+     "sha256": "facc3eb8065e698a123932107d50cf2e4e200bef6ed2a8f9a768b168219e6064"
+    }
+   },
+   "runner_gap_json": {
+    "sha256": "468a9eb4ccccbc84f7a0ebab600ccbbbe8d9c2d6acf438cab0d5f4b2637adf5f",
+    "agrees_within_eV": 0.0001
+   },
+   "lineage": {
+    "relax_output": {
+     "rel": "../s9_v6/relax/rx_FB_cfg0040/scf.out",
+     "sha256": "a0905118120ff51b4e26c7fa7cdd84b776105fdc161e31bd018a9326a5e4b18f"
+    },
+    "relaxed_xyz": {
+     "rel": "../s9_v6/relaxed/rx_FB_cfg0040.xyz",
+     "sha256": "6164c87e6f9e5ffbb36d0cfe6083c2bb37cda6410f91f399af3a57b90c98a702"
+    },
+    "parent_structure": {
+     "rel": "../s8_anneal/cfg0040_E-2252.241_O-bo4/post_relax.xyz",
+     "sha256": "3b35bcead8073fc2a17d9c2503e426c018fe296d637d238994c875ad55ccc904"
+    },
+    "parent_sp_job": "sp_FB_1_cfg0040"
+   }
+  },
+  {
+   "family": "F_P",
+   "job": "es_FP_cfg0015",
+   "relax_job": "rx_FP_cfg0015",
+   "name": "cfg0015_E-2254.436_O-distributed",
+   "gap": {
+    "VBM_eV": 2.386,
+    "CBM_eV": 4.6575,
+    "gap_eV": 2.2714999999999996,
+    "qe_homo_eV": 2.386,
+    "qe_lumo_eV": 4.6575,
+    "qe_check": "일치",
+    "nk": 30,
+    "nbnd": 388,
+    "n_occ": 298,
+    "k_VBM_cart_2pi_alat": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "k_CBM_cart_2pi_alat": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direct": true,
+    "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold",
+    "davidson_not_converged_lines": 30
+   },
+   "scf": {
+    "scf_iterations": 27,
+    "homo_scf_eV": 2.3861,
+    "nk": 4,
+    "wall": "32m22.50s",
+    "gpu": true,
+    "sha256": "36ab0db93a24d11475d83315be40a3e20c24191f302fdb345cf1045a6fd49bf0"
+   },
+   "nscf": {
+    "nk": 30,
+    "nbnd": 388,
+    "davidson_not_converged_lines": 30,
+    "wall": "5h25m",
+    "gpu": true,
+    "sha256": "69c52e00f0b7f482e42e6818ae6b2ba0133079f0fbb74528b4c116a62954934e"
+   },
+   "projwfc": {
+    "eig_max_diff_eV": 5.000000000165983e-05,
+    "spilling": 0.0049,
+    "sha256": "91e94c52245cf9f8849b1787abb78ae8290f602c4821e8166bbe2ecd48f0177a"
+   },
+   "pdos": {
+    "pdos_tot_sha256": "4ff32e93ad3395df7d70bedc06e12ba619f96e3910a671bce4695a2a2e955a3a",
+    "pdos_atm_files": 314,
+    "pdos_atm_digest": "f6f1bd68b2ca1b4821a8c27c65ca353022cbafe9c9cac0c1eea45723def81b07",
+    "E_range_eV": [
+     -43.243,
+     9.317
+    ]
+   },
+   "valence_count": 595.9701365517253,
+   "window_stats": {
+    "total": {
+     "states_in_window": 357.44307545995673,
+     "mean_E_minus_VBM_eV": -2.596877810021016
+    },
+    "Li": {
+     "states_in_window": 41.40090257479865,
+     "mean_E_minus_VBM_eV": -2.560918554069434
+    },
+    "P": {
+     "states_in_window": 17.7573962760733,
+     "mean_E_minus_VBM_eV": -5.0545571284325765
+    },
+    "S": {
+     "states_in_window": 191.75099660459855,
+     "mean_E_minus_VBM_eV": -2.1396174291030188
+    },
+    "Cl": {
+     "states_in_window": 85.28865393511164,
+     "mean_E_minus_VBM_eV": -2.8614918930014355
+    },
+    "B": {
+     "states_in_window": 4.031463315528975,
+     "mean_E_minus_VBM_eV": -3.6538224972455553
+    },
+    "O": {
+     "states_in_window": 14.660092014054253,
+     "mean_E_minus_VBM_eV": -3.9077005075913673
+    }
+   },
+   "outputs": {
+    "02_scf.out": {
+     "rel": "es/es_FP_cfg0015/02_scf.out",
+     "sha256": "36ab0db93a24d11475d83315be40a3e20c24191f302fdb345cf1045a6fd49bf0"
+    },
+    "03_nscf_gap.out": {
+     "rel": "es/es_FP_cfg0015/03_nscf_gap.out",
+     "sha256": "69c52e00f0b7f482e42e6818ae6b2ba0133079f0fbb74528b4c116a62954934e"
+    },
+    "05_dos.out": {
+     "rel": "es/es_FP_cfg0015/05_dos.out",
+     "sha256": "e0b5b62c1c411f16961545e16dca625604ee729d7be4d019630094181b43babf"
+    },
+    "06_projwfc.out": {
+     "rel": "es/es_FP_cfg0015/06_projwfc.out",
+     "sha256": "91e94c52245cf9f8849b1787abb78ae8290f602c4821e8166bbe2ecd48f0177a"
+    }
+   },
+   "runner_gap_json": {
+    "sha256": "cedc23182c787a0e5e99a433eb46b05e7b1d63a00bdebfd5648604e62bac55a0",
+    "agrees_within_eV": 0.0001
+   },
+   "lineage": {
+    "relax_output": {
+     "rel": "../s9_v6/relax/rx_FP_cfg0015/scf.out",
+     "sha256": "7a8f77eea85f9d5c3bc38ac2993af34a71c192da9993cb05d82d4384b47fc616"
+    },
+    "relaxed_xyz": {
+     "rel": "../s9_v6/relaxed/rx_FP_cfg0015.xyz",
+     "sha256": "f33a38bc42340223b1f8e142ae3e57f61d8e88057a4b4a440fa9e00b69ae11d2"
+    },
+    "parent_structure": {
+     "rel": "../s8_anneal/cfg0015_E-2254.436_O-distributed/post_relax.xyz",
+     "sha256": "b84492ad7353007927bb4dd128b530f08b2b4231cabfcc53e4fb34db9dc7fad1"
+    },
+    "parent_sp_job": "sp_FP_1_cfg0015"
+   }
+  },
+  {
+   "family": "F_free",
+   "job": "es_Ffree_cfg0039",
+   "relax_job": "rx_Ffree_cfg0039",
+   "name": "cfg0039_E-2252.471_O-free_s",
+   "gap": {
+    "VBM_eV": 2.5923,
+    "CBM_eV": 4.5558,
+    "gap_eV": 1.9634999999999998,
+    "qe_homo_eV": 2.5923,
+    "qe_lumo_eV": 4.5558,
+    "qe_check": "일치",
+    "nk": 30,
+    "nbnd": 388,
+    "n_occ": 298,
+    "k_VBM_cart_2pi_alat": [
+     0.0,
+     -0.2887,
+     -0.0204
+    ],
+    "k_CBM_cart_2pi_alat": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direct": false,
+    "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold",
+    "davidson_not_converged_lines": 30
+   },
+   "scf": {
+    "scf_iterations": 27,
+    "homo_scf_eV": 2.5917,
+    "nk": 4,
+    "wall": "32m18.53s",
+    "gpu": true,
+    "sha256": "52e10df19357991e5998d840aebffe4dbe9afe9fca4260237bc2c215e3ca2694"
+   },
+   "nscf": {
+    "nk": 30,
+    "nbnd": 388,
+    "davidson_not_converged_lines": 30,
+    "wall": "5h24m",
+    "gpu": true,
+    "sha256": "d61856e3303bc8c8ec5bc7f7c16323d92e8ad409c4025ad8be8e1297204c3d98"
+   },
+   "projwfc": {
+    "eig_max_diff_eV": 5.000000000165983e-05,
+    "spilling": 0.0049,
+    "sha256": "b0e745677c8a96e29b0c6e09c80c684fc0fd2f981b934b23fa58ab83f896f394"
+   },
+   "pdos": {
+    "pdos_tot_sha256": "a462eff150ff9b0dce48878ceba429c39f15017de30145e1bc80b21cc4f3de0e",
+    "pdos_atm_files": 314,
+    "pdos_atm_digest": "7a23b9c4e5e096f29250c79fd667414be432e9b50a7f80bf1bf61b4323c0e317",
+    "E_range_eV": [
+     -43.087,
+     9.293
+    ]
+   },
+   "valence_count": 595.9612542791251,
+   "window_stats": {
+    "total": {
+     "states_in_window": 356.4701197407258,
+     "mean_E_minus_VBM_eV": -2.7301892173154876
+    },
+    "Li": {
+     "states_in_window": 40.81810109269156,
+     "mean_E_minus_VBM_eV": -2.7320142864683206
+    },
+    "P": {
+     "states_in_window": 18.23213759671632,
+     "mean_E_minus_VBM_eV": -5.124881605124238
+    },
+    "S": {
+     "states_in_window": 190.73592648103357,
+     "mean_E_minus_VBM_eV": -2.351283732521446
+    },
+    "Cl": {
+     "states_in_window": 85.28519693622476,
+     "mean_E_minus_VBM_eV": -3.114853002544588
+    },
+    "B": {
+     "states_in_window": 3.856396108491737,
+     "mean_E_minus_VBM_eV": -3.747361684858736
+    },
+    "O": {
+     "states_in_window": 14.989438259212577,
+     "mean_E_minus_VBM_eV": -2.240686534968124
+    }
+   },
+   "outputs": {
+    "02_scf.out": {
+     "rel": "es/es_Ffree_cfg0039/02_scf.out",
+     "sha256": "52e10df19357991e5998d840aebffe4dbe9afe9fca4260237bc2c215e3ca2694"
+    },
+    "03_nscf_gap.out": {
+     "rel": "es/es_Ffree_cfg0039/03_nscf_gap.out",
+     "sha256": "d61856e3303bc8c8ec5bc7f7c16323d92e8ad409c4025ad8be8e1297204c3d98"
+    },
+    "05_dos.out": {
+     "rel": "es/es_Ffree_cfg0039/05_dos.out",
+     "sha256": "ed534d7825bb96e2275fcfbfb6e1f5defc06595bfb3611d3d043227a974750e3"
+    },
+    "06_projwfc.out": {
+     "rel": "es/es_Ffree_cfg0039/06_projwfc.out",
+     "sha256": "b0e745677c8a96e29b0c6e09c80c684fc0fd2f981b934b23fa58ab83f896f394"
+    }
+   },
+   "runner_gap_json": {
+    "sha256": "f9ed64e6ca7832b47eadd0a8b570da12398a7130ed97a20f9f2e5122b3e8c1e3",
+    "agrees_within_eV": 0.0001
+   },
+   "lineage": {
+    "relax_output": {
+     "rel": "../s9_v6/relax/rx_Ffree_cfg0039/scf.out",
+     "sha256": "bc510b6f29f8756118432fc80536e2267f5c0cb53c1f855e0009f5ee4dbeeec9"
+    },
+    "relaxed_xyz": {
+     "rel": "../s9_v6/relaxed/rx_Ffree_cfg0039.xyz",
+     "sha256": "120107e3a0df90beb28c772411c1b61c583c78b8c193551c0f0d847c3026c209"
+    },
+    "parent_structure": {
+     "rel": "../s8_anneal/cfg0039_E-2252.471_O-free_s/post_relax.xyz",
+     "sha256": "4214ac5b9c2ab133c2c928d2f1154fef2a9d38d1985eca7484a28d784b936b82"
+    },
+    "parent_sp_job": "sp_Ffree_1_cfg0039"
+   }
+  }
+ ],
+ "window_eV": [
+  -8.0,
+  0.0
+ ],
+ "files": {
+  "gap": {
+   "rel": "es_gap.json",
+   "sha256": "69e2b10b2640883e4c8a3da8b132b3c928c0445b043608dca7d87d2410c5cfe2"
+  },
+  "csv": {
+   "rel": "es_dos_pdos_origin.csv",
+   "sha256": "fb2f115f1dd50bbec041376f19e9489b175188702329beb3e5f19eff6a77f812"
+  }
+ },
+ "comparison_note": "비교군 gap-fixedocc-eigenvalue-v1 (방법 같음 · PP 이름 · 바이트 = 9 단계 계획) — 정본 +B2O3 1.9671 eV 와 다른 점: 컷오프 52/520 (정본 기록 b2o3_dos_gap.json 60/480) · 셀 1×2×5 (정본 1×1×10) · 구조 = DFT 고정 기준 셀 이온 이완 (정본 = 6 월 UMA 챔피언) · k 7×4×2 30 점 (정본 7×7×1 25 점) — 견줄지 · 어떤 꼬리표로 견줄지는 사용자 결정 (이 도구는 견주지 않는다)",
+ "rel_base": "rows 의 rel 은 이 계획 폴더 기준"
+}

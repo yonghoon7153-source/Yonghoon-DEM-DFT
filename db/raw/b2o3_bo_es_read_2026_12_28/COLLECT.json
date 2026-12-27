@@ -1,0 +1,10 @@
+{
+ "schema": "b2o3_chain_finish/es_only/v1",
+ "collected": "2026-12-28T01:53:40+09:00",
+ "tip": "0d1b5d7f958d495233214d474ddaccb942b6bb75",
+ "tool_sha256": "6b47828432d6ecd9651b0abf7e39e3b776689b955c5a4fb9e4cb36f33c7fa7d2",
+ "redactions": 0,
+ "reader_sha256": "9205e35c4af3515fef822c2c26a6d1d96a9869bf3235206b87e17fa58832fb80",
+ "had_verdict_before": false,
+ "raw_of": "db/raw/b2o3_bo_relax2_es_2026_12_27"
+}

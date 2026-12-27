@@ -1,0 +1,65 @@
+{
+ "kind": "b2o3_bo_es_gap/v1",
+ "tools": {
+  "es_tool": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/doping/b2o3_bo_dft_es.py",
+   "sha256": "9205e35c4af3515fef822c2c26a6d1d96a9869bf3235206b87e17fa58832fb80"
+  },
+  "pinned_dft_tool": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/doping/b2o3_bo_dft.py",
+   "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+  },
+  "extract_gap": {
+   "path": "/tmp/b2o3es_u5sieg3_/tools/sei/extract_gap.py",
+   "sha256": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431"
+  }
+ },
+ "plan": {
+  "rel": "es_plan.json",
+  "sha256": "c2973a6f63954efc384d30897c1bf5ad5c92e58fdb68dee4d4c55583177fa9ef"
+ },
+ "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold",
+ "comparison_group": "gap-fixedocc-eigenvalue-v1",
+ "rows": [
+  {
+   "family": "F_B",
+   "job": "es_FB_cfg0040",
+   "VBM_eV": 2.4466,
+   "CBM_eV": 4.4402,
+   "gap_eV": 1.9935999999999998,
+   "nk": 30,
+   "nbnd": 388,
+   "n_occ": 298,
+   "qe_check": "일치",
+   "direct": true,
+   "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold"
+  },
+  {
+   "family": "F_P",
+   "job": "es_FP_cfg0015",
+   "VBM_eV": 2.386,
+   "CBM_eV": 4.6575,
+   "gap_eV": 2.2714999999999996,
+   "nk": 30,
+   "nbnd": 388,
+   "n_occ": 298,
+   "qe_check": "일치",
+   "direct": true,
+   "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold"
+  },
+  {
+   "family": "F_free",
+   "job": "es_Ffree_cfg0039",
+   "VBM_eV": 2.5923,
+   "CBM_eV": 4.5558,
+   "gap_eV": 1.9634999999999998,
+   "nk": 30,
+   "nbnd": 388,
+   "n_occ": 298,
+   "qe_check": "일치",
+   "direct": false,
+   "method": "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold"
+  }
+ ],
+ "scope": "선택한 가족 대표 구조 (9 단계 ③ 고정 기준 셀 이온 이완 · 가족마다 하나) 의 PBE fixed-occ nscf 띠틈 — '가족의 띠틈' 으로 일반화하지 않는다 · 안정성 (11a · 11b) 구조와 다른 구조다"
+}
