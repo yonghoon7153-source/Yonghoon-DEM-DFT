@@ -8,8 +8,12 @@ into the run folder (the lanes of stage 3 start their children by that name) tha
 
   lane NAME, over, status, pack, probe, press RUN      as in stage 3
   word YIELD                                           the author's word on the start line: exit code 0 only for the yield value that the plan has for friction 0.5
+  fit K                                                the K-th attempt at the trial before the plan, begun by a lane
 
 What is different:
+  fit         before the plan begins, once for the whole campaign: the largest bed (14 cells) is started as its run will be, for some minutes.  Does it fit on the card?  Where it does not its two
+              runs are held back, the others go on, and the ending is HOLD.  pick, take and attempt of stage 3 are asked through functions of the same name that know about it; its files lie
+              in a folder of their own, no state is written, and nobody takes it for a run
   walk        a fixed list of runs, no search: two packings on 8, 12 and 14 cells, repeats that stand half a cell further in the grid, and one run each without friction between SE grains, with
               less friction of AM, and with a slower lid.  A run that breaks down is not done again: the arithmetic repeats, and so would the stop
   weigh       from the readings the scatter, what may be left over on 8 and on 12 cells, and the ending; the judge asks the same function
@@ -34,6 +38,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import subprocess
 import sys
 import tarfile
 import time
@@ -58,6 +63,10 @@ def named(run):
     return " · ".join([pack, f"{cells[1:]} 칸", *(WORDS[q] for q in more)])
 
 
+def cells_in_name(run):
+    return int(run.split("_")[1][1:])
+
+
 def key(spec):
     return f"{spec['pack']}@{spec['cells']}"
 
@@ -73,16 +82,21 @@ def is_read(q):
 
 
 def walk(p, seen):
-    """What may start now (every run that was neither read nor broke down, in the order of the plan) and what the readings say so far.  seen: {run: {failed: times, share: .., ..}}."""
+    """What may start now (every run that was neither read nor broke down and is not held back, in the order of the plan) and what the readings say so far.  seen: {run: {failed: times, share: ..,
+    ..; held: there is no room for it on the card}}."""
     w = p["walk"]
     broke = [q["run"] for q in w["runs"] if "share" not in seen.get(q["run"], {}) and seen.get(q["run"], {}).get("failed", 0) >= w["tries"]]
-    left = [dict(q) for q in w["runs"] if "share" not in seen.get(q["run"], {}) and q["run"] not in broke]
-    out = dict(weigh(p, seen), runs=left, broke=broke, last=True)
+    held = [q["run"] for q in w["runs"] if "share" not in seen.get(q["run"], {}) and q["run"] not in broke and seen.get(q["run"], {}).get("held")]
+    left = [dict(q) for q in w["runs"] if "share" not in seen.get(q["run"], {}) and q["run"] not in broke + held]
+    out = dict(weigh(p, seen), runs=left, broke=broke, held=held, last=True)
     odd = [run for run, q in seen.items() if "share" in q and not is_read(q)]
     if left:
         out.update(ending=None, grid=None, packings=None, many=None, why=[], next=[], beside=[])
     else:
-        out["why"] += [f"{words}: " + " / ".join(map(named, runs)) for words, runs in (("스스로 멈춘 런", broke), ("읽은 값이 수가 아닌 런", odd)) if runs]
+        out["why"] += [f"{words}: " + " / ".join(map(named, runs)) for words, runs in (("스스로 멈춘 런", broke), ("카드에 들어가지 않아 멈춰 둔 런", held), ("읽은 값이 수가 아닌 런", odd)) if runs]
+        if held:
+            c = cells_in_name(held[0])
+            out["next"] += [f"정할 것: {c} 칸 대신 {c - 1} 칸으로 돌릴지, 메모리가 더 큰 카드에서 {c} 칸을 돌릴지"]
     return out
 
 
@@ -285,11 +299,11 @@ def shifted(bed, cells):
     return dataclasses.replace(bed, x=moved(bed.x), mx=moved(bed.mx), info=dict(bed.info, shifted_cells=[dx, dy]))
 
 
-def kept_marks(bed, name):
-    """The surface points as the first start of this bed has put them.  Sine and cosine differ in the last digit between kinds of processors (with and without AVX-512); the engine knows a
+def kept_marks(bed, name, where):
+    """The surface points as the first start of this bed has put them (a file in the folder 'where').  Sine and cosine differ in the last digit between kinds of processors (with and without AVX-512); the engine knows a
     bed by the bytes of its points and would refuse to go on, on another machine, from a state of its own run."""
     import numpy as np
-    f = s3.OUT / "marks" / f"{name}.npy"
+    f = where / "marks" / f"{name}.npy"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
         beside = f.with_name(f"{f.name}.{os.getpid()}.{id(bed)}.tmp")
@@ -311,7 +325,8 @@ def kept_marks(bed, name):
     return dataclasses.replace(bed, mx=kept)
 
 
-def make_bed(eng, p, spec):
+def make_bed(eng, p, spec, where=None):
+    """The bed of a run.  where: the folder that keeps its surface points, out/ if none is given."""
     k = p["packs"][spec["pack"]]
     bed = eng.bed_from_packing(cells_per_d_se=cells_of(p, spec), seed=k["seed"], mu_am_am=spec["mu_am"], mu_am_se=spec["mu_am"], mu_se_se=spec["mu"], materials=(eng.material_am(), eng.material_se(sigma_y_gpa=spec["sy"])), **p["box"])
     if not (bed.info["pack_sha256"], bed.info["n_am"], bed.info["n_se"]) == (k["sha256"], k["n_am"], k["n_se"]):
@@ -319,7 +334,7 @@ def make_bed(eng, p, spec):
     bed.info["pack"] = spec["pack"]
     if any(spec["shift"]):
         bed = shifted(bed, spec["shift"])
-    return kept_marks(bed, "_".join([spec["pack"], f"c{spec['cells']}", *(f"{q:g}" for q in spec["shift"])]))
+    return kept_marks(bed, "_".join([spec["pack"], f"c{spec['cells']}", *(f"{q:g}" for q in spec["shift"])]), where or s3.OUT)
 
 
 # --- room on the card ----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -396,6 +411,29 @@ def look_at_the_card(eng, path, arch, after=50):
 
 # --- one run, in a process of its own ------------------------------------------------------------------------------------------------------------------------------------
 
+def engine_for(p, spec):
+    """The engine with all that every start of such a run has put around it."""
+    eng = s3.engine()
+    s3.arithmetic(eng)
+    s3.count_lost(eng, p["lost_share"])
+    s3.hold_until_still(eng, p["still"][str(spec["cells"])], p["servo_mean_frames"])
+    return eng
+
+
+def go(eng, p, spec, bed, beds, name, asked, state, **more):
+    """One start of the engine on the bed of a run, from its beginning or from a state: the room it gets, a grid no higher than it has to be, the lid program.  Returns what the engine says, and the
+    room.  The run and the trial before the plan both start here: what fits there fits here."""
+    lid = p["lids"][spec["lid"]]
+    colours, lists, layers, places = room_for(p, spec, asked, state)
+    print(f"room: colours {colours}, lists {lists:g}, {layers} of {bed.nz} layers, fields {fields_gb(p['beds'][key(spec)], colours, lists, layers):.1f} GB")
+    here = bed if places is None else lowered(eng, bed, *places, layers)
+    print(s3.ENGINE_STARTS, flush=True)
+    eng.start(p["arch"], p["threads"], p["beds"][key(spec)]["pool_gb"])
+    got = eng.run_bed(here, beds, name=name, target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], stop_after="hold", hold_steps=p["hold_steps"],
+                      damp_hold=p["damp_hold"], state_every_steps=p["state_every_steps"], resume=None if state is None else str(state), engine_options=dict(p["engine"], n_colours=tuple(colours), list_fraction=lists), **more)
+    return got, dict(colours=colours, list_fraction=lists, layers=layers)
+
+
 def press(run):
     """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest, or the run may
     not be read (NotRead)."""
@@ -403,10 +441,8 @@ def press(run):
         print(s3.of_another_plan())
         return 2
     p, rec = s3.plan(), s3.ledger(run)
-    spec, name, eng, lid = rec["spec"], rec["engine_name"], s3.engine(), p["lids"][rec["spec"]["lid"]]
-    s3.arithmetic(eng)
-    s3.count_lost(eng, p["lost_share"])
-    s3.hold_until_still(eng, p["still"][str(spec["cells"])], p["servo_mean_frames"])
+    spec, name = rec["spec"], rec["engine_name"]
+    eng = engine_for(p, spec)
     look_at_the_card(eng, s3.OUT / "clock" / f"{run}.now.json", p["arch"])
     bed, before, state = make_bed(eng, p, spec), s3.receipt_of(name), None
     if s3.held(before) is None:
@@ -414,19 +450,13 @@ def press(run):
             state = s3.BEDS / before["go_on_from"]
         else:
             s3.put_aside(name)
-        colours, lists, layers, places = room_for(p, spec, rec["room"], state)
-        print(f"room: colours {colours}, lists {lists:g}, {layers} of {bed.nz} layers, fields {fields_gb(p['beds'][key(spec)], colours, lists, layers):.1f} GB")
-        here = bed if places is None else lowered(eng, bed, *places, layers)
-        print(s3.ENGINE_STARTS, flush=True)
-        eng.start(p["arch"], p["threads"], p["beds"][key(spec)]["pool_gb"])
         try:
-            got = eng.run_bed(here, s3.BEDS, name=name, target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], stop_after="hold", hold_steps=p["hold_steps"],
-                              damp_hold=p["damp_hold"], state_every_steps=p["state_every_steps"], resume=None if state is None else str(state), engine_options=dict(p["engine"], n_colours=tuple(colours), list_fraction=lists))
+            got, room = go(eng, p, spec, bed, s3.BEDS, name, rec["room"], state)
         except eng.EngineStop as stop:                                               # before the first step: refused, or too few colours for the bed as it is
             print(stop)
             return stop.exit_code
         last = got["parts"][-1]
-        s3.write(s3.OUT / "clock" / f"{run}.{len(rec['attempts'])}.json", dict(memory_used_mib=s3.memory_used(p["arch"]), steps=last["last_step"] - last["first_step"] + 1, s_per_step=last.get("s_per_step"), colours=colours, list_fraction=lists, layers=layers))
+        s3.write(s3.OUT / "clock" / f"{run}.{len(rec['attempts'])}.json", dict(memory_used_mib=s3.memory_used(p["arch"]), steps=last["last_step"] - last["first_step"] + 1, s_per_step=last.get("s_per_step"), **room))
         if got["exit_code"]:
             print(got["status"])
             return got["exit_code"]
@@ -643,6 +673,238 @@ def am_pairs(middles, skins, sides, within):
     return out
 
 
+# --- before the plan: does the largest bed fit on the card? ---------------------------------------------------------------------------------------------------------------
+
+FIT, DECIDED = "fit", ("FITS", "NO_ROOM", "GIVEN_UP")                                # its name where a run has its own (claims, logs, the file with what it found); what decides it
+LOOK_S = 0.5                                                                        # so often the memory of the card is looked at
+# what says that the card has not enough memory: the rule of room_for, the driver, Taichi (its library, 1.7.3).  Not the memory of the machine ("Virtual memory allocation", "LLVM ERROR: out of
+# memory", MemoryError), nor a line of a program that a traceback shows: those are indented
+NO_ROOM = re.compile(r"(?m)^(?=\S)[^\n]*(?:NO_ROOM_ON_THE_CARD|CUDA_ERROR_OUT_OF_MEMORY|Device memory allocation|[Oo]ut of (?:CUDA |GPU |device )+(?:pre-allocated )?memory|Failed to allocate memory for)[^\n]*")
+PICK_ALONE, TAKE_ALONE, ATTEMPT_ALONE = s3.pick, s3.take, s3.attempt                  # of stage 3: know nothing of it
+
+
+def tried_on(p):
+    """The run whose bed is tried on, as the plan has it."""
+    return next(q for q in p["walk"]["runs"] if q["run"] == p[FIT]["run"])
+
+
+def finest(p):
+    """All runs on that grid."""
+    return [q["run"] for q in p["walk"]["runs"] if q["cells"] == tried_on(p)["cells"]]
+
+
+def fit_rec(p):
+    f = s3.OUT / f"{FIT}.json"
+    return s3.read(f) if f.is_file() else dict(label=p["label"], physics_result=False, plan_sha256=s3.sha256(s3.RUN / "plan.json"), run=p[FIT]["run"], attempts=[])
+
+
+def fit_says():
+    """What the trial has found, or None as long as nothing is decided.  On a shared disk another machine may see the end of the attempt before the file with its numbers: that is enough."""
+    f, (_, d) = s3.OUT / f"{FIT}.json", s3.newest(FIT)
+    rec = s3.read(f) if f.is_file() else {}
+    if rec.get("status") not in DECIDED and d is not None and (d / "end.json").exists():
+        rec = dict(rec, status=s3.read(d / "end.json")["status"])
+    return rec if rec.get("status") in DECIDED else None
+
+
+def held_back(p, seen, fit):
+    """seen, and in it that the runs on the finest grid have no room on the card, where the trial said so."""
+    if fit and fit["status"] == "NO_ROOM":
+        seen = dict(seen, **{run: dict(seen.get(run, dict(failed=0)), held=True) for run in finest(p)})
+    return seen
+
+
+def first_of_all(p, lane):
+    """(TAKE, ..) when this lane has to make the trial now.  None: it is decided, or another lane is at it and this one goes on with the plan.  One that was cut, broke or was lost with its machine is
+    done again by whoever comes next, so many times as the plan says; the last one lost: that is written down, and the plan goes on without an answer."""
+    if fit_says():
+        return None
+    k, how = s3.stands(p, FIT, s3.jobs_there())
+    if how == "RUNNING" or how in DECIDED:                                           # the latter: this very moment
+        return None
+    if k > p[FIT]["again"]:
+        s3.write(s3.OUT / f"{FIT}.json", dict(fit_rec(p), status="GIVEN_UP", why="그 잡이 사라짐"))
+        shutil.rmtree(s3.OUT / FIT, ignore_errors=True)
+        return None
+    d = TAKE_ALONE(FIT, k + 1, lane)
+    return None if d is None else ("TAKE", dict(tried_on(p), run=FIT), k + 1, d, how)
+
+
+def pick(p, lane, crashed):
+    """What this lane does next: as in stage 3, after the trial."""
+    got = first_of_all(p, lane) or PICK_ALONE(p, lane, crashed)
+    return ("WAIT", f"{tried_on(p)['cells']} 칸 시험이 끝나기를 기다린다") if got[0] == "WAIT" and not fit_says() else got
+
+
+def take(run, k, lane):
+    """As in stage 3; but a run on the finest grid is for nobody before the trial is decided, nor when it found no room."""
+    if run in finest(s3.plan()) and not (fit_says() or {}).get("status") in ("FITS", "GIVEN_UP"):
+        return None
+    return TAKE_ALONE(run, k, lane)
+
+
+def attempt(p, spec, k, d, came, child):
+    """One attempt, of the trial or, as in stage 3, at a run."""
+    return (try_it if spec["run"] == FIT else ATTEMPT_ALONE)(p, spec, k, d, came, child)
+
+
+def card_now(arch):
+    """(used, free, whole) memory of the card in MiB, or None where it cannot be asked."""
+    try:
+        return tuple(int(q) for q in s3.card("memory.used,memory.free,memory.total")) if arch == "cuda" else None
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        return None
+
+
+def try_it(p, spec, k, d, came, child):
+    """One attempt at the trial, on the side of the lane: a process of its own as for a run (fit), once more with more room where the engine asks for it as it would in a run, and meanwhile a look at
+    the memory of the card every LOOK_S.  FITS or NO_ROOM decide it.  CUT (the signal came) and BROKEN (anything else) do not, unless no further attempt is allowed: GIVEN_UP."""
+    f, own, rec = s3.OUT / f"{FIT}.json", s3.OUT / FIT, fit_rec(p)
+    for old in own.glob("*"):                                                        # of attempts whose machine was lost
+        if not old.name == str(k):
+            shutil.rmtree(old, ignore_errors=True)
+    this = dict(claim=k, job=os.environ.get("SLURM_JOB_ID"), started=s3.now(), logs=[], exit_codes=[])
+    rec.update(status="RUNNING", why="", room={}, attempts=rec["attempts"] + [this])
+    (s3.OUT / "logs").mkdir(parents=True, exist_ok=True)
+    t0, beat, looks, status, why = time.monotonic(), -math.inf, [], "BROKEN", "자리를 자꾸 더 달라고 함"
+
+    def end_child():
+        child[0].kill()
+        code, child[0] = child[0].wait(), None
+        return code
+
+    def tidy_up():
+        shutil.rmtree(own / str(k), ignore_errors=True)
+        with contextlib.suppress(OSError):
+            own.rmdir()
+
+    def taken_over():
+        """This lane was taken for dead: the trial belongs to another one now, and so does the file."""
+        try:
+            return (s3.CLAIMS / f"{FIT}.{k + 1}").exists()
+        except OSError:                                                              # the shared disk stumbles: next time
+            return False
+    while len(this["logs"]) < 8:
+        log, late = s3.OUT / "logs" / f"{FIT}.{k}.{len(this['logs']) + 1}.log", False
+        this["logs"].append(log.name)
+        s3.write(f, rec)
+        with open(log, "wb") as fh:
+            child[0] = subprocess.Popen([sys.executable, "-B", "s3_run.py", FIT, str(k)], cwd=s3.RUN, env=dict(os.environ, **p["env"]), stdout=fh, stderr=subprocess.STDOUT)
+        if came:                                                                     # the signal came while the process was being made
+            child[0].send_signal(signal.SIGTERM)
+        while True:
+            try:
+                code, child[0] = child[0].wait(LOOK_S), None
+                break
+            except subprocess.TimeoutExpired:
+                looks += filter(None, [card_now(p["arch"])])
+            if time.monotonic() - beat >= p["pace"]["beat_s"]:
+                beat = time.monotonic()
+                with contextlib.suppress(OSError):
+                    (d / "beat").touch()
+                if taken_over():
+                    code = end_child()
+                    break
+            if time.monotonic() - t0 > p[FIT]["most_s"]:
+                code, late = end_child(), True
+                break
+        if taken_over():
+            tidy_up()
+            print(f"[{s3.now()}] {FIT}: another lane has taken it over", flush=True)
+            return "TAKEN"
+        this["exit_codes"].append(code)
+        said = s3.last_words(log, 1 << 20)
+        found, full = re.search(r"(?m)^FIT (\{.*\})$", said), NO_ROOM.search(said)
+        if found:                                                                    # all is done by then, even where the process dies on its way out
+            rec.update(json.loads(found[1]))
+            q = p["beds"][key(spec)]
+            rec["hours"] = (q["steps_load"] + q["steps_hold"]) * rec["ms"] * p[FIT]["slower"] / 3.6e6
+            status, why = "FITS", ""
+        elif full:
+            status, why = "NO_ROOM", full[0].strip()[:200]
+        elif came:
+            status, why = "CUT", "신호를 받음"
+        elif late:
+            why = f"{p[FIT]['most_s'] / 60:.0f} 분이 지나도 끝나지 않아 멈춤"
+        elif code == 4 and more_room(said, rec):
+            continue
+        else:
+            why = ([q.strip() for q in said.splitlines() if q.strip()] or [""])[-1][-200:] or f"exit code {code}"
+        break
+    if status in ("CUT", "BROKEN") and k > p[FIT]["again"]:
+        status = "GIVEN_UP"
+    used, free, whole = (max(q[0] for q in looks), min(q[1] for q in looks), looks[-1][2]) if looks else (None, None, None)
+    rec.update(status=status, why=why, memory_most_mib=used, memory_free_mib=free, memory_total_mib=whole)
+    this.update(ended=s3.now(), seconds=round(time.monotonic() - t0, 1), status=status, why=why)
+    s3.write(f, rec)
+    s3.write(d / "end.json", dict(status=status, time=s3.now(), job=os.environ.get("SLURM_JOB_ID")))
+    tidy_up()
+    print(f"[{s3.now()}] {FIT}: {status} {why}", flush=True)
+    return status
+
+
+def fit(k):
+    """The trial itself, in a process of its own: the bed is made and started as its run will be, goes some hundred steps, and stops.  All its files lie in a folder of its own, which the lane throws
+    away.  No state is written: where the engine would write one, all arrays pass once through the memory of the card as they do then, and that is all.  What it found it prints in one line."""
+    if s3.of_another_plan():
+        print(s3.of_another_plan())
+        return 2
+    p, own, clock = s3.plan(), s3.OUT / FIT / str(k), []
+    spec, asked = tried_on(p), s3.read(s3.OUT / f"{FIT}.json")["room"]
+    eng = engine_for(p, spec)
+    frame0 = eng.Engine.frame
+
+    def frame(self):
+        out = frame0(self)
+        clock.append((self.steps, time.monotonic()))
+        return out
+    eng.Engine.frame, eng.RunFiles.state = frame, lambda self, sim, *a, **b: sim.state()
+    try:
+        got, room = go(eng, p, spec, make_bed(eng, p, spec, own), own / "beds", FIT, asked, None, max_frames=p[FIT]["steps"] // 20)
+    except eng.EngineStop as stop:                                                   # before the first step: refused, or too few colours
+        print(stop)
+        return stop.exit_code
+    if got["exit_code"]:
+        print(got["status"])
+        return got["exit_code"]
+    (n0, t0), (n1, t1) = clock[len(clock) // 2 - 1], clock[-1]                        # the second half: the first frames wait for the compiler
+    print("FIT " + json.dumps(dict(steps=n1, ms=1e3 * (t1 - t0) / (n1 - n0), **room)), flush=True)
+    return 0
+
+
+def fit_words(p, rec, k=0, how="NEW"):
+    """The trial in words, for the top of the screen: one line; four where the author has something to decide, the last of them the program's own words for the session.  rec: what it wrote down; k,
+    how: its newest attempt and how that one stands."""
+    c, bed, rec, times = tried_on(p)["cells"], named(p[FIT]["run"]), rec or {}, {1: "한", 2: "두", 3: "세"}[p[FIT]["again"] + 1]
+    says, why, gib = rec.get("status"), rec.get("why") or "까닭 모름", lambda k: f"{rec[k] / 1024:.1f}"
+    seen = rec.get("memory_most_mib") is not None
+    if says == "FITS":
+        words = f"{c} 칸 시험: ✅ 카드에 들어간다"
+        if "hours" not in rec:                                                       # its numbers are still on their way to this machine
+            return words
+        words += f" — 메모리 {gib('memory_most_mib')} / {gib('memory_total_mib')} GiB (남은 것 {gib('memory_free_mib')})" if seen else " — 카드 메모리는 읽지 못함"
+        return words + f" · 걸음마다 {rec['ms']:.0f} ms → {c} 칸 한 런 약 {rec['hours']:.0f} 시간 [이른 어림: 알갱이가 닿을수록 걸음이 느려져 {p[FIT]['slower']:g} 배로 셈]"
+    if says == "NO_ROOM":
+        others = " · ".join(str(q) for q in p["walk"]["grids"] if not q == c)
+        if "NO_ROOM_ON_THE_CARD" in why:                                             # refused before anything lay on the card
+            short = "시작하기 전에 셈한 메모리가 한도를 넘음"
+        else:
+            short = f"메모리를 {gib('memory_most_mib')} / {gib('memory_total_mib')} GiB 까지 쓰고 모자람" if seen else "메모리가 모자람"
+        return "\n".join([f"⛔ {c} 칸은 이 카드에 들어가지 않는다 (맨 앞 시험 · {short})",
+                          f"   정할 것 하나: {c} 칸 대신 {c - 1} 칸으로 돌릴까, 메모리가 더 큰 카드에서 {c} 칸을 돌릴까 → 이 네 줄을 세션에 붙여 준다",
+                          f"   {others} 칸 런은 그대로 돈다.  {c} 칸 둘 ({' / '.join(map(named, finest(p)))}) 은 멈춰 두었다: 정하지 않은 채 끝나면 답은 '보류' 다",
+                          f"   프로그램의 말: {why}"])
+    if says == "GIVEN_UP":
+        return f"⚠ {c} 칸 시험을 {times} 번 해도 끝내지 못했다 ({why}) — 계획은 그대로 간다.  {c} 칸이 카드에 들어가는지는 그 런의 차례에서 안다"
+    if how == "NEW":
+        return f"{c} 칸 시험: 아직 — 잡이 시작하면 맨 먼저 5 분쯤, 가장 큰 침대 ({bed}) 가 카드에 들어가는지 본다"
+    if how == "RUNNING":
+        return f"{c} 칸 시험: 도는 중 — 가장 큰 침대 ({bed}) 가 카드에 들어가는지 5 분쯤 본다"
+    return f"{c} 칸 시험: 끊김 ({k} 번째 · {'그 잡이 사라짐' if how == 'LOST' else why}) → 다시 한다 (모두 {times} 번까지)"
+
+
+# --- what the lines look at -------------------------------------------------------------------------------------------------------------------------------------------------
+
 def told(got):
     """What the lines look at, from a reading."""
     whole = sum(got["loads"]["am"][BAND[0]:BAND[1]]) + sum(got["loads"]["se"][BAND[0]:BAND[1]])
@@ -655,7 +917,7 @@ def seen_so_far():
         rec = s3.read(f)
         got = s3.reading_of(rec["run"]) if rec["status"] == "DONE" else None
         out[rec["run"]] = dict(failed=rec["failed"], **({} if got is None else told(got)))
-    return out
+    return held_back(s3.plan(), out, fit_says())
 
 
 def tidy(p, spec, name, status):
@@ -746,7 +1008,9 @@ def status():
             quiet = s3.silent_for(s3.newest(rec["run"])[1])
             running[rec["run"]] = f"  {named(rec['run'])} — {words} · 이 런은 약 {hours:.1f} 시간 더" + (f"\n      ⚠ {quiet / 60:.0f} 분째 소식이 없다 — 그 잡이 큐에 없으면 다른 카드가 이어받는다" if quiet > p["pace"]["lost_s"] else "")
             left.append(hours)
-    print("\n".join(["도는 것", *running.values()]) if running else "도는 것: 없음")
+    k, how = s3.stands(p, FIT, None)
+    print(fit_words(p, fit_says() or fit_rec(p), k, how))
+    print("\n".join(["도는 것", *running.values()]) if running else "도는 것: " + ("맨 앞의 시험뿐" if how == "RUNNING" else "없음"))
     got = [(q["run"], s3.reading_of(q["run"])) for q in p["walk"]["runs"] if "share" in seen.get(q["run"], {})]
     print("읽은 것 — 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 몫" + ("" if got else ": 아직 없음"))
     for run, q in got:
@@ -819,7 +1083,7 @@ def pack(target, partial=False):
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-MINE = (named, walk, press, more_room, tidy, seen_so_far, meaning, status, pack)
+MINE = (named, walk, pick, take, attempt, press, more_room, tidy, seen_so_far, meaning, status, pack)
 
 
 def take_over(run):
@@ -836,4 +1100,6 @@ def main(run, argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["word"]:
         return word(" ".join(argv[1:]))
+    if argv[:1] == [FIT]:
+        return fit(argv[1])
     return s3.main(argv)

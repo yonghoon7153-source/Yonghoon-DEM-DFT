@@ -10,6 +10,7 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU; no registered 
   Room        what a bed takes of the card; colours, lists and layers for every start; what the engine says when it needs more
   Press       what the engine is asked for in every run (a stand-in that only listens): lid program, stop rule, room, lost points, friction, place in the grid
   Finish      the end of press(): a run whose lid stands still already, made up from known strains, is read, or is not
+  Fit         the trial before the plan (does the finest grid fit on the card?), its process a stand-in: it fits, it does not, it breaks, hangs, is cut or lost; what the screen says
   Judge       made-up returns of the real plan: every ending, foreign, changed and incomplete returns refused
   Lanes       jobs that work in one folder, with a stand-in for the engine: every run once, cut and gone on, a run that breaks down is not done again, what is packed, the screen
   Blocks      the finished block is what the generator makes and keeps the rules; its code is that of the commit it names; documents name it
@@ -43,6 +44,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import types
 import unittest
@@ -160,6 +162,20 @@ class Plan(Temp):
         self.assertIn("8 칸 둘 → 12 칸 둘 → 8 칸의 나머지 → 14 칸 s202 → 12 칸 되풀이 → 14 칸 s101", text)
         self.assertEqual(sum(int(m) for m in re.findall(r"(?m)^\| [^|]+ \| (\d) \| ", text.split("## 2. ")[1].split("## ")[0])), 14)
         self.assertEqual([sum(q["cells"] == c for q in p["walk"]["runs"]) for c in (8, 12, 14)], [9, 3, 2])
+
+    def test_the_trial_before_the_plan(self):
+        """The bed of s202 on 14 cells is tried on first, for some five minutes.  It is none of the fourteen runs and changes nothing about their order; the text says the same."""
+        with filled():
+            p = mk.plan()
+        self.assertEqual(p["fit"], dict(run="s202_c14", steps=400, again=2, most_s=1800, slower=1.46))
+        spec = next(q for q in p["walk"]["runs"] if q["run"] == p["fit"]["run"])
+        self.assertEqual((spec["cells"], rn.finest(p)), (max(p["walk"]["grids"]), ["s202_c14", "s101_c14"]))
+        took = p["fit"]["steps"] * p["beds"][rn.key(spec)]["ms"] / p["fit"]["slower"] / 1e3                  # at the speed of the first steps
+        self.assertAlmostEqual(took, 141, delta=1)
+        self.assertLess(took + 25 + 120, 5 * 60)                                                              # the bed takes 22 s on this machine; two minutes for the compiler
+        text = text_of("registration_draft.md")
+        for words in ("계획보다 먼저 s202 의 14 칸 침대를 400 걸음 (5 분쯤) 돌려", "8 · 12 칸 런은 끝까지 돌고 14 칸 둘은 멈춰 둔다", "읽는 값이 아니다", "맨 앞의 시험에서 5 분 만에 안다"):
+            self.assertIn(words, text)
 
     def test_beds_are_those_of_wave_1h(self):
         """The pins of the packings, the box and the old line stand in its registration."""
@@ -517,6 +533,26 @@ class Weigh(unittest.TestCase):
         w = self.ending(failed=["s202_c8_mu00", "s202_c8_am025", "s202_c8_slow"])                               # the arms decide nothing about the grid
         self.assertEqual(w["ending"], "EIGHT")
         self.assertEqual(sum("읽지 못했다" in q for q in w["beside"]), 3)
+
+    def test_a_grid_that_has_no_room(self):
+        """The trial says that 14 cells do not fit: their two runs are held back, all others may start; when those are read the answer is 'held back', whatever they say, with the one thing to
+        decide.  A trial that fits, or that was given up, holds nothing back."""
+        fine, none = ["s202_c14", "s101_c14"], dict(status="NO_ROOM")
+        w = rn.walk(self.p, rn.held_back(self.p, {}, none))
+        self.assertEqual(([q["run"] for q in w["runs"]], w["held"], w["ending"]), ([q for q in RUNS if q not in fine], fine, None))
+        w = rn.walk(self.p, rn.held_back(self.p, seen(without=fine), none))
+        self.assertEqual((w["runs"], w["held"], w["ending"], w["grid"], w["packings"]), ([], fine, "HOLD", None, None))
+        self.assertIn("카드에 들어가지 않아 멈춰 둔 런: s202 · 14 칸 / s101 · 14 칸", w["why"])
+        self.assertEqual(w["next"], ["단계 ⑤ 로 가지 않는다.  까닭을 먼저 본다", "정할 것: 14 칸 대신 13 칸으로 돌릴지, 메모리가 더 큰 카드에서 14 칸을 돌릴지"])
+        for much in (dict(s202_c8=0.947, s202_c12=0.947, s101_c8=0.936, s101_c12=0.936), dict(s202_c8=0.80)):  # alike on 8 and 12 cells, or not: never 'enough'
+            self.assertEqual(rn.walk(self.p, rn.held_back(self.p, seen(change=much, without=fine), none))["ending"], "HOLD")
+        w = rn.walk(self.p, rn.held_back(self.p, seen(without=fine, failed=["s202_c12"]), none))
+        self.assertEqual((w["ending"], w["broke"], w["held"]), ("HOLD", ["s202_c12"], fine))
+        for fit in (None, dict(status="FITS"), dict(status="GIVEN_UP")):
+            w = rn.walk(self.p, rn.held_back(self.p, seen(without=fine), fit))
+            self.assertEqual(([q["run"] for q in w["runs"]], w["held"], w["ending"]), (fine, [], None))
+        self.assertEqual(rn.walk(self.p, rn.held_back(self.p, seen(), dict(status="FITS")))["ending"], "EIGHT")
+        self.assertNotIn("정할 것", " ".join(rn.walk(self.p, seen(failed=["s202_c14"]))["next"]))                # broke down for another reason: another question
 
     def test_the_order_of_the_endings(self):
         """Where two would do, the first of the list is said: held back, scatter, eight, twelve, grid."""
@@ -1093,7 +1129,8 @@ class FakeBed:
 class Press(Temp):
     """What a lane's child asks the engine for, with a stand-in that only listens."""
 
-    def asked(self, p, spec):
+    def asked(self, p, spec, trial=False):
+        """trial: not the run itself, but the trial of its bed (fit)."""
         class Stop(Exception):
             exit_code = 5
         heard, run = {}, self.d / f"run_{time.time_ns()}"
@@ -1101,13 +1138,17 @@ class Press(Temp):
         def run_bed(bed, folder, **k):
             heard.update(k, folder=folder, bed=bed)
             raise Stop("made up")
-        eng = types.SimpleNamespace(Engine=type("Engine", (), dict(frame=lambda self: {})), EngineStop=Stop, start=lambda *a: heard.update(start=a), run_bed=run_bed)
+        eng = types.SimpleNamespace(Engine=type("Engine", (), dict(frame=lambda self: {})), RunFiles=type("RunFiles", (), {}), EngineStop=Stop, start=lambda *a: heard.update(start=a), run_bed=run_bed)
         (run / "out/runs").mkdir(parents=True)
         (run / "plan.json").write_text(json.dumps(p))
-        with guest(run), mock.patch.object(s3, "engine", lambda: eng), mock.patch.object(rn, "make_bed", lambda e, q, s: types.SimpleNamespace(nz=300, spec=s)), mock.patch("sys.stdout", io.StringIO()), \
+        with guest(run), mock.patch.object(s3, "engine", lambda: eng), mock.patch.object(rn, "make_bed", lambda e, q, s, where=None: types.SimpleNamespace(nz=300, spec=s)), mock.patch("sys.stdout", io.StringIO()), \
                 mock.patch.object(s3, "arithmetic") as sums, mock.patch.object(s3, "count_lost") as lost, mock.patch.object(s3, "hold_until_still") as still:
-            s3.note(dict(s3.ledger(spec["run"]), spec=spec))
-            self.assertEqual(rn.press(spec["run"]), 5)
+            if trial:
+                s3.write(s3.OUT / "fit.json", dict(status="RUNNING", room={}))
+                self.assertEqual(rn.fit("1"), 5)
+            else:
+                s3.note(dict(s3.ledger(spec["run"]), spec=spec))
+                self.assertEqual(rn.press(spec["run"]), 5)
             self.assertEqual(sums.call_args.args, (eng,))
             return heard, lost.call_args, still.call_args
 
@@ -1125,6 +1166,18 @@ class Press(Temp):
             self.assertEqual(still.args[1:], (dict(steps={8: 8260, 12: 12380, 14: 14440}[c], pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), 20))
             self.assertEqual(lost.args[1], 0.03)
 
+    def test_the_trial_starts_as_its_run(self):
+        """Of the engine the trial asks for what the run s202_c14 asks for when it begins: bed, room, lid program, rule, arithmetic; it differs in its name, its folder and its few frames alone."""
+        with filled():
+            p = json.loads(json.dumps(mk.plan()))
+        spec = next(q for q in p["walk"]["runs"] if q["run"] == "s202_c14")
+        (run, lost, still), (trial, lost_too, still_too) = self.asked(p, spec), self.asked(p, spec, trial=True)
+        self.assertEqual((trial.pop("max_frames"), run.pop("name"), trial.pop("name")), (20, "s202_c14", "fit"))
+        self.assertEqual((run.pop("folder").parts[-2:], trial.pop("folder").parts[-4:]), (("out", "beds"), ("out", "fit", "1", "beds")))
+        self.assertEqual(run, trial)
+        self.assertEqual((lost.args[1:], still.args[1:]), (lost_too.args[1:], still_too.args[1:]))
+        self.assertIsNone(trial["resume"])
+
     def test_every_bed(self):
         """Friction and yield that go into the bed of every run, and where it stands in the grid; the surface points of two places are never mixed up."""
         made, kept = [], []
@@ -1136,7 +1189,7 @@ class Press(Temp):
         eng = types.SimpleNamespace(bed_from_packing=bed_from_packing, material_am=lambda: "AM", material_se=lambda sigma_y_gpa: ("SE", sigma_y_gpa))
         with filled():
             p = json.loads(json.dumps(mk.plan()))
-        with mock.patch.object(rn, "kept_marks", lambda bed, name: kept.append(name) or bed):
+        with mock.patch.object(rn, "kept_marks", lambda bed, name, where: kept.append(name) or bed):
             beds = {q["run"]: (q, rn.make_bed(eng, p, q)) for q in p["walk"]["runs"]}
         for (run, (q, bed)), k in zip(beds.items(), made):
             am = 0.25 if run == "s202_c8_am025" else 0.5
@@ -1185,7 +1238,7 @@ class Finish(Temp):
         report = dict(ended="hold", steps_load=0, steps_hold=400, still=dict(met=True), slowed=None, early=0, start_porosity_pct=60.0)
         (beds / "s202_c8.json").write_text(json.dumps(dict(bed=dict(pack_sha256="0" * 64), bed_sha256="b", points=12000, surface_points=5, parts=[dict(schedule=report, frames="s202_c8.part1.frames.jsonl", used_to_step=400, settings=dict(code_sha256="c", transfer="double"), fast_math=False)])))
         with guest(run), mock.patch.object(s3, "engine", lambda: types.SimpleNamespace(Engine=type("Engine", (), dict(frame=lambda self: {})), RunFiles=type("RunFiles", (), dict(begin=lambda *a: None)), start=None, LidSchedule=object)), \
-                mock.patch.object(rn, "make_bed", lambda e, q, s: bed), mock.patch("sys.stdout", io.StringIO()) as said:
+                mock.patch.object(rn, "make_bed", lambda e, q, s, where=None: bed), mock.patch("sys.stdout", io.StringIO()) as said:
             s3.note(dict(s3.ledger("s202_c8"), spec=p["walk"]["runs"][0]))
             before = signal.getsignal(signal.SIGTERM)
             try:
@@ -1222,6 +1275,351 @@ class Finish(Temp):
             self.assertRegex(rn.reason(dict(status="FAILED", why=said)), f"^{words}: ")
         self.assertEqual(self.finished(by=0.991)[1], 0)
         self.assertIn('status = "FAILED" if code in (3, 5, NOT_STILL) else "CRASHED"', Path(s3.__file__).read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The trial before the plan
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+OUT_OF_MEMORY = "[cuda_driver.h:operator()@92] CUDA Error CUDA_ERROR_OUT_OF_MEMORY: out of memory while calling mem_alloc (cuMemAlloc_v2)"
+BY_THE_RULE = "NO_ROOM_ON_THE_CARD: s202 · 14 칸: colours [3, 7], lists 0.15, 269 layers need 22.9 GB, 22 are allowed"
+
+
+def stand_in_fit(k):
+    """What fit() does, without an engine.  How the first, second .. attempt goes stands in answers.json (fit: list of words, the last one for all further; fit_s: how long it takes).  On purpose it
+    leaves a state under the name of the run, in the folder of the trial."""
+    came = []
+    signal.signal(signal.SIGTERM, lambda n, _: came.append(n))
+    how, rec, own = json.loads(Path("answers.json").read_text()), json.loads(Path("out/fit.json").read_text()), Path("out/fit") / k / "beds"
+    with open("fitted.txt", "a") as fh:
+        fh.write(f"{k} {os.environ.get('SLURM_JOB_ID')} {json.dumps(rec['room'])}\n")
+    own.mkdir(parents=True, exist_ok=True)
+    (own / "s202_c14.part1.state_step_400.npz").write_text("of the trial")
+    what, t0 = how["fit"][min(int(k), len(how["fit"])) - 1], time.monotonic()
+    while time.monotonic() - t0 < (600 if what == "hangs" else how["fit_s"]):
+        if came:
+            return 143
+        time.sleep(0.01)
+    if what == "rule":
+        raise SystemExit(BY_THE_RULE)
+    if what == "memory":
+        raise RuntimeError(OUT_OF_MEMORY)
+    if what == "dies":                                                                                       # the driver takes the whole process with it, after some pages of its own
+        print(OUT_OF_MEMORY + "\n" + "* Taichi Core - Stack Traceback *\n" * 400, flush=True)
+        os.abort()
+    if what == "breaks":
+        raise RuntimeError("made up: unspecified launch failure")                                            # a traceback shows this line, with the words: out of memory
+    if what == "host":
+        raise MemoryError("Unable to allocate 2.31 GiB for an array with shape (69020179, 3, 3) and data type float32")
+    if what == "colours always" or what == "colours" and not rec["room"]:
+        print("COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7")
+        return 4
+    print("FIT " + json.dumps(dict(steps=400, ms=353.0, colours=[3, 7], list_fraction=0.15, layers=269)), flush=True)
+    if what == "dies at the door":
+        os.abort()
+    return 0
+
+
+class Fit(Temp):
+    """One attempt at the trial as a lane makes it (try_it), with a stand-in for its process; who makes it and when; what follows from it."""
+
+    def setUp(self):
+        super().setUp()
+        with filled():
+            self.p = json.loads(json.dumps(mk.plan()))
+        self.p["pace"] = dict(beat_s=0.05, poll_s=0.1, lost_s=3.0)
+        self.run_ = self.d / "run"
+        self.run_.mkdir()
+        (self.run_ / "plan.json").write_text(json.dumps(self.p))
+        source = Path(__file__).read_text(encoding="utf-8")
+        body = source[source.index("def stand_in_fit(k):"):source.index("class Fit(Temp):")]
+        (self.run_ / "s3_run.py").write_text(f"import json, os, signal, sys, time\nfrom pathlib import Path\nOUT_OF_MEMORY = {OUT_OF_MEMORY!r}\nBY_THE_RULE = {BY_THE_RULE!r}\n{body}\nassert sys.argv[1] == 'fit'\nsys.exit(stand_in_fit(sys.argv[2]))\n", encoding="utf-8")
+        g = guest(self.run_)
+        g.__enter__()
+        self.addCleanup(g.__exit__, None, None, None)
+        for name, value in (("LOOK_S", 0.02), ("card_now", lambda arch: None)):
+            q = mock.patch.object(rn, name, value)
+            q.start()
+            self.addCleanup(q.stop)
+        self.spec = dict(next(q for q in self.p["walk"]["runs"] if q["run"] == "s202_c14"), run="fit")
+
+    def attempt(self, *how, k=1, fit_s=0.0, came=None, child=None, **more):
+        """How the lane's k-th attempt ends."""
+        (self.run_ / "answers.json").write_text(json.dumps(dict(fit=list(how), fit_s=fit_s)))
+        d = s3.CLAIMS / f"fit.{k}"
+        d.mkdir(parents=True, exist_ok=True)
+        with mock.patch("sys.stdout", io.StringIO()):
+            return s3.attempt(dict(self.p, fit=dict(self.p["fit"], **more)), self.spec, k, d, [] if came is None else came, [None] if child is None else child)
+
+    def rec(self):
+        return json.loads((s3.OUT / "fit.json").read_text())
+
+    def end(self, k=1):
+        return json.loads((s3.CLAIMS / f"fit.{k}/end.json").read_text())["status"]
+
+    def fitted(self):
+        f = self.run_ / "fitted.txt"
+        return f.read_text().splitlines() if f.is_file() else []
+
+    def left(self):
+        """Files that a run or the judge could take for something of a run."""
+        return sorted(str(q.relative_to(s3.OUT)) for folder in ("beds", "runs", "readings", "maps", "windows", "curves", "clock", "marks", "fit") for q in (s3.OUT / folder).rglob("*") if q.is_file())
+
+    def test_it_fits(self):
+        """What it writes down: the most and the least of the card's memory that were seen, the time of a step, the hours that follow; and nothing stays that could be taken for a run."""
+        looks = [(500, 23600, 24576), (20900, 3200, 24576), (23500, 600, 24576), (20800, 3300, 24576)]
+        with mock.patch.object(rn, "card_now", lambda arch, q=iter(looks): next(q, None)):
+            self.assertEqual(self.attempt("fits", fit_s=0.4), "FITS")
+        r = self.rec()
+        self.assertEqual((r["status"], r["run"], r["physics_result"], r["label"], r["plan_sha256"]), ("FITS", "s202_c14", False, self.p["label"], s3.sha256(s3.RUN / "plan.json")))
+        self.assertEqual((r["memory_most_mib"], r["memory_free_mib"], r["memory_total_mib"]), (23500, 600, 24576))
+        self.assertEqual((r["steps"], r["ms"], r["colours"], r["list_fraction"], r["layers"]), (400, 353.0, [3, 7], 0.15, 269))
+        q = self.p["beds"]["s202@14"]
+        self.assertAlmostEqual(r["hours"], (q["steps_load"] + q["steps_hold"]) * 0.353 * 1.46 / 3600, 2)
+        self.assertAlmostEqual(r["hours"], 24.8, delta=0.1)                                                   # at the speed that was expected: the hours of the table
+        self.assertEqual((self.end(), self.left(), rn.fit_says()["status"]), ("FITS", [], "FITS"))
+        self.assertEqual([q.name for q in (s3.OUT / "logs").iterdir()], ["fit.1.1.log"])
+        self.assertEqual([(q["claim"], q["status"], q["exit_codes"]) for q in r["attempts"]], [(1, "FITS", [0])])
+
+    def test_a_process_that_dies_on_its_way_out(self):
+        """What it had to find is found and said by then."""
+        self.assertEqual(self.attempt("dies at the door"), "FITS")
+        self.assertEqual((self.rec()["ms"], self.rec()["attempts"][0]["exit_codes"]), (353.0, [-6]))
+
+    def test_without_a_card_to_look_at(self):
+        self.assertEqual(self.attempt("fits", fit_s=0.1), "FITS")
+        self.assertEqual([self.rec()[q] for q in ("memory_most_mib", "memory_free_mib", "memory_total_mib")], [None] * 3)
+
+    def test_it_does_not_fit(self):
+        """The runner's own rule refuses, the engine says that the memory is not enough, or the driver takes the process with it: once is enough to know."""
+        for i, (how, words) in enumerate((("rule", BY_THE_RULE), ("memory", "CUDA_ERROR_OUT_OF_MEMORY"), ("dies", "CUDA_ERROR_OUT_OF_MEMORY"))):
+            with self.subTest(how):
+                shutil.rmtree(s3.OUT, ignore_errors=True)
+                self.assertEqual(self.attempt(how), "NO_ROOM")
+                self.assertEqual((self.rec()["status"], self.end(), self.left()), ("NO_ROOM", "NO_ROOM", []))
+                self.assertIn(words, self.rec()["why"])
+                self.assertLess(len(self.rec()["why"]), 260)
+                self.assertEqual(len(self.fitted()), i + 1)
+                self.assertEqual({k: q.get("held") for k, q in s3.seen_so_far().items()}, dict(s202_c14=True, s101_c14=True))
+
+    def test_what_says_that_the_card_is_full(self):
+        """Messages of the driver and of Taichi 1.7.3 as they stand in its library; those about the memory of the machine, and lines of a program, are none."""
+        for full, q in ((True, "[E 12/27/26 03:00:00.000 77] " + OUT_OF_MEMORY), (True, "RuntimeError: " + OUT_OF_MEMORY), (True, "[device_memory_pool.cpp:allocate_raw_memory@91] Device memory allocation (2484726444 B) failed."), (True, BY_THE_RULE),
+                        (True, "Out of CUDA pre-allocated memory. Consider using ti.init(device_memory_fraction=0.9)"), (True, "Failed to allocate memory for `runtime_get_memory_requirements`"), (False, "Virtual memory allocation (99 B) failed."), (False, "LLVM ERROR: out of memory"),
+                        (False, "MemoryError: Unable to allocate 2.31 GiB for an array"), (False, "std::bad_alloc"), (False, "CUDA Error CUDA_ERROR_LAUNCH_FAILED: launch failed while calling launch_kernel"), (False, "    raise SystemExit(NO_ROOM_ON_THE_CARD)"), (False, "COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7")):
+            self.assertEqual(bool(rn.NO_ROOM.search(f"room: colours [3, 7]\n{q}\nlast")), full, q)
+        said = re.search(r'raise SystemExit\(f"(\w+): ', Path(rn.__file__).read_text(encoding="utf-8").split("def room_for(")[1])[1]
+        self.assertTrue(rn.NO_ROOM.search(said))                                                              # what room_for says when nothing is to spare
+
+    def test_it_breaks(self):
+        """Another reason than the card: twice it may be done again; after the third time it is given up and holds nothing back."""
+        for k, status in ((1, "BROKEN"), (2, "BROKEN"), (3, "GIVEN_UP")):
+            self.assertEqual(self.attempt("breaks", k=k), status)
+            self.assertEqual((self.rec()["status"], self.end(k)), (status, status))
+            self.assertIn("unspecified launch failure", self.rec()["why"])
+        self.assertEqual(([q["claim"] for q in self.rec()["attempts"]], s3.seen_so_far(), self.left()), ([1, 2, 3], {}, []))
+        shutil.rmtree(s3.OUT)
+        self.assertEqual(self.attempt("host"), "BROKEN")                                                      # the memory of the machine, not that of the card
+
+    def test_it_asks_for_more_room(self):
+        """As a run would: the same again with more colours, in a new process; that is no attempt that broke.  Asked again and again: broken."""
+        self.assertEqual(self.attempt("colours"), "FITS")
+        self.assertEqual([q.split(" ", 2)[2] for q in self.fitted()], ["{}", '{"colours": [4, 9]}'])
+        self.assertEqual((sorted(q.name for q in (s3.OUT / "logs").iterdir()), self.rec()["attempts"][0]["exit_codes"]), (["fit.1.1.log", "fit.1.2.log"], [4, 0]))
+        self.assertEqual(self.attempt("colours always", k=2), "BROKEN")
+        self.assertEqual(len(self.fitted()), 2 + 8)
+        self.assertEqual(json.loads(self.fitted()[2].split(" ", 2)[2]), {})                                    # an attempt begins with the room of the plan, as a run does
+
+    def test_it_hangs(self):
+        t0 = time.monotonic()
+        self.assertEqual(self.attempt("hangs", most_s=0.5), "BROKEN")
+        self.assertLess(time.monotonic() - t0, 10)
+        self.assertIn("끝나지 않아 멈춤", self.rec()["why"])
+        self.assertEqual(self.left(), [])
+
+    def test_the_signal(self):
+        """Cut in the middle, or while its process is being made: that is no answer; the lane's child has ended."""
+        for early in (False, True):
+            with self.subTest(early):
+                shutil.rmtree(s3.OUT, ignore_errors=True)
+                came, child = [], [None]
+
+                def on_signal():
+                    came.append(15)
+                    if child[0] is not None:
+                        child[0].send_signal(signal.SIGTERM)
+                if early:
+                    came.append(15)
+                else:
+                    q = threading.Timer(0.5, on_signal)
+                    q.start()
+                    self.addCleanup(q.cancel)
+                self.assertEqual(self.attempt("hangs", came=came, child=child), "CUT")
+                self.assertEqual((self.end(), self.rec()["status"], child, self.left(), rn.fit_says()), ("CUT", "CUT", [None], [], None))
+        self.assertEqual(self.attempt("hangs", k=3, came=[15]), "GIVEN_UP")
+
+    def test_a_result_that_came_with_the_signal_counts(self):
+        with mock.patch.object(subprocess.Popen, "send_signal", lambda self, s: None):
+            self.assertEqual(self.attempt("fits", came=[15]), "FITS")
+        shutil.rmtree(s3.OUT)
+        with mock.patch.object(subprocess.Popen, "send_signal", lambda self, s: None):
+            self.assertEqual(self.attempt("memory", came=[15]), "NO_ROOM")
+
+    def test_another_lane_has_taken_it_over(self):
+        """This lane was taken for dead: its process ends, and it writes nothing over what the other one says."""
+        q = threading.Timer(0.5, lambda: (s3.CLAIMS / "fit.2").mkdir())
+        q.start()
+        self.addCleanup(q.cancel)
+        child = [None]
+        self.assertEqual(self.attempt("hangs", child=child), "TAKEN")
+        self.assertEqual((child, (s3.CLAIMS / "fit.1/end.json").exists(), self.rec()["status"], self.left()), ([None], False, "RUNNING", []))
+
+    def test_a_lane_that_was_taken_for_dead_writes_nothing(self):
+        """Its process ends by itself, but by then another lane has made the trial: what that one wrote stays."""
+        def other():                                                                                         # between two signs of life of this one
+            (s3.CLAIMS / "fit.2").mkdir()
+            s3.write(s3.OUT / "fit.json", dict(status="NO_ROOM", attempts=[]))
+        q = threading.Timer(0.3, other)
+        q.start()
+        self.addCleanup(q.cancel)
+        with mock.patch.dict(self.p["pace"], beat_s=60):
+            self.assertEqual(self.attempt("breaks", fit_s=0.8), "TAKEN")
+        self.assertEqual((self.rec()["status"], (s3.CLAIMS / "fit.1/end.json").exists(), self.left()), ("NO_ROOM", False, []))
+
+    def test_signs_of_life(self):
+        self.attempt("fits", fit_s=0.5)
+        self.assertTrue((s3.CLAIMS / "fit.1/beat").exists())
+
+    def first(self, ids=("1", "2"), job="1"):
+        with mock.patch.object(s3, "jobs_there", lambda: None if ids is None else set(ids)), mock.patch.dict(os.environ, SLURM_JOB_ID=job):
+            return rn.first_of_all(self.p, "1")
+
+    def test_who_makes_it(self):
+        """The first lane that comes; nobody beside it; after one that was cut, broke or was lost the next that comes, up to three in all; nobody once it is decided."""
+        got = self.first()
+        self.assertEqual((got[0], got[1], got[2], got[3], got[4]), ("TAKE", self.spec, 1, s3.CLAIMS / "fit.1", "NEW"))
+        self.assertEqual(json.loads((s3.CLAIMS / "fit.1/who.json").read_text())["job"], "1")
+        self.assertIsNone(self.first(job="2"))                                                                # it is being made
+        s3.write(s3.CLAIMS / "fit.1/end.json", dict(status="CUT"))
+        self.assertEqual(self.first(job="2")[2:], (2, s3.CLAIMS / "fit.2", "CUT"))
+        self.assertIsNone(self.first(ids=("1", "2", "3"), job="3"))
+        got = self.first(ids=("3",), job="3")                                                                 # job 2 is gone and left no word
+        self.assertEqual((got[2], got[4]), (3, "LOST"))
+        self.assertFalse((s3.OUT / "fit.json").exists())
+        s3.write(s3.OUT / "fit/3/beds/fit.json", {})
+        self.assertIsNone(self.first(ids=("4",), job="4"))                                                    # the third one too: given up, and written down
+        self.assertFalse((s3.OUT / "fit").exists())
+        self.assertEqual((self.rec()["status"], rn.fit_says()["status"]), ("GIVEN_UP", "GIVEN_UP"))
+        self.assertIn("사라", self.rec()["why"])
+        self.assertIsNone(self.first(ids=("5",), job="5"))
+        self.assertEqual(sorted(q.name for q in s3.CLAIMS.glob("fit.*")), ["fit.1", "fit.2", "fit.3"])
+
+    def test_once_for_the_whole_campaign(self):
+        """A job that comes back to a folder with an answer does not ask again; not even when the answer itself is late on a shared disk and only the end of the attempt can be seen."""
+        for status in ("FITS", "NO_ROOM", "GIVEN_UP"):
+            for late in (False, True):
+                shutil.rmtree(s3.OUT, ignore_errors=True)
+                s3.write(s3.CLAIMS / "fit.1/end.json", dict(status=status))
+                s3.write(s3.OUT / "fit.json", dict(status="RUNNING" if late else status, attempts=[]))
+                self.assertEqual((self.first(), rn.fit_says()["status"], len(list(s3.CLAIMS.glob("fit.*")))), (None, status, 1), (status, late))
+                self.assertEqual("s101_c14" in s3.seen_so_far(), status == "NO_ROOM")
+                with mock.patch.object(rn, "fit_says", lambda: None):                                         # it was decided between the two looks of this lane
+                    self.assertEqual((self.first(), len(list(s3.CLAIMS.glob("fit.*")))), (None, 1))
+
+    def test_runs_of_the_finest_grid_wait_for_it(self):
+        """Nobody begins one before the trial has said something; all other runs do not care."""
+        self.assertIsNone(s3.take("s202_c14", 1, "1"))
+        self.assertIsNone(s3.take("s101_c14", 1, "1"))
+        self.assertEqual(s3.take("s202_c12_xy", 1, "1"), s3.CLAIMS / "s202_c12_xy.1")
+        s3.write(s3.OUT / "fit.json", dict(status="BROKEN", attempts=[]))
+        self.assertIsNone(s3.take("s202_c14", 1, "1"))
+        for status, there in (("FITS", True), ("GIVEN_UP", True), ("NO_ROOM", False)):                          # no room: not even by a lane that had looked at the list a moment before
+            shutil.rmtree(s3.OUT)
+            s3.write(s3.OUT / "fit.json", dict(status=status, attempts=[]))
+            self.assertEqual((s3.take("s202_c14", 1, "1"), s3.take("s202_c14", 1, "2")), (s3.CLAIMS / "s202_c14.1" if there else None, None))
+            self.assertEqual(s3.take("s202_c8", 1, "1"), s3.CLAIMS / "s202_c8.1")
+
+    def test_what_a_lane_does_next(self):
+        """pick(): the trial; the plan while another lane is at it; and a word of its own when only runs of the finest grid are left and the trial is still going on."""
+        ids = lambda: {"1", "2"}
+        with mock.patch.object(s3, "jobs_there", ids), mock.patch.dict(os.environ, SLURM_JOB_ID="1"):
+            p = dict(self.p, disk_gb=0)
+            self.assertEqual([q for q in s3.pick(p, "1", {})][1]["run"], "fit")
+            with mock.patch.dict(os.environ, SLURM_JOB_ID="2"):
+                self.assertEqual(s3.pick(p, "2", {})[1]["run"], "s202_c8")
+                few = dict(p, walk=dict(p["walk"], runs=[q for q in p["walk"]["runs"] if q["cells"] == 14]))
+                self.assertEqual(s3.pick(few, "2", {}), ("WAIT", "14 칸 시험이 끝나기를 기다린다"))
+                s3.write(s3.OUT / "fit.json", dict(status="FITS", attempts=[]))
+                self.assertEqual(s3.pick(few, "2", {})[1]["run"], "s202_c14")
+
+    def test_what_the_screen_says(self):
+        """One line, at the top, for everything that can be; more only where the author has to decide."""
+        words = lambda rec, k=0, how="NEW": rn.fit_words(self.p, rec, k, how)
+        self.assertEqual(words(None), "14 칸 시험: 아직 — 잡이 시작하면 맨 먼저 5 분쯤, 가장 큰 침대 (s202 · 14 칸) 가 카드에 들어가는지 본다")
+        self.assertEqual(words(dict(status="RUNNING", attempts=[]), 1, "RUNNING"), "14 칸 시험: 도는 중 — 가장 큰 침대 (s202 · 14 칸) 가 카드에 들어가는지 5 분쯤 본다")
+        rec = dict(status="FITS", memory_most_mib=21094, memory_free_mib=3041, memory_total_mib=24576, ms=353.4, hours=24.83, attempts=[{}])
+        self.assertEqual(words(rec, 1, "FITS"), "14 칸 시험: ✅ 카드에 들어간다 — 메모리 20.6 / 24.0 GiB (남은 것 3.0) · 걸음마다 353 ms → 14 칸 한 런 약 25 시간 [이른 어림: 알갱이가 닿을수록 걸음이 느려져 1.46 배로 셈]")
+        self.assertIn("카드 메모리는 읽지 못함", words(dict(rec, memory_most_mib=None, memory_free_mib=None, memory_total_mib=None), 1, "FITS"))
+        full = dict(status="NO_ROOM", why="CUDA Error: out of memory", memory_most_mib=24500, memory_free_mib=20, memory_total_mib=24576, attempts=[{}])
+        self.assertEqual(words(full, 1, "NO_ROOM").splitlines(), [                                             # plain words first; those of the program last, for the session
+            "⛔ 14 칸은 이 카드에 들어가지 않는다 (맨 앞 시험 · 메모리를 23.9 / 24.0 GiB 까지 쓰고 모자람)", "   정할 것 하나: 14 칸 대신 13 칸으로 돌릴까, 메모리가 더 큰 카드에서 14 칸을 돌릴까 → 이 네 줄을 세션에 붙여 준다",
+            "   8 · 12 칸 런은 그대로 돈다.  14 칸 둘 (s202 · 14 칸 / s101 · 14 칸) 은 멈춰 두었다: 정하지 않은 채 끝나면 답은 '보류' 다", "   프로그램의 말: CUDA Error: out of memory"])
+        got = words(dict(full, why=BY_THE_RULE, memory_most_mib=3, memory_free_mib=24133), 1, "NO_ROOM").splitlines()
+        self.assertEqual((got[0], got[-1]), ("⛔ 14 칸은 이 카드에 들어가지 않는다 (맨 앞 시험 · 시작하기 전에 셈한 메모리가 한도를 넘음)", f"   프로그램의 말: {BY_THE_RULE}"))           # nothing lay on the card yet: what was seen of its memory says nothing
+        self.assertEqual(words(dict(full, memory_most_mib=None), 1, "NO_ROOM").splitlines()[0], "⛔ 14 칸은 이 카드에 들어가지 않는다 (맨 앞 시험 · 메모리가 모자람)")
+        self.assertIn("14 칸 시험: 끊김 (1 번째 · 신호를 받음) → 다시 한다 (모두 세 번까지)", words(dict(status="CUT", why="신호를 받음", attempts=[{}]), 1, "CUT"))
+        self.assertIn("14 칸 시험: 끊김 (2 번째 · 그 잡이 사라짐) → 다시 한다", words(dict(status="RUNNING", attempts=[{}, {}]), 2, "LOST"))
+        got = words(dict(status="GIVEN_UP", why="made up", attempts=[{}] * 3), 3, "GIVEN_UP")
+        self.assertEqual(got, "⚠ 14 칸 시험을 세 번 해도 끝내지 못했다 (made up) — 계획은 그대로 간다.  14 칸이 카드에 들어가는지는 그 런의 차례에서 안다")
+        for q in (words(None), words(rec, 1, "FITS"), got):
+            self.assertNotIn("\n", q)
+
+    def test_the_trial_itself(self):
+        """fit(), with a stand-in for the engine: the time of a step without the frames that wait for the compiler; all arrays once through the card, but no state on the disk; its files in its own folder."""
+        now, passed, folder = [100.0], [], s3.OUT / "fit/1"
+
+        class Engine:
+            steps = 0
+
+            def frame(self):
+                now[0] += 60.0 if self.steps == 20 else 11.0 if self.steps == 40 else 0.4 * 20                 # the first frames wait for the compiler
+                return {}
+
+        class RunFiles:
+            def state(self, *a, **k):
+                raise AssertionError("a state on the disk")
+
+        def run_bed(bed, beds, **k):
+            sim, files = eng.Engine(), eng.RunFiles()
+            for _ in range(k["max_frames"]):
+                sim.steps += 20
+                sim.frame()
+            files.state(types.SimpleNamespace(state=lambda: passed.append(1)), None, {}, "stopped_step_400")
+            beds.mkdir(parents=True)
+            (beds / "fit.json").write_text("{}")
+            return dict(exit_code=0, status="MAX_FRAMES", parts=[{}])
+        eng = types.SimpleNamespace(Engine=Engine, RunFiles=RunFiles, EngineStop=ZeroDivisionError, start=lambda *a: None, run_bed=run_bed)
+        s3.write(s3.OUT / "fit.json", dict(status="RUNNING", room={}, attempts=[]))
+        with mock.patch.object(s3, "engine", lambda: eng), mock.patch.object(s3, "arithmetic"), mock.patch.object(s3, "count_lost"), mock.patch.object(s3, "hold_until_still"), mock.patch("sys.stdout", io.StringIO()) as said, \
+                mock.patch.object(rn, "time", types.SimpleNamespace(monotonic=lambda: now[0], time=time.time, sleep=time.sleep)), \
+                mock.patch.object(rn, "make_bed", lambda e, p, q, where=None: self.assertEqual((q["run"], where), ("s202_c14", folder)) or types.SimpleNamespace(nz=269)):
+            self.assertEqual(rn.fit("1"), 0)
+        got = json.loads(re.search(r"(?m)^FIT (.*)$", said.getvalue())[1])
+        self.assertEqual((got["steps"], got["colours"], got["list_fraction"], got["layers"]), (400, [3, 7], 0.15, 269))
+        self.assertAlmostEqual(got["ms"], 400.0, 6)
+        self.assertEqual((passed, [str(q.relative_to(s3.OUT)) for q in s3.OUT.rglob("*") if q.is_file()]), ([1], ["fit.json", "fit/1/beds/fit.json"]))
+
+    def test_the_surface_points_of_the_trial_stay_with_it(self):
+        """The bed of the trial keeps its surface points in the folder of the trial; the run puts its own."""
+        heard = []
+        q = self.p["packs"]["s202"]
+        eng = types.SimpleNamespace(bed_from_packing=lambda **k: FakeBed(info=dict(pack_sha256=q["sha256"], n_am=q["n_am"], n_se=q["n_se"]), x=np.zeros((1, 3)), mx=np.array([[0.5, 0.6, 0.7]]), dx=1.0 / 280, area=1.0), material_am=lambda: "AM", material_se=lambda sigma_y_gpa: "SE")
+        spec = next(q for q in self.p["walk"]["runs"] if q["run"] == "s202_c14")
+        for where, name in ((s3.OUT / "fit/1", "out/fit/1/marks/s202_c14_0_0.npy"), (None, "out/marks/s202_c14_0_0.npy")):
+            before = set(self.run_.rglob("*.npy"))
+            rn.make_bed(eng, self.p, spec, *([where] if where else []))
+            heard += [str(f.relative_to(self.run_.resolve())) for f in set(self.run_.resolve().rglob("*.npy")) - {q.resolve() for q in before}]
+            self.assertEqual(heard[-1], name)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1296,14 +1694,21 @@ def made_up_files(p, spec, name, share, plan_sha256, arch="cuda", **k):
             f"out/maps/{name}.npz": raw, f"out/clock/{run}.1.json": dict(memory_used_mib=21000, steps=n, s_per_step=0.2, colours=[4, 9], list_fraction=0.2, layers=170), f"out/clock/{run}.now.json": dict(memory_used_mib=21000, step=1000, colours=[3, 7], layers=269)}
 
 
-def made_up_return(folder, change=lambda f: None, shares=None, off=None, grains=None, failed=(), without=(), solid=None, solid_off=None, **fill):
-    """A return of the real plan with made-up numbers (shares, off, solid, solid_off: as for seen).  change: last touch on the files before they are packed by the runner's own function."""
+def made_up_fit(p, plan_sha256, **k):
+    """What the trial before the plan writes down when 14 cells fit; k: what is different."""
+    return dict(dict(label=p["label"], physics_result=False, plan_sha256=plan_sha256, run=p["fit"]["run"], status="FITS", why="", room={}, memory_most_mib=21094, memory_free_mib=3041, memory_total_mib=24576, steps=400, ms=353.4, hours=24.83, colours=[3, 7], list_fraction=0.15, layers=269,
+                     attempts=[dict(claim=1, job="1", started="t", ended="t", seconds=290.0, status="FITS", why="", logs=["fit.1.1.log"], exit_codes=[0])]), **k)
+
+
+def made_up_return(folder, change=lambda f: None, shares=None, off=None, grains=None, failed=(), without=(), solid=None, solid_off=None, fit=None, **fill):
+    """A return of the real plan with made-up numbers (shares, off, solid, solid_off: as for seen).  fit: what is different about the trial before the plan.  change: last touch on the files before
+    they are packed by the runner's own function."""
     share, much = values_of(BASE, OFF, shares, off), values_of(SOLID, SOLID_OFF, solid, solid_off)
     with filled(**fill):
         p = json.loads(json.dumps(mk.plan()))
         plan_text = mk.plan_text(mk.plan())
     sha = hashlib.sha256(plan_text.encode()).hexdigest()
-    f = {"plan.json": plan_text, "out/plan.sha256": sha + "\n", "out/door.1.json": dict(ok=True, arch_wanted="cuda", versions=["3.10.20", "1.26.4", "1.7.3"], probe=dict(arch="cuda")), "jobs.txt": "1 1 t -\n"}
+    f = {"plan.json": plan_text, "out/plan.sha256": sha + "\n", "out/door.1.json": dict(ok=True, arch_wanted="cuda", versions=["3.10.20", "1.26.4", "1.7.3"], probe=dict(arch="cuda")), "jobs.txt": "1 1 t -\n", "out/fit.json": made_up_fit(p, sha, **(fit or {}))}
     for spec in p["walk"]["runs"]:
         run = spec["run"]
         if run in without:
@@ -1381,6 +1786,36 @@ class Judge(Temp):
             self.assertNotIn(words, text)
         r, text = self.judged(look=True, without=[q for q in RUNS if q != "s202_c12"])
         self.assertEqual(len(r.read), 1)
+
+    def test_without_room_for_the_finest_grid(self):
+        """The trial said that 14 cells do not fit: twelve runs come home, the answer is 'held back' and names what has to be decided; the readings are there all the same."""
+        fine = ["s202_c14", "s101_c14"]
+        r, text = self.judged(without=fine, fit=dict(status="NO_ROOM", why="CUDA Error CUDA_ERROR_OUT_OF_MEMORY: out of memory", memory_most_mib=24500, memory_free_mib=20))
+        self.assertEqual((r.walk["ending"], len(r.read), r.walk["held"]), ("HOLD", 12, fine))
+        for words in ("## 보류", "- 카드에 들어가지 않아 멈춰 둔 런: s202 · 14 칸 / s101 · 14 칸", "- 정할 것: 14 칸 대신 13 칸으로 돌릴지, 메모리가 더 큰 카드에서 14 칸을 돌릴지", "⛔ 14 칸은 이 카드에 들어가지 않는다", "프로그램의 말: CUDA Error CUDA_ERROR_OUT_OF_MEMORY", "| s202 · 8 칸 | **0.9530** |"):
+            self.assertIn(words, text)
+        self.assertNotIn("세션에 붙여 준다", text)                                                             # that is for the screen
+        self.refused(lambda f: None, "NOT_FINISHED", "s202_c14, s101_c14", without=fine)                        # it fits, and yet they are not there
+        self.refused(lambda f: None, "NOT_FINISHED", "s202_c14, s101_c14", without=fine, fit=dict(status="GIVEN_UP", why="made up"))
+        self.refused(lambda f: None, "HELD_BACK_AND_YET_THERE", "s202_c14", fit=dict(status="NO_ROOM", why="made up"))
+
+    def test_the_trial_before_the_plan(self):
+        """It is told, and it is no reading; one of another plan, one that is not there or not decided is no part of a finished return."""
+        r, text = self.judged()
+        self.assertEqual((r.walk["ending"], len(r.read), r.fit["status"]), ("EIGHT", 14, "FITS"))
+        self.assertIn("14 칸 시험: ✅ 카드에 들어간다 — 메모리 20.6 / 24.0 GiB", text)
+        r, text = self.judged(fit=dict(status="GIVEN_UP", why="made up"))
+        self.assertEqual(r.walk["ending"], "EIGHT")
+        self.assertIn("⚠ 14 칸 시험을 세 번 해도 끝내지 못했다", text)
+        some = dict(only=["s202_c8"])
+        for k, v in (("plan_sha256", "0" * 64), ("label", "something else"), ("physics_result", True), ("run", "s202_c12")):
+            self.refused(lambda f: f["out/fit.json"].update({k: v}), "ANOTHER_TRIAL", **some)
+        self.refused(lambda f: f.pop("out/fit.json"), "MISSING", "out/fit.json", **some)
+        for status in ("RUNNING", "CUT", "BROKEN"):
+            self.refused(lambda f: f["out/fit.json"].update(status=status), "NOT_FINISHED", "trial", **some)
+        r, text = self.judged(look=True, without=RUNS[1:], fit=dict(status="CUT", why="cut"))
+        self.assertIsNone(r.walk["ending"])
+        self.assertIn("14 칸 시험: 끊김", text)
 
     def test_returns_of_something_else_are_refused(self):
         part = lambda f, name="s202_c12": f[f"out/beds/{name}.json"]["parts"][0]
@@ -1571,6 +2006,7 @@ class Judge(Temp):
         self.assertEqual((len(q["force_by_size_mpa"]), q["pairs"][0], sorted(q["map"]), len(q["loads"]["am_um3"]), len(q["loads"]["se"])), (16, [0, 1, 6.02, 0.02], ["am", "filled"], 20, 20))
         self.assertAlmostEqual(q["am_volume_share"], 2 / 3, 9)
         self.assertIn("8 칸으로 됨", (self.d / "kept/judge_stage4.md").read_text())
+        self.assertEqual((j["fit"]["status"], j["fit"]["ms"]), ("FITS", 353.4))
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1644,7 +2080,7 @@ class Lanes(Temp):
         (folder / "code/scripts").symlink_to(HERE)
         a = "sys.exit(suyoung_3d_stage4_run.main(HERE))"
         self.assertEqual(mk.LAUNCHER.count(a), 1)
-        (folder / "s3_run.py").write_text(mk.LAUNCHER.replace(a, "import test_suyoung_3d_stage4 as t\nr = suyoung_3d_stage4_run\nr.MINE = tuple(t.stand_in_press if f is r.press else f for f in r.MINE)\nr.s3.door = lambda p, name: []\n" + a), encoding="utf-8")
+        (folder / "s3_run.py").write_text(mk.LAUNCHER.replace(a, "import test_suyoung_3d_stage4 as t\nr = suyoung_3d_stage4_run\nr.MINE = tuple(t.stand_in_press if f is r.press else f for f in r.MINE)\nr.fit, r.LOOK_S = t.stand_in_fit, 0.05\nr.s3.door = lambda p, name: []\n" + a), encoding="utf-8")
         with filled():
             p = mk.plan()
         p.update(arch="cpu", disk_gb=0, pace=dict(beat_s=0.1, poll_s=0.2, lost_s=3.0), label=p["label"] + " / MADE_UP")
@@ -1657,7 +2093,7 @@ class Lanes(Temp):
         (folder / "bin/squeue").chmod(0o755)
 
     def answers(self, folder=None, **k):
-        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(seconds=0.05, breaks=[], crowded=[], unread=[]), **k)))
+        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(seconds=0.05, breaks=[], crowded=[], unread=[], fit=["fits"], fit_s=0.0), **k)))
 
     def start(self, words, job="1", folder=None):
         folder = folder or self.here
@@ -1679,6 +2115,20 @@ class Lanes(Temp):
     def pressed(self):
         return [q.split()[0] for q in (self.here / "pressed.txt").read_text().splitlines()]
 
+    def fitted(self, folder=None):
+        """(attempt, job) of every trial before the plan that was begun."""
+        f = (folder or self.here) / "fitted.txt"
+        return [tuple(q.split()[:2]) for q in f.read_text().splitlines()] if f.is_file() else []
+
+    def fit(self):
+        return json.loads((self.here / "out/fit.json").read_text())
+
+    def until(self, what, seconds=30.0):
+        t0 = time.monotonic()
+        while not what():
+            self.assertLess(time.monotonic() - t0, seconds)
+            time.sleep(0.02)
+
     def item(self, run):
         return json.loads((self.here / f"out/runs/{run}.json").read_text())
 
@@ -1695,9 +2145,11 @@ class Lanes(Temp):
         said = self.call("status")[1]
         for words in ("도는 것: 없음", "아직 없음", "다음: s202 · 8 칸 / s101 · 8 칸 / s202 · 12 칸 / s101 · 12 칸 / s202 · 8 칸 · x 로 반 칸 옮김", "= 카드 하나면 115 ", "읽은 런 0 개 / 14"):
             self.assertIn(words, said)
+        self.assertIn("\n14 칸 시험: 아직 — 잡이 시작하면 맨 먼저 5 분쯤", "\n" + said)
         self.answers(crowded=["s202_c14"])
         code, said = self.call("lane 1")
         self.assertEqual(code, 0, said)
+        self.assertLess(said.index("fit: attempt 1"), said.index("s202_c8: attempt 1"))                        # the trial before everything else
         self.assertEqual(self.pressed(), [q for run in RUNS for q in [run] * (2 if run == "s202_c14" else 1)])
         self.assertEqual((self.item("s202_c14")["room"], [q["exit_code"] for q in self.item("s202_c14")["attempts"]]), (dict(colours=[4, 9]), [4, 0]))          # more room was no failure
         code, said = self.call("over")
@@ -1708,8 +2160,9 @@ class Lanes(Temp):
         for words in ("s202 · 14 칸   AM 몫 0.947 (뚜껑 0.85 · 바닥 0.75) · 고체 몫 0.7996", "지금까지의 뜻: 8 칸으로 됨", "→ 단계 ⑤ 는 8 칸", "+ 전의 선", "더 시작할 런이 없다 → collect", "읽은 런 14 개 / 14"):
             self.assertIn(words, said)
         self.assertEqual(len(list((self.here / "out/beds").glob("*.npz"))), 14)                                # of every run the state at the end of its hold
+        self.assertTrue(said.startswith("14 칸 시험: ✅ 카드에 들어간다"), said)
         self.assertEqual(self.call("lane 1", job="2")[0], 0)                                                  # the next job of the line: nothing left
-        self.assertEqual(len(self.pressed()), 15)
+        self.assertEqual((len(self.pressed()), self.fitted()), (15, [("1", "1")]))
 
     def test_the_screen_after_the_first_four(self):
         """What is known so far, without an ending, and what comes next."""
@@ -1749,7 +2202,7 @@ class Lanes(Temp):
                 break
         self.assertGreater(i, 0)
         ends = [json.loads(f.read_text())["status"] for f in (self.here / "out/claims").glob("*/end.json")]
-        self.assertEqual(ends.count("DONE"), 14)
+        self.assertEqual((ends.count("DONE"), ends.count("FITS")), (14, 1))
         self.assertIn("CUT", ends)
         r, _ = self.judged()
         whole = self.d / "whole"
@@ -1787,6 +2240,100 @@ class Lanes(Temp):
         self.prepare(other, unread=["s101_c12"])
         self.assertEqual(self.call("lane 1", folder=other)[0], 0)
         self.assertEqual(self.call("over", folder=other)[1].splitlines()[0], "보류")
+
+    def test_the_finest_grid_does_not_fit(self):
+        """The lane does not stop: the twelve runs on 8 and 12 cells are done, the two others are not begun; the screen says so at the top from the first minute; the answer is 'held back'; it can be
+        collected and judged.  A folder that has this answer already is not asked again."""
+        for how in ("rule", "memory", "dies"):
+            with self.subTest(how):
+                self.here = self.d / how
+                self.prepare(self.here, fit=[how], seconds=0.02)
+                (self.here / "queue.txt").write_text("1\n")
+                q = self.start("lane 1")
+                self.until(lambda: (self.here / "out/runs/s202_c8.json").exists())
+                said = self.call("status")[1]
+                self.assertTrue(said.startswith("⛔ 14 칸은 이 카드에 들어가지 않는다"), said)
+                self.assertIn("정할 것 하나: 14 칸 대신 13 칸으로 돌릴까, 메모리가 더 큰 카드에서 14 칸을 돌릴까", said)
+                self.assertNotIn("s101 · 14 칸", said.split("\n다음: ")[1].split("\n")[0])
+                code = q.communicate(timeout=300)[0]
+                self.assertEqual(q.returncode, 0, code)
+                self.assertEqual((self.pressed(), self.fitted()), ([q for q in RUNS if not q.endswith("c14")], [("1", "1")]))
+                self.assertEqual(sorted(f.name for f in (self.here / "out/runs").glob("*c14*")), [])
+                code, said = self.call("over")
+                self.assertEqual((code, said.splitlines()[0]), (0, "보류"))
+                said = self.call("status")[1]
+                for words in ("더 시작할 런이 없다 → collect", "카드에 들어가지 않아 멈춰 둔 런: s202 · 14 칸 / s101 · 14 칸", "읽은 런 12 개 / 14"):
+                    self.assertIn(words, said)
+                r, text = self.judged()
+                self.assertEqual((r.walk["ending"], len(r.read), r.fit["status"]), ("HOLD", 12, "NO_ROOM"))
+                self.assertEqual(self.call("lane 1", job="2")[0], 0)
+                self.assertEqual((len(self.pressed()), len(self.fitted())), (12, 1))
+
+    def test_a_trial_that_breaks(self):
+        """Another reason than the card: done again, twice at most; then it is reported and the plan goes on with the two runs on 14 cells in their place."""
+        self.answers(fit=["breaks", "fits"], seconds=0.02)
+        self.assertEqual(self.call("lane 1")[0], 0)
+        self.assertEqual((self.fitted(), self.fit()["status"], self.pressed()), ([("1", "1"), ("2", "1")], "FITS", RUNS))
+        self.here = self.d / "again"
+        self.prepare(self.here, fit=["breaks"], seconds=0.02)
+        code, said = self.call("lane 1")
+        self.assertEqual(code, 0, said)
+        self.assertEqual((self.fitted(), self.fit()["status"], self.pressed()), ([("1", "1"), ("2", "1"), ("3", "1")], "GIVEN_UP", RUNS))
+        said = self.call("status")[1]
+        self.assertTrue(said.startswith("⚠ 14 칸 시험을 세 번 해도 끝내지 못했다"), said)
+        self.assertIn("unspecified launch failure", said.splitlines()[0])
+        r, text = self.judged()
+        self.assertEqual((r.walk["ending"], len(r.read)), ("EIGHT", 14))
+
+    def test_a_job_that_is_cut_in_the_trial(self):
+        """The signal comes in the middle: nothing of it stays; the next job does it again and then the plan."""
+        self.answers(fit=["hangs", "fits"], seconds=0.02)
+        (self.here / "queue.txt").write_text("1\n2\n")
+        q = self.start("lane 1", job="1")
+        self.until(lambda: self.fitted())
+        self.assertIn("14 칸 시험: 도는 중", self.call("status")[1].splitlines()[0])
+        q.terminate()
+        said = q.communicate(timeout=60)[0]
+        self.assertEqual((q.returncode, self.fit()["status"], (self.here / "out/fit/1").exists()), (s3.CUT, "CUT", False), said)
+        self.assertFalse((self.here / "pressed.txt").exists())
+        self.assertIn("14 칸 시험: 끊김 (1 번째", self.call("status")[1].splitlines()[0])
+        self.assertEqual(self.call("over")[0], s3.LEFT)
+        self.assertEqual(self.call("lane 1", job="2")[0], 0)
+        self.assertEqual((self.fitted(), self.fit()["status"], self.pressed()), ([("1", "1"), ("2", "2")], "FITS", RUNS))
+
+    def test_a_machine_that_is_lost_in_the_trial(self):
+        """Every process of the job is gone and no word is left: the next job sees that it is no longer in the queue, does it again, and what lay there is taken for nothing."""
+        self.answers(fit=["hangs", "fits"], seconds=0.02)
+        (self.here / "queue.txt").write_text("1\n")
+        q = self.start("lane 1", job="1")
+        self.until(lambda: (self.here / "out/fit/1/beds/s202_c14.part1.state_step_400.npz").exists())
+        os.killpg(q.pid, signal.SIGKILL)
+        q.communicate()
+        (self.here / "queue.txt").write_text("2\n")
+        self.assertEqual(self.call("lane 1", job="2")[0], 0)
+        self.assertEqual((self.fitted(), self.fit()["status"], self.pressed()), ([("1", "1"), ("2", "2")], "FITS", RUNS))
+        self.assertEqual((self.item("s202_c14")["attempts"][0]["exit_code"], len(json.loads((self.here / "out/beds/s202_c14.json").read_text())["parts"])), (0, 1))          # from the beginning, in one part
+        self.assertFalse((self.here / "out/fit").exists())
+        self.assertEqual(self.judged()[0].walk["ending"], "EIGHT")
+
+    def test_two_lanes_and_one_trial(self):
+        """The first lane makes the trial, once; the other one goes on with the plan in the meantime and begins no run on 14 cells before it is over."""
+        self.answers(fit_s=6.0, seconds=0.02)
+        f = self.here / "plan.json"
+        p = json.loads(f.read_text())
+        p["walk"]["runs"] = [q for q in p["walk"]["runs"] if q["run"] in ("s202_c8", "s202_c14", "s101_c14")]
+        f.write_text(mk.plan_text(p), encoding="utf-8")
+        (self.here / "queue.txt").write_text("1\n2\n")
+        one = self.start("lane 1", job="1")
+        self.until(lambda: self.fitted())
+        two = self.start("lane 2", job="2")
+        self.until(lambda: "14 칸 시험이 끝나기를 기다린다" in self.call("status", job="3")[1])
+        self.assertEqual(self.pressed(), ["s202_c8"])
+        self.assertIsNone(one.poll())
+        for q in (one, two):
+            q.communicate(timeout=60)
+            self.assertEqual(q.returncode, 0)
+        self.assertEqual((self.fitted(), self.pressed()[0], sorted(self.pressed()[1:])), ([("1", "1")], "s202_c8", ["s101_c14", "s202_c14"]))
 
     def test_the_word_of_the_author(self):
         for said, code, words in (("0.392", 0, "✅ 항복 0.392 GPa (마찰 0.5) · 0.451 GPa (마찰 0)"), ("", 1, "적은 것이 없다"), ("0.39", 1, "이 블록의 값과 다르다"), ("3", 1, "다르다"), ("go", 1, "다르다")):
@@ -1874,6 +2421,7 @@ class Blocks(Temp):
         self.assertEqual(text.count('"s3_run.py", "press", run]'), 1)                                         # the name of the file that the block writes
         self.assertEqual(text.count('"s3_run.py", "probe", arch]'), 1)
         self.assertEqual(set(mk.files()), {"s4_tool.sh", "s4_job.sh", "s3_run.py", "plan.json"})
+        self.assertEqual([text.count(q) for q in ("got = pick(p, name, crashed)", "d = take(spec[\"run\"], k, lane)", "if attempt(p, spec, k, d, came, child) == \"CRASHED\":")], [1, 1, 1])      # where the trial before the plan comes in
         with guest(self.d):
             self.assertIs(s3.walk, rn.walk)
             self.assertEqual(s3.OUT, self.d.resolve() / "out")
@@ -1887,6 +2435,11 @@ class Blocks(Temp):
         self.assertIn(f"하루짜리 잡 { {5: '다섯', 6: '여섯', 7: '일곱'}[mk.LINKS[1]] }이 이어 걸린다", guide)
         for words in (f"bash ~/{mk.RUN_FOLDER}/s4_tool.sh start <항복>\n", f"watch -n 60 bash ~/{mk.RUN_FOLDER}/s4_tool.sh status\n", f"bash ~/{mk.RUN_FOLDER}/s4_tool.sh collect\n", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
             self.assertIn(words, guide)
+        p = mk.plan()
+        rec = dict(memory_most_mib=21094, memory_free_mib=3041, memory_total_mib=24576, ms=353.4, hours=24.83, why="made up", attempts=[{}] * 3)
+        for how, until in (("FITS", " 카드에"), ("NO_ROOM", " (맨 앞 시험"), ("GIVEN_UP", " (made up"), ("CUT", " ("), ("RUNNING", " — ")):          # everything that the top of the screen can say is explained, by its first words
+            words = rn.fit_words(p, dict(rec, status=how), 3, how)
+            self.assertIn(f"`{words[:words.index(until)]}`", guide, how)
 
 
 class Cluster(t3.Cluster):
@@ -2379,7 +2932,12 @@ class EndToEnd(Temp):
         self.assertEqual(sorted(q.rsplit(".", 1)[0] for q, v in ends.items() if v == "DONE"), sorted(back.read))    # every run done exactly once
         ref, compared = self.d / "in_one_go", []                                                              # what was cut or lost has the numbers of the same run in one go
         shutil.copytree(self.run_, ref, ignore=shutil.ignore_patterns("out", "logs", "ticache", "*.tgz"))
-        for run in sorted({q.rsplit(".", 1)[0] for q, v in ends.items() if v in ("CUT", "LOST")}, key=lambda q: (not q == "s202_c8_slow", q))[:4]:
+        said = self.c.tool("status").stdout
+        self.assertIn("\n14 칸 시험: ✅ 카드에 들어간다 — 카드 메모리는 읽지 못함", said)
+        self.assertEqual(sum(v == "FITS" for v in ends.values()), 1)
+        fits = json.loads((self.run_ / "out/fit.json").read_text())
+        self.assertEqual((fits["steps"], fits["layers"], (self.run_ / "out/fit").exists()), (mk.plan("wide")["fit"]["steps"], mk.plan("wide")["beds"]["s202@14"]["grid"][2], False))
+        for run in sorted({q.rsplit(".", 1)[0] for q, v in ends.items() if v in ("CUT", "LOST") and not q.startswith("fit.")}, key=lambda q: (not q == "s202_c8_slow", q))[:4]:
             with guest(ref):
                 s3.note(dict(s3.ledger(run), spec=self.item(run)["spec"], attempts=[{}], room=dict(list_fraction=2.0, colours=[4, 5])))
             q = subprocess.run([g2.SERVER_PYTHON, "-B", "s3_run.py", "press", run], cwd=ref, env=dict(self.c.env, TI_FAST_MATH="0", TI_SKIP_VERSION_CHECK="ON", TI_OFFLINE_CACHE_FILE_PATH=str(self.d / "cache")), capture_output=True, text=True, timeout=1800)
@@ -2396,9 +2954,35 @@ class EndToEnd(Temp):
             layers = [json.loads(f.read_text())["layers"] for f in sorted((self.run_ / "out/clock").glob(f"{run}.[0-9]*.json"))]
             compared.append(f"{run}: {len(a)} frames, {parts} parts here (layers of the grid {layers}) and 1 in one go: every number of every frame and of the reading the same")
         self.assertTrue(compared)
+        with guest(ref):                                                                                     # the trial once more by hand, with its files left there: it begins as the run of the plan did
+            s3.write(s3.OUT / "fit.json", dict(fits, status="RUNNING"))
+        q = subprocess.run([g2.SERVER_PYTHON, "-B", "s3_run.py", "fit", "9"], cwd=ref, env=dict(self.c.env, TI_FAST_MATH="0", TI_SKIP_VERSION_CHECK="ON", TI_OFFLINE_CACHE_FILE_PATH=str(self.d / "cache")), capture_output=True, text=True, timeout=1800)
+        self.assertEqual(q.returncode, 0, q.stdout[-800:] + q.stderr[-800:])
+        a = [{k: v for k, v in json.loads(q).items() if k not in OF_A_STEP} for q in (ref / "out/fit/9/beds/fit.part1.frames.jsonl").read_text().splitlines()]
+        with guest(self.run_):
+            b = [{k: v for k, v in q.items() if k not in OF_A_STEP} for q in s3.frames_of("s202_c14")[:len(a)]]
+        self.assertEqual((len(a), a), (fits["steps"] // 20, b))
+        self.assertEqual(list((ref / "out/fit").rglob("*.npz")), [])
+        compared.append(f"fit: its {len(a)} frames are the first {len(a)} of s202_c14, every number the same; no state on the disk")
         self.said.append("\n".join(compared))
         if KEEP:
             (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
+
+    def test_full(self):
+        """The rule of the runner finds no room for the finest grid: twelve runs are done all the same, the screen says at its top what has to be decided, the answer is 'held back'."""
+        self.paste("full")
+        self.say("start 0.6 2", self.c.tool("start 0.6 2"))
+        t0 = time.time()
+        while not (self.run_ / "out/runs/s202_c8.json").exists():
+            self.assertLess(time.time() - t0, 900, "\n".join(self.said))
+            time.sleep(0.5)
+        said = self.say("status    (when the trial is over)", self.c.tool("status")).stdout
+        self.assertIn("\n⛔ 14 칸은 이 카드에 들어가지 않는다", said)
+        self.assertIn("정할 것 하나", said)
+        self.c.wait(3600)
+        self.say("status", self.c.tool("status"))
+        back = self.finish("full", "HOLD", "카드에 들어가지 않아 멈춰 둔 런: s202 · 14 칸 / s101 · 14 칸", "정할 것: 14 칸 대신 13 칸으로 돌릴지")
+        self.assertEqual((sorted(back.read), back.fit["status"], len(back.fit["attempts"])), (sorted(q for q in RUNS if not q.endswith("c14")), "NO_ROOM", 1))
 
     def test_tight(self):
         """Lines that nothing meets, one card, and a run that breaks down: it is not done again, the rest goes on, the ending says so."""
@@ -2426,7 +3010,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Weigh", "Reading", "Room", "Press", "Finish", "Judge", "Blocks"]
+        argv += ["Plan", "Weigh", "Reading", "Room", "Press", "Finish", "Fit", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 

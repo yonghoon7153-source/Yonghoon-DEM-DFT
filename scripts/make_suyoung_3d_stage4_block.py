@@ -7,7 +7,7 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  Never submits anything.
     python3 scripts/make_suyoung_3d_stage4_block.py --from-stage3 J        the two yield values from judge_stage3.json (scripts/suyoung_3d_stage3_judge.py --save), into fill.json
     python3 scripts/make_suyoung_3d_stage4_block.py --commit C             the commit from which the cluster takes the code, into fill.json (its files must be those of this tree)
     python3 scripts/make_suyoung_3d_stage4_block.py --make-code-tgz P      the code as one tar file (for a machine that cannot read the repository)
-    python3 scripts/make_suyoung_3d_stage4_block.py --tiny KIND FOLDER     the same block with tiny beds on the processor (trial without a cluster; KIND: wide, tight)
+    python3 scripts/make_suyoung_3d_stage4_block.py --tiny KIND FOLDER     the same block with tiny beds on the processor (trial without a cluster; KIND: wide, tight, full)
 
 The registered numbers (docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md) stand here once: the runner reads them from plan.json, the judge compares what comes back with
 them.  Lid programs, stop rule, servo and the line for lost surface points are those of stage 3 as it was sealed on 2026-12-24 (its second variant, scripts/make_suyoung_3d_stage3_block.py),
@@ -68,6 +68,9 @@ ROOM = {8: dict(colours=[8, 18], list_fraction=0.35, lists_later=0.35, pool_gb=1
 LINES = dict(left_over=0.05, scatter=0.016, repeats_lost=2, old=dict(share=0.05, solid=0.01), friction=dict(share=0.05, solid=0.01), speed=dict(share=0.025, solid=0.005), se_part=0.10, few_grains=5, mean=0.05)
 GRIDS = [8, 12, 14]                                 # cells across an SE grain; the finest one only shows what is left over on the two others
 MS_8, SLOWER_TO_THE_END = 98.8, 1.46                # ms per step at 8 cells, measured over whole runs (block 2c); how much slower that is than the formula from its first steps
+# Before the plan begins the largest bed is tried on, for some five minutes: does it fit on the card?  run: whose bed; steps: so many of them (20 s for the bed, one to two minutes for the compiler,
+# 141 s for these steps); again: how often it is done once more when it broke for another reason than the card; most_s: a trial that takes longer is stopped; slower: of its time per step to that of a whole run
+FIT = dict(run="s202_c14", steps=400, again=2, most_s=1800, slower=SLOWER_TO_THE_END)
 POROSITY_AT_30_MPA, POROSITY_AT_THE_END, HOLD_STEPS_12 = 43.0, 20.0, 58_000                                                    # for the time table alone [estimates from a pilot bed, trial.md 3]
 
 
@@ -122,7 +125,7 @@ def plan(tiny=None):
     out = dict(label=LABEL, physics_result=False, stage=STAGE, arch="cuda", threads=None, versions=VERSIONS, memory_mib=MEMORY_MIB, disk_gb=30, code=dict(commit=f["commit"], files=code_files()), env=dict(TI_FAST_MATH="0"),
                engine=dict(of3["engine"]), pace=dict(of3["pace"]), state_every_steps=10000, target_gpa=of3["target_gpa"], damp_hold=of3["damp_hold"], lost_share=of3["lost_share"], servo_mean_frames=of3["servo_mean_frames"],
                lids={k: dict(of3["lids"][k]) for k in ("main", "half")}, lid_of=f"봉인한 단계 ③ · {of3['variant']}", hold_steps=of3["hold_most"] * 6 // 12,
-               still={str(c): dict(of3["still"], steps=same_time(of3["still"]["steps"], c)) for c in GRIDS}, read_if=dict(recount=0.001, inside=0.01), map_voxel_um=0.125, pairs_within=1.2, yield_gpa=yields, yield_from=f["from"], box=dict(BOX),
+               still={str(c): dict(of3["still"], steps=same_time(of3["still"]["steps"], c)) for c in GRIDS}, read_if=dict(recount=0.001, inside=0.01), map_voxel_um=0.125, pairs_within=1.2, yield_gpa=yields, yield_from=f["from"], fit=dict(FIT), box=dict(BOX),
                packs={k: dict(v) for k, v in PACKS.items()}, beds={f"{q}@{c}": bed_numbers(c) for q in PACKS for c in GRIDS}, walk=dict(tries=1, grids=list(GRIDS), runs=the_runs(yields), lines=json.loads(json.dumps(LINES))))
     return out if tiny is None else make_tiny(out, tiny)
 
@@ -142,7 +145,7 @@ TINY_BOX = dict(lx_um=2.5, ly_um=2.5, lz_um=3.0, d_am_um=1.2, d_se_um=1.0, am_wt
 
 def make_tiny(p, kind):
     """The same plan with tiny beds on one processor thread, for a trial without a cluster: '8 cells' are 3, '12' are 4, '14' are 5.  Its numbers mean nothing: one or two grains across, a fast lid
-    that stands still after 200 steps, wide windows.  kind 'wide': lines so wide that 8 cells will do; 'tight': lines that nothing meets."""
+    that stands still after 200 steps, wide windows.  kind 'wide': lines so wide that 8 cells will do; 'tight': lines that nothing meets; 'full': as wide, but the finest grid finds no room."""
     import suyoung_3d_am_benchmark as old
     packs, few = {}, {"8": 3, "12": 4, "14": 5}
     for k, seed in (("s101", 4), ("s202", 5)):                                                                   # (not every seed finds room for its grains)
@@ -156,8 +159,13 @@ def make_tiny(p, kind):
     p["beds"] = {f"{k}@{c}": dict(counted(TINY_BOX, packs[k]["seed"], n), colours=[1, 2], list_fraction=0.4, lists_later=0.4, pool_gb=22, um_per_step=0.018 * 0.2 / n / step_ratio(), porosity_at_slow_pct=60.0, porosity_end_pct=40.0, steps_load=3000,
                                   steps_half_more=1500, steps_hold=300, ms=12.0) for k in packs for c, n in few.items()}
     p["walk"]["runs"] = the_runs(p["yield_gpa"])
-    much, pair = (9.0 if kind == "wide" else 1e-6), ("share", "solid")
-    p["walk"]["lines"].update(left_over=much, scatter=much, se_part=99.0 if kind == "wide" else 0.10, mean=much, **{k: {q: much for q in pair} for k in ("old", "friction", "speed")})
+    p["fit"].update(steps=200, most_s=900)
+    if kind == "full":
+        for k in packs:
+            p["beds"][f"{k}@14"]["pool_gb"] = 1e-4
+    wide, pair = not kind == "tight", ("share", "solid")
+    much = 9.0 if wide else 1e-6
+    p["walk"]["lines"].update(left_over=much, scatter=much, se_part=99.0 if wide else 0.10, mean=much, **{k: {q: much for q in pair} for k in ("old", "friction", "speed")})
     return p
 
 
@@ -176,7 +184,7 @@ def plan_text(p):
 # The block
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-SAID = "충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도"
+SAID = "충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도 · 맨 먼저 5 분쯤 = 14 칸 침대가 카드에 들어가는지"
 LAUNCHER = '''"""Hands over to stage 4 (code/scripts/suyoung_3d_stage4_run.py).  The lanes are those of stage 3; they start their children by the name of this file."""
 from pathlib import Path
 import sys
