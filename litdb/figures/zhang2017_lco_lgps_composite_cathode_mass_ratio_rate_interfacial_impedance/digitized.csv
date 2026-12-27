@@ -1,0 +1,225 @@
+figure,panel,series,x_name,x,y_name,y,unit,note
+Fig. 8,a,A 50:50,j,13.7,Q,92.9,mAh/g,
+Fig. 8,a,A 50:50,j,27.4,Q,81.9,mAh/g,
+Fig. 8,a,A 50:50,j,68.5,Q,78.4,mAh/g,
+Fig. 8,a,A 50:50,j,137,Q,73.7,mAh/g,
+Fig. 8,a,A 50:50,j,274,Q,64.0,mAh/g,
+Fig. 8,a,A 50:50,j,685,Q,46.2,mAh/g,
+Fig. 8,a,A 50:50,j,1370,Q,17.1,mAh/g,
+Fig. 8,a,B 60:40,j,13.7,Q,98.4,mAh/g,
+Fig. 8,a,B 60:40,j,27.4,Q,88.2,mAh/g,
+Fig. 8,a,B 60:40,j,68.5,Q,83.2,mAh/g,
+Fig. 8,a,B 60:40,j,137,Q,76.3,mAh/g,
+Fig. 8,a,B 60:40,j,274,Q,66.8,mAh/g,
+Fig. 8,a,B 60:40,j,685,Q,51.1,mAh/g,
+Fig. 8,a,B 60:40,j,1370,Q,21.9,mAh/g,
+Fig. 8,a,C 70:30,j,13.7,Q,113.4,mAh/g,
+Fig. 8,a,C 70:30,j,27.4,Q,102.7,mAh/g,
+Fig. 8,a,C 70:30,j,68.5,Q,95.6,mAh/g,
+Fig. 8,a,C 70:30,j,137,Q,85.8,mAh/g,
+Fig. 8,a,C 70:30,j,274,Q,73.9,mAh/g,
+Fig. 8,a,C 70:30,j,685,Q,49.4,mAh/g,B 표식에 일부 가림
+Fig. 8,a,C 70:30,j,1370,Q,6.3,mAh/g,
+Fig. 8,a,D 80:20,j,13.7,Q,134.3,mAh/g,축 밖이라 Fig. 7 에서 읽음
+Fig. 8,a,D 80:20,j,27.4,Q,120.8,mAh/g,
+Fig. 8,a,D 80:20,j,68.5,Q,108.0,mAh/g,
+Fig. 8,a,D 80:20,j,137,Q,91.1,mAh/g,
+Fig. 8,a,D 80:20,j,274,Q,71.1,mAh/g,
+Fig. 8,a,D 80:20,j,685,Q,33.3,mAh/g,
+Fig. 8,a,D 80:20,j,1370,Q,1.6,mAh/g,
+Fig. 7,a,A 50:50,C_rate,0.1,Q_at_2.0V,93.0,mAh/g,
+Fig. 7,a,A 50:50,C_rate,0.2,Q_at_2.0V,81.7,mAh/g,
+Fig. 7,a,A 50:50,C_rate,0.5,Q_at_2.0V,78.3,mAh/g,
+Fig. 7,a,A 50:50,C_rate,1,Q_at_2.0V,73.6,mAh/g,
+Fig. 7,a,A 50:50,C_rate,2,Q_at_2.0V,63.9,mAh/g,
+Fig. 7,a,A 50:50,C_rate,5,Q_at_2.0V,45.9,mAh/g,
+Fig. 7,a,A 50:50,C_rate,10,Q_at_2.0V,16.8,mAh/g,
+Fig. 7,a,B 60:40,C_rate,0.1,Q_at_2.0V,98.2,mAh/g,
+Fig. 7,a,B 60:40,C_rate,0.2,Q_at_2.0V,88.0,mAh/g,
+Fig. 7,a,B 60:40,C_rate,0.5,Q_at_2.0V,83.0,mAh/g,
+Fig. 7,a,B 60:40,C_rate,1,Q_at_2.0V,76.2,mAh/g,
+Fig. 7,a,B 60:40,C_rate,2,Q_at_2.0V,66.5,mAh/g,
+Fig. 7,a,B 60:40,C_rate,5,Q_at_2.0V,50.8,mAh/g,
+Fig. 7,a,B 60:40,C_rate,10,Q_at_2.0V,21.8,mAh/g,
+Fig. 7,a,C 70:30,C_rate,0.1,Q_at_2.0V,113.4,mAh/g,
+Fig. 7,a,C 70:30,C_rate,0.2,Q_at_2.0V,102.6,mAh/g,
+Fig. 7,a,C 70:30,C_rate,0.5,Q_at_2.0V,95.6,mAh/g,
+Fig. 7,a,C 70:30,C_rate,1,Q_at_2.0V,85.6,mAh/g,
+Fig. 7,a,C 70:30,C_rate,2,Q_at_2.0V,73.9,mAh/g,
+Fig. 7,a,C 70:30,C_rate,5,Q_at_2.0V,49.3,mAh/g,
+Fig. 7,a,C 70:30,C_rate,10,Q_at_2.0V,6.1,mAh/g,
+Fig. 7,a,D 80:20,C_rate,0.1,Q_at_2.0V,134.3,mAh/g,
+Fig. 7,a,D 80:20,C_rate,0.2,Q_at_2.0V,120.7,mAh/g,
+Fig. 7,a,D 80:20,C_rate,0.5,Q_at_2.0V,107.9,mAh/g,
+Fig. 7,a,D 80:20,C_rate,1,Q_at_2.0V,91.1,mAh/g,
+Fig. 7,a,D 80:20,C_rate,2,Q_at_2.0V,71.0,mAh/g,
+Fig. 7,a,D 80:20,C_rate,5,Q_at_2.0V,33.0,mAh/g,
+Fig. 7,a,D 80:20,C_rate,10,Q_at_2.0V,1.6,mAh/g,
+Fig. 7,a,A 50:50,C_rate,2,V_first_point,3.35,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,A 50:50,C_rate,5,V_first_point,2.92,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,B 60:40,C_rate,2,V_first_point,3.31,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,B 60:40,C_rate,5,V_first_point,2.92,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,C 70:30,C_rate,2,V_first_point,3.22,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,C 70:30,C_rate,5,V_first_point,2.73,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,D 80:20,C_rate,2,V_first_point,3.14,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 7,a,D 80:20,C_rate,5,V_first_point,2.54,V vs In/InLi,곡선의 첫 점 (±0.02 V)
+Fig. 8,b,A 50:50,cell,A,d,53.2,nm,오차 막대 ±4.2 (원문 그림의 값)
+Fig. 8,b,B 60:40,cell,B,d,52.7,nm,오차 막대 ±4.9 (원문 그림의 값)
+Fig. 8,b,C 70:30,cell,C,d,62.3,nm,오차 막대 ±4.7 (원문 그림의 값)
+Fig. 8,b,D 80:20,cell,D,d,101.0,nm,오차 막대 ±7.9 (원문 그림의 값)
+Fig. 9,cap,A 50:50,cycle,1,capacity,83.4,mAh/g,
+Fig. 9,cap,A 50:50,cycle,2,capacity,75.8,mAh/g,
+Fig. 9,cap,A 50:50,cycle,5,capacity,71.3,mAh/g,
+Fig. 9,cap,A 50:50,cycle,10,capacity,65.7,mAh/g,
+Fig. 9,cap,A 50:50,cycle,20,capacity,56.6,mAh/g,
+Fig. 9,cap,A 50:50,cycle,30,capacity,50.7,mAh/g,
+Fig. 9,cap,A 50:50,cycle,50,capacity,44.2,mAh/g,
+Fig. 9,cap,A 50:50,cycle,70,capacity,40.3,mAh/g,
+Fig. 9,cap,A 50:50,cycle,90,capacity,38.6,mAh/g,
+Fig. 9,cap,A 50:50,cycle,99,capacity,37.5,mAh/g,
+Fig. 9,cap,B 60:40,cycle,1,capacity,131.6,mAh/g,
+Fig. 9,cap,B 60:40,cycle,2,capacity,121.7,mAh/g,
+Fig. 9,cap,B 60:40,cycle,5,capacity,115.5,mAh/g,
+Fig. 9,cap,B 60:40,cycle,10,capacity,111.3,mAh/g,
+Fig. 9,cap,B 60:40,cycle,20,capacity,109.3,mAh/g,
+Fig. 9,cap,B 60:40,cycle,50,capacity,108.8,mAh/g,
+Fig. 9,cap,B 60:40,cycle,70,capacity,106.5,mAh/g,
+Fig. 9,cap,B 60:40,cycle,90,capacity,104.8,mAh/g,
+Fig. 9,cap,B 60:40,cycle,99,capacity,104.0,mAh/g,
+Fig. 9,cap,C 70:30,cycle,1,capacity,135.8,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,2,capacity,125.5,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,5,capacity,120.6,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,10,capacity,116.1,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,30,capacity,114.4,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,50,capacity,113.3,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,70,capacity,111.6,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,90,capacity,108.2,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,C 70:30,cycle,99,capacity,106.5,mAh/g,B 에 가려 윗변으로 읽음
+Fig. 9,cap,D 80:20,cycle,1,capacity,152.2,mAh/g,
+Fig. 9,cap,D 80:20,cycle,2,capacity,139.8,mAh/g,
+Fig. 9,cap,D 80:20,cycle,5,capacity,133.9,mAh/g,
+Fig. 9,cap,D 80:20,cycle,10,capacity,126.8,mAh/g,
+Fig. 9,cap,D 80:20,cycle,20,capacity,117.2,mAh/g,
+Fig. 9,cap,D 80:20,cycle,30,capacity,110.2,mAh/g,
+Fig. 9,cap,D 80:20,cycle,50,capacity,98.6,mAh/g,
+Fig. 9,cap,D 80:20,cycle,70,capacity,89.9,mAh/g,
+Fig. 9,cap,D 80:20,cycle,90,capacity,85.1,mAh/g,
+Fig. 9,cap,D 80:20,cycle,99,capacity,82.8,mAh/g,
+Fig. 9,CE,A 50:50,cycle,2,CE,97.86,%,
+Fig. 9,CE,A 50:50,cycle,10,CE,98.9,%,
+Fig. 9,CE,A 50:50,cycle,50,CE,99.26,%,
+Fig. 9,CE,A 50:50,cycle,90,CE,99.38,%,
+Fig. 9,CE,B 60:40,cycle,2,CE,98.32,%,
+Fig. 9,CE,B 60:40,cycle,10,CE,99.6,%,
+Fig. 9,CE,B 60:40,cycle,50,CE,99.89,%,
+Fig. 9,CE,B 60:40,cycle,90,CE,99.95,%,
+Fig. 9,CE,C 70:30,cycle,3,CE,98.46,%,
+Fig. 9,CE,C 70:30,cycle,10,CE,99.36,%,
+Fig. 9,CE,C 70:30,cycle,50,CE,99.63,%,
+Fig. 9,CE,C 70:30,cycle,90,CE,99.74,%,
+Fig. 9,CE,D 80:20,cycle,2,CE,96.6,%,
+Fig. 9,CE,D 80:20,cycle,10,CE,97.65,%,
+Fig. 9,CE,D 80:20,cycle,50,CE,97.66,%,
+Fig. 9,CE,D 80:20,cycle,90,CE,98.05,%,
+Fig. 5,charge,R_HF,OCV,3.297,R_HF,16.9,ohm,
+Fig. 5,charge,R_HF,OCV,3.306,R_HF,17.5,ohm,
+Fig. 5,charge,R_HF,OCV,3.352,R_HF,17.7,ohm,
+Fig. 5,charge,R_HF,OCV,3.441,R_HF,18.1,ohm,
+Fig. 5,charge,R_HF,OCV,3.553,R_HF,18.2,ohm,
+Fig. 5,charge,R_HF,OCV,3.578,R_HF,18.5,ohm,
+Fig. 5,charge,R_MF,OCV,3.296,R_MF,20.2,ohm,
+Fig. 5,charge,R_MF,OCV,3.297,R_MF,21.6,ohm,
+Fig. 5,charge,R_MF,OCV,3.299,R_MF,22.1,ohm,
+Fig. 5,charge,R_MF,OCV,3.306,R_MF,22.6,ohm,
+Fig. 5,charge,R_MF,OCV,3.323,R_MF,23.1,ohm,
+Fig. 5,charge,R_MF,OCV,3.352,R_MF,23.8,ohm,
+Fig. 5,charge,R_MF,OCV,3.394,R_MF,25.4,ohm,R_LF 표식에 겹침
+Fig. 5,charge,R_MF,OCV,3.441,R_MF,28.0,ohm,
+Fig. 5,charge,R_MF,OCV,3.552,R_MF,35.0,ohm,
+Fig. 5,charge,R_MF,OCV,3.578,R_MF,41.9,ohm,
+Fig. 5,charge,R_LF,OCV,3.297,R_LF,26.2,ohm,
+Fig. 5,charge,R_LF,OCV,3.303,R_LF,25.4,ohm,
+Fig. 5,charge,R_LF,OCV,3.323,R_LF,25.0,ohm,
+Fig. 5,charge,R_LF,OCV,3.352,R_LF,25.2,ohm,
+Fig. 5,charge,R_LF,OCV,3.394,R_LF,25.4,ohm,
+Fig. 5,charge,R_LF,OCV,3.441,R_LF,26.7,ohm,
+Fig. 5,charge,R_LF,OCV,3.553,R_LF,27.5,ohm,
+Fig. 5,charge,R_LF,OCV,3.578,R_LF,28.3,ohm,
+Fig. 5,discharge,R_HF,OCV,3.461,R_HF,18.5,ohm,
+Fig. 5,discharge,R_HF,OCV,3.358,R_HF,18.5,ohm,
+Fig. 5,discharge,R_HF,OCV,3.294,R_HF,18.2,ohm,
+Fig. 5,discharge,R_HF,OCV,3.288,R_HF,20.8,ohm,
+Fig. 5,discharge,R_HF,OCV,3.266,R_HF,21.2,ohm,
+Fig. 5,discharge,R_MF,OCV,3.461,R_MF,45.1,ohm,
+Fig. 5,discharge,R_MF,OCV,3.41,R_MF,43.8,ohm,
+Fig. 5,discharge,R_MF,OCV,3.358,R_MF,43.5,ohm,
+Fig. 5,discharge,R_MF,OCV,3.32,R_MF,44.1,ohm,
+Fig. 5,discharge,R_MF,OCV,3.298,R_MF,44.3,ohm,
+Fig. 5,discharge,R_MF,OCV,3.296,R_MF,48.3,ohm,
+Fig. 5,discharge,R_MF,OCV,3.294,R_MF,52.2,ohm,
+Fig. 5,discharge,R_MF,OCV,3.289,R_MF,54.1,ohm,
+Fig. 5,discharge,R_MF,OCV,3.288,R_MF,57.0,ohm,
+Fig. 5,discharge,R_MF,OCV,3.266,R_MF,61.2,ohm,
+Fig. 5,discharge,R_LF,OCV,3.461,R_LF,33.5,ohm,
+Fig. 5,discharge,R_LF,OCV,3.41,R_LF,36.9,ohm,
+Fig. 5,discharge,R_LF,OCV,3.357,R_LF,40.9,ohm,
+Fig. 5,discharge,R_LF,OCV,3.32,R_LF,46.4,ohm,
+Fig. 5,discharge,R_LF,OCV,3.298,R_LF,60.7,ohm,
+Fig. 5,discharge,R_LF,OCV,3.296,R_LF,111,ohm,
+Fig. 5,discharge,R_LF,OCV,3.294,R_LF,225,ohm,
+Fig. 5,discharge,R_LF,OCV,3.288,R_LF,394,ohm,
+Fig. 5,discharge,R_LF,OCV,3.288,R_LF,749,ohm,
+Fig. 5,discharge,R_LF,OCV,3.266,R_LF,799,ohm,
+Fig. S7,charge,R_MF1,OCV,3.292,R_MF1,102,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF1,OCV,3.308,R_MF1,92,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF1,OCV,3.356,R_MF1,90,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF1,OCV,3.432,R_MF1,107,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF1,OCV,3.486,R_MF1,118,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF1,OCV,3.52,R_MF1,135,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.292,R_MF2,150,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.328,R_MF2,137,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.389,R_MF2,139,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.432,R_MF2,154,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.486,R_MF2,178,ohm,맨 LiCoO2
+Fig. S7,charge,R_MF2,OCV,3.52,R_MF2,215,ohm,맨 LiCoO2
+Fig. S11,,A 50:50,ReZ,15.34,-ImZ,0.54,ohm,실수축 옆 첫 점 (벡터 좌표)
+Fig. S11,,A 50:50,ReZ,35.89,-ImZ,14.21,ohm,중간 주파수 호의 꼭대기 (벡터 좌표)
+Fig. S11,,A 50:50,ReZ,58.94,-ImZ,5.65,ohm,중간 주파수 호의 골 (벡터 좌표)
+Fig. S11,,A 50:50,ReZ,75.4,-ImZ,7.04,ohm,낮은 주파수 호의 골 (벡터 좌표)
+Fig. S11,,A 50:50,ReZ,93.58,-ImZ,26.26,ohm,끝점 10 mHz (벡터 좌표)
+Fig. S11,,B 60:40,ReZ,16.47,-ImZ,0.48,ohm,실수축 옆 첫 점 (벡터 좌표)
+Fig. S11,,B 60:40,ReZ,43.84,-ImZ,15.19,ohm,중간 주파수 호의 꼭대기 (벡터 좌표)
+Fig. S11,,B 60:40,ReZ,69.29,-ImZ,5.95,ohm,중간 주파수 호의 골 (벡터 좌표)
+Fig. S11,,B 60:40,ReZ,78.17,-ImZ,4.5,ohm,낮은 주파수 호의 골 (벡터 좌표)
+Fig. S11,,B 60:40,ReZ,95.42,-ImZ,23.17,ohm,끝점 10 mHz (벡터 좌표)
+Fig. S11,,C 70:30,ReZ,15.01,-ImZ,0.48,ohm,실수축 옆 첫 점 (벡터 좌표)
+Fig. S11,,C 70:30,ReZ,32.69,-ImZ,8.86,ohm,중간 주파수 호의 꼭대기 (벡터 좌표)
+Fig. S11,,C 70:30,ReZ,46.03,-ImZ,3.62,ohm,중간 주파수 호의 골 (벡터 좌표)
+Fig. S11,,C 70:30,ReZ,59.6,-ImZ,5.22,ohm,낮은 주파수 호의 골 (벡터 좌표)
+Fig. S11,,C 70:30,ReZ,72.59,-ImZ,17.51,ohm,끝점 10 mHz (벡터 좌표)
+Fig. S11,,D 80:20,ReZ,16.77,-ImZ,0.46,ohm,실수축 옆 첫 점 (벡터 좌표)
+Fig. S11,,D 80:20,ReZ,46.1,-ImZ,16.96,ohm,중간 주파수 호의 꼭대기 (벡터 좌표)
+Fig. S11,,D 80:20,ReZ,74.42,-ImZ,7.1,ohm,중간 주파수 호의 골 (벡터 좌표)
+Fig. S11,,D 80:20,ReZ,91.94,-ImZ,6.14,ohm,낮은 주파수 호의 골 (벡터 좌표)
+Fig. S11,,D 80:20,ReZ,106.32,-ImZ,19.7,ohm,끝점 10 mHz (벡터 좌표)
+Fig. S5,a,LNTO,V_vs_InInLi,2.0,Q_discharge,122.9,mAh/g,
+Fig. S5,a,LNTO,V_vs_InInLi,2.5,Q_discharge,120.4,mAh/g,
+Fig. S5,a,LNTO,V_vs_InInLi,2.9,Q_discharge,116.1,mAh/g,
+Fig. S5,a,LNTO,V_vs_InInLi,3.0,Q_discharge,114.2,mAh/g,
+Fig. S5,a,bare,V_vs_InInLi,2.0,Q_discharge,84.2,mAh/g,
+Fig. S5,a,bare,V_vs_InInLi,2.5,Q_discharge,77.7,mAh/g,
+Fig. S5,a,bare,V_vs_InInLi,2.9,Q_discharge,66.9,mAh/g,
+Fig. S5,a,bare,V_vs_InInLi,3.0,Q_discharge,61.8,mAh/g,
+Fig. S5,a,liquid,V_vs_InInLi,2.0,Q_discharge,126.7,mAh/g,
+Fig. S5,a,liquid,V_vs_InInLi,2.5,Q_discharge,126.3,mAh/g,
+Fig. S5,a,liquid,V_vs_InInLi,3.0,Q_discharge,124.6,mAh/g,
+Fig. S5,a,LNTO,V_vs_InInLi,3.6,Q_charge,135.1,mAh/g,
+Fig. S5,a,bare,V_vs_InInLi,3.6,Q_charge,103.1,mAh/g,
+Fig. S5,a,liquid,V_vs_InInLi,3.6,Q_charge,138.4,mAh/g,
+Fig. S9,a,40:60,V_vs_InInLi,3.6,Q_charge,25.5,mAh/g,
+Fig. S9,a,40:60,V_vs_InInLi,2.0,Q_discharge,21.2,mAh/g,
+Fig. S9,b,40:60,,,width_MF,280,ohm,실수축 첫 점 → 첫 골 (±10)
+Fig. S9,b,40:60,,,width_LF,75,ohm,첫 골 → 둘째 골 (±15)
+Fig. S15,,100 회 뒤,,,R_new,190,ohm,음영의 밑변 (±15) · 조성 안 적힘
+Fig. S15,,100 회 뒤,,,R_cathode_SE,170,ohm,음영의 밑변 (±15) · 조성 안 적힘
+Fig. S15,,100 회 뒤,,,R_In_SE,120,ohm,음영의 밑변 (±15) · 조성 안 적힘

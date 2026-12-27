@@ -1,0 +1,1266 @@
+{
+ "slug": "randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+  "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. 복합 양극 단면 SEM: (a,b) VGCF (c,d) Super C65 (e,f) CNT. 화살표 = 탄소. C65 는 보이지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    64,
+    569,
+    268
+   ],
+   "w": 2994,
+   "h": 1191,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) VGCF · C65 의 유효 전자 전도도와 tortuosity factor (첨가제 0.5–6 wt%) (b) 가상 전극 셋: 무탄소 · C65 · VGCF (파랑 = 고립 NCM)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    274,
+    569,
+    450
+   ],
+   "w": 3207,
+   "h": 1101,
+   "dpi": 450,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. LPS/탄소 CV: (a) VGCF (b) C65 (c) 그림 안 이름표 CNT (d) 그림 안 이름표 KBC. 설명문은 c 를 KBC, d 를 CNT 라 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    64,
+    569,
+    430
+   ],
+   "w": 2994,
+   "h": 2136,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. S 2p XPS: (a) LPS/VGCF (CV 네 번 뒤 5.5 V) ↔ LPS 기준, 오른쪽은 확대 (b) 탄소 네 가지 + LPS",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    64,
+    569,
+    276
+   ],
+   "w": 2994,
+   "h": 1237,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) 첫 충전 (b) 첫 방전 (c) 30 사이클 용량 (d) VGCF 0–4 % 의 첫 충방전",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    280,
+    569,
+    670
+   ],
+   "w": 2994,
+   "h": 2276,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. (a) 0.1 C 방전: 실험 (기호) ↔ 계산 (선) (b) NCM 속 Li 분포, 무탄소 ↔ VGCF",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    64,
+    569,
+    260
+   ],
+   "w": 2994,
+   "h": 1144,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7. (a) 알루미나 입힌 VGCF 의 SEM · BSE (ALD 20 회) (b) 껍질 입힌 도선 그림",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    197,
+    304,
+    446
+   ],
+   "w": 1448,
+   "h": 1453,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Figure 8. (a) 무탄소 · 맨 VGCF · 알루미나 입힌 VGCF 의 50 사이클 방전 용량과 쿨롱 효율 (b) 첫 충전 뒤 임피던스",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    516,
+    569,
+    767
+   ],
+   "w": 2994,
+   "h": 1465,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. 탄소 네 가지의 꼴 · 비표면적 · 크기 · 공급처",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    66,
+    569,
+    146
+   ],
+   "w": 2851,
+   "h": 446,
+   "dpi": 400,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "Table 2. 탄소 네 가지의 첫 산화 시작 전위 (0.03 mA 기준)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    439,
+    304,
+    544
+   ],
+   "w": 1448,
+   "h": 614,
+   "dpi": 420,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure 1. CV 셀: In (125 µm) | β-Li₃PS₄ 30 mg | β-Li₃PS₄/탄소 30 mg (탄소 9.1 wt%)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    125,
+    532,
+    271
+   ],
+   "w": 2072,
+   "h": 650,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure 2. KBC 복합 양극 단면 SEM",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    334,
+    532,
+    543
+   ],
+   "w": 2072,
+   "h": 930,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure 3. 음극 (Li · ex situ In/InLi · in situ In/InLi) 에 따른 둘째 CV",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    316,
+    532,
+    570
+   ],
+   "w": 2072,
+   "h": 1130,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Figure 4. VGCF 가 있을 때 (mA) 와 강철 누름쇠만일 때 (µA) 의 첫 · 둘째 CV",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    518,
+    532,
+    728
+   ],
+   "w": 2072,
+   "h": 934,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure 5. 환원 쪽부터 훑은 CV",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    426,
+    532,
+    688
+   ],
+   "w": 2072,
+   "h": 1165,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Figure 6. 전지의 전압창 (1.98–3.68 V vs In/InLi) 으로 좁힌 CV",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    240,
+    532,
+    458
+   ],
+   "w": 2072,
+   "h": 970,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Figure 7. CNT 를 넣은 다른 셀의 CV (전류 축 1200 mA 까지)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    522,
+    532,
+    746
+   ],
+   "w": 2072,
+   "h": 996,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Figure 8. VGCF 셀의 첫 세 사이클 충방전",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    94,
+    532,
+    347
+   ],
+   "w": 2072,
+   "h": 1126,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Figure 9. 전지 첫 충전의 처음 0.3 mAh/g: 탄소별 시작 전압",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    410,
+    532,
+    667
+   ],
+   "w": 2072,
+   "h": 1143,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 12,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Figure 10. 가상 전극: 이어진 NCM (빨강) · 고립 NCM (파랑)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    532,
+    258
+   ],
+   "w": 2072,
+   "h": 854,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 14,
+   "file": "fig_S11.png",
+   "caption": "Supplementary Figure 11. 탄소 망 분석의 차례 (양극 만들기 → 고해상도 조각 → 탄소 넣기)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    66,
+    532,
+    407
+   ],
+   "w": 2072,
+   "h": 1516,
+   "dpi": 320,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 5,
+   "file": "tab_S1.png",
+   "caption": "Supplementary Table 1. VGCF 복합체 ↔ 강철 누름쇠의 넓이와 봉우리 전류",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    532,
+    232
+   ],
+   "w": 2202,
+   "h": 775,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 8,
+   "file": "tab_S2.png",
+   "caption": "Supplementary Table 2. BEST 의 보존식과 플럭스 (식 1a–1j · 두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    518,
+    532,
+    766
+   ],
+   "w": 2202,
+   "h": 1291,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "stitched": [
+    [
+     8,
+     [
+      66,
+      518,
+      532,
+      766
+     ]
+    ],
+    [
+     9,
+     [
+      66,
+      72,
+      532,
+      97
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 10,
+   "file": "tab_S3.png",
+   "caption": "Supplementary Table 3. BEST 입력값 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    532,
+    790
+   ],
+   "w": 1942,
+   "h": 3114,
+   "dpi": 300,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "stitched": [
+    [
+     10,
+     [
+      66,
+      68,
+      532,
+      790
+     ]
+    ],
+    [
+     11,
+     [
+      66,
+      72,
+      532,
+      97
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 12,
+   "file": "tab_S4.png",
+   "caption": "Supplementary Table 4. 무탄소 가상 전극 다섯의 고립 SVF · 유효 전도도 · 방전 용량",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    397,
+    532,
+    648
+   ],
+   "w": 2202,
+   "h": 1186,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 15,
+   "file": "tab_S5.png",
+   "caption": "Supplementary Table 5. VGCF: 함량 · 부피 몫 · 유효 전도도 · SE 안의 몫 · τ²",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    532,
+    316
+   ],
+   "w": 2202,
+   "h": 1172,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 15,
+   "file": "tab_S6.png",
+   "caption": "Supplementary Table 6. Super C65: 함량 · 부피 몫 · 유효 전도도 0 · SE 안의 몫 · τ² ∞",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    341,
+    532,
+    544
+   ],
+   "w": 2202,
+   "h": 959,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 설명문이 고르지 않아 설명문 끝 줄까지 PyMuPDF 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eqS2–3",
+   "kind": "equation",
+   "label": "S2–S3",
+   "page": 9,
+   "file": "eq_S2_3.png",
+   "caption": "SI 식 2 · 3: 섞인 상의 κ_eff = (ε/τ²)·κ_bulk (이온 · 전자) 와 기호의 뜻",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    226,
+    532,
+    356
+   ],
+   "w": 2330,
+   "h": 650,
+   "dpi": 360,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eqS5–6",
+   "kind": "equation",
+   "label": "S5–S6",
+   "page": 11,
+   "file": "eq_S5_6.png",
+   "caption": "SI 식 5 · 6: 유효 전도도 텐서 · 대각 평균 · κ_eff = (ε/τ²)κ 로 τ² 를 냄",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    122,
+    532,
+    432
+   ],
+   "w": 2202,
+   "h": 1464,
+   "dpi": 340,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_materials_carbons",
+   "kind": "text",
+   "label": "txt_p2_materials_carbons",
+   "page": 2,
+   "file": "txt_p2_materials_carbons.png",
+   "caption": "재료: NCM622 · β-Li₃PS₄ 1.2×10⁻⁴ S/cm · VGCF 24 m²/g · 100 nm × 20–200 µm · C65 · KBC · CNT",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    83.9,
+    567,
+    324.4
+   ],
+   "w": 1022,
+   "h": 1003,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_goal_threshold_3wt",
+   "kind": "text",
+   "label": "txt_p2_goal_threshold_3wt",
+   "page": 2,
+   "file": "txt_p2_goal_threshold_3wt.png",
+   "caption": "서론의 목표: 3 wt% 문턱을 넘어야 충분한 망 · 갈기만으로도 분해가 시작될 수 있음",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    289.8,
+    303,
+    475.8
+   ],
+   "w": 1022,
+   "h": 776,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_composite_cell_pressure",
+   "kind": "text",
+   "label": "txt_p2_composite_cell_pressure",
+   "page": 2,
+   "file": "txt_p2_composite_cell_pressure.png",
+   "caption": "70:30 wt (47:53 vol) · 탄소 2.9 wt% · 막자 15 분 · 약 380 MPa 3 분 · 약 50 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    324.4,
+    567,
+    603
+   ],
+   "w": 1022,
+   "h": 1162,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_battery_test_crate",
+   "kind": "text",
+   "label": "txt_p3_battery_test_crate",
+   "page": 3,
+   "file": "txt_p3_battery_test_crate.png",
+   "caption": "시험 조건: 25 °C · 2.6–4.3 V · 0.1 C 를 1.78 mA/cm² 라 적음 · EIS 7 MHz–1 Hz",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    172.6,
+    303,
+    331.4
+   ],
+   "w": 1022,
+   "h": 662,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_ald_coating",
+   "kind": "text",
+   "label": "txt_p3_ald_coating",
+   "page": 3,
+   "file": "txt_p3_ald_coating.png",
+   "caption": "ALD: TMA + H₂O · 120 °C · 펄스 10 초 · 질소 100 초",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    724,
+    303,
+    766
+   ],
+   "w": 1022,
+   "h": 344,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     3,
+     [
+      58,
+      724,
+      303,
+      766
+     ]
+    ],
+    [
+     3,
+     [
+      322,
+      151.5,
+      567,
+      191.6
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_virtual_electrode_generation",
+   "kind": "text",
+   "label": "txt_p3_virtual_electrode_generation",
+   "page": 3,
+   "file": "txt_p3_virtual_electrode_generation.png",
+   "caption": "가상 전극: 복셀 1 µm · 40×150×150 µm³ · AM 45 % · 10 ± 3 µm / 고해상도 40 µm 조각 31.25 nm · VGCF 100 nm × 25 ± 5 µm · 휨과 뭉침 없음 · 겹침 허용",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    383.3,
+    567,
+    742.6
+   ],
+   "w": 1022,
+   "h": 1498,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p5_isolated_5vol_c65_no_percolation",
+   "kind": "text",
+   "label": "txt_p5_isolated_5vol_c65_no_percolation",
+   "page": 5,
+   "file": "txt_p5_isolated_5vol_c65_no_percolation.png",
+   "caption": "CAM 5 vol% 고립 · C65 는 1–6 wt% 에서 이어지지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    551.2,
+    303,
+    706.4
+   ],
+   "w": 1022,
+   "h": 648,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p5_tau_levels_off_3wt_threshold",
+   "kind": "text",
+   "label": "txt_p5_tau_levels_off_3wt_threshold",
+   "page": 5,
+   "file": "txt_p5_tau_levels_off_3wt_threshold.png",
+   "caption": "τ² 가 약 5 로 평평 → 문턱 약 3 wt% · 전자 수송이 병목",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    540,
+    567,
+    766
+   ],
+   "w": 1022,
+   "h": 983,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     5,
+     [
+      322,
+      540,
+      567,
+      766
+     ]
+    ],
+    [
+     6,
+     [
+      58,
+      68.5,
+      303,
+      78.2
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_peak_current_not_proportional",
+   "kind": "text",
+   "label": "txt_p6_peak_current_not_proportional",
+   "page": 6,
+   "file": "txt_p6_peak_current_not_proportional.png",
+   "caption": "CNT 2.2 · KBC 1.8 mA · 겉넓이에 비례하지 않음 · 잡음",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    255.2,
+    567,
+    531
+   ],
+   "w": 1022,
+   "h": 1150,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p8_xps_order_cnt_exception",
+   "kind": "text",
+   "label": "txt_p8_xps_order_cnt_exception",
+   "page": 8,
+   "file": "txt_p8_xps_order_cnt_exception.png",
+   "caption": "분해 신호: VGCF 가장 적고 KBC 가장 많음 · CNT 는 순서에서 벗어남",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    168.2,
+    303,
+    387.4
+   ],
+   "w": 1022,
+   "h": 915,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p8_vgcf_c65_fade_isolated_domains",
+   "kind": "text",
+   "label": "txt_p8_vgcf_c65_fade_isolated_domains",
+   "page": 8,
+   "file": "txt_p8_vgcf_c65_fade_isolated_domains.png",
+   "caption": "VGCF ↔ C65: 처음 30 mAh/g 차 · 18 사이클에서 만남 · 고립 덩이 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    488.4,
+    567,
+    707.8
+   ],
+   "w": 1022,
+   "h": 915,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_slope_threshold_capacity",
+   "kind": "text",
+   "label": "txt_p9_slope_threshold_capacity",
+   "page": 9,
+   "file": "txt_p9_slope_threshold_capacity.png",
+   "caption": "3 wt% 의 충전 비탈 · 함량이 늘수록 방전 용량 증가와 두 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    268.5,
+    303,
+    509.6
+   ],
+   "w": 1022,
+   "h": 1006,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_model_neglects_perfect_contact",
+   "kind": "text",
+   "label": "txt_p9_model_neglects_perfect_contact",
+   "page": 9,
+   "file": "txt_p9_model_neglects_perfect_contact.png",
+   "caption": "계산은 박리 · 불균일 분포를 빼고 집전체와 완전한 접촉을 둠",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    511,
+    303,
+    741
+   ],
+   "w": 1022,
+   "h": 959,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_capacity_27_percent",
+   "kind": "text",
+   "label": "txt_p9_capacity_27_percent",
+   "page": 9,
+   "file": "txt_p9_capacity_27_percent.png",
+   "caption": "C65 는 이득 없음 · VGCF 는 약 27 % · \"실험에서 더 뚜렷\"",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    267.6,
+    567,
+    421.4
+   ],
+   "w": 1022,
+   "h": 641,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_li_distribution_low_kappa_ncm",
+   "kind": "text",
+   "label": "txt_p9_li_distribution_low_kappa_ncm",
+   "page": 9,
+   "file": "txt_p9_li_distribution_low_kappa_ncm.png",
+   "caption": "무탄소 전극의 고르지 않은 Li 분포 = NCM622 의 낮은 전자 전도도",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    422.9,
+    567,
+    619.8
+   ],
+   "w": 1022,
+   "h": 821,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p10_coating_breaks_hypothesis",
+   "kind": "text",
+   "label": "txt_p10_coating_breaks_hypothesis",
+   "page": 10,
+   "file": "txt_p10_coating_breaks_hypothesis.png",
+   "caption": "코팅 2–3 nm · 끝은 덜 덮임 · 갈기와 약 380 MPa 에서 깨진다는 가설",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    455.4,
+    303,
+    511
+   ],
+   "w": 1022,
+   "h": 1244,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     10,
+     [
+      58,
+      455.4,
+      303,
+      511
+     ]
+    ],
+    [
+     10,
+     [
+      322,
+      68,
+      567,
+      310.4
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p10_p11_retention_29_52",
+   "kind": "text",
+   "label": "txt_p10_p11_retention_29_52",
+   "page": 10,
+   "file": "txt_p10_p11_retention_29_52.png",
+   "caption": "맨 VGCF 29 % · 입힌 VGCF 52 % · 무탄소의 1.4 배 · 남은 감소는 코팅 없는 CAM 쪽",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    422.1,
+    567,
+    511
+   ],
+   "w": 1022,
+   "h": 964,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     10,
+     [
+      322,
+      422.1,
+      567,
+      511
+     ]
+    ],
+    [
+     11,
+     [
+      58,
+      68,
+      303,
+      210
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p11_eis_rse_rca",
+   "kind": "text",
+   "label": "txt_p11_eis_rse_rca",
+   "page": 11,
+   "file": "txt_p11_eis_rse_rca.png",
+   "caption": "R_SE 약 560 ↔ 650 Ω · R_Ca 약 74 ↔ 93 Ω · R_An 차이 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    332.6,
+    303,
+    463.2
+   ],
+   "w": 1022,
+   "h": 545,
+   "dpi": 300,
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_S9_bulk_83_assumed",
+   "kind": "text",
+   "label": "txt_S9_bulk_83_assumed",
+   "page": 9,
+   "file": "txt_S9_bulk_83_assumed.png",
+   "caption": "탄소상이 AM 겉을 가려 반응 넓이를 줄임 · 탄소 벌크 전도도 83 S/cm 는 가정값",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    405,
+    532,
+    440
+   ],
+   "w": 1942,
+   "h": 852,
+   "dpi": 300,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     9,
+     [
+      66,
+      405,
+      532,
+      440
+     ]
+    ],
+    [
+     9,
+     [
+      66,
+      507,
+      532,
+      676
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_S12_S13_five_electrodes_statistics",
+   "kind": "text",
+   "label": "txt_S12_S13_five_electrodes_statistics",
+   "page": 12,
+   "file": "txt_S12_S13_five_electrodes_statistics.png",
+   "caption": "다섯 구조의 편차 · \"up to 50%\" · 2 번을 고른 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    659,
+    532,
+    771
+   ],
+   "w": 1942,
+   "h": 1427,
+   "dpi": 300,
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리를 손으로 잘랐다",
+   "stitched": [
+    [
+     12,
+     [
+      66,
+      659,
+      532,
+      771
+     ]
+    ],
+    [
+     13,
+     [
+      66,
+      69,
+      532,
+      299
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  }
+ ],
+ "missing_labels": 0,
+ "duplicate_labels": 0,
+ "table_caption_vote": [
+  {
+   "src": "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

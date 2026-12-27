@@ -7115,5 +7115,68 @@
    "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
    "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf"
   ]
+ },
+ "zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance": {
+  "figures": 47,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "70._Interfacial_processes_and_influence_of_composite_cathode_microstructure_controlling_the_performance_of_all-solid-state_lithium_batteries.pdf",
+   "70._Sup_Interfacial_processes_and_influence_of_composite_cathode_microstructure_controlling_the_performance_of_all-solid-state_lithium_batteries.pdf"
+  ]
+ },
+ "randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode": {
+  "figures": 49,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "69._On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf",
+   "69._Sup_On_the_additive_microstructure_in_composite_cathodes_and_alumina-coated_carbon_microwires_for_improved_all-solid-state_batteries.pdf"
+  ]
+ },
+ "tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches": {
+  "figures": 56,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "73._Probing_Solid-Solid_Interfacial_Reactions_in_All-Solid-State_Sodium-Ion_Batteries_with_First-Principles_Calculations.pdf",
+   "73._Sup_Probing_Solid-Solid_Interfacial_Reactions_in_All-Solid-State_Sodium-Ion_Batteries_with_First-Principles_Calculations.pdf"
+  ]
+ },
+ "ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell": {
+  "figures": 30,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf"
+  ]
+ },
+ "banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd": {
+  "figures": 46,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "71._Revealing_Nanoscale_Solid-Solid_Interfacial_Phenomena_for_Long-Life_and_High-Energy_All-Solid-State_Batteries.pdf",
+   "71._Sup_Revealing_Nanoscale_Solid-Solid_Interfacial_Phenomena_for_Long-Life_and_High-Energy_All-Solid-State_Batteries.pdf"
+  ]
+ },
+ "ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate": {
+  "figures": 21,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "76._Sup_Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf"
+  ]
+ },
+ "tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite": {
+  "figures": 35,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "75._Elucidating_Reversible_Electrochemical_Redox_of_Li6PS5Cl_Solid_Electrolyte.pdf",
+   "75._Sup_Elucidating_Reversible_Electrochemical_Redox_of_Li6PS5Cl_Solid_Electrolyte.pdf"
+  ]
+ },
+ "auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger": {
+  "figures": 30,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "74._Interface_Stability_of_Argyrodite_Li6PS5Cl_toward_LiCoO2__LiNi13Co13Mn13O2__and_LiMn2O4_in_Bulk_All-Solid-State_Batteries.pdf",
+   "74._Sup_Interface_Stability_of_Argyrodite_Li6PS5Cl_toward_LiCoO2__LiNi13Co13Mn13O2__and_LiMn2O4_in_Bulk_All-Solid-State_Batteries.pdf"
+  ]
  }
 }

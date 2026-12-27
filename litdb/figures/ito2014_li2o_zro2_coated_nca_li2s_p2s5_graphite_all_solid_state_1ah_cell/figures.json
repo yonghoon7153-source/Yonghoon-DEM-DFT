@@ -1,0 +1,841 @@
+{
+ "slug": "ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Schematic structure of the test cell. The pelletized cell components are pressurized by a torque (3.0 Nm) to ensure contact. The current collectors (upper and lower vessels) are made from a stainless steel 316.",
+   "rotated_deg": 0,
+   "bbox": [
+    299.1,
+    545.5,
+    556.6,
+    746.0
+   ],
+   "w": 1432,
+   "h": 1115,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. SEM images of (A) bare and (B) 0.5 mol% LZO coated NCA, and corresponding EDX Zr mapping of (B). The mean particle size of NCA, D50 is approximately 5 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.3,
+    591.5,
+    555.5,
+    746.0
+   ],
+   "w": 2841,
+   "h": 859,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. A TEM image of a cross section of a 0.5 mol% LZO coated NCA particle. In the figure, the right hand (dark) side corresponds to NCA. The boundary was also verified by the elements using an EDX.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    65.9,
+    288.0,
+    287.4
+   ],
+   "w": 1431,
+   "h": 1231,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. XRD patterns for the bare and the LZO coated NCA with different amounts of coating. The right figure shows an extended scale within 15–45° for the 1.5 mol% LZO coated NCA (region (A) in the left side figure).",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    586.0,
+    556.6,
+    746.0
+   ],
+   "w": 2924,
+   "h": 890,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Impedance of the test cells at the initial charged (bare NCA (●), and 0.5 mol% (■), 1.0 mol% (▲) and (◆) 1.5 mol% LZO coated NCA). (A) Nyquist plot and (B) Bode plot. The Bode plot contains data simulated data using an equivalent circuit (+). As can be seen the experimental data and simulations are almost perfectly overlapped.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.8,
+    63.1,
+    566.0,
+    287.4
+   ],
+   "w": 2930,
+   "h": 1247,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Discharge rate performances of the test cells adopting (1) bare NCA, (2) 0.5 mol% LZO coated NCA, (3) 1.0 mol% LZO coated NCA and (4) 1.5 mol% LZO coated NCA, for the cathode active material. The charge rate was fixed at 0.05 mA cm−2.",
+   "rotated_deg": 0,
+   "bbox": [
+    307.9,
+    408.7,
+    567.1,
+    746.0
+   ],
+   "w": 1441,
+   "h": 1875,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Cycle characteristic of (A) bare and (B) 0.5 mol% LZO coated NCA at 25 °C. The test conditions are 0.1C constant current (CC) - constant voltage (CV) charge/0.1C constant current (CC) discharge, and the cut off potentials are 4.0 and 2.5 V for the charge and the discharge, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    63.7,
+    288.0,
+    262.0
+   ],
+   "w": 1431,
+   "h": 1103,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Charge transfer resistance, Rct2 plotted versus cycle for the test cells using bare NCA (●), and 0.5 mol% LZO coated NCA (■) at 25 °C. The Rct2 is derived from the simulation using the equivalent circuit given in Section 3.1.",
+   "rotated_deg": 0,
+   "bbox": [
+    299.1,
+    63.7,
+    556.6,
+    280.2
+   ],
+   "w": 1432,
+   "h": 1204,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 6,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Cross sectional view of the electrode assembly for a single cell coated on both sides. In the figure, “SE” indicates the solid electrolyte layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    299.1,
+    483.0,
+    556.6,
+    746.0
+   ],
+   "w": 1432,
+   "h": 1462,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 7,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. The 1 Ah class demonstration cell. The cell consists of three parallel stacks of the single cells (coated on both sides).",
+   "rotated_deg": 0,
+   "bbox": [
+    39.9,
+    63.7,
+    297.4,
+    278.6
+   ],
+   "w": 1432,
+   "h": 1195,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 7,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. 0.1C Discharge curves of (A) a single cell (single side coated), (B) a single cell (both sides coated) and (c) stacked battery (three parallel stacks of (B)) at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.9,
+    289.1,
+    297.4,
+    491.3
+   ],
+   "w": 1432,
+   "h": 1124,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 7,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. Discharge curves of a single cell at 25 and 60 °C at various cycles. The discharge curves are given at every 20 cycles until 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    307.9,
+    63.7,
+    566.6,
+    260.3
+   ],
+   "w": 1438,
+   "h": 1094,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 캡션이나 여백을 자른 것이 있어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1. Independent resistive components analyzed using an equivalent circuit.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.9,
+    653.0,
+    297.4,
+    743.3
+   ],
+   "w": 1432,
+   "h": 503,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "Table 2. Resistances after 100 cycles for LZO coated and non-treated (bare) NCA and the ratio in comparison with the initial values (given in Table 1).",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    661.8,
+    288.0,
+    742.7
+   ],
+   "w": 1431,
+   "h": 451,
+   "dpi": 400,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 — 전체 셀 저항 약 4분의 1 · 100 mAh 셀 · 100 회 약 80 %",
+   "rotated_deg": 0,
+   "bbox": [
+    204.9,
+    408.7,
+    564.9,
+    516.2
+   ],
+   "w": 1501,
+   "h": 448,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_background_diffusion_or_schottky",
+   "kind": "text",
+   "label": "p2_background_diffusion_or_schottky",
+   "page": 2,
+   "file": "txt_p2_background_diffusion_or_schottky.png",
+   "caption": "서론 — 상호 확산층 (앞 논문) 과 쇼트키 장벽 두 풀이 · LZO 를 고른 까닭 · 양의 최적화",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    96.9,
+    286.9,
+    296.3
+   ],
+   "w": 1070,
+   "h": 832,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_external_pressure_and_aims",
+   "kind": "text",
+   "label": "p2_external_pressure_and_aims",
+   "page": 2,
+   "file": "txt_p2_external_pressure_and_aims.png",
+   "caption": "서론 — 전고체 셀의 외부 압력과 접촉 · 이 논문의 세 가지 방법",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    295.2,
+    286.9,
+    557.7
+   ],
+   "w": 1070,
+   "h": 1094,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_coating_recipe",
+   "kind": "text",
+   "label": "p2_coating_recipe",
+   "page": 2,
+   "file": "txt_p2_coating_recipe.png",
+   "caption": "코팅 조리법 전부 · BET 0.45 → 0.55 m²/g · 비정질 80Li₂S·20P₂S₅",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    608.1,
+    286.9,
+    746.0
+   ],
+   "w": 1070,
+   "h": 939,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 2,
+     "bbox": [
+      30.5,
+      608.1,
+      286.9,
+      746.0
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      299.6,
+      64.8,
+      555.5,
+      149.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_pellet_cell",
+   "kind": "text",
+   "label": "p2_pellet_cell",
+   "page": 2,
+   "file": "txt_p2_pellet_cell.png",
+   "caption": "시험 셀 — 13 mm · 70 / 15 / 15 mg · 60:5:35 wt% · 4 ton 30 s · 3.0 N·m",
+   "rotated_deg": 0,
+   "bbox": [
+    299.6,
+    211.6,
+    555.5,
+    474.1
+   ],
+   "w": 1067,
+   "h": 1095,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_slurry_electrodes",
+   "kind": "text",
+   "label": "p3_slurry_electrodes",
+   "page": 2,
+   "file": "txt_p3_slurry_electrodes.png",
+   "caption": "큰 셀의 전극 — 양극 59:34:5:2 wt% · 자일렌 · 담지량 35 / 14 mg/cm²",
+   "rotated_deg": 0,
+   "bbox": [
+    299.6,
+    504.6,
+    555.5,
+    536.7
+   ],
+   "w": 1067,
+   "h": 674,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 2,
+     "bbox": [
+      299.6,
+      504.6,
+      555.5,
+      536.7
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      40.4,
+      64.8,
+      296.3,
+      191.1
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p3_cell_design",
+   "kind": "text",
+   "label": "p3_cell_design",
+   "page": 3,
+   "file": "txt_p3_cell_design.png",
+   "caption": "큰 셀 — 눌러 조립 · 100 / 200 / 250 µm · 88 × 53 mm² · 120 / 275 mAh/g · N/P 1.0",
+   "rotated_deg": 0,
+   "bbox": [
+    40.4,
+    389.4,
+    296.3,
+    525.6
+   ],
+   "w": 1067,
+   "h": 568,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_eis_and_cutoff",
+   "kind": "text",
+   "label": "p3_eis_and_cutoff",
+   "page": 3,
+   "file": "txt_p3_eis_and_cutoff.png",
+   "caption": "임피던스 조건 · 충방전 끝 전압 4.0 / 2.5 V",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    180.0,
+    565.5,
+    295.2
+   ],
+   "w": 1070,
+   "h": 480,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_thickness_and_xrd",
+   "kind": "text",
+   "label": "p3_thickness_and_xrd",
+   "page": 3,
+   "file": "txt_p3_thickness_and_xrd.png",
+   "caption": "0.5 mol% 의 두께 6–8 nm · 정방정 상이 보이지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    350.0,
+    565.5,
+    559.9
+   ],
+   "w": 1070,
+   "h": 876,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_circuit_and_assignment",
+   "kind": "text",
+   "label": "p4_circuit_and_assignment",
+   "page": 4,
+   "file": "txt_p4_circuit_and_assignment.png",
+   "caption": "등가 회로 · R_ct1 = 음극 · R_ct2 = 양극 · 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    305.2,
+    286.9,
+    567.7
+   ],
+   "w": 1070,
+   "h": 1237,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 4,
+     "bbox": [
+      30.5,
+      305.2,
+      286.9,
+      567.7
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      299.6,
+      64.8,
+      555.5,
+      95.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_thickness_and_three_views",
+   "kind": "text",
+   "label": "p4_thickness_and_three_views",
+   "page": 4,
+   "file": "txt_p4_thickness_and_three_views.png",
+   "caption": "두꺼운 코팅의 저항 · 저자의 세 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    299.6,
+    64.8,
+    555.5,
+    494.0
+   ],
+   "w": 1067,
+   "h": 1789,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_rate",
+   "kind": "text",
+   "label": "p4_rate",
+   "page": 4,
+   "file": "txt_p4_rate.png",
+   "caption": "율속 — 맨 NCA 103 mAh/g · 차례는 전하 이동 저항을 따름",
+   "rotated_deg": 0,
+   "bbox": [
+    299.6,
+    493.5,
+    555.5,
+    568.2
+   ],
+   "w": 1067,
+   "h": 413,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 4,
+     "bbox": [
+      299.6,
+      493.5,
+      555.5,
+      568.2
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      40.4,
+      296.9,
+      296.3,
+      317.9
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p5_retention_and_rct2",
+   "kind": "text",
+   "label": "p5_retention_and_rct2",
+   "page": 5,
+   "file": "txt_p5_retention_and_rct2.png",
+   "caption": "100 회 73.9 · 91.7 % · 저항이 곧게 는다는 문장 · 독립 전위를 모른다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    40.4,
+    296.9,
+    296.3,
+    633.0
+   ],
+   "w": 1070,
+   "h": 1503,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 5,
+     "bbox": [
+      40.4,
+      296.9,
+      296.3,
+      633.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      309.0,
+      296.9,
+      565.5,
+      317.9
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p6_no_external_pressure",
+   "kind": "text",
+   "label": "p6_no_external_pressure",
+   "page": 6,
+   "file": "txt_p6_no_external_pressure.png",
+   "caption": "외부 압력 없이 120 mAh/g · 양극이 속도를 정함",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    624.2,
+    286.9,
+    645.8
+   ],
+   "w": 1070,
+   "h": 367,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 6,
+     "bbox": [
+      30.5,
+      624.2,
+      286.9,
+      645.8
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      299.6,
+      296.9,
+      555.5,
+      360.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p6_pouch_retention",
+   "kind": "text",
+   "label": "p6_pouch_retention",
+   "page": 6,
+   "file": "txt_p6_pouch_retention.png",
+   "caption": "큰 셀 110 · 125 mAh · 82 · 85 % · 분극이 큰 두 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    299.6,
+    360.0,
+    555.5,
+    465.2
+   ],
+   "w": 1067,
+   "h": 715,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 6,
+     "bbox": [
+      299.6,
+      360.0,
+      555.5,
+      465.2
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      40.4,
+      499.0,
+      296.3,
+      562.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p7_conclusion",
+   "kind": "text",
+   "label": "p7_conclusion",
+   "page": 7,
+   "file": "txt_p7_conclusion.png",
+   "caption": "결론 — 85 % · 기전은 충분히 이해되지 않음 · 두꺼운 LZO 의 말",
+   "rotated_deg": 0,
+   "bbox": [
+    40.4,
+    650.8,
+    296.3,
+    745.5
+   ],
+   "w": 1070,
+   "h": 801,
+   "dpi": 300,
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "manual_crop": "근거 문단 (이어지는 두 조각을 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "pieces": [
+    {
+     "page": 7,
+     "bbox": [
+      40.4,
+      650.8,
+      296.3,
+      745.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      309.0,
+      277.5,
+      565.5,
+      371.6
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "72._A_rocking_chair_type_all-solid-state_lithium_ion_battery_adopting_Li2O-ZrO2_coated_LiNi0.8Co0.15Al0.05O2_and_a_sulfide_based_electrolyte.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

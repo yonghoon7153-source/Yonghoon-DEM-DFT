@@ -1,0 +1,306 @@
+figure,series,quantity,x,x_unit,y,y_unit,error,note
+2a,peak 1,CV 봉우리,2.65,V vs Li/Li+,0.297,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 2,CV 봉우리,3.01,V vs Li/Li+,0.334,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 1',CV 봉우리,2.67,V vs Li/Li+,0.79,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 3,CV 봉우리,1.98,V vs Li/Li+,-0.48,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 3',CV 봉우리,1.86,V vs Li/Li+,-0.537,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 4,CV 봉우리,1.06,V vs Li/Li+,-0.545,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,peak 4',CV 봉우리,1.1,V vs Li/Li+,-0.384,mA,±0.02 V · ±0.01 mA,선 가운데
+2a,1st cycle,OCV 표식,1.89,V vs Li/Li+,,,±0.02,
+2a,1st cycle,첫 산화 오름,2.2,V vs Li/Li+,0.002,mA,±0.004 mA,
+2a,1st cycle,첫 산화 오름,2.3,V vs Li/Li+,0.008,mA,±0.004 mA,
+2a,1st cycle,첫 산화 오름,2.35,V vs Li/Li+,0.013,mA,±0.004 mA,
+2a,1st cycle,첫 산화 오름,2.4,V vs Li/Li+,0.025,mA,±0.004 mA,
+2a,1st cycle,첫 산화 오름,2.45,V vs Li/Li+,0.058,mA,±0.004 mA,
+2a,1st cycle,첫 산화 오름,2.5,V vs Li/Li+,0.127,mA,±0.004 mA,
+2b,1st charge,전압 곡선,10,mAh/g,2.33,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,20,mAh/g,2.36,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,50,mAh/g,2.41,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,100,mAh/g,2.48,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,150,mAh/g,2.6,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,200,mAh/g,2.73,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,300,mAh/g,2.95,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,340,mAh/g,3.13,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st charge,전압 곡선,353,mAh/g,4.1,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,5,mAh/g,2.16,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,50,mAh/g,2.15,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,100,mAh/g,2.08,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,150,mAh/g,1.97,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,200,mAh/g,1.77,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,301,mAh/g,1.3,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,320,mAh/g,1.17,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,340,mAh/g,1.1,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,400,mAh/g,1.08,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,500,mAh/g,0.99,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,824,mAh/g,0.5,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,945,mAh/g,0.1,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,1st discharge,전압 곡선,961,mAh/g,0.03,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,2,mAh/g,0.34,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,10,mAh/g,0.57,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,50,mAh/g,1.01,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,100,mAh/g,1.2,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,150,mAh/g,1.48,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,200,mAh/g,1.82,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,300,mAh/g,2.24,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,400,mAh/g,2.34,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,500,mAh/g,2.39,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,922,mAh/g,3.0,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd charge,전압 곡선,955,mAh/g,4.1,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,10,mAh/g,2.04,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,100,mAh/g,2.0,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,200,mAh/g,1.82,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,300,mAh/g,1.64,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,395,mAh/g,1.3,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,500,mAh/g,1.07,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,816,mAh/g,0.5,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,965,mAh/g,0.1,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2b,2nd discharge,전압 곡선,990,mAh/g,0.03,V vs Li/Li+,±2 mAh/g · ±0.02 V,원 래스터 색 추적
+2c,direct discharge,전압 곡선,10,mAh/g,1.32,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,20,mAh/g,1.21,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,50,mAh/g,1.17,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,100,mAh/g,1.16,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,200,mAh/g,1.12,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,300,mAh/g,1.0,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,400,mAh/g,0.81,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,450,mAh/g,0.5,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2c,direct discharge,전압 곡선,466,mAh/g,0.03,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,5,mAh/g,2.3,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,10,mAh/g,2.37,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,20,mAh/g,2.41,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,50,mAh/g,2.46,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,100,mAh/g,2.52,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,200,mAh/g,2.73,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,324,mAh/g,3.0,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,370,mAh/g,3.2,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st charge (Li 적음),전압 곡선,380,mAh/g,4.2,V (그림 축 vs Li/Li+),±1 · ±0.02,원 래스터 색 추적
+2d,1st discharge (Li 적음),전압 곡선,5,mAh/g,2.31,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,25,mAh/g,2.3,V (그림 축 vs Li/Li+),±0.02 V (용량으로는 0–42),2.30 V 를 지나는 자리
+2d,1st discharge (Li 적음),전압 곡선,50,mAh/g,2.27,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,100,mAh/g,2.21,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,200,mAh/g,1.85,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,252,mAh/g,1.5,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,265,mAh/g,1.3,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,274,mAh/g,1.0,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,278,mAh/g,0.5,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+2d,1st discharge (Li 적음),전압 곡선,279,mAh/g,0.03,V (그림 축 vs Li/Li+),±1 · ±0.02,끝은 음극의 Li 가 바닥난 것일 수 있음
+S1b,0-4.2 V,회차별 용량,1,cycle,958,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,2,cycle,993,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,3,cycle,993,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,4,cycle,982,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,5,cycle,977,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,6,cycle,966,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,7,cycle,953,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,8,cycle,938,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,9,cycle,929,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,10,cycle,928,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,11,cycle,911,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,12,cycle,906,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,13,cycle,892,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,14,cycle,889,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,15,cycle,872,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,16,cycle,838,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,17,cycle,806,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,18,cycle,778,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,19,cycle,759,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1b,0-4.2 V,회차별 용량,20,cycle,745,mAh/g,±4,첫 점이 첫 방전과 같은 자리
+S1d,1.3-4.2 V,회차별 용량,1,cycle,307,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,2,cycle,278,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,3,cycle,285,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,4,cycle,283,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,5,cycle,286,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,6,cycle,287,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,7,cycle,289,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,8,cycle,288,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,9,cycle,285,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,10,cycle,288,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,11,cycle,286,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,12,cycle,288,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,13,cycle,288,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,14,cycle,287,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,15,cycle,286,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,16,cycle,286,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,17,cycle,288,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,18,cycle,284,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,19,cycle,287,mAh/g,±2,
+S1d,1.3-4.2 V,회차별 용량,20,cycle,284,mAh/g,±2,
+S1c,1st charge,전압 곡선,10,mAh/g,2.42,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+S1c,1st charge,끝 용량,345,mAh/g,,,±1,
+S1c,1st discharge,끝 용량,307,mAh/g,,,±1,
+S1c,2nd charge,끝 용량,269,mAh/g,,,±1,
+S1c,2nd discharge,끝 용량,278,mAh/g,,,±1,
+3a-1,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,161.4,eV,,,±0.1,
+3a-2,S 2p3/2,XPS 맞춤 봉우리 꼭대기,163.3,eV,,,±0.1,
+3a-2,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,161.55,eV,,,±0.1,
+3a-2,보라색 띠 (이름표 없음 · P2S5 와 같은 색),XPS 맞춤 성분의 자리,162.0,eV,,,±0.3,바탕선 위 1–2 px 만 보임
+3a-3,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,161.4,eV,,,±0.1,
+3a-3,보라색 (이름표 없음 · P2S5 와 같은 색),XPS 맞춤 봉우리 꼭대기,163.0,eV,,,±0.3,아주 작음
+3a-3,보라색 (이름표 없음 · P2S5 와 같은 색),XPS 맞춤 봉우리 꼭대기,162.0,eV,,,±0.3,아주 작음
+3a-3,초록색 (이름표 없음),XPS 맞춤 봉우리 꼭대기,167.0,eV,,,±0.3,아주 작음
+3a-4,Li2S 2p3/2,XPS 맞춤 봉우리 꼭대기,160.35,eV,,,±0.1,
+3a-5,Li2S 2p3/2,XPS 맞춤 봉우리 꼭대기,160.35,eV,,,±0.1,
+3a-4,보라색 (P2S5 이름표),XPS 맞춤 봉우리 꼭대기,160.8,eV,,,±0.1,±0.2
+3a-4,보라색 (P2S5 이름표),XPS 맞춤 봉우리 꼭대기,161.8,eV,,,±0.1,±0.2
+3a-4,보라색 (P2S5 이름표),XPS 맞춤 봉우리 꼭대기,163.0,eV,,,±0.1,±0.2
+3b-1,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,131.8,eV,,,±0.1,
+3b-2,P2S5 2p3/2,XPS 맞춤 봉우리 꼭대기,133.1,eV,,,±0.1,
+3b-2,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,132.0,eV,,,±0.1,
+3b-3,보라색 (P2S5),XPS 맞춤 봉우리 꼭대기,132.4,eV,,,±0.1,±0.2
+3b-3,PS4 2p3/2,XPS 맞춤 봉우리 꼭대기,131.8,eV,,,±0.1,
+3b-4,P2S5 2p3/2,XPS 맞춤 봉우리 꼭대기,132.8,eV,,,±0.1,
+3b-4,파란 성분 (이름표 없음),XPS 맞춤 봉우리 꼭대기,128.1,eV,,,±0.1,±0.5
+3b-5,Li3P,XPS 맞춤 봉우리 꼭대기,124.5,eV,,,±0.1,±0.3
+3c,상태 3 표식,전위,1.1,V vs Li/Li+,,,±0.05,패널 이름표는 1.3 V
+5,상태 3 표식,전위,1.1,V,,,±0.03,이름표는 1.3 V
+5 막대,1 OCV,셀 임피던스,1.675,log10 ohm,47,ohm,±5 %,본문 45
+5 막대,2 4.2 V,셀 임피던스,3.815,log10 ohm,6500,ohm,±5 %,본문 2 자릿수 위
+5 막대,3 1.3 V,셀 임피던스,2.158,log10 ohm,144,ohm,±5 %,본문 139
+5 막대,5 곧바로 방전 0 V,셀 임피던스,2.621,log10 ohm,418,ohm,±5 %,본문 400
+5 Nyquist,4.2 V,임피던스 점,1108,ohm (Zre),390,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,2577,ohm (Zre),1190,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,3081,ohm (Zre),1406,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,3613,ohm (Zre),1534,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,3871,ohm (Zre),1558,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,4129,ohm (Zre),1541,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,4651,ohm (Zre),1423,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,4.2 V,임피던스 점,5091,ohm (Zre),1221,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,1.3 V,임피던스 점,123,ohm (Zre),42,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,1.3 V,임피던스 점,131,ohm (Zre),55,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,1.3 V,임피던스 점,140,ohm (Zre),76,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,1.3 V,임피던스 점,150,ohm (Zre),111,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,84,ohm (Zre),60,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,130,ohm (Zre),88,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,196,ohm (Zre),110,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,270,ohm (Zre),107,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,338,ohm (Zre),96,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,368,ohm (Zre),92,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,397,ohm (Zre),93,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,426,ohm (Zre),104,ohm (-Zim),±1.5 %,원 래스터 색 추적
+5 Nyquist,0 V 곧바로 방전,임피던스 점,485,ohm (Zre),170,ohm (-Zim),±1.5 %,원 래스터 색 추적
+6c,CB,첫 충전 곡선,5,mAh/g,2.27,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,CB,첫 충전 곡선,10,mAh/g,2.34,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,CB,첫 충전 곡선,20,mAh/g,2.38,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,CB,첫 충전 곡선,327,mAh/g,3.0,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,CB,첫 충전 곡선,367,mAh/g,3.2,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,CB,첫 충전 곡선,372,mAh/g,4.2,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,2,mAh/g,2.51,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,5,mAh/g,2.65,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,10,mAh/g,2.82,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,20,mAh/g,3.06,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,34,mAh/g,3.4,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,44,mAh/g,3.8,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6c,VGCF,첫 충전 곡선,49,mAh/g,4.2,V vs Li/Li+,±1 · ±0.02,원 래스터 색 추적
+6d,CB,첫 충전 끝,212,mAh/g,4.25,V vs Li/Li+,±1.5,틀 선에 닿는 자리
+6d,CB,첫 방전 끝,157,mAh/g,2.5,V vs Li/Li+,±1,
+6d,VGCF,첫 충전 끝,205.5,mAh/g,4.25,V vs Li/Li+,±1.5,틀 선에 닿는 자리
+6d,VGCF,첫 방전 끝,160,mAh/g,2.5,V vs Li/Li+,±1,
+S7,CB,회차별 용량,1,cycle,152.0,mAh/g,±1.5,첫 점은 VGCF 표식에 가려짐
+S7,CB,회차별 용량,2,cycle,150.1,mAh/g,±1.5,
+S7,CB,회차별 용량,3,cycle,149.0,mAh/g,±1.5,
+S7,CB,회차별 용량,4,cycle,146.7,mAh/g,±1.5,
+S7,CB,회차별 용량,5,cycle,145.6,mAh/g,±1.5,
+S7,CB,회차별 용량,6,cycle,143.6,mAh/g,±1.5,
+S7,CB,회차별 용량,7,cycle,141.9,mAh/g,±1.5,
+S7,CB,회차별 용량,8,cycle,140.6,mAh/g,±1.5,
+S7,CB,회차별 용량,9,cycle,139.8,mAh/g,±1.5,
+S7,CB,회차별 용량,10,cycle,136.9,mAh/g,±1.5,
+S7,CB,회차별 용량,11,cycle,136.3,mAh/g,±1.5,
+S7,CB,회차별 용량,12,cycle,135.5,mAh/g,±1.5,
+S7,CB,회차별 용량,13,cycle,134.0,mAh/g,±1.5,
+S7,CB,회차별 용량,14,cycle,130.9,mAh/g,±1.5,
+S7,CB,회차별 용량,15,cycle,132.5,mAh/g,±1.5,
+S7,CB,회차별 용량,16,cycle,132.5,mAh/g,±1.5,
+S7,CB,회차별 용량,17,cycle,133.2,mAh/g,±1.5,
+S7,CB,회차별 용량,18,cycle,131.3,mAh/g,±1.5,
+S7,CB,회차별 용량,19,cycle,131.9,mAh/g,±1.5,
+S7,CB,회차별 용량,20,cycle,130.5,mAh/g,±1.5,
+S7,CB,회차별 용량,21,cycle,130.0,mAh/g,±1.5,
+S7,CB,회차별 용량,22,cycle,130.0,mAh/g,±1.5,
+S7,CB,회차별 용량,23,cycle,129.4,mAh/g,±1.5,
+S7,CB,회차별 용량,24,cycle,129.4,mAh/g,±1.5,
+S7,CB,회차별 용량,25,cycle,128.8,mAh/g,±1.5,
+S7,CB,회차별 용량,26,cycle,128.2,mAh/g,±1.5,
+S7,CB,회차별 용량,27,cycle,126.3,mAh/g,±1.5,
+S7,CB,회차별 용량,28,cycle,129.8,mAh/g,±1.5,
+S7,CB,회차별 용량,29,cycle,128.2,mAh/g,±1.5,
+S7,CB,회차별 용량,30,cycle,128.4,mAh/g,±1.5,
+S7,CB,회차별 용량,31,cycle,127.1,mAh/g,±1.5,
+S7,CB,회차별 용량,32,cycle,125.7,mAh/g,±1.5,
+S7,CB,회차별 용량,33,cycle,125.1,mAh/g,±1.5,
+S7,CB,회차별 용량,34,cycle,124.9,mAh/g,±1.5,
+S7,CB,회차별 용량,35,cycle,124.2,mAh/g,±1.5,
+S7,CB,회차별 용량,36,cycle,124.6,mAh/g,±1.5,
+S7,CB,회차별 용량,37,cycle,124.9,mAh/g,±1.5,
+S7,CB,회차별 용량,38,cycle,124.6,mAh/g,±1.5,
+S7,CB,회차별 용량,39,cycle,126.3,mAh/g,±1.5,
+S7,CB,회차별 용량,40,cycle,125.7,mAh/g,±1.5,
+S7,CB,회차별 용량,41,cycle,123.4,mAh/g,±1.5,
+S7,CB,회차별 용량,42,cycle,123.4,mAh/g,±1.5,
+S7,CB,회차별 용량,43,cycle,123.9,mAh/g,±1.5,
+S7,CB,회차별 용량,44,cycle,122.4,mAh/g,±1.5,
+S7,CB,회차별 용량,45,cycle,122.7,mAh/g,±1.5,
+S7,CB,회차별 용량,46,cycle,121.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,1,cycle,153.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,2,cycle,153.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,3,cycle,153.8,mAh/g,±1.5,
+S7,VGCF,회차별 용량,4,cycle,153.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,5,cycle,154.1,mAh/g,±1.5,
+S7,VGCF,회차별 용량,6,cycle,156.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,7,cycle,153.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,8,cycle,153.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,9,cycle,152.2,mAh/g,±1.5,
+S7,VGCF,회차별 용량,10,cycle,152.0,mAh/g,±1.5,
+S7,VGCF,회차별 용량,11,cycle,150.8,mAh/g,±1.5,
+S7,VGCF,회차별 용량,12,cycle,150.0,mAh/g,±1.5,
+S7,VGCF,회차별 용량,13,cycle,152.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,14,cycle,152.4,mAh/g,±1.5,
+S7,VGCF,회차별 용량,15,cycle,153.0,mAh/g,±1.5,
+S7,VGCF,회차별 용량,16,cycle,152.3,mAh/g,±1.5,
+S7,VGCF,회차별 용량,17,cycle,151.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,18,cycle,151.9,mAh/g,±1.5,
+S7,VGCF,회차별 용량,19,cycle,151.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,20,cycle,151.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,21,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,22,cycle,150.7,mAh/g,±1.5,
+S7,VGCF,회차별 용량,23,cycle,150.4,mAh/g,±1.5,
+S7,VGCF,회차별 용량,24,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,25,cycle,151.3,mAh/g,±1.5,
+S7,VGCF,회차별 용량,26,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,27,cycle,151.2,mAh/g,±1.5,
+S7,VGCF,회차별 용량,28,cycle,151.2,mAh/g,±1.5,
+S7,VGCF,회차별 용량,29,cycle,150.8,mAh/g,±1.5,
+S7,VGCF,회차별 용량,30,cycle,150.8,mAh/g,±1.5,
+S7,VGCF,회차별 용량,31,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,32,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,33,cycle,151.0,mAh/g,±1.5,
+S7,VGCF,회차별 용량,34,cycle,151.3,mAh/g,±1.5,
+S7,VGCF,회차별 용량,35,cycle,150.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,36,cycle,150.7,mAh/g,±1.5,
+S7,VGCF,회차별 용량,37,cycle,150.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,38,cycle,150.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,39,cycle,150.2,mAh/g,±1.5,
+S7,VGCF,회차별 용량,40,cycle,150.8,mAh/g,±1.5,
+S7,VGCF,회차별 용량,41,cycle,150.1,mAh/g,±1.5,
+S7,VGCF,회차별 용량,42,cycle,150.6,mAh/g,±1.5,
+S7,VGCF,회차별 용량,43,cycle,149.4,mAh/g,±1.5,
+S7,VGCF,회차별 용량,44,cycle,149.1,mAh/g,±1.5,
+S7,VGCF,회차별 용량,45,cycle,149.5,mAh/g,±1.5,
+S7,VGCF,회차별 용량,46,cycle,148.6,mAh/g,±1.5,
+S5,음극 방전 뒤,임피던스 점,38,ohm (Zre),2,ohm (-Zim),±2,원 래스터 색 추적
+S5,음극 방전 뒤,임피던스 점,91,ohm (Zre),41,ohm (-Zim),±2,원 래스터 색 추적
+S5,음극 방전 뒤,임피던스 점,126,ohm (Zre),45.5,ohm (-Zim),±2,원 래스터 색 추적
+S5,음극 방전 뒤,임피던스 점,136,ohm (Zre),45.5,ohm (-Zim),±2,원 래스터 색 추적
+S5,음극 방전 뒤,임피던스 점,203,ohm (Zre),30,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,36,ohm (Zre),1,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,87,ohm (Zre),48,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,134,ohm (Zre),84,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,203,ohm (Zre),102.5,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,276,ohm (Zre),86,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,324,ohm (Zre),47,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,356,ohm (Zre),7,ohm (-Zim),±2,원 래스터 색 추적
+S5,양극 충전 뒤,임피던스 점,362,ohm (Zre),28,ohm (-Zim),±2,원 래스터 색 추적
+S6a,환원 산물 섞음,골 자리,32000,ohm (Zre),2300,ohm (-Zim),±1000,
+S4a,결정 성분 (초록),1.3 V 31P 맞춤 성분의 높이,95,px,,,±2,같은 바닥선에서 잰 높이
+S4a,87 ppm 성분 (붉은색),1.3 V 31P 맞춤 성분의 높이,24,px,,,±2,같은 바닥선에서 잰 높이
+3d,1 처음,25.6° 봉우리 높이 (바탕 뺌 · 상태 1 = 1),1.0,비,,,±0.05,세기의 정규화가 안 적힘
+3d,2 4.2 V,25.6° 봉우리 높이 (바탕 뺌 · 상태 1 = 1),0.82,비,,,±0.05,세기의 정규화가 안 적힘
+3d,3 1.3 V,25.6° 봉우리 높이 (바탕 뺌 · 상태 1 = 1),0.83,비,,,±0.05,세기의 정규화가 안 적힘

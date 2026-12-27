@@ -1,0 +1,539 @@
+{
+ "slug": "ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+  "76._Sup_Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Complex impedance (Z) plots of the In–Li/LiCoO2 cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    72,
+    549,
+    380
+   ],
+   "w": 1384,
+   "h": 1712,
+   "dpi": 400,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없고 위쪽 여백이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Discharge curves of the In–Li/LiCoO2 cells. The horizontal axes indicate the specific capacity calculated on the basis of the weight of the uncoated or coated LiCoO2.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    402,
+    549,
+    735
+   ],
+   "w": 1384,
+   "h": 1851,
+   "dpi": 400,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Charge curves of the In–Li/LiCoO2 cells at the beginning of the first charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    143,
+    294,
+    379
+   ],
+   "w": 1384,
+   "h": 1312,
+   "dpi": 400,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Figure 4. High-rate capability of C/LiCoO2 batteries. a) Discharge curves of the battery at various current densities. The horizontal axis indicates the specific capacity that was calculated on the basis of the weight of both the cathode and anode mixtures (12.7 mg + 5.1 mg). b) Ragone plots. The plots for the present battery with the coated LiCoO2 (○) were derived from the discharge curves in (a). Data for the batteries with the uncoated LiCoO2 (◆) are also plotted. The shaded area indicates energy and power densities of commercialized lithium-ion batteries reported in the literature [16].",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    73,
+    549,
+    361
+   ],
+   "w": 1384,
+   "h": 1601,
+   "dpi": 400,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Gravimetric fractions and thickness of Li4Ti5O12 layer. Sample No. 1 2 5 7 10 20 30 Doses of the alkoxide solution [g] 14 28 70 98 140 280 420 Calculated fractions of Li4Ti5O12 [wt %] 0.09 0.18 0.44 0.62 0.89 1.76 2.61 Analytical fractions of Li4Ti5O12 [wt %] 0.09 0.18 0.47 0.66 0.97 2.08 3.36 Calculated thickness of Li4Ti5O12 [nm] 1 2 5 7 10 20 30 Analytical thickness of Li4Ti5O12 [nm] 1.1 2.2 5.4 7.8 11.3 24.8 38.9",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    74,
+    294,
+    173
+   ],
+   "w": 1557,
+   "h": 620,
+   "dpi": 450,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure 1. An SEM image (upper) of the Li4Ti5O12-coated LiCoO2 and its elemental mappings for Co (middle) and Ti (lower). The image and mappings were taken for the coated LiCoO2 of sample 5. The elemental mappings illustrated the uniform coating of Li4Ti5O12 over the surface of LiCoO2.",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    93,
+    515,
+    650
+   ],
+   "w": 1813,
+   "h": 2322,
+   "dpi": 300,
+   "src": "76._Sup_Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 다시 자름 (원문 이름은 Supporting Information 의 Figure 1)",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure 2. A TEM image of the Li4Ti5O12-coated LiCoO2. The image was taken for the coated LiCoO2 of sample 5. The thickness of the coating layer observed in the image was of the order of nanometer, which was consistent with that expected from the weight of the Li4Ti5O12 and the surface area of the LiCoO2 (ca. 5 nm).",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    93,
+    515,
+    392
+   ],
+   "w": 1813,
+   "h": 1247,
+   "dpi": 300,
+   "src": "76._Sup_Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 다시 자름 (원문 이름은 Supporting Information 의 Figure 2)",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p1_space_charge_idea",
+   "kind": "text",
+   "label": "p1_space_charge_idea",
+   "page": 1,
+   "file": "txt_p1_space_charge_idea.png",
+   "caption": "앞선 이온 전도 계면 연구와 견주어 공간 전하층이 계면 저항을 키운다는 생각 · 조성이 어긋나면 10⁻⁶ S/cm (앞 논문 인용)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    220,
+    549,
+    477.5
+   ],
+   "w": 1034,
+   "h": 1074,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p1_p2_li_transfer_sulfide_to_oxide",
+   "kind": "text",
+   "label": "p1_p2_li_transfer_sulfide_to_oxide",
+   "page": 1,
+   "file": "txt_p1_p2_li_transfer_sulfide_to_oxide.png",
+   "caption": "화학 퍼텐셜 차로 Li⁺ 가 황화물에서 산화물로 옮겨 가고, 전자 전도 산화물이면 더 커진다는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    559.5,
+    549,
+    736
+   ],
+   "w": 1038,
+   "h": 835,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단 (이어지는 조각을 붙임)",
+   "pieces": [
+    {
+     "page": 1,
+     "bbox": [
+      301,
+      559.5,
+      549,
+      736
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      45,
+      76,
+      294,
+      99.6
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_strategy_why_lto",
+   "kind": "text",
+   "label": "p2_strategy_why_lto",
+   "page": 2,
+   "file": "txt_p2_strategy_why_lto.png",
+   "caption": "이온만 통하는 산화물을 끼우는 전략과 Li₄Ti₅O₁₂ 를 고른 까닭 (1.5 V 아래에서만 Li 가 들어감)",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    99.6,
+    294,
+    358
+   ],
+   "w": 1038,
+   "h": 1077,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_eis_44_910_ohm",
+   "kind": "text",
+   "label": "p2_eis_44_910_ohm",
+   "page": 2,
+   "file": "txt_p2_eis_44_910_ohm.png",
+   "caption": "시료 이름의 뜻 · 반원을 계면으로 배정 · 44 Ω ↔ 910 Ω",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    358,
+    294,
+    581
+   ],
+   "w": 1038,
+   "h": 930,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_rate_64_4_percent",
+   "kind": "text",
+   "label": "p2_rate_64_4_percent",
+   "page": 2,
+   "file": "txt_p2_rate_64_4_percent.png",
+   "caption": "율속 — 5 mA/cm² 에서 64 % ↔ 4 % · 10 mA/cm² 에서 44 mAh/g",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    581,
+    294,
+    710
+   ],
+   "w": 1038,
+   "h": 539,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_p3_first_charge_slope",
+   "kind": "text",
+   "label": "p2_p3_first_charge_slope",
+   "page": 2,
+   "file": "txt_p2_p3_first_charge_slope.png",
+   "caption": "첫 충전의 비탈을 공간 전하층으로 푼 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    710,
+    294,
+    734
+   ],
+   "w": 1038,
+   "h": 492,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단 (이어지는 조각을 붙임)",
+   "pieces": [
+    {
+     "page": 2,
+     "bbox": [
+      45,
+      710,
+      294,
+      734
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      45,
+      76,
+      294,
+      122.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      45,
+      396,
+      294,
+      443
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_slope_fades_thick_coating",
+   "kind": "text",
+   "label": "p3_slope_fades_thick_coating",
+   "page": 3,
+   "file": "txt_p3_slope_fades_thick_coating.png",
+   "caption": "비탈이 두께와 함께 사라짐 · 두꺼우면 나빠지는 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    443,
+    294,
+    548.5
+   ],
+   "w": 1038,
+   "h": 441,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_graphite_cell_ragone",
+   "kind": "text",
+   "label": "p3_graphite_cell_ragone",
+   "page": 3,
+   "file": "txt_p3_graphite_cell_ragone.png",
+   "caption": "흑연 셀 · 전해질층과 케이스 무게를 뺀 에너지 밀도",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    548.7,
+    294,
+    701
+   ],
+   "w": 1038,
+   "h": 635,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_coating_recipe",
+   "kind": "text",
+   "label": "p3_coating_recipe",
+   "page": 3,
+   "file": "txt_p3_coating_recipe.png",
+   "caption": "코팅 조리법 — 알콕사이드 용액 · 유동층 분무 · 400 °C 30 분 산소",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    488.8,
+    549,
+    631.8
+   ],
+   "w": 1034,
+   "h": 597,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p3_icp_thickness",
+   "kind": "text",
+   "label": "p3_icp_thickness",
+   "page": 3,
+   "file": "txt_p3_icp_thickness.png",
+   "caption": "무게 몫을 정한 법 · 두께가 셈한 값보다 두꺼워진 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    631.4,
+    549,
+    736
+   ],
+   "w": 1034,
+   "h": 437,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_xrd_raman_microscopy",
+   "kind": "text",
+   "label": "p4_xrd_raman_microscopy",
+   "page": 4,
+   "file": "txt_p4_xrd_raman_microscopy.png",
+   "caption": "XRD · 라만 · 현미경의 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    195.6,
+    294,
+    272
+   ],
+   "w": 1038,
+   "h": 319,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_cell_assembly",
+   "kind": "text",
+   "label": "p4_cell_assembly",
+   "page": 4,
+   "file": "txt_p4_cell_assembly.png",
+   "caption": "두 전해질 · 셀 조립 (7 : 3 · 12.7 mg · 500 MPa · 1 cm)",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    271.8,
+    294,
+    423.4
+   ],
+   "w": 1038,
+   "h": 633,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_cycling_eis_conditions",
+   "kind": "text",
+   "label": "p4_cycling_eis_conditions",
+   "page": 4,
+   "file": "txt_p4_cycling_eis_conditions.png",
+   "caption": "충방전 전압 · 임피던스 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    423,
+    294,
+    527.5
+   ],
+   "w": 1038,
+   "h": 436,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_graphite_cell_conditions",
+   "kind": "text",
+   "label": "p4_graphite_cell_conditions",
+   "page": 4,
+   "file": "txt_p4_graphite_cell_conditions.png",
+   "caption": "흑연 셀 조건 — 유리 세라믹이 thio-LISICON 을 대신함",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    76,
+    549,
+    162.5
+   ],
+   "w": 1034,
+   "h": 362,
+   "dpi": 300,
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "76._Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "76._Sup_Enhancement_of_the_High-Rate_Capability_of_Solid-State_Lithium_Batteries_by_Nanoscale_Interfacial_Modification.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

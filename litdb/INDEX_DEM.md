@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 518편 · 생성 2026-12-27
+> digest 520편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -403,7 +403,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (47편)
+## 화학-기계 열화 · 계면 (48편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -453,6 +453,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `vanpeene2026_4d_nano_holotomography_dvc_graphite_silicon_chemomechanics` | 흑연–Si 복합 음극 (액체 전해질 LIB · Li 금속 반쪽 셀 · 적층압 ≈ 23 kPa) 의 첫 화성 사이클을 중단-operando 싱크로트론 X 선 나노 홀로토모그래피 (복셀 50 nm · 한 장 9 분 · 13 상태) + DVC (창 4 µm · 입자 56 개 추적) 로 본 4D 화학기계 — 두께 60 → 75  | experiment (interrupted-operando synchrotron X-ray nano-holo | 2026-11-23 | 🖼 77 |
 | `wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` | 다결정 NMC811 2차입자 파괴강도 σ_F = P_f/D² — 평판 압축 207 ± 49 MPa · 원뿔-구형 팁 67 ± 21 MPa (pristine) → 3 사이클 뒤 36 ± 15 · 4.3 V 에서 11 ± 4 MPa, 큰 입자일수록 약함, 파괴 양식은 입계(intergranular) Mode I crackin | exp (in situ SEM micro-indentation of isolated secondary par | 2026-09-26 | 🖼 16 |
 | `yun2023_deciphering_degradation_halide_vs_sulfide` | 필독 / 우리-랩 / ★최애 — Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes: Interfacial reaction versus ionic transport — Yun, Shin, Hoan | exp (impedance decoupling, SSRM/FS local mapping) + FEM (vol | 2026-06-26 | 🖼 5 |
+| `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` | 7 : 3 (질량비 LiCoO₂ : Li₁₀GeP₂S₁₂ · 고체 부피비 49 : 51) 은 두루 나은 절충이지 모든 잣대의 최적은 아니다 — 네 조성 가운데 첫 충전 뒤 양극 계면 저항이 가장 작고 0.1–5 C 용량이 늘 둘째 안이지만, 1 C 까지는 80 : 20, 5–10 C 는 60 : 40 의 용량이 더 높았다 | experiment: LiCoO2 + Li10GeP2S12 powder composite cathode (n | 2026-12-28 | 🖼 47 |
 | `zhao2022_lgps_particle_size_chemomechanical_failure_lithiation_insitu_sem` | LGPS (Li₁₀GeP₂S₁₂) 입자를 하나씩 Li 와 반응시키며 보면 3 µm 위는 부서지고, 1–3 µm 는 금이 가고, 1 µm 아래는 대체로 견딘다 — 저자가 든 응력의 원인은 누르는 힘이 아니라 반응 팽창 (부피 약 50 %) 이며, 누를 때의 파쇄 문턱은 재지 않았다 — Zhao · Zhao · … · Tan | 실험 (in situ FIB-SEM · W 탐침 contact 로 전위를 건 powder particle 하 | 2026-12-27 | 🖼 63 |
 
 ## Digital twin · ML 최적화 (6편)
@@ -466,7 +467,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (98편)
+## 기타 (99편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -544,6 +545,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage` | NMC622 + 비정질 Li₃PS₄ (70 : 30 wt) 복합 양극을 상온에서 255 MPa 로 누르고 꺼내어 센 값: 유지 10 분 → 15 시간에 기공 20.2 → 16.7 %, NMC 피복 25 → 76 %, NMC 부피로 나눈 겉넓이 1.72 → 1.80 µm⁻¹ (깨짐은 거의 그대로) — 오래 누른 쪽이 낫다는 | experiment - composite cathode powder compaction / densifica | 2026-12-27 | 🖼 44 |
 | `pinson1998_coordination_number_binary_sphere_mixtures` | 강철구 이원 충전층의 전체 평균 배위수는 6.29 부근에 머물지만 큰 구 한 개가 만나는 작은 구의 수는 수십까지 늘어난다 — 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. (J. Phys. D: Appl. Phys. 1998) | 실험 · 3D 강철구 중력 충전 · 액교 흔적으로 실접촉을 구별해 크기쌍별 계수 | 2026-11-29 | 🖼 10 |
 | `planden2025_pybop_battery_model_parameterisation_design_optimisation` | PyBOP — PyBaMM 전지 모델의 매개변수 추정 (결정론 최적화 12 종 · 베이즈 표본추출 17 종) · 설계 최적화 파이썬 패키지 (Simulator · Cost · Problem · Optimiser/Sampler 네 부품) — 합성 자료 SPM 두 매개변수 (음극 입자 확산계수 · 접점 저항) 되찾기 · EI | tool (continuum battery-model software · Python parameter id | 2026-12-21 | 🖼 34 |
+| `randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode` | 섬유 모양 탄소는 첫 사이클의 활물질 이용률을 올린다 — VGCF 2.9 wt% 로 첫 방전 121 → 150 mAh/g (NCM622 + β-Li₃PS₄ · 0.1 C) · 계산도 같은 방향 · 대신 맨 VGCF 는 50 사이클 뒤 29 % 만 남고, 같은 VGCF 에 알루미나 2–3 nm 를 입히면 52 % 다 (전지 | experiment + microstructure simulation: carbon additive morp | 2026-12-28 | 🖼 49 |
 | `raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox` | BattMo — MATLAB 유한체적 DFN 바탕 전지 셀 모델 도구 (P2D · P3D · 3D 코인 · 파우치 · 젤리롤 형상 라이브러리 · 전기화학-열 완전 결합 · 자동미분 + 수반 (adjoint) 기울기로 보정 · 설계 최적화 · 계산 그래프 모델 구조 · JSON + BattINFO 입력) — 소프트웨어 소개 | tool (continuum cell-model software · MATLAB finite-volume D | 2026-12-21 | 🖼 19 |
 | `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` | Evaluation of elastic modulus of Li₂S–P₂S₅ glassy solid electrolyte by ultrasonic sound velocity measurement and compression test — Sakuda, Hayashi, Takigawa, Higashi, Tatsumisago  | exp · powder compaction 펠릿 (가루 상온 · 열간 일축 가압) · 초음파 음속 (종파 · | 2026-12-18 | 🖼 19 |
 | `sakuda2013_sulfide_mechanical_property` | 황화물 SE의 "유리한 기계적 물성" — 상온 가압소결·Young's modulus·이온전도도 — Sakuda (Sci. Rep. 2013) | DEM | 2026-07-28 | 🖼 9 |

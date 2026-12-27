@@ -1,0 +1,211 @@
+# 원 래스터 (fig 2a 1458x462 · 3 1667x1206 · 4 1333x604 · 5 1667x1263 · 6 1250x579 · 8 2042x644 px) 에서 눈금 화소를 맞춰 읽음 (S 그림은 692 px 폭). err = 판독 오차 (셀 산포 아님). 사이클 점은 솎아 적음.
+figure,series,x_name,x,y_name,y,err
+2a,VGCF,additive_wt_pct,0.5,tau2,25.8,0.3
+2a,VGCF,additive_wt_pct,0.75,tau2,12.0,0.3
+2a,VGCF,additive_wt_pct,1,tau2,10.5,0.3
+2a,VGCF,additive_wt_pct,2,tau2,7.0,0.3
+2a,VGCF,additive_wt_pct,3,tau2,6.0,0.3
+2a,VGCF,additive_wt_pct,4,tau2,5.5,0.3
+2a,VGCF,additive_wt_pct,5,tau2,4.8,0.3
+2a,VGCF,additive_wt_pct,6,tau2,4.2,0.3
+2a,VGCF,additive_wt_pct,0.5,kappa_eff_S_cm,0.025,0.03
+2a,VGCF,additive_wt_pct,0.75,kappa_eff_S_cm,0.086,0.03
+2a,VGCF,additive_wt_pct,1,kappa_eff_S_cm,0.132,0.03
+2a,VGCF,additive_wt_pct,2,kappa_eff_S_cm,0.392,0.03
+2a,VGCF,additive_wt_pct,3,kappa_eff_S_cm,0.666,0.03
+2a,VGCF,additive_wt_pct,4,kappa_eff_S_cm,0.966,0.03
+2a,VGCF,additive_wt_pct,5,kappa_eff_S_cm,1.358,0.03
+2a,VGCF,additive_wt_pct,6,kappa_eff_S_cm,1.851,0.03
+2a,C65,additive_wt_pct,1,kappa_eff_S_cm,0,0.01
+2a,C65,additive_wt_pct,2,kappa_eff_S_cm,0,0.01
+2a,C65,additive_wt_pct,3,kappa_eff_S_cm,0,0.01
+2a,C65,additive_wt_pct,4,kappa_eff_S_cm,0,0.01
+2a,C65,additive_wt_pct,5,kappa_eff_S_cm,0,0.01
+3,VGCF 1st cycle,peak_V_vs_InLi,3.19,I_mA,0.78,0.03
+3,C65 1st cycle,peak_V_vs_InLi,3.48,I_mA,0.83,0.03
+3,CNT 1st cycle,peak_V_vs_InLi,3.8,I_mA,2.15,0.03
+3,KBC 1st cycle shoulder,V_vs_InLi,4.1,I_mA,1.6,0.08
+3,KBC 1st cycle noisy peak,V_vs_InLi,4.55,I_mA,2.65,0.08
+3,KBC 1st cycle noisy end,V_vs_InLi,5.35,I_mA,3.95,0.08
+3,VGCF 2nd cycle,peak_V_vs_InLi,2.02,I_mA,0.35,0.02
+3,C65 2nd cycle,peak_V_vs_InLi,1.99,I_mA,0.22,0.02
+3,VGCF 1st cycle,V_vs_InLi,3.68,I_mA,0.59,0.03
+3,C65 1st cycle,V_vs_InLi,3.68,I_mA,0.81,0.03
+3,CNT 1st cycle,V_vs_InLi,3.68,I_mA,2.1,0.03
+3,KBC 1st cycle,V_vs_InLi,3.68,I_mA,1.47,0.03
+4a,"S_ox1 main height, VGCF / LPS reference (zoom panel)",ratio,,rel,0.99,0.05
+4a,"S_ox2 main height, VGCF / LPS reference (zoom panel)",ratio,,rel,6,1.5
+5a,VGCF,U_V_vs_Li,4.3,charge_mAh_g,201.1,1
+5a,C65,U_V_vs_Li,4.3,charge_mAh_g,170.1,1
+5a,CNT,U_V_vs_Li,4.3,charge_mAh_g,121.8,1
+5a,KBC,U_V_vs_Li,4.3,charge_mAh_g,93.8,1
+5a,none,U_V_vs_Li,4.3,charge_mAh_g,168.5,1
+5a,VGCF,U_V_vs_Li,3.7,charge_mAh_g,15.7,1
+5a,C65,U_V_vs_Li,3.7,charge_mAh_g,17.0,1
+5a,CNT,U_V_vs_Li,3.7,charge_mAh_g,64.6,1
+5a,KBC,U_V_vs_Li,3.7,charge_mAh_g,74.7,1
+5a,none,U_V_vs_Li,3.7,charge_mAh_g,0.9,1
+5b,VGCF,discharge_mAh_g,10,U_V_vs_Li,3.975,0.008
+5b,VGCF,discharge_mAh_g,25,U_V_vs_Li,3.871,0.008
+5b,VGCF,discharge_mAh_g,50,U_V_vs_Li,3.732,0.008
+5b,VGCF,discharge_mAh_g,75,U_V_vs_Li,3.654,0.008
+5b,VGCF,discharge_mAh_g,100,U_V_vs_Li,3.597,0.008
+5b,C65,discharge_mAh_g,10,U_V_vs_Li,3.871,0.008
+5b,C65,discharge_mAh_g,25,U_V_vs_Li,3.752,0.008
+5b,C65,discharge_mAh_g,50,U_V_vs_Li,3.626,0.008
+5b,C65,discharge_mAh_g,75,U_V_vs_Li,3.548,0.008
+5b,C65,discharge_mAh_g,100,U_V_vs_Li,3.383,0.008
+5b,none,discharge_mAh_g,10,U_V_vs_Li,3.863,0.008
+5b,none,discharge_mAh_g,25,U_V_vs_Li,3.752,0.008
+5b,none,discharge_mAh_g,50,U_V_vs_Li,3.613,0.008
+5b,none,discharge_mAh_g,75,U_V_vs_Li,3.539,0.008
+5b,none,discharge_mAh_g,100,U_V_vs_Li,3.458,0.008
+5b,VGCF,U_V_vs_Li,2.6,discharge_mAh_g,150.4,1
+5b,C65,U_V_vs_Li,2.6,discharge_mAh_g,112.3,1
+5b,CNT,U_V_vs_Li,2.6,discharge_mAh_g,17.6,1
+5b,KBC,U_V_vs_Li,2.6,discharge_mAh_g,1.0,1
+5b,none,U_V_vs_Li,2.6,discharge_mAh_g,121.1,1
+5c,VGCF,cycle,1,discharge_mAh_g,150,1.5
+5c,VGCF,cycle,2,discharge_mAh_g,146.5,1.5
+5c,VGCF,cycle,5,discharge_mAh_g,139,1.5
+5c,VGCF,cycle,10,discharge_mAh_g,125.5,1.5
+5c,VGCF,cycle,15,discharge_mAh_g,110.3,1.5
+5c,VGCF,cycle,20,discharge_mAh_g,96.6,1.5
+5c,VGCF,cycle,25,discharge_mAh_g,86.5,1.5
+5c,VGCF,cycle,30,discharge_mAh_g,79.1,1.5
+5c,C65,cycle,1,discharge_mAh_g,112.9,1.5
+5c,C65,cycle,2,discharge_mAh_g,112.3,1.5
+5c,C65,cycle,5,discharge_mAh_g,111.2,1.5
+5c,C65,cycle,10,discharge_mAh_g,107.3,1.5
+5c,C65,cycle,15,discharge_mAh_g,103.4,1.5
+5c,C65,cycle,20,discharge_mAh_g,100.4,1.5
+5c,C65,cycle,25,discharge_mAh_g,97,1.5
+5c,C65,cycle,30,discharge_mAh_g,94.6,1.5
+5c,none,cycle,1,discharge_mAh_g,121.5,1.5
+5c,none,cycle,2,discharge_mAh_g,116.3,1.5
+5c,none,cycle,5,discharge_mAh_g,107.5,1.5
+5c,none,cycle,10,discharge_mAh_g,95.2,1.5
+5c,none,cycle,15,discharge_mAh_g,87.3,1.5
+5c,none,cycle,20,discharge_mAh_g,83.3,1.5
+5c,none,cycle,25,discharge_mAh_g,79.1,1.5
+5c,none,cycle,30,discharge_mAh_g,74,1.5
+5c,VGCF,cycle,1,charge_mAh_g,200.8,1.5
+5c,C65,cycle,1,charge_mAh_g,169.6,1.5
+5c,none,cycle,1,charge_mAh_g,164.8,1.5
+5c,CNT,cycle,1,charge_mAh_g,122,1.5
+5c,KBC,cycle,1,charge_mAh_g,93.8,1.5
+5d,VGCF 0 %,U_V_vs_Li,4.3,charge_mAh_g,168.7,1
+5d,VGCF 0 %,U_V_vs_Li,2.6,discharge_mAh_g,121.1,1
+5d,VGCF 0 %,U_V_vs_Li,3.7,charge_mAh_g,0.8,1
+5d,VGCF 0.5 %,U_V_vs_Li,4.3,charge_mAh_g,185.3,1
+5d,VGCF 0.5 %,U_V_vs_Li,2.6,discharge_mAh_g,132.5,1
+5d,VGCF 0.5 %,U_V_vs_Li,3.7,charge_mAh_g,1.0,1
+5d,VGCF 1 %,U_V_vs_Li,4.3,charge_mAh_g,196.0,1
+5d,VGCF 1 %,U_V_vs_Li,2.6,discharge_mAh_g,143.5,1
+5d,VGCF 1 %,U_V_vs_Li,3.7,charge_mAh_g,1.0,1
+5d,VGCF 2 %,U_V_vs_Li,4.3,charge_mAh_g,206.7,1
+5d,VGCF 2 %,U_V_vs_Li,2.6,discharge_mAh_g,148.2,1
+5d,VGCF 2 %,U_V_vs_Li,3.7,charge_mAh_g,3.0,1
+5d,VGCF 3 %,U_V_vs_Li,4.3,charge_mAh_g,221.3,1
+5d,VGCF 3 %,U_V_vs_Li,2.6,discharge_mAh_g,153.5,1
+5d,VGCF 3 %,U_V_vs_Li,3.7,charge_mAh_g,13.2,1
+5d,VGCF 4 %,U_V_vs_Li,4.3,charge_mAh_g,227.0,1
+5d,VGCF 4 %,U_V_vs_Li,2.6,discharge_mAh_g,157.7,1
+5d,VGCF 4 %,U_V_vs_Li,3.7,charge_mAh_g,13.2,1
+6a,exp VGCF,discharge_mAh_g,6.5,U_V_vs_Li,4.103,0.012
+6a,exp VGCF,discharge_mAh_g,19.9,U_V_vs_Li,4.006,0.012
+6a,exp VGCF,discharge_mAh_g,29.6,U_V_vs_Li,3.953,0.012
+6a,exp VGCF,discharge_mAh_g,40.8,U_V_vs_Li,3.89,0.012
+6a,exp VGCF,discharge_mAh_g,50.8,U_V_vs_Li,3.839,0.012
+6a,exp VGCF,discharge_mAh_g,60.1,U_V_vs_Li,3.795,0.012
+6a,exp VGCF,discharge_mAh_g,80.1,U_V_vs_Li,3.734,0.012
+6a,exp VGCF,discharge_mAh_g,92.9,U_V_vs_Li,3.7,0.012
+6a,exp VGCF,discharge_mAh_g,105.6,U_V_vs_Li,3.677,0.012
+6a,exp VGCF,discharge_mAh_g,124.2,U_V_vs_Li,3.629,0.012
+6a,exp VGCF,discharge_mAh_g,137.6,U_V_vs_Li,3.576,0.012
+6a,exp VGCF,discharge_mAh_g,148.8,U_V_vs_Li,3.361,0.012
+6a,exp VGCF,discharge_mAh_g,152.5,U_V_vs_Li,2.916,0.012
+6a,exp VGCF,discharge_mAh_g,153.3,U_V_vs_Li,2.62,0.012
+6a,exp C65,discharge_mAh_g,6.5,U_V_vs_Li,3.908,0.012
+6a,exp C65,discharge_mAh_g,13.2,U_V_vs_Li,3.845,0.012
+6a,exp C65,discharge_mAh_g,25.3,U_V_vs_Li,3.752,0.012
+6a,exp C65,discharge_mAh_g,32.2,U_V_vs_Li,3.7,0.012
+6a,exp C65,discharge_mAh_g,48.2,U_V_vs_Li,3.631,0.012
+6a,exp C65,discharge_mAh_g,57.5,U_V_vs_Li,3.604,0.012
+6a,exp C65,discharge_mAh_g,65,U_V_vs_Li,3.578,0.012
+6a,exp C65,discharge_mAh_g,78.4,U_V_vs_Li,3.531,0.012
+6a,exp C65,discharge_mAh_g,92.6,U_V_vs_Li,3.452,0.012
+6a,exp C65,discharge_mAh_g,101.3,U_V_vs_Li,3.343,0.012
+6a,exp C65,discharge_mAh_g,108.9,U_V_vs_Li,3.019,0.012
+6a,exp C65,discharge_mAh_g,111.9,U_V_vs_Li,2.64,0.012
+6a,exp reference,discharge_mAh_g,25,U_V_vs_Li,3.89,0.012
+6a,exp reference,discharge_mAh_g,50,U_V_vs_Li,3.741,0.012
+6a,exp reference,discharge_mAh_g,75,U_V_vs_Li,3.665,0.012
+6a,exp reference,discharge_mAh_g,100,U_V_vs_Li,3.586,0.012
+6a,exp reference,discharge_mAh_g,120.1,U_V_vs_Li,2.877,0.012
+6a,exp reference,discharge_mAh_g,121.6,U_V_vs_Li,2.676,0.012
+6a,sim reference,U_V_vs_Li,2.6,discharge_mAh_g,116.4,1
+6a,sim C65,U_V_vs_Li,2.6,discharge_mAh_g,118.1,1
+6a,sim VGCF,U_V_vs_Li,2.6,discharge_mAh_g,159.8,1
+6a,sim reference,discharge_mAh_g,50,U_V_vs_Li,3.7,0.01
+6a,sim VGCF,discharge_mAh_g,50,U_V_vs_Li,3.738,0.01
+6a,sim C65,discharge_mAh_g,50,U_V_vs_Li,3.69,0.01
+8a,AlxOy VGCF,cycle,1,discharge_mAh_g,154.1,1
+8a,bare VGCF,cycle,1,discharge_mAh_g,150.2,1
+8a,no carbon,cycle,1,discharge_mAh_g,122.0,1
+8a,AlxOy VGCF,cycle,2,discharge_mAh_g,150.7,1
+8a,bare VGCF,cycle,2,discharge_mAh_g,147.0,1
+8a,no carbon,cycle,2,discharge_mAh_g,117.0,1
+8a,AlxOy VGCF,cycle,5,discharge_mAh_g,145.7,1
+8a,bare VGCF,cycle,5,discharge_mAh_g,139.3,1
+8a,no carbon,cycle,5,discharge_mAh_g,107.2,1
+8a,AlxOy VGCF,cycle,10,discharge_mAh_g,138.0,1
+8a,bare VGCF,cycle,10,discharge_mAh_g,125.9,1
+8a,no carbon,cycle,10,discharge_mAh_g,94.8,1
+8a,AlxOy VGCF,cycle,15,discharge_mAh_g,129.3,1
+8a,bare VGCF,cycle,15,discharge_mAh_g,110.9,1
+8a,no carbon,cycle,15,discharge_mAh_g,87.4,1
+8a,AlxOy VGCF,cycle,20,discharge_mAh_g,119.1,1
+8a,bare VGCF,cycle,20,discharge_mAh_g,97.4,1
+8a,no carbon,cycle,20,discharge_mAh_g,83.0,1
+8a,AlxOy VGCF,cycle,25,discharge_mAh_g,108.5,1
+8a,bare VGCF,cycle,25,discharge_mAh_g,87.4,1
+8a,no carbon,cycle,25,discharge_mAh_g,78.1,1
+8a,AlxOy VGCF,cycle,30,discharge_mAh_g,100.2,1
+8a,bare VGCF,cycle,30,discharge_mAh_g,79.4,1
+8a,no carbon,cycle,30,discharge_mAh_g,73.9,1
+8a,AlxOy VGCF,cycle,35,discharge_mAh_g,94.1,1
+8a,bare VGCF,cycle,35,discharge_mAh_g,70.4,1
+8a,no carbon,cycle,35,discharge_mAh_g,69.4,1
+8a,AlxOy VGCF,cycle,36,discharge_mAh_g,92.8,1
+8a,bare VGCF,cycle,36,discharge_mAh_g,68.3,1
+8a,no carbon,cycle,36,discharge_mAh_g,68.5,1
+8a,AlxOy VGCF,cycle,40,discharge_mAh_g,89.1,1
+8a,bare VGCF,cycle,40,discharge_mAh_g,61.5,1
+8a,no carbon,cycle,40,discharge_mAh_g,65.2,1
+8a,AlxOy VGCF,cycle,45,discharge_mAh_g,84.6,1
+8a,bare VGCF,cycle,45,discharge_mAh_g,53.0,1
+8a,no carbon,cycle,45,discharge_mAh_g,60.7,1
+8a,AlxOy VGCF,cycle,50,discharge_mAh_g,80.6,1
+8a,bare VGCF,cycle,50,discharge_mAh_g,44.1,1
+8a,no carbon,cycle,50,discharge_mAh_g,56.5,1
+8a,AlxOy VGCF,cycle,1,coulombic_eff_pct,77.2,0.5
+8a,bare VGCF,cycle,1,coulombic_eff_pct,74.6,0.5
+8a,no carbon,cycle,1,coulombic_eff_pct,74.1,0.5
+8b,AlxOy VGCF,point,min between arcs,ReZ_ohm,562,5
+8b,AlxOy VGCF,point,low-frequency end of second arc,ReZ_ohm,652,6
+8b,no carbon,point,min between arcs,ReZ_ohm,578,5
+8b,no carbon,point,low-frequency end of second arc,ReZ_ohm,668,6
+8b,bare VGCF,point,min between arcs,ReZ_ohm,657,5
+8b,bare VGCF,point,low-frequency end of second arc,ReZ_ohm,762,6
+S9,VGCF,charge_mAh_g,0.086,U_V_vs_Li,2.893,0.005
+S9,C65,charge_mAh_g,0.086,U_V_vs_Li,2.883,0.005
+S9,CNT,charge_mAh_g,0.086,U_V_vs_Li,2.713,0.005
+S9,KBC,charge_mAh_g,0.086,U_V_vs_Li,2.636,0.005
+S6,VGCF 1st cycle (1.98-3.68 V),peak_V_vs_InLi,3.37,I_mA,0.82,0.02
+S8,VGCF,cycle,1,charge_mAh_g,201,1
+S8,VGCF,cycle,1,discharge_mAh_g,150.4,1
+S8,VGCF,cycle,2,charge_mAh_g,151,1
+S8,VGCF,cycle,2,discharge_mAh_g,147.3,1
+S8,VGCF,cycle,3,charge_mAh_g,147,1
+S8,VGCF,cycle,3,discharge_mAh_g,144.5,1
