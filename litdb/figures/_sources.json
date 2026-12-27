@@ -6889,5 +6889,13 @@
   "pdfs": [
    "37._Effect_of_process_duration_on_electrochemical_performance_in_composite_cathodes_for_all-solid-state_Li-Ion_batteries_processed_via_warm_isostatic_pressing.pdf"
   ]
+ },
+ "perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage": {
+  "figures": 44,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf"
+  ]
  }
 }

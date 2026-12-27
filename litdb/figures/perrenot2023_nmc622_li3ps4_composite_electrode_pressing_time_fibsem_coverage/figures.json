@@ -1,0 +1,1317 @@
+{
+ "slug": "perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+  "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Composite electrode pressed at 255 MPa for (a−c) 10 min and (d−f) 15h. (a, d) Secondary electrons images, (b, e) segmented images, and (c, f) 3D reconstruction with NMC 622 in green, LPS in blue, and porosity in orange.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559,
+    377
+   ],
+   "w": 2535,
+   "h": 1606,
+   "dpi": 350,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    129.4,
+    54.4,
+    477.4,
+    351.8
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Composite electrode pressed at 255 MPa for 15h after the first charge. (a) Secondary electrons images, (b) segmented images, and (c) 3D reconstruction with NMC 622 in green, LPS in blue, and porosity in orange.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559,
+    240
+   ],
+   "w": 2535,
+   "h": 940,
+   "dpi": 350,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    129.4,
+    54.4,
+    477.4,
+    215.0
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. NMC in the composite positive electrode (secondary electrons image) sintered 15h at 255 MPa in (a) pristine state and (b) after the first charge extracted from the FIB-SEM stacks with the NMC in light gray, LPS in dark gray, and porosity in black. The inner porosity is highlighted in orange. c) imprint of the NMC on the LPS underlying the NMC volume change, secondary electrons images extracted from the FIB-SEM stack in the charge state.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    247,
+    559,
+    555
+   ],
+   "w": 2535,
+   "h": 1548,
+   "dpi": 350,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    129.4,
+    244.5,
+    477.4,
+    509.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Secondary electrons image of the overall cross-section of composite electrode (255−15h) after 1 cycle (discharge) and (b−f) close-ups. The scale bars represent 10 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559,
+    520
+   ],
+   "w": 2748,
+   "h": 2495,
+   "dpi": 380,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    129.4,
+    54.4,
+    477.4,
+    495.0
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Secondary electrons image of the overall cross-section of the composite 255 MPa-15 h electrode after 11 cycles and (b−d) close-ups. The scale bars represent 4 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559,
+    327
+   ],
+   "w": 2748,
+   "h": 1476,
+   "dpi": 380,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    129.4,
+    54.4,
+    477.4,
+    301.8
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1 : Estimation from 2D images of the developed specific surface of NMC622 as a function of the applied pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    118,
+    546,
+    530
+   ],
+   "w": 2184,
+   "h": 1882,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    116.2,
+    477.0,
+    454.1
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Secondary electron images of NMC622 at different magnification. On the left, the entire NMC secondary particles. On the right, a close-up to reveal the small primary particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    354
+   ],
+   "w": 2184,
+   "h": 1322,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    511.1,
+    291.8
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Scheme representing the degradation that might occurred in the solid-state batteries with the consequences on the electrochemical data. Image of the particle is adapted with the permission from ref. 1. Copyright 2023 Royal Society of Chemistry.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    648
+   ],
+   "w": 2184,
+   "h": 2628,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    101.4,
+    66.0,
+    446.5,
+    574.5
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Specific capacity retention for the cell NMC622 vs. LixIn cycled at C/20 rate at RT, a) composite compressed at 255 MPa for 10 min, b) composite compressed at 255 MPa for 15 h.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    305
+   ],
+   "w": 2184,
+   "h": 1104,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    549.0,
+    239.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Normalized galvanostatic curves during charge to see the evolution of the polarisation along cycling. a (delithiation) of the composite electrode compressed at 255 MPa for 10 min, b (delithiation) of the composite electrode compressed at 255 MPa for 15 h.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    330,
+    546,
+    621
+   ],
+   "w": 2184,
+   "h": 1344,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    328.5,
+    549.0,
+    515.8
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. a) Evolution of the specific charge and relative contribution of the galvanostatic and potentiostatic charge obtained during charge & discharge. a (lithiation) of the composite electrode compressed at 255 MPa for 10 min, b (lithiation) of the composite electrode compressed at 255 MPa for 15 h.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    350
+   ],
+   "w": 2184,
+   "h": 1304,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    549.0,
+    249.0
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Evolution of the current response during the one-hour potentiostatic step, a) composite compressed at 255 MPa for 10 min, b) composite compressed at 255 MPa for 15 h.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    367,
+    546,
+    647
+   ],
+   "w": 2184,
+   "h": 1295,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    327.8,
+    531.3,
+    561.8
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Representative Elementary Volume (REV) of the three segmented phases, NMC622, LPS & porosity of the sample sintered at a) 127 MPa for 10 min, b) 255 MPa for 10 min and c) 255 MPa for 15 h",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    305
+   ],
+   "w": 2184,
+   "h": 1104,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    82.2,
+    66.0,
+    529.7,
+    199.1
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. 3D reconstruction of the FIB-SEM tomographies of the composite electrode sintered a) 255 MPa and 10 min; b) 255 MPa and 15 h, and c) 255 MPa and 15 h after the first charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    331,
+    546,
+    550
+   ],
+   "w": 2184,
+   "h": 1024,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    280.9,
+    517.1,
+    485.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Local thickness distribution of the electrolyte in the composite cathode for the 10 min sample in yellow and the 15 h sample in purple.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    413
+   ],
+   "w": 2184,
+   "h": 1584,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    134.8,
+    66.0,
+    486.8,
+    338.2
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 10,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Results of electronic DC polarization measurements using an ion blocking symmetric configuration (stainless steel / composite electrode / stainless steel). (a &b) Current response against time for the 10 min and 15 h compressed electrode, respectively, and (c & d) corresponding linear Ohmic behaviour of the composite electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    524
+   ],
+   "w": 2184,
+   "h": 2077,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    531.3,
+    423.1
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 11,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Results of ionic DC polarization measurements using an electron blocking symmetric configuration (stainless steel/ Li-In/ SE/ composite/ SE/ Li-In/ stainless steel). (a &b) Current response against time for the 10 min and 15 h compressed electrode, respectively, and (c & d) corresponding linear Ohmic behaviour of the composite electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    492
+   ],
+   "w": 2184,
+   "h": 1935,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    98.2,
+    66.0,
+    513.1,
+    391.5
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 12,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. First galvanostatic cycling of 255-10m (purple) and 255-15h (green) at C/20 rate between 2.7 and 4.2 V vs. Li+/Li with a potential hold of 1 h. The liquid electrolyte cell was cycled at C/10 rate between 3.0 and 4.3 V vs. Li+/Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    98,
+    546,
+    526
+   ],
+   "w": 2184,
+   "h": 1953,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    104.4,
+    98.4,
+    461.4,
+    392.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 13,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Representative Elementary Volume of the three segmented phase, NMC, LPS & Porosity of the sample sintered at 255 MPa for 15 h after the first cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    406
+   ],
+   "w": 2184,
+   "h": 1553,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    128.0,
+    66.0,
+    484.0,
+    341.2
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 14,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Secondary electrons image extracted from the composite electrode (255 MPa and 15 h) stack of a, b) pristine state; c, d) at the end of the first charge; Orange arrows highlights the internal fracture of the NMC622 particles. The scale bars represent 10 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    633
+   ],
+   "w": 2184,
+   "h": 2562,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    531.3,
+    527.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 15,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Local thickness distribution of the electrolyte in the composite cathode pressed for 15 h for the pristine sample in purple and after the first charge sample in grey.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    92,
+    546,
+    407
+   ],
+   "w": 2184,
+   "h": 1451,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    98.0,
+    91.8,
+    374.8,
+    327.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Summary of All of the Results Extracted from Tomographies. (a) Composite electrode made with 70:30 wt % NMC622:LPS ratio. Conversion to weight percentage to volume fraction is made using the density ρLPS = 1.88 g/cm3 and ρNMC = 4.6 g/cm3.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    56,
+    559,
+    250
+   ],
+   "w": 2535,
+   "h": 994,
+   "dpi": 350,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    46.5,
+    53.5,
+    560.5,
+    108.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 11,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Summary of the ionic/electronic tortuosity extracted from DC polarisation test.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    533,
+    546,
+    637
+   ],
+   "w": 2184,
+   "h": 514,
+   "dpi": 320,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    67.0,
+    533.0,
+    537.3,
+    638.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 캡션이 빠지거나 그림이 잘려 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 4,
+   "file": "eq_1_nmc_coverage.png",
+   "caption": "식 (1) p.4 — NMC 피복 % coverage_NMC = A_NMC active / A_NMC × 100 (A_NMC active = LPS 에 닿은 NMC 겉넓이 · A_NMC = NMC 전체 겉넓이)",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    692,
+    559,
+    726
+   ],
+   "w": 1594,
+   "h": 263,
+   "dpi": 450,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 손 크롭 (PyMuPDF clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p02_nmc_alone_pressed",
+   "page": 2,
+   "file": "txt_p02_nmc_alone_pressed.png",
+   "caption": "p.2 — LPS 20 ↔ NMC111 199 GPa · NMC 끼리 닿은 곳에서 2차 입자가 깨질 것으로 보고, NMC 만 눌러 수지를 채워 봄",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    622,
+    294,
+    756.5
+   ],
+   "w": 1140,
+   "h": 649,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p02_developed_surface",
+   "page": 2,
+   "file": "txt_p02_developed_surface.png",
+   "caption": "p.2 — NMC 만 누른 시료의 겉넓이 0.66 → 1.83 µm⁻¹ (255 MPa) · 127 MPa 에서 \"almost double\" · 깨짐은 겉에서 안으로",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    58.5,
+    558,
+    325
+   ],
+   "w": 1139,
+   "h": 1235,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p02_two_hold_times",
+   "page": 2,
+   "file": "txt_p02_two_hold_times.png",
+   "caption": "p.2 — 255 MPa 로 10 분 · 15 시간 두 시간을 고른 까닭 · 기공이 조금 줄 것이라는 예상",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    324.6,
+    558,
+    423.3
+   ],
+   "w": 1139,
+   "h": 490,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p02_capacity_and_ce",
+   "page": 2,
+   "file": "txt_p02_capacity_and_ce.png",
+   "caption": "p.2–3 — 10 회 뒤 100 mAh/g 넘음 ↔ 50 아래 · 첫 쿨롱 효율 85 · 70 % · 그 뒤 97–98 %",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    511.8,
+    558,
+    756.5
+   ],
+   "w": 1140,
+   "h": 1356,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 2,
+     "bbox": [
+      313,
+      511.8,
+      558,
+      756.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      49,
+      385.5,
+      294,
+      431
+     ]
+    }
+   ],
+   "recrop": "2026-12-27 듀엣2: 문장 중간에서 끊긴 자리를 문장 단위로 다시 자름 (같은 줄에 걸린 옆 문장의 낱말은 흰색으로 비움)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p03_cv_current",
+   "page": 3,
+   "file": "txt_p03_cv_current.png",
+   "caption": "p.3 — 정전압 단계의 전류: 10 분은 그대로, 15 시간은 \"less and less important\" 이라 적음 (Fig. S7b 와 반대)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    385.5,
+    558,
+    564.4
+   ],
+   "w": 1139,
+   "h": 846,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p03_tomography_rev",
+   "page": 3,
+   "file": "txt_p03_tomography_rev.png",
+   "caption": "p.3 — 충전하지 않은 두 양극의 단층 영상 · 대표 부피 그림은 Fig. S8",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    688,
+    558,
+    756.5
+   ],
+   "w": 1139,
+   "h": 356,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p04_porosity_and_connection",
+   "page": 4,
+   "file": "txt_p04_porosity_and_connection.png",
+   "caption": "p.4 — 기공 20.2 · 16.7 vol% · 오래 누르면 준다 · 기공의 98.1 · 97.3 % 가 이어짐",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    323.8,
+    294,
+    501.5
+   ],
+   "w": 1140,
+   "h": 840,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p04_thickness_tortuosity_dc",
+   "page": 4,
+   "file": "txt_p04_thickness_tortuosity_dc.png",
+   "caption": "p.4 — LPS 국소 두께 1.76 · 1.40 µm · 굴곡도 1.52 · 1.29 · 직류 분극 전도도 (전자는 비슷, 이온은 15 시간이 큼)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    500.8,
+    294,
+    756.5
+   ],
+   "w": 1140,
+   "h": 1402,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 4,
+     "bbox": [
+      49,
+      500.8,
+      294,
+      756.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      313,
+      257.2,
+      558,
+      302
+     ]
+    }
+   ],
+   "recrop": "2026-12-27 듀엣2: 문장 중간에서 끊긴 자리를 문장 단위로 다시 자름 (같은 줄에 걸린 옆 문장의 낱말은 흰색으로 비움)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p04_nmc_connection",
+   "page": 4,
+   "file": "txt_p04_nmc_connection.png",
+   "caption": "p.4 — NMC 의 98.1 · 97.3 % 가 이어짐 · 나머지는 전극을 만들 때 깨진 1차 입자",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    511.2,
+    558,
+    600.6
+   ],
+   "w": 1139,
+   "h": 448,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "recrop": "2026-12-27 듀엣2: 문장 중간에서 끊긴 자리를 문장 단위로 다시 자름 (같은 줄에 걸린 옆 문장의 낱말은 흰색으로 비움)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p04_coverage_definition",
+   "page": 4,
+   "file": "txt_p04_coverage_definition.png",
+   "caption": "p.4–5 — 피복의 정의 (NMC 겉넓이는 LPS 아니면 기공에 닿는다) · 25 % ↔ 76 %",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    600,
+    558,
+    688.8
+   ],
+   "w": 1140,
+   "h": 838,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 4,
+     "bbox": [
+      313,
+      600,
+      558,
+      688.8
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      313,
+      733,
+      558,
+      756.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      49,
+      563,
+      294,
+      621
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p05_porosity_rise_after_charge",
+   "page": 5,
+   "file": "txt_p05_porosity_rise_after_charge.png",
+   "caption": "p.5–6 — 첫 충전 뒤 기공 +1.4 % · 이론과의 차를 LPS 탄성 · 500 µm 분리막 등으로 풀이 · 시야가 좁다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    598,
+    558,
+    756.5
+   ],
+   "w": 1140,
+   "h": 1073,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 5,
+     "bbox": [
+      313,
+      598,
+      558,
+      756.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      49,
+      529,
+      294,
+      597
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p06_nmc_surface_after_charge",
+   "page": 6,
+   "file": "txt_p06_nmc_surface_after_charge.png",
+   "caption": "p.6 — NMC 겉넓이 0.80 → 1.05 (전체 부피 기준) · 1.80 → 2.03 µm⁻¹ (NMC 부피 기준)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    676.5,
+    294,
+    756.5
+   ],
+   "w": 1140,
+   "h": 775,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 6,
+     "bbox": [
+      49,
+      676.5,
+      294,
+      756.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      313,
+      529,
+      558,
+      608.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p06_nmc_inner_porosity",
+   "page": 6,
+   "file": "txt_p06_nmc_inner_porosity.png",
+   "caption": "p.6 — NMC 안쪽 기공: 전체 기공의 1.3 → 2.5 %",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    608.4,
+    558,
+    642.6
+   ],
+   "w": 1139,
+   "h": 202,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p07_gap_couple_of_nm",
+   "page": 7,
+   "file": "txt_p07_gap_couple_of_nm.png",
+   "caption": "p.7 — 11 회 뒤에도 안 닫히는 금 · 틈을 \"couple of nm\" 라 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    446.6,
+    294,
+    568.2
+   ],
+   "w": 1140,
+   "h": 592,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p07_lps_buffer_1p8_vs_0p8",
+   "page": 7,
+   "file": "txt_p07_lps_buffer_1p8_vs_0p8.png",
+   "caption": "p.7 — 1.8 ↔ 0.8 µm⁻¹ 를 들어 LPS 가 깨짐을 누그러뜨린다고 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    722.6,
+    294,
+    756.5
+   ],
+   "w": 1140,
+   "h": 365,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 7,
+     "bbox": [
+      49,
+      722.6,
+      294,
+      756.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      313,
+      335.8,
+      558,
+      369.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p07_coverage_42_gap_hundreds_nm",
+   "page": 7,
+   "file": "txt_p07_coverage_42_gap_hundreds_nm.png",
+   "caption": "p.7 — 첫 충전 뒤 피복 42 % · 틈을 \"few hundreds of nm\" 라 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    369.2,
+    558,
+    457.8
+   ],
+   "w": 1139,
+   "h": 445,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p07_conclusion",
+   "page": 7,
+   "file": "txt_p07_conclusion.png",
+   "caption": "p.7 — 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    457.6,
+    558,
+    756.5
+   ],
+   "w": 1139,
+   "h": 1380,
+   "dpi": 320,
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_S16_nmc_d50_and_pellet",
+   "page": 16,
+   "file": "txt_S16_nmc_d50_and_pellet.png",
+   "caption": "SI p.16 — NMC D50 9–14 µm · 분리막 30 mg 을 먼저 255 MPa · 복합 5 mg 을 얹어 함께 255 MPa · 적층압 약 50 MPa (유지 시간은 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    73,
+    546,
+    686
+   ],
+   "w": 2050,
+   "h": 2605,
+   "dpi": 300,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_S18_developed_surface_method",
+   "page": 18,
+   "file": "txt_S18_developed_surface_method.png",
+   "caption": "SI p.18–19 — NMC 만 눌러 수지를 채운 단면 25 장 · 화소 28 nm · S_v = 4N_L",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    365,
+    546,
+    675
+   ],
+   "w": 2050,
+   "h": 3033,
+   "dpi": 300,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 18,
+     "bbox": [
+      66,
+      365,
+      546,
+      675
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      66,
+      73,
+      546,
+      475
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_S20_voxel_segmentation_connectivity",
+   "page": 20,
+   "file": "txt_S20_voxel_segmentation_connectivity.png",
+   "caption": "SI p.20–21 — 복셀 50 nm · Ilastik 분할 (오차 값 없음) · 6 이웃 연결 · 굴곡도 플러그인",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    355.5,
+    546,
+    454
+   ],
+   "w": 2050,
+   "h": 2408,
+   "dpi": 300,
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 20,
+     "bbox": [
+      66,
+      355.5,
+      546,
+      454
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      66,
+      163.5,
+      546,
+      303
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      66,
+      334.5,
+      546,
+      655
+     ]
+    }
+   ],
+   "recrop": "2026-12-27 듀엣2: 문장 중간에서 끊긴 자리를 문장 단위로 다시 자름 (같은 줄에 걸린 옆 문장의 낱말은 흰색으로 비움)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "38._Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "38._Sup_Composite_Electrode_LiNi0.6Mn0.2Co0.2O2_Engineering_for_Thiophosphate_Solid-State_Batteries_Morphological_Evolution_and_Electrochemical_Properties.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-27 듀엣2: 도구 크롭 23 장 (그림 21 · 표 2) 을 모두 캡션 끝 줄까지 다시 자르고 식 1 · 근거 문단 20 장을 더함. page = 그 PDF 파일 안의 쪽 (본문 1–9 = 인쇄 쪽 4957–4965 · SI 는 SI PDF 의 쪽 = 인쇄 쪽). txt 파일 이름의 p 는 본문 PDF 쪽, S 는 SI 쪽."
+}

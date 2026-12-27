@@ -1,0 +1,597 @@
+fig,series,quantity,x,x_unit,y,y_unit,method,note
+FigS1,NMC622 만 (LPS 없음 · 수지 채움),developed specific surface,-0.1,MPa,0.659,1/um,원 래스터 표식 무게중심,눈금 10 개 직선 맞춤 · 본문 0.66
+FigS1,NMC622 만 (LPS 없음 · 수지 채움),developed specific surface,127.2,MPa,1.004,1/um,원 래스터 표식 무게중심,눈금 10 개 직선 맞춤 · 본문 almost double
+FigS1,NMC622 만 (LPS 없음 · 수지 채움),developed specific surface,255.1,MPa,1.831,1/um,원 래스터 표식 무게중심,눈금 10 개 직선 맞춤 · 본문 1.83
+FigS1,NMC622 만 (LPS 없음 · 수지 채움),developed specific surface,382.7,MPa,2.138,1/um,원 래스터 표식 무게중심,눈금 10 개 직선 맞춤 · 본문에 없음
+FigS1 삽입 사진,NMC 넓이 몫 (사진 한 장),area fraction,0,MPa,0.594,-,Otsu 문턱 (0.083 um/px),문턱 -15 / +15 이면 0.612 / 0.570 · 사진 약 27x20 um 한 장
+FigS1 삽입 사진,4N_L (사진 한 장),S_V per total area,0,MPa,0.84,1/um,네 방향 가로지름 수 평균,구멍을 메우거나 화소 잡음을 지우면 0.5–0.6 · NMC 부피당으로는 0.9–1.5 (카드 §3-5 에서 분모를 가르는 데만 씀) · 원문은 사진 25 장 · 화소 28 nm
+FigS1 삽입 사진,NMC 넓이 몫 (사진 한 장),area fraction,127,MPa,0.643,-,Otsu 문턱 (0.083 um/px),문턱 -15 / +15 이면 0.663 / 0.620 · 사진 약 27x20 um 한 장
+FigS1 삽입 사진,4N_L (사진 한 장),S_V per total area,127,MPa,1.11,1/um,네 방향 가로지름 수 평균,구멍을 메우거나 화소 잡음을 지우면 0.7–0.8 · NMC 부피당으로는 1.0–1.7 (인쇄값 1.00 이 두 범위의 경계라 못 가름) · 원문은 사진 25 장 · 화소 28 nm
+FigS1 삽입 사진,NMC 넓이 몫 (사진 한 장),area fraction,255,MPa,0.479,-,Otsu 문턱 (0.083 um/px),문턱 -15 / +15 이면 0.499 / 0.458 · 사진 약 27x20 um 한 장
+FigS1 삽입 사진,4N_L (사진 한 장),S_V per total area,255,MPa,1.04,1/um,네 방향 가로지름 수 평균,구멍을 메우거나 화소 잡음을 지우면 0.6–0.8 · NMC 부피당으로는 1.3–2.2 (화소가 원문의 3 배라 잔금을 덜 세어 못 가름) · 원문은 사진 25 장 · 화소 28 nm
+FigS1 삽입 사진,NMC 넓이 몫 (사진 한 장),area fraction,383,MPa,0.706,-,Otsu 문턱 (0.083 um/px),문턱 -15 / +15 이면 0.736 / 0.673 · 사진 약 27x20 um 한 장
+FigS1 삽입 사진,4N_L (사진 한 장),S_V per total area,383,MPa,1.61,1/um,네 방향 가로지름 수 평균,구멍을 메우거나 화소 잡음을 지우면 0.8–1.2 · NMC 부피당으로는 1.0–2.3 (화소가 원문의 3 배라 잔금을 덜 세어 못 가름) · 원문은 사진 25 장 · 화소 28 nm
+FigS4,255 MPa 10 min,discharge capacity,1,cycle,124.1,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,2,cycle,102.4,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,3,cycle,86.0,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,4,cycle,76.2,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,5,cycle,68.7,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,6,cycle,63.1,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,7,cycle,59.3,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,8,cycle,54.8,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,9,cycle,52.3,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,discharge capacity,10,cycle,50.5,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 10 min,coulombic efficiency,1,cycle,72.9,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,2,cycle,81.9,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,3,cycle,83.5,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,4,cycle,88.5,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,5,cycle,89.3,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,6,cycle,92.9,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,7,cycle,92.6,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,8,cycle,93.6,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,9,cycle,94.6,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,coulombic efficiency,10,cycle,96.6,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 10 min,charge capacity,1,cycle,170.2,mAh/g,원 래스터 표식 무게중심,±0.5 · 방전 / 충전 = 72.9 %
+FigS4,255 MPa 10 min,charge capacity,10,cycle,52.3,mAh/g,방전 / CE 로 셈 (표식이 방전 표식에 가림),[카드 산술]
+FigS4,255 MPa 15 h,discharge capacity,1,cycle,119.6,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,2,cycle,114.6,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,3,cycle,108.9,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,4,cycle,104.7,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,5,cycle,101.7,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,6,cycle,98.2,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,7,cycle,96.9,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,8,cycle,91.8,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,9,cycle,90.5,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,discharge capacity,10,cycle,87.3,mAh/g,원 래스터 표식 무게중심,±0.5
+FigS4,255 MPa 15 h,coulombic efficiency,1,cycle,66.7,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,2,cycle,96.8,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,3,cycle,97.7,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,4,cycle,97.5,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,5,cycle,98.6,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,6,cycle,97.9,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,7,cycle,99.5,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,8,cycle,97.4,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,9,cycle,99.5,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,coulombic efficiency,10,cycle,98.2,%,원 래스터 표식 무게중심,±0.3
+FigS4,255 MPa 15 h,charge capacity,1,cycle,179.6,mAh/g,원 래스터 표식 무게중심,±0.5 · 방전 / 충전 = 66.6 %
+FigS4,255 MPa 15 h,charge capacity,10,cycle,88.9,mAh/g,방전 / CE 로 셈 (표식이 방전 표식에 가림),[카드 산술]
+FigS5,255 MPa 10 min,charge plateau start,1,cycle,3.14,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS5,255 MPa 10 min,charge plateau start,2,cycle,3.195,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS5,255 MPa 10 min,charge plateau start,10,cycle,3.345,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS5,255 MPa 15 h,charge plateau start,1,cycle,3.17,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS5,255 MPa 15 h,charge plateau start,2,cycle,3.24,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS5,255 MPa 15 h,charge plateau start,10,cycle,3.335,V vs LixIn,래스터에서 눈으로 읽음,±0.01
+FigS6,255 MPa 10 min,discharge total,1,cycle,123.7,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,2,cycle,101.8,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,3,cycle,85.3,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,4,cycle,75.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,5,cycle,68.1,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,6,cycle,62.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,7,cycle,59.1,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,8,cycle,54.3,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,9,cycle,51.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge total,10,cycle,50.2,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 10 min,discharge constant-voltage part,1,cycle,7.6,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,2,cycle,7.6,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,3,cycle,6.2,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,4,cycle,5.5,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,5,cycle,5.5,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,6,cycle,4.8,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,7,cycle,4.2,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,8,cycle,3.5,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,9,cycle,3.5,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 10 min,discharge constant-voltage part,10,cycle,3.5,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge total,1,cycle,118.9,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,2,cycle,114.1,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,3,cycle,108.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,4,cycle,104.5,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,5,cycle,101.1,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,6,cycle,97.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,7,cycle,96.3,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,8,cycle,90.8,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,9,cycle,90.1,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge total,10,cycle,86.6,mAh/g,막대 위 끝 화소,±0.7
+FigS6,255 MPa 15 h,discharge constant-voltage part,1,cycle,9.0,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,2,cycle,9.7,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,3,cycle,9.7,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,4,cycle,9.7,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,5,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,6,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,7,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,8,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,9,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS6,255 MPa 15 h,discharge constant-voltage part,10,cycle,10.3,mAh/g,막대 위 끝 화소,±0.7 (화소 하나 = 0.7)
+FigS7,255 MPa 10 min,constant-voltage current (all cycles),0,min,0.053,mA,선 시작 화소,±0.0005 · 충전 쪽인지 방전 쪽인지 설명문에 없음
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,10,min,0.0433,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,20,min,0.0363,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,30,min,0.0309,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,40,min,0.0269,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,50,min,0.0236,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 1,constant-voltage current,59,min,0.0211,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,10,min,0.0451,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,20,min,0.0389,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,30,min,0.0337,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,40,min,0.0294,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,50,min,0.0259,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 10 min cycle 10,constant-voltage current,59,min,0.023,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h,constant-voltage current (all cycles),0,min,0.057,mA,선 시작 화소,±0.0005 · 충전 쪽인지 방전 쪽인지 설명문에 없음
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,10,min,0.0481,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,20,min,0.0413,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,30,min,0.0361,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,40,min,0.0315,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,50,min,0.0281,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 1,constant-voltage current,59,min,0.0253,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,10,min,0.0524,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,20,min,0.0483,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,30,min,0.0447,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,40,min,0.0415,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,50,min,0.0387,mA,선 화소 추적,±0.0005
+FigS7,255 MPa 15 h cycle 10,constant-voltage current,59,min,0.0361,mA,선 화소 추적,±0.0005
+FigS8a,127 MPa 10 min NMC,volume fraction,2000,um3,37.08,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,5000,um3,47.12,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,10000,um3,46.9,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,15000,um3,46.23,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,20000,um3,46.21,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,25000,um3,46.71,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,30000,um3,47.48,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,35000,um3,47.96,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,40000,um3,48.07,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,45000,um3,48.43,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,50000,um3,48.43,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,55000,um3,48.24,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,60000,um3,48.07,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction,65000,um3,47.66,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,2000,um3,45.48,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,5000,um3,36.38,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,10000,um3,35.63,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,15000,um3,36.0,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,20000,um3,36.25,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,25000,um3,36.0,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,30000,um3,35.24,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,35000,um3,34.86,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,40000,um3,34.68,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,45000,um3,34.62,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,50000,um3,34.63,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,55000,um3,34.78,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,60000,um3,35.24,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction,65000,um3,35.8,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,2000,um3,16.64,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,5000,um3,16.6,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,10000,um3,17.25,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,15000,um3,17.27,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,20000,um3,17.27,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,25000,um3,17.23,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,30000,um3,17.06,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,35000,um3,16.87,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,40000,um3,16.87,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,45000,um3,16.87,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,50000,um3,16.87,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,55000,um3,16.53,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min pore,volume fraction,60000,um3,16.47,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,2000,um3,56.45,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,5000,um3,51.9,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,10000,um3,46.69,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,15000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,20000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,25000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,30000,um3,45.03,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,35000,um3,44.73,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,40000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,45000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,50000,um3,45.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction,55000,um3,45.49,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,2000,um3,20.13,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,5000,um3,27.5,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,10000,um3,33.18,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,15000,um3,34.93,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,20000,um3,35.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,25000,um3,35.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,30000,um3,35.43,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,35000,um3,35.56,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,40000,um3,35.16,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,45000,um3,34.82,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,50000,um3,34.69,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min LPS,volume fraction,55000,um3,34.38,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,2000,um3,23.54,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,5000,um3,20.38,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,10000,um3,19.97,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,15000,um3,19.58,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,20000,um3,19.33,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,25000,um3,19.33,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,30000,um3,19.58,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,35000,um3,19.58,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,40000,um3,19.33,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,45000,um3,19.58,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,50000,um3,19.81,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8b,255 MPa 10 min pore,volume fraction,55000,um3,19.97,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,2000,um3,32.38,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,5000,um3,34.03,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,10000,um3,34.27,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,15000,um3,35.26,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,20000,um3,36.66,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,25000,um3,38.18,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,30000,um3,39.7,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,35000,um3,41.04,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,40000,um3,41.99,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,45000,um3,42.77,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,50000,um3,43.61,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h NMC,volume fraction,55000,um3,44.32,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,2000,um3,48.96,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,5000,um3,48.49,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,10000,um3,49.5,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,15000,um3,48.89,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,20000,um3,47.51,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,25000,um3,45.75,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,30000,um3,44.1,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,35000,um3,42.46,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,40000,um3,41.44,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,45000,um3,40.47,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,50000,um3,39.42,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h LPS,volume fraction,55000,um3,38.76,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,2000,um3,18.28,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,5000,um3,17.28,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,10000,um3,16.0,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,15000,um3,15.37,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,20000,um3,15.37,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,25000,um3,15.95,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,30000,um3,15.99,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,35000,um3,16.27,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,40000,um3,16.27,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,45000,um3,16.52,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,50000,um3,16.75,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8c,255 MPa 15 h pore,volume fraction,55000,um3,16.75,%,쪽을 3 배로 렌더해 선 화소 무게중심,±0.3
+FigS8a,127 MPa 10 min NMC,volume fraction (끝값),67300,um3,47.7,%,선의 끝 화소,인쇄값 없음 · ±0.3
+FigS8a,127 MPa 10 min LPS,volume fraction (끝값),67300,um3,36.0,%,선의 끝 화소,인쇄값 없음 · ±0.3
+FigS8a,127 MPa 10 min pore,volume fraction (끝값),67300,um3,16.1,%,선의 끝 화소,인쇄값 없음 · ±0.3
+FigS8b,255 MPa 10 min NMC,volume fraction (끝값),60000,um3,45.8,%,선의 끝 화소,Table 1: 45.9 / 33.7 / 20.2
+FigS8b,255 MPa 10 min LPS,volume fraction (끝값),60000,um3,33.9,%,선의 끝 화소,Table 1: 45.9 / 33.7 / 20.2
+FigS8b,255 MPa 10 min pore,volume fraction (끝값),60000,um3,20.0,%,선의 끝 화소,Table 1: 45.9 / 33.7 / 20.2
+FigS8c,255 MPa 15 h NMC,volume fraction (끝값),57000,um3,44.5,%,선의 끝 화소,Table 1: 44.4 / 38.6 / 16.7
+FigS8c,255 MPa 15 h LPS,volume fraction (끝값),57000,um3,38.7,%,선의 끝 화소,Table 1: 44.4 / 38.6 / 16.7
+FigS8c,255 MPa 15 h pore,volume fraction (끝값),57000,um3,16.7,%,선의 끝 화소,Table 1: 44.4 / 38.6 / 16.7
+FigS14,255 MPa 15 h first charge NMC,volume fraction,2000,um3,42.23,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,5000,um3,48.39,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,10000,um3,52.62,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,15000,um3,52.29,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,20000,um3,51.15,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,25000,um3,51.01,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,30000,um3,51.33,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,35000,um3,51.85,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,40000,um3,51.91,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction,41500,um3,51.95,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,2000,um3,32.6,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,5000,um3,29.16,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,10000,um3,27.81,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,15000,um3,29.77,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,20000,um3,30.69,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,25000,um3,30.67,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,30000,um3,30.05,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,35000,um3,29.64,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,40000,um3,29.61,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge LPS,volume fraction,41500,um3,29.73,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,2000,um3,24.83,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,5000,um3,22.02,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,10000,um3,19.32,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,15000,um3,17.68,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,20000,um3,17.85,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,25000,um3,18.01,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,30000,um3,18.28,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,35000,um3,18.2,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,40000,um3,18.17,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge pore,volume fraction,41500,um3,18.1,%,원 래스터 선 화소 무게중심,±0.3
+FigS14,255 MPa 15 h first charge NMC,volume fraction (끝값),41900,um3,51.9,%,선의 끝 화소,Table 1: 51.9 / 29.8 / 18.1
+FigS14,255 MPa 15 h first charge LPS,volume fraction (끝값),41900,um3,29.7,%,선의 끝 화소,Table 1: 51.9 / 29.8 / 18.1
+FigS14,255 MPa 15 h first charge pore,volume fraction (끝값),41900,um3,18.1,%,선의 끝 화소,Table 1: 51.9 / 29.8 / 18.1
+FigS8/S14,127 MPa 10 min,"pore fraction, first half",1,half,16.9,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,127 MPa 10 min,"pore fraction, second half",2,half,15.3,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 10 min,"pore fraction, first half",1,half,19.6,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 10 min,"pore fraction, second half",2,half,20.8,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 15 h,"pore fraction, first half",1,half,16.0,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 15 h,"pore fraction, second half",2,half,17.5,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 15 h first charge,"pore fraction, first half",1,half,17.9,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS8/S14,255 MPa 15 h first charge,"pore fraction, second half",2,half,18.3,%,[카드 산술] 끝값과 반 부피 값에서,작은 상자가 큰 상자 안에 포개진다고 놓음
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.1,um,2.18,%,막대 위 끝 화소,±0.05 · 두 막대가 겹친 칸이라 눈으로 다시 읽음
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.2,um,1.02,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.3,um,0.83,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.4,um,1.15,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.5,um,1.42,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.6,um,1.62,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.7,um,1.86,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.8,um,2.24,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,0.9,um,2.97,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.0,um,3.19,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.1,um,3.54,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.2,um,4.27,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.3,um,5.02,%,막대 위 끝 화소,±0.05 · 두 막대가 겹친 칸이라 눈으로 다시 읽음
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.4,um,5.42,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.5,um,5.34,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.6,um,6.1,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.7,um,5.97,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.8,um,5.31,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,1.9,um,5.03,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.0,um,4.78,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.1,um,4.71,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.2,um,3.76,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.3,um,3.19,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.4,um,2.59,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.5,um,2.66,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.6,um,2.27,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.7,um,1.58,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.8,um,1.25,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,2.9,um,0.99,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.0,um,1.13,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.1,um,0.91,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.2,um,0.64,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.3,um,0.55,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.4,um,0.39,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.5,um,0.25,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.6,um,0.29,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.7,um,0.39,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.8,um,0.48,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,3.9,um,0.24,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.0,um,0.45,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.1,um,0.38,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.2,um,0.34,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.3,um,0.06,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.4,um,0.07,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.5,um,0.07,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.6,um,0.06,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.7,um,0.05,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.8,um,0.05,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,4.9,um,0.33,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,5.0,um,0.05,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,5.1,um,0.0,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,5.2,um,0.0,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 10 min,LPS local thickness histogram,5.3,um,0.03,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.1,um,3.09,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.2,um,1.94,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.3,um,1.95,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.4,um,2.68,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.5,um,3.14,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.6,um,3.38,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.7,um,3.65,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.8,um,3.99,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,0.9,um,5.09,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.0,um,4.77,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.1,um,4.91,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.2,um,5.36,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.3,um,5.54,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.4,um,5.73,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.5,um,4.96,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.6,um,5.38,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.7,um,4.76,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.8,um,4.62,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,1.9,um,3.69,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.0,um,3.57,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.1,um,3.15,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.2,um,2.41,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.3,um,2.05,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.4,um,1.99,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.5,um,1.52,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.6,um,1.16,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.7,um,1.14,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.8,um,0.95,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,2.9,um,0.6,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.0,um,0.51,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.1,um,0.67,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.2,um,0.45,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.3,um,0.48,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.4,um,0.34,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.5,um,0.08,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.6,um,0.24,%,막대 위 끝 화소,±0.05
+FigS10,255 MPa 15 h,LPS local thickness histogram,3.8,um,0.13,%,막대 위 끝 화소,±0.05
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.1,um,3.086,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.2,um,1.942,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.3,um,1.946,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.4,um,2.683,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.5,um,3.146,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.6,um,3.391,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.7,um,3.654,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.8,um,3.983,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,0.9,um,5.092,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.0,um,4.765,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.1,um,4.907,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.2,um,5.359,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.3,um,5.543,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.4,um,5.729,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.5,um,4.949,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.6,um,5.398,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.7,um,4.747,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.8,um,4.62,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,1.9,um,3.678,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.0,um,3.571,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.1,um,3.146,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.2,um,2.415,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.3,um,2.057,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.4,um,1.978,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.5,um,1.501,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.6,um,1.158,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.7,um,1.142,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.8,um,0.943,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,2.9,um,0.586,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.0,um,0.499,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.1,um,0.677,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.2,um,0.44,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.3,um,0.464,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.4,um,0.333,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.5,um,0.087,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.6,um,0.234,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.7,um,0.034,%,벡터 막대 높이,
+FigS16,255 MPa 15 h,LPS local thickness histogram,3.8,um,0.117,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.1,um,3.734,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.2,um,2.522,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.3,um,2.457,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.4,um,3.259,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.5,um,3.72,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.6,um,3.912,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.7,um,4.078,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.8,um,4.329,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,0.9,um,5.216,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.0,um,4.765,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.1,um,4.913,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.2,um,4.799,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.3,um,5.048,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.4,um,4.985,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.5,um,4.739,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.6,um,4.68,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.7,um,4.484,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.8,um,3.914,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,1.9,um,3.209,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.0,um,2.839,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.1,um,2.785,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.2,um,2.601,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.3,um,2.116,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.4,um,2.103,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.5,um,1.297,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.6,um,1.424,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.7,um,0.913,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.8,um,1.069,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,2.9,um,0.454,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.0,um,0.574,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.1,um,0.489,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.2,um,0.119,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.3,um,0.238,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.4,um,0.258,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.5,um,0.161,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.6,um,0.479,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.7,um,0.151,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.8,um,0.064,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,3.9,um,0.18,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,4.0,um,0.089,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,4.1,um,0.066,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,4.2,um,0.337,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,4.3,um,0.074,%,벡터 막대 높이,
+FigS16,255 MPa 15 h first charge,LPS local thickness histogram,4.4,um,0.371,%,벡터 막대 높이,
+FigS11c,255 MPa 10 min,electronic current,35.2,mV,75.6,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,25.2,mV,53.6,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,15.2,mV,32.7,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,5.2,mV,10.8,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,-9.8,mV,-20.7,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,-19.7,mV,-42.2,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,electronic current,-29.7,mV,-63.5,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11c,255 MPa 10 min,slope dI/dU (점으로 다시 맞춤),,,0.00214,A/V,[카드 산술] 최소제곱,인쇄된 이름표 2.0059e-3
+FigS11d,255 MPa 15 h,electronic current,35.6,mV,71.4,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,25.6,mV,51.6,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,15.6,mV,31.8,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,5.6,mV,11.2,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,-9.4,mV,-19.2,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,-19.4,mV,-39.3,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,electronic current,-29.3,mV,-59.4,uA,원 래스터 표식 무게중심,±0.3 uA
+FigS11d,255 MPa 15 h,slope dI/dU (점으로 다시 맞춤),,,0.002019,A/V,[카드 산술] 최소제곱,인쇄된 이름표 2.13614e-3
+FigS12c,255 MPa 10 min,ionic current,4,mV,0.106,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12c,255 MPa 10 min,ionic current,6,mV,0.126,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12c,255 MPa 10 min,ionic current,8,mV,0.148,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12c,255 MPa 10 min,ionic current,10,mV,0.176,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12c,255 MPa 10 min,slope dI/dU (점으로 다시 맞춤),,,0.0116,uA/mV,[카드 산술] 최소제곱,인쇄 1.16e-2 uA/mV · R2 0.9938
+FigS12c,255 MPa 10 min,intercept at 0 mV,0,mV,0.058,uA,[카드 산술] 최소제곱,0 을 지나지 않음
+FigS12d,255 MPa 15 h,ionic current,6,mV,0.213,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12d,255 MPa 15 h,ionic current,8,mV,0.254,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12d,255 MPa 15 h,ionic current,10,mV,0.292,uA,원 래스터 표식 무게중심,±0.001 uA
+FigS12d,255 MPa 15 h,slope dI/dU (점으로 다시 맞춤),,,0.01975,uA/mV,[카드 산술] 최소제곱,인쇄 1.975e-2 uA/mV · R2 0.9997 · 4 mV 점이 그림에 없음
+FigS12d,255 MPa 15 h,intercept at 0 mV,0,mV,0.095,uA,[카드 산술] 최소제곱,0 을 지나지 않음
+FigS12a,255 MPa 10 min,current at end of step,1,step,0.103,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12a,255 MPa 10 min,current at end of step,2,step,0.12,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12a,255 MPa 10 min,current at end of step,3,step,0.144,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12a,255 MPa 10 min,current at end of step,4,step,0.182,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12b,255 MPa 15 h,current at end of step,1,step,0.22,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12b,255 MPa 15 h,current at end of step,2,step,0.217,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12b,255 MPa 15 h,current at end of step,3,step,0.234,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12b,255 MPa 15 h,current at end of step,4,step,0.3,uA,띠 가운데 (마지막 30 분),±0.003 uA
+FigS12a,255 MPa 10 min,current change over the last hour of step,1,step,-2.5,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.106 → 0.103 uA · ±1 %p
+FigS12a,255 MPa 10 min,current change over the last hour of step,2,step,-2.1,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.122 → 0.120 uA · ±1 %p
+FigS12a,255 MPa 10 min,current change over the last hour of step,3,step,0.6,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.143 → 0.144 uA · ±1 %p
+FigS12a,255 MPa 10 min,current change over the last hour of step,4,step,0.0,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.182 → 0.182 uA · ±1 %p
+FigS12b,255 MPa 15 h,current change over the last hour of step,1,step,-5.2,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.233 → 0.221 uA · ±1 %p
+FigS12b,255 MPa 15 h,current change over the last hour of step,2,step,-4.5,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.227 → 0.217 uA · ±1 %p
+FigS12b,255 MPa 15 h,current change over the last hour of step,3,step,-2.2,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.239 → 0.234 uA · ±1 %p
+FigS12b,255 MPa 15 h,current change over the last hour of step,4,step,1.7,%,띠 가운데 (0.9–1.0 h 간격 두 점),0.294 → 0.299 uA · ±1 %p
+FigS12a,255 MPa 10 min,slope dI/dU (네 계단의 끝 전류로 맞춤),,,0.0131,uA/mV,[카드 산술] 최소제곱,계단 = 4 · 6 · 8 · 10 mV · 인쇄된 기울기는 1.16e-2
+FigS12b,255 MPa 15 h,slope dI/dU (네 계단의 끝 전류로 맞춤),,,0.0129,uA/mV,[카드 산술] 최소제곱,첫 계단을 4 mV 로 읽음 · 인쇄된 기울기 1.975e-2 는 6 · 8 · 10 mV 세 점
+FigS13,255 MPa 10 min charge,voltage,2,mAh/g,3.752,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,5,mAh/g,3.763,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,10,mAh/g,3.769,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,20,mAh/g,3.778,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,30,mAh/g,3.787,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,40,mAh/g,3.798,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,50,mAh/g,3.813,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,60,mAh/g,3.83,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,70,mAh/g,3.851,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,80,mAh/g,3.876,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,90,mAh/g,3.909,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,100,mAh/g,3.949,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,110,mAh/g,3.995,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,120,mAh/g,4.043,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,130,mAh/g,4.095,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,140,mAh/g,4.152,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,150,mAh/g,4.215,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,160,mAh/g,4.284,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,voltage,170,mAh/g,4.299,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min charge,capacity at start of voltage hold,,,161.5,mAh/g,벡터 좌표,정전압 시작
+FigS13,255 MPa 10 min charge,capacity at end of voltage hold,,,170.4,mAh/g,벡터 좌표,정전압 끝
+FigS13,255 MPa 10 min discharge,voltage,2,mAh/g,4.125,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,5,mAh/g,4.092,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,10,mAh/g,4.044,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,20,mAh/g,3.96,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,30,mAh/g,3.887,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,40,mAh/g,3.819,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,50,mAh/g,3.758,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,60,mAh/g,3.706,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,70,mAh/g,3.658,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,80,mAh/g,3.586,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,90,mAh/g,3.468,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,100,mAh/g,3.329,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,110,mAh/g,3.066,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,voltage,120,mAh/g,2.699,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 10 min discharge,capacity at start of voltage hold,,,115.7,mAh/g,벡터 좌표,정전압 시작
+FigS13,255 MPa 10 min discharge,capacity at end of voltage hold,,,124.2,mAh/g,벡터 좌표,정전압 끝
+FigS13,255 MPa 15 h charge,voltage,2,mAh/g,3.775,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,5,mAh/g,3.776,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,10,mAh/g,3.781,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,20,mAh/g,3.792,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,30,mAh/g,3.802,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,40,mAh/g,3.814,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,50,mAh/g,3.826,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,60,mAh/g,3.841,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,70,mAh/g,3.858,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,80,mAh/g,3.879,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,90,mAh/g,3.907,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,100,mAh/g,3.943,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,110,mAh/g,3.988,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,120,mAh/g,4.043,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,130,mAh/g,4.105,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,140,mAh/g,4.175,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,150,mAh/g,4.253,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,voltage,160,mAh/g,4.3,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h charge,capacity at start of voltage hold,,,154.9,mAh/g,벡터 좌표,정전압 시작
+FigS13,255 MPa 15 h charge,capacity at end of voltage hold,,,163.9,mAh/g,벡터 좌표,정전압 끝
+FigS13,255 MPa 15 h discharge,voltage,2,mAh/g,4.107,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,5,mAh/g,4.073,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,10,mAh/g,4.026,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,20,mAh/g,3.946,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,30,mAh/g,3.875,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,40,mAh/g,3.809,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,50,mAh/g,3.749,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,60,mAh/g,3.701,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,70,mAh/g,3.662,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,80,mAh/g,3.626,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,90,mAh/g,3.582,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,100,mAh/g,3.511,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,110,mAh/g,3.313,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,voltage,120,mAh/g,2.7,V vs Li+/Li,벡터 좌표,
+FigS13,255 MPa 15 h discharge,capacity at start of voltage hold,,,116.3,mAh/g,벡터 좌표,정전압 시작
+FigS13,255 MPa 15 h discharge,capacity at end of voltage hold,,,123.6,mAh/g,벡터 좌표,정전압 끝
+Fig1c,255 MPa 10 min · 앞면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,32,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 34.6 LPS 49.5 기공 15.9 %
+Fig1b,255 MPa 10 min · 앞면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,31,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 31.3 LPS 52.5 기공 16.2 %
+Fig1c,255 MPa 10 min · 윗면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,18,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 59.2 LPS 17.7 기공 23.0 %
+Fig1f,255 MPa 15 h · 앞면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,54,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 46.1 LPS 38.9 기공 15.0 %
+Fig1e,255 MPa 15 h · 앞면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,53,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 46.2 LPS 37.9 기공 15.9 %
+Fig1f,255 MPa 15 h · 윗면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,36,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 62.6 LPS 21.2 기공 16.2 %
+Fig2c,255 MPa 15 h first charge · 앞면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,37,%,색으로 세 상을 나눠 이웃 화소 셈,면 하나 · 화소의 9–16 % 는 색이 섞여 가까운 상에 넣음 · NMC 52.9 LPS 29.6 기공 17.5 %
+Fig1c,255 MPa 10 min · 옆면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,38,%,색으로 세 상을 나눠 이웃 화소 셈,비스듬한 면이라 거칢 (색이 섞인 화소 ≈1/3) · 앞면만 쓴다
+Fig1f,255 MPa 15 h · 옆면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,57,%,색으로 세 상을 나눠 이웃 화소 셈,비스듬한 면이라 거칢 (색이 섞인 화소 ≈1/3) · 앞면만 쓴다
+Fig2c,255 MPa 15 h first charge · 옆면,2D coverage NMC|LPS / (NMC|LPS + NMC|pore),,,61,%,색으로 세 상을 나눠 이웃 화소 셈,비스듬한 면이라 거칢 (색이 섞인 화소 ≈1/3) · 앞면만 쓴다
+Fig3a,255 MPa 15 h (충전 전) · 오른쪽 위 NMC,"NMC-LPS gap width, median",,,81,nm,어두운 띠의 폭 (화소 28-34 nm),10-90 % 47-138 nm · 잰 줄 80
+Fig3c 왼쪽 위,255 MPa 15 h first charge,"NMC-LPS gap width, median",,,107,nm,어두운 띠의 폭 (화소 28-34 nm),10-90 % 41-254 nm · 가장 넓은 곳 382 · 잰 줄 162
+Fig3c 오른쪽 위,255 MPa 15 h first charge,"NMC-LPS gap width, median",,,72,nm,어두운 띠의 폭 (화소 28-34 nm),10-90 % 31-124 nm · 잰 줄 225
+Fig3c 오른쪽 아래,255 MPa 15 h first charge,"NMC-LPS gap width, median",,,92,nm,어두운 띠의 폭 (화소 28-34 nm),10-90 % 51-158 nm · 가장 넓은 곳 328 · 잰 줄 128
+Fig5c,255 MPa 15 h 11 cycles · NMC 입자 하나의 위쪽,"NMC-LPS gap width, median",,,80,nm,어두운 띠의 폭 · 띠에 수직으로 잼 (화소 16 nm),10-90 % 59-103 nm · 가장 넓은 곳 137 · 잰 자리 627
