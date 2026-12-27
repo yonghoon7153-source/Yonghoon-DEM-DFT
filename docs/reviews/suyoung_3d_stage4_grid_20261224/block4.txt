@@ -22,11 +22,11 @@ CPU_EACH=20
 QOS_GPU_MAX=5
 TIME_S=86400
 DISK_GB=80
-SAID='충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도'
+SAID='충전 둘 (s101 · s202) 을 8 · 12 · 14 칸에서 300 MPa 로 눌러, 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 하중 몫을 읽는다 → 몇 칸이면 되나.  되풀이 다섯 = 격자에서 반 칸 옮긴 침대 · 한 런씩 더 = SE 끼리 마찰 0 · AM 이 낀 마찰 0.25 · 판 절반 속도 · 맨 먼저 5 분쯤 = 14 칸 침대가 카드에 들어가는지'
 END_ON_PAPER='2027-01-02 00:00:00 +0900'
-COMMIT=821cd8d9a72fce8440d716c07169c9024c2a8ea4
+COMMIT=809a2b177ea901bb583087d23c479a3e2ea3a396
 CODE_TGZ=stage4_code.tgz
-CODE_TGZ_SHA256=6afb81e43165695ba16a9a3c1c391e809afc02a78db3b06fe4886a462b6008b4
+CODE_TGZ_SHA256=8dc34493927b6398c3163ee3e065ec9d92c61b90d2d7cf091b4b8cf93570ee6d
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
 ok(){ echo "  ✅ $*"; }
@@ -40,7 +40,7 @@ code_pins(){
 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  scripts/suyoung_3d_stage4_dev.py
 e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  scripts/additives.py
 80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3  scripts/suyoung_3d_stage3_run.py
-dec5bb07d45a46fa0a56ae9922b8c437cfd4dcfceba3550e9ccf275ace7ffa7a  scripts/suyoung_3d_stage4_run.py
+f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f  scripts/suyoung_3d_stage4_run.py
 S4_PINS
 }
 
@@ -317,7 +317,7 @@ cat > "$S4_DIR/plan.json" <<'S4_PLAN_JSON_END'
  "versions": ["3.10", "1.26.4", "1.7.3"],
  "memory_mib": 23000,
  "disk_gb": 30,
- "code": {"commit": "821cd8d9a72fce8440d716c07169c9024c2a8ea4", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "dec5bb07d45a46fa0a56ae9922b8c437cfd4dcfceba3550e9ccf275ace7ffa7a"}},
+ "code": {"commit": "809a2b177ea901bb583087d23c479a3e2ea3a396", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f"}},
  "env": {"TI_FAST_MATH": "0"},
  "engine": {"contact_rule": "simultaneous", "touch_rule": "local_gap", "wall_touch_rule": "local_gap", "transfer": "double"},
  "pace": {"beat_s": 60, "poll_s": 60, "lost_s": 900},
@@ -342,6 +342,7 @@ cat > "$S4_DIR/plan.json" <<'S4_PLAN_JSON_END'
  "pairs_within": 1.2,
  "yield_gpa": {"mu05": null, "mu00": null},
  "yield_from": null,
+ "fit": {"run": "s202_c14", "steps": 400, "again": 2, "most_s": 1800, "slower": 1.46},
  "box": {"lx_um": 20.0, "ly_um": 20.0, "lz_um": 18.0, "d_am_um": 6.0, "d_se_um": 1.0, "am_wt_frac": 0.8, "n_am_target": 16, "dens_gen": "lab20261014"},
  "packs": {
   "s101": {"seed": 101, "n_am": 16, "n_se": 2555, "sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c"},
@@ -378,8 +379,8 @@ cat > "$S4_DIR/plan.json" <<'S4_PLAN_JSON_END'
  }
 }
 S4_PLAN_JSON_END
-S4_SUMS='78043db3cbeba973704cde9b07d0f74a  s4_tool.sh
+S4_SUMS='abd5c71e7f9a4362dcf48be16240cfea  s4_tool.sh
 7a6f4cb05f6ee55e19de678e179e5483  s4_job.sh
 33a6502bfb8ecd305aa3c82f3a694b59  s3_run.py
-fc7b3a0141219f4d4a16c7b3c409fc5d  plan.json'
+3616cdfc2b5c9fb48aad3a0c0a1bddc5  plan.json'
 if (cd "$S4_DIR" && printf '%s\n' "$S4_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S4_REPO" > "$S4_DIR/code_source.txt"; bash "$S4_DIR/s4_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

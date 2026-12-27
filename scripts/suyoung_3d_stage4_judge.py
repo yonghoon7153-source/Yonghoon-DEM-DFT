@@ -14,6 +14,7 @@ said by the same function that the screen on the cluster asked (weigh, scripts/s
     volumes in it; and the two conditions under which a run is read at all (why_not_read)
 Beside the answer it tells, without a line: how much of the solid is AM in the middle half of the height, force / diameter^2 of every AM grain (the sum of -tau_zz x volume over a grain that is
 squeezed by a force F is F x d), how near neighbouring AM grains came, and what the grain maps (out/maps/RUN.npz) add up to.
+Of the trial before the plan (out/fit.json: does the largest bed fit on the card?) it takes one thing alone: where that found no room, the runs on that grid were held back and the ending is HOLD.
 Refused (exit 2, nothing is judged): files missing, changed or added; another plan, engine, transfer, arithmetic, processor, packing, place in the grid, material or lid program than the plan
 says; a run that is not in the plan, or one that may not be read.
 Exit 0: a grid is enough (8 or 12 cells).  1: another ending.  Needs NumPy only.
@@ -68,14 +69,26 @@ class Return(three.Return):
             need(run in asked, "RUN_NOBODY_ASKED_FOR", run)
             need(q["spec"] in (asked[run], None), "OTHER_RUN_THAN_ASKED_FOR", run)
         self.runs = {run: self.runs[run] for run in asked if run in self.runs}                      # in the order of the plan
-        self.maps = {}                                                                # {run: what its map adds up to}
+        self.fit, self.maps = self._fit(look), {}                                     # the trial before the plan; {run: what its map adds up to}
         self.read = {run: self._run(run) for run, q in self.runs.items() if q["status"] == "DONE"}
         stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read or q.startswith("out/maps/") and Path(q).stem not in {v["engine_name"] for v in self.read.values()}]
         need(look or not stray, "READING_WITHOUT_ITS_RUN", *stray[:3])
-        self.seen = {run: dict(failed=q["failed"], **(rn.told(self.read[run]) if run in self.read else {})) for run, q in self.runs.items()}
+        self.seen = rn.held_back(self.plan, {run: dict(failed=q["failed"], **(rn.told(self.read[run]) if run in self.read else {})) for run, q in self.runs.items()}, self.fit)
         self.walk = rn.walk(self.plan, self.seen)
         need(look or self.walk["ending"], "NOT_FINISHED", ", ".join(q["run"] for q in self.walk["runs"]))
         need(look or self.manifest.get("ending") == self.walk["ending"], "ENDING_DIFFERS", f"the runner said {self.manifest.get('ending')}, the readings say {self.walk['ending']}")
+
+    def _fit(self, look):
+        """The trial before the plan: of this plan, and decided.  Where it found no room, no run on that grid can have been begun."""
+        name, p = "out/fit.json", self.plan
+        if look and name not in self.files:
+            return None
+        q = self.json(name)
+        need((q["label"], q["physics_result"], q["plan_sha256"], q["run"]) == (p["label"], False, self.manifest["plan_sha256"], p[rn.FIT]["run"]), "ANOTHER_TRIAL", name)
+        need(look or q["status"] in rn.DECIDED, "NOT_FINISHED", "the trial before the plan")
+        there = [run for run in rn.finest(p) if run in self.runs]
+        need(not (q["status"] == "NO_ROOM" and there), "HELD_BACK_AND_YET_THERE", *there)
+        return q
 
     def curve(self, name):
         rows = self.files.get(f"out/curves/{name}.csv", b"").decode().splitlines()
@@ -242,6 +255,9 @@ def report(r, tgz=None):
         out += (f"| {rn.named(run)} | {p['beds'][rn.key(q['spec'])]['points']:,} | {steps:,} | {1e3 * sum(c['steps'] * (c['s_per_step'] or 0) for c in clocks) / steps if steps else math.nan:.1f} | {spent / 3600:.2f} | {format(max(used) / 1024, '.1f') if used else '–'} | "
                 + " → ".join(f"{c['colours'][0]} + {c['colours'][1]} · {c['layers']}" for c in clocks) + " |\n")
     out += f"\n카드 시간 모두 {total / 3600:.1f}.\n"
+    if r.fit:                                                                        # the first line of the screen, and where there is one the last: what stands between them is for the author at the screen
+        said = rn.fit_words(p, r.fit, len(r.fit["attempts"]), r.fit["status"]).splitlines()
+        out += "\n- 맨 앞의 시험 (읽는 값이 아니다) — " + "  ".join(dict.fromkeys(q.strip() for q in (said[0], said[-1]))) + "\n"
     if s3.sha256(HERE / "suyoung_3d_stage4_run.py") != p["code"]["files"][mk.RUNNER]:
         out += "\n이 묶음을 만든 실행기는 지금 이 트리의 것과 다르다.\n"
     return out
@@ -297,7 +313,7 @@ def main(argv=None):
         a.save.mkdir(parents=True, exist_ok=True)
         (a.save / "judge_stage4.md").write_text(text, encoding="utf-8")
         keep = ("ending", "grid", "packings", "why", "next", "beside", "scatter", "left", "pairs", "between", "again", "friction", "speed", "old", "se", "table")
-        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], **{k: r.walk.get(k) for k in keep}, readings={k: kept(r, k) for k in r.read}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], fit=r.fit, **{k: r.walk.get(k) for k in keep}, readings={k: kept(r, k) for k in r.read}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if r.walk["ending"] in ("EIGHT", "TWELVE") else 1
 
 
