@@ -7025,5 +7025,13 @@
    "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
    "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf"
   ]
+ },
+ "lewis2021_operando_xct_void_interphase_li_lsps_contact_loss": {
+  "figures": 48,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf"
+  ]
  }
 }

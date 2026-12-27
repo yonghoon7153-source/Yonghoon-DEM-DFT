@@ -1,0 +1,1135 @@
+{
+ "slug": "lewis2021_operando_xct_void_interphase_li_lsps_contact_loss",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+  "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Operando X-ray imaging of cells at two current densities. a, Schematic of the custom X-ray tomography cell used to cycle Li/LSPS/Li cells during  operando experiments. PEEK, polyether ether ketone. b,c, Galvanostatic voltage curves measured during operando experiments at 4 mA cm−2   (b) and 1 mA cm−2 (c). d,e, Reconstructed cross-sectional images before cycling at 4 mA cm−2 (d) and 1 mA cm−2 (e); these images are extracted from  the 3D tomographic datasets. The regions with dark contrast are the lithium electrodes, whereas the grey phase is the LSPS electrolyte. The steel current  collectors are also visible with white contrast at the top and bottom of d. f, Magnified cross-section of the Li/LSPS interface before cycling at 1 mA cm−2,  taken from the blue-boxed region in e. In the left half of the image, voids are overlaid with red for easier visualization, and the red dashed line above  demarcates the interphase boundary; the right half of the image is unmarked. g,h, Cross-sectional images from the same locations as those shown in   d,e after the electrochemical cycling procedure shown in b,c. The formation of an intermediate-contrast interphase can be seen at the interfaces, along with  morphological changes in the lithium electrodes. i, Magnified cross-section of the same interface as shown in f after one full cycle at 1 mA cm−2. The volume  of voids at the interface has increased substantially (overlaid with red on the left half of the image), along with growth of the interphase (demarcated by the  red dashed line in the left half of the image).",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    54,
+    560,
+    598
+   ],
+   "w": 2184,
+   "h": 2267,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Analysis of interphase growth and electrochemical behaviour. a, Three-dimensional renderings of a 680 × 680 × 340 µm subvolume at the Li/ LSPS interface over time during reduction at 1 mA cm−2. Segmentation routines (see Methods) were used to visualize the lithium metal (blue), interphase  (red) and LSPS (yellow). The size and location of these subvolumes are shown in Supplementary Fig. 8a. b, Plot showing the change in volume of the  interphase at this interface, as well as both lithium electrodes, during the first half-cycle at 1 mA cm−2. The interphase and cathodic lithium volumes were  taken from the subvolume shown in a, whereas the anodic lithium volume was taken from a subvolume with the same size at the opposite interface  (not shown). c, Fraction of total current due to oxidation of lithium metal, plotted as a function of the interphase thickness. These data were taken from  an operando experiment with 30 min cycles at a current density of 4 mA cm–2 (Supplementary Fig. 9); these conditions were used to steadily grow the  interphase thickness. Note that a lower fraction of the current comes from oxidation of lithium metal at 4 mA cm−2 compared with lower current densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    54,
+    560,
+    400
+   ],
+   "w": 2184,
+   "h": 1442,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Evolution of voids at the Li/LSPS interface. a, Three-dimensional segmented renderings of the Li/LSPS interface at different times during stripping  at 1 mA cm−2, with the total areal capacity stripped shown above each image. The renderings show the voids (purple), the interphase (red) and LSPS  (yellow). The renderings represent the same region as shown in Fig. 2a. b, Two-dimensional cross-sectional images of the Li/LSPS interface before (top)  and after (bottom) stripping at 1 mA cm−2. Pixels identified as voids during the segmentation process are overlaid with red, showing that void growth  occurs during stripping. c, Cross-sectional images of the Li/LSPS interface before (top) and after (bottom) reduction at 4 mA cm−2 show that voids can  be closed during reduction. d, Cross-sectional images before (top) and after (bottom) reduction at 1 mA cm−2 show that voids can also be formed during  reduction.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    54,
+    560,
+    417
+   ],
+   "w": 2184,
+   "h": 1513,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Relating interfacial contact area to cell electrochemistry. a, Plot of the voltage curve measured during cycling at 1 mA cm−2 (blue line) and the  corresponding total lithium contact area of the top (green) and bottom (yellow) Li/LSPS interfaces in this cell. b, Comparison between the experimental  voltage curve (blue) and theoretically predicted voltage curves using 100% (red) of the experimental contact area in the second half-cycle, 25% (green),  1% (yellow) and the dynamically varied contact area (purple). c, Contact area maps of the entire top Li/LSPS interface throughout the experiment. The  percentage change in contact area and lithium capacity removed between maps are indicated. d, Contact area maps of the entire bottom Li/LSPS interface  throughout the experiment. In c and d, coloured pixels indicate the presence of interfacial contact at that location, while black pixels indicate a lack of  contact (that is, a void or no lithium is present at that location). The initial ring-like spatial arrangement of contacting (coloured) pixels in the leftmost panel  in c,d arises because of slight ring-shaped non-uniformities on the surface of the steel rods that apply the stack pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    54,
+    560,
+    575
+   ],
+   "w": 2184,
+   "h": 2171,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Displacements and volume changes within a cell. a, The position of the Li/LSPS interface and the current collector tracked during stripping of  the lithium. The arrows indicate the direction of motion of each interface: darker lines represent positions at earlier times during the stripping, with the  transition to lighter lines as stripping proceeds. b, Vector map showing physical displacements of the point at the base of each vector as lithium is stripped  from the bottom interface at a current density of 1 mA cm−2. The magnitude of each vector is scaled by a factor of five for visual clarity. c, Measured volume  of a subvolume consisting of the entire Li/LSPS/Li stack during cycling at 1 mA cm−2. The analysed subvolume was 680 × 680 × 1,360 μm and is visualized  in the inset, with lithium metal in blue and LSPS in yellow. The size and location of this subvolume relative to the entire volume is shown in Supplementary  Fig. 8b. The total change in thickness of this cell stack at the end of cycling was −25.6 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    54,
+    560,
+    285
+   ],
+   "w": 2184,
+   "h": 963,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. X-ray diffraction pattern of the pristine Li10SnP2S12 material (blue) and the corresponding  reference pattern (green).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    95,
+    550,
+    380
+   ],
+   "w": 2017,
+   "h": 1189,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Electrochemical impedance spectrum for an Au/LSPS/Au cell measured at 20 °C. The total  conductivity of LSPS was determined to be 2.1 mS cm-1 at this temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    400,
+    550,
+    681
+   ],
+   "w": 2017,
+   "h": 1172,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Attenuation length calculated for Li10SnP2S12. The dashed line indicates the X-ray energy used  for all operando experiments (28 keV).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    72,
+    550,
+    312
+   ],
+   "w": 2017,
+   "h": 1000,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. (a) Cell hardware used for ex situ cycling of sulfide SSEs in an Ar-filled glovebox; the inner  diameter of the cell is 10 mm. This architecture was used to operate Li/LSPS/Li symmetric cells under  current densities of (b) 4 mA cm-2 and (c) 1 mA cm-2 for comparison to the operando experiments.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    350,
+    550,
+    548
+   ],
+   "w": 2017,
+   "h": 826,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Example reconstructed image slices from operando X-ray tomographic imaging. (a)  Reconstructed image slice of the LSPS pellet looking along the axial direction of the cell housing. (b)  Reconstructed image slice along the axial direction taken from a region intersecting one of the lithium  electrodes. (c) Another image slice showing an example of a ring artifact found in the LSPS pellet. Ring  artifacts were found infrequently and were usually away from the interfacial regions of interest for analysis.  (d) Example of a ring artifact found in one of the lithium electrodes. (e) Artifacts or inclusions consisting of  bright pixels found in a lithium electrode (indicated by the white arrows). These spots could be related to  the proximity to the steel current collectors, or particles that were inadvertently mixed in with the lithium  electrodes during cell assembly. (f-h) Corresponding reconstructed cross-sections viewed perpendicular  to the cell axis (the radial direction) that show the position of these bright artifacts/inclusions relative to the  Li/LSPS interface. These artifacts were typically located away from the interface and do not significantly  impact the segmentation of voids or contacting regions.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    721
+   ],
+   "w": 2017,
+   "h": 2714,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. (a) Line scan of the normalized intensity at the Li/LSPS interface before stripping collected along  the dashed blue line in the image. The dashed black line in the normalized intensity profile represents the  intensity cutoff below which a void was present. (b) Line scan of the normalized intensity at the same position  across this interface after stripping. The reconstructed image shows that voids have been formed near the  interface, and the normalized intensity profile confirms this with decreased intensity below the cutoff. (c)  Comparison of normalized intensity line scans taken from the bulk of LSPS. The blue line shows the  normalized intensity measured from the LSPS material. The red line shows the normalized intensity from a  region where an internal pore exists. The intensity from the pore is comparable to voids at the interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    429
+   ],
+   "w": 2017,
+   "h": 1497,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. (a) Cross-sectional images of a Li/LSPS interface during reduction at 1 mA cm-2. The red dashed  lines indicate the boundary of the interphase. (b) Cross-sectional images of a Li/LSPS interface during  reduction at 4 mA cm-2. This interphase growth is similar to the cell cycled at 1 mA cm-2, although there is  some non-uniformity in the middle region. (c) Change in the volume of the lithium metal electrodes and  interphase during the first half cycle of the experiment at 4 mA cm-2. 680 µm ´ 680 µm  ´ 340 µm subvolumes  were used to calculate these volumes. Similar to cycling at 1 mA cm-2, the interphase volume grows linearly  over time while both electrodes lose volume, showing that no lithium metal deposition occurs at 4 mA cm-2  either.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    703
+   ],
+   "w": 2017,
+   "h": 2639,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 10,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Regions of the cell from which subvolumes were selected for analysis. (a) Schematic  showing the size and location of the subvolume used in Figs. 2 and 3 relative to the entire cell volume (the  grey cylinder). This subvolume was 340 µm in height and encompassed the region near the Li/LSPS  interface. (b) Schematic showing the size and location of the subvolume used in Fig. 5c, which  encompassed the entire height of the Li/LSPS/Li stack (extension through the height is not shown).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    275
+   ],
+   "w": 2017,
+   "h": 855,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Voltage curve measured during an operando X-ray tomography experiment cycled at 4 mA cm-2  with a cycle time of 0.5 hours (2 mAh cm-2 per cycle). After the first three half cycles, 15-min rest periods  were included to scan the sample between half cycles. The overlaid open circles represent the beginning  of a tomography scan.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    340,
+    550,
+    630
+   ],
+   "w": 2017,
+   "h": 1209,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. A copy of the reconstructed images shown in Figure 3 without segmented overlays.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    253
+   ],
+   "w": 2017,
+   "h": 764,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Analysis of how interfacial roughness impacts void formation was conducted on the bottom  interface cycled at 1 mA cm-2 by developing a metric (denoted as the protrusion parameter) to quantify  roughness. Regions with high interfacial roughness exhibit larger protrusion parameters, and the analysis  procedure to determine the protrusion parameter at the interface is shown in Fig. S21. The protrusion  parameter and void volume were calculated for each binned region across the entire interface to link the  presence of voids to interfacial roughness. (a) Distribution of the protrusion parameter (blue) and void  volume (red) before stripping. The protrusion distribution is the fraction of bins that fall within a given range  of protrusion parameters. The void distribution is the fraction of total void volume present in each protrusion  range. The strong similarity between the two distributions indicates that voids do not prefer to form in  regions with certain protrusion parameters. (b) The same distributions calculated after substantial void  formation due to stripping at 1 mA cm-2. Although the shapes of these distributions slightly change, they are  still in agreement and indicate that voids are formed homogenously during stripping, without preferential  formation at interfacial regions with different morphologies.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    318,
+    550,
+    646
+   ],
+   "w": 2017,
+   "h": 1367,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 12,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Comparison between the experimental contact area at the bottom interface during cycling at  1 mA cm-2 (blue line) and the dynamically varied contact area used to improve the fit of the Butler-Volmer  model in the second half cycle (red line) used in Fig. 4b. The contact area is plotted on a log scale and  shows that the experimental area must be reduced by several orders of magnitude to improve the fit.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    315
+   ],
+   "w": 2017,
+   "h": 1022,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 12,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. (a) Comparison of two contact area maps from the top interface stripped at 1 mA cm-2 shown  in Fig. 4c, taken at 0 h (i) and after 4 h (ii) of stripping. Although stripping is occurring, the contact at this  interface increases slightly, possibly due to deformation at other locations in the cell. Additionally, the spatial  arrangement of contacting regions changes during this period. (b) In this contact area map, green pixels  represent regions where contact is the same in both (i) and (ii) from (a), while red pixels represent regions  of contact in (ii) that are not present in (i).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    356,
+    550,
+    598
+   ],
+   "w": 2017,
+   "h": 1009,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 13,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Analysis of contact region size from the contact area maps shown in Fig. 4d(i-iv). The contact  area of each separate contact region was separated into three different bins: less than 0.02 mm2, between  0.02 mm2 and 0.2 mm2, and greater than 0.2 mm2. Each bar within a bin represents different times during  the experiment in Fig. 4d (i.e., different contact area maps), and the bars show the percentage of the total  contact area within that bin at a given time. For example, the green bar in the “A < 0.02 mm2” bin shows  that 29% of the total contact area from contact area map (i) is made up of individual regions with contact  area less than 0.02 mm2. The green bar in the “A > 0.2 mm2” bin shows that 49 % of the total contact area  from contact area map (i) is made up of individual regions with contact area larger than 0.2 mm2. This  analysis shows that over the course of the experiment, the fraction of the total contact area that consists of  large contact regions decreases until eventually all contacting regions consist of small contact spots with  areas less than 0.02 mm2, as shown by the red bar in the “A < 0.02 mm2” bin.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    72,
+    550,
+    433
+   ],
+   "w": 2017,
+   "h": 1505,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 14,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Ex situ electrochemical experiments examining Li6PS5Cl (LPSC) solid-state electrolyte; LPSC  forms a kinetically-stable interphase of minimal thickness and thus provides an important comparison to the  behavior of LSPS. (a) Galvanostatic stripping experiment with a Li/LPSC/Li symmetric cell assembled in the  custom X-ray tomography housing. At a current density of 0.8 mA cm-2 and assembly torque of 0.03 N-m  (which translates into stack pressure), the cell short circuits after ~3.5 hours of stripping. (b) Stripping at  the same stack pressure but using a lower current density of 0.4 mA cm-2 results in cell polarization after 2  h due to the accumulation of interfacial voids at the stripping interface. This polarization behavior is very  similar to that observed in our Li/LSPS/Li cells, and it has also been reported for other electrolytes, such as  LLZO and Na-β″-alumina1,2. Short circuiting does not occur before polarization in this case due to the lower  current density than in (a). (c) Increasing the stack pressure (0.1 N-m torque applied) while stripping at 0.4  mA cm-2 leads to a stable voltage over 25 hours, which can be attributed to the higher pressure preventing  the accumulation of interfacial voids. This cell eventually short circuits due to the slower growth of lithium  filaments at the plating interface. Overall, these experiments show that the linked electrochemical and  interfacial contact behavior we observed for LSPS is widely applicable to other important SSE systems.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    72,
+    550,
+    610
+   ],
+   "w": 2017,
+   "h": 2242,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 15,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. The stack pressure (black line) measured using a force sensor during ex situ cycling of a  Li/LSPS/Li symmetric cell at 1 mA cm-2 (voltage curve shown in red line). After assembly, the cell rested for  24 h before operation. Over the first hour, the stack pressure sharply decreased, which is likely due to flow  of the lithium metal electrodes. Over the remainder of the first 24 h, the stack pressure decreased more  gradually due to the chemical reaction between Li and LSPS. Once cycling began, the rate of pressure loss  increased, as shown by the steeper slope in the pressure curve. This can be explained by the increased  rate of interphase formation during cycling. This pressure loss is a consequence of the net volume decrease  that occurs when interphase is formed, highlighting the impact that partial molar volume mismatch has on  the stack pressure of the cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    396
+   ],
+   "w": 2017,
+   "h": 1359,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 15,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. (a) Galvanostatic voltage curve from an operando cell with an applied current density of 4 mA  cm-2. The cell was initially pressurized by applying a torque of 0.25 N-m, and current was applied for 30 min  (blue curve). Tomography scans capturing the state of the cell were collected before and after this applied  current. The cell was then further pressurized to 0.38 N-m and the same current was then applied for  another 30 min (red curve), with scans also being collected before and after applying current. (b) The  Li/LSPS contact area of the stripping interface was segmented from each recorded tomography scan. This  column plot shows that the contact area was significantly increased after cell pressurization, directly  demonstrating how increased stack pressure can act to close voids. This increase in contact area is  reflected in the decreased voltage shown in (a) between the blue and red portions, as denoted by the arrow.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    420,
+    550,
+    696
+   ],
+   "w": 2017,
+   "h": 1150,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 16,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Schematic representation of the procedure used to segment the lithium electrodes. (a) This  segmentation procedure is applied to the entire electrode. (b) The algorithm starts by sequentially traversing  each pixel column in a reconstructed 2D image slice. (c) The intensity profile of the pixels along each column  is used to identify the location of lithium metal, which exhibits an intensity below LSPS and the steel rods.  First, the upper boundary is defined based on the reduction in intensity at the interface between the steel  current collector and lithium electrode (see blue dashed box labeled 1 in (c)). Second, the algorithm  continues to recognize pixels along the column as lithium if their intensity is below the specified intensity  cutoff typical for lithium (see blue dashed box labeled 2 of the intensity profile). Third, the lower boundary  of lithium is identified when the average value of five adjacent pixels in the column is above a threshold  value typical of LSPS. (d) This procedure is repeated for every column in the image slice, and then extended  to every image slice along the Li/LSPS interface of the 3D electrode. The final result is the segmented  lithium electrode volume consisting of many segmented 2D slices, as shown in (d). The intensity cutoff value  for lithium and the threshold value for LSPS were based on measurements of the average and standard  deviation of the pixel intensity in pre-identified regions (either lithium or LSPS) from at least 15 columns in  separate portions of each sample.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    717
+   ],
+   "w": 2017,
+   "h": 2697,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 17,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Schematic representation of the procedure used to segment interfacial void volume. (a) Like  lithium segmentation, the entire interface is segmented during this process. (b) The algorithm starts by  sequentially traversing each pixel column in a reconstructed 2D image slice. (c) As the pixel column is  scanned from the LSPS to the lithium (upwards in this case), a general procedure is applied. First, the  algorithm searches for the first pixel below an intensity cutoff typical for voids (indicated by the black dashed  line in intensity plot in (c)). This intensity cutoff value was chosen to be approximately halfway between the  average values of void pixel intensity and lithium pixel intensity measured from these phases in different  regions of the sample. The algorithm then moves to adjacent pixels in the column and continues to identify  pixels with intensities below this cutoff. If the average intensity of the next five pixels corresponds to lithium  (i.e., typical of lithium intensity and below the LSPS threshold), then the void segmentation for this pixel  column is completed. However, the identified region could also be a pore in the bulk of LSPS. If the average  value of five pixels adjacent to the void is higher than the LSPS threshold, then this void is ignored in the  analysis and the scan continues. (d) This process is repeated for every column in the 2D image slice and  then for every image slice, generating the void volume across the entire interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    719
+   ],
+   "w": 2017,
+   "h": 2705,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 18,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Schematic representation of the procedure developed to create 2D contact area maps for an  Li/LSPS interface (as shown in Fig. 4c, d). (a) This analysis was performed on the entire interface of interest.  (b) First, the lithium volume was segmented using the same algorithm detailed in Fig. S18. (c) After  identifying lithium, the original reconstructed image slices (shown in (a)) were scanned for interfacial voids.  This was performed by traversing each pixel column (as shown in (c)) and identifying any pixels after the  lithium electrode with intensity below the void cutoff intensity. (d) If an interfacial void was identified in a  column, that column was marked as exhibiting “no contact” at that location. If no void was found, that pixel  column was marked as “contacting.” The image slice was then regenerated with only the contacting pixel  columns displayed. (e) This procedure was repeated for every column in an image slice, and then applied  to every slice along the Li/LSPS interface, yielding the vertical white contacting pixel columns in each slice  shown. (f) All of these modified image slices were then projected onto a 2D plane (shown in (e)) to yield the  final contact area map. White pixels in (f) are pixels that lithium contacts the LSPS directly, while black pixels  are pixels with no contact between lithium and LSPS. The contact area maps shown in Fig. 4c, d feature  colored pixels instead of white pixels for visual clarity in identifying the top and bottom interfaces.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    692
+   ],
+   "w": 2017,
+   "h": 2593,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 19,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Schematic representation of the procedure used for analyzing the correlation between  interfacial roughness and void volume. The void volumes and lithium volumes for the entire interface were  segmented prior to this analysis. A 1190 µm ´ 850 µm ´ 340 µm subvolume was selected for analysis to  eliminate small, rough asperities present at the edges of the cell. The segmented slices for both void and  lithium volumes were divided into bins using an arbitrary bin size. For visual clarity, the schematic shows  larger bins than those actually used in the analysis (20 pixels). (a) For the lithium volume, the protrusion  parameter was calculated in each bin by measuring the length of the actual interface (shown in yellow) and  dividing it by the length of a flat interface (shown in blue). The protrusion parameter thus denotes the extent  of surface roughness. (b) The total void volume present in the same bin was also calculated, resulting in a  protrusion parameter and void volume pair for each bin. Repeating this process for every bin yielded these  pairs for all bins in the subvolume. These values were then used to generate the distributions shown in Fig.  S11.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    70,
+    550,
+    493
+   ],
+   "w": 2017,
+   "h": 1764,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "recrop": "도구 크롭에 캡션이 없거나 여백이 고르지 않아 PyMuPDF 로 다시 자름"
+  },
+  {
+   "key": "eq_1_butler_volmer",
+   "kind": "equation",
+   "label": "1",
+   "page": 9,
+   "file": "eq_1_butler_volmer.png",
+   "caption": "식 1 (원문 번호 없음) · 계면마다의 Butler–Volmer 전류: I/A_j = i0(…) · A_j = 잰 닿은 넓이",
+   "bbox": [
+    304,
+    332,
+    556,
+    357.5
+   ],
+   "w": 1401,
+   "h": 143,
+   "dpi": 400,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "eq_2_ohmic_drop",
+   "kind": "equation",
+   "label": "2",
+   "page": 9,
+   "file": "eq_2_ohmic_drop.png",
+   "caption": "식 2 (원문 번호 없음) · 전해질과 계면층의 저항 전압 강하 = 전류 × 두께 / 전도도",
+   "bbox": [
+    340,
+    438.5,
+    520,
+    468.5
+   ],
+   "w": 1001,
+   "h": 167,
+   "dpi": 400,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p503_abstract",
+   "kind": "text",
+   "label": "txt_p503_abstract",
+   "page": 1,
+   "file": "txt_p503_abstract.png",
+   "caption": "초록: \"primary cause of cell failure\"",
+   "bbox": [
+    38,
+    270,
+    558,
+    368
+   ],
+   "w": 2167,
+   "h": 409,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p504_cell_voxel",
+   "kind": "text",
+   "label": "txt_p504_cell_voxel",
+   "page": 2,
+   "file": "txt_p504_cell_voxel.png",
+   "caption": "2 mm 셀 · 28 keV · 화소 1.7 µm · 7 분",
+   "bbox": [
+    40,
+    286,
+    296,
+    411.5
+   ],
+   "w": 1068,
+   "h": 524,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p504_no_deposition_reduction",
+   "kind": "text",
+   "label": "txt_p504_no_deposition_reduction",
+   "page": 2,
+   "file": "txt_p504_no_deposition_reduction.png",
+   "caption": "음극쪽에서 Li 가 석출되지 않고 계면층이 자란다 · \"reduction\" 이라는 말",
+   "bbox": [
+    301,
+    282,
+    557,
+    632
+   ],
+   "w": 1067,
+   "h": 1459,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p504_current_fraction_072_051",
+   "kind": "text",
+   "label": "txt_p504_current_fraction_072_051",
+   "page": 2,
+   "file": "txt_p504_current_fraction_072_051.png",
+   "caption": "Li 산화가 낸 전류 몫 0.72 · 0.51",
+   "bbox": [
+    301,
+    632.6,
+    557,
+    749
+   ],
+   "w": 1067,
+   "h": 486,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p505_void_types",
+   "kind": "text",
+   "label": "txt_p505_void_types",
+   "page": 3,
+   "file": "txt_p505_void_types.png",
+   "caption": "공극 거동 셋 가운데 첫째",
+   "bbox": [
+    [
+     301,
+     611,
+     557,
+     749
+    ],
+    [
+     40,
+     410,
+     296,
+     443.5,
+     4
+    ]
+   ],
+   "w": 1068,
+   "h": 716,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p506_contact_area_52pct",
+   "kind": "text",
+   "label": "txt_p506_contact_area_52pct",
+   "page": 4,
+   "file": "txt_p506_contact_area_52pct.png",
+   "caption": "넓이와 전압 · \"decreases by 52%\" · 두 전극 전압이라는 유보",
+   "bbox": [
+    40,
+    538,
+    296,
+    675
+   ],
+   "w": 1068,
+   "h": 572,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p506_model_fit",
+   "kind": "text",
+   "label": "txt_p506_model_fit",
+   "page": 4,
+   "file": "txt_p506_model_fit.png",
+   "caption": "모델: 첫 반주기에 계면층 전도도와 교환 전류를 맞춤 · 둘째 반주기 예측이 훨씬 작음",
+   "bbox": [
+    [
+     40,
+     674.8,
+     296,
+     749
+    ],
+    [
+     301,
+     410,
+     557,
+     526.4
+    ]
+   ],
+   "w": 1068,
+   "h": 796,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p506_initial_contact_4_5x",
+   "kind": "text",
+   "label": "txt_p506_initial_contact_4_5x",
+   "page": 4,
+   "file": "txt_p506_initial_contact_4_5x.png",
+   "caption": "0 h 부터 안 닿은 곳 · 실제 전류 밀도 4–5 배 · −8.9 / −47.1 %",
+   "bbox": [
+    [
+     301,
+     527.6,
+     557,
+     749
+    ],
+    [
+     40,
+     431,
+     296,
+     453.8,
+     5
+    ]
+   ],
+   "w": 1068,
+   "h": 1019,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p507_constriction_probably",
+   "kind": "text",
+   "label": "txt_p507_constriction_probably",
+   "page": 5,
+   "file": "txt_p507_constriction_probably.png",
+   "caption": "\"probably due to current constriction\" · 71 % · 0.42 와 0.19 mm² · 다른 몫 (계면층)",
+   "bbox": [
+    40,
+    454,
+    296,
+    716
+   ],
+   "w": 1068,
+   "h": 1093,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p507_overestimate_conclusion",
+   "kind": "text",
+   "label": "txt_p507_overestimate_conclusion",
+   "page": 5,
+   "file": "txt_p507_overestimate_conclusion.png",
+   "caption": "닿은 넓이는 위쪽 어림 · \"underlying phenomenon\" 결론",
+   "bbox": [
+    [
+     40,
+     716.6,
+     296,
+     749
+    ],
+    [
+     301,
+     431,
+     557,
+     516
+    ]
+   ],
+   "w": 1068,
+   "h": 491,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p507_lpscl",
+   "kind": "text",
+   "label": "txt_p507_lpscl",
+   "page": 5,
+   "file": "txt_p507_lpscl.png",
+   "caption": "LPSCl 대조와 다른 전해질로 넓히는 말",
+   "bbox": [
+    301,
+    517.2,
+    557,
+    749
+   ],
+   "w": 1067,
+   "h": 966,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p508_volume_loss",
+   "kind": "text",
+   "label": "txt_p508_volume_loss",
+   "page": 6,
+   "file": "txt_p508_volume_loss.png",
+   "caption": "변위 17 · 20 µm · 전체 부피 감소와 부분 몰부피",
+   "bbox": [
+    [
+     40,
+     588,
+     296,
+     749
+    ],
+    [
+     301,
+     588.5,
+     557,
+     749
+    ],
+    [
+     40,
+     294.5,
+     296,
+     306,
+     7
+    ]
+   ],
+   "w": 1068,
+   "h": 1388,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p509_stack_pressure",
+   "kind": "text",
+   "label": "txt_p509_stack_pressure",
+   "page": 7,
+   "file": "txt_p509_stack_pressure.png",
+   "caption": "가장자리 Li 이 얇다 · 적층압 감소 · 결론의 세기 \"could exacerbate\"",
+   "bbox": [
+    40,
+    294.5,
+    296,
+    422
+   ],
+   "w": 1068,
+   "h": 532,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_p509_critical_factor",
+   "kind": "text",
+   "label": "txt_p509_critical_factor",
+   "page": 7,
+   "file": "txt_p509_critical_factor.png",
+   "caption": "\"directly shown … critical factor\" 와 남은 물음",
+   "bbox": [
+    [
+     40,
+     559,
+     296,
+     749
+    ],
+    [
+     301,
+     294.5,
+     557,
+     306
+    ]
+   ],
+   "w": 1068,
+   "h": 840,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_pdf9_cell_assembly",
+   "kind": "text",
+   "label": "txt_pdf9_cell_assembly",
+   "page": 9,
+   "file": "txt_pdf9_cell_assembly.png",
+   "caption": "성형 225 MPa · 토크 0.25 N m · \"estimated to be greater than 10 MPa\"",
+   "bbox": [
+    40,
+    52,
+    296,
+    222
+   ],
+   "w": 1068,
+   "h": 709,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_pdf9_contact_map_rule",
+   "kind": "text",
+   "label": "txt_pdf9_contact_map_rule",
+   "page": 9,
+   "file": "txt_pdf9_contact_map_rule.png",
+   "caption": "닿은 넓이 규칙: 다섯 화소 안에 공극 밝기가 있으면 안 닿음",
+   "bbox": [
+    [
+     40,
+     706,
+     296,
+     744
+    ],
+    [
+     301,
+     53,
+     557,
+     177
+    ]
+   ],
+   "w": 1068,
+   "h": 677,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_pdf9_pellet_density",
+   "kind": "text",
+   "label": "txt_pdf9_pellet_density",
+   "page": 9,
+   "file": "txt_pdf9_pellet_density.png",
+   "caption": "계면층 나누기와 펠릿 밀도 96.8 ± 0.9 %",
+   "bbox": [
+    301,
+    183,
+    557,
+    282
+   ],
+   "w": 1067,
+   "h": 413,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_pdf9_model_assumptions",
+   "kind": "text",
+   "label": "txt_pdf9_model_assumptions",
+   "page": 9,
+   "file": "txt_pdf9_model_assumptions.png",
+   "caption": "모델 가정: 전류 밀도는 두 계면 평균 · 계면층 두께는 실험 입력",
+   "bbox": [
+    [
+     301,
+     358,
+     557,
+     439
+    ],
+    [
+     301,
+     469,
+     557,
+     550
+    ]
+   ],
+   "w": 1067,
+   "h": 677,
+   "dpi": 300,
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭 (두 단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_s2_methods_lsps_pressure",
+   "kind": "text",
+   "label": "txt_s2_methods_lsps_pressure",
+   "page": 3,
+   "file": "txt_s2_methods_lsps_pressure.png",
+   "caption": "SI 방법: 전도도 셀 125 MPa → 18 MPa · 압력 센서",
+   "bbox": [
+    66,
+    95,
+    550,
+    425
+   ],
+   "w": 2017,
+   "h": 1376,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  },
+  {
+   "key": "txt_s2_methods_lpscl",
+   "kind": "text",
+   "label": "txt_s2_methods_lpscl",
+   "page": 3,
+   "file": "txt_s2_methods_lpscl.png",
+   "caption": "SI 방법: LPSCl 셀 7 mg · 225 MPa · 토크로 압력 조절",
+   "bbox": [
+    66,
+    441,
+    550,
+    627
+   ],
+   "w": 2017,
+   "h": 776,
+   "dpi": 300,
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "55._Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "55._Sup_Linking_void_and_interphase_evolution_to_electrochemistry_in_solid-state_batteries_using_operando_X-ray_tomography.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

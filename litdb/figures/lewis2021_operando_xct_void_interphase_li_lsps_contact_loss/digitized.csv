@@ -1,0 +1,515 @@
+figure,series,x,x_unit,y,y_unit,mark,note
+Fig1b,V_4mAcm2,0.00279,h,0.3704,V,source_data,thinned
+Fig1b,V_4mAcm2,0.05001,h,0.3934,V,source_data,thinned
+Fig1b,V_4mAcm2,0.1,h,0.4077,V,source_data,thinned
+Fig1b,V_4mAcm2,0.2,h,0.4491,V,source_data,thinned
+Fig1b,V_4mAcm2,0.3,h,0.4596,V,source_data,thinned
+Fig1b,V_4mAcm2,0.4,h,0.518,V,source_data,thinned
+Fig1b,V_4mAcm2,0.5,h,0.5461,V,source_data,thinned
+Fig1b,V_4mAcm2,0.6,h,0.6247,V,source_data,thinned
+Fig1b,V_4mAcm2,0.7,h,0.7249,V,source_data,thinned
+Fig1b,V_4mAcm2,0.75,h,0.7605,V,source_data,thinned
+Fig1b,V_4mAcm2,0.8,h,0.8421,V,source_data,thinned
+Fig1b,V_4mAcm2,0.85,h,1.002,V,source_data,thinned
+Fig1b,V_4mAcm2,0.9,h,1.188,V,source_data,thinned
+Fig1b,V_4mAcm2,0.95,h,1.471,V,source_data,thinned
+Fig1b,V_4mAcm2,1,h,1.883,V,source_data,thinned
+Fig1b,V_4mAcm2,1.019,h,2.161,V,source_data,thinned
+Fig1b,V_4mAcm2,1.039,h,2.562,V,source_data,thinned
+Fig1b,V_4mAcm2,1.061,h,3.325,V,source_data,thinned
+Fig1b,V_4mAcm2,1.073,h,3.999,V,source_data,thinned
+Fig1b,V_4mAcm2,1.081,h,0.08686,V,source_data,thinned
+Fig1b,V_4mAcm2,1.201,h,0.0152,V,source_data,thinned
+Fig1b,V_4mAcm2,1.401,h,-0.0005272,V,source_data,thinned
+Fig1b,V_4mAcm2,1.409,h,-0.753,V,source_data,thinned
+Fig1b,V_4mAcm2,1.42,h,-0.8069,V,source_data,thinned
+Fig1b,V_4mAcm2,1.451,h,-0.9593,V,source_data,thinned
+Fig1b,V_4mAcm2,1.501,h,-1.037,V,source_data,thinned
+Fig1b,V_4mAcm2,1.551,h,-1.128,V,source_data,thinned
+Fig1b,V_4mAcm2,1.601,h,-1.213,V,source_data,thinned
+Fig1b,V_4mAcm2,1.651,h,-1.302,V,source_data,thinned
+Fig1b,V_4mAcm2,1.701,h,-1.358,V,source_data,thinned
+Fig1b,V_4mAcm2,1.751,h,-1.475,V,source_data,thinned
+Fig1b,V_4mAcm2,1.801,h,-1.709,V,source_data,thinned
+Fig1b,V_4mAcm2,1.851,h,-1.975,V,source_data,thinned
+Fig1b,V_4mAcm2,1.901,h,-2.336,V,source_data,thinned
+Fig1b,V_4mAcm2,1.951,h,-2.762,V,source_data,thinned
+Fig1b,V_4mAcm2,1.981,h,-3.216,V,source_data,thinned
+Fig1b,V_4mAcm2,2.001,h,-3.606,V,source_data,thinned
+Fig1b,V_4mAcm2,2.016,h,-3.998,V,source_data,thinned
+Fig1c,V_1mAcm2,0.00279,h,0.136,V,source_data,thinned
+Fig1c,V_1mAcm2,0.25,h,0.1298,V,source_data,thinned
+Fig1c,V_1mAcm2,0.5,h,0.1298,V,source_data,thinned
+Fig1c,V_1mAcm2,1,h,0.1354,V,source_data,thinned
+Fig1c,V_1mAcm2,1.5,h,0.1405,V,source_data,thinned
+Fig1c,V_1mAcm2,2,h,0.1487,V,source_data,thinned
+Fig1c,V_1mAcm2,2.5,h,0.1608,V,source_data,thinned
+Fig1c,V_1mAcm2,3,h,0.1756,V,source_data,thinned
+Fig1c,V_1mAcm2,3.5,h,0.1849,V,source_data,thinned
+Fig1c,V_1mAcm2,4,h,0.1966,V,source_data,thinned
+Fig1c,V_1mAcm2,4.5,h,0.2164,V,source_data,thinned
+Fig1c,V_1mAcm2,5,h,0.2339,V,source_data,thinned
+Fig1c,V_1mAcm2,5.169,h,0.2402,V,source_data,thinned
+Fig1c,V_1mAcm2,5.18,h,-0.02103,V,source_data,thinned
+Fig1c,V_1mAcm2,5.3,h,-0.04884,V,source_data,thinned
+Fig1c,V_1mAcm2,5.5,h,-0.03769,V,source_data,thinned
+Fig1c,V_1mAcm2,5.519,h,-0.2785,V,source_data,thinned
+Fig1c,V_1mAcm2,5.6,h,-0.3018,V,source_data,thinned
+Fig1c,V_1mAcm2,5.75,h,-0.3424,V,source_data,thinned
+Fig1c,V_1mAcm2,6,h,-0.3617,V,source_data,thinned
+Fig1c,V_1mAcm2,6.25,h,-0.368,V,source_data,thinned
+Fig1c,V_1mAcm2,6.5,h,-0.3908,V,source_data,thinned
+Fig1c,V_1mAcm2,6.75,h,-0.4121,V,source_data,thinned
+Fig1c,V_1mAcm2,7,h,-0.433,V,source_data,thinned
+Fig1c,V_1mAcm2,7.25,h,-0.4602,V,source_data,thinned
+Fig1c,V_1mAcm2,7.5,h,-0.4907,V,source_data,thinned
+Fig1c,V_1mAcm2,7.75,h,-0.5236,V,source_data,thinned
+Fig1c,V_1mAcm2,8,h,-0.5641,V,source_data,thinned
+Fig1c,V_1mAcm2,8.25,h,-0.6044,V,source_data,thinned
+Fig1c,V_1mAcm2,8.5,h,-0.6762,V,source_data,thinned
+Fig1c,V_1mAcm2,8.75,h,-0.7484,V,source_data,thinned
+Fig1c,V_1mAcm2,9,h,-0.8334,V,source_data,thinned
+Fig1c,V_1mAcm2,9.25,h,-0.936,V,source_data,thinned
+Fig1c,V_1mAcm2,9.5,h,-1.087,V,source_data,thinned
+Fig1c,V_1mAcm2,9.6,h,-1.171,V,source_data,thinned
+Fig1c,V_1mAcm2,9.7,h,-1.262,V,source_data,thinned
+Fig1c,V_1mAcm2,9.75,h,-1.313,V,source_data,thinned
+Fig1c,V_1mAcm2,9.8,h,-1.373,V,source_data,thinned
+Fig1c,V_1mAcm2,9.9,h,-1.527,V,source_data,thinned
+Fig1c,V_1mAcm2,10,h,-1.75,V,source_data,thinned
+Fig1c,V_1mAcm2,10.05,h,-1.899,V,source_data,thinned
+Fig1c,V_1mAcm2,10.1,h,-2.097,V,source_data,thinned
+Fig1c,V_1mAcm2,10.15,h,-2.403,V,source_data,thinned
+Fig1c,V_1mAcm2,10.2,h,-2.879,V,source_data,thinned
+Fig1c,V_1mAcm2,10.25,h,-3.778,V,source_data,thinned
+Fig1c,V_1mAcm2,10.27,h,-4.003,V,source_data,thinned
+Fig2b,dV_interphase_cathodic,0,h,0,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,0,h,0,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,0,h,0,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,0.25,h,1.21,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,0.25,h,-0.584,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,0.25,h,-0.748,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,0.5,h,2.468,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,0.5,h,-1.101,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,0.5,h,-1.389,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,0.75,h,3.821,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,0.75,h,-1.526,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,0.75,h,-2.009,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,1,h,5.122,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,1,h,-1.904,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,1,h,-2.599,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,1.25,h,6.551,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,1.25,h,-2.259,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,1.25,h,-3.211,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,1.5,h,7.9,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,1.5,h,-2.531,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,1.5,h,-3.777,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,1.75,h,9.156,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,1.75,h,-2.803,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,1.75,h,-4.333,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,2,h,10.457,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,2,h,-3.056,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,2,h,-4.905,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,2.25,h,11.758,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,2.25,h,-3.29,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,2.25,h,-5.463,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,2.5,h,12.96,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,2.5,h,-3.535,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,2.5,h,-6.004,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,2.75,h,14.187,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,2.75,h,-3.715,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,2.75,h,-6.607,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,3,h,15.4,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,3,h,-3.91,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,3,h,-7.189,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,3.25,h,16.602,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,3.25,h,-4.096,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,3.25,h,-7.723,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,3.5,h,17.9,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,3.5,h,-4.263,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,3.5,h,-8.293,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,3.75,h,19.062,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,3.75,h,-4.449,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,3.75,h,-8.913,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,4,h,20.242,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,4,h,-4.595,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,4,h,-9.451,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,4.25,h,21.409,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,4.25,h,-4.745,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,4.25,h,-10.034,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,4.5,h,22.506,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,4.5,h,-4.89,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,4.5,h,-10.595,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,4.75,h,23.632,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,4.75,h,-5.029,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,4.75,h,-11.174,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_interphase_cathodic,5,h,25.468,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_cathodic,5,h,-5.192,1e6 um3,source_data,680x680x340 um subvolume
+Fig2b,dV_Li_anodic,5,h,-11.722,1e6 um3,source_data,680x680x340 um subvolume
+Fig2c,fraction_current_Li_oxidation,28.42,um interphase,0.2085,-,source_data,4 mA/cm2 30-min cycles; separate cell
+Fig2c,fraction_current_Li_oxidation,32.28,um interphase,0.1699,-,source_data,4 mA/cm2 30-min cycles; separate cell
+Fig2c,fraction_current_Li_oxidation,40.35,um interphase,0.1864,-,source_data,4 mA/cm2 30-min cycles; separate cell
+Fig2c,fraction_current_Li_oxidation,43.95,um interphase,0.1434,-,source_data,4 mA/cm2 30-min cycles; separate cell
+Fig2c,fraction_current_Li_oxidation,51.71,um interphase,0.09219,-,source_data,4 mA/cm2 30-min cycles; separate cell
+Fig4a,contact_area_top,0,h,0.575939,mm2,source_data,area as given
+Fig4a,contact_area_bottom,0,h,0.776627,mm2,source_data,area as given
+Fig4a,contact_area_top,0.25,h,0.573114,mm2,source_data,area as given
+Fig4a,contact_area_bottom,0.25,h,0.757054,mm2,source_data,area as given
+Fig4a,contact_area_top,0.5,h,0.573066,mm2,source_data,area as given
+Fig4a,contact_area_bottom,0.5,h,0.748254,mm2,source_data,area as given
+Fig4a,contact_area_top,0.75,h,0.580243,mm2,source_data,area as given
+Fig4a,contact_area_bottom,0.75,h,0.740996,mm2,source_data,area as given
+Fig4a,contact_area_top,1,h,0.568425,mm2,source_data,area as given
+Fig4a,contact_area_bottom,1,h,0.739014,mm2,source_data,area as given
+Fig4a,contact_area_top,1.25,h,0.580894,mm2,source_data,area as given
+Fig4a,contact_area_bottom,1.25,h,0.737366,mm2,source_data,area as given
+Fig4a,contact_area_top,1.5,h,0.575461,mm2,source_data,area as given
+Fig4a,contact_area_bottom,1.5,h,0.734708,mm2,source_data,area as given
+Fig4a,contact_area_top,1.75,h,0.571674,mm2,source_data,area as given
+Fig4a,contact_area_bottom,1.75,h,0.737272,mm2,source_data,area as given
+Fig4a,contact_area_top,2,h,0.592214,mm2,source_data,area as given
+Fig4a,contact_area_bottom,2,h,0.729414,mm2,source_data,area as given
+Fig4a,contact_area_top,2.25,h,0.584641,mm2,source_data,area as given
+Fig4a,contact_area_bottom,2.25,h,0.725519,mm2,source_data,area as given
+Fig4a,contact_area_top,2.5,h,0.582105,mm2,source_data,area as given
+Fig4a,contact_area_bottom,2.5,h,0.725178,mm2,source_data,area as given
+Fig4a,contact_area_top,2.75,h,0.601346,mm2,source_data,area as given
+Fig4a,contact_area_bottom,2.75,h,0.7168,mm2,source_data,area as given
+Fig4a,contact_area_top,3,h,0.605452,mm2,source_data,area as given
+Fig4a,contact_area_bottom,3,h,0.712448,mm2,source_data,area as given
+Fig4a,contact_area_top,3.25,h,0.59008,mm2,source_data,area as given
+Fig4a,contact_area_bottom,3.25,h,0.716751,mm2,source_data,area as given
+Fig4a,contact_area_top,3.5,h,0.594874,mm2,source_data,area as given
+Fig4a,contact_area_bottom,3.5,h,0.71747,mm2,source_data,area as given
+Fig4a,contact_area_top,3.75,h,0.623944,mm2,source_data,area as given
+Fig4a,contact_area_bottom,3.75,h,0.707129,mm2,source_data,area as given
+Fig4a,contact_area_top,4,h,0.600894,mm2,source_data,area as given
+Fig4a,contact_area_bottom,4,h,0.707736,mm2,source_data,area as given
+Fig4a,contact_area_top,4.25,h,0.604817,mm2,source_data,area as given
+Fig4a,contact_area_bottom,4.25,h,0.705532,mm2,source_data,area as given
+Fig4a,contact_area_top,4.5,h,0.608304,mm2,source_data,area as given
+Fig4a,contact_area_bottom,4.5,h,0.702247,mm2,source_data,area as given
+Fig4a,contact_area_top,4.75,h,0.612811,mm2,source_data,area as given
+Fig4a,contact_area_bottom,4.75,h,0.696244,mm2,source_data,area as given
+Fig4a,contact_area_top,5,h,0.60868,mm2,source_data,area as given
+Fig4a,contact_area_bottom,5,h,0.664152,mm2,source_data,area as given
+Fig4a,contact_area_top,5.25,h,0.604832,mm2,source_data,area as given
+Fig4a,contact_area_bottom,5.25,h,0.664558,mm2,source_data,area as given
+Fig4a,contact_area_top,5.5,h,0.612178,mm2,source_data,area as given
+Fig4a,contact_area_bottom,5.5,h,0.66208,mm2,source_data,area as given
+Fig4a,contact_area_top,5.75,h,0.598557,mm2,source_data,area as given
+Fig4a,contact_area_bottom,5.75,h,0.665541,mm2,source_data,area as given
+Fig4a,contact_area_top,6,h,0.595103,mm2,source_data,area as given
+Fig4a,contact_area_bottom,6,h,0.672497,mm2,source_data,area as given
+Fig4a,contact_area_top,6.25,h,0.602045,mm2,source_data,area as given
+Fig4a,contact_area_bottom,6.25,h,0.662422,mm2,source_data,area as given
+Fig4a,contact_area_top,6.5,h,0.599955,mm2,source_data,area as given
+Fig4a,contact_area_bottom,6.5,h,0.657708,mm2,source_data,area as given
+Fig4a,contact_area_top,6.75,h,0.601453,mm2,source_data,area as given
+Fig4a,contact_area_bottom,6.75,h,0.65414,mm2,source_data,area as given
+Fig4a,contact_area_top,7,h,0.595493,mm2,source_data,area as given
+Fig4a,contact_area_bottom,7,h,0.652834,mm2,source_data,area as given
+Fig4a,contact_area_top,7.25,h,0.598844,mm2,source_data,area as given
+Fig4a,contact_area_bottom,7.25,h,0.646396,mm2,source_data,area as given
+Fig4a,contact_area_top,7.5,h,0.595735,mm2,source_data,area as given
+Fig4a,contact_area_bottom,7.5,h,0.646147,mm2,source_data,area as given
+Fig4a,contact_area_top,7.75,h,0.594774,mm2,source_data,area as given
+Fig4a,contact_area_bottom,7.75,h,0.642393,mm2,source_data,area as given
+Fig4a,contact_area_top,8,h,0.590292,mm2,source_data,area as given
+Fig4a,contact_area_bottom,8,h,0.636318,mm2,source_data,area as given
+Fig4a,contact_area_top,8.25,h,0.578731,mm2,source_data,area as given
+Fig4a,contact_area_bottom,8.25,h,0.631662,mm2,source_data,area as given
+Fig4a,contact_area_top,8.5,h,0.609268,mm2,source_data,area as given
+Fig4a,contact_area_bottom,8.5,h,0.63288,mm2,source_data,area as given
+Fig4a,contact_area_top,8.75,h,0.607196,mm2,source_data,area as given
+Fig4a,contact_area_bottom,8.75,h,0.618093,mm2,source_data,area as given
+Fig4a,contact_area_top,9.25,h,0.609444,mm2,source_data,area as given
+Fig4a,contact_area_bottom,9.25,h,0.576599,mm2,source_data,area as given
+Fig4a,contact_area_top,9.5,h,0.58958,mm2,source_data,area as given
+Fig4a,contact_area_bottom,9.5,h,0.543894,mm2,source_data,area as given
+Fig4a,contact_area_top,9.75,h,0.570649,mm2,source_data,area as given
+Fig4a,contact_area_bottom,9.75,h,0.506688,mm2,source_data,area as given
+Fig4a,contact_area_top,10,h,0.57122,mm2,source_data,area as given
+Fig4a,contact_area_bottom,10,h,0.305248,mm2,source_data,area as given
+Fig4b,experimental,1.3e-05,h,0.136,V,source_data,thinned; rest removed
+Fig4b,experimental,2.5,h,0.161,V,source_data,thinned; rest removed
+Fig4b,experimental,5,h,0.234,V,source_data,thinned; rest removed
+Fig4b,experimental,5.389,h,0.235,V,source_data,thinned; rest removed
+Fig4b,experimental,5.5,h,-0.284,V,source_data,thinned; rest removed
+Fig4b,experimental,6,h,-0.353,V,source_data,thinned; rest removed
+Fig4b,experimental,7,h,-0.433,V,source_data,thinned; rest removed
+Fig4b,experimental,8,h,-0.561,V,source_data,thinned; rest removed
+Fig4b,experimental,8.5,h,-0.691,V,source_data,thinned; rest removed
+Fig4b,experimental,9,h,-0.845,V,source_data,thinned; rest removed
+Fig4b,experimental,9.25,h,-0.948,V,source_data,thinned; rest removed
+Fig4b,experimental,9.5,h,-1.09,V,source_data,thinned; rest removed
+Fig4b,experimental,9.75,h,-1.33,V,source_data,thinned; rest removed
+Fig4b,experimental,10,h,-1.78,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,1.3e-05,h,0.1598,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,2.5,h,0.1893,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,5,h,0.2206,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,5.389,h,0.2236,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,5.5,h,-0.224,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,6,h,-0.2424,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,7,h,-0.2878,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,8,h,-0.3538,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,8.5,h,-0.3893,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,9,h,-0.4427,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,9.25,h,-0.4709,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,9.5,h,-0.5198,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,9.75,h,-0.5797,V,source_data,thinned; rest removed
+Fig4b,dynamic_area,10,h,-0.6663,V,source_data,thinned; rest removed
+Fig4b,area_100pct,1.3e-05,h,0.1598,V,source_data,thinned; rest removed
+Fig4b,area_100pct,2.5,h,0.1893,V,source_data,thinned; rest removed
+Fig4b,area_100pct,5,h,0.2206,V,source_data,thinned; rest removed
+Fig4b,area_100pct,5.389,h,0.2236,V,source_data,thinned; rest removed
+Fig4b,area_100pct,5.5,h,-0.224,V,source_data,thinned; rest removed
+Fig4b,area_100pct,6,h,-0.2289,V,source_data,thinned; rest removed
+Fig4b,area_100pct,7,h,-0.2401,V,source_data,thinned; rest removed
+Fig4b,area_100pct,8,h,-0.256,V,source_data,thinned; rest removed
+Fig4b,area_100pct,8.5,h,-0.2614,V,source_data,thinned; rest removed
+Fig4b,area_100pct,9,h,-0.2753,V,source_data,thinned; rest removed
+Fig4b,area_100pct,9.25,h,-0.2815,V,source_data,thinned; rest removed
+Fig4b,area_100pct,9.5,h,-0.2962,V,source_data,thinned; rest removed
+Fig4b,area_100pct,9.75,h,-0.3135,V,source_data,thinned; rest removed
+Fig4b,area_100pct,10,h,-0.3788,V,source_data,thinned; rest removed
+Fig4b,area_100pct_printed,5.75,h,-0.221,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_100pct_printed,7,h,-0.225,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_100pct_printed,8,h,-0.228,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_100pct_printed,9.25,h,-0.236,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_100pct_printed,9.75,h,-0.26,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_100pct_printed,10,h,-0.313,V,read_from_figure,vector curve on printed page; differs from source table
+Fig4b,area_25pct,1.3e-05,h,0.1598,V,source_data,thinned; rest removed
+Fig4b,area_25pct,2.5,h,0.1893,V,source_data,thinned; rest removed
+Fig4b,area_25pct,5,h,0.2206,V,source_data,thinned; rest removed
+Fig4b,area_25pct,5.389,h,0.2236,V,source_data,thinned; rest removed
+Fig4b,area_25pct,5.5,h,-0.3756,V,source_data,thinned; rest removed
+Fig4b,area_25pct,6,h,-0.3882,V,source_data,thinned; rest removed
+Fig4b,area_25pct,7,h,-0.4036,V,source_data,thinned; rest removed
+Fig4b,area_25pct,8,h,-0.4279,V,source_data,thinned; rest removed
+Fig4b,area_25pct,8.5,h,-0.4323,V,source_data,thinned; rest removed
+Fig4b,area_25pct,9,h,-0.4484,V,source_data,thinned; rest removed
+Fig4b,area_25pct,9.25,h,-0.454,V,source_data,thinned; rest removed
+Fig4b,area_25pct,9.5,h,-0.4745,V,source_data,thinned; rest removed
+Fig4b,area_25pct,9.75,h,-0.4971,V,source_data,thinned; rest removed
+Fig4b,area_25pct,10,h,-0.5439,V,source_data,thinned; rest removed
+Fig4b,area_1pct,1.3e-05,h,0.1598,V,source_data,thinned; rest removed
+Fig4b,area_1pct,2.5,h,0.1893,V,source_data,thinned; rest removed
+Fig4b,area_1pct,5,h,0.2206,V,source_data,thinned; rest removed
+Fig4b,area_1pct,5.389,h,0.2236,V,source_data,thinned; rest removed
+Fig4b,area_1pct,5.5,h,-0.6016,V,source_data,thinned; rest removed
+Fig4b,area_1pct,6,h,-0.6211,V,source_data,thinned; rest removed
+Fig4b,area_1pct,7,h,-0.6385,V,source_data,thinned; rest removed
+Fig4b,area_1pct,8,h,-0.6679,V,source_data,thinned; rest removed
+Fig4b,area_1pct,8.5,h,-0.67,V,source_data,thinned; rest removed
+Fig4b,area_1pct,9,h,-0.6859,V,source_data,thinned; rest removed
+Fig4b,area_1pct,9.25,h,-0.69,V,source_data,thinned; rest removed
+Fig4b,area_1pct,9.5,h,-0.714,V,source_data,thinned; rest removed
+Fig4b,area_1pct,9.75,h,-0.7393,V,source_data,thinned; rest removed
+Fig4b,area_1pct,10,h,-0.766,V,source_data,thinned; rest removed
+Fig5c,V_top_Li,0,h,32.594,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,0,h,378.939,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,0,h,44.746,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,0,h,456.279,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,0.75,h,30.229,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,0.75,h,381.06,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,0.75,h,42.755,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,0.75,h,454.044,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,1.75,h,27.905,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,1.75,h,382.87,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,1.75,h,41.479,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,1.75,h,452.254,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,2.75,h,25.674,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,2.75,h,384.64,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,2.75,h,40.519,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,2.75,h,450.833,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,3.75,h,23.414,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,3.75,h,386.33,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,3.75,h,39.792,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,3.75,h,449.536,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,4.75,h,21.183,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,4.75,h,387.99,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,4.75,h,39.215,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,4.75,h,448.388,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,5.75,h,19.634,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,5.75,h,389.4,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,5.75,h,38.581,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,5.75,h,447.615,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,6.75,h,19.275,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,6.75,h,391.23,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,6.75,h,36.66,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,6.75,h,447.165,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,7.75,h,18.946,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,7.75,h,393.2,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,7.75,h,34.459,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,7.75,h,446.605,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,8.75,h,18.65,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,8.75,h,395.28,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,8.75,h,32.171,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,8.75,h,446.101,1e6 um3,source_data,680x680 um column
+Fig5c,V_top_Li,9.75,h,18.54,1e6 um3,source_data,680x680 um column
+Fig5c,V_pellet,9.75,h,397.48,1e6 um3,source_data,680x680 um column
+Fig5c,V_bottom_Li,9.75,h,29.756,1e6 um3,source_data,680x680 um column
+Fig5c,V_total_stack,9.75,h,445.776,1e6 um3,source_data,680x680 um column
+FigS12,measured_bottom_area,0,h,7.72e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,2,h,7.31e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,4,h,7.12e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,5.5,h,6.57e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,6,h,6.75e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,6,h,5.98e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,7,h,6.48e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,7,h,4.44e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,8,h,6.31e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,8,h,3e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,8.5,h,6.31e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,8.5,h,2.33e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,9,h,5.98e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,9,h,1.57e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,9.25,h,5.74e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,9.25,h,1.22e+05,um2,read_from_figure,
+FigS12,measured_bottom_area,9.5,h,5.44e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,9.5,h,8.58e+04,um2,read_from_figure,
+FigS12,measured_bottom_area,9.75,h,4.95e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,9.75,h,5.35e+04,um2,read_from_figure,
+FigS12,measured_bottom_area,10,h,3.05e+05,um2,read_from_figure,
+FigS12,dynamic_model_area,10,h,1.7e+04,um2,read_from_figure,
+FigS16,stack_pressure,0.25,h,18.80,MPa,read_from_figure,
+FigS16,stack_pressure,0.5,h,18.56,MPa,read_from_figure,
+FigS16,stack_pressure,1,h,18.23,MPa,read_from_figure,
+FigS16,stack_pressure,1.5,h,18.08,MPa,read_from_figure,
+FigS16,stack_pressure,2,h,18.00,MPa,read_from_figure,
+FigS16,stack_pressure,3,h,17.92,MPa,read_from_figure,
+FigS16,stack_pressure,5,h,17.78,MPa,read_from_figure,
+FigS16,stack_pressure,10,h,17.51,MPa,read_from_figure,
+FigS16,stack_pressure,15,h,17.30,MPa,read_from_figure,
+FigS16,stack_pressure,20,h,17.17,MPa,read_from_figure,
+FigS16,stack_pressure,24,h,17.06,MPa,read_from_figure,
+FigS16,stack_pressure,24.5,h,17.09,MPa,read_from_figure,
+FigS16,stack_pressure,25,h,17.06,MPa,read_from_figure,
+FigS16,stack_pressure,26,h,16.91,MPa,read_from_figure,
+FigS16,stack_pressure,28,h,16.69,MPa,read_from_figure,
+FigS16,stack_pressure,30,h,16.48,MPa,read_from_figure,
+FigS16,stack_pressure,32,h,16.25,MPa,read_from_figure,
+FigS16,stack_pressure,34,h,16.09,MPa,read_from_figure,
+FigS16,stack_pressure,36,h,15.92,MPa,read_from_figure,
+FigS16,stack_pressure,38,h,15.74,MPa,read_from_figure,
+FigS16,stack_pressure,38.5,h,15.74,MPa,read_from_figure,
+FigS17a,0.25Nm,0.005,h,0.526,V,read_from_figure,
+FigS17a,0.25Nm,0.1,h,0.576,V,read_from_figure,
+FigS17a,0.25Nm,0.25,h,0.610,V,read_from_figure,
+FigS17a,0.25Nm,0.4,h,0.631,V,read_from_figure,
+FigS17a,0.25Nm,0.49,h,0.644,V,read_from_figure,
+FigS17a,0.38Nm,0.51,h,0.423,V,read_from_figure,
+FigS17a,0.38Nm,0.6,h,0.460,V,read_from_figure,
+FigS17a,0.38Nm,0.75,h,0.485,V,read_from_figure,
+FigS17a,0.38Nm,0.9,h,0.497,V,read_from_figure,
+FigS17a,0.38Nm,0.995,h,0.503,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,0.05,h,0.1195,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,0.15,h,0.1235,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,0.55,h,0.1131,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,1,h,0.1259,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,1.3,h,0.1275,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,2,h,0.1152,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,2.5,h,0.0961,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,3,h,0.0697,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,3.15,h,0.0678,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm,3.3,h,0.0697,V,read_from_figure,
+FigS15a,LPSC_0.8mA_0.03Nm_short,3.36,h,drop,-,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,0.05,h,0.061,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,0.5,h,0.071,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,1,h,0.069,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,1.5,h,0.071,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,2,h,0.106,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,2.5,h,0.199,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,3,h,0.392,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,3.5,h,0.991,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm,3.9,h,1.657,V,read_from_figure,
+FigS15b,LPSC_0.4mA_0.03Nm_hits_2V,4.07,h,2.0,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,0.5,h,0.0359,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,2,h,0.0366,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,5,h,0.0392,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,10,h,0.0420,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,15,h,0.0453,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,20,h,0.0486,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,22.5,h,0.0522,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm,24,h,0.0508,V,read_from_figure,
+FigS15c,LPSC_0.4mA_0.1Nm_short,24.72,h,drop,-,read_from_figure,
+FigS16,stack_pressure,0,h,21.0,MPa,read_from_figure,
+FigS17b,0.25Nm_before,-,-,1.14,1e6 um2,read_from_figure,
+FigS17b,0.25Nm_after,-,-,1.09,1e6 um2,read_from_figure,
+FigS17b,0.38Nm_before,-,-,2.24,1e6 um2,read_from_figure,
+FigS17b,0.38Nm_after,-,-,2.23,1e6 um2,read_from_figure,
+FigS7c,interphase,0.25,h,3.24,1e6 um3,read_from_figure,
+FigS7c,interphase,0.5,h,6.89,1e6 um3,read_from_figure,
+FigS7c,interphase,0.75,h,10.66,1e6 um3,read_from_figure,
+FigS7c,interphase,1,h,14.44,1e6 um3,read_from_figure,
+FigS7c,cathodic_Li,0.25,h,-0.49,1e6 um3,read_from_figure,
+FigS7c,cathodic_Li,0.5,h,-0.90,1e6 um3,read_from_figure,
+FigS7c,cathodic_Li,0.75,h,-1.31,1e6 um3,read_from_figure,
+FigS7c,cathodic_Li,1,h,-1.64,1e6 um3,read_from_figure,
+FigS7c,anodic_Li,0.25,h,-2.38,1e6 um3,read_from_figure,
+FigS7c,anodic_Li,0.5,h,-5.05,1e6 um3,read_from_figure,
+FigS7c,anodic_Li,0.75,h,-7.88,1e6 um3,read_from_figure,
+FigS7c,anodic_Li,1,h,-9.84,1e6 um3,read_from_figure,
+FigS11a,protrusion_fraction,1.1-1.2,-,0.025,-,read_from_figure,
+FigS11a,void_volume_fraction,1.1-1.2,-,0.031,-,read_from_figure,
+FigS11a,protrusion_fraction,1.2-1.3,-,0.088,-,read_from_figure,
+FigS11a,void_volume_fraction,1.2-1.3,-,0.098,-,read_from_figure,
+FigS11a,protrusion_fraction,1.3-1.4,-,0.149,-,read_from_figure,
+FigS11a,void_volume_fraction,1.3-1.4,-,0.153,-,read_from_figure,
+FigS11a,protrusion_fraction,1.4-1.5,-,0.164,-,read_from_figure,
+FigS11a,void_volume_fraction,1.4-1.5,-,0.162,-,read_from_figure,
+FigS11a,protrusion_fraction,1.5-1.6,-,0.145,-,read_from_figure,
+FigS11a,void_volume_fraction,1.5-1.6,-,0.137,-,read_from_figure,
+FigS11a,protrusion_fraction,1.6-1.7,-,0.159,-,read_from_figure,
+FigS11a,void_volume_fraction,1.6-1.7,-,0.149,-,read_from_figure,
+FigS11a,protrusion_fraction,1.7-1.8,-,0.080,-,read_from_figure,
+FigS11a,void_volume_fraction,1.7-1.8,-,0.079,-,read_from_figure,
+FigS11a,protrusion_fraction,1.8-1.9,-,0.056,-,read_from_figure,
+FigS11a,void_volume_fraction,1.8-1.9,-,0.054,-,read_from_figure,
+FigS11a,protrusion_fraction,1.9-2.0,-,0.037,-,read_from_figure,
+FigS11a,void_volume_fraction,1.9-2.0,-,0.034,-,read_from_figure,
+FigS11a,protrusion_fraction,2.0-2.1,-,0.026,-,read_from_figure,
+FigS11a,void_volume_fraction,2.0-2.1,-,0.024,-,read_from_figure,
+FigS11a,protrusion_fraction,2.1-2.2,-,0.018,-,read_from_figure,
+FigS11a,void_volume_fraction,2.1-2.2,-,0.015,-,read_from_figure,
+FigS11b,protrusion_fraction,1.1-1.2,-,0.047,-,read_from_figure,
+FigS11b,void_volume_fraction,1.1-1.2,-,0.053,-,read_from_figure,
+FigS11b,protrusion_fraction,1.2-1.3,-,0.133,-,read_from_figure,
+FigS11b,void_volume_fraction,1.2-1.3,-,0.145,-,read_from_figure,
+FigS11b,protrusion_fraction,1.3-1.4,-,0.174,-,read_from_figure,
+FigS11b,void_volume_fraction,1.3-1.4,-,0.182,-,read_from_figure,
+FigS11b,protrusion_fraction,1.4-1.5,-,0.154,-,read_from_figure,
+FigS11b,void_volume_fraction,1.4-1.5,-,0.154,-,read_from_figure,
+FigS11b,protrusion_fraction,1.5-1.6,-,0.119,-,read_from_figure,
+FigS11b,void_volume_fraction,1.5-1.6,-,0.115,-,read_from_figure,
+FigS11b,protrusion_fraction,1.6-1.7,-,0.124,-,read_from_figure,
+FigS11b,void_volume_fraction,1.6-1.7,-,0.119,-,read_from_figure,
+FigS11b,protrusion_fraction,1.7-1.8,-,0.064,-,read_from_figure,
+FigS11b,void_volume_fraction,1.7-1.8,-,0.061,-,read_from_figure,
+FigS11b,protrusion_fraction,1.8-1.9,-,0.045,-,read_from_figure,
+FigS11b,void_volume_fraction,1.8-1.9,-,0.041,-,read_from_figure,
+FigS11b,protrusion_fraction,1.9-2.0,-,0.032,-,read_from_figure,
+FigS11b,void_volume_fraction,1.9-2.0,-,0.029,-,read_from_figure,
+FigS11b,protrusion_fraction,2.0-2.1,-,0.026,-,read_from_figure,
+FigS11b,void_volume_fraction,2.0-2.1,-,0.022,-,read_from_figure,
+FigS11b,protrusion_fraction,2.1-2.2,-,0.019,-,read_from_figure,
+FigS11b,void_volume_fraction,2.1-2.2,-,0.016,-,read_from_figure,
+FigS14,share_of_contact_i_0h,A<0.02mm2,-,29,%,printed_in_figure,
+FigS14,share_of_contact_i_0h,0.02-0.2mm2,-,22,%,printed_in_figure,
+FigS14,share_of_contact_i_0h,A>0.2mm2,-,49,%,printed_in_figure,
+FigS14,share_of_contact_ii_4h,A<0.02mm2,-,48,%,printed_in_figure,
+FigS14,share_of_contact_ii_4h,0.02-0.2mm2,-,7,%,printed_in_figure,
+FigS14,share_of_contact_ii_4h,A>0.2mm2,-,45,%,printed_in_figure,
+FigS14,share_of_contact_iii_9.25h,A<0.02mm2,-,61,%,printed_in_figure,
+FigS14,share_of_contact_iii_9.25h,0.02-0.2mm2,-,39,%,printed_in_figure,
+FigS14,share_of_contact_iii_9.25h,A>0.2mm2,-,0,%,printed_in_figure,
+FigS14,share_of_contact_iv_10h,A<0.02mm2,-,100,%,printed_in_figure,
+FigS14,share_of_contact_iv_10h,0.02-0.2mm2,-,0,%,printed_in_figure,
+FigS14,share_of_contact_iv_10h,A>0.2mm2,-,0,%,printed_in_figure,
+FigS6,normalized_intensity_Li,-,-,0.08-0.10,-,read_from_figure,
+FigS6,normalized_intensity_LSPS,-,-,0.26-0.45,-,read_from_figure,
+FigS6,normalized_intensity_cutoff,-,-,0.06,-,read_from_figure,
+FigS4,10mm_4mA_first_half_hits_4V,3.79,h,4,V,read_from_figure,
+FigS4,10mm_1mA_first_half_hits_4V,16.6,h,4,V,read_from_figure,
+FigS4,10mm_1mA_second_half_hits_-4V,31.1,h,-4,V,read_from_figure,
