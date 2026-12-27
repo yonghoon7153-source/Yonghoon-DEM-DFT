@@ -1,0 +1,124 @@
+figure,series,x,x_unit,y,y_unit,method,printed
+Fig. 5,none,uncoated,loading,51.7,deg,bar top of 400 dpi raster (+-0.2),(52 in text)
+Fig. 5,MAIC,1.0 wt% EH-5,loading,26.7,deg,bar top of 400 dpi raster (+-0.2),27
+Fig. 5,Hybridizer,1.0 wt% EH-5,loading,30.3,deg,bar top of 400 dpi raster (+-0.2),30
+Fig. 5,V-blender,1.0 wt% EH-5,loading,32.5,deg,bar top of 400 dpi raster (+-0.2),33
+Fig. 5,hand,1.0 wt% EH-5,loading,37.6,deg,bar top of 400 dpi raster (+-0.2),38
+Fig. 5,MAIC,0.1 wt% EH-5,loading,30.2,deg,bar top of 400 dpi raster (+-0.2),30
+Fig. 5,Hybridizer,0.1 wt% EH-5,loading,33.3,deg,bar top of 400 dpi raster (+-0.2),33
+Fig. 5,V-blender,0.1 wt% EH-5,loading,34.4,deg,bar top of 400 dpi raster (+-0.2),34
+Fig. 5,hand,0.1 wt% EH-5,loading,47.7,deg,bar top of 400 dpi raster (+-0.2),48
+Fig. 5,MAIC,20 wt% COSMO55,loading,52.9,deg,bar top of 400 dpi raster (+-0.2),53
+Fig. 5,Hybridizer,20 wt% COSMO55,loading,47.4,deg,bar top of 400 dpi raster (+-0.2),47
+Fig. 5,V-blender,20 wt% COSMO55,loading,45.4,deg,bar top of 400 dpi raster (+-0.2),45
+Fig. 5,hand,20 wt% COSMO55,loading,49.6,deg,bar top of 400 dpi raster (+-0.2),50
+Fig. 5,MAIC,2.0 wt% COSMO55,loading,48.7,deg,bar top of 400 dpi raster (+-0.2),49
+Fig. 10,R972,20,nm (nominal),23.5,deg,vector bar top (+-0.1),23.5
+Fig. 10,EH-5,20,nm (nominal),26.8,deg,vector bar top (+-0.1),26.8
+Fig. 10,OX-50,40,nm (nominal),37.2,deg,vector bar top (+-0.1),37.2
+Fig. 10,Lab,100,nm (nominal),44.2,deg,vector bar top (+-0.1),44.2
+Fig. 10,COSMO55,500,nm (nominal),49.8,deg,vector bar top (+-0.1),49.8
+Fig. 10,P-500,2250,nm (nominal),34.0,deg,vector bar top (+-0.1),34.0
+Fig. 12,volume,0.38,um (bin centre),0.5,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.43,um (bin centre),1.0,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.47,um (bin centre),1.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.52,um (bin centre),2.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.56,um (bin centre),2.4,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.62,um (bin centre),2.7,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.68,um (bin centre),2.7,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.75,um (bin centre),2.7,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.83,um (bin centre),2.5,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.91,um (bin centre),2.3,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,0.99,um (bin centre),2.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.09,um (bin centre),2.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.2,um (bin centre),2.2,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.31,um (bin centre),2.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.44,um (bin centre),3.3,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.59,um (bin centre),4.2,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.75,um (bin centre),5.3,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,1.92,um (bin centre),6.3,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,2.1,um (bin centre),7.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,2.31,um (bin centre),7.4,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,2.54,um (bin centre),7.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,2.8,um (bin centre),6.4,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,3.06,um (bin centre),5.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,3.35,um (bin centre),4.8,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,3.66,um (bin centre),4.3,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,4.03,um (bin centre),3.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,4.42,um (bin centre),2.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,volume,4.85,um (bin centre),1.0,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.39,um (bin centre),7.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.43,um (bin centre),10.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.47,um (bin centre),13.5,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.52,um (bin centre),13.5,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.57,um (bin centre),12.0,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.62,um (bin centre),9.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.68,um (bin centre),7.7,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.75,um (bin centre),5.5,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.82,um (bin centre),4.0,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.9,um (bin centre),2.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,0.99,um (bin centre),1.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.09,um (bin centre),1.4,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.2,um (bin centre),1.1,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.32,um (bin centre),0.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.45,um (bin centre),0.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.6,um (bin centre),0.9,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.75,um (bin centre),0.8,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,1.92,um (bin centre),0.7,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,2.1,um (bin centre),0.6,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 12,number,2.36,um (bin centre),0.4,% per bin,bar top of 600 dpi raster (+-0.1 volume; +-0.2 number),
+Fig. 13,EH-5 MAIC 10 min,0.0,wt%,52.0,deg,vector marker (+-0.1),52
+Fig. 13,EH-5 MAIC 10 min,0.01,wt%,47.0,deg,vector marker (+-0.1),47
+Fig. 13,EH-5 MAIC 10 min,0.1,wt%,30.0,deg,vector marker (+-0.1),30
+Fig. 13,EH-5 MAIC 10 min,1.0,wt%,26.0,deg,vector marker (+-0.1),27
+Fig. 15,EH-5 1.0 wt% MAIC,5.0,min,33.9,deg,vector marker (+-0.1),33.9
+Fig. 15,EH-5 1.0 wt% MAIC,10.0,min,26.8,deg,vector marker (+-0.1),
+Fig. 15,EH-5 1.0 wt% MAIC,20.0,min,25.1,deg,vector marker (+-0.1),
+Fig. 15,EH-5 1.0 wt% MAIC,40.0,min,23.6,deg,vector marker (+-0.1),23.6
+Fig. 15,R972 1.0 wt% MAIC,5.0,min,30.9,deg,vector marker (+-0.1),30.9
+Fig. 15,R972 1.0 wt% MAIC,10.0,min,23.5,deg,vector marker (+-0.1),
+Fig. 15,R972 1.0 wt% MAIC,20.0,min,20.9,deg,vector marker (+-0.1),
+Fig. 15,R972 1.0 wt% MAIC,40.0,min,19.8,deg,vector marker (+-0.1),19.8
+Fig. 16,EH-5 0.1 wt% V-blender,2.0,min,37.3,deg,vector marker (+-0.1),
+Fig. 16,EH-5 0.1 wt% V-blender,5.0,min,35.5,deg,vector marker (+-0.1),
+Fig. 16,EH-5 0.1 wt% V-blender,10.0,min,34.4,deg,vector marker (+-0.1),
+Fig. 16,EH-5 0.1 wt% V-blender,20.0,min,32.0,deg,vector marker (+-0.1),
+Fig. 16,EH-5 0.1 wt% V-blender,40.0,min,30.6,deg,vector marker (+-0.1),
+Fig. 16,EH-5 1.0 wt% V-blender,2.0,min,37.0,deg,vector marker (+-0.1),
+Fig. 16,EH-5 1.0 wt% V-blender,5.0,min,33.7,deg,vector marker (+-0.1),
+Fig. 16,EH-5 1.0 wt% V-blender,10.0,min,32.5,deg,vector marker (+-0.1),
+Fig. 16,EH-5 1.0 wt% V-blender,20.0,min,32.2,deg,vector marker (+-0.1),
+Fig. 16,EH-5 1.0 wt% V-blender,40.0,min,29.8,deg,vector marker (+-0.1),
+Table 2 / 3,surface coverage MAIC,0.1,wt% EH-5,,%,printed,10.72
+Table 2,surface coverage Hybridizer,0.1,wt% EH-5,,%,printed,13.27
+Table 2,surface coverage V-blender,0.1,wt% EH-5,,%,printed,6.74
+Table 2,surface coverage hand,0.1,wt% EH-5,,%,printed,1.72
+Table 3,surface coverage MAIC,0.01,wt% EH-5,,%,printed,1.96
+Table 3,surface coverage MAIC,1,wt% EH-5,,%,printed,90.23
+Fig. 1e,lab silica particle,1,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,2,index,250,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,3,index,120,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,4,index,124,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,5,index,210,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,6,index,270,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,7,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,8,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,9,index,240,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,10,index,120,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,11,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,12,index,190,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,13,index,240,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,14,index,160,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,15,index,170,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,16,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,17,index,190,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,18,index,180,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,19,index,240,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,20,index,160,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,21,index,150,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,22,index,120,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,23,index,110,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,24,index,230,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle,25,index,170,nm,diameter by eye against the image scale (+-15 nm),~100 (Table 1)
+Fig. 1e,lab silica particle (28 measured),28,particles,168,nm,median of diameters at the brightness edge (12 directions each; range 123-265; mean 178),~100 (Table 1)
+Fig. 1d,OX-50 particle (15 clear ones),15,particles,74,nm,median of diameters at the brightness edge (12 directions each; range 58-107; clear large ones only - smaller grains of about 20-45 nm are also visible but not measured),~40 (Table 1)
