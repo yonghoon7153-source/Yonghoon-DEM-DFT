@@ -1,0 +1,1140 @@
+{
+ "slug": "lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Schematic 3D representation (left) and 2D cross sections (middle and right) of a standard ECAP apparatus. The work piece is shown half way through the extrusion process. Some of the important process parameters, the inner angle Φ and the outer angle Ψ are indicated on the right image.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    238,
+    437,
+    473
+   ],
+   "w": 1538,
+   "h": 980,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 9,
+   "file": "fig_2.png",
+   "caption": "Figure 2: Diagram showing the 2D model of ECAP. A close up view is shown both for the FE and the MPM to emphasize the difference in discretization between the two methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    168,
+    437,
+    365.5
+   ],
+   "w": 1538,
+   "h": 823,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 12,
+   "file": "fig_3.png",
+   "caption": "Figure 3: σyy, normal component of the stress tensor along the direction of press- ing and averaged over the whole sample, as a function of plunger displacement as calculated at three different plunger speeds. The inset is a close up view of the left graph to more clearly display the ﬁrst instants of pressing. In this test, Cu_sh was selected and Ψ was set to 20 degrees.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    90,
+    437,
+    416
+   ],
+   "w": 1538,
+   "h": 1359,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 13,
+   "file": "fig_4.png",
+   "caption": "Figure 4: Deﬁnition of areas A and B corresponding to the formation of gaps be- tween the work piece and the die, and used as indicator for spatial convergence of the numerical solution.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    90,
+    437,
+    264.5
+   ],
+   "w": 1538,
+   "h": 728,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 13,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Variation of areas A and B (see Fig. 4) as a function of grid size. The error bars indicate an estimated standard uncertainty multiplied by a coverage factor of 2, corresponding to a 95 % level of conﬁdence. Adjacent measurements are connected by straight lines to enhance the readability of this graph.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    436,
+    437,
+    629
+   ],
+   "w": 1538,
+   "h": 805,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 15,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Three ﬁgures with the three contact methods listed above. Results are for Cu_sh, they plot equivalent plastic strain on scale of 0 to 1.5. The results are at 50 ms.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    194,
+    437,
+    491.5
+   ],
+   "w": 1538,
+   "h": 1240,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 16,
+   "file": "fig_7.png",
+   "caption": "Figure 7: Deformation of Cu_sh (copper with strain hardening) extruded in a 1 degree Ψ angle ECAP die. FE results (left) are shown side by side with MPM results (right) at 10 ms, 50 ms and 90 ms, from top to bottom respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    203,
+    437,
+    384
+   ],
+   "w": 1538,
+   "h": 755,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 16,
+   "file": "fig_8.png",
+   "caption": "Figure 8: Deformation of Cu_pp (copper with no strain hardening) extruded in a 1 degree Ψ angle ECAP die. FE results (left) are shown side by side with MPM results (right) at 10 ms, 50 ms and 90 ms, from top to bottom respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    423,
+    437,
+    608.5
+   ],
+   "w": 1538,
+   "h": 774,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 18,
+   "file": "fig_9.png",
+   "caption": "Figure 9: Left: The normal stress σyy was estimated on a vertical line running through the middle of the specimen and averaged on either side of the line and normal to it. Right: σyy calculated at 20 ms for Cu_sh and Ψ = 1 degree.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    88,
+    437,
+    318
+   ],
+   "w": 1538,
+   "h": 959,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 19,
+   "file": "fig_10.png",
+   "caption": "Figure 10: Estimation of the force exerted on the specimen as a function of the plunger displacement with a 1 degree Ψ angle conﬁguration. Results for both Cu_sh and Cu_pp as calculated by MPM and FEA are shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    95,
+    437,
+    401.5
+   ],
+   "w": 1538,
+   "h": 1278,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 20,
+   "file": "fig_11.png",
+   "caption": "Figure 11: Estimation of the force exerted on the specimen as a function of the plunger displacement with a 20 degree Ψ angle conﬁguration. Results for both Cu_sh and Cu_pp as calculated by MPM and FEA are shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    95,
+    437,
+    401.5
+   ],
+   "w": 1538,
+   "h": 1278,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 21,
+   "file": "fig_12.png",
+   "caption": "Figure 12: Estimation of the force exerted on the specimen as a function of the plunger displacement with a 45 degree Ψ angle conﬁguration. Results for both Cu_sh and Cu_pp as calculated by MPM and FEA are shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    95,
+    437,
+    406
+   ],
+   "w": 1538,
+   "h": 1297,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 22,
+   "file": "fig_13.png",
+   "caption": "Figure 13: Equivalent plastic strain ﬁeld at t=97 ms for Cu_sh simulated by MPM (left) and FEM (right). From top to bottom: outer angle Ψ of 1, 20 and 45 degrees respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    88,
+    437,
+    348
+   ],
+   "w": 1538,
+   "h": 1084,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 23,
+   "file": "fig_14.png",
+   "caption": "Figure 14: Equivalent plastic strain ﬁeld at t=97 ms for Cu_pp simulated by MPM (left) and FEM (right). From top to bottom: outer angle Ψ of 1, 20 and 45 degrees respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    88,
+    437,
+    360
+   ],
+   "w": 1538,
+   "h": 1134,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 10,
+   "file": "tab_1.png",
+   "caption": "Table 1: Material parameters representative of pure copper used in this work. E (MPa) ν ρ(g.cm−3) A (MPa) ε0 n σ fin y (MPa) 124000 0.33 8.96 260 0.013 0.37 400",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    470,
+    437,
+    524
+   ],
+   "w": 1538,
+   "h": 226,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "recrop": "설명문 끝 줄까지, 쪽 글 폭에 맞춰 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 5,
+   "file": "eq_01_velocity_difference_from_momentum_change.png",
+   "caption": "식 1 · 두 물질의 노드 속도 차 (인쇄된 분수가 뒤집혀 있다 — 카드 §13)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    586,
+    437,
+    617
+   ],
+   "w": 2051,
+   "h": 173,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 6,
+   "file": "eq_02_tangent_vector.png",
+   "caption": "식 2 · 접선 벡터",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    130,
+    437,
+    148
+   ],
+   "w": 2051,
+   "h": 101,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 6,
+   "file": "eq_03_contact_criterion_0p8_cells.png",
+   "caption": "식 3 · 틈 판정: 모은 위치 차 < 0.8 칸",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    336,
+    437,
+    354
+   ],
+   "w": 2051,
+   "h": 101,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 6,
+   "file": "eq_04_extrapolated_position.png",
+   "caption": "식 4 · 노드에 모은 물질 위치",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    401,
+    437,
+    449
+   ],
+   "w": 2051,
+   "h": 268,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 6,
+   "file": "eq_05_normal_tangential_forces.png",
+   "caption": "식 5 · 법선 힘과 접선 힘 (p.46 아래와 p.47 위를 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    609,
+    437,
+    641
+   ],
+   "w": 2051,
+   "h": 469,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      68,
+      609,
+      437,
+      641
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      68,
+      91,
+      437,
+      143
+     ]
+    }
+   ],
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 7,
+   "file": "eq_06_frictionless_momentum_change.png",
+   "caption": "식 6 · 마찰 없는 접촉의 운동량 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    216,
+    437,
+    237
+   ],
+   "w": 2051,
+   "h": 117,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 8,
+   "file": "eq_07_extrapolated_mass_gradient.png",
+   "caption": "식 7 · 모은 기울기 = −(질량 기울기)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    122,
+    437,
+    146
+   ],
+   "w": 2051,
+   "h": 135,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 8,
+   "file": "eq_08_normal_larger_volume_gradient.png",
+   "caption": "식 8 · 부피 기울기가 큰 쪽의 법선",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    178,
+    437,
+    211
+   ],
+   "w": 2051,
+   "h": 185,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 8,
+   "file": "eq_09_rigid_bias_normal.png",
+   "caption": "식 9 · 강체 우선 인자 R_b 를 곱한 법선",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    452,
+    437,
+    485
+   ],
+   "w": 2051,
+   "h": 184,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 10,
+   "file": "eq_10_power_law_hardening.png",
+   "caption": "식 10 · 거듭제곱 경화",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    141,
+    437,
+    162
+   ],
+   "w": 2051,
+   "h": 117,
+   "dpi": 400,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p43_normal_vectors_diagnosis",
+   "page": 3,
+   "file": "txt_p43_normal_vectors_diagnosis.png",
+   "caption": "§1 끝 · 기존 접촉법이 안 된 까닭을 법선 찾기로 진단",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    284,
+    437,
+    542
+   ],
+   "w": 1538,
+   "h": 1076,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p45_gimp_nairnmpm_rigid_points",
+   "page": 5,
+   "file": "txt_p45_gimp_nairnmpm_rigid_points.png",
+   "caption": "§2.2 · GIMP · NairnMPM · 벽은 강체 물질점 · 물질마다 속도장 · 마찰 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    258,
+    437,
+    448
+   ],
+   "w": 1538,
+   "h": 792,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p46_two_condition_contact_detection",
+   "page": 6,
+   "file": "txt_p46_two_condition_contact_detection.png",
+   "caption": "§2.2 · 다가옴은 필요조건이고 충분조건이 아님 · 위치 틈 조건 추가",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    162,
+    437,
+    325
+   ],
+   "w": 1538,
+   "h": 680,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p46_origin_of_0p8_cells",
+   "page": 6,
+   "file": "txt_p46_origin_of_0p8_cells.png",
+   "caption": "§2.2 · 0.8 칸의 출처와 many tests",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    462,
+    437,
+    543.5
+   ],
+   "w": 1538,
+   "h": 340,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p47_frictionless_because_fea_problem",
+   "page": 7,
+   "file": "txt_p47_frictionless_because_fea_problem.png",
+   "caption": "§2.2 · 마찰을 끈 까닭 = 유한요소의 수치 문제",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    249,
+    437,
+    371
+   ],
+   "w": 1538,
+   "h": 509,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p47_rigid_wall_infinite_mass",
+   "page": 7,
+   "file": "txt_p47_rigid_wall_infinite_mass.png",
+   "caption": "§2.2 · 강체 벽 = 질량 무한대 극한 · Δv = Δp/m_a · 벽 속도 0",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    374,
+    437,
+    510
+   ],
+   "w": 1538,
+   "h": 567,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p47_conventional_normal_poor",
+   "page": 7,
+   "file": "txt_p47_conventional_normal_poor.png",
+   "caption": "§2.2 · 앞선 법선 (물질마다 질량 기울기) 이 나빴다",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    512,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 513,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p48_largest_volume_gradient",
+   "page": 8,
+   "file": "txt_p48_largest_volume_gradient.png",
+   "caption": "§2.2 · 부피 기울기가 큰 쪽 · 운동량 보존",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    217,
+    437,
+    340
+   ],
+   "w": 1538,
+   "h": 513,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p48_rigid_bias_reason",
+   "page": 8,
+   "file": "txt_p48_rigid_bias_reason.png",
+   "caption": "§2.2 · 멈춘 강체의 법선은 정확, 변형체의 기울기는 흔들림",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    342,
+    437,
+    452
+   ],
+   "w": 1538,
+   "h": 459,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p48_finite_rb_10",
+   "page": 8,
+   "file": "txt_p48_finite_rb_10.png",
+   "caption": "§2.2 · R_b = 10 · 유한한 값을 쓰는 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    491,
+    437,
+    572
+   ],
+   "w": 1538,
+   "h": 339,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p51_plunger_speed_choice",
+   "page": 11,
+   "file": "txt_p51_plunger_speed_choice.png",
+   "caption": "§4.1 · 10 · 2 · 0.5 m/s 의 비교와 0.5 m/s 를 고른 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    376.5,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 1078,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p52_gap_edge_from_deformed_points",
+   "page": 12,
+   "file": "txt_p52_gap_edge_from_deformed_points.png",
+   "caption": "§4.2 · 변형 기울기로 그린 물질점에서 틈의 가장자리를 정함 (p.52–53 을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    580,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 686,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      68,
+      580,
+      437,
+      635
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      68,
+      299.5,
+      437,
+      408.5
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p54_grid_convergence_gap_areas",
+   "page": 14,
+   "file": "txt_p54_grid_convergence_gap_areas.png",
+   "caption": "§4.2 · 격자 수렴 · 13 mm² · 4 % · 8–30 % · 3 %",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    91.5,
+    437,
+    309
+   ],
+   "w": 1538,
+   "h": 907,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p54_three_normals_compared",
+   "page": 14,
+   "file": "txt_p54_three_normals_compared.png",
+   "caption": "§4.3 · 세 법선 방법과 Fig. 6 의 설명 (p.54–55 를 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    339.5,
+    446,
+    635
+   ],
+   "w": 1576,
+   "h": 1574,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      68,
+      339.5,
+      446,
+      635
+     ]
+    },
+    {
+     "page": 15,
+     "bbox": [
+      68,
+      91.5,
+      446,
+      173.5
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p57_shape_differences_cu_pp",
+   "page": 17,
+   "file": "txt_p57_shape_differences_cu_pp.png",
+   "caption": "§5.1 · Cu_pp 에서 보이는 차이와 저자의 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    224.5,
+    437,
+    361
+   ],
+   "w": 1538,
+   "h": 570,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p57_strata_angles_26p6",
+   "page": 17,
+   "file": "txt_p57_strata_angles_26p6.png",
+   "caption": "§5.1 · 줄 각도 27 ± 0.2° · 29.9 ± 0.8° · 이론 26.6°",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    363,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 1134,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p58_punch_load_sampled_20mm_below",
+   "page": 18,
+   "file": "txt_p58_punch_load_sampled_20mm_below.png",
+   "caption": "§5.2 · 누르개 둘레의 진동과 20 mm 아래에서 잰 힘",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    452,
+    437,
+    618.5
+   ],
+   "w": 1538,
+   "h": 695,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p60_cu_pp_strain_overestimate_limits",
+   "page": 20,
+   "file": "txt_p60_cu_pp_strain_overestimate_limits.png",
+   "caption": "§5.3 · Cu_pp Ψ 1° 의 과대 변형률과 유한 변형 소성 부재 (p.60–61 을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    512,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 968,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 20,
+     "bbox": [
+      68,
+      512,
+      437,
+      635
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      68,
+      441.5,
+      437,
+      550.5
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p59_force_agreement_claim",
+   "page": 19,
+   "file": "txt_p59_force_agreement_claim.png",
+   "caption": "§5.2 · 힘이 잘 맞는다는 문장과 Cu_pp 의 진동 (p.58–59 를 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    620.5,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 406,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 18,
+     "bbox": [
+      68,
+      620.5,
+      437,
+      635
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      68,
+      454.5,
+      437,
+      537
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p62_conclusion_contact_for_free",
+   "page": 22,
+   "file": "txt_p62_conclusion_contact_for_free.png",
+   "caption": "§6 결론 전문 · 격자 민감도 · \"contact-for-free\" 의 한계 · 앞으로 할 일 (p.62–64 를 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    566.5,
+    437,
+    635
+   ],
+   "w": 1538,
+   "h": 1537,
+   "dpi": 300,
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "parts": [
+    {
+     "page": 22,
+     "bbox": [
+      68,
+      566.5,
+      437,
+      635
+     ]
+    },
+    {
+     "page": 23,
+     "bbox": [
+      68,
+      403.5,
+      437,
+      635
+     ]
+    },
+    {
+     "page": 24,
+     "bbox": [
+      68,
+      91.5,
+      437,
+      160
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

@@ -6940,5 +6940,12 @@
    "45._Role_of_Pressure_and_Expansion_on_the_Degradation_in_Solid-State_Silicon_Batteries_Implementing_Electrochemistry_in_Particle_Dynamics.pdf",
    "45._Sup1_Role_of_Pressure_and_Expansion_on_the_Degradation_in_Solid-State_Silicon_Batteries_Implementing_Electrochemistry_in_Particle_Dynamics.pdf"
   ]
+ },
+ "lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals": {
+  "figures": 45,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf"
+  ]
  }
 }
