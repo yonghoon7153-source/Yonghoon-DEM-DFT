@@ -1,0 +1,1167 @@
+{
+ "slug": "harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. 두 구의 눌림 — h_ij = 변형 전 두 구가 겹친 전체 깊이 · a_ij = 접촉 반지름 · F_ij",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    55.0,
+    236.0,
+    182.0
+   ],
+   "w": 846,
+   "h": 707,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. 32 구 무작위 충전 (MPFEM 메시)",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    200.0,
+    264.0,
+    417.0
+   ],
+   "w": 1167,
+   "h": 1206,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) 두 구 사이 radical 평면의 정의 (b) 벽 옆의 radical Voronoi 그래프 (실선) 와 중심만으로 나눈 그래프 (파선)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    571.0,
+    556.0,
+    750.0
+   ],
+   "w": 1428,
+   "h": 995,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. 충전의 radical Voronoi 그래프 (위에서 봄): (a) 처음 (b) 다이 압밀 뒤",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    55.0,
+    297.0,
+    215.0
+   ],
+   "w": 1428,
+   "h": 890,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. 되풀이 하중의 접촉 법선력 그림 — 곡선 = 소성 재하, 빗금 = 탄성 제하 · 재재하 (탄성 강성은 보기 좋게 크게 낮춰 그림)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    56.0,
+    556.0,
+    212.0
+   ],
+   "w": 1428,
+   "h": 867,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. 32 납 구 무작위 충전의 다이 압밀 (마찰 f = 0.1) 벽 응력 ↔ 상대밀도: Storåkers · 고밀도 식 · MPFEM — (a) X (b) Y (c) Z 축",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    55.0,
+    566.0,
+    345.0
+   ],
+   "w": 2923,
+   "h": 1612,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. 32 구 등방 압밀에서 고른 접촉 하나: (a) 변형한 두 구 (b) 힘 ↔ 눌림 깊이 (c) 힘 ↔ 평균 국소 고체 분율",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    360.0,
+    566.0,
+    749.0
+   ],
+   "w": 2923,
+   "h": 2162,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. 구 하나의 하중 셋: (a) 두 구 단순 압축 (b) 단순 입방 주기 셀 등방 (c) 단순 입방 주기 셀 다이",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    56.0,
+    556.0,
+    209.0
+   ],
+   "w": 1428,
+   "h": 851,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 7,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. 유한요소 메시: (a) 구 하나 (b) 단순 압축의 접촉면을 볼 때 (접촉부를 잘게)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    226.0,
+    556.0,
+    373.0
+   ],
+   "w": 1428,
+   "h": 818,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 8,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. 단순 압축의 힘 ↔ 눌림 깊이: MPFEM · Storåkers · 고밀도 식 (m = ∞ · 4.16 · 1.67) + h/R 0–0.1 확대",
+   "rotated_deg": 0,
+   "bbox": [
+    120.0,
+    55.0,
+    486.0,
+    235.0
+   ],
+   "w": 2034,
+   "h": 1001,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 8,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. 단순 압축의 (a) 접촉 면적 π(a/R)² (b) 평균 접촉 압력 F/(σ0A) — MPFEM ↔ Storåkers · m 셋",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    243.0,
+    297.0,
+    596.0
+   ],
+   "w": 1428,
+   "h": 1962,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 9,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. 상대밀도 0.55 · 0.6 · 0.7 · 0.8 · 0.9 · 0.98 의 접촉 면적과 벽 응력 곡선 (32 구 MPFEM)",
+   "rotated_deg": 0,
+   "bbox": [
+    134.0,
+    56.0,
+    450.0,
+    302.0
+   ],
+   "w": 1756,
+   "h": 1367,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 9,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. 32 구 단면의 평균 압력과 상당 소성 변형 (MPFEM · D 0.55 · 0.6 · 0.7)",
+   "rotated_deg": 0,
+   "bbox": [
+    28.0,
+    310.0,
+    557.0,
+    516.0
+   ],
+   "w": 2940,
+   "h": 1145,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 10,
+   "file": "fig_14.png",
+   "caption": "Fig. 14. 단순 입방 구조의 정규화 접촉 힘 (m = 4.16): (a) 눌림 깊이 (b) 상대밀도에 대해 — 등방 · 다이 · 외톨이 단순 압축",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    129.0,
+    297.0,
+    540.0
+   ],
+   "w": 1428,
+   "h": 2284,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 10,
+   "file": "fig_15.png",
+   "caption": "Fig. 15. 32 구 단면의 평균 압력과 상당 소성 변형 (MPFEM · D 0.8 · 0.9 · 0.98)",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    550.0,
+    566.0,
+    750.0
+   ],
+   "w": 2923,
+   "h": 1112,
+   "dpi": 400,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "recrop": "도구 크롭의 설명문이 빠지거나 여백에서 잘려, 그림부터 설명문 끝 줄까지 다시 자름",
+   "viewed_how": "PNG 를 열어 축 · 패널 · 설명문 끝 줄 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 2,
+   "file": "eq_01_power_law_hardening.png",
+   "caption": "식 (1) — 경화 법칙 σ = σ0 ε^(1/m)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    361.0,
+    565.0,
+    381.0
+   ],
+   "w": 1779,
+   "h": 140,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 2,
+   "file": "eq_02_lead_E_nu_sigma0_m.png",
+   "caption": "식 (2) — 납 재료 값 E 10,000 MPa · ν 0.435 · σ0 20.5 MPa · m 4.16",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    466.0,
+    565.0,
+    520.0
+   ],
+   "w": 1779,
+   "h": 376,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 4,
+   "file": "eq_03_local_solid_fraction.png",
+   "caption": "식 (3) — 국소 고체 분율 ρ_i = V_s/V_i",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    237.0,
+    296.0,
+    263.0
+   ],
+   "w": 1779,
+   "h": 182,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 4,
+   "file": "eq_04_pair_average_solid_fraction.png",
+   "caption": "식 (4) — 쌍 평균 ρ_ij",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    599.0,
+    296.0,
+    617.0
+   ],
+   "w": 1779,
+   "h": 126,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq5",
+   "kind": "equation",
+   "label": "(5)",
+   "page": 4,
+   "file": "eq_05_incremental_plastic_force.png",
+   "caption": "식 (5) — 소성 힘의 증분 갱신",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    665.0,
+    296.0,
+    684.0
+   ],
+   "w": 1779,
+   "h": 132,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq6",
+   "kind": "equation",
+   "label": "(6)",
+   "page": 4,
+   "file": "eq_06_stiffness_sum_s1_s2.png",
+   "caption": "식 (6) — 강성 = S1 + S2",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    719.0,
+    296.0,
+    747.0
+   ],
+   "w": 1779,
+   "h": 195,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq7",
+   "kind": "equation",
+   "label": "(7)",
+   "page": 4,
+   "file": "eq_07_s1_isolated_contact.png",
+   "caption": "식 (7) — S1 = 외톨이 접촉의 강성",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    89.0,
+    565.0,
+    116.0
+   ],
+   "w": 1779,
+   "h": 188,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq8",
+   "kind": "equation",
+   "label": "(8)",
+   "page": 4,
+   "file": "eq_08_s2_incompressibility.png",
+   "caption": "식 (8) — S2 = 소성 비압축 · 접촉 간섭 항",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    177.0,
+    565.0,
+    204.0
+   ],
+   "w": 1779,
+   "h": 188,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq9",
+   "kind": "equation",
+   "label": "(9)",
+   "page": 4,
+   "file": "eq_09_reference_solid_fraction.png",
+   "caption": "식 (9) — 기준 고체 분율 ρ_ref = max(ρ0min, ρ0ij)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    243.0,
+    565.0,
+    258.0
+   ],
+   "w": 1779,
+   "h": 105,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq10",
+   "kind": "equation",
+   "label": "(10)",
+   "page": 4,
+   "file": "eq_10_fit_coefficients_of_m.png",
+   "caption": "식 (10) — 맞춘 계수 α1 · β1 · γ1 · δ1 · α2 (m 의 함수)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    515.0,
+    565.0,
+    616.0
+   ],
+   "w": 1779,
+   "h": 702,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq11",
+   "kind": "equation",
+   "label": "(11)",
+   "page": 5,
+   "file": "eq_11_tangential_stiffness.png",
+   "caption": "식 (11) — 접선 강성 k_t = 0.5 k_n",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    462.0,
+    286.0,
+    478.0
+   ],
+   "w": 1772,
+   "h": 112,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "eq12",
+   "kind": "equation",
+   "label": "(12)",
+   "page": 5,
+   "file": "eq_12_stiffness_cap.png",
+   "caption": "식 (12) — 소성 강성을 탄성 강성으로 자름",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    558.0,
+    286.0,
+    574.0
+   ],
+   "w": 1772,
+   "h": 112,
+   "dpi": 500,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "핵심 식 (식 번호 포함)",
+   "viewed_how": "PNG 를 열어 식과 번호 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p01_abstract_impingement_0p7_local",
+   "kind": "text",
+   "label": "txt_p01_abstract_impingement_0p7_local",
+   "page": 1,
+   "file": "txt_p01_abstract_impingement_0p7_local.png",
+   "caption": "초록 — 접촉 간섭은 상대밀도 0.7 에서도 국소 분석이면 무시할 수 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    195.0,
+    297.0,
+    555.0,
+    489.0
+   ],
+   "w": 1501,
+   "h": 801,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p02_intro_dem_not_valid_above_0p8_0p85",
+   "kind": "text",
+   "label": "txt_p02_intro_dem_not_valid_above_0p8_0p85",
+   "page": 2,
+   "file": "txt_p02_intro_dem_not_valid_above_0p8_0p85.png",
+   "caption": "서론 — 0.8–0.85 위의 DEM 은 아직 맞지 않음 · 접촉끼리 독립 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    288.0,
+    296.0,
+    413.0
+   ],
+   "w": 1068,
+   "h": 521,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p02_abaqus_penalty_contact_no_cohesion",
+   "kind": "text",
+   "label": "txt_p02_abaqus_penalty_contact_no_cohesion",
+   "page": 2,
+   "file": "txt_p02_abaqus_penalty_contact_no_cohesion.png",
+   "caption": "벌점 접촉 · Coulomb 마찰 · 점착 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    204.0,
+    565.0,
+    330.0
+   ],
+   "w": 1068,
+   "h": 525,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p02_friction_0p1_mesh_2600",
+   "kind": "text",
+   "label": "txt_p02_friction_0p1_mesh_2600",
+   "page": 2,
+   "file": "txt_p02_friction_0p1_mesh_2600.png",
+   "caption": "마찰 0.1 의 까닭 · 구마다 2 차 사면체 요소 2600",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    524.0,
+    565.0,
+    608.0
+   ],
+   "w": 1068,
+   "h": 351,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p02_validated_32_sphere_aim",
+   "kind": "text",
+   "label": "txt_p02_validated_32_sphere_aim",
+   "page": 2,
+   "file": "txt_p02_validated_32_sphere_aim.png",
+   "caption": "앞 논문의 검증 (32 구라고 적음) 과 이 논문의 목적",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    664.0,
+    296.0,
+    748.0
+   ],
+   "w": 1068,
+   "h": 714,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      40.0,
+      664.0,
+      296.0,
+      748.0
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      309.0,
+      57.0,
+      565.0,
+      141.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p03_sample_32_spheres_d0_0p48",
+   "kind": "text",
+   "label": "txt_p03_sample_32_spheres_d0_0p48",
+   "page": 3,
+   "file": "txt_p03_sample_32_spheres_d0_0p48.png",
+   "caption": "32 구 시료 · 처음 상대밀도 0.48 · 만드는 법",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    622.0,
+    286.0,
+    748.0
+   ],
+   "w": 1063,
+   "h": 526,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p04_reference_fraction_rules_0p52",
+   "kind": "text",
+   "label": "txt_p04_reference_fraction_rules_0p52",
+   "page": 4,
+   "file": "txt_p04_reference_fraction_rules_0p52.png",
+   "caption": "기준 고체 분율의 세 경우 · ρ0min ≈ 0.52",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    206.0,
+    565.0,
+    505.0
+   ],
+   "w": 1068,
+   "h": 1247,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p05_elastic_stiffness_scaled_51_1p62e5",
+   "kind": "text",
+   "label": "txt_p05_elastic_stiffness_scaled_51_1p62e5",
+   "page": 5,
+   "file": "txt_p05_elastic_stiffness_scaled_51_1p62e5.png",
+   "caption": "탄성 강성을 물리 값보다 낮춤 · 강성 51 · 1.62×10^5 N/m · 5.1×10^-7 s · 국소 제하",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    57.0,
+    286.0,
+    406.0
+   ],
+   "w": 1063,
+   "h": 1455,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p05_32_spheres_not_representative",
+   "kind": "text",
+   "label": "txt_p05_32_spheres_not_representative",
+   "page": 5,
+   "file": "txt_p05_32_spheres_not_representative.png",
+   "caption": "32 구는 대표 시료가 아님 · 접선 · 회전은 단순",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    612.0,
+    286.0,
+    748.0
+   ],
+   "w": 1063,
+   "h": 567,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p05_fig6_agreement_0p95_storakers_0p9_local_0p98",
+   "kind": "text",
+   "label": "txt_p05_fig6_agreement_0p95_storakers_0p9_local_0p98",
+   "page": 5,
+   "file": "txt_p05_fig6_agreement_0p95_storakers_0p9_local_0p98.png",
+   "caption": "Fig. 6 — 고밀도 식 0.95 · Storåkers 약 0.9 · 국소 검증 0.98",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    224.0,
+    555.0,
+    487.0
+   ],
+   "w": 1063,
+   "h": 1097,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p05_storakers_0p85_macro_deviatoric_open",
+   "kind": "text",
+   "label": "txt_p05_storakers_0p85_macro_deviatoric_open",
+   "page": 5,
+   "file": "txt_p05_storakers_0p85_macro_deviatoric_open.png",
+   "caption": "Storåkers 약 0.85 (벽 응력) · 치우친 하중은 열린 물음",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    486.0,
+    555.0,
+    717.0
+   ],
+   "w": 1063,
+   "h": 963,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p07_storakers_only_in_average_local_0p5_0p6",
+   "kind": "text",
+   "label": "txt_p07_storakers_only_in_average_local_0p5_0p6",
+   "page": 7,
+   "file": "txt_p07_storakers_only_in_average_local_0p5_0p6.png",
+   "caption": "Fig. 7 — Storåkers 는 평균으로만 맞음 · 0.8 까지 · 국소 정보는 0.5–0.6 에서도 못 믿음",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    162.0,
+    286.0,
+    539.0
+   ],
+   "w": 1063,
+   "h": 1571,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p07_simple_compression_storakers_limit_0p1",
+   "kind": "text",
+   "label": "txt_p07_simple_compression_storakers_limit_0p1",
+   "page": 7,
+   "file": "txt_p07_simple_compression_storakers_limit_0p1.png",
+   "caption": "Fig. 10 — m 의 영향 · Storåkers 한계 h/R 약 0.1",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    497.0,
+    555.0,
+    728.0
+   ],
+   "w": 1063,
+   "h": 964,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p08_contact_pressure_3s0_to_s0",
+   "kind": "text",
+   "label": "txt_p08_contact_pressure_3s0_to_s0",
+   "page": 8,
+   "file": "txt_p08_contact_pressure_3s0_to_s0.png",
+   "caption": "Fig. 11 — 접촉 면적과 압력 · 3σ0 에서 σ0 쪽으로",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    612.0,
+    296.0,
+    748.0
+   ],
+   "w": 1068,
+   "h": 801,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      40.0,
+      612.0,
+      296.0,
+      748.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      309.0,
+      245.0,
+      565.0,
+      298.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p08_mean_and_max_indentation_32_spheres",
+   "kind": "text",
+   "label": "txt_p08_mean_and_max_indentation_32_spheres",
+   "page": 8,
+   "file": "txt_p08_mean_and_max_indentation_32_spheres.png",
+   "caption": "32 구의 평균 · 최대 눌림 깊이 · D 0.8 에서도 Storåkers 를 못 믿음",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    298.0,
+    565.0,
+    573.0
+   ],
+   "w": 1068,
+   "h": 1147,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  },
+  {
+   "key": "txt_p09_bridges_fig13_fig14_confinement",
+   "kind": "text",
+   "label": "txt_p09_bridges_fig13_fig14_confinement",
+   "page": 9,
+   "file": "txt_p09_bridges_fig13_fig14_confinement.png",
+   "caption": "소성 변형의 다리 — 벽 옆 0.6 · 대부분의 구 0.7 · 단순 입방 셀의 구속",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    559.0,
+    286.0,
+    748.0
+   ],
+   "w": 1063,
+   "h": 976,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      31.0,
+      559.0,
+      286.0,
+      748.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      300.0,
+      538.0,
+      555.0,
+      580.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p09_10_limit_0p7_rather_than_0p85_balance",
+   "kind": "text",
+   "label": "txt_p09_10_limit_0p7_rather_than_0p85_balance",
+   "page": 9,
+   "file": "txt_p09_10_limit_0p7_rather_than_0p85_balance.png",
+   "caption": "독립 ↔ 간섭의 경계 0.7 (h/R 0.18 등방 · 0.50 다이) · 단순 입방 격자 (Fig. 14) 에서 두 오차의 상쇄",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    580.0,
+    555.0,
+    748.0
+   ],
+   "w": 1068,
+   "h": 806,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      300.0,
+      580.0,
+      555.0,
+      748.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      40.0,
+      57.0,
+      296.0,
+      79.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p10_limit_0p85_due_to_overestimation",
+   "kind": "text",
+   "label": "txt_p10_limit_0p85_due_to_overestimation",
+   "page": 10,
+   "file": "txt_p10_limit_0p85_due_to_overestimation.png",
+   "caption": "h/R > 0.1 · 0.85 의 까닭 = 힘을 크게 어림 · 국소 힘에는 못 씀 · 부드러운 넘어감",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    79.0,
+    296.0,
+    119.0
+   ],
+   "w": 1068,
+   "h": 1147,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      40.0,
+      79.0,
+      296.0,
+      119.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      309.0,
+      57.0,
+      565.0,
+      289.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p10_11_pressure_homogeneous_edge_effect_no_pbc",
+   "kind": "text",
+   "label": "txt_p10_11_pressure_homogeneous_edge_effect_no_pbc",
+   "page": 10,
+   "file": "txt_p10_11_pressure_homogeneous_edge_effect_no_pbc.png",
+   "caption": "0.98 까지의 압력 고름 · 모서리 효과 · 주기 경계 없음 · 소성 변형은 고르지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    424.0,
+    565.0,
+    539.0
+   ],
+   "w": 1068,
+   "h": 1101,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      309.0,
+      424.0,
+      565.0,
+      539.0
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      31.0,
+      57.0,
+      286.0,
+      203.0
+     ]
+    }
+   ],
+   "viewed": true
+  },
+  {
+   "key": "txt_p11_conclusion_limits_rotation_d0_0p64",
+   "kind": "text",
+   "label": "txt_p11_conclusion_limits_rotation_d0_0p64",
+   "page": 11,
+   "file": "txt_p11_conclusion_limits_rotation_d0_0p64.png",
+   "caption": "결론 — 0.95 · 회전과 운동학은 남은 일 · 처음 밀도 0.48 ↔ 0.64",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    245.0,
+    286.0,
+    590.0
+   ],
+   "w": 1063,
+   "h": 1439,
+   "dpi": 300,
+   "src": "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}

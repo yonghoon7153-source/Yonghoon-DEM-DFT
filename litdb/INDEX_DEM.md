@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 504편 · 생성 2026-12-27
+> digest 505편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -79,7 +79,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (119편)
+## 접촉역학 · 소성 (DEM 이론) (120편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -127,6 +127,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `haervig2017_jkr_adhesion_rolling_reduced_stiffness_dem` | 강성을 낮춘 접착 DEM 에서 JKR 접착을 다시 맞추는 규칙 — 분리 에너지 일정 ⇒ γ_mod = γ(E_mod/E)^{2/5} (부록 A: γ^{5/3}/E^{2/3} 불변) · 구름 저항은 (a/a₀)^{3/2} 만 바꿈 · 충돌 시간 ∝ (E/E_mod)^{2/5} · 대가 = 떼는 힘이 (E_mod/E)^{2/ | DEM theory (adhesive JKR contact · simplified JKR + Hertz sp | 2026-11-13 | 🖼 65 |
 | `hamasaki2022_single_parallel_contact_mwcnt_conductivity` | Electrical conductivity of a single parallel contact between carbon nanotubes — Hamasaki (Nanoscale 2022) · TEM 안에서 두 MWCNT 의 나란한 겹침 길이를 바꿔 가며 잰 접합 저항 — 짧은 겹침은 R ∝ 1/x (G ∝ 길이) · 계 | exp (in-situ TEM nanomanipulation · two-terminal I–V vs over | 2026-11-03 | 🖼 8 |
 | `harthong2009_high_density_compaction_dem_voronoi_contact_law` | 고밀도 압밀 DEM 의 접촉 법칙에 입자마다의 국소 상대밀도 (Voronoï 셀) 를 넣어 '소성 비압축' 강성을 더하다 — 단순 입방 (SC) 격자의 입자마다 FE (MDEM · ABAQUS · 3D) 에서 곡선 맞춤한 식 (10) (계수 함수 5 개 · 인쇄 숫자 10 개) → BCC · 무작위 15 입자 (YADE) | DEM 접촉 법칙 (입자마다 FE = MDEM (ABAQUS, 3D, 1/8 구 2차 사면체 1200 요소  | 2026-11-12 | 🖼 46 |
+| `harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem` | 납 구 32 개를 입자마다 유한요소로 누른 계산 (3D MPFEM) 과 접촉식 DEM 을 견주면 (powder compaction) — 이웃 접촉끼리 서로 미는 일 (contact impingement) 은 단순 입방 격자에서 상대밀도 0.7 부근부터 접촉 하나의 힘에 보인다 · 닮음 접촉식 DEM 의 벽 응력 평균은 그 | DEM 접촉식 (고밀도 · 국소 고체 분율 = radical Voronoi 셀 · YADE) + 3D MPF | 2026-12-27 | 🖼 47 |
 | `he2026_dem_calendering_inhomogeneity_areal_density` | NCM 양극 calendering(롤 압연) 불균일성을 DEM 으로 — 면적로딩(areal density) 15.2→20.0 mg cm⁻² 가 힘분포·접촉수·입자 integrity 를 어떻게 가르나 · EDEM 2024 + EEPA 탄소성 접촉 · 나노압입 + Hg 압입 이중검증 — He·Zhang·Hao·Sun·Xu·C | DEM (EDEM 2024 상용, EEPA 탄소성 접촉 + JKR 집전체; 나노압입·Hg압입 검증; 액체계  | 2026-09-15 | — |
 | `heck2026_densification_sulfide_se_binder_scalable` | 황화물 SE 바인더 분리막의 일축 치밀화 — β-Li₃PS₄ (LPS) + HNBR 0 · 3 · 4.3 wt% 슬러리 시트 (+ Li₆PS₅Cl 대조): 제조압 · 적층압 · 치밀화 온도 · 층 두께가 밀도 (in-die 0.01 → 1.5 → 0.01 GPa · out-of-die) · 접착 · 나노압입 · σ_ion | experiment (일축 치밀화 — 실험실 프레스 · CompreDrive in-die 밀도 + EIS · | 2026-10-13 | 🖼 34 |
 | `herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep` | 용융 급랭한 황화물 · 산황화물 유리 (70Li₂S·(30−x)P₂S₅·xP₂O₅ · x 0 · 2 · 5) 를 1 µm 까지 누르고 30 초 멈추면 압입 깊이가 50–86 nm (5–8.6 %) 더 들어간다 — 유동 응력이 속도에 둔한 재료 (응력 지수로 어림해 ≈20–45) 라는 자릿수는 쓸 수 있지만, 비정질 유리의 | experiment (glove-box nanoindentation · Berkovich · continuo | 2026-12-27 | 🖼 34 |

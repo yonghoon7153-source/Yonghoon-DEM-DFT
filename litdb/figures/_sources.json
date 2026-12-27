@@ -6911,5 +6911,12 @@
   "pdfs": [
    "41._Simulation_of_multi-axial_compaction_of_granular_media_from_loose_to_high_relative_densities.pdf"
   ]
+ },
+ "harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem": {
+  "figures": 47,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "42._Contact_impingement_in_packings_of_elastic-plastic_spheres__application_to_powder_compaction.pdf"
+  ]
  }
 }
