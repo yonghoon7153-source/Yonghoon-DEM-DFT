@@ -6947,5 +6947,12 @@
   "pdfs": [
    "46._Material_point_method_simulation_of_equal_channel_angular_pressing_involving_large_plastic_strain_and_contact_through_sharp_corners.pdf"
   ]
+ },
+ "nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals": {
+  "figures": 69,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "47._Modeling_imperfect_interfaces_in_the_material_point_method_using_multimaterial_methods.pdf"
+  ]
  }
 }
