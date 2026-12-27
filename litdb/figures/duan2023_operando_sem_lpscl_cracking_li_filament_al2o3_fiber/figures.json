@@ -1,0 +1,1074 @@
+{
+ "slug": "duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+  "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1 Operando scanning electron microscopy experiment with a Li|Li6PS5Cl|Li cell. (a) setup (b) galvanostatic profile with step-wise increased current density (c–e) before testing, after first plating, after internal short circuit (f) SEM and (g) BSE image after the operando experiment",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    452.0,
+    582.0,
+    748.0
+   ],
+   "w": 3012,
+   "h": 1645,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIG. 2 Lithium plating induced cracking and crack propagation during galvanostatic cycling of a Li|Li6PS5Cl|Li symmetric cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    462.0,
+    574.0,
+    744.0
+   ],
+   "w": 3023,
+   "h": 1568,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIG. 3 In situ lithium metal plating on Li6PS5Cl solid electrolyte (a–e) during plating with a tungsten needle (f) magnified after the experiment (g) schematic of poor contact (h) current constriction (i) cracking at small surface flaw/defects",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    300.0,
+    582.0,
+    750.0
+   ],
+   "w": 3012,
+   "h": 2501,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIG. 4 Cross-section of cycled Li|Li6PS5Cl interface after an internal short circuit had occurred. (a) overview (b) void formation region (c) intimate contact (d) green square, no cracks (e) red square, continuous cracks",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    305.0,
+    574.0,
+    752.0
+   ],
+   "w": 3023,
+   "h": 2484,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "FIG. 5 Summary of the failure mechanism in Li6PS5Cl based LMSSB as analysed in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    508.0,
+    582.0,
+    739.0
+   ],
+   "w": 3012,
+   "h": 1284,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "FIG. 6 Electrochemical performance of pure Li6PS5Cl and Al2O3 fiber enhanced Li6PS5Cl. (a) schematic (b) CCD results (c) cycle performance",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    383.0,
+    574.0,
+    762.0
+   ],
+   "w": 3023,
+   "h": 2107,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 \"FIG. n\" 꼴의 설명문을 놓쳐 그림과 설명문을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Pressure controllable setup for operando SEM tests. (A) Image of the pressure control device. The device was operated inside the SEM chamber, after the cell was assembled in a glovebox. All transfers were made in inert gas shuttles. (B) The image of set up in the SEM chamber with testing sample.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    72,
+    529.3,
+    321.9
+   ],
+   "w": 1931,
+   "h": 1042,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Ionic conductivity of a Li6PS5Cl pellet. EIS data of Li6PS5Cl pellet in Nyquist representation with equivalent circuit as inset. Before testing, 50 nm Pt was sputtered on both surfaces, and the stack pressure during measurement was 5 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    386,
+    529.3,
+    690.8
+   ],
+   "w": 1931,
+   "h": 1271,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Operando SEM experiment with symmetric Li|Li6PS5C|Li cell. SEM images of the cross-section (A) before, and (B) after a galvanostatic charge/discharge experiment, interconnecting cracks originating from the Li metal anode were observed after testing.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    132,
+    529.3,
+    348.5
+   ],
+   "w": 1931,
+   "h": 903,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Operando SEM experiment in symmetric Li|Li6PS5Cl|Li cell. (A) Schematic setup of the operando SEM, in which the observed area is located at the lithium metal anode where lithium was plated in the first cycle, (B) Galvanostatic plating/stripping curve of the experiment, (C-E) SEM images of the cross-section during the first plating step, the cracks initiated and gradually grew. (F, G) SEM images of the cross-section during the first stripping process, showing no obvious morphology change of the cracks when comparing the beginning and ending SEM images of the stripping process, (H-K) SEM images of the cross-section during the second plating process. Obviously, the cracks enlarged and new cracks were triggered during the second plating process. The scale bar is 50 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    529.3,
+    763.5
+   ],
+   "w": 1931,
+   "h": 2899,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Operando SEM experiment with symmetric Li|Li6PS5Cl|Li cell. (A) Schematic of the observation area after the operando SEM experiment. (B) SEM image of the whole cross-section. To show detailed information, the cross-section is divided into four parts. (C-G) In the corresponding magnified SEM images of (B), there are lots of cracks, forming a network. (G) A schematic image shows that cracks connect both lithium metal electrodes after 6 cycles. Lithium metal filaments grew along the cracks and short-circuit the cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    90,
+    529.3,
+    384.3
+   ],
+   "w": 1931,
+   "h": 1227,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Schematic setup of in situ SEM experiments with micromanipulator.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    110,
+    529.3,
+    408.3
+   ],
+   "w": 1931,
+   "h": 1244,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Ex situ focused ion beam SEM analyses of Li|Li6PS5Cl|Li cell SEM image of the Li|Li6PS5Cl interface before charge-discharge cycling. The lithium metal and Li6PS5Cl show an intimate contact without apparent voids. |",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    455,
+    529.3,
+    711.2
+   ],
+   "w": 1931,
+   "h": 1069,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Electrochemical measurements on Li|Li6PS5Cl|Li symmetrical cell. (A) Time-resolved electrochemical impedance data of Li|Li6PS5Cl|Li at a stack pressure of 75 MPa for 13 h, (B, C) Images of a disassembled Li|Li6PS5Cl|Li cell after an internal short-circuit had occurred.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    529.3,
+    492.1
+   ],
+   "w": 1931,
+   "h": 1768,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. SEM image of Al2O3 fibers.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    90,
+    529.3,
+    306.6
+   ],
+   "w": 1931,
+   "h": 903,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. SEM images of the cross-section of Al2O3 enhanced ceramic pellets. (A) SEM image of the cross-section of an Al2O3 fiber-reinforced Li6PS5Cl composite. (B) The enlarged SEM of the cross section with pull out fibers and poles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    529.3,
+    270.0
+   ],
+   "w": 1931,
+   "h": 843,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Electrochemical impedance spectroscopy of lithium symmetric cell without/with different content of Al2O3 fiber. The pellet resistance gradually increase along with the content of Al2O3 filler.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    293,
+    529.3,
+    507.3
+   ],
+   "w": 1931,
+   "h": 894,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. SEM image of the argyrodite pellet surface with a thin Au layer of controlled size.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    529.3,
+    228.7
+   ],
+   "w": 1931,
+   "h": 671,
+   "dpi": 300,
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭은 설명문을 뺐다 → 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 4,
+   "file": "eq_01.png",
+   "caption": "식 (1) p.36 · 균열 속 Li 를 넣은 국부 전도도 σ_Eff = h(ξ)σ_SE + (1−h(ξ))σ_Li 와 h(ξ) 정의 (참고 42 인용)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    352.0,
+    300.0,
+    449.0
+   ],
+   "w": 1479,
+   "h": 540,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 7,
+   "file": "eq_02.png",
+   "caption": "식 (2) p.39 · 도금 응력 σ_p V_m = FΔφ",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    256.0,
+    304.0,
+    276.0
+   ],
+   "w": 1467,
+   "h": 112,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 7,
+   "file": "eq_03.png",
+   "caption": "식 (3) p.39 · SEI 반응 8 Li + Li6PS5Cl = 5 Li2S + Li3P + LiCl",
+   "rotated_deg": 0,
+   "bbox": [
+    316.0,
+    468.0,
+    580.0,
+    488.0
+   ],
+   "w": 1468,
+   "h": 112,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 9,
+   "file": "eq_04.png",
+   "caption": "식 (4) p.41 · 파괴 조건 σ_p ≥ K_Ic/(y√(πa))",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    233.0,
+    304.0,
+    261.0
+   ],
+   "w": 1467,
+   "h": 156,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 9,
+   "file": "eq_05.png",
+   "caption": "식 (5) p.41 · Δφ = σ_p V_m/F",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    266.0,
+    304.0,
+    295.0
+   ],
+   "w": 1467,
+   "h": 162,
+   "dpi": 400,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 기호 · 첨자 · 식 번호를 확인"
+  },
+  {
+   "key": "x_p01_abstract",
+   "kind": "text",
+   "label": "p01_abstract",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "인쇄 p.33 — 초록 — 균열은 전류가 몰린 곳과 보이드에서 시작한다고 적은 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    344.1,
+    579.5,
+    539.0
+   ],
+   "w": 2255,
+   "h": 813,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p02_ccd_caveat",
+   "kind": "text",
+   "label": "p02_ccd_caveat",
+   "page": 2,
+   "file": "txt_p02_ccd_caveat.png",
+   "caption": "인쇄 p.34 — CCD 는 재료 물성이 아니라는 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    32.9,
+    133.4,
+    298.8,
+    204.8
+   ],
+   "w": 1110,
+   "h": 299,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p03_before_after_cycles",
+   "kind": "text",
+   "label": "p03_before_after_cycles",
+   "page": 3,
+   "file": "txt_p03_before_after_cycles.png",
+   "caption": "인쇄 p.35 — 도금부터 시작 · 전자빔 유보 · 사이클 전 균열 없음 · 여섯 회차 뒤 균열",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    232.1,
+    304.5,
+    387.1
+   ],
+   "w": 1109,
+   "h": 647,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p03_three_states_filament",
+   "kind": "text",
+   "label": "p03_three_states_filament",
+   "page": 3,
+   "file": "txt_p03_three_states_filament.png",
+   "caption": "인쇄 p.35 — Fig. 1c–g: 작은 균열이 Li 계면에서 시작 · 폭 3–5 µm 균열 속 Li",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    109.3,
+    579.5,
+    336.3
+   ],
+   "w": 1109,
+   "h": 947,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p03_p04_crack_length_plating_stripping",
+   "kind": "text",
+   "label": "p03_p04_crack_length_plating_stripping",
+   "page": 3,
+   "file": "txt_p03_p04_crack_length_plating_stripping.png",
+   "caption": "인쇄 p.35 — 균열 길이를 재고 정규화 · 도금 때 자라고 박리 때 유지",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    336.6,
+    579.5,
+    431.9
+   ],
+   "w": 1110,
+   "h": 904,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p04_p05_needle_crack_start",
+   "kind": "text",
+   "label": "p04_p05_needle_crack_start",
+   "page": 4,
+   "file": "txt_p04_p05_needle_crack_start.png",
+   "caption": "인쇄 p.36 — 바늘 시험 — 전류가 몰린 끝에서 균열이 시작한다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    307.8,
+    193.2,
+    573.8,
+    443.8
+   ],
+   "w": 1109,
+   "h": 1850,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임 · 끝은 문장이 끝나는 줄까지)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_kic_glass_onset",
+   "kind": "text",
+   "label": "p05_kic_glass_onset",
+   "page": 5,
+   "file": "txt_p05_kic_glass_onset.png",
+   "caption": "인쇄 p.37 — 유리 K_IC 0.23 · 전류 몰린 곳이 주된 시작점이라는 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    85.2,
+    579.5,
+    252.6
+   ],
+   "w": 1109,
+   "h": 698,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_fib_void_region",
+   "kind": "text",
+   "label": "p06_fib_void_region",
+   "page": 6,
+   "file": "txt_p06_fib_void_region.png",
+   "caption": "인쇄 p.38 — 사후 FIB 단면 — 조건과 두 구역",
+   "rotated_deg": 0,
+   "bbox": [
+    32.8,
+    61.5,
+    298.8,
+    276.5
+   ],
+   "w": 1110,
+   "h": 1403,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_void_two_ways",
+   "kind": "text",
+   "label": "p06_void_two_ways",
+   "page": 6,
+   "file": "txt_p06_void_two_ways.png",
+   "caption": "인쇄 p.38 — 보이드가 균열에 미치는 두 길 (might · can)",
+   "rotated_deg": 0,
+   "bbox": [
+    307.8,
+    181.2,
+    573.8,
+    276.5
+   ],
+   "w": 1109,
+   "h": 398,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p07_eis75_surface_flaws_eq2",
+   "kind": "text",
+   "label": "p07_eis75_surface_flaws_eq2",
+   "page": 7,
+   "file": "txt_p07_eis75_surface_flaws_eq2.png",
+   "caption": "인쇄 p.39 — 75 MPa 임피던스 · 표면 흠에서 침투 · 식 2 와 10 mV → 75 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    109.5,
+    304.5,
+    398.4
+   ],
+   "w": 1109,
+   "h": 1205,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p07_three_factors",
+   "kind": "text",
+   "label": "p07_three_factors",
+   "page": 7,
+   "file": "txt_p07_three_factors.png",
+   "caption": "인쇄 p.39 — 세 요인 요약",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    398.8,
+    304.5,
+    494.1
+   ],
+   "w": 1109,
+   "h": 507,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p07_three_triggers",
+   "kind": "text",
+   "label": "p07_three_triggers",
+   "page": 7,
+   "file": "txt_p07_three_triggers.png",
+   "caption": "인쇄 p.39 — 세 방아쇠 — shown · provide starting spots",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    324.7,
+    579.5,
+    396.0
+   ],
+   "w": 1109,
+   "h": 299,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p08_sei_volume_27",
+   "kind": "text",
+   "label": "p08_sei_volume_27",
+   "page": 8,
+   "file": "txt_p08_sei_volume_27.png",
+   "caption": "인쇄 p.40 — SEI 부피 27 % 감소와 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    32.9,
+    61.7,
+    298.8,
+    168.9
+   ],
+   "w": 1110,
+   "h": 448,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p08_fiber_two_ways",
+   "kind": "text",
+   "label": "p08_fiber_two_ways",
+   "page": 8,
+   "file": "txt_p08_fiber_two_ways.png",
+   "caption": "인쇄 p.40 — 섬유가 인성을 올리는 두 길 (may · should)",
+   "rotated_deg": 0,
+   "bbox": [
+    307.8,
+    109.5,
+    573.8,
+    360.2
+   ],
+   "w": 1109,
+   "h": 1252,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임 · 끝은 문장이 끝나는 줄까지)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_ccd_overpotential",
+   "kind": "text",
+   "label": "p09_ccd_overpotential",
+   "page": 9,
+   "file": "txt_p09_ccd_overpotential.png",
+   "caption": "인쇄 p.41 — CCD 1.5 → 4.0 · 과전압 0.25 V · 저항이 오른다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    109.1,
+    304.5,
+    486.9
+   ],
+   "w": 1109,
+   "h": 1575,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임 · 끝은 문장이 끝나는 줄까지)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_cycle_and_toughness_claim",
+   "kind": "text",
+   "label": "p09_cycle_and_toughness_claim",
+   "page": 9,
+   "file": "txt_p09_cycle_and_toughness_claim.png",
+   "caption": "인쇄 p.41 — 350 h 대 50 h · 인성이 좋아졌다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    402.7,
+    304.5,
+    617.5
+   ],
+   "w": 1109,
+   "h": 896,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임 · 끝은 문장이 끝나는 줄까지)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_conclusions",
+   "kind": "text",
+   "label": "p09_conclusions",
+   "page": 9,
+   "file": "txt_p09_conclusions.png",
+   "caption": "인쇄 p.41 — 결론 — 보이드 · 전류 집중 · 표면 기공",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    647.6,
+    304.5,
+    754.9
+   ],
+   "w": 1109,
+   "h": 1303,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_methods_cells",
+   "kind": "text",
+   "label": "p09_methods_cells",
+   "page": 9,
+   "file": "txt_p09_methods_cells.png",
+   "caption": "인쇄 p.41 — 방법 — 섬유 셀 · CCD · 75 MPa 임피던스",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    302.6,
+    579.5,
+    517.8
+   ],
+   "w": 1109,
+   "h": 898,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p09_methods_operando",
+   "kind": "text",
+   "label": "p09_methods_operando",
+   "page": 9,
+   "file": "txt_p09_methods_operando.png",
+   "caption": "인쇄 p.41 — 방법 — operando 셀 (380 → 300 MPa · P1000 · 1 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    313.5,
+    551.8,
+    579.5,
+    754.9
+   ],
+   "w": 1110,
+   "h": 1119,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10_methods_needle_fib",
+   "kind": "text",
+   "label": "p10_methods_needle_fib",
+   "page": 10,
+   "file": "txt_p10_methods_needle_fib.png",
+   "caption": "인쇄 p.42 — 방법 — 바늘 시험 · FIB 셀",
+   "rotated_deg": 0,
+   "bbox": [
+    32.8,
+    258.8,
+    298.8,
+    449.7
+   ],
+   "w": 1110,
+   "h": 1899,
+   "dpi": 300,
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "mS1",
+   "kind": "movie_frame",
+   "label": "Video S1",
+   "page": null,
+   "file": "mov_S1_frames.png",
+   "caption": "Video S1 · operando 단면 (Li 가 위) · 재생 시각 0.0 · 6.4 · 11.2 s (첫 · 가운데 · 끝).  첫 화면에 이미 긴 균열이 보인다.  실제 시간 표시는 없다",
+   "rotated_deg": 0,
+   "w": 2900,
+   "h": 760,
+   "src": "15._Sup_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.mp4",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 재생 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  },
+  {
+   "key": "mS2",
+   "kind": "movie_frame",
+   "label": "Video S2",
+   "page": null,
+   "file": "mov_S2_frames.png",
+   "caption": "Video S2 · 텅스텐 바늘 도금 · 재생 시각 0.0 · 2.6 (첫 균열이 뚜렷함) · 17.4 · 35.2 s.  눈금자와 실제 시간 표시는 없다",
+   "rotated_deg": 0,
+   "w": 1998,
+   "h": 1530,
+   "src": "15._Sup2_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.mp4",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상에서 장면을 뽑아 재생 시각을 적고 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 장면과 적은 시각 확인"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p3"
+   ]
+  },
+  {
+   "key": "f2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "key": "f3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "key": "f4",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 6,
+     "text": "Fig. 4 shows SEM images of the cross section of a Li|Li6PS5Cl interface after the internal"
+    }
+   ],
+   "refs": [
+    "p6",
+    "p7"
+   ]
+  },
+  {
+   "key": "f5",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7"
+   ]
+  },
+  {
+   "key": "f6",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p8",
+    "p9"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문 인쇄 쪽 = 32 + PDF 쪽 · SI 는 인쇄 쪽이 없다). f<N> · fS<N> 그림 · e<N> 식 · x_… 근거 문단 · mS<N> 영상 장면.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 93,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금과 눈금자로 맞춰 읽음. 되살려 본 것: Fig. 2 의 2 h 점 99.8 % (100 % 로 읽힘) · Fig. 6b 의 섬유 셀 최대 0.255 V (본문 0.25 V)."
+ }
+}

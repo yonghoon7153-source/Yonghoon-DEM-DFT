@@ -6718,5 +6718,13 @@
   "pdfs": [
    "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf"
   ]
+ },
+ "duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber": {
+  "figures": 45,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "15._Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf",
+   "15._Sup3_Solid_electrolyte_cracking_due_to_lithium_filament_growth_and_concept_of_mechanical_reinforcement-An_operando_study.pdf"
+  ]
  }
 }

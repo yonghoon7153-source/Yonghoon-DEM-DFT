@@ -1,0 +1,100 @@
+# duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber · 그림에서 읽은 값 (2026-12-27)
+# 방법: PDF 에 박힌 원 래스터에서 축 눈금 화소로 직선 눈금을 맞추고 표지 중심 · 선 높이를 읽음. 균열 길이와 거리는 눈금자로 축척을 잡음.
+# 오차: Fig. 2 균열 길이 ±1.5 (0 h 점은 축에 잘려 ±3) · 시간 ±0.02 h · 전압 ±0.002 V · Fig. 6b 순수 ±0.002 V · 섬유 ±0.004 V · Fig. 6c ±0.001 V · ±0.5 h · S2 ±1 · S8a ±1 · S11 ±0.4 ohm cm2 · S12 ±3 % · 바늘 영상 속 거리 ±15 % · operando 화면은 그림마다 눈금자가 8–40 % 어긋나 범위로만 적음
+# Fig. 1b 와 Fig. S4b 의 전압 곡선은 Fig. 2 위 칸과 같은 자료라 Fig. 2 에서만 읽음 (Fig. 1b · S4b 는 음수 눈금에 빼기 표가 없다)
+# Fig. S8a 는 회차마다 Im 이 위로 밀려 그려져 있다 (밀었다는 말은 원문에 없음). Re 만 읽음
+# 영상 시각은 재생 시각이고 실제 시간이 아니다
+figure,series,x,x_unit,y,y_unit,note
+Fig.2,plating1_0.1mA,0,h,3.4,% crack length,
+Fig.2,plating1_0.1mA,0.333,h,21.2,% crack length,
+Fig.2,plating1_0.1mA,0.667,h,25.1,% crack length,
+Fig.2,plating1_0.1mA,1,h,46.4,% crack length,
+Fig.2,plating1_0.1mA,1.333,h,49.9,% crack length,
+Fig.2,plating1_0.1mA,1.667,h,71.2,% crack length,
+Fig.2,plating1_0.1mA,2,h,99.8,% crack length,
+Fig.2,stripping1_0.1mA,2.333,h,95.1,% crack length,
+Fig.2,stripping1_0.1mA,2.667,h,85.1,% crack length,
+Fig.2,stripping1_0.1mA,3,h,93.8,% crack length,
+Fig.2,stripping1_0.1mA,3.333,h,83.8,% crack length,
+Fig.2,stripping1_0.1mA,3.667,h,79.9,% crack length,
+Fig.2,stripping1_0.1mA,4,h,75.1,% crack length,
+Fig.2,plating2_0.2mA,4.167,h,90.3,% crack length,before short
+Fig.2,plating2_0.2mA,4.333,h,102.5,% crack length,before short
+Fig.2,plating2_0.2mA,4.5,h,127.6,% crack length,before short
+Fig.2,plating2_0.2mA,4.667,h,149.8,% crack length,after short
+Fig.2,plating2_0.2mA,4.833,h,179.8,% crack length,after short
+Fig.2,plating2_0.2mA,5,h,181.1,% crack length,after short
+Fig.2,voltage,0.03,h,0.091,V,
+Fig.2,voltage,0.25,h,0.077,V,
+Fig.2,voltage,0.5,h,0.072,V,
+Fig.2,voltage,1,h,0.0665,V,
+Fig.2,voltage,1.5,h,0.064,V,
+Fig.2,voltage,1.95,h,0.0625,V,
+Fig.2,voltage,2.1,h,-0.027,V,
+Fig.2,voltage,3,h,-0.026,V,
+Fig.2,voltage,3.95,h,-0.025,V,
+Fig.2,voltage,4.1,h,0.034,V,
+Fig.2,voltage,4.3,h,0.034,V,
+Fig.2,voltage,4.45,h,0.037,V,
+Fig.2,voltage,4.57,h,0.057,V,peak before short
+Fig.2,voltage,4.7,h,0.014,V,
+Fig.2,voltage,4.9,h,0.018,V,
+Fig.2,voltage,5.5,h,-0.009,V,
+Fig.6b,LPSCl_plating_half_step,0.25,mA/cm2,0.021,V,max 0.021; V/i 84 ohm cm2
+Fig.6b,LPSCl_plating_half_step,0.5,mA/cm2,0.041,V,max 0.042; V/i 82 ohm cm2
+Fig.6b,LPSCl_plating_half_step,0.75,mA/cm2,0.059,V,max 0.06; V/i 79 ohm cm2
+Fig.6b,LPSCl_plating_half_step,1,mA/cm2,0.075,V,max 0.078; V/i 75 ohm cm2
+Fig.6b,LPSCl_plating_half_step,1.5,mA/cm2,0.105,V,max 0.105; V/i 70 ohm cm2; short in this step
+Fig.6b,Al2O3_fiber_LPSCl_half_step,0.25,mA/cm2,0.024,V,max 0.027; V/i 96 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,0.5,mA/cm2,0.044,V,max 0.048; V/i 88 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,0.75,mA/cm2,0.063,V,max 0.069; V/i 84 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,1,mA/cm2,0.078,V,max 0.087; V/i 78 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,1.5,mA/cm2,0.113,V,max 0.124; V/i 75 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,2,mA/cm2,0.143,V,max 0.159; V/i 72 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,2.5,mA/cm2,0.172,V,max 0.19; V/i 69 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,3,mA/cm2,0.205,V,max 0.227; V/i 68 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,3.5,mA/cm2,0.229,V,max 0.255; V/i 65 ohm cm2
+Fig.6b,Al2O3_fiber_LPSCl_half_step,4,mA/cm2,0.243,V,max 0.243; V/i 61 ohm cm2; unstable in this step
+Fig.6b,LPSCl_short,2.2,mAh/cm2,0.105,V,cumulative throughput at voltage drop
+Fig.6b,fiber_first_dip,4.8,mAh/cm2,0.18,V,cumulative throughput at first dip
+Fig.6c,LPSCl_positive_branch,2,h,0.034,V,
+Fig.6c,LPSCl_positive_branch,10,h,0.033,V,
+Fig.6c,LPSCl_positive_branch,20,h,0.032,V,
+Fig.6c,LPSCl_positive_branch,28,h,0.03,V,
+Fig.6c,LPSCl_positive_branch,31,h,0.029,V,
+Fig.6c,LPSCl_positive_branch,34,h,0.01,V,
+Fig.6c,LPSCl_positive_branch,45,h,0.012,V,
+Fig.6c,LPSCl_positive_branch,60,h,0.02,V,
+Fig.6c,LPSCl_positive_branch,150,h,0.033,V,
+Fig.6c,LPSCl_short_time,33,h,,V,drop 0.029 -> 0.010 V; text says about 50 h
+Fig.6c,fiber_positive_branch,2,h,0.032,V,
+Fig.6c,fiber_positive_branch,50,h,0.0336,V,
+Fig.6c,fiber_positive_branch,100,h,0.0357,V,
+Fig.6c,fiber_positive_branch,200,h,0.0365,V,
+Fig.6c,fiber_positive_branch,250,h,0.037,V,
+Fig.6c,fiber_positive_branch,300,h,0.0373,V,
+Fig.6c,fiber_positive_branch,345,h,0.0376,V,
+Fig.S2,Pt|LPSCl|Pt_minimum,45.5,ohm cm2 Re,1.5,ohm cm2 -Im,5 MPa
+Fig.S8a,kink_Re_75MPa,0,h,79.2,ohm cm2,fresh
+Fig.S8a,kink_Re_75MPa,1,h,73.4,ohm cm2,
+Fig.S8a,kink_Re_75MPa,2,h,69.6,ohm cm2,
+Fig.S8a,kink_Re_75MPa,3,h,66.3,ohm cm2,
+Fig.S8a,kink_Re_75MPa,4,h,62.7,ohm cm2,
+Fig.S8a,kink_Re_75MPa,5,h,59.5,ohm cm2,
+Fig.S8a,kink_Re_75MPa,6,h,56.3,ohm cm2,
+Fig.S8a,kink_Re_75MPa,7,h,53.3,ohm cm2,
+Fig.S8a,kink_Re_75MPa,8,h,50.2,ohm cm2,
+Fig.S8a,kink_Re_75MPa,9,h,47.1,ohm cm2,
+Fig.S8a,kink_Re_75MPa,10,h,43.9,ohm cm2,
+Fig.S8a,kink_Re_75MPa,11,h,41.1,ohm cm2,
+Fig.S8a,kink_Re_75MPa,12,h,37.6,ohm cm2,
+Fig.S8a,kink_Re_75MPa,13,h,3.5,ohm cm2,short
+Fig.S11,fiber_0wt%,69.8,ohm cm2 Re at first minimum,85.6,ohm cm2 Re at last point,
+Fig.S11,fiber_3wt%,73.0,ohm cm2 Re at first minimum,88.7,ohm cm2 Re at last point,
+Fig.S11,fiber_5wt%,78.2,ohm cm2 Re at first minimum,86.7,ohm cm2 Re at last point,
+Fig.S12,Au_layer_ellipse,10.5,um,9.8,um,area 81 um2
+Fig.S12,largest_surface_pores,2,um,4,um,range of longest dimension by eye
+Fig.S12,thin_crack_like_gaps,4,um,6,um,range of visible length by eye
+Fig.4b,short_crack_at_interface_next_to_void,2,um,3,um,visible line 2.2 um; 3 um to the pore cluster; 5 um bar = 109 px
+Video S2,first_visible_crack,2.4,s video time,18,um visible length,4-13 um from needle edge; 28-60 um from needle tip
+Fig.1c/S3/S4,long_crack_depth_below_Li,200,um,360,um,range from three scale bars (Fig.1c 200-260; S3 250-310; S4 270-360); 0.16-0.20 of the Li-to-Li distance in Fig.S5b
