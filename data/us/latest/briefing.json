@@ -6,7 +6,7 @@
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
     "as_of_date": "2026-12-24",
-    "updated_at": "2026-12-28 07:30 KST",
+    "updated_at": "2026-12-28 07:46 KST",
     "indices": [
       {
         "id": "SPX",
@@ -95,7 +95,7 @@
         "close": 1332.78,
         "change_pct": -0.02,
         "trade_date": "2026-12-27",
-        "observed_at": "12-28 02:25 KST",
+        "observed_at": "12-28 07:33 KST",
         "session": ""
       }
     ],

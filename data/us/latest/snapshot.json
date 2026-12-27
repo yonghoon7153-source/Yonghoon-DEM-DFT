@@ -2,9 +2,9 @@
   "meta": {
     "market_desk": "us",
     "currency": "USD",
-    "run_id": 33,
-    "release_tag": "run33_20261228073041",
-    "generated_at": "2026-12-28 07:30 KST",
+    "run_id": 34,
+    "release_tag": "run34_20261228074624",
+    "generated_at": "2026-12-28 07:46 KST",
     "as_of_date": "2026-12-24",
     "quotes_updated_at": "2026-12-24 16:00",
     "is_intraday_snapshot": false,
@@ -147,7 +147,7 @@
     "profiles_collected_count": 600
   },
   "macro": {
-    "updated_at": "2026-12-28 07:30 KST",
+    "updated_at": "2026-12-28 07:46 KST",
     "indices": [
       {
         "id": "SPX",
@@ -1252,7 +1252,7 @@
         "change": -0.2,
         "change_pct": -0.02,
         "trade_date": "2026-12-27",
-        "observed_at": "12-28 02:25 KST",
+        "observed_at": "12-28 07:33 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
