@@ -1,0 +1,1691 @@
+fig,series,quantity,x,x_unit,y,y_unit,method,note
+Fig3,TCW1 충전,전압,0.5,mAh/g,3.194,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,2,mAh/g,3.194,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,5,mAh/g,3.204,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,10,mAh/g,3.217,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,15,mAh/g,3.231,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,20,mAh/g,3.247,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,25,mAh/g,3.263,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,30,mAh/g,3.282,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,35,mAh/g,3.303,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,40,mAh/g,3.326,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,45,mAh/g,3.352,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,50,mAh/g,3.381,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,55,mAh/g,3.411,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,60,mAh/g,3.442,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,65,mAh/g,3.475,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,70,mAh/g,3.51,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,75,mAh/g,3.545,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,80,mAh/g,3.582,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,85,mAh/g,3.62,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,90,mAh/g,3.659,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 충전,전압,95,mAh/g,3.682,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,0.5,mAh/g,3.627,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,2,mAh/g,3.603,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,5,mAh/g,3.567,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,10,mAh/g,3.516,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,15,mAh/g,3.469,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,20,mAh/g,3.426,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,25,mAh/g,3.385,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,30,mAh/g,3.346,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,35,mAh/g,3.308,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,40,mAh/g,3.269,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,45,mAh/g,3.23,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,50,mAh/g,3.19,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,55,mAh/g,3.152,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,60,mAh/g,3.106,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,65,mAh/g,3.029,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,70,mAh/g,2.924,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,전압,75,mAh/g,2.738,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,0.5,mAh/g,3.139,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,2,mAh/g,3.139,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,5,mAh/g,3.148,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,10,mAh/g,3.159,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,15,mAh/g,3.169,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,20,mAh/g,3.177,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,25,mAh/g,3.186,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,30,mAh/g,3.195,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,35,mAh/g,3.204,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,40,mAh/g,3.215,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,45,mAh/g,3.226,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,50,mAh/g,3.24,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,55,mAh/g,3.253,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,60,mAh/g,3.272,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,65,mAh/g,3.291,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,70,mAh/g,3.313,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,75,mAh/g,3.337,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,80,mAh/g,3.366,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,90,mAh/g,3.428,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,100,mAh/g,3.496,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,105,mAh/g,3.534,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,110,mAh/g,3.569,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,115,mAh/g,3.61,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,120,mAh/g,3.653,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 충전,전압,125,mAh/g,3.681,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,0.5,mAh/g,3.643,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,2,mAh/g,3.622,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,5,mAh/g,3.591,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,15,mAh/g,3.503,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,20,mAh/g,3.461,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,25,mAh/g,3.422,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,30,mAh/g,3.384,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,35,mAh/g,3.351,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,40,mAh/g,3.314,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,50,mAh/g,3.251,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,60,mAh/g,3.199,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,65,mAh/g,3.178,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,70,mAh/g,3.157,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,75,mAh/g,3.141,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,80,mAh/g,3.123,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,85,mAh/g,3.105,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,90,mAh/g,3.088,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,95,mAh/g,3.062,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,100,mAh/g,3.026,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,105,mAh/g,2.955,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,110,mAh/g,2.827,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,115,mAh/g,2.728,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW60 방전,전압,120,mAh/g,2.618,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,2,mAh/g,3.142,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,5,mAh/g,3.152,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,10,mAh/g,3.163,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,20,mAh/g,3.183,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,25,mAh/g,3.192,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,35,mAh/g,3.213,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,45,mAh/g,3.237,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,50,mAh/g,3.251,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,60,mAh/g,3.286,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,70,mAh/g,3.33,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,75,mAh/g,3.354,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,80,mAh/g,3.384,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,85,mAh/g,3.413,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,95,mAh/g,3.477,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,105,mAh/g,3.545,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 충전,전압,115,mAh/g,3.619,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,0.5,mAh/g,3.636,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,10,mAh/g,3.533,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,15,mAh/g,3.485,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,20,mAh/g,3.447,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,30,mAh/g,3.371,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,40,mAh/g,3.302,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,50,mAh/g,3.242,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,60,mAh/g,3.193,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,65,mAh/g,3.173,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,75,mAh/g,3.139,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,85,mAh/g,3.11,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,90,mAh/g,3.095,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,100,mAh/g,3.049,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,105,mAh/g,3.016,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,110,mAh/g,2.953,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,115,mAh/g,2.855,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW300 방전,전압,125,mAh/g,2.598,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,0.5,mAh/g,3.137,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,2,mAh/g,3.14,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,5,mAh/g,3.15,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,10,mAh/g,3.161,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,15,mAh/g,3.171,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,30,mAh/g,3.198,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,35,mAh/g,3.208,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,40,mAh/g,3.219,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,45,mAh/g,3.231,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,50,mAh/g,3.244,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,55,mAh/g,3.259,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,60,mAh/g,3.276,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,85,mAh/g,3.398,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,90,mAh/g,3.43,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,95,mAh/g,3.462,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,100,mAh/g,3.497,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,105,mAh/g,3.533,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,110,mAh/g,3.57,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,115,mAh/g,3.608,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,120,mAh/g,3.647,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 충전,전압,125,mAh/g,3.682,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,0.5,mAh/g,3.636,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,2,mAh/g,3.616,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,5,mAh/g,3.585,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,10,mAh/g,3.538,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,15,mAh/g,3.495,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,20,mAh/g,3.453,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,45,mAh/g,3.276,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,50,mAh/g,3.246,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,55,mAh/g,3.219,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,60,mAh/g,3.195,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,65,mAh/g,3.174,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,70,mAh/g,3.155,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,75,mAh/g,3.139,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,80,mAh/g,3.124,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,85,mAh/g,3.11,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,95,mAh/g,3.083,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,100,mAh/g,3.064,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,105,mAh/g,3.036,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,110,mAh/g,2.991,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,115,mAh/g,2.914,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,120,mAh/g,2.781,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1800 방전,전압,125,mAh/g,2.621,V,벡터 좌표,150C · 선 가운데
+Fig3,TCW1 방전,끝 용량,2.48,V,78,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig3,TCW1 충전,끝 용량,3.68,V,99.1,mAh/g,벡터 좌표,CC-CV 끝
+Fig3,TCW60 방전,끝 용량,2.48,V,124.5,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig3,TCW60 충전,끝 용량,3.68,V,128.4,mAh/g,벡터 좌표,CC-CV 끝
+Fig3,TCW300 방전,끝 용량,2.48,V,127,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig3,TCW300 충전,끝 용량,3.68,V,128.6,mAh/g,벡터 좌표,CC-CV 끝
+Fig3,TCW1800 방전,끝 용량,2.48,V,127.3,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig3,TCW1800 충전,끝 용량,3.68,V,129.5,mAh/g,벡터 좌표,CC-CV 끝
+Fig4e,가압 전,AM (초록) 넓이 몫,,,0.20-0.22,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4e,가압 전,SE (빨강) 넓이 몫,,,0.64-0.68,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4e,가압 전,기공+탄소 (검정) 넓이 몫,,,0.12-0.14,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4f,그림 이름표 1 s,AM (초록) 넓이 몫,,,0.49,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4f,그림 이름표 1 s,SE (빨강) 넓이 몫,,,0.50,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4f,그림 이름표 1 s,기공+탄소 (검정) 넓이 몫,,,0.012-0.016,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4g,그림 이름표 60 s,AM (초록) 넓이 몫,,,0.52,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4g,그림 이름표 60 s,SE (빨강) 넓이 몫,,,0.46,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4g,그림 이름표 60 s,기공+탄소 (검정) 넓이 몫,,,0.009-0.020,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4h,그림 이름표 1800 s,AM (초록) 넓이 몫,,,0.51-0.53,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4h,그림 이름표 1800 s,SE (빨강) 넓이 몫,,,0.47,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4h,그림 이름표 1800 s,기공+탄소 (검정) 넓이 몫,,,0.015-0.018,-,래스터 색 분류,789x697 px 래스터 · 눈금 막대 상자 뺌 · 두 셈법의 범위
+Fig4f,그림 이름표 1 s,AM 덩어리 수 (2차원 단면),,,42,개,래스터 색 분류,단면 한 장 · 이어진 초록 화소 · 세는 기준을 바꾸면 15–54
+Fig4f,그림 이름표 1 s,가장 큰 AM 덩어리의 몫,,,0.34,-,래스터 색 분류,초록 넓이 가운데 · 세는 기준을 바꾸면 0.28–0.34
+Fig4f,그림 이름표 1 s,AM 둘레 밀도 (2차원),,,0.275,1/um,래스터 색 분류,경계 길이 / 넓이
+Fig4g,그림 이름표 60 s,AM 덩어리 수 (2차원 단면),,,27,개,래스터 색 분류,단면 한 장 · 이어진 초록 화소 · 세는 기준을 바꾸면 18–30
+Fig4g,그림 이름표 60 s,가장 큰 AM 덩어리의 몫,,,0.68,-,래스터 색 분류,초록 넓이 가운데 · 세는 기준을 바꾸면 0.68–0.73
+Fig4g,그림 이름표 60 s,AM 둘레 밀도 (2차원),,,0.225,1/um,래스터 색 분류,경계 길이 / 넓이
+Fig4h,그림 이름표 1800 s,AM 덩어리 수 (2차원 단면),,,30,개,래스터 색 분류,단면 한 장 · 이어진 초록 화소 · 세는 기준을 바꾸면 14–35
+Fig4h,그림 이름표 1800 s,가장 큰 AM 덩어리의 몫,,,0.67,-,래스터 색 분류,초록 넓이 가운데 · 세는 기준을 바꾸면 0.60–0.67
+Fig4h,그림 이름표 1800 s,AM 둘레 밀도 (2차원),,,0.234,1/um,래스터 색 분류,경계 길이 / 넓이
+Fig5,CCW1 (막대 이름표),void ratio,1,s,0.02945,-,벡터 좌표,막대 위 끝 · 눈금선 0-0.04
+Fig5,CCW60 (막대 이름표),void ratio,60,s,0.01878,-,벡터 좌표,막대 위 끝 · 눈금선 0-0.04
+Fig5,CCW300 (막대 이름표),void ratio,300,s,0.00958,-,벡터 좌표,막대 위 끝 · 눈금선 0-0.04
+Fig5,CCW1800 (막대 이름표),void ratio,1800,s,0.01944,-,벡터 좌표,막대 위 끝 · 눈금선 0-0.04
+Fig6,TCW1,Nyquist log10f=6.1,30.89,Z' ohm,0.55,-Z'' ohm,벡터 좌표,3.3 V · 주파수는 1 MHz · 1 kHz · 1 Hz · 0.1 Hz 세모 표지와 한 자리 10 점에서 셈
+Fig6,TCW1,Nyquist log10f=6.0,31.25,Z' ohm,1.19,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.9,31.67,Z' ohm,1.76,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.8,32.13,Z' ohm,2.29,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.7,32.63,Z' ohm,2.75,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.6,33.2,Z' ohm,3.28,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.5,33.73,Z' ohm,3.63,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.4,34.41,Z' ohm,4.13,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.3,35.01,Z' ohm,4.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.2,35.76,Z' ohm,4.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.1,36.61,Z' ohm,5.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=5.0,37.36,Z' ohm,5.51,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.9,38.21,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.8,39.03,Z' ohm,6.11,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.7,40.03,Z' ohm,6.47,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.6,41.06,Z' ohm,6.71,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.5,41.98,Z' ohm,7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.4,43.12,Z' ohm,7.17,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.3,44.29,Z' ohm,7.53,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.2,45.43,Z' ohm,7.81,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.1,46.71,Z' ohm,8.2,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=4.0,48.03,Z' ohm,8.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.9,49.38,Z' ohm,8.52,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.8,50.73,Z' ohm,8.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.7,52.26,Z' ohm,8.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.6,53.61,Z' ohm,8.52,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.5,55.1,Z' ohm,8.41,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.4,56.49,Z' ohm,8.02,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.3,57.87,Z' ohm,7.88,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.2,58.98,Z' ohm,7.49,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.1,60.15,Z' ohm,7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=3.0,61,Z' ohm,6.64,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.9,61.93,Z' ohm,6.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.8,62.82,Z' ohm,5.65,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.7,63.38,Z' ohm,5.44,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.6,63.99,Z' ohm,5.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.5,64.7,Z' ohm,4.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.4,65.2,Z' ohm,4.73,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.3,65.87,Z' ohm,4.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.2,66.3,Z' ohm,4.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.1,66.87,Z' ohm,4.8,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=2.0,67.54,Z' ohm,4.87,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.9,68.11,Z' ohm,5.05,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.8,68.89,Z' ohm,5.19,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.7,69.64,Z' ohm,5.4,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.6,70.28,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.5,71.21,Z' ohm,6.15,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.4,72.09,Z' ohm,6.29,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.3,73.13,Z' ohm,6.75,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.2,74.16,Z' ohm,7.1,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.1,75.33,Z' ohm,7.32,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=1.0,76.47,Z' ohm,7.56,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.9,77.82,Z' ohm,7.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.8,79.1,Z' ohm,7.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.7,80.31,Z' ohm,7.99,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.6,81.66,Z' ohm,7.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.5,82.94,Z' ohm,7.42,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.4,84.22,Z' ohm,7.32,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.3,85.25,Z' ohm,7.03,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.2,86.31,Z' ohm,6.64,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.1,87.35,Z' ohm,6.47,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=0.0,88.13,Z' ohm,6.18,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.1,88.91,Z' ohm,5.97,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.2,89.69,Z' ohm,5.72,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.3,90.44,Z' ohm,5.69,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.4,91.11,Z' ohm,5.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.5,91.72,Z' ohm,5.58,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.6,92.47,Z' ohm,5.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.7,93.25,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.8,93.96,Z' ohm,6.11,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-0.9,94.67,Z' ohm,6.43,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.0,95.49,Z' ohm,6.61,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.1,96.41,Z' ohm,7.03,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.2,97.48,Z' ohm,7.56,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.3,98.37,Z' ohm,8.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.4,99.36,Z' ohm,8.8,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.5,100.54,Z' ohm,9.4,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.6,101.89,Z' ohm,10.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.7,103.38,Z' ohm,10.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.8,104.66,Z' ohm,11.63,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-1.9,106.26,Z' ohm,12.48,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,Nyquist log10f=-2.0,108.25,Z' ohm,13.23,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=6.0,37.04,Z' ohm,0.34,-Z'' ohm,벡터 좌표,3.3 V · 주파수는 1 MHz · 1 kHz · 1 Hz · 0.1 Hz 세모 표지와 한 자리 10 점에서 셈
+Fig6,TCW60,Nyquist log10f=5.9,37.29,Z' ohm,0.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.8,37.57,Z' ohm,0.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.7,37.75,Z' ohm,0.94,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.6,37.96,Z' ohm,1.05,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.5,38.21,Z' ohm,1.23,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.4,38.39,Z' ohm,1.33,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.3,38.57,Z' ohm,1.51,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.2,38.89,Z' ohm,1.65,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.1,39.1,Z' ohm,1.83,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=5.0,39.39,Z' ohm,2.04,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.9,39.56,Z' ohm,2.22,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.8,39.81,Z' ohm,2.47,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.7,40.24,Z' ohm,2.54,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.6,40.56,Z' ohm,2.82,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.5,41.02,Z' ohm,3.1,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.4,41.48,Z' ohm,3.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.3,42.09,Z' ohm,3.56,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.2,42.59,Z' ohm,3.88,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.1,43.19,Z' ohm,4.09,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=4.0,43.9,Z' ohm,4.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.9,44.65,Z' ohm,4.48,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.8,45.43,Z' ohm,4.59,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.7,46.18,Z' ohm,4.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.6,46.96,Z' ohm,4.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.5,47.78,Z' ohm,4.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.4,48.56,Z' ohm,4.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.3,49.38,Z' ohm,4.41,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.2,50.05,Z' ohm,4.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.1,50.66,Z' ohm,3.99,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=3.0,51.23,Z' ohm,3.85,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.9,51.72,Z' ohm,3.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.8,52.19,Z' ohm,3.49,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.7,52.61,Z' ohm,3.39,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.6,52.97,Z' ohm,3.35,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.5,53.39,Z' ohm,3.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.4,53.79,Z' ohm,3.35,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.3,54.21,Z' ohm,3.46,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.2,54.64,Z' ohm,3.53,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.1,55.14,Z' ohm,3.67,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=2.0,55.6,Z' ohm,3.92,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.9,56.13,Z' ohm,4.16,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.8,56.7,Z' ohm,4.38,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.7,57.38,Z' ohm,4.59,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.6,58.05,Z' ohm,4.87,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.5,58.83,Z' ohm,5.19,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.4,59.54,Z' ohm,5.44,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.3,60.5,Z' ohm,5.65,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.2,61.39,Z' ohm,5.86,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.1,62.42,Z' ohm,6.04,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=1.0,63.46,Z' ohm,6.22,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.9,64.49,Z' ohm,6.15,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.8,65.62,Z' ohm,6.11,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.7,66.58,Z' ohm,5.93,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.6,67.54,Z' ohm,5.83,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.5,68.43,Z' ohm,5.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.4,69.25,Z' ohm,5.37,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.3,70.07,Z' ohm,5.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.2,70.85,Z' ohm,4.8,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.1,71.45,Z' ohm,4.59,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=0.0,72.02,Z' ohm,4.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.1,72.63,Z' ohm,4.09,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.2,73.16,Z' ohm,3.99,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.3,73.62,Z' ohm,3.88,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.4,74.08,Z' ohm,3.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.5,74.51,Z' ohm,3.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.6,74.97,Z' ohm,3.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.7,75.47,Z' ohm,3.95,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.8,75.83,Z' ohm,4.06,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-0.9,76.32,Z' ohm,4.16,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.0,76.93,Z' ohm,4.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.1,77.57,Z' ohm,4.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.2,78.14,Z' ohm,5.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.3,78.71,Z' ohm,5.44,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.4,79.45,Z' ohm,5.76,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.5,80.38,Z' ohm,6.15,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.6,81.3,Z' ohm,6.86,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.7,82.12,Z' ohm,7.56,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.8,82.9,Z' ohm,8.09,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-1.9,83.93,Z' ohm,8.66,-Z'' ohm,벡터 좌표,
+Fig6,TCW60,Nyquist log10f=-2.0,85.21,Z' ohm,9.3,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=6.1,36.15,Z' ohm,0.2,-Z'' ohm,벡터 좌표,3.3 V · 주파수는 1 MHz · 1 kHz · 1 Hz · 0.1 Hz 세모 표지와 한 자리 10 점에서 셈
+Fig6,TCW300,Nyquist log10f=6.0,36.47,Z' ohm,0.52,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.9,36.72,Z' ohm,0.73,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.8,36.97,Z' ohm,0.87,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.7,37.15,Z' ohm,1.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.6,37.4,Z' ohm,1.12,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.5,37.57,Z' ohm,1.26,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.4,37.86,Z' ohm,1.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.3,37.93,Z' ohm,1.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.2,38.21,Z' ohm,1.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.1,38.53,Z' ohm,1.9,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=5.0,38.71,Z' ohm,2.04,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.9,38.96,Z' ohm,2.15,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.8,39.32,Z' ohm,2.47,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.7,39.6,Z' ohm,2.61,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.6,40.1,Z' ohm,2.82,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.5,40.52,Z' ohm,3,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.4,40.95,Z' ohm,3.35,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.3,41.48,Z' ohm,3.63,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.2,42.02,Z' ohm,3.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.1,42.62,Z' ohm,4.09,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=4.0,43.23,Z' ohm,4.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.9,44.01,Z' ohm,4.59,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.8,44.75,Z' ohm,4.73,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.7,45.61,Z' ohm,4.84,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.6,46.46,Z' ohm,4.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.5,47.28,Z' ohm,4.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.4,48.17,Z' ohm,4.87,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.3,49.02,Z' ohm,4.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.2,49.73,Z' ohm,4.48,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.1,50.44,Z' ohm,4.27,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=3.0,51.08,Z' ohm,4.02,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.9,51.58,Z' ohm,3.81,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.8,52.11,Z' ohm,3.53,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.7,52.54,Z' ohm,3.39,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.6,52.97,Z' ohm,3.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.5,53.36,Z' ohm,3.14,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.4,53.68,Z' ohm,3.1,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.3,54.03,Z' ohm,3.1,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.2,54.39,Z' ohm,3.14,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.1,54.82,Z' ohm,3.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=2.0,55.21,Z' ohm,3.39,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.9,55.63,Z' ohm,3.56,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.8,56.1,Z' ohm,3.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.7,56.63,Z' ohm,4.02,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.6,57.16,Z' ohm,4.27,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.5,57.84,Z' ohm,4.52,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.4,58.48,Z' ohm,4.84,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.3,59.26,Z' ohm,5.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.2,60.04,Z' ohm,5.37,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.1,60.93,Z' ohm,5.58,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=1.0,61.86,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.9,62.92,Z' ohm,5.9,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.8,63.92,Z' ohm,5.93,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.7,64.98,Z' ohm,5.97,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.6,65.94,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.5,66.97,Z' ohm,5.72,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.4,67.76,Z' ohm,5.51,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.3,68.65,Z' ohm,5.23,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.2,69.39,Z' ohm,5.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.1,70.07,Z' ohm,4.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=0.0,70.71,Z' ohm,4.48,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.1,71.31,Z' ohm,4.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.2,71.81,Z' ohm,4.2,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.3,72.27,Z' ohm,4.02,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.4,72.84,Z' ohm,3.99,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.5,73.34,Z' ohm,4.02,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.6,73.76,Z' ohm,4.13,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.7,74.19,Z' ohm,4.2,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.8,74.76,Z' ohm,4.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-0.9,75.33,Z' ohm,4.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.0,75.9,Z' ohm,4.87,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.1,76.47,Z' ohm,5.16,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.2,77.14,Z' ohm,5.44,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.3,78,Z' ohm,5.79,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.4,78.88,Z' ohm,6.43,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.5,79.7,Z' ohm,7.17,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.6,80.45,Z' ohm,7.81,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.7,81.34,Z' ohm,8.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.8,82.4,Z' ohm,8.94,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-1.9,83.61,Z' ohm,9.69,-Z'' ohm,벡터 좌표,
+Fig6,TCW300,Nyquist log10f=-2.0,84.93,Z' ohm,10.64,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.8,37.36,Z' ohm,0.45,-Z'' ohm,벡터 좌표,3.3 V · 주파수는 1 MHz · 1 kHz · 1 Hz · 0.1 Hz 세모 표지와 한 자리 10 점에서 셈
+Fig6,TCW1800,Nyquist log10f=5.7,37.72,Z' ohm,0.94,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.6,38.07,Z' ohm,1.37,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.5,38.5,Z' ohm,1.69,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.4,38.89,Z' ohm,1.97,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.3,39.28,Z' ohm,2.25,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.2,39.64,Z' ohm,2.5,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.1,40.06,Z' ohm,2.75,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=5.0,40.52,Z' ohm,2.96,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.9,40.99,Z' ohm,3.21,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.8,41.45,Z' ohm,3.46,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.7,41.98,Z' ohm,3.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.6,42.55,Z' ohm,3.92,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.5,43.12,Z' ohm,4.24,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.4,43.76,Z' ohm,4.52,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.3,44.51,Z' ohm,4.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.2,45.22,Z' ohm,5.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.1,46.03,Z' ohm,5.3,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=4.0,46.89,Z' ohm,5.51,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.9,47.78,Z' ohm,5.76,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.8,48.84,Z' ohm,5.93,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.7,49.8,Z' ohm,6.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.6,50.83,Z' ohm,6.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.5,51.9,Z' ohm,5.97,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.4,52.93,Z' ohm,5.76,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.3,53.82,Z' ohm,5.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.2,54.71,Z' ohm,5.26,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.1,55.49,Z' ohm,4.94,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=3.0,56.13,Z' ohm,4.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.9,56.74,Z' ohm,4.34,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.8,57.3,Z' ohm,4.13,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.7,57.77,Z' ohm,3.95,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.6,58.26,Z' ohm,3.85,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.5,58.69,Z' ohm,3.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.4,59.08,Z' ohm,3.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.3,59.58,Z' ohm,3.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.2,60.04,Z' ohm,3.92,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.1,60.47,Z' ohm,4.09,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=2.0,60.97,Z' ohm,4.27,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.9,61.57,Z' ohm,4.55,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.8,62.14,Z' ohm,4.8,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.7,62.78,Z' ohm,5.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.6,63.53,Z' ohm,5.51,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.5,64.34,Z' ohm,5.9,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.4,65.23,Z' ohm,6.29,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.3,66.23,Z' ohm,6.71,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.2,67.33,Z' ohm,7.1,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.1,68.57,Z' ohm,7.42,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=1.0,69.89,Z' ohm,7.63,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.9,71.24,Z' ohm,7.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.8,72.56,Z' ohm,7.78,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.7,74.05,Z' ohm,7.74,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.6,75.26,Z' ohm,7.42,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.5,76.36,Z' ohm,7.17,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.4,77.6,Z' ohm,6.71,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.3,78.6,Z' ohm,6.43,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.2,79.45,Z' ohm,6.08,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.1,80.27,Z' ohm,5.65,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=0.0,81.02,Z' ohm,5.37,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.1,81.66,Z' ohm,5.16,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.2,82.26,Z' ohm,4.94,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.3,82.87,Z' ohm,4.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.4,83.51,Z' ohm,4.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.5,84.11,Z' ohm,4.77,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.6,84.57,Z' ohm,4.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.7,85.11,Z' ohm,4.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.8,85.82,Z' ohm,5.01,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-0.9,86.46,Z' ohm,5.26,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.0,87.13,Z' ohm,5.62,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.1,87.74,Z' ohm,5.97,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.2,88.52,Z' ohm,6.25,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.3,89.48,Z' ohm,6.64,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.4,90.44,Z' ohm,7.21,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.5,91.36,Z' ohm,7.85,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.6,92.32,Z' ohm,8.31,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.7,93.5,Z' ohm,8.91,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.8,95.02,Z' ohm,9.65,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-1.9,96.38,Z' ohm,10.61,-Z'' ohm,벡터 좌표,
+Fig6,TCW1800,Nyquist log10f=-2.0,97.62,Z' ohm,11.7,-Z'' ohm,벡터 좌표,
+Fig6,TCW1,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,35,ohm,벡터 좌표,30.9 -> 65.9
+Fig6,TCW60,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,16.4,ohm,벡터 좌표,37.0 -> 53.4
+Fig6,TCW300,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,17.7,ohm,벡터 좌표,36.2 -> 53.9
+Fig6,TCW1800,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,21.7,ohm,벡터 좌표,37.4 -> 59.1
+Fig7,TCW1,R1,1,s,29.46,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW60,R1,60,s,36.95,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW300,R1,300,s,36.32,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW1800,R1,1800,s,36.95,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW1,R2,1,s,39.19,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW60,R2,60,s,17.73,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW300,R2,300,s,19.1,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW1800,R2,1800,s,23.73,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW1,R3,1,s,17.73,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW60,R3,60,s,17.15,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW300,R3,300,s,14.82,ohm,벡터 좌표,막대 위 끝
+Fig7,TCW1800,R3,1800,s,18.85,ohm,벡터 좌표,막대 위 끝
+Fig6 되맞춤,TCW1,R1,1,s,29.49,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,R2,1,s,39.13,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,R3,1,s,17.46,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,n2,1,s,0.5136,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,f2,1,s,8481,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,f3,1,s,6.433,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW1,C2,1,s,0.4796,uF,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0068
+Fig6 되맞춤,TCW60,R1,60,s,37.07,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,R2,60,s,17.6,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,R3,60,s,17.19,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,n2,60,s,0.5829,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,f2,60,s,5343,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,f3,60,s,8.969,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW60,C2,60,s,1.693,uF,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0026
+Fig6 되맞춤,TCW300,R1,300,s,36.34,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,R2,300,s,19.07,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,R3,300,s,14.78,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,n2,300,s,0.5683,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,f2,300,s,4632,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,f3,300,s,6.726,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW300,C2,300,s,1.802,uF,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0033
+Fig6 되맞춤,TCW1800,R1,1800,s,36.97,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,R2,1800,s,23.76,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,R3,1800,s,18.79,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,n2,1800,s,0.5646,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,f2,1800,s,6222,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,f3,1800,s,7.676,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig6 되맞춤,TCW1800,C2,1800,s,1.076,uF,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0040
+Fig9b 되맞춤,120C 60 s,R1,60,s,38.6,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0061
+Fig9b 되맞춤,120C 60 s,R2,60,s,41.51,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0061
+Fig9b 되맞춤,120C 60 s,R3,60,s,12.23,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0061
+Fig9b 되맞춤,120C 60 s,n2,60,s,0.5666,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0061
+Fig9b 되맞춤,120C 60 s,f2,60,s,6156,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0061
+Fig9b 되맞춤,120C 1800 s,R1,1800,s,36.42,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0097
+Fig9b 되맞춤,120C 1800 s,R2,1800,s,60.66,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0097
+Fig9b 되맞춤,120C 1800 s,R3,1800,s,10.98,ohm,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0097
+Fig9b 되맞춤,120C 1800 s,n2,1800,s,0.5316,-,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0097
+Fig9b 되맞춤,120C 1800 s,f2,1800,s,5912,Hz,카드 산술,같은 등가 회로 · 상대 가중 · 상대 잔차 0.0097
+Fig9b 되맞춤,120C 300 s,-,300,s,,,카드 산술,이 회로만으로는 안 맞음 (가중에 따라 R2 와 R3 이 뒤바뀜) - 본문도 축전 성분을 더했다고 적음
+Fig8,TCW60 ~3.0 V,절대 임피던스,-1.9,log10 Hz,335.14,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,-1.9,log10 Hz,-7.823,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,-1.5,log10 Hz,313.38,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,-1.5,log10 Hz,-9.352,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,-1,log10 Hz,277.83,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,-1,log10 Hz,-14.535,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,-0.5,log10 Hz,220.95,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,-0.5,log10 Hz,-22.438,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,0,log10 Hz,152.19,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,0,log10 Hz,-27.097,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,0.5,log10 Hz,104.21,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,0.5,log10 Hz,-22.944,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,1,log10 Hz,80.59,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,1,log10 Hz,-15.642,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,1.5,log10 Hz,69.59,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,1.5,log10 Hz,-10.239,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,2,log10 Hz,63.44,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,2,log10 Hz,-7.692,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,2.5,log10 Hz,58.33,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,2.5,log10 Hz,-7.221,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,3,log10 Hz,53.15,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,3,log10 Hz,-7.212,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,3.5,log10 Hz,48.42,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,3.5,log10 Hz,-6.885,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,4,log10 Hz,44.23,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,4,log10 Hz,-6.015,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,4.5,log10 Hz,41.27,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,4.5,log10 Hz,-4.513,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,5,log10 Hz,39.31,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,5,log10 Hz,-3.013,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,5.5,log10 Hz,38.1,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,5.5,log10 Hz,-2.124,deg,벡터 좌표,
+Fig8,TCW60 ~3.0 V,절대 임피던스,6,log10 Hz,36.85,ohm,벡터 좌표,
+Fig8,TCW60 ~3.0 V,위상,6,log10 Hz,-0.763,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,-1.9,log10 Hz,84.58,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,-1.9,log10 Hz,-5.882,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,-1.5,log10 Hz,80.77,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,-1.5,log10 Hz,-4.39,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,-1,log10 Hz,77.17,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,-1,log10 Hz,-3.245,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,-0.5,log10 Hz,74.69,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,-0.5,log10 Hz,-2.879,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,0,log10 Hz,72.25,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,0,log10 Hz,-3.407,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,0.5,log10 Hz,68.82,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,0.5,log10 Hz,-4.678,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,1,log10 Hz,63.99,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,1,log10 Hz,-5.586,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,1.5,log10 Hz,59.23,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,1.5,log10 Hz,-5.051,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,2,log10 Hz,55.86,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,2,log10 Hz,-4.042,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,2.5,log10 Hz,53.6,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,2.5,log10 Hz,-3.572,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,3,log10 Hz,51.5,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,3,log10 Hz,-4.278,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,3.5,log10 Hz,48.24,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,3.5,log10 Hz,-5.557,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,4,log10 Hz,44.36,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,4,log10 Hz,-5.528,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,4.5,log10 Hz,41.3,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,4.5,log10 Hz,-4.349,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,5,log10 Hz,39.49,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,5,log10 Hz,-3.006,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,5.5,log10 Hz,38.3,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,5.5,log10 Hz,-1.871,deg,벡터 좌표,
+Fig8,TCW60 3.3 V,절대 임피던스,6,log10 Hz,37.12,ohm,벡터 좌표,
+Fig8,TCW60 3.3 V,위상,6,log10 Hz,-0.594,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,-1.9,log10 Hz,83.87,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,-1.9,log10 Hz,-6.351,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,-1.5,log10 Hz,79.72,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,-1.5,log10 Hz,-4.766,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,-1,log10 Hz,75.92,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,-1,log10 Hz,-3.458,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,-0.5,log10 Hz,73.34,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,-0.5,log10 Hz,-2.918,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,0,log10 Hz,71.05,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,0,log10 Hz,-3.267,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,0.5,log10 Hz,67.94,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,0.5,log10 Hz,-4.323,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,1,log10 Hz,63.46,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,1,log10 Hz,-5.28,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,1.5,log10 Hz,58.87,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,1.5,log10 Hz,-4.895,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,2,log10 Hz,55.57,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,2,log10 Hz,-3.983,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,2.5,log10 Hz,53.34,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,2.5,log10 Hz,-3.479,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,3,log10 Hz,51.33,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,3,log10 Hz,-4.092,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,3.5,log10 Hz,48.31,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,3.5,log10 Hz,-5.421,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,4,log10 Hz,44.42,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,4,log10 Hz,-5.56,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,4.5,log10 Hz,41.47,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,4.5,log10 Hz,-4.267,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,5,log10 Hz,39.58,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,5,log10 Hz,-3.042,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,5.5,log10 Hz,38.32,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,5.5,log10 Hz,-1.78,deg,벡터 좌표,
+Fig8,TCW60 3.4 V,절대 임피던스,6,log10 Hz,37.19,ohm,벡터 좌표,
+Fig8,TCW60 3.4 V,위상,6,log10 Hz,-0.519,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,-1.9,log10 Hz,82.64,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,-1.9,log10 Hz,-6.66,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,-1.5,log10 Hz,78.54,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,-1.5,log10 Hz,-4.945,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,-1,log10 Hz,74.66,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,-1,log10 Hz,-3.612,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,-0.5,log10 Hz,72.09,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,-0.5,log10 Hz,-2.918,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,0,log10 Hz,69.91,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,0,log10 Hz,-3.083,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,0.5,log10 Hz,67.09,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,0.5,log10 Hz,-4.062,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,1,log10 Hz,63.05,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,1,log10 Hz,-4.991,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,1.5,log10 Hz,58.67,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,1.5,log10 Hz,-4.724,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,2,log10 Hz,55.48,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,2,log10 Hz,-3.823,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,2.5,log10 Hz,53.31,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,2.5,log10 Hz,-3.379,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,3,log10 Hz,51.37,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,3,log10 Hz,-3.97,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,3.5,log10 Hz,48.36,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,3.5,log10 Hz,-5.361,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,4,log10 Hz,44.47,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,4,log10 Hz,-5.505,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,4.5,log10 Hz,41.48,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,4.5,log10 Hz,-4.31,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,5,log10 Hz,39.59,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,5,log10 Hz,-3.031,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,5.5,log10 Hz,38.24,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,5.5,log10 Hz,-1.805,deg,벡터 좌표,
+Fig8,TCW60 3.5 V,절대 임피던스,6,log10 Hz,36.95,ohm,벡터 좌표,
+Fig8,TCW60 3.5 V,위상,6,log10 Hz,0.385,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,-1.9,log10 Hz,82.52,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,-1.9,log10 Hz,-6.982,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,-1.5,log10 Hz,77.78,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,-1.5,log10 Hz,-5.324,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,-1,log10 Hz,73.81,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,-1,log10 Hz,-3.82,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,-0.5,log10 Hz,71.11,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,-0.5,log10 Hz,-2.939,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,0,log10 Hz,69.11,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,0,log10 Hz,-2.821,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,0.5,log10 Hz,66.62,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,0.5,log10 Hz,-3.624,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,1,log10 Hz,62.98,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,1,log10 Hz,-4.417,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,1.5,log10 Hz,59.1,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,1.5,log10 Hz,-4.358,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,2,log10 Hz,56.04,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,2,log10 Hz,-3.696,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,2.5,log10 Hz,53.88,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,2.5,log10 Hz,-3.402,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,3,log10 Hz,51.87,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,3,log10 Hz,-4.125,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,3.5,log10 Hz,48.68,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,3.5,log10 Hz,-5.561,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,4,log10 Hz,44.66,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,4,log10 Hz,-5.604,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,4.5,log10 Hz,41.58,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,4.5,log10 Hz,-4.356,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,5,log10 Hz,39.68,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,5,log10 Hz,-3.001,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,5.5,log10 Hz,38.34,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,5.5,log10 Hz,-1.835,deg,벡터 좌표,
+Fig8,TCW60 ~3.7 V,절대 임피던스,6,log10 Hz,37.02,ohm,벡터 좌표,
+Fig8,TCW60 ~3.7 V,위상,6,log10 Hz,0.455,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,-1.9,log10 Hz,260.81,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,-1.9,log10 Hz,-7.879,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,-1.5,log10 Hz,243.7,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,-1.5,log10 Hz,-8.884,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,-1,log10 Hz,218.7,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,-1,log10 Hz,-12.789,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,-0.5,log10 Hz,180.37,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,-0.5,log10 Hz,-19.699,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,0,log10 Hz,129.68,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,0,log10 Hz,-23.983,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,0.5,log10 Hz,92.47,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,0.5,log10 Hz,-19.543,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,1,log10 Hz,74.94,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,1,log10 Hz,-12.737,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,1.5,log10 Hz,66.85,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,1.5,log10 Hz,-8.228,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,2,log10 Hz,62.08,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,2,log10 Hz,-6.447,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,2.5,log10 Hz,57.76,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,2.5,log10 Hz,-6.661,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,3,log10 Hz,52.79,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,3,log10 Hz,-7.156,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,3.5,log10 Hz,47.88,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,3.5,log10 Hz,-7.073,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,4,log10 Hz,43.61,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,4,log10 Hz,-6.077,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,4.5,log10 Hz,40.63,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,4.5,log10 Hz,-4.432,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,5,log10 Hz,38.85,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,5,log10 Hz,-3.038,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,5.5,log10 Hz,37.72,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,5.5,log10 Hz,-2.051,deg,벡터 좌표,
+Fig8,TCW300 ~3.0 V,절대 임피던스,6,log10 Hz,36.37,ohm,벡터 좌표,
+Fig8,TCW300 ~3.0 V,위상,6,log10 Hz,-1.031,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,-1.9,log10 Hz,84.17,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,-1.9,log10 Hz,-6.491,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,-1.5,log10 Hz,79.99,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,-1.5,log10 Hz,-5.019,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,-1,log10 Hz,76.07,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,-1,log10 Hz,-3.62,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,-0.5,log10 Hz,73.44,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,-0.5,log10 Hz,-3.143,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,0,log10 Hz,70.87,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,0,log10 Hz,-3.649,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,0.5,log10 Hz,67.26,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,0.5,log10 Hz,-4.896,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,1,log10 Hz,62.19,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,1,log10 Hz,-5.332,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,1.5,log10 Hz,58.06,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,1.5,log10 Hz,-4.438,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,2,log10 Hz,55.33,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,2,log10 Hz,-3.503,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,2.5,log10 Hz,53.47,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,2.5,log10 Hz,-3.374,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,3,log10 Hz,51.3,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,3,log10 Hz,-4.521,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,3.5,log10 Hz,47.65,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,3.5,log10 Hz,-5.937,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,4,log10 Hz,43.55,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,4,log10 Hz,-5.698,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,4.5,log10 Hz,40.71,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,4.5,log10 Hz,-4.26,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,5,log10 Hz,38.8,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,5,log10 Hz,-3.016,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,5.5,log10 Hz,37.65,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,5.5,log10 Hz,-1.96,deg,벡터 좌표,
+Fig8,TCW300 3.3 V,절대 임피던스,6,log10 Hz,36.51,ohm,벡터 좌표,
+Fig8,TCW300 3.3 V,위상,6,log10 Hz,-0.84,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,-1.9,log10 Hz,83.95,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,-1.9,log10 Hz,-6.972,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,-1.5,log10 Hz,78.77,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,-1.5,log10 Hz,-5.3,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,-1,log10 Hz,74.85,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,-1,log10 Hz,-3.828,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,-0.5,log10 Hz,72.05,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,-0.5,log10 Hz,-3.138,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,0,log10 Hz,69.61,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,0,log10 Hz,-3.465,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,0.5,log10 Hz,66.34,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,0.5,log10 Hz,-4.601,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,1,log10 Hz,61.72,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,1,log10 Hz,-5.107,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,1.5,log10 Hz,57.62,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,1.5,log10 Hz,-4.35,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,2,log10 Hz,55.01,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,2,log10 Hz,-3.397,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,2.5,log10 Hz,53.12,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,2.5,log10 Hz,-3.283,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,3,log10 Hz,51.12,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,3,log10 Hz,-4.318,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,3.5,log10 Hz,47.67,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,3.5,log10 Hz,-5.852,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,4,log10 Hz,43.62,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,4,log10 Hz,-5.688,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,4.5,log10 Hz,40.68,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,4.5,log10 Hz,-4.269,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,5,log10 Hz,38.94,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,5,log10 Hz,-2.958,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,5.5,log10 Hz,37.62,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,5.5,log10 Hz,-1.991,deg,벡터 좌표,
+Fig8,TCW300 3.4 V,절대 임피던스,6,log10 Hz,36.55,ohm,벡터 좌표,
+Fig8,TCW300 3.4 V,위상,6,log10 Hz,-0.801,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,-1.9,log10 Hz,82.81,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,-1.9,log10 Hz,-7.448,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,-1.5,log10 Hz,77.59,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,-1.5,log10 Hz,-5.494,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,-1,log10 Hz,73.51,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,-1,log10 Hz,-3.995,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,-0.5,log10 Hz,70.72,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,-0.5,log10 Hz,-3.121,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,0,log10 Hz,68.51,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,0,log10 Hz,-3.266,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,0.5,log10 Hz,65.53,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,0.5,log10 Hz,-4.278,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,1,log10 Hz,61.31,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,1,log10 Hz,-4.796,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,1.5,log10 Hz,57.43,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,1.5,log10 Hz,-4.113,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,2,log10 Hz,54.86,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,2,log10 Hz,-3.33,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,2.5,log10 Hz,53.08,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,2.5,log10 Hz,-3.176,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,3,log10 Hz,51.09,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,3,log10 Hz,-4.281,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,3.5,log10 Hz,47.71,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,3.5,log10 Hz,-5.768,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,4,log10 Hz,43.68,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,4,log10 Hz,-5.704,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,4.5,log10 Hz,40.76,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,4.5,log10 Hz,-4.316,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,5,log10 Hz,38.88,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,5,log10 Hz,-2.885,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,5.5,log10 Hz,37.69,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,5.5,log10 Hz,-2.001,deg,벡터 좌표,
+Fig8,TCW300 3.5 V,절대 임피던스,6,log10 Hz,36.56,ohm,벡터 좌표,
+Fig8,TCW300 3.5 V,위상,6,log10 Hz,-0.726,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,-1.9,log10 Hz,82.57,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,-1.9,log10 Hz,-7.72,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,-1.5,log10 Hz,77.12,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,-1.5,log10 Hz,-5.788,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,-1,log10 Hz,72.89,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,-1,log10 Hz,-4.136,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,-0.5,log10 Hz,69.99,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,-0.5,log10 Hz,-3.128,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,0,log10 Hz,67.83,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,0,log10 Hz,-3.02,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,0.5,log10 Hz,65.23,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,0.5,log10 Hz,-3.79,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,1,log10 Hz,61.57,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,1,log10 Hz,-4.349,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,1.5,log10 Hz,57.95,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,1.5,log10 Hz,-3.905,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,2,log10 Hz,55.51,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,2,log10 Hz,-3.238,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,2.5,log10 Hz,53.68,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,2.5,log10 Hz,-3.268,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,3,log10 Hz,51.57,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,3,log10 Hz,-4.47,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,3.5,log10 Hz,47.93,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,3.5,log10 Hz,-6.056,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,4,log10 Hz,43.73,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,4,log10 Hz,-5.769,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,4.5,log10 Hz,40.79,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,4.5,log10 Hz,-4.295,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,5,log10 Hz,38.92,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,5,log10 Hz,-3.024,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,5.5,log10 Hz,37.78,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,5.5,log10 Hz,-1.916,deg,벡터 좌표,
+Fig8,TCW300 ~3.7 V,절대 임피던스,6,log10 Hz,36.6,ohm,벡터 좌표,
+Fig8,TCW300 ~3.7 V,위상,6,log10 Hz,-0.565,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,-1.9,log10 Hz,274.59,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,-1.9,log10 Hz,-6.795,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,-1.5,log10 Hz,259.93,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,-1.5,log10 Hz,-7.44,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,-1,log10 Hz,237.05,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,-1,log10 Hz,-10.822,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,-0.5,log10 Hz,201.93,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,-0.5,log10 Hz,-17.078,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,0,log10 Hz,150.21,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,0,log10 Hz,-22.61,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,0.5,log10 Hz,107.26,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,0.5,log10 Hz,-20.198,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,1,log10 Hz,85.69,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,1,log10 Hz,-13.549,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,1.5,log10 Hz,75.95,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,1.5,log10 Hz,-8.801,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,2,log10 Hz,70.19,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,2,log10 Hz,-7.036,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,2.5,log10 Hz,64.73,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,2.5,log10 Hz,-7.209,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,3,log10 Hz,58.72,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,3,log10 Hz,-7.859,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,3.5,log10 Hz,52.85,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,3.5,log10 Hz,-7.994,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,4,log10 Hz,47.52,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,4,log10 Hz,-7.363,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,4.5,log10 Hz,43.46,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,4.5,log10 Hz,-5.969,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,5,log10 Hz,40.61,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,5,log10 Hz,-4.488,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,5.5,log10 Hz,38.42,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,5.5,log10 Hz,-2.855,deg,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,절대 임피던스,6,log10 Hz,36.35,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.0 V,위상,6,log10 Hz,0.666,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,-1.9,log10 Hz,97.15,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,-1.9,log10 Hz,-6.332,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,-1.5,log10 Hz,91.85,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,-1.5,log10 Hz,-4.929,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,-1,log10 Hz,87.41,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,-1,log10 Hz,-3.711,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,-0.5,log10 Hz,84.33,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,-0.5,log10 Hz,-3.251,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,0,log10 Hz,81.35,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,0,log10 Hz,-3.755,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,0.5,log10 Hz,77.02,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,0.5,log10 Hz,-5.288,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,1,log10 Hz,70.68,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,1,log10 Hz,-6.221,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,1.5,log10 Hz,64.89,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,1.5,log10 Hz,-5.319,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,2,log10 Hz,61.33,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,2,log10 Hz,-4.055,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,2.5,log10 Hz,58.94,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,2.5,log10 Hz,-3.631,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,3,log10 Hz,56.54,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,3,log10 Hz,-4.594,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,3.5,log10 Hz,52.67,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,3.5,log10 Hz,-6.458,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,4,log10 Hz,47.6,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,4,log10 Hz,-6.783,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,4.5,log10 Hz,43.62,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,4.5,log10 Hz,-5.718,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,5,log10 Hz,40.87,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,5,log10 Hz,-4.306,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,5.5,log10 Hz,38.74,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,5.5,log10 Hz,-2.675,deg,벡터 좌표,
+Fig8,TCW1800 3.3 V,절대 임피던스,6,log10 Hz,36.79,ohm,벡터 좌표,
+Fig8,TCW1800 3.3 V,위상,6,log10 Hz,0.804,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,-1.9,log10 Hz,96.53,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,-1.9,log10 Hz,-6.652,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,-1.5,log10 Hz,91.31,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,-1.5,log10 Hz,-5.148,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,-1,log10 Hz,86.47,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,-1,log10 Hz,-3.884,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,-0.5,log10 Hz,83.21,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,-0.5,log10 Hz,-3.221,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,0,log10 Hz,80.37,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,0,log10 Hz,-3.682,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,0.5,log10 Hz,76.34,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,0.5,log10 Hz,-5.126,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,1,log10 Hz,70.32,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,1,log10 Hz,-6.173,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,1.5,log10 Hz,64.5,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,1.5,log10 Hz,-5.235,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,2,log10 Hz,60.94,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,2,log10 Hz,-3.983,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,2.5,log10 Hz,58.61,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,2.5,log10 Hz,-3.516,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,3,log10 Hz,56.39,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,3,log10 Hz,-4.392,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,3.5,log10 Hz,52.7,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,3.5,log10 Hz,-6.24,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,4,log10 Hz,47.72,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,4,log10 Hz,-6.743,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,4.5,log10 Hz,43.76,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,4.5,log10 Hz,-5.672,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,5,log10 Hz,40.95,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,5,log10 Hz,-4.267,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,5.5,log10 Hz,38.84,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,5.5,log10 Hz,-2.641,deg,벡터 좌표,
+Fig8,TCW1800 3.4 V,절대 임피던스,6,log10 Hz,36.91,ohm,벡터 좌표,
+Fig8,TCW1800 3.4 V,위상,6,log10 Hz,0.877,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,-1.9,log10 Hz,95.83,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,-1.9,log10 Hz,-6.841,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,-1.5,log10 Hz,90.42,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,-1.5,log10 Hz,-5.325,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,-1,log10 Hz,85.56,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,-1,log10 Hz,-3.983,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,-0.5,log10 Hz,82.21,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,-0.5,log10 Hz,-3.223,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,0,log10 Hz,79.42,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,0,log10 Hz,-3.518,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,0.5,log10 Hz,75.64,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,0.5,log10 Hz,-4.881,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,1,log10 Hz,69.86,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,1,log10 Hz,-5.969,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,1.5,log10 Hz,64.34,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,1.5,log10 Hz,-5.147,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,2,log10 Hz,60.84,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,2,log10 Hz,-3.914,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,2.5,log10 Hz,58.54,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,2.5,log10 Hz,-3.482,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,3,log10 Hz,56.37,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,3,log10 Hz,-4.268,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,3.5,log10 Hz,52.79,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,3.5,log10 Hz,-6.15,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,4,log10 Hz,47.78,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,4,log10 Hz,-6.715,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,4.5,log10 Hz,43.82,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,4.5,log10 Hz,-5.649,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,5,log10 Hz,41.03,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,5,log10 Hz,-4.282,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,5.5,log10 Hz,38.93,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,5.5,log10 Hz,-2.591,deg,벡터 좌표,
+Fig8,TCW1800 3.5 V,절대 임피던스,6,log10 Hz,37,ohm,벡터 좌표,
+Fig8,TCW1800 3.5 V,위상,6,log10 Hz,0.951,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,-1.9,log10 Hz,95.78,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,-1.9,log10 Hz,-7.258,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,-1.5,log10 Hz,90.22,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,-1.5,log10 Hz,-5.611,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,-1,log10 Hz,85.13,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,-1,log10 Hz,-4.133,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,-0.5,log10 Hz,81.63,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,-0.5,log10 Hz,-3.312,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,0,log10 Hz,79,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,0,log10 Hz,-3.352,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,0.5,log10 Hz,75.65,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,0.5,log10 Hz,-4.499,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,1,log10 Hz,70.29,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,1,log10 Hz,-5.538,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,1.5,log10 Hz,64.98,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,1.5,log10 Hz,-4.881,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,2,log10 Hz,61.6,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,2,log10 Hz,-3.819,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,2.5,log10 Hz,59.32,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,2.5,log10 Hz,-3.464,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,3,log10 Hz,57.05,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,3,log10 Hz,-4.484,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,3.5,log10 Hz,53.18,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,3.5,log10 Hz,-6.397,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,4,log10 Hz,48.02,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,4,log10 Hz,-6.824,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,4.5,log10 Hz,43.99,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,4.5,log10 Hz,-5.68,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,5,log10 Hz,41.18,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,5,log10 Hz,-4.286,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,5.5,log10 Hz,39.03,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,5.5,log10 Hz,-2.624,deg,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,절대 임피던스,6,log10 Hz,37.16,ohm,벡터 좌표,
+Fig8,TCW1800 ~3.7 V,위상,6,log10 Hz,1.023,deg,벡터 좌표,
+Fig8 되맞춤,TCW60 ~3.0 V,R1,60,s,36.16,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0024 · R2 는 거칢
+Fig8 되맞춤,TCW60 ~3.0 V,R2,60,s,24.75,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0024 · R2 는 거칢
+Fig8 되맞춤,TCW60 ~3.0 V,R3,60,s,215.5,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0024 · R2 는 거칢
+Fig8 되맞춤,TCW60 3.3 V,R1,60,s,37.2,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0020
+Fig8 되맞춤,TCW60 3.3 V,R2,60,s,17.41,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0020
+Fig8 되맞춤,TCW60 3.3 V,R3,60,s,17.39,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0020
+Fig8 되맞춤,TCW60 3.4 V,R1,60,s,37.24,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0022
+Fig8 되맞춤,TCW60 3.4 V,R2,60,s,17.01,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0022
+Fig8 되맞춤,TCW60 3.4 V,R3,60,s,15.9,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0022
+Fig8 되맞춤,TCW60 3.5 V,R1,60,s,37.2,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0029
+Fig8 되맞춤,TCW60 3.5 V,R2,60,s,16.93,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0029
+Fig8 되맞춤,TCW60 3.5 V,R3,60,s,14.52,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0029
+Fig8 되맞춤,TCW60 ~3.7 V,R1,60,s,37.29,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0031
+Fig8 되맞춤,TCW60 ~3.7 V,R2,60,s,17.69,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0031
+Fig8 되맞춤,TCW60 ~3.7 V,R3,60,s,12.09,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0031
+Fig8 되맞춤,TCW300 ~3.0 V,R1,300,s,36.05,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026 · R2 는 거칢
+Fig8 되맞춤,TCW300 ~3.0 V,R2,300,s,28.42,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026 · R2 는 거칢
+Fig8 되맞춤,TCW300 ~3.0 V,R3,300,s,155.9,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026 · R2 는 거칢
+Fig8 되맞춤,TCW300 3.3 V,R1,300,s,36.55,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0025
+Fig8 되맞춤,TCW300 3.3 V,R2,300,s,18.73,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0025
+Fig8 되맞춤,TCW300 3.3 V,R3,300,s,14.95,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0025
+Fig8 되맞춤,TCW300 3.4 V,R1,300,s,36.58,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 3.4 V,R2,300,s,18.2,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 3.4 V,R3,300,s,13.37,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 3.5 V,R1,300,s,36.6,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 3.5 V,R2,300,s,18.12,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 3.5 V,R3,300,s,11.95,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0026
+Fig8 되맞춤,TCW300 ~3.7 V,R1,300,s,36.67,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0027
+Fig8 되맞춤,TCW300 ~3.7 V,R2,300,s,18.92,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0027
+Fig8 되맞춤,TCW300 ~3.7 V,R3,300,s,9.817,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0027
+Fig8 되맞춤,TCW1800 ~3.0 V,R1,1800,s,35.67,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0047 · R2 는 거칢
+Fig8 되맞춤,TCW1800 ~3.0 V,R2,1800,s,38.31,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0047 · R2 는 거칢
+Fig8 되맞춤,TCW1800 ~3.0 V,R3,1800,s,160.3,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0047 · R2 는 거칢
+Fig8 되맞춤,TCW1800 3.3 V,R1,1800,s,36.96,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.3 V,R2,1800,s,23.74,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.3 V,R3,1800,s,18.8,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.4 V,R1,1800,s,37.12,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.4 V,R2,1800,s,22.96,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.4 V,R3,1800,s,18.14,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0046
+Fig8 되맞춤,TCW1800 3.5 V,R1,1800,s,37.21,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0048
+Fig8 되맞춤,TCW1800 3.5 V,R2,1800,s,22.74,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0048
+Fig8 되맞춤,TCW1800 3.5 V,R3,1800,s,16.87,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0048
+Fig8 되맞춤,TCW1800 ~3.7 V,R1,1800,s,37.39,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0049
+Fig8 되맞춤,TCW1800 ~3.7 V,R2,1800,s,23.57,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0049
+Fig8 되맞춤,TCW1800 ~3.7 V,R3,1800,s,15,ohm,카드 산술,같은 등가 회로 · 상대 잔차 0.0049
+Fig9a,120C 60 s 방전,전압,1,mAh/g,3.617,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,5,mAh/g,3.567,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,10,mAh/g,3.52,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,20,mAh/g,3.437,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,40,mAh/g,3.294,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,60,mAh/g,3.183,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,80,mAh/g,3.11,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,85,mAh/g,3.094,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,90,mAh/g,3.079,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,100,mAh/g,3.037,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,110,mAh/g,2.969,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,120,mAh/g,2.826,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,전압,130,mAh/g,2.544,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,1,mAh/g,3.564,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,5,mAh/g,3.494,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,10,mAh/g,3.439,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,20,mAh/g,3.328,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,40,mAh/g,3.142,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,60,mAh/g,3.005,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,80,mAh/g,2.707,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,85,mAh/g,2.598,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 300 s 방전,전압,90,mAh/g,2.487,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,1,mAh/g,3.597,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,5,mAh/g,3.539,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,10,mAh/g,3.488,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,20,mAh/g,3.388,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,40,mAh/g,3.233,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,60,mAh/g,3.113,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,80,mAh/g,3.014,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,85,mAh/g,2.98,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,90,mAh/g,2.933,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,100,mAh/g,2.762,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 1800 s 방전,전압,110,mAh/g,2.529,V,벡터 좌표,점선 조각 가운데 · 용량 창 +-1 mAh/g
+Fig9a,120C 60 s 방전,끝 용량,2.48,V,131.4,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig9a,120C 300 s 방전,끝 용량,2.48,V,90,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig9a,120C 1800 s 방전,끝 용량,2.48,V,111.7,mAh/g,벡터 좌표,선 끝에서 선 두께 절반을 뺌
+Fig9b,120C 60 s,절대 임피던스,-1.99,log10 Hz,117,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.89,log10 Hz,114.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.79,log10 Hz,113.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.69,log10 Hz,111.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.59,log10 Hz,110.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.49,log10 Hz,108.5,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.39,log10 Hz,106.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.29,log10 Hz,105.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.19,log10 Hz,104.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-1.09,log10 Hz,103.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.99,log10 Hz,102.6,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.89,log10 Hz,101.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.79,log10 Hz,101,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.69,log10 Hz,100.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.59,log10 Hz,99.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.49,log10 Hz,98.6,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.39,log10 Hz,97.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.29,log10 Hz,97.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.19,log10 Hz,96.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,-0.09,log10 Hz,95.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.01,log10 Hz,95.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.11,log10 Hz,94.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.21,log10 Hz,93.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.31,log10 Hz,92.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.41,log10 Hz,91.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.51,log10 Hz,90.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.61,log10 Hz,89.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.71,log10 Hz,88,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.81,log10 Hz,87.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,0.91,log10 Hz,86.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.01,log10 Hz,85,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.11,log10 Hz,84.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.21,log10 Hz,83.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.31,log10 Hz,82.5,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.41,log10 Hz,81.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.51,log10 Hz,81,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.61,log10 Hz,80.5,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.71,log10 Hz,79.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.81,log10 Hz,79.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,1.92,log10 Hz,78.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.02,log10 Hz,78.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.11,log10 Hz,78,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.22,log10 Hz,77.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.32,log10 Hz,76.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.41,log10 Hz,76.5,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.52,log10 Hz,75.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.62,log10 Hz,75.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.71,log10 Hz,74.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.82,log10 Hz,74,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,2.92,log10 Hz,73.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.02,log10 Hz,72,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.12,log10 Hz,70.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.22,log10 Hz,69.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.32,log10 Hz,68.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.42,log10 Hz,66.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.52,log10 Hz,64.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.62,log10 Hz,62.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.72,log10 Hz,61,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.82,log10 Hz,59.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,3.92,log10 Hz,57.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.02,log10 Hz,56,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.12,log10 Hz,54.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.22,log10 Hz,52.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.32,log10 Hz,51.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.42,log10 Hz,50.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.52,log10 Hz,49.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.62,log10 Hz,48.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.72,log10 Hz,47.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.82,log10 Hz,46.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,4.92,log10 Hz,45.6,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.02,log10 Hz,44.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.12,log10 Hz,43.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.22,log10 Hz,43.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.32,log10 Hz,42.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.42,log10 Hz,42.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.52,log10 Hz,41.6,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.62,log10 Hz,41.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.72,log10 Hz,40.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.82,log10 Hz,40.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,5.92,log10 Hz,39.8,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.02,log10 Hz,39.3,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.12,log10 Hz,38.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.22,log10 Hz,38.2,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.32,log10 Hz,37.6,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.42,log10 Hz,37.1,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.52,log10 Hz,36.4,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.62,log10 Hz,35.7,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.72,log10 Hz,34.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,절대 임피던스,6.82,log10 Hz,33.9,ohm,벡터 좌표,
+Fig9b,120C 60 s,위상,-2,log10 Hz,-7.41,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.9,log10 Hz,-7.05,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.8,log10 Hz,-6.74,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.7,log10 Hz,-6.28,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.6,log10 Hz,-5.79,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.5,log10 Hz,-5.33,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.39,log10 Hz,-5,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.3,log10 Hz,-4.77,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.2,log10 Hz,-4.51,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-1.09,log10 Hz,-4.18,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.99,log10 Hz,-3.93,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.9,log10 Hz,-3.76,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.79,log10 Hz,-3.65,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.69,log10 Hz,-3.49,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.59,log10 Hz,-3.32,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.49,log10 Hz,-3.28,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.39,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.29,log10 Hz,-3.32,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.19,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,-0.09,log10 Hz,-3.4,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.01,log10 Hz,-3.57,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.11,log10 Hz,-3.7,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.21,log10 Hz,-3.82,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.31,log10 Hz,-3.93,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.42,log10 Hz,-4.12,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.51,log10 Hz,-4.14,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.61,log10 Hz,-4.26,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.72,log10 Hz,-4.26,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.82,log10 Hz,-4.22,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,0.91,log10 Hz,-4.22,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.02,log10 Hz,-4.08,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.12,log10 Hz,-3.93,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.22,log10 Hz,-3.74,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.32,log10 Hz,-3.63,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.42,log10 Hz,-3.4,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.52,log10 Hz,-3.28,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.62,log10 Hz,-3.17,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.72,log10 Hz,-3.11,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.82,log10 Hz,-3.05,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,1.92,log10 Hz,-3.01,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.02,log10 Hz,-3,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.12,log10 Hz,-3.03,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.22,log10 Hz,-3.17,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.32,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.42,log10 Hz,-3.51,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.52,log10 Hz,-3.8,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.63,log10 Hz,-4.12,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.72,log10 Hz,-4.52,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.82,log10 Hz,-5,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,2.93,log10 Hz,-5.61,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.03,log10 Hz,-6.19,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.12,log10 Hz,-6.82,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.23,log10 Hz,-7.51,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.33,log10 Hz,-8.17,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.43,log10 Hz,-8.79,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.53,log10 Hz,-9.26,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.63,log10 Hz,-9.63,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.73,log10 Hz,-9.84,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.83,log10 Hz,-9.91,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,3.93,log10 Hz,-9.93,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.03,log10 Hz,-9.8,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.13,log10 Hz,-9.61,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.23,log10 Hz,-9.36,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.33,log10 Hz,-9.02,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.44,log10 Hz,-8.65,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.53,log10 Hz,-8.33,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.63,log10 Hz,-7.94,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.74,log10 Hz,-7.56,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.84,log10 Hz,-7.14,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,4.93,log10 Hz,-6.74,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.04,log10 Hz,-6.34,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.14,log10 Hz,-5.94,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.24,log10 Hz,-5.46,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.34,log10 Hz,-5.04,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.44,log10 Hz,-4.64,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.54,log10 Hz,-4.22,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.64,log10 Hz,-3.76,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.74,log10 Hz,-3.24,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.84,log10 Hz,-2.69,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,5.94,log10 Hz,-2.06,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,6.04,log10 Hz,-1.35,deg,벡터 좌표,
+Fig9b,120C 60 s,위상,6.14,log10 Hz,-0.53,deg,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.99,log10 Hz,163.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.89,log10 Hz,160.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.79,log10 Hz,157.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.69,log10 Hz,155.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.59,log10 Hz,152.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.49,log10 Hz,150.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.39,log10 Hz,149,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.29,log10 Hz,147.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.19,log10 Hz,146.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-1.09,log10 Hz,144.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.99,log10 Hz,143.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.89,log10 Hz,141.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.79,log10 Hz,140.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.69,log10 Hz,139.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.59,log10 Hz,138.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.49,log10 Hz,137.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.39,log10 Hz,136.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.29,log10 Hz,136.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.19,log10 Hz,135.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,-0.09,log10 Hz,134.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.01,log10 Hz,133.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.11,log10 Hz,132.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.21,log10 Hz,131.6,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.31,log10 Hz,130.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.41,log10 Hz,129.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.51,log10 Hz,128.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.61,log10 Hz,127.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.71,log10 Hz,126,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.81,log10 Hz,124.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,0.91,log10 Hz,123.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.01,log10 Hz,122.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.11,log10 Hz,121.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.21,log10 Hz,120.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.31,log10 Hz,119.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.41,log10 Hz,118.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.51,log10 Hz,117.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.61,log10 Hz,116.6,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.71,log10 Hz,115.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.81,log10 Hz,115,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,1.92,log10 Hz,114.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.02,log10 Hz,113.6,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.11,log10 Hz,113,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.22,log10 Hz,112.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.32,log10 Hz,111.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.41,log10 Hz,110.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.52,log10 Hz,110.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.62,log10 Hz,109.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.71,log10 Hz,108.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.82,log10 Hz,107.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,2.92,log10 Hz,106.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.02,log10 Hz,104.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.12,log10 Hz,103.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.22,log10 Hz,101.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.32,log10 Hz,99.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.42,log10 Hz,96.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.52,log10 Hz,94.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.62,log10 Hz,91.6,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.72,log10 Hz,88.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.82,log10 Hz,86.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,3.92,log10 Hz,83.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.02,log10 Hz,81,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.12,log10 Hz,78.5,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.22,log10 Hz,76.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.32,log10 Hz,73.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.42,log10 Hz,71.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.52,log10 Hz,69.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.62,log10 Hz,67.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.72,log10 Hz,66.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.82,log10 Hz,64.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,4.92,log10 Hz,62.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.02,log10 Hz,60.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.12,log10 Hz,59.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.22,log10 Hz,57.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.32,log10 Hz,56.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.42,log10 Hz,54.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.52,log10 Hz,53.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.62,log10 Hz,52.4,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.72,log10 Hz,51.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.82,log10 Hz,50.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,5.92,log10 Hz,49.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.02,log10 Hz,48.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.12,log10 Hz,47,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.22,log10 Hz,45.9,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.32,log10 Hz,44.7,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.42,log10 Hz,43.8,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.52,log10 Hz,42.1,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.62,log10 Hz,40.3,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.72,log10 Hz,38.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,절대 임피던스,6.82,log10 Hz,36.2,ohm,벡터 좌표,
+Fig9b,120C 300 s,위상,-2,log10 Hz,-6.7,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.9,log10 Hz,-6.32,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.8,log10 Hz,-6.09,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.7,log10 Hz,-5.84,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.6,log10 Hz,-5.5,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.5,log10 Hz,-5.29,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.39,log10 Hz,-5.08,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.3,log10 Hz,-4.79,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.2,log10 Hz,-4.39,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-1.09,log10 Hz,-4.03,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.99,log10 Hz,-3.74,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.9,log10 Hz,-3.61,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.79,log10 Hz,-3.44,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.69,log10 Hz,-3.24,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.59,log10 Hz,-3.09,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.49,log10 Hz,-3.03,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.39,log10 Hz,-3,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.29,log10 Hz,-2.94,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.19,log10 Hz,-2.88,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,-0.09,log10 Hz,-2.88,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.01,log10 Hz,-2.94,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.11,log10 Hz,-3.01,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.21,log10 Hz,-3.01,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.31,log10 Hz,-3.11,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.42,log10 Hz,-3.22,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.51,log10 Hz,-3.24,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.61,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.72,log10 Hz,-3.36,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.82,log10 Hz,-3.36,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,0.91,log10 Hz,-3.4,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.02,log10 Hz,-3.32,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.12,log10 Hz,-3.3,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.22,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.32,log10 Hz,-3.15,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.42,log10 Hz,-3.15,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.52,log10 Hz,-3.05,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.62,log10 Hz,-2.9,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.72,log10 Hz,-2.92,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.82,log10 Hz,-2.88,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,1.92,log10 Hz,-2.88,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.02,log10 Hz,-2.9,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.12,log10 Hz,-2.94,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.22,log10 Hz,-3.03,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.32,log10 Hz,-3.22,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.42,log10 Hz,-3.45,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.52,log10 Hz,-3.68,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.63,log10 Hz,-4.01,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.72,log10 Hz,-4.47,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.82,log10 Hz,-4.98,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,2.93,log10 Hz,-5.56,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.03,log10 Hz,-6.21,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.12,log10 Hz,-6.87,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.23,log10 Hz,-7.62,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.33,log10 Hz,-8.31,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.43,log10 Hz,-9.02,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.53,log10 Hz,-9.57,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.63,log10 Hz,-10.07,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.73,log10 Hz,-10.45,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.83,log10 Hz,-10.73,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,3.93,log10 Hz,-10.95,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.03,log10 Hz,-11.04,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.13,log10 Hz,-11.06,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.23,log10 Hz,-11,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.33,log10 Hz,-11.02,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.44,log10 Hz,-10.91,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.53,log10 Hz,-10.81,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.63,log10 Hz,-10.66,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.74,log10 Hz,-10.52,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.84,log10 Hz,-10.33,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,4.93,log10 Hz,-10.2,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.04,log10 Hz,-9.93,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.14,log10 Hz,-9.7,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.24,log10 Hz,-9.47,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.34,log10 Hz,-9.09,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.44,log10 Hz,-8.94,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.54,log10 Hz,-8.48,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.64,log10 Hz,-8.16,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.74,log10 Hz,-7.77,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.84,log10 Hz,-7.37,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,5.94,log10 Hz,-6.99,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.04,log10 Hz,-6.59,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.14,log10 Hz,-6.13,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.24,log10 Hz,-5.5,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.34,log10 Hz,-4.51,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.44,log10 Hz,-3.65,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.55,log10 Hz,-2.58,deg,벡터 좌표,
+Fig9b,120C 300 s,위상,6.65,log10 Hz,-0.09,deg,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.99,log10 Hz,141.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.89,log10 Hz,138.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.79,log10 Hz,136.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.69,log10 Hz,134.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.59,log10 Hz,132.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.49,log10 Hz,130.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.39,log10 Hz,128.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.29,log10 Hz,127.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.19,log10 Hz,125.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-1.09,log10 Hz,124.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.99,log10 Hz,123.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.89,log10 Hz,121.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.79,log10 Hz,120.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.69,log10 Hz,119.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.59,log10 Hz,119,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.49,log10 Hz,117.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.39,log10 Hz,117,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.29,log10 Hz,116.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.19,log10 Hz,115.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,-0.09,log10 Hz,114.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.01,log10 Hz,113.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.11,log10 Hz,112.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.21,log10 Hz,111.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.31,log10 Hz,110.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.41,log10 Hz,109.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.51,log10 Hz,108.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.61,log10 Hz,107.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.71,log10 Hz,106.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.81,log10 Hz,104.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,0.91,log10 Hz,103.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.01,log10 Hz,102.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.11,log10 Hz,101,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.21,log10 Hz,99.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.31,log10 Hz,98.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.41,log10 Hz,97.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.51,log10 Hz,97,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.61,log10 Hz,96.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.71,log10 Hz,95.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.81,log10 Hz,94.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,1.92,log10 Hz,93.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.02,log10 Hz,93.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.11,log10 Hz,92.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.22,log10 Hz,91.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.32,log10 Hz,91.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.41,log10 Hz,90.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.52,log10 Hz,89.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.62,log10 Hz,89.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.71,log10 Hz,88.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.82,log10 Hz,87.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,2.92,log10 Hz,86.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.02,log10 Hz,84.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.12,log10 Hz,83,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.22,log10 Hz,81.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.32,log10 Hz,79,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.42,log10 Hz,76.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.52,log10 Hz,74.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.62,log10 Hz,71.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.72,log10 Hz,69.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.82,log10 Hz,66.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,3.92,log10 Hz,64.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.02,log10 Hz,61.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.12,log10 Hz,59.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.22,log10 Hz,57.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.32,log10 Hz,56,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.42,log10 Hz,54.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.52,log10 Hz,52.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.62,log10 Hz,51.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.72,log10 Hz,49.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.82,log10 Hz,48.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,4.92,log10 Hz,47.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.02,log10 Hz,46.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.12,log10 Hz,45.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.22,log10 Hz,44.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.32,log10 Hz,43.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.42,log10 Hz,42.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.52,log10 Hz,42.1,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.62,log10 Hz,41.4,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.72,log10 Hz,40.9,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.82,log10 Hz,40.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,5.92,log10 Hz,39.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.02,log10 Hz,39.3,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.12,log10 Hz,38.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.22,log10 Hz,38.2,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.32,log10 Hz,37.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.42,log10 Hz,36.7,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.52,log10 Hz,35.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.62,log10 Hz,34.8,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.72,log10 Hz,32.6,ohm,벡터 좌표,
+Fig9b,120C 1800 s,절대 임피던스,6.82,log10 Hz,29.5,ohm,벡터 좌표,
+Fig9b,120C 1800 s,위상,-2,log10 Hz,-7.45,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.9,log10 Hz,-7.14,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.8,log10 Hz,-6.84,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.7,log10 Hz,-6.57,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.6,log10 Hz,-6.05,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.5,log10 Hz,-5.56,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.39,log10 Hz,-5.17,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.3,log10 Hz,-4.98,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.2,log10 Hz,-4.7,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-1.09,log10 Hz,-4.43,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.99,log10 Hz,-4.12,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.9,log10 Hz,-3.93,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.79,log10 Hz,-3.8,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.69,log10 Hz,-3.66,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.59,log10 Hz,-3.47,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.49,log10 Hz,-3.38,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.39,log10 Hz,-3.34,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.29,log10 Hz,-3.36,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.19,log10 Hz,-3.32,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,-0.09,log10 Hz,-3.32,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.01,log10 Hz,-3.4,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.11,log10 Hz,-3.53,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.21,log10 Hz,-3.63,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.31,log10 Hz,-3.72,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.42,log10 Hz,-3.86,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.51,log10 Hz,-4.05,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.61,log10 Hz,-4.14,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.72,log10 Hz,-4.24,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.82,log10 Hz,-4.3,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,0.91,log10 Hz,-4.3,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.02,log10 Hz,-4.2,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.12,log10 Hz,-4.12,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.22,log10 Hz,-4.1,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.32,log10 Hz,-3.95,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.42,log10 Hz,-3.82,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.52,log10 Hz,-3.74,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.62,log10 Hz,-3.63,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.72,log10 Hz,-3.53,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.82,log10 Hz,-3.51,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,1.92,log10 Hz,-3.47,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.02,log10 Hz,-3.44,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.12,log10 Hz,-3.55,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.22,log10 Hz,-3.68,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.32,log10 Hz,-3.8,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.42,log10 Hz,-4.07,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.52,log10 Hz,-4.39,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.63,log10 Hz,-4.87,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.72,log10 Hz,-5.38,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.82,log10 Hz,-5.96,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,2.93,log10 Hz,-6.74,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.03,log10 Hz,-7.52,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.12,log10 Hz,-8.27,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.23,log10 Hz,-9.17,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.33,log10 Hz,-10.09,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.43,log10 Hz,-10.81,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.53,log10 Hz,-11.38,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.63,log10 Hz,-11.94,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.73,log10 Hz,-12.24,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.83,log10 Hz,-12.44,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,3.93,log10 Hz,-12.42,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.03,log10 Hz,-12.38,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.13,log10 Hz,-12.15,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.23,log10 Hz,-11.9,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.33,log10 Hz,-11.54,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.44,log10 Hz,-11.14,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.53,log10 Hz,-10.75,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.63,log10 Hz,-10.35,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.74,log10 Hz,-9.97,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.84,log10 Hz,-9.45,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,4.93,log10 Hz,-9.03,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.04,log10 Hz,-8.44,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.14,log10 Hz,-8.02,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.24,log10 Hz,-7.51,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.34,log10 Hz,-7.05,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.44,log10 Hz,-6.66,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.54,log10 Hz,-6.15,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.64,log10 Hz,-5.71,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.74,log10 Hz,-5.29,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.84,log10 Hz,-4.91,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,5.94,log10 Hz,-4.51,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.04,log10 Hz,-4.14,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.14,log10 Hz,-3.74,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.24,log10 Hz,-3.21,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.34,log10 Hz,-2.56,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.44,log10 Hz,-1.83,deg,벡터 좌표,
+Fig9b,120C 1800 s,위상,6.55,log10 Hz,-0.66,deg,벡터 좌표,
+Fig9b,120C 60 s,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,39.5,ohm,벡터 좌표에서 셈,절대값과 위상을 실수축으로 바꿔 읽음 · 38.7 -> 78.2
+Fig9b,120C 300 s,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,73.9,ohm,벡터 좌표에서 셈,절대값과 위상을 실수축으로 바꿔 읽음 · 40.3 -> 114.2
+Fig9b,120C 1800 s,첫 호 폭 (고주파 끝 - 두 호 사이 골),,,57.3,ohm,벡터 좌표에서 셈,절대값과 위상을 실수축으로 바꿔 읽음 · 35.8 -> 93.1

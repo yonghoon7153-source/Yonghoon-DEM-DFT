@@ -6882,5 +6882,12 @@
    "36._Effects_of_volume_variations_under_different_compressive_pressures_on_the_performance_and_microstructure_of_all-solid-state_batteries.pdf",
    "36._Sup_Effects_of_volume_variations_under_different_compressive_pressures_on_the_performance_and_microstructure_of_all-solid-state_batteries.pdf"
   ]
+ },
+ "hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis": {
+  "figures": 33,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "37._Effect_of_process_duration_on_electrochemical_performance_in_composite_cathodes_for_all-solid-state_Li-Ion_batteries_processed_via_warm_isostatic_pressing.pdf"
+  ]
  }
 }
