@@ -1,9 +1,9 @@
 ---
 title: b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-27
 tags: [b2o3, bo-placement, gabia, tmux-chain, relax2, stage12, band-gap, dos, results-before]
-status: 도구 · 블록 준비 (결과 전 · 2 번 후보 이완 · 12 단계 결과 0 건) — 블록 (a)–(c) 를 붙여넣으면 B 자리 2 단계 (bsite_s2) 가 끝나고 GPU 가 빌 때 사슬이 스스로 시작
+status: ⏩ 사슬 끝 (2026-12-27 10:04 · 이완 셋 · 전자구조 셋 · 누계 202.13 / 230 GPU-h) → 판독 · 회수 한 줄 (g) 을 사용자가 붙인다 · 값은 아직 안 봤다
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -19,6 +19,8 @@ evidenceScope: multi-source-primary
 비준된 두 단계를 gabia 에서 **tmux 사슬 하나**로 잇는다 — B 자리 2 단계 (tmux `bsite_s2`) 가 끝나고 GPU compute 프로세스가 0 이 되면 스스로 시작한다.
 이 문서를 쓸 때 2 번 후보 이완 · 12 단계 결과는 **0 건**이다. 드라이버 · 블록에는 에너지 · 압력 · 띠틈을 읽어 찍는 경로가 없다
 (대조 잡은 이미 본 9 단계 판정을 다시 내서 **같은지만** 본다 · 값은 안 찍는다).
+
+> ⏩ **2026-12-27**: 사슬이 끝났다. 남은 것은 맨 아래 **(g) 한 줄**뿐이다. 아래 (a)–(f) 는 기록이다.
 
 ## 0. 지금 붙여넣는 것 · 나중에 오는 것
 
@@ -249,7 +251,19 @@ W=/data/work/wt_b2o3_chain; PY=/data/apps/miniforge3/envs/uma/bin/python; R=/dat
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
 
-회수 블록 (gabia → 저장소 · push 가 마지막 줄) 은 판독 뒤에 따로 준다.
+### (g) 사슬이 끝난 뒤 한 줄 — 판독 둘 · 회수 · push (2026-12-27 · (e) 와 (f) 를 따로 붙일 필요가 없다)
+
+판독은 검사용 CPU 파이썬이라 GPU 를 안 써요 (QE 아님). 값은 화면에 안 찍어요. 맨 끝에서 GitHub 아이디와 토큰을 물어요.
+
+```bash
+set +H; M=/data/work/repo; F=/data/work/b2o3_chain_finish.py; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/b2o3_chain_finish.py > $F && echo "a120118fb64b94a2392eebdb6edbaa9e69bd10e4067e5aed66f5a91cf122eb60  $F" | sha256sum -c --quiet - && python3 -I $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (계산 결과는 그대로 있다)"
+```
+
+- 판독은 (e) (f) 와 같은 명령이다 (지문을 박은 도구 그대로). 이미 읽어 뒀으면 건너뛴다.
+- 올리는 곳 = `db/raw/b2o3_bo_relax2_es_2026_12_27/`: 계획 · 판정 · 이완 구조 · 입력 · 출력 (1 MiB 넘으면 `.gz`) · 총 DOS · 원소마다 첫 원자의 PDOS · 사슬 기록. 원자마다의 PDOS 는 gabia 에 두고 개수와 지문만 적는다 → **gabia 의 `s12_es/es/<잡>` 폴더를 지우지 않는다**.
+- 판독이 출력의 꼴 때문에 멈춰도 원본은 올린다 (이 도구들은 진짜 projwfc 출력을 처음 읽는다). 그때는 저장소에서 꼴을 보고 고친다.
+- 다시 붙여도 안전하다 — 같은 내용이 이미 있으면 올리지 않고, 다른 내용이면 덮지 않는다.
+- 시험: `python3 tools/doping/b2o3_chain_finish.py --selftest` 21/21 (Python 3.8 로도) · 검사를 하나씩 끈 스무 가지 모두 빨강.
 
 ## 6. 확인 못 한 것 · 한계
 
