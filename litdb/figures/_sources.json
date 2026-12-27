@@ -6755,5 +6755,12 @@
   "pdfs": [
    "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf"
   ]
+ },
+ "nairn2020_mpm_contact_logistic_regression_normal_separation_xpic": {
+  "figures": 84,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "20._New_material_point_method_contact_algorithms_for_improved_accuracy__large-deformation_problems__and_proper_null-space_filtering.pdf"
+  ]
  }
 }

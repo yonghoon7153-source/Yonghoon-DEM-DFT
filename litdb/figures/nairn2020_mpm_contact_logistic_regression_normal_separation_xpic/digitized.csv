@@ -1,0 +1,2992 @@
+# nairn2020_mpm_contact_logistic_regression_normal_separation_xpic · 판독 원자료 (2026-12-27 · digitized)
+# 방법: PDF 안 그리기 명령 (벡터) 의 꼭짓점을 그림 틀과 눈금으로 옮김. Fig. 6 만 PDF 안 래스터 (1296 x 956).
+# 오차: Fig. 1 +-0.003 (격자 칸) · Fig. 2B 시간 +-0.02 ms (점 간격 0.23 ms 사이는 곧은 선) · 응력 +-0.02 MPa · Fig. 5 변형 +-0.02 %p, 오차 +-0.02 %p · Fig. 7 위치 +-0.01, 압력 +-0.1 GPa
+# 되살린 확인: 직선 맞춤에서 dc 0.919 (인쇄 0.92 · GIMP) · 0.964 (0.96 · CPDI). Fig. 5 의 A 와 B 는 같은 자료라 A 만 싣는다.
+# Fig. 2B 는 그림 틀 안 (0 ~ -10 MPa) 만 싣는다.  이름: line = 닿는 면이 격자선 위 (실선) · mid = 칸 가운데 (점선)
+fig,series,x,y,note
+1B,curve_alpha_GIMP,-1.200,-0.95,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-1.150,-0.90,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-1.100,-0.85,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-1.050,-0.80,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-1.000,-0.75,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.950,-0.70,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.900,-0.65,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.850,-0.60,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.800,-0.55,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.750,-0.50,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.704,-0.45,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.664,-0.40,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.627,-0.35,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.591,-0.30,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.556,-0.25,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.520,-0.20,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.485,-0.15,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.449,-0.10,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.412,-0.05,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.375,0.00,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.339,0.05,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.306,0.10,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.274,0.15,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.245,0.20,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.217,0.25,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.192,0.30,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.168,0.35,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.146,0.40,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.126,0.45,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.107,0.50,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.090,0.55,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.074,0.60,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.059,0.65,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.045,0.70,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.032,0.75,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.021,0.80,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.013,0.85,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.006,0.90,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_alpha_GIMP,-0.002,0.95,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.002,-0.95,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.006,-0.90,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.013,-0.85,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.021,-0.80,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.032,-0.75,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.045,-0.70,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.059,-0.65,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.074,-0.60,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.090,-0.55,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.107,-0.50,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.126,-0.45,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.146,-0.40,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.168,-0.35,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.192,-0.30,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.217,-0.25,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.245,-0.20,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.274,-0.15,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.306,-0.10,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.339,-0.05,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.375,0.00,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.412,0.05,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.449,0.10,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.485,0.15,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.520,0.20,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.556,0.25,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.591,0.30,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.627,0.35,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.664,0.40,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.704,0.45,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.750,0.50,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.800,0.55,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.850,0.60,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.900,0.65,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,0.950,0.70,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,1.000,0.75,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,1.050,0.80,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,1.100,0.85,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,1.150,0.90,x=모은 위치 y=겉면 거리 (칸)
+1B,curve_beta_GIMP,1.200,0.95,x=모은 위치 y=겉면 거리 (칸)
+1B,line_alpha_GIMP,1.495,0.687,x=기울기 a y=절편 b
+1B,line_beta_GIMP,1.495,-0.687,x=기울기 a y=절편 b
+1B,line_alpha_CPDI,1.535,0.74,x=기울기 a y=절편 b
+1B,line_beta_CPDI,1.535,-0.74,x=기울기 a y=절편 b
+2B,theoretical_contact_time,21.21,,ms
+2B,dv_line,0.001,-0.016,ms ; MPa
+2B,dv_line,0.227,0.065,ms ; MPa
+2B,dv_line,0.453,0.208,ms ; MPa
+2B,dv_line,0.680,0.256,ms ; MPa
+2B,dv_line,0.906,0.318,ms ; MPa
+2B,dv_line,1.132,0.385,ms ; MPa
+2B,dv_line,1.358,0.347,ms ; MPa
+2B,dv_line,1.585,0.299,ms ; MPa
+2B,dv_line,1.811,0.222,ms ; MPa
+2B,dv_line,2.037,0.081,ms ; MPa
+2B,dv_line,2.263,-0.045,ms ; MPa
+2B,dv_line,2.490,-0.148,ms ; MPa
+2B,dv_line,2.716,-0.224,ms ; MPa
+2B,dv_line,2.942,-0.239,ms ; MPa
+2B,dv_line,3.168,-0.187,ms ; MPa
+2B,dv_line,3.395,-0.095,ms ; MPa
+2B,dv_line,3.622,-0.036,ms ; MPa
+2B,dv_line,3.847,-0.079,ms ; MPa
+2B,dv_line,4.073,-0.134,ms ; MPa
+2B,dv_line,4.300,-0.167,ms ; MPa
+2B,dv_line,4.527,-0.184,ms ; MPa
+2B,dv_line,4.752,-0.203,ms ; MPa
+2B,dv_line,4.979,-0.199,ms ; MPa
+2B,dv_line,5.205,-0.183,ms ; MPa
+2B,dv_line,5.432,-0.173,ms ; MPa
+2B,dv_line,5.657,-0.147,ms ; MPa
+2B,dv_line,5.884,-0.113,ms ; MPa
+2B,dv_line,6.110,-0.092,ms ; MPa
+2B,dv_line,6.337,-0.046,ms ; MPa
+2B,dv_line,6.562,-0.029,ms ; MPa
+2B,dv_line,6.789,0.006,ms ; MPa
+2B,dv_line,7.015,0.036,ms ; MPa
+2B,dv_line,7.242,0.057,ms ; MPa
+2B,dv_line,7.467,0.043,ms ; MPa
+2B,dv_line,7.694,-0.066,ms ; MPa
+2B,dv_line,7.920,-0.278,ms ; MPa
+2B,dv_line,8.147,-0.675,ms ; MPa
+2B,dv_line,8.372,-1.285,ms ; MPa
+2B,dv_line,8.599,-2.121,ms ; MPa
+2B,dv_line,8.825,-3.223,ms ; MPa
+2B,dv_line,9.052,-4.587,ms ; MPa
+2B,dv_line,9.279,-6.097,ms ; MPa
+2B,dv_line,9.504,-7.580,ms ; MPa
+2B,dv_line,9.730,-9.074,ms ; MPa
+2B,dv_line,9.957,-10.779,ms ; MPa
+2B,dv_line,10.184,-12.758,ms ; MPa
+2B,dv_mid,0.001,-0.016,ms ; MPa
+2B,dv_mid,0.226,0.192,ms ; MPa
+2B,dv_mid,0.453,0.321,ms ; MPa
+2B,dv_mid,0.680,0.173,ms ; MPa
+2B,dv_mid,0.906,-0.197,ms ; MPa
+2B,dv_mid,1.132,-0.750,ms ; MPa
+2B,dv_mid,1.358,-1.533,ms ; MPa
+2B,dv_mid,1.585,-2.544,ms ; MPa
+2B,dv_mid,1.811,-3.769,ms ; MPa
+2B,dv_mid,2.037,-5.210,ms ; MPa
+2B,dv_mid,2.263,-6.769,ms ; MPa
+2B,dv_mid,2.490,-8.395,ms ; MPa
+2B,dv_mid,2.716,-10.150,ms ; MPa
+2B,dv_mid,2.942,-12.023,ms ; MPa
+2B,CP0.92_line,0.001,-0.017,ms ; MPa
+2B,CP0.92_line,0.226,0.064,ms ; MPa
+2B,CP0.92_line,0.453,0.208,ms ; MPa
+2B,CP0.92_line,0.680,0.256,ms ; MPa
+2B,CP0.92_line,0.906,0.318,ms ; MPa
+2B,CP0.92_line,1.132,0.385,ms ; MPa
+2B,CP0.92_line,1.358,0.347,ms ; MPa
+2B,CP0.92_line,1.585,0.299,ms ; MPa
+2B,CP0.92_line,1.811,0.222,ms ; MPa
+2B,CP0.92_line,2.037,0.081,ms ; MPa
+2B,CP0.92_line,2.263,-0.045,ms ; MPa
+2B,CP0.92_line,2.490,-0.148,ms ; MPa
+2B,CP0.92_line,2.716,-0.225,ms ; MPa
+2B,CP0.92_line,2.942,-0.239,ms ; MPa
+2B,CP0.92_line,3.168,-0.187,ms ; MPa
+2B,CP0.92_line,3.395,-0.095,ms ; MPa
+2B,CP0.92_line,3.621,-0.037,ms ; MPa
+2B,CP0.92_line,3.847,-0.079,ms ; MPa
+2B,CP0.92_line,4.073,-0.134,ms ; MPa
+2B,CP0.92_line,4.300,-0.167,ms ; MPa
+2B,CP0.92_line,4.526,-0.184,ms ; MPa
+2B,CP0.92_line,4.752,-0.203,ms ; MPa
+2B,CP0.92_line,4.978,-0.199,ms ; MPa
+2B,CP0.92_line,5.205,-0.183,ms ; MPa
+2B,CP0.92_line,5.432,-0.173,ms ; MPa
+2B,CP0.92_line,5.657,-0.147,ms ; MPa
+2B,CP0.92_line,5.884,-0.113,ms ; MPa
+2B,CP0.92_line,6.110,-0.092,ms ; MPa
+2B,CP0.92_line,6.337,-0.046,ms ; MPa
+2B,CP0.92_line,6.562,-0.029,ms ; MPa
+2B,CP0.92_line,6.788,0.006,ms ; MPa
+2B,CP0.92_line,7.015,0.036,ms ; MPa
+2B,CP0.92_line,7.242,0.061,ms ; MPa
+2B,CP0.92_line,7.467,0.084,ms ; MPa
+2B,CP0.92_line,7.693,0.092,ms ; MPa
+2B,CP0.92_line,7.920,0.122,ms ; MPa
+2B,CP0.92_line,8.147,0.127,ms ; MPa
+2B,CP0.92_line,8.372,0.128,ms ; MPa
+2B,CP0.92_line,8.599,0.146,ms ; MPa
+2B,CP0.92_line,8.825,0.150,ms ; MPa
+2B,CP0.92_line,9.052,0.145,ms ; MPa
+2B,CP0.92_line,9.278,0.148,ms ; MPa
+2B,CP0.92_line,9.504,0.148,ms ; MPa
+2B,CP0.92_line,9.730,0.147,ms ; MPa
+2B,CP0.92_line,9.957,0.139,ms ; MPa
+2B,CP0.92_line,10.184,0.131,ms ; MPa
+2B,CP0.92_line,10.409,0.118,ms ; MPa
+2B,CP0.92_line,10.635,0.109,ms ; MPa
+2B,CP0.92_line,10.862,0.098,ms ; MPa
+2B,CP0.92_line,11.088,0.083,ms ; MPa
+2B,CP0.92_line,11.314,0.060,ms ; MPa
+2B,CP0.92_line,11.541,0.040,ms ; MPa
+2B,CP0.92_line,11.767,0.020,ms ; MPa
+2B,CP0.92_line,11.993,-0.002,ms ; MPa
+2B,CP0.92_line,12.219,-0.031,ms ; MPa
+2B,CP0.92_line,12.445,-0.054,ms ; MPa
+2B,CP0.92_line,12.672,-0.078,ms ; MPa
+2B,CP0.92_line,12.899,-0.100,ms ; MPa
+2B,CP0.92_line,13.124,-0.123,ms ; MPa
+2B,CP0.92_line,13.351,-0.139,ms ; MPa
+2B,CP0.92_line,13.577,-0.150,ms ; MPa
+2B,CP0.92_line,13.804,-0.155,ms ; MPa
+2B,CP0.92_line,14.029,-0.155,ms ; MPa
+2B,CP0.92_line,14.256,-0.146,ms ; MPa
+2B,CP0.92_line,14.482,-0.130,ms ; MPa
+2B,CP0.92_line,14.709,-0.105,ms ; MPa
+2B,CP0.92_line,14.934,-0.069,ms ; MPa
+2B,CP0.92_line,15.161,-0.030,ms ; MPa
+2B,CP0.92_line,15.387,0.012,ms ; MPa
+2B,CP0.92_line,15.614,0.051,ms ; MPa
+2B,CP0.92_line,15.839,0.085,ms ; MPa
+2B,CP0.92_line,16.066,0.102,ms ; MPa
+2B,CP0.92_line,16.292,0.102,ms ; MPa
+2B,CP0.92_line,16.519,0.084,ms ; MPa
+2B,CP0.92_line,16.744,0.049,ms ; MPa
+2B,CP0.92_line,16.971,0.007,ms ; MPa
+2B,CP0.92_line,17.197,-0.166,ms ; MPa
+2B,CP0.92_line,17.424,-0.830,ms ; MPa
+2B,CP0.92_line,17.651,-1.551,ms ; MPa
+2B,CP0.92_line,17.876,-2.280,ms ; MPa
+2B,CP0.92_line,18.102,-3.413,ms ; MPa
+2B,CP0.92_line,18.329,-5.594,ms ; MPa
+2B,CP0.92_line,18.556,-7.762,ms ; MPa
+2B,CP0.92_line,18.781,-9.988,ms ; MPa
+2B,CP0.92_line,19.008,-12.358,ms ; MPa
+2B,CP0.8_line,0.001,-0.016,ms ; MPa
+2B,CP0.8_line,0.226,0.064,ms ; MPa
+2B,CP0.8_line,0.453,0.208,ms ; MPa
+2B,CP0.8_line,0.680,0.256,ms ; MPa
+2B,CP0.8_line,0.906,0.318,ms ; MPa
+2B,CP0.8_line,1.132,0.385,ms ; MPa
+2B,CP0.8_line,1.358,0.347,ms ; MPa
+2B,CP0.8_line,1.585,0.299,ms ; MPa
+2B,CP0.8_line,1.811,0.222,ms ; MPa
+2B,CP0.8_line,2.037,0.081,ms ; MPa
+2B,CP0.8_line,2.263,-0.045,ms ; MPa
+2B,CP0.8_line,2.490,-0.148,ms ; MPa
+2B,CP0.8_line,2.716,-0.224,ms ; MPa
+2B,CP0.8_line,2.942,-0.239,ms ; MPa
+2B,CP0.8_line,3.168,-0.187,ms ; MPa
+2B,CP0.8_line,3.395,-0.095,ms ; MPa
+2B,CP0.8_line,3.621,-0.036,ms ; MPa
+2B,CP0.8_line,3.847,-0.079,ms ; MPa
+2B,CP0.8_line,4.073,-0.134,ms ; MPa
+2B,CP0.8_line,4.300,-0.167,ms ; MPa
+2B,CP0.8_line,4.527,-0.184,ms ; MPa
+2B,CP0.8_line,4.752,-0.203,ms ; MPa
+2B,CP0.8_line,4.978,-0.199,ms ; MPa
+2B,CP0.8_line,5.205,-0.183,ms ; MPa
+2B,CP0.8_line,5.432,-0.173,ms ; MPa
+2B,CP0.8_line,5.657,-0.147,ms ; MPa
+2B,CP0.8_line,5.884,-0.113,ms ; MPa
+2B,CP0.8_line,6.110,-0.092,ms ; MPa
+2B,CP0.8_line,6.337,-0.046,ms ; MPa
+2B,CP0.8_line,6.562,-0.029,ms ; MPa
+2B,CP0.8_line,6.789,0.006,ms ; MPa
+2B,CP0.8_line,7.015,0.036,ms ; MPa
+2B,CP0.8_line,7.242,0.061,ms ; MPa
+2B,CP0.8_line,7.467,0.084,ms ; MPa
+2B,CP0.8_line,7.694,0.092,ms ; MPa
+2B,CP0.8_line,7.920,0.122,ms ; MPa
+2B,CP0.8_line,8.147,0.127,ms ; MPa
+2B,CP0.8_line,8.372,0.128,ms ; MPa
+2B,CP0.8_line,8.599,0.146,ms ; MPa
+2B,CP0.8_line,8.825,0.150,ms ; MPa
+2B,CP0.8_line,9.052,0.146,ms ; MPa
+2B,CP0.8_line,9.278,0.148,ms ; MPa
+2B,CP0.8_line,9.504,0.149,ms ; MPa
+2B,CP0.8_line,9.731,0.147,ms ; MPa
+2B,CP0.8_line,9.957,0.139,ms ; MPa
+2B,CP0.8_line,10.183,0.131,ms ; MPa
+2B,CP0.8_line,10.409,0.118,ms ; MPa
+2B,CP0.8_line,10.635,0.109,ms ; MPa
+2B,CP0.8_line,10.862,0.098,ms ; MPa
+2B,CP0.8_line,11.089,0.083,ms ; MPa
+2B,CP0.8_line,11.314,0.060,ms ; MPa
+2B,CP0.8_line,11.541,0.041,ms ; MPa
+2B,CP0.8_line,11.767,0.020,ms ; MPa
+2B,CP0.8_line,11.994,-0.002,ms ; MPa
+2B,CP0.8_line,12.219,-0.031,ms ; MPa
+2B,CP0.8_line,12.445,-0.054,ms ; MPa
+2B,CP0.8_line,12.672,-0.078,ms ; MPa
+2B,CP0.8_line,12.899,-0.100,ms ; MPa
+2B,CP0.8_line,13.124,-0.123,ms ; MPa
+2B,CP0.8_line,13.351,-0.139,ms ; MPa
+2B,CP0.8_line,13.577,-0.150,ms ; MPa
+2B,CP0.8_line,13.804,-0.155,ms ; MPa
+2B,CP0.8_line,14.029,-0.155,ms ; MPa
+2B,CP0.8_line,14.256,-0.146,ms ; MPa
+2B,CP0.8_line,14.482,-0.130,ms ; MPa
+2B,CP0.8_line,14.709,-0.105,ms ; MPa
+2B,CP0.8_line,14.934,-0.069,ms ; MPa
+2B,CP0.8_line,15.161,-0.030,ms ; MPa
+2B,CP0.8_line,15.387,0.012,ms ; MPa
+2B,CP0.8_line,15.614,0.051,ms ; MPa
+2B,CP0.8_line,15.839,0.085,ms ; MPa
+2B,CP0.8_line,16.066,0.102,ms ; MPa
+2B,CP0.8_line,16.292,0.102,ms ; MPa
+2B,CP0.8_line,16.519,0.084,ms ; MPa
+2B,CP0.8_line,16.744,0.049,ms ; MPa
+2B,CP0.8_line,16.971,0.007,ms ; MPa
+2B,CP0.8_line,17.198,-0.032,ms ; MPa
+2B,CP0.8_line,17.424,-0.060,ms ; MPa
+2B,CP0.8_line,17.651,-0.067,ms ; MPa
+2B,CP0.8_line,17.876,-0.066,ms ; MPa
+2B,CP0.8_line,18.102,-0.058,ms ; MPa
+2B,CP0.8_line,18.329,-0.047,ms ; MPa
+2B,CP0.8_line,18.556,-0.032,ms ; MPa
+2B,CP0.8_line,18.781,-0.017,ms ; MPa
+2B,CP0.8_line,19.008,0.000,ms ; MPa
+2B,CP0.8_line,19.234,0.015,ms ; MPa
+2B,CP0.8_line,19.461,0.029,ms ; MPa
+2B,CP0.8_line,19.686,0.042,ms ; MPa
+2B,CP0.8_line,19.913,0.051,ms ; MPa
+2B,CP0.8_line,20.139,0.059,ms ; MPa
+2B,CP0.8_line,20.366,-1.219,ms ; MPa
+2B,CP0.8_line,20.591,-3.708,ms ; MPa
+2B,CP0.8_line,20.818,-6.166,ms ; MPa
+2B,CP0.8_line,21.044,-8.710,ms ; MPa
+2B,CP0.8_line,21.271,-11.171,ms ; MPa
+2B,DF_line,0.001,-0.017,ms ; MPa
+2B,DF_line,0.227,0.064,ms ; MPa
+2B,DF_line,0.453,0.208,ms ; MPa
+2B,DF_line,0.680,0.256,ms ; MPa
+2B,DF_line,0.906,0.318,ms ; MPa
+2B,DF_line,1.132,0.385,ms ; MPa
+2B,DF_line,1.358,0.347,ms ; MPa
+2B,DF_line,1.585,0.299,ms ; MPa
+2B,DF_line,1.811,0.222,ms ; MPa
+2B,DF_line,2.037,0.081,ms ; MPa
+2B,DF_line,2.263,-0.045,ms ; MPa
+2B,DF_line,2.490,-0.148,ms ; MPa
+2B,DF_line,2.716,-0.225,ms ; MPa
+2B,DF_line,2.942,-0.239,ms ; MPa
+2B,DF_line,3.168,-0.187,ms ; MPa
+2B,DF_line,3.395,-0.095,ms ; MPa
+2B,DF_line,3.621,-0.037,ms ; MPa
+2B,DF_line,3.847,-0.079,ms ; MPa
+2B,DF_line,4.073,-0.134,ms ; MPa
+2B,DF_line,4.300,-0.167,ms ; MPa
+2B,DF_line,4.526,-0.184,ms ; MPa
+2B,DF_line,4.752,-0.203,ms ; MPa
+2B,DF_line,4.978,-0.199,ms ; MPa
+2B,DF_line,5.205,-0.183,ms ; MPa
+2B,DF_line,5.432,-0.173,ms ; MPa
+2B,DF_line,5.657,-0.147,ms ; MPa
+2B,DF_line,5.883,-0.113,ms ; MPa
+2B,DF_line,6.110,-0.092,ms ; MPa
+2B,DF_line,6.337,-0.046,ms ; MPa
+2B,DF_line,6.562,-0.029,ms ; MPa
+2B,DF_line,6.788,0.006,ms ; MPa
+2B,DF_line,7.015,0.036,ms ; MPa
+2B,DF_line,7.242,0.061,ms ; MPa
+2B,DF_line,7.467,0.083,ms ; MPa
+2B,DF_line,7.694,0.092,ms ; MPa
+2B,DF_line,7.920,0.122,ms ; MPa
+2B,DF_line,8.147,0.127,ms ; MPa
+2B,DF_line,8.372,0.128,ms ; MPa
+2B,DF_line,8.599,0.146,ms ; MPa
+2B,DF_line,8.825,0.150,ms ; MPa
+2B,DF_line,9.052,0.146,ms ; MPa
+2B,DF_line,9.278,0.148,ms ; MPa
+2B,DF_line,9.504,0.149,ms ; MPa
+2B,DF_line,9.730,0.147,ms ; MPa
+2B,DF_line,9.957,0.139,ms ; MPa
+2B,DF_line,10.183,0.131,ms ; MPa
+2B,DF_line,10.409,0.118,ms ; MPa
+2B,DF_line,10.635,0.109,ms ; MPa
+2B,DF_line,10.862,0.098,ms ; MPa
+2B,DF_line,11.088,0.083,ms ; MPa
+2B,DF_line,11.314,0.060,ms ; MPa
+2B,DF_line,11.540,0.041,ms ; MPa
+2B,DF_line,11.767,0.020,ms ; MPa
+2B,DF_line,11.994,-0.002,ms ; MPa
+2B,DF_line,12.219,-0.031,ms ; MPa
+2B,DF_line,12.445,-0.054,ms ; MPa
+2B,DF_line,12.672,-0.078,ms ; MPa
+2B,DF_line,12.899,-0.100,ms ; MPa
+2B,DF_line,13.124,-0.123,ms ; MPa
+2B,DF_line,13.351,-0.139,ms ; MPa
+2B,DF_line,13.577,-0.150,ms ; MPa
+2B,DF_line,13.804,-0.155,ms ; MPa
+2B,DF_line,14.029,-0.155,ms ; MPa
+2B,DF_line,14.256,-0.146,ms ; MPa
+2B,DF_line,14.482,-0.130,ms ; MPa
+2B,DF_line,14.709,-0.105,ms ; MPa
+2B,DF_line,14.934,-0.069,ms ; MPa
+2B,DF_line,15.161,-0.030,ms ; MPa
+2B,DF_line,15.387,0.012,ms ; MPa
+2B,DF_line,15.614,0.051,ms ; MPa
+2B,DF_line,15.839,0.085,ms ; MPa
+2B,DF_line,16.066,0.102,ms ; MPa
+2B,DF_line,16.292,0.102,ms ; MPa
+2B,DF_line,16.519,0.084,ms ; MPa
+2B,DF_line,16.744,0.049,ms ; MPa
+2B,DF_line,16.971,0.007,ms ; MPa
+2B,DF_line,17.197,-0.032,ms ; MPa
+2B,DF_line,17.424,-0.060,ms ; MPa
+2B,DF_line,17.650,-0.067,ms ; MPa
+2B,DF_line,17.876,-0.067,ms ; MPa
+2B,DF_line,18.102,-0.059,ms ; MPa
+2B,DF_line,18.329,-0.047,ms ; MPa
+2B,DF_line,18.555,-0.032,ms ; MPa
+2B,DF_line,18.781,-0.018,ms ; MPa
+2B,DF_line,19.008,-0.000,ms ; MPa
+2B,DF_line,19.234,0.015,ms ; MPa
+2B,DF_line,19.461,0.029,ms ; MPa
+2B,DF_line,19.686,0.042,ms ; MPa
+2B,DF_line,19.912,0.050,ms ; MPa
+2B,DF_line,20.139,0.059,ms ; MPa
+2B,DF_line,20.366,0.066,ms ; MPa
+2B,DF_line,20.591,0.066,ms ; MPa
+2B,DF_line,20.818,0.072,ms ; MPa
+2B,DF_line,21.044,0.068,ms ; MPa
+2B,DF_line,21.271,-2.049,ms ; MPa
+2B,DF_line,21.496,-4.566,ms ; MPa
+2B,DF_line,21.723,-7.009,ms ; MPa
+2B,DF_line,21.949,-9.560,ms ; MPa
+2B,DF_line,22.176,-12.033,ms ; MPa
+2B,DF_mid,0.001,-0.016,ms ; MPa
+2B,DF_mid,0.226,0.199,ms ; MPa
+2B,DF_mid,0.453,0.403,ms ; MPa
+2B,DF_mid,0.680,0.429,ms ; MPa
+2B,DF_mid,0.906,0.317,ms ; MPa
+2B,DF_mid,1.132,0.103,ms ; MPa
+2B,DF_mid,1.358,-0.157,ms ; MPa
+2B,DF_mid,1.585,-0.344,ms ; MPa
+2B,DF_mid,1.812,-0.356,ms ; MPa
+2B,DF_mid,2.037,-0.212,ms ; MPa
+2B,DF_mid,2.263,0.015,ms ; MPa
+2B,DF_mid,2.490,0.224,ms ; MPa
+2B,DF_mid,2.716,0.299,ms ; MPa
+2B,DF_mid,2.942,0.196,ms ; MPa
+2B,DF_mid,3.168,-0.009,ms ; MPa
+2B,DF_mid,3.395,-0.186,ms ; MPa
+2B,DF_mid,3.621,-0.217,ms ; MPa
+2B,DF_mid,3.847,-0.237,ms ; MPa
+2B,DF_mid,4.074,-0.236,ms ; MPa
+2B,DF_mid,4.300,-0.238,ms ; MPa
+2B,DF_mid,4.527,-0.238,ms ; MPa
+2B,DF_mid,4.752,-0.229,ms ; MPa
+2B,DF_mid,4.978,-0.219,ms ; MPa
+2B,DF_mid,5.205,-0.211,ms ; MPa
+2B,DF_mid,5.432,-0.196,ms ; MPa
+2B,DF_mid,5.657,-0.164,ms ; MPa
+2B,DF_mid,5.884,-0.129,ms ; MPa
+2B,DF_mid,6.110,-0.086,ms ; MPa
+2B,DF_mid,6.337,-0.046,ms ; MPa
+2B,DF_mid,6.562,0.003,ms ; MPa
+2B,DF_mid,6.789,0.056,ms ; MPa
+2B,DF_mid,7.015,0.117,ms ; MPa
+2B,DF_mid,7.242,0.161,ms ; MPa
+2B,DF_mid,7.467,0.205,ms ; MPa
+2B,DF_mid,7.694,0.241,ms ; MPa
+2B,DF_mid,7.920,0.269,ms ; MPa
+2B,DF_mid,8.147,0.278,ms ; MPa
+2B,DF_mid,8.372,0.259,ms ; MPa
+2B,DF_mid,8.599,0.218,ms ; MPa
+2B,DF_mid,8.825,0.158,ms ; MPa
+2B,DF_mid,9.052,0.084,ms ; MPa
+2B,DF_mid,9.278,0.001,ms ; MPa
+2B,DF_mid,9.504,-0.091,ms ; MPa
+2B,DF_mid,9.731,-0.166,ms ; MPa
+2B,DF_mid,9.957,-0.222,ms ; MPa
+2B,DF_mid,10.184,-0.251,ms ; MPa
+2B,DF_mid,10.409,-0.245,ms ; MPa
+2B,DF_mid,10.636,-0.202,ms ; MPa
+2B,DF_mid,10.862,-0.129,ms ; MPa
+2B,DF_mid,11.089,-0.035,ms ; MPa
+2B,DF_mid,11.314,0.071,ms ; MPa
+2B,DF_mid,11.541,0.159,ms ; MPa
+2B,DF_mid,11.767,0.217,ms ; MPa
+2B,DF_mid,11.994,0.235,ms ; MPa
+2B,DF_mid,12.219,0.205,ms ; MPa
+2B,DF_mid,12.446,0.133,ms ; MPa
+2B,DF_mid,12.672,0.035,ms ; MPa
+2B,DF_mid,12.899,-0.069,ms ; MPa
+2B,DF_mid,13.124,-0.160,ms ; MPa
+2B,DF_mid,13.351,-0.206,ms ; MPa
+2B,DF_mid,13.577,-0.201,ms ; MPa
+2B,DF_mid,13.804,-0.146,ms ; MPa
+2B,DF_mid,14.029,-0.049,ms ; MPa
+2B,DF_mid,14.256,0.053,ms ; MPa
+2B,DF_mid,14.482,0.139,ms ; MPa
+2B,DF_mid,14.709,0.181,ms ; MPa
+2B,DF_mid,14.934,0.161,ms ; MPa
+2B,DF_mid,15.161,0.085,ms ; MPa
+2B,DF_mid,15.387,-0.022,ms ; MPa
+2B,DF_mid,15.614,-0.119,ms ; MPa
+2B,DF_mid,15.839,-0.169,ms ; MPa
+2B,DF_mid,16.066,-0.151,ms ; MPa
+2B,DF_mid,16.293,-0.082,ms ; MPa
+2B,DF_mid,16.519,-0.003,ms ; MPa
+2B,DF_mid,16.745,0.040,ms ; MPa
+2B,DF_mid,16.971,-0.003,ms ; MPa
+2B,DF_mid,17.198,-0.398,ms ; MPa
+2B,DF_mid,17.424,-0.773,ms ; MPa
+2B,DF_mid,17.651,-1.105,ms ; MPa
+2B,DF_mid,17.876,-1.394,ms ; MPa
+2B,DF_mid,18.103,-1.667,ms ; MPa
+2B,DF_mid,18.329,-1.923,ms ; MPa
+2B,DF_mid,18.556,-2.156,ms ; MPa
+2B,DF_mid,18.781,-2.376,ms ; MPa
+2B,DF_mid,19.008,-2.589,ms ; MPa
+2B,DF_mid,19.234,-2.806,ms ; MPa
+2B,DF_mid,19.461,-3.035,ms ; MPa
+2B,DF_mid,19.686,-3.275,ms ; MPa
+2B,DF_mid,19.913,-3.520,ms ; MPa
+2B,DF_mid,20.139,-3.769,ms ; MPa
+2B,DF_mid,20.366,-4.020,ms ; MPa
+2B,DF_mid,20.591,-4.271,ms ; MPa
+2B,DF_mid,20.818,-4.521,ms ; MPa
+2B,DF_mid,21.045,-5.453,ms ; MPa
+2B,DF_mid,21.271,-7.259,ms ; MPa
+2B,DF_mid,21.496,-9.423,ms ; MPa
+2B,DF_mid,21.723,-11.497,ms ; MPa
+2B,LR_line,0.001,-0.016,ms ; MPa
+2B,LR_line,0.227,0.065,ms ; MPa
+2B,LR_line,0.453,0.208,ms ; MPa
+2B,LR_line,0.680,0.256,ms ; MPa
+2B,LR_line,0.906,0.318,ms ; MPa
+2B,LR_line,1.132,0.385,ms ; MPa
+2B,LR_line,1.358,0.347,ms ; MPa
+2B,LR_line,1.585,0.299,ms ; MPa
+2B,LR_line,1.812,0.222,ms ; MPa
+2B,LR_line,2.037,0.081,ms ; MPa
+2B,LR_line,2.263,-0.045,ms ; MPa
+2B,LR_line,2.490,-0.148,ms ; MPa
+2B,LR_line,2.716,-0.224,ms ; MPa
+2B,LR_line,2.942,-0.239,ms ; MPa
+2B,LR_line,3.168,-0.187,ms ; MPa
+2B,LR_line,3.395,-0.095,ms ; MPa
+2B,LR_line,3.621,-0.036,ms ; MPa
+2B,LR_line,3.847,-0.079,ms ; MPa
+2B,LR_line,4.073,-0.134,ms ; MPa
+2B,LR_line,4.300,-0.167,ms ; MPa
+2B,LR_line,4.527,-0.184,ms ; MPa
+2B,LR_line,4.752,-0.203,ms ; MPa
+2B,LR_line,4.978,-0.199,ms ; MPa
+2B,LR_line,5.205,-0.183,ms ; MPa
+2B,LR_line,5.432,-0.173,ms ; MPa
+2B,LR_line,5.657,-0.147,ms ; MPa
+2B,LR_line,5.884,-0.113,ms ; MPa
+2B,LR_line,6.110,-0.092,ms ; MPa
+2B,LR_line,6.337,-0.046,ms ; MPa
+2B,LR_line,6.562,-0.029,ms ; MPa
+2B,LR_line,6.789,0.006,ms ; MPa
+2B,LR_line,7.015,0.036,ms ; MPa
+2B,LR_line,7.242,0.061,ms ; MPa
+2B,LR_line,7.467,0.084,ms ; MPa
+2B,LR_line,7.694,0.092,ms ; MPa
+2B,LR_line,7.920,0.122,ms ; MPa
+2B,LR_line,8.147,0.127,ms ; MPa
+2B,LR_line,8.372,0.128,ms ; MPa
+2B,LR_line,8.599,0.146,ms ; MPa
+2B,LR_line,8.825,0.150,ms ; MPa
+2B,LR_line,9.052,0.146,ms ; MPa
+2B,LR_line,9.278,0.148,ms ; MPa
+2B,LR_line,9.504,0.149,ms ; MPa
+2B,LR_line,9.731,0.147,ms ; MPa
+2B,LR_line,9.957,0.139,ms ; MPa
+2B,LR_line,10.183,0.131,ms ; MPa
+2B,LR_line,10.409,0.118,ms ; MPa
+2B,LR_line,10.636,0.109,ms ; MPa
+2B,LR_line,10.862,0.098,ms ; MPa
+2B,LR_line,11.089,0.083,ms ; MPa
+2B,LR_line,11.314,0.060,ms ; MPa
+2B,LR_line,11.541,0.041,ms ; MPa
+2B,LR_line,11.767,0.020,ms ; MPa
+2B,LR_line,11.994,-0.002,ms ; MPa
+2B,LR_line,12.219,-0.031,ms ; MPa
+2B,LR_line,12.445,-0.054,ms ; MPa
+2B,LR_line,12.672,-0.078,ms ; MPa
+2B,LR_line,12.899,-0.100,ms ; MPa
+2B,LR_line,13.124,-0.123,ms ; MPa
+2B,LR_line,13.351,-0.139,ms ; MPa
+2B,LR_line,13.577,-0.150,ms ; MPa
+2B,LR_line,13.804,-0.155,ms ; MPa
+2B,LR_line,14.029,-0.154,ms ; MPa
+2B,LR_line,14.256,-0.146,ms ; MPa
+2B,LR_line,14.482,-0.130,ms ; MPa
+2B,LR_line,14.709,-0.105,ms ; MPa
+2B,LR_line,14.934,-0.069,ms ; MPa
+2B,LR_line,15.161,-0.030,ms ; MPa
+2B,LR_line,15.387,0.012,ms ; MPa
+2B,LR_line,15.614,0.051,ms ; MPa
+2B,LR_line,15.839,0.085,ms ; MPa
+2B,LR_line,16.066,0.102,ms ; MPa
+2B,LR_line,16.293,0.102,ms ; MPa
+2B,LR_line,16.519,0.084,ms ; MPa
+2B,LR_line,16.745,0.049,ms ; MPa
+2B,LR_line,16.971,0.007,ms ; MPa
+2B,LR_line,17.198,-0.032,ms ; MPa
+2B,LR_line,17.424,-0.059,ms ; MPa
+2B,LR_line,17.651,-0.067,ms ; MPa
+2B,LR_line,17.876,-0.066,ms ; MPa
+2B,LR_line,18.103,-0.058,ms ; MPa
+2B,LR_line,18.329,-0.046,ms ; MPa
+2B,LR_line,18.556,-0.031,ms ; MPa
+2B,LR_line,18.781,-0.017,ms ; MPa
+2B,LR_line,19.008,0.000,ms ; MPa
+2B,LR_line,19.234,0.015,ms ; MPa
+2B,LR_line,19.461,0.029,ms ; MPa
+2B,LR_line,19.686,0.042,ms ; MPa
+2B,LR_line,19.913,0.051,ms ; MPa
+2B,LR_line,20.139,0.059,ms ; MPa
+2B,LR_line,20.366,0.066,ms ; MPa
+2B,LR_line,20.591,0.066,ms ; MPa
+2B,LR_line,20.818,0.072,ms ; MPa
+2B,LR_line,21.044,0.063,ms ; MPa
+2B,LR_line,21.271,-0.715,ms ; MPa
+2B,LR_line,21.496,-3.097,ms ; MPa
+2B,LR_line,21.723,-5.707,ms ; MPa
+2B,LR_line,21.950,-8.145,ms ; MPa
+2B,LR_line,22.176,-10.630,ms ; MPa
+2B,LR_mid,0.001,-0.016,ms ; MPa
+2B,LR_mid,0.226,0.199,ms ; MPa
+2B,LR_mid,0.453,0.403,ms ; MPa
+2B,LR_mid,0.680,0.429,ms ; MPa
+2B,LR_mid,0.906,0.317,ms ; MPa
+2B,LR_mid,1.132,0.103,ms ; MPa
+2B,LR_mid,1.358,-0.157,ms ; MPa
+2B,LR_mid,1.585,-0.344,ms ; MPa
+2B,LR_mid,1.812,-0.356,ms ; MPa
+2B,LR_mid,2.037,-0.212,ms ; MPa
+2B,LR_mid,2.263,0.015,ms ; MPa
+2B,LR_mid,2.490,0.224,ms ; MPa
+2B,LR_mid,2.717,0.299,ms ; MPa
+2B,LR_mid,2.942,0.196,ms ; MPa
+2B,LR_mid,3.168,-0.009,ms ; MPa
+2B,LR_mid,3.395,-0.186,ms ; MPa
+2B,LR_mid,3.621,-0.217,ms ; MPa
+2B,LR_mid,3.847,-0.237,ms ; MPa
+2B,LR_mid,4.074,-0.236,ms ; MPa
+2B,LR_mid,4.300,-0.238,ms ; MPa
+2B,LR_mid,4.527,-0.238,ms ; MPa
+2B,LR_mid,4.752,-0.229,ms ; MPa
+2B,LR_mid,4.978,-0.219,ms ; MPa
+2B,LR_mid,5.205,-0.212,ms ; MPa
+2B,LR_mid,5.432,-0.196,ms ; MPa
+2B,LR_mid,5.657,-0.164,ms ; MPa
+2B,LR_mid,5.884,-0.129,ms ; MPa
+2B,LR_mid,6.110,-0.086,ms ; MPa
+2B,LR_mid,6.337,-0.046,ms ; MPa
+2B,LR_mid,6.562,0.003,ms ; MPa
+2B,LR_mid,6.789,0.056,ms ; MPa
+2B,LR_mid,7.015,0.117,ms ; MPa
+2B,LR_mid,7.242,0.161,ms ; MPa
+2B,LR_mid,7.467,0.205,ms ; MPa
+2B,LR_mid,7.694,0.241,ms ; MPa
+2B,LR_mid,7.920,0.269,ms ; MPa
+2B,LR_mid,8.147,0.278,ms ; MPa
+2B,LR_mid,8.372,0.259,ms ; MPa
+2B,LR_mid,8.599,0.218,ms ; MPa
+2B,LR_mid,8.825,0.158,ms ; MPa
+2B,LR_mid,9.052,0.084,ms ; MPa
+2B,LR_mid,9.279,0.001,ms ; MPa
+2B,LR_mid,9.504,-0.091,ms ; MPa
+2B,LR_mid,9.731,-0.166,ms ; MPa
+2B,LR_mid,9.957,-0.222,ms ; MPa
+2B,LR_mid,10.184,-0.251,ms ; MPa
+2B,LR_mid,10.409,-0.245,ms ; MPa
+2B,LR_mid,10.636,-0.202,ms ; MPa
+2B,LR_mid,10.862,-0.129,ms ; MPa
+2B,LR_mid,11.089,-0.035,ms ; MPa
+2B,LR_mid,11.314,0.071,ms ; MPa
+2B,LR_mid,11.541,0.159,ms ; MPa
+2B,LR_mid,11.767,0.217,ms ; MPa
+2B,LR_mid,11.994,0.235,ms ; MPa
+2B,LR_mid,12.219,0.204,ms ; MPa
+2B,LR_mid,12.446,0.133,ms ; MPa
+2B,LR_mid,12.672,0.035,ms ; MPa
+2B,LR_mid,12.899,-0.069,ms ; MPa
+2B,LR_mid,13.124,-0.160,ms ; MPa
+2B,LR_mid,13.351,-0.206,ms ; MPa
+2B,LR_mid,13.577,-0.201,ms ; MPa
+2B,LR_mid,13.804,-0.146,ms ; MPa
+2B,LR_mid,14.029,-0.049,ms ; MPa
+2B,LR_mid,14.256,0.053,ms ; MPa
+2B,LR_mid,14.482,0.139,ms ; MPa
+2B,LR_mid,14.709,0.181,ms ; MPa
+2B,LR_mid,14.934,0.162,ms ; MPa
+2B,LR_mid,15.161,0.087,ms ; MPa
+2B,LR_mid,15.387,-0.017,ms ; MPa
+2B,LR_mid,15.614,-0.109,ms ; MPa
+2B,LR_mid,15.839,-0.152,ms ; MPa
+2B,LR_mid,16.066,-0.124,ms ; MPa
+2B,LR_mid,16.293,-0.041,ms ; MPa
+2B,LR_mid,16.519,0.056,ms ; MPa
+2B,LR_mid,16.745,0.118,ms ; MPa
+2B,LR_mid,16.971,0.109,ms ; MPa
+2B,LR_mid,17.198,0.039,ms ; MPa
+2B,LR_mid,17.424,-0.047,ms ; MPa
+2B,LR_mid,17.651,-0.094,ms ; MPa
+2B,LR_mid,17.876,-0.101,ms ; MPa
+2B,LR_mid,18.103,-0.104,ms ; MPa
+2B,LR_mid,18.329,-0.106,ms ; MPa
+2B,LR_mid,18.556,-0.105,ms ; MPa
+2B,LR_mid,18.781,-0.101,ms ; MPa
+2B,LR_mid,19.008,-0.098,ms ; MPa
+2B,LR_mid,19.234,-0.094,ms ; MPa
+2B,LR_mid,19.461,-0.088,ms ; MPa
+2B,LR_mid,19.686,-0.078,ms ; MPa
+2B,LR_mid,19.913,-0.141,ms ; MPa
+2B,LR_mid,20.139,-0.098,ms ; MPa
+2B,LR_mid,20.366,-0.042,ms ; MPa
+2B,LR_mid,20.591,-0.032,ms ; MPa
+2B,LR_mid,20.818,-0.037,ms ; MPa
+2B,LR_mid,21.044,-0.329,ms ; MPa
+2B,LR_mid,21.271,-0.938,ms ; MPa
+2B,LR_mid,21.297,-1.351,ms ; MPa
+2B,LR_mid,21.496,-3.178,ms ; MPa
+2B,LR_mid,21.723,-5.552,ms ; MPa
+2B,LR_mid,21.950,-8.374,ms ; MPa
+2B,LR_mid,22.176,-10.515,ms ; MPa
+2B,CP0.8_mid,0.001,-0.016,ms ; MPa
+2B,CP0.8_mid,0.226,0.199,ms ; MPa
+2B,CP0.8_mid,0.453,0.403,ms ; MPa
+2B,CP0.8_mid,0.680,0.429,ms ; MPa
+2B,CP0.8_mid,0.906,0.317,ms ; MPa
+2B,CP0.8_mid,1.132,0.103,ms ; MPa
+2B,CP0.8_mid,1.358,-0.157,ms ; MPa
+2B,CP0.8_mid,1.585,-0.344,ms ; MPa
+2B,CP0.8_mid,1.811,-0.356,ms ; MPa
+2B,CP0.8_mid,2.037,-0.212,ms ; MPa
+2B,CP0.8_mid,2.263,0.015,ms ; MPa
+2B,CP0.8_mid,2.490,0.224,ms ; MPa
+2B,CP0.8_mid,2.716,0.299,ms ; MPa
+2B,CP0.8_mid,2.942,0.196,ms ; MPa
+2B,CP0.8_mid,3.168,-0.009,ms ; MPa
+2B,CP0.8_mid,3.395,-0.186,ms ; MPa
+2B,CP0.8_mid,3.621,-0.217,ms ; MPa
+2B,CP0.8_mid,3.847,-0.237,ms ; MPa
+2B,CP0.8_mid,4.073,-0.236,ms ; MPa
+2B,CP0.8_mid,4.300,-0.238,ms ; MPa
+2B,CP0.8_mid,4.527,-0.238,ms ; MPa
+2B,CP0.8_mid,4.752,-0.229,ms ; MPa
+2B,CP0.8_mid,4.978,-0.219,ms ; MPa
+2B,CP0.8_mid,5.205,-0.212,ms ; MPa
+2B,CP0.8_mid,5.432,-0.196,ms ; MPa
+2B,CP0.8_mid,5.657,-0.164,ms ; MPa
+2B,CP0.8_mid,5.884,-0.129,ms ; MPa
+2B,CP0.8_mid,6.110,-0.087,ms ; MPa
+2B,CP0.8_mid,6.337,-0.046,ms ; MPa
+2B,CP0.8_mid,6.562,0.003,ms ; MPa
+2B,CP0.8_mid,6.789,0.056,ms ; MPa
+2B,CP0.8_mid,7.015,0.117,ms ; MPa
+2B,CP0.8_mid,7.242,0.161,ms ; MPa
+2B,CP0.8_mid,7.467,0.205,ms ; MPa
+2B,CP0.8_mid,7.694,0.241,ms ; MPa
+2B,CP0.8_mid,7.920,0.269,ms ; MPa
+2B,CP0.8_mid,8.147,0.277,ms ; MPa
+2B,CP0.8_mid,8.372,0.259,ms ; MPa
+2B,CP0.8_mid,8.599,0.218,ms ; MPa
+2B,CP0.8_mid,8.825,0.158,ms ; MPa
+2B,CP0.8_mid,9.052,0.084,ms ; MPa
+2B,CP0.8_mid,9.278,0.001,ms ; MPa
+2B,CP0.8_mid,9.504,-0.091,ms ; MPa
+2B,CP0.8_mid,9.731,-0.166,ms ; MPa
+2B,CP0.8_mid,9.957,-0.222,ms ; MPa
+2B,CP0.8_mid,10.183,-0.251,ms ; MPa
+2B,CP0.8_mid,10.409,-0.245,ms ; MPa
+2B,CP0.8_mid,10.635,-0.202,ms ; MPa
+2B,CP0.8_mid,10.862,-0.129,ms ; MPa
+2B,CP0.8_mid,11.089,-0.035,ms ; MPa
+2B,CP0.8_mid,11.314,0.071,ms ; MPa
+2B,CP0.8_mid,11.541,0.159,ms ; MPa
+2B,CP0.8_mid,11.767,0.217,ms ; MPa
+2B,CP0.8_mid,11.994,0.235,ms ; MPa
+2B,CP0.8_mid,12.219,0.204,ms ; MPa
+2B,CP0.8_mid,12.445,0.133,ms ; MPa
+2B,CP0.8_mid,12.672,0.035,ms ; MPa
+2B,CP0.8_mid,12.899,-0.069,ms ; MPa
+2B,CP0.8_mid,13.124,-0.160,ms ; MPa
+2B,CP0.8_mid,13.351,-0.206,ms ; MPa
+2B,CP0.8_mid,13.577,-0.201,ms ; MPa
+2B,CP0.8_mid,13.804,-0.146,ms ; MPa
+2B,CP0.8_mid,14.029,-0.050,ms ; MPa
+2B,CP0.8_mid,14.256,0.053,ms ; MPa
+2B,CP0.8_mid,14.482,0.139,ms ; MPa
+2B,CP0.8_mid,14.709,0.180,ms ; MPa
+2B,CP0.8_mid,14.934,0.160,ms ; MPa
+2B,CP0.8_mid,15.161,0.083,ms ; MPa
+2B,CP0.8_mid,15.387,-0.024,ms ; MPa
+2B,CP0.8_mid,15.614,-0.121,ms ; MPa
+2B,CP0.8_mid,15.839,-0.172,ms ; MPa
+2B,CP0.8_mid,16.066,-0.154,ms ; MPa
+2B,CP0.8_mid,16.292,-0.085,ms ; MPa
+2B,CP0.8_mid,16.519,-0.100,ms ; MPa
+2B,CP0.8_mid,16.744,-0.408,ms ; MPa
+2B,CP0.8_mid,16.971,-0.707,ms ; MPa
+2B,CP0.8_mid,17.198,-1.027,ms ; MPa
+2B,CP0.8_mid,17.424,-1.351,ms ; MPa
+2B,CP0.8_mid,17.651,-1.670,ms ; MPa
+2B,CP0.8_mid,17.876,-1.948,ms ; MPa
+2B,CP0.8_mid,18.102,-2.217,ms ; MPa
+2B,CP0.8_mid,18.329,-2.468,ms ; MPa
+2B,CP0.8_mid,18.556,-2.695,ms ; MPa
+2B,CP0.8_mid,18.781,-2.899,ms ; MPa
+2B,CP0.8_mid,19.008,-3.089,ms ; MPa
+2B,CP0.8_mid,19.234,-3.280,ms ; MPa
+2B,CP0.8_mid,19.461,-3.484,ms ; MPa
+2B,CP0.8_mid,19.686,-3.708,ms ; MPa
+2B,CP0.8_mid,19.913,-3.946,ms ; MPa
+2B,CP0.8_mid,20.139,-4.193,ms ; MPa
+2B,CP0.8_mid,20.366,-4.443,ms ; MPa
+2B,CP0.8_mid,20.591,-4.689,ms ; MPa
+2B,CP0.8_mid,20.818,-4.929,ms ; MPa
+2B,CP0.8_mid,21.044,-5.165,ms ; MPa
+2B,CP0.8_mid,21.271,-5.415,ms ; MPa
+2B,CP0.8_mid,21.496,-5.687,ms ; MPa
+2B,CP0.8_mid,21.723,-5.991,ms ; MPa
+2B,CP0.8_mid,21.949,-6.277,ms ; MPa
+2B,CP0.8_mid,22.176,-6.572,ms ; MPa
+2B,CP0.8_mid,22.401,-7.459,ms ; MPa
+2B,CP0.8_mid,22.628,-9.428,ms ; MPa
+2B,CP0.8_mid,22.854,-11.537,ms ; MPa
+2B,CP0.92_mid,0.226,0.199,ms ; MPa
+2B,CP0.92_mid,0.453,0.403,ms ; MPa
+2B,CP0.92_mid,0.680,0.429,ms ; MPa
+2B,CP0.92_mid,0.906,0.316,ms ; MPa
+2B,CP0.92_mid,1.132,0.103,ms ; MPa
+2B,CP0.92_mid,1.358,-0.157,ms ; MPa
+2B,CP0.92_mid,1.585,-0.344,ms ; MPa
+2B,CP0.92_mid,1.811,-0.356,ms ; MPa
+2B,CP0.92_mid,2.037,-0.212,ms ; MPa
+2B,CP0.92_mid,2.263,0.015,ms ; MPa
+2B,CP0.92_mid,2.490,0.224,ms ; MPa
+2B,CP0.92_mid,2.716,0.299,ms ; MPa
+2B,CP0.92_mid,2.942,0.196,ms ; MPa
+2B,CP0.92_mid,3.168,-0.009,ms ; MPa
+2B,CP0.92_mid,3.395,-0.186,ms ; MPa
+2B,CP0.92_mid,3.621,-0.217,ms ; MPa
+2B,CP0.92_mid,3.847,-0.237,ms ; MPa
+2B,CP0.92_mid,4.073,-0.236,ms ; MPa
+2B,CP0.92_mid,4.300,-0.238,ms ; MPa
+2B,CP0.92_mid,4.526,-0.238,ms ; MPa
+2B,CP0.92_mid,4.752,-0.229,ms ; MPa
+2B,CP0.92_mid,4.978,-0.219,ms ; MPa
+2B,CP0.92_mid,5.205,-0.212,ms ; MPa
+2B,CP0.92_mid,5.432,-0.196,ms ; MPa
+2B,CP0.92_mid,5.657,-0.164,ms ; MPa
+2B,CP0.92_mid,5.884,-0.129,ms ; MPa
+2B,CP0.92_mid,6.110,-0.087,ms ; MPa
+2B,CP0.92_mid,6.337,-0.046,ms ; MPa
+2B,CP0.92_mid,6.562,0.003,ms ; MPa
+2B,CP0.92_mid,6.789,0.056,ms ; MPa
+2B,CP0.92_mid,7.015,0.117,ms ; MPa
+2B,CP0.92_mid,7.242,0.161,ms ; MPa
+2B,CP0.92_mid,7.467,0.204,ms ; MPa
+2B,CP0.92_mid,7.694,0.241,ms ; MPa
+2B,CP0.92_mid,7.920,0.269,ms ; MPa
+2B,CP0.92_mid,8.147,0.277,ms ; MPa
+2B,CP0.92_mid,8.372,0.259,ms ; MPa
+2B,CP0.92_mid,8.599,0.218,ms ; MPa
+2B,CP0.92_mid,8.825,0.158,ms ; MPa
+2B,CP0.92_mid,9.052,0.084,ms ; MPa
+2B,CP0.92_mid,9.278,0.001,ms ; MPa
+2B,CP0.92_mid,9.504,-0.091,ms ; MPa
+2B,CP0.92_mid,9.730,-0.166,ms ; MPa
+2B,CP0.92_mid,9.957,-0.222,ms ; MPa
+2B,CP0.92_mid,10.183,-0.251,ms ; MPa
+2B,CP0.92_mid,10.409,-0.245,ms ; MPa
+2B,CP0.92_mid,10.635,-0.202,ms ; MPa
+2B,CP0.92_mid,10.862,-0.129,ms ; MPa
+2B,CP0.92_mid,11.088,-0.035,ms ; MPa
+2B,CP0.92_mid,11.314,0.071,ms ; MPa
+2B,CP0.92_mid,11.540,0.158,ms ; MPa
+2B,CP0.92_mid,11.767,0.217,ms ; MPa
+2B,CP0.92_mid,11.994,0.235,ms ; MPa
+2B,CP0.92_mid,12.219,0.204,ms ; MPa
+2B,CP0.92_mid,12.445,0.133,ms ; MPa
+2B,CP0.92_mid,12.672,0.035,ms ; MPa
+2B,CP0.92_mid,12.898,-0.069,ms ; MPa
+2B,CP0.92_mid,13.124,-0.160,ms ; MPa
+2B,CP0.92_mid,13.351,-0.206,ms ; MPa
+2B,CP0.92_mid,13.577,-0.201,ms ; MPa
+2B,CP0.92_mid,13.804,-0.146,ms ; MPa
+2B,CP0.92_mid,14.029,-0.050,ms ; MPa
+2B,CP0.92_mid,14.256,0.053,ms ; MPa
+2B,CP0.92_mid,14.482,0.139,ms ; MPa
+2B,CP0.92_mid,14.709,0.180,ms ; MPa
+2B,CP0.92_mid,14.934,0.160,ms ; MPa
+2B,CP0.92_mid,15.161,-0.084,ms ; MPa
+2B,CP0.92_mid,15.387,-0.530,ms ; MPa
+2B,CP0.92_mid,15.614,-0.939,ms ; MPa
+2B,CP0.92_mid,15.839,-1.345,ms ; MPa
+2B,CP0.92_mid,16.066,-1.720,ms ; MPa
+2B,CP0.92_mid,16.292,-2.066,ms ; MPa
+2B,CP0.92_mid,16.519,-2.369,ms ; MPa
+2B,CP0.92_mid,16.744,-2.628,ms ; MPa
+2B,CP0.92_mid,16.971,-2.852,ms ; MPa
+2B,CP0.92_mid,17.197,-3.050,ms ; MPa
+2B,CP0.92_mid,17.424,-3.229,ms ; MPa
+2B,CP0.92_mid,17.650,-3.400,ms ; MPa
+2B,CP0.92_mid,17.876,-3.600,ms ; MPa
+2B,CP0.92_mid,18.102,-3.820,ms ; MPa
+2B,CP0.92_mid,18.329,-4.042,ms ; MPa
+2B,CP0.92_mid,18.556,-4.252,ms ; MPa
+2B,CP0.92_mid,18.781,-4.434,ms ; MPa
+2B,CP0.92_mid,19.008,-4.591,ms ; MPa
+2B,CP0.92_mid,19.234,-4.730,ms ; MPa
+2B,CP0.92_mid,19.461,-5.482,ms ; MPa
+2B,CP0.92_mid,19.686,-6.596,ms ; MPa
+2B,CP0.92_mid,19.913,-7.981,ms ; MPa
+2B,CP0.92_mid,20.139,-9.439,ms ; MPa
+2B,CP0.92_mid,20.366,-10.741,ms ; MPa
+2B,CP0.92_mid,20.591,-12.141,ms ; MPa
+5A,CP0.8,0.00,-0.000,strain % ; error %
+5A,CP0.8,0.16,-0.000,strain % ; error %
+5A,CP0.8,0.24,0.017,strain % ; error %
+5A,CP0.8,0.32,0.045,strain % ; error %
+5A,CP0.8,0.40,0.097,strain % ; error %
+5A,CP0.8,0.48,0.199,strain % ; error %
+5A,CP0.8,0.56,0.537,strain % ; error %
+5A,CP0.8,0.64,0.871,strain % ; error %
+5A,CP0.8,0.72,1.500,strain % ; error %
+5A,CP0.8,0.80,2.157,strain % ; error %
+5A,CP0.8,0.88,2.888,strain % ; error %
+5A,CP0.8,0.96,3.574,strain % ; error %
+5A,CP0.8,1.04,3.900,strain % ; error %
+5A,CP0.8,1.12,4.163,strain % ; error %
+5A,CP0.8,1.20,4.413,strain % ; error %
+5A,CP0.8,1.28,4.421,strain % ; error %
+5A,CP0.8,1.36,4.139,strain % ; error %
+5A,CP0.8,1.44,3.654,strain % ; error %
+5A,CP0.8,1.52,3.271,strain % ; error %
+5A,CP0.8,1.60,2.790,strain % ; error %
+5A,CP0.8,1.68,2.311,strain % ; error %
+5A,CP0.8,1.76,2.044,strain % ; error %
+5A,CP0.8,1.84,2.153,strain % ; error %
+5A,CP0.8,1.92,2.370,strain % ; error %
+5A,CP0.8,2.00,2.605,strain % ; error %
+5A,CP0.8,2.08,3.093,strain % ; error %
+5A,CP0.8,2.16,3.194,strain % ; error %
+5A,CP0.8,2.24,3.351,strain % ; error %
+5A,CP0.8,2.32,2.973,strain % ; error %
+5A,CP0.8,2.40,2.702,strain % ; error %
+5A,CP0.8,2.48,2.740,strain % ; error %
+5A,CP0.8,2.56,3.102,strain % ; error %
+5A,CP0.8,2.64,3.322,strain % ; error %
+5A,CP0.8,2.72,3.460,strain % ; error %
+5A,CP0.8,2.80,3.348,strain % ; error %
+5A,CP0.8,2.88,3.300,strain % ; error %
+5A,CP0.8,2.96,3.242,strain % ; error %
+5A,CP0.8,3.04,3.331,strain % ; error %
+5A,CP0.8,3.12,3.506,strain % ; error %
+5A,CP0.8,3.20,3.855,strain % ; error %
+5A,CP0.8,3.28,3.804,strain % ; error %
+5A,CP0.8,3.36,3.578,strain % ; error %
+5A,CP0.8,3.44,3.871,strain % ; error %
+5A,CP0.8,3.52,4.129,strain % ; error %
+5A,CP0.8,3.60,4.320,strain % ; error %
+5A,CP0.8,3.68,4.003,strain % ; error %
+5A,CP0.8,3.76,4.323,strain % ; error %
+5A,CP0.8,3.84,4.437,strain % ; error %
+5A,CP0.8,3.92,4.066,strain % ; error %
+5A,CP0.8,4.00,3.986,strain % ; error %
+5A,CP0.8,4.08,4.667,strain % ; error %
+5A,CP0.8,4.16,5.031,strain % ; error %
+5A,CP0.8,4.24,5.583,strain % ; error %
+5A,CP0.8,4.32,6.067,strain % ; error %
+5A,CP0.8,4.40,7.152,strain % ; error %
+5A,CP0.8,4.48,8.135,strain % ; error %
+5A,CP0.8,4.56,8.290,strain % ; error %
+5A,CP0.8,4.64,8.281,strain % ; error %
+5A,CP0.8,4.72,8.290,strain % ; error %
+5A,CP0.8,4.80,8.665,strain % ; error %
+5A,CP0.8,4.88,8.619,strain % ; error %
+5A,CP0.8,4.96,8.951,strain % ; error %
+5A,CP0.8,5.04,9.372,strain % ; error %
+5A,CP0.8,5.12,10.348,strain % ; error %
+5A,CP0.8,5.20,11.324,strain % ; error %
+5A,CP0.8,5.28,11.838,strain % ; error %
+5A,CP0.8,5.36,12.357,strain % ; error %
+5A,CP0.8,5.44,12.398,strain % ; error %
+5A,CP0.8,5.52,12.772,strain % ; error %
+5A,CP0.8,5.60,12.657,strain % ; error %
+5A,CP0.8,5.68,12.273,strain % ; error %
+5A,CP0.8,5.76,12.193,strain % ; error %
+5A,CP0.8,5.84,12.277,strain % ; error %
+5A,CP0.8,5.92,13.352,strain % ; error %
+5A,CP0.8,6.00,13.596,strain % ; error %
+5A,CP0.8,6.08,13.175,strain % ; error %
+5A,CP0.8,6.16,13.847,strain % ; error %
+5A,CP0.8,6.24,14.092,strain % ; error %
+5A,CP0.8,6.32,13.759,strain % ; error %
+5A,CP0.8,6.40,12.742,strain % ; error %
+5A,CP0.8,6.48,13.107,strain % ; error %
+5A,CP0.8,6.56,13.151,strain % ; error %
+5A,CP0.8,6.64,13.323,strain % ; error %
+5A,CP0.8,6.72,12.598,strain % ; error %
+5A,CP0.8,6.80,12.202,strain % ; error %
+5A,CP0.8,6.88,12.584,strain % ; error %
+5A,CP0.8,6.96,12.629,strain % ; error %
+5A,CP0.8,7.04,12.091,strain % ; error %
+5A,CP0.8,7.12,11.727,strain % ; error %
+5A,CP0.8,7.20,11.969,strain % ; error %
+5A,CP0.8,7.28,12.233,strain % ; error %
+5A,CP0.8,7.36,11.943,strain % ; error %
+5A,CP0.8,7.44,11.446,strain % ; error %
+5A,CP0.8,7.52,11.389,strain % ; error %
+5A,CP0.8,7.60,11.698,strain % ; error %
+5A,CP0.8,7.68,11.554,strain % ; error %
+5A,CP0.8,7.76,11.125,strain % ; error %
+5A,CP0.8,7.84,10.919,strain % ; error %
+5A,CP0.8,7.92,11.150,strain % ; error %
+5A,CP0.8,8.00,11.253,strain % ; error %
+5A,CP0.8,8.08,11.019,strain % ; error %
+5A,CP0.8,8.16,10.711,strain % ; error %
+5A,CP0.8,8.24,10.628,strain % ; error %
+5A,CP0.8,8.32,10.944,strain % ; error %
+5A,CP0.8,8.40,10.766,strain % ; error %
+5A,CP0.8,8.48,10.457,strain % ; error %
+5A,CP0.8,8.56,10.308,strain % ; error %
+5A,CP0.8,8.64,10.460,strain % ; error %
+5A,CP0.8,8.72,10.673,strain % ; error %
+5A,CP0.8,8.80,10.346,strain % ; error %
+5A,CP0.8,8.88,10.311,strain % ; error %
+5A,CP0.8,8.96,10.475,strain % ; error %
+5A,CP0.8,9.04,10.941,strain % ; error %
+5A,CP0.8,9.12,10.893,strain % ; error %
+5A,CP0.8,9.20,10.626,strain % ; error %
+5A,CP0.8,9.28,10.532,strain % ; error %
+5A,CP0.8,9.36,10.724,strain % ; error %
+5A,CP0.8,9.44,11.013,strain % ; error %
+5A,CP0.8,9.52,11.159,strain % ; error %
+5A,CP0.8,9.60,11.618,strain % ; error %
+5A,CP0.8,9.68,12.637,strain % ; error %
+5A,CP0.8,9.76,13.857,strain % ; error %
+5A,CP0.8,9.84,14.320,strain % ; error %
+5A,CP0.8,9.92,14.134,strain % ; error %
+5A,CP0.8,10.00,13.497,strain % ; error %
+5A,CP0.8,10.08,13.472,strain % ; error %
+5A,CP0.8,10.16,13.073,strain % ; error %
+5A,CP0.8,10.24,12.230,strain % ; error %
+5A,CP0.8,10.32,11.402,strain % ; error %
+5A,CP0.8,10.40,11.207,strain % ; error %
+5A,CP0.8,10.48,11.292,strain % ; error %
+5A,CP0.8,10.56,10.620,strain % ; error %
+5A,CP0.8,10.64,9.816,strain % ; error %
+5A,CP0.8,10.72,9.423,strain % ; error %
+5A,CP0.8,10.80,9.871,strain % ; error %
+5A,CP0.8,10.88,10.019,strain % ; error %
+5A,CP0.8,10.96,9.653,strain % ; error %
+5A,CP0.8,11.04,9.553,strain % ; error %
+5A,CP0.8,11.12,9.923,strain % ; error %
+5A,CP0.8,11.20,10.428,strain % ; error %
+5A,CP0.8,11.28,10.315,strain % ; error %
+5A,CP0.8,11.36,9.968,strain % ; error %
+5A,CP0.8,11.44,9.669,strain % ; error %
+5A,CP0.8,11.52,9.927,strain % ; error %
+5A,CP0.8,11.60,9.915,strain % ; error %
+5A,CP0.8,11.68,9.666,strain % ; error %
+5A,CP0.8,11.76,9.530,strain % ; error %
+5A,CP0.8,11.84,9.767,strain % ; error %
+5A,CP0.8,11.92,9.878,strain % ; error %
+5A,CP0.8,12.00,9.637,strain % ; error %
+5A,CP0.8,12.08,9.103,strain % ; error %
+5A,CP0.8,12.16,9.325,strain % ; error %
+5A,CP0.8,12.24,9.594,strain % ; error %
+5A,CP0.8,12.32,9.612,strain % ; error %
+5A,CP0.8,12.40,9.222,strain % ; error %
+5A,CP0.8,12.48,9.429,strain % ; error %
+5A,CP0.8,12.56,9.815,strain % ; error %
+5A,CP0.8,12.64,9.604,strain % ; error %
+5A,CP0.8,12.72,9.115,strain % ; error %
+5A,CP0.8,12.80,9.217,strain % ; error %
+5A,CP0.8,12.88,9.989,strain % ; error %
+5A,CP0.8,12.96,9.833,strain % ; error %
+5A,CP0.8,13.04,9.283,strain % ; error %
+5A,CP0.8,13.12,9.670,strain % ; error %
+5A,CP0.8,13.20,10.231,strain % ; error %
+5A,CP0.8,13.28,10.206,strain % ; error %
+5A,CP0.8,13.36,9.780,strain % ; error %
+5A,CP0.8,13.44,9.711,strain % ; error %
+5A,CP0.8,13.52,9.563,strain % ; error %
+5A,CP0.8,13.60,10.197,strain % ; error %
+5A,CP0.8,13.68,10.211,strain % ; error %
+5A,CP0.8,13.76,9.789,strain % ; error %
+5A,CP0.8,13.84,9.607,strain % ; error %
+5A,CP0.8,13.92,9.931,strain % ; error %
+5A,CP0.8,14.00,10.339,strain % ; error %
+5A,CP0.8,14.08,10.061,strain % ; error %
+5A,CP0.8,14.16,9.597,strain % ; error %
+5A,CP0.8,14.24,9.576,strain % ; error %
+5A,CP0.8,14.32,10.023,strain % ; error %
+5A,CP0.8,14.40,10.176,strain % ; error %
+5A,CP0.8,14.48,9.701,strain % ; error %
+5A,CP0.8,14.56,9.348,strain % ; error %
+5A,CP0.8,14.64,9.523,strain % ; error %
+5A,CP0.8,14.72,9.943,strain % ; error %
+5A,CP0.8,14.80,9.807,strain % ; error %
+5A,CP0.8,14.88,9.290,strain % ; error %
+5A,CP0.8,14.96,9.177,strain % ; error %
+5A,CP0.8,15.04,9.451,strain % ; error %
+5A,CP0.8,15.12,9.777,strain % ; error %
+5A,CP0.8,15.20,9.383,strain % ; error %
+5A,CP0.8,15.28,9.033,strain % ; error %
+5A,CP0.8,15.36,9.052,strain % ; error %
+5A,CP0.8,15.44,9.453,strain % ; error %
+5A,CP0.8,15.52,9.485,strain % ; error %
+5A,CP0.8,15.60,9.088,strain % ; error %
+5A,CP0.8,15.68,8.755,strain % ; error %
+5A,CP0.8,15.76,9.066,strain % ; error %
+5A,CP0.8,15.84,9.387,strain % ; error %
+5A,CP0.8,15.92,9.258,strain % ; error %
+5A,CP0.8,16.00,8.825,strain % ; error %
+5A,CP0.8,16.08,8.670,strain % ; error %
+5A,CP0.8,16.16,8.957,strain % ; error %
+5A,CP0.8,16.24,9.281,strain % ; error %
+5A,CP0.8,16.32,9.132,strain % ; error %
+5A,CP0.8,16.40,8.934,strain % ; error %
+5A,CP0.8,16.48,9.194,strain % ; error %
+5A,CP0.8,16.56,9.553,strain % ; error %
+5A,CP0.8,16.64,9.626,strain % ; error %
+5A,CP0.8,16.72,9.331,strain % ; error %
+5A,CP0.8,16.80,9.217,strain % ; error %
+5A,CP0.8,16.88,9.382,strain % ; error %
+5A,CP0.8,16.96,9.988,strain % ; error %
+5A,CP0.8,17.04,10.224,strain % ; error %
+5A,CP0.8,17.12,10.433,strain % ; error %
+5A,CP0.8,17.20,10.588,strain % ; error %
+5A,CP0.8,17.28,11.041,strain % ; error %
+5A,CP0.8,17.36,11.108,strain % ; error %
+5A,CP0.8,17.44,11.030,strain % ; error %
+5A,CP0.8,17.52,10.997,strain % ; error %
+5A,CP0.8,17.60,10.730,strain % ; error %
+5A,CP0.8,17.68,10.812,strain % ; error %
+5A,CP0.8,17.76,10.966,strain % ; error %
+5A,CP0.8,17.84,10.975,strain % ; error %
+5A,CP0.8,17.92,10.801,strain % ; error %
+5A,CP0.8,18.00,10.543,strain % ; error %
+5A,CP0.8,18.08,10.700,strain % ; error %
+5A,CP0.8,18.16,10.953,strain % ; error %
+5A,CP0.8,18.24,10.949,strain % ; error %
+5A,CP0.8,18.32,10.645,strain % ; error %
+5A,CP0.8,18.40,10.466,strain % ; error %
+5A,CP0.8,18.48,10.664,strain % ; error %
+5A,CP0.8,18.56,11.045,strain % ; error %
+5A,CP0.8,18.64,10.826,strain % ; error %
+5A,CP0.8,18.72,10.657,strain % ; error %
+5A,CP0.8,18.80,10.691,strain % ; error %
+5A,CP0.8,18.88,11.152,strain % ; error %
+5A,CP0.8,18.96,11.497,strain % ; error %
+5A,CP0.8,19.04,11.320,strain % ; error %
+5A,CP0.8,19.12,11.313,strain % ; error %
+5A,CP0.8,19.20,11.678,strain % ; error %
+5A,CP0.8,19.28,12.251,strain % ; error %
+5A,CP0.8,19.36,12.374,strain % ; error %
+5A,CP0.8,19.44,12.393,strain % ; error %
+5A,CP0.8,19.52,12.496,strain % ; error %
+5A,CP0.8,19.60,12.917,strain % ; error %
+5A,CP0.8,19.68,13.106,strain % ; error %
+5A,CP0.8,19.76,12.946,strain % ; error %
+5A,CP0.8,19.84,12.639,strain % ; error %
+5A,CP0.8,19.92,12.547,strain % ; error %
+5A,CP0.8,20.00,12.661,strain % ; error %
+5A,dv,0.00,-0.000,strain % ; error %
+5A,dv,0.16,-0.000,strain % ; error %
+5A,dv,0.24,0.015,strain % ; error %
+5A,dv,0.32,-0.025,strain % ; error %
+5A,dv,0.40,-0.037,strain % ; error %
+5A,dv,0.48,-0.081,strain % ; error %
+5A,dv,0.56,-0.021,strain % ; error %
+5A,dv,0.64,-0.019,strain % ; error %
+5A,dv,0.72,0.073,strain % ; error %
+5A,dv,0.80,0.142,strain % ; error %
+5A,dv,0.88,0.230,strain % ; error %
+5A,dv,0.96,0.332,strain % ; error %
+5A,dv,1.04,0.338,strain % ; error %
+5A,dv,1.12,0.409,strain % ; error %
+5A,dv,1.20,0.512,strain % ; error %
+5A,dv,1.28,0.594,strain % ; error %
+5A,dv,1.36,0.698,strain % ; error %
+5A,dv,1.44,0.761,strain % ; error %
+5A,dv,1.52,0.858,strain % ; error %
+5A,dv,1.60,0.867,strain % ; error %
+5A,dv,1.68,0.803,strain % ; error %
+5A,dv,1.76,0.730,strain % ; error %
+5A,dv,1.84,0.729,strain % ; error %
+5A,dv,1.92,0.599,strain % ; error %
+5A,dv,2.00,0.523,strain % ; error %
+5A,dv,2.08,0.501,strain % ; error %
+5A,dv,2.16,0.420,strain % ; error %
+5A,dv,2.24,0.467,strain % ; error %
+5A,dv,2.32,0.509,strain % ; error %
+5A,dv,2.40,0.545,strain % ; error %
+5A,dv,2.48,0.716,strain % ; error %
+5A,dv,2.56,0.764,strain % ; error %
+5A,dv,2.64,0.775,strain % ; error %
+5A,dv,2.72,0.746,strain % ; error %
+5A,dv,2.80,0.723,strain % ; error %
+5A,dv,2.88,0.737,strain % ; error %
+5A,dv,2.96,0.692,strain % ; error %
+5A,dv,3.04,0.657,strain % ; error %
+5A,dv,3.12,0.697,strain % ; error %
+5A,dv,3.20,0.791,strain % ; error %
+5A,dv,3.28,0.852,strain % ; error %
+5A,dv,3.36,0.827,strain % ; error %
+5A,dv,3.44,0.885,strain % ; error %
+5A,dv,3.52,0.939,strain % ; error %
+5A,dv,3.60,0.941,strain % ; error %
+5A,dv,3.68,0.868,strain % ; error %
+5A,dv,3.76,0.840,strain % ; error %
+5A,dv,3.84,0.897,strain % ; error %
+5A,dv,3.92,0.926,strain % ; error %
+5A,dv,4.00,0.962,strain % ; error %
+5A,dv,4.08,0.956,strain % ; error %
+5A,dv,4.16,0.962,strain % ; error %
+5A,dv,4.24,1.052,strain % ; error %
+5A,dv,4.32,1.046,strain % ; error %
+5A,dv,4.40,1.050,strain % ; error %
+5A,dv,4.48,1.086,strain % ; error %
+5A,dv,4.56,1.116,strain % ; error %
+5A,dv,4.64,1.156,strain % ; error %
+5A,dv,4.72,1.162,strain % ; error %
+5A,dv,4.80,1.150,strain % ; error %
+5A,dv,4.88,1.175,strain % ; error %
+5A,dv,4.96,1.245,strain % ; error %
+5A,dv,5.04,1.275,strain % ; error %
+5A,dv,5.12,1.306,strain % ; error %
+5A,dv,5.20,1.353,strain % ; error %
+5A,dv,5.28,1.407,strain % ; error %
+5A,dv,5.36,1.466,strain % ; error %
+5A,dv,5.44,1.479,strain % ; error %
+5A,dv,5.52,1.468,strain % ; error %
+5A,dv,5.60,1.514,strain % ; error %
+5A,dv,5.68,1.595,strain % ; error %
+5A,dv,5.76,1.601,strain % ; error %
+5A,dv,5.84,1.602,strain % ; error %
+5A,dv,5.92,1.655,strain % ; error %
+5A,dv,6.00,1.679,strain % ; error %
+5A,dv,6.08,1.718,strain % ; error %
+5A,dv,6.16,1.717,strain % ; error %
+5A,dv,6.24,1.742,strain % ; error %
+5A,dv,6.32,1.755,strain % ; error %
+5A,dv,6.40,1.801,strain % ; error %
+5A,dv,6.48,1.829,strain % ; error %
+5A,dv,6.56,1.803,strain % ; error %
+5A,dv,6.64,1.897,strain % ; error %
+5A,dv,6.72,1.857,strain % ; error %
+5A,dv,6.80,1.832,strain % ; error %
+5A,dv,6.88,1.891,strain % ; error %
+5A,dv,6.96,1.854,strain % ; error %
+5A,dv,7.04,1.891,strain % ; error %
+5A,dv,7.12,1.935,strain % ; error %
+5A,dv,7.20,1.894,strain % ; error %
+5A,dv,7.28,1.912,strain % ; error %
+5A,dv,7.36,1.897,strain % ; error %
+5A,dv,7.44,1.887,strain % ; error %
+5A,dv,7.52,1.870,strain % ; error %
+5A,dv,7.60,1.864,strain % ; error %
+5A,dv,7.68,1.832,strain % ; error %
+5A,dv,7.76,1.803,strain % ; error %
+5A,dv,7.84,1.809,strain % ; error %
+5A,dv,7.92,1.808,strain % ; error %
+5A,dv,8.00,1.775,strain % ; error %
+5A,dv,8.08,1.767,strain % ; error %
+5A,dv,8.16,1.746,strain % ; error %
+5A,dv,8.24,1.771,strain % ; error %
+5A,dv,8.32,1.759,strain % ; error %
+5A,dv,8.40,1.744,strain % ; error %
+5A,dv,8.48,1.692,strain % ; error %
+5A,dv,8.56,1.741,strain % ; error %
+5A,dv,8.64,1.763,strain % ; error %
+5A,dv,8.72,1.719,strain % ; error %
+5A,dv,8.80,1.725,strain % ; error %
+5A,dv,8.88,1.726,strain % ; error %
+5A,dv,8.96,1.765,strain % ; error %
+5A,dv,9.04,1.779,strain % ; error %
+5A,dv,9.12,1.723,strain % ; error %
+5A,dv,9.20,1.708,strain % ; error %
+5A,dv,9.28,1.728,strain % ; error %
+5A,dv,9.36,1.750,strain % ; error %
+5A,dv,9.44,1.721,strain % ; error %
+5A,dv,9.52,1.741,strain % ; error %
+5A,dv,9.60,1.829,strain % ; error %
+5A,dv,9.68,1.961,strain % ; error %
+5A,dv,9.76,2.100,strain % ; error %
+5A,dv,9.84,2.196,strain % ; error %
+5A,dv,9.92,2.311,strain % ; error %
+5A,dv,10.00,2.411,strain % ; error %
+5A,dv,10.08,2.428,strain % ; error %
+5A,dv,10.16,2.331,strain % ; error %
+5A,dv,10.24,2.222,strain % ; error %
+5A,dv,10.32,2.179,strain % ; error %
+5A,dv,10.40,2.164,strain % ; error %
+5A,dv,10.48,2.120,strain % ; error %
+5A,dv,10.56,2.056,strain % ; error %
+5A,dv,10.64,2.048,strain % ; error %
+5A,dv,10.72,2.044,strain % ; error %
+5A,dv,10.80,2.009,strain % ; error %
+5A,dv,10.88,1.987,strain % ; error %
+5A,dv,10.96,1.899,strain % ; error %
+5A,dv,11.04,1.924,strain % ; error %
+5A,dv,11.12,1.944,strain % ; error %
+5A,dv,11.20,1.887,strain % ; error %
+5A,dv,11.28,1.884,strain % ; error %
+5A,dv,11.36,1.854,strain % ; error %
+5A,dv,11.44,1.843,strain % ; error %
+5A,dv,11.52,1.911,strain % ; error %
+5A,dv,11.60,1.877,strain % ; error %
+5A,dv,11.68,1.844,strain % ; error %
+5A,dv,11.76,1.859,strain % ; error %
+5A,dv,11.84,1.829,strain % ; error %
+5A,dv,11.92,1.831,strain % ; error %
+5A,dv,12.00,1.809,strain % ; error %
+5A,dv,12.08,1.738,strain % ; error %
+5A,dv,12.16,1.761,strain % ; error %
+5A,dv,12.24,1.826,strain % ; error %
+5A,dv,12.32,1.806,strain % ; error %
+5A,dv,12.40,1.770,strain % ; error %
+5A,dv,12.48,1.794,strain % ; error %
+5A,dv,12.56,1.787,strain % ; error %
+5A,dv,12.64,1.868,strain % ; error %
+5A,dv,12.72,1.813,strain % ; error %
+5A,dv,12.80,1.740,strain % ; error %
+5A,dv,12.88,1.771,strain % ; error %
+5A,dv,12.96,1.815,strain % ; error %
+5A,dv,13.04,1.804,strain % ; error %
+5A,dv,13.12,1.784,strain % ; error %
+5A,dv,13.20,1.794,strain % ; error %
+5A,dv,13.28,1.825,strain % ; error %
+5A,dv,13.36,1.883,strain % ; error %
+5A,dv,13.44,1.845,strain % ; error %
+5A,dv,13.52,1.792,strain % ; error %
+5A,dv,13.60,1.818,strain % ; error %
+5A,dv,13.68,1.899,strain % ; error %
+5A,dv,13.76,1.934,strain % ; error %
+5A,dv,13.84,1.873,strain % ; error %
+5A,dv,13.92,1.891,strain % ; error %
+5A,dv,14.00,1.938,strain % ; error %
+5A,dv,14.08,1.993,strain % ; error %
+5A,dv,14.16,1.998,strain % ; error %
+5A,dv,14.24,1.936,strain % ; error %
+5A,dv,14.32,1.972,strain % ; error %
+5A,dv,14.40,2.042,strain % ; error %
+5A,dv,14.48,2.029,strain % ; error %
+5A,dv,14.56,1.999,strain % ; error %
+5A,dv,14.64,1.998,strain % ; error %
+5A,dv,14.72,2.059,strain % ; error %
+5A,dv,14.80,2.130,strain % ; error %
+5A,dv,14.88,2.094,strain % ; error %
+5A,dv,14.96,2.026,strain % ; error %
+5A,dv,15.04,2.017,strain % ; error %
+5A,dv,15.12,2.014,strain % ; error %
+5A,dv,15.20,2.073,strain % ; error %
+5A,dv,15.28,2.048,strain % ; error %
+5A,dv,15.36,2.009,strain % ; error %
+5A,dv,15.44,2.018,strain % ; error %
+5A,dv,15.52,2.021,strain % ; error %
+5A,dv,15.60,2.006,strain % ; error %
+5A,dv,15.68,1.976,strain % ; error %
+5A,dv,15.76,1.927,strain % ; error %
+5A,dv,15.84,1.964,strain % ; error %
+5A,dv,15.92,2.019,strain % ; error %
+5A,dv,16.00,1.987,strain % ; error %
+5A,dv,16.08,1.941,strain % ; error %
+5A,dv,16.16,1.875,strain % ; error %
+5A,dv,16.24,1.909,strain % ; error %
+5A,dv,16.32,1.944,strain % ; error %
+5A,dv,16.40,1.947,strain % ; error %
+5A,dv,16.48,1.906,strain % ; error %
+5A,dv,16.56,1.905,strain % ; error %
+5A,dv,16.64,1.904,strain % ; error %
+5A,dv,16.72,1.893,strain % ; error %
+5A,dv,16.80,1.882,strain % ; error %
+5A,dv,16.88,1.837,strain % ; error %
+5A,dv,16.96,1.875,strain % ; error %
+5A,dv,17.04,1.922,strain % ; error %
+5A,dv,17.12,1.936,strain % ; error %
+5A,dv,17.20,1.918,strain % ; error %
+5A,dv,17.28,1.920,strain % ; error %
+5A,dv,17.36,1.940,strain % ; error %
+5A,dv,17.44,1.967,strain % ; error %
+5A,dv,17.52,2.039,strain % ; error %
+5A,dv,17.60,1.964,strain % ; error %
+5A,dv,17.68,1.918,strain % ; error %
+5A,dv,17.76,2.023,strain % ; error %
+5A,dv,17.84,2.070,strain % ; error %
+5A,dv,17.92,2.091,strain % ; error %
+5A,dv,18.00,2.042,strain % ; error %
+5A,dv,18.08,1.999,strain % ; error %
+5A,dv,18.16,2.091,strain % ; error %
+5A,dv,18.24,2.114,strain % ; error %
+5A,dv,18.32,2.088,strain % ; error %
+5A,dv,18.40,2.059,strain % ; error %
+5A,dv,18.48,2.076,strain % ; error %
+5A,dv,18.56,2.188,strain % ; error %
+5A,dv,18.64,2.200,strain % ; error %
+5A,dv,18.72,2.158,strain % ; error %
+5A,dv,18.80,2.105,strain % ; error %
+5A,dv,18.88,2.136,strain % ; error %
+5A,dv,18.96,2.197,strain % ; error %
+5A,dv,19.04,2.247,strain % ; error %
+5A,dv,19.12,2.236,strain % ; error %
+5A,dv,19.20,2.261,strain % ; error %
+5A,dv,19.28,2.346,strain % ; error %
+5A,dv,19.36,2.409,strain % ; error %
+5A,dv,19.44,2.472,strain % ; error %
+5A,dv,19.52,2.409,strain % ; error %
+5A,dv,19.60,2.424,strain % ; error %
+5A,dv,19.68,2.445,strain % ; error %
+5A,dv,19.76,2.492,strain % ; error %
+5A,dv,19.84,2.484,strain % ; error %
+5A,dv,19.92,2.421,strain % ; error %
+5A,dv,20.00,2.422,strain % ; error %
+5A,DF,0.00,-0.000,strain % ; error %
+5A,DF,0.16,-0.000,strain % ; error %
+5A,DF,0.24,0.017,strain % ; error %
+5A,DF,0.32,0.007,strain % ; error %
+5A,DF,0.40,0.015,strain % ; error %
+5A,DF,0.48,-0.020,strain % ; error %
+5A,DF,0.56,0.083,strain % ; error %
+5A,DF,0.64,0.093,strain % ; error %
+5A,DF,0.72,0.169,strain % ; error %
+5A,DF,0.80,0.235,strain % ; error %
+5A,DF,0.88,0.321,strain % ; error %
+5A,DF,0.96,0.415,strain % ; error %
+5A,DF,1.04,0.413,strain % ; error %
+5A,DF,1.12,0.481,strain % ; error %
+5A,DF,1.20,0.586,strain % ; error %
+5A,DF,1.28,0.653,strain % ; error %
+5A,DF,1.36,0.757,strain % ; error %
+5A,DF,1.44,0.817,strain % ; error %
+5A,DF,1.52,0.904,strain % ; error %
+5A,DF,1.60,0.915,strain % ; error %
+5A,DF,1.68,0.838,strain % ; error %
+5A,DF,1.76,0.759,strain % ; error %
+5A,DF,1.84,0.762,strain % ; error %
+5A,DF,1.92,0.621,strain % ; error %
+5A,DF,2.00,0.546,strain % ; error %
+5A,DF,2.08,0.534,strain % ; error %
+5A,DF,2.16,0.473,strain % ; error %
+5A,DF,2.24,0.567,strain % ; error %
+5A,DF,2.32,0.614,strain % ; error %
+5A,DF,2.40,0.662,strain % ; error %
+5A,DF,2.48,0.867,strain % ; error %
+5A,DF,2.56,0.910,strain % ; error %
+5A,DF,2.64,0.887,strain % ; error %
+5A,DF,2.72,0.846,strain % ; error %
+5A,DF,2.80,0.825,strain % ; error %
+5A,DF,2.88,0.862,strain % ; error %
+5A,DF,2.96,0.833,strain % ; error %
+5A,DF,3.04,0.824,strain % ; error %
+5A,DF,3.12,0.889,strain % ; error %
+5A,DF,3.20,1.024,strain % ; error %
+5A,DF,3.28,1.099,strain % ; error %
+5A,DF,3.36,1.040,strain % ; error %
+5A,DF,3.44,1.071,strain % ; error %
+5A,DF,3.52,1.104,strain % ; error %
+5A,DF,3.60,1.135,strain % ; error %
+5A,DF,3.68,1.101,strain % ; error %
+5A,DF,3.76,1.083,strain % ; error %
+5A,DF,3.84,1.183,strain % ; error %
+5A,DF,3.92,1.214,strain % ; error %
+5A,DF,4.00,1.244,strain % ; error %
+5A,DF,4.08,1.211,strain % ; error %
+5A,DF,4.16,1.212,strain % ; error %
+5A,DF,4.24,1.305,strain % ; error %
+5A,DF,4.32,1.306,strain % ; error %
+5A,DF,4.40,1.318,strain % ; error %
+5A,DF,4.48,1.363,strain % ; error %
+5A,DF,4.56,1.404,strain % ; error %
+5A,DF,4.64,1.441,strain % ; error %
+5A,DF,4.72,1.442,strain % ; error %
+5A,DF,4.80,1.428,strain % ; error %
+5A,DF,4.88,1.478,strain % ; error %
+5A,DF,4.96,1.542,strain % ; error %
+5A,DF,5.04,1.560,strain % ; error %
+5A,DF,5.12,1.589,strain % ; error %
+5A,DF,5.20,1.641,strain % ; error %
+5A,DF,5.28,1.701,strain % ; error %
+5A,DF,5.36,1.741,strain % ; error %
+5A,DF,5.44,1.749,strain % ; error %
+5A,DF,5.52,1.740,strain % ; error %
+5A,DF,5.60,1.782,strain % ; error %
+5A,DF,5.68,1.863,strain % ; error %
+5A,DF,5.76,1.846,strain % ; error %
+5A,DF,5.84,1.848,strain % ; error %
+5A,DF,5.92,1.909,strain % ; error %
+5A,DF,6.00,1.921,strain % ; error %
+5A,DF,6.08,1.951,strain % ; error %
+5A,DF,6.16,1.921,strain % ; error %
+5A,DF,6.24,1.950,strain % ; error %
+5A,DF,6.32,1.968,strain % ; error %
+5A,DF,6.40,2.025,strain % ; error %
+5A,DF,6.48,2.058,strain % ; error %
+5A,DF,6.56,2.044,strain % ; error %
+5A,DF,6.64,2.135,strain % ; error %
+5A,DF,6.72,2.072,strain % ; error %
+5A,DF,6.80,2.033,strain % ; error %
+5A,DF,6.88,2.096,strain % ; error %
+5A,DF,6.96,2.053,strain % ; error %
+5A,DF,7.04,2.099,strain % ; error %
+5A,DF,7.12,2.100,strain % ; error %
+5A,DF,7.20,2.038,strain % ; error %
+5A,DF,7.28,2.073,strain % ; error %
+5A,DF,7.36,2.043,strain % ; error %
+5A,DF,7.44,2.061,strain % ; error %
+5A,DF,7.52,2.041,strain % ; error %
+5A,DF,7.60,2.021,strain % ; error %
+5A,DF,7.68,2.009,strain % ; error %
+5A,DF,7.76,1.967,strain % ; error %
+5A,DF,7.84,1.995,strain % ; error %
+5A,DF,7.92,1.985,strain % ; error %
+5A,DF,8.00,1.955,strain % ; error %
+5A,DF,8.08,1.961,strain % ; error %
+5A,DF,8.16,1.918,strain % ; error %
+5A,DF,8.24,1.945,strain % ; error %
+5A,DF,8.32,1.900,strain % ; error %
+5A,DF,8.40,1.873,strain % ; error %
+5A,DF,8.48,1.819,strain % ; error %
+5A,DF,8.56,1.837,strain % ; error %
+5A,DF,8.64,1.881,strain % ; error %
+5A,DF,8.72,1.889,strain % ; error %
+5A,DF,8.80,2.006,strain % ; error %
+5A,DF,8.88,2.103,strain % ; error %
+5A,DF,8.96,2.206,strain % ; error %
+5A,DF,9.04,2.257,strain % ; error %
+5A,DF,9.12,2.128,strain % ; error %
+5A,DF,9.20,2.020,strain % ; error %
+5A,DF,9.28,1.920,strain % ; error %
+5A,DF,9.36,1.875,strain % ; error %
+5A,DF,9.44,1.792,strain % ; error %
+5A,DF,9.52,1.781,strain % ; error %
+5A,DF,9.60,1.980,strain % ; error %
+5A,DF,9.68,2.341,strain % ; error %
+5A,DF,9.76,2.811,strain % ; error %
+5A,DF,9.84,3.234,strain % ; error %
+5A,DF,9.92,3.590,strain % ; error %
+5A,DF,10.00,3.746,strain % ; error %
+5A,DF,10.08,3.612,strain % ; error %
+5A,DF,10.16,3.454,strain % ; error %
+5A,DF,10.24,3.340,strain % ; error %
+5A,DF,10.32,3.351,strain % ; error %
+5A,DF,10.40,3.365,strain % ; error %
+5A,DF,10.48,3.358,strain % ; error %
+5A,DF,10.56,3.354,strain % ; error %
+5A,DF,10.64,3.325,strain % ; error %
+5A,DF,10.72,3.348,strain % ; error %
+5A,DF,10.80,3.347,strain % ; error %
+5A,DF,10.88,3.367,strain % ; error %
+5A,DF,10.96,3.359,strain % ; error %
+5A,DF,11.04,3.401,strain % ; error %
+5A,DF,11.12,3.518,strain % ; error %
+5A,DF,11.20,3.595,strain % ; error %
+5A,DF,11.28,3.776,strain % ; error %
+5A,DF,11.36,3.851,strain % ; error %
+5A,DF,11.44,3.886,strain % ; error %
+5A,DF,11.52,4.056,strain % ; error %
+5A,DF,11.60,4.067,strain % ; error %
+5A,DF,11.68,4.137,strain % ; error %
+5A,DF,11.76,4.184,strain % ; error %
+5A,DF,11.84,4.104,strain % ; error %
+5A,DF,11.92,4.071,strain % ; error %
+5A,DF,12.00,3.937,strain % ; error %
+5A,DF,12.08,3.790,strain % ; error %
+5A,DF,12.16,3.693,strain % ; error %
+5A,DF,12.24,3.599,strain % ; error %
+5A,DF,12.32,3.446,strain % ; error %
+5A,DF,12.40,3.351,strain % ; error %
+5A,DF,12.48,3.341,strain % ; error %
+5A,DF,12.56,3.368,strain % ; error %
+5A,DF,12.64,3.404,strain % ; error %
+5A,DF,12.72,3.264,strain % ; error %
+5A,DF,12.80,3.212,strain % ; error %
+5A,DF,12.88,3.171,strain % ; error %
+5A,DF,12.96,3.205,strain % ; error %
+5A,DF,13.04,3.250,strain % ; error %
+5A,DF,13.12,3.356,strain % ; error %
+5A,DF,13.20,3.458,strain % ; error %
+5A,DF,13.28,3.505,strain % ; error %
+5A,DF,13.36,3.585,strain % ; error %
+5A,DF,13.44,3.567,strain % ; error %
+5A,DF,13.52,3.589,strain % ; error %
+5A,DF,13.60,3.560,strain % ; error %
+5A,DF,13.68,3.561,strain % ; error %
+5A,DF,13.76,3.579,strain % ; error %
+5A,DF,13.84,3.557,strain % ; error %
+5A,DF,13.92,3.612,strain % ; error %
+5A,DF,14.00,3.651,strain % ; error %
+5A,DF,14.08,3.664,strain % ; error %
+5A,DF,14.16,3.663,strain % ; error %
+5A,DF,14.24,3.618,strain % ; error %
+5A,DF,14.32,3.618,strain % ; error %
+5A,DF,14.40,3.628,strain % ; error %
+5A,DF,14.48,3.603,strain % ; error %
+5A,DF,14.56,3.611,strain % ; error %
+5A,DF,14.64,3.685,strain % ; error %
+5A,DF,14.72,3.710,strain % ; error %
+5A,DF,14.80,3.713,strain % ; error %
+5A,DF,14.88,3.646,strain % ; error %
+5A,DF,14.96,3.575,strain % ; error %
+5A,DF,15.04,3.596,strain % ; error %
+5A,DF,15.12,3.587,strain % ; error %
+5A,DF,15.20,3.700,strain % ; error %
+5A,DF,15.28,3.700,strain % ; error %
+5A,DF,15.36,3.692,strain % ; error %
+5A,DF,15.44,3.633,strain % ; error %
+5A,DF,15.52,3.581,strain % ; error %
+5A,DF,15.60,3.500,strain % ; error %
+5A,DF,15.68,3.515,strain % ; error %
+5A,DF,15.76,3.539,strain % ; error %
+5A,DF,15.84,3.555,strain % ; error %
+5A,DF,15.92,3.599,strain % ; error %
+5A,DF,16.00,3.516,strain % ; error %
+5A,DF,16.08,3.497,strain % ; error %
+5A,DF,16.16,3.414,strain % ; error %
+5A,DF,16.24,3.413,strain % ; error %
+5A,DF,16.32,3.504,strain % ; error %
+5A,DF,16.40,3.496,strain % ; error %
+5A,DF,16.48,3.551,strain % ; error %
+5A,DF,16.56,3.445,strain % ; error %
+5A,DF,16.64,3.427,strain % ; error %
+5A,DF,16.72,3.398,strain % ; error %
+5A,DF,16.80,3.385,strain % ; error %
+5A,DF,16.88,3.370,strain % ; error %
+5A,DF,16.96,3.463,strain % ; error %
+5A,DF,17.04,3.458,strain % ; error %
+5A,DF,17.12,3.446,strain % ; error %
+5A,DF,17.20,3.366,strain % ; error %
+5A,DF,17.28,3.348,strain % ; error %
+5A,DF,17.36,3.497,strain % ; error %
+5A,DF,17.44,3.513,strain % ; error %
+5A,DF,17.52,3.612,strain % ; error %
+5A,DF,17.60,3.505,strain % ; error %
+5A,DF,17.68,3.449,strain % ; error %
+5A,DF,17.76,3.593,strain % ; error %
+5A,DF,17.84,3.646,strain % ; error %
+5A,DF,17.92,3.680,strain % ; error %
+5A,DF,18.00,3.681,strain % ; error %
+5A,DF,18.08,3.632,strain % ; error %
+5A,DF,18.16,3.691,strain % ; error %
+5A,DF,18.24,3.812,strain % ; error %
+5A,DF,18.32,3.755,strain % ; error %
+5A,DF,18.40,3.824,strain % ; error %
+5A,DF,18.48,3.799,strain % ; error %
+5A,DF,18.56,3.791,strain % ; error %
+5A,DF,18.64,3.813,strain % ; error %
+5A,DF,18.72,3.686,strain % ; error %
+5A,DF,18.80,3.648,strain % ; error %
+5A,DF,18.88,3.713,strain % ; error %
+5A,DF,18.96,4.217,strain % ; error %
+5A,DF,19.04,4.951,strain % ; error %
+5A,DF,19.12,4.934,strain % ; error %
+5A,DF,19.20,4.865,strain % ; error %
+5A,DF,19.28,5.240,strain % ; error %
+5A,DF,19.36,5.495,strain % ; error %
+5A,DF,19.44,5.363,strain % ; error %
+5A,DF,19.52,5.179,strain % ; error %
+5A,DF,19.60,5.178,strain % ; error %
+5A,DF,19.68,5.846,strain % ; error %
+5A,DF,19.76,6.987,strain % ; error %
+5A,DF,19.84,8.755,strain % ; error %
+5A,DF,19.92,10.989,strain % ; error %
+5A,DF,20.00,12.538,strain % ; error %
+5A,DF+SN,0.00,-0.000,strain % ; error %
+5A,DF+SN,0.16,-0.000,strain % ; error %
+5A,DF+SN,0.24,0.018,strain % ; error %
+5A,DF+SN,0.32,0.002,strain % ; error %
+5A,DF+SN,0.40,0.007,strain % ; error %
+5A,DF+SN,0.48,-0.047,strain % ; error %
+5A,DF+SN,0.56,0.025,strain % ; error %
+5A,DF+SN,0.64,-0.019,strain % ; error %
+5A,DF+SN,0.72,0.006,strain % ; error %
+5A,DF+SN,0.80,-0.001,strain % ; error %
+5A,DF+SN,0.88,-0.006,strain % ; error %
+5A,DF+SN,0.96,-0.004,strain % ; error %
+5A,DF+SN,1.04,-0.073,strain % ; error %
+5A,DF+SN,1.12,-0.067,strain % ; error %
+5A,DF+SN,1.20,-0.053,strain % ; error %
+5A,DF+SN,1.28,-0.076,strain % ; error %
+5A,DF+SN,1.36,-0.055,strain % ; error %
+5A,DF+SN,1.44,-0.062,strain % ; error %
+5A,DF+SN,1.52,-0.027,strain % ; error %
+5A,DF+SN,1.60,-0.038,strain % ; error %
+5A,DF+SN,1.68,-0.058,strain % ; error %
+5A,DF+SN,1.76,-0.057,strain % ; error %
+5A,DF+SN,1.84,-0.023,strain % ; error %
+5A,DF+SN,1.92,-0.040,strain % ; error %
+5A,DF+SN,2.00,-0.051,strain % ; error %
+5A,DF+SN,2.08,-0.039,strain % ; error %
+5A,DF+SN,2.16,-0.075,strain % ; error %
+5A,DF+SN,2.24,-0.040,strain % ; error %
+5A,DF+SN,2.32,-0.067,strain % ; error %
+5A,DF+SN,2.40,-0.080,strain % ; error %
+5A,DF+SN,2.48,-0.056,strain % ; error %
+5A,DF+SN,2.56,-0.064,strain % ; error %
+5A,DF+SN,2.64,-0.063,strain % ; error %
+5A,DF+SN,2.72,-0.103,strain % ; error %
+5A,DF+SN,2.80,-0.090,strain % ; error %
+5A,DF+SN,2.88,-0.074,strain % ; error %
+5A,DF+SN,2.96,-0.081,strain % ; error %
+5A,DF+SN,3.04,-0.094,strain % ; error %
+5A,DF+SN,3.12,-0.083,strain % ; error %
+5A,DF+SN,3.20,-0.069,strain % ; error %
+5A,DF+SN,3.28,-0.066,strain % ; error %
+5A,DF+SN,3.36,-0.082,strain % ; error %
+5A,DF+SN,3.44,-0.083,strain % ; error %
+5A,DF+SN,3.52,-0.066,strain % ; error %
+5A,DF+SN,3.60,-0.060,strain % ; error %
+5A,DF+SN,3.68,-0.073,strain % ; error %
+5A,DF+SN,3.76,-0.077,strain % ; error %
+5A,DF+SN,3.84,-0.066,strain % ; error %
+5A,DF+SN,3.92,-0.059,strain % ; error %
+5A,DF+SN,4.00,-0.065,strain % ; error %
+5A,DF+SN,4.08,-0.071,strain % ; error %
+5A,DF+SN,4.16,-0.067,strain % ; error %
+5A,DF+SN,4.24,-0.052,strain % ; error %
+5A,DF+SN,4.32,-0.057,strain % ; error %
+5A,DF+SN,4.40,-0.065,strain % ; error %
+5A,DF+SN,4.48,-0.065,strain % ; error %
+5A,DF+SN,4.56,-0.056,strain % ; error %
+5A,DF+SN,4.64,-0.047,strain % ; error %
+5A,DF+SN,4.72,-0.061,strain % ; error %
+5A,DF+SN,4.80,-0.064,strain % ; error %
+5A,DF+SN,4.88,-0.056,strain % ; error %
+5A,DF+SN,4.96,-0.049,strain % ; error %
+5A,DF+SN,5.04,-0.055,strain % ; error %
+5A,DF+SN,5.12,-0.061,strain % ; error %
+5A,DF+SN,5.20,-0.055,strain % ; error %
+5A,DF+SN,5.28,-0.048,strain % ; error %
+5A,DF+SN,5.36,-0.048,strain % ; error %
+5A,DF+SN,5.44,-0.058,strain % ; error %
+5A,DF+SN,5.52,-0.056,strain % ; error %
+5A,DF+SN,5.60,-0.049,strain % ; error %
+5A,DF+SN,5.68,-0.042,strain % ; error %
+5A,DF+SN,5.76,-0.054,strain % ; error %
+5A,DF+SN,5.84,-0.059,strain % ; error %
+5A,DF+SN,5.92,-0.053,strain % ; error %
+5A,DF+SN,6.00,-0.054,strain % ; error %
+5A,DF+SN,6.08,-0.049,strain % ; error %
+5A,DF+SN,6.16,-0.066,strain % ; error %
+5A,DF+SN,6.24,-0.056,strain % ; error %
+5A,DF+SN,6.32,-0.058,strain % ; error %
+5A,DF+SN,6.40,-0.044,strain % ; error %
+5A,DF+SN,6.48,-0.044,strain % ; error %
+5A,DF+SN,6.56,-0.074,strain % ; error %
+5A,DF+SN,6.64,-0.045,strain % ; error %
+5A,DF+SN,6.72,-0.059,strain % ; error %
+5A,DF+SN,6.80,-0.045,strain % ; error %
+5A,DF+SN,6.88,-0.044,strain % ; error %
+5A,DF+SN,6.96,-0.064,strain % ; error %
+5A,DF+SN,7.04,-0.047,strain % ; error %
+5A,DF+SN,7.12,-0.040,strain % ; error %
+5A,DF+SN,7.20,-0.055,strain % ; error %
+5A,DF+SN,7.28,-0.052,strain % ; error %
+5A,DF+SN,7.36,-0.054,strain % ; error %
+5A,DF+SN,7.44,-0.037,strain % ; error %
+5A,DF+SN,7.52,-0.040,strain % ; error %
+5A,DF+SN,7.60,-0.050,strain % ; error %
+5A,DF+SN,7.68,-0.057,strain % ; error %
+5A,DF+SN,7.84,-0.035,strain % ; error %
+5A,DF+SN,7.92,-0.037,strain % ; error %
+5A,DF+SN,8.00,-0.051,strain % ; error %
+5A,DF+SN,8.08,-0.049,strain % ; error %
+5A,DF+SN,8.16,-0.041,strain % ; error %
+5A,DF+SN,8.24,-0.029,strain % ; error %
+5A,DF+SN,8.32,-0.051,strain % ; error %
+5A,DF+SN,8.40,-0.042,strain % ; error %
+5A,DF+SN,8.48,-0.049,strain % ; error %
+5A,DF+SN,8.56,-0.029,strain % ; error %
+5A,DF+SN,8.64,-0.038,strain % ; error %
+5A,DF+SN,8.72,-0.052,strain % ; error %
+5A,DF+SN,8.80,-0.043,strain % ; error %
+5A,DF+SN,8.88,-0.035,strain % ; error %
+5A,DF+SN,8.96,-0.035,strain % ; error %
+5A,DF+SN,9.04,-0.039,strain % ; error %
+5A,DF+SN,9.12,-0.056,strain % ; error %
+5A,DF+SN,9.20,-0.041,strain % ; error %
+5A,DF+SN,9.28,-0.035,strain % ; error %
+5A,DF+SN,9.36,-0.027,strain % ; error %
+5A,DF+SN,9.44,-0.026,strain % ; error %
+5A,DF+SN,9.52,-0.020,strain % ; error %
+5A,DF+SN,9.60,-0.006,strain % ; error %
+5A,DF+SN,9.68,0.019,strain % ; error %
+5A,DF+SN,9.76,0.024,strain % ; error %
+5A,DF+SN,9.84,0.014,strain % ; error %
+5A,DF+SN,9.92,0.039,strain % ; error %
+5A,DF+SN,10.00,0.054,strain % ; error %
+5A,DF+SN,10.08,0.066,strain % ; error %
+5A,DF+SN,10.16,0.058,strain % ; error %
+5A,DF+SN,10.24,0.057,strain % ; error %
+5A,DF+SN,10.32,0.084,strain % ; error %
+5A,DF+SN,10.40,0.108,strain % ; error %
+5A,DF+SN,10.48,0.120,strain % ; error %
+5A,DF+SN,10.56,0.118,strain % ; error %
+5A,DF+SN,10.64,0.143,strain % ; error %
+5A,DF+SN,10.72,0.182,strain % ; error %
+5A,DF+SN,10.80,0.209,strain % ; error %
+5A,DF+SN,10.88,0.214,strain % ; error %
+5A,DF+SN,10.96,0.230,strain % ; error %
+5A,DF+SN,11.04,0.263,strain % ; error %
+5A,DF+SN,11.12,0.280,strain % ; error %
+5A,DF+SN,11.20,0.267,strain % ; error %
+5A,DF+SN,11.28,0.274,strain % ; error %
+5A,DF+SN,11.36,0.252,strain % ; error %
+5A,DF+SN,11.44,0.277,strain % ; error %
+5A,DF+SN,11.52,0.299,strain % ; error %
+5A,DF+SN,11.60,0.262,strain % ; error %
+5A,DF+SN,11.68,0.257,strain % ; error %
+5A,DF+SN,11.76,0.264,strain % ; error %
+5A,DF+SN,11.84,0.263,strain % ; error %
+5A,DF+SN,11.92,0.277,strain % ; error %
+5A,DF+SN,12.00,0.254,strain % ; error %
+5A,DF+SN,12.08,0.240,strain % ; error %
+5A,DF+SN,12.16,0.267,strain % ; error %
+5A,DF+SN,12.24,0.262,strain % ; error %
+5A,DF+SN,12.32,0.251,strain % ; error %
+5A,DF+SN,12.40,0.237,strain % ; error %
+5A,DF+SN,12.48,0.235,strain % ; error %
+5A,DF+SN,12.56,0.257,strain % ; error %
+5A,DF+SN,12.64,0.251,strain % ; error %
+5A,DF+SN,12.72,0.231,strain % ; error %
+5A,DF+SN,12.80,0.224,strain % ; error %
+5A,DF+SN,12.88,0.242,strain % ; error %
+5A,DF+SN,12.96,0.237,strain % ; error %
+5A,DF+SN,13.04,0.246,strain % ; error %
+5A,DF+SN,13.12,0.205,strain % ; error %
+5A,DF+SN,13.20,0.217,strain % ; error %
+5A,DF+SN,13.28,0.232,strain % ; error %
+5A,DF+SN,13.36,0.221,strain % ; error %
+5A,DF+SN,13.44,0.212,strain % ; error %
+5A,DF+SN,13.52,0.203,strain % ; error %
+5A,DF+SN,13.60,0.212,strain % ; error %
+5A,DF+SN,13.68,0.226,strain % ; error %
+5A,DF+SN,13.76,0.214,strain % ; error %
+5A,DF+SN,13.84,0.188,strain % ; error %
+5A,DF+SN,13.92,0.199,strain % ; error %
+5A,DF+SN,14.00,0.213,strain % ; error %
+5A,DF+SN,14.08,0.204,strain % ; error %
+5A,DF+SN,14.16,0.200,strain % ; error %
+5A,DF+SN,14.24,0.180,strain % ; error %
+5A,DF+SN,14.32,0.193,strain % ; error %
+5A,DF+SN,14.40,0.209,strain % ; error %
+5A,DF+SN,14.48,0.192,strain % ; error %
+5A,DF+SN,14.56,0.187,strain % ; error %
+5A,DF+SN,14.64,0.178,strain % ; error %
+5A,DF+SN,14.72,0.192,strain % ; error %
+5A,DF+SN,14.80,0.198,strain % ; error %
+5A,DF+SN,14.88,0.186,strain % ; error %
+5A,DF+SN,14.96,0.172,strain % ; error %
+5A,DF+SN,15.04,0.180,strain % ; error %
+5A,DF+SN,15.12,0.183,strain % ; error %
+5A,DF+SN,15.20,0.191,strain % ; error %
+5A,DF+SN,15.28,0.179,strain % ; error %
+5A,DF+SN,15.36,0.165,strain % ; error %
+5A,DF+SN,15.44,0.175,strain % ; error %
+5A,DF+SN,15.52,0.183,strain % ; error %
+5A,DF+SN,15.60,0.180,strain % ; error %
+5A,DF+SN,15.68,0.166,strain % ; error %
+5A,DF+SN,15.76,0.157,strain % ; error %
+5A,DF+SN,15.84,0.172,strain % ; error %
+5A,DF+SN,15.92,0.179,strain % ; error %
+5A,DF+SN,16.00,0.171,strain % ; error %
+5A,DF+SN,16.08,0.156,strain % ; error %
+5A,DF+SN,16.16,0.158,strain % ; error %
+5A,DF+SN,16.24,0.168,strain % ; error %
+5A,DF+SN,16.32,0.195,strain % ; error %
+5A,DF+SN,16.40,0.157,strain % ; error %
+5A,DF+SN,16.48,0.158,strain % ; error %
+5A,DF+SN,16.56,0.166,strain % ; error %
+5A,DF+SN,16.64,0.163,strain % ; error %
+5A,DF+SN,16.72,0.180,strain % ; error %
+5A,DF+SN,16.80,0.157,strain % ; error %
+5A,DF+SN,16.88,0.137,strain % ; error %
+5A,DF+SN,16.96,0.171,strain % ; error %
+5A,DF+SN,17.04,0.174,strain % ; error %
+5A,DF+SN,17.12,0.164,strain % ; error %
+5A,DF+SN,17.20,0.150,strain % ; error %
+5A,DF+SN,17.28,0.146,strain % ; error %
+5A,DF+SN,17.36,0.167,strain % ; error %
+5A,DF+SN,17.44,0.166,strain % ; error %
+5A,DF+SN,17.52,0.161,strain % ; error %
+5A,DF+SN,17.60,0.136,strain % ; error %
+5A,DF+SN,17.68,0.146,strain % ; error %
+5A,DF+SN,17.76,0.155,strain % ; error %
+5A,DF+SN,17.84,0.163,strain % ; error %
+5A,DF+SN,17.92,0.138,strain % ; error %
+5A,DF+SN,18.00,0.130,strain % ; error %
+5A,DF+SN,18.08,0.136,strain % ; error %
+5A,DF+SN,18.16,0.147,strain % ; error %
+5A,DF+SN,18.24,0.144,strain % ; error %
+5A,DF+SN,18.32,0.120,strain % ; error %
+5A,DF+SN,18.40,0.108,strain % ; error %
+5A,DF+SN,18.48,0.124,strain % ; error %
+5A,DF+SN,18.56,0.149,strain % ; error %
+5A,DF+SN,18.64,0.140,strain % ; error %
+5A,DF+SN,18.72,0.154,strain % ; error %
+5A,DF+SN,18.80,0.146,strain % ; error %
+5A,DF+SN,18.88,0.193,strain % ; error %
+5A,DF+SN,18.96,0.231,strain % ; error %
+5A,DF+SN,19.04,0.242,strain % ; error %
+5A,DF+SN,19.12,0.367,strain % ; error %
+5A,DF+SN,19.20,0.443,strain % ; error %
+5A,DF+SN,19.28,0.539,strain % ; error %
+5A,DF+SN,19.36,0.612,strain % ; error %
+5A,DF+SN,19.44,0.683,strain % ; error %
+5A,DF+SN,19.52,0.795,strain % ; error %
+5A,DF+SN,19.60,0.957,strain % ; error %
+5A,DF+SN,19.68,1.384,strain % ; error %
+5A,DF+SN,19.76,2.159,strain % ; error %
+5A,DF+SN,19.84,3.359,strain % ; error %
+5A,DF+SN,19.92,5.236,strain % ; error %
+5A,DF+SN,20.00,7.686,strain % ; error %
+5A,LR,0.00,-0.000,strain % ; error %
+5A,LR,0.08,-0.000,strain % ; error %
+5A,LR,0.16,0.002,strain % ; error %
+5A,LR,0.24,0.015,strain % ; error %
+5A,LR,0.32,-0.048,strain % ; error %
+5A,LR,0.40,-0.069,strain % ; error %
+5A,LR,0.48,-0.122,strain % ; error %
+5A,LR,0.56,-0.097,strain % ; error %
+5A,LR,0.64,-0.132,strain % ; error %
+5A,LR,0.72,-0.105,strain % ; error %
+5A,LR,0.80,-0.070,strain % ; error %
+5A,LR,0.88,-0.081,strain % ; error %
+5A,LR,0.96,-0.058,strain % ; error %
+5A,LR,1.04,-0.170,strain % ; error %
+5A,LR,1.12,-0.084,strain % ; error %
+5A,LR,1.20,-0.127,strain % ; error %
+5A,LR,1.28,-0.122,strain % ; error %
+5A,LR,1.36,-0.095,strain % ; error %
+5A,LR,1.44,-0.086,strain % ; error %
+5A,LR,1.52,-0.076,strain % ; error %
+5A,LR,1.60,-0.099,strain % ; error %
+5A,LR,1.68,-0.135,strain % ; error %
+5A,LR,1.76,-0.094,strain % ; error %
+5A,LR,1.84,-0.062,strain % ; error %
+5A,LR,1.92,-0.099,strain % ; error %
+5A,LR,2.00,-0.098,strain % ; error %
+5A,LR,2.08,-0.046,strain % ; error %
+5A,LR,2.16,-0.172,strain % ; error %
+5A,LR,2.24,-0.046,strain % ; error %
+5A,LR,2.32,-0.105,strain % ; error %
+5A,LR,2.40,-0.090,strain % ; error %
+5A,LR,2.48,-0.064,strain % ; error %
+5A,LR,2.56,-0.125,strain % ; error %
+5A,LR,2.64,-0.068,strain % ; error %
+5A,LR,2.72,-0.131,strain % ; error %
+5A,LR,2.80,-0.114,strain % ; error %
+5A,LR,2.88,-0.046,strain % ; error %
+5A,LR,2.96,-0.094,strain % ; error %
+5A,LR,3.04,-0.074,strain % ; error %
+5A,LR,3.12,-0.068,strain % ; error %
+5A,LR,3.20,-0.096,strain % ; error %
+5A,LR,3.28,-0.083,strain % ; error %
+5A,LR,3.36,-0.088,strain % ; error %
+5A,LR,3.44,-0.094,strain % ; error %
+5A,LR,3.52,-0.074,strain % ; error %
+5A,LR,3.60,-0.055,strain % ; error %
+5A,LR,3.68,-0.144,strain % ; error %
+5A,LR,3.76,-0.079,strain % ; error %
+5A,LR,3.84,-0.094,strain % ; error %
+5A,LR,3.92,-0.086,strain % ; error %
+5A,LR,4.00,-0.081,strain % ; error %
+5A,LR,4.08,-0.069,strain % ; error %
+5A,LR,4.16,-0.081,strain % ; error %
+5A,LR,4.24,-0.074,strain % ; error %
+5A,LR,4.32,-0.114,strain % ; error %
+5A,LR,4.40,-0.072,strain % ; error %
+5A,LR,4.48,-0.069,strain % ; error %
+5A,LR,4.56,-0.093,strain % ; error %
+5A,LR,4.64,-0.070,strain % ; error %
+5A,LR,4.72,-0.077,strain % ; error %
+5A,LR,4.80,-0.092,strain % ; error %
+5A,LR,4.88,-0.082,strain % ; error %
+5A,LR,4.96,-0.060,strain % ; error %
+5A,LR,5.04,-0.079,strain % ; error %
+5A,LR,5.12,-0.059,strain % ; error %
+5A,LR,5.20,-0.043,strain % ; error %
+5A,LR,5.28,-0.070,strain % ; error %
+5A,LR,5.36,-0.074,strain % ; error %
+5A,LR,5.44,-0.054,strain % ; error %
+5A,LR,5.52,-0.030,strain % ; error %
+5A,LR,5.60,-0.043,strain % ; error %
+5A,LR,5.68,-0.036,strain % ; error %
+5A,LR,5.76,-0.040,strain % ; error %
+5A,LR,5.84,-0.012,strain % ; error %
+5A,LR,5.92,-0.049,strain % ; error %
+5A,LR,6.00,-0.028,strain % ; error %
+5A,LR,6.08,0.015,strain % ; error %
+5A,LR,6.16,-0.019,strain % ; error %
+5A,LR,6.24,0.015,strain % ; error %
+5A,LR,6.32,0.013,strain % ; error %
+5A,LR,6.40,-0.006,strain % ; error %
+5A,LR,6.48,0.039,strain % ; error %
+5A,LR,6.56,-0.035,strain % ; error %
+5A,LR,6.64,0.057,strain % ; error %
+5A,LR,6.72,-0.015,strain % ; error %
+5A,LR,6.80,0.021,strain % ; error %
+5A,LR,6.88,0.032,strain % ; error %
+5A,LR,6.96,-0.026,strain % ; error %
+5A,LR,7.04,-0.006,strain % ; error %
+5A,LR,7.12,0.002,strain % ; error %
+5A,LR,7.20,-0.014,strain % ; error %
+5A,LR,7.28,-0.009,strain % ; error %
+5A,LR,7.36,0.001,strain % ; error %
+5A,LR,7.44,0.008,strain % ; error %
+5A,LR,7.52,0.010,strain % ; error %
+5A,LR,7.60,-0.014,strain % ; error %
+5A,LR,7.68,-0.000,strain % ; error %
+5A,LR,7.76,0.037,strain % ; error %
+5A,LR,7.84,0.017,strain % ; error %
+5A,LR,7.92,0.054,strain % ; error %
+5A,LR,8.00,0.023,strain % ; error %
+5A,LR,8.08,0.034,strain % ; error %
+5A,LR,8.16,0.066,strain % ; error %
+5A,LR,8.24,0.071,strain % ; error %
+5A,LR,8.32,0.051,strain % ; error %
+5A,LR,8.40,0.082,strain % ; error %
+5A,LR,8.48,0.060,strain % ; error %
+5A,LR,8.56,0.109,strain % ; error %
+5A,LR,8.64,0.063,strain % ; error %
+5A,LR,8.72,0.066,strain % ; error %
+5A,LR,8.80,0.091,strain % ; error %
+5A,LR,8.88,0.084,strain % ; error %
+5A,LR,8.96,0.091,strain % ; error %
+5A,LR,9.04,0.086,strain % ; error %
+5A,LR,9.12,0.061,strain % ; error %
+5A,LR,9.20,0.105,strain % ; error %
+5A,LR,9.28,0.100,strain % ; error %
+5A,LR,9.36,0.107,strain % ; error %
+5A,LR,9.44,0.070,strain % ; error %
+5A,LR,9.52,0.114,strain % ; error %
+5A,LR,9.60,0.104,strain % ; error %
+5A,LR,9.68,0.127,strain % ; error %
+5A,LR,9.76,0.105,strain % ; error %
+5A,LR,9.84,0.095,strain % ; error %
+5A,LR,9.92,0.141,strain % ; error %
+5A,LR,10.00,0.117,strain % ; error %
+5A,LR,10.08,0.130,strain % ; error %
+5A,LR,10.16,0.107,strain % ; error %
+5A,LR,10.24,0.133,strain % ; error %
+5A,LR,10.32,0.149,strain % ; error %
+5A,LR,10.40,0.150,strain % ; error %
+5A,LR,10.48,0.130,strain % ; error %
+5A,LR,10.56,0.127,strain % ; error %
+5A,LR,10.64,0.164,strain % ; error %
+5A,LR,10.72,0.154,strain % ; error %
+5A,LR,10.80,0.147,strain % ; error %
+5A,LR,10.88,0.141,strain % ; error %
+5A,LR,10.96,0.131,strain % ; error %
+5A,LR,11.04,0.166,strain % ; error %
+5A,LR,11.12,0.147,strain % ; error %
+5A,LR,11.20,0.127,strain % ; error %
+5A,LR,11.28,0.162,strain % ; error %
+5A,LR,11.36,0.167,strain % ; error %
+5A,LR,11.44,0.175,strain % ; error %
+5A,LR,11.52,0.207,strain % ; error %
+5A,LR,11.60,0.174,strain % ; error %
+5A,LR,11.68,0.149,strain % ; error %
+5A,LR,11.76,0.200,strain % ; error %
+5A,LR,11.84,0.161,strain % ; error %
+5A,LR,11.92,0.180,strain % ; error %
+5A,LR,12.00,0.187,strain % ; error %
+5A,LR,12.08,0.158,strain % ; error %
+5A,LR,12.16,0.211,strain % ; error %
+5A,LR,12.24,0.189,strain % ; error %
+5A,LR,12.32,0.187,strain % ; error %
+5A,LR,12.40,0.182,strain % ; error %
+5A,LR,12.48,0.218,strain % ; error %
+5A,LR,12.56,0.228,strain % ; error %
+5A,LR,12.64,0.228,strain % ; error %
+5A,LR,12.72,0.200,strain % ; error %
+5A,LR,12.80,0.216,strain % ; error %
+5A,LR,12.88,0.278,strain % ; error %
+5A,LR,12.96,0.250,strain % ; error %
+5A,LR,13.04,0.300,strain % ; error %
+5A,LR,13.12,0.307,strain % ; error %
+5A,LR,13.20,0.377,strain % ; error %
+5A,LR,13.28,0.414,strain % ; error %
+5A,LR,13.36,0.403,strain % ; error %
+5A,LR,13.44,0.431,strain % ; error %
+5A,LR,13.52,0.439,strain % ; error %
+5A,LR,13.60,0.481,strain % ; error %
+5A,LR,13.68,0.482,strain % ; error %
+5A,LR,13.76,0.475,strain % ; error %
+5A,LR,13.84,0.474,strain % ; error %
+5A,LR,13.92,0.513,strain % ; error %
+5A,LR,14.00,0.541,strain % ; error %
+5A,LR,14.08,0.512,strain % ; error %
+5A,LR,14.16,0.517,strain % ; error %
+5A,LR,14.24,0.507,strain % ; error %
+5A,LR,14.32,0.560,strain % ; error %
+5A,LR,14.40,0.549,strain % ; error %
+5A,LR,14.48,0.532,strain % ; error %
+5A,LR,14.56,0.538,strain % ; error %
+5A,LR,14.64,0.536,strain % ; error %
+5A,LR,14.72,0.528,strain % ; error %
+5A,LR,14.80,0.518,strain % ; error %
+5A,LR,14.88,0.494,strain % ; error %
+5A,LR,14.96,0.470,strain % ; error %
+5A,LR,15.04,0.502,strain % ; error %
+5A,LR,15.12,0.488,strain % ; error %
+5A,LR,15.20,0.488,strain % ; error %
+5A,LR,15.28,0.462,strain % ; error %
+5A,LR,15.36,0.462,strain % ; error %
+5A,LR,15.44,0.482,strain % ; error %
+5A,LR,15.52,0.460,strain % ; error %
+5A,LR,15.60,0.462,strain % ; error %
+5A,LR,15.68,0.436,strain % ; error %
+5A,LR,15.76,0.467,strain % ; error %
+5A,LR,15.84,0.487,strain % ; error %
+5A,LR,15.92,0.481,strain % ; error %
+5A,LR,16.00,0.459,strain % ; error %
+5A,LR,16.08,0.458,strain % ; error %
+5A,LR,16.16,0.467,strain % ; error %
+5A,LR,16.24,0.472,strain % ; error %
+5A,LR,16.32,0.470,strain % ; error %
+5A,LR,16.40,0.427,strain % ; error %
+5A,LR,16.48,0.451,strain % ; error %
+5A,LR,16.56,0.470,strain % ; error %
+5A,LR,16.64,0.451,strain % ; error %
+5A,LR,16.72,0.467,strain % ; error %
+5A,LR,16.80,0.447,strain % ; error %
+5A,LR,16.88,0.437,strain % ; error %
+5A,LR,16.96,0.491,strain % ; error %
+5A,LR,17.04,0.472,strain % ; error %
+5A,LR,17.12,0.449,strain % ; error %
+5A,LR,17.20,0.464,strain % ; error %
+5A,LR,17.28,0.439,strain % ; error %
+5A,LR,17.36,0.480,strain % ; error %
+5A,LR,17.44,0.465,strain % ; error %
+5A,LR,17.52,0.447,strain % ; error %
+5A,LR,17.60,0.424,strain % ; error %
+5A,LR,17.68,0.450,strain % ; error %
+5A,LR,17.76,0.472,strain % ; error %
+5A,LR,17.84,0.471,strain % ; error %
+5A,LR,17.92,0.438,strain % ; error %
+5A,LR,18.00,0.457,strain % ; error %
+5A,LR,18.08,0.487,strain % ; error %
+5A,LR,18.16,0.527,strain % ; error %
+5A,LR,18.24,0.530,strain % ; error %
+5A,LR,18.32,0.506,strain % ; error %
+5A,LR,18.40,0.573,strain % ; error %
+5A,LR,18.48,0.705,strain % ; error %
+5A,LR,18.56,0.714,strain % ; error %
+5A,LR,18.64,0.695,strain % ; error %
+5A,LR,18.72,0.694,strain % ; error %
+5A,LR,18.80,0.716,strain % ; error %
+5A,LR,18.88,0.779,strain % ; error %
+5A,LR,18.96,0.752,strain % ; error %
+5A,LR,19.04,0.744,strain % ; error %
+5A,LR,19.12,0.797,strain % ; error %
+5A,LR,19.20,0.833,strain % ; error %
+5A,LR,19.28,0.859,strain % ; error %
+5A,LR,19.36,0.808,strain % ; error %
+5A,LR,19.44,0.823,strain % ; error %
+5A,LR,19.52,0.877,strain % ; error %
+5A,LR,19.60,0.886,strain % ; error %
+5A,LR,19.68,0.877,strain % ; error %
+5A,LR,19.76,0.854,strain % ; error %
+5A,LR,19.81,0.887,strain % ; error %
+5A,LR,19.84,0.877,strain % ; error %
+5A,LR,19.92,0.929,strain % ; error %
+5A,LR,20.00,0.944,strain % ; error %
+5A,LR+XPIC5,0.00,-0.000,strain % ; error %
+5A,LR+XPIC5,0.08,-0.000,strain % ; error %
+5A,LR+XPIC5,0.16,0.001,strain % ; error %
+5A,LR+XPIC5,0.24,0.015,strain % ; error %
+5A,LR+XPIC5,0.32,-0.093,strain % ; error %
+5A,LR+XPIC5,0.40,-0.153,strain % ; error %
+5A,LR+XPIC5,0.48,-0.275,strain % ; error %
+5A,LR+XPIC5,0.56,-0.249,strain % ; error %
+5A,LR+XPIC5,0.64,-0.208,strain % ; error %
+5A,LR+XPIC5,0.72,-0.148,strain % ; error %
+5A,LR+XPIC5,0.80,-0.120,strain % ; error %
+5A,LR+XPIC5,0.88,-0.112,strain % ; error %
+5A,LR+XPIC5,0.96,-0.067,strain % ; error %
+5A,LR+XPIC5,1.04,-0.153,strain % ; error %
+5A,LR+XPIC5,1.12,-0.244,strain % ; error %
+5A,LR+XPIC5,1.20,-0.163,strain % ; error %
+5A,LR+XPIC5,1.28,-0.062,strain % ; error %
+5A,LR+XPIC5,1.36,-0.077,strain % ; error %
+5A,LR+XPIC5,1.44,-0.087,strain % ; error %
+5A,LR+XPIC5,1.52,0.032,strain % ; error %
+5A,LR+XPIC5,1.60,-0.034,strain % ; error %
+5A,LR+XPIC5,1.68,-0.087,strain % ; error %
+5A,LR+XPIC5,1.76,-0.085,strain % ; error %
+5A,LR+XPIC5,1.84,-0.016,strain % ; error %
+5A,LR+XPIC5,1.92,-0.039,strain % ; error %
+5A,LR+XPIC5,2.00,-0.059,strain % ; error %
+5A,LR+XPIC5,2.08,-0.056,strain % ; error %
+5A,LR+XPIC5,2.16,-0.081,strain % ; error %
+5A,LR+XPIC5,2.24,-0.077,strain % ; error %
+5A,LR+XPIC5,2.32,-0.071,strain % ; error %
+5A,LR+XPIC5,2.40,-0.079,strain % ; error %
+5A,LR+XPIC5,2.48,-0.073,strain % ; error %
+5A,LR+XPIC5,2.56,-0.038,strain % ; error %
+5A,LR+XPIC5,2.64,-0.045,strain % ; error %
+5A,LR+XPIC5,2.72,-0.085,strain % ; error %
+5A,LR+XPIC5,2.80,-0.074,strain % ; error %
+5A,LR+XPIC5,2.88,-0.037,strain % ; error %
+5A,LR+XPIC5,2.96,-0.038,strain % ; error %
+5A,LR+XPIC5,3.04,-0.038,strain % ; error %
+5A,LR+XPIC5,3.12,-0.051,strain % ; error %
+5A,LR+XPIC5,3.20,-0.032,strain % ; error %
+5A,LR+XPIC5,3.28,-0.043,strain % ; error %
+5A,LR+XPIC5,3.36,-0.046,strain % ; error %
+5A,LR+XPIC5,3.44,-0.061,strain % ; error %
+5A,LR+XPIC5,3.52,-0.045,strain % ; error %
+5A,LR+XPIC5,3.60,-0.035,strain % ; error %
+5A,LR+XPIC5,3.68,-0.039,strain % ; error %
+5A,LR+XPIC5,3.76,-0.050,strain % ; error %
+5A,LR+XPIC5,3.84,-0.048,strain % ; error %
+5A,LR+XPIC5,3.92,-0.031,strain % ; error %
+5A,LR+XPIC5,4.00,-0.040,strain % ; error %
+5A,LR+XPIC5,4.08,-0.035,strain % ; error %
+5A,LR+XPIC5,4.16,-0.039,strain % ; error %
+5A,LR+XPIC5,4.24,-0.035,strain % ; error %
+5A,LR+XPIC5,4.32,-0.039,strain % ; error %
+5A,LR+XPIC5,4.40,-0.052,strain % ; error %
+5A,LR+XPIC5,4.48,-0.042,strain % ; error %
+5A,LR+XPIC5,4.56,-0.042,strain % ; error %
+5A,LR+XPIC5,4.64,-0.038,strain % ; error %
+5A,LR+XPIC5,4.72,-0.038,strain % ; error %
+5A,LR+XPIC5,4.80,-0.053,strain % ; error %
+5A,LR+XPIC5,4.88,-0.056,strain % ; error %
+5A,LR+XPIC5,4.96,-0.045,strain % ; error %
+5A,LR+XPIC5,5.04,-0.021,strain % ; error %
+5A,LR+XPIC5,5.12,-0.037,strain % ; error %
+5A,LR+XPIC5,5.20,-0.036,strain % ; error %
+5A,LR+XPIC5,5.28,-0.024,strain % ; error %
+5A,LR+XPIC5,5.36,-0.027,strain % ; error %
+5A,LR+XPIC5,5.44,-0.034,strain % ; error %
+5A,LR+XPIC5,5.52,-0.036,strain % ; error %
+5A,LR+XPIC5,5.60,-0.030,strain % ; error %
+5A,LR+XPIC5,5.68,-0.023,strain % ; error %
+5A,LR+XPIC5,5.76,-0.028,strain % ; error %
+5A,LR+XPIC5,5.84,-0.037,strain % ; error %
+5A,LR+XPIC5,5.92,-0.049,strain % ; error %
+5A,LR+XPIC5,6.00,-0.036,strain % ; error %
+5A,LR+XPIC5,6.08,-0.006,strain % ; error %
+5A,LR+XPIC5,6.16,-0.025,strain % ; error %
+5A,LR+XPIC5,6.24,-0.039,strain % ; error %
+5A,LR+XPIC5,6.32,-0.011,strain % ; error %
+5A,LR+XPIC5,6.40,-0.018,strain % ; error %
+5A,LR+XPIC5,6.48,-0.009,strain % ; error %
+5A,LR+XPIC5,6.56,-0.041,strain % ; error %
+5A,LR+XPIC5,6.64,-0.029,strain % ; error %
+5A,LR+XPIC5,6.72,-0.014,strain % ; error %
+5A,LR+XPIC5,6.80,-0.002,strain % ; error %
+5A,LR+XPIC5,6.88,-0.021,strain % ; error %
+5A,LR+XPIC5,6.96,-0.030,strain % ; error %
+5A,LR+XPIC5,7.04,-0.023,strain % ; error %
+5A,LR+XPIC5,7.12,-0.015,strain % ; error %
+5A,LR+XPIC5,7.20,-0.017,strain % ; error %
+5A,LR+XPIC5,7.28,-0.036,strain % ; error %
+5A,LR+XPIC5,7.36,-0.018,strain % ; error %
+5A,LR+XPIC5,7.44,-0.011,strain % ; error %
+5A,LR+XPIC5,7.52,-0.001,strain % ; error %
+5A,LR+XPIC5,7.60,-0.024,strain % ; error %
+5A,LR+XPIC5,7.68,-0.029,strain % ; error %
+5A,LR+XPIC5,7.76,-0.011,strain % ; error %
+5A,LR+XPIC5,7.84,0.001,strain % ; error %
+5A,LR+XPIC5,7.92,-0.002,strain % ; error %
+5A,LR+XPIC5,8.00,-0.025,strain % ; error %
+5A,LR+XPIC5,8.08,-0.015,strain % ; error %
+5A,LR+XPIC5,8.16,-0.004,strain % ; error %
+5A,LR+XPIC5,8.24,0.004,strain % ; error %
+5A,LR+XPIC5,8.32,-0.013,strain % ; error %
+5A,LR+XPIC5,8.40,-0.012,strain % ; error %
+5A,LR+XPIC5,8.48,-0.000,strain % ; error %
+5A,LR+XPIC5,8.56,0.014,strain % ; error %
+5A,LR+XPIC5,8.64,0.003,strain % ; error %
+5A,LR+XPIC5,8.72,-0.010,strain % ; error %
+5A,LR+XPIC5,8.80,-0.009,strain % ; error %
+5A,LR+XPIC5,8.88,0.011,strain % ; error %
+5A,LR+XPIC5,8.96,0.012,strain % ; error %
+5A,LR+XPIC5,9.04,0.001,strain % ; error %
+5A,LR+XPIC5,9.12,0.001,strain % ; error %
+5A,LR+XPIC5,9.20,0.016,strain % ; error %
+5A,LR+XPIC5,9.28,0.034,strain % ; error %
+5A,LR+XPIC5,9.36,0.027,strain % ; error %
+5A,LR+XPIC5,9.44,0.017,strain % ; error %
+5A,LR+XPIC5,9.52,0.024,strain % ; error %
+5A,LR+XPIC5,9.60,0.042,strain % ; error %
+5A,LR+XPIC5,9.68,0.047,strain % ; error %
+5A,LR+XPIC5,9.76,0.035,strain % ; error %
+5A,LR+XPIC5,9.84,0.031,strain % ; error %
+5A,LR+XPIC5,9.92,0.044,strain % ; error %
+5A,LR+XPIC5,10.00,0.050,strain % ; error %
+5A,LR+XPIC5,10.08,0.044,strain % ; error %
+5A,LR+XPIC5,10.16,0.029,strain % ; error %
+5A,LR+XPIC5,10.24,0.027,strain % ; error %
+5A,LR+XPIC5,10.32,0.043,strain % ; error %
+5A,LR+XPIC5,10.40,0.050,strain % ; error %
+5A,LR+XPIC5,10.48,0.027,strain % ; error %
+5A,LR+XPIC5,10.56,0.021,strain % ; error %
+5A,LR+XPIC5,10.64,0.035,strain % ; error %
+5A,LR+XPIC5,10.72,0.043,strain % ; error %
+5A,LR+XPIC5,10.80,0.038,strain % ; error %
+5A,LR+XPIC5,10.88,0.020,strain % ; error %
+5A,LR+XPIC5,10.96,0.025,strain % ; error %
+5A,LR+XPIC5,11.04,0.038,strain % ; error %
+5A,LR+XPIC5,11.12,0.039,strain % ; error %
+5A,LR+XPIC5,11.20,0.030,strain % ; error %
+5A,LR+XPIC5,11.28,0.028,strain % ; error %
+5A,LR+XPIC5,11.36,0.027,strain % ; error %
+5A,LR+XPIC5,11.44,0.040,strain % ; error %
+5A,LR+XPIC5,11.52,0.040,strain % ; error %
+5A,LR+XPIC5,11.60,0.032,strain % ; error %
+5A,LR+XPIC5,11.68,0.005,strain % ; error %
+5A,LR+XPIC5,11.76,0.027,strain % ; error %
+5A,LR+XPIC5,11.84,0.037,strain % ; error %
+5A,LR+XPIC5,11.92,0.028,strain % ; error %
+5A,LR+XPIC5,12.00,0.023,strain % ; error %
+5A,LR+XPIC5,12.08,0.009,strain % ; error %
+5A,LR+XPIC5,12.16,0.026,strain % ; error %
+5A,LR+XPIC5,12.24,0.032,strain % ; error %
+5A,LR+XPIC5,12.32,0.020,strain % ; error %
+5A,LR+XPIC5,12.40,0.006,strain % ; error %
+5A,LR+XPIC5,12.48,0.013,strain % ; error %
+5A,LR+XPIC5,12.56,0.040,strain % ; error %
+5A,LR+XPIC5,12.64,0.035,strain % ; error %
+5A,LR+XPIC5,12.72,0.007,strain % ; error %
+5A,LR+XPIC5,12.80,-0.011,strain % ; error %
+5A,LR+XPIC5,12.88,0.017,strain % ; error %
+5A,LR+XPIC5,12.96,0.032,strain % ; error %
+5A,LR+XPIC5,13.04,0.016,strain % ; error %
+5A,LR+XPIC5,13.12,-0.006,strain % ; error %
+5A,LR+XPIC5,13.20,0.003,strain % ; error %
+5A,LR+XPIC5,13.28,0.029,strain % ; error %
+5A,LR+XPIC5,13.36,0.027,strain % ; error %
+5A,LR+XPIC5,13.44,0.004,strain % ; error %
+5A,LR+XPIC5,13.52,-0.006,strain % ; error %
+5A,LR+XPIC5,13.60,0.018,strain % ; error %
+5A,LR+XPIC5,13.68,0.034,strain % ; error %
+5A,LR+XPIC5,13.76,0.020,strain % ; error %
+5A,LR+XPIC5,13.84,-0.005,strain % ; error %
+5A,LR+XPIC5,13.92,-0.014,strain % ; error %
+5A,LR+XPIC5,14.00,0.022,strain % ; error %
+5A,LR+XPIC5,14.08,0.032,strain % ; error %
+5A,LR+XPIC5,14.16,-0.031,strain % ; error %
+5A,LR+XPIC5,14.24,-0.059,strain % ; error %
+5A,LR+XPIC5,14.32,-0.080,strain % ; error %
+5A,LR+XPIC5,14.40,-0.103,strain % ; error %
+5A,LR+XPIC5,14.48,-0.167,strain % ; error %
+5A,LR+XPIC5,14.56,-0.230,strain % ; error %
+5A,LR+XPIC5,14.64,-0.236,strain % ; error %
+5A,LR+XPIC5,14.72,-0.205,strain % ; error %
+5A,LR+XPIC5,14.80,-0.180,strain % ; error %
+5A,LR+XPIC5,14.88,-0.189,strain % ; error %
+5A,LR+XPIC5,14.96,-0.169,strain % ; error %
+5A,LR+XPIC5,15.04,-0.127,strain % ; error %
+5A,LR+XPIC5,15.12,-0.062,strain % ; error %
+5A,LR+XPIC5,15.20,-0.065,strain % ; error %
+5A,LR+XPIC5,15.28,-0.072,strain % ; error %
+5A,LR+XPIC5,15.36,-0.069,strain % ; error %
+5A,LR+XPIC5,15.44,-0.039,strain % ; error %
+5A,LR+XPIC5,15.52,-0.025,strain % ; error %
+5A,LR+XPIC5,15.60,-0.036,strain % ; error %
+5A,LR+XPIC5,15.68,-0.047,strain % ; error %
+5A,LR+XPIC5,15.76,-0.039,strain % ; error %
+5A,LR+XPIC5,15.84,-0.007,strain % ; error %
+5A,LR+XPIC5,15.92,-0.005,strain % ; error %
+5A,LR+XPIC5,16.00,-0.014,strain % ; error %
+5A,LR+XPIC5,16.08,-0.026,strain % ; error %
+5A,LR+XPIC5,16.16,0.002,strain % ; error %
+5A,LR+XPIC5,16.24,0.019,strain % ; error %
+5A,LR+XPIC5,16.32,0.013,strain % ; error %
+5A,LR+XPIC5,16.40,-0.021,strain % ; error %
+5A,LR+XPIC5,16.48,-0.010,strain % ; error %
+5A,LR+XPIC5,16.56,0.010,strain % ; error %
+5A,LR+XPIC5,16.64,0.031,strain % ; error %
+5A,LR+XPIC5,16.72,0.020,strain % ; error %
+5A,LR+XPIC5,16.80,0.016,strain % ; error %
+5A,LR+XPIC5,16.88,0.025,strain % ; error %
+5A,LR+XPIC5,16.96,0.048,strain % ; error %
+5A,LR+XPIC5,17.04,0.064,strain % ; error %
+5A,LR+XPIC5,17.12,0.047,strain % ; error %
+5A,LR+XPIC5,17.20,0.052,strain % ; error %
+5A,LR+XPIC5,17.28,0.058,strain % ; error %
+5A,LR+XPIC5,17.36,0.085,strain % ; error %
+5A,LR+XPIC5,17.44,0.087,strain % ; error %
+5A,LR+XPIC5,17.52,0.087,strain % ; error %
+5A,LR+XPIC5,17.60,0.076,strain % ; error %
+5A,LR+XPIC5,17.68,0.097,strain % ; error %
+5A,LR+XPIC5,17.76,0.111,strain % ; error %
+5A,LR+XPIC5,17.84,0.110,strain % ; error %
+5A,LR+XPIC5,17.92,0.096,strain % ; error %
+5A,LR+XPIC5,18.00,0.102,strain % ; error %
+5A,LR+XPIC5,18.08,0.107,strain % ; error %
+5A,LR+XPIC5,18.16,0.114,strain % ; error %
+5A,LR+XPIC5,18.24,0.075,strain % ; error %
+5A,LR+XPIC5,18.32,0.015,strain % ; error %
+5A,LR+XPIC5,18.40,-0.019,strain % ; error %
+5A,LR+XPIC5,18.48,-0.018,strain % ; error %
+5A,LR+XPIC5,18.56,-0.011,strain % ; error %
+5A,LR+XPIC5,18.64,-0.020,strain % ; error %
+5A,LR+XPIC5,18.72,-0.023,strain % ; error %
+5A,LR+XPIC5,18.80,-0.001,strain % ; error %
+5A,LR+XPIC5,18.88,0.030,strain % ; error %
+5A,LR+XPIC5,18.96,0.032,strain % ; error %
+5A,LR+XPIC5,19.04,0.024,strain % ; error %
+5A,LR+XPIC5,19.12,0.015,strain % ; error %
+5A,LR+XPIC5,19.20,0.043,strain % ; error %
+5A,LR+XPIC5,19.28,0.069,strain % ; error %
+5A,LR+XPIC5,19.36,0.079,strain % ; error %
+5A,LR+XPIC5,19.44,0.062,strain % ; error %
+5A,LR+XPIC5,19.52,0.071,strain % ; error %
+5A,LR+XPIC5,19.60,0.095,strain % ; error %
+5A,LR+XPIC5,19.68,0.130,strain % ; error %
+5A,LR+XPIC5,19.76,0.137,strain % ; error %
+5A,LR+XPIC5,19.84,0.138,strain % ; error %
+5A,LR+XPIC5,19.92,0.144,strain % ; error %
+5A,LR+XPIC5,20.00,0.177,strain % ; error %
+5A,LR_once,0.00,-0.000,strain % ; error %
+5A,LR_once,0.16,-0.000,strain % ; error %
+5A,LR_once,0.24,0.006,strain % ; error %
+5A,LR_once,0.32,-0.603,strain % ; error %
+5A,LR_once,0.40,-0.406,strain % ; error %
+5A,LR_once,0.48,-0.727,strain % ; error %
+5A,LR_once,0.56,-0.722,strain % ; error %
+5A,LR_once,0.64,-0.802,strain % ; error %
+5A,LR_once,0.72,-0.705,strain % ; error %
+5A,LR_once,0.80,-0.811,strain % ; error %
+5A,LR_once,0.88,-0.745,strain % ; error %
+5A,LR_once,0.96,-0.761,strain % ; error %
+5A,LR_once,1.04,-0.856,strain % ; error %
+5A,LR_once,1.12,-0.753,strain % ; error %
+5A,LR_once,1.20,-0.767,strain % ; error %
+5A,LR_once,1.28,-0.704,strain % ; error %
+5A,LR_once,1.36,-0.533,strain % ; error %
+5A,LR_once,1.44,-0.731,strain % ; error %
+5A,LR_once,1.52,-0.471,strain % ; error %
+5A,LR_once,1.60,-0.619,strain % ; error %
+5A,LR_once,1.68,-0.505,strain % ; error %
+5A,LR_once,1.76,-0.598,strain % ; error %
+5A,LR_once,1.84,-0.381,strain % ; error %
+5A,LR_once,1.92,-0.524,strain % ; error %
+5A,LR_once,2.00,-0.438,strain % ; error %
+5A,LR_once,2.08,-0.416,strain % ; error %
+5A,LR_once,2.16,-0.589,strain % ; error %
+5A,LR_once,2.24,-0.413,strain % ; error %
+5A,LR_once,2.32,-0.481,strain % ; error %
+5A,LR_once,2.40,-0.464,strain % ; error %
+5A,LR_once,2.48,-0.361,strain % ; error %
+5A,LR_once,2.56,-0.501,strain % ; error %
+5A,LR_once,2.64,-0.461,strain % ; error %
+5A,LR_once,2.72,-0.430,strain % ; error %
+5A,LR_once,2.80,-0.507,strain % ; error %
+5A,LR_once,2.88,-0.371,strain % ; error %
+5A,LR_once,2.96,-0.419,strain % ; error %
+5A,LR_once,3.04,-0.350,strain % ; error %
+5A,LR_once,3.12,-0.384,strain % ; error %
+5A,LR_once,3.20,-0.403,strain % ; error %
+5A,LR_once,3.28,-0.421,strain % ; error %
+5A,LR_once,3.36,-0.416,strain % ; error %
+5A,LR_once,3.44,-0.342,strain % ; error %
+5A,LR_once,3.52,-0.434,strain % ; error %
+5A,LR_once,3.60,-0.328,strain % ; error %
+5A,LR_once,3.68,-0.386,strain % ; error %
+5A,LR_once,3.76,-0.450,strain % ; error %
+5A,LR_once,3.84,-0.359,strain % ; error %
+5A,LR_once,3.92,-0.406,strain % ; error %
+5A,LR_once,4.00,-0.425,strain % ; error %
+5A,LR_once,4.08,-0.310,strain % ; error %
+5A,LR_once,4.16,-0.432,strain % ; error %
+5A,LR_once,4.24,-0.391,strain % ; error %
+5A,LR_once,4.32,-0.404,strain % ; error %
+5A,LR_once,4.40,-0.438,strain % ; error %
+5A,LR_once,4.48,-0.376,strain % ; error %
+5A,LR_once,4.56,-0.411,strain % ; error %
+5A,LR_once,4.64,-0.487,strain % ; error %
+5A,LR_once,4.72,-0.380,strain % ; error %
+5A,LR_once,4.80,-0.460,strain % ; error %
+5A,LR_once,4.88,-0.484,strain % ; error %
+5A,LR_once,4.96,-0.426,strain % ; error %
+5A,LR_once,5.04,-0.419,strain % ; error %
+5A,LR_once,5.12,-0.411,strain % ; error %
+5A,LR_once,5.20,-0.399,strain % ; error %
+5A,LR_once,5.28,-0.477,strain % ; error %
+5A,LR_once,5.36,-0.491,strain % ; error %
+5A,LR_once,5.44,-0.399,strain % ; error %
+5A,LR_once,5.52,-0.449,strain % ; error %
+5A,LR_once,5.60,-0.457,strain % ; error %
+5A,LR_once,5.68,-0.437,strain % ; error %
+5A,LR_once,5.76,-0.494,strain % ; error %
+5A,LR_once,5.84,-0.467,strain % ; error %
+5A,LR_once,5.92,-0.461,strain % ; error %
+5A,LR_once,6.00,-0.554,strain % ; error %
+5A,LR_once,6.08,-0.432,strain % ; error %
+5A,LR_once,6.16,-0.415,strain % ; error %
+5A,LR_once,6.24,-0.522,strain % ; error %
+5A,LR_once,6.32,-0.535,strain % ; error %
+5A,LR_once,6.40,-0.555,strain % ; error %
+5A,LR_once,6.48,-0.441,strain % ; error %
+5A,LR_once,6.56,-0.578,strain % ; error %
+5A,LR_once,6.64,-0.487,strain % ; error %
+5A,LR_once,6.72,-0.532,strain % ; error %
+5A,LR_once,6.80,-0.476,strain % ; error %
+5A,LR_once,6.88,-0.450,strain % ; error %
+5A,LR_once,6.96,-0.554,strain % ; error %
+5A,LR_once,7.04,-0.578,strain % ; error %
+5A,LR_once,7.12,-0.518,strain % ; error %
+5A,LR_once,7.20,-0.470,strain % ; error %
+5A,LR_once,7.28,-0.506,strain % ; error %
+5A,LR_once,7.36,-0.532,strain % ; error %
+5A,LR_once,7.44,-0.510,strain % ; error %
+5A,LR_once,7.52,-0.486,strain % ; error %
+5A,LR_once,7.60,-0.479,strain % ; error %
+5A,LR_once,7.68,-0.563,strain % ; error %
+5A,LR_once,7.76,-0.487,strain % ; error %
+5A,LR_once,7.84,-0.458,strain % ; error %
+5A,LR_once,7.92,-0.438,strain % ; error %
+5A,LR_once,8.00,-0.512,strain % ; error %
+5A,LR_once,8.08,-0.540,strain % ; error %
+5A,LR_once,8.16,-0.490,strain % ; error %
+5A,LR_once,8.24,-0.431,strain % ; error %
+5A,LR_once,8.32,-0.477,strain % ; error %
+5A,LR_once,8.40,-0.489,strain % ; error %
+5A,LR_once,8.48,-0.512,strain % ; error %
+5A,LR_once,8.56,-0.433,strain % ; error %
+5A,LR_once,8.64,-0.452,strain % ; error %
+5A,LR_once,8.72,-0.506,strain % ; error %
+5A,LR_once,8.80,-0.497,strain % ; error %
+5A,LR_once,8.88,-0.439,strain % ; error %
+5A,LR_once,8.96,-0.413,strain % ; error %
+5A,LR_once,9.04,-0.450,strain % ; error %
+5A,LR_once,9.12,-0.506,strain % ; error %
+5A,LR_once,9.20,-0.467,strain % ; error %
+5A,LR_once,9.28,-0.407,strain % ; error %
+5A,LR_once,9.36,-0.396,strain % ; error %
+5A,LR_once,9.44,-0.492,strain % ; error %
+5A,LR_once,9.52,-0.452,strain % ; error %
+5A,LR_once,9.60,-0.424,strain % ; error %
+5A,LR_once,9.68,-0.370,strain % ; error %
+5A,LR_once,9.76,-0.420,strain % ; error %
+5A,LR_once,9.84,-0.474,strain % ; error %
+5A,LR_once,9.92,-0.398,strain % ; error %
+5A,LR_once,10.00,-0.380,strain % ; error %
+5A,LR_once,10.08,-0.368,strain % ; error %
+5A,LR_once,10.16,-0.455,strain % ; error %
+5A,LR_once,10.24,-0.422,strain % ; error %
+5A,LR_once,10.32,-0.367,strain % ; error %
+5A,LR_once,10.40,-0.347,strain % ; error %
+5A,LR_once,10.48,-0.382,strain % ; error %
+5A,LR_once,10.56,-0.450,strain % ; error %
+5A,LR_once,10.64,-0.366,strain % ; error %
+5A,LR_once,10.72,-0.338,strain % ; error %
+5A,LR_once,10.80,-0.357,strain % ; error %
+5A,LR_once,10.88,-0.394,strain % ; error %
+5A,LR_once,10.96,-0.400,strain % ; error %
+5A,LR_once,11.04,-0.350,strain % ; error %
+5A,LR_once,11.12,-0.326,strain % ; error %
+5A,LR_once,11.20,-0.388,strain % ; error %
+5A,LR_once,11.28,-0.415,strain % ; error %
+5A,LR_once,11.36,-0.422,strain % ; error %
+5A,LR_once,11.44,-0.329,strain % ; error %
+5A,LR_once,11.52,-0.306,strain % ; error %
+5A,LR_once,11.60,-0.412,strain % ; error %
+5A,LR_once,11.68,-0.459,strain % ; error %
+5A,LR_once,11.76,-0.388,strain % ; error %
+5A,LR_once,11.84,-0.363,strain % ; error %
+5A,LR_once,11.92,-0.372,strain % ; error %
+5A,LR_once,12.00,-0.449,strain % ; error %
+5A,LR_once,12.08,-0.462,strain % ; error %
+5A,LR_once,12.16,-0.352,strain % ; error %
+5A,LR_once,12.24,-0.405,strain % ; error %
+5A,LR_once,12.32,-0.456,strain % ; error %
+5A,LR_once,12.40,-0.549,strain % ; error %
+5A,LR_once,12.48,-0.414,strain % ; error %
+5A,LR_once,12.56,-0.375,strain % ; error %
+5A,LR_once,12.64,-0.446,strain % ; error %
+5A,LR_once,12.72,-0.522,strain % ; error %
+5A,LR_once,12.80,-0.550,strain % ; error %
+5A,LR_once,12.88,-0.411,strain % ; error %
+5A,LR_once,12.96,-0.438,strain % ; error %
+5A,LR_once,13.04,-0.527,strain % ; error %
+5A,LR_once,13.12,-0.605,strain % ; error %
+5A,LR_once,13.20,-0.517,strain % ; error %
+5A,LR_once,13.28,-0.469,strain % ; error %
+5A,LR_once,13.36,-0.560,strain % ; error %
+5A,LR_once,13.44,-0.607,strain % ; error %
+5A,LR_once,13.52,-0.612,strain % ; error %
+5A,LR_once,13.60,-0.491,strain % ; error %
+5A,LR_once,13.68,-0.524,strain % ; error %
+5A,LR_once,13.76,-0.616,strain % ; error %
+5A,LR_once,13.84,-0.635,strain % ; error %
+5A,LR_once,13.92,-0.585,strain % ; error %
+5A,LR_once,14.00,-0.470,strain % ; error %
+5A,LR_once,14.08,-0.547,strain % ; error %
+5A,LR_once,14.16,-0.609,strain % ; error %
+5A,LR_once,14.24,-0.639,strain % ; error %
+5A,LR_once,14.32,-0.544,strain % ; error %
+5A,LR_once,14.40,-0.567,strain % ; error %
+5A,LR_once,14.48,-0.608,strain % ; error %
+5A,LR_once,14.56,-0.661,strain % ; error %
+5A,LR_once,14.64,-0.618,strain % ; error %
+5A,LR_once,14.72,-0.571,strain % ; error %
+5A,LR_once,14.80,-0.622,strain % ; error %
+5A,LR_once,14.88,-0.597,strain % ; error %
+5A,LR_once,14.96,-0.688,strain % ; error %
+5A,LR_once,15.04,-0.612,strain % ; error %
+5A,LR_once,15.12,-0.619,strain % ; error %
+5A,LR_once,15.20,-0.627,strain % ; error %
+5A,LR_once,15.28,-0.641,strain % ; error %
+5A,LR_once,15.36,-0.667,strain % ; error %
+5A,LR_once,15.44,-0.623,strain % ; error %
+5A,LR_once,15.52,-0.596,strain % ; error %
+5A,LR_once,15.60,-0.571,strain % ; error %
+5A,LR_once,15.68,-0.654,strain % ; error %
+5A,LR_once,15.76,-0.634,strain % ; error %
+5A,LR_once,15.84,-0.568,strain % ; error %
+5A,LR_once,15.92,-0.538,strain % ; error %
+5A,LR_once,16.00,-0.533,strain % ; error %
+5A,LR_once,16.08,-0.585,strain % ; error %
+5A,LR_once,16.16,-0.571,strain % ; error %
+5A,LR_once,16.24,-0.550,strain % ; error %
+5A,LR_once,16.32,-0.583,strain % ; error %
+5A,LR_once,16.40,-0.615,strain % ; error %
+5A,LR_once,16.48,-0.586,strain % ; error %
+5A,LR_once,16.56,-0.641,strain % ; error %
+5A,LR_once,16.64,-0.544,strain % ; error %
+5A,LR_once,16.72,-0.504,strain % ; error %
+5A,LR_once,16.80,-0.623,strain % ; error %
+5A,LR_once,16.88,-0.624,strain % ; error %
+5A,LR_once,16.96,-0.625,strain % ; error %
+5A,LR_once,17.04,-0.607,strain % ; error %
+5A,LR_once,17.12,-0.529,strain % ; error %
+5A,LR_once,17.20,-0.589,strain % ; error %
+5A,LR_once,17.28,-0.732,strain % ; error %
+5A,LR_once,17.36,-0.592,strain % ; error %
+5A,LR_once,17.44,-0.620,strain % ; error %
+5A,LR_once,17.52,-0.572,strain % ; error %
+5A,LR_once,17.60,-0.665,strain % ; error %
+5A,LR_once,17.68,-0.735,strain % ; error %
+5A,LR_once,17.76,-0.550,strain % ; error %
+5A,LR_once,17.84,-0.527,strain % ; error %
+5A,LR_once,17.92,-0.592,strain % ; error %
+5A,LR_once,18.00,-0.642,strain % ; error %
+5A,LR_once,18.08,-0.635,strain % ; error %
+5A,LR_once,18.16,-0.519,strain % ; error %
+5A,LR_once,18.24,-0.469,strain % ; error %
+5A,LR_once,18.32,-0.603,strain % ; error %
+5A,LR_once,18.40,-0.625,strain % ; error %
+5A,LR_once,18.48,-0.568,strain % ; error %
+5A,LR_once,18.56,-0.509,strain % ; error %
+5A,LR_once,18.64,-0.481,strain % ; error %
+5A,LR_once,18.72,-0.615,strain % ; error %
+5A,LR_once,18.80,-0.559,strain % ; error %
+5A,LR_once,18.88,-0.508,strain % ; error %
+5A,LR_once,18.96,-0.451,strain % ; error %
+5A,LR_once,19.04,-0.480,strain % ; error %
+5A,LR_once,19.12,-0.536,strain % ; error %
+5A,LR_once,19.18,-0.551,strain % ; error %
+5A,LR_once,19.20,-0.537,strain % ; error %
+5A,LR_once,19.28,-0.435,strain % ; error %
+5A,LR_once,19.36,-0.447,strain % ; error %
+5A,LR_once,19.44,-0.430,strain % ; error %
+5A,LR_once,19.52,-0.472,strain % ; error %
+5A,LR_once,19.60,-0.492,strain % ; error %
+5A,LR_once,19.68,-0.367,strain % ; error %
+5A,LR_once,19.76,-0.403,strain % ; error %
+5A,LR_once,19.84,-0.372,strain % ; error %
+5A,LR_once,19.92,-0.439,strain % ; error %
+5A,LR_once,20.00,-0.410,strain % ; error %
+7,SMM,30.355,78.81,position ; GPa
+7,SMM,30.457,92.37,position ; GPa
+7,SMM,30.556,107.50,position ; GPa
+7,SMM,30.653,118.44,position ; GPa
+7,SMM,30.748,127.76,position ; GPa
+7,SMM,30.841,132.55,position ; GPa
+7,SMM,30.933,135.59,position ; GPa
+7,SMM,31.025,133.66,position ; GPa
+7,SMM,31.116,131.76,position ; GPa
+7,SMM,31.209,126.13,position ; GPa
+7,SMM,31.302,119.16,position ; GPa
+7,SMM,31.396,112.11,position ; GPa
+7,SMM,31.492,106.34,position ; GPa
+7,SMM,31.588,100.98,position ; GPa
+7,SMM,31.685,99.17,position ; GPa
+7,SMM,31.781,98.51,position ; GPa
+7,SMM,31.878,102.09,position ; GPa
+7,SMM,31.974,104.99,position ; GPa
+7,SMM,32.070,111.05,position ; GPa
+7,SMM,32.165,114.23,position ; GPa
+7,SMM,32.259,118.95,position ; GPa
+7,SMM,32.353,120.63,position ; GPa
+7,SMM,32.447,122.76,position ; GPa
+7,SMM,32.540,121.54,position ; GPa
+7,SMM,32.633,121.87,position ; GPa
+7,SMM,32.727,119.21,position ; GPa
+7,SMM,32.821,117.38,position ; GPa
+7,SMM,32.915,114.13,position ; GPa
+7,SMM,33.010,112.36,position ; GPa
+7,SMM,33.104,109.61,position ; GPa
+7,SMM,33.199,109.36,position ; GPa
+7,SMM,33.295,108.39,position ; GPa
+7,SMM,33.390,110.20,position ; GPa
+7,SMM,33.485,110.70,position ; GPa
+7,SMM,33.579,113.53,position ; GPa
+7,SMM,33.674,114.08,position ; GPa
+7,SMM,33.768,116.48,position ; GPa
+7,SMM,33.862,116.48,position ; GPa
+7,SMM,33.956,117.88,position ; GPa
+7,SMM,34.049,116.80,position ; GPa
+7,SMM,34.143,117.55,position ; GPa
+7,SMM,34.237,115.93,position ; GPa
+7,SMM,34.331,115.93,position ; GPa
+7,SMM,34.425,114.19,position ; GPa
+7,SMM,34.519,114.22,position ; GPa
+7,SMM,34.613,112.72,position ; GPa
+7,SMM,34.708,113.32,position ; GPa
+7,SMM,34.802,112.50,position ; GPa
+7,SMM,34.896,113.78,position ; GPa
+7,SMM,34.990,113.35,position ; GPa
+7,SMM,35.084,114.90,position ; GPa
+7,SMM,35.178,114.41,position ; GPa
+7,SMM,35.272,115.77,position ; GPa
+7,SMM,35.366,115.03,position ; GPa
+7,SMM,35.459,116.05,position ; GPa
+7,SMM,35.553,115.01,position ; GPa
+7,SMM,35.647,115.85,position ; GPa
+7,SMM,35.650,115.10,position ; GPa
+7,SMM,35.741,114.64,position ; GPa
+7,SMM,35.744,113.90,position ; GPa
+7,SMM,35.838,114.56,position ; GPa
+7,SMM,35.932,113.38,position ; GPa
+7,SMM,36.025,114.10,position ; GPa
+7,SMM,36.119,113.04,position ; GPa
+7,SMM,36.213,113.96,position ; GPa
+7,SMM,36.307,113.13,position ; GPa
+7,SMM,36.401,114.22,position ; GPa
+7,SMM,36.494,113.44,position ; GPa
+7,SMM,36.588,114.58,position ; GPa
+7,SMM,36.682,113.74,position ; GPa
+7,SMM,36.775,114.79,position ; GPa
+7,SMM,36.869,113.86,position ; GPa
+7,SMM,36.962,114.82,position ; GPa
+7,SMM,37.056,113.80,position ; GPa
+7,SMM,37.149,114.71,position ; GPa
+7,SMM,37.243,113.66,position ; GPa
+7,SMM,37.336,114.54,position ; GPa
+7,SMM,37.429,113.52,position ; GPa
+7,SMM,37.523,114.46,position ; GPa
+7,SMM,37.616,113.50,position ; GPa
+7,SMM,37.710,114.50,position ; GPa
+7,SMM,37.803,113.59,position ; GPa
+7,SMM,37.896,114.61,position ; GPa
+7,SMM,37.990,113.69,position ; GPa
+7,SMM,38.083,114.70,position ; GPa
+7,SMM,38.176,113.74,position ; GPa
+7,SMM,38.269,114.70,position ; GPa
+7,SMM,38.363,113.71,position ; GPa
+7,SMM,38.456,114.65,position ; GPa
+7,SMM,38.549,113.62,position ; GPa
+7,SMM,38.642,114.54,position ; GPa
+7,SMM,38.735,113.51,position ; GPa
+7,SMM,38.829,114.45,position ; GPa
+7,SMM,38.922,113.45,position ; GPa
+7,SMM,39.015,114.42,position ; GPa
+7,SMM,39.108,113.46,position ; GPa
+7,SMM,39.201,114.46,position ; GPa
+7,SMM,39.295,113.50,position ; GPa
+7,SMM,39.388,114.49,position ; GPa
+7,SMM,39.481,113.52,position ; GPa
+7,SMM,39.574,114.50,position ; GPa
+7,SMM,39.667,113.51,position ; GPa
+7,SMM,39.760,114.47,position ; GPa
+7,SMM,39.854,113.47,position ; GPa
+7,SMM,39.947,114.43,position ; GPa
+7,MM_XPIC,30.355,78.76,position ; GPa
+7,MM_XPIC,30.457,92.33,position ; GPa
+7,MM_XPIC,30.557,107.48,position ; GPa
+7,MM_XPIC,30.653,118.43,position ; GPa
+7,MM_XPIC,30.748,127.78,position ; GPa
+7,MM_XPIC,30.841,132.59,position ; GPa
+7,MM_XPIC,30.933,135.64,position ; GPa
+7,MM_XPIC,31.025,133.71,position ; GPa
+7,MM_XPIC,31.117,131.82,position ; GPa
+7,MM_XPIC,31.209,126.19,position ; GPa
+7,MM_XPIC,31.302,119.19,position ; GPa
+7,MM_XPIC,31.397,112.12,position ; GPa
+7,MM_XPIC,31.492,106.31,position ; GPa
+7,MM_XPIC,31.588,100.92,position ; GPa
+7,MM_XPIC,31.685,99.08,position ; GPa
+7,MM_XPIC,31.782,98.39,position ; GPa
+7,MM_XPIC,31.878,101.95,position ; GPa
+7,MM_XPIC,31.975,104.86,position ; GPa
+7,MM_XPIC,32.070,110.95,position ; GPa
+7,MM_XPIC,32.165,114.16,position ; GPa
+7,MM_XPIC,32.260,118.92,position ; GPa
+7,MM_XPIC,32.353,120.66,position ; GPa
+7,MM_XPIC,32.447,122.82,position ; GPa
+7,MM_XPIC,32.540,121.63,position ; GPa
+7,MM_XPIC,32.634,122.00,position ; GPa
+7,MM_XPIC,32.727,119.37,position ; GPa
+7,MM_XPIC,32.821,117.55,position ; GPa
+7,MM_XPIC,32.915,114.27,position ; GPa
+7,MM_XPIC,33.010,112.45,position ; GPa
+7,MM_XPIC,33.104,109.63,position ; GPa
+7,MM_XPIC,33.200,109.31,position ; GPa
+7,MM_XPIC,33.295,108.22,position ; GPa
+7,MM_XPIC,33.390,109.99,position ; GPa
+7,MM_XPIC,33.485,110.47,position ; GPa
+7,MM_XPIC,33.579,113.33,position ; GPa
+7,MM_XPIC,33.674,113.90,position ; GPa
+7,MM_XPIC,33.768,116.36,position ; GPa
+7,MM_XPIC,33.862,116.45,position ; GPa
+7,MM_XPIC,33.956,117.93,position ; GPa
+7,MM_XPIC,34.050,116.91,position ; GPa
+7,MM_XPIC,34.143,117.75,position ; GPa
+7,MM_XPIC,34.237,116.19,position ; GPa
+7,MM_XPIC,34.331,116.21,position ; GPa
+7,MM_XPIC,34.425,114.42,position ; GPa
+7,MM_XPIC,34.519,114.37,position ; GPa
+7,MM_XPIC,34.614,112.79,position ; GPa
+7,MM_XPIC,34.708,113.34,position ; GPa
+7,MM_XPIC,34.802,112.32,position ; GPa
+7,MM_XPIC,34.896,113.63,position ; GPa
+7,MM_XPIC,34.991,113.08,position ; GPa
+7,MM_XPIC,35.085,114.62,position ; GPa
+7,MM_XPIC,35.179,114.12,position ; GPa
+7,MM_XPIC,35.272,115.55,position ; GPa
+7,MM_XPIC,35.366,114.88,position ; GPa
+7,MM_XPIC,35.460,116.14,position ; GPa
+7,MM_XPIC,35.554,115.00,position ; GPa
+7,MM_XPIC,35.647,115.69,position ; GPa
+7,MM_XPIC,35.741,114.76,position ; GPa
+7,MM_XPIC,35.835,115.28,position ; GPa
+7,MM_XPIC,35.839,114.52,position ; GPa
+7,MM_XPIC,35.932,113.48,position ; GPa
+7,MM_XPIC,36.026,114.50,position ; GPa
+7,MM_XPIC,36.120,113.38,position ; GPa
+7,MM_XPIC,36.214,113.94,position ; GPa
+7,MM_XPIC,36.307,113.15,position ; GPa
+7,MM_XPIC,36.401,114.62,position ; GPa
+7,MM_XPIC,36.495,113.57,position ; GPa
+7,MM_XPIC,36.588,114.51,position ; GPa
+7,MM_XPIC,36.682,113.66,position ; GPa
+7,MM_XPIC,36.775,114.72,position ; GPa
+7,MM_XPIC,36.869,113.81,position ; GPa
+7,MM_XPIC,36.962,114.69,position ; GPa
+7,MM_XPIC,37.056,113.64,position ; GPa
+7,MM_XPIC,37.149,114.61,position ; GPa
+7,MM_XPIC,37.243,113.57,position ; GPa
+7,MM_XPIC,37.336,114.49,position ; GPa
+7,MM_XPIC,37.430,113.60,position ; GPa
+7,MM_XPIC,37.523,114.60,position ; GPa
+7,MM_XPIC,37.617,113.67,position ; GPa
+7,MM_XPIC,37.710,114.71,position ; GPa
+7,MM_XPIC,37.803,113.82,position ; GPa
+7,MM_XPIC,37.897,114.80,position ; GPa
+7,MM_XPIC,37.990,113.84,position ; GPa
+7,MM_XPIC,38.083,114.79,position ; GPa
+7,MM_XPIC,38.176,113.74,position ; GPa
+7,MM_XPIC,38.270,114.63,position ; GPa
+7,MM_XPIC,38.363,113.57,position ; GPa
+7,MM_XPIC,38.456,114.44,position ; GPa
+7,MM_XPIC,38.549,113.39,position ; GPa
+7,MM_XPIC,38.643,114.34,position ; GPa
+7,MM_XPIC,38.736,113.34,position ; GPa
+7,MM_XPIC,38.829,114.33,position ; GPa
+7,MM_XPIC,38.922,113.41,position ; GPa
+7,MM_XPIC,39.015,114.44,position ; GPa
+7,MM_XPIC,39.109,113.53,position ; GPa
+7,MM_XPIC,39.202,114.56,position ; GPa
+7,MM_XPIC,39.295,113.63,position ; GPa
+7,MM_XPIC,39.388,114.62,position ; GPa
+7,MM_XPIC,39.481,113.65,position ; GPa
+7,MM_XPIC,39.574,114.62,position ; GPa
+7,MM_XPIC,39.667,113.61,position ; GPa
+7,MM_XPIC,39.761,114.55,position ; GPa
+7,MM_XPIC,39.854,113.51,position ; GPa
+7,MM_XPIC,39.947,114.43,position ; GPa
+7,Uncorrected_XPIC,30.459,91.12,position ; GPa
+7,Uncorrected_XPIC,30.558,106.34,position ; GPa
+7,Uncorrected_XPIC,30.655,117.41,position ; GPa
+7,Uncorrected_XPIC,30.750,126.98,position ; GPa
+7,Uncorrected_XPIC,30.843,132.09,position ; GPa
+7,Uncorrected_XPIC,30.935,135.43,position ; GPa
+7,Uncorrected_XPIC,31.027,133.62,position ; GPa
+7,Uncorrected_XPIC,31.119,132.13,position ; GPa
+7,Uncorrected_XPIC,31.211,126.79,position ; GPa
+7,Uncorrected_XPIC,31.304,120.06,position ; GPa
+7,Uncorrected_XPIC,31.398,113.18,position ; GPa
+7,Uncorrected_XPIC,31.494,107.41,position ; GPa
+7,Uncorrected_XPIC,31.590,102.02,position ; GPa
+7,Uncorrected_XPIC,31.686,100.07,position ; GPa
+7,Uncorrected_XPIC,31.783,99.03,position ; GPa
+7,Uncorrected_XPIC,31.879,102.25,position ; GPa
+7,Uncorrected_XPIC,31.976,104.88,position ; GPa
+7,Uncorrected_XPIC,32.071,110.59,position ; GPa
+7,Uncorrected_XPIC,32.166,113.59,position ; GPa
+7,Uncorrected_XPIC,32.261,118.14,position ; GPa
+7,Uncorrected_XPIC,32.355,119.79,position ; GPa
+7,Uncorrected_XPIC,32.448,121.91,position ; GPa
+7,Uncorrected_XPIC,32.541,120.76,position ; GPa
+7,Uncorrected_XPIC,32.635,121.10,position ; GPa
+7,Uncorrected_XPIC,32.728,118.69,position ; GPa
+7,Uncorrected_XPIC,32.822,117.18,position ; GPa
+7,Uncorrected_XPIC,32.916,114.40,position ; GPa
+7,Uncorrected_XPIC,33.011,113.09,position ; GPa
+7,Uncorrected_XPIC,33.105,110.74,position ; GPa
+7,Uncorrected_XPIC,33.200,110.64,position ; GPa
+7,Uncorrected_XPIC,33.295,109.63,position ; GPa
+7,Uncorrected_XPIC,33.390,111.00,position ; GPa
+7,Uncorrected_XPIC,33.485,111.26,position ; GPa
+7,Uncorrected_XPIC,33.579,113.70,position ; GPa
+7,Uncorrected_XPIC,33.673,114.29,position ; GPa
+7,Uncorrected_XPIC,33.767,116.71,position ; GPa
+7,Uncorrected_XPIC,33.861,116.49,position ; GPa
+7,Uncorrected_XPIC,33.955,117.42,position ; GPa
+7,Uncorrected_XPIC,34.049,115.80,position ; GPa
+7,Uncorrected_XPIC,34.142,115.65,position ; GPa
+7,Uncorrected_XPIC,34.236,114.42,position ; GPa
+7,Uncorrected_XPIC,34.330,115.30,position ; GPa
+7,Uncorrected_XPIC,34.424,114.94,position ; GPa
+7,Uncorrected_XPIC,34.518,116.51,position ; GPa
+7,Uncorrected_XPIC,34.611,114.65,position ; GPa
+7,Uncorrected_XPIC,34.705,113.60,position ; GPa
+7,Uncorrected_XPIC,34.800,111.44,position ; GPa
+7,Uncorrected_XPIC,34.894,111.01,position ; GPa
+7,Uncorrected_XPIC,34.988,112.65,position ; GPa
+7,Uncorrected_XPIC,35.082,117.90,position ; GPa
+7,Uncorrected_XPIC,35.175,119.11,position ; GPa
+7,Uncorrected_XPIC,35.268,120.68,position ; GPa
+7,Uncorrected_XPIC,35.362,113.10,position ; GPa
+7,Uncorrected_XPIC,35.456,106.52,position ; GPa
+7,Uncorrected_XPIC,35.459,105.87,position ; GPa
+7,Uncorrected_XPIC,35.554,106.31,position ; GPa
+7,Uncorrected_XPIC,35.649,113.89,position ; GPa
+7,Uncorrected_XPIC,35.742,125.25,position ; GPa
+7,Uncorrected_XPIC,35.833,133.62,position ; GPa
+7,Uncorrected_XPIC,35.926,111.33,position ; GPa
+7,Uncorrected_XPIC,36.021,93.98,position ; GPa
+7,Uncorrected_XPIC,36.116,101.05,position ; GPa
+7,Uncorrected_XPIC,36.210,115.40,position ; GPa
+7,Uncorrected_XPIC,36.300,126.51,position ; GPa
+7,Uncorrected_XPIC,36.392,126.13,position ; GPa
+7,Uncorrected_XPIC,36.485,114.15,position ; GPa
+7,Uncorrected_XPIC,36.580,108.00,position ; GPa
+7,Uncorrected_XPIC,36.675,107.90,position ; GPa
+7,Uncorrected_XPIC,36.769,113.67,position ; GPa
+7,Uncorrected_XPIC,36.863,117.25,position ; GPa
+7,Uncorrected_XPIC,36.956,119.52,position ; GPa
+7,Uncorrected_XPIC,36.960,118.78,position ; GPa
+7,Uncorrected_XPIC,37.053,115.73,position ; GPa
+7,Uncorrected_XPIC,37.147,114.08,position ; GPa
+7,Uncorrected_XPIC,37.241,111.74,position ; GPa
+7,Uncorrected_XPIC,37.335,113.02,position ; GPa
+7,Uncorrected_XPIC,37.429,113.16,position ; GPa
+7,Uncorrected_XPIC,37.522,115.24,position ; GPa
+7,Uncorrected_XPIC,37.616,114.66,position ; GPa
+7,Uncorrected_XPIC,37.709,115.23,position ; GPa
+7,Uncorrected_XPIC,37.803,113.51,position ; GPa
+7,Uncorrected_XPIC,37.896,113.97,position ; GPa
+7,Uncorrected_XPIC,37.989,112.90,position ; GPa
+7,Uncorrected_XPIC,38.083,114.13,position ; GPa
+7,Uncorrected_XPIC,38.176,113.48,position ; GPa
+7,Uncorrected_XPIC,38.269,114.71,position ; GPa
+7,Uncorrected_XPIC,38.363,113.83,position ; GPa
+7,Uncorrected_XPIC,38.456,114.71,position ; GPa
+7,Uncorrected_XPIC,38.549,113.58,position ; GPa
+7,Uncorrected_XPIC,38.642,114.49,position ; GPa
+7,Uncorrected_XPIC,38.735,113.53,position ; GPa
+7,Uncorrected_XPIC,38.829,114.57,position ; GPa
+7,Uncorrected_XPIC,38.922,113.69,position ; GPa
+7,Uncorrected_XPIC,39.015,114.73,position ; GPa
+7,Uncorrected_XPIC,39.108,113.76,position ; GPa
+7,Uncorrected_XPIC,39.201,114.67,position ; GPa
+7,Uncorrected_XPIC,39.294,113.59,position ; GPa
+7,Uncorrected_XPIC,39.387,114.46,position ; GPa
+7,Uncorrected_XPIC,39.480,113.38,position ; GPa
+7,Uncorrected_XPIC,39.574,114.26,position ; GPa
+7,Uncorrected_XPIC,39.667,113.18,position ; GPa
+7,Uncorrected_XPIC,39.760,114.07,position ; GPa
+7,Uncorrected_XPIC,39.853,113.00,position ; GPa
+7,Uncorrected_XPIC,39.946,113.87,position ; GPa
+6,n_ellipses,30,
+6,n_grey_levels,20,
+6,ellipse_long_cells,17.9,셀 0.0143 mm
+6,ellipse_short_cells,11.9,셀 0.0143 mm
+6,solid_area_fraction_A,0.52,색이 있는 물질점 20354 / 상자 안 격자 140 x 280
+6,contact_nodes_share_C_support1.0,0.31-0.38,선형 받침 · 압축 끝 (LR)
+6,three_plus_share_of_contact_nodes_C_support1.0,0.10-0.16,대략 (알갱이를 가르는 법과 문턱에 따라 몇 %p 갈림)
+6,contact_nodes_share_C_support1.5,0.51-0.56,2차 B-spline 받침이면
+6,three_plus_share_of_contact_nodes_C_support1.5,0.21-0.25,대략 (알갱이를 가르는 법과 문턱에 따라 몇 %p 갈림)
