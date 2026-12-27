@@ -1,0 +1,273 @@
+fig,series,x,x_unit,y,y_unit,err,note
+1a,charge,1,cycle,198.6,mAh/g,2.5,marker center from top edge
+1a,discharge,1,cycle,149.3,mAh/g,2.5,marker center from top edge
+1a,charge,2,cycle,145.8,mAh/g,2.5,marker center from top edge
+1a,discharge,2,cycle,136.7,mAh/g,2.5,marker center from top edge
+1a,charge,3,cycle,135.2,mAh/g,2.5,marker center from top edge
+1a,discharge,3,cycle,130.7,mAh/g,2.5,marker center from top edge
+1a,charge,4,cycle,130.7,mAh/g,2.5,marker center from top edge
+1a,discharge,4,cycle,127.1,mAh/g,2.5,marker center from top edge
+1a,charge,5,cycle,125.1,mAh/g,2.5,marker center from top edge
+1a,discharge,5,cycle,121.6,mAh/g,2.5,marker center from top edge
+1a,charge,6,cycle,121.6,mAh/g,2.5,marker center from top edge
+1a,discharge,6,cycle,119.1,mAh/g,2.5,marker center from top edge
+1a,charge,7,cycle,119.1,mAh/g,2.5,marker center from top edge
+1a,discharge,7,cycle,115.6,mAh/g,2.5,marker center from top edge
+1a,charge,8,cycle,114.0,mAh/g,2.5,marker center from top edge
+1a,discharge,8,cycle,111.0,mAh/g,2.5,marker center from top edge
+1a,charge,9,cycle,111.0,mAh/g,2.5,marker center from top edge
+1a,discharge,9,cycle,108.5,mAh/g,2.5,marker center from top edge
+1a,charge,10,cycle,107.5,mAh/g,2.5,marker center from top edge
+1a,discharge,10,cycle,106.0,mAh/g,2.5,marker center from top edge
+1a,charge,11,cycle,107.0,mAh/g,2.5,marker center from top edge
+1a,discharge,11,cycle,104.0,mAh/g,2.5,marker center from top edge
+1a,charge,12,cycle,105.0,mAh/g,2.5,marker center from top edge
+1a,discharge,12,cycle,104.0,mAh/g,2.5,marker center from top edge
+1a,charge,13,cycle,105.0,mAh/g,2.5,marker center from top edge
+1a,discharge,13,cycle,102.5,mAh/g,2.5,marker center from top edge
+1a,charge,14,cycle,103.5,mAh/g,2.5,marker center from top edge
+1a,discharge,14,cycle,100.5,mAh/g,2.5,marker center from top edge
+1a,discharge,15,cycle,102.5,mAh/g,2.5,marker center from top edge
+1a,charge,16,cycle,103.5,mAh/g,2.5,marker center from top edge
+1a,discharge,16,cycle,100.5,mAh/g,2.5,marker center from top edge
+1a,charge,17,cycle,101.5,mAh/g,2.5,marker center from top edge
+1a,discharge,17,cycle,98.9,mAh/g,2.5,marker center from top edge
+1a,charge,18,cycle,99.9,mAh/g,2.5,marker center from top edge
+1a,discharge,18,cycle,97.9,mAh/g,2.5,marker center from top edge
+1a,charge,19,cycle,99.9,mAh/g,2.5,marker center from top edge
+1a,discharge,19,cycle,96.4,mAh/g,2.5,marker center from top edge
+1a,charge,20,cycle,94.4,mAh/g,2.5,marker center from top edge
+1a,discharge,20,cycle,90.9,mAh/g,2.5,marker center from top edge
+1a,charge,21,cycle,91.9,mAh/g,2.5,marker center from top edge
+1a,discharge,21,cycle,89.9,mAh/g,2.5,marker center from top edge
+1a,charge,22,cycle,93.4,mAh/g,2.5,marker center from top edge
+1a,discharge,22,cycle,92.9,mAh/g,2.5,marker center from top edge
+1a,charge,23,cycle,94.4,mAh/g,2.5,marker center from top edge
+1a,discharge,23,cycle,90.9,mAh/g,2.5,marker center from top edge
+1a,charge,24,cycle,92.9,mAh/g,2.5,marker center from top edge
+1a,discharge,24,cycle,89.9,mAh/g,2.5,marker center from top edge
+1a,charge,25,cycle,91.9,mAh/g,2.5,marker center from top edge
+1a,discharge,25,cycle,89.4,mAh/g,2.5,marker center from top edge
+1c,charge,1,cycle,92.4,mAh/g,1.5,marker center from top edge
+1c,discharge,1,cycle,72.2,mAh/g,1.5,marker center from top edge
+1c,charge,2,cycle,70.7,mAh/g,1.5,marker center from top edge
+1c,discharge,2,cycle,62.6,mAh/g,1.5,marker center from top edge
+1c,charge,3,cycle,64.7,mAh/g,1.5,marker center from top edge
+1c,discharge,3,cycle,57.8,mAh/g,1.5,marker center from top edge
+1c,charge,4,cycle,63.2,mAh/g,1.5,marker center from top edge
+1c,discharge,4,cycle,54.8,mAh/g,1.5,marker center from top edge
+1c,charge,5,cycle,63.8,mAh/g,1.5,marker center from top edge
+1c,discharge,5,cycle,52.1,mAh/g,1.5,marker center from top edge
+1c,charge,6,cycle,64.7,mAh/g,1.5,marker center from top edge
+1c,discharge,6,cycle,50.6,mAh/g,1.5,marker center from top edge
+1c,charge,7,cycle,62.6,mAh/g,1.5,marker center from top edge
+1c,discharge,7,cycle,49.0,mAh/g,1.5,marker center from top edge
+1c,charge,8,cycle,62.3,mAh/g,1.5,marker center from top edge
+1c,discharge,8,cycle,47.8,mAh/g,1.5,marker center from top edge
+1c,charge,9,cycle,60.2,mAh/g,1.5,marker center from top edge
+1c,discharge,9,cycle,46.3,mAh/g,1.5,marker center from top edge
+1c,charge,10,cycle,57.5,mAh/g,1.5,marker center from top edge
+1c,discharge,10,cycle,45.1,mAh/g,1.5,marker center from top edge
+1c,charge,11,cycle,53.6,mAh/g,1.5,marker center from top edge
+1c,discharge,11,cycle,45.1,mAh/g,1.5,marker center from top edge
+1c,charge,12,cycle,51.5,mAh/g,1.5,marker center from top edge
+1c,discharge,12,cycle,44.2,mAh/g,1.5,marker center from top edge
+1c,charge,13,cycle,49.3,mAh/g,1.5,marker center from top edge
+1c,discharge,13,cycle,43.0,mAh/g,1.5,marker center from top edge
+1c,charge,14,cycle,47.8,mAh/g,1.5,marker center from top edge
+1c,discharge,14,cycle,42.4,mAh/g,1.5,marker center from top edge
+1c,charge,15,cycle,47.8,mAh/g,1.5,marker center from top edge
+1c,discharge,15,cycle,42.4,mAh/g,1.5,marker center from top edge
+1c,charge,16,cycle,44.2,mAh/g,1.5,marker center from top edge
+1c,discharge,16,cycle,40.3,mAh/g,1.5,marker center from top edge
+1c,charge,17,cycle,42.4,mAh/g,1.5,marker center from top edge
+1c,discharge,17,cycle,39.4,mAh/g,1.5,marker center from top edge
+1c,charge,18,cycle,42.1,mAh/g,1.5,marker center from top edge
+1c,discharge,18,cycle,40.0,mAh/g,1.5,marker center from top edge
+1c,charge,19,cycle,42.4,mAh/g,1.5,marker center from top edge
+1c,discharge,19,cycle,40.0,mAh/g,1.5,marker center from top edge
+1c,charge,20,cycle,40.9,mAh/g,1.5,marker center from top edge
+1c,discharge,20,cycle,39.4,mAh/g,1.5,marker center from top edge
+1c,charge,21,cycle,40.9,mAh/g,1.5,marker center from top edge
+1c,discharge,21,cycle,39.4,mAh/g,1.5,marker center from top edge
+1c,charge,22,cycle,40.3,mAh/g,1.5,marker center from top edge
+1c,discharge,22,cycle,38.8,mAh/g,1.5,marker center from top edge
+1b,first charge end,,,101.4,mAh/g axis position,0.5,x axis position of curve end; cycle capacity = difference
+1b,first discharge end (from right),,,25.1,mAh/g axis position,0.5,x axis position of curve end; cycle capacity = difference
+1b,last charge end,,,106.2,mAh/g axis position,0.5,x axis position of curve end; cycle capacity = difference
+1b,last discharge end (from right),,,60.5,mAh/g axis position,0.5,x axis position of curve end; cycle capacity = difference
+1d,first charge end,,,92.1,mAh/g axis position,1,
+1d,discharge end position,1,cycle,20.2,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,2,cycle,27.9,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,3,cycle,34.8,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,4,cycle,43.3,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,5,cycle,54.7,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,6,cycle,69.1,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,7,cycle,83.0,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,8,cycle,97.4,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,9,cycle,110.8,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,10,cycle,122.7,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,11,cycle,131.8,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,12,cycle,139.1,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,13,cycle,145.4,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,14,cycle,150.6,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,15,cycle,155.7,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,16,cycle,159.3,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,17,cycle,162.1,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,18,cycle,164.0,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,19,cycle,166.3,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,20,cycle,168.1,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,21,cycle,169.6,mAh/g axis position,1,cumulative charge not returned
+1d,discharge end position,22,cycle,171.1,mAh/g axis position,1,cumulative charge not returned
+1e,charge,1,cycle,142.3,mAh/g,2,marker center
+1e,discharge,1,cycle,78.9,mAh/g,2,marker center
+1e,discharge,2,cycle,73,mAh/g,2,marker center
+1e,discharge,3,cycle,69,mAh/g,2,marker center
+1e,charge,10,cycle,78,mAh/g,2,marker center
+1e,charge,20,cycle,64,mAh/g,2,marker center
+1e,discharge,20,cycle,60,mAh/g,2,marker center
+1e,charge,25,cycle,60.5,mAh/g,2,marker center
+1e,discharge,25,cycle,57,mAh/g,2,marker center
+1e,charge,30,cycle,57.5,mAh/g,2,marker center
+1e,discharge,30,cycle,56,mAh/g,2,marker center
+1e,charge,50,cycle,57.2,mAh/g,2,marker center
+1e,discharge,50,cycle,56.5,mAh/g,2,marker center
+1e,charge,86,cycle,70,mAh/g,2,marker center
+1e,discharge,86,cycle,69,mAh/g,2,marker center
+1e,charge,296,cycle,59,mAh/g,2,marker center
+1e,discharge,296,cycle,58,mAh/g,2,marker center
+1f,charge end,1,curve label,142.3,mAh/g,1,
+1f,charge end,2,curve label,100.2,mAh/g,1,
+1f,charge end,3,curve label,97.8,mAh/g,1,
+1f,charge end,4,curve label,92.8,mAh/g,1,
+1f,charge end,5,curve label,87.3,mAh/g,1,
+1f,charge end,25,curve label,75.2,mAh/g,1,
+1f,charge end,50,curve label,64.0,mAh/g,1,
+1f,charge end,300,curve label,58.3,mAh/g,1,
+1f,discharge end position,1,curve label,63.2,mAh/g axis position,1,first discharge = 142.3 - 63.2 = 79.1
+3 S 2p,Li2S 160.5,pristine,spectrum,0.07,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,pristine,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,Li2S 160.5,25 cycles surface,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,25 cycles surface,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,25 cycles surface,spectrum,0.08,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,25 cycles surface,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,25 cycles surface,spectrum,0.05,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,25 cycles 5 um,spectrum,0.09,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,25 cycles 5 um,spectrum,0.21,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,25 cycles 5 um,spectrum,0.39,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,25 cycles 5 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,25 cycles 10 um,spectrum,0.23,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,25 cycles 10 um,spectrum,0.5,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,25 cycles 10 um,spectrum,1.33,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,25 cycles 10 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,Li2S 160.5,25 cycles 15 um,spectrum,0.03,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,25 cycles 15 um,spectrum,0.05,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,25 cycles 15 um,spectrum,0.18,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,25 cycles 15 um,spectrum,0.13,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,25 cycles 15 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 162.1,25 cycles 20 um,spectrum,0.05,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 163.5,25 cycles 20 um,spectrum,0.17,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,S 164.4,25 cycles 20 um,spectrum,0.13,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 S 2p,sulfite 167.1,25 cycles 20 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,25 cycles surface,spectrum,0.19,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,25 cycles surface,spectrum,0.07,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,25 cycles 5 um,spectrum,0.35,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,25 cycles 5 um,spectrum,0.2,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,25 cycles 10 um,spectrum,0.73,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,25 cycles 10 um,spectrum,0.55,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,25 cycles 15 um,spectrum,0.24,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,25 cycles 15 um,spectrum,0.1,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,P2Sx 133.0,25 cycles 20 um,spectrum,0.2,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+3 P 2p,phosphate 134.0,25 cycles 20 um,spectrum,0.08,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,25 cycles surface,spectrum,0.21,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,25 cycles 5 um,spectrum,0.64,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,25 cycles 10 um,spectrum,0.46,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,25 cycles 15 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+4 Li 1s,LiCl 56.4,25 cycles 20 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,Li2S 160.5,pristine,spectrum,0.05,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,pristine,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,pristine,spectrum,0.19,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,pristine,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,Li2S 160.5,22 cycles surface,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,22 cycles surface,spectrum,0.04,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,22 cycles surface,spectrum,0.25,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,22 cycles surface,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,22 cycles surface,spectrum,0.51,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,22 cycles surface,spectrum,0.12,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,Li2S 160.5,22 cycles 5 um,spectrum,0.05,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,22 cycles 5 um,spectrum,0.13,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,22 cycles 5 um,spectrum,0.37,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,22 cycles 5 um,spectrum,0.97,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,22 cycles 5 um,spectrum,0.06,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,22 cycles 5 um,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,22 cycles 10 um,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,22 cycles 10 um,spectrum,0.19,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,22 cycles 10 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,22 cycles 10 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,22 cycles 10 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,22 cycles 15 um,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,22 cycles 15 um,spectrum,0.16,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,22 cycles 15 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,22 cycles 15 um,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,22 cycles 15 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 162.1,22 cycles 20 um,spectrum,0.02,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 163.5,22 cycles 20 um,spectrum,0.11,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,S 164.4,22 cycles 20 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfite 167.1,22 cycles 20 um,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 S 2p,sulfate 169,22 cycles 20 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,pristine,spectrum,0.15,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,22 cycles surface,spectrum,0.28,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,22 cycles surface,spectrum,0.08,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,22 cycles 5 um,spectrum,0.63,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,22 cycles 5 um,spectrum,0.42,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,22 cycles 10 um,spectrum,0.16,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,22 cycles 10 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,22 cycles 15 um,spectrum,0.17,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,22 cycles 15 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,P2Sx 133.0,22 cycles 20 um,spectrum,0.16,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+5 P 2p,phosphate 134.0,22 cycles 20 um,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 162.1,pristine,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 163.5,pristine,spectrum,0.04,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 164.4,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfite 167.1,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfate 169,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 162.1,1 charge,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 163.5,1 charge,spectrum,0.12,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 164.4,1 charge,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfite 167.1,1 charge,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfate 169,1 charge,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 162.1,1 cycle,spectrum,trace,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 163.5,1 cycle,spectrum,0.04,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 164.4,1 cycle,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfite 167.1,1 cycle,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfate 169,1 cycle,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 162.1,300 cycles surface,spectrum,0.43,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 163.5,300 cycles surface,spectrum,0.48,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 164.4,300 cycles surface,spectrum,1.25,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfite 167.1,300 cycles surface,spectrum,0.84,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfate 169,300 cycles surface,spectrum,0.3,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 162.1,300 cycles 5 um,spectrum,0.21,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 163.5,300 cycles 5 um,spectrum,0.44,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,S 164.4,300 cycles 5 um,spectrum,0.95,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfite 167.1,300 cycles 5 um,spectrum,0.13,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 S 2p,sulfate 169,300 cycles 5 um,spectrum,0.14,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,P2Sx 133.0,pristine,spectrum,0.09,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,phosphate 134.0,pristine,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,P2Sx 133.0,1 charge,spectrum,0.14,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,phosphate 134.0,1 charge,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,P2Sx 133.0,1 cycle,spectrum,0.11,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,phosphate 134.0,1 cycle,spectrum,0,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,P2Sx 133.0,300 cycles surface,spectrum,0.98,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,phosphate 134.0,300 cycles surface,spectrum,0.61,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,P2Sx 133.0,300 cycles 5 um,spectrum,0.87,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+8 P 2p,phosphate 134.0,300 cycles 5 um,spectrum,0.65,height / Li6PS5Cl main component height,0.05,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
+S2 S 2p,Li2S 160.5,powder,spectrum,0.08,height / Li6PS5Cl main component height,0.03,"fitted 2p3/2 (or 1s) component above baseline; 0 = not drawn; not an area share, not a phase fraction"
