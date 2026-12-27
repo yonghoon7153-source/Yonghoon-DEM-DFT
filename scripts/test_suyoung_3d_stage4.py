@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Tests of stage 4 of the Suyoung 3D engine (load share of AM inside pressed beds on two grids): the list of runs, the lines, the reading, the room on the card, the block, the judge.
+"""Tests of stage 4 of the Suyoung 3D engine (how many cells are enough: load share of AM inside pressed beds on three grids): the runs, the lines, the readings, the room on the card, the block,
+the judge.
 DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU; no registered bed is pressed.
 
   Plan        the numbers of the plan are those of the registration text and, where they were taken over, those of Wave 1H and of stage 3; the blanks; the time table
-  Weigh       made-up readings of every kind -> the ending, what it says and what it asks of stage 5
-  Reading     loads by height and by grain of strains whose stress is known without the program; the means over the stretch in which the lid stood still
+  Weigh       made-up readings of every kind -> scatter, what is left over, the ending, what it says and what it asks of stage 5; every line just inside, on it and just outside
+  Reading     loads and volumes by height and by grain of strains whose stress is known without the program (a ball squeezed between two plates among them); the means over the stretch in which
+              the lid stood still; when a run may be read; the grain map and the distances of grains from places that are known
   Room        what a bed takes of the card; colours, lists and layers for every start; what the engine says when it needs more
-  Press       what the engine is asked for in every run (a stand-in that only listens): lid program, stop rule, room, lost points
+  Press       what the engine is asked for in every run (a stand-in that only listens): lid program, stop rule, room, lost points, friction, place in the grid
+  Finish      the end of press(): a run whose lid stands still already, made up from known strains, is read, or is not
   Judge       made-up returns of the real plan: every ending, foreign, changed and incomplete returns refused
   Lanes       jobs that work in one folder, with a stand-in for the engine: every run once, cut and gone on, a run that breaks down is not done again, what is packed, the screen
   Blocks      the finished block is what the generator makes and keeps the rules; its code is that of the commit it names; documents name it
   Paste       the block in an empty home of a stand-in cluster: writes, checks, submits nothing; nothing starts without the author's word, or while the yield is blank; lines of jobs
-  Counted     (3 to 5 GB of memory, a minute) points, surface points and grids of the four registered beds, counted from the locked packing
+  Counted     (3 to 5 GB of memory, two minutes) points, surface points and grids of the six registered beds, counted from the locked packing
   Beds        (needs Taichi) the bed half a cell further; surface points of another processor; a run that is cut goes on with fewer layers and more colours: every number the same;
               the bytes of the engine's fields; loads against the engine's own read-out
   EndToEnd    (slow, needs Taichi) the block with tiny beds, pasted, submitted beside other jobs, cut, a node going down, a run that breaks down; collected, judged
 
   python scripts/test_suyoung_3d_stage4.py                 all but the slow part (parts with Taichi only where it is installed)
   python scripts/test_suyoung_3d_stage4.py --selftest      the quick part alone (NumPy only)
-  python scripts/test_suyoung_3d_stage4.py --slow EndToEnd [--keep FOLDER]       about half an hour, two processor threads.  GPU2_TEST_PYTHON = interpreter with the versions of the
+  python scripts/test_suyoung_3d_stage4.py --slow EndToEnd [--keep FOLDER]       about an hour, two processor threads.  GPU2_TEST_PYTHON = interpreter with the versions of the
                                                            cluster (else this one); --keep leaves the trial in FOLDER
 """
 from __future__ import annotations
@@ -963,7 +966,8 @@ class Reading(unittest.TestCase):
         turn = (1 + math.sqrt(5)) * math.pi
         ball = lambda n, r: r * np.column_stack([np.cos(turn * (i := np.arange(n) + 0.5)) * np.sin(a := np.arccos(1 - 2 * i / n)), np.sin(turn * i) * np.sin(a), np.cos(a)])
         for p, q in ((rng.normal(size=(40, 3)), rng.normal(size=(70, 3)) + 1.0), (ball(3000, 1.0), ball(2500, 1.0) + [2.05, 0.1, 0.0]), (ball(3000, 1.0) * [1.0, 1.0, 0.8], ball(3000, 1.0) * [1.1, 1.0, 1.0] + [0.2, 0.1, 1.9]),
-                     (np.vstack([ball(2000, 1.0), [[0.0, 3.0, 0.0]]]), np.vstack([ball(2000, 1.0) + [2.3, 0.0, 0.0], [[2.3, 3.5, 0.0]]])), (np.zeros((1, 3)), np.array([[0.0, 3.0, 4.0]]))):          # (one point that has left its grain: it counts too)
+                     (np.vstack([ball(2000, 1.0), [[0.0, 3.0, 0.0]]]), np.vstack([ball(2000, 1.0) + [2.3, 0.0, 0.0], [[2.3, 3.5, 0.0]]])), (np.zeros((1, 3)), np.array([[0.0, 3.0, 4.0]])),          # (one point that has left its grain: it counts too)
+                     (ball(2000, 1.0), np.vstack([ball(2000, 1.0) + [2.3, 0.0, 0.0], [[-1.05, 0.0, 0.0]]]))):                                                                                    # one that has gone round to the far side: the first guess misses its partner
             self.assertAlmostEqual(rn.nearest(p, q, sample=50), by_hand(p, q), 12)
             self.assertAlmostEqual(rn.nearest(q, p), by_hand(p, q), 12)
 
