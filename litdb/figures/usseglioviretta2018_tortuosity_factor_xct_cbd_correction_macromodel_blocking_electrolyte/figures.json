@@ -1,0 +1,1284 @@
+{
+ "slug": "usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+  "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. 세 방법의 개요: (a) 분말 · 전극 영상 (b) 만들어 넣은 CBD ω 0.01 ↔ 0.99 (c) 균질화 (d) 거시 모형 맞춤 (e) 차단 전해질 대칭셀",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    552,
+    412
+   ],
+   "w": 2308,
+   "h": 1557,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2. 1-CAL (a–d) 와 5-CAL (e–h) 의 단면: 원 영상 · 거른 영상 · 자동 분할 (기공 + CBD) · 손 분할 (기공만)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    552,
+    369
+   ],
+   "w": 2308,
+   "h": 1365,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3. 두께 방향 tortuosity factor ↔ 기공: (a, c) CBD 의 모양을 넣지 않음 (b, d) 보정 인자 k 를 곱함",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    558
+   ],
+   "w": 2312,
+   "h": 2205,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 12,
+   "file": "fig_4.png",
+   "caption": "Figure 4. 세 방법의 두께 방향 tortuosity factor · 실험 점은 잰 기공으로 찍음 · 5-CAL 과 8-CAL 의 실험값은 뺌",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    408
+   ],
+   "w": 2312,
+   "h": 1539,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 12,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) 두께 ÷ 면내 tortuosity 비 (b) 6-CAL (c) 3-UNCAL 의 공분산 함수",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    436,
+    553,
+    727
+   ],
+   "w": 2312,
+   "h": 1295,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 15,
+   "file": "fig_6.png",
+   "caption": "Figure 6. CBD 모양 인자 ω ↔ 기공 tortuosity factor · 브루그만으로 설명되지 않는 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    62,
+    552,
+    319
+   ],
+   "w": 2312,
+   "h": 1143,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 16,
+   "file": "fig_7.png",
+   "caption": "Figure 7. 보정 인자 k: (a) 만들어 낸 골격 (b) CT 로 얻은 14 개 부피 · ω 0.01 과 0.99",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    387
+   ],
+   "w": 2312,
+   "h": 1445,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 18,
+   "file": "fig_8.png",
+   "caption": "Figure 8. CBD 자체의 tortuosity factor 와 이어진 몫 (만들어 낸 구 골격 · 1-CAL 부피 몫)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    300
+   ],
+   "w": 2312,
+   "h": 1059,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 18,
+   "file": "fig_9.png",
+   "caption": "Figure 9. CBD 의 두께 방향 tortuosity (CT 로 얻은 NMC 전극 7 개 · ω 0.01 과 0.99)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    540,
+    553,
+    757
+   ],
+   "w": 2312,
+   "h": 965,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 19,
+   "file": "fig_10.png",
+   "caption": "Figure 10. TauFactor ÷ FEniCS 비 ↔ tortuosity factor (경계 조건 셋 · 선형 과 이차)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    62,
+    552,
+    406
+   ],
+   "w": 2312,
+   "h": 1530,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 19,
+   "file": "fig_11.png",
+   "caption": "Figure 11. 기공 오차에 대한 tortuosity 의 기울기 dτ/dε (14 개)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    549,
+    285,
+    756
+   ],
+   "w": 1125,
+   "h": 920,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 20,
+   "file": "fig_12.png",
+   "caption": "Figure 12. NMC 반쪽 셀 방전: 3-CAL (a, c) 과 1-CAL (b, d) · 지수 p 마다 · 율마다",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    426
+   ],
+   "w": 2312,
+   "h": 1619,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 20,
+   "file": "fig_13.png",
+   "caption": "Figure 13. 흑연 반쪽 셀 0.5C 탈리튬: (a) 7-CAL (b) 5-CAL",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    560,
+    553,
+    756
+   ],
+   "w": 2312,
+   "h": 872,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 21,
+   "file": "fig_14.png",
+   "caption": "Figure 14. 1C 용량과 평균 방전 전압 ↔ 양극 두께 (모형은 기공 37 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    62,
+    552,
+    275
+   ],
+   "w": 2312,
+   "h": 948,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 21,
+   "file": "fig_15.png",
+   "caption": "Figure 15. 0.5C 탈리튬 용량 ↔ 음극 두께 (모형은 기공 38 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    553,
+    285,
+    756
+   ],
+   "w": 1125,
+   "h": 903,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 22,
+   "file": "fig_16.png",
+   "caption": "Figure 16. 1-CAL 의 1C 방전에서 전해질 수송을 키운 것과 고체 확산을 키운 것",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    553,
+    292
+   ],
+   "w": 2312,
+   "h": 1023,
+   "dpi": 320,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 7,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. 화소 크기 ↔ tortuosity factor (1-CAL)",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    64,
+    545,
+    430
+   ],
+   "w": 1980,
+   "h": 1526,
+   "dpi": 300,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 8,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. 화소 크기 ↔ tortuosity factor (5-CAL)",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    64,
+    545,
+    463
+   ],
+   "w": 1980,
+   "h": 1664,
+   "dpi": 300,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 9,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. 화소 크기 ↔ 기공 지름 (1-CAL · 5-CAL)",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    64,
+    548,
+    384
+   ],
+   "w": 2034,
+   "h": 1334,
+   "dpi": 300,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tI",
+   "kind": "table",
+   "label": "I",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table I. 전극 14 개의 배합 · 두께 · 부피 몫 · 로딩",
+   "rotated_deg": 90,
+   "bbox": [
+    40,
+    178,
+    725,
+    405
+   ],
+   "w": 2665,
+   "h": 883,
+   "dpi": 280,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tII",
+   "kind": "table",
+   "label": "II",
+   "page": 10,
+   "file": "tab_2.png",
+   "caption": "Table II. 거시 모형의 입력",
+   "rotated_deg": 90,
+   "bbox": [
+    40,
+    74,
+    722,
+    512
+   ],
+   "w": 2653,
+   "h": 1705,
+   "dpi": 280,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tIII",
+   "kind": "table",
+   "label": "III",
+   "page": 11,
+   "file": "tab_3.png",
+   "caption": "Table III. 세 방법의 기공과 tortuosity factor",
+   "rotated_deg": 90,
+   "bbox": [
+    40,
+    144,
+    722,
+    440
+   ],
+   "w": 2653,
+   "h": 1152,
+   "dpi": 280,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tIV",
+   "kind": "table",
+   "label": "IV",
+   "page": 14,
+   "file": "tab_4.png",
+   "caption": "Table IV. 만들어 낸 구조의 목록",
+   "rotated_deg": 90,
+   "bbox": [
+    40,
+    97,
+    715,
+    488
+   ],
+   "w": 2626,
+   "h": 1521,
+   "dpi": 280,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1. CT 장비와 촬영 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    240,
+    546,
+    600
+   ],
+   "w": 1868,
+   "h": 1401,
+   "dpi": 280,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 3,
+   "file": "tab_S2.png",
+   "caption": "Table S2. 전극 이름 짝",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    222,
+    546,
+    492
+   ],
+   "w": 1868,
+   "h": 1051,
+   "dpi": 280,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 4,
+   "file": "tab_S3.png",
+   "caption": "Table S3. 정해진 기하에서 TauFactor ↔ FEniCS (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    330.5,
+    546,
+    722
+   ],
+   "w": 1468,
+   "h": 1706,
+   "dpi": 220,
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "recrop": "도구 크롭에 설명문이 없거나 여백이 커서 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "stitched": [
+    [
+     4,
+     [
+      66,
+      330.5,
+      546,
+      722
+     ]
+    ],
+    [
+     5,
+     [
+      66,
+      60,
+      546,
+      222
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eq1–3",
+   "kind": "equation",
+   "label": "1–3",
+   "page": 3,
+   "file": "eq_1_3.png",
+   "caption": "식 1–3: X_eff = (ε/τ)·X₀ = X₀/N_M · D_eff = ε^p·D₀ · τ = ε^(1−p) = γε^(1−α)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    659,
+    285,
+    752
+   ],
+   "w": 1384,
+   "h": 517,
+   "dpi": 400,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "식 번호까지 손으로 자름",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eq4a–4c",
+   "kind": "equation",
+   "label": "4a–4c",
+   "page": 15,
+   "file": "eq_4.png",
+   "caption": "식 4a–4c: 보정 인자 k(ω) 의 정의와 두 가지 읽는 법",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    427,
+    285,
+    561
+   ],
+   "w": 1401,
+   "h": 745,
+   "dpi": 400,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "식 번호까지 손으로 자름",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_tau_factor_definition",
+   "kind": "text",
+   "label": "txt_p2_tau_factor_definition",
+   "page": 2,
+   "file": "txt_p2_tau_factor_definition.png",
+   "caption": "tortuosity factor τ 의 정의 · 경로 길이 비와 섞지 말라는 문장 · N_M",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    558.2,
+    553,
+    751
+   ],
+   "w": 1055,
+   "h": 901,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     2,
+     [
+      300,
+      558.2,
+      553,
+      751
+     ]
+    ],
+    [
+     3,
+     [
+      32,
+      427.5,
+      285,
+      447.4
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_bruggeman_exponents",
+   "kind": "text",
+   "label": "txt_p3_bruggeman_exponents",
+   "page": 3,
+   "file": "txt_p3_bruggeman_exponents.png",
+   "caption": "브루그만 지수: 구 1.5 · 수송 방향으로 선 기둥 2.0 · 일반화한 아치 식",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    427,
+    285,
+    658.5
+   ],
+   "w": 1055,
+   "h": 965,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p4_electrodes_calendering",
+   "kind": "text",
+   "label": "txt_p4_electrodes_calendering",
+   "page": 4,
+   "file": "txt_p4_electrodes_calendering.png",
+   "caption": "전극 배합 · 압연 하중을 적지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    564,
+    286,
+    755
+   ],
+   "w": 1055,
+   "h": 901,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     4,
+     [
+      33,
+      564,
+      286,
+      755
+     ]
+    ],
+    [
+     4,
+     [
+      300,
+      65,
+      553,
+      87
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p4_blocking_electrolyte",
+   "kind": "text",
+   "label": "txt_p4_blocking_electrolyte",
+   "page": 4,
+   "file": "txt_p4_blocking_electrolyte.png",
+   "caption": "차단 전해질 대칭셀: 염 · 45 kPa · 되풀이 수",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    255,
+    553,
+    586
+   ],
+   "w": 1055,
+   "h": 1380,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_volume_rve",
+   "kind": "text",
+   "label": "txt_p6_volume_rve",
+   "page": 6,
+   "file": "txt_p6_volume_rve.png",
+   "caption": "분석 부피와 대표 부피",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    613.5,
+    553,
+    754.5
+   ],
+   "w": 1055,
+   "h": 588,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_cbd_generation_omega",
+   "kind": "text",
+   "label": "txt_p9_cbd_generation_omega",
+   "page": 9,
+   "file": "txt_p9_cbd_generation_omega.png",
+   "caption": "CBD 를 만들어 넣는 규칙과 모양 인자 ω",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    165,
+    285,
+    425.5
+   ],
+   "w": 1055,
+   "h": 1086,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_macro_baseline_fit",
+   "kind": "text",
+   "label": "txt_p9_macro_baseline_fit",
+   "page": 9,
+   "file": "txt_p9_macro_baseline_fit.png",
+   "caption": "거시 모형: 얇은 두 전극에서 나머지 입력을 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    613.5,
+    285,
+    755
+   ],
+   "w": 1055,
+   "h": 693,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     9,
+     [
+      32,
+      613.5,
+      285,
+      755
+     ]
+    ],
+    [
+     9,
+     [
+      299,
+      65,
+      552,
+      86.5
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p13_bruggeman_part",
+   "kind": "text",
+   "label": "txt_p13_bruggeman_part",
+   "page": 13,
+   "file": "txt_p13_bruggeman_part.png",
+   "caption": "구 골격 τ = 0.827ε^−0.960 · 1.575 → 2.159",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    521.2,
+    285,
+    755
+   ],
+   "w": 1055,
+   "h": 1263,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     13,
+     [
+      32,
+      521.2,
+      285,
+      755
+     ]
+    ],
+    [
+     13,
+     [
+      299,
+      65,
+      552,
+      131
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p13_share_13_49",
+   "kind": "text",
+   "label": "txt_p13_share_13_49",
+   "page": 13,
+   "file": "txt_p13_share_13_49.png",
+   "caption": "브루그만이 설명하지 못하는 몫 13.4–48.9 % (N_M 으로는 7.8–35.5 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    215.6,
+    552,
+    588.5
+   ],
+   "w": 1055,
+   "h": 1555,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p15_k_ranges",
+   "kind": "text",
+   "label": "txt_p15_k_ranges",
+   "page": 15,
+   "file": "txt_p15_k_ranges.png",
+   "caption": "보정 인자 k 의 범위 1.42–1.81 · 1.35–1.60",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    602.5,
+    552,
+    755
+   ],
+   "w": 1055,
+   "h": 988,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     15,
+     [
+      299,
+      602.5,
+      552,
+      755
+     ]
+    ],
+    [
+     16,
+     [
+      33,
+      401,
+      286,
+      482.3
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p16_k_applied",
+   "kind": "text",
+   "label": "txt_p16_k_applied",
+   "page": 16,
+   "file": "txt_p16_k_applied.png",
+   "caption": "k 를 모든 NMC · 흑연 전극에 곱함",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    563,
+    286,
+    754
+   ],
+   "w": 1055,
+   "h": 1439,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     16,
+     [
+      33,
+      563,
+      286,
+      754
+     ]
+    ],
+    [
+     16,
+     [
+      300,
+      401,
+      553,
+      552
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p17_k_ct_vs_generated",
+   "kind": "text",
+   "label": "txt_p17_k_ct_vs_generated",
+   "page": 17,
+   "file": "txt_p17_k_ct_vs_generated.png",
+   "caption": "CT 골격의 k 1.39–1.83 · 1.21–1.41 과 만들어 낸 골격의 k 를 고른 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    65,
+    285,
+    226.5
+   ],
+   "w": 1055,
+   "h": 674,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p17_numerical_bounds",
+   "kind": "text",
+   "label": "txt_p17_numerical_bounds",
+   "page": 17,
+   "file": "txt_p17_numerical_bounds.png",
+   "caption": "수치 방법의 오차와 폭을 잡는 규칙",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    504,
+    552,
+    755
+   ],
+   "w": 1055,
+   "h": 1240,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     17,
+     [
+      299,
+      504,
+      552,
+      755
+     ]
+    ],
+    [
+     18,
+     [
+      33,
+      303,
+      286,
+      346.5
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p19_macro_cathode_ranges",
+   "kind": "text",
+   "label": "txt_p19_macro_cathode_ranges",
+   "page": 19,
+   "file": "txt_p19_macro_cathode_ranges.png",
+   "caption": "3-CAL 1.7–4.5 · 1-CAL 2.7–3.7 와 전압 어긋남",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    424,
+    285,
+    535.5
+   ],
+   "w": 1055,
+   "h": 901,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     19,
+     [
+      32,
+      424,
+      285,
+      535.5
+     ]
+    ],
+    [
+     19,
+     [
+      299,
+      424,
+      552,
+      525.3
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p21_error_meaning",
+   "kind": "text",
+   "label": "txt_p21_error_meaning",
+   "page": 21,
+   "file": "txt_p21_error_meaning.png",
+   "caption": "세 방법의 오차가 뜻하는 것이 다르다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    434,
+    552,
+    704.5
+   ],
+   "w": 1055,
+   "h": 1128,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p22_5cal_8cal",
+   "kind": "text",
+   "label": "txt_p22_5cal_8cal",
+   "page": 22,
+   "file": "txt_p22_5cal_8cal.png",
+   "caption": "5-CAL · 8-CAL 의 실험값을 뺀 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    382.5,
+    286,
+    682.5
+   ],
+   "w": 1055,
+   "h": 1251,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p22_omega_near_1",
+   "kind": "text",
+   "label": "txt_p22_omega_near_1",
+   "page": 22,
+   "file": "txt_p22_omega_near_1.png",
+   "caption": "ω 가 1 쪽이라는 짐작과 젖음의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    682,
+    286,
+    754
+   ],
+   "w": 1055,
+   "h": 530,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "stitched": [
+    [
+     22,
+     [
+      33,
+      682,
+      286,
+      754
+     ]
+    ],
+    [
+     22,
+     [
+      300,
+      312,
+      553,
+      364
+     ]
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p23_landesfeind_ratio",
+   "kind": "text",
+   "label": "txt_p23_landesfeind_ratio",
+   "page": 23,
+   "file": "txt_p23_landesfeind_ratio.png",
+   "caption": "Landesfeind 2018 의 비 1.53–2.01 과 견준 대목",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    275,
+    285,
+    564.5
+   ],
+   "w": 1055,
+   "h": 1208,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p23_conclusions_agreement",
+   "kind": "text",
+   "label": "txt_p23_conclusions_agreement",
+   "page": 23,
+   "file": "txt_p23_conclusions_agreement.png",
+   "caption": "결론: 세 방법이 잘 맞는다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    594,
+    285,
+    694.5
+   ],
+   "w": 1055,
+   "h": 419,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p23_conclusions_k_scope",
+   "kind": "text",
+   "label": "txt_p23_conclusions_k_scope",
+   "page": 23,
+   "file": "txt_p23_conclusions_k_scope.png",
+   "caption": "결론: k 의 범위와 쓰는 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    165.5,
+    552,
+    524.5
+   ],
+   "w": 1055,
+   "h": 1497,
+   "dpi": 300,
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

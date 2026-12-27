@@ -7107,5 +7107,13 @@
   "pdfs": [
    "66._Structures__Li_mobilities__and_interfacial_properties_of_solid_electrolytes_LiPS_and_LiPO_from_first_principles.pdf"
   ]
+ },
+ "usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte": {
+  "figures": 48,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "68._Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf",
+   "68._Sup_Resolving_the_discrepancy_in_tortuosity_factor_estimation_for_Li-ion_battery_electrodes_through_micro-macro_modeling_and_experiment.pdf"
+  ]
  }
 }

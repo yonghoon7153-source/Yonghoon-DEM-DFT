@@ -1160,3 +1160,6 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-28] (낮음) C. Jacquot, J. Takadoum, A study of adhesion forces by atomic force microscopy, Journal of Adhesion Science and Technology 15 (2001) 681–687. — 탐침 꼴과 떼는 힘 (duong2004 p.70) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) Y. A. Du and N. A. W. Holzwarth, Phys. Rev. B 76, 174302 (2007). (원문 목록에 제목 없음) — LDA 를 고른 근거 (LDA ↔ GGA 비교) 와 Li₃PO₄ 의 활성화 에너지 (lepley2013_li3ps4_li3po4 p.1 · p.5) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) N. A. W. Holzwarth, N. D. Lepley, and Y. A. Du, J. Power Sources 196, 6870 (2011). (원문 목록에 제목 없음) — 생성열 계산 방법과 황화물의 옛 상 이름 (lepley2013_li3ps4_li3po4 p.4 · 참고 30 의 주) — 카드 없음 확인
+- [듀엣2 · 12-28] A. N. Mistry, K. Smith, and P. P. Mukherjee, ACS Applied Materials & Interfaces, 10(7), 6317 (2018). — 탄소–바인더를 모양 인자 하나로 겉의 막 ↔ 손가락 꼴로 만들어 넣는 규칙의 원전 (usseglioviretta2018 p.A3409–A3410 · 절연 첨가제의 tau2 두 끝을 낼 때) — 카드 없음 확인
+- [듀엣2 · 12-28] L. Zielke, T. Hutzenlaub, D. R. Wheeler, I. Manke T. Arlt, N. Paust, R. Zengerle, and S. Thiele, Advanced Energy Materials, 4, 1301617 (2014). — X 선 CT 골격에 탄소–바인더를 만들어 넣은 앞선 예 (usseglioviretta2018 p.A3405 · 목록의 2015 년 논문과 다름) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) P. Pietsch, M. Ebner, F. Marone, M. Stampanoni, and V. Wood, Sustainable Energy & Fuels, 2, 598 (2018). — 영상 분할 오차가 낮은 기공에서 tortuosity 로 번지는 크기 (usseglioviretta2018 p.A3409 · A3419) — 카드 없음 확인

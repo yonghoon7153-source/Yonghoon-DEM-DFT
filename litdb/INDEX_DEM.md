@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 517편 · 생성 2026-12-27
+> digest 518편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -209,7 +209,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (72편)
+## 복합양극 미세구조 · percolation (73편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -278,6 +278,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `taufactor_tortuosity_factor_tomography_tool` | TauFactor — voxel 미세구조에서 정상상태 확산(Laplace)을 풀어 tortuosity FACTOR τ 를 직접 계산하는 오픈소스 MATLAB 툴 — Cooper (SoftwareX 2016) | tool (voxel Laplace-solve, post-processing) | 2026-06-26 | 🖼 8 |
 | `thorat2009_quantifying_tortuosity_porous_liion` | 다공 LIB 재료의 tortuosity 정량 — 분리막 (AC 임피던스 ↔ 분극-중단 일치 · Li 전극 계면저항 분리) + LiFePO₄ 활물질 막 τ = 1.8 ε^−0.53 (일반화 Bruggeman τ = γε^(1−α), α 1.53 · γ 1.8) — Thorat (J. Power Sources 2009) | exp (liquid-LIB tortuosity 측정 — polarization-interrupt (rest | 2026-10-03 | 🖼 12 |
 | `tjaden2018_tortuosity_review_calculation_approaches` | Tortuosity in electrochemical devices: a review of calculation approaches — τ·κ(=τ²)·N_M·Bruggeman 정의와 기하/flux/실험/상관식 계산법 분류 (우리 τ 명명 정본) — Tjaden (Int. Mater. Rev. 2018) | review (tortuosity 정의·계산법 — geometric vs flux-based · porosi | 2026-10-02 | 🖼 15 |
+| `usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte` | X 선 CT 의 tortuosity factor 가 차단 전해질 값보다 작은 가장 큰 까닭을 저자는 CT 에 안 보이는 탄소–바인더로 본다 — 활물질 골격만의 값에 1.42–1.81 (NMC) · 1.35–1.60 (흑연) 을 곱하면 NMC 는 대체로 맞고 흑연은 틈이 줄지만 실험이 더 큰 전극이 많다 · 탄소–바인더는  | X-ray CT microstructure tortuosity factor (TauFactor, finite | 2026-12-28 | 🖼 48 |
 | `vajja2027_image_based_tortuosity_bayesian_regression` | Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression — Vajja et al. (J. Energy Storage 2027, 187, 126092) | 영상 기반 대리 모형 (ML · Bayesian 선형 회귀) + 복셀 정상 확산 (TauFactor) · 실 | 2026-12-06 | 🖼 18 |
 | `vijay2025_hybrid_cgmd_dl_slurry_microstructure` | CGMD 슬러리 궤적의 앞 절반을 보고 평형 미세구조를 예측하는 딥러닝 surrogate(Slurry-NN)를 ARTISTIC CGMD/DEM 제조 사슬에 끼워 넣다 — NMC-111 / LFP / ASSB(NMC-622+argyrodite) 3계 — Vijay / Galvez-Aranda / Zanotto / Le-Di | CGMD(LAMMPS, LJ + granular-Hertz) + DEM 압연 + 지도학습 DL 시간-surr | 2026-09-11 | 🖼 12 |
 | `wang2027_ncm811_effective_bulk_modulus_mapper_dfs_gnn` | NCM811 양극 유효 체적탄성률 K — BIB-SEM 재구성 · 복셀 FE 라벨 1000 개 + Mapper-DFS 그래프 GIN 대리모델: 3D CNN 대비 시간 −81.92 % · 그러나 CBD-기공 분율 φ 이차식 (R² 0.905) 이 GNN (0.880) 보다 낫다 · 입자 E 140 GPa = de Vasco | FEM + ML surrogate (Abaqus voxel FE homogenization C3D8R 80³ | 2026-10-27 | 🖼 31 |
