@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 511편 · 생성 2026-12-27
+> digest 512편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -81,7 +81,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (121편)
+## 접촉역학 · 소성 (DEM 이론) (122편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -116,6 +116,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `deng2021_mechanical_surface_energy_tester_bond_number` | A study of particle adhesion for cohesive powders using a novel mechanical surface energy tester — 분말 단층 (≤ 20 mg) 을 ⌀40 mm 원판에 뿌려 떨어뜨리고, 멈출 때의 감속도와 그때 떨어져 나간 질량 분율을 잰다 · "Bond 수"  | experiment (drop-impact detachment "mechanical surface energ | 2026-10-13 | 🖼 22 |
 | `devasconcelos2016_grid_indentation_nmc532_cbpvdf_composite_electrode` | NMC532 · PVDF · CB (90 : 5 : 5 wt%) 양극 (액체계 LIB 용 · 캘린더링 안 함 · 기공 56 %) 의 상별 탄성률 · 경도 — 단일 입자 targeted 압입 (깊이 창 75–150 nm) E 138.73 ± 18.78 · H 8.89 ± 1.86 GPa · 별도 CB/PVDF (50/50  | exp (instrumented nanoindentation: Keysight G200 Berkovich,  | 2026-11-12 | 🖼 40 |
 | `devasconcelos2019_insitu_nanoindentation_nmc532_liquid_electrolyte` | NMC532 이차입자 응집체 · 소결 펠릿 · PVDF · CB/PVDF 의 건조 ↔ 액체 전해질 (1 M LiPF₆-PC · 1 h) 속 나노압입 — 응집체 E 113 → 108 · H 7.8 → 7.8 GPa · 펠릿 200 → 201 · 14.0 → 13.9 GPa (깊이 85 nm · 평균 · 차이 없음) · 응집 | exp (instrumented nanoindentation inside an Ar glovebox, dry | 2026-11-12 | 🖼 63 |
+| `dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces` | Li₆PS₅Cl 과 Li₃PS₄ 펠릿 겉에서 AFM 탐침을 떼는 힘은 중앙값 약 22 · 24 nN 로 이 자료로는 가를 수 없고, 탐침 재질 · 교정 방법 · 누른 힘이 적혀 있지 않아 점착 입력이 아니라 방법의 선례다 (Li₃PS₄ 고분자 복합 막만 94 nN 로 뚜렷이 크다) — Dixit · Muralidharan | experiment (AFM tip pull-off force on cold-pressed powder pe | 2026-12-28 | 🖼 34 |
 | `dmt1975_adhesion_contact_deformation` | Effect of Contact Deformations on the Adhesion of Particles (DMT 이론) — Derjaguin, Muller, Toporov (J. Colloid Interface Sci. 1975) | continuum (점착 접촉역학 이론) | 2026-06-26 | 🖼 2 |
 | `doux2020_pressure_effects_sulfide_se_jmca` | 냉간 성형압 50–370 MPa ↔ 순수 Li₆PS₅Cl (NEI) 펠릿의 상대밀도 · 이온전도도와 작동 적층압 2–70 MPa ↔ 전극 접촉 — densification 은 250 MPa 위에서 둔해지고 (상대밀도 68.3 → 75.4 → ≈77 % · σ 0.99 → 2.06 → 2.28 mS/cm · 진밀도 분모는  | experiment (순수 LPSCl powder 펠릿 cold-press 성형압 · 적층압 load cel | 2026-11-12 | 🖼 36 |
 | `egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity` | 점착이 혼합 균질도를 높이는 것은 점착 그 자체가 아니라 '정렬 부착' (운반체마다 같은 수의 미분) 뿐이다 — 미분이 운반체에 무작위로 붙으면 ('무작위 부착' · 운반체당 개수 = Poisson 요동) 정제 함량 변동 C_dose = 100√(1/(n₁·n₂)) = 100√(1/n) 이 무작위 혼합의 C_R 과 같다  | theory (powder mixing statistics — ordered vs random adhesio | 2026-11-24 | 🖼 30 |
