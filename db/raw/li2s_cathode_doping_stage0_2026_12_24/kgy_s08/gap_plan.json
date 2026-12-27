@@ -1,0 +1,186 @@
+{
+ "schema": "li2s_s08_plan/v1",
+ "mode": "S08",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "sources": {
+  "S0": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0",
+   "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa"
+  ],
+  "S04": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04",
+   "bf2619c5aefa4bc6cbf4da2da54ae6be59b8bc457a2194d4200d0878d6e0bcaf"
+  ],
+  "S05": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05",
+   "696d351db8179af3f27b91138d08219c856de568107f11ff132cb901c3a35d1c"
+  ],
+  "MP": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia",
+   "16b56cc306abaff58a6ffe347a2f1a112600b3894c57a00f00e358b185a495f9"
+  ]
+ },
+ "g0": [
+  "db/raw/li2s_cathode_doping_stage0_2026_12_24/g0/g0_verdict.json",
+  "4c6be99fd3131c99788a0bb51652a60259f4ba1aeaefca08fcab31d5bf13e17f"
+ ],
+ "cells": {
+  "undoped": {
+   "structure_hash": "794ff73e81e0166d49dac939c92a5931b84a3709223a94a2780db3c867fb537d",
+   "label": {
+    "site": null,
+    "geometry_hash": "794ff73e81e0166d49dac939c92a5931b84a3709223a94a2780db3c867fb537d",
+    "orbit_id": "undoped",
+    "g0_parent": null
+   },
+   "nat": 81
+  },
+  "Zr8c": {
+   "structure_hash": "960559d3b58a1c075e6dcd8413ec6b64384a505c30db0fbcaed8752614ff2880",
+   "label": {
+    "site": "8c",
+    "geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+    "orbit_id": "8c+3V|n3|X-|V28.30.37",
+    "g0_parent": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372"
+   },
+   "nat": 78
+  },
+  "Zr4b": {
+   "structure_hash": "60b99079740b40d5e7f5f2ed0a3b1043d9edc645d6d6e836a3fe3f060df3cd06",
+   "label": {
+    "site": "4b",
+    "geometry_hash": "fb24a35c392bb26c20cbe75916dd8641ee1275373b3c3ceb4f2b3c019331b472",
+    "orbit_id": "4b+4V|n3|X-|V00.01.31.37",
+    "g0_parent": "fb24a35c392bb26c20cbe75916dd8641ee1275373b3c3ceb4f2b3c019331b472"
+   },
+   "nat": 78
+  },
+  "CuI": {
+   "structure_hash": "6f76c6583e8fcfa9fe922324d4f5ac0d4904ac90919c03c993c21c63cb69d48b",
+   "label": {
+    "site": null,
+    "geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+    "orbit_id": "8c+4a+1V|n3|X00|V28",
+    "g0_parent": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe"
+   },
+   "nat": 80
+  },
+  "Se": {
+   "structure_hash": "99ce52575b579a5ac969fe52bf1ff2a446080215667865a85a8a3d6f9448169c",
+   "label": {
+    "site": null,
+    "geometry_hash": "6abd84f89a63c9ee0dc372cdd8a5cba2713f02f019e6116d17de48904dfad9fe",
+    "orbit_id": "4a+0V|n3|X-|V-",
+    "g0_parent": "6abd84f89a63c9ee0dc372cdd8a5cba2713f02f019e6116d17de48904dfad9fe"
+   },
+   "nat": 81
+  }
+ },
+ "jobs": {
+  "SCF_undoped": {
+   "input_sha256": "088db0e852da7876d630b4ebd1343804412f885548920632c4da59b50faaf25a",
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "nelec": 324,
+   "nbnd": null
+  },
+  "NSCF_undoped": {
+   "input_sha256": "a08cac608d92e68e736792c4a19738eb7c4399b17df2e7029b95b1c7db4bcea1",
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "nelec": 324,
+   "nbnd": 226
+  },
+  "SCF_Zr8c": {
+   "input_sha256": "821aa08e316e769d23e2169d9fba4c55c62c14d506b70f7132d4d446be1c5e48",
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "nelec": 324,
+   "nbnd": null
+  },
+  "NSCF_Zr8c": {
+   "input_sha256": "deacd39e9efb6c91defbfce06a9042899e159562ed7dbae4d04c5db26518b102",
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "nelec": 324,
+   "nbnd": 226
+  },
+  "SCF_Zr4b": {
+   "input_sha256": "a4c955ed7f297257bd352d139fe019675c612114f365c1430dcae790a126b66d",
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "nelec": 324,
+   "nbnd": null
+  },
+  "NSCF_Zr4b": {
+   "input_sha256": "adfe323a2afca10ba454c261842d0d0eb23cb2c73ba05838a7c04769261eaacf",
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "nelec": 324,
+   "nbnd": 226
+  },
+  "SCF_CuI": {
+   "input_sha256": "495221e3bc8b74e827dd136d5e0f8f41a9acb447adaa667fad0713fe62754a6a",
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "nelec": 338,
+   "nbnd": null
+  },
+  "NSCF_CuI": {
+   "input_sha256": "88cec4449a8d4c88c86806abaf4c3c0323ddc62e16c58ad8c466fd1f4cb77a32",
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "nelec": 338,
+   "nbnd": 236
+  },
+  "SCF_Se": {
+   "input_sha256": "9733188250520b44a9e70145c36aed464114434c8d45f68022198c4b3823b5f3",
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "nelec": 324,
+   "nbnd": null
+  },
+  "NSCF_Se": {
+   "input_sha256": "272fc53e1fee6305786fa11534e407244820d0ac8afd19c59ebf4401ff9b9a31",
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "nelec": 324,
+   "nbnd": 226
+  }
+ },
+ "rules": {
+  "E_TOL_EV": "0.01",
+  "GAMMA_TOL_EV": "0.01",
+  "G1_dgap_eV": "0.1"
+ }
+}

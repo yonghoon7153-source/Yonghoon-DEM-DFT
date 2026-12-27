@@ -1,0 +1,81 @@
+{
+ "jobs": [
+  {
+   "job": "SCF_undoped",
+   "state": "read",
+   "n_k": 4,
+   "wall_s": 340.64,
+   "ram": "10.60 GB"
+  },
+  {
+   "job": "NSCF_undoped",
+   "state": "read",
+   "n_k": 8,
+   "wall_s": 1042.53,
+   "ram": "7.07 GB"
+  },
+  {
+   "job": "SCF_Zr8c",
+   "state": "read",
+   "n_k": 10,
+   "wall_s": 999.22,
+   "ram": "11.52 GB"
+  },
+  {
+   "job": "NSCF_Zr8c",
+   "state": "read",
+   "n_k": 24,
+   "wall_s": 3174.04,
+   "ram": "7.01 GB"
+  },
+  {
+   "job": "SCF_Zr4b",
+   "state": "read",
+   "n_k": 6,
+   "wall_s": 635.54,
+   "ram": "10.76 GB"
+  },
+  {
+   "job": "NSCF_Zr4b",
+   "state": "read",
+   "n_k": 14,
+   "wall_s": 1844.16,
+   "ram": "7.02 GB"
+  },
+  {
+   "job": "SCF_CuI",
+   "state": "read",
+   "n_k": 14,
+   "wall_s": 1502.82,
+   "ram": "12.61 GB"
+  },
+  {
+   "job": "NSCF_CuI",
+   "state": "read",
+   "n_k": 36,
+   "wall_s": 5040.0,
+   "ram": "7.13 GB"
+  },
+  {
+   "job": "SCF_Se",
+   "state": "read",
+   "n_k": 4,
+   "wall_s": 377.54,
+   "ram": "10.65 GB"
+  },
+  {
+   "job": "NSCF_Se",
+   "state": "read",
+   "n_k": 8,
+   "wall_s": 1300.74,
+   "ram": "7.12 GB"
+  }
+ ],
+ "dft_used_s": 16404,
+ "gpu": {
+  "mem_used_MiB_max": 17891,
+  "samples": 553,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}

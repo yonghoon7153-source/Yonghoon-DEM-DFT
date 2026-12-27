@@ -1,0 +1,8 @@
+{
+ "schema": "li2s_s08_run/v1",
+ "mode": "S08",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "2343901e3e6561c27b54333a7ce2496459e0bf4c3eaffba07f99b5980e3921bd",
+ "tool": "ba898d41d72815f8",
+ "created": "2026-12-24T20:30:54"
+}

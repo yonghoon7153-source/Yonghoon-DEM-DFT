@@ -1,0 +1,8 @@
+{
+ "mode": "S08",
+ "jobs": 10,
+ "of": 10,
+ "outputs": 10,
+ "collect": true,
+ "verdict": "판정 S0-8 기준 채움 (SCF 5/5 · nscf 5/5) — G1 판정은 회수 뒤 저장소에서 (도구 g1 · 문턱은 카드 §4)"
+}
