@@ -1,0 +1,1382 @@
+{
+ "slug": "bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-27 듀엣2: 도구 크롭 4 장 (Fig. 5 · 9 · 10 · 11) 을 다시 자르고 Fig. 1–4 · 6–8, 식 13, 근거 문단 20 장을 더함. page = PDF 쪽 (인쇄 쪽 = 3082 + PDF 쪽). txt 파일 이름의 p 는 문단의 핵심이 있는 인쇄 쪽 (앞쪽에서 시작한 문단은 parts 에 두 쪽). 표는 원문에 없다.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 487,
+  "method": "PDF 안의 1 비트 스캔 (300 dpi) 에서 축 틀 네 귀퉁이를 맞춰 기울기를 없애고, 표식은 범례 표식과의 상관으로 중심을 찾음. 겹친 표식은 가장자리로 읽고 note 칸에 적음. 인쇄값과 견줌: Fig. 10 다섯 점이 본문 φ_p 와 0.001 안에서 같음 · Fig. 7–9 의 합 규칙 (식 2 · 3) 이 0.25 안. 읽는 오차만이고 계산의 산포가 아니다."
+ },
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Correlation between coordination and pressure transmission in a percolating cluster. Transmission paths are figured with segments of line.",
+   "rotated_deg": 0,
+   "bbox": [
+    91.4,
+    59.3,
+    448.3,
+    334.6
+   ],
+   "w": 2278,
+   "h": 1768,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.805,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Development of clustering in simulated structures with a particle to inclusion size ratio of 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    276.5,
+    560.6,
+    478.3,
+    718.3
+   ],
+   "w": 1746,
+   "h": 1378,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.898,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Fraction of inclusions in a percolating cluster vs volume fraction of inclusions relative to solid volume (a) or relative to total volume (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    272.2,
+    386.6,
+    474.7,
+    718.1
+   ],
+   "w": 1752,
+   "h": 2826,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.893,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Fraction of inclusions in a percolating cluster vs volume fraction of large particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    59.3,
+    555.4,
+    261.8,
+    720.2
+   ],
+   "w": 1752,
+   "h": 1438,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.889,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Correlation between the percolation parameter and the coordination number for inclusions touching one another.",
+   "rotated_deg": 0,
+   "bbox": [
+    273.1,
+    60.2,
+    475.2,
+    233.0
+   ],
+   "w": 1748,
+   "h": 1504,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.909,
+   "prev_bbox_tool": [
+    0.0,
+    49.8,
+    540.0,
+    203.6
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭이 쪽 전체 폭 띠라 옆 단의 본문이 섞이고 캡션이 잘림 → 그림과 캡션만 다시 자름 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Relation between the coordination number for inclusions touching one another and the same parameter for inclusions in the percolating network only.",
+   "rotated_deg": 0,
+   "bbox": [
+    274.1,
+    538.1,
+    476.6,
+    720.0
+   ],
+   "w": 1752,
+   "h": 1580,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.906,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Average coordination numbers vs volume fraction of inclusions for a unit size ratio. Comparison of theoretical prediction (lines) and numerical results (markers).",
+   "rotated_deg": 0,
+   "bbox": [
+    61.4,
+    561.8,
+    264.7,
+    718.3
+   ],
+   "w": 1758,
+   "h": 1368,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.894,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Average coordination numbers of inclusions (a) and particles (b) vs volume fraction of inclusions for a size ratio of 0.5. Comparison of theoretical predictions (lines) and numerical results (markers).",
+   "rotated_deg": 0,
+   "bbox": [
+    276.5,
+    61.9,
+    478.8,
+    373.4
+   ],
+   "w": 1750,
+   "h": 2660,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.904,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 잡지 못한 그림 → 캡션 끝 줄까지 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 7,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Average coordination numbers of inclusions (a) and particles (b) vs volume fraction of inclusions for a size ratio of 0.33. Comparison of theoretical predictions (lines) and numerical results (markers).",
+   "rotated_deg": 0,
+   "bbox": [
+    57.4,
+    58.6,
+    260.4,
+    373.7
+   ],
+   "w": 1756,
+   "h": 2690,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.907,
+   "prev_bbox_tool": [
+    0.0,
+    64.9,
+    540.0,
+    334.4
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭이 쪽 전체 폭 띠라 옆 단의 본문이 섞이고 캡션이 잘림 → 그림과 캡션만 다시 자름 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 7,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. The effects of size ratio on the percolation threshold.",
+   "rotated_deg": 0,
+   "bbox": [
+    59.0,
+    559.0,
+    261.1,
+    720.0
+   ],
+   "w": 1748,
+   "h": 1406,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.911,
+   "prev_bbox_tool": [
+    0.0,
+    546.5,
+    540.0,
+    707.6
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭이 쪽 전체 폭 띠라 옆 단의 본문이 섞이고 캡션이 잘림 → 그림과 캡션만 다시 자름 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 7,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Test of the model of percolation. Comparison of theoretical predictions (lines) and numerical results (markers).",
+   "rotated_deg": 0,
+   "bbox": [
+    272.4,
+    58.6,
+    474.5,
+    228.2
+   ],
+   "w": 1748,
+   "h": 1478,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.915,
+   "prev_bbox_tool": [
+    0.0,
+    50.5,
+    540.0,
+    198.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭이 쪽 전체 폭 띠라 옆 단의 본문이 섞이고 캡션이 잘림 → 그림과 캡션만 다시 자름 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "식 (1) p.3084 — P_c = A(φ_i − φ_p)^β · β = 0.4 (문헌 꼴 [1])",
+   "rotated_deg": 0,
+   "bbox": [
+    131.3,
+    547.7,
+    263.8,
+    558.2
+   ],
+   "w": 1168,
+   "h": 152,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.942,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 3,
+   "file": "eq_2.png",
+   "caption": "식 (2) p.3085 — Z_i = Z_ii + Z_im",
+   "rotated_deg": 0,
+   "bbox": [
+    123.6,
+    163.7,
+    260.6,
+    172.3
+   ],
+   "w": 1206,
+   "h": 136,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.952,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 3,
+   "file": "eq_3.png",
+   "caption": "식 (3) p.3085 — Z_m = Z_mi + Z_mm",
+   "rotated_deg": 0,
+   "bbox": [
+    120.5,
+    182.2,
+    260.4,
+    190.8
+   ],
+   "w": 1230,
+   "h": 136,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.944,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 3,
+   "file": "eq_4.png",
+   "caption": "식 (4) p.3085 — Z = n_i Z_i + n_m Z_m 과 번호 없는 n_i + n_m = 1",
+   "rotated_deg": 0,
+   "bbox": [
+    58.1,
+    201.1,
+    260.6,
+    244.8
+   ],
+   "w": 1752,
+   "h": 428,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.977,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "(5)",
+   "page": 3,
+   "file": "eq_5.png",
+   "caption": "식 (5) p.3085 — n_i = f_i/[f_i + (1 − f_i)/R³] (개재물의 개수 분율)",
+   "rotated_deg": 0,
+   "bbox": [
+    129.4,
+    316.1,
+    260.9,
+    349.2
+   ],
+   "w": 1160,
+   "h": 340,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.963,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "(6)",
+   "page": 3,
+   "file": "eq_6.png",
+   "caption": "식 (6) p.3085 — (Z_i − 3)/(Z_m − 3) = (1/R)² (가정 1)",
+   "rotated_deg": 0,
+   "bbox": [
+    130.3,
+    472.8,
+    261.4,
+    496.3
+   ],
+   "w": 1156,
+   "h": 260,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.947,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "(7)",
+   "page": 3,
+   "file": "eq_7.png",
+   "caption": "식 (7) p.3085 — Z_i = 3 + (Z − 3)/[n_i + (1 − n_i)R²]",
+   "rotated_deg": 0,
+   "bbox": [
+    115.9,
+    522.5,
+    261.4,
+    544.1
+   ],
+   "w": 1276,
+   "h": 244,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.942,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "(8)",
+   "page": 3,
+   "file": "eq_8.png",
+   "caption": "식 (8) p.3085 — Z_m = 3 + (Z − 3)R²/[n_i + (1 − n_i)R²]",
+   "rotated_deg": 0,
+   "bbox": [
+    112.8,
+    567.8,
+    261.4,
+    590.2
+   ],
+   "w": 1302,
+   "h": 250,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.937,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "(9)",
+   "page": 3,
+   "file": "eq_9.png",
+   "caption": "식 (9) p.3085 — R = 1 이면 Z_i = Z_m = Z",
+   "rotated_deg": 0,
+   "bbox": [
+    136.1,
+    671.0,
+    261.6,
+    679.4
+   ],
+   "w": 1110,
+   "h": 134,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.945,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "(10)",
+   "page": 3,
+   "file": "eq_10.png",
+   "caption": "식 (10) p.3085 — Z_jk = Z_j n_k Z_k / Z (가정 2)",
+   "rotated_deg": 0,
+   "bbox": [
+    348.0,
+    85.9,
+    475.2,
+    105.6
+   ],
+   "w": 1124,
+   "h": 228,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.955,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "(11)",
+   "page": 3,
+   "file": "eq_11.png",
+   "caption": "식 (11) p.3085 — φ_i = f_i ρ",
+   "rotated_deg": 0,
+   "bbox": [
+    360.0,
+    175.2,
+    475.0,
+    183.8
+   ],
+   "w": 1022,
+   "h": 136,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.957,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "(12)",
+   "page": 5,
+   "file": "eq_12.png",
+   "caption": "식 (12) p.3087 — P_c = (1 − ((4 − Z_ii)/2)^2.5)^0.4",
+   "rotated_deg": 0,
+   "bbox": [
+    328.3,
+    364.3,
+    475.4,
+    387.8
+   ],
+   "w": 1290,
+   "h": 260,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.947,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "(13)",
+   "page": 7,
+   "file": "eq_13.png",
+   "caption": "식 (13) p.3089 — Z_ii 를 f_i · R · Z 로 적은 닫힌식 (식 7 · 10 결합)",
+   "rotated_deg": 0,
+   "bbox": [
+    277.9,
+    268.6,
+    474.7,
+    320.4
+   ],
+   "w": 1704,
+   "h": 496,
+   "dpi": 600,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.946,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 영역 손 크롭 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 2 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "text",
+   "label": "txt_p3083_abstract",
+   "page": 1,
+   "file": "txt_p3083_abstract.png",
+   "caption": "초록 (p.3083) — 문턱은 크기비에 크게 달리고 이어진 몫은 Z_ii 하나로 정해진다",
+   "rotated_deg": 0,
+   "bbox": [
+    91.2,
+    191.3,
+    449.5,
+    271.4
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      91.2,
+      191.3,
+      449.5,
+      271.4
+     ]
+    }
+   ],
+   "w": 2288,
+   "h": 549,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.762,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "text",
+   "label": "txt_p3083_lange_inclusions_02",
+   "page": 1,
+   "file": "txt_p3083_lange_inclusions_02.png",
+   "caption": "서론 (p.3083) — Lange [2]: 개재물 분율이 약 0.2 를 넘으면 이어진 망이 누르는 압력의 더 큰 몫을 진다 · Lafer [3] 알루미나 깨짐",
+   "rotated_deg": 0,
+   "bbox": [
+    276.0,
+    535.2,
+    478.8,
+    719.3
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      276.0,
+      535.2,
+      478.8,
+      719.3
+     ]
+    }
+   ],
+   "w": 1316,
+   "h": 1198,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.768,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t3",
+   "kind": "text",
+   "label": "txt_p3084_literature_thresholds",
+   "page": 2,
+   "file": "txt_p3084_literature_thresholds.png",
+   "caption": "서론 (p.3084) — 문헌의 φ_p (0.146–0.167 · 0.16 · 0.183) 와 식 (1)",
+   "rotated_deg": 0,
+   "bbox": [
+    61.2,
+    351.8,
+    264.7,
+    600.0
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      61.2,
+      351.8,
+      264.7,
+      600.0
+     ]
+    }
+   ],
+   "w": 1320,
+   "h": 1599,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.824,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t4",
+   "kind": "text",
+   "label": "txt_p3084_zii_2_3_4_load",
+   "page": 2,
+   "file": "txt_p3084_zii_2_3_4_load.png",
+   "caption": "서론 (p.3084) — Z_ii = 2 · 3 · 4 와 하중을 잇는 저자의 말 (계산이 아니라 논의)",
+   "rotated_deg": 0,
+   "bbox": [
+    61.2,
+    601.2,
+    264.0,
+    717.8
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      61.2,
+      601.2,
+      264.0,
+      717.8
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      276.0,
+      352.1,
+      479.5,
+      547.0
+     ]
+    }
+   ],
+   "w": 1320,
+   "h": 2034,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.794,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t5",
+   "kind": "text",
+   "label": "txt_p3085_R_definition",
+   "page": 3,
+   "file": "txt_p3085_R_definition.png",
+   "caption": "§2 (p.3085) — Z_jk 의 뜻 · f_i 의 분모 · 크기비 R = r_m/r_i · 식 (2)–(5)",
+   "rotated_deg": 0,
+   "bbox": [
+    57.4,
+    78.2,
+    261.4,
+    349.2
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      57.4,
+      78.2,
+      261.4,
+      349.2
+     ]
+    }
+   ],
+   "w": 1323,
+   "h": 1742,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.895,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t6",
+   "kind": "text",
+   "label": "txt_p3085_min3_assumption",
+   "page": 3,
+   "file": "txt_p3085_min3_assumption.png",
+   "caption": "§2 (p.3085) — 가정 1: 입자마다 최소 접촉 셋, 넘는 몫은 표면적에 비례 (식 6)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.3,
+    358.1,
+    262.1,
+    496.3
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      58.3,
+      358.1,
+      262.1,
+      496.3
+     ]
+    }
+   ],
+   "w": 1322,
+   "h": 912,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.834,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 · 식 (6) 에서 끝냄 (다음 문단의 첫 줄은 뺌) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t7",
+   "kind": "text",
+   "label": "txt_p3085_contact_share_assumption",
+   "page": 3,
+   "file": "txt_p3085_contact_share_assumption.png",
+   "caption": "§2 (p.3085) — 가정 2 (Dodds [9]) · 식 (10) · φ_i 와 f_i 의 관계 (식 11) · ρ 를 R 로 적는 식이 없어 f_i 로 적는다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    59.0,
+    689.8,
+    261.8,
+    721.4
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      59.0,
+      689.8,
+      261.8,
+      721.4
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      272.4,
+      59.3,
+      475.2,
+      246.0
+     ]
+    }
+   ],
+   "w": 1316,
+   "h": 1452,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.866,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 · 두 단을 아래로 이어 붙임 · 문단의 끝 (expressions for Z_jk) 까지 (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t8",
+   "kind": "text",
+   "label": "txt_p3085_packing_algorithm",
+   "page": 3,
+   "file": "txt_p3085_packing_algorithm.png",
+   "caption": "§3 (p.3085–3086) — 충전 알고리즘: 하나씩 · 접촉 셋 · Z 가 정확히 6 · 단일 크기 상대밀도 약 0.57 · CPU 시간",
+   "rotated_deg": 0,
+   "bbox": [
+    273.8,
+    568.8,
+    477.1,
+    720.0
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      273.8,
+      568.8,
+      477.1,
+      720.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      58.1,
+      59.0,
+      261.6,
+      110.4
+     ]
+    }
+   ],
+   "w": 1320,
+   "h": 1353,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.809,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t9",
+   "kind": "text",
+   "label": "txt_p3086_particles_box_density",
+   "page": 4,
+   "file": "txt_p3086_particles_box_density.png",
+   "caption": "§3 (p.3086) — 크기비 한계 1:3 의 까닭 (41 · 17 / 10,000) · 입자/상자 0.022–0.025 · 밀도 0.57–0.61 · R < 1 이면 개재물이 크다",
+   "rotated_deg": 0,
+   "bbox": [
+    57.6,
+    114.2,
+    260.9,
+    377.5
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      57.6,
+      114.2,
+      260.9,
+      377.5
+     ]
+    }
+   ],
+   "w": 1318,
+   "h": 1694,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.803,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t10",
+   "kind": "text",
+   "label": "txt_p3086_percolation_definition",
+   "page": 4,
+   "file": "txt_p3086_percolation_definition.png",
+   "caption": "§3 (p.3086) — 이어짐의 정의 (마주 보는 두 벽) · 번호 붙이는 법 · P_c 의 분모",
+   "rotated_deg": 0,
+   "bbox": [
+    57.4,
+    379.9,
+    260.6,
+    686.6
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      57.4,
+      379.9,
+      260.6,
+      686.6
+     ]
+    }
+   ],
+   "w": 1318,
+   "h": 1965,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.798,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t11",
+   "kind": "text",
+   "label": "txt_p3086_one_simulation_each",
+   "page": 4,
+   "file": "txt_p3086_one_simulation_each.png",
+   "caption": "§3 (p.3086) — 분율마다 계산 한 번 (R = 0.33 은 문턱 둘레의 좁은 분율 범위에 충전을 여럿)",
+   "rotated_deg": 0,
+   "bbox": [
+    57.4,
+    688.1,
+    260.4,
+    718.3
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      57.4,
+      688.1,
+      260.4,
+      718.3
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      272.9,
+      59.0,
+      475.4,
+      90.0
+     ]
+    }
+   ],
+   "w": 1317,
+   "h": 470,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.81,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t12",
+   "kind": "text",
+   "label": "txt_p3086_fp_between_03_035",
+   "page": 4,
+   "file": "txt_p3086_fp_between_03_035.png",
+   "caption": "§4 (p.3086) — f_i 0.1–0.5 · R = 1 에서 f_p 가 0.3 과 0.35 사이",
+   "rotated_deg": 0,
+   "bbox": [
+    271.4,
+    125.3,
+    476.2,
+    344.6
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      271.4,
+      125.3,
+      476.2,
+      344.6
+     ]
+    }
+   ],
+   "w": 1328,
+   "h": 1419,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.799,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t13",
+   "kind": "text",
+   "label": "txt_p3087_phi_p_scatter_fig4",
+   "page": 4,
+   "file": "txt_p3087_phi_p_scatter_fig4.png",
+   "caption": "§4 (p.3086–3087) — φ_p 0.081 · 0.223 · 0.219 와 R = 0.33 의 산포 · Fig. 4 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    273.1,
+    347.0,
+    475.4,
+    366.7
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      273.1,
+      347.0,
+      475.4,
+      366.7
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      57.4,
+      59.0,
+      261.8,
+      464.9
+     ]
+    }
+   ],
+   "w": 1326,
+   "h": 2746,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.8,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t14",
+   "kind": "text",
+   "label": "txt_p3087_master_curve_eq12",
+   "page": 5,
+   "file": "txt_p3087_master_curve_eq12.png",
+   "caption": "§4 (p.3087) — P_c 와 Z_ii 의 한 곡선 · 식 (12) · 문턱 근처 산포에 대한 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    58.3,
+    469.2,
+    261.4,
+    544.1
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      58.3,
+      469.2,
+      261.4,
+      544.1
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      273.1,
+      249.4,
+      476.4,
+      467.0
+     ]
+    }
+   ],
+   "w": 1318,
+   "h": 1916,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t15",
+   "kind": "text",
+   "label": "txt_p3088_zp25_model_vs_simulation",
+   "page": 5,
+   "file": "txt_p3088_zp25_model_vs_simulation.png",
+   "caption": "§4–5 (p.3087–3088) — Z_ii = 2 는 Z_ii^p = 2.5 · 모형과 계산의 맞음, R = 0.33 의 과대 (까닭 unclear)",
+   "rotated_deg": 0,
+   "bbox": [
+    273.6,
+    471.1,
+    475.9,
+    523.9
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      273.6,
+      471.1,
+      475.9,
+      523.9
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      61.2,
+      59.3,
+      265.0,
+      341.0
+     ]
+    }
+   ],
+   "w": 1322,
+   "h": 2178,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.82,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t16",
+   "kind": "text",
+   "label": "txt_p3088_thresholds_box_size",
+   "page": 6,
+   "file": "txt_p3088_thresholds_box_size.png",
+   "caption": "§6.1 (p.3088) — φ_p 값과 Powell 의 상자 크기 효과 · R 0.5 와 0.33 의 차는 유의하지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    61.2,
+    360.0,
+    265.0,
+    542.9
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      61.2,
+      360.0,
+      265.0,
+      542.9
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      276.2,
+      391.2,
+      478.8,
+      453.6
+     ]
+    }
+   ],
+   "w": 1322,
+   "h": 1620,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t17",
+   "kind": "text",
+   "label": "txt_p3088_R_to_0_R_above_1",
+   "page": 6,
+   "file": "txt_p3088_R_to_0_R_above_1.png",
+   "caption": "§6.1 (p.3088–3089) — R 이 1 아래로 갈 때와 0 으로 갈 때 (추정) · R 이 1 위일 때 · Malliaris · Oger",
+   "rotated_deg": 0,
+   "bbox": [
+    276.2,
+    457.4,
+    479.0,
+    719.8
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      276.2,
+      457.4,
+      479.0,
+      719.8
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      57.8,
+      391.2,
+      261.6,
+      499.4
+     ]
+    }
+   ],
+   "w": 1322,
+   "h": 2403,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.803,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t18",
+   "kind": "text",
+   "label": "txt_p3089_fig11_R0_0285",
+   "page": 7,
+   "file": "txt_p3089_fig11_R0_0285.png",
+   "caption": "§6.2 (p.3089) — Fig. 11 설명 · f_p 가 1/R · R → 0 의 추정 0.285",
+   "rotated_deg": 0,
+   "bbox": [
+    271.2,
+    325.0,
+    475.9,
+    697.9
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      271.2,
+      325.0,
+      475.9,
+      697.9
+     ]
+    }
+   ],
+   "w": 1328,
+   "h": 2379,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.81,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t19",
+   "kind": "text",
+   "label": "txt_p3090_dense_packing_and_load",
+   "page": 7,
+   "file": "txt_p3090_dense_packing_and_load.png",
+   "caption": "§6.2 (p.3089–3090) — 조밀 충전 (Z 약 7.3) 의 유보 · 하중을 지기 시작하는 분율의 셈 (가정 Z_ii^p ≥ 3)",
+   "rotated_deg": 0,
+   "bbox": [
+    274.1,
+    700.1,
+    476.2,
+    719.5
+   ],
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      274.1,
+      700.1,
+      476.2,
+      719.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      61.4,
+      59.3,
+      264.7,
+      387.6
+     ]
+    }
+   ],
+   "w": 1318,
+   "h": 2260,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.794,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t20",
+   "kind": "text",
+   "label": "txt_p3090_conclusion_size_range",
+   "page": 8,
+   "file": "txt_p3090_conclusion_size_range.png",
+   "caption": "§7 결론 전문 (p.3090) — 크기비 범위 0.33 < R < 3 의 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    61.2,
+    409.7,
+    264.7,
+    558.2
+   ],
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      61.2,
+      409.7,
+      264.7,
+      558.2
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      276.5,
+      59.0,
+      478.8,
+      145.0
+     ]
+    }
+   ],
+   "w": 1320,
+   "h": 1552,
+   "dpi": 450,
+   "src": "11._Relation_between_percolation_and_particle_coordination_in_binary_powder_mixtures.pdf",
+   "blank": 0.804,
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 아래로 이어 붙임) (PDF 안의 1 비트 스캔 300 dpi 를 그대로 자른 뒤 1.5 배로 키움)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 문장 앞뒤 · 이웃 글 섞임 확인"
+  }
+ ]
+}
