@@ -1,0 +1,1283 @@
+figure,sample,quantity,x,x_unit,y,y_unit,note
+Fig. 4a,bare,discharge_capacity,1,cycle,108.4,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4a,bare,discharge_capacity,10,cycle,101.9,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4a,bare,discharge_capacity,20,cycle,98.6,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4a,bare,discharge_capacity,30,cycle,94.1,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4a,bare,discharge_capacity,50,cycle,76.5,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4a,bare,charge_capacity,1,cycle,178,mAh/g,charge end at 4.3 V; +-1.5 mAh/g
+Fig. 4a,bare,charge_capacity,10,cycle,101,mAh/g,charge end at 4.3 V; 10th-30th overlap (+-2)
+Fig. 4a,bare,charge_capacity,20,cycle,99,mAh/g,charge end at 4.3 V; 10th-30th overlap (+-2)
+Fig. 4a,bare,charge_capacity,30,cycle,97,mAh/g,charge end at 4.3 V; 10th-30th overlap (+-2)
+Fig. 4a,bare,charge_capacity,50,cycle,79,mAh/g,charge end at 4.3 V; +-1.5 mAh/g
+Fig. 4b,0.7 mol%,discharge_capacity,1,cycle,122.9,mAh/g,discharge end at 2.5 V; raster 333x491 px; +-1.5 mAh/g
+Fig. 4b,0.7 mol%,discharge_capacity_bundle,10-50,cycle,118.3,mAh/g,four curves overlap; band 116.7-119.7
+Fig. 4b,0.7 mol%,charge_capacity,1,cycle,180,mAh/g,charge end at 4.3 V; +-1.5 mAh/g
+Fig. 4b,0.7 mol%,charge_capacity_bundle,10-50,cycle,119,mAh/g,upper end of overlapped curves
+Fig. 5a,bare,valley_ZRe,1,charge no.,892,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5a,bare,R_cathode_valley_minus_195,1,charge no.,697,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5a,bare,valley_ZRe,10,charge no.,1138,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5a,bare,R_cathode_valley_minus_195,10,charge no.,943,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5a,bare,valley_ZRe,20,charge no.,1388,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5a,bare,R_cathode_valley_minus_195,20,charge no.,1193,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5a,bare,valley_ZRe,30,charge no.,1638,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5a,bare,R_cathode_valley_minus_195,30,charge no.,1443,ohm cm2,valley minus printed 70 + 125; +-30; upper value (30th curve lies about 30-40 to the right at equal ZIm)
+Fig. 5b,0.7 mol%,valley_ZRe,1,charge no.,418,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5b,0.7 mol%,R_cathode_valley_minus_195,1,charge no.,223,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5b,0.7 mol%,valley_ZRe,10,charge no.,440,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5b,0.7 mol%,R_cathode_valley_minus_195,10,charge no.,245,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5b,0.7 mol%,valley_ZRe,20,charge no.,467,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5b,0.7 mol%,R_cathode_valley_minus_195,20,charge no.,272,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5b,0.7 mol%,valley_ZRe,30,charge no.,451,ohm cm2,real part at the minimum between the low-frequency arc and the tail; vector markers
+Fig. 5b,0.7 mol%,R_cathode_valley_minus_195,30,charge no.,256,ohm cm2,valley minus printed 70 + 125; +-30
+Fig. 5a,bare,nyquist_after_charge_1,73,ZRe ohm cm2,-3,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,80,ZRe ohm cm2,-3,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,80,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,87,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,87,ZRe ohm cm2,10,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,94,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,101,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,108,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,108,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,115,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,122,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,122,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,128,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,135,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,142,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,149,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,156,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,163,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,170,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,177,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,184,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,191,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,198,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,205,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,205,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,212,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,212,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,219,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,219,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,226,ZRe ohm cm2,100,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,226,ZRe ohm cm2,107,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,233,ZRe ohm cm2,107,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,233,ZRe ohm cm2,114,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,240,ZRe ohm cm2,121,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,240,ZRe ohm cm2,128,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,247,ZRe ohm cm2,135,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,247,ZRe ohm cm2,142,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,253,ZRe ohm cm2,149,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,260,ZRe ohm cm2,156,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,267,ZRe ohm cm2,163,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,274,ZRe ohm cm2,176,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,281,ZRe ohm cm2,176,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,288,ZRe ohm cm2,183,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,295,ZRe ohm cm2,190,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,309,ZRe ohm cm2,204,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,316,ZRe ohm cm2,211,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,323,ZRe ohm cm2,218,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,337,ZRe ohm cm2,225,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,351,ZRe ohm cm2,232,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,365,ZRe ohm cm2,246,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,378,ZRe ohm cm2,253,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,392,ZRe ohm cm2,260,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,406,ZRe ohm cm2,266,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,420,ZRe ohm cm2,266,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,441,ZRe ohm cm2,273,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,462,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,476,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,497,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,510,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,531,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,552,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,566,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,587,ZRe ohm cm2,280,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,601,ZRe ohm cm2,273,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,615,ZRe ohm cm2,273,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,635,ZRe ohm cm2,266,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,649,ZRe ohm cm2,260,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,663,ZRe ohm cm2,253,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,677,ZRe ohm cm2,246,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,691,ZRe ohm cm2,239,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,705,ZRe ohm cm2,232,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,719,ZRe ohm cm2,225,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,726,ZRe ohm cm2,218,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,740,ZRe ohm cm2,204,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,747,ZRe ohm cm2,197,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,753,ZRe ohm cm2,190,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,767,ZRe ohm cm2,183,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,774,ZRe ohm cm2,176,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,781,ZRe ohm cm2,170,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,781,ZRe ohm cm2,163,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,795,ZRe ohm cm2,156,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,802,ZRe ohm cm2,149,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,802,ZRe ohm cm2,142,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,809,ZRe ohm cm2,135,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,816,ZRe ohm cm2,128,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,816,ZRe ohm cm2,121,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,823,ZRe ohm cm2,121,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,823,ZRe ohm cm2,114,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,830,ZRe ohm cm2,107,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,830,ZRe ohm cm2,100,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,837,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,844,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,844,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,851,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,858,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,865,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,872,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,878,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,885,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,892,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,899,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,906,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,913,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,920,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,920,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,927,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,934,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,941,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,941,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,948,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,955,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,962,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,969,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,976,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,983,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,990,ZRe ohm cm2,100,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,997,ZRe ohm cm2,100,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1003,ZRe ohm cm2,100,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1010,ZRe ohm cm2,107,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1017,ZRe ohm cm2,107,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1024,ZRe ohm cm2,114,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1031,ZRe ohm cm2,114,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1038,ZRe ohm cm2,121,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1045,ZRe ohm cm2,121,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1045,ZRe ohm cm2,128,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1052,ZRe ohm cm2,128,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1059,ZRe ohm cm2,135,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1066,ZRe ohm cm2,135,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1073,ZRe ohm cm2,142,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1080,ZRe ohm cm2,149,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1087,ZRe ohm cm2,156,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1101,ZRe ohm cm2,176,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_1,1108,ZRe ohm cm2,163,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,83,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,90,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,90,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,97,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,97,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,104,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,104,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,111,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,118,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,118,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,125,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,132,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,139,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,146,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,153,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,160,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,160,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,167,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,174,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,181,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,187,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,194,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,201,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,201,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,208,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,208,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,215,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,215,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,215,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,222,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,222,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,229,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,229,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,236,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,236,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,243,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,243,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,250,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,257,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,264,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,264,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,271,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,285,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,292,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,299,ZRe ohm cm2,221,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,306,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,319,ZRe ohm cm2,249,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,333,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,340,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,354,ZRe ohm cm2,284,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,368,ZRe ohm cm2,291,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,389,ZRe ohm cm2,304,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,403,ZRe ohm cm2,311,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,424,ZRe ohm cm2,318,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,444,ZRe ohm cm2,332,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,458,ZRe ohm cm2,339,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,479,ZRe ohm cm2,346,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,500,ZRe ohm cm2,353,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,521,ZRe ohm cm2,360,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,542,ZRe ohm cm2,360,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,569,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,590,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,611,ZRe ohm cm2,374,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,639,ZRe ohm cm2,374,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,660,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,681,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,701,ZRe ohm cm2,360,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,729,ZRe ohm cm2,360,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,750,ZRe ohm cm2,353,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,771,ZRe ohm cm2,346,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,785,ZRe ohm cm2,339,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,806,ZRe ohm cm2,332,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,826,ZRe ohm cm2,318,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,840,ZRe ohm cm2,318,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,861,ZRe ohm cm2,304,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,875,ZRe ohm cm2,298,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,889,ZRe ohm cm2,284,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,903,ZRe ohm cm2,277,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,917,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,931,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,937,ZRe ohm cm2,249,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,951,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,958,ZRe ohm cm2,228,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,965,ZRe ohm cm2,221,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,979,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,979,ZRe ohm cm2,208,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,993,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1000,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1007,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1014,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1021,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1028,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1035,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1042,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1042,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1049,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1049,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1056,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1062,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1069,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1076,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1083,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1090,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1097,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1104,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1104,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1111,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1118,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1125,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1132,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1139,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1139,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1146,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1153,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1160,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1167,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1174,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1181,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1187,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1194,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1201,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1208,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1215,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1222,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1229,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1264,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1264,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1271,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1271,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1271,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1278,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1285,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1285,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1292,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1299,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1306,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1312,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1319,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1333,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1340,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1333,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_10,1333,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,69,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,69,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,76,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,83,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,90,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,97,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,97,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,104,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,111,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,111,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,118,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,125,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,132,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,139,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,139,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,146,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,153,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,160,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,160,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,167,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,174,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,174,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,181,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,188,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,188,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,194,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,194,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,201,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,201,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,208,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,208,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,215,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,215,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,215,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,222,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,222,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,229,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,229,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,236,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,236,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,243,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,243,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,250,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,257,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,257,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,264,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,271,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,278,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,285,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,299,ZRe ohm cm2,249,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,306,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,313,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,326,ZRe ohm cm2,284,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,340,ZRe ohm cm2,298,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,354,ZRe ohm cm2,311,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,368,ZRe ohm cm2,325,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,382,ZRe ohm cm2,339,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,403,ZRe ohm cm2,353,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,417,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,438,ZRe ohm cm2,381,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,458,ZRe ohm cm2,395,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,486,ZRe ohm cm2,408,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,507,ZRe ohm cm2,415,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,535,ZRe ohm cm2,429,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,556,ZRe ohm cm2,436,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,583,ZRe ohm cm2,443,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,611,ZRe ohm cm2,450,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,639,ZRe ohm cm2,457,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,667,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,695,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,722,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,757,ZRe ohm cm2,471,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,785,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,813,ZRe ohm cm2,457,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,840,ZRe ohm cm2,457,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,875,ZRe ohm cm2,450,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,896,ZRe ohm cm2,443,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,924,ZRe ohm cm2,436,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,945,ZRe ohm cm2,422,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,965,ZRe ohm cm2,415,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,993,ZRe ohm cm2,408,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1007,ZRe ohm cm2,395,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1035,ZRe ohm cm2,381,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1049,ZRe ohm cm2,374,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1070,ZRe ohm cm2,360,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1083,ZRe ohm cm2,346,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1104,ZRe ohm cm2,332,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1118,ZRe ohm cm2,325,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1132,ZRe ohm cm2,311,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1146,ZRe ohm cm2,305,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1160,ZRe ohm cm2,291,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1167,ZRe ohm cm2,277,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1181,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1188,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1195,ZRe ohm cm2,249,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1208,ZRe ohm cm2,242,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1215,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1222,ZRe ohm cm2,221,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1229,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1236,ZRe ohm cm2,208,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1243,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1250,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1257,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1264,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1271,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1271,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1278,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1285,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1285,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1292,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1299,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1299,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1306,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1313,ZRe ohm cm2,132,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1320,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1326,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1333,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1340,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1347,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1354,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1361,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1368,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1375,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1382,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1389,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1396,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1403,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1410,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1417,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1424,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1431,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1438,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1445,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1452,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1458,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1465,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1472,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1472,ZRe ohm cm2,132,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1479,ZRe ohm cm2,132,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1486,ZRe ohm cm2,132,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1493,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1500,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1500,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1507,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1514,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1521,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1528,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1535,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1542,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1549,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1556,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1563,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1570,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1577,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1583,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1590,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_20,1597,ZRe ohm cm2,208,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,97,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,97,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,104,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,111,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,118,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,125,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,118,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,125,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,132,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,132,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,139,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,146,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,153,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,153,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,160,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,167,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,174,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,174,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,181,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,188,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,194,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,201,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,208,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,208,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,215,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,222,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,222,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,229,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,229,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,236,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,236,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,243,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,243,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,250,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,250,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,257,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,257,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,257,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,264,ZRe ohm cm2,104,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,264,ZRe ohm cm2,111,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,264,ZRe ohm cm2,118,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,271,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,271,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,271,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,278,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,285,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,285,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,292,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,299,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,299,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,306,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,312,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,319,ZRe ohm cm2,228,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,340,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,340,ZRe ohm cm2,249,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,340,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,354,ZRe ohm cm2,277,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,368,ZRe ohm cm2,298,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,375,ZRe ohm cm2,311,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,389,ZRe ohm cm2,325,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,403,ZRe ohm cm2,339,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,424,ZRe ohm cm2,353,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,437,ZRe ohm cm2,374,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,458,ZRe ohm cm2,388,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,479,ZRe ohm cm2,401,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,500,ZRe ohm cm2,415,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,521,ZRe ohm cm2,436,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,542,ZRe ohm cm2,450,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,569,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,597,ZRe ohm cm2,478,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,625,ZRe ohm cm2,491,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,653,ZRe ohm cm2,498,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,681,ZRe ohm cm2,512,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,722,ZRe ohm cm2,519,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,757,ZRe ohm cm2,526,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,778,ZRe ohm cm2,533,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,819,ZRe ohm cm2,533,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,854,ZRe ohm cm2,540,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,889,ZRe ohm cm2,540,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,924,ZRe ohm cm2,540,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,951,ZRe ohm cm2,533,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,986,ZRe ohm cm2,533,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1014,ZRe ohm cm2,526,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1049,ZRe ohm cm2,512,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1076,ZRe ohm cm2,505,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1111,ZRe ohm cm2,491,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1139,ZRe ohm cm2,484,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1160,ZRe ohm cm2,471,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1187,ZRe ohm cm2,464,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1215,ZRe ohm cm2,450,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1236,ZRe ohm cm2,436,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1257,ZRe ohm cm2,422,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1278,ZRe ohm cm2,408,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1292,ZRe ohm cm2,394,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1312,ZRe ohm cm2,381,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1333,ZRe ohm cm2,367,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1347,ZRe ohm cm2,353,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1361,ZRe ohm cm2,339,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1375,ZRe ohm cm2,325,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1389,ZRe ohm cm2,318,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1396,ZRe ohm cm2,304,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1417,ZRe ohm cm2,298,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1424,ZRe ohm cm2,284,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1437,ZRe ohm cm2,270,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1444,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1451,ZRe ohm cm2,256,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1458,ZRe ohm cm2,242,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1465,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1479,ZRe ohm cm2,228,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1486,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1493,ZRe ohm cm2,208,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1500,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1507,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1514,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1521,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1528,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1535,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1542,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1549,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1556,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1562,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1569,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1576,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1583,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1590,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1597,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1604,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1611,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1611,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1618,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1625,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1632,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1639,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1646,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1653,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1660,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1667,ZRe ohm cm2,125,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1674,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1681,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1687,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1694,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1701,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1708,ZRe ohm cm2,131,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1715,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1722,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1729,ZRe ohm cm2,138,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1736,ZRe ohm cm2,145,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1736,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1743,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1750,ZRe ohm cm2,152,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1764,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1771,ZRe ohm cm2,159,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1778,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1785,ZRe ohm cm2,166,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1792,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1799,ZRe ohm cm2,173,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1812,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1819,ZRe ohm cm2,180,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1826,ZRe ohm cm2,187,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1833,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1840,ZRe ohm cm2,194,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1847,ZRe ohm cm2,201,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1861,ZRe ohm cm2,208,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1868,ZRe ohm cm2,215,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1875,ZRe ohm cm2,221,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1882,ZRe ohm cm2,221,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1896,ZRe ohm cm2,228,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,nyquist_after_charge_30,1903,ZRe ohm cm2,235,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,54,ZRe ohm cm2,16,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,61,ZRe ohm cm2,-2,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,61,ZRe ohm cm2,2,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,64,ZRe ohm cm2,2,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,64,ZRe ohm cm2,5,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,68,ZRe ohm cm2,5,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,68,ZRe ohm cm2,9,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,68,ZRe ohm cm2,12,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,71,ZRe ohm cm2,12,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,71,ZRe ohm cm2,16,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,75,ZRe ohm cm2,16,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,75,ZRe ohm cm2,19,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,78,ZRe ohm cm2,19,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,78,ZRe ohm cm2,23,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,82,ZRe ohm cm2,26,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,85,ZRe ohm cm2,26,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,85,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,89,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,89,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,92,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,95,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,95,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,99,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,102,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,102,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,106,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,109,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,113,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,116,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,120,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,123,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,127,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,130,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,134,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,134,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,137,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,141,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,144,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,148,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,151,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,155,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,158,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,158,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,161,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,165,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,168,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,172,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,175,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,179,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,182,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,186,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,189,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,193,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,196,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,196,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,200,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,203,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,207,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,210,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,214,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,217,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,220,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,224,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,227,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,231,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,234,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,238,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,241,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,245,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,248,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,252,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,255,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,259,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,262,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,269,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,273,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,276,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,283,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,286,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,297,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,300,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,304,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,307,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,314,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,318,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,321,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,328,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,332,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,335,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,339,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,342,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,346,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,349,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,352,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,356,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,359,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,363,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,366,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,370,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,373,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,377,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,377,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,380,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,384,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,387,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,391,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,391,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,394,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,394,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,398,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,401,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,401,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,405,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,408,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,408,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,411,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,415,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,415,ZRe ohm cm2,26,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,418,ZRe ohm cm2,26,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,422,ZRe ohm cm2,26,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,425,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,429,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,432,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,436,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,439,ZRe ohm cm2,29,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,439,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,443,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,446,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,450,ZRe ohm cm2,33,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,450,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,453,ZRe ohm cm2,36,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,457,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,460,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,464,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,467,ZRe ohm cm2,40,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,467,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,470,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,474,ZRe ohm cm2,43,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,474,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,477,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,481,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,484,ZRe ohm cm2,47,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,484,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,488,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,491,ZRe ohm cm2,50,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,491,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,495,ZRe ohm cm2,54,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,498,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,502,ZRe ohm cm2,57,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,505,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,509,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,512,ZRe ohm cm2,61,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,516,ZRe ohm cm2,64,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,519,ZRe ohm cm2,67,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,523,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,526,ZRe ohm cm2,71,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,530,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,533,ZRe ohm cm2,74,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,536,ZRe ohm cm2,78,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,540,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,543,ZRe ohm cm2,81,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,547,ZRe ohm cm2,85,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,550,ZRe ohm cm2,88,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,554,ZRe ohm cm2,88,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_1,561,ZRe ohm cm2,92,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,63,ZRe ohm cm2,0,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,63,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,66,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,66,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,66,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,66,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,66,ZRe ohm cm2,10,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,69,ZRe ohm cm2,10,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,69,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,73,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,73,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,76,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,76,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,80,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,83,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,87,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,87,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,90,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,90,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,94,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,97,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,97,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,101,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,104,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,108,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,111,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,115,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,118,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,118,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,122,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,125,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,128,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,132,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,135,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,139,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,142,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,146,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,149,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,153,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,156,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,160,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,163,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,167,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,170,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,174,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,177,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,181,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,184,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,188,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,191,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,194,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,198,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,201,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,205,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,208,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,212,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,215,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,219,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,222,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,226,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,229,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,236,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,240,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,243,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,247,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,250,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,253,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,257,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,264,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,267,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,274,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,278,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,281,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,285,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,292,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,299,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,306,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,313,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,316,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,323,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,330,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,337,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,340,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,344,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,347,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,354,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,358,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,361,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,365,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,368,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,372,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,375,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,378,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,382,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,385,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,389,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,389,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,392,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,396,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,396,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,399,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,403,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,403,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,406,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,406,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,410,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,410,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,413,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,417,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,420,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,420,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,424,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,427,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,431,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,431,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,434,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,438,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,441,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,444,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,448,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,451,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,451,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,455,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,458,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,462,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,462,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,465,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,469,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,469,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,472,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,476,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,479,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,483,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,486,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,490,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,493,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,497,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,500,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,503,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,507,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,510,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,514,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,514,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,517,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,521,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,524,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,528,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,535,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,538,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,542,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,542,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,545,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,549,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,552,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,559,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_10,559,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,66,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,66,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,69,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,73,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,73,ZRe ohm cm2,10,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,76,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,76,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,80,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,80,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,83,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,83,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,87,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,87,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,90,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,94,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,97,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,97,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,101,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,104,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,104,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,108,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,111,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,111,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,115,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,118,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,118,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,122,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,125,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,128,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,128,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,132,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,135,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,139,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,142,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,146,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,149,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,153,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,156,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,160,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,163,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,167,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,167,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,170,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,174,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,177,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,181,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,184,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,188,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,191,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,194,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,198,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,201,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,205,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,208,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,212,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,215,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,219,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,222,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,226,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,229,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,233,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,236,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,240,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,243,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,247,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,250,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,257,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,260,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,264,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,271,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,274,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,281,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,285,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,292,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,299,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,299,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,306,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,313,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,319,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,323,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,330,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,333,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,340,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,344,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,351,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,358,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,361,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,365,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,368,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,375,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,375,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,382,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,385,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,389,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,389,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,392,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,396,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,399,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,403,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,406,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,406,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,410,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,413,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,417,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,417,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,420,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,420,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,424,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,427,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,431,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,431,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,434,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,438,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,438,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,441,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,444,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,448,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,451,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,455,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,458,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,462,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,465,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,469,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,472,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,476,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,479,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,483,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,483,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,486,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,490,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,493,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,493,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,497,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,500,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,503,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,507,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,507,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,510,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,514,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,514,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,517,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,521,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,521,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,524,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,528,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,528,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,531,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,535,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,538,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,538,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,542,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,542,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,549,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,552,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,556,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,559,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,563,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,566,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,569,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,573,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,576,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,580,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,587,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,590,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_20,594,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,69,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,73,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,76,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,76,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,76,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,80,ZRe ohm cm2,3,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,80,ZRe ohm cm2,7,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,83,ZRe ohm cm2,10,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,83,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,87,ZRe ohm cm2,14,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,87,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,90,ZRe ohm cm2,17,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,90,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,94,ZRe ohm cm2,21,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,97,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,101,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,101,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,104,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,108,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,111,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,115,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,115,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,118,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,122,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,122,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,125,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,128,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,132,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,135,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,139,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,142,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,146,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,149,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,153,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,156,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,160,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,163,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,163,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,167,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,170,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,174,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,177,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,181,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,184,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,188,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,191,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,194,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,198,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,198,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,201,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,205,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,208,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,212,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,215,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,219,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,222,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,226,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,229,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,233,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,236,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,240,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,243,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,247,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,250,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,257,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,260,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,264,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,271,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,274,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,281,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,285,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,288,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,295,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,302,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,306,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,309,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,316,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,319,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,326,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,333,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,337,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,344,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,347,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,351,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,358,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,361,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,365,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,368,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,372,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,378,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,378,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,382,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,385,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,389,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,392,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,392,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,396,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,399,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,403,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,406,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,406,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,410,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,410,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,413,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,417,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,420,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,424,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,424,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,427,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,431,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,431,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,434,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,438,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,438,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,441,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,444,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,448,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,451,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,455,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,458,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,462,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,465,ZRe ohm cm2,24,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,465,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,469,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,472,ZRe ohm cm2,28,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,472,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,476,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,479,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,483,ZRe ohm cm2,31,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,483,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,486,ZRe ohm cm2,35,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,486,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,490,ZRe ohm cm2,38,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,493,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,497,ZRe ohm cm2,42,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,500,ZRe ohm cm2,45,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,503,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,507,ZRe ohm cm2,48,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,507,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,510,ZRe ohm cm2,52,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,514,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,517,ZRe ohm cm2,55,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,517,ZRe ohm cm2,59,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,517,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,521,ZRe ohm cm2,62,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,524,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,528,ZRe ohm cm2,66,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,531,ZRe ohm cm2,69,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,535,ZRe ohm cm2,73,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,538,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,542,ZRe ohm cm2,76,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,545,ZRe ohm cm2,80,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,545,ZRe ohm cm2,83,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,549,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,552,ZRe ohm cm2,87,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,559,ZRe ohm cm2,90,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,563,ZRe ohm cm2,93,-ZIm ohm cm2,vector marker centre
+Fig. 5b,0.7 mol%,nyquist_after_charge_30,563,ZRe ohm cm2,97,-ZIm ohm cm2,vector marker centre
+Fig. 5a,bare,R_cathode_circle_width,1,charge no.,680,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-40
+Fig. 5a,bare,R_cathode_circle_width,10,charge no.,900,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-40
+Fig. 5a,bare,R_cathode_circle_width,20,charge no.,1130,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-40
+Fig. 5a,bare,R_cathode_circle_width,30,charge no.,1320,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-40
+Fig. 5b,0.7 mol%,R_cathode_circle_width,1,charge no.,260,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-15
+Fig. 5b,0.7 mol%,R_cathode_circle_width,10,charge no.,270,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-15
+Fig. 5b,0.7 mol%,R_cathode_circle_width,20,charge no.,290,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-15
+Fig. 5b,0.7 mol%,R_cathode_circle_width,30,charge no.,280,ohm cm2,diameter chord on the real axis of a least-squares circle through the low-frequency arc; median of 12 fit windows; +-15

@@ -1,0 +1,756 @@
+{
+ "slug": "machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. XRD patterns of the original (bare) and the ZrO2-coated LiNi1/3Mn1/3Co1/3O2 powders: (a) the bare sample, (b) 0.7 mol%, (c) 1.4 mol%, and (d) 3.5 mol% ZrO2 coated LiNi1/3Mn1/3Co1/3O2 samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    50.0,
+    562.5,
+    285.4
+   ],
+   "w": 1451,
+   "h": 1357,
+   "dpi": 400,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "recrop": "도구 크롭이 설명문 끝을 자르거나 빠뜨려 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 설명문 끝 줄을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. FE-SEM images of (a) the bare LiNi1/3Mn1/3Co1/3O2 particles, (b) 0.7 mol% ZrO2- coated LiNi1/3Mn1/3Co1/3O2 particles and (c) 3.5 mol% ZrO2-coated LiNi1/3Mn1/3Co1/3O2 particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.0,
+    50.0,
+    286.0,
+    542.0
+   ],
+   "w": 1454,
+   "h": 2783,
+   "dpi": 400,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "recrop": "도구 크롭이 설명문 끝을 자르거나 빠뜨려 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 설명문 끝 줄을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. FE-SEM image of (a) the 0.7 mol% ZrO2-coated LiNi1/3Mn1/3Co1/3O2 particles. The EDX mappings of the 0.7 mol% ZrO2-coated LiNi1/3Mn1/3Co1/3O2 for (b) Zr and (c) Mn atoms obtained from the same field of the SEM image.",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    50.0,
+    554.0,
+    536.0
+   ],
+   "w": 1454,
+   "h": 2749,
+   "dpi": 400,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "recrop": "도구 크롭이 설명문 끝을 자르거나 빠뜨려 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 설명문 끝 줄을 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Charge–discharge curves of the cells Li4.4Si | a-Li3PS4 | LiNi1/3Mn1/3Co1/3O2: (a) the bare (non-coated) sample and (b) 0.7 mol% ZrO2-coated sample. The current density was 0.1 mA cm−2.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    50.0,
+    294.6,
+    290.3
+   ],
+   "w": 1452,
+   "h": 1384,
+   "dpi": 400,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "recrop": "도구 크롭이 설명문 끝을 자르거나 빠뜨려 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 설명문 끝 줄을 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Impedance profiles of Li4.4Si | a-Li3PS4 | LiNi1/3Mn1/3Co1/3O2 cells with (a) the bare (non-coated) and (b) 0.7 mol% ZrO2-coated LiNi1/3Mn1/3Co1/3O2. ○: after first charging to 4.3 V, ♦: after 10th charging, ▲: after 20th charging, and ■: after 30th charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    427.0,
+    294.6,
+    746.0
+   ],
+   "w": 1452,
+   "h": 1821,
+   "dpi": 400,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "recrop": "도구 크롭이 설명문 끝을 자르거나 빠뜨려 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 · 설명문 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 — 첫 방전 115 mAh/g · 50 회 (본문 p.356 은 첫 방전 120 · 50 회 뒤 115)",
+   "rotated_deg": 0,
+   "bbox": [
+    197.6,
+    278.8,
+    553.6,
+    354.2
+   ],
+   "w": 1532,
+   "h": 363,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      197.6,
+      278.8,
+      553.6,
+      354.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p1_prior_coatings",
+   "kind": "text",
+   "label": "p1_prior_coatings",
+   "page": 1,
+   "file": "txt_p1_prior_coatings.png",
+   "caption": "앞선 완충층 보고 (LiNbO₃ · Li₄Ti₅O₁₂ · SiO₂) 와 LiCoO₂ 밖의 양극은 \"only a few reports\"",
+   "rotated_deg": 0,
+   "bbox": [
+    33.2,
+    627.3,
+    285.6,
+    679.2
+   ],
+   "w": 1100,
+   "h": 578,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      33.2,
+      627.3,
+      285.6,
+      679.2
+     ]
+    },
+    {
+     "page": 1,
+     "bbox": [
+      301.2,
+      407.6,
+      553.4,
+      480.4
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p1_why_zro2",
+   "kind": "text",
+   "label": "p1_why_zro2",
+   "page": 1,
+   "file": "txt_p1_why_zro2.png",
+   "caption": "액체 전해질의 ZrO₂ 코팅 선례 (Cho 등) 와 이 연구의 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    301.2,
+    596.0,
+    553.4,
+    688.9
+   ],
+   "w": 1100,
+   "h": 804,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      301.2,
+      596.0,
+      553.4,
+      688.9
+     ]
+    },
+    {
+     "page": 1,
+     "bbox": [
+      301.2,
+      690.4,
+      553.4,
+      721.6
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      42.0,
+      56.8,
+      294.4,
+      109.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_coating_recipe",
+   "kind": "text",
+   "label": "p2_coating_recipe",
+   "page": 2,
+   "file": "txt_p2_coating_recipe.png",
+   "caption": "졸–겔 코팅 조리법 — 몰비 · 40 °C 초음파 30 분 · 0–3.5 mol% · 750 °C 2 h O₂",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    140.4,
+    294.4,
+    317.0
+   ],
+   "w": 1100,
+   "h": 784,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      42.0,
+      140.4,
+      294.4,
+      317.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_cell",
+   "kind": "text",
+   "label": "p2_cell",
+   "page": 2,
+   "file": "txt_p2_cell.png",
+   "caption": "셀 — a-Li₃PS₄ · Li₄.₄Si · 59 : 39 : 2 mass% · 380 MPa · 10 mm · 8.35 · 12.7 mg/cm² · 0.1 mA/cm² · 4.3–2.5 V",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    318.4,
+    294.4,
+    589.0
+   ],
+   "w": 1100,
+   "h": 1177,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      42.0,
+      318.4,
+      294.4,
+      589.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_eis",
+   "kind": "text",
+   "label": "p2_eis",
+   "page": 2,
+   "file": "txt_p2_eis.png",
+   "caption": "임피던스 조건 — 4.3 V 충전 뒤 · 50 mV · 인쇄 \"10 MHz to 1 MHz\"",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    590.4,
+    294.4,
+    662.2
+   ],
+   "w": 1100,
+   "h": 348,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      42.0,
+      590.4,
+      294.4,
+      662.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_xrd_zro2",
+   "kind": "text",
+   "label": "p2_xrd_zro2",
+   "page": 2,
+   "file": "txt_p2_xrd_zro2.png",
+   "caption": "결정 ZrO₂ 봉우리는 3.5 mol% 에만 · 1.4 mol% 이하는 양이 적어서로 봄",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    297.4,
+    562.2,
+    421.8
+   ],
+   "w": 1100,
+   "h": 567,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      310.0,
+      297.4,
+      562.2,
+      421.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_sem_size",
+   "kind": "text",
+   "label": "p2_sem_size",
+   "page": 2,
+   "file": "txt_p2_sem_size.png",
+   "caption": "1 차 0.5–2.0 µm · 2 차 5–7 µm · 3.5 mol% 는 10–30 µm 로 더 뭉침",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    422.9,
+    562.2,
+    610.8
+   ],
+   "w": 1100,
+   "h": 831,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      310.0,
+      422.9,
+      562.2,
+      610.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_edx_thickness",
+   "kind": "text",
+   "label": "p2_edx_thickness",
+   "page": 2,
+   "file": "txt_p2_edx_thickness.png",
+   "caption": "Zr 과 Mn 이 같은 자리 → \"uniformly covered\" · 두께 약 10 nm 는 겉넓이와 양으로 셈함",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    611.2,
+    562.2,
+    694.3
+   ],
+   "w": 1100,
+   "h": 395,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      310.0,
+      611.2,
+      562.2,
+      694.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_p3_nominal_content",
+   "kind": "text",
+   "label": "p2_p3_nominal_content",
+   "page": 2,
+   "file": "txt_p2_p3_nominal_content.png",
+   "caption": "mol% 는 넣은 양으로 셈한 이름값 — EDX 와 대략 맞고 유효 숫자가 모자람",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    694.8,
+    562.2,
+    747.2
+   ],
+   "w": 1100,
+   "h": 533,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      310.0,
+      694.8,
+      562.2,
+      747.2
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      33.2,
+      558.9,
+      285.6,
+      620.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p3_capacity_07",
+   "kind": "text",
+   "label": "p3_capacity_07",
+   "page": 3,
+   "file": "txt_p3_capacity_07.png",
+   "caption": "0.1 mA/cm² = 0.1 C · 첫 방전 105 ↔ 120 · 50 회 뒤 115 mAh/g",
+   "rotated_deg": 0,
+   "bbox": [
+    33.2,
+    663.5,
+    285.6,
+    746.7
+   ],
+   "w": 1100,
+   "h": 663,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      33.2,
+      663.5,
+      285.6,
+      746.7
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      301.2,
+      548.3,
+      553.4,
+      610.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p3_capacity_others",
+   "kind": "text",
+   "label": "p3_capacity_others",
+   "page": 3,
+   "file": "txt_p3_capacity_others.png",
+   "caption": "0.35 · 1.4 · 3.5 mol% 의 첫 방전 101 · 52 · 47 mAh/g",
+   "rotated_deg": 0,
+   "bbox": [
+    301.2,
+    611.1,
+    553.4,
+    746.0
+   ],
+   "w": 1099,
+   "h": 611,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      301.2,
+      611.1,
+      553.4,
+      746.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_impedance_se_anode",
+   "kind": "text",
+   "label": "p4_impedance_se_anode",
+   "page": 4,
+   "file": "txt_p4_impedance_se_anode.png",
+   "caption": "세 성분의 배정 — SE 약 70 · Li₄.₄Si 약 125 Ω·cm² (대칭 셀 둘로 확인)",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    307.7,
+    294.4,
+    421.6
+   ],
+   "w": 1100,
+   "h": 1141,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      42.0,
+      307.7,
+      294.4,
+      421.6
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      56.8,
+      562.2,
+      202.7
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_cathode_670_250",
+   "kind": "text",
+   "label": "p4_cathode_670_250",
+   "page": 4,
+   "file": "txt_p4_cathode_670_250.png",
+   "caption": "낮은 주파수 반원 = 양극 · 670 ↔ 250 Ω·cm²",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    203.2,
+    562.2,
+    296.2
+   ],
+   "w": 1100,
+   "h": 437,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      203.2,
+      562.2,
+      296.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_after_30_cycles",
+   "kind": "text",
+   "label": "p4_after_30_cycles",
+   "page": 4,
+   "file": "txt_p4_after_30_cycles.png",
+   "caption": "30 회 뒤 — 코팅 셀은 거의 같고 맨 셀은 커짐",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    297.3,
+    562.2,
+    412.4
+   ],
+   "w": 1100,
+   "h": 529,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      297.3,
+      562.2,
+      412.4
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_mechanism",
+   "kind": "text",
+   "label": "p4_mechanism",
+   "page": 4,
+   "file": "txt_p4_mechanism.png",
+   "caption": "기전 — would be caused by · would act as · ZrO₂ 자체는 이온 · 전자를 안 통함 · most important key factor",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    412.6,
+    562.2,
+    474.0
+   ],
+   "w": 1100,
+   "h": 918,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      412.6,
+      562.2,
+      474.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      475.2,
+      562.2,
+      620.4
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_p5_conclusion",
+   "kind": "text",
+   "label": "p4_p5_conclusion",
+   "page": 4,
+   "file": "txt_p4_p5_conclusion.png",
+   "caption": "결론",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    653.1,
+    562.2,
+    745.9
+   ],
+   "w": 1100,
+   "h": 658,
+   "dpi": 300,
+   "src": "78._Electrochemical_properties_of_all-solid-state_batteries_with_ZrO2-coated_LiNi13Mn13Co13O2_as_cathode_materials.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽을 넘어가는 문단을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      310.0,
+      653.1,
+      562.2,
+      745.9
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      33.2,
+      56.8,
+      285.6,
+      107.8
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}
