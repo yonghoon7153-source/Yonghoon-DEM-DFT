@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-12-26",
-  "generated_at": "2026-12-26 10:11:05",
+  "as_of_date": "2026-12-27",
+  "generated_at": "2026-12-27 10:01:05",
   "headline": "서울 평균 16.42억 · 국고채 5년 3.54% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-11) 아파트 평균 매매가 서울 16.42억(+0.40%) · 경기 6.46억(+1.34%).",
@@ -11,20 +11,20 @@
     {
       "id": "story-kei-inbox",
       "tag": "모닝 큐레이션",
-      "headline": "서울 매매 하락과 전세 상승",
-      "hook": "서울은 아파트 매매 약세와 전세 부담 확대가 함께 나타나고 있다. 세종 공공기관 이전과 서울 정비사업, 소형 주택 청약 수요의 차별화가 주요 변수로 거론됐다.",
+      "headline": "2027년 민간분양 계획 18.6만 가구",
+      "hook": "2027년 분양 계획의 수도권·정비사업 집중과 계획 이행 불확실성이 함께 부각됐다. 서울의 전세 매물 증가 및 매매수요는 일부 단지와 가격대에 집중되는 반면 수도권 빌라 경매와 재개발 호가 약세 등 부문별 차이가 나타났다.",
       "story_arc": [
         {
           "step": "발단",
-          "text": "한국부동산원 주간 통계에서 서울 아파트 매매가격은 94주 연속 상승한 뒤 11월 다섯째 주에 0.01% 내렸다. 12월 들어 하락한 자치구가 12곳으로 늘어난 반면, 전세는 입주 물량과 매물 부족 속에 상승 압력이 이어졌다는 분석이다."
+          "text": "연합뉴스·부동산R114 조사에서 2027년 전국 민간아파트 분양 계획은 18만6461가구로 올해 실적보다 3.5% 적었다. 수도권이 53.5%, 정비사업이 55.8%이며 서울 계획 물량은 2만9644가구로 올해보다 51.6% 많지만, 주요 건설사의 세부 계획 누락과 일정 미정 물량 때문에 실제 분양 실적과 구분해야 한다."
         },
         {
           "step": "전개",
-          "text": "창동주공18단지의 조합 설립 동의율은 23일 기준 70.22%로 집계됐다. 서울시의 23일 지구단위계획 결정에 따라 창동역 일대 주택은 약 1만4000가구에서 약 2만가구로 확대될 전망이지만, 개별 사업 물량은 인허가 과정에 따라 달라질 수 있다."
+          "text": "10대 건설사의 2026년 실제 민간 분양은 임대 포함 8만5344가구로 계획의 65.5%였으며 2024년부터 공급률이 연속 하락했다. 2027년 목표는 13만1427가구로 제시됐지만 올해 9월 건설공사비 지수가 전년 말보다 5.1% 상승한 점과 정비사업 금융·규제 여건 등이 계획 이행의 변수다."
         },
         {
           "step": "관전 포인트",
-          "text": "올해 5월 기준 국내 유학생은 28만3000명으로 전년보다 19.7% 늘었으며, 4년제 대학 등 177곳의 학위과정 유학생 기숙사 수용률은 15.9%에서 13.9%로 낮아졌다. 7월 서울 주요 대학 10곳의 원룸 등록 매물 기준 평균 월세는 보증금 1000만원 조건에서 62만5000원으로 전년 동월보다 7.7% 높았다."
+          "text": "LH 경기북부지역본부의 2026년 매입임대 공급 실적은 2221호로 연간 목표의 약 133%였으며 청년·신혼부부 공급은 1045호였다. 의정부 호원동 신축 매입임대 114호는 2025년 착공했으며 2027년 입주자 모집이 목표로, 현재 모집 완료 물량은 아니다."
         }
       ],
       "watch_areas": [
@@ -43,7 +43,7 @@
       ],
       "bull_vs_bear": "강세론: 5년 주기형·디딤돌(최대 2~3.2억)·신생아 특례(최대 4억) 등 실수요 자금이 중저가 단지를 지지 / 신중론: 15억·25억 대출 총액 상한으로 고가 갈아타기 속도 둔화",
       "beginner_tip": "수도권 30년 주담대는 변동형보다 '5년 주기형(가산 40%)'이 심사금리를 1.8%p 낮춰 한도 확보에 유리합니다.",
-      "source_url": "https://www.newsis.com/view/NISX20261224_0003922694",
+      "source_url": "https://n.news.naver.com/mnews/article/001/0016521213",
       "source_name": "모닝 부동산 큐레이션 (Drive 자동 연동)"
     },
     {
@@ -200,14 +200,62 @@
     }
   ],
   "comic": {
-    "date": "2026-12-26",
-    "episode_date": "2026-12-26",
+    "date": "2026-12-27",
+    "episode_date": "2026-12-27",
     "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
     "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
     "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
     "panels": []
   },
   "news": [
+    {
+      "title": "파나마서 45년 산 79세가 고국에서 노후를 택한 곳 … 온천·숲길 갖춘 고창타워",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12242943",
+      "published": "Sun, 27 Dec 2026 05:30:00",
+      "summary": "45년 만에 고국으로 돌아온 어르신이 고른 집, 서울시니어스 고창타워얼마 전 고창타워에서 79세 어르신 한 분을 만났다. 파나마에서 45년을 살다가 노후를 보내기 위해 고국으로 돌..",
+      "origin": "rss"
+    },
+    {
+      "title": "“비싸게 분양하더니 이렇게 밖에 못 짓나요?”…10대 건설사 하자 봤더니",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12243191",
+      "published": "Sat, 26 Dec 2026 15:25:44",
+      "summary": "하자 관련 소송 198건·9138억원 손배소 포함시 1조원 웃도는 수준 ‘잠실르엘’은 지하주차장 누수 송도 럭스오션SK뷰 외장재 탈락대형 건설사들이 시공한 아파트에서 하자 문제가 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "영등포구 양평동1가 신동아 50.81㎡ 13억 7500만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12243186",
+      "published": "Sat, 26 Dec 2026 14:51:21",
+      "summary": "MAI 부동산 2026년 12월 25일 국토부 실거래가 시스템에 신규 등록된 서울 영등포구 양평동1가 신동아아파트 전용 50.81㎡가 13억 7500만원에 거래되며 동일 단지·동일..",
+      "origin": "rss"
+    },
+    {
+      "title": "구로구 고척동 대우 114.95㎡ 9억 2800만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12243185",
+      "published": "Sat, 26 Dec 2026 14:51:21",
+      "summary": "MAI 부동산 2026년 12월 25일 국토부 실거래가 시스템에 신규 등록된 서울 구로구 고척동 대우 아파트 전용 114.95㎡가 9억 2,800만 원에 거래되며 동일 면적 기준 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "성동구 송정동 건영 59.21㎡ 10억 7천만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12243183",
+      "published": "Sat, 26 Dec 2026 14:51:20",
+      "summary": "MAI 부동산 2026년 12월 25일 국토부 실거래가 시스템에 신규 등록된 서울 성동구 송정동 건영 전용 59.21㎡가 10억 7천만원에 거래됐다. 항목 내용 항목 내용 준공 2..",
+      "origin": "rss"
+    },
+    {
+      "title": "강북구 미아1차래미안 84.58㎡ 9억 9천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12243184",
+      "published": "Sat, 26 Dec 2026 14:51:20",
+      "summary": "MAI 부동산 2026년 12월 25일 국토부 실거래가 시스템에 신규 등록된 서울 강북구 미아동 미아1차래미안 전용 84.58㎡가 9억 9,000만 원에 거래돼 최근 3년 신고가를..",
+      "origin": "rss"
+    },
     {
       "title": "“32억이 27억 됐다”…잠실 대단지 집값 하락 ‘속수무책’",
       "source": "매일경제 부동산",
@@ -281,35 +329,11 @@
       "origin": "rss"
     },
     {
-      "title": "구로구 고척동 양우 59.94㎡ 5억 5500만원… 최근 3년 신고가 [MAI부동산]",
+      "title": "동대문구 휘경해모로프레스티지 59.77㎡ 12억 6800만원… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242764",
+      "url": "https://www.mk.co.kr/news/realestate/12242759",
       "published": "Fri, 25 Dec 2026 11:50:22",
-      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 구로구 고척동 양우 전용 59.94㎡가 5억 5500만원에 거래되며 최근 3년 내 신고가를 기록했..",
-      "origin": "rss"
-    },
-    {
-      "title": "양천구 신월동 롯데캐슬 84.966㎡ 12억 9200만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242763",
-      "published": "Fri, 25 Dec 2026 11:50:22",
-      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 양천구 신월동 롯데캐슬 전용 84.966㎡가 12억 9,200만 원에 거래돼 최근 3년 신고가를 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "서대문구 연희동 대우푸르지오 59.584㎡ 10억 8천만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242762",
-      "published": "Fri, 25 Dec 2026 11:50:22",
-      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 서대문구 연희동 대우푸르지오 전용 59.584㎡가 10억 8천만원에 거래돼 최근 3년 신고가를 기..",
-      "origin": "rss"
-    },
-    {
-      "title": "도봉구 도봉동 서울가든 75.33㎡ 5억 3200만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242761",
-      "published": "Fri, 25 Dec 2026 11:50:22",
-      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 도봉동 서울가든 전용 75.33㎡ 거래가 5억 3200만원에 체결되며 해당 단지·면적 기준..",
+      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 동대문구 휘경동 휘경해모로프레스티지 전용 59.77㎡ 거래가 12억 6,800만 원에 체결돼 최근..",
       "origin": "rss"
     },
     {
@@ -321,11 +345,35 @@
       "origin": "rss"
     },
     {
-      "title": "동대문구 휘경해모로프레스티지 59.77㎡ 12억 6800만원… 최근 3년 신고가 [MAI부동산]",
+      "title": "도봉구 도봉동 서울가든 75.33㎡ 5억 3200만원… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242759",
+      "url": "https://www.mk.co.kr/news/realestate/12242761",
       "published": "Fri, 25 Dec 2026 11:50:22",
-      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 동대문구 휘경동 휘경해모로프레스티지 전용 59.77㎡ 거래가 12억 6,800만 원에 체결돼 최근..",
+      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 도봉동 서울가든 전용 75.33㎡ 거래가 5억 3200만원에 체결되며 해당 단지·면적 기준..",
+      "origin": "rss"
+    },
+    {
+      "title": "서대문구 연희동 대우푸르지오 59.584㎡ 10억 8천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12242762",
+      "published": "Fri, 25 Dec 2026 11:50:22",
+      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 서대문구 연희동 대우푸르지오 전용 59.584㎡가 10억 8천만원에 거래돼 최근 3년 신고가를 기..",
+      "origin": "rss"
+    },
+    {
+      "title": "양천구 신월동 롯데캐슬 84.966㎡ 12억 9200만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12242763",
+      "published": "Fri, 25 Dec 2026 11:50:22",
+      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 양천구 신월동 롯데캐슬 전용 84.966㎡가 12억 9,200만 원에 거래돼 최근 3년 신고가를 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "구로구 고척동 양우 59.94㎡ 5억 5500만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12242764",
+      "published": "Fri, 25 Dec 2026 11:50:22",
+      "summary": "MAI 부동산 2026년 12월 24일 국토부 실거래가 시스템에 신규 등록된 서울 구로구 고척동 양우 전용 59.94㎡가 5억 5500만원에 거래되며 최근 3년 내 신고가를 기록했..",
       "origin": "rss"
     },
     {
@@ -351,57 +399,45 @@
       "published": "Fri, 25 Dec 2026 11:33:12",
       "summary": "한 주 새 상승폭 두 배로 19주 연속 상승세 이어가 내년 입주 없어 전세 불안 우려세종 아파트 전셋값이 전국에서 가장 큰 폭으로 올랐다. 내년 세종의 민간 아파트 입주 물량이 없..",
       "origin": "rss"
-    },
-    {
-      "title": "“트리 하나 세우려면 땅값만 6억6000만원”…크리스마스에 7만명 몰리는 ‘이 동네’",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242714",
-      "published": "Fri, 25 Dec 2026 08:55:14",
-      "summary": "크리스마스를 맞아 순간 최대 7만명의 인파가 예상되는 서울 명동이 땅값과 임대료에서도 국내 최고 상권의 몸값을 이어가고 있다. 가장 비싼 땅의 내년 공시지가는 3.3㎡(평)당 6억..",
-      "origin": "rss"
-    },
-    {
-      "title": "“노후, 지방 살며 월 463만원 받는다” … 새해부터 주택연금 ‘확’ 바뀐다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12242412",
-      "published": "Fri, 25 Dec 2026 04:30:00",
-      "summary": "새해 ‘전월세 안심신탁·주택연금 연계’ 주목 ‘62세 은퇴자’ 10명 중 6명 노후 재원 부족은퇴를 앞둔 중장년층 사이에서 ‘노후 파산’에 대한 불안감이 커지고 있다. 62세에 은..",
-      "origin": "rss"
-    },
-    {
-      "title": "보금자리론 '성과급 페널티' 줄인다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242571",
-      "published": "Thu, 24 Dec 2026 17:49:12",
-      "summary": "일시적으로 성과급을 많이 받아 보금자리론 대상에서 제외되는 일이 줄어들 전망이다. 대표적 서민 정책모기지 상품인 보금자리론의 소득 산정 기간이 기존 2년에서 3년으로 늘어나기 때문..",
-      "origin": "rss"
-    },
-    {
-      "title": "첫 돌 앞둔 기획처 … 미래기금 전담조직 만든다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242569",
-      "published": "Thu, 24 Dec 2026 17:49:11",
-      "summary": "다음달 2일 출범 1주년을 맞는 기획예산처가 미래대응기금 사업비 집행을 총괄할 국장급 조직 신설을 추진한다. 나랏돈을 제대로 썼는지 따져 이듬해 예산에 반영하기 위해 실장급 재정 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "동부건설, ‘4446억원 규모’ 앰코 반도체 산업시설 증축공사 계약",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242562",
-      "published": "Thu, 24 Dec 2026 17:46:47",
-      "summary": "앰코 광주사업장서만 누적 7189억원 수주동부건설이 반도체 패키징·테스트 기업 앰코테크놀로지코리아의 광주사업장 증축공사를 추가로 따내면서 올해 광주사업장 누적 수주 규모가 7000..",
-      "origin": "rss"
-    },
-    {
-      "title": "강남·한강벨트 이어 목동도 꺾였다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12242559",
-      "published": "Thu, 24 Dec 2026 17:46:14",
-      "summary": "서울 아파트값이 4주 연속 하락했다. 강남3구(강남·서초·송파구)와 성동·용산구 등 한강벨트 지역의 하락세가 이어지는 가운데 양천·영등포구도 내림세로 돌아섰다. 24일 한국부동산원..",
-      "origin": "rss"
     }
   ],
   "youtube": [
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "서울 집값 이상합니다, 우리가 알던 흐름이 아닙니다 [윤지해 평론가 풀버전]",
+      "video_id": "GPwiUY9tc6Q",
+      "url": "https://www.youtube.com/watch?v=GPwiUY9tc6Q",
+      "thumbnail": "https://i.ytimg.com/vi/GPwiUY9tc6Q/hqdefault.jpg",
+      "published": "2026-12-27"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "2027년 서울 부동산 시장, 앞으로 미래의 집값을 결정하는 새로운 기준 한 가지!",
+      "video_id": "Hhe7EDrpcFk",
+      "url": "https://www.youtube.com/watch?v=Hhe7EDrpcFk",
+      "thumbnail": "https://i.ytimg.com/vi/Hhe7EDrpcFk/hqdefault.jpg",
+      "published": "2026-12-27"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "한국도 금리 3번 올린다? 정말 솔직하게 말씀드립니다 [빈센트 위원]",
+      "video_id": "-lGj2NGU0Hw",
+      "url": "https://www.youtube.com/watch?v=-lGj2NGU0Hw",
+      "thumbnail": "https://i.ytimg.com/vi/-lGj2NGU0Hw/hqdefault.jpg",
+      "published": "2026-12-26"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "지금 부동산 분위기 묘하다, 강남 집값 잡았더니 벌어진 일들 [고종완 원장 1부]",
+      "video_id": "xWwaE2r-F8E",
+      "url": "https://www.youtube.com/watch?v=xWwaE2r-F8E",
+      "thumbnail": "https://i.ytimg.com/vi/xWwaE2r-F8E/hqdefault.jpg",
+      "published": "2026-12-26"
+    },
     {
       "channel": "월급쟁이부자들TV",
       "focus": "실전 내집마련",
@@ -412,39 +448,57 @@
       "published": "2026-12-26"
     },
     {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "대출 6억에 금리 오르면 집 던진다? 정말 솔직하게 말씀드립니다 [김사부]",
-      "video_id": "mpQPTBS7byU",
-      "url": "https://www.youtube.com/watch?v=mpQPTBS7byU",
-      "thumbnail": "https://i.ytimg.com/vi/mpQPTBS7byU/hqdefault.jpg",
-      "published": "2026-12-25"
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "[8-3] 신축 아파트 제일 싸게 사는 방법 | 집코노미 클래스",
+      "video_id": "lwHq09b675U",
+      "url": "https://www.youtube.com/watch?v=lwHq09b675U",
+      "thumbnail": "https://i.ytimg.com/vi/lwHq09b675U/hqdefault.jpg",
+      "published": "2026-12-26"
     },
     {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "서울 집값 하락세로 돌아서나, 2027년 집값 이렇게 됩니다 [박원갑 수석전문위원 1부]",
-      "video_id": "fBpxiWE4e30",
-      "url": "https://www.youtube.com/watch?v=fBpxiWE4e30",
-      "thumbnail": "https://i.ytimg.com/vi/fBpxiWE4e30/hqdefault.jpg",
-      "published": "2026-12-25"
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "20년 기다린 노량진뉴타운 현황",
+      "video_id": "EOXzvPExC5g",
+      "url": "https://www.youtube.com/watch?v=EOXzvPExC5g",
+      "thumbnail": "https://i.ytimg.com/vi/EOXzvPExC5g/hqdefault.jpg",
+      "published": "2026-12-26"
     },
     {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "정년 65세까지 늘어나면 집값 결국 이렇게 됩니다 [손진석 기자]",
-      "video_id": "BTTYosH9nj0",
-      "url": "https://www.youtube.com/watch?v=BTTYosH9nj0",
-      "thumbnail": "https://i.ytimg.com/vi/BTTYosH9nj0/hqdefault.jpg",
-      "published": "2026-12-25"
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "9억 → 20억 반전의 4년",
+      "video_id": "VByJACexfps",
+      "url": "https://www.youtube.com/watch?v=VByJACexfps",
+      "thumbnail": "https://i.ytimg.com/vi/VByJACexfps/hqdefault.jpg",
+      "published": "2026-12-26"
     },
     {
       "channel": "땅집고",
       "focus": "조선일보 현장·임장",
-      "title": "6호선 더블 역세권에 GTX-C까지? 장위동 신축 '해링턴 플레이스 장위포레' 분양 #shorts",
-      "video_id": "LiI2yw8y8nI",
-      "url": "https://www.youtube.com/watch?v=LiI2yw8y8nI",
-      "thumbnail": "https://i.ytimg.com/vi/LiI2yw8y8nI/hqdefault.jpg",
+      "title": "\"마포 32억인데 은마가 30억?\" 급지 역전 현상, 다시 강남으로 가는 이유 #shorts",
+      "video_id": "e3qJsG7stY0",
+      "url": "https://www.youtube.com/watch?v=e3qJsG7stY0",
+      "thumbnail": "https://i.ytimg.com/vi/e3qJsG7stY0/hqdefault.jpg",
+      "published": "2026-12-26"
+    },
+    {
+      "channel": "땅집고",
+      "focus": "조선일보 현장·임장",
+      "title": "\"이 노선은 대체 왜 하는 거죠?\" 제5차 국가철도망 뜯어보니 전문가들 '충격'ㅣ땅집고 통합본",
+      "video_id": "-CNUHDw8rFg",
+      "url": "https://www.youtube.com/watch?v=-CNUHDw8rFg",
+      "thumbnail": "https://i.ytimg.com/vi/-CNUHDw8rFg/hqdefault.jpg",
+      "published": "2026-12-26"
+    },
+    {
+      "channel": "땅집고",
+      "focus": "조선일보 현장·임장",
+      "title": "5차 철도망 추가 검토 35곳, 희망고문일까? 실제 부활 사례 3가지 #국가철도망 #추가검토 #달빛철도",
+      "video_id": "vxu8MAjMfD0",
+      "url": "https://www.youtube.com/watch?v=vxu8MAjMfD0",
+      "thumbnail": "https://i.ytimg.com/vi/vxu8MAjMfD0/hqdefault.jpg",
       "published": "2026-12-25"
     },
     {
@@ -455,194 +509,139 @@
       "url": "https://www.youtube.com/watch?v=UpWHFwaHRbk",
       "thumbnail": "https://i.ytimg.com/vi/UpWHFwaHRbk/hqdefault.jpg",
       "published": "2026-12-24"
-    },
-    {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "KTX 무간지옥 확정 | 집코노미 타임즈 | 부동산뉴스 총정리",
-      "video_id": "Y1CdJM85qKo",
-      "url": "https://www.youtube.com/watch?v=Y1CdJM85qKo",
-      "thumbnail": "https://i.ytimg.com/vi/Y1CdJM85qKo/hqdefault.jpg",
-      "published": "2026-12-24"
-    },
-    {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "이런 재개발 광고, 사기입니다 | 연수원",
-      "video_id": "xC3t8G_aqSI",
-      "url": "https://www.youtube.com/watch?v=xC3t8G_aqSI",
-      "thumbnail": "https://i.ytimg.com/vi/xC3t8G_aqSI/hqdefault.jpg",
-      "published": "2026-12-24"
-    },
-    {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "하남시 10년 전 모습",
-      "video_id": "iM4BRYBV3DI",
-      "url": "https://www.youtube.com/watch?v=iM4BRYBV3DI",
-      "thumbnail": "https://i.ytimg.com/vi/iM4BRYBV3DI/hqdefault.jpg",
-      "published": "2026-12-24"
-    },
-    {
-      "channel": "땅집고",
-      "focus": "조선일보 현장·임장",
-      "title": "은마아파트 재건축 또 뒤집어졌다...찬성 통과 2주 만에 터진 '2400억 이자' 폭탄ㅣ추PD가간다",
-      "video_id": "OuKxDapPZtQ",
-      "url": "https://www.youtube.com/watch?v=OuKxDapPZtQ",
-      "thumbnail": "https://i.ytimg.com/vi/OuKxDapPZtQ/hqdefault.jpg",
-      "published": "2026-12-24"
-    },
-    {
-      "channel": "땅집고",
-      "focus": "조선일보 현장·임장",
-      "title": "3만3000가구 장위뉴타운 수혜 품은 신축 등장 '해링턴 플레이스 장위포레'ㅣ분양청문회",
-      "video_id": "yStMD1i1hN0",
-      "url": "https://www.youtube.com/watch?v=yStMD1i1hN0",
-      "thumbnail": "https://i.ytimg.com/vi/yStMD1i1hN0/hqdefault.jpg",
-      "published": "2026-12-24"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "'이런 분'들은 여기서 2~3년만 기다렸다가 내집마련하세요. 지금은 아직 할 때 아닙니다 (#구해줘월급 ep.13)",
-      "video_id": "vHwd7UP2s0A",
-      "url": "https://www.youtube.com/watch?v=vHwd7UP2s0A",
-      "thumbnail": "https://i.ytimg.com/vi/vHwd7UP2s0A/hqdefault.jpg",
-      "published": "2026-12-23"
     }
   ],
   "kei_inbox": {
-    "as_of_date": "2026-12-26",
+    "as_of_date": "2026-12-27",
     "source_label": "모닝 부동산 큐레이션 (Drive 자동 연동)",
-    "collected_at": "2026-12-26 10:02 KST",
-    "market_mood": "서울은 아파트 매매 약세와 전세 부담 확대가 함께 나타나고 있다. 세종 공공기관 이전과 서울 정비사업, 소형 주택 청약 수요의 차별화가 주요 변수로 거론됐다.",
+    "collected_at": "2026-12-27 09:58 KST",
+    "market_mood": "2027년 분양 계획의 수도권·정비사업 집중과 계획 이행 불확실성이 함께 부각됐다. 서울의 전세 매물 증가 및 매매수요는 일부 단지와 가격대에 집중되는 반면 수도권 빌라 경매와 재개발 호가 약세 등 부문별 차이가 나타났다.",
     "highlights": [
       {
-        "topic": "서울 매매 하락과 전세 상승",
-        "summary": "한국부동산원 주간 통계에서 서울 아파트 매매가격은 94주 연속 상승한 뒤 11월 다섯째 주에 0.01% 내렸다. 12월 들어 하락한 자치구가 12곳으로 늘어난 반면, 전세는 입주 물량과 매물 부족 속에 상승 압력이 이어졌다는 분석이다.",
+        "topic": "2027년 민간분양 계획 18.6만 가구",
+        "summary": "연합뉴스·부동산R114 조사에서 2027년 전국 민간아파트 분양 계획은 18만6461가구로 올해 실적보다 3.5% 적었다. 수도권이 53.5%, 정비사업이 55.8%이며 서울 계획 물량은 2만9644가구로 올해보다 51.6% 많지만, 주요 건설사의 세부 계획 누락과 일정 미정 물량 때문에 실제 분양 실적과 구분해야 한다.",
         "areas": [
           "서울특별시",
-          "강남구",
-          "서초구",
-          "송파구"
+          "경기도",
+          "인천광역시"
         ],
-        "url": "https://www.newsis.com/view/NISX20261224_0003922694"
+        "url": "https://n.news.naver.com/mnews/article/001/0016521213"
       },
       {
-        "topic": "창동역 일대 재건축 확대",
-        "summary": "창동주공18단지의 조합 설립 동의율은 23일 기준 70.22%로 집계됐다. 서울시의 23일 지구단위계획 결정에 따라 창동역 일대 주택은 약 1만4000가구에서 약 2만가구로 확대될 전망이지만, 개별 사업 물량은 인허가 과정에 따라 달라질 수 있다.",
-        "areas": [
-          "서울특별시 도봉구"
-        ],
-        "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/26/SKCARUPKGNHDFO3DTIYJA2PHMI/"
-      },
-      {
-        "topic": "대학가 소형 임대주택 수요",
-        "summary": "올해 5월 기준 국내 유학생은 28만3000명으로 전년보다 19.7% 늘었으며, 4년제 대학 등 177곳의 학위과정 유학생 기숙사 수용률은 15.9%에서 13.9%로 낮아졌다. 7월 서울 주요 대학 10곳의 원룸 등록 매물 기준 평균 월세는 보증금 1000만원 조건에서 62만5000원으로 전년 동월보다 7.7% 높았다.",
-        "areas": [
-          "서울특별시"
-        ],
-        "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/26/SUAHCSXU6RHHXBBROVTF2B4JCM/"
-      },
-      {
-        "topic": "세종 신규 전세 보증금 격차",
-        "summary": "올해 1~10월 세종시 동 지역의 동일 단지·면적 73개 유형을 비교한 결과 신규 전세보증금은 갱신보다 평균 3000만원 높았으며 전년 격차의 세 배였다. 신규 보증금 상승률 중앙값은 17.4%, 갱신은 8.9%로, 공공기관 27곳 이전을 앞두고 이주 시기와 임대주택 공급 일정의 조율이 과제로 제기된다.",
-        "areas": [
-          "세종특별자치시"
-        ],
-        "url": "https://inews24.com/view/9991830"
-      },
-      {
-        "topic": "반포 신축 실거래와 호가 차이",
-        "summary": "래미안원베일리 전용 84㎡는 2025년 8월 71억5000만원에서 올해 5월 60억원에 거래된 사례가 있으나 115㎡와 133㎡는 올해 9월 신고가를 기록했다. 25일 플랫폼의 매매 등록 건수는 1095건으로 중복 가능성이 있고, 전용 59㎡B 최저 호가 37억7500만원은 계약이 확정된 실거래가격이 아니다.",
-        "areas": [
-          "서울특별시 서초구"
-        ],
-        "url": "https://www.fnnews.com/news/202612250854392032"
-      },
-      {
-        "topic": "고용적률 노후 아파트 재건축",
-        "summary": "2027년 재건축 연한에 도달하는 서울의 1997년 준공 아파트는 279개 단지 5만4470가구이며, 용적률 300% 이상은 1만4469가구다. 고용적률 단지는 일반분양 확대가 제한될 수 있어 사업성과 분담금 문제가 제기되나 추가 용적률 완화는 확정되지 않았다.",
-        "areas": [
-          "서울특별시"
-        ],
-        "url": "https://www.newsis.com/view/NISX20261224_0003923559"
-      },
-      {
-        "topic": "전용 59㎡ 청약 경쟁률 우세",
-        "summary": "청약홈과 부동산R114 집계에서 올해 1월부터 12월 15일까지 전국 전용 59㎡의 1순위 경쟁률은 15.80대 1로 84㎡의 3.82대 1보다 높았다. 두 면적 평균 분양가의 차이가 2억3300만원으로 확대된 점과 소형 평면의 공간 활용 개선이 수요 집중의 배경으로 분석된다.",
+        "topic": "대형 건설사 분양 목표 미달",
+        "summary": "10대 건설사의 2026년 실제 민간 분양은 임대 포함 8만5344가구로 계획의 65.5%였으며 2024년부터 공급률이 연속 하락했다. 2027년 목표는 13만1427가구로 제시됐지만 올해 9월 건설공사비 지수가 전년 말보다 5.1% 상승한 점과 정비사업 금융·규제 여건 등이 계획 이행의 변수다.",
         "areas": [],
-        "url": "https://www.newsis.com/view/NISX20261224_0003923169"
+        "url": "https://n.news.naver.com/mnews/article/001/0016521215"
       },
       {
-        "topic": "공공기관 이전과 고속철도 주거 수요",
-        "summary": "제2차 공공기관 지방이전 계획은 내년 하반기부터 174개 기관 약 3만5000명의 순차 이전을 추진한다. 기사에서는 가족의 기존 직장이나 교육 여건 때문에 광명·동탄·천안아산·오송 일대의 주거 수요가 늘 가능성을 제시했으나, 실제 이전 후 수요 변화는 아직 확인되지 않았다.",
+        "topic": "경기북부 매입임대 공급 확대",
+        "summary": "LH 경기북부지역본부의 2026년 매입임대 공급 실적은 2221호로 연간 목표의 약 133%였으며 청년·신혼부부 공급은 1045호였다. 의정부 호원동 신축 매입임대 114호는 2025년 착공했으며 2027년 입주자 모집이 목표로, 현재 모집 완료 물량은 아니다.",
         "areas": [
-          "경기도 광명시",
-          "경기도 화성시",
-          "충청남도 천안시",
-          "충청남도 아산시"
+          "경기도 의정부시",
+          "경기도 하남시"
         ],
-        "url": "https://www.mt.co.kr/estate/2026/12/26/2026122414362182330"
+        "url": "https://n.news.naver.com/mnews/article/003/0014407757"
+      },
+      {
+        "topic": "서울 전세매물 증가의 지역 편중",
+        "summary": "부동산 플랫폼 아실을 활용한 보도에서 서울 아파트·오피스텔 전세 매물은 8월 1일부터 12월 22일까지 1723건 증가했으나 증가분의 98%가 상위 10개 단지에 집중됐다. 2025년 10월 19일과 비교하면 12월 22일 전체 전월세 매물은 0.8% 감소했고 전세만 6.8% 줄어 단기 매물 증가와 장기 수급 개선을 구분할 필요가 있다.",
+        "areas": [
+          "서울특별시",
+          "성동구",
+          "은평구",
+          "강동구"
+        ],
+        "url": "https://n.news.naver.com/mnews/article/025/0003575343"
+      },
+      {
+        "topic": "서울 주요 재개발 웃돈 약세",
+        "summary": "현지 중개·정비업계 취재에서는 한남3구역 일부 매도 호가의 하향 조정과 북아현2구역 웃돈의 4월 약 15억원 대비 최근 약 12억원 수준 하락이 보고됐다. 공사비와 예상 추가분담금, 주택가격 기대 및 보유 부담이 거론됐으나 이는 호가와 현장 평가 사례이며 확정 실거래나 모든 사업장의 추세를 뜻하지 않는다.",
+        "areas": [
+          "서울특별시 용산구",
+          "서울특별시 서대문구"
+        ],
+        "url": "https://n.news.naver.com/mnews/article/029/0003066302"
+      },
+      {
+        "topic": "공제회 리츠 투자 규제 논의",
+        "summary": "공제회가 출자한 리츠의 총자산을 기업집단 지정 기준에 반영한 뒤 교직원공제회의 신규 리츠 투자가 중단됐다는 업계 보도가 나왔다. 한국리츠협회는 공제회 출자 리츠 자산의 합산 제외를 건의했고 국토교통부는 업계 의견을 검토할 예정으로, 제도 변경이 확정된 것은 아니다.",
+        "areas": [],
+        "url": "https://n.news.naver.com/mnews/article/277/0005861137"
+      },
+      {
+        "topic": "수도권 빌라 경매 21년여 만에 최대",
+        "summary": "지지옥션 집계에 따르면 2026년 11월 수도권 연립·다세대주택 경매 진행 건수는 6630건으로 전년 동월보다 42.1% 증가했다. 낙찰가율은 서울 77.0%, 경기 58.5%, 인천 59.4%였으며 과거 전세보증사고 물량의 뒤늦은 경매와 반복 유찰이 진행 건수 증가 배경으로 제시됐다.",
+        "areas": [
+          "서울특별시",
+          "경기도",
+          "인천광역시"
+        ],
+        "url": "https://n.news.naver.com/mnews/article/366/0001214091"
+      },
+      {
+        "topic": "서울 15억원 이하 아파트 거래 집중",
+        "summary": "국토교통부 거래자료를 인용한 보도에 따르면 2026년 1~11월(12월 24일 신고 기준) 서울 아파트 매매 중 15억원 이하 비중은 77.7%로 전년 동기보다 4.1%포인트 증가했다. 같은 가격대 노원·도봉·강북구 거래량은 49.3% 늘었지만 서울 전체 거래는 16.2% 줄었으며, 대출 한도 차등과 실거주 요건에 따른 가격대별 차이가 분석됐다.",
+        "areas": [
+          "서울특별시 노원구",
+          "서울특별시 도봉구",
+          "서울특별시 강북구",
+          "서울특별시"
+        ],
+        "url": "https://n.news.naver.com/mnews/article/421/0009365875"
       }
     ],
     "reference_urls": [
       {
-        "title": "서울 아파트값 상승세 꺾였다…강남3구발 하락 확산",
-        "url": "https://www.newsis.com/view/NISX20261224_0003922694",
+        "title": "내년 전국 민간아파트 분양 18만6천호…올해보다 3.5% 감소",
+        "url": "https://n.news.naver.com/mnews/article/001/0016521213",
+        "source": "연합뉴스"
+      },
+      {
+        "title": "10대 건설사 올해 아파트 공급, 목표치 ⅔ 그쳐…내년도 '흐림'",
+        "url": "https://n.news.naver.com/mnews/article/001/0016521215",
+        "source": "연합뉴스"
+      },
+      {
+        "title": "청년·신혼부부 주거부담 낮춘다…경기북부 매입임대 2221호 공급",
+        "url": "https://n.news.naver.com/mnews/article/003/0014407757",
         "source": "뉴시스"
       },
       {
-        "title": "창동역 일대 재건축 속도… 1만4000가구서 2만가구로",
-        "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/26/SKCARUPKGNHDFO3DTIYJA2PHMI/",
+        "title": "전월세 늘었다…따져보니 증가분 98%가 10곳에 쏠렸다",
+        "url": "https://n.news.naver.com/mnews/article/025/0003575343",
+        "source": "중앙일보"
+      },
+      {
+        "title": "재초환 피했지만… 한남 10억·북아현 3억 ‘뚝’",
+        "url": "https://n.news.naver.com/mnews/article/029/0003066302",
+        "source": "디지털타임스"
+      },
+      {
+        "title": "총수도 없는데 '대기업 딱지'…노후자금 굴리다 날벼락 맞은 공제회들",
+        "url": "https://n.news.naver.com/mnews/article/277/0005861137",
+        "source": "아시아경제"
+      },
+      {
+        "title": "수도권 빌라 경매 21년 만에 최다… 경기·인천선 감정가 60%도 못 받아",
+        "url": "https://n.news.naver.com/mnews/article/366/0001214091",
         "source": "조선비즈"
       },
       {
-        "title": "대학가 원룸 새 수요층 된 외국인 유학생",
-        "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/26/SUAHCSXU6RHHXBBROVTF2B4JCM/",
-        "source": "조선비즈"
-      },
-      {
-        "title": "공공기관 27곳 세종행…신규·갱신 전셋값 격차 1년새 3배",
-        "url": "https://inews24.com/view/9991830",
-        "source": "아이뉴스24"
-      },
-      {
-        "title": "41억 아파트서 갈아타기 노리는 이곳",
-        "url": "https://www.fnnews.com/news/202612250854392032",
-        "source": "파이낸셜뉴스"
-      },
-      {
-        "title": "높여 지은 게 족쇄로…30년 노후 아파트 5.4만가구 난항",
-        "url": "https://www.newsis.com/view/NISX20261224_0003923559",
-        "source": "뉴시스"
-      },
-      {
-        "title": "방 3개에 드레스룸까지…59㎡ 평면 설계 경쟁 본격화",
-        "url": "https://www.newsis.com/view/NISX20261224_0003923169",
-        "source": "뉴시스"
-      },
-      {
-        "title": "세종 이사는 어렵고… 의외의 수혜지는 이곳?",
-        "url": "https://www.mt.co.kr/estate/2026/12/26/2026122414362182330",
-        "source": "머니투데이"
-      },
-      {
-        "title": "디에이치 반포124, 내달 5일 1순위 청약",
-        "url": "https://www.donga.com/news/Economy/article/all/20261225/135268357/2",
-        "source": "동아일보"
+        "title": "대출 규제에 서울 아파트 '15억 이하' 쏠림…거래 비중 80% 육박",
+        "url": "https://n.news.naver.com/mnews/article/421/0009365875",
+        "source": "뉴스1"
       }
     ],
     "keywords": [
-      "서울 아파트 매매",
-      "전세보증금",
-      "공공기관 지방이전",
-      "창동역 재건축",
-      "용적률",
-      "대학가 월세",
-      "59㎡ 청약",
-      "반포 분양"
+      "민간아파트 분양",
+      "정비사업",
+      "매입임대",
+      "전세매물",
+      "재개발",
+      "리츠",
+      "빌라 경매",
+      "주택담보대출"
     ],
-    "item_count": 17
+    "item_count": 16
   }
 }
