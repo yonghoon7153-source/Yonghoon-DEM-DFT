@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지�
 date: 2026-12-08
 updated: 2026-12-28
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
-status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ✅ 매니페스트 기계 칸 30 · 봉인 (12-16 · 0ddb3b2d…) · ▶ 0 단계 대조 잡 — S0-1 … S0-5 끝 · 회수 (12-23) · ⏸ S0-6 끝 · S0-7 앞에서 멈춤 (12-24 · 이긴 상에 구리 금속 · 올리기 줄 대기) → G0 판정
+status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ✅ 매니페스트 기계 칸 30 · 봉인 (12-16 · 0ddb3b2d…) · ▶ 0 단계 대조 잡 — S0-1 … S0-5 끝 · 회수 (12-23) · ✅ S0-6 · S0-7 · S0-8 끝 → G0 · G1 통과 (12-28) → ▶ 1 단계 줄 (kgy · 12-28)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -272,4 +272,7 @@ evidenceScope: single-source
   · ✅ **12-28 S0-8 올라옴 · G1 판정 = 통과** (`eb3dfacac` · DFT GPU 4.56 / 10 시간 · 열 잡 다 읽힘) — 기준 도펀트 둘 (Zr · Cu/I) 다 띠틈이 0.10 eV 넘게 넓어지지 않았다 → 카드대로 1 단계로 간다. 요약 `db/properties/li2s_cathode_doping_stage0_g1_2026_12_28.json` · 숫자는 `db/raw/li2s_cathode_doping_stage0_2026_12_24/g1/g1_verdict.json` 에만. 판독 도구 없이 따로 다시 세어도 같다. ⏭ 1 단계 UMA 시간 상한 (사용자 결정 · 잰 이완 시간으로) → 결과를 보기 전에 Matsuda 2024 · Landgraf 2025 를 읽는다 → 1 단계.
   · ✅ **12-28 01:56 1 단계 UMA 시간 상한 = GPU 한 장의 벽시계 72 시간** (사용자 *'상한 72시간 승인'* · `D-2026-12-28-li2s-stage1-uma-cap` active) — 배치 이완 · 경로 · 기준상 · 큰 셀 다시 셈을 다 센다 · 두 조각을 같이 돌리면 한 번만 센다 · 넘으면 목록을 줄이지 않고 멈춰서 묻는다.
     어림 (0 단계의 잰 벽시계로): 배치 33,224 개 31.0 시간 (두 조각 동시) + 공공이 있는 38 상태의 경로 2.9–7.2 + 기준상 1 쯤 = 35–39 시간 · 큰 셀 (4×4×4) 규칙이 걸리면 + 6.9–12.0.
-    ⏭ 1 단계 준비: ① 새 Li–S–M 계의 기준상 목록 (MP 키가 gabia 에 있어 사용자 한 줄이 필요하다) ② 계획 봉인 · 상한을 세는 러너 · watch (이어 돌리기 포함) ③ 껍질 셈에 부피 규칙 (`D-2026-12-24-li2s-stage0-volume-guard`) 넣기 ④ 판독 (E1–E3 · G2–G4 · 순위) 과 음성 시험 ⑤ 1 단계 등록에 '근거 논문' 칸. Matsuda 2024 · Landgraf 2025 는 아직 서랍에 없다 (`litdb/_curation/to_get_dft_2026_12_24.md` 3 · 4 번) — 1 단계 결과를 보기 전에 읽어야 한다.
+    ⏭ 1 단계 준비: ① 새 Li–S–M 계의 기준상 목록 (⏩ 12-28 정정: 12-16 봉인 때 32 계의 스냅숏을 이미 받아 두었다 — gabia 줄은 필요 없다) ② 계획 봉인 · 상한을 세는 러너 · watch (이어 돌리기 포함) ③ 껍질 셈에 부피 규칙 (`D-2026-12-24-li2s-stage0-volume-guard`) 넣기 ④ 판독 (E1–E3 · G2–G4 · 순위) 과 음성 시험 ⑤ 1 단계 등록에 '근거 논문' 칸. Matsuda 2024 · Landgraf 2025 는 아직 서랍에 없다 (`litdb/_curation/to_get_dft_2026_12_24.md` 3 · 4 번) — 1 단계 결과를 보기 전에 읽어야 한다.
+  · ✅ **12-28 1 단계 준비 끝 · 시작 줄을 드렸다** — 줄 `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` · 구동기 `tools/doping/li2s_stage1.py` (자체 시험 48/48) · 등록 카드 `db/properties/li2s_cathode_doping_stage1_prereg_2026_12_28.json` (근거 논문 · 미리 본 답 · 멈추는 조건).
+    계획 (지문 `4186b1c7757d`): 묶음 44 · 배치 33,224 · 기준상 930 (봉인된 MP 스냅숏 32 계 · 원자 18,601 · 가장 큰 상 191) · 대조 5 · 상한 72 시간. 줄 시험은 가짜 kgy 에서 끝까지 (`tools/doping/test_li2s_stage1_kgy.py` · 옛 git 으로도).
+    고칠 문장 (도구가 멈춘 뒤): `site_preference.py` · `preflight.py` · `substitute_struct.py` 의 출처 글 · `li2s_screen.py` 의 시험 문장 셋.
