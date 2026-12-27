@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 488편 · 생성 2026-12-27
+> digest 489편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -444,7 +444,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (90편)
+## 기타 (91편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -485,6 +485,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `kazyak2020_li_penetration_ceramic_se_operando_microscopy` | Li Penetration in Ceramic Solid Electrolytes: Operando Microscopy Analysis of Morphology, Propagation, and Reversibility — Kazyak et al. (Matter 2020, 2, 1025–1048) | exp (operando 광학 동영상 현미경 + 시간 동기 전압 · EIS · 사후 FIB-SEM/BSE · | 2026-11-24 | 🖼 25 |
 | `khakhar1997_radial_segregation_granular_mixtures_rotating_cylinders` | 거의 같은 크기의 비점착 강구·유리구도 연속 표면류를 거듭 통과하면 고밀도 코어를 만든다 — 경사층 MC·DEM으로 밀도 분리 플럭스를 검토하고 드럼의 반경 조성분포를 실험으로 대조한 연구: ‘무분리’의 양성 대조는 되지만 층상 믹서의 임계값은 아니다 — Khakhar · Physics of Fluids · 1997 | 비점착 이원계 밀도 분리 · 경사층 hard-sphere Monte Carlo + 3D particle dy | 2026-11-30 | 🖼 18 |
 | `kim2025_conductive_agent_se_coating_cathode` | Impact of Conductive Agents in Sulfide Electrolyte Coating on Cathode Active Materials for Composite Electrodes in All-Solid-State Batteries — Kim et al. (Battery Energy 2025) | exp (전극 제작·미세구조·전기화학 — DFT/계산 없음) | 2026-06-25 | 🖼 5 |
+| `kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map` | Cl · Br 비를 바꾼 SE 42 조성의 초음파 탄성계수 — 500 °C 열처리 가루 펠릿 (454 MPa) 의 E 는 14.8–21.6 GPa · Br 이 없으면 Cl 을 늘려도 거의 그대로고 (Li₆PS₅Cl 21.3 ↔ Li₅.₅PS₄.₅Cl₁.₅ 19.4–21.6) 할로겐이 1.6 이면 Br 이 0.1–0.5 만 | experiment (cold-pressed powder pellet compaction 454 MPa ·  | 2026-12-27 | 🖼 34 |
 | `kim2026_operando_neutron_thick_nmc811_interior_hotspot` | 후막 (≈150 µm · >6 mAh cm⁻²) NMC811–LPSCl 양극의 "가운데 반응대" — operando 중성자 투과 영상 + 사후 중성자 단층 + 단면 Raman 지도로 본 두께 방향 Li 재분포와 촉매전해질 (thiophosphate) 분해 위치 · 전류를 올리면 반응이 SE 계면 쪽으로 몰린다 — Kim  | experiment (dry-process 후막 복합양극 · operando 중성자 투과 영상 + 사후 중성 | 2026-10-13 | 🖼 13 |
 | `klingele2015_fib_sem_tomography_artifacts_transport_parameters` | 고체 체적분율이 그대로여도 복셀 전도도는 틀릴 수 있다 — 구형 다공체의 FIB-SEM 절편 간격이 만드는 가짜 방향성, 가상 촉매층에서 절편 법선 전도도 +51%, 등방 해상도로 되짚는 보정의 조건과 한계 — Klingele · Journal of Power Sources · 2015 | 3D 가상 기준 구조와 수치 절편 실험 · 이진 복셀 전도/확산/형태 계산 · 기존 PEMFC 촉매층 FIB | 2026-11-29 | 🖼 8 |
 | `lacey1954_particle_mixing_theory_index` | Lacey 혼합 지수의 원전 — 무작위 혼합의 분산 s_r² = P(1−P)/n · 완전 미혼합 s₀² = P(1−P) (표본 크기와 무관) · M = (s₀² − s²)/(s₀² − s_r²) (Kramers 식의 분산판) · 1 − M = s_m²/(s₀² − s_r²) = 혼합 상태의 "기본 식" · 확산형 혼합이면 | theory + review (powder mixing index definitions — random an | 2026-10-13 | 🖼 12 |
