@@ -1,0 +1,1563 @@
+{
+ "slug": "nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Normal vector n_pq^{αβ} on the contact surface between two material points p in the body α and q in the body β. (b) Determination of the normal vector n_pq^{αβ} using boundary neighboring points",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    546.2,
+    293.0,
+    716.4
+   ],
+   "w": 1024,
+   "h": 710,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.934,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Contact conditions: a Velocity-Signorini complementarity condition as a graph relating the normal relative velocity v_n and normal force f_n. b Coulomb friction law as a graph relating the tangential velocity v_t and friction force f_t; μ_s is the friction coefficient. The dashed lines represent linear relations extracted from the equations of dynamics",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    523.3,
+    547.9,
+    719.8
+   ],
+   "w": 1024,
+   "h": 820,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.933,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. A typical discretization of a disk into material points (a) and its background computational mesh (b)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    503.8,
+    547.9,
+    696.5
+   ],
+   "w": 2781,
+   "h": 1072,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.909,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Contact geometry between a disk and a rigid plate",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.0,
+    293.0,
+    295.5
+   ],
+   "w": 1024,
+   "h": 1003,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.956,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Compression force F normalized by particle diameter D and the effective theoretical elastic modulus E* (with E* = E/(1−ν²)) as a function of displacement d normalized by D for the diametrical compression of a circular particle using ULMPM and TLMPM with ζ = 0.030 (a), and for different values of relative spatial resolutions of ζ using TLMPM (b). Inset: Effective elastic modulus E*_o obtained for different values of ζ based on the 2D Hertz contact theory (see Eq. (17)) as a function of ζ. E*_o tends linearly to its theoretical value E* ≃ 1.25 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    54.2,
+    547.9,
+    442.9
+   ],
+   "w": 1365,
+   "h": 2160,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.934,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. A snapshot of the initial configuration of the assembly of 400 particles (a); Snapshots of the compacted assemblies with friction coefficient μ_s = 0 for packing fractions Φ = 0.84 (b), 0.91 (c) and 0.98 (d)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.0,
+    547.9,
+    511.4
+   ],
+   "w": 2086,
+   "h": 1902,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.558,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Deformed packings at the same level of deformation (ε ≃ 0.24) and packing fraction (Φ ≃ 0.90) for different values of the friction coefficient (ζ = 0.11). The Von Mises stress fields are represented in color code: from blue (min) to yellow (max)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.0,
+    547.9,
+    409.0
+   ],
+   "w": 2086,
+   "h": 1476,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.531,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Vertical stress applied by the assembly to the bottom wall, σ, normalized by the particle Young modulus E, as a function of packing fraction Φ a for different values of ζ with μ_s = 0 and b for different values of friction coefficient μ_s with ζ = 0.11",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    428.5,
+    547.9,
+    576.6
+   ],
+   "w": 2781,
+   "h": 824,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.933,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Ratio of the mean incremental particle displacement to the top wall displacement in y-direction dY_p/dY_top wall (a), and average shape change S of particles as a function of packing fraction Φ for different values of the friction coefficient μ_s. Inset: Packing fraction at the jamming point Φ_j as a function of μ_s",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    54.2,
+    293.0,
+    394.6
+   ],
+   "w": 1365,
+   "h": 1892,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.922,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Coordination number Z as a function of packing fraction Φ (a), and particle shape parameter S (b) for different values of the friction coefficient μ_s. In a, the dashed line indicates the linear dependence of Z on Φ beyond Φ_d; Inset: Excess coordination number Z − Z_j (Z_j ≤ Z ≤ Z_d), normalized by Z_d − Z_j, as a function of excess packing fraction Φ − Φ_j (Φ_j ≤ Φ ≤ φ_d), normalized by Φ_d − Φ_j, for several values of the friction coefficient μ_s. Z_d corresponds to Φ_d and Z_j to Φ_j. The solid line corresponds to a power-law fit according to Eq. (20) with η = 0.55",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.0,
+    547.9,
+    276.9
+   ],
+   "w": 2781,
+   "h": 1234,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.933,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 11,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. The excess vertical stress σ − σ_j, normalized by the particle Young's modulus E, as a function of packing fraction Φ for different values of the friction coefficient μ_s beyond the jamming point. The solid lines are the predicted behaviors beyond the jamming state by analytical models of compaction: Eq. (21) for the blue line and Eq. (29) for the red line",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    475.9,
+    547.9,
+    714.7
+   ],
+   "w": 2781,
+   "h": 1328,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.948,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 2,
+   "file": "eq_01_momentum_total_lagrangian.png",
+   "caption": "식 1 · 처음 배치에서 쓴 운동량식 (제1 Piola–Kirchhoff 응력)",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    502.1,
+    547.9,
+    520.8
+   ],
+   "w": 1365,
+   "h": 105,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.921,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 2,
+   "file": "eq_02_boundary_conditions.png",
+   "caption": "식 2 · 경계조건 (변위 · 힘)",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    591.9,
+    547.9,
+    626.6
+   ],
+   "w": 1365,
+   "h": 194,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.942,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 3,
+   "file": "eq_03_discretized_motion.png",
+   "caption": "식 3 · 노드 운동방정식",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    123.6,
+    293.0,
+    143.1
+   ],
+   "w": 1365,
+   "h": 109,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.955,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e3b",
+   "kind": "equation",
+   "label": "eq-3b",
+   "page": 3,
+   "file": "eq_03b_mass_internal_external_force.png",
+   "caption": "식 3 의 항 · 노드 질량 · 내부력 (처음 부피 V_p0) · 외력 (접촉력은 f^S 에 들어감)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    181.2,
+    547.9,
+    271.8
+   ],
+   "w": 2781,
+   "h": 504,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.961,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 3,
+   "file": "eq_04_nodal_velocity_projection.png",
+   "caption": "식 4 · 물질점 속도 → 노드 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    315.4,
+    120.2,
+    547.9,
+    155.8
+   ],
+   "w": 1292,
+   "h": 199,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.948,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 3,
+   "file": "eq_05_deformation_gradient_increment.png",
+   "caption": "식 5 · 변형 기울기의 증분",
+   "rotated_deg": 0,
+   "bbox": [
+    350.6,
+    335.3,
+    547.9,
+    358.2
+   ],
+   "w": 1097,
+   "h": 128,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.952,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 3,
+   "file": "eq_06_nodal_velocity_update.png",
+   "caption": "식 6 · 노드 속도 갱신",
+   "rotated_deg": 0,
+   "bbox": [
+    350.6,
+    530.9,
+    547.9,
+    551.2
+   ],
+   "w": 1097,
+   "h": 114,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.916,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 3,
+   "file": "eq_07_material_point_velocity.png",
+   "caption": "식 7 · 물질점 속도 갱신",
+   "rotated_deg": 0,
+   "bbox": [
+    318.4,
+    586.8,
+    547.9,
+    608.8
+   ],
+   "w": 1276,
+   "h": 123,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.944,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 3,
+   "file": "eq_08_material_point_position.png",
+   "caption": "식 8 · 물질점 위치 갱신",
+   "rotated_deg": 0,
+   "bbox": [
+    318.4,
+    619.0,
+    547.9,
+    641.0
+   ],
+   "w": 1276,
+   "h": 124,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.937,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 4,
+   "file": "eq_09_tangent_unit_vector.png",
+   "caption": "식 9 · 접선 단위 벡터",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    212.5,
+    547.9,
+    242.2
+   ],
+   "w": 1365,
+   "h": 166,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.943,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 4,
+   "file": "eq_10_velocity_signorini.png",
+   "caption": "식 10 · 상대 법선 속도가 양이면 힘 0",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    316.7,
+    547.9,
+    334.5
+   ],
+   "w": 1365,
+   "h": 100,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.955,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 4,
+   "file": "eq_11_motion_at_contact_point.png",
+   "caption": "식 11 · 접촉점 (물질점 둘) 의 운동방정식",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    397.1,
+    547.9,
+    440.3
+   ],
+   "w": 1365,
+   "h": 241,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.957,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 5,
+   "file": "eq_12_normal_force_linear.png",
+   "caption": "식 12 · 법선력과 법선 속도의 직선 관계",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.9,
+    293.0,
+    83.0
+   ],
+   "w": 1365,
+   "h": 152,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.968,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 5,
+   "file": "eq_13_tangential_force_linear.png",
+   "caption": "식 13 · 접선력과 접선 속도의 직선 관계",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    239.6,
+    293.0,
+    267.6
+   ],
+   "w": 1365,
+   "h": 156,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.971,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq-14",
+   "page": 5,
+   "file": "eq_14_contact_force_to_mesh_alpha.png",
+   "caption": "식 14 · 접촉력을 물체 α 의 격자로 되돌림",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    372.6,
+    293.0,
+    403.9
+   ],
+   "w": 1365,
+   "h": 174,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.959,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq-15",
+   "page": 5,
+   "file": "eq_15_contact_force_to_mesh_beta.png",
+   "caption": "식 15 · 접촉력을 물체 β 의 격자로 되돌림 (부호 반대)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    416.6,
+    293.0,
+    449.6
+   ],
+   "w": 1365,
+   "h": 184,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.96,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 6,
+   "file": "eq_16_relative_resolution.png",
+   "caption": "식 16 · 상대 해상도 ζ = 2Δr/D",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    448.8,
+    293.0,
+    470.0
+   ],
+   "w": 1365,
+   "h": 119,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.982,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq-17",
+   "page": 6,
+   "file": "eq_17_linear_cylinder_contact.png",
+   "caption": "식 17 · 원통 접촉의 직선식 F = (π/4)E*d",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    630.8,
+    293.0,
+    652.0
+   ],
+   "w": 1365,
+   "h": 119,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.98,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq-18",
+   "page": 9,
+   "file": "eq_18_circularity.png",
+   "caption": "식 18 · 둥근 정도 C",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    425.9,
+    547.9,
+    451.3
+   ],
+   "w": 1365,
+   "h": 142,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.976,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq-19",
+   "page": 9,
+   "file": "eq_19_shape_parameter.png",
+   "caption": "식 19 · 모양 변화 S = 1 − C",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    512.3,
+    547.9,
+    527.5
+   ],
+   "w": 1365,
+   "h": 85,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.977,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq-20",
+   "page": 10,
+   "file": "eq_20_coordination_power_law.png",
+   "caption": "식 20 · 배위수의 거듭제곱 법칙과 z0",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    481.0,
+    293.0,
+    555.5
+   ],
+   "w": 1365,
+   "h": 415,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.978,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eq-21",
+   "page": 10,
+   "file": "eq_21_porous_continuum_compaction.png",
+   "caption": "식 21 · 다공 연속체 압밀식",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    545.3,
+    547.9,
+    571.6
+   ],
+   "w": 1365,
+   "h": 147,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.964,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e22",
+   "kind": "equation",
+   "label": "eq-22",
+   "page": 10,
+   "file": "eq_22_effective_p_wave_modulus.png",
+   "caption": "식 22 · 유효 P 파 계수",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    657.9,
+    547.9,
+    683.3
+   ],
+   "w": 1365,
+   "h": 142,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.963,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq-23",
+   "page": 11,
+   "file": "eq_23_effective_young_modulus.png",
+   "caption": "식 23 · 유효 영률 (기공률의 거듭제곱)",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    55.9,
+    293.0,
+    83.8
+   ],
+   "w": 1365,
+   "h": 156,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.975,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq-24",
+   "page": 11,
+   "file": "eq_24_effective_shear_modulus.png",
+   "caption": "식 24 · 유효 전단계수",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    107.5,
+    293.0,
+    135.5
+   ],
+   "w": 1365,
+   "h": 156,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.975,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e25",
+   "kind": "equation",
+   "label": "eq-25",
+   "page": 11,
+   "file": "eq_25_stress_cumulative_strain.png",
+   "caption": "식 25 · 응력과 누적 세로 변형률",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    347.2,
+    293.0,
+    364.1
+   ],
+   "w": 1365,
+   "h": 95,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.962,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e26",
+   "kind": "equation",
+   "label": "eq-26",
+   "page": 11,
+   "file": "eq_26_particle_bulk_compression.png",
+   "caption": "식 26 · 알갱이 부피와 평균 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    55.9,
+    547.9,
+    79.6
+   ],
+   "w": 1365,
+   "h": 133,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.975,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e27",
+   "kind": "equation",
+   "label": "eq-27",
+   "page": 11,
+   "file": "eq_27_volume_strain_relation.png",
+   "caption": "식 27 · 알갱이 부피 변화 = 세로 변형률 + Φ 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    121.1,
+    547.9,
+    148.2
+   ],
+   "w": 1365,
+   "h": 152,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.969,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq-28",
+   "page": 11,
+   "file": "eq_28_particle_to_assembly_stress.png",
+   "caption": "식 28 · 알갱이 응력과 묶음 응력",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    211.7,
+    547.9,
+    227.8
+   ],
+   "w": 1365,
+   "h": 90,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.971,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq-29",
+   "page": 11,
+   "file": "eq_29_single_particle_compaction.png",
+   "caption": "식 29 · 매개변수 하나짜리 압밀식",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    265.0,
+    547.9,
+    289.6
+   ],
+   "w": 1365,
+   "h": 137,
+   "dpi": 400,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.955,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_dem_shape_volume_fixed",
+   "page": 1,
+   "file": "txt_p1_dem_shape_volume_fixed.png",
+   "caption": "DEM 은 알갱이의 모양과 부피가 안 변한다고 본다 · 대안 두 갈래",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    449.6,
+    547.9,
+    686.7
+   ],
+   "w": 1024,
+   "h": 989,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.834,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p2_explicit_cost_time_step_limit",
+   "page": 2,
+   "file": "txt_p2_explicit_cost_time_step_limit.png",
+   "caption": "양해법이 비용을 줄일 것이라는 기대 · 접촉 때문에 시간 간격을 크게 못 잡는다 · 접촉을 물질점에서 푸는 까닭 · 점착력도 셈할 수 있다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    543.6,
+    293.0,
+    717.2
+   ],
+   "w": 1024,
+   "h": 1032,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.83,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 2,
+     "bbox": [
+      47.4,
+      543.6,
+      293.0,
+      717.2
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      302.3,
+      56.7,
+      547.9,
+      130.4
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p9_jamming_point_definition",
+   "page": 9,
+   "file": "txt_p9_jamming_point_definition.png",
+   "caption": "재밍점 = 평균 변위 비가 갑자기 0.5 아래로 떨어지는 Φ",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    679.1,
+    293.0,
+    716.4
+   ],
+   "w": 1024,
+   "h": 785,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.83,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 9,
+     "bbox": [
+      47.4,
+      679.1,
+      293.0,
+      716.4
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      302.3,
+      55.9,
+      547.9,
+      206.6
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p4_why_material_point_contact",
+   "page": 4,
+   "file": "txt_p4_why_material_point_contact.png",
+   "caption": "앞선 방법은 공통 격자 마디 · 새 방법은 경계 물질점끼리 · 인공 강성 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    94.8,
+    293.0,
+    293.8
+   ],
+   "w": 1024,
+   "h": 830,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.821,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p4_boundary_points_as_discs",
+   "page": 4,
+   "file": "txt_p4_boundary_points_as_discs.png",
+   "caption": "경계 물질점 = 지름이 평균 간격인 단단한 원판 · 겹침이 계면을 정한다",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    294.7,
+    293.0,
+    518.2
+   ],
+   "w": 1024,
+   "h": 933,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.833,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p4_geometric_error_5pct_and_normal",
+   "page": 4,
+   "file": "txt_p4_geometric_error_5pct_and_normal.png",
+   "caption": "기하 오차 5 % 아래 · 이웃 경계점으로 법선",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    468.3,
+    293.0,
+    518.2
+   ],
+   "w": 1024,
+   "h": 831,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.846,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 4,
+     "bbox": [
+      47.4,
+      468.3,
+      293.0,
+      518.2
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      302.3,
+      55.9,
+      547.9,
+      204.9
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p5_iterative_solution_friction",
+   "page": 5,
+   "file": "txt_p5_iterative_solution_friction.png",
+   "caption": "반복 풀이 · 쿨롱 마찰은 한 값으로 정해지지 않는 관계",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    90.6,
+    293.0,
+    232.0
+   ],
+   "w": 1024,
+   "h": 590,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.847,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p5_setup_elastic_constants",
+   "page": 5,
+   "file": "txt_p5_setup_elastic_constants.png",
+   "caption": "2D · 4 절점 요소 · cubic spline · E 1 MPa · ν 0.45 · ρ 1000 · 중력 0",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    149.0,
+    547.9,
+    372.6
+   ],
+   "w": 1024,
+   "h": 933,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.827,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p6_single_particle_plane_stress",
+   "page": 6,
+   "file": "txt_p6_single_particle_plane_stress.png",
+   "caption": "원판 하나의 조건 · plane stress 라는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    429.3,
+    547.9,
+    454.7
+   ],
+   "w": 1024,
+   "h": 623,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.84,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 5,
+     "bbox": [
+      302.3,
+      429.3,
+      547.9,
+      454.7
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      47.4,
+      318.4,
+      293.0,
+      442.0
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p6_tl_vs_ul_time_linear",
+   "page": 6,
+   "file": "txt_p6_tl_vs_ul_time_linear.png",
+   "caption": "총 라그랑주가 갱신 라그랑주보다 약 두 배 빠르다 · F 는 d 에 직선",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    488.6,
+    293.0,
+    624.9
+   ],
+   "w": 1024,
+   "h": 569,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.845,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p6_extrapolation_to_theory",
+   "page": 6,
+   "file": "txt_p6_extrapolation_to_theory.png",
+   "caption": "ζ 에 따라 바뀌는 E*_o 를 직선으로 늘려 이론값에 다가간다",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    657.1,
+    293.0,
+    682.5
+   ],
+   "w": 1024,
+   "h": 990,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.836,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 6,
+     "bbox": [
+      47.4,
+      657.1,
+      293.0,
+      682.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      302.3,
+      469.1,
+      547.9,
+      680.8
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p7_assembly_setup_plane_strain_phi",
+   "page": 7,
+   "file": "txt_p7_assembly_setup_plane_strain_phi.png",
+   "caption": "알갱이 400 개 · 0.4 m/s · 마찰 다섯 · plane strain · ζ 0.13 · Φ = V_s/V 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    552.1,
+    293.0,
+    714.7
+   ],
+   "w": 1024,
+   "h": 1523,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.837,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 7,
+     "bbox": [
+      47.4,
+      552.1,
+      293.0,
+      714.7
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      302.3,
+      526.7,
+      547.9,
+      715.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      47.4,
+      591.9,
+      293.0,
+      605.4
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p8_resolution_choice",
+   "page": 8,
+   "file": "txt_p8_resolution_choice.png",
+   "caption": "ζ 0.10 과 0.11 이 비슷해 0.11 을 골랐다 · σ 는 바닥 벽",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    693.5,
+    293.0,
+    717.2
+   ],
+   "w": 1024,
+   "h": 571,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.838,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 8,
+     "bbox": [
+      47.4,
+      693.5,
+      293.0,
+      717.2
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      302.3,
+      592.7,
+      547.9,
+      705.4
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p9_oscillation_as_rearrangement",
+   "page": 9,
+   "file": "txt_p9_oscillation_as_rearrangement.png",
+   "caption": "진동을 재배열로 읽음 · 계 전체의 뚜렷한 진동수",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    207.5,
+    547.9,
+    369.2
+   ],
+   "w": 1024,
+   "h": 675,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.835,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p10_transition_phi_d",
+   "page": 10,
+   "file": "txt_p10_transition_phi_d.png",
+   "caption": "Φ_d 위에서는 새 접촉이 모양 변화에서 온다",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    338.7,
+    547.9,
+    502.1
+   ],
+   "w": 1024,
+   "h": 682,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.833,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p11_fit_c1_fe_fg",
+   "page": 11,
+   "file": "txt_p11_fit_c1_fe_fg.png",
+   "caption": "p_c · 맞춘 값 c1 ≈1.2 MPa · f_E ≈2 · f_G ≈1",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    140.6,
+    293.0,
+    265.9
+   ],
+   "w": 1024,
+   "h": 523,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.844,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p11_fit_c2_two_models_resolution",
+   "page": 11,
+   "file": "txt_p11_fit_c2_two_models_resolution.png",
+   "caption": "c2 ≈0.75 · 두 식의 비교 · 실험에 쓴 것은 첫째 식 · 응력이 커지면 해상도도 올려야 한다",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    294.7,
+    547.9,
+    444.6
+   ],
+   "w": 1024,
+   "h": 888,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.836,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "stitched": [
+    {
+     "page": 11,
+     "bbox": [
+      302.3,
+      294.7,
+      547.9,
+      444.6
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      47.4,
+      55.9,
+      293.0,
+      118.5
+     ]
+    }
+   ],
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p12_performance_not_considered",
+   "page": 12,
+   "file": "txt_p12_performance_not_considered.png",
+   "caption": "소성 · 끊어짐도 넣을 수 있다는 말 · 성능은 다루지 않았다",
+   "rotated_deg": 0,
+   "bbox": [
+    47.4,
+    167.7,
+    293.0,
+    481.0
+   ],
+   "w": 1024,
+   "h": 1307,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.836,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p12_partial_validation_3d_low_cost",
+   "page": 12,
+   "file": "txt_p12_partial_validation_3d_low_cost.png",
+   "caption": "부분 검증 · 낮은 비용 · 3D 로 넓히기는 쉽다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    302.3,
+    130.4,
+    547.9,
+    231.2
+   ],
+   "w": 1024,
+   "h": 421,
+   "dpi": 300,
+   "src": "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf",
+   "blank": 0.831,
+   "manual_crop": "크롭 도구가 이 PDF 에서 끝나지 않아 (알갱이 그림의 벡터가 수십만 개) PyMuPDF 로 직접 잘랐다",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 캡션 끝 줄 · 축 · 패널 · 식 번호가 다 들어 있는지 확인 (2026-12-27)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": []
+}

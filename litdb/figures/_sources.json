@@ -6801,5 +6801,12 @@
    "25._Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf",
    "25._Sup1_Accelerated_Li_Penetration_and_Crack_Propagation_Due_to_Mechanical_Degradation_of_Sulfide-Based_Solid_Electrolyte.pdf"
   ]
+ },
+ "nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction": {
+  "figures": 60,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "26._Explicit_total_Lagrangian_material_point_method_with_implicit_frictional-contact_model_for_soft_granular_materials.pdf"
+  ]
  }
 }

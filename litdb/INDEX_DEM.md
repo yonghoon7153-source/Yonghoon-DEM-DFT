@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 489편 · 생성 2026-12-27
+> digest 490편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -41,7 +41,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | 체 분급한 Li₆PS₅Cl (Ampcera 0.5–150 µm → <20 · 20–50 · 50–150 µm) 의 입도 등급이 순수 SE 이온 전도 · 복합양극 유효 이온 전도 · 전도도 기반 tortuosity · Li 금속 반쪽셀에 미치는 영향 — 임피던스 연구 — Yadav · Davoisne · Morcrette  | experiment (체 분급 LPSCl · SS 차단전극 EIS · Li\|SE\|복합양극\|SE\|Li 대칭셀  | 2026-10-30 | 🖼 6 |
 | `yano2026_se_psd_width_ionic_tortuosity_dem` | Li₆PS₅Cl 입도 분포 폭이 복합양극 이온 경로 tortuosity 에 미치는 영향 — 원 분말 (넓은 PSD) ↔ 습식 볼밀 분말 (좁은 PSD) 혼합 4 조성 · 차단전극 EIS + EDEM-EEPA DEM + A∗ 최단 경로 (입자 수 보정 τ∗) — Yano · Hofer · Ohsaki (교신) · … · K | experiment + DEM (EDEM 2024.1 EEPA · A* shortest-path τ_geo  | 2026-10-30 | 🖼 17 |
 
-## MPM · 연속체 (32편)
+## MPM · 연속체 (33편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `nairn2020_mpm_contact_logistic_regression_normal_separation_xpic` | MPM 접촉의 법선과 틈을 격자가 아니라 물질점 구름에서 정하는 법 (로지스틱 회귀) — 틈 1.5 칸을 닫는 평평한 블록에서 닿는 때가 이론과 0.01 칸 안에서 맞는다 (속도만 보면 0.9–1.4 칸 이르다) · 떨어짐 판정은 규칙만 있고 떼는 계산은 없다 — ⚠ 2D · 탄성 · 격자에 나란한 면 하나 · 압력을 빼 | MPM method (multimaterial MPM contact · normal and separatio | 2026-12-27 | 🖼 84 |
 | `nam2026_dpe_microstructure_review` | Nam 2026 (Materials Horizons REVIEW, 13, 3149-3177) — 건식전극(DPE) 미세구조 엔지니어링 리뷰 ★ 우리 DEM+MPM 프로젝트의 FRAMEWORK/POSITIONING 논문 | DEM | 2026-07-28 | — |
 | `nezamabadi2022_mpm_cd_plastic_particle_compaction` | 입자마다 자기 배경격자를 둔 암시적 MPM + Contact Dynamics 로 소성 원판 300 개 압축 — 재밍 뒤 다공 연속체 압밀식 · Z−Zc ∝ √(Φ−Φc) ★★ 단일 속도장 MPM 에 없는 입자 간 접촉의 선례 (후보 A′) — Nezamabadi (Comput. Part. Mech. 2022) | MPM+CD (2D implicit MPM · multi-mesh contact dynamics · elas | 2026-11-09 | 🖼 11 |
+| `nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction` | MPM 알갱이의 접촉을 격자가 아니라 겉면 물질점끼리 거는 법 (알갱이마다 처음 배치의 격자 · 양해법 총 라그랑주 + 암시적 접촉 동역학) — 우리 MPM 에 입자끼리의 접촉을 넣는 뼈대로 쓸 수 있다 · 그러나 보인 것은 2D 탄성 원판 400 개를 누르는 것뿐이고, 접촉 강성의 "이론값" 은 2D 탄성의 해 (로그) | MPM method (explicit total Lagrangian MPM + implicit frictio | 2026-12-27 | 🖼 60 |
 | `nguyen2017_mpm_bpm_deformable_particle_compaction` | 변형 입자 압밀을 두 방식으로 — 암시적 MPM+CD (탄성 연속체 입자) vs BPM (강체 1차입자 응집체 · 소성) · 2D 300 입자 · 마찰 0/0.5 · Z−Z0 ∝ (Φ−Φ0)^0.5 ★ Nezamabadi 2022 의 전신 — Nguyen (EPJ Web Conf. 2017) | MPM+CD vs BPM (2D; implicit MPM + contact dynamics vs bonded | 2026-11-09 | 🖼 6 |
 | `pycompact2025_dem_mpfem_workflow` | PyCompact — LIGGGHTS DEM → MPFEM(OpenRadioss) 분말압축 오픈소스 워크플로 ★★ 우리 DEM→MPM scaffold 인계의 독립 선례 (인계 시점은 정반대) — Mohammadhosseinzadeh (SoftwareX 2026) | DEM+MPFEM (workflow/software) | 2026-08-25 | 🖼 37 |
 | `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` | 2D MPM 물질점마다 3 주기 DEM 셀 (구 · 응집 결합) 을 하나씩 달아 응력을 '계산으로 균질화' (CHCL) 하는 이중 척도 MPM×DEM — 두 척도 모두 관성 (동적) 을 남기고, Δt^MPM = Σδt · δt ≤ Δt^MPM/Q_n · Δt^MPM = Q_h d_min/\|ḣ_p\|_sup 의 시간 걸음 맞 | MPM×DEM (hierarchical double-scale · FE²-type · 2D explicit  | 2026-12-18 | 🖼 27 |
