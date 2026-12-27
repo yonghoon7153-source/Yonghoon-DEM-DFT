@@ -1,12 +1,12 @@
 # 접촉역학과 소성
 
-전극 미세구조 · 공정 · 장 `dem-contact` · 논문 86편 · 읽기 카드 86편
+전극 미세구조 · 공정 · 장 `dem-contact` · 논문 104편 · 읽기 카드 102편
 
 > 탄소성 접촉 모형, 점착, 분말 치밀화 이론.
 
 ## 장 서문 — 고밀도 압밀에서 독립 접촉 가정이 깨진다
 
-*읽기 카드 86편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 86편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 고압 냉간 압밀을 이산요소법(DEM)으로 풀 때 물어야 할 것은 네 가지다. 접촉 하나의 소성, 이웃 접촉의 간섭, 강성 연화, 점착을 각각 어떻게 넣을지가 이 장의 질문이다. [근거: Kogut · Etsion 2002 (`kogutetsion2002_ep_sphere_rigid_flat`); Harthong et al. 2009 (`harthong2009_high_density_compaction_dem_voronoi_contact_law`); Paulick et al. 2015 (`paulick2015_elastic_particle_properties_dem_review`); Johnson · Kendall · Roberts 1971 (`johnson1971_jkr_surface_energy_contact_elastic_solids`)]
 
@@ -72,7 +72,7 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 4. Johnson · Kendall · Roberts 1971 (`johnson1971_jkr_surface_energy_contact_elastic_solids`) — 이 장의 점착 모델과 측정이 모두 기대는 떼는 힘과 접착일 규약의 원전이다.
 5. So et al. 2021 (`so2021_dem_mold_pressure_assb_coldpress`) — 황화물 전해질 전극 압밀을 접촉 소성 DEM으로 푼 사례로 우리 계와 가장 가깝다.
 
-## 이 장의 논문 (86편)
+## 이 장의 논문 (104편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -89,16 +89,21 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `walton1993_chute_flow_hysteretic_normal_3d_tangential_contact_dem` | O. R. Walton 1993 | Numerical simulation of inclined chute flows of monodisperse inelastic frictional spheres | Walton–Braun 이력 접촉을 3D 구로 넓힌 DEM에서 17° 경사면의 깊은 흐름은 접촉 강성에 따라 속도와 전단층이 달라졌다. |
 | `storakers1997_similarity_inelastic_contact` | Storåkers et al. 1997 | Similarity analysis of inelastic contact | 동차함수 재료의 비탄성 접촉은 평면 펀치 해와 누적 중첩으로 풀리고, 면적 인자 c²는 결합지수 1/m+1/n 하나로 정해진다. |
 | `thorntonning1998_adhesive_elastoplastic_contact` | Thornton · Ning 1998 | A theoretical model for the stick/bounce behaviour of adhesive, elastic-plastic spheres | Hertz 재하, p_y 항복, 선형 소성, 큰 반경 제하의 네 단계 법칙과 JKR 점착으로 반발계수의 분석해를 얻었다. |
+| `storakers1999_viscoplastic_compaction_composite_powders_constraint_factor` | Storåkers et al. 1999 | The viscoplastic compaction of composite powders | 접촉마다 힘이 같다고 놓으면 섞은 분말의 응력은 무른 분말만일 때의 K배가 되며, 하중 몫은 결과가 아니라 전제다. |
 | `vuquoc1999_elastoplastic_normal_contact_force_displacement_model` | Vu-Quoc · Zhang 1999 | An elastoplastic contact force–displacement model in the normal direction: displacement–driven version | 접촉 반지름에 소성분을 더하고 곡률을 고친 법선 접촉 법칙은 FEA 힘을 0.3 % 안에서 다시 내고, Thornton (1997) 법칙은 절반만 낸다. |
 | `bouvard2000_hard_soft_powder_densification` | Bouvard 2000 | Densification behaviour of mixtures of hard and soft powders under pressure | 연상 항복응력과 압력의 크기에 따라 경입자가 압밀을 돕기도 하고, percolating 골격을 이뤄 막기도 한다. |
 | `mesarovicfleck2000_dissimilar_elastoplastic_indentation` | Mesarovic · Fleck 2000 | Frictionless indentation of dissimilar elastic–plastic spheres | 평균 접촉압은 1.1 σ_y에서 항복을 시작해 경도 plateau까지 오르고, 큰 접촉에서는 다시 떨어진다. |
 | `nase2001_granular_bond_collision_number_wet_cohesion` | Nase · Vargas · Abatan · McCarthy 2001 | Discrete characterization tools for cohesive granular material | 정지 더미와 호퍼는 Bo_g ≈ 1에서 급변하지만, 회전 드럼은 Bo_g가 아니라 충돌 수 Co로 보아야 전이가 드러난다. |
 | `silbert2001_chute_flow_bagnold_spring_dashpot_hertz_dem` | Silbert et al. 2001 | Granular flow down an inclined plane: Bagnold scaling and rheology | 경사면 중력 흐름은 깊이에 무관한 일정 밀도와 Bagnold 척도를 보이고, 밀도는 접촉 매개변수에 둔감하나 속도는 민감하다. |
 | `kogutetsion2002_ep_sphere_rigid_flat` | Kogut · Etsion 2002 | Elastic-Plastic Contact Analysis of a Sphere and a Rigid Flat | 강체 평판에 눌린 탄소성 구의 하중, 면적, 평균압은 두 구간 멱법칙을 따르고 ω/ω_c=110에서 완전소성에 든다. |
+| `martin2003_unloading_powder_compacts_springback_tensile_strength_dem` | Martin 2003 | Unloading of powder compacts and their resulting tensile strength | 완전 소성으로 눌리고 탄성으로 되돌아오는 접촉식만으로 압분체의 되돌아옴, 접촉 손실, 뺀 뒤 강도를 셈했다. |
 | `martinbouvard2003_dem_composite_cold_compaction` | Martin · Bouvard 2003 | Study of the cold compaction of composite powders by the discrete element method | 연질과 경질 구의 혼합 분말을 DEM으로 압밀해, 경질 입자가 압밀을 저지하는 두 메커니즘을 정량적으로 나누었다. |
 | `begat2004_cohesive_adhesive_balance_afm_colloid_probe` | Begat · Morton · Staniforth · Price 2004 | The Cohesive-Adhesive Balances in Dry Powder Inhaler Formulations I: Direct Quantification by Atomic Force Microscopy | AFM 콜로이드 탐침 하나로 자기 물질과 상대 물질 결정면의 떼는 힘 비를 재면 접촉 기하를 지우고 응집과 접착의 균형을 정량할 수 있다. |
+| `martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem` | Martin 2004 | Elasticity, fracture and yielding of cold compacted metal powders | 완전 소성으로 눌린 구 압밀체의 빼기 시작 강성은 입자 영률과 누른 변형이 정하고, 뺀 뒤 강도는 누른 압력과 부착 매개변수로 묶인다. |
 | `jacksongreen2005_fem_elastoplastic_hemispherical_contact` | Jackson · Green 2005 | A Finite Element Study of Elasto-Plastic Hemispherical Contact Against a Rigid Flat | 탄성-완전소성 반구를 강체평판에 누르면 평균 접촉압 한계가 a/R 값에 따라 2.84σ_y에서 σ_y까지 내려간다. |
+| `procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density` | Procopio · Zavaliangos 2005 | Simulation of multi-axial compaction of granular media from loose to high relative densities | 원판마다 유한요소로 풀면 이웃 접촉의 영향을 뺀 이산요소법(DEM)보다 낮은 응력으로 같은 상대밀도에 이른다. |
 | `morenoatanasio2007_contact_stiffness_surface_energy_fluidization_cohesive_dem` | Moreno-Atanasio et al. 2007 | Computer simulation of the effect of contact stiffness and adhesion on the fluidization behaviour of powders | 점착이 클수록 접촉 강성 선택이 유동화 결과를 바꾸며, 표면 에너지 3.7 mJ/m²에서 강성 50 N/m인 계는 끝내 유동화되지 않았다. |
+| `chen2008_fluidization_dry_coated_group_c_powders_adhesion_sac_model` | Chen et al. 2008 | Fluidization of coated group C powders | (카드 없음) |
 | `chung2008_dem_parameters_bulk_behaviour_confined_compression` | Chung · Ooi 2008 | Influence of Discrete Element Model Parameters on Bulk Behavior of a Granular Solid under Confined Compression | 구속 압축 DEM에서 입자 강성은 벌크 강성을 직접 정하고, 구는 초기 충전에 민감하며, 입자 간 마찰은 옥수수에서만 벽 하중을 바꾼다. |
 | `luding2008_cohesive_frictional_contact_models` | Luding 2008 | Cohesive, frictional powders: contact models for tension | 점착 탄소성 이력 선형 스프링 하나로 압밀, 응력완화, 인장·압축 강도시험까지 재현하고, 인장강도는 점착 강성 k_c가 정한다. |
 | `harthong2009_high_density_compaction_dem_voronoi_contact_law` | Harthong et al. 2009 | Modeling of high-density compaction of granular materials by the Discrete Element Method | 단순 입방 격자 유한요소 계산에 맞춘 국소 상대밀도 강성 항을 넣으면 DEM이 무작위 packing 압밀을 상대밀도 0.95 근처까지 재현한다. |
@@ -106,6 +111,7 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `ai2011_rolling_resistance_contact_models_dem` | Ai et al. 2011 | Assessment of rolling resistance models in discrete element simulations | 방향 일정 토크 모델은 멈춘 뒤 토크가 진동하고 점성 모델은 정적 토크가 없어, 2D 시험과 모래더미에서 탄소성 스프링–대시포트 모델만 안정했다. |
 | `jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm` | Jallo et al. 2011 | Prediction of Inter-particle Adhesion Force from Surface Energy and Surface Roughness | 돌기 접촉으로 예측한 분리력은 실리카 코팅 전분에서 실측값에 가까웠지만 알루미늄에서는 입경에 따라 실측값과 수 배 차이가 나기도 했다. |
 | `gonzalez2012_nonlocal_contact_confined_granular` | Gonzalez · Cuitiño 2012 | A nonlocal contact formulation for confined granular systems | 다른 접촉력이 만드는 원거리 변형을 접근량에 더한 무보정 탄성 법칙은 구속된 입상계에서 Hertz보다 큰 하중과 이른 2차 접촉을 예측한다. |
+| `harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem` | Harthong et al. 2012 | Contact impingement in packings of elastic–plastic spheres, application to powder compaction | 접촉이 독립이라고 둔 이산요소법(DEM)은 평균 벽 응력을 맞혀도 접촉 하나의 힘은 맞히지 못하며, 이웃 접촉의 간섭은 상대밀도 0.7 부근부터 나타난다. |
 | `wensrich2012_rolling_friction_shape_contact_eccentricity_dem` | Wensrich · Katterfeld 2012 | Rolling friction as a technique for modelling particle shape in DEM | 같은 등가 구름마찰을 준 구는 겹친 구 묶음보다 안식각이 최대 10° 높아, 모양에서 추정한 값의 절반쯤만 필요하다. |
 | `morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis` | Morrissey 2013 | Discrete Element Modelling of Iron Ore Pellets to Include the Effects of Moisture and Fines | 하중과 제하 강성의 비로 소성 겹침을 남기고 그 크기에 비례해 접착을 키운 EEPA가 철광석 미분의 유동 함수를 함수율마다 Δγ 하나로 맞춘다. |
 | `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` | SAKUDA et al. 2013 | Evaluation of elastic modulus of Li₂S–P₂S₅ glassy solid electrolyte by ultrasonic sound velocity measurement and compression test | Li₂S–P₂S₅ 유리를 360 MPa로 눌러 만든 펠릿의 초음파 영률은 상온 가압 시 14–17 GPa, 열간 가압 시 18–25 GPa였다. |
@@ -120,17 +126,21 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `paulick2015_elastic_particle_properties_dem_review` | Paulick et al. 2015 | Review on the influence of elastic particle properties on DEM simulation results | 강성을 낮춰도 희박계 결과는 거의 그대로지만, 조밀계에서는 벌크계수와 접촉력 분포가 달라진다 |
 | `paulick2015_particle_contact_stiffness_two_particle_method` | Paulick et al. 2015 | A new method for the determination of particle contact stiffness | 같은 힘에서 두 알 변위와 한 알 변위의 차로 잰 유리 구슬 접촉강성은 낮은 힘에서 한 알 강성보다 낮고 80 N에서 높았다. |
 | `vanlew2015_modifying_youngs_modulus_distribution` | Van Lew et al. 2015 | Modifying Young's modulus in DEM simulations based on distributions of experimental measurements | 단일 pebble 압쇄로 잰 입자별 E는 벌크값보다 낮고, 이를 넣은 DEM packing은 더 무르다. |
+| `baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet` | Baranowski et al. 2016 | Multi-Scale Mechanical Behavior of the Li₃PS₄ Solid-Phase Electrolyte | 냉간 가압 β-Li₃PS₄ 펠릿의 영률은 상대밀도와 함께 늘지만, 인용되는 소성비 0.70은 원문에 인쇄돼 있지 않다. |
 | `devasconcelos2016_grid_indentation_nmc532_cbpvdf_composite_electrode` | Vasconcelos et al. 2016 | Grid indentation analysis of mechanical properties of composite electrodes in Li-ion batteries | 격자 압입 분해로 얻은 입자 탄성률은 단일 입자 압입 값과 맞지만, 연한 기지 값은 2–3배 크게 나온다. |
 | `coetzee2017_dem_calibration_review` | Coetzee 2017 | Review: Calibration of the discrete element method | DEM 파라미터는 벌크 역보정으로 정하는 일이 가장 흔하다. 다만 해가 유일하지 않아 여러 실험과 별도 검증이 필요하다. |
 | `haervig2017_jkr_adhesion_rolling_reduced_stiffness_dem` | Hærvig et al. 2017 | On the adhesive JKR contact and rolling models for reduced particle stiffness discrete element simulations | 영률을 낮출 때 표면 에너지를 γ_mod = γ(E_mod/E)^{2/5}로 함께 줄이면 분리 에너지가 같아 충돌의 붙음과 되튐이 그대로다. |
 | `huang2017_mpfem_2d_binary_al_sic_hard_soft_compaction` | Huang et al. 2017 | Multi-particle FEM simulation of 2D compaction on binary Al/SiC composite powders | 무른 Al과 단단한 SiC 혼합의 2D 압축에서 하중은 맞닿은 SiC 사슬로 전달되고, 정렬 packing에서는 마찰이 거의 무관하다. |
 | `mcgrogan2017_compliant_brittle_li2s_p2s5_glass_nanoindentation` | McGrogan et al. 2017 | Compliant Yet Brittle Mechanical Behavior of Li₂S–P₂S₅ Lithium‐Ion‐Conducting Solid Electrolyte | 광유 속 압입으로 잰 70Li₂S–30P₂S₅ 유리는 E 18.5 GPa로 무르지만 K_Ic 0.23 MPa·m^½로 취성이다. |
+| `thornton2017_elastic_plastic_normal_contact_models_adhesion_restitution` | Thornton et al. 2017 | On elastic-plastic normal contact force models, with and without adhesion | 완전 소성 구의 접촉식이라면 제하 강성이 최대 겹침의 제곱근을 따르고, 겹침이 0이 되기 전에 접촉이 떨어져야 한다. |
 | `devasconcelos2019_insitu_nanoindentation_nmc532_liquid_electrolyte` | de Vasconcelos et al. 2019 | In-Situ Nanoindentation Measurement of Local Mechanical Behavior of a Li-Ion Battery Cathode in Liquid Electrolyte | 액체 전해질에 담가도 NMC532의 탄성률과 경도는 그대로였고, 응집체의 압입 인성만 올랐으며 고분자 기지는 크게 물러졌다. |
+| `gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction` | Gonzalez 2019 | Generalized loading-unloading contact laws for elasto-plastic spheres with bonding strength | 결합 항에 정칙화 배수를 곱해 뺄 때의 힘 끊김을 없앤 탄소성 구 접촉식을 내고, 이를 구 6512개의 다이 다짐에 적용했다. |
 | `roessler2019_dem_cohesive_aor_cylinder_lift_calibration` | Roessler · Katterfeld 2019 | DEM parameter calibration of cohesive bulk materials using a simple angle of repose test | 점착 분말에는 안식각 대신 원통 인양 중 기둥의 상 전이와 굽힘 윤곽이 재현성 있는 보정 기준이 된다. |
 | `vu2019_soft_grain_compression_beyond_jamming_dic` | Vu · Barés 2019 | Soft-grain compression: Beyond the jamming point | 입자 안 변형장 통계는 재밍점과 함께 재료마다 자리가 다른 두 번째 교차를 드러낸다고 원문은 결론 짓는다. |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | Zhou et al. 2019 | Particulate Scale Multiparticle Finite Element Method Modeling on the 2D Compaction and Release of Copper Powder | 2D MPFEM으로 구리 원판의 다이 압축과 0 MPa까지의 탈압을 풀었고, 잔류 응력이 남으며 결합재 없는 압분체 아래쪽이 갈라졌다. |
 | `cantor2020_compaction_model_highly_deformable_particles` | Cantor et al. 2020 | Compaction Model for Highly Deformable Particle Assemblies | 초탄성 원판 1500개의 등방 압축에서 단일 입자 상자 법칙과 배위수 법칙을 곱해 압밀 식을 세웠다 |
 | `cardenasbarrantes2020_rigid_deformable_mixture_compaction_nscd` | Cárdenas-Barrantes et al. 2020 | Compaction of mixtures of rigid and highly deformable particles: A micromechanical model | 2D 강체-초탄성 원판 혼합물의 압밀은 단일 입자 상자 응답과 배위수 법칙으로 기술되고, 거시 적합량은 φmax(κ) 하나다. |
+| `kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity` | Kodama et al. 2020 | In situ X-ray computational tomography measurement of single particle behavior of sulfide solid electrolyte under high-pressure compression | 약 100 MPa까지 누른 가루층에서 보이는 변화는 입자의 납작해짐보다 접촉 넓이 증가와 입자 안 빈틈의 닫힘이다. |
 | `shenouda2020_dem_metal_powder_am_liggghts_tutorial` | Shenouda & Hoff 2020 | Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC | LIGGGHTS-PUBLIC 입문 튜토리얼이다. Hertz와 SJKR 접촉으로 점착이 커질수록 금속 AM 분말의 안식각이 오르고 유량이 떨어짐을 보였다. |
 | `bares2021_soft_rigid_mix_experiment_dic_proceedings` | Barés et al. 2021 | Highly strained mixtures of bidimensional soft and rigid grains: an experimental approach from the local scale | 실리콘과 PVC 원기둥 혼합을 2D로 눌러 DIC로 재니 변형은 무른 입자에 몰리고 접촉 길이는 φ에 선형으로 늘었다. |
 | `cardenasbarrantes2021_soft_pentagons_compaction_micromechanics_nscd` | Cárdenas-Barrantes et al. 2021 | Micromechanical description of the compaction of soft pentagon assemblies | 2D 무른 오각형과 원판의 압밀은 거시적으로 비슷하고, 차이는 마찰에 따른 재배열과 도달 밀도에서 나오며 압밀 식은 다각형으로 넓혀진다. |
@@ -140,9 +150,11 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `giannis2021_stress_based_multicontact_dem` | Giannis et al. 2021 | Stress based multi-contact model for discrete-element simulations | 응력 trace 보정항으로 접촉을 서로 묶어, 고전 DEM이 놓친 고변형 강화를 보정 계수 β 하나로 회복했다. |
 | `papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation` | Papakyriakou et al. 2021 | Mechanical behavior of inorganic lithium-conducting solid electrolytes | 글러브박스 안 온도 가변 나노압입에서 황화물은 산화물보다 무르고, 모든 고체전해질이 작은 점탄성 손실과 전위 지배 크리프를 보였다. |
 | `so2021_dem_mold_pressure_assb_coldpress` | So et al. 2021 | Effect of mold pressure on compaction and ion conductivity of all-solid-state batteries revealed by the discrete element method | 접촉 소성을 넣은 3D DEM이 압밀을 재현했고, 응집체 SE의 이온전도는 φ_SE^crit = 0.13의 percolation식을 따른다. |
+| `athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation` | Athanasiou et al. 2022 | Rate-dependent deformation of amorphous sulfide glass electrolytes for solid-state batteries | 용융 급랭 황화물 유리는 하중 유지 중에 흘러 과응력 점소성 법칙으로 기술되지만, 맞춘 상수는 유지 곡선 하나에 맞춘 한 해다. |
 | `cardenasbarrantes2022_soft_hard_grains_compaction_experiment_dic` | Cárdenas-Barrantes et al. 2022 | Experimental validation of a micromechanically based compaction law for mixtures of soft and hard grains | 실리콘과 PVC 원기둥 혼합을 일축으로 누르며 입자 내부 변형을 DIC로 재어, 일축 압밀 식과 국소-전역 선형 관계를 보였다. |
 | `cardenasbarrantes2022_soft_spheres_3d_compaction_nscd` | Cárdenas-Barrantes et al. 2022 | Three-dimensional compaction of soft granular packings | 입자별 유한요소로 탄성 구를 3D 압밀하면 Hertz DEM은 jammed 근처에서만 맞고, 압밀 식의 꼴은 2D와 다르다. |
 | `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` | D'Amore et al. 2022 | From symmetry breaking in the bulk to phase transitions at the surface: a quantum-mechanical exploration of Li₆PS₅Cl argyrodite superionic conductor | 입방 Li₆PS₅Cl은 준안정하고, 화학량론 표면은 한쪽에 Li₂S와 LiCl이 드러나며 두 면 평균 표면 에너지는 0.29–0.34 J/m²다. |
+| `dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces` | Dixit et al. 2022 | Differences in the Interfacial Mechanical Properties of Thiophosphate and Argyrodite Solid Electrolytes and Their Composites | (카드 없음) |
 | `li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading` | Li et al. 2022 | A Study of Compaction Densification Behavior of Composite Particles by Multiparticle Finite Element Method | 3D MPFEM에서 하중은 단단한 구에 모이고, 눌린 무른 구는 오목해져 공극을 덜 채우며, 탈압 뒤 잔류 응력은 모서리와 접점에 남는다. |
 | `so2022_dem_contact_model_assb_compaction_sintering` | So et al. 2022 | Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes | Maxwell 모델에서 유도한 평형 overlap 변화율 식에 항복, 융착, 면적·스프링 보정을 묶어 LPS 압밀을 Sakuda 실험에 맞췄다. |
 | `stallard2022_nmc811_single_crystal_shear_strength_lithiation` | Stallard et al. 2022 | Effect of Lithiation upon the Shear Strength of NMC811 Single Crystals | 단결정 NMC811의 기저면 전단강도는 완전 리튬화 상태의 86 ± 12 MPa에서 탈리튬화 뒤 39 ± 5 MPa로 준다. |
@@ -152,9 +164,14 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface` | Audry et al. 2024 | The mesoscale mechanics of compacted ductile powders under shear and tensile loads | 납 입자를 하나씩 유한요소로 눌렀다 빼고 다시 걸면, 인장과 큰 전단의 한계는 접촉 분리가 정하고 그 크기는 가정한 부착 에너지가 좌우한다. |
 | `clemmer2024_bpm_elastic_grain_compaction_beyond_jamming` | Clemmer et al. 2024 | A soft departure from jamming: the compaction of deformable granular matter under high pressures | 입자를 점 결합망으로 푼 탄성 압밀은 φ − φ_c 약 0.1에서 Hertz DEM과 갈라지지만 같은 φ_MC로 견준 압력 차는 2배 안이다. |
 | `electromechanical_contact_model_particulate_systems` | Zhang et al. 2024 | An electro-mechanical contact model for particulate systems | Hertz 접촉반경을 Holm 접촉저항과 벌크저항에 넣고 nodal 망으로 풀면 금속 입자계의 힘에 따른 전기저항이 해석해와 실험을 따른다. |
+| `herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep` | Herbert et al. 2024 | On the length scale and rate-dependent mechanical behavior of monolithic (oxy)sulfidic glassy solid-state electrolytes | 황화물 유리는 30초 압입 유지에 깊이가 5–8.6 % 늘고 경도가 깊이에 따라 변해 문턱 응력 하나로 적을 수 없다. |
+| `kim2024_lgps_particle_size_pellet_indentation_elastic_recovery_hardness` | Kim et al. 2024 | Mechanical Properties of Li10.35Ge1.35P1.65S₁₂ with Different Particle Sizes | 가는 LGPS 가루 펠릿은 경도가 높게 나왔지만, 탄성계수가 낮다는 결과는 셈법에 따라 달라진다. |
+| `koerber2024_free_standing_se_sheets_tensile_bending_compression_failure` | Körber et al. 2024 | Meso-scale mechanical characterization of polymeric, oxidic and sulfidic solid-state electrolytes until failure | 바인더 든 Li₆PS₅Cl 시트는 3.3–3.6 MPa에서 끊어졌지만, 시료 정보가 없고 압축 값은 시험기 한계라 재료 값으로 쓸 수 없다. |
+| `lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation` | Lundkvist et al. 2024 | Discrete element modelling of the elastic-plastic and viscoelastic properties of a lithium-ion battery electrode layer | NMC622 전극 층의 이산요소 계산에서 탄소성 접촉식은 같은 높이까지 누르는 압력을 키웠고, 바인더 점탄성이 만든 응력 이완은 실험에 못 미쳤다. |
 | `yano2024_eepa_binary_mixture_plasticity_compression_dem` | Yano et al. 2024 | Numerical Analysis of Compression Properties of the Binary Mixture of Powder with Different Particle Plasticities | λp만 다른 두 입자 혼합 DEM에서 압축 거동은 소성 입자 몫이 좌우했고, 이종 접촉 소성비의 영향은 작았다. |
 | `zunker2024_bulk_elastic_partII` | Zunker · Kamrin 2024 | A mechanically-derived contact model for adhesive elastic-perfectly plastic particles, Part II: Contact under high compaction—modeling a bulk elastic response | 공극이 사라진 입자의 급격한 강성 상승을 자유표면 비율 문턱과 벌크탄성률 하나로 유도한 힘으로 재현한다. |
 | `zunker2024_mdr_contact_model_partI` | Zunker · Kamrin 2024 | A mechanically-derived contact model for adhesive elastic-perfectly plastic particles, Part I: Utilizing the method of dimensionality reduction | 차원축소법 위에서 소성을 1D 압자 형상의 연속 변화로 다루면 물성 다섯 개로 대변형 점착 탄소성 접촉을 예측한다. |
+| `kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map` | Kim et al. 2025 | Comprehensive Analysis of Halogen-Rich Argyrodite Sulfides from a Multi-Level Perspective: Li-Ion Conduction and Elastic Modulus | 열처리 가루 펠릿의 초음파 E는 14.77–21.59 GPa다. Br 없는 조성은 Cl을 늘려도 거의 같고, Br이 섞이면 낮아진다. |
 | `lee2025_heckel_argyrodite_powder_densification_nanoindentation` | Lee et al. 2025 | Characterization of densification behavior and mechanical properties of solid electrolyte powders for all solid-state batteries | 펀치 탄성을 뺀 다이 압축 Heckel 곡선의 단계 II 기울기 K가 나노압입 H/E와 같은 소성 순위를 준다. |
 | `zunker2025_dem_large_deformation_compaction` | Zunker et al. 2025 | Experimentally validated DEM for large deformation powder compaction: Mechanically-derived contact model and screening of non-physical contacts | MDR 접촉모델을 다체로 확장한 LAMMPS DEM이 MPFEM과 정제 실험의 축응력, 반경응력, 잔류 반경응력을 재현했다. |
 | `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` | Palmer et al. 2026 | Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries | 세 옥시할라이드 가운데 가장 무른 재료는 이온전도도가 가장 낮았지만 가넷과의 계면 저항도 가장 낮았다. |
@@ -162,3 +179,4 @@ DEM 접촉 법칙은 이 곡선을 서로 다른 정도로 줄여 담는다. Tho
 | `tovar2026_cold_spray_cathode_composite_dem_plastic_elastic_bond` | Gallegos Tovar et al. 2026 | Cold spray deposition of cathode composites modeled via a DEM plastic–elastic bond framework | 결합구 DEM에서 NMC622 복합 입자가 붙느냐는 기판의 소성 흡수, 주로 항복응력이 정하고 실험과는 서열로만 맞는다. |
 | `var2026_sulfide_se_mechanical_properties_local_indentation_pellet` | Var et al. 2026 | The mechanical properties of solid sulfur electrolytes: a local approach for a multiscale design | 오일 보호 고속 나노압입으로 잰 Li₆PS₅Cl 입자 값을 넣으면 완전 소성 압밀식이 실제 압력을 약 3배 낮게 준다. |
 | `varkey2026_multicontact_elastoplastic_dem` | Varkey et al. 2026 | DEM simulation of solid-electrolyte separator and cathode densification using a stress-based multi-contact elasto-plastic model | 강체 구 DEM에 응력기반 다중접촉 구속항을 더하자 halide 고체전해질 분리막과 양극의 압밀 두께가 실험과 1 % 안쪽으로 맞았다. |
+| `tripathi2027_contact_models_fine_powder_adhesion_bond_number_review` | Tripathi et al. 2027 | Contact mechanics models for surface engineering of fine powders: A review connecting particle adhesion to bulk properties through Bond number | 매끈한 구로 셈한 본드 수는 받은 그대로의 제약 분말의 흐름 등급과 이어진다. 그러나 코팅한 가루와 한 가루의 점착 값에는 맞지 않는다. |

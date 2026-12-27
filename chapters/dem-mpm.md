@@ -1,12 +1,12 @@
 # MPM과 연속체 모형
 
-전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 25편 · 읽기 카드 25편
+전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 30편 · 읽기 카드 30편
 
 > 물질점법과 연속체 구성 모형.
 
 ## 장 서문 — MPM 접촉은 단일 속도장의 붙음에서 출발한다
 
-*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 격자 속도장이 하나인 물질점법(MPM)은 따로 접촉 알고리즘을 두지 않고도 충돌을 푼다. 대신 닿은 물체를 미끄럼 없이 붙인다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); Bardenhagen, Brackbill & Sulsky 2000 (`bardenhagen2000_mpm_granular_multibody_frictional_contact`); Homel · Herbold 2017 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
 
@@ -72,7 +72,7 @@
 4. Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary`) — 기저 함수, 매끈함 길이, 경계 처리가 수렴 차수와 안정을 어떻게 바꾸는지를 한 틀로 묶어 보여 준다.
 5. Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) — 입자별 격자 MPM으로 소성 원판을 고밀도까지 압밀한 선례로, 접촉 표현과 압밀 결과를 이어 준다.
 
-## 이 장의 논문 (25편)
+## 이 장의 논문 (30편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -85,8 +85,10 @@
 | `bardenhagen2005_mpm_foam_densification_simulation` | Bardenhagen et al. 2005 | Insight into the physics of foam densification via numerical simulation | 입자 기법 GIMP로 탄성 발포체 단위 셀을 공칭 변형률 90 %까지 누르자, 비압축 기준의 완전 치밀화 지점에서도 기공 약 35 %가 남았다. |
 | `lawrence2008_single_vgcnf_elastic_modulus_morphology` | Lawrence et al. 2008 | Elastic Properties and Morphology of Individual Carbon Nanofibers | 같은 섬유의 굽힘 탄성률과 벽 형태를 짝지어 재면 값이 6에서 207 GPa까지 퍼지고, 외벽 비율과 벽 두께가 이를 가른다. |
 | `steffen2008_mpm_implementation_choices_gimp_bspline_boundary` | Steffen · Wallstedt · Guilkey · Kirby · Berzins 2008 | Examination and analysis of implementation choices within the material point method MPM | 매끈한 기저는 적분 오차를 2차로 낮추지만, 매끈함 길이가 입자 폭보다 짧거나 경계 밖 노드에 Dirichlet을 걸면 1차로 떨어진다. |
+| `lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals` | Lemiale · Nairn · Hurmane 2010 | Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners | 원문은 날카로운 모서리에서 물질점법(MPM) 접촉이 틀린 주된 까닭을 법선에서 찾았고, 강체 벽 쪽 법선을 우선해 유한요소에 가까운 모양을 얻었다. |
 | `steffen2010_mpm_space_time_error_balance_moving_mesh` | Steffen et al. 2010 | Decoupling and balancing of space and time errors in the material point method (MPM) | 명시 물질점법(MPM)에서 공간과 시간 오차가 같아지는 시간 간격은 안정 한계보다 훨씬 커서, 안정 한계 근처 시간 간격이면 충분하다. |
 | `sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability` | Sadeghirad et al. 2011 | A convected particle domain interpolation technique to extend applicability of the material point method for problems involving massive deformations | 입자 영역을 전체 F로 평행사변형으로 실어 나르는 CPDI는 2D 자중 막대에서 다른 세 MPM 변종이 끊긴 하중에도 이어졌다. |
+| `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` | A. Nairn 2013 | Modeling Imperfect Interfaces in the Material Point Method using Multimaterial Methods | 계면 견인력을 물질점법(MPM) 노드에 내부 힘으로 더하면 탄성 계면이 정답에 가깝게 풀리지만, 법선이 틀리면 계면이 실제보다 훨씬 뻣뻣해진다. |
 | `stomakhin2013_mpm_snow_elastoplastic` | Stomakhin et al. 2013 | A material point method for snow simulation | F = F_E·F_P 곱분해와 특이값 클램프 return mapping을 쓴 MPM이 하나의 구성식으로 눈의 흐름, 뭉침, 파쇄를 재현한다. |
 | `nairn2015_mpm_axisymmetric_gimp_cpdi_shape_functions` | Nairn · Guilkey 2015 | Axisymmetric form of the generalized interpolation material point method | GIMP를 원통 좌표로 다시 유도하면 r 가중 형상 함수와 후프 항이 생기고, 축에서 영역을 잘라야 축 근처 입자의 J가 고르게 나온다. |
 | `klar2016_dp_sand_animation` | Klár et al. 2016 | Drucker-prager elastoplasticity for sand animation | 점착 없는 Drucker-Prager 원뿔을 Hencky 변형률 공간에서 부피를 보존하며 사영하면 MPM으로 모래의 흐름과 붕괴를 재현할 수 있다. |
@@ -96,8 +98,11 @@
 | `hu2018_mls_mpm_cpic_two_way_rigid_coupling` | Hu et al. 2018 | A moving least squares material point method with displacement discontinuity and two-way rigid body coupling | MLS-MPM은 APIC의 C_p로 힘과 변형구배를 구해 전달을 약 두 배 빠르게 하고, CPIC는 격자 한 장에서 강체 표면 양쪽 재료를 따로 움직이게 한다. |
 | `nairn2018_mpm_generalized_contact_adhesion_frictional_heating` | Nairn et al. 2018 | Generalized contact and improved frictional heating in the material point method | 붙임 운동량의 접선 성분을 마찰 법칙으로 잘라 어떤 법칙이든 넣지만, 부착을 넣으면 노드마다 접촉 넓이가 필요하다. |
 | `devaucorbeil2020_mpm_after_25_years_review` | de Vaucorbeil, Nguyen, Sinaie, Wu 2020 | Material point method after 25 years: Theory, implementation, and applications | MPM 25년을 정리한 첫 종합 리뷰로, 변종, 접촉, 파괴, 응용, 코드, 타 방법과의 비교를 한 틀에 묶었다. |
+| `nairn2020_mpm_contact_logistic_regression_normal_separation_xpic` | Nairn et al. 2020 | New material point method contact algorithms for improved accuracy, large-deformation problems, and proper null-space filtering | 노드 둘레 물질점을 로지스틱 회귀로 갈라 접촉 법선과 틈을 정하면 평평한 면의 닿는 때와 큰 압축의 계면 오차가 준다. |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | Tupek et al. 2021 | A momentum preserving frictional contact algorithm based on affine particle-in-cell grid transfers | 경계 절점 속도를 APIC로 격자에 보냈다 되받아 접촉을 걸면 보이는 틈 없이 붙고 각운동량이 지켜지며, 같은 전달을 한 번 더 걸면 떨어진다. |
 | `nezamabadi2022_mpm_cd_plastic_particle_compaction` | Nezamabadi et al. 2022 | Modelling the compaction of plastic particle packings | 입자별 격자와 Contact Dynamics를 쓴 2D MPM에서 소성 원판은 탄성보다 낮은 응력으로 공극을 채우고, 재밍 뒤는 다공 연속체식이 따라간다. |
 | `singer2022_partitioned_mpm_dem_coupling_kratos` | Singer et al. 2022 | A partitioned material point method and discrete element method coupling scheme | MPM과 DEM을 블랙박스로 두고 외곽에서 힘과 변위만 주고받는 약결합이 빔 충격과 블록 전도를 맞췄다. |
+| `guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone` | Guilkey et al. 2023 | Cohesive zones to model bonding in granular material with the material point method | 벌칙 접촉 MPM에 끊기는 응집 영역을 얹으면 원판 묶음의 뻣뻣함과 강도가 결합 매개변수로 조절되지만, 탈압하며 끊는 계산은 없다. |
+| `nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction` | Nezamabadi · Radjai 2024 | Explicit total Lagrangian material point method with implicit frictional-contact model for soft granular materials | 양해법 총 라그랑주 MPM에 겉면 물질점끼리의 접촉 동역학을 붙여 2D 탄성 원판 400개를 Φ 0.98까지 눌렀다. |
 | `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` | Quach et al. 2025 | Exploring inertial effects in the flow of granular media: Double-scale approach MPM×DEM | 기둥과 입자의 관성을 함께 고려한 모형은 붕괴 중 기둥이 약해지는 거동을 입자 결합이 잇따라 끊어지는 과정으로 설명했다. |
 | `pycompact2025_dem_mpfem_workflow` | Mohammadhosseinzadeh et al. 2026 | PyCompact: An integrated workflow for discrete element method–multi-particle finite element method for powder compaction simulation | LIGGGHTS 침강 packing의 (x, y, z, r) 표만 OpenRadioss MPFEM으로 넘겨 압축과 제하를 다시 풀었고, 상대밀도 편차는 최대 2.5 %였다. |

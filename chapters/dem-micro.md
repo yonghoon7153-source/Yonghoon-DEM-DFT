@@ -1,12 +1,12 @@
 # 복합양극 미세구조
 
-전극 미세구조 · 공정 · 장 `dem-micro` · 논문 105편 · 읽기 카드 105편
+전극 미세구조 · 공정 · 장 `dem-micro` · 논문 109편 · 읽기 카드 108편
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
 ## 장 서문 — 복합양극의 이온 병목은 공극과 SE 접촉에 있다
 
-*읽기 카드 105편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 105편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 황화물 전고체 복합양극에서 이온은 고체전해질(SE) 입자망으로만 흐른다. 그래서 여기 묶인 논문들은 그 망의 연결과 굴곡을 어떻게 정의하고, 재고, 계산하는지를 다룬다. [근거: Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`); Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`); Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`)]
 
@@ -72,11 +72,12 @@ SE 분율이 줄면 이온 전도가 가파르게 떨어지고, 도전 탄소는
 4. Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`) — NCM-622/Li₆PS₅Cl 조성 스윕으로 전자 병목에서 이온 병목으로 넘어가는 지점을 보인다.
 5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 압밀 구조 위의 FEM, RNM 계산을 같은 소재계의 EIS로 검증한 사례다.
 
-## 이 장의 논문 (105편)
+## 이 장의 논문 (109편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `greenwood1966_constriction_resistance_microcontact_cluster_real_area` | Greenwood 1966 | Constriction resistance and the real area of contact | 미세접촉 군집의 협착 저항은 평행 항에 군집 크기가 정하는 상호작용 항을 더한 값이라, 저항으로는 실접촉 면적의 상한만 알 수 있다. |
+| `bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio` | Bouvard · Lange 1991 | Relation between percolation and particle coordination in binary powder mixtures | 두 크기 구를 쌓기만 한 packing에서 이어짐 문턱은 크기비가 정하고, 이어진 몫은 단단한 입자끼리의 평균 접촉 수로 거의 정해진다. |
 | `mullikin1993_surface_area_estimation_digitized_planes` | Mullikin 1993 | Surface area estimation of digitized planes | 무작위 방향 평면에서 치우침 0, 평균 제곱 오차 최소로 정한 세 가중은 넓이 변동계수 2.33 %로 공간 격자보다 네 배 넘게 정밀하다. |
 | `fuhrer2000_crossed_nanotube_junctions` | Fuhrer et al. 2000 | Crossed Nanotube Junctions | 교차 SWCNT의 금속–금속 접합은 약 200 kΩ이고 금속–반도체 접합은 Schottky 장벽 때문에 두 자릿수 덜 통한다. |
 | `endo2001_vgcf_basic_properties_battery_applications` | Endo et al. 2001 | Vapor-grown carbon fibers (VGCFs) | 서브마이크론 VGCF는 흑연화하면 단섬유 저항률이 1×10⁻⁴ Ω cm로 낮아지지만, 압분체의 저항률은 packing density와 섬유 간 접촉에 크게 좌우된다. |
@@ -114,6 +115,7 @@ SE 분율이 줄면 이온 전도가 가파르게 떨어지고, 도전 탄소는
 | `pouraghajan2018_tortuosity_polarization_interrupt_vs_blocking_electrolyte` | Pouraghajan et al. 2018 | Quantifying Tortuosity of Porous Li-Ion Battery Electrodes: Comparing Polarization-Interrupt and Blocking-Electrolyte Methods | 상용 LIB 전극 넷에서 두 측정법의 τ는 불확도 안에서 맞았고, 큰 차이는 박리 팽창에서 왔다. |
 | `strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation` | Strauss et al. 2018 | Impact of Cathode Material Particle Size on the Capacity of Bulk-Type All-Solid-State Batteries | 탄소 없는 NCM622와 β-Li₃PS₄ 복합 양극에서는 2차 입자가 작을수록 입자 사이 전자 경로가 이어져 비활성 입자가 줄고 용량이 커진다. |
 | `tjaden2018_tortuosity_review_calculation_approaches` | Tjaden et al. 2018 | Tortuosity in electrochemical devices: a review of calculation approaches | 굴곡도는 τ와 τ²가 섞여 쓰이고 계산법마다 값이 체계적으로 달라, 거듭제곱과 계산 계열을 구분해야 한다. |
+| `usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte` | Usseglio-Viretta et al. 2018 | Resolving the Discrepancy in Tortuosity Factor Estimation for Li-Ion Battery Electrodes through Micro-Macro Modeling and Experiment | (카드 없음) |
 | `wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni` | Wang et al. 2018 | Separating electronic and ionic conductivity in mix-conducting layered lithium transition-metal oxides | 치밀 펠릿의 σ_e는 Ni가 늘수록 커지지만, Ni-rich NMC의 큰 σ_i 주장은 검토 측 점검을 통과하지 못한다. |
 | `banerjee2019_tunneling_tlm_parallel_nanoscale_contacts` | Banerjee et al. 2019 | A Two Dimensional Tunneling Resistance Transmission Line Model for Nanoscale Parallel Electrical Contacts | 나란한 겹침 접촉을 터널 전류와 결합한 전송선 모형으로 풀면 접촉 저항은 간극에 지수적으로 오르고 긴 겹침에서 포화한다. |
 | `bielefeld2019_microstructural_modeling_composite_cathode` | Bielefeld et al. 2019 | Microstructural Modeling of Composite Cathodes for All-Solid-State Batteries | 작은 AM 입자와 낮은 공극률이 이온·전자 클러스터 연결을 돕고, 두께는 얇은 전극에서만 겉보기 차이를 낸다. |
@@ -138,6 +140,7 @@ SE 분율이 줄면 이온 전도가 가파르게 떨어지고, 도전 탄소는
 | `so2022_dem_compaction_coated_particles_assb` | So et al. 2022 | Simulation of the compaction of an all-solid-state battery cathode with coated particles using the discrete element method | core-shell SE 코팅은 25 MPa에서도 SE percolation이 90 %를 넘지만, 저압에서는 AM-AM 전자 접촉을 차폐한다. |
 | `lee2023_sicspe_digitaltwin_assb` | Lee et al. 2023 | Digital‐twin‐driven structural and electrochemical analysis of Li⁺ single‐ion conducting polymer electrolyte for all‐solid‐state batteries | SIC-SPE 전극은 SE 부피분율, 굴곡도, 활물질 접촉에서 LPSCl 전극보다 유리해 10배 낮은 고유 전도도에도 대등한 용량을 낸다. |
 | `otani2023_ionic_conductivity_path_resistance_separation_model` | Otani et al. 2023 | Ionic conductivity prediction model for composite electrodes and quantification of ionic conductivity reduction factors in sulfide-based all-solid-state batteries | LPSCl 층의 전도 저하는 주로 입자 접촉 면적에서 오고, 복합양극은 β 1.5와 β 4 두 Bruggeman 계수의 곱으로 예측된다. |
+| `perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage` | Perrenot et al. 2023 | Composite Electrode (LiNi0.6Mn0.2Co0.2O₂) Engineering for Thiophosphate Solid-State Batteries: Morphological Evolution and Electrochemical Properties | 255 MPa에서 15시간 누른 복합 양극은 10 분보다 기공이 적고 NMC 피복이 크다. 다만 조건마다 상자 하나라 크기는 유지 시간의 효과로 정하지 못한다. |
 | `reisacher2023_percolation_sulfide_carbon_matrix` | Reisacher et al. 2023 | Percolation Behavior of a Sulfide Electrolyte–Carbon Additive Matrix for Composite Cathodes in All-Solid-State Batteries | LPSCl과 C65 도전 매트릭스의 전자 percolation 임계는 약 4 wt%이고, 그 위에서 전도는 전자 ohmic으로 바뀐다. |
 | `stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity` | Stavola et al. 2023 | Lithiation Gradients and Tortuosity Factors in Thick NMC111-Argyrodite Solid-State Cathodes | 후막 무탄소 NMC111–LPSC 양극은 C/10에서도 두께 방향 반응 분포가 크고, CAM 70과 80 wt% 사이에서 먼저 반응하는 쪽이 뒤집힌다. |
 | `cho2024_conflicting_roles_conductive_additive` | Cho et al. 2024 | Conflicting roles of conductive additives in controlling cathode performance in all-solid-state batteries | VGCF는 전자저항을 늘 낮추지만, SE가 적은 전극에서는 이온망을 끊고 LPSCl 분해를 가속해 성능을 떨어뜨린다. |
@@ -174,6 +177,7 @@ SE 분율이 줄면 이온 전도가 가파르게 떨어지고, 도전 탄소는
 | `oh2026_carbon_coating_siox_ion_electron_balance` | Oh et al. 2026 | Optimized carbon coating on SiOx enables balanced ion/electron transport and uniform dispersion in SiOx/Graphite composite electrodes | CVD 탄소코팅이 두꺼울수록 전자전도는 좋아지지만 Li⁺ 수송이 막혀, 중간 두께가 저항, rate, 수명에서 가장 낫다. |
 | `pan2026_thesis_rate_capable_energy_dense_cathode_composites` | Bonian Pan 2026 | Engineering Rate Capable, Energy-Dense Lithium-Ion Battery Cathode Composites | 액체 LIB 양극에서 2층 기공 구배와 SWCNT·그래핀 혼성 도전재는 고율 용량을 올렸고, LMO에 입힌 LFP 셸은 직렬 수송 장벽이 됐다. |
 | `patra2026_imaging_segmentation_reconstruction_transport_review` | Patra et al. 2026 | Imaging and its application in analysis of electrochemical energy storage devices | 분할 규약이 기공률과 연결성을 흔들므로, 영상 기반 수송 예측은 신뢰구간과 독립 실측 검증을 함께 보고해야 한다는 리뷰다. |
+| `schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode` | Schubert et al. 2026 | Evaluating the Pressure Dependence of Charge Transport in Composite Cathodes for Solid-State Batteries | 미리 누른 탄소 없는 NCM82 양극에서 압력을 낮추면 전자 전도가 이온 전도보다 훨씬 크게 줄고, 그 손실은 CAM–CAM 접촉에서 온다. |
 | `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Tarasevich · Eserkepov 2026 | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models | 0 폭 2D 망 모형은 도체당 접촉 수를 과대 계수해서, 접합 저항이 지배할 때 전도도의 밀도 의존을 이차로 부풀린다. |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Wang et al. 2026 | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes | 분리막 쪽 고기공, 집전체 쪽 저기공 경사가 5 C 용량을 높였고, 입자 크기 경사와 최적화는 시뮬레이션에만 있다. |
 | `xu2026_dem_cnt_polymer_composite_conductivity` | Xu et al. 2026 | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite | CNT를 구 요소 사슬로 나눈 저항망 모형은 문턱 약 0.5 vol%를 낸다. 다만 접합 값은 검증하지 않은 문헌값이다. |

@@ -1,24 +1,24 @@
 # 고체전지 복합양극
 
-전지 진단 · BMS · 장 `bms-assb-cathode` · 논문 37편 · 읽기 카드 37편
+전지 진단 · BMS · 장 `bms-assb-cathode` · 논문 38편 · 읽기 카드 36편
 
 > 복합양극 미세구조, 이온 · 전자 수송과 반응 속도, 그 모델과 측정.
 
 ## 장 서문 — 복합양극의 접촉 손실은 아직 다른 손실과 갈리지 않는다
 
-*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
-고체전지 복합양극의 용량과 율을 막는 것이 이온 수송인지, 전자 수송인지, 계면 반응인지, 접촉인지를 실험과 계산이 함께 묻는다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Li Z. et al. 2020 (`li2020_synchrotron-operando-depth-profiling-soc-gradients-thick-nmc811`); Neumann A. et al. 2020 (`neumann2020_interfacial-effects-thiophosphate-assb-model`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Yanev et al. 2024 (`yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode`)]
+고체전지 복합양극의 용량과 율을 막는 것이 이온 수송인지, 전자 수송인지, 계면 반응인지, 접촉인지를 실험과 계산이 함께 묻는다. [근거: `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`; Li Z. et al. 2020 (`li2020_synchrotron-operando-depth-profiling-soc-gradients-thick-nmc811`); Neumann A. et al. 2020 (`neumann2020_interfacial-effects-thiophosphate-assb-model`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Yanev et al. 2024 (`yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode`)]
 
-조성에 따라 한계가 바뀐다는 방향은 여러 편이 같다. 그러나 교환전류밀도와 피복률처럼 계면을 재는 값은 반응 면적과 곱으로 묶여 있어 따로 정해지지 않았다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Miß et al. 2022 (`miss2022_exchange-current-density-tlm-thickness-lco-nmc-assb`); Kim J.T. et al. 2023 (`kim2023_argyrodite-coated-ncm-normal-pressure-assb`); Li et al. 2024 (`li2024_assb-composite-cathode-model-contact-area-edl`)]
+조성에 따라 한계가 바뀐다는 방향은 여러 편이 같다. 그러나 교환전류밀도와 피복률처럼 계면을 재는 값은 반응 면적과 곱으로 묶여 있어 따로 정해지지 않았다. [근거: `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`; Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Miß et al. 2022 (`miss2022_exchange-current-density-tlm-thickness-lco-nmc-assb`); Kim J.T. et al. 2023 (`kim2023_argyrodite-coated-ncm-normal-pressure-assb`); Li et al. 2024 (`li2024_assb-composite-cathode-model-contact-area-edl`)]
 
 사이클에 따른 접촉 손실은 직접 잰 측정이 없다. 모형마다 그 손실을 전압, 용량, 활물질 분율 가운데 다른 자리에 넣는다. [근거: Ren et al. 2023 (`ren2023_oxide-ssb-composite-cathode-architecture-perspective`); Li et al. 2024 (`li2024_assb-composite-cathode-model-contact-area-edl`); Asheri et al. 2023 (`asheri2023_data-driven-multiscale-ssb-delamination-surrogate`); Schmidt C.P. et al. 2024 (`schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode`); Sinzig et al. 2024 (`sinzig2024_p2d-validity-ssb-global-sensitivity`)]
 
 ### 조성과 한계의 전환
 
-활물질이 적으면 반응 면적과 전자 연결이 모자라고, 많으면 고체전해질의 이온 경로가 끊긴다는 방향은 실험과 계산이 같다. LCO 조성을 바꾼 Zhang et al. 2017은 도전재 없는 양극에서 LCO가 50 wt%를 넘어야 잘 작동한다고 적었다. Naik et al. 2022는 확률 미세구조 모의에서 AM 65−75 wt %를 선호 영역으로 제시했다. Clausnitzer et al. 2023의 소결 LLZO 모의에서는 SVF_LCO가 70 %를 넘으면 이온 퍼콜레이션 망이 사라졌다. Bielefeld 2023이 예시한 전도망 모형은 CAM 분율 68 vol% 위에서 도전재가 필요 없다고 예측했다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Bielefeld A. 2023 (`bielefeld2023_useful-models-ssb-simplicity-perspective`)]
+활물질이 적으면 반응 면적과 전자 연결이 모자라고, 많으면 고체전해질의 이온 경로가 끊긴다는 방향은 실험과 계산이 같다. LCO 조성을 바꾼 Zhang et al. 2017은 도전재 없는 양극에서 LCO가 50 wt%를 넘어야 잘 작동한다고 적었다. Naik et al. 2022는 확률 미세구조 모의에서 AM 65−75 wt %를 선호 영역으로 제시했다. Clausnitzer et al. 2023의 소결 LLZO 모의에서는 SVF_LCO가 70 %를 넘으면 이온 퍼콜레이션 망이 사라졌다. Bielefeld 2023이 예시한 전도망 모형은 CAM 분율 68 vol% 위에서 도전재가 필요 없다고 예측했다. [근거: `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`; Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Bielefeld A. 2023 (`bielefeld2023_useful-models-ssb-simplicity-perspective`)]
 
-최적 조성의 위치는 어느 편에서도 정량으로 서지 않는다. 검토 측은 LCO 조성을 바꾼 Zhang et al. 2017의 조성당 셀이 하나이고, 저율 최대 용량은 80:20, 고율 최대 용량은 60:40에서 나왔다고 본다. Naik et al. 2022의 영역 지도는 경계 기준이 인쇄되지 않았고, 검토 측은 '동역학 한계'가 활성 면적 입력의 배정에 가깝다고 본다. Bielefeld 2023의 예측도 검토 측은 탄소가 필요 없다는 방향만 맞고 문턱 위치는 시험되지 않았다고 본다. SOFC 공기극을 다룬 Chen et al. 2013에서 고체전지로 옮길 수 있는 것은 활물질이 고체전해질보다 커질수록 연결이 준다는 방향뿐이라고 검토 측은 본다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Bielefeld A. 2023 (`bielefeld2023_useful-models-ssb-simplicity-perspective`); Chen D. et al. 2013 (`chen2013_sofc-miec-composite-electrode-percolation-theory`)]
+최적 조성의 위치는 어느 편에서도 정량으로 서지 않는다. 검토 측은 LCO 조성을 바꾼 Zhang et al. 2017의 조성당 셀이 하나이고, 저율 최대 용량은 80:20, 고율 최대 용량은 60:40에서 나왔다고 본다. Naik et al. 2022의 영역 지도는 경계 기준이 인쇄되지 않았고, 검토 측은 '동역학 한계'가 활성 면적 입력의 배정에 가깝다고 본다. Bielefeld 2023의 예측도 검토 측은 탄소가 필요 없다는 방향만 맞고 문턱 위치는 시험되지 않았다고 본다. SOFC 공기극을 다룬 Chen et al. 2013에서 고체전지로 옮길 수 있는 것은 활물질이 고체전해질보다 커질수록 연결이 준다는 방향뿐이라고 검토 측은 본다. [근거: `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`; Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Bielefeld A. 2023 (`bielefeld2023_useful-models-ssb-simplicity-perspective`); Chen D. et al. 2013 (`chen2013_sofc-miec-composite-electrode-percolation-theory`)]
 
 ### 이온인가 전자인가
 
@@ -36,7 +36,7 @@ GITT 확산계수로 계산한 고체전해질 피복률도 같은 구조의 숫
 
 황화물 고체전해질은 높은 전위나 탄소와 닿으면 분해해 양극 쪽 저항을 키운다. Koerver et al. 2017은 NCM811과 β-Li₃PS₄ 양극에서 4.3 V 위로 충전하면 계면 저항이 크게 자라고 그 일부가 충전 상태에 따라 오르내린다고 적었다. 탄소 도전재를 다룬 Zhang et al. 2017에서는 C65 5.7 wt%를 넣은 셀의 전체 저항이 무탄소 59.7 Ω에서 220.2 Ω이 되었다. 이 편의 원문은 탄소가 전자 경로를 주어 LGPS 산화를 돕는다고 해석했다. 검토 측은 두 편 모두 분해가 있다는 것은 서지만 계면층의 두께나 양은 정해지지 않았다고 본다. [근거: Koerver R. et al. 2017 (`koerver2017_redox-active-interphase-cutoff-voltage-ncm811-lps`); Zhang W. et al. 2017 (`zhang2017_carbon-additives-lgps-ssb-decomposition`)]
 
-임피던스 호를 어느 계면에 붙이는지는 기준극 없이 거동과 문헌으로 정해져, 같은 저항을 두고 해석이 갈린다. LCO 조성을 바꾼 Zhang et al. 2017은 방전 끝 In/SE 저항이 거의 800 Ω에 이르러 첫 사이클 효율을 낮춘다고 결론지었지만, 검토 측은 이 배정에 기준극 검증이 없다고 본다. Koerver et al. 2017의 4.0 V 셀에서 양극 계면 저항이 105 Ω에서 58 Ω으로 떨어진 것도, 검토 측은 그 호의 정전용량이 음극 호 자릿수여서 양극 계면층의 것이라는 근거가 약하다고 본다. Wang et al. 2024는 두 호를 전극 안 이온 전도와 계면으로 나눠 SE 입도 혼합의 효과를 설명했다. 검토 측은 굴곡도 값이 없고 Ea 산술이 재현되지 않는다고 본다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Koerver R. et al. 2017 (`koerver2017_redox-active-interphase-cutoff-voltage-ncm811-lps`); Wang Y. et al. 2024 (`wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb`)]
+임피던스 호를 어느 계면에 붙이는지는 기준극 없이 거동과 문헌으로 정해져, 같은 저항을 두고 해석이 갈린다. LCO 조성을 바꾼 Zhang et al. 2017은 방전 끝 In/SE 저항이 거의 800 Ω에 이르러 첫 사이클 효율을 낮춘다고 결론지었지만, 검토 측은 이 배정에 기준극 검증이 없다고 본다. Koerver et al. 2017의 4.0 V 셀에서 양극 계면 저항이 105 Ω에서 58 Ω으로 떨어진 것도, 검토 측은 그 호의 정전용량이 음극 호 자릿수여서 양극 계면층의 것이라는 근거가 약하다고 본다. Wang et al. 2024는 두 호를 전극 안 이온 전도와 계면으로 나눠 SE 입도 혼합의 효과를 설명했다. 검토 측은 굴곡도 값이 없고 Ea 산술이 재현되지 않는다고 본다. [근거: `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`; Koerver R. et al. 2017 (`koerver2017_redox-active-interphase-cutoff-voltage-ncm811-lps`); Wang Y. et al. 2024 (`wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb`)]
 
 ### 접촉 손실의 모형화
 
@@ -72,7 +72,7 @@ GITT 확산계수로 계산한 고체전해질 피복률도 같은 구조의 숫
 4. Yanev et al. 2024 (`yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode`) — 율에 따른 용량 곡선에서 이용률과 고율 손실을 나누는 방법과 외삽의 경계를 보여 준다.
 5. Li et al. 2024 (`li2024_assb-composite-cathode-model-contact-area-edl`) — 접촉 분율과 반응 속도 상수가 곱으로만 들어가는 문제를 모형 쪽에서 보여 준다.
 
-## 이 장의 논문 (37편)
+## 이 장의 논문 (38편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -81,7 +81,7 @@ GITT 확산계수로 계산한 고체전해질 피복률도 같은 구조의 숫
 | `koerver2017_redox-active-interphase-cutoff-voltage-ncm811-lps` | Koerver R. et al. 2017 | Redox-active cathode interphases in solid-state batteries | β-Li₃PS₄는 NCM811 양극에서 4.3 V를 넘으면 산화해 충전 상태에 따라 저항이 바뀌는 계면층을 만들고, 분해는 집전체 쪽에 몰린다. |
 | `tian2017_contact_area_loss_assb_simulation` | Tian · Qi 2017 | Simulation of the Effect of Contact Area Loss in All-Solid-State Li-Ion Batteries | 박막 셀에서 용량 손실은 접촉 손실을 거의 그대로 따르고, 거칠어진 계면은 20에서 60 MPa로 압력을 올리면 접촉 70 %를 되찾는다고 계산했다. |
 | `zhang2017_carbon-additives-lgps-ssb-decomposition` | Zhang W. et al. 2017 | The Detrimental Effects of Carbon Additives in Li10GeP2S12-Based Solid-State Batteries | 복합양극에 넣은 탄소는 LGPS 산화를 도와 절연성 황 생성물을 쌓고, 계면 저항을 키우며 수명을 줄인다. |
-| `zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb` | Zhang W. et al. 2017 | Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All-Solid-State Lithium Batteries | 코팅 LCO와 LGPS 복합양극 셀에서 방전 끝 In/SE 저항이 첫 사이클 손실을 키우고, SE 분율이 고에너지와 고출력을 가른다고 원문은 적었다. |
+| `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` | Zhang et al. 2017 | Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All-Solid-State Lithium Batteries | (카드 없음) |
 | `hlushkou2018_void_space_ion_transport_assb_cathode` | Hlushkou et al. 2018 | The influence of void space on ion transport in a composite cathode for all-solid-state batteries | void 13.2 vol%가 SE 상을 가늘고 굽은 통로로 나눠 τ_diff를 1.27에서 1.74로 올린다. |
 | `nam2018_dry_vs_slurry_mixed_electrode_binder_coverage_premixing_pouch` | Nam et al. 2018 | Toward practical all-solid-state lithium-ion batteries with high energy density and safety: Comparative study for electrodes fabricated by dry- and slurry-mixing processes | 같은 조성에서 바인더 슬러리 시트는 무바인더 손혼합 전극보다 고체 전해질 피복률과 0.1C 용량이 낮고, 예비 혼합은 저율에서만 이를 덜어 준다. |
 | `strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation` | Strauss et al. 2018 | Impact of Cathode Material Particle Size on the Capacity of Bulk-Type All-Solid-State Batteries | 탄소 없는 NCM622와 β-Li₃PS₄ 복합 양극에서는 2차 입자가 작을수록 입자 사이 전자 경로가 이어져 비활성 입자가 줄고 용량이 커진다. |
@@ -113,3 +113,4 @@ GITT 확산계수로 계산한 고체전해질 피복률도 같은 구조의 숫
 | `wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb` | Wang Y. et al. 2024 | Fast Kinetics Design for Solid-State Battery Device | SE 입도 혼합 양극과 SE를 섞은 Si 음극으로 고적재 고체전지가 3–5 C에서 수천 사이클을 돌았다. |
 | `yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode` | Yanev et al. 2024 | Quantifying Resistive and Diffusive Kinetic Limitations of Thiophosphate Composite Cathodes in All-Solid-State Batteries | 방전 곡선에서 저율 용량과 고율 손실을 나눴지만, 저율에서 용량이 평탄해지지 않으면 두 몫을 따로 정하기 어렵다. |
 | `tailored_cathode_microstructure_low_pressure_assb` | Zhou et al. 2025 | Tailored Cathode Composite Microstructure Enables Long Cycle Life at Low Pressure for All-Solid-State Batteries | LPSC를 ~1 µm로 잘게 만들면 NCM811을 고르게 덮어 2 MPa 작동압에서도 100 사이클 뒤 85.6 %를 유지한다. |
+| `miyahara2026_hard-carbon-particle-size-interfacial-capacitance-assb` | Miyahara et al. 2026 | The effects of carbonization temperature and particle size on the structure of hard carbon anodes for sulfide-based all-solid-state lithium-ion batteries | (카드 없음) |

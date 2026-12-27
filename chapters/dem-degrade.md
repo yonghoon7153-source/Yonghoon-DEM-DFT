@@ -1,12 +1,12 @@
 # 화학-기계 열화와 계면
 
-전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 54편 · 읽기 카드 54편
+전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 59편 · 읽기 카드 58편
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
 ## 장 서문 — 부피 변화가 만든 접촉 손실은 계면 화학과 얽혀 저항을 키운다
 
-*읽기 카드 54편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 54편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 충방전 부피 변화와 가압 이력이 활물질과 고체전해질을 어디서 깨고 떼어 내는지, 그 손상이 계면 저항과 용량을 얼마나 깎는지가 이 장의 질문이다. [근거: Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`); Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`)]
 
@@ -72,7 +72,7 @@
 4. Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) — 하중 기하와 충전 상태가 입자 강도를 얼마나 바꾸는지와 강도 규약 문제를 한 번에 보여 준다.
 5. Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`) — 박리 없이 계면 화학으로 열화했다는 반대 사례라 접촉 손실 중심의 해석과 맞대어 읽어야 한다.
 
-## 이 장의 논문 (54편)
+## 이 장의 논문 (59편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -82,6 +82,7 @@
 | `koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate` | Koerver et al. 2017 | Capacity Fade in Solid-State Batteries: Interphase Formation and Chemomechanical Processes in Nickel-Rich Layered Oxide Cathodes and Lithium Thiophosphate Solid Electrolytes | β-Li₃PS₄를 쓴 복합 양극의 유효 계면저항은 첫 충전에서 약 140 Ω 늘었고 그 증가분은 다음 방전에도 대부분 남았다. |
 | `tian2017_contact_area_loss_assb_simulation` | Tian · Qi 2017 | Simulation of the Effect of Contact Area Loss in All-Solid-State Li-Ion Batteries | 박막 셀에서 용량 손실은 접촉 손실을 거의 그대로 따르고, 거칠어진 계면은 20에서 60 MPa로 압력을 올리면 접촉 70 %를 되찾는다고 계산했다. |
 | `xu2017_nmc532_nanoindentation_modulus_hardness_toughness` | Xu et al. 2017 | Mechanical and Structural Degradation of LiNixMnyCozO₂Cathode in Li-Ion Batteries: An Experimental Study | NMC532 이차입자의 E, H, 계면 K_c는 소결 펠릿보다 낮고, 탈리튬화와 사이클을 거치며 함께 떨어진다. |
+| `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` | Zhang et al. 2017 | Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All-Solid-State Lithium Batteries | (카드 없음) |
 | `bucci2018_mechanical_instability_interface_delamination` | Bucci et al. 2018 | Mechanical instability of electrode-electrolyte interfaces in solid-state batteries | 대부분의 물성 조합에서 부피 ~7.5 % 변화면 계면 박리가 시작되고, 무른 SE와 큰 계면에너지만 25 %까지 견딘다. |
 | `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb` | Koerver et al. 2018 | Chemo-mechanical expansion of lithium electrode materials – on the route to mechanically optimized all-solid-state batteries | 전극 재료의 부피 변화는 구속된 고체전지에 응력을 만들고, 충전 때 줄어드는 양극과 늘어나는 양극을 섞으면 그 응력 변화가 거의 사라진다. |
 | `dang2019_nmc111_secondary_particle_flat_punch_fracture_strength` | Dang et al. 2019 | Communication—Fracture Behavior of Single LiNi 0.33 Mn 0.33 Co 0.33 O₂ Particles Studied by Flat Punch Indentation | 평판 압입으로 잰 NMC111 2차입자의 Weibull 평균 강도는 pristine 188 MPa에서 첫 탈리튬화 뒤 22 MPa로 떨어진다. |
@@ -90,9 +91,11 @@
 | `shi2020_assb_cathode_contact_loss_fib_sem_tomography` | Shi et al. 2020 | Characterization of mechanical degradation in an all-solid-state battery cathode | 후기에는 양극 입자 곁에서 이어진 균열이 보였고, 재가압 시험에서는 급락한 방전용량이 약 80 mAh g⁻¹까지 돌아왔다. |
 | `strauss2020_conductive_additive_argyrodite_ssb_cycling` | Strauss et al. 2020 | Influence of electronically conductive additives on the cycling performance of argyrodite-based all-solid-state batteries | Super C65 양극은 무첨가보다 방전용량이 컸지만, Ketjenblack 양극은 첫 쿨롱 효율이 낮고 사이클 후 계면저항이 가장 컸다. |
 | `walther2020_carbon_additive_decomposition_thiophosphate_cathode` | Walther et al. 2020 | Influence of Carbon Additives on the Decomposition Pathways in Cathodes of Lithium Thiophosphate-Based All-Solid-State Batteries | 탄소섬유를 넣으면 첫 방전 용량은 커지지만, 전위를 가하면 활물질이 없어도 섬유에 닿은 β-Li₃PS₄가 분해될 수 있다. |
+| `yamamoto2020_operating_pressure_volume_variation_si_graphite_nmc_full_cell` | Yamamoto et al. 2020 | Effects of volume variations under different compressive pressures on the performance and microstructure of all-solid-state batteries | 얇은 SE 층 전지에서 Si 음극은 흑연보다 양극 계면 저항을 더 키웠지만, 그 역학적 기전은 재지 않은 추론이다. |
 | `so2021_dem_fabrication_degradation_ductile_particles` | So, Inoue, Hirate, Nunoshita, Ishikawa, Tsuge 2021 | Simulation of Fabrication and Degradation of All-Solid-State Batteries with Ductile Particles | 연성 입자 DEM으로 보면 사이클 중 SE 전도도 손실은 균열이 키운 굴곡도가 지배하고, 높은 제조압이 그 손실을 줄인다. |
 | `lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode` | Lee et al. 2022 | Crack Healing Mechanism by Application of Stack Pressure to the Carbon-Based Composite Anode of an All-Solid-State Battery | 400 MPa를 뺀 흑연 복합 음극에는 누운 틈이 남고, 40 MPa를 걸고 돌린 셀에서는 그 틈이 대부분 닫혔다. |
 | `stallard2022_cathode_mechanical_properties_review` | Stallard et al. 2022 | Mechanical properties of cathode materials for lithium-ion batteries | 양극재 E·H는 압흔/결정립 비가 0.1을 넘으면 입계 파쇄로 떨어지고, 강도 자료로 본 다결정 NMC333의 K_IC는 0.05–0.3 MPa·m^½로 추정된다. |
+| `zhao2022_lgps_particle_size_chemomechanical_failure_lithiation_insitu_sem` | Zhao et al. 2022 | Size-Dependent Chemomechanical Failure of Sulfide Solid Electrolyte Particles during Electrochemical Reaction with Lithium | Li와 반응해 부피가 약 50 % 늘 때 LGPS 입자는 3 µm 위에서 부서지고 1 µm 아래에서는 거의 견디며, 이것은 누를 때의 문턱이 아니다. |
 | `intergranular_cracking_nmc811_jmca2023` | Parks et al. 2023 | Direct observations of electrochemically induced intergranular cracking in polycrystalline NMC811 particles | 4.5 V 충전 전후 같은 NMC811 입자를 비교하자 입계 균열이 생겼고 입자 부피 증가는 대부분 균열 공극 때문이었다 |
 | `jung2023_single_crystal_ncm_morphology` | Jung et al. 2023 | Customizing the morphology and microstructure of single-crystalline Ni-rich layered cathode materials for all-solid-state batteries | 단결정 NCM은 입계와 내부 공극이 없어 ASSB에서 고율 용량과 사이클 수명이 다결정보다 높고 균열도 억제된다. |
 | `kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review` | Kalnaus et al. 2023 | Solid-state batteries: The critical role of mechanics | 전고체전지의 응력은 비탄성 변형으로 풀리지 못하면 파괴로 풀리므로, 탄성 변형 구배를 줄이고 파괴 없는 응력 해소 기전을 켜는 것이 설계 과제다. |
@@ -110,10 +113,12 @@
 | `kang2025_toughened_bimodal_nca_lzo` | Kang et al. 2025 | Toughened Bimodal Cathodes for All-Solid-State Batteries via Controlled Interfacial Heterogeneity | bimodal NCA는 packing 이득을 주지만 큰 입자의 입계 균열로 수명이 줄고, LZO 코팅이 그 균열을 막는다. |
 | `lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model` | Lee et al. 2025 | Alleviating kinetical delamination induced by localized cathode contact via electrochemo-mechanical modeling in all-solid-state batteries | 접촉을 고르게 나눈 단입자 계산에서는 국소 급수축이 늦었고, 작은 전해질 입자를 쓴 전극에서는 충방전 뒤 양극 입자 둘레에 접촉이 더 많이 남았다. |
 | `pei2025_assb_abnormal_thermal_crack_dendrite` | Pei et al. 2025 | All-solid-state battery safety in abnormal thermal situations: Crack propagation and lithium dendrite growth | 음극이 양극보다 뜨거운 산화물 전해질 모델에서는 적층압을 가하지 않아도 음극 계면의 초기 결함에서 균열이 자랐다. |
+| `so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation` | So et al. 2025 | Role of Pressure and Expansion on the Degradation in Solid‐State Silicon Batteries: Implementing Electrochemistry in Particle Dynamics | 부피를 고정한 Si 음극 계산에서 성형압과 적층압은 접촉 면적을 2배 안팎 바꾸지만 용량은 1.2배 안에서만 바꾼다. |
 | `song2025_porous_argyrodite_modulus_fracture_toughness` | Song et al. 2025 | Investigation of the Mechanical Properties of Porous Argyrodite Sulfide Electrolytes for All-Solid-State Batteries | mm 시편 굽힘과 CT 시험으로 잰 다공 Li₆PS₅Cl의 E는 4.7 ± 1.1 GPa, K_Ic는 0.17 ± 0.03 MPa·m^½로 나노압입값보다 훨씬 낮다. |
 | `taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode` | Taghikhani et al. 2025 | Modeling coupled electro-chemo-mechanical phenomena within all-solid-state battery composite cathodes | 2D 모형에서 적층압은 압축 응력으로 활물질과 고체 전해질 사이 계면 균열을 줄여 충전 용량을 지킨다. |
 | `benhadjali2026_fully_coupled_chemomech_stress_3d_assb_cathode` | Ben Hadj Ali et al. 2026 | Fully coupled mechano-electrochemical modeling of 3D-resolved microstructures for solid state batteries manufactured by wet processing | 응력 되먹임을 넣으면 평균 과전압이 조금 커지고 집전체 면 응력은 충전 끝에 인장으로 뒤집히나, 실험 대조는 전압 곡선뿐이다. |
 | `benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode` | Ben Hadj Ali et al. 2026 | A New Three‐Dimensional Microstructure‐Resolved Model to Assess Mechanical Stress in Solid‐State Battery Electrodes | 한 방향 결합 3D 모의에서 느린 방전일수록 반쪽 셀이 더 부풀고, 68 MPa 적층압은 팽창을 줄이는 대신 활물질 응력을 키운다. |
+| `cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem` | Cúñez et al. 2026 | Intergranular degradation of secondary NMC particles in liquid and solid-state environments | 평판으로 잰 NMC 2차 입자의 세기는 첫 충전에 크게 떨어진다. 성형압이 NMC를 깬다는 결론은 양극 안을 보지 않고 미룬 것이다. |
 | `gandla2026_layered_cathode_degradation_diagnostics_review` | Gandla et al. 2026 | Decoding Multiscale Degradation of Layered Cathodes in All‐Solid‐State Lithium Batteries: An Advanced Diagnostics‐Driven Framework | 층상 양극 고체전지의 용량 감소는 균열이 만든 접촉 손실이 지배하며, 실용 압력과 하중에서 검증된 완화책은 아직 없다. |
 | `hong2026_sulfide_cathode_binder_digitaltwin` | Hong et al. 2026 | Unveiling degradation mechanisms of sulfide-based composite cathodes supported by digital-twin modeling: Dry binder versus wet binder | NBR은 활물질 계면을 넓게 덮어 Li⁺ 경로를 끊고 void와 LPSCl 분해를 키우며, PTFE는 좁게 모여 경로를 보존한다. |
 | `jun2026_ppma_econductive_binder_si_lowpressure_assb` | Jun et al. 2026 | Electron-conductive binder for silicon negative electrode enabling low-pressure all-solid-state batteries | 저압 Si 음극은 탈리튬화 때 전자 연결망이 끊겨 열화하고, 전도성 바인더 PPMA가 이를 막는다 |

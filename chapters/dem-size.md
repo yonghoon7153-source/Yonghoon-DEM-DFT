@@ -1,12 +1,12 @@
 # SE 입도 효과
 
-전극 미세구조 · 공정 · 장 `dem-size` · 논문 17편 · 읽기 카드 17편
+전극 미세구조 · 공정 · 장 `dem-size` · 논문 19편 · 읽기 카드 19편
 
 > 전해질 입자 크기와 분포가 충진, 접촉, 전도도에 주는 영향.
 
 ## 장 서문 — 작은 SE는 양극 공극을 줄이지만 밀링은 SE의 σ를 깎는다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 SE를 활물질보다 작게 하면 복합양극의 공극이 줄고 용량이 오른다는 방향은 단면 관찰, 셀 실험, DEM에서 거듭 나왔다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
 
@@ -72,7 +72,7 @@ SE 입도를 다룬 DEM이 실험 밀도를 재현하는지는 아직 확인되�
 4. König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`) — τ_eff 하락과 기준 펠릿 σ 하락이 한 논문에 함께 실려, 복합체 τ를 기준 σ와 나눠 읽어야 하는 이유가 드러난다.
 5. Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`) — DEM 기하 τ와 경로당 입자 수를 실험 τ_eff와 맞대어, 분포 폭 쟁점을 우리 접촉망이 민감하게 반응하는 입자 수와 잇는다.
 
-## 이 장의 논문 (17편)
+## 이 장의 논문 (19편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -82,8 +82,10 @@ SE 입도를 다룬 DEM이 실험 밀도를 재현하는지는 아직 확인되�
 | `shi2019_high_am_loading_particle_size_assb` | Shi et al. 2019 | High Active Material Loading in All‐Solid‐State Battery Electrode via Particle Size Optimization | 양극 이용률은 CAM 로딩과 입자 크기비 λ에 함께 달리고, 고로딩에서는 SE를 CAM보다 작게 하는 것이 가장 결정적이다. |
 | `park2020_dimension_controlled_se_percolation_contact_area` | Park et al. 2020 | Dimension-controlled solid oxide electrolytes for all-solid-state electrodes: Percolation pathways, specific contact area, and effective ionic conductivity | 흑연 음극 가상 전극에서 1D 원기둥 LLZO-Ta는 접촉면적을 잃는 대신 유효 이온전도도를 크게 높여 가장 좋은 성능을 낸다. |
 | `ohsaki2021_liquid_phase_shaking_li3ps4_size_control_fine_li2s` | Ohsaki et al. 2021 | Size control of sulfide-based solid electrolyte particles through liquid-phase synthesis | 액상 진탕 합성에서 원료 Li₂S를 미리 줄이면 LPS가 93 nm까지 작아지고, 이온전도도는 10⁻⁴ S/cm 대에 머문다. |
+| `sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric` | Sufian et al. 2021 | Influence of Fabric on Stress Distribution in Gap-Graded Soil | 간극 등급 흙의 DEM에서 가는 입자가 지는 응력 몫은 하나의 문턱 분율로 정해지지 않는다. 그 자리는 크기비, 밀도, 전단에 따라 달라진다. |
 | `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | Ghanshyam et al. 2021 | Impact of Sulfide-based Solid Electrolyte Particle Size Distribution on the Electrochemistry of ASSB via Impedance Study | 같은 Li₆PS₅Cl을 체로 나누면 50–150 µm 등급이 순수 SE와 복합양극 모두에서 이온 전도가 높고 굴곡도가 낮았다. |
 | `koenig2023_wet_milling_se_ion_tortuosity_composite_cathode` | König et al. 2023 | Mitigating the Ion Transport Tortuosity in Composite Cathodes of All-Solid-State Batteries by Wet Milling of the Solid Electrolyte Particles | SE를 습식으로 더 갈자 복합 양극의 τ_eff는 35.4에서 8.0으로 내려갔지만 순수 SE 펠릿 σ도 4.43에서 1.09 mS/cm로 떨어졌다. |
+| `nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm` | Nakamura et al. 2023 | Wet Milling of Sulfide Solid Electrolyte Powder for All-Solid-State Batteries and Its Application to Dry Coating of Cathode Active Material with Solid Electrolyte | 비정질 Li₃PS₄를 습식으로 갈면 가늘어지면서 합일도 일어나고, NCM 건식 코팅에는 D50 3.4 µm 가루가 가장 고르게 덮었다. |
 | `schlautmann2023_se_particle_size_composite_transport` | Schlautmann et al. 2023 | Impact of the Solid Electrolyte Particle Size Distribution in Sulfide‐Based Solid‐State Battery Composites | Li₆PS₅Cl 입도를 줄이면 무탄소 NCM811 복합양극의 공극이 줄어 이온전도와 용량이 오르지만, 전자전도는 거의 그대로다. |
 | `schneider2023_particle_size_pressure_transport` | Schneider et al. 2023 | Effect of Particle Size and Pressure on the Transport Properties of the Fast Ion Conductor t ‐Li₇ SiPS₈ | t-Li₇SiPS₈ 펠릿의 σ는 저압에서 입자 재배열과 접촉으로 오르고 고압에서 격자 압축으로 내려가며, 상대밀도보다 입경 분포가 σ를 더 잘 가른다. |
 | `jeong2024_operando_densification_chemomechanics_se_size_composite_cathode` | Jeong et al. 2024 | Operando Investigation on the Role of Densification and Chemo‐Mechanics on Solid‐State Cathodes | 고체전해질 입자를 3–5 µm에서 ≈1 µm로 줄이면 무하중 기공이 줄고 두께 방향 리튬화가 고르며 수명이 늘어난다. |
