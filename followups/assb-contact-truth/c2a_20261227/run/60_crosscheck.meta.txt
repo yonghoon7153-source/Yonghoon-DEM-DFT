@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261224/c2a_crosscheck.py --nodes /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/out --fit /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2a3/out/fit --tables /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2a_20261227/tables --grid uw --n 96
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-27T06:47:29Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 6159add137ff575c0c21a4a6b2a2d8e0ee8d3cb3
+copy_dirty: 0
+disk_free_start: 54515335168
+end_utc: 2026-12-27T06:49:04Z
+rc: 0
+elapsed_s: 94.94
+disk_free_end: 54512123904
+mem_peak_B: 1776967680

@@ -1,2 +1,6 @@
 {"t": 0.02, "total_B": 25862144}
 {"summary": true, "peak_B": 39956480, "n_samples": 5, "duration_s": 1.07, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}
+{"t": 0.0, "total_B": 12668928}
+{"summary": true, "peak_B": 40468480, "n_samples": 4, "duration_s": 0.83, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}
+{"t": 0.0, "total_B": 14479360}
+{"summary": true, "peak_B": 39239680, "n_samples": 2, "duration_s": 0.41, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}

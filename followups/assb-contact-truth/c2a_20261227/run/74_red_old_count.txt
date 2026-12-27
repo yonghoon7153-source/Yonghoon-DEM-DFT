@@ -1,0 +1,63 @@
+고치기 전의 세는 검산 (커밋 6159add1 의 recount_c2a3.py) 을 새 변조 시험 (recount_sensitivity.py) 에 건 결과 — RED.
+판정 뒤 코드 검토에서 '표의 여러 열과 요약의 일부를 견주지 않는다' 는 지적을 받고 시험을 새로 썼다. 이 기록은 고치기 전의 코드가 그 시험에서 정말 떨어진다는 확인이다 (rc 1). 고친 코드에 같은 시험을 건 결과는 74_count_sensitivity.stdout.log 다.
+
+바꾸지 않은 표: 어긋남 없음
+split_width_map.csv: 바꾼 것 17 · 잡음 13
+cells_s0.csv: 바꾼 것 28 · 잡음 9
+cells_s0p375.csv: 바꾼 것 28 · 잡음 9
+cells_s0p5.csv: 바꾼 것 28 · 잡음 9
+cells_s1.csv: 바꾼 것 28 · 잡음 9
+rule5_n0.csv: 바꾼 것 8 · 잡음 0
+rule2b.csv: 바꾼 것 14 · 잡음 6
+crb_ratio.csv: 바꾼 것 12 · 잡음 0
+c1a_cross.csv: 바꾼 것 16 · 잡음 0
+multistart.csv: 바꾼 것 13 · 잡음 0
+multistart_map.csv: 바꾼 것 15 · 잡음 0
+two_way.csv: 바꾼 것 16 · 잡음 0
+s11.csv: 바꾼 것 22 · 잡음 1
+summary.json: 바꾼 것 798 · 잡음 245
+s11.json: 바꾼 것 13 · 잡음 0
+바꾼 표 1056 개 가운데 301 개 잡음 · 그대로인 표는 통과
+rc 1
+
+놓친 것 가운데 앞의 40 줄:
+놓침 · split_width_map.csv · ① 과 ② 함께 한 칸 (100 째 줄: 0 → 1)
+놓침 · split_width_map.csv · W_s 중앙값의 중앙값 한 칸 (97 째 줄: 1 → 2)
+놓침 · split_width_map.csv · I_w 폭 중앙값의 중앙값 한 칸 (77 째 줄: 0.694497 → 0.695191)
+놓침 · split_width_map.csv · 비고 한 칸 (17 째 줄:  → x)
+놓침 · cells_s0.csv · truth 한 칸 (338 째 줄: s0 → s0x)
+놓침 · cells_s0.csv · med_W 한 칸 (1371 째 줄: 0.0694014 → 0.0694708)
+놓침 · cells_s0.csv · both 한 칸 (1144 째 줄: False → True)
+놓침 · cells_s0.csv · n_touch 한 칸 (848 째 줄: 0 → 1)
+놓침 · cells_s0.csv · med_s_hat 한 칸 (955 째 줄: -0.152237 → -0.152389)
+놓침 · cells_s0.csv · med_w_hat 한 칸 (56 째 줄: -0.5 → -0.5005)
+놓침 · cells_s0.csv · med_lam_K 한 칸 (927 째 줄: 0.321536 → 0.321858)
+놓침 · cells_s0.csv · min_lam_K 한 칸 (949 째 줄: 0.00419124 → 0.00419543)
+놓침 · cells_s0.csv · med_lam_A 한 칸 (1159 째 줄: 1354.24 → 1355.59)
+놓침 · cells_s0.csv · min_lam_A 한 칸 (900 째 줄: 4.66234e-05 → 4.667e-05)
+놓침 · cells_s0.csv · med_width_box 한 칸 (1335 째 줄: 0.0223267 → 0.022349)
+놓침 · cells_s0.csv · med_W_5.99 한 칸 (829 째 줄: 0.0239327 → 0.0239566)
+놓침 · cells_s0.csv · med_W_J1pct 한 칸 (217 째 줄: 0.00491241 → 0.00491732)
+놓침 · cells_s0.csv · med_Iw 한 칸 (1119 째 줄: 0.0215818 → 0.0216034)
+놓침 · cells_s0.csv · med_Iw_5.99 한 칸 (205 째 줄: 0.00464202 → 0.00464666)
+놓침 · cells_s0.csv · coverage 한 칸 (1090 째 줄: 0.95 → 0.95095)
+놓침 · cells_s0.csv · max_pieces 한 칸 (200 째 줄: 1 → 2)
+놓침 · cells_s0.csv · crb_ratio 한 칸 (1390 째 줄: 0.999514 → 1.00051)
+놓침 · cells_s0.csv · 열 'med_W_J1pct' 이 빠짐
+놓침 · cells_s0p375.csv · truth 한 칸 (1213 째 줄: s0.375 → s0.375x)
+놓침 · cells_s0p375.csv · med_W 한 칸 (60 째 줄: 1 → 2)
+놓침 · cells_s0p375.csv · both 한 칸 (1182 째 줄: False → True)
+놓침 · cells_s0p375.csv · n_touch 한 칸 (1207 째 줄: 0 → 1)
+놓침 · cells_s0p375.csv · med_s_hat 한 칸 (595 째 줄: 0.622867 → 0.62349)
+놓침 · cells_s0p375.csv · med_w_hat 한 칸 (881 째 줄: -1.01587 → -1.01689)
+놓침 · cells_s0p375.csv · med_lam_K 한 칸 (1435 째 줄: 0.368823 → 0.369192)
+놓침 · cells_s0p375.csv · min_lam_K 한 칸 (851 째 줄: 2.89318 → 2.89607)
+놓침 · cells_s0p375.csv · med_lam_A 한 칸 (406 째 줄: 19.4445 → 19.4639)
+놓침 · cells_s0p375.csv · min_lam_A 한 칸 (400 째 줄: 136.473 → 136.609)
+놓침 · cells_s0p375.csv · med_width_box 한 칸 (945 째 줄: 0.0114869 → 0.0114984)
+놓침 · cells_s0p375.csv · med_W_5.99 한 칸 (375 째 줄: 0.163274 → 0.163437)
+놓침 · cells_s0p375.csv · med_W_J1pct 한 칸 (1288 째 줄: 1 → 2)
+놓침 · cells_s0p375.csv · med_Iw 한 칸 (645 째 줄: 0.010865 → 0.0108759)
+놓침 · cells_s0p375.csv · med_Iw_5.99 한 칸 (796 째 줄: 0.00440246 → 0.00440686)
+놓침 · cells_s0p375.csv · coverage 한 칸 (1193 째 줄: 0.95 → 0.95095)
+놓침 · cells_s0p375.csv · max_pieces 한 칸 (90 째 줄: 1 → 2)

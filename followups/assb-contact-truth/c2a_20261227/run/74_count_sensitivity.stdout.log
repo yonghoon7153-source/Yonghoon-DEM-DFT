@@ -1,0 +1,17 @@
+바꾸지 않은 표: 어긋남 없음
+split_width_map.csv: 바꾼 것 17 · 잡음 17
+cells_s0.csv: 바꾼 것 28 · 잡음 28
+cells_s0p375.csv: 바꾼 것 28 · 잡음 28
+cells_s0p5.csv: 바꾼 것 28 · 잡음 28
+cells_s1.csv: 바꾼 것 28 · 잡음 28
+rule5_n0.csv: 바꾼 것 8 · 잡음 8
+rule2b.csv: 바꾼 것 14 · 잡음 14
+crb_ratio.csv: 바꾼 것 12 · 잡음 12
+c1a_cross.csv: 바꾼 것 16 · 잡음 16
+multistart.csv: 바꾼 것 13 · 잡음 13
+multistart_map.csv: 바꾼 것 15 · 잡음 15
+two_way.csv: 바꾼 것 16 · 잡음 16
+s11.csv: 바꾼 것 22 · 잡음 22
+summary.json: 바꾼 것 798 · 잡음 798
+s11.json: 바꾼 것 13 · 잡음 13
+바꾼 표 1056 개 가운데 1056 개 잡음 · 그대로인 표는 통과

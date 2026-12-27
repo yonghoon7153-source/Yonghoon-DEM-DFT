@@ -1,6 +1,9 @@
 {
  "n": 40,
  "verdict_bits_differ": 0,
+ "cover_differ": 0,
+ "touch_differ": 0,
+ "n_touch": 8,
  "max_abs_d_chi2_min": 2.6338966563344e-09,
  "code_higher_than_mine_max": 2.6338966563344e-09,
  "max_rel_d_lam": 2.5931202478549696e-09,
