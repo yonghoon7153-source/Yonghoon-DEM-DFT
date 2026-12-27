@@ -1,4 +1,4 @@
-"""Stage 4 of the Suyoung 3D engine: does the share of the load that the active material (AM) carries inside a pressed bed still hang on the grid, and how far does it scatter?
+"""Stage 4 of the Suyoung 3D engine: how many cells across an SE grain are enough, judged by the share of the load that the active material (AM) carries inside a pressed bed?
 DEVELOPMENT_DATA_ONLY, physics_result false.
 
 What is asked, the lines and what every answer asks of stage 5: docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md.
@@ -10,17 +10,23 @@ into the run folder (the lanes of stage 3 start their children by that name) tha
   word YIELD                                           the author's word on the start line: exit code 0 only for the yield value that the plan has for friction 0.5
 
 What is different:
-  walk        a fixed list of runs, no search: two packings on 12 and 14 cells, repeats that stand half a cell further in the grid, one run without friction.  A run that breaks down is not
-              done again: the arithmetic repeats, and so would the stop
-  weigh       from the readings the lines and the ending; the judge asks the same function
+  walk        a fixed list of runs, no search: two packings on 8, 12 and 14 cells, repeats that stand half a cell further in the grid, and one run each without friction between SE grains, with
+              less friction of AM, and with a slower lid.  A run that breaks down is not done again: the arithmetic repeats, and so would the stop
+  weigh       from the readings the scatter, what may be left over on 8 and on 12 cells, and the ending; the judge asks the same function
   make_bed    the locked packing with AM and SE; the surface points are kept on the disk (kept_marks): their last digits hang on the kind of processor, and the engine would refuse a state
               that was begun on another one
-  room_for    14 cells fill the card.  Every start of the engine gets as many colours as it needs and only the layers of the grid below the lid (lowered): the numbers do not hang on it
-  reading     the share is the mean of the engine's read-out over the stretch in which the lid stood still; once more from the strain of the points by another formula (loads)
+  room_for    14 cells fill the card.  There every start of the engine gets as many colours as it needs and only the layers of the grid below the lid (lowered): the numbers do not hang on it
+  reading     the share is the mean of the engine's read-out over the stretch in which the lid stood still; once more from the strain of the points by another formula (loads).  A run is read
+              only under the two conditions of the registration (why_not_read); one that does not meet them counts as broken down
+  grain_map, am_pairs     kept beside it for later: which grain fills which voxel; how near the surfaces of neighbouring AM grains came
+  pack        the tar file of stage 3 with the grain maps in it
 
 There is no exclamation mark in this file.
 """
+import contextlib
 import dataclasses
+import hashlib
+import io
 import json
 import math
 import os
@@ -29,22 +35,27 @@ import re
 import shutil
 import signal
 import sys
+import tarfile
+import time
 
 import suyoung_3d_stage3_run as s3
 
 CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "am_share_inside", "am_share_lid", "am_share_floor", "e_kinetic", "unsolved",
          "surface_points_lost", "pairs_without_surface_points", "recolourings", "list_use", "nodes_two", "nodes_three_or_more")
 SLICES, BAND = 20, (5, 15)                          # of the height, for the table of the loads; the band of the registered share (1/4 to 3/4) is made of whole slices
-LEFT_AT_14 = (2.8, 6.0)                             # what is left between 14 cells and none, in differences from 12 to 14: error falling with the square of the cell, with the cell
 T95 = {3: 4.303, 5: 2.776, 8: 2.365}               # numbers of packings that stage 5 may take, and Student's t (95 %) for the mean of so many
 
 
 # --- the runs, and what their readings say ---------------------------------------------------------------------------------------------------------------------------------
 
+WORDS = dict(x="x 로 반 칸 옮김", y="y 로 반 칸 옮김", xy="x · y 로 반 칸 옮김", mu00="SE 끼리 마찰 0", am025="AM 이 낀 마찰 0.25", slow="판 절반 속도")
+ARMS = dict(mu00="SE 끼리의 마찰 0.5 → 0 (항복은 저마다 맞춘 값)", am025="AM 이 낀 마찰 0.5 → 0.25", slow="30 MPa 뒤의 판을 절반 속도로")
+
+
 def named(run):
-    """The name of a run in words: s202_c12_half -> s202 · 12 칸 · 반 칸 옮김."""
+    """The name of a run in words: s202_c8_xy -> s202 · 8 칸 · x · y 로 반 칸 옮김."""
     pack, cells, *more = run.split("_")
-    return f"{pack} · {cells[1:]} 칸" + "".join(dict(half=" · 반 칸 옮김", mu00=" · 마찰 0")[q] for q in more)
+    return " · ".join([pack, f"{cells[1:]} 칸", *(WORDS[q] for q in more)])
 
 
 def key(spec):
@@ -56,16 +67,22 @@ def cells_of(p, spec):
     return p.get("cells", {}).get(str(spec["cells"]), spec["cells"])
 
 
+def is_read(q):
+    """A reading that can be weighed: its share, its solid fraction and the shares of its grains are numbers."""
+    return "share" in q and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (q["share"], q["solid"], *q["grains"]))
+
+
 def walk(p, seen):
     """What may start now (every run that was neither read nor broke down, in the order of the plan) and what the readings say so far.  seen: {run: {failed: times, share: .., ..}}."""
     w = p["walk"]
     broke = [q["run"] for q in w["runs"] if "share" not in seen.get(q["run"], {}) and seen.get(q["run"], {}).get("failed", 0) >= w["tries"]]
     left = [dict(q) for q in w["runs"] if "share" not in seen.get(q["run"], {}) and q["run"] not in broke]
     out = dict(weigh(p, seen), runs=left, broke=broke, last=True)
+    odd = [run for run, q in seen.items() if "share" in q and not is_read(q)]
     if left:
-        out.update(ending=None, why=[], next=[])
-    elif broke:
-        out["why"] = out["why"] + ["스스로 멈춘 런: " + " / ".join(map(named, broke))]
+        out.update(ending=None, grid=None, packings=None, many=None, why=[], next=[], beside=[])
+    else:
+        out["why"] += [f"{words}: " + " / ".join(map(named, runs)) for words, runs in (("스스로 멈춘 런", broke), ("읽은 값이 수가 아닌 런", odd)) if runs]
     return out
 
 
@@ -84,72 +101,188 @@ def few_or_many(one, two):
     return (whole * whole / squares if squares else 0.0), (abs(sum(d)) / whole if whole else 0.0)
 
 
+def factor(used, a, b):
+    """How far a reading on the grid 'used' may still be off, in units of the difference between the grids a and b (cells across a grain, a the coarser), when the error goes with the size of the
+    cell: from 8 and 14 cells 7/3 on 8 and 14/9 on 12; from 12 and 14 cells 10.5 and 7."""
+    return a * b / (used * (b - a))
+
+
+def left_over(f, r):
+    """What may be left over (registration_draft.md 3).  f: {cells: reading} on three grids; r: scatter of such a reading.  far: largest difference of the three and twice the scatter; in_line:
+    whether 12 and 14 cells lie as near to each other as an error that goes with the cell wants it; on: {cells: how far off} on the two coarser grids.  Out of line the pair of close grids is
+    asked too, and the larger answer counts."""
+    a, b, c = sorted(f)
+    apart = lambda i, j: abs(f[i] - f[j])
+    far, edge = max(apart(a, b), apart(a, c), apart(b, c)) + 2.0 * r, a * (c - b) / (b * (c - a)) * apart(a, c) + 2.0 * r
+    in_line = apart(b, c) < edge
+    return dict(far=far, edge=edge, close=apart(b, c), in_line=in_line, on={u: factor(u, a, c) * far if in_line else max(factor(u, a, c) * far, factor(u, b, c) * apart(b, c)) for u in (a, b)})
+
+
+def at_least(f, grids):
+    """The same before all is read: so much is left over whatever comes, on the two coarser of the grids.  f: {cells: reading} of those there are, two or three."""
+    return {u: factor(u, grids[0], grids[-1]) * (max(f.values()) - min(f.values())) for u in grids[:-1]}
+
+
 def weigh(p, seen):
-    """The differences, the lines, the ending (registration_draft.md 3), and what it asks of stage 5 (4)."""
-    line, got = p["walk"]["lines"], {q: v for q, v in seen.items() if "share" in v}
-    packs = list(p["packs"])
+    """The scatter, what may be left over, the ending (registration_draft.md 3) and what is always told beside it, in numbers; said() puts them into words.  Every line is asked here and nowhere
+    else, and the numbers of the lines are those of the plan."""
+    w, packs = p["walk"], list(p["packs"])
+    line, grids = w["lines"], w["grids"]
+    coarse, middle, fine = grids
+    got, plain, base = {k: q for k, q in seen.items() if is_read(q)}, {q["run"]: q for q in w["runs"]}, lambda q: f"{q['pack']}_c{q['cells']}"
 
     def apart(one, two):
+        """How far two lies from one; None as long as one of them is not read."""
         if one not in got or two not in got:
             return None
         a, b = got[one], got[two]
         n, same_way = few_or_many(a["grains"], b["grains"])
-        return dict(one=one, two=two, share=b["share"] - a["share"], solid=b["solid"] - a["solid"], se_part=abs(b["share"] - a["share"]) / max(1.0 - a["share"], 1.0 - b["share"], 1e-9), grains=n, same_way=same_way)
-    grid = {k: apart(f"{k}_c12", f"{k}_c14") for k in packs}
-    again = {k: apart(f"{k}_c12", f"{k}_c12_half") for k in packs}
-    zero = next((q for q in (apart(f"{k}_c12", f"{k}_c12_mu00") for k in packs) if q is not None), None)
-    between = {c: apart(f"{packs[0]}_c{c}", f"{packs[1]}_c{c}") for c in (12, 14)}
-    pairs, repeats = [q for q in grid.values() if q], [q for q in again.values() if q]
+        return dict(one=one, two=two, share=b["share"] - a["share"], solid=b["solid"] - a["solid"], grains=n, same_way=same_way)
 
-    def word(what):
-        """SAME, GRID or SCATTER for one of the two quantities; None while a pair or every repeat is missing."""
-        if len(pairs) < len(grid) or not repeats:
-            return None
-        if any(abs(q[what]) >= 0.5 * line[what] for q in repeats):
-            return "SCATTER"
-        return "GRID" if any(abs(q[what]) >= line[what] for q in pairs) else "SAME"
-    out = dict(grid=grid, again=again, zero=zero, between=between, share=word("share"), solid=word("solid"), why=[], next=[])
-    if out["share"] is None:
-        lost = [named(f"{k}_c{c}") for k in packs for c in (12, 14) if f"{k}_c{c}" not in got]
-        out.update(ending="HOLD", why=["바탕 넷이 다 있지 않다: " + " / ".join(lost)] if lost else ["되풀이가 하나도 없어 흔들림을 모른다"], next=["단계 ⑤ 로 가지 않는다.  까닭을 먼저 본다"])
-        return out
-    out["ending"] = out["share"]
-    over = [q for q in pairs if abs(q["share"]) >= line["share"]]
-    out["many"] = any(q["grains"] > line["few_grains"] for q in over)
-    d = max((q for q in between.values() if q), key=lambda q: abs(q["share"]))
-    n = out["packings"] = packings_for(d["share"], line["share"])
-    counted = f"두 충전의 몫이 {abs(d['share']):.3f} 다르다 → 평균을 ±{line['share']:g} 안에 두려면 충전 {'여덟보다 많이 (상자를 먼저 키운다)' if n is None else f'{n} 개쯤'}"
-    out["why"] = [f"{named(q['two'])} − 12 칸: AM 몫 {q['share']:+.3f} (선 {line['share']:g})" for q in pairs] + [f"{named(q['two'])}: AM 몫 {q['share']:+.3f} (선 {0.5 * line['share']:g})" for q in repeats]
-    if out["share"] == "SAME":
-        most = max(abs(q["share"]) for q in pairs)
-        out["next"] = ["단계 ⑤ 는 12 칸 · 지금 상자로 간다", counted + " · 셋에서 시작해 넓으면 하나씩 더한다",
-                       f"수렴이 아니다: 14 칸에서 남았을 몫은 {LEFT_AT_14[0] * most:.3f}–{LEFT_AT_14[1] * most:.3f} 까지일 수 있다 (오차가 칸의 제곱 – 한 제곱으로 준다고 칠 때 [산술]) → 단계 ⑤ 의 몫 옆에 적는다"]
-    elif out["share"] == "GRID":
-        out["next"] = (["여러 알갱이가 함께 움직였다 (" + " · ".join(f"{q['grains']:.0f} 알갱이" for q in over) + "): 단계 ⑤ 에서 AM 몫과 SE 압력을 말하지 않는다", "그 말을 하려면 작은 상자에서 16 칸까지 재거나 접촉의 표현을 먼저 고친다"] if out["many"] else
-                       ["몇 알갱이가 만든 차다 (" + " · ".join(f"{q['grains']:.0f} 알갱이" for q in over) + "): 12 칸 그대로 · 충전 여덟 · 몫은 충전의 평균으로만 말한다"])
+    def kept(q, limits, smaller=False):
+        """The same with inside: {quantity: whether it is at most (or, with smaller, below) its limit}, and met: all of them."""
+        inside = {k: abs(q[k]) < v if smaller else abs(q[k]) <= v for k, v in limits.items()} if q else {}
+        return dict(q, inside=inside, met=all(inside.values())) if q else None
+    from_base = lambda differs: {q["run"]: apart(base(q), q["run"]) for q in w["runs"] if differs(q, plain[base(q)])}                            # {run: how far from its base run}
+    pairs = {k: {f"{a}-{b}": apart(f"{k}_c{a}", f"{k}_c{b}") for a, b in ((coarse, middle), (coarse, fine), (middle, fine))} for k in packs}
+    out = dict(pairs=pairs, between={c: apart(f"{packs[0]}_c{c}", f"{packs[1]}_c{c}") for c in grids}, shares={k: {c: got[f"{k}_c{c}"]["share"] for c in grids if f"{k}_c{c}" in got} for k in packs},
+               again=from_base(lambda q, b: not q["shift"] == b["shift"]), old={k: kept(q[f"{middle}-{fine}"], line["old"], smaller=True) for k, q in pairs.items()},
+               friction={k: kept(q, line["friction"]) for k, q in from_base(lambda q, b: not (q["mu"], q["mu_am"]) == (b["mu"], b["mu_am"])).items()},
+               speed={k: kept(q, line["speed"]) for k, q in from_base(lambda q, b: not q["lid"] == b["lid"]).items()})
+
+    # the scatter, and what may be left over
+    there = [q for q in out["again"].values() if q]
+    rms = lambda what: math.sqrt(sum(q[what] ** 2 for q in there) / len(there)) if there else None
+    scatter = dict(n=len(there), of=len(out["again"]), share=rms("share"), solid=rms("solid"))
+    left = {k: {what: left_over({c: got[f"{k}_c{c}"][what] for c in grids}, scatter[what]) for what in ("share", "solid")} if there and all(pairs[k].values()) else None for k in packs}
+    meets = {k: q and {c: v <= line["left_over"] for c, v in q["share"]["on"].items()} for k, q in left.items()}
+
+    # the ending: the first of these that holds
+    calm = scatter["share"] < line["scatter"] if there else None
+    lost, few = [f"{k}_c{c}" for c in grids for k in packs if f"{k}_c{c}" not in got], len(out["again"]) - len(there)
+    if lost or few > line["repeats_lost"]:
+        ending, grid = "HOLD", None
+    elif not calm:
+        ending, grid = "SCATTER", None
+    elif all(q[coarse] for q in meets.values()):
+        ending, grid = "EIGHT", coarse
+    elif all(q[middle] for q in meets.values()):
+        ending, grid = "TWELVE", middle
     else:
-        out["next"] = ["뜻 없는 흔들림이 선의 반을 넘는다: 격자 이야기를 하지 않는다", "단계 ⑤ 에서 한 런의 몫은 ± 와 함께만 적고, 충전 여덟이나 더 큰 상자로 간다"]
-    out["next"].append(dict(SAME="고체 몫도 선 안이다", GRID=f"고체 몫은 격자에 달렸다 (선 {line['solid']:g}): 단계 ⑤ 의 기공에는 12 → 14 칸의 차를 붙여 적는다", SCATTER=f"고체 몫이 되풀이에서 선의 반 ({0.5 * line['solid']:g}) 넘게 흔들린다: 기공도 ± 와 함께만")[out["solid"]])
-    loose = max(q["se_part"] for q in pairs)
-    out["next"].append(f"SE 가 지는 몫은 두 격자에서 {100 * loose:.0f} % 다르다 (선 {100 * line['se_part']:g} %) → 단계 ⑤ 에서 SE 압력을 " + ("말해도 된다" if loose < line["se_part"] and out["share"] == "SAME" else "말하지 않는다"))
-    if zero is not None:
-        near = abs(zero["share"]) < line["share"] and abs(zero["solid"]) < line["solid"]
-        out["next"].append(f"SE 끼리의 마찰 0 ↔ 0.5 (항복은 저마다 맞춘 값): AM 몫 {zero['share']:+.3f} · 고체 몫 {zero['solid']:+.4f} → 단계 ⑤ 는 " + ("마찰 0.5 하나로" if near else "두 마찰을 다 돈다"))
+        ending, grid = "GRID", middle
+
+    # what it asks of stage 5, on the grid that was chosen; where none was, the numbers are those of 12 cells
+    at = None if ending == "HOLD" else grid or middle
+    worst = [max(pairs[k].values(), key=lambda q: abs(q["share"])) for k in packs if not meets[k][middle]] if ending == "GRID" else []
+    many = any(q["grains"] > line["few_grains"] for q in worst) if worst else None
+    enough = None if at is None else packings_for(out["between"][at]["share"], line["mean"])
+    se = dict.fromkeys(packs)
+    for k in packs if at else []:
+        part, off = 1.0 - got[f"{k}_c{at}"]["share"], left[k]["share"]["on"][at]
+        se[k] = dict(part=part, left=off, ratio=off / part if part > 0 else None, met=part > 0 and off / part <= line["se_part"])
+    out.update(scatter=dict(scatter, met=calm), left=left, meets=meets, lost=lost, few=few, ending=ending, grid=grid, at=at, worst=worst, many=many, enough=enough, se=se, se_told=ending in ("EIGHT", "TWELVE") and all(q["met"] for q in se.values()),
+               packings=dict(EIGHT=8, TWELVE=enough, GRID=None if many else 8, SCATTER=8, HOLD=None)[ending])
+    return dict(out, **said(p, out))
+
+
+COUNT = {3: "셋", 5: "다섯", 8: "여덟"}
+scatter_words = lambda q: f"흔들림 (되풀이 {q['of']} 개 가운데 {q['n']} 개)"
+
+
+def said(p, w):
+    """The numbers of weigh() in words.  why: what led to the ending; next: what stage 5 does (4); beside: what is always told; table: one row for every line."""
+    line, grids = p["walk"]["lines"], p["walk"]["grids"]
+    (coarse, middle, fine), ending, at = grids, w["ending"], w["at"]
+    if ending == "HOLD":
+        why = ([f"바탕 여섯이 다 있지 않다: {' / '.join(map(named, w['lost']))}"] if w["lost"] else []) + ([f"되풀이 {w['scatter']['of']} 개 가운데 {w['few']} 개를 못 읽었다 ({line['repeats_lost']} 개까지는 된다)"] if w["few"] > line["repeats_lost"] else [])
+    else:
+        why = [f"{k}: {' · '.join(map(str, grids))} 칸의 AM 몫 {' · '.join(f'{v:.3f}' for v in w['shares'][k].values())} → 남은 오차 " + " · ".join(f"{c} 칸 {v:.3f}" for c, v in q["share"]["on"].items()) + f" (선 {line['left_over']:g})"
+               + ("" if q["share"]["in_line"] else f" · 세 점이 한 줄로 서지 않아 {middle} ↔ {fine} 칸의 차로도 셈") for k, q in w["left"].items()]
+        why.append(f"{scatter_words(w['scatter'])}: AM 몫 {w['scatter']['share']:.4f} (선 {line['scatter']:g})")
+        counted = f"두 충전의 몫이 {at} 칸에서 {abs(w['between'][at]['share']):.3f} 다르다"
+    if ending == "HOLD":
+        after = ["단계 ⑤ 로 가지 않는다.  까닭을 먼저 본다"]
+    elif ending == "SCATTER":
+        after = ["격자 이야기를 하지 않는다", "한 런의 몫은 ± 와 함께만 적고, 충전 여덟이나 더 큰 상자로 간다"]
+    elif ending == "EIGHT":
+        after = [f"단계 ⑤ 는 {coarse} 칸 · 충전 여덟 (카드 하루)", counted + ("" if w["enough"] else f": 여덟으로도 평균이 ±{line['mean']:g} 안에 들지 않을 수 있다 → 상자도 키운다 [짝 하나로 본 어림]"),
+                 f"함께 볼 것: 맞춘 항복의 순수 SE 기공이 {coarse} 칸에서도 창 안인지 (단계 ③ 의 {coarse} 칸 침대에서 읽는다 · 밖이면 항복을 {coarse} 칸에서 다시 맞추고 s202 를 그 값으로 한 번 더)",
+                 f"함께 잴 것: 접촉 넓이와 되돌아옴은 {coarse} ↔ {middle} 칸 한 짝으로 따로 (하중보다 격자에 예민하다)"]
+    elif ending == "TWELVE":
+        after = [f"단계 ⑤ 는 {middle} 칸 · 충전 셋에서 시작", f"{counted} → 평균을 ±{line['mean']:g} 안에 두려면 " + (f"충전 {COUNT[w['enough']]}" if w["enough"] else "여덟보다 많이 든다: 상자부터 키운다") + " [짝 하나로 본 어림]"]
+    else:
+        which = " / ".join(f"{two_grids(q)} · {q['grains']:.0f} 알갱이" for q in w["worst"])
+        after = ([f"여러 알갱이가 함께 움직였다 ({which}): 단계 ⑤ 에서 AM 몫과 SE 압력을 말하지 않는다", "그 말을 하려면 작은 상자에서 16 칸까지 재거나 접촉의 표현을 먼저 고친다"] if w["many"] else
+                 [f"몇 알갱이가 만든 차다 ({which}): {middle} 칸 · 충전 여덟 · 몫은 충전의 평균으로만 말한다"])
+    beside = [old_words(p, w)] + arm_words(p, w, go=not ending == "HOLD")
+    if at is not None:
+        where = f"{at} 칸" if w["grid"] else f"고른 격자가 없어 {at} 칸에서 셈"
+        beside += [f"고체 몫에는 ± 를 붙여 적는다 ({where}): " + " · ".join(f"{k} ±{q['solid']['on'][at]:.4f}" for k, q in w["left"].items()),
+                   f"SE 가 지는 몫 ({where}): " + " · ".join(f"{k} {q['part']:.3f} 에 남은 오차 {q['left']:.3f}" + ("" if q["ratio"] is None else f" = {100 * q['ratio']:.0f} %") for k, q in w["se"].items())
+                   + f" (선 {100 * line['se_part']:g} %) → SE 압력을 " + ("말해도 된다" if w["se_told"] else "말하지 않는다")]
+    return dict(why=why, next=after, beside=beside, table=table(p, w))
+
+
+def two_grids(q):
+    """s202_c8 and s202_c12 -> s202 · 8 → 12 칸."""
+    (pack, a), (_, b) = (q[k].split("_c") for k in ("one", "two"))
+    return f"{pack} · {a} → {b} 칸"
+
+
+def old_words(p, w):
+    """The line of the waves before, 12 against 14 cells: told, and no more."""
+    line, (_, middle, fine) = p["walk"]["lines"]["old"], p["walk"]["grids"]
+    each = [f"{k} 읽지 못했다" if q is None else f"{k} AM 몫 {q['share']:+.3f} · 고체 몫 {q['solid']:+.4f} {'선 안' if q['met'] else '선 밖'}" for k, q in w["old"].items()]
+    return f"전의 선 · {middle} ↔ {fine} 칸 (AM 몫 {line['share']:g} · 고체 몫 {line['solid']:g}): " + " / ".join(each) + " — 이것만으로는 격자를 고르지 않는다"
+
+
+def arm_words(p, w, go):
+    """The arms, each beside its base run.  go: what it means for stage 5 is said too."""
+    line, out = p["walk"]["lines"], []
+    for kind, inside, outside in (("friction", "단계 ⑤ 는 마찰 0.5 하나로", "단계 ⑤ 는 그 마찰의 두 값을 다 돈다"), ("speed", "단계 ⑤ 의 판은 지금 속도 그대로", "단계 ⑤ 의 판을 절반 속도로")):
+        for run, q in w[kind].items():
+            words = ARMS[run.split("_")[-1]]
+            if q is None:
+                out.append(f"{words}: 읽지 못했다" + (" → 단계 ⑤ 에서 어느 쪽인지 모른다" if go else ""))
+            else:
+                out.append(f"{words}: AM 몫 {q['share']:+.3f} · 고체 몫 {q['solid']:+.4f} (선 {line[kind]['share']:g} · {line[kind]['solid']:g}) {'선 안' if q['met'] else '선 밖'}" + (f" → {inside if q['met'] else outside}" if go else ""))
     return out
+
+
+def table(p, w):
+    """One row for every line: what, the line, the value, whether it is kept (None: not known)."""
+    line, (_, middle, fine), rows = p["walk"]["lines"], p["walk"]["grids"], []
+    row = lambda what, limit, value, met: rows.append([what, limit, "–" if met is None else value, met])
+    for k, q in w["left"].items():
+        for c in p["walk"]["grids"][:2]:
+            row(f"{k} · 남은 오차 · {c} 칸", f"≤ {line['left_over']:g}", q and f"{q['share']['on'][c]:.4f}", q and w["meets"][k][c])
+        row(f"{k} · 세 점이 한 줄로 서나 · {middle} ↔ {fine} 칸의 차", f"< {q['share']['edge']:.4f}" if q else "–", q and f"{q['share']['close']:.4f}", q and q["share"]["in_line"])
+    row("흔들림 · AM 몫", f"< {line['scatter']:g}", w["scatter"]["n"] and f"{w['scatter']['share']:.4f}", w["scatter"]["met"])
+    for k, q in w["old"].items():
+        for what, words in (("share", "AM 몫"), ("solid", "고체 몫")):
+            row(f"{k} · 전의 선 · {middle} ↔ {fine} 칸 · {words}", f"< {line['old'][what]:g}", q and f"{q[what]:+.4f}", q and q["inside"][what])
+    for k, q in w["se"].items():
+        row(f"{k} · 남은 오차 ÷ SE 가 지는 몫", f"≤ {100 * line['se_part']:g} %", q and ("–" if q["ratio"] is None else f"{100 * q['ratio']:.0f} %"), q and q["met"])
+    for kind in ("friction", "speed"):
+        for run, q in w[kind].items():
+            for what, words in (("share", "AM 몫"), ("solid", "고체 몫")):
+                row(f"{named(run)} · {words}", f"≤ {line[kind][what]:g}", q and f"{q[what]:+.4f}", q and q["inside"][what])
+    return rows
 
 
 # --- the beds -----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def shifted(bed, cells):
-    """The same bed so many cells further in x and in y: its grains lie elsewhere in the grid, nothing else is new.  Not up or down: floor and lid stand on the grid."""
+    """The same bed so many cells further in x and in y (cells: a pair): its grains lie elsewhere in the grid, nothing else is new.  Not up or down: floor and lid stand on the grid."""
     import numpy as np
+    dx, dy = (float(q) for q in cells)
 
     def moved(a):
         a = a.astype(np.float64)
-        a[:, 0] = (a[:, 0] + cells * bed.dx) % 1.0
-        a[:, 1] = (a[:, 1] + cells * bed.dx) % bed.area
+        a[:, 0] = (a[:, 0] + dx * bed.dx) % 1.0
+        a[:, 1] = (a[:, 1] + dy * bed.dx) % bed.area
         return a
-    return dataclasses.replace(bed, x=moved(bed.x), mx=moved(bed.mx), info=dict(bed.info, shifted_cells=cells))
+    return dataclasses.replace(bed, x=moved(bed.x), mx=moved(bed.mx), info=dict(bed.info, shifted_cells=[dx, dy]))
 
 
 def kept_marks(bed, name):
@@ -180,13 +313,13 @@ def kept_marks(bed, name):
 
 def make_bed(eng, p, spec):
     k = p["packs"][spec["pack"]]
-    bed = eng.bed_from_packing(cells_per_d_se=cells_of(p, spec), seed=k["seed"], mu_am_am=p["mu_am"]["am"], mu_am_se=p["mu_am"]["se"], mu_se_se=spec["mu"], materials=(eng.material_am(), eng.material_se(sigma_y_gpa=spec["sy"])), **p["box"])
+    bed = eng.bed_from_packing(cells_per_d_se=cells_of(p, spec), seed=k["seed"], mu_am_am=spec["mu_am"], mu_am_se=spec["mu_am"], mu_se_se=spec["mu"], materials=(eng.material_am(), eng.material_se(sigma_y_gpa=spec["sy"])), **p["box"])
     if not (bed.info["pack_sha256"], bed.info["n_am"], bed.info["n_se"]) == (k["sha256"], k["n_am"], k["n_se"]):
         raise SystemExit(f"ANOTHER_PACKING: {spec['pack']}: its grains are not where the plan has them")
     bed.info["pack"] = spec["pack"]
-    if spec["shift"]:
+    if any(spec["shift"]):
         bed = shifted(bed, spec["shift"])
-    return kept_marks(bed, f"{spec['pack']}_c{spec['cells']}" + (f"_{spec['shift']:g}" if spec["shift"] else ""))
+    return kept_marks(bed, "_".join([spec["pack"], f"c{spec['cells']}", *(f"{q:g}" for q in spec["shift"])]))
 
 
 # --- room on the card ----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -230,11 +363,11 @@ def room_for(p, spec, asked, state):
     for spare in spares:
         got = [a + b if c <= a else c for a, b, c in zip(asked.get("colours") or colours, spare, colours)]
         for much in (later, lists):
-            if fields_gb(q, got, much, layers) <= p["fields_gb"]:
+            if fields_gb(q, got, much, layers) <= q["pool_gb"] - 1:
                 return got, much, layers, places
-    if fields_gb(q, got, lists, layers) <= p["fields_gb_most"]:                      # nothing to spare: up to the edge
+    if fields_gb(q, got, lists, layers) <= q["pool_gb"]:                             # nothing to spare: up to the edge
         return got, lists, layers, places
-    raise SystemExit(f"NO_ROOM_ON_THE_CARD: {named(spec['run'])}: colours {got}, lists {lists:g}, {layers} layers need {fields_gb(q, got, lists, layers):.1f} GB, {p['fields_gb_most']:g} are allowed")
+    raise SystemExit(f"NO_ROOM_ON_THE_CARD: {named(spec['run'])}: colours {got}, lists {lists:g}, {layers} layers need {fields_gb(q, got, lists, layers):.1f} GB, {q['pool_gb']:g} are allowed")
 
 
 def more_room(message, rec):
@@ -264,12 +397,13 @@ def look_at_the_card(eng, path, arch, after=50):
 # --- one run, in a process of its own ------------------------------------------------------------------------------------------------------------------------------------
 
 def press(run):
-    """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest."""
+    """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest, or the run may
+    not be read (NotRead)."""
     if s3.of_another_plan():                                                         # a newer block was pasted while the job ran
         print(s3.of_another_plan())
         return 2
     p, rec = s3.plan(), s3.ledger(run)
-    spec, name, eng, lid = rec["spec"], rec["engine_name"], s3.engine(), p["lids"]["main"]
+    spec, name, eng, lid = rec["spec"], rec["engine_name"], s3.engine(), p["lids"][rec["spec"]["lid"]]
     s3.arithmetic(eng)
     s3.count_lost(eng, p["lost_share"])
     s3.hold_until_still(eng, p["still"][str(spec["cells"])], p["servo_mean_frames"])
@@ -284,7 +418,7 @@ def press(run):
         print(f"room: colours {colours}, lists {lists:g}, {layers} of {bed.nz} layers, fields {fields_gb(p['beds'][key(spec)], colours, lists, layers):.1f} GB")
         here = bed if places is None else lowered(eng, bed, *places, layers)
         print(s3.ENGINE_STARTS, flush=True)
-        eng.start(p["arch"], p["threads"], p["pool_gb"])
+        eng.start(p["arch"], p["threads"], p["beds"][key(spec)]["pool_gb"])
         try:
             got = eng.run_bed(here, s3.BEDS, name=name, target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], stop_after="hold", hold_steps=p["hold_steps"],
                               damp_hold=p["damp_hold"], state_every_steps=p["state_every_steps"], resume=None if state is None else str(state), engine_options=dict(p["engine"], n_colours=tuple(colours), list_fraction=lists))
@@ -302,34 +436,50 @@ def press(run):
         q = s3.held(done)["still"]
         print(f"NOT_STILL: after {s3.held(done)['steps_hold']} steps of hold: lid {q.get('lid_mpa', math.nan):.2f}, floor {q.get('floor_mpa', math.nan):.2f} MPa, porosity moved by {q.get('porosity_change_pct', math.nan):.3f} points in the last {p['still'][str(spec['cells'])]['steps']}")
         return s3.NOT_STILL
-    s3.write(s3.OUT / "readings" / f"{run}.json", reading(bed, p, spec, name, done))
+    try:
+        got = reading(bed, p, spec, name, done)
+    except NotRead as why:
+        print(why)
+        return s3.NOT_STILL
+    s3.write(s3.OUT / "readings" / f"{run}.json", got)
     return 0
 
 
-def loads(bed, z, F1, height, chunk=2_000_000):
+class NotRead(RuntimeError):
+    """The bed was pressed and its lid stands still, but a condition of the registration under which it is read is not met.  The arithmetic repeats: such a run is not done again."""
+
+
+def loads(bed, z, F1, height, chunk=2_000_000, now=None):
     """Vertical load of the points, once more from their strain: sum of -tau_zz x volume (GPa um3; tau: Kirchhoff stress), by slice of the height for AM and SE, and for every AM grain in the
-    band of the registered share and as a whole.  z: heights above the floor (um).  F1: F - 1.  NumPy in double precision, eigenvalues of F F^T: no code in common with the engine's
-    read-out, which takes singular values in float32 on the card."""
+    band of the registered share and as a whole.  By slice as well the volume that they fill now (um3).  behind, behind_um3: what lies behind the floor or the lid, in no slice.  z: heights above
+    the floor (um).  F1: F - 1.  now: an array that takes the volume of every point.  NumPy in double precision, eigenvalues of F F^T: no code in common with the engine's read-out, which takes
+    singular values in float32 on the card."""
     import numpy as np
     n_am, am = bed.info["n_am"], [i for i, m in enumerate(bed.materials) if m.name == "AM"][0]
     mu, lam = (np.array(q) for q in zip(*((m.e_gpa / 2 / (1 + m.nu), m.e_gpa * m.nu / (1 + m.nu) / (1 - 2 * m.nu)) for m in bed.materials)))
-    slices, band, whole, middle, count = np.zeros((2, SLICES)), np.zeros(n_am), np.zeros(n_am), np.zeros(n_am), np.zeros(n_am)
+    slices, filled, behind, band, whole, middle, count = np.zeros((2, SLICES)), np.zeros((2, SLICES)), np.zeros((2, 2)), np.zeros(n_am), np.zeros(n_am), np.zeros(n_am), np.zeros(n_am)
     for a in range(0, len(z), chunk):
         h, F, body = z[a:a + chunk].astype(float), F1[a:a + chunk].astype(float) + np.eye(3), bed.body[a:a + chunk]
         kind = bed.body_material[body]
         w, U = np.linalg.eigh(np.einsum("pij,pkj->pik", F, F))
         e = 0.5 * np.log(w)
-        push = -bed.body_pvol[body] * bed.lx_um ** 3 * (lam[kind] * e.sum(1) + 2.0 * mu[kind] * (U[:, 2, :] ** 2 * e).sum(1))
+        before = bed.body_pvol[body] * bed.lx_um ** 3
+        push, volume = -before * (lam[kind] * e.sum(1) + 2.0 * mu[kind] * (U[:, 2, :] ** 2 * e).sum(1)), before * np.exp(e.sum(1))
+        if now is not None:
+            now[a:a + chunk] = volume
         at = np.floor(h / height * SLICES).astype(int)
         inside, is_am = (at >= 0) & (at < SLICES), kind == am
         for i, q in ((0, is_am), (1, ~is_am)):
             slices[i] += np.bincount(at[inside & q], push[inside & q], SLICES)
+            filled[i] += np.bincount(at[inside & q], volume[inside & q], SLICES)
+            behind[i] += [push[~inside & q].sum(), volume[~inside & q].sum()]
         q = is_am & (at >= BAND[0]) & (at < BAND[1])
         band += np.bincount(body[q], push[q], n_am)[:n_am]
         whole += np.bincount(body[is_am], push[is_am], n_am)[:n_am]
         middle += np.bincount(body[is_am], h[is_am], n_am)[:n_am]
         count += np.bincount(body[is_am], minlength=n_am)[:n_am]
-    return dict(height_um=float(height), am=slices[0].tolist(), se=slices[1].tolist(), grains_band=band.tolist(), grains_whole=whole.tolist(), grains_height_um=(middle / count).tolist())
+    return dict(height_um=float(height), am=slices[0].tolist(), se=slices[1].tolist(), am_um3=filled[0].tolist(), se_um3=filled[1].tolist(), behind=dict(am=behind[0, 0], se=behind[1, 0]), behind_um3=dict(am=behind[0, 1], se=behind[1, 1]),
+                grains_band=band.tolist(), grains_whole=whole.tolist(), grains_height_um=(middle / count).tolist())
 
 
 def share_of(table, area_um2):
@@ -338,36 +488,159 @@ def share_of(table, area_um2):
     return am / (am + se), (am + se) / (area_um2 * table["height_um"] * (BAND[1] - BAND[0]) / SLICES)
 
 
+def am_volume_share(table):
+    """Part of the solid that is AM, in the same band: what the share is laid beside."""
+    am, se = (sum(table[k][BAND[0]:BAND[1]]) for k in ("am_um3", "se_um3"))
+    return am / (am + se)
+
+
 def window_of(frames, steps):
-    """The frames of the stretch in which the lid stood still, and what they say in the mean."""
+    """The frames of the stretch in which the lid stood still, and what they say in the mean (None where a frame had no such number)."""
     rows = [q for q in frames if q["steps"] > frames[-1]["steps"] - steps]
-    mean = lambda k: sum(q[k] for q in rows) / len(rows)
-    share = [q["am_share_inside"] for q in rows]
-    return rows, dict(steps=steps, frames=len(rows), share=mean("am_share_inside"), share_lowest=min(share), share_highest=max(share), solid=mean("solid_fraction"), porosity_pct=100.0 * mean("porosity"), height_um=mean("lid_height_um"),
-                      p_lid_gpa=mean("p_lid_gpa"), p_floor_gpa=mean("p_floor_gpa"), p_inside_gpa=mean("p_inside_gpa"), **{k: mean(k) if all(q[k] is not None for q in rows) else None for k in ("am_share_lid", "am_share_floor")},
+    of = lambda what, k: what([q[k] for q in rows]) if all(q[k] is not None for q in rows) else None
+    mean = lambda k: of(lambda v: sum(v) / len(v), k)
+    return rows, dict(steps=steps, frames=len(rows), share=mean("am_share_inside"), share_lowest=of(min, "am_share_inside"), share_highest=of(max, "am_share_inside"), solid=mean("solid_fraction"), porosity_pct=100.0 * mean("porosity"),
+                      height_um=mean("lid_height_um"), p_lid_gpa=mean("p_lid_gpa"), p_floor_gpa=mean("p_floor_gpa"), p_inside_gpa=mean("p_inside_gpa"), am_share_lid=mean("am_share_lid"), am_share_floor=mean("am_share_floor"),
                       grains_lid=[sum(c) / len(rows) for c in zip(*(q["am_lid_gpa"] for q in rows))], grains_floor=[sum(c) / len(rows) for c in zip(*(q["am_floor_gpa"] for q in rows))])
+
+
+def why_not_read(p, mean, end, share, inside):
+    """Why a run is not read, or None (registration_draft.md 2).  mean: the means over the stretch in which the lid stood still; end: its last frame; share, inside (GPa): of that moment once more,
+    from the strain of the points.  Within a limit = up to it."""
+    good = lambda *v: all(isinstance(q, (int, float)) and math.isfinite(q) for q in v)
+    if not good(*(mean[k] for k in ("share", "solid", "p_inside_gpa", "p_lid_gpa"))):
+        return "NO_NUMBER: the share, the solid fraction or a pressure has no mean over the stretch in which the lid stood still"
+    if not (good(share, inside, end["am_share_inside"], end["p_inside_gpa"]) and abs(share - end["am_share_inside"]) <= p["read_if"]["recount"] and abs(inside / end["p_inside_gpa"] - 1.0) <= p["read_if"]["recount"]):
+        return f"READING_DIFFERS: loads by height: share {share:.5f}, {inside:.5f} GPa; the frame says {end['am_share_inside']}, {end['p_inside_gpa']}"
+    apart = mean["p_inside_gpa"] / mean["p_lid_gpa"] - 1.0
+    if not abs(apart) <= p["read_if"]["inside"]:
+        return f"LOADS_DO_NOT_AGREE: {1e3 * mean['p_inside_gpa']:.2f} MPa inside, {1e3 * mean['p_lid_gpa']:.2f} under the lid: {100 * apart:+.2f} %, {100 * p['read_if']['inside']:g} % allowed"
+    return None
 
 
 def reading(bed, p, spec, name, rec):
     """The registered reading of a run whose lid stands still: means over the stretch in which it did; and the state at its end, read by another formula.  The frames of that stretch are laid
-    beside it whole: the judge takes the means once more."""
+    beside it whole: the judge takes the means once more.  Then what is kept for later: the pairs of AM grains and the map."""
     import numpy as np
     path, last, report = s3.end_state(name), rec["parts"][-1], s3.held(rec)
     with np.load(path, allow_pickle=False) as st:
         if not str(st["bed"]) == bed.fingerprint(materials=False):
             raise SystemExit(f"STATE_OF_ANOTHER_BED: {path.name}")
-        z, F1, height, steps = (st["x"][:, 2].astype(float) - bed.z_floor) * bed.lx_um, st["F"], (float(st["host"][0]) - bed.z_floor) * bed.lx_um, int(st["host"][1])
+        above = lambda a: (a.astype(float) - np.array([0.0, 0.0, bed.z_floor])) * bed.lx_um
+        x, mx, F1, height, steps = above(st["x"]), above(st["mx"]), st["F"], (float(st["host"][0]) - bed.z_floor) * bed.lx_um, int(st["host"][1])
     frames = [q for q in s3.frames_of(name) if q["steps"] <= steps]
     rows, mean = window_of(frames, p["still"][str(spec["cells"])]["steps"])
-    table, end = loads(bed, z, F1, height), rows[-1]
+    now = np.empty(len(x), np.float32)
+    table, end = loads(bed, x[:, 2], F1, height, now=now), rows[-1]
     share, inside = share_of(table, bed.lx_um * bed.ly_um)
-    if not (end["steps"] == steps and abs(share - end["am_share_inside"]) < 1e-3 and abs(inside / end["p_inside_gpa"] - 1.0) < 1e-3):
-        raise SystemExit(f"READING_DIFFERS: at step {steps} the engine says share {end['am_share_inside']:.5f}, {end['p_inside_gpa']:.5f} GPa inside; from the strain of the points {share:.5f}, {inside:.5f}")
+    if not end["steps"] == steps:
+        raise SystemExit(f"FRAMES_MISSING: the last frame is that of step {end['steps']}, the state that of step {steps}")
+    why = why_not_read(p, mean, end, share, inside)
+    if why:
+        raise NotRead(why)
     s3.write(s3.OUT / "windows" / f"{name}.txt", "".join(json.dumps(q) + "\n" for q in rows))
+    am, sides = [int(b) for b in bed.bodies_of("AM")], (bed.lx_um, bed.ly_um)
+    middles = {b: middle_of(x[bed.body == b], sides) for b in am}
+    pairs = am_pairs(middles, {b: folded(mx[bed.mbody == b] - middles[b], sides) for b in am}, sides, p["pairs_within"] * p["box"]["d_am_um"])
+    grain, outside = grain_map(x, bed.body, now, sides, height, p["map_voxel_um"])
+    kept = keep_map(s3.OUT / "maps" / f"{name}.npz", label=p["label"], physics_result=False, run=spec["run"], cells_per_d_se=cells_of(p, spec), shifted_cells=spec["shift"], step=steps, voxel_um=p["map_voxel_um"], height_um=height, sides_um=sides,
+                    is_am=np.isin(np.arange(len(bed.body_material)), am), grain=grain)
     return dict(label=p["label"], physics_result=False, run=spec["run"], spec=spec, engine_name=name, plan_sha256=s3.sha256(s3.RUN / "plan.json"), engine_sha256=last["settings"]["code_sha256"], transfer=last["settings"]["transfer"],
                 fast_math=last.get("fast_math"), pack_sha256=rec["bed"]["pack_sha256"], bed_sha256=rec["bed_sha256"], points=rec["points"], surface_points=rec["surface_points"], steps=steps, steps_load=report["steps_load"], steps_hold=report["steps_hold"],
                 still=report["still"], slowed=report["slowed"], early=report["early"], start_porosity_pct=report["start_porosity_pct"], window=mean, at_end=dict(share=share, p_inside_gpa=inside, lost=end["surface_points_lost"]), loads=table,
-                state=dict(file=path.name, bytes=path.stat().st_size, sha256=s3.sha256(path)), read=s3.now())
+                pairs=pairs, map=dict(kept, voxel_um=p["map_voxel_um"], outside_um3=outside), state=dict(file=path.name, bytes=path.stat().st_size, sha256=s3.sha256(path)), read=s3.now())
+
+
+# --- kept for later: the grain map, the pairs of AM grains ------------------------------------------------------------------------------------------------------------------
+
+def grain_map(x, body, volume, sides, height, voxel, chunk=2_000_000):
+    """(which grain fills which voxel, um3 that lie in none).  uint16 [x, y, height]: 1 + the number of the grain that holds most of the volume in the voxel (of two alike the lower number); 0 where all
+    the volumes in it add up to less than half of it.  x: places of the points (um; x and y in the box, height above the floor); volume: what each of them stands for (um3); sides of the box.  The
+    uppermost layer is the one that the lid cuts; what lies above it or under the floor is in no voxel."""
+    import numpy as np
+    nx, ny, nz = (round(sides[0] / voxel), round(sides[1] / voxel), math.ceil(height / voxel - 1e-9))
+    n = int(body.max()) + 1
+    if abs(nx * voxel - sides[0]) + abs(ny * voxel - sides[1]) > 1e-9 * sum(sides) or n > 65535:
+        raise ValueError(f"no map: sides {sides} um in voxels of {voxel} um, {n} grains")
+    keys, parts, outside = [], [], 0.0
+    for a in range(0, len(x), chunk):
+        at, b, much = np.floor(x[a:a + chunk] / voxel).astype(np.int64), body[a:a + chunk], volume[a:a + chunk].astype(float)
+        inside = (at[:, 2] >= 0) & (at[:, 2] < nz)
+        outside += float(much[~inside].sum())
+        at = at[inside]
+        key, back = np.unique((((at[:, 0] % nx) * ny + at[:, 1] % ny) * nz + at[:, 2]) * n + b[inside], return_inverse=True)            # voxel and grain in one number
+        keys.append(key)
+        parts.append(np.bincount(back, much[inside], len(key)))
+    key, back = np.unique(np.concatenate(keys), return_inverse=True)
+    much, voxel_of, who = np.bincount(back, np.concatenate(parts), len(key)), key // n, key % n
+    order = np.lexsort((-who, much, voxel_of))                                                                                          # by voxel, in it by volume: the last one of a voxel fills it
+    most = order[np.append(voxel_of[order][1:] > voxel_of[order][:-1], True)]
+    out = np.zeros(nx * ny * nz, np.uint16)
+    out[voxel_of[most]] = who[most] + 1
+    out[np.bincount(voxel_of, much, len(out)) < 0.5 * voxel ** 3] = 0
+    return out.reshape(nx, ny, nz), outside
+
+
+def keep_map(path, **arrays):
+    """Compressed, whole or not at all; the same numbers give the same bytes."""
+    import numpy as np
+    path.parent.mkdir(parents=True, exist_ok=True)
+    beside = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    with open(beside, "wb") as fh:
+        np.savez_compressed(fh, **{k: np.asarray(v) for k, v in arrays.items()})
+    os.replace(beside, path)
+    return dict(file=path.name, bytes=path.stat().st_size, sha256=s3.sha256(path))
+
+
+def folded(away, sides):
+    """Differences in x and y brought to the nearest side of the periodic box."""
+    import numpy as np
+    out = away.copy()
+    for a, side in enumerate(sides):
+        out[:, a] -= np.round(out[:, a] / side) * side
+    return out
+
+
+def middle_of(x, sides):
+    """Middle of the points of a grain that may lie across the border of the box: first the mean direction on the circle of the period, then the mean of what is left.  Inside the box in x and y."""
+    import numpy as np
+    c = x.mean(0)
+    for a, side in enumerate(sides):
+        turn = 2.0 * math.pi * x[:, a] / side
+        c[a] = side / (2.0 * math.pi) * math.atan2(np.sin(turn).mean(), np.cos(turn).mean())
+    c += folded(x - c, sides).mean(0)
+    c[:2] %= sides
+    return c
+
+
+def nearest(p, q, sample=1500):
+    """Smallest distance between two clouds of points, exact.  The points of each that lie nearest to the middle of the other give a first answer; no point can better it that lies further from the
+    other's middle than the other reaches plus that answer."""
+    import numpy as np
+    far = lambda a, c: np.sqrt(((a - c) ** 2).sum(1))
+
+    def least(a, b):
+        many = max(1, 4_000_000 // len(b))
+        return math.sqrt(min(float(((a[i:i + many, None] - b[None]) ** 2).sum(-1).min()) for i in range(0, len(a), many)))
+    mp, mq = p.mean(0), q.mean(0)
+    dp, dq, reach_p, reach_q = far(p, mq), far(q, mp), far(p, mp).max(), far(q, mq).max()
+    first = least(p[np.argsort(dp)[:sample]], q[np.argsort(dq)[:sample]]) + 1e-9
+    return least(p[dp <= reach_q + first], q[dq <= reach_p + first])
+
+
+def am_pairs(middles, skins, sides, within):
+    """[[a, b, um between their middles, um between their surfaces], ..] of all pairs of AM grains whose middles lie closer than 'within' (periodic in x and y).  middles: {number: place}; skins:
+    {number: its surface points, from its middle}.  The surfaces: the smallest distance between two surface points; where a narrow box lets two grains meet on both sides, the nearer side."""
+    import numpy as np
+    out = []
+    for a in sorted(middles):
+        for b in sorted(middles):
+            if a < b:
+                sees = [middles[b] - middles[a] + np.array([i * sides[0], j * sides[1], 0.0]) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+                found = [(nearest(skins[a], skins[b] + away), float(np.linalg.norm(away))) for away in sees if float(np.linalg.norm(away)) < within]
+                if found:
+                    out.append([a, b, round(min(found)[1], 6), round(min(found)[0], 6)])
+    return out
 
 
 def told(got):
@@ -399,21 +672,27 @@ def tidy(p, spec, name, status):
 
 # --- what the screen says ----------------------------------------------------------------------------------------------------------------------------------------------------
 
-ENDINGS = dict(SAME="격자와 무관 (선 안)", GRID="격자에 달림", SCATTER="흔들림이 큼", HOLD="보류")
+ENDINGS = dict(EIGHT="8 칸으로 됨", TWELVE="12 칸으로 됨", GRID="격자에 달림", SCATTER="흔들림이 큼", HOLD="보류")
 
 
 def meaning(p, w):
-    """What the readings so far say, in words."""
+    """What the readings so far say, in words: the ending with what led to it, what follows and what is told beside it; before that only what is known, and no word about stage 5."""
     if w["ending"]:
-        return ENDINGS[w["ending"]] + "".join(f"\n    · {q}" for q in w["why"]) + "".join(f"\n    → {q}" for q in w["next"])
-    line, out = p["walk"]["lines"]["share"], []
-    for k, q in w["grid"].items():
-        if q:
-            out.append(f"{k}: 12 → 14 칸에서 AM 몫 {q['share']:+.3f} (선 {line:g}) {'선 안' if abs(q['share']) < line else '선을 넘음'} · 고체 몫 {q['solid']:+.4f}")
-    for k, q in w["again"].items():
-        if q:
-            out.append(f"{k}: 반 칸 옮기면 AM 몫 {q['share']:+.3f} (흔들림 · 선 {0.5 * line:g})")
-    return "아직 없음 (짝이 하나도 안 찼다)" if not out else "아직 끝이 아니다" + "".join(f"\n    · {q}" for q in out)
+        return ENDINGS[w["ending"]] + "".join(f"\n    {mark} {q}" for mark, part in (("·", "why"), ("→", "next"), ("+", "beside")) for q in w[part])
+    line, grids, out, more = p["walk"]["lines"], p["walk"]["grids"], [], False
+    for k, f in w["shares"].items():
+        if f:
+            out.append(f"{k}: AM 몫 " + " · ".join(f"{c} 칸 {v:.3f}" for c, v in f.items()))
+        if len(f) > 1:
+            more = True
+            out[-1] += f" → 가장 큰 차 {max(f.values()) - min(f.values()):.3f} → 남은 오차는 적어도 " + " · ".join(f"{c} 칸 {v:.3f}" for c, v in at_least(f, grids).items()) + f" (선 {line['left_over']:g})"
+    r = w["scatter"]
+    if r["n"]:
+        out.append(f"{scatter_words(r)}: AM 몫 {r['share']:.4f} (선 {line['scatter']:g}) · 고체 몫 {r['solid']:.4f}")
+    out += ["적어도 = 14 칸과 되풀이가 오면 커질 수 있다"] if more else []
+    out += [old_words(p, w)] if any(w["old"].values()) else []
+    out += [q for q in arm_words(p, w, go=False) if "읽지 못했다" not in q]
+    return "아직 없음 (읽은 바탕이 없다)" if not out else "아직 끝이 아니다" + "".join(f"\n    · {q}" for q in out)
 
 
 def reason(rec):
@@ -436,7 +715,7 @@ def progress(p, spec, log, pace):
     s = (float(m.group(6)) * n - float(first.group(6)) * n1) / (n - n1) if n - n1 >= 980 else 0.0          # without the first frame: it waits for the compiler
     s = s if s > 0 else q["ms"] * pace / 1e3
     knee, end = (q["solid_um"] / (1 - 0.01 * q[k]) for k in ("porosity_at_slow_pct", "porosity_end_pct"))
-    fast, slow = q["um_per_step"], q["um_per_step"] * p["lids"]["main"]["slow_factor"]
+    fast, slow = q["um_per_step"], q["um_per_step"] * p["lids"][spec["lid"]]["slow_factor"]
     holds = m.group(1) == "hold"
     left = q["steps_hold"] / 2 if holds else q["steps_hold"] + max(0.0, h - max(knee, end)) / fast + max(0.0, min(h, knee) - end) / slow
     f = s3.OUT / "clock" / f"{spec['run']}.now.json"
@@ -511,9 +790,36 @@ def word(said):
     return 0
 
 
+# --- bringing it home ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+TEXTS_ALONE = s3.pack                               # of stage 3: takes texts only
+
+
+def pack(target, partial=False):
+    """The tar file of stage 3, and in it the grain maps (numbers and the name of a run; the texts were searched there for names of this machine)."""
+    said, beside = io.StringIO(), Path(f"{target}.texts")
+    with contextlib.redirect_stdout(said):
+        code = TEXTS_ALONE(beside, partial)
+    if code:
+        print(said.getvalue(), end="")
+        return code
+    with tarfile.open(beside, "r:gz") as tf:
+        files = {m.name: tf.extractfile(m).read() for m in tf}
+    files.update({str(f.relative_to(s3.RUN)): f.read_bytes() for f in (s3.OUT / "maps").glob("*.npz")})
+    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(raw).hexdigest()}  {name}\n" for name, raw in sorted(files.items()) if not name == "SHA256SUMS").encode()
+    with tarfile.open(beside, "w:gz", compresslevel=6) as tf:
+        for name, raw in sorted(files.items()):
+            ti = tarfile.TarInfo(name)
+            ti.size, ti.mode, ti.mtime = len(raw), 0o644, int(time.time())
+            tf.addfile(ti, io.BytesIO(raw))
+    os.replace(beside, target)
+    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {s3.sha256(target)} · " + said.getvalue().strip().rsplit(" · ", 1)[1])
+    return 0
+
+
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-MINE = (named, walk, press, more_room, tidy, seen_so_far, meaning, status)
+MINE = (named, walk, press, more_room, tidy, seen_so_far, meaning, status, pack)
 
 
 def take_over(run):
