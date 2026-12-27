@@ -256,3 +256,27 @@ def test_global_policies_are_counted_not_pasted(client):
 def test_decisions_view_selftest_passes():
     """도구가 자기 음성 경로를 스스로 돌린다 (`python3 webapp/decisions_view.py`)."""
     assert V._selftest() == 0
+
+
+def test_decision_text_is_never_cut_without_a_sign():
+    """⛔음성: 결정 본문을 400 자에서 자르고 아무 표시도 안 했다 (2026-12-28 — 276 건 중 179 건이 문장 가운데서 끊겼다)."""
+    import canonical as C
+    raw = C.decisions()
+    n_long = 0
+    for cid in ("lpsocl", "b2o3", "modelc_nd_doped", "sdcp"):
+        got = V.decisions_for(cid)
+        for r in got["live"] + got["folded"]:
+            assert r["statement"] == (raw[r["id"]].get("statement") or ""), r["id"]
+            n_long += len(r["statement"]) > 400
+            for x in r["reopen"]:
+                assert x.count("**") % 2 == 0 or not x.endswith("…"), r["id"]
+    assert n_long >= 5, "긴 본문이 없으면 이 시험은 아무것도 안 본다"
+    assert V._clip("가" * 10 + "**나나나나**", 14) == "가" * 10 + "…" and V._clip("짧다") == "짧다"
+
+
+def test_raw_record_box_is_readable_korean():
+    """⛔음성: 원자료 상자의 한글이 `\\uc778` 꼴로 나와 사람이 못 읽었다 (2026-12-28) — `|tojson` 이 ASCII 로 바꾼다."""
+    h = A.app.test_client().get("/composition/modelc").get_data(as_text=True)
+    box = h.split('class="record-json">')[1].split("</pre>")[0]
+    assert "\\u" not in box and "인용 금지" in box
+    assert "<" not in box, "원자료가 이스케이프 없이 실렸다"

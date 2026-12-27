@@ -591,8 +591,12 @@ def test_forbidden_statements_are_on_screen(client):
     nb = D.li2s_neb_branch()
     assert nb["forbidden"], "금지 서술이 비었다"
     assert "「이 유리에 Li 이동 장벽이 없다」" in h, "핵심 금지 서술이 화면에 없다"
+    # 굵게 표시 (`**`) 는 화면에서 <b> 가 된다 — 글자만 견준다 (2026-12-28 까지는 별표가 기호로 떠 있었다)
+    import html as _h
+    import re as _re
+    seen = " ".join(_h.unescape(_re.sub(r"<[^>]+>", "", h)).split())
     for x in nb["forbidden"]:
-        assert x in h, f"금지 서술이 화면에서 빠졌다: {x[:40]}"
+        assert " ".join(x.replace("**", "").split()) in seen, f"금지 서술이 화면에서 빠졌다: {x[:40]}"
 
 
 # ═══════════════════════════════════════════════════════════════════════════

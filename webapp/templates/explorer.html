@@ -47,17 +47,17 @@
     <b>재료 비교에 쓰는 수치가 아니다.</b> 각 항목의 <b>한계</b>를 같이 읽을 것.
   </div>
   <div class="tbl-scroll">
-  <table class="data-table" style="margin:0">
+  <table class="data-table" style="margin:0;min-width:60rem">
     <thead><tr><th>항목</th><th>값</th><th>판정</th><th>읽는 법</th><th>⚠ 한계</th><th>출처</th></tr></thead>
     <tbody>
     {% for a in anchors %}
       <tr>
-        <td style="white-space:nowrap"><b>{{ a.title }}</b></td>
-        <td style="white-space:nowrap;font-variant-numeric:tabular-nums">{{ a.value }}</td>
-        <td style="white-space:nowrap">{{ a.verdict }}</td>
-        <td style="font-size:.85rem;line-height:1.6;max-width:34em">{{ a.note|mdlite }}</td>
-        <td style="font-size:.82rem;line-height:1.6;max-width:28em;color:#9a3412">{{ a.limit|mdlite }}</td>
-        <td style="font-size:.78rem"><code>{{ a.src.split('/')[-1] }}</code></td>
+        <td style="width:13%"><b>{{ a.title }}</b></td>
+        <td style="width:12%;font-variant-numeric:tabular-nums">{{ a.value }}</td>
+        <td style="width:10%">{{ a.verdict }}</td>
+        <td style="width:28%;font-size:.85rem;line-height:1.6">{{ a.note|mdlite }}</td>
+        <td style="width:26%;font-size:.82rem;line-height:1.6;color:color-mix(in srgb,var(--amber) 70%,var(--text))">{{ a.limit|mdlite }}</td>
+        <td style="width:11%;font-size:.78rem;overflow-wrap:anywhere"><code>{{ a.src.split('/')[-1] }}</code></td>
       </tr>
     {% endfor %}
     </tbody>
@@ -139,7 +139,7 @@
                 >{{ v }}<span class="claim-mark">[{{ '⛔철회·인용금지' if _cl.state == 'retracted' else '⛔비인용' }}]</span></span>
           {%- else %}
           <button class="cell-cite" data-claim="{{ key }}@{{ cid }}"
-                  data-method="{{ canonical_meta.get(key,'') }}{% if prov %} · ⚠ {{ prov }}{% endif %}"
+                  data-method="{{ canonical_meta.get(key,'')|plain }}{% if prov %} · ⚠ {{ prov|plain }}{% endif %}"
                   onclick="citeVal('{{ c.label }}','{{ label }}','{{ v }}','{{ unit }}',this.dataset.method)"
                   title="클릭 → 인용 복사&#10;{{ (canonical_meta.get(key,''))|plain }}{% if prov %}&#10;⚠ {{ (prov)|plain }}{% endif %}">{{ v }}</button>
           {%- endif %}
@@ -161,7 +161,7 @@
         {% set xv = extra.get(key,{}).get(cid) %}
         <td class="num xcol">
           {% if xv is not none %}
-          <button class="cell-cite" data-method="{{ extra_meta.get(key,'') }}"
+          <button class="cell-cite" data-method="{{ extra_meta.get(key,'')|plain }}"
                   onclick="citeVal('{{ c.label }}','{{ label }}','{{ xv }}','{{ unit }}',this.dataset.method)"
                   title="클릭 → 인용 복사&#10;{{ (extra_meta.get(key,''))|plain }}">{{ xv }}</button>
           {% else %}<span class="muted">—</span>{% endif %}
@@ -187,7 +187,7 @@
   {% for key,label,unit in props %}
     <div class="prov-card">
       <div class="pc-t">{{ label }} <span class="muted">({{ unit }})</span></div>
-      <div class="pc-m">{{ canonical_meta.get(key,'—') }}</div>
+      <div class="pc-m">{{ canonical_meta.get(key,'—')|bold }}</div>
     </div>
   {% endfor %}
   </div>

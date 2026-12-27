@@ -28,7 +28,7 @@
    ⚠ 손으로 쓴 목록이 아니다 — 오늘 날짜에서 파생되므로 시간이 지나면 저절로 비워진다. #}
 <div class="v3-band is-open" style="margin-top:14px">
   <div class="v3-band-cell" style="flex:1 1 100%">
-    <div class="v3-band-t">🆕 최근 {{ recent_days }}일에 들어온 digest {{ recent|length }}편</div>
+    <div class="v3-band-t">🆕 최근 {{ recent_days }}일에 들어온 digest {{ recent_n }}편{% if recent_n > recent|length %} · 아래는 최신 {{ recent|length }}편{% endif %}</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px">
       {% for p in recent %}
       <button type="button" class="v3-chip" onclick="openPaper('{{ p.id }}')"
@@ -599,6 +599,10 @@ function openPaper(id){
   });
 }
 paintFav();
+// ?tp=<주제> 로 온 경우 그 주제 칩을 누른 상태로 연다 (2026-12-28 · /zn 의 '논문' 링크). 없는 주제면 아무 일도 안 한다.
+(function(){var tp=new URLSearchParams(location.search).get('tp'); if(!tp)return;
+  var b=Array.prototype.filter.call(document.querySelectorAll('.tp-chip'),function(x){return x.dataset.tp===tp;})[0];
+  if(b)setTP(b);})();
 // ⌘K/딥링크로 온 경우 ?open=<id> 자동 오픈, ?fig=<키> 면 그 그림까지 데려간다
 // ⛔ 2026-09-09 (1저자 보고) — 그림 코멘트를 눌러도 그림으로 안 내려갔다.
 //   `data-fig` 도 있고 키 매핑도 있었는데 **딥링크가 그 키를 안 실었다**(data.py note_url).

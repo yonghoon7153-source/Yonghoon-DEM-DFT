@@ -5,7 +5,7 @@
 :root{
   --bg:#f5f6f8; --surface:#ffffff; --card:#ffffff;
   --border:#e3e6ea; --border2:#eef0f3;
-  --text:#1a2230; --text2:#39424f; --dim:#5a6472; --muted:#6b7280;
+  --text:#1a2230; --text2:#39424f; --dim:#5a6472; --muted:#676f7d;
   --navy:#12205e; --navy2:#22348f; --accent:#2158d6; --accent-soft:#e9f0ff;
   --brand-fill:#12205e; --brand-fill2:#22348f; --on-brand:#ffffff;
   --green:#0e7a54; --amber:#a86505; --red:#c62f2a; --violet:#6d3ae0; --teal:#0e7c70; --orange:#b0501f;
@@ -25,6 +25,9 @@
   --sidebar-w:240px; --radius:12px; --radius-sm:8px;
   /* 사이드바 스크롤바 폭. rail-btn 위치가 이 값을 쓴다 — 둘을 따로 두면 다시 겹친다. */
   --sbw:10px;
+  /* 2026-12-28 — 쓰는 곳은 스물일곱 군데인데 정의가 어디에도 없던 변수 셋. 정의가 없으면 그 줄 전체가 무효라서
+     표 (.tbl) 의 가로줄과 머리 줄 바탕이 화면마다 안 그려지고 있었다. 테마를 따라가게 기존 토큰을 가리킨다. */
+  --line:var(--border); --bg-alt:var(--border2); --ink:var(--text);
   color-scheme:light;
 }
 /* ── Dark theme (toggle = data-theme; OS = prefers-color-scheme) ── */
@@ -176,7 +179,7 @@ textarea:focus-visible,[tabindex]:focus-visible,.tabs button:focus-visible{
 .cov-strip{display:flex;gap:4px;flex-wrap:wrap}
 .cov-chip{font-size:.64rem;padding:2px 6px;border-radius:5px;font-weight:600}
 .cov-chip.done{background:var(--accent-soft);color:var(--accent)}
-.cov-chip.todo{background:var(--todo-bg);color:var(--todo-fg);border:1px dashed var(--todo-border)}
+.cov-chip.todo{background:var(--todo-bg);color:var(--dim);border:1px dashed var(--todo-border)}
 
 /* coverage matrix (dashboard) */
 .matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:.82rem}
@@ -187,7 +190,7 @@ textarea:focus-visible,[tabindex]:focus-visible,.tabs button:focus-visible{
 .matrix td.rowh a{display:flex;align-items:center;gap:8px}
 .cell{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-size:.9rem}
 .cell.done{background:var(--accent-soft);color:var(--accent)}
-.cell.todo{background:var(--todo-bg);color:var(--todo-fg);border:1px dashed var(--todo-border);font-size:.7rem}
+.cell.todo{background:var(--todo-bg);color:var(--dim);border:1px dashed var(--todo-border);font-size:.7rem}
 
 /* metric badges */
 .metrics-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
@@ -205,21 +208,22 @@ textarea:focus-visible,[tabindex]:focus-visible,.tabs button:focus-visible{
 .metric .ml{font-size:.72rem;color:var(--dim);margin-top:3px}
 .metric .mm{font-size:.64rem;color:var(--muted);margin-top:2px}
 .metric.todo{background:var(--todo-bg);border-style:dashed;border-color:var(--todo-border)}
-.metric.todo .mv{color:var(--todo-fg);font-size:.9rem}
+.metric.todo .mv{color:var(--dim);font-size:.9rem}
 
 /* badges */
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:600;
   padding:2px 9px;border-radius:20px;line-height:1.6}
-.badge.b-canon{background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--green)}
-.badge.b-rank{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:var(--amber)}
-.badge.b-stale{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
-.badge.b-todo{background:var(--todo-bg);color:var(--todo-fg)}
+/* 글자색은 본문색을 조금 섞는다 — 그냥 쓰면 옅은 바탕과 대비가 3.8–4.4 : 1 이라 AA (4.5) 에 모자랐다 (2026-12-28 · 지금 5.0–5.9) */
+.badge.b-canon{background:color-mix(in srgb,var(--green) 15%,var(--card));color:color-mix(in srgb,var(--green) 78%,var(--text))}
+.badge.b-rank{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:color-mix(in srgb,var(--amber) 78%,var(--text))}
+.badge.b-stale{background:color-mix(in srgb,var(--red) 14%,var(--card));color:color-mix(in srgb,var(--red) 78%,var(--text))}
+.badge.b-todo{background:var(--todo-bg);color:var(--dim)}  /* 글자는 --dim: --todo-fg 는 바탕과 대비가 2.4 : 1 이라 '대기' 가 안 읽혔다 (2026-12-28) */
 .badge.b-fam{background:var(--bg);color:var(--dim)}
-.badge.b-prov{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:var(--amber)}  /* canonical 잠정값 */
+.badge.b-prov{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:color-mix(in srgb,var(--amber) 78%,var(--text))}  /* canonical 잠정값 */
 /* 완성도 등급 — cascade 감사 화면. ok/warn/err 는 쓰이고 있었는데 정의가 없어 무늬만 배지였다 */
-.badge.ok{background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--green)}
-.badge.warn{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:var(--amber)}
-.badge.err{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
+.badge.ok{background:color-mix(in srgb,var(--green) 15%,var(--card));color:color-mix(in srgb,var(--green) 78%,var(--text))}
+.badge.warn{background:color-mix(in srgb,var(--amber) 16%,var(--card));color:color-mix(in srgb,var(--amber) 78%,var(--text))}
+.badge.err{background:color-mix(in srgb,var(--red) 14%,var(--card));color:color-mix(in srgb,var(--red) 78%,var(--text))}
 
 /* manifest headline 6개 — 4개 기준 그리드에 6개가 들어가므로 좁게 깐다 */
 .stat-tiles.st-6{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
@@ -573,7 +577,7 @@ kbd{font-family:var(--mono);font-size:.72em;background:var(--bg);border:1px soli
 .cell-blocked{font-family:var(--mono);font-weight:600;font-size:.9rem;color:var(--red);
   cursor:help;padding:2px 5px;border-radius:5px;text-decoration:line-through;
   text-decoration-color:color-mix(in srgb,var(--red) 60%,transparent)}
-.cell-todo{color:var(--todo-fg);font-size:.72rem;font-weight:600}
+.cell-todo{color:var(--dim);font-size:.72rem;font-weight:400}
 .prov-legend{margin-top:26px}
 .prov-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
 .prov-card .pc-t{font-weight:700;color:var(--navy);font-size:.86rem;margin-bottom:4px}
@@ -1526,18 +1530,19 @@ body.rail .rail-peek:hover ~ .sidebar,body.rail .sidebar:hover{transform:transla
 .v3-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
   background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);
   padding:8px 12px;font-size:.72rem;line-height:1.5}
-.v3-legend-h{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;
+.v3-legend-h{font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;
   font-size:.66rem;flex:0 0 auto}
 .v3-legend-item{display:inline-flex;align-items:baseline;gap:5px;max-width:100%}
 .v3-legend-badge{font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:9px;
   white-space:nowrap;flex:0 0 auto}
 .v3-legend-desc{color:var(--dim);overflow-wrap:anywhere}
-.v3-legend-src{flex-basis:100%;color:var(--muted);font-size:.66rem;font-family:var(--mono)}
+.v3-legend-desc .muted{color:inherit}
+.v3-legend-src{flex-basis:100%;color:var(--dim);font-size:.66rem;font-family:var(--mono)}
 .v3-mark{font-size:.95rem;flex:0 0 auto}
 /* 세 가지 '값 없음' 은 **눈으로 갈려야** 한다 — 종전엔 셋이 같은 점선 회색이었다 */
-.uk-todo{background:var(--todo-bg);color:var(--todo-fg);border:1px dashed var(--todo-border)}
-.uk-na{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
-.uk-noncite{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);
+.uk-todo{background:var(--todo-bg);color:var(--dim);border:1px dashed var(--todo-border)}
+.uk-na{background:var(--bg);color:var(--dim);border:1px solid var(--border)}
+.uk-noncite{background:color-mix(in srgb,var(--red) 12%,transparent);color:color-mix(in srgb,var(--red) 78%,var(--text));
   border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
 /* 값 표의 N/A 칸 — TODO(점선 회색)와 다른 모양이어야 한다 (묶음 C·D 용) */
 .metric.na{background:var(--bg);border-style:solid;border-color:var(--border)}
@@ -1598,3 +1603,80 @@ body.rail .rail-peek:hover ~ .sidebar,body.rail .sidebar:hover{transform:transla
   border-left:2px solid var(--border)}
 .hz-fix>b:first-child{color:var(--muted);font-weight:700}
 @media (max-width:720px){.dec-table col.dec-meta-col{width:104px}.dec-text{font-size:.82rem}}
+
+/* ── 트랙 화면 (2026-12-28 · /zn · /li2s-cathode · /space-battery · /agc-li · 홈의 '지금') ─────────────
+   글을 읽는 화면이라 상자를 겹치지 않는다 — 제목 · 줄 · 얇은 선만 쓴다. 넓은 표는 폰에서 줄마다 쌓는다 (.stack). */
+.trk h2{font-size:1.12rem;line-height:1.45;color:var(--navy);margin:30px 0 8px}
+.trk h3{font-size:.98rem;margin:18px 0 4px}
+.trk p{line-height:1.72;margin:8px 0;max-width:66rem}
+.trk ul{line-height:1.7;margin:8px 0;padding-left:1.25rem;max-width:66rem}
+.trk .tbl-scroll{max-width:66rem}
+.trk .tbl{font-size:.9rem}
+.trk .tbl a.lk,.now .tbl a.lk{text-decoration:none}
+.trk .tbl a.lk:hover,.now .tbl a.lk:hover{text-decoration:underline}
+.trk ol:not(.trk-stages){line-height:1.7;margin:8px 0;padding-left:1.4rem;max-width:66rem}
+.trk li+li{margin-top:4px}
+.now>h2:first-child{margin-top:4px}
+.now{margin-bottom:34px}
+.trk .eq{font-family:var(--mono);font-size:.86rem;margin:4px 0 8px;overflow-wrap:anywhere}
+.trk .src{font-size:.8rem;color:var(--dim)}
+.trk a.lk,.now a.lk,.trk .src a,.trk code a,.now code a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.trk code.mono,.now code.mono{font-size:.86em;overflow-wrap:anywhere}
+.trk-facts{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:9px 14px;margin:0;max-width:66rem}
+.trk-facts dt{color:var(--dim);font-weight:600;font-size:.88rem;line-height:1.8}
+.trk-facts dd{margin:0;line-height:1.72}
+.trk-stages{list-style:none;margin:6px 0 0;padding:0!important;max-width:66rem}
+.trk-stages>li{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;margin:0!important;
+  border-top:1px solid var(--border);align-items:baseline}
+@supports (grid-template-columns:subgrid){   /* 첫 칸 너비를 그 표의 가장 긴 이름에 맞춘다 (0 · 묶음 3C · 결합 세기) */
+  .trk-stages{display:grid;grid-template-columns:minmax(1.4rem,auto) minmax(0,1fr) auto;column-gap:14px}
+  .trk-stages>li{grid-column:1/-1;grid-template-columns:subgrid}
+}
+.trk-stages>li:last-child{border-bottom:1px solid var(--border)}
+.trk-stages .n{font-weight:700;color:var(--dim);font-size:.88rem}
+.trk-stages .t{font-weight:650;min-width:0}
+.trk-stages .b{white-space:nowrap}
+.trk-stages .x{grid-column:2/-1;color:var(--text2);font-size:.92rem;line-height:1.65}
+.trk-stages .r{grid-column:2/-1;font-size:.76rem;color:var(--dim);overflow-wrap:anywhere}
+.trk details.q{grid-column:2/-1;font-size:.86rem;max-width:62rem}
+.trk details.q>summary{cursor:pointer;color:var(--accent);width:max-content;max-width:100%;padding:4px 0;font-weight:600}
+.trk details.q p,.trk details.q ul{font-size:.86rem;color:var(--text2);margin:4px 0}
+.trk details.q blockquote{margin:4px 0 8px;padding:0 0 0 12px;border-left:2px solid var(--border);color:var(--text2);line-height:1.65;overflow-wrap:anywhere}
+.trk-panel{margin:0 0 26px}
+.trk-panel>h2:first-child{margin-top:8px}
+.trk-panel>h2 .badge{vertical-align:2px;margin-left:6px}
+.trk-fig{margin:14px 0;max-width:66rem}
+.trk-fig img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.trk-fig figcaption{font-size:.82rem;color:var(--dim);line-height:1.55;margin-top:6px}
+.trk-fig .fig-panels,.trk-fig .chart{background:#fff;border-radius:8px;padding:10px 8px}
+.trk-fig .fig-panels{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.trk-fig .fig-panels svg{display:block;flex:1 1 280px;max-width:400px;width:100%;height:auto}
+.trk-fig .chart{min-height:0;padding:14px 10px 12px}
+.trk-fig .chart svg{display:block;margin:0 auto;width:100%;max-width:520px;height:auto}
+.trk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;max-width:66rem}
+.now .badge{white-space:nowrap}
+@media (max-width:640px){
+  /* 긴 파일 이름을 담은 단추와 접기 제목이 폰 화면 밖으로 나갔다 (/composition/lpsocl · /composition/modelc_nd_doped) */
+  .btn{max-width:100%;overflow-wrap:anywhere}
+  details>summary b{overflow-wrap:anywhere}
+  /* 손가락으로 누를 줄 링크와 접기 제목 (14–19 px → 24 px 넘게) */
+  .trk-stages .r a.lk,.trk ul>li>a.lk:only-child{display:inline-block;padding:6px 0}
+  .trk details>summary,main>.v3-fold>summary{padding:6px 0}
+  .tbl.stack td>a,.trk li code>a{display:inline-block;padding:5px 0}
+  td.rowh>a{display:block;padding:4px 0}
+  /* 문장 · 목록 · 알림 · 제목 안의 긴 파일 이름 (/adhesion · /li2s). break-word 는 칸 너비 셈을 안 바꾸므로 표는 그대로다 */
+  main{overflow-wrap:break-word}
+  p .mono,li .mono,.callout .mono,.mut .mono,.card>div>.mono{overflow-wrap:anywhere}
+  .tbl.stack{min-width:0}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td,.tbl.stack th{display:block;width:auto}
+  .tbl.stack tr{padding:9px 0;border-bottom:1px solid var(--border)}
+  .tbl.stack td,.tbl.stack tbody th{border:0;padding:2px 0;background:none;font-size:.9rem;color:inherit}
+  .tbl.stack td[data-k]::before{content:attr(data-k);display:inline-block;margin-right:8px;color:var(--dim);font-size:.78rem;font-weight:600}
+  .tbl.stack.pair tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:baseline}
+  .tbl.stack.pair td:nth-child(n+3){grid-column:1/-1}
+  .tbl.stack.trk-list tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}
+  .tbl.stack.trk-list td:nth-child(n+3){grid-column:1/-1}
+  .trk-stages{column-gap:10px}
+  .trk-facts{grid-template-columns:3rem minmax(0,1fr);gap:8px 10px}
+}

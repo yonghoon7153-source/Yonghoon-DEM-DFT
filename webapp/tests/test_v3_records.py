@@ -149,8 +149,15 @@ def test_journal_gap_is_shown_and_not_invented():
     assert "커밋 806" in body, "실측 주석이 붙은 구간이 있다"
     # ⛔음성: 갭 줄 개수 == journal_groups 가 낸 gap 개수 (화면이 더 만들지 않는다)
     n_screen = cl_html.count('class="jgap')
-    n_data = sum(1 for g in RV.journal_groups(A._load_journal(), A.JOURNAL_GAPS) if g["gap"])
+    groups = RV.journal_groups(A._load_journal(), A.JOURNAL_GAPS)
+    n_data = sum(1 for g in groups if g["gap"])
     assert n_screen == n_data
+    # 빈 구간은 그 구간보다 새 날 아래 · 더 오래된 날 위에 온다 (2026-12-28 까지 새 날 위에 있었다)
+    for newer, older in zip(groups, groups[1:]):
+        if newer["gap"] and older["date"]:
+            at = [cl_html.index(x) for x in ('data-date="%s"' % newer["date"], "%s ~ %s" % (newer["gap"]["from"], newer["gap"]["to"]),
+                                             'data-date="%s"' % older["date"])]
+            assert at == sorted(at), newer["date"]
 
 
 def test_journal_kind_vocabulary_folds_display_only():

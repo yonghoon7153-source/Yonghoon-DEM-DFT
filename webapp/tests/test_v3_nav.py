@@ -147,10 +147,12 @@ def test_governance_is_second_group_first_line(client):
     assert hrefs[1] == "/governance", f"판정 원장이 두 번째 줄이 아니다: {hrefs[:4]}"
 
 
-def test_sidebar_has_six_labeled_groups(client):
-    """v3 6묶음(오늘/값/어떻게 쟀나/캠페인/문헌/자료·보관)."""
+def test_sidebar_has_seven_labeled_groups(client):
+    """v3 6묶음(오늘/값/어떻게 쟀나/캠페인/문헌/자료·보관) + Zn 배터리.
+
+    일곱째는 사용자가 따로 달라고 한 섹션이다 (2026-12-28 *'zn도 새로 섹션 만들어서 넣고'*) — 묶음을 더 늘리려면 먼저 묻는다."""
     labels = [s["label"] for s in NAV.SECTIONS if s.get("label")]
-    assert len(labels) == 6, labels
+    assert len(labels) == 7 and labels.count("Zn 배터리") == 1, labels
     html = client.get("/").get_data(as_text=True)
     for lab in labels:
         assert lab in html, f"묶음 머리말 '{lab}' 이 화면에 없다"

@@ -1,11 +1,11 @@
 {
  "schema": "adhesion_pipeline/1",
  "title": "점착 파이프라인 — DFT → DEM (→ COMSOL)",
- "updated": "2026-11-20",
+ "updated": "2026-12-28",
  "purpose": "Ag–C 인터레이어·SE 계면의 점착일(W)을 DFT 에서 재서 DEM(JKR 접촉)으로 넘기는 흐름을 **한 곳에 누적**한다. 새 사실은 `log` 에 한 줄씩 덧붙이고, 상태가 바뀌면 해당 항목만 고친다.",
  "⛔_이_원장이_하지_않는_것": [
   "판정 전 물리값(W·γ)은 싣지 않는다 — 결과는 판정이 끝난 뒤 기록 파일에 따로 남기고 여기서는 경로만 건다 (인용 방지).",
-  "판정하지 않는다 — 판정은 `db/governance/decisions.json` 이 한다. 화면은 scope `adhesion.` 결정을 원장에서 실시간으로 읽는다.",
+  "판정하지 않는다 — 판정은 `db/governance/decisions.json` 이 한다. 화면은 scope `adhesion.` · `interface.adhesion.` · `wad.` 결정을 원장에서 실시간으로 읽는다.",
   "COMSOL 단계는 이름으로만 둔다 — 우리 관할이 아니다 (1저자 2026-09-24)."
  ],
  "stages": [
@@ -18,7 +18,7 @@
    "consumes": "DEM 요청서의 계면 목록 (P1 · P2 · P3 선택)",
    "produces": "고정기하 **W_sep** (헤드라인) · W_ad · D3 끈 값 · (요청) E(d) 곡선",
    "state": "run",
-   "state_text": "P1b Ag|흑연 3층 마감 (10-06 · k9) · V5 VASP 반송 G3 PASS · G4 INCOMPLETE (10-15) · 외주 2차 (탄소 P2′ · 은 a4) 단계 1–4 진행 (10-27 해제) · ⚠ 2026-10-27 전 문구 'SE|SE 대조 끝 · P1·P2 계면은 입력 전' 은 09-25 상태였다"
+   "state_text": "은 · 탄소 쪽은 다 끝났다 (은|흑연 마감 10-06 · 탄소 외주 11-20 · 은 쪽 재시도 12-11) · 지금 도는 것은 LPSCl 입계 셋 (DEM 요청문 03 · ibb) · 리튬이 찬 탄소 층은 UMA 한 잡을 남기고 판독 대기"
   },
   {
    "key": "dem",
@@ -29,7 +29,7 @@
    "consumes": "W (J/m²) → JKR pull-off `F = 1.5πR*·w` 의 **w = W**",
    "produces": "G_c,eff(P) **띠** — DFT 값 둘로 돌리는 민감도 시나리오",
    "state": "wait",
-   "state_text": "DEM 9차 수령 (10-06 · 새 요청 없음 · 박리 시험은 질문 ② 기하부터) · 회신 10 은 외주 2차 반송 뒤 · 계면 면적 가중(혼합)은 DEM 쪽 모델 가정"
+   "state_text": "DEM 10차 회신 수령 (12-11 · 추가 DFT 요청 없음 · SE 쌍 보류 유지) · 입계 2 단계 결과를 기다린다 · 계면 면적 가중(혼합)은 DEM 쪽 모델 가정"
   },
   {
    "key": "comsol",
@@ -108,7 +108,7 @@
    "cell": "SE 4층 1×2 + Ag(111) 4층 2√3×7 (112 Ag · 332/308 원자)",
    "machine": "gabia A6000 (UMA · 탄성 23_m 잠깐 정지 동안)",
    "state": "done",
-   "state_text": "전체 계면 **UMA+D3 예측** 끝 (10-01 · 카드 봉인 뒤 계산) — 게이트 G1·G2·G3 통과 · registry 합쳐짐 없음 · 값은 결과 기록에서만 · G5 (외주 V5 · VASP) 대기 · DEM 회신 9 초안 (사용자 검토·발송 대기)",
+   "state_text": "전체 계면 **UMA+D3 예측** 끝 (10-01 · 카드 봉인 뒤 계산) — 게이트 G1·G2·G3 통과 · registry 합쳐짐 없음 · 값은 결과 기록에서만 · G5 (외주 V5 · VASP) 대기 · DEM 회신 9 초안 (사용자 검토·발송 대기) · ⏩ 12-11 은 쪽 외주 재시도 (a5) 반송 → **G5 재집계 PASS** · 회신 9 · 10 발송 · DEM 은 SE 쌍을 보류로 둔다",
    "records": [
     "kb/projects/wad_lpscl_agc_vgcf_plan_2026_09_23.md",
     "db/properties/wad_se_pairs_uma_prediction_card_2026_10_01.json",
@@ -121,14 +121,15 @@
    "role": "DEM P1 — 인터레이어 안쪽 계면",
    "cell": "Ag(111) (√3×√3)R30° 4층 (12 Ag) + 흑연 2×2 ABA 3층 (24 C) · V2 와 같은 옆 셀 (+1.078 %) · 두께 점검 4층",
    "machine": "kgy RTX3090 (li2s v2 UMA 와 GPU 공유 · START 12000 · KILL 23000 MiB)",
-   "state": "run",
-   "state_text": "카드 비준 (10-02 · 사용자) · kgy 발사 — 1단계 기계 대조 2 → 이완 5 → 2단계 SCF 31 · 속도는 첫 두 잡·첫 이완 실측으로 (7 일 넘으면 다시 물음) · ⏩ 10-03 기계 대조 G1 **PASS** (CTRL 두 잡 kgy–V100 |ΔW| 1.0e-7 J/m² ≤ 0.002 · W 값은 화면에 안 싣는다 · kgy 가 V100 보다 bound 3.94× · far 3.72× 느림) · 첫 이완 AGC_N3_top_fcc 진행 (04:22 351 분 · BFGS 16) — 총 견적은 첫 이완 뒤 · ⏩ 10-03 16:29 이완 2/5 끝 (hollow_fcc 진행 177 분) · 총 견적 1.9–3.2 일 (7 일 안 · kgy 유지) · ⏩ 10-04 15:08 1단계 **7/7 끝** · 2단계 SCF **6/31** (개당 50–80 분 · 피크 7.8 GB · cascade v7 탐침과 GPU 공유) — 남은 25 ≈ 하루 (10-05 오후 · 어림) · ⏩ 10-05 13:35 2단계 **31/31 끝** · 회수 d2bfb55a (211 파일 · SHA256 일치) · 2단계 재생성 대조 ✅ · 레포 집계 = kgy 집계 (차이 0) · 게이트: G0 5/5 · G1 PASS · G3 PASS · **G4 FAIL (k 9×9×1 축 — 대표가 문턱의 두 배 움직임)** · 두께 PASS · ATM 열 계산 · 카드 규칙: 라벨을 값에 붙여 보고 · 새 계산은 1저자(사용자) 결정 — **결정 대기** · W 값은 결과 기록에만 (`db/properties/wad_agc_graphite_result_2026_10_05.json` · 화면에 안 싣는다) · ⏩ 1저자 결정 (c) — 대표 두 끝점 k 12×12×1 탐침 2 잡 (D-2026-10-05-wad-agc-kprobe12 · 판독 |ΔW(12−9)| ≤ 0.01 → 9×9×1 수렴 · 헤드라인 불변)",
+   "state": "done",
+   "state_text": "카드 비준 (10-02 · 사용자) · kgy 발사 — 1단계 기계 대조 2 → 이완 5 → 2단계 SCF 31 · 속도는 첫 두 잡·첫 이완 실측으로 (7 일 넘으면 다시 물음) · ⏩ 10-03 기계 대조 G1 **PASS** (CTRL 두 잡 kgy–V100 |ΔW| 1.0e-7 J/m² ≤ 0.002 · W 값은 화면에 안 싣는다 · kgy 가 V100 보다 bound 3.94× · far 3.72× 느림) · 첫 이완 AGC_N3_top_fcc 진행 (04:22 351 분 · BFGS 16) — 총 견적은 첫 이완 뒤 · ⏩ 10-03 16:29 이완 2/5 끝 (hollow_fcc 진행 177 분) · 총 견적 1.9–3.2 일 (7 일 안 · kgy 유지) · ⏩ 10-04 15:08 1단계 **7/7 끝** · 2단계 SCF **6/31** (개당 50–80 분 · 피크 7.8 GB · cascade v7 탐침과 GPU 공유) — 남은 25 ≈ 하루 (10-05 오후 · 어림) · ⏩ 10-05 13:35 2단계 **31/31 끝** · 회수 d2bfb55a (211 파일 · SHA256 일치) · 2단계 재생성 대조 ✅ · 레포 집계 = kgy 집계 (차이 0) · 게이트: G0 5/5 · G1 PASS · G3 PASS · **G4 FAIL (k 9×9×1 축 — 대표가 문턱의 두 배 움직임)** · 두께 PASS · ATM 열 계산 · 카드 규칙: 라벨을 값에 붙여 보고 · 새 계산은 1저자(사용자) 결정 — **결정 대기** · W 값은 결과 기록에만 (`db/properties/wad_agc_graphite_result_2026_10_05.json` · 화면에 안 싣는다) · ⏩ 1저자 결정 (c) — 대표 두 끝점 k 12×12×1 탐침 2 잡 (D-2026-10-05-wad-agc-kprobe12 · 판독 |ΔW(12−9)| ≤ 0.01 → 9×9×1 수렴 · 헤드라인 불변) · ⏩ **마감 10-06** — 헤드라인은 k 9×9×1 에서 자리 넷의 평균 (사전 규칙 REPLACE · 두께 PASS) · 값은 마감 기록에서만",
    "records": [
     "db/properties/wad_agc_graphite_prereg_2026_10_02.json",
     "db/inputs/wad_agc_graphite_2026_10_02/stage1/qe/jobs.json",
     "db/inputs/wad_agc_graphite_2026_10_02/run_kgy.sh",
     "tools/wad/agc_graphite.py",
-    "db/properties/wad_agc_graphite_result_2026_10_05.json"
+    "db/properties/wad_agc_graphite_result_2026_10_05.json",
+    "db/properties/wad_agc_graphite_closed_2026_10_06.json"
    ]
   },
   {
@@ -138,7 +139,7 @@
    "cell": "SE 4층 1×3 + 흑연 AB 3층 4×7√3 (336 C · 666/630 원자)",
    "machine": "gabia A6000 (UMA · 탄성 23_m 잠깐 정지 동안)",
    "state": "done",
-   "state_text": "전체 계면 **UMA+D3 예측** 끝 (10-01 · 카드 봉인 뒤 계산) — 게이트 G1·G2·G3 통과 · registry 합쳐짐 없음 · 값은 결과 기록에서만 · DFT 확인 경로 없음 (라벨) · DEM 회신 9 초안 (사용자 검토·발송 대기)",
+   "state_text": "전체 계면 **UMA+D3 예측** 끝 (10-01 · 카드 봉인 뒤 계산) — 게이트 G1·G2·G3 통과 · registry 합쳐짐 없음 · 값은 결과 기록에서만 · DFT 확인 경로 없음 (라벨) · DEM 회신 9 초안 (사용자 검토·발송 대기) · ⏩ 11-20 탄소 작은 모델 외주 반송 → **G3 · G4 · G5_C PASS** (`db/properties/wad_round2_vasp_result_2026_11_19.json`) · 회신 10 발송 (12-11) · DEM 은 SE 쌍을 보류로 둔다",
    "records": [
     "kb/projects/wad_lpscl_agc_vgcf_plan_2026_09_23.md",
     "db/properties/wad_se_pairs_uma_prediction_card_2026_10_01.json",
@@ -168,6 +169,35 @@
    "state": "out",
    "state_text": "범위 밖 — 한다면 LiAg | LPSCl 먼저",
    "records": []
+  },
+  {
+   "id": "AgCLi",
+   "title": "Ag–C 층 | Li (리튬이 안 찬 · 찬 탄소 층)",
+   "role": "W_ad 요청자 추가 요청 (12-01) — 반응 전 · 반응 뒤 짝",
+   "cell": "짝마다 다르다 (세부 사전등록 + 덧붙임 다섯)",
+   "machine": "kgy (격자 준비) · gabia (UMA 단계)",
+   "state": "wait",
+   "state_text": "UMA 단계는 마지막 한 잡 (두께 대조 · 793 원자) 만 남았다 (12-02 메모리 가드에 걸림 · 사용자 '나중에 혼자') · 판독은 사용자가 부를 때만 · 셀 맞춤 도구가 후보 셀 일부를 빠뜨린 것이 12-23 에 드러나 판독 때 실제 격자로 다시 센다 · W 값은 결과 기록에만",
+   "records": [
+    "db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json",
+    "db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json",
+    "db/properties/wad_agc_li_matcher_gap_2026_12_23.json"
+   ]
+  },
+  {
+   "id": "GB",
+   "title": "LPSCl 입계 셋 (010 · 110 · 111)",
+   "role": "DEM 요청문 03 — 알갱이 사이를 떼는 일",
+   "cell": "010 · 111 은 3090 세 장, 110 은 네 장에 나눠 돌린다",
+   "machine": "ibb RTX 3090",
+   "state": "run",
+   "state_text": "1 단계 (강체 분리 곡선 · 010) 끝 12-08 · 2 단계 이완: 111 끝 · 110 도는 중 · 010 두 번째 잇기 대기 · 응력 잡 셋 대기 · 111 이 설정 점검에 걸린 까닭은 설정이 아니라 이완 상태의 차이로 확인 (12-23 대조 SCF) · DEM 전달은 관문을 다 넘은 뒤 · W 값은 판독 폴더에만",
+   "records": [
+    "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+    "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+    "db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json",
+    "kb/projects/dem_request03_lpscl_gb_2026_12_07.md"
+   ]
   }
  ],
  "runs": [
@@ -1140,7 +1170,15 @@
  ],
  "open": [
   {
-   "state": "진행",
+   "state": "도는 중",
+   "text": "**LPSCl 입계 2 단계** — 110 이완 (ibb · 한도 12-30) → 응력 잡 셋 → 010 두 번째 잇기. 학교 기계 접속이 돌아오면 110 의 이완부터 받아 온다 (`kb/projects/dem_req03_stress_jobs_2026_12_23.md` §6)."
+  },
+  {
+   "state": "판독 대기",
+   "text": "**리튬이 찬 탄소 층** — 남은 한 잡 (두께 대조) 을 GPU 가 빌 때 혼자 돌리고, 사용자가 부르면 판독한다. 그때 실제 격자로 셀 맞춤을 다시 센다 (`db/properties/wad_agc_li_matcher_gap_2026_12_23.json`)."
+  },
+  {
+   "state": "끝 (V2 · V4 는 9월 말 · V5 는 외주로 12-11 G5 PASS)",
    "text": "**파이프라인 v4** (`D-2026-09-25-wad-reference-state-policy`): ① P0 ✅ → ② 벌크 수치 민감도 ✅ → ③ A′ 카드 v1 → BY NO-GO → v2 → BZ NO-GO → v3 → CA NO-GO → v4 → CB 조건부 GO → v5 → S1 봉인 ✅ → S2 ✅ → **S3 봉인 ✅ (09-26)** → 🔴 **S4-1 첫 잡 실패 (09-26 · 쌍극자 구간 → 개정 2 · S3v2 비준 ✅)** → ⏭ **S4** (V2 relax V100 · S3v2 입력 → 2단계 → V4 GPU 시험 → V4 9잡) · V5 RESOURCE_BLOCKED → G5 NOT_TESTED → S2 기하 생성·프로브 → S3 좌표 봉인 → S4 DFT. ④ DEM 발송판 ✅ 발송·3차 회신 수령 (부탁 1 잔류 응력 GPa · 부탁 2 시나리오 초안은 DEM) → 회신 4 초안."
   },
   {
@@ -1149,7 +1187,7 @@
   },
   {
    "text": "A′ — S1 ✅ · S2 ✅ · **S3 봉인 ✅ (09-26 · 1저자 비준 · `db/properties/wad_aprime_s3_seal_2026_09_26.json` · manifest 2a0e9a9b5f5fef4a…)** · 개정 1 ✅ (D3 항 = QE 출력). **S4 실행 집합**: V2 relax 4 (V100 · 지금) → 2단계 → V4_s_outer_A 9 (gabia GPU 시험 뒤). 제외: V5 전부 (RESOURCE_BLOCKED 실측 → G5 NOT_TESTED · 갈래0) · V4 e70. INCOMPLETE 3 세고 제외.",
-   "state": "S4"
+   "state": "끝 (09-30 회신 7 · 12-11 V5)"
   },
   {
    "text": "D3 3체(ATM) 후처리 — 같은 기하에서 따로 보고: **V2 ✅ (09-27)** ΔW_ATM −0.069 J/m² (8 Å · W 의 −16 %) · −0.076 (10 Å) · 헤드라인 2체 유지 · 다음 DEM 회신에 별도 열 · V4 는 집계 때 → ✅ DEM 전달: 회신 7 (Ag|그래핀 3체 열 · 벤젠 3체) · 회신 8 (C–C 3체 0.257 · Ag–C 0.366 · 0.373 = 민감도 열 · 짝 ② = 2체 기본) · DEM 8차 수령 (09-30)",
@@ -1157,14 +1195,14 @@
   },
   {
    "text": "DEM 5차 회신 (V2 두 값·라벨 수령 · SE 쌍 보류 · 소모델 질문) → 회신 6 (프로브 3 변형 불합격 · 없음) 발송 ✅ → **DEM 6차 확인 수령 (09-26 밤 · 열린 질문 0)**: SE 쌍 보류 유지 · Ag–C 값으로 질문 ② 기하 · C–C 는 DEM 문헌 카드 · 벤젠 조각 참고 대기. ⏭ 남은 인계 = V4_s_outer_A 9 잡 (gabia · 탄성 뒤 GPU 시험) 결과(eV/조각 · 참고) → ✅ 회신 7 (벤젠 참고 · 3체 열) → DEM 7차 (짝 원칙 ①–④) → 회신 8 (C–C 0.332 · 둘 다 시나리오 · 짝 ② = 2체) → **DEM 8차 수령 (09-30 · 열린 질문 0 · 새 요청 없음 · DEM 박리 시험은 질문 ② 기하부터 · SE 쌍 보류 그대로)** → **10-01 SE 쌍 전체 계면 UMA+D3 예측** (1저자 결정 · 카드 봉인 → gabia 계산 → 게이트 통과 · 결과 기록) → **회신 9 초안** (라벨 네 문장 · 방법 섞인 비 · 탄소 DFT 경로 없음 · V5 비교 계획 · 사용자 검토·발송 대기) → ✅ **회신 9 발송 · DEM 9차 수령 (10-06)** — SE 쌍 = 별도 칸 'UMA+D3 예측 · 미검증' (보류 그대로) · Ag–C 행 기본 = 흑연 3층 (P1b) · 새 요청 없음 → ⏭ **회신 10** (V5 은 라벨 · LPSCl|Ag 재합의 · Ag|흑연 라벨 · CU 덧붙임) — 외주 2차 단계 1–4 반송 뒤.",
-   "state": "회신 9 발송 · DEM 9차 수령 (10-06 · 새 요청 없음) · 회신 10 은 외주 2차 반송 뒤"
+   "state": "DEM 10차 수령 (12-11 · 열린 질문 0)"
   },
   {
-   "state": "반송 검사 ✅ (10-15 · G3 PASS · G4 INCOMPLETE) · e70 은 외주 2차 a4 → 미수렴 (10-26 · 종료 · 라벨 '미완료')",
+   "state": "끝 (12-11 · 재시도 a5 반송 검사 rc 0 · G5 재집계 PASS)",
    "text": "**V5 VASP 외주** (1저자 '준비는 해둬볼게' · 업체·예산 미정): CE → v2 → CF → v3 → CG → v4 → CI → v5 → CJ → **v6 → Codex CK GO** (09-27 · 기술 검토 · MANIFEST 8118bbc0… · 개정 v6.1 digest 8a1554e9… · 문구 정리만) → ✅ **1저자 비준 = 발송 (09-30 · \"이거 외주 보냈엉\" · 개정 v6.1 ratified · 결정 active · ⚠ 비준 기록이 발송 뒤)** → ⏭ 업체 → 파일럿 2 잡 → --seal_pp (schema v3 · 파일럿 결속) → 16 잡 → --collect (등록부 필수 · PILOT_NOT_SEALED 게이트). 결과 전 D3 만 예측 G3(ii) +0.00954 (경계선). GO ≠ 실행·인용 승인. · 배포 zip `wad_aprime_v5_vasp_2026_09_27_v6_f4441c426.zip` (sha256 5b7cad0b897cb54c… · 기록 db/properties/wad_aprime_v5_vasp_handoff_v6_2026_09_27.json) 을 1저자가 보관하다 **09-30 업체에 발송** (업로드 사본 sha 대조 일치). ⏭ 반송 오면 `python3 tools/wad/build_v5_vasp_package.py --check --out db/inputs/wad_aprime_v5_vasp_2026_09_27 --manifest_sha256 8118bbc0… --ret <반송 폴더>`. → ✅ **반송 (10-15)**: OK 17/18 · G3 PASS · G4 INCOMPLETE (e70 far 미수렴) · 결과 기록 `db/properties/wad_aprime_v5_vasp_result_2026_10_15.json` · UMA 단일점 12 (kgy 10-15) → e70 far 한 잡은 개정 4 (a4) 로 외주 2차에 실었고 10-26 파일럿에서 두 단계 다 미수렴 → 개정 4 대로 종료 · 은 G5 · §1b ② 는 외주 2차 단계 1–4 반송 뒤 한 번에."
   },
   {
-   "state": "단계 1–4 진행 (10-27 해제 발송) · 반송 대기",
+   "state": "끝 (11-20 · G3 · G4 · G5_C PASS)",
    "text": "**외주 2차** (탄소 작은 모델 P2′ + 은 a4 · 카드 `db/properties/wad_p2small_vasp_card_2026_10_15.json` · 개정 4 `db/properties/wad_aprime_pilot_prereg_v5_amendment_4_e70_rerun_2026_10_15.json`) — 비준 10-17 → 빌드 ①–⑤ (10-17 ~ 22) → Codex CZ · DB · DC · DD NO-GO → **DE GO** (v5 · MANIFEST 714324cc…) → 발송 10-23 → 파일럿 반송 10-26 (탄소 OK · 은 a4 미수렴 → 종료) → 등록부 봉인 (999aa2da…) → 단계 1–4 해제 (R2-REL-2026-10-26) 발송 10-27. ⏭ 반송 오면 `python3 tools/wad/build_round2_vasp_package.py --check` → `--collect` · 기록 `db/properties/wad_round2_build_log_2026_10_17.json`. GO ≠ 실행·인용 승인."
   }
  ],
@@ -1653,6 +1691,56 @@
    "date": "2026-11-20",
    "stage": "dft",
    "text": "은 쪽 **V5 G5 집계 한 번** (앞 점검: 10-15 UMA 없는 집계 바이트 재현 · a4 결과 재생성 같음) — G3 PASS · G4 INCOMPLETE (e70 = a4 실패 채택) · **G5 INCOMPLETE (오차표만 · 예정 상태 그대로)** · §1b ② 크기 효과 '크기 민감' = Li·PS₄ 바깥 A · B · 은 쪽 DEM 라벨 '작은 모델 지정 표본에서 미완료' · 업체 서버 run/ 은 업체가 알아서 둔다 (사용자). ⏭ DEM 회신 10 초안. W 값은 결과 기록에만."
+  },
+  {
+   "date": "2026-12-01",
+   "stage": "decision",
+   "text": "**리튬이 찬 탄소 층 (Ag–C | Li)** 카드와 세부 사전등록 비준 (`D-2026-12-01-wad-agc-li-interfaces` · `D-2026-12-01-wad-agc-li-interfaces-prereg`) — 반응 전 · 반응 뒤 짝 · 덧붙임 셋도 같은 날. W 값은 결과 기록에만."
+  },
+  {
+   "date": "2026-12-02",
+   "stage": "dft",
+   "text": "Ag–C | Li **UMA 단계** — 격자 준비 통과 (kgy) → gabia 큐 13:17 시작 → 17:18 마지막 한 잡 (두께 대조 · 붙음 · 793 원자) 이 메모리 가드에 걸려 멈춤 · 나머지는 다 끝 (실패 0) → 사용자 '나중에 혼자' · 판독은 사용자가 부를 때만."
+  },
+  {
+   "date": "2026-12-08",
+   "stage": "dft",
+   "text": "**DEM 요청문 03 (2) 입계 분리** — 카드 비준 (12-07) → 1 단계 (010 강체 곡선 17 점) 끝 · 판독 '게이트 걸림: 탐침 점의 메모리 어림' (본 곡선 15 점은 안) · 결과 `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` · 2 단계 (셋의 이완) 와 θ (UMA) 카드 비준. W 값은 결과 기록에만."
+  },
+  {
+   "date": "2026-12-11",
+   "stage": "dft",
+   "text": "은 쪽 **V5 재시도 a5 최종 반송** — 반송 검사 rc 0 (c1 이 주 기준 수렴) → 공식 집계 다시 한 번: **G5 PASS**. W 값은 결과 기록에만."
+  },
+  {
+   "date": "2026-12-11",
+   "stage": "dem",
+   "text": "**DEM 회신 10 발송** (`kb/projects/wad_dem_reply_10_send_2026_12_11.md`) → **DEM 10차 회신 수령** — 라벨 정정 전부 수용 · SE 쌍 보류 유지 · 추가 DFT 요청 없음."
+  },
+  {
+   "date": "2026-12-23",
+   "stage": "dft",
+   "text": "입계 2 단계 — **111 회수 · 판독**: 관문은 통과했고 설정 점검 하나에 걸려 멈춤 → 저자의 떼어 낸 판 둘을 우리 설정으로 돌린 대조 SCF 가 문턱 안 → **설정은 맞고, 까닭은 이완 상태의 차이** (`kb/projects/dem_req03_xie_slab_control_2026_12_23.md`) · 010 은 SCF 미수렴으로 멈춰 두 번째 (마지막) 잇기를 110 뒤에 걸어 둠 · 110 도는 중 · 응력 잡 셋 제출. W 값은 판독 폴더에만."
+  },
+  {
+   "date": "2026-12-23",
+   "stage": "dft",
+   "text": "입계 각도 쪽 (UMA) 첫 점검 **V1 통과** — V2 · V3 는 2 단계 이완이 다 온 뒤라 값과 DEM 전달은 아직 열리지 않는다."
+  },
+  {
+   "date": "2026-12-23",
+   "stage": "dft",
+   "text": "Ag–C | Li 셀 맞춤 도구가 후보 부분격자 일부를 빠뜨린 것을 찾음 — 이미 고른 셀은 기준 안이라 그대로 유효 · 흔들리는 것은 '맞춤이 없다' 고 적은 두 줄 (`db/properties/wad_agc_li_matcher_gap_2026_12_23.json`) · 판독 때 실제 격자로 다시 센다."
+  },
+  {
+   "date": "2026-12-24",
+   "stage": "decision",
+   "text": "입계 010 의 **옆으로 어긋난 자리** 는 계산하지 않고 닫음 (반박 두 곳 NO-GO 뒤 사용자 결정 · `D-2026-12-24-dem-req03-gb-inplane-shift-closed`) — DEM 회신에 '×0.5 는 가정' 문장을 붙인다."
+  },
+  {
+   "date": "2026-12-27",
+   "stage": "dft",
+   "text": "학교 기계 (ibb) 에 들어가지 못한다 (자리 주소가 바뀜 · 학교에 문의) — 도는 잡은 그대로 두고, 접속이 돌아오면 110 → 응력 셋 → 010 차례로 받아 온다."
   }
  ],
  "related_decisions": [

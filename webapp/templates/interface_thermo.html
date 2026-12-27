@@ -23,6 +23,9 @@
   </div>
 </div>
 
+{% import "_track_parts.html" as P with context %}
+{{ P.panel(trk, trk_reports) }}
+
 {% if not it.ok %}
 <div class="callout cal-danger"><b>⛔ 보고서 파일을 못 읽었다</b> — <span class="mono">{{ it.rel }}</span> 이 없다.
   빈 화면이 아니라 파일이 없는 것이다.</div>

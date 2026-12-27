@@ -1355,7 +1355,7 @@ _STATUS_BADGE = {
     "source_error":     ("출처오류", "#b91c1c", "#fee2e2",
                          "원자료를 못 읽었다 — 이 값은 stale 일 수 있다. 자동판정 제외."),
     "provisional":      ("잠정", "#7c3aed", "#f3e8ff", "정본이 아니다 — 자동판정 제외."),
-    "source_pending":   ("출처미배선", "#6b7280", "#f3f4f6",
+    "source_pending":   ("출처미배선", "#4b5563", "#f3f4f6",
                          "원자료를 아직 못 가리킨다 — 검증되지 않은 값이다."),
     "superseded":       ("철회", "#b91c1c", "#fee2e2", "철회된 값이다."),
     # ⛔⛔ 2026-09-07 — **`retracted` 가 이 표에 없었다.** 레지스트리는 철회를
@@ -2392,6 +2392,11 @@ CASCADE_VERDICT_SOURCES = [
     ("v23 지위", "cascade_v23_demoted_2026_09_19.json"),
     #: 2026-10-01 — D_rel 파일럿(v4→v6) 마감 · v6 방법상 무효 (사용자 = cascade 1저자 결정)
     ("D_rel 파일럿 마감", "cascade_d_rel_closed_2026_10_01.json"),
+    #: 2026-12-28 — 그 뒤의 마감 넷이 두 달 가까이 빠져 있었다 (화면은 v7 을 '지금 카드' 로만 그렸다)
+    ("D_rel v7 본 라운드 마감", "cascade_d_rel_v7_closed_2026_11_04.json"),
+    ("다축 묶음 1 마감", "cascade_axes_bundle_closed_2026_11_05.json"),
+    ("다축 묶음 2 마감", "cascade_axes_bundle2_closed_2026_11_11.json"),
+    ("묶음 3C (우주) 마감", "cascade_axes_bundle3c_closed_2026_12_01.json"),
 ]
 #: ⛔ 원장에 **없는** 판정. 화면이 지어내지 않고 **구멍으로 표시한다**.
 #  ✅ 2026-09-19 — 마지막 구멍("v23 강등")이 채워졌다 (cascade_v23_demoted_2026_09_19.json,
@@ -4516,19 +4521,23 @@ PSEUDO_LIB = {
 #: gabia 에 실재하는 frozen-4f PP (2026-09-08 실측). U 를 걸 4f 가 core 에 있다.
 PSEUDO_ND_FROZEN = "Nd.pbe-spdn-kjpaw_psl.1.0.0.UPF"
 # 조성별 canonical 계산 설정 (methods 문서와 정합)
+#   ⛔ 2026-12-28 — 아래 셋 (Nd · LPSOCl · B₂O₃) 의 server 가 'KISTI neuron' 이었다. 그 접근은 2026-09-15 에 끝났는데
+#     이 화면은 석 달 넘게 그 기계의 Slurm 스크립트를 내줬다. 정본 값이 나온 자리는 `was` 에 남기고 지금 쓰는 기계로 바꿨다.
 COMPUTE_SETTINGS = {
     "comp1":  {"ecutwfc": 52, "ecutrho": 520, "k": [4, 4, 4], "struct": "comp1_V0_k444.cif",  "server": "kgy (RTX3090, QE-GPU)"},
     "comp2":  {"ecutwfc": 52, "ecutrho": 520, "k": [4, 4, 4], "struct": "comp2_V0_v3_candidate.xyz", "server": "gabia (A6000, QE-GPU)"},
     "modelc": {"ecutwfc": 60, "ecutrho": 480, "k": [2, 2, 1], "struct": "modelC_DFT_EOS_V0.cif",     "server": "kgy (RTX3090, QE-GPU)"},
     "modelc_v3": {"ecutwfc": 60, "ecutrho": 480, "k": [2, 2, 1], "struct": "modelc_v3_62atom_V0.cif", "server": "kgy (RTX3090, QE-GPU)"},
-    "modelc_nd_doped": {"ecutwfc": 60, "ecutrho": 480, "k": [6, 6, 1], "struct": "modelc_nd_doped_DFTrelax.cif", "server": "KISTI neuron", "dftu": True},
-    "lpsocl": {"ecutwfc": 60, "ecutrho": 480, "k": [2, 2, 1], "struct": "lpsocl_v0.cif",      "server": "KISTI neuron"},
-    "b2o3":   {"ecutwfc": 60, "ecutrho": 480, "k": [1, 1, 1], "struct": "b2o3_relaxV0.cif",            "server": "KISTI neuron"},
+    "modelc_nd_doped": {"ecutwfc": 60, "ecutrho": 480, "k": [6, 6, 1], "struct": "modelc_nd_doped_DFTrelax.cif", "server": "gabia (A6000, QE-GPU)", "was": "KISTI neuron", "dftu": True},
+    "lpsocl": {"ecutwfc": 60, "ecutrho": 480, "k": [2, 2, 1], "struct": "lpsocl_v0.cif",      "server": "gabia (A6000, QE-GPU)", "was": "KISTI neuron"},
+    "b2o3":   {"ecutwfc": 60, "ecutrho": 480, "k": [1, 1, 1], "struct": "b2o3_relaxV0.cif",            "server": "gabia (A6000, QE-GPU)", "was": "KISTI neuron"},
 }
 COMPUTE_CALCS = [
     {"id": "scf",     "label": "SCF (총에너지)",       "engine": "QE pw.x"},
     {"id": "gap",     "label": "Band gap (fixed-occ nscf)", "engine": "QE pw.x"},
-    {"id": "vcrelax", "label": "EOS / vc-relax (구조·B₀)",  "engine": "QE pw.x"},
+    # 2026-12-28 — 여기 'EOS / vc-relax' 가 있었고 cell_dofree = 'all' 입력을 내줬다. argyrodite 는 셀을 풀지 않는다
+    #   (고정 셀 + EOS · 사용자 2026-10-15 *'이 사항은 기본인데'*). 이온만 푸는 입력으로 바꿨다.
+    {"id": "relax",   "label": "이온 이완 (고정 셀 · EOS 한 점)", "engine": "QE pw.x"},
     {"id": "md",      "label": "MLIP-MD (UMA, 확산)",   "engine": "UMA + ASE"},
 ]
 
@@ -4536,10 +4545,15 @@ def compute_preview(cid: str, calc: str) -> dict:
     comp = COMPOSITIONS.get(cid)
     if not comp:
         return {"error": "unknown composition"}
-    if calc not in ("scf", "gap", "vcrelax", "md"):
+    if calc not in ("scf", "gap", "relax", "vcrelax", "md"):
         return {"error": f"unknown calc '{calc}'"}
     warn = []
     _none = {"input_name": None, "input": None, "runner_name": None, "runner": None}
+    if calc == "vcrelax":          # 옛 주소로 들어와도 만들지 않고 까닭을 말한다
+        return dict(_none, cid=cid, calc=calc, engine="—", server="—",
+                    note="셀까지 푸는 입력 (vc-relax) 은 만들지 않아. argyrodite 는 고정 셀 + EOS 가 기본이고 "
+                         "예외는 사용자 허락으로만 연다 — '이온 이완 (고정 셀)' 을 골라 부피마다 하나씩 써.",
+                    warn=["정본: kb/methodology/computational_methods_canonical.md §3-1"])
 
     # ── fail-closed 갈래는 **설정 조회보다 먼저** 본다 ────────────────────────
     #   (사유가 있는 거절 > 일반적인 거절. sdcp·li3n 은 COMPUTE_SETTINGS 에 없어서,
@@ -4599,16 +4613,17 @@ def compute_preview(cid: str, calc: str) -> dict:
                     "600/800/1000 K 3점만 쓴다 — 400/500 K 는 노이즈 지배(2026-07-02 판정).",
                 ]}
 
-    calc_kw = {"scf": "scf", "gap": "nscf", "vcrelax": "vc-relax"}[calc]
+    calc_kw = {"scf": "scf", "gap": "nscf", "relax": "relax"}[calc]
     occ = ("  occupations = 'fixed'\n" if calc == "gap" else
            "  occupations = 'smearing'\n  smearing = 'mv'\n  degauss = 0.01\n")
     extra_sys = "  nbnd = <VBM+여유>\n" if calc == "gap" else ""
-    cell_block = ("&CELL\n  cell_dofree = 'all'\n/\n" if calc == "vcrelax" else "")
-    ions_block = ("&IONS\n  ion_dynamics = 'bfgs'\n/\n" if calc == "vcrelax" else "")
+    ions_block = ("&IONS\n  ion_dynamics = 'bfgs'\n/\n" if calc == "relax" else "")
     if calc == "gap":
         note = "정본 gap = 이 nscf의 VBM/CBM 고유값 차. ⚠ DOS-threshold 판독 금지(~0.3 eV 과소). scf 먼저 수렴 후 nscf."
-    elif calc == "vcrelax":
-        note = "Birch–Murnaghan EOS는 여러 부피 고정셀 relax로. vc-relax는 V₀ 확정용. B₀ ≠ elastic B_VRH."
+    elif calc == "relax":
+        note = ("셀은 그대로 두고 이온만 푼다 (argyrodite 기본). 부피를 정하려면 96–108 % 로 늘린 구조마다 이 입력을 하나씩 "
+                "만들고 E(V) 를 BM3 로 맞춰. 기준 셀의 |P| 가 2 GPa 안이고 압력 보정이 결론을 못 바꾸면 그 격자는 건너뛴다. "
+                "⚠ B₀ ≠ elastic B_VRH.")
     else:
         note = "기본 SCF. conv_thr 1e-8, forc_conv 필요시 relax로 전환."
     hub_block = ""
@@ -4646,13 +4661,14 @@ def compute_preview(cid: str, calc: str) -> dict:
         warn.append("⚠ 어느 쪽을 고르든 **비교 대상과 같은 선택**이어야 한다 — "
                     "제약된 기준에서 자유로운 계를 빼면 그건 검증이 아니다 (2026-08-28).")
 
-    _psd = _pseudo_dir(st["server"])
+    if st.get("was"):
+        warn.append(f"이 조성의 정본 값은 {st['was']} 에서 나왔는데 그 접근은 2026-09-15 에 끝났다. 아래 실행 묶음은 "
+                    f"{st['server'].split()[0]} 용이다 — 걸기 전에 출력 앞머리의 'Estimated max dynamical RAM' 이 GPU 한 장 안인지 먼저 본다.")
+    _psd = "./pseudo"
     # ⛔ 2026-09-08 — pseudo_dir 값 안에 `# ← 교체` 주석이 들어가 있었다. Fortran namelist
-    #   문자열 **안**이라 QE 가 경로 전체를 리터럴로 읽는다 (KISTI 갈래는 절대경로라
-    #   멀쩡해서 세 서버 중 둘에서만 조용히 깨졌다). 안내는 &CONTROL **밖**, namelist
+    #   문자열 **안**이라 QE 가 경로 전체를 리터럴로 읽는다. 안내는 &CONTROL **밖**, namelist
     #   읽기가 시작되기 전 줄에 `!` 로 둔다.
-    _psd_note = ("" if "/" == _psd[:1] else
-                 f"! ← pseudo_dir 을 이 서버({st['server'].split()[0]})의 실제 pseudo 경로로 "
+    _psd_note = (f"! ← pseudo_dir 을 이 서버({st['server'].split()[0]})의 실제 pseudo 경로로 "
                  f"교체할 것 (지금 값 '{_psd}' 은 상대경로다)\n")
     inp = f"""{_psd_note}&CONTROL
   calculation = '{calc_kw}'
@@ -4672,7 +4688,7 @@ def compute_preview(cid: str, calc: str) -> dict:
   conv_thr = 1.0d-8
   mixing_beta = 0.3
 /
-{ions_block}{cell_block}ATOMIC_SPECIES
+{ions_block}ATOMIC_SPECIES
 {species}
 
 {hub_block}K_POINTS automatic
@@ -4690,35 +4706,9 @@ _MASS = {"Li": 6.94, "P": 30.97, "S": 32.06, "Cl": 35.45, "Br": 79.90, "I": 126.
          "O": 16.00, "B": 10.81, "N": 14.01, "C": 12.01, "H": 1.008, "Nd": 144.24}
 def _mass(e): return _MASS.get(e, 1.0)
 
-def _pseudo_dir(server):
-    """pseudo_dir 값 **그 자체만** 돌려준다 — 안내 주석을 여기 섞지 않는다.
-
-    ⛔ 2026-09-08 — 옛 판은 `"./pseudo   # ← … 경로로 교체"` 를 돌려줬고, 그게
-      `pseudo_dir = '…'` 의 **따옴표 안**에 들어가 QE 가 경로 전체를 리터럴로 읽었다.
-      QE namelist 주석은 `!` 이고 따옴표 밖이어야 한다. KISTI 갈래만 절대경로라 멀쩡해서
-      **세 서버 중 둘에서만 조용히** 깨졌다 — 그래서 아무도 못 봤다.
-      안내는 compute_preview 가 &CONTROL **위**에 `!` 줄로 붙인다.
-    """
-    # KISTI = Slurm scratch 경로; kgy/gabia = 로컬(경로 확인 필요)
-    return ("/scratch/x3430a02/kgy/manuscript_support/pseudo" if "KISTI" in server
-            else "./pseudo")
-
 def _runner_qe(cid, prefix, st):
     server = st["server"]
     guard = f'pgrep -f "{prefix}.in" && {{ echo "이미 실행중"; exit 1; }}   # 중복실행 가드'
-    if "KISTI" in server:   # Slurm 클러스터
-        return f"""#!/bin/bash
-# {cid} · {prefix} — {server} (Slurm)
-#SBATCH -J {prefix}
-#SBATCH -p <파티션 확인>   # scancel 직후 재제출 금지(QOS 카운터 지연)
-#SBATCH --time=24:00:00
-#SBATCH -o {prefix}.out
-set -e
-{guard}
-export OMP_NUM_THREADS=1
-srun pw.x -in {prefix}.in
-grep -a "JOB DONE" {prefix}.out && echo "완료"
-"""
     # kgy / gabia = 비-Slurm 인터랙티브 GPU 박스 (ssh, QE-GPU)
     # ⛔⛔ 2026-09-08 — 종전 블록은 `mpirun -np 1 pw.x` 한 줄이었다. 그게 **같은 자리에서
     #   세 번 죽은** 경로다: ① conda mpirun 이 잡혀 MPI_Init NULL communicator
@@ -5797,7 +5787,8 @@ def dashboard_highlights() -> list:
     hi += _adhesion_card() + _b2o3_eventrate_card() + _nd_icohp_c1_card()
     hi += _cascade_closed_card() + _seminar_0923_card()
     # 2026-10-27 — 10-06 뒤 마감 · 정책 (문장은 결정 제목 · 마감 파일의 허용 서술에서 읽는다)
-    hi += (_li2s_glass_track_card() + _cascade_v6_v7_card() + _esw_funnel_card()
+    # 2026-12-28 — 10-30 부터의 마감은 원장에서 저절로 (_closing_cards)
+    hi += (_closing_cards() + _esw_funnel_card()
            + _sdcp_c12_closed_card() + _nd_svac_closed_card() + _li3nd_r2_neb_card()
            + _citation_checks_card())
 
@@ -5931,7 +5922,8 @@ def recent_changes(cards=None, n: int = 3, days: int = 7) -> dict:
         보이되 화면이 '이번 주 0건' 이라고 말해야 한다.
     """
     cards = dashboard_highlights() if cards is None else cards
-    today = _dt.date.today()
+    # 카드 날짜는 한국 날짜다 — 서버 시계가 UTC 면 오늘 카드가 '−1 일 전' 이 됐다 (2026-12-28)
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
     dated = [c for c in cards if c.get("d")]
     out, week_n = [], 0
     for c in dated:
@@ -6258,76 +6250,36 @@ def _after_dash(title: str) -> str:
     return title.split(" — ", 1)[1] if " — " in title else title
 
 
-def _li2s_glass_track_card() -> list:
-    """li2s 소셀 유리 MD — 외부 1저자 판정으로 닫힌 카드 셋 (09-30 · 10-05 · 10-19).
-
-    ⛔ 못 하는 것: 게이트 통과 수는 **결정 제목의 괄호**에서만 읽는다 (D · σ · Ea 는 애초에
-      원장에 없다) · 셋 중 하나라도 active 가 아니면 카드를 만들지 않는다 · 트랙이 닫혔다고
-      쓰지 않는다 (마지막 카드 = B 측정 가능 조건이 남아 있다).
-    """
-    ids = ("D-2026-09-30-lpscl-smallcell-glass-closed",
-           "D-2026-10-05-lpscl-smallcell-glass-md-v2-closed",
-           "D-2026-10-19-lpscl-smallcell-glass-control-closed")
-    rows = [r for r in _ledger_lines(ids) if r[2] == "active"]
-    if len(rows) != len(ids):
-        return []
-    steps = []
-    for i, t, _s in rows:
-        m = re.search(r"닫는다[^(]*\(([^()]*)\)", t)
-        steps.append(f"{i[7:12]} {m.group(1) if m else '원장 제목 참조'}")
-    clo = _load_json(DB / "properties" / "lpscl_smallcell_glass_control_li3ps4_closed_2026_10_19.json")
-    allow = [s for s in ((clo or {}).get("2_허용_서술_이대로만") or []) if str(s).startswith("「")]
-    nxt = _ledger_lines(("D-2026-10-14-lpscl-smallcell-glass-control-bmeasurable",))
-    return [{
-        "key": "li2s_glass_track",
-        "axis": "closure",
-        "d": "2026-10-19",
-        "t": "li2s 소셀 유리 MD — 카드 셋 **마감** (외부 1저자 판정) · 트랙은 아직 안 닫혔다",
-        "v": " → ".join(steps),
-        "n": "v1 (09-30) → v2 (10-05) → 대조 계 a-Li₃PS₄ (10-19) — 판정은 전부 외부 1저자 회신 (CN · CQ · CX) 이고 "
-             "사용자는 카드 저자 · 실행 · 비준이다. 보고량은 게이트 통과 수 — **D · σ · Ea 는 내지 않는다.**\n"
-             + (f"허용 서술 (대조 계 · 이대로만): {allow[0].split(' — ')[0]}\n" if allow else "")
-             + "⛔ '확산하지 않는다' 로 읽지 않는다 — 경계는 미통과가 아니다.\n"
-             + (f"⏭ 다음 = B 측정 가능 조건 카드 (650 K · 트랙 마지막 카드 · {nxt[0][2]})\n" if nxt else "")
-             + "출처: db/properties/lpscl_smallcell_glass_md_closed_2026_09_30.json · "
-               "…_md_v2_closed_2026_10_05.json · …_control_li3ps4_closed_2026_10_19.json",
-    }]
+#: 이 날부터 비준한 마감은 카드가 저절로 생긴다. 그 앞의 마감은 아래 손으로 고른 카드들이 싣고 있다.
+_CLOSING_CARDS_SINCE = "2026-10-30"
 
 
-def _cascade_v6_v7_card() -> list:
-    """cascade D_rel — v6 **방법상 무효 마감** (10-01) 과 v7 본 라운드 (10-07 상한) 의 지금.
+def _closing_cards() -> list:
+    """마감 결정마다 카드 하나 — 제목 · 날짜 · 확정 문장을 전부 원장과 마감 기록에서 읽는다 (2026-12-28).
 
-    ⛔ 못 하는 것: 진행 숫자는 v7 런로그의 **최신 `관측_*` 줄**에서 옮길 뿐 계산하지 않는다 ·
-      중간 집계를 하지 않는다 (카드: 40 런 뒤 한 번) · 상한을 판정하지 않는다 (사용자 결정).
-    """
-    ids = ("D-2026-10-01-cascade-d-rel-closed", "D-2026-10-07-cascade-v7-main-round-cap",
-           "D-2026-10-15-cascade-objective-scope")
-    rows = {i: (t, s) for i, t, s in _ledger_lines(ids)}
-    if ids[0] not in rows or rows[ids[0]][1] != "active":
-        return []
-    log = _load_json(DB / "properties" / "cascade_v7_main_runlog_2026_10_07.json") or {}
-    obs_k = max((k for k in log if k.startswith("관측_")), default=None)
-    obs = log.get(obs_k) or {}
-    segs = [s for s in str(obs.get("상태") or "").split(" · ")
-            if s.startswith(("끝난 런", "누적"))]
-    # 키 `관측_2026_10_27_0931` → "2026-10-27 09:31" (꼴이 다르면 키를 그대로 보인다)
-    m = re.fullmatch(r"관측_(\d{4})_(\d{2})_(\d{2})_(\d{2})(\d{2})", obs_k or "")
-    when = f"{m[1]}-{m[2]}-{m[3]} {m[4]}:{m[5]}" if m else (obs_k or "")
-    return [{
-        "key": "cascade_v6_v7",
-        "axis": "screening",
-        "d": "2026-10-07",
-        "t": "cascade D_rel — v6 **방법상 무효로 닫음** → v7 본 라운드 (T* = 1000 K) 진행",
-        "v": (" · ".join(segs) + f"  ({when} 관측)") if segs else "진행 기록이 런로그에 없다",
-        "n": f"v6 마감 (10-01): {_after_dash(rows[ids[0]][0])}\n"
-             + (f"v7 상한 (10-07): {_after_dash(rows[ids[1]][0])}\n" if ids[1] in rows else "")
-             + (f"목적 범위 (10-15): {_after_dash(rows[ids[2]][0])}\n" if ids[2] in rows else "")
-             + (f"판독: {obs['판독']}\n" if obs.get("판독") else "")
-             + "⚠ 상한 게이트로 40 런을 다 못 띄울 수 있다 — 어림과 재비준 여부는 런로그 최신 관측 줄 "
-               "(상한은 사용자 결정 · 코드로 올리지 않는다).\n"
-             + "출처: db/properties/cascade_d_rel_closed_2026_10_01.json · "
-               "cascade_v7_main_runlog_2026_10_07.json",
-    }]
+    왜: 손으로 고른 카드 둘이 '트랙은 아직 안 닫혔다' · 'v7 본 라운드 진행' 이라고 적은 채 두 달을 갔다 — 그 사이 li2s 는
+    10-30 에, v7 은 11-04 에 닫혔다. 이제 마감을 비준하면 그날 카드가 생긴다 (트랙의 축 이름은 단계표 `axis` · 없으면 closure).
+
+    ⛔ 못 하는 것: 확정 문장이 셋 넘으면 앞의 둘만 싣고 나머지 수를 적는다 (전문은 기록 파일) · 마감 기록 파일이 없는
+      결정은 제목만 싣는다 · 화면 금지 단위 (점착 W · 수송 절대값) 가 든 문장은 옮기지 않고 그 사실을 적는다."""
+    import tracks as _T
+    out = []
+    for c in _T.closings(_CLOSING_CARDS_SINCE, extra_ids=("D-2026-10-01-cascade-d-rel-closed",)):
+        head, sep, tail = c["title"].partition(" — ")
+        keep = [s if not _CARD_UNIT_BAN.search(s) else "(화면에 싣지 않는 단위가 든 문장이다. 기록 파일에서 본다)" for s in c["sentences"]]
+        body = "".join(f"· {s}\n" for s in keep[:2])
+        if len(keep) > 2:
+            body += f"그 밖의 확정 문장 {len(keep) - 2} 개와 쓰지 않을 문장은 기록 파일에 있다.\n"
+        bad = _CARD_UNIT_BAN.search(c["title"])
+        out.append({
+            "key": "closed_" + re.sub(r"[^a-z0-9]+", "_", c["id"][13:].lower()).strip("_"),
+            "axis": c["axis"] or "closure",
+            "d": c["date"],
+            "t": "마감: (제목에 화면 금지 단위가 있다)" if bad else (head if re.search(r"마감|닫는다", head) else f"마감: {head}"),
+            "v": "결정 원장에서 본다" if bad else (tail if sep else "닫았다"),
+            "n": body + (f"출처: {c['record']}" if c["record"] else f"출처: 판정 원장 {c['id']}"),
+        })
+    return out
 
 
 def _esw_funnel_card() -> list:
@@ -8102,7 +8054,7 @@ def md_to_html(md: str) -> str:
     def inline(t):
         t = _h.escape(t)
         t = _re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
-        t = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+        t = _re.sub(r"\*\*((?:[^*]|\*(?!\*))+?)\*\*", r"<strong>\1</strong>", t)      # 굵은 글 안의 *기울임* 까지
         t = _re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
         return t
 

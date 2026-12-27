@@ -1,0 +1,106 @@
+{# 트랙 화면이 같이 쓰는 조각 (2026-12-28) — 홈의 '지금' 도 이 조각을 쓴다.
+   값은 여기서 만들지 않는다. 글은 kb/NOW.md · db/pipelines/track_ladders.json · 결정 원장 · 카드에서 온다. #}
+
+{# '지금' 표 — kb/NOW.md 의 '도는 계산' 줄 그대로 #}
+{% macro running_table(rows) %}
+<div class="tbl-scroll"><table class="tbl stack">
+  <thead><tr><th style="width:5rem">기계</th><th>지금</th><th style="width:34%">끝나면</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td><b>{{ r.machine }}</b></td><td>{{ r.now|doclite }}</td><td data-k="끝나면">{{ r.after|doclite if r.after else '—' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+{% macro stage_list(rows) %}
+<ol class="trk-stages">
+  {% for s in rows %}
+  <li><span class="n">{{ s.n }}</span><span class="t">{{ s.title|mdlite }}</span><span class="b"><span class="badge {{ s.cls }}">{{ s.word }}</span></span>
+    {% if s.text %}<span class="x">{{ s.text|doclite }}</span>{% endif %}
+    {% if s.quotes %}<details class="q"><summary>기록에 적힌 문장</summary>
+      {% for q in s.quotes %}<blockquote>{% if q %}{{ q|bold|claimbind }}{% else %}기록에서 이 문장을 못 찾았다. 아래 파일을 직접 본다.{% endif %}</blockquote>{% endfor %}</details>{% endif %}
+    {% if s.record %}<span class="r">{{ doc_link(s.record) }}</span>{% endif %}</li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{# 캠페인 · 조성 화면 맨 위의 '지금까지' — 단계표의 그 줄 (상태 · 결론 · 기록의 문장 · 그림 · 설명 페이지) #}
+{% macro panel(t, reports=(), head='지금까지') %}
+{% if not t %}<div class="callout cal-warn"><b>이 화면의 현황 줄을 못 읽었다.</b> 단계표 (<span class="mono">db/pipelines/track_ladders.json</span>) 를 확인한다.</div>{% else %}
+<section class="trk trk-panel">
+  <h2>{{ head }} <span class="badge {{ t.cls }}">{{ t.word }}</span></h2>
+  {% if t.behind %}<div class="callout cal-warn"><b>이 칸이 다른 기록보다 낡았다.</b> {{ t.behind|join(' · ') }}.</div>{% endif %}
+  <p>{{ t.state_text|mdlite }}{% if t.next %} {{ t.next|mdlite }}{% endif %}</p>
+  {% for x in t.see_also or () %}<p>{{ x.text }} <a class="lk" href="{{ x.url }}">그 화면 보기</a></p>{% endfor %}
+  {% if t.stages %}{{ stage_list(t.stages) }}{% endif %}
+  {% for f in t.figures or () %}
+  <figure class="trk-fig"><a href="/api/file/{{ f.png }}" target="_blank" rel="noopener"><img src="/api/file/{{ f.png }}" alt="{{ f.caption }}" loading="lazy"></a>
+    <figcaption>{{ f.caption }} {% if f.csv %}<a class="lk" href="/api/file/{{ f.csv }}?dl=1">Data (CSV)</a>{% endif %}</figcaption></figure>
+  {% endfor %}
+  {% if reports %}
+  <p>설명 페이지:{% for r in reports %} {% if r.ok %}<a class="lk" href="/reports/{{ r.slug }}">{{ r.title }}</a>{% else %}{{ r.title }} (파일 없음){% endif %} <span class="src">{{ r.date }}</span>{% if not loop.last %},{% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{# 조성 화면의 결정 목록 — 줄마다 내용과 다시 여는 조건이 접혀 있다 #}
+{% macro decision_rows(rows) %}
+<div class="tbl-scroll"><table class="tbl stack">
+  <thead><tr><th style="width:6.4rem">비준한 날</th><th>정한 것</th></tr></thead>
+  <tbody>
+  {% for d in rows %}
+    <tr><td class="mono" style="white-space:nowrap">{{ d.date }}</td>
+      <td><a class="lk" href="/governance#{{ d.id }}">{{ d.short|plain }}</a>
+        {% if d.kind == 'closure' %}<span class="badge b-fam">마감</span>{% endif %}
+        {% if d.state == 'proposed' %}<span class="badge b-todo">비준 전</span>{% endif %}
+        {% if d.statement or d.reopen %}<details class="q"><summary>내용{% if d.reopen %}과 다시 여는 조건{% endif %}</summary>
+          {% if d.statement %}<p>{{ d.statement|bold|claimbind }}</p>{% endif %}
+          {% if d.reopen %}<ul>{% for x in d.reopen %}<li>{{ x|bold }}</li>{% endfor %}</ul>{% endif %}
+        </details>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+{% macro decision_list(dec, n=6) %}
+{% if dec.live %}
+<div class="tbl-scroll"><table class="tbl stack">
+  <thead><tr><th style="width:6.4rem">비준한 날</th><th>정한 것</th></tr></thead>
+  <tbody>
+  {% for d in dec.live[:n] %}
+    <tr><td class="mono" style="white-space:nowrap">{{ d.date }}</td>
+        <td><a class="lk" href="/governance#{{ d.id }}">{{ d.short|plain }}</a>
+          {% if d.kind == 'closure' %}<span class="badge b-fam">마감</span>{% endif %}
+          {% if d.state == 'proposed' %}<span class="badge b-todo">비준 전</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if dec.live|length > n %}
+<details class="v3-fold" style="margin-top:8px"><summary style="font-size:.88rem">나머지 {{ dec.live|length - n }} 건</summary>
+  <ul style="font-size:.9rem">
+  {% for d in dec.live[n:] %}<li><span class="mono" style="font-size:.82em">{{ d.date }}</span> <a class="lk" href="/governance#{{ d.id }}">{{ d.short|plain }}</a></li>{% endfor %}
+  </ul></details>
+{% endif %}
+{% if dec.folded %}<p class="src">바뀌거나 거둔 결정 {{ dec.folded|length }} 건은 <a href="/governance">판정 원장</a>에 이력으로 남아 있다.</p>{% endif %}
+{% else %}
+<p>이 트랙의 결정을 원장에서 못 찾았다.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro verdict_table(v) %}
+{% if v.ok %}
+<div class="tbl-scroll"><table class="tbl stack pair">
+  <thead><tr><th style="width:5.6rem">결과</th><th>본 것</th><th style="width:52%">값과 기준</th></tr></thead>
+  <tbody>
+  {% for r in v.rows if not r.name.startswith('·') %}
+    <tr><td><span class="badge {{ r.cls }}">{{ r.mark }}</span></td><td>{{ r.name }}</td><td data-k="값">{{ r.value }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p><b>판정</b> {{ v.verdict|mdlite }}</p>
+{% else %}
+<p>판정 파일을 못 읽었다: {{ v.why }} (<span class="mono">{{ v.rel }}</span>)</p>
+{% endif %}
+{% endmacro %}

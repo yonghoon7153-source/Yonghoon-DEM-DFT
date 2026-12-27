@@ -421,7 +421,7 @@ def _split_callouts(text: str, render):
         while i < len(lines) and lines[i].startswith(">"):
             body.append(re.sub(r"^>\s?", "", lines[i]))
             i += 1
-        head = f'<div class="cal-t">{escape(title)}</div>' if title else ""
+        head = f'<div class="cal-t">{_bold(title)}</div>' if title else ""      # 제목은 render 를 안 탄다 — 별표만 풀고 나머지는 이스케이프
         blocks.append(f'<div class="callout cal-{escape(kind)}">{head}'
                       f'<div class="cal-b">{render(chr(10).join(body))}</div></div>')
         out += ["", _CALL_TOK % (len(blocks) - 1), ""]
@@ -552,6 +552,19 @@ def _bold(s):
     return Markup(_BOLD_RE.sub(r"<b>\1</b>", str(escape(str(s)))))
 
 
+@app.template_filter("rawjson")
+def _rawjson(o):
+    """원자료 상자에 싣는 JSON — `|tojson` 은 한글을 `\\uc778` 꼴로 바꿔서 사람이 못 읽는다. 이스케이프는 Jinja 가 한다."""
+    return json.dumps(o, ensure_ascii=False, indent=2, default=str)
+
+
+@app.template_filter("ratified_on")
+def _ratified_on(d):
+    """비준한 날 (KST) — 원장의 시각은 UTC 라 앞 열 글자를 그대로 쓰면 새벽에 비준한 것이 하루 전으로 나온다."""
+    import tracks as T
+    return T.ratified_on(d)
+
+
 @app.template_filter("plain")
 def _plain(s):
     """db JSON 문자열의 `**강조**` 를 **표식만 떼고** 글자는 그대로 둔다.
@@ -628,7 +641,9 @@ def index():
     # ⚠ v3 묶음 B — 카드는 **축으로 묶어** 내려보낸다(축마다 최신 1장만 펼침). 같은 목록을
     #   두 번 세지 않게 highlights 를 한 번만 만들어 groups·recent 둘 다에 먹인다.
     hl = D.dashboard_highlights()
+    import tracks as T
     return render_template("index.html", active="home", b=b, cov=cov, NA=na, CATS=cats,
+                           now=T.now_page(), tracks=T.tracks(), tracks_error=T.ledger()["error"], decided=T.recent_decisions(8),
                            oi=D.open_items_summary(),
                            covstat=D.coverage_stats(cov), highlights=hl,
                            groups=D.highlight_groups(hl), recent=D.recent_changes(hl),
@@ -645,12 +660,18 @@ def composition(cid):
     import decisions_view as V
     vals = D.canonical_values(cid)
     fams = {k: v.get("family") for k, v in D.COMPOSITIONS.items()}
+    # 단계표에 이 조성의 트랙이 있으면 '지금까지' 를 맨 위에 — 결론 · 그림 · 설명 페이지 (2026-12-28)
+    import tracks as T
+    url = f"/composition/{cid}"
+    ctx = _panel_ctx(url)
+    trk = ctx["trk"]
     return render_template(
         "composition.html", active="", cid=cid, cid_active=cid,
+        **ctx,
         comp=D.COMPOSITIONS[cid], structures=D.structures_for(cid),
         struct_groups=D.structure_groups(cid),
         # 이 조성을 지배하는 판정·마감 카드·인용 위험 (손으로 쓴 요약 아님)
-        decisions=V.decisions_for(cid),
+        decisions=T.merged_decisions(V.decisions_for(cid), trk),
         cards=V.closure_cards_for(cid, D._PREFIX.get(cid, [cid])),
         hazards=V.hazards_for(cid),
         # 해석 카드 — 값이 아니라 **서술**이다. 카드가 자기 조성을 선언한 것만 온다 (2026-09-14)
@@ -687,7 +708,7 @@ def compare():
     b = D.build_matrix()
     bvse = D.bvse_shared()          # 3계 공유 BVSE (조성 prefix 로 안 잡히던 자료)
     # ⚠ CANONICAL_PROVISIONAL 은 (key, cid) 튜플 키라 |tojson 이 TypeError 를 낸다 → 문자열로 평탄화.
-    prov = {f"{k}|{c}": r for (k, c), r in D.CANONICAL_PROVISIONAL.items()}
+    prov = {f"{k}|{c}": _plain(r) for (k, c), r in D.CANONICAL_PROVISIONAL.items()}
     # ★ 2026-08-07 (리뷰 P1): 부제는 "같은 방법끼리만 유효"인데 구현은 값이 있으면 그냥 그렸다.
     #   비교 묶음(comparison_group)과 상태를 같이 내려보내 **차트·레이더가 강제**하게 한다.
     # ⛔ 2026-08-20 (codex 동결감사) — 게이트 **판정**을 같이 내려보낸다. 이전에는
@@ -703,8 +724,8 @@ def compare():
                          "src": e.get("source_path"),
                          "gate": e.get("blocking_gate"),
                          "gate_outcome": _C.gate_outcome(e),
-                         "gate_text": _C.gate_prefix(e),
-                         "note": e.get("note")}
+                         "gate_text": _plain(_C.gate_prefix(e)),
+                         "note": _plain(e.get("note"))}
             for (k, c), e in D.CANONICAL_ENTRY.items() if k and c}
     # ⛔⛔ v3 P0 (Codex 회신에 우리가 적어 둔 사각) — 이 표의 셀은 `<script>` 안 JSON 에서
     #   **브라우저가 조립**한다. 스캐너는 script 를 건너뛰므로 서버 스캔에 안 잡히고,
@@ -713,8 +734,8 @@ def compare():
     #   ⚠ 레지스트리에 없는 쌍에는 붙이지 않는다 — 없는 id 를 대면 유령 결속(dangling)이다.
     bind = {f"{k}|{c}": _C.claim_id(k, c) for (k, c) in D.CANONICAL_ENTRY if k and c}
     # 인용을 **막아야 하는** 칸 (철회·비인용) — explorer 와 같은 출처(D.claim_map()).
-    blocked = {f"{k}|{c}": {"state": v.get("state"), "why": (v.get("why") or "")[:400],
-                            "instead": _C.instead_text(v.get("instead"))}
+    blocked = {f"{k}|{c}": {"state": v.get("state"), "why": _plain(v.get("why") or "")[:400],
+                            "instead": _plain(_C.instead_text(v.get("instead")))}
                for (k, c), v in D.claim_map().items()}
     # MSD 카드가 손으로 쓴 처방·판번호를 들고 있으면 **반드시 낡는다** (실측: '200 ps
     #   헤드라인' 과 '30런 처방' 이 둘 다 09-04/09-08 결정으로 대체됐는데 화면만 몰랐다).
@@ -731,8 +752,8 @@ def compare():
                            canonical=D.canonical_table(), canonical_provisional=prov,
                            canonical_meta=meta, metric_meta=D.metric_meta(),
                            claim_bind=bind, claim_blocked=blocked, decisions=_dec,
-                           canonical_prov={f'{k}|{c}': v for (k, c), v in
-                                           D.canonical_provenance_flags().items()})
+                           canonical_prov={f'{k}|{c}': {a: _plain(x) if isinstance(x, str) else x for a, x in v.items()}
+                                           for (k, c), v in D.canonical_provenance_flags().items()})
 
 
 #: `?archive=1` 없이는 **DOM 에 싣지 않는** cascade 산출물 (v3 묶음 E · 2026-09-09).
@@ -792,7 +813,7 @@ def cascade_page():
     deep_map = {v: k for k, v in D.CASCADE_DOPANT.items()}
     # 계보 패널의 논문 링크는 실제 digest 가 있는 것만 — 없는 slug 는 링크를 죽인다
     have = {p["id"] for p in D.list_papers()}
-    return render_template("cascade.html", active="cascade", casc=casc,
+    return render_template("cascade.html", active="cascade", casc=casc, **_panel_ctx("/cascade"),
                            stats=stats, deep_map=deep_map, archive=archive, diagnostic=diagnostic,
                            g3state=D.CASCADE_G3_STATE, fac=D.load_factorial(),
                            facc=D.CASCADE_FACTORIAL_CONTRACT, enrich=D.CASCADE_ENRICHMENT,
@@ -924,9 +945,16 @@ def api_element():
 
 @app.route("/methods")
 def methods():
+    import tracks as T
     md = D.load_canonical_methods()
     html = md_html(md, ("tables", "fenced_code", "toc"))
-    return render_template("doc.html", active="methods",
+    # 근거 지도 (2026-12-28) — 이 문서는 '무엇을 쓰나' 이고, '왜 그 값인가' 는 문헌과 견준 표에 있다. 수는 원장에서 센다.
+    rows = T.basis_items("")
+    n = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("맞음", "범위 안", "다름", "문헌끼리 갈림", "근거 없음")}
+    banner = {"url": "/kb?path=kb/methodology/method_literature_basis.md", "label": "왜 이 값인가 (근거 지도)",
+              "text": (f"우리가 쓰는 값 · 방법 {len(rows)}개를 논문과 한 줄씩 견준 표다: "
+                       + ", ".join(f"{k} {v}" for k, v in n.items())) if rows else "근거 지도 원장을 못 읽었다"}
+    return render_template("doc.html", active="methods", banner=banner,
                            title="계산 방법 Canonical (단일 기준)", content=html,
                            docmeta=doc_badges(split_frontmatter(md)[0]), toc=True,
                            subtitle="kb/methodology/computational_methods_canonical.md · 값 인용 전 단일 기준")
@@ -950,9 +978,15 @@ def cascade_rebuild():
         이 문서는 그것을 옮겨 적은 것이다. 충돌하면 **원장이 이긴다**.
       · 게이트를 걸지 않는다 — 강등된 v23 산출물을 싣지 않으므로 가릴 것이 없다.
     """
+    import tracks as T
     md = (D.KB / "projects" / "cascade_rebuild_log_2026_09.md").read_text(encoding="utf-8")
     html = md_html(md, ("tables", "fenced_code", "toc"))
-    return render_template("doc.html", active="cascade", title="cascade 재건 일지 (누적)",
+    # 일지는 10-04 에서 멈췄다 — 그 뒤에 닫은 묶음은 단계표에서 가져와 맨 위에 알린다 (2026-12-28)
+    trk, last = T.track_at("/cascade"), str(split_frontmatter(md)[0].get("updated") or "")
+    banner = {"url": "/cascade", "label": "이 일지 뒤에 정한 것",
+              "text": (f"일지는 {last or '날짜 미기재'} 까지다. 그 뒤의 묶음은 cascade 화면 맨 위에 있다: "
+                       + ", ".join(f"{s['title']} ({s['word']})" for s in trk["stages"])) if trk else "단계표를 못 읽었다"}
+    return render_template("doc.html", active="cascade", title="cascade 재건 일지 (누적)", banner=banner,
                            content=html, docmeta=doc_badges(split_frontmatter(md)[0]), toc=True,
                            subtitle="kb/projects/cascade_rebuild_log_2026_09.md · "
                                     "판정 정본은 db/properties · decisions.json — 충돌하면 원장이 이긴다")
@@ -982,7 +1016,7 @@ def sdcp_wave1():
     return render_template(
         "doc.html", active="sdcp",
         title="🧪 SDCP wave1 — 바인더가 NCM 표면 어디에 붙나",
-        content=html, data=rows,
+        content=html, data=rows, **_panel_ctx("/sdcp"),
         docmeta=doc_badges(split_frontmatter(md)[0]), toc=True,
         parent={"url": "/log", "label": "Work Log"},
         artifact="https://claude.ai/code/artifact/5b5d48c5-e23c-47a1-8493-b42dedb9a121",
@@ -1157,6 +1191,44 @@ def _declink(s, known=(), skip=None):
     pat = re.compile("|".join(re.escape(i) for i in ids))
     return Markup(pat.sub(
         lambda m: f'<a href="#{m.group(0)}" class="mono">{m.group(0)}</a>', str(txt)))
+
+
+#: 백틱으로 적은 kb 문서 · 결정 ID (2026-12-28) — 트랙 화면과 홈의 '지금' 이 쓴다.
+_DOC_CODE = re.compile(r'<code class="mono">(kb/[^<\s]+\.md)((?:\s*§[^<]*)?)</code>')
+_DEC_ID = re.compile(r"(?<![\w/#\"-])(D-20\d\d-\d\d-\d\d-[a-z0-9-]*[a-z0-9])")
+
+
+@app.template_filter("doclite")
+def _doclite(s):
+    """`mdlite` + 백틱 안의 `kb/….md` 를 문서 화면으로, 결정 ID 를 판정 원장의 그 줄로 잇는다.
+
+    ⛔ **있는 것만** 잇는다 — 파일이 없거나 원장에 없는 ID 는 글자 그대로 남긴다 (죽은 링크를 만들지 않는다)."""
+    import tracks as T
+    html = str(_mdlite(s))
+    html = _DOC_CODE.sub(lambda m: (f'<code class="mono"><a href="/kb?path={m.group(1)}">{m.group(1)}</a>{m.group(2)}</code>'
+                                    if D.safe_kb_doc(m.group(1)) else m.group(0)), html)
+    known = T.raw_decisions()
+    html = _DEC_ID.sub(lambda m: (f'<a class="lk" href="/governance#{m.group(1)}">{m.group(1)}</a>'
+                                  if m.group(1) in known else m.group(0)), html)
+    return Markup(html)
+
+
+@app.template_global()
+def doc_link(rel):
+    """저장소 경로 → 링크 하나. kb 문서는 /kb 화면으로, docs · db 파일은 파일 주소로. 없으면 '파일 없음' 을 적는다.
+
+    ⛔ 열리지 않는 주소는 잇지 않는다 — docs · db 밖의 파일과, cascade 노출 정책 (`artifact_policy`) 이 막는 파일은 글자로만 둔다."""
+    rel = str(rel or "")
+    if not rel:
+        return Markup("—")
+    shown = _pathwrap(rel)
+    if D.safe_kb_doc(rel):
+        return Markup(f'<a class="mono lk" href="/kb?path={escape(rel)}">{shown}</a>')
+    if (D.ROOT / rel).is_file():
+        if D.safe_repo_path(rel) and AP.resolve(rel)["allowed"]:
+            return Markup(f'<a class="mono lk" href="/api/file/{escape(rel)}">{shown}</a>')
+        return Markup(f'<span class="mono">{shown}</span>')
+    return Markup(f'<span class="mono">{shown}</span> (파일 없음)')
 
 
 @app.route("/governance")
@@ -1534,7 +1606,7 @@ def li2s_pipeline_page():
       · 소셀 결과로 400 원자를 서술하지 않는다 (G-B2 탈락 · 소셀 카드 §6 무효 조건).
     """
     p = D.li2s_pipeline()
-    return render_template("li2s.html", active="li2s", p=p,
+    return render_template("li2s.html", active="li2s", p=p, **_panel_ctx("/li2s"),
                            br=D.li2s_brief(),
                            fe=D.li2s_force_by_element(),
                            cc=D.li2s_closure_card(),
@@ -1565,7 +1637,7 @@ def interface_thermo_page():
         b = p.read_bytes()
         info["sha16"] = _h.sha256(b).hexdigest()[:16]
         info["kb"] = round(len(b) / 1024)
-    return render_template("interface_thermo.html", active="ithermo", it=info)
+    return render_template("interface_thermo.html", active="ithermo", it=info, **_panel_ctx("/interface-thermo"))
 
 
 @app.route("/interface-thermo/report")
@@ -1601,9 +1673,11 @@ def collab_reports_page():
     rows = [_collab_info(D.COLLAB_BY_SLUG[r["slug"]]) for r in D.COLLAB_REPORTS]
     ith = {"ok": (D.ROOT / INTERFACE_THERMO_REL).is_file(), "rel": INTERFACE_THERMO_REL}
     # 캠페인 페이지 목록 — 사이드바 캠페인 묶음의 접힘 쪽 줄 그대로 (배지 포함 · 사본을 안 만든다) + 그 캠페인에 딸린 공유 보고서.
-    camp = next(sec for sec in NAV.sidebar() if sec["id"] == "nav-camp")
+    #   Zn 배터리는 사이드바에서 섹션이 따로다 (nav-zn · 2026-12-28) — 이 표에는 같이 싣는다.
+    side = {sec["id"]: sec for sec in NAV.sidebar()}
+    camp = side["nav-camp"]
     camps = [{**it, "reports": [r for r in rows if r.get("nav_parent") == it["url"]]}
-             for it in camp["links"][camp["fold_after"]:]]
+             for it in side["nav-zn"]["links"] + camp["links"][camp["fold_after"]:]]
     return render_template("collab_reports.html", active="reports", rows=rows, ith=ith, camps=camps)
 
 
@@ -1646,19 +1720,59 @@ del _r, _ep
 ZN_HUB_REL = "kb/projects/zn_battery_mof808_paa_track_2026_12_21.md"
 
 
+def _panel_ctx(url: str) -> dict:
+    """화면 맨 위 '지금까지' 칸이 받는 둘 — 이 주소를 쓰는 트랙의 단계표 줄 (없으면 None) 과 그 화면에 딸린 보고서."""
+    import tracks as T
+    return {"trk": T.track_at(url),
+            "trk_reports": [_collab_info(r) for r in D.COLLAB_REPORTS if r.get("nav_parent") == url]}
+
+
+def _track_ctx(slug: str) -> dict:
+    """트랙 화면이 받는 것 — 단계표의 그 줄 · 도는 계산 · 카드의 말 · 딸린 보고서 · 결정. 단계표에 없으면 404."""
+    import tracks as T
+    t = T.track(slug)
+    if not t:
+        abort(404)
+    now = T.now_page()
+    rows = sorted((r for r in D.COLLAB_REPORTS if r.get("nav_parent") == t["url"]), key=lambda r: (r["date"], r["slug"]), reverse=True)
+    return {"t": t, "now": now, "running": T.now_rows(t, now), "claims": T.claims(t.get("card")),
+            "reports": [_collab_info(r) for r in rows],
+            "dec": T.decisions_in(t.get("scopes") or (), extra_ids=t.get("closings") or (), name=t.get("name") or "")}
+
+
 @app.route("/zn")
 def zn_page():
-    """Zn 배터리 캠페인 줄 (2026-12-21 개설) — 공유 보고서 (계산 설계 안내 · 날짜별 진행) · 트랙 허브 · 문헌 축으로 가는 길.
-    ⛔ 못 하는 것: 계산 전이라 값이 없다 — 이 화면은 숫자 · 진행 판정 · 상태 문장을 만들지 않는다 (상태의 정본은 허브).
-    파일이 없으면 그 줄에 '파일 없음' 을 적는다 (빈 칸이 아니다)."""
-    r = D.COLLAB_BY_SLUG.get("zn-separator")
-    rep = _collab_info(r) if r else None
-    # 날짜별 진행 페이지 (2026-12-23 부터 · slug `zn-day<NN>`) — 새 날이 위로
-    days = [_collab_info(x) for x in sorted((x for x in D.COLLAB_REPORTS if x["slug"].startswith("zn-day")),
-                                            key=lambda x: x["slug"], reverse=True)]
-    return render_template("zn.html", active="zn", rep=rep, days=days, hub=ZN_HUB_REL,
-                           hub_ok=D.safe_kb_doc(ZN_HUB_REL) is not None,
-                           zn_index_ok=(D.ROOT / "litdb" / "INDEX_ZN.md").is_file())
+    """Zn 배터리 (수계 Zn–I₂ · 분리막 바인더 PVDF 와 PAA) — 단계 · 도는 계산 · 방법 확인 결과 · 날짜 페이지 · 결정 · 문헌.
+
+    2026-12-28 에 링크 넷짜리 화면을 바꿨다. ⛔ 값을 만들지 않는다: 확인 결과는 도구가 찍은 판정 파일의 글이고
+    그림은 날짜 페이지에서 꺼낸다. 파일이 없으면 빈 칸 대신 '파일 없음' 을 적는다."""
+    import tracks as T
+    ctx = _track_ctx("zn")
+    verdicts = [{**T.verdict_rows(v["file"]), "title": v["title"]} for v in ctx["t"].get("verdicts") or ()]
+    day = {r["slug"]: r["rel"] for r in D.COLLAB_REPORTS}
+    return render_template("zn.html", active="zn", verdicts=verdicts, hub=ZN_HUB_REL,
+                           pic_exchange=T.picture(day.get("zn-day01", ""), "exchange"),
+                           pic_gate=T.picture(day.get("zn-day02", ""), "exchange_gate"),
+                           basis=T.basis_items("zn."), n_papers=T.topic_papers("Zn-battery"),
+                           zn_index_ok=(D.ROOT / "litdb" / "INDEX_ZN.md").is_file(), **ctx)
+
+
+@app.route("/li2s-cathode")
+def li2s_cathode_page():
+    """Li₂S 양극 도핑 (2026-12-08 개설 · 화면은 12-28) — 단계표 · 카드의 말 · 결정. ⛔ 장벽 · 에너지 · 띠틈 값은 싣지 않는다 (위치만)."""
+    return render_template("track.html", active="li2s-cathode", **_track_ctx("li2s-cathode"))
+
+
+@app.route("/space-battery")
+def space_battery_page():
+    """우주배터리 (2026-11-29 개설 · 화면은 12-28) — 갈래마다의 상태와 마감 기록. ⛔ 보류한 열팽창 값은 싣지 않는다."""
+    return render_template("track.html", active="space-battery", **_track_ctx("space-battery"))
+
+
+@app.route("/agc-li")
+def agc_li_page():
+    """Ag–C 리튬 확산 (2026-12-23 개설 · 화면은 12-28) — 계획과 멈춘 까닭. 계산은 아직 없다."""
+    return render_template("track.html", active="agc-li", **_track_ctx("agc-li"))
 
 
 @app.route("/adhesion")
@@ -1670,14 +1784,16 @@ def adhesion_pipeline_page():
       최근 숫자만 옮겨 간다. 원장 = `db/pipelines/adhesion_pipeline.json` (새 사실은 `log` 에).
 
     ⛔ 이 페이지가 **하지 않는 것**
-      · 판정하지 않는다 — 결정은 decisions.json 에서 scope `adhesion.` 으로 읽는다.
+      · 판정하지 않는다 — 결정은 decisions.json 에서 scope 앞머리 셋 (`adhesion.` · `interface.adhesion.` · `wad.`) 으로 읽는다.
+        (2026-12-28 까지 `adhesion.` 하나만 읽어서 11 월 뒤의 결정 (입계 · 리튬이 찬 탄소 층) 이 화면에 없었다)
       · 판정 전 물리값(W·γ)을 싣지 않는다 (원장 규약). 운영 수치(벽시계 · VRAM)만 싣는다.
       · COMSOL 은 이름만 둔다 — 관할 밖 (1저자 2026-09-24).
     """
-    import decisions_view as V
-    p = D.adhesion_pipeline()
-    dec = V.decisions_by_scope("adhesion.", extra_ids=p.get("related_decisions") or ())
-    return render_template("adhesion.html", active="adhesion", p=p, dec=dec)
+    import tracks as T
+    p, ctx = D.adhesion_pipeline(), _panel_ctx("/adhesion")
+    scopes = (ctx["trk"] or {}).get("scopes") or ["adhesion."]
+    dec = T.decisions_in(scopes, extra_ids=p.get("related_decisions") or ())
+    return render_template("adhesion.html", active="adhesion", p=p, dec=dec, scopes=scopes, **ctx)
 
 
 @app.route("/benchmarks")
@@ -1722,10 +1838,10 @@ def literature():
     #   ⚠ 오늘 날짜로 재므로 **손으로 쓴 목록이 아니다** — 시간이 지나면 저절로 비워진다.
     from datetime import timedelta as _td
     cut = (_dt.now().date() - _td(days=30)).isoformat()
-    recent = [p for p in papers if p["digested"] and p["digested"] >= cut][:12]
+    recent = [p for p in papers if p["digested"] and p["digested"] >= cut]
     return render_template("literature.html", active="lit", papers=papers,
                            count=len(papers), counts=counts, talks=talks,
-                           recent=recent, recent_days=30,
+                           recent=recent[:12], recent_n=len(recent), recent_days=30,      # 수는 전부를 센다 — 열둘에서 자른 뒤에 세면 늘 12 로 보인다
                            tmeta=tmeta, tcounts=tcounts, tprimer=D.topic_primer(),
                            pis=pis, PI=D.PI_BY_KEY, figcount=D.papers_with_figures(),
                            space=D.space_collection(), space_x=D.space_extras())
@@ -2305,7 +2421,10 @@ JOURNAL_GAPS = {("2026-08-26", "2026-09-07"): "커밋 806개",
                 #   journal_groups 의 빈 구간 = 11-10 ~ 11-22):
                 #   git log origin/claude/friendly-meitner-lldvar HEAD --since="2026-11-10T00:00:00+09:00"
                 #     --until="2026-11-22T23:59:59+09:00" --format=%H | sort -u | wc -l
-                ("2026-11-10", "2026-11-22"): "커밋 600개 — 11-16 ~ 11-22 는 주간 정리 11-22 (/weekly) · 11-10 ~ 11-15 는 주간 정리가 없고 kb/open_items.md '지금 상태' 의 지난 갱신 기록"}
+                ("2026-11-10", "2026-11-22"): "커밋 600개 — 11-16 ~ 11-22 는 주간 정리 11-22 (/weekly) · 11-10 ~ 11-15 는 주간 정리가 없고 kb/open_items.md '지금 상태' 의 지난 갱신 기록",
+                # 2026-12-28 실측 (KST · GitHub 의 이 가지 커밋 목록 — 이 클론은 얕아서 git log 로는 앞쪽이 안 세어진다):
+                #   gh api -i "repos/<저장소>/commits?sha=<가지>&since=2026-11-23T15:00:00Z&until=2026-12-27T14:59:59Z&per_page=1" 의 마지막 쪽 번호
+                ("2026-11-24", "2026-12-27"): "커밋 1623개 (논문 정리 세션의 것까지) — 주간 정리가 없고, 그 흐름은 결정 원장 (/governance) · 트랙 화면 · kb/open_items.md"}
 
 
 @app.route("/log")

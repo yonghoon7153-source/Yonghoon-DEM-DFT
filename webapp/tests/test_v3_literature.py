@@ -232,3 +232,16 @@ def test_index_md_has_no_hardcoded_check_count():
     head = "\n".join(t.splitlines()[:14])
     assert "기준 0편" not in head
     assert "--check" in head
+
+
+def test_recent_band_counts_everything_not_only_the_twelve_shown():
+    """⛔음성: 열둘에서 자른 뒤에 세어서 '최근 30일에 들어온 digest 12편' 이 늘 12 였다 (2026-12-28 에 실제는 백 편이 넘었다)."""
+    import re
+    from datetime import datetime, timedelta
+    cut = (datetime.now().date() - timedelta(days=30)).isoformat()
+    n = sum(1 for p in D.list_papers() if p.get("digested") and p["digested"] >= cut)
+    h = A.app.test_client().get("/literature").get_data(as_text=True)
+    m = re.search(r"최근 30일에 들어온 digest (\d+)편", h)
+    assert (int(m.group(1)) if m else 0) == n
+    if n > 12:
+        assert "아래는 최신 12편" in h

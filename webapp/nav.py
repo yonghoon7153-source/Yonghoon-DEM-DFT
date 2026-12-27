@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # ─────────────────────────────────────────────────────────────────────────
 # 1) 사이드바 선언 — 여기가 정본이다
 # ─────────────────────────────────────────────────────────────────────────
-# v3 6묶음 (.v3_survey/00_PLAN.md "v3 사이드바"):
+# v3 6묶음 (.v3_survey/00_PLAN.md "v3 사이드바") + Zn 배터리 묶음 (2026-12-28 · 사용자 *'zn도 새로 섹션 만들어서 넣고'*):
 #   오늘 / 값 / 어떻게 쟀나 / 캠페인 / 문헌 / 자료·보관
 # ⚠ Dashboard 는 지금처럼 머리말 없는 첫 묶음으로 둔다 — 그래야 ⚖ 판정 원장이
 #   **두 번째 묶음 첫 줄**이 된다(승격 요구). 종전 위치는 5번째 묶음 5번째 줄이었다.
@@ -51,6 +51,7 @@ ROOT = Path(__file__).resolve().parent.parent
 #   nsub   : True 면 하위 항목(들여쓰기 + 세로선)
 #   kw     : ⌘K 추가 검색어 (label 은 자동으로 들어간다)
 #   camp   : 캠페인 슬러그 — db 에서 배지를 만든다 (campaign_status)
+#   track  : 단계표 (db/pipelines/track_ladders.json) 의 slug — 있으면 부제와 결정 수를 거기서 읽는다 (sub · camp 는 단계표를 못 읽을 때만)
 SECTIONS: list[dict] = [
     {"id": "nav-top", "label": None, "items": [
         {"url": "/", "label": "Dashboard", "icon": "▦", "active": "home",
@@ -124,16 +125,16 @@ SECTIONS: list[dict] = [
         {"url": "/sdcp/self-doping", "label": "자가도핑 해설", "icon": "📖", "nsub": True,
          "sub": "배경지식 0 독자용 SDCP 해설", "kw": "self-doping 자가도핑 해설"},
         {"url": "/cascade", "label": "Cascade (Screening·ML)", "icon": "🤖", "active": "cascade",
-         "sub": "도핑 스크리닝 감사 (계획 91종) — 승인 랭킹 0종",
+         "sub": "도핑 스크리닝 감사 (계획 91종) — 승인 랭킹 0종 · 확산 비 v7 과 다축 묶음 1 · 2 마감 (11월)",
          "camp": "cascade", "kw": "cascade screening ml 도핑 스크리닝"},
         {"url": "/cascade/rebuild", "label": "Cascade 재건 일지", "icon": "🧭", "active": "cascade",
-         "sub": "보고량 카드 v4 · 리뷰 BN→BO→BP · 정적대조 완료 · 파일럿 실행 전",
+         "sub": "보고량 카드 v4 부터 파일럿까지의 기록 (10-04 에 멈춘 일지) — 지금 상태는 /cascade",
          "camp": "cascade", "kw": "cascade rebuild 재건 일지 estimand 보고량 정적대조 static pair 파일럿 pilot"},
-        {"url": "/li2s", "label": "LPSCl@Li₂S 계면상", "icon": "🔋", "active": "li2s",
-         "sub": "0층 → 1층 400원자 → 자원 마감 → 120원자 소셀 (G-B2 탈락 · G-B3 통과)",
-         "camp": "li2s", "kw": "li2s 계면상 interphase 소셀 smallcell 비정질 amorphous melt quench 담금질"},
+        {"url": "/li2s", "label": "LPSCl@Li₂S 유리 (닫음)", "icon": "🔋", "active": "li2s", "track": "li2s-glass",
+         "sub": "0층 → 1층 400원자 → 자원 마감 → 120원자 소셀",
+         "kw": "li2s 계면상 interphase 소셀 smallcell 비정질 amorphous melt quench 담금질"},
         {"url": "/adhesion", "label": "점착 파이프라인 (DFT→DEM)", "icon": "🔗", "active": "adhesion",
-         "sub": "W_ad · SE|SE 대조 · Ag–C 인터레이어 → DEM JKR (w = W) · 원장 누적",
+         "sub": "W_ad · SE|SE 대조 · Ag–C 인터레이어 → DEM JKR (w = W) · 원장 누적", "track": "adhesion",
          "camp": "wad", "kw": "adhesion 점착 wad w_ad w_sep 벽개 cleavage sese 대칭 슬랩 ag 은 graphite 흑연 dem jkr comsol 파이프라인 pipeline"},
         # 2026-11-17 — 사례 둘 (Ag–C crack · LZO 코팅 NCA) 을 한 보고로 묶은 화면. 배지는 두 트랙 결정의 합:
         #   'ag2s' = Ag–C 전위 창 결정 id 토큰 ('agc' 는 점착 트랙의 Ag–흑연 W_ad 까지 세서 안 쓴다) · 'hyeokju' = LZO 트랙.
@@ -143,18 +144,31 @@ SECTIONS: list[dict] = [
          "kw": "interface thermo 계면 부반응 열역학 mp materials project grand potential 혼합 반응에너지 ag-c agc 인터레이어 crack ag2s 은 "
                "lzo li2zro3 nca 코팅 양극 혁주 hyeokju 0 v 띠틈"},
         {"url": "/composition/modelc_nd_doped", "label": "Nd/O 공치환", "icon": "🧬",
-         "sub": "Nd₂O₃-LPSCl · DFT 재채점 중",
+         "sub": "Nd₂O₃-LPSCl", "track": "nd",
          "camp": "nd", "kw": "nd ndo 공치환 neodymium"},
         # 2026-12-28 — B₂O₃ 도핑. 공유 보고서 'b2o3-site' 의 캠페인 줄 (화면은 전부터 있던 조성 카드다).
         {"url": "/composition/b2o3", "label": "B₂O₃ 도핑", "icon": "🧊",
-         "sub": "B₂O₃-LPSCl · B 자리 비교 마감 (DFT 로도 못 가른다) · 구조 · 띠틈 계산은 이어서",
+         "sub": "B₂O₃-LPSCl", "track": "b2o3",
          "camp": "b2o3", "kw": "b2o3 boron 붕소 도핑 b 자리 site preference bo-lpsc"},
-        # 2026-12-21 — Zn 배터리 (수계 Zn–I₂ · 분리막 바인더 PVDF → PAA · 계산 설계 단계). 공유 보고서 'zn-separator' 의 캠페인 줄.
-        #   배지 (camp) 는 안 단다 — 이 트랙의 결정 · 카드가 아직 없다 (생기면 원장 id 토큰을 정해 단다).
-        {"url": "/zn", "label": "Zn 배터리 (MOF-808 · PAA)", "icon": "💧", "active": "zn",
-         "sub": "수계 Zn–I₂ · 분리막 바인더 PVDF → PAA · 계산 설계 단계 (값 없음)",
+        # 2026-12-28 — 화면이 없던 트랙 셋 (사용자 '웹앱을 전체적으로 확인하고'). 내용은 단계표 (db/pipelines/track_ladders.json) · 허브 · 원장에서 읽는다.
+        {"url": "/li2s-cathode", "label": "Li₂S 양극 도핑", "icon": "🧪", "active": "li2s-cathode", "track": "li2s-cathode",
+         "sub": "Li₂S 에 넣을 원소를 UMA 로 거르고 DFT 로 확인", "camp": "li2s-cathode",
+         "kw": "li2s cathode 양극 도핑 doping uma 스크리닝 재민 li-s 황 무음극"},
+        {"url": "/space-battery", "label": "우주배터리", "icon": "🚀", "active": "space-battery", "track": "space-battery",
+         "sub": "극한 열환경의 황화물 전고체전지", "camp": ["space", "s6"],
+         "kw": "space 우주 leo 위성 데이터센터 열사이클 열팽창 alpha htcs k1"},
+        {"url": "/agc-li", "label": "Ag–C 리튬 확산", "icon": "🧲", "active": "agc-li", "track": "agc-li",
+         "sub": "탄소와 Li–Ag 합금 곁에서 Li 가 가는 길", "camp": "agc-li-diffusion",
+         "kw": "agc ag-c 은 탄소 lic6 리튬 확산 neb 태영 인터레이어"},
+    ]},
+    # ── Zn 배터리 (2026-12-28 · 사용자 'zn도 새로 섹션 만들어서 넣고') ─────────────────────
+    #   캠페인 토글 밖에 늘 보이는 섹션 하나 · 줄은 하나다 (날짜별 페이지는 /zn 안에서 고른다 — 사이드바에 보고서 줄을 늘리지 않는다 · 11-24).
+    #   공유 보고서 'zn-separator' · 'zn-day<NN>' 의 캠페인 줄 (nav_parent) 이기도 하다 → /reports 가 이 섹션의 줄도 같이 싣는다.
+    {"id": "nav-zn", "label": "Zn 배터리", "items": [
+        {"url": "/zn", "label": "MOF-808 · PAA 분리막", "icon": "💧", "active": "zn", "track": "zn",
+         "sub": "수계 Zn–I₂ 전지 · 분리막 바인더 PVDF 와 PAA 견주기", "camp": "zn-binder",
          "kw": "zn zinc 아연 수계 aqueous zn-i2 iodine 요오드 폴리요오드 polyiodide mof-808 paa pvdf 바인더 binder "
-               "분리막 separator orca 채정"},
+               "분리막 separator orca 채정 배터리"},
     ]},
     # ── 문헌 ────────────────────────────────────────────────────────────
     {"id": "nav-lit", "label": "문헌", "items": [
@@ -180,6 +194,23 @@ def _items() -> list[dict]:
     return [it for sec in SECTIONS for it in sec["items"]]
 
 
+def _track_rows(root=None) -> dict:
+    """단계표의 트랙 {slug: 줄}. 못 읽으면 빈 dict — 그때는 항목에 적힌 sub · camp 로 돌아간다."""
+    try:
+        import tracks as T
+        return {t.get("slug"): t for t in T.ledger(root)["tracks"]}
+    except Exception:                                    # noqa: BLE001
+        return {}
+
+
+def _sub(it: dict, rows=None) -> str:
+    """항목의 부제 — `track` 이 있으면 단계표의 지금 상태 문장이다.
+
+    손으로 적은 부제가 낡아서 이렇게 한다 (2026-12-28: '계산 설계 단계' · '파일럿 실행 전' · '재채점 중' 이 끝난 뒤에도 남아 있었다)."""
+    t = (_track_rows() if rows is None else rows).get(it.get("track")) if it.get("track") else None
+    return (t or {}).get("state_text") or it.get("sub", "")
+
+
 def nav_page_urls() -> set:
     """사이드바가 거는 url 집합. 짝 검사의 왼쪽."""
     return {it["url"] for it in _items()}
@@ -190,7 +221,7 @@ def search_pages() -> list:
 
     반환 모양은 data.py 가 기대하는 `(t, label, sub, url)` 튜플이다.
     """
-    return [("페이지", it["label"], it.get("sub", ""), it["url"]) for it in _items()]
+    return [("페이지", it["label"], _sub(it), it["url"]) for it in _items()]
 
 
 def search_keywords() -> dict:
@@ -315,7 +346,8 @@ def campaign_status(slug: str, root=None) -> dict:
     out = {"decisions": 0, "cards": 0}
     try:
         import canonical as C
-        for d in C.decisions(root=str(base)).values():
+        import tracks as T
+        for d in T.raw_decisions(base).values():
             if rx.search(str(d.get("id", "")).lower()) and C.decision_state(d) == "active":
                 out["decisions"] += 1
     except Exception:                                    # noqa: BLE001
@@ -335,13 +367,20 @@ def campaign_status(slug: str, root=None) -> dict:
 # ─────────────────────────────────────────────────────────────────────────
 def sidebar(D=None, root=None) -> list:
     """base.html 이 받는 최종 구조 — 묶음 + 항목 + (캠페인 배지)."""
-    out = []
+    out, rows = [], _track_rows(root)
     for sec in SECTIONS:
         items = []
         for it in sec["items"]:
             row = dict(it)
             camp = row.pop("camp", None)
-            if camp:
+            tr = rows.get(row.pop("track", None))
+            if tr:
+                import tracks as T
+                n = T.count_live(tr, root)
+                row["sub"] = _sub(it, rows)
+                row["badge"] = f"결정 {n}" if n else None
+                row["badge_title"] = "살아 있는 결정 수 — db/governance/decisions.json (이 트랙의 scope 로 센다)" if n else None
+            elif camp:
                 # 슬러그 하나 또는 목록 (여러 트랙을 한 화면에 묶은 항목 — 결정 · 카드 수를 더한다)
                 st = {"decisions": 0, "cards": 0}
                 for slug in (camp if isinstance(camp, (list, tuple)) else [camp]):
@@ -576,7 +615,7 @@ def _selftest() -> int:
     urls = [it["url"] for it in _items()]
     ck(len(urls) == len(set(urls)), f"nav url 중복: {sorted({u for u in urls if urls.count(u) > 1})}")
     ck(all(u.startswith("/") for u in urls), "nav url 이 '/' 로 시작하지 않는다")
-    ck(len(SECTIONS) == 7, f"묶음 수가 7(머리말 없는 Dashboard + 6묶음)이 아니다: {len(SECTIONS)}")
+    ck(len(SECTIONS) == 8, f"묶음 수가 8(머리말 없는 Dashboard + 6묶음 + Zn 배터리)이 아니다: {len(SECTIONS)}")
     ck(SECTIONS[1]["items"][0]["url"] == "/governance",
        "판정 원장이 두 번째 묶음 첫 줄이 아니다")
     for u in ("/governance", "/ledger", "/fairchem", "/seminar", "/requests", "/sdcp"):

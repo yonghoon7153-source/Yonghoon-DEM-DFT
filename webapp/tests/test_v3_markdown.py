@@ -341,3 +341,46 @@ def test_todo_page_folds_every_ledger_fold():
     h = _client().get("/todo").get_data(as_text=True)
     assert h.count('<details class="md-fold">') == n
     assert "&lt;details&gt;" not in h and "&lt;!--" not in h
+
+
+def _stray_marks(html):
+    """화면에 **글자로 보이는** 별표 쌍 — 속성 · 스크립트 · 원자료 상자 (pre · code · textarea) 는 뺀다."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.off, self.hits = 0, []
+
+        def handle_starttag(self, tag, attrs):
+            self.off += tag in ("script", "style", "pre", "code", "textarea")
+
+        def handle_endtag(self, tag):
+            self.off -= tag in ("script", "style", "pre", "code", "textarea")
+
+        def handle_data(self, data):
+            if not self.off and "**" in data:
+                self.hits.append(" ".join(data.split())[:90])
+
+    p = P(); p.feed(html)
+    return p.hits
+
+
+def test_no_page_shows_bold_marks_as_text():
+    """⛔음성: 기록의 `**강조**` 가 기호 그대로 뜬 화면이 여섯이었다 (2026-12-28 — /li2s 한 장에 50 곳 · 조성 넷 · /sdcp)."""
+    assert _stray_marks("<p>가 **나** 다</p><pre>**</pre><b title='**'>x</b>") == ["가 **나** 다"]
+    c = _client()
+    pages = ["/", "/li2s", "/adhesion", "/cascade", "/sdcp", "/interface-thermo", "/zn", "/li2s-cathode", "/space-battery", "/agc-li",
+             "/governance", "/reports", "/explorer", "/compute", "/files", "/seminar", "/concept/md", "/concept/beta-gate"] + \
+            ["/composition/%s" % x for x in D.COMPOSITIONS]
+    bad = {u: h[:3] for u in pages if (h := _stray_marks(c.get(u).get_data(as_text=True)))}
+    assert not bad, bad
+
+
+def test_compare_page_gets_its_notes_without_marks():
+    """⛔음성: 비교 화면의 표는 브라우저가 만든다 — 스크립트 안의 자료에 별표가 있으면 위 시험은 못 보고 화면에는 뜬다 (12-28: 글 4 · 설명 9)."""
+    import re
+    h = _client().get("/compare").get_data(as_text=True)
+    for name in ("META", "PROV", "CMETA", "CPROV", "CBLOCK", "BVSE_NOTES"):
+        m = re.search(r"(?:const|var) %s ?= ?(\{.*?\});?\n" % name, h)
+        assert m, name
+        assert "**" not in m.group(1), (name, m.group(1)[max(0, m.group(1).index("**") - 60):][:140])

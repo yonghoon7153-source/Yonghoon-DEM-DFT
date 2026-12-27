@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}점착 파이프라인 — DFT → DEM{% endblock %}
 {% block content %}
+{% import "_track_parts.html" as P with context %}
 {# 상태 → (배지 클래스, 글자) — 원장의 state 어휘를 한 곳에서 번역한다 #}
 {% set SB = {"done": ("ok", "끝"), "run": ("b-prov", "진행 중"), "wait": ("b-todo", "대기"),
              "todo": ("b-todo", "입력 전"), "out": ("err", "범위 밖"), "outside": ("b-todo", "관할 밖")} %}
@@ -22,6 +23,8 @@
       이 화면은 그 원장과 결정 원장을 <b>읽기만</b> 한다. 새 사실은 원장의 <span class="mono">log</span> 에 한 줄씩 덧붙인다.</div></div>
 </div>
 
+{{ P.panel(trk, trk_reports) }}
+
 {% if not p.ok %}
 <div class="callout cal-danger"><b>⛔ 원장을 못 읽었다</b> — {{ p.why }} (<span class="mono">{{ p.ledger }}</span>)</div>
 {% else %}
@@ -31,12 +34,6 @@
   <span class="mono">{{ p.dead_refs|join(', ') }}</span></div>
 {% endif %}
 
-<div class="callout cal-warn">
-  <b>⚠ 이 화면이 하지 않는 것</b>
-  <ul style="margin:6px 0 0;padding-left:20px;font-size:.82rem">
-    {% for x in p.donts %}<li style="margin-top:3px">{{ x|mdlite }}</li>{% endfor %}
-  </ul>
-</div>
 {% if p.purpose %}<p class="muted" style="font-size:.84rem;margin-top:10px">{{ p.purpose|mdlite }}</p>{% endif %}
 
 <h2 style="margin-top:18px">단계</h2>
@@ -56,21 +53,6 @@
 {% endfor %}
 </div>
 
-<h2 style="margin-top:22px">DFT → DEM 인계 규약</h2>
-<div class="tbl-scroll"><table class="tbl">
-  <thead><tr><th>무엇</th><th>단위</th><th>규칙</th><th>상태</th><th>근거</th></tr></thead>
-  <tbody>
-  {% for c in p.contracts %}
-    <tr><td><b>{{ c['from'] }} → {{ c.to }}</b><br>{{ c.what|mdlite }}</td>
-        <td class="mono">{{ c.unit }}</td>
-        <td>{{ c.rule|mdlite }}</td>
-        <td><span class="badge {{ 'ok' if c.state in ('합의', '결정') else 'b-todo' }}">{{ c.state }}</span>
-            <div class="muted mono" style="font-size:.7rem;white-space:nowrap">{{ c.since }}</div></td>
-        <td>{{ reflink(c.record) }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-
 <h2 style="margin-top:22px">계 (계면)</h2>
 <div class="tbl-scroll"><table class="tbl">
   <thead><tr><th>계</th><th>역할</th><th>셀</th><th>기계</th><th>상태</th><th>기록</th></tr></thead>
@@ -86,6 +68,70 @@
   </tbody>
 </table></div>
 
+<h2 style="margin-top:22px">열린 것</h2>
+<ul style="font-size:.84rem;padding-left:20px">
+  {% for o in p.open %}<li style="margin-top:4px"><span class="badge b-todo">{{ o.state }}</span> {{ o.text|mdlite }}</li>{% endfor %}
+</ul>
+
+<h2 style="margin-top:22px">결정 <span class="muted" style="font-size:.7em">— 결정 원장에서 실시간 · 살아 있는 것 {{ dec.live|length }}건 (scope {% for x in scopes %}<span class="mono">{{ x }}</span>{% if not loop.last %} · {% endif %}{% endfor %})</span></h2>
+{% macro dec_table(rows) %}
+<div class="tbl-scroll"><table class="tbl">
+  <thead><tr><th>날짜</th><th>결정</th><th>상태</th></tr></thead>
+  <tbody>
+  {% for d in rows %}
+    <tr><td class="mono" style="white-space:nowrap">{{ d.date }}</td>
+        <td>{{ d.title|mdlite }}<div class="muted mono" style="font-size:.7rem"><a href="/governance#{{ d.id }}">{{ d.id }}</a></div></td>
+        <td><span class="badge ok">{{ d.state }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+{% if dec.live %}
+{{ dec_table(dec.live[:6]) }}
+{% if dec.live|length > 6 %}<details style="margin-top:8px"><summary style="font-size:.84rem">나머지 {{ dec.live|length - 6 }}건</summary>{{ dec_table(dec.live[6:]) }}</details>{% endif %}
+{% else %}
+<div class="callout cal-warn">살아 있는 결정을 못 찾았다 — 이 scope 로 등록된 결정이 없거나 원장을 못 읽었다.</div>
+{% endif %}
+{% if dec.folded %}
+<details style="margin-top:8px"><summary class="muted" style="font-size:.82rem">접힌 결정 {{ dec.folded|length }}건 (대체 · 철회 · 반려) — 이력으로 남긴다</summary>
+  <ul style="font-size:.8rem;margin:6px 0 0;padding-left:20px">
+  {% for d in dec.folded %}<li style="margin-top:4px"><span class="badge {{ 'err' if d.state in ('retracted', 'rejected') else 'b-stale' }}">{{ d.state }}</span>
+      {{ d.title|mdlite }} <span class="muted mono" style="font-size:.7rem">{{ d.id }}</span></li>{% endfor %}
+  </ul>
+</details>
+{% endif %}
+
+<h2 style="margin-top:22px">누적 로그 <span class="muted" style="font-size:.7em">— 최신이 위 · {{ p.log|length }}줄</span></h2>
+{% macro log_table(rows) %}
+<div class="tbl-scroll"><table class="tbl">
+  <tbody>
+  {% for e in rows %}
+    <tr><td class="mono" style="white-space:nowrap;width:1%">{{ e.date }}</td>
+        <td style="white-space:nowrap;width:1%"><span class="badge b-todo">{{ e.stage }}</span></td>
+        <td>{{ e.text|mdlite }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+{{ log_table(p.log[:12]) }}
+{% if p.log|length > 12 %}<details style="margin-top:8px"><summary style="font-size:.84rem">그 앞의 {{ p.log|length - 12 }}줄</summary>{{ log_table(p.log[12:]) }}</details>{% endif %}
+
+<h2 style="margin-top:22px">DFT → DEM 인계 규약</h2>
+<div class="tbl-scroll"><table class="tbl">
+  <thead><tr><th>무엇</th><th>단위</th><th>규칙</th><th>상태</th><th>근거</th></tr></thead>
+  <tbody>
+  {% for c in p.contracts %}
+    <tr><td><b>{{ c['from'] }} → {{ c.to }}</b><br>{{ c.what|mdlite }}</td>
+        <td class="mono">{{ c.unit }}</td>
+        <td>{{ c.rule|mdlite }}</td>
+        <td><span class="badge {{ 'ok' if c.state in ('합의', '결정') else 'b-todo' }}">{{ c.state }}</span>
+            <div class="muted mono" style="font-size:.7rem;white-space:nowrap">{{ c.since }}</div></td>
+        <td>{{ reflink(c.record) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<details style="margin-top:22px"><summary style="font-weight:700">실행 기록 {{ p.runs|length }}개 — 잡마다 걸린 시간과 GPU 메모리</summary>
 {% for r in p.runs %}
 <h2 style="margin-top:22px">실행 — <span class="mono" style="font-size:.85em">{{ r.id }}</span></h2>
 <div class="card" style="padding:14px 16px">
@@ -108,30 +154,7 @@
   <div style="font-size:.74rem;margin-top:6px">{% for x in r.records %}{{ reflink(x) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
 </div>
 {% endfor %}
-
-<h2 style="margin-top:22px">결정 <span class="muted" style="font-size:.7em">— decisions.json 에서 실시간 (scope <span class="mono">adhesion.</span>)</span></h2>
-{% if dec.live %}
-<div class="tbl-scroll"><table class="tbl">
-  <thead><tr><th>날짜</th><th>결정</th><th>상태</th></tr></thead>
-  <tbody>
-  {% for d in dec.live %}
-    <tr><td class="mono" style="white-space:nowrap">{{ d.date }}</td>
-        <td>{{ d.title|mdlite }}<div class="muted mono" style="font-size:.7rem">{{ d.id }}</div></td>
-        <td><span class="badge ok">{{ d.state }}</span></td></tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-{% else %}
-<div class="callout cal-warn">살아 있는 결정을 못 찾았다 — scope <span class="mono">adhesion.</span> 로 등록된 결정이 없거나 원장을 못 읽었다.</div>
-{% endif %}
-{% if dec.folded %}
-<details style="margin-top:8px"><summary class="muted" style="font-size:.82rem">접힌 결정 {{ dec.folded|length }}건 (대체 · 철회 · 반려) — 이력으로 남긴다</summary>
-  <ul style="font-size:.8rem;margin:6px 0 0;padding-left:20px">
-  {% for d in dec.folded %}<li style="margin-top:4px"><span class="badge {{ 'err' if d.state in ('retracted', 'rejected') else 'b-stale' }}">{{ d.state }}</span>
-      {{ d.title|mdlite }} <span class="muted mono" style="font-size:.7rem">{{ d.id }}</span></li>{% endfor %}
-  </ul>
 </details>
-{% endif %}
 
 <div class="grid grid-2" style="margin-top:22px">
   <div>
@@ -151,21 +174,11 @@
   </div>
 </div>
 
-<h2 style="margin-top:22px">열린 것</h2>
-<ul style="font-size:.84rem;padding-left:20px">
-  {% for o in p.open %}<li style="margin-top:4px"><span class="badge b-todo">{{ o.state }}</span> {{ o.text|mdlite }}</li>{% endfor %}
-</ul>
-
-<h2 style="margin-top:22px">누적 로그 <span class="muted" style="font-size:.7em">— 최신이 위 · {{ p.log|length }}줄</span></h2>
-<div class="tbl-scroll"><table class="tbl">
-  <tbody>
-  {% for e in p.log %}
-    <tr><td class="mono" style="white-space:nowrap;width:1%">{{ e.date }}</td>
-        <td style="white-space:nowrap;width:1%"><span class="badge b-todo">{{ e.stage }}</span></td>
-        <td>{{ e.text|mdlite }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-
+<div class="callout cal-warn">
+  <b>⚠ 이 화면이 하지 않는 것</b>
+  <ul style="margin:6px 0 0;padding-left:20px;font-size:.82rem">
+    {% for x in p.donts %}<li style="margin-top:3px">{{ x|mdlite }}</li>{% endfor %}
+  </ul>
+</div>
 {% endif %}
 {% endblock %}

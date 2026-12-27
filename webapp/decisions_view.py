@@ -61,7 +61,10 @@ def reopen_items(d) -> list:
 
 def _clip(s: str, n: int = _REOPEN_CLIP) -> str:
     s = str(s)
-    return s if len(s) <= n else s[:n].rstrip() + "…"
+    if len(s) <= n:
+        return s
+    t = s[:n].rstrip()
+    return (t[:t.rindex("**")].rstrip() if t.count("**") % 2 else t) + "…"     # 굵게 표시 가운데서 자르면 별표가 기호로 남는다
 
 
 #: 화면에 펼쳐 보이는 상태. 나머지(superseded·retracted·rejected)는 **접어서** 남긴다.
@@ -102,7 +105,8 @@ def decisions_for(cid: str, root=None) -> dict:
         rec = {"id": d.get("id"), "title": d.get("title") or d.get("id"),
                "state": state, "kind": d.get("kind"),
                "date": _date_of(d.get("id")),
-               "statement": (d.get("statement") or "")[:400],
+               # 자르지 않는다 — 400 자에서 표시도 없이 잘려 276 건 중 179 건이 문장 가운데서 끊겼다 (2026-12-28). 화면에서는 접혀 있다.
+               "statement": d.get("statement") or "",
                # ⚠ 목록이다 (문자열 아님) — 원장이 배열로도 적는다. reopen_items 참조.
                "reopen": [_clip(x) for x in reopen_items(d)],
                "card": d.get("card")}
@@ -132,7 +136,7 @@ def decisions_by_scope(prefix: str, extra_ids=(), root=None) -> dict:
         rec = {"id": d.get("id"), "title": d.get("title") or d.get("id"),
                "state": state, "kind": d.get("kind"),
                "date": _date_of(d.get("id")),
-               "statement": (d.get("statement") or "")[:400],
+               "statement": d.get("statement") or "",
                "reopen": [_clip(x) for x in reopen_items(d)],
                "card": d.get("card")}
         (live if state in LIVE_STATES else folded).append(rec)

@@ -180,6 +180,11 @@ def _camp():
     return next(sec for sec in N.SECTIONS if sec["id"] == "nav-camp")
 
 
+def _zn():
+    """Zn 배터리 섹션의 줄 (2026-12-28 · 사용자 'zn도 새로 섹션 만들어서 넣고') — 캠페인 토글 밖이지만 공유 보고서의 캠페인 표에는 같이 든다."""
+    return next(sec for sec in N.SECTIONS if sec["id"] == "nav-zn")["items"]
+
+
 def _sidebar_html(h):
     return h[h.index('<nav'):h.index('</nav>')] if '<nav' in h else h
 
@@ -226,7 +231,7 @@ def test_reports_page_lists_every_campaign_with_its_reports():
     """양성+⛔음성: 공유 보고서 화면의 캠페인 표가 사이드바 토글 안의 캠페인을 **전부** (배지와 함께) 싣고,
     공유 보고서마다 그 캠페인 (nav_parent) 줄에 링크가 달린다. 캠페인을 빼먹거나 다른 줄에 달면 여기서 빨간불."""
     camp = _camp()
-    rest = camp["items"][camp["fold_after"]:]
+    rest = _zn() + camp["items"][camp["fold_after"]:]
     h = _client().get("/reports").get_data(as_text=True)
     tbl = re.search(r'<table class="tbl" id="camp-list"[^>]*>.*?<tbody>(.*?)</tbody>', h, re.S).group(1)
     rows = re.findall(r"<tr>(.*?)</tr>", tbl, re.S)

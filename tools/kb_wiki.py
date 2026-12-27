@@ -381,6 +381,16 @@ def cmd_lint():
     errors += _ne
     warnings += _nw
 
+    # 트랙 단계표 (사용자 2026-12-28) — 웹앱의 홈과 트랙 화면이 읽는다. 깨진 경로 · 못 찾는 문장은 오류 · 허브나 결정보다 낡으면 경고.
+    try:
+        sys.path.append(str(REPO / "webapp"))
+        import tracks as _tracks
+        _te, _tw = _tracks.check()
+        errors += _te
+        warnings += _tw
+    except Exception as _e:                                      # noqa: BLE001
+        errors.append("트랙 단계표 검사 실패: %r" % _e)
+
     # litdb INDEX 커버리지 (경고 — litdb 는 자체 관리).
     # INDEX 가 여럿이다 (INDEX.md=DFT/전지 · INDEX_DEM.md=DEM …) — 전부 합쳐서 본다.
     idx_files = sorted((REPO / "litdb").glob("INDEX*.md"))

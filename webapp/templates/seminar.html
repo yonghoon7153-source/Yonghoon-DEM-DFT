@@ -21,7 +21,7 @@
 
 {% if decks %}
 <div class="muted mono" style="font-size:.72rem;margin-top:4px">
-  {% for d in decks %}{{ d.name }} — {{ d.note }}{% if not loop.last %} · {% endif %}{% endfor %}
+  {% for d in decks %}{{ d.name }} — {{ d.note|bold }}{% if not loop.last %} · {% endif %}{% endfor %}
 </div>
 {% endif %}
 
@@ -33,7 +33,7 @@
 <div class="rr" style="margin-top:14px;border:1px solid #86efac;border-left:4px solid #16a34a;
      border-radius:8px;background:#f0fdf4;padding:12px 14px">
   <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
-    <b style="font-size:.95rem">✅ {{ rerank.headline }}</b>
+    <b style="font-size:.95rem">✅ {{ rerank.headline|plain }}</b>
     <span class="muted mono" style="font-size:.72rem">{{ rerank.date }} 감사</span>
   </div>
 
@@ -43,8 +43,8 @@
     </summary>
     <table style="margin-top:7px;font-size:.8rem"><tbody>
       {% for what, how in rerank.what_changed_elsewhere %}
-      <tr><td style="white-space:nowrap;padding-right:12px"><b>{{ what }}</b></td>
-          <td>{{ how }}</td></tr>
+      <tr><td style="white-space:nowrap;padding-right:12px"><b>{{ what|plain }}</b></td>
+          <td>{{ how|bold }}</td></tr>
       {% endfor %}
     </tbody></table>
   </details>
@@ -53,18 +53,18 @@
     <summary style="cursor:pointer;font-size:.83rem"><b>그런데 왜 이 덱은 안 걸리나</b> — 확인한 근거</summary>
     <ol style="margin:7px 0 0;padding-left:20px;font-size:.8rem;line-height:1.55">
       {% for claim, why in rerank.why_deck_is_safe %}
-      <li style="margin-bottom:5px"><b>{{ claim }}</b> — {{ why }}</li>
+      <li style="margin-bottom:5px"><b>{{ claim|plain }}</b> — {{ why|bold }}</li>
       {% endfor %}
     </ol>
   </details>
 
   <div style="margin-top:9px;font-size:.79rem;padding:7px 10px;background:#fef9c3;
        border-radius:6px;border:1px solid #fde047">
-    ⚠ <b>그래도 조심할 것</b> — {{ rerank.still_watch_out }}
+    ⚠ <b>그래도 조심할 것</b> — {{ rerank.still_watch_out|bold }}
   </div>
 
   <div class="muted mono" style="margin-top:8px;font-size:.68rem;line-height:1.5">
-    검증 경로: {% for v in rerank.verified_by %}{{ v }}{% if not loop.last %} · {% endif %}{% endfor %}<br>
+    검증 경로: {% for v in rerank.verified_by %}{{ v|bold }}{% if not loop.last %} · {% endif %}{% endfor %}<br>
     근거 카드: {{ rerank.card }}<br>
     판정 기록: {{ rerank.decision }}<br>
     ⛔ 이 패널은 <b>자동 검사가 아니다</b> — 덱이 새 CSV 를 읽도록 바뀌면 위 문구는
@@ -85,11 +85,11 @@
     {# 하루치 T·Q 원장 — 이 판독이 T·Q 를 어디까지 움직였는지는 원장에 있다 #}
     <a class="btn" href="/ledger" style="font-size:.7rem;padding:3px 9px">🧾 T·Q 원장</a>
   </div>
-  <div style="margin-top:7px;font-size:.83rem">{{ talkprep.why|safe }}</div>
+  <div style="margin-top:7px;font-size:.83rem">{{ talkprep.why|mdlite }}</div>
 
   <div style="margin-top:9px;font-size:.79rem;padding:7px 10px;background:#fee2e2;
        border-radius:6px;border:1px solid #fca5a5">
-    ⛔ <b>citable = no</b> — {{ talkprep.blockers|safe }}.
+    ⛔ <b>citable = no</b> — {{ talkprep.blockers|mdlite }}.
     발표에서 <b>"저 교수님이 그랬다"</b> 를 논거로 쓰지 않는다. 우리 데이터로 말한다.
   </div>
 
@@ -98,7 +98,7 @@
       <b>가져올 것</b> — {{ talkprep.takeaways|length }}건</summary>
     <ol style="margin:7px 0 0;padding-left:20px;font-size:.8rem;line-height:1.55">
       {% for what, why in talkprep.takeaways %}
-      <li style="margin-bottom:6px"><b>{{ what }}</b> — {{ why|safe }}</li>
+      <li style="margin-bottom:6px"><b>{{ what|plain }}</b> — {{ why|mdlite }}</li>
       {% endfor %}
     </ol>
   </details>
@@ -109,8 +109,8 @@
     <table style="margin-top:7px;font-size:.8rem"><tbody>
       {% for n, what, why in talkprep.needed %}
       <tr><td style="white-space:nowrap;padding-right:8px;vertical-align:top"><b>{{ n }}</b></td>
-          <td style="padding-right:12px;vertical-align:top"><b>{{ what }}</b></td>
-          <td class="muted" style="vertical-align:top">{{ why }}</td></tr>
+          <td style="padding-right:12px;vertical-align:top"><b>{{ what|plain }}</b></td>
+          <td class="muted" style="vertical-align:top">{{ why|bold }}</td></tr>
       {% endfor %}
     </tbody></table>
   </details>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% import "_track_parts.html" as P with context %}
+{% block title %}{{ t.name }}{% endblock %}
+{% block content %}
+{# 트랙 화면 하나 (2026-12-28) — /li2s-cathode · /space-battery · /agc-li 가 그대로 쓰고 /zn 은 가운데 칸을 더한다.
+   ⛔ 못 하는 것: 상태가 사실인지 모른다. 단계표와 kb/NOW.md 에 적힌 대로 옮긴다 (낡으면 위에 경고가 뜬다). #}
+<div class="trk">
+<div class="page-header">
+  <div><h1><span aria-hidden="true">{{ t.icon }}</span> {{ t.title }}</h1>
+    <div class="sub">1저자 {{ t.first_author }}{% if t.first_author != '사용자' %}, 계산 쪽 결정은 사용자{% endif %}. 단계표를 고친 날 {{ t.updated }}.</div></div>
+  <span class="badge {{ t.cls }}">{{ t.word }}</span>
+</div>
+
+{% if t.behind %}
+<div class="callout cal-warn"><b>이 화면의 단계표가 다른 기록보다 낡았다.</b> {{ t.behind|join(' · ') }}. 허브 문서를 먼저 본다.</div>
+{% endif %}
+
+<dl class="trk-facts">
+  <dt>묻는 것</dt><dd>{{ t.question|mdlite }}</dd>
+  <dt>지금</dt><dd>{{ t.state_text|mdlite }}</dd>
+  {% if t.next %}<dt>다음</dt><dd>{{ t.next|mdlite }}</dd>{% endif %}
+</dl>
+
+{% if running %}
+<h2>지금 도는 계산</h2>
+{{ P.running_table(running) }}
+<p class="src">{{ doc_link(now.rel) }} 에 적힌 그대로다. 마지막으로 고친 날 {{ now.updated or '모름' }}.{% if now.stale %} <b>{{ now.age }} 일 묵었다.</b>{% endif %}</p>
+{% endif %}
+
+<h2>단계</h2>
+{{ P.stage_list(t.stages) }}
+
+{% block mid %}{% endblock %}
+
+{% if t.ask %}
+<h2>{{ t.first_author }}에게 물을 것</h2>
+<ul>{% for a in t.ask %}<li>{{ a.text|mdlite }} <span class="src">({{ a.when }})</span></li>{% endfor %}</ul>
+{% endif %}
+
+{% if claims.can or claims.cannot %}
+<h2>값이 나오면 쓸 수 있는 말</h2>
+<div class="trk-two">
+  <div><h3>쓸 수 있다</h3><ul>{% for x in claims.can %}<li>{{ x|mdlite }}</li>{% endfor %}</ul></div>
+  <div><h3>쓰지 않는다</h3><ul>{% for x in claims.cannot %}<li>{{ x|mdlite }}</li>{% endfor %}</ul></div>
+</div>
+<p class="src">보고량 카드에서 그대로 옮겼다. {{ doc_link(t.card) }}</p>
+{% endif %}
+
+{% if reports %}
+<h2>같이 보는 페이지</h2>
+<ul>
+{% for r in reports %}<li>{% if r.ok %}<a class="lk" href="/reports/{{ r.slug }}">{{ r.title }}</a>{% else %}{{ r.title }} (파일 없음){% endif %}
+  <span class="src">{{ r.date }}</span></li>{% endfor %}
+</ul>
+{% endif %}
+
+<h2>정한 것</h2>
+{{ P.decision_list(dec) }}
+
+<h2>자료</h2>
+<ul>
+  {% if t.hub %}<li>트랙 기록 {{ doc_link(t.hub) }}</li>{% endif %}
+  {% if t.card %}<li>보고량 카드 {{ doc_link(t.card) }}</li>{% endif %}
+  {% block sources %}{% endblock %}
+</ul>
+</div>
+{% endblock %}

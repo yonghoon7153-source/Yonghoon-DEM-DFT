@@ -957,4 +957,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 968개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 971개 (정본 목록: litdb/INDEX.md)

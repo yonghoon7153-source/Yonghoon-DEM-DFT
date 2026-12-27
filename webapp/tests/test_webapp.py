@@ -776,11 +776,10 @@ def test_compute_runner_does_not_guess_gpu_runtime():
     assert "OMP_NUM_THREADS=1" in r, "libnvomp+libgomp 동시 링크 방어가 빠졌다"
     assert not re.search(r"^\s*mpirun\s", r, re.M), \
         "PATH 의 mpirun 을 그냥 부른다 — 그게 세 번 죽은 경로다"
-    # 두 갈래가 실제로 다른지 (Slurm 쪽은 srun 이라 이 규칙이 안 걸린다)
-    kisti = [c for c, s in D.COMPUTE_SETTINGS.items() if "KISTI" in s["server"]]
-    assert kisti, "전제: Slurm 서버 설정이 남아 있다"
-    rk = D.compute_preview(kisti[0], "scf")["runner"]
-    assert "srun" in rk and "ldd" not in rk, "Slurm 러너까지 ldd 유도를 붙이면 안 된다"
+    # 2026-12-28 — Slurm 갈래 (KISTI · 2026-09-15 접근 종료) 는 없앴다. 남은 기계는 모두 ssh GPU 라 전부 이 규칙을 따른다
+    for cid in D.COMPUTE_SETTINGS:
+        rk = D.compute_preview(cid, "scf")["runner"]
+        assert "ldd" in rk and "OMP_NUM_THREADS=1" in rk and "srun" not in rk, cid
 
 
 def test_gap_card_excludes_legacy_group():

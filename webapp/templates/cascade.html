@@ -60,10 +60,14 @@
 {% block content %}
 {# 색은 style.css 의 --grp-* 토큰 (테마 따라감) — JS 리터럴 하드코딩 금지 #}
 {% set gcol = {'TM':'var(--grp-tm)','lanthanide':'var(--grp-lanthanide)','main-group':'var(--grp-main)','alk.earth':'var(--grp-alkearth)','alkali':'var(--grp-alkali)'} %}
+{% import "_track_parts.html" as P with context %}
 <div class="page-header">
   <div><h1>🤖 AI 계산 기반 도핑 스크리닝 <span class="muted" style="font-size:.7em">(cascade · UMA)</span></h1>
     <div class="sub">{{ casc.meta.scope }}</div></div>
 </div>
+
+{# 2026-12-28 — 본 라운드와 묶음 셋이 닫혔는데 화면은 10월의 '진행 중' 이었다. 단계표와 마감 기록의 문장을 맨 위에. #}
+{{ P.panel(trk, trk_reports) }}
 
 {# ══ 처음 보는 사람용 (2026-08-25) ══════════════════════════════════════
    이 페이지는 숫자가 네 개(3615/681/90/47) 돌아다니는데 그게 각각 뭔지 어디에도

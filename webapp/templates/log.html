@@ -86,11 +86,6 @@
 
 <div id="timeline">
 {% for g in groups %}
-{# 기록 없는 구간 — **비어 있는 것과 일이 없었던 것은 다른 말이다.** #}
-{% if g.gap %}
-<div class="jgap muted">{{ g.gap.from }} ~ {{ g.gap.to }} · 기록 없음({{ g.gap.days }}일)
-  {%- if g.gap.note %} · 같은 구간 {{ g.gap.note }}{% endif %}</div>
-{% endif %}
 <section class="ndaygrp" data-date="{{ g.date }}">
   <div class="nday">
     <span class="nday-d">{{ g.date or '시각 없음' }}</span>
@@ -115,6 +110,11 @@
   </div>
   {% endfor %}
 </section>
+{# 기록 없는 구간 (이 날과 그 앞 기록 사이라 이 날 **아래**에 둔다 — 2026-12-28 까지 위에 있어서 날짜 순서와 어긋났다) — **비어 있는 것과 일이 없었던 것은 다른 말이다.** #}
+{% if g.gap %}
+<div class="jgap muted">{{ g.gap.from }} ~ {{ g.gap.to }} · 기록 없음({{ g.gap.days }}일)
+  {%- if g.gap.note %} · 같은 구간 {{ g.gap.note }}{% endif %}</div>
+{% endif %}
 {% else %}
 <div class="card"><span class="muted">아직 기록이 없어요 — 위에서 첫 기록을 추가하세요.</span></div>
 {% endfor %}
@@ -210,7 +210,7 @@ function japply(){
     });
     g.style.display=seen?'':'none';
     var nn=g.querySelector('.nday-n'); if(nn) nn.textContent=seen+'건';
-    var gap=g.previousElementSibling;
+    var gap=g.nextElementSibling;
     if(gap&&gap.classList.contains('jgap')) gap.style.display=seen?'':'none';
   });
   document.getElementById('jnores').style.display=n?'none':'';

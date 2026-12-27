@@ -1,32 +1,40 @@
-{% extends "base.html" %}
-{% block title %}Zn 배터리 — MOF-808 · PAA 분리막{% endblock %}
-{% block content %}
-{# Zn 배터리 캠페인 줄 (2026-12-21 개설 · 공유 보고서 'zn-separator' 와 같은 작업).
-   계산 전이라 값이 없다 — 이 화면은 숫자를 싣지 않는다 (값은 원장에서만 온다 · 화면 자체 보관 금지).
-   하는 일: 공유 보고서 (계산 설계 안내 · 날짜별 진행 zn-day<NN>) · 트랙 허브 (kb) · 문헌 축 (litdb INDEX_ZN) 으로 가는 길.
-   표 · 카드 상자가 아니라 맨 목록이다 (디자인 점검 상자 몫 75 % → 걷음 · 설명 줄은 --muted 대비 4.47 이라 --dim) — 표로 두니 폰 폭에서 긴 파일 경로가 칸을 밀어 첫 · 셋째 칸이 한 글자씩 세로로 섰다 (2026-12-21 렌더 확인).
-   ⛔ 못 하는 것: 진행 판정 · 값 · 상태 문장을 만들지 않는다 (상태의 정본은 허브). 파일이 없으면 그 줄에 '파일 없음' 을 적는다. #}
-<div class="page-header">
-  <div><h1>💧 Zn 배터리 — MOF-808 · PAA 분리막</h1>
-    <div class="sub">수계 Zn–I₂ 전지의 분리막 코팅 바인더를 PVDF 에서 PAA 로 바꿀 때 무엇이 달라지는지 분자 계산으로 비교한다.
-      지금은 <b>계산 전 (설계 단계)</b> 이라 이 화면에는 값이 없다.</div></div>
-</div>
+{% extends "track.html" %}
+{# Zn 배터리 (2026-12-28 고침 · 사용자 'zn도 새로 섹션 만들어서 넣고') — 12-21 의 링크 넷짜리 화면을 바꿨다.
+   값은 도구가 찍은 판정 파일 (VERDICT_*.txt) 의 글과 날짜 페이지의 그림뿐이다. 화면이 따로 숫자를 적지 않는다. #}
+{% block mid %}
+<h2>먼저 구할 넷</h2>
+<h3>① 교환 에너지</h3>
+<p>물속의 Zn²⁺ 는 물 여섯 개에 둘러싸여 있다. 바인더가 붙으려면 그중 하나를 밀어내야 한다. 그때 드는 에너지를 바인더끼리 견준다.</p>
+<p class="eq">[Zn(H₂O)₆]²⁺ + L → [Zn(H₂O)₅L] + H₂O</p>
+{% if pic_exchange %}
+<figure class="trk-fig">{{ pic_exchange|safe }}
+  <figcaption>The exchange reaction, drawn from the starting structures. A binder group (L) takes the place of one of the six water molecules.</figcaption></figure>
+{% endif %}
+<h3>② 단계별 탈용매화 에너지</h3>
+<p>물을 하나씩 떼는 데 드는 에너지다. 장벽이 아니라서 속도를 말하지 않는다.</p>
+<p class="eq">[Zn(H₂O)ₙ]²⁺ → [Zn(H₂O)ₙ₋₁]²⁺ + H₂O</p>
+<h3>③ ESP 지도</h3>
+<p>분자 겉면의 어디가 음전하를 띠고 어디가 양전하를 띠는지 색으로 그린다. 모든 분자를 같은 눈금으로 그린다.</p>
+<h3>④ 요오드종 결합 에너지</h3>
+<p>I₂ 와 I₃⁻ 가 바인더 토막에 붙는지, 밀려나는지, 가를 수 없는지를 본다.</p>
 
-<section style="margin-top:18px;max-width:52rem">
-  <h2 style="font-size:1rem;margin:0 0 .3rem;color:var(--text2)">여기서 가는 곳</h2>
-  <ul style="margin:.5rem 0 0;padding-left:1.1rem;line-height:1.75">
-    <li style="margin-bottom:.6rem"><b>계산 설계 안내 (공유 보고서)</b> —
-      {% if rep and rep.ok %}<a href="/reports/{{ rep.slug }}" style="text-decoration:underline;text-underline-offset:2px">{{ rep.title }}</a>{% else %}<span class="muted">파일 없음</span>{% endif %}<br>
-      <span style="color:var(--dim)">처음 보는 사람용 — 핵심 개념 · 계산 계획 · 문헌에서 배운 것 · 한계</span></li>
-    <li style="margin-bottom:.6rem"><b>날마다 진행 (공유 보고서)</b> —
-      {% for d in days %}{% if not loop.first %}<br>{% endif %}{% if d.ok %}<a href="/reports/{{ d.slug }}" style="text-decoration:underline;text-underline-offset:2px">{{ d.title }}</a>{% else %}<span class="muted">파일 없음</span>{% endif %}{% else %}<span class="muted">아직 없음</span>{% endfor %}<br>
-      <span style="color:var(--dim)">그날 한 일과 다음 할 일을 하루에 한 장씩</span></li>
-    <li style="margin-bottom:.6rem"><b>트랙 허브 (계획 원문)</b> —
-      {% if hub_ok %}<a href="/kb?path={{ hub }}" style="text-decoration:underline;text-underline-offset:2px">허브 문서 열기</a>{% else %}<span class="muted">파일 없음</span>{% endif %}<br>
-      <span style="color:var(--dim)">계산 설계 초안 · 문헌 반영 목록 · 다음 할 일 (정본)</span></li>
-    <li><b>문헌 (Zn 배터리 축)</b> —
-      {% if zn_index_ok %}<a href="/literature" style="text-decoration:underline;text-underline-offset:2px">Literature</a> ('Zn 배터리' 칩){% else %}<span class="muted">파일 없음</span>{% endif %}<br>
-      <span style="color:var(--dim)">Zn 배터리 축으로 묶인 논문 카드</span></li>
-  </ul>
-</section>
+<h2>계산 방법이 맞는지 확인한 결과</h2>
+<p>바인더를 넣기 전에 두 가지를 확인했다. 기준은 계산하기 전에 정했다.</p>
+{% for v in verdicts %}
+<h3>{{ v.title }}</h3>
+{{ P.verdict_table(v) }}
+{% if loop.last and pic_gate %}
+<figure class="trk-fig">{{ pic_gate|safe }}
+  <figcaption>Energy of replacing one water by propionate. The same structures give a different value in ORCA and in NWChem, the program used in the published study. The shaded band is the range accepted before the calculation.</figcaption></figure>
+{% endif %}
+<p class="src">도구가 계산한 기계에서 찍은 글이다. {{ doc_link(v.rel) }}</p>
+{% endfor %}
+{% endblock %}
+
+{% block sources %}
+<li>문헌 {% if zn_index_ok %}<a class="lk" href="/literature?tp=Zn-battery">Zn 배터리 논문 {{ n_papers }} 편</a>{% else %}색인 파일 없음{% endif %}</li>
+{% if basis %}
+<li>고른 방법을 문헌과 견준 표 {{ doc_link('kb/methodology/method_literature_basis.md') }}
+  <ul>{% for b in basis %}<li>{{ b.what }} <span class="src">({{ b.verdict }})</span></li>{% endfor %}</ul></li>
+{% endif %}
 {% endblock %}

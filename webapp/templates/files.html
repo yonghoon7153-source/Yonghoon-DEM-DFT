@@ -112,7 +112,7 @@
       <div style="margin-bottom:3px">
         <span class="hzb hz-{{ f.hazard.level }}" title="{{ f.hazard.why|plain }}">{{
           '⛔' if f.hazard.level=='BLOCKED' else ('⏸' if f.hazard.level in ('HOLD','PREVIEW') else '⚠') }} {{ f.hazard.level }}</span>
-        <span class="muted" style="font-size:.64rem">{{ f.hazard.what }}</span>
+        <span class="muted" style="font-size:.64rem">{{ f.hazard.what|bold }}</span>
       </div>
       {% endif %}
       {% if f.policy %}

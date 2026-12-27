@@ -116,7 +116,7 @@
             {%- elif d._ratified == 'revoked' %}<span style="color:#6b7280">↩ 비준 취소</span>
             {%- elif d._ratified %}{{ d._ratified }}
             {%- else %}<span class="muted">– 비준 없음</span>{% endif %}
-            {%- if d.ratification and d.ratification.timestamp %} <span class="sub">{{ d.ratification.timestamp[:10] }}</span>{% endif %}</div>
+            {%- if d.ratification and d.ratification.timestamp %} <span class="sub">{{ d|ratified_on }}</span>{% endif %}</div>
           {# ⚠ 아래 두 문구는 시험(`test_governance_digest_binding_shown`)이 **글자 그대로**
              집는다 — "🔒 일치" 와 "본문이 승인 뒤 바뀌었다". 바꾸면 그 음성시험이 죽는다. #}
           <div>{% if d._digest == 'ok' %}<span class="sub" style="color:#0d9488">지문 🔒 일치</span>

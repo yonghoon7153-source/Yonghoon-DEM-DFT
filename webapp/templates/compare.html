@@ -13,6 +13,7 @@
   {% endfor %}
   </div>
   <div style="overflow-x:auto"><table class="data-table" id="cmp"></table></div>
+  <div class="muted" id="cmp-none" style="font-size:.76rem;margin-top:8px;line-height:1.6"></div>
 </div>
 <div class="grid grid-2" style="margin-top:16px">
   <div class="card">
@@ -31,7 +32,7 @@
 </div>
 <script>
 const CANON={{ b.canonical|tojson }};
-const META={{ b.canonical_meta|tojson }};
+const META={ {% for k, v in b.canonical_meta.items() %}{{ k|tojson }}: {{ v|plain|tojson }}{% if not loop.last %}, {% endif %}{% endfor %} };
 // ⚠ 튜플 키는 tojson 불가 → 라우트에서 'key|cid' 문자열로 평탄화해 넘긴다.
 const PROV={{ canonical_provisional|tojson }};
 // ★ 값 하나하나의 비교 묶음·상태·출처 (canonical_registry.json). 아래에서 **강제**에 쓴다.
@@ -53,7 +54,7 @@ function cmeta(k,id){return CMETA[k+'|'+id]||{};}
 const SLAB={unreviewed_drift:['미검토','#b45309','#fef3c7'],
             source_error:['출처오류','#b91c1c','#fee2e2'],
             provisional:['잠정','#7c3aed','#f3e8ff'],
-            source_pending:['출처미배선','#6b7280','#f3f4f6'],
+            source_pending:['출처미배선','#4b5563','#f3f4f6'],
             superseded:['철회','#b91c1c','#fee2e2']};
 function statusBadge(m){
   const s=SLAB[m.status]; if(!s)return '';
@@ -101,7 +102,9 @@ function ids(){return [...document.querySelectorAll('.card input[type=checkbox]:
 function upd(){
   let sel=ids();
   let t='<thead><tr><th>Property</th>';sel.forEach(id=>t+='<th>'+COMPS[id].label+'</th>');t+='</tr></thead><tbody>';
+  const none=[];      // 고른 조성 모두에 값이 없는 줄은 표 아래에 이름만 — 말없이 빼지 않는다
   KEYS.forEach(k=>{
+    if(sel.length&&sel.every(id=>CANON[k][id]===undefined||CANON[k][id]===null)){none.push(_cmpEsc(KLAB[k]||k));return;}
     t+='<tr><td title="'+_cmpEsc(META[k]||'')+'"><b>'+_cmpEsc(KLAB[k]||k)+'</b><div class="mm muted" style="font-size:.68rem">'+_cmpEsc(META[k]||'')+'</div></td>';
     sel.forEach(id=>{
       let v=CANON[k][id], pr=PROV[k+'|'+id], m=cmeta(k,id);
@@ -135,6 +138,7 @@ function upd(){
     t+='</tr>';
   });
   document.getElementById('cmp').innerHTML=t+'</tbody>';
+  document.getElementById('cmp-none').innerHTML=none.length?'고른 조성에 값이 없는 물성 '+none.length+'개: '+none.join(' · '):'';
   // property key chips
   // 칩에 **이 선택에서 몇 개가 남는지**를 미리 찍는다 — 고르고 나서 빈 그림을 보는 대신
   // 고르기 전에 알 수 있게. (강제 로직은 그대로다. 보여 주기만 한다.)
@@ -306,7 +310,7 @@ upd();
   <div class="muted" id="bvse-note" style="font-size:.78rem;margin-top:6px"></div>
   <div class="muted mono" id="bvse-src" style="font-size:.7rem;margin-top:4px"></div>
   <script>
-  var BVSE_NOTES = { {% for x in bvse.tables %}"{{ x.rel }}": {{ x.note|tojson }}{% if not loop.last %},{% endif %}{% endfor %} };
+  var BVSE_NOTES = { {% for x in bvse.tables %}"{{ x.rel }}": {{ (x.note|bold)|string|tojson }}{% if not loop.last %},{% endif %}{% endfor %} };
   var _bvseRel = null;                     // 다크모드 전환 시 다시 그리려면 무엇을 그렸는지 기억해야 한다
   function plotBvse(rel, btn){
     document.querySelectorAll('#bvse-chart').length;
@@ -413,7 +417,8 @@ upd();
     실측 오프셋 ΔF<sub>perc</sub> − E<sub>a</sub> ≈ −50 meV (계통적). 인용할 때 <b>온도(600 K)</b> 와
     <b>단일 시드</b>를 반드시 병기.
     <br>⚠ comp1(LPSCl)의 ΔF<sub>perc</sub> 0.20 eV 는 <b>β 게이트 탈락 궤적</b>에서 나온 값이라
-    표집 상한이다 (open_items #9) — 1600 ps 연장이 판정 중.
+    표집 상한이다 — 궤적을 1600 ps 로 늘려도 600 K 의 β 는 안 올랐다 (2026-08-06 ·
+    <a href="/concept/beta-gate">β 게이트</a> §11).
     <br>비교 그림: <span class="mono">docs/figures/bv_vs_pmf_modelc.png</span>(프로파일·클러스터 곡선) ·
     <span class="mono">bv_vs_pmf_3d_modelc.png</span>(3D 3패널)
   </div>
@@ -587,7 +592,9 @@ upd();
     실재 거동)이 <b>같은 숫자로 보인다</b>. 다만 진짜 아확산도 <b>점근적으로는 β = 1</b> 이다
     (아니면 D 자체가 정의되지 않는다). 그래서 저온 β 저하 자체는 현실적이지만
     <b>그 기울기를 D 라고 쓰면 안 된다</b>.
-    판별 실험 = 궤적을 늘렸을 때 β 가 오르는가 (comp1 600 K 200 → 1600 ps, 진행 중).
+    판별 실험 = 궤적을 늘렸을 때 β 가 오르는가. comp1 600 K 를 200 → 1600 ps 로 늘려 보니
+    오르지 않고 오히려 떨어졌다 (2026-08-06) — 시간으로는 안 풀린다.
+    <a href="/concept/beta-gate">β 게이트</a> §11 에 표가 있다.
   </div>
 
   {# ── 이력(superseded) — **지우지 않고 접는다.** 여기 본문에 폐기된 판정 문구가 들어

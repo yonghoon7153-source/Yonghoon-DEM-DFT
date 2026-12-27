@@ -121,9 +121,32 @@ def test_pseudo_dir_guidance_survives_outside_the_string():
     head = inp.split("&CONTROL", 1)[0]
     assert head.lstrip().startswith("!"), "상대경로인데 교체 안내가 없다"
     assert "pseudo" in head
-    # ⛔음성: KISTI 는 절대경로라 그 안내가 붙으면 안 된다 (거짓 안내는 소음이다)
-    k = D.compute_preview("lpsocl", "scf")["input"]
-    assert k.startswith("&CONTROL"), "절대경로 서버에까지 교체 안내를 붙인다"
+    assert "gabia" in D.compute_preview("lpsocl", "scf")["input"].split("&CONTROL", 1)[0], "안내가 그 조성의 기계를 안 부른다"
+
+
+def test_no_recipe_points_to_a_machine_we_lost():
+    """⛔음성: KISTI 접근은 2026-09-15 에 끝났다 — 그 뒤에도 이 화면은 세 조성에 그 기계의 Slurm 스크립트를 내줬다 (12-28 고침)."""
+    html = A.app.test_client().get("/compute").get_data(as_text=True)
+    assert "/scratch/" not in html
+    for cid, st in D.COMPUTE_SETTINGS.items():
+        assert "KISTI" not in st["server"], cid
+        for calc in ("scf", "gap", "relax"):
+            r = D.compute_preview(cid, calc)
+            assert "SBATCH" not in r["runner"] and "srun" not in r["runner"] and "/scratch/" not in r["input"], (cid, calc)
+        if st.get("was"):
+            assert any("2026-09-15" in w and "RAM" in w for w in D.compute_preview(cid, "scf")["warn"]), cid
+
+
+def test_argyrodite_cell_is_never_relaxed():
+    """⛔음성: 셀을 푸는 입력을 만들지 않는다 (고정 셀 + EOS 가 기본 · 사용자 2026-10-15). 옛 주소로 불러도 까닭만 말한다."""
+    assert "vcrelax" not in {c["id"] for c in D.COMPUTE_CALCS} and "relax" in {c["id"] for c in D.COMPUTE_CALCS}
+    for cid in D.COMPUTE_SETTINGS:
+        r = D.compute_preview(cid, "relax")
+        assert "calculation = 'relax'" in r["input"] and "&IONS" in r["input"] and "BM3" in r["note"], cid
+        for calc in ("scf", "gap", "relax"):
+            assert "vc-relax" not in D.compute_preview(cid, calc)["input"] and "&CELL" not in D.compute_preview(cid, calc)["input"], (cid, calc)
+        old = D.compute_preview(cid, "vcrelax")
+        assert old["input"] is None and old["runner"] is None and "고정 셀" in old["note"], cid
 
 
 # ── 폴백 제거 (fail-closed) ─────────────────────────────────────────────────

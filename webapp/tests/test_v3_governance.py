@@ -592,3 +592,14 @@ def test_tables_have_no_squeezed_cells():
         pytest.skip(out.strip().splitlines()[-1])
     assert p.returncode == 0, out
     assert "table layout PASS" in out and "ok ⓪a" in out and "ok ⓪b" in out, out
+
+
+def test_ratification_date_is_the_korean_date(gov_html):
+    """⛔음성: 원장의 시각은 UTC 다 — 앞 열 글자를 그대로 쓰면 새벽에 비준한 결정이 하루 전으로 나온다 (12-28 비준이 12-27 로 떴다)."""
+    import tracks as T
+    late = {i: (d["ratification"]["timestamp"][:10], T.ratified_on(d)) for i, d in C.decisions().items()
+            if (d.get("ratification") or {}).get("timestamp") and d["ratification"]["timestamp"][:10] != T.ratified_on(d)}
+    assert late, "날짜가 갈리는 결정이 하나도 없으면 이 시험은 아무것도 재지 않는다"
+    for i, (utc, kst) in late.items():
+        row = gov_html[gov_html.index('id="%s"' % i):][:4000].split("비준", 1)[1][:200]
+        assert kst in row and utc not in row, (i, utc, kst, row)
