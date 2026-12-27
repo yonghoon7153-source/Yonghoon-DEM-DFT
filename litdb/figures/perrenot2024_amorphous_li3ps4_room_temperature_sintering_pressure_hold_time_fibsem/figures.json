@@ -1,0 +1,1246 @@
+{
+ "slug": "perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+  "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Secondary electron image extracted from the FIB-SEM stacks for the four diﬀerent samples as a function of applied time/pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    74,
+    548,
+    437
+   ],
+   "w": 2126,
+   "h": 1563,
+   "dpi": 300,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    112.8,
+    71.2,
+    484.8,
+    424.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Local thickness histograms and the 2D representation of local thickness measurements. On the histograms, the black outlined bar represents the mean diameter. On the 2D representation, LPS and Li2S are represented in white and the porosity in black.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    74,
+    549,
+    444
+   ],
+   "w": 2277,
+   "h": 1696,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    44.8,
+    70.6,
+    552.9,
+    420.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Porosity per slice along the three axes with the standard deviation of porosity, Y-axis toward the center (same axis as the applied pressure), X- and Z-axes toward the edge of the pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    74,
+    546,
+    375
+   ],
+   "w": 2273,
+   "h": 1389,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    110.0,
+    70.7,
+    482.0,
+    353.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. 3D geodesic distance map through the pores and fractography of Li | LPS interface of a–d) for 255 MPa, 10 min and e–h) for 510 MPa, 15 h. Geodesic distance map calculated from the top, propagated to the bottom of the volume. b) Global secondary electron image and. On b) Squares represent the close-up images c,d) SEM images where lithium penetration has been identiﬁed. Lithium is represented with the blue overlay while LPS is represented in red. Lithium has been conﬁrmed with backscattered electron imaging. f) Global secondary electron image, g,h) close-up secondary and backscattered images respectively highlighting no lithium penetration.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    74,
+    549,
+    653
+   ],
+   "w": 2130,
+   "h": 2463,
+   "dpi": 300,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    112.8,
+    70.9,
+    484.8,
+    602.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Pore size distribution and cumulative volume fraction for each sample.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    74,
+    546,
+    450
+   ],
+   "w": 2273,
+   "h": 1722,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    42.0,
+    70.5,
+    548.0,
+    437.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. a) Contour plot representation of the X-ray diﬀractograms collected at the synchrotron source (ID31 – ESRF) during an in situ room temperature sintering test (along the Y-axis of the pellet), the color indicates a change in the intensity of the diﬀractogram; b) the waterfall representation of the same experiment, each color indicated a change in the pressure and/or time. All the peaks observed in the diﬀractograms are related to the sample holder (Either stainless steel, POM disk, or pouch bag).",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    74,
+    549,
+    274
+   ],
+   "w": 2268,
+   "h": 940,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    112.8,
+    70.4,
+    484.8,
+    233.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Figure 7. a) Temperature dependence of the ionic conductivity of LPS as a function of the shaping parameter (time and pressure). The activation energy was obtained from the linear regression ﬁt of the Arrhenius plot; b) Ionic conductivities recorded as a function of the pressure applied, for a sample pressed during 10 min.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    494,
+    549,
+    705
+   ],
+   "w": 2268,
+   "h": 989,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    112.8,
+    491.2,
+    484.8,
+    674.5
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 11,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Evolution of the ionic resistance as a) a function of time and b) a function of the square root of time for all four samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    74,
+    549,
+    225
+   ],
+   "w": 2268,
+   "h": 722,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    112.8,
+    70.2,
+    486.8,
+    212.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Lithium plating/stripping experiment applied on the two sintered solid electrolytes for 10 min. The current density is corresponding to a) 0.05, b) 0.10, c) 0.2, d) 0.4, and e) 0.8 mA cm−2 and back to f) 0.05 mA cm−2.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    257,
+    549,
+    693
+   ],
+   "w": 2268,
+   "h": 1988,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    44.8,
+    253.2,
+    552.9,
+    671.5
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 12,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Secondary electron images showing the surface rugosity of the pellet after the sintering process applied.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    74,
+    546,
+    343
+   ],
+   "w": 2134,
+   "h": 1172,
+   "dpi": 300,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    110.0,
+    70.8,
+    482.0,
+    330.7
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Synchrotron based X-ray diffractograms of the LPS sample together with the LPS exposed to air, both measure in their POM disk and through a pouch bag.",
+   "rotated_deg": 0,
+   "bbox": [
+    130,
+    541,
+    460,
+    768
+   ],
+   "w": 1967,
+   "h": 1192,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "note": "그림은 SI 2 쪽, 캡션은 3 쪽 머리에 있어 이어 붙임",
+   "prev_bbox_tool": [
+    64.8,
+    114.3,
+    520.3,
+    243.6
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. a) Backscattered electrons SEM images of the LPS powder with magenta overlay showing the analyzed particles. (b & c) Histograms showing the particle size distribution of LPS particles based on minimum (b) and maximum (c) Feret diameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    116,
+    528,
+    301
+   ],
+   "w": 2607,
+   "h": 1079,
+   "dpi": 400,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    114.3,
+    520.3,
+    243.6
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Top view of the pellet with the FIB-SEM tomography location, the centre of the pellet and the labelled three axes.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    335,
+    528,
+    679
+   ],
+   "w": 1967,
+   "h": 1485,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    331.9,
+    532.9,
+    647.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Representative Elementary Volume (REV) plots for a) LPS, b) Li2S, c) porosity and d) close-up on porosity for samples sintered for 10 min with a +/- 5% confidence interval representation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    569,
+    526
+   ],
+   "w": 2138,
+   "h": 1959,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    64.9,
+    573.2,
+    481.2
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Large pores visualisations within the volume of the four samples and their corresponding porosity",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    491
+   ],
+   "w": 1967,
+   "h": 1813,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    64.9,
+    488.7,
+    459.4
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Small pores visualisations within the volume of the four samples and their corresponding porosity.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    491
+   ],
+   "w": 1967,
+   "h": 1813,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    64.9,
+    491.7,
+    459.4
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. a) Impedance spectra obtained at 0 °C for the four samples. b) Example of the impedance fit obtained using the RelaxIS software. The normalisation is made with the thickness of the pellets after the measurement.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    348
+   ],
+   "w": 2095,
+   "h": 1295,
+   "dpi": 320,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    64.9,
+    523.8,
+    302.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. a) Equivalent circuit used for determining the ionic resistance (R1) and the associated capacitance (CPE1). The second CPE (CPE2) represents the blocking behaviour of the stainless-steel electrodes. b) Equivalent circuit employed when the HF semi-circle is not well defined.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    353,
+    528,
+    555
+   ],
+   "w": 2095,
+   "h": 949,
+   "dpi": 320,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    349.9,
+    533.1,
+    466.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Ionic conductivities measured at 25 °C as a function of the porosity (estimated by FIB-SEM). (top) With the thickness measured just after the conductivity measurement and (bottom) with the one measured before the EIS measurement, i.e. after cell assembly.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    433
+   ],
+   "w": 1967,
+   "h": 1651,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    45.7,
+    533.1,
+    373.9
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Linear regression used to fit the curve representing the evolution of the resistance as a function of the square root of time.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    440
+   ],
+   "w": 1967,
+   "h": 1601,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    83.0,
+    64.9,
+    511.6,
+    402.3
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Galvanostatic cycling in a symmetric configuration Li /LPS/Li for the different samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    335
+   ],
+   "w": 2095,
+   "h": 1237,
+   "dpi": 320,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    64.8,
+    64.9,
+    533.1,
+    297.1
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. Summary of the results obtained from the investigations led on the FIB-SEM 3D reconstruction. Details about the calculation can be found in the Experimental Section.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    546,
+    549,
+    719
+   ],
+   "w": 2277,
+   "h": 820,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    45.8,
+    11.9,
+    589.2,
+    771.2
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 10,
+   "file": "tab_2.png",
+   "caption": "Table 2. Summary of the ionic conductivities and the relation to the porosity for the four samples. TA stands for conductivity measured with the thickness taken before measurement, whereas TB stands for the thickness measured after the EIS measurement.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    73,
+    546,
+    168
+   ],
+   "w": 2273,
+   "h": 473,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    43.0,
+    11.9,
+    589.2,
+    771.2
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 9,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Calculation of the theoretical volume (using mass and density) compared to the experimental one obtained with the thickness of the pellet measured before measurement. The pore volumes are estimated by Vexp-Vtheo. The final error is calculated by propagated error laws for macroscopic porosity.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    531,
+    480
+   ],
+   "w": 1980,
+   "h": 1767,
+   "dpi": 300,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "prev_bbox_tool": [
+    65.8,
+    66.3,
+    542.1,
+    486.4
+   ],
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭의 여백 · 이웃 글 · 캡션을 확인하고 그림부터 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 사방 25 px 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 9,
+   "file": "eq_1_capacitance_hf.png",
+   "caption": "식 (1) p.9 — 고주파 축전 용량 C_HF = Q^(1/α) · R^((1−α)/α) (CPE 를 용량으로 바꾼 식)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    321,
+    293,
+    344
+   ],
+   "w": 1570,
+   "h": 194,
+   "dpi": 450,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 식 손 크롭 (PyMuPDF clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p02_pressing_time_not_studied",
+   "page": 2,
+   "file": "txt_p02_pressing_time_not_studied.png",
+   "caption": "p.2 — 상온에서 누르는 시간의 효과는 저자가 아는 한 연구된 적이 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    447.4,
+    292,
+    480.3
+   ],
+   "w": 1148,
+   "h": 197,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p02_particle_size_d50",
+   "page": 2,
+   "file": "txt_p02_particle_size_d50.png",
+   "caption": "p.2 — 가루 D50 2.5–4 µm (최소 · 최대 페렛 지름) · 뭉침과 분리 한계 때문에 조금 크게 잡혔을 수 있음",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    354.3,
+    547,
+    485.9
+   ],
+   "w": 1149,
+   "h": 636,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p02_fibsem_volume_voxel",
+   "page": 2,
+   "file": "txt_p02_fibsem_volume_voxel.png",
+   "caption": "p.2 — 시료 넷 · 펠릿 중심에서 500 µm · 20 × 20 × 20 µm³ · 복셀 20 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    546.2,
+    547,
+    688.8
+   ],
+   "w": 1149,
+   "h": 685,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p04_time_no_change_porosity",
+   "page": 3,
+   "file": "txt_p04_time_no_change_porosity.png",
+   "caption": "p.3–4 — 저자의 말: 15 시간 눌러도 전체 기공 (영상) 은 안 바뀐다 (≈89.3 · 97.3 %) · 압력이 핵심",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    513.0,
+    550,
+    524.1
+   ],
+   "w": 1149,
+   "h": 597,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 3,
+     "bbox": [
+      303,
+      513.0,
+      550,
+      524.1
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      45,
+      74.7,
+      292,
+      184.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p04_rev_smaller_at_510",
+   "page": 4,
+   "file": "txt_p04_rev_smaller_at_510.png",
+   "caption": "p.4 — 대표 부피 (±5 %) 는 10 분 시료 둘에서만 견줌 · 510 MPa 가 작음",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    425.7,
+    547,
+    502.5
+   ],
+   "w": 1149,
+   "h": 393,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p04_anisotropy_pom_disk",
+   "page": 4,
+   "file": "txt_p04_anisotropy_pom_disk.png",
+   "caption": "p.4 — 기공 흔들림은 누르는 방향 (Y) 이 가장 작다 · 나사로 묶은 스테인리스 판과 POM 통",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    502.4,
+    547,
+    699.7
+   ],
+   "w": 1149,
+   "h": 928,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p05_two_pore_populations",
+   "page": 5,
+   "file": "txt_p05_two_pore_populations.png",
+   "caption": "p.5 — 큰 이어진 기공과 작은 끊긴 기공 (1 µm 아래) 의 두 무리",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    469.2,
+    295,
+    622.7
+   ],
+   "w": 1149,
+   "h": 733,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p05_percolation_lost_510_15h",
+   "page": 5,
+   "file": "txt_p05_percolation_lost_510_15h.png",
+   "caption": "p.5–6 — 510 MPa 15 시간에서만 기공이 이어지지 않는다 · 20 µm 상자 ↔ 500 µm 분리막의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    524.0,
+    550,
+    721.4
+   ],
+   "w": 1149,
+   "h": 1230,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 5,
+     "bbox": [
+      303,
+      524.0,
+      550,
+      721.4
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      45,
+      403.4,
+      292,
+      469.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p06_li_penetration_82um",
+   "page": 6,
+   "file": "txt_p06_li_penetration_82um.png",
+   "caption": "p.6 — 25 MPa 로 누른 Li 이 255 MPa 10 분 펠릿에 82 µm 까지 · 510 MPa 15 시간에는 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    469.2,
+    292,
+    622.7
+   ],
+   "w": 1148,
+   "h": 733,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p06_ninety_percent_big_pores",
+   "page": 6,
+   "file": "txt_p06_ninety_percent_big_pores.png",
+   "caption": "p.6 — 255 MPa 기공의 ≈90 % 가 10 µm 넘는 기공 둘 (10 분) · 하나 (15 시간) · 큰 기공을 닫는 것은 시간뿐이라는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    414.3,
+    547,
+    557.0
+   ],
+   "w": 1149,
+   "h": 685,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p09_threshold_200mpa",
+   "page": 9,
+   "file": "txt_p09_threshold_200mpa.png",
+   "caption": "p.9 — 255 MPa 10 분이면 전도도 문턱에 이름 · 문턱은 200 MPa 안팎",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    315.8,
+    550,
+    480.3
+   ],
+   "w": 1149,
+   "h": 782,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p10_thickness_before_after_15days",
+   "page": 10,
+   "file": "txt_p10_thickness_before_after_15days.png",
+   "caption": "p.10 — 두께를 측정 앞 · 뒤 (15 일) 에 잼 · 510 MPa 는 그대로 · 255 MPa 는 크게 바뀜 · 누르는 과정이 이어질 수 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    184.3,
+    292,
+    622.7
+   ],
+   "w": 1148,
+   "h": 2000,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p10_resistance_two_slopes",
+   "page": 10,
+   "file": "txt_p10_resistance_two_slopes.png",
+   "caption": "p.10 — 저항 증가의 두 기울기 · 끝에 ≈10 % 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    425.4,
+    547,
+    535.0
+   ],
+   "w": 1149,
+   "h": 538,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p12_short_255mpa_15h",
+   "page": 12,
+   "file": "txt_p12_short_255mpa_15h.png",
+   "caption": "p.12 — 0.1 mA/cm² 에서 255 MPa 15 시간 셀이 먼저 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    437.3,
+    292,
+    513.1
+   ],
+   "w": 1148,
+   "h": 388,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p12_failures_04_08",
+   "page": 12,
+   "file": "txt_p12_failures_04_08.png",
+   "caption": "p.12 — 0.4 · 0.8 mA/cm² 에서의 무너짐",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    446.3,
+    547,
+    655.6
+   ],
+   "w": 1149,
+   "h": 981,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p13_longer_time_later_dendrite",
+   "page": 12,
+   "file": "txt_p13_longer_time_later_dendrite.png",
+   "caption": "p.12–13 — \"오래 누른 시료가 늦게 단락한다\" 는 요약",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    655.5,
+    547,
+    721.3
+   ],
+   "w": 1149,
+   "h": 742,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인",
+   "pieces": [
+    {
+     "page": 12,
+     "bbox": [
+      300,
+      655.5,
+      547,
+      721.3
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      48,
+      74.8,
+      295,
+      162.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p13_conclusion",
+   "page": 13,
+   "file": "txt_p13_conclusion.png",
+   "caption": "p.13 — 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    204.0,
+    295,
+    423.3
+   ],
+   "w": 1149,
+   "h": 1026,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p13_pellet_fabrication",
+   "page": 13,
+   "file": "txt_p13_pellet_fabrication.png",
+   "caption": "p.13 — 펠릿 만들기: 7 mm POM 통 · 약 30 mg · 255 · 510 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    531.5,
+    295,
+    598.3
+   ],
+   "w": 1149,
+   "h": 348,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p13_electrochemical_methods",
+   "page": 13,
+   "file": "txt_p13_electrochemical_methods.png",
+   "caption": "p.13 — 만들 때의 압력으로 셀을 닫음 · EIS 온도 차례 25 → 50 → −30 → 20 °C · 25 MPa Li",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    529.8,
+    550,
+    700.7
+   ],
+   "w": 1149,
+   "h": 811,
+   "dpi": 320,
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_S08_note_s1_density",
+   "page": 8,
+   "file": "txt_S08_note_s1_density.png",
+   "caption": "SI p.8 — 분모 1.88 g/cm³ · 두께는 측정 앞 값 · 정밀하지 않다는 저자의 말",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    467.6,
+    530,
+    703.7
+   ],
+   "w": 2104,
+   "h": 1100,
+   "dpi": 320,
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 줄 단위)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "v1",
+   "kind": "figure",
+   "label": "Movies S1-S4",
+   "page": 0,
+   "file": "movie_S1_S4_geodesic_stills.png",
+   "caption": "Movies S1–S4 의 끝 부분 정지 화면 (재생 시각 16–18 초 · 이름표는 카드가 붙임) — 윗면에서 시작해 기공 속으로만 간 측지 거리 지도. 어두운 색이 가깝고 노란색이 멀다. 영상에는 눈금이 없다.",
+   "rotated_deg": 0,
+   "bbox": [
+    0,
+    0,
+    1640,
+    1700
+   ],
+   "w": 1640,
+   "h": 1700,
+   "dpi": 96,
+   "src": "33._Sup1-4 (AVI 넷 · 20 초 · 50 fps · 800 × 800)",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 영상 정지 화면 넷을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "33._Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "33._Sup_Room-Temperature_Sintering_of_Amorphous_Thiophosphate_Solid_Electrolyte_Li3PS4_Coupling_Morphological_Evolution_to_Electrochemical_Properties.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-27 듀엣2: 도구 크롭 24 장 (그림 21 · 표 3) 을 모두 캡션 끝 줄까지 다시 자르고 식 1 · 근거 문단 20 장 · 영상 정지 화면 1 장을 더함. page = 그 PDF 파일 안의 쪽 (본문 1–15 = 인쇄 쪽 \"n of 15\" · SI 는 SI PDF 의 쪽). txt 파일 이름의 p 는 본문 쪽, S 는 SI 쪽."
+}
