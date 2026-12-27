@@ -141,7 +141,6 @@ class Return(three.Return):
         need(abs(solid - end["solid_fraction"]) < 1e-4, "READING_DIFFERS", run, f"solid fraction from the volumes {solid:.5f}, the frame says {end['solid_fraction']:.5f}")
         need(abs(1.0 - p["beds"][rn.key(spec)]["solid_um"] / end["lid_height_um"] - end["porosity"]) < 1e-4, "SOLID_MISSING", run)
 
-
     def _pairs(self, run, got):
         """Pairs of AM grains: every one once, their numbers in order, distances that can be."""
         p, n_am = self.plan, self.plan["packs"][got["spec"]["pack"]]["n_am"]

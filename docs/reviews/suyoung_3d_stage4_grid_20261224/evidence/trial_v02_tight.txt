@@ -25,8 +25,8 @@ $ start 0.6    (s101_c8_xy made to break down)
 보기: watch -n 60 bash ~/suyoung3d_stage4_grid_20261224/s4_tool.sh status
 
 $ status    (after the first four)
-단계 ④ AM 하중 몫과 격자 · 12-27 01:53:47 · 개발 자료
-  카드 줄 1 · job 990001 도는 중 256s / 한도 24:00:00
+단계 ④ AM 하중 몫과 격자 · 12-27 02:26:10 · 개발 자료
+  카드 줄 1 · job 990001 도는 중 265s / 한도 24:00:00
   카드 줄 1 · 기다리는 잡 5 개 (앞 잡 다음)
 도는 것
   s202 · 8 칸 · x 로 반 칸 옮김 — 준비 중 (알갱이 놓기 · 셈 준비) · 이 런은 약 0.0 시간 더
@@ -44,7 +44,7 @@ $ status    (after the first four)
 지금까지 쓴 카드 시간 0.1 (끝난 것만) · 읽은 런 4 개 / 14
 
 $ status
-단계 ④ AM 하중 몫과 격자 · 12-27 02:01:57 · 개발 자료
+단계 ④ AM 하중 몫과 격자 · 12-27 02:34:24 · 개발 자료
   큐에 우리 잡 없음 (아래에 남은 것이 있으면 같은 start 줄)
 도는 것: 없음
 읽은 것 — 뚜껑이 멈춘 때 침대 안쪽에서 AM 이 지는 몫
@@ -79,13 +79,13 @@ $ status
 지금까지 쓴 카드 시간 0.2 (끝난 것만) · 읽은 런 13 개 / 14
 
 $ collect
-PACKED stage4_return.tgz · 파일 245 개 · 0.3 MB · sha256 0f24acb1e9b2dc91299207331c5d5a8dab3e4080250b27c0eb2afab755867b53 · 끝: 흔들림이 큼
+PACKED stage4_return.tgz · 파일 245 개 · 0.3 MB · sha256 5c9e657d12c3d60525efa3e727518caf76cd8326f2c453f6a6c96d03d75ce244 · 끝: 흔들림이 큼
 ✅ 가져올 묶음 하나: ~/suyoung3d_stage4_grid_20261224/stage4_return.tgz
 
 $ judge
 # 단계 ④ AM 하중 몫과 격자 — 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID / TINY_TRIAL tight · physics_result false · 묶음 sha256 0f24acb1e9b2dc91299207331c5d5a8dab3e4080250b27c0eb2afab755867b53
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID / TINY_TRIAL tight · physics_result false · 묶음 sha256 5c9e657d12c3d60525efa3e727518caf76cd8326f2c453f6a6c96d03d75ce244
 > 기준 = `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 그대로 · 정밀한 셈 · 고친 엔진 (배정밀도로 옮김)
 > 항복 (단계 ③) = 마찰 0.5 에서 0.6 GPa · 마찰 0 에서 0.7 GPa
 > 판 = 봉인한 단계 ③ · 둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)
