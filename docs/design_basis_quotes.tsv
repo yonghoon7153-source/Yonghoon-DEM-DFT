@@ -1,5 +1,5 @@
 # 근거 지도 (docs/design_basis.md) 의 숫자가 선 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (그대로) · 검사 = scripts/check_method_discipline.py 규칙 P
-# 논문 가지 판 fd7f11038
+# 논문 가지 판 0b3c306dd
 ai2011_rolling_resistance_contact_models_dem	114	준정적 계에서 *"non-stop oscillating torque"* · *"should be used with care"* · Δt 가 *"sufficiently small"* (p.279)
 alabdali2023_cgmd_wet_manufacturing_ssb_cathode	136	**0.005 S m⁻¹** (= **0.05 mS/cm**)
 alizadeh2018_dem_adhesion_calibration_segregation_heap	95	Γ_EP ≅ **2γ_PEG = 0.086 J m⁻²**
@@ -780,3 +780,8 @@ zunker2025_dem_large_deformation_compaction	151	*"After a relative density of 0.
 zunker2025_dem_large_deformation_compaction	289	**단분산 14 입자** / **삼분산 12 입자**
 zunker2025_dem_large_deformation_compaction	290	| 재료 | E/Y = **20**, ν = **0.3** (Part II 와 동일) |
 zunker2025_dem_large_deformation_compaction	295	단분산 σxx/E 0.337 ↔ 0.358 · σyy 0.399 ↔ 0.397 · σzz 0.464 ↔ 0.542
+liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	24	맨 LPSC 는 375 MPa 에서 10.9 %, 300 MPa 로 보간하면 11.9–12.3 % 다.
+liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	27	내부 마찰각 35.72 → 33.46° (벌크 마찰 계수 −8 %)
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	53	셀 크기를 바꾼 자료가 없다.
+zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	25	| 단단한 입자가 하중을 얼마나 지나 | **재지 않았다.**
+liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	122	| LPSC 기공 % `[판독]` | 17.91 | 16.94 | 15.51 | 12.94 | 12.20 | **10.95** |
