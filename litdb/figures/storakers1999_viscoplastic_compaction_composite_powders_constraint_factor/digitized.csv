@@ -1,0 +1,320 @@
+# Storakers, Fleck, McMeeking 1999 J. Mech. Phys. Solids 47, 785-815 판독 (Fig. 4-9 · PDF 안의 1비트 래스터 약 800 dpi · 축 상자 네 귀퉁이로 좌표 맞춤 · 선 두께의 가운데)
+# s1 = 재료 세기 (식 7 의 sigma1). 그림 축에는 sigma_0 로 적혀 있으나 식 11 의 접촉값 2^-(M+N) s1 이 아니라 재료 세기로 나눠야 식과 맞는다 (접촉값이면 M 또는 N = 0.1 에서 약 7 %, 0.3 에서 약 23 % 커진다)
+# y_eq = 식 값 [카드 산술]: Fig4 식 48 (full) · 50 (inf), Fig5 같은 식 (N), Fig6 · Fig7 식 28 의 방향 적분 (full) · 식 34 · 58 (inf), Fig8 · Fig9 식 28 의 항복면. D0 0.64 · Z0 7.3 · C 15.5 · c2 식 13
+# full = full theory, inf = infinitesimal theory, no new contacts. Fig5 · Fig7 의 inf 는 축 이름의 (D/Ddot)^N 이 아니라 (D0/Ddot)^N 을 곱한 값과 맞는다 (축 이름대로 셈한 값은 D 0.80 에서 N 0.1 은 약 2 %, N 0.3 은 약 7 % 크다)
+# 겹침 = 두 선이 선 두께 안에서 붙어 하나로 읽힌 자리 (y 는 붙은 덩어리의 가운데 · 오차 셈에서 뺌). 겹치지 않은 점의 읽기 - 식: Fig4 · Fig5 최대 0.003, Fig6 · Fig7 최대 0.009 (평균 0.002 아래)
+figure,series,quantity,x,x_unit,y,y_unit,y_eq,diff,note
+Fig4,M=0 full,P/s1,0.66,relative density D,0.1055,-,0.1055,-0.0000,겹침: M=0 inf
+Fig4,M=0 inf,P/s1,0.66,relative density D,0.1055,-,0.1044,+0.0011,겹침: M=0 full
+Fig4,M=0.1 full,P/s1,0.66,relative density D,0.0667,-,0.0668,-0.0001,겹침: M=0.1 inf
+Fig4,M=0.1 inf,P/s1,0.66,relative density D,0.0667,-,0.0661,+0.0006,겹침: M=0.1 full
+Fig4,M=0.3 full,P/s1,0.66,relative density D,0.0252,-,0.0259,-0.0007,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.66,relative density D,0.0252,-,0.0258,-0.0006,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.68,relative density D,0.2094,-,0.2133,-0.0039,겹침: M=0 inf · 두꺼운 덩어리
+Fig4,M=0 inf,P/s1,0.68,relative density D,0.2094,-,0.2088,+0.0006,겹침: M=0 full · 두꺼운 덩어리
+Fig4,M=0.1 full,P/s1,0.68,relative density D,0.1382,-,0.1395,-0.0013,겹침: M=0.1 inf
+Fig4,M=0.1 inf,P/s1,0.68,relative density D,0.1382,-,0.1369,+0.0013,겹침: M=0.1 full
+Fig4,M=0.3 full,P/s1,0.68,relative density D,0.0574,-,0.0580,-0.0006,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.68,relative density D,0.0574,-,0.0572,+0.0002,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.7012,relative density D,0.3258,-,0.3299,-0.0041,겹침: M=0 inf · 두꺼운 덩어리
+Fig4,M=0 inf,P/s1,0.7012,relative density D,0.3258,-,0.3194,+0.0064,겹침: M=0 full · 두꺼운 덩어리
+Fig4,M=0.1 full,P/s1,0.7012,relative density D,0.2173,-,0.2201,-0.0028,겹침: M=0.1 inf
+Fig4,M=0.1 inf,P/s1,0.7012,relative density D,0.2173,-,0.2140,+0.0033,겹침: M=0.1 full
+Fig4,M=0.3 full,P/s1,0.7012,relative density D,0.0947,-,0.0952,-0.0005,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.7012,relative density D,0.0947,-,0.0932,+0.0015,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.72,relative density D,0.4363,-,0.4353,+0.0010,
+Fig4,M=0 inf,P/s1,0.72,relative density D,0.4183,-,0.4176,+0.0007,
+Fig4,M=0.1 full,P/s1,0.72,relative density D,0.2884,-,0.2940,-0.0056,겹침: M=0.1 inf · 두꺼운 덩어리
+Fig4,M=0.1 inf,P/s1,0.72,relative density D,0.2884,-,0.2835,+0.0049,겹침: M=0.1 full · 두꺼운 덩어리
+Fig4,M=0.3 full,P/s1,0.72,relative density D,0.1296,-,0.1303,-0.0007,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.72,relative density D,0.1296,-,0.1269,+0.0027,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.74,relative density D,0.5500,-,0.5495,+0.0005,
+Fig4,M=0 inf,P/s1,0.74,relative density D,0.5223,-,0.5219,+0.0004,
+Fig4,M=0.1 full,P/s1,0.74,relative density D,0.3752,-,0.3749,+0.0003,
+Fig4,M=0.1 inf,P/s1,0.74,relative density D,0.3583,-,0.3583,+0.0000,
+Fig4,M=0.3 full,P/s1,0.74,relative density D,0.1668,-,0.1695,-0.0027,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.74,relative density D,0.1668,-,0.1640,+0.0028,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.7512,relative density D,0.6152,-,0.6142,+0.0010,
+Fig4,M=0.1 full,P/s1,0.7512,relative density D,0.4216,-,0.4210,+0.0006,
+Fig4,M=0.3 full,P/s1,0.7512,relative density D,0.1927,-,0.1922,+0.0005,
+Fig4,M=0.3 inf,P/s1,0.7512,relative density D,0.1927,-,0.1853,+0.0074,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.76,relative density D,0.6677,-,0.6656,+0.0021,
+Fig4,M=0 inf,P/s1,0.76,relative density D,0.6282,-,0.6263,+0.0019,
+Fig4,M=0.1 full,P/s1,0.76,relative density D,0.4589,-,0.4577,+0.0012,
+Fig4,M=0.1 inf,P/s1,0.76,relative density D,0.4343,-,0.4339,+0.0004,
+Fig4,M=0.3 full,P/s1,0.76,relative density D,0.2069,-,0.2103,-0.0034,겹침: M=0.3 inf
+Fig4,M=0.3 inf,P/s1,0.76,relative density D,0.2069,-,0.2022,+0.0047,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.77,relative density D,0.7270,-,0.7244,+0.0026,
+Fig4,M=0.1 full,P/s1,0.77,relative density D,0.5010,-,0.4999,+0.0011,
+Fig4,M=0.3 full,P/s1,0.77,relative density D,0.2318,-,0.2313,+0.0005,
+Fig4,M=0.3 inf,P/s1,0.77,relative density D,0.2318,-,0.2217,+0.0101,겹침: M=0.3 full
+Fig4,M=0 full,P/s1,0.78,relative density D,0.7865,-,0.7837,+0.0028,
+Fig4,M=0 inf,P/s1,0.78,relative density D,0.7335,-,0.7307,+0.0028,
+Fig4,M=0.1 full,P/s1,0.78,relative density D,0.5439,-,0.5425,+0.0014,
+Fig4,M=0.1 inf,P/s1,0.78,relative density D,0.5120,-,0.5101,+0.0019,
+Fig4,M=0.3 full,P/s1,0.78,relative density D,0.2528,-,0.2526,+0.0002,
+Fig4,M=0.3 inf,P/s1,0.78,relative density D,0.2415,-,0.2415,+0.0000,
+Fig4,M=0 full,P/s1,0.79,relative density D,0.8455,-,0.8434,+0.0021,
+Fig4,M=0.1 full,P/s1,0.79,relative density D,0.5871,-,0.5856,+0.0015,
+Fig4,M=0.3 full,P/s1,0.79,relative density D,0.2740,-,0.2742,-0.0002,
+Fig4,M=0 full,P/s1,0.795,relative density D,0.8748,-,0.8735,+0.0013,
+Fig4,M=0 inf,P/s1,0.795,relative density D,0.8102,-,0.8090,+0.0012,
+Fig4,M=0.1 full,P/s1,0.795,relative density D,0.6063,-,0.6073,-0.0010,
+Fig4,M=0.1 inf,P/s1,0.795,relative density D,0.5688,-,0.5677,+0.0011,
+Fig4,M=0.3 full,P/s1,0.795,relative density D,0.2848,-,0.2852,-0.0004,
+Fig4,M=0.3 inf,P/s1,0.795,relative density D,0.2718,-,0.2714,+0.0004,
+Fig4,M=0 full,P/s1,0.7985,relative density D,0.8954,-,0.8946,+0.0008,
+Fig4,M=0 inf,P/s1,0.7985,relative density D,0.8285,-,0.8273,+0.0012,
+Fig4,M=0.1 full,P/s1,0.7985,relative density D,0.6235,-,0.6225,+0.0010,
+Fig4,M=0.1 inf,P/s1,0.7985,relative density D,0.5815,-,0.5811,+0.0004,
+Fig4,M=0.3 full,P/s1,0.7985,relative density D,0.2921,-,0.2929,-0.0008,
+Fig4,M=0.3 inf,P/s1,0.7985,relative density D,0.2778,-,0.2785,-0.0007,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.1055,-0.0053,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N N · 두꺼운 덩어리
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.1044,-0.0042,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N  · 두꺼운 덩어리
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.1059,-0.0057,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N N=0 · 두꺼운 덩어리
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.1047,-0.0045,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N= · 두꺼운 덩어리
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.0958,+0.0044,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N= · 두꺼운 덩어리
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.66,relative density D,0.1002,-,0.0947,+0.0055,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N= · 두꺼운 덩어리
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.68,relative density D,0.2076,-,0.2133,-0.0057,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.68,relative density D,0.2076,-,0.2088,-0.0012,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.68,relative density D,0.2076,-,0.2068,+0.0008,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.68,relative density D,0.2076,-,0.2022,+0.0054,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · 두꺼운 덩어리
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.68,relative density D,0.1727,-,0.1747,-0.0020,겹침: (D/Ddot)^N N=0.3 inf
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.68,relative density D,0.1727,-,0.1707,+0.0020,겹침: (D/Ddot)^N N=0.3 full
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.7012,relative density D,0.3313,-,0.3299,+0.0014,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.7012,relative density D,0.3139,-,0.3194,-0.0055,겹침: (D/Ddot)^N N=0.1 full
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.7012,relative density D,0.3139,-,0.3132,+0.0007,겹침: (D/Ddot)^N N=0 inf
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.7012,relative density D,0.3139,-,0.3029,+0.0110,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.7012,relative density D,0.2534,-,0.2538,-0.0004,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.7012,relative density D,0.2534,-,0.2450,+0.0084,겹침: (D/Ddot)^N N=0.3 full
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.72,relative density D,0.4372,-,0.4353,+0.0019,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.72,relative density D,0.4096,-,0.4176,-0.0080,겹침: (D/Ddot)^N N=0.1 full
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.72,relative density D,0.4096,-,0.4078,+0.0018,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.72,relative density D,0.3215,-,0.3219,-0.0004,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.74,relative density D,0.5508,-,0.5495,+0.0013,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.74,relative density D,0.5168,-,0.5219,-0.0051,겹침: (D/Ddot)^N N=0.1 full · 두꺼운 덩어리
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.74,relative density D,0.5168,-,0.5092,+0.0076,겹침: (D/Ddot)^N N=0 inf · 두꺼운 덩어리
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.74,relative density D,0.4840,-,0.4830,+0.0010,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.74,relative density D,0.3939,-,0.3933,+0.0006,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.74,relative density D,0.3717,-,0.3719,-0.0002,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.7512,relative density D,0.6159,-,0.6142,+0.0017,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.7512,relative density D,0.5670,-,0.5663,+0.0007,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.7512,relative density D,0.4337,-,0.4330,+0.0007,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.76,relative density D,0.6689,-,0.6656,+0.0033,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.76,relative density D,0.6287,-,0.6263,+0.0024,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.76,relative density D,0.6126,-,0.6114,+0.0012,
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.76,relative density D,0.5753,-,0.5743,+0.0010,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.76,relative density D,0.4650,-,0.4640,+0.0010,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.76,relative density D,0.4343,-,0.4343,+0.0000,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.77,relative density D,0.7258,-,0.7244,+0.0014,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.77,relative density D,0.6797,-,0.6785,+0.0012,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.77,relative density D,0.6641,-,0.6628,+0.0013,
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.77,relative density D,0.6204,-,0.6197,+0.0007,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.77,relative density D,0.4989,-,0.4992,-0.0003,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.77,relative density D,0.4646,-,0.4649,-0.0003,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.78,relative density D,0.7846,-,0.7837,+0.0009,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.78,relative density D,0.7296,-,0.7307,-0.0011,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.78,relative density D,0.7151,-,0.7145,+0.0006,
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.78,relative density D,0.6639,-,0.6649,-0.0010,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.78,relative density D,0.4933,-,0.4951,-0.0018,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.79,relative density D,0.8445,-,0.8434,+0.0011,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.79,relative density D,0.7834,-,0.7829,+0.0005,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.79,relative density D,0.7665,-,0.7665,+0.0000,
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.79,relative density D,0.7103,-,0.7099,+0.0004,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.79,relative density D,0.5683,-,0.5694,-0.0011,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.79,relative density D,0.5238,-,0.5250,-0.0012,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.795,relative density D,0.8760,-,0.8735,+0.0025,
+Fig5,N=0 inf,P/s1 (D/Ddot)^N,0.795,relative density D,0.8092,-,0.8090,+0.0002,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.795,relative density D,0.7934,-,0.7925,+0.0009,
+Fig5,N=0.1 inf,P/s1 (D/Ddot)^N,0.795,relative density D,0.7325,-,0.7324,+0.0001,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.795,relative density D,0.5860,-,0.5870,-0.0010,
+Fig5,N=0.3 inf,P/s1 (D/Ddot)^N,0.795,relative density D,0.5387,-,0.5398,-0.0011,
+Fig5,N=0 full,P/s1 (D/Ddot)^N,0.7985,relative density D,0.8972,-,0.8946,+0.0026,
+Fig5,N=0.1 full,P/s1 (D/Ddot)^N,0.7985,relative density D,0.8123,-,0.8108,+0.0015,
+Fig5,N=0.3 full,P/s1 (D/Ddot)^N,0.7985,relative density D,0.5986,-,0.5993,-0.0007,
+Fig6,M=0 full,-S/s1,0.66,relative density D,0.1930,-,0.1907,+0.0023,겹침: -S/s1 M=0 inf
+Fig6,M=0 inf,-S/s1,0.66,relative density D,0.1930,-,0.1879,+0.0051,겹침: -S/s1 M=0 full
+Fig6,M=0.1 full,-S/s1,0.66,relative density D,0.1282,-,0.1249,+0.0033,겹침: -S/s1 M=0.1 inf
+Fig6,M=0.1 inf,-S/s1,0.66,relative density D,0.1282,-,0.1233,+0.0049,겹침: -S/s1 M=0.1 full
+Fig6,M=0 full,-T/s1,0.66,relative density D,0.0656,-,0.0644,+0.0012,겹침: -T/s1 M=0 inf
+Fig6,M=0 inf,-T/s1,0.66,relative density D,0.0656,-,0.0626,+0.0030,겹침: -T/s1 M=0 full
+Fig6,M=0.1 full,-T/s1,0.66,relative density D,0.0430,-,0.0408,+0.0022,겹침: -T/s1 M=0.1 inf
+Fig6,M=0.1 inf,-T/s1,0.66,relative density D,0.0430,-,0.0398,+0.0032,겹침: -T/s1 M=0.1 full
+Fig6,M=0 full,-S/s1,0.68,relative density D,0.3884,-,0.3868,+0.0016,겹침: -S/s1 M=0 inf
+Fig6,M=0 inf,-S/s1,0.68,relative density D,0.3884,-,0.3758,+0.0126,겹침: -S/s1 M=0 full
+Fig6,M=0.1 full,-S/s1,0.68,relative density D,0.2637,-,0.2618,+0.0019,겹침: -S/s1 M=0.1 inf
+Fig6,M=0.1 inf,-S/s1,0.68,relative density D,0.2637,-,0.2552,+0.0085,겹침: -S/s1 M=0.1 full
+Fig6,M=0 full,-T/s1,0.68,relative density D,0.1337,-,0.1321,+0.0016,겹침: -T/s1 M=0 inf
+Fig6,M=0 inf,-T/s1,0.68,relative density D,0.1337,-,0.1253,+0.0084,겹침: -T/s1 M=0 full
+Fig6,M=0.1 full,-T/s1,0.68,relative density D,0.0878,-,0.0867,+0.0011,겹침: -T/s1 M=0.1 inf
+Fig6,M=0.1 inf,-T/s1,0.68,relative density D,0.0878,-,0.0823,+0.0055,겹침: -T/s1 M=0.1 full
+Fig6,M=0 full,-S/s1,0.7012,relative density D,0.5913,-,0.6006,-0.0093,겹침: -S/s1 M=0 inf · 두꺼운 덩어리
+Fig6,M=0 inf,-S/s1,0.7012,relative density D,0.5913,-,0.5750,+0.0163,겹침: -S/s1 M=0 full · 두꺼운 덩어리
+Fig6,M=0.1 full,-S/s1,0.7012,relative density D,0.4095,-,0.4146,-0.0051,겹침: -S/s1 M=0.1 inf · 두꺼운 덩어리
+Fig6,M=0.1 inf,-S/s1,0.7012,relative density D,0.4095,-,0.3989,+0.0106,겹침: -S/s1 M=0.1 full · 두꺼운 덩어리
+Fig6,M=0 full,-T/s1,0.7012,relative density D,0.2012,-,0.2077,-0.0065,겹침: -T/s1 M=0 inf
+Fig6,M=0 inf,-T/s1,0.7012,relative density D,0.2012,-,0.1917,+0.0095,겹침: -T/s1 M=0 full
+Fig6,M=0.1 full,-T/s1,0.7012,relative density D,0.1360,-,0.1390,-0.0030,겹침: -T/s1 M=0.1 inf
+Fig6,M=0.1 inf,-T/s1,0.7012,relative density D,0.1360,-,0.1287,+0.0073,겹침: -T/s1 M=0.1 full
+Fig6,M=0 full,-S/s1,0.72,relative density D,0.7994,-,0.7953,+0.0041,
+Fig6,M=0 inf,-S/s1,0.72,relative density D,0.7557,-,0.7516,+0.0041,
+Fig6,M=0.1 full,-S/s1,0.72,relative density D,0.5588,-,0.5556,+0.0032,
+Fig6,M=0.1 inf,-S/s1,0.72,relative density D,0.5324,-,0.5285,+0.0039,
+Fig6,M=0 full,-T/s1,0.72,relative density D,0.2789,-,0.2778,+0.0011,
+Fig6,M=0 inf,-T/s1,0.72,relative density D,0.2520,-,0.2505,+0.0015,
+Fig6,M=0.1 full,-T/s1,0.72,relative density D,0.1894,-,0.1883,+0.0011,
+Fig6,M=0.1 inf,-T/s1,0.72,relative density D,0.1711,-,0.1705,+0.0006,
+Fig6,M=0 full,-S/s1,0.74,relative density D,1.0117,-,1.0075,+0.0042,
+Fig6,M=0 inf,-S/s1,0.74,relative density D,0.9427,-,0.9395,+0.0032,
+Fig6,M=0.1 full,-S/s1,0.74,relative density D,0.7125,-,0.7107,+0.0018,
+Fig6,M=0.1 inf,-S/s1,0.74,relative density D,0.6693,-,0.6680,+0.0013,
+Fig6,M=0 full,-T/s1,0.74,relative density D,0.3566,-,0.3557,+0.0009,
+Fig6,M=0 inf,-T/s1,0.74,relative density D,0.3135,-,0.3132,+0.0003,
+Fig6,M=0.1 full,-T/s1,0.74,relative density D,0.2445,-,0.2436,+0.0009,
+Fig6,M=0.1 inf,-T/s1,0.74,relative density D,0.2159,-,0.2155,+0.0004,
+Fig6,M=0 full,-S/s1,0.7512,relative density D,1.1338,-,1.1286,+0.0052,
+Fig6,M=0.1 full,-S/s1,0.7512,relative density D,0.8022,-,0.7997,+0.0025,
+Fig6,M=0 full,-T/s1,0.7512,relative density D,0.4017,-,0.4007,+0.0010,
+Fig6,M=0.1 full,-T/s1,0.7512,relative density D,0.2755,-,0.2758,-0.0003,
+Fig6,M=0 full,-S/s1,0.76,relative density D,1.2310,-,1.2249,+0.0061,
+Fig6,M=0 inf,-S/s1,0.76,relative density D,1.1318,-,1.1274,+0.0044,
+Fig6,M=0.1 full,-S/s1,0.76,relative density D,0.8725,-,0.8707,+0.0018,
+Fig6,M=0.1 inf,-S/s1,0.76,relative density D,0.8111,-,0.8089,+0.0022,
+Fig6,M=0 full,-T/s1,0.76,relative density D,0.4386,-,0.4369,+0.0017,
+Fig6,M=0 inf,-T/s1,0.76,relative density D,0.3760,-,0.3758,+0.0002,
+Fig6,M=0.1 full,-T/s1,0.76,relative density D,0.3027,-,0.3017,+0.0010,
+Fig6,M=0.1 inf,-T/s1,0.76,relative density D,0.2607,-,0.2609,-0.0002,
+Fig6,M=0 full,-S/s1,0.77,relative density D,1.3443,-,1.3356,+0.0087,
+Fig6,M=0.1 full,-S/s1,0.77,relative density D,0.9547,-,0.9526,+0.0021,
+Fig6,M=0 full,-T/s1,0.77,relative density D,0.4679,-,0.4787,-0.0108,두꺼운 덩어리
+Fig6,M=0.1 full,-T/s1,0.77,relative density D,0.3316,-,0.3317,-0.0001,
+Fig6,M=0 full,-S/s1,0.78,relative density D,1.4528,-,1.4476,+0.0052,
+Fig6,M=0 inf,-S/s1,0.78,relative density D,1.3203,-,1.3153,+0.0050,
+Fig6,M=0.1 full,-S/s1,0.78,relative density D,1.0368,-,1.0355,+0.0013,
+Fig6,M=0.1 inf,-S/s1,0.78,relative density D,0.9516,-,0.9510,+0.0006,
+Fig6,M=0 full,-T/s1,0.78,relative density D,0.5221,-,0.5213,+0.0008,
+Fig6,M=0 inf,-T/s1,0.78,relative density D,0.4391,-,0.4384,+0.0007,
+Fig6,M=0.1 full,-T/s1,0.78,relative density D,0.3615,-,0.3624,-0.0009,
+Fig6,M=0.1 inf,-T/s1,0.78,relative density D,0.3055,-,0.3068,-0.0013,
+Fig6,M=0 full,-S/s1,0.79,relative density D,1.5651,-,1.5609,+0.0042,
+Fig6,M=0.1 full,-S/s1,0.79,relative density D,1.1216,-,1.1196,+0.0020,
+Fig6,M=0 full,-T/s1,0.79,relative density D,0.5644,-,0.5647,-0.0003,
+Fig6,M=0.1 full,-T/s1,0.79,relative density D,0.3930,-,0.3938,-0.0008,
+Fig6,M=0 full,-S/s1,0.795,relative density D,1.6217,-,1.6180,+0.0037,
+Fig6,M=0 inf,-S/s1,0.795,relative density D,1.4595,-,1.4562,+0.0033,
+Fig6,M=0.1 full,-S/s1,0.795,relative density D,1.1632,-,1.1621,+0.0011,
+Fig6,M=0.1 inf,-S/s1,0.795,relative density D,1.0592,-,1.0583,+0.0009,
+Fig6,M=0 full,-T/s1,0.795,relative density D,0.5861,-,0.5867,-0.0006,
+Fig6,M=0 inf,-T/s1,0.795,relative density D,0.4864,-,0.4854,+0.0010,
+Fig6,M=0.1 full,-T/s1,0.795,relative density D,0.4104,-,0.4098,+0.0006,
+Fig6,M=0.1 inf,-T/s1,0.795,relative density D,0.3404,-,0.3414,-0.0010,
+Fig6,M=0 full,-S/s1,0.7985,relative density D,1.6605,-,1.6582,+0.0023,
+Fig6,M=0 inf,-S/s1,0.7985,relative density D,1.4914,-,1.4891,+0.0023,
+Fig6,M=0.1 full,-S/s1,0.7985,relative density D,1.1934,-,1.1920,+0.0014,
+Fig6,M=0.1 inf,-S/s1,0.7985,relative density D,1.0835,-,1.0834,+0.0001,
+Fig6,M=0 full,-T/s1,0.7985,relative density D,0.5996,-,0.6023,-0.0027,
+Fig6,M=0 inf,-T/s1,0.7985,relative density D,0.4962,-,0.4964,-0.0002,
+Fig6,M=0.1 full,-T/s1,0.7985,relative density D,0.4202,-,0.4210,-0.0008,
+Fig6,M=0.1 inf,-T/s1,0.7985,relative density D,0.3475,-,0.3495,-0.0020,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1907,+0.0010,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N N
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1879,+0.0038,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N 
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1979,-0.0062,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 inf · (D/Ddot)^N N=0
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1952,-0.0035,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1919,-0.0002,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.66,relative density D,0.1917,-,0.1896,+0.0021,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3798,-,0.3868,-0.0070,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3798,-,0.3758,+0.0040,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3798,-,0.3874,-0.0076,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 inf
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3798,-,0.3771,+0.0027,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3436,-,0.3501,-0.0065,겹침: (D/Ddot)^N N=0.3 inf
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.68,relative density D,0.3436,-,0.3418,+0.0018,겹침: (D/Ddot)^N N=0.3 full
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.5793,-,0.6006,-0.0213,겹침: (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.5793,-,0.5750,+0.0043,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0.1 full · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.5793,-,0.5885,-0.0092,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 inf · 두꺼운 덩어리
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.5793,-,0.5648,+0.0145,겹침: (D/Ddot)^N N=0 full · (D/Ddot)^N N=0 inf · (D/Ddot)^N N=0.1 full · 두꺼운 덩어리
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.4978,-,0.5088,-0.0110,겹침: (D/Ddot)^N N=0.3 inf · 두꺼운 덩어리
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.7012,relative density D,0.4978,-,0.4906,+0.0072,겹침: (D/Ddot)^N N=0.3 full · 두꺼운 덩어리
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.72,relative density D,0.7926,-,0.7953,-0.0027,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.72,relative density D,0.7581,-,0.7516,+0.0065,겹침: (D/Ddot)^N N=0.1 full · 두꺼운 덩어리
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.72,relative density D,0.7581,-,0.7683,-0.0102,겹침: (D/Ddot)^N N=0 inf · 두꺼운 덩어리
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.72,relative density D,0.7231,-,0.7284,-0.0053,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.72,relative density D,0.6410,-,0.6460,-0.0050,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.74,relative density D,1.0071,-,1.0075,-0.0004,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.74,relative density D,0.9607,-,0.9395,+0.0212,겹침: (D/Ddot)^N N=0.1 full
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.74,relative density D,0.9607,-,0.9619,-0.0012,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.74,relative density D,0.7865,-,0.7899,-0.0034,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.7512,relative density D,1.1324,-,1.1286,+0.0038,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.7512,relative density D,1.0436,-,1.0447,-0.0011,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.7512,relative density D,1.0719,-,1.0714,+0.0005,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.7512,relative density D,0.9961,-,0.9960,+0.0001,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.7512,relative density D,0.8688,-,0.8701,-0.0013,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.7512,relative density D,0.8134,-,0.8151,-0.0017,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.76,relative density D,1.2282,-,1.2249,+0.0033,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.76,relative density D,1.1332,-,1.1274,+0.0058,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.76,relative density D,1.1609,-,1.1581,+0.0028,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.76,relative density D,1.0732,-,1.0707,+0.0025,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.76,relative density D,0.9324,-,0.9329,-0.0005,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.76,relative density D,0.8685,-,0.8696,-0.0011,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.77,relative density D,1.3415,-,1.3356,+0.0059,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.77,relative density D,1.2261,-,1.2214,+0.0047,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.77,relative density D,1.2612,-,1.2574,+0.0038,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.77,relative density D,1.1583,-,1.1553,+0.0030,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.77,relative density D,1.0051,-,1.0042,+0.0009,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.77,relative density D,0.9542,-,0.9308,+0.0234,두꺼운 덩어리
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.78,relative density D,1.4514,-,1.4476,+0.0038,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.78,relative density D,1.3208,-,1.3153,+0.0055,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.78,relative density D,1.3626,-,1.3574,+0.0052,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.78,relative density D,1.2434,-,1.2396,+0.0038,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.78,relative density D,1.0755,-,1.0755,-0.0000,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.78,relative density D,0.9907,-,0.9913,-0.0006,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.79,relative density D,1.5607,-,1.5609,-0.0002,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.79,relative density D,1.4573,-,1.4581,-0.0008,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.79,relative density D,1.1464,-,1.1469,-0.0005,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.795,relative density D,1.6179,-,1.6180,-0.0001,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.795,relative density D,1.4557,-,1.4562,-0.0005,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.795,relative density D,1.5071,-,1.5088,-0.0017,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.795,relative density D,1.3686,-,1.3654,+0.0032,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.795,relative density D,1.1821,-,1.1826,-0.0005,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.795,relative density D,1.0793,-,1.0809,-0.0016,
+Fig7,N=0 full,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.6575,-,1.6582,-0.0007,
+Fig7,N=0 inf,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.4891,-,1.4891,-0.0000,
+Fig7,N=0.1 full,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.5428,-,1.5444,-0.0016,
+Fig7,N=0.1 inf,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.3958,-,1.3947,+0.0011,
+Fig7,N=0.3 full,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.2071,-,1.2076,-0.0005,
+Fig7,N=0.3 inf,-S/s1 (D/Ddot)^N,0.7985,relative density D,1.1003,-,1.1016,-0.0013,
+Fig8,M=0 full cohesion,max (S-T)/s1,-0.050,Sm/s1,0.3740,(S-T)/s1,0.3733,+0.0007,
+Fig8,M=0 full cohesion,min (S-T)/s1,0.050,Sm/s1,-0.3723,(S-T)/s1,-0.3733,+0.0010,
+Fig8,M=0 full cohesion,left corner Sm/s1,-0.0000,(S-T)/s1,-0.3229,Sm/s1,-0.3233,+0.0004,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0 full cohesion,right corner Sm/s1,0.0000,(S-T)/s1,0.3208,Sm/s1,0.3233,-0.0025,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0.1 full cohesion,max (S-T)/s1,-0.033,Sm/s1,0.2491,(S-T)/s1,0.2488,+0.0003,
+Fig8,M=0.1 full cohesion,min (S-T)/s1,0.033,Sm/s1,-0.2497,(S-T)/s1,-0.2488,-0.0009,
+Fig8,M=0.1 full cohesion,left corner Sm/s1,-0.0000,(S-T)/s1,-0.2156,Sm/s1,-0.2155,-0.0001,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0.1 full cohesion,right corner Sm/s1,0.0000,(S-T)/s1,0.2118,Sm/s1,0.2155,-0.0037,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0.3 full cohesion,max (S-T)/s1,-0.014,Sm/s1,0.1072,(S-T)/s1,0.1074,-0.0002,
+Fig8,M=0.3 full cohesion,min (S-T)/s1,0.014,Sm/s1,-0.1074,(S-T)/s1,-0.1074,+0.0000,
+Fig8,M=0.3 full cohesion,left corner Sm/s1,-0.0000,(S-T)/s1,-0.0934,Sm/s1,-0.0930,-0.0004,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0.3 full cohesion,right corner Sm/s1,0.0000,(S-T)/s1,0.0890,Sm/s1,0.0930,-0.0040,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig8,M=0 no cohesion,max (S-T)/s1,-0.183,Sm/s1,0.1865,(S-T)/s1,0.1866,-0.0001,
+Fig8,M=0 no cohesion,min (S-T)/s1,-0.141,Sm/s1,-0.1869,(S-T)/s1,-0.1866,-0.0003,
+Fig8,M=0.1 no cohesion,max (S-T)/s1,-0.124,Sm/s1,0.1252,(S-T)/s1,0.1244,+0.0008,
+Fig8,M=0.1 no cohesion,min (S-T)/s1,-0.095,Sm/s1,-0.1244,(S-T)/s1,-0.1244,+0.0000,
+Fig8,M=0.3 no cohesion,max (S-T)/s1,-0.058,Sm/s1,0.0533,(S-T)/s1,0.0537,-0.0004,
+Fig8,M=0.3 no cohesion,min (S-T)/s1,-0.035,Sm/s1,-0.0518,(S-T)/s1,-0.0537,+0.0019,
+Fig9,M=0 full cohesion,max (S-T)/s1,0.197,Sm/s1,0.4656,(S-T)/s1,0.4662,-0.0006,
+Fig9,M=0 full cohesion,min (S-T)/s1,-0.197,Sm/s1,-0.4659,(S-T)/s1,-0.4662,+0.0003,
+Fig9,M=0 full cohesion,left corner Sm/s1,-0.3850,(S-T)/s1,-0.3302,Sm/s1,-0.3317,+0.0015,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0 full cohesion,right corner Sm/s1,0.3850,(S-T)/s1,0.3300,Sm/s1,0.3317,-0.0017,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0.1 full cohesion,max (S-T)/s1,0.139,Sm/s1,0.3221,(S-T)/s1,0.3214,+0.0007,
+Fig9,M=0.1 full cohesion,min (S-T)/s1,-0.139,Sm/s1,-0.3220,(S-T)/s1,-0.3214,-0.0006,다른 선과 붙은 두꺼운 덩어리
+Fig9,M=0.1 full cohesion,left corner Sm/s1,-0.2698,(S-T)/s1,-0.2244,Sm/s1,-0.2259,+0.0015,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0.1 full cohesion,right corner Sm/s1,0.2698,(S-T)/s1,0.2241,Sm/s1,0.2259,-0.0018,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0.3 full cohesion,max (S-T)/s1,0.067,Sm/s1,0.1486,(S-T)/s1,0.1487,-0.0001,
+Fig9,M=0.3 full cohesion,min (S-T)/s1,-0.067,Sm/s1,-0.1485,(S-T)/s1,-0.1487,+0.0002,
+Fig9,M=0.3 full cohesion,left corner Sm/s1,-0.1284,(S-T)/s1,-0.1000,Sm/s1,-0.1021,+0.0021,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0.3 full cohesion,right corner Sm/s1,0.1284,(S-T)/s1,0.1004,Sm/s1,0.1021,-0.0017,가로 자리를 읽음 · Fig8 은 0 선 격자를 비켜 0.004 떨어진 줄에서 읽음
+Fig9,M=0 no cohesion,max (S-T)/s1,-0.059,Sm/s1,0.0395,(S-T)/s1,0.0406,-0.0011,
+Fig9,M=0 no cohesion,min (S-T)/s1,-0.264,Sm/s1,-0.4255,(S-T)/s1,-0.4256,+0.0001,
+Fig9,M=0.1 no cohesion,max (S-T)/s1,-0.044,Sm/s1,0.0204,(S-T)/s1,0.0258,-0.0054,다른 선과 붙은 두꺼운 덩어리
+Fig9,M=0.1 no cohesion,min (S-T)/s1,-0.182,Sm/s1,-0.2952,(S-T)/s1,-0.2956,+0.0004,
+Fig9,M=0.3 no cohesion,max (S-T)/s1,-0.018,Sm/s1,0.0193,(S-T)/s1,0.0101,+0.0092,다른 선과 붙은 두꺼운 덩어리
+Fig9,M=0.3 no cohesion,min (S-T)/s1,-0.084,Sm/s1,-0.1419,(S-T)/s1,-0.1386,-0.0033,다른 선과 붙은 두꺼운 덩어리
