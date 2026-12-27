@@ -1,0 +1,1954 @@
+figure,curve,condition,time_h,quantity,value,unit,mark
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,0.5,P,28.833,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,1.0,P,28.589,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,2.0,P,28.365,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,3.0,P,28.233,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,4.0,P,28.141,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,5.0,P,28.08,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,6.0,P,28.039,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,7.0,P,27.988,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,8.0,P,27.938,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,9.0,P,27.927,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,10.0,P,27.876,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,11.0,P,27.826,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,12.0,P,27.785,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,13.0,P,27.744,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,14.0,P,27.703,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,15.0,P,27.663,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,16.0,P,27.642,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,17.0,P,27.602,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,18.0,P,27.581,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,19.0,P,27.581,MPa,판독
+Fig. 1b,1b_LPSC,LPSCl 125 · 30 MPa · 열린 회로,20.0,P,27.581,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,0.5,P,28.019,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,1.0,P,27.581,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,2.0,P,27.134,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,3.0,P,26.767,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,4.0,P,26.503,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,5.0,P,26.299,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,6.0,P,26.147,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,7.0,P,25.994,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,8.0,P,25.862,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,9.0,P,25.74,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,10.0,P,25.618,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,11.0,P,25.526,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,12.0,P,25.414,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,13.0,P,25.323,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,14.0,P,25.262,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,15.0,P,25.129,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,16.0,P,25.078,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,17.0,P,24.987,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,18.0,P,24.916,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,19.0,P,24.824,MPa,판독
+Fig. 1b,1b_LSPS,LSPS 125 · 30 MPa · 열린 회로,20.0,P,24.783,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,0.5,P,28.115,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,1.0,P,27.575,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,2.0,P,27.107,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,3.0,P,26.783,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,4.0,P,26.519,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,5.0,P,26.291,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,6.0,P,26.134,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,7.0,P,25.978,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,8.0,P,25.834,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,9.0,P,25.726,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,10.0,P,25.618,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,11.0,P,25.486,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,12.0,P,25.378,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,13.0,P,25.186,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,14.0,P,25.126,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,15.0,P,25.042,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,16.0,P,24.826,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,17.0,P,24.694,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,18.0,P,24.562,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,19.0,P,24.406,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,20.0,P,24.274,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,21.0,P,24.154,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,22.0,P,24.022,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,23.0,P,23.878,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,24.0,P,23.77,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,25.0,P,23.661,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,26.0,P,23.553,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,27.0,P,23.457,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,28.0,P,23.361,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,29.0,P,23.241,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,30.0,P,23.169,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,31.0,P,23.085,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,32.0,P,23.037,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,33.0,P,22.977,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,34.0,P,22.953,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,35.0,P,22.929,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,36.0,P,22.893,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,37.0,P,22.857,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,38.0,P,22.833,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,39.0,P,22.809,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,40.0,P,22.785,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,41.0,P,22.761,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,42.0,P,22.725,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,43.0,P,22.713,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,44.0,P,22.713,MPa,판독
+Fig. 2a,2a_on,LSPS 125 · 30 · 10 h 뒤 0.5 mA/cm²,44.7,P,22.677,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,11.0,P,25.486,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,12.0,P,25.378,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,13.0,P,25.21,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,14.0,P,25.174,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,15.0,P,25.15,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,16.0,P,25.102,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,17.0,P,24.982,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,18.0,P,24.934,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,19.0,P,24.862,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,20.0,P,24.79,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,21.0,P,24.694,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,22.0,P,24.646,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,23.0,P,24.562,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,24.0,P,24.52,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,25.0,P,24.454,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,26.0,P,24.382,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,27.0,P,24.31,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,28.0,P,24.238,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,29.0,P,24.214,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,30.0,P,24.118,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,31.0,P,24.094,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,32.0,P,24.046,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,33.0,P,24.01,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,34.0,P,23.974,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,35.0,P,23.926,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,36.0,P,23.902,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,37.0,P,23.866,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,38.0,P,23.83,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,39.0,P,23.782,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,40.0,P,23.782,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,41.0,P,23.733,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,42.0,P,23.709,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,43.0,P,23.661,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,44.0,P,23.661,MPa,판독
+Fig. 2a,2a_ocv,LSPS 125 · 30 · 열린 회로,45.0,P,23.613,MPa,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,10.5,V,0.1337,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,11.5,V,0.0875,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,12.5,V,0.106,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,13.5,V,0.1172,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,14.5,V,0.1311,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,15.5,V,0.1298,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,16.5,V,0.0862,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,17.5,V,0.0862,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,18.5,V,0.1298,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,19.5,V,0.0941,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,20.5,V,0.0941,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,21.5,V,0.0968,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,22.5,V,0.1014,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,23.5,V,0.102,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,24.5,V,0.1073,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,25.5,V,0.1146,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,26.5,V,0.1199,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,27.5,V,0.1238,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,28.5,V,0.1397,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,29.5,V,0.1502,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,30.5,V,0.1648,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,31.5,V,0.18,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,32.5,V,0.2004,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,33.5,V,0.2222,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,34.5,V,0.2486,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,35.5,V,0.277,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,36.5,V,0.3404,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,37.5,V,0.3721,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,38.5,V,0.514,V,판독
+Fig. 2a,2a_V,LSPS 125 · 30 · 10 h 뒤 0.5,39.4,V,0.9261,V,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,0.5,P,28.183,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,1.0,P,27.559,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,2.0,P,27.162,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,3.0,P,26.841,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,4.0,P,26.508,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,5.0,P,26.259,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,6.0,P,26.093,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,7.0,P,25.914,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,8.0,P,25.724,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,9.0,P,25.665,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,10.0,P,25.523,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,11.0,P,25.285,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,12.0,P,25.036,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,13.0,P,24.941,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,14.0,P,24.822,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,15.0,P,24.703,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,16.0,P,24.525,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,17.0,P,24.347,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,18.0,P,24.204,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,19.0,P,24.086,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,20.0,P,23.99,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,21.0,P,23.895,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,22.0,P,23.729,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,23.0,P,23.634,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,24.0,P,23.539,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,25.0,P,23.432,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,26.0,P,23.373,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,27.0,P,23.325,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,28.0,P,23.254,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,29.0,P,23.159,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,30.0,P,23.1,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,31.0,P,23.017,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,32.0,P,22.969,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,33.0,P,22.898,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,34.0,P,22.85,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,35.0,P,22.827,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,36.0,P,22.85,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,37.0,P,22.827,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,38.0,P,22.755,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,39.0,P,22.708,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,40.0,P,22.66,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,41.0,P,22.589,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,42.0,P,22.589,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,43.0,P,22.613,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,44.0,P,22.494,MPa,판독
+Fig. 3a,3a_on,LSPS 125 · 30 · 3 h 켬/3 h 끔,44.7,P,22.494,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,11.0,P,25.499,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,12.0,P,25.439,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,13.0,P,25.318,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,14.0,P,25.238,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,15.0,P,25.143,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,16.0,P,25.083,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,17.0,P,24.976,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,18.0,P,24.929,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,19.0,P,24.834,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,20.0,P,24.786,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,21.0,P,24.679,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,22.0,P,24.632,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,23.0,P,24.561,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,24.0,P,24.501,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,25.0,P,24.43,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,26.0,P,24.359,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,27.0,P,24.299,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,28.0,P,24.216,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,29.0,P,24.192,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,30.0,P,24.097,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,31.0,P,24.074,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,32.0,P,24.026,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,33.0,P,23.99,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,34.0,P,23.979,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,35.0,P,23.907,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,36.0,P,23.884,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,37.0,P,23.848,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,38.0,P,23.812,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,39.0,P,23.765,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,40.0,P,23.753,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,41.0,P,23.717,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,42.0,P,23.694,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,43.0,P,23.646,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,44.0,P,23.646,MPa,판독
+Fig. 3a,3a_ocv,LSPS 125 · 30 · 열린 회로,44.7,P,23.622,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,0.5,P,4.655,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,1.0,P,4.563,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,2.0,P,4.486,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,3.0,P,4.458,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,4.0,P,4.458,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,5.0,P,4.444,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,6.0,P,4.458,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,7.0,P,4.415,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,8.0,P,4.401,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,9.0,P,4.387,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,10.0,P,4.394,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,11.0,P,4.401,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,12.0,P,4.444,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,13.0,P,4.444,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,14.0,P,4.437,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,15.0,P,4.43,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,16.0,P,4.43,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,17.0,P,4.437,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,18.0,P,4.472,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,19.0,P,4.465,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,20.0,P,4.472,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,21.0,P,4.458,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,22.0,P,4.458,MPa,판독
+Fig. 3b,3b_on,LSPS 125 · 5 · 3 h 켬/3 h 끔,23.0,P,4.465,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,0.5,P,4.838,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,1.0,P,4.739,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,2.0,P,4.62,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,3.0,P,4.57,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,4.0,P,4.525,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,5.0,P,4.5,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,6.0,P,4.458,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,7.0,P,4.43,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,8.0,P,4.408,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,9.0,P,4.394,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,10.0,P,4.394,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,11.0,P,4.38,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,12.0,P,4.38,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,13.0,P,4.331,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,14.0,P,4.317,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,15.0,P,4.317,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,16.0,P,4.306,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,17.0,P,4.31,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,18.0,P,4.31,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,19.0,P,4.324,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,20.0,P,4.331,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,21.0,P,4.338,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,22.0,P,4.327,MPa,판독
+Fig. 3b,3b_ocv,LSPS 125 · 5 · 열린 회로,23.0,P,4.32,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,0.5,P,28.492,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,1.0,P,28.175,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,2.0,P,27.873,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,3.0,P,27.519,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,4.0,P,27.338,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,5.0,P,27.285,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,6.0,P,27.187,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,7.0,P,27.104,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,8.0,P,27.066,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,9.0,P,27.066,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,10.0,P,27.036,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,11.0,P,27.021,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,12.0,P,27.029,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,13.0,P,26.976,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,14.0,P,26.983,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,15.0,P,27.006,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,16.0,P,26.976,MPa,판독
+Fig. 4a,4a_125,LPSCl 125 · 30 · 0.5,16.7,P,26.946,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,0.5,P,28.492,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,1.0,P,28.175,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,2.0,P,27.896,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,3.0,P,27.768,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,4.0,P,27.662,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,5.0,P,27.583,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,6.0,P,27.496,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,7.0,P,27.447,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,8.0,P,27.398,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,9.0,P,27.345,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,10.0,P,27.3,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,11.0,P,27.255,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,12.0,P,27.206,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,13.0,P,27.164,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,14.0,P,27.127,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,15.0,P,27.081,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,16.0,P,26.983,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,17.0,P,27.014,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,18.0,P,26.968,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,19.0,P,26.897,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,20.0,P,26.878,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,21.0,P,26.863,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,22.0,P,26.84,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,23.0,P,26.833,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,24.0,P,26.817,MPa,판독
+Fig. 4a,4a_250,LPSCl 250 · 30 · 0.5,25.0,P,26.802,MPa,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,0.5,V,0.0317,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,1.0,V,0.0322,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,1.5,V,0.0326,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,2.0,V,0.0333,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,2.5,V,0.0336,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,3.0,V,0.0336,V,판독
+Fig. 4a,4a_V125,LPSCl 125 · 30,3.5,V,0.0333,V,판독
+Fig. 4a,4a_V125b,LPSCl 125 · 30 (첫 계단 뒤),4.0,V,0.0071,V,판독
+Fig. 4a,4a_V125b,LPSCl 125 · 30 (첫 계단 뒤),4.5,V,0.0073,V,판독
+Fig. 4a,4a_V125b,LPSCl 125 · 30 (첫 계단 뒤),5.0,V,0.0073,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),5.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),6.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),6.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),7.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),7.5,V,0.0009,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),8.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),8.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),9.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),9.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),10.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),10.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),11.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),11.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),12.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),12.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),13.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),13.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),14.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),14.5,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),15.0,V,0.0003,V,판독
+Fig. 4a,4a_V125c,LPSCl 125 · 30 (둘째 계단 뒤),15.4,V,0.0003,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,0.5,V,0.0236,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,1.5,V,0.0243,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,2.5,V,0.0247,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,3.5,V,0.025,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,4.5,V,0.0254,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,5.5,V,0.0255,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,6.5,V,0.0257,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,7.5,V,0.0259,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,8.5,V,0.0261,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,9.5,V,0.0263,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,10.5,V,0.0266,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,11.5,V,0.0268,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,12.5,V,0.0271,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,13.5,V,0.0271,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,14.5,V,0.0271,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,15.5,V,0.0268,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,16.5,V,0.0269,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,17.5,V,0.0266,V,판독
+Fig. 4a,4a_V250,LPSCl 250 · 30,18.5,V,0.0267,V,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,0.5,P,14.1,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,1.0,P,13.903,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,2.0,P,13.651,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,3.0,P,13.513,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,4.0,P,13.411,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,5.0,P,13.315,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,6.0,P,13.273,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,7.0,P,13.183,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,8.0,P,13.105,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,9.0,P,13.051,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,10.0,P,13.027,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,11.0,P,13.009,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,12.0,P,12.991,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,13.0,P,12.979,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,14.0,P,12.979,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,15.0,P,12.973,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,16.0,P,12.967,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,17.0,P,12.955,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,18.0,P,12.943,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,19.0,P,12.931,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,20.0,P,12.925,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,21.0,P,12.925,MPa,판독
+Fig. 4b,4b_125,LPSCl 125 · 15 · 0.5,21.9,P,12.919,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,0.5,P,14.088,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,1.0,P,13.903,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,2.0,P,13.711,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,3.0,P,13.636,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,4.0,P,13.549,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,5.0,P,13.477,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,6.0,P,13.441,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,7.0,P,13.393,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,8.0,P,13.369,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,9.0,P,13.309,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,10.0,P,13.261,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,11.0,P,13.249,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,12.0,P,13.201,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,13.0,P,13.159,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,14.0,P,13.126,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,15.0,P,13.093,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,16.0,P,12.997,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,17.0,P,12.961,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,18.0,P,12.943,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,19.0,P,12.931,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,20.0,P,12.919,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,21.0,P,12.805,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,22.0,P,12.799,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,23.0,P,12.793,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,24.0,P,12.787,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,25.0,P,12.781,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,26.0,P,12.781,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,27.0,P,12.763,MPa,판독
+Fig. 4b,4b_250,LPSCl 250 · 15 · 0.5,28.0,P,12.754,MPa,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,0.5,V,0.042,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,1.0,V,0.0422,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,1.5,V,0.0421,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,2.0,V,0.042,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,2.5,V,0.0417,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,3.0,V,0.0416,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,3.5,V,0.0413,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,4.0,V,0.0418,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,4.5,V,0.0421,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,5.0,V,0.0427,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,5.5,V,0.0431,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,6.0,V,0.0434,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,6.5,V,0.0434,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,7.0,V,0.0434,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,7.5,V,0.0431,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,8.0,V,0.0424,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,8.5,V,0.0418,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,9.0,V,0.0415,V,판독
+Fig. 4b,4b_V125,LPSCl 125 · 15,9.4,V,0.041,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,0.5,V,0.029,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,1.5,V,0.0299,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,2.5,V,0.0301,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,3.5,V,0.0304,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,4.5,V,0.0304,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,5.5,V,0.0306,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,6.5,V,0.0308,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,7.5,V,0.0312,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,8.5,V,0.0314,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,9.5,V,0.03,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,10.5,V,0.028,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,11.5,V,0.0288,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,12.5,V,0.0297,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,13.5,V,0.0304,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,14.5,V,0.0308,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,15.5,V,0.0312,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,16.5,V,0.0315,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,17.5,V,0.0319,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,18.5,V,0.032,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,19.5,V,0.0322,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,20.5,V,0.033,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,21.5,V,0.0336,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,22.5,V,0.0355,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,23.5,V,0.043,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,24.5,V,0.0539,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,25.5,V,0.0654,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,26.5,V,0.0833,V,판독
+Fig. 4b,4b_V250,LPSCl 250 · 15,27.0,V,0.0937,V,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,0.5,P,27.46,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,1.0,P,27.3,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,2.0,P,26.76,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,3.0,P,26.46,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,4.0,P,26.2,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,5.0,P,26.01,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,6.0,P,25.79,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,7.0,P,25.66,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,8.0,P,25.51,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,9.0,P,25.38,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,10.0,P,25.28,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,11.0,P,25.18,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,12.0,P,25.1,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,13.0,P,24.98,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,14.0,P,24.88,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,15.0,P,24.81,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,16.0,P,24.74,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,17.0,P,24.67,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,18.0,P,24.62,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,19.0,P,24.54,MPa,판독
+Fig. S2,S2_LSPS625,LSPS 62.5 · 30 · 열린 회로,20.0,P,24.48,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,0.5,P,28.56,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,1.0,P,28.52,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,2.0,P,28.32,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,3.0,P,28.24,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,4.0,P,28.14,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,5.0,P,28.12,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,6.0,P,28.06,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,7.0,P,28.02,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,8.0,P,28.02,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,9.0,P,27.96,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,10.0,P,27.94,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,11.0,P,27.92,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,12.0,P,27.88,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,13.0,P,27.9,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,14.0,P,27.86,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,15.0,P,27.84,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,16.0,P,27.84,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,17.0,P,27.82,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,18.0,P,27.8,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,19.0,P,27.82,MPa,판독
+Fig. S2,S2_LPSC250,LPSCl 250 · 30 · 열린 회로,20.0,P,27.86,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,0.5,P,28.8,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,1.0,P,28.56,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,2.0,P,28.36,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,3.0,P,28.2,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,4.0,P,28.15,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,5.0,P,28.06,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,6.0,P,28.04,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,7.0,P,28.0,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,8.0,P,27.96,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,9.0,P,27.9,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,10.0,P,27.88,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,11.0,P,27.8,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,12.0,P,27.76,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,13.0,P,27.72,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,14.0,P,27.68,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,15.0,P,27.64,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,16.0,P,27.64,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,17.0,P,27.6,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,18.0,P,27.56,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,19.0,P,27.56,MPa,판독
+Fig. S2,S2_LPSC125,LPSCl 125 · 30 · 열린 회로,20.0,P,27.56,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,0.5,P,29.85,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,1.0,P,29.779,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,2.0,P,29.699,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,3.0,P,29.655,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,4.0,P,29.619,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,5.0,P,29.575,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,6.0,P,29.549,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,7.0,P,29.531,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,8.0,P,29.513,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,9.0,P,29.496,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,10.0,P,29.487,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,11.0,P,29.469,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,12.0,P,29.46,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,13.0,P,29.451,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,14.0,P,29.442,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,15.0,P,29.442,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,16.0,P,29.425,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,17.0,P,29.416,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,18.0,P,29.425,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,19.0,P,29.407,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,20.0,P,29.398,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,21.0,P,29.381,MPa,판독
+Fig. S3a,S3a_30_org,전지 재료 없음 · 30,22.0,P,29.407,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),0.5,P,29.062,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),1.0,P,28.867,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),2.0,P,28.717,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),3.0,P,28.611,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),4.0,P,28.522,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),5.0,P,28.451,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),6.0,P,28.425,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),7.0,P,28.398,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),8.0,P,28.363,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),9.0,P,28.345,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),10.0,P,28.31,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),11.0,P,28.292,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),12.0,P,28.274,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),13.0,P,28.257,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),14.0,P,28.239,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),15.0,P,28.212,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),16.0,P,28.204,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),17.0,P,28.186,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),18.0,P,28.177,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),19.0,P,28.168,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),20.0,P,28.168,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),21.0,P,28.168,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),22.0,P,28.15,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),23.0,P,28.124,MPa,판독
+Fig. S3a,S3a_30_125,LSPS 125 · 30 · Li 없음 (Cu),23.4,P,28.124,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),0.5,P,29.186,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),1.0,P,29.035,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),2.0,P,28.881,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),3.0,P,28.788,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),4.0,P,28.717,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),5.0,P,28.646,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),6.0,P,28.593,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),7.0,P,28.531,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),8.0,P,28.478,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),9.0,P,28.442,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),10.0,P,28.416,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),11.0,P,28.376,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),12.0,P,28.345,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),13.0,P,28.336,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),14.0,P,28.31,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),15.0,P,28.292,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),16.0,P,28.274,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),17.0,P,28.261,MPa,판독
+Fig. S3a,S3a_30_62,LSPS 62.5 · 30 · Li 없음 (Cu),18.0,P,28.239,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),0.5,P,29.619,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),1.0,P,29.465,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),2.0,P,29.301,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),3.0,P,29.212,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),4.0,P,29.142,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),5.0,P,29.106,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),6.0,P,29.053,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),7.0,P,29.027,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),8.0,P,29.009,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),9.0,P,28.982,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),10.0,P,28.965,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),11.0,P,28.938,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),12.0,P,28.912,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),13.0,P,28.894,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),14.0,P,28.876,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),15.0,P,28.858,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),16.0,P,28.841,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),17.0,P,28.841,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),18.0,P,28.832,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),19.0,P,28.823,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),20.0,P,28.814,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),21.0,P,28.805,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),22.0,P,28.788,MPa,판독
+Fig. S3b,S3b_30_125,LPSCl 125 · 30 · Li 없음 (Cu),23.0,P,28.779,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),0.5,P,29.549,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),1.0,P,29.42,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),2.0,P,29.345,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),3.0,P,29.257,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),4.0,P,29.212,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),5.0,P,29.155,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),6.0,P,29.124,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),7.0,P,29.106,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),8.0,P,29.08,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),9.0,P,29.053,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),10.0,P,29.027,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),11.0,P,29.018,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),12.0,P,29.0,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),13.0,P,28.982,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),14.0,P,28.973,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),15.0,P,28.947,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),16.0,P,28.973,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),17.0,P,28.982,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),18.0,P,28.982,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),19.0,P,28.96,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),20.0,P,28.947,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),21.0,P,28.929,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),22.0,P,28.92,MPa,판독
+Fig. S3b,S3b_30_250,LPSCl 250 · 30 · Li 없음 (Cu),22.5,P,28.903,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,0.5,P,14.85,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,1.0,P,14.806,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,2.0,P,14.762,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,3.0,P,14.736,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,4.0,P,14.727,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,5.0,P,14.718,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,6.0,P,14.709,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,7.0,P,14.683,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,8.0,P,14.692,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,9.0,P,14.674,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,10.0,P,14.674,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,11.0,P,14.674,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,12.0,P,14.665,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,13.0,P,14.656,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,14.0,P,14.648,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,15.0,P,14.648,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,16.0,P,14.639,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,17.0,P,14.639,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,18.0,P,14.639,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,19.0,P,14.639,MPa,판독
+Fig. S3a,S3a_15_org,전지 재료 없음 · 15,20.0,P,14.639,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),0.5,P,14.604,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),1.0,P,14.48,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),2.0,P,14.392,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),3.0,P,14.33,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),4.0,P,14.295,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),5.0,P,14.269,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),6.0,P,14.242,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),7.0,P,14.216,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),8.0,P,14.198,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),9.0,P,14.189,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),10.0,P,14.172,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),11.0,P,14.163,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),12.0,P,14.145,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),13.0,P,14.128,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),14.0,P,14.128,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),15.0,P,14.11,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),16.0,P,14.101,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),17.0,P,14.093,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),18.0,P,14.084,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),19.0,P,14.075,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),20.0,P,14.066,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),21.0,P,14.057,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),22.0,P,14.048,MPa,판독
+Fig. S3a,S3a_15_125,LSPS 125 · 15 · Li 없음 (Cu),23.0,P,14.048,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),1.0,P,14.529,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),2.0,P,14.427,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),3.0,P,14.383,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),4.0,P,14.352,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),5.0,P,14.322,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),6.0,P,14.304,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),7.0,P,14.295,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),8.0,P,14.278,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),9.0,P,14.26,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),10.0,P,14.247,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),11.0,P,14.233,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),12.0,P,14.225,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),13.0,P,14.225,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),14.0,P,14.207,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),15.0,P,14.198,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),16.0,P,14.189,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),17.0,P,14.198,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),18.0,P,14.189,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),19.0,P,14.181,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),20.0,P,14.181,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),21.0,P,14.172,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),22.0,P,14.163,MPa,판독
+Fig. S3a,S3a_15_62,LSPS 62.5 · 15 · Li 없음 (Cu),22.5,P,14.159,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),0.5,P,14.735,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),1.0,P,14.664,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),2.0,P,14.593,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),3.0,P,14.549,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),4.0,P,14.504,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),5.0,P,14.487,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),6.0,P,14.469,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),7.0,P,14.46,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),8.0,P,14.442,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),9.0,P,14.425,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),10.0,P,14.407,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),11.0,P,14.398,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),12.0,P,14.389,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),13.0,P,14.381,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),14.0,P,14.372,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),15.0,P,14.372,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),16.0,P,14.354,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),17.0,P,14.363,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),18.0,P,14.363,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),19.0,P,14.345,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),20.0,P,14.381,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),21.0,P,14.336,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),22.0,P,14.336,MPa,판독
+Fig. S3b,S3b_15_125,LPSCl 125 · 15 · Li 없음 (Cu),23.0,P,14.319,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),1.0,P,14.69,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),2.0,P,14.637,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),3.0,P,14.575,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),4.0,P,14.558,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),5.0,P,14.54,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),6.0,P,14.531,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),7.0,P,14.54,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),8.0,P,14.513,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),9.0,P,14.478,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),10.0,P,14.487,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),11.0,P,14.478,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),12.0,P,14.469,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),13.0,P,14.465,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),14.0,P,14.46,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),15.0,P,14.451,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),16.0,P,14.434,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),17.0,P,14.425,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),18.0,P,14.434,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),19.0,P,14.442,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),20.0,P,14.425,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),21.0,P,14.416,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),22.0,P,14.407,MPa,판독
+Fig. S3b,S3b_15_250,LPSCl 250 · 15 · Li 없음 (Cu),23.0,P,14.398,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,1.0,P,4.982,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,2.0,P,4.956,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,3.0,P,4.938,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,4.0,P,4.938,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,5.0,P,4.929,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,6.0,P,4.92,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,7.0,P,4.912,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,8.0,P,4.903,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,9.0,P,4.903,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,10.0,P,4.894,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,11.0,P,4.894,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,12.0,P,4.894,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,13.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,14.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,15.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,16.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,17.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,18.0,P,4.885,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,19.0,P,4.876,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,20.0,P,4.876,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,21.0,P,4.867,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,22.0,P,4.876,MPa,판독
+Fig. S3a,S3a_5_org,전지 재료 없음 · 5,23.0,P,4.867,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),1.0,P,4.85,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),2.0,P,4.796,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),3.0,P,4.77,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),4.0,P,4.752,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),5.0,P,4.735,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),6.0,P,4.726,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),7.0,P,4.699,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),8.0,P,4.69,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),9.0,P,4.681,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),10.0,P,4.664,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),11.0,P,4.655,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),12.0,P,4.646,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),13.0,P,4.637,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),14.0,P,4.628,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),15.0,P,4.628,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),16.0,P,4.619,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),17.0,P,4.619,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),18.0,P,4.611,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),19.0,P,4.611,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),20.0,P,4.611,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),21.0,P,4.611,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),22.0,P,4.602,MPa,판독
+Fig. S3a,S3a_5_125,LSPS 125 · 5 · Li 없음 (Cu),23.0,P,4.602,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),1.0,P,4.894,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),2.0,P,4.85,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),3.0,P,4.814,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),4.0,P,4.788,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),5.0,P,4.77,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),6.0,P,4.77,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),7.0,P,4.752,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),8.0,P,4.743,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),9.0,P,4.735,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),10.0,P,4.717,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),11.0,P,4.717,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),12.0,P,4.708,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),13.0,P,4.699,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),14.0,P,4.699,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),15.0,P,4.69,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),16.0,P,4.69,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),17.0,P,4.681,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),18.0,P,4.681,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),19.0,P,4.673,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),20.0,P,4.673,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),21.0,P,4.673,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),22.0,P,4.673,MPa,판독
+Fig. S3a,S3a_5_62,LSPS 62.5 · 5 · Li 없음 (Cu),23.0,P,4.664,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,1.0,P,4.987,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,2.0,P,4.951,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,3.0,P,4.942,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,4.0,P,4.942,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,5.0,P,4.942,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,6.0,P,4.933,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,7.0,P,4.907,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,8.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,9.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,10.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,11.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,12.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,13.0,P,4.889,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,14.0,P,4.889,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,15.0,P,4.88,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,16.0,P,4.88,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,17.0,P,4.88,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,18.0,P,4.88,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,19.0,P,4.871,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,20.0,P,4.871,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,21.0,P,4.871,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,22.0,P,4.871,MPa,판독
+Fig. S3b,S3b_5_org,전지 재료 없음 · 5,23.0,P,4.871,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),2.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),3.0,P,4.987,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),4.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),5.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),6.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),7.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),8.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),9.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),10.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),11.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),12.0,P,5.004,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),13.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),14.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),15.0,P,5.004,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),16.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),17.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),18.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),19.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),20.0,P,4.996,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),21.0,P,5.004,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),22.0,P,5.004,MPa,판독
+Fig. S3b,S3b_5_125,LPSCl 125 · 5 · Li 없음 (Cu),23.0,P,5.004,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),1.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),2.0,P,4.907,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),3.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),4.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),5.0,P,4.898,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),6.0,P,4.88,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),10.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),11.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),12.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),13.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),14.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),15.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),16.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),17.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),18.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),19.0,P,4.911,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),20.0,P,4.907,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),21.0,P,4.916,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),22.0,P,4.907,MPa,판독
+Fig. S3b,S3b_5_250,LPSCl 250 · 5 · Li 없음 (Cu),23.0,P,4.907,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,0.5,P,27.884,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,1.0,P,27.528,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,2.0,P,27.144,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,3.0,P,26.815,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,4.0,P,26.548,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,5.0,P,26.303,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,6.0,P,26.136,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,7.0,P,25.991,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,8.0,P,25.835,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,9.0,P,25.69,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,10.0,P,25.579,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,11.0,P,25.479,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,12.0,P,25.334,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,13.0,P,25.212,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,14.0,P,25.078,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,15.0,P,24.944,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,16.0,P,24.766,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,17.0,P,24.666,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,18.0,P,24.521,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,19.0,P,24.421,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,20.0,P,24.321,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,21.0,P,24.187,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,22.0,P,24.053,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,23.0,P,23.942,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,24.0,P,23.797,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,25.0,P,23.697,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,26.0,P,23.575,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,27.0,P,23.497,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,28.0,P,23.408,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,29.0,P,23.318,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,30.0,P,23.252,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,31.0,P,23.174,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,32.0,P,23.118,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,33.0,P,23.085,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,34.0,P,23.062,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,35.0,P,23.051,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,36.0,P,23.051,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,37.0,P,23.051,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,38.0,P,23.051,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,39.0,P,23.029,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,40.0,P,23.029,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,41.0,P,23.029,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,42.0,P,22.996,MPa,판독
+Fig. S6,S6_1,LSPS 125 · 30 · 되풀이 ①,43.0,P,22.962,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,12.0,P,25.367,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,13.0,P,25.223,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,14.0,P,25.145,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,15.0,P,25.067,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,16.0,P,24.922,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,17.0,P,24.788,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,18.0,P,24.677,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,19.0,P,24.577,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,20.0,P,24.454,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,21.0,P,24.343,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,22.0,P,24.254,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,23.0,P,24.143,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,24.0,P,24.042,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,25.0,P,23.92,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,26.0,P,23.808,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,27.0,P,23.708,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,28.0,P,23.619,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,29.0,P,23.552,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,30.0,P,23.497,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,31.0,P,23.474,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,32.0,P,23.441,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,33.0,P,23.408,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,34.0,P,23.396,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,35.0,P,23.363,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,36.0,P,23.341,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,37.0,P,23.318,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,38.0,P,23.285,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,39.0,P,23.252,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,40.0,P,23.241,MPa,판독
+Fig. S6,S6_2,LSPS 125 · 30 · 되풀이 ②,41.0,P,23.207,MPa,판독
+Fig. S6,S6_V1,LSPS ①,16.5,V,0.0801,V,판독
+Fig. S6,S6_V1,LSPS ①,17.5,V,0.0831,V,판독
+Fig. S6,S6_V1,LSPS ①,18.5,V,0.0991,V,판독
+Fig. S6,S6_V1,LSPS ①,19.5,V,0.0868,V,판독
+Fig. S6,S6_V1,LSPS ①,20.5,V,0.1003,V,판독
+Fig. S6,S6_V1,LSPS ①,21.5,V,0.0984,V,판독
+Fig. S6,S6_V1,LSPS ①,22.5,V,0.1082,V,판독
+Fig. S6,S6_V1,LSPS ①,23.5,V,0.0972,V,판독
+Fig. S6,S6_V1,LSPS ①,24.5,V,0.1131,V,판독
+Fig. S6,S6_V1,LSPS ①,25.5,V,0.134,V,판독
+Fig. S6,S6_V1,LSPS ①,26.5,V,0.1327,V,판독
+Fig. S6,S6_V1,LSPS ①,27.5,V,0.1407,V,판독
+Fig. S6,S6_V1,LSPS ①,28.5,V,0.1603,V,판독
+Fig. S6,S6_V1,LSPS ①,29.5,V,0.1683,V,판독
+Fig. S6,S6_V1,LSPS ①,30.5,V,0.1395,V,판독
+Fig. S6,S6_V1,LSPS ①,31.5,V,0.1456,V,판독
+Fig. S6,S6_V1,LSPS ①,32.5,V,0.1585,V,판독
+Fig. S6,S6_V1,LSPS ①,33.5,V,0.1805,V,판독
+Fig. S6,S6_V1,LSPS ①,34.5,V,0.2173,V,판독
+Fig. S6,S6_V1,LSPS ①,35.5,V,0.2656,V,판독
+Fig. S6,S6_V1,LSPS ①,36.5,V,0.371,V,판독
+Fig. S6,S6_V1,LSPS ①,37.5,V,0.6613,V,판독
+Fig. S6,S6_V1,LSPS ①,37.9,V,0.9486,V,판독
+Fig. S6,S6_V2,LSPS ②,16.5,V,0.0899,V,판독
+Fig. S6,S6_V2,LSPS ②,17.5,V,0.0911,V,판독
+Fig. S6,S6_V2,LSPS ②,18.5,V,0.1046,V,판독
+Fig. S6,S6_V2,LSPS ②,19.5,V,0.0868,V,판독
+Fig. S6,S6_V2,LSPS ②,20.5,V,0.1003,V,판독
+Fig. S6,S6_V2,LSPS ②,21.5,V,0.0984,V,판독
+Fig. S6,S6_V2,LSPS ②,22.5,V,0.1082,V,판독
+Fig. S6,S6_V2,LSPS ②,23.5,V,0.0972,V,판독
+Fig. S6,S6_V2,LSPS ②,24.5,V,0.1131,V,판독
+Fig. S6,S6_V2,LSPS ②,25.5,V,0.134,V,판독
+Fig. S6,S6_V2,LSPS ②,26.5,V,0.1327,V,판독
+Fig. S6,S6_V2,LSPS ②,27.5,V,0.1407,V,판독
+Fig. S6,S6_V2,LSPS ②,28.5,V,0.1603,V,판독
+Fig. S6,S6_V2,LSPS ②,29.5,V,0.1726,V,판독
+Fig. S6,S6_V2,LSPS ②,30.5,V,0.1983,V,판독
+Fig. S6,S6_V2,LSPS ②,31.5,V,0.2326,V,판독
+Fig. S6,S6_V2,LSPS ②,32.5,V,0.273,V,판독
+Fig. S6,S6_V2,LSPS ②,33.5,V,0.344,V,판독
+Fig. S6,S6_V2,LSPS ②,34.5,V,0.5278,V,판독
+Fig. S6,S6_V2,LSPS ②,34.9,V,0.9008,V,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,0.5,P,27.854,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,1.0,P,27.463,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,2.0,P,27.049,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,3.0,P,26.659,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,4.0,P,26.317,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,5.0,P,26.049,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,6.0,P,25.854,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,7.0,P,25.707,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,8.0,P,25.537,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,9.0,P,25.366,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,10.0,P,25.244,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,11.0,P,25.146,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,12.0,P,24.951,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,13.0,P,24.732,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,14.0,P,24.537,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,15.0,P,24.39,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,16.0,P,24.244,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,17.0,P,24.098,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,18.0,P,23.951,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,19.0,P,23.805,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,20.0,P,23.707,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,21.0,P,23.561,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,22.0,P,23.463,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,23.0,P,23.366,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,24.0,P,23.268,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,25.0,P,23.22,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,26.0,P,23.171,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,27.0,P,23.122,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,28.0,P,23.073,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,29.0,P,23.0,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,30.0,P,22.976,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,31.0,P,22.878,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,32.0,P,22.829,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,33.0,P,22.78,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,34.0,P,22.78,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,35.0,P,22.732,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,36.0,P,22.683,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,37.0,P,22.683,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,38.0,P,22.634,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,39.0,P,22.585,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,40.0,P,22.585,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,41.0,P,22.537,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,42.0,P,22.537,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,43.0,P,22.488,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,44.0,P,22.488,MPa,판독
+Fig. S12,S12_on,LSPS 62.5 · 30 · 10 h 뒤 0.5,44.7,P,22.488,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,12.0,P,25.024,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,13.0,P,25.0,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,14.0,P,24.902,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,15.0,P,24.854,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,16.0,P,24.78,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,17.0,P,24.707,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,18.0,P,24.634,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,19.0,P,24.573,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,20.0,P,24.512,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,21.0,P,24.415,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,22.0,P,24.366,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,23.0,P,24.317,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,24.0,P,24.244,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,25.0,P,24.195,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,26.0,P,24.11,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,27.0,P,24.049,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,28.0,P,23.976,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,29.0,P,23.927,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,30.0,P,23.902,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,31.0,P,23.829,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,32.0,P,23.805,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,33.0,P,23.756,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,34.0,P,23.707,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,35.0,P,23.659,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,36.0,P,23.634,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,37.0,P,23.561,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,38.0,P,23.512,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,39.0,P,23.463,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,40.0,P,23.427,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,41.0,P,23.366,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,42.0,P,23.317,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,43.0,P,23.28,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,44.0,P,23.22,MPa,판독
+Fig. S12,S12_ocv,LSPS 62.5 · 30 · 열린 회로,44.7,P,23.195,MPa,판독
+Fig. S12,S12_V,LSPS 62.5,11.5,V,0.1039,V,판독
+Fig. S12,S12_V,LSPS 62.5,12.5,V,0.1254,V,판독
+Fig. S12,S12_V,LSPS 62.5,13.5,V,0.112,V,판독
+Fig. S12,S12_V,LSPS 62.5,14.5,V,0.0905,V,판독
+Fig. S12,S12_V,LSPS 62.5,15.5,V,0.0905,V,판독
+Fig. S12,S12_V,LSPS 62.5,16.5,V,0.1173,V,판독
+Fig. S12,S12_V,LSPS 62.5,17.5,V,0.1173,V,판독
+Fig. S12,S12_V,LSPS 62.5,18.5,V,0.1254,V,판독
+Fig. S12,S12_V,LSPS 62.5,19.5,V,0.1254,V,판독
+Fig. S12,S12_V,LSPS 62.5,20.5,V,0.1012,V,판독
+Fig. S12,S12_V,LSPS 62.5,21.5,V,0.1039,V,판독
+Fig. S12,S12_V,LSPS 62.5,22.5,V,0.112,V,판독
+Fig. S12,S12_V,LSPS 62.5,23.5,V,0.12,V,판독
+Fig. S12,S12_V,LSPS 62.5,24.5,V,0.1294,V,판독
+Fig. S12,S12_V,LSPS 62.5,25.5,V,0.1468,V,판독
+Fig. S12,S12_V,LSPS 62.5,26.5,V,0.1629,V,판독
+Fig. S12,S12_V,LSPS 62.5,27.5,V,0.1844,V,판독
+Fig. S12,S12_V,LSPS 62.5,28.5,V,0.2166,V,판독
+Fig. S12,S12_V,LSPS 62.5,29.5,V,0.2434,V,판독
+Fig. S12,S12_V,LSPS 62.5,30.5,V,0.2984,V,판독
+Fig. S12,S12_V,LSPS 62.5,31.5,V,0.4218,V,판독
+Fig. S12,S12_V,LSPS 62.5,32.5,V,0.7585,V,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,0.5,P,4.591,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,1.0,P,4.56,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,2.0,P,4.497,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,3.0,P,4.513,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,4.0,P,4.497,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,5.0,P,4.466,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,6.0,P,4.451,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,7.0,P,4.42,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,8.0,P,4.42,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,9.0,P,4.404,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,10.0,P,4.404,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,11.0,P,4.435,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,12.0,P,4.451,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,13.0,P,4.466,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,14.0,P,4.482,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,15.0,P,4.482,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,16.0,P,4.466,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,17.0,P,4.466,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,18.0,P,4.466,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,19.0,P,4.451,MPa,판독
+Fig. S13a,S13a_on,LSPS 125 · 5 · 10 h 뒤 0.5,20.0,P,4.451,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,0.5,P,4.824,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,1.0,P,4.731,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,2.0,P,4.622,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,3.0,P,4.575,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,4.0,P,4.536,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,5.0,P,4.466,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,6.0,P,4.451,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,7.0,P,4.42,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,8.0,P,4.42,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,9.0,P,4.404,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,10.0,P,4.404,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,11.0,P,4.389,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,12.0,P,4.389,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,13.0,P,4.334,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,14.0,P,4.326,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,15.0,P,4.311,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,16.0,P,4.311,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,17.0,P,4.311,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,18.0,P,4.311,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,19.0,P,4.326,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,20.0,P,4.326,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,21.0,P,4.326,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,22.0,P,4.326,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,23.0,P,4.334,MPa,판독
+Fig. S13a,S13a_ocv,LSPS 125 · 5 · 열린 회로,23.4,P,4.358,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,0.5,P,4.575,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,1.0,P,4.543,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,2.0,P,4.496,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,3.0,P,4.48,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,4.0,P,4.512,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,5.0,P,4.496,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,6.0,P,4.48,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,7.0,P,4.48,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,8.0,P,4.465,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,9.0,P,4.449,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,10.0,P,4.449,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,11.0,P,4.433,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,12.0,P,4.417,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,13.0,P,4.402,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,14.0,P,4.386,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,15.0,P,4.386,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,16.0,P,4.386,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,17.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,18.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,19.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,20.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,21.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,22.0,P,4.354,MPa,판독
+Fig. S13b,S13b_on,LSPS 62.5 · 5 · 10 h 뒤 0.5,22.7,P,4.339,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,0.5,P,4.937,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,1.0,P,4.811,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,2.0,P,4.685,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,3.0,P,4.63,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,4.0,P,4.575,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,5.0,P,4.559,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,6.0,P,4.528,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,7.0,P,4.512,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,8.0,P,4.465,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,9.0,P,4.465,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,10.0,P,4.449,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,11.0,P,4.433,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,12.0,P,4.433,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,13.0,P,4.433,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,14.0,P,4.433,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,15.0,P,4.402,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,16.0,P,4.417,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,17.0,P,4.417,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,18.0,P,4.402,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,19.0,P,4.37,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,20.0,P,4.37,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,21.0,P,4.37,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,22.0,P,4.37,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,23.0,P,4.362,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,24.0,P,4.37,MPa,판독
+Fig. S13b,S13b_ocv,LSPS 62.5 · 5 · 열린 회로,25.0,P,4.37,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,0.5,P,28.337,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,1.0,P,28.054,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,2.0,P,27.661,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,3.0,P,27.339,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,4.0,P,27.278,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,5.0,P,27.157,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,6.0,P,27.117,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,7.0,P,27.016,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,8.0,P,27.006,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,9.0,P,26.956,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,10.0,P,26.935,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,11.0,P,26.935,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,12.0,P,26.845,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,13.0,P,26.855,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,14.0,P,26.815,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,15.0,P,26.815,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,16.0,P,26.804,MPa,판독
+Fig. S14a,S14a,LPSCl 62.5 · 30 · 0.5,16.6,P,26.754,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,0.5,P,14.16,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,1.0,P,14.002,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,2.0,P,13.824,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,3.0,P,13.726,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,4.0,P,13.71,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,5.0,P,13.629,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,6.0,P,13.629,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,7.0,P,13.564,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,8.0,P,13.564,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,9.0,P,13.54,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,10.0,P,13.515,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,11.0,P,13.507,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,12.0,P,13.458,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,13.0,P,13.467,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,14.0,P,13.434,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,15.0,P,13.434,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,16.0,P,13.402,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,17.0,P,13.385,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,18.0,P,13.385,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,19.0,P,13.369,MPa,판독
+Fig. S14b,S14b,LPSCl 62.5 · 15 · 0.5,19.9,P,13.369,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,0.5,P,28.702,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,1.0,P,28.544,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,2.0,P,28.281,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,3.0,P,28.175,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,4.0,P,28.105,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,5.0,P,27.982,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,6.0,P,27.965,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,7.0,P,27.912,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,8.0,P,27.86,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,9.0,P,27.842,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,10.0,P,27.772,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,11.0,P,27.684,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,12.0,P,27.544,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,13.0,P,27.456,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,14.0,P,27.456,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,15.0,P,27.421,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,16.0,P,27.386,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,17.0,P,27.386,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,18.0,P,27.333,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,19.0,P,27.316,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,20.0,P,27.316,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,21.0,P,27.298,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,22.0,P,27.228,MPa,판독
+Fig. S17a,S17a_125,LPSCl 125 · 30 · 10 h 뒤 0.5,22.9,P,27.281,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,0.5,P,28.851,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,1.0,P,28.649,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,2.0,P,28.43,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,3.0,P,28.263,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,4.0,P,28.175,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,5.0,P,28.088,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,6.0,P,28.026,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,7.0,P,27.982,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,8.0,P,27.93,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,9.0,P,27.912,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,10.0,P,27.842,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,11.0,P,27.807,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,12.0,P,27.772,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,13.0,P,27.728,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,14.0,P,27.684,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,15.0,P,27.658,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,16.0,P,27.596,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,17.0,P,27.596,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,18.0,P,27.526,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,19.0,P,27.509,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,20.0,P,27.491,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,21.0,P,27.456,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,22.0,P,27.421,MPa,판독
+Fig. S17a,S17a_250,LPSCl 250 · 30 · 10 h 뒤 0.5,22.9,P,27.421,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,1.0,P,14.028,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,2.0,P,13.895,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,3.0,P,13.825,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,4.0,P,13.755,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,5.0,P,13.713,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,6.0,P,13.671,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,7.0,P,13.657,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,8.0,P,13.615,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,9.0,P,13.587,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,10.0,P,13.573,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,11.0,P,13.545,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,12.0,P,13.49,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,13.0,P,13.434,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,14.0,P,13.35,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,15.0,P,13.35,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,16.0,P,13.336,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,17.0,P,13.266,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,18.0,P,13.238,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,19.0,P,13.182,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,20.0,P,13.154,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,21.0,P,13.154,MPa,판독
+Fig. S17d,S17d_125,LPSCl 125 · 15 · 10 h 뒤 0.5,21.5,P,13.133,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,1.0,P,14.056,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,2.0,P,13.965,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,3.0,P,13.923,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,4.0,P,13.867,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,5.0,P,13.839,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,6.0,P,13.797,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,7.0,P,13.783,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,8.0,P,13.762,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,9.0,P,13.748,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,10.0,P,13.727,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,11.0,P,13.699,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,12.0,P,13.664,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,13.0,P,13.636,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,14.0,P,13.615,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,15.0,P,13.594,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,16.0,P,13.58,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,17.0,P,13.559,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,18.0,P,13.545,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,19.0,P,13.531,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,20.0,P,13.531,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,21.0,P,13.51,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,22.0,P,13.49,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,23.0,P,13.545,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,24.0,P,13.538,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,25.0,P,13.462,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,26.0,P,13.448,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,27.0,P,13.434,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,28.0,P,13.434,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,29.0,P,13.42,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,30.0,P,13.42,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,31.0,P,13.392,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,32.0,P,13.385,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,33.0,P,13.378,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,34.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,35.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,36.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,37.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,38.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,39.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,40.0,P,13.378,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,41.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,42.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,43.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,44.0,P,13.364,MPa,판독
+Fig. S17d,S17d_250,LPSCl 250 · 15 · 10 h 뒤 0.5,45.0,P,13.364,MPa,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,10.5,V,0.0257,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,11.5,V,0.0262,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,12.5,V,0.0265,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,13.5,V,0.0265,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,14.5,V,0.0265,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,15.5,V,0.0265,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,16.5,V,0.0262,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,17.5,V,0.0261,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,18.5,V,0.0257,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,19.5,V,0.0265,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,20.5,V,0.0254,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,21.5,V,0.0257,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,22.5,V,0.0261,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,23.5,V,0.0287,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,24.5,V,0.03,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,25.5,V,0.0289,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,26.5,V,0.0288,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,27.5,V,0.0261,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,28.5,V,0.0283,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,29.5,V,0.0287,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,30.5,V,0.0261,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,31.5,V,0.0296,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,32.5,V,0.0305,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,33.5,V,0.0272,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,34.5,V,0.0282,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,35.5,V,0.0306,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,36.5,V,0.0348,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,37.5,V,0.0412,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,38.5,V,0.0502,V,판독
+Fig. S17d,S17d_V250,LPSCl 250 · 15,39.5,V,0.0612,V,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,0.5,P,13.854,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,1.0,P,13.707,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,2.0,P,13.528,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,3.0,P,13.407,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,4.0,P,13.325,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,5.0,P,13.26,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,6.0,P,13.179,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,7.0,P,13.13,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,8.0,P,13.081,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,9.0,P,13.033,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,10.0,P,13.0,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,11.0,P,12.984,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,12.0,P,12.976,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,13.0,P,12.967,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,14.0,P,12.959,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,15.0,P,12.951,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,16.0,P,12.935,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,17.0,P,12.951,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,18.0,P,12.935,MPa,판독
+Fig. S19a,S19a,LPSCl 125 · 15 · 되풀이,19.0,P,12.919,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,0.5,P,14.053,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,1.0,P,13.943,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,2.0,P,13.694,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,3.0,P,13.616,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,4.0,P,13.514,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,5.0,P,13.441,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,6.0,P,13.408,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,7.0,P,13.343,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,8.0,P,13.31,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,9.0,P,13.286,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,10.0,P,13.253,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,11.0,P,13.261,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,12.0,P,13.204,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,13.0,P,13.188,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,14.0,P,13.163,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,15.0,P,13.131,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,16.0,P,13.122,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,17.0,P,13.094,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,18.0,P,13.09,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,19.0,P,13.033,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,20.0,P,13.0,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,21.0,P,12.984,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,22.0,P,13.0,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,23.0,P,12.967,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,24.0,P,12.951,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,25.0,P,12.935,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,26.0,P,12.927,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,27.0,P,12.959,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,28.0,P,12.967,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,29.0,P,12.902,MPa,판독
+Fig. S19b,S19b,LPSCl 250 · 15 · 되풀이,29.9,P,12.922,MPa,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,1.5,V,0.028,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,2.5,V,0.0282,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,3.5,V,0.0288,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,4.5,V,0.0281,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,5.5,V,0.0281,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,6.5,V,0.0289,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,7.5,V,0.0286,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,8.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,9.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,10.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,11.5,V,0.0287,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,12.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,13.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,14.5,V,0.0287,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,15.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,16.5,V,0.0287,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,17.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,18.5,V,0.0284,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,19.5,V,0.028,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,20.5,V,0.0276,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,21.5,V,0.028,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,22.5,V,0.0276,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,23.5,V,0.0291,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,24.5,V,0.0298,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,25.5,V,0.0332,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,26.5,V,0.0418,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,27.5,V,0.069,V,판독
+Fig. S19b,S19b_V,LPSCl 250 · 15 · 되풀이,27.9,V,0.0936,V,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,1.0,P,14.061,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,2.0,P,13.939,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,3.0,P,13.842,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,4.0,P,13.777,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,5.0,P,13.745,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,6.0,P,13.696,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,7.0,P,13.648,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,8.0,P,13.648,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,9.0,P,13.615,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,10.0,P,13.583,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,11.0,P,13.551,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,12.0,P,13.494,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,13.0,P,13.478,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,14.0,P,13.405,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,15.0,P,13.389,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,16.0,P,13.34,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,17.0,P,13.308,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,18.0,P,13.291,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,19.0,P,13.275,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,20.0,P,13.243,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,21.0,P,13.243,MPa,판독
+Fig. S19c,S19c,LPSCl 125 · 15 · 10 h 뒤 · 되풀이,21.8,P,13.227,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,1.0,P,14.24,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,2.0,P,14.089,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,3.0,P,14.024,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,4.0,P,13.967,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,5.0,P,13.902,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,6.0,P,13.886,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,7.0,P,13.854,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,8.0,P,13.829,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,9.0,P,13.805,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,10.0,P,13.78,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,11.0,P,13.756,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,12.0,P,13.724,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,13.0,P,13.691,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,14.0,P,13.667,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,15.0,P,13.638,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,16.0,P,13.61,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,17.0,P,13.593,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,18.0,P,13.561,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,19.0,P,13.553,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,20.0,P,13.512,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,21.0,P,13.504,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,22.0,P,13.488,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,23.0,P,13.467,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,24.0,P,13.447,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,25.0,P,13.439,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,26.0,P,13.431,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,27.0,P,13.398,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,28.0,P,13.39,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,29.0,P,13.37,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,30.0,P,13.374,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,31.0,P,13.366,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,32.0,P,13.35,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,33.0,P,13.35,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,34.0,P,13.333,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,35.0,P,13.333,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,36.0,P,13.333,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,37.0,P,13.325,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,38.0,P,13.301,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,39.0,P,13.285,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,40.0,P,13.285,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,41.0,P,13.285,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,42.0,P,13.285,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,43.0,P,13.285,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,44.0,P,13.268,MPa,판독
+Fig. S19d,S19d,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,44.8,P,13.268,MPa,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,11.5,V,0.0273,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,12.5,V,0.0276,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,13.5,V,0.0273,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,14.5,V,0.0279,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,15.5,V,0.0278,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,16.5,V,0.0284,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,17.5,V,0.0282,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,18.5,V,0.0284,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,19.5,V,0.0283,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,20.5,V,0.0284,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,21.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,22.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,23.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,24.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,25.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,26.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,27.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,28.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,29.5,V,0.0281,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,30.5,V,0.0277,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,31.5,V,0.0277,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,32.5,V,0.0273,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,33.5,V,0.0273,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,34.5,V,0.0282,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,35.5,V,0.0288,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,36.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,37.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,38.5,V,0.029,V,판독
+Fig. S19d,S19d_V,LPSCl 250 · 15 · 10 h 뒤 · 되풀이,39.5,V,0.0385,V,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,0.5,P,4.782,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,1.0,P,4.722,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,1.5,P,4.661,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,2.0,P,4.646,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,2.5,P,4.615,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,3.0,P,4.615,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,3.5,P,4.6,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,4.0,P,4.6,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,4.5,P,4.6,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,5.0,P,4.585,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,5.5,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,6.0,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,6.5,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,7.0,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,7.5,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,8.0,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,8.5,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,9.0,P,4.57,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,9.5,P,4.554,MPa,판독
+Fig. S20a,S20a,LPSCl 125/250 (겹침) · 5 · 0.5,10.0,P,4.562,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,0.5,P,4.838,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,1.0,P,4.792,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,2.0,P,4.746,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,3.0,P,4.716,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,4.0,P,4.67,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,5.0,P,4.655,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,6.0,P,4.655,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,7.0,P,4.655,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,8.0,P,4.64,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,9.0,P,4.624,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,10.0,P,4.624,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,11.0,P,4.579,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,12.0,P,4.563,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,13.0,P,4.563,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,14.0,P,4.563,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,15.0,P,4.533,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,16.0,P,4.518,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,17.0,P,4.503,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,18.0,P,4.503,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,19.0,P,4.503,MPa,판독
+Fig. S20b,S20b_125,LPSCl 125 · 5 · 10 h 뒤 0.5,19.8,P,4.487,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,0.5,P,4.548,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,1.0,P,4.472,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,2.0,P,4.396,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,3.0,P,4.35,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,4.0,P,4.32,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,5.0,P,4.305,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,6.0,P,4.289,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,7.0,P,4.274,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,8.0,P,4.259,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,9.0,P,4.244,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,10.0,P,4.244,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,11.0,P,4.198,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,12.0,P,4.168,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,13.0,P,4.137,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,14.0,P,4.137,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,15.0,P,4.091,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,16.0,P,4.076,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,17.0,P,4.076,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,18.0,P,4.076,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,19.0,P,4.076,MPa,판독
+Fig. S20b,S20b_250,LPSCl 250 · 5 · 10 h 뒤 0.5,19.8,P,4.076,MPa,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,1.0,dPdt,-0.313,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,1.5,dPdt,-0.226,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,2.0,dPdt,-0.146,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,2.5,dPdt,-0.112,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,3.0,dPdt,-0.094,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,3.5,dPdt,-0.084,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,4.0,dPdt,-0.075,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,4.5,dPdt,-0.067,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,5.0,dPdt,-0.057,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,5.5,dPdt,-0.052,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,6.0,dPdt,-0.045,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,6.5,dPdt,-0.044,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,7.0,dPdt,-0.042,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,7.5,dPdt,-0.04,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,8.0,dPdt,-0.04,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,8.5,dPdt,-0.043,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,9.0,dPdt,-0.044,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,10.0,dPdt,-0.044,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,11.0,dPdt,-0.043,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,12.0,dPdt,-0.04,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,13.0,dPdt,-0.039,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,14.0,dPdt,-0.04,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,15.0,dPdt,-0.039,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,16.0,dPdt,-0.031,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,17.0,dPdt,-0.019,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,18.0,dPdt,-0.01,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,19.0,dPdt,-0.01,MPa/h,판독
+Fig. 1b,1b_d_LPSC,LPSCl 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,19.75,dPdt,-0.022,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,1.5,dPdt,-0.419,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,2.0,dPdt,-0.382,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,2.5,dPdt,-0.341,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,3.0,dPdt,-0.302,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,3.5,dPdt,-0.27,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,4.0,dPdt,-0.24,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,4.5,dPdt,-0.216,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,5.0,dPdt,-0.191,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,5.5,dPdt,-0.173,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,6.0,dPdt,-0.156,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,6.5,dPdt,-0.144,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,7.0,dPdt,-0.134,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,7.5,dPdt,-0.127,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,8.0,dPdt,-0.12,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,8.5,dPdt,-0.116,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,9.0,dPdt,-0.11,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,10.0,dPdt,-0.104,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,11.0,dPdt,-0.1,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,12.0,dPdt,-0.097,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,13.0,dPdt,-0.092,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,14.0,dPdt,-0.091,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,15.0,dPdt,-0.086,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,16.0,dPdt,-0.081,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,17.0,dPdt,-0.079,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,18.0,dPdt,-0.074,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,19.0,dPdt,-0.073,MPa/h,판독
+Fig. 1b,1b_d_LSPS,LSPS 125 · 30 · 열린 회로 · 저자의 다항식 맞춤선,19.75,dPdt,-0.07,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,2.5,dPdt,-0.336,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,3.0,dPdt,-0.303,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,3.5,dPdt,-0.268,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,4.0,dPdt,-0.235,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,4.5,dPdt,-0.209,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,5.0,dPdt,-0.188,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,5.5,dPdt,-0.17,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,6.0,dPdt,-0.158,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,6.5,dPdt,-0.148,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,7.0,dPdt,-0.14,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,7.5,dPdt,-0.135,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,8.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,8.5,dPdt,-0.13,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,9.0,dPdt,-0.126,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,10.0,dPdt,-0.126,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,11.0,dPdt,-0.126,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,12.0,dPdt,-0.129,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,13.0,dPdt,-0.13,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,14.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,15.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,16.0,dPdt,-0.132,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,17.0,dPdt,-0.132,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,18.0,dPdt,-0.132,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,19.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,20.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,21.0,dPdt,-0.131,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,22.0,dPdt,-0.129,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,23.0,dPdt,-0.124,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,24.0,dPdt,-0.122,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,25.0,dPdt,-0.116,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,26.0,dPdt,-0.11,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,27.0,dPdt,-0.102,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,28.0,dPdt,-0.094,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,29.0,dPdt,-0.082,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,30.0,dPdt,-0.074,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,31.0,dPdt,-0.063,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,32.0,dPdt,-0.053,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,33.0,dPdt,-0.044,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,34.0,dPdt,-0.038,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,35.0,dPdt,-0.034,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,36.0,dPdt,-0.03,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,37.0,dPdt,-0.028,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,38.0,dPdt,-0.027,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,39.0,dPdt,-0.026,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,40.0,dPdt,-0.022,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,41.0,dPdt,-0.019,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,42.0,dPdt,-0.016,MPa/h,판독
+Fig. 2a,2a_d_on,LSPS 125 · 30 · 전류 · 저자의 다항식 맞춤선,43.0,dPdt,-0.015,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,1.5,dPdt,-0.365,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,2.0,dPdt,-0.335,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,2.5,dPdt,-0.288,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,3.0,dPdt,-0.233,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,3.5,dPdt,-0.174,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,4.0,dPdt,-0.123,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,4.5,dPdt,-0.087,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,5.0,dPdt,-0.062,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,5.5,dPdt,-0.052,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,6.0,dPdt,-0.051,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,6.5,dPdt,-0.052,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,7.0,dPdt,-0.058,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,7.5,dPdt,-0.057,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,8.0,dPdt,-0.055,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,8.5,dPdt,-0.04,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,9.0,dPdt,-0.031,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,10.0,dPdt,-0.008,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,11.0,dPdt,-0.003,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,12.0,dPdt,-0.014,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,13.0,dPdt,-0.03,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,14.0,dPdt,-0.02,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,15.0,dPdt,0.006,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,16.0,dPdt,0.003,MPa/h,판독
+Fig. 4a,4a_d_125,LPSCl 125 · 30 · 저자의 다항식 맞춤선,16.5,dPdt,-0.02,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,1.0,dPdt,-0.357,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,1.5,dPdt,-0.267,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,2.0,dPdt,-0.169,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,2.5,dPdt,-0.144,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,3.0,dPdt,-0.117,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,3.5,dPdt,-0.097,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,4.0,dPdt,-0.092,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,4.5,dPdt,-0.083,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,5.0,dPdt,-0.079,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,5.5,dPdt,-0.07,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,6.0,dPdt,-0.067,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,6.5,dPdt,-0.06,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,7.0,dPdt,-0.054,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,7.5,dPdt,-0.053,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,8.0,dPdt,-0.048,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,8.5,dPdt,-0.047,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,9.0,dPdt,-0.043,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,10.0,dPdt,-0.042,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,11.0,dPdt,-0.042,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,12.0,dPdt,-0.042,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,13.0,dPdt,-0.041,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,14.0,dPdt,-0.041,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,15.0,dPdt,-0.04,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,16.0,dPdt,-0.04,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,17.0,dPdt,-0.042,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,18.0,dPdt,-0.042,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,19.0,dPdt,-0.04,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,20.0,dPdt,-0.033,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,21.0,dPdt,-0.022,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,22.0,dPdt,-0.01,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,23.0,dPdt,-0.005,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,24.0,dPdt,-0.014,MPa/h,판독
+Fig. 4a,4a_d_250,LPSCl 250 · 30 · 저자의 다항식 맞춤선,24.6,dPdt,-0.021,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,1.5,dPdt,-0.236,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,2.0,dPdt,-0.165,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,2.5,dPdt,-0.126,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,3.0,dPdt,-0.103,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,3.5,dPdt,-0.089,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,4.0,dPdt,-0.084,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,4.5,dPdt,-0.08,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,5.0,dPdt,-0.079,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,5.5,dPdt,-0.078,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,6.0,dPdt,-0.078,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,6.5,dPdt,-0.074,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,7.0,dPdt,-0.071,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,7.5,dPdt,-0.067,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,8.0,dPdt,-0.059,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,8.5,dPdt,-0.052,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,9.0,dPdt,-0.044,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,10.0,dPdt,-0.026,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,11.0,dPdt,-0.015,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,12.0,dPdt,-0.007,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,13.0,dPdt,-0.003,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,14.0,dPdt,-0.004,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,15.0,dPdt,-0.009,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,16.0,dPdt,-0.013,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,17.0,dPdt,-0.012,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,18.0,dPdt,-0.008,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,19.0,dPdt,-0.004,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,20.0,dPdt,-0.004,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,21.0,dPdt,-0.004,MPa/h,판독
+Fig. 4b,4b_d_125,LPSCl 125 · 15 · 저자의 다항식 맞춤선,22.0,dPdt,0.017,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,1.0,dPdt,-0.27,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,1.5,dPdt,-0.194,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,2.0,dPdt,-0.136,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,2.5,dPdt,-0.102,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,3.0,dPdt,-0.08,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,3.5,dPdt,-0.077,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,4.0,dPdt,-0.073,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,4.5,dPdt,-0.065,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,5.0,dPdt,-0.061,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,5.5,dPdt,-0.053,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,6.0,dPdt,-0.051,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,6.5,dPdt,-0.046,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,7.0,dPdt,-0.04,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,7.5,dPdt,-0.038,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,8.0,dPdt,-0.036,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,8.5,dPdt,-0.036,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,9.0,dPdt,-0.034,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,10.0,dPdt,-0.038,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,11.0,dPdt,-0.04,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,12.0,dPdt,-0.044,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,13.0,dPdt,-0.045,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,14.0,dPdt,-0.042,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,15.0,dPdt,-0.04,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,16.0,dPdt,-0.041,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,17.0,dPdt,-0.043,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,18.0,dPdt,-0.04,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,19.0,dPdt,-0.042,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,20.0,dPdt,-0.042,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,21.0,dPdt,-0.036,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,22.0,dPdt,-0.021,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,23.0,dPdt,-0.014,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,24.0,dPdt,-0.003,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,25.0,dPdt,0.002,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,26.0,dPdt,-0.009,MPa/h,판독
+Fig. 4b,4b_d_250,LPSCl 250 · 15 · 저자의 다항식 맞춤선,26.8,dPdt,-0.017,MPa/h,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,0.0,R,44.4,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,3.0,R,44.7,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,6.0,R,46.8,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,9.0,R,46.1,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,12.0,R,46.8,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,15.0,R,51.0,Ω·cm²,판독
+Fig. 1c,1c_LPSC,LPSCl 125 · 30 · 열린 회로,18.0,R,51.6,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,3.0,R,89.1,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,6.0,R,109.2,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,9.0,R,119.6,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,12.0,R,130.7,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,15.0,R,142.1,Ω·cm²,판독
+Fig. 1c,1c_LSPS,LSPS 125 · 30 · 열린 회로,18.0,R,148.7,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,3.0,R,57.2,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,6.0,R,57.9,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,9.0,R,57.9,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,12.0,R,55.8,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,15.0,R,58.6,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,18.0,R,59.7,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,21.0,R,62.4,Ω·cm²,판독
+Fig. S18d,S18d_250,LPSCl 250 · 15,24.0,R,95.4,Ω·cm²,판독
+Fig. S18d,S18d_125,LPSCl 125 · 15,3.0,R,81.5,Ω·cm²,판독
+Fig. S18d,S18d_125,LPSCl 125 · 15,6.0,R,85.7,Ω·cm²,판독
+Fig. S18d,S18d_125,LPSCl 125 · 15,9.0,R,80.8,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,3.0,R,46.7,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,6.0,R,47.8,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,9.0,R,48.1,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,12.0,R,48.1,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,15.0,R,48.5,Ω·cm²,판독
+Fig. S18c,S18c_250,LPSCl 250 · 30,18.0,R,47.4,Ω·cm²,판독
+Fig. S18c,S18c_125,LPSCl 125 · 30,3.0,R,65.2,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,13.0,R,184.1,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,16.0,R,208.1,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,19.0,R,229.0,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,22.0,R,250.0,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,25.0,R,291.9,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,28.0,R,354.8,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,31.0,R,435.6,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,34.0,R,570.4,Ω·cm²,판독
+Fig. 2b,2b_on,LSPS 125 · 30 · 10 h 뒤 0.5,37.0,R,800.9,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,16.0,R,145.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,19.0,R,154.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,22.0,R,157.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,25.0,R,163.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,28.0,R,166.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,31.0,R,169.2,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,34.0,R,175.1,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,37.0,R,175.1,Ω·cm²,판독
+Fig. 2b,2b_ocv,LSPS 125 · 30 · 열린 회로,40.0,R,175.1,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,12.0,R,147.3,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,15.0,R,152.6,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,18.0,R,168.7,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,21.0,R,182.1,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,24.0,R,214.2,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,27.0,R,249.0,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,30.0,R,321.3,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,33.0,R,377.5,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,36.0,R,476.6,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,39.0,R,527.4,Ω·cm²,판독
+Fig. 3c,3c_on,LSPS 125 · 30 · 3 h 켬/끔,42.0,R,674.7,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,6.0,R,414.3,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,9.0,R,517.9,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,12.0,R,536.5,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,15.0,R,677.3,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,18.0,R,693.2,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,21.0,R,807.4,Ω·cm²,판독
+Fig. 3d,3d_on,LSPS 125 · 5 · 3 h 켬/끔,24.0,R,812.7,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,6.0,R,358.6,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,9.0,R,419.7,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,12.0,R,470.1,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,15.0,R,504.6,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,18.0,R,531.2,Ω·cm²,판독
+Fig. 3d,3d_ocv,LSPS 125 · 5 · 열린 회로,21.0,R,547.1,Ω·cm²,판독
+Fig. S14a,단락,LPSCl 62.5 · 30,2.82,첫 전압 떨어짐,2.57,h (전류를 켠 뒤),판독
+Fig. 4a,단락,LPSCl 125 · 30,3.65,첫 전압 떨어짐,3.37,h (전류를 켠 뒤),판독
+Fig. S17a,단락,LPSCl 125 · 30 · 10 h 쉼,12.05,첫 전압 떨어짐,1.95,h (전류를 켠 뒤),판독
+Fig. 4a,단락,LPSCl 250 · 30,18.78,첫 전압 떨어짐,18.5,h (전류를 켠 뒤),판독
+Fig. S17a,단락,LPSCl 250 · 30 · 10 h 쉼,20.85,첫 전압 떨어짐,10.75,h (전류를 켠 뒤),판독
+Fig. S14b,단락,LPSCl 62.5 · 15,1.89,첫 전압 떨어짐,1.62,h (전류를 켠 뒤),판독
+Fig. 4b,단락,LPSCl 125 · 15,9.58,첫 전압 떨어짐,9.3,h (전류를 켠 뒤),판독
+Fig. S19a,단락,LPSCl 125 · 15,10.46,첫 전압 떨어짐,10.18,h (전류를 켠 뒤),판독
+Fig. S17d,단락,LPSCl 125 · 15 · 10 h 쉼,19.58,첫 전압 떨어짐,9.56,h (전류를 켠 뒤),판독
+Fig. S19c,단락,LPSCl 125 · 15 · 10 h 쉼,19.15,첫 전압 떨어짐,9.12,h (전류를 켠 뒤),판독
+Fig. 4b,단락,LPSCl 250 · 15,27.17,첫 전압 떨어짐,26.89,h (전류를 켠 뒤),판독
+Fig. S19b,단락,LPSCl 250 · 15,28.1,첫 전압 떨어짐,27.82,h (전류를 켠 뒤),판독
+Fig. S17d,단락,LPSCl 250 · 15 · 10 h 쉼,39.95,첫 전압 떨어짐,29.93,h (전류를 켠 뒤),판독
+Fig. S19d,단락,LPSCl 250 · 15 · 10 h 쉼,39.9,첫 전압 떨어짐,29.87,h (전류를 켠 뒤),판독
+Fig. S20a,단락,LPSCl 125 · 5,1.66,첫 전압 떨어짐,1.39,h (전류를 켠 뒤),판독
+Fig. S20a,단락,LPSCl 250 · 5,2.61,첫 전압 떨어짐,2.34,h (전류를 켠 뒤),판독
+Fig. S20b,단락,LPSCl 125 · 5 · 10 h 쉼,10.82,첫 전압 떨어짐,0.75,h (전류를 켠 뒤),판독
+Fig. S20b,단락,LPSCl 250 · 5 · 10 h 쉼,10.37,첫 전압 떨어짐,0.3,h (전류를 켠 뒤),판독
