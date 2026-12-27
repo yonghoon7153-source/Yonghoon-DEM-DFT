@@ -1,0 +1,1190 @@
+{
+ "slug": "diallo2024_lps_pellet_density_li_filament_percolating_pores",
+ "dpi": 300,
+ "maxpx": 3200,
+ "generated": "2026-12-27",
+ "sources": [
+  "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+  "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문은 인쇄 쪽과 같음 · SI 는 PDF 쪽). f<N> · fS<N> 그림 (원문 이름 Figure SI-N) · t<N> 표 · e<N> 본문 식 · eS1 · eS2 = SI 의 번호 없는 식 · x_… 근거 문단.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 282,
+  "method": "PDF 에 박힌 원 래스터에서 축 눈금으로 맞춰 읽음. 되살려 본 것: Fig. 1a 의 81.8 · 89.2 · 92.3 · 95.3 · 99.9 % · Fig. 4d 의 끝 기울기 (20 · 10 · 5 µm/h) · Fig. 3d 의 직선 맞춤에서 k82 1.52×10⁻³ · k89 3.86×10⁻⁴ µm²."
+ },
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Effect of pellet density on cell resistance; error bars are defined as standard deviation. a Relative density of LPS pellet for various fabrication pres- sures (theoretical LPS density of 1.88 g/cm3). b Nyquist plots from sequential EIS measurements (with time interval of 1.3 h) of Li|LPS|Li symmetric cell (with LPS pellet relative density of ~89.5%). All the intermediate curves (dashed lines) are enveloped by the initial (t = 0 h, blue solid line) and final (t = 12 h, blue solid line) curves. c Temporal evolution of bulk (SE + SEI) resistance of symmetric cells with four different LPS relative densities. d Ionic conductivity (blue curve) of LPS pellets and the initial overpotential (red curve) of the cell at current density of 0.2 mA/cm2.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    412,
+    563,
+    738
+   ],
+   "w": 2188,
+   "h": 1359,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Effect of pellet density on Li-filament growth; error bars are defined as standard deviation. a Charging voltage of cells with different LPS pellet densities. b Cell-shorting time (“cell-shorting regime”) as a function of fabrication pressure and LPS relative density and threshold where the cell voltage increases rapidly (“no- short regime”). c Schematic of Li deposition within pores of LPS pellets with dif- ferent pellet densities. Symmetric cells in the “percolating regime” have pore net- works connecting two electrodes in the initial microstructure, whereas those in the “non-percolating regime” have no connecting pore network initially.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    563,
+    336
+   ],
+   "w": 2188,
+   "h": 1213,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Characterizations of micro- and macrostructure of LPS. 3D structure of pores within the LPS pellets at densities of (a) 89.2%, (b) 95.3%, and (c) 99.9%. d Flowrate of Ar gas flowing out of LPS pellet as a function of Ar pressure gradient across the pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    365,
+    563,
+    645
+   ],
+   "w": 2188,
+   "h": 1168,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Simulation of Li deposition in SE pores. a Boundaries (dashed lines) of Li filament (gray area) at different charging times (in h) within a pore of 2-μm dia- meter. The Li metal on the top is the anode during charging. The maximum Li width at a specific time is the summation of the Li width on each side (W = w1 + w2). b Deposition current density along line A–B–E at different charging times. The labels “A”, “B”, and “E” along the x-axis correspond to locations A, B, and E in 4a. Note thatlocation E changes atdifferent time steps. c Maximum Li width in the pore when Dpore = 10 μm (dashed black line), Dpore = 2 μm (red line), Dpore = 1 μm (blue line), and Dpore = 0.5 μm (green line). d Length of Li filament in the pore when Dpore = 2 μm (red line), Dpore = 1 μm (blue line), and Dpore = 0.5 μm (green line).",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    390,
+    563,
+    739
+   ],
+   "w": 2188,
+   "h": 1455,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Schematics of Li-filament (Gray) growth in the solid electrolyte (Orange) at different conditions. a Li (gray) deposit within the tortuous pore network at low current density with multiple branches and varying thickness. The yellow line represents the SEI layer formed due to the chemical reaction between LPS and the Li filament. b Li (Gray) deposit within the tortuous pore network and isolated pores at high current density. c Li deposit in isolated pores at low current density. d Li deposits in isolated pores and causes fracture at high current density. Four identified mechanisms in the symmetric SSB: percolating pores (Mechanism 1), chemical reaction (Mechanism 2), electronic conductivity (Mechanism 3), and SE fracture (Mechanism 4). Li metal, the SEI layer, and voids are colored gray, yellow, and white, respectively. The dashed lines for Mechanism 3 represent electron conduction due to electronic conductivity of the SE. The red arrows for Mechanism 4 represent the fracture directions of the SE due to the development of hydrostatic pressure P.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    46,
+    563,
+    308
+   ],
+   "w": 2188,
+   "h": 1093,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 | FIB/SEM characterization analysis",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    287,
+    297,
+    364
+   ],
+   "w": 1080,
+   "h": 322,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2 | Key parameters used in this work",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    46,
+    297,
+    178
+   ],
+   "w": 1080,
+   "h": 551,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭에 설명문이 빠지거나 둘레 글이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure SI-1. The experimental setup and the house-designed cell-making toolkit.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    285,
+    552,
+    510
+   ],
+   "w": 2050,
+   "h": 938,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure SI-2. The change of LPS diameter due to deformation of the toolkit under high fabrication pressure. (a) The shape of each parts under fabrication pressure 700MPa; (b) the LPS diameters as a function of the fabrication pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    296,
+    562,
+    558
+   ],
+   "w": 1988,
+   "h": 1092,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure SI-3. Stack pressure effect. a) Comparison of bulk resistance of cell with percolated pores (a, LPS-89%) and non-percolated pores (b, LPS-95%) under two stack pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    520,
+    530,
+    694
+   ],
+   "w": 1851,
+   "h": 902,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "stacked_from": [
+    {
+     "page": 4,
+     "bbox": [
+      86,
+      520,
+      530,
+      694
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      86,
+      70,
+      530,
+      112
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure SI-4. Electrochemical results of all cells at different fabrication pressure. a) at pressure 200MPa. b) at pressure 300MPa. c) at pressure 400MPa. d) at pressure 500MPa. e) at pressure 600MPa. f) at pressure 700MPa. g) at pressure 1000MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    24,
+    408,
+    590,
+    592
+   ],
+   "w": 2359,
+   "h": 2672,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "stacked_from": [
+    {
+     "page": 5,
+     "bbox": [
+      24,
+      408,
+      590,
+      592
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      24,
+      70,
+      590,
+      527
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure SI-5. The LPS surfaces at the plating side and at the stripping side of the 700MPa and 1GPa cells. The shiny metal at the plating surface is the 1/8-inch lithium metal.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    544,
+    419
+   ],
+   "w": 1984,
+   "h": 1463,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 9,
+   "file": "fig_S6.png",
+   "caption": "Figure SI-6 General characterization procedure",
+   "rotated_deg": 0,
+   "bbox": [
+    118,
+    268,
+    482,
+    539
+   ],
+   "w": 1518,
+   "h": 1130,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Figure SI-7. The statistics of voids in pores with different densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    125,
+    542,
+    368
+   ],
+   "w": 1968,
+   "h": 1014,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 11,
+   "file": "fig_S8.png",
+   "caption": "Figure SI-8. The SEM results on the surface of LPS pellets.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    328,
+    544,
+    540
+   ],
+   "w": 1984,
+   "h": 884,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 13,
+   "file": "fig_S9.png",
+   "caption": "Figure SI-9. Schematic of in-house-designed apparatus for permeability test.",
+   "rotated_deg": 0,
+   "bbox": [
+    130,
+    70,
+    486,
+    383
+   ],
+   "w": 1484,
+   "h": 1305,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 14,
+   "file": "fig_S10.png",
+   "caption": "Figure SI-10. The SEM results of Li filament.",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    198,
+    518,
+    655
+   ],
+   "w": 1826,
+   "h": 1905,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 15,
+   "file": "fig_S11.png",
+   "caption": "Figure SI-11. a) illustrates the overpotential distribution within the SE with unit mV, where the Li metal anode is located on the top and 10 um of Li dendrite already goes into the SE on the right top surface of the SE. Figure b) plots the corresponding ionic current in the SE",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    244,
+    536,
+    594
+   ],
+   "w": 1876,
+   "h": 1459,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 16,
+   "file": "fig_S12.png",
+   "caption": "Figure SI-12. The controlling experiment by adding a buffer layer",
+   "rotated_deg": 0,
+   "bbox": [
+    76,
+    484,
+    536,
+    698
+   ],
+   "w": 1918,
+   "h": 893,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 17,
+   "file": "fig_S13.png",
+   "caption": "Figure SI-13. Increased current density on cells in the non-percolating regime.",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    200,
+    520,
+    507
+   ],
+   "w": 1834,
+   "h": 1280,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 도구가 SI 그림을 뽑지 못함 → 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 7,
+   "file": "eq_1.png",
+   "caption": "(1) 역학 평형",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    346,
+    298,
+    363
+   ],
+   "w": 1451,
+   "h": 95,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (1) 역학 평형",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 7,
+   "file": "eq_2.png",
+   "caption": "(2) 선형 탄성 (Li · SE)",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    402,
+    298,
+    429
+   ],
+   "w": 1451,
+   "h": 151,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (2) 선형 탄성 (Li · SE)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 7,
+   "file": "eq_3.png",
+   "caption": "(3) Li 의 완전 소성 (von Mises)",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    477,
+    298,
+    510
+   ],
+   "w": 1451,
+   "h": 184,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (3) Li 의 완전 소성 (von Mises)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 7,
+   "file": "eq_4.png",
+   "caption": "(4) SE 의 옴 전도",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    550,
+    298,
+    569
+   ],
+   "w": 1451,
+   "h": 107,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (4) SE 의 옴 전도",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 7,
+   "file": "eq_5.png",
+   "caption": "(5) Butler–Volmer (압력 항 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    604,
+    298,
+    628
+   ],
+   "w": 1451,
+   "h": 134,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (5) Butler–Volmer (압력 항 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 7,
+   "file": "eq_6.png",
+   "caption": "(6) 전류 이음",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    643,
+    298,
+    661
+   ],
+   "w": 1451,
+   "h": 101,
+   "dpi": 400,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — (6) 전류 이음",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eq-S1",
+   "page": 11,
+   "file": "eq_S1_darcy.png",
+   "caption": "다시 (Darcy) 식 · L = 2 mm · 투과도 네 값 (p.11–12)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    604,
+    546,
+    714
+   ],
+   "w": 1992,
+   "h": 898,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "stacked_from": [
+    {
+     "page": 11,
+     "bbox": [
+      68,
+      604,
+      546,
+      714
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      68,
+      70,
+      546,
+      175
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 다시 (Darcy) 식 · L = 2 mm · 투과도 네 값 (p.11–12)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS2",
+   "kind": "equation",
+   "label": "eq-S2",
+   "page": 12,
+   "file": "eq_S2_carman_kozeny.png",
+   "caption": "카르만–코제니 식 · 굴곡도 세 값 · 저자의 유보 (p.12)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    183,
+    546,
+    490
+   ],
+   "w": 2657,
+   "h": 1707,
+   "dpi": 400,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 카르만–코제니 식 · 굴곡도 세 값 · 저자의 유보 (p.12)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p01_abstract",
+   "kind": "text",
+   "label": "p01_abstract",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "초록 — ~95 % 위에서 억제 · 그 아래에서는 촘촘할수록 빨리 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    214,
+    268,
+    563,
+    463
+   ],
+   "w": 1455,
+   "h": 814,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 초록 — ~95 % 위에서 억제 · 그 아래에서는 촘촘할수록 빨리 단락",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p02_critical_density_500MPa",
+   "kind": "text",
+   "label": "p02_critical_density_500MPa",
+   "page": 2,
+   "file": "txt_p02_critical_density_500MPa.png",
+   "caption": "임계 상대밀도 ~95 % (500 MPa) · 그 위에서는 파괴가 없다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    69,
+    298,
+    273
+   ],
+   "w": 1088,
+   "h": 851,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 임계 상대밀도 ~95 % (500 MPa) · 그 위에서는 파괴가 없다는 문장",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p02_35cells_short_depletion",
+   "kind": "text",
+   "label": "p02_35cells_short_depletion",
+   "page": 2,
+   "file": "txt_p02_35cells_short_depletion.png",
+   "caption": "셀 35 개 · 단락과 고갈의 정의 · 18 · 16 · 8 h · 98–100 % 는 고갈",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    112,
+    564,
+    304
+   ],
+   "w": 1088,
+   "h": 801,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 셀 35 개 · 단락과 고갈의 정의 · 18 · 16 · 8 h · 98–100 % 는 고갈",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p03_hypothesis_two_regimes",
+   "kind": "text",
+   "label": "p03_hypothesis_two_regimes",
+   "page": 3,
+   "file": "txt_p03_hypothesis_two_regimes.png",
+   "caption": "가설 (1) (2) — 이어진 기공 · 기공이 작을수록 빠름",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    669,
+    298,
+    743
+   ],
+   "w": 1088,
+   "h": 309,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 가설 (1) (2) — 이어진 기공 · 기공이 작을수록 빠름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p04_connected_vs_nonpercolated",
+   "kind": "text",
+   "label": "p04_connected_vs_nonpercolated",
+   "page": 3,
+   "file": "txt_p04_connected_vs_nonpercolated.png",
+   "caption": "95.3 % 를 \"small and connected\" 와 \"non-percolated\" 로 적은 두 문단 · 투과도",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    668,
+    564,
+    744
+   ],
+   "w": 1088,
+   "h": 1122,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "stacked_from": [
+    {
+     "page": 3,
+     "bbox": [
+      303,
+      668,
+      564,
+      744
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      37,
+      48,
+      298,
+      241
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 95.3 % 를 \"small and connected\" 와 \"non-percolated\" 로 적은 두 문단 · 투과도",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_growth_rate",
+   "kind": "text",
+   "label": "p05_growth_rate",
+   "page": 5,
+   "file": "txt_p05_growth_rate.png",
+   "caption": "자라는 빠르기 20.7 · 10.3 · 5.1 µm/h",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    337,
+    298,
+    497
+   ],
+   "w": 1088,
+   "h": 667,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 자라는 빠르기 20.7 · 10.3 · 5.1 µm/h",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_two_regimes_high_current",
+   "kind": "text",
+   "label": "p05_two_regimes_high_current",
+   "page": 5,
+   "file": "txt_p05_two_regimes_high_current.png",
+   "caption": "두 구역 · 조밀해도 높은 전류에서는 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    519,
+    298,
+    711
+   ],
+   "w": 1088,
+   "h": 801,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 두 구역 · 조밀해도 높은 전류에서는 단락",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_model_limits",
+   "kind": "text",
+   "label": "p05_model_limits",
+   "page": 5,
+   "file": "txt_p05_model_limits.png",
+   "caption": "20 µm / 1.5 h · 정량 비교가 어렵다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    337,
+    563,
+    434
+   ],
+   "w": 1084,
+   "h": 405,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 20 µm / 1.5 h · 정량 비교가 어렵다는 유보",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p05_prevalent_threshold",
+   "kind": "text",
+   "label": "p05_prevalent_threshold",
+   "page": 5,
+   "file": "txt_p05_prevalent_threshold.png",
+   "caption": "문헌의 펠릿 대부분이 95 % 를 넘지 못한다는 문장 (앞뒤 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    540,
+    564,
+    604
+   ],
+   "w": 1088,
+   "h": 267,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 문헌의 펠릿 대부분이 95 % 를 넘지 못한다는 문장 (앞뒤 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_dense_short_high_current",
+   "kind": "text",
+   "label": "p06_dense_short_high_current",
+   "page": 6,
+   "file": "txt_p06_dense_short_high_current.png",
+   "caption": "99.2 · 99.9 % 도 3.2 · 6.4 mA/cm² 에서 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    48,
+    298,
+    176
+   ],
+   "w": 1088,
+   "h": 534,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 99.2 · 99.9 % 도 3.2 · 6.4 mA/cm² 에서 단락",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_threshold_general",
+   "kind": "text",
+   "label": "p06_threshold_general",
+   "page": 6,
+   "file": "txt_p06_threshold_general.png",
+   "caption": "~95 % 가 다른 SE 에도 일반이라는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    176,
+    298,
+    326
+   ],
+   "w": 1088,
+   "h": 626,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — ~95 % 가 다른 SE 에도 일반이라는 문장",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_conclusion",
+   "kind": "text",
+   "label": "p06_conclusion",
+   "page": 6,
+   "file": "txt_p06_conclusion.png",
+   "caption": "결론 — 임계 밀도는 재료와 무관해 보인다",
+   "rotated_deg": 0,
+   "bbox": [
+    37,
+    583,
+    298,
+    733
+   ],
+   "w": 1088,
+   "h": 626,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 결론 — 임계 밀도는 재료와 무관해 보인다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_cell_ec_methods",
+   "kind": "text",
+   "label": "p06_cell_ec_methods",
+   "page": 6,
+   "file": "txt_p06_cell_ec_methods.png",
+   "caption": "셀 만들기 · 5 MPa · 전류 15.84 µA · 전극 지름 3.175 mm",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    47,
+    564,
+    391
+   ],
+   "w": 1088,
+   "h": 1435,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 셀 만들기 · 5 MPa · 전류 15.84 µA · 전극 지름 3.175 mm",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p06_fib_permeability_methods",
+   "kind": "text",
+   "label": "p06_fib_permeability_methods",
+   "page": 6,
+   "file": "txt_p06_fib_permeability_methods.png",
+   "caption": "FIB 100 장 × 50 nm · 유량계 0.01 cc/s",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    401,
+    564,
+    734
+   ],
+   "w": 1088,
+   "h": 1389,
+   "dpi": 300,
+   "src": "51._Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — FIB 100 장 × 50 nm · 유량계 0.01 cc/s",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp03_diameter",
+   "kind": "text",
+   "label": "SIp03_diameter",
+   "page": 3,
+   "file": "txt_SIp03_diameter.png",
+   "caption": "지름 6.35 → ~6.8 mm 를 밀도와 전도도에 씀",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    105,
+    546,
+    280
+   ],
+   "w": 1992,
+   "h": 730,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 지름 6.35 → ~6.8 mm 를 밀도와 전도도에 씀",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp04_stack_pressure",
+   "kind": "text",
+   "label": "SIp04_stack_pressure",
+   "page": 4,
+   "file": "txt_SIp04_stack_pressure.png",
+   "caption": "적층압 3 · 5 · 8 MPa · LPS-95 % 는 이어지지 않은 기공 · Li 크리프",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    104,
+    530,
+    506
+   ],
+   "w": 1926,
+   "h": 1676,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 적층압 3 · 5 · 8 MPa · LPS-95 % 는 이어지지 않은 기공 · Li 크리프",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp05_depletion_varies",
+   "kind": "text",
+   "label": "SIp05_depletion_varies",
+   "page": 5,
+   "file": "txt_SIp05_depletion_varies.png",
+   "caption": "고갈 시각은 Li 양에 따라 20–140 h",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    128,
+    530,
+    384
+   ],
+   "w": 1926,
+   "h": 1067,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 고갈 시각은 Li 양에 따라 20–140 h",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp07_depletion",
+   "kind": "text",
+   "label": "SIp07_depletion",
+   "page": 7,
+   "file": "txt_SIp07_depletion.png",
+   "caption": "95 % 위는 이어지지 않는다 · 고갈될 때까지",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    336,
+    530,
+    517
+   ],
+   "w": 1926,
+   "h": 755,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 95 % 위는 이어지지 않는다 · 고갈될 때까지",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp09_10_pore_labels",
+   "kind": "text",
+   "label": "SIp09_10_pore_labels",
+   "page": 9,
+   "file": "txt_SIp09_10_pore_labels.png",
+   "caption": "같은 기공값을 LPS-81.3 · 89.5 · 100 % 에 붙인 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    549,
+    533,
+    706
+   ],
+   "w": 1938,
+   "h": 848,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "stacked_from": [
+    {
+     "page": 9,
+     "bbox": [
+      68,
+      549,
+      533,
+      706
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      68,
+      70,
+      533,
+      116
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 같은 기공값을 LPS-81.3 · 89.5 · 100 % 에 붙인 문장",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_SIp16_buffer_layer",
+   "kind": "text",
+   "label": "SIp16_buffer_layer",
+   "page": 16,
+   "file": "txt_SIp16_buffer_layer.png",
+   "caption": "완충층 셀 19 h · 단락을 막지 못함",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    546,
+    476
+   ],
+   "w": 1992,
+   "h": 1693,
+   "dpi": 300,
+   "src": "51._Sup_Effect_of_solid-electrolyte_pellet_density_on_failure_of_solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 손으로 자름 — 완충층 셀 19 h · 단락을 막지 못함",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ]
+}
