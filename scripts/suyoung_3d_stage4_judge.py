@@ -67,6 +67,7 @@ class Return(three.Return):
         for run, q in self.runs.items():
             need(run in asked, "RUN_NOBODY_ASKED_FOR", run)
             need(q["spec"] in (asked[run], None), "OTHER_RUN_THAN_ASKED_FOR", run)
+        self.runs = {run: self.runs[run] for run in asked if run in self.runs}                      # in the order of the plan
         self.maps = {}                                                                # {run: what its map adds up to}
         self.read = {run: self._run(run) for run, q in self.runs.items() if q["status"] == "DONE"}
         stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read or q.startswith("out/maps/") and Path(q).stem not in {v["engine_name"] for v in self.read.values()}]

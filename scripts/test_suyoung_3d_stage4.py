@@ -1034,6 +1034,10 @@ class Room(Temp):
         coarse, spec = (next(q for q in self.p["walk"]["runs"] if q["run"] == run) for run in ("s202_c8", "s202_c14"))
         self.assertEqual(rn.room_for(self.p, coarse, {}, None), ([8, 18], 0.35, 158, None))
         self.assertEqual(rn.room_for(self.p, coarse, dict(colours=[8, 20]), self.state(110.5 / 160, [8, 18]))[:3], ([9, 22], 0.35, 118))
+        self.assertEqual(rn.room_for(self.p, coarse, dict(colours=[16, 26]), None)[:3], ([16, 26], 0.35, 158))                                  # 11.5 GB: no spares, 8 cells have a pool of 12, not the 22 of the large beds
+        with self.assertRaises(SystemExit) as c:
+            rn.room_for(self.p, coarse, dict(colours=[18, 28]), None)
+        self.assertIn("need 12.4 GB, 12 are allowed", str(c.exception))
         self.assertEqual(rn.room_for(self.p, spec, {}, None), ([3, 7], 0.15, 269, None))
         got = rn.room_for(self.p, spec, {}, self.state(200.5 / 280, [3, 7]))
         self.assertEqual(got[:3], ([3, 7], 0.22, 208))                                                       # cut and gone on: the layers up to the lid and eight more, longer lists
@@ -1597,6 +1601,9 @@ def stand_in_press(run):
                     print("COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7")
                     return save(i, "stopped_step_500", "COLOURS_NOT_ENOUGH: needed now AM 4, SE 9; there 3, 7", 4)
         save(len(rows), "end_hold", "OK", 0, part["schedule"])
+    if run in how["unread"]:
+        print("LOADS_DO_NOT_AGREE: 290.00 MPa inside, 300.00 under the lid: -3.33 %, 1 % allowed")
+        return s3.NOT_STILL
     (s3.OUT / "maps").mkdir(parents=True, exist_ok=True)
     (s3.OUT / "maps" / f"{name}.npz").write_bytes(f[f"out/maps/{name}.npz"])
     for k in (f"out/windows/{name}.txt", f"out/readings/{run}.json"):
@@ -1635,7 +1642,7 @@ class Lanes(Temp):
         (folder / "bin/squeue").chmod(0o755)
 
     def answers(self, folder=None, **k):
-        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(seconds=0.05, breaks=[], crowded=[]), **k)))
+        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(seconds=0.05, breaks=[], crowded=[], unread=[]), **k)))
 
     def start(self, words, job="1", folder=None):
         folder = folder or self.here
@@ -1749,6 +1756,22 @@ class Lanes(Temp):
         for words in ("지금까지의 뜻: 보류", "스스로 멈춘 런 (다시 하지 않는다): s202 · 14 칸 — SURFACE_POINTS_LOST"):
             self.assertIn(words, said)
         self.assertEqual(self.judged()[0].walk["ending"], "HOLD")
+
+    def test_a_run_that_may_not_be_read(self):
+        """Pressed to the end, but its loads do not agree: booked like one that broke down, once; the others go on; a repeat fewer is no matter, a base run fewer holds everything back."""
+        self.answers(unread=["s202_c8_x"])
+        self.assertEqual(self.call("lane 1")[0], 0)
+        self.assertEqual((self.pressed().count("s202_c8_x"), self.item("s202_c8_x")["status"], self.item("s202_c8_x")["failed"], len(set(self.pressed()))), (1, "FAILED", 1, 14))
+        said = self.call("status")[1]
+        for words in ("지금까지의 뜻: 8 칸으로 됨", "흔들림 (되풀이 5 개 가운데 4 개)", "스스로 멈춘 런 (다시 하지 않는다): s202 · 8 칸 · x 로 반 칸 옮김 — LOADS_DO_NOT_AGREE: 290.00 MPa inside", "읽은 런 13 개 / 14"):
+            self.assertIn(words, said)
+        r, text = self.judged()
+        self.assertEqual((r.walk["ending"], len(r.read)), ("EIGHT", 13))
+        self.assertIn("LOADS_DO_NOT_AGREE", text)
+        other = self.d / "other"
+        self.prepare(other, unread=["s101_c12"])
+        self.assertEqual(self.call("lane 1", folder=other)[0], 0)
+        self.assertEqual(self.call("over", folder=other)[1].splitlines()[0], "보류")
 
     def test_the_word_of_the_author(self):
         for said, code, words in (("0.392", 0, "✅ 항복 0.392 GPa (마찰 0.5) · 0.451 GPa (마찰 0)"), ("", 1, "적은 것이 없다"), ("0.39", 1, "이 블록의 값과 다르다"), ("3", 1, "다르다"), ("go", 1, "다르다")):

@@ -63,7 +63,8 @@ COUNTED = {8: dict(points=12802895, marks=1286457, grid=[160, 160, 158], lid_cel
 # grid, if the card has the room.  pool_gb: the fields may take 1 GB less than that, and where nothing is to spare all of it: a card of 24 GiB, less 2.5 GB for the largest array of 14 cells on
 # its way to the disk, less what CUDA keeps, leaves 22
 ROOM = {8: dict(colours=[8, 18], list_fraction=0.35, lists_later=0.35, pool_gb=12), 12: dict(colours=[6, 11], list_fraction=0.35, lists_later=0.35, pool_gb=22), 14: dict(colours=[3, 7], list_fraction=0.15, lists_later=0.22, pool_gb=22)}
-# The lines of registration_draft.md 3 and 4, each once.  left_over, se_part, friction, speed: so much is still inside; scatter, old: smaller than that
+# The lines of registration_draft.md 3 and 4, each once.  left_over, se_part, friction, speed: so much is still inside; scatter, old: smaller than that.  repeats_lost: so many repeats may be
+# missing; few_grains: so many grains are few; mean: half width of the 95 % interval of the mean of the packings (5, 8 or a larger box where three do not do)
 LINES = dict(left_over=0.05, scatter=0.016, repeats_lost=2, old=dict(share=0.05, solid=0.01), friction=dict(share=0.05, solid=0.01), speed=dict(share=0.025, solid=0.005), se_part=0.10, few_grains=5, mean=0.05)
 GRIDS = [8, 12, 14]                                 # cells across an SE grain; the finest one only shows what is left over on the two others
 MS_8, SLOWER_TO_THE_END = 98.8, 1.46                # ms per step at 8 cells, measured over whole runs (block 2c); how much slower that is than the formula from its first steps
