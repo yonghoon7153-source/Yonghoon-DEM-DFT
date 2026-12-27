@@ -1,0 +1,347 @@
+figure,series,x,x_unit,y,y_unit,note
+Fig3b,unload 30s loading,11.9,nm,50,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,35.3,nm,102,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,75,nm,202,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,106,nm,301,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,133.5,nm,401,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,162.1,nm,500,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,185.3,nm,599,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,227.9,nm,798,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,266,nm,1003,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,301.3,nm,1202,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,334.6,nm,1401,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,351,nm,1500,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,366.2,nm,1599,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,395.8,nm,1798,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,424.4,nm,1997,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,452.2,nm,2202,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,477.8,nm,2401,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s loading,489.9,nm,2500,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,413.2,nm,50,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,417.7,nm,102,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,425,nm,202,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,431.7,nm,301,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,437.2,nm,401,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,442.4,nm,500,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,447.3,nm,599,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,456.1,nm,798,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,464,nm,1003,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,471.4,nm,1202,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,478.1,nm,1401,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,481.4,nm,1500,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,484.8,nm,1599,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,490.9,nm,1798,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 30s unloading,496.6,nm,1997,uN,200-400 uN 구간은 120 s 곡선에 가려 그 곡선 값을 씀
+Fig3b,unload 60s loading,26.8,nm,50,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,55.5,nm,102,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,102.1,nm,202,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,143.8,nm,301,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,176.1,nm,401,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,203.2,nm,500,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,226.4,nm,599,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,265.7,nm,798,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,298,nm,1003,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,325.1,nm,1202,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,351.3,nm,1401,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,363.8,nm,1500,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,377.2,nm,1599,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,402.8,nm,1798,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,446.1,nm,2202,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,466.5,nm,2401,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s loading,493.6,nm,2699,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,428.7,nm,50,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,432.7,nm,102,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,438.5,nm,202,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,443.3,nm,301,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,448.2,nm,401,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,452.5,nm,500,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,456.1,nm,599,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,463.4,nm,798,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,470.1,nm,1003,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,476.5,nm,1202,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 60s unloading,482.9,nm,1401,uN,2000 uN 위 부하는 일부 가려짐 · 제하 1400 uN 위는 120 s 곡선에 가려짐
+Fig3b,unload 90s loading,34.7,nm,50,uN,
+Fig3b,unload 90s loading,71.6,nm,102,uN,
+Fig3b,unload 90s loading,129.2,nm,202,uN,
+Fig3b,unload 90s loading,177.3,nm,301,uN,
+Fig3b,unload 90s loading,216.9,nm,401,uN,
+Fig3b,unload 90s loading,254.1,nm,500,uN,
+Fig3b,unload 90s loading,286.4,nm,599,uN,
+Fig3b,unload 90s loading,341.6,nm,798,uN,
+Fig3b,unload 90s loading,391.2,nm,1003,uN,
+Fig3b,unload 90s loading,427.2,nm,1202,uN,
+Fig3b,unload 90s loading,459.5,nm,1401,uN,
+Fig3b,unload 90s loading,473.8,nm,1500,uN,
+Fig3b,unload 90s loading,489.6,nm,1599,uN,
+Fig3b,unload 90s unloading,426,nm,50,uN,
+Fig3b,unload 90s unloading,433,nm,102,uN,
+Fig3b,unload 90s unloading,442.1,nm,202,uN,
+Fig3b,unload 90s unloading,450,nm,301,uN,
+Fig3b,unload 90s unloading,456.1,nm,401,uN,
+Fig3b,unload 90s unloading,462.2,nm,500,uN,
+Fig3b,unload 90s unloading,468,nm,599,uN,
+Fig3b,unload 90s unloading,478.1,nm,798,uN,
+Fig3b,unload 90s unloading,487.8,nm,1003,uN,
+Fig3b,unload 90s unloading,496.3,nm,1202,uN,
+Fig3b,unload 120s loading,19.8,nm,50,uN,
+Fig3b,unload 120s loading,42.7,nm,102,uN,
+Fig3b,unload 120s loading,75,nm,202,uN,
+Fig3b,unload 120s loading,106,nm,301,uN,
+Fig3b,unload 120s loading,133.5,nm,401,uN,
+Fig3b,unload 120s loading,158.1,nm,500,uN,
+Fig3b,unload 120s loading,178.9,nm,599,uN,
+Fig3b,unload 120s loading,217.9,nm,798,uN,
+Fig3b,unload 120s loading,252.9,nm,1003,uN,
+Fig3b,unload 120s loading,287,nm,1202,uN,
+Fig3b,unload 120s loading,322.1,nm,1401,uN,
+Fig3b,unload 120s loading,338.8,nm,1500,uN,
+Fig3b,unload 120s loading,354.4,nm,1599,uN,
+Fig3b,unload 120s loading,385.4,nm,1798,uN,
+Fig3b,unload 120s loading,413.5,nm,1997,uN,
+Fig3b,unload 120s loading,440,nm,2202,uN,
+Fig3b,unload 120s loading,464,nm,2401,uN,
+Fig3b,unload 120s loading,475.6,nm,2500,uN,
+Fig3b,unload 120s loading,497.3,nm,2699,uN,
+Fig3b,unload 120s unloading,418.6,nm,50,uN,
+Fig3b,unload 120s unloading,423.5,nm,102,uN,
+Fig3b,unload 120s unloading,430.5,nm,202,uN,
+Fig3b,unload 120s unloading,436.6,nm,301,uN,
+Fig3b,unload 120s unloading,442.1,nm,401,uN,
+Fig3b,unload 120s unloading,447,nm,500,uN,
+Fig3b,unload 120s unloading,451.6,nm,599,uN,
+Fig3b,unload 120s unloading,460.1,nm,798,uN,
+Fig3b,unload 120s unloading,468,nm,1003,uN,
+Fig3b,unload 120s unloading,475,nm,1202,uN,
+Fig3b,unload 120s unloading,481.1,nm,1401,uN,
+Fig3b,unload 120s unloading,484.2,nm,1500,uN,
+Fig3b,unload 120s unloading,487.2,nm,1599,uN,
+Fig3b,unload 120s unloading,493,nm,1798,uN,
+Fig3b,unload 120s unloading,498.8,nm,1997,uN,
+Fig3b,unload 30s peak force,500,nm,2570,uN,±15 uN
+Fig3b,unload 30s end of hold,500,nm,2096,uN,±15 uN
+Fig3b inset,unload 30s zero-force depth,407.3,nm,0,uN,±1 nm
+Fig3b inset,unload 30s depth where curve joins flat baseline,398,nm,-34,uN,±4 nm · 눈으로 고른 점
+Fig3b,unload 60s peak force,500,nm,2760,uN,±15 uN
+Fig3b,unload 60s end of hold,500,nm,2020,uN,가려져 이웃 곡선에서 어림 ±40 uN
+Fig3b inset,unload 60s zero-force depth,424.0,nm,0,uN,±1 nm
+Fig3b inset,unload 60s depth where curve joins flat baseline,420,nm,-34,uN,±4 nm · 눈으로 고른 점
+Fig3b,unload 90s peak force,500,nm,1670,uN,±15 uN
+Fig3b,unload 90s end of hold,500,nm,1307,uN,±15 uN
+Fig3b inset,unload 90s zero-force depth,416.8,nm,0,uN,±1 nm
+Fig3b inset,unload 90s depth where curve joins flat baseline,402,nm,-34,uN,±4 nm · 눈으로 고른 점
+Fig3b,unload 120s peak force,500,nm,2720,uN,±15 uN
+Fig3b,unload 120s end of hold,500,nm,2055,uN,±15 uN
+Fig3b inset,unload 120s zero-force depth,407.5,nm,0,uN,±1 nm
+Fig3b inset,unload 120s depth where curve joins flat baseline,392,nm,-34,uN,±4 nm · 눈으로 고른 점
+abstract graphic,loading,13,nm,63,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,40,nm,150,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,63,nm,237,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,84,nm,323,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,100,nm,410,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,127,nm,584,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,151,nm,757,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,175,nm,931,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,197,nm,1105,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,217,nm,1278,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,236,nm,1452,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,254,nm,1625,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,273,nm,1799,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,292,nm,1973,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,310,nm,2146,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,328,nm,2320,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,345,nm,2493,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,361,nm,2667,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,377,nm,2841,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,393,nm,3014,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,408,nm,3188,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,423,nm,3362,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,437,nm,3535,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,450,nm,3709,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,463,nm,3882,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,476,nm,4056,uN,시료 · 유지 시간 설명 없음
+abstract graphic,loading,488,nm,4230,uN,시료 · 유지 시간 설명 없음
+abstract graphic,unloading,360,nm,20,uN,
+abstract graphic,unloading,368,nm,63,uN,
+abstract graphic,unloading,375,nm,106,uN,
+abstract graphic,unloading,381,nm,150,uN,
+abstract graphic,unloading,391,nm,237,uN,
+abstract graphic,unloading,400,nm,323,uN,
+abstract graphic,unloading,405,nm,410,uN,
+abstract graphic,unloading,413,nm,584,uN,
+abstract graphic,unloading,421,nm,757,uN,
+abstract graphic,unloading,428,nm,931,uN,
+abstract graphic,unloading,434,nm,1105,uN,
+abstract graphic,unloading,440,nm,1278,uN,
+abstract graphic,unloading,446,nm,1452,uN,
+abstract graphic,unloading,452,nm,1625,uN,
+abstract graphic,unloading,457,nm,1799,uN,
+abstract graphic,unloading,461,nm,1973,uN,
+abstract graphic,unloading,466,nm,2146,uN,
+abstract graphic,unloading,471,nm,2320,uN,
+abstract graphic,unloading,475,nm,2493,uN,
+abstract graphic,unloading,480,nm,2667,uN,
+abstract graphic,unloading,483,nm,2841,uN,
+abstract graphic,unloading,488,nm,3014,uN,
+abstract graphic,unloading,492,nm,3188,uN,
+abstract graphic,unloading,496,nm,3362,uN,
+abstract graphic,peak force,500,nm,4390,uN,±40 uN
+abstract graphic,end of hold,500,nm,3520,uN,±60 uN
+abstract graphic,zero-force depth,356.5,nm,0,uN,±3 nm
+abstract graphic,1 % of peak depth,365,nm,44,uN,±3 nm
+abstract graphic,depth where curve joins flat baseline,348,nm,-35,uN,±4 nm
+Fig4,100 nm,100,nm,20.88,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,19.63,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,18.61,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,18.09,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,17.24,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,16.03,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,15.54,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,14.94,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,14.26,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,13.87,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,13.6,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,13.01,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,12.59,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,12.1,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,11.05,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,10.37,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,9.87,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,2.31,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,100 nm,100,nm,1.7,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,14.98,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,14.73,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,14.18,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,13.96,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,13.34,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,13.03,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,12.53,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,12.29,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,11.65,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,11.34,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,11.09,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,10.81,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,9.97,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,9.53,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,200 nm,200,nm,9.22,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,16.7,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,15.75,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,15.39,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,14.04,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,13.27,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,12.83,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,12.55,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,11.88,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,10.86,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,10.31,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,300 nm,300,nm,9.98,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,17.76,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,16.75,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,15.5,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,14.4,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,13.69,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,13.45,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,12.84,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,12.6,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,11.95,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,11.65,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,11.3,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,11.06,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,10.37,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,500 nm,500,nm,9.91,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,14.61,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,14.21,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,13.9,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,13.28,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,12.8,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,12.25,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,11.85,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,800 nm,800,nm,11.31,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,16.13,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,15.88,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,15.1,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,14.9,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,14.5,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,14.25,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,13.95,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,13.5,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,12.84,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,12.5,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig4,1000 nm,1000,nm,10.54,GPa,압입 탄성률 E_i · 겹친 점은 묶음의 위아래 끝만 · ±0.15
+Fig5a,mean,58,% density,4.97,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p25,58,% density,4.15,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p75,58,% density,5.94,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker low,58,% density,1.69,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker high,58,% density,8.4,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,mean,67,% density,9.6,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p25,67,% density,8.36,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p75,67,% density,10.7,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker low,67,% density,5.86,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker high,67,% density,14.24,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,mean,80,% density,13.26,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p25,80,% density,11.46,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,p75,80,% density,14.79,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker low,80,% density,7.11,GPa,압입 탄성률 E_i · ±0.08
+Fig5a,whisker high,80,% density,18.68,GPa,압입 탄성률 E_i · ±0.08
+Fig5b,nanoindentation lowest dot,58,% density,1.55,GPa,시료 탄성률 E_s · 67 % 의 맨 아래는 네모에 가려짐
+Fig5b,nanoindentation highest dot,58,% density,7.65,GPa,시료 탄성률 E_s
+Fig5b,nanoindentation lowest dot,67,% density,5.3,GPa,시료 탄성률 E_s · 67 % 의 맨 아래는 네모에 가려짐
+Fig5b,nanoindentation highest dot,67,% density,12.95,GPa,시료 탄성률 E_s
+Fig5b,nanoindentation lowest dot,80,% density,6.5,GPa,시료 탄성률 E_s · 67 % 의 맨 아래는 네모에 가려짐
+Fig5b,nanoindentation highest dot,80,% density,19.25,GPa,시료 탄성률 E_s
+Fig5b,ultrasonic,59.1,% density,3.99,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,59.3,% density,2.79,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,62.2,% density,3.69,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,65.9,% density,5.06,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,67.1,% density,4.98,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,67.3,% density,4.96,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,83.4,% density,9.5,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+Fig5b,ultrasonic,83.9,% density,9.36,GPa,표 S1 의 체적탄성률과 같은 수 · 85.3 % 점은 축 (85 %) 밖
+FigS1,0 h,0,h,17.15,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,17.06,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,16.22,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,15.9,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,15.64,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,15.14,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,15.07,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,14.8,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,14.54,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,14.01,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,13.69,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,13.58,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,13.01,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,0 h,0,h,12.03,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,13.0,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,12.9,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,12.64,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,11.77,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,11.64,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,11.57,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,11.28,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,11.13,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,10.87,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,10.55,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,9.95,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,9.85,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,9.23,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,6 h,6,h,8.99,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,24 h,24,h,15.48,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,24 h,24,h,13.13,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,24 h,24,h,10.75,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS1,24 h,24,h,9.99,GPa,압입 탄성률 · ±0.05 · 24 h 의 9.99 는 두 점이 겹쳤을 수 있음
+FigS2,left shoulder,4.0,um,225,nm,±3 nm
+FigS2,right shoulder,7.0,um,246,nm,±3 nm
+FigS2,right hump,7.8,um,265,nm,±3 nm
+FigS2,bottom,5.6,um,-29,nm,±3 nm
+FigS3-S6,points,0.147,porosity,10.5,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.161,porosity,9.37,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.166,porosity,9.52,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.327,porosity,4.98,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.329,porosity,4.98,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.341,porosity,5.08,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.378,porosity,3.69,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.407,porosity,2.79,GPa,체적탄성률 · 표 S1 과 같음
+FigS3-S6,points,0.409,porosity,4.0,GPa,체적탄성률 · 표 S1 과 같음
+FigS7b,constant current start,25000,s,0.58,V,±400 s · ±0.01 V
+FigS7b,voltage maximum,36700,s,0.79,V,±400 s · ±0.01 V
+FigS7b,drop finished,59400,s,0.05,V,±400 s · ±0.01 V
+FigS7b,end of record,80000,s,0.03,V,±400 s · ±0.01 V

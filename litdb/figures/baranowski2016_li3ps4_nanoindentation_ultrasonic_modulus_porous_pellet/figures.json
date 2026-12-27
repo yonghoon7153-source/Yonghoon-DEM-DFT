@@ -1,0 +1,1100 @@
+{
+ "slug": "baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+  "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf"
+ ],
+ "figures": [
+  {
+   "key": "toc",
+   "kind": "figure",
+   "label": "초록 그림",
+   "page": 1,
+   "file": "fig_toc_abstract_load_displacement.png",
+   "caption": "초록 그림 (캡션 없음) — 하중–변위 곡선 하나 (봉우리 ≈4.4 mN · 500 nm) · 압입 그림 · β-Li3PS4 구조",
+   "rotated_deg": 0,
+   "bbox": [
+    311.0,
+    205.0,
+    558.0,
+    300.0
+   ],
+   "w": 2059,
+   "h": 792,
+   "dpi": 600,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "도구가 놓친 초록 그림을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. β-Li3PS4 의 사방정 구조 (Pnma) · 전체 캡션 포함",
+   "rotated_deg": 0,
+   "bbox": [
+    56.0,
+    225.0,
+    304.0,
+    552.0
+   ],
+   "w": 1378,
+   "h": 1817,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. 펠릿 위 압입 자리 넷 (25점씩) 과 주사 탐침 현미경으로 본 자국 하나",
+   "rotated_deg": 0,
+   "bbox": [
+    320.0,
+    66.0,
+    568.0,
+    479.0
+   ],
+   "w": 1379,
+   "h": 2296,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) 깊이–시간 (제하 30 · 60 · 90 · 120 s) (b) 하중–변위 곡선 넷과 제하 끝 확대",
+   "rotated_deg": 0,
+   "bbox": [
+    56.0,
+    318.0,
+    304.0,
+    766.0
+   ],
+   "w": 1378,
+   "h": 2490,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. 깊이 100–1000 nm 의 압입 탄성률 (80 % 펠릿)",
+   "rotated_deg": 0,
+   "bbox": [
+    320.0,
+    337.0,
+    568.0,
+    577.0
+   ],
+   "w": 1379,
+   "h": 1334,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) 밀도별 압입 탄성률 상자그림 (b) 시료 탄성률 (압입) 과 초음파 값",
+   "rotated_deg": 0,
+   "bbox": [
+    56.0,
+    64.0,
+    304.0,
+    560.0
+   ],
+   "w": 1378,
+   "h": 2757,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. 펠릿 표면 SEM (10 µm · 1 µm 막대)",
+   "rotated_deg": 0,
+   "bbox": [
+    56.0,
+    127.0,
+    304.0,
+    518.0
+   ],
+   "w": 1378,
+   "h": 2173,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1. 압입의 평균 시료 탄성률과 초음파의 평균 체적탄성률",
+   "rotated_deg": 0,
+   "bbox": [
+    320.0,
+    250.0,
+    568.0,
+    381.0
+   ],
+   "w": 1379,
+   "h": 729,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. 광유에 담근 뒤 0 · 6 · 24 시간의 압입 탄성률",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    168.0,
+    546.0,
+    428.0
+   ],
+   "w": 2000,
+   "h": 1084,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. 자국 하나의 깊이 단면",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    474.0,
+    546.0,
+    686.0
+   ],
+   "w": 2000,
+   "h": 884,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. 체적탄성률–기공, 식 S1 맞춤과 상수 표",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    297.0,
+    546.0,
+    544.0
+   ],
+   "w": 2000,
+   "h": 1030,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. 식 S2 (직선) 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    203.0,
+    546.0,
+    463.0
+   ],
+   "w": 2000,
+   "h": 1085,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. 식 S3 (지수) 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    101.0,
+    546.0,
+    361.0
+   ],
+   "w": 2000,
+   "h": 1085,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. 식 S4 (멱) 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    430.0,
+    546.0,
+    690.0
+   ],
+   "w": 2000,
+   "h": 1084,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Li | Li3PS4 | Li 셀의 전류 (a) 와 전압 (b)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    262.0,
+    546.0,
+    473.0
+   ],
+   "w": 2000,
+   "h": 880,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table S1. 펠릿 아홉 개의 상대밀도와 초음파 체적탄성률",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    484.0,
+    546.0,
+    680.0
+   ],
+   "w": 2000,
+   "h": 818,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 (또는 여백이 어긋나) 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 3,
+   "file": "eq_01_reduced_modulus.png",
+   "caption": "식 (1) — 환산 탄성률 E_r = (√π/2)·S/√A_c",
+   "rotated_deg": 0,
+   "bbox": [
+    64.0,
+    436.0,
+    304.0,
+    468.0
+   ],
+   "w": 1334,
+   "h": 178,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 3,
+   "file": "eq_02_indentation_to_sample_modulus.png",
+   "caption": "식 (2) — 압입 탄성률 E_i = E_s/(1 − ν_s²)",
+   "rotated_deg": 0,
+   "bbox": [
+    64.0,
+    513.0,
+    304.0,
+    552.0
+   ],
+   "w": 1334,
+   "h": 217,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 3,
+   "file": "eq_03_longitudinal_velocity.png",
+   "caption": "식 (3) — 종파 속도 V_L = 2t/T",
+   "rotated_deg": 0,
+   "bbox": [
+    324.0,
+    738.0,
+    568.0,
+    765.0
+   ],
+   "w": 1356,
+   "h": 150,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 4,
+   "file": "eq_04_youngs_from_velocity.png",
+   "caption": "식 (4) — 종파 속도와 가정한 ν 에서 E",
+   "rotated_deg": 0,
+   "bbox": [
+    64.0,
+    100.0,
+    304.0,
+    131.0
+   ],
+   "w": 1334,
+   "h": 173,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq5_6",
+   "kind": "equation",
+   "label": "(5)(6)",
+   "page": 4,
+   "file": "eq_05_06_shear_bulk.png",
+   "caption": "식 (5) · (6) — G 와 체적탄성률 K 로 바꾸는 식",
+   "rotated_deg": 0,
+   "bbox": [
+    64.0,
+    147.0,
+    304.0,
+    206.0
+   ],
+   "w": 1334,
+   "h": 329,
+   "dpi": 400,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqS1",
+   "kind": "equation",
+   "label": "(S1)",
+   "page": 3,
+   "file": "eq_S1_phani_niyogi.png",
+   "caption": "식 (S1) — M = M0(1 − aP)^n",
+   "rotated_deg": 0,
+   "bbox": [
+    200.0,
+    164.0,
+    546.0,
+    188.0
+   ],
+   "w": 1923,
+   "h": 134,
+   "dpi": 400,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqS2_S3",
+   "kind": "equation",
+   "label": "(S2)(S3)",
+   "page": 3,
+   "file": "eq_S2_S3_linear_exponential.png",
+   "caption": "식 (S2) · (S3) — 직선 · 지수",
+   "rotated_deg": 0,
+   "bbox": [
+    200.0,
+    634.0,
+    546.0,
+    716.0
+   ],
+   "w": 1923,
+   "h": 456,
+   "dpi": 400,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eqS4",
+   "kind": "equation",
+   "label": "(S4)",
+   "page": 4,
+   "file": "eq_S4_power.png",
+   "caption": "식 (S4) — M = M0(1 − P)^n",
+   "rotated_deg": 0,
+   "bbox": [
+    200.0,
+    92.0,
+    546.0,
+    116.0
+   ],
+   "w": 1923,
+   "h": 134,
+   "dpi": 400,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "txt_p1_abstract_bulk_10_12_shear_5_6",
+   "kind": "text",
+   "label": "txt_p1_abstract_bulk_10_12_shear_5_6",
+   "page": 1,
+   "file": "txt_p1_abstract_bulk_10_12_shear_5_6.png",
+   "caption": "초록 — 체적 10–12 GPa · 전단 5–6 GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    309.0,
+    558.0,
+    398.0
+   ],
+   "w": 2050,
+   "h": 372,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p2_pellet_pressing_density_1p87",
+   "kind": "text",
+   "label": "txt_p2_pellet_pressing_density_1p87",
+   "page": 2,
+   "file": "txt_p2_pellet_pressing_density_1p87.png",
+   "caption": "가루 입경 · 누르는 조건 · 상대밀도 58 · 67 · 80 % 와 분모 1.87",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    543.0,
+    567.0,
+    764.0
+   ],
+   "w": 1024,
+   "h": 922,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p2_deng_bulk_23p3",
+   "kind": "text",
+   "label": "txt_p2_deng_bulk_23p3",
+   "page": 2,
+   "file": "txt_p2_deng_bulk_23p3.png",
+   "caption": "Sakuda E 18–25 GPa · Deng 의 K 23.3 · G 11.4 GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    577.0,
+    302.5,
+    765.0
+   ],
+   "w": 1022,
+   "h": 784,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p3_indentation_setup_oil",
+   "kind": "text",
+   "label": "txt_p3_indentation_setup_oil",
+   "page": 3,
+   "file": "txt_p3_indentation_setup_oil.png",
+   "caption": "광유 속 깊이 제어 압입 · 30 s 부하 · 30 s 유지 · 제하 30–120 s · 표면 기공 곡선 제외",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    67.0,
+    302.5,
+    285.5
+   ],
+   "w": 1022,
+   "h": 911,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p3_oil_stability_five_indents",
+   "kind": "text",
+   "label": "txt_p3_oil_stability_five_indents",
+   "page": 3,
+   "file": "txt_p3_oil_stability_five_indents.png",
+   "caption": "광유 안정성 — 담근 직후와 24 시간 뒤 5 번씩",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    285.5,
+    302.5,
+    354.5
+   ],
+   "w": 1022,
+   "h": 289,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p3_sample_modulus_definition",
+   "kind": "text",
+   "label": "txt_p3_sample_modulus_definition",
+   "page": 3,
+   "file": "txt_p3_sample_modulus_definition.png",
+   "caption": "시료 탄성률 E_s 의 정의 · ν 0.29 는 계산값 · 소성과 점/기공 탄성이 있다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    555.0,
+    302.5,
+    724.0
+   ],
+   "w": 1022,
+   "h": 705,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p3_acoustic_method",
+   "kind": "text",
+   "label": "txt_p3_acoustic_method",
+   "page": 3,
+   "file": "txt_p3_acoustic_method.png",
+   "caption": "초음파 — 펠릿 아홉 개 · 파형 다섯씩",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    597.0,
+    567.0,
+    737.0
+   ],
+   "w": 1024,
+   "h": 584,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p4_rebound_negative_pressure",
+   "kind": "text",
+   "label": "txt_p4_rebound_negative_pressure",
+   "page": 4,
+   "file": "txt_p4_rebound_negative_pressure.png",
+   "caption": "되튐 힘은 광유의 음압 탓이라는 저자의 풀이 (단을 넘어 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    221.0,
+    302.5,
+    316.0
+   ],
+   "w": 1024,
+   "h": 1360,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      57.5,
+      221.0,
+      302.5,
+      316.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      321.5,
+      68.0,
+      567.0,
+      299.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_depth_dependence_500nm",
+   "kind": "text",
+   "label": "txt_p4_depth_dependence_500nm",
+   "page": 4,
+   "file": "txt_p4_depth_dependence_500nm.png",
+   "caption": "깊이 100–1000 nm · 분산 차이는 유의하지 않음 (Levene) · 500 nm 를 고름",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    299.0,
+    567.0,
+    333.0
+   ],
+   "w": 1024,
+   "h": 698,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      321.5,
+      299.0,
+      567.0,
+      333.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      321.5,
+      587.0,
+      567.0,
+      720.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p5_ultrasonic_low_end",
+   "kind": "text",
+   "label": "txt_p5_ultrasonic_low_end",
+   "page": 5,
+   "file": "txt_p5_ultrasonic_low_end.png",
+   "caption": "초음파 값이 압입의 아래쪽이라는 비교와 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    572.0,
+    302.5,
+    686.5
+   ],
+   "w": 1022,
+   "h": 478,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p5_variance_confidence",
+   "kind": "text",
+   "label": "txt_p5_variance_confidence",
+   "page": 5,
+   "file": "txt_p5_variance_confidence.png",
+   "caption": "밀도와 흩어짐 — Levene 95 % 구간 · 골질의 견줌 (단을 넘어 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    686.5,
+    302.5,
+    765.0
+   ],
+   "w": 1024,
+   "h": 920,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      57.5,
+      686.5,
+      302.5,
+      765.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      321.5,
+      68.0,
+      567.0,
+      210.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p5_bulk_10_12_from_fig5b",
+   "kind": "text",
+   "label": "txt_p5_bulk_10_12_from_fig5b",
+   "page": 5,
+   "file": "txt_p5_bulk_10_12_from_fig5b.png",
+   "caption": "그림 5b 에서 체적 10–12 GPa 를 얻고 전단 5–6 GPa 로 바꾸는 문장 (표를 건너 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    210.0,
+    567.0,
+    245.0
+   ],
+   "w": 1024,
+   "h": 289,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      321.5,
+      210.0,
+      567.0,
+      245.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      321.5,
+      389.0,
+      567.0,
+      423.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p5_extrapolation_16_sakuda",
+   "kind": "text",
+   "label": "txt_p5_extrapolation_16_sakuda",
+   "page": 5,
+   "file": "txt_p5_extrapolation_16_sakuda.png",
+   "caption": "100 % 외삽 16.0 ± 2.7 GPa · Sakuda 와 견줌",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    423.0,
+    567.0,
+    619.5
+   ],
+   "w": 1024,
+   "h": 820,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p5_shear_8_li_cell_short",
+   "kind": "text",
+   "label": "txt_p5_shear_8_li_cell_short",
+   "page": 5,
+   "file": "txt_p5_shear_8_li_cell_short.png",
+   "caption": "전단 ~8 GPa · Li 대칭 셀의 단락 (쪽을 넘어 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    621.0,
+    567.0,
+    765.0
+   ],
+   "w": 1024,
+   "h": 691,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      321.5,
+      621.0,
+      567.0,
+      765.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      57.5,
+      68.0,
+      302.5,
+      89.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p6_sem_cracks_nanograins",
+   "kind": "text",
+   "label": "txt_p6_sem_cracks_nanograins",
+   "page": 6,
+   "file": "txt_p6_sem_cracks_nanograins.png",
+   "caption": "SEM — 균열 · 10s–100s nm 입자 · 입자 안 균열이라는 풀이 (그림을 건너 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    90.5,
+    302.5,
+    124.0
+   ],
+   "w": 1022,
+   "h": 466,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      57.5,
+      90.5,
+      302.5,
+      124.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      57.5,
+      533.0,
+      302.5,
+      611.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p6_conclusions",
+   "kind": "text",
+   "label": "txt_p6_conclusions",
+   "page": 6,
+   "file": "txt_p6_conclusions.png",
+   "caption": "결론 — 체적 10–12 GPa · 100 % 치밀 16 GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    232.0,
+    567.0,
+    416.0
+   ],
+   "w": 1024,
+   "h": 768,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p6_competing_interest",
+   "kind": "text",
+   "label": "txt_p6_competing_interest",
+   "page": 6,
+   "file": "txt_p6_competing_interest.png",
+   "caption": "이해 관계 문구",
+   "rotated_deg": 0,
+   "bbox": [
+    321.5,
+    562.5,
+    567.0,
+    617.0
+   ],
+   "w": 1024,
+   "h": 228,
+   "dpi": 300,
+   "src": "34._Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_S2_oil_stability",
+   "kind": "text",
+   "label": "txt_S2_oil_stability",
+   "page": 2,
+   "file": "txt_S2_oil_stability.png",
+   "caption": "SI — 24 시간 동안 뚜렷한 변화가 없다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    95.0,
+    546.0,
+    163.0
+   ],
+   "w": 2000,
+   "h": 285,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_S3_S4_porosity_fits",
+   "kind": "text",
+   "label": "txt_S3_S4_porosity_fits",
+   "page": 3,
+   "file": "txt_S3_S4_porosity_fits.png",
+   "caption": "SI — M 을 영률이라 적고 체적탄성률로 맞춘 글 · 세 식의 결과 (쪽을 넘어 이음)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    200.0,
+    546.0,
+    293.0
+   ],
+   "w": 2000,
+   "h": 672,
+   "dpi": 300,
+   "src": "34._Sup_Multi-Scale_Mechanical_Behavior_of_the_Li3PS4_Solid-Phase_Electrolyte.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      66.0,
+      200.0,
+      546.0,
+      293.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      66.0,
+      129.0,
+      546.0,
+      197.0
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}
