@@ -1012,3 +1012,7 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-27] L. Zhang et al., Nat. Nanotechnol. 15 (2) (2020) 94. — 도금 응력 식 σ_p V_m = FΔφ 와 작은 Li 필라멘트의 성장 응력 (duan2023 참고 43) — 카드 없음 확인
 - [듀엣2 · 12-27] C.E. Athanasiou et al., Matter 3 (1) (2020) 212. — rGO 를 섞어 SE 의 인성을 올린 앞선 보기 · 인성을 잰 방법 (duan2023 참고 57 · 받을 목록 32번의 2022 년 논문과 다른 편) — 카드 없음 확인
 - [듀엣2 · 12-27] (낮음) S.K. Otto et al., Adv. Mater. Interfaces 9 (2022) 2102387. — LPSCl 의 SEI 두께 200–300 nm 와 구멍 (duan2023 참고 53) — 카드 없음 확인
+- [듀엣2 · 12-27] C. Yuan, X. Gao, Y. Jia, W. Zhang, Q. Wu, J. Xu, Nano Energy 2021, 86, 106057. — 적층 압력과 입계를 넣은 고체전해질 균열 상장 (wang2023_phase_field ref 20 · 이 논문에 없는 둘) — 카드 없음 확인
+- [듀엣2 · 12-27] C. Yuan, W. Lu, J. Xu, Adv. Energy Mater. 2021, 11, 2101807. — 갇힌 Li 의 압력 (Faraday 응력) 으로 균열을 여는 반대쪽 모형 (wang2023_phase_field ref 18) — 카드 없음 확인
+- [듀엣2 · 12-27] T. H. Wan, F. Ciucci, Electrochim. Acta 2020, 331, 135355. — 고체전해질이 Li⁺ 농도로 부푼다는 가정의 선례 (LiPON) · 계수 Ω 의 근거를 찾을 자리 (wang2023_phase_field ref 46) — 카드 없음 확인
+- [듀엣2 · 12-27] Y. Qi, C. Ban, S. J. Harris, Joule 2020, 4, 2599. — 표면 잔류 압축으로 Li 침투를 막자는 제안의 원전 (wang2023_phase_field ref 34) — 카드 없음 확인
