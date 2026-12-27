@@ -1,0 +1,1290 @@
+figure,series,x,x_unit,y,y_unit,note
+Fig1c,"two particles, MPFEM mesh (circle)",0.0047,delta/R0,0.32,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0146,delta/R0,0.727,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0149,delta/R0,0.844,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0171,delta/R0,0.95,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.02,delta/R0,0.95,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0229,delta/R0,0.95,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.027,delta/R0,0.967,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0333,delta/R0,0.973,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0425,delta/R0,1.032,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.057,delta/R0,1.1,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0708,delta/R0,1.112,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0794,delta/R0,1.112,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.081,delta/R0,1.173,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0834,delta/R0,1.184,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0881,delta/R0,1.2,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0927,delta/R0,1.2,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.0995,delta/R0,1.193,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1093,delta/R0,1.299,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1121,delta/R0,1.342,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1146,delta/R0,1.358,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1186,delta/R0,1.357,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1238,delta/R0,1.372,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1321,delta/R0,1.368,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.145,delta/R0,1.368,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1526,delta/R0,1.368,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1546,delta/R0,1.497,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1575,delta/R0,1.54,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1663,delta/R0,1.54,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1701,delta/R0,1.555,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1756,delta/R0,1.555,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1873,delta/R0,1.569,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"two particles, MPFEM mesh (circle)",0.1998,delta/R0,1.583,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘
+Fig1c,"square array, MPFEM mesh (square)",0.0044,delta/R0,0.377,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0055,delta/R0,0.562,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0125,delta/R0,0.888,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0316,delta/R0,1.141,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0383,delta/R0,1.314,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0419,delta/R0,1.314,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0495,delta/R0,1.326,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0518,delta/R0,1.566,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0546,delta/R0,1.581,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0568,delta/R0,1.583,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0599,delta/R0,1.598,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0638,delta/R0,1.598,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0696,delta/R0,1.877,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0729,delta/R0,2.081,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0756,delta/R0,2.095,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0788,delta/R0,2.105,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0858,delta/R0,2.136,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0881,delta/R0,2.529,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.091,delta/R0,2.769,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0938,delta/R0,2.829,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.096,delta/R0,2.873,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.0991,delta/R0,2.926,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.1029,delta/R0,3.407,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.1072,delta/R0,3.676,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square)",0.1112,delta/R0,3.836,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0014,delta/R0,0.21,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0026,delta/R0,0.22,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0071,delta/R0,0.59,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0083,delta/R0,0.61,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0118,delta/R0,0.70,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0135,delta/R0,0.99,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0140,delta/R0,1.02,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0209,delta/R0,1.03,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"square array, MPFEM mesh (square), overlapped markers",0.0250,delta/R0,1.03,F/sigma_y,래스터 · 겹쳐서 가려진 표식 · 보이는 변에서 가운데를 되짚은 대강 값 · δ/R ±0.0005 · F ±0.02
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00088,delta/R0,0.30,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00123,delta/R0,0.32,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00148,delta/R0,0.34,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00178,delta/R0,0.36,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00318,delta/R0,0.44,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00400,delta/R0,0.46,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00472,delta/R0,0.48,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00611,delta/R0,0.66,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00718,delta/R0,0.68,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00768,delta/R0,0.70,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00778,delta/R0,0.72,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00878,delta/R0,0.74,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00894,delta/R0,0.76,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.00994,delta/R0,0.78,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.01005,delta/R0,0.80,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"fine mesh (solid line), left edge at small indentation",0.01087,delta/R0,0.82,F/sigma_y,래스터 · 굵은 실선의 왼쪽 가장자리 (선 가운데는 이보다 δ/R 약 0.001 오른쪽) · 세 배열의 선이 겹친 곳 · 기울기 확인용
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0209,delta/R0,1.065,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0249,delta/R0,1.047,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0266,delta/R0,1.209,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0276,delta/R0,1.412,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0294,delta/R0,1.466,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0318,delta/R0,1.502,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0354,delta/R0,1.518,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0401,delta/R0,1.817,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0415,delta/R0,1.947,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0446,delta/R0,1.991,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0474,delta/R0,2.105,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0503,delta/R0,2.912,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0509,delta/R0,3.028,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0521,delta/R0,3.142,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, MPFEM mesh (triangle)",0.0532,delta/R0,3.242,F/sigma_y,래스터 · 눈금 δ/R ±0.0005 · F ±0.02 · δ 는 입자 하나의 몫 · 힘을 무엇으로 나눴는지는 축에 σy 만 적힘 · 겹친 표식은 뺌
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0302,delta/R0,1.4,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.035,delta/R0,1.6,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0364,delta/R0,1.7,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.041,delta/R0,2.0,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0426,delta/R0,2.1,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0438,delta/R0,2.2,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.046,delta/R0,2.4,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.047,delta/R0,2.6,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0486,delta/R0,2.8,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0508,delta/R0,3.4,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.0514,delta/R0,3.6,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"hexagonal array, fine mesh (solid line)",0.052,delta/R0,3.8,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.0651,delta/R0,1.8,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.0702,delta/R0,1.95,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.0808,delta/R0,2.3,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.0858,delta/R0,2.4,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.0911,delta/R0,2.6,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.1002,delta/R0,3.05,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.101,delta/R0,3.2,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.1043,delta/R0,3.35,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.1044,delta/R0,3.5,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"square array, fine mesh (solid line)",0.1084,delta/R0,3.8,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.0626,delta/R0,1.106,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.0784,delta/R0,1.174,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.1035,delta/R0,1.25,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.1385,delta/R0,1.368,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.1415,delta/R0,1.404,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.1823,delta/R0,1.562,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,"two particles, fine mesh (solid line)",0.1926,delta/R0,1.573,F/sigma_y,래스터 · 굵은 실선을 가로 (또는 세로) 로 훑음 · δ/R ±0.0008 · F ±0.03
+Fig1c,similarity solution (dashed line),0.0387,delta/R0,1.192,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0553,delta/R0,1.429,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0638,delta/R0,1.53,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0734,delta/R0,1.655,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0766,delta/R0,1.677,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0799,delta/R0,1.706,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0831,delta/R0,1.738,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0924,delta/R0,1.835,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0956,delta/R0,1.864,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.0988,delta/R0,1.892,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.102,delta/R0,1.925,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1114,delta/R0,2.014,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1146,delta/R0,2.043,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1184,delta/R0,2.079,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1216,delta/R0,2.108,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1315,delta/R0,2.187,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1347,delta/R0,2.215,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.138,delta/R0,2.237,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1479,delta/R0,2.334,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1514,delta/R0,2.348,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1552,delta/R0,2.373,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1584,delta/R0,2.406,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1683,delta/R0,2.474,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1715,delta/R0,2.496,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1747,delta/R0,2.517,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1782,delta/R0,2.542,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1885,delta/R0,2.614,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1917,delta/R0,2.628,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1949,delta/R0,2.654,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig1c,similarity solution (dashed line),0.1981,delta/R0,2.679,F/sigma_y,래스터 · 점선 가운데 · F = 6.03·sqrt(δ/R0) 로 0.01 안에서 맞음
+Fig2,axial stress at D 0.95,100,particles,1.11,Sigma_z/sigma_y,벡터 · ±0.002 · 다이 · 마찰 안 적힘 · 400 의 막대는 +0.017/-0.018 (배치 셋의 표준편차)
+Fig2,axial stress at D 0.95,200,particles,1.03,Sigma_z/sigma_y,벡터 · ±0.002 · 다이 · 마찰 안 적힘 · 400 의 막대는 +0.017/-0.018 (배치 셋의 표준편차)
+Fig2,axial stress at D 0.95,400,particles,0.988,Sigma_z/sigma_y,벡터 · ±0.002 · 다이 · 마찰 안 적힘 · 400 의 막대는 +0.017/-0.018 (배치 셋의 표준편차)
+Fig2,axial stress at D 0.95,800,particles,0.903,Sigma_z/sigma_y,벡터 · ±0.002 · 다이 · 마찰 안 적힘 · 400 의 막대는 +0.017/-0.018 (배치 셋의 표준편차)
+Fig2,axial stress at D 0.95,1600,particles,0.861,Sigma_z/sigma_y,벡터 · ±0.002 · 다이 · 마찰 안 적힘 · 400 의 막대는 +0.017/-0.018 (배치 셋의 표준편차)
+Fig2,CPU time,100,particles,1.1,hours,벡터 · 로그축 · ±2 %
+Fig2,CPU time,200,particles,2.71,hours,벡터 · 로그축 · ±2 %
+Fig2,CPU time,400,particles,9.8,hours,벡터 · 로그축 · ±2 %
+Fig2,CPU time,800,particles,72,hours,벡터 · 로그축 · ±2 %
+Fig2,CPU time,1600,particles,531,hours,벡터 · 로그축 · ±2 %
+Fig3,MPFEM mu 0.192,0.7774,D,0.0,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.78,D,0.0,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.7834,D,0.011,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.7854,D,0.011,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.7874,D,0.023,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.7935,D,0.023,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.7968,D,0.046,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8009,D,0.058,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8049,D,0.07,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8096,D,0.104,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8143,D,0.138,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8197,D,0.173,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8251,D,0.22,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8311,D,0.254,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8372,D,0.3,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8445,D,0.335,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8513,D,0.369,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8593,D,0.416,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8674,D,0.451,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8761,D,0.496,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.8856,D,0.555,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.895,D,0.612,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9057,D,0.67,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9165,D,0.739,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9273,D,0.832,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9393,D,0.913,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9515,D,1.04,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9642,D,1.202,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9763,D,1.433,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9884,D,1.756,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9965,D,2.472,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,MPFEM mu 0.192,0.9968,D,3.189,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.7854,D,0.0,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.7868,D,0.023,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.7874,D,0.035,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.7935,D,0.15,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.8049,D,0.3,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.8271,D,0.508,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.8526,D,0.612,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.8795,D,0.751,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.901,D,0.889,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9306,D,1.051,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9467,D,1.155,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9561,D,1.247,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9656,D,1.351,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.975,D,1.501,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9831,D,1.779,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9938,D,2.218,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9978,D,2.715,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 100,0.9983,D,3.187,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.7854,D,0.0,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.7868,D,0.127,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.7887,D,0.185,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.7928,D,0.289,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.7968,D,0.347,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8029,D,0.416,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8096,D,0.462,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8311,D,0.555,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8526,D,0.647,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8755,D,0.762,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.8983,D,0.924,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9487,D,1.213,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9763,D,1.605,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.981,D,1.721,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9871,D,1.871,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9958,D,2.565,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9992,D,3.038,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,PHAD (simplified FEM) E/sigma_y 1000,0.9993,D,3.19,Sigma_m/sigma_y,벡터 표식 가운데 · D ±0.0007 · Σm ±0.015 · 등방 · D 는 탄성 변형을 고친 값 · 0.7854 에서 시작
+Fig3,Torre line (axis check),0.78,D,0.878,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.8096,D,0.959,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.8399,D,1.063,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.8701,D,1.178,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.8997,D,1.329,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.9299,D,1.536,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.9602,D,1.859,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.9898,D,2.657,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig3,Torre line (axis check),0.9958,D,3.189,p/sigma_y,벡터 · 식 (4) 와 0.015 안에서 같음
+Fig4a,MPFEM mu 0,0.81,D,0.012,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8107,D,0.013,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8158,D,0.018,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8213,D,0.032,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8273,D,0.042,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8337,D,0.06,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8405,D,0.039,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8478,D,0.032,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0,0.8499,D,0.035,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.81,D,0.026,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8107,D,0.029,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8158,D,0.055,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8213,D,0.086,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8273,D,0.128,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8337,D,0.174,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8405,D,0.177,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8478,D,0.234,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.100,0.8499,D,0.239,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.81,D,0.092,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8107,D,0.096,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8158,D,0.123,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8213,D,0.159,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8273,D,0.195,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8337,D,0.24,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8405,D,0.279,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8478,D,0.315,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.192,0.8498,D,0.325,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.81,D,0.163,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8107,D,0.167,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8158,D,0.195,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8213,D,0.221,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8273,D,0.247,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8337,D,0.268,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8405,D,0.304,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.8478,D,0.346,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,MPFEM mu 0.300,0.85,D,0.357,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,PHAD mu 0.300,0.81,D,0.35,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,PHAD mu 0.300,0.8269,D,0.505,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,PHAD mu 0.300,0.85,D,0.602,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · 꼭짓점
+Fig4a,DEM mu 0,0.8135,D,0.004,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.814,D,0.014,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.815,D,0.023,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.816,D,0.028,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.817,D,0.031,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.818,D,0.034,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.819,D,0.038,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.82,D,0.041,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.821,D,0.044,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.822,D,0.048,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.823,D,0.051,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.824,D,0.054,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.825,D,0.058,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.826,D,0.066,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.827,D,0.079,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.828,D,0.093,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.829,D,0.107,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.83,D,0.122,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.831,D,0.136,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.832,D,0.15,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.833,D,0.164,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.834,D,0.179,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.835,D,0.194,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.836,D,0.208,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.837,D,0.222,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.838,D,0.236,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.839,D,0.25,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.84,D,0.263,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.841,D,0.276,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.842,D,0.289,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.843,D,0.301,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.844,D,0.312,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.845,D,0.323,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.846,D,0.333,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.847,D,0.343,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.848,D,0.354,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.849,D,0.364,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0,0.85,D,0.374,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.8135,D,0.004,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.814,D,0.062,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.815,D,0.113,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.816,D,0.146,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.817,D,0.171,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.818,D,0.191,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.819,D,0.211,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.82,D,0.229,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.821,D,0.247,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.822,D,0.264,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.823,D,0.28,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.824,D,0.295,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.825,D,0.309,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.826,D,0.322,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.827,D,0.336,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.828,D,0.349,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.829,D,0.361,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.83,D,0.374,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.831,D,0.386,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.832,D,0.398,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.833,D,0.41,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.834,D,0.421,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.835,D,0.432,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.836,D,0.443,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.837,D,0.454,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.838,D,0.464,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.839,D,0.475,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.84,D,0.485,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.841,D,0.495,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.842,D,0.505,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.843,D,0.515,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.844,D,0.525,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.845,D,0.535,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.846,D,0.544,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.847,D,0.554,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.848,D,0.564,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.849,D,0.574,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu 0.1,0.85,D,0.584,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.8135,D,0.004,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.814,D,0.075,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.815,D,0.136,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.816,D,0.171,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.817,D,0.202,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.818,D,0.229,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.819,D,0.252,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.82,D,0.274,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.821,D,0.294,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.822,D,0.314,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.823,D,0.332,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.824,D,0.35,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.825,D,0.367,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.826,D,0.383,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.827,D,0.398,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.828,D,0.414,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.829,D,0.429,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.83,D,0.444,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.831,D,0.456,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.832,D,0.469,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.833,D,0.482,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.834,D,0.495,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.835,D,0.508,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.836,D,0.521,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.837,D,0.534,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.838,D,0.547,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.839,D,0.559,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.84,D,0.571,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.841,D,0.583,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.842,D,0.594,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.843,D,0.605,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.844,D,0.616,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.845,D,0.626,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.846,D,0.636,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.847,D,0.646,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.848,D,0.655,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.849,D,0.665,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf,0.85,D,0.674,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.8135,D,0.004,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.814,D,0.076,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.815,D,0.146,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.816,D,0.188,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.817,D,0.221,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.818,D,0.249,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.819,D,0.276,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.82,D,0.301,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.821,D,0.324,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.822,D,0.346,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.823,D,0.367,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.824,D,0.385,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.825,D,0.403,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.826,D,0.42,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.827,D,0.437,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.828,D,0.453,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.829,D,0.469,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.83,D,0.485,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.831,D,0.501,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.832,D,0.516,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.833,D,0.531,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.834,D,0.546,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.835,D,0.56,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.836,D,0.574,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.837,D,0.588,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.838,D,0.602,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.839,D,0.615,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.84,D,0.628,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.841,D,0.641,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.842,D,0.653,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.843,D,0.665,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.844,D,0.677,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.845,D,0.689,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.846,D,0.7,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.847,D,0.712,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.848,D,0.724,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.849,D,0.735,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4a,DEM mu inf no-rot,0.85,D,0.747,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 등방 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,MPFEM mu 0.100,0.81,D,0.016,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8143,D,0.031,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8197,D,0.069,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8255,D,0.12,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8317,D,0.162,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8384,D,0.193,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8456,D,0.221,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.100,0.8499,D,0.255,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.81,D,0.033,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8143,D,0.045,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8197,D,0.082,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8255,D,0.124,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8317,D,0.169,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8384,D,0.203,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8456,D,0.258,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.192,0.8499,D,0.295,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.81,D,0.129,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8143,D,0.159,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8197,D,0.203,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8255,D,0.235,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8317,D,0.269,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8384,D,0.307,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8456,D,0.334,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,MPFEM mu 0.300,0.8498,D,0.359,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 꼭짓점
+Fig4b,DEM (label) mu 0.0,0.8136,D,0.015,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.814,D,0.102,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.815,D,0.158,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.816,D,0.205,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.817,D,0.242,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.818,D,0.276,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.819,D,0.31,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.82,D,0.339,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.821,D,0.364,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.822,D,0.388,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.823,D,0.41,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.824,D,0.432,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.825,D,0.453,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.826,D,0.473,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.827,D,0.492,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.828,D,0.51,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.829,D,0.527,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.83,D,0.544,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.831,D,0.56,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.832,D,0.576,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.833,D,0.593,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.834,D,0.608,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.835,D,0.624,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.836,D,0.639,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.837,D,0.653,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.838,D,0.667,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.839,D,0.68,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.84,D,0.693,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.841,D,0.706,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.842,D,0.718,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.843,D,0.73,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.844,D,0.742,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.845,D,0.754,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.846,D,0.765,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.847,D,0.777,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.848,D,0.788,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.849,D,0.799,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu 0.0,0.85,D,0.808,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.8135,D,0.012,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.814,D,0.118,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.815,D,0.184,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.816,D,0.237,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.817,D,0.276,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.818,D,0.309,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.819,D,0.34,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.82,D,0.368,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.821,D,0.394,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.822,D,0.417,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.823,D,0.439,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.824,D,0.46,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.825,D,0.48,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.826,D,0.499,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.827,D,0.518,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.828,D,0.537,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.829,D,0.555,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.83,D,0.573,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.831,D,0.59,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.832,D,0.606,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.833,D,0.622,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.834,D,0.638,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.835,D,0.653,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.836,D,0.668,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.837,D,0.682,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.838,D,0.696,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.839,D,0.709,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.84,D,0.722,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.841,D,0.734,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.842,D,0.746,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.843,D,0.757,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.844,D,0.769,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.845,D,0.781,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.846,D,0.793,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.847,D,0.804,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.848,D,0.815,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.849,D,0.827,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) mu inf,0.85,D,0.836,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.8135,D,0.012,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.814,D,0.123,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.815,D,0.223,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.816,D,0.291,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.817,D,0.347,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.818,D,0.395,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.819,D,0.437,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.82,D,0.474,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.821,D,0.509,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.822,D,0.542,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.823,D,0.572,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.824,D,0.601,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.825,D,0.629,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.826,D,0.657,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.827,D,0.684,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.828,D,0.71,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.829,D,0.734,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.83,D,0.758,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.831,D,0.781,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.832,D,0.803,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.833,D,0.824,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.834,D,0.846,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.835,D,0.867,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.836,D,0.888,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.837,D,0.909,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.838,D,0.929,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.839,D,0.949,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.84,D,0.969,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.841,D,0.989,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.842,D,1.009,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.843,D,1.027,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.844,D,1.045,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.845,D,1.062,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.846,D,1.079,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.847,D,1.096,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.848,D,1.112,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.849,D,1.128,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM mu inf no-rot,0.85,D,1.139,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.8135,D,0.012,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.814,D,0.11,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.815,D,0.167,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.816,D,0.211,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.817,D,0.249,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.818,D,0.285,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.819,D,0.319,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.82,D,0.348,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.821,D,0.372,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.822,D,0.396,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.823,D,0.418,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.824,D,0.439,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.825,D,0.46,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.826,D,0.48,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.827,D,0.501,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.828,D,0.52,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.829,D,0.538,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.83,D,0.555,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.831,D,0.572,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.832,D,0.589,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.833,D,0.604,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.834,D,0.619,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.835,D,0.634,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.836,D,0.648,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.837,D,0.662,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.838,D,0.676,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.839,D,0.69,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.84,D,0.705,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.841,D,0.719,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.842,D,0.733,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.843,D,0.747,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.844,D,0.76,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.845,D,0.774,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.846,D,0.788,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.847,D,0.802,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.848,D,0.815,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.849,D,0.83,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4b,DEM (label) affine mu inf,0.85,D,0.841,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,MPFEM mu 0,0.8094,D,0.014,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8143,D,0.021,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8197,D,0.017,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8255,D,0.031,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8317,D,0.041,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8385,D,0.052,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.8456,D,0.096,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,MPFEM mu 0,0.85,D,0.12,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · 꼭짓점
+Fig4c,DEM mu 0,0.8138,D,0.005,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.814,D,0.014,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.815,D,0.026,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.816,D,0.032,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.817,D,0.038,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.818,D,0.043,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.819,D,0.047,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.82,D,0.052,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.821,D,0.056,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.822,D,0.06,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.823,D,0.064,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.824,D,0.068,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.825,D,0.073,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.826,D,0.079,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.827,D,0.087,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.828,D,0.099,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.829,D,0.113,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.83,D,0.129,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.831,D,0.145,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.832,D,0.162,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.833,D,0.18,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.834,D,0.198,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.835,D,0.216,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.836,D,0.234,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.837,D,0.249,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.838,D,0.265,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.839,D,0.281,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.84,D,0.296,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.841,D,0.31,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.842,D,0.323,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.843,D,0.337,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.844,D,0.35,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.845,D,0.364,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.846,D,0.377,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.847,D,0.39,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.848,D,0.403,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.849,D,0.416,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM mu 0,0.85,D,0.427,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.8138,D,0.005,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.814,D,0.059,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.815,D,0.14,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.816,D,0.189,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.817,D,0.229,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.818,D,0.261,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.819,D,0.29,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.82,D,0.317,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.821,D,0.341,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.822,D,0.363,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.823,D,0.383,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.824,D,0.402,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.825,D,0.421,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.826,D,0.44,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.827,D,0.459,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.828,D,0.476,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.829,D,0.493,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.83,D,0.509,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.831,D,0.525,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.832,D,0.539,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.833,D,0.553,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.834,D,0.567,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.835,D,0.58,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.836,D,0.593,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.837,D,0.606,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.838,D,0.618,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.839,D,0.631,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.84,D,0.643,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.841,D,0.655,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.842,D,0.667,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.843,D,0.678,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.844,D,0.69,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.845,D,0.702,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.846,D,0.713,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.847,D,0.725,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.848,D,0.736,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.849,D,0.747,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig4c,DEM affine mu 0,0.85,D,0.759,Sigma_z/sigma_y,벡터 · D ±0.0002 · Σz ±0.005 · 다이 · 마찰 0 · Redanz & Fleck (2001) 곡선을 0.001 간격으로 뽑음
+Fig5,"mean Z, E/H 0 mu 0",0.88,D,4.12,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0 mu 0",0.9,D,5.38,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0 mu 0",0.95,D,5.76,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 0 mu 0",0.88,D,1.42,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0 mu 0",0.9,D,0.96,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0 mu 0",0.95,D,0.46,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"mean Z, E/H 0 mu 0.192",0.88,D,4.54,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0 mu 0.192",0.9,D,4.88,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0 mu 0.192",0.95,D,5.34,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 0 mu 0.192",0.88,D,1.03,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0 mu 0.192",0.9,D,0.86,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0 mu 0.192",0.95,D,0.67,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"mean Z, E/H 0.5 mu 0",0.88,D,3.72,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0.5 mu 0",0.9,D,5.24,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0.5 mu 0",0.95,D,5.78,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 0.5 mu 0",0.88,D,1.44,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0.5 mu 0",0.9,D,1.06,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0.5 mu 0",0.95,D,0.44,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"mean Z, E/H 0.5 mu 0.192",0.88,D,4.39,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0.5 mu 0.192",0.9,D,4.73,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 0.5 mu 0.192",0.95,D,5.31,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 0.5 mu 0.192",0.88,D,1.03,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0.5 mu 0.192",0.9,D,0.89,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 0.5 mu 0.192",0.95,D,0.67,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"mean Z, E/H 1.05 mu 0",0.88,D,3.0,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 1.05 mu 0",0.9,D,4.81,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 1.05 mu 0",0.95,D,5.67,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 1.05 mu 0",0.88,D,1.4,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 1.05 mu 0",0.9,D,1.21,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 1.05 mu 0",0.95,D,0.56,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"mean Z, E/H 1.05 mu 0.192",0.88,D,4.23,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 1.05 mu 0.192",0.9,D,4.54,Z,그림 안에 인쇄된 값
+Fig5,"mean Z, E/H 1.05 mu 0.192",0.95,D,5.22,Z,그림 안에 인쇄된 값
+Fig5,"S_Z, E/H 1.05 mu 0.192",0.88,D,0.93,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 1.05 mu 0.192",0.9,D,0.83,Z,그림 안에 인쇄된 값 (표준편차)
+Fig5,"S_Z, E/H 1.05 mu 0.192",0.95,D,0.67,Z,그림 안에 인쇄된 값 (표준편차)
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7774,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7815,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7833,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7879,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7911,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7943,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.7976,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8017,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8059,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8109,D,0.012,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8159,D,0.019,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8213,D,0.031,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8274,D,0.041,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8338,D,0.058,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8407,D,0.038,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.848,D,0.028,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8557,D,0.044,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8635,D,0.116,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8727,D,0.138,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8819,D,0.21,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.8914,D,0.339,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.902,D,0.442,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.913,D,0.546,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.9245,D,0.64,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.9369,D,0.737,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis read as 0-1.2),0.9502,D,0.85,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7774,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7815,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7833,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7879,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7911,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7943,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.7976,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8017,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8059,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8109,D,0.109,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8159,D,0.114,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8213,D,0.123,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8274,D,0.131,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8338,D,0.143,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8407,D,0.128,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.848,D,0.121,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8557,D,0.133,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8635,D,0.187,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8727,D,0.204,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8819,D,0.257,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.8914,D,0.354,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.902,D,0.432,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.913,D,0.509,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.9245,D,0.58,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.9369,D,0.653,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0 (axis as printed 0.10-1.00),0.9502,D,0.738,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7774,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7801,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7833,D,0.006,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7857,D,0.009,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7879,D,0.016,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7911,D,0.019,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7943,D,0.021,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.7976,D,0.034,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8017,D,0.044,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8059,D,0.067,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8109,D,0.096,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8159,D,0.122,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8213,D,0.158,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8274,D,0.196,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8338,D,0.238,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8407,D,0.277,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.848,D,0.317,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8553,D,0.355,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8635,D,0.397,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8722,D,0.432,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8819,D,0.474,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.8914,D,0.533,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.902,D,0.595,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.913,D,0.653,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.9245,D,0.724,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.9369,D,0.808,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis read as 0-1.2),0.9502,D,0.895,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7774,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7801,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7833,D,0.104,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7857,D,0.107,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7879,D,0.112,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7911,D,0.114,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7943,D,0.116,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.7976,D,0.126,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8017,D,0.133,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8059,D,0.151,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8109,D,0.172,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8159,D,0.191,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8213,D,0.218,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8274,D,0.247,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8338,D,0.279,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8407,D,0.308,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.848,D,0.337,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8553,D,0.366,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8635,D,0.398,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8722,D,0.424,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8819,D,0.456,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.8914,D,0.5,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.902,D,0.546,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.913,D,0.59,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.9245,D,0.643,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.9369,D,0.706,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_z mu 0.192 (axis as printed 0.10-1.00),0.9502,D,0.772,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.7774,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.7815,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.7833,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.7911,D,0.002,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.7943,D,0.006,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8017,D,0.006,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8059,D,0.009,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8109,D,0.012,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8159,D,0.021,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8213,D,0.034,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8274,D,0.048,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8338,D,0.071,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8407,D,0.048,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.848,D,0.048,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8557,D,0.064,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8635,D,0.125,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8727,D,0.2,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8819,D,0.332,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.8914,D,0.452,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.902,D,0.566,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.913,D,0.656,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.9245,D,0.75,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.9369,D,0.844,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis read as 0-1.2),0.9502,D,0.951,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.7774,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.7815,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.7833,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.7911,D,0.102,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.7943,D,0.104,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8017,D,0.104,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8059,D,0.107,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8109,D,0.109,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8159,D,0.116,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8213,D,0.126,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8274,D,0.136,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8338,D,0.153,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8407,D,0.136,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.848,D,0.136,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8557,D,0.148,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8635,D,0.194,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8727,D,0.25,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8819,D,0.349,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.8914,D,0.439,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.902,D,0.524,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.913,D,0.592,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.9245,D,0.662,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.9369,D,0.733,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0 (axis as printed 0.10-1.00),0.9502,D,0.813,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7774,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7801,D,-0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7833,D,0.006,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7857,D,0.012,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7879,D,0.019,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7911,D,0.016,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7943,D,0.031,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.7976,D,0.048,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8017,D,0.058,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8059,D,0.083,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8109,D,0.119,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8159,D,0.151,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8213,D,0.19,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8274,D,0.232,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8338,D,0.274,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8407,D,0.313,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.848,D,0.345,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8553,D,0.394,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8635,D,0.436,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8722,D,0.474,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8819,D,0.517,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.8914,D,0.572,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.902,D,0.633,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.913,D,0.692,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.9245,D,0.763,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.9369,D,0.85,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis read as 0-1.2),0.9502,D,0.928,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 세로축을 (b)(c) 처럼 0–1.2 로 읽은 값 (Fig. 3 · 4a · 7a · 7c 와 맞는 읽기) · ±0.006
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7774,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7801,D,0.099,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7833,D,0.104,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7857,D,0.109,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7879,D,0.114,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7911,D,0.112,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7943,D,0.123,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.7976,D,0.136,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8017,D,0.143,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8059,D,0.162,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8109,D,0.189,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8159,D,0.213,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8213,D,0.242,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8274,D,0.274,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8338,D,0.305,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8407,D,0.335,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.848,D,0.359,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8553,D,0.395,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8635,D,0.427,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8722,D,0.456,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8819,D,0.488,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.8914,D,0.529,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.902,D,0.575,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.913,D,0.619,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.9245,D,0.672,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.9369,D,0.738,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6a,Sigma_x mu 0.192 (axis as printed 0.10-1.00),0.9502,D,0.796,Sigma/sigma_y,벡터 꼭짓점 · E/H 0 · 인쇄된 눈금 0.10–1.00 그대로 (다른 그림과 안 맞는 읽기) · ±0.005
+Fig6b,Sigma_z mu 0,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.7851,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.7875,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.7967,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8008,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8049,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8095,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8141,D,0.023,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8196,D,0.017,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8256,D,0.033,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8316,D,0.039,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8385,D,0.052,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8458,D,0.097,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8532,D,0.139,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8614,D,0.181,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8702,D,0.248,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8798,D,0.281,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.8895,D,0.422,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.9001,D,0.538,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.9115,D,0.627,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.9235,D,0.747,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.9364,D,0.859,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0,0.9502,D,0.968,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7797,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7829,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7851,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7875,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7935,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.7967,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8008,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8049,D,0.026,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8095,D,0.033,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8146,D,0.046,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8196,D,0.084,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8256,D,0.126,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8316,D,0.168,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8385,D,0.203,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8458,D,0.258,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8532,D,0.325,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8614,D,0.393,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8702,D,0.464,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8798,D,0.544,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.8895,D,0.608,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.9001,D,0.676,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.9115,D,0.74,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.9235,D,0.83,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.9364,D,0.93,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_z mu 0.192,0.9502,D,1.029,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.7875,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.7902,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.7935,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.7967,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8049,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8095,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8141,D,0.017,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8196,D,0.02,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8256,D,0.033,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8316,D,0.023,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8385,D,0.046,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8458,D,0.075,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8532,D,0.107,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8614,D,0.113,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8702,D,0.193,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8798,D,0.232,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.8895,D,0.306,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.9001,D,0.357,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.9115,D,0.422,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.9235,D,0.505,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.9364,D,0.595,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0,0.9502,D,0.698,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7797,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7829,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7851,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7875,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7902,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7935,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.7967,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8008,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8049,D,0.023,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8095,D,0.03,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8146,D,0.046,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8196,D,0.071,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8256,D,0.104,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8316,D,0.136,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8385,D,0.158,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8458,D,0.181,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8532,D,0.213,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8614,D,0.245,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8702,D,0.277,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8798,D,0.316,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.8895,D,0.357,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.9001,D,0.406,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.9115,D,0.457,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.9235,D,0.518,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.9364,D,0.589,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6b,Sigma_x mu 0.192,0.9502,D,0.673,Sigma/sigma_y,벡터 꼭짓점 · E/H 0.5 · ±0.006
+Fig6c,Sigma_z mu 0,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7787,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7797,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7824,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7843,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7861,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7889,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.7943,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.798,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8017,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8058,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8104,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8155,D,0.02,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.821,D,0.026,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.827,D,0.039,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8334,D,0.078,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8403,D,0.149,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8477,D,0.207,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8559,D,0.229,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8646,D,0.22,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8743,D,0.29,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8844,D,0.448,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.8955,D,0.528,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.9079,D,0.576,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.9207,D,0.679,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.935,D,0.833,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0,0.9502,D,0.968,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7787,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7797,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7824,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7843,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7861,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7889,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7916,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.7943,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.798,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8017,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8058,D,0.017,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8104,D,0.039,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8155,D,0.071,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.821,D,0.123,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.827,D,0.174,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8334,D,0.242,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8403,D,0.303,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8477,D,0.361,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8559,D,0.419,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8646,D,0.48,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8743,D,0.544,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8844,D,0.608,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.8955,D,0.673,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.9074,D,0.747,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.9207,D,0.821,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.935,D,0.926,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_z mu 0.192,0.9502,D,1.036,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.7943,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.798,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8017,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8058,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8104,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8155,D,0.01,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.821,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.827,D,0.043,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8334,D,0.062,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8403,D,0.088,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8477,D,0.139,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8559,D,0.165,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8646,D,0.174,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8743,D,0.184,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8844,D,0.274,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.8955,D,0.329,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.9079,D,0.351,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.9207,D,0.396,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.935,D,0.483,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0,0.9502,D,0.592,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7773,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7843,D,0.001,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7861,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7889,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7916,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.7943,D,0.004,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.798,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8017,D,0.007,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8058,D,0.014,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8104,D,0.026,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8155,D,0.043,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.821,D,0.068,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.827,D,0.097,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8334,D,0.123,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8403,D,0.149,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8477,D,0.171,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8559,D,0.2,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8646,D,0.229,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8743,D,0.264,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8844,D,0.296,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.8955,D,0.332,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.9074,D,0.374,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.9207,D,0.419,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.935,D,0.483,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig6c,Sigma_x mu 0.192,0.9502,D,0.573,Sigma/sigma_y,벡터 꼭짓점 · E/H 1.05 · ±0.006
+Fig7a,"E/H 0, mu 0, D 0.86",0.12,Sigma_m/sigma_y,-0.009,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7a,"E/H 0, mu 0, D 0.88",0.273,Sigma_m/sigma_y,-0.123,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7a,"E/H 0, mu 0, D 0.90",0.506,Sigma_m/sigma_y,-0.121,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7a,"E/H 0, mu 0, D 0.92",0.694,Sigma_m/sigma_y,-0.112,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7a,"E/H 0, mu 0, D 0.95",0.902,Sigma_m/sigma_y,-0.102,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.84",0.198,Sigma_m/sigma_y,-0.042,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.86",0.343,Sigma_m/sigma_y,-0.076,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.88",0.451,Sigma_m/sigma_y,-0.085,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.90",0.574,Sigma_m/sigma_y,-0.082,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.92",0.729,Sigma_m/sigma_y,-0.061,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7b,"E/H 0, mu 0.100, D 0.95",0.925,Sigma_m/sigma_y,-0.055,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.82",0.175,Sigma_m/sigma_y,-0.03,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.84",0.296,Sigma_m/sigma_y,-0.035,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.86",0.415,Sigma_m/sigma_y,-0.038,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.88",0.496,Sigma_m/sigma_y,-0.041,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.90",0.616,Sigma_m/sigma_y,-0.039,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.92",0.742,Sigma_m/sigma_y,-0.041,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7c,"E/H 0, mu 0.192, D 0.95",0.913,Sigma_m/sigma_y,-0.031,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.80",0.131,Sigma_m/sigma_y,-0.029,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.82",0.244,Sigma_m/sigma_y,-0.046,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.84",0.329,Sigma_m/sigma_y,-0.048,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.86",0.443,Sigma_m/sigma_y,-0.043,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.88",0.525,Sigma_m/sigma_y,-0.039,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.90",0.616,Sigma_m/sigma_y,-0.036,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.92",0.736,Sigma_m/sigma_y,-0.039,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7d,"E/H 0, mu 0.300, D 0.95",0.929,Sigma_m/sigma_y,-0.044,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001
+Fig7a,"E/H 0.25, mu 0, D 0.95",0.918,Sigma_m/sigma_y,0.216,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 자취에서의 차례로 정함
+Fig7a,"E/H 0.5, mu 0, D 0.95",0.832,Sigma_m/sigma_y,0.269,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 Fig. 6 끝점과 맞춰 정함
+Fig7b,"E/H 0.25, mu 0.100, D 0.95",0.937,Sigma_m/sigma_y,0.177,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 자취에서의 차례로 정함
+Fig7b,"E/H 0.5, mu 0.100, D 0.95",0.871,Sigma_m/sigma_y,0.31,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 Fig. 6 끝점과 맞춰 정함
+Fig7c,"E/H 0.25, mu 0.192, D 0.95",0.959,Sigma_m/sigma_y,0.173,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 자취에서의 차례로 정함
+Fig7c,"E/H 0.5, mu 0.192, D 0.95",0.851,Sigma_m/sigma_y,0.356,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 Fig. 6 끝점과 맞춰 정함
+Fig7c,"E/H 1.05, mu 0.192, D 0.95",0.804,Sigma_m/sigma_y,0.467,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 Fig. 6 끝점과 맞춰 정함
+Fig7d,"E/H 0.25, mu 0.300, D 0.95",0.948,Sigma_m/sigma_y,0.167,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 자취에서의 차례로 정함
+Fig7d,"E/H 0.5, mu 0.300, D 0.95",0.853,Sigma_m/sigma_y,0.366,Sigma/sigma_y,래스터 600 dpi 표식 가운데 · Σm ±0.002 · Σ ±0.001 · E/H 는 Fig. 6 끝점과 맞춰 정함
+Fig8,shear failure line angle,0,mu,25.8,deg,"래스터 · ±0.05° · (Σm, Σ) 평면의 기울기 각"
+Fig8,shear failure line angle,0.1,mu,35.4,deg,"래스터 · ±0.05° · (Σm, Σ) 평면의 기울기 각"
+Fig8,shear failure line angle,0.192,mu,37.8,deg,"래스터 · ±0.05° · (Σm, Σ) 평면의 기울기 각"
+Fig8,shear failure line angle,0.3,mu,38.0,deg,"래스터 · ±0.05° · (Σm, Σ) 평면의 기울기 각"
+Fig9a,"non-affine deviation, E/H 0 mu 0.192",0.8,D,0.246,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0 mu 0.192",0.85,D,0.352,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0 mu 0.192",0.9,D,0.424,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0 mu 0.192",0.95,D,0.466,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0.192",0.8,D,0.25,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0.192",0.85,D,0.514,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0.192",0.9,D,0.518,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0.192",0.95,D,0.522,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 1.05 mu 0.192",0.8,D,0.273,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 1.05 mu 0.192",0.85,D,0.6,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 1.05 mu 0.192",0.9,D,0.764,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 1.05 mu 0.192",0.95,D,0.832,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0",0.8,D,0.282,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0",0.85,D,0.681,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0",0.9,D,0.858,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9a,"non-affine deviation, E/H 0.5 mu 0",0.95,D,0.932,particle radii,래스터 · ±0.005 · 바깥 3 반지름 뺌 · 0.80 은 표식이 겹쳐 ±0.02
+Fig9b,E/H 1.05 mu 0.192,0.7962,D,33.9,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8003,D,46.0,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8044,D,42.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8086,D,28.5,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8134,D,16.9,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8189,D,18.4,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8253,D,8.7,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8314,D,4.1,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8386,D,2.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8453,D,3.6,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.853,D,3.1,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.8613,D,1.5,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.87,D,0.9,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.879,D,1.6,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.889,D,0.55,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 1.05 mu 0.192,0.9,D,0.06,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.7876,D,24.9,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.7927,D,26.5,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.7966,D,23.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8005,D,22.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8048,D,20.7,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.809,D,17.1,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8137,D,14.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8191,D,5.4,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8253,D,4.0,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.832,D,2.5,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0.5 mu 0.192,0.8453,D,0.7,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.7874,D,9.2,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.79,D,16.1,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.7929,D,14.1,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.7962,D,12.6,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.8003,D,10.7,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.8042,D,8.9,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.8078,D,2.65,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.8132,D,2.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.8187,D,3.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.825,D,0.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig9b,E/H 0 mu 0.192,0.831,D,0.3,(1/N)dZ/dD,래스터 · D ±0.0005 · 세로 ±0.3 · 접촉 수와 밀도 증분으로 나눔
+Fig11a,E/H 0 mu 0.192,0.8079,D,5.48,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8157,D,6.0,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8237,D,6.39,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8331,D,6.54,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8435,D,6.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8551,D,6.77,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8675,D,6.91,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8812,D,7.07,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.8966,D,7.22,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.9125,D,7.38,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.9307,D,7.43,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0 mu 0.192,0.9495,D,7.38,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.808,D,6.83,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8148,D,8.46,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8227,D,9.23,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8322,D,9.47,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8422,D,9.99,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8533,D,10.2,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8657,D,10.2,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8792,D,10.3,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.8948,D,10.45,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.9114,D,10.5,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.9297,D,10.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 0.5 mu 0.192,0.9497,D,10.76,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8033,D,7.9,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.81,D,9.74,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8179,D,11.3,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8266,D,11.9,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8363,D,12.5,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.847,D,12.9,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8601,D,13.4,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.8738,D,13.8,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.89,D,14.15,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.9074,D,14.5,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.927,D,14.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11a,E/H 1.05 mu 0.192,0.9495,D,14.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.807,D,4.7,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8143,D,6.77,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8222,D,8.3,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8318,D,10.3,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.842,D,11.7,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8536,D,12.1,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8658,D,13.1,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.8796,D,13.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.895,D,14.3,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.9116,D,14.6,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.9297,D,14.8,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0,0.95,D,14.8,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.8222,D,6.37,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.8318,D,6.7,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.842,D,7.06,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.8536,D,7.45,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.8658,D,7.7,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.8796,D,7.8,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.895,D,7.84,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.9116,D,7.97,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.9297,D,8.15,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌
+Fig11b,E/H 0.5 mu 0.300,0.95,D,8.15,deg,래스터 · ±0.1° · 바깥 3 반지름 뺌 · D 0.80 아래의 겹친 표식은 뺌

@@ -6904,5 +6904,12 @@
   "pdfs": [
    "40._The_viscoplastic_compaction_of_composite_powders.pdf"
   ]
+ },
+ "procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density": {
+  "figures": 40,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "41._Simulation_of_multi-axial_compaction_of_granular_media_from_loose_to_high_relative_densities.pdf"
+  ]
  }
 }

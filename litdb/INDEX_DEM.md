@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 503편 · 생성 2026-12-27
+> digest 504편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -280,7 +280,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (107편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (108편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -364,6 +364,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `park2026_thiolene_sbr_binder_assb` | Park 2026 (Adv. Funct. Mater. 36, e16017) — Thiol-Ene Click으로 SBR 바인더 다면 개질(접착 grafting + 가교 cross-linking), 저압 작동 ASSB ★우리 소재계(LPSCl+NCM)·BINDER-화학 중심 | MPM | 2026-07-28 | 🖼 5 |
 | `perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem` | 비정질 Li₃PS₄ 펠릿을 255 · 510 MPa 로 10 분 · 15 시간 눌러 본 기공 — 저자는 시간이 전체 기공을 바꾸지 않는다고 적었다가 (p.4) 결론 절에서는 전체 기공 (그 크기) 과 이어짐에 영향을 준다고 적는다 (p.13). 무게와 두께로 셈한 기공은 255 MPa 에서 15.2 ± 1.2 → 11.6 | experiment - cold powder compaction / densification of a sol | 2026-12-27 | 🖼 46 |
 | `pfeffer2001_dry_particle_coating_engineered_particulates` | 건식 입자 코팅 총설 — 큰 호스트 (1–200 µm) 에 서브마이크론 게스트를 기계력만으로 붙이는 다섯 장치 (Mechanofusion · Hybridizer · MAIC · Theta Composer · 회전 유동층) · 정렬 혼합 (Hersey) 의 영구판 · 탈응집 → 부착 → 재분배 세 단계 · 피복률은 게스트가 | review + exp + DEM (dry particle coating devices — mechanofu | 2026-10-13 | 🖼 44 |
+| `procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density` | 크기가 하나인 원판 800 개를 입자마다 유한요소로 나눠 상대밀도 0.78 에서 0.95 까지 누르면 (2D MPFEM · granular powder compaction) — 같은 밀도 0.83–0.85 에서 드는 응력이 닮음 접촉식 DEM (Redanz & Fleck 2001) 의 0.43–0.58 배다 (마찰 0.3 | MPFEM 2D (입자마다 유한요소 · ABAQUS 명시 동역학) · granular powder compa | 2026-12-27 | 🖼 40 |
 | `qin2026_bilayer_cathode_cgmd_dem_graded_thick_electrode` | 이중층(bilayer) NMC111 후막 양극의 제조 이력 전체(슬러리 → 적층 → 건조 → 캘린더링 → 스프링백)를 CGMD-DEM 으로 — 설계한 공극 경사는 건조 뒤엔 살아 있지만 캘린더링에서 뒤집힌다 · 혼합 영역 확대 · τ_z 급증 — Qin · Fernandez · Scurtu · Wohlfahrt-Mehre | CGMD/DEM (LAMMPS; LJ + JKR; XCT 실형상 다구 응집체 AM + CBSA→CBD; 슬러 | 2026-09-27 | 🖼 8 |
 | `rosner2026_sulfide_se_dry_film_electrochemical_stability` | Li₆PS₅Cl 분리막에서 같은 PTFE 함량이라도 접기를 늘리면 막은 강해지지만 저전위에서 전자전도와 Li 소모가 커진다 — 최소 섬유화·저함량 막을 쓴 Si 파우치의 1300회 후 82.1%는 1C 운전 용량이 아니라 C/50 점검 용량이다 — Rosner et al. (Advanced Functional Materi | 실험 · 황화물 건식 분리막 · PTFE 섬유화/인장 · 이온/전자전도 · Li 적정/정전위 유지 · XPS | 2026-11-29 | 🖼 34 |
 | `sangros2019_dem_calendering_lib_electrode` | LIB 전극 calendering(압연)을 DEM으로 — 단일 NMC 입자 탄소성 접촉모델(나노압입 보정) + 바인더 bond 모델 + ~17% 점탄성 회복 — Sangrós Giménez (Powder Technology 2019) | DEM (in-house, 나노압입 실험 보정 + calendering 실측 검증) | 2026-06-26 | 🖼 14 |
