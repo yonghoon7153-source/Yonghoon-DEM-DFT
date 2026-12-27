@@ -1,0 +1,1192 @@
+{
+ "slug": "lee2021_stack_pressure_measurement_li_sulfide_se_interface_evolution",
+ "dpi": 300,
+ "maxpx": 3200,
+ "generated": "2026-12-27",
+ "sources": [
+  "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+  "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "key_note": "page = PDF 쪽 (본문 인쇄 쪽 = 3260 + PDF 쪽 · SI 는 PDF 쪽 = 인쇄 쪽). f<N> · fS<N> 그림 · tS1 표 · x_… 근거 문단 (txt_p<인쇄 쪽> · txt_sp<SI 쪽>). 번호 붙은 식은 원문에 없다.",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 1953,
+  "method": "PDF 에 박힌 원 래스터에서 축 틀과 눈금으로 맞춰 색으로 좇음. 되살려 본 것: 24.8 · 27.6 MPa → 24.79 · 27.58 · 단락 3.67 · 18.8 · 9.6 · 27 h → 3.65 · 18.78 · 9.58 · 27.17 · 저항 147.6 → 148.7 Ω·cm²."
+ },
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Schematic of the solid-state battery assembly used herein (left) and illustration of the diﬀerent degradation mechanisms of Li10SnP2S12 (LSPS)- and Li6PS5Cl (LPSC)-based symmetric cells (right). (b) Stack pressure evolution after pressing to an initial stack pressure of 30 MPa and holding at open circuit for two diﬀerent symmetric cells based on LSPS (red) and LPSC (blue). The top panel shows the evolution of stack pressure, and the bottom panel shows the time derivative of the stack pressure (thinner lines), along with thicker trend lines from a polynomial ﬁt. The time derivative of the stack pressure was smoothened with a Savitzky-Golay ﬁlter.33 (c) Plot of total resistance as a function of time for the LSPS (red) and LPSC (blue) cells held at open circuit. (d) Electrochemical impedance spectra measured every 3 h for each cell during the open-circuit hold in (b) used to generate the total resistance plot in (c); total resistance is given as the intersection of the semicircles with the x-axis. All pellets used in (b−d) were compacted at 125 MPa during fabrication.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    65,
+    567,
+    529
+   ],
+   "w": 2122,
+   "h": 1935,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Voltage curves (red) and stack pressure proﬁles (blue) of two LSPS symmetric cells with initial stack pressure of 30 MPa (top panel) and the time derivatives of the stack pressure with the corresponding trend lines (bottom panel). One cell was operated at 0.5 mA cm−2 after being held at open circuit for 10 h (solid lines), and the other cell was held at open circuit for the entire experiment (dotted lines). Both pellets were fabricated by compressing at 125 MPa. (b) Plot of total resistance with time for the cell with current applied (blue) and the cell held at open circuit (black), as extracted from EIS data. (c) Cross-sectional SEM images of the cathodic Li electrode and LSPS from the cell with applied current, using a secondary electron (SE) detector (left) and a backscattered electron (BSE) detector (right). (d) Magniﬁed SEM images of the boundary between the reacted interphase (left) and unreacted LSPS (right) from the cell with the applied current taken from the region with the red box in (c).",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    65,
+    567,
+    548
+   ],
+   "w": 2122,
+   "h": 2014,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) Voltage traces (red) and stack pressure curves (blue) from two LSPS symmetric cells with an initial stack pressure of 30 MPa. Intermittent current was applied to one cell (0.5 mA cm−2, solid lines) with 3 h of current followed by 3 h of open-circuit hold. The second cell was held at open circuit (dotted lines). (b) Voltage traces (red) and stack pressure curves (blue) from two LSPS symmetric cells with a lower initial stack pressure of 5 MPa; one cell had intermittent current applied (0.5 mA cm−2, solid lines), and the other was held at open circuit (dotted lines). (c, d) Evolution of the total resistance extracted from EIS for the two cells with 30 MPa stack pressure (c) and the two cells with 5 MPa stack pressure (d). All LSPS pellets in this ﬁgure were fabricated at 125 MPa. (e, f) Schematic illustration of the Li/LSPS interface showing diﬀerent contact conditions under a higher stack pressure of 30 MPa (e) and a lower stack pressure of 5 MPa (f).",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    65,
+    567,
+    510
+   ],
+   "w": 2122,
+   "h": 1855,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a, b) Voltage curves (red) and stack pressure evolution (blue) of four LPSC cells with an initial stack pressure of 30 MPa (a) and 15 MPa (b) (top panels), along with the time derivatives of the stack pressure curves (bottom panels). The LPSC pellets were fabricated at either 125 MPa (solid lines) or 250 MPa (dotted lines). All cells were subjected to a current density of 0.5 mA cm−2. (c) Cross-sectional SEM image of a wide region of the cathodic Li electrode from the experiments in panel (b), where 15 MPa stack pressure was applied for a pellet fabricated at 125 MPa (top panel). The bottom panel shows a pristine Li electrode before plating from a sample fabricated at 125 MPa. (d) Magniﬁed SEM images of the red box from (c), including both SE (top panel) and BSE (bottom panel) images.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    65,
+    567,
+    459
+   ],
+   "w": 2122,
+   "h": 1643,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Schematic illustration showing the overall behavior of (a) LSPS and (b) LPSC as determined from our experiments. The vertical arrows denote the relative magnitude of stack pressure reduction during operation of the cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    221,
+    567,
+    478
+   ],
+   "w": 1022,
+   "h": 1072,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Electrochemical impedance spectra of Au/SSEs/Au cells based on LSPS and LPSC solid electrolyte materials tested under 30 MPa of stack pressure. Both pellets were fabricated at 125 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    398
+   ],
+   "w": 2013,
+   "h": 1376,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a, b) Stack pressure evolution (top panel) and the time-derivative of the stack pressure along with trend lines fitted with a polynomial (bottom panel) for four different cells based on LSPS (a) and LPSC (b). All cells were initially pressed to a stack pressure of 30 MPa and held at open circuit. (a) The LSPS pellets were fabricated at 125 MPa (red) or 62.5 MPa (black), and (b) the LPSC pellets were fabricated at 125 (blue) or 250 MPa (black). (c, d) Electrochemical impedance spectra measured every 3 h for the four different cells shown in (a) and (b). The data show very similar trends regardless of pellet fabrication pressure, but the initial total resistance of the cells is slightly lower for higher fabrication pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    595
+   ],
+   "w": 2013,
+   "h": 2197,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Comparison of the stack pressure evolution for the Cu/SSE/Cu cells based on LSPS (a) and LPSC (b). The cells were pressed under initial stack pressures of 30 MPa (top panels), 15 MPa (middle panels), and 5 MPa (bottom panels). The orange lines in each plot are from cells that do not have any battery materials, while the other lines are from cells that have Cu/SSE/Cu constructions with the SSE created with different fabrication loads (as given in the legends).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    474
+   ],
+   "w": 2013,
+   "h": 1692,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Cross-sectional SEM images of the same LSPS (a) and LPSC (b) cells from Figure 1b and c, which were subjected to an initial stack pressure of 30 MPa and held at open circuit. In (a) and (b), low- magnification images are in the left panel, higher-magnification secondary electron (SE) images are in the top-right panel, and backscattered electron (BSE) images from the same area are in the bottom-right panel. (c) High-magnification SEM images of the boundary region between the unreacted LSPS and interphase (left column, with the boundary colored in yellow). SE images are in the top panel and BSE images are in the bottom panel; the magnified regions in the red and blue boxes are shown in the pairs of images in the middle column and right column, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    604
+   ],
+   "w": 2013,
+   "h": 2234,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. (a, b) Electrochemical impedance spectra of the LSPS cells operated at 0.5 mA cm-2 (blue) and held at open circuit (black) shown in Figure 2a. Panel (b) is a magnified view of the orange dotted box in (a). (c) The same SE SEM images as shown in Figure 2d, with BSE images also included in the bottom row.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    556
+   ],
+   "w": 2013,
+   "h": 2034,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Voltage and stack pressure profiles of two different Li/LSPS/Li cells using the same current density and stack pressure conditions shown in Figure 2a.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    322
+   ],
+   "w": 2013,
+   "h": 1059,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Cross-sectional SEM images of the cathodic electrode of the cell shown in Figure 2a using a SE (a) and BSE (b) detector, and EDS mapping images for the elements sulfur (c), tin (d), phosphorous (e), and copper (f). The intensities of the sulfur and phosphorous EDS signal in the interphase are reduced due to the insertion of Li, which differentiates the interphase from the unreacted LSPS.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    577
+   ],
+   "w": 2013,
+   "h": 2122,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 12,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. (a, b) XRD patterns of the pristine LSPS pellet (a) and the cathodic electrode after reduction at 0.5 mA cm-2, which includes the thick interphase (b). (c, d) The reference peaks of LSPS, Li2S, and Li3P (c), as well as Li and Cu foil (d). The peaks at 26.8°, 31.0°, 44.4°, and 52.2° after interphase formation match well with the Li2S reference pattern, indicating that Li2S is present in the interphase.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    502
+   ],
+   "w": 2013,
+   "h": 1809,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 13,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. (a) Magnified graph from Figure 3a with the x-axis ranging between 8 h and 40 h of testing time and the y-axis ranging between 22 and 27 MPa stack pressure (top panel). The time-derivatives of the stack pressure curves are shown in the bottom panel (thinner lines), along with thicker trend lines. The derivative of the stack pressure is more negative during current application and is closer to zero during the open circuit period, confirming that the applied current accelerates stack pressure decay. (b) EIS data for two cells with intermittent current applied (blue) or held at open circuit (black). The inset table shows the total resistance values of the cell with applied current. (c) Cross-sectional SEM images of the cathodic electrode detected using SE (left) and BSE detectors (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    634
+   ],
+   "w": 2013,
+   "h": 2359,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 14,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. (a) Magnified graph from Figure 3b for LSPS cells with 5 MPa initial stack pressure (top panel) and the time-derivative of stack pressure (bottom). (b) EIS profiles of the same LSPS cells. (c) High- magnification SEM images of the cathodic electrode using SE (left) and BSE (right) detectors.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    497
+   ],
+   "w": 2013,
+   "h": 1788,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 15,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Voltage (red) and current curves (black) from the LSPS symmetric cells in Figure 3a and b with intermittent current applied. These plots show the applied current explicitly.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    258
+   ],
+   "w": 2013,
+   "h": 792,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 16,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. (a) Voltage and stack pressure curves of LSPS cells (top panel) with the same current density (0.5 mA cm-2) applied to one and the same initial stack pressure (30 MPa) as that used in the main text, with the difference being that the LSPS pellets were fabricated at 62.5 MPa. The time-derivatives of the stack pressure, along with fitted trend lines, are shown in the bottom panel. (b) Plot of the total resistance of the two LSPS cells with 0.5 mA cm-2 current applied after a 10 h open-circuit hold (blue), as well as the other cell held at open circuit (black). (c) Electrochemical impedance spectra of the two LSPS cells under applied current (blue) and held at open circuit (black). (d) Cross-sectional SEM images of the cell with applied current acquired with a SE (left) and a BSE (right) detector.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    497
+   ],
+   "w": 2013,
+   "h": 1788,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 17,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. (a, b) Voltage curves and stack pressure evolution of four different LSPS symmetric cells with initial stack pressure of 5 MPa. The LSPS pellets were fabricated at 125 MPa (a) and 62.5 MPa (b). One cell in each panel was operated at 0.5 mA cm-2 after an initial open-circuit hold for 10 h (solid lines), and the other cell in each panel was held at open circuit (dotted lines). (c, d) Plot of the total resistance versus time for the four different cells, with the cells in (c) fabricated at 125 MPa and the cells in (d) fabricated at 62.5 MPa. The blue lines are for the cells with applied current and the black lines are for the cells held at open circuit. (e, f) Electrochemical impedance spectra for the four LSPS cells used to plot the total resistance in (c, d), with pellets fabricated at 125 MPa (e) and 62.5 MPa (f).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    611
+   ],
+   "w": 2013,
+   "h": 2263,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 18,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. (a, b) Voltage and stack pressure curves of LPSC cells under initial stack pressure of 30 MPa (a) and 15 MPa. The LPSC pellets in this figure were fabricated at 62.5 MPa and cells were subjected to a current density of 0.5 mA cm-2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    476
+   ],
+   "w": 2013,
+   "h": 1701,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 19,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. (a, c) SEM images of the milled LPSC electrolytes compressed at 125 MPa (a) and 250 MPa (c), with the top panel showing the front surface of the milled region and the bottom panel showing the same image after binary segmentation of the pores. (b, d) Full three-dimensional tomographic reconstruction of the LPSC electrolyte compressed at 125 MPa (b) and 250 MPa (d). The segmented pores are colored in green. Each image used for reconstruction was elongated in the vertical direction to adjust for the compressive distortion arising from the angle of 52° between the milling ion beam and the imaging electron beam.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    659
+   ],
+   "w": 2013,
+   "h": 2463,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 20,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Schematics of LPSC cells showing pellets fabricated at 125 MPa (left) and 250 MPa (right). The lower fabrication load results in lower density and increased porosity, whereas the higher fabrication load densifies the pellet to a greater degree. The presence of internal porosity in the pellet allows for Li filaments to fill these pores, accelerating short circuiting.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    376
+   ],
+   "w": 2013,
+   "h": 1284,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 21,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. (a, d) Voltage and stack pressure profiles of four LPSC cells with applied current density of 0.5 mA cm-2 after 10-h open-circuit holds (top panels). The blue solid lines are from pellets fabricated at 125 MPa and the black dotted lines are from pellets fabricated at 250 MPa. The time-derivatives of the stack pressure curves are shown in the bottom panels. The LPSC cells were run under two different initial stack pressures, 30 MPa (a) and 15 MPa (d). (b, e) Plot of total resistance versus time of four different LPSC cells with stack pressures of 30 MPa (b) and 15 MPa (e). (c, f) Electrochemical impedance spectra of the four LPSC cells used to plot the total resistance in (b, e).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    630
+   ],
+   "w": 2013,
+   "h": 2342,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 22,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. (a, b) Electrochemical impedance spectra for the four LPSC cells in Figure 4, under 30 MPa (a) and 15 MPa (b) of initial stack pressure. (c, d) Plot of the total impedance versus time, based on the impedance curves shown in (a, b). The blue lines are for the pellets fabricated at 125 MPa and the black lines are for the pellets fabricated at 250 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    456
+   ],
+   "w": 2013,
+   "h": 1617,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 23,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Voltage curves (red) and stack pressure evolution (blue) of four LPSC cells with the same current density and stack pressure conditions as shown in Figure 4b and Figure S16d; these experiments show consistent behavior among multiple cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    352
+   ],
+   "w": 2013,
+   "h": 1184,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 24,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. (a, b) Voltage and stack pressure curves of LPSC cells with 5 MPa initial stack pressure under a current density of 0.5 mA cm-2, with an initial open-circuit hold of 10 min (a) and 10 h (b). The LPSC pellets in this figure were fabricated at 125 MPa (solid lines) and 250 MPa (dotted lines). (c, d) Electrochemical impedance spectra just before running the four LPSC cells in (a) and (b), held at open circuit for 10 min (c) and 10 hours (d).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    475
+   ],
+   "w": 2013,
+   "h": 1697,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "Table S1",
+   "page": 25,
+   "file": "tab_S1.png",
+   "caption": "Table S1. The measured density of LSPS and LPSC pellets fabricated at different compaction pressures, along with the relative density in parentheses.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    549,
+    236
+   ],
+   "w": 2013,
+   "h": 701,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "recrop": "2026-12-27 듀엣2 litdb-curator: 도구 크롭을 설명문 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3263_materials_conductivity",
+   "kind": "text",
+   "label": "p3263_materials_conductivity",
+   "page": 3,
+   "file": "txt_p3263_materials_conductivity.png",
+   "caption": "두 SE 의 전도도 1.9 · 1.8 mS/cm (Au 셀) · 고른 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    555,
+    303,
+    707
+   ],
+   "w": 1022,
+   "h": 634,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3263_four_causes_no_li",
+   "kind": "text",
+   "label": "p3263_four_causes_no_li",
+   "page": 3,
+   "file": "txt_p3263_four_causes_no_li.png",
+   "caption": "열린 회로에서 30 → 24.8 · 27.6 MPa · 압력이 주는 네 까닭 · Li 없이는 절반 아래",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    555,
+    567,
+    765
+   ],
+   "w": 1022,
+   "h": 1089,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 3,
+     "bbox": [
+      322,
+      555,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      58,
+      517,
+      303,
+      565
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3264_interphase_volume_li_flow",
+   "kind": "text",
+   "label": "p3264_interphase_volume_li_flow",
+   "page": 4,
+   "file": "txt_p3264_interphase_volume_li_flow.png",
+   "caption": "계면층이 생기면 부피가 줄어 압력이 준다 · Li 흐름의 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    563.5,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 841,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3264_eis_open_circuit",
+   "kind": "text",
+   "label": "p3264_eis_open_circuit",
+   "page": 4,
+   "file": "txt_p3264_eis_open_circuit.png",
+   "caption": "LSPS 저항 47.9 → 147.6 · 성형압이 달라도 같은 경향 · 계면층 30–40 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    517,
+    567,
+    720
+   ],
+   "w": 1022,
+   "h": 846,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3265_lsps_current_slope",
+   "kind": "text",
+   "label": "p3265_lsps_current_slope",
+   "page": 5,
+   "file": "txt_p3265_lsps_current_slope.png",
+   "caption": "전류를 켜면 압력이 더 빨리 준다 · 31 h 뒤 1 V 로 분극하며 기울기가 되돌아온다",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    67,
+    303,
+    345
+   ],
+   "w": 1022,
+   "h": 1159,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3265_sections_1_2_interphase_350um",
+   "kind": "text",
+   "label": "p3265_sections_1_2_interphase_350um",
+   "page": 5,
+   "file": "txt_p3265_sections_1_2_interphase_350um.png",
+   "caption": "구간 1 · 2 · 공극도 생길 것 · 계면층 350 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    343.5,
+    303,
+    676.5
+   ],
+   "w": 1022,
+   "h": 1388,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3265_section3_contact_loss",
+   "kind": "text",
+   "label": "p3265_section3_contact_loss",
+   "page": 5,
+   "file": "txt_p3265_section3_contact_loss.png",
+   "caption": "구간 3 = 접촉 손실 (likely) · 15 mAh/cm² ≈ Li 의 70 %",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    676.2,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 759,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 5,
+     "bbox": [
+      58,
+      676.2,
+      303,
+      765
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      322,
+      67,
+      567,
+      157
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3265_5mpa_immediate_polarization",
+   "kind": "text",
+   "label": "p3265_5mpa_immediate_polarization",
+   "page": 5,
+   "file": "txt_p3265_5mpa_immediate_polarization.png",
+   "caption": "5 MPa: 압력은 갈리지 않는데 바로 분극",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    389.2,
+    567,
+    587
+   ],
+   "w": 1022,
+   "h": 825,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3265_contact_over_density",
+   "kind": "text",
+   "label": "p3265_contact_over_density",
+   "page": 5,
+   "file": "txt_p3265_contact_over_density.png",
+   "caption": "LSPS 는 밀도보다 적층압 (접촉) 이 정한다 · 86.4 · 91.3 %",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    588.2,
+    567,
+    742
+   ],
+   "w": 1022,
+   "h": 642,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3266_lpsc_short_filament_postulate",
+   "kind": "text",
+   "label": "p3266_lpsc_short_filament_postulate",
+   "page": 6,
+   "file": "txt_p3266_lpsc_short_filament_postulate.png",
+   "caption": "LPSCl 단락 3.67 · 18.8 h · 필라멘트가 기공을 채운다 (likely)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    465,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 1606,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 6,
+     "bbox": [
+      58,
+      465,
+      303,
+      765
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      322,
+      466,
+      567,
+      548
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3266_density_fib",
+   "kind": "text",
+   "label": "p3266_density_fib",
+   "page": 6,
+   "file": "txt_p3266_density_fib.png",
+   "caption": "아르키메데스 97.8 · 92.2 % 와 FIB 단층",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    547.4,
+    567,
+    694.6
+   ],
+   "w": 1022,
+   "h": 615,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3266_mechanical_vs_electrochemical",
+   "kind": "text",
+   "label": "p3266_mechanical_vs_electrochemical",
+   "page": 6,
+   "file": "txt_p3266_mechanical_vs_electrochemical.png",
+   "caption": "10 h 쉰 뒤 전류: 쉬는 동안은 같고 전류 뒤에 갈린다",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    696.3,
+    567,
+    765
+   ],
+   "w": 1022,
+   "h": 809,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 6,
+     "bbox": [
+      322,
+      696.3,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      58,
+      67,
+      303,
+      189.3
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3267_15mpa_polarization_54pct",
+   "kind": "text",
+   "label": "p3267_15mpa_polarization_54pct",
+   "page": 7,
+   "file": "txt_p3267_15mpa_polarization_54pct.png",
+   "caption": "15 MPa 9.6 · 27 h · 0.03 → 0.09 V · 54 % · 압력이 평평해짐",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    190.3,
+    303,
+    543
+   ],
+   "w": 1022,
+   "h": 1471,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3267_5mpa_short",
+   "kind": "text",
+   "label": "p3267_5mpa_short",
+   "page": 7,
+   "file": "txt_p3267_5mpa_short.png",
+   "caption": "5 MPa LPSCl 은 3 h 안에 단락 · 압력 변화 미미",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    543.2,
+    303,
+    652.8
+   ],
+   "w": 1022,
+   "h": 457,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3267_sem_plated_li",
+   "kind": "text",
+   "label": "p3267_sem_plated_li",
+   "page": 7,
+   "file": "txt_p3267_sem_plated_li.png",
+   "caption": "도금 뒤 Li 단면 · 계면층 몇 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    654.4,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 620,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 7,
+     "bbox": [
+      58,
+      654.4,
+      303,
+      765
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      67,
+      567,
+      102
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3267_conclusion_diagnostic",
+   "kind": "text",
+   "label": "p3267_conclusion_diagnostic",
+   "page": 7,
+   "file": "txt_p3267_conclusion_diagnostic.png",
+   "caption": "LSPS 와 LPSCl 의 압력 신호 정리 · 진단 도구라는 주장",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    101.8,
+    567,
+    212
+   ],
+   "w": 1022,
+   "h": 1552,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      101.8,
+      567,
+      212
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      484,
+      567,
+      743
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p3268_limits_ct_needed",
+   "kind": "text",
+   "label": "p3268_limits_ct_needed",
+   "page": 7,
+   "file": "txt_p3268_limits_ct_needed.png",
+   "caption": "저자의 유보: 여러 몫이 섞임 · X선 단층촬영이 더 필요",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    741,
+    567,
+    765
+   ],
+   "w": 1022,
+   "h": 720,
+   "dpi": 300,
+   "src": "57._Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      741,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      58,
+      66.5,
+      303,
+      212
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp2_cell_assembly",
+   "kind": "text",
+   "label": "sp2_cell_assembly",
+   "page": 2,
+   "file": "txt_sp2_cell_assembly.png",
+   "caption": "90 mg · 지름 10 mm · 성형압 · Li 4.97–5.22 mg/cm² · 조립",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    69,
+    549,
+    431
+   ],
+   "w": 2013,
+   "h": 1509,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp2_pressure_measurement",
+   "kind": "text",
+   "label": "sp2_pressure_measurement",
+   "page": 2,
+   "file": "txt_sp2_pressure_measurement.png",
+   "caption": "힘 센서 · 볼트로 조임 · Savitzky–Golay · 다항식은 눈을 이끄는 선",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    578.5,
+    549,
+    707
+   ],
+   "w": 2013,
+   "h": 1203,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "stacked_from": [
+    {
+     "page": 2,
+     "bbox": [
+      66,
+      578.5,
+      549,
+      707
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      66,
+      69,
+      549,
+      226
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_sp4_archimedes",
+   "kind": "text",
+   "label": "sp4_archimedes",
+   "page": 4,
+   "file": "txt_sp4_archimedes.png",
+   "caption": "밀도 = 아르키메데스 · 무수 시클로헥산 · Ar 글러브박스",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    346,
+    549,
+    420
+   ],
+   "w": 2013,
+   "h": 309,
+   "dpi": 300,
+   "src": "57._Sup_Stack_pressure_measurements_to_probe_the_evolution_of_the_lithium-solid-state_electrolyte_interface.pdf",
+   "manual_crop": "2026-12-27 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (단 · 쪽을 넘는 곳은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ]
+}
