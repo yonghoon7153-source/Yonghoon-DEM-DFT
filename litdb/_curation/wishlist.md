@@ -1158,3 +1158,5 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-28] X. Xiao, L. Qian, Investigation of humidity-dependent capillary force, Langmuir 16 (2000) 8153–8158. — 습도에 따른 AFM 모세관 힘: 공기 중 AFM 의 바탕값을 가르는 근거 (duong2004 p.70) — 카드 없음 확인
 - [듀엣2 · 12-28] F.J. Muzzio, P. Robinson, C. Wightman, D. Brone, Sampling practices in powder blending, International Journal of Pharmaceutics 155 (1997) 153–178. — 심 시료로 섞임을 잴 때의 함정 (duong2004 p.71) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) C. Jacquot, J. Takadoum, A study of adhesion forces by atomic force microscopy, Journal of Adhesion Science and Technology 15 (2001) 681–687. — 탐침 꼴과 떼는 힘 (duong2004 p.70) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) Y. A. Du and N. A. W. Holzwarth, Phys. Rev. B 76, 174302 (2007). (원문 목록에 제목 없음) — LDA 를 고른 근거 (LDA ↔ GGA 비교) 와 Li₃PO₄ 의 활성화 에너지 (lepley2013_li3ps4_li3po4 p.1 · p.5) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) N. A. W. Holzwarth, N. D. Lepley, and Y. A. Du, J. Power Sources 196, 6870 (2011). (원문 목록에 제목 없음) — 생성열 계산 방법과 황화물의 옛 상 이름 (lepley2013_li3ps4_li3po4 p.4 · 참고 30 의 주) — 카드 없음 확인
