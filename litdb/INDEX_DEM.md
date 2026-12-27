@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 485편 · 생성 2026-12-27
+> digest 486편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -442,7 +442,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (89편)
+## 기타 (90편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -458,6 +458,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `chibwe2020_nnsi_segregation_index` | 근접이웃 분리지수 (NNSI) — 입상물질 분리(segregation)의 정량화 — Chibwe (Powder Technology 2020) | DEM (LIGGGHTS) — 혼합·분리 지표 제안 + DEM 검증 | 2026-09-19 | 🖼 19 |
 | `choi2024_black_zirconia_cathode_coating_charge_diffusion` | NMC811에 건식 전단 피복한 black ZrO₂−x — white ZrO₂도 가스와 균열을 줄이지만, 흑색층은 광학 갭이 작고 코팅 내부 Li 이동 장벽이 낮아 액계 Li 반쪽전지에서 분극과 용량 손실까지 줄인다; 황화물 복합양극 압밀의 근거는 아니다 — Yoo Jung Choi et al. (J. Mater. Che | 코팅 실험·액계 NMC811∥Li 금속 반쪽전지·ex situ 구조/가스 분석·DFT+U/CI-NEB (DE | 2026-11-29 | 🖼 13 |
 | `choi2026_elastomeric_li_metal_anode` | Choi 2026 (Advanced Energy Materials, DOI 10.1002/aenm.71104) — 친리튬(lithiophilic) 단분자층 + 나노-크럼플/마이크로-오목 탄성 Li metal anode | DEM | 2026-07-28 | — |
+| `cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem` | NMC 2차 입자의 부서지는 세기 σ_T (평판 압축) 처음 ≈220 → 1회 충전 ≈50 → 1회 충방전 ≈100 → 10회 ≈90 MPa 는 잰 값이다 — 그러나 "성형압 500 MPa 를 넘으면 NMC 가 깨진다" 는 압밀체에서 본 것이 아니라 셀 용량 (300 · 500 · 700 MPa) 과 DEM 의 NMC 알 | experiment + DEM (단일 입자 flat punch indentation · LIGGGHTS He | 2026-12-27 | 🖼 41 |
 | `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` | Li₆PS₅Cl 을 PBE0 (CRYSTAL · TZVP) 로 — 입방 F-43m 은 Γ 허수 진동 두 모드 (F1 · F2) 를 가진 준안정 구조 (P1 의사 입방 24 개가 0.831 eV/f.u. 낮다) · QHA 열팽창 (부피 α 6.55 × 10⁻⁵ K⁻¹ · 298 K) · VRH 탄성 (B 18.71 · G  | DFT (CRYSTAL periodic code · PBE0 global hybrid · Ahlrichs T | 2026-11-24 | 🖼 40 |
 | `deysher2022_transport_mechanical_aspects_assb_review` | Transport and mechanical aspects of all-solid-state lithium batteries — Deysher & Ridley, Meng (Materials Today Physics 2022) [REVIEW] | REVIEW (전달 + 역학, 실험 특성화 중심 — 자체 시뮬레이션 없음) | 2026-06-26 | 🖼 6 |
 | `doux2020_stack_pressure_assb` | Doux 2020 (Adv. Energy Mater. 10, 1903253) — Stack Pressure: 작동압력(operating) vs 제조압력(fabrication)의 정전적(canonical) LPSCl 앵커 | DEM | 2026-07-28 | — |

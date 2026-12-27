@@ -6762,5 +6762,13 @@
   "pdfs": [
    "20._New_material_point_method_contact_algorithms_for_improved_accuracy__large-deformation_problems__and_proper_null-space_filtering.pdf"
   ]
+ },
+ "cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem": {
+  "figures": 41,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "21._Intergranular_degradation_of_secondary_NMC_particles_in_liquid_and_solid-state_environments.pdf",
+   "21._Sup_Intergranular_degradation_of_secondary_NMC_particles_in_liquid_and_solid-state_environments.pdf"
+  ]
  }
 }
