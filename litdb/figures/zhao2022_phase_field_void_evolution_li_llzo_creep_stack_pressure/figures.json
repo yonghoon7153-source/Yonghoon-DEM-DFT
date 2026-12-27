@@ -1,0 +1,1361 @@
+{
+ "slug": "zhao2022_phase_field_void_evolution_li_llzo_creep_stack_pressure",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Interplay between voiding and dendrite formation: SEM images and sketches of the process of voiding and dendrite formation during plating and stripping cycles. The presence of voids generates local current ‘hot spots’ at the locations where the void meets the Li anode and the solid electrolyte. Li deposition will be exacerbated in these regions and lead to the nucleation of dendrites, which grow until causing the short circuit of the cell. The SEM images are based on the work by Spencer Jolly et al. (2020) using Na anodes but are representative of what is observed in other all-solid-state battery systems, including Li-based.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    267.7
+   ],
+   "w": 1974,
+   "h": 908,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Schematic of the physical mechanisms governing voiding at the anode-electrolyte interface of all-solid-state batteries: (a) initial stripping stage, with vacancy diffusion and Li dissolution; (b) advanced stripping stage, with voiding, Li dissolution and both adatom and vacancy diffusion; (c) mechanical interactions relevant to both stripping and plating — vacancy diffusion distorts the lattice while creep due to an applied pressure closes the voids; (d) initial plating stage, with Li deposition reversing void growth; and (e) advanced plating stage, with void occlusion being observed due to further Li deposition.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    295.2
+   ],
+   "w": 1974,
+   "h": 1022,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Illustration of the sites in a volume 𝑉of lithium metal. The shaded area denotes the network of lithium lattice sites and takes over a volume 𝑉m. Thus, the voids occupy a volume of 𝑉v = 𝑉−𝑉m. In 𝑉m, there are 𝑁m Li lattice sites occupied by lithium atoms, leaving 𝑁m v lattice sites vacant.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    243.1
+   ],
+   "w": 1974,
+   "h": 805,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Illustration of different domains, boundaries and interfaces of the problem.",
+   "rotated_deg": 0,
+   "bbox": [
+    118.6,
+    50.0,
+    427.8,
+    267.7
+   ],
+   "w": 1289,
+   "h": 908,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Complete electro-chemo-mechanical model, coupling the deformation–diffusion-phase field behaviour of the Li metal electrode with the electro-mechanical behaviour of the solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    230.0
+   ],
+   "w": 1974,
+   "h": 751,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 12,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Uniaxial stress 𝜎versus strain 𝜀curves for lithium metal at 𝑇= 298 K and different strain rates (̇𝜀). Comparison between the experiments by LePage et al. (2019) (symbols) and our numerical predictions (lines) for the parameters listed in Table 2.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    266.8,
+    509.1,
+    514.2
+   ],
+   "w": 1974,
+   "h": 1032,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 13,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Single void boundary value problem: dimensions, configuration and boundary conditions. The initial conditions and governing equations for the electrolyte and electrode domain are also included.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    166.0,
+    509.1,
+    497.2
+   ],
+   "w": 1974,
+   "h": 1381,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 14,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Numerical experiments on a single void model: voiding and local current hot spots under stripping, as characterised by the evolution of the phase field order parameter in the electrode and the current density distribution in the electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    350.7
+   ],
+   "w": 1974,
+   "h": 1254,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 14,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Numerical experiments on a single void model: voiding and local current hot spots under plating, as characterised by the evolution of the phase field order parameter in the electrode and the current density distribution in the electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    363.0,
+    509.1,
+    659.0
+   ],
+   "w": 1974,
+   "h": 1234,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 15,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Numerical experiments on a single void model: quantifying changes in void shape for (a) stripping and (b) plating. The results are shown relative to a Cartesian coordinate system (𝑥1, 𝑥2) whose origin is located in the centre of the circle containing the semi-circular void, with 𝑥2 being perpendicular to the electrode–electrolyte interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    496.0
+   ],
+   "w": 1974,
+   "h": 1859,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 16,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Numerical experiments on a single void model: quantifying the role of the applied current 𝑖app for (a) stripping and (b) plating. Results are shown for a time of 1 h and relative to a Cartesian coordinate system (𝑥1, 𝑥2) whose origin is located in the centre of the circle containing the semi-circular void, with 𝑥2 being perpendicular to the electrode–electrolyte interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    522.6
+   ],
+   "w": 1974,
+   "h": 1970,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 17,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. Numerical experiments on a single void model: quantifying the role of the phase field kinetic parameter 𝐿for (a) stripping and (b) plating. Results are shown for a time of 1 h and relative to a Cartesian coordinate system (𝑥1, 𝑥2) whose origin is located in the centre of the circle containing the semi-circular void, with 𝑥2 being perpendicular to the electrode–electrolyte interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    518.4
+   ],
+   "w": 1974,
+   "h": 1952,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 18,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. Numerical experiments on a single void model: quantifying the competition between Li diffusion and creep; (a) void shape evolution relative to a Cartesian coordinate system (𝑥1, 𝑥2) whose origin is located in the centre of the circle containing the semi-circular void, with 𝑥2 being perpendicular to the electrode–electrolyte interface, and (b) percentage change in void radius versus time.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    479.4
+   ],
+   "w": 1974,
+   "h": 1790,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 19,
+   "file": "fig_14.png",
+   "caption": "Fig. 14. Solid-state cell with multiple interface defects: dimensions, configuration and boundary conditions. Initial and boundary conditions are also provided. Six voids of different radii are introduced to induce an uneven current distribution; as quantified in the schematic, these voids are placed at arbitrary locations along the electrode–electrolyte interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    338.8
+   ],
+   "w": 1974,
+   "h": 1204,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 20,
+   "file": "fig_15.png",
+   "caption": "Fig. 15. Numerical experiments on a Li metal anode — LLZO electrolyte system under realistic conditions: predictions of void evolution and current distribution for several stripping and plating cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    451.9
+   ],
+   "w": 1974,
+   "h": 1675,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 21,
+   "file": "fig_16.png",
+   "caption": "Fig. 16. Numerical experiments on a Li metal anode — LLZO electrolyte system under realistic conditions: influence of the applied pressure 𝑝in the void evolution and current distribution. A complete charge–discharge cycle over 2.5 h is simulated, starting with a 1.25 h stripping half cycle. The figures display the results obtained after 30% of the stripping (𝑡= 22.5 min.) and plating (𝑡= 97.5 min.) half cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    472.7
+   ],
+   "w": 1974,
+   "h": 1762,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 설명문 끝 줄이나 가장자리가 빠져 그림과 설명문 전체를 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fB1",
+   "kind": "figure",
+   "label": "B.1",
+   "page": 23,
+   "file": "fig_B1.png",
+   "caption": "Fig. B.1. Phase field interface thickness: comparison between the theoretical estimate (ℓ = 1 μm, for κ = 4.5 × 10−7 N and w = 3.5 × 106 N m−2) and the numerical prediction. The distance along the interface is normalised by the void radius (R = 10 μm). For consistency, the interface thickness is determined by drawing a line tangent to the ξ distribution predicted at ξ = 0.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    50.0,
+    509.1,
+    274.4
+   ],
+   "w": 1974,
+   "h": 936,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 도구가 부록 그림 번호 (B.1) 를 놓쳤다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 12,
+   "file": "tab_1.png",
+   "caption": "Table 1 Phase field and material parameters for a Li anode - LLZO electrolyte system. Para (각주 a–d 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    127.1,
+    50.0,
+    417.2,
+    255.8
+   ],
+   "w": 1210,
+   "h": 858,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 쪽 전체를 잘라 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 13,
+   "file": "tab_2.png",
+   "caption": "Table 2 Viscoplastic material parameters for lithium metal. Parameter Magnitude Pre-expone",
+   "rotated_deg": 0,
+   "bbox": [
+    127.1,
+    50.0,
+    417.2,
+    155.9
+   ],
+   "w": 1210,
+   "h": 442,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "recrop": "2026-12-27 듀엣2: 도구 크롭은 쪽 전체를 잘라 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6–7",
+   "page": 5,
+   "file": "eq_06_07_chemical_potentials.png",
+   "caption": "식 6 · 7 (p.5) · Li 원자와 격자 자리의 화학 퍼텐셜",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    156.7,
+    509.1,
+    212.6
+   ],
+   "w": 2505,
+   "h": 312,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 5,
+   "file": "eq_09_equilibrium_occupancy.png",
+   "caption": "식 9 (p.5) · 평형 Li 점유율 θ0 = 1 − exp(−h_v/RT)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    297.7,
+    509.1,
+    324.4
+   ],
+   "w": 2505,
+   "h": 149,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 5,
+   "file": "eq_12_helmholtz_bulk.png",
+   "caption": "식 12 (p.5) · 벌크 헬름홀츠 에너지",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    438.8,
+    509.1,
+    470.5
+   ],
+   "w": 2505,
+   "h": 178,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 6,
+   "file": "eq_16_interpolation_h.png",
+   "caption": "식 16 (p.6) · 보간 함수 h(ξ)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    77.5,
+    509.1,
+    91.5
+   ],
+   "w": 2505,
+   "h": 79,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq-19",
+   "page": 6,
+   "file": "eq_19_interface_energy.png",
+   "caption": "식 19 (p.6) · 계면 에너지 (이중 우물 + 기울기 항)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    200.8,
+    509.1,
+    224.5
+   ],
+   "w": 2505,
+   "h": 133,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq-23",
+   "page": 6,
+   "file": "eq_23_chemical_strain.png",
+   "caption": "식 23 (p.6) · 화학 변형률 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    506.1,
+    509.1,
+    534.5
+   ],
+   "w": 2505,
+   "h": 159,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq-24",
+   "page": 6,
+   "file": "eq_24_concentration_rate.png",
+   "caption": "식 24 (p.6) · 농도 변화 = 자리 생성 · 소멸 몫 + 격자 안 확산 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    570.1,
+    509.1,
+    598.9
+   ],
+   "w": 2505,
+   "h": 161,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq-28",
+   "page": 7,
+   "file": "eq_28_creep_rate.png",
+   "caption": "식 28 (p.7) · Li 점소성 변형률 속도 (sinh 꼴)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    126.2,
+    509.1,
+    160.1
+   ],
+   "w": 2505,
+   "h": 189,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq-29",
+   "page": 7,
+   "file": "eq_29_flow_resistance.png",
+   "caption": "식 29 (p.7) · 흐름 저항 Sa 의 변화와 포화값",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    184.7,
+    509.1,
+    226.2
+   ],
+   "w": 2505,
+   "h": 232,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e33",
+   "kind": "equation",
+   "label": "eq-33–34",
+   "page": 7,
+   "file": "eq_33_34_deviatoric_mises.png",
+   "caption": "식 33 · 34 (p.7) · 편차 응력과 폰 미제스 응력 (식 34 의 +4(tr ε)² 확인용)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    388.8,
+    509.1,
+    431.2
+   ],
+   "w": 2505,
+   "h": 236,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e35",
+   "kind": "equation",
+   "label": "eq-35",
+   "page": 7,
+   "file": "eq_35_li_potential.png",
+   "caption": "식 35 (p.7) · Li 확산의 화학 퍼텐셜 (정수압 응력 항 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    481.1,
+    509.1,
+    509.1
+   ],
+   "w": 2505,
+   "h": 157,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e36",
+   "kind": "equation",
+   "label": "eq-36",
+   "page": 7,
+   "file": "eq_36_phase_field_driving_force.png",
+   "caption": "식 36 (p.7) · 질서 변수의 구동력",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    566.7,
+    509.1,
+    593.8
+   ],
+   "w": 2505,
+   "h": 151,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e39",
+   "kind": "equation",
+   "label": "eq-39",
+   "page": 8,
+   "file": "eq_39_li_flux.png",
+   "caption": "식 39 (p.8) · Li 흐름 = 점유율 기울기 + 정수압 응력 기울기",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    501.0,
+    509.1,
+    527.7
+   ],
+   "w": 2505,
+   "h": 149,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e41",
+   "kind": "equation",
+   "label": "eq-41",
+   "page": 8,
+   "file": "eq_41_li_balance.png",
+   "caption": "식 41 (p.8) · Li 수지",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    617.1,
+    509.1,
+    644.6
+   ],
+   "w": 2505,
+   "h": 154,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e42",
+   "kind": "equation",
+   "label": "eq-42",
+   "page": 9,
+   "file": "eq_42_allen_cahn.png",
+   "caption": "식 42 (p.9) · 격자 자리의 Allen–Cahn 식",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    83.4,
+    509.1,
+    110.1
+   ],
+   "w": 2505,
+   "h": 149,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e45",
+   "kind": "equation",
+   "label": "eq-45–46",
+   "page": 9,
+   "file": "eq_45_46_flux_boundary.png",
+   "caption": "식 45 · 46 (p.9) · Li 흐름 경계 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    308.3,
+    509.1,
+    345.6
+   ],
+   "w": 2505,
+   "h": 208,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e50",
+   "kind": "equation",
+   "label": "eq-50–51",
+   "page": 9,
+   "file": "eq_50_51_mechanical_boundary.png",
+   "caption": "식 50 · 51 (p.9) · 왼쪽 면의 압력 또는 변위 · 나머지 면의 법선 변위 0",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    585.3,
+    509.1,
+    612.4
+   ],
+   "w": 2505,
+   "h": 152,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e58",
+   "kind": "equation",
+   "label": "eq-57–58",
+   "page": 10,
+   "file": "eq_57_58_conductivity_interpolation.png",
+   "caption": "식 57 · 58 (p.10) · 보이드에서 0 이 되는 Li 전도도 f(ξ) (사이의 요구 조건 문장 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    558.2,
+    509.1,
+    615.0
+   ],
+   "w": 2632,
+   "h": 316,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e61",
+   "kind": "equation",
+   "label": "eq-61–63",
+   "page": 11,
+   "file": "eq_61_63_interface_conditions.png",
+   "caption": "식 61–63 (p.11) · 전극 · 계면 · 전해질 경계 조건 (계면 저항 없음 · 법선 변위 연속)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    98.3,
+    509.1,
+    156.7
+   ],
+   "w": 2505,
+   "h": 326,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eA5",
+   "kind": "equation",
+   "label": "eq-A.5",
+   "page": 23,
+   "file": "eq_A05_interface_velocity.png",
+   "caption": "식 A.5 (p.23) · 크리프 · 벌크 확산을 뺀 계면 속도 (표면 확산 꼴)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.4,
+    322.7,
+    509.1,
+    349.8
+   ],
+   "w": 2505,
+   "h": 152,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eB6",
+   "kind": "equation",
+   "label": "eq-B.6–B.8",
+   "page": 24,
+   "file": "eq_B06_B08_thickness_energy.png",
+   "caption": "식 B.6–B.8 (p.24) · 계면 두께 ℓ · 계면 에너지 √(2κw)/6 · w/12",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    116.5,
+    509.1,
+    203.3
+   ],
+   "w": 2632,
+   "h": 483,
+   "dpi": 400,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_abstract",
+   "kind": "text",
+   "label": "abstract",
+   "page": 1,
+   "file": "txt_p01_abstract_claims.png",
+   "caption": "p.1 — 초록: \"role of pressure in increasing the electrode–electrolyte contact area\" · \"dominance of creep over vacancy diffusion\"",
+   "rotated_deg": 0,
+   "bbox": [
+    195.7,
+    289.7,
+    509.1,
+    461.6
+   ],
+   "w": 1307,
+   "h": 717,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5void",
+   "kind": "text",
+   "label": "p5void",
+   "page": 5,
+   "file": "txt_p05_void_pressure_equal.png",
+   "caption": "p.5 — 보이드가 Li 금속과 같은 압력을 받는다고 둔 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    51.7,
+    509.1,
+    83.0
+   ],
+   "w": 1974,
+   "h": 131,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p9peel",
+   "kind": "text",
+   "label": "p9peel",
+   "page": 9,
+   "file": "txt_p09_perfect_interface_peels_off.png",
+   "caption": "p.9 — 두 부류의 반응 · 적층압이 없으면 Li 가 전해질에서 벗겨진다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    417.6,
+    509.1,
+    498.5
+   ],
+   "w": 1974,
+   "h": 338,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p10assume",
+   "kind": "text",
+   "label": "p10assume",
+   "page": 10,
+   "file": "txt_p10_electrolyte_assumptions.png",
+   "caption": "p.10 — 전해질 가정 셋 (단일 이온 · 농도 일정 · 격자 변형 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    325.3,
+    509.1,
+    379.1
+   ],
+   "w": 1974,
+   "h": 225,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p11mesh",
+   "kind": "text",
+   "label": "p11mesh",
+   "page": 11,
+   "file": "txt_p11_mesh_dof_claim.png",
+   "caption": "p.11 — COMSOL · 평면 변형 · 요소 크기 ℓ/10 · 자유도 25–30 백만 · 메시 시험은 말로만",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    295.2,
+    509.1,
+    358.3
+   ],
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      35.6,
+      295.2,
+      509.1,
+      358.3
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      35.6,
+      386.3,
+      509.1,
+      418.4
+     ]
+    }
+   ],
+   "w": 1974,
+   "h": 398,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p11seed",
+   "kind": "text",
+   "label": "p11seed",
+   "page": 11,
+   "file": "txt_p11_voids_introduced_layer_scales_ell.png",
+   "caption": "p.11 — 보이드를 넣은 까닭 · 완전한 계면이면 ξ = 0 층이 ℓ 에 비례한 두께에서 멈춘다",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    492.1,
+    509.1,
+    574.7
+   ],
+   "w": 1974,
+   "h": 345,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p13bc",
+   "kind": "text",
+   "label": "p13bc",
+   "page": 13,
+   "file": "txt_p13_two_mechanical_scenarios.png",
+   "caption": "p.13 — 왼쪽 면의 두 시나리오: 압력 p 또는 고정 변위",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    518.4,
+    509.1,
+    592.1
+   ],
+   "w": 1974,
+   "h": 308,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p13nop",
+   "kind": "text",
+   "label": "p13nop",
+   "page": 13,
+   "file": "txt_p13_no_pressure_single_void.png",
+   "caption": "p.13 — 보이드 하나 계산은 \"no pressure is applied\"",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    605.6,
+    509.1,
+    668.3
+   ],
+   "w": 1974,
+   "h": 262,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p15strip",
+   "kind": "text",
+   "label": "p15strip",
+   "page": 15,
+   "file": "txt_p15_stripping_hot_spots.png",
+   "caption": "p.15 — 박리 때 보이드가 계면을 따라 넓어진다 · 실험과 \"in agreement\"",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    518.4,
+    509.1,
+    635.3
+   ],
+   "w": 1974,
+   "h": 488,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p17crit",
+   "kind": "text",
+   "label": "p17crit",
+   "page": 17,
+   "file": "txt_p17_critical_current_0005.png",
+   "caption": "p.17 — 0.005 mA/cm² 이하에서는 1 h 뒤 눈에 띄는 성장이 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    565.4,
+    509.1,
+    689.1
+   ],
+   "w": 1974,
+   "h": 517,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p18L",
+   "kind": "text",
+   "label": "p18L",
+   "page": 18,
+   "file": "txt_p18_mobility_L.png",
+   "caption": "p.18 — L 의 영향 · L 은 제일원리나 역산으로 얻을 수 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    501.5,
+    509.1,
+    606.1
+   ],
+   "w": 1974,
+   "h": 437,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p18iso",
+   "kind": "text",
+   "label": "p18iso",
+   "page": 18,
+   "file": "txt_p18_p19_creep_vs_diffusion_setup.png",
+   "caption": "p.18–19 — 전류 0 · 전해질 대신 고정 면 · 0.6 MPa · \"7 h\" 와 \"8 h\"",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    627.7,
+    509.1,
+    689.5
+   ],
+   "parts": [
+    {
+     "page": 18,
+     "bbox": [
+      35.6,
+      627.7,
+      509.1,
+      689.5
+     ]
+    },
+    {
+     "page": 19,
+     "bbox": [
+      35.6,
+      361.3,
+      509.1,
+      412.9
+     ]
+    }
+   ],
+   "w": 1974,
+   "h": 474,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p19dom",
+   "kind": "text",
+   "label": "p19dom",
+   "page": 19,
+   "file": "txt_p19_creep_dominates_condition.png",
+   "caption": "p.19 — 크리프가 지배한다는 문장과 시간 · 자리 소멸 능력에 달렸다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    413.8,
+    509.1,
+    476.9
+   ],
+   "w": 1974,
+   "h": 264,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p19p0",
+   "kind": "text",
+   "label": "p19p0",
+   "page": 19,
+   "file": "txt_p19_p20_p0_is_constrained.png",
+   "caption": "p.19–20 — p = 0 은 법선 변위를 묶은 경우 · 5 사이클 · 첫 박리 · 도금",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    604.8,
+    509.1,
+    689.5
+   ],
+   "parts": [
+    {
+     "page": 19,
+     "bbox": [
+      35.6,
+      604.8,
+      509.1,
+      689.5
+     ]
+    },
+    {
+     "page": 20,
+     "bbox": [
+      35.6,
+      473.9,
+      509.1,
+      525.2
+     ]
+    }
+   ],
+   "w": 1974,
+   "h": 568,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p20cyc",
+   "kind": "text",
+   "label": "p20cyc",
+   "page": 20,
+   "file": "txt_p20_cycling_void_growth_claim.png",
+   "caption": "p.20 — 사이클이 가면 보이드 대부분이 커지고 접촉 넓이가 준다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    525.2,
+    509.1,
+    576.4
+   ],
+   "w": 1974,
+   "h": 214,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p20press",
+   "kind": "text",
+   "label": "p20press",
+   "page": 20,
+   "file": "txt_p20_p21_pressure_effect_1MPa.png",
+   "caption": "p.20–21 — 압력의 효과 · 1 MPa 가 \"appears to be sufficient\"",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    658.6,
+    509.1,
+    689.5
+   ],
+   "parts": [
+    {
+     "page": 20,
+     "bbox": [
+      35.6,
+      658.6,
+      509.1,
+      689.5
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      35.6,
+      496.0,
+      509.1,
+      536.2
+     ]
+    }
+   ],
+   "w": 1974,
+   "h": 298,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p22find",
+   "kind": "text",
+   "label": "p22find",
+   "page": 22,
+   "file": "txt_p22_findings_and_outlook.png",
+   "caption": "p.22 — 결론 다섯 줄과 덴드라이트 기준이 남은 일이라는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    51.7,
+    509.1,
+    218.1
+   ],
+   "w": 1974,
+   "h": 694,
+   "dpi": 300,
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "manual_crop": "2026-12-27 듀엣2: 근거 문단을 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-27 듀엣2 — Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 = 인쇄 쪽 (1–25).  f<N> · fB1 그림 · t1 · t2 표 · e<…> 식 · x_… 근거 문단 (parts = 문단이나 쪽을 넘는 조각).",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 1308,
+  "method": "Fig. 6 · 10–13 · B.1 은 PDF 벡터 경로 · Fig. 8 · 15 · 16 은 박힌 원 래스터를 그림의 색 막대로 되돌려 읽음.  되살려 본 것: 반원의 반폭 1.000 과 넓이 157 µm² · Fig. 13b 의 합 = 크리프 + 확산 (0.01 %p) · Fig. 8 먼 곳의 Li 결손이 전하량과 10 % 안."
+ }
+}

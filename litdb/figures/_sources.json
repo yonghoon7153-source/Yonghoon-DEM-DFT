@@ -6954,5 +6954,12 @@
   "pdfs": [
    "47._Modeling_imperfect_interfaces_in_the_material_point_method_using_multimaterial_methods.pdf"
   ]
+ },
+ "zhao2022_phase_field_void_evolution_li_llzo_creep_stack_pressure": {
+  "figures": 57,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "48._A_phase_field_electro-chemo-mechanical_formulation_for_predicting_void_evolution_at_the_Li-electrolyte_interface_in_all-solid-state_batteries.pdf"
+  ]
  }
 }
