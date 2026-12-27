@@ -4451,3 +4451,7 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 새 개념 쪽 하나: [[assb-double-layer-capacitance-vs-contact-area]] (`unverified`). 갱신: [[assb-synthetic-truth-contact-loss-requirements]] R5 줄 (Oswald 2020 '미흡수' 를 닫음) · [[assb-lampe-contact-product-degeneracy]] 18호 검사 A 에 한 줄 · [[assb-contact-loss-vs-lampe]] 상태 기록 한 항목 (채움표 칸 이동 0) · 색인. 이 세 쪽의 `verifiedAt` 은 2026-12-24 그대로다 — 새 줄은 원문 대조를 따로 받지 않았다.
 - 본문만 일부 읽었거나 초록 · 발췌만 본 논문은 요약본을 만들지 않고 개념 쪽 표에 읽은 만큼을 적었다. 못 연 것의 목록과 각각이 정해 줄 것도 그 쪽에 있다.
 - 옮기지 않은 것: 통째로 고립된 몫 (θ) 의 자료일 수 있는 Gamo 등 2026 (*Adv. Sci.* 13, e76825 · 공개) — 안 읽음, C3 를 하게 되면 먼저 볼 것.
+
+## [2026-12-27] update | 이중층 용량 개념 쪽 — 단정 하나를 읽은 범위로 낮춤 (같은 날 되짚음)
+- [[assb-double-layer-capacitance-vs-contact-area]]: Minnmann 등 2024 는 일부 쪽만 읽었는데 "용량을 적지 않았다" 고 썼다 → "읽은 쪽에는 용량 값이 없다 (나머지 쪽 · 보충 자료 안 봄)". '가장 가까운 빈자리' 줄도 같은 조건을 달았다. [[assb-lampe-contact-product-degeneracy]] 의 가리키는 문장과 `followups/assb-contact-truth/DESIGN_C2_v1.md` §12-11 도 맞췄다.
+- 등급 · 결론 이동 0 — R5 는 가정으로 유지.
