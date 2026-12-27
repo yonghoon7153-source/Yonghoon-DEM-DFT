@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 512편 · 생성 2026-12-27
+> digest 516편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -81,7 +81,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (122편)
+## 접촉역학 · 소성 (DEM 이론) (123편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `cardenasbarrantes2022_soft_hard_grains_compaction_experiment_dic` | 무른(초탄성 실리콘) + 단단한(PVC) 2D 입자 혼합물의 일축 압밀 실험 — 대변형 DIC 로 입자 내부 변형장 · 배위수 · 접촉 길이 (contact length) 를 재고 미시역학 압밀 법칙을 일축으로 확장 · 검증 — Cárdenas-Barrantes, Barés, Renouf, Azéma (Phys. Rev. | experiment 2D (실리콘 초탄성 + PVC 강체 이분산 원기둥 혼합 · 일축 압축 · 평판 스캐너  | 2026-11-09 | 🖼 14 |
 | `cardenasbarrantes2022_soft_spheres_3d_compaction_nscd` | 무른 (탄성) 구 집합의 3D 등방 압밀 — non-smooth contact dynamics (NSCD) + 입자별 FE (구 50 · 100 개 × 사면체 808 개, LMGC90) 로 jammed φ0 ≈ 0.5 에서 φ ≈ 0.96 까지 · Hertz 점접촉 DEM 이 벗어나는 지점 · 3D 미시역학 압밀 법칙 P | NSCD+FEM 3D 다입자 (LMGC90 — 탄성 구 50 · 100 개 × 4 절점 사면체 808 개 · | 2026-11-10 | 🖼 19 |
 | `chaudhuri2006_cohesive_mixing_tumbling_blender_bond_number_rotation_speed` | 정사각 우물 점착 (접촉 때 상수 인력 · K = F_cohes/mg) 을 넣은 Walton–Braun DEM 회전 드럼 — 같은 크기 이원계에서 점착을 키우면 혼합이 아주 조금 빨라졌다가 (K 0.1 · 5 바퀴 끝에서만) 크게 느려지고 (K 60 · 90 · 120), K 120 에서는 빠른 회전 (12.5 → 30  | DEM (Walton-Braun latching-spring normal force K1/K2 + Walto | 2026-11-23 | 🖼 37 |
+| `chen2008_fluidization_dry_coated_group_c_powders_adhesion_sac_model` | 나노 실리카를 마른 채로 입힌 점착 가루의 유동화와 점착력 모형 (Chen 식의 원전) — 떼는 힘의 접촉 항은 손님 지름에 정비례하고 주인 크기와 거의 무관하다. 힘은 재지 않았고, 손님을 낱알로 둔 모형 곡선이 떨어지는 피복률 (15 µm · 20 nm 에서 약 0.08 %) 은 실험의 유동화 문턱 (약 5 %) 보다 | experiment (dry particle coating of cohesive powder in a mag | 2026-12-28 | 🖼 69 |
 | `chung2008_dem_parameters_bulk_behaviour_confined_compression` | 구속 압축 DEM 의 매개변수 민감도 — 유리구슬 (Ø10 mm 단분산 구 · E 41 GPa) · 옥수수 (겹친 구 4 개 · E 1.66 GPa) 를 Ø145 mm 아크릴 원통 (Ko 시험기 개조) 에서 위 판으로 ≈0.8–1 kN (≈48–61 kPa) 까지 누름 · Hertz-Mindlin 무점착 탄성 접촉 · 실 | DEM (PFC3D 3.0 · Hertz-Mindlin no-slip + damping + Coulomb s | 2026-11-17 | 🖼 54 |
 | `clemmer2024_bpm_elastic_grain_compaction_beyond_jamming` | 결합입자 모델 (BPM) 로 탄성 변형 입자의 3D 침대를 재밍 너머 고압까지 누르다 — 입자 1024 개 × 점 입자 ~5000 개 · 다체 결합 항으로 ν −0.11–0.4 · Hertz DEM 과 φ − φ_c ≈ 0.1 에서 갈라지지만 같은 지표 (φ_MC) 로는 압력 2 배 안 · DEM 의 φ_sphere 는  | BPM 3D (LAMMPS BPM package · 회전 없는 점 입자 + 결합 · 다체 항으로 ν 조절 · | 2026-11-12 | 🖼 46 |
 | `coetzee2017_dem_calibration_review` | DEM 파라미터 보정(calibration) 방법론 리뷰 — 두 학파(직접측정 vs 벌크 역보정)·해의 비유일성·접촉강성(contact stiffness) 감소 — Coetzee (Powder Technology 2017) | DEM (review — 보정 방법론) | 2026-08-25 | — |
@@ -285,7 +286,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (108편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (111편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -295,6 +296,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem` | 온간 등방 가압 (WIP · 400 MPa · 80 °C · 5 min) vs 냉간 단축 가압 (CUP · ≈116 MPa · 상온 · 30 s) 한 습식 NMC622 : LPSCl : 탄소-바인더 69 : 27.6 : 3.4 양극 — 실험 (게이지 두께 −26 vs −12 % · 보고 기공률 10.9 vs 25.1 %  | exp (WIP vs CUP · thickness gauge · geometric porosity · SEM | 2026-11-06 | 🖼 11 |
 | `bzox_dry_zro2x_nmc_shell_coating_sulfide_assb` | → superseded by `choi2026_bzox_dry_zro2x_nmc_shell_coating.md` |  | — | — |
 | `cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport` | 리튬이온 슬러리용 액–고 고전단 분산기 (wet slurry mixer · 프리믹싱 챔버만) 를 2 방향 CFD-DEM (Fluent k-ε + EDEM 구 입자 · 항력만) 으로 — 흡입 압력: 1000 r/min 결손 없음 (+7.54 kPa) · 2000 → 4000 r/min −1.83 → −23.94 % · 0. | DEM (CFD-DEM two-way · Fluent + EDEM · Hertz-Mindlin no-slip | 2026-12-18 | 🖼 39 |
+| `castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review` | 마른 미분체에서 입자 하나를 떼는 힘과 가루 거동을 이은 총설 — 본드 수는 떼는 힘 ÷ 입자 하나의 무게 (Bo_g = F_a/mg) 로 정의되고, 힘에는 입자가 아니라 닿은 자리 (보통 돌기) 의 반지름이 들어간다. 문턱 1 은 저자가 둔 값이고 문턱 약 10 은 본드 수 38 위의 자료를 늘인 예측이다. 소성으로 눌 | review of dry cohesive powder physics (granular Bond number, | 2026-12-28 | 🖼 118 |
 | `chandratilleke2010_blade_speed_flow_mixing_cylindrical_mixer` | 날개 속도 2–100 rpm 수직 원통 2 날개 믹서 DEM — 단분산 5 mm 유리 유사 구 16,000 개 · 수평 · 원통 단면 속도장 · 배위수 · Lacey 지수 · 힘 망 · 날개 토크 · Table 1 = Yu 그룹 DEM 의 힘 · 토크 식 한 벌 (법선 δ_n^{3/2} 탄성 · μ_s 한도 3/2 승 접 | DEM (vertical bladed mixer · in-house soft-sphere DEM: Hertz | 2026-11-12 | 🖼 45 |
 | `chen2004_mechanofusion_dry_coating_dem_2d_host_scraper_inner_piece_collision_frequency` | 메카노퓨전 (회전 챔버 + 고정 안쪽 조각 + 고정 긁개) 장치의 2D DEM — Walton–Braun 부분 걸쇠 스프링 (K1 20,000 N/m · e 0.85 · 점착 없음) · host 1500 개 (반지름 0.2 mm · 1.20 g/cm³) · 챔버 25 mm · 안쪽 원통 10 mm · 틈 1.6 mm ·  | DEM (2-D soft-sphere · Walton–Braun partially latching sprin | 2026-11-24 | 🖼 55 |
 | `cho2024_conflicting_roles_conductive_additive` | 필독 / 우리-랩 — Conflicting roles of conductive additives in controlling cathode performance in ASSBs — Cho, Yun, Kang, Kim, Lee (Electrochimica Acta 2024) | exp + AC-impedance decoupling (modified TLM) + DC-polarizati | 2026-06-26 | 🖼 6 |
@@ -314,6 +316,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `han2025_icep_conductive_elastic_binder` | 이온전도성 탄성 고분자(ICEP) 바인더로 초고로딩 NCM811 전극 — Han (Adv. Mater. 2025) | exp (+DFT 흡착) | 2026-07-08 | — |
 | `hare2026_dem_pept_dry_mixing_nmc622_eirich` | NMC 622 건식 혼합(dry mixing) 의 3D 유동을 PEPT 로 실측하고 그것으로 DEM 을 검증 — Eirich EL1 집약믹서, rotor tip-speed 10/20/30 m/s — Hare (Powder Technology 2026) | DEM (EDEM 2023, coarse-grained Hertz–Mindlin + JKR) + PEPT 실 | 2026-09-19 | 🖼 19 |
 | `hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode` | 수평 고전단 믹서 (칼날 5000 → 25,000 rpm · 팔 100 rpm · 30 min · 30 g) 로 LiNbO₃ 1 wt% 코팅 NCM523 (4.3 µm) 와 Li₆PS₅Cl (0.7 µm) 84 : 16 wt% 를 건식 혼합 — 칼날이 빠를수록 SE 덩어리가 풀려 AM 위에 붙지만 SE 가 장치 벽에 붙어 | experiment (수평 고전단 mixer 건식 혼합 dry process · powder 응집 해쇄 ·  | 2026-11-22 | 🖼 57 |
+| `hayakawa2022_se_am_composite_particles_dry_coating_surface_morphologies` | 활물질 (NCM523) 에 황화물 고체전해질을 마른 채로 1 분 입히면 막과 낱알이 섞인 띄엄띄엄한 꼴, 5 분이면 이어진 막이 된다 — 360 MPa 로 누르면 1 분 쪽의 이온 · 전자 전달이 5 분 쪽보다 1.3 · 1.7 배 좋고 (그림 판독 · 되풀이 수 안 적힘) 1 C 충전 용량이 두 배지만, 순 고체전해질도 | experiment (dry process coating of NCM powder with sulfide s | 2026-12-28 | 🖼 34 |
 | `hayakawa2023_dry_coated_composite_particles_conductive_additives_ab_vgcf` | 건식 충격 블렌딩 (Nara · 13 000 rpm · 5 min) NCM523@Li₆PS₅Cl 코어–셸 복합 입자 + 도전재 — 아세틸렌 블랙 (일차 ≈35 nm) 은 SE 껍질 (100–1000 nm) 안으로 · VGCF (≈150 nm × ≈6 µm) 는 입자 밖으로 · 360 MPa 이온 차단 셀 EIS: 껍질만  | exp (건식 충격 블렌딩 dry process 코팅 · powder 코어–셸 복합 입자 · SEM/EDX  | 2026-11-16 | 🖼 43 |
 | `hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode` | 슬러리 도포 LiNbO₃ 코팅 NCM111 + Li₆PS₅Cl 복합 양극 시트 (74 : 23 : 3 wt% · 바인더 · 아세틸렌 블랙 · Al 박 · 도포 뒤 ≈170 µm) 의 온간 등방 가압 (WIP · 600 MPa 하나 · 상온–190 °C · 유지 1 s–1 min) — 압력을 뺀 뒤 SPring-8 싱크로트 | experiment (wet slurry-coated cathode sheet · warm isostatic | 2026-11-12 | 🖼 36 |
 | `heenan2020_nmc811_calendering_defects_cycling_cracking_multiscale_xct` | 상용 NMC811 양극 시트는 사이클 전에 이미 입자 약 ⅓ 이 결함 (Material 1 30.2 % · 상용 LG MJ1 34.2 % · 분리막 (= 캘린더 롤) 쪽 > 50 %) — 저자 해석 = 원분말이 아니라 시트 인쇄 · 캘린더링 유래 (압력 미상) · 흑연 상대 4.5 V 5 사이클 뒤 2차입자 안 1차입자  | exp (multi-resolution lab X-ray CT of calendered commercial  | 2026-11-12 | 🖼 39 |
@@ -392,6 +395,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `wolf2026_extruder_vs_batch_mixing_core_shell_dry_sulfide_cathode` | 건식 황화물 양극의 혼합 공정 비교 — 연속 트윈스크류 압출 (≈300 kJ/kg · 100 °C 혼련 · 수 분) vs 고전단 배치 메카노퓨전 (Picoline Nobilta 3000 rpm 45 min · 총 7,140 kJ/kg): 소립 NCM85 (D50 3.8 µm) 82 wt% · LPSCl 15.5 · C65 | exp (트윈스크류 압출 혼합 vs 고전단 배치 mixer 메카노퓨전 · SEM/EDX · XRD/Rietv | 2026-10-27 | 🖼 17 |
 | `xu2023_dem_bonded_particle_fracture_calendering` | NMC111 2 차 입자를 1.59 µm 1 차 구의 결합 입자 모델 (BPM · Potyondy–Cundall 결합 파단) 로 묶은 LIGGGHTS 캘린더링 DEM — 결합 강도 법선 0.1 · 접선 0.038 GPa · 전극 전체 끊긴 결합 1.8 · 4.5 · 11.1 % (50 · 100 · 150 MPa) · 고 | DEM (LIGGGHTS 수정판 · 결합 입자 모델 BPM · 헤르츠 + SJKR 점착) + 실험 (나노 X | 2026-11-16 | 🖼 61 |
 | `xu2023_realistic_am_shape_cgmd_calendering` | XCT 로 뜬 실제 3D 형상의 NMC 2차입자로 LIB 전극 제조(슬러리→건조→압연)를 다시 돌리다 — Franco 그룹 ARTISTIC 의 "구(球) 근사 탈출" 1호 — Xu (J. Power Sources 2023) | CGMD/DEM (LAMMPS, Lennard-Jones + JKR; 슬러리·건조·압연) + µ-XCT 실험 | 2026-09-11 | 🖼 7 |
+| `yang2005_dry_particle_coating_flowability_cornstarch_silica_guest_size` | 15 µm 옥수수 전분에 약 20 nm 실리카를 1 wt% 입히면 안식각이 52° → 27° (소수성이면 23.5°) 로 주는데, 500 nm 실리카는 이론 한 층 분량 (20 wt%) 을 넣어도 장치에 따라 45–53° 에 머문다 — 흐름의 정량은 안식각 하나이고, 점착력은 재지 않고 식의 비 (2d/D) 로만 셈했다  | experiment (dry particle coating of cohesive powder with sil | 2026-12-28 | 🖼 48 |
 | `zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction` | 납 가루에 알루미나를 섞어 다이 안에서 눌렀다 뺐다 하면 (0 ↔ 300 MPa · 1 Hz · 30 분) 누른 채 두는 것보다 촘촘해진다 — 상대밀도 40 · 60 · 80 vol% 에서 0.893 → 0.936 · 0.789 → 0.855 · 0.718 → 0.793 — 납만 누르면 이득이 없다고 적었다 — ⚠ 하중  | 실험 (powder compaction · 폐쇄 die 정적 ↔ 반복 가압 · 무른 Pb + 단단한 Al₂O | 2026-12-24 | 🖼 30 |
 | `zhang2021_dry_ptfe_calendered_30um_sulfide_se_membrane` | 건식 PTFE 0.2 wt% · 80 °C 열 캘린더링 (hot calendering) 황화물 SE 막 30 µm — Li₅.₄PS₄.₄Cl₁.₆ (= 우리 DFT modelc 조성) 분말 펠릿 10.8 → 막 8.4 mS cm⁻¹ (25 °C · 시험 중 360 MPa 로 누른 채 · 막만 도선 · 접촉 1.04 Ω 를 | experiment (dry process · PTFE binder 0.2 wt% fibrillation b | 2026-11-22 | 🖼 52 |
 | `zhang2026_mixing_sequence_shear_speed_ptfe_fibrillation_dry_graphite_anode` | 건식 PTFE 흑연 음극 (인조 흑연 : Super P : PTFE = 95 : 3 : 2 · 15.4 mg/cm² · 90 µm) 에서 PTFE 를 넣는 순서 (TSM = 흑연 + Super P 먼저 → PTFE · OSM = 셋 한꺼번에) 와 고속 전단 rpm (2000 rpm 10 min 예비 혼합 뒤 5000 /  | experiment (dry process 건식 전극 · PTFE binder 섬유화 · 고속 mixer 투 | 2026-11-23 | 🖼 50 |

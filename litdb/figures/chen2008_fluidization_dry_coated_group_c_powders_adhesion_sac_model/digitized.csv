@@ -1,0 +1,233 @@
+figure,series,quantity,x,x_unit,value,unit,note
+6,D 15 um d 20 nm,force,0.01986,% SAC,398,nN,curve centroid; eq 11 gives 394
+6,D 15 um d 20 nm,force,0.0343,% SAC,398,nN,curve centroid; eq 11 gives 394
+6,D 15 um d 20 nm,force,0.05924,% SAC,398,nN,curve centroid; eq 11 gives 394
+6,D 15 um d 20 nm,force,0.07785,% SAC,398,nN,curve centroid; eq 11 gives 394
+6,D 15 um d 20 nm,force,0.08222,% SAC,237,nN,"curve centroid; eq 11 gives 394; steep part, read horizontally +-3 %"
+6,D 15 um d 20 nm,force,0.08684,% SAC,75.5,nN,"curve centroid; eq 11 gives 33.4; steep part, read horizontally +-3 %"
+6,D 15 um d 20 nm,force,0.09172,% SAC,20.4,nN,"curve centroid; eq 11 gives 13.8; steep part, read horizontally +-3 %"
+6,D 15 um d 20 nm,force,0.09687,% SAC,9.5,nN,"curve centroid; eq 11 gives 8.66; steep part, read horizontally +-3 %"
+6,D 15 um d 20 nm,force,0.1023,% SAC,7.02,nN,curve centroid; eq 11 gives 6.59
+6,D 15 um d 20 nm,force,0.1173,% SAC,4.87,nN,curve centroid; eq 11 gives 4.72
+6,D 15 um d 20 nm,force,0.1345,% SAC,4.49,nN,curve centroid; eq 11 gives 4.09
+6,D 15 um d 20 nm,force,0.1767,% SAC,3.96,nN,curve centroid; eq 11 gives 3.65
+6,D 15 um d 20 nm,force,0.2322,% SAC,3.5,nN,curve centroid; eq 11 gives 3.49
+6,D 15 um d 20 nm,force,0.3052,% SAC,3.42,nN,curve centroid; eq 11 gives 3.41
+6,D 15 um d 20 nm,force,0.527,% SAC,3.37,nN,curve centroid; eq 11 gives 3.34
+6,D 15 um d 20 nm,force,0.9102,% SAC,3.3,nN,curve centroid; eq 11 gives 3.31
+6,D 15 um d 20 nm,force,3.568,% SAC,3.3,nN,curve centroid; eq 11 gives 3.28
+6,D 15 um d 20 nm,force,13.98,% SAC,3.3,nN,curve centroid; eq 11 gives 3.28
+6,D 15 um d 20 nm,force,54.82,% SAC,3.3,nN,curve centroid; eq 11 gives 3.28
+6,D 15 um d 20 nm,force,94.67,% SAC,3.3,nN,curve centroid; eq 11 gives 3.28
+7,D 15 um SAC 100 %,force,2.03,nm guest,15.5,nN,curve centroid; eq 11 gives 15.5
+7,D 15 um SAC 100 %,force,3.98,nm guest,4.56,nN,curve centroid; eq 11 gives 4.56
+7,D 15 um SAC 100 %,force,5.99,nm guest,2.99,nN,curve centroid; eq 11 gives 2.68; straight segment between nodes 4 and 8
+7,D 15 um SAC 100 %,force,8.01,nm guest,2.25,nN,curve centroid; eq 11 gives 2.23
+7,D 15 um SAC 100 %,force,12,nm guest,2.34,nN,curve centroid; eq 11 gives 2.31
+7,D 15 um SAC 100 %,force,15.9,nm guest,2.75,nN,curve centroid; eq 11 gives 2.73
+7,D 15 um SAC 100 %,force,20.1,nm guest,3.34,nN,curve centroid; eq 11 gives 3.29
+7,D 15 um SAC 100 %,force,29.8,nm guest,4.76,nN,curve centroid; eq 11 gives 4.72
+7,D 15 um SAC 100 %,force,39.9,nm guest,6.32,nN,curve centroid; eq 11 gives 6.26
+7,D 15 um SAC 100 %,force,60,nm guest,9.51,nN,curve centroid; eq 11 gives 9.36
+7,D 15 um SAC 100 %,force,80.3,nm guest,12.5,nN,curve centroid; eq 11 gives 12.5
+7,D 15 um SAC 100 %,force,99,nm guest,15.4,nN,curve centroid; eq 11 gives 15.4
+8,d 10 nm SAC 100 %,force,3,um host,1.677,nN,"curve centroid; eq 11 gives 1.683, gap H0+z0 gives 1.673"
+8,d 10 nm SAC 100 %,force,10,um host,1.948,nN,"curve centroid; eq 11 gives 1.978, gap H0+z0 gives 1.947"
+8,d 10 nm SAC 100 %,force,20,um host,2.332,nN,"curve centroid; eq 11 gives 2.396, gap H0+z0 gives 2.333"
+8,d 10 nm SAC 100 %,force,30,um host,2.720,nN,"curve centroid; eq 11 gives 2.814, gap H0+z0 gives 2.720"
+8,d 10 nm SAC 100 %,force,40.1,um host,3.103,nN,"curve centroid; eq 11 gives 3.231, gap H0+z0 gives 3.106"
+8,d 10 nm SAC 100 %,force,49.1,um host,3.451,nN,"curve centroid; eq 11 gives 3.607, gap H0+z0 gives 3.453"
+10,boundary d 200 nm,host diameter,8,g/cm3,16.6,um,line centroid; eq 17 gives 16.8
+10,boundary d 200 nm,host diameter,5,g/cm3,19.8,um,line centroid; eq 17 gives 19.6
+10,boundary d 200 nm,host diameter,2.7,g/cm3,23.8,um,line centroid; eq 17 gives 24.1
+10,boundary d 200 nm,host diameter,1.55,g/cm3,28.6,um,line centroid; eq 17 gives 29.0
+10,boundary d 200 nm,host diameter,1,g/cm3,33.2,um,line centroid; eq 17 gives 33.5
+10,boundary d 200 nm,host diameter,0.5,g/cm3,42.0,um,line centroid; eq 17 gives 42.3
+10,boundary d 200 nm,host diameter,0.2,g/cm3,56.8,um,line centroid; eq 17 gives 57.4
+10,boundary d 20 nm,host diameter,8,g/cm3,7.7,um,line centroid; eq 17 gives 7.8
+10,boundary d 20 nm,host diameter,5,g/cm3,9.0,um,line centroid; eq 17 gives 9.1
+10,boundary d 20 nm,host diameter,2.7,g/cm3,11.1,um,line centroid; eq 17 gives 11.2
+10,boundary d 20 nm,host diameter,1.55,g/cm3,13.3,um,line centroid; eq 17 gives 13.5
+10,boundary d 20 nm,host diameter,1,g/cm3,15.4,um,line centroid; eq 17 gives 15.6
+10,boundary d 20 nm,host diameter,0.5,g/cm3,19.5,um,line centroid; eq 17 gives 19.6
+10,boundary d 20 nm,host diameter,0.2,g/cm3,26.3,um,line centroid; eq 17 gives 26.6
+10,boundary d 10 nm,host diameter,8,g/cm3,6.1,um,line centroid; eq 17 gives 6.2
+10,boundary d 10 nm,host diameter,5,g/cm3,7.1,um,line centroid; eq 17 gives 7.2
+10,boundary d 10 nm,host diameter,2.7,g/cm3,8.8,um,line centroid; eq 17 gives 8.9
+10,boundary d 10 nm,host diameter,1.55,g/cm3,10.6,um,line centroid; eq 17 gives 10.7
+10,boundary d 10 nm,host diameter,1,g/cm3,12.3,um,line centroid; eq 17 gives 12.4
+10,boundary d 10 nm,host diameter,0.5,g/cm3,15.4,um,line centroid; eq 17 gives 15.6
+10,boundary d 10 nm,host diameter,0.2,g/cm3,21.0,um,line centroid; eq 17 gives 21.1
+10,boundary d 5 nm,host diameter,8,g/cm3,4.8,um,line centroid; eq 17 gives 4.9
+10,boundary d 5 nm,host diameter,5,g/cm3,5.7,um,line centroid; eq 17 gives 5.7
+10,boundary d 5 nm,host diameter,2.7,g/cm3,7.0,um,line centroid; eq 17 gives 7.0
+10,boundary d 5 nm,host diameter,1.55,g/cm3,8.4,um,line centroid; eq 17 gives 8.5
+10,boundary d 5 nm,host diameter,1,g/cm3,9.7,um,line centroid; eq 17 gives 9.8
+10,boundary d 5 nm,host diameter,0.5,g/cm3,12.3,um,line centroid; eq 17 gives 12.4
+10,boundary d 5 nm,host diameter,0.2,g/cm3,16.6,um,line centroid; eq 17 gives 16.8
+15,theoretical,SAC,0.5,wt%,58.4,%,marker centre; Table 2 is the source
+15,experimental,SAC,0.5,wt%,47.1,%,marker centre; Table 2 is the source
+15,theoretical,SAC,1,wt%,99.9,%,marker centre; Table 2 is the source
+15,experimental,SAC,1,wt%,89.8,%,marker centre; Table 2 is the source
+15,theoretical,SAC,0.1,wt%,11.6,%,marker centre; Table 2 is the source
+20,"R972 (SAC 4.89 %, Table 2)",Umf,0.05,wt%,1.0,cm/s,marker centre +-0.01; error bar +-0.04
+20,"R972 (SAC 8.14 %, Table 2)",Umf,0.08,wt%,0.53,cm/s,marker centre +-0.01; error bar +-0.08
+20,"R972 (SAC 8.5 %, Table 2)",Umf,0.1,wt%,0.53,cm/s,marker centre +-0.01; error bar +-0.08
+20,"R972 (SAC 46.94 %, Table 2)",Umf,0.5,wt%,0.53,cm/s,marker centre +-0.01; error bar +-0.08
+20,"R972 (SAC 89.76 %, Table 2)",Umf,1,wt%,0.43,cm/s,marker centre +-0.01; error bar +-0.04
+23,EH-5,Umf,7,nm nominal,0.52,cm/s,marker centre +-0.01; error bar +-0.04; text prints 0.53
+23,R972,Umf,16,nm nominal,0.43,cm/s,marker centre +-0.01; error bar +-0.04; text prints 0.42
+23,OX-50,Umf,40,nm nominal,0.8,cm/s,marker centre +-0.01; error bar +-0.04; text prints 0.80
+23,lab silica,Umf,70,nm nominal,1.1,cm/s,marker centre +-0.01; error bar +-0.04; text prints 1.10
+18,0.01 wt%,pressure drop,0.26,cm/s,17,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,0.52,cm/s,21.9,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,1.0,cm/s,17,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,1.53,cm/s,9.7,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,2.1,cm/s,7.2,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,2.35,cm/s,21.7,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,2.6,cm/s,36.4,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,2.7,cm/s,41.3,mm H2O,marker centre +-0.3
+18,0.01 wt%,pressure drop,3.2,cm/s,41.3,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,0.52,cm/s,14.6,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,1.02,cm/s,30.2,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,1.42,cm/s,42.5,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,1.74,cm/s,42.5,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,2.21,cm/s,46.1,mm H2O,marker centre +-0.3
+18,0.025 wt%,pressure drop,2.35,cm/s,46.1,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,0.25,cm/s,28.6,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,0.44,cm/s,28.6,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,0.52,cm/s,21.9,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,0.8,cm/s,41.8,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,1.01,cm/s,44.1,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,1.53,cm/s,44.1,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,1.63,cm/s,46.2,mm H2O,marker centre +-0.3
+18,0.04 wt%,pressure drop,2.35,cm/s,46.2,mm H2O,marker centre +-0.3
+18,0.05 wt%,pressure drop,0.34,cm/s,28.6,mm H2O,marker centre +-0.3
+18,0.05 wt%,pressure drop,0.63,cm/s,37.4,mm H2O,marker centre +-0.3
+18,0.05 wt%,pressure drop,0.8,cm/s,44.1,mm H2O,marker centre +-0.3
+18,0.05 wt%,pressure drop,0.9,cm/s,46.2,mm H2O,marker centre +-0.3
+18,0.05 wt%,pressure drop,2.35,cm/s,46.2,mm H2O,marker centre +-0.3
+18,0.08-0.50 wt%,pressure drop,0.52,cm/s,48.4,mm H2O,marker centre +-0.3 (markers of three series overlap; +-0.7)
+18,0.08-0.50 wt%,pressure drop,1.2,cm/s,48.4,mm H2O,marker centre +-0.3 (markers of three series overlap; +-0.7)
+18,1.00 wt%,pressure drop,0.34,cm/s,47.4,mm H2O,marker centre +-0.3
+18,1.00 wt%,pressure drop,1.2,cm/s,47.4,mm H2O,marker centre +-0.3
+18,bed weight,pressure drop,0,cm/s,48.7,mm H2O,marker centre +-0.3
+19,0.01 wt%,bed expansion,2.35,cm/s,1.0,H/H0,marker centre +-0.01
+19,0.01 wt%,bed expansion,2.46,cm/s,1.11,H/H0,marker centre +-0.01
+19,0.01 wt%,bed expansion,3.08,cm/s,1.62,H/H0,marker centre +-0.01
+19,0.01 wt%,bed expansion,3.2,cm/s,1.56,H/H0,marker centre +-0.01
+19,0.025 wt%,bed expansion,0.92,cm/s,1.0,H/H0,marker centre +-0.01
+19,0.025 wt%,bed expansion,1.01,cm/s,1.59,H/H0,marker centre +-0.01
+19,0.025 wt%,bed expansion,2.35,cm/s,1.77,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,0.52,cm/s,1.0,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,0.61,cm/s,1.22,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,0.8,cm/s,1.9,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,1.22,cm/s,2.01,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,1.96,cm/s,2.07,H/H0,marker centre +-0.01
+19,0.04 wt%,bed expansion,2.35,cm/s,2.07,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,0.34,cm/s,1.0,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,0.43,cm/s,1.18,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,0.92,cm/s,2.0,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,1.42,cm/s,2.12,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,1.74,cm/s,2.06,H/H0,marker centre +-0.01
+19,0.05 wt%,bed expansion,2.35,cm/s,2.06,H/H0,marker centre +-0.01
+19,0.08 wt%,bed expansion,0.61,cm/s,2.13,H/H0,marker centre +-0.01
+19,0.08 wt%,bed expansion,0.8,cm/s,2.19,H/H0,marker centre +-0.01
+19,0.08 wt%,bed expansion,1.22,cm/s,2.19,H/H0,marker centre +-0.01
+19,0.10 wt%,bed expansion,0.61,cm/s,2.26,H/H0,marker centre +-0.01
+19,0.10 wt%,bed expansion,0.92,cm/s,2.19,H/H0,marker centre +-0.01
+19,0.10 wt%,bed expansion,1.42,cm/s,2.07,H/H0,marker centre +-0.01
+19,0.50 wt%,bed expansion,0.43,cm/s,1.86,H/H0,marker centre +-0.01
+19,0.50 wt%,bed expansion,1.22,cm/s,1.86,H/H0,marker centre +-0.01
+19,1.00 wt%,bed expansion,0.34,cm/s,1.79,H/H0,marker centre +-0.01
+19,1.00 wt%,bed expansion,0.8,cm/s,1.93,H/H0,marker centre +-0.01
+19,1.00 wt%,bed expansion,1.01,cm/s,1.86,H/H0,marker centre +-0.01
+19,1.00 wt%,bed expansion,1.22,cm/s,1.86,H/H0,marker centre +-0.01
+21,EH-5,pressure drop,0.16,cm/s,46.2,mm H2O,marker centre +-0.3
+21,EH-5,pressure drop,0.25,cm/s,33,mm H2O,marker centre +-0.3
+21,EH-5,pressure drop,0.62,cm/s,46.2,mm H2O,marker centre +-0.3
+21,EH-5,pressure drop,1.22,cm/s,46.2,mm H2O,marker centre +-0.3
+21,R972,pressure drop,0.09,cm/s,39.7,mm H2O,marker centre +-0.3
+21,R972,pressure drop,0.16,cm/s,33.2,mm H2O,marker centre +-0.3
+21,R972,pressure drop,0.34,cm/s,46.2,mm H2O,marker centre +-0.3
+21,R972,pressure drop,0.72,cm/s,47.6,mm H2O,marker centre +-0.3
+21,R972,pressure drop,1.22,cm/s,47.6,mm H2O,marker centre +-0.3
+21,OX-50,pressure drop,0.16,cm/s,44.1,mm H2O,marker centre +-0.3
+21,OX-50,pressure drop,0.25,cm/s,37.4,mm H2O,marker centre +-0.3
+21,OX-50,pressure drop,0.81,cm/s,44.1,mm H2O,marker centre +-0.3
+21,OX-50,pressure drop,1.22,cm/s,44.1,mm H2O,marker centre +-0.3
+21,70 nm,pressure drop,0.16,cm/s,39.7,mm H2O,marker centre +-0.3
+21,70 nm,pressure drop,0.43,cm/s,24.4,mm H2O,marker centre +-0.3
+21,70 nm,pressure drop,0.91,cm/s,44.1,mm H2O,marker centre +-0.3
+21,70 nm,pressure drop,1.12,cm/s,46.3,mm H2O,marker centre +-0.3
+21,70 nm,pressure drop,1.74,cm/s,46.3,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,0.09,cm/s,66.1,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,0.34,cm/s,62,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,0.52,cm/s,26.2,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,0.81,cm/s,22.2,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,0.91,cm/s,38.1,mm H2O,marker centre +-0.3
+21,100 nm,pressure drop,1.22,cm/s,36.1,mm H2O,marker centre +-0.3
+21,bed weight,pressure drop,0,cm/s,48.7,mm H2O,marker centre +-0.3
+22,EH-5,bed expansion,0.25,cm/s,1.0,H/H0,marker centre +-0.01
+22,EH-5,bed expansion,0.62,cm/s,1.67,H/H0,marker centre +-0.01
+22,EH-5,bed expansion,0.81,cm/s,1.74,H/H0,marker centre +-0.01
+22,EH-5,bed expansion,1.22,cm/s,1.74,H/H0,marker centre +-0.01
+22,R972,bed expansion,0.16,cm/s,1.0,H/H0,marker centre +-0.01
+22,R972,bed expansion,0.43,cm/s,1.86,H/H0,marker centre +-0.01
+22,R972,bed expansion,0.81,cm/s,1.93,H/H0,marker centre +-0.01
+22,R972,bed expansion,1.22,cm/s,1.86,H/H0,marker centre +-0.01
+22,OX-50,bed expansion,0.25,cm/s,1.0,H/H0,marker centre +-0.01
+22,OX-50,bed expansion,0.81,cm/s,1.5,H/H0,marker centre +-0.01
+22,OX-50,bed expansion,1.22,cm/s,1.5,H/H0,marker centre +-0.01
+22,70 nm,bed expansion,0.52,cm/s,1.0,H/H0,marker centre +-0.01
+22,70 nm,bed expansion,0.91,cm/s,1.3,H/H0,marker centre +-0.01
+22,70 nm,bed expansion,1.42,cm/s,1.41,H/H0,marker centre +-0.01
+22,70 nm,bed expansion,1.74,cm/s,1.41,H/H0,marker centre +-0.01
+22,100 nm,bed expansion,0.25,cm/s,1.0,H/H0,marker centre +-0.01
+22,100 nm,bed expansion,0.43,cm/s,1.13,H/H0,marker centre +-0.01
+22,100 nm,bed expansion,1.22,cm/s,1.13,H/H0,marker centre +-0.01
+24,3-4.5 um Al,pressure drop,0.25,cm/s,60.2,mm H2O,marker centre +-0.5
+24,3-4.5 um Al,pressure drop,0.43,cm/s,46,mm H2O,marker centre +-0.5
+24,3-4.5 um Al,pressure drop,0.91,cm/s,56,mm H2O,marker centre +-0.5
+24,3-4.5 um Al,pressure drop,1.85,cm/s,56,mm H2O,marker centre +-0.5
+24,3-4.5 um Al,pressure drop,2.95,cm/s,46.0,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,0.25,cm/s,44.2,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,0.43,cm/s,52.8,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,1.02,cm/s,59.4,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,1.74,cm/s,61.8,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,2.1,cm/s,66.3,mm H2O,marker centre +-0.5
+24,4.5-7 um Al,pressure drop,2.95,cm/s,66.3,mm H2O,marker centre +-0.5
+24,10-14 um Al,pressure drop,0.25,cm/s,48.4,mm H2O,marker centre +-0.5
+24,10-14 um Al,pressure drop,0.43,cm/s,63.8,mm H2O,marker centre +-0.5
+24,10-14 um Al,pressure drop,0.53,cm/s,68.3,mm H2O,marker centre +-0.5
+24,10-14 um Al,pressure drop,2.95,cm/s,68.3,mm H2O,marker centre +-0.5
+24,bed weight,pressure drop,0,cm/s,73.3,mm H2O,marker centre +-0.5
+25,3-4.5 um Al,bed expansion,0.43,cm/s,1.0,H/H0,marker centre +-0.01
+25,3-4.5 um Al,bed expansion,0.53,cm/s,1.06,H/H0,marker centre +-0.01
+25,3-4.5 um Al,bed expansion,2.1,cm/s,1.08,H/H0,marker centre +-0.01
+25,3-4.5 um Al,bed expansion,2.21,cm/s,1.11,H/H0,marker centre +-0.01
+25,3-4.5 um Al,bed expansion,2.95,cm/s,1.11,H/H0,marker centre +-0.01
+25,4.5-7 um Al,bed expansion,0.25,cm/s,1.04,H/H0,marker centre +-0.01
+25,4.5-7 um Al,bed expansion,1.02,cm/s,1.47,H/H0,marker centre +-0.01
+25,4.5-7 um Al,bed expansion,1.96,cm/s,1.67,H/H0,marker centre +-0.01
+25,4.5-7 um Al,bed expansion,2.34,cm/s,1.74,H/H0,marker centre +-0.01
+25,4.5-7 um Al,bed expansion,2.95,cm/s,1.74,H/H0,marker centre +-0.01
+25,10-14 um Al,bed expansion,0.25,cm/s,1.17,H/H0,marker centre +-0.01
+25,10-14 um Al,bed expansion,0.53,cm/s,1.84,H/H0,marker centre +-0.01
+25,10-14 um Al,bed expansion,2.95,cm/s,1.84,H/H0,marker centre +-0.01
+13d,"""70 nm"" silica",diameter low,,,130,nm,"isolated spheres, by the printed scale bar"
+13d,"""70 nm"" silica",diameter high,,,210,nm,"isolated spheres, by the printed scale bar"
+16d,"""70 nm"" silica",diameter low,,,150,nm,"isolated spheres, by the printed scale bar"
+16d,"""70 nm"" silica",diameter high,,,230,nm,"isolated spheres, by the printed scale bar"
+13e,"""100 nm"" silica",diameter low,,,165,nm,"isolated spheres, by the printed scale bar"
+13e,"""100 nm"" silica",diameter high,,,320,nm,"isolated spheres, by the printed scale bar"
+16e,"""100 nm"" silica",diameter low,,,160,nm,"isolated spheres, by the printed scale bar"
+16e,"""100 nm"" silica",diameter high,,,370,nm,"isolated spheres, by the printed scale bar"
+14c-d,R972 spots on cornstarch,diameter low,,,55,nm,"isolated spheres, by the printed scale bar"
+14c-d,R972 spots on cornstarch,diameter high,,,110,nm,"isolated spheres, by the printed scale bar"
+12b,cornstarch,diameter low,,,6000,nm,"isolated spheres, by the printed scale bar"
+12b,cornstarch,diameter high,,,14000,nm,"isolated spheres, by the printed scale bar"
+26b,cornstarch,diameter low,,,10000,nm,"isolated spheres, by the printed scale bar"
+26b,cornstarch,diameter high,,,14000,nm,"isolated spheres, by the printed scale bar"
+13c,OX-50,diameter low,,,100,nm,"apparent diameter by the printed scale bar; nominal 40 nm; Fig 16c reads about 140"
+13c,OX-50,diameter high,,,140,nm,"apparent diameter by the printed scale bar; nominal 40 nm; Fig 16c reads about 180"

@@ -1,0 +1,1016 @@
+{
+ "slug": "hayakawa2022_se_am_composite_particles_dry_coating_surface_morphologies",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+  "62._Sup_Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 — (a) NCM523 (b) Li2S-P2S5-LiCl 의 SEM",
+   "rotated_deg": 0,
+   "bbox": [
+    118,
+    597,
+    478,
+    748
+   ],
+   "w": 1501,
+   "h": 630,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 — 건식 충격 블렌딩 장치 앞 · 옆 모식",
+   "rotated_deg": 0,
+   "bbox": [
+    112,
+    62,
+    484,
+    326
+   ],
+   "w": 1551,
+   "h": 1101,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 — 이온 차단 셀의 전형적 나이키스트 그림 (Re · Rion 의 정의)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    626,
+    293,
+    759
+   ],
+   "w": 1440,
+   "h": 740,
+   "dpi": 400,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 — 분말 SEM · EDX (Ni · S) — (a) 막자 (b) 1 분 (c) 5 분",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    398,
+    562,
+    742
+   ],
+   "w": 2201,
+   "h": 1434,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 — 180 · 360 MPa 펠릿의 이온 · 전자 전도도",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    62,
+    562,
+    243
+   ],
+   "w": 2935,
+   "h": 1006,
+   "dpi": 400,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 — 양극 펠릿 단면 SEM · 180 · 360 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    257,
+    562,
+    495
+   ],
+   "w": 2201,
+   "h": 993,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 — 반쪽셀 나이키스트 그림과 Rs · Rct1 표",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    466,
+    562,
+    748
+   ],
+   "w": 2201,
+   "h": 1176,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 — (a) 방전 (b) 충전 곡선",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    403,
+    562,
+    758
+   ],
+   "w": 2201,
+   "h": 1480,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 — SE 를 녹여 낸 뒤 NCM 의 개수 기준 입도",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    340,
+    560,
+    602
+   ],
+   "w": 2912,
+   "h": 1457,
+   "dpi": 400,
+   "src": "62._Sup_Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 — 1 분 · 5 분 입자로 만든 양극의 Li+ 경로 모식",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    104,
+    562,
+    334
+   ],
+   "w": 2217,
+   "h": 959,
+   "dpi": 300,
+   "src": "62._Sup_Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 — 투입 · 순 조성",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    661,
+    562,
+    754
+   ],
+   "w": 1440,
+   "h": 517,
+   "dpi": 400,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 8,
+   "file": "tab_2.png",
+   "caption": "Table 2 — 0.1 · 2 C 방전, 0.1 · 1 C 충전 용량과 유지율",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    64,
+    562,
+    217
+   ],
+   "w": 2935,
+   "h": 851,
+   "dpi": 400,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_materials_ncm523_lpscl",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_materials_ncm523_lpscl.png",
+   "caption": "재료 — NCM523 (LiNbO3 1 wt%) · Li6PS5Cl · 개수 중앙 지름 4.3 · 0.7 µm · 2.02 mS/cm",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    537,
+    293,
+    581
+   ],
+   "w": 1080,
+   "h": 391,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 2,
+     "bbox": [
+      34,
+      537,
+      293,
+      581
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      303,
+      64,
+      562,
+      110
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_coating_13000rpm_1_5min",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_coating_13000rpm_1_5min.png",
+   "caption": "코팅 조건 — 막자 예비 혼합 · 10.0 g · 13000 rpm · 1 또는 5 분 · 이슬점 193 K 미만",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    139,
+    562,
+    298
+   ],
+   "w": 1080,
+   "h": 663,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p2_net_fraction_uvvis",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_net_fraction_uvvis.png",
+   "caption": "순 조성과 NCM 입도를 재는 법",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    327.5,
+    562,
+    497
+   ],
+   "w": 1080,
+   "h": 707,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_ion_blocking_cell_180_360mpa",
+   "kind": "text",
+   "label": "p3",
+   "page": 2,
+   "file": "txt_p3_ion_blocking_cell_180_360mpa.png",
+   "caption": "이온 차단 셀 — 80 mg · 지름 10 mm · 180 / 360 MPa · 두 반원 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    537,
+    562,
+    581
+   ],
+   "w": 1080,
+   "h": 818,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 2,
+     "bbox": [
+      303,
+      537,
+      562,
+      581
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      34,
+      338.5,
+      293,
+      487
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_halfcell_5min_90mpa_rates",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_halfcell_5min_90mpa_rates.png",
+   "caption": "반쪽셀 — 10 mg + 80 mg · 180 / 360 MPa 5 분 · Li-In 90 MPa 5 분 · 1 C = 1.6 mA/cm2",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    528,
+    293,
+    613.5
+   ],
+   "w": 1080,
+   "h": 903,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 3,
+     "bbox": [
+      34,
+      528,
+      293,
+      613.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      303,
+      338.5,
+      562,
+      466
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p3_net_se_similar_ncm_not_damaged",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_net_se_similar_ncm_not_damaged.png",
+   "caption": "순 SE 가 비슷하다는 말 · 벽 부착 · NCM 이 상하지 않았다는 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    529,
+    562,
+    646
+   ],
+   "w": 1080,
+   "h": 597,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 3,
+     "bbox": [
+      303,
+      529,
+      562,
+      646
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      34,
+      65,
+      293,
+      87.6
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p4_discrete_vs_continuous_definition",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_discrete_vs_continuous_definition.png",
+   "caption": "띄엄띄엄 · 이어진 코팅의 정의와 SE 가 막이 되는 과정",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    211.8,
+    293,
+    380.6
+   ],
+   "w": 1080,
+   "h": 901,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 4,
+     "bbox": [
+      34,
+      211.8,
+      293,
+      380.6
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      303,
+      65,
+      562,
+      108.5
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p5_discrete_higher_both_conductivities",
+   "kind": "text",
+   "label": "p5",
+   "page": 5,
+   "file": "txt_p5_discrete_higher_both_conductivities.png",
+   "caption": "1 분 입자가 이온 · 전자 전도도 모두 높다는 말과 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    532.5,
+    293,
+    669
+   ],
+   "w": 1080,
+   "h": 570,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p5_pressure_ionic_2p9_2p1",
+   "kind": "text",
+   "label": "p5",
+   "page": 5,
+   "file": "txt_p5_pressure_ionic_2p9_2p1.png",
+   "caption": "압력에 따른 이온 전도도 배수 2.9 · 2.9 · 2.1 과 SE 합일 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    668.2,
+    293,
+    752.8
+   ],
+   "w": 1080,
+   "h": 1331,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 5,
+     "bbox": [
+      34,
+      668.2,
+      293,
+      752.8
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      303,
+      511,
+      562,
+      742.2
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_sigma_e_1p6_3p0_5p3_breakage",
+   "kind": "text",
+   "label": "p6",
+   "page": 5,
+   "file": "txt_p6_sigma_e_1p6_3p0_5p3_breakage.png",
+   "caption": "전자 전도도 배수 1.6 · 3.0 · 5.3 과 NCM 깨짐",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    731,
+    562,
+    752.8
+   ],
+   "w": 1080,
+   "h": 768,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 5,
+     "bbox": [
+      303,
+      731,
+      562,
+      752.8
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      34,
+      65,
+      293,
+      223.5
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_rs_rct1_frequency_split",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_rs_rct1_frequency_split.png",
+   "caption": "Rs · Rct1 · Rct2 를 주파수로 가르는 규칙",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    222.8,
+    293,
+    401.5
+   ],
+   "w": 1080,
+   "h": 745,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_rct1_limited_by_ionic",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_rct1_limited_by_ionic.png",
+   "caption": "Rs · Rct1 의 풀이 — 반응은 이온 전도가 정한다",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    400.6,
+    293,
+    443.4
+   ],
+   "w": 1080,
+   "h": 1030,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 6,
+     "bbox": [
+      34,
+      400.6,
+      293,
+      443.4
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      303,
+      65,
+      562,
+      265.5
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p6_p7_sm_rct1_increase_linbo3",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_p7_sm_rct1_increase_linbo3.png",
+   "caption": "막자 셀의 Rct1 이 압력에 늘어난 까닭 (LiNbO3 없는 계면)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    264.7,
+    562,
+    444.6
+   ],
+   "w": 1080,
+   "h": 992,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 6,
+     "bbox": [
+      303,
+      264.7,
+      562,
+      444.6
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      34,
+      65,
+      293,
+      119.2
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p7_discrete_lowest_internal_resistance",
+   "kind": "text",
+   "label": "p7",
+   "page": 7,
+   "file": "txt_p7_discrete_lowest_internal_resistance.png",
+   "caption": "1 분 셀의 내부 저항이 가장 낮다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    118.3,
+    293,
+    244.7
+   ],
+   "w": 1080,
+   "h": 528,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p7_discharge_2c_continuous_best",
+   "kind": "text",
+   "label": "p7",
+   "page": 7,
+   "file": "txt_p7_discharge_2c_continuous_best.png",
+   "caption": "0.1 · 2.0 C 방전의 순서",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    309.7,
+    293,
+    394.4
+   ],
+   "w": 1080,
+   "h": 1074,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 7,
+     "bbox": [
+      34,
+      309.7,
+      293,
+      394.4
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      303,
+      65,
+      562,
+      234.2
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p7_p8_pressure_dependence_discharge",
+   "kind": "text",
+   "label": "p7",
+   "page": 7,
+   "file": "txt_p7_p8_pressure_dependence_discharge.png",
+   "caption": "압력에 따른 방전 — Rs + Rct1 이 거의 바뀌지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    233.3,
+    562,
+    391.2
+   ],
+   "w": 1080,
+   "h": 983,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 7,
+     "bbox": [
+      303,
+      233.3,
+      562,
+      391.2
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      34,
+      230,
+      293,
+      304.5
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p8_charge_rate_and_pressure",
+   "kind": "text",
+   "label": "p8",
+   "page": 8,
+   "file": "txt_p8_charge_rate_and_pressure.png",
+   "caption": "충전 율속과 압력",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    303.8,
+    293,
+    524.3
+   ],
+   "w": 1080,
+   "h": 920,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p8_soc_dependent_electronic_argument",
+   "kind": "text",
+   "label": "p8",
+   "page": 8,
+   "file": "txt_p8_soc_dependent_electronic_argument.png",
+   "caption": "방전과 충전을 정하는 것이 다르다는 풀이 (NCM 전자 전도의 SOC 의존)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    523.5,
+    293,
+    754.5
+   ],
+   "w": 1080,
+   "h": 1854,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "stitched": [
+    {
+     "page": 8,
+     "bbox": [
+      34,
+      523.5,
+      293,
+      754.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      303,
+      230,
+      562,
+      440.4
+     ]
+    }
+   ],
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p8_nearly_theoretical_capacity",
+   "kind": "text",
+   "label": "p8",
+   "page": 8,
+   "file": "txt_p8_nearly_theoretical_capacity.png",
+   "caption": "이론 용량에 가깝다는 말 · NCM-SE 접촉이 방전에 더 중요하다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    439.6,
+    562,
+    566
+   ],
+   "w": 1080,
+   "h": 528,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "txt_p9_conclusion_rate_limiting",
+   "kind": "text",
+   "label": "p9",
+   "page": 9,
+   "file": "txt_p9_conclusion_rate_limiting.png",
+   "caption": "결론 — 높은 전류의 방전은 5 분, 충전은 1 분 · 무엇이 정하는가",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    65,
+    293,
+    244.7
+   ],
+   "w": 1080,
+   "h": 750,
+   "dpi": 300,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 처음과 끝 줄이 잘리지 않았는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fig_6c",
+   "kind": "panel",
+   "label": "6c",
+   "page": 5,
+   "file": "fig_6c.png",
+   "caption": "Fig. 6c 확대 — 5 분 입자 펠릿 단면 · 180 · 360 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    355,
+    262.3,
+    509,
+    467
+   ],
+   "w": 1284,
+   "h": 1707,
+   "dpi": 600,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  },
+  {
+   "key": "fig_7a",
+   "kind": "panel",
+   "label": "7a",
+   "page": 6,
+   "file": "fig_7a.png",
+   "caption": "Fig. 7a 확대 — 막자 셀의 나이키스트 그림 · 360 MPa 의 100 kHz 자리",
+   "rotated_deg": 0,
+   "bbox": [
+    82,
+    471.8,
+    296.5,
+    596.3
+   ],
+   "w": 1788,
+   "h": 1039,
+   "dpi": 600,
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "recrop": "도구 크롭의 여백 · 빠진 설명문 줄 · 표의 둘레 글을 바로잡으려고 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 눈금 · 패널 이름 · 설명문 끝 줄이 있는지 봤다 (2026-12-28)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "62._Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "62._Sup_Characterization_of_solid-electrolyteactive-material_composite_particles_with_different_surface_morphologies_for_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
