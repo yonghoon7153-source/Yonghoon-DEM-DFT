@@ -1,0 +1,1064 @@
+{
+ "slug": "herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Powder X-ray diffraction (pXRD) patterns for various (oxy) sulfidic SSE samples tested in this study. Note: 70:20:10 LPSO was not tested by nanoindentation in this study.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.0,
+    490.0,
+    535.0,
+    727.0
+   ],
+   "w": 1296,
+   "h": 1317,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2: The average elastic modulus as a function of indentation depth (length scale) and strain rate: (a) 70:30, (b) 70:28:02, (c) 70:25:05, and (d) a compilation of all 3 SSEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    329.0,
+    535.0,
+    727.0
+   ],
+   "w": 1972,
+   "h": 1660,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3: The average ratio of S2/P as a function of indentation depth (length scale) and strain rate: (a) 70:30, (b) 70:28:02, (c) 70:25:05, and (d) a compilation of all 3 SSEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    343.0,
+    535.0,
+    727.0
+   ],
+   "w": 1972,
+   "h": 1601,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4: The average hardness as a function of indentation depth (length scale) and strain rate. (a) All 3 SSEs at a strain rate of 0.1 1/s: Direct comparisons between the hardness is determined using the Oliver–Pharr model (same method used to determine E) and the universal stiffness equation coupled with a constant E (Table 1). For the sake of clarity, scatter bars have been omitted from the 70:30 LPS. (b) All 3 SSEs at all 3 strain rates: H determined using the constant E method.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    61.0,
+    535.0,
+    325.0
+   ],
+   "w": 2629,
+   "h": 1468,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5: The average creep displacement measured during the 30-s hold at the maximum load.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    488.0,
+    295.0,
+    725.0
+   ],
+   "w": 1295,
+   "h": 1317,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Individual velocity curves presented as a function of strain rate for 2 of the 3 SSEs examined here.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    61.0,
+    535.0,
+    633.0
+   ],
+   "w": 1972,
+   "h": 2384,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7: Schematic of lithium-metal SSB and corresponding mechanics (black background) and transport phenomena (white background). Used with permission from S. Kalnaus et al., Science, 381, 6664 (2023) [18]. Copyright (2023) AAAS.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    392.0,
+    535.0,
+    727.0
+   ],
+   "w": 1972,
+   "h": 1397,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인",
+   "note": "이 논문의 자료가 아니라 Kalnaus 외 Science 381 (2023) 에서 가져온 모식도"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 12,
+   "file": "fig_8.png",
+   "caption": "Figure 8: (a) Schematic illustration of the sample preparation process. Monolithic SSE ingots were embedded in an epoxy resin for ease of handling. (b) Sanding and polishing were performed with the test specimens mounted to rigid fixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    574.0,
+    295.0,
+    727.0
+   ],
+   "w": 1295,
+   "h": 851,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 12,
+   "file": "fig_9.png",
+   "caption": "Figure 9: Optical microscope images of the examined SSEs: (a) 70:30 LPS, (b) 70:28:2 LPSO, and (c) 70:25:5 LPSO.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.0,
+    369.0,
+    535.0,
+    727.0
+   ],
+   "w": 1296,
+   "h": 1989,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 13,
+   "file": "fig_10.png",
+   "caption": "Figure 10: (a) The average strain rate as a continuous function of depth for all 3 SSEs. (b) The average S2/P, S and (c) E and H measured in the fused silica reference block.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.0,
+    60.0,
+    542.0,
+    670.0
+   ],
+   "w": 1335,
+   "h": 3390,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "TABLE 1: Summary of elastic moduli and creep displacements.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    60.0,
+    535.0,
+    219.0
+   ],
+   "w": 2629,
+   "h": 884,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "recrop": "도구 크롭에 캡션이 빠졌거나 쪽 머리글 · 본문이 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 4,
+   "file": "eq_01_modulus_porosity.png",
+   "caption": "식 (1) — 기공과 탄성계수 E = E0(1 − p)^f",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    512.0,
+    293.0,
+    542.0
+   ],
+   "w": 1284,
+   "h": 168,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 6,
+   "file": "eq_02_universal_stiffness.png",
+   "caption": "식 (2) — 접촉 강성에서 환산 탄성계수 (넓이 A 를 되짚는 데 쓴다)",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    402.0,
+    535.0,
+    436.0
+   ],
+   "w": 1293,
+   "h": 190,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 6,
+   "file": "eq_03_reduced_modulus.png",
+   "caption": "식 (3) — 환산 탄성계수와 시료 · 압자의 E · 푸아송비",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    453.0,
+    535.0,
+    489.0
+   ],
+   "w": 1293,
+   "h": 201,
+   "dpi": 400,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 잘림 확인"
+  },
+  {
+   "key": "txt_p03_modulus_29GPa_depth",
+   "kind": "text",
+   "label": "txt_p03_modulus_29GPa_depth",
+   "page": 3,
+   "file": "txt_p03_modulus_29GPa_depth.png",
+   "caption": "E ≈29 GPa · 깊이에 따른 변화 ≤15 % · 얕은 곳의 인공물 목록",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    61.0,
+    293.0,
+    177.0
+   ],
+   "w": 970,
+   "h": 1630,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      177.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      62.0,
+      178.0,
+      293.0,
+      306.0
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      302.5,
+      61.0,
+      535.0,
+      204.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p04_modulus_vs_literature_porosity",
+   "kind": "text",
+   "label": "txt_p04_modulus_vs_literature_porosity",
+   "page": 4,
+   "file": "txt_p04_modulus_vs_literature_porosity.png",
+   "caption": "앞선 값 10–22 GPa 와의 차 · 기공 14.4 % · 2.1 % 의 두 점 · 24 %",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    364.0,
+    293.0,
+    481.0
+   ],
+   "w": 970,
+   "h": 1644,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      62.0,
+      364.0,
+      293.0,
+      481.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      62.0,
+      543.0,
+      293.0,
+      725.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      302.5,
+      235.0,
+      535.0,
+      326.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_s2p_depth_values",
+   "kind": "text",
+   "label": "txt_p06_s2p_depth_values",
+   "page": 5,
+   "file": "txt_p06_s2p_depth_values.png",
+   "caption": "얕은 곳은 인공물에 약하다는 저자의 유보 (p.5) 와 S²/P 의 깊이 변화 (−35 · −33 · −11 % · p.6)",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    191.5,
+    535.0,
+    322.0
+   ],
+   "w": 970,
+   "h": 1524,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      302.5,
+      191.5,
+      535.0,
+      322.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      294.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_hardness_constraint_factor",
+   "kind": "text",
+   "label": "txt_p06_hardness_constraint_factor",
+   "page": 6,
+   "file": "txt_p06_hardness_constraint_factor.png",
+   "caption": "경도의 정의 · 구속 계수 C 1.07–3.2 · 특성 변형 8 %",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    556.0,
+    293.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 1147,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      62.0,
+      556.0,
+      293.0,
+      725.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      302.5,
+      61.0,
+      535.0,
+      165.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p06_constant_E_method",
+   "kind": "text",
+   "label": "txt_p06_constant_E_method",
+   "page": 6,
+   "file": "txt_p06_constant_E_method.png",
+   "caption": "ν 0.2 가정 · E 를 상수로 두고 넓이를 되짚는 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    490.0,
+    535.0,
+    687.0
+   ],
+   "w": 970,
+   "h": 822,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p07_below_400nm_discrepancy",
+   "kind": "text",
+   "label": "txt_p07_below_400nm_discrepancy",
+   "page": 7,
+   "file": "txt_p07_below_400nm_discrepancy.png",
+   "caption": "400 nm 아래 두 방법의 어긋남 · 표면 거칠기 · 시험 16 개",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    413.0,
+    293.0,
+    672.0
+   ],
+   "w": 963,
+   "h": 1080,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p07_hardness_values",
+   "kind": "text",
+   "label": "txt_p07_hardness_values",
+   "page": 7,
+   "file": "txt_p07_hardness_values.png",
+   "caption": "경도 0.8 → 1.2 · 1.1 → 1.3 GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    672.0,
+    293.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 1150,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      62.0,
+      672.0,
+      293.0,
+      725.0
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      302.5,
+      348.0,
+      535.0,
+      569.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p07_creep_hold",
+   "kind": "text",
+   "label": "txt_p07_creep_hold",
+   "page": 7,
+   "file": "txt_p07_creep_hold.png",
+   "caption": "30 초 유지 크리프 5–8.6 % · 응력 지수는 앞으로의 일",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    604.0,
+    535.0,
+    724.0
+   ],
+   "w": 970,
+   "h": 1426,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      302.5,
+      604.0,
+      535.0,
+      724.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      281.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p08_strain_bursts",
+   "kind": "text",
+   "label": "txt_p08_strain_bursts",
+   "page": 8,
+   "file": "txt_p08_strain_bursts.png",
+   "caption": "누를 때의 튐 — 미세 균열 또는 기공 무너짐",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    316.0,
+    293.0,
+    475.0
+   ],
+   "w": 970,
+   "h": 1214,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      62.0,
+      316.0,
+      293.0,
+      475.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      302.5,
+      61.0,
+      535.0,
+      191.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p08_burst_oxygen_limits",
+   "kind": "text",
+   "label": "txt_p08_burst_oxygen_limits",
+   "page": 8,
+   "file": "txt_p08_burst_oxygen_limits.png",
+   "caption": "산소가 튐을 늦춘다 · 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    191.0,
+    535.0,
+    528.0
+   ],
+   "w": 970,
+   "h": 1405,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p09_C3_assumption",
+   "kind": "text",
+   "label": "txt_p09_C3_assumption",
+   "page": 8,
+   "file": "txt_p09_C3_assumption.png",
+   "caption": "C = 3 의 가정과 \"유리에는 맞지 않는다\"",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    647.0,
+    535.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 1099,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      302.5,
+      647.0,
+      535.0,
+      725.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      62.0,
+      646.0,
+      293.0,
+      717.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      302.5,
+      646.0,
+      535.0,
+      717.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      98.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p10_densification_overestimate",
+   "kind": "text",
+   "label": "txt_p10_densification_overestimate",
+   "page": 10,
+   "file": "txt_p10_densification_overestimate.png",
+   "caption": "pile-up 없음 → 치밀화 · H/3 은 과대평가일 수 있음",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    99.0,
+    293.0,
+    243.0
+   ],
+   "w": 963,
+   "h": 601,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p11_267MPa_yield",
+   "kind": "text",
+   "label": "txt_p11_267MPa_yield",
+   "page": 10,
+   "file": "txt_p11_267MPa_yield.png",
+   "caption": "Li 이론 항복 세기 283 MPa–1.35 GPa (p.10) 와 H/3 = 267 MPa 의 조건 (p.11)",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    295.0,
+    293.0,
+    373.0
+   ],
+   "w": 970,
+   "h": 3048,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      62.0,
+      295.0,
+      293.0,
+      373.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      302.5,
+      61.0,
+      535.0,
+      373.0
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      398.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p11_conclusion_creep_bursts",
+   "kind": "text",
+   "label": "txt_p11_conclusion_creep_bursts",
+   "page": 11,
+   "file": "txt_p11_conclusion_creep_bursts.png",
+   "caption": "결론 — 크리프 · 튐",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    412.0,
+    535.0,
+    633.0
+   ],
+   "w": 970,
+   "h": 922,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p12_sample_melt_quench",
+   "kind": "text",
+   "label": "txt_p12_sample_melt_quench",
+   "page": 11,
+   "file": "txt_p12_sample_melt_quench.png",
+   "caption": "용융 급랭 시료 (800 °C 1 시간 · 광유 급랭)",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    686.0,
+    535.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 922,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      302.5,
+      686.0,
+      535.0,
+      725.0
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      241.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p12_csm_settings",
+   "kind": "text",
+   "label": "txt_p12_csm_settings",
+   "page": 12,
+   "file": "txt_p12_csm_settings.png",
+   "caption": "압입기 · 120 Hz · 50 ms",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    60.0,
+    535.0,
+    324.0
+   ],
+   "w": 970,
+   "h": 1100,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p13_rates_hold_no_drift_correction",
+   "kind": "text",
+   "label": "txt_p13_rates_hold_no_drift_correction",
+   "page": 13,
+   "file": "txt_p13_rates_hold_no_drift_correction.png",
+   "caption": "속도 셋 · 16 번씩 · 1 µm · 30 초 유지 · 열 흐름 보정 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    61.0,
+    293.0,
+    282.0
+   ],
+   "w": 963,
+   "h": 921,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p13_rate_control_no_cracks",
+   "kind": "text",
+   "label": "txt_p13_rate_control_no_cracks",
+   "page": 13,
+   "file": "txt_p13_rate_control_no_cracks.png",
+   "caption": "300 nm 부터 ±15 % · 광학 현미경에 균열 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    281.0,
+    293.0,
+    619.0
+   ],
+   "w": 963,
+   "h": 1410,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인"
+  },
+  {
+   "key": "txt_p13_pileup_ratio",
+   "kind": "text",
+   "label": "txt_p13_pileup_ratio",
+   "page": 13,
+   "file": "txt_p13_pileup_ratio.png",
+   "caption": "hf/hmax ≈0.72 · E 는 과대평가일 수 있음",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    619.0,
+    293.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 896,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      62.0,
+      619.0,
+      293.0,
+      725.0
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      302.5,
+      685.0,
+      535.0,
+      725.0
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      62.0,
+      61.0,
+      293.0,
+      126.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p14_area_function_limit",
+   "kind": "text",
+   "label": "txt_p14_area_function_limit",
+   "page": 14,
+   "file": "txt_p14_area_function_limit.png",
+   "caption": "넓이 함수는 깊이 630 nm (접촉 435 nm) 까지만 검증",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    543.0,
+    293.0,
+    725.0
+   ],
+   "w": 970,
+   "h": 930,
+   "dpi": 300,
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단 — 단 · 쪽을 넘어 조각을 위아래로 이음",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 문단 처음과 끝 확인",
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      62.0,
+      543.0,
+      293.0,
+      725.0
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      302.5,
+      61.0,
+      535.0,
+      100.0
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "19._On_the_length_scale_and_rate-dependent_mechanical_behavior_of_monolithic_oxy_sulfidic_glassy_solid-state_electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

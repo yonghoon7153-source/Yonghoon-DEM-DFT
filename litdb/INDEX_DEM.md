@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 483편 · 생성 2026-12-27
+> digest 484편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -77,7 +77,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (112편)
+## 접촉역학 · 소성 (DEM 이론) (113편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -124,6 +124,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `harthong2009_high_density_compaction_dem_voronoi_contact_law` | 고밀도 압밀 DEM 의 접촉 법칙에 입자마다의 국소 상대밀도 (Voronoï 셀) 를 넣어 '소성 비압축' 강성을 더하다 — 단순 입방 (SC) 격자의 입자마다 FE (MDEM · ABAQUS · 3D) 에서 곡선 맞춤한 식 (10) (계수 함수 5 개 · 인쇄 숫자 10 개) → BCC · 무작위 15 입자 (YADE) | DEM 접촉 법칙 (입자마다 FE = MDEM (ABAQUS, 3D, 1/8 구 2차 사면체 1200 요소  | 2026-11-12 | 🖼 46 |
 | `he2026_dem_calendering_inhomogeneity_areal_density` | NCM 양극 calendering(롤 압연) 불균일성을 DEM 으로 — 면적로딩(areal density) 15.2→20.0 mg cm⁻² 가 힘분포·접촉수·입자 integrity 를 어떻게 가르나 · EDEM 2024 + EEPA 탄소성 접촉 · 나노압입 + Hg 압입 이중검증 — He·Zhang·Hao·Sun·Xu·C | DEM (EDEM 2024 상용, EEPA 탄소성 접촉 + JKR 집전체; 나노압입·Hg압입 검증; 액체계  | 2026-09-15 | — |
 | `heck2026_densification_sulfide_se_binder_scalable` | 황화물 SE 바인더 분리막의 일축 치밀화 — β-Li₃PS₄ (LPS) + HNBR 0 · 3 · 4.3 wt% 슬러리 시트 (+ Li₆PS₅Cl 대조): 제조압 · 적층압 · 치밀화 온도 · 층 두께가 밀도 (in-die 0.01 → 1.5 → 0.01 GPa · out-of-die) · 접착 · 나노압입 · σ_ion | experiment (일축 치밀화 — 실험실 프레스 · CompreDrive in-die 밀도 + EIS · | 2026-10-13 | 🖼 34 |
+| `herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep` | 용융 급랭한 황화물 · 산황화물 유리 (70Li₂S·(30−x)P₂S₅·xP₂O₅ · x 0 · 2 · 5) 를 1 µm 까지 누르고 30 초 멈추면 압입 깊이가 50–86 nm (5–8.6 %) 더 들어간다 — 유동 응력이 속도에 둔한 재료 (응력 지수로 어림해 ≈20–45) 라는 자릿수는 쓸 수 있지만, 비정질 유리의 | experiment (glove-box nanoindentation · Berkovich · continuo | 2026-12-27 | 🖼 34 |
 | `jacksongreen2005_fem_elastoplastic_hemispherical_contact` | 탄소성 반구–강체평판 접촉의 유한요소 연구 — Jackson & Green (J. Tribology 2005) | FEM (continuum, single-contact) | 2026-06-26 | 🖼 13 |
 | `jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm` | 입자 전체가 아니라 표면 돌기가 닿는다고 놓으면 IGC 분산 표면 에너지와 AFM 거칠기로 미압밀 분말의 점착 순위를 가늠할 수 있다 — 코팅 전분은 DMT 2.86 nN과 실측 2.6 ± 0.8 nN이 가깝지만 Al은 입경별 pull-off와 수 배 차이 나며 AM–SE 이종 접착일이나 판가름 수는 검증하지 않았다 —  | 실험 + 접촉 이론 (무한희석 IGC, AFM 지형·입자–입자 pull-off, SEM, DMT 분산 점착력 | 2026-11-30 | 🖼 11 |
 | `jarray2019_cohesion_driven_mixing_segregation_drum` | 점착을 켜고 끄는 것만으로 혼합 ↔ 분리를 뒤집는다 — 같은 크기 이원계에서 한 쪽만 점착이면 분리 (MI 0.91 → 0.65), 크기가 다른 이원계에서 작은 쪽이 점착이면 크기 분리가 줄어든다 (0.52 → 0.78) · 실란화 유리구 (반경 0.85 · 1.25 · 2 mm) 회전 드럼 실험 · 미세저울로 잰 떼는  | exp (rotating-drum cohesive powder mixing · silanized glass  | 2026-10-13 | 🖼 21 |
