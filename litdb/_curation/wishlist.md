@@ -1193,3 +1193,4 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-28] (낮음) H. Kitaura, A. Hayashi, K. Tadanaga, M. Tatsumisago, J. Electrochem. Soc. 157 (2010) A407. (원문 목록에 제목 없음) — 산화물 양극 + 황화물의 고저항층 인용처 (machida2012_zro2 p.357) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) H. Kitaura, A. Hayashi, K. Tadanaga, M. Tatsumisago, Electrochem. Acta 55 (2010) 8821. (원문 목록에 제목 없음) — 〃 · sakuda2016_se_particle_size 도 표준 전극의 출처로 인용 (machida2012_zro2 p.357) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) Y. Hashimoto, N. Machida, T. Shigematsu, Solid State Ion. 175 (2004) 177. (원문 목록에 제목 없음) — 황화물 셀의 Li₄.₄Si 음극 · 대칭 셀의 근거 (machida2012_zro2 p.355) — 카드 없음 확인
+- [듀엣2 · 12-28] A.M. Glass, K. Nassau, T.J. Negran, J. Appl. Phys. 49 (1978) 4808. (원문 목록에 제목 없음) — 비정질 LiNbO₃ 의 이온 전도도 10⁻⁵–10⁻⁶ S/cm 의 출처 · 코팅이 듣는 까닭의 근거 (ohta2007_linbo3 p.1487) — 카드 없음 확인

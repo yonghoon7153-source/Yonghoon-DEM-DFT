@@ -1,0 +1,167 @@
+figure,panel,series,quantity,x,x_unit,y,y_unit,err,method,note
+Fig. 2,a,"uncoated red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,2.35,V vs In-Li,0.03,raster pixel,
+Fig. 2,a,"uncoated red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.5,mAh/g,3.28,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,a,"uncoated red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.33,V vs In-Li,0.03,raster pixel,
+Fig. 2,a,"uncoated black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,2.4,V vs In-Li,0.03,raster pixel,
+Fig. 2,a,"uncoated black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0.49,mAh/g,3.26,V vs In-Li,0.04,raster pixel,
+Fig. 2,a,"uncoated black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.31,V vs In-Li,0.03,raster pixel,
+Fig. 2,b,"sample 1 red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,2.38,V vs In-Li,0.03,raster pixel,
+Fig. 2,b,"sample 1 red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.48,mAh/g,3.25,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,b,"sample 1 red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.3,V vs In-Li,0.03,raster pixel,
+Fig. 2,b,"sample 1 black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,2.39,V vs In-Li,0.03,raster pixel,
+Fig. 2,b,"sample 1 black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0.41,mAh/g,3.24,V vs In-Li,0.04,raster pixel,
+Fig. 2,b,"sample 1 black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.29,V vs In-Li,0.03,raster pixel,
+Fig. 2,c,"sample 5 red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,2.72,V vs In-Li,0.03,raster pixel,
+Fig. 2,c,"sample 5 red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.25,mAh/g,3.19,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,c,"sample 5 red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.24,V vs In-Li,0.03,raster pixel,
+Fig. 2,c,"sample 5 black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,2.66,V vs In-Li,0.03,raster pixel,
+Fig. 2,c,"sample 5 black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0.31,mAh/g,3.22,V vs In-Li,0.04,raster pixel,
+Fig. 2,c,"sample 5 black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.27,V vs In-Li,0.03,raster pixel,
+Fig. 2,d,"sample 7 red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,2.83,V vs In-Li,0.03,raster pixel,
+Fig. 2,d,"sample 7 red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.11,mAh/g,3.22,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,d,"sample 7 red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.27,V vs In-Li,0.03,raster pixel,
+Fig. 2,d,"sample 7 black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,2.85,V vs In-Li,0.03,raster pixel,
+Fig. 2,d,"sample 7 black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0.1,mAh/g,3.27,V vs In-Li,0.04,raster pixel,
+Fig. 2,d,"sample 7 black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.32,V vs In-Li,0.03,raster pixel,
+Fig. 2,e,"sample 10 red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,2.95,V vs In-Li,0.03,raster pixel,
+Fig. 2,e,"sample 10 red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.09,mAh/g,3.21,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,e,"sample 10 red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.26,V vs In-Li,0.03,raster pixel,
+Fig. 2,e,"sample 10 black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,2.99,V vs In-Li,0.03,raster pixel,
+Fig. 2,e,"sample 10 black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0.05,mAh/g,3.24,V vs In-Li,0.04,raster pixel,
+Fig. 2,e,"sample 10 black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.29,V vs In-Li,0.03,raster pixel,
+Fig. 2,f,"sample 20 red (LiNbO3 series, 2007)",first drawn point of first charge,0.01,mAh/g,3.11,V vs In-Li,0.03,raster pixel,
+Fig. 2,f,"sample 20 red (LiNbO3 series, 2007)",slope end (plateau minus 0.05 V),0.04,mAh/g,3.21,V vs In-Li,0.04,raster pixel,검은 선이 빨간 굵은 선을 가린 곳은 선의 두께로 중심을 되살림
+Fig. 2,f,"sample 20 red (LiNbO3 series, 2007)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.26,V vs In-Li,0.03,raster pixel,
+Fig. 2,f,"sample 20 black (Li4Ti5O12 series, 2006)",first drawn point of first charge,0.01,mAh/g,3.32,V vs In-Li,0.03,raster pixel,
+Fig. 2,f,"sample 20 black (Li4Ti5O12 series, 2006)",slope end (plateau minus 0.05 V),0,mAh/g,3.24,V vs In-Li,0.04,raster pixel,비탈 없음
+Fig. 2,f,"sample 20 black (Li4Ti5O12 series, 2006)",plateau voltage (0.8-1.2 mAh/g),,mAh/g,3.29,V vs In-Li,0.03,raster pixel,
+Fig. 3,a,uncoated 0.13 mA/cm2,discharge capacity at 2 V,81.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,a,uncoated 0.5 mA/cm2,discharge capacity at 2 V,62.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,a,uncoated 1 mA/cm2,discharge capacity at 2 V,53.5,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,a,uncoated 2 mA/cm2,discharge capacity at 2 V,39.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,a,uncoated 5 mA/cm2,discharge capacity at 2 V,5.7,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,인쇄 유지율 7 % ↔ 5.7/81.3 = 7.0 %
+Fig. 3,b,sample 1 0.13 mA/cm2,discharge capacity at 2 V,103.1,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,b,sample 1 0.5 mA/cm2,discharge capacity at 2 V,89.1,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,b,sample 1 1 mA/cm2,discharge capacity at 2 V,79.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,b,sample 1 2 mA/cm2,discharge capacity at 2 V,67.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,b,sample 1 5 mA/cm2,discharge capacity at 2 V,44.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,b,sample 1 10 mA/cm2,discharge capacity at 2 V,12.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 0.13 mA/cm2,discharge capacity at 2 V,107.9,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 0.5 mA/cm2,discharge capacity at 2 V,98.9,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 1 mA/cm2,discharge capacity at 2 V,92.2,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 2 mA/cm2,discharge capacity at 2 V,83.1,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 5 mA/cm2,discharge capacity at 2 V,64.1,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,c,sample 2 10 mA/cm2,discharge capacity at 2 V,39.2,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 0.13 mA/cm2,discharge capacity at 2 V,113.9,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 0.5 mA/cm2,discharge capacity at 2 V,107.8,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 1 mA/cm2,discharge capacity at 2 V,101.5,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 2 mA/cm2,discharge capacity at 2 V,95.5,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 5 mA/cm2,discharge capacity at 2 V,80.5,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,d,sample 5 10 mA/cm2,discharge capacity at 2 V,52.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,e,sample 7 0.13 mA/cm2,discharge capacity at 2 V,105.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,e,sample 7 0.5 mA/cm2,discharge capacity at 2 V,99.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,e,sample 7 1 mA/cm2,discharge capacity at 2 V,94.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,e,sample 7 2 mA/cm2,discharge capacity at 2 V,88.6,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,e,sample 7 5 mA/cm2,discharge capacity at 2 V,78.1,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,인쇄 유지율 74 % ↔ 78.1/105.4 = 74.1 %
+Fig. 3,e,sample 7 10 mA/cm2,discharge capacity at 2 V,59.6,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,곡선이 약 2.05 V 에서 끝남
+Fig. 3,f,sample 10 0.13 mA/cm2,discharge capacity at 2 V,119.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,f,sample 10 0.5 mA/cm2,discharge capacity at 2 V,112.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,f,sample 10 1 mA/cm2,discharge capacity at 2 V,106.5,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,f,sample 10 2 mA/cm2,discharge capacity at 2 V,100.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,f,sample 10 5 mA/cm2,discharge capacity at 2 V,84.7,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,f,sample 10 10 mA/cm2,discharge capacity at 2 V,62.6,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,곡선이 약 2.05 V 에서 끝남 · 인쇄값 63 의 시료 이름은 안 적힘
+Fig. 3,g,sample 15 0.13 mA/cm2,discharge capacity at 2 V,105.9,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,g,sample 15 0.5 mA/cm2,discharge capacity at 2 V,98.9,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,g,sample 15 1 mA/cm2,discharge capacity at 2 V,93.7,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,g,sample 15 2 mA/cm2,discharge capacity at 2 V,87.3,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,g,sample 15 5 mA/cm2,discharge capacity at 2 V,68.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,g,sample 15 10 mA/cm2,discharge capacity at 2 V,36.2,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 0.13 mA/cm2,discharge capacity at 2 V,115.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 0.5 mA/cm2,discharge capacity at 2 V,106.6,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 1 mA/cm2,discharge capacity at 2 V,101.2,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 2 mA/cm2,discharge capacity at 2 V,93.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 5 mA/cm2,discharge capacity at 2 V,74.0,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,h,sample 20 10 mA/cm2,discharge capacity at 2 V,40.4,mAh/g (uncoated or coated LiCoO2),2.0,V vs In-Li,1,raster pixel,
+Fig. 3,i,uncoated,arc start (Z-real where stroke meets axis),88,ohm,0,ohm,10,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,i,uncoated,100 Hz arrow tip (Z-real),480,ohm,,ohm,10,raster pixel,
+Fig. 3,i,uncoated,0.5 Hz arrow tip (Z-real),930,ohm,,ohm,10,raster pixel,
+Fig. 3,i,uncoated,0.5 Hz minus start (all arcs),842,ohm,,,14,difference,
+Fig. 3,j,sample 1,arc start (Z-real where stroke meets axis),72,ohm,0,ohm,2,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,j,sample 1,100 Hz arrow tip (Z-real),205.5,ohm,,ohm,2,raster pixel,
+Fig. 3,j,sample 1,0.5 Hz arrow tip (Z-real),243.5,ohm,,ohm,2,raster pixel,
+Fig. 3,j,sample 1,0.5 Hz minus start (all arcs),171.5,ohm,,,3,difference,
+Fig. 3,k,sample 2,arc start (Z-real where stroke meets axis),83.5,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,k,sample 2,100 Hz arrow tip (Z-real),106.4,ohm,,ohm,1,raster pixel,
+Fig. 3,k,sample 2,0.5 Hz arrow tip (Z-real),114.2,ohm,,ohm,1,raster pixel,
+Fig. 3,k,sample 2,0.5 Hz minus start (all arcs),30.7,ohm,,,1.5,difference,
+Fig. 3,k,sample 2,100 Hz minus start (first arc),22.9,ohm,,,1.5,difference,
+Fig. 3,l,sample 5,arc start (Z-real where stroke meets axis),88.5,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,l,sample 5,100 Hz arrow tip (Z-real),103,ohm,,ohm,1,raster pixel,
+Fig. 3,l,sample 5,0.5 Hz arrow tip (Z-real),110.2,ohm,,ohm,1,raster pixel,
+Fig. 3,l,sample 5,0.5 Hz minus start (all arcs),21.7,ohm,,,1.5,difference,
+Fig. 3,l,sample 5,100 Hz minus start (first arc),14.5,ohm,,,1.5,difference,
+Fig. 3,m,sample 7,arc start (Z-real where stroke meets axis),81.5,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,m,sample 7,100 Hz arrow tip (Z-real),93.7,ohm,,ohm,1,raster pixel,
+Fig. 3,m,sample 7,0.5 Hz arrow tip (Z-real),101.2,ohm,,ohm,1,raster pixel,
+Fig. 3,m,sample 7,0.5 Hz minus start (all arcs),19.7,ohm,,,1.5,difference,
+Fig. 3,m,sample 7,100 Hz minus start (first arc),12.2,ohm,,,1.5,difference,
+Fig. 3,n,sample 10,arc start (Z-real where stroke meets axis),81,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,n,sample 10,100 Hz arrow tip (Z-real),96.1,ohm,,ohm,1,raster pixel,
+Fig. 3,n,sample 10,0.5 Hz arrow tip (Z-real),103.2,ohm,,ohm,1,raster pixel,
+Fig. 3,n,sample 10,0.5 Hz minus start (all arcs),22.2,ohm,,,1.5,difference,
+Fig. 3,n,sample 10,100 Hz minus start (first arc),15.1,ohm,,,1.5,difference,
+Fig. 3,o,sample 15,arc start (Z-real where stroke meets axis),85.5,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,o,sample 15,100 Hz arrow tip (Z-real),108.2,ohm,,ohm,1,raster pixel,
+Fig. 3,o,sample 15,0.5 Hz arrow tip (Z-real),118,ohm,,ohm,1,raster pixel,
+Fig. 3,o,sample 15,0.5 Hz minus start (all arcs),32.5,ohm,,,1.5,difference,
+Fig. 3,o,sample 15,100 Hz minus start (first arc),22.7,ohm,,,1.5,difference,
+Fig. 3,p,sample 20,arc start (Z-real where stroke meets axis),97.5,ohm,0,ohm,1,raster pixel,굵은 선의 반 두께를 뺀 중심
+Fig. 3,p,sample 20,100 Hz arrow tip (Z-real),127.1,ohm,,ohm,1,raster pixel,
+Fig. 3,p,sample 20,0.5 Hz arrow tip (Z-real),135,ohm,,ohm,1,raster pixel,
+Fig. 3,p,sample 20,0.5 Hz minus start (all arcs),37.5,ohm,,,1.5,difference,
+Fig. 3,p,sample 20,100 Hz minus start (first arc),29.6,ohm,,,1.5,difference,
+Fig. 4,h,uncoated,arc start (Z-real where stroke meets axis),87,ohm,0,ohm,10,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,h,uncoated,0.5 Hz arrow tip (Z-real),987,ohm,,ohm,10,raster pixel,
+Fig. 4,h,uncoated,0.5 Hz minus start,900,ohm,,,14,difference,ohta2006 카드 902 ohm
+Fig. 4,i,sample 1(Ti),arc start (Z-real where stroke meets axis),80,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,i,sample 1(Ti),0.5 Hz arrow tip (Z-real),194.8,ohm,,ohm,2,raster pixel,
+Fig. 4,i,sample 1(Ti),0.5 Hz minus start,114.8,ohm,,,3,difference,ohta2006 카드 115 ohm
+Fig. 4,j,sample 2(Ti),arc start (Z-real where stroke meets axis),85.4,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,j,sample 2(Ti),0.5 Hz arrow tip (Z-real),154.2,ohm,,ohm,2,raster pixel,
+Fig. 4,j,sample 2(Ti),0.5 Hz minus start,68.8,ohm,,,3,difference,ohta2006 카드 69 ohm
+Fig. 4,k,sample 5(Ti),arc start (Z-real where stroke meets axis),83.3,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,k,sample 5(Ti),0.5 Hz arrow tip (Z-real),126.1,ohm,,ohm,2,raster pixel,
+Fig. 4,k,sample 5(Ti),0.5 Hz minus start,42.8,ohm,,,3,difference,ohta2006 카드 43 ohm
+Fig. 4,l,sample 7(Ti),arc start (Z-real where stroke meets axis),90.6,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,l,sample 7(Ti),0.5 Hz arrow tip (Z-real),146.9,ohm,,ohm,2,raster pixel,
+Fig. 4,l,sample 7(Ti),0.5 Hz minus start,56.3,ohm,,,3,difference,ohta2006 카드 55 ohm
+Fig. 4,m,sample 10(Ti),arc start (Z-real where stroke meets axis),91.6,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,m,sample 10(Ti),0.5 Hz arrow tip (Z-real),145.9,ohm,,ohm,2,raster pixel,
+Fig. 4,m,sample 10(Ti),0.5 Hz minus start,54.3,ohm,,,3,difference,ohta2006 카드 55 ohm
+Fig. 4,n,sample 20(Ti),arc start (Z-real where stroke meets axis),88.5,ohm,0,ohm,2,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,n,sample 20(Ti),0.5 Hz arrow tip (Z-real),157.4,ohm,,ohm,2,raster pixel,
+Fig. 4,n,sample 20(Ti),0.5 Hz minus start,68.9,ohm,,,3,difference,ohta2006 카드 69 ohm
+Fig. 4,b,sample 1(Ti) 0.13 mA/cm2,discharge capacity at 2 V,97.2,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,b,sample 1(Ti) 0.5 mA/cm2,discharge capacity at 2 V,80.6,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,b,sample 1(Ti) 1 mA/cm2,discharge capacity at 2 V,69.5,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,b,sample 1(Ti) 2 mA/cm2,discharge capacity at 2 V,57.7,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,c,sample 2(Ti) 0.13 mA/cm2,discharge capacity at 2 V,101.6,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,c,sample 2(Ti) 0.5 mA/cm2,discharge capacity at 2 V,86.7,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,c,sample 2(Ti) 1 mA/cm2,discharge capacity at 2 V,77.2,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,c,sample 2(Ti) 2 mA/cm2,discharge capacity at 2 V,65.2,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,d,sample 5(Ti) 0.13 mA/cm2,discharge capacity at 2 V,115.0,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,d,sample 5(Ti) 0.5 mA/cm2,discharge capacity at 2 V,105.4,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,d,sample 5(Ti) 1 mA/cm2,discharge capacity at 2 V,98.6,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,d,sample 5(Ti) 2 mA/cm2,discharge capacity at 2 V,90.4,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,e,sample 7(Ti) 0.13 mA/cm2,discharge capacity at 2 V,104.9,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,e,sample 7(Ti) 0.5 mA/cm2,discharge capacity at 2 V,97.9,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,e,sample 7(Ti) 1 mA/cm2,discharge capacity at 2 V,91.6,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,e,sample 7(Ti) 2 mA/cm2,discharge capacity at 2 V,84.1,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,f,sample 10(Ti) 0.13 mA/cm2,discharge capacity at 2 V,109.3,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,f,sample 10(Ti) 0.5 mA/cm2,discharge capacity at 2 V,102.0,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,f,sample 10(Ti) 1 mA/cm2,discharge capacity at 2 V,92.0,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,f,sample 10(Ti) 2 mA/cm2,discharge capacity at 2 V,82.4,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,g,sample 20(Ti) 0.13 mA/cm2,discharge capacity at 2 V,112.1,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,g,sample 20(Ti) 0.5 mA/cm2,discharge capacity at 2 V,104.0,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,g,sample 20(Ti) 1 mA/cm2,discharge capacity at 2 V,96.1,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
+Fig. 4,g,sample 20(Ti) 2 mA/cm2,discharge capacity at 2 V,86.7,mAh/g (coated LiCoO2),2.0,V vs In-Li,1,raster pixel,2006년 자료를 다시 실은 그림
