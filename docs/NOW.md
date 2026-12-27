@@ -35,7 +35,7 @@
 
 ## 다음 할 일 (세션 몫)
 
-1. ④ 의 도구를 등록 초안 v0.2 에 맞게 고친다 (`docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft_v02.md` · 글은 12-27 에 씀 · **블록과 `run.md` 는 아직 v0.1** → 그대로 내지 않는다).  질문 Q1–Q4 는 ③ 이 끝난 뒤 묻는다.
+1. ④ 의 도구를 등록 초안 v0.2 (`docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md`) 에 맞게 고침 (12-27 · 블록 · `run.md` · 시험 기록 `trial.md` §0).  질문 Q1–Q4 는 ③ 이 끝난 뒤 묻는다.
 2. ③ 판정 → 맞춘 항복 하나를 ④ · ⑤ 에 그대로 쓴다.
 3. 서랍 가지의 우리 DEM 기준 글을 근거 지도로 잇는다.  그 밖 = `docs/design_basis.md` §8.
 
