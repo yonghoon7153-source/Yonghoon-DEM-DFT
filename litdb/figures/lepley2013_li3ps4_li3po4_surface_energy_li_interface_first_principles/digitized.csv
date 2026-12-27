@@ -1,0 +1,208 @@
+figure,panel,series,x,x_unit,y,y_unit,note
+Fig5,a-axis,NEB images (dots),0.000,path segment (0 = a1),-0.0002,eV,site a1
+Fig5,a-axis,NEB images (dots),0.134,path segment (0 = a1),0.0826,eV,
+Fig5,a-axis,NEB images (dots),0.258,path segment (0 = a1),0.1197,eV,
+Fig5,a-axis,NEB images (dots),0.378,path segment (0 = a1),0.1412,eV,
+Fig5,a-axis,NEB images (dots),0.497,path segment (0 = a1),0.1299,eV,
+Fig5,a-axis,NEB images (dots),0.615,path segment (0 = a1),0.1864,eV,
+Fig5,a-axis,NEB images (dots),0.732,path segment (0 = a1),0.1877,eV,
+Fig5,a-axis,NEB images (dots),0.858,path segment (0 = a1),0.0303,eV,
+Fig5,a-axis,NEB images (dots),1.000,path segment (0 = a1),-0.0436,eV,site b2
+Fig5,a-axis,NEB images (dots),1.000,path segment (0 = a1),-0.0437,eV,site b2
+Fig5,a-axis,NEB images (dots),1.134,path segment (0 = a1),0.0143,eV,
+Fig5,a-axis,NEB images (dots),1.263,path segment (0 = a1),0.0257,eV,
+Fig5,a-axis,NEB images (dots),1.395,path segment (0 = a1),-0.0295,eV,
+Fig5,a-axis,NEB images (dots),1.530,path segment (0 = a1),0.0074,eV,
+Fig5,a-axis,NEB images (dots),1.651,path segment (0 = a1),0.0973,eV,
+Fig5,a-axis,NEB images (dots),1.762,path segment (0 = a1),0.1406,eV,
+Fig5,a-axis,NEB images (dots),1.876,path segment (0 = a1),0.0730,eV,
+Fig5,a-axis,NEB images (dots),2.000,path segment (0 = a1),-0.0002,eV,site a2
+Fig5,a-axis,NEB images (dots),2.000,path segment (0 = a1),-0.0002,eV,site a2
+Fig5,a-axis,NEB images (dots),2.124,path segment (0 = a1),0.0737,eV,
+Fig5,a-axis,NEB images (dots),2.238,path segment (0 = a1),0.1414,eV,
+Fig5,a-axis,NEB images (dots),2.348,path segment (0 = a1),0.0974,eV,
+Fig5,a-axis,NEB images (dots),2.470,path segment (0 = a1),0.0087,eV,
+Fig5,a-axis,NEB images (dots),2.605,path segment (0 = a1),-0.0251,eV,
+Fig5,a-axis,NEB images (dots),2.737,path segment (0 = a1),0.0294,eV,
+Fig5,a-axis,NEB images (dots),2.866,path segment (0 = a1),0.0150,eV,
+Fig5,a-axis,NEB images (dots),3.000,path segment (0 = a1),-0.0401,eV,site b3
+Fig5,a-axis,NEB images (dots),3.000,path segment (0 = a1),-0.0436,eV,site b3
+Fig5,a-axis,NEB images (dots),3.142,path segment (0 = a1),0.0303,eV,
+Fig5,a-axis,NEB images (dots),3.268,path segment (0 = a1),0.1877,eV,
+Fig5,a-axis,NEB images (dots),3.385,path segment (0 = a1),0.1864,eV,
+Fig5,a-axis,NEB images (dots),3.503,path segment (0 = a1),0.1299,eV,
+Fig5,a-axis,NEB images (dots),3.622,path segment (0 = a1),0.1412,eV,
+Fig5,a-axis,NEB images (dots),3.742,path segment (0 = a1),0.1197,eV,
+Fig5,a-axis,NEB images (dots),3.866,path segment (0 = a1),0.0826,eV,
+Fig5,a-axis,NEB images (dots),4.000,path segment (0 = a1),-0.0002,eV,site a3
+Fig5,a-axis,interpolated curve maximum in segment,0,segment index,0.2098,eV,a1 to b2
+Fig5,a-axis,interpolated curve maximum in segment,1,segment index,0.1409,eV,b2 to a2
+Fig5,a-axis,interpolated curve maximum in segment,2,segment index,0.1416,eV,a2 to b3
+Fig5,a-axis,interpolated curve maximum in segment,3,segment index,0.2098,eV,b3 to a3
+Fig5,c-axis,NEB images (dots),-0.000,path segment (0 = b1),-0.0462,eV,site b1
+Fig5,c-axis,NEB images (dots),0.140,path segment (0 = b1),0.0028,eV,
+Fig5,c-axis,NEB images (dots),0.275,path segment (0 = b1),0.0801,eV,
+Fig5,c-axis,NEB images (dots),0.397,path segment (0 = b1),0.1900,eV,
+Fig5,c-axis,NEB images (dots),0.512,path segment (0 = b1),0.2588,eV,
+Fig5,c-axis,NEB images (dots),0.626,path segment (0 = b1),0.2641,eV,
+Fig5,c-axis,NEB images (dots),0.741,path segment (0 = b1),0.2252,eV,
+Fig5,c-axis,NEB images (dots),0.864,path segment (0 = b1),0.0710,eV,
+Fig5,c-axis,NEB images (dots),1.000,path segment (0 = b1),-0.0000,eV,site a1
+Fig5,c-axis,NEB images (dots),1.000,path segment (0 = b1),-0.0000,eV,site a1
+Fig5,c-axis,NEB images (dots),1.133,path segment (0 = b1),0.0830,eV,
+Fig5,c-axis,NEB images (dots),1.257,path segment (0 = b1),0.1201,eV,
+Fig5,c-axis,NEB images (dots),1.377,path segment (0 = b1),0.1417,eV,
+Fig5,c-axis,NEB images (dots),1.496,path segment (0 = b1),0.1303,eV,
+Fig5,c-axis,NEB images (dots),1.615,path segment (0 = b1),0.1871,eV,
+Fig5,c-axis,NEB images (dots),1.731,path segment (0 = b1),0.1883,eV,
+Fig5,c-axis,NEB images (dots),1.858,path segment (0 = b1),0.0305,eV,
+Fig5,c-axis,NEB images (dots),1.999,path segment (0 = b1),-0.0436,eV,site b2
+Fig5,c-axis,interpolated curve maximum in segment,0,segment index,0.2678,eV,b1 to a1
+Fig5,c-axis,interpolated curve maximum in segment,1,segment index,0.2104,eV,a1 to b2
+Fig7,a-axis,NEB images (dots),0.000,path segment (0 = b1),0.2438,eV,site b1
+Fig7,a-axis,NEB images (dots),0.119,path segment (0 = b1),0.2533,eV,
+Fig7,a-axis,NEB images (dots),0.238,path segment (0 = b1),0.2534,eV,
+Fig7,a-axis,NEB images (dots),0.357,path segment (0 = b1),0.2528,eV,
+Fig7,a-axis,NEB images (dots),0.475,path segment (0 = b1),0.2745,eV,
+Fig7,a-axis,NEB images (dots),0.593,path segment (0 = b1),0.2416,eV,
+Fig7,a-axis,NEB images (dots),0.716,path segment (0 = b1),0.1391,eV,
+Fig7,a-axis,NEB images (dots),0.854,path segment (0 = b1),0.0412,eV,
+Fig7,a-axis,NEB images (dots),1.000,path segment (0 = b1),-0.0001,eV,site d1
+Fig7,a-axis,NEB images (dots),1.000,path segment (0 = b1),-0.0001,eV,site d1
+Fig7,a-axis,NEB images (dots),1.136,path segment (0 = b1),0.0532,eV,
+Fig7,a-axis,NEB images (dots),1.261,path segment (0 = b1),0.1287,eV,
+Fig7,a-axis,NEB images (dots),1.377,path segment (0 = b1),0.1726,eV,
+Fig7,a-axis,NEB images (dots),1.489,path segment (0 = b1),0.2071,eV,
+Fig7,a-axis,NEB images (dots),1.603,path segment (0 = b1),0.1405,eV,
+Fig7,a-axis,NEB images (dots),1.727,path segment (0 = b1),0.0697,eV,
+Fig7,a-axis,NEB images (dots),1.861,path segment (0 = b1),0.0265,eV,
+Fig7,a-axis,NEB images (dots),2.000,path segment (0 = b1),0.0005,eV,site d2
+Fig7,a-axis,NEB images (dots),2.000,path segment (0 = b1),-0.0001,eV,site d2
+Fig7,a-axis,NEB images (dots),2.146,path segment (0 = b1),0.0412,eV,
+Fig7,a-axis,NEB images (dots),2.284,path segment (0 = b1),0.1391,eV,
+Fig7,a-axis,NEB images (dots),2.408,path segment (0 = b1),0.2416,eV,
+Fig7,a-axis,NEB images (dots),2.525,path segment (0 = b1),0.2745,eV,
+Fig7,a-axis,NEB images (dots),2.643,path segment (0 = b1),0.2528,eV,
+Fig7,a-axis,NEB images (dots),2.762,path segment (0 = b1),0.2534,eV,
+Fig7,a-axis,NEB images (dots),2.881,path segment (0 = b1),0.2533,eV,
+Fig7,a-axis,NEB images (dots),3.000,path segment (0 = b1),0.2438,eV,site b2
+Fig7,a-axis,NEB images (dots),3.000,path segment (0 = b1),0.2438,eV,site b2
+Fig7,a-axis,NEB images (dots),3.119,path segment (0 = b1),0.2533,eV,
+Fig7,a-axis,NEB images (dots),3.238,path segment (0 = b1),0.2534,eV,
+Fig7,a-axis,NEB images (dots),3.356,path segment (0 = b1),0.2528,eV,
+Fig7,a-axis,NEB images (dots),3.474,path segment (0 = b1),0.2745,eV,
+Fig7,a-axis,NEB images (dots),3.592,path segment (0 = b1),0.2416,eV,
+Fig7,a-axis,NEB images (dots),3.716,path segment (0 = b1),0.1391,eV,
+Fig7,a-axis,NEB images (dots),3.853,path segment (0 = b1),0.0412,eV,
+Fig7,a-axis,NEB images (dots),3.999,path segment (0 = b1),0.0005,eV,site d3
+Fig7,a-axis,NEB images (dots),3.999,path segment (0 = b1),-0.0001,eV,site d3
+Fig7,a-axis,NEB images (dots),4.138,path segment (0 = b1),0.0265,eV,
+Fig7,a-axis,NEB images (dots),4.273,path segment (0 = b1),0.0697,eV,
+Fig7,a-axis,NEB images (dots),4.396,path segment (0 = b1),0.1405,eV,
+Fig7,a-axis,NEB images (dots),4.511,path segment (0 = b1),0.2071,eV,
+Fig7,a-axis,NEB images (dots),4.623,path segment (0 = b1),0.1726,eV,
+Fig7,a-axis,NEB images (dots),4.738,path segment (0 = b1),0.1287,eV,
+Fig7,a-axis,NEB images (dots),4.864,path segment (0 = b1),0.0532,eV,
+Fig7,a-axis,NEB images (dots),5.000,path segment (0 = b1),-0.0001,eV,site d4
+Fig7,a-axis,NEB images (dots),5.000,path segment (0 = b1),-0.0001,eV,site d4
+Fig7,a-axis,NEB images (dots),5.146,path segment (0 = b1),0.0412,eV,
+Fig7,a-axis,NEB images (dots),5.283,path segment (0 = b1),0.1391,eV,
+Fig7,a-axis,NEB images (dots),5.407,path segment (0 = b1),0.2416,eV,
+Fig7,a-axis,NEB images (dots),5.525,path segment (0 = b1),0.2745,eV,
+Fig7,a-axis,NEB images (dots),5.643,path segment (0 = b1),0.2528,eV,
+Fig7,a-axis,NEB images (dots),5.761,path segment (0 = b1),0.2534,eV,
+Fig7,a-axis,NEB images (dots),5.880,path segment (0 = b1),0.2533,eV,
+Fig7,a-axis,NEB images (dots),5.999,path segment (0 = b1),0.2438,eV,site b1'
+Fig7,a-axis,interpolated curve maximum in segment,0,segment index,0.2748,eV,b1 to d1
+Fig7,a-axis,interpolated curve maximum in segment,1,segment index,0.2071,eV,d1 to d2
+Fig7,a-axis,interpolated curve maximum in segment,2,segment index,0.2748,eV,d2 to b2
+Fig7,a-axis,interpolated curve maximum in segment,3,segment index,0.2748,eV,b2 to d3
+Fig7,a-axis,interpolated curve maximum in segment,4,segment index,0.2071,eV,d3 to d4
+Fig7,a-axis,interpolated curve maximum in segment,5,segment index,0.2748,eV,d4 to b1'
+Fig8,b-axis,NEB images (dots),-0.001,path segment (0 = d1),0.0000,eV,site d1
+Fig8,b-axis,NEB images (dots),0.113,path segment (0 = d1),0.0169,eV,
+Fig8,b-axis,NEB images (dots),0.230,path segment (0 = d1),-0.0194,eV,
+Fig8,b-axis,NEB images (dots),0.359,path segment (0 = d1),-0.0852,eV,
+Fig8,b-axis,NEB images (dots),0.499,path segment (0 = d1),-0.0647,eV,
+Fig8,b-axis,NEB images (dots),0.639,path segment (0 = d1),-0.0873,eV,
+Fig8,b-axis,NEB images (dots),0.769,path segment (0 = d1),-0.0198,eV,
+Fig8,b-axis,NEB images (dots),0.885,path segment (0 = d1),0.0165,eV,
+Fig8,b-axis,NEB images (dots),0.999,path segment (0 = d1),0.0000,eV,site d5
+Fig8,b-axis,NEB images (dots),0.999,path segment (0 = d1),-0.0005,eV,site d5
+Fig8,b-axis,NEB images (dots),1.135,path segment (0 = d1),0.0540,eV,
+Fig8,b-axis,NEB images (dots),1.260,path segment (0 = d1),0.1297,eV,
+Fig8,b-axis,NEB images (dots),1.375,path segment (0 = d1),0.1743,eV,
+Fig8,b-axis,NEB images (dots),1.486,path segment (0 = d1),0.2011,eV,
+Fig8,b-axis,NEB images (dots),1.601,path segment (0 = d1),0.1303,eV,
+Fig8,b-axis,NEB images (dots),1.725,path segment (0 = d1),0.0670,eV,
+Fig8,b-axis,NEB images (dots),1.860,path segment (0 = d1),0.0225,eV,
+Fig8,b-axis,NEB images (dots),1.999,path segment (0 = d1),0.0002,eV,site d6
+Fig8,b-axis,NEB images (dots),1.999,path segment (0 = d1),0.0000,eV,site d6
+Fig8,b-axis,NEB images (dots),2.113,path segment (0 = d1),0.0166,eV,
+Fig8,b-axis,NEB images (dots),2.230,path segment (0 = d1),-0.0225,eV,
+Fig8,b-axis,NEB images (dots),2.360,path segment (0 = d1),-0.0876,eV,
+Fig8,b-axis,NEB images (dots),2.499,path segment (0 = d1),-0.0650,eV,
+Fig8,b-axis,NEB images (dots),2.639,path segment (0 = d1),-0.0882,eV,
+Fig8,b-axis,NEB images (dots),2.770,path segment (0 = d1),-0.0223,eV,
+Fig8,b-axis,NEB images (dots),2.886,path segment (0 = d1),0.0170,eV,
+Fig8,b-axis,NEB images (dots),2.999,path segment (0 = d1),0.0005,eV,site d7
+Fig8,b-axis,NEB images (dots),2.999,path segment (0 = d1),-0.0001,eV,site d7
+Fig8,b-axis,NEB images (dots),3.138,path segment (0 = d1),0.0266,eV,
+Fig8,b-axis,NEB images (dots),3.273,path segment (0 = d1),0.0697,eV,
+Fig8,b-axis,NEB images (dots),3.396,path segment (0 = d1),0.1405,eV,
+Fig8,b-axis,NEB images (dots),3.510,path segment (0 = d1),0.2071,eV,
+Fig8,b-axis,NEB images (dots),3.623,path segment (0 = d1),0.1726,eV,
+Fig8,b-axis,NEB images (dots),3.738,path segment (0 = d1),0.1288,eV,
+Fig8,b-axis,NEB images (dots),3.864,path segment (0 = d1),0.0533,eV,
+Fig8,b-axis,NEB images (dots),3.999,path segment (0 = d1),0.0000,eV,site d1'
+Fig8,b-axis,interpolated curve maximum in segment,0,segment index,0.0204,eV,d1 to d5
+Fig8,b-axis,interpolated curve maximum in segment,1,segment index,0.2018,eV,d5 to d6
+Fig8,b-axis,interpolated curve maximum in segment,2,segment index,0.0203,eV,d6 to d7
+Fig8,b-axis,interpolated curve maximum in segment,3,segment index,0.2072,eV,d7 to d1'
+Fig8,c-axis,NEB images (dots),0.000,path segment (0 = d1'),0.0000,eV,site d1'
+Fig8,c-axis,NEB images (dots),0.136,path segment (0 = d1'),0.0533,eV,
+Fig8,c-axis,NEB images (dots),0.262,path segment (0 = d1'),0.1288,eV,
+Fig8,c-axis,NEB images (dots),0.377,path segment (0 = d1'),0.1726,eV,
+Fig8,c-axis,NEB images (dots),0.489,path segment (0 = d1'),0.2071,eV,
+Fig8,c-axis,NEB images (dots),0.603,path segment (0 = d1'),0.1405,eV,
+Fig8,c-axis,NEB images (dots),0.727,path segment (0 = d1'),0.0697,eV,
+Fig8,c-axis,NEB images (dots),0.862,path segment (0 = d1'),0.0266,eV,
+Fig8,c-axis,NEB images (dots),1.000,path segment (0 = d1'),0.0005,eV,site d7
+Fig8,c-axis,NEB images (dots),1.000,path segment (0 = d1'),0.0005,eV,site d7
+Fig8,c-axis,NEB images (dots),1.139,path segment (0 = d1'),0.0266,eV,
+Fig8,c-axis,NEB images (dots),1.274,path segment (0 = d1'),0.0697,eV,
+Fig8,c-axis,NEB images (dots),1.397,path segment (0 = d1'),0.1405,eV,
+Fig8,c-axis,NEB images (dots),1.511,path segment (0 = d1'),0.2071,eV,
+Fig8,c-axis,NEB images (dots),1.624,path segment (0 = d1'),0.1726,eV,
+Fig8,c-axis,NEB images (dots),1.739,path segment (0 = d1'),0.1288,eV,
+Fig8,c-axis,NEB images (dots),1.865,path segment (0 = d1'),0.0533,eV,
+Fig8,c-axis,NEB images (dots),2.000,path segment (0 = d1'),0.0000,eV,site d1"
+Fig8,c-axis,interpolated curve maximum in segment,0,segment index,0.2072,eV,d1' to d7
+Fig8,c-axis,interpolated curve maximum in segment,1,segment index,0.2072,eV,d7 to d1"
+Fig9,main,gamma-Li3PS4 Pmn21 [010],0.00,A2 per formula unit,-8.370,eV per formula unit,bulk (A = 0)
+Fig9,main,gamma-Li3PS4 Pmn21 [010],11.47,A2 per formula unit,-8.133,eV per formula unit,unit cell layers = 4
+Fig9,main,gamma-Li3PS4 Pmn21 [010],15.11,A2 per formula unit,-8.059,eV per formula unit,unit cell layers = 3
+Fig9,main,gamma-Li3PS4 Pmn21 [010],22.60,A2 per formula unit,-7.900,eV per formula unit,unit cell layers = 2
+Fig9,main,gamma-Li3PS4 Pmn21 [010],44.63,A2 per formula unit,-7.445,eV per formula unit,unit cell layers = 1
+Fig9,line,gamma-Li3PS4 Pmn21 [010],0.0208,slope eV/A2,-8.371,intercept eV per formula unit,slope x 16.0218 = 0.333 J/m2
+Fig9,main,beta-Li3PS4-b Pnma [100],0.00,A2 per formula unit,-8.280,eV per formula unit,bulk (A = 0)
+Fig9,main,beta-Li3PS4-b Pnma [100],7.70,A2 per formula unit,-8.123,eV per formula unit,unit cell layers = 3
+Fig9,main,beta-Li3PS4-b Pnma [100],11.65,A2 per formula unit,-8.041,eV per formula unit,unit cell layers = 2
+Fig9,main,beta-Li3PS4-b Pnma [100],23.28,A2 per formula unit,-7.805,eV per formula unit,unit cell layers = 1
+Fig9,line,beta-Li3PS4-b Pnma [100],0.0204,slope eV/A2,-8.280,intercept eV per formula unit,slope x 16.0218 = 0.327 J/m2
+Fig9,main,beta-Li3PS4-c Pnma [100],0.00,A2 per formula unit,-8.250,eV per formula unit,bulk (A = 0)
+Fig9,main,beta-Li3PS4-c Pnma [100],11.37,A2 per formula unit,-8.070,eV per formula unit,unit cell layers = 2
+Fig9,main,beta-Li3PS4-c Pnma [100],22.28,A2 per formula unit,-7.906,eV per formula unit,unit cell layers = 1
+Fig9,line,beta-Li3PS4-c Pnma [100],0.0154,slope eV/A2,-8.248,intercept eV per formula unit,slope x 16.0218 = 0.247 J/m2
+Fig9,main,beta-Li3PS4-c' Pnma [100],0.00,A2 per formula unit,-8.180,eV per formula unit,bulk (A = 0)
+Fig9,main,beta-Li3PS4-c' Pnma [100],11.71,A2 per formula unit,-8.017,eV per formula unit,unit cell layers = 2
+Fig9,main,beta-Li3PS4-c' Pnma [100],22.27,A2 per formula unit,-7.911,eV per formula unit,unit cell layers = 1
+Fig9,line,beta-Li3PS4-c' Pnma [100],0.0121,slope eV/A2,-8.173,intercept eV per formula unit,slope x 16.0218 = 0.194 J/m2
+Fig11,PDOS edge,beta-Li3PO4 VBM (O states end),0.00,eV from electrolyte VBM,,,energy zero of the figure
+Fig11,PDOS edge,Li metal states start,1.25,eV from electrolyte VBM,,,curve is 0 between 0.01 and 1.24 eV; text p.7 prints a gap of 0.3 eV
+Fig11,PDOS edge,Fermi level,4.63,eV from electrolyte VBM,,,vertical line; 14 Li atoms
+Fig14,PDOS edge,Li3PS4 S states end (upper panel),0.1,eV from electrolyte VBM,,,threshold 0.01 electrons/(sphere eV)
+Fig14,PDOS edge,Li2S S states end (lower panel),0.23,eV from electrolyte VBM,,,threshold 0.01
+Fig14,PDOS edge,Li metal states start (more than 0.02),-0.4,eV from electrolyte VBM,,,small weight already from -2.5 eV
+Fig14,PDOS edge,Li3PS4 empty P and S states start (upper panel),2.4,eV from electrolyte VBM,,,threshold 0.02
+Fig14,PDOS edge,Fermi level,3.02,eV from electrolyte VBM,,,vertical line; 14 Li atoms

@@ -1,0 +1,174 @@
+figure,series,x,x_unit,y,y_unit,method,printed
+Fig. 4,experiment 1-UNCAL lower (electrode matched by mid value),0.516,measured porosity,1.97,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.07
+Fig. 4,experiment 1-UNCAL upper (electrode matched by mid value),0.516,measured porosity,2.36,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.27
+Fig. 4,experiment 1-CAL lower (electrode matched by mid value),0.343,measured porosity,2.85,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.92
+Fig. 4,experiment 1-CAL upper (electrode matched by mid value),0.343,measured porosity,3.13,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),3.06
+Fig. 4,experiment 3-UNCAL lower (electrode matched by mid value),0.51,measured porosity,2.16,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.24
+Fig. 4,experiment 3-UNCAL upper (electrode matched by mid value),0.51,measured porosity,2.43,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.38
+Fig. 4,experiment 3-CAL lower (electrode matched by mid value),0.29,measured porosity,3.62,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),3.69
+Fig. 4,experiment 3-CAL upper (electrode matched by mid value),0.29,measured porosity,3.9,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),3.83
+Fig. 4,experiment 4-CAL lower (electrode matched by mid value),0.377,measured porosity,2.4,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.47
+Fig. 4,experiment 4-CAL upper (electrode matched by mid value),0.377,measured porosity,2.68,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),2.61
+Fig. 4,experiment 5-UNCAL lower (electrode matched by mid value),0.547,measured porosity,6.18,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.24
+Fig. 4,experiment 5-UNCAL upper (electrode matched by mid value),0.547,measured porosity,6.45,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.38
+Fig. 4,experiment 6-UNCAL lower (electrode matched by mid value),0.546,measured porosity,6.49,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.56
+Fig. 4,experiment 6-UNCAL upper (electrode matched by mid value),0.546,measured porosity,6.78,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.7
+Fig. 4,experiment 6-CAL lower (electrode matched by mid value),0.404,measured porosity,7.85,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),7.98
+Fig. 4,experiment 6-CAL upper (electrode matched by mid value),0.404,measured porosity,8.26,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),8.12
+Fig. 4,experiment 7-UNCAL lower (electrode matched by mid value),0.549,measured porosity,5.83,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),5.89
+Fig. 4,experiment 7-UNCAL upper (electrode matched by mid value),0.549,measured porosity,6.11,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.03
+Fig. 4,experiment 7-CAL lower (electrode matched by mid value),0.433,measured porosity,5.8,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),5.85
+Fig. 4,experiment 7-CAL upper (electrode matched by mid value),0.433,measured porosity,6.07,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),5.99
+Fig. 4,macromodel 3-CAL lower,0.366,recipe porosity,1.6,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),1.7
+Fig. 4,macromodel 3-CAL upper,0.366,recipe porosity,4.4,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),4.5
+Fig. 4,macromodel 1-CAL upper,0.368,recipe porosity,3.6,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),3.7
+Fig. 4,macromodel 2-CAL lower,0.375,recipe porosity,5.0,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),5.0
+Fig. 4,macromodel 2-CAL upper,0.375,recipe porosity,6.0,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),6.0
+Fig. 4,macromodel 6-CAL upper,0.363,recipe porosity,9.3,tau factor,marker center in embedded raster (eps +-0.001; tau +-0.02),9.3
+Fig. 3a,pore-only segmentation NMC cal (1-CAL),0.354,eps_pore of the volume,3.09,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC cal (4-CAL),0.326,eps_pore of the volume,2.92,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC cal (3-CAL),0.364,eps_pore of the volume,2.52,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC cal (2-CAL),0.369,eps_pore of the volume,2.41,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC uncal,0.473,eps_pore of the volume,1.77,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC uncal,0.474,eps_pore of the volume,1.8,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3a,pore-only segmentation NMC uncal (2-UNCAL),0.51,eps_pore of the volume,1.74,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite cal (6-CAL),0.352,eps_pore of the volume,5.92,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite cal (7-CAL),0.381,eps_pore of the volume,4.87,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite cal (8-CAL),0.386,eps_pore of the volume,5.76,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite cal (5-CAL),0.402,eps_pore of the volume,5.73,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite uncal (5-UNCAL),0.493,eps_pore of the volume,4.01,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite uncal (7-UNCAL),0.497,eps_pore of the volume,3.41,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 3c,pore-only segmentation graphite uncal (6-UNCAL),0.523,eps_pore of the volume,3.6,tau factor,marker center (+-0.02; electrode name assigned by the card),
+Fig. 6,mono-size spheres with generated CBD,0.01,omega,2.24,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.1,omega,2.25,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.2,omega,2.3,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.3,omega,2.28,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.4,omega,2.33,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.5,omega,2.38,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.6,omega,2.44,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.7,omega,2.49,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.8,omega,2.56,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.9,omega,2.63,tau factor,cross center (+-0.01),
+Fig. 6,mono-size spheres with generated CBD,0.99,omega,2.71,tau factor,cross center (+-0.01),
+Fig. 6,share of tau change not covered by Bruggeman,0.01,omega,12.8,%,circle center (+-0.5),13.4
+Fig. 6,share of tau change not covered by Bruggeman,0.1,omega,14.6,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.2,omega,20.6,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.3,omega,17.9,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.4,omega,23.5,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.5,omega,27.9,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.6,omega,33.3,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.7,omega,36.7,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.8,omega,41.3,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.9,omega,45.0,%,circle center (+-0.5),
+Fig. 6,share of tau change not covered by Bruggeman,0.99,omega,49.0,%,circle center (+-0.5),48.9
+Fig. 7a,sphere size distribution,0.01,omega,1.44-1.47,k,band edges (+-0.01),
+Fig. 7a,sphere size distribution,0.99,omega,1.76-1.81,k,band edges (+-0.01),
+Fig. 7a,sphere mono-size,0.01,omega,1.42-1.45,k,band edges (+-0.01),
+Fig. 7a,sphere mono-size,0.99,omega,1.72-1.75,k,band edges (+-0.01),
+Fig. 7a,flake log-normal isotropic,0.01,omega,1.36-1.38,k,band edges (+-0.01),
+Fig. 7a,flake log-normal isotropic,0.99,omega,1.45-1.47,k,band edges (+-0.01),
+Fig. 7a,flake log-normal low anisotropy,0.01,omega,1.34-1.36,k,band edges (+-0.01),
+Fig. 7a,flake log-normal low anisotropy,0.99,omega,1.43-1.45,k,band edges (+-0.01),
+Fig. 7a,flake log-normal high anisotropy,0.01,omega,1.37-1.43,k,band edges (+-0.01),
+Fig. 7a,flake log-normal high anisotropy,0.99,omega,1.42-1.47,k,band edges (+-0.01),
+Fig. 7a,flake mono-size isotropic,0.01,omega,1.41-1.43,k,band edges (+-0.01),
+Fig. 7a,flake mono-size isotropic,0.99,omega,about 1.60 (upper edge),k,band edges (+-0.01),
+Fig. 7b,CT skeleton 1-UNCAL omega 0.01,0.475,eps_pore of the volume,1.23,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 1-UNCAL omega 0.99,0.475,eps_pore of the volume,1.44,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 1-CAL omega 0.01,0.354,eps_pore of the volume,1.42,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 1-CAL omega 0.99,0.354,eps_pore of the volume,1.75,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 2-UNCAL omega 0.01,0.511,eps_pore of the volume,1.19,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 2-UNCAL omega 0.99,0.511,eps_pore of the volume,1.37,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 2-CAL omega 0.01,0.369,eps_pore of the volume,1.40,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 2-CAL omega 0.99,0.369,eps_pore of the volume,1.72,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 3-UNCAL omega 0.01,0.473,eps_pore of the volume,1.23,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 3-UNCAL omega 0.99,0.473,eps_pore of the volume,1.42,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 3-CAL omega 0.01,0.364,eps_pore of the volume,1.43,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 3-CAL omega 0.99,0.364,eps_pore of the volume,1.75,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 4-CAL omega 0.01,0.326,eps_pore of the volume,1.45,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 4-CAL omega 0.99,0.326,eps_pore of the volume,1.83,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 5-UNCAL omega 0.01,0.493,eps_pore of the volume,1.12,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 5-UNCAL omega 0.99,0.493,eps_pore of the volume,1.18,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 5-CAL omega 0.01,0.402,eps_pore of the volume,1.23,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 5-CAL omega 0.99,0.402,eps_pore of the volume,1.33,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 6-UNCAL omega 0.01,0.523,eps_pore of the volume,1.11,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 6-UNCAL omega 0.99,0.523,eps_pore of the volume,1.18,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 6-CAL omega 0.01,0.352,eps_pore of the volume,1.26,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 6-CAL omega 0.99,0.352,eps_pore of the volume,1.40,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 7-UNCAL omega 0.01,0.497,eps_pore of the volume,1.12,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 7-UNCAL omega 0.99,0.497,eps_pore of the volume,1.19,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 7-CAL omega 0.01,0.381,eps_pore of the volume,1.23,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 7-CAL omega 0.99,0.381,eps_pore of the volume,1.34,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 8-CAL omega 0.01,0.386,eps_pore of the volume,1.22,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 7b,CT skeleton 8-CAL omega 0.99,0.386,eps_pore of the volume,1.31,k,triangle bbox center (+-0.01; electrode name assigned by the card),
+Fig. 5a,1-CAL,0.499,eps_pore+CBD,1.21,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,2-CAL,0.506,eps_pore+CBD,1.1,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,3-CAL,0.506,eps_pore+CBD,1.09,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,4-CAL,0.467,eps_pore+CBD,1.13,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,1/3-UNCAL a,0.587,eps_pore+CBD,1.06,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,1/3-UNCAL b,0.587,eps_pore+CBD,1.02,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,2-UNCAL,0.617,eps_pore+CBD,1.06,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,5-UNCAL,0.54,eps_pore+CBD,2.05,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,6-UNCAL,0.567,eps_pore+CBD,2.01,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,7-UNCAL,0.544,eps_pore+CBD,1.69,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,5-CAL,0.462,eps_pore+CBD,2.47,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,6-CAL,0.415,eps_pore+CBD,2.42,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,7-CAL,0.435,eps_pore+CBD,1.99,tau through/in-plane,marker center (+-0.02),
+Fig. 5a,8-CAL,0.44,eps_pore+CBD,2.51,tau through/in-plane,marker center (+-0.02),
+Fig. 8,CBD through-plane tau (spheres),0.01,omega,5.14,tau factor,square center (+-0.05),~5
+Fig. 8,CBD through-plane tau (spheres),0.1,omega,5.2,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.2,omega,5.15,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.3,omega,6.01,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.4,omega,6.25,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.5,omega,6.58,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.6,omega,6.97,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.7,omega,7.6,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.8,omega,8.41,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.9,omega,9.65,tau factor,square center (+-0.05),
+Fig. 8,CBD through-plane tau (spheres),0.99,omega,11.6,tau factor,square center (+-0.05),11.5
+Fig. 9,CBD tau 1-UNCAL,0.01,omega,8.5,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 1-UNCAL,0.99,omega,23.6,tau factor,bar top (+-0.1),+175% printed in bar
+Fig. 9,CBD tau 1-CAL,0.01,omega,4.3,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 1-CAL,0.99,omega,11.5,tau factor,bar top (+-0.1),+165% printed in bar
+Fig. 9,CBD tau 2-UNCAL,0.01,omega,13.4,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 2-UNCAL,0.99,omega,35.8,tau factor,bar top (+-0.1),+166% printed in bar
+Fig. 9,CBD tau 2-CAL,0.01,omega,5.7,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 2-CAL,0.99,omega,15.3,tau factor,bar top (+-0.1),+164% printed in bar
+Fig. 9,CBD tau 3-UNCAL,0.01,omega,8.4,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 3-UNCAL,0.99,omega,21.7,tau factor,bar top (+-0.1),+155% printed in bar
+Fig. 9,CBD tau 3-CAL,0.01,omega,5.6,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 3-CAL,0.99,omega,14.1,tau factor,bar top (+-0.1),+151% printed in bar
+Fig. 9,CBD tau 4-CAL,0.01,omega,5.9,tau factor,bar top (+-0.1),
+Fig. 9,CBD tau 4-CAL,0.99,omega,12.8,tau factor,bar top (+-0.1),+118% printed in bar
+Fig. 10,quadratic D-D 4-CAL,1.91,tau TauFactor,1.052,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 4-CAL,1.91,tau TauFactor,0.961,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 4-CAL,1.91,tau TauFactor,not in the plotted range,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-D 1-CAL,1.87,tau TauFactor,1.031,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 1-CAL,1.87,tau TauFactor,1.008,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 1-CAL,1.87,tau TauFactor,1.007,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-D 5-UNCAL,3.62,tau TauFactor,0.971,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 5-UNCAL,3.62,tau TauFactor,0.923,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 5-UNCAL,3.62,tau TauFactor,0.903,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-D 5-CAL,4.62,tau TauFactor,0.952,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 5-CAL,4.62,tau TauFactor,1.041,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 5-CAL,4.62,tau TauFactor,0.988,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-D 7-CAL,4.11,tau TauFactor,1.016,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 7-CAL,4.11,tau TauFactor,1.025,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 7-CAL,4.11,tau TauFactor,0.907,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-D 8-CAL,4.88,tau TauFactor,1.06,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic D-N 8-CAL,4.88,tau TauFactor,1.001,TauFactor/FEniCS,marker center (+-0.004),
+Fig. 10,quadratic N-N 8-CAL,4.88,tau TauFactor,0.942,TauFactor/FEniCS,marker center (+-0.004),
+Fig. S1,TauFactor 1-CAL,0.398,voxel um,1.87,tau factor,marker center (+-0.01),
+Fig. S1,TauFactor 1-CAL,0.8,voxel um,1.98,tau factor,marker center (+-0.01),
+Fig. S1,TauFactor 1-CAL,1.2,voxel um,2.09,tau factor,marker center (+-0.01),
+Fig. S1,TauFactor 1-CAL,1.59,voxel um,2.22,tau factor,marker center (+-0.01),
+Fig. S1,TauFactor 1-CAL,1.99,voxel um,2.35,tau factor,marker center (+-0.01),
+Fig. S1,FEniCS quadratic D-D 1-CAL,0.398,voxel um,1.88,tau factor,marker center (+-0.01),
+Fig. S1,FEniCS quadratic D-D 1-CAL,1.99,voxel um,1.85,tau factor,marker center (+-0.01),
+Fig. S2,TauFactor 5-CAL,0.126,voxel um,4.62,tau factor,marker center (+-0.03),
+Fig. S2,TauFactor 5-CAL,0.252,voxel um,5.03,tau factor,marker center (+-0.03),
+Fig. S2,TauFactor 5-CAL,0.378,voxel um,5.42,tau factor,marker center (+-0.03),
+Fig. S2,TauFactor 5-CAL,0.504,voxel um,5.77,tau factor,marker center (+-0.03),
+Fig. S2,TauFactor 5-CAL,0.63,voxel um,6.24,tau factor,marker center (+-0.03),
+Fig. S2,FEniCS quadratic D-D 5-CAL,0.126,voxel um,4.89,tau factor,marker center (+-0.03),
+Fig. S2,FEniCS quadratic D-D 5-CAL,0.63,voxel um,3.4,tau factor,marker center (+-0.03),

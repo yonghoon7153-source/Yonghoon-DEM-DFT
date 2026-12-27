@@ -1,0 +1,64 @@
+# Duong 등 2004 (Powder Technol. 145, 69-72) 의 Fig. 3 · Fig. 1c 판독. 두 그림 모두 PDF 안의 래스터 (590x407 · 1024x676 px) 에서 화소로 읽었다.
+# Fig. 3 축 맞춤: 세로 눈금선 10 개 직선 맞춤 잔차 0.0014 이하, 1 화소 = 0.0029 (세로) · 0.00096 % (가로). 읽기 오차 약 ±0.003.
+# Fig. 1c 축 맞춤: 세로 눈금선 7 개 잔차 0.003 이하, 1 화소 = 0.0093 uN · 0.0019 um. 읽기 오차 약 ±0.01 uN · ±0.003 um.
+figure,series,x,y,y_halfbar,y_unit,note
+3,force_marker,0,0.451,0.022,uN,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 4.9 %
+3,force_marker,0.1,0.65,0.032,uN,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 5.0 %
+3,force_marker,0.2,0.701,0.035,uN,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 5.0 %
+3,force_marker,0.3,0.833,0.042,uN,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 5.0 %
+3,rsd_marker,0,0.938,0.025,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 2.7 %
+3,rsd_marker,0.05,0.695,0.059,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 8.5 %
+3,rsd_marker,0.125,0.455,0.046,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 10.1 %
+3,rsd_marker,0.2,0.281,0.021,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 7.6 %
+3,rsd_marker,0.25,0.241,0.009,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 3.6 %
+3,rsd_marker,0.35,0.22,0.022,-,오차 막대 위아래 캡의 가운데 · 막대 반폭 = 값의 10.0 %
+3,force_drawn_curve,0.05,0.559,,uN,저자가 그린 매끈한 실선의 높이 · 잰 점 아님
+3,force_drawn_curve,0.125,0.672,,uN,저자가 그린 매끈한 실선의 높이 · 잰 점 아님
+3,force_drawn_curve,0.15,0.679,,uN,저자가 그린 매끈한 실선의 높이 · 잰 점 아님
+3,force_drawn_curve,0.25,0.761,,uN,저자가 그린 매끈한 실선의 높이 · 잰 점 아님
+3,rsd_drawn_curve,0.3,0.229,,-,저자가 그린 끊긴 선의 높이 · 잰 점 아님
+1c,approach_contact,0.011,0.817,,uN,검은 선의 가운데
+1c,approach_contact,0.018,0.752,,uN,검은 선의 가운데
+1c,approach_contact,0.026,0.691,,uN,검은 선의 가운데
+1c,approach_contact,0.034,0.64,,uN,검은 선의 가운데
+1c,approach_contact,0.041,0.575,,uN,검은 선의 가운데
+1c,approach_contact,0.049,0.506,,uN,검은 선의 가운데
+1c,approach_contact,0.057,0.454,,uN,검은 선의 가운데
+1c,approach_contact,0.064,0.38,,uN,검은 선의 가운데
+1c,approach_contact,0.072,0.334,,uN,검은 선의 가운데
+1c,approach_contact,0.08,0.259,,uN,검은 선의 가운데
+1c,approach_contact,0.087,0.199,,uN,검은 선의 가운데
+1c,approach_contact,0.095,0.139,,uN,검은 선의 가운데
+1c,approach_contact,0.103,0.087,,uN,검은 선의 가운데
+1c,approach_contact,0.11,0.018,,uN,검은 선의 가운데
+1c,approach_contact,0.118,-0.043,,uN,검은 선의 가운데
+1c,baseline,0.133,-0.163,,uN,평평한 바탕 (다가감과 되돌림이 겹침)
+1c,baseline,0.2,-0.163,,uN,평평한 바탕 (다가감과 되돌림이 겹침)
+1c,baseline,0.4,-0.163,,uN,평평한 바탕 (다가감과 되돌림이 겹침)
+1c,baseline,0.485,-0.163,,uN,평평한 바탕 (다가감과 되돌림이 겹침)
+1c,retract_contact,0.003,0.766,,uN,회색 선의 가운데
+1c,retract_contact,0.015,0.673,,uN,회색 선의 가운데
+1c,retract_contact,0.026,0.589,,uN,회색 선의 가운데
+1c,retract_contact,0.038,0.487,,uN,회색 선의 가운데
+1c,retract_contact,0.049,0.394,,uN,회색 선의 가운데
+1c,retract_contact,0.06,0.309,,uN,회색 선의 가운데
+1c,retract_contact,0.072,0.213,,uN,회색 선의 가운데
+1c,retract_contact,0.083,0.134,,uN,회색 선의 가운데
+1c,retract_contact,0.095,0.046,,uN,회색 선의 가운데
+1c,retract_contact,0.106,-0.052,,uN,회색 선의 가운데
+1c,retract_contact,0.118,-0.149,,uN,회색 선의 가운데
+1c,retract_contact,0.129,-0.23,,uN,회색 선의 가운데
+1c,retract_contact,0.141,-0.321,,uN,회색 선의 가운데
+1c,retract_contact,0.152,-0.41,,uN,회색 선의 가운데
+1c,retract_contact,0.164,-0.507,,uN,회색 선의 가운데
+1c,retract_contact,0.175,-0.591,,uN,회색 선의 가운데
+1c,retract_contact,0.187,-0.674,,uN,회색 선의 가운데
+1c,retract_contact,0.198,-0.772,,uN,회색 선의 가운데
+1c,retract_contact,0.21,-0.869,,uN,회색 선의 가운데
+1c,retract_contact,0.221,-0.944,,uN,회색 선의 가운데
+1c,retract_contact,0.233,-1.041,,uN,회색 선의 가운데
+1c,retract_contact,0.244,-1.143,,uN,회색 선의 가운데
+1c,retract_contact,0.255,-1.213,,uN,회색 선의 가운데
+1c,retract_minimum,0.268,-1.325,,uN,회색 선의 가장 낮은 자리
+1c,dashed_guide,0.4,-1.354,,uN,F 화살표 아래 끝의 점선
+1c,retract_return,0.276,-0.163,,uN,바탕으로 되돌아온 자리

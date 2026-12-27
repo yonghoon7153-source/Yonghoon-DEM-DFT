@@ -1,0 +1,521 @@
+{
+ "slug": "duong2004_afm_surface_force_moisture_glass_bead_segregation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. An example of an AFM measurement. (a) Pictorial side view of the wet glass bead. (b) Topography of the bead surface from an AFM scan colored by height. Lighter color corresponds to higher elevation. (c) An example of a F vs. d curve for one measurement.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    458,
+    556,
+    740
+   ],
+   "w": 2823,
+   "h": 1568,
+   "dpi": 400,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "recrop": "도구 크롭에 설명문이 없어 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f1a",
+   "kind": "figure",
+   "label": "1a",
+   "page": 2,
+   "file": "fig_1a.png",
+   "caption": "Fig. 1a: 젖은 구슬 겉과 탐침의 옆모습 그림",
+   "rotated_deg": 0,
+   "bbox": [
+    112,
+    460,
+    352,
+    527.5
+   ],
+   "w": 1668,
+   "h": 470,
+   "dpi": 500,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "패널 확대",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f1b",
+   "kind": "figure",
+   "label": "1b",
+   "page": 2,
+   "file": "fig_1b.png",
+   "caption": "Fig. 1b: 구슬 겉의 높낮이 (밝을수록 높음 · 자 4 µm)",
+   "rotated_deg": 0,
+   "bbox": [
+    135,
+    529.2,
+    321.7,
+    706
+   ],
+   "w": 1038,
+   "h": 983,
+   "dpi": 400,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "패널 확대",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f1c",
+   "kind": "figure",
+   "label": "1c",
+   "page": 2,
+   "file": "fig_1c.png",
+   "caption": "Fig. 1c: 힘-거리 곡선 보기 하나 (검은 선 다가감 · 회색 되돌림으로 읽힘)",
+   "rotated_deg": 0,
+   "bbox": [
+    321,
+    528.5,
+    487.5,
+    682.5
+   ],
+   "w": 1388,
+   "h": 1284,
+   "dpi": 600,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "패널 확대",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Fourteen-liter Gallay tote-blender and sample template.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    62,
+    266,
+    256.5
+   ],
+   "w": 1156,
+   "h": 1081,
+   "dpi": 400,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "recrop": "도구 크롭에 설명문이 없어 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Superposition of RSD and capillary force vs. water content.",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    565,
+    538,
+    740
+   ],
+   "w": 1884,
+   "h": 1459,
+   "dpi": 600,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "recrop": "도구 크롭에 설명문이 없어 PyMuPDF 로 설명문까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eq_1",
+   "kind": "equation",
+   "label": "1",
+   "page": 3,
+   "file": "eq_01.png",
+   "caption": "식 1: RSD = 표준편차 / 평균 농도",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    707,
+    285,
+    736
+   ],
+   "w": 1357,
+   "h": 162,
+   "dpi": 400,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "eq_2",
+   "kind": "equation",
+   "label": "2",
+   "page": 3,
+   "file": "eq_02.png",
+   "caption": "식 2: 시료 농도의 표준편차 (N - 1 로 나눔)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    88,
+    548,
+    150
+   ],
+   "w": 1362,
+   "h": 346,
+   "dpi": 400,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t1",
+   "kind": "text",
+   "label": "txt_p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록: 같은 재료와 조건 · 갈라짐이 힘의 증가에 비례해 준다",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    289.5,
+    547,
+    399.5
+   ],
+   "w": 2110,
+   "h": 459,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t2",
+   "kind": "text",
+   "label": "txt_p2_aim_direct_measurement",
+   "page": 2,
+   "file": "txt_p2_aim_direct_measurement.png",
+   "caption": "서론 끝: AFM 으로 입자 사이 힘을 직접 잰다는 목표",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    248,
+    292,
+    356.5
+   ],
+   "w": 1013,
+   "h": 453,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t3",
+   "kind": "text",
+   "label": "txt_p2_afm_sample_and_probe",
+   "page": 2,
+   "file": "txt_p2_afm_sample_and_probe.png",
+   "caption": "AFM 시료와 탐침: 구슬 약 10 ml · 3 분 · 원뿔 탐침 종횡비 3:1 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    427.5,
+    292,
+    452.5
+   ],
+   "w": 1013,
+   "h": 608,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "stitched": [
+    {
+     "page": 2,
+     "bbox": [
+      49,
+      427.5,
+      292,
+      452.5
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      312,
+      68.5,
+      555,
+      189
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t4",
+   "kind": "text",
+   "label": "txt_p2_force_definition_16_points",
+   "page": 2,
+   "file": "txt_p2_force_definition_16_points.png",
+   "caption": "떼는 힘 F 의 뜻 · 100 µm 안 16 점 평균 · 네 번",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    188.8,
+    555,
+    344.5
+   ],
+   "w": 1013,
+   "h": 650,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t5",
+   "kind": "text",
+   "label": "txt_p2_blend_purpose_one_blend",
+   "page": 2,
+   "file": "txt_p2_blend_purpose_one_blend.png",
+   "caption": "섞기 시험의 목적: 한 가지 섞음에서 상관을 본다 (p.70 끝과 p.71 처음을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    379.8,
+    555,
+    452.3
+   ],
+   "w": 1014,
+   "h": 356,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "stitched": [
+    {
+     "page": 2,
+     "bbox": [
+      312,
+      379.8,
+      555,
+      452.3
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      41,
+      271.8,
+      284,
+      284.2
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t6",
+   "kind": "text",
+   "label": "txt_p3_blender_loading",
+   "page": 3,
+   "file": "txt_p3_blender_loading.png",
+   "caption": "섞개와 담기: 14 l · 큰 구슬과 작은 구슬 같은 부피 · 위아래 층",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    284,
+    284,
+    404
+   ],
+   "w": 1014,
+   "h": 501,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t7",
+   "kind": "text",
+   "label": "txt_p3_blending_time_and_core_sampling",
+   "page": 3,
+   "file": "txt_p3_blending_time_and_core_sampling.png",
+   "caption": "섞은 시간 15 rpm · 4 분 · 60 바퀴, 그리고 아홉 자리에서 심 시료를 통째로 뽑아 체로 친다",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    404,
+    284,
+    595.5
+   ],
+   "w": 1014,
+   "h": 799,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t9",
+   "kind": "text",
+   "label": "txt_p3_rsd_definition",
+   "page": 3,
+   "file": "txt_p3_rsd_definition.png",
+   "caption": "갈라짐 정도 RSD 의 뜻과 기호 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    607,
+    284,
+    704
+   ],
+   "w": 1014,
+   "h": 706,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "stitched": [
+    {
+     "page": 3,
+     "bbox": [
+      41,
+      607,
+      284,
+      704
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      304,
+      166.5,
+      547,
+      238.5
+     ]
+    }
+   ],
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t10",
+   "kind": "text",
+   "label": "txt_p3_results_force_and_rsd",
+   "page": 3,
+   "file": "txt_p3_results_force_and_rsd.png",
+   "caption": "결과: 힘 0.44-0.82 × 10^-6 N · RSD 0.95 에서 0.22 로 · 0.35 % 위에서는 안 바뀜",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    286,
+    547,
+    430.2
+   ],
+   "w": 1014,
+   "h": 602,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t11",
+   "kind": "text",
+   "label": "txt_p3_qualitative_agreement",
+   "page": 3,
+   "file": "txt_p3_qualitative_agreement.png",
+   "caption": "앞선 두 연구와 정성으로 맞는다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    430,
+    547,
+    537.5
+   ],
+   "w": 1014,
+   "h": 449,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t12",
+   "kind": "text",
+   "label": "txt_p4_conclusions",
+   "page": 4,
+   "file": "txt_p4_conclusions.png",
+   "caption": "결론: AFM 은 정성 평가이지만 거친 값이 갈라짐과 뚜렷이 상관한다는 저자의 말",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    68.5,
+    292,
+    308.5
+   ],
+   "w": 1013,
+   "h": 1001,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  },
+  {
+   "key": "t13",
+   "kind": "text",
+   "label": "txt_p4_ref25_scope",
+   "page": 4,
+   "file": "txt_p4_ref25_scope.png",
+   "caption": "참고 [25] 자리의 덧말: 크기 · 밀도 · 거칠기를 바꾼 연구는 이 글의 범위 밖이지만 강한 상관을 받친다는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    457,
+    555,
+    507.3
+   ],
+   "w": 1013,
+   "h": 210,
+   "dpi": 300,
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 자리",
+   "viewed": true,
+   "viewed_how": "크롭을 열어 축 · 패널 · 첫 줄과 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-28)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "67._Segregation_in_granular_materials_and_the_direct_measurement_of_surface_forces_using_atomic_force_microscopy.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
