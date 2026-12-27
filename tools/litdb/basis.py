@@ -10,7 +10,7 @@
   python3 tools/litdb/basis.py find --missing '10.1103|폴라론'  # 우리 논문들이 여러 번 인용하는데 라이브러리에 없는 논문
   python3 tools/litdb/basis.py show <slug | 장 id>              # 카드 (또는 장 서문) 한 편
 쓰기 · 검사:
-  python3 tools/litdb/basis.py draft gap.fixed_nscf md.replicas  # 지도의 줄을 카드 칸 꼴로 옮겨 준다 ('미리 본 답' 은 비워 둔다 — 결과 전에 직접 적는다)
+  python3 tools/litdb/basis.py draft gap.fixed_nscf md.replicas  # 지도의 줄을 카드 칸 꼴로 옮겨 준다 ('우리가 이미 본 것' · '어긋나는 논문' · '미리 본 답' 은 비워 둔다 — 결과 전에 직접 적는다)
   python3 tools/litdb/basis.py check [파일 …]                   # 자리 · 지도 · 표 · 새 카드 · 새 반박 요청서 (걸리면 종료 1 · kb_wiki.py lint 가 같이 부른다)
   python3 tools/litdb/basis.py table --write                    # 근거 지도 db/governance/method_basis.json → 사람이 읽는 표
   python3 tools/litdb/basis.py --hook                           # PostToolUse 훅 (stdin = 훅 JSON) — 새 카드 · 요청서를 쓰는 순간 알린다
@@ -18,13 +18,17 @@
 
 새 카드 (db/properties 의 *card* · *estimand* · *prereg* · 이름의 날짜가 2026-12-25 부터 · 날짜가 없으면 새 카드로 본다) 의 칸:
   "근거_논문": {"논문_가지_판": "<커밋>",
+               "우리가_이미_본_것": "`<우리 기록의 경로>` — 같은 양을 전에 재서 얼마였나 (문헌보다 먼저 찾는다)",
                "표": [{"고른_것": "…", "값": "…", "문헌": "값 · 조건", "논문": ["<slug>"], "판정": "다름", "할_일": "…"}],
+               "어긋나는_논문": "`<slug>` — 우리 선택과 무엇이 안 맞나",
                "미리_본_답": "문헌으로 어림한 답 (결과 전에)"}
+  앞의 두 줄 (우리가_이미_본_것 · 어긋나는_논문) 은 없으면 "찾았지만 없음 — 찾은 낱말: …" 이라고 적는다. 표에 '다름' · '문헌끼리 갈림' 이 있으면 어긋나는 논문은 '없음' 일 수 없다.
   새로 고른 것이 없으면 {"해당_없음": "이유"}. 줄마다 더 적어도 되는 것: "지도": "<지도의 이름>" · "인용": [{"slug", "줄", "글"}] (글자까지 견준다).
   판정 = 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음 (뒤의 셋은 '할_일' 이 있어야 한다).
 
 ⛔ 이 도구가 못 하는 것
   · 인용한 글이 digest 에 **있는지**만 본다. 그 글이 우리 선택을 정말 받쳐 주는지 · 빠진 반대 논문이 있는지는 사람과 반박 창이 본다.
+  · '우리가_이미_본_것' 은 적은 경로가 있는지만 본다 — 그 기록이 정말 같은 양인지 · 빠뜨린 기록이 있는지는 못 본다.
   · digest 가 논문을 옳게 옮겼는지는 못 본다 — 결정에 쓰는 숫자는 그림 · 원문까지 본다.
   · 카드 없이 돌린 계산은 못 잡는다. Bash 로 쓴 파일은 훅이 못 보고 lint 때 걸린다.
   · 찾기가 0 건이면 '이 낱말로는 없다' 일 뿐이다. 물성 이름이 논문마다 달라 (이름만 7 만 가지) 낱말을 바꿔 두세 번 찾는다.
@@ -54,6 +58,8 @@ NEEDS = ('다름', '문헌끼리 갈림', NONE)            # 이 셋은 할 일�
 VERDICTS = ('맞음', '범위 안') + NEEDS             # DEM 세션과 같은 다섯 (이름을 바꾸지 않는다)
 HOW = ('잰 값', '계산한 값', '쓴 선례', '권고', '서술')   # 그 논문의 숫자가 무엇인가 — '그 값을 쓴 선례' 는 '잰 값' 이 아니다
 PIN_RE = re.compile(r'[0-9a-f]{7,40}')
+OWN, COUNTER = '우리가_이미_본_것', '어긋나는_논문'       # 의무 줄 둘 — DEM 세션과 같은 이름 (글로 쓸 때는 밑줄 대신 띄어쓴다 · 1저자 12-24 · 12-27 부터 검사)
+LOOKED_RE = re.compile(r'\W*찾았지만 없음\W+찾은 (?:낱말|말)\W*(\w.*)', re.S)
 EXEMPT_RE = re.compile(r'해당 없음\s*[—–:=-]+\s*\S.{9,}')
 BASIS_KO = {'stated': '본문', 'figure_read': '그림에서 읽음 ≈', 'digitized': '그림 수치화 ≈', 'derived_by_digest': 'digest 계산', 'cited_from_other': '재인용', 'unknown': '근거 표시 없음'}
 CARD_RE = re.compile(r'(?:^|/)db/properties/[^/]*(?:card|estimand|prereg)[^/]*\.json$')
@@ -228,6 +234,35 @@ def has_paper(root, slug, pin=None):
     return see(f'{pin}:{f}') or (False if see(pin + '^{commit}') else None)
 
 
+def two_lines(root, get, pin=None, conflict=False):
+    """의무 줄 둘 → [(걸린 것, 두 주 지난 카드면 봐줘도 되나)]. get(이름) = 적힌 글 · conflict = 표에 '다름' · '문헌끼리 갈림' 이 있다."""
+    out = []
+    for name, what in ((OWN, '같은 양을 전에 잰 우리 기록의 경로와 그 값'), (COUNTER, '우리 선택과 안 맞는 논문의 이름과 무엇이 안 맞나')):
+        t = get(name)
+        t = ' / '.join(map(str, t)) if isinstance(t, list) else str(t or '')
+        ticks, m = re.findall(r'`([^`\n]+)`', t), LOOKED_RE.match(t)
+        if len(re.sub(r'[\W_]', '', t)) < 8:
+            out.append((f"'{name}' 이 없다 — {what} (없으면 '찾았지만 없음 — 찾은 낱말: …')", False))
+        elif re.match(r'\W*(?:찾았지만\s*)?없[음다]', t):
+            if not m or len(re.sub(r'[\W_]', '', m.group(1))) < 2:
+                out.append((f"'{name}' 이 없다고만 적었다 — 무슨 낱말로 찾았는지 적는다 ('찾았지만 없음 — 찾은 낱말: …')", False))
+            elif name == COUNTER and conflict:
+                out.append((f"표에 '다름' 이나 '문헌끼리 갈림' 이 있는데 '{name}' 이 없음이다", False))
+        elif name == OWN:
+            led = Path(root) / 'db/governance/decisions.json'
+            ours = [x for x in ticks + re.findall(r'[\w.\-]+(?:/[\w.\-]+)+', t) if '..' not in x and not x.startswith(('/', 'litdb/papers', 'litdb/figures')) and '/' in x and (Path(root) / x).exists()]
+            ids = [x for x in re.findall(r'D-20\d\d-[\w\-]+', t) if led.is_file() and f'"{x}"' in led.read_text(encoding='utf-8')]
+            if not ours and not ids:
+                out.append((f"'{name}' 에 있는 우리 기록이 없다 — 저장소 안의 경로나 결정 번호를 적는다", True))
+        else:
+            bad = [x for x in ticks if re.fullmatch(r'[A-Za-z0-9_\-]*(?:19|20)\d\d[A-Za-z0-9_\-]*', x) and has_paper(root, x, pin) is not True]
+            if bad:
+                out.append((f"'{name}' 에 서랍에 없는 논문 `{bad[0]}`", True))
+            elif not any(has_paper(root, x, pin) for x in set(ticks + re.findall(r'[A-Za-z0-9_\-]{6,}', t))):
+                out.append((f"'{name}' 에 논문 이름이 없다 — 서랍의 이름을 백틱으로 적는다", False))
+    return out
+
+
 def day_of(rel, doc=None):
     m = DATE_RE.search(Path(rel).name)
     return '-'.join(m.groups()) if m else str((doc or {}).get('date') or '')[:10]
@@ -263,6 +298,8 @@ def check_card(root, rel, ids, doc=None, today=None):
         err.append(f"{rel}: '미리_본_답' 이 없다 — 문헌으로 어림한 답을 결과 전에 적는다")
     day = day_of(rel, doc)
     old = re.fullmatch(r'\d{4}-\d\d-\d\d', day) and ((today or datetime.date.today()) - datetime.date.fromisoformat(day)).days > 14
+    for x, soft in two_lines(root, v.get, pin, any(isinstance(r, dict) and r.get('판정') in NEEDS[:2] for r in rows)):
+        (warn if soft and old else err).append(f'{rel}: {x}')
     for k, r in enumerate(rows, 1):
         at = f'{rel} 근거_논문 표[{k}]'
         if not isinstance(r, dict):
@@ -304,15 +341,20 @@ def check_request(root, rel, text=None):
     if not body:
         return [f"{rel}: '근거 논문' 절이 없다 — 리뷰받기 전에 litdb 로 먼저 생각한다 (절이 있는 카드면 한 줄 `근거 논문 = ` 뒤에 백틱으로 경로)"], []
 
-    def grounded(b):
-        for x in re.findall(r'`([^`\n]+)`', b):
-            f = Path(root) / x
-            if has_paper(root, x) or ('/' in x and '..' not in x and f.is_file() and re.search('근거[_ ]논문', f.read_text(encoding='utf-8', errors='replace'))):
-                return True
-        return NONE in b or bool(EXEMPT_RE.search(b))
-    if not any(grounded(b) for b in body):
+    def by_doc(b):
+        """절이 있는 문서 (카드) 를 가리키거나 이유 있는 해당 없음 — 의무 줄 둘은 그 카드에 있다."""
+        ref = [Path(root) / x for x in re.findall(r'`([^`\n]+)`', b) if '/' in x and '..' not in x]
+        return bool(EXEMPT_RE.search(b)) or any(f.is_file() and re.search('근거[_ ]논문', f.read_text(encoding='utf-8', errors='replace')) for f in ref)
+    own = [b for b in body if NONE in b or any(has_paper(root, x) for x in re.findall(r'`([^`\n]+)`', b))]
+    if any(by_doc(b) for b in body):
+        return [], []
+    if not own:
         return [f"{rel}: '근거 논문' 절에 서랍에 있는 논문 이름도, 절이 있는 문서도 없다 — `slug` 로 적거나 '{NONE}' · '해당 없음 — 이유' 로 적는다"], []
-    return [], []
+
+    def said(name):
+        m = re.search(name.replace('_', '[ _]') + r'[*_ ]*[—–:=-]+[ \t]*([^\n]+)', '\n'.join(own))
+        return m.group(1) if m else ''
+    return [f"{rel}: '근거 논문' 절의 {x}" for x, _ in two_lines(root, said, conflict=bool(re.search(r'(?<!\w)(?:다름|문헌끼리 갈림)(?!\w)', '\n'.join(own))))], []
 
 
 def check_place(root):
@@ -343,7 +385,7 @@ def check_baseline(root, ids):
 
 
 def draft(root, names):
-    """지도의 줄 → 카드의 "근거_논문" 칸 꼴. 미리 본 답은 비워 둔다."""
+    """지도의 줄 → 카드의 "근거_논문" 칸 꼴. 직접 적을 셋 (우리가 이미 본 것 · 어긋나는 논문 · 미리 본 답) 은 비워 둔다."""
     ids = check_ledger(root)[2]
     lost = [n for n in names if n not in ids]
     if lost or not names:
@@ -354,7 +396,7 @@ def draft(root, names):
         pin = ''
     rows = [dict({'고른_것': i['what'], '값': i['ours'], '문헌': i['range'] + (f" (찾은 말: {i['searched']})" if i['verdict'] == NONE else ''),
                   '논문': list(dict.fromkeys(r['slug'] for r in i.get('refs') or [])), '판정': i['verdict']}, **({'할_일': i['action']} if has_todo(i.get('action')) else {}), 지도=i['id']) for i in map(ids.get, names)]
-    return '"근거_논문": ' + json.dumps({'논문_가지_판': pin, '표': rows, '미리_본_답': ''}, ensure_ascii=False, indent=2) + ',', None
+    return '"근거_논문": ' + json.dumps({'논문_가지_판': pin, OWN: '', '표': rows, COUNTER: '', '미리_본_답': ''}, ensure_ascii=False, indent=2) + ',', None
 
 
 # ---------------------------------------------------------------- 사람이 읽는 표
@@ -617,7 +659,8 @@ def _selftest():
         cli('table', '--write')
         # 카드 — 두 세션 (DEM · DFT) 이 같은 꼴
         row = {'고른_것': '띠틈', '값': 'PBE', '문헌': '3.4 eV (PBE 고유값)', '논문': ['aa2020_gap'], '판정': '맞음'}
-        full = {'논문_가지_판': 'abc1234', '표': [row], '미리_본_답': '3.4 eV 앞뒤 (문헌 3.0–4.2). 이 밖이면 판독법부터 본다'}
+        full = {'논문_가지_판': 'abc1234', OWN: '`db/properties/old_gap.json` — 3.4 eV (작년 판)', '표': [row], COUNTER: '`bb2021_gap` — DOS 문턱으로 읽어 0.3 eV 작다', '미리_본_답': '3.4 eV 앞뒤 (문헌 3.0–4.2). 이 밖이면 판독법부터 본다'}
+        (T / 'db/properties/old_gap.json').write_text('{}', encoding='utf-8')
         tab = lambda *r, **k: dict(full, 표=list(r), **k)
 
         def card(v, name='x_card_2026_12_25.json', **kw):
@@ -638,14 +681,29 @@ def _selftest():
         chk(hit(tab(dict(row, 논문=[])), '논문이 없다') and hit(tab(dict(row, 값='')), '값') and hit(tab('글'), '객체') and hit(dict(full, 논문_가지_판='최신'), '논문_가지_판') and hit(dict(full, 미리_본_답='모름'), '미리_본_답')
             and hit({k: v for k, v in full.items() if k != '미리_본_답'}, '미리_본_답') and hit(tab(dict(row, 지도='gap.none')), '지도에 없는') and card(tab(dict(row, 지도='gap.fixed_nscf')))[0] == 0,
             '음성: 논문 없는 맞음 · 빈 칸 · 글자뿐인 줄 · 판 없음 · 미리 본 답 없음 · 지도에 없는 이름')
+        sp = lambda **k: dict(full, **k)
+        chk(card(sp(**{OWN: '찾았지만 없음 — 찾은 낱말: 띠틈 · gap · Li2S'}))[0] == 0 and card(sp(**{COUNTER: '찾았지만 없음 (찾은 말 띠틈 × DOS)'}))[0] == 0 and card(sp(**{OWN: ['db/properties/old_gap.json 3.4 eV', '둘째 기록']}))[0] == 0
+            and card(sp(**{COUNTER: 'bb2021_gap 은 DOS 문턱으로 읽었다'}))[0] == 0, '의무 줄 둘 — 경로 · 논문 이름, 또는 찾은 낱말이 있는 없음이면 통과')
+        chk(hit({k: v for k, v in full.items() if k != OWN}, OWN) and hit({k: v for k, v in full.items() if k != COUNTER}, COUNTER) and hit(sp(**{OWN: ' '}), OWN) and hit(sp(**{COUNTER: '—'}), COUNTER), '음성: 의무 줄이 하나라도 없거나 비면 걸린다')
+        chk(all(hit(sp(**{n: x}), '낱말') for n in (OWN, COUNTER) for x in ('찾았지만 없음 — 여러 번 찾아봤다', '없음 — 우리가 처음 하는 계산이다', '찾았지만 없음 — 찾은 낱말: —', '찾았지만 없음 — 찾은 낱말: k')), "음성: '없음' 만 적고 무슨 낱말로 찾았는지 없으면 걸린다")
+        chk(hit(sp(**{OWN: '전에 재 봤고 3.4 eV 였다고 기억한다'}), '우리 기록이 없다') and hit(sp(**{OWN: '`db/properties/none.json` 3.4 eV 였다'}), '우리 기록이 없다') and hit(sp(**{OWN: '`litdb/papers/aa2020_gap.md` 3.4 eV'}), '우리 기록이 없다')
+            and hit(sp(**{OWN: '결정 D-2026-12-01-none-such 에서 봤다'}), '우리 기록이 없다'), '음성: 우리 기록의 경로가 없거나 · 없는 파일이거나 · 남의 논문이거나 · 없는 결정 번호면 걸린다')
+        chk(hit(sp(**{COUNTER: '`zz2020_none` 은 더 크다고 했다'}), '서랍에 없는') and hit(sp(**{COUNTER: '몇몇 논문은 다르게 말한다고 들었다'}), '논문 이름이 없다'), '음성: 어긋나는 논문의 이름이 없거나 서랍에 없으면 걸린다')
+        no = {COUNTER: '찾았지만 없음 — 찾은 낱말: 띠틈 · DOS'}
+        chk(hit(dict(tab(dict(row, 판정='다름', 할_일='고유값끼리만 견준다')), **no), "'다름'") and hit(dict(tab(dict(row, 판정='문헌끼리 갈림', 할_일='고유값끼리만 견준다')), **no), "'다름'")
+            and card(dict(tab(dict(row, 판정=NONE, 논문=[], 할_일='한 단계 올려 본다')), **no))[0] == 0, "음성: 표에 '다름' · '문헌끼리 갈림' 이 있는데 어긋나는 논문이 없다고 적으면 걸린다")
+        aged = check_card(T, 'db/properties/x_card_2026_12_25.json', {}, {'근거_논문': sp(**{OWN: '`db/properties/moved.json` — 3.4 eV'})}, today=datetime.date(2027, 2, 1))
+        void = check_card(T, 'db/properties/x_card_2026_12_25.json', {}, {'근거_논문': sp(**{OWN: ''})}, today=datetime.date(2027, 2, 1))
+        chk(not aged[0] and '우리 기록이 없다' in ' '.join(aged[1]) and OWN in ' '.join(void[0]), '두 주 지난 카드가 가리키던 파일이 옮겨졌으면 경고만 한다 (빈 줄은 그대로 오류)')
         cq = lambda g, z=3: tab(dict(row, 인용=[{'slug': 'aa2020_gap', '줄': z, '글': g}]))
         chk(card(cq('띠틈은 PBE 고정 점유 nscf 로'))[0] == 0 and hit(cq('없는 글을 적어 넣었다 정말'), '없다 «') and card(cq('띠틈은 PBE 고정 점유 nscf 로', 9))[0] == 0, '인용을 적으면 digest 와 글자까지 견준다 (선택)')
         chk(card(None, 'x_card_2026_12_24.json')[0] == 0 and card(None, 'x_card_addendum_2026_12_25.json')[0] == 0 and card(None, 'x_runlog_2026_12_25.json')[0] == 0 and card(None, 'x_estimand.json')[0] == 1
             and card(None, 'x_estimand.json', date='')[0] == 1 and card(None, 'x_prereg_2027_01_02.json')[0] == 1, '옛 카드 · 덧붙임 · 카드가 아닌 기록은 걸지 않는다 · 이름에 날짜가 없으면 date 칸 · 둘 다 없으면 새 카드로 본다')
         rc, o, _ = cli('draft', 'gap.fixed_nscf', 'gap.k_grid')
         d = json.loads('{' + o[o.index('"근거_논문"'):].rstrip().rstrip(',') + '}')['근거_논문']
-        chk(rc == 0 and [r['판정'] for r in d['표']] == ['맞음', NONE] and d['표'][0]['지도'] == 'gap.fixed_nscf' and hit(d, '미리_본_답') and card(dict(d, 논문_가지_판='abc1234', 미리_본_답='3.4 eV 앞뒤로 나올 것이다'))[0] == 0
-            and cli('draft', 'gap.none')[0] == 1, '지도의 줄을 카드 칸으로 옮겨 준다 — 미리 본 답은 비워 둬서 그대로는 안 통한다')
+        chk(rc == 0 and [r['판정'] for r in d['표']] == ['맞음', NONE] and d['표'][0]['지도'] == 'gap.fixed_nscf' and hit(d, '미리_본_답') and hit(d, OWN) and hit(d, COUNTER)
+            and card(dict(d, 논문_가지_판='abc1234', 미리_본_답='3.4 eV 앞뒤로 나올 것이다', **{OWN: full[OWN], COUNTER: full[COUNTER]}))[0] == 0
+            and cli('draft', 'gap.none')[0] == 1, '지도의 줄을 카드 칸으로 옮겨 준다 — 직접 적을 셋은 비워 둬서 그대로는 안 통한다')
         p = T / 'db/properties/y_estimand_2026_12_26.json'
         p.write_text('{', encoding='utf-8')
         chk(cli('check')[0] == 1 and 'JSON 이 깨졌다' in cli('check')[1], '음성: 깨진 카드도 걸린다 (전체 검사가 폴더를 훑는다)')
@@ -660,10 +718,13 @@ def _selftest():
             return r[0]
         cp = 'db/properties/w_card_2026_12_26.json'
         (T / cp).write_text(json.dumps({'date': '2026-12-26', '근거_논문': full}, ensure_ascii=False), encoding='utf-8')
-        chk(req('# 요청\n\n## 근거 논문\n- `aa2020_gap` 은 고정 점유로 읽었다\n\n## 질문\n') == 0 and req('# 요청\n## 3. 근거 논문 — 먼저 본 것\n근거 없음 — 밴드갭 × 격자\n') == 0 and req(f'# 요청\n근거 논문 = `{cp}`\n') == 0
+        two = '- **우리가 이미 본 것** — `db/properties/old_gap.json` 3.4 eV\n- **어긋나는 논문** — 찾았지만 없음 — 찾은 낱말: 띠틈 × DOS\n'
+        chk(req(f'# 요청\n\n## 근거 논문\n- `aa2020_gap` 은 고정 점유로 읽었다\n{two}\n## 질문\n') == 0 and req(f'# 요청\n## 3. 근거 논문 — 먼저 본 것\n근거 없음 — 밴드갭 × 격자\n{two}') == 0 and req(f'# 요청\n근거 논문 = `{cp}`\n') == 0
             and req(f'# 요청\n## 근거 논문\n카드 `{cp}` 의 표\n') == 0 and req('# 요청\n## 근거 논문\n해당 없음 — 도구 고침이라 새로 고른 값이 없다\n') == 0, "새 반박 요청서 — '근거 논문' 절 (논문 · 근거 없음 · 이유 있는 해당 없음) 이나 절이 있는 카드를 가리키는 줄이면 통과")
         chk(req('# 요청\n\n## 질문\n`aa2020_gap`\n') == 1 and req('# 요청\n## 근거 논문\n많이 봤다\n## 질문\n`aa2020_gap`\n') == 1 and req('# 요청\n근거 논문 = `db/properties/none.json`\n') == 1 and req(f'# 요청\n근거 논문 = `{LEDGER}`x\n## 근거 논문\n해당 없음\n') == 1
             and req('# 요청\n', 'kb/reviews/codex_GZ_prompt_x_2026_12_24.md') == 0, '음성: 절이 없거나 · 절 안에 논문 이름이 없거나 · 없는 파일을 가리키거나 · 이유 없는 해당 없음이면 걸린다 · 옛 요청서는 그대로')
+        chk(req('# 요청\n\n## 근거 논문\n- `aa2020_gap` 은 고정 점유로 읽었다\n') == 1 and req('# 요청\n## 근거 논문\n근거 없음 — 밴드갭 × 격자\n' + two.split('\n')[0] + '\n') == 1 and req('# 요청\n## 근거 논문\n`aa2020_gap` 다름 — 다시 본다\n' + two) == 1
+            and req(f'# 요청\n## 근거 논문\n`aa2020_gap`\n## 질문\n{two}') == 1, '음성: 요청서가 절을 직접 쓰면 의무 줄 둘이 그 절 안에 있어야 한다')
         (T / cp).unlink()
         # 훅
         hk = lambda rel: cli('--hook', stdin=json.dumps({'tool_input': {'file_path': str(T / rel)}}))[1]

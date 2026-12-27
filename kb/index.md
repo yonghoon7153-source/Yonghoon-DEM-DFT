@@ -1,12 +1,13 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-27 · managed-files: 890
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-27 · managed-files: 891
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 681건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 682건)
+- 2026-12-27 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · 제안 — 사용자가 고른 것만 옮긴다 (의무 줄 둘은 넣었다)
 - 2026-12-27 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ⏩ 사슬 끝 (2026-12-27 10:04 · 이완 셋 · 전자구조…
 - 2026-12-27 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-27 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
@@ -26,7 +27,6 @@
 - 2026-12-24 · `kb/projects/agc_li_diffusion_track_2026_12_23.md` — Ag–C 리튬 확산 (태영) — 리튬이 든 탄소와 Li–Ag 합금 곁에서 Li 가 움직이는 길 (2026-12-23 개설) · 계획 · 카드 초안 (proposed) · 반박 GY: 두 회신 다 …
 - 2026-12-24 · `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트) · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …
 - 2026-12-24 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
-- 2026-12-24 · `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기) · ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -57,7 +57,7 @@
 - `kb/physics/vacancy_effects.md` — Vacancy Effects in Argyrodite
 - `kb/physics/vacancy_mechanism_corrected_2026_05_08.md` — Vacancy + Halogen Distribution → Adhesion: Corrected Mechanism
 
-## methodology/ (60)
+## methodology/ (61)
 - `kb/methodology/PHASE1_QUICKSTART_doping.md` — Phase 1 Quickstart Guide
 - `kb/methodology/adhesion_calibration_decision_2026_05_17.md` — Adhesion Calibration Decision — 2026-05-17
 - `kb/methodology/adhesion_energy.md` — Adhesion Energy (Wad) Calculation
@@ -91,6 +91,7 @@
 - `kb/methodology/external_review_response_2026_05_16.md` — External Review Response (2026-05-16)
 - `kb/methodology/handoff_2026_08_20_night.md` — 인수인계 2026-08-20 밤 — 밤새 도는 것 · 아침에 볼 것  (2026-08-20 · 진행)
 - `kb/methodology/hard_dopant_handling_protocol.md` — Hard / Compound Dopant Handling Protocol (doping cascade)
+- `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로)  (2026-12-27 · 제안 — 사용자가 고른 것만 옮긴다 (의무 줄 둘은 넣었다))
 - `kb/methodology/kisti_setup.md` — KISTI Neuron — Software Installation & Environment Guide
 - `kb/methodology/kserver116_setup.md` — kserver116-27 Server Setup (new lab server)
 - `kb/methodology/li3nd_metal_protocol_note_2026_08_11.md` — Li₃Nd 독자 계산 — 착수 전 프로토콜 점검 (금속 · frozen-4f)  (2026-08-11 · 종결 — 코드 반영 + PP 확보 + 금속 실측 완료, NEB 파일럿…)
