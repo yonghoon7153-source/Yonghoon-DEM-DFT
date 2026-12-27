@@ -1,0 +1,407 @@
+# vazquezmercado2026 (N-274) 판독 원자료 · 넣어진 원 래스터를 꺼내 눈금 두 점으로 맞추고 색으로 곡선 · 표지를 찾음
+# 축 폭 한 화소: Fig. 2c 0.00013 · Fig. 2d 3.6 % · Fig. 4a 변형 0.00023 · 응력 0.031 MPa · Fig. 5 변형 0.00018 · 응력 0.026 MPa
+# x 칸의 속도는 그림에 찍힌 자리다 (범례 이름표와 다르다 — 카드 §14)
+figure,series,x_quantity,x,y_quantity,y,error,method,note
+Fig. 2c left,5E-6,z/H,0.1,porosity,0.36604,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.15,porosity,0.37055,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.2,porosity,0.37105,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.25,porosity,0.37587,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.3,porosity,0.36853,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.35,porosity,0.37233,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.4,porosity,0.36484,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.45,porosity,0.36854,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.5,porosity,0.37597,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.55,porosity,0.36736,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.6,porosity,0.3712,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.65,porosity,0.36497,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.7,porosity,0.37417,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.75,porosity,0.3749,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.8,porosity,0.37539,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.85,porosity,0.37199,0.0005,colour trace,t/tc=1
+Fig. 2c left,5E-6,z/H,0.9,porosity,0.37248,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.1,porosity,0.37369,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.15,porosity,0.38201,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.2,porosity,0.37672,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.25,porosity,0.38345,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.3,porosity,0.38059,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.35,porosity,0.37733,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.4,porosity,0.37796,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.45,porosity,0.37478,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.5,porosity,0.38664,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.55,porosity,0.38145,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.6,porosity,0.38388,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.65,porosity,0.37903,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.7,porosity,0.37488,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.75,porosity,0.38611,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.8,porosity,0.37532,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.85,porosity,0.38969,0.0005,colour trace,t/tc=1
+Fig. 2c left,1E-3,z/H,0.9,porosity,0.36859,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.1,porosity,0.38209,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.15,porosity,0.37939,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.2,porosity,0.38094,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.25,porosity,0.37919,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.3,porosity,0.38027,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.35,porosity,0.38186,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.4,porosity,0.38151,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.45,porosity,0.38363,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.5,porosity,0.3805,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.55,porosity,0.38082,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.6,porosity,0.38175,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.65,porosity,0.38168,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.7,porosity,0.382,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.75,porosity,0.38061,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.8,porosity,0.38142,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.85,porosity,0.38261,0.0005,colour trace,t/tc=1
+Fig. 2c right,5E-6,r/R,0.9,porosity,0.38763,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.1,porosity,0.39358,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.15,porosity,0.38901,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.2,porosity,0.39083,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.25,porosity,0.38901,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.3,porosity,0.39043,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.35,porosity,0.39144,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.4,porosity,0.39042,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.45,porosity,0.39292,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.5,porosity,0.38974,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.55,porosity,0.39037,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.6,porosity,0.39144,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.65,porosity,0.39191,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.7,porosity,0.39109,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.75,porosity,0.39002,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.8,porosity,0.39091,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.85,porosity,0.39198,0.0005,colour trace,t/tc=1
+Fig. 2c right,1E-3,r/R,0.9,porosity,0.39733,0.0005,colour trace,t/tc=1
+Fig. S1 left,both (겹침),z/H,0.1,porosity,0.38496,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.15,porosity,0.39467,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.2,porosity,0.38419,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.25,porosity,0.3894,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.3,porosity,0.3877,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.35,porosity,0.38343,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.4,porosity,0.39217,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.45,porosity,0.37874,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.5,porosity,0.39474,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.55,porosity,0.3925,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.6,porosity,0.39348,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.65,porosity,0.39119,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.7,porosity,0.38836,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.75,porosity,0.3917,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.8,porosity,0.3895,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 left,both (겹침),z/H,0.85,porosity,0.37249,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.1,porosity,0.39986,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.15,porosity,0.39682,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.2,porosity,0.39875,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.25,porosity,0.39616,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.3,porosity,0.39832,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.35,porosity,0.39884,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.4,porosity,0.39893,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.45,porosity,0.39984,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.5,porosity,0.39802,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.55,porosity,0.39784,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.6,porosity,0.39929,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.65,porosity,0.39977,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.7,porosity,0.39884,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.75,porosity,0.398,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.8,porosity,0.39825,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. S1 right,both (겹침),r/R,0.85,porosity,0.39988,0.0005,colour trace,t/tc=0; 0.400 = 축 위 끝에서 잘림
+Fig. 2d left,5E-6,t/tc,0.05,mean vertical velocity m/s,9.7887e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.1,mean vertical velocity m/s,9.4465e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.15,mean vertical velocity m/s,8.0247e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.2,mean vertical velocity m/s,0.00021926,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.25,mean vertical velocity m/s,9.7385e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.3,mean vertical velocity m/s,0.0004522,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.35,mean vertical velocity m/s,9.8134e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.4,mean vertical velocity m/s,0.0004443,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.45,mean vertical velocity m/s,0.00094541,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.5,mean vertical velocity m/s,0.0008135,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.55,mean vertical velocity m/s,0.00011511,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.6,mean vertical velocity m/s,0.00038874,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.65,mean vertical velocity m/s,1.8828e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.7,mean vertical velocity m/s,5.6384e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.75,mean vertical velocity m/s,0.00029737,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.8,mean vertical velocity m/s,0.00019427,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.85,mean vertical velocity m/s,8.9166e-05,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.9,mean vertical velocity m/s,0.00014479,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-6,t/tc,0.95,mean vertical velocity m/s,0.00011337,5 %,colour trace,blue 의 아래 봉우리는 축 밖으로 잘림
+Fig. 2d left,5E-5,t/tc,0.05,mean vertical velocity m/s,0.00098938,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.1,mean vertical velocity m/s,0.0010071,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.15,mean vertical velocity m/s,0.0010071,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.2,mean vertical velocity m/s,0.0010252,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.25,mean vertical velocity m/s,0.0010252,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.3,mean vertical velocity m/s,0.0010624,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.35,mean vertical velocity m/s,0.00090516,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.4,mean vertical velocity m/s,0.0011931,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.45,mean vertical velocity m/s,0.0012087,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.5,mean vertical velocity m/s,0.00046858,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.55,mean vertical velocity m/s,0.0010863,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.6,mean vertical velocity m/s,0.0011206,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.65,mean vertical velocity m/s,0.0012808,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.7,mean vertical velocity m/s,0.00098938,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.75,mean vertical velocity m/s,0.0010624,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.8,mean vertical velocity m/s,0.0010071,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.85,mean vertical velocity m/s,0.00095081,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.9,mean vertical velocity m/s,0.0011206,5 %,colour trace,
+Fig. 2d left,5E-5,t/tc,0.95,mean vertical velocity m/s,0.0011612,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.05,mean vertical velocity m/s,0.0094802,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.1,mean vertical velocity m/s,0.0096504,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.15,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.2,mean vertical velocity m/s,0.010455,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.25,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.3,mean vertical velocity m/s,0.0096504,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.35,mean vertical velocity m/s,0.010317,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.4,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.45,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.5,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.55,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.6,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.65,mean vertical velocity m/s,0.01018,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.7,mean vertical velocity m/s,0.0096504,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.75,mean vertical velocity m/s,0.010317,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.8,mean vertical velocity m/s,0.0096504,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.85,mean vertical velocity m/s,0.0096078,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.9,mean vertical velocity m/s,0.010548,5 %,colour trace,
+Fig. 2d left,3E-4,t/tc,0.95,mean vertical velocity m/s,0.0090277,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.05,mean vertical velocity m/s,0.10427,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.1,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.15,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.2,mean vertical velocity m/s,0.10198,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.25,mean vertical velocity m/s,0.09754,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.3,mean vertical velocity m/s,0.10289,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.35,mean vertical velocity m/s,0.10289,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.4,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.45,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.5,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.55,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.6,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.65,mean vertical velocity m/s,0.10063,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.7,mean vertical velocity m/s,0.10107,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.75,mean vertical velocity m/s,0.10289,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.8,mean vertical velocity m/s,0.099291,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.85,mean vertical velocity m/s,0.10474,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.9,mean vertical velocity m/s,0.10289,5 %,colour trace,
+Fig. 2d left,1E-3,t/tc,0.95,mean vertical velocity m/s,0.10474,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.05,mean radial velocity m/s,5.2886e-06,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.1,mean radial velocity m/s,1.9734e-05,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.15,mean radial velocity m/s,0.020286,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.2,mean radial velocity m/s,0.023704,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.25,mean radial velocity m/s,0.029477,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.3,mean radial velocity m/s,0.030139,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.35,mean radial velocity m/s,0.033987,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.4,mean radial velocity m/s,0.037649,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.45,mean radial velocity m/s,0.046404,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.5,mean radial velocity m/s,0.064779,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.55,mean radial velocity m/s,0.041894,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.6,mean radial velocity m/s,0.029608,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.65,mean radial velocity m/s,0.024781,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.7,mean radial velocity m/s,0.019317,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.75,mean radial velocity m/s,0.017131,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.8,mean radial velocity m/s,0.014403,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.85,mean radial velocity m/s,0.01069,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.9,mean radial velocity m/s,0.010548,5 %,colour trace,
+Fig. 2d right,5E-6,t/tc,0.95,mean radial velocity m/s,0.010362,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.05,mean radial velocity m/s,7.2369e-05,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.1,mean radial velocity m/s,5.3453e-05,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.15,mean radial velocity m/s,5.2511e-05,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.2,mean radial velocity m/s,5.3453e-05,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.25,mean radial velocity m/s,0.00025766,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.3,mean radial velocity m/s,0.0014123,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.35,mean radial velocity m/s,0.0077407,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.4,mean radial velocity m/s,0.030985,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.45,mean radial velocity m/s,0.05745,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.5,mean radial velocity m/s,0.078785,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.55,mean radial velocity m/s,0.049397,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.6,mean radial velocity m/s,0.032944,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.65,mean radial velocity m/s,0.029349,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.7,mean radial velocity m/s,0.021493,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.75,mean radial velocity m/s,0.019403,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.8,mean radial velocity m/s,0.017672,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.85,mean radial velocity m/s,0.012326,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.9,mean radial velocity m/s,0.0075414,5 %,colour trace,
+Fig. 2d right,5E-5,t/tc,0.95,mean radial velocity m/s,0.0056839,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.05,mean radial velocity m/s,0.00052372,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.1,mean radial velocity m/s,0.00049428,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.15,mean radial velocity m/s,0.00055985,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.2,mean radial velocity m/s,0.00059064,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.25,mean radial velocity m/s,0.00060143,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.3,mean radial velocity m/s,0.00075761,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.35,mean radial velocity m/s,0.00065419,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.4,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.45,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.5,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.55,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.6,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.65,mean radial velocity m/s,0.0012921,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.7,mean radial velocity m/s,0.00060115,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.75,mean radial velocity m/s,0.00075761,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.8,mean radial velocity m/s,0.00071822,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.85,mean radial velocity m/s,0.00075761,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.9,mean radial velocity m/s,0.00084297,5 %,colour trace,
+Fig. 2d right,3E-4,t/tc,0.95,mean radial velocity m/s,0.00079915,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.05,mean radial velocity m/s,0.0052698,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.1,mean radial velocity m/s,0.0053644,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.15,mean radial velocity m/s,0.0059425,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.2,mean radial velocity m/s,0.0053644,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.25,mean radial velocity m/s,0.0064379,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.3,mean radial velocity m/s,0.0064092,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.35,mean radial velocity m/s,0.0072273,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.4,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.45,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.5,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.55,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.6,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.65,mean radial velocity m/s,0.011948,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.7,mean radial velocity m/s,0.0053644,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.75,mean radial velocity m/s,0.0054607,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.8,mean radial velocity m/s,0.006076,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.85,mean radial velocity m/s,0.007491,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.9,mean radial velocity m/s,0.0076574,5 %,colour trace,
+Fig. 2d right,1E-3,t/tc,0.95,mean radial velocity m/s,0.0080773,5 %,colour trace,
+Fig. 2e right,simulation,plotted strain rate 1/s,3.2e-06,% force chain reorientation,38.6,0.2,marker centre,범례 이름표 5E-6 · 5E-5 · 3E-4 · 1E-3
+Fig. 2e right,simulation,plotted strain rate 1/s,3.2e-05,% force chain reorientation,20,0.2,marker centre,범례 이름표 5E-6 · 5E-5 · 3E-4 · 1E-3
+Fig. 2e right,simulation,plotted strain rate 1/s,0.00032,% force chain reorientation,17.5,0.2,marker centre,범례 이름표 5E-6 · 5E-5 · 3E-4 · 1E-3
+Fig. 2e right,simulation,plotted strain rate 1/s,0.0032,% force chain reorientation,18.1,0.2,marker centre,범례 이름표 5E-6 · 5E-5 · 3E-4 · 1E-3
+Fig. 2a,1E-3,plunger side,top,height loss % of pristine,1.4,0.3,pixel height 360.5 px,눌렀다 뺀 뒤로 읽음
+Fig. 2a,5E-6,plunger side,top,height loss % of pristine,2.9,0.3,pixel height 360.5 px,눌렀다 뺀 뒤로 읽음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.01,stress MPa,1.0232,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.02,stress MPa,1.874,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.03,stress MPa,2.885,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.04,stress MPa,3.7437,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.05,stress MPa,4.5228,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.06,stress MPa,5.3621,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.07,stress MPa,6.3413,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.08,stress MPa,7.4448,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.09,stress MPa,8.7151,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.095,stress MPa,9.3773,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) load,strain,0.098,stress MPa,9.7746,0.05,colour trace,파란 하중 곡선은 빨강에 거의 가려 드러난 자리 사이를 이음
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.02,stress MPa,0.12434,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.03,stress MPa,0.26422,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.04,stress MPa,0.48182,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.05,stress MPa,0.90146,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.06,stress MPa,1.632,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.07,stress MPa,2.922,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.08,stress MPa,4.9425,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.09,stress MPa,7.4137,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.095,stress MPa,8.7348,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5) unload,strain,0.098,stress MPa,9.5648,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.003,stress MPa,0.74915,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.01,stress MPa,1.1346,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.02,stress MPa,2.005,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.03,stress MPa,3.0774,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.04,stress MPa,4.0099,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.05,stress MPa,4.8026,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.06,stress MPa,5.6574,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.07,stress MPa,6.6055,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.08,stress MPa,7.6469,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.09,stress MPa,8.8281,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.095,stress MPa,9.2866,0.05,colour trace,
+Fig. 4a,2.8E-4 load,strain,0.098,stress MPa,9.829,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.02,stress MPa,0.27976,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.03,stress MPa,0.48182,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.04,stress MPa,0.83929,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.05,stress MPa,1.4921,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.06,stress MPa,2.5179,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.07,stress MPa,3.9633,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.08,stress MPa,5.7818,0.05,colour trace,
+Fig. 4a,2.8E-4 unload,strain,0.09,stress MPa,7.9577,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.003,stress MPa,0.69941,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.01,stress MPa,1.0569,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.02,stress MPa,1.9273,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.03,stress MPa,2.9375,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.04,stress MPa,3.7613,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.05,stress MPa,4.4451,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.06,stress MPa,5.2844,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.07,stress MPa,6.2481,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.08,stress MPa,7.3671,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.09,stress MPa,8.6105,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.095,stress MPa,9.2944,0.05,colour trace,
+Fig. 4a,1.4E-3 load,strain,0.098,stress MPa,9.7016,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.02,stress MPa,0.15542,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.03,stress MPa,0.37302,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.04,stress MPa,0.73049,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.05,stress MPa,1.3056,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.06,stress MPa,2.1604,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.07,stress MPa,3.4349,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.08,stress MPa,5.2533,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.09,stress MPa,7.5536,0.05,colour trace,
+Fig. 4a,1.4E-3 unload,strain,0.095,stress MPa,8.8747,0.05,colour trace,
+Fig. 4a,5.5E-6 (본문 5.5E-5),-,end of unloading,residual strain,0.0145,0.0005,curve end,남은 응력 0.1–0.2 MPa
+Fig. 4a,5.5E-6 (본문 5.5E-5),-,loop,loop area kJ/m3,236,8,적분 (0–0.0995 하중 − 제하),카드 산술
+Fig. 4a,2.8E-4,-,end of unloading,residual strain,0.0152,0.0005,curve end,남은 응력 0.1–0.2 MPa
+Fig. 4a,2.8E-4,-,loop,loop area kJ/m3,211,8,적분 (0–0.0995 하중 − 제하),카드 산술
+Fig. 4a,1.4E-3,-,end of unloading,residual strain,0.0145,0.0005,curve end,남은 응력 0.1–0.2 MPa
+Fig. 4a,1.4E-3,-,loop,loop area kJ/m3,211,8,적분 (0–0.0995 하중 − 제하),카드 산술
+Fig. 4a inset,experiment,plotted strain rate 1/s,5.2e-06,hysteresis kJ/m3,205.1,1,marker centre,
+Fig. 4a inset,experiment,plotted strain rate 1/s,0.00028,hysteresis kJ/m3,181.7,1,marker centre,
+Fig. 4a inset,experiment,plotted strain rate 1/s,0.0029,hysteresis kJ/m3,166.7,1,marker centre,
+Fig. 5 inset,simulation,plotted strain rate 1/s,3.2e-06,hysteresis kJ/m3,187.9,1,marker centre,
+Fig. 5 inset,simulation,plotted strain rate 1/s,3.2e-05,hysteresis kJ/m3,172.4,1,marker centre,
+Fig. 5 inset,simulation,plotted strain rate 1/s,0.00032,hysteresis kJ/m3,163.3,1,marker centre,
+Fig. 5 inset,simulation,plotted strain rate 1/s,0.0033,hysteresis kJ/m3,159.2,1,marker centre,
+Fig. 5 inset,experiment,plotted strain rate 1/s,5.4e-06,hysteresis kJ/m3,205.5,1,marker centre,
+Fig. 5 inset,experiment,plotted strain rate 1/s,0.00029,hysteresis kJ/m3,181.8,1,marker centre,
+Fig. 5 inset,experiment,plotted strain rate 1/s,0.003,hysteresis kJ/m3,166.6,1,marker centre,
+Fig. 5,5E-6 sim,-,end of unloading,residual strain,0.013,0.0008,curve end,파랑 (5E-6) 은 노랑 밑에 가려 끝을 겹친 자리로 읽음
+Fig. 5,5E-5 sim,-,end of unloading,residual strain,0.012,0.0008,curve end,
+Fig. 5,3E-4 sim,-,end of unloading,residual strain,0.012,0.0008,curve end,
+Fig. 5,1E-3 sim,-,end of unloading,residual strain,0.0129,0.0008,curve end,
+Fig. 5,5E-6 sim load,strain,0.03,stress MPa,1.75,0.1,colour trace,
+Fig. 5,5E-6 sim load,strain,0.05,stress MPa,3.65,0.1,colour trace,
+Fig. 5,5E-6 sim load,strain,0.07,stress MPa,6.3,0.1,colour trace,
+Fig. 5,5E-6 sim load,strain,0.09,stress MPa,9.2,0.1,colour trace,
+Fig. 5,1E-3 sim load,strain,0.03,stress MPa,1.5,0.1,colour trace,
+Fig. 5,1E-3 sim load,strain,0.05,stress MPa,3.25,0.1,colour trace,
+Fig. 5,1E-3 sim load,strain,0.07,stress MPa,5.65,0.1,colour trace,
+Fig. 5,1E-3 sim load,strain,0.09,stress MPa,8.5,0.1,colour trace,
+Fig. 4b,5.5E-5,-,cusp,Z_re ohm cm2,60.5,0.3,marker centre,
+Fig. 4b,5.5E-5,-,3 MHz end,Z_re ohm cm2,56.1,0.3,marker centre,
+Fig. 4b,control,-,cusp,Z_re ohm cm2,71.9,0.3,marker centre,
+Fig. 4b,control,-,3 MHz end,Z_re ohm cm2,68.3,0.3,marker centre,
+Fig. 4b,2.8E-4,-,cusp,Z_re ohm cm2,75.3,0.3,marker centre,
+Fig. 4b,2.8E-4,-,3 MHz end,Z_re ohm cm2,68.6,0.3,marker centre,
+Fig. 4b,1.4E-3,-,cusp,Z_re ohm cm2,82.9,0.3,marker centre,
+Fig. 4b,1.4E-3,-,3 MHz end,Z_re ohm cm2,77.8,0.3,marker centre,
+Fig. S7a,2 h hold,-,cusp,Z_re ohm cm2,68,0.4,marker centre,
+Fig. 4d,1e-5 (본문 5.5E-5),-,mean,CCD mA/cm2,2.98,0.01,marker centre,
+Fig. 4d,1e-5 (본문 5.5E-5),-,bar low,CCD mA/cm2,2,0.01,bar end,
+Fig. 4d,1e-5 (본문 5.5E-5),-,bar high,CCD mA/cm2,3.96,0.01,bar end,
+Fig. 4d,1e-4 (2.8E-4),-,mean,CCD mA/cm2,0.96,0.01,marker centre,
+Fig. 4d,1e-4 (2.8E-4),-,bar low,CCD mA/cm2,0.73,0.01,bar end,
+Fig. 4d,1e-4 (2.8E-4),-,bar high,CCD mA/cm2,1.19,0.01,bar end,
+Fig. 4d,1e-3 (1.4E-3),-,mean,CCD mA/cm2,0.91,0.01,marker centre,
+Fig. 4d,control,-,mean,CCD mA/cm2,0.83,0.01,marker centre,
+Fig. 4d,control,-,bar low,CCD mA/cm2,0.36,0.01,bar end,
+Fig. 4d,control,-,bar high,CCD mA/cm2,1.31,0.01,bar end,
+Fig. 4c,5.5E-5,h,0.55,E_we mV,4.7,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,2.55,E_we mV,8.7,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,3.55,E_we mV,-7.3,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,4.55,E_we mV,12.5,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,5.55,E_we mV,-10.9,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,6.55,E_we mV,16,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,7.55,E_we mV,-14.5,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,8.55,E_we mV,19.5,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,9.55,E_we mV,-17.8,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,5.5E-5,h,10.55,E_we mV,22.9,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,0.55,E_we mV,3.7,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,1.55,E_we mV,-3.3,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,2.55,E_we mV,7.5,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,3.55,E_we mV,-6.9,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,4.55,E_we mV,10.9,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,5.55,E_we mV,-10.1,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,6.55,E_we mV,14,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,7.55,E_we mV,-13.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,8.55,E_we mV,17.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,9.55,E_we mV,-16.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,2.8E-4,h,10.55,E_we mV,20.3,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,0.55,E_we mV,6.4,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,1.55,E_we mV,-5.1,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,2.55,E_we mV,11.4,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,3.55,E_we mV,-9.8,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,4.55,E_we mV,15.7,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,5.55,E_we mV,-14.4,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,6.55,E_we mV,19.6,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,7.55,E_we mV,-18.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,8.55,E_we mV,22.8,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,9.55,E_we mV,-21.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. 4c,1.4E-3,h,10.55,E_we mV,25.2,0.5,반주기 가운데 구간의 중앙값,
+Fig. S4a,5E-6,t/tc,0.5,mean velocity m/s,5.8,0.02,curve peak,점착이 큰 경우
+Fig. S4a,5E-5,t/tc,0.5,mean velocity m/s,5.78,0.02,curve peak,점착이 큰 경우
+Fig. S4a,3E-4,t/tc,0.5,mean velocity m/s,5.84,0.02,curve peak,점착이 큰 경우
+Fig. S4a,1E-3,t/tc,0.5,mean velocity m/s,5.93,0.02,curve peak,점착이 큰 경우
