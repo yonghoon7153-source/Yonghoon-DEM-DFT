@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 492편 · 생성 2026-12-27
+> digest 493편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -275,7 +275,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (105편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (106편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -352,6 +352,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `meyer2026_ptfe_dry_graphite_electrode_springback_viscoelastic_calendering` | PTFE 5 wt% 흑연 건식 시트는 롤에서 나와 약 1 시간 뒤 롤 틈보다 41–44 % 두껍다 (0.5 wt% 13–18 % · 200 °C 에서 10 %) — 분모가 '유효 롤 틈' 이고 옆으로 늘어날 수 있는 자유 시트의 값이라, PTFE 를 넣은 우리 양극 (다이 압밀 · SE 소성) 과는 경향만 견주고 크기는  | experiment (dry electrode · PTFE binder 흑연 자립 시트의 calenderin | 2026-12-27 | 🖼 53 |
 | `mun2025_dry_electrode_technology_assb_review` | 차세대 ASSB를 위한 건식전극(dry electrode) 기술 — 무용매 제조(dry-mixing·PTFE 섬유화·calendering·co-rolling) 종합 리뷰 — Mun (Advanced Materials 2025) | review (exp/process; no DEM/MPM/FEM) | 2026-06-26 | 🖼 8 |
 | `nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode` | 고에너지 볼밀 (HEBM · Retsch Emax 1200 rpm) 로 NCM811–Li₆PS₅Cl 복합양극을 건식으로 만들고 LiNbO₃ (LNO) 를 세 가지로 넣어 본 공정 논문 — ① 무코팅 HEBM 은 첫 방전 용량을 크게 올리지만 첫 사이클 감소도 크고 ② 미리 간 결정질 LNO 를 섞으면 (1.5 · 5 wt | exp (dry process · high-energy ball milling · mechanochemica | 2026-12-21 | 🖼 31 |
+| `nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm` | 황화물 고체전해질 (비정질 Li₃PS₄) 을 습식으로 갈면 갈리는 동안 가는 입자가 큰 입자와 한 덩이가 된다 (합일) — 표면 힘으로 붙는 응집을 잰 것은 아니어서 우리 SE 점착의 크기를 정하는 근거로는 쓰지 못하고, 마른 코팅은 세 가루 가운데 중간 크기 (D50 3.4 µm) 가 가장 좋았다 — Nakamura · | experiment (wet milling of sulfide solid electrolyte powder  | 2026-12-27 | 🖼 34 |
 | `nam2018_dry_vs_slurry_mixed_electrode_binder_coverage_premixing_pouch` | 같은 NCM622 · Li₆PS₅Cl · C65 조성에서 바인더 없는 막자 손혼합 ('건식 혼합') 펠릿 ↔ NBR · 자일렌 습식 슬러리 시트 — GITT 로 낸 'SE 피복률' 25.2 → 17.5 % (NCM 70 wt%) · 15.4 → 14.0 (80) · 12.9 → 5.8 (85) · 0.1C 용량 차 18– | experiment (황화물 전고체 · 무바인더 막자 손혼합 펠릿 vs NBR slurry 시트 전극 · b | 2026-11-16 | 🖼 40 |
 | `nam2026_primer_layer_dry_electrode_collector` | Nam 2026 (ACS Energy Letters, acsenergylett.6c01260) — 건식전극(DPE)↔집전체 계면을 지배하는 Primer Layer 설계 (Super P/CNT 비율) ★ 우리 R_collector(N) 항과 PTFE 건식전극 계면의 직접 대응 논문 | exp + FEM·digital-twin (전자전도) | 2026-08-11 | 🖼 33 |
 | `ngandjong2021_dem_calendering_digital_twin` | LIB 전극 calendering(압연)을 DEM으로 — AM + carbon-binder domain 명시 + 슬러리→건조→압연→전기화학 "디지털 트윈" 파이프라인 — Ngandjong (J. Power Sources 2021) [2판] | DEM (+ CGMD 슬러리/건조 + FEM 전기화학; exp 검증) | 2026-06-26 | 🖼 11 |

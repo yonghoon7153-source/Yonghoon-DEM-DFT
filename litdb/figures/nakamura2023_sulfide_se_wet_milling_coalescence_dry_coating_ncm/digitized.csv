@@ -1,0 +1,1080 @@
+fig,series,x,x_unit,y,y_unit,method
+1,NCM,0.06,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.06198,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.06899,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.07699,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.085,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.09397,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.105,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.1159,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.1291,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.1431,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.159,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.176,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.1959,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.2169,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.2411,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.2669,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.2971,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.3289,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.365,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.4052,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.4498,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.4986,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.5542,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.6152,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.6819,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.7569,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.8391,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,0.9327,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.034,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.274,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.414,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.57,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.742,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,1.932,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,2.144,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,2.38,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,2.642,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,2.928,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,3.251,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,3.608,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,4.005,um,0.0679,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,4.446,um,0.1127,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,4.935,um,0.1698,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,5.478,um,0.1884,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,6.073,um,0.1789,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,6.741,um,0.1506,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,7.483,um,0.0865,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,8.306,um,0.0453,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,9.207,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,10.22,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,11.34,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,12.59,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,13.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,15.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,17.22,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,19.09,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,21.19,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,23.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,26.11,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,28.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,32.13,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,35.67,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,39.59,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,43.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,48.78,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,54.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,60.03,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,66.63,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,73.96,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,82.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,91.01,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,NCM,99.93,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+1,Org-LPS,0.06,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.06394,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.07858,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.09656,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.1187,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.146,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.1794,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.2205,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.2709,um,0.0014,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.3329,um,0.0021,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.4091,um,0.0026,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.5027,um,0.0033,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.6177,um,0.0026,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.759,um,0.0015,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,0.9327,um,0.0014,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,1.146,um,0.0018,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,1.408,um,0.0020,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,1.731,um,0.0028,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,2.127,um,0.0042,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,2.613,um,0.0061,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,3.211,um,0.0098,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,3.946,um,0.0139,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,4.856,um,0.0190,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,5.967,um,0.0262,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,7.332,um,0.0340,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,9.009,um,0.0394,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,11.07,um,0.0440,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,13.6,um,0.0461,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,16.72,um,0.0457,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,20.54,um,0.0433,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,25.24,um,0.0399,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,31.02,um,0.0355,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,38.12,um,0.0291,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,46.84,um,0.0217,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,57.63,um,0.0139,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,70.82,um,0.0056,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,87.03,um,0.0012,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+1,Org-LPS,99.93,um,0.0004,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+4,50 pass,0.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1072,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1187,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1316,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.146,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1619,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1793,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.1988,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.2205,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.2445,um,0.0007,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.2708,um,0.0025,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.3003,um,0.0068,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.333,um,0.0126,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.3688,um,0.0165,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.409,um,0.0205,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.4535,um,0.0209,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.5029,um,0.0167,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.5571,um,0.0146,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.6177,um,0.0140,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.685,um,0.0151,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.7596,um,0.0191,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.8414,um,0.0251,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,0.933,um,0.0274,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.035,um,0.0271,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.146,um,0.0271,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.271,um,0.0250,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.409,um,0.0257,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.563,um,0.0301,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.731,um,0.0363,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,1.919,um,0.0436,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,2.128,um,0.0525,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,2.36,um,0.0583,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,2.617,um,0.0639,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,2.899,um,0.0650,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,3.215,um,0.0621,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,3.565,um,0.0569,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,3.948,um,0.0487,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,4.378,um,0.0394,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,4.855,um,0.0318,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,5.384,um,0.0246,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,5.963,um,0.0192,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,6.613,um,0.0161,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,7.333,um,0.0126,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,8.132,um,0.0093,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,9.007,um,0.0064,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,9.988,um,0.0036,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,11.08,um,0.0014,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,12.27,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,13.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,15.09,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,16.73,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,18.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,50 pass,20,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1072,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1187,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1316,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.146,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1619,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1793,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.1988,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.2205,um,0.0004,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.2445,um,0.0019,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.2708,um,0.0057,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.3003,um,0.0144,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.333,um,0.0262,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.3688,um,0.0345,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.409,um,0.0436,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.4535,um,0.0454,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.5029,um,0.0391,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.5571,um,0.0349,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.6177,um,0.0313,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.685,um,0.0304,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.7596,um,0.0358,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.8414,um,0.0453,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,0.933,um,0.0510,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.035,um,0.0569,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.146,um,0.0587,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.271,um,0.0563,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.409,um,0.0537,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.563,um,0.0514,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.731,um,0.0485,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,1.919,um,0.0442,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,2.128,um,0.0388,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,2.36,um,0.0329,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,2.617,um,0.0247,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,2.899,um,0.0190,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,3.215,um,0.0144,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,3.565,um,0.0114,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,3.948,um,0.0110,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,4.378,um,0.0113,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,4.855,um,0.0094,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,5.384,um,0.0062,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,5.963,um,0.0044,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,6.613,um,0.0036,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,7.333,um,0.0024,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,8.132,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,9.007,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,9.988,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,11.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,12.27,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,13.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,15.09,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,16.73,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,18.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,150 pass,20,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1072,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1187,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1316,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.146,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1619,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1793,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.1988,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.2205,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.2445,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.2708,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.3003,um,0.0054,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.333,um,0.0123,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.3688,um,0.0183,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.409,um,0.0265,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.4535,um,0.0292,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.5029,um,0.0262,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.5571,um,0.0250,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.6177,um,0.0246,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.685,um,0.0265,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.7596,um,0.0330,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.8414,um,0.0429,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,0.933,um,0.0522,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.035,um,0.0631,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.146,um,0.0725,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.271,um,0.0832,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.409,um,0.0895,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.563,um,0.0921,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.731,um,0.0891,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,1.919,um,0.0762,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,2.128,um,0.0550,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,2.36,um,0.0374,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,2.617,um,0.0146,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,2.899,um,0.0028,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,3.215,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,3.565,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,3.948,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,4.378,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,4.855,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,5.384,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,5.963,um,0.0004,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,6.613,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,7.333,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,8.132,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,9.007,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,9.988,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,11.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,12.27,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,13.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,15.09,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,16.73,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,18.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+4,350 pass,20,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1072,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1187,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1315,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1459,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1617,um,0.0008,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1794,um,0.0011,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.1987,um,0.0014,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.2204,um,0.0016,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.2442,um,0.0020,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.2709,um,0.0022,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.3001,um,0.0024,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.333,um,0.0025,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.3689,um,0.0026,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.4092,um,0.0028,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.4533,um,0.0031,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.503,um,0.0034,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.5572,um,0.0038,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.6181,um,0.0043,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.6848,um,0.0048,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.7597,um,0.0054,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.8416,um,0.0060,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,0.9337,um,0.0068,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.034,um,0.0076,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.147,um,0.0086,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.271,um,0.0097,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.41,um,0.0111,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.562,um,0.0130,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.733,um,0.0152,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,1.92,um,0.0178,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,2.13,um,0.0206,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,2.36,um,0.0239,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,2.618,um,0.0278,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,2.901,um,0.0317,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,3.218,um,0.0360,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,3.565,um,0.0399,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,3.955,um,0.0434,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,4.381,um,0.0463,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,4.854,um,0.0482,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,5.385,um,0.0493,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,5.974,um,0.0489,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,6.618,um,0.0470,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,7.332,um,0.0446,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,8.134,um,0.0411,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,9.023,um,0.0375,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,9.996,um,0.0339,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,11.07,um,0.0304,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,12.29,um,0.0272,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,13.61,um,0.0243,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,15.1,um,0.0219,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,16.73,um,0.0199,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,18.56,um,0.0180,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,20.56,um,0.0166,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,22.81,um,0.0152,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,25.27,um,0.0136,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,28.03,um,0.0120,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,31.05,um,0.0104,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,34.45,um,0.0088,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,38.17,um,0.0072,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,42.34,um,0.0055,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,46.91,um,0.0040,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,52.04,um,0.0024,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,57.65,um,0.0012,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,63.96,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,70.85,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,78.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,87.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,96.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,10 min,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1072,um,0.0002,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1187,um,0.0004,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1315,um,0.0006,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1459,um,0.0009,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1617,um,0.0012,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1794,um,0.0015,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.1987,um,0.0019,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.2204,um,0.0022,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.2442,um,0.0024,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.2709,um,0.0026,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.3001,um,0.0029,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.333,um,0.0031,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.3689,um,0.0034,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.4092,um,0.0037,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.4533,um,0.0041,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.503,um,0.0046,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.5572,um,0.0052,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.6181,um,0.0060,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.6848,um,0.0069,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.7597,um,0.0079,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.8416,um,0.0090,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,0.9337,um,0.0102,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.034,um,0.0113,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.147,um,0.0128,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.271,um,0.0146,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.41,um,0.0166,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.562,um,0.0185,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.733,um,0.0206,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,1.92,um,0.0229,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,2.13,um,0.0255,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,2.36,um,0.0283,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,2.618,um,0.0317,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,2.901,um,0.0344,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,3.218,um,0.0368,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,3.565,um,0.0388,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,3.955,um,0.0404,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,4.381,um,0.0414,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,4.854,um,0.0416,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,5.385,um,0.0410,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,5.974,um,0.0397,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,6.618,um,0.0373,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,7.332,um,0.0350,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,8.134,um,0.0323,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,9.023,um,0.0297,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,9.996,um,0.0274,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,11.07,um,0.0254,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,12.29,um,0.0236,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,13.61,um,0.0220,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,15.1,um,0.0206,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,16.73,um,0.0196,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,18.56,um,0.0185,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,20.56,um,0.0176,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,22.81,um,0.0166,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,25.27,um,0.0152,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,28.03,um,0.0137,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,31.05,um,0.0121,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,34.45,um,0.0103,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,38.17,um,0.0085,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,42.34,um,0.0066,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,46.91,um,0.0048,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,52.04,um,0.0030,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,57.65,um,0.0015,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,63.96,um,0.0007,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,70.85,um,0.0002,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,78.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,87.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,96.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,20 min,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1072,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1187,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1315,um,0.0005,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1459,um,0.0008,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1617,um,0.0012,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1794,um,0.0015,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.1987,um,0.0020,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.2204,um,0.0024,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.2442,um,0.0028,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.2709,um,0.0032,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.3001,um,0.0036,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.333,um,0.0040,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.3689,um,0.0046,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.4092,um,0.0052,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.4533,um,0.0060,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.503,um,0.0069,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.5572,um,0.0078,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.6181,um,0.0088,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.6848,um,0.0099,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.7597,um,0.0111,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.8416,um,0.0123,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,0.9337,um,0.0137,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.034,um,0.0152,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.147,um,0.0167,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.271,um,0.0182,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.41,um,0.0199,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.562,um,0.0218,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.733,um,0.0238,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,1.92,um,0.0257,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,2.13,um,0.0276,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,2.36,um,0.0292,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,2.618,um,0.0307,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,2.901,um,0.0318,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,3.218,um,0.0326,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,3.565,um,0.0329,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,3.955,um,0.0327,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,4.381,um,0.0321,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,4.86,um,0.0312,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,5.385,um,0.0298,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,5.974,um,0.0282,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,6.618,um,0.0262,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,7.332,um,0.0244,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,8.134,um,0.0227,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,9.023,um,0.0213,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,9.996,um,0.0203,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,11.07,um,0.0196,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,12.29,um,0.0192,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,13.61,um,0.0190,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,15.1,um,0.0190,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,16.73,um,0.0192,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,18.56,um,0.0194,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,20.56,um,0.0198,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,22.81,um,0.0201,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,25.27,um,0.0203,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,28.03,um,0.0201,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,31.05,um,0.0193,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,34.45,um,0.0177,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,38.17,um,0.0160,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,42.34,um,0.0137,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,46.91,um,0.0114,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,52.04,um,0.0088,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,57.65,um,0.0063,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,63.96,um,0.0040,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,70.85,um,0.0020,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,78.6,um,0.0008,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,87.08,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,96.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,60 min,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1072,um,0.0003,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1187,um,0.0006,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1315,um,0.0010,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1459,um,0.0016,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1617,um,0.0022,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1794,um,0.0028,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.1987,um,0.0034,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.2204,um,0.0038,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.2442,um,0.0041,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.2709,um,0.0045,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.3001,um,0.0047,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.333,um,0.0051,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.3689,um,0.0055,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.4092,um,0.0061,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.4533,um,0.0070,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.503,um,0.0081,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.5572,um,0.0095,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.6181,um,0.0112,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.6848,um,0.0131,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.7597,um,0.0150,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.8416,um,0.0171,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,0.9337,um,0.0188,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.034,um,0.0204,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.147,um,0.0220,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.271,um,0.0234,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.41,um,0.0250,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.562,um,0.0267,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.733,um,0.0284,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,1.92,um,0.0297,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,2.13,um,0.0310,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,2.36,um,0.0315,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,2.618,um,0.0315,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,2.901,um,0.0313,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,3.218,um,0.0305,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,3.565,um,0.0298,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,3.955,um,0.0291,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,4.381,um,0.0284,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,4.86,um,0.0277,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,5.385,um,0.0271,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,5.974,um,0.0263,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,6.618,um,0.0253,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,7.332,um,0.0244,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,8.134,um,0.0233,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,9.023,um,0.0223,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,9.996,um,0.0214,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,11.07,um,0.0206,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,12.29,um,0.0199,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,13.61,um,0.0193,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,15.1,um,0.0188,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,16.73,um,0.0185,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,18.56,um,0.0181,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,20.56,um,0.0178,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,22.81,um,0.0173,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,25.27,um,0.0166,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,28.03,um,0.0156,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,31.05,um,0.0142,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,34.45,um,0.0123,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,38.17,um,0.0102,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,42.34,um,0.0076,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,46.91,um,0.0053,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,52.04,um,0.0032,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,57.65,um,0.0015,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,63.96,um,0.0006,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,70.85,um,0.0002,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,78.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,87.08,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,96.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+6,180 min,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.06002,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.0621,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.06904,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.07704,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.085,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.09413,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.105,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.1161,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.1291,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.1432,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.1592,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.1763,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.196,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.2171,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.2413,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.2673,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.2971,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.329,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.3651,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.4051,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.4504,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.4997,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.5545,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.6152,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.6826,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.7574,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.8404,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,0.9343,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.037,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.276,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.416,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.571,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.743,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,1.934,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,2.146,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,2.382,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,2.643,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,2.932,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,3.26,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,3.61,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,4.013,um,0.0679,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,4.453,um,0.1127,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,4.941,um,0.1698,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,5.482,um,0.1885,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,6.083,um,0.1789,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,6.749,um,0.1506,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,7.489,um,0.0865,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,8.31,um,0.0453,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,9.22,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,10.25,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,11.35,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,12.62,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,14,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,15.54,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,17.24,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,19.13,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,21.22,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,23.55,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,26.13,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,28.99,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,32.23,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,35.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,39.68,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,44.03,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,48.85,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,54.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,60.14,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,66.73,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,74.05,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,82.16,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,91.16,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,NCM,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,Org-LPS,0.06002,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.06401,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.07865,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.09666,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.1188,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.146,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.1794,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.2204,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.2708,um,0.0013,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.3328,um,0.0020,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.409,um,0.0025,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.5035,um,0.0032,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.6187,um,0.0025,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.7603,um,0.0014,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,0.9343,um,0.0013,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,1.148,um,0.0018,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,1.411,um,0.0020,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,1.734,um,0.0027,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,2.13,um,0.0042,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,2.618,um,0.0060,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,3.217,um,0.0098,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,3.953,um,0.0139,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,4.857,um,0.0190,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,5.969,um,0.0262,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,7.349,um,0.0341,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,9.03,um,0.0394,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,11.1,um,0.0440,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,13.64,um,0.0461,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,16.76,um,0.0457,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,20.59,um,0.0433,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,25.3,um,0.0399,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,31.09,um,0.0355,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,38.21,um,0.0292,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,46.95,um,0.0217,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,57.69,um,0.0139,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,70.9,um,0.0056,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,87.12,um,0.0011,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,Org-LPS,100,um,0.0004,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.06002,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.06401,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.07865,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.09666,um,0.0001,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.1188,um,0.0005,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.146,um,0.0015,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.1794,um,0.0028,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.2204,um,0.0038,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.2708,um,0.0044,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.3328,um,0.0051,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.409,um,0.0060,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.5035,um,0.0081,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.6187,um,0.0112,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.7603,um,0.0151,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,0.9343,um,0.0188,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,1.148,um,0.0220,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,1.411,um,0.0250,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,1.734,um,0.0284,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,2.13,um,0.0310,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,2.618,um,0.0315,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,3.217,um,0.0306,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,3.953,um,0.0291,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,4.857,um,0.0278,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,5.969,um,0.0264,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,7.349,um,0.0244,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,9.03,um,0.0223,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,11.1,um,0.0206,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,13.64,um,0.0193,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,16.76,um,0.0185,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,20.59,um,0.0178,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,25.3,um,0.0165,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,31.09,um,0.0142,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,38.21,um,0.0102,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,46.95,um,0.0053,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,57.69,um,0.0015,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,70.9,um,0.0002,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,87.12,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,MR-M-LPS,100,um,0.0000,fraction per plotted class (sum about 0.5: every second class plotted),PDF vector polyline vertex
+8a,WI-M-LPS,0.06002,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.06401,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.07102,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.07865,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.08728,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.09666,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.1072,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.1188,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.1318,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.146,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.1619,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.1794,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.199,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.2204,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.2445,um,0.0006,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.2708,um,0.0031,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.3005,um,0.0095,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.3328,um,0.0186,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.3693,um,0.0247,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.409,um,0.0311,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.4538,um,0.0325,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.5035,um,0.0275,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.5576,um,0.0252,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.6187,um,0.0247,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.6852,um,0.0268,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.7603,um,0.0337,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.842,um,0.0441,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,0.9343,um,0.0499,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.035,um,0.0537,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.148,um,0.0562,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.271,um,0.0557,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.411,um,0.0565,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.562,um,0.0606,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.734,um,0.0639,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,1.923,um,0.0631,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,2.13,um,0.0596,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,2.364,um,0.0525,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,2.618,um,0.0391,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,2.905,um,0.0293,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,3.217,um,0.0196,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,3.569,um,0.0123,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,3.953,um,0.0081,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,4.386,um,0.0056,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,4.857,um,0.0038,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,5.39,um,0.0032,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,5.969,um,0.0023,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,6.623,um,0.0015,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,7.349,um,0.0009,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,8.138,um,0.0004,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,9.03,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,10,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,11.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,12.29,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,13.64,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,15.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,16.76,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,18.56,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,20.59,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,22.8,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,25.3,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,28.02,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,31.09,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,34.43,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,38.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,42.31,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,46.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,57.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,64.01,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,70.9,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,78.66,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,87.12,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,96.66,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+8a,WI-M-LPS,100,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.035,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.275,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.414,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.57,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.741,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,1.933,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,2.144,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,2.38,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,2.642,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,2.931,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,3.254,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,3.61,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,4.007,um,0.0679,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,4.445,um,0.1127,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,4.935,um,0.1698,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,5.474,um,0.1885,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,6.077,um,0.1789,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,6.747,um,0.1506,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,7.484,um,0.0864,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,8.308,um,0.0453,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,9.216,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,10.23,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,11.35,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,12.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,13.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,15.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,17.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,19.11,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,21.2,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,23.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,26.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,28.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,32.17,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,35.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,39.62,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,43.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,48.79,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,Pristine NCM,49.99,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.035,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.275,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.414,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.57,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.741,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,1.933,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,2.144,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,2.38,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,2.642,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,2.931,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,3.254,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,3.61,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,4.007,um,0.0928,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,4.445,um,0.1534,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,4.935,um,0.2408,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,5.474,um,0.2437,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,6.077,um,0.1649,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,6.747,um,0.1043,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,7.484,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,8.308,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,9.216,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,10.23,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,11.35,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,12.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,13.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,15.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,17.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,19.11,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,21.2,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,23.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,26.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,28.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,32.17,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,35.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,39.62,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,43.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,48.79,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from Org-LPS,49.99,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.035,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.275,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.414,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.57,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.741,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,1.933,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,2.144,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,2.38,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,2.642,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,2.931,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,3.254,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,3.61,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,4.007,um,0.0695,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,4.445,um,0.1128,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,4.935,um,0.1644,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,5.474,um,0.1827,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,6.077,um,0.1770,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,6.747,um,0.1513,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,7.484,um,0.0917,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,8.308,um,0.0507,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,9.216,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,10.23,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,11.35,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,12.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,13.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,15.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,17.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,19.11,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,21.2,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,23.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,26.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,28.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,32.17,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,35.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,39.62,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,43.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,48.79,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from WI-M-LPS,49.99,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.035,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.148,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.275,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.414,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.57,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.741,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,1.933,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,2.144,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,2.38,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,2.642,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,2.931,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,3.254,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,3.61,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,4.007,um,0.0619,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,4.445,um,0.1052,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,4.935,um,0.1621,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,5.474,um,0.1834,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,6.077,um,0.1814,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,6.747,um,0.1568,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,7.484,um,0.0958,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,8.308,um,0.0535,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,9.216,um,0.0001,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,10.23,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,11.35,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,12.6,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,13.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,15.52,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,17.21,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,19.11,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,21.2,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,23.53,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,26.1,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,28.98,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,32.17,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,35.69,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,39.62,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,43.95,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,48.79,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+10,NCM washed from MR-M-LPS,49.99,um,0.0000,fraction per plotted class (sum about 1),PDF vector polyline vertex
+11,Org-LPS,1,cycle,21.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,2,cycle,20.8,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,3,cycle,20.0,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,4,cycle,19.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,5,cycle,8.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,6,cycle,8.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,7,cycle,8.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,8,cycle,8.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,9,cycle,3.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,10,cycle,3.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,11,cycle,3.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,12,cycle,3.5,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,13,cycle,2.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,14,cycle,2.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,15,cycle,2.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,16,cycle,2.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,17,cycle,1.0,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,18,cycle,1.1,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,19,cycle,1.0,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,20,cycle,1.1,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,21,cycle,0.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,22,cycle,0.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,23,cycle,0.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,24,cycle,0.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,25,cycle,8.7,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,26,cycle,7.7,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,27,cycle,7.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,28,cycle,7.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,29,cycle,7.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,30,cycle,7.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,31,cycle,7.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,32,cycle,7.1,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,33,cycle,7.0,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,34,cycle,6.9,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,35,cycle,6.8,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,36,cycle,6.8,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,37,cycle,6.7,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,38,cycle,6.7,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,39,cycle,6.7,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,40,cycle,6.6,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,41,cycle,6.5,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,42,cycle,6.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,43,cycle,6.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,44,cycle,6.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,45,cycle,6.4,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,46,cycle,6.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,47,cycle,6.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,48,cycle,6.3,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,49,cycle,6.2,mAh/g-NCM,PDF vector marker centre
+11,Org-LPS,50,cycle,6.1,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,1,cycle,113.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,2,cycle,111.1,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,3,cycle,108.3,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,4,cycle,105.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,5,cycle,59.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,6,cycle,62.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,7,cycle,62.1,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,8,cycle,61.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,9,cycle,37.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,10,cycle,37.3,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,11,cycle,37.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,12,cycle,36.9,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,13,cycle,29.8,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,14,cycle,29.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,15,cycle,29.3,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,16,cycle,29.0,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,17,cycle,14.8,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,18,cycle,13.9,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,19,cycle,13.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,20,cycle,13.0,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,21,cycle,2.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,22,cycle,2.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,23,cycle,2.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,24,cycle,2.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,25,cycle,65.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,26,cycle,59.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,27,cycle,58.3,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,28,cycle,57.8,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,29,cycle,57.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,30,cycle,56.9,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,31,cycle,56.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,32,cycle,56.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,33,cycle,56.0,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,34,cycle,55.7,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,35,cycle,55.5,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,36,cycle,55.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,37,cycle,54.9,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,38,cycle,54.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,39,cycle,54.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,40,cycle,54.3,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,41,cycle,54.0,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,42,cycle,53.7,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,43,cycle,53.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,44,cycle,53.2,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,45,cycle,52.9,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,46,cycle,52.8,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,47,cycle,52.6,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,48,cycle,52.4,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,49,cycle,52.1,mAh/g-NCM,PDF vector marker centre
+11,WI-M-LPS,50,cycle,52.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,1,cycle,133.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,2,cycle,133.2,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,3,cycle,132.9,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,4,cycle,132.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,5,cycle,102.2,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,6,cycle,102.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,7,cycle,102.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,8,cycle,101.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,9,cycle,66.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,10,cycle,66.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,11,cycle,65.7,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,12,cycle,65.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,13,cycle,54.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,14,cycle,53.9,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,15,cycle,53.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,16,cycle,53.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,17,cycle,25.9,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,18,cycle,25.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,19,cycle,24.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,20,cycle,24.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,21,cycle,5.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,22,cycle,5.2,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,23,cycle,5.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,24,cycle,4.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,25,cycle,101.5,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,26,cycle,97.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,27,cycle,96.7,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,28,cycle,96.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,29,cycle,96.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,30,cycle,95.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,31,cycle,95.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,32,cycle,95.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,33,cycle,94.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,34,cycle,94.2,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,35,cycle,93.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,36,cycle,93.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,37,cycle,92.9,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,38,cycle,92.7,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,39,cycle,92.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,40,cycle,91.9,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,41,cycle,91.6,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,42,cycle,91.1,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,43,cycle,90.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,44,cycle,90.3,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,45,cycle,89.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,46,cycle,89.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,47,cycle,89.0,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,48,cycle,88.4,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,49,cycle,87.8,mAh/g-NCM,PDF vector marker centre
+11,MR-M-LPS,50,cycle,87.3,mAh/g-NCM,PDF vector marker centre
