@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 519편 · 생성 2026-12-27
+> digest 520편 · 생성 2026-12-27
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -467,7 +467,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (98편)
+## 기타 (99편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -545,6 +545,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage` | NMC622 + 비정질 Li₃PS₄ (70 : 30 wt) 복합 양극을 상온에서 255 MPa 로 누르고 꺼내어 센 값: 유지 10 분 → 15 시간에 기공 20.2 → 16.7 %, NMC 피복 25 → 76 %, NMC 부피로 나눈 겉넓이 1.72 → 1.80 µm⁻¹ (깨짐은 거의 그대로) — 오래 누른 쪽이 낫다는 | experiment - composite cathode powder compaction / densifica | 2026-12-27 | 🖼 44 |
 | `pinson1998_coordination_number_binary_sphere_mixtures` | 강철구 이원 충전층의 전체 평균 배위수는 6.29 부근에 머물지만 큰 구 한 개가 만나는 작은 구의 수는 수십까지 늘어난다 — 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. (J. Phys. D: Appl. Phys. 1998) | 실험 · 3D 강철구 중력 충전 · 액교 흔적으로 실접촉을 구별해 크기쌍별 계수 | 2026-11-29 | 🖼 10 |
 | `planden2025_pybop_battery_model_parameterisation_design_optimisation` | PyBOP — PyBaMM 전지 모델의 매개변수 추정 (결정론 최적화 12 종 · 베이즈 표본추출 17 종) · 설계 최적화 파이썬 패키지 (Simulator · Cost · Problem · Optimiser/Sampler 네 부품) — 합성 자료 SPM 두 매개변수 (음극 입자 확산계수 · 접점 저항) 되찾기 · EI | tool (continuum battery-model software · Python parameter id | 2026-12-21 | 🖼 34 |
+| `randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode` | 섬유 모양 탄소는 첫 사이클의 활물질 이용률을 올린다 — VGCF 2.9 wt% 로 첫 방전 121 → 150 mAh/g (NCM622 + β-Li₃PS₄ · 0.1 C) · 계산도 같은 방향 · 대신 맨 VGCF 는 50 사이클 뒤 29 % 만 남고, 같은 VGCF 에 알루미나 2–3 nm 를 입히면 52 % 다 (전지 | experiment + microstructure simulation: carbon additive morp | 2026-12-28 | 🖼 49 |
 | `raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox` | BattMo — MATLAB 유한체적 DFN 바탕 전지 셀 모델 도구 (P2D · P3D · 3D 코인 · 파우치 · 젤리롤 형상 라이브러리 · 전기화학-열 완전 결합 · 자동미분 + 수반 (adjoint) 기울기로 보정 · 설계 최적화 · 계산 그래프 모델 구조 · JSON + BattINFO 입력) — 소프트웨어 소개 | tool (continuum cell-model software · MATLAB finite-volume D | 2026-12-21 | 🖼 19 |
 | `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` | Evaluation of elastic modulus of Li₂S–P₂S₅ glassy solid electrolyte by ultrasonic sound velocity measurement and compression test — Sakuda, Hayashi, Takigawa, Higashi, Tatsumisago  | exp · powder compaction 펠릿 (가루 상온 · 열간 일축 가압) · 초음파 음속 (종파 · | 2026-12-18 | 🖼 19 |
 | `sakuda2013_sulfide_mechanical_property` | 황화물 SE의 "유리한 기계적 물성" — 상온 가압소결·Young's modulus·이온전도도 — Sakuda (Sci. Rep. 2013) | DEM | 2026-07-28 | 🖼 9 |
