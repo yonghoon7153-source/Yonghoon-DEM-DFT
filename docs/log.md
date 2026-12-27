@@ -422,3 +422,10 @@ append-only. 형식: `## [YYYY-MM-DD] action | subject` — 커밋 제목 `actio
 학습 사본 변경분을 암호화된 카드 피드에 반영했다. 개인 원문과 연결 키는 저장소에 넣지 않았다.
 
 검증: 암호문 envelope 구조, 지정 경로, nihon check. Revision: `77aeca2c543a32be6b136a84384186374dfe067cbb958752e491ff3cf1aa4ebd`.
+
+
+## [2026-12-27] chore | 개인 단어장 암호화 사본 갱신
+
+학습 사본 변경분을 암호화된 카드 피드에 반영했다. 개인 원문과 연결 키는 저장소에 넣지 않았다.
+
+검증: 암호문 envelope 구조, 지정 경로, nihon check. Revision: `22bcff44fb3b450897b76a69845a97db849e3e6f20eab36bbb5312cb85e5ad8c`.
