@@ -1,9 +1,9 @@
 ---
 title: b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)
 date: 2026-12-01
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [b2o3, bo-placement, gabia, tmux-chain, relax2, stage12, band-gap, dos, results-before]
-status: ⏩ 원본 올라옴 (2026-12-28 · 38ca12e8c) · 2 번 후보 이완 판정 = 카드 개정 6 의 (a) · 전자구조는 고친 판독기로 한 번 더 읽는다 — (h) 한 줄을 사용자가 gabia 에 붙인다
+status: ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개정 6 의 (a) · 전자구조 판독도 올라와 읽었다 (런로그 `12단계_띠틈_DOS_판독_2026_12_28`) · 이 문서의 줄은 이제 붙이지 않는다
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -20,7 +20,7 @@ evidenceScope: multi-source-primary
 이 문서를 쓸 때 2 번 후보 이완 · 12 단계 결과는 **0 건**이다. 드라이버 · 블록에는 에너지 · 압력 · 띠틈을 읽어 찍는 경로가 없다
 (대조 잡은 이미 본 9 단계 판정을 다시 내서 **같은지만** 본다 · 값은 안 찍는다).
 
-> ⏩ **2026-12-28**: 원본이 다 올라왔다. 남은 것은 맨 아래 **(h) 한 줄**뿐이다 (gabia · 전자구조를 고친 판독기로 읽어 올린다). 아래 (a)–(g) 는 기록이다.
+> ✅ **2026-12-28**: 원본과 전자구조 판독이 다 올라왔다 ((h) 는 12-28 01:53 에 끝났다). 아래 (a)–(h) 는 기록이다. 값 · 허용 문장은 런로그 `db/properties/b2o3_bo_placement_stage1_runlog_2026_11_09.json` 의 `12단계_띠틈_DOS_판독_2026_12_28 (개정 7 · 원자료 회수)` 에, 그림은 `docs/figures/standard_dos/b2o3_bo_placement_dos_pdos.png` 에 있다.
 
 ## 0. 지금 붙여넣는 것 · 나중에 오는 것
 
