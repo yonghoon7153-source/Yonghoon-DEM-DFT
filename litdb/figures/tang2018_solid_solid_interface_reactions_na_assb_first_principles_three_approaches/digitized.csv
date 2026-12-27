@@ -1,0 +1,626 @@
+# Tang 2018 (Chem. Mater. 30, 163) 판독 자료 · 2026-12-28
+# Fig4 · Fig5 · FigS2 = 박힌 원본 래스터 (또는 벡터 칸) 의 색을 같은 색 눈금에 맞춘 값. 눈금 끝: 반응 에너지 -0.70 .. 0.00 eV · 부피 변화 -34.0 .. +10.8 %. 오차 +-0.01 eV · +-0.5 %. 순백 (255) 은 0 으로 적음. 원자당인지는 축에 없음 (식 3 의 N 으로 읽음)
+# RDF = 열지도의 휘도를 판마다 (L-Lmin)/(Lmax-Lmin) 로 맞춘 상대 밝기 (원문에 g(r) 색 눈금 숫자 없음 · 다른 판끼리 견주지 않는다 · 직선이라는 보장 없음)
+figure,row,column,quantity,window,value,note
+Fig4L,NaCrO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.006,
+Fig4R,NaCrO2,Na3Zr2Si2PO12,volume_change_pct,,-3.1,
+Fig4L,NaCrO2,Na3PS4,reaction_energy_eV,,-0.174,
+Fig4R,NaCrO2,Na3PS4,volume_change_pct,,-1.6,
+Fig4L,NaCrO2,Na3AsS4,reaction_energy_eV,,-0.011,
+Fig4R,NaCrO2,Na3AsS4,volume_change_pct,,0.1,
+Fig4L,NaCrO2,Na3SbS4,reaction_energy_eV,,-0.011,
+Fig4R,NaCrO2,Na3SbS4,volume_change_pct,,-0.7,
+Fig4L,NaCrO2,Na3PSe4,reaction_energy_eV,,-0.168,
+Fig4R,NaCrO2,Na3PSe4,volume_change_pct,,-2.1,
+Fig4L,NaMnO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.015,
+Fig4R,NaMnO2,Na3Zr2Si2PO12,volume_change_pct,,-2.4,
+Fig4L,NaMnO2,Na3PS4,reaction_energy_eV,,-0.203,
+Fig4R,NaMnO2,Na3PS4,volume_change_pct,,9.8,
+Fig4L,NaMnO2,Na3AsS4,reaction_energy_eV,,-0.050,
+Fig4R,NaMnO2,Na3AsS4,volume_change_pct,,9.5,
+Fig4L,NaMnO2,Na3SbS4,reaction_energy_eV,,-0.050,
+Fig4R,NaMnO2,Na3SbS4,volume_change_pct,,3.2,
+Fig4L,NaMnO2,Na3PSe4,reaction_energy_eV,,-0.210,
+Fig4R,NaMnO2,Na3PSe4,volume_change_pct,,5.2,
+Fig4L,NaFeO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.017,
+Fig4R,NaFeO2,Na3Zr2Si2PO12,volume_change_pct,,-1.2,
+Fig4L,NaFeO2,Na3PS4,reaction_energy_eV,,-0.224,
+Fig4R,NaFeO2,Na3PS4,volume_change_pct,,-2.1,
+Fig4L,NaFeO2,Na3AsS4,reaction_energy_eV,,-0.048,
+Fig4R,NaFeO2,Na3AsS4,volume_change_pct,,-4.3,
+Fig4L,NaFeO2,Na3SbS4,reaction_energy_eV,,-0.034,
+Fig4R,NaFeO2,Na3SbS4,volume_change_pct,,-2.4,
+Fig4L,NaFeO2,Na3PSe4,reaction_energy_eV,,-0.226,
+Fig4R,NaFeO2,Na3PSe4,volume_change_pct,,-2.6,
+Fig4L,NaCoO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.027,
+Fig4R,NaCoO2,Na3Zr2Si2PO12,volume_change_pct,,3.2,
+Fig4L,NaCoO2,Na3PS4,reaction_energy_eV,,-0.373,
+Fig4R,NaCoO2,Na3PS4,volume_change_pct,,3.9,
+Fig4L,NaCoO2,Na3AsS4,reaction_energy_eV,,-0.226,
+Fig4R,NaCoO2,Na3AsS4,volume_change_pct,,4.7,
+Fig4L,NaCoO2,Na3SbS4,reaction_energy_eV,,-0.207,
+Fig4R,NaCoO2,Na3SbS4,volume_change_pct,,-5.1,
+Fig4L,NaCoO2,Na3PSe4,reaction_energy_eV,,-0.386,
+Fig4R,NaCoO2,Na3PSe4,volume_change_pct,,-0.4,
+Fig4L,NaNiO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.029,
+Fig4R,NaNiO2,Na3Zr2Si2PO12,volume_change_pct,,1.5,
+Fig4L,NaNiO2,Na3PS4,reaction_energy_eV,,-0.584,
+Fig4R,NaNiO2,Na3PS4,volume_change_pct,,3.0,
+Fig4L,NaNiO2,Na3AsS4,reaction_energy_eV,,-0.490,
+Fig4R,NaNiO2,Na3AsS4,volume_change_pct,,9.3,
+Fig4L,NaNiO2,Na3SbS4,reaction_energy_eV,,-0.482,
+Fig4R,NaNiO2,Na3SbS4,volume_change_pct,,3.2,
+Fig4L,NaNiO2,Na3PSe4,reaction_energy_eV,,-0.574,
+Fig4R,NaNiO2,Na3PSe4,volume_change_pct,,-1.3,
+Fig4L,NaFePO4,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+Fig4R,NaFePO4,Na3Zr2Si2PO12,volume_change_pct,,0.1,
+Fig4L,NaFePO4,Na3PS4,reaction_energy_eV,,-0.058,
+Fig4R,NaFePO4,Na3PS4,volume_change_pct,,-11.4,
+Fig4L,NaFePO4,Na3AsS4,reaction_energy_eV,,-0.054,
+Fig4R,NaFePO4,Na3AsS4,volume_change_pct,,-5.5,
+Fig4L,NaFePO4,Na3SbS4,reaction_energy_eV,,-0.073,
+Fig4R,NaFePO4,Na3SbS4,volume_change_pct,,-8.5,
+Fig4L,NaFePO4,Na3PSe4,reaction_energy_eV,,-0.065,
+Fig4R,NaFePO4,Na3PSe4,volume_change_pct,,-12.1,
+Fig4L,Na2FePO4F,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+Fig4R,Na2FePO4F,Na3Zr2Si2PO12,volume_change_pct,,0.1,
+Fig4L,Na2FePO4F,Na3PS4,reaction_energy_eV,,-0.046,
+Fig4R,Na2FePO4F,Na3PS4,volume_change_pct,,-11.1,
+Fig4L,Na2FePO4F,Na3AsS4,reaction_energy_eV,,-0.042,
+Fig4R,Na2FePO4F,Na3AsS4,volume_change_pct,,-6.0,
+Fig4L,Na2FePO4F,Na3SbS4,reaction_energy_eV,,-0.058,
+Fig4R,Na2FePO4F,Na3SbS4,volume_change_pct,,-8.7,
+Fig4L,Na2FePO4F,Na3PSe4,reaction_energy_eV,,-0.048,
+Fig4R,Na2FePO4F,Na3PSe4,volume_change_pct,,-11.9,
+Fig4L,Na3V2(PO4)3,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+Fig4R,Na3V2(PO4)3,Na3Zr2Si2PO12,volume_change_pct,,-9.9,
+Fig4L,Na3V2(PO4)3,Na3PS4,reaction_energy_eV,,-0.050,
+Fig4R,Na3V2(PO4)3,Na3PS4,volume_change_pct,,-0.7,
+Fig4L,Na3V2(PO4)3,Na3AsS4,reaction_energy_eV,,-0.036,
+Fig4R,Na3V2(PO4)3,Na3AsS4,volume_change_pct,,0.5,
+Fig4L,Na3V2(PO4)3,Na3SbS4,reaction_energy_eV,,-0.056,
+Fig4R,Na3V2(PO4)3,Na3SbS4,volume_change_pct,,0.3,
+Fig4L,Na3V2(PO4)3,Na3PSe4,reaction_energy_eV,,-0.048,
+Fig4R,Na3V2(PO4)3,Na3PSe4,volume_change_pct,,-2.6,
+Fig4L,Na3V2(PO4)2F3,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+Fig4R,Na3V2(PO4)2F3,Na3Zr2Si2PO12,volume_change_pct,,-11.4,
+Fig4L,Na3V2(PO4)2F3,Na3PS4,reaction_energy_eV,,-0.034,
+Fig4R,Na3V2(PO4)2F3,Na3PS4,volume_change_pct,,-1.8,
+Fig4L,Na3V2(PO4)2F3,Na3AsS4,reaction_energy_eV,,-0.042,
+Fig4R,Na3V2(PO4)2F3,Na3AsS4,volume_change_pct,,-1.6,
+Fig4L,Na3V2(PO4)2F3,Na3SbS4,reaction_energy_eV,,-0.061,
+Fig4R,Na3V2(PO4)2F3,Na3SbS4,volume_change_pct,,-1.3,
+Fig4L,Na3V2(PO4)2F3,Na3PSe4,reaction_energy_eV,,-0.034,
+Fig4R,Na3V2(PO4)2F3,Na3PSe4,volume_change_pct,,-0.2,
+Fig4L,Na2Fe2(SO4)3,Na3Zr2Si2PO12,reaction_energy_eV,,-0.034,
+Fig4R,Na2Fe2(SO4)3,Na3Zr2Si2PO12,volume_change_pct,,-9.2,
+Fig4L,Na2Fe2(SO4)3,Na3PS4,reaction_energy_eV,,-0.153,
+Fig4R,Na2Fe2(SO4)3,Na3PS4,volume_change_pct,,-7.7,
+Fig4L,Na2Fe2(SO4)3,Na3AsS4,reaction_energy_eV,,-0.107,
+Fig4R,Na2Fe2(SO4)3,Na3AsS4,volume_change_pct,,-9.9,
+Fig4L,Na2Fe2(SO4)3,Na3SbS4,reaction_energy_eV,,-0.119,
+Fig4R,Na2Fe2(SO4)3,Na3SbS4,volume_change_pct,,-11.4,
+Fig4L,Na2Fe2(SO4)3,Na3PSe4,reaction_energy_eV,,-0.287,
+Fig4R,Na2Fe2(SO4)3,Na3PSe4,volume_change_pct,,1.0,
+Fig4L,NaTiS2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.017,
+Fig4R,NaTiS2,Na3Zr2Si2PO12,volume_change_pct,,10.8,눈금 끝 (더 클 수 있음)
+Fig4L,NaTiS2,Na3PS4,reaction_energy_eV,,0.000,
+Fig4R,NaTiS2,Na3PS4,volume_change_pct,,0.1,
+Fig4L,NaTiS2,Na3AsS4,reaction_energy_eV,,-0.019,
+Fig4R,NaTiS2,Na3AsS4,volume_change_pct,,6.1,
+Fig4L,NaTiS2,Na3SbS4,reaction_energy_eV,,-0.017,
+Fig4R,NaTiS2,Na3SbS4,volume_change_pct,,6.1,
+Fig4L,NaTiS2,Na3PSe4,reaction_energy_eV,,-0.017,
+Fig4R,NaTiS2,Na3PSe4,volume_change_pct,,8.8,
+Fig4L,Na,Na3Zr2Si2PO12,reaction_energy_eV,,-0.191,
+Fig4R,Na,Na3Zr2Si2PO12,volume_change_pct,,-34.0,눈금 끝 (더 클 수 있음)
+Fig4L,Na,Na3PS4,reaction_energy_eV,,-0.473,
+Fig4R,Na,Na3PS4,volume_change_pct,,-17.7,
+Fig4L,Na,Na3AsS4,reaction_energy_eV,,-0.539,
+Fig4R,Na,Na3AsS4,volume_change_pct,,-15.5,
+Fig4L,Na,Na3SbS4,reaction_energy_eV,,-0.536,
+Fig4R,Na,Na3SbS4,volume_change_pct,,-17.2,
+Fig4L,Na,Na3PSe4,reaction_energy_eV,,-0.547,
+Fig4R,Na,Na3PSe4,volume_change_pct,,-13.6,
+Fig4L,Na2Ti3O7,Na3Zr2Si2PO12,reaction_energy_eV,,-0.008,
+Fig4R,Na2Ti3O7,Na3Zr2Si2PO12,volume_change_pct,,-8.2,
+Fig4L,Na2Ti3O7,Na3PS4,reaction_energy_eV,,-0.050,
+Fig4R,Na2Ti3O7,Na3PS4,volume_change_pct,,7.8,
+Fig4L,Na2Ti3O7,Na3AsS4,reaction_energy_eV,,0.000,
+Fig4R,Na2Ti3O7,Na3AsS4,volume_change_pct,,0.1,
+Fig4L,Na2Ti3O7,Na3SbS4,reaction_energy_eV,,0.000,
+Fig4R,Na2Ti3O7,Na3SbS4,volume_change_pct,,0.1,
+Fig4L,Na2Ti3O7,Na3PSe4,reaction_energy_eV,,-0.046,
+Fig4R,Na2Ti3O7,Na3PSe4,volume_change_pct,,6.1,
+Fig5,Na3Zr2Si2PO12,ZnO,reaction_energy_eV,,-0.004,
+Fig5,Na3Zr2Si2PO12,CdO,reaction_energy_eV,,-0.017,
+Fig5,Na3Zr2Si2PO12,Al2O3,reaction_energy_eV,,-0.017,
+Fig5,Na3Zr2Si2PO12,Sc2O3,reaction_energy_eV,,-0.008,
+Fig5,Na3Zr2Si2PO12,Y2O3,reaction_energy_eV,,-0.038,
+Fig5,Na3Zr2Si2PO12,La2O3,reaction_energy_eV,,-0.073,
+Fig5,Na3Zr2Si2PO12,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3Zr2Si2PO12,TiO2,reaction_energy_eV,,-0.004,
+Fig5,Na3Zr2Si2PO12,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na3Zr2Si2PO12,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na3Zr2Si2PO12,Nb2O5,reaction_energy_eV,,-0.017,
+Fig5,Na3Zr2Si2PO12,Ta2O5,reaction_energy_eV,,-0.031,
+Fig5,Na3PS4,ZnO,reaction_energy_eV,,-0.337,
+Fig5,Na3PS4,CdO,reaction_energy_eV,,-0.461,
+Fig5,Na3PS4,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3PS4,Sc2O3,reaction_energy_eV,,-0.067,
+Fig5,Na3PS4,Y2O3,reaction_energy_eV,,-0.136,
+Fig5,Na3PS4,La2O3,reaction_energy_eV,,-0.186,
+Fig5,Na3PS4,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3PS4,TiO2,reaction_energy_eV,,-0.017,
+Fig5,Na3PS4,ZrO2,reaction_energy_eV,,-0.011,
+Fig5,Na3PS4,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na3PS4,Nb2O5,reaction_energy_eV,,-0.065,
+Fig5,Na3PS4,Ta2O5,reaction_energy_eV,,-0.015,
+Fig5,Na3AsS4,ZnO,reaction_energy_eV,,-0.161,
+Fig5,Na3AsS4,CdO,reaction_energy_eV,,-0.285,
+Fig5,Na3AsS4,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,Y2O3,reaction_energy_eV,,-0.008,
+Fig5,Na3AsS4,La2O3,reaction_energy_eV,,-0.077,
+Fig5,Na3AsS4,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na3AsS4,Nb2O5,reaction_energy_eV,,-0.004,
+Fig5,Na3AsS4,Ta2O5,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,ZnO,reaction_energy_eV,,-0.136,
+Fig5,Na3SbS4,CdO,reaction_energy_eV,,-0.260,
+Fig5,Na3SbS4,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,Y2O3,reaction_energy_eV,,-0.011,
+Fig5,Na3SbS4,La2O3,reaction_energy_eV,,-0.058,
+Fig5,Na3SbS4,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na3SbS4,Nb2O5,reaction_energy_eV,,-0.015,
+Fig5,Na3SbS4,Ta2O5,reaction_energy_eV,,0.000,
+Fig5,Na3PSe4,ZnO,reaction_energy_eV,,-0.356,
+Fig5,Na3PSe4,CdO,reaction_energy_eV,,-0.523,
+Fig5,Na3PSe4,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3PSe4,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na3PSe4,Y2O3,reaction_energy_eV,,-0.138,
+Fig5,Na3PSe4,La2O3,reaction_energy_eV,,-0.207,
+Fig5,Na3PSe4,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3PSe4,TiO2,reaction_energy_eV,,-0.017,
+Fig5,Na3PSe4,ZrO2,reaction_energy_eV,,-0.034,
+Fig5,Na3PSe4,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na3PSe4,Nb2O5,reaction_energy_eV,,-0.103,
+Fig5,Na3PSe4,Ta2O5,reaction_energy_eV,,-0.027,
+Fig5,NaCrO2,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,CdO,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,Al2O3,reaction_energy_eV,,-0.004,
+Fig5,NaCrO2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,Y2O3,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,La2O3,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,SiO2,reaction_energy_eV,,-0.031,
+Fig5,NaCrO2,TiO2,reaction_energy_eV,,-0.011,
+Fig5,NaCrO2,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaCrO2,Nb2O5,reaction_energy_eV,,-0.056,
+Fig5,NaCrO2,Ta2O5,reaction_energy_eV,,-0.077,
+Fig5,NaMnO2,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,CdO,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,Al2O3,reaction_energy_eV,,-0.019,
+Fig5,NaMnO2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,Y2O3,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,La2O3,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,SiO2,reaction_energy_eV,,-0.034,
+Fig5,NaMnO2,TiO2,reaction_energy_eV,,-0.019,
+Fig5,NaMnO2,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaMnO2,Nb2O5,reaction_energy_eV,,-0.067,
+Fig5,NaMnO2,Ta2O5,reaction_energy_eV,,-0.088,
+Fig5,NaFeO2,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,CdO,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,Al2O3,reaction_energy_eV,,-0.027,
+Fig5,NaFeO2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,Y2O3,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,La2O3,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,SiO2,reaction_energy_eV,,-0.050,
+Fig5,NaFeO2,TiO2,reaction_energy_eV,,-0.027,
+Fig5,NaFeO2,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaFeO2,Nb2O5,reaction_energy_eV,,-0.073,
+Fig5,NaFeO2,Ta2O5,reaction_energy_eV,,-0.092,
+Fig5,NaCoO2,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,CdO,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,Al2O3,reaction_energy_eV,,-0.036,
+Fig5,NaCoO2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,Y2O3,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,La2O3,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,SiO2,reaction_energy_eV,,-0.048,
+Fig5,NaCoO2,TiO2,reaction_energy_eV,,-0.038,
+Fig5,NaCoO2,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaCoO2,Nb2O5,reaction_energy_eV,,-0.078,
+Fig5,NaCoO2,Ta2O5,reaction_energy_eV,,-0.096,
+Fig5,NaNiO2,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,CdO,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,Al2O3,reaction_energy_eV,,-0.038,
+Fig5,NaNiO2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,Y2O3,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,La2O3,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,SiO2,reaction_energy_eV,,-0.048,
+Fig5,NaNiO2,TiO2,reaction_energy_eV,,-0.038,
+Fig5,NaNiO2,ZrO2,reaction_energy_eV,,-0.006,
+Fig5,NaNiO2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaNiO2,Nb2O5,reaction_energy_eV,,-0.084,
+Fig5,NaNiO2,Ta2O5,reaction_energy_eV,,-0.103,
+Fig5,NaFePO4,ZnO,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,CdO,reaction_energy_eV,,-0.017,
+Fig5,NaFePO4,Al2O3,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,Y2O3,reaction_energy_eV,,-0.008,
+Fig5,NaFePO4,La2O3,reaction_energy_eV,,-0.046,
+Fig5,NaFePO4,SiO2,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,TiO2,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaFePO4,Nb2O5,reaction_energy_eV,,-0.006,
+Fig5,NaFePO4,Ta2O5,reaction_energy_eV,,-0.023,
+Fig5,Na2FePO4F,ZnO,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,CdO,reaction_energy_eV,,-0.008,
+Fig5,Na2FePO4F,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,Y2O3,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,La2O3,reaction_energy_eV,,-0.036,
+Fig5,Na2FePO4F,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na2FePO4F,Nb2O5,reaction_energy_eV,,-0.006,
+Fig5,Na2FePO4F,Ta2O5,reaction_energy_eV,,-0.023,
+Fig5,Na3V2(PO4)3,ZnO,reaction_energy_eV,,-0.034,
+Fig5,Na3V2(PO4)3,CdO,reaction_energy_eV,,-0.050,
+Fig5,Na3V2(PO4)3,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)3,Sc2O3,reaction_energy_eV,,-0.031,
+Fig5,Na3V2(PO4)3,Y2O3,reaction_energy_eV,,-0.050,
+Fig5,Na3V2(PO4)3,La2O3,reaction_energy_eV,,-0.092,
+Fig5,Na3V2(PO4)3,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)3,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)3,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)3,HfO2,reaction_energy_eV,,-0.006,
+Fig5,Na3V2(PO4)3,Nb2O5,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)3,Ta2O5,reaction_energy_eV,,-0.027,
+Fig5,Na3V2(PO4)2F3,ZnO,reaction_energy_eV,,-0.011,
+Fig5,Na3V2(PO4)2F3,CdO,reaction_energy_eV,,-0.034,
+Fig5,Na3V2(PO4)2F3,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)2F3,Sc2O3,reaction_energy_eV,,-0.019,
+Fig5,Na3V2(PO4)2F3,Y2O3,reaction_energy_eV,,-0.061,
+Fig5,Na3V2(PO4)2F3,La2O3,reaction_energy_eV,,-0.103,
+Fig5,Na3V2(PO4)2F3,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)2F3,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)2F3,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)2F3,HfO2,reaction_energy_eV,,-0.004,
+Fig5,Na3V2(PO4)2F3,Nb2O5,reaction_energy_eV,,0.000,
+Fig5,Na3V2(PO4)2F3,Ta2O5,reaction_energy_eV,,-0.019,
+Fig5,Na2Fe2(SO4)3,ZnO,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,CdO,reaction_energy_eV,,-0.029,
+Fig5,Na2Fe2(SO4)3,Al2O3,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,Y2O3,reaction_energy_eV,,-0.029,
+Fig5,Na2Fe2(SO4)3,La2O3,reaction_energy_eV,,-0.086,
+Fig5,Na2Fe2(SO4)3,SiO2,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,TiO2,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,Nb2O5,reaction_energy_eV,,0.000,
+Fig5,Na2Fe2(SO4)3,Ta2O5,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,ZnO,reaction_energy_eV,,-0.296,
+Fig5,NaTiS2,CdO,reaction_energy_eV,,-0.453,
+Fig5,NaTiS2,Al2O3,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,Y2O3,reaction_energy_eV,,-0.056,
+Fig5,NaTiS2,La2O3,reaction_energy_eV,,-0.126,
+Fig5,NaTiS2,SiO2,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,TiO2,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,ZrO2,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,HfO2,reaction_energy_eV,,0.000,
+Fig5,NaTiS2,Nb2O5,reaction_energy_eV,,-0.134,
+Fig5,NaTiS2,Ta2O5,reaction_energy_eV,,-0.034,
+Fig5,Na,ZnO,reaction_energy_eV,,-0.214,
+Fig5,Na,CdO,reaction_energy_eV,,-0.404,
+Fig5,Na,Al2O3,reaction_energy_eV,,-0.077,
+Fig5,Na,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na,Y2O3,reaction_energy_eV,,0.000,
+Fig5,Na,La2O3,reaction_energy_eV,,0.000,
+Fig5,Na,SiO2,reaction_energy_eV,,-0.236,
+Fig5,Na,TiO2,reaction_energy_eV,,-0.166,
+Fig5,Na,ZrO2,reaction_energy_eV,,-0.029,
+Fig5,Na,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na,Nb2O5,reaction_energy_eV,,-0.404,
+Fig5,Na,Ta2O5,reaction_energy_eV,,-0.268,
+Fig5,Na2Ti3O7,ZnO,reaction_energy_eV,,0.000,
+Fig5,Na2Ti3O7,CdO,reaction_energy_eV,,-0.004,
+Fig5,Na2Ti3O7,Al2O3,reaction_energy_eV,,-0.008,
+Fig5,Na2Ti3O7,Sc2O3,reaction_energy_eV,,0.000,
+Fig5,Na2Ti3O7,Y2O3,reaction_energy_eV,,-0.034,
+Fig5,Na2Ti3O7,La2O3,reaction_energy_eV,,-0.069,
+Fig5,Na2Ti3O7,SiO2,reaction_energy_eV,,-0.019,
+Fig5,Na2Ti3O7,TiO2,reaction_energy_eV,,-0.008,
+Fig5,Na2Ti3O7,ZrO2,reaction_energy_eV,,0.000,
+Fig5,Na2Ti3O7,HfO2,reaction_energy_eV,,0.000,
+Fig5,Na2Ti3O7,Nb2O5,reaction_energy_eV,,-0.034,
+Fig5,Na2Ti3O7,Ta2O5,reaction_energy_eV,,-0.050,
+FigS2L,NaMnO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.015,
+FigS2L,NaMnO2,Na3PS4,reaction_energy_eV,,-0.203,
+FigS2L,NaMnO2,Na3AsS4,reaction_energy_eV,,-0.050,
+FigS2L,NaMnO2,Na3SbS4,reaction_energy_eV,,-0.050,
+FigS2L,NaMnO2,Na3PSe4,reaction_energy_eV,,-0.210,
+FigS2L,MnO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.017,
+FigS2L,MnO2,Na3PS4,reaction_energy_eV,,-0.439,
+FigS2L,MnO2,Na3AsS4,reaction_energy_eV,,-0.360,
+FigS2L,MnO2,Na3SbS4,reaction_energy_eV,,-0.365,
+FigS2L,MnO2,Na3PSe4,reaction_energy_eV,,-0.442,
+FigS2L,NaCoO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.027,
+FigS2L,NaCoO2,Na3PS4,reaction_energy_eV,,-0.373,
+FigS2L,NaCoO2,Na3AsS4,reaction_energy_eV,,-0.226,
+FigS2L,NaCoO2,Na3SbS4,reaction_energy_eV,,-0.206,
+FigS2L,NaCoO2,Na3PSe4,reaction_energy_eV,,-0.386,
+FigS2L,CoO2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.017,
+FigS2L,CoO2,Na3PS4,reaction_energy_eV,,-0.696,눈금 끝 (더 클 수 있음)
+FigS2L,CoO2,Na3AsS4,reaction_energy_eV,,-0.560,
+FigS2L,CoO2,Na3SbS4,reaction_energy_eV,,-0.583,
+FigS2L,CoO2,Na3PSe4,reaction_energy_eV,,-0.671,
+FigS2L,NaFePO4,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+FigS2L,NaFePO4,Na3PS4,reaction_energy_eV,,-0.058,
+FigS2L,NaFePO4,Na3AsS4,reaction_energy_eV,,-0.054,
+FigS2L,NaFePO4,Na3SbS4,reaction_energy_eV,,-0.073,
+FigS2L,NaFePO4,Na3PSe4,reaction_energy_eV,,-0.065,
+FigS2L,FePO4,Na3Zr2Si2PO12,reaction_energy_eV,,-0.048,
+FigS2L,FePO4,Na3PS4,reaction_energy_eV,,-0.168,
+FigS2L,FePO4,Na3AsS4,reaction_energy_eV,,-0.138,
+FigS2L,FePO4,Na3SbS4,reaction_energy_eV,,-0.155,
+FigS2L,FePO4,Na3PSe4,reaction_energy_eV,,-0.174,
+FigS2L,Na3V2(PO4)3,Na3Zr2Si2PO12,reaction_energy_eV,,0.000,
+FigS2L,Na3V2(PO4)3,Na3PS4,reaction_energy_eV,,-0.050,
+FigS2L,Na3V2(PO4)3,Na3AsS4,reaction_energy_eV,,-0.036,
+FigS2L,Na3V2(PO4)3,Na3SbS4,reaction_energy_eV,,-0.056,
+FigS2L,Na3V2(PO4)3,Na3PSe4,reaction_energy_eV,,-0.048,
+FigS2L,V2(PO4)3,Na3Zr2Si2PO12,reaction_energy_eV,,-0.080,
+FigS2L,V2(PO4)3,Na3PS4,reaction_energy_eV,,-0.205,
+FigS2L,V2(PO4)3,Na3AsS4,reaction_energy_eV,,-0.166,
+FigS2L,V2(PO4)3,Na3SbS4,reaction_energy_eV,,-0.180,
+FigS2L,V2(PO4)3,Na3PSe4,reaction_energy_eV,,-0.222,
+FigS2L,NaTiS2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.017,
+FigS2L,NaTiS2,Na3PS4,reaction_energy_eV,,0.000,
+FigS2L,NaTiS2,Na3AsS4,reaction_energy_eV,,-0.019,
+FigS2L,NaTiS2,Na3SbS4,reaction_energy_eV,,-0.017,
+FigS2L,NaTiS2,Na3PSe4,reaction_energy_eV,,-0.017,
+FigS2L,TiS2,Na3Zr2Si2PO12,reaction_energy_eV,,-0.023,
+FigS2L,TiS2,Na3PS4,reaction_energy_eV,,0.000,
+FigS2L,TiS2,Na3AsS4,reaction_energy_eV,,0.000,
+FigS2L,TiS2,Na3SbS4,reaction_energy_eV,,0.000,
+FigS2L,TiS2,Na3PSe4,reaction_energy_eV,,-0.011,
+FigS2R,NaMnO2,Na3Zr2Si2PO12,volume_change_pct,,-2.4,
+FigS2R,NaMnO2,Na3PS4,volume_change_pct,,9.7,
+FigS2R,NaMnO2,Na3AsS4,volume_change_pct,,9.5,
+FigS2R,NaMnO2,Na3SbS4,volume_change_pct,,3.3,
+FigS2R,NaMnO2,Na3PSe4,volume_change_pct,,5.2,
+FigS2R,MnO2,Na3Zr2Si2PO12,volume_change_pct,,-13.8,
+FigS2R,MnO2,Na3PS4,volume_change_pct,,-19.4,
+FigS2R,MnO2,Na3AsS4,volume_change_pct,,-26.4,
+FigS2R,MnO2,Na3SbS4,volume_change_pct,,-26.2,
+FigS2R,MnO2,Na3PSe4,volume_change_pct,,-8.4,
+FigS2R,NaCoO2,Na3Zr2Si2PO12,volume_change_pct,,3.3,
+FigS2R,NaCoO2,Na3PS4,volume_change_pct,,3.9,
+FigS2R,NaCoO2,Na3AsS4,volume_change_pct,,4.9,
+FigS2R,NaCoO2,Na3SbS4,volume_change_pct,,-5.0,
+FigS2R,NaCoO2,Na3PSe4,volume_change_pct,,-0.4,
+FigS2R,CoO2,Na3Zr2Si2PO12,volume_change_pct,,-4.8,
+FigS2R,CoO2,Na3PS4,volume_change_pct,,-10.9,
+FigS2R,CoO2,Na3AsS4,volume_change_pct,,-15.0,
+FigS2R,CoO2,Na3SbS4,volume_change_pct,,-16.3,
+FigS2R,CoO2,Na3PSe4,volume_change_pct,,-19.2,
+FigS2R,NaFePO4,Na3Zr2Si2PO12,volume_change_pct,,0.0,
+FigS2R,NaFePO4,Na3PS4,volume_change_pct,,-11.4,
+FigS2R,NaFePO4,Na3AsS4,volume_change_pct,,-5.5,
+FigS2R,NaFePO4,Na3SbS4,volume_change_pct,,-8.4,
+FigS2R,NaFePO4,Na3PSe4,volume_change_pct,,-12.1,
+FigS2R,FePO4,Na3Zr2Si2PO12,volume_change_pct,,6.4,
+FigS2R,FePO4,Na3PS4,volume_change_pct,,-12.4,
+FigS2R,FePO4,Na3AsS4,volume_change_pct,,-11.1,
+FigS2R,FePO4,Na3SbS4,volume_change_pct,,-15.5,
+FigS2R,FePO4,Na3PSe4,volume_change_pct,,-13.3,
+FigS2R,Na3V2(PO4)3,Na3Zr2Si2PO12,volume_change_pct,,-9.9,
+FigS2R,Na3V2(PO4)3,Na3PS4,volume_change_pct,,-0.7,
+FigS2R,Na3V2(PO4)3,Na3AsS4,volume_change_pct,,0.6,
+FigS2R,Na3V2(PO4)3,Na3SbS4,volume_change_pct,,0.3,
+FigS2R,Na3V2(PO4)3,Na3PSe4,volume_change_pct,,-2.6,
+FigS2R,V2(PO4)3,Na3Zr2Si2PO12,volume_change_pct,,3.4,
+FigS2R,V2(PO4)3,Na3PS4,volume_change_pct,,-6.0,
+FigS2R,V2(PO4)3,Na3AsS4,volume_change_pct,,-6.5,
+FigS2R,V2(PO4)3,Na3SbS4,volume_change_pct,,-5.8,
+FigS2R,V2(PO4)3,Na3PSe4,volume_change_pct,,-6.9,
+FigS2R,NaTiS2,Na3Zr2Si2PO12,volume_change_pct,,10.8,눈금 끝 (더 클 수 있음)
+FigS2R,NaTiS2,Na3PS4,volume_change_pct,,0.0,
+FigS2R,NaTiS2,Na3AsS4,volume_change_pct,,6.1,
+FigS2R,NaTiS2,Na3SbS4,volume_change_pct,,6.1,
+FigS2R,NaTiS2,Na3PSe4,volume_change_pct,,8.8,
+FigS2R,TiS2,Na3Zr2Si2PO12,volume_change_pct,,2.8,
+FigS2R,TiS2,Na3PS4,volume_change_pct,,0.0,
+FigS2R,TiS2,Na3AsS4,volume_change_pct,,0.0,
+FigS2R,TiS2,Na3SbS4,volume_change_pct,,0.0,
+FigS2R,TiS2,Na3PSe4,volume_change_pct,,0.6,
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,0-0.5 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,0.5-1 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,1-2 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,2-5 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,5-10 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,10-20 ps,0.000,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,20-40 ps,0.003,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,40-60 ps,0.012,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,60-100 ps,0.030,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,P-P,relative_brightness r 4.6-5.25 A,100-173 ps,0.038,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,0-0.5 ps,0.034,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,0.5-1 ps,0.043,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,1-2 ps,0.057,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,2-5 ps,0.042,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,5-10 ps,0.069,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,10-20 ps,0.088,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,20-40 ps,0.092,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,40-60 ps,0.120,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,60-100 ps,0.126,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,Na-P,relative_brightness r 2.6-3.0 A,100-173 ps,0.148,Na3P 첫 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,0-0.5 ps,0.181,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,0.5-1 ps,0.238,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,1-2 ps,0.229,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,2-5 ps,0.256,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,5-10 ps,0.324,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,10-20 ps,0.297,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,20-40 ps,0.305,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,40-60 ps,0.333,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,60-100 ps,0.346,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,S-S,relative_brightness r 4.2-4.8 A,100-173 ps,0.356,Na2S 봉우리 자리
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,0-0.5 ps,0.477,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,0.5-1 ps,0.474,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,1-2 ps,0.483,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,2-5 ps,0.475,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,5-10 ps,0.460,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,10-20 ps,0.452,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,20-40 ps,0.439,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,40-60 ps,0.421,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,60-100 ps,0.404,PS4 의 P-S
+FigS4,Na3PS4|Na,P-S,relative_brightness r 1.8-2.3 A,100-173 ps,0.395,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,0-0.5 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,0.5-1 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,1-2 ps,0.006,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,2-5 ps,0.003,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,5-10 ps,0.001,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,10-20 ps,0.012,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,20-40 ps,0.012,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,40-60 ps,0.013,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,0-0.5 ps,0.014,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,0.5-1 ps,0.049,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,1-2 ps,0.023,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,2-5 ps,0.047,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,5-10 ps,0.024,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,10-20 ps,0.027,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,20-40 ps,0.020,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,40-60 ps,0.031,Na3P 첫 봉우리 자리
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,0-0.5 ps,0.440,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,0.5-1 ps,0.426,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,1-2 ps,0.427,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,2-5 ps,0.409,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,5-10 ps,0.402,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,10-20 ps,0.400,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,20-40 ps,0.402,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,40-60 ps,0.403,PS4 의 P-S
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,0-0.5 ps,0.000,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,0.5-1 ps,0.072,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,1-2 ps,0.086,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,2-5 ps,0.157,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,5-10 ps,0.172,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,10-20 ps,0.172,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,20-40 ps,0.172,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,40-60 ps,0.171,S-O 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,0-0.5 ps,0.175,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,0.5-1 ps,0.229,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,1-2 ps,0.275,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,2-5 ps,0.300,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,5-10 ps,0.334,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,10-20 ps,0.375,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,20-40 ps,0.373,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,40-60 ps,0.373,Co-S 결합
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0-0.5 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0.5-1 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,1-2 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,2-5 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,5-10 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,10-20 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,20-40 ps,0.000,PO4 의 P-O 자리
+FigS5,Na0.5CoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,40-60 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,0-0.5 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,0.5-1 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,1-2 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,2-5 ps,0.002,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,5-10 ps,0.000,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,10-20 ps,0.004,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,20-40 ps,0.004,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-P,relative_brightness r 4.6-5.25 A,40-60 ps,0.008,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,0-0.5 ps,0.005,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,0.5-1 ps,0.019,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,1-2 ps,0.020,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,2-5 ps,0.045,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,5-10 ps,0.038,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,10-20 ps,0.041,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,20-40 ps,0.034,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,Na-P,relative_brightness r 2.6-3.0 A,40-60 ps,0.046,Na3P 첫 봉우리 자리
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,0-0.5 ps,0.426,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,0.5-1 ps,0.444,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,1-2 ps,0.434,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,2-5 ps,0.423,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,5-10 ps,0.421,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,10-20 ps,0.416,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,20-40 ps,0.401,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,P-S,relative_brightness r 1.8-2.3 A,40-60 ps,0.406,PS4 의 P-S
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,0-0.5 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,0.5-1 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,1-2 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,2-5 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,5-10 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,10-20 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,20-40 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,S-O,relative_brightness r 1.3-1.8 A,40-60 ps,0.000,S-O 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,0-0.5 ps,0.046,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,0.5-1 ps,0.068,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,1-2 ps,0.175,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,2-5 ps,0.209,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,5-10 ps,0.211,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,10-20 ps,0.218,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,20-40 ps,0.269,Co-S 결합
+FigS5,NaCoO2|Na3PS4,Co-S,relative_brightness r 2.0-2.5 A,40-60 ps,0.321,Co-S 결합
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0-0.5 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0.5-1 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,1-2 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,2-5 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,5-10 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,10-20 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,20-40 ps,0.000,PO4 의 P-O 자리
+FigS5,NaCoO2|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,40-60 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,0-0.5 ps,0.158,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,0.5-1 ps,0.160,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,1-2 ps,0.158,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,2-5 ps,0.148,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,5-10 ps,0.148,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,10-20 ps,0.142,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,20-40 ps,0.145,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,40-60 ps,0.143,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,60-100 ps,0.136,짧은 S-O
+FigS7,Al2O3|Na3PS4,S-O,relative_brightness r 1.4-1.9 A,100-200 ps,0.124,짧은 S-O
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,0-0.5 ps,0.227,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,0.5-1 ps,0.221,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,1-2 ps,0.241,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,2-5 ps,0.232,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,5-10 ps,0.217,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,10-20 ps,0.232,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,20-40 ps,0.237,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,40-60 ps,0.240,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,60-100 ps,0.274,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-S,relative_brightness r 1.9-2.5 A,100-200 ps,0.253,Al-S 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,0-0.5 ps,0.000,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,0.5-1 ps,0.000,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,1-2 ps,0.000,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,2-5 ps,0.000,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,5-10 ps,0.143,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,10-20 ps,0.154,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,20-40 ps,0.155,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,40-60 ps,0.159,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,60-100 ps,0.156,Al-P 결합
+FigS7,Al2O3|Na3PS4,Al-P,relative_brightness r 2.0-2.6 A,100-200 ps,0.161,Al-P 결합
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0-0.5 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,0.5-1 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,1-2 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,2-5 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,5-10 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,10-20 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,20-40 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,40-60 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,60-100 ps,0.000,PO4 의 P-O 자리
+FigS7,Al2O3|Na3PS4,P-O,relative_brightness r 1.2-1.8 A,100-200 ps,0.000,PO4 의 P-O 자리
