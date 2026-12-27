@@ -1,0 +1,1739 @@
+{
+ "slug": "guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-27",
+ "sources": [
+  "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Two examples of cuboidal volumes extracted from simulated sand packs where the yellow grains are made of quartz and the grains with other colors represent various types of lithic fragments, feldspars, and other minerals. In addition to composition, grain size can also vary considerably, as illustrated on the right. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    60.4,
+    510.3,
+    274
+   ],
+   "w": 1986,
+   "h": 891,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Graphical depiction of the penalty force (left), the distribution of the force to the ends of the penetrated line segment (middle) and final distribution to the nodes of the grid (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    282,
+    510.3,
+    429.5
+   ],
+   "w": 1986,
+   "h": 615,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Normal stress (normalized by the maximum normal stress) across a cohesive zone as a function of the normal jump displacement (normalized). Red curve represents the expression in Eq. (1), while the black curve represents the function used herein, which allows brittle failure of cohesive zones when the normal jump displacement exceeds δnmax . (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    67,
+    510.3,
+    296
+   ],
+   "w": 1986,
+   "h": 955,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Tangential stress (normalized by the maximum tangential stress) across a cohesive zone as a function of the tangential jump displacement (normalized). Red curve represents the expression in Eq. (2), while the black curve represents the function used herein, which allows brittle failure of cohesive zones when the normal jump displacement magnitude exceeds δtmax . (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    308.5,
+    510.3,
+    539
+   ],
+   "w": 1986,
+   "h": 961,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. 149 disks segregated into 5 separate velocity fields. Pressure is applied by assigning forces to the particles along the top of the yellow piston. The sum of these forces divided by the area of the top of the piston is equal to the prescribed pressure, thereby creating a vertical stress boundary condition. All other boundaries are treated as planes of symmetry. Left panel shows the initially deposited grains. The right panel shows the pack after a “pre-conditioning” protocol, described below, that is carried out to achieve a well consolidated pack. A 50 µm line segment is shown in red for reference. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    70,
+    510.3,
+    334.5
+   ],
+   "w": 1986,
+   "h": 1103,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Stress applied to the top of the piston. Each stress level is held constant until the kinetic energy of the piston falls below a user defined criteria. Damping is utilized to reduce oscillations. Stress is cycled through loading, unloading, and reloading before advancing to the next level.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    78,
+    510.3,
+    305
+   ],
+   "w": 1986,
+   "h": 946,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Close up view of the lower left corner of the right panel of Fig. 5 showing particles, line segments and the computational background grid.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    329,
+    510.3,
+    564.5
+   ],
+   "w": 1986,
+   "h": 983,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Close-up view of a subset of the cohesive zones, along with 50% scaled particle domains and computational grid. Most simulations were carried out using the cohesive zones depicted as black line segments. A limited resolution study used half-sized cohesive zones, depicted as red line segments. Surface elements used in the contact algorithm are not shown in this view, but are used in all calculations. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    316
+   ],
+   "w": 1986,
+   "h": 1017,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 10,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Typical stress applied to the top of the piston for the “strength” tests. Each stress level is held constant until the kinetic energy of the piston falls below a user defined criteria. Damping is utilized to reduce oscillations. Once the pack collapses, loading is discontinued. Some samples did not reach the full load depicted here, others were loaded to higher levels of stress.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    218.5,
+    510.3,
+    455.5
+   ],
+   "w": 1986,
+   "h": 988,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 11,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Geometry used in three-dimensional simulations. Geometry was acquired using microCT and segmentation into distinct grains that were then described by triangulated surfaces. Samples were trimmed into the dimensions depicted here. Sample A on the left has initial porosity of 24.2%., sample B on the right has an initial porosity of 14.32%.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    76,
+    510.3,
+    307
+   ],
+   "w": 1986,
+   "h": 964,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Stress applied to piston (black) and measured on the opposite domain boundary (red) for the µ = 0.6 case. This plot serves as an indication that the penalty contact method is conserving momentum in that the force measured at the boundary balances the force applied to the piston. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    309.5
+   ],
+   "w": 1986,
+   "h": 990,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 12,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. Force measured at the x+ and x−faces. Difference is due to slight tipping of the piston. In the analysis, force is converted to stress based on the fixed domain thickness and the corresponding piston height.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    322,
+    510.3,
+    548
+   ],
+   "w": 1986,
+   "h": 943,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 13,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. Force measured at the z+ and z−faces. In the analysis, force is converted to stress based on the fixed domain width and the corresponding piston height.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    61,
+    510.3,
+    287
+   ],
+   "w": 1986,
+   "h": 942,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 13,
+   "file": "fig_14.png",
+   "caption": "Fig. 14. Mean height of the piston during loading history.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    295,
+    510.3,
+    512
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 14,
+   "file": "fig_15.png",
+   "caption": "Fig. 15. Effective loading, unloading and reloading bulk moduli vs. mean confining pressure for µ = 0.6.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    289.5
+   ],
+   "w": 1986,
+   "h": 907,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 15,
+   "file": "fig_16.png",
+   "caption": "Fig. 16. Effective loading, unloading and reloading shear moduli vs. mean confining pressure for µ = 0.6.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    68,
+    510.3,
+    285
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 15,
+   "file": "fig_17.png",
+   "caption": "Fig. 17. Piston position (left panel) for the µ = 0.4 case. Boxed region shows greater piston displacement upon loading compared with unloading and reloading. The applied piston pressure for the boxed region is shown in the right panel, with specific times enumerated at transitions in pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    294.5,
+    510.3,
+    462.5
+   ],
+   "w": 1986,
+   "h": 701,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f18",
+   "kind": "figure",
+   "label": "18",
+   "page": 16,
+   "file": "fig_18.png",
+   "caption": "Fig. 18. Particle displacement relative to their locations at t = 309 µs. Permanent displacement of the red grain indicates an inelastic response of the pack. Time indicated in each panel corresponds to transition times labeled in Fig. 17. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    82,
+    510.3,
+    265.5
+   ],
+   "w": 1986,
+   "h": 766,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f19",
+   "kind": "figure",
+   "label": "19",
+   "page": 16,
+   "file": "fig_19.png",
+   "caption": "Fig. 19. Vertical stress vs. vertical strain for each of the friction coefficients considered. For each case, the slope of the plots are lower for the loading portion of the cycle, and higher, and nearly the same, for the unloading and reloading. This corresponds to the observations described in Fig. 18.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    300,
+    510.3,
+    537.5
+   ],
+   "w": 1986,
+   "h": 990,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f20",
+   "kind": "figure",
+   "label": "20",
+   "page": 17,
+   "file": "fig_20.png",
+   "caption": "Fig. 20. Effective loading bulk modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    82,
+    510.3,
+    299.2
+   ],
+   "w": 1986,
+   "h": 906,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f21",
+   "kind": "figure",
+   "label": "21",
+   "page": 17,
+   "file": "fig_21.png",
+   "caption": "Fig. 21. Unloading bulk modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    319,
+    510.3,
+    536
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f22",
+   "kind": "figure",
+   "label": "22",
+   "page": 18,
+   "file": "fig_22.png",
+   "caption": "Fig. 22. Reloading bulk modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    68,
+    510.3,
+    285.2
+   ],
+   "w": 1986,
+   "h": 906,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f23",
+   "kind": "figure",
+   "label": "23",
+   "page": 18,
+   "file": "fig_23.png",
+   "caption": "Fig. 23. Effective loading shear modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    298,
+    510.3,
+    515
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f24",
+   "kind": "figure",
+   "label": "24",
+   "page": 19,
+   "file": "fig_24.png",
+   "caption": "Fig. 24. Unloading shear modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    289.5
+   ],
+   "w": 1986,
+   "h": 907,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f25",
+   "kind": "figure",
+   "label": "25",
+   "page": 19,
+   "file": "fig_25.png",
+   "caption": "Fig. 25. Reloading shear modulus vs. mean pressure over a range of friction coefficients.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    309,
+    510.3,
+    526
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f26",
+   "kind": "figure",
+   "label": "26",
+   "page": 20,
+   "file": "fig_26.png",
+   "caption": "Fig. 26. Effective loading bulk modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    289.3
+   ],
+   "w": 1986,
+   "h": 906,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f27",
+   "kind": "figure",
+   "label": "27",
+   "page": 20,
+   "file": "fig_27.png",
+   "caption": "Fig. 27. Unloading bulk modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    309,
+    510.3,
+    526
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f28",
+   "kind": "figure",
+   "label": "28",
+   "page": 21,
+   "file": "fig_28.png",
+   "caption": "Fig. 28. Reloading bulk modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    289.3
+   ],
+   "w": 1986,
+   "h": 906,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f29",
+   "kind": "figure",
+   "label": "29",
+   "page": 21,
+   "file": "fig_29.png",
+   "caption": "Fig. 29. Effective loading shear modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    309,
+    510.3,
+    526
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f30",
+   "kind": "figure",
+   "label": "30",
+   "page": 22,
+   "file": "fig_30.png",
+   "caption": "Fig. 30. Unloading shear modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    510.3,
+    289.5
+   ],
+   "w": 1986,
+   "h": 907,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f31",
+   "kind": "figure",
+   "label": "31",
+   "page": 22,
+   "file": "fig_31.png",
+   "caption": "Fig. 31. Reloading shear modulus vs. mean pressure over a range of cohesive zone stiffnesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    298,
+    510.3,
+    514.7
+   ],
+   "w": 1986,
+   "h": 904,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f32",
+   "kind": "figure",
+   "label": "32",
+   "page": 23,
+   "file": "fig_32.png",
+   "caption": "Fig. 32. Bulk (black) and shear (red) unloading modulus at 350 bar piston pressure vs cohesive zone stiffness as expressed by maximum cohesive zone stress (σmax = τmax). (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    109,
+    510.3,
+    342.5
+   ],
+   "w": 1986,
+   "h": 974,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f33",
+   "kind": "figure",
+   "label": "33",
+   "page": 23,
+   "file": "fig_33.png",
+   "caption": "Fig. 33. Vertical stress vs. vertical strain for each set of cohesive zone properties described in Table 2. Cohesive zone stiffness decreases with increasing test number.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    437,
+    510.3,
+    663.5
+   ],
+   "w": 1986,
+   "h": 945,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f34",
+   "kind": "figure",
+   "label": "34",
+   "page": 24,
+   "file": "fig_34.png",
+   "caption": "Fig. 34. Von Mises effective stress (in bars) for frictional interface conditions (µ = 0.4), left, and using cohesive zones (Test 2 from Fig. 9), right. While the stress patterns are similar, the maximum magnitude of the stress in the disks with the cohesive zones is generally lower.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    60.5,
+    510.3,
+    252.5
+   ],
+   "w": 1986,
+   "h": 801,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f35",
+   "kind": "figure",
+   "label": "35",
+   "page": 25,
+   "file": "fig_35.png",
+   "caption": "Fig. 35. Piston pressure at which failure onset (red) and pack collapse (black) occurs for cohesive zones of different stiffnesses. The “2XCZ” result refers to a repeat of Test 5 in which twice the number of cohesive zones were used, with each being half as large as those used in the other tests. (For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    92,
+    510.3,
+    327.7
+   ],
+   "w": 1986,
+   "h": 983,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f36",
+   "kind": "figure",
+   "label": "36",
+   "page": 25,
+   "file": "fig_36.png",
+   "caption": "Fig. 36. Pack shortly after collapse. With no strength holding the disks together, and no “walls” confining them, they are free to exit the lateral domain boundaries.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    365.5,
+    510.3,
+    645.7
+   ],
+   "w": 1986,
+   "h": 1169,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "f37",
+   "kind": "figure",
+   "label": "37",
+   "page": 26,
+   "file": "fig_37.png",
+   "caption": "Fig. 37. Bulk (left) and shear (right) moduli for St. Peter sandstone at 145 bar for samples over a range of porosity. Open diamonds represent experimental measurements. Use of single velocity field contact (downward pointing triangles) overpredicts the moduli, while multi-field frictional contact (upward pointing triangles) underpredicts the moduli. Cohesive zones at regions of contact control interfacial stiffness and provide a better match with experimental data.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    60.5,
+    510.3,
+    234
+   ],
+   "w": 1986,
+   "h": 723,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1 Bulk and shear moduli, and density, used in the two-dimensional simulations. K 386.7 (kbar) G 290.0 (kbar) ρ 2.46 g/cm3",
+   "rotated_deg": 0,
+   "bbox": [
+    215,
+    62,
+    331,
+    140
+   ],
+   "w": 645,
+   "h": 434,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 9,
+   "file": "tab_2.png",
+   "caption": "Table 2 Cohesive zone parameters used in pack stiffness prediction calculations. Test σmax τmax δn δt δnmax δtmax bar bar cm cm cm cm 1 2.4e6 2.4e6 0.001 0.001 0.002 0.002 2 1.2e6 1.2e6 0.001 0.001 0.002 0.002 3 6.0e5 6.0e5 0.001 0.001 0.002 0.002 4 3.0e5 3.0e5 0.001 0.001 0.002 0.002 5 1.5e5 1.5e5 0.001 0.001 0.002 0.002 6 0.75e5 0.75e5 0.001 0.001 0.002 0.002",
+   "rotated_deg": 0,
+   "bbox": [
+    100,
+    326,
+    440,
+    443
+   ],
+   "w": 1890,
+   "h": 651,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 10,
+   "file": "tab_3.png",
+   "caption": "Table 3 Cohesive zone parameters used in pack strength prediction calculations. Test σmax τmax δn δt δnmax δtmax bar bar cm cm cm cm 1 2.0e6 2.0e6 0.001 0.001 1.e −5 1.e −5 2 1.0e6 1.0e6 0.001 0.001 1.e −5 1.e −5 3 5.0e5 5.0e5 0.001 0.001 1.e −5 1.e −5 4 2.5e5 2.5e5 0.001 0.001 1.e −5 1.e −5 5 1.25e5 1.25e5 0.001 0.001 1.e −5 1.e −5 6 6.25e4 6.25e4 0.001 0.001 1.e −5 1.e −5 7 3.125e4 3.125e4 0.001 0.001 1.e −5 1.e −5 8 1.25e5 1.25e5 0.001 0.001 1.e −5 1.e −5",
+   "rotated_deg": 0,
+   "bbox": [
+    100,
+    62.5,
+    440,
+    199
+   ],
+   "w": 1890,
+   "h": 759,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 11,
+   "file": "tab_4.png",
+   "caption": "Table 4 Bulk and shear moduli, and density, used in the two-dimensional simulations. K 370.0 (kbar) G 440.0 (kbar) Y 61.0 (kbar) ρ 2.65 g/cm3",
+   "rotated_deg": 0,
+   "bbox": [
+    215,
+    318.5,
+    331,
+    406
+   ],
+   "w": 645,
+   "h": 487,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 11,
+   "file": "tab_5.png",
+   "caption": "Table 5 Cohesive zone parameters used in St. Peter Sandstone modulus predictions. σmax τmax δn δt bar bar cm cm 2.4e5 2.4e1 0.01 0.01",
+   "rotated_deg": 0,
+   "bbox": [
+    192,
+    418.5,
+    352,
+    494.5
+   ],
+   "w": 890,
+   "h": 423,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 24,
+   "file": "tab_6.png",
+   "caption": "Table 6 Results of pack strength simulation. Failure onset refers to the first cohesive zone failing, while pack collapse indicates the load at which enough cohesive zones fail that the pack loses all strength, and movement as depicted in Fig. 36 occurs. Test 8 used twice the number of cohesive zones, each one half the area as used in the other tests. Test σmax = Piston pressure Piston pressure τmax at failure onset at pack collapse bar bar bar 1 2.0e6 > 750 > 750 2 1.0e6 > 750 > 750 3 5.0e5 485 800 4 2.5e5 337 550 5 1.25e5 243 337 6 6.25e5 139 193 7 3.125e5 73 100 8 1.25e5 219 300",
+   "rotated_deg": 0,
+   "bbox": [
+    146,
+    262.5,
+    398,
+    448
+   ],
+   "w": 1401,
+   "h": 1031,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 제목만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 3,
+   "file": "eq_01_normal_traction.png",
+   "caption": "식 1 · 법선 트랙션 T_n (지수꼴 응집 법칙)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    660,
+    510.3,
+    692
+   ],
+   "w": 2647,
+   "h": 179,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 4,
+   "file": "eq_02_tangential_traction.png",
+   "caption": "식 2 · 접선 트랙션 T_t",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    69,
+    510.3,
+    107
+   ],
+   "w": 2513,
+   "h": 212,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 4,
+   "file": "eq_03_normal_work_of_separation.png",
+   "caption": "식 3 · 법선 분리 일 φ_n = e·σ_max·δ_n",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    172,
+    510.3,
+    189
+   ],
+   "w": 2647,
+   "h": 95,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 4,
+   "file": "eq_04_shear_work_of_separation.png",
+   "caption": "식 4 · 접선 분리 일 φ_t = √(e/2)·τ_max·δ_t",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    205,
+    510.3,
+    234
+   ],
+   "w": 2647,
+   "h": 162,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 4,
+   "file": "eq_05_top_bottom_velocity.png",
+   "caption": "식 5 · 응집 영역 자리에서 위 · 아래 물질의 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    633,
+    510.3,
+    692
+   ],
+   "w": 2647,
+   "h": 329,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 6,
+   "file": "eq_06_cz_position_update.png",
+   "caption": "식 6 · 응집 영역 위치 갱신 (인쇄에 top 이 두 번)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    178,
+    510.3,
+    204.5
+   ],
+   "w": 2647,
+   "h": 149,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 6,
+   "file": "eq_07_jump_update.png",
+   "caption": "식 7 · 벌어짐 갱신 (인쇄에 top 이 두 번)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    220,
+    510.3,
+    238.5
+   ],
+   "w": 2647,
+   "h": 103,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 6,
+   "file": "eq_08_force_distribution.png",
+   "caption": "식 8 · 응집력을 격자 노드에 나눠 주는 식 (모양 함수 × 노드 질량)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    330.5,
+    510.3,
+    393.5
+   ],
+   "w": 2647,
+   "h": 351,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 13,
+   "file": "eq_09_constrained_modulus.png",
+   "caption": "식 9 · Δσ_A = C·Δε_A",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    672.5,
+    510.3,
+    689
+   ],
+   "w": 2647,
+   "h": 92,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 14,
+   "file": "eq_10_constrained_modulus_e_nu.png",
+   "caption": "식 10 · C 와 E · ν",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    361,
+    510.3,
+    390
+   ],
+   "w": 2647,
+   "h": 162,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 14,
+   "file": "eq_11_lateral_stress_ratio.png",
+   "caption": "식 11 · 옆 응력과 축 응력의 비",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    403.5,
+    510.3,
+    431
+   ],
+   "w": 2647,
+   "h": 154,
+   "dpi": 400,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p3_penalty_contact",
+   "page": 3,
+   "file": "txt_p3_penalty_contact.png",
+   "caption": "§3 — 벌칙 접촉의 요약 · 격자 접촉의 한계 (기존 카드의 접촉 넓이 · 굽은 면)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    467.5,
+    510.3,
+    588.2
+   ],
+   "w": 1986,
+   "h": 504,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p4_q_r_and_strength_definitions",
+   "page": 4,
+   "file": "txt_p4_q_r_and_strength_definitions.png",
+   "caption": "§3 — Δ · q · r · φ_n · φ_t · σ_max · δ_n 의 정의와 q = 1 · r = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    106.5,
+    510.3,
+    261
+   ],
+   "w": 1986,
+   "h": 645,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p4_normals_not_updated",
+   "page": 4,
+   "file": "txt_p4_normals_not_updated.png",
+   "caption": "§3 — 법선을 갱신하지 않은 까닭 · 3D 접선 두 벡터의 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    259.8,
+    510.3,
+    415.5
+   ],
+   "w": 1986,
+   "h": 650,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p4_brittle_cutoff_no_healing",
+   "page": 4,
+   "file": "txt_p4_brittle_cutoff_no_healing.png",
+   "caption": "§3 — 끊김 δ_nmax · δ_tmax 를 넣은 까닭 (취성 · 되붙음 막기)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    415.8,
+    510.3,
+    511.5
+   ],
+   "w": 1986,
+   "h": 400,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p5_massless_nodes_usf",
+   "page": 5,
+   "file": "txt_p5_massless_nodes_usf.png",
+   "caption": "§3.1 — 질량 없는 노드 조심 · USF 를 고른 까닭 (시험 안 함)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    560.5,
+    510.3,
+    687.5
+   ],
+   "w": 1986,
+   "h": 530,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p6_force_distribution_ad_hoc",
+   "page": 6,
+   "file": "txt_p6_force_distribution_ad_hoc.png",
+   "caption": "§3.2 — 힘 나눔이 ad hoc 이라는 말과 운동량 보존",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    393.2,
+    510.3,
+    468
+   ],
+   "w": 1986,
+   "h": 312,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p6_disks_fields_grid",
+   "page": 6,
+   "file": "txt_p6_disks_fields_grid.png",
+   "caption": "§4 — 원판 149 개 · 속도장 나누기 · 격자 5 µm · 겉면 선분 2.14 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    496.5,
+    510.3,
+    640
+   ],
+   "w": 1986,
+   "h": 599,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p7_preconditioning",
+   "page": 7,
+   "file": "txt_p7_preconditioning.png",
+   "caption": "§4.1 — 길들이기 (μ 0.05) 와 올림–내림–다시 올림",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    426.5,
+    510.3,
+    605
+   ],
+   "w": 1986,
+   "h": 744,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p7_p8_cz_insertion_one_time",
+   "page": 7,
+   "file": "txt_p7_p8_cz_insertion_one_time.png",
+   "caption": "§4.2 — 응집 영역을 한 번만 심는 법 (1 µm · 1152 개) · μ 0.05 · 두 배 해상도",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      34,
+      639.5,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      34,
+      586,
+      510.3,
+      687.5
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 625,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p9_stiffness_tests_timestep",
+   "page": 9,
+   "file": "txt_p9_stiffness_tests_timestep.png",
+   "caption": "§4.3 — 뻣뻣함 시험과 시간 간격 한계에 대한 말",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    489.8,
+    510.3,
+    575
+   ],
+   "w": 1986,
+   "h": 356,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p9_p10_strength_test_changes",
+   "page": 9,
+   "file": "txt_p9_p10_strength_test_changes.png",
+   "caption": "§4.4 — 옆벽 없앰 · 끊김 변위 · 단조로 올리는 하중",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      34,
+      614.2,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      34,
+      477.2,
+      510.3,
+      573.5
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 708,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p10_p11_sandstone_setup",
+   "page": 10,
+   "file": "txt_p10_p11_sandstone_setup.png",
+   "caption": "§5 — 사암 두 시료 · 세 가지 경계 처리 · 시행착오로 고른 값 · 끊김 끔",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      34,
+      603,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      34,
+      516.8,
+      510.3,
+      687.5
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 1065,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p13_moduli_definition",
+   "page": 13,
+   "file": "txt_p13_moduli_definition.png",
+   "caption": "§6.1 — 누름 · 뺌 · 다시 누름 계수의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    559,
+    510.3,
+    668.5
+   ],
+   "w": 1986,
+   "h": 457,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p14_p15_permanent_displacement",
+   "page": 14,
+   "file": "txt_p14_p15_permanent_displacement.png",
+   "caption": "§6.2 — 한 순환 안에서 알갱이 하나가 돌아오지 않음",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      34,
+      614.8,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 15,
+     "bbox": [
+      34,
+      483,
+      510.3,
+      560
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 626,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p16_friction_moduli_trends",
+   "page": 16,
+   "file": "txt_p16_friction_moduli_trends.png",
+   "caption": "§6.2 — 마찰과 계수 · 최대 평균 압력",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    563.5,
+    510.3,
+    687.5
+   ],
+   "w": 1986,
+   "h": 518,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p17_p18_cz_effect_and_shear_softening",
+   "page": 17,
+   "file": "txt_p17_p18_cz_effect_and_shear_softening.png",
+   "caption": "§6.3 — 응집 영역의 효과 · 최대 응력에 닿지 않음 (p.18) · 눌리면 접선 강성이 줄어듦",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 17,
+     "bbox": [
+      34,
+      624.4,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 18,
+     "bbox": [
+      34,
+      536.5,
+      510.3,
+      687.5
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 894,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p19_p20_strength_results",
+   "page": 19,
+   "file": "txt_p19_p20_strength_results.png",
+   "caption": "§6.5 — 끊어지기 시작 · 무너짐 · 두 배 해상도에서 약 10 % 낮아짐",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 19,
+     "bbox": [
+      34,
+      662.8,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 20,
+     "bbox": [
+      34,
+      547.5,
+      510.3,
+      630
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 448,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p20_p21_sandstone_results",
+   "page": 20,
+   "file": "txt_p20_p21_sandstone_results.png",
+   "caption": "§6.6 — 사암 계수와 실험 비교",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 20,
+     "bbox": [
+      34,
+      663.4,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      34,
+      547.5,
+      510.3,
+      649.2
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 525,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p22_p24_conclusions_limits",
+   "page": 22,
+   "file": "txt_p22_p24_conclusions_limits.png",
+   "caption": "§7 — 결론과 저자의 유보 (함수 꼴 · 크기에 따른 강도)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 22,
+     "bbox": [
+      34,
+      560,
+      510.3,
+      687.5
+     ]
+    },
+    {
+     "page": 24,
+     "bbox": [
+      34,
+      470.5,
+      510.3,
+      495.2
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 636,
+   "dpi": 300,
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-27)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

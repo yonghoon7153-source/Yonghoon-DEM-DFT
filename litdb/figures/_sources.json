@@ -6711,5 +6711,12 @@
    "13._Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf",
    "13._Sup_Granular_Creep_and_Its_Role_in_Optimizing_Solid_Electrolyte_Fabrication_for_All-Solid-State_Batteries.pdf"
   ]
+ },
+ "guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone": {
+  "figures": 73,
+  "generated": "2026-12-27",
+  "pdfs": [
+   "14._Cohesive_zones_to_model_bonding_in_granular_material_with_the_material_point_method.pdf"
+  ]
  }
 }
