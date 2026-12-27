@@ -1,0 +1,775 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / SEMINAR_FIGURE_20261227",
+ "physics_result": false,
+ "bed": {
+  "what": "small composite bed of GPU block 1 (new06, old06), pressed again on the processor",
+  "active_material_grains": 4,
+  "active_material_diameter_um": 2.0,
+  "electrolyte_grains": 24,
+  "electrolyte_diameter_um": 1.0,
+  "seed": 101,
+  "box_um": [
+   4.0,
+   4.0
+  ],
+  "sides": "periodic",
+  "start_height_um": 5.550286610921224,
+  "pack_sha256": "4dcf8e79a18ab8f5a920dad78dd136f383caaa8ae59b48ac7a3d1af1e8648cf3",
+  "material_points": 50840,
+  "surface_points": 9240,
+  "start": "grains placed at random without touching, no gravity: not a settled powder"
+ },
+ "grid": {
+  "cells_per_electrolyte_grain": 6,
+  "cell_um": 0.16666666666666666,
+  "nodes": [
+   24,
+   24,
+   46
+  ]
+ },
+ "materials": {
+  "material_0_AM_e_gpa": 140.0,
+  "material_0_AM_nu": 0.25,
+  "material_0_AM_sigma_y_gpa": 10.0,
+  "material_0_AM_rho": 2.9573170731707314,
+  "material_1_SE_e_gpa": 22.06,
+  "material_1_SE_nu": 0.36,
+  "material_1_SE_sigma_y_gpa": 0.3,
+  "material_1_SE_rho": 1.0
+ },
+ "friction_AM_SE_by_material": [
+  [
+   0.25,
+   0.25
+  ],
+  [
+   0.25,
+   0.0
+  ]
+ ],
+ "friction_words": "AM-AM 0.25, AM-SE 0.25, SE-SE 0; floor and lid without friction",
+ "lid": {
+  "target_gpa": 0.3,
+  "speed": "0.0025 x pressure wave speed of the electrolyte, a quarter of it from 0.75 x target on",
+  "hold_steps": 495,
+  "damping_hold": 0.05,
+  "damping_opening": 0.05
+ },
+ "rules": {
+  "old": "contact step of the old program (contact_rule legacy_pairwise, touch none, wall touch none; run with gpu2_run.py bed --old-rule as in block 1): grains push on each other as soon as they share a grid node; velocity fields given out once at the start",
+  "new": "contact step of engine v2 (simultaneous, touch local_gap, wall touch local_gap): grains push on each other only when their surfaces meet"
+ },
+ "porosity_words": "1 - grain volume before pressing / volume between floor and lid.  After the opening: height of the lid when it carried load for the last time.  solid_fraction counts the grains as compressed",
+ "panels": {
+  "poured": {
+   "porosity": 0.6698196249923252,
+   "solid_fraction": 0.33018037500767483,
+   "lid_height_um": 5.550286610921224,
+   "steps": 0
+  },
+  "old_held": {
+   "steps": 47415,
+   "lid_height_um": 2.8164805207207775,
+   "p_lid_gpa": 0.2810929742086249,
+   "p_floor_gpa": 0.2808843229772318,
+   "porosity": 0.34933130784492417,
+   "solid_fraction": 0.6465811423929981,
+   "beyond_floor_pct": [
+    0.0,
+    0.0
+   ],
+   "beyond_lid_pct": [
+    0.18035516655263112,
+    3.76226826608506
+   ],
+   "same_colour_nodes": 692,
+   "surface_points_lost": 24,
+   "am_share_inside": 0.8699505777009722
+  },
+  "old_released": {
+   "steps": 65849,
+   "bed_height_um": 3.9831716405073214,
+   "lid_height_at_the_end_um": 4.057495183279356,
+   "porosity": 0.5399154543185503,
+   "solid_fraction": 0.4601895773035782,
+   "springback_pct_from_the_lid": 41.42372408412649,
+   "springback_pct_from_the_points": 39.59473117219523,
+   "porosity_with_the_height_from_the_points": 0.5338873516396427,
+   "lid_pressure_at_the_end_gpa": 2.5702116996462877e-05,
+   "same_colour_nodes": 605
+  },
+  "new_held": {
+   "steps": 61195,
+   "lid_height_um": 2.076591441613148,
+   "p_lid_gpa": 0.27952059153414277,
+   "p_floor_gpa": 0.28171801167523775,
+   "porosity": 0.11749819431306663,
+   "solid_fraction": 0.8787386114751414,
+   "beyond_floor_pct": [
+    0.0,
+    0.8360596146855689
+   ],
+   "beyond_lid_pct": [
+    0.010405105762651795,
+    1.054162122864413
+   ],
+   "same_colour_nodes": 0,
+   "surface_points_lost": 0,
+   "am_share_inside": 0.8869786175239648
+  },
+  "new_released": {
+   "steps": 63429,
+   "bed_height_um": 2.15131891668335,
+   "lid_height_at_the_end_um": 2.226988900448131,
+   "porosity": 0.14815246573514718,
+   "solid_fraction": 0.851589561310384,
+   "springback_pct_from_the_lid": 3.5985641456824924,
+   "springback_pct_from_the_points": 4.975489362510599,
+   "porosity_with_the_height_from_the_points": 0.15932583923352306,
+   "lid_pressure_at_the_end_gpa": 1.7118936752532318e-10,
+   "same_colour_nodes": 0
+  },
+  "old_target_reached": {
+   "steps": 46920,
+   "lid_height_um": 2.8166747864062867,
+   "p_lid_gpa": 0.30086276607764373,
+   "p_floor_gpa": 0.30086766481802235,
+   "porosity": 0.34937618437810825,
+   "solid_fraction": 0.6463121445970466
+  },
+  "new_target_reached": {
+   "steps": 60700,
+   "lid_height_um": 2.0768054611612605,
+   "p_lid_gpa": 0.3018880915876037,
+   "p_floor_gpa": 0.30315624587957124,
+   "porosity": 0.11758913814059102,
+   "solid_fraction": 0.8783993602543417
+  }
+ },
+ "opening": {
+  "old": {
+   "lid_pressure_stays_under_10_pct_of_0.30_GPa": {
+    "lid_height_um": 3.000942936659835,
+    "rise_pct": 6.549394344536452,
+    "porosity": 0.389326709778299
+   },
+   "lid_pressure_stays_under_1_pct_of_0.30_GPa": {
+    "lid_height_um": 3.4169932032669057,
+    "rise_pct": 21.32138596834494,
+    "porosity": 0.4636817845743638
+   },
+   "energy_at_the_end_of_the_hold_GPa_x_lx3": {
+    "work_of_the_lid": 0.03826711788424585,
+    "elastic_in_the_grains": 0.025275108847352706,
+    "remainder_of_the_account": -0.03240635573412441,
+    "words": "a negative remainder means that energy was made"
+   }
+  },
+  "new": {
+   "lid_pressure_stays_under_10_pct_of_0.30_GPa": {
+    "lid_height_um": 2.114291789396313,
+    "rise_pct": 1.8154918212452298,
+    "porosity": 0.13323425551357293
+   },
+   "lid_pressure_stays_under_1_pct_of_0.30_GPa": {
+    "lid_height_um": 2.1317955222956395,
+    "rise_pct": 2.6583987382519325,
+    "porosity": 0.14035109008757507
+   },
+   "energy_at_the_end_of_the_hold_GPa_x_lx3": {
+    "work_of_the_lid": 0.03321531877891434,
+    "elastic_in_the_grains": 0.002452715230113009,
+    "remainder_of_the_account": 0.0036595960747491177,
+    "words": "a negative remainder means that energy was made"
+   }
+  }
+ },
+ "printed": {
+  "poured": "Porosity 67 %",
+  "old_held": "Porosity 35 %",
+  "old_released": "Porosity 54 %",
+  "new_held": "Porosity 12 %",
+  "new_released": "Porosity 15 %",
+  "old": "Old contact rule",
+  "new": "New contact rule"
+ },
+ "against_block_1": {
+  "old06": {
+   "block_1": {
+    "steps": 47735.0,
+    "p_lid_gpa": 0.280897,
+    "lid_height_um": 2.80907,
+    "porosity": 0.347616,
+    "solid_fraction": 0.648342
+   },
+   "here": {
+    "steps": 47415,
+    "p_lid_gpa": 0.2810929742086249,
+    "lid_height_um": 2.8164805207207775,
+    "porosity": 0.34933130784492417,
+    "solid_fraction": 0.6465811423929981
+   },
+   "difference_of_the_solid_fraction": -0.0017608576070018422,
+   "within_0_01": true,
+   "step_by_step": {
+    "p_lid_gpa": {
+     "frames": 263,
+     "largest": 0.04359753913549971,
+     "last": -0.000902617130180583,
+     "at_last": 47360
+    },
+    "porosity": {
+     "frames": 263,
+     "largest": 0.0016894432550593752,
+     "last": 0.0016892911303706404,
+     "at_last": 47360
+    },
+    "solid_fraction": {
+     "frames": 263,
+     "largest": 0.001621135046547817,
+     "last": -0.001621135046547817,
+     "at_last": 47360
+    },
+    "lid_height_um": {
+     "frames": 263,
+     "largest": 0.00729335257602548,
+     "last": 0.007290748851866979,
+     "at_last": 47360
+    }
+   }
+  },
+  "new06": {
+   "block_1": {
+    "steps": 61195.0,
+    "p_lid_gpa": 0.279481,
+    "lid_height_um": 2.07659,
+    "porosity": 0.117498,
+    "solid_fraction": 0.878738
+   },
+   "here": {
+    "steps": 61195,
+    "p_lid_gpa": 0.27952059153414277,
+    "lid_height_um": 2.076591441613148,
+    "porosity": 0.11749819431306663,
+    "solid_fraction": 0.8787386114751414
+   },
+   "difference_of_the_solid_fraction": 6.114751414099118e-07,
+   "within_0_01": true,
+   "step_by_step": {
+    "p_lid_gpa": {
+     "frames": 257,
+     "largest": 0.000439509822460743,
+     "last": 3.959153414279104e-05,
+     "at_last": 61195
+    },
+    "porosity": {
+     "frames": 257,
+     "largest": 4.992826382332893e-07,
+     "last": 1.9431306662320846e-07,
+     "at_last": 61195
+    },
+    "solid_fraction": {
+     "frames": 257,
+     "largest": 3.244709423033676e-06,
+     "last": 6.114751414099118e-07,
+     "at_last": 61195
+    },
+    "lid_height_um": {
+     "frames": 257,
+     "largest": 4.953185231748591e-06,
+     "last": 1.4416131479677574e-06,
+     "at_last": 61195
+    }
+   }
+  }
+ },
+ "block_1_solid_fraction_by_grid": {
+  "cells_per_electrolyte_grain": [
+   6,
+   8,
+   12,
+   16
+  ],
+  "old": [
+   0.648,
+   0.696,
+   0.742,
+   null
+  ],
+  "new": [
+   0.879,
+   0.853,
+   0.849,
+   0.849
+  ],
+  "source": "docs/data/suyoung_3d_gpu2_b1_436469_20261223/README.md"
+ },
+ "limits": [
+  "28 grains, 6 cells per electrolyte grain, one packing, one cut: a picture of the two rules, not a porosity to quote",
+  "the old rule's porosity depends on the grid (block 1: solid fraction 0.648 / 0.696 / 0.742 at 6 / 8 / 12 cells); the new rule's hardly from 8 cells on",
+  "the electrolyte grains of the old bed are not round: they are as deformed as those of the new one (see shape); what differs is that they do not touch",
+  "after the opening with the old rule the lid came free only 41 % higher: grains pushed apart, not springback; its 54 % depends on when the lid is called free (39 % at a tenth of the pressure, 46 % at a hundredth), that of the new rule hardly (13, 14, 15 %)",
+  "no gravity, no cohesion; electrolyte friction 0 and yield stress 0.30 GPa as in block 1, not the value found later for the pure electrolyte",
+  "the lid pressure sags from 0.30 to 0.28 GPa during the short hold, as in block 1",
+  "ragged edges and the thin spikes of some electrolyte grains in the old bed are in the material points too; their cause was not looked into"
+ ],
+ "runs": {
+  "old06": {
+   "status": "OK",
+   "parts": 1,
+   "steps": 65849,
+   "wall_s": 3038.2,
+   "s_per_step": 0.0461392606756215,
+   "cpu_threads": 1,
+   "schedule": {
+    "ended": "unload",
+    "reached_target": true,
+    "steps_load": 46920,
+    "steps_hold": 495,
+    "steps_unload": 18434,
+    "max_load_steps": 220960,
+    "slow_from_step": 38500,
+    "detached": true,
+    "detach_step": 17815,
+    "recontacts": 0
+   },
+   "transfer": "single",
+   "fast_math": true
+  },
+  "new06": {
+   "status": "OK",
+   "parts": 1,
+   "steps": 63429,
+   "wall_s": 3460.4,
+   "s_per_step": 0.05455527649262955,
+   "cpu_threads": 1,
+   "schedule": {
+    "ended": "unload",
+    "reached_target": true,
+    "steps_load": 60700,
+    "steps_hold": 495,
+    "steps_unload": 2234,
+    "max_load_steps": 220960,
+    "slow_from_step": 48560,
+    "detached": true,
+    "detach_step": 1615,
+    "recontacts": 0
+   },
+   "transfer": "single",
+   "fast_math": true
+  }
+ },
+ "cut": {
+  "plane": "x = 0.425 um",
+  "window_starts_um": 2.405,
+  "why": "place in a ranking by likeness to the whole bed (empty, AM and SE share of the cut against the mean of all 160 cuts, worse of the two pressed beds; cuts with two large AM sections and five SE grains or more come first)",
+  "place_of_160": 2,
+  "largest_departure_from_the_mean": 0.0459,
+  "first_place": {
+   "plane": "y = 0.875 um",
+   "largest_departure_from_the_mean": 0.031,
+   "why_not": "cuts through the ragged rim of one electrolyte grain of the old bed (5 pieces under 0.03 um2)"
+  },
+  "shares_of_this_cut": {
+   "poured": {
+    "empty": 0.6478040540540541,
+    "am": 0.18965215215215214,
+    "se": 0.1625437937937938,
+    "twice": 0.0,
+    "grains": [
+     0,
+     1,
+     4,
+     7,
+     8,
+     14,
+     19,
+     22,
+     24
+    ]
+   },
+   "old_held": {
+    "empty": 0.3558801775147929,
+    "am": 0.4106015779092702,
+    "se": 0.2335182445759369,
+    "twice": 0.0,
+    "grains": [
+     0,
+     1,
+     4,
+     7,
+     8,
+     14,
+     22,
+     24
+    ]
+   },
+   "old_released": {
+    "empty": 0.5779550209205021,
+    "am": 0.2614932008368201,
+    "se": 0.16055177824267783,
+    "twice": 0.0,
+    "grains": [
+     0,
+     1,
+     4,
+     7,
+     8,
+     14,
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "new_held": {
+    "empty": 0.11931057563587684,
+    "am": 0.5269076305220883,
+    "se": 0.3537817938420348,
+    "twice": 0.019812583668005354,
+    "grains": [
+     0,
+     1,
+     4,
+     7,
+     8,
+     18,
+     19,
+     22,
+     24,
+     25
+    ]
+   },
+   "new_released": {
+    "empty": 0.1368378552971576,
+    "am": 0.5131459948320414,
+    "se": 0.35001614987080104,
+    "twice": 0.009391149870801033,
+    "grains": [
+     0,
+     1,
+     4,
+     7,
+     8,
+     18,
+     19,
+     22,
+     24,
+     25
+    ]
+   }
+  },
+  "mean_shares_of_all_cuts": {
+   "poured": {
+    "empty": 0.67429375,
+    "am": 0.186899375,
+    "se": 0.13880625,
+    "twice": 0.0
+   },
+   "old_held": {
+    "empty": 0.372058125,
+    "am": 0.36474625,
+    "se": 0.26318937499999995,
+    "twice": 7.6875e-05
+   },
+   "new_held": {
+    "empty": 0.151005625,
+    "am": 0.49872249999999996,
+    "se": 0.350265,
+    "twice": 0.012385000000000002
+   }
+  },
+  "words": "empty share of the drawn surfaces is a little larger than the porosity: overlapping surfaces and what reaches behind floor and lid count once or not at all"
+ },
+ "shape": {
+  "poured": {
+   "AM_sphericity": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "AM_longest_over_shortest": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "AM_radius_scatter": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE_sphericity": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "SE_longest_over_shortest": [
+    1.007,
+    1.007,
+    1.007
+   ],
+   "SE_radius_scatter": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE_surface_touching_a_neighbour": 0.002,
+   "SE_surface_by_distance_to_the_next_grain": {
+    "-0.5 to -0.25 cells": 0.0,
+    "-0.25 to 0 cells": 0.0,
+    "0 to 0.25 cells": 0.002,
+    "0.25 to 0.5 cells": 0.013,
+    "0.5 to 0.75 cells": 0.031,
+    "0.75 to 1 cells": 0.045,
+    "1 to 1.25 cells": 0.058,
+    "1.25 to 1.5 cells": 0.066,
+    "1.5 to 1.75 cells": 0.076,
+    "1.75 to 2 cells": 0.079
+   },
+   "median_distance_of_SE_surface_within_2_cells_um": 0.231,
+   "surface_points_left_out": 0
+  },
+  "old_held": {
+   "AM_sphericity": [
+    0.997,
+    0.998,
+    0.999
+   ],
+   "AM_longest_over_shortest": [
+    1.002,
+    1.002,
+    1.004
+   ],
+   "AM_radius_scatter": [
+    0.004,
+    0.004,
+    0.005
+   ],
+   "SE_sphericity": [
+    0.543,
+    0.83,
+    0.969
+   ],
+   "SE_longest_over_shortest": [
+    1.084,
+    1.406,
+    1.784
+   ],
+   "SE_radius_scatter": [
+    0.051,
+    0.137,
+    0.22
+   ],
+   "SE_surface_touching_a_neighbour": 0.048,
+   "SE_surface_by_distance_to_the_next_grain": {
+    "-0.5 to -0.25 cells": 0.006,
+    "-0.25 to 0 cells": 0.003,
+    "0 to 0.25 cells": 0.012,
+    "0.25 to 0.5 cells": 0.079,
+    "0.5 to 0.75 cells": 0.163,
+    "0.75 to 1 cells": 0.214,
+    "1 to 1.25 cells": 0.198,
+    "1.25 to 1.5 cells": 0.116,
+    "1.5 to 1.75 cells": 0.051,
+    "1.75 to 2 cells": 0.032
+   },
+   "median_distance_of_SE_surface_within_2_cells_um": 0.156,
+   "surface_points_left_out": 68
+  },
+  "old_released": {
+   "AM_sphericity": [
+    0.997,
+    0.998,
+    0.998
+   ],
+   "AM_longest_over_shortest": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "AM_radius_scatter": [
+    0.004,
+    0.004,
+    0.005
+   ],
+   "SE_sphericity": [
+    0.486,
+    0.805,
+    0.97
+   ],
+   "SE_longest_over_shortest": [
+    1.079,
+    1.377,
+    1.756
+   ],
+   "SE_radius_scatter": [
+    0.052,
+    0.144,
+    0.251
+   ],
+   "SE_surface_touching_a_neighbour": 0.045,
+   "SE_surface_by_distance_to_the_next_grain": {
+    "-0.5 to -0.25 cells": 0.001,
+    "-0.25 to 0 cells": 0.0,
+    "0 to 0.25 cells": 0.0,
+    "0.25 to 0.5 cells": 0.013,
+    "0.5 to 0.75 cells": 0.041,
+    "0.75 to 1 cells": 0.082,
+    "1 to 1.25 cells": 0.125,
+    "1.25 to 1.5 cells": 0.141,
+    "1.5 to 1.75 cells": 0.139,
+    "1.75 to 2 cells": 0.124
+   },
+   "median_distance_of_SE_surface_within_2_cells_um": 0.223,
+   "surface_points_left_out": 158
+  },
+  "new_held": {
+   "AM_sphericity": [
+    0.999,
+    1.0,
+    1.0
+   ],
+   "AM_longest_over_shortest": [
+    1.001,
+    1.003,
+    1.005
+   ],
+   "AM_radius_scatter": [
+    0.001,
+    0.003,
+    0.004
+   ],
+   "SE_sphericity": [
+    0.669,
+    0.926,
+    0.982
+   ],
+   "SE_longest_over_shortest": [
+    1.065,
+    1.495,
+    3.558
+   ],
+   "SE_radius_scatter": [
+    0.047,
+    0.132,
+    0.285
+   ],
+   "SE_surface_touching_a_neighbour": 0.546,
+   "SE_surface_by_distance_to_the_next_grain": {
+    "-0.5 to -0.25 cells": 0.06,
+    "-0.25 to 0 cells": 0.308,
+    "0 to 0.25 cells": 0.177,
+    "0.25 to 0.5 cells": 0.12,
+    "0.5 to 0.75 cells": 0.08,
+    "0.75 to 1 cells": 0.058,
+    "1 to 1.25 cells": 0.047,
+    "1.25 to 1.5 cells": 0.039,
+    "1.5 to 1.75 cells": 0.033,
+    "1.75 to 2 cells": 0.028
+   },
+   "median_distance_of_SE_surface_within_2_cells_um": 0.023,
+   "surface_points_left_out": 0
+  },
+  "new_released": {
+   "AM_sphericity": [
+    0.999,
+    1.0,
+    1.0
+   ],
+   "AM_longest_over_shortest": [
+    1.0,
+    1.001,
+    1.001
+   ],
+   "AM_radius_scatter": [
+    0.001,
+    0.001,
+    0.003
+   ],
+   "SE_sphericity": [
+    0.672,
+    0.929,
+    0.984
+   ],
+   "SE_longest_over_shortest": [
+    1.061,
+    1.478,
+    3.517
+   ],
+   "SE_radius_scatter": [
+    0.044,
+    0.129,
+    0.284
+   ],
+   "SE_surface_touching_a_neighbour": 0.489,
+   "SE_surface_by_distance_to_the_next_grain": {
+    "-0.5 to -0.25 cells": 0.027,
+    "-0.25 to 0 cells": 0.217,
+    "0 to 0.25 cells": 0.245,
+    "0.25 to 0.5 cells": 0.141,
+    "0.5 to 0.75 cells": 0.093,
+    "0.75 to 1 cells": 0.062,
+    "1 to 1.25 cells": 0.047,
+    "1.25 to 1.5 cells": 0.041,
+    "1.5 to 1.75 cells": 0.036,
+    "1.75 to 2 cells": 0.03
+   },
+   "median_distance_of_SE_surface_within_2_cells_um": 0.037,
+   "surface_points_left_out": 0
+  }
+ },
+ "surface_volume_over_engine_volume": {
+  "poured": {
+   "least": 0.999,
+   "median": 0.999,
+   "most": 0.999
+  },
+  "old_held": {
+   "least": 0.959,
+   "median": 1.002,
+   "most": 1.024
+  },
+  "old_released": {
+   "least": 0.938,
+   "median": 1.005,
+   "most": 1.037
+  },
+  "new_held": {
+   "least": 0.999,
+   "median": 1.002,
+   "most": 1.007
+  },
+  "new_released": {
+   "least": 0.998,
+   "median": 1.001,
+   "most": 1.007
+  }
+ },
+ "least_colour_distance_of_neighbours_lab": 30.539182976966007,
+ "code": {
+  "engine_sha256": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+  "runner_sha256": "80e9afee46edd42a2cf3089dfa1aa5f4885f3bae384624ed1e71240e99e4c7c6",
+  "repository_commit": "b18725934",
+  "engine_of_block_1_sha256": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95",
+  "words": "the engine file has since got a choice of the transfer; 'single' (used here) is that of block 1",
+  "versions": [
+   "Python 3.10.20",
+   "NumPy 1.26.4",
+   "Taichi 1.7.3",
+   "x64 processor"
+  ]
+ },
+ "states": {
+  "poured": "states/poured.npz",
+  "old_held": "states/old_held.npz",
+  "old_released": "states/old_released.npz",
+  "new_held": "states/new_held.npz",
+  "new_released": "states/new_released.npz"
+ },
+ "figures": [
+  "figA_bed_old_new",
+  "figA_bed_old_new_2x3",
+  "figB_bed_held"
+ ]
+}
