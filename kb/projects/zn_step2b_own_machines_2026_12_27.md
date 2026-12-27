@@ -3,7 +3,7 @@ title: "Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 �
 date: 2026-12-27
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, gabia, kgy, hit2, cpu, runbook]
-status: gabia 여섯 종 시작 (12-28 00:17) · 요오드 네 종은 kgy 와 hit2 가운데 한 곳 (사용자가 고른다) · ibb 줄은 붙이지 않는다 · 원장 개정 3 active
+status: 둘째 묶음 열 종이 다 돈다 — gabia 여섯 종 (12-28 00:17 시작) · hit2 요오드 네 종 (12-28 01:21 시작) · ⛔ kgy 줄과 ibb 줄은 붙이지 않는다 · 원장 개정 3 active
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -19,6 +19,8 @@ evidenceScope: single-source
 
 사용자 12-27 *'ibb는 지금 내 자리 ip가 바뀌어서 접속이 안돼 … 우선 kgy gabia에서 진행하자'* 남은 열 종을 ibb 대신 우리 기계의 CPU 에서 돌려요. 첫 묶음의 답을 기다리지 않고 시작하는 것은 이미 비준된 개정 2 그대로이고 (`D-2026-12-24-zn-binder-cluster-amend2`), 개정 2 에 ibb 로 적힌 '도는 곳' 을 바꾸는 개정 3 도 비준됐어요 (`D-2026-12-27-zn-binder-cluster-amend3` · 사용자 12-28 *'네 가지 권고대로'*). **값은 첫 묶음을 읽은 뒤에만 읽어요.** 확인에 걸리면 카드가 정한 계산을 더 얹어요 — 돌린 것을 버리지 않아요.
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 첫 묶음 `kb/projects/zn_step2_start_lines_2026_12_24.md` · 쓰지 않는 ibb 줄 `kb/projects/zn_step2b_ibb_lines_2026_12_24.md`.
+
+⏩ **12-28 01:21**: 요오드 네 종은 **hit2** 에서 시작했어요 (사용자 화면 01:24:32 · 단일점 5 / 48). 그래서 아래 표의 kgy 줄은 쓰지 않아요.
 
 | 기계 | 종 | 언제 | 어림 (시간) |
 |---|---|---|---|

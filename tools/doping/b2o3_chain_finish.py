@@ -2,6 +2,8 @@
 """b2o3_chain_finish.py — gabia 의 B₂O₃ 사슬 (2 번 후보 이완 셋 · 전자구조 셋) 이 끝난 뒤 한 줄로: 판독 둘 → 고르기 · 가리기 → 누출 검사 → 커밋 하나 → push. 표준 라이브러리만.
 
   python3 -I b2o3_chain_finish.py [--no_push]        python3 b2o3_chain_finish.py --selftest
+  python3 -I b2o3_chain_finish.py --es_only          (12-28) 원본은 이미 올라갔고 전자구조 판독만 멈췄을 때 — 고친 판독기를 저장소에서 꺼내 다시 읽고 결과 셋만 새 폴더 (ES_DEST) 에 올린다.
+      원자마다의 PDOS (942 개) 가 기계에만 있어서 기계에서 읽는다 · 사슬 · 원본 · 작업 폴더의 도구는 안 건드린다 (임시 폴더에 꺼내 쓴다)
   붙이는 줄 = kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md (g)
 
 순서: ① 사슬이 끝났나 (DONE · tmux) · 판독 도구 여섯의 지문 → ② 판독 — 비준된 도구를 그대로 부른다 (검사용 CPU 파이썬 · QE 아님 · 값은 화면에 안 찍는다):
@@ -36,6 +38,9 @@ PINS = {"tools/doping/b2o3_bo_dft_relax2.py": "697d1c01918cc5b1d00d7a4c02abfa8a1
         "tools/doping/b2o3_bo_dft.py": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b", "tools/doping/b2o3_bo_readout.py": "872d91f7508ad21c3d67f373bee228bd894994b731a77f69525818db3a8967cf",
         "tools/sei/extract_gap.py": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431"}
 RX, ES = {"q1_FP": "rx_FP_cfg0019", "q2_FB": "rx_FB_cfg0015", "q3_Ffree": "rx_Ffree_cfg0017"}, ["es_FB_cfg0040", "es_FP_cfg0015", "es_Ffree_cfg0039"]
+ES_DEST, ES_OUT = "db/raw/b2o3_bo_es_read_2026_12_28", ["es_gap.json", "es_dos_pdos_origin.csv", "es_verdict.json"]
+ES_PINS = {**{k: v for k, v in PINS.items() if not k.endswith("relax2.py")}, "tools/doping/b2o3_bo_dft_es.py": "9205e35c4af3515fef822c2c26a6d1d96a9869bf3235206b87e17fa58832fb80", "tools/sei/electronic_class.py": "fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464",
+           "db/structures/modelc_V0_k663.xyz": "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6"}      # --es_only 가 저장소에서 꺼내 쓰는 것
 STEP = ["01_NONE.json", "02_scf.in", "02_scf.out", "03_nscf_gap.in", "03_nscf_gap.out", "04_NONE.json", "05_dos.in", "05_dos.out", "06_projwfc.in", "06_projwfc.out", "gap.json"]
 MAX_FILE, MAX_ALL, GZ = 60e6, 120e6, 1 << 20      # 올리는 크기 (눌러 놓은 뒤) 의 한도 · 이보다 크면 누른다
 
@@ -170,21 +175,25 @@ def main_run(a, say=print, home=None, user=None, host=None):
         files["READ_ERRORS.txt"] = err.encode("utf-8")
     out, raw, n_red, size = pack(J, files, home, user, host); say(f"   파일 {len(out)} · {size / 1e6:.1f} MB · 가린 곳 {n_red} · 누출 0 · 기계에 두는 것: 원자마다의 PDOS {sum(v['pdos_atm_files'] for v in left.values())} 개 · tmp")
     out["RAW_SHA256SUMS"] = "".join(f"{h}  {k}\n" for k, h in sorted(raw.items())).encode("utf-8")
+    return publish(a, J, out, DEST, "b2o3_chain_finish/v1", {"redactions": n_red, "reading": {k: {"rc": r["rc"], "had_verdict_before": r["had"]} for k, r in R.items()}, "left_on_machine": left},
+                   "raw: B2O3 gabia 사슬 회수 — 2 번 후보 이완 셋 · 전자구조 셋 (" + ("⚠ 판독이 멈춘 것: " + " · ".join(k for k, r in R.items() if r["rc"]) if err else "판독까지") + " · 값은 저장소에서 읽는다)\n", say, home, user, host)
+
+
+def publish(a, J, out, dest, schema, rec, msg, say, home, user, host):
+    """⑤ 새 폴더 하나짜리 커밋 → ⑥ push. 이미 같은 내용이면 0 · 다른 내용이면 덮지 않는다."""
     say("== ⑤ 커밋 만들기 (작업 폴더는 안 건드린다)"); g = J.Git(a.repo); ref = f"refs/gbfetch/b{os.getpid()}"; g("fetch", "-q", "origin", f"+refs/heads/{BR}:{ref}"); tip = g.out("rev-parse", ref); g("update-ref", "-d", ref)
-    have = dict(reversed(x.split("\t", 1)) for x in g.out("ls-tree", "-r", tip, DEST + "/").split("\n") if x)
+    have = dict(reversed(x.split("\t", 1)) for x in g.out("ls-tree", "-r", tip, dest + "/").split("\n") if x)
     if have:
-        same = {k: v.split()[2] for k, v in have.items() if not k.endswith(("/COLLECT.json", "/SHA256SUMS"))} == {f"{DEST}/{k}": g.out("hash-object", "--stdin", inp=b) for k, b in out.items()}
+        same = {k: v.split()[2] for k, v in have.items() if not k.endswith(("/COLLECT.json", "/SHA256SUMS"))} == {f"{dest}/{k}": g.out("hash-object", "--stdin", inp=b) for k, b in out.items()}
         if not same:
-            raise Stop(4, f"{DEST} 에 다른 내용이 이미 있다 — 덮지 않는다")
-        say(f"✅ 같은 내용이 이미 올라가 있다 — {DEST}"); return 0
-    out["COLLECT.json"] = (json.dumps({"schema": "b2o3_chain_finish/v1", "collected": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "tip": tip, "tool_sha256": sha(read_file(os.path.abspath(__file__))), "redactions": n_red,
-                                       "reading": {k: {"rc": r["rc"], "had_verdict_before": r["had"]} for k, r in R.items()}, "left_on_machine": left}, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
-    out["SHA256SUMS"] = "".join(f"{sha(b)}  {k}\n" for k, b in sorted(out.items())).encode("utf-8"); t, blobs = tree(g, out); top = J.graft(g, tip, DEST.split("/"), t)
-    msg = "raw: B2O3 gabia 사슬 회수 — 2 번 후보 이완 셋 · 전자구조 셋 (" + ("⚠ 판독이 멈춘 것: " + " · ".join(k for k, r in R.items() if r["rc"]) if err else "판독까지") + " · 값은 저장소에서 읽는다)\n"
+            raise Stop(4, f"{dest} 에 다른 내용이 이미 있다 — 덮지 않는다")
+        say(f"✅ 같은 내용이 이미 올라가 있다 — {dest}"); return 0
+    out["COLLECT.json"] = (json.dumps({"schema": schema, "collected": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "tip": tip, "tool_sha256": sha(read_file(os.path.abspath(__file__))), **rec}, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    out["SHA256SUMS"] = "".join(f"{sha(b)}  {k}\n" for k, b in sorted(out.items())).encode("utf-8"); t, blobs = tree(g, out); top = J.graft(g, tip, dest.split("/"), t)
     c = g.out("commit-tree", top, "-p", tip, "-F", "-", inp=msg.encode("utf-8")); d = [x for x in g.out("diff-tree", "-r", "--name-status", tip, c).split("\n") if x]
     if len(d) != len(out) or any(not x.startswith("A\t") for x in d):
         raise Stop(4, "만든 커밋이 '새 폴더 더하기' 가 아니다 — 올리지 않는다")
-    say(f"   {DEST} · 새 파일 {len(d)} · 다른 파일 0 · 커밋 {c[:12]}")
+    say(f"   {dest} · 새 파일 {len(d)} · 다른 파일 0 · 커밋 {c[:12]}")
     if a.no_push:
         say(f"✅ 커밋까지 (push 안 함) {c}"); return 0
     say("== ⑥ push — GitHub 아이디와 토큰을 묻는다 (토큰은 화면에 안 보인다)"); sys.stdout.flush(); p = g("push", "origin", f"{c}:refs/heads/{BR}", tty=True, check=False); t = (p.stdout or b"").decode("utf-8", "replace")
@@ -194,7 +203,36 @@ def main_run(a, say=print, home=None, user=None, host=None):
         if re.search(r"Authentication failed|Invalid username|could not read (Username|Password)|terminal prompts disabled|403", t):
             raise Stop(4, "아이디나 토큰이 안 맞는다 — 같은 줄을 다시 붙인다 (계산 결과는 그대로 있다)")
         raise Stop(4, "push 가 안 됐다 — " + J.redact(t.strip()[-300:], J.masks(home, user, host))[0])
-    say(f"✅ 올렸다 — {c[:12]} · {DEST}"); return 0
+    say(f"✅ 올렸다 — {c[:12]} · {dest}"); return 0
+
+
+def es_only(a, say=print, home=None, user=None, host=None):
+    """고친 전자구조 판독기 (저장소의 판) 로 다시 읽고 결과 셋만 올린다. 이미 읽었으면 읽지 않고 올리기만 한다."""
+    home, user, host = home or os.path.expanduser("~"), user or getpass.getuser(), host or socket.gethostname()
+    say("== ① 고친 판독기를 저장소에서 꺼낸다 (GPU 를 안 쓴다)"); J = lib(a.repo, a.ref); E = os.path.join(a.run, "s12_es"); T = tempfile.mkdtemp(prefix="b2o3es_")
+    try:
+        for k, h in ES_PINS.items():
+            b = subprocess.run(["git", "-C", a.repo, "show", f"{a.ref}:{k}"], stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+            if sha(b) != h:
+                raise Stop(3, f"{k} 의 지문이 다르다 — 저장소가 이 줄과 달라졌다")
+            os.makedirs(os.path.dirname(os.path.join(T, k)), exist_ok=True)
+            with open(os.path.join(T, k), "wb") as f:
+                f.write(b)
+        have = [n for n in ES_OUT if os.path.isfile(os.path.join(E, n))]
+        if have and len(have) != len(ES_OUT):
+            raise Stop(2, "판정 파일이 일부만 있다 — " + " · ".join(have))
+        say(f"   {len(ES_PINS)} 개 지문 맞음"); say("== ② 판독 (검사용 CPU 파이썬 · QE 아님 · 값은 화면에 안 찍는다)")
+        if not have:
+            rc, s = call(a.py, T, "b2o3_bo_dft_es.py", "read", "--plan", os.path.join(E, "es_plan.json"), "--window", "-8", "0")
+            if rc or not all(os.path.isfile(os.path.join(E, n)) for n in ES_OUT):
+                raise Stop(2, "판독이 또 멈췄다 (올린 것 없음 · 계산 결과는 그대로) · " + re.sub(r"\d", "#", " / ".join(x.strip() for x in s.strip().split("\n")[-4:]))[:400])
+        say("   전자구조 셋: " + ("이미 읽어 뒀다" if have else "읽었다")); say("== ③ 가리기 · ④ 누출 검사")
+        out, raw, n_red, size = pack(J, {n: os.path.join(E, n) for n in ES_OUT}, home, user, host); say(f"   파일 {len(out)} · {size / 1e6:.1f} MB · 가린 곳 {n_red} · 누출 0")
+        out["RAW_SHA256SUMS"] = "".join(f"{h}  {k}\n" for k, h in sorted(raw.items())).encode("utf-8")
+        return publish(a, J, out, ES_DEST, "b2o3_chain_finish/es_only/v1", {"redactions": n_red, "reader_sha256": ES_PINS["tools/doping/b2o3_bo_dft_es.py"], "had_verdict_before": bool(have), "raw_of": DEST},
+                       "raw: B2O3 전자구조 셋 판독 — 고친 판독기로 (띠틈 기록 · 원소별 DOS 표 · 판정 파일 · 값은 저장소에서 읽는다)\n", say, home, user, host)
+    finally:
+        shutil.rmtree(T, ignore_errors=True)
 
 
 # ── 자체 시험 ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -214,7 +252,7 @@ print("  판정 파일을 썼다")
 
 
 def selftest():
-    n = [0, 0]; G = globals(); keep = {k: G[k] for k in ("PINS", "LIB_SHA", "MAX_ALL")}; env = dict(os.environ); me = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = tempfile.mkdtemp(prefix="b2o3fin_")
+    n = [0, 0]; G = globals(); keep = {k: G[k] for k in ("PINS", "ES_PINS", "LIB_SHA", "MAX_ALL")}; env = dict(os.environ); me = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = tempfile.mkdtemp(prefix="b2o3fin_")
 
     def chk(c, m):
         n[1] += 1; n[0] += bool(c)
@@ -226,6 +264,9 @@ def selftest():
         os.environ.update(GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_COUNT="0", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t", PATH=os.path.join(T, "bin") + os.pathsep + env["PATH"])
         O, S, W, home, host = os.path.join(T, "o.git"), os.path.join(T, "repo"), os.path.join(T, "wt"), "/root", "srv-test77.example"; w(os.path.join(T, "bin", "tmux"), "#!/bin/sh\n[ -e " + os.path.join(T, "TMUX") + " ]\n"); os.chmod(os.path.join(T, "bin", "tmux"), 0o755)
         git("init", "-q", "--bare", O); git("init", "-q", S); git("checkout", "-q", "-b", BR, c=S); w(os.path.join(S, LIB), open(os.path.join(me, LIB), encoding="utf-8").read()); w(os.path.join(S, "db/raw/other/a.txt"), "a\n"); w(os.path.join(S, "README"), "r\n")
+        for k in ES_PINS:
+            w(os.path.join(S, k), STUB if k.endswith("_es.py") else "# " + k + "\n")
+        G["ES_PINS"] = {k: sha(read_file(os.path.join(S, k))) for k in ES_PINS}
         git("add", "-A", c=S); git("commit", "-q", "-m", "base", c=S); git("remote", "add", "origin", O, c=S); git("push", "-q", "origin", BR, c=S); git("fetch", "-q", "origin", BR, c=S)
         for k in PINS:
             w(os.path.join(W, k), STUB if k.endswith(("relax2.py", "_es.py")) else "# " + k + "\n")
@@ -248,7 +289,7 @@ def selftest():
         def go(R, **k):
             L = []; a = argparse.Namespace(run=R, wt=W, py=sys.executable, repo=S, ref="FETCH_HEAD", no_push=k.pop("no_push", False))
             try:
-                rc = main_run(a, L.append, home=home, user="root", host=host)
+                rc = (es_only if k.get("es") else main_run)(a, L.append, home=home, user="root", host=host)
             except Stop as e:
                 rc = e.rc; L.append("⛔ " + str(e))
             return rc, "\n".join(L)
@@ -268,6 +309,16 @@ def selftest():
         git("push", "-q", "-f", "origin", f"{t0}:refs/heads/{BR}", c=S); R = mk("r3"); w(os.path.join(R, "s9_relax2/MODE"), "badcheck"); rc, o = go(R); chk(rc == 0 and "2 번 후보 이완 셋: ⚠" in o and not os.path.exists(os.path.join(R, "s9_relax2/relax2_verdict.json")), "⛔음성: 이완 출력의 검사가 안 맞으면 읽지 않는다"); git("push", "-q", "-f", "origin", f"{t0}:refs/heads/{BR}", c=S)
         R = mk("r4"); os.remove(os.path.join(R, "chain_b2o3/DONE")); rc, o = go(R); chk(rc == 2 and "DONE" in o, "⛔음성: 사슬이 안 끝났으면 멈춘다"); w(os.path.join(R, "chain_b2o3/DONE"), "x"); w(os.path.join(R, "chain_b2o3/STOP"), "x"); chk(go(R)[0] == 2, "⛔음성: 멈춘 표시가 있으면 멈춘다"); os.remove(os.path.join(R, "chain_b2o3/STOP"))
         w(os.path.join(T, "TMUX"), ""); rc, o = go(R); chk(rc == 2 and "tmux" in o, "⛔음성: 사슬의 tmux 가 있으면 멈춘다"); os.remove(os.path.join(T, "TMUX")); os.remove(os.path.join(R, "s12_es/es/es_FP_cfg0015/06_projwfc.out")); rc, o = go(R); chk(rc == 2 and "06_projwfc.out" in o and tipf() == t0, "⛔음성: 출력이 하나 없으면 올리지 않는다")
+        # 전자구조만 다시 (--es_only)
+        R = mk("e1"); had = set(os.listdir(tempfile.gettempdir())); rc, o = go(R, es=True, no_push=True); chk(rc == 0 and "push 안 함" in o and tipf() == t0 and open(os.path.join(R, "s12_es/CALLS")).read() == "b2o3_bo_dft_es.py read --window -8 0\n", "es_only: 저장소에서 꺼낸 판독기를 카드의 창으로 한 번 부른다")
+        w(os.path.join(R, "s12_es/es_gap.json"), json.dumps({"path": "/root/runs", "gap": 1}) + "\n"); rc, o = go(R, es=True); mine = sorted(x[len(ES_DEST) + 1:] for x in ls() if x.startswith(ES_DEST + "/"))
+        chk(rc == 0 and "✅ 올렸다" in o and "이미 읽어 뒀다" in o and mine == sorted(ES_OUT + ["COLLECT.json", "RAW_SHA256SUMS", "SHA256SUMS"]) and not any(x.startswith(DEST + "/") for x in ls()) and "/root" not in git("show", f"{BR}:{ES_DEST}/es_gap.json", c=O) and "1 개" not in o.split("== ②")[0], "es_only: 결과 셋만 새 폴더에 올린다 (홈 폴더는 가린다 · 이미 읽었으면 다시 안 읽는다)")
+        chk(json.loads(git("show", f"{BR}:{ES_DEST}/COLLECT.json", c=O))["reader_sha256"] == G["ES_PINS"]["tools/doping/b2o3_bo_dft_es.py"] and not [x for x in set(os.listdir(tempfile.gettempdir())) - had if x.startswith("b2o3es_")], "es_only: 어느 판독기로 읽었는지 적고 · 임시 폴더를 치운다")
+        t2 = tipf(); rc, o = go(R, es=True); chk(rc == 0 and "이미 올라가 있다" in o and tipf() == t2, "es_only: 다시 붙이면 새로 올리지 않는다"); w(os.path.join(R, "s12_es/es_verdict.json"), "{\"x\": 1}\n"); rc, o = go(R, es=True); chk(rc == 4 and "덮지 않는다" in o and tipf() == t2, "⛔음성: es_only — 다른 내용이 이미 있으면 덮지 않는다"); git("push", "-q", "-f", "origin", f"{t0}:refs/heads/{BR}", c=S)
+        R = mk("e2"); w(os.path.join(R, "s12_es/MODE"), "fail"); rc, o = go(R, es=True); chk(rc == 2 and "판독이 또 멈췄다" in o and "7.25" not in o and tipf() == t0, "⛔음성: es_only — 판독이 멈추면 아무것도 안 올린다 (화면의 숫자는 가린다)")
+        os.remove(os.path.join(R, "s12_es/MODE")); w(os.path.join(R, "s12_es/es_gap.json"), "{}\n"); rc, o = go(R, es=True); chk(rc == 2 and "일부만" in o and tipf() == t0, "⛔음성: es_only — 판정 파일이 일부만 있으면 멈춘다")
+        R = mk("e3"); good = G["ES_PINS"]; G["ES_PINS"] = {**good, "tools/sei/electronic_class.py": "0" * 64}; rc, o = go(R, es=True); chk(rc == 3 and "electronic_class.py" in o and not os.path.exists(os.path.join(R, "s12_es/CALLS")) and tipf() == t0, "⛔음성: es_only — 꺼낸 도구 하나라도 지문이 다르면 읽지도 올리지도 않는다"); G["ES_PINS"] = good
+        chk(all(sha(read_file(os.path.join(me, k))) == h for k, h in keep["ES_PINS"].items()), "es_only 가 꺼내 쓰는 진짜 파일 여섯의 지문이 박은 것과 같다")
         R = mk("r5"); p = os.path.join(W, "tools/sei/extract_gap.py"); t = open(p).read(); w(p, t + "#\n"); rc, o = go(R); chk(rc == 3 and "extract_gap.py" in o and not os.path.exists(os.path.join(R, "s12_es/CALLS")), "⛔음성: 판독 도구가 바뀌어 있으면 읽지도 올리지도 않는다"); w(p, t)
         G["LIB_SHA"] = "0" * 64; chk(go(R)[0] == 3, "⛔음성: 회수 도구의 지문이 다르면 멈춘다"); G["LIB_SHA"] = keep["LIB_SHA"]; w(os.path.join(R, "chain_b2o3/chain.log"), "ghp_abcdef\n"); rc, o = go(R); chk(rc == 3 and "토큰" in o and tipf() == t0, "⛔음성: 토큰 꼴이 있으면 올리지 않는다")
         w(os.path.join(R, "chain_b2o3/chain.log"), "ok\n"); G["MAX_ALL"] = 10; chk(go(R)[0] == 3 and tipf() == t0, "⛔음성: 너무 크면 올리지 않는다"); G["MAX_ALL"] = keep["MAX_ALL"]
@@ -278,13 +329,13 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="gabia 의 B₂O₃ 사슬 판독 · 회수"); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--no_push", action="store_true")
+    ap = argparse.ArgumentParser(description="gabia 의 B₂O₃ 사슬 판독 · 회수"); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--no_push", action="store_true"); ap.add_argument("--es_only", action="store_true")
     ap.add_argument("--run", default="/data/work/runs/b2o3_bo_2026_11_09"); ap.add_argument("--wt", default="/data/work/wt_b2o3_chain"); ap.add_argument("--py", default="/data/apps/miniforge3/envs/uma/bin/python")
     ap.add_argument("--repo", default="/data/work/repo"); ap.add_argument("--ref", default="FETCH_HEAD"); a = ap.parse_args()
     if a.selftest:
         return selftest()
     try:
-        return main_run(a)
+        return es_only(a) if a.es_only else main_run(a)
     except Stop as e:
         print("⛔ " + str(e)); return e.rc
 

@@ -28,7 +28,8 @@ tools/sei/extract_gap.py 의 gap_from_text (SEI · CEI · [혁주] 체인의 정
 출력 결속 (잡마다 · 하나라도 걸리면 아무것도 안 쓴다): utf-8 strict · 한 출력 = 한 실행 · JOB DONE 하나 · QE 판 7.4.1 · 입력 이름 ·
 원자 수 · 전자 수 = Σ 조성 × 가전자 (총전하 0) · PP 이름 · MD5 · Zval = 9 단계 계획 · ecut · PBE · 비스핀 · 셀 축 · 처음 좌표 =
 입력 · **smearing · Fermi 줄 없음 (fixed 점유의 증거)** · k 점이 요청 격자를 시간 반전만으로 정확히 덮음 (판 고정 kmesh_problems) ·
-SCF 수렴 · nscf: 'Band Structure Calculation' · 'End of band structure calculation' 한 번 · ethr = 0.1·conv_thr/nelec ·
+SCF 수렴 · nscf: 'Band Structure Calculation' · 'End of band structure calculation' 한 번 · ethr = max(1e-13, 0.1·conv_thr/nelec)
+(QE 7.4.1 PW/src/setup.f90 의 바닥 — 12-28 에 첫 실측 출력을 보고 고친 꼴) ·
 nbnd 388 · 띠 블록 30 개 × 388 값 (유한) · projwfc: 같은 k · 같은 고유값 (0.002 eV) · 'Program PROJWFC v.7.4.1' · JOB DONE.
 
 ⛔ 이 도구가 못 하는 것
@@ -41,8 +42,9 @@ nbnd 388 · 띠 블록 30 개 × 388 값 (유한) · projwfc: 같은 k · 같은
   · 띠틈을 '가족의 띠틈' 으로 일반화하지 않는다 (카드 판독_계약 서술_한계 — '선택한 대표 구조의 띠틈' · 부모 · 자식 해시).
   · 위조 방지 장치가 아니다 — 형식 · 내부 관계까지 일관되게 바꾼 숫자는 못 가린다 (9 단계 도구 범위_밖 과 같다).
   · 출력 형식은 QE 7.4.1 의 SCF · nscf (fixed · verbosity 기본) · projwfc.x (nspin 1) 출력 꼴이다 — 다른 판 · verbosity high ·
-    스핀은 범위 밖 (만나면 멈춘다). nscf · projwfc 꼴은 QE 소스의 출력 형식으로 맞췄고 저장소에 실측 출력이 없다 — 첫 실측 출력에서
-    꼴이 어긋나면 값을 읽기 전에 멈춘다 (그때 고치는 것은 꼴만이다).
+    스핀은 범위 밖 (만나면 멈춘다). nscf · projwfc 꼴은 QE 소스의 출력 형식으로 맞췄다 — 첫 실측 출력 (12-28 · db/raw/b2o3_bo_relax2_es_2026_12_27)
+    에서 ethr 하나가 어긋나 값을 읽기 전에 멈췄고, 그 꼴만 고쳤다.
+  · 풀리지 않은 띠 (c_bands: N eigenvalues not converged) 가 어느 띠인지 출력이 말해 주지 않는다 — 줄 수만 적는다 (판정 아님).
 
 쓰는 법
   python3 b2o3_bo_dft_es.py --selftest
@@ -76,6 +78,11 @@ EXTRACT_GAP = REPO / "tools" / "sei" / "extract_gap.py"
 KIND_PLAN = "b2o3_bo_es_plan/v1"
 KIND_VERDICT = "b2o3_bo_es_verdict/v1"
 KIND_GAP = "b2o3_bo_es_gap/v1"
+#: nscf 의 ethr 는 이 아래로 안 내려간다 (QE 7.4.1 PW/src/setup.f90: ethr = MAX(1.D-13, 0.1D0*MIN(1.D-2, tr2/nelec)))
+#: ⇒ conv_thr 가 1e-12·nelec 보다 작으면 ethr 만 보고 conv_thr 를 못 가린다 (그건 입력 대조가 한다)
+QE_NSCF_ETHR_FLOOR = 1.0e-13
+#: 이 판이 이어 읽는 계획의 판 — 출력 검사의 꼴만 다르다 (계약 ES · 입력 · 띠틈을 읽는 법은 바이트까지 같은 것을 아래 결속이 다시 본다)
+READS_PLANS_OF = {"dfdb6e44708da203730629afae5521b4da1a7d87072744ce4d07b511669194f4": "2026-12-01 판 (개정 7) — ethr 검사에 QE 의 바닥이 없었다"}
 GAP_METHOD = "fixed-occupation nscf eigenvalues (QE 'highest occupied, lowest unoccupied level' + band blocks) — NOT DOS threshold"
 EL_ORDER = ["Li", "P", "S", "Cl", "B", "O"]       # b2o3 DOS 가족 CSV 열 순서 (b2o3_pdos_element_smooth.csv)
 
@@ -139,7 +146,8 @@ def _same_tools(d, what):
     t = d.get("tools") or {}
     now = _tools()
     for k in ("es_tool", "pinned_dft_tool", "extract_gap"):
-        if (t.get(k) or {}).get("sha256") != now[k]["sha256"]:
+        s = (t.get(k) or {}).get("sha256")
+        if s != now[k]["sha256"] and not (k == "es_tool" and s in READS_PLANS_OF):
             raise SystemExit(f"⛔ {k} sha256 이 {what} 를 만든 판과 다르다 — 같은 판으로만 잇는다")
 
 
@@ -549,10 +557,10 @@ def nscf_problems(path, inp, pp) -> tuple:
     if nb is not None and nb <= ES["nocc"]:
         q.append(f"nbnd {nb} ≤ 점유 {ES['nocc']} — 빈 밴드가 없어 CBM 을 못 본다")
     eth = re.findall(r"ethr =[ \t]*(\S+),", txt)
-    want = 0.1 * min(1e-2, ES["nscf"]["conv_thr"] / ES["nelec"])
+    want = max(QE_NSCF_ETHR_FLOOR, 0.1 * min(1e-2, ES["nscf"]["conv_thr"] / ES["nelec"]))
     ev = [D._tok(x) for x in eth]
     if not ev or any(x is None for x in ev) or any(abs(x / want - 1) > 0.01 for x in ev):
-        q.append(f"ethr {eth[:2]} ≠ 0.1·conv_thr/nelec = {want:.2e} (다른 conv_thr 의 nscf)")
+        q.append(f"ethr {eth[:2]} ≠ max(1e-13, 0.1·conv_thr/nelec) = {want:.2e} (다른 conv_thr 의 nscf)")
     hl = re.findall(r"highest occupied, lowest unoccupied level \(ev\):", txt)
     if len(hl) != 1:
         q.append(f"'highest occupied, lowest unoccupied level' 줄 {len(hl)} 번 (fixed 점유 · 빈 밴드가 있는 nscf 면 한 번)")
@@ -895,7 +903,7 @@ def _fake_nscf_out(inp_path, pp, eig, *, kmesh=None, nbnd=None, qe_line=True, sm
     nb = nbnd or ES["nscf"]["nbnd"]
     L, carts, _ = _fake_header(inp, input_name="03_nscf_gap.in", nbnd=nb, mode="nscf", smear=smear, pp=pp, kmesh=kmesh)
     pre = inp["keys"]["prefix"]
-    et = ethr if ethr is not None else 0.1 * ES["nscf"]["conv_thr"] / ES["nelec"]
+    et = ethr if ethr is not None else max(QE_NSCF_ETHR_FLOOR, 0.1 * ES["nscf"]["conv_thr"] / ES["nelec"])
     L += ["     The potential is recalculated from file :", f"     ./tmp/{pre}.save/charge-density", "",
           "     Starting wfcs are  570 randomized atomic wfcs", "", "     Band Structure Calculation",
           "     Davidson diagonalization with overlap", "", f"     ethr =  {et:.2E},  avg # of iterations = 31.2", "",
@@ -1161,6 +1169,25 @@ def _selftest() -> int:
                                                                                      fakes[j][0], ethr=1.0e-12)))
         ok, s = refuses(rd, d, want="ethr")
         chk(ok, "⛔음성: ethr 가 conv_thr 1e-10 의 값이 아니면 → 거부 (다른 수렴 문턱의 nscf)")
+        d = fresh(lambda jd, j: D._write_bytes(jd / "03_nscf_gap.out", _fake_nscf_out(jd / "03_nscf_gap.in", ps["files"],
+                                                                                     fakes[j][0], ethr=0.1 * 1e-10 / ES["nelec"])))
+        ok, s = refuses(rd, d, want="ethr")
+        chk(ok, "⛔음성: ethr 1.68e-14 (바닥 아래 — QE 7.4.1 이 찍을 수 없는 값) → 거부")
+        chk(_fake_nscf_out(d / "es" / plan["jobs"][0]["job"] / "03_nscf_gap.in", ps["files"], fakes[plan["jobs"][0]["job"]][0]).count("ethr =  1.00E-13,") == 1,
+            "양성: 가짜 출력의 ethr 줄이 실측 (12-28 · 세 잡 모두 1.00E-13) 과 같은 꼴이다")
+        old = next(iter(READS_PLANS_OF))
+        d = fresh(lambda jd, j: None)
+        sub(d / "es_plan.json", _sha_file(SELF), old)
+        chk(len(rd(d)["rows"]) == 3 and json.loads((d / "es_plan.json").read_text())["tools"]["es_tool"]["sha256"] == old,
+            "양성: 꼴만 고치기 앞 판 (12-01) 이 만든 계획을 이어 읽는다 (계획 파일은 그대로)")
+        d = fresh(lambda jd, j: None)
+        sub(d / "es_plan.json", _sha_file(SELF), "0" * 64)
+        ok, s = refuses(rd, d, want="판과 다르다")
+        chk(ok, "⛔음성: 모르는 판이 만든 계획 → 거부")
+        d = fresh(lambda jd, j: None)
+        sub(d / "es_plan.json", _sha_file(PINNED_DFT), old)
+        ok, s = refuses(rd, d, want="pinned_dft_tool")
+        chk(ok, "⛔음성: 이어 읽기는 이 도구의 판에만 — 판 고정 모듈의 자리에 옛 지문이 있으면 거부")
         d = fresh(lambda jd, j: D._write_bytes(jd / "03_nscf_gap.out", _fake_nscf_out(jd / "03_nscf_gap.in", ps["files"],
                                                                                      fakes[j][0], append=True)))
         ok, s = refuses(rd, d, want="실행이 2")

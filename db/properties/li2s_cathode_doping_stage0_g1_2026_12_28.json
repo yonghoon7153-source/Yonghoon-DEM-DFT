@@ -1,0 +1,45 @@
+{
+ "schema": "li2s_stage0_summary/v1",
+ "kind": "reading",
+ "record_kind": "reading",
+ "date": "2026-12-28",
+ "citable": false,
+ "status": "✅ G1 통과 — 기준 도펀트 둘 (Zr · Cu/I) 다 띠틈이 0.10 eV 넘게 넓어지지 않았다 · 0 단계 끝 → ⏭ 1 단계 UMA 시간 상한 (사용자 결정)",
+ "track": "Li₂S 양극 도핑 — 1저자 = 재민 · 계산 쪽 결정 = 사용자",
+ "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+ "decision": [
+  "D-2026-12-08-li2s-cathode-doping-screen"
+ ],
+ "무엇을_했나": "기준 셀 다섯 (무도핑 · Se · Cu/I · Zr 두 자리) 의 띠틈을 고정 점유 nscf (4×4×4 · Γ 중심) 고유값으로 내고, 결과 전에 정한 규칙 (카드 §4 G1) 으로 갈랐다. 숫자는 원자료에만 둔다.",
+ "규칙": "Zr (0 단계 DFT 에서 낮은 자리) 와 Cu/I 의 띠틈이 둘 다 0.10 eV 넘게 넓어지면 새 순위 없이 닫고, 하나만 넓어지면 사용자가 정한다. 그 밖이면 1 단계로 간다",
+ "판정": {
+  "G1": "통과",
+  "Zr_쓴_자리": "8c (0 단계 DFT 에서 낮은 자리)",
+  "두_자리가_갈리는가 (Q6)": "해당 없음 — 두 자리의 에너지 차가 0.10 eV/셀 보다 크고, 두 자리의 띠틈 판정도 같다"
+ },
+ "따로_센_것": "출력 열 개의 고유값을 판독 도구 없이 다시 읽어 다섯 띠틈 · 네 차이가 판정 파일과 같다 · QE 의 '가장 높은 채운 띠 · 가장 낮은 빈 띠' 줄과도 같다",
+ "풀리지_않은_띠": "nscf 의 k 점 대부분에서 'eigenvalues not converged' 가 찍힌다 (문턱 1e-13 Ry 가 아주 빡빡하다). SCF 와 겹치는 k 점에서 점유 띠는 0.0003 eV · 첫 빈 띠는 0.0001 eV 안에서 같아 판정에 영향이 없다",
+ "허용_서술_이대로만": [
+  "이 셀과 이 결함 배치의 PBE 고정 점유 띠틈에서, 기준 도펀트 둘 (Zr · Cu/I) 은 미리 정한 문턱을 넘어 띠틈을 넓히지 않았다."
+ ],
+ "⛔_금지_서술": [
+  "'도핑이 전자 전도도를 올린다 (또는 내린다)' — 우리 셀은 V_Li 로 전하를 맞춰 전자 보상을 시험하지 않는다",
+  "띠틈의 절대값을 실험과 같은 축에 놓기 (PBE)",
+  "'어느 도펀트가 좋다' — 0 단계는 방법 대조다. 순위는 1 단계 뒤다"
+ ],
+ "원자료": {
+  "판정": "db/raw/li2s_cathode_doping_stage0_2026_12_24/g1/g1_verdict.json",
+  "판정_sha256": "c29c2d2966cb1eafcb0ecb1a3f32607705ba63aa32468176e696b6b3a8e639e9",
+  "올라온_묶음": "db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s08",
+  "묶음_SHA256SUMS_sha256": "d810fccb18489f52a6e4043b4818fb8d8ae1da9c41135b1089eb2405f6e218ee",
+  "커밋": "eb3dfacac",
+  "GPU_시간": 4.56,
+  "상한_GPU_시간": 10
+ },
+ "다시_내는_법": "python3 tools/doping/li2s_stage0_gap.py g1 --expect-seal 0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe --raw db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s08 --out <판정 파일> (두 번 돌려 같은 파일)",
+ "다음": [
+  "1 단계 (UMA 로 도펀트 훑기) 의 시간 상한을 잰 이완 시간으로 정한다 — 사용자 결정",
+  "1 단계 결과를 보기 전에 Matsuda 2024 · Landgraf 2025 를 읽는다",
+  "껍질 LP 에 부피 규칙 (D-2026-12-24-li2s-stage0-volume-guard) 을 넣는다"
+ ]
+}
