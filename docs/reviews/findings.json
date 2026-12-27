@@ -33331,6 +33331,16 @@
     "webapp/test_server_hosts_hidden.py",
     "scripts/check_method_discipline.py --selftest (규칙 Q · Q_PUBLIC)"
    ]
+  },
+  {
+   "id": "SELF-283",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "바깥 재확인 창 (12-28 · 세미나 덱 넷째 판) · 내부 재확인 조수도 따로 찾음",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "본 세션이 블록 1 의 옛 · 새 접촉 규칙 견줌을 '틈을 재느냐 하나만 다르다' 고 단정해 진행 기록과 세미나 덱 넷째 판에 넣었다 — 실제로는 접촉 단계 전체 (틈 재기 · 푸는 차례 · 색) 가 다르다",
+   "note": "까닭 = plan.json 의 args 만 읽고 같은 항목의 old_rule: true 와 실행기의 choose_old_rule 을 보지 않음.  앞선 판 (셋째) 의 글이 오히려 맞았다.  고침 = 진행 기록의 그 줄을 바로잡음 · 덱 다섯째 판에서 뺌.  닫는 조건 = 틈만 끈 작은 침대 (새 풀이 · 새 색 · 6 칸) 의 기공을 보고 '틈의 몫' 을 숫자로 적는 것.  배운 것 = 두 계산의 차이를 말할 때는 명령 줄이 아니라 실행기가 실제로 넘긴 설정 (엔진이 결과에 적은 rule 칸) 을 견준다"
   }
  ]
 }
