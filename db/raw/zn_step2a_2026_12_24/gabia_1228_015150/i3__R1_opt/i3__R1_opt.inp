@@ -1,0 +1,10 @@
+# i3__R1_opt - Zn binder clusters, stage 2 - start i3__R1_opt.xyz sha256 a3798790806bd41b
+! r2SCAN-3c TightSCF TightOpt SMD(WATER) SMD18
+%pal nprocs 4 end
+%maxcore 2500
+%geom MaxIter 200 end
+* xyz -1 1
+  I      0.00000000     0.00000000    -2.93000000
+  I      0.00000000     0.00000000     0.00000000
+  I      0.00000000     0.00000000     2.93000000
+*

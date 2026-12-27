@@ -1,0 +1,48 @@
+{
+ "schema": "zn_orca_receipt/v1",
+ "job": "zn_paa1_m__A1_opt",
+ "state": "done",
+ "runner_pid": 3827681,
+ "runner_start": 2127662404,
+ "started": "12-25 02:48:22",
+ "t0": 1798134502.9768481,
+ "sealed_sha256": "07ccf13835120cf069feb5c65d4588af105810bc3da98f4454c5d8817b535d95",
+ "core_sha256": "07ccf13835120cf069feb5c65d4588af105810bc3da98f4454c5d8817b535d95",
+ "executed_sha256": "10b188faff0bfe1df90268b443ce732b7af381da3c3b422a3b9ef2dcc2e56bc4",
+ "numhess": "none",
+ "봉인_입력과_다른_줄": [
+  "%pal nprocs 5 end",
+  "%maxcore 2500"
+ ],
+ "seal_sha256": "098bd61065b53654195ebf55ff45da29d1459690b80ad1337ce9e88ac96de553",
+ "decision": "D-2026-12-23-zn-binder-cluster + D-2026-12-24-zn-binder-cluster-amend1",
+ "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+ "np": 5,
+ "maxcore_mb": 2500,
+ "mem_available_mb": 48553,
+ "command": "/data/apps/orca-6.1.1/orca zn_paa1_m__A1_opt.inp",
+ "mpi": {
+  "libmpi_from": "orca_leanscf_mpi",
+  "libmpi": "/lib/x86_64-linux-gnu/libmpi.so.40",
+  "mpirun": "/usr/bin/mpirun",
+  "btl": "self,vader (OpenMPI 4.1.6)",
+  "gpu_libs_dropped": true
+ },
+ "tool_sha256": "faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5",
+ "ended": "12-25 03:21:53",
+ "wall_s": 2010.9,
+ "rc": 0,
+ "out_sha256": "e6de9b84b6022f7e0c4a443ab647d1a9b77ba50696f92412549a7f20a3eb736a",
+ "version": "6.1.1",
+ "final_xyz_sha256": "6b2877f12b2666267d57094c5e7747e1c36de3c4b5b020064cac307fde629975",
+ "summary": {
+  "E": -2468.583492508306,
+  "G": null,
+  "vmin": null,
+  "cn": 6,
+  "dmean": 2.1237,
+  "ncarb": 1,
+  "cycles": 78,
+  "hess": null
+ }
+}
