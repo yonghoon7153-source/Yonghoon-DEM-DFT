@@ -1149,3 +1149,6 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣2 · 12-28] D. Maugis and H.M. Pollock, Acta Metall. 32 1323 (1984). — 소성으로 눌린 점착 접촉의 원전 · 눌린 접촉을 떼는 힘 식의 앞 꼴 (castellanos2005 p.296–297 · 원문 참고 8) — 카드 없음 확인
 - [듀엣2 · 12-28] M.A.S. Quintanilla, A. Castellanos and J.M. Valverde, Phys. Rev. E 64 031301 (2001). — 가루 인장 시험에서 접촉 힘과 그 시간 의존을 낸 앞 논문 (castellanos2005 p.333 · 362 · 원문 참고 116) — 카드 없음 확인
 - [듀엣2 · 12-28] (낮음) A. Castellanos, J.M. Valverde and M.A.S. Quintanilla, Phys. Rev. Lett. 94 075501 (2005). — 점착 가루의 압축 지수와 본드 수의 원 논문 (castellanos2005 p.355 · 원문 참고 155) — 카드 없음 확인
+- [듀엣2 · 12-28] Quintanilla MAS, Valverde JM, Castellanos A. Adhesion force between fine particles with controlled surface properties. AIChE J 2006;52:1715–1728. — 실리카 덩이와 주인의 돌기 크기로 피복 문턱을 셈한 쪽 (chen2008_fluidization p.119–120) — 카드 없음 확인
+- [듀엣2 · 12-28] Rabinovich YI, Adler YJ, Ata A, Singh RK, Moudgil BM. Adhesion between nanoscale rough surface I. Role of asperity geometry. J Colloid Interface Sci. 2000;232:10–16. — RMS 거칠기로 적은 점착 식의 출처 (chen2008_fluidization 식 4) — 카드 없음 확인
+- [듀엣2 · 12-28] (낮음) Massimilla L, Donsi G. Cohesive forces between particles of fluid-bed catalysts. Powder Technol. 1976;15:253–260. — 돌기 크기 규약 (곡률 반지름 약 100 nm) 의 출처로 든 논문 (chen2008_fluidization p.105 · 110 · castellanos2005 p.281 · 299 도 같은 논문을 든다) — 카드 없음 확인
