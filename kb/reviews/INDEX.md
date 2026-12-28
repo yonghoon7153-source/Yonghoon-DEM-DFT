@@ -1,13 +1,13 @@
 ---
 title: "리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)"
-date: 2026-12-24
-updated: 2026-12-24
+date: 2026-12-28
+updated: 2026-12-28
 tags: [index, review, codex]
 status: 자동생성
 kind: index
 confidence: high
 verificationStatus: verified
-verifiedAt: 2026-12-24
+verifiedAt: 2026-12-28
 verifiedBy: tools/kb_wiki.py reviews --write (산출물에서 재구성)
 explored: false
 authoredBy: agent
@@ -233,6 +233,7 @@ evidenceScope: multi-source-primary
 | GX | 2026-12-22 | `codex_GX_prompt_space_htcs_card_rev2_2026_12_22.md` | ⚑보조 (확인됨 아님) `agy_GX_reply_space_htcs_card_rev2_2026_12_22.md` · `codex_GX_reply_space_htcs_card_rev2_2026_12_22.md` · 대조표 `claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` | 보냄 12-22 · Codex 회신 수령 12-22 (조건부 GO · kb/reviews/codex_GX_reply_space_htcs_card_rev2_2026_12_22.md) · agy 회신 수령 12-22 (⚑보조 · NO-GO · kb/reviews/agy_GX_reply_space_htcs_card_rev2_2026_12_22.md) · 대조표 kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md — 본문 sha256 1117bd8207ab19774be7e6743d4754d61863950a1326fbe66802670851847654 · 리뷰 대상 3b889b39f | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 | GY | 2026-12-23 | `codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` | ⚑보조 (확인됨 아님) `agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` · `codex_GY_reply_agc_li_diffusion_card_2026_12_24.md` · 대조표 `claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` | 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 (kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md) · 사용자 답 대기 — 본문 sha256 6fab81d8817bec8fced2d87c7fa269d784ae39dd83bd45f7b0e5abc3ff2ee372 · 리뷰 대상 bd1c70d1c | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 | GZ | 2026-12-24 | `codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` | ⚑보조 (확인됨 아님) `agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` · `codex_GZ_reply_dem03_gb_shift_card_2026_12_24.md` · 대조표 `claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` | 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 → 사용자 답 대기 · 기준 커밋 b5fa5d8a6 · 도구 · 입력 · 계산 0 건 | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
+| HA | 2026-12-29 | `codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` | — | 발송 대기 (사용자가 계산을 승인하면 두 곳에 보낸다) · 기준 커밋 8e36dfff5 · 구조 · 도구 · 계산 0 건 — 본문 sha256 5597371fd5e3f29084617fd95b676462bdc4aa6e3962be9b8d0c7d73a19617a8 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
