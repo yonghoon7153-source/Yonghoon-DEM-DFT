@@ -1,0 +1,331 @@
+# Kim 2027 (Energy Storage Mater. 94, 105744) 그림 판독 · 듀엣2 · 2026-12-28
+# 방법: PDF 안의 원 래스터에서 축 눈금 화소에 맞춰 표식의 가운데를 읽음 (겹친 표식은 모서리로 가름). 단위는 열 이름에.
+# 오차: Fig. 5c · f · g SOH ±0.1 %p · SER ±0.004 · SEV ±0.002 / Fig. S13 SOH ±0.2 %p · 용량 ±0.2 mAh / Fig. 4a R_ct ±0.002 ohm · dV ±0.05 mV / Fig. 5h r ±0.005 / Fig. 5d 의 10 회째 SOH ±0.15 %p / Fig. 1g 색 판독 ±20 mol m-3
+# 되살린 r (n = 25): SOH-SER 0.751 (인쇄 0.75) · SOH-SEV 0.697 (0.70) · SOH-용량 0.909 (0.91) · SOH-DVA 0.626 (0.63) · SER-SEV 0.948 (0.95)
+# cell = SOH(10회) 가 높은 차례의 번호 (원문의 셀 번호가 아님). 같은 SOH 로 그림끼리 짝지음. SOH 가 0.1 %p 안에서 겹쳐 용량의 짝이 바뀔 수 있는 쌍: 11-12 · 18-19 · 21-22 · 23-24
+figure,series,x_name,x,y_name,y,note
+Fig. 5f+5g+S13,cell 1,SER,1.694,SOH10_%,96.43,SEV 1.304; capacity_Ah 0.3527; DVA_interval_Ah 0.1586
+Fig. 5f+5g+S13,cell 2,SER,1.897,SOH10_%,96.16,SEV 1.335; capacity_Ah 0.3537; DVA_interval_Ah 0.1606
+Fig. 5f+5g+S13,cell 3,SER,2.130,SOH10_%,95.21,SEV 1.330; capacity_Ah 0.3456; DVA_interval_Ah 0.1472
+Fig. 5f+5g+S13,cell 4,SER,2.240,SOH10_%,93.84,SEV 1.475; capacity_Ah 0.3365; DVA_interval_Ah 0.1470
+Fig. 5f+5g+S13,cell 5,SER,2.082,SOH10_%,92.59,SEV 1.379; capacity_Ah 0.3404; DVA_interval_Ah 0.1510
+Fig. 5f+5g+S13,cell 6,SER,1.714,SOH10_%,91.67,SEV 1.278; capacity_Ah 0.3300; DVA_interval_Ah 0.1395
+Fig. 5f+5g+S13,cell 7,SER,2.011,SOH10_%,91.18,SEV 1.388; capacity_Ah 0.3262; DVA_interval_Ah 0.1443
+Fig. 5f+5g+S13,cell 8,SER,2.313,SOH10_%,91.03,SEV 1.466; capacity_Ah 0.3336; DVA_interval_Ah 0.1454
+Fig. 5f+5g+S13,cell 9,SER,1.746,SOH10_%,90.34,SEV 1.273; capacity_Ah 0.3350; DVA_interval_Ah 0.1502
+Fig. 5f+5g+S13,cell 10,SER,1.119,SOH10_%,89.20,SEV 1.134; capacity_Ah 0.3224; DVA_interval_Ah 0.1361
+Fig. 5f+5g+S13,cell 11,SER,1.500,SOH10_%,88.75,SEV 1.238; capacity_Ah 0.3224; DVA_interval_Ah 0.1334
+Fig. 5f+5g+S13,cell 12,SER,1.932,SOH10_%,88.67,SEV 1.375; capacity_Ah 0.3360; DVA_interval_Ah 0.1435
+Fig. 5f+5g+S13,cell 13,SER,1.233,SOH10_%,87.49,SEV 1.162; capacity_Ah 0.3206; DVA_interval_Ah 0.1379
+Fig. 5f+5g+S13,cell 14,SER,1.616,SOH10_%,87.11,SEV 1.308; capacity_Ah 0.3253; DVA_interval_Ah 0.1468
+Fig. 5f+5g+S13,cell 15,SER,1.310,SOH10_%,86.77,SEV 1.172; capacity_Ah 0.3210; DVA_interval_Ah 0.1316
+Fig. 5f+5g+S13,cell 16,SER,1.299,SOH10_%,85.63,SEV 1.228; capacity_Ah 0.3112; DVA_interval_Ah 0.1323
+Fig. 5f+5g+S13,cell 17,SER,1.420,SOH10_%,84.83,SEV 1.251; capacity_Ah 0.3179; DVA_interval_Ah 0.1374
+Fig. 5f+5g+S13,cell 18,SER,1.249,SOH10_%,82.89,SEV 1.181; capacity_Ah 0.3143; DVA_interval_Ah 0.1381
+Fig. 5f+5g+S13,cell 19,SER,1.299,SOH10_%,82.89,SEV 1.217; capacity_Ah 0.3160; DVA_interval_Ah 0.1396
+Fig. 5f+5g+S13,cell 20,SER,1.295,SOH10_%,82.43,SEV 1.198; capacity_Ah 0.3106; DVA_interval_Ah 0.1396
+Fig. 5f+5g+S13,cell 21,SER,1.114,SOH10_%,80.34,SEV 1.132; capacity_Ah 0.3174; DVA_interval_Ah 0.1387
+Fig. 5f+5g+S13,cell 22,SER,1.288,SOH10_%,80.27,SEV 1.092; capacity_Ah 0.3045; DVA_interval_Ah 0.1426
+Fig. 5f+5g+S13,cell 23,SER,1.121,SOH10_%,78.63,SEV 1.115; capacity_Ah 0.3105; DVA_interval_Ah 0.1392
+Fig. 5f+5g+S13,cell 24,SER,1.370,SOH10_%,78.59,SEV 1.253; capacity_Ah 0.3118; DVA_interval_Ah 0.1372
+Fig. 5f+5g+S13,cell 25,SER,1.308,SOH10_%,76.50,SEV 1.174; capacity_Ah 0.3103; DVA_interval_Ah 0.1395
+Fig. S13c,25 cells,Rs_50%_ohm,0.1646,SOH10_%,96.46,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1516,SOH10_%,96.15,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.2022,SOH10_%,95.16,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1577,SOH10_%,93.79,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1651,SOH10_%,92.61,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1843,SOH10_%,91.7,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1843,SOH10_%,91.2,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1955,SOH10_%,90.99,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1549,SOH10_%,90.37,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1483,SOH10_%,89.2,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1505,SOH10_%,88.75,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1925,SOH10_%,88.63,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1788,SOH10_%,87.5,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1611,SOH10_%,87.14,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.2161,SOH10_%,86.77,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1616,SOH10_%,85.59,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1765,SOH10_%,84.91,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1658,SOH10_%,82.8,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1829,SOH10_%,82.48,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1574,SOH10_%,80.43,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1778,SOH10_%,80.31,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.2287,SOH10_%,78.7,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.1665,SOH10_%,78.63,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13c,25 cells,Rs_50%_ohm,0.2593,SOH10_%,76.58,24 자리 (82.8 % 의 두 점이 겹침)
+Fig. S13d,25 cells,Rct_50%_ohm,0.1307,SOH10_%,96.46,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0986,SOH10_%,96.1,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0961,SOH10_%,95.2,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1124,SOH10_%,93.79,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1019,SOH10_%,92.61,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1485,SOH10_%,91.74,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1194,SOH10_%,91.18,
+Fig. S13d,25 cells,Rct_50%_ohm,0.124,SOH10_%,90.99,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1022,SOH10_%,90.37,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0861,SOH10_%,89.25,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1073,SOH10_%,88.76,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1572,SOH10_%,88.63,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0931,SOH10_%,87.52,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1491,SOH10_%,87.14,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0968,SOH10_%,86.8,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0964,SOH10_%,85.6,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0991,SOH10_%,84.9,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0942,SOH10_%,82.8,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0955,SOH10_%,82.8,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0917,SOH10_%,82.4,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1023,SOH10_%,80.43,
+Fig. S13d,25 cells,Rct_50%_ohm,0.0983,SOH10_%,80.31,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1263,SOH10_%,78.7,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1073,SOH10_%,78.63,
+Fig. S13d,25 cells,Rct_50%_ohm,0.1007,SOH10_%,76.58,
+Fig. 5h,SER,cycle,1,r,0.743,첫 표식
+Fig. 5h,SEV,cycle,1,r,0.725,첫 표식
+Fig. 5h,SER,cycle,4,r,0.769,
+Fig. 5h,SEV,cycle,4,r,0.719,
+Fig. 5h,SER,cycle,10,r,0.753,
+Fig. 5h,SEV,cycle,10,r,0.696,
+Fig. 5h,SER,cycle,20,r,0.729,
+Fig. 5h,SEV,cycle,20,r,0.671,
+Fig. 5h,SER,cycle,30,r,0.713,
+Fig. 5h,SEV,cycle,30,r,0.651,
+Fig. 5h,SER,cycle,40,r,0.703,
+Fig. 5h,SEV,cycle,40,r,0.639,
+Fig. 5h,SER,cycle,50,r,0.697,
+Fig. 5h,SEV,cycle,50,r,0.628,
+Fig. 5h,SER,cycle,60,r,0.693,
+Fig. 5h,SEV,cycle,60,r,0.623,
+Fig. 5h,SER,cycle,63,r,0.693,
+Fig. 5h,SEV,cycle,63,r,0.622,
+Fig. 5h,SER,cycle,66,r,0.522,뒤 표식과 겹침
+Fig. 5h,SEV,cycle,66,r,0.483,뒤 표식과 겹침
+Fig. 5h,SER,cycle,70,r,0.503,
+Fig. 5h,SEV,cycle,70,r,0.457,
+Fig. 5h,SER,cycle,80,r,0.323,
+Fig. 5h,SEV,cycle,80,r,0.299,
+Fig. 5h,SER,cycle,87,r,0.336,뒤 표식과 겹침
+Fig. 5h,SEV,cycle,87,r,0.307,뒤 표식과 겹침
+Fig. 5h,SER,cycle,90,r,0.383,
+Fig. 5h,SEV,cycle,90,r,0.361,
+Fig. 5h,SER,cycle,95,r,0.385,
+Fig. 5h,SEV,cycle,95,r,0.361,
+Fig. 5h,SER,cycle,100,r,0.414,
+Fig. 5h,SEV,cycle,100,r,0.381,
+Fig. 5d,abrupt decay,cycle,64,SOH_%_last_marker_above_40,61.1,색 순위 약 14 · 10 회째 SOH 80.3 -> Fig. 5f 의 SER 1.114 또는 1.288 (25 또는 20 위; 1 = SER 가장 큼)
+Fig. 5d,abrupt decay,cycle,68,SOH_%_last_marker_above_40,45.9,색 순위 약 22 · 10 회째 SOH 82.4-82.9 (가려짐) -> Fig. 5f 의 SER 1.249-1.299 (17-21 위)
+Fig. 5d,abrupt decay,cycle,77,SOH_%_last_marker_above_40,76.0,색 순위 약 8 · 10 회째 SOH 96.3 -> Fig. 5f 의 SER 1.897 또는 1.694 (7 또는 10 위)
+Fig. 5d,abrupt decay,cycle,88,SOH_%_last_marker_above_40,62.1,색 순위 약 9 · 10 회째 SOH 87.5 -> Fig. 5f 의 SER 1.233 (22 위)
+Fig. 5d,abrupt decay,cycle,98,SOH_%_last_marker_above_40,64.6,색 순위 약 19 · 10 회째 SOH 82.5 -> Fig. 5f 의 SER 1.295 (19 위)
+Fig. 3f,representative cell,SOC_%,0,Rct_ohm,0.2133,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,5,Rct_ohm,0.1487,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,10,Rct_ohm,0.1217,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,15,Rct_ohm,0.1069,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,20,Rct_ohm,0.1008,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,25,Rct_ohm,0.0766,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,30,Rct_ohm,0.0739,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,35,Rct_ohm,0.0719,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,40,Rct_ohm,0.0719,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,45,Rct_ohm,0.0773,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,50,Rct_ohm,0.0779,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,55,Rct_ohm,0.079,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,60,Rct_ohm,0.0729,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,65,Rct_ohm,0.0749,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,70,Rct_ohm,0.0756,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,75,Rct_ohm,0.0776,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,80,Rct_ohm,0.0847,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,85,Rct_ohm,0.1002,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,90,Rct_ohm,0.1258,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,95,Rct_ohm,0.1702,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 3f,representative cell,SOC_%,100,Rct_ohm,0.185,Fig. 4a 의 셀 A 와 판독 오차 안에서 같음
+Fig. 4a,cell B,SOC_%,0,Rct_ohm,0.1681,
+Fig. 4a,cell B,SOC_%,5,Rct_ohm,0.1121,
+Fig. 4a,cell B,SOC_%,10,Rct_ohm,0.0957,
+Fig. 4a,cell B,SOC_%,15,Rct_ohm,0.0865,
+Fig. 4a,cell B,SOC_%,20,Rct_ohm,0.0821,
+Fig. 4a,cell B,SOC_%,25,Rct_ohm,0.0681,
+Fig. 4a,cell B,SOC_%,30,Rct_ohm,0.0647,
+Fig. 4a,cell B,SOC_%,35,Rct_ohm,0.0647,
+Fig. 4a,cell B,SOC_%,40,Rct_ohm,0.0628,
+Fig. 4a,cell B,SOC_%,45,Rct_ohm,0.0657,
+Fig. 4a,cell B,SOC_%,50,Rct_ohm,0.0647,
+Fig. 4a,cell B,SOC_%,55,Rct_ohm,0.0647,
+Fig. 4a,cell B,SOC_%,60,Rct_ohm,0.0609,
+Fig. 4a,cell B,SOC_%,65,Rct_ohm,0.0614,
+Fig. 4a,cell B,SOC_%,70,Rct_ohm,0.0609,
+Fig. 4a,cell B,SOC_%,75,Rct_ohm,0.0585,
+Fig. 4a,cell B,SOC_%,80,Rct_ohm,0.058,
+Fig. 4a,cell B,SOC_%,85,Rct_ohm,0.0551,
+Fig. 4a,cell B,SOC_%,90,Rct_ohm,0.0541,
+Fig. 4a,cell B,SOC_%,95,Rct_ohm,0.0647,
+Fig. 4a,cell B,SOC_%,100,Rct_ohm,0.0763,
+Fig. 4a,cell A,SOC_%,0,dV_1s_mV,15.43,
+Fig. 4a,cell A,SOC_%,5,dV_1s_mV,12.82,
+Fig. 4a,cell A,SOC_%,10,dV_1s_mV,11.92,
+Fig. 4a,cell A,SOC_%,15,dV_1s_mV,11.67,
+Fig. 4a,cell A,SOC_%,20,dV_1s_mV,10.68,
+Fig. 4a,cell A,SOC_%,25,dV_1s_mV,10.0,
+Fig. 4a,cell A,SOC_%,30,dV_1s_mV,9.87,
+Fig. 4a,cell A,SOC_%,35,dV_1s_mV,10.0,
+Fig. 4a,cell A,SOC_%,40,dV_1s_mV,9.96,
+Fig. 4a,cell A,SOC_%,45,dV_1s_mV,10.04,
+Fig. 4a,cell A,SOC_%,50,dV_1s_mV,10.21,
+Fig. 4a,cell A,SOC_%,55,dV_1s_mV,10.09,
+Fig. 4a,cell A,SOC_%,60,dV_1s_mV,10.09,
+Fig. 4a,cell A,SOC_%,65,dV_1s_mV,10.17,
+Fig. 4a,cell A,SOC_%,70,dV_1s_mV,10.26,
+Fig. 4a,cell A,SOC_%,75,dV_1s_mV,10.34,
+Fig. 4a,cell A,SOC_%,80,dV_1s_mV,10.6,
+Fig. 4a,cell A,SOC_%,85,dV_1s_mV,11.11,
+Fig. 4a,cell A,SOC_%,90,dV_1s_mV,12.05,
+Fig. 4a,cell A,SOC_%,95,dV_1s_mV,13.76,
+Fig. 4a,cell B,SOC_%,0,dV_1s_mV,13.21,
+Fig. 4a,cell B,SOC_%,5,dV_1s_mV,11.15,
+Fig. 4a,cell B,SOC_%,10,dV_1s_mV,10.3,
+Fig. 4a,cell B,SOC_%,15,dV_1s_mV,10.21,
+Fig. 4a,cell B,SOC_%,20,dV_1s_mV,9.32,
+Fig. 4a,cell B,SOC_%,25,dV_1s_mV,9.02,
+Fig. 4a,cell B,SOC_%,30,dV_1s_mV,8.8,
+Fig. 4a,cell B,SOC_%,35,dV_1s_mV,8.72,
+Fig. 4a,cell B,SOC_%,40,dV_1s_mV,8.95,
+Fig. 4a,cell B,SOC_%,45,dV_1s_mV,8.95,
+Fig. 4a,cell B,SOC_%,50,dV_1s_mV,9.1,
+Fig. 4a,cell B,SOC_%,55,dV_1s_mV,9.06,
+Fig. 4a,cell B,SOC_%,60,dV_1s_mV,9.06,
+Fig. 4a,cell B,SOC_%,65,dV_1s_mV,9.17,
+Fig. 4a,cell B,SOC_%,70,dV_1s_mV,9.4,
+Fig. 4a,cell B,SOC_%,75,dV_1s_mV,9.42,
+Fig. 4a,cell B,SOC_%,80,dV_1s_mV,9.57,
+Fig. 4a,cell B,SOC_%,85,dV_1s_mV,9.7,
+Fig. 4a,cell B,SOC_%,90,dV_1s_mV,10.13,
+Fig. 4a,cell B,SOC_%,95,dV_1s_mV,10.64,
+Fig. 4d,cell A,cycle,1,SOH_%,96.3,
+Fig. 4d,cell A,cycle,5,SOH_%,95.9,
+Fig. 4d,cell A,cycle,10,SOH_%,95.4,
+Fig. 4d,cell A,cycle,20,SOH_%,94.3,
+Fig. 4d,cell A,cycle,100,SOH_%,88.6,
+Fig. 4d,cell A,cycle,199,SOH_%,84.8,
+Fig. 4d,cell B,cycle,1,SOH_%,91.1,
+Fig. 4d,cell B,cycle,5,SOH_%,89.0,
+Fig. 4d,cell B,cycle,10,SOH_%,86.7,
+Fig. 4d,cell B,cycle,20,SOH_%,82.9,
+Fig. 4d,cell B,cycle,100,SOH_%,68.8,
+Fig. 4d,cell B,cycle,199,SOH_%,64.6,
+Fig. 6a,normal,SOC_%,0,Rct_scaled,31.7,
+Fig. 6a,normal,SOC_%,5,Rct_scaled,15.4,
+Fig. 6a,normal,SOC_%,10,Rct_scaled,9.5,
+Fig. 6a,normal,SOC_%,90,Rct_scaled,4.07,
+Fig. 6a,normal,SOC_%,95,Rct_scaled,5.63,
+Fig. 6a,normal,SOC_%,100,Rct_scaled,8.53,인쇄된 SER 8.478 / 2.951 은 SOC 100 % 의 점과 맞음
+Fig. 6a,plating-prone,SOC_%,0,Rct_scaled,8.98,
+Fig. 6a,plating-prone,SOC_%,5,Rct_scaled,4.52,
+Fig. 6a,plating-prone,SOC_%,10,Rct_scaled,2.79,
+Fig. 6a,plating-prone,SOC_%,90,Rct_scaled,1.67,
+Fig. 6a,plating-prone,SOC_%,95,Rct_scaled,2.34,
+Fig. 6a,plating-prone,SOC_%,100,Rct_scaled,2.96,인쇄된 SER 8.478 / 2.951 은 SOC 100 % 의 점과 맞음
+Fig. 6a inset,normal,SOC_%,65,dV_scaled,1.0124,
+Fig. 6a inset,normal,SOC_%,70,dV_scaled,1.012,
+Fig. 6a inset,normal,SOC_%,75,dV_scaled,0.9998,
+Fig. 6a inset,normal,SOC_%,80,dV_scaled,1.0119,
+Fig. 6a inset,normal,SOC_%,85,dV_scaled,1.0217,
+Fig. 6a inset,normal,SOC_%,90,dV_scaled,1.0303,
+Fig. 6a inset,normal,SOC_%,95,dV_scaled,1.0422,인쇄된 SEV 1.042 / 1.026 은 SOC 95 % 의 점
+Fig. 6a inset,plating-prone,SOC_%,65,dV_scaled,1.0053,
+Fig. 6a inset,plating-prone,SOC_%,70,dV_scaled,1.0034,
+Fig. 6a inset,plating-prone,SOC_%,75,dV_scaled,1.0066,
+Fig. 6a inset,plating-prone,SOC_%,80,dV_scaled,0.9998,
+Fig. 6a inset,plating-prone,SOC_%,85,dV_scaled,1.0056,
+Fig. 6a inset,plating-prone,SOC_%,90,dV_scaled,1.0139,
+Fig. 6a inset,plating-prone,SOC_%,95,dV_scaled,1.0256,인쇄된 SEV 1.042 / 1.026 은 SOC 95 % 의 점
+Fig. S14c,7 cells,tau_ml_EOC_scaled,2.6,SOH10_%,95.2,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,2.94,SOH10_%,91.2,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,1.32,SOH10_%,82.8,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,1.55,SOH10_%,82.4,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,1.6,SOH10_%,82.8,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,1.38,SOH10_%,80.0,
+Fig. S14c,7 cells,tau_ml_EOC_scaled,1.36,SOH10_%,76.5,
+Fig. S16d,scaled tau_ml (n = 14),cycle,40,r,0.28,인쇄값
+Fig. S16d,scaled tau_ml (n = 14),cycle,80,r,0.2,인쇄값
+Fig. S16d,scaled tau_ml (n = 14),cycle,120,r,0.22,인쇄값
+Fig. S16d,scaled tau_ml (n = 14),cycle,160,r,0.61,인쇄값
+Fig. S16d,scaled tau_ml (n = 14),cycle,200,r,0.6,인쇄값
+Fig. S16d,SEV (n = 14),cycle,40,r,0.33,인쇄값
+Fig. S16d,SEV (n = 14),cycle,80,r,0.28,인쇄값
+Fig. S16d,SEV (n = 14),cycle,120,r,0.24,인쇄값
+Fig. S16d,SEV (n = 14),cycle,160,r,0.49,인쇄값
+Fig. S16d,SEV (n = 14),cycle,200,r,0.47,인쇄값
+Fig. 2e,n/p 0.98,SOC_%,20,Rct_p_ohm_cm2,17.0,
+Fig. 2e,n/p 0.98,SOC_%,30,Rct_p_ohm_cm2,11.47,
+Fig. 2e,n/p 0.98,SOC_%,40,Rct_p_ohm_cm2,11.06,
+Fig. 2e,n/p 0.98,SOC_%,50,Rct_p_ohm_cm2,9.71,
+Fig. 2e,n/p 0.98,SOC_%,60,Rct_p_ohm_cm2,11.18,
+Fig. 2e,n/p 0.98,SOC_%,70,Rct_p_ohm_cm2,10.65,
+Fig. 2e,n/p 0.98,SOC_%,80,Rct_p_ohm_cm2,10.29,
+Fig. 2e,n/p 0.98,SOC_%,90,Rct_p_ohm_cm2,11.06,
+Fig. 2e,n/p 0.98,SOC_%,100,Rct_p_ohm_cm2,14.65,
+Fig. 2e,n/p 1.08,SOC_%,20,Rct_p_ohm_cm2,13.1,
+Fig. 2e,n/p 1.08,SOC_%,30,Rct_p_ohm_cm2,12.3,
+Fig. 2e,n/p 1.08,SOC_%,40,Rct_p_ohm_cm2,11.2,
+Fig. 2e,n/p 1.08,SOC_%,50,Rct_p_ohm_cm2,10.3,
+Fig. 2e,n/p 1.08,SOC_%,60,Rct_p_ohm_cm2,10.6,
+Fig. 2e,n/p 1.08,SOC_%,70,Rct_p_ohm_cm2,10.8,
+Fig. 2e,n/p 1.08,SOC_%,80,Rct_p_ohm_cm2,10.6,
+Fig. 2e,n/p 1.08,SOC_%,90,Rct_p_ohm_cm2,12.5,
+Fig. 2e,n/p 1.08,SOC_%,100,Rct_p_ohm_cm2,17.7,
+Fig. 2e,n/p 1.18,SOC_%,20,Rct_p_ohm_cm2,27.24,
+Fig. 2e,n/p 1.18,SOC_%,30,Rct_p_ohm_cm2,23.35,
+Fig. 2e,n/p 1.18,SOC_%,40,Rct_p_ohm_cm2,23.29,
+Fig. 2e,n/p 1.18,SOC_%,50,Rct_p_ohm_cm2,15.82,
+Fig. 2e,n/p 1.18,SOC_%,60,Rct_p_ohm_cm2,15.29,
+Fig. 2e,n/p 1.18,SOC_%,70,Rct_p_ohm_cm2,13.12,
+Fig. 2e,n/p 1.18,SOC_%,80,Rct_p_ohm_cm2,12.88,
+Fig. 2e,n/p 1.18,SOC_%,90,Rct_p_ohm_cm2,14.82,
+Fig. 2e,n/p 1.18,SOC_%,100,Rct_p_ohm_cm2,22.47,
+Fig. 1e,simulation,n/p,1.19,d_eta_act_p_uV,21.16,
+Fig. 1e,simulation,n/p,1.15,d_eta_act_p_uV,21.06,
+Fig. 1e,simulation,n/p,1.1,d_eta_act_p_uV,20.8,
+Fig. 1e,simulation,n/p,1.08,d_eta_act_p_uV,20.65,
+Fig. 1e,simulation,n/p,1.05,d_eta_act_p_uV,20.37,
+Fig. 1e,simulation,n/p,1.02,d_eta_act_p_uV,19.71,
+Fig. 1e,simulation,n/p,1.0,d_eta_act_p_uV,18.82,
+Fig. 1e,simulation,n/p,0.98,d_eta_act_p_uV,17.5,
+Fig. 1e,simulation,n/p,0.97,d_eta_act_p_uV,16.67,
+Fig. 1e,simulation,n/p,0.96,d_eta_act_p_uV,15.59,
+Fig. 1e,simulation,n/p,0.95,d_eta_act_p_uV,14.5,
+Fig. 1g,n/p 1.08,C-rate,3.0,plated_Li_mol_m-3,217,색 판독
+Fig. 1g,n/p 1.08,C-rate,2.75,plated_Li_mol_m-3,119,색 판독
+Fig. 1g,n/p 1.08,C-rate,2.5,plated_Li_mol_m-3,10,색 판독
+Fig. 1g,n/p 0.98,C-rate,3.0,plated_Li_mol_m-3,583,색 판독
+Fig. 1g,n/p 0.98,C-rate,2.75,plated_Li_mol_m-3,395,색 판독
+Fig. 1g,n/p 0.98,C-rate,2.5,plated_Li_mol_m-3,176,색 판독
+Fig. 1g,n/p 0.98,C-rate,2.25,plated_Li_mol_m-3,89,색 판독
+Fig. 1g,n/p 0.98,C-rate,2.0,plated_Li_mol_m-3,10,색 판독
+Fig. 1f,n/p 1.08,time_min,12.8,NE_potential_V,0,3C 충전에서 0 V 를 지나는 때 (+-0.2)
+Fig. 1f,n/p 0.98,time_min,10.8,NE_potential_V,0,3C 충전에서 0 V 를 지나는 때 (+-0.2)
+Fig. S5,NE half-cell,1000/T_K-1,3.193,ln(1/R),-0.54,
+Fig. S5,NE half-cell,1000/T_K-1,3.299,ln(1/R),-1.84,
+Fig. S5,NE half-cell,1000/T_K-1,3.411,ln(1/R),-3.09,
+Fig. S5,NE half-cell,1000/T_K-1,3.532,ln(1/R),-3.54,
+Fig. S5,PE half-cell,1000/T_K-1,3.193,ln(1/R),0.18,
+Fig. S5,PE half-cell,1000/T_K-1,3.299,ln(1/R),-0.41,
+Fig. S5,PE half-cell,1000/T_K-1,3.411,ln(1/R),-0.9,
+Fig. S5,PE half-cell,1000/T_K-1,3.532,ln(1/R),-1.5,
+Fig. S5,full cell f2,1000/T_K-1,3.193,ln(1/R),5.91,
+Fig. S5,full cell f2,1000/T_K-1,3.299,ln(1/R),5.23,
+Fig. S5,full cell f2,1000/T_K-1,3.411,ln(1/R),3.71,
+Fig. S5,full cell f2,1000/T_K-1,3.532,ln(1/R),2.31,
+Fig. S5,full cell f3+f4,1000/T_K-1,3.193,ln(1/R),5.35,
+Fig. S5,full cell f3+f4,1000/T_K-1,3.299,ln(1/R),5.02,
+Fig. S5,full cell f3+f4,1000/T_K-1,3.411,ln(1/R),4.31,
+Fig. S5,full cell f3+f4,1000/T_K-1,3.532,ln(1/R),3.7,
+Fig. S20b,full cell 95% f2,1000/T_K-1,3.195,ln(1/R),4.97,
+Fig. S20b,full cell 95% f2,1000/T_K-1,3.299,ln(1/R),3.69,
+Fig. S20b,full cell 95% f2,1000/T_K-1,3.413,ln(1/R),2.54,
+Fig. S20b,full cell 95% f2,1000/T_K-1,3.533,ln(1/R),1.45,
+Fig. S20b,full cell 95% f3+f4,1000/T_K-1,3.195,ln(1/R),4.4,
+Fig. S20b,full cell 95% f3+f4,1000/T_K-1,3.299,ln(1/R),3.96,
+Fig. S20b,full cell 95% f3+f4,1000/T_K-1,3.413,ln(1/R),3.5,
+Fig. S20b,full cell 95% f3+f4,1000/T_K-1,3.533,ln(1/R),3.07,
+Fig. S19d+e,k = 1.0,Z_real_low_freq_ohm,0.1889,dV_1s_mV,6.94,고주파 끝은 모두 0.064 ohm
+Fig. S19d+e,k = 0.8,Z_real_low_freq_ohm,0.1834,dV_1s_mV,6.76,고주파 끝은 모두 0.064 ohm
+Fig. S19d+e,k = 0.6,Z_real_low_freq_ohm,0.1775,dV_1s_mV,6.54,고주파 끝은 모두 0.064 ohm
+Fig. S19d+e,k = 0.4,Z_real_low_freq_ohm,0.17,dV_1s_mV,6.27,고주파 끝은 모두 0.064 ohm
+Fig. S19d+e,k = 0.2,Z_real_low_freq_ohm,0.1612,dV_1s_mV,5.96,고주파 끝은 모두 0.064 ohm

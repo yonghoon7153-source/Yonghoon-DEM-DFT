@@ -7200,5 +7200,13 @@
   "pdfs": [
    "77._LiNbO3-coated_LiCoO2_as_cathode_material_for_all_solid-state_lithium_secondary_batteries.pdf"
   ]
+ },
+ "kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells": {
+  "figures": 59,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
