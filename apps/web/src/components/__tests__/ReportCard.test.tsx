@@ -346,3 +346,22 @@ describe('리포트는 메인 번호로 말한다 (ADR 0049)', () => {
     expect(within(panel).getByText(/^21번 사이클에서/)).toBeInTheDocument()
   })
 })
+
+it('열화율을 못 냈으면 어디부터 셌는지도 말하지 않는다', () => {
+  // 메인 1번에 아직 안 닿은 셀은 탐색 시작이 0 으로 온다 — "F 사이클부터 계산" 이 떴다.
+  const none: KneeResult = {
+    method: 'dbw', detected: false, cycle: null, onset_cycle: null, candidate_cycle: null,
+    status: 'none', reason: 'no complete cycles', detail: {},
+  }
+  const report: Report = {
+    ...REPORT,
+    phases: { main_start: 4, reason: 'default', formation: [2], rest: [1] },
+    knee: {
+      primary: none, results: [none], reference_cycle: 4, reference_capacity_mah: 5,
+      search_start_cycle: 0, n_points: 0, fade_rate_early_pct_per_cycle: null,
+      fade_rate_late_pct_per_cycle: null, projected_cycle_at_80pct: null, reference_note: '',
+    },
+  }
+  render(<ReportCard report={report} />)
+  expect(screen.queryByText(/사이클부터 계산/)).toBeNull()
+})

@@ -169,6 +169,14 @@ function UploadResult({ result }: { result: Result }) {
         {run.cycle_count ?? 0}{' '}
         사이클 · {dateTime(run.start_time)} → {dateTime(run.end_time)}
       </div>
+      {/* 막 시작한 셀이다.  숫자가 비어 있는 셀 화면으로 넘어가기 **전에** 말해야
+          한다 — 거기서 보면 "인식이 안 됐다" 로 읽힌다. */}
+      {!run.complete_cycle_count && !run.parse_error ? (
+        <div className="small">
+          파일은 정상으로 읽었습니다. 충전과 방전을 한 번씩 마친 사이클이 아직 없어
+          용량·유지율은 비어 있습니다 — 지금까지의 곡선은 셀 화면에 있습니다.
+        </div>
+      ) : null}
       {schedule.upper_cutoff_v ? (
         <div className="small dim">
           스케줄: {schedule.lower_cutoff_v}–{schedule.upper_cutoff_v} V

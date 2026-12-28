@@ -164,7 +164,11 @@ export function ReportCard({ report }: { report: Report }) {
               : '—'
           }
           unit="%/cyc"
-          note={knee ? `${name(knee.search_start_cycle)} 사이클부터 계산` : undefined}
+          note={
+            knee?.fade_rate_early_pct_per_cycle != null
+              ? `${name(knee.search_start_cycle)} 사이클부터 계산`
+              : undefined
+          }
           muted={knee?.fade_rate_early_pct_per_cycle == null}
         />
         <Metric
@@ -512,7 +516,8 @@ export function KneeDetail({
       <div className="tiny faint">
         기준 {cycleNameWithFile(phases, knee.reference_cycle)} ({num(knee.reference_capacity_mah)} mAh
         {report.basis !== 'mAh' ? ` · 표시는 ${basisUnit(report.basis)}` : ''}) · 탐색 시작{' '}
-        {cycleName(phases, knee.search_start_cycle)} · 표본 {knee.n_points} 사이클
+        {knee.search_start_cycle ? cycleName(phases, knee.search_start_cycle) : '—'} · 표본{' '}
+        {knee.n_points} 사이클
       </div>
     </div>
   )

@@ -31,7 +31,15 @@ import { copyText, cycleAndEfficiencyTsv, dischargeTsv, dqdvTsv, dvdqTsv, effici
 import { basisAxis, basisUnit, bytes, dateTime, num, seriesColor, spread } from '../lib/format'
 import { useAsync, useStickyState } from '../lib/hooks'
 import { ko } from '../lib/i18n'
-import type { Basis, Cycle, Run, Sample, Smoother } from '../lib/types'
+import type {
+  Basis,
+  Cycle,
+  CyclePhases,
+  CycleTable as CycleTableData,
+  Run,
+  Sample,
+  Smoother,
+} from '../lib/types'
 
 type LifeMetric = 'discharge' | 'efficiency' | 'retention' | 'hysteresis'
 
@@ -65,6 +73,21 @@ const LIFE_METRICS: { value: LifeMetric; label: string }[] = [
   { value: 'efficiency', label: '쿨롱효율' },
   { value: 'hysteresis', label: '전압 이력' },
 ]
+
+/** 유지율이 메인 1번 대비가 아닐 때, 무엇 대비이고 왜 그런지 (ADR 0004 · 0049).
+ *
+ *  기록이 아직 메인 1번에 안 닿은 것(화성 중)과, 앞이 없는 기록이라 그 사이클이 영영
+ *  없는 것은 다른 말이다 — 앞엣것은 기다리면 된다. */
+function anchorNote(phases: CyclePhases | null, cycles: Cycle[], table: CycleTableData): string {
+  const wanted = table.reference_cycle
+  const used = table.reference_cycle_used
+  if (wanted == null || used == null) return ko.cellNote(table.retention_note ?? '')
+  const main = !phases ? `${wanted}번` : wanted === 1 ? '메인 1번' : `메인 1번 (파일 ${wanted}번)`
+  const last = cycles[cycles.length - 1]?.cycle ?? 0
+  return last < wanted
+    ? `아직 ${main}에 닿지 않아 유지율은 ${cycleNameWithFile(phases, used)} 대비입니다.`
+    : `${main}이 이 기록에 없어 유지율은 ${cycleNameWithFile(phases, used)} 대비입니다.`
+}
 
 export function SampleDetail() {
   const params = useParams<{ id: string }>()
@@ -136,17 +159,25 @@ export function SampleDetail() {
   const plotX = (cycle: Cycle) => cycleAxis(phases, cycle.cycle)
   //: 표에 없는 사이클들 — 잘렸거나 한쪽 브랜치가 없어서 지표를 못 내는 것들.
   //  곡선은 실측이므로 그릴 수는 있다.  기본은 끔: 완료 사이클들 사이에 잘린
-  //  곡선이 아무 표시 없이 끼면 셀이 갑자기 용량을 잃은 것처럼 보인다.
+  //  곡선이 끼면 셀이 갑자기 용량을 잃은 것처럼 보인다.
   const partialCycles = useMemo(
     () => cycleState.data?.partial_cycles ?? [],
     [cycleState.data],
   )
-  const [includePartial, setIncludePartial] = useState(false)
+  //  완료 사이클이 **하나도 없으면** 켜고 시작한다.  견줄 것이 없으니 오해할 일도
+  //  없고, 끄고 시작하면 막 돌기 시작한 셀의 파일을 올린 사람이 빈 화면을 보고
+  //  "인식이 안 됐다" 고 읽는다 (랩 2026-12-28).
+  const [partialChoice, setPartialChoice] = useState<boolean | null>(null)
+  const includePartial = partialChoice ?? (cycles.length === 0 && partialCycles.length > 0)
   const selected = useMemo(() => {
     if (chosen) return chosen
-    const available = cycles.map((c) => c.cycle)
+    const available = cycles.length
+      ? cycles.map((c) => c.cycle)
+      : includePartial
+        ? partialCycles.filter((p) => p.has_charge || p.has_discharge).map((p) => p.cycle)
+        : []
     return available.length ? spread(available, 5) : []
-  }, [chosen, cycles])
+  }, [chosen, cycles, includePartial, partialCycles])
 
   // 사이클 관련 복사가 **전체**인가 **고른 것**인가.  기본은 전체 — 지금까지의
   // 동작이고, 표에 보이는 것이 전체이므로 놀랄 일이 없다.
@@ -882,7 +913,7 @@ export function SampleDetail() {
                     type="button"
                     className={includePartial ? 'sm on' : 'sm ghost'}
                     aria-pressed={includePartial}
-                    onClick={() => setIncludePartial((was) => !was)}
+                    onClick={() => setPartialChoice(!includePartial)}
                   >
                     숫자 없는 사이클 {partialCycles.length}개도 그리기
                   </button>
@@ -1143,11 +1174,7 @@ export function SampleDetail() {
                   {cycleState.data?.reference_available === false ? (
                     <div style={{ padding: '0 0 10px' }}>
                       <Alert kind="warn">
-                        {cycleState.data.retention_note
-                          ? ko.cellNote(cycleState.data.retention_note)
-                          : `메인 1번 ${cycleNameWithFile(phases, cycleState.data.reference_cycle ?? 0)}이 ` +
-                            `이 기록에 없어 ${cycleNameWithFile(phases, cycleState.data.reference_cycle_used ?? 0)}을 ` +
-                            '기준으로 삼았습니다.'}
+                        {anchorNote(phases, cycles, cycleState.data)}
                       </Alert>
                     </div>
                   ) : null}
@@ -1172,6 +1199,18 @@ export function SampleDetail() {
                     }
                   />
                 </>
+              ) : partialCycles.length ? (
+                // 파일은 올라와 있다.  여기서 "올려 주세요" 라고 하면 방금 올린 사람은
+                // 인식이 안 된 줄 알고 같은 파일을 다시 올린다.
+                <Empty title="아직 완료된 사이클이 없습니다">
+                  파일은 정상으로 읽었습니다.{' '}
+                  {ko.noCompleteReason(reportState.data?.no_complete_reason ?? '')
+                    || '충전과 방전을 한 번씩 마친 사이클이 생기면 여기에 숫자가 나옵니다.'}
+                </Empty>
+              ) : runsState.data?.length ? (
+                <Empty title="올린 파일에서 사이클을 찾지 못했습니다">
+                  오른쪽 '파일' 칸에 그 파일이 어떻게 읽혔는지 있습니다.
+                </Empty>
               ) : (
                 <Empty title="사이클이 없습니다" icon="＋">
                   이 셀에 <Link to="/upload">.wrd 파일을 올려</Link> 주세요.

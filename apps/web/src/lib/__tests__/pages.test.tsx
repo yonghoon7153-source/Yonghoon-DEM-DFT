@@ -728,6 +728,33 @@ describe('Upload orphan card', () => {
   })
 })
 
+describe('올린 결과', () => {
+  async function uploaded(result: Partial<Run>) {
+    installFetch((url, init) => {
+      if (path(url) === '/api/runs/upload' && init?.method === 'POST') return run(result)
+      return []
+    })
+    render(
+      <MemoryRouter>
+        <Upload />
+      </MemoryRouter>,
+    )
+    const file = new File(['x'], '막시작한셀.wrd')
+    await userEvent.upload(screen.getByLabelText('여기에 .wrd 파일을 끌어다 놓으세요'), file)
+    await screen.findByText('읽음')
+  }
+
+  it('완료된 사이클이 없으면, 읽기는 했다는 것과 왜 비어 보일지를 그 자리에서 말한다', async () => {
+    await uploaded({ cycle_count: 2, complete_cycle_count: 0 })
+    expect(screen.getByText(/충전과 방전을 한 번씩 마친 사이클이 아직 없어/)).toBeInTheDocument()
+  })
+
+  it('완료된 사이클이 있으면 그 말을 하지 않는다', async () => {
+    await uploaded({ cycle_count: 5, complete_cycle_count: 4 })
+    expect(screen.queryByText(/마친 사이클이 아직 없어/)).toBeNull()
+  })
+})
+
 // -- sample detail ---------------------------------------------------------
 
 function sampleDetailHandler(extra: Handler): Handler {
@@ -1803,8 +1830,8 @@ describe('숫자 없는 사이클도 그리기', () => {
     has_discharge: false,
   }
 
-  /** 완료 사이클은 없고, 숫자 없는 사이클만 하나 있는 셀. */
-  function chargeOnly(seen: string[]): Handler {
+  /** 숫자 없는 사이클이 하나 있는 셀.  기본은 완료 사이클이 하나도 없는 것. */
+  function chargeOnly(seen: string[], complete: ReturnType<typeof cycle>[] = []): Handler {
     return sampleDetailHandler((url) => {
       if (path(url) === '/api/samples/1/cycles') {
         return {
@@ -1814,8 +1841,8 @@ describe('숫자 없는 사이클도 그리기', () => {
           basis_fallback_reason: null,
           reference_cycle: 3,
           resolved_cell: CELL,
-          cycles: [],
-          partial_cycles: [PARTIAL],
+          cycles: complete,
+          partial_cycles: [complete.length ? { ...PARTIAL, cycle: complete.length + 1 } : PARTIAL],
         }
       }
       if (path(url) === '/api/samples/1/profile') {
@@ -1858,26 +1885,30 @@ describe('숫자 없는 사이클도 그리기', () => {
     expect(screen.getByText(/1번 방전 없음/)).toBeInTheDocument()
   })
 
-  it('기본은 꺼져 있다 — 표시 없는 잘린 곡선은 용량이 떨어진 것으로 읽힌다', async () => {
+  it('완료 사이클이 있으면 기본은 꺼져 있다 — 그 사이에 낀 잘린 곡선은 용량이 떨어진 것으로 읽힌다', async () => {
     const seen: string[] = []
-    installFetch(chargeOnly(seen))
+    installFetch(chargeOnly(seen, [cycle(1), cycle(2), cycle(3)]))
     renderSampleDetail()
-    await screen.findByRole('button', { name: /숫자 없는 사이클 1개도 그리기/ })
+    const button = await screen.findByRole('button', { name: /숫자 없는 사이클 1개도 그리기/ })
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+    await waitFor(() => expect(seen.length).toBeGreaterThan(0))
     expect(seen.every((value) => value !== 'true')).toBe(true)
+
+    await userEvent.click(button)
+    await waitFor(() => expect(seen).toContain('true'))
   })
 
-  it('누르면 곡선을 받아 오고, 이름에 이유가 붙는다', async () => {
+  /** 막 시작한 셀의 파일을 올리면 표도 그래프도 비어 있고, 표 자리에는 "이 셀에 .wrd
+   *  파일을 올려 주세요" 가 떴다 — 방금 올린 사람에게는 "인식이 안 된다" 였다
+   *  (랩 2026-12-28).  비교할 완료 사이클이 없으니 잘린 곡선이 오해를 살 일도 없다. */
+  it('완료 사이클이 하나도 없으면 있는 곡선부터 보여 준다', async () => {
     const seen: string[] = []
     installFetch(chargeOnly(seen))
     renderSampleDetail()
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: /숫자 없는 사이클 1개도 그리기/ }),
-    )
-    // 고를 수 있어야 그린다 — 표가 비어 있으니 선택도 비어 있다.
-    await userEvent.click(screen.getByRole('button', { name: '전체' }))
-
     await waitFor(() => expect(seen).toContain('true'))
+    const button = screen.getByRole('button', { name: /숫자 없는 사이클 1개도 그리기/ })
+    expect(button).toHaveAttribute('aria-pressed', 'true')
     // 곡선 이름은 캔버스 안이라 jsdom 에서 못 본다 (범례는 곡선이 둘 이상일 때만
     // 그려진다).  대신 고른 것이 무엇인지 화면이 말하는지를 본다 — 숫자 줄이
     // 그냥 사라지면 방금 누른 것이 안 먹은 것으로 읽힌다.
@@ -1885,6 +1916,52 @@ describe('숫자 없는 사이클도 그리기', () => {
       await screen.findByText(/방전 없음 — 곡선은 그리지만 사이클 용량은 없습니다/),
     ).toBeInTheDocument()
     expect(screen.queryByText('고른 사이클이 없습니다')).toBeNull()
+
+    await userEvent.click(button) // 끌 수도 있다
+    expect(await screen.findByText('고른 사이클이 없습니다')).toBeInTheDocument()
+  })
+
+  it('올린 파일이 있는데 "파일을 올려 주세요" 라고 하지 않는다', async () => {
+    installFetch(chargeOnly([]))
+    renderSampleDetail()
+    expect(await screen.findByText('아직 완료된 사이클이 없습니다')).toBeInTheDocument()
+    expect(screen.getByText(/파일은 정상으로 읽었습니다/)).toBeInTheDocument()
+    expect(screen.queryByText('사이클이 없습니다')).toBeNull()
+  })
+
+  it('파일은 있는데 사이클을 못 찾았으면 파일 칸을 보라고 한다', async () => {
+    installFetch(sampleDetailHandler((url) => (path(url) === '/api/samples/1/cycles'
+      ? { basis: 'mAh', basis_label: 'mAh', requested_basis: 'mAh', basis_fallback_reason: null,
+          reference_cycle: 3, resolved_cell: CELL, cycles: [], partial_cycles: [] }
+      : undefined)))
+    renderSampleDetail()
+    expect(await screen.findByText('올린 파일에서 사이클을 찾지 못했습니다')).toBeInTheDocument()
+  })
+
+  it('파일이 하나도 없으면 올리라고 한다', async () => {
+    installFetch(sampleDetailHandler((url) => {
+      if (path(url) === '/api/runs') return []
+      return path(url) === '/api/samples/1/cycles'
+        ? { basis: 'mAh', basis_label: 'mAh', requested_basis: 'mAh', basis_fallback_reason: null,
+            reference_cycle: 3, resolved_cell: CELL, cycles: [], partial_cycles: [] }
+        : undefined
+    }))
+    renderSampleDetail()
+    expect(await screen.findByText('사이클이 없습니다')).toBeInTheDocument()
+  })
+
+  it('아직 화성 중인 셀에는 유지율이 무엇 대비인지 한국어로 말한다', async () => {
+    installFetch(sampleDetailHandler((url) => (path(url) === '/api/samples/1/cycles'
+      ? { basis: 'mAh', basis_label: 'mAh', requested_basis: 'mAh', basis_fallback_reason: null,
+          reference_cycle: 4, reference_cycle_used: 2, reference_available: false,
+          retention_note: 'cycle 4 is not in this record, so retention is measured from cycle 2',
+          phases: { main_start: 4, reason: 'default', formation: [2], rest: [1] },
+          resolved_cell: CELL, cycles: [cycle(2)] }
+      : undefined)))
+    renderSampleDetail()
+    expect(await screen.findByText(
+      '아직 메인 1번 (파일 4번)에 닿지 않아 유지율은 F1 (파일 2번) 대비입니다.')).toBeInTheDocument()
+    expect(screen.queryByText(/is not in this record/)).toBeNull()
   })
 
   it('숫자 없는 사이클이 없으면 그 버튼도 없다', async () => {
