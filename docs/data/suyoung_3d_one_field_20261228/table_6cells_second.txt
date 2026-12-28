@@ -1,0 +1,8 @@
+run                 steps phase  lid GPa porosity %  AM share   porosity % at 30 100 200 280 MPa (floor and lid mean)
+new06 (block 1)     61195  hold   0.2795      11.75     0.887    36.88  30.42  22.43  13.73
+swse0295_06         61795  hold   0.2852      11.32     0.863    36.88  30.45  22.43  13.74
+seone_y0229_06      58075  hold   0.2789      15.92     0.869    46.08  32.82  23.75  17.22
+
+pressure needed for the same solid fraction, over new06
+swse0295_06        0.70:  1.00  0.75:  1.00  0.80:  1.00  0.85:  1.00
+seone_y0229_06     0.70:  1.17  0.75:  1.10  0.80:  1.03  0.85:   nan
