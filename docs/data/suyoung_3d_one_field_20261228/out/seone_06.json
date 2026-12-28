@@ -1,0 +1,124 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "name": "seone_06",
+ "walls": "floor and lid carry no friction (every rule, also in the old program)",
+ "bed": {
+  "kind": "packing",
+  "n_am": 4,
+  "n_se": 24,
+  "seed": 101,
+  "cells_per_d_se": 6,
+  "d_se_um": 1.0,
+  "dens_gen": "lab20261014",
+  "pack_sha256": "4dcf8e79a18ab8f5a920dad78dd136f383caaa8ae59b48ac7a3d1af1e8648cf3",
+  "porosity_start": 0.669819628180703
+ },
+ "bed_sha256": "8a33c750e7c70f2e72477cb04ffe753cb065230eed020e20c884ed81f58c67fd",
+ "grid": [
+  24,
+  24,
+  46
+ ],
+ "points": 50840,
+ "surface_points": 9240,
+ "materials": [
+  "AM",
+  "SE"
+ ],
+ "status": "OK",
+ "exit_code": 0,
+ "go_on_from": "seone_06.part1.state_end_hold.npz",
+ "parts": [
+  {
+   "part": 1,
+   "run": "seone_06",
+   "id": "f28deddf4027",
+   "frames": "seone_06.part1.frames.jsonl",
+   "status": "OK",
+   "exit_code": 0,
+   "go_on_from": "seone_06.part1.state_end_hold.npz",
+   "first_step": 1,
+   "last_step": 59155,
+   "used_to_step": 59155,
+   "stop_after": "hold",
+   "started_from": null,
+   "changed": {},
+   "reason": null,
+   "settings": {
+    "contact": "simultaneous",
+    "touch": "local_gap",
+    "wall_touch": "local_gap",
+    "transfer": "single",
+    "leads": [
+     0.235,
+     0.35
+    ],
+    "dt": 0.0011056382588707043,
+    "damping": 0.0,
+    "max_sweeps": 200,
+    "tol": 1e-06,
+    "book_stops": false,
+    "friction": [
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.25,
+      0.0
+     ]
+    ],
+    "code_sha256": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+    "old_program_sha256": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "material_0_AM_e_gpa": 140.0,
+    "material_0_AM_nu": 0.25,
+    "material_0_AM_sigma_y_gpa": 10.0,
+    "material_0_AM_rho": 2.9573170731707314,
+    "material_1_SE_e_gpa": 22.06,
+    "material_1_SE_nu": 0.36,
+    "material_1_SE_sigma_y_gpa": 0.3,
+    "material_1_SE_rho": 1.0,
+    "target_gpa": 0.3,
+    "platen_mach": 0.0025,
+    "hold_steps": 400,
+    "slow_at": 0.75,
+    "slow_factor": 0.25,
+    "servo_kp": 0.5,
+    "damp_load": 0.0,
+    "damp_hold": 0.05,
+    "damp_unload": null
+   },
+   "damping_per_step": {
+    "load": 0.0,
+    "hold": 0.0007621172429964091,
+    "unload": 0.0
+   },
+   "n_colours": [
+    4,
+    24
+   ],
+   "list_fraction": 2.0,
+   "v_wall": 0.015222440312762939,
+   "max_load_steps": 220960,
+   "taichi": "1.7.3",
+   "arch": "x64",
+   "cpu_threads": 1,
+   "fast_math": true,
+   "schedule": {
+    "ended": "hold",
+    "reached_target": true,
+    "steps_load": 58660,
+    "steps_hold": 495,
+    "steps_unload": 0,
+    "max_load_steps": 220960,
+    "slow_from_step": 45840,
+    "detached": false,
+    "detach_step": null,
+    "recontacts": 0
+   },
+   "wall_s": 3636.2,
+   "s_per_step": 0.061469602838035674
+  }
+ ]
+}
