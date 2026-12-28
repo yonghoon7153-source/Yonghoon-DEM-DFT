@@ -38,6 +38,15 @@
   {% for a in nq.answers %}<tr><td>{{ a.ask }}</td><td><b>{{ a.say }}</b></td><td class="c">{{ a.count }}</td><td>{{ a.beside }}</td></tr>{% endfor %}
   </tbody></table>
   <p class="nq-key">센 수는 서로 독립된 확인이 아니다. 산화물들이 산소가 가는 상을 함께 쓰기 때문이다. 문장을 받쳐 주는 것은 상의 에너지를 흔들어도 부호가 그대로라는 점과 산소가 가는 상이다.</p>
+  {% if nq.onset %}
+  <div id="nq-onset"><h4 style="margin:14px 0 2px">반응하는 양과 산화가 시작되는 전압은 다르다</h4>
+  <p>{{ nq.onset.say|join('. ') }}.</p>
+  <p class="nq-key">{{ nq.onset.status }}.</p>
+  <details><summary>셈한 법과 잰 논문들</summary><p>양극 없이 조성 하나만 두고 Li 가 처음 빠져나가는 전압이다. 표는 <span class="mono">{{ nq.onset.table }}</span> 이다.</p>
+  <ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for p in nq.onset.papers %}<li><a href="/paper/{{ p['논문'] }}">{{ p['논문'].split('_')[0] }}</a>: {{ p['무엇'] }}. {{ p['견줌'] }}.</li>{% endfor %}</ul>
+  {% if nq.onset.abstracts %}<p>우리 서랍에 없는 논문 {{ nq.onset.abstracts|length }} 편은 초록에서 반대쪽으로 말한다. 시작 전압이 올라간다는 말인지 전류가 준다는 말인지는 전문을 받아 가린다.</p>
+  <ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for p in nq.onset.abstracts %}<li><a href="https://doi.org/{{ p.doi }}">{{ p.who }}</a>: {{ p.what }}.</li>{% endfor %}</ul>{% endif %}</details></div>
+  {% endif %}
 
   <div class="nq-figs">
   {% for p in nq.panels %}

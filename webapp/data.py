@@ -2773,7 +2773,15 @@ def cascade_neutral() -> dict:
     new, nov = like(rk, "새 상위") or [], rk.get("11 월 상위 10") or []
     fixed = (like(rk, "나눠_보면") or {}).get("11 월 축 다섯을 그대로 두고 조성만 고치면") or []
     diff = lambda a, b: names(sorted(set(a) - set(b)))                    # noqa: E731
-    return {"ok": True, "date": rec.get("date"), "title": rec.get("제목"), "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
+    # 덧 (2026-12-29 · 결과를 본 뒤의 셈) — 표의 지문이 기록과 같을 때만 문장을 싣는다. 어긋나면 이 칸만 비운다
+    x = like(rec, "⏩_덧_2026_12_29") or {}
+    try:
+        same = bool(x) and hashlib.sha256((ROOT / str(x.get("표") or "-")).read_bytes()).hexdigest() == x.get("표_sha256")
+    except OSError:
+        same = False
+    onset = {"status": x["지위"], "say": [re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d]*", lambda m: name(m.group()), s) for s in like(x, "말할")], "papers": x["문헌"], "table": x["표"],
+             "abstracts": [{"who": p["논문"], "doi": p["DOI"], "what": re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d.]*", lambda m: name(m.group()), p["무엇"])} for p in like(x, "서랍에_없는") or []]} if same else None
+    return {"ok": True, "date": rec.get("date"), "title": rec.get("제목"), "onset": onset, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
             "answers": [{"ask": a, "say": V[k]["문장"], "count": V[k]["수"], "beside": b} for a, (k, _), b in zip(asked, keys, beside)],
             "n": n_all, "n_seen": sum(bool(r["seen"]) for r in rows), "panels": panels,
             "table": [{"name": name(r["species"]), "site": r["site"], "seen": r["seen"], "half": r["half"], "li": r["li"], "o_in": names(r["oxygen_in"])} for r in rows],

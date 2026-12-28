@@ -55,7 +55,7 @@ DEM 세션과 이름은 같고, 보는 것은 조금 더 많다: ① 우리 기�
 
 ## 5. 못 본 것
 
-- 기계별 파일이 제때 뜨는 것은 봤다 (12-29 이 세션에서 `tools/elastic/pause_relax_at_bfgs.sh` 를 여니 `.claude/rules/machine-gabia.md` 가 실렸다). 맞는 파일을 열 때만 뜨고 [압축되면 사라질 수 있어서](https://code.claude.com/docs/en/context-window), 어느 기계에나 걸리는 `.claude/rules/machine-blocks.md` 는 늘 실리게 했고 `CLAUDE.md` 에는 "그 기계의 잡을 두고 답하기 전에 먼저 읽는다 (압축 뒤에는 다시)" 를 남겼다. 늘 실리는 파일이 압축 뒤에 정말 다시 뜨는지는 다음 압축 때 본다.
+- 기계별 파일이 제때 뜨는 것은 봤다 (12-29 이 세션에서 `tools/elastic/pause_relax_at_bfgs.sh` 를 여니 `.claude/rules/machine-gabia.md` 가 실렸다). 맞는 파일을 열 때만 뜨고 [압축되면 사라질 수 있어서](https://code.claude.com/docs/en/context-window), 어느 기계에나 걸리는 `.claude/rules/machine-blocks.md` 는 늘 실리게 했고 `CLAUDE.md` 에는 "그 기계의 잡을 두고 답하기 전에 먼저 읽는다 (압축 뒤에는 다시)" 를 남겼다. 늘 실리는 파일은 압축 뒤에 다시 떴다 (12-29 01:30 쯤의 압축에서 `CLAUDE.md` · `kb/NOW.md` 와 함께 실린 것을 봤다).
 - D 는 Claude 가 하는 push 에만 걸린다. 사용자의 셸에는 걸리지 않는다. 이 가지를 쓰는 다른 Claude 세션에는 걸릴 수 있는데, 거기서 해 보지는 않았다.
 
 ## 6. 한 것과 확인 (A · C · D = 12-28 커밋 `e5e7daa05` · B = 12-29)

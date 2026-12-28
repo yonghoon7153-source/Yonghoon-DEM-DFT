@@ -10,6 +10,7 @@
 
     pytest webapp/tests/test_v3_cascade_neutral.py -q
 """
+import csv
 import html as H
 import json
 import re
@@ -141,6 +142,41 @@ def test_what_we_do_not_say_is_shown(sec):
     text = _flat(sec)
     for k in ("5_⛔_말하지_않는_것", "7_한계"):
         assert REC[k] and all(re.sub(r"\s+", " ", s) in text for s in REC[k]), k
+
+
+ADD = next(v for k, v in REC.items() if k.startswith("⏩_덧_2026_12_29"))
+
+
+def test_onset_sentences_are_counted_from_the_table(sec):
+    """덧 (12-29): 산화가 시작되는 전압 — 센 수를 표에서 다시 내어 기록과 견주고, 화면의 문장에 그 수가 있다. 판정이 아니라고 적혀 있다."""
+    sys.path.insert(0, str(ROOT / "tools" / "cascade"))
+    import neutral_report as T
+    rows = list(csv.DictReader((ROOT / ADD["표"]).open(encoding="utf-8")))
+    a, b = T.onset_summary(rows), T.onset_summary(rows, "oxidation_onset_without_LiS4_V_vs_Li")
+    assert a == ADD["센_것"]["LiS4_를_넣은_자료"] and b == ADD["센_것"]["LiS4_를_뺀_자료"]
+    box, o, m = _flat(sec[sec.index('id="nq-onset"'):]), a["oxygen_share"], a["metal_share"]
+    assert f"산화물 {o['n']} 가지에서" in box and f"{o['same']} 가지가 같다 (2 mV 안 · 무도핑 {a['host_V']:.3f} V)" in box
+    for k, v in o["changed_V"].items():
+        assert f"{k.translate(SUB)} {v:+.3f} V".replace("-", "−") in box, k
+    assert f"{m['lower']} 가지가 낮아지고 {m['higher']} 가지가 높아지고 {m['same']} 가지가 그대로다" in box
+    assert f"(무도핑 {b['host_V']:.3f} V)" in box and f"{b['oxygen_share']['same']} 가지가 같다" in box.split("LiS₄ 를 뺀 자료")[1]
+    assert "결과를 본 뒤에 더한 셈이다. 판정이 아니고" in box
+    assert len(ADD["문헌"]) == sec.count('<li><a href="/paper/') and all(x["무엇"] in box for x in ADD["문헌"]), "잰 논문이 빠졌다"
+    assert any("어긋난다" in x["무엇"] for x in ADD["문헌"]) and "어긋난다" in box, "어긋나는 논문을 숨기지 않는다"
+    out = next(v for k, v in ADD.items() if k.startswith("서랍에_없는"))
+    assert out and all(f'<a href="https://doi.org/{x["DOI"]}">' in sec and x["논문"] in box for x in out) and f"우리 서랍에 없는 논문 {len(out)} 편은 초록에서 반대쪽으로 말한다" in box
+
+
+def test_onset_box_goes_away_when_the_table_was_changed(client, tmp_path, monkeypatch):
+    """음성: 표의 숫자 하나가 바뀌면 (지문이 다르면) 이 칸만 사라지고, 다섯 답은 그대로 있다. 표가 없어도 같다."""
+    _fake(tmp_path, monkeypatch)
+    t = tmp_path / ADD["표"]
+    t.parent.mkdir(parents=True, exist_ok=True)
+    raw = (ROOT / ADD["표"]).read_text(encoding="utf-8")
+    for body, shown in ((raw, True), (raw.replace("2.1401", "2.1402", 1), False), (None, False)):
+        t.unlink(missing_ok=True) if body is None else t.write_text(body, encoding="utf-8")
+        s = _section(client.get("/cascade").get_data(as_text=True))
+        assert ('id="nq-onset"' in s) is shown and 'id="nq-table"' in s and ">29/29<" in s, (shown, body is None)
 
 
 def test_ranking_note_says_why_it_moved(sec):
