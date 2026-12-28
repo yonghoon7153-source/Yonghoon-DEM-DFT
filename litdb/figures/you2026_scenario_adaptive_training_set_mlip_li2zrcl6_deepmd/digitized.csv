@@ -1,0 +1,332 @@
+# you2026 (ACS Nano 2026, 10.1021/acsnano.6c21075): values read from the embedded rasters of main.pdf and si.pdf, axis frames calibrated in pixels
+# typical error: Fig. 6g and 6f lnD +-0.05; Fig. 3d/5j +-0.3 % of full scale; Fig. 7a +-0.2 A; transitions +-3 K; Li density +-0.0003 1/A3
+figure,series,x,x_unit,y,y_unit,note
+Fig. 6g,A structure,300,K,-11.6,ln(cm2/s),
+Fig. 6g,A structure,350,K,-11.01,ln(cm2/s),
+Fig. 6g,A structure,400,K,-10.56,ln(cm2/s),
+Fig. 6g,A structure,450,K,-10.18,ln(cm2/s),
+Fig. 6g,A structure,500,K,-9.84,ln(cm2/s),
+Fig. 6g,A structure,550,K,-9.57,ln(cm2/s),
+Fig. 6g,A structure,600,K,-9.36,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,A structure,650,K,-9.17,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,A structure,700,K,-9.12,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,A structure,750,K,-8.93,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,A structure,800,K,-8.83,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,A structure,900,K,-8.61,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,B structure,300,K,-15.32,ln(cm2/s),
+Fig. 6g,B structure,350,K,-13.61,ln(cm2/s),
+Fig. 6g,B structure,400,K,-12.29,ln(cm2/s),
+Fig. 6g,B structure,450,K,-11.36,ln(cm2/s),
+Fig. 6g,B structure,500,K,-10.59,ln(cm2/s),
+Fig. 6g,B structure,550,K,-9.88,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,B structure,600,K,-9.42,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,B structure,650,K,-9.22,ln(cm2/s),partly hidden by later markers (+-0.1)
+Fig. 6g,amorphous,300,K,-13.3,ln(cm2/s),
+Fig. 6g,amorphous,350,K,-12.2,ln(cm2/s),
+Fig. 6g,amorphous,400,K,-11.41,ln(cm2/s),
+Fig. 6g,amorphous,450,K,-10.86,ln(cm2/s),
+Fig. 6g,amorphous,500,K,-10.39,ln(cm2/s),
+Fig. 6g,amorphous,550,K,-9.95,ln(cm2/s),
+Fig. 6g,amorphous,600,K,-9.61,ln(cm2/s),
+Fig. 6g,amorphous,650,K,-9.34,ln(cm2/s),
+Fig. 6g,amorphous,700,K,-9.15,ln(cm2/s),
+Fig. 6g,amorphous,750,K,-8.99,ln(cm2/s),
+Fig. 6g,amorphous,800,K,-8.9,ln(cm2/s),
+Fig. 6g,amorphous,850,K,-8.77,ln(cm2/s),
+Fig. 6g,amorphous,900,K,-8.68,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3371,eV/atom,-11.58,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3323,eV/atom,-11.57,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3299,eV/atom,-11.61,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3271,eV/atom,-11.77,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3146,eV/atom,-12.98,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.314,eV/atom,-13.42,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.311,eV/atom,-14.46,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3108,eV/atom,-14.04,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3105,eV/atom,-14.77,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3102,eV/atom,-13.9,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3101,eV/atom,-15.01,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3101,eV/atom,-14.3,ln(cm2/s),overlapping markers
+Fig. 6f,alpha-LZC,-4.3101,eV/atom,-13.94,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3098,eV/atom,-14.15,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3094,eV/atom,-15.12,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3092,eV/atom,-14.78,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.309,eV/atom,-15.03,ln(cm2/s),
+Fig. 6f,alpha-LZC,-4.3088,eV/atom,-15.05,ln(cm2/s),overlapping markers
+Fig. 6f,beta-LZC,-4.3377,eV/atom,-12.24,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3369,eV/atom,-12.38,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3361,eV/atom,-12.46,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3118,eV/atom,-14.38,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3102,eV/atom,-14.52,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3099,eV/atom,-14.43,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3095,eV/atom,-14.44,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.309,eV/atom,-14.15,ln(cm2/s),
+Fig. 6f,beta-LZC,-4.3071,eV/atom,-14.41,ln(cm2/s),
+Fig. 6f,amorphous,-4.3157,eV/atom,-13.3,ln(cm2/s),
+Fig. 3d,LSF select,0.1 A (214),tolerance (n),1.97,meV/atom,
+Fig. 3d,LSF select,0.2 A (52),tolerance (n),2.1,meV/atom,
+Fig. 3d,LSF select,0.3 A (36),tolerance (n),2.05,meV/atom,
+Fig. 3d,LSF select,0.4 A (18),tolerance (n),2.83,meV/atom,
+Fig. 3d,all data,All (18705),tolerance (n),1.32,meV/atom,
+Fig. 3d,random select,0.1 A (214),tolerance (n),2.62,meV/atom,
+Fig. 3d,random select,0.2 A (52),tolerance (n),3.3,meV/atom,
+Fig. 3d,random select,0.3 A (36),tolerance (n),4.17,meV/atom,
+Fig. 3d,random select,0.4 A (18),tolerance (n),5.92,meV/atom,
+Fig. 3e,LSF select,0.1 A (214),tolerance (n),26.58,meV/A,
+Fig. 3e,LSF select,0.2 A (52),tolerance (n),32.67,meV/A,
+Fig. 3e,LSF select,0.3 A (36),tolerance (n),38.35,meV/A,
+Fig. 3e,LSF select,0.4 A (18),tolerance (n),49.52,meV/A,
+Fig. 3e,all data,All (18705),tolerance (n),16.82,meV/A,
+Fig. 3e,random select,0.1 A (214),tolerance (n),46.9,meV/A,
+Fig. 3e,random select,0.2 A (52),tolerance (n),77.88,meV/A,
+Fig. 3e,random select,0.3 A (36),tolerance (n),94.3,meV/A,
+Fig. 3e,random select,0.4 A (18),tolerance (n),119.56,meV/A,
+Fig. 5j,random,100,labels,58.0,meV/atom,
+Fig. 5j,random,200,labels,56.6,meV/atom,
+Fig. 5j,random,300,labels,52.7,meV/atom,
+Fig. 5j,random,400,labels,47.2,meV/atom,
+Fig. 5j,SARA with D,100,labels,42.6,meV/atom,
+Fig. 5j,SARA with D,200,labels,36.8,meV/atom,
+Fig. 5j,SARA with D,300,labels,34.5,meV/atom,
+Fig. 5j,SARA with D,400,labels,31.3,meV/atom,
+Fig. 5j,SARA with D-greedy,100,labels,27.7,meV/atom,
+Fig. 5j,SARA with D-greedy,200,labels,13.9,meV/atom,
+Fig. 5j,SARA with D-greedy,300,labels,8.6,meV/atom,
+Fig. 5j,SARA with D-greedy,400,labels,8.0,meV/atom,
+Fig. S4b,SARA,100,labels,164.5,meV/A,
+Fig. S4b,SARA,200,labels,129.4,meV/A,
+Fig. S4b,SARA,300,labels,99.9,meV/A,
+Fig. S4b,SARA,400,labels,84.9,meV/A,
+Fig. S4b,random,100,labels,198.0,meV/A,
+Fig. S4b,random,200,labels,195.5,meV/A,
+Fig. S4b,random,300,labels,191.1,meV/A,
+Fig. S4b,random,400,labels,176.6,meV/A,
+Fig. S9a,LiCoO2 energy,4060,structures,15.7,meV/atom,
+Fig. S9a,LiCoO2 force,4060,structures,87.3,meV/A,
+Fig. S9a,LiCoO2 energy,90,structures,16.8,meV/atom,
+Fig. S9a,LiCoO2 force,90,structures,99.1,meV/A,
+Fig. S9a,LiCoO2 energy,79,structures,17.3,meV/atom,
+Fig. S9a,LiCoO2 force,79,structures,101.8,meV/A,
+Fig. S9a,LiCoO2 energy,68,structures,18.5,meV/atom,
+Fig. S9a,LiCoO2 force,68,structures,104.2,meV/A,
+Fig. S9a,LiCoO2 energy,54,structures,19.3,meV/atom,
+Fig. S9a,LiCoO2 force,54,structures,108.2,meV/A,
+Fig. S14,crystalline LZC 300 K,10,ps (fit window),-10.968,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,35,ps (fit window),-11.045,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,62,ps (fit window),-11.071,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,112,ps (fit window),-11.087,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,212,ps (fit window),-11.094,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,310,ps (fit window),-11.094,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,410,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,510,ps (fit window),-11.094,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,610,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,708,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,808,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,910,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1008,ps (fit window),-11.094,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1108,ps (fit window),-11.094,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1206,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1306,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1406,ps (fit window),-11.095,ln(cm2/s),
+Fig. S14,crystalline LZC 300 K,1496,ps (fit window),-11.094,ln(cm2/s),
+Fig. 7a,lattice a,300,K,57.84,A,
+Fig. 7a,lattice a,350,K,58.18,A,
+Fig. 7a,lattice a,400,K,58.51,A,
+Fig. 7a,lattice a,450,K,58.92,A,
+Fig. 7a,lattice a,500,K,59.32,A,
+Fig. 7a,lattice a,550,K,59.8,A,
+Fig. 7a,lattice a,575,K,57.77,A,
+Fig. 7a,lattice a,585,K,57.84,A,
+Fig. 7a,lattice b,50,K,62.16,A,
+Fig. 7a,lattice b,100,K,62.23,A,
+Fig. 7a,lattice b,150,K,62.36,A,
+Fig. 7a,lattice b,200,K,62.36,A,
+Fig. 7a,lattice b,250,K,62.43,A,
+Fig. 7a,lattice b,300,K,62.64,A,
+Fig. 7a,lattice b,350,K,62.77,A,
+Fig. 7a,lattice b,400,K,62.84,A,
+Fig. 7a,lattice b,450,K,63.04,A,
+Fig. 7a,lattice b,500,K,63.24,A,
+Fig. 7a,lattice b,550,K,63.31,A,
+Fig. 7a,lattice b,575,K,60.0,A,
+Fig. 7a,lattice b,585,K,60.07,A,
+Fig. 7a,lattice b,600,K,58.24,A,a and b overlap
+Fig. 7a,lattice b,650,K,58.38,A,a and b overlap
+Fig. 7a,lattice b,695,K,58.51,A,a and b overlap
+Fig. 7a,lattice c,50,K,78.65,A,
+Fig. 7a,lattice c,100,K,78.85,A,
+Fig. 7a,lattice c,150,K,78.99,A,
+Fig. 7a,lattice c,200,K,79.19,A,
+Fig. 7a,lattice c,250,K,79.66,A,
+Fig. 7a,lattice c,300,K,80.07,A,
+Fig. 7a,lattice c,350,K,80.68,A,
+Fig. 7a,lattice c,400,K,81.69,A,
+Fig. 7a,lattice c,450,K,82.23,A,
+Fig. 7a,lattice c,500,K,82.84,A,
+Fig. 7a,lattice c,550,K,83.65,A,
+Fig. 7a,lattice c,575,K,97.36,A,
+Fig. 7a,lattice c,585,K,97.64,A,
+Fig. 7a,lattice c,600,K,98.78,A,
+Fig. 7a,lattice c,650,K,99.26,A,
+Fig. 7a,lattice c,695,K,99.59,A,
+Fig. 7c,angle 80-100 deg,0-20,K,1183,count,mean over window
+Fig. 7c,angle 80-100 deg,90-110,K,1181,count,mean over window
+Fig. 7c,angle 80-100 deg,190-210,K,1180,count,mean over window
+Fig. 7c,angle 80-100 deg,290-310,K,1176,count,mean over window
+Fig. 7c,angle 80-100 deg,390-410,K,1156,count,mean over window
+Fig. 7c,angle 80-100 deg,490-510,K,1108,count,mean over window
+Fig. 7c,angle 80-100 deg,520-532,K,1087,count,mean over window
+Fig. 7c,angle 80-100 deg,545-552,K,1063,count,mean over window
+Fig. 7c,angle 80-100 deg,566-586,K,700,count,mean over window
+Fig. 7c,angle 80-100 deg,600-640,K,504,count,mean over window
+Fig. 7c,angle 80-100 deg,660-700,K,529,count,mean over window
+Fig. 7c,angle other,0-20,K,17,count,mean over window
+Fig. 7c,angle other,90-110,K,19,count,mean over window
+Fig. 7c,angle other,190-210,K,20,count,mean over window
+Fig. 7c,angle other,290-310,K,24,count,mean over window
+Fig. 7c,angle other,390-410,K,51,count,mean over window
+Fig. 7c,angle other,490-510,K,92,count,mean over window
+Fig. 7c,angle other,520-532,K,114,count,mean over window
+Fig. 7c,angle other,545-552,K,135,count,mean over window
+Fig. 7c,angle other,566-586,K,492,count,mean over window
+Fig. 7c,angle other,600-640,K,686,count,mean over window
+Fig. 7c,angle other,660-700,K,655,count,mean over window
+Fig. S12,angle 80-100 deg,0-20,K,1183,count,mean over window
+Fig. S12,angle 80-100 deg,90-110,K,1180,count,mean over window
+Fig. S12,angle 80-100 deg,190-210,K,1178,count,mean over window
+Fig. S12,angle 80-100 deg,290-310,K,1174,count,mean over window
+Fig. S12,angle 80-100 deg,390-410,K,1154,count,mean over window
+Fig. S12,angle 80-100 deg,490-510,K,1098,count,mean over window
+Fig. S12,angle 80-100 deg,520-532,K,1072,count,mean over window
+Fig. S12,angle 80-100 deg,545-552,K,685,count,mean over window
+Fig. S12,angle 80-100 deg,566-586,K,477,count,mean over window
+Fig. S12,angle 80-100 deg,600-640,K,496,count,mean over window
+Fig. S12,angle 80-100 deg,660-700,K,529,count,mean over window
+Fig. S12,angle other,0-20,K,16,count,mean over window
+Fig. S12,angle other,90-110,K,18,count,mean over window
+Fig. S12,angle other,290-310,K,24,count,mean over window
+Fig. S12,angle other,390-410,K,55,count,mean over window
+Fig. S12,angle other,490-510,K,100,count,mean over window
+Fig. S12,angle other,520-532,K,138,count,mean over window
+Fig. S12,angle other,545-552,K,501,count,mean over window
+Fig. S12,angle other,566-586,K,712,count,mean over window
+Fig. S12,angle other,600-640,K,690,count,mean over window
+Fig. S12,angle other,660-700,K,653,count,mean over window
+Fig. 7g,"A Li density, interior z 0.25-0.75",0-0.05,ns,0.0113,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",0.05-0.15,ns,0.0119,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",0.45-0.55,ns,0.0133,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",0.9-1.1,ns,0.0137,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",1.9-2.1,ns,0.0142,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",2.9-3.1,ns,0.0144,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",3.9-4.1,ns,0.0145,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, interior z 0.25-0.75",4.8-5,ns,0.0147,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",0-0.05,ns,0.0179,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",0.05-0.15,ns,0.0172,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",0.45-0.55,ns,0.017,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",0.9-1.1,ns,0.0169,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",1.9-2.1,ns,0.0171,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",2.9-3.1,ns,0.0176,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",3.9-4.1,ns,0.0179,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,"A Li density, edge band z 0.20-0.25 + 0.75-0.80",4.8-5,ns,0.0183,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",0-0.05,ns,0.0101,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",0.05-0.15,ns,0.0103,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",0.45-0.55,ns,0.0114,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",0.9-1.1,ns,0.012,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",1.9-2.1,ns,0.0126,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",2.9-3.1,ns,0.013,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",3.9-4.1,ns,0.0133,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, interior z 0.25-0.75",4.8-5,ns,0.0135,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",0-0.05,ns,0.0132,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",0.05-0.15,ns,0.0135,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",0.45-0.55,ns,0.0148,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",0.9-1.1,ns,0.0154,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",1.9-2.1,ns,0.0166,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",2.9-3.1,ns,0.0178,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",3.9-4.1,ns,0.0184,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7h,"B Li density, edge band z 0.20-0.25 + 0.75-0.80",4.8-5,ns,0.0191,1/A3,from colour map; colours outside 0.008-0.024 saturate
+Fig. 7g,A Li stripe spacing,,,0.0157,fraction of cell height,mean spacing of horizontal Li stripes inside LZC (z 0.28-0.72; Fourier peak of the time-averaged map; +-10 %)
+Fig. 7h,B Li stripe spacing,,,0.059,fraction of cell height,mean spacing of horizontal Li stripes inside LZC (z 0.28-0.72; Fourier peak of the time-averaged map; +-10 %)
+Fig. 7i,A CN=0,0.0,ns,0.0,%,read by eye at the axis
+Fig. 7i,B CN=0,0.0,ns,0.0,%,read by eye at the axis
+Fig. 7i,A 1<CN<5,0.0,ns,0.2,%,read by eye at the axis
+Fig. 7i,B 1<CN<5,0.0,ns,0.82,%,read by eye at the axis
+Fig. 7i,A 1<CN<5,0.31,ns,0.31,%,
+Fig. 7i,A CN=0,0.31,ns,0,%,
+Fig. 7i,A 1<CN<5,0.62,ns,0.34,%,
+Fig. 7i,A CN=0,0.62,ns,0,%,
+Fig. 7i,A 1<CN<5,0.92,ns,0.39,%,
+Fig. 7i,A CN=0,0.92,ns,0,%,
+Fig. 7i,A 1<CN<5,1.23,ns,0.38,%,
+Fig. 7i,A CN=0,1.23,ns,0.0,%,
+Fig. 7i,A 1<CN<5,1.53,ns,0.43,%,
+Fig. 7i,A CN=0,1.53,ns,0.01,%,
+Fig. 7i,A 1<CN<5,1.83,ns,0.42,%,
+Fig. 7i,A CN=0,1.83,ns,0.02,%,
+Fig. 7i,A 1<CN<5,2.14,ns,0.41,%,
+Fig. 7i,A CN=0,2.14,ns,0.03,%,
+Fig. 7i,A 1<CN<5,2.45,ns,0.46,%,
+Fig. 7i,A CN=0,2.45,ns,0.03,%,
+Fig. 7i,A 1<CN<5,2.75,ns,0.47,%,
+Fig. 7i,A CN=0,2.75,ns,0.03,%,
+Fig. 7i,A 1<CN<5,3.06,ns,0.5,%,
+Fig. 7i,A CN=0,3.06,ns,0.03,%,
+Fig. 7i,A 1<CN<5,3.37,ns,0.51,%,
+Fig. 7i,A CN=0,3.37,ns,0.04,%,
+Fig. 7i,A 1<CN<5,3.67,ns,0.54,%,
+Fig. 7i,A CN=0,3.67,ns,0.04,%,
+Fig. 7i,A 1<CN<5,3.98,ns,0.52,%,
+Fig. 7i,A CN=0,3.98,ns,0.03,%,
+Fig. 7i,A 1<CN<5,4.29,ns,0.54,%,
+Fig. 7i,A CN=0,4.29,ns,0.04,%,
+Fig. 7i,A 1<CN<5,4.58,ns,0.57,%,
+Fig. 7i,A CN=0,4.58,ns,0.03,%,
+Fig. 7i,A 1<CN<5,4.89,ns,0.58,%,
+Fig. 7i,A CN=0,4.89,ns,0.05,%,
+Fig. 7i,B 1<CN<5,0.31,ns,0.82,%,
+Fig. 7i,B CN=0,0.31,ns,0.04,%,
+Fig. 7i,B 1<CN<5,0.62,ns,0.85,%,
+Fig. 7i,B CN=0,0.62,ns,0.1,%,
+Fig. 7i,B 1<CN<5,0.92,ns,0.87,%,
+Fig. 7i,B CN=0,0.92,ns,0.14,%,
+Fig. 7i,B 1<CN<5,1.23,ns,0.86,%,
+Fig. 7i,B CN=0,1.23,ns,0.17,%,
+Fig. 7i,B 1<CN<5,1.53,ns,0.84,%,
+Fig. 7i,B CN=0,1.53,ns,0.21,%,
+Fig. 7i,B 1<CN<5,1.83,ns,0.88,%,
+Fig. 7i,B CN=0,1.83,ns,0.21,%,
+Fig. 7i,B 1<CN<5,2.14,ns,0.9,%,
+Fig. 7i,B CN=0,2.14,ns,0.24,%,
+Fig. 7i,B 1<CN<5,2.45,ns,0.95,%,
+Fig. 7i,B CN=0,2.45,ns,0.27,%,
+Fig. 7i,B 1<CN<5,2.75,ns,0.98,%,
+Fig. 7i,B CN=0,2.75,ns,0.31,%,
+Fig. 7i,B 1<CN<5,3.06,ns,0.95,%,
+Fig. 7i,B CN=0,3.06,ns,0.35,%,
+Fig. 7i,B 1<CN<5,3.37,ns,0.94,%,
+Fig. 7i,B CN=0,3.37,ns,0.41,%,
+Fig. 7i,B 1<CN<5,3.67,ns,0.99,%,
+Fig. 7i,B CN=0,3.67,ns,0.42,%,
+Fig. 7i,B 1<CN<5,3.98,ns,1.0,%,
+Fig. 7i,B CN=0,3.98,ns,0.44,%,
+Fig. 7i,B CN=0,4.29,ns,0.48,%,
+Fig. 7i,B 1<CN<5,4.58,ns,0.97,%,
+Fig. 7i,B CN=0,4.58,ns,0.51,%,
+Fig. 7i,B 1<CN<5,4.89,ns,0.94,%,
+Fig. 7i,B CN=0,4.89,ns,0.53,%,
+Fig. S10,E1-E2 (as plotted),min/max,over read markers,-3.39 / -2.95,eV per cell,read along the markers and joining line
+Fig. 6e,eta_SI=0.67,0.97/0.03,occupancy Zr2/Zr4,-4.26,eV/atom,from colour map
+Fig. 6e,eta_SI=0.67,0.03/0.97,occupancy Zr2/Zr4,-4.2,eV/atom,from colour map
+Fig. 6e,eta_SI=0.67,0.5/0.5,occupancy Zr2/Zr4,-4.04,eV/atom,from colour map
+Fig. 6e,eta_SI=0.97,0.75/0.7,occupancy Zr2/Zr4,-3.87,eV/atom,from colour map
+Fig. 6e,eta_SI=0.97,0.95/0.5,occupancy Zr2/Zr4,-3.96,eV/atom,from colour map
+Fig. 6e,eta_SI=0.37,0.25/0.3,occupancy Zr2/Zr4,-3.88,eV/atom,from colour map
+Fig. 6e,eta_SI=0.37,0.05/0.5,occupancy Zr2/Zr4,-3.91,eV/atom,from colour map
+Fig. 5g,Li-Cl,2.0,A,0.75,score,from colour map (+-0.05)
+Fig. 5g,Li-Cl,2.1,A,0.65,score,from colour map (+-0.05)
+Fig. 5g,Li-Cl,2.2,A,0.51,score,from colour map (+-0.05)
+Fig. 5g,Zr-Cl,2.15,A,0.53,score,from colour map (+-0.05)
+Fig. 5g,Zr-Cl,2.2,A,0.51,score,from colour map (+-0.05)
+Fig. 5g,Zr-Cl,2.3,A,0.37,score,from colour map (+-0.05)
+Fig. 5g,Cl-Cl,2.1,A,0.65,score,from colour map (+-0.05)
+Fig. 5g,Cl-Cl,2.2,A,0.51,score,from colour map (+-0.05)
+Fig. 5g,Cl-Cl,2.3,A,0.39,score,from colour map (+-0.05)
+Fig. 5g,Cl-Cl,2.4,A,0.28,score,from colour map (+-0.05)

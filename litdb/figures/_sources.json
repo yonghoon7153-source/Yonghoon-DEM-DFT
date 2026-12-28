@@ -7208,5 +7208,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "you2026_scenario_adaptive_training_set_mlip_li2zrcl6_deepmd": {
+  "figures": 48,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
