@@ -1,5 +1,5 @@
-"""Read the shared-field runs against block 1 (new06): porosity and load share at the end of the hold, and the curve in between.
-  python read_one_field.py RUNDIR NEW06.frames.jsonl [NAME ...]"""
+"""Read the shared-field runs against a run of block 1 (new06, new08): porosity and load share at the end of the hold, and the curve in between.
+  python read_one_field.py RUNDIR REFERENCE.frames.jsonl [NAME ...]"""
 import json
 import sys
 from pathlib import Path
@@ -23,7 +23,8 @@ def at(rows, key, value, want):
 
 
 names = sys.argv[3:] or sorted({f.name.split(".")[0] for f in d.glob("*.frames.jsonl")})
-rows = {"new06 (block 1)": frames(ref)}
+REF = ref.name.split(".")[0] + " (block 1)"
+rows = {REF: frames(ref)}
 for n in names:
     rows[n] = [r for f in sorted(d.glob(n + ".part*.frames.jsonl")) for r in frames(f)]
 print(f"{'run':18s} {'steps':>6s} {'phase':>5s} {'lid GPa':>8s} {'porosity %':>10s} {'AM share':>9s}   porosity % at 30 100 200 280 MPa (floor and lid mean)")
@@ -34,8 +35,8 @@ for n, r in rows.items():
     e = r[-1]
     a = e["am_share_inside"]
     print(f"{n:18s} {e['steps']:6d} {e['phase']:>5s} {e['p_lid_gpa']:8.4f} {e['por']:10.2f} {a if a is None else round(a, 3)!s:>9s}   " + " ".join(f"{at(r, 'p_mean', p, 'por'):6.2f}" for p in (0.03, 0.10, 0.20, 0.28)))
-print("\npressure needed for the same solid fraction, over new06")
+print("\npressure needed for the same solid fraction, over " + REF)
 for n, r in rows.items():
-    if n.startswith("new06"):
+    if n == REF:
         continue
-    print(f"{n:18s} " + "  ".join(f"{s:.2f}: {at(r, 'solid_fraction', s, 'p_mean') / at(rows['new06 (block 1)'], 'solid_fraction', s, 'p_mean'):5.2f}" for s in (0.70, 0.75, 0.80, 0.85)))
+    print(f"{n:18s} " + "  ".join(f"{s:.2f}: {at(r, 'solid_fraction', s, 'p_mean') / at(rows[REF], 'solid_fraction', s, 'p_mean'):5.2f}" for s in (0.70, 0.75, 0.80, 0.85)))

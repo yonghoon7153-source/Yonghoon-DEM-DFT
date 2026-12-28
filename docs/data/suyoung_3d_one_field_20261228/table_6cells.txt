@@ -5,7 +5,7 @@ sw020_06            49135  hold   0.2917      21.42       1.0    36.88  30.45  2
 swse010_06          57715  hold   0.2826      17.11     0.862    36.88  30.45  24.33  17.99
 swse020_06          57335  hold   0.2828      15.97     0.853    36.88  30.45  22.35  17.18
 
-pressure needed for the same solid fraction, over new06
+pressure needed for the same solid fraction, over new06 (block 1)
 seone_06           0.70:  1.47  0.75:  1.30  0.80:  1.31  0.85:   nan
 sw020_06           0.70:  1.00  0.75:  1.00  0.80:   nan  0.85:   nan
 swse010_06         0.70:  1.01  0.75:  1.18  0.80:  1.14  0.85:   nan
