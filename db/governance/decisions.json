@@ -20842,6 +20842,83 @@
           "note": "1 단계가 도는 동안 규칙과 비용을 적었다. 순위를 읽은 자리에서 함께 여쭙는다 — 승인 전에는 시작 줄을 내지 않는다."
         }
       ]
+    },
+    {
+      "id": "D-2026-12-29-cascade-metal-site-dft",
+      "schema_version": 2,
+      "kind": "estimand",
+      "scope": "cascade.dopant_screening.metal_site_dft",
+      "slot": "cascade_metal_site_dft",
+      "applies_to": {
+        "systems": [
+          "lpscl_dopant_designs"
+        ],
+        "tasks": [
+          "site_preference_balanced"
+        ],
+        "methods": [
+          "qe-7.4.1-gpu-pbe-fixedcell-relax",
+          "uma-s-1p1-omat"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "도펀트 금속이 P 자리에 앉는지 Li 자리에 앉는지 도핑한 셀의 DFT 로 가른다 — 눈금과 대조 Zn · Ge 먼저, 그다음 양 끝 Al · La, 갈리면 Ga · In · Y (결과 전 규칙)",
+      "statement": "카드 db/properties/cascade_metal_site_dft_estimand_2026_12_29.json 이 보고량 · 확인 단계 · 판정 문장 · 금지 문장이다. ① 양 = [M 이 Li 자리] + 4 Li2S → [M 이 P 자리] + Li3PS4 의 에너지. 0 K 의 DFT 값에 합성 온도 (723 · 823 K) 의 몫 (진동은 UMA 로 계산 · Li 배치는 Kam 2023 의 Li7PS6 값에 맞춘 가짓수로 셈 · Li3PS4 의 고온꼴은 어림) 을 더하고, 같은 설정으로 낸 Li3PS4 + 2 Li2S → Li7PS6 의 에너지와 진동의 몫이 Kam 2023 의 값과 다른 만큼을 두 배로 고쳐 읽는다 (눈금 맞춤). ② 넣은 조성식마다 따로 읽는다. Li 자리 식과 P 자리 식은 판정선이 다르고, 경쟁상에 Li7PS6 을 넣는다. ③ 판정은 다섯 줄이고 폭은 0.30 eV 에서 시작해 카드의 규칙대로만 커진다. 두 온도에서 다 성립하는 말만 쓴다. ④ 눈금과 대조 (Zn = Li 자리 · Ge = P 자리) 를 먼저 하고, 어긋나면 멈추고 묻는다. 그다음 3 가 금속의 양 끝 (Al · La) 이 같은 줄이면 멈추고 묻고, 다른 줄이면 가운데 셋을 한다. ⑤ 비준 전에는 구조도 만들지 않고 값도 계산하지 않는다.",
+      "rationale": "12-28 재계산에서 금속의 몫은 자리에 따라 방향이 갈렸는데 (36/36), 그 자리는 조성으로 센 것이라 실제 자리를 모른다. 서랍의 금속 치환 논문에서도 말한 자리는 조성식에 적은 자리와 같았고, 두 자리를 전하와 원자 수를 맞춰 견준 계산을 찾지 못했다 (근거는 카드의 근거_논문).",
+      "decision_state": "proposed",
+      "record_kind": "estimand",
+      "results_seen": false,
+      "results_seen_note": "이 카드의 셀은 만들지 않았고 값도 계산하지 않았다. 본 것 = 다른 호스트에서 낸 B · Nd · Y 의 0 K 값과 UMA 훑기 (카드 0_배경 의 이미_본_것).",
+      "card": "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",
+      "record": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+      "depends_on": [
+        "D-2026-12-28-cascade-neutral-recalc"
+      ],
+      "supersedes": [],
+      "amends": null,
+      "evidence": [
+        "db/structures/comp1_V0_k444.xyz",
+        "db/properties/b2o3_site_dft_stage2_read_2026_12_22.json",
+        "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+        "db/properties/ndo_lpscl16_site_stability_estimand_2026_10_14.json",
+        "db/governance/method_basis.json"
+      ],
+      "reopen_criteria": [
+        "반응식이나 조성에서 틀린 것이 드러난다",
+        "대조로 삼은 금속의 실험 자리가 새 정련으로 바뀐다",
+        "'금속을 하나 더 · 배치를 더 찾자' 와 바라던 문장이 안 나온 것은 재개 사유가 아니다 — 새 카드"
+      ],
+      "enforcement": "승인할 때 카드의 sha256 을 이 항목에 적는다. 도구는 이 항목이 active 이고 그 지문이 같을 때만 구조와 입력을 만들게 한다 (도구는 아직 없다).",
+      "cost_cap": {
+        "compute": "gabia GPU · 다 하면 보통 105 시간쯤 · 눈금과 대조와 양 끝까지는 보통 55 시간쯤 · 상한 150 시간 · 눈금과 대조 (A 단계) 는 50 시간 · 넘으면 멈추고 묻는다"
+      },
+      "machine": {
+        "cap_gpu_h": 150,
+        "cap_gpu_h_controls": 50,
+        "on_exceed": "stop_and_ask"
+      },
+      "track": {
+        "name": "cascade",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-29"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-29",
+          "state": "proposed",
+          "by": "claude",
+          "note": "사용자 12-29 '카드 초안 쓰고' 에 따라 초안만 썼다. 계산은 따로 승인받는다."
+        }
+      ]
     }
   ]
 }

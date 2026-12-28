@@ -1,0 +1,690 @@
+{
+ "schema": "estimand_card/v1",
+ "kind": "estimand",
+ "record_kind": "estimand",
+ "date": "2026-12-29",
+ "results_seen": false,
+ "citable": false,
+ "status": "proposed",
+ "system": "Li6PS5Cl × 4 (52 원자) 에 금속 하나를 P 자리나 Li 자리에 넣은 셀 — 대조 Zn · Ge, 묻는 금속 Al · La (양 끝) 와 Ga · In · Y (가운데)",
+ "track": "cascade (논문 2 · 1저자 = 사용자) — 결정이 그 자리에서 난다",
+ "제목": "도펀트 금속은 P 자리에 앉나, Li 자리에 앉나 — 도핑한 셀을 만들어 DFT 로 견준다 (눈금과 대조 Zn · Ge → 양 끝 Al · La → 가운데 Ga · In · Y)",
+ "0_배경": {
+  "왜_지금": "12-28 재계산에서 금속의 몫은 자리에 따라 방향이 갈렸다. 산화물 36 가지에서 모두, 금속이 P 를 대신한 조성이 Li 를 대신한 조성보다 덜 반응했다. 그런데 그 셈은 조성만 센 것이라 금속이 실제로 어느 자리에 앉는지는 답하지 못한다",
+  "문헌에서_본_것": "금속을 넣은 argyrodite 를 만들고 그 자리를 말한 실험 논문이 서랍에 24 편 있다 (Si · Ge · Sb 는 넣고 B 는 뺐다). 24 편 모두에서, 말한 자리가 그 논문이 조성식에 적은 자리와 같다 (Li 자리 식 8 편 · P 자리 식 16 편). P 자리까지 놓아 보고 정련한 것은 Zn 한 편이다 (Härtel 2024). 금속이 격자 밖에 있다고 본 한 편 (Hikima 2020) 은 세지 않았다. 계산으로 두 자리를 견준 논문이 셋 (In · Y · Mg) 있지만, 견준 두 모형의 조성이 다르고 전하나 원자 수를 맞추지 않아서 자리 선호로 읽을 수 없다. 화학퍼텐셜까지 넣은 Muy 2025 (Li7PS6) 는 1 · 2 가 금속은 Li 자리에, 3 · 4 가 금속은 P 자리에 놓고 계산했다",
+  "이미_본_것": [
+   "B: db/properties/b2o3_site_dft_closed_2026_12_24.json — 두 자리를 가르지 못했다 (|D| < 0.10 eV/B)",
+   "Nd: db/properties/nd_q123_closed_2026_11_03.json — 그 조건에서 Li 자리 쪽이 낮았다",
+   "Y: db/properties/y_site_preference_dft_2026_09_07.json — Li 자리 쪽 (조건부 · 인용하지 않는다). 회신 BG 가 기준 (저장고) 에 따라 답이 바뀐다고 짚었다",
+   "UMA 훑기: db/properties/site_preference_raw_78.csv — 거친 순위로만 본다",
+   "넷 다 0 K 의 PBE 값이다. 온도의 몫과 함수 (PBE) 의 몫을 셈하지 않았다. 이 카드의 ⑥ 이 그 두 몫을 잰다"
+  ]
+ },
+ "1_무엇을_원하는가": {
+  "한_문장": "Li6PS5Cl 에 넣은 금속은 P 자리에 앉는 쪽과 Li 자리에 앉는 쪽 가운데 어느 쪽이 낮은가. 금속에 따라 그 답이 어떻게 달라지는가",
+  "날카로운_물음": "어떤 식으로 달아 넣어도 같은 자리가 낮은 금속이 있는가",
+  "논문_2_에서_쓰는_곳": "Li 자리라면 금속은 반응을 늘리고 이득은 산소에서 온다 (재계산의 셈). P 자리라면 금속도 반응을 줄인다"
+ },
+ "1b_설계_선언": {
+  "substitution_mode": "lattice",
+  "host": "db/structures/comp1_V0_k444.xyz — Li6PS5Cl × 4 (52 원자 · 입방 a 10.0551 Å · S 와 Cl 이 섞이지 않은 배열: Cl 은 4a, 자유 S 는 4d)",
+  "실제_조성_농도": {
+   "Zn (+2)": {
+    "P 자리": "Li27P3ZnS20Cl4 · 55 원자",
+    "Li 자리": "Li22P4ZnS20Cl4 · 51 원자"
+   },
+   "Al · Ga · In · Y · La (+3)": {
+    "P 자리": "Li26P3MS20Cl4 · 54 원자",
+    "Li 자리": "Li21P4MS20Cl4 · 50 원자"
+   },
+   "Ge (+4)": {
+    "P 자리": "Li25P3GeS20Cl4 · 53 원자",
+    "Li 자리": "Li20P4GeS20Cl4 · 49 원자"
+   },
+   "농도": "화학식 넷에 금속 하나 (P 의 25 %). 실험은 대개 2–10 % 다 → 4 절의 셀 크기 확인"
+  },
+  "보상_방식": "Li 수로 맞춘다. P 자리면 금속 하나에 Li 이 5−q 개 더 들어가고, Li 자리면 Li 이 q 개 빠진다 (빈자리 q−1 개). 모형의 조건으로 선언한 것이고, 합성에서 그렇게 된다는 뜻이 아니다",
+  "부모_치환_자리": "P 자리 = 4b · Li 자리 = 48h 나 24g. 이완한 뒤의 자리와 배위수는 설계와 따로 적는다"
+ },
+ "1c_이_계산이_답하지_않는_것": [
+  "실제로 녹는가 (고용 한계 · 딴 상이 생기는가). 두 자리 가운데 어느 쪽이 낮은가만 답한다",
+  "달아 넣은 식이 자리를 정하는가. 그렇게 되는 D 의 구간은 호스트가 얼마나 안정한가 (ε) 에 달려 있는데, 우리는 ε 을 g/2 와 0.23 eV 사이로만 안다. ε 이 아래 끝이면 그 구간이 없어진다. 그래서 나올 수 있는 답은 '이 금속은 어느 식으로 넣어도 같은 쪽', '한 식에서만 말할 수 있다', '가르지 못한다' 셋이다",
+  "두 자리 밖의 곳 (입계 · 딴 상). 볼밀만 한 시료의 금속이 격자 밖에 있다고 본 논문이 있다",
+  "Cl 이 더 많은 호스트 (Li5.5PS4.5Cl1.5 쪽). In · La · Nd 와 GaF3 논문이 그 호스트를 쓴다. 빈 Li 자리가 이미 있어서 값이 다를 수 있다",
+  "산소의 영향. 산화물로 넣은 경우는 따로 승인받는 다음 단계다",
+  "이온 전도도 · 수분 안정성 · 계면 반응",
+  "식히는 동안 배치가 굳는 온도",
+  "원자가가 바뀌는 금속 (Cr · Mo · W · V · Sb · Cu)"
+ ],
+ "2_그것을_재는_양": {
+  "반응": "[M 이 Li 자리] + 4 Li2S → [M 이 P 자리] + Li3PS4. 어느 산화수에서나 같은 식이고 원자와 전하가 다 맞는다",
+  "0_K_의_값": "D(M) = E(M_P) + E(Li3PS4) − E(M_Li) − 4·E(Li2S) (eV/M). D > 0 이면 Li 자리가 낮다. B · Nd 카드와 부호가 같다",
+  "합성_온도의_값": "D_T(M) = D(M) + ΔF_진동 + ΔF_배치 + ΔG_고온꼴. T 는 723 K 와 823 K (450 · 550 °C) 둘이다",
+  "ΔF_진동": "UMA 로 낸 조화 진동 자유에너지의 반응 차이: M_P + Li3PS4 − M_Li − 4 Li2S. 셀 크기는 고정한다. 열팽창의 몫은 셈하지 않고 판정 폭에 넣는다",
+  "ΔF_배치": {
+   "값": "823 K 에서 Zn 0.00 · 3 가 금속 +0.15 · Ge +0.28 eV (± 0.20), 723 K 에서 0.00 · +0.13 · +0.25 eV",
+   "셈": "−kT 곱하기 가짓수 로그의 차이. 금속의 자리는 Li 쪽 48 가지와 P 쪽 4 가지, 빈자리는 C(m, q−1) 로 센다 (흩어지면 m = 23, 금속 곁에 묶이면 m = 5). Li 의 몫은 Kam 2023 의 Li7PS6 배치 몫 (823 K 에서 화학식당 −0.28 eV) 이 그대로 나오게 맞춘다. 맞추는 길이 둘이라 둘 다 셈한다. (가) 더 들어간 Li 을 C(n, 5−q) 로 흩어 세고 (n = 16 · 48 · 12) 바탕 Li 의 몫을 0.15–0.35 로 줄인다. (나) Li 은 언제나 하나에 0.56 으로 센다. 네 값의 가운데를 쓴다",
+   "네_셈의_끝": "Zn −0.21 … +0.20 · 3 가 −0.01 … +0.37 · Ge +0.09 … +0.51 eV (823 K)"
+  },
+  "ΔG_고온꼴": "Li3PS4 가 합성 온도에서 β (Pnma) 보다 더 낮아지는 몫. 823 K 에서 −0.07 ± 0.03, 723 K 에서 −0.04 ± 0.02 eV. Kam 2023 의 그림에서 읽은 차이와 실험의 전이 온도로 어림했다",
+  "눈금_맞춤": {
+   "눈금_반응": "Li3PS4 + 2 Li2S → Li7PS6",
+   "견줄_값": "Kam 2023 의 그림에서 읽은 화학식당 값, β 기준: 0 K 에서 +0.20 eV, 진동의 몫을 더하면 723 K 에서 +0.09, 823 K 에서 +0.07 eV (±0.04). r²SCAN 에너지에 Phonopy 의 진동 자유에너지를 더한 계산이라 영점 진동이 들어 있는 것으로 본다. 논문의 숫자 (SI) 를 받으면 눈금 계산을 시작하기 전에만 그 값으로 바꾼다. 배치의 몫은 위에서 이미 이 논문에 맞췄으므로 여기서는 뺀다",
+   "판정에_쓰는_값": "D*(T) = D_T(T) + 2·[X_Kam(T) − X_우리(T)]. X 는 눈금 반응의 에너지와 진동의 몫을 더한 것이고, X_우리 는 D 와 똑같은 설정으로 낸다. 두 배인 까닭은 D 가 Li2S 넷을, 눈금 반응이 둘을 쓰기 때문이다",
+   "뜻": "두 반응을 합치면 [M 이 Li 자리] + 2 Li7PS6 → [M 이 P 자리] + 3 Li3PS4 가 된다. 양쪽에서 PS4 의 수 (여섯) 와 그 밖의 황 (여덟) 이 같아서, Li2S 의 황이 argyrodite 로 옮겨 가며 생기는 함수의 오차와 진동의 오차가 대부분 지워진다",
+   "맞춤이_클_때": "맞춤의 크기 |2·(X_Kam − X_우리)| 가 0.40 eV 를 넘으면 D_T 와 D* 둘 다에서 성립하는 말만 쓴다. 0.60 을 넘으면 멈추고 묻는다"
+  },
+  "넣은_식": {
+   "경쟁상": "Li2S · Li3PS4 · LiCl · Li7PS6. Cl 이 조금 많거나 적은 argyrodite 는 에너지를 아는 값이 없어 넣지 못했다. 넣으면 ④ 의 선이 더 내려갈 수 있다. ② 의 선은 셈으로는 W − 2g 까지 내려도 되지만, 같은 까닭으로 W 에 둔다",
+   "g(T)": "Li7PS6 이 Li3PS4 + 2 Li2S 보다 낮은 정도. 723 K 에서 0.06, 823 K 에서 0.11 eV (Kam 2023 · 두 배 하면 0.12 와 0.23)",
+   "ε(T)": "Li6PS5Cl 이 Li3PS4 + Li2S + LiCl 보다 낮은 정도 (eV/화학식). 그 온도에서 Li7PS6 + Li3PS4 + LiCl 로 갈라지지 않으므로 g/2 이상이다. 위 끝은 3 절의 어림으로 0.23 이다. 우리도 같은 셈으로 내고 (Li 배치는 823 K 에서 −0.17), 눈금 맞춤은 반 배로 한다 (Li2S 하나)",
+   "Li_자리_식": "Li(6−qx)M(x)PS5Cl 로 달아 넣은 시료에서 M 이 P 자리로 옮겨 가는 값 = D* + 4ε (M_Li + 4 호스트 → M_P + 5 Li3PS4 + 4 LiCl). ε 이 가장 작은 g/2 여도 D* > −2g 면 Li 자리 쪽이 낮다",
+   "P_자리_식": "Li(6+(5−q)x)P(1−x)M(x)S5Cl 로 달아 넣은 시료에서 M 이 Li 자리로 옮겨 가는 값 = −D* + ε (M_P + 호스트 → M_Li + 5 Li2S + LiCl). 남는 Li2S 가 호스트를 Li7PS6 으로 바꾸는 길까지 세면 −D* + 6ε − 5g 다. ε 이 g/2 일 때가 가장 낮아서, D* < −2g 라야 P 자리 쪽이 낮다"
+  },
+  "판정_폭": "W = 0.30 eV 로 시작한다. 배치 0.20 · 눈금 0.12 (그림 읽기와 r²SCAN) · 진동의 남은 몫 0.10 · S/Cl 섞임 0.10 · 셀 크기 0.10 · DFT 설정과 찾기 0.05 · 고온꼴과 열팽창 0.05 를 제곱해 더한 값이다. 4 절의 규칙대로만 커진다",
+  "기록만": [
+   "대조 둘 (Zn · Ge) 과의 차이",
+   "분산력 (D3) 보정을 마지막 구조에 얹었을 때 D 가 바뀌는 양",
+   "이완한 뒤 금속의 자리 · 배위수 · 결합 길이",
+   "두 자리의 모형이 호스트보다 커지는가 줄어드는가 (압력에서 어림) 와 논문이 잰 격자 변화의 부호",
+   "눈금을 맞추기 전의 D_T",
+   "UMA 로 이완한 고른 표본의 에너지 분포로 어림한 배치의 몫 (가짓수로 센 값과 견준다)"
+  ]
+ },
+ "3_이_계에서_잘_정의되는가": [
+  {
+   "물음": "전자 상태가 여럿인가",
+   "답": "하나다. 일곱 금속이 다 닫힌 껍질이고 호스트는 띠틈이 있다. 스핀 없이 푼다. SCF 에서 부분 점유가 나오면 그 셀을 멈추고 본다"
+  },
+  {
+   "물음": "원자 배치가 여럿인가",
+   "답": "그렇다 (Li 과 빈자리). 두 자리에 같은 수의 시작 배치를 주고, 찾은 것 가운데 가장 낮은 값을 쓴다. 글에는 '찾은 것 가운데 가장 낮은' 이라고 적는다"
+  },
+  {
+   "물음": "원자 수가 다른 두 셀을 견줘도 되나",
+   "답": "반응식으로만 견준다. 원자당 에너지를 나란히 놓지 않는다"
+  },
+  {
+   "물음": "기준 (저장고) 에 따라 답이 바뀌나",
+   "답": "바뀐다. 그래서 기준 하나에 묶지 않고 호스트가 갈라지지 않는 범위 전체에서 판정한다. 그 범위의 폭이 ε 다. 0 K 의 PBE 에서 호스트는 껍질보다 19–24.5 meV/atom 높다 (0.25–0.32 eV/화학식 · 문헌). 여기에 823 K 의 온도 몫 (진동 −0.07 … −0.13 · Li 배치 −0.06 … −0.24 · S/Cl 섞임 0 … −0.09 · 고온꼴 +0.04 … +0.09) 과 함수의 몫 (PBE 가 Li2S 하나마다 0.06 쯤 낮춰 잡는다) 을 더하면, 모두 위 끝으로 몰렸을 때가 0.23 이다. 판정선에는 0.25 와 우리 값 + 0.05 가운데 큰 것을 쓴다"
+  },
+  {
+   "물음": "온도에 따라 답이 바뀌나",
+   "답": "바뀔 수 있다. Li2S 에 굳어 있던 Li 여덟이 argyrodite 와 Li3PS4 로 풀려나는 반응이라, 온도가 오르면 P 자리 쪽이 조금 유리해진다. 3 가 금속은 823 K 에서 −0.2 eV 쯤 (−0.4 … +0.1) 으로 어림한다 (진동 −0.26 · 고온꼴 −0.07 · 배치 +0.15). 같은 꼴의 반응 Li3PS4 + 2 Li2S → Li7PS6 이 0 K 의 +0.22 eV 에서 700 K 의 −0.05 eV 로 바뀐다 (Kam 2023 의 Fig. 2a 를 읽은 값). 그래서 0 K 의 값만으로 판정하지 않는다"
+  },
+  {
+   "물음": "함수 (PBE) 에 따라 답이 바뀌나",
+   "답": "바뀔 수 있다. 위의 눈금 반응은 0 K 에서 Materials Project 의 PBE 로 +0.46 eV 이고, Li7PS6 의 구조를 Kam 2023 이 찾은 것으로 바로잡으면 +0.29 쯤이다. 같은 β (mp-985583 의 꼴) 를 기준으로 한 Kam 의 r²SCAN 은 +0.17 쯤이다. 이 반응의 두 배가 D 에 들어 있으므로, PBE 의 D 는 0.25 eV 쯤 Li 자리 쪽으로 치우쳐 있을 수 있다. 모든 금속에 똑같이 걸리는 몫이라 금속끼리 견줘서는 보이지 않는다. 그래서 눈금을 맞춘 D* 로 판정한다"
+  },
+  {
+   "물음": "금속이 넣은 자리에 그대로 있나",
+   "답": "이완한 뒤에 본다. P 자리 모형에서 M 이 4b 자리에서 1.0 Å 넘게 벗어나거나, Li 자리 모형에서 M 이 PS4 의 P 를 밀어내고 들어가면 설계한 자리로 부르지 않고 따로 적는다"
+  }
+ ],
+ "3b_계산_설정_봉인": {
+  "DFT": "QE 7.4.1 (GPU) · PBE · ecutwfc 52 · ecutrho 520 Ry · gaussian 0.01 Ry · nspin 1 · nosym · conv_thr 1e-8 · mixing plain 0.3 · electron_maxstep 200 · k 2×2×2 (밀린 격자 · 4 점). 이완: 셀 고정, 이온만 · bfgs · forc_conv_thr 1e-3 · etot_conv_thr 1e-5 · nstep 200 · tstress",
+  "유사퍼텐셜": "Li · S · Cl · 금속 = GBRV v1.4, P = P.pbe-n-rrkjus_psl.1.0.0. B 카드와 같은 파일을 쓰고, 금속 일곱의 파일은 시작하기 전에 있는지와 지문을 확인한다",
+  "기준상": "Li2S (mp-1153) 는 db/properties/b2o3_site_dft_stage2_read_2026_12_22.json 의 값을 그대로 쓴다 (PP · 컷오프 · 번짐이 같을 때만). Li3PS4 는 β (Pnma · mp-985583) 의 원자를 0.05 Å 안에서 흔들어 다시 이완한 것을 쓴다. mp-985583 은 대칭 때문에 안장점에 머문 구조라서, 대칭을 깨면 화학식당 0.03 eV 쯤 내려간다 (Kam 2023). 새로 내는 것은 이것과 호스트의 이온 이완, LiCl (입방 · 부피 5–7 점), Li7PS6 (56 원자 · 호스트와 같은 셀에서 Li 배치를 찾는다. Kam 2023 의 구조 파일을 받으면 그것도 같이 넣는다) 이다. vc-relax 는 쓰지 않는다",
+  "압력": "셀마다 −P²V/(2B) 를 B = 21.7 과 32.5 GPa 로 내고 그 가운데 값으로 보정한다. 보정 전 값을 같이 싣는다",
+  "UMA": "uma-s-1p1 (omat). 찾기는 호스트의 고정 셀에서 한다. 시작 배치 = 점전하 에너지가 낮은 것 12 + 고르게 뽑은 것 12 (자리마다 24) → 이완 → 낮은 넷을 500 K 에서 20 ps 담금질한 뒤 다시 이완",
+  "진동": "UMA 로 이온을 이완한 구조에서 원자를 0.01 Å 씩 밀어 낸 조화 진동수 (셀의 Γ 점 · 셀은 DFT 와 같은 것). 도핑 셀 둘 · 호스트 · Li7PS6 은 그 셀 그대로, 결정 셋 (Li2S · β Li3PS4 · LiCl) 은 12 Å 안팎으로 키운 셀을 쓴다. 양자 식의 자유에너지를 쓰고, 셀이 통째로 움직이는 모드 셋은 뺀다"
+ },
+ "4_검증_게이트_결과_보기_전에_정한다": [
+  {
+   "단계": "① UMA 로 배치 찾기",
+   "보는_것": "가장 낮은 값이 0.02 eV 안에서 두 번 넘게 나오고, 마지막 3 분의 1 의 시작이 0.05 eV 넘게 낮추지 않는다",
+   "어기면": "두 자리에 똑같이 12 개씩 더한다 (자리마다 48 까지). 그래도 어기면 그 금속은 값만 적고 4b 의 말을 쓰지 않는다",
+   "입력_수": "금속마다 자리 2 × 24 = 이완 48 · 담금질 8",
+   "견적": "금속마다 GPU 1.5–3 시간"
+  },
+  {
+   "단계": "② DFT 단일점",
+   "보는_것": "자리마다 낮은 셋의 순서",
+   "어기면": "DFT 에서 가장 낮은 것을 이완으로 넘긴다",
+   "입력_수": "금속마다 6",
+   "견적": "금속마다 0.6–1.2 시간"
+  },
+  {
+   "단계": "③ DFT 이온 이완",
+   "보는_것": "수렴 (forc 1e-3 · etot 1e-5). 가장 낮은 것과, 0.30 eV 안에 있으면 둘째까지",
+   "어기면": "수렴 안 한 값은 쓰지 않는다",
+   "입력_수": "금속마다 2–4",
+   "견적": "금속마다 2–15 시간"
+  },
+  {
+   "단계": "④ 압력",
+   "보는_것": "|P| ≤ 2 GPa 이고, B 를 21.7 로 잡으나 32.5 로 잡으나 D* 가 같은 줄에 든다",
+   "어기면": "그 금속의 두 셀만 부피 5 점 (EOS) → V0 에서 이온 이완",
+   "입력_수": "셀 0–4",
+   "견적": "0–20 시간"
+  },
+  {
+   "단계": "⑤ k 격자",
+   "보는_것": "3×3×3 단일점과의 차 |ΔD| ≤ 0.02 eV (Zn · Ge · La)",
+   "어기면": "모든 셀을 촘촘한 격자로 다시 낸다",
+   "입력_수": "6",
+   "견적": "2–4 시간"
+  },
+  {
+   "단계": "⑥ 눈금 — 맨 먼저 한다",
+   "보는_것": "Li3PS4 + 2 Li2S → Li7PS6 의 에너지와 진동의 몫을 Kam 2023 의 값과 견준다. 0 K 에서 823 K 까지 진동의 몫이 바뀌는 양은 −0.13 eV 여야 한다",
+   "어기면": "2 절 '맞춤이 클 때' 의 규칙을 따른다. 진동의 몫이 0.10 eV 넘게 다르면 UMA 진동을 믿지 못한다고 적고 멈추고 묻는다",
+   "입력_수": "Li7PS6 배치 찾기 1 벌 · DFT 이완 2–3 (Li7PS6 · 흔든 β)",
+   "견적": "3–8 시간"
+  },
+  {
+   "단계": "⑥-2 호스트로 보는 눈금",
+   "보는_것": "같은 셈으로 낸 호스트의 ε 이 823 K 에서 −0.15 eV/화학식 위다. 550 °C 에서 단상으로 만들어지므로 실제 값은 0.06 (g/2) 이상이어야 하고, S/Cl 섞임 (0.09 까지) 과 배치의 폭을 뺀 선이다",
+   "어기면": "−0.15 에서 더 내려간 만큼의 두 배를 W 에 더한다",
+   "입력_수": "호스트 이완 1 · LiCl 부피 5–7 점",
+   "견적": "2–4 시간"
+  },
+  {
+   "단계": "⑦ 허수 진동",
+   "보는_것": "0.5 THz 를 넘는 허수 진동이 없다 (결정과 Li7PS6 도 본다)",
+   "어기면": "UMA 와 DFT 둘 다 그 방향으로 밀어 다시 이완한다. 그래도 남으면 0.5 THz 로 두고 이름을 적는다",
+   "입력_수": "셀마다 1",
+   "견적": "0.5 시간"
+  },
+  {
+   "단계": "⑧ 셀 크기",
+   "보는_것": "UMA 로 416 원자 (도핑 셀 하나 + 호스트 셀 일곱) 에서 |ΔD| ≤ 0.10 eV. 판정이 그 값에 달린 금속만 DFT 104 원자로 다시 본다",
+   "어기면": "바뀐 만큼을 값에 넣고 '셀 크기를 탄다' 고 적는다. DFT 값이 있으면 그것을, 없으면 UMA 값을 쓴다",
+   "입력_수": "UMA 금속마다 2 · DFT 금속마다 2",
+   "견적": "UMA 1–2 시간, DFT 금속마다 10–25 시간"
+  },
+  {
+   "단계": "⑨ S/Cl 섞임",
+   "보는_것": "S 와 Cl 을 두 쌍 바꾼 셀 (자유 S 자리의 절반이 Cl) 에서 자리마다 시작 배치 12 로 다시 찾는다. 안 바꾼 셀의 같은 12 와 견준 |ΔD| ≤ 0.10 eV (Zn · Ge · Al · La)",
+   "어기면": "0.10 에서 벗어난 만큼을 W 에 더한다",
+   "입력_수": "UMA 이완 96",
+   "견적": "2–4 시간"
+  },
+  {
+   "단계": "⑩ 실험 대조",
+   "보는_것": "Zn 은 Li 자리 식의 시료에서 Li 자리에, Ge 는 P 자리 식의 시료에서 P 자리에 있었다. 그래서 D*(Zn) 가 ④ 나 ⑤ 에 들지 않고, D*(Ge) 가 ① 이나 ② 에 들지 않고, D*(Zn) > D*(Ge) 여야 한다",
+   "어기면": "멈추고 묻는다. 나머지 금속은 계산하지 않는다",
+   "입력_수": "새 계산 없음",
+   "견적": "넘어가도 '실험과 어긋나지 않는다' 까지다. 모든 금속의 값이 0 부근이어도 넘어가는 약한 검사이고, 두 실험의 호스트 (Li5.5PS4.5Cl1.5 · 브롬 · 요오드) 는 우리 호스트와 다르다"
+  }
+ ],
+ "4b_판정_규칙": {
+  "읽는_법": "D* 를 723 K 와 823 K 에서 낸다. 두 온도에서 다 성립하는 말만 쓴다",
+  "선에_쓰는_값": "W = 판정 폭 (처음 0.30) · E = 0.25 와 (우리 ε + 0.05) 가운데 큰 것 · G = 2g = 0.12 (723 K) 와 0.23 (823 K)",
+  "① D* ≥ W + E": "처음 +0.55. 어느 식으로 달아 넣어도 Li 자리 쪽이 낮다",
+  "② W ≤ D* < W + E": "처음 +0.30 부터. Li 자리 식으로 넣었을 때 Li 자리 쪽이 낮다. P 자리 식으로 넣었을 때는 가르지 못한다",
+  "③ −(W + G) < D* < W": "이 계산으로는 가르지 못한다",
+  "④ −(W + 4E) < D* ≤ −(W + G)": "처음 −0.42 (723 K) 와 −0.53 (823 K) 부터. P 자리 식으로 넣었을 때 P 자리 쪽이 낮다. Li 자리 식으로 넣었을 때는 가르지 못한다",
+  "⑤ D* ≤ −(W + 4E)": "처음 −1.30. 어느 식으로 달아 넣어도 P 자리 쪽이 낮다",
+  "W_가_커지는_규칙": "⑥-2 와 ⑨ 에서 정한 만큼만 커진다. 둘 다 걸리면 그대로 더한다. 0.50 을 넘으면 멈추고 묻는다",
+  "금속끼리": "3 가 금속 다섯은 배치 · 고온꼴 · 눈금의 몫이 같으므로 D 와 진동 몫의 차이만으로 순서를 말한다. 이 순서는 위의 다섯 줄과 상관없이 쓸 수 있다. 0.10 eV 보다 작은 차이는 같은 순위로 친다",
+  "0_K_의_값": "0 K 의 D 는 늘 '0 K · PBE' 라는 말과 함께 싣는다. 0 K 와 합성 온도에서 부호가 다르면 둘 다 싣는다",
+  "금속이_자리를_떠났을_때": "P 자리 모형에서 M 이 4b 를 떠났으면 '이 금속은 P 자리에 버티지 못했다' 를, Li 자리 모형에서 M 이 PS4 의 P 를 밀어냈으면 '이 금속은 Li 자리에 버티지 못했다' 를 적는다. 그 D 는 두 조성의 비교로만 쓴다",
+  "멈추고_묻는_때": [
+   "⑥ 의 맞춤이 0.60 eV 를 넘거나 진동의 몫이 0.10 eV 넘게 어긋날 때",
+   "⑩ 이 어긋날 때",
+   "B 단계의 두 금속 (Al · La) 이 같은 줄에 들었을 때 — 가운데 셋을 계산하지 않으면 셋의 자리는 말하지 않는다",
+   "GPU 시간이 A 단계 50, 모두 150 을 넘을 때",
+   "부피를 훑어야 하는 셀이 넷을 넘을 때",
+   "W 가 0.50 을 넘을 때",
+   "규칙에 없는 경우가 나올 때"
+  ]
+ },
+ "5a_나오면_말할_수_있는_것": [
+  "'Li6PS5Cl 셀 (금속/P 25 %) 에서 M 은 0 K 의 PBE 로 … 자리가 X eV 낮고, 합성 온도의 몫과 눈금을 넣으면 Y ± W eV 다'",
+  "4b 의 다섯 줄 가운데 그 금속이 든 줄의 말 그대로",
+  "'3 가 금속이 커질수록 Li 자리 쪽으로 기운다' — 순서가 이온 반지름을 따를 때만. 양 끝 둘만 계산했으면 '가장 큰 La 가 가장 작은 Al 보다 Li 자리 쪽이다' 까지",
+  "'0 K 의 PBE 로만 견주면 Li 자리 쪽으로 … eV 치우친다' — ⑥ 의 맞춤과 온도의 몫을 잰 값으로",
+  "'문헌에서 말한 자리는 달아 넣은 식의 자리와 같았다 (24 편)' — 우리 서랍 안에서 센 것이라고 밝힐 때만"
+ ],
+ "5b_나와도_말하지_않을_것": [
+  "⛔ 'M 은 P 자리 (Li 자리) 에 들어간다' — 조성식과 온도를 붙이지 않은 말",
+  "⛔ '달아 넣은 식이 자리를 정한다' — 이 계산으로는 낼 수 없는 답이다",
+  "⛔ '그 논문의 자리가 틀렸다'. 시료의 조성과 합성이 다르다",
+  "⛔ 실험 농도 (2–10 %) 의 크기로 옮기기",
+  "⛔ '녹는다 · 녹지 않는다' 와 전도도 · 수분 안정성 · 계면 이야기로 넓히기",
+  "⛔ 두 셀의 원자당 에너지를 나란히 놓기 · D 를 E_above_hull 이라고 부르기",
+  "⛔ B · Nd · Y 의 앞 값과 한 표에 놓기. 호스트 · 농도 · 산소가 다르고 눈금을 맞추지 않았다"
+ ],
+ "6_무효_조건": [
+  "비준한 뒤에 반응식 · 판정선의 식 · 금속 목록을 바꿨다 (W 가 4b 의 규칙대로 커지는 것과 E 에 우리 ε 을 쓰는 것은 미리 정한 일이라 여기 들지 않는다)",
+  "한 자리만 시작 배치를 더 줬다",
+  "금속마다 PP · 컷오프 · k 격자가 다르다",
+  "⑥ 이나 ⑩ 이 어긋났는데 다음 단계로 넘어갔다"
+ ],
+ "7_규약_대조_30초": [
+  "db/properties/b2o3_site_dft_estimand_2026_11_23.json · db/properties/ndo_lpscl16_site_stability_estimand_2026_10_14.json — 같은 반응식 · 같은 부호. 여기서는 기준의 범위 (ε) 와 온도의 몫과 눈금을 더했다",
+  "D-2026-12-28-cascade-neutral-recalc — 금속의 몫의 방향이 자리에 따라 갈렸다. 이 카드가 그 자리를 묻는다",
+  "CLAUDE.md 의 이완 규칙 — 고정 셀 · 압력 어림이 먼저 · EOS 는 바꿀 수 있을 때만 · vc-relax 없음",
+  "GPU pw.x 와 UMA 를 같이 돌리지 않는다 (gabia)"
+ ],
+ "8_비용과_순서": {
+  "비용": "gabia GPU 시간. A 단계 (눈금 + Zn · Ge) 보통 30 (17–55) · B 단계 (Al · La) 보통 24 (10–50) · C 단계 (Ga · In · Y) 보통 32 (14–70) · 104 원자 확인 보통 20 (0–50). 다 하면 보통 105 쯤이다. 120 원자의 UMA 담금질 20 ps 가 kgy 에서 47 분, 128 원자의 DFT 이완이 SCF 562–1,141 번이었던 우리 기록에서 옮겨 셈했다",
+  "상한": "모두 150 GPU 시간 · A 단계 50 시간. 넘으면 멈추고 묻는다. 네 몫이 다 위 끝이면 상한을 넘으므로, 그때는 104 원자 확인과 C 단계부터 뺀다",
+  "순서": [
+   "사용자 승인 → 결정을 active 로",
+   "도구를 만든다: 시작 배치 · UMA 찾기와 진동 · DFT 입력 · 읽기 (일부러 틀리게 고쳐 잡히는지까지 시험). 그동안 이 카드의 1–4 절을 반박 두 곳 (Codex · agy) 에 보내고, 고칠 것은 결과가 나오기 전에 고친다",
+   "A 단계 = 눈금 (⑥ · ⑥-2) 을 먼저 보고, 이어서 대조 둘 (Zn · Ge). 눈금이나 대조가 어긋나면 여기서 멈춘다",
+   "B 단계 = 3 가 금속의 양 끝, 가장 작은 Al 과 가장 큰 La. 둘이 같은 줄이면 멈추고 묻는다. 가운데 셋도 같은 줄에 들 것으로 보여서, 더 계산해도 할 수 있는 말이 거의 늘지 않는다",
+   "C 단계 = 다른 줄일 때 Ga · In · Y 로 어디서 바뀌는지 본다",
+   "104 원자 DFT 는 판정이 셀 크기에 달린 금속에만 맨 끝에 한다",
+   "읽기 → 그림 (이온 반지름에 대한 D · 0 K 와 823 K) → 문헌과 견줌 → 근거 지도 고침",
+   "산소를 곁에 둔 비교는 따로 승인받는다"
+  ],
+  "기계": "gabia (A6000). UMA 와 GPU pw.x 는 차례로 돌린다. Zn 4 단계 (CPU) 가 끝난 뒤에 시작한다",
+  "도구": "승인 뒤에 만든다. tools/doping/b2o3_site_dft.py · run_anneal.py (고정 셀) · db/inputs/ndo_site_2026_10_14/make_candidates.py 를 넓혀 쓴다"
+ },
+ "근거_논문": {
+  "논문_가지_판": "3b3f55130",
+  "우리가_이미_본_것": "0_배경 의 이미_본_것 다섯 줄. 값이 있는 곳: db/properties/b2o3_site_dft_stage2_read_2026_12_22.json · db/properties/nd_q123_closed_2026_11_03.json · db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+  "표": [
+   {
+    "고른_것": "금속이 앉는 자리",
+    "값": "P 자리와 Li 자리를 다 계산한다. 어느 쪽도 미리 정하지 않는다",
+    "문헌": "자리를 말한 실험 논문 24 편에서, 그 자리가 모두 조성식에 적은 자리와 같다. Li 자리 식 = Zn · Ca · Al · Ga · Mg · Ba · Y · Ag, P 자리 식 = Ga · In · Y · La · Nd · Si · Sn · Ge · Mg · Cu · Ta · Sb. Ga · Y · Mg 는 두 쪽에 다 있다. P 자리까지 놓아 보고 정련한 것은 Zn 한 편이고, Li 자리 안에서 24g 와 48h 를 견준 정련은 몇 편 더 있다. 계산 논문 (Muy 2025 · Lynch 2026) 도 금속을 한 자리에 놓고 시작했다",
+    "논문": [
+     "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+     "jang2023_zno_cosubstitution_argyrodite",
+     "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+     "zhang2020_al_substitution_li6ps5br_argyrodite",
+     "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+     "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent",
+     "choi2025_silver_exsolution_argyrodite_anode_free",
+     "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+     "liyaru_gaf3_codoping_argyrodite",
+     "li2024_inf3_argyrodite_ultrathin_film",
+     "wang2025_electronic_localization_yo_argyrodite",
+     "yang2025_lao_dualdoping_argyrodite_lacl3",
+     "xu2026_ndo_codoping_argyrodite",
+     "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+     "liu2023_electron_redistribution_redox_resistible_mgf2",
+     "li2025_cubr2_dualdoping_argyrodite",
+     "taklu2021_cucl_dualdoping_air_stability_argyrodite",
+     "wu2026_ta_argyrodite_selfpassivating",
+     "liu2024_pband_center_sbo_dual_interface",
+     "hwang2024_sn_substituted_argyrodite_air_stability_li_metal",
+     "kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability",
+     "ma2024_sb_doping_lpsc_conductivity",
+     "banik2022_substitutions_oxidative_stability_argyrodite"
+    ],
+    "판정": "문헌끼리 갈림",
+    "할_일": "자리를 말한 논문을 인용할 때 '정련으로 가른 것' 과 '식에서 정한 것' 을 나눠 적는다",
+    "인용": [
+     {
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "줄": 192,
+      "글": "사면체 자리 전부와 P 자리를 시험해 T5 에서만 점유가 나왔다"
+     },
+     {
+      "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+      "줄": 27,
+      "글": "다른 자리 (P 4b 등) 와의 비교는 안 실렸다"
+     },
+     {
+      "slug": "jang2023_zno_cosubstitution_argyrodite",
+      "줄": 81,
+      "글": "**Li 자리(주장), 증거는 \"소거법\" 하나뿐**"
+     },
+     {
+      "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+      "줄": 204,
+      "글": "P 자리 가능성을 시험하지 않았다"
+     },
+     {
+      "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+      "줄": 134,
+      "글": "'Al 은 Li 자리' 는 이 논문에서 측정이 아니라 조성식의 가정이다."
+     },
+     {
+      "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+      "줄": 128,
+      "글": "투입한 비율이다. 어느 자리에 갔는지는 아니다"
+     },
+     {
+      "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+      "줄": 72,
+      "글": "\"자리 결정\"이 아니라 \"자리 가정\""
+     },
+     {
+      "slug": "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+      "줄": 427,
+      "글": "Si 의 자리가 실험적으로 확정되지 않았다."
+     },
+     {
+      "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+      "줄": 151,
+      "글": "**Zn 자리 = O 근처의 Li 자리** — 전하중성 위해 **가장 가까운 2차 Li 하나를 같이 제거**"
+     }
+    ],
+    "지도": "cascade.metal_site"
+   },
+   {
+    "고른_것": "실험 대조 둘",
+    "값": "Zn = Li 자리 (Li 자리 식) · Ge = P 자리 (P 자리 식)",
+    "문헌": "Zn 은 중성자와 X 선을 함께 정련해 다른 자리까지 시험했다. Ge 는 요오드 argyrodite 에서 P 의 60 % 까지 바꿔도 같은 구조다. Ge 가 Li 자리에 있다면 P 자리의 60 % 가 비어야 하므로 P 자리 쪽 근거가 강하다 (Kraft 2018 · Hogrefe 2022 — 서랍에는 되인용만 있고, Hogrefe 는 공개 원문으로 봤다. 다른 자리에 놓아 본 것은 Ge 가 아니라 Li 다). 거꾸로 Li 자리 식으로 Ge 나 Si 를 넣은 시도는 단상이 되지 않았다",
+    "논문": [
+     "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "he2023_halogen_chemistry_solid_electrolytes",
+     "nosrati2026_anion_engineering_sulfide_se_review",
+     "zhang2020_al_substitution_li6ps5br_argyrodite",
+     "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite"
+    ],
+    "판정": "맞음",
+    "할_일": "Kraft 2018 을 받아 Ge 를 다른 자리에도 시험했는지 본다. 두 대조의 호스트가 우리 호스트와 다르다고 적는다",
+    "인용": [
+     {
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "줄": 37,
+      "글": "T5 (48h · Li 자리) 만"
+     },
+     {
+      "slug": "he2023_halogen_chemistry_solid_electrolytes",
+      "줄": 377,
+      "글": "P⁵⁺ 자리 (Li₆.₆**Ge₀.₆**P₀.₄S₅I)"
+     },
+     {
+      "slug": "zhang2020_al_substitution_li6ps5br_argyrodite",
+      "줄": 188,
+      "글": "**심한 다상** — 주 봉우리가 갈라짐 · ≈28.2° ◆ [판독]"
+     },
+     {
+      "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+      "줄": 349,
+      "글": "**'가능하지 않았다'** (한 줄 · 자료 없음)"
+     }
+    ]
+   },
+   {
+    "고른_것": "두 자리를 견주는 식",
+    "값": "전하와 원자 수가 맞는 교환 반응 (Li2S · Li3PS4)",
+    "문헌": "argyrodite 에서 같은 금속을 두 자리에 놓고 균형 맞춘 반응으로 견준 계산을 찾지 못했다. In 은 원소를 기준으로 한 형성에너지, Y 는 고립 원자를 기준으로 한 원자당 에너지, Mg 는 원자당 에너지였다. Muy 2025 는 화학퍼텐셜까지 넣었지만 방법 절의 목록에서 1 · 2 가는 Li 자리, 3 · 4 가는 P 자리에만 놓았다. 거기서 Al · Ga · In · Y · La 는 P 자리의 농도가 눈금 밖이고 Ge 도 10⁻¹³·⁹ cm⁻³ 다 (Li7PS6)",
+    "논문": [
+     "li2024_inf3_argyrodite_ultrathin_film",
+     "wang2025_electronic_localization_yo_argyrodite",
+     "liu2023_electron_redistribution_redox_resistible_mgf2",
+     "muy2025_li7ps6_dopant_engineering_conductivity"
+    ],
+    "판정": "다름",
+    "할_일": "우리 값을 그 논문들의 값과 한 표에 놓지 않는다. 부호가 다르면 식이 다른 것부터 적는다",
+    "인용": [
+     {
+      "slug": "li2024_inf3_argyrodite_ultrathin_film",
+      "줄": 539,
+      "글": "이들은 **Eq S1 형성에너지**(기준상태가 원소 In·P 금속/원소상)로 **비교 기준이 다르다**"
+     },
+     {
+      "slug": "wang2025_electronic_localization_yo_argyrodite",
+      "줄": 190,
+      "글": "**조성이 다르고**(P 3+Li 24 vs P 4+Li 23) 차에 **E(P)−E(Li)** 기준에너지 차가 섞인다"
+     },
+     {
+      "slug": "liu2023_electron_redistribution_redox_resistible_mgf2",
+      "줄": 40,
+      "글": "**P(4b) ΔE=−1.20937** < Li(48h) −1.20363 eV/atom"
+     },
+     {
+      "slug": "muy2025_li7ps6_dopant_engineering_conductivity",
+      "줄": 135,
+      "글": "C, Sn, B, Al, Ga, In, Y, La, Ce, Zr, Hf | **< −20 (막대 없음)**"
+     }
+    ],
+    "지도": "site.balanced_exchange"
+   },
+   {
+    "고른_것": "기준의 범위",
+    "값": "호스트가 안정한 범위 전체 (경쟁상 Li2S · Li3PS4 · LiCl · Li7PS6)",
+    "문헌": "가넷 Li7La3Zr2O12 에서 도펀트의 화학퍼텐셜을 다상 평형에서 잡은 선례가 있다. Li6PS5Cl 은 0 K 에서 껍질보다 19 · 24 · ≈ 24.5 meV/atom 높다",
+    "논문": [
+     "miara2015_llzo_cation_dopants_cathode_interphases",
+     "kansara2026_experiment_computation_integration_assb_review",
+     "rao2025_iodide_argyrodite",
+     "jang2025_thioarsenate_argyrodite_mlip_mechanism"
+    ],
+    "판정": "범위 안",
+    "할_일": "0 K 의 값을 합성 온도로 옮긴 것은 우리 어림이다. 우리 셈의 ε 도 곁에 적는다",
+    "인용": [
+     {
+      "slug": "miara2015_llzo_cation_dopants_cathode_interphases",
+      "줄": 96,
+      "글": "**도핑 조성을 포함하는 다상 평형(hull 면)에서의 기울기**"
+     },
+     {
+      "slug": "kansara2026_experiment_computation_integration_assb_review",
+      "줄": 105,
+      "글": "**+19 meV/atom** (vs Li₃PS₄ + Li₂S + LiCl)"
+     },
+     {
+      "slug": "rao2025_iodide_argyrodite",
+      "줄": 51,
+      "글": "**24 meV/atom** (문헌 21) | DFT convex hull"
+     }
+    ]
+   },
+   {
+    "고른_것": "온도의 몫",
+    "값": "진동은 UMA 로 계산하고, 배치는 Kam 2023 의 Li7PS6 값에 맞춘 가짓수로 셈하고, 남는 것은 판정 폭에 넣는다",
+    "문헌": "도펀트의 자리를 온도까지 넣어 견준 argyrodite 논문을 찾지 못했다 (찾은 말: 자리 선호 · 진동 자유에너지 · 포논 · 배치 엔트로피). 서랍 밖의 Kam 2023 (Chem. Mater. 35, 9111 · arXiv 2307.00878) 이 Li3PS4 · Li7PS6 의 진동과 배치 몫을 계산했다",
+    "논문": [],
+    "판정": "근거 없음",
+    "할_일": "우리 어림이라고 밝힌다. Kam 2023 을 받을 목록에 넣고, 그 값으로 눈금을 잰다 (4 절 ⑥)",
+    "지도": "site.temperature_share"
+   },
+   {
+    "고른_것": "반응 에너지의 함수",
+    "값": "PBE 로 내고, Kam 2023 의 r²SCAN 값으로 눈금을 맞춘다",
+    "문헌": "배터리 재료의 DFT 리뷰는 에너지 계산에 PBE 보다 SCAN 이나 HSE06 을 권한다. Kam 2023 은 Li3PS4 의 꼴의 순서를 맞게 내려면 r²SCAN 이 있어야 한다고 적었다",
+    "논문": [
+     "he2019_dft_for_battery_materials_review"
+    ],
+    "판정": "다름",
+    "할_일": "맞추기 전의 값과 맞춘 값을 같이 싣고, 맞춤이 0.40 eV 를 넘으면 둘 다에서 성립하는 말만 쓴다",
+    "인용": [
+     {
+      "slug": "he2019_dft_for_battery_materials_review",
+      "줄": 118,
+      "글": "**에너지 관련(전압 등) 계산엔 LDA/GGA보다 SCAN/HSE06.**"
+     }
+    ],
+    "지도": "site.functional_gauge"
+   },
+   {
+    "고른_것": "읽는 온도",
+    "값": "723 K 와 823 K (450 · 550 °C)",
+    "문헌": "450 °C (Zn · 계열 A) · 500 °C (Ga · La) · 550 °C (Zn · 계열 B · Y · Ca)",
+    "논문": [
+     "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+     "yang2025_lao_dualdoping_argyrodite_lacl3",
+     "wang2025_electronic_localization_yo_argyrodite",
+     "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite"
+    ],
+    "판정": "맞음",
+    "인용": [
+     {
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "줄": 36,
+      "글": "450 °C 3 일 × 2 번 · 자연 냉각 | 550 °C 14 일 · 액체 질소 급랭"
+     },
+     {
+      "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+      "줄": 43,
+      "글": "열처리 (500 °C 10 h · Ar)"
+     }
+    ]
+   },
+   {
+    "고른_것": "도핑 조성의 전하 맞추기",
+    "값": "금속의 수를 정하면 Li 수는 전하 합 0 에서 정해진다",
+    "문헌": "여러 값의 양이온을 넣은 argyrodite 논문은 모두 Li 수로 전하를 맞춘 식을 쓴다",
+    "논문": [
+     "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent",
+     "jang2023_zno_cosubstitution_argyrodite"
+    ],
+    "판정": "맞음",
+    "지도": "cascade.neutral_formula"
+   },
+   {
+    "고른_것": "셀과 농도",
+    "값": "화학식 넷에 금속 하나 (25 %)",
+    "문헌": "같은 크기의 셀을 쓴 선례가 있다 (Ta · 명목 조성의 네 배)",
+    "논문": [
+     "wu2026_ta_argyrodite_selfpassivating"
+    ],
+    "판정": "맞음",
+    "할_일": "실험 농도로 크기를 옮기지 않는다. 416 원자 (UMA) 와 104 원자 (DFT) 로 확인한다",
+    "인용": [
+     {
+      "slug": "wu2026_ta_argyrodite_selfpassivating",
+      "줄": 221,
+      "글": "**1 Ta / 4 P = x_DFT = 0.25**"
+     }
+    ]
+   },
+   {
+    "고른_것": "argyrodite 의 DFT 이완",
+    "값": "고정 셀에서 이온만 이완한다. 압력 어림이 판정을 바꿀 수 있을 때만 부피를 훑는다",
+    "문헌": "셀까지 푼 논문은 셀이 깨지거나 크게 부풀었다. 부피를 EOS 로 잡은 논문은 한 편이다",
+    "논문": [
+     "wu2026_ta_argyrodite_selfpassivating",
+     "baer2026_li_metal_argyrodite_interface_stability_transport",
+     "jung2026_sio2_cosubstitution_mechanical_argyrodite"
+    ],
+    "판정": "문헌끼리 갈림",
+    "할_일": "방법 문장에 고정 셀과 압력 보정을 적는다",
+    "지도": "cell.fixed_eos"
+   },
+   {
+    "고른_것": "UMA 로 찾고 DFT 로 정한다",
+    "값": "UMA 는 배치 찾기 · 진동 · 크기 확인에만 쓰고, D 는 DFT 로 낸다",
+    "문헌": "Li 화합물 계면 여섯에서 계면 에너지 오차가 10 meV/atom 아래였다",
+    "논문": [
+     "agarwal2026_umlip_applicability_domain_ssb_interfaces"
+    ],
+    "판정": "맞음",
+    "지도": "mlip.uma"
+   },
+   {
+    "고른_것": "S 와 Cl 을 섞지 않은 호스트",
+    "값": "Cl 4a · S 4d 로 고정하고, 섞은 셀은 UMA 로 확인한다",
+    "문헌": "중성자 회절에서 Li6PS5Cl 의 자유 S 자리에 Cl 이 62 % 들어 있다",
+    "논문": [
+     "kraft2017_lattice_polarizability_argyrodite_Li6PS5X"
+    ],
+    "판정": "다름",
+    "할_일": "섞은 셀에서 D 가 0.10 eV 넘게 바뀌면 그만큼 판정 폭을 넓힌다",
+    "인용": [
+     {
+      "slug": "kraft2017_lattice_polarizability_argyrodite_Li6PS5X",
+      "줄": 50,
+      "글": "**Cl 62 % → I 0 %로 단조 소멸**"
+     }
+    ]
+   },
+   {
+    "고른_것": "격자 변화의 부호",
+    "값": "기록만 하고 판정에 쓰지 않는다",
+    "문헌": "잰 격자는 Zn 과 Al 을 넣으면 줄고 In 과 La 를 넣으면 커진다. 두 자리의 모형이 다른 부호를 내면 곁의 근거가 된다. 다만 Li 이 빠지거나 S/Cl 섞임이 바뀌어도 격자가 변해서, 이것만으로 자리를 정한 논문은 없다",
+    "논문": [
+     "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+     "li2024_inf3_argyrodite_ultrathin_film",
+     "yang2025_lao_dualdoping_argyrodite_lacl3",
+     "choi2022_cl_al_codoping_li6ps5cl_argyrodite"
+    ],
+    "판정": "맞음",
+    "인용": [
+     {
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "줄": 191,
+      "글": "두 계열 다 Zn 이 늘수록 격자가 직선으로 준다"
+     },
+     {
+      "slug": "li2024_inf3_argyrodite_ultrathin_film",
+      "줄": 86,
+      "글": "**9.825 Å (x=0) → 9.856 Å (x=0.1)**, 단조 증가 (+0.32 %)"
+     },
+     {
+      "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+      "줄": 71,
+      "글": "a=9.823359 Å vs undoped 9.792987 Å"
+     },
+     {
+      "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+      "줄": 129,
+      "글": "Li 를 빼기만 해도 줄 수 있어 자리를 정하지 못한다"
+     },
+     {
+      "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+      "줄": 311,
+      "글": "섞임을 넣어야 수축이 맞는다"
+     }
+    ]
+   },
+   {
+    "고른_것": "판정 폭 0.30 · 순서 문턱 0.10 · k 문턱 0.02 eV",
+    "값": "결과 전에 정한 우리 선",
+    "문헌": "자리 에너지 차에 이런 선을 그은 논문을 찾지 못했다",
+    "논문": [],
+    "판정": "근거 없음",
+    "할_일": "우리 선이라고 밝히고, 선 가까이에 놓인 금속은 값과 폭을 함께 싣는다",
+    "지도": "site.k_probe_002"
+   }
+  ],
+  "어긋나는_논문": "wang2025_electronic_localization_yo_argyrodite (Y) · yang2025_lao_dualdoping_argyrodite_lacl3 (La) — 크기가 큰 금속이 P 자리에 있다고 적었다. 0 K 에서 견준 우리 앞 값 (Nd · Y) 의 방향과 반대다. muy2025_li7ps6_dopant_engineering_conductivity — Al · Ga · In · Y · La 가 P 자리에 거의 들어가지 않는다고 했다 (Li7PS6). 이 금속들을 P 자리 식으로 넣은 논문들과 갈린다. 같은 논문에 Al 이 Li 자리에 드는 것도 매우 불리하다는 문장이 있는데, 방법 절의 목록에는 Al 의 Li 자리 계산이 없어서 근거로 쓰지 않는다. hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling — 볼밀만 한 시료의 금속은 격자가 아니라 입계에 있다고 봤다. 이 카드의 두 자리 밖이다",
+  "미리_본_답": {
+   "0_K_의_순서": "D 가 작은 것부터 Ge < Al ≈ Ga < In < Zn < Y < La 로 본다. 작고 전하가 큰 이온일수록 황 넷에 둘러싸인 P 자리를 버틴다. Al · Ga · In 은 황 넷에 둘러싸인 LiMS2 결정이 있고, Y 는 황 여섯에 둘러싸인 것만 있고, La 는 그런 결정이 없다 (MP 2026-09-28 판)",
+   "0_K_에서_합성_온도로": "3 가 금속은 PBE 의 0 K 값에서 0.4 eV 쯤 (0.1–0.7) P 자리 쪽으로 옮겨 갈 것이다. 온도의 몫 −0.18 (진동 −0.26 · 고온꼴 −0.07 · 배치 +0.15) 과 함수의 몫 −0.25 의 합이다. 진동은 Kam 2023 의 반응 (Li2S 둘) 에서 읽은 −0.13 을 두 배 한 어림이다",
+   "들_줄": "La 는 ② 나 ③, Y · In 은 ③, Al · Ga 는 ③ 이나 ④, Zn 은 ② 나 ③, Ge 는 ④ 로 본다. 우리 Nd 의 앞 값 (0 K · Cl 많은 호스트) 에 위의 몫을 더하면 0 에서 멀지 않다",
+   "③_이_많이_나오면": "다섯 가운데 셋 넘게 ③ 에 들 수 있다고 본다. 그때의 답은 '금속만으로는 자리가 정해지지 않는 크기다' 와 금속끼리의 순서, 그리고 '0 K 의 PBE 비교는 Li 자리 쪽으로 이만큼 치우친다' 다. 그래서 눈금과 양 끝부터 계산하고, 거기서 더 할지를 다시 묻는다",
+   "틀리면": "La 가 ④ 로 내려오거나 Al 이 ② 위로 올라가면 셀 크기와 압력부터 본다. 대조가 어긋나면 ⑩ 대로 멈춘다"
+  }
+ },
+ "출처": {
+  "사용자": "2026-12-29 '카드 초안 쓰고' — 물음은 '도핑된 구조를 만들어 금속이 P 자리와 Li 자리 중 어디에 들어가는지 DFT 로 가르는 초안을 쓸까요? 초안만 쓰고, 계산 승인은 따로 여쭐게요'",
+  "앞_결과": "db/properties/cascade_neutral_recalc_result_2026_12_28.json 의 8_다음",
+  "서랍_밖에서_본_논문": [
+   "Kam 2023 · Chem. Mater. 35, 9111 · https://arxiv.org/abs/2307.00878 — Fig. 2a · 2b · 7 · 15 를 그림에서 읽었다 (Li3PS4 + 2 Li2S → Li7PS6: 0 K +0.22 · 700 K −0.05 · 1000 K −0.21 eV/화학식. 823 K 에서 배치 −0.28 · 진동 −0.13 (β 기준)). β 의 두 구조 (mp-985583 은 3.4 meV/atom 높고 허수 진동이 있다) · Li7PS6 의 바닥 구조 · 함수에 대한 말은 본문에서 읽었다",
+   "Muy 2024 (서랍의 muy2025 의 사전 공개본) · https://arxiv.org/abs/2407.15258 — 방법 절의 자리 목록을 원문에서 확인했다"
+  ],
+  "자리와_식을_견준_논문_묶음": {
+   "세는_규칙": "금속 (반금속 Si · Ge · Sb 포함, B 제외) 을 넣은 argyrodite 를 만들고 그 자리를 말한 실험 논문. 금속이 격자 밖에 있다고 적은 것과 계산만 한 것은 세지 않았다. 단상이 되지 않은 조성은 표의 '실험 대조 둘' 줄에 따로 적었다",
+   "Li_자리_식": [
+    "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+    "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+    "jang2023_zno_cosubstitution_argyrodite",
+    "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+    "zhang2020_al_substitution_li6ps5br_argyrodite",
+    "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+    "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent",
+    "choi2025_silver_exsolution_argyrodite_anode_free"
+   ],
+   "P_자리_식": [
+    "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+    "liyaru_gaf3_codoping_argyrodite",
+    "li2024_inf3_argyrodite_ultrathin_film",
+    "wang2025_electronic_localization_yo_argyrodite",
+    "yang2025_lao_dualdoping_argyrodite_lacl3",
+    "xu2026_ndo_codoping_argyrodite",
+    "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+    "liu2023_electron_redistribution_redox_resistible_mgf2",
+    "li2025_cubr2_dualdoping_argyrodite",
+    "taklu2021_cucl_dualdoping_air_stability_argyrodite",
+    "wu2026_ta_argyrodite_selfpassivating",
+    "liu2024_pband_center_sbo_dual_interface",
+    "hwang2024_sn_substituted_argyrodite_air_stability_li_metal",
+    "kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability",
+    "ma2024_sb_doping_lpsc_conductivity",
+    "banik2022_substitutions_oxidative_stability_argyrodite"
+   ]
+  }
+ },
+ "status_history": [
+  {
+   "date": "2026-12-29",
+   "status": "proposed",
+   "by": "claude",
+   "note": "결과 전 초안. 구조도 만들지 않았고 값도 계산하지 않았다. 계산은 따로 승인받는다. 따로 띄운 검토 에이전트의 지적 열다섯 가지를 원문에서 확인해 넣었고 (Li7PS6 을 경쟁상으로 세기 · 함수의 눈금 · 폭의 셈 · 흔든 β · 대조 검사의 뜻), 배치의 몫은 Li7PS6 의 문헌 값이 그대로 나오게 다시 셈했다"
+  }
+ ]
+}

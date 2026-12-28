@@ -9,7 +9,7 @@
   "봉인된 카드는 고치지 않는다. 새 카드의 근거_논문 칸이 여기 id 를 부른다."
  ],
  "since": "2026-12-25",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "논문_가지_판": "f2fafc38d",
  "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.",
  "items": [
@@ -675,9 +675,10 @@
    "ours": "조성으로 센 것이다. 두 자리를 다 셈하고, 어느 자리가 맞다고 하지 않는다",
    "where": [
     "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
-    "db/properties/cascade_neutral_recalc_result_2026_12_28.json"
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json"
    ],
-   "range": "Zn 은 정련으로 Li 자리다. Ga 는 Li 자리로 쓴 논문과 P 자리로 쓴 논문이 갈리고, Y · La 는 P 자리로 쓴 논문이 있는데 우리 옛 표는 Li 자리다",
+   "range": "자리를 말한 실험 논문 24 편에서, 그 자리는 모두 조성식에 적은 자리와 같다 (Li 자리 식 8 · P 자리 식 16). Ga · Y · Mg 는 두 쪽에 다 있다. P 자리까지 놓아 보고 정련한 것은 Zn 한 편이다",
    "verdict": "문헌끼리 갈림",
    "refs": [
     {
@@ -700,9 +701,23 @@
      "how": "쓴 선례",
      "lit": "Y = P 자리",
      "quote": "Y₂O₃로 Y³⁺→P⁵⁺(4b)"
+    },
+    {
+     "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+     "line": 134,
+     "how": "서술",
+     "lit": "Al = Li 자리는 조성식의 가정",
+     "quote": "'Al 은 Li 자리' 는 이 논문에서 측정이 아니라 조성식의 가정이다."
+    },
+    {
+     "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+     "line": 72,
+     "how": "서술",
+     "lit": "La = P 자리는 가정",
+     "quote": "\"자리 결정\"이 아니라 \"자리 가정\""
     }
    ],
-   "action": "재계산에서 금속의 몫의 방향이 자리에 따라 갈렸다 (12-28). 자리는 도핑된 구조의 DFT 로 가른 뒤에만 말한다."
+   "action": "재계산에서 금속의 몫의 방향이 자리에 따라 갈렸다 (12-28). 자리는 도핑한 셀의 DFT 로 가른 뒤에만 말한다 (카드 초안 12-29). 자리를 말한 논문은 정련으로 가른 것과 식에서 정한 것을 나눠 인용한다."
   },
   {
    "id": "cascade.oxygen_share",
@@ -1638,6 +1653,92 @@
     }
    ],
    "action": ""
+  },
+  {
+   "id": "site.balanced_exchange",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "두 자리를 견주는 식",
+   "ours": "[M 이 Li 자리] + 4 Li2S → [M 이 P 자리] + Li3PS4. 전하와 원자 수가 맞는 반응으로 금속 하나의 에너지를 낸다 (B · Nd · 새 자리 카드가 같은 식)",
+   "where": [
+    "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+    "db/properties/ndo_lpscl16_site_stability_estimand_2026_10_14.json",
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json"
+   ],
+   "range": "argyrodite 에서 같은 금속을 두 자리에 놓고 균형 맞춘 반응으로 견준 계산을 못 찾았다. In 은 원소를 기준으로 한 형성에너지, Y 와 Mg 는 조성이 다른 두 모형의 원자당 에너지다. 화학퍼텐셜까지 넣은 Li7PS6 계산은 방법 절의 목록에서 1 · 2 가를 Li 자리에, 3 · 4 가를 P 자리에만 놓았다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "li2024_inf3_argyrodite_ultrathin_film",
+     "line": 539,
+     "how": "계산한 값",
+     "lit": "In · 원소 기준 형성에너지",
+     "quote": "형성에너지**(기준상태가 원소 In·P 금속/원소상)로"
+    },
+    {
+     "slug": "wang2025_electronic_localization_yo_argyrodite",
+     "line": 190,
+     "how": "계산한 값",
+     "lit": "Y · 고립 원자 기준 · 원자당",
+     "quote": "이 비교는 자리 선호가 아니다"
+    },
+    {
+     "slug": "liu2023_electron_redistribution_redox_resistible_mgf2",
+     "line": 40,
+     "how": "계산한 값",
+     "lit": "Mg · 원자당",
+     "quote": "P(4b) ΔE=−1.20937"
+    },
+    {
+     "slug": "muy2025_li7ps6_dopant_engineering_conductivity",
+     "line": 135,
+     "how": "계산한 값",
+     "lit": "P 자리에 놓은 Al · Ga · In · Y · La 의 농도가 눈금 밖 (Li7PS6)",
+     "quote": "C, Sn, B, Al, Ga, In, Y, La, Ce, Zr, Hf | **< −20 (막대 없음)**"
+    }
+   ],
+   "action": "우리 값을 이 논문들의 값과 한 표에 놓지 않는다. 부호가 다르면 식이 다른 것부터 적는다."
+  },
+  {
+   "id": "site.temperature_share",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "자리 비교에서 온도의 몫",
+   "ours": "닫힌 B · Nd 의 자리 비교는 0 K 의 에너지다. 새 자리 카드는 진동 (UMA) · Li 배치 (가짓수) · Li3PS4 의 고온꼴을 더해 합성 온도에서 읽는다",
+   "where": [
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",
+    "db/properties/b2o3_site_dft_closed_2026_12_24.json",
+    "db/properties/nd_q123_closed_2026_11_03.json"
+   ],
+   "range": "도펀트의 자리를 온도까지 넣어 견준 argyrodite 논문을 못 찾았다. 서랍 밖의 Kam 2023 (Chem. Mater. 35, 9111 · 받을 목록 67) 이 Li3PS4 와 Li7PS6 의 진동 · 배치 몫을 계산했고, 같은 꼴의 반응이 온도로 부호를 바꾼다",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "자리 선호 · 진동 자유에너지 · 포논 · 배치 엔트로피 · site preference · vibrational entropy",
+   "action": "0 K 에서 견준 자리 문장에는 '0 K' 를 붙인다. 새 카드에서는 같은 셈으로 낸 Li3PS4 + 2 Li2S → Li7PS6 을 Kam 2023 의 값에 맞춘다."
+  },
+  {
+   "id": "site.functional_gauge",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "반응 에너지를 내는 함수",
+   "ours": "PBE. 새 자리 카드는 r²SCAN 으로 계산된 반응 (Kam 2023 의 Li3PS4 + 2 Li2S → Li7PS6) 에 눈금을 맞춘 값으로 판정한다",
+   "where": [
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",
+    "db/properties/b2o3_site_dft_closed_2026_12_24.json",
+    "db/properties/nd_q123_closed_2026_11_03.json"
+   ],
+   "range": "배터리 재료의 DFT 리뷰는 에너지 계산에 PBE 보다 SCAN 이나 HSE06 을 권한다. 서랍 밖의 Kam 2023 은 Li3PS4 의 꼴의 순서를 맞게 내려면 r²SCAN 이 있어야 한다고 적었다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "he2019_dft_for_battery_materials_review",
+     "line": 118,
+     "how": "권고",
+     "lit": "에너지에는 SCAN 이나 HSE06",
+     "quote": "계산엔 LDA/GGA보다 SCAN/HSE06.**"
+    }
+   ],
+   "action": "Li2S 가 argyrodite 로 녹아드는 반응에서는 PBE 가 한쪽으로 치우칠 수 있다. 자리 카드의 눈금 (⑥) 이 그 크기를 잰다. 그때까지 B · Nd 의 자리 문장에는 '0 K · PBE' 를 붙인다."
   }
  ]
 }
