@@ -73,7 +73,7 @@ Se 4p가 S 3p보다 얕아 가전자대 상단을 밀어 올리면서 PBE 밴드
 |---|---|---|---|
 | Li₆PSSe₄Cl 계산 이온전도도 | 15.397 mS/cm | AIMD, 298 K 외삽, x=4 | L28 |
 | Li₅.₅PS₁.₅Se₃Cl₁.₅ 계산 이온전도도 | 19.286 mS/cm | AIMD, 298 K 외삽, x=3 | L28 |
-| Li₆PS₅Cl AIMD 활성화에너지 | 0.282 eV |  | L28 |
+| Li₆PS₅Cl AIMD 활성화에너지 | 0.282 eV | Se 없는 호스트 | L28 |
 | Li₆PS₅Cl 실험 이온전도도 | 2.5 mS/cm | Adeli 2019 EIS | L94 |
 | LiCoO₂ 상대 계면 반응에너지 | −328 meV/atom | Li₆PSSe₄Cl, pseudo-binary | L28 |
 | Li₆ 계열 PBE 밴드갭 | 1.14 eV | Li₆PSSe₄Cl, x=0은 2.16 eV | L570 |

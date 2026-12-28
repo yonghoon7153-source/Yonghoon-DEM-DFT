@@ -2,7 +2,7 @@
 
 *SE 응집수가 클수록 압축 밀도와 활물질 접촉면적이 준다*
 
-- OTANI et al. · Electrochemistry 93, 25-71025 (2025) · doi:10.5796/electrochemistry.25-71025 · digest `otani2025_dem_se_dispersion_aggregation_compression`
+- Otani et al. · Electrochemistry 93, 25-71025 (2025) · doi:10.5796/electrochemistry.25-71025 · digest `otani2025_dem_se_dispersion_aggregation_compression`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## SE 응집수가 클수록 압축 밀도와 활물질 접촉면적이 준다

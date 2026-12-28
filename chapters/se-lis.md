@@ -78,7 +78,7 @@ Li₂S 도핑 연구들이 내세운 계산은 측정과 크기가 맞지 않거
 |---|---|---|---|
 | `nasa_sabers_patents` |  | NASA Technology Transfer, LEW-TOPS-167 · LEW-TOPS-187 | 질량당 에너지 >500 Wh/kg은 전지 개발팀의 달성 보고이고, 기술성숙도 TRL 4는 별도로 공개한 가압 케이스의 등급이다. |
 | `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` | Pan et al. 2023 | Improving the electrochemical performance of Li₂S cathodes based on point defect control with cation/anion dual doping | PI₃ 함량이 높을수록 리튬 공공 분율의 추정값과 펠렛 전도도는 함께 높아졌지만, 용량이 가장 큰 조성은 방전 속도에 따라 달랐다. |
-| `gao2024_cu_i_codoped_li2s_redox_kinetics` | Gao et al. 2024 | Activating Redox Kinetics of Li₂S via Cu⁺ , I − Co‐Doping Toward High‐Performance All‐Solid‐State Lithium Sulfide‐Based Batteries | Cu⁺, I⁻ 공도핑은 Li₂S 양극의 상온 용량과 전자전도도를 크게 올리지만, 검토 측은 그 기구가 측정으로 확인되지 않았다고 본다. |
+| `gao2024_cu_i_codoped_li2s_redox_kinetics` | Gao et al. 2024 | Activating Redox Kinetics of Li₂S via Cu⁺, I − Co‐Doping Toward High‐Performance All‐Solid‐State Lithium Sulfide‐Based Batteries | Cu⁺, I⁻ 공도핑은 Li₂S 양극의 상온 용량과 전자전도도를 크게 올리지만, 검토 측은 그 기구가 측정으로 확인되지 않았다고 본다. |
 | `lee2025_halide_segregation_uhs_mixing_li_chalcogen_assb` | Lee et al. 2025 | Halide segregation to boost all-solid-state lithium-chalcogen batteries | 할로겐 아지로다이트를 칼코겐, 탄소와 2000 rpm으로 함께 섞으면 계면에 LiX 나노상이 생기고 실온 고로딩 사이클이 안정해진다. |
 | `liu2025_bdts_phase_mediator_cpme_quasi_solid_sulfur_lis` | Liu et al. 2025 | Surface-localized phase mediation accelerates quasi-solid-state reaction kinetics in sulfur batteries | 폴리설파이드가 거의 녹지 않는 액체 전해질에서도 분자 첨가제로 방전 초기의 황 전환을 앞당길 수 있다. |
 | `miura2025_li2s_cus_disordered_antifluorite_cu_dual_site` | Miura et al. 2025 | Disorder in the Antifluorite Sulfide Cathode: Li 1.7 Cu 0.15 S₂ | 회절 정련은 Cu의 이중 자리 점유를 제안했지만, 계산에서는 Cu를 사면체에만 둔 배치의 자유에너지가 가장 낮았다. |

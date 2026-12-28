@@ -71,11 +71,11 @@ Li-ion 셀의 열화는 LLI(loss of lithium inventory), LAM_PE, LAM_NE 세 모�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| stoichiometric offset에 따른 셀 용량 증가 | 2% |  | L372 |
-| 5상 OCV 모델 맞춤 RMSE | < 3 mV |  | L416 |
-| 리튬 도금 개시 LAM_NE,de 임계 | 26.4% |  | L745 |
+| stoichiometric offset에 따른 셀 용량 증가 | 2% | 30% LLI 예시 | L372 |
+| 5상 OCV 모델 맞춤 RMSE | < 3 mV | PE, NE 반쪽셀 모두 | L416 |
+| 리튬 도금 개시 LAM_NE,de 임계 | 26.4% | NE 여유분 약 25%인 이 셀 | L745 |
 | Fig. 8 오차 막대 | 5.4% | 기준 코인셀 용량 표준편차 | L698 |
-| pseudo-OCV 측정 전류 | C/25 = 0.089 mA |  | L324 |
+| pseudo-OCV 측정 전류 | C/25 = 0.089 mA | 코인셀, 30 °C | L324 |
 | 실험 코인셀 중 가장 큰 맞춤 RMSE | 28.6 mV | LAM_NE,li 셀, 전 구간 기준 | L690 |
 
 ### 읽을 때 조심할 것

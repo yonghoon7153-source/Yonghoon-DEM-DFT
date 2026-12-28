@@ -73,7 +73,7 @@ CI-NEB 장벽은 맨 면에서 Cu 13 meV, Ni 11 meV로 거의 같아 선행 예�
 | 맨 Ni(111) hollow 자리 Li 흡착 에너지 | −2.89 | 고립 Li 원자 기준, PBE+D3(BJ) | L148 |
 | Cu(111) 맨 면 Li 확산 장벽 | 13 meV | CI-NEB, hollow에서 hollow | L215 |
 | Ni(111) 맨 면 Li 확산 장벽 | 11 meV | CI-NEB, hollow에서 hollow | L215 |
-| Ni 대비 Cu의 k_app 차이 | 2 to 4 times lower |  | L106 |
+| Ni 대비 Cu의 k_app 차이 | 2 to 4 times lower | 정전위 −5…−25 mV, 2000 s 이후 | L106 |
 | k_app 계산에 고정한 Li⁺ 확산계수 | D = 1×10⁻¹⁰ m² s⁻¹ | EC:EMC 속 Li⁺, 문헌값 | L95 |
 
 ### 읽을 때 조심할 것

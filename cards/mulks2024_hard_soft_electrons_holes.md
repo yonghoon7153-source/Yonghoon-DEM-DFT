@@ -71,7 +71,7 @@ chloroimidazopyrazine에서는 시약의 경도에 따라 반응 자리가 갈�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| SCN⁻의 S 원자 EHI | +78 |  | L77 |
+| SCN⁻의 S 원자 EHI | +78 | thiocyanate 2, 10⁻³ e | L77 |
 | CN⁻의 C 원자 EHI | +114 | cyanide 3, 10⁻³ e | L78 |
 | isoquinoline C5 EHI | −28 | isoquinoline 8, soft 최우선 자리 | L79 |
 | DMSO O-알킬화 비율 | 94 % | methyl p-bromobenzenesulfonate, 50 °C | L266 |

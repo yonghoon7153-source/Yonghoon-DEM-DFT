@@ -75,7 +75,7 @@ DEM은 누르지 않고 packing만 만든다. 입자를 raindrop 방식으로 �
 | Coarse 실험 상대밀도 | 83.3 % | Coarse, 2000 MPa, 제하 후 | L347 |
 | Coarse 계산 상대밀도 | 85.4 % | OpenRadioss, Coarse 2000 MPa | L122 |
 | Fine 상대밀도 | 87 % | Fine, 실험과 계산 모두 | L348 |
-| Swift 강도계수 K | 1380 MPa |  | L92 |
+| Swift 강도계수 K | 1380 MPa | Fe–Si–Al–P, ref [17] | L92 |
 | PyCompact 계산 시간 | 7 h | Coarse 2000 MPa, 24 CPU | L143 |
 
 ### 읽을 때 조심할 것

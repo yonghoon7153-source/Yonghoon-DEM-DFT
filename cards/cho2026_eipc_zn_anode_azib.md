@@ -66,7 +66,7 @@ DFT 결합에너지 순위도 계산 형상에 따라 바뀐다. bilayer interca
 | 대칭셀 안정 수명 | 1500 h | 1/1 조건, 250 µm Zn | L218 |
 | MnO₂ 파우치 N/P 비 | N/P 0.74 | 25.8 mg cm⁻², 10 µm Zn | L232 |
 | Zn²⁺ 수송수 | 0.82 | PAA-rGO@Zn | L170 |
-| Zn²⁺ 흡착에너지(DFT) | −7.42 eV |  | L148 |
+| Zn²⁺ 흡착에너지(DFT) | −7.42 eV | EIPC@Zn, bare는 −6.23 eV | L148 |
 
 ### 읽을 때 조심할 것
 

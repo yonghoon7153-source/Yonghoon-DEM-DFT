@@ -2,7 +2,7 @@
 
 *격자 압입으로 입자 물성은 맞게 얻지만 연한 기지 값은 부푼다*
 
-- Vasconcelos et al. · Extreme Mechanics Letters 9, 495-502 (2016) · doi:10.1016/j.eml.2016.03.002 · digest `devasconcelos2016_grid_indentation_nmc532_cbpvdf_composite_electrode`
+- de Vasconcelos et al. · Extreme Mechanics Letters 9, 495-502 (2016) · doi:10.1016/j.eml.2016.03.002 · digest `devasconcelos2016_grid_indentation_nmc532_cbpvdf_composite_electrode`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 격자 압입으로 입자 물성은 맞게 얻지만 연한 기지 값은 부푼다

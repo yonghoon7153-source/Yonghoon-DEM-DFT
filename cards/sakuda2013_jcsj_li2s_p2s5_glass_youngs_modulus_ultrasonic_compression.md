@@ -2,7 +2,7 @@
 
 *황화물 유리 펠릿의 영률은 가압 조건에 따라 달라진다*
 
-- SAKUDA et al. · J. Ceram. Soc. Japan 121, 946-949 (2013) · doi:10.2109/jcersj2.121.946 · digest `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression`
+- Sakuda et al. · J. Ceram. Soc. Japan 121, 946-949 (2013) · doi:10.2109/jcersj2.121.946 · digest `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 황화물 유리 펠릿의 영률은 가압 조건에 따라 달라진다
@@ -71,7 +71,7 @@
 |---|---|---|---|
 | 열간 가압 펠릿의 초음파 영률 범위 | 18–25 GPa | Li₂S–P₂S₅ 유리, 360 MPa | L288 |
 | 상온 가압 펠릿의 초음파 영률 범위 | 14–17 GPa | Li₂S–P₂S₅ 유리, 360 MPa | L288 |
-| 열간 가압한 개별 조성의 영률 | 23 GPa |  | L239 |
+| 열간 가압한 개별 조성의 영률 | 23 GPa | 75Li₂S·25P₂S₅, 190 °C·360 MPa | L239 |
 | 같은 조성을 상온 가압한 펠릿의 영률 | 15 GPa | 75Li₂S·25P₂S₅, 상온·360 MPa | L267 |
 | 푸아송비 범위 | 0.27–0.33 | Li₂S–P₂S₅ 유리와 유리-세라믹 | L353 |
 | Porz가 인용한 열간 펠릿의 전단 탄성률 | 8.3 GPa | 70Li₂S·30P₂S₅, 240 °C·360 MPa | L53 |

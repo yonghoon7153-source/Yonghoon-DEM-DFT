@@ -69,12 +69,12 @@ breakage function은 공정에 독립적이지 않았다. 9.5 m s⁻¹에서 보
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| σ₅₀ 모델의 소성전이 크기 x_p | 0.199 µm |  | L102 |
+| σ₅₀ 모델의 소성전이 크기 x_p | 0.199 µm | CB Super C65, 9.5 m s⁻¹ 보정 | L102 |
 | brittle/soft 응집체 분리선 | 0.766 µm | 질량기준 분포의 골짜기 위치 | L92 |
 | coarse-grain factor | 100 | NCM 622 DEM 입자 확대율 | L381 |
 | Eulerian 통계 격자 셀 수 | 5760 cells | radial 10 × tangential 72 × axial 8 | L142 |
-| 시험한 tip speed | 6.25 / 9.5 / 13 m s⁻¹ |  | L77 |
-| soft 응집체 σ₅₀ 모델 파편 개수 ν | 158.2 |  | L159 |
+| 시험한 tip speed | 6.25 / 9.5 / 13 m s⁻¹ | 300 g 배치, 혼합 2 min | L77 |
+| soft 응집체 σ₅₀ 모델 파편 개수 ν | 158.2 | 9.5 m s⁻¹, Table 2 | L159 |
 
 ### 읽을 때 조심할 것
 

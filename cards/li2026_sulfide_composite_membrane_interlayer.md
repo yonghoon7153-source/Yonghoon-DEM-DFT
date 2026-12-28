@@ -76,7 +76,7 @@ FeS₂ 양극 셀은 60 °C에서 돌려 specific energy 416.5 Wh kg⁻¹, 에�
 | x = 0 시료 상온 전도도 | 6.2 mS cm⁻¹ | Li₅.₄PS₄.₄Cl₁.₆ 펠릿 | L329 |
 | LiF-Li 대칭 셀 CCD | 1.3 mA cm⁻² | TFPC 처리 Li, RT, 30 MPa | L40 |
 | HICCM 전자 전도도 | 2.49 nS cm⁻¹ | SS\|HICCM\|SS DC 분극 | L94 |
-| FeS₂ 셀 specific energy | 416.5 Wh kg⁻¹ |  | L156 |
+| FeS₂ 셀 specific energy | 416.5 Wh kg⁻¹ | 60 °C, 전극과 막 적층만 | L156 |
 
 ### 읽을 때 조심할 것
 

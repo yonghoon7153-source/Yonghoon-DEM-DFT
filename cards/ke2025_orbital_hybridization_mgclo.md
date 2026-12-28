@@ -75,7 +75,7 @@ Li 금속에 대한 안정성은 크게 좋아졌다. CCD는 0.3에서 1.7 mA/cm
 | 임계 전류 밀도 | 1.7 mA/cm² | LPSC1.5-MgClO, LPSC1.5는 0.3 | L37 |
 | 대칭 Li 셀 수명 | 2000 h @0.2 | LPSC1.5-MgClO, 0.2 mA/cm² | L74 |
 | LFP 전셀 장기 용량 | 137 mAh/g(86% @0.5C) | LFP/MgClO/Li, 500 cyc | L80 |
-| NCM83 전셀 용량과 유지율 | 191 mAh/g, 200 cyc 82% |  | L81 |
+| NCM83 전셀 용량과 유지율 | 191 mAh/g, 200 cyc 82% | NCM83/MgClO/Li, 0.1C | L81 |
 | Li₂O band gap | 8.37 eV | SEI 성분 Li₂O, 전자 절연 근거 | L77 |
 
 ### 읽을 때 조심할 것

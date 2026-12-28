@@ -74,7 +74,7 @@ FIB-SEM 토모그래피는 PL이 실제로 변형된 것을 보였다. PVDF-PL �
 | 확산 시뮬레이션 굴곡도 | 1.86 | DPE@PVDF-PL, FIB-SEM 재구성 | L214 |
 | 3C 방전용량 | 305 mAh/g | DPE@PVDF-PL half-cell, WPE 258 | L176 |
 | 3C CC 구간 충전상태 | 27.89% | NCM523 full-cell, WPE 14.31% | L185 |
-| PNM coordination number | 4.20 |  | L218 |
+| PNM coordination number | 4.20 | DPE@PVDF-PL, WPE 2.94 | L218 |
 
 ### 읽을 때 조심할 것
 

@@ -2,7 +2,7 @@
 
 *Li₂S는 틈새 Li가 늘면서 초이온 상태가 된다*
 
-- Jand et al. · Sci Rep 7, 5873 (2017) · doi:10.1038/s41598-017-05775-2 · digest `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd`
+- Panahian Jand et al. · Sci Rep 7, 5873 (2017) · doi:10.1038/s41598-017-05775-2 · digest `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## Li₂S는 틈새 Li가 늘면서 초이온 상태가 된다

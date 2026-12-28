@@ -69,7 +69,7 @@ LCO 기하는 그대로 두고 void 복셀을 모두 SE로 바꾼 가상 구조�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| EIS 이온 전도 tortuosity τ_cond | 1.6 ± 0.1 |  | L92 |
+| EIS 이온 전도 tortuosity τ_cond | 1.6 ± 0.1 | 대칭셀 EIS, LCO 38 vol% 양극 | L92 |
 | 시뮬레이션 확산 tortuosity τ_diff | 1.74 | 실제 세 상 재구성 구조 | L139 |
 | void를 SE로 채운 τ_diff | 1.27 | 가상 구조, SE 66.9 % | L140 |
 | void 부피분율(수지 포함) | 13.2 vol% | FIB-SEM 재구성 시료 | L20 |

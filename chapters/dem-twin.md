@@ -6,7 +6,7 @@
 
 ## 장 서문 — 대리모형은 빠르지만 구조는 물리 계산이 다시 다듬는다
 
-*읽기 카드 11편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 11편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-25*
 
 제조 사슬의 물리 시뮬레이션을 대리모형으로 대신하고, 그 위에서 조성과 공정 조건을 고르는 방법이 이 장의 질문이다. 대상 공정은 슬러리, 건조, 압연, 압출이다. [근거: Duquesnoy et al. 2023 (`duquesnoy2023_ml_multiobjective_manufacturing_optimization`); Galvez‐Aranda et al. 2024 (`galvezaranda2024_time_dependent_dl_calendering_microstructure`); Galvez-Aranda et al. 2025 (`galvezaranda2025_paml_vgg16_dem_slurry_drying`); Vijay et al. 2025 (`vijay2025_hybrid_cgmd_dl_slurry_microstructure`); Sun et al. 2026 (`sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design`)]
 

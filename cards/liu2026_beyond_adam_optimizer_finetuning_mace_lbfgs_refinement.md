@@ -69,8 +69,8 @@
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 옵티마이저별 힘 RMSE 범위 | 8.1–27.9 meV/Å |  | L290 |
-| Adam 대비 ScheduleFree의 힘 RMSE 비 | 3.3 배 |  | L308 |
+| 옵티마이저별 힘 RMSE 범위 | 8.1–27.9 meV/Å | 3BPA, MACE-OFF-23, 300 K | L290 |
+| Adam 대비 ScheduleFree의 힘 RMSE 비 | 3.3 배 | 3BPA, NequIP, 300 K, 검토 측 계산 | L308 |
 | L-BFGS 추가 학습 길이 | 20–40 걸음 | 일차 학습 뒤 고정 데이터에서 다듬기 | L192 |
 | 분자동역학에서 온도가 급등한 모델의 힘 RMSE | 10.2 meV/Å | 그래핀 위 물, Adam과 L-BFGS | L317 |
 

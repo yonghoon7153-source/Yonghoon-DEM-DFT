@@ -71,12 +71,12 @@
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| designed 모형 fold 평균 MAPE | 9.84 |  | L604 |
+| designed 모형 fold 평균 MAPE | 9.84 | 두 feature RF, 5 outer fold | L604 |
 | 초록의 평균 예측 오차 | 9.87% error | 초록 인쇄값, Table 6과 불일치 | L309 |
 | 최고 agnostic 모형 median MAPE | 11.06 | subset 파라미터, XGB | L411 |
 | designed 모형 최악 fold MAPE | 11.93 | outer fold 4 | L602 |
 | 셀 간 변동 기반 최소 오차 | ∼6% MAPE | Note S10, 프로토콜별 μ·σ | L623 |
-| 데이터셋 규모 | 186개 |  | L367 |
+| 데이터셋 규모 | 186개 | SC-NMC532‖AG, 62개 프로토콜 | L367 |
 
 ### 읽을 때 조심할 것
 

@@ -69,7 +69,7 @@ carbon composite 전극 CV에서 도핑 시료의 분해전류가 크게 줄었�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 상온 이온전도도 | 4.34 mS/cm |  | L57 |
+| 상온 이온전도도 | 4.34 mS/cm | LPSC-1, x=0.1, 360 MPa 펠릿 | L57 |
 | 활성화 에너지 | 0.25 eV | LPSC-1, 303–333 K Arrhenius | L58 |
 | CCD | 3.0 mA/cm² | LPSC-1 대칭 Li 셀, 50 °C | L60 |
 | 전자전도도 | 1.49×10⁻⁹ S/cm | LPSC-1, DC polarization 1 V | L59 |

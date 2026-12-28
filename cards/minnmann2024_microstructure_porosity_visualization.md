@@ -74,7 +74,7 @@
 | 첫 사이클 CAM 이용률 | BM10 62 % / BM03·BM01 77 % | full-cell, OCP 기반 Ruess 법 | L46 |
 | 활성 CAM-ISE 계면면적 | 0.11 → 0.24 m²/g | 복합 양극, 380 MPa, BM10에서 BM01 | L43 |
 | 0.1C 방전용량 | BM10 92 / BM03 156 / BM01 152 mAh/g | full-cell, 2.62–4.32 V | L49 |
-| ISE 단상 이온전도도 | BM10 2.0 / BM03 1.7 / BM01 1.6 mS/cm |  | L35 |
+| ISE 단상 이온전도도 | BM10 2.0 / BM03 1.7 / BM01 1.6 mS/cm | Li₃PS₄–0.5LiI 단상, 380 MPa | L35 |
 | 첫 사이클 쿨롱 효율 | BM10 58 % / BM03 73 / BM01 68 % | full-cell, 0.1C | L51 |
 | CAM-공극 계면면적 | 0.34 → 0.16 m²/g | 복합 양극, 380 MPa, BM10에서 BM01 | L42 |
 

@@ -69,7 +69,7 @@ LZO-B-NCA는 120 cyc까지 안정했고 100th에서 bare B-NCA보다 54.4 mAh g�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 100 cyc 용량유지 | U-NCA 67.3 % / B-NCA 47.7 % |  | L67 |
+| 100 cyc 용량유지 | U-NCA 67.3 % / B-NCA 47.7 % | 0.5C, 200 MPa, 30 °C | L67 |
 | 펠릿 두께 | U-NCA 0.74 / B-NCA 0.68 / LZO-B-NCA 0.67 mm | 0.15 g, 400 MPa, 10 mm 펠릿 | L63 |
 | LZO 코팅에 의한 100th 용량 차 | +54.4 mAh g⁻¹ | LZO vs bare B-NCA | L69 |
 | LZO 코팅 두께 | 6–8 nm | 비정질, TEM | L75 |

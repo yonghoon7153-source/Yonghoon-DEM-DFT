@@ -1,12 +1,12 @@
 # 임피던스 · DRT · 기준전극
 
-전지 진단 · BMS · 장 `bms-eis` · 논문 21편 · 읽기 카드 21편
+전지 진단 · BMS · 장 `bms-eis` · 논문 23편 · 읽기 카드 23편
 
 > 고체전지 임피던스 해석과 DRT, 3전극 · 기준전극 셀, 확산계수 측정.
 
 ## 장 서문 — 3전극은 상대극 몫을 가르나 기준 전위는 빌린 값이다
 
-*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 23편을 엮어 쓴 글 · 항목 31개 중 31개 검증 통과 · 2026-12-28*
 
 2전극 임피던스와 충방전 곡선에는 Li–In 상대극의 몫이 크게 섞인다. 3전극 셀은 그 몫을 전극별로 갈라내는 데까지 왔다. [근거: Nam et al. 2018 (`nam2018_three-electrode-assb-failure-modes-li-in-depletion`); Ikezawa et al. 2020 (`ikezawa2020_lto-reference-electrode-assb-three-electrode-eis`); Dugas et al. 2021 (`dugas2021_engineered-three-electrode-cell-assb-li-in-reference-layer`); Hertle et al. 2023 (`hertle2023_micro-reference-electrode-lithiated-gold-wire-assb`); Yoshida et al. 2024 (`yoshida2024_four-electrode-assb-cell-li-transport`); Ramanayagam et al. 2026 (`ramanayagam2026_stack-pressure-three-electrode-assb-impedance`)]
 
@@ -32,11 +32,13 @@
 
 DRT 설정과 정전용량 검산은 배정의 약한 고리를 드러낸다. 검토 측은 Fukunishi et al. 2023의 NCM523 논문에서 DRT 정규화 파라미터가 두 전해질계 사이 70배 달라, 봉우리 개수가 데이터가 아니라 설정으로 정해졌다고 본다. Yu et al. 2024는 P1–P5 주파수 지도를 내놓았지만, 검토 측은 배선만 바꿔도 봉우리가 −15 % ~ +69 % 움직였다고 지적한다. 검토 측은 Chang et al. 2020의 R_ct와 Truong et al. 2025의 P_A가 유효 정전용량이 이중층 수준을 크게 넘어 전하이동이라는 이름이 서지 않는다고 본다. 우리 검산에서도 Yoshida et al. 2024의 P2 용량을 기하 면적으로 나누면 전형적 이중층의 200–480 배다. [근거: Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`); Yu et al. 2024 (`yu2024_drt-time-resolved-aging-sulfide-assb-fullcell`); Chang et al. 2020 (`chang2020_embedded-in-reference-electrode-assb-limiting-factors`); Truong T.K. et al. 2025 (`truong2025_calendar-vs-cycle-aging-protocols-drt-assb`); Yoshida et al. 2024 (`yoshida2024_four-electrode-assb-cell-li-transport`)]
 
-### 노화와 압력의 귀속
+### 노화, 압력, 접촉 면적
 
 노화 저항을 어느 계면에 돌릴지는 논문마다 다른 수단으로 정했다. Fukunishi et al. 2023의 흑연 논문은 333 K 가속 열화 뒤 R_X가 ×8.87 늘어 SE 분해 표면층을 가장 심각한 원인으로 적었다. Orue Mendizabal et al. 2023은 기준극 없이 대칭 셀을 빼서 완전지 노화가 CAM/SE 계면에서만 온다고 결론지었지만, 검토 측은 원문의 자기 기준이 R2 배정을 기각한다고 본다. Truong et al. 2025는 48 h 정전위 유지가 1C 사이클보다 용량을 더 잃는다고 보고했고, 검토 측은 두 프로토콜이 명목 시간만 맞췄다고 본다. Fukunishi et al. 2023의 NCM523 논문에서는 두 전해질계의 R3이 함께 늘었지만 용량 손실은 LPSI 계에만 있었다. [근거: Fukunishi et al. 2023 (`fukunishi2023_graphite-three-electrode-impedance-cyclability`); Orue Mendizabal A. et al. 2023 (`oruemendizabal2023_multiconfiguration-geis-drt-nmc622-lpscl-li-interfaces`); Truong T.K. et al. 2025 (`truong2025_calendar-vs-cycle-aging-protocols-drt-assb`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`)]
 
 압력은 저항을 바꾸지만 무엇을 바꾸는지는 아직 갈리지 않는다. Ramanayagam et al. 2026은 3전극으로 갈라 두 전극 모두 고압에서 저항이 낮았고, 양극 TLM 적합의 j₀가 0.74에서 1.33 A m⁻²로 커졌다고 적었다. 검토 측은 접촉 면적을 고정한 적합이어서 j₀ 증가가 면적 변화와 갈리지 않는다고 본다. Yoshida et al. 2024는 압력이 R₁과 R₂를 줄이되 Ea는 바꾸지 않는다고 적었다. 검토 측은 Yu et al. 2024의 재가압이 P3만이 아니라 스펙트럼 전체를 줄였다고 본다. [근거: Ramanayagam et al. 2026 (`ramanayagam2026_stack-pressure-three-electrode-assb-impedance`); Yoshida et al. 2024 (`yoshida2024_four-electrode-assb-cell-li-transport`); Yu et al. 2024 (`yu2024_drt-time-resolved-aging-sulfide-assb-fullcell`)]
+
+정전용량이 접촉 면적을 따라간다는 전제는 고체전지 계면에서 아직 확인되지 않았다. Burton et al. 2026은 금속 집전체와 Li₆PS₅Cl의 접촉 면적을 정전용량으로 읽어, 니켈을 펠릿에 직접 입히면 300배 넘게 늘어난다고 적었다. 같은 셀에서 리튬 전위에 이르는 시간은 10배만 늘었는데, 검토 측은 접촉 면적을 따로 재지 않았고 시간도 면적만 따라가는 양이 아니어서 어느 쪽이 틀렸는지 가려지지 않는다고 본다. Doppler et al. 2016은 면적을 광학 현미경으로 따로 재어 정전용량이 면적에 곧게 비례함을 보였지만, 800 °C의 니켈과 YSZ 계이고 그 크기는 이중층 기대값보다 거의 한 자릿수 컸다. 우리 검산에서 Fukunishi et al. 2023 NCM523 논문의 유효 용량은 입자 크기를 바꿨을 때 면적처럼 변하지 않았다. [근거: Burton et al. 2026 (`burton2026_contact-area-from-cpe-capacitance-ctta-argyrodite`); Doppler et al. 2016 (`doppler2016_ni-ysz-pattern-electrode-capacitance-area`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`)]
 
 ### 확산계수와 측정 창
 
@@ -60,7 +62,7 @@ DRT 설정과 정전용량 검산은 배정의 약한 고리를 드러낸다. �
 ### 아직 열린 문제
 
 - 기준극 누설을 재고 같은 고체셀 안에서 Li 대비 영점을 정한 3전극 논문은 이 장에 없다. R-LTO와 Li–In의 영점은 인용값이고, 금선의 영점은 액체셀이나 다른 교정 셀에서 왔다. [근거: Ikezawa et al. 2020 (`ikezawa2020_lto-reference-electrode-assb-three-electrode-eis`); Fukunishi et al. 2023 (`fukunishi2023_graphite-three-electrode-impedance-cyclability`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`); Dugas et al. 2021 (`dugas2021_engineered-three-electrode-cell-assb-li-in-reference-layer`); Sedlmeier et al. 2023 (`sedlmeier2023_micro-reference-electrode-assb-pouch-inli-anode`); Solchenbach et al. 2016 (`solchenbach2016_gold-wire-micro-reference-electrode-liquid-t-cell`)]
-- 전하이동 저항의 증가가 j₀ 변화인지 접촉 면적 손실인지 가를 수단이 정해지지 않았다. Ramanayagam et al. 2026의 적합은 둘을 한 곱으로만 보고, 우리 검산에서는 C_dl을 접촉 면적의 대리로 쓰는 전제가 Yoshida et al. 2024에서 깨진다. 우리 해석으로는 ICI가 한 차단에서 내는 R과 k의 비가 면적이 약분되는 후보지만 원자료가 필요하다. [근거: Ramanayagam et al. 2026 (`ramanayagam2026_stack-pressure-three-electrode-assb-impedance`); Yoshida et al. 2024 (`yoshida2024_four-electrode-assb-cell-li-transport`); Chien et al. 2023 (`chien2023_ici-rapid-solid-state-diffusion-coefficient`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`)]
+- 전하이동 저항의 증가가 j₀ 변화인지 접촉 면적 손실인지 가를 수단이 정해지지 않았다. Ramanayagam et al. 2026의 적합은 둘을 한 곱으로만 본다. C_dl을 접촉 면적의 대리로 쓰는 전제는 우리 검산으로 Yoshida et al. 2024에서 깨지고, Burton et al. 2026은 그 전제를 확인하지 않고 가정했다. 우리 해석으로는 ICI가 한 차단에서 내는 R과 k의 비가 면적이 약분되는 후보지만 원자료가 필요하다. [근거: Ramanayagam et al. 2026 (`ramanayagam2026_stack-pressure-three-electrode-assb-impedance`); Yoshida et al. 2024 (`yoshida2024_four-electrode-assb-cell-li-transport`); Burton et al. 2026 (`burton2026_contact-area-from-cpe-capacitance-ctta-argyrodite`); Chien et al. 2023 (`chien2023_ici-rapid-solid-state-diffusion-coefficient`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`)]
 - 노화와 압력 효과가 셀 간 산포보다 큰지 판단할 근거가 없다. 검토 측은 Truong et al. 2025에서 신품 셀 사이 저주파 저항 산포가 cycle 노화 변화와 같은 크기라고 지적하고, Yu et al. 2024, Ramanayagam et al. 2026도 조건당 셀 하나다. [근거: Truong T.K. et al. 2025 (`truong2025_calendar-vs-cycle-aging-protocols-drt-assb`); Yu et al. 2024 (`yu2024_drt-time-resolved-aging-sulfide-assb-fullcell`); Ramanayagam et al. 2026 (`ramanayagam2026_stack-pressure-three-electrode-assb-impedance`); Fukunishi et al. 2023 (`fukunishi2023_ncm523-three-electrode-impedance-degradation`)]
 - 확산계수의 측정 기준이 정해지지 않았다. Xie et al. 2008의 방법 간 판정, Chien et al. 2023의 면적 가정, Park 2024의 Randles–Ševčík 적용이 각각 검토 측의 반론을 받는다. [근거: Xie J. et al. 2008 (`xie2008_lco-thin-film-orientation-diffusion-gitt-pitt-eis`); Chien et al. 2023 (`chien2023_ici-rapid-solid-state-diffusion-coefficient`); Park 2024 (`park2024_asymmetric-kinetics-low-mass-loading-nmc111-latp-li-metal`)]
 
@@ -72,13 +74,14 @@ DRT 설정과 정전용량 검산은 배정의 약한 고리를 드러낸다. �
 4. Sedlmeier et al. 2023 (`sedlmeier2023_micro-reference-electrode-assb-pouch-inli-anode`) — 0.62 V를 보이는 Li–In 전극도 Li를 내지 못할 수 있고 기준 전위가 교정 셀에서 옮겨 온 값임을 함께 다룬다.
 5. Xie J. et al. 2008 (`xie2008_lco-thin-film-orientation-diffusion-gitt-pitt-eis`) — 한 물질의 확산계수가 측정법에 따라 자릿수로 갈리는 출발점이다.
 
-## 이 장의 논문 (21편)
+## 이 장의 논문 (23편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `zaghib1999_lto-negative-electrode-spe-polymer-li-ion` | Zaghib K. et al. 1999 | Electrochemical study of Li₄Ti₅O₁₂ as negative electrode for Li-ion polymer rechargeable batteries | LTO 음극은 무용매 SPE 셀에서 약 1.5 V 평탄과 155, 157 mA h g⁻¹를 냈지만, 하류가 인용한 1.55 V라는 숫자는 지면에 없다. |
 | `xie2008_lco-thin-film-orientation-diffusion-gitt-pitt-eis` | Xie J. et al. 2008 | Orientation dependence of Li–ion diffusion kinetics in LiCoO2 thin films prepared by RF magnetron sputtering | 스퍼터 LiCoO₂ 박막의 D̃Li는 (104) 배향이 (003)보다 크고 방법마다 자릿수가 갈리며, 원문은 PITT를 가장 믿을 만하다고 보았다. |
 | `illig2012_charge-transfer-contact-resistance-lfp-drt-ecm` | Illig et al. 2012 | Separation of Charge Transfer and Contact Resistance in LiFePO4-Cathodes by Impedance Modeling | DRT, 대칭셀, 온도와 SOC 지도로 LFP 양극의 열활성 호는 전하이동, 온도 무관 호는 집전체 접촉으로 이름 붙였다. |
+| `doppler2016_ni-ysz-pattern-electrode-capacitance-area` | Doppler et al. 2016 | The Capacitance of Nickel Pattern Electrodes on Zirconia Electrolyte | YSZ 단결정 위 니켈 박막 전극의 정전용량은 면적에 곧게 비례하지만, 그 크기는 이중층 모형이 예상한 값보다 거의 한 자릿수 크다. |
 | `solchenbach2016_gold-wire-micro-reference-electrode-liquid-t-cell` | Solchenbach et al. 2016 | A Gold Micro-Reference Electrode for Impedance and Potential Measurements in Lithium Ion Batteries | 150 nA로 1 h 리튬화한 금 미세 기준극은 액체셀에서 Li 대비 ∼0.311 V를 500 h 넘게 지켜 표류 없는 3전극 임피던스를 준다. |
 | `barai2018_measurement-timescale-internal-resistance-methods` | Barai et al. 2018 | A study of the influence of measurement timescale on internal resistance characterisation methodologies for lithium-ion cells | 내부 저항 값은 측정 방법보다 측정 시간 척도가 정하고, 시간 척도를 맞추면 방법 간 총저항이 맞는다. |
 | `nam2018_three-electrode-assb-failure-modes-li-in-depletion` | Nam et al. 2018 | Diagnosis of failure modes for all-solid-state Li-ion batteries enabled by three-electrode cells | 전고체 3전극 셀로 보면 Sn 반쪽전지 방전은 Li–In 상대극이 끝내고, 얇은 SE 완전지는 Li 관통으로 연성 단락된다. |
@@ -96,4 +99,5 @@ DRT 설정과 정전용량 검산은 배정의 약한 고리를 드러낸다. �
 | `yoshida2024_four-electrode-assb-cell-li-transport` | Yoshida et al. 2024 | An all-solid-state electrochemical four-electrode cell: application to Li-ion transport between two sulfide solid electrolytes | 4전극 셀로 황화물\|황화물 계면의 Li⁺ 수송 저항을 분리했고, 그 Ea는 전도도가 낮은 쪽 전해질의 벌크값과 비슷했다. |
 | `yu2024_drt-time-resolved-aging-sulfide-assb-fullcell` | Yu et al. 2024 | Time-resolved impedance spectroscopy analysis of aging in sulfide-based all-solid-state battery full-cells using distribution of relaxation times technique | 황화물 NMC/graphite 완전지 EIS를 DRT로 풀어 P1–P5 지도를 내놓았으나, 정규화와 재현성 폭이 보고되지 않았다. |
 | `truong2025_calendar-vs-cycle-aging-protocols-drt-assb` | Truong T.K. et al. 2025 | Probing solid-state battery aging: evaluating calendar vs. cycle aging protocols via time-resolved electrochemical impedance spectroscopy | 같은 48 h에서 정전위 유지는 1C 사이클보다 용량을 더 잃고, 원문은 그 원인을 양극–전해질 계면 저항 증가로 본다. |
+| `burton2026_contact-area-from-cpe-capacitance-ctta-argyrodite` | Burton et al. 2026 | Methodological Optimisation and Interpretation of Coulometric Titration Time Analysis | 니켈을 Li₆PS₅Cl 펠릿에 직접 입히면 정전용량으로 읽은 접촉 면적은 300배 넘게 늘지만, 리튬 전위에 이르는 시간은 10배만 는다. |
 | `ramanayagam2026_stack-pressure-three-electrode-assb-impedance` | Ramanayagam et al. 2026 | Elucidating the Influence of Stack Pressure on Anode and Cathode Impedance of All-Solid-State Batteries via Three-Electrode Measurements | 3전극 측정으로 양극과 In–Li 음극을 갈라 보니 두 전극 모두 389 MPa에서 저항이 낮았고, 양극의 차이는 j₀ 변화로 적합됐다. |

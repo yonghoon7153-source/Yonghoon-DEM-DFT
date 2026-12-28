@@ -1,12 +1,12 @@
 # 고체전지 압력 · 음극 · 셀
 
-전지 진단 · BMS · 장 `bms-assb-anode` · 논문 23편 · 읽기 카드 23편
+전지 진단 · BMS · 장 `bms-assb-anode` · 논문 25편 · 읽기 카드 25편
 
 > 적층압, Si · Ag-C · Li-In · Li 금속 음극, 저압 구동과 셀 수준의 과제.
 
 ## 장 서문 — Li-In 영점과 운전 압력 요구치는 원전이 흐리다
 
-*읽기 카드 19편을 엮어 쓴 글 · 항목 31개 중 31개 검증 통과 · 2026-12-07*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 32개 중 32개 검증 통과 · 2026-12-28*
 
 황화물 고체전지의 음극 연구는 Li-In 상대극의 전위를 상수로 두고, 운전 압력은 낮추는 쪽으로 움직여 왔다. [근거: Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`); Xu H. et al. 2024 (`xu2024_pressure-effects-countermeasures-ssb-review`); Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`)]
 
@@ -14,11 +14,13 @@
 
 운전 압력 요구치는 인용 없이 인쇄된 값이 대부분이다. 같은 셀에서 압력만 바꾼 비교도 이 장에는 없다. [근거: Xu H. et al. 2024 (`xu2024_pressure-effects-countermeasures-ssb-review`); Li Q. et al. 2025 (`li2025_stack-pressure-critical-importance-perspective`); Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`); Oh et al. 2025 (`oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb`); Zhang Z. et al. 2025 (`zhang2025_pressure-free-si-li21si5-double-layer-anode-assb`)]
 
-### Li-In 영점의 계보
+### 상대극 전위와 손실 배정
 
 Li-In 상대극의 0.62 V는 여러 편이 옮겨 썼지만, 고체셀에서 그 숫자를 인쇄한 원전은 이 장에 없다. Takada et al. 1996은 고체 셀 적정에서 전위가 거의 일정한 범위를 보였으나 평탄 전위의 숫자는 본문과 캡션 어디에도 적지 않았다. Jung et al. 2015 종설은 0.62 V를 Takada 1996과 Jung 2008에 함께 달았다. 같은 종설에 옮겨 실은 그림의 축 차는 검토 측 적합으로 0.600 V였다. Santhosha et al. 2019는 실온 액체셀에서 In과 InLi가 공존할 때 0.62 V를 쟀고, InLi 단상 구간에서 전위가 약 280 mV 떨어졌다. [근거: Takada K. et al. 1996 (`takada1996_oxysulfide-glass-solid-state-lithium-battery`); Jung Y.S. et al. 2015 (`jung2015_sulfide-assb-bulk-type-issues-challenges-review`); Santhosha et al. 2019 (`santhosha2019_indium-lithium-electrode-phase-formation-redox-potential`)]
 
 Yanev et al. 2024는 Li 금속 기준극을 넣어 상대극이 평탄하다는 가정을 직접 시험했다. 충전 중 두 음극의 E_CE는 0.61 V로 일정했다. 정전위 방전에서 박 음극의 E_CE는 1.4 V와 1.3 V 사이에 머물렀고 방전이 일찍 끝났다. 같은 조건에서 Li-In-SE 복합 음극은 0.64 V로 빠르게 돌아왔다. 검토 측은 박 음극의 높은 전위가 옴 강하는 아니라는 데까지만 확실하다고 본다. 평형 전위인지는 이완 곡선이 없어 정하지 못한다고 본다. [근거: Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`)]
+
+기준극 없는 2전극 셀에서는 손실을 어느 전극에 배정할지 정하지 못한다. Takada 1996 완전지의 첫 사이클 효율은 검토 측 판독으로 약 61.5 %이지만, 이 결손을 LLI, 양극, 상대극 어느 쪽으로도 배정할 수 없다. Oh 2025에도 기준극이나 dV/dQ가 없어, 검토 측은 방전 끝을 어느 전극이 내는지 정할 수 없다고 본다. 과리튬화된 박 음극 셀은 2전극만 보면 양극 활물질 손실처럼 보이지만 실제로는 기준 전위가 내려간 것이어서, 우리 열화 모드 판정에 그대로 걸린다. [근거: Takada K. et al. 1996 (`takada1996_oxysulfide-glass-solid-state-lithium-battery`); Oh et al. 2025 (`oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb`); Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`)]
 
 ### 운전 압력의 근거
 
@@ -40,11 +42,11 @@ Si 계 음극 연구는 리튬이 든 합금을 섞어 접촉, 첫 효율, 팽�
 
 ### 접촉 손실의 분리
 
-음극 계면 저항이 커졌을 때, 그것이 물리 접촉 손실인지 계면 화학인지는 이 장의 측정으로 갈리지 않는다. Wang et al. 2018은 Li | LLZO 대칭셀에서 계면 저항이 낮을수록 인장 접착 강도가 높다고 보고했다. 검토 측은 이 결과를 접촉과 화학을 가르지 못하는 상관 하나로 본다. Schlenker et al. 2020은 기준극을 넣어 박리 쪽 계면 저항이 ≈1.5 Ω에서 ≈8.8 Ω으로 커진 것을 따로 쟀다. 원문은 이를 접촉 손실로 설명했지만 이온을 막는 계면층의 영향을 배제하지 않았고, 검토 측은 계면 저항만으로 둘을 가를 수 없다고 본다. [근거: Wang M. et al. 2018 (`wang2018_li-metal-se-interface-resistance-adhesion`); Schlenker et al. 2020 (`schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode`)]
+음극 계면 저항이 커졌을 때, 저항만으로는 그것이 물리 접촉 손실인지 계면 화학인지 갈리지 않는다. Wang et al. 2018은 Li | LLZO 대칭셀에서 계면 저항이 낮을수록 인장 접착 강도가 높다고 보고했다. 검토 측은 이 결과를 접촉과 화학을 가르지 못하는 상관 하나로 본다. Schlenker et al. 2020은 기준극을 넣어 박리 쪽 계면 저항이 ≈1.5 Ω에서 ≈8.8 Ω으로 커진 것을 따로 쟀다. 원문은 이를 접촉 손실로 설명했지만 이온을 막는 계면층의 영향을 배제하지 않았고, 검토 측은 계면 저항만으로 둘을 가를 수 없다고 본다. [근거: Wang M. et al. 2018 (`wang2018_li-metal-se-interface-resistance-adhesion`); Schlenker et al. 2020 (`schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode`)]
+
+정전용량을 함께 재면 저항과 따로 움직이는 신호가 보이지만, 그것이 접촉 면적을 그대로 따라가는지는 확인되지 않았다. Krauskopf et al. 2019는 LLZO 위에서 Li를 벗겨 내 고갈시키면 계면 정전용량이 Li 전극에서 처음의 2 %, Li₀.₉Mg₀.₁에서 40 % 남고, 이것이 현미경으로 본 접촉과 잘 맞는다고 적었다. 합금은 전류를 끊고 쉬게 하면 저항이 줄어도 정전용량은 거의 그대로였고, 원문은 합금의 저항 증가를 주로 계면의 Li 농도 감소에서 찾았다. 검토 측은 현미경으로 잰 면적의 숫자가 없어 잘 맞는다는 말을 비율로 확인할 수 없다고 본다. Miyahara et al. 2026은 하드 카본 입자를 15 µm에서 330 nm로 줄여도 정전용량이 약 10배만 늘어 작은 입자 쪽의 접촉이 나쁘다고 읽었지만, 접촉 면적을 따로 재지 않아 정전용량과 면적의 비례가 깨진 것인지는 가릴 수 없다. [근거: Krauskopf et al. 2019 (`krauskopf2019_li-mg-llzo-interface-capacitance-contact-loss`); Miyahara et al. 2026 (`miyahara2026_hard-carbon-particle-size-interfacial-capacitance-assb`)]
 
 1D 모형이나 비율 하나로 접촉을 읽으면 다른 열화 항과 섞인다. 검토 측은 Shao 2022 모형에서 양극 접촉 인자가 활물질 손실 LAM_PE와 같은 용량 스케일로 작동한다고 본다. Davis et al. 2021의 흑연과 Li₆PS₅Cl 복합 음극에서는 리튬화가 벌크 SE 쪽에 쏠렸다. 검토 측 계산으로 그 모형은 접촉 면적과 j₀의 곱이 깊이 분포에 거의 드러나지 않는 옴 지배 영역이다. Okasinski et al. 2020의 코인셀에서는 바닥 전극이 가운데로 3.5–15.8 µm 휘었고, 검토 측은 측면 균일한 1D 모형이 가장자리 띠의 지연을 LAM이나 저항 파라미터로 흡수할 수 있다고 본다. [근거: Shao Y.-q. et al. 2022 (`shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb`); Davis A.L. et al. 2021 (`davis2021_operando-microscopy-graphite-lpscl-composite-current-focusing`); Okasinski J.S. et al. 2020 (`okasinski2020_edxrd-profiling-coin-cell-uneven-compression-lateral-gradients`)]
-
-기준극 없는 2전극 셀에서는 손실을 어느 전극에 배정할지 정하지 못한다. Takada 1996 완전지의 첫 사이클 효율은 검토 측 판독으로 약 61.5 %이지만, 이 결손을 LLI, 양극, 상대극 어느 쪽으로도 배정할 수 없다. Oh 2025에도 기준극이나 dV/dQ가 없어, 검토 측은 방전 끝을 어느 전극이 내는지 정할 수 없다고 본다. 과리튬화된 박 음극 셀은 2전극만 보면 양극 활물질 손실처럼 보이지만 실제로는 기준 전위가 내려간 것이어서, 우리 열화 모드 판정에 그대로 걸린다. [근거: Takada K. et al. 1996 (`takada1996_oxysulfide-glass-solid-state-lithium-battery`); Oh et al. 2025 (`oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb`); Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`)]
 
 ### 이 장의 값
 
@@ -63,7 +65,7 @@ Si 계 음극 연구는 리튬이 든 합금을 섞어 접촉, 첫 효율, 팽�
 
 - 운전 압력 요구치의 원전은 아직 확인되지 않았다. 인쇄된 값은 <0.1 MPa부터 <5 MPa까지 흩어져 있고, 원전으로 인용되던 Wang 2018과 Zhang Z. 2025에는 요구 문장이 없다. 그래서 우리 이식판의 운전 압력 입력은 가정으로 표시해야 한다. [근거: Li Q. et al. 2025 (`li2025_stack-pressure-critical-importance-perspective`); Zheng et al. 2026 (`zheng2026_assb-grid-realistic-appraisal`); Xu H. et al. 2024 (`xu2024_pressure-effects-countermeasures-ssb-review`); Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`); Wang M. et al. 2018 (`wang2018_li-metal-se-interface-resistance-adhesion`); Zhang Z. et al. 2025 (`zhang2025_pressure-free-si-li21si5-double-layer-anode-assb`)]
 - 고체셀 안에서 Li-In 상대극의 평형 전위가 얼마인지는 열려 있다. Santhosha 2019의 0.62 V는 액체셀 값이고, 같은 편의 대칭셀에는 기준극이 없다. Yanev 2024의 박 음극 고전위는 이완 곡선이 없어 평형 전위 이동인지 정하지 못한다. 권장된 49 at% 박 음극도 전극 분해로 검증되지 않았다. [근거: Santhosha et al. 2019 (`santhosha2019_indium-lithium-electrode-phase-formation-redox-potential`); Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`)]
-- 접촉 손실을 계면 화학이나 활물질 손실과 가르는 관측은 아직 없다. 검토 측은 Wang 2018과 Schlenker 2020의 신호가 두 원인을 함께 반영한다고 본다. 또 Li Q. 2025의 CSP처럼 CE 하나로 압력 최적을 잡으면 여러 몫이 한 비로 합쳐진다고 본다. [근거: Wang M. et al. 2018 (`wang2018_li-metal-se-interface-resistance-adhesion`); Schlenker et al. 2020 (`schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode`); Li Q. et al. 2025 (`li2025_stack-pressure-critical-importance-perspective`); Shao Y.-q. et al. 2022 (`shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb`)]
+- 접촉 손실을 계면 화학이나 활물질 손실과 숫자로 가른 관측은 아직 없다. 검토 측은 Wang 2018과 Schlenker 2020의 신호가 두 원인을 함께 반영한다고 본다. 또 Li Q. 2025의 CSP처럼 CE 하나로 압력 최적을 잡으면 여러 몫이 한 비로 합쳐진다고 본다. Krauskopf et al. 2019의 정전용량은 저항과 따로 움직이지만, 현미경으로 잰 면적의 숫자가 없어 면적을 얼마나 따라가는지 계산할 수 없다. [근거: Wang M. et al. 2018 (`wang2018_li-metal-se-interface-resistance-adhesion`); Schlenker et al. 2020 (`schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode`); Li Q. et al. 2025 (`li2025_stack-pressure-critical-importance-perspective`); Shao Y.-q. et al. 2022 (`shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb`); Krauskopf et al. 2019 (`krauskopf2019_li-mg-llzo-interface-capacitance-contact-loss`)]
 - 같은 전극에서 운전 압력만 바꾼 스윕이 이 장에 없다. Zhang et al. 2025 종설의 Table 1은 행마다 압력 한 점과 용량 한 점이다. Xu 2024 표 2의 저압 사례도 대부분 낮은 압력 한 점에서 잰 성능이다. [근거: Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`); Xu H. et al. 2024 (`xu2024_pressure-effects-countermeasures-ssb-review`); Oh et al. 2025 (`oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb`)]
 
 ### 먼저 읽을 논문
@@ -74,7 +76,7 @@ Si 계 음극 연구는 리튬이 든 합금을 섞어 접촉, 첫 효율, 팽�
 4. Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`) — 제조 압력과 운전 압력의 구분, 저압 전략, 인용 없는 요구치 문제를 한 편에서 정리한다.
 5. Schlenker et al. 2020 (`schlenker2020_li6ps5cl-li-metal-lifetime-three-electrode`) — 기준극으로 박리 쪽 계면 저항을 떼어 재고, 접촉 손실 해석이 어디서 멈추는지 보여 준다.
 
-## 이 장의 논문 (23편)
+## 이 장의 논문 (25편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -83,6 +85,7 @@ Si 계 음극 연구는 리튬이 든 합금을 섞어 접촉, 첫 효율, 팽�
 | `jung2015_sulfide-assb-bulk-type-issues-challenges-review` | Jung Y.S. et al. 2015 | Issues and Challenges for Bulk-Type All-Solid-State Rechargeable Lithium Batteries using Sulfide Solid Electrolytes | 황화물 bulk형 전고체전지의 과제를 정리한 종설이며, Li-In 0.62 V를 비롯한 수치는 모두 다른 논문에서 옮긴 값이다. |
 | `zhang2017_in-situ-pressure-electrochemical-expansion-assb` | Zhang W. et al. 2017 | (Electro)chemical expansion during cycling: monitoring the pressure changes in operating solid-state lithium batteries | 고체전지는 충전에 두 전극이 팽창해 압력이 오르고 방전에 내려가며, 무변형 음극으로 바꾸면 그 변화가 크게 준다. |
 | `wang2018_li-metal-se-interface-resistance-adhesion` | Wang M. et al. 2018 | Correlating the interface resistance and surface adhesion of the Li metal-solid electrolyte interface | Li \| LLZO 대칭셀에서 계면 저항이 낮을수록 인장 접착 강도가 높았지만, 이 상관은 접촉과 계면 화학을 가르지 못한다. |
+| `krauskopf2019_li-mg-llzo-interface-capacitance-contact-loss` | Krauskopf et al. 2019 | Diffusion Limitation of Lithium Metal and Li-Mg Alloy Anodes on LLZO Type Solid Electrolytes as a Function of Temperature and Pressure | 완전히 고갈된 뒤 남은 계면 정전용량은 Li에서 처음의 2 %, Li–Mg 합금에서 40 %였고, 원문은 이것이 현미경으로 본 접촉과 맞는다고 적었다. |
 | `masias2019_li_metal_elastic_plastic_creep_properties` | Masias et al. 2019 | Elastic, plastic, and creep mechanical properties of lithium metal | 실온 다결정 Li은 E 7.82 GPa, 항복 0.73–0.81 MPa이고, 인장 크리프 지수 6.56의 전위 상승 크리프를 보인다. |
 | `santhosha2019_indium-lithium-electrode-phase-formation-redox-potential` | Santhosha et al. 2019 | The Indium-Lithium Electrode in Solid-State Lithium-Ion Batteries: Phase Formation, Redox Potentials, and Interface Stability | In과 InLi가 공존할 때 액체셀에서 잰 전극 전위는 Li 금속 대비 0.62 V였고, 고체셀에서는 Li 과잉 조성의 분극이 커졌다. |
 | `doux2020_stack_pressure_assb` | Doux et al. 2020 | Stack Pressure Considerations for Room‐Temperature All‐Solid‐State Lithium Metal Batteries | LPSCl 펠릿에 남은 공극으로 Li가 creep해 단락이 생기므로, 작동 적층압은 5 MPa가 최적이다. |
@@ -100,4 +103,5 @@ Si 계 음극 연구는 리튬이 든 합금을 섞어 접촉, 첫 효율, 팽�
 | `oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb` | Oh et al. 2025 | All-Solid-State Batteries with Extremely Low N/P Ratio Operating at Low Stack Pressure | SiGr 음극 밑 Mg 막이 과충전 Li를 SiGr 아래로 모아, 3 MPa 완전지가 단락 없이 75 사이클을 돈다. |
 | `zhang2025_low-pressure-assb-challenges-strategies-review` | Zhang et al. 2025 | Challenges and Strategies of Low-Pressure All-Solid-State Batteries | 제조 압력과 운전 압력을 가르고 저압 전략을 모았으나, 압력과 접촉, 용량 감쇠의 정량 관계는 담지 않은 종설이다. |
 | `zhang2025_pressure-free-si-li21si5-double-layer-anode-assb` | Zhang Z. et al. 2025 | Silicon-based all-solid-state batteries operating free from external pressure | 냉간압착 소결한 Li₂₁Si₅/Si–Li₂₁Si₅ 이중층 음극으로 외압 없이 1000 사이클을 돌렸으나, 압력 대조군과 셀의 기계 경계조건은 없다. |
+| `miyahara2026_hard-carbon-particle-size-interfacial-capacitance-assb` | Miyahara et al. 2026 | The effects of carbonization temperature and particle size on the structure of hard carbon anodes for sulfide-based all-solid-state lithium-ion batteries | 하드 카본 입자를 15 µm에서 330 nm로 줄여도 전고체 대칭 셀의 정전용량은 약 10배만 늘었고, 원문은 작은 입자 쪽의 접촉이 나쁜 탓으로 읽었다. |
 | `zheng2026_assb-grid-realistic-appraisal` | Zheng et al. 2026 | All-solid-state batteries for the grid: A realistic appraisal of challenges and opportunities | 낮은 압력에서 계면 접촉을 오래 유지하도록 재료와 운전 방식을 정하는 것이 그리드용 전고체전지의 비용 절감 전략이다. |

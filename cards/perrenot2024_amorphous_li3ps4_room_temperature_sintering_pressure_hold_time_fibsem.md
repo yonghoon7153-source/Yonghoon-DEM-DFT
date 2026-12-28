@@ -1,4 +1,4 @@
-# Room‐Temperature Sintering of Amorphous Thiophosphate Solid Electrolyte (Li₃PS₄ ): Coupling Morphological Evolution to Electrochemical Properties
+# Room‐Temperature Sintering of Amorphous Thiophosphate Solid Electrolyte (Li₃PS₄): Coupling Morphological Evolution to Electrochemical Properties
 
 *압력은 기공을 줄이지만 유지 시간의 효과는 갈린다*
 

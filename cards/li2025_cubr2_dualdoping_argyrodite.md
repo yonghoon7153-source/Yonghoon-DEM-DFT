@@ -69,7 +69,7 @@ DFT의 code, functional, k-point, supercell, 무질서 처리는 본문에 없�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 상온 이온전도도 | 10.3 mS/cm |  | L38 |
+| 상온 이온전도도 | 10.3 mS/cm | LPSC-CB, x=0.1, EIS | L38 |
 | 활성화 에너지 | 0.239 eV | LPSC-CB, Arrhenius 기울기 | L39 |
 | 전자전도도 | 3.35×10⁻⁹ S/cm | LPSC-CB, DC polarization | L40 |
 | 임계 전류밀도 | 1.9 mA/cm² | Li/LPSC-CB/Li 대칭 셀 | L42 |

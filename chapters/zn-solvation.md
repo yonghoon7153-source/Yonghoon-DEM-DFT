@@ -6,7 +6,7 @@ Zn 배터리 · 장 `zn-solvation` · 논문 13편 · 읽기 카드 13편
 
 ## 장 서문 — Zn²⁺ 탈용매화 값은 물의 기준과 끝 상태에 달려 있다
 
-*읽기 카드 13편을 엮어 쓴 글 · 항목 29개 중 29개 검증 통과 · 2026-12-24*
+*읽기 카드 13편을 엮어 쓴 글 · 항목 29개 중 29개 검증 통과 · 2026-12-25*
 
 Zn²⁺의 수화 껍질에서 COO⁻나 SO₃⁻ 같은 작용기가 물을 밀어내는지, 그 비용을 어떻게 계산하고 비교할지가 이 장의 질문이다. 물 여섯이 팔면체로 둘러싼 껍질은 분극 역장, 양자화학 덩어리 계산, 신경망 퍼텐셜 MD가 모두 재현했다. [근거: Wu et al. 2010 (`wu2010_amoeba_polarizable_force_field_md_zn_water`); Riccardi et al. 2013 (`riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg`); Cao et al. 2025 (`cao2025_zncl2_neural_network_potential_md_solvation`)]
 

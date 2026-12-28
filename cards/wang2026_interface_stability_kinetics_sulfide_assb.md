@@ -72,7 +72,7 @@ a-Li_xSi/Li₆PS₅Cl 계면 구역의 Li 이동 장벽은 양쪽 벌크보다 �
 | 인산염·황화물 양극/황화물 SE 화학 반응에너지 | 0.00 ~ −261 meV/atom | pseudo-binary, SE 일곱 종 | L205 |
 | 산화물 양극/황화물 SE 화학 반응에너지 | −175 ~ −963 meV/atom | pseudo-binary, SE 일곱 종 | L206 |
 | 산화물 중간층·코팅/황화물 SE 반응에너지 | 0 ~ −677 meV/atom | 이원·Li 다성분 산화물 | L207 |
-| Li₆PS₅Cl 벌크 활성화에너지 | 0.30 eV |  | L551 |
+| Li₆PS₅Cl 벌크 활성화에너지 | 0.30 eV | AIMD | L551 |
 | a-Li_xSi/Li₆PS₅Cl 계면 활성화에너지 | 0.10 – 0.30 eV | 계면 모델 열두 개 | L591 |
 | Li₆PS₅Cl Li-rich (001) 표면 활성화에너지 | 0.23 eV | slab-1, AIMD | L563 |
 

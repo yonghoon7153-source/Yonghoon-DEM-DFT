@@ -6,7 +6,7 @@
 
 ## 장 서문 — 전도도와 전위창은 잰 층을 밝혀야 견줄 수 있다
 
-*읽기 카드 23편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 23편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-25*
 
 할라이드, 가넷 산화물, LGPS 계, 안티페로브스카이트, Na 계 전해질에서 무엇이 이온 전도를 정하는지, 그리고 전해질이 어느 전극 앞에서 무너지는지가 질문이다. [근거: Kamaya et al. 2011 (`kamaya2011_lgps_lithium_superionic_conductor`); Ong et al. 2013 (`ong2013_lgps_family_substitution`); Schlem et al. 2020 (`schlem2020_li3mcl6_cation_site_disorder`); Anderson et al. 2024 (`anderson2024_llzo_comprehensive_dopant_screening`); Lin Li, …, Siwu Li*, Chuang Yu* 2026 (`li2026_na_sulfide_halide_interface_review`); Ziemke et al. 2026 (`ziemke2026_li3ocl_substitutional_defects`)]
 
@@ -84,7 +84,7 @@ AIMD 외삽 σ와 실측 σ 사이의 큰 차이가 여러 계열에서 되풀�
 | `peng2023_ebeam_charging_li_growth` | Peng et al. 2023 | Unraveling Li growth kinetics in solid electrolytes due to electron beam charging | 원문은 전자빔을 받은 가닛 표면이 국소적으로 양전하를 띠면서 모체 격자를 유지한 채 Li를 내놓는다고 해석했다. |
 | `anderson2024_llzo_comprehensive_dopant_screening` | Anderson et al. 2024 | Comprehensive Dopant Screening in Li₇La₃Zr₂O₁₂ Garnet Solid Electrolyte | 가넷 전해질에서 Ga와 Fe는 이온전도도를 가장 크게 높였지만, 리튬 대칭셀에서는 Ba와 Ti가 더 높은 전류밀도를 견뎠다. |
 | `hong2025_assb_extreme_cold` | Hong et al. 2025 | All-solid-state batteries designed for operation under extreme cold conditions | 양극 쪽에 비정질 전해질을, 음극 쪽에 황화물 전해질을 댄 펠릿 셀은 −60 °C 챔버에서 낮은 전류로 200 h 넘게 충방전했다. |
-| `kim2025_li3ycl6_new_crystal_structure` | Kim et al. 2025 | New crystal structure of Li₃YCl₆ : structural relationship and ionic conductivity for solid‐state electrolytes | Li₃YCl₆ 조성을 고정하고 다섯 골격을 AIMD로 비교하니 ccp가 최하위였고, CSP로 찾은 C2 골격이 2D 확산으로 가장 높은 σ를 냈다. |
+| `kim2025_li3ycl6_new_crystal_structure` | Kim et al. 2025 | New crystal structure of Li₃YCl₆: structural relationship and ionic conductivity for solid‐state electrolytes | Li₃YCl₆ 조성을 고정하고 다섯 골격을 AIMD로 비교하니 ccp가 최하위였고, CSP로 찾은 C2 골격이 2D 확산으로 가장 높은 σ를 냈다. |
 | `ahmed2026_co_substituted_llzto_sintering_atmosphere` | Ahmed et al. 2026 | The Impact of Cobalt Substitution on the Electrochemical Properties of Cubic Li 6.6 La₃Zr 1.6 Ta 0.4 O₁₂ Solid Electrolyte for All‐Solid‐State Li‐Ion Batteries | Ar 소결은 Co를 LLZTO 입자 안에 녹여 이온전도를 떨어뜨리고, 공기 소결은 Co를 LiCoO₂로 석출시켜 전자전도를 올린다. |
 | `gao2026_sib_electrolyte_ai_review` | Gao et al. 2026 | Accelerating Electrolyte Discovery for Sodium-Ion Battery Through Property-Based Frameworks and Artificial Intelligence | Na-ion 전해질을 물성 다섯 축으로 재배치하고 ML을 핵심 동력으로 놓은 로드맵 리뷰이며, 계산 내용은 모두 인용 연구에서 왔다. |
 | `lamb2026_strain_glass_bragg_xpcs_na3ps4_domain_walls` | Lamb, D'Anna … Meng, Shpyrko 2026 | Strain-Glass Dynamics in the Superionic Conductor Na₃PS₄ | Bragg XPCS로 본 볼밀 입방정 Na₃PS₄ 입자의 변이 무늬는 응력에 밀려 움직이다가 열처리 뒤 거의 멈춘다. |

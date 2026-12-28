@@ -69,11 +69,11 @@ IGC는 일반 기체크로마토그래피와 역할이 반대다. 시험할 고�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 석영 γ_S^D (Schultz / Dorris–Gray) | 52.76 (Schultz) / 52.61 (Dorris–Gray) mJ/m² |  | L5 |
-| 탈크 γ_S^D (Schultz / Dorris–Gray) | 59.16 / 59.88 |  | L24 |
+| 석영 γ_S^D (Schultz / Dorris–Gray) | 52.76 (Schultz) / 52.61 (Dorris–Gray) mJ/m² | 석영 53–75 µm, 5 % 덮임, 30 °C | L5 |
+| 탈크 γ_S^D (Schultz / Dorris–Gray) | 59.16 / 59.88 | 탈크 53–75 µm, 5 % 덮임 | L24 |
 | D-만니톨 γ_S^D (Schultz / Dorris–Gray) | 32.79 / 33.53 mJ/m² | D-만니톨, 5 % 덮임 | L24 |
 | 석영 ΔG^SP, 에틸 아세테이트 | 13.96 kJ/mol | 석영, Schultz법 | L24 |
-| 석영 Gutmann 산 상수 K_A | 0.2119 |  | L24 |
+| 석영 Gutmann 산 상수 K_A | 0.2119 | 석영 53–75 µm, Gutmann 도표 | L24 |
 | 석영 Gutmann 염기 상수 K_B | 0.2874 | 석영, 양쪽성 판정 | L24 |
 
 ### 읽을 때 조심할 것

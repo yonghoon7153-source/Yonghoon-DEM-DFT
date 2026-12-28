@@ -74,7 +74,7 @@ FEM은 COMSOL DFN 모형을 Blender로 쌓은 50 µm 3D 입자 영역에서 풀�
 | 반쪽 셀 ICE (ThA) | 86.7 % | SBR 프라이머 Cu, 0.1 C | L113 |
 | 반쪽 셀 ICE (PrL-ThA) | 100.2 % | Li/Cu 밑층, 0.1 C | L113 |
 | 첫 사이클 비가역 손실 (ThA) | 68.9 mAh g⁻¹ | 반쪽 셀, 전해질과 PTFE 분해 | L113 |
-| NCM811 전셀 ICE (PrL-ThA) | 93.3 % |  | L137 |
+| NCM811 전셀 ICE (PrL-ThA) | 93.3 % | N/P 1.1, 2.8–4.25 V | L137 |
 | Li 밑층 공급량 | 1.34 mAh cm⁻² | Li 6.5 µm, Note S1 | L160 |
 | 전극 수준 에너지 밀도 | 476.7 Wh kg⁻¹ | PrL-ThA‖NCM811 첫 사이클 | L140 |
 

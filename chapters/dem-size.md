@@ -4,86 +4,86 @@
 
 > 전해질 입자 크기와 분포가 충진, 접촉, 전도도에 주는 영향.
 
-## 장 서문 — 작은 SE는 양극 공극을 줄이지만 밀링은 SE의 σ를 깎는다
+## 장 서문 — 작은 SE는 대체로 양극 성능을 높이지만 밀링하면 전도도를 잃는다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
 
-SE를 활물질보다 작게 하면 복합양극의 공극이 줄고 용량이 오른다는 방향은 단면 관찰, 셀 실험, DEM에서 거듭 나왔다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
+고체전해질(SE)의 입자 크기와 분포를 바꾸면 충진, 접촉, 이온 전도가 어떻게 달라지는지가 여기 모인 논문들의 질문이다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Lei et al. 2026 (`lei2026_se_particle_size_effects_review`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-그러나 입도를 줄이는 밀링은 SE 자체의 펠릿 σ도 떨어뜨려, 그런 실험에서는 입도 효과와 밀링 손상이 섞여 있다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
+무게비를 고정한 복합양극에서는 작은 SE가 공극을 줄이고 첫 방전 용량을 높인다는 답이 세 편에서 겹친다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`)]
 
-입도 분포의 폭은 논문에 따라 득으로도 실로도 읽혀 아직 답이 없다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
+그러나 밀링으로 SE를 줄이면 펠릿 전도도와 분포 폭도 함께 바뀌어, 검토 측은 크기만의 효과를 아직 떼어 내지 못했다고 본다. [근거: Nakamura et al. 2023 (`nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-### 크기비와 배위수
+### 작은 SE가 양극을 돕나
 
-크기가 다른 강체 구를 섞을 때 충진 밀도는 재료보다 크기비가 정한다. McGeary 1961에서 이성분 최대밀도는 직경비 7 근처에서 꺾이고, 그 위에서는 86.0 %로 평탄했다. 꺾이는 위치는 조대 구 셋이 만드는 삼각형 공극의 지름 0.154·d_c로 설명된다. 성분을 넷까지 늘리면 밀도는 95.1 ± 0.3 %에 이른다. 검토 측은 소성변형이 없는 금속 shot의 결과라서 전극 소재에는 크기비와 조성의 추세만 옮길 수 있다고 본다. [근거: McGEARY 1961 (`mcgeary1961_bimodal_sphere_packing`)]
+같은 무게비로 섞은 복합양극에서는 SE가 작을수록 공극이 적었다. Schlautmann et al. 2023의 공극률은 가장 작은 SE에서 14.1 %, 가장 큰 SE에서 24.3 %였다. Jeong et al. 2024가 micro-CT로 센 기공은 작은 SE 쪽이 11 vol %, 큰 SE 쪽이 16 vol %였다. Lin et al. 2025도 방향이 같지만, 검토 측은 두 기공값이 반복 없이 펠릿 두께만 달라 나온 값이라고 짚는다. 첫 방전 용량도 세 편 모두 작은 SE 쪽이 높았다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`)]
 
-전체 평균 배위수 하나로는 크기가 다른 이웃이 몇 개씩 닿는지 알 수 없다. Pinson et al. 1998은 같은 방법으로 부은 강철구 층에서 전체 평균 배위수가 조성에 둔감하다고 보고했다. 그러나 지름비 1:4에서 두 크기가 같은 고체 부피를 차지한 층을 검토 측이 그림에서 읽으면 이웃 수는 큰 구당 약 43개, 작은 구당 약 5.8개다. 같은 층의 전체 평균 6.428은 수가 더 많은 작은 구 쪽에 가중치가 실린 값이다. 그래서 우리 혼합지표에서 입자 수 분율을 접촉 기회의 분율로 쓰면 이웃이 많은 큰 구의 몫을 작게 잡는다. [근거: 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. 1998 (`pinson1998_coordination_number_binary_sphere_mixtures`)]
+작은 SE의 이점이 드러나는 전류와 압력은 논문마다 다르다. 유리 SE와 NCM111을 쓴 Sakuda et al. 2016에서는 저율 용량이 갈리지 않았고 고율에서만 작은 SE가 앞섰다. Li₆PS₅Cl과 NCM811을 쓴 Schlautmann et al. 2023에서는 저율 첫 방전부터 용량이 갈렸다. Zhou et al. 2025에서는 작동압 30 MPa에서 작던 유지율 격차가 2 MPa에서 벌어졌다. 이때 용량 유지율은 미세한 SE 쪽이 85.6 %, 거친 쪽이 63.3 %였다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
 
-### 작은 SE가 앞서는 곳
+### 펠릿 전도도와 입도
 
-복합양극에서는 SE를 활물질보다 작게 하라는 방향이 단면 관찰과 DEM에서 함께 나온다. Sakuda et al. 2016은 SE d50을 NCM보다 작은 3.8 µm로 줄이자 NCM이 SE 기지에 고르게 흩어지고 균열이 줄었다고 적었다. Shi et al. 2019의 DEM에서는 로딩이 높을수록 완전 이용에 필요한 크기비 λ = D̄_CAM/D̄_SE가 커져, 75 wt%에서 98 % 이용률에는 λ_min=2.1이 필요했다. Zhou et al. 2025의 DEM에서도 LPSC와 닿은 CAM의 비율은 모든 overlap 기준에서 미세 LPSC 쪽이 높았다. 두 DEM의 이용률은 이온 경로의 연결이나 LPSC와의 접촉만 센 값이다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
+순수 SE 펠릿의 전도도가 입도를 따르는지는 논문마다 답이 다르다. 체로 나눈 Li₆PS₅Cl을 쓴 Yadav et al. 2021과 누르는 중에 잰 Faka et al. 2026에서는 큰 입자가 더 치밀했고 전도도도 높았다. t-Li₇SiPS₈을 쓴 Schneider et al. 2023에서는 더 치밀한 작은 분율의 최대 σ가 4.1 mS/cm로 큰 분율의 5.7 mS/cm보다 낮았다. 다만 압력을 빼 0.01 GPa에 이르면 두 분율의 순서가 뒤집혔다. Schlautmann et al. 2023은 Faka et al. 2026과 D50 구성이 같은 Li₆PS₅Cl을 성형한 뒤에 쟀고, 입도에 따른 차이가 없다고 보았다. [근거: Yadav et al. 2021 (`yadav2021_lpscl_sieved_psd_impedance_tortuosity`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`)]
 
-실측한 공극, 리튬화, 용량도 탄소 유무와 작동압이 다른 조건에서 작은 SE 쪽을 가리켰다. Schlautmann et al. 2023의 무탄소 복합체에서 공극률은 가장 작은 SE에서 14.1 %, 가장 큰 SE에서 24.3 %였다. Jeong et al. 2024의 operando EDXRD에서는 큰 SE 쪽의 두께 방향 리튬화가 더 고르지 않았다. Lin et al. 2025의 밀링 Li₆PS₅Cl은 펠릿 σ가 낮았는데도 복합양극의 용량과 수명을 올렸다. Zhou et al. 2025는 작동압을 30 MPa에서 2 MPa로 낮추면 미세 LPSC의 수명 이점이 커진다고 보고했다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
+습식 밀링으로 SE를 줄인 네 편에서는 펠릿 전도도가 함께 떨어졌다. König et al. 2023의 SE는 4.43에서 1.09 mS/cm로 낮아졌다. Lin et al. 2025와 Yano et al. 2026의 Li₆PS₅Cl, Nakamura et al. 2023의 Li₃PS₄도 방향이 같다. Ohsaki et al. 2021은 합성한 Li₃PS₄를 분쇄하지 않고 원료 Li₂S를 먼저 줄여 입자를 93 ± 34 nm까지 작게 했다. 이 분말의 이온전도도는 10⁻⁴ S/cm 대에 머물렀지만, 측정 온도와 펠릿 밀도가 원문에 없다. [근거: Ohsaki et al. 2021 (`ohsaki2021_liquid_phase_shaking_li3ps4_size_control_fine_li2s`); König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Nakamura et al. 2023 (`nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-### 펠릿 σ와 밀링 손상
+### 이온 경로를 정하는 것
 
-순수 SE 펠릿에서 입도가 σ를 어떻게 바꾸는지는 논문마다 답이 갈린다. Ghanshyam et al. 2021과 Faka et al. 2026은 입경만 다른 같은 원료의 Li₆PS₅Cl에서 큰 입경 쪽이 더 치밀하고 σ도 높다고 보고했다. Li₆PS₅Cl과 구조가 다른 t-Li₇SiPS₈에서는 더 치밀한 작은 분율의 최대 σ가 4.1 mS/cm로 큰 분율의 5.7 mS/cm보다 낮아, Schneider et al. 2023은 상대밀도를 σ의 약한 descriptor로 보았다. 반면 Schlautmann et al. 2023은 네 입도의 순수 Li₆PS₅Cl 펠릿 전도도 차이를 측정과 시료의 불확도 안으로 보았다. Schlautmann et al. 2023과 Faka et al. 2026은 중앙 입경이 같은 네 분말을 썼지만, Faka et al. 2026은 0.1에서 1.5 GPa까지 누르는 셀 안에서 임피던스를 쟀다. [근거: Ghanshyam et al. 2021 (`yadav2021_lpscl_sieved_psd_impedance_tortuosity`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`)]
+SE를 작게 할 때 양극의 유효 이온 전도도가 오르는지는 펠릿 전도도가 유지됐는지에 따라 갈렸다. 작은 SE의 펠릿 전도도가 그대로였던 Schlautmann et al. 2023에서는 0.165에서 0.254 mS cm⁻¹로 올랐다. 습식 밀링한 SE를 쓴 König et al. 2023에서는 SE가 가장 적은 조성의 값이 거의 그대로라고 검토 측이 계산했다. 작은 쪽 펠릿의 전도도가 낮았던 Yadav et al. 2021과 Yano et al. 2026에서는 양극의 값도 작은 쪽이 낮았다. 검토 측은 Yadav et al. 2021에서 큰 SE가 얻은 이득의 대부분이 펠릿 전도도 차이에서 넘어온 것이라고 본다. [근거: Yadav et al. 2021 (`yadav2021_lpscl_sieved_psd_impedance_tortuosity`); König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-밀링으로 SE를 작게 하면 펠릿 σ도 떨어지고, 복합체의 수송 지표는 그 기준 σ의 변화를 함께 담는다. König et al. 2023의 습식 밀링은 SE가 적은 조성에서 복합 양극의 τ_eff를 35.4에서 8.0으로 낮췄지만, 순수 SE 펠릿 σ도 4.43에서 1.09 mS/cm로 낮췄다. 검토 측은 τ_eff가 SE마다 자기 펠릿 σ로 나눈 상대값이어서 그 하락의 대부분이 기준 σ의 하락에서 온다고 본다. Lin et al. 2025와 Yano et al. 2026의 습식 볼밀도 Li₆PS₅Cl 펠릿 σ를 떨어뜨렸다. 큰 체 등급이 이긴 Ghanshyam et al. 2021의 복합체 σ 이득도 검토 측은 대부분 펠릿 σ 차가 넘어온 것으로 본다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`); Ghanshyam et al. 2021 (`yadav2021_lpscl_sieved_psd_impedance_tortuosity`)]
+입도를 바꿀 때 경로의 연결, 굴곡, 입자 수가 함께 움직이지는 않는다. SE 경로로 이어진 활물질(CAM)만 세는 Shi et al. 2019의 이산요소법(DEM) 계산에서는 로딩이 높을수록 완전 이용에 필요한 CAM 대 SE 크기비가 커졌다. Zhou et al. 2025의 FIB-SEM 재구성에서는 SE를 잘게 하자 SE 상의 굴곡도(tortuosity)가 1.84에서 1.21로 낮아졌다. 반면 Yano et al. 2026의 DEM에서는 볼밀 분말이 늘어도 기하 굴곡도가 거의 평평했고, 경로당 입자 수만 평균 20.5에서 26.3으로 늘었다. 산화물 SE와 흑연을 다룬 Park et al. 2020의 가상 전극에서는 원기둥형 SE가 접촉면적을 잃고도 경로를 이어 율특성이 가장 좋았다. [근거: Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Park et al. 2020 (`park2020_dimension_controlled_se_percolation_contact_area`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-### 분포 폭은 득인가 실인가
+### 넓은 분포의 득실
 
-복합양극의 이온 경로에 넓은 분포가 나은지 좁은 분포가 나은지는 두 논문이 반대로 읽었다. König et al. 2023은 크기와 함께 분포도 좁아진 습식 밀링 SE가 복합 양극 안에서 더 고르게 퍼져 이온 수송의 협착을 줄였을 것이라고 적었다. Yano et al. 2026은 좁은 PSD의 볼밀 분말이 늘수록 τ_eff가 2.15에서 6.72로 오르자, 넓은 PSD의 큰 입자가 입계 수를 줄이는 fast-track이 된다고 결론지었다. 같은 조성의 DEM에서 기하 τ는 1.14–1.17로 거의 평평했고, 늘어난 것은 경로당 입자 수였다. 검토 측은 볼밀 분율 하나를 바꿀 때 중앙 입경, 밀링 손상, 응집, 상대밀도가 함께 움직여 이를 PSD 폭 단독 효과로 읽을 수 없다고 본다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
+크기가 섞인 입자는 더 치밀하게 쌓이지만 공극과 응력은 고르지 않게 남는다. McGeary 1961은 진동으로 채운 금속 구에서 직경비가 7을 넘어야 미세 구가 조대 구의 간극을 채운다고 보였다. Cho et al. 2026에서도 같은 압력으로 누른 SE 펠릿 가운데 분포가 넓은 쪽의 평균 기공이 1.73 ± 0.32 %로 좁은 쪽의 6.19 ± 0.46 %보다 낮았다. 그러나 넓은 쪽은 공극이 덩어리로 뭉쳤고, 이 분말로 만든 분리막은 전셀에서 깨졌다. Faka et al. 2026의 DEM은 압축 뒤 격자 변형의 원인을 작은 크기가 아닌 크기 불균일로 돌렸다. [근거: McGeary 1961 (`mcgeary1961_bimodal_sphere_packing`); Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`)]
 
-분리막과 압밀에서는 넓은 분포가 공극이나 응력의 불균일을 남긴다는 보고가 나왔다. Cho et al. 2026의 넓은 PSD 펠릿은 440 MPa에서 가장 치밀했지만, FIB-SEM으로 본 국소 공극은 덩어리로 뭉쳤다. 그 분리막을 쓴 Sn 음극 전셀의 용량 유지율은 63.1 %로, 좁은 PSD 분리막의 94.6 %보다 낮았다. Faka et al. 2026의 DEM은 압밀 중 격자 변형의 원인을 작은 크기가 아니라 크기 불균일로 돌렸다. 검토 측은 Cho et al. 2026의 비교도 중앙 입경, PSD 폭, 기공이 함께 바뀌어 차이를 PSD 폭 하나로 돌릴 수 없다고 본다. [근거: Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`)]
+좁은 분포가 이온 수송에 이로운지는 두 논문의 결과가 반대다. König et al. 2023에서는 습식 밀링으로 분포가 좁아지자 임피던스로 낸 굴곡도 τ_eff가 35.4에서 8.0으로 내려갔다. Yano et al. 2026에서는 분포가 좁은 볼밀 분말이 늘수록 τ_eff가 2.15에서 6.72로 올랐다. 두 값은 정의가 달라, Yano et al. 2026의 식은 König et al. 2023과 같은 꼴에 제곱근을 씌운 것이다. 검토 측은 두 결과 모두에 밀링한 SE의 펠릿 전도도 하락이 섞여 있다고 본다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-### 계산과 실험의 간극
+### 모델과 평균이 놓치는 것
 
-SE 입도를 다룬 DEM이 실험 밀도를 재현하는지는 아직 확인되지 않았다. Shi et al. 2019와 Faka et al. 2026은 LIGGGHTS에서 SE 탄성률 18.5 GPa을 연화 없이 썼고, 검토 측은 두 논문 모두 DEM 밀도나 porosity를 보고하지 않았다고 짚는다. Yano et al. 2026은 영률 21 GPa을 연화 없이 쓴 DEM에서 상대밀도가 실험과 같은 방향으로 줄었지만 변화 폭은 훨씬 작다고 적었다. Schneider et al. 2023의 DEM은 실험 펠릿 두께를 받아 구 배열을 만들었으므로, 검토 측은 그 일치를 압밀 예측이 아니라 기하의 검증으로 본다. 우리 DEM은 E_eff를 1.35 GPa로 연화해 써서, 같은 LIGGGHTS라도 입력 철학이 반대인 대조가 된다. [근거: Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`)]
+입자 사이 저항을 넣지 않은 계산은 실측과 어긋나는 곳이 있다. Schlautmann et al. 2023의 GeoDict 계산은 SE가 작을수록 전자 전도가 높다고 예측했지만 실측은 거의 평평했다. Schneider et al. 2023이 DEM 배열로 계산한 σ는 저압에서 실험보다 높았고, 원문은 완전 구 가정을 까닭으로 들었다. Yano et al. 2026은 경로의 입자 수에 비례하는 항을 더했지만, 볼밀 분말이 가장 많은 조성에서 2.54에 그쳐 실험 τ_eff인 6.72에 못 미쳤다. 전자 전도를 높게 낸 Schlautmann et al. 2023의 결과는 접촉 항이 없는 우리 복셀 계산이 상한이라는 예측과 부호가 맞는다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
-접촉 저항을 넣지 않은 복셀 계산은 전도의 상한 쪽을 낸다고 검토 측은 본다. Schlautmann et al. 2023의 GeoDict는 작은 SE일수록 전자 전도도가 높다고 예측했지만, 실측 σ_el,eff는 0.301에서 0.406 mS cm⁻¹ 사이로 거의 평평했다. Schneider et al. 2023의 FV도 입계 저항이 없는 균질상이었고, 저압 영역에서 σ 추세를 실험보다 높게 냈다. Park et al. 2020의 가상 전극도 접촉을 겹친 복셀의 융합으로 처리해 계면 저항 항이 없다. 우리 복셀 FV도 접촉 항이 없는 같은 가지에 있어, 두 실험 대조는 그 가지가 상한이라는 우리 예측과 부호가 맞는다. [근거: Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Park et al. 2020 (`park2020_dimension_controlled_se_percolation_contact_area`)]
+전체 평균은 크기별로 갈린 접촉과 응력을 가린다. Pinson et al. 1998의 강철구 층에서는 전체 평균 배위수가 6.29 부근에 머무는 동안 큰 구 하나에 닿는 작은 구가 수십 개까지 늘었다. 간극 등급 흙을 다룬 Sufian et al. 2021의 DEM에서는 가는 입자가 지는 응력 몫이 크기비, 밀도, 전단에 따라 달라졌고, 하나로 정해진 문턱 분율은 없었다. 검토 측은 이 평균 배위수를 가압 뒤의 목표값으로 쓸 수 없고, 응력 몫의 크기도 다른 계로 옮기지 않는다고 본다. 우리 혼합지표에서도 입자 수 분율을 접촉 기회의 분율로 쓰면 이웃이 많은 큰 구의 몫을 작게 잡는다. [근거: 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. 1998 (`pinson1998_coordination_number_binary_sphere_mixtures`); Sufian et al. 2021 (`sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 강체 구 이성분 최대밀도 (직경비 7 이상) | 86.0 % | McGEARY 1961 (`mcgeary1961_bimodal_sphere_packing`) |
-| DEM 98 % 이용 최소 λ (NMC 75 wt%) | λ_min=2.1 | Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`) |
-| NCM811 복합체 이온 σ (SE 4 µm) | 0.254 mS cm⁻¹ | Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`) |
-| Li₆PS₅Cl 펠릿 σ (50–150 µm 등급) | 1.46 × 10⁻³ S·cm⁻¹ | Ghanshyam et al. 2021 (`yadav2021_lpscl_sieved_psd_impedance_tortuosity`) |
-| 습식 밀링 Li₆PS₅Cl 펠릿 σ (25 °C) | 1.51 mS cm⁻¹ | Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`) |
-| LWM SE 양극 τ_eff (ε_SE 0.237) | 8.0 | König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`) |
-| 미세 LPSC 2 MPa 100 사이클 유지율 | 85.6 % | Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`) |
-| 넓은 PSD 분리막 펠릿 기공 (440 MPa) | 1.73 ± 0.32 % | Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`) |
+| 강체 구 이성분 최대밀도, 직경비 7 이상 | 86.0 % | McGeary 1961 (`mcgeary1961_bimodal_sphere_packing`) |
+| 98 % 이용률 최소 크기비, CAM 75 wt% | λ_min=2.1 | Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`) |
+| 무탄소 NCM811 양극 σ_ion, SE 4 µm | 0.254 mS cm⁻¹ | Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`) |
+| NCM811 양극 무하중 기공, 작은 대 큰 SE | 11 vs 16 vol % | Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`) |
+| 습식 밀링 Li₆PS₅Cl 펠릿 σ, 25 °C | 1.51 mS cm⁻¹ | Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`) |
+| 미세 SE 양극 100 사이클 유지율, 2 MPa | 85.6 % | Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`) |
+| 넓은 분포 SE 펠릿 기공, 440 MPa | 1.73 ± 0.32 % | Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`) |
+| 40 µm Li₆PS₅Cl 상대밀도 100 % 압력 | 1 GPa | Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`) |
 
 ### 아직 열린 문제
 
-- 밀링으로 SE를 작게 만든 실험에서는 입도 효과와 밀링 손상이 아직 갈라지지 않았다. 검토 측은 Lin et al. 2025에 같은 크기의 손상 없는 대조군이 없다고 짚는다. Lei et al. 2026은 밀링한 SE의 σ 하락이 입도 감소와 부분 비정질화만으로 설명되지 않는다고 정리했다. 분쇄 없이 입도를 줄인 Ohsaki et al. 2021의 93 nm LPS는 재료가 Li₃PS₄이고 σ의 측정 조건이 빠져 있다. [근거: Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`); Lei et al. 2026 (`lei2026_se_particle_size_effects_review`); Ohsaki et al. 2021 (`ohsaki2021_liquid_phase_shaking_li3ps4_size_control_fine_li2s`)]
-- 이온 수송과 분리막 신뢰성 모두에서 분포 폭의 효과는 아직 다른 변수와 섞여 있다. Yano et al. 2026과 Cho et al. 2026의 비교에서는 중앙 입경이 분포 폭과 함께 바뀌었다. Cho et al. 2026이 같은 중앙 입경으로 만든 3D 구조 비교는 그 입력을 검토 측이 확인되지 않은 것으로 둔다. 우리 단분산 대리 입도도 같은 D50에서 거친 꼬리가 만드는 직렬 접촉 수 감소를 담지 못한다. [근거: Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`); Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`)]
-- SE를 활물질보다 얼마나 작게 해야 하는지의 문턱은 정해지지 않았다. Sakuda et al. 2016의 네 조합은 d50 비가 0.72와 1.70 사이에 점이 없어, 검토 측은 규칙이 말하는 문턱이 실제로 어디인지 정할 수 없다고 본다. Shi et al. 2019의 모델에서는 필요한 λ가 로딩과 함께 커지고, 85 wt%에서는 λ를 키워도 θ가 ≈20 %에 그쳤다. 이 모델을 받친 셀 실험도 저율 한 전류와 조건당 셀 하나에 기댄다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`)]
-- 활물질을 덮는 접촉과 이어진 이온 경로 가운데 무엇이 성능을 정하는지는 아직 갈리지 않았다. Zhou et al. 2025는 DEM에서 LPSC와 닿은 CAM 비율이 실험의 첫 사이클 용량 우위와 상관한다고 적었다. Park et al. 2020의 흑연 음극 가상 전극에서 원기둥형 LLZO-Ta는 접촉면적이 250 nm 구형의 약 1/3로 줄어도 유효 이온전도도가 훨씬 커서 율특성이 가장 좋았다. 검토 측은 이 결론을 계면 저항이 없는 모형 안의 민감도로 본다. [근거: Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`); Park et al. 2020 (`park2020_dimension_controlled_se_percolation_contact_area`)]
+- SE 분포 폭만의 효과는 아직 떼어 내지 못했다. Yano et al. 2026은 넓은 분포의 큰 입자가 경로의 입계 수를 줄인다고 해석했고, König et al. 2023은 좁은 분포가 SE를 고르게 퍼뜨렸을 것이라고 적었다. 검토 측은 Yano et al. 2026과 Cho et al. 2026에서 D50과 치밀한 정도도 함께 바뀌어 폭의 몫을 가를 수 없다고 본다. 우리 접촉망으로는 같은 D50에서 폭만 바꾼 packing을 비교하는 시험을 제안할 수 있다. [근거: König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
+- 작은 SE나 밀링한 SE의 펠릿 전도도가 낮은 까닭은 아직 가려지지 않았다. Schneider et al. 2023과 Nakamura et al. 2023은 입계 저항을, Lin et al. 2025는 표면 결함과 원자 무질서를 들었다. Lei et al. 2026은 불순물과 분해도 기여할 수 있다고 적었다. 검토 측은 Schneider et al. 2023의 EIS가 입계 반원을 따로 보지 않았다고 지적한다. [근거: Nakamura et al. 2023 (`nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Lei et al. 2026 (`lei2026_se_particle_size_effects_review`)]
+- 활물질 비율에 따라 SE 입경과 기공의 관계가 뒤집히는지는 아직 답이 없다. 우리 DEM에서는 활물질 62 wt%와 82 wt% 사이에서 방향이 뒤집힌다. 작은 SE가 기공을 줄인 Jeong et al. 2024의 70 wt% 결과는 그 구간 안의 실측 한 점이다. König et al. 2023에서는 잰 세 조성 모두 습식 밀링한 SE 쪽의 공극이 낮았다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`)]
+- DEM이 입도별 치밀화를 스스로 재현하는지는 확인되지 않았다. Schneider et al. 2023의 DEM은 펠릿 두께를 실험에서 받았고, Shi et al. 2019와 Faka et al. 2026의 DEM은 공극이나 밀도를 보고하지 않았다. Yano et al. 2026의 DEM 상대밀도는 실험과 방향이 같지만 변화 폭이 훨씬 작았다. Shi et al. 2019와 Faka et al. 2026은 SE 영률을 18.5 GPa 그대로 썼고, 우리는 1.35 GPa로 연화해 쓴다. [근거: Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Schneider et al. 2023 (`schneider2023_particle_size_pressure_transport`); Faka et al. 2026 (`faka2026_particle_size_consolidation_strain_lpscl`); Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`)]
 
 ### 먼저 읽을 논문
 
-1. Lei et al. 2026 (`lei2026_se_particle_size_effects_review`) — 작은 SE와 큰 SE가 각각 앞서는 물성을 다섯 가지로 묶어 장 전체의 절충을 먼저 보여 주며, 수치는 모두 다른 논문에서 옮긴 값이다.
-2. Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`) — 순수 SE의 전도도와 구조가 입도에 따라 변하지 않음을 먼저 보인 뒤 복합체를 견줘, 복합체의 차이를 미세구조로 돌릴 수 있게 한다.
-3. Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`) — 우리와 같은 LIGGGHTS DEM으로 CAM 이용률이 로딩과 크기비 λ에 함께 달린다는 것을 보이고 셀 실험과 견줬다.
-4. König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`) — τ_eff 하락과 기준 펠릿 σ 하락이 한 논문에 함께 실려, 복합체 τ를 기준 σ와 나눠 읽어야 하는 이유가 드러난다.
-5. Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`) — DEM 기하 τ와 경로당 입자 수를 실험 τ_eff와 맞대어, 분포 폭 쟁점을 우리 접촉망이 민감하게 반응하는 입자 수와 잇는다.
+1. Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`) — 같은 Li₆PS₅Cl의 입도만 바꿔 펠릿, 공극, 이온과 전자 전도, 용량을 함께 재서 나머지 논문을 견줄 바탕이 된다.
+2. Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`) — CAM 로딩과 크기비가 활물질 이용률을 함께 정한다는 틀을 DEM과 셀 실험으로 보인다.
+3. König et al. 2023 (`koenig2023_wet_milling_se_ion_tortuosity_composite_cathode`) — τ_eff와 펠릿 전도도가 함께 떨어진 사례여서 굴곡도와 절대 전도도를 갈라 읽는 법을 익힐 수 있다.
+4. Yano et al. 2026 (`yano2026_se_psd_width_ionic_tortuosity_dem`) — 볼밀 분말이 이온 전도를 낮춘 반대 사례이고, 경로당 입자 수가 우리 접촉망의 수송 지표와 바로 이어진다.
+5. Cho et al. 2026 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator`) — 평균 기공과 국소 공극이 반대로 나온 사례여서 평균값 하나로 펠릿을 판단할 때의 한계를 보여 준다.
 
 ## 이 장의 논문 (19편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
-| `mcgeary1961_bimodal_sphere_packing` | McGEARY 1961 | Mechanical Packing of Spherical Particles | 진동으로 채운 강체 구의 packing density는 재료보다 크기비가 정하고, 직경비가 7을 넘어야 미세 구가 조대 구의 간극을 채운다. |
+| `mcgeary1961_bimodal_sphere_packing` | McGeary 1961 | Mechanical Packing of Spherical Particles | 진동으로 채운 강체 구의 packing density는 재료보다 크기비가 정하고, 직경비가 7을 넘어야 미세 구가 조대 구의 간극을 채운다. |
 | `pinson1998_coordination_number_binary_sphere_mixtures` | 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. 1998 | Coordination number of binary mixtures of spheres | 같은 방법으로 부은 강철구 층에서 전체 평균 배위수는 6.29 부근에 머물렀지만, 큰 구 하나에 닿는 작은 구는 수십 개까지 늘었다. |
 | `sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking` | Sakuda et al. 2016 | Electrode morphology in all-solid-state lithium secondary batteries consisting of LiNi1/3Co1/3Mn1/3O2 and Li2S-P2S5 solid electrolytes | 같은 무게비에서 SE 입경을 NCM 입경보다 작게 하면 짧은 건식 혼합만으로 NCM이 SE 기지에 고르게 흩어지고 균열이 줄며 고율 용량이 커진다. |
 | `shi2019_high_am_loading_particle_size_assb` | Shi et al. 2019 | High Active Material Loading in All‐Solid‐State Battery Electrode via Particle Size Optimization | 양극 이용률은 CAM 로딩과 입자 크기비 λ에 함께 달리고, 고로딩에서는 SE를 CAM보다 작게 하는 것이 가장 결정적이다. |
 | `park2020_dimension_controlled_se_percolation_contact_area` | Park et al. 2020 | Dimension-controlled solid oxide electrolytes for all-solid-state electrodes: Percolation pathways, specific contact area, and effective ionic conductivity | 흑연 음극 가상 전극에서 1D 원기둥 LLZO-Ta는 접촉면적을 잃는 대신 유효 이온전도도를 크게 높여 가장 좋은 성능을 낸다. |
 | `ohsaki2021_liquid_phase_shaking_li3ps4_size_control_fine_li2s` | Ohsaki et al. 2021 | Size control of sulfide-based solid electrolyte particles through liquid-phase synthesis | 액상 진탕 합성에서 원료 Li₂S를 미리 줄이면 LPS가 93 nm까지 작아지고, 이온전도도는 10⁻⁴ S/cm 대에 머문다. |
 | `sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric` | Sufian et al. 2021 | Influence of Fabric on Stress Distribution in Gap-Graded Soil | 간극 등급 흙의 DEM에서 가는 입자가 지는 응력 몫은 하나의 문턱 분율로 정해지지 않는다. 그 자리는 크기비, 밀도, 전단에 따라 달라진다. |
-| `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | Ghanshyam et al. 2021 | Impact of Sulfide-based Solid Electrolyte Particle Size Distribution on the Electrochemistry of ASSB via Impedance Study | 같은 Li₆PS₅Cl을 체로 나누면 50–150 µm 등급이 순수 SE와 복합양극 모두에서 이온 전도가 높고 굴곡도가 낮았다. |
+| `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | Yadav et al. 2021 | Impact of Sulfide-based Solid Electrolyte Particle Size Distribution on the Electrochemistry of ASSB via Impedance Study | 같은 Li₆PS₅Cl을 체로 나누면 50–150 µm 등급이 순수 SE와 복합양극 모두에서 이온 전도가 높고 굴곡도가 낮았다. |
 | `koenig2023_wet_milling_se_ion_tortuosity_composite_cathode` | König et al. 2023 | Mitigating the Ion Transport Tortuosity in Composite Cathodes of All-Solid-State Batteries by Wet Milling of the Solid Electrolyte Particles | SE를 습식으로 더 갈자 복합 양극의 τ_eff는 35.4에서 8.0으로 내려갔지만 순수 SE 펠릿 σ도 4.43에서 1.09 mS/cm로 떨어졌다. |
 | `nakamura2023_sulfide_se_wet_milling_coalescence_dry_coating_ncm` | Nakamura et al. 2023 | Wet Milling of Sulfide Solid Electrolyte Powder for All-Solid-State Batteries and Its Application to Dry Coating of Cathode Active Material with Solid Electrolyte | 비정질 Li₃PS₄를 습식으로 갈면 가늘어지면서 합일도 일어나고, NCM 건식 코팅에는 D50 3.4 µm 가루가 가장 고르게 덮었다. |
 | `schlautmann2023_se_particle_size_composite_transport` | Schlautmann et al. 2023 | Impact of the Solid Electrolyte Particle Size Distribution in Sulfide‐Based Solid‐State Battery Composites | Li₆PS₅Cl 입도를 줄이면 무탄소 NCM811 복합양극의 공극이 줄어 이온전도와 용량이 오르지만, 전자전도는 거의 그대로다. |

@@ -61,8 +61,8 @@ PTFE는 부피팽창과 계면저항도 줄였다. 단위용량당 압력변화�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 100사이클 retention, PTFE | 94.6 |  | L169 |
-| 100사이클 retention, NBR | 85.4% |  | L169 |
+| 100사이클 retention, PTFE | 94.6 | 0.33C, 100 cyc, dry 공정 | L169 |
+| 100사이클 retention, NBR | 85.4% | 0.33C, 100 cyc, wet 공정 | L169 |
 | 양극 σ_ionic 범위 | 0.087 > S-Pwd 0.079 > PTFE 0.064 > NBR 0.042 mS/cm | full-blocking EIS, Table S2 | L185 |
 | LPSCl 자체 σ, 용매 노출 전후 | 1.87 mS/cm → butyl butyrate 노출 후 0.53 mS/cm | pristine 대 butyl butyrate 노출 | L192 |
 | 디지털트윈 pore volume | PTFE 22.3% ≪ Pwd 28.7% < NBR 29.4% | 디지털트윈 재구성 구조 | L233 |

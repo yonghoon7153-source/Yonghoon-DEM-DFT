@@ -75,7 +75,7 @@ Li 금속 계면에서는 할라이드와 황화물이 갈린다고 원문은 �
 | Cl-rich argyrodite 전도도 | 9.4×10⁻³ | Li₅.₅PS₄.₅Cl₁.₅ cold-pressed, Adeli 2019 | L82 |
 | Cl 과잉 후 전도도 | 6.41×10⁻³ | Li₅.₅PS₄.₅Cl₁.₅, Yu 2020 | L80 |
 | Li₆PS₅I 전도도(Table S1) | 2.2×10⁻⁴ | Rao & Adams 2011, ball-milling | L109 |
-| Cl⁻ 결정반경 | 167 pm |  | L213 |
+| Cl⁻ 결정반경 | 167 pm | S²⁻ 170 pm와 비교 | L213 |
 | Ca 치환 argyrodite 전도도 | 1.02×10⁻² | Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅, Adeli 2021 | L115 |
 
 ### 읽을 때 조심할 것

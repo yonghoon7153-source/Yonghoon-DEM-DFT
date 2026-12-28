@@ -75,7 +75,7 @@ CE에 SE를 섞자 용량이 회복됐다. 0.11 mA cm⁻²에서 SE 10 wt%는 65
 | Sn 반쪽전지 첫 방전 용량 | 307 mAh g_Sn⁻¹ | Sn/Li–In, 적재 10 mg | L133 |
 | 복합 CE 셀 방전 용량 | 689 mAh g_Sn⁻¹ | Li–In-SE 20 wt%, 0.11 mA cm⁻² | L138 |
 | Li 고갈층 두께 추정 | 50 µm | Li–In CE, TOF-SIMS 단면 | L52 |
-| 완전지 쿨롱 효율 | 80.3 |  | L154 |
+| 완전지 쿨롱 효율 | 80.3 | NCM/Gr, 50–60 µm SE, 1 C | L154 |
 | 금속 Li NMR 봉우리 | 264 ppm | Gr/Li–In, 2 C 20 분 뒤 | L156 |
 
 ### 읽을 때 조심할 것

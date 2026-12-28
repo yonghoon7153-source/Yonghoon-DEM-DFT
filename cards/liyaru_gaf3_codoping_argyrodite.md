@@ -75,7 +75,7 @@ Cl-rich argyrodite의 두 약점인 대기 민감성과 Li 금속 계면 불안�
 | 공도핑 활성화에너지 | 0.30 eV | LPSC-4%GaF, EIS Arrhenius | L131 |
 | 임계전류밀도 | 1.8 mA/cm² | x = 4 %, Li 대칭셀 | L377 |
 | H₂S 발생량 | 1.21 cm³/g | LPSC-4%GaF, 30 % RH 60 min | L247 |
-| NCM811 300 cycle 유지율 | 89.1 % |  | L306 |
+| NCM811 300 cycle 유지율 | 89.1 % | NCM811/LPSC-4%GaF/Li, 0.2 C | L306 |
 | 대기 노출 후 LCO 초기 방전용량 | 117.0 mAh/g | 노출된 LPSC-4%GaF 사용 LCO 셀 | L318 |
 
 ### 읽을 때 조심할 것

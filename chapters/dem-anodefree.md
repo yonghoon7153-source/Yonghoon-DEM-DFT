@@ -6,7 +6,7 @@
 
 ## 장 서문 — 무음극 셀의 수명은 접촉과 방전 끝 Li 고갈이 정한다
 
-*읽기 카드 22편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 22편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-25*
 
 무음극과 Li 금속 음극 셀에서 Li가 어디에 쌓이는지, 박리 끝에 접촉이 어떻게 무너지는지, 적층압과 인터레이어가 그 과정을 어떻게 바꾸는지를 묻는 논문들이 모였다. [근거: Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`); Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Doux et al. 2020 (`doux2020_stack_pressure_assb`)]
 

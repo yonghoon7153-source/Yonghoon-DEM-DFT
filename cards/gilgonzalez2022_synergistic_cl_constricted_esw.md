@@ -74,7 +74,7 @@ AIMD 전도도는 700–1100 K 다섯 점에서 300 K로 외삽한 값이다. x 
 | LPSCl1.5 무구속 안정창 | 1.70–2.40 V | K_eff = 0, Table S1 | L184 |
 | LPSCl1.5 구속 안정창 | 0.80–4.30 V | K_eff = 20 GPa, Table S1 | L184 |
 | AIMD 활성화 에너지 | 325.48, 230.24 and 292.62 meV | x = 1.0, 1.5, 2.0 AIMD | L148 |
-| AIMD 외삽 실온 전도도 최대 | 14.55 mS/cm |  | L20 |
+| AIMD 외삽 실온 전도도 최대 | 14.55 mS/cm | LPSCl1.5, 300 K 외삽 | L20 |
 | 실험 실온 전도도 | 8.0 mS cm⁻¹ | LPSCl1.5, EIS | L161 |
 | 대칭 Li 셀 수명 | 1400 h | LPSCl1.5, 0.1 mA/cm² | L62 |
 

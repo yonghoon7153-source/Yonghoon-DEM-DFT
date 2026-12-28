@@ -74,7 +74,7 @@ Ag–Li 합금은 부피가 늘어 기공을 채운 뒤 내부 압력을 만든�
 | B2와 FCC I4₁/amd 에너지 차 | 5.2 meV/atom | 0 K DFT, x = 0.5 | L70 |
 | 300 K BCC 고용체 조성 범위 | 0.466~1 | x_Li, 300 K 자유에너지 | L275 |
 | AgLi₂₅ 리튬화 전위 | 2.6 mV | 300 K, vs Li⁺/Li | L43 |
-| Zn 과포화 전위 | −19.0 mV |  | L147 |
+| Zn 과포화 전위 | −19.0 mV | LiZn, CALPHAD 300 K | L147 |
 | Ag 부피 팽창비 R | 17.7 | γ₁ 끝점, 실험 XRD 부피 | L150 |
 | BCC CE 적합 오차 | 3.3 meV/atom | BCC 클러스터 전개 RMSE | L86 |
 

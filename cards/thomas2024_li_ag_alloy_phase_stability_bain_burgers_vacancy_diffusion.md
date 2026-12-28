@@ -70,8 +70,8 @@ Li 쪽 금속간 상에서는 이동 장벽이 매우 낮다. D0₃ Li₃Ag의 �
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
 | 0 K 볼록 껍질 구조 수 | 18 | PBE, Li–Ag 전 조성 | L84 |
-| HCP Li₃Ag가 D0₃보다 낮은 에너지 | 2.8 meV/atom |  | L34 |
-| UPb LiAg와 B2의 에너지 차 | 0.8 meV/atom |  | L282 |
+| HCP Li₃Ag가 D0₃보다 낮은 에너지 | 2.8 meV/atom | x = 0.75, 0 K PBE | L34 |
+| UPb LiAg와 B2의 에너지 차 | 0.8 meV/atom | x = 0.5, UPb가 위 | L282 |
 | 공공 형성 에너지 | 0.74 eV | 순수 Ag, 대정준 | L53 |
 | Li 추적자 확산 계수 | 10⁻²⁰ cm²/s | 묽은 FCC Ag 속 Li, 실온 | L54 |
 | Li 최근접 홉 KRA | 0.05 eV 미만 | D0₃ Li₃Ag, 질서 보존 홉 | L366 |

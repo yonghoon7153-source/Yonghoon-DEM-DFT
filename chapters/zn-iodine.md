@@ -6,7 +6,7 @@ Zn 배터리 · 장 `zn-iodine` · 논문 15편 · 읽기 카드 15편
 
 ## 장 서문 — 셔틀 억제는 관찰됐지만 그 기구는 가려지지 않았다
 
-*읽기 카드 15편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 15편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-25*
 
 수계 아연–요오드 전지에서는 양극을 떠난 I₃⁻와 I₅⁻가 아연 음극에 닿으면 자가방전과 부식이 일어난다. 여기 모인 논문들은 이 셔틀을 양극 호스트, 바인더, 전해질 첨가제, 분리막 코팅 가운데 어디서 끊을지를 다룬다. [근거: Li et al. 2024 (`li2024_shuttle_suppression_review_zn_i2`); Arif et al. 2026 (`arif2026_mof_zn_halogen_battery_review`); Zhang et al. 2022 (`zhang2022_starch_polyiodide_confinement_zn_i2`); Kang et al. 2025 (`kang2025_dynamic_cathode_interlayer_self_discharge_zn_i2`); Wei et al. 2026 (`wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2`); Yang et al. 2024 (`yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2`)]
 

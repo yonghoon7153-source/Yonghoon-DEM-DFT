@@ -74,7 +74,7 @@ C_score의 목표값은 90 %다. Group II에서 dNNe는 91.02 %로 가장 가까
 | dNNe RMSPE | 0.45% | Group II 급속충전 평균 | L435 |
 | 최저 RMSPE | 0.14 % | Group II 평균, RF | L435 |
 | 90 % 구간 적중률 C_score | 91.02% | Group II 평균, dNNe | L171 |
-| 90 % 구간 적중률 C_score | 54.70% |  | L147 |
+| 90 % 구간 적중률 C_score | 54.70% | Group I 평균, RF | L147 |
 
 ### 읽을 때 조심할 것
 

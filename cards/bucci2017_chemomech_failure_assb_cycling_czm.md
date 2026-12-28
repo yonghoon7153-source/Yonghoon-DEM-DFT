@@ -73,7 +73,7 @@ E_SE를 15, 25, 50, 150 GPa로 바꾸자 강성이 높을수록 균열 전파가
 | 균열 방지 SE fracture energy | G_c ≥ 4 J/m² | 팽창 조건과 동시 만족 시 | L77 |
 | baseline SE Young's modulus | 15 GPa | compliant sulfide 대표 입력 | L126 |
 | baseline SE fracture energy | 1.0 J/m² | sulfide 대표 입력 | L127 |
-| baseline 균열 개시 부피변화 | 3 % |  | L79 |
+| baseline 균열 개시 부피변화 | 3 % | E_SE=15 GPa, G_c=1.0 J/m² | L79 |
 | SE integrity 보존 무차원 조건 | 𝒢 < 1000 | elastic-brittle SE | L82 |
 
 ### 읽을 때 조심할 것

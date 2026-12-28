@@ -71,7 +71,7 @@
 |---|---|---|---|
 | SevenNet-0 힘 MAE | 0.070 eV/Å | M3GNet 데이터셋 test set | L82 |
 | SevenNet-0 에너지 MAE | 25 meV/atom | M3GNet 데이터셋 test set | L82 |
-| 약스케일링 병렬효율 | 80 %↑ |  | L58 |
+| 약스케일링 병렬효율 | 80 %↑ | 32 GPU, 4,608 원자/GPU | L58 |
 | 강스케일링 speed-up(본문) | 13.1 to 15.4 | 32채널 2–5층, 32 GPU | L352 |
 | 단일 GPU 속도 SevenNet 대 NequIP | 1.99 vs 1.12 timesteps/s | SiO₂ 4,608 원자, A100 | L99 |
 | 비정질 Si₃N₄ melt–quench 비용 | 12.7 h | 112,000 원자, 60 ps, 8×A100 | L100 |

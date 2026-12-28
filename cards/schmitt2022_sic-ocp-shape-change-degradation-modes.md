@@ -72,8 +72,8 @@ full-cell DV에서 음극 peak가 저 SOC 쪽으로 옮겨 가는 현상은 두 
 | pristine 음극 Si 용량 분율 | 9.52 % | pristine SiC 반쪽 전지 blend 맞춤 | L372 |
 | 노화 음극 Si 용량 분율 | 5.55 % | 488 EFC SiC 반쪽 전지 | L392 |
 | 형상 변화 고려 시 LAM_an | 13.1 % | 486 EFC 셀 | L623 |
-| pristine 곡선 사용 시 LAM_an | 15.5 % |  | L624 |
-| blend 모델 OCV 재구성 RMSE | 8.2 mV |  | L485 |
+| pristine 곡선 사용 시 LAM_an | 15.5 % | 486 EFC 셀 | L624 |
+| blend 모델 OCV 재구성 RMSE | 8.2 mV | 486 EFC full-cell | L485 |
 | γ_Si full-cell 대 반쪽 전지 차이 | 0.8 pp 미만 | 모든 aging state | L587 |
 
 ### 읽을 때 조심할 것

@@ -72,7 +72,7 @@ ELF와 IRI 분석은 Li가 약하게 결합한 영역을 따라 흐른다는 그
 | cage 간 hop Ea (NEB) | 0.12 eV | P2mm Li₆PS₅Cl, CI-NEB | L62 |
 | 평균 Ea (AIMD Arrhenius) | 0.088 eV | P2mm Li₆PS₅Cl, AIMD | L61 |
 | 300 K σ (Cl) | 0.245 | P2mm-Li₆PS₅Cl 외삽, 단위 S/cm 추정 | L58 |
-| σ 최고값 (PSe₄ 치환) | 1.18 S/cm |  | L71 |
+| σ 최고값 (PSe₄ 치환) | 1.18 S/cm | 500 K AIMD, PSe₄ cage | L71 |
 | σ_up/σ_down 최대 | 2.07 | SnS₄ 치환, X=I | L86 |
 | Cl–Li 대 S–Li 결합차수 | ≤0.5× | Mayer bond order, 모든 경우 | L80 |
 

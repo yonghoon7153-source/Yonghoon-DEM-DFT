@@ -2,7 +2,7 @@
 
 *넓이와 법선을 바로잡으면 물질점법이 탄성 계면을 정답에 가깝게 푼다*
 
-- A. Nairn · Computer Modeling in Engineering & Sciences 92, 271-299 (2013) · doi:10.32604/cmes.2013.092.271 · digest `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals`
+- Nairn · Computer Modeling in Engineering & Sciences 92, 271-299 (2013) · doi:10.32604/cmes.2013.092.271 · digest `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 넓이와 법선을 바로잡으면 물질점법이 탄성 계면을 정답에 가깝게 푼다

@@ -2,7 +2,7 @@
 
 *온간 등방 가압한 양극이 더 치밀하고 고율 용량이 높다*
 
-- Ali et al. · 2026 · doi:10.26434/chemrxiv.15011566/v1 · digest `benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem`
+- Ben Hadj Ali et al. · 2026 · doi:10.26434/chemrxiv.15011566/v1 · digest `benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 온간 등방 가압한 양극이 더 치밀하고 고율 용량이 높다

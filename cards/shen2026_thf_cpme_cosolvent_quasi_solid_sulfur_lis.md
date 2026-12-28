@@ -71,7 +71,7 @@ THF를 넣어도 셔틀은 생기지 않았다. Li₂S₆ 용해도는 CPME 50, 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
 | 이온전도도 (CPME/THF) | 1.2 mS cm⁻¹ | 22:3, 1 M LiTFSI, 실온, 본문값 | L439 |
-| Li⁺ 수송수 (CPME/THF) | 0.56 |  | L190 |
+| Li⁺ 수송수 (CPME/THF) | 0.56 | Li\|Li 대칭셀, ΔV 10 mV | L190 |
 | Li₂S 석출 피크 시간 | 2.88 vs 4.27 h | S₈@CP PITT, CPME/THF 대 CPME | L440 |
 | S₈ 재석출 피크 시간 (CPME/THF) | t_m = 1.8 h | PITT 충전, 그림 인쇄값 | L237 |
 | 150 사이클 용량 유지율 | 88 % | 얇은 전극, 0.2 C/0.1 C, CPME/THF | L125 |

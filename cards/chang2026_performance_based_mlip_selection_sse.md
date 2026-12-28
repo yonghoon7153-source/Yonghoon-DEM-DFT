@@ -71,12 +71,12 @@
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 전체 형성에너지 MAE 최저 모델 ORB v2 | 4.686 |  | L164 |
-| argyrodite 군 MAE 최저 모델 SevenNet | 3.717 |  | L188 |
-| 정렬 배열 활성화에너지 | Ea = 0.41 ± 0.02 eV |  | L355 |
-| 배열별 300 K σ 최댓값 | 41.02 |  | L368 |
+| 전체 형성에너지 MAE 최저 모델 ORB v2 | 4.686 | 원 데이터셋 158구조, meV/atom | L164 |
+| argyrodite 군 MAE 최저 모델 SevenNet | 3.717 | argyrodite 129구조, meV/atom | L188 |
+| 정렬 배열 활성화에너지 | Ea = 0.41 ± 0.02 eV | Cl 4a 100% 배열, SevenNet-MD | L355 |
+| 배열별 300 K σ 최댓값 | 41.02 | 50/50 배열, mS/cm, 외삽 | L368 |
 | 원문의 앙상블 평균 σ | 14.67 mS/cm | per-atom Boltzmann 가중, 인용 금지 | L392 |
-| ORB v2 추론 속도 | 462 |  | L338 |
+| ORB v2 추론 속도 | 462 | 52원자 1100 K NVT, atom-steps/s | L338 |
 
 ### 읽을 때 조심할 것
 

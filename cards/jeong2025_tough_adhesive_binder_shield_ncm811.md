@@ -69,9 +69,9 @@ CEI 분석이 가장 단단한 숫자를 준다. XPS F1s의 CF_x:LiF 비는 PVDF
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| CF_x:LiF 비 (PVDF) | 1 : 6.7 |  | L164 |
-| CF_x:LiF 비 (PVDFA-N5) | 1 : 0.27 |  | L164 |
-| CEI 내층 비중 (PVDF) | 86 % |  | L176 |
+| CF_x:LiF 비 (PVDF) | 1 : 6.7 | XPS F1s, 300 사이클 후 | L164 |
+| CF_x:LiF 비 (PVDFA-N5) | 1 : 0.27 | XPS F1s, 300 사이클 후 | L164 |
+| CEI 내층 비중 (PVDF) | 86 % | TOF-SIMS, 300 사이클 후 | L176 |
 | 수명 (PVDFA-N5, 저자 비교표) | 650 | 10 mg cm⁻², 4.3 V, Table S1 | L183 |
 | tBA 그래프팅율 | 20 mol% | VDF 반복단위 대비, ¹H NMR | L77 |
 | 고로딩 시험 로딩 | 27–28 mg cm⁻² | PVDF 50 사이클 실패 조건 | L128 |

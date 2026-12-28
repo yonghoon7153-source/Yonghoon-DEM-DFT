@@ -73,7 +73,7 @@ PubChem에서 C, S, H, O만 가진 1440 분자를 모아 결합 개수와 배위
 |---|---|---|---|
 | 45 °C 유지율 대조군 | 24.71 % | 1 Ah 파우치, 500 cycle | L101 |
 | 45 °C 유지율 BDTT | 82.73 % | 1 Ah 파우치, 1 wt% BDTT, 500 cycle | L102 |
-| GBR 시험 R | 0.847 |  | L79 |
+| GBR 시험 R | 0.847 | 무작위 15 % 시험셋 | L79 |
 | BDTT DFT HOMO | −8.91 | B3LYP/6-31+G(d,p), 단위 eV | L89 |
 | LNMO 위 BDTT 흡착에너지 | +0.124 eV | LNMO (001), VASP PBE | L134 |
 | 음극 Mn 함량 | 2284.1 ppm → 538.4 ppm | ICP, 장기 사이클 후 음극 | L148 |

@@ -69,11 +69,11 @@ Li과 LPSC 사이에 ~3 nm 원소 S층을 미리 넣으면 Li이 LPSC보다 S층
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| SEI 결정영역 Li 확산계수 | 0.4 × 10⁻⁷ |  | L296 |
+| SEI 결정영역 Li 확산계수 | 0.4 × 10⁻⁷ | Table 1, cm²/s, 350 K MD | L296 |
 | 잔여 Li₆PS₅Cl 벌크 Li 확산계수 | 1.1 × 10⁻⁷ | Table 1, cm²/s, 같은 셀 | L297 |
 | 기준 모델 규모 | ~7,000원자 | Li(100)\|LPSC(100), 20 ns | L58 |
-| 대형 모델 interphase 두께 | ~11 nm |  | L380 |
-| 실험 cryo-TEM interphase 두께 | ~12 nm |  | L381 |
+| 대형 모델 interphase 두께 | ~11 nm | Li 16 nm\|LPSC 20 nm, 50 ns | L380 |
+| 실험 cryo-TEM interphase 두께 | ~12 nm | ref [49] Luo 2022 | L381 |
 | S 코팅계 잔존 PS₄ 층 | ~34층 | S ~3 nm 코팅 대형 모델, ~40 ns | L406 |
 
 ### 읽을 때 조심할 것

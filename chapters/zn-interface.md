@@ -6,7 +6,7 @@ Zn 배터리 · 장 `zn-interface` · 논문 9편 · 읽기 카드 9편
 
 ## 장 서문 — 수명은 늘었지만 카복실기의 기구는 아직 가설이다
 
-*읽기 카드 9편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 9편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-25*
 
 수계 Zn 전지 음극에서는 고르지 않은 도금, 부산물, 부식, 수소 발생이 문제로 꼽힌다. 이 장의 논문들은 이를 줄이려고 고분자 코팅, 분리막, 바인더, 묽은 전해질, 예비순환을 각각 시험했다. [근거: Hu et al. 2025 (`hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode`); Li et al. 2025 (`li2025_paa_functionalized_glass_fiber_separator_zn_anode`); Liu et al. 2025 (`liu2025_paa_binder_v2o5_cathode_zn`); Liu et al. 2025 (`liu2025_tocn_apam_anionic_nanocellulose_separator_zn_i2`); Wu et al. 2026 (`wu2026_dilute_electrolyte_zn_calendar_aging`); Zhu et al. 2026 (`zhu2026_zhs_precoverage_quasi_anode_free_zn`)]
 

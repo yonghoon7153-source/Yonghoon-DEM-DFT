@@ -2,7 +2,7 @@
 
 *큰 체 등급 Li₆PS₅Cl이 펠릿과 복합양극 이온 전도를 높인다*
 
-- Ghanshyam et al. · 2021 International Workshop on Impedance Spectroscopy (IWIS), 40-43 (2021) · doi:10.1109/IWIS54661.2021.9711800 · digest `yadav2021_lpscl_sieved_psd_impedance_tortuosity`
+- Yadav et al. · 2021 International Workshop on Impedance Spectroscopy (IWIS), 40-43 (2021) · doi:10.1109/IWIS54661.2021.9711800 · digest `yadav2021_lpscl_sieved_psd_impedance_tortuosity`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 큰 체 등급 Li₆PS₅Cl이 펠릿과 복합양극 이온 전도를 높인다

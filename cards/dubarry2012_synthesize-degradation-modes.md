@@ -72,9 +72,9 @@ LFP||graphite에서 IC의 다섯 peak은 graphite staging에 LFP 평탄 전위�
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
 | 설계 부하비 | LR_o = 1.45 | graphite\|\|LFP 셀 설계값 | L219 |
-| 초기 SEI 형성에 따른 SOC offset | OFS_ini = 12% SOC |  | L237 |
-| 초기 SEI 형성 뒤 부하비 | LR_ini = 1.3 |  | L237 |
-| HE 설계에서 용량 감소가 시작되는 LLI | 15% LLI |  | L525 |
+| 초기 SEI 형성에 따른 SOC offset | OFS_ini = 12% SOC | NE 8.5% 손실 가정 | L237 |
+| 초기 SEI 형성 뒤 부하비 | LR_ini = 1.3 | NE 8.5% 손실 가정 | L237 |
+| HE 설계에서 용량 감소가 시작되는 LLI | 15% LLI | HE 설계, 2C 방전 | L525 |
 | 예측 시나리오의 LLI 진행 속도 | 0.03%/cycle | 선형 LLI와 지수형 LAM_dePE 조합 | L922 |
 | 비제한 전극 LAM이 가려질 수 있는 범위 | 30% of capacity fade | 용량 비제한 전극의 LAM | L886 |
 

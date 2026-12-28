@@ -71,9 +71,9 @@ PMA 분율을 올리면 접착이 강해지고, 일정 수준을 넘는 전도�
 |---|---|---|---|
 | 초기 전극 전자 전도도(Si/PPMA) | 2.0×10⁻⁴ S/cm | ex situ 3전극, 5 MPa, pristine | L74 |
 | 탈리튬화 후 PVDF 전극 전자 전도도 | 4.3×10⁻⁵ S/cm | Si/PVDF, 탈리튬화 중 | L153 |
-| 반쪽셀 50cyc 유지율(PPMA vs PVDF) | 80 vs 45% |  | L81 |
+| 반쪽셀 50cyc 유지율(PPMA vs PVDF) | 80 vs 45% | (Li-In)\|LPSCl\|Si, 0.2C, 5 MPa | L81 |
 | 풀셀 0.5C 첫 방전용량(PPMA11 vs PVDF) | 105 vs 76 | Si\|\|NCM70, 5 MPa, mAh/g | L143 |
-| 70 MPa 풀셀 0.5C 용량(PPMA11) | 131 mAh/g |  | L232 |
+| 70 MPa 풀셀 0.5C 용량(PPMA11) | 131 mAh/g | Si\|\|NCM70, PVDF가 더 높음 | L232 |
 | 파우치 에너지 밀도 | 226 Wh/kg·792 Wh/L | Si\|LPSCl\|NCM83, 집전체 포함 | L88 |
 
 ### 읽을 때 조심할 것

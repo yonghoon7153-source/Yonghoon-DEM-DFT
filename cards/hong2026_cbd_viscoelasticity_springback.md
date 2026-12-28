@@ -64,8 +64,8 @@ HT 압연은 보관 뒤의 두께 증가와 성능 저하를 함께 줄였다. 3
 | bulk 전자저항 변화 | 0.50 → stored 0.56 Ω·cm | 단결정 RT 압연, 3주 보관 전후 | L205 |
 | CBD dissipation energy ratio | RT 0.62 → HT 0.67 | CBD 필름 nanoindentation | L215 |
 | HT에서 저장탄성률 E′ 감소 | −41.2% | CBD 필름 DMA, 인장 1 Hz | L219 |
-| 500사이클 용량유지율 HC-S | 67.2% |  | L258 |
-| 500사이클 용량유지율 RC-S | 32.4% |  | L260 |
+| 500사이클 용량유지율 HC-S | 67.2% | full-cell 1C, HT 압연 3주 보관 | L258 |
+| 500사이클 용량유지율 RC-S | 32.4% | full-cell 1C, RT 압연 3주 보관 | L260 |
 
 ### 읽을 때 조심할 것
 

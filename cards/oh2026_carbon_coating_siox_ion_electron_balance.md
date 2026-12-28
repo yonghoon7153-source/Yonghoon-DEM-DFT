@@ -61,12 +61,12 @@ rate와 수명도 moderate가 가장 나았다. 고율 충전에서 차이가 �
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| moderate 코팅 탄소함량 (TGA, wt%) | 2.91 |  | L201 |
+| moderate 코팅 탄소함량 (TGA, wt%) | 2.91 | SiOx@moderate-C | L201 |
 | half-cell ICE (%) | 81.6 | SiOx@moderate-C/흑연 음극 | L223 |
 | full-cell ICE (%) | 73.1 | moderate-C 음극‖NCM622 | L223 |
 | SiOx와 CBD 사이 work-of-adhesion (mN/m) | 108.6 | moderate-C, OWRK, Table S1 | L253 |
 | bare SiOx 극성 표면에너지 성분 γᵖ | 21.6 | bare SiOx pellet, CBD는 0.97 | L255 |
-| 70사이클 후 SAICAS adhesive strength | 196.5 N/m |  | L328 |
+| 70사이클 후 SAICAS adhesive strength | 196.5 N/m | moderate-C 전극, 70사이클 후 | L328 |
 
 ### 읽을 때 조심할 것
 

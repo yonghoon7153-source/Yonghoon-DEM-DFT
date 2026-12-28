@@ -72,9 +72,9 @@ MatterSim과 DFT의 parity도 문턱을 통과한 구조만 그렸다. RMSE는 0
 | 생성 구조 수 | 108,000 · 21,600 | Alex-MP-20 팔과 MP-F 팔 | L42 |
 | 표본 10⁴당 안정 불화물 | 218 → 6,127 / 10⁴ 표본 | Alex-MP-20 대 MP-F | L42 |
 | 안정 불화물에서 최종까지 생존율 | 0.042 % vs 0.030 % | Alex 1종 대 MP-F 4종 | L42 |
-| MatterSim 대 DFT Ehull RMSE/MAE | 0.06 / 0.06 eV/atom |  | L109 |
+| MatterSim 대 DFT Ehull RMSE/MAE | 0.06 / 0.06 eV/atom | Alex-MP-20 통과자 404개 | L109 |
 | DFT Ehull 문턱 | 0.02 eV/atom | VASP PBE, 비스핀, U 없음 | L209 |
-| Ni 평균 자기모멘트 | 1.82–1.92 μB |  | L30 |
+| Ni 평균 자기모멘트 | 1.82–1.92 μB | 최종 5종, PBE+U | L30 |
 
 ### 읽을 때 조심할 것
 

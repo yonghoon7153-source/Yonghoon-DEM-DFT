@@ -72,8 +72,8 @@ MAS NMR에서 ⁷Li 공명은 x가 클수록 LiCl 방향으로 이동했고, 원
 | 이온전도도(cold-press, total) | 9.4±0.1 mS/cm | Li₅.₅PS₄.₅Cl₁.₅, 298 K, 2 t | L26 |
 | 활성화에너지 | 0.29 eV | Li₅.₅PS₄.₅Cl₁.₅, EIS | L26 |
 | tracer 확산계수 | 1.01×10⁻¹¹ m²/s | x=0.5, ⁷Li PFG NMR, 300 K | L26 |
-| Haven ratio | 0.23 |  | L26 |
-| Li 48h 점유율 | 0.456(16) |  | L45 |
+| Haven ratio | 0.23 | x=0.5, c=4 Li/cell 규약 | L26 |
+| Li 48h 점유율 | 0.456(16) | x=0.5 중성자 Rietveld, 298 K | L45 |
 | 고용한계 밖 전도도 | 3.3 mS/cm | x=0.6, LiCl 석출 | L26 |
 
 ### 읽을 때 조심할 것

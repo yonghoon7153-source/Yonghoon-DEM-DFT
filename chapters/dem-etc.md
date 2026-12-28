@@ -1,6 +1,6 @@
 # 그 밖의 문헌
 
-전극 미세구조 · 공정 · 장 `dem-etc` · 논문 14편 · 읽기 카드 11편
+전극 미세구조 · 공정 · 장 `dem-etc` · 논문 11편 · 읽기 카드 11편
 
 > 위 묶음에 들지 않은 DEM 축 문헌. 저장소 인덱스에서도 '기타'로 남아 있다.
 
@@ -71,16 +71,13 @@
 3. Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) — 실측 입도분포를 대표입자 표본으로 바꾸는 규약과 입자 수 수렴 점검이 우리 DEM 템플릿에 옮길 방법의 뼈대다.
 4. Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`) — 합성 자료로 보정 절차를 검증하는 방식과 그 한계가 뒤의 BattMo, 입도 역산 논문의 검증 범위를 읽는 기준이 된다.
 
-## 이 장의 논문 (14편)
+## 이 장의 논문 (11편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
-| `sammis1986_brittle_porous_solids_compression_crack_growth_from_pores` | Sammis · Ashby 1986 | The failure of brittle porous solids under compressive stress states | (카드 없음) |
 | `yoshida2003_toner_electrostatic_charge_distribution_metal_contact` | Yoshida et al. 2003 | Estimation of electrostatic charge distribution of flowing toner particles in contact with metals | 토너 간 전하전달 계수를 낮추자 계산한 질량당 총전하는 거의 그대로였지만 개별 입자의 전하분포는 실험에 가까워졌다. |
-| `duong2004_afm_surface_force_moisture_glass_bead_segregation` | Duong et al. 2004 | Segregation in granular materials and the direct measurement of surface forces using atomic force microscopy | (카드 없음) |
 | `ozkan2010_vgcnf_mechanical_properties_tensile` | Ozkan et al. 2010 | Mechanical properties of vapor grown carbon nanofibers | 고온 처리 등급은 표면 잔사를 제거한 등급보다 곧게 편 뒤의 축 인장 탄성률이 높았지만, 평균 공칭 파단강도는 낮고 강도의 산포도 작았다. |
 | `wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode` | Wang · Tang 2020 | Thermodynamic Origin of Reaction Non-Uniformity in Battery Porous Electrodes and Its Mitigation | 초기 충전 상태가 고르면 전자와 이온의 수송 저항 차이가 먼저 반응할 면을 정하고, 이후에는 먼저 반응한 곳의 평형전위 하락이 반응률 차이를 줄인다. |
-| `randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode` | Randau et al. 2021 | On the Additive Microstructure in Composite Cathodes and Alumina-Coated Carbon Microwires for Improved All-Solid-State Batteries | (카드 없음) |
 | `choi2024_black_zirconia_cathode_coating_charge_diffusion` | Choi et al. 2024 | A black zirconia cathode coating layer enabling facile charge diffusion and surface lattice stabilization for lithium-ion batteries | 액계 반쪽전지에서 두 지르코니아 코팅 모두 가스 방출을 줄였지만, 흑색 코팅은 백색 코팅보다 방전 중 전압 강하가 작고 용량 유지율이 높았다. |
 | `miyazawa2025_iss_assb_demo` | Miyazawa et al. 2025 | Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station | 히터로 온도를 유지한 궤도 팩은 용량 손실이 작았지만, 지상에서 달의 낮과 밤을 모사한 충방전에서는 용량이 뚜렷이 줄었다. |
 | `planden2025_pybop_battery_model_parameterisation_design_optimisation` | Planden et al. 2025 | PyBOP: A Python package for battery model optimisation and parameterisation | PyBOP은 합성 전압 자료에서 확산계수와 접점 저항을 되찾고, 같은 탐색 틀로 질량당 방전 에너지가 더 큰 양극 설계를 찾았다. |

@@ -75,8 +75,8 @@ SISSO는 각 물성을 descriptor의 선형결합으로 적는 해석식을 찾�
 | 최적 CD% | 28.4 | BO 예측 최적 제조조건 | L51 |
 | 합성데이터 규모 | 174 제조조건 | CGMD+DEM 물리 사슬 | L128 |
 | SISSO 예측 tortuosity | 1.4700 | 최적조건, 대리모델 | L57 |
-| 실측 tortuosity factor | 1.8 ± 0.4 |  | L93 |
-| 실측 porosity | 29 ± 0.7 |  | L94 |
+| 실측 tortuosity factor | 1.8 ± 0.4 | 90/58/30 전극, 30 % 캘린더링 | L93 |
+| 실측 porosity | 29 ± 0.7 | 90/58/30 전극, 30 % 캘린더링 | L94 |
 
 ### 읽을 때 조심할 것
 

@@ -72,7 +72,7 @@
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
 | 기지구조 재현 성공 수 | 12 성공 | 검증 14종, PBE | L784 |
-| corner 대비 edge 확산계수 차 | at least 2 orders of magnitude |  | L1105 |
+| corner 대비 edge 확산계수 차 | at least 2 orders of magnitude | Li₂SiS₃, AIMD 600 K | L1105 |
 | 인용한 실험 전도도 차 | over 3 orders | Li₂SiS₃, ref 36 인용 | L1107 |
 | 예측 40구조의 E_hull 범위 | 0 ~ 42 meV/atom | Table S2, 네 조성 | L660 |
 | edge 상 dead volume | 4.98 Å³ | Li₂SiS₃ edge, Fig 4f | L663 |

@@ -1,4 +1,4 @@
-# New crystal structure of Li₃YCl₆ : structural relationship and ionic conductivity for solid‐state electrolytes
+# New crystal structure of Li₃YCl₆: structural relationship and ionic conductivity for solid‐state electrolytes
 
 *Li₃YCl₆ 조성을 고정하면 ccp 골격의 전도도가 가장 낮다*
 
@@ -71,8 +71,8 @@ AIMD로 구한 300 K σ에서 ccp_1이 최하위, hcp_4가 최상위였다. ccp_
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| hcp_4 계산 이온전도도 | 38.5 mS/cm |  | L420 |
-| ccp_1 계산 이온전도도 | 3.4 mS/cm |  | L609 |
+| hcp_4 계산 이온전도도 | 38.5 mS/cm | Li₃YCl₆ C2, AIMD 300 K 외삽 | L420 |
+| ccp_1 계산 이온전도도 | 3.4 mS/cm | Li₃YCl₆ C2/m | L609 |
 | hcp_4 E_hull | 27 meV/atom | CSP 예측 C2 골격 | L174 |
 | hcp_1 실험 이온전도도 | 0.51 mS/cm | Asano 2018, P3̄m1 Li₃YCl₆ | L387 |
 | antisite 1개 도입 후 σ | 3.6 | hcp_1, pristine 12.6 mS/cm 대비 | L524 |

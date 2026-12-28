@@ -71,7 +71,7 @@
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| Bayesian 회귀 holdout RMSE | 0.1677 |  | L193 |
+| Bayesian 회귀 holdout RMSE | 0.1677 | 잠근 holdout 32개, PCA 15+다공도 | L193 |
 | 보정 Bruggeman holdout RMSE | 0.1648 | 다공도만, 훈련에서만 지수 보정 | L191 |
 | 다공도만 CV RMSE | 0.0938 ± 0.0226 | 개발 집합 Ridge, 같은 fold | L150 |
 | 영상+다공도 CV RMSE | 0.0944 ± 0.0211 | 개발 집합 Ridge, 같은 fold | L152 |

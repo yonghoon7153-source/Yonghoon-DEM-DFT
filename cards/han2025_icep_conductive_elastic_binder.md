@@ -64,7 +64,7 @@ ICEP는 NCM811 위에 약 7 nm 두께의 균일한 코팅층을 이루고, PVDF�
 | 인장 연신율 | 283 % | ICEP-8 free-standing 필름 | L41 |
 | 필름 이온전도도 | 0.135 mS/cm | ICEP-8 필름, RT EIS | L38 |
 | DFT 흡착에너지 | −2.243 eV | AMPS(-H), NCM811 (001) | L51 |
-| SAICAS 박리력 | 0.27 N |  | L60 |
+| SAICAS 박리력 | 0.27 N | ICEP-8 캐소드, blade 1 mm | L60 |
 | 고로딩 용량 유지율 | 94.6 %@60 cyc | 62.4 mg/cm² 풀셀 | L20 |
 | 파우치 에너지밀도 | 377.6 Wh/kg_cell | 2-stack 파우치, 패키징 포함 | L79 |
 

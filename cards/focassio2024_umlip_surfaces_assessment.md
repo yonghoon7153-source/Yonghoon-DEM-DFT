@@ -73,7 +73,7 @@
 |---|---|---|---|
 | zero-shot γ RMSE | MACE 0.4311 · CHGNet 0.5247 · M3GNet 0.7075 J m⁻² | MP 단원소 표면 1497개 | L1213 |
 | 벤치마크 자료 규모 | 1497 표면 · 138 벌크 · 73 원소 | MP crystalium 단원소 | L117 |
-| 미세조정 MACE γ RMSE | 0.2228 |  | L1214 |
+| 미세조정 MACE γ RMSE | 0.2228 | 6 원소, 1402 구조, Table 1 | L1214 |
 | 벌크 위주 자료로 학습한 MTP γ RMSE | 8.3244 | MPtrj* 6 원소, Table S1 | L1214 |
 | MACE 원소별 최대 γ RMSE | 1.769 | Os, zero-shot | L58 |
 | 최저 표면 간 에너지 차 | 0.01−0.1 J m⁻² | 6 원소 저에너지 표면 | L394 |

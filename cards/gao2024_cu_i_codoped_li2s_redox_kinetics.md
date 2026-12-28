@@ -1,4 +1,4 @@
-# Activating Redox Kinetics of Li₂S via Cu⁺ , I − Co‐Doping Toward High‐Performance All‐Solid‐State Lithium Sulfide‐Based Batteries
+# Activating Redox Kinetics of Li₂S via Cu⁺, I − Co‐Doping Toward High‐Performance All‐Solid‐State Lithium Sulfide‐Based Batteries
 
 *Cu⁺, I⁻ 공도핑이 Li₂S 양극의 용량과 전자전도도를 높인다*
 

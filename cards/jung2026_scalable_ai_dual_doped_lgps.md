@@ -72,9 +72,9 @@ AIMD로 계산한 네 후보 중 Li₉P₃OS₁₁이 가장 높은 외삽 전�
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
 | 초기 이원도핑 조성 수 | 2,550개 | LGPS, 40종 도펀트, 9개 템플릿 | L18 |
-| Li₉P₃OS₁₁ 이온전도도 | 17.28 mS/cm |  | L18 |
+| Li₉P₃OS₁₁ 이온전도도 | 17.28 mS/cm | AIMD 700–1300 K, 300 K 외삽 | L18 |
 | Li₉P₃OS₁₁ 활성화 에너지 | 209 meV | AIMD Arrhenius, 단일 궤적 | L18 |
-| DFT ECW 단계 탈락률 | 97.6 % |  | L140 |
+| DFT ECW 단계 탈락률 | 97.6 % | 873종에서 21종, ECW ≥ 0.58 V | L140 |
 | 환원 한계 V_red | 1.717 V | 21종과 pristine LGPS 전부 | L201 |
 | Li₉P₃OS₁₁ DFT E_hull | 0.034 eV/atom | ML 문턱 0.025 eV/atom 초과 | L327 |
 

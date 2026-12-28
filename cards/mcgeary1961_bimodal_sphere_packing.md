@@ -2,7 +2,7 @@
 
 *강체 구는 직경비 7 이상에서 성분을 늘릴수록 더 치밀하게 채워진다*
 
-- McGEARY · Journal of the American Ceramic Society 44, 513-522 (1961) · doi:10.1111/j.1151-2916.1961.tb13716.x · digest `mcgeary1961_bimodal_sphere_packing`
+- McGeary · Journal of the American Ceramic Society 44, 513-522 (1961) · doi:10.1111/j.1151-2916.1961.tb13716.x · digest `mcgeary1961_bimodal_sphere_packing`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 강체 구는 직경비 7 이상에서 성분을 늘릴수록 더 치밀하게 채워진다

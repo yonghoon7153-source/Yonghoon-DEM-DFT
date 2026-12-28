@@ -6,7 +6,7 @@
 
 ## 장 서문 — 곡선을 잘 맞춰도 열화 모드 분해는 유일하지 않다
 
-*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-08*
 
 열화 모드 진단은 셀 전압 곡선이나 그 미분을 반쪽전지 곡선으로 재구성해 LLI와 LAM을 가르는 일이다. 이 분야의 질문은 그 분해가 유일한지, 그리고 편향이 없는지다. [근거: Dubarry et al. 2012 (`dubarry2012_synthesize-degradation-modes`); Birkl et al. 2017 (`birkl2017_degradation-diagnostics-ocv`); Li et al. 2026 (`li2026_half-cell-fitting-multiobjective-benchmark`)]
 

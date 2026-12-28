@@ -75,7 +75,7 @@ CAM 비율을 올리면 이온 전도도는 떨어지고 전자 전도도는 오
 | 이온 tortuosity factor | 4.3 | 42 vol% NCM-622 | L312 |
 | 전자 tortuosity factor (저-CAM) | 120 | 25 vol% NCM, SI Table S2 | L340 |
 | 최고 CAM 기준 비용량 | 154 mAh/g @0.1C | 42 vol% NCM 셀 | L409 |
-| vol% 환산용 평균 기공률 | 14 % |  | L169 |
+| vol% 환산용 평균 기공률 | 14 % | 건식 혼합, 380 MPa 압밀 | L169 |
 | fine SE 적용 후 이온 τ² | 33.8 | 61 vol% NCM, 밀링 LPSCl | L489 |
 
 ### 읽을 때 조심할 것

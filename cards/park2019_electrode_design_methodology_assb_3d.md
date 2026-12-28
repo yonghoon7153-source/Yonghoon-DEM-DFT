@@ -71,11 +71,11 @@ LSTP 40 % 전극이 30 % 전극보다 충전 성능이 좋았다. 0.05C 충전 �
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 이온 MacMullin 수 (LSTP 40 %) | 47 |  | L15 |
-| 이온 MacMullin 수 (LSTP 20 %) | 28,556 |  | L15 |
+| 이온 MacMullin 수 (LSTP 40 %) | 47 | NG:LSTP 60:40 wt%, 복셀 FVM | L15 |
+| 이온 MacMullin 수 (LSTP 20 %) | 28,556 | NG:LSTP 80:20 wt%, 복셀 FVM | L15 |
 | 유효 이온 전도도 | 1.69×10⁻⁵ or 4.48×10⁻⁶ S cm⁻¹ | LSTP 40 %, 30 % 순, P2D 입력 | L145 |
 | LSTP 고유 이온 전도도 σ₀ | 9.9×10⁻⁴ S cm⁻¹ | Table S3 문헌 입력값 | L16 |
-| 0.05C 충전 용량 (mAh cm⁻²) | 1.233 |  | L123 |
+| 0.05C 충전 용량 (mAh cm⁻²) | 1.233 | LSTP 40 %, COMSOL P2D | L123 |
 | 복셀 크기 | 0.1 µm | GeoDict GrainGeo 구조 | L166 |
 
 ### 읽을 때 조심할 것

@@ -71,7 +71,7 @@
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 스테인리스 bead 저항률 | 72µΩcm |  | L59 |
+| 스테인리스 bead 저항률 | 72µΩcm | 1D 41개 bead 사슬 검증 | L59 |
 | silica sand 저항률 | 5.56e6 Ωm | HPT 절연성 분말 | L60 |
 | HPT 법선압 | 6 MPa | wheel-rail HPT 시험 | L99 |
 | HPT 인가 전압 | 0.5 V_DC | UK 궤도회로 worst-case 조건 | L99 |

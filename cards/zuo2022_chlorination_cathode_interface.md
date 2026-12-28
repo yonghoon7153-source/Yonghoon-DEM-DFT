@@ -71,10 +71,10 @@ DEMS에서는 O₂ 누적량이 6.7과 6.8 µmol g⁻¹_NCM으로 같았지만 S
 |---|---|---|---|
 | Cl-rich 이온전도도 | 7.0 mS cm⁻¹ | 25 °C, Li₆PS₅Cl은 2.9 | L68 |
 | R_cat 증가율 (Cl-rich) | 8.9 Ω h⁻⁰·⁵ | 3.7 V vs In/InLi 홀드, LPSCl 13.2 | L123 |
-| 50 사이클 방전용량 (Cl-rich > LPSCl) | 145 > 133 mAh/g |  | L41 |
-| O₂ 누적 방출량 (LPSCl) | 6.7 µmol g⁻¹_NCM |  | L160 |
+| 50 사이클 방전용량 (Cl-rich > LPSCl) | 145 > 133 mAh/g | 0.5 C, 25 °C | L41 |
+| O₂ 누적 방출량 (LPSCl) | 6.7 µmol g⁻¹_NCM | Cl-rich 6.8 | L160 |
 | phosphate 신호 차이 (Cl-rich) | −40 % | 100 사이클 후 FIB 측벽 ROI | L114 |
-| Cl-rich TGA 질량감소 개시 | 315 °C |  | L174 |
+| Cl-rich TGA 질량감소 개시 | 315 °C | 상순수 480 °C 합성 시료 | L174 |
 
 ### 읽을 때 조심할 것
 

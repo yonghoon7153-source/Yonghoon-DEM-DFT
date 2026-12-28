@@ -71,7 +71,7 @@ DEMS에서도 sheet-sheet가 O₂를 더 많이 냈다. 원문은 분해가 큰�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 분리막 σ_ion 변화 (PTFE 0.5 wt%) | 2.04 mS/cm |  | L44 |
+| 분리막 σ_ion 변화 (PTFE 0.5 wt%) | 2.04 mS/cm | LPSCl 분리막, 200 MPa, 상온 | L44 |
 | 최대 첫 방전 용량 | 211 mAh/g | coated + C65 sheet-sheet, C/10 | L25 |
 | 100 사이클 유지율 (시트) | 83.3 % | coated, sheet-sheet | L44 |
 | 100 사이클 유지율 (펠릿) | 67.5 % | coated, powder-powder | L44 |

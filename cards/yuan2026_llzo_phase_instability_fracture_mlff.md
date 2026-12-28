@@ -73,8 +73,8 @@ Griffith 환산과 동역학 MD는 서로 다른 답을 냈다. Griffith K_IC는
 |---|---|---|---|
 | Griffith 환산 K_IC (c-LLZO) | 0.525 MPa m^0.5 | Table S1 γ·방향 E·ν로 환산 | L137 |
 | Griffith 환산 K_IC (t-LLZO) | 0.532 MPa m^0.5 | Table S1 γ·방향 E·ν로 환산 | L137 |
-| c→t 변태 장벽 | ~2 kJ mol⁻¹ |  | L175 |
-| t→c 변태 장벽 | ~40 kJ mol⁻¹ |  | L176 |
+| c→t 변태 장벽 | ~2 kJ mol⁻¹ | Li7.0, 300 K Bain 경로 | L175 |
+| t→c 변태 장벽 | ~40 kJ mol⁻¹ | Li7.0, 300 K Bain 경로 | L176 |
 | 균열 MD 하중 | 6.4 % | 정적 부피 팽창, 축마다 2.1 % | L113 |
 | MLIP 학습 자료 수 | 7981 구조 | 기존 자료에 표면 slab AIMD 추가 | L45 |
 

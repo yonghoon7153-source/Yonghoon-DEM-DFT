@@ -61,7 +61,7 @@ CAM 입경은 두 계면 저항을 반대 방향으로 움직였다. r_i/e는 CA
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 순수 SE 입계 이온저항 r_i,gb | 631 Ω·cm |  | L84 |
+| 순수 SE 입계 이온저항 r_i,gb | 631 Ω·cm | pristine SE 펠릿, 300 MPa | L84 |
 | 입계 항 Bruggeman 지수 α | 4.3 | 복합 대칭셀 eq 5 fit | L92 |
 | r_i/e 대 1/A_CAM 기울기 | 0.082 Ω·cm⁵ | NCA full cell | L102 |
 | R_cathode (NCA-15/NCA-4/NCM-7/NCA-b-12) | 20 / 24 / 25 / 14 Ω·cm² | full cell, 500 MPa | L105 |

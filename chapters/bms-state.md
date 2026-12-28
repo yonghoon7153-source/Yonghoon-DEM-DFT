@@ -6,7 +6,7 @@
 
 ## 장 서문 — 맞는 곡선이 맞는 매개변수를 보장하지 않는다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-08*
 
 셀 모형의 매개변수를 측정 곡선에서 하나로 정할 수 있는지가 이 논문들의 공통 질문이다. 그 모형이 상태 추정과 안전 진단에 무엇을 넘기는지도 함께 묻는다. [근거: Danilov D. et al. 2011 (`danilov2011_thin-film-assb-model-weak-electrolyte-parameter-fit`); Bizeray et al. 2019 (`bizeray2019_spm-identifiability-parameter-estimation`); Kim Y. et al. 2019 (`kim2019_assb-ekf-soc-estimation-weak-observability`); Khalik Z. et al. 2021 (`khalik2021_dfn-grouping-sensitivity-parameter-estimation`); Lai et al. 2025 (`lai2025_balanced-capacity-isc-detection-modules`); Li et al. 2026 (`li2026_safety-aware-bms-active-intelligence`)]
 

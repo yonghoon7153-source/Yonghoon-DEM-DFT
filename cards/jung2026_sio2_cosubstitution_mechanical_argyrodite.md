@@ -71,10 +71,10 @@ DFT는 52원자 셀에서 Murnaghan EOS로 B₀만 구했고 탄성 텐서 C_ij�
 |---|---|---|---|
 | DFT 체적탄성률 B₀ | 26.70 GPa | Si–O 공치환 모델, PBE Murnaghan | L42 |
 | AFM Young's modulus | 21.2 GPa | LPSiSOCl, PeakForce QNM | L85 |
-| 500 사이클 용량유지율 | 90.8 % |  | L125 |
+| 500 사이클 용량유지율 | 90.8 % | LPSiSOCl 양극, 65 MPa, 0.5 C | L125 |
 | 500 사이클 후 CAM 피복률 | 72.8 % | LPSiSOCl 양극, 단면 SEM | L151 |
 | 전극 내부 공극률 | 8.7 % | LPSiSOCl 양극, nano-XCT | L44 |
-| 이온전도도 | 1.23 mS cm⁻¹ |  | L47 |
+| 이온전도도 | 1.23 mS cm⁻¹ | LPSiSOCl, x = 0.1 | L47 |
 
 ### 읽을 때 조심할 것
 

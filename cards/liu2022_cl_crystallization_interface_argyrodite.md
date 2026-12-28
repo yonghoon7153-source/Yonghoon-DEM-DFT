@@ -71,8 +71,8 @@ Li(100)과 전해질(100) 계면을 300 K에서 계산했다. 이 AIMD에서 LPS
 | 4d S²⁻/Cl⁻ 무질서 | 61.7 % | LPSCl₁.₅-450, lab XRD Rietveld | L45 |
 | 활성화에너지 | 0.28 eV | LPSCl₁.₅-450, EIS Arrhenius | L99 |
 | 임계 전류밀도 | 1.40 mA/cm² | LPSCl₁.₅-450 Li 대칭셀 | L49 |
-| P–S 결합 유지 시간 | 35 ps |  | L118 |
-| Li 금속 풀셀 100 cycle 유지율 | 80.4 % |  | L57 |
+| P–S 결합 유지 시간 | 35 ps | Li-LPSCl₁.₅ 계면 AIMD, 300 K | L118 |
+| Li 금속 풀셀 100 cycle 유지율 | 80.4 % | NCM811/LPSCl₁.₅/Li, C/5 | L57 |
 
 ### 읽을 때 조심할 것
 

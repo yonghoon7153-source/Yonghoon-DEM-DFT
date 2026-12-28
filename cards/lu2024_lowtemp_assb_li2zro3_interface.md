@@ -71,9 +71,9 @@ SOC 20 %로 고정하고 온도 다섯 점에서 Arrhenius를 그렸다. R_cei�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 계면 활성화에너지, 맨 셀 | 60.19 kJ mol⁻¹ |  | L95 |
-| 계면 활성화에너지, LZO 코팅 | 41.39 kJ mol⁻¹ |  | L95 |
-| 계면 활성화에너지, LIC 셀 | 25.79 kJ mol⁻¹ |  | L95 |
+| 계면 활성화에너지, 맨 셀 | 60.19 kJ mol⁻¹ | Ni90/LPSC, SOC 20 %, EIS Arrhenius | L95 |
+| 계면 활성화에너지, LZO 코팅 | 41.39 kJ mol⁻¹ | Ni90@LZO/LPSC, SOC 20 % | L95 |
+| 계면 활성화에너지, LIC 셀 | 25.79 kJ mol⁻¹ | Ni90/LIC/LPSC, SOC 20 % | L95 |
 | −30 °C 용량비, LIC 셀 | 26.9 % | 30 °C 용량 대비, Ni90/LIC/LPSC | L376 |
 | −30 °C 방전용량, LIC 셀 | 57.3 mAh g⁻¹ | Ni90/LIC/LPSC, −30 °C | L95 |
 | 사전학습 M3GNet 계면 에너지 R² | R² 0.01–0.18 | 계면 네 종, fine-tune 전 | L693 |

@@ -74,7 +74,7 @@ Li₆PS₅I와 Li₆PS₅Cl 각각에 자리반전 0 %, 50 %, 100 %의 세 배�
 | MD 셀 크기 | 416 원자 | 2×2×2 슈퍼셀 | L210 |
 | type 2 자리 Li 점유 | 2.5 % | Li₆PS₅I 0 % | L344 |
 | 다면체 간 Li 교환 빈도 | 0.002 /polyhedron/ps | Li₆PS₅Cl 0 % | L498 |
-| 다면체 간 Li 교환 빈도 | 0.019 /polyhedron/ps |  | L498 |
+| 다면체 간 Li 교환 빈도 | 0.019 /polyhedron/ps | Li₆PS₅Cl 100 % | L498 |
 
 ### 읽을 때 조심할 것
 

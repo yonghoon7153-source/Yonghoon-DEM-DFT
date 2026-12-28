@@ -71,7 +71,7 @@ RNM으로 SE 크기와 압밀 압력의 효과를 따로 계산했다. SE 평균
 |---|---|---|---|
 | 복합 양극 유효 이온전도도 실측 | 0.137 / 0.101 / 0.065 mS/cm | f_CAM 70/75/80 wt%, 400 MPa | L18 |
 | bulk LPSCl 이온전도도 | 1.02 mS/cm | pellet 400 MPa | L19 |
-| RNM의 FEM 대비 속도 | 32–98× |  | L66 |
+| RNM의 FEM 대비 속도 | 32–98× | box factor 35, 세 조성 | L66 |
 | SE 영률 | 22.1 GPa | LPSCl DEM 입력 | L21 |
 | replicate 산포 최대 | ±19 % | f_CAM 80 wt% | L108 |
 | replicate 산포 최소 | ±3 % | f_CAM 75 wt% | L107 |

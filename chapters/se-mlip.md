@@ -1,12 +1,12 @@
 # 원자간 퍼텐셜(MLIP) 방법론
 
-전해질 · 계면 · 장 `se-mlip` · 논문 32편 · 읽기 카드 32편
+전해질 · 계면 · 장 `se-mlip` · 논문 33편 · 읽기 카드 33편
 
 > 범용 MLIP의 정확도와 적용 범위, 미세조정, 불확실도 추정.
 
 ## 장 서문 — 범용 MLIP의 정적 오차는 수송 물성을 보증하지 않는다
 
-*읽기 카드 32편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-24*
+*읽기 카드 33편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
 
 범용 MLIP은 벌크 평형 근처의 에너지와 힘을 잘 맞힌다. 그러나 장벽, 확산계수, 표면과 계면 에너지에서는 계통 오차를 낸다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
 
@@ -40,9 +40,9 @@
 
 ### 불확실도의 한계
 
-앙상블 산포는 학습 분포 안에서만 오차를 따른다. Carrete et al. 2023에서 deep ensemble은 committee를 체계적으로 이기지 못했고, SrTiO₃ bulk에서 committee의 불확실도와 오차의 Spearman 상관은 0.90이었다. Kurniawan et al. 2026에서는 네 앙상블 모두 분포 밖 cold curve에서 σ가 평탄해지거나 줄었고, 검토 측은 특징공간 PCA만 분포 밖을 잡았다고 본다. Agarwal et al. 2026의 여섯 모델 위원회에서 표준편차와 힘 오차의 상관은 F r = 0.81이었지만, 검토 측은 위원회 표준편차가 실제 오차를 과소 추정한다고 본다. Carrete et al. 2023의 결론도 불확실도를 같은 퍼텐셜 안의 순위로만 쓰고 신뢰구간으로 읽지 말라는 것이다. [근거: Carrete et al. 2023 (`carrete2023_deep_ensembles_vs_committees`); Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
+앙상블 산포는 학습 분포 안에서만 오차를 따른다. Carrete et al. 2023에서 deep ensemble은 committee를 체계적으로 이기지 못했고, SrTiO₃ bulk에서 committee의 불확실도와 오차의 Spearman 상관은 0.90이었다. Kurniawan et al. 2026에서는 네 앙상블 모두 분포 밖 cold curve에서 σ가 평탄해지거나 줄었고, 검토 측은 특징공간 PCA만 분포 밖을 잡았다고 본다. Agarwal et al. 2026의 여섯 모델 위원회에서 표준편차와 힘 오차의 상관은 F r = 0.81이었지만, 검토 측은 위원회 표준편차가 실제 오차를 과소 추정한다고 본다. Carrete et al. 2023의 결론도 불확실도를 같은 퍼텐셜 안의 순위로만 쓰고 신뢰구간으로 읽지 말라는 것이다. 위원회 대신 DFT와의 에너지 차를 직접 예측한 You et al. 2026의 모형도 비정질에서는 R²가 0.051에 그쳐, 상황마다 라벨 50개로 다시 맞춰야 했다. [근거: Carrete et al. 2023 (`carrete2023_deep_ensembles_vs_committees`); Kurniawan et al. 2026 (`kurniawan2025_comparative_ensemble_uq_nnip`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`); You et al. 2026 (`you2026_scenario_adaptive_training_set_mlip_li2zrcl6_deepmd`)]
 
-불확실도를 관측량으로 옮기는 이론은 정적 열역학 평균에서 멈춰 있다. Imbalzano et al. 2020은 보정한 committee 산포를 재가중과 선형화로 g(r)과 융점 같은 정적 평균까지 전파했고, 액체 물에서 보정계수는 α = 2.1이었다. Grasselli et al. 2025는 직접 불확실도 공식이 모두 마할라노비스 거리의 변형이라고 정리했고, 편향보정 캘리브레이션에 최소 M = 4 멤버가 필요하다고 적었다. 같은 리뷰는 수송계수에는 엄밀한 전파 이론이 없고 여러 궤적을 돌리는 무차별 방식뿐이라고 적었다. Wilson et al. 2022의 배치 능동학습도 검토 측 판단으로는 더 정확한 퍼텐셜이 아니라 시드 사이에서 더 재현적인 퍼텐셜을 만들었다. [근거: Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`); Wilson et al. 2022 (`wilson2022_batch_active_learning_interatomic_potentials`)]
+불확실도를 관측량으로 옮기는 이론은 정적 열역학 평균에서 멈춰 있다. Imbalzano et al. 2020은 보정한 committee 산포를 재가중과 선형화로 g(r)과 융점 같은 정적 평균까지 전파했고, 액체 물에서 보정계수는 α = 2.1이었다. Grasselli et al. 2025는 직접 불확실도 공식이 모두 마할라노비스 거리의 변형이라고 정리했고, 편향보정 캘리브레이션에 최소 M = 4 멤버가 필요하다고 적었다. 같은 리뷰는 수송계수에는 엄밀한 전파 이론이 없고 여러 궤적을 돌리는 무차별 방식뿐이라고 적었다. Wilson et al. 2022의 배치 능동학습도 검토 측 판단으로는 더 정확한 퍼텐셜이 아니라 시드 사이에서 더 재현적인 퍼텐셜을 만들었다. 거꾸로 You et al. 2026의 고르기는 에너지 RMSE를 다른 여섯 방법보다 크게 낮췄지만 되풀이 산포는 싣지 않았다. [근거: Imbalzano et al. 2020 (`imbalzano2021_committee_uq_md_thermodynamic_averages`); Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`); Wilson et al. 2022 (`wilson2022_batch_active_learning_interatomic_potentials`); You et al. 2026 (`you2026_scenario_adaptive_training_set_mlip_li2zrcl6_deepmd`)]
 
 ### 이 장의 값
 
@@ -72,7 +72,7 @@
 4. Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`) — Li₆PS₅Cl을 포함해 미세조정 전략, 파운데이션 품질, 망각을 함께 비교한다.
 5. Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`) — 불확실도 공식을 하나로 묶고 수송계수 전파가 비어 있다는 판정선을 준다.
 
-## 이 장의 논문 (32편)
+## 이 장의 논문 (33편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -107,4 +107,5 @@
 | `wang2026_domain_oriented_universal_machine_learning_potential` | Wang et al. 2026 | Domain oriented universal machine learning potential enables fast exploration of chemical space of battery electrolytes | 전해질로 도메인을 좁힌 DeePMD 퍼텐셜이 전도도 최대 농도는 재현했지만, 절대값과 저온 수렴은 약하다. |
 | `wang2026_umlff_review_softening_forgetting_longrange` | Wang et al. 2026 | Universal machine learning force fields for materials simulation: from model construction to complex-system applications | 범용성은 힘장이 다룰 수 있는 화학·구조의 범위를 뜻하며, 확산이나 포논을 얼마나 잘 예측하는지는 해당 물성으로 따로 검증해야 한다. |
 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` | Jaekyun Yoo, Suyeon Ju 2026 | Accelerating Equivariant Interatomic Potentials for Molecular Dynamics through Radial Tabulation and Kernel Fusion | 거리별 가중치를 표에서 읽고 합성곱 연산을 묶자 기존 모델의 힘 오차 수준을 유지하면서 계산 시간과 메모리 사용량이 줄었다. |
+| `you2026_scenario_adaptive_training_set_mlip_li2zrcl6_deepmd` | You et al. 2026 | Scenario-Adaptive Learning Enables Generalizable Machine-Learning Potential across Complex Solid-State Electrolytes | 퍼텐셜이 크게 틀릴 구조를 예측해 200 라벨을 더하면, 다른 여섯 고르기로 더한 것보다 에너지, 힘, 비리얼 오차가 모두 작다. |
 | `zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill` | Zhang et al. 2026 | Constructing machine learning interatomic potentials with minimum amount of ab initio data | 범용 MLIP는 평균 오차가 작아도 장벽과 확산계수를 크게 틀리며, 약 200개 DFT 파인튜닝과 NEP 증류로 이를 고칠 수 있다. |

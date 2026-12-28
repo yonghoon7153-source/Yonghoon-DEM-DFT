@@ -75,7 +75,7 @@ MgO 코팅은 Li 금속과 만났을 때 Li₂S 생성이 적었고 LiMgO·LiMg 
 | ZnO 1 nm slab 밴드갭 | 0.4 eV | HSE06 slab 계산 | L185 |
 | Zr₃O Li 이동 장벽 | 1.4 eV | ZrO₂ 분해산물, CI-NEB | L190 |
 | 양극 계면 ΔE 예시 | −0.024 eV/atom | LiMn₂O₄ + Al₂O₃ 반응 | L181 |
-| MgO 코팅 전자전도도 비 | 0.11 |  | L120 |
+| MgO 코팅 전자전도도 비 | 0.11 | coated/uncoated, 25 °C 5 MPa | L120 |
 | MgO 코팅 대칭셀 안정 한계 | 0.9 mA/cm² | Li 대칭셀 CCD | L209 |
 
 ### 읽을 때 조심할 것

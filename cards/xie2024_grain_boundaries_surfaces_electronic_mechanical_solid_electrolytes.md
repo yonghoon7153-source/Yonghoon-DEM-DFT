@@ -71,8 +71,8 @@ Li₆PS₅Cl의 bulk HSE06 띠 간격은 3.3 eV이지만 그림의 변화량은 
 |---|---|---|---|
 | Li₆PS₅Cl 벽개 에너지 W_f | 0.43 J m⁻² | 화학량론 (111), PBE | L45 |
 | Li₆PS₅Cl 입계 분리 일 범위 | 0.11–1.02 J m⁻² | 쌍정 입계 모형 11개 | L715 |
-| Li₆PS₅Cl 입계 K_Ic 추정 | 0.038 MPa√m |  | L45 |
-| Li₆PS₅Cl bulk K_Ic 추정 | 0.105 MPa√m |  | L100 |
+| Li₆PS₅Cl 입계 K_Ic 추정 | 0.038 MPa√m | W_ad^min, E 50 % 가정 | L45 |
+| Li₆PS₅Cl bulk K_Ic 추정 | 0.105 MPa√m | W_f, 문헌 E 22.1 GPa | L100 |
 | Li₆PS₅Cl bulk 띠 간격 | 3.3 eV | HSE06 | L101 |
 | LLZO 계산 K_Ic | 0.56 MPa√m | W_f 1.8, 실험 0.60과 비교 | L473 |
 

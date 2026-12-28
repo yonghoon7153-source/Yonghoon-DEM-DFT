@@ -6,7 +6,7 @@
 
 ## 장 서문 — 황화물 전해질은 무르다는 데 모였지만 인성은 아직 어림에 머문다
 
-*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-24*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-25*
 
 황화물 고체전해질이 얼마나 무르고 어떻게 부서지는지가 첫째 질문이다. 압력, 공정, 공극이 전도도와 열 전달을 어떻게 바꾸는지가 둘째 질문이다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`); Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Böger et al. 2023 (`boger2023_thermal_conductivity_argyrodite_lgps`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`)]
 

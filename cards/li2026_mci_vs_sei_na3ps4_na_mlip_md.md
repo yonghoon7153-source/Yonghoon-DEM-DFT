@@ -1,4 +1,4 @@
-# Distinguishing the mixed conduction interphase: a machine learning molecular dynamics study on the Na₃PS₄ /Na battery interface
+# Distinguishing the mixed conduction interphase: a machine learning molecular dynamics study on the Na₃PS₄/Na battery interface
 
 *Na₃PS₄‖Na 계면상은 느려지지만 멈추지 않고 자란다*
 

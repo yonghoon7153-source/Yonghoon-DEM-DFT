@@ -1,12 +1,12 @@
 # 양극 소재 화학-기계 열화
 
-전지 진단 · BMS · 장 `bms-cam-degrade` · 논문 12편 · 읽기 카드 12편
+전지 진단 · BMS · 장 `bms-cam-degrade` · 논문 13편 · 읽기 카드 13편
 
 > Ni-rich NCM의 격자 변형과 균열, 계면상, 화학-기계 용량 감소.
 
 ## 장 서문 — Ni가 많을수록 격자는 크게 줄지만 열화 연결은 상관 수준이다
 
-*읽기 카드 8편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 9편을 엮어 쓴 글 · 항목 31개 중 31개 검증 통과 · 2026-12-28*
 
 층상 Ni-rich 양극에서 Ni 비율이 오르면 충전 중 격자 부피 수축이 커진다는 결과는 네 편의 측정이 같은 방향으로 받친다. 수축의 큰 몫은 깊은 충전에서 c축이 무너지면서 생긴다. [근거: Ishidzu K. et al. 2016 (`ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade`); de Biasi L. et al. 2017 (`debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft`)]
 
@@ -31,6 +31,8 @@ Ni 비율이 클수록 충전 중 단위포 부피가 더 크게 줄어든다는
 균열이나 격자 수축이 용량 감소를 부른다는 연결은 어느 논문에서도 대비의 상관을 넘지 못했다. Kondrakov et al. 2017의 균열 비교 논문은 50 사이클 뒤 NCM811에 입계 균열 그물이 생겼다고 적었지만, 검토 측은 사진이 상태당 한 장이고 균열 밀도와 폭이 정량되지 않았다고 본다. 이 논문의 초록은 관계를 establish한다고 적었으나 본문은 같은 연결을 가설로 적었다. Ishidzu et al. 2016은 원문 스스로 인과를 부피가 아니라 계면 부반응에 걸었다. de Biasi et al. 2017에서는 고Ni NCM의 용량 유지가 오히려 더 좋았고, 원문은 수명이 전해질 산화 같은 격자 밖 요인에도 좌우된다고 읽었다. [근거: Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`); Ishidzu K. et al. 2016 (`ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade`); de Biasi L. et al. 2017 (`debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density`)]
 
 균열이 입자를 전기적으로 고립시키느냐에서 원문끼리 갈린다. Ishidzu et al. 2016은 R2가 크게 늘지 않았으므로 균열이 입자를 고립시키지 않았다고 보고, R3 증가를 전해질과의 부반응으로 해석했다. Kondrakov et al. 2017의 균열 비교 논문은 파괴가 새 반응 표면과 전기 접촉 손실로 이어진다고 서술했다. 검토 측은 Ishidzu et al. 2016의 R2도 ×2.6–3.0 올랐고 완전히 고립된 입자는 저항이 아니라 용량에서 빠진다며, 배제 추론이 약하다고 본다. [근거: Ishidzu K. et al. 2016 (`ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`)]
+
+균열이 연 새 표면은 정전용량으로 읽을 수 있지만, 그 값이 늘 표면적과 맞는 것은 아니다. Oswald et al. 2020은 액체 전해액 속 NCM622 전극을 눌러 입자를 깨뜨리면 정전용량과 크립톤 흡착 표면적이 67 %와 65 %로 함께 는다고 적었다. 사이클을 돌린 전극에서는 충전 전압이 높을수록 정전용량이 더 늘었고, 부피가 거의 변하지 않는 LTO는 늘지 않았다. 그러나 303 사이클 뒤에는 활물질 몫의 정전용량이 약 3.8배, 표면적이 약 9.4배로 갈라졌다. 원문은 크립톤이 전해액보다 작은 구멍까지 들어가기 때문일 것으로 보았고, 검토 측은 어느 면적을 기준으로 삼느냐가 답을 바꾼다고 본다. [근거: Oswald et al. 2020 (`oswald2020_ncm-capacitance-vs-bet-area-cracking`)]
 
 ### 고체전지의 균열 효과
 
@@ -61,7 +63,7 @@ Ni 비율이 클수록 충전 중 단위포 부피가 더 크게 줄어든다는
 
 - 고체전지에서 접촉 손실과 진짜 활물질 손실을 가른 측정이 없다. Conforto et al. 2021의 활성 질량은 둘의 합이고, 원문은 이 합 전체를 접촉 손실로 불렀다. 우리 쪽에서 이 m_act(N)은 우리 적합이 내는 LAM_PE 라벨과 같은 층의 양이라 접촉 손실과 LAM_PE를 가르는 우리 물음에는 답하지 않는다. [근거: Conforto et al. 2021 (`conforto2021_chemo-mechanical-ncm-active-mass-eis-psd`)]
 - Li 함량 축이 모두 통과 전하로 세어져 있어 서로 다른 논문의 격자 곡선과 계산을 같은 눈금에 놓을 근거가 없다. 검토 측 재현에서 같은 연구망의 두 NCM622 교정은 같은 격자를 x로 ≈0.067 다르게 읽는다. Kondrakov et al. 2017의 붕괴 기구 논문도 화학 분석 없이 전처리 셀 충전 첫 점을 1.00으로 두었다. [근거: de Biasi L. et al. 2017 (`debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`)]
-- 균열을 수로 잰 자료가 거의 없어 균열 양과 용량 감소를 같은 축에 놓을 수 없다. 정량은 Han et al. 2021의 다결정 균열 면적 분율 하나이고, 이 값은 첫 충전 3.93%에서 첫 방전 1.33%로 SOC에 따라 열리고 닫힌다. 다른 논문의 균열은 상태당 한 시야의 정성 영상이다. [근거: Han Y. et al. 2021 (`han2021_single-vs-polycrystalline-nca-sulfide-halide-se`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`); Jung S.H. et al. 2020 (`jung2020_ni-rich-compliant-microstructure-ncm-assb`)]
+- 균열을 수로 잰 자료가 거의 없어 균열 양과 용량 감소를 같은 축에 놓을 수 없다. Han et al. 2021의 다결정 균열 면적 분율은 첫 충전 3.93%에서 첫 방전 1.33%로 SOC에 따라 열리고 닫힌다. Oswald et al. 2020의 정전용량은 리튬을 완전히 채운 상태에서 재므로 이렇게 열렸다 닫히는 틈을 잡지 못한다. 나머지 논문의 균열은 상태당 한 시야의 정성 영상이다. [근거: Han Y. et al. 2021 (`han2021_single-vs-polycrystalline-nca-sulfide-halide-se`); Oswald et al. 2020 (`oswald2020_ncm-capacitance-vs-bet-area-cracking`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`); Jung S.H. et al. 2020 (`jung2020_ni-rich-compliant-microstructure-ncm-assb`)]
 - c축 붕괴가 한 상의 연속 변화인지 상 분율 변화인지는 정해지지 않았다. Kondrakov et al. 2017의 붕괴 기구 논문은 전 구간을 R-3m 단상으로 정련해 이 둘을 가르지 않았다. [근거: Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft`)]
 
 ### 먼저 읽을 논문
@@ -72,7 +74,7 @@ Ni 비율이 클수록 충전 중 단위포 부피가 더 크게 줄어든다는
 4. Ruess R. et al. 2020 (`ruess2020_ncm-cracking-kinetics-liquid-vs-solid-electrolyte`) — 같은 분말을 액체셀과 고체셀에 넣어 균열이 두 셀에서 다르게 작동함을 보인다.
 5. Conforto et al. 2021 (`conforto2021_chemo-mechanical-ncm-active-mass-eis-psd`) — 고체전지 용량 감쇠를 활성 질량과 확산 경로로 나눈 정량 시도이고 그 한계도 함께 보인다.
 
-## 이 장의 논문 (12편)
+## 이 장의 논문 (13편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -83,6 +85,7 @@ Ni 비율이 클수록 충전 중 단위포 부피가 더 크게 줄어든다는
 | `kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft` | Kondrakov A.O. et al. 2017 | Charge-Transfer-Induced Lattice Collapse in Ni-Rich NCM Cathode Materials during Delithiation | NCM811의 c축 붕괴는 operando XRD로 측정됐고, 원인으로 든 O 2p에서 Ni eg로의 전하이동 시점은 DFT 네 점에 기대고 있다. |
 | `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb` | Koerver et al. 2018 | Chemo-mechanical expansion of lithium electrode materials – on the route to mechanically optimized all-solid-state batteries | 전극 재료의 부피 변화는 구속된 고체전지에 응력을 만들고, 충전 때 줄어드는 양극과 늘어나는 양극을 섞으면 그 응력 변화가 거의 사라진다. |
 | `jung2020_ni-rich-compliant-microstructure-ncm-assb` | Jung S.H. et al. 2020 | Ni-Rich Layered Cathode Materials with Electrochemo-Mechanically Compliant Microstructures for All-Solid-State Li Batteries (Adv. Energy Mater. 10, 1903360) + SI | 무작위 방위의 NCA80은 첫 사이클부터 부서지고, 방사 정렬 막대 입자의 FCG75는 부피 변화를 받아내 앞선다고 원문은 적었다. |
+| `oswald2020_ncm-capacitance-vs-bet-area-cracking` | Oswald et al. 2020 | Novel Method for Monitoring the Electrochemical Capacitance by In Situ Impedance Spectroscopy as Indicator for Particle Cracking of Nickel-Rich NCMs: Part I | 전극을 눌러 NCM622 입자를 깨뜨리면 정전용량과 표면적이 같은 비율로 늘지만, 303 사이클 뒤에는 활물질 몫이 약 3.8배와 약 9.4배로 갈라진다. |
 | `ruess2020_ncm-cracking-kinetics-liquid-vs-solid-electrolyte` | Ruess R. et al. 2020 | Influence of NCM Particle Cracking on Kinetics of Lithium-Ion Batteries with Liquid or Solid Electrolyte (J. Electrochem. Soc. 167, 100532) + Supporting Information | 첫 충전 중 NCM811 균열에 액체 전해질이 스며 겉보기 확산과 전하이동이 빨라지고, 강성 고체전해질 셀은 그 이득을 얻지 못한다. |
 | `shi2020_assb_cathode_contact_loss_fib_sem_tomography` | Shi et al. 2020 | Characterization of mechanical degradation in an all-solid-state battery cathode | 후기에는 양극 입자 곁에서 이어진 균열이 보였고, 재가압 시험에서는 급락한 방전용량이 약 80 mAh g⁻¹까지 돌아왔다. |
 | `conforto2021_chemo-mechanical-ncm-active-mass-eis-psd` | Conforto et al. 2021 | Quantification of the Impact of Chemo-Mechanical Degradation on the Performance and Cycling Stability of NCM-Based Cathodes in Solid-State Li-Ion Batteries | 다결정 NCM811의 용량 감쇠를 활성 질량 손실과 확산 경로 연장으로 나눴지만, 접촉 손실과 LAM은 가르지 못했다. |

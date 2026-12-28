@@ -1,14 +1,14 @@
 # 인접 분야와 기초 이론
 
-전해질 · 계면 · 장 `se-adjacent` · 논문 42편 · 읽기 카드 42편
+전해질 · 계면 · 장 `se-adjacent` · 논문 43편 · 읽기 카드 43편
 
 > 표면 · 점착 이론, 전도성 고분자 바인더, 수계 전지 등 축 밖에서 참고하는 문헌.
 
 ## 장 서문 — 인접 문헌의 숫자는 조건을 붙여야만 옮길 수 있다
 
-*읽기 카드 42편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
+*읽기 카드 43편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
 
-고체전지 연구가 축 밖에서 참고하는 문헌은 네 갈래다. 표면 에너지와 점착 이론, 술폰산 고분자 바인더, 우주용 전지의 저온 운용, 궤도 데이터센터의 전력 설계가 그것이다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Penni J. Dalton 2021 (`dalton2021_iss_liion`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`)]
+고체전지 연구가 축 밖에서 참고하는 문헌은 크게 네 갈래다. 표면 에너지와 점착 이론, 술폰산 고분자 바인더, 우주용 전지의 저온 운용, 궤도 데이터센터의 전력 설계가 그것이다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Penni J. Dalton 2021 (`dalton2021_iss_liion`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`)]
 
 여러 카드에서 검토 측은 원문의 숫자가 몇 가지 조건에 묶여 있다고 본다. 측정 정의, 범함수, 덮임률, 운용 온도가 그런 조건이며, 이를 떼어 내고 옮기면 안 된다는 것이다. [근거: Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`); Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`); Spencer et al. 2022 (`spencer2022_review_tco_band_structure_oxides`); Moore et al. 2024 (`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`); Gan et al. 2026 (`gan2026_defective_carbon_orr_selectivity_review`); Wu et al. 2026 (`wu2026_tmd_intercalation_engineering_review`)]
 
@@ -20,11 +20,11 @@
 
 배터리 소재의 표면 에너지는 계산과 측정 모두 비어 있다. Fowkes 1964에는 NCM이나 황화물 값이 없다. Van Oss et al. 1988의 산화물·황화물 분류는 측정값이 아니라고 검토 측은 본다. Kim et al. 2012는 LiNiO₂의 표면 에너지가 모든 면에서 LiCoO₂보다 낮다고 계산했지만, 검토 측은 48 원자 슬랩이 크기에 수렴하지 않아 순위와 방향만 믿을 만하다고 본다. Mohammadi-Jam · Waters 2014의 IGC는 분말의 분산 성분을 재지만 값이 덮임률에 따라 크게 바뀌어, 우리는 NCM과 SE 분말을 같은 기계, 같은 덮임률, 같은 온도에서 재야 판가름 비의 분산 부분을 얻을 수 있다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Kim et al. 2012 (`kim2012_lno_lco_surface_energy_morphology_dft`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`)]
 
-### 계산값이 묶인 조건
+### 숫자가 묶인 조건
 
 Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따라 달라진다. Giovannetti et al. 2008은 LSDA로 Ag를 약결합군으로 나눴지만, 검토 측은 그 에너지가 vdW 보정 없는 값이라 점착 크기로 쓰면 안 된다고 본다. Maurer et al. 2015에서는 그래핀/Ag(111)의 vdW^surf 위에 MBD를 얹자 결합이 72에서 45 meV/C로 줄었고, 이 계에는 실험값이 없다. 실험 앵커는 Wang et al. 2015가 잰 흑연 비정합 벽개에너지 0.37 ± 0.01 J/m²이고, AB 값 0.39 ± 0.02 J/m²는 여기에 이론 σ₀를 더한 합성값이다. 그래서 우리 W는 분산 모델을 조건으로 붙여 적어야 한다. [근거: Giovannetti et al. 2008 (`giovannetti2008_doping_graphene_metal_contacts`); Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`); Wang et al. 2015 (`wang2015_graphite_cleavage_energy`)]
 
-전자구조 보정값과 대규모 계산도 같은 이유로 옮겨 쓰기 어렵다. Moore et al. 2024는 Ni의 선형 응답 Ueff가 5.258 ± 0.773 eV로 퍼진다고 적었다. MP 기본값 6.2 eV는 그 평균을 표준편차 하나보다 조금 더 웃돈다. 원문은 국소 투영 방식이 다른 Quantum ESPRESSO에 VASP 값을 옮길 수 없다고 밝혔다. Xu, Zhang et al. 2026은 1,132만 원자 Li/LGPS 계면을 O(N) DFT로 풀었지만, 검토 측은 정확도 검증 수치가 없어 재료 결과의 근거로 인용할 수 없다고 본다. [근거: Moore et al. 2024 (`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`); Xu, Zhang et al. 2026 (`xu2026_xlsdft_linear_scaling_100m_atoms`)]
+전자구조 보정값, 대규모 계산, 상용 셀의 진단 지표도 같은 이유로 옮겨 쓰기 어렵다. Moore et al. 2024는 Ni의 선형 응답 Ueff가 5.258 ± 0.773 eV로 퍼진다고 적었다. MP 기본값 6.2 eV는 그 평균을 표준편차 하나보다 조금 더 웃돈다. 원문은 국소 투영 방식이 다른 Quantum ESPRESSO에 VASP 값을 옮길 수 없다고 밝혔다. Xu, Zhang et al. 2026은 1,132만 원자 Li/LGPS 계면을 O(N) DFT로 풀었지만, 검토 측은 정확도 검증 수치가 없어 재료 결과의 근거로 인용할 수 없다고 본다. Kim et al. 2027이 액체 전해질 원통형 셀의 충전 끝 저항으로 만든 지표는 10회째 SOH와 r = 0.75로 이어졌지만, 검토 측은 이 값을 다른 셀 설계나 전고체 셀의 기준으로 쓰지 말라고 적었다. [근거: Moore et al. 2024 (`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`); Xu, Zhang et al. 2026 (`xu2026_xlsdft_linear_scaling_100m_atoms`); Kim et al. 2027 (`kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells`)]
 
 ### 술폰산 고분자의 몫
 
@@ -72,7 +72,7 @@ Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따�
 4. Penni J. Dalton 2021 (`dalton2021_iss_liion`) — 우주용 리튬이온 배터리의 셀 격리, 열 차단, 온도 제어 기준선을 한 번에 정리한다.
 5. Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`) — 식 시간과 부하로 배터리 에너지와 질량을 구하는 계산 틀을 가장 명시적으로 적었다.
 
-## 이 장의 논문 (42편)
+## 이 장의 논문 (43편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -118,3 +118,4 @@ Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따�
 | `wu2026_tmd_intercalation_engineering_review` | Wu et al. 2026 | Recent progress in intercalation engineering of transition metal dichalcogenides for energy storage and conversion | 층상 TMD 삽입 공학을 113편 인용으로 정리한 리뷰이며, 인용된 계산값은 조건이 빠져 그대로 옮겨 쓸 수 없다. |
 | `xu2026_xlsdft_linear_scaling_100m_atoms` | Xu, Zhang et al. 2026 | Extreme-Scale Linear-Scaling Kohn-Sham DFT at 100 Million Atoms: Bridging Quantum Simulations and Experiments | 밀도행렬 근시안성으로 KS-DFT를 O(N)으로 만들어 2억 원자 Si와 1,132만 원자 Li/LGPS 계면을 풀었지만 정확도 검증은 없다. |
 | `yu2026_pvdf_mos2_anion_solvent_confinement` | Yu et al. 2026 | Composite Polymer Electrolytes With Hierarchical Confinement of Anions and Solvents for Stable Solid‐State Li Metal Batteries | MoS₂ 필러 7.5 wt%는 PVDF 막의 전도도와 Li 금속 계면 안정성을 함께 높였지만, 이를 받치는 계산은 약하다. |
+| `kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells` | Kim et al. 2027 | Kinetic diagnostic framework for early-life screening of Li-ion batteries prone to Li-plating-induced deterioration in health | Li 석출 위험을 가리려고 처음에 잰 충전 끝 저항 신호는 10회째 건강 상태(SOH)와 이어지지만, 처음 용량이 더 세게 이어진다. |

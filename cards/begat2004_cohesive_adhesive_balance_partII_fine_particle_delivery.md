@@ -73,8 +73,8 @@ lactose에 대한 Λ₁₂는 salbutamol이 16.88 ± 0.91, budesonide가 0.22 ±
 | budesonide의 lactose에 대한 Λ₁₂ | 0.22 ± 0.21 | Part I AFM 비, n = 3 | L106 |
 | salbutamol 혼합물 함량 RSD | 4.2 % | lactose와 1 : 1 혼합 | L114 |
 | budesonide 혼합물 함량 RSD | 28.1 % | lactose와 1 : 1 혼합 | L114 |
-| budesonide 약물만 FPF | 63.4 ± 3.4 |  | L122 |
-| salbutamol 약물만 FPF | 13.7 ± 0.5 |  | L120 |
+| budesonide 약물만 FPF | 63.4 ± 3.4 | Turbuhaler, n = 3 | L122 |
+| salbutamol 약물만 FPF | 13.7 ± 0.5 | Turbuhaler, n = 3 | L120 |
 
 ### 읽을 때 조심할 것
 

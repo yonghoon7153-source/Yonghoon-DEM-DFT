@@ -71,9 +71,9 @@ Li₆PS₅Cl(LPSCl)은 4.3 wt% HNBR 시트와 분말로 전도도 비교에만 �
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| springback, 3 wt% HNBR | 6.7 % |  | L148 |
-| springback, 4.3 wt% HNBR | 10.4 % |  | L151 |
-| in-die 최대 이온전도도, LPS 분말 | 0.26 mS/cm |  | L102 |
+| springback, 3 wt% HNBR | 6.7 % | 1 mm/min, 500 N(≈640 MPa) | L148 |
+| springback, 4.3 wt% HNBR | 10.4 % | 5 mm/min, 500 N(≈640 MPa) | L151 |
+| in-die 최대 이온전도도, LPS 분말 | 0.26 mS/cm | 적층압 1.3 GPa, 25 °C | L102 |
 | LPSCl 분말 이온전도도 | 1.18 mS/cm | 100 MPa · 40 °C 예압, 적층 25 MPa | L89 |
 | 최대 접착 강도 | 1.27 MPa | 3 wt% 시트, 100 MPa, 100 °C | L79 |
 | 격자 미세변형, LPS 분말 | 3.9 % | 1.5 GPa 압축 뒤, 원분말 1 % | L114 |

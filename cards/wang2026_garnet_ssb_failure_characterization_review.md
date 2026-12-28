@@ -76,7 +76,7 @@ LLZO는 Li와 닿으면 얇은 정방 상간을 만든다. in situ TEM과 EELS O
 | 용융 Li 접촉각 | 95° | LLZO 위, Li₂CO₃ 위는 146° | L102 |
 | Li 접촉 상간 두께 | ~6 nm | t-LLZO, in situ TEM·EELS | L108 |
 | 계산 환원 한계 | ~0.05 V | LLZO 제1원리 전압 곡선 | L112 |
-| LLZO 임계 전류 밀도 | 0.5–1.5 mA cm⁻² |  | L619 |
+| LLZO 임계 전류 밀도 | 0.5–1.5 mA cm⁻² | 상온, 인용 [108, 109] | L619 |
 
 ### 읽을 때 조심할 것
 

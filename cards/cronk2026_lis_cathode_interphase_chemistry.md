@@ -74,9 +74,9 @@ Li₂S 양극에 대해서도 검토 측은 기구가 판정되지 않았다고 
 | Li₂S 1-step 양극 첫 사이클 용량 | 723 mAh g⁻¹ | 30 wt% Li₂S, C/20, Li₀.₅In | L131 |
 | 밀링 후 Li₂S 양극 XANES LCF 조성 | LPSCl 33.2 / LPS 31.2 / Li₂S 35.6 wt% | Li₂S/LPSCl/C pristine | L106 |
 | S 양극 1-step 대 대조 공정 첫 방전 용량 | 1451 / 599 / 183 mAh g_S⁻¹ | 1-step / multi-step / 손혼합 | L190 |
-| TGA 미회수 S | 6.5 wt% |  | L92 |
-| S/LPSCl 복합체 이온전도도 변화 | 2.1×10⁻⁵ S cm⁻¹ |  | L121 |
-| 방전 용량 기여(미반응 S / Li₃PS₄₊ₙ / LPSCl) | 83.3 / 7.5 / 9.2 % |  | L226 |
+| TGA 미회수 S | 6.5 wt% | 1-step S 양극, N₂, 450 °C | L92 |
+| S/LPSCl 복합체 이온전도도 변화 | 2.1×10⁻⁵ S cm⁻¹ | 무탄소, 500 rpm 1 h | L121 |
+| 방전 용량 기여(미반응 S / Li₃PS₄₊ₙ / LPSCl) | 83.3 / 7.5 / 9.2 % | 30 wt% S, 2.5 mg 전극 | L226 |
 
 ### 읽을 때 조심할 것
 

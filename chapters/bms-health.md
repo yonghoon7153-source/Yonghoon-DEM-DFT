@@ -6,7 +6,7 @@
 
 ## 장 서문 — 건강 예측 ML은 용량을 맞히지만 열화 모드는 가르지 못한다
 
-*읽기 카드 12편을 엮어 쓴 글 · 항목 30개 중 28개 검증 통과 · 2026-12-07*
+*읽기 카드 12편을 엮어 쓴 글 · 항목 30개 중 28개 검증 통과 · 2026-12-08*
 
 여기 모은 연구들은 충방전 곡선, EIS, 형성 데이터에서 SOH와 수명을 얼마나 맞히는지 묻는다. 그 예측을 얼마나 믿고 해석할 수 있는지도 함께 묻는다. [근거: Zhang et al. 2020 (`zhang2020_eis-gpr-capacity-rul`); Roman et al. 2021 (`roman2021_ml-pipeline-soh-estimation-uncertainty`); Kim et al. 2023 (`kim2023_graphite-heterogeneity-lifetime`); Su et al. 2024 (`su2024_drt-soh-health-features`); Rhyu et al. 2025 (`rhyu2025_systematic-feature-design-formation`); Thelen et al. 2024 (`thelen2024_probabilistic-ml-battery-health-review`)]
 

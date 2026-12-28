@@ -67,7 +67,7 @@ O, S, Co를 하나씩 열어 보면 황화물과 LCO는 음이온 쪽에서 안�
 
 | 항목 | 값 | 맥락 | 근거 |
 |---|---|---|---|
-| 황화물–LCO 닫힌계 상호 반응 에너지 | −340 ~ −564 meV/atom |  | L43 |
+| 황화물–LCO 닫힌계 상호 반응 에너지 | −340 ~ −564 meV/atom | LGPS·Li₃PS₄ × LCO·Li₀.₅CoO₂ | L43 |
 | 산화물 SE–LCO 상호 반응 에너지 | 0 ~ −53 meV/atom | 산화물 SE × LCO, 닫힌계 | L43 |
 | Li₃PS₄ 산화 개시 전압 | 2.31 V | SE 단독, 산물 S, P₂S₅ | L138 |
 | Li₃PS₄–LCO 전위 아래 mutual 범위 | [−737, −594] meV per non-Li atom | 2–5 V, 비-Li 원자당 | L148 |
