@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 520편 · 생성 2026-12-28
+> digest 521편 · 생성 2026-12-28
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -467,7 +467,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (99편)
+## 기타 (100편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -551,6 +551,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sakuda2013_sulfide_mechanical_property` | 황화물 SE의 "유리한 기계적 물성" — 상온 가압소결·Young's modulus·이온전도도 — Sakuda (Sci. Rep. 2013) | DEM | 2026-07-28 | 🖼 9 |
 | `sakuda2017_assb_electrode_sheets_slurry_coating_sulfide` | Li₃PS₄–SBS 자립 시트를 330·410 MPa로 성형하면 상대밀도 80·85%, 25 °C 이온전도도 0.1·0.2 mS cm⁻¹ — 제조압 두 점은 수송의 결과 전 대조에 쓸 수 있지만 측정 중 스택압 곡선은 아니며, 양극 반쪽 셀의 결합제 임피던스와도 별개다 — Sakuda et al. (Journal of T | 실험 · 황화물 유리 전해질/복합전극 슬러리 코팅 · 시트 성형압–상대밀도–이온전도도 · 반쪽 셀 EIS 및 | 2026-11-30 | 🖼 9 |
 | `sammis1986_brittle_porous_solids_compression_crack_growth_from_pores` | 둥근 구멍이 든 취성 고체는 눌러도 구멍의 두 극에 인장이 생겨 누르는 축에 나란히 갈라진다 — 옆 압력이 축 압력의 1/3 (원통 구멍) · 약 0.28–0.29 (구 기공 · ν 0.25) 에 닿으면 그 인장이 사라진다 — ⚠ 구멍 둘레 응력장은 앞선 해를 가져온 것이고, 이 논문이 낸 것은 균열의 K_I · 안정 성 | 이론 (선형 탄성 파괴 역학 · 보 굽힘 · continuum damage) + 시편 실험 (유리 · PMM | 2026-12-28 | 🖼 82 |
+| `schubert2026_pouch_vs_press_cell_low_stack_pressure_ncm82_lpscl_three_electrode` | 같은 재료라도 셀 꼴이 낮은 압력의 수명을 가른다 — NCM82 · Li₆PS₅Cl · In/InLi 셀을 1 MPa 에서 1C 로 100 회 돌리면 시트 파우치는 ≈78 mAh/g 이 남고 가루 펠릿 프레스 셀은 50 회 무렵 거의 0 이 되지만, 25 MPa 의 첫 용량은 둘 다 ≈125 로 같다 · 저자는 0 MPa | experiment (파우치 pouch 셀 ↔ 프레스 press 셀 · 도는 스택압 stack pressur | 2026-12-28 | 🖼 41 |
 | `schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode` | 375 MPa 로 미리 누른 NCM82 + Li₆PS₅Cl 양극 (70 : 30 wt · 탄소 없음) 은 빼지 않고 50 MPa 로 내리면 전자 유효 전도도만 거의 절반이 되고 이온은 거의 그대로지만, 2 MPa 까지 뺐다가 50 MPa 를 다시 걸면 전자는 1/4–1/3 만 남고 이온도 15–23 % 준다 (빼지 않고  | experiment (대칭 셀 impedance · T형 tlm · 스택압 2–375 MPa 세 번 오르내림 | 2026-12-27 | 🖼 50 |
 | `shenouda2020_dem_metal_powder_am_liggghts_tutorial` | 금속분말 AM을 위한 DEM 해석 + LIGGGHTS-PUBLIC 시뮬레이션 튜토리얼 — Shenouda & Hoff (LLNL 기술보고서 2020) | DEM (LIGGGHTS-PUBLIC; AM 분말 흐름/안식각 + 단계별 튜토리얼) | 2026-06-26 | 🖼 26 |
 | `shi2026_argyrodite_stack_pressure_viscoplastic_deformation` | Stack pressure effects and viscoplastic deformation in argyrodite solid-state electrolyte — Shi et al. (Matter 2026, 9, 102767) | exp + FEM (Li/LPSCl/Li 대칭셀 CCD · 영전류 유지 · nanoindentation ·  | 2026-11-24 | 🖼 25 |
