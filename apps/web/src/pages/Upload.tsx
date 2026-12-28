@@ -134,6 +134,33 @@ export function Upload() {
   )
 }
 
+const OUTCOME_BADGE: Record<string, string> = {
+  duplicate: '이미 있던 파일',
+  covered: '바뀐 것 없음',
+  extended: '갱신됨',
+}
+
+/** 올린 파일이 셀에 무엇을 했는지.  새 계측이면 덧붙일 말이 없다.
+ *
+ *  도는 셀의 파일을 며칠에 한 번씩 다시 올리는 것이 랩의 일상이다.  옛 사본을 올리면 셀은
+ *  그대로인데, 그 말을 안 하면 "인식이 안 된다" 로 읽힌다 (2026-12-28). */
+function outcomeNote(run: Run): string | null {
+  const now = run.active_cycles ?? run.complete_cycle_count
+  const newer = '실험이 더 돌았다면 측정 PC 에서 파일을 다시 복사해 올려 주세요.'
+  switch (run.outcome) {
+    case 'duplicate':
+      return `똑같은 파일이 이미 올라와 있어 바뀐 것이 없습니다 — 완료 ${now} 사이클. ${newer}`
+    case 'covered':
+      return `같은 실험이 이미 이만큼 올라와 있어 바뀐 것이 없습니다 — 완료 ${now} 사이클. ${newer}`
+    case 'extended':
+      return run.before_cycles === now
+        ? `같은 실험을 더 길게 담은 파일이라 앞서 올린 것을 대신합니다 — 완료 사이클은 ${now}개로 그대로입니다.`
+        : `같은 실험을 더 길게 담은 파일이라 앞서 올린 것을 대신합니다 — 완료 ${run.before_cycles} → ${now} 사이클.`
+    default:
+      return null
+  }
+}
+
 function UploadResult({ result }: { result: Result }) {
   if (result.error) {
     return (
@@ -145,11 +172,15 @@ function UploadResult({ result }: { result: Result }) {
   const run = result.run
   if (!run) return null
   const schedule = run.schedule ?? {}
+  const note = outcomeNote(run)
+  const unchanged = run.outcome === 'duplicate' || run.outcome === 'covered'
   return (
     <div className="col" style={{ gap: 4 }}>
       <div className="row">
         <strong>{run.original_name}</strong>
-        <span className="badge finished">읽음</span>
+        <span className={`badge ${unchanged ? 'warn' : 'finished'}`}>
+          {OUTCOME_BADGE[run.outcome ?? ''] ?? '읽음'}
+        </span>
         {run.sample_name ? (
           <Link className="tiny" to={`/samples/${run.sample_id}`}>
             {run.sample_name} 으로
@@ -169,9 +200,10 @@ function UploadResult({ result }: { result: Result }) {
         {run.cycle_count ?? 0}{' '}
         사이클 · {dateTime(run.start_time)} → {dateTime(run.end_time)}
       </div>
+      {note ? <div className="small">{note}</div> : null}
       {/* 막 시작한 셀이다.  숫자가 비어 있는 셀 화면으로 넘어가기 **전에** 말해야
           한다 — 거기서 보면 "인식이 안 됐다" 로 읽힌다. */}
-      {!run.complete_cycle_count && !run.parse_error ? (
+      {!run.complete_cycle_count && !run.active_cycles && !run.parse_error ? (
         <div className="small">
           파일은 정상으로 읽었습니다. 충전과 방전을 한 번씩 마친 사이클이 아직 없어
           용량·유지율은 비어 있습니다 — 지금까지의 곡선은 셀 화면에 있습니다.

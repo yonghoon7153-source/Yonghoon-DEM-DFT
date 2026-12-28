@@ -479,3 +479,47 @@ def test_deleting_the_longer_file_gives_the_shorter_one_its_place_back(client):
     assert [c["cycle"] for c in cycles] == [1, 2, 3]
     left = client.get("/api/runs", params={"sample_id": sample["id"]}).json()
     assert [r["superseded_by"] for r in left] == [None]
+
+
+# --- 다시 올린 파일이 셀에 무엇을 했는가 -----------------------------------------
+#
+# 랩 2026-12-28: "동료가 파일을 업로드 했는데 인식이 안되거든?".  서버는 읽었고 셀에도
+# 붙였다 — 같은 실험의 90 사이클짜리가 이미 있어서 화면이 바뀔 것이 없었을 뿐이다.
+# 답이 "읽음" 한마디라 올린 사람은 그것을 알 길이 없었다.
+
+def test_an_upload_says_what_it_did_to_the_cell(client):
+    start = synthetic.ticks_ago(60 * 60 * 24)         # 세 파일이 한 계측이다
+    short, middle, long_ = (
+        synthetic.build_wrd(synthetic.make_cycles(n_cycles=n, points_per_branch=20,
+                                                  start_ticks=start), start_ticks=start)
+        for n in (3, 4, 5))
+    sample = client.post("/api/samples", json={"name": "구동셀"}).json()["id"]
+
+    def upload(payload):
+        body = _upload(client, payload, name="cell_059.wrd", sample_id=sample).json()
+        return body["outcome"], body["before_cycles"], body["active_cycles"]
+
+    assert upload(short) == ("new", None, 3)
+    # 같은 계측을 더 길게 담은 파일 — 앞서 올린 것을 대신한다.
+    assert upload(long_) == ("extended", 3, 5)
+    # 바이트까지 같은 파일.  새 줄도 안 생긴다.
+    assert upload(long_) == ("duplicate", None, 5)
+    # 대신해진 옛 파일을 도로 올려도 셀에 보이는 것은 긴 쪽이다.
+    assert upload(short) == ("duplicate", None, 5)
+    # 옛 사본을 올렸다: 바이트는 다르지만 이미 있는 것보다 길지 않다 (랩의 경우).
+    assert upload(middle) == ("covered", None, 5)
+    assert len(client.get("/api/runs", params={"sample_id": sample}).json()) == 3
+
+
+def test_a_continuation_file_is_new_not_a_replacement(client, finished_wrd_bytes, wrd_bytes,
+                                                      sample_id):
+    """`_011` 뒤의 `_012` 는 이어 붙는 다른 계측이다 — "대신한다" 고 하면 거짓이다."""
+    for name, payload in (("c_011.wrd", finished_wrd_bytes), ("c_012.wrd", wrd_bytes)):
+        body = _upload(client, payload, name=name, sample_id=sample_id).json()
+        assert (body["outcome"], body["before_cycles"]) == ("new", None)
+
+
+def test_only_an_upload_carries_an_outcome(client, wrd_bytes, sample_id):
+    """목록과 상세에는 빈 값이다 — 거기서 "새 파일" 이라고 하면 언제의 이야기인지 모른다."""
+    run = _upload(client, wrd_bytes, sample_id=sample_id).json()
+    assert client.get(f"/api/runs/{run['id']}").json()["outcome"] == ""

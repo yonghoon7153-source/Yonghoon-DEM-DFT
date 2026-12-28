@@ -214,6 +214,11 @@ export interface Run {
   superseded_by?: number | null
   parse_error: string
   schedule: Schedule
+  /** 이 업로드가 셀에 무엇을 했는가 — 올린 답에만 실린다 (ADR 0032). */
+  outcome?: '' | 'new' | 'extended' | 'covered' | 'duplicate'
+  /** 그 계측이 지금 셀에 보여 주는 완료 사이클 수 / 올리기 전의 수. */
+  active_cycles?: number | null
+  before_cycles?: number | null
 }
 
 export interface Cycle {

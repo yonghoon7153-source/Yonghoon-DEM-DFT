@@ -66,6 +66,26 @@ def _out(session: Session, run: Run) -> RunOut:
                   sample_name=sample_name, schedule=schedule)
 
 
+def _uploaded(session: Session, run: Run, *, duplicate: bool = False) -> RunOut:
+    """The answer to an upload: the run, and what it did to its cell."""
+    out = _out(session, run)
+    shown = session.get(Run, run.superseded_by) if run.superseded_by else run
+    out.active_cycles = (shown or run).complete_cycle_count
+    if duplicate:
+        out.outcome = "duplicate"
+    elif run.superseded_by:
+        out.outcome = "covered"
+    else:
+        replaced = session.exec(select(Run).where(Run.superseded_by == run.id)).all()
+        out.outcome = "extended" if replaced else "new"
+        if replaced:
+            # 바로 전까지 셀에 보이던 것 -- 대신해진 것들 중 가장 긴 파일이다.
+            out.before_cycles = max(
+                replaced, key=lambda r: (r.row_count, r.cycle_count, r.id or 0)
+            ).complete_cycle_count
+    return out
+
+
 @router.get("", response_model=list[RunOut])
 def list_runs(session: Session = Depends(get_session),
               sample_id: int | None = None,
@@ -132,7 +152,7 @@ def upload_run(
             _attach_to_sample(session, existing, sample_id)
             session.commit()
             session.refresh(existing)
-        return _out(session, existing)
+        return _uploaded(session, existing, duplicate=True)
 
     try:
         wrd = read_wrd_bytes(content, source_name=file.filename or "upload.wrd")
@@ -188,7 +208,7 @@ def upload_run(
     renumber_sample_runs(session, run.sample_id)
     session.commit()
     session.refresh(run)
-    return _out(session, run)
+    return _uploaded(session, run)
 
 
 @router.get("/{run_id}", response_model=RunOut)

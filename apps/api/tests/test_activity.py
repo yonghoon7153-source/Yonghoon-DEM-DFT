@@ -177,3 +177,28 @@ def test_the_dashboard_says_whose_cell_each_row_is(client):
     rows = {row["sample_name"]: row["owner"]
             for row in client.get("/api/dashboard").json()["rows"]}
     assert rows == {"A": "안용훈", "B": ""}
+
+
+def test_renumbering_after_an_upload_is_not_somebody_s_edit(client, sample_id,
+                                                            finished_wrd_bytes, wrd_bytes):
+    """이어지는 파일을 올리면 번호는 프로그램이 매긴다.
+
+    그것이 "수정 · 사이클 오프셋" 두 줄로 올린 사람 이름과 함께 남아, 열두 줄짜리 최근
+    활동에 업로드가 네 건밖에 안 보였다 — 방금 올린 것을 찾으러 온 사람이 못 찾는다
+    (랩 2026-12-28).
+    """
+    for name, payload in (("c_011.wrd", finished_wrd_bytes), ("c_012.wrd", wrd_bytes)):
+        response = client.post("/api/runs/upload", params={"sample_id": sample_id},
+                               files={"file": (name, payload, "application/octet-stream")})
+        assert response.status_code == 201, response.text
+    second = response.json()
+    assert second["cycle_offset"] > 0, "번호가 정말 옮겨졌어야 이 시험이 뜻이 있다"
+    runs = [row for row in client.get("/api/activity").json() if row["entity"] == "run"]
+    assert [(row["action"], row["label"]) for row in runs] == [
+        ("create", "c_012.wrd"), ("create", "c_011.wrd")]
+
+    # 사람이 직접 옮긴 것은 그 사람의 수정이다.
+    client.patch(f"/api/runs/{second['id']}", json={"cycle_offset": 100})
+    latest = client.get("/api/activity").json()[0]
+    assert latest["action"] == "update"
+    assert "cycle_offset" in latest["fields"]

@@ -397,6 +397,19 @@ class RunOut(BaseModel):
     superseded_by: int | None = None
     parse_error: str
     schedule: dict[str, Any] = Field(default_factory=dict)
+    #: 이 업로드가 셀에 무엇을 했는가 -- **올린 답에만** 실린다 (ADR 0032).
+    #:
+    #: ``new`` 새 계측이다 | ``extended`` 같은 계측의 더 긴 파일이라 앞서 올린 것을
+    #: 대신한다 | ``covered`` 같은 계측을 그만큼 담은 파일이 이미 있어 셀은 그대로다
+    #: | ``duplicate`` 바이트까지 같은 파일이 이미 있다.
+    #:
+    #: 뒤의 둘은 화면에서 바뀌는 것이 없다.  그렇다고 말하지 않으면 올린 사람은
+    #: 인식이 안 된 줄 안다 (랩 2026-12-28).
+    outcome: str = ""
+    #: 그 계측이 지금 셀에 보여 주는 완료 사이클 수.
+    active_cycles: int | None = None
+    #: 올리기 전에 보여 주던 수 -- ``extended`` 일 때만.
+    before_cycles: int | None = None
 
 
 class ReparseFailure(BaseModel):

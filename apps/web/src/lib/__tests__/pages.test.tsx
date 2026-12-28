@@ -729,7 +729,7 @@ describe('Upload orphan card', () => {
 })
 
 describe('올린 결과', () => {
-  async function uploaded(result: Partial<Run>) {
+  async function uploaded(result: Partial<Run>, badge = '읽음') {
     installFetch((url, init) => {
       if (path(url) === '/api/runs/upload' && init?.method === 'POST') return run(result)
       return []
@@ -741,7 +741,7 @@ describe('올린 결과', () => {
     )
     const file = new File(['x'], '막시작한셀.wrd')
     await userEvent.upload(screen.getByLabelText('여기에 .wrd 파일을 끌어다 놓으세요'), file)
-    await screen.findByText('읽음')
+    await screen.findByText(badge)
   }
 
   it('완료된 사이클이 없으면, 읽기는 했다는 것과 왜 비어 보일지를 그 자리에서 말한다', async () => {
@@ -752,6 +752,28 @@ describe('올린 결과', () => {
   it('완료된 사이클이 있으면 그 말을 하지 않는다', async () => {
     await uploaded({ cycle_count: 5, complete_cycle_count: 4 })
     expect(screen.queryByText(/마친 사이클이 아직 없어/)).toBeNull()
+  })
+
+  // 같은 실험을 다시 올리는 것이 랩의 일상이다.  셀에 아무 변화가 없을 때 그렇다고 말하지
+  // 않으면 "인식이 안 된다" 가 된다 (2026-12-28).
+  it.each([
+    [{ outcome: 'duplicate', active_cycles: 89 }, '이미 있던 파일',
+      /똑같은 파일이 이미 올라와 있어 바뀐 것이 없습니다.*완료 89 사이클/],
+    [{ outcome: 'covered', active_cycles: 89 }, '바뀐 것 없음',
+      /같은 실험이 이미 이만큼 올라와 있어 바뀐 것이 없습니다.*완료 89 사이클/],
+    [{ outcome: 'extended', before_cycles: 63, active_cycles: 89 }, '갱신됨',
+      /같은 실험을 더 길게 담은 파일이라 앞서 올린 것을 대신합니다 — 완료 63 → 89 사이클/],
+    [{ outcome: 'extended', before_cycles: 89, active_cycles: 89 }, '갱신됨',
+      /완료 사이클은 89개로 그대로입니다/],
+  ] as const)('셀에 무엇을 했는지 말한다 — %o', async (result, badge, words) => {
+    await uploaded({ complete_cycle_count: 89, cycle_count: 90, ...result }, badge)
+    expect(screen.getByText(words)).toBeInTheDocument()
+    expect(screen.queryByText('읽음')).toBeNull()
+  })
+
+  it('바뀐 것이 없을 때는 최신 파일을 가져오는 길을 알려 준다', async () => {
+    await uploaded({ outcome: 'covered', active_cycles: 89, complete_cycle_count: 89 }, '바뀐 것 없음')
+    expect(screen.getByText(/실험이 더 돌았다면 측정 PC 에서 파일을 다시 복사해/)).toBeInTheDocument()
   })
 })
 

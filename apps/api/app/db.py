@@ -200,6 +200,11 @@ def _stamp_and_collect(session, _flush_context, _instances) -> None:
         allowed = _HUMAN_FIELDS.get(type(instance).__name__)
         if allowed is not None:
             fields = [field for field in fields if field in allowed]
+        # 이어지는 파일이 붙을 때마다 번호는 프로그램이 다시 매긴다.  그것까지
+        # 세면 업로드 하나가 세 줄이 되고 (추가 · 수정 · 수정), 최근 활동에서
+        # 방금 올린 파일들이 밀려난다.  사람이 옮긴 것은 ``manual`` 로 온다.
+        if getattr(instance, "cycle_offset_source", "manual") != "manual":
+            fields = [field for field in fields if field != "cycle_offset"]
         if not fields:
             continue
         if hasattr(instance, "updated_by"):
