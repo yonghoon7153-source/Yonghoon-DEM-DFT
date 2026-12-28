@@ -9,11 +9,14 @@ import { useEffect, useMemo, useRef } from 'react'
 
 import { useStickyState } from '../lib/hooks'
 import {
-  type Folder, type FolderDelta, type FolderSnapshot, type Placed,
-  buildFolders, folderDelta,
+  type Folder, type FolderDelta, type FolderSnapshot, type FolderStamps, type Placed,
+  buildFolders, folderDelta, isRefreshed,
 } from '../lib/folders'
 
 const SNAPSHOT_PREFIX = 'bml.folders.'
+//: 줄마다 지난번에 볼 때 마지막 파일이 올라온 때.  셀 목록과 열쇠를 나눈 것은 예전
+//: 기억을 그대로 쓰려는 것이다 — 합치면 이 기능이 깔린 날 `+n` 의 기준까지 사라진다.
+const STAMP_PREFIX = 'bml.folders.seen.'
 //: 손으로 **바꾼 것만** 적어 둔다 (열쇠 → 폈나).  기본이 깊이마다 다르므로
 //: (아래 `useFolders`) 목록 하나로는 "안 건드림" 과 "일부러 접음" 을 가를 수가
 //: 없다 — 최상위를 일부러 접어 둔 것과 아직 아무것도 안 한 것이 같아진다.
@@ -23,10 +26,10 @@ const SNAPSHOT_PREFIX = 'bml.folders.'
 //: 그냥 안 읽는다.
 const OPEN_PREFIX = 'bml.folders.open2.'
 
-function readSnapshot(key: string): FolderSnapshot | null {
+function recall<M>(key: string): M | null {
   try {
-    const stored = window.localStorage.getItem(SNAPSHOT_PREFIX + key)
-    return stored === null ? null : (JSON.parse(stored) as FolderSnapshot)
+    const stored = window.localStorage.getItem(key)
+    return stored === null ? null : (JSON.parse(stored) as M)
   } catch {
     // 저장소를 못 쓰는 창(사생활 보호)에서는 **기억 없음**이다.  없는 기억을
     // 빈 기억으로 두면 모든 셀이 새 것으로 보인다 (§0.4).
@@ -34,12 +37,17 @@ function readSnapshot(key: string): FolderSnapshot | null {
   }
 }
 
-function writeSnapshot(key: string, snapshot: FolderSnapshot): void {
+function remember(key: string, what: FolderSnapshot | FolderStamps): void {
   try {
-    window.localStorage.setItem(SNAPSHOT_PREFIX + key, JSON.stringify(snapshot))
+    window.localStorage.setItem(key, JSON.stringify(what))
   } catch {
     /* 못 적어도 화면은 그대로 돈다 — 다음에 열면 표시가 없을 뿐이다 */
   }
+}
+
+/** `+2 −1` 에, 있던 셀 가운데 파일이 또 올라온 것의 수. */
+export interface FolderChange extends FolderDelta {
+  refreshed: number
 }
 
 export interface FolderView<T> {
@@ -49,8 +57,10 @@ export interface FolderView<T> {
   /** 이 폴더의 줄을 지금 그려야 하는가 (제 폴더도 부모도 안 접혀 있는가). */
   isVisible: (folder: Folder<T>) => boolean
   toggle: (folder: Folder<T>) => void
-  /** 지난번과 견준 것.  둘 다 0 이면 아무것도 안 바뀌었다는 뜻이다. */
-  change: (folder: Folder<T>) => FolderDelta
+  /** 지난번과 견준 것.  모두 0 이면 아무것도 안 바뀌었다는 뜻이다. */
+  change: (folder: Folder<T>) => FolderChange
+  /** 지난번에 본 뒤로 이 줄에 파일이 또 올라왔는가. */
+  refreshed: (item: T) => boolean
 }
 
 /** 폴더를 만들고, 접힘과 "지난번" 을 브라우저에 기억해 둔다.
@@ -82,9 +92,11 @@ export function useFolders<T>(
   // 처음 한 번만 읽는다.  매 렌더마다 읽으면 아래에서 저장한 것을 도로 읽어
   // 기준선이 "지금" 이 되고, 그러면 아무것도 안 바뀐 것으로 보인다.
   const baseline = useRef<FolderSnapshot | null>(null)
+  const seen = useRef<FolderStamps | null>(null)
   const loaded = useRef(false)
   if (!loaded.current) {
-    baseline.current = readSnapshot(scope)
+    baseline.current = recall<FolderSnapshot>(SNAPSHOT_PREFIX + scope)
+    seen.current = recall<FolderStamps>(STAMP_PREFIX + scope)
     loaded.current = true
   }
 
@@ -106,18 +118,29 @@ export function useFolders<T>(
     return out
   }, [folders, place])
 
+  const stamps = useMemo(() => {
+    const out: FolderStamps = {}
+    for (const item of items) {
+      const at = place(item)
+      if (at.stamp !== undefined) out[String(at.id)] = at.stamp
+    }
+    return out
+  }, [items, place])
+
   useEffect(() => {
     // 목록이 아직 안 왔을 때 저장하면 그 빈 목록이 다음번 기준이 되고, 다음에
     // 열면 있는 셀 전부가 `+n` 으로 뜬다.
     if (!folders.length || partial) return
-    writeSnapshot(scope, snapshot)
-  }, [scope, snapshot, folders.length, partial])
+    remember(SNAPSHOT_PREFIX + scope, snapshot)
+    remember(STAMP_PREFIX + scope, stamps)
+  }, [scope, snapshot, stamps, folders.length, partial])
 
   // 열쇠만 받으므로 깊이를 여기서 찾는다 -- 부르는 쪽 전부가 폴더를 들고
   // 있지는 않다 (`isVisible` 은 부모의 열쇠만 안다).
   const depthOf = new Map(folders.map((folder) => [folder.key, folder.depth]))
   const isFolded = (key: string) =>
     !(open[key] ?? (depthOf.get(key) ?? 0) === 0)
+  const refreshed = (item: T) => isRefreshed(place(item), seen.current)
   return {
     folders,
     isFolded,
@@ -125,14 +148,28 @@ export function useFolders<T>(
       folder.depth === 0
       || !folders.some((top) => top.children.includes(folder.key) && isFolded(top.key)),
     toggle: (folder) => setOpen({ ...open, [folder.key]: isFolded(folder.key) }),
+    refreshed,
     change: (folder) => {
-      const change = folderDelta(
-        snapshot[folder.key] ?? [],
-        baseline.current?.[folder.key],
-        baseline.current !== null)
-      return partial ? { ...change, removed: 0 } : change
+      const before = baseline.current?.[folder.key]
+      const { added, removed } = folderDelta(
+        snapshot[folder.key] ?? [], before, baseline.current !== null)
+      // 이 폴더에 새로 들어온 셀은 `+1` 로 이미 세었다.
+      const here = new Set(before ?? [])
+      return {
+        added,
+        removed: partial ? 0 : removed,
+        refreshed: folder.subtree.filter(
+          (item) => here.has(place(item).id) && refreshed(item)).length,
+      }
     },
   }
+}
+
+const REFRESHED = '이 브라우저에서 지난번에 이 화면을 본 뒤로 파일이 올라온 셀입니다'
+
+/** 셀 이름 옆의 `갱신`.  폴더의 `갱신 2` 를 열었을 때 그 둘이 어느 것인지 말한다. */
+export function FreshMark({ on }: { on: boolean }) {
+  return on ? <span className="folder-change fresh" title={REFRESHED}>갱신</span> : null
 }
 
 /** 표 안의 폴더 줄 — `<tbody>` 하나의 머리로 쓴다. */
@@ -186,6 +223,11 @@ export function FolderRow<T>({
           ) : null}
           {change.removed ? (
             <span className="folder-change less" title={since}>−{change.removed}</span>
+          ) : null}
+          {/* 셀 수는 그대로인데 파일이 더 온 것.  부호를 안 붙이는 것은 들고 난 수가
+              아니어서다 — `+3` 옆에 `+2` 가 또 있으면 다섯이 들어온 것으로 읽힌다. */}
+          {change.refreshed ? (
+            <span className="folder-change fresh" title={REFRESHED}>갱신 {change.refreshed}</span>
           ) : null}
         </span>
       </th>

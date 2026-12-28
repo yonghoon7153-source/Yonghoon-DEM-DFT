@@ -1533,6 +1533,7 @@ table tr.section > th > .section-label {
 }
 .folder-change.more { background: var(--pos-wash); color: var(--pos); }
 .folder-change.less { background: var(--neg-wash); color: var(--neg); }
+.folder-change.fresh { background: var(--accent-wash); color: var(--accent); }
 
 /* 고르개에서 "이건 이미 다 된 것" — EIS 라면 fitting 이 있는 스펙트럼.
    색만으로 가르지 않는 이유는 정적 캡처와 색맹에서 색이 사라지기 때문이다:

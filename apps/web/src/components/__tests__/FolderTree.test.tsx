@@ -4,15 +4,19 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { FolderRow, useFolders } from '../FolderTree'
+import { FolderRow, FreshMark, useFolders } from '../FolderTree'
 
-interface Row { id: number | string; group: number | null; name: string; parent: string }
+interface Row {
+  id: number | string; group: number | null; name: string; parent: string
+  stamp?: string | null
+}
 
 const place = (row: Row) => ({
   id: row.id,
   groupId: row.group,
   groupName: row.name,
   groupParentName: row.parent,
+  stamp: row.stamp,
 })
 
 const CELLS: Row[] = [
@@ -33,7 +37,9 @@ function Harness({ rows = CELLS, filtered = false }: { rows?: Row[]; filtered?: 
                 <tbody>
                   <FolderRow folder={folder} view={view} columns={1} />
                   {view.isFolded(folder.key) ? null : folder.items.map((row) => (
-                    <tr key={row.id}><td>셀 {row.id}</td></tr>
+                    <tr key={row.id}>
+                      <td>셀 {row.id}<FreshMark on={view.refreshed(row)} /></td>
+                    </tr>
                   ))}
                 </tbody>
               </table>
@@ -164,6 +170,81 @@ describe('폴더 줄', () => {
       last.unmount()
       render(<Harness />)
       expect(badges()).toEqual(['+1'])          // 그 사이 '그룹 없음' 이 생겼다
+    })
+  })
+
+  describe('있던 셀에 파일이 또 올라오면', () => {
+    const day = (n: number) => `2026-12-0${n}T00:00:00`
+    const rows = (...stamps: (string | null)[]): Row[] =>
+      CELLS.map((cell, index) => ({ ...cell, stamp: stamps[index] ?? null }))
+    /** 폴더 줄마다 이름 뒤에 붙은 것. */
+    const marks = () => screen.getAllByRole('button', { name: /펼치기|접기/ }).map((button) =>
+      button.closest('span')!.textContent!.replace(/^[▾▸]/, ''))
+
+    it('셀 수가 그대로여도 폴더가 말한다 — 접힌 소그룹의 것은 최상위도', async () => {
+      render(<Harness rows={rows(day(1), day(1), day(1))} />).unmount()
+      render(<Harness rows={rows(day(2), day(1), day(1))} />)
+      expect(marks()).toEqual([
+        'Mid_Ni · 2개갱신 1', '4.2V · 1개', '4.4V · 1개갱신 1', '그룹 없음 · 1개'])
+      // 열어 보면 어느 셀인지도.
+      await userEvent.click(screen.getByRole('button', { name: '4.4V 펼치기' }))
+      await userEvent.click(screen.getByRole('button', { name: '4.2V 펼치기' }))
+      expect(screen.getByText('셀 1').textContent).toBe('셀 1갱신')
+      expect(screen.getByText('셀 2').textContent).toBe('셀 2')
+    })
+
+    it('보고 나면 다음에는 없다', () => {
+      render(<Harness rows={rows(day(1), day(1), day(1))} />).unmount()
+      render(<Harness rows={rows(day(2), day(1), day(1))} />).unmount()
+      render(<Harness rows={rows(day(2), day(1), day(1))} />)
+      expect(marks().join()).not.toContain('갱신')
+    })
+
+    it('보는 동안 올라온 것은 그 자리에서 뜨고, 보고 떠났으면 다음에는 없다', () => {
+      render(<Harness rows={rows(day(1), day(1), day(1))} />).unmount()
+      const view = render(<Harness rows={rows(day(1), day(1), day(1))} />)
+      expect(marks().join()).not.toContain('갱신')
+      view.rerender(<Harness rows={rows(day(1), day(1), day(2))} />)
+      expect(marks().at(-1)).toBe('그룹 없음 · 1개갱신 1')
+      view.unmount()
+      render(<Harness rows={rows(day(1), day(1), day(2))} />)
+      expect(marks().join()).not.toContain('갱신')
+    })
+
+    it('새로 들어온 셀은 `+1` 이지 갱신이 아니다 — 같은 셀을 두 번 세지 않는다', () => {
+      render(<Harness rows={rows(day(1), day(1), day(1)).slice(1)} />).unmount()
+      render(<Harness rows={rows(day(2), day(1), day(1))} />)
+      expect(marks()).toEqual([
+        'Mid_Ni · 2개+1', '4.2V · 1개', '4.4V · 1개+1', '그룹 없음 · 1개'])
+    })
+
+    it('폴더를 옮긴 셀도 그 폴더에는 `+1` 뿐이다 — 최상위에는 있던 셀이라 갱신이다', () => {
+      render(<Harness rows={rows(day(1), day(1), day(1))} />).unmount()
+      const [first, ...rest] = rows(day(2), day(1), day(1))
+      render(<Harness rows={[{ ...first!, group: 2, name: '4.2V' }, ...rest]} />)
+      expect(marks()).toEqual(['Mid_Ni · 2개갱신 1', '4.2V · 2개+1', '그룹 없음 · 1개'])
+    })
+
+    it('비어 있던 셀에 첫 파일이 올라온 것도 갱신이다', () => {
+      render(<Harness rows={rows(null, day(1), day(1))} />).unmount()
+      render(<Harness rows={rows(day(2), day(1), day(1))} />)
+      expect(marks()[0]).toBe('Mid_Ni · 2개갱신 1')
+    })
+
+    it('언제 본 것인지 모르면 말하지 않는다 — 이 기능이 처음 깔린 날이 그렇다', () => {
+      render(<Harness />).unmount()             // 셀 목록만 기억하던 때
+      window.localStorage.removeItem('bml.folders.seen.test')
+      render(<Harness rows={rows(day(2), day(2), day(2))} />)
+      expect(marks().join()).not.toContain('갱신')
+    })
+
+    it('걸러 놓은 채 떠나도 다음에 거짓으로 뜨거나 빠지지 않는다', () => {
+      render(<Harness rows={rows(day(1), day(1), day(1))} />).unmount()
+      const now = rows(day(2), day(1), day(2))
+      render(<Harness rows={now.slice(0, 1)} filtered />).unmount()
+      render(<Harness rows={now} />)
+      expect(marks()).toEqual([
+        'Mid_Ni · 2개갱신 1', '4.2V · 1개', '4.4V · 1개갱신 1', '그룹 없음 · 1개갱신 1'])
     })
   })
 

@@ -11,7 +11,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { DeleteSampleButton } from '../components/DeleteSample'
-import { FolderRow, useFolders } from '../components/FolderTree'
+import { FolderRow, FreshMark, useFolders } from '../components/FolderTree'
 import { GroupFilterFields, groupPath, useGroupChoice } from '../components/GroupFilter'
 import { GroupTag, OwnerTag } from '../components/RowTags'
 import { DeleteMeasurementButton } from '../components/RelatedCell'
@@ -144,6 +144,7 @@ export function EisDashboard() {
                       {row.spectrum_id
                         ? <Link to={`/eis/${row.spectrum_id}`}>{row.name}</Link>
                         : (row.name || '—')}
+                      <FreshMark on={folders.refreshed(row)} />
                       {/* 라이브러리의 접힌 줄과 **같은 꼬리표**.  이 줄이 파일
                           하나가 아니라 스윕 열하나라는 것이 여기서도 보여야
                           한다 — 스펙트럼 수(11)만 보고는 그것이 한 파일인지
@@ -250,6 +251,7 @@ const placeEisRow = (row: EisDashboardRow) => ({
   groupId: row.group_id,
   groupName: row.group_name ?? '',
   groupParentName: row.group_parent_name ?? '',
+  stamp: row.uploaded_at,
 })
 
 /** 폴더 줄이 표 전체 폭을 덮으려면 열 수가 맞아야 한다.  틀리면 그 줄만

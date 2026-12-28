@@ -12,7 +12,7 @@ import { ActivityFeed } from '../components/ActivityFeed'
 import { DeleteSampleButton } from '../components/DeleteSample'
 import { PatchNotes } from '../components/PatchNotes'
 import { BasisSelect } from '../components/BasisSelect'
-import { FolderRow, useFolders } from '../components/FolderTree'
+import { FolderRow, FreshMark, useFolders } from '../components/FolderTree'
 import { GroupFilterFields, groupPath, useGroupChoice } from '../components/GroupFilter'
 import { Plot, PlotLegend, type PlotSeries } from '../components/Plot'
 import { Sparkline } from '../components/Sparkline'
@@ -439,6 +439,7 @@ function DashboardTable({
                 <Link to={`/samples/${row.sample_id}`} style={{ fontWeight: 550 }}>
                   {row.sample_name}
                 </Link>
+                <FreshMark on={folders.refreshed(row)} />
                 {row.composition_label ? (
                   <div className="tiny faint truncate" style={{ maxWidth: 210 }}>
                     {row.composition_label}
@@ -567,6 +568,7 @@ const placeRow = (row: DashboardRow) => ({
   groupId: row.group_id,
   groupName: row.group_name ?? '',
   groupParentName: row.group_parent_name ?? '',
+  stamp: row.uploaded_at,
 })
 
 /** 폴더 줄이 표 전체 폭을 덮으려면 열 수가 맞아야 한다.  틀리면 그 줄만

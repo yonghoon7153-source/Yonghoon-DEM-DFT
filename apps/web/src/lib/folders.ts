@@ -25,6 +25,10 @@ export interface Placed {
   groupName: string
   /** 그 그룹이 소그룹이면 그 위 그룹의 이름.  최상위면 빈 문자열. */
   groupParentName: string
+  /** 이 줄의 파일이 마지막으로 올라온 때.  파일이 없으면 `null`.
+   *  안 넘기는 화면은 '갱신' 을 말하지 않는다 — 줄 하나가 파일 하나인 목록에서는
+   *  새 파일이 곧 새 줄(`+1`)이다. */
+  stamp?: string | null
 }
 
 export interface Folder<T> {
@@ -155,4 +159,19 @@ export function folderDelta(
   let removed = 0
   for (const id of then) if (!here.has(id)) removed += 1
   return { added, removed }
+}
+
+/** 줄의 열쇠 → 지난번에 볼 때 그 줄의 `stamp`. */
+export type FolderStamps = Record<string, string | null>
+
+/** 지난번에 본 뒤로 이 줄에 파일이 또 올라왔는가.
+ *
+ *  `+1` 은 셀이 들어온 것이고, 이것은 **있던 셀에** 파일이 더 온 것이다 — 구동 중인
+ *  셀은 셀 수가 그대로인 채 이렇게만 바뀐다.  지난번에 없던 줄은 `+1` 이 이미
+ *  말하므로 아니라고 하고, 언제 본 것인지 모르면 (`seen === null`) 말하지 않는다.
+ */
+export function isRefreshed(at: Placed, seen: FolderStamps | null): boolean {
+  const before = seen?.[String(at.id)]
+  if (!at.stamp || before === undefined) return false
+  return before === null || at.stamp > before
 }

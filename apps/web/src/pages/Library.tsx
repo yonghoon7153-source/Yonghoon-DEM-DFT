@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { DeleteSampleButton } from '../components/DeleteSample'
-import { FolderRow, useFolders } from '../components/FolderTree'
+import { FolderRow, FreshMark, useFolders } from '../components/FolderTree'
 import { GroupFilterFields, groupPath, useGroupChoice } from '../components/GroupFilter'
 import {
   BucketRow, GroupByControl, type GroupKey, bucketize, validGroupKey,
@@ -203,6 +203,7 @@ const placeSample = (sample: Sample) => ({
   groupId: sample.group_id,
   groupName: sample.group_name ?? '',
   groupParentName: sample.group_parent_name ?? '',
+  stamp: sample.uploaded_at,
 })
 
 function SampleTable({
@@ -231,6 +232,7 @@ function SampleTable({
     <SampleRow
       key={sample.id}
       sample={sample}
+      fresh={folders.refreshed(sample)}
       onDeleted={onDeleted}
       onError={setDeleteError}
     />
@@ -326,10 +328,13 @@ const COLUMN_COUNT = 15
 
 function SampleRow({
   sample,
+  fresh,
   onDeleted,
   onError,
 }: {
   sample: Sample
+  /** 지난번에 본 뒤로 파일이 또 올라왔는가. */
+  fresh: boolean
   onDeleted: () => void
   onError: (message: string | null) => void
 }) {
@@ -348,6 +353,7 @@ function SampleRow({
           onError={onError}
         />
         <Link to={`/samples/${sample.id}`}>{sample.name}</Link>
+        <FreshMark on={fresh} />
       </td>
       <td className="text dim">{sample.created_by || '—'}</td>
       <td className="text dim">

@@ -12,7 +12,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { DeleteSampleButton } from '../components/DeleteSample'
-import { FolderRow, useFolders } from '../components/FolderTree'
+import { FolderRow, FreshMark, useFolders } from '../components/FolderTree'
 import { GroupFilterFields, groupPath, useGroupChoice } from '../components/GroupFilter'
 import { GroupTag, OwnerTag } from '../components/RowTags'
 import { DeleteMeasurementButton } from '../components/RelatedCell'
@@ -137,6 +137,7 @@ export function GittDashboard() {
                       {row.gitt_id
                         ? <Link to={`/gitt/${row.gitt_id}`}>{row.name}</Link>
                         : (row.name || '—')}
+                      <FreshMark on={folders.refreshed(row)} />
                     </td>
                     <td className="text">
                       {row.attached
@@ -198,6 +199,7 @@ const placeGittRow = (row: GittDashboardRow) => ({
   groupId: row.group_id,
   groupName: row.group_name ?? '',
   groupParentName: row.group_parent_name ?? '',
+  stamp: row.uploaded_at,
 })
 
 /** 폴더 줄이 표 전체 폭을 덮으려면 열 수가 맞아야 한다 — 이름·관계셀·기록·
