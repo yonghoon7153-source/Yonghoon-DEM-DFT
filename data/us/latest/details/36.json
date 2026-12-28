@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "PDD": {
     "code": "PDD",
@@ -2022,7 +2022,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ALAB": {
     "code": "ALAB",
@@ -3032,7 +3032,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "SMMT": {
     "code": "SMMT",
@@ -3662,7 +3662,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "LNT": {
     "code": "LNT",
@@ -4515,7 +4515,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "APA": {
     "code": "APA",
@@ -5368,7 +5368,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "KNSA": {
     "code": "KNSA",
@@ -6221,7 +6221,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RELY": {
     "code": "RELY",
@@ -7074,7 +7074,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "WAY": {
     "code": "WAY",
@@ -8084,7 +8084,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "OZK": {
     "code": "OZK",
@@ -8937,7 +8937,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "MEOH": {
     "code": "MEOH",
@@ -9790,7 +9790,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "FULT": {
     "code": "FULT",
@@ -10643,7 +10643,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "XERS": {
     "code": "XERS",
@@ -11496,7 +11496,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "FFBC": {
     "code": "FFBC",
@@ -12349,7 +12349,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "PVLA": {
     "code": "PVLA",
@@ -13202,7 +13202,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "SLS": {
     "code": "SLS",
@@ -13848,7 +13848,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "MBIN": {
     "code": "MBIN",
@@ -14701,7 +14701,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "BHF": {
     "code": "BHF",
@@ -15554,7 +15554,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "GLW": {
     "code": "GLW",
@@ -16569,7 +16569,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "LHX": {
     "code": "LHX",
@@ -17584,7 +17584,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "FNV": {
     "code": "FNV",
@@ -18589,7 +18589,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "TEVA": {
     "code": "TEVA",
@@ -19585,7 +19585,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RKT": {
     "code": "RKT",
@@ -20595,7 +20595,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "CCI": {
     "code": "CCI",
@@ -21594,7 +21594,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "VG": {
     "code": "VG",
@@ -22447,7 +22447,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "KHC": {
     "code": "KHC",
@@ -23300,7 +23300,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "DOV": {
     "code": "DOV",
@@ -24153,7 +24153,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "CFG": {
     "code": "CFG",
@@ -25006,7 +25006,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "TSN": {
     "code": "TSN",
@@ -25859,7 +25859,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "WSM": {
     "code": "WSM",
@@ -26712,7 +26712,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ESS": {
     "code": "ESS",
@@ -27565,7 +27565,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RNR": {
     "code": "RNR",
@@ -28418,7 +28418,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ZETA": {
     "code": "ZETA",
@@ -29423,7 +29423,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "JXN": {
     "code": "JXN",
@@ -30276,7 +30276,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "MOS": {
     "code": "MOS",
@@ -31291,7 +31291,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "GXO": {
     "code": "GXO",
@@ -32144,7 +32144,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "VIPS": {
     "code": "VIPS",
@@ -32997,7 +32997,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "POR": {
     "code": "POR",
@@ -33850,7 +33850,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "AGG": {
     "code": "AGG",
@@ -34685,6 +34685,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   }
 }

@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ASML": {
     "code": "ASML",
@@ -2017,7 +2017,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "EXC": {
     "code": "EXC",
@@ -3027,7 +3027,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "CSGP": {
     "code": "CSGP",
@@ -3880,7 +3880,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RMBS": {
     "code": "RMBS",
@@ -4890,7 +4890,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "TGTX": {
     "code": "TGTX",
@@ -5743,7 +5743,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "LLYVK": {
     "code": "LLYVK",
@@ -6596,7 +6596,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "LQDA": {
     "code": "LQDA",
@@ -7361,7 +7361,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "NOVT": {
     "code": "NOVT",
@@ -8371,7 +8371,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "VRDN": {
     "code": "VRDN",
@@ -9224,7 +9224,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ACIW": {
     "code": "ACIW",
@@ -10077,7 +10077,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "AXGN": {
     "code": "AXGN",
@@ -10930,7 +10930,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ABCL": {
     "code": "ABCL",
@@ -11783,7 +11783,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "IPGP": {
     "code": "IPGP",
@@ -12636,7 +12636,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "MGEE": {
     "code": "MGEE",
@@ -13489,7 +13489,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "SKWD": {
     "code": "SKWD",
@@ -14342,7 +14342,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "ALGT": {
     "code": "ALGT",
@@ -15195,7 +15195,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "UPST": {
     "code": "UPST",
@@ -16205,7 +16205,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "PSX": {
     "code": "PSX",
@@ -17220,7 +17220,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "CVE": {
     "code": "CVE",
@@ -18212,7 +18212,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "TU": {
     "code": "TU",
@@ -19065,7 +19065,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "PNFP": {
     "code": "PNFP",
@@ -19918,7 +19918,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RRX": {
     "code": "RRX",
@@ -20771,7 +20771,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "MHK": {
     "code": "MHK",
@@ -21624,7 +21624,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "UGI": {
     "code": "UGI",
@@ -22477,7 +22477,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "JBTM": {
     "code": "JBTM",
@@ -23492,7 +23492,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "KVYO": {
     "code": "KVYO",
@@ -24345,7 +24345,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "UMAC": {
     "code": "UMAC",
@@ -25349,7 +25349,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "EIM": {
     "code": "EIM",
@@ -26202,7 +26202,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "GTE": {
     "code": "GTE",
@@ -27037,7 +27037,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "SPY": {
     "code": "SPY",
@@ -27872,7 +27872,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "KRE": {
     "code": "KRE",
@@ -28707,7 +28707,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "EWY": {
     "code": "EWY",
@@ -29542,7 +29542,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "RPD": {
     "code": "RPD",
@@ -30552,7 +30552,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   },
   "BAND": {
     "code": "BAND",
@@ -31557,6 +31557,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run36_20261229073207"
+    "release_tag": "run37_20261229074625"
   }
 }
