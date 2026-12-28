@@ -13,7 +13,7 @@
     FAKE_ORCA_LOG    부른 잡 이름을 이어 적을 파일
 
   모드  ok · syntax (모르는 낱말) · nohess (이완 뒤 진동수 절에서 죽음) · numhess (수치 헤시안 꼴 — 뒤에 어긋난 기하의 에너지 줄이 이어진다) ·
-        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) · outlast (마지막 물이 멀어진다) · nudge (이완이 마지막 원자를 조금 옮긴다) ·
+        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) · outlast (마지막 물이 멀어진다) · iaway (요오드가 토막에서 떨어진다) · nudge (이완이 마지막 원자를 조금 옮긴다) ·
         nothermo (진동수만 있고 열화학 절이 없다 — 진짜 I2 가 그랬다) · noend (정상 종료 줄 없음) · scf (SCF 미수렴) · noopt (이완 미수렴) · mpi (전송층 오류) · oldver (6.0.0) · nosolv (용매 절이 없다) ·
         noradius (%cpcm 의 반지름을 모른 척한다) · killself (중간에 SIGKILL) · hang (첫 이완 바퀴 뒤 오래 쉼)
 
@@ -135,6 +135,8 @@ def main():
         grp = [i for i, (a, p) in enumerate(atoms) if i == o or (a == "H" and dist(p, atoms[o][1]) < 1.25)]
         for i in grp:
             final[i] = (final[i][0], [final[i][1][k] + 1.6 * v[k] for k in range(3)])
+    if mode == "iaway":                                     # 요오드가 토막에서 떨어진다
+        final = [(a, [p[0] + 30.0, p[1], p[2]]) if a == "I" else (a, p) for a, p in final]
     if mode == "nudge":
         final[-1] = (final[-1][0], [final[-1][1][0] + 0.02, *final[-1][1][1:]])
     opt = any("OPT" in b for b in bang)
@@ -164,6 +166,7 @@ def main():
           "\n               *           SCF CONVERGED AFTER   5 CYCLES          *\n               *****************************************************")
         if smd and mode != "nosolv":
             w("SMD CDS free energy correction energy :                 1.23456     Kcal/mol")
+        w("-------------------------   ----------------\n" + f"Dispersion correction       {-1e-5 * len(atoms) ** 2:16.9f}" + "\n-------------------------   ----------------")
         w("-------------------------   --------------------\n" + f"FINAL SINGLE POINT ENERGY {en:22.12f}" + "\n-------------------------   --------------------")
 
     for c in range(1, cyc + 1):
