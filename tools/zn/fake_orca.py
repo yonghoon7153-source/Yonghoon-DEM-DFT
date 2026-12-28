@@ -147,8 +147,8 @@ def main():
             if smd:
                 w("SMD-CDS solvent descriptors:\n  Soln                                            ...    1.3328")
             w("Radii:")
-            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "Zn": 2.10, "S": 2.49, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
-                  {"O": 1.824, "H": 1.32, "C": 2.04, "Zn": 1.668, "S": 2.16, "I": 2.376}
+            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "F": 1.73, "Zn": 2.10, "S": 2.49, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
+                  {"O": 1.824, "H": 1.32, "C": 2.04, "F": 1.764, "Zn": 1.668, "S": 2.16, "I": 2.376}
             if user_r and mode != "noradius":
                 rad["Zn"] = float(user_r[1])
             for el in sorted({a for a, _ in final}):
