@@ -438,11 +438,11 @@ def fig_relaxed(starts=STARTS, raw=RAW):
 GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
 
 
-def dots(rows, lo, hi, ticks, title, label, band=None, col=128):
+def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
     """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
     표식 = ("our" | "ref", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
-    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위."""
-    W, L, R, top, step = 400, col, 390, 26 if band else 8, 42
+    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
+    W, L, R, top, step = 400, col, 390, (26 if band else 8) + (20 if key else 0), 42
     y1 = top + step * len(rows) + 2
     H = y1 + 40
 
@@ -454,7 +454,7 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128):
     def zone(a, b, ya, yb):
         return (f'<rect x="{n1(x(a))}" y="{n1(ya)}" width="{n1(x(b) - x(a))}" height="{n1(yb - ya)}" fill="{BAND}"/>'
                 f'<path d="M{n1(x(a))} {n1(ya)}V{n1(yb)}M{n1(x(b))} {n1(ya)}V{n1(yb)}" stroke="{ACC}" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/>')
-    g = []
+    g = [f'<circle cx="{n1(L + 6 + 132 * k)}" cy="10" r="5" fill="{ACC if kind == "our" else REF}"/>' + text(L + 16 + 132 * k, 14, t, 11.5, INK, anchor="start") for k, (kind, t) in enumerate(key)]
     if band:
         g.append(zone(band[0], band[1], top, y1) + text((x(band[0]) + x(band[1])) / 2, top - 8, band[2], 11.5, MUT))
     g += [f'<path d="M{n1(x(t))} {top}V{y1}" stroke="{GRID}" stroke-width="1"/>' for t in ticks]
@@ -513,8 +513,44 @@ def fig_first_water(starts=STARTS, raw=RAW, pys=PYS):
                 f"with a zinc radius of 2.10 Å and {signed(small)} eV with 1.39 Å; published values in water run from {a:.2f} to {signed(b)} eV.", col=126)
 
 
+CHAINS = os.path.join(REPO, "db", "properties")         # 사슬 길이의 판독 (zn_chain.py read --json) 이 놓이는 곳
+
+
+def fig_chain(starts=STARTS, where=CHAINS):
+    """PAA 사슬을 1 → 2 → 3 단위로 늘릴 때 다섯 값이 얼마나 움직이나, 그리고 결과 전에 정한 문턱. 판독에 적힌 2 → 3 의 변화와 여기서 셈한 것이 다르면 그리지 않는다."""
+    import json
+    import zn_chain as C
+    f = sorted(n for n in os.listdir(where) if n.startswith("zn_step2_chain_reading_"))
+    if not f:
+        raise Refuse("사슬 길이의 판독이 아직 없다 (db/properties/zn_step2_chain_reading_*.json)")
+    d = json.load(open(os.path.join(where, f[-1]), encoding="utf-8"))
+    T, A, B = d["표_eV"], C.STATE["h"], C.STATE["m"]
+
+    def moved(n):
+        g, i = ([T[f"사슬 {k} {s}"][c] for k in (n, n + 1) for s in (A, B)] for c in ("교환_ΔG", "I3_결합_E"))
+        ex = [g[2] - g[0], g[3] - g[1]]
+        return ex + [ex[1] - ex[0]] + [None if None in (i[k], i[k + 2]) else i[k + 2] - i[k] for k in (0, 1)]
+    a, b, said = moved(1), moved(2), list(d["변화_2→3_eV"].values())
+    if len(said) != 5 or any((y is None) != isinstance(x, str) or y is not None and abs(x - y) > 1e-9 for x, y in zip(said, b)):
+        raise Refuse("판독에 적힌 사슬 2 → 3 의 변화가 표의 값에서 셈한 것과 다르다")
+    v = [x for x in a + b if x is not None] + [-C.LIMIT, C.LIMIT]
+    st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5)
+    lo, hi = st * math.floor(min(v) / st - 0.3), st * math.ceil(max(v) / st + 0.3)
+    num = lambda x: f"{x:+.3f}".replace("-", "−") if abs(x) >= 5e-4 else "0.000"
+    rows = []
+    for k, (name, sub) in enumerate([("Water exchange", A), ("Water exchange", B), ("Gap of the two", f"{B} minus {A}"), ("I₃⁻ binding", A), ("I₃⁻ binding", B)]):
+        side = "right" if a[k] is None or b[k] is None or b[k] >= a[k] else "left"
+        if b[k] is not None and (b[k] - lo) / (hi - lo) > 0.78 - 0.56 * (side == "left") and side == "right" or b[k] is not None and side == "left" and (b[k] - lo) / (hi - lo) < 0.22:
+            side = "left" if side == "right" else "right"
+        rows.append((name, sub + ("" if b[k] is not None else ", not bound" if "둘 다" in said[k] else ", one length only"),
+                     ([("ref", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
+    return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
+                "Change of five energies when the PAA chain grows from 2 to 3 units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
+                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("ref", "1 to 2 units"), ("our", "2 to 3 units")])
+
+
 FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
-        "first_water": fig_first_water}
+        "first_water": fig_first_water, "chain": fig_chain}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
 
 
@@ -553,7 +589,7 @@ def selftest():
     ok(len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', t)) == atoms, f"그린 원자 수 = 구조 파일의 원자 수 ({atoms})")
     ok(t == fig_molecules(), "같은 구조면 늘 같은 그림이다")
     ok(t.count("stroke-dasharray") == 1 and refused(lambda: coo_minus(load("paa3_rr")), "0 개"), "점선 동그라미는 수소 없는 카복실기 하나에만 · ⛔음성: –COOH 뿐인 토막에는 없다")
-    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for f in FIGS.values()), "그림 글자는 영어뿐이다 (한글 없음)")
+    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k != "chain"), "그림 글자는 영어뿐이다 (한글 없음)")
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
@@ -579,6 +615,25 @@ def selftest():
     got = [round(value(w1, v, -0.05, 1.4, 126), 2) for v in spots(w1, ACC)]
     ok(got == [1.26, 0.52, 0.25] and "Zn 2.10 Å" in w1 and "Zn 1.39 Å" in w1 and "0.00 to +0.41" in w1, f"첫 물 떼기 점 그림: 세 점이 제자리다 {got}")
     ok(refused(lambda: dots([("x", "", [("our", 2.0, "2", "left")])], 0, 1, (0, 1), "t", "l"), "밖이다"), "⛔음성: 축 밖의 값은 그리지 않는다")
+    with tempfile.TemporaryDirectory() as tmp:                # 3 일차 — 사슬을 늘릴 때의 변화 (만든 판독으로)
+        import json
+        ex, i3 = {1: (0.10, -0.50), 2: (0.06, -0.44), 3: (0.03, -0.41)}, {1: (-0.13, 0.04), 2: (-0.14, 0.03), 3: (-0.28, None)}
+
+        def put_chain(i3=i3, d=0.0, last="하나만 붙음"):
+            t = {f"사슬 {n} {s}": {"교환_ΔG": ex[n][k], "I3_결합_E": i3[n][k]} for n in ex for k, s in enumerate(("–COOH", "–COO⁻"))}
+            say = {"교환 ΔG –COOH": -0.03 + d, "교환 ΔG –COO⁻": 0.03, "차": 0.06, "I₃⁻ –COOH": i3[3][0] - i3[2][0], "I₃⁻ –COO⁻": last if None in (i3[2][1], i3[3][1]) else i3[3][1] - i3[2][1]}
+            json.dump({"표_eV": t, "변화_2→3_eV": say}, open(os.path.join(tmp, "zn_step2_chain_reading_2026_01_01.json"), "w", encoding="utf-8"))
+        ok(refused(lambda: fig_chain(where=tmp), "아직 없다"), "⛔음성: 판독 파일이 없으면 그리지 않는다")
+        put_chain()
+        c = fig_chain(where=tmp)
+        ok([round(value(c, v, -0.2, 0.15), 2) for v in spots(c, ACC)] == [-0.03, 0.03, 0.06, -0.14] and [round(value(c, v, -0.2, 0.15), 2) for v in spots(c, REF)] == [-0.04, 0.06, 0.10, -0.01, -0.01] and "−0.140" in c and "one length only" in c
+           and not re.search("[\u3130-\u318f\uac00-\ud7a3]", c), "사슬 그림: 점 아홉이 제 값의 자리에 있다 · 한쪽만 붙은 것은 점을 안 찍고 글로 적는다 · 한글 없음")
+        z = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', c).groups()]
+        ok(abs(value(c, z[0], -0.2, 0.15) + 0.05) < 1e-3 and abs(value(c, z[0] + z[1], -0.2, 0.15) - 0.05) < 1e-3, "사슬 그림: 문턱 ±0.05 가 제자리다")
+        put_chain({**i3, 2: (-0.14, None)}, last="둘 다 안 붙음")
+        ok("not bound" in fig_chain(where=tmp), "사슬 그림: 둘 다 안 붙은 것도 글로 적는다")
+        put_chain(d=0.01)
+        ok(refused(lambda: fig_chain(where=tmp), "다르다"), "⛔음성: 판독에 적힌 변화가 표의 값과 다르면 그리지 않는다")
     with tempfile.TemporaryDirectory() as tmp:
         import json
         import shutil

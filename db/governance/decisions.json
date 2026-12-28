@@ -20552,6 +20552,122 @@
         "근거_발화": "사용자 2026-12-28 01:56 KST — 본 세션의 질문 'Li₂S 1단계 UMA 계산의 시간 상한을 72시간으로 정할까요?' 에 '상한 72시간 승인'",
         "decision_digest": "sha256:8c4694d18f90f0b2bf28d769dfc1c14e27b1fd42f88c32ba353a8c87e12ba0ab"
       }
+    },
+    {
+      "id": "D-2026-12-28-zn-binder-cluster-amend5",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend5_step3a_before_chain_length",
+      "amends": [
+        "D-2026-12-23-zn-binder-cluster",
+        "D-2026-12-24-zn-binder-cluster-amend1"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 — 황산 이온 · 아이소부티르산 이온 (사슬 1 의 –COO⁻) · 셀룰로스 토막 (메틸 4-O-메틸-β-셀로비오사이드) 이 홀로 · [Zn(H₂O)₅] 에 붙은 것 · 물을 사이에 둔 것"
+        ],
+        "tasks": [
+          "ligand_exchange_free_energy"
+        ],
+        "methods": [
+          "개정 1 의 차례 + 카드의 고르기 (GFN2-xTB COSMO 물 → 점수 → r2SCAN-3c · SMD 단일점 → 이완 → 진동 · ORCA 6.1.1)"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 5: 3 단계 가운데 사슬 길이와 상관없는 종 아홉 (황산 이온 · –COO⁻ 의 짝 · 셀룰로스) 을 사슬 길이를 정하기 전에 kgy 에서 먼저 돌린다 (차례만 바꾼다)",
+      "statement": "바꾸는 것은 차례뿐이다. 카드 7 절과 계획 문서 §2 는 2 단계에서 사슬 길이를 정한 뒤에 3 단계를 연다고 적었다. 그 가운데 사슬 길이가 어떻게 정해지든 그대로 쓰는 종 아홉 (so4_w5 · so4 · so4_w6x · so4_w5_out1 · coo_aq2 · coo_w6x · coo_w5_out1 · cell_w5 · cell) 만 먼저 연다. PVDF 토막 (PAA 사슬 3 과 등뼈 길이를 맞춘 것) · PAA 의 다른 배열 · 이웃한 –COO⁻ 둘은 그대로 사슬 길이를 기다린다. 도는 곳은 kgy 의 CPU 이고, 그 기계의 둘째 묶음 (zn2d) 이 끝난 뒤에 시작한다. 방법 · 시작 수 · 고르기 (두 고르기 다) · 문턱 · 상한 2 주는 카드와 개정 1 그대로다. 말하는 규칙은 결과 전에 db/properties/zn_step3a_exchange_prereg_2026_12_28.json 에 적었다.",
+      "rationale": "아홉 종의 값은 사슬 길이와 상관없어서 기다릴 까닭이 없고, kgy 의 CPU 가 12-29 아침에 빈다. 황산 이온은 잰 비 (Raman · 포화 ZnSO₄) 가 있어서 우리 방법이 음이온의 산소를 물보다 얼마나 더 좋아하는지를 본 비교 (PAA 와 PVDF) 보다 먼저 볼 수 있다. 물을 때의 어림은 kgy 에서 3 일쯤이다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "3 단계의 DFT 값 0 건. 본 것: xTB 로 시작 구조를 훑은 기록 · 2 단계 첫 묶음의 '줄여도 되는가' 판독 (교환 · 결합 에너지는 셈하지 않았다).",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "set": "db/inputs/zn_step3a_2026_12_28",
+        "species": [
+          "so4_w5",
+          "so4",
+          "so4_w6x",
+          "so4_w5_out1",
+          "coo_aq2",
+          "coo_w6x",
+          "coo_w5_out1",
+          "cell_w5",
+          "cell"
+        ],
+        "where": {
+          "kgy": [
+            "so4_w5",
+            "so4",
+            "so4_w6x",
+            "so4_w5_out1",
+            "coo_aq2",
+            "coo_w6x",
+            "coo_w5_out1",
+            "cell_w5",
+            "cell"
+          ]
+        },
+        "after": "kgy 의 둘째 묶음 (zn2d_2026_12_28) 이 끝난 뒤"
+      },
+      "depends_on": [
+        "D-2026-12-23-zn-binder-cluster",
+        "D-2026-12-24-zn-binder-cluster-amend1",
+        "D-2026-12-28-zn-binder-cluster-amend4"
+      ],
+      "evidence": [
+        "db/properties/zn_step3a_exchange_prereg_2026_12_28.json",
+        "kb/projects/zn_step3a_exchange_2026_12_28.md",
+        "tools/zn/zn3a_start.sh",
+        "tools/zn/zn_bind.py"
+      ],
+      "reopen_criteria": [
+        "kgy 를 다른 일에 써야 한다",
+        "2 주 상한을 넘길 것 같다",
+        "3 단계의 값을 본 뒤에 종 · 문턱 · 규칙을 결과에 맞춰 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "enforcement": "tools/zn/zn_bind.py 가 이 항목이 active 이고 machine 의 세트 · 종이 자기 것과 같을 때만 돌린다 (check --approved · run) · 규칙과 비준은 카드와 개정 1 의 문턱을 그대로 지난다",
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (계산 쪽 결정 = 사용자)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-28"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-28",
+          "state": "proposed",
+          "by": "claude",
+          "note": "12-28 11:37 과 13:22 KST 에 같은 물음을 냈다 (kb/NOW.md 의 '기다리는 것' 에도 '종 아홉' 으로 적었다)"
+        },
+        {
+          "at": "2026-12-28",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 채정)",
+          "note": "사용자 2026-12-28 13:23 KST — 본 세션의 질문 'kgy가 비는 내일 아침에 셀룰로스와 황산 이온 계산부터 먼저 돌릴까요?' 에 '셀룰로스 먼저 돌리기' · 물음과 함께 보인 것: 원래 계획은 사슬 길이를 정한 뒤였다 · 셀룰로스와 황산 이온은 사슬 길이와 상관없다 · kgy 의 CPU 로 어림 3 일 · 황산 이온은 실험값이 있어 방법의 점검이 된다 · 먼저 돌릴 수 있는 종이 아홉이다. 아홉 가운데 –COO⁻ 의 짝 셋 (coo_aq2 · coo_w6x · coo_w5_out1) 은 물음에 이름이 나오지 않았다 — 황산 이온과 같은 식으로 나란히 놓는 것과 카드 4b 의 곁 계산 1 이고, 시작 줄을 낼 때 알린다"
+        }
+      ],
+      "_note": "active — 사용자 2026-12-28 13:23 KST — 본 세션의 질문 'kgy가 비는 내일 아침에 셀룰로스와 황산 이온 계산부터 먼저 돌릴까요?' 에 '셀룰로스 먼저 돌리기'. 바꾸는 것은 차례뿐이다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-28T04:23:09Z",
+        "commit": "940bc564a60b06e9d7664e88520281280ddd3fec",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-28 13:23 KST — 본 세션의 질문 'kgy가 비는 내일 아침에 셀룰로스와 황산 이온 계산부터 먼저 돌릴까요?' 에 '셀룰로스 먼저 돌리기'",
+        "decision_digest": "sha256:70a027cd518bb2876da4c8961f9df0a4a6204bf5505cd6d8e06dafd4a16dcf48"
+      }
     }
   ]
 }

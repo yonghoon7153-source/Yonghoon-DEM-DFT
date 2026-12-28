@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-28 · managed-files: 895
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-28 · managed-files: 896
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 686건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 687건)
 - 2026-12-28 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · C · D 는 12-28 에 했다 · B 는 12-29 부터 …
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
 - 2026-12-28 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
@@ -16,6 +16,7 @@
 - 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …
 - 2026-12-28 · `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy) · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…
 - 2026-12-28 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …
+- 2026-12-28 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · 줄을 만드는 중 (12-28) · 결과 0 건
 - 2026-12-28 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · 붙이기 전 — 세트와 줄을 만들었다 · 결과 0 건
 - 2026-12-28 · `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다 · 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 …
 - 2026-12-27 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
@@ -26,7 +27,6 @@
 - 2026-12-24 · `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…
 - 2026-12-24 · `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` — GY 처분표 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 대기 (5 절 둘) · 카드는 아직 안 고침 …
 - 2026-12-24 · `kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` — GZ 처분표 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · ✅ 사용자 답 12-24 = 계산하지 않고 접는다 (D-…
-- 2026-12-24 · `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` — GY 프롬프트 — Ag–C 리튬 확산 카드 (리튬이 든 탄소 면 · Li–Ag 합금 면 · 맞닿은 틈 × 리튬화 세 상태) — 재는 양이 맞나 · 이 모형으로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글) · 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -714,7 +714,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (127)
+## projects/ (128)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -841,6 +841,7 @@
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
+- `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · 줄을 만드는 중 (12-28) · 결과 0 건)
 - `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)  (2026-12-28 · 붙이기 전 — 세트와 줄을 만들었다 · 결과 0 건)
 
 ## questions/ (12)

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""test_zn4_start.py — Zn 4 단계 (물을 하나씩 떼기) 의 줄 (kb/projects/zn_step4_desolvation_2026_12_28.md → zn4_start.sh) 을 문서에서 뽑아 가짜 gabia 에서 돌려 본다.
+"""test_zn4_start.py — '앞 묶음이 끝나면 저절로 시작하는' 줄 둘을 문서에서 뽑아 가짜 기계에서 돌려 본다.
 
-  python3 tools/zn/test_zn4_start.py [이름 …]       python3 … --show 이름 (화면 그대로)       python3 … --mutate (검사를 하나씩 꺼 보고 빨강이 되는지)
-  python3 tools/zn/test_zn4_start.py --repin         도구나 세트를 고친 뒤: 스크립트의 지문 목록과 문서의 지문을 다시 적는다 (붙인 뒤에는 쓰지 않는다)
+  4 단계 (물을 하나씩 떼기 · gabia)            kb/projects/zn_step4_desolvation_2026_12_28.md → zn4_start.sh (아무것도 안 적으면 이것)
+  3 단계 앞부분 (황산 이온 · 셀룰로스 · kgy)    kb/projects/zn_step3a_exchange_2026_12_28.md → zn3a_start.sh (--line=3a)
+
+  python3 tools/zn/test_zn4_start.py [--line=3a] [이름 …]       … --show 이름 (화면 그대로)       … --mutate (검사를 하나씩 꺼 보고 빨강이 되는지)
+  python3 tools/zn/test_zn4_start.py [--line=3a] --repin         도구나 세트를 고친 뒤: 스크립트의 지문 목록과 문서의 지문을 다시 적는다 (붙인 뒤에는 쓰지 않는다)
 
 가짜 집 · ORCA · MPI · 원장 · git 서버는 test_zn2_start.py 의 것이다. 먼저 끝나야 하는 둘째 묶음 (zn2d) 은 이름만 같은 tmux 세션과 폴더로 흉내 낸다.
-⛔ 못 하는 것: 진짜 gabia 의 셸 · ORCA · 속도 · 메모리는 모른다. ORCA 6.1.1 이 radius[30] 과 wB97X-D4 를 받는지도 모른다.
+⛔ 못 하는 것: 진짜 기계의 셸 · ORCA · 속도 · 메모리는 모른다. ORCA 6.1.1 이 radius[30] 과 wB97X-D4 를 받는지도 모른다.
 """
 import json
 import os
@@ -21,24 +24,32 @@ ARGS = sys.argv[1:]
 sys.path.insert(0, HERE)
 import test_zn2_start as t1  # noqa: E402
 import zn_strip as zs  # noqa: E402
+import zn_bind as zb  # noqa: E402
 
 t0, chk, rd, fp = t1.t0, t1.chk, t1.rd, t1.fp
-DOC, SH, SET = "kb/projects/zn_step4_desolvation_2026_12_28.md", "tools/zn/zn4_start.sh", "db/inputs/zn_step4_2026_12_28"
+LINE = next((x[7:] for x in ARGS if x.startswith("--line=")), "4")
+KG = LINE == "3a"                                       # 줄마다 다른 것: 기계 · 세션 이름 · 문서 · 세트 · 도구 · 비켜서 쓸 코어의 최소
+WHO, TM, RUN, TOOL, MIN = ("kgy", "zn3a", "zn3a_2026_12_28", "tools/zn/zn_bind.py", 3) if KG else ("gabia", "zn4", "zn4_2026_12_28", "tools/zn/zn_strip.py", 4)
+DOC, SH, SET = ("kb/projects/zn_step3a_exchange_2026_12_28.md", "tools/zn/zn3a_start.sh", "db/inputs/zn_step3a_2026_12_28") if KG else ("kb/projects/zn_step4_desolvation_2026_12_28.md", "tools/zn/zn4_start.sh", "db/inputs/zn_step4_2026_12_28")
 fences = lambda: [x.strip() for x in re.findall(r"^```bash\n(.*?)^```$", rd(DOC), re.S | re.M)]
 FAST = [("sleep 5; new", "sleep 0.3; new"), ("for i in $(seq 60); do sleep 0.3", "for i in $(seq 200); do sleep 0.3"), ("x0=$WHY; sleep 600", "x0=$WHY; sleep 0.5"), ("x0=; sleep 300", "x0=; sleep 0.5"),
         ("다시 본다\"; sleep 600\n", "다시 본다\"; sleep 1\n"), ("sleep 5; [ $rc", "sleep 1; [ $rc")]
+zf_K = lambda s: zs.F.RULE["starts"][s["kind"]]
 SPEC = json.loads(rd(SET + "/FUNNEL.json"))["species"] if os.path.exists(os.path.join(REPO, SET, "FUNNEL.json")) else []
 JOBS = [f"{s['name']}__{t['tag']}" for s in SPEC if s["mode"] == "both" for t in s["tags"] if not t["same_as"]]
+ORDER = zb.SETS[os.path.basename(SET)] if KG else zs.ORDER
+SKIP = ",".join(f"{x}_hy=syntax" for x in JOBS if x.startswith("so4_w5__")) if KG else "h2o__R1_hy=syntax"      # ORCA 가 혼성 범함수의 낱말을 안 받는 첫 종
+J1, J2, J3 = ("so4_w5__A1_opt", "so4_w5__A1_fq", "so4__A1_opt") if KG else ("coo_w5__R1_go", "coo_w5__R1_gf", "w6__A1_opt")      # 첫 종의 잇따르는 두 잡 · 다음 종의 첫 이완
 
 
 class Strip4(t1.Box):
     def __init__(self, T, patch=()):
-        super().__init__(T, "gabia"); fix = lambda x: x.replace("/data/", self.root + "/data/")
-        self.R, self.Q = (os.path.join(self.K, "runs", f"zn{k}_2026_12_28") for k in ("4", "2d")); shutil.copytree(os.path.join(REPO, SET), os.path.join(self.src, SET)); t = fix(rd(SH))
+        super().__init__(T, WHO); fix = lambda x: x if KG else x.replace("/data/", self.root + "/data/")
+        self.R, self.Q = (os.path.join(self.K, "runs", k) for k in (RUN, "zn2d_2026_12_28")); shutil.copytree(os.path.join(REPO, SET), os.path.join(self.src, SET)); t = fix(rd(SH))
         for a, b in [*FAST, *patch]:
             assert t.count(a) == 1, (t.count(a), a)
             t = t.replace(a, b)
-        self.put(SH, t); fs = [fix(x) for x in fences()]; self.line, self.watch, self.load, self.halt = fs[0].replace(fp(rd(SH)), fp(t)), *fs[1:4]; self.push("step 4")
+        self.put(SH, t); fs = [fix(x) for x in fences()]; self.line, self.watch, self.load, self.halt = fs[0].replace(fp(rd(SH)), fp(t)), *fs[1:4]; self.push("the set")
 
     def ahead(self, end=False, run=False):
         os.makedirs(self.Q, exist_ok=True)
@@ -48,7 +59,7 @@ class Strip4(t1.Box):
             self.tm("new-session", "-d", "-s", "zn2d", "sleep 900")
 
     def finish(self, t=900):
-        return self.until(lambda: self.has("END.txt") or self.has("STOPPED.txt"), t) and self.until(lambda: not self.alive("zn4"), 20)
+        return self.until(lambda: self.has("END.txt") or self.has("STOPPED.txt"), t) and self.until(lambda: not self.alive(TM), 20)
 
     def log(self):
         p = os.path.join(self.R, "wait.log"); return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
@@ -57,56 +68,59 @@ class Strip4(t1.Box):
         C = os.path.join(self.root, f"clone{len(os.listdir(self.root))}"); t0.sh(["git", "clone", "-q", "-b", t0.BR, "file://" + self.origin, C], env=self.env); d = os.path.join(C, "db/raw", os.path.basename(SET)); out = []
         for r in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             to = os.path.join(C, "un_" + r); t0.sh([sys.executable, "-B", os.path.join(HERE, "zn_collect.py"), "--unpack", os.path.join(d, r), "--to", to])
-            t0.sh([sys.executable, "-B", os.path.join(HERE, "zn_strip.py"), "read", os.path.join(REPO, SET), "--work", to, "--json", to + ".json"]); J = json.load(open(to + ".json", encoding="utf-8"))
+            t0.sh([sys.executable, "-B", os.path.join(REPO, TOOL), "read", os.path.join(REPO, SET), "--work", to, "--json", to + ".json"]); J = json.load(open(to + ".json", encoding="utf-8"))
             out.append((r, t1.done(J["종"]), [x["종"] for x in J["종"] if set(x["고른_것"]) == {"줄임", "카드"}], J["표"]))
         return out
 
 
 def t_wait(H):
-    H.setenv(FAKE_ORCA_PLAN="h2o__R1_hy=syntax"); H.ahead(run=True); o = H.go(); w = [x for x in o.split("\n") if x.startswith("watch -n 30 '")]
-    chk("✅ 걸어 뒀다 — 둘째 묶음 (tmux zn2d) 이 아직 돈다" in o and "⛔" not in o and "세트 확인 · 종 18" in o and "비준" in o and o.count("\n== ") == 3 and w == [H.watch.replace(H.root, "")] and H.alive("zn4wait") and H.alive("zn2d"), "기다림: 둘째 묶음이 도는 동안 붙이면 확인만 하고 걸어 둔다 · 준 watch 줄 = 문서의 줄")
-    s = H.screen(); o = H.go(); chk("[기다림] 둘째 묶음 (tmux zn2d) 이 아직 돈다" in s and "4 단계 (물을 하나씩 떼기) · gabia" in s and "기록" in s and "이미 걸려 있다" in o and "== ①" not in o and H.log().count("걸었다") == 1, "기다림: 까닭이 화면에 나온다 · ⛔음성: 두 번 걸리지 않는다")
-    p = "tools/zn/zn_strip.py"; H.put(p, open(os.path.join(H.src, p), encoding="utf-8").read() + "\n# later\n"); H.push("tool changed later"); t0.sh(["git", "fetch", "-q", "origin", t0.BR], H.repo, H.env); H.tm("kill-session", "-t", "=zn2d")
-    chk(H.until(lambda: "끝나지 않은 채 꺼져 있다" in H.log(), 20) and "끝나지 않은 채 꺼져 있다" in H.screen() and H.alive("zn4wait") and not H.calls() and not H.alive("zn4"), "⛔음성: 둘째 묶음이 끝나지 않고 꺼졌으면 시작하지 않는다 — 화면이 알린다")
-    H.ahead(end=True); chk(H.until(lambda: H.alive("zn4") or H.has("END.txt"), 60) and H.finish() and H.has("END.txt") and "✅ 시작했다" in H.log() and "둘째 묶음이 끝났다" in H.log(), "기다림: 둘째 묶음이 끝나면 저절로 시작해 끝까지 — 그 사이 저장소의 도구가 바뀌고 다른 줄이 새 판을 받아 놔도 풀어 둔 것으로")
+    H.setenv(FAKE_ORCA_PLAN=SKIP); H.ahead(run=True); o = H.go(); w = [x for x in o.split("\n") if x.startswith("watch -n 30 '")]
+    chk("✅ 걸어 뒀다 — 둘째 묶음 (tmux zn2d) 이 아직 돈다" in o and "⛔" not in o and f"세트 확인 · 종 {len(ORDER)}" in o and "비준" in o and o.count("\n== ") == 3 and w == [H.watch.replace(H.root, "")] and H.alive(TM + "wait") and H.alive("zn2d"), "기다림: 둘째 묶음이 도는 동안 붙이면 확인만 하고 걸어 둔다 · 준 watch 줄 = 문서의 줄")
+    s = H.screen(); o = H.go(); chk("[기다림] 둘째 묶음 (tmux zn2d) 이 아직 돈다" in s and ("3 단계 앞부분 (황산 이온 · 셀룰로스) · kgy" if KG else "4 단계 (물을 하나씩 떼기) · gabia") in s and "기록" in s and "이미 걸려 있다" in o and "== ①" not in o and H.log().count("걸었다") == 1, "기다림: 까닭이 화면에 나온다 · ⛔음성: 두 번 걸리지 않는다")
+    p = TOOL; H.put(p, open(os.path.join(H.src, p), encoding="utf-8").read() + "\n# later\n"); H.push("tool changed later"); t0.sh(["git", "fetch", "-q", "origin", t0.BR], H.repo, H.env); H.tm("kill-session", "-t", "=zn2d")
+    chk(H.until(lambda: "끝나지 않은 채 꺼져 있다" in H.log(), 20) and "끝나지 않은 채 꺼져 있다" in H.screen() and H.alive(TM + "wait") and not H.calls() and not H.alive(TM), "⛔음성: 둘째 묶음이 끝나지 않고 꺼졌으면 시작하지 않는다 — 화면이 알린다")
+    H.ahead(end=True); chk(H.until(lambda: H.alive(TM) or H.has("END.txt"), 60) and H.finish() and H.has("END.txt") and "✅ 시작했다" in H.log() and "둘째 묶음이 끝났다" in H.log(), "기다림: 둘째 묶음이 끝나면 저절로 시작해 끝까지 — 그 사이 저장소의 도구가 바뀌고 다른 줄이 새 판을 받아 놔도 풀어 둔 것으로")
     if not H.has("END.txt"):
         return                                           # 끝까지 못 갔으면 위에서 이미 빨강이다
     c, end = H.calls(), lambda k: [x for x in c if x.endswith("_" + k)]; many = [s["name"] for s in SPEC if s["mode"] == "both"]
-    chk(sorted(x[:-3] for x in end("sp")) == sorted(JOBS) and list(dict.fromkeys(x.split("__")[0] for x in c)) == zs.ORDER and len(c) == len(set(c)) and len(end("go")) == len(many) + 1 and len(end("rz")) == len(many) + 2 and len(end("hy")) == len(zs.FIRST) + 2, f"기다림: 열여덟 종을 정한 차례로 · 단일점 {len(JOBS)} · 덧잡은 고른 구조 하나에만 · 같은 계산을 두 번 안 한다")
+    chk(sorted(x[:-3] for x in end("sp")) == sorted(JOBS) and list(dict.fromkeys(x.split("__")[0] for x in c)) == ORDER and len(c) == len(set(c)) and [len(end(k)) for k in ("go", "rz", "hy")] == ([0, sum("w" in n for n in ORDER), len(ORDER)] if KG else [len(many) + 1, len(many) + 2, len(zs.FIRST) + 2]), f"기다림: 종 {len(ORDER)} 개를 정한 차례로 · 단일점 {len(JOBS)} · 덧잡은 고른 구조 하나에만 · 같은 계산을 두 번 안 한다")
     s = H.screen(); o = H.go(H.load); up = H.up(); T = up[0][3]
-    chk("러너     끝" in s and "종       18/18 끝" in s and "zn4_2026_12_28" in s and "(안 됨 1)" in s and "✅ 올렸다" in o and len(up) == 1 and re.fullmatch(r"gabia_\d{4}_\d{6}", up[0][0]) and up[0][1] == zs.ORDER and up[0][2] == many, "끝: 화면 · 올리는 줄 → 새 세트의 폴더 → 판독기가 열여덟 종을 다 읽는다")
-    chk([len(T[k]) for k in ("먼", "곁")] == [11, 4] and all(r[k] is not None for q in ("먼", "곁") for r in T[q] for k in ("물속E", "물속G")) and T["먼"][0]["혼성E"] is None and all(r["반지름E"] is not None for r in T["먼"]) and T["첫_단계의_말"].startswith(("갈리지", "Zn 반지름", "아직 — 확인 값이 없다 (혼성E)")), "끝: 단계별 표가 채워지고 · ⛔음성: ORCA 가 낱말을 안 받은 혼성 칸은 빈 채로 — 문장을 쓰지 않는다")
+    chk("러너     끝" in s and f"종       {len(ORDER)}/{len(ORDER)} 끝" in s and RUN in s and "(안 됨 1)" in s and "✅ 올렸다" in o and len(up) == 1 and re.fullmatch(WHO + r"_\d{4}_\d{6}", up[0][0]) and up[0][1] == ORDER and up[0][2] == many, f"끝: 화면 · 올리는 줄 → 새 세트의 폴더 → 판독기가 종 {len(ORDER)} 개를 다 읽는다")
+    if KG:
+        full = [[x[k] is not None for k in ("E", "G", "반지름E", "혼성E")] for x in T]
+        chk(len(T) == 8 and all(x[:2] == [True, True] for x in full) and full[0] == [True] * 4 and full[1] == [True, True, True, False] and T[0]["식"].startswith("황산 이온: 물 낀 쌍 → 맞닿은 쌍 (나온"), "끝: 교환의 표 여덟 줄이 채워지고 · ⛔음성: ORCA 가 낱말을 안 받은 종이 낀 혼성 칸은 빈 채로")
+    else: chk([len(T[k]) for k in ("먼", "곁")] == [11, 4] and all(r[k] is not None for q in ("먼", "곁") for r in T[q] for k in ("물속E", "물속G")) and T["먼"][0]["혼성E"] is None and all(r["반지름E"] is not None for r in T["먼"]) and T["첫_단계의_말"].startswith(("갈리지", "Zn 반지름", "아직 — 확인 값이 없다 (혼성E)")), "끝: 단계별 표가 채워지고 · ⛔음성: ORCA 가 낱말을 안 받은 혼성 칸은 빈 채로 — 문장을 쓰지 않는다")
     t0.sh(["git", "pull", "-q", "--rebase", H.origin, t0.BR], H.src, H.env); H.put(p, open(os.path.join(REPO, p), encoding="utf-8").read()); H.push("back"); o = H.go()
     chk("다 끝나 있다" in o and H.calls() == c and "⛔" not in o.split("== ④")[0] and H.load.replace(H.root, "") in o and sorted(os.listdir(H.Q)) == ["END.txt"] and H.calm(), "끝: 다시 붙이면 새로 도는 것이 없다 · 둘째 묶음의 폴더 · 남의 세션 · 저장소 사본은 그대로다")
 
 
 def t_stop(H):
-    H.ahead(end=True); j, k = "coo_w5__R1_go", "coo_w5__R1_gf"; H.setenv(FAKE_ORCA_PLAN=f"{j}=hang,h2o__R1_hy=syntax"); o = H.go(); chk(H.until(lambda: H.calls()[-1:] == [j], 90) and H.alive("zn4") and "걸었다" not in H.log() and "✅ 돌고 있다" in o and "못 냄: 입력 문법" in o, "세우기: 둘째 묶음이 끝나 있으면 한 줄로 바로 시작한다 · 확인 잡이 안 돼도 이어 돈다")
-    s = H.screen(); n = len(H.calls()); o = H.go(); chk("러너     도는 중" in s and "[진행] coo_w5" in s and "이미 있다" in o and "== ①" not in o and "보내 주세요" in o and len(H.calls()) == n, "watch 에 지금 잡이 보인다 · ⛔음성: 도는 중에 다시 붙이면 아무것도 안 한다")
+    H.ahead(end=True); j, k = J1, J2; H.setenv(FAKE_ORCA_PLAN=f"{j}=hang" + ("" if KG else "," + SKIP)); o = H.go(); chk(H.until(lambda: H.calls()[-1:] == [j], 90) and H.alive(TM) and "걸었다" not in H.log() and "✅ 돌고 있다" in o and (KG or "못 냄: 입력 문법" in o), "세우기: 둘째 묶음이 끝나 있으면 한 줄로 바로 시작한다 · 확인 잡이 안 돼도 이어 돈다")
+    s = H.screen(); n = len(H.calls()); o = H.go(); chk("러너     도는 중" in s and f"[진행] {j.split('__')[0]}" in s and "이미 있다" in o and "== ①" not in o and "보내 주세요" in o and len(H.calls()) == n, "watch 에 지금 잡이 보인다 · ⛔음성: 도는 중에 다시 붙이면 아무것도 안 한다")
     o = H.go(H.load); chk("아직 돌고 있다" in o and not H.up(), "⛔음성: 도는 중에는 올리지 않는다"); o = H.go(H.halt)
-    chk("✅ 멈췄다" in o and not H.alive("zn4") and H.alive("b2o3_chain") and not subprocess.run(["pgrep", "-f", H.root + "/.*_go.inp"], capture_output=True, text=True).stdout.strip(), "세우는 줄: 러너와 ORCA 가 꺼지고 남의 세션은 그대로다")
-    if H.alive("zn4"):
+    chk("✅ 멈췄다" in o and not H.alive(TM) and H.alive("b2o3_chain") and not subprocess.run(["pgrep", "-f", H.root + f"/.*{j}.inp"], capture_output=True, text=True).stdout.strip(), "세우는 줄: 러너와 ORCA 가 꺼지고 남의 세션은 그대로다")
+    if H.alive(TM):
         return                                           # 안 꺼졌으면 위에서 이미 빨강이다 — 매달린 잡을 끝까지 기다리지 않는다
-    H.setenv(FAKE_ORCA_PLAN=f"{k}=mpi"); H.go(); chk(H.finish() and "MPI" in open(os.path.join(H.R, "STOPPED.txt")).read() and H.calls().count(j) == 2, "같은 줄로 이어 돌면 꺼진 잡만 처음부터 · ⛔음성: 통신 오류를 만나면 멈춘다"); H.setenv(FAKE_ORCA_PLAN="w6__A1_opt=hang"); n = len(H.calls()); o = H.go()
-    chk("러너가 멈췄다" in o and len(H.calls()) == n and "보내 주세요" in o and not H.alive("zn4wait"), "⛔음성: 그대로 다시 붙이면 새로 돌리지도 걸지도 않는다"); H.go(H.line.replace("bash $F", "RETRY=1 bash $F")); chk(H.until(lambda: H.calls()[-1:] == ["w6__A1_opt"], 60) and H.calls().count(k) == 2 and H.calls().count(j) == 2, "RETRY=1 이면 그 잡만 한 번 더 돌고 다음 종으로 간다")
+    H.setenv(FAKE_ORCA_PLAN=f"{k}=mpi"); H.go(); chk(H.finish() and "MPI" in open(os.path.join(H.R, "STOPPED.txt")).read() and H.calls().count(j) == 2, "같은 줄로 이어 돌면 꺼진 잡만 처음부터 · ⛔음성: 통신 오류를 만나면 멈춘다"); H.setenv(FAKE_ORCA_PLAN=J3 + "=hang"); n = len(H.calls()); o = H.go()
+    chk("러너가 멈췄다" in o and len(H.calls()) == n and "보내 주세요" in o and not H.alive(TM + "wait"), "⛔음성: 그대로 다시 붙이면 새로 돌리지도 걸지도 않는다"); H.go(H.line.replace("bash $F", "RETRY=1 bash $F")); chk(H.until(lambda: H.calls()[-1:] == [J3], 60) and H.calls().count(k) == 2 and H.calls().count(j) == 2, "RETRY=1 이면 그 잡만 한 번 더 돌고 다음 종으로 간다")
 
 
 def t_busy(H):
-    H.ahead(end=True); host = os.path.join(H.root, "host.txt"); put = lambda x: open(host, "w").write(f"cores=8,load={x},mem=30000,disk=100"); put(6); H.setenv(FAKE_ORCA_PLAN="coo_w5__R1_go=hang")
+    H.ahead(end=True); host = os.path.join(H.root, "host.txt"); put = lambda x: open(host, "w").write(f"cores=8,load={x},mem=30000,disk=100"); put(6 + (MIN == 3)); H.setenv(FAKE_ORCA_PLAN=J1 + "=hang")
     H.exe("hostpy/python3", f'#!/bin/sh\nZN_ORCA_TEST_HOST=$(cat {host}) exec {sys.executable} "$@"\n'); H.setenv(PATH=f"{H.root}/hostpy:" + H.env["PATH"]); o = H.go(H.line, plain=True)
-    chk("비켜서 쓸 코어가 1 개뿐이다 (최소 4)" in o and "✅ 걸어 뒀다 — 10 분마다" in o and H.alive("zn4wait") and not H.calls(), "바쁨: 다른 프로그램이 바쁘면 스스로 걸어 둔다")
-    chk(H.until(lambda: H.log().count("아직 바쁘다") >= 2, 60) and not H.calls(), "바쁨: 바쁜 동안 되풀이해 본다"); put(1); chk(H.until(lambda: H.calls()[-1:] == ["coo_w5__R1_go"], 90) and H.until(lambda: "✅ 시작했다" in H.log(), 60) and H.alive("zn4"), "바쁨: 비면 저절로 시작한다")
-    H.until(lambda: not H.alive("zn4wait"), 20); H.go(H.halt); os.remove(os.path.join(H.Q, "END.txt")); H.ahead(run=True); H.go(H.line, plain=True); o = H.go(H.halt); chk("걸어 둔 것을 풀었다" in o and not H.alive("zn4wait") and H.alive("zn2d") and H.alive("b2o3_chain"), "세우는 줄: 걸어 둔 것이 풀리고 둘째 묶음은 그대로다")
+    chk(re.search(rf"비켜서 쓸 코어가 -?\d+ 개뿐이다 \(최소 {MIN}\)", o) and "✅ 걸어 뒀다 — 10 분마다" in o and H.alive(TM + "wait") and not H.calls(), "바쁨: 다른 프로그램이 바쁘면 스스로 걸어 둔다")
+    chk(H.until(lambda: H.log().count("아직 바쁘다") >= 2, 60) and not H.calls(), "바쁨: 바쁜 동안 되풀이해 본다"); put(1); chk(H.until(lambda: H.calls()[-1:] == [J1], 90) and H.until(lambda: "✅ 시작했다" in H.log(), 60) and H.alive(TM), "바쁨: 비면 저절로 시작한다")
+    H.until(lambda: not H.alive(TM + "wait"), 20); H.go(H.halt); os.remove(os.path.join(H.Q, "END.txt")); H.ahead(run=True); H.go(H.line, plain=True); o = H.go(H.halt); chk("걸어 둔 것을 풀었다" in o and not H.alive(TM + "wait") and H.alive("zn2d") and H.alive("b2o3_chain"), "세우는 줄: 걸어 둔 것이 풀리고 둘째 묶음은 그대로다")
 
 
 def t_pins(H):
-    o = H.go(); still = lambda o: not H.alive("zn4wait") and not H.alive("zn4") and not H.calls() and "보내 주세요" in o; chk("둘째 묶음의 폴더가 없다" in o and still(o), "⛔음성: 둘째 묶음이 이 기계에 없으면 멈춘다"); H.ahead(end=True)
-    for rel in ("tools/zn/zn_strip.py", "tools/zn/zn_orca.py", "tools/sdcp/orca_mpi_env.sh", SET + "/SHA256SUMS"):
+    o = H.go(); still = lambda o: not H.alive(TM + "wait") and not H.alive(TM) and not H.calls() and "보내 주세요" in o; chk("둘째 묶음의 폴더가 없다" in o and still(o), "⛔음성: 둘째 묶음이 이 기계에 없으면 멈춘다"); H.ahead(end=True)
+    for rel in (TOOL, "tools/zn/zn_orca.py", "tools/sdcp/orca_mpi_env.sh", SET + "/SHA256SUMS"):
         t = open(os.path.join(H.src, rel), encoding="utf-8").read(); H.put(rel, t + "\n"); H.push("touch"); o = H.go(); chk(f"{rel}: FAILED" in o and "시작하지 않았다" in o and still(o), f"⛔음성: {'/'.join(rel.split('/')[-2:])} 가 바뀌어 있으면 시작하지 않는다"); H.put(rel, t); H.push("back")
     p = f"{SET}/starts/{JOBS[3]}.xyz"; t = open(os.path.join(H.src, p)).read(); H.put(p, t.replace("0", "1", 1)); H.push("start changed"); o = H.go(); chk("봉인된 파일이 바뀌었다" in o and still(o), "⛔음성: 시작 구조 하나가 바뀌어 있어도 시작하지 않는다"); H.put(p, t)
     H.both("proposed", "none"); H.push("a"); o = H.go(); chk("비준되지 않았다" in o and still(o), "⛔음성: 개정 1 이 비준돼 있지 않으면 시작하지 않는다"); H.both("active", "ratified"); H.push("b")
-    x = os.path.join(H.root, "data/apps/orca-6.1.1/orca"); os.rename(x, x + "x"); o = H.go(); chk("ORCA 가 없다" in o and still(o), "⛔음성: ORCA 가 없으면 멈춘다"); os.rename(x + "x", x); o = H.go(H.line.replace("bash $F", "bash $F strat")); chk("start · watch · stop · upload" in o and still(o), "⛔음성: 모르는 할 일이면 멈춘다")
-    os.remove(os.path.join(H.Q, "END.txt")); H.ahead(run=True); H.go(); f = os.path.join(open(os.path.join(H.R, "TOOLS")).read().strip(), "tools/zn/zn_strip.py"); open(f, "a").write("\n"); H.tm("kill-session", "-t", "=zn2d"); H.ahead(end=True)
+    x = os.path.join(H.env["HOME"] if KG else H.root + "/data", "apps/orca-6.1.1/orca"); os.rename(x, x + "x"); o = H.go(); chk("ORCA 가 없다" in o and still(o), "⛔음성: ORCA 가 없으면 멈춘다"); os.rename(x + "x", x); o = H.go(H.line.replace("bash $F", "bash $F strat")); chk("start · watch · stop · upload" in o and still(o), "⛔음성: 모르는 할 일이면 멈춘다")
+    os.remove(os.path.join(H.Q, "END.txt")); H.ahead(run=True); H.go(); f = os.path.join(open(os.path.join(H.R, "TOOLS")).read().strip(), TOOL); open(f, "a").write("\n"); H.tm("kill-session", "-t", "=zn2d"); H.ahead(end=True)
     chk(H.until(lambda: "⛔ 시작이 멈췄다" in H.log(), 40) and not H.calls() and H.until(lambda: "[멈춤] 걸려 있지 않다" in H.screen(), 10), "⛔음성: 기다리는 사이 풀어 둔 도구가 바뀌면 시작하지 않는다 — 화면이 알린다")
     t = open(os.path.join(H.src, SH), encoding="utf-8").read(); H.put(SH, t + "# x\n"); H.push("e"); o = H.go(); chk("FAILED" in o and "CPU ORCA" not in o and "보내 주세요" in o, "⛔음성: 스크립트가 줄의 지문과 다르면 부르지 않는다")
 
@@ -114,9 +128,9 @@ def t_pins(H):
 CASES = {"기다림": t_wait, "세우기": t_stop, "바쁨": t_busy, "지문": t_pins}
 MUT = {
     "이미 도나": ('has $T && stop "tmux $T', 'has $T && echo "tmux $T', "세우기"), "한 번만 걸기": ('has $W && stop "이미', 'has $W && echo "이미', "기다림"), "둘째 묶음의 폴더": ('[ -d "$Q" ] || stop', '[ -d "$Q" ] || echo', "지문"), "ORCA": ('[ -x "$O" ] || stop', '[ -x "$O" ] || echo', "지문"),
-    "도는 것 기다리기": ("{ has zn2d || has zn2dwait; } &&", "false &&", "기다림"), "끝난 것만": ('[ -e "$Q/END.txt" ] && return 0', '[ -d "$Q" ] && return 0', "기다림"), "지문 목록": ("sha256sum -c --quiet ZN2_PINS && \"$PY\" tools/zn/zn_strip.py", '"$PY" tools/zn/zn_strip.py', "지문"), "세트": (' && "$PY" tools/zn/zn_strip.py check "$SET" --approved )', " )", "지문"), "비준": ('check "$SET" --approved )', 'check "$SET" )', "지문"),
+    "도는 것 기다리기": ("{ has zn2d || has zn2dwait; } &&", "false &&", "기다림"), "끝난 것만": ('[ -e "$Q/END.txt" ] && return 0', '[ -d "$Q" ] && return 0', "기다림"), "지문 목록": (f"sha256sum -c --quiet ZN2_PINS && \"$PY\" {TOOL}", f'"$PY" {TOOL}', "지문"), "세트": (f' && "$PY" {TOOL} check "$SET" --approved )', " )", "지문"), "비준": ('check "$SET" --approved )', 'check "$SET" )', "지문"),
     "풀어 둔 것으로": ('D=$(cat "$R/TOOLS" 2> /dev/null) && check "$D" || stop "풀어', 'prep; check "$D" || stop "풀어', "기다림"), "다시 확인": ('&& check "$D" || stop "풀어', '|| stop "풀어', "지문"), "바쁘면 걸기": ("grep -aqE '비켜서 쓸 코어가 -?[0-9]+ 개뿐이다' \"$R/start.txt\" || exit 1", "exit 1", "바쁨"), "바쁘면 다시": ('[ -n "$x" ] || {', "{", "바쁨"),
-    "RETRY": ("= 1 ] && echo --retry", "= 2 ] && echo --retry", "세우기"), "올리기의 기계 이름": ("--label gabia --pack", "--label kgy --pack", "기다림"), "풀기": ('tmux kill-session -t "=$W" 2> /dev/null && say', "false && say", "바쁨"), "세우기": ('tmux kill-session -t "=$T" 2> /dev/null ||', "false ||", "세우기"), "못 냄을 멈춤으로 보지 않기": ("|^(\\[[^]]*\\] )?⛔'", "|⛔'", "기다림"), "멈춤을 말하기": ('else stop "러너가 멈췄다', 'else echo "러너가 멈췄다', "세우기"),
+    "RETRY": ("= 1 ] && echo --retry", "= 2 ] && echo --retry", "세우기"), "올리기의 기계 이름": (f"--label {WHO} --pack", "--label ibb --pack", "기다림"), "풀기": ('tmux kill-session -t "=$W" 2> /dev/null && say', "false && say", "바쁨"), "세우기": ('tmux kill-session -t "=$T" 2> /dev/null ||', "false ||", "세우기"), "못 냄을 멈춤으로 보지 않기": ("|^(\\[[^]]*\\] )?⛔'", "|⛔'", "기다림"), "멈춤을 말하기": ('else stop "러너가 멈췄다', 'else echo "러너가 멈췄다', "세우기"),
 }
 
 
@@ -145,7 +159,7 @@ def repin():
 def main():
     if "--repin" in ARGS:
         return repin()
-    t0.SHOW = "--show" in ARGS; names = [x for x in ARGS if not x.startswith("--")]; me = [sys.executable, "-B", os.path.abspath(__file__)]
+    t0.SHOW = "--show" in ARGS; names = [x for x in ARGS if not x.startswith("--")]; me = [sys.executable, "-B", os.path.abspath(__file__), f"--line={LINE}"]
     if "--mutate" in ARGS:
         pick = {k: v for k, v in MUT.items() if not names or k in names}; bad = [k for k, v in pick.items() if rd(SH).count(v[0]) != 1]; assert not bad, bad
         with ThreadPoolExecutor(3) as ex:
@@ -159,8 +173,8 @@ def main():
     if "--case" in ARGS:
         i = ARGS.index("--case"); run([ARGS[i + 2]]); json.dump({"ok": t0.OK, "bad": t0.BAD, "screens": t0.SCREENS}, open(ARGS[i + 1], "w", encoding="utf-8")); return 1 if t0.BAD else 0
     fs, doc = fences(), rd(DOC); pins = re.findall(r"([0-9a-f]{64})  ((?:tools|db)/[^\s\"]+)", rd(SH)); F = json.loads(rd(SET + "/FUNNEL.json")); O = json.loads(rd("db/inputs/zn_step2a_2026_12_24/FUNNEL.json"))
-    chk(len(fs) == 4 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 0, 0, 0] and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins) and len(pins) == 10, "문서: 줄마다 한 줄 · 지문이 맞다 (안 맞으면 --repin)")
-    chk([s["name"] for s in F["species"]] == zs.ORDER and all(F[k] == O[k] for k in ("rule", "orca")) and all(F["levels"][k] == v for k, v in O["levels"].items() if k in F["levels"]) and all(s["K"] == 480 and s["mode"] == "both" for s in F["species"] if s["name"] not in zs.GIVEN), "세트: 첫 묶음과 규칙 · ORCA 판 · 계산 수준 · 시작 수가 같다 — 고르기 둘 다")
+    chk(len(fs) == 4 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 0, 0, 0] and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins) and len(pins) == 10 + KG, "문서: 줄마다 한 줄 · 지문이 맞다 (안 맞으면 --repin)")
+    chk([s["name"] for s in F["species"]] == ORDER and all(F[k] == O[k] for k in ("rule", "orca")) and all(F["levels"][k] == v for k, v in O["levels"].items() if k in F["levels"]) and all(s["K"] == zf_K(s) and s["mode"] == "both" for s in F["species"] if s["name"] not in zs.GIVEN), "세트: 첫 묶음과 규칙 · ORCA 판 · 계산 수준 · 시작 수가 같다 — 고르기 둘 다")
     chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 for x in (*fs, rd(SH))) and not re.search(r"\d+\.\d+\.\d+\.\d+|git push|pkill", doc + rd(SH)), "문법 · 주소 · push · pkill 없음")
     if names:
         run(names)
@@ -173,7 +187,7 @@ def main():
                 t0.OK += r["ok"]; t0.BAD += r["bad"]; t0.SCREENS += r["screens"]
         q = [x for r in re.findall(r"^\| (`.*?) \|", doc, re.M) for x in re.findall(r"`([^`]+)`", r)]; lost = [x for x in q if not t0.seen(x)]
         chk(len(q) >= 7 and not lost, f"문서의 '멈췄을 때' 표가 옮긴 화면 글 {len(q)} 개가 진짜 화면에 있다" + (f" — 없는 것: {lost}" if lost else ""))
-    print(f"  test_zn4_start: ⭕ {t0.OK} · ⛔ {t0.BAD}"); return 1 if t0.BAD else 0
+    print(f"  test_zn4_start ({LINE}): ⭕ {t0.OK} · ⛔ {t0.BAD}"); return 1 if t0.BAD else 0
 
 
 if __name__ == "__main__":
