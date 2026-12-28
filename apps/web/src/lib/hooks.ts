@@ -10,11 +10,39 @@ export interface AsyncState<T> {
   reload: () => void
 }
 
+/** Where one loader is with the question it is asking. */
+interface Turn {
+  running: boolean
+  /** Something changed while it was running, so its answer is already old. */
+  missed: boolean
+  restUntil: number
+  timer?: ReturnType<typeof setTimeout>
+}
+
+/** How long a screen rests after re-reading because somebody else changed something.
+ *
+ * Three times what the answer took, so one open screen keeps the server busy
+ * for a quarter of the time at most.  At least two seconds -- thirteen files
+ * uploaded in a row are thirteen changes -- and never more than fifteen. */
+const restAfter = (tookMs: number) => Math.min(15_000, Math.max(2_000, 3 * tookMs))
+
 /** Run an async loader, keeping the last good value while a reload is in flight.
  *
  * Keeping stale data visible matters here: changing a mass re-fetches the whole
  * cycle table, and blanking the screen on every keystroke would make the panel
  * unusable.
+ *
+ * There are two reasons to load, and they are not the same:
+ *
+ * - **A different question** -- another cell, another basis, or `reload()` after
+ *   this screen saved something.  It starts at once, and an answer still on its
+ *   way is thrown away: it answers something nobody is asking any more.
+ * - **The same question again** -- somebody else changed something, or it is time
+ *   to look.  The answer on its way is still the answer to this question, so it
+ *   is kept and shown, and one more load follows it.  Throwing it away meant
+ *   that changes arriving faster than answers left every open screen empty for
+ *   as long as they kept arriving, with the server still working on all the
+ *   answers nobody would look at (ADR 0048, supplement 6).
  */
 export function useAsync<T>(
   loader: () => Promise<T>,
@@ -25,26 +53,32 @@ export function useAsync<T>(
   const refreshMs = options.refreshMs ?? 0
   // `live` puts this loader on the server's change stream: when anybody --
   // here or on somebody else's machine -- changes something, it re-runs.
-  // The revision goes in the dependency list rather than firing a reload, so
-  // the existing "keep the last good value while reloading" behaviour holds
-  // and the screen does not blink on every edit.
+  // The last good value stays up while it does, so the screen does not blink on
+  // every edit.
   const revision = useLiveRevision(options.live ?? false)
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(enabled)
   const [nonce, setNonce] = useState(0)
+  const [ticks, setTicks] = useState(0)
   const latest = useRef(0)
+  const newestLoader = useRef(loader)
+  const asked = useRef<unknown[]>([])
+  const turn = useRef<Turn>({ running: false, missed: false, restUntil: 0 })
 
-  useEffect(() => {
-    if (!enabled) {
-      setLoading(false)
-      return
-    }
+  function load(because: 'new question' | 'same question') {
+    const now = turn.current
+    clearTimeout(now.timer)
+    now.timer = undefined
+    now.running = true
+    now.missed = false
     const ticket = ++latest.current
+    const began = Date.now()
     setLoading(true)
-    loader()
+    newestLoader
+      .current()
       .then((value) => {
-        if (ticket !== latest.current) return // a newer request already won
+        if (ticket !== latest.current) return // a newer question already won
         setData(value)
         setError(null)
       })
@@ -53,10 +87,63 @@ export function useAsync<T>(
         setError(cause instanceof ApiError ? cause.message : String(cause))
       })
       .finally(() => {
-        if (ticket === latest.current) setLoading(false)
+        if (ticket !== latest.current) return
+        setLoading(false)
+        now.running = false
+        // The first change after a quiet spell shows at once; only what
+        // follows right behind it waits.
+        now.restUntil =
+          because === 'same question' || now.missed
+            ? Date.now() + restAfter(Date.now() - began)
+            : 0
+        if (now.missed) loadAgain()
       })
+  }
+
+  function loadAgain() {
+    const now = turn.current
+    if (now.running) {
+      now.missed = true
+      return
+    }
+    if (now.timer !== undefined) return // one is on its way already
+    const wait = now.restUntil - Date.now()
+    if (wait > 0) now.timer = setTimeout(() => load('same question'), wait)
+    else load('same question')
+  }
+
+  useEffect(() => {
+    newestLoader.current = loader
+  })
+
+  useEffect(() => {
+    const question = [...deps, nonce, enabled]
+    const same =
+      question.length === asked.current.length &&
+      question.every((part, index) => Object.is(part, asked.current[index]))
+    asked.current = question
+    if (!enabled) {
+      clearTimeout(turn.current.timer)
+      turn.current.timer = undefined
+      turn.current.missed = false
+      setLoading(false)
+      return
+    }
+    if (same) loadAgain()
+    else load('new question')
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [...deps, nonce, enabled, revision])
+  }, [...deps, nonce, enabled, revision, ticks])
+
+  // Leaving the page: nobody is waiting for the answer, or for the next look.
+  useEffect(
+    () => () => {
+      latest.current += 1
+      clearTimeout(turn.current.timer)
+      turn.current = { running: false, missed: false, restUntil: 0 }
+      asked.current = []
+    },
+    [],
+  )
 
   const reload = useCallback(() => setNonce((n) => n + 1), [])
 
@@ -72,7 +159,7 @@ export function useAsync<T>(
   useEffect(() => {
     if (!enabled || refreshMs <= 0) return
     const tick = () => {
-      if (!document.hidden) setNonce((n) => n + 1)
+      if (!document.hidden) setTicks((n) => n + 1)
     }
     const timer = setInterval(tick, refreshMs)
     document.addEventListener('visibilitychange', tick)

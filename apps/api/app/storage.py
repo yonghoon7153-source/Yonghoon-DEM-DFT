@@ -362,7 +362,7 @@ def drop_run_cache(run_id: int) -> None:
     the sha256 too, so a replaced file cannot be served from it -- but because
     a deleted run has no reason to keep holding tens of megabytes.
     """
-    memo.columns_cache.forget(run_id)
+    memo.forget_run(run_id)
     directory = run_dir(run_id)
     if not directory.exists():
         return

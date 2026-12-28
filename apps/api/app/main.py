@@ -66,9 +66,17 @@ from .routers import (  # noqa: E402
 from .schemas import basis_choices  # noqa: E402
 from .settings import REPO_ROOT, settings  # noqa: E402
 
+#: 실행권(GIL)을 기다리는 스레드가 "비켜 달라" 고 하기까지의 시간.  파이썬의 기본은
+#: 5 ms 인데, sqlite3 는 **한 줄 읽을 때마다** 놓고 다시 줄을 선다 -- 옆에서 다른
+#: 계산이 하나만 돌아도 천 줄 읽는 화면이 몇 초를 기다린다.  0.1 ms 로 줄이면 그
+#: 기다림이 그만큼 준다.  값은 계산만 하는 스레드 넷이 동시에 돌 때 13 % (ADR 0048
+#: 보완 6).
+SWITCH_INTERVAL_SECONDS = 0.0001
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    sys.setswitchinterval(SWITCH_INTERVAL_SECONDS)
     init_db()
     yield
 

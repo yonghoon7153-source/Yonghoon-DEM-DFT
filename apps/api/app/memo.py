@@ -1,7 +1,7 @@
 """요청과 요청 사이에 남는 **메모리** 캐시.
 
 `storage.py` 의 캐시는 디스크에 있고 *파싱* 을 아낀다.  이쪽은 프로세스 안에
-있고 그 다음 두 가지를 아낀다.
+있고 그 다음 세 가지를 아낀다.
 
 * **압축 해제.**  `load_columns` 는 `.npz` 를 매번 새로 푼다.  프로파일 화면이
   사이클 20 개를 그리면 `_branch_profile` 이 40 번 불리고, 40 번 모두 같은
@@ -12,8 +12,11 @@
   부르므로 12 셀이면 4.5 초다.  knee 의 답은 **디스크에도** 남긴다 (`knee/`) —
   `bml` 이 pull 할 때마다 서버가 다시 뜨고, 그때마다 첫 화면이 모든 셀의 knee
   를 처음부터 다시 셌다 (ADR 0048).
+* **사이클 행 읽기.**  대시보드는 모든 셀의 사이클 행을 본다.  sqlite3 는 한 줄
+  읽을 때마다 실행권(GIL)을 놓고 다시 줄을 서므로, 옆에서 다른 계산이 하나만
+  돌아도 삼만육천 줄이 0.3 초에서 일 분을 넘긴다 (ADR 0048 보완 6).
 
-둘 다 **입력이 같으면 답이 같은** 계산이라, 키에 입력을 그대로 넣으면 무효화할
+셋 다 **입력이 같으면 답이 같은** 계산이라, 키에 입력을 그대로 넣으면 무효화할
 일이 없다.  파일이 바뀌면 sha256 이 바뀌고, 사이클이 하나 늘면 용량 튜플이
 바뀐다 -- 낡은 값을 꺼낼 키가 애초에 만들어지지 않는다.  "언제 지울까" 를
 정하지 않아도 되는 대신, "무엇이 같음을 증명하는가" 를 키에 다 적어야 한다.
@@ -299,9 +302,51 @@ def knee_stats() -> dict[str, int]:
         return dict(_knee_stats, entries=len(_knee_entries))
 
 
+# --------------------------------------------------------------------------
+# 사이클 행
+# --------------------------------------------------------------------------
+#: 담아 두는 사이클 행의 상한.  한 줄이 0.7 KB 쯤이라 다 차면 280 MB 다.  넘으면
+#: 가장 오래 안 본 파일부터 버린다 -- 버린 파일은 다음에 한 번 더 읽을 뿐이다.
+CYCLE_ROWS_LIMIT = 400_000
+
+_cycle_rows: OrderedDict[int, tuple[tuple, tuple]] = OrderedDict()
+_cycle_lock = threading.Lock()
+
+
+def cycle_rows(run_id: int, proof: tuple) -> tuple | None:
+    """이 파일의 사이클 행.  ``proof`` 가 담을 때와 다르면 없는 것이다.
+
+    ``proof`` 는 행을 정하는 것 전부다 -- 무엇인지는 담는 쪽(``services``)이 안다.
+    """
+    with _cycle_lock:
+        held = _cycle_rows.get(run_id)
+        if held is None or held[0] != proof:
+            return None
+        _cycle_rows.move_to_end(run_id)
+        return held[1]
+
+
+def keep_cycle_rows(run_id: int, proof: tuple, rows: tuple) -> None:
+    with _cycle_lock:
+        _cycle_rows[run_id] = (proof, rows)
+        _cycle_rows.move_to_end(run_id)
+        held = sum(len(kept) for _, kept in _cycle_rows.values())
+        while held > CYCLE_ROWS_LIMIT and len(_cycle_rows) > 1:
+            held -= len(_cycle_rows.popitem(last=False)[1][1])
+
+
+def forget_run(run_id: int) -> None:
+    """지워진 파일의 것은 들고 있을 까닭이 없다."""
+    columns_cache.forget(run_id)
+    with _cycle_lock:
+        _cycle_rows.pop(run_id, None)
+
+
 def clear() -> None:
     """모두 버린다 -- 디스크의 knee 답까지.  테스트가 서로의 캐시를 물려받지 않도록."""
     columns_cache.clear()
+    with _cycle_lock:
+        _cycle_rows.clear()
     with _knee_lock:
         _knee_entries.clear()
         for name in _knee_stats:

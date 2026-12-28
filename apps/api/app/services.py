@@ -500,40 +500,18 @@ def leading_records(session: Session, samples) -> dict[int, list]:
     몇 사이클뿐이다.  셀마다 사이클 전부를 읽으면 셀 목록이 사이클 수에 비례해
     느려진다 (ADR 0048 보완 2 가 막 걷어 낸 바로 그 모양).
 
-    판정이 읽는 열만 가져온다 -- 행은 ``cycle_facts`` 가 이름으로 읽는 가벼운
-    튜플이지 ``CycleRecord`` 가 아니다.  셀 백 개면 천육백 행이고, 그것을 전부
-    ORM 객체로 만들면 목록이 그만큼 느려진다.
+    행은 대시보드와 같은 것을 쓴다 (``_cycle_rows``) -- 한 번 읽은 파일은 다시 안 읽는다.
 
-    사람이 메인 1번을 그보다 뒤(예: 50번)에 적어 둔 셀은 거기까지 읽는다 --
-    아니면 그 앞의 F 번호가 16번에서 끊긴다.  그런 셀은 드물어서 따로 묻는다.
+    사람이 메인 1번을 그보다 뒤(예: 50번)에 적어 둔 셀은 거기까지 본다 --
+    아니면 그 앞의 F 번호가 16번에서 끊긴다.
     """
-    run_owner: dict[int, int] = {}
-    reach: dict[int, int] = {}
-    for sample in samples:
-        if sample.id is None:
-            continue
-        reach[sample.id] = _plan_reach(sample)
-        for run in sample.runs:
-            if run.id and run.superseded_by is None:
-                run_owner[run.id] = sample.id
-    by_reach: dict[int, list[int]] = {}
-    for run_id, sample_id in run_owner.items():
-        by_reach.setdefault(reach[sample_id], []).append(run_id)
-    out: dict[int, list] = {sample_id: [] for sample_id in reach}
-    for limit, ids in by_reach.items():
-        for start in range(0, len(ids), 500):
-            statement = (select(CycleRecord.run_id, CycleRecord.cycle_number,
-                                CycleRecord.has_charge_step, CycleRecord.has_discharge_step,
-                                CycleRecord.max_charge_current_a,
-                                CycleRecord.max_discharge_current_a)
-                         .where(CycleRecord.run_id.in_(ids[start:start + 500]))
-                         .where(CycleRecord.cycle_number <= limit)
-                         .order_by(CycleRecord.cycle_number))
-            for row in session.exec(statement).all():
-                out[run_owner[row.run_id]].append(row)
-    for rows in out.values():
-        rows.sort(key=lambda row: row.cycle_number)
-    return out
+    used = {sample.id: _used_runs(sample) for sample in samples if sample.id is not None}
+    reach = {sample.id: _plan_reach(sample) for sample in samples if sample.id is not None}
+    rows = _cycle_rows(session, [run for runs in used.values() for run in runs])
+    return {sample_id: sorted((row for run in runs for row in rows[run.id]
+                               if row.cycle_number <= reach[sample_id]),
+                              key=attrgetter("cycle_number"))
+            for sample_id, runs in used.items()}
 
 
 def cycle_label(plan: PhasePlan, cycle: int) -> str:
@@ -595,15 +573,59 @@ def sample_cycle_records(session: Session, sample: Sample) -> list[CycleRecord]:
                                    if run.id and run.superseded_by is None])
 
 
-#: 한 번에 읽을 셀 수.  조회가 셀 수만큼 늘지 않게 묶되, 사이클 십만 줄을 한꺼번에
-#: 메모리에 올리지는 않는다.
-_CELLS_PER_READ = 50
-
 #: ``CycleRecord`` 한 줄을 읽기만 할 때의 모양 -- 열 이름 그대로인 튜플.
 #:
 #: SQLAlchemy 가 주는 행도 이름으로 읽히지만 이름 하나마다 0.26 마이크로초가 든다.
 #: 셀 백이십 개를 훑으면 칠십만 번이라 그것만으로 요청의 삼 할이었다.
 _CycleRow = namedtuple("_CycleRow", [column.key for column in CycleRecord.__table__.columns])
+
+#: 한 번의 조회로 읽을 파일 수.  읽는 동안은 데이터베이스가 잠겨 있어 아무도 저장하지
+#: 못한다 -- 오 초를 넘기면 남의 업로드가 ``database is locked`` 로 거절된다.  나눠
+#: 읽으면 그 사이사이에 저장이 끼어든다.
+_RUNS_PER_READ = 50
+
+
+def _used_runs(sample: Sample) -> list[Run]:
+    """사이클을 내는 파일들, 넣은 차례로.  대체된 파일은 뺀다 (ADR 0032)."""
+    return sorted((run for run in sample.runs if run.id and run.superseded_by is None),
+                  key=attrgetter("id"))
+
+
+def _cycle_rows(session: Session, runs: list[Run]) -> dict[int, tuple]:
+    """파일마다 사이클 행 전부, 넣은 차례로 -- 한 번 읽은 파일은 메모리에서 낸다.
+
+    행은 파일의 내용과 읽은 때와 번호를 시작한 자리가 정하고, 셋 다 ``Run`` 에 적혀
+    있다.  셋이 그대로면 행도 그대로라 다시 읽지 않는다 (까닭은 ``memo``).
+    """
+    out: dict[int, tuple] = {}
+    missing: dict[int, Run] = {}
+    for run in runs:
+        rows = memo.cycle_rows(run.id, _rows_proof(run))
+        if rows is None:
+            missing[run.id] = run
+        else:
+            out[run.id] = rows
+    columns = tuple(CycleRecord.__table__.columns)
+    wanted = list(missing)
+    for at in range(0, len(wanted), _RUNS_PER_READ):
+        read: dict[int, list] = {run_id: [] for run_id in wanted[at:at + _RUNS_PER_READ]}
+        for row in map(_CycleRow._make, session.exec(
+                select(*columns).where(CycleRecord.run_id.in_(list(read)))
+                .order_by(CycleRecord.run_id, CycleRecord.id))):
+            read[row.run_id].append(row)
+        for run_id, listed in read.items():
+            run, rows = missing[run_id], tuple(listed)
+            out[run_id] = rows
+            # 파일과 행은 따로 읽는다.  그 사이에 누가 번호를 다시 매겼으면 둘이 서로
+            # 다른 때의 것이다 -- 그런 것은 이번에만 쓰고 담지 않는다.
+            if len(rows) == run.cycle_count and all(
+                    row.cycle_number == row.cycle_index + 1 + run.cycle_offset for row in rows):
+                memo.keep_cycle_rows(run_id, _rows_proof(run), rows)
+    return out
+
+
+def _rows_proof(run: Run) -> tuple:
+    return (run.sha256, run.parsed_at, run.cycle_offset)
 
 
 def with_cycle_records(session: Session, samples: list[Sample]) -> Iterator[tuple[Sample, list]]:
@@ -611,27 +633,18 @@ def with_cycle_records(session: Session, samples: list[Sample]) -> Iterator[tupl
 
     모든 셀을 훑는 화면(대시보드)의 것이다.  셀마다 따로 물으면 셀 수만큼 조회가
     늘고, 행을 전부 ``CycleRecord`` 로 만드는 데 요청의 절반이 갔다 (ADR 0048 보완
-    5).  여기서는 쉰 셀을 한 번에 읽고, 행은 열 이름으로 읽는 튜플이다 -- 고칠 수
-    없으므로 **읽기만 하는 곳**에서 쓴다.
+    5).  여기 행은 열 이름으로 읽는 튜플이다 -- 고칠 수 없으므로 **읽기만 하는
+    곳**에서 쓴다.
 
     ``samples`` 는 ``runs`` 를 미리 읽어 둔 것이어야 이득이 있다 (``selectinload``).
     """
-    columns = tuple(CycleRecord.__table__.columns)
-    for start in range(0, len(samples), _CELLS_PER_READ):
-        batch = samples[start:start + _CELLS_PER_READ]
-        owner = {run.id: sample.id for sample in batch for run in sample.runs
-                 if run.id and run.superseded_by is None}
-        rows: dict[int | None, list] = {sample.id: [] for sample in batch}
-        run_ids = list(owner)
-        for at in range(0, len(run_ids), 500):
-            # 같은 번호가 둘이면 (겹치게 올린 파일) 셀 하나를 물을 때와 같은 쪽이
-            # 앞에 오게: 파일, 넣은 차례 순으로 읽고 번호로 안정 정렬한다.
-            for row in map(_CycleRow._make, session.exec(
-                    select(*columns).where(CycleRecord.run_id.in_(run_ids[at:at + 500]))
-                    .order_by(CycleRecord.run_id, CycleRecord.id))):
-                rows[owner[row.run_id]].append(row)
-        for sample in batch:
-            yield sample, sorted(rows[sample.id], key=attrgetter("cycle_number"))
+    used = [_used_runs(sample) for sample in samples]
+    rows = _cycle_rows(session, [run for runs in used for run in runs])
+    for sample, runs in zip(samples, used, strict=True):
+        # 같은 번호가 둘이면 (겹치게 올린 파일) 셀 하나를 물을 때와 같은 쪽이 앞에
+        # 온다: 파일, 넣은 차례로 이어 놓고 번호로 안정 정렬한다.
+        yield sample, sorted((row for run in runs for row in rows[run.id]),
+                             key=attrgetter("cycle_number"))
 
 
 def records_to_summaries(records: list[CycleRecord]) -> list[CycleSummary]:

@@ -64,6 +64,7 @@ from ..services import (
     with_cycle_records,
 )
 from ..settings import settings
+from ..together import Together
 
 
 def _validate_smoother(smoother: str) -> None:
@@ -1168,12 +1169,20 @@ def compare_dvdq(
                    poly_order=poly_order, capacity_step=capacity_step)
 
 
+#: 켜 둔 화면들이 같은 순간에 묻는 대시보드를 한 번만 계산한다 (``together``).
+_boards = Together()
+
+
 @router.get("/dashboard")
 def dashboard(session: Session = Depends(get_session),
               group_id: int | None = None,
               basis: str = Query(Basis.ABSOLUTE)):
     """One line per cell: state, latest capacity, retention, initial CE, knee."""
     validate_basis(basis)
+    return _boards.ask((group_id, basis), lambda: _board(session, group_id, basis))
+
+
+def _board(session: Session, group_id: int | None, basis: str) -> dict:
     statement = select(Sample).options(selectinload(Sample.runs))
     if group_id is not None:
         statement = statement.where(Sample.group_id.in_(group_scope(session, group_id)))
