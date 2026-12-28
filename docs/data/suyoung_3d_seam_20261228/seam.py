@@ -10,6 +10,7 @@ DEVELOPMENT_DATA_ONLY, physics_result false, 2026-12-28.  What is asked and how 
                                        one    every active-material grain its own field, all electrolyte one field
   python seam.py again MODE OUT [0]    the joined bed after its hold, pressed to 300 MPa and held once more (12-29: in `join` the lid stands at 300 MPa in the first frame, because the
                                        upper half brings its stress along, and the bed then sinks away from it to about 90 MPa: what `join` leaves is a settled bed, not a pressed one)
+  python seam.py again whole OUT       the bed pressed in one piece, pressed once more in the same way: what a second press does by itself, without any seam
   python seam.py read OUT              the table and the misfit of the grains that both parts have
   python seam.py test                  known answers (a minute)
 
@@ -303,7 +304,7 @@ def read(out):
     at = places(bed)
     um = bed.lx_um
     print(f"{'run':12s} {'phase':>5s} {'lid GPa':>8s} {'porosity %':>10s} {'height um':>9s} {'AM share':>8s}")
-    for name in ("whole", "low", "high", "low0", "high0", "join_own", "join_block", "join_one", "again_own", "again_block", "again_one", "join0_own", "join0_block", "join0_one", "again0_one"):
+    for name in ("whole", "low", "high", "low0", "high0", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "join0_own", "join0_block", "join0_one", "again0_one"):
         r = frames(out, name)
         if r:
             e = r[-1]
@@ -323,7 +324,7 @@ def read(out):
         print(f"{b:6d} {bed.materials[bed.body_material[b]].name:>4s} {at[b]:10.3f}   " + " ".join(f"{v * um:7.3f}" for v in q))
     for what, m in (("near the cut", near), ("all", np.ones(len(common), bool))):
         print(f"{what}: {m.sum()} grains, rms sideways {um * math.sqrt((d[m][:, :2] ** 2).sum(1).mean()):.3f} um, rms up {um * math.sqrt((d[m][:, 2] ** 2).mean()):.3f} um")
-    for name in ("whole", "join_own", "join_block", "join_one", "again_own", "again_block", "again_one", "join0_one", "again0_one"):
+    for name in ("whole", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "join0_one", "again0_one"):
         f = Path(out) / f"{name}.json"
         if f.is_file() and json.loads(f.read_text())["status"] == "OK":
             s = load(last_state(out, name))
@@ -415,18 +416,21 @@ def main(a):
         sub = bed if a[0] == "whole" else part_of(bed, chosen(at, a[0]))
         return press(sub, out, a[0], dict(RULES, n_colours=E.default_colours(sub)))
     mode, zero = a[1], "0" if len(a) > 3 else ""
-    if mode == "own":
+    if mode == "whole" and (a[0] != "again" or zero):
+        sys.exit(__doc__)
+    if mode in ("own", "whole"):
         options = dict(RULES, n_colours=E.default_colours(bed))
     else:
         share_electrolyte((at >= 0.5).astype(int) if mode == "block" else None)
         options = dict(RULES, n_colours=(int((bed.body_material == 0).sum()), 2 if mode == "block" else 1))
     name = f"join{zero}_{mode}"
     if a[0] == "again":                                                           # the lid met 300 MPa in the first frame and the joined bed then sank away from it: press what has settled once more
-        settled, name = last_state(out, name, "hold"), f"again{zero}_{mode}"
+        source = "whole" if mode == "whole" else name
+        settled, name = last_state(out, source, "hold"), f"again{zero}_{mode}"
         first = Path(out) / f"{name}.first_state.npz"
         if last_state(out, name) is None:
             st = load(settled)
-            write_state(first, bed, options, st, float(st["host"][0]), f"join{zero}_{mode}")
+            write_state(first, bed, options, st, float(st["host"][0]), source)
         return press(bed, out, name, options, first)
     first = Path(out) / f"{name}.first_state.npz"
     if last_state(out, name) is None:
