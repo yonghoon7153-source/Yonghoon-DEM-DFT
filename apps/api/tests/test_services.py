@@ -6,11 +6,14 @@ import time
 from datetime import datetime, timedelta
 
 import pytest
-from sqlmodel import Session
+from sqlalchemy import event
+from sqlmodel import Session, select
 
 from app import services
 from app.db import engine
-from app.models import Sample
+from app.models import CycleRecord, Run, Sample
+
+import synthetic
 
 
 @pytest.fixture
@@ -100,3 +103,82 @@ def test_a_timestamp_a_minute_ahead_still_counts_as_just_now(
 
     assert [e.points_to for e in _recency(report)] == ["running"]
     assert "0.0 h" in _recency(report)[0].detail
+
+
+# --- 셀 전부를 훑는 화면 (ADR 0048 보완 5) ---------------------------------------
+
+
+def _cell(client, name: str, *, files: int = 1, seed: int = 0) -> int:
+    """파일 *files* 개가 붙은 셀 하나.  내용이 겹치면 중복으로 거절되므로 용량을 달리한다."""
+    sample = client.post("/api/samples", json={"name": name}).json()["id"]
+    for index in range(files):
+        start = synthetic.ticks_ago((files - index) * 40_000)
+        payload = synthetic.build_wrd(
+            synthetic.make_cycles(n_cycles=5, points_per_branch=10, start_ticks=start,
+                                  capacity_mah=4.0 + seed + index / 10),
+            start_ticks=start)
+        response = client.post("/api/runs/upload", params={"sample_id": sample},
+                               files={"file": (f"{name}_{index + 1:03d}.wrd", payload,
+                                               "application/octet-stream")})
+        assert response.status_code == 201, response.text
+    return sample
+
+
+def test_reading_every_cell_at_once_gives_each_cell_the_rows_it_had(client, monkeypatch):
+    """한꺼번에 읽어도 셀마다 물은 것과 같은 행, 같은 차례여야 한다.
+
+    틀리면 예외가 아니라 남의 셀의 용량이 온다.  대체된 파일(ADR 0032)이 끼지 않는
+    것, 번호가 겹친 두 파일의 앞뒤, 파일 없는 셀이 빠지지 않는 것까지 본다.
+    """
+    split = _cell(client, "A-split", files=3)
+    _cell(client, "B-one", seed=1)
+    _cell(client, "C-empty", files=0)
+    _cell(client, "D-one", seed=2)
+    columns = [column.key for column in CycleRecord.__table__.columns]
+    monkeypatch.setattr(services, "_CELLS_PER_READ", 2)      # 묶음의 경계도 지나가게
+
+    with Session(engine) as session:
+        first, second, third = session.exec(
+            select(Run).where(Run.sample_id == split).order_by(Run.id)).all()
+        third.superseded_by = second.id
+        for record in session.exec(select(CycleRecord).where(CycleRecord.run_id == second.id)):
+            record.cycle_number = record.cycle_index + 1     # 첫 파일과 번호가 겹친다
+        session.commit()
+
+    with Session(engine) as session:
+        samples = list(session.exec(select(Sample).order_by(Sample.name)).all())
+        seen = []
+        for sample, rows in services.with_cycle_records(session, samples):
+            alone = services.sample_cycle_records(session, sample)
+            assert ([tuple(getattr(row, name) for name in columns) for row in rows]
+                    == [tuple(getattr(row, name) for name in columns) for row in alone])
+            seen.append((sample.name, len(rows)))
+    assert seen == [("A-split", 10), ("B-one", 5), ("C-empty", 0), ("D-one", 5)]
+
+
+@pytest.mark.parametrize("path", ["/api/dashboard", "/api/samples"])
+def test_more_cells_do_not_mean_more_queries(client, path):
+    """셀마다 조회가 붙으면 셀이 느는 만큼 화면이 늦게 열린다.
+
+    외장하드의 데이터베이스는 조회 하나하나가 비싸다 (WSL 에서 `/mnt/d` 는 파일마다
+    Windows 를 거친다) -- 그래서 시간이 아니라 횟수를 고정한다.
+    """
+    def queries() -> int:
+        count = 0
+
+        def record(*_args):
+            nonlocal count
+            count += 1
+
+        event.listen(engine, "before_cursor_execute", record)
+        try:
+            assert client.get(path).status_code == 200
+        finally:
+            event.remove(engine, "before_cursor_execute", record)
+        return count
+
+    _cell(client, "one", files=2)
+    few = queries()
+    for index in range(4):
+        _cell(client, f"more-{index}", files=2, seed=index + 1)
+    assert queries() == few

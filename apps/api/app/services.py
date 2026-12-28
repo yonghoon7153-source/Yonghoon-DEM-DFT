@@ -9,8 +9,11 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections import namedtuple
+from collections.abc import Iterator
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta, timezone
+from operator import attrgetter
 
 import numpy as np
 from sqlmodel import Session, select
@@ -467,14 +470,27 @@ def sample_phase_plan(sample: Sample, records) -> PhasePlan:
     박아 두면 그 셀만 옛 규칙에 남는다.
     """
     formation_a, cycling_a = _schedule_currents(sample)
+    # 앞쪽만 본다 -- 판정은 거기서 끝나고, 400 사이클 셀의 나머지를 옮겨 담는 몫이
+    # 대시보드의 한 할이었다.  목록(``leading_records``)과 같은 자리에서 자르므로
+    # 둘이 다른 답을 낼 수도 없다.
+    reach = _plan_reach(sample)
     return plan_phases(
-        (cycle_facts(record) for record in records),
+        (cycle_facts(record) for record in records if record.cycle_number <= reach),
         formation=sample_formation(sample),
         formation_current_a=formation_a,
         cycling_current_a=cycling_a,
         stored=sample.reference_cycle,
         by_user=True if sample.reference_cycle_source == "user" else None,
     )
+
+
+def _plan_reach(sample: Sample) -> int:
+    """메인 1번을 정하는 데 읽는 마지막 사이클 번호 (ADR 0049 §4).
+
+    사람이 메인 1번을 ``LEADING_CYCLES`` 보다 뒤에 적었으면 거기까지 -- 아니면
+    그 앞의 F 번호가 16 번에서 끊긴다.
+    """
+    return max(LEADING_CYCLES, sample.reference_cycle or 0)
 
 
 def leading_records(session: Session, samples) -> dict[int, list]:
@@ -496,7 +512,7 @@ def leading_records(session: Session, samples) -> dict[int, list]:
     for sample in samples:
         if sample.id is None:
             continue
-        reach[sample.id] = max(LEADING_CYCLES, sample.reference_cycle or 0)
+        reach[sample.id] = _plan_reach(sample)
         for run in sample.runs:
             if run.id and run.superseded_by is None:
                 run_owner[run.id] = sample.id
@@ -577,6 +593,45 @@ def sample_cycle_records(session: Session, sample: Sample) -> list[CycleRecord]:
     """
     return cycle_records(session, [run.id for run in sample.runs
                                    if run.id and run.superseded_by is None])
+
+
+#: 한 번에 읽을 셀 수.  조회가 셀 수만큼 늘지 않게 묶되, 사이클 십만 줄을 한꺼번에
+#: 메모리에 올리지는 않는다.
+_CELLS_PER_READ = 50
+
+#: ``CycleRecord`` 한 줄을 읽기만 할 때의 모양 -- 열 이름 그대로인 튜플.
+#:
+#: SQLAlchemy 가 주는 행도 이름으로 읽히지만 이름 하나마다 0.26 마이크로초가 든다.
+#: 셀 백이십 개를 훑으면 칠십만 번이라 그것만으로 요청의 삼 할이었다.
+_CycleRow = namedtuple("_CycleRow", [column.key for column in CycleRecord.__table__.columns])
+
+
+def with_cycle_records(session: Session, samples: list[Sample]) -> Iterator[tuple[Sample, list]]:
+    """셀마다 ``(셀, 사이클 전부)`` -- ``sample_cycle_records`` 와 같은 행, 같은 차례.
+
+    모든 셀을 훑는 화면(대시보드)의 것이다.  셀마다 따로 물으면 셀 수만큼 조회가
+    늘고, 행을 전부 ``CycleRecord`` 로 만드는 데 요청의 절반이 갔다 (ADR 0048 보완
+    5).  여기서는 쉰 셀을 한 번에 읽고, 행은 열 이름으로 읽는 튜플이다 -- 고칠 수
+    없으므로 **읽기만 하는 곳**에서 쓴다.
+
+    ``samples`` 는 ``runs`` 를 미리 읽어 둔 것이어야 이득이 있다 (``selectinload``).
+    """
+    columns = tuple(CycleRecord.__table__.columns)
+    for start in range(0, len(samples), _CELLS_PER_READ):
+        batch = samples[start:start + _CELLS_PER_READ]
+        owner = {run.id: sample.id for sample in batch for run in sample.runs
+                 if run.id and run.superseded_by is None}
+        rows: dict[int | None, list] = {sample.id: [] for sample in batch}
+        run_ids = list(owner)
+        for at in range(0, len(run_ids), 500):
+            # 같은 번호가 둘이면 (겹치게 올린 파일) 셀 하나를 물을 때와 같은 쪽이
+            # 앞에 오게: 파일, 넣은 차례 순으로 읽고 번호로 안정 정렬한다.
+            for row in map(_CycleRow._make, session.exec(
+                    select(*columns).where(CycleRecord.run_id.in_(run_ids[at:at + 500]))
+                    .order_by(CycleRecord.run_id, CycleRecord.id))):
+                rows[owner[row.run_id]].append(row)
+        for sample in batch:
+            yield sample, sorted(rows[sample.id], key=attrgetter("cycle_number"))
 
 
 def records_to_summaries(records: list[CycleRecord]) -> list[CycleSummary]:

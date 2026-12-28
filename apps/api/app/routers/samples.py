@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import selectinload
 from sqlmodel import Session, select
 
 from wrdkit import BASES
@@ -120,8 +121,7 @@ def _out(session: Session, sample: Sample, *,
 
     ``leading`` 도 같다 -- 메인 1번 판정에 쓰는 앞쪽 사이클 (ADR 0049 §4).
     """
-    runs = session.exec(select(Run).where(Run.sample_id == sample.id)).all()
-    cycles = sum(run.complete_cycle_count for run in runs)
+    cycles = sum(run.complete_cycle_count for run in sample.runs)
     group_name = None
     parent_name = ""
     if sample.group_id:
@@ -145,7 +145,7 @@ def _out(session: Session, sample: Sample, *,
         **sample.model_dump(exclude={"composition_json"}),
         group_name=group_name,
         group_parent_name=parent_name,
-        run_count=len(runs),
+        run_count=len(sample.runs),
         cycle_count=cycles,
         spectrum_count=spectrum_count,
         impedance_ohm=impedance_ohm,
@@ -171,7 +171,8 @@ def list_samples(
     search: str | None = None,
 ):
     """Filter the library the way the bench does: by group, chemistry, date."""
-    statement = select(Sample)
+    # 파일은 셀마다 한 번씩이 아니라 한꺼번에 (ADR 0048 보완 5).
+    statement = select(Sample).options(selectinload(Sample.runs))
     if group_id is not None:
         # 상위 그룹을 고르면 소그룹의 셀도 같이 나온다 (ADR 0025).
         statement = statement.where(Sample.group_id.in_(group_scope(session, group_id)))

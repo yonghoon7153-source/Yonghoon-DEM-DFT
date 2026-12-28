@@ -10,6 +10,7 @@ import json
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import selectinload
 from sqlmodel import Session, select
 
 from wrdkit import Basis, ResolvedCell, basis_label, c_rate
@@ -60,6 +61,7 @@ from ..services import (
     resolve_cell,
     sample_cycle_records,
     sample_phase_plan,
+    with_cycle_records,
 )
 from ..settings import settings
 
@@ -1172,10 +1174,10 @@ def dashboard(session: Session = Depends(get_session),
               basis: str = Query(Basis.ABSOLUTE)):
     """One line per cell: state, latest capacity, retention, initial CE, knee."""
     validate_basis(basis)
-    statement = select(Sample)
+    statement = select(Sample).options(selectinload(Sample.runs))
     if group_id is not None:
         statement = statement.where(Sample.group_id.in_(group_scope(session, group_id)))
-    samples = session.exec(statement.order_by(Sample.name)).all()
+    samples = list(session.exec(statement.order_by(Sample.name)).all())
 
     # 셀마다 "가장 최근에 올린 파일이 언제냐".  한 셀이 여러 파일로 쪼개지므로
     # (`..._011.wrd`, `..._012.wrd`) 셀의 나이는 그 중 **가장 늦은** 것이다.
@@ -1190,11 +1192,10 @@ def dashboard(session: Session = Depends(get_session),
             newest[run_sample_id] = uploaded_at
 
     rows = []
-    for sample in samples:
+    # 사이클 행은 한 번만 읽는다.  리포트도 추세선도 같은 행을 쓰는데, 따로 물으면
+    # 셀 수만큼 조회가 두 배가 된다.
+    for sample, records in with_cycle_records(session, samples):
         cell = resolve_cell(sample)
-        # 사이클 행은 한 번만 읽는다.  리포트도 추세선도 같은 행을 쓰는데,
-        # 따로 물으면 셀 수만큼 조회가 두 배가 된다.
-        records = sample_cycle_records(session, sample)
         plan = sample_phase_plan(sample, records)
         report = build_cell_report(session, sample, records=records, plan=plan)
         used = effective_basis(cell, basis)
