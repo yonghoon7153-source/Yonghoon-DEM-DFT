@@ -30,6 +30,8 @@ import zn_starts as S     # noqa: E402  (xyz 읽기 · 결합 문턱을 두 벌 
 REPO = os.path.dirname(os.path.dirname(HERE))
 STARTS = os.path.join(REPO, "db", "inputs", "zn_binder_cluster_2026_12_23", "starts")
 RAW = os.path.join(REPO, "db", "raw", "zn_binder_cluster_2026_12_23", "hit2_1223_190905")       # ORCA 출력 · 이완된 구조
+#: 다른 세트의 시작을 그리는 토막 — 봉인한 첫 자세 (starts/cellobiose_me2.xyz) 는 포도당 고리가 의자꼴이 아니라서, 3 단계에서 실제로 돌리는 의자꼴을 그린다 (12-28).
+ELSE = {"cellobiose_me2": os.path.join(REPO, "db", "inputs", "zn_step3a_2026_12_28", "starts", "cell__A1.xyz")}
 NWC = os.path.join(REPO, "db", "raw", "zn_nwchem_check_2026_12_23", "split.json")               # 같은 구조를 NWChem 으로
 PYS = os.path.join(REPO, "db", "raw", "zn_pyscf_check_2026_12_24", "summary.json")              # 같은 구조를 PySCF 로 (Zn 반지름 둘)
 EV = 27.211386245988
@@ -43,7 +45,7 @@ II_CUT = 3.30
 #: 구조 → (x · y · z 축 회전, 도) — 아래 stand() 로 세운 뒤에 건다. best_view 가 찾은 값을 렌더로 보고 옮겨 적었다 (그림이 기계마다 같게).
 VIEW = {"zn_w6": (25, 18, 0), "zn_w5_ac_mono": (0, -32, 0), "zn_w5_ac_mono2": (-40, -8, 0), "zn_w5_ac_chel": (56, -16, 0),
         "zn_w5_ac_mono_out": (32, -16, 0), "acetate": (-32, -32, 0), "h2o": (0, 0, 0), "paa3_rr": (56, 32, 0),
-        "paa3_coo_rr": (-24, 32, 0), "pvdf3": (-24, -8, 0), "cellobiose_me2": (16, 16, 0), "i2": (0, 0, 0), "i3m": (0, 0, 0),
+        "paa3_coo_rr": (-24, 32, 0), "pvdf3": (-24, -8, 0), "cellobiose_me2": (24, -24, 0), "i2": (0, 0, 0), "i3m": (0, 0, 0),
         "zn_w6_r2_smd": (25, 18, 0), "zn_w5_r2_smd": (-64, 0, 0), "zn_w5_pr_mono_b3g_smd": (0, 32, 0)}
 
 
@@ -86,7 +88,7 @@ def pieces(atoms, bs):
 
 def load(name, starts=STARTS, want_pieces=1):
     """xyz → 원자. 모르는 원소 · 겹친 원자 · 덩어리 수가 다르면 그리지 않는다. 이완된 구조는 starts 자리에 원자료 폴더를 준다."""
-    f = os.path.join(starts, name + ".xyz")
+    f = ELSE[name] if starts == STARTS and name in ELSE else os.path.join(starts, name + ".xyz")
     atoms = S.read_xyz(f if os.path.isfile(f) else os.path.join(starts, name, name + "_final.xyz"))
     bad = sorted({e for e, _ in atoms} - set(ELEM))
     if bad:
@@ -610,6 +612,15 @@ def selftest():
     for nm, (na, nb) in want.items():
         a = load(nm)
         ok((len(a), len(bonds(a))) == (na, nb), f"{nm}: 원자 {na} · 결합 {nb} (고리 수까지 맞는다)")
+    import zn_bind as B      # 고리 꼴의 정의를 두 벌 만들지 않는다
+    def six(at):
+        """여섯 고리 (원자 번호를 도는 차례로) — 결합을 따라 여섯 걸음에 돌아오는 길."""
+        nb = {i: [j for b in bonds(at) if i in b for j in b if j != i] for i in range(len(at))}
+        go = lambda p: [p] if len(p) == 6 and p[0] in nb[p[-1]] else [] if len(p) == 6 else [q for j in nb[p[-1]] if j not in p for q in go(p + [j])]
+        return list({frozenset(p): p for i in nb for p in go([i])}.values())
+    pair = [load("cellobiose_me2"), S.read_xyz(os.path.join(STARTS, "cellobiose_me2.xyz"))]
+    ch, old = [B.flat(a, six(a)) if len(six(a)) == 2 else 0.0 for a in pair]
+    ok(ch > B.CHAIR > old, f"셀룰로스: 그린 것은 두 고리가 다 의자꼴이다 (곁가지의 각 {ch:.0f}° > {B.CHAIR:.0f}°) · ⛔음성: 봉인한 첫 자세는 아니다 ({old:.0f}°)")
     t = fig_molecules()
     ok(t.count("<svg") == 6 + 6 and t.count('class="mol"') == 6, "분자 그림: 여섯 칸 + 원소 이름표 여섯")
     atoms = sum(v[0] for v in want.values())
@@ -758,7 +769,7 @@ def main():
     if a == ["--selftest"]:
         return selftest()
     if len(a) == 2 and a[0] == "view":
-        at = S.read_xyz(os.path.join(STARTS, a[1] + ".xyz"))
+        at = S.read_xyz(ELSE.get(a[1], os.path.join(STARTS, a[1] + ".xyz")))
         v = best_view(at)
         print(f'"{a[1]}": {v}  · 겹침 {crowd(place(at, v)):.3f} (지금 {VIEW.get(a[1])}: {crowd(place(at, VIEW.get(a[1], (0, 0, 0)))):.3f})')
         return 0

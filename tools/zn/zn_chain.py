@@ -125,14 +125,23 @@ def whole(f, want):
     return sha(f + ".out") == want or raw.get(f"{j}/{j}.out") == want is not None
 
 
-def keep(docs, works, dest, known=None, funnel=None):
-    """종마다 답으로 고른 구조 → <dest>/<종>.xyz + INDEX.json. 다 끝난 뒤에만 · 두 배로 늘린 종은 G 가 낮은 쪽 · 출력의 지문이 영수증과 다르면 멈춘다."""
-    v, todo = merge(docs, known or sets())
+def run_seal(w):
+    """이 작업 폴더가 돌린 세트의 봉인 (러너의 기록). 앞 세트에서 끝난 잡을 옮겨 담은 폴더에는 영수증의 봉인이 앞 세트의 것인 잡이 섞여 있어서, 폴더가 어느 세트의 것인지는 영수증이 아니라 여기서 본다."""
+    p = os.path.join(w, "RUNNER.json")
+    return json.load(open(p, encoding="utf-8")).get("seal") if os.path.exists(p) else None
+
+
+def keep(docs, works, dest, known=None, funnel=None, begin=None):
+    """종마다 답으로 고른 구조 → <dest>/<종>.xyz + INDEX.json. 다 끝난 뒤에만 · 두 배로 늘린 종은 G 가 낮은 쪽 · 출력의 지문이 영수증과 다르면 멈춘다.
+    앞 세트에서 옮겨 온 잡은 두 세트의 시작 구조가 글자까지 같을 때만 받고, 어느 세트에서 돌았는지를 적는다."""
+    known = known or sets()
+    v, todo = merge(docs, known)
     if todo:
         raise Refuse(f"안 끝난 종이 {len(todo)} 개다 — {todo[0]}")
     if os.path.exists(dest):
         raise Refuse(f"{dest} 가 이미 있다 — 새 폴더에 쓴다")
     funnel = funnel or (lambda name: {s["name"]: s for s in json.load(open(os.path.join(REPO, "db/inputs", name, "FUNNEL.json"), encoding="utf-8"))["species"]})
+    begin = begin or (lambda name, n, tag: open(os.path.join(REPO, "db/inputs", name, "starts", f"{n}__{tag}.xyz"), "rb").read())
     out, idx, sha = {}, {}, lambda b: hashlib.sha256(b).hexdigest()
     for n, x in v.items():
         if x["떨어짐"]:
@@ -140,19 +149,20 @@ def keep(docs, works, dest, known=None, funnel=None):
         job, src = f"{n}__{x['이름표']}_{'po' if x['잡'] == 'pf' else 'opt'}", []
         for w in works:
             f = os.path.join(w, job, "receipt.json")
-            r = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
-            if r.get("seal_sha256") == x["봉인"]:
-                src.append((os.path.join(w, job, job), r))
+            if os.path.exists(f) and run_seal(w) == x["봉인"]:
+                src.append((os.path.join(w, job, job), json.load(open(f, encoding="utf-8"))))
         if len(src) != 1:
             raise Refuse(f"{job}: 이 잡의 폴더가 {len(src)} 개다 (하나여야 한다)")
-        (f, r), name = src[0], (known or sets())[x["봉인"]][0]
+        (f, r), name = src[0], known[x["봉인"]][0]; ran = known.get(r.get("seal_sha256"), ("",))[0]
+        if ran != name and (not ran or begin(ran, n, x["이름표"]) != begin(name, n, x["이름표"])):
+            raise Refuse(f"{job}: 다른 세트에서 돈 잡인데 {'시작 구조가 이 세트의 것과 다르다' if ran else '모르는 세트다'}")
         if r.get("state") != "done" or not os.path.exists(f + "_final.xyz") or not whole(f, r.get("out_sha256")):
             raise Refuse(f"{job}: 끝난 잡이 아니거나 출력 · 구조가 영수증이나 올린 지문과 다르다")
         L = open(f + "_final.xyz", encoding="utf-8").read().split("\n"); k = int(L[0]); s = funnel(name)[n]
         body = "\n".join([str(k), f"{n} {job} {name} ORCA 6.1.1 r2SCAN-3c {s['env']}"] + [ln.rstrip() for ln in L[2:2 + k]]) + "\n"
         if len([ln for ln in L[2:2 + k] if len(ln.split()) == 4]) != k:
             raise Refuse(f"{job}: 구조 파일의 줄 수가 모자란다")
-        out[n] = body; idx[n] = {"파일": n + ".xyz", "세트": name, "잡": job, "전하": s["q"], "용매": s["env"], "출력_sha256": r["out_sha256"], "파일_sha256": sha(body.encode())}
+        out[n] = body; idx[n] = {"파일": n + ".xyz", "세트": name, "잡": job, "전하": s["q"], "용매": s["env"], "출력_sha256": r["out_sha256"], "파일_sha256": sha(body.encode()), **({"돌린_세트": ran} if ran != name else {})}
     os.makedirs(dest)
     for n, b in out.items():
         open(os.path.join(dest, n + ".xyz"), "w", encoding="utf-8").write(b)
@@ -250,6 +260,7 @@ def selftest():
                         j = f"{r_['종']}__{tag}_{kind}"; o = f"{j} {d['seal_sha256'][:1]}".encode(); os.makedirs(f"{w_}/{j}")
                         open(f"{w_}/{j}/{j}.out", "wb").write(o); open(f"{w_}/{j}/{j}_final.xyz", "w").write(f"1\nx\n  H 0.0 0.0 {ord(d['seal_sha256'][0])}.0\n")
                         json.dump({"state": "done", "seal_sha256": d["seal_sha256"], "out_sha256": hashlib.sha256(o).hexdigest()}, open(f"{w_}/{j}/receipt.json", "w"))
+                json.dump({"seal": d["seal_sha256"]}, open(f"{w_}/RUNNER.json", "w"))
             return W
         q = world(calm); W = folders(q); new = lambda: os.path.join(T, f"to{len(os.listdir(T))}")
         a = new(); I = keep(q, W, a, known, spec); x = open(a + "/zn_paa3rr_m.xyz").read().split("\n")
@@ -268,16 +279,23 @@ def selftest():
         chk(refuses(lambda: keep(q, W, a, known, spec), "이미 있다") and refuses(lambda: keep(q, W[:1], new(), known, spec), "0 개다") and refuses(lambda: keep(q, W + W[:1], new(), known, spec), "2 개다") and refuses(lambda: keep(world(paa2r_h={"남은_잡": ["A3 진동"], "답": None}), W, new(), known, spec), "안 끝난"),
             "⛔음성: 있는 폴더 · 잡의 폴더가 없거나 둘 · 안 끝난 종이면 거부")
         bad_ = f"{W[0]}/paa1_h__A1_opt/paa1_h__A1_opt"; open(bad_ + ".out", "a").write("x"); k1 = refuses(lambda: keep(q, W, new(), known, spec), "영수증이나")
-        W3 = folders(q); f_ = f"{W3[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, seal_sha256="e" * 64), open(f_, "w")); k2 = refuses(lambda: keep(q, W3, new(), known, spec), "0 개다")
+        W3 = folders(q); f_ = f"{W3[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, seal_sha256="e" * 64), open(f_, "w")); k2 = refuses(lambda: keep(q, W3, new(), known, spec), "모르는 세트다")
         W4 = folders(q); open(f"{W4[0]}/paa1_h__A1_opt/paa1_h__A1_opt_final.xyz", "w").write("2\nx\n H 0 0 0\n"); k3 = refuses(lambda: keep(q, W4, new(), known, spec), "줄 수가")
         chk(k1 and k2 and k3, "⛔음성: 출력이 영수증과 다르거나 · 다른 세트의 폴더거나 · 구조가 잘렸으면 거부")
+        # 앞 세트에서 끝난 잡을 옮겨 담은 폴더 (12-28 gabia 의 둘째 묶음이 이렇다): 영수증의 봉인은 앞 세트의 것이다
+        W8 = folders(q); f_ = f"{W8[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, seal_sha256="c" * 64), open(f_, "w"))
+        I = keep(q, W8, new(), known, spec, lambda *k: b"same"); c1 = (I["paa1_h"]["세트"], I["paa1_h"].get("돌린_세트")) == ("zn_step2A", "zn_step2C") and "돌린_세트" not in I["paa1_m"]
+        c2 = refuses(lambda: keep(q, W8, new(), known, spec, lambda name, *k: name.encode()), "시작 구조가 이 세트의 것과 다르다")
+        chk(c1 and c2, "모으기: 앞 세트에서 옮겨 온 잡은 시작 구조가 같으면 받고 돌린 세트를 적는다 · ⛔음성: 시작 구조가 다르면 거부")
+        json.dump({"seal": "c" * 64}, open(W8[0] + "/RUNNER.json", "w")); c3 = refuses(lambda: keep(q, W8, new(), known, spec, lambda *k: b"same"), "0 개다"); os.remove(W8[0] + "/RUNNER.json")
+        chk(c3 and refuses(lambda: keep(q, W8, new(), known, spec, lambda *k: b"same"), "0 개다"), "⛔음성: 다른 세트를 돌린 폴더거나 러너의 기록이 없으면 그 폴더를 안 쓴다")
         W6 = folders(q); f_ = f"{W6[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, state="failed"), open(f_, "w")); k7 = refuses(lambda: keep(q, W6, new(), known, spec), "끝난 잡이 아니거나")
         W7 = folders(q); os.remove(f"{W7[0]}/paa1_h__A1_opt/paa1_h__A1_opt_final.xyz"); k8 = refuses(lambda: keep(q, W7, new(), known, spec), "끝난 잡이 아니거나")
         chk(k7 and k8, "⛔음성: 끝나지 않은 잡 · 구조가 없는 잡이면 거부")
         # 올린 사본: 출력에서 이름을 가려 지문이 영수증과 다르다 — 원본 · 사본의 지문 목록이 있으면 받는다
         W5 = folders(q); H = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
         for w_ in W5:
-            js = sorted(os.listdir(w_)); raw_ = [f"{H(f'{w_}/{j}/{j}.out')}  {j}/{j}.out" for j in js]
+            js = sorted(j for j in os.listdir(w_) if "__" in j); raw_ = [f"{H(f'{w_}/{j}/{j}.out')}  {j}/{j}.out" for j in js]
             for j in js:
                 open(f"{w_}/{j}/{j}.out", "ab").write(b" <host>")
             open(w_ + "/RAW_SHA256SUMS", "w").write("\n".join(raw_) + "\n"); open(w_ + "/SHA256SUMS", "w").write("".join(f"{H(f'{w_}/{j}/{j}{e}')}  {j}/{j}{e}\n" for j in js for e in (".out", "_final.xyz")))
