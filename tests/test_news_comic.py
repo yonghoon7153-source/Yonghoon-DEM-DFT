@@ -263,3 +263,38 @@ def test_check_codex_revise_idempotent_and_capped(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     assert ccr.inspect_date("2026-12-16")["status"] == "OK"
+
+
+def test_validate_comic_spec_blocks_infodump_and_passes_satire():
+    """scripts/validate_comic_spec.py는 정보 나열·숫자 폭탄·AI 훈계 엔딩을 차단하고 깔끔한 풍자 대본은 통과시킨다."""
+    import scripts.validate_comic_spec as vcs
+
+    bad_spec = {
+        "footer": "2026-12-28 기준 · 투자 권유가 아닙니다.",
+        "bubbles": [
+            {"seed": [100, 100], "text": "S&P 7,430 (+0.71%)\n나스닥+0.63·다우+0.86"},
+            {"seed": [200, 100], "text": "VIX 14.82·탐욕 54\nSOX만 -0.90%!"},
+            {"seed": [100, 300], "text": "DSR 3.0%p 가산\n40%·4.2~5.55%!"},
+            {"seed": [200, 300], "text": "재무 4/4·기술 5/5로\n마지막 3거래일 돌파!"},
+            {"seed": [100, 500], "text": "전세난에 조급 말고\n예산부터 꽉 잡자!"},
+            {"seed": [200, 500], "text": "무리는 금물! 한도\n맞는 역세권 임장 고!"},
+        ],
+    }
+    errs = vcs.validate_comic_spec(bad_spec)
+    assert len(errs) >= 6
+    assert any("정보 나열" in e for e in errs)
+    assert any("재무 4/4" in e or "기술 5/5" in e for e in errs)
+    assert any("예산부터" in e for e in errs)
+
+    good_spec = {
+        "footer": "2026-12-24 미국장 마감 기준 · 투자 권유가 아닙니다.",
+        "bubbles": [
+            {"seed": [100, 100], "text": "와, S&P랑 나스닥\n다 올랐대요!\n산타 오셨다!"},
+            {"seed": [200, 100], "text": "드디어 연말\n산타랠리인가?\n축하주 가자!"},
+            {"seed": [100, 300], "text": "어? 왜 반도체 지수만\n혼자 -0.90%예요?!"},
+            {"seed": [200, 300], "text": "대중 칩통제법,\n난 서명 안 할게!"},
+            {"seed": [100, 500], "text": "대신 거부권도 안 써!\n알아서 발효되겠지?"},
+            {"seed": [200, 500], "text": "너도 손절 안 눌렀더니\n자동 장투 발효됐잖아!"},
+        ],
+    }
+    assert vcs.validate_comic_spec(good_spec) == []

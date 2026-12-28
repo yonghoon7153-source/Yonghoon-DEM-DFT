@@ -892,8 +892,31 @@ def main() -> int:
     ap.add_argument("--input", required=True, help="원화 이미지 경로 (빈 말풍선 또는 초안 포함)")
     ap.add_argument("--spec", required=True, help="식자 명세 JSON 경로")
     ap.add_argument("--output", required=True, help="최종 출력 이미지 경로")
+    ap.add_argument(
+        "--skip-story-gate",
+        action="store_true",
+        help="자동 스토리·정보나열 품질 게이트(validate_comic_spec) 생략 (레거시 전용)",
+    )
     args = ap.parse_args()
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8-sig"))
+    if not args.skip_story_gate:
+        from validate_comic_spec import validate_comic_spec  # type: ignore
+
+        errs = validate_comic_spec(spec)
+        if errs:
+            print(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "error": "six-cut-satire-comic 품질 게이트 반려 (정보 나열·숫자 과다·AI 교훈 엔딩 금지)",
+                        "errors": errs,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 2
     info = letter_comic(Path(args.input), spec, Path(args.output))
     print(json.dumps(info, ensure_ascii=False, indent=2))
     return 0
