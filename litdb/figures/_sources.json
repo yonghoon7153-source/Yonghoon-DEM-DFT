@@ -7232,5 +7232,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "hartel2026_reaction_current_distribution_high_loading_ncm83_argyrodite_operando_hexrd": {
+  "figures": 44,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
