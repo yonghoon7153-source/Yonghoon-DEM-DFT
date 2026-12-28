@@ -2696,6 +2696,92 @@ def cascade_unbalanced() -> dict:
     return {"ok": True, "species": bad, "n": len(bad), "n_designs": len(rows), "state": state, "decision": CASCADE_NEUTRAL_DECISION}
 
 
+#: 전하를 맞춘 재계산의 결과 기록 (2026-12-28 · 카드는 CASCADE_NEUTRAL_DECISION)
+CASCADE_NEUTRAL_RESULT = DB / "properties" / "cascade_neutral_recalc_result_2026_12_28.json"
+_SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def cascade_neutral() -> dict:
+    """`/cascade` 재계산 패널 — 산소의 몫과 금속의 몫 (사용자 승인 2026-12-28).
+
+    결속: 카드의 결정이 active 이고 · 원자료 판독 (reading.json) 의 sha256 이 결과 기록에 적힌 것과 같고 ·
+    기록의 다섯 판정 (문장 · 센 수) 이 그 판독과 글자까지 같을 때만 숫자를 싣는다. 하나라도 어긋나면 `ok False` 와 사유만.
+    문장은 결과 기록에서 그대로 옮긴다.
+
+    ⛔ 이 함수가 **못 하는 것**
+      · 판정 · 재계산을 하지 않는다 · 반응 에너지의 절대값을 싣지 않는다 (호스트나 짝과의 차이만).
+      · 자리가 맞는지 말하지 않는다 — '자리' 는 조성으로 센 것이다 (화면에도 적는다).
+    """
+    no = lambda why: {"ok": False, "why": why + " — 숫자를 싣지 않는다"}      # noqa: E731
+    rec = _load_json(CASCADE_NEUTRAL_RESULT)
+    if not isinstance(rec, dict) or rec.get("schema") != "cascade_neutral_recalc_result/v1":
+        return no(f"결과 기록 {CASCADE_NEUTRAL_RESULT.name} 을 못 읽었다")
+    try:
+        import canonical as _C
+        dec = (_C.decisions() or {}).get(CASCADE_NEUTRAL_DECISION)
+        state = _C.decision_state(dec) if dec is not None else None
+    except Exception:                                            # noqa: BLE001
+        state = None
+    if state != "active":
+        return no(f"카드의 결정 {CASCADE_NEUTRAL_DECISION} 이 active 가 아니다 ({state})")
+    src = rec.get("원자료") or {}
+    try:
+        raw = (ROOT / str(src.get("폴더") or "") / "reading.json").read_bytes()
+    except OSError:
+        return no("원자료 판독 (reading.json) 을 못 읽었다")
+    if hashlib.sha256(raw).hexdigest() != src.get("reading_sha256"):
+        return no("원자료 판독의 지문이 결과 기록과 다르다")
+    R, V = json.loads(raw.decode("utf-8")), rec.get("1_판정") or {}
+    keys = (("V1_산소", "V1_oxygen"), ("V2_자리", "V2_site"), ("V3_전압", "V3_voltage"), ("V4_범함수", "V4_functional"), ("V5_더하기", "V5_additive"))
+    if any((V.get(k) or {}).get("문장") != R[q]["verdict"] or V[k].get("수") != R[q]["count"] for k, q in keys):
+        return no("결과 기록의 판정이 원자료 판독과 다르다")
+
+    def name(f):
+        return str(f).translate(_SUBSCRIPT)
+
+    def names(fs):
+        return " · ".join(name(f) for f in fs)
+
+    def span(t, nd):
+        return f"{t[0]:.{nd}f}–{t[2]:.{nd}f}"
+
+    def like(d, head):
+        return next((v for k, v in d.items() if k.startswith(head)), None)
+    v1, v2, v3, v4, v5 = (V[k] for k, _ in keys)
+    per, stay = v1["산소_하나당"], v1["산소가_가는_상"]["금속과_남는_것"]
+    site = {l: f"{v2['변동을_설명하는_몫'][l]['site'] * 100:.0f} %" for l in ("양극 쪽", "Li 금속 쪽")}
+    rat, fun, n_all = v5["비의_최소_가운데_최대"], like(v4, "r2SCAN ÷"), len(R["pairs"])
+    beside = [
+        f"산소 하나당 양극 쪽 {span(per['양극 쪽'], 1)}, Li 금속 쪽 {span(per['Li 금속 쪽'], 1)} meV/atom. 전해질 안에서 산소는 {n_all} 가지 가운데 {n_all - len(stay)} 가지가 Li₃PO₄ 로 가고, "
+        f"{names(stay)} 에서는 그 금속과 남는다.",
+        f"두 자리의 차이가 변동의 {site['양극 쪽']} (양극 쪽), {site['Li 금속 쪽']} (Li 금속 쪽) 를 설명한다. 자리는 조성으로 센 것이라 금속이 실제로 어디에 들어가는지는 모른다.",
+        f"여덟 전압 점에서 모두 같은 방향이다. 산소 하나당 {span(like(v3, '산소_하나당'), 1)} meV/atom.",
+        f"크기는 양극 쪽 {span(fun['양극 쪽'], 2)} 배, Li 금속 쪽 {span(fun['Li 금속 쪽'], 2)} 배다. {names(v4['판정하지_않은_금속'])} 는 자료가 없어 못 봤다.",
+        f"산소만 넣었을 때와의 비는 양극 쪽 {span(rat['양극 쪽'], 2)} (가운데 {rat['양극 쪽'][1]:.2f}), Li 금속 쪽 {span(rat['Li 금속 쪽'], 2)} (가운데 {rat['Li 금속 쪽'][1]:.2f}) 다. "
+        f"±25 % 를 넘은 것은 {names(v5['25_퍼센트를_넘은_산화물'])}."]
+    asked = ("산소가 두 전극 쪽 반응을 줄이나", "금속의 몫은 자리에서 갈리나", "작동 전압에서도 같은가", "다른 범함수로도 같은가", "산소의 몫은 그냥 더해지나")
+    rows = sorted(R["pairs"], key=lambda r: (r["site"] == "P", r["k"], r["half"]["oxygen"]))
+    panels = []
+    for l, title in (("half", "Charged cathode, Li₀.₅NiO₂"), ("li", "Li metal")):
+        vals = [r[l][k] for r in rows for k in ("oxygen", "metal")]
+        step = 20 if max(vals) - min(vals) < 160 else 50
+        lo, hi = step * int(min(vals) // step), -step * int(-max(vals) // step)
+        panels.append({"key": l, "title": title, "lo": lo, "hi": hi, "ticks": list(range(lo, hi + 1, step)),
+                       "rows": [{"name": name(r["species"]), "site": r["site"], "seen": r["seen"], "o": r[l]["oxygen"], "m": r[l]["metal"]} for r in rows]})
+    G = rec.get("2_기록 (판정 아님)") or {}
+    rk, od = G.get("순위_다시_내기") or {}, G.get("옛_조성과의_차이") or {}
+    new, nov = like(rk, "새 상위") or [], rk.get("11 월 상위 10") or []
+    fixed = (like(rk, "나눠_보면") or {}).get("11 월 축 다섯을 그대로 두고 조성만 고치면") or []
+    diff = lambda a, b: names(sorted(set(a) - set(b)))                    # noqa: E731
+    return {"ok": True, "date": rec.get("date"), "title": rec.get("제목"), "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
+            "answers": [{"ask": a, "say": V[k]["문장"], "count": V[k]["수"], "beside": b} for a, (k, _), b in zip(asked, keys, beside)],
+            "n": n_all, "n_seen": sum(bool(r["seen"]) for r in rows), "panels": panels,
+            "table": [{"name": name(r["species"]), "site": r["site"], "seen": r["seen"], "half": r["half"], "li": r["li"], "o_in": names(r["oxygen_in"])} for r in rows],
+            "changed": od.get("바뀐 조성"), "flip": [name(x) for x in (like(od, "부호까지") or {}).get("Li 금속 쪽", [])],
+            "rank": {"new": [name(x) for x in new], "came": diff(new, nov), "went": diff(nov, new), "why": rk.get("축이_하나_빠졌다"), "fix_came": diff(fixed, nov), "fix_went": diff(nov, fixed)},
+            "forbidden": like(rec, "5_") or [], "limits": rec.get("7_한계") or [], "tables": rec.get("표와_그림") or {}}
+
+
 def cascade_bundle2() -> dict:
     """`/cascade` 묶음 2 패널 — 원소 (설계) 별 축 효과 · 두 축 Pareto 그림 (사용자 2026-11-11 '원소의 효과를 pareto 로').
 

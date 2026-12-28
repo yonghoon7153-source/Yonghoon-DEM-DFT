@@ -624,9 +624,9 @@
     "CASCADE"
    ],
    "question": "LPSCl 에 어떤 전구체를 넣으면 좋은가.",
-   "state": "closed",
-   "state_text": "확산 비 본 라운드와 다축 묶음 둘을 닫았다. 조성의 전하를 맞춰 다시 계산하는 카드가 승인을 기다린다.",
-   "next": "재계산 카드를 승인하면 계산하고, 그다음 실제 도핑 구조를 DFT 로 확인한다.",
+   "state": "wait",
+   "state_text": "확산 비와 다축 묶음 둘을 닫았고, 전하를 맞춘 재계산도 읽었다 (12-28). 다음 카드의 방향을 정하는 중이다.",
+   "next": "도핑된 구조를 직접 만들어 금속이 어느 자리에 들어가는지부터 DFT 로 가르는 카드를 쓴다.",
    "stages": [
     {
      "n": "v7",
@@ -723,9 +723,38 @@
     {
      "n": "재계산",
      "title": "조성의 전하를 맞춰 다시 계산하고, 산소의 몫과 금속의 몫을 나누기",
+     "state": "done",
+     "text": "산소는 어느 금속과 넣어도 두 전극 쪽 반응을 줄이고, 금속의 몫은 P 를 대신한다고 세느냐 Li 를 대신한다고 세느냐에서 갈린다 (12-28). 묶음 1 · 2 의 판정은 그대로다.",
+     "record": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+     "quote": [
+      {
+       "path": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+       "at": [
+        "4_말할_수_있는_것 (이대로만)",
+        0
+       ]
+      },
+      {
+       "path": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+       "at": [
+        "4_말할_수_있는_것 (이대로만)",
+        1
+       ]
+      },
+      {
+       "path": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+       "at": [
+        "4_말할_수_있는_것 (이대로만)",
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "n": "구조",
+     "title": "도핑된 구조를 직접 만들어 금속의 자리와 안정성을 DFT 로 보기",
      "state": "wait",
-     "text": "옛 조성표에 전하가 맞지 않는 조성이 섞여 있어서 식 하나로 고친다. 묶음 1 · 2 의 판정은 그대로 두고 고친 조성의 순위는 따로 기록한다. 카드와 도구를 준비했고 사용자의 승인을 기다린다 (12-28).",
-     "record": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json"
+     "text": "재계산의 자리는 조성으로 센 것이라 실제 자리를 모른다. 카드는 1 월 첫 주에 쓴다."
     }
    ],
    "closings": [

@@ -1,0 +1,48 @@
+{
+ "decision": "D-2026-12-28-cascade-neutral-recalc",
+ "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+ "note": "받아 둔 MP 자료로 접속 없이 돌렸다 (tools/cascade/neutral_rerank.py)",
+ "mp_snapshot": "mp_snapshot_2026_09_28",
+ "mp_snapshot_sha256": "efff47c35737f2700f868bff0c33519def08f90b3779eaf643b12985ade47c18",
+ "pymatgen": "2026.3.23",
+ "mp_api": "대역 (mp_snapshot.Rester)",
+ "thermo_types": [
+  "GGA_GGA+U"
+ ],
+ "correction_names_sample_Li-Ni-O": [
+  "표의 energy_per_atom — MP2020 보정 포함"
+ ],
+ "repo_head": "커밋은 결과 기록에",
+ "tools_sha16": {
+  "tools/oxidation/interface_reactivity_v2.py": "36b8091b3a9adc09",
+  "tools/oxidation/sei_product_gaps.py": "f92cc6e94686192c",
+  "tools/oxidation/esw_grand_potential.py": "343a1f2f337b259b",
+  "tools/cascade/analyze_cathode_reactivity.py": "ee9e2c96dd541d27"
+ },
+ "mp_db_version_before": "2026.09.28",
+ "mp_db_version_after": "2026.09.28",
+ "same_mp_version": true,
+ "invocations": [
+  {
+   "tools_sha16": {
+    "tools/oxidation/interface_reactivity_v2.py": "36b8091b3a9adc09",
+    "tools/oxidation/sei_product_gaps.py": "f92cc6e94686192c",
+    "tools/oxidation/esw_grand_potential.py": "343a1f2f337b259b",
+    "tools/cascade/analyze_cathode_reactivity.py": "ee9e2c96dd541d27"
+   },
+   "mp_db_version_before": "2026.09.28",
+   "mp_db_version_after": "2026.09.28",
+   "axis": "li"
+  }
+ ],
+ "lanes": {
+  "designs_li": {
+   "rc": 0,
+   "rows": 91
+  },
+  "host_li": {
+   "rc": 0,
+   "rows": 1
+  }
+ }
+}

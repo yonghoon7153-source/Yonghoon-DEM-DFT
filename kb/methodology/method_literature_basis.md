@@ -1,7 +1,7 @@
 ---
 title: "근거 지도 — 우리가 쓰는 값 · 방법과 문헌"
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 tags: [methodology, litdb, 근거, governance]
 status: 사용 중
 kind: reference
@@ -26,7 +26,7 @@ evidenceScope: multi-source-mixed
 
 읽은 범위: 값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.
 
-항목 48 개 · 근거 논문 63 편 · 맞음 13 · 범위 안 8 · 다름 8 · 문헌끼리 갈림 9 · 근거 없음 10. **근거 없음 10 개**.
+항목 52 개 · 근거 논문 67 편 · 맞음 14 · 범위 안 8 · 다름 8 · 문헌끼리 갈림 10 · 근거 없음 12. **근거 없음 12 개**.
 
 ## 근거가 없는 것 (먼저 메울 곳)
 
@@ -34,6 +34,8 @@ evidenceScope: multi-source-mixed
 - `mlip.not_li3n` UMA 를 Li₃N 에 쓰지 않는다 — 우리: Li₃N 은 DFT 로만 한다. 찾은 말: Li₃N × UMA · MAE · RMSE · 오차 · 편향.
 - `site.k_probe_002` B 자리 판정에서 k 격자를 올리는 문턱 — 우리: k [4,4,1] 단일점과의 차 \|ΔD\| > 0.02 eV/B 면 두 구조를 더 촘촘한 격자로 다시 낸다. 찾은 말: 자리 선호 · site preference · 치환 에너지 · k 격자 수렴.
 - `cascade.g4_li_proxy` Li 이동 대용 지표의 문턱 — 우리: BVSE 지표 > 0.30 · 막힘 < 0.60. 찾은 말: BVSE 문턱 · BVSE 기준 · 채널 비율.
+- `cascade.oxygen_share` 산소의 몫과 금속의 몫을 나누는 짝 — 우리: 산화물 · 같은 금속에 산소 없음 · 산소만, 세 조성의 반응 에너지 차이. 찾은 말: 단독 치환 대조 · 산소만 · 금속만.
+- `cascade.phase_error` 상마다의 계산 오차 (부호가 서는지 보는 띠) — 우리: 표준편차 24 meV/atom · 두 배도 곁에 적는다. 찾은 말: 24 meV · Hautier · 반응 에너지 오차.
 - `li2s.gap_threshold_010` "띠틈이 넓어졌다" 의 문턱 — 우리: 무도핑보다 +0.10 eV 이상이면 넓어진 것으로 본다 (G1). 찾은 말: 띠틈 변화 · 밴드갭 변화 · ΔE_g × Li₂S.
 - `li2s.cell_and_k` 도핑 셀의 크기와 k 격자 — 우리: 프리미티브 3×3×3 (81 원자) · 도펀트 하나 · 4×4×4 셀로 크기 탐침. 찾은 말: Li₂S × 초격자 · supercell · 셀 크기 · 원자 수.
 - `li2s.no_polaron` 정공 · 폴라론을 다루지 않는다 — 우리: E4 는 완전히 리튬화된 상태의 띠틈이다. 전자 전도도를 말하지 않는다. 찾은 말: 폴라론 · polaron × Li₂S.
@@ -70,6 +72,10 @@ evidenceScope: multi-source-mixed
 | 구조 안정 문턱 (문턱)<br>`cascade.g1_relative_hull` | 도핑 셀이 무도핑보다 안정한가 (UMA 상대 Δe < 0)<br>`db/properties/cascade_screening_funnel_v2.json` | 문헌은 절대 껍질 거리로 자른다: 5 (코팅) · 30 (argyrodite) · 50 meV/atom (가넷 · Ag 도핑 argyrodite)<br>· `xiao2019_cathode_coating_screening` L47 [쓴 선례] < 5 meV/atom<br>· `jang2025_thioarsenate_argyrodite_mlip_mechanism` L136 [쓴 선례] < 30 meV/atom<br>· `choi2025_silver_exsolution_argyrodite_anode_free` L76 [쓴 선례] < 50 meV/atom<br>· `kansara2026_experiment_computation_integration_assb_review` L290 [쓴 선례] ≤ 0.050 eV/atom (LLZO) | 다름 — 질문이 다르다 (있을 수 있나 ↔ 도핑이 도와주나). 문헌 문턱과 나란히 세지 않는다. |
 | 산화 개시 문턱 (문턱)<br>`cascade.g3_ox_onset` | 무도핑 셀의 개시 (2.14 V) 보다 나빠지지 않는가<br>`db/properties/cascade_screening_funnel_v2.json` · `kb/concepts/se_redox_frontier.md` | 코팅 훑기의 문턱은 V_ox ≥ 4.0 V · 황화물의 계산 개시는 1.71–2.01 V 라 그 문턱을 그대로 쓰면 하나도 안 남는다<br>· `xiao2019_cathode_coating_screening` L77 [쓴 선례] V_red ≤ 2.7 · V_ox ≥ 4.0 V<br>· `zhu2015_esw_grand_potential_origin` L36 [계산한 값] Li₆PS₅Cl 1.71–2.01 V | 다름 — 코팅용 절대 문턱을 도펀트에 쓰지 않는다. 우리 문턱은 상대 판정이라고 적는다. |
 | Li 이동 대용 지표의 문턱 (문턱)<br>`cascade.g4_li_proxy` | BVSE 지표 > 0.30 · 막힘 < 0.60<br>`db/properties/cascade_screening_funnel_v2.json` | 대용 지표에 절대 문턱을 준 논문을 못 찾았다. 값싼 모델로 순위만 매기고 위쪽을 정밀 계산으로 다시 본 논문은 있다 (kahle2020)<br>· 찾은 말: BVSE 문턱 · BVSE 기준 · 채널 비율 | 근거 없음 — 0.30 은 우리 분포의 빈 구간에서 정한 값이다. 순위로만 쓰고 "문헌 문턱" 이라고 부르지 않는다. |
+| 도핑 조성의 전하 맞추기 (방법)<br>`cascade.neutral_formula` | 금속 · 음이온의 수를 정하면 Li 수는 전하 합 0 에서 정해진다<br>`db/properties/cascade_neutral_recalc_estimand_2026_12_28.json` · `db/properties/cascade_neutral_recalc_result_2026_12_28.json` | argyrodite 에 여러 값의 양이온을 넣은 논문은 모두 Li 수로 전하를 맞춘 식을 쓴다 (Ba · Al · Ca · Zn · Ga · La)<br>· `toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent` L65 [쓴 선례] Li6−aM(a/n)PS5Cl<br>· `jang2023_zno_cosubstitution_argyrodite` L37 [쓴 선례] Li₆₋₂ₓZnₓPS₅₋ₓOₓCl | 맞음 |
+| 금속이 대신하는 자리 (P 또는 Li) (해석)<br>`cascade.metal_site` | 조성으로 센 것이다. 두 자리를 다 셈하고, 어느 자리가 맞다고 하지 않는다<br>`db/properties/cascade_neutral_recalc_estimand_2026_12_28.json` · `db/properties/cascade_neutral_recalc_result_2026_12_28.json` | Zn 은 정련으로 Li 자리다. Ga 는 Li 자리로 쓴 논문과 P 자리로 쓴 논문이 갈리고, Y · La 는 P 자리로 쓴 논문이 있는데 우리 옛 표는 Li 자리다<br>· `hartel2024_transition_metal_substitution_argyrodite_structure_transport` L37 [잰 값] Zn = Li 자리 (T5)<br>· `seol2023_ga_substitution_li6ps5cl_moisture_stability` L59 [쓴 선례] Ga = P 자리<br>· `wang2025_electronic_localization_yo_argyrodite` L20 [쓴 선례] Y = P 자리 | 문헌끼리 갈림 — 재계산에서 금속의 몫의 방향이 자리에 따라 갈렸다 (12-28). 자리는 도핑된 구조의 DFT 로 가른 뒤에만 말한다. |
+| 산소의 몫과 금속의 몫을 나누는 짝 (방법)<br>`cascade.oxygen_share` | 산화물 · 같은 금속에 산소 없음 · 산소만, 세 조성의 반응 에너지 차이<br>`db/properties/cascade_neutral_recalc_estimand_2026_12_28.json` · `db/properties/cascade_neutral_recalc_result_2026_12_28.json` | 산화물을 넣은 argyrodite 논문 (ZnO jang2023 · La₂O₃ yang2025 · Y₂O₃ wang2025) 에는 금속만 · 산소만 넣은 대조가 없다. SiO₂ 의 Si 와 O 를 나눠 계산한 논문이 하나 있지만 단단함만 봤다 (jung2026)<br>· 찾은 말: 단독 치환 대조 · 산소만 · 금속만 | 근거 없음 — 나눠 본 선례가 거의 없다. 짝의 정의를 그대로 적고, 문헌의 '산소 효과 · 금속 효과' 문장과 우리 값을 같은 양처럼 쓰지 않는다. |
+| 상마다의 계산 오차 (부호가 서는지 보는 띠) (값)<br>`cascade.phase_error` | 표준편차 24 meV/atom · 두 배도 곁에 적는다<br>`db/properties/cascade_neutral_recalc_estimand_2026_12_28.json` · `db/properties/cascade_neutral_recalc_result_2026_12_28.json` | 서랍에 이 수를 잰 논문이 없다. 값은 Hautier 등 Phys. Rev. B 85, 155208 (2012) 의 초록에서 확인했다 (산화물 135 반응의 GGA+U 오차). 서랍에서 가장 가까운 것은 삼원 산화물 49 개의 생성 엔탈피 평균 오차 약 45 meV/atom 인데 다른 양이다 (jain2011)<br>· 찾은 말: 24 meV · Hautier · 반응 에너지 오차 | 근거 없음 — 황화물이 섞인 조성에는 가정이라고 적는다. 두 배로 잡아도 재계산의 답은 같았다 (12-28). 원문은 받을 목록 61 번. |
 
 ## Li₂S 양극 도핑
 

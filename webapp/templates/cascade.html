@@ -124,7 +124,7 @@
   <h4 style="margin:16px 0 4px;font-size:.9rem">지금 말할 수 있는 것 / 없는 것 <span class="lv lv-b">기초</span></h4>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
     <div style="border:1px solid #0d9488;border-radius:8px;padding:9px 12px">
-      <b style="color:#0d9488">✅ 말할 수 있다</b>
+      <b style="color:var(--teal)">✅ 말할 수 있다</b>
       <ul style="margin:6px 0 0;padding-left:18px;font-size:.85rem;line-height:1.6">
         <li>어떤 도펀트가 <b>구조를 덜 흔드는가</b> (같은 프로토콜 안에서의 순서)</li>
         <li>계열별 <b>경향</b> — 예: Br 이 늘면 부착일이 준다</li>
@@ -162,6 +162,8 @@
   </details>
 </div>
 
+{# 전하를 맞춘 재계산 (2026-12-28) — 산소의 몫과 금속의 몫 (숫자는 data.cascade_neutral() 에서만) #}
+{% include "_cascade_neutral.html" %}
 {# 다축 스크리닝 묶음 2 (2026-11-11 닫힘) — 원소별 효과 · 두 축 Pareto 그림 (숫자는 data.cascade_bundle2() 에서만) #}
 {% include "_cascade_bundle2.html" %}
 

@@ -9,7 +9,7 @@
   "봉인된 카드는 고치지 않는다. 새 카드의 근거_논문 칸이 여기 id 를 부른다."
  ],
  "since": "2026-12-25",
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "논문_가지_판": "f2fafc38d",
  "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.",
  "items": [
@@ -636,6 +636,105 @@
    "refs": [],
    "searched": "BVSE 문턱 · BVSE 기준 · 채널 비율",
    "action": "0.30 은 우리 분포의 빈 구간에서 정한 값이다. 순위로만 쓰고 \"문헌 문턱\" 이라고 부르지 않는다."
+  },
+  {
+   "id": "cascade.neutral_formula",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "방법",
+   "what": "도핑 조성의 전하 맞추기",
+   "ours": "금속 · 음이온의 수를 정하면 Li 수는 전하 합 0 에서 정해진다",
+   "where": [
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json"
+   ],
+   "range": "argyrodite 에 여러 값의 양이온을 넣은 논문은 모두 Li 수로 전하를 맞춘 식을 쓴다 (Ba · Al · Ca · Zn · Ga · La)",
+   "verdict": "맞음",
+   "refs": [
+    {
+     "slug": "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent",
+     "line": 65,
+     "how": "쓴 선례",
+     "lit": "Li6−aM(a/n)PS5Cl",
+     "quote": "식 Li6−aM(a/n)PS5Cl"
+    },
+    {
+     "slug": "jang2023_zno_cosubstitution_argyrodite",
+     "line": 37,
+     "how": "쓴 선례",
+     "lit": "Li₆₋₂ₓZnₓPS₅₋ₓOₓCl",
+     "quote": "**Li₆₋₂ₓZnₓPS₅₋ₓOₓCl**"
+    }
+   ],
+   "action": ""
+  },
+  {
+   "id": "cascade.metal_site",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "해석",
+   "what": "금속이 대신하는 자리 (P 또는 Li)",
+   "ours": "조성으로 센 것이다. 두 자리를 다 셈하고, 어느 자리가 맞다고 하지 않는다",
+   "where": [
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json"
+   ],
+   "range": "Zn 은 정련으로 Li 자리다. Ga 는 Li 자리로 쓴 논문과 P 자리로 쓴 논문이 갈리고, Y · La 는 P 자리로 쓴 논문이 있는데 우리 옛 표는 Li 자리다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "line": 37,
+     "how": "잰 값",
+     "lit": "Zn = Li 자리 (T5)",
+     "quote": "T5 (48h · Li 자리) 만"
+    },
+    {
+     "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+     "line": 59,
+     "how": "쓴 선례",
+     "lit": "Ga = P 자리",
+     "quote": "P 자리 (Ga3+ → P5+ · Li +2x)"
+    },
+    {
+     "slug": "wang2025_electronic_localization_yo_argyrodite",
+     "line": 20,
+     "how": "쓴 선례",
+     "lit": "Y = P 자리",
+     "quote": "Y₂O₃로 Y³⁺→P⁵⁺(4b)"
+    }
+   ],
+   "action": "재계산에서 금속의 몫의 방향이 자리에 따라 갈렸다 (12-28). 자리는 도핑된 구조의 DFT 로 가른 뒤에만 말한다."
+  },
+  {
+   "id": "cascade.oxygen_share",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "방법",
+   "what": "산소의 몫과 금속의 몫을 나누는 짝",
+   "ours": "산화물 · 같은 금속에 산소 없음 · 산소만, 세 조성의 반응 에너지 차이",
+   "where": [
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json"
+   ],
+   "range": "산화물을 넣은 argyrodite 논문 (ZnO jang2023 · La₂O₃ yang2025 · Y₂O₃ wang2025) 에는 금속만 · 산소만 넣은 대조가 없다. SiO₂ 의 Si 와 O 를 나눠 계산한 논문이 하나 있지만 단단함만 봤다 (jung2026)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "단독 치환 대조 · 산소만 · 금속만",
+   "action": "나눠 본 선례가 거의 없다. 짝의 정의를 그대로 적고, 문헌의 '산소 효과 · 금속 효과' 문장과 우리 값을 같은 양처럼 쓰지 않는다."
+  },
+  {
+   "id": "cascade.phase_error",
+   "track": "도펀트 훑기 (cascade)",
+   "kind": "값",
+   "what": "상마다의 계산 오차 (부호가 서는지 보는 띠)",
+   "ours": "표준편차 24 meV/atom · 두 배도 곁에 적는다",
+   "where": [
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json"
+   ],
+   "range": "서랍에 이 수를 잰 논문이 없다. 값은 Hautier 등 Phys. Rev. B 85, 155208 (2012) 의 초록에서 확인했다 (산화물 135 반응의 GGA+U 오차). 서랍에서 가장 가까운 것은 삼원 산화물 49 개의 생성 엔탈피 평균 오차 약 45 meV/atom 인데 다른 양이다 (jain2011)",
+   "verdict": "근거 없음",
+   "refs": [],
+   "searched": "24 meV · Hautier · 반응 에너지 오차",
+   "action": "황화물이 섞인 조성에는 가정이라고 적는다. 두 배로 잡아도 재계산의 답은 같았다 (12-28). 원문은 받을 목록 61 번."
   },
   {
    "id": "li2s.gap_difference",

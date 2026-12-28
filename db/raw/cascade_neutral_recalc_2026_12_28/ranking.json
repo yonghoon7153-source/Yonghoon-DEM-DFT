@@ -1,0 +1,4127 @@
+{
+ "schema": "cascade_neutral_rerank/v1",
+ "set": "new",
+ "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+ "rules": "묶음 2 카드 그대로 (cascade_axes_bundle2_estimand_2026_11_10.json) · 바뀐 것은 조성표뿐",
+ "axes_ranking": [
+  "d_ncm",
+  "d_li",
+  "dphi_li",
+  "f_ins"
+ ],
+ "axes_gates": {
+  "G4": {
+   "sv_ncm": {
+    "n": 91,
+    "iqr": 3.328980571355384,
+    "w": 1.0,
+    "discriminates": true,
+    "iqr_group_A_기록만": 1.1479761474341037,
+    "n_group_A": 22,
+    "distribution": [
+     [
+      -3.800165,
+      1
+     ],
+     [
+      -3.643844,
+      1
+     ],
+     [
+      -3.232215,
+      1
+     ],
+     [
+      -3.1997,
+      1
+     ],
+     [
+      -3.110888,
+      1
+     ],
+     [
+      -2.541751,
+      1
+     ],
+     [
+      -1.843414,
+      1
+     ],
+     [
+      -1.737217,
+      1
+     ],
+     [
+      -1.680948,
+      1
+     ],
+     [
+      -1.603397,
+      1
+     ],
+     [
+      -1.532448,
+      1
+     ],
+     [
+      -1.450803,
+      1
+     ],
+     [
+      -1.392403,
+      1
+     ],
+     [
+      -1.164253,
+      1
+     ],
+     [
+      -1.079368,
+      1
+     ],
+     [
+      -1.074716,
+      1
+     ],
+     [
+      -0.961303,
+      1
+     ],
+     [
+      -0.93759,
+      1
+     ],
+     [
+      -0.722164,
+      1
+     ],
+     [
+      -0.700942,
+      1
+     ],
+     [
+      -0.581248,
+      1
+     ],
+     [
+      -0.378131,
+      1
+     ],
+     [
+      -0.365336,
+      1
+     ],
+     [
+      -0.199858,
+      1
+     ],
+     [
+      -0.076438,
+      1
+     ],
+     [
+      -0.050298,
+      1
+     ],
+     [
+      -0.045456,
+      1
+     ],
+     [
+      -0.017312,
+      1
+     ],
+     [
+      -0.013745,
+      1
+     ],
+     [
+      -0.011511,
+      1
+     ],
+     [
+      0.0,
+      2
+     ],
+     [
+      0.04801,
+      1
+     ],
+     [
+      0.279798,
+      1
+     ],
+     [
+      0.79013,
+      1
+     ],
+     [
+      0.866245,
+      1
+     ],
+     [
+      0.949678,
+      1
+     ],
+     [
+      1.005413,
+      1
+     ],
+     [
+      1.01593,
+      1
+     ],
+     [
+      1.075715,
+      1
+     ],
+     [
+      1.170141,
+      1
+     ],
+     [
+      1.225646,
+      1
+     ],
+     [
+      1.293451,
+      1
+     ],
+     [
+      1.302047,
+      1
+     ],
+     [
+      1.304278,
+      1
+     ],
+     [
+      1.32046,
+      1
+     ],
+     [
+      1.353272,
+      2
+     ],
+     [
+      1.37038,
+      1
+     ],
+     [
+      1.406453,
+      1
+     ],
+     [
+      1.419722,
+      2
+     ],
+     [
+      1.491705,
+      1
+     ],
+     [
+      1.559113,
+      1
+     ],
+     [
+      1.623455,
+      1
+     ],
+     [
+      1.640965,
+      1
+     ],
+     [
+      1.848966,
+      1
+     ],
+     [
+      1.850581,
+      1
+     ],
+     [
+      1.868423,
+      1
+     ],
+     [
+      1.878486,
+      1
+     ],
+     [
+      1.912055,
+      1
+     ],
+     [
+      2.08549,
+      1
+     ],
+     [
+      2.514578,
+      1
+     ],
+     [
+      2.553112,
+      1
+     ],
+     [
+      2.572376,
+      1
+     ],
+     [
+      2.708149,
+      1
+     ],
+     [
+      2.989147,
+      1
+     ],
+     [
+      3.034157,
+      1
+     ],
+     [
+      3.05861,
+      1
+     ],
+     [
+      3.072439,
+      1
+     ],
+     [
+      3.12335,
+      1
+     ],
+     [
+      3.498677,
+      1
+     ],
+     [
+      4.014474,
+      1
+     ],
+     [
+      4.339254,
+      1
+     ],
+     [
+      4.90675,
+      1
+     ],
+     [
+      5.438663,
+      1
+     ],
+     [
+      5.530133,
+      1
+     ],
+     [
+      5.572221,
+      1
+     ],
+     [
+      5.728597,
+      1
+     ],
+     [
+      5.924477,
+      1
+     ],
+     [
+      5.981376,
+      1
+     ],
+     [
+      6.034259,
+      1
+     ],
+     [
+      6.07644,
+      1
+     ],
+     [
+      6.141643,
+      1
+     ],
+     [
+      6.255,
+      1
+     ],
+     [
+      6.318333,
+      1
+     ],
+     [
+      6.494139,
+      1
+     ],
+     [
+      6.606392,
+      1
+     ],
+     [
+      8.769563,
+      1
+     ],
+     [
+      18.160164,
+      1
+     ],
+     [
+      24.00344,
+      1
+     ]
+    ],
+    "method": "statistics.quantiles(n=4, method='inclusive')"
+   },
+   "sv_li": {
+    "n": 91,
+    "iqr": 1.3771219957611276,
+    "w": 1.0,
+    "discriminates": true,
+    "iqr_group_A_기록만": 0.3835581364941154,
+    "n_group_A": 22,
+    "distribution": [
+     [
+      -3.519987,
+      1
+     ],
+     [
+      -3.216656,
+      1
+     ],
+     [
+      -3.147735,
+      1
+     ],
+     [
+      -2.570556,
+      1
+     ],
+     [
+      -2.322585,
+      1
+     ],
+     [
+      -2.23941,
+      1
+     ],
+     [
+      -1.96163,
+      1
+     ],
+     [
+      -1.908516,
+      1
+     ],
+     [
+      -1.723318,
+      1
+     ],
+     [
+      -1.657422,
+      1
+     ],
+     [
+      -1.347245,
+      1
+     ],
+     [
+      -1.301333,
+      1
+     ],
+     [
+      -1.267054,
+      1
+     ],
+     [
+      -1.189591,
+      1
+     ],
+     [
+      -1.184277,
+      1
+     ],
+     [
+      -1.001355,
+      1
+     ],
+     [
+      -0.829908,
+      1
+     ],
+     [
+      -0.797265,
+      1
+     ],
+     [
+      -0.776232,
+      1
+     ],
+     [
+      -0.673047,
+      1
+     ],
+     [
+      -0.653278,
+      1
+     ],
+     [
+      -0.529891,
+      1
+     ],
+     [
+      -0.513125,
+      1
+     ],
+     [
+      -0.488139,
+      1
+     ],
+     [
+      -0.423934,
+      1
+     ],
+     [
+      -0.422325,
+      1
+     ],
+     [
+      -0.418814,
+      1
+     ],
+     [
+      -0.314238,
+      1
+     ],
+     [
+      -0.284078,
+      1
+     ],
+     [
+      -0.27418,
+      2
+     ],
+     [
+      -0.175903,
+      1
+     ],
+     [
+      -0.108389,
+      1
+     ],
+     [
+      -0.103806,
+      1
+     ],
+     [
+      -0.086078,
+      1
+     ],
+     [
+      -0.058658,
+      1
+     ],
+     [
+      -0.048747,
+      1
+     ],
+     [
+      -0.036383,
+      1
+     ],
+     [
+      -0.006449,
+      1
+     ],
+     [
+      -0.0,
+      2
+     ],
+     [
+      0.040138,
+      2
+     ],
+     [
+      0.065573,
+      1
+     ],
+     [
+      0.079165,
+      1
+     ],
+     [
+      0.080622,
+      1
+     ],
+     [
+      0.096099,
+      1
+     ],
+     [
+      0.097368,
+      1
+     ],
+     [
+      0.150708,
+      1
+     ],
+     [
+      0.168902,
+      1
+     ],
+     [
+      0.217928,
+      1
+     ],
+     [
+      0.225697,
+      1
+     ],
+     [
+      0.226411,
+      1
+     ],
+     [
+      0.257249,
+      1
+     ],
+     [
+      0.290929,
+      1
+     ],
+     [
+      0.301874,
+      1
+     ],
+     [
+      0.334612,
+      1
+     ],
+     [
+      0.428445,
+      1
+     ],
+     [
+      0.510671,
+      1
+     ],
+     [
+      0.524751,
+      1
+     ],
+     [
+      0.534483,
+      1
+     ],
+     [
+      0.626848,
+      1
+     ],
+     [
+      0.654679,
+      1
+     ],
+     [
+      0.700838,
+      1
+     ],
+     [
+      0.739974,
+      1
+     ],
+     [
+      0.802575,
+      1
+     ],
+     [
+      0.851251,
+      1
+     ],
+     [
+      0.86336,
+      1
+     ],
+     [
+      0.88962,
+      1
+     ],
+     [
+      1.005079,
+      1
+     ],
+     [
+      1.029585,
+      1
+     ],
+     [
+      1.077541,
+      1
+     ],
+     [
+      1.090208,
+      1
+     ],
+     [
+      1.176109,
+      1
+     ],
+     [
+      1.177934,
+      1
+     ],
+     [
+      1.208271,
+      1
+     ],
+     [
+      1.243766,
+      1
+     ],
+     [
+      1.390989,
+      1
+     ],
+     [
+      1.407952,
+      1
+     ],
+     [
+      1.410759,
+      1
+     ],
+     [
+      1.461729,
+      1
+     ],
+     [
+      1.485008,
+      1
+     ],
+     [
+      2.088464,
+      1
+     ],
+     [
+      2.311785,
+      1
+     ],
+     [
+      2.782178,
+      1
+     ],
+     [
+      2.908803,
+      1
+     ],
+     [
+      3.233009,
+      1
+     ],
+     [
+      5.847349,
+      1
+     ],
+     [
+      12.178846,
+      1
+     ],
+     [
+      13.857209,
+      1
+     ],
+     [
+      18.273857,
+      1
+     ]
+    ],
+    "method": "statistics.quantiles(n=4, method='inclusive')"
+   },
+   "dphi_li": {
+    "n": 75,
+    "iqr": 0.017055798522738086,
+    "w": 0.01,
+    "discriminates": true,
+    "iqr_group_A_기록만": 0.004261394029298676,
+    "n_group_A": 22,
+    "distribution": [
+     [
+      -0.052144,
+      1
+     ],
+     [
+      -0.042167,
+      1
+     ],
+     [
+      -0.040384,
+      1
+     ],
+     [
+      -0.030729,
+      1
+     ],
+     [
+      -0.030522,
+      1
+     ],
+     [
+      -0.03037,
+      1
+     ],
+     [
+      -0.019094,
+      1
+     ],
+     [
+      -0.01547,
+      1
+     ],
+     [
+      -0.014852,
+      1
+     ],
+     [
+      -0.014272,
+      1
+     ],
+     [
+      -0.012569,
+      1
+     ],
+     [
+      -0.008787,
+      1
+     ],
+     [
+      -0.008762,
+      1
+     ],
+     [
+      -0.007826,
+      1
+     ],
+     [
+      -0.007241,
+      1
+     ],
+     [
+      -0.006412,
+      1
+     ],
+     [
+      -0.004947,
+      1
+     ],
+     [
+      -0.004118,
+      1
+     ],
+     [
+      -0.00391,
+      1
+     ],
+     [
+      -0.003677,
+      1
+     ],
+     [
+      -0.003607,
+      1
+     ],
+     [
+      -0.003407,
+      1
+     ],
+     [
+      -0.003383,
+      1
+     ],
+     [
+      -0.002902,
+      1
+     ],
+     [
+      -0.002863,
+      1
+     ],
+     [
+      -0.002452,
+      1
+     ],
+     [
+      -0.002098,
+      1
+     ],
+     [
+      -0.002041,
+      1
+     ],
+     [
+      -0.001871,
+      1
+     ],
+     [
+      -0.001667,
+      1
+     ],
+     [
+      -0.000587,
+      1
+     ],
+     [
+      0.0,
+      2
+     ],
+     [
+      0.000474,
+      2
+     ],
+     [
+      0.000572,
+      1
+     ],
+     [
+      0.00096,
+      1
+     ],
+     [
+      0.001158,
+      1
+     ],
+     [
+      0.001209,
+      1
+     ],
+     [
+      0.002204,
+      1
+     ],
+     [
+      0.002699,
+      2
+     ],
+     [
+      0.002869,
+      1
+     ],
+     [
+      0.003161,
+      1
+     ],
+     [
+      0.003343,
+      1
+     ],
+     [
+      0.003495,
+      1
+     ],
+     [
+      0.005042,
+      1
+     ],
+     [
+      0.00507,
+      1
+     ],
+     [
+      0.006486,
+      1
+     ],
+     [
+      0.006638,
+      1
+     ],
+     [
+      0.008078,
+      1
+     ],
+     [
+      0.008833,
+      1
+     ],
+     [
+      0.009404,
+      1
+     ],
+     [
+      0.010577,
+      1
+     ],
+     [
+      0.010626,
+      1
+     ],
+     [
+      0.013256,
+      1
+     ],
+     [
+      0.013269,
+      1
+     ],
+     [
+      0.014028,
+      1
+     ],
+     [
+      0.014165,
+      1
+     ],
+     [
+      0.014832,
+      1
+     ],
+     [
+      0.014862,
+      1
+     ],
+     [
+      0.019329,
+      1
+     ],
+     [
+      0.021529,
+      1
+     ],
+     [
+      0.024287,
+      1
+     ],
+     [
+      0.025037,
+      1
+     ],
+     [
+      0.036066,
+      1
+     ],
+     [
+      0.038919,
+      1
+     ],
+     [
+      0.041553,
+      1
+     ],
+     [
+      0.04649,
+      1
+     ],
+     [
+      0.055857,
+      1
+     ],
+     [
+      0.056091,
+      1
+     ],
+     [
+      0.056374,
+      1
+     ],
+     [
+      0.056922,
+      1
+     ],
+     [
+      0.07864,
+      1
+     ],
+     [
+      0.083787,
+      1
+     ]
+    ],
+    "method": "statistics.quantiles(n=4, method='inclusive')"
+   },
+   "f_ins": {
+    "n": 75,
+    "iqr": 0.75,
+    "w": 0.125,
+    "discriminates": true,
+    "iqr_group_A_기록만": 0.4375,
+    "n_group_A": 19,
+    "distribution": [
+     [
+      0.0,
+      12
+     ],
+     [
+      0.125,
+      6
+     ],
+     [
+      0.25,
+      5
+     ],
+     [
+      0.375,
+      2
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      0.625,
+      5
+     ],
+     [
+      0.75,
+      7
+     ],
+     [
+      0.875,
+      5
+     ],
+     [
+      1.0,
+      31
+     ]
+    ],
+    "method": "statistics.quantiles(n=4, method='inclusive')"
+   }
+  },
+  "G7": {
+   "d_li_vs_d_ncm_bundle1": {
+    "rho_spearman": 0.6935,
+    "n": 91,
+    "overlap": false,
+    "rho_vs_hyd_기록만": 0.1592,
+    "n_hyd": 91,
+    "use": "안 겹침 — 두 축 다 Pareto 에 넣는다 (G4 통과 축만)"
+   },
+   "sv_ncm": {
+    "vs_admitted": {
+     "d_ncm": {
+      "rho_aligned": 0.5446398418151714,
+      "n": 91,
+      "rho_aligned_group_A_기록만": 0.6128340908178552,
+      "n_group_A": 22,
+      "overlap": false,
+      "conflict": false
+     },
+     "d_li": {
+      "rho_aligned": 0.8527648114895348,
+      "n": 91,
+      "rho_aligned_group_A_기록만": 0.8063606458129674,
+      "n_group_A": 22,
+      "overlap": true,
+      "conflict": false
+     }
+    },
+    "admitted": false,
+    "conflicts": [],
+    "why_not": "G7 — 이미 들어간 축과 겹친다 (ρ ≥ 0.8)"
+   },
+   "sv_li": {
+    "vs_admitted": {
+     "d_ncm": {
+      "rho_aligned": 0.26027868579556335,
+      "n": 91,
+      "rho_aligned_group_A_기록만": 0.07084454245356785,
+      "n_group_A": 22,
+      "overlap": false,
+      "conflict": false
+     },
+     "d_li": {
+      "rho_aligned": 0.6560979433383634,
+      "n": 91,
+      "rho_aligned_group_A_기록만": 0.27473859146627533,
+      "n_group_A": 22,
+      "overlap": false,
+      "conflict": false
+     }
+    },
+    "admitted": false,
+    "conflicts": [],
+    "why_not": "G8 — 두 회계 판 순위가 다르다"
+   },
+   "dphi_li": {
+    "vs_admitted": {
+     "d_ncm": {
+      "rho_aligned": 0.012669493162853328,
+      "n": 75,
+      "rho_aligned_group_A_기록만": -0.26725095689801204,
+      "n_group_A": 22,
+      "overlap": false,
+      "conflict": false
+     },
+     "d_li": {
+      "rho_aligned": 0.30110687570862205,
+      "n": 75,
+      "rho_aligned_group_A_기록만": -0.054141357647442094,
+      "n_group_A": 22,
+      "overlap": false,
+      "conflict": false
+     }
+    },
+    "admitted": true,
+    "conflicts": [],
+    "why_not": null
+   },
+   "f_ins": {
+    "vs_admitted": {
+     "d_ncm": {
+      "rho_aligned": -0.4441762644832311,
+      "n": 75,
+      "rho_aligned_group_A_기록만": -0.4844875843028426,
+      "n_group_A": 19,
+      "overlap": false,
+      "conflict": false
+     },
+     "d_li": {
+      "rho_aligned": -0.4647347003870851,
+      "n": 75,
+      "rho_aligned_group_A_기록만": -0.6126788517448398,
+      "n_group_A": 19,
+      "overlap": false,
+      "conflict": false
+     },
+     "dphi_li": {
+      "rho_aligned": -0.14943291350086252,
+      "n": 71,
+      "rho_aligned_group_A_기록만": -0.25775015167902504,
+      "n_group_A": 19,
+      "overlap": false,
+      "conflict": false
+     }
+    },
+    "admitted": true,
+    "conflicts": [],
+    "why_not": null
+   }
+  },
+  "G8": {
+   "sv_ncm": {
+    "rho": 0.821488010848795,
+    "n": 88,
+    "passes": true,
+    "n_group_A_rank_differs": 16,
+    "n_group_A": 20,
+    "n_main_only": 3
+   },
+   "sv_li": {
+    "rho": 0.44262554926427206,
+    "n": 88,
+    "passes": false,
+    "n_group_A_rank_differs": 18,
+    "n_group_A": 20,
+    "n_main_only": 3
+   }
+  }
+ },
+ "line_A": 18,
+ "line_B": 48,
+ "selection": [
+  "As2S3",
+  "BaO",
+  "CaO",
+  "SiO2",
+  "SrO"
+ ],
+ "top": [
+  "BaO",
+  "CaO",
+  "SrO",
+  "LiBr",
+  "MgO",
+  "BaCl2",
+  "CaBr2",
+  "CaCl2",
+  "CaF2",
+  "CaS",
+  "SrCl2"
+ ],
+ "R12": {
+  "leave_one_axis_out": {
+   "d_ncm": {
+    "axes": [
+     "d_li",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_li": 10.0,
+     "dphi_li": 0.01,
+     "f_ins": 0.125
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "BaO",
+     "CaO",
+     "SiO2",
+     "SrO"
+    ]
+   },
+   "d_li": {
+    "axes": [
+     "d_ncm",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "dphi_li": 0.01,
+     "f_ins": 0.125
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "LiBr",
+     "MgO",
+     "SiO2",
+     "SrO"
+    ]
+   },
+   "dphi_li": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "f_ins": 0.125
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "SiO2",
+     "SrO"
+    ]
+   },
+   "f_ins": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "dphi_li"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "dphi_li": 0.01
+    },
+    "line_A_length": 20,
+    "top": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "Li2O",
+     "Li2S",
+     "LiBr",
+     "LiCl",
+     "LiF",
+     "LiI",
+     "Na2O",
+     "Na2S",
+     "NaI",
+     "SiO2",
+     "SiS2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 4,
+    "selection": [
+     "As2S3",
+     "SiO2"
+    ]
+   }
+  },
+  "all_widths_x0.5": {
+   "axes": [
+    "d_ncm",
+    "d_li",
+    "dphi_li",
+    "f_ins"
+   ],
+   "widths": {
+    "d_ncm": 5.0,
+    "d_li": 5.0,
+    "dphi_li": 0.005,
+    "f_ins": 0.0625
+   },
+   "line_A_length": 18,
+   "top": [
+    "BaCl2",
+    "BaO",
+    "CaBr2",
+    "CaCl2",
+    "CaO",
+    "CaS",
+    "LiBr",
+    "LiF",
+    "MgO",
+    "Na2O",
+    "Na2S",
+    "SrO"
+   ],
+   "overlap_top_with_main": 8,
+   "selection": [
+    "As2S3",
+    "BaO",
+    "CaO",
+    "SiO2"
+   ]
+  },
+  "all_widths_x2": {
+   "axes": [
+    "d_ncm",
+    "d_li",
+    "dphi_li",
+    "f_ins"
+   ],
+   "widths": {
+    "d_ncm": 20.0,
+    "d_li": 20.0,
+    "dphi_li": 0.02,
+    "f_ins": 0.25
+   },
+   "line_A_length": 18,
+   "top": [
+    "BaCl2",
+    "BaO",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "LiBr",
+    "LiF",
+    "MgO",
+    "Na2O",
+    "Na2S",
+    "SrCl2",
+    "SrO"
+   ],
+   "overlap_top_with_main": 10,
+   "selection": [
+    "BaO",
+    "CaO",
+    "LiBr",
+    "LiF",
+    "MgO",
+    "Na2O",
+    "Na2S",
+    "SiO2",
+    "SrO"
+   ]
+  },
+  "one_width_at_a_time": {
+   "dphi_li_x0.5": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "dphi_li": 0.005,
+     "f_ins": 0.125
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "Na2O",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 9,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "SiO2",
+     "SrO"
+    ]
+   },
+   "dphi_li_x2.0": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "dphi_li": 0.02,
+     "f_ins": 0.125
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "SiO2",
+     "SrO"
+    ]
+   },
+   "f_ins_x0.5": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "dphi_li": 0.01,
+     "f_ins": 0.0625
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "MgO",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "SiO2"
+    ]
+   },
+   "f_ins_x2.0": {
+    "axes": [
+     "d_ncm",
+     "d_li",
+     "dphi_li",
+     "f_ins"
+    ],
+    "widths": {
+     "d_ncm": 10.0,
+     "d_li": 10.0,
+     "dphi_li": 0.01,
+     "f_ins": 0.25
+    },
+    "line_A_length": 18,
+    "top": [
+     "BaCl2",
+     "BaO",
+     "CaBr2",
+     "CaCl2",
+     "CaF2",
+     "CaO",
+     "CaS",
+     "LiBr",
+     "LiF",
+     "MgO",
+     "Na2O",
+     "Na2S",
+     "SrCl2",
+     "SrO"
+    ],
+    "overlap_top_with_main": 10,
+    "selection": [
+     "As2S3",
+     "BaO",
+     "CaO",
+     "Na2O",
+     "SiO2",
+     "SrO"
+    ]
+   }
+  },
+  "pareto_layer1_vs_top": {
+   "layer1": [
+    "As2S3",
+    "BaO",
+    "CaO",
+    "SiO2",
+    "SrO"
+   ],
+   "top": [
+    "BaCl2",
+    "BaO",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "LiBr",
+    "MgO",
+    "SrCl2",
+    "SrO"
+   ],
+   "overlap": 3
+  },
+  "signed_dV_Xin_Li_기록만": {
+   "why": "⑤ 가 순위 축이 아니다"
+  },
+  "gas0": {
+   "why": "⑤ 가 순위 축이 아니다"
+  },
+  "atom_volume": {
+   "why": "⑤ 가 순위 축이 아니다"
+  },
+  "plusU_by_gap": {
+   "axes": [
+    "d_ncm",
+    "d_li",
+    "dphi_li",
+    "f_ins"
+   ],
+   "widths": {
+    "d_ncm": 10.0,
+    "d_li": 10.0,
+    "dphi_li": 0.01,
+    "f_ins": 0.125
+   },
+   "line_A_length": 20,
+   "top": [
+    "BaCl2",
+    "BaO",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "LiBr",
+    "LiF",
+    "MgO",
+    "Na2O",
+    "Na2S",
+    "SrCl2",
+    "SrO"
+   ],
+   "overlap_top_with_main": 10,
+   "selection": [
+    "As2S3",
+    "BaO",
+    "CaO",
+    "Sb2O5",
+    "Sb2S3",
+    "SiO2",
+    "SrO"
+   ]
+  }
+ },
+ "november": {
+  "axes_ranking": [
+   "d_ncm",
+   "d_li",
+   "sv_ncm",
+   "dphi_li",
+   "f_ins"
+  ],
+  "selection": [
+   "As2S3",
+   "BaO",
+   "Na2O",
+   "SiO2",
+   "SrCl2",
+   "SrO"
+  ],
+  "top": [
+   "BaO",
+   "SrCl2",
+   "SrO",
+   "Na2O",
+   "LiBr",
+   "Na2S",
+   "LiF",
+   "BaCl2",
+   "CaO",
+   "SiO2"
+  ]
+ },
+ "rows": {
+  "Ag2O": {
+   "formula": "Li22P4S19Cl4Ag2O1",
+   "group": "B",
+   "flags": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 59,
+   "in_line": true,
+   "pareto_layer": 5,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 12.32,
+    "d_li": -15.13,
+    "sv_ncm": 1.912055268184354,
+    "sv_li": 1.4107593465154906,
+    "dphi_li": -0.030728599956654556,
+    "f_ins": 0.0
+   }
+  },
+  "Al2O3": {
+   "formula": "Li18P4S17Cl4Al2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 37,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -8.13,
+    "d_li": -33.15,
+    "sv_ncm": 5.53013345046468,
+    "sv_li": 0.5247512750172945,
+    "dphi_li": -0.0049466499992140145,
+    "f_ins": 1.0
+   }
+  },
+  "Al2S3": {
+   "formula": "Li18P4S20Cl4Al2",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 65,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -52.29,
+    "d_li": -60.33,
+    "sv_ncm": 6.494138725437942,
+    "sv_li": 0.8633595382062396,
+    "dphi_li": 0.021528557613882615,
+    "f_ins": 1.0
+   }
+  },
+  "AlBr3": {
+   "formula": "Li21P4S20Cl1Al1Br3",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 53,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -24.45,
+    "d_li": -29.43,
+    "sv_ncm": 5.98137606474924,
+    "sv_li": 0.09736795991490155,
+    "dphi_li": 0.014027981540397083,
+    "f_ins": 1.0
+   }
+  },
+  "AlCl3": {
+   "formula": "Li21P4S20Cl4Al1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 54,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -24.45,
+    "d_li": -29.43,
+    "sv_ncm": 6.141643096280038,
+    "sv_li": 0.4284448856223477,
+    "dphi_li": 0.01062557180569168,
+    "f_ins": 1.0
+   }
+  },
+  "AlF3": {
+   "formula": "Li21P4S20Cl1Al1F3",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 55,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -24.45,
+    "d_li": -29.43,
+    "sv_ncm": 6.606392442356922,
+    "sv_li": 1.3909890552024962,
+    "dphi_li": 0.0005719081111627,
+    "f_ins": 1.0
+   }
+  },
+  "AlI3": {
+   "formula": "Li21P4S20Cl1Al1I3",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 56,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -24.45,
+    "d_li": -29.43,
+    "sv_ncm": 5.728596750146346,
+    "sv_li": -0.42393364140810164,
+    "dphi_li": 0.019328849070737064,
+    "f_ins": 0.125
+   }
+  },
+  "AlN": {
+   "formula": "Li22P4S19Cl4Al1N1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": 49,
+   "in_line": true,
+   "pareto_layer": 5,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": -11.54,
+    "d_li": -4.02,
+    "sv_ncm": 1.3204601881277793,
+    "sv_li": 0.09609889446130282,
+    "dphi_li": -0.0034071167724852858,
+    "f_ins": 0.0
+   }
+  },
+  "As2S3": {
+   "formula": "Li28P2S20Cl4As2",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 18,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 44.5,
+    "d_li": 71.31,
+    "sv_ncm": -3.8001647261983766,
+    "sv_li": -3.2166561078070757,
+    "dphi_li": -0.007241416240220122,
+    "f_ins": 0.0
+   }
+  },
+  "B2O3": {
+   "formula": "Li18P4S17Cl4B2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 58,
+   "in_line": true,
+   "pareto_layer": 5,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -9.72,
+    "d_li": -51.77,
+    "sv_ncm": 6.034258690756939,
+    "sv_li": 2.782177936510724,
+    "dphi_li": -0.002901583048543821,
+    "f_ins": 0.375
+   }
+  },
+  "BaCl2": {
+   "formula": "Li22P4S20Cl4Ba1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.99,
+    "d_li": -4.94,
+    "sv_ncm": -0.581248490830323,
+    "sv_li": -0.7762323718013313,
+    "dphi_li": 0.0022035724290733194,
+    "f_ins": 1.0
+   }
+  },
+  "BaO": {
+   "formula": "Li22P4S19Cl4Ba1O1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 1,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 8.44,
+    "d_li": 12.75,
+    "sv_ncm": -0.9613030500625519,
+    "sv_li": -0.5298913743611671,
+    "dphi_li": -0.0005873406987886298,
+    "f_ins": 1.0
+   }
+  },
+  "Ca3N2": {
+   "formula": "Li20P4S18Cl4Ca3N2",
+   "group": "B",
+   "flags": [
+    "축②F1_가수분해증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": 45,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 14.63,
+    "d_li": 77.87,
+    "sv_ncm": 1.015929731821982,
+    "sv_li": -1.267054361957939,
+    "dphi_li": 0.014861501309908598,
+    "f_ins": 0.0
+   }
+  },
+  "CaBr2": {
+   "formula": "Li22P4S20Cl2Br2Ca1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.66,
+    "d_li": -6.82,
+    "sv_ncm": 1.3703800069701804,
+    "sv_li": -0.1759028067411208,
+    "dphi_li": 0.002869281643755217,
+    "f_ins": 1.0
+   }
+  },
+  "CaCl2": {
+   "formula": "Li22P4S20Cl4Ca1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.66,
+    "d_li": -6.82,
+    "sv_ncm": 1.419722024105607,
+    "sv_li": 0.04013783408031202,
+    "dphi_li": 0.0004736449573921053,
+    "f_ins": 1.0
+   }
+  },
+  "CaF2": {
+   "formula": "Li22P4S20Cl2Ca1F2",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.66,
+    "d_li": -6.82,
+    "sv_ncm": 1.559112732696669,
+    "sv_li": 0.6546791526536104,
+    "dphi_li": -0.006411800028740755,
+    "f_ins": 1.0
+   }
+  },
+  "CaO": {
+   "formula": "Li22P4S19Cl4Ca1O1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 1,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 9.58,
+    "d_li": 9.49,
+    "sv_ncm": 1.0757154203462238,
+    "sv_li": 0.06557301307757868,
+    "dphi_li": -0.002451624861440793,
+    "f_ins": 1.0
+   }
+  },
+  "CaS": {
+   "formula": "Li22P4S20Cl4Ca1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.66,
+    "d_li": -6.82,
+    "sv_ncm": 1.419722024105607,
+    "sv_li": 0.04013783408031202,
+    "dphi_li": 0.0004736449573921053,
+    "f_ins": 1.0
+   }
+  },
+  "CoO": {
+   "formula": "Li22P4S19Cl4Co1O1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 12.77,
+    "d_li": -16.97,
+    "sv_ncm": 0.8662450728632769,
+    "sv_li": 0.6268481295866479,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Cr2O3": {
+   "formula": "Li18P4S17Cl4Cr2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 19.94,
+    "d_li": -31.7,
+    "sv_ncm": 4.014473775013403,
+    "sv_li": 2.311785052309194,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "CrCl3": {
+   "formula": "Li21P4S20Cl4Cr1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": -12.83,
+    "d_li": -42.08,
+    "sv_ncm": 2.5723761204320694,
+    "sv_li": 0.7399742930958126,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "CrO3": {
+   "formula": "Li18P4S17Cl4Cr1O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 12.21,
+    "d_li": -66.06,
+    "sv_ncm": 24.003440321894974,
+    "sv_li": 18.27385724707098,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Cu2O": {
+   "formula": "Li22P4S19Cl4Cu2O1",
+   "group": "B",
+   "flags": [
+    "축①F1_금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 14.47,
+    "d_li": -11.75,
+    "sv_ncm": 1.406452520244343,
+    "sv_li": 1.0902082460927147,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Fe2O3": {
+   "formula": "Li18P4S17Cl4Fe2O3",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 11.66,
+    "d_li": -53.21,
+    "sv_ncm": 3.498676844928187,
+    "sv_li": 0.8025746884925482,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "FeCl3": {
+   "formula": "Li21P4S20Cl4Fe1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": -32.08,
+    "d_li": -52.82,
+    "sv_ncm": 6.255000296047548,
+    "sv_li": -0.0064485502418136775,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Ga2O3": {
+   "formula": "Li18P4S17Cl4Ga2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": 61,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 24.23,
+    "d_li": -29.07,
+    "sv_ncm": 5.438663126256722,
+    "sv_li": 2.9088033442455306,
+    "dphi_li": -0.0403839568398483,
+    "f_ins": 0.75
+   }
+  },
+  "Ga2S3": {
+   "formula": "Li18P4S20Cl4Ga2",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 66,
+   "in_line": true,
+   "pareto_layer": 6,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -22.14,
+    "d_li": -79.96,
+    "sv_ncm": 6.318332880954763,
+    "sv_li": 2.088463977536513,
+    "dphi_li": -0.030370259159336555,
+    "f_ins": 0.125
+   }
+  },
+  "GaCl3": {
+   "formula": "Li21P4S20Cl4Ga1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 57,
+   "in_line": true,
+   "pareto_layer": 5,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -11.3,
+    "d_li": -40.58,
+    "sv_ncm": 3.0724393342022753,
+    "sv_li": 1.0775413186738945,
+    "dphi_li": -0.015470015098536516,
+    "f_ins": 0.875
+   }
+  },
+  "GaN": {
+   "formula": "Li22P4S19Cl4Ga1N1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": 51,
+   "in_line": true,
+   "pareto_layer": 5,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 0.54,
+    "d_li": 5.46,
+    "sv_ncm": 1.29345118021581,
+    "sv_li": 0.8512508372760905,
+    "dphi_li": -0.012569196245792447,
+    "f_ins": 0.0
+   }
+  },
+  "Gd2O3": {
+   "formula": "Li18P4S17Cl4Gd2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 15.08,
+    "d_li": -0.89,
+    "sv_ncm": 3.03415688010645,
+    "sv_li": -0.03638335502915879,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "GeO2": {
+   "formula": "Li25P3S18Cl4Ge1O2",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 40,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 47.15,
+    "d_li": 75.33,
+    "sv_ncm": -2.541750573101833,
+    "sv_li": -0.7972649180472828,
+    "dphi_li": 0.00940391352837866,
+    "f_ins": 0.25
+   }
+  },
+  "GeS2": {
+   "formula": "Li25P3S20Cl4Ge1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 41,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 24.37,
+    "d_li": 39.51,
+    "sv_ncm": -1.7372169050526884,
+    "sv_li": -1.3013334863873638,
+    "dphi_li": 0.014831747118755123,
+    "f_ins": 0.25
+   }
+  },
+  "HfCl4": {
+   "formula": "Li20P4S20Cl4Hf1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 63,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -36.43,
+    "d_li": -50.85,
+    "sv_ncm": 6.076439778280214,
+    "sv_li": 1.4617285507909692,
+    "dphi_li": 0.01416497443652176,
+    "f_ins": 0.75
+   }
+  },
+  "HfO2": {
+   "formula": "Li20P4S18Cl4Hf1O2",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 30,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -6.98,
+    "d_li": -24.59,
+    "sv_ncm": 5.572221481850979,
+    "sv_li": 1.0050788097058643,
+    "dphi_li": -0.002040680858252153,
+    "f_ins": 0.75
+   }
+  },
+  "In2O3": {
+   "formula": "Li18P4S17Cl4In2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 62,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 34.6,
+    "d_li": -35.79,
+    "sv_ncm": 4.9067500658062855,
+    "sv_li": 3.233008934302749,
+    "dphi_li": -0.04216687701701782,
+    "f_ins": 0.125
+   }
+  },
+  "La2O3": {
+   "formula": "Li18P4S17Cl4La2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가"
+   ],
+   "flags_unknown": [],
+   "position": 19,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 18.66,
+    "d_li": 2.34,
+    "sv_ncm": 2.5531124874997215,
+    "sv_li": 1.4079522522502756,
+    "dphi_li": 0.005041681520489338,
+    "f_ins": 1.0
+   }
+  },
+  "LaCl3": {
+   "formula": "Li21P4S20Cl4La1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 33,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -11.28,
+    "d_li": -25.72,
+    "sv_ncm": 1.6409647963665193,
+    "sv_li": 0.29092859409982097,
+    "dphi_li": 0.006637615245322803,
+    "f_ins": 1.0
+   }
+  },
+  "LaF3": {
+   "formula": "Li21P4S20Cl1F3La1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 36,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -11.28,
+    "d_li": -25.72,
+    "sv_ncm": 1.8684230763375491,
+    "sv_li": 1.2437661272159843,
+    "dphi_li": -0.003607209936216327,
+    "f_ins": 1.0
+   }
+  },
+  "Li2O": {
+   "formula": "Li24P4S19Cl4O1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 11.43,
+    "d_li": 17.48,
+    "sv_ncm": -0.3653362582596893,
+    "sv_li": 0.2572494615698915,
+    "dphi_li": -0.002862965682161378,
+    "f_ins": null
+   }
+  },
+  "Li2S": {
+   "formula": "Li24P4S20Cl4",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": 1.2523315717771766e-13,
+    "sv_li": -2.4868995751603507e-14,
+    "dphi_li": 3.3306690738754696e-16,
+    "f_ins": null
+   }
+  },
+  "Li3N": {
+   "formula": "Li25P4S19Cl4N1",
+   "group": "?",
+   "flags": [],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 9.73,
+    "d_li": 47.28,
+    "sv_ncm": -1.532447982262287,
+    "sv_li": -0.6730467472314743,
+    "dphi_li": 0.0064859070715396205,
+    "f_ins": 0.0
+   }
+  },
+  "LiBr": {
+   "formula": "Li24P4S20Cl3Br1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 4,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": -0.017311921229582694,
+    "sv_li": -0.10838917526759673,
+    "dphi_li": 0.001208652673254429,
+    "f_ins": 1.0
+   }
+  },
+  "LiCl": {
+   "formula": "Li24P4S20Cl4",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": 1.2523315717771766e-13,
+    "sv_li": -2.4868995751603507e-14,
+    "dphi_li": 3.3306690738754696e-16,
+    "f_ins": null
+   }
+  },
+  "LiF": {
+   "formula": "Li24P4S20Cl3F1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 12,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": 0.048010336948865806,
+    "sv_li": 0.3018742287441931,
+    "dphi_li": -0.0033834377487571565,
+    "f_ins": 0.75
+   }
+  },
+  "LiI": {
+   "formula": "Li24P4S20Cl3I1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 16,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": -0.04545612790677156,
+    "sv_li": -0.28407836238369555,
+    "dphi_li": 0.0031608799852247405,
+    "f_ins": 0.25
+   }
+  },
+  "Mg3N2": {
+   "formula": "Li20P4S18Cl4Mg3N2",
+   "group": "B",
+   "flags": [
+    "축②F1_가수분해증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": 64,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": -4.04,
+    "d_li": 50.13,
+    "sv_ncm": 1.3020471293470304,
+    "sv_li": -1.0013550787731909,
+    "dphi_li": -0.052144310484270706,
+    "f_ins": 0.125
+   }
+  },
+  "MgBr2": {
+   "formula": "Li22P4S20Cl2Br2Mg1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 24,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -8.82,
+    "d_li": -14.43,
+    "sv_ncm": 1.3042782015829935,
+    "sv_li": -0.48813926001836805,
+    "dphi_li": 0.005070422424710119,
+    "f_ins": 1.0
+   }
+  },
+  "MgCl2": {
+   "formula": "Li22P4S20Cl4Mg1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 25,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -8.82,
+    "d_li": -14.43,
+    "sv_ncm": 1.3532717074285485,
+    "sv_li": -0.27417988734929466,
+    "dphi_li": 0.0026989687253565764,
+    "f_ins": 1.0
+   }
+  },
+  "MgF2": {
+   "formula": "Li22P4S20Cl2F2Mg1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 29,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": -8.82,
+    "d_li": -14.43,
+    "sv_ncm": 1.4917050067121926,
+    "sv_li": 0.33461213677974655,
+    "dphi_li": -0.004117945904835829,
+    "f_ins": 1.0
+   }
+  },
+  "MgI2": {
+   "formula": "Li22P4S20Cl2I2Mg1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 42,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": -8.82,
+    "d_li": -14.43,
+    "sv_ncm": 1.2256464731585495,
+    "sv_li": -0.8299076751793386,
+    "dphi_li": 0.008832578765814225,
+    "f_ins": 0.25
+   }
+  },
+  "MgO": {
+   "formula": "Li22P4S19Cl4Mg1O1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 5,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 3.28,
+    "d_li": -1.83,
+    "sv_ncm": 1.0054133696378762,
+    "sv_li": 0.0806222575939266,
+    "dphi_li": -0.0036771921501576044,
+    "f_ins": 1.0
+   }
+  },
+  "MgS": {
+   "formula": "Li22P4S20Cl4Mg1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 25,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -8.82,
+    "d_li": -14.43,
+    "sv_ncm": 1.3532717074285485,
+    "sv_li": -0.27417988734929466,
+    "dphi_li": 0.0026989687253565764,
+    "f_ins": 1.0
+   }
+  },
+  "MnO": {
+   "formula": "Li22P4S19Cl4Mn1O1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 6.93,
+    "d_li": -11.03,
+    "sv_ncm": 1.1701408632704111,
+    "sv_li": 0.5106712091133154,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "MoO3": {
+   "formula": "Li23P3S17Cl4Mo1O3",
+   "group": "?",
+   "flags": [],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 64.82,
+    "d_li": 54.68,
+    "sv_ncm": 8.769563157408658,
+    "sv_li": 12.178846088828681,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Na2O": {
+   "formula": "Li22P4S19Cl4Na2O1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 11,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 11.43,
+    "d_li": 17.48,
+    "sv_ncm": -0.3781307517882899,
+    "sv_li": 0.16890198821250024,
+    "dphi_li": -0.0018713315723979385,
+    "f_ins": 0.75
+   }
+  },
+  "Na2S": {
+   "formula": "Li22P4S20Cl4Na2",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 12,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": -0.013745182348373408,
+    "sv_li": -0.08607796593496175,
+    "dphi_li": 0.0009601251639173025,
+    "f_ins": 0.75
+   }
+  },
+  "NaI": {
+   "formula": "Li23P4S20Cl3I1Na1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 17,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 0.0,
+    "d_li": 0.0,
+    "sv_ncm": -0.05029789105977889,
+    "sv_li": -0.31423813257780253,
+    "dphi_li": 0.003495156201805183,
+    "f_ins": 0.125
+   }
+  },
+  "Nb2O5": {
+   "formula": "Li24P2S15Cl4Nb2O5",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "flags_unknown": [],
+   "position": 26,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 87.44,
+    "d_li": 158.18,
+    "sv_ncm": -0.7221641803066992,
+    "sv_li": -1.9616298473004932,
+    "dphi_li": 0.08378662409493653,
+    "f_ins": 0.5
+   }
+  },
+  "NbCl5": {
+   "formula": "Li24P3S20Cl4Nb1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 48,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 12.46,
+    "d_li": 26.87,
+    "sv_ncm": -0.7009422828176199,
+    "sv_li": -1.723318474933187,
+    "dphi_li": 0.056091181291444525,
+    "f_ins": 0.0
+   }
+  },
+  "Nd2O3": {
+   "formula": "Li18P4S17Cl4Nd2O3",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 16.94,
+    "d_li": -0.58,
+    "sv_ncm": 2.5145780460940315,
+    "sv_li": 0.7008378534243036,
+    "dphi_li": null,
+    "f_ins": 1.0
+   }
+  },
+  "NdCl3": {
+   "formula": "Li21P4S20Cl4Nd1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": -11.97,
+    "d_li": -27.15,
+    "sv_ncm": 1.6234548556283621,
+    "sv_li": -0.04874715681729924,
+    "dphi_li": null,
+    "f_ins": 1.0
+   }
+  },
+  "NdF3": {
+   "formula": "Li21P4S20Cl1F3Nd1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": -11.97,
+    "d_li": -27.15,
+    "sv_ncm": 1.8505806799935436,
+    "sv_li": 0.8896204817075954,
+    "dphi_li": null,
+    "f_ins": 1.0
+   }
+  },
+  "NiO": {
+   "formula": "Li22P4S19Cl4Ni1O1",
+   "group": "B",
+   "flags": [
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 12.11,
+    "d_li": -18.31,
+    "sv_ncm": 0.7901304529948567,
+    "sv_li": 0.5344825789878911,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "Sb2O5": {
+   "formula": "Li24P2S15Cl4O5Sb2",
+   "group": "?",
+   "flags": [],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 101.13,
+    "d_li": 73.29,
+    "sv_ncm": -3.1108880015041347,
+    "sv_li": 1.2082714370729128,
+    "dphi_li": -0.030521808542136375,
+    "f_ins": 0.625
+   }
+  },
+  "Sb2S3": {
+   "formula": "Li28P2S20Cl4Sb2",
+   "group": "?",
+   "flags": [],
+   "flags_unknown": [
+    "축①F1_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 49.76,
+    "d_li": 79.06,
+    "sv_ncm": -3.1996996533965776,
+    "sv_li": -3.5199874480636613,
+    "dphi_li": -0.014272237591322012,
+    "f_ins": 0.125
+   }
+  },
+  "Sc2O3": {
+   "formula": "Li18P4S17Cl4O3Sc2",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 28,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 6.11,
+    "d_li": -15.59,
+    "sv_ncm": 4.339254371113295,
+    "sv_li": 0.07916485074644797,
+    "dphi_li": -0.003909854207379326,
+    "f_ins": 0.875
+   }
+  },
+  "ScCl3": {
+   "formula": "Li21P4S20Cl4Sc1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 38,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -17.6,
+    "d_li": -27.03,
+    "sv_ncm": 2.708148711298874,
+    "sv_li": 0.2179277321689348,
+    "dphi_li": 0.013268935340178256,
+    "f_ins": 0.875
+   }
+  },
+  "ScF3": {
+   "formula": "Li21P4S20Cl1F3Sc1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 39,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -17.6,
+    "d_li": -27.03,
+    "sv_ncm": 2.989147295442766,
+    "sv_li": 1.1761085357492504,
+    "dphi_li": 0.003343322583187147,
+    "f_ins": 1.0
+   }
+  },
+  "SiO2": {
+   "formula": "Li25P3S18Cl4O2Si1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 14,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 33.0,
+    "d_li": 81.37,
+    "sv_ncm": -1.6809478922246437,
+    "sv_li": -1.1842767709077613,
+    "dphi_li": 0.025037461162535912,
+    "f_ins": 0.375
+   }
+  },
+  "SiS2": {
+   "formula": "Li25P3S20Cl4Si1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 15,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 8.89,
+    "d_li": 50.07,
+    "sv_ncm": -0.19985790367234113,
+    "sv_li": -1.6574217874284614,
+    "dphi_li": 0.02428659114016829,
+    "f_ins": 0.25
+   }
+  },
+  "Sm2O3": {
+   "formula": "Li18P4S17Cl4O3Sm2",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가"
+   ],
+   "flags_unknown": [],
+   "position": 31,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 14.5,
+    "d_li": -1.63,
+    "sv_ncm": 3.1233499928949695,
+    "sv_li": -0.41881390553078646,
+    "dphi_li": -0.007825595477030878,
+    "f_ins": 1.0
+   }
+  },
+  "SmCl3": {
+   "formula": "Li21P4S20Cl4Sm1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축③F1_Li금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": -12.96,
+    "d_li": -27.27,
+    "sv_ncm": 1.878486475181385,
+    "sv_li": 0.22641105282228935,
+    "dphi_li": null,
+    "f_ins": 1.0
+   }
+  },
+  "SnO2": {
+   "formula": "Li25P3S18Cl4O2Sn1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 50,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 49.89,
+    "d_li": 72.63,
+    "sv_ncm": -3.232215105061173,
+    "sv_li": -0.5131247115900521,
+    "dphi_li": -0.008787447502027645,
+    "f_ins": 0.0
+   }
+  },
+  "SnS2": {
+   "formula": "Li25P3S20Cl4Sn1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 46,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 27.2,
+    "d_li": 37.35,
+    "sv_ncm": -1.0793679886028458,
+    "sv_li": -1.189591303342187,
+    "dphi_li": 0.010577048726519434,
+    "f_ins": 0.0
+   }
+  },
+  "SrCl2": {
+   "formula": "Li22P4S20Cl4Sr1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 6,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "d_li",
+    "d_ncm"
+   ],
+   "values": {
+    "d_ncm": -2.92,
+    "d_li": -6.53,
+    "sv_ncm": 0.2797978023713772,
+    "sv_li": -0.10380585282237575,
+    "dphi_li": 0.0011576096702589078,
+    "f_ins": 0.875
+   }
+  },
+  "SrO": {
+   "formula": "Li22P4S19Cl4O1Sr1",
+   "group": "A",
+   "flags": [],
+   "flags_unknown": [],
+   "position": 1,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": 8.51,
+    "d_li": 11.16,
+    "sv_ncm": -0.0764379553063077,
+    "sv_li": 0.1507079577994901,
+    "dphi_li": -0.0016673880782174244,
+    "f_ins": 0.875
+   }
+  },
+  "Ta2O5": {
+   "formula": "Li24P2S15Cl4O5Ta2",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "flags_unknown": [],
+   "position": 21,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 74.32,
+    "d_li": 162.54,
+    "sv_ncm": -0.01151134930073816,
+    "sv_li": -3.147735078569525,
+    "dphi_li": 0.07863981754232452,
+    "f_ins": 0.625
+   }
+  },
+  "TaCl5": {
+   "formula": "Li24P3S20Cl4Ta1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 47,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 6.12,
+    "d_li": 28.6,
+    "sv_ncm": -1.1642533207191614,
+    "sv_li": -2.2394096497735383,
+    "dphi_li": 0.0563739157244989,
+    "f_ins": 0.0
+   }
+  },
+  "TiCl4": {
+   "formula": "Li25P3S20Cl4Ti1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 44,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 15.31,
+    "d_li": 56.77,
+    "sv_ncm": -1.0747156364327703,
+    "sv_li": -1.347245278799452,
+    "dphi_li": 0.056922040363968085,
+    "f_ins": 0.0
+   }
+  },
+  "TiF4": {
+   "formula": "Li25P3S20F4Ti1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 27,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 15.31,
+    "d_li": 56.77,
+    "sv_ncm": -0.9375895287013942,
+    "sv_li": -0.058658486419037814,
+    "dphi_li": 0.04648983411819596,
+    "f_ins": 0.5
+   }
+  },
+  "TiO2": {
+   "formula": "Li25P3S18Cl4O2Ti1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 43,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 37.71,
+    "d_li": 91.03,
+    "sv_ncm": -1.8434140779445842,
+    "sv_li": -1.908516095464833,
+    "dphi_li": 0.03606578709125163,
+    "f_ins": 0.0
+   }
+  },
+  "V2O5": {
+   "formula": "Li24P2S15Cl4O5V2",
+   "group": "?",
+   "flags": [],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축③F1_Li금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 102.71,
+    "d_li": 150.7,
+    "sv_ncm": -1.3924029467379224,
+    "sv_li": 5.847349093603846,
+    "dphi_li": null,
+    "f_ins": null
+   }
+  },
+  "WO3": {
+   "formula": "Li18P4S17Cl4O3W1",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [
+    "축①F1_금속성",
+    "축④F_win_금속성"
+   ],
+   "position": null,
+   "in_line": false,
+   "pareto_layer": null,
+   "weakest_axes": null,
+   "values": {
+    "d_ncm": 24.16,
+    "d_li": -57.58,
+    "sv_ncm": 18.160163592812342,
+    "sv_li": 13.85720853179047,
+    "dphi_li": -0.01909433475049016,
+    "f_ins": null
+   }
+  },
+  "Y2O3": {
+   "formula": "Li18P4S17Cl4O3Y2",
+   "group": "B",
+   "flags": [
+    "축②F2_H2S증가"
+   ],
+   "flags_unknown": [],
+   "position": 32,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 12.97,
+    "d_li": -3.89,
+    "sv_ncm": 3.0586101006722877,
+    "sv_li": -0.4223247387001443,
+    "dphi_li": -0.008761987106523872,
+    "f_ins": 1.0
+   }
+  },
+  "YCl3": {
+   "formula": "Li21P4S20Cl4Y1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 33,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -13.58,
+    "d_li": -26.5,
+    "sv_ncm": 1.8489663383029113,
+    "sv_li": 0.22569704116886058,
+    "dphi_li": 0.008078474750135012,
+    "f_ins": 1.0
+   }
+  },
+  "YF3": {
+   "formula": "Li21P4S20Cl1F3Y1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 35,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -13.58,
+    "d_li": -26.5,
+    "sv_ncm": 2.085489578295928,
+    "sv_li": 1.1779338150306842,
+    "dphi_li": -0.0020975641565965653,
+    "f_ins": 1.0
+   }
+  },
+  "ZnO": {
+   "formula": "Li22P4S19Cl4O1Zn1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 52,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "dphi_li"
+   ],
+   "values": {
+    "d_ncm": 11.98,
+    "d_li": -4.96,
+    "sv_ncm": 0.9496781461908257,
+    "sv_li": 1.029584687910937,
+    "dphi_li": -0.01485227215941487,
+    "f_ins": 1.0
+   }
+  },
+  "ZrBr4": {
+   "formula": "Li25P3S20Br4Zr1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 20,
+   "in_line": true,
+   "pareto_layer": 1,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 16.97,
+    "d_li": 60.06,
+    "sv_ncm": -1.6033972690699447,
+    "sv_li": -2.3225854430015964,
+    "dphi_li": 0.05585709186950749,
+    "f_ins": 0.75
+   }
+  },
+  "ZrCl4": {
+   "formula": "Li20P4S20Cl4Zr1",
+   "group": "B",
+   "flags": [
+    "축①F2_반응증가",
+    "축②F2_H2S증가",
+    "축③F1_Li금속성",
+    "축③F2_Li반응증가"
+   ],
+   "flags_unknown": [],
+   "position": 60,
+   "in_line": true,
+   "pareto_layer": 4,
+   "weakest_axes": [
+    "d_li"
+   ],
+   "values": {
+    "d_ncm": -31.75,
+    "d_li": -55.13,
+    "sv_ncm": 5.924476710083217,
+    "sv_li": 1.4850080081770365,
+    "dphi_li": 0.013255615347760985,
+    "f_ins": 0.625
+   }
+  },
+  "ZrF4": {
+   "formula": "Li25P3S20F4Zr1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 23,
+   "in_line": true,
+   "pareto_layer": 3,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 16.97,
+    "d_li": 60.06,
+    "sv_ncm": -1.4508025944422078,
+    "sv_li": -0.6532784680720738,
+    "dphi_li": 0.041553369450781585,
+    "f_ins": 0.625
+   }
+  },
+  "ZrO2": {
+   "formula": "Li25P3S18Cl4O2Zr1",
+   "group": "B",
+   "flags": [
+    "축③F1_Li금속성"
+   ],
+   "flags_unknown": [],
+   "position": 22,
+   "in_line": true,
+   "pareto_layer": 2,
+   "weakest_axes": [
+    "f_ins"
+   ],
+   "values": {
+    "d_ncm": 38.6,
+    "d_li": 95.31,
+    "sv_ncm": -3.6438440337121363,
+    "sv_li": -2.570555680287221,
+    "dphi_li": 0.0389191388256066,
+    "f_ins": 0.625
+   }
+  }
+ },
+ "moved": {
+  "Ag2O": [
+   61,
+   59,
+   "B",
+   "B"
+  ],
+  "Al2O3": [
+   60,
+   37,
+   "B",
+   "B"
+  ],
+  "Al2S3": [
+   67,
+   65,
+   "B",
+   "B"
+  ],
+  "AlBr3": [
+   36,
+   53,
+   "B",
+   "B"
+  ],
+  "AlCl3": [
+   57,
+   54,
+   "B",
+   "B"
+  ],
+  "AlF3": [
+   58,
+   55,
+   "B",
+   "B"
+  ],
+  "AlN": [
+   52,
+   49,
+   "B",
+   "B"
+  ],
+  "As2S3": [
+   16,
+   18,
+   "A",
+   "A"
+  ],
+  "B2O3": [
+   63,
+   58,
+   "B",
+   "B"
+  ],
+  "BaCl2": [
+   8,
+   6,
+   "A",
+   "A"
+  ],
+  "Ca3N2": [
+   50,
+   45,
+   "B",
+   "B"
+  ],
+  "CaBr2": [
+   12,
+   6,
+   "A",
+   "A"
+  ],
+  "CaCl2": [
+   12,
+   6,
+   "A",
+   "A"
+  ],
+  "CaF2": [
+   12,
+   6,
+   "A",
+   "A"
+  ],
+  "CaO": [
+   9,
+   1,
+   "A",
+   "A"
+  ],
+  "CaS": [
+   12,
+   6,
+   "A",
+   "A"
+  ],
+  "Ga2O3": [
+   62,
+   61,
+   "B",
+   "B"
+  ],
+  "GaCl3": [
+   59,
+   57,
+   "B",
+   "B"
+  ],
+  "GeO2": [
+   41,
+   40,
+   "B",
+   "B"
+  ],
+  "GeS2": [
+   42,
+   41,
+   "B",
+   "B"
+  ],
+  "HfCl4": [
+   65,
+   63,
+   "B",
+   "B"
+  ],
+  "HfO2": [
+   54,
+   30,
+   "B",
+   "B"
+  ],
+  "In2O3": [
+   64,
+   62,
+   "B",
+   "B"
+  ],
+  "LaCl3": [
+   26,
+   33,
+   "B",
+   "B"
+  ],
+  "LaF3": [
+   35,
+   36,
+   "B",
+   "B"
+  ],
+  "Li3N": [
+   48,
+   null,
+   "B",
+   "?"
+  ],
+  "LiBr": [
+   5,
+   4,
+   "A",
+   "A"
+  ],
+  "LiF": [
+   7,
+   12,
+   "A",
+   "A"
+  ],
+  "LiI": [
+   11,
+   16,
+   "A",
+   "A"
+  ],
+  "Mg3N2": [
+   44,
+   64,
+   "B",
+   "B"
+  ],
+  "MgBr2": [
+   25,
+   24,
+   "B",
+   "B"
+  ],
+  "MgCl2": [
+   30,
+   25,
+   "B",
+   "B"
+  ],
+  "MgF2": [
+   31,
+   29,
+   "B",
+   "B"
+  ],
+  "MgI2": [
+   43,
+   42,
+   "B",
+   "B"
+  ],
+  "MgO": [
+   29,
+   5,
+   "B",
+   "A"
+  ],
+  "MgS": [
+   30,
+   25,
+   "B",
+   "B"
+  ],
+  "Na2O": [
+   4,
+   11,
+   "A",
+   "A"
+  ],
+  "Na2S": [
+   6,
+   12,
+   "A",
+   "A"
+  ],
+  "NaI": [
+   15,
+   17,
+   "A",
+   "A"
+  ],
+  "Nb2O5": [
+   27,
+   26,
+   "B",
+   "B"
+  ],
+  "NbCl5": [
+   22,
+   48,
+   "B",
+   "B"
+  ],
+  "Sc2O3": [
+   34,
+   28,
+   "B",
+   "B"
+  ],
+  "ScCl3": [
+   39,
+   38,
+   "B",
+   "B"
+  ],
+  "ScF3": [
+   40,
+   39,
+   "B",
+   "B"
+  ],
+  "SiO2": [
+   10,
+   14,
+   "A",
+   "A"
+  ],
+  "SiS2": [
+   17,
+   15,
+   "A",
+   "A"
+  ],
+  "Sm2O3": [
+   33,
+   31,
+   "B",
+   "B"
+  ],
+  "SnO2": [
+   49,
+   50,
+   "B",
+   "B"
+  ],
+  "SnS2": [
+   47,
+   46,
+   "B",
+   "B"
+  ],
+  "SrCl2": [
+   2,
+   6,
+   "A",
+   "A"
+  ],
+  "SrO": [
+   2,
+   1,
+   "A",
+   "A"
+  ],
+  "TaCl5": [
+   22,
+   47,
+   "B",
+   "B"
+  ],
+  "TiCl4": [
+   45,
+   44,
+   "B",
+   "B"
+  ],
+  "TiF4": [
+   28,
+   27,
+   "B",
+   "B"
+  ],
+  "TiO2": [
+   46,
+   43,
+   "B",
+   "B"
+  ],
+  "YCl3": [
+   37,
+   33,
+   "B",
+   "B"
+  ],
+  "YF3": [
+   38,
+   35,
+   "B",
+   "B"
+  ],
+  "ZnO": [
+   55,
+   52,
+   "B",
+   "B"
+  ],
+  "ZrBr4": [
+   18,
+   20,
+   "B",
+   "B"
+  ],
+  "ZrCl4": [
+   53,
+   60,
+   "B",
+   "B"
+  ],
+  "ZrF4": [
+   24,
+   23,
+   "B",
+   "B"
+  ],
+  "ZrO2": [
+   20,
+   22,
+   "B",
+   "B"
+  ]
+ }
+}

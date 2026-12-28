@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""test_v3_cascade_neutral.py — `/cascade` 재계산 패널 (산소의 몫과 금속의 몫 · 2026-12-28).
+
+결속: 숫자와 문장은 `data.cascade_neutral()` 하나에서만 온다 — 결정 active · 원자료 판독의 지문 = 결과 기록 ·
+기록의 다섯 판정 = 판독. 하나라도 어긋나면 사유만 (표 · 그림 · 숫자 0 개).
+
+⛔ 이 시험이 **못 하는 것**
+  · 판정이 옳은지 보지 않는다 (판독기와 결과 기록의 selftest 몫) — 화면이 기록과 같은가만 본다.
+  · 브라우저를 안 띄운다 — 그림의 모양은 2026-12-28 에 세 화면 (데스크톱 · 폰 · 어두운 테마) 으로 봤다.
+
+    pytest webapp/tests/test_v3_cascade_neutral.py -q
+"""
+import html as H
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "webapp"))
+
+import app as A       # noqa: E402
+import data as D      # noqa: E402
+
+REC = json.loads(D.CASCADE_NEUTRAL_RESULT.read_text(encoding="utf-8"))
+READ = json.loads((ROOT / REC["원자료"]["폴더"] / "reading.json").read_text(encoding="utf-8"))
+SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def _section(page: str) -> str:
+    i, j = page.find('id="neutral"'), page.find('id="bundle2"')
+    assert 0 <= i < j, "재계산 패널이 묶음 2 앞에 없다"
+    return page[i:j]
+
+
+def _flat(s: str) -> str:
+    return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", s)))
+
+
+@pytest.fixture(scope="module")
+def client():
+    A.app.config["TESTING"] = True
+    return A.app.test_client()
+
+
+@pytest.fixture(scope="module")
+def sec(client):
+    return _section(client.get("/cascade").get_data(as_text=True))
+
+
+def _fake(tmp_path, monkeypatch, rec=None, reading=None):
+    """결과 기록과 원자료를 딴 폴더에 두고 거기서 읽게 한다 (진짜 기록은 건드리지 않는다)."""
+    raw = tmp_path / REC["원자료"]["폴더"]
+    raw.mkdir(parents=True)
+    (raw / "reading.json").write_bytes(reading if reading is not None else (ROOT / REC["원자료"]["폴더"] / "reading.json").read_bytes())
+    p = tmp_path / "result.json"
+    p.write_text(json.dumps(rec if rec is not None else REC, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    monkeypatch.setattr(D, "CASCADE_NEUTRAL_RESULT", p)
+
+
+def _no_numbers(client, word):
+    n = D.cascade_neutral()
+    assert n["ok"] is False and word in n["why"] and set(n) == {"ok", "why"}, n
+    s = _section(client.get("/cascade").get_data(as_text=True))
+    assert 'id="nq-gate"' in s and word in _flat(s) and "<svg" not in s and "29/29" not in s and 'id="nq-table"' not in s
+
+
+def test_answers_are_the_record_word_for_word(sec):
+    """양성: 다섯 문장과 센 수가 결과 기록 · 원자료 판독과 같다."""
+    text = _flat(sec)
+    for (k, v), q in zip(REC["1_판정"].items(), ("V1_oxygen", "V2_site", "V3_voltage", "V4_functional", "V5_additive")):
+        assert v["문장"] == READ[q]["verdict"] and v["문장"] in text and f">{READ[q]['count']}<" in sec, k
+    assert "자리는 조성으로 센 것이라 금속이 실제로 어디에 들어가는지는 모른다" in text
+    assert "센 수는 서로 독립된 확인이 아니다" in text and "도핑된 결정을 만들어 본 DFT 가 아니다" in text
+
+
+def test_table_and_figure_carry_the_reading(sec):
+    """표의 숫자와 그림의 점 자리가 원자료와 같다 (그림은 화면 폭에 맞춘 좌표를 되돌려 견준다)."""
+    rows = {m[0]: re.findall(r"<td>(.*?)</td>", m[1]) for m in re.findall(r'<tr data-nq="([^"]+)">(.*?)</tr>', sec, re.S)}
+    assert len(rows) == len(READ["pairs"]) == 36
+    num = lambda s: float(s.replace("−", "-"))
+    for r in READ["pairs"]:
+        c = rows[r["species"].translate(SUB)]
+        assert c[0].endswith("*") is bool(r["seen"]) and c[1] == r["site"]
+        assert [num(x) for x in c[2:6]] == pytest.approx([r["half"]["oxygen"], r["half"]["metal"], r["li"]["oxygen"], r["li"]["metal"]], abs=0.051)
+    svgs = re.findall(r"<svg.*?</svg>", sec, re.S)
+    assert len(svgs) == 2
+    for svg, key in zip(svgs, ("half", "li")):
+        t = [(float(x), num(v)) for x, v in re.findall(r'<text class="t" x="([\d.]+)" y="[\d.]+" text-anchor="middle">([+−]?\d+)</text>', svg)]
+        k = (t[-1][1] - t[0][1]) / (t[-1][0] - t[0][0])
+        dots = dict(zip(re.findall(r"<title>(\S+): oxygen", svg), re.findall(r'<circle class="o" cx="([\d.]+)"', svg)))
+        sq = dict(zip(re.findall(r"<title>(\S+): oxygen", svg), re.findall(r'<rect class="m" x="([\d.]+)"', svg)))
+        assert len(dots) == len(sq) == 36
+        for r in READ["pairs"]:
+            n = r["species"].translate(SUB)
+            assert t[0][1] + (float(dots[n]) - t[0][0]) * k == pytest.approx(r[key]["oxygen"], abs=0.5), (key, n)
+            assert t[0][1] + (float(sq[n]) + 4 - t[0][0]) * k == pytest.approx(r[key]["metal"], abs=0.5), (key, n)
+
+
+def test_numbers_beside_the_answers_come_from_the_reading(sec):
+    """답 곁의 숫자를 원자료에서 다시 내어 견준다 (산소 하나당 · 전압 · 산소만 넣었을 때와의 비 · 산소가 남는 금속 · 자료 없는 산화물)."""
+    text, judged = _flat(sec), [r for r in READ["pairs"] if not r["seen"]]
+    rng = lambda v, nd: f"{min(v):.{nd}f}–{max(v):.{nd}f}"
+    for key, name in (("half", "양극 쪽"), ("li", "Li 금속 쪽")):
+        assert f"{name} {rng([r[key]['oxygen'] / r['k'] for r in judged], 1)}" in text, name
+        assert f"{name} {rng([r[key]['oxygen'] / r[key]['oxygen_alone'] for r in judged], 2)}" in text, name
+        assert f"{READ['V2_site']['explained'][key]['site'] * 100:.0f} % ({name})" in text, name
+    assert f"산소 하나당 {rng([v[0] / r['k'] for r in judged for v in r['volt'].values() if v], 1)} meV/atom" in text
+    stay = [r["species"].translate(SUB) for r in READ["pairs"] if "Li3PO4" not in r["oxygen_in"]]
+    assert f"36 가지 가운데 {36 - len(stay)} 가지가 Li₃PO₄ 로 가고, {' · '.join(sorted(stay))} 에서는" in text
+    none = [r["species"].translate(SUB) for r in judged if r["half"]["oxygen_r2scan"] is None or r["li"]["oxygen_r2scan"] is None]
+    assert none and f"{' · '.join(sorted(none))} 는 자료가 없어 못 봤다" in text
+
+
+def test_no_absolute_reaction_energy_on_the_page(sec):
+    """⛔ 반응 에너지의 절대값은 싣지 않는다 — 호스트의 값 (음수 · eV/atom) 이 글에 없다."""
+    host = [v for k, v in _walk(READ) if k.endswith("host") and isinstance(v, (int, float))]
+    text = _flat(sec)
+    assert "eV/atom" not in text.replace("meV/atom", "")
+    for v in host:
+        assert f"{abs(v):.3f}" not in text and f"{abs(v) * 1000:.1f}" not in text, v
+
+
+def _walk(o, k=""):
+    if isinstance(o, dict):
+        for a, b in o.items():
+            yield from _walk(b, f"{k}/{a}")
+    elif isinstance(o, list):
+        for b in o:
+            yield from _walk(b, k)
+    else:
+        yield k, o
+
+
+def test_what_we_do_not_say_is_shown(sec):
+    """말하지 않는 것 · 한계가 기록 그대로 실린다."""
+    text = _flat(sec)
+    for k in ("5_⛔_말하지_않는_것", "7_한계"):
+        assert REC[k] and all(re.sub(r"\s+", " ", s) in text for s in REC[k]), k
+
+
+def test_ranking_note_says_why_it_moved(sec):
+    """순위가 바뀐 까닭 둘 (빠진 축 · 고친 조성) 을 나눠 적는다."""
+    text = _flat(sec)
+    assert "SiO₂ 가 나가고 MgO 가 들어온다" in text and "추천이 아니다" in text and "축 다섯을 그대로 두고 조성만 고치면" in text
+
+
+def test_changed_raw_gives_no_numbers(client, tmp_path, monkeypatch):
+    """⛔음성: 원자료 판독이 한 글자라도 다르면 숫자 0 개."""
+    raw = (ROOT / REC["원자료"]["폴더"] / "reading.json").read_bytes()
+    _fake(tmp_path, monkeypatch, reading=raw + b"\n")
+    _no_numbers(client, "지문이 결과 기록과 다르다")
+
+
+def test_changed_verdict_gives_no_numbers(client, tmp_path, monkeypatch):
+    """⛔음성: 기록의 문장이나 센 수가 판독과 다르면 숫자 0 개."""
+    for field, bad in (("수", "30/29"), ("문장", "산소는 언제나 좋다")):
+        rec = json.loads(json.dumps(REC, ensure_ascii=False))
+        rec["1_판정"]["V1_산소"][field] = bad
+        d = tmp_path / field
+        _fake(d, monkeypatch, rec=rec)
+        _no_numbers(client, "판정이 원자료 판독과 다르다")
+
+
+def test_unapproved_card_gives_no_numbers(client, monkeypatch):
+    """⛔음성: 카드의 결정이 active 가 아니면 숫자 0 개."""
+    import canonical as C
+    d = {**C.decisions()}
+    d[D.CASCADE_NEUTRAL_DECISION] = {**d[D.CASCADE_NEUTRAL_DECISION], "status": "proposed", "decision_state": "proposed"}
+    monkeypatch.setattr(C, "decisions", lambda *a, **k: d)
+    _no_numbers(client, "active 가 아니다")
+
+
+def test_missing_record_or_raw_gives_no_numbers(client, tmp_path, monkeypatch):
+    """⛔음성: 결과 기록이나 원자료가 없으면 숫자 0 개."""
+    _fake(tmp_path / "a", monkeypatch)
+    shutil.rmtree(tmp_path / "a" / REC["원자료"]["폴더"])
+    _no_numbers(client, "못 읽었다")
+    monkeypatch.setattr(D, "CASCADE_NEUTRAL_RESULT", tmp_path / "none.json")
+    _no_numbers(client, "못 읽었다")
+
+
+def test_bundle2_note_points_here(client, monkeypatch):
+    """묶음 2 의 전하 안내가 재계산으로 잇는다. 재계산을 못 싣는 때에는 있다고 하지 않는다."""
+    p = client.get("/cascade").get_data(as_text=True)
+    assert 'href="#neutral"' in p[p.find('id="b2-charge"'):][:4000]
+    monkeypatch.setattr(D, "cascade_neutral", lambda: {"ok": False, "why": "시험"})
+    p = client.get("/cascade").get_data(as_text=True)
+    assert 'href="#neutral"' not in p

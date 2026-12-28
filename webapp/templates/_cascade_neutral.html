@@ -1,0 +1,83 @@
+{# ══ 전하를 맞춘 재계산 — 산소의 몫과 금속의 몫 (2026-12-28 · 사용자 승인 · 카드 규칙 그대로 읽음) ══════════
+   숫자와 문장은 data.cascade_neutral() 하나에서만 온다 — 결정 active · 원자료 판독의 지문 = 결과 기록 · 판정이 서로 같을 때만.
+   하나라도 어긋나면 사유만 (표 · 그림 · 숫자 0 개).
+   ⛔ 반응 에너지의 절대값은 싣지 않는다 — 호스트나 짝과의 차이만. '자리' 는 조성으로 센 것이라고 늘 적는다.
+   그림은 서버가 그린 SVG 다 (Plotly 를 못 받아도 보인다 · 글자는 영어 · 색은 테마를 따라간다). #}
+{% macro sg(v) %}{{ '%+.1f'|format(v)|replace('-', '−') }}{% endmacro %}
+<style>
+  .nq{word-break:keep-all;overflow-wrap:anywhere}
+  .nq p{font-size:.92rem;line-height:1.7;margin:6px 0;max-width:76ch}
+  table.nqt{border-collapse:collapse;width:100%;font-size:.86rem;margin:8px 0}
+  table.nqt th,table.nqt td{border-bottom:1px solid var(--border);padding:7px 10px 7px 0;text-align:left;vertical-align:top;line-height:1.55}
+  table.nqt th{color:var(--dim);font-weight:600;font-size:.8rem}
+  table.nqt td.c{white-space:nowrap;font-weight:700}
+  table.nqn td,table.nqn th{text-align:right;white-space:nowrap;padding:4px 10px}
+  table.nqn td:first-child,table.nqn th:first-child,table.nqn td:last-child,table.nqn th:last-child{text-align:left}
+  .nq-figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:10px 0 2px}
+  .nq-figs figure{margin:0;flex:1 1 320px;max-width:460px}
+  .nq-figs svg{width:100%;height:auto;display:block}
+  .nq-figs text{fill:var(--text);font:11.5px var(--font)}
+  .nq-figs .g{fill:var(--dim);font-style:italic}
+  .nq-figs .t{fill:var(--dim);font-size:11px}
+  .nq-figs .o{fill:var(--red);stroke:var(--card);stroke-width:1.2}
+  .nq-figs .m{fill:var(--accent);stroke:var(--card);stroke-width:1.2}
+  .nq-key{font-size:.84rem;color:var(--text2);margin:2px 0 8px;line-height:1.6}
+  .nq summary{cursor:pointer;font-weight:700;font-size:.88rem;padding:7px 0}
+  .nq-key b.ko{color:var(--red)} .nq-key b.km{color:var(--accent)}
+  @media(max-width:640px){table.nqt.ans,table.nqt.ans tbody,table.nqt.ans tr,table.nqt.ans td{display:block;width:auto} table.nqt.ans thead{display:none}
+    table.nqt.ans tr{border-bottom:1px solid var(--border);padding:8px 0} table.nqt.ans td{border:0;padding:1px 0}}
+</style>
+<div class="card nq" id="neutral">
+  <h3 style="margin-top:0">전하를 맞춘 재계산 — 산소의 몫과 금속의 몫</h3>
+  {% if not nq or not nq.ok %}
+  <div class="callout cal-danger" style="font-size:.86rem" id="nq-gate"><b>⛔ 이 칸은 숫자를 싣지 않는다</b> — {{ nq.why if nq else 'cascade_neutral() 결과가 없다' }}</div>
+  {% else %}
+  <p><b>{{ nq.title }}.</b> 조성 {{ nq.changed }} 개를 전하가 맞게 고치고, 산화물 {{ nq.n }} 가지마다 산소를 뺀 조성을 함께 셈해서 두 몫을 나눴다 ({{ nq.date }}).
+    Materials Project 의 평형 상으로 셈한 값이다. 도핑된 결정을 만들어 본 DFT 가 아니다.</p>
+  <table class="nqt ans"><thead><tr><th>물음</th><th>답</th><th>센 수</th><th>곁에 적는 것</th></tr></thead><tbody>
+  {% for a in nq.answers %}<tr><td>{{ a.ask }}</td><td><b>{{ a.say }}</b></td><td class="c">{{ a.count }}</td><td>{{ a.beside }}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="nq-key">센 수는 서로 독립된 확인이 아니다. 산화물들이 산소가 가는 상을 함께 쓰기 때문이다. 문장을 받쳐 주는 것은 상의 에너지를 흔들어도 부호가 그대로라는 점과 산소가 가는 상이다.</p>
+
+  <div class="nq-figs">
+  {% for p in nq.panels %}
+    {% set n = p.rows|length %}{% set y1 = n * 17 + 74 %}{% set H = y1 + 40 %}
+    <figure><svg viewBox="0 0 380 {{ H }}" role="img" aria-label="{{ p.title }}: oxygen and metal shares for {{ n }} oxides">
+      <text x="64" y="11" style="font-weight:600">{{ p.title }}</text>
+      {% for t in p.ticks %}{% set x = 64 + (t - p.lo) / (p.hi - p.lo) * 296 %}
+      <line x1="{{ '%.1f'|format(x) }}" x2="{{ '%.1f'|format(x) }}" y1="18" y2="{{ y1 }}" stroke="{{ 'var(--text2)' if t == 0 else 'var(--border)' }}" stroke-width="1"/>
+      <text class="t" x="{{ '%.1f'|format(x) }}" y="{{ y1 + 14 }}" text-anchor="middle">{{ ('%+d'|format(t) if t else '0')|replace('-', '−') }}</text>{% endfor %}
+      <text class="t" x="212" y="{{ y1 + 31 }}" text-anchor="middle">meV/atom · more reaction ← 0 → less reaction</text>
+      {% set z = namespace(y=18, site=None) %}
+      {% for r in p.rows %}
+        {% if r.site != z.site %}{% set z.y = z.y + (20 if z.site else 3) %}<rect x="64" y="{{ z.y }}" width="172" height="14" fill="var(--card)"/><text class="g" x="66" y="{{ z.y + 11 }}">metal counted on the {{ r.site }} site</text>{% set z.site = r.site %}{% set z.y = z.y + 14 %}{% endif %}
+        {% set cy = z.y + 8.5 %}{% set xo = 64 + (r.o - p.lo) / (p.hi - p.lo) * 296 %}{% set xm = 64 + (r.m - p.lo) / (p.hi - p.lo) * 296 %}{% set d = 2.4 if (xo - xm)|abs < 9 else 0 %}
+        <g><title>{{ r.name }}: oxygen {{ sg(r.o) }}, metal {{ sg(r.m) }} meV/atom</title><rect x="0" y="{{ z.y }}" width="380" height="17" fill="transparent"/>
+          <text x="58" y="{{ cy + 4 }}" text-anchor="end">{{ r.name }}{{ '*' if r.seen }}</text>
+          <line x1="{{ '%.1f'|format([xo, xm]|min) }}" x2="{{ '%.1f'|format([xo, xm]|max) }}" y1="{{ cy }}" y2="{{ cy }}" stroke="var(--border)" stroke-width="1.5"/>
+          <rect class="m" x="{{ '%.1f'|format(xm - 4) }}" y="{{ '%.1f'|format(cy - 4 + d) }}" width="8" height="8"/><circle class="o" cx="{{ '%.1f'|format(xo) }}" cy="{{ '%.1f'|format(cy - d) }}" r="4.6"/></g>
+        {% set z.y = z.y + 17 %}
+      {% endfor %}
+    </svg></figure>
+  {% endfor %}
+  </div>
+  <p class="nq-key"><b class="ko">● 산소의 몫</b> = 산화물 − 같은 금속을 산소 없이 넣은 조성. <b class="km">■ 금속의 몫</b> = 산소 없이 넣은 금속 − 호스트. 오른쪽일수록 덜 반응한다.
+    자리는 호스트의 어느 원자를 줄이는지로 센 것이다. * 는 계산 전에 이미 알던 {{ nq.n_seen }} 가지라 판정에서 뺐다.</p>
+
+  <details><summary>숫자 표 (산화물 {{ nq.n }} 가지)</summary>
+  <div class="tbl-scroll"><table class="nqt nqn" id="nq-table"><thead><tr><th>산화물</th><th>자리</th><th>양극 쪽 산소</th><th>양극 쪽 금속</th><th>Li 쪽 산소</th><th>Li 쪽 금속</th><th>전해질 안에서 산소가 가는 상</th></tr></thead><tbody>
+  {% for r in nq.table %}<tr data-nq="{{ r.name }}"><td>{{ r.name }}{{ '*' if r.seen }}</td><td>{{ r.site }}</td><td>{{ sg(r.half.oxygen) }}</td><td>{{ sg(r.half.metal) }}</td><td>{{ sg(r.li.oxygen) }}</td><td>{{ sg(r.li.metal) }}</td><td>{{ r.o_in }}</td></tr>{% endfor %}
+  </tbody></table></div><p class="nq-key">단위는 meV/atom 이다.</p></details>
+
+  <details><summary>순위는 무엇이 바뀌었나 (기록)</summary>
+  <p>11 월 규칙 그대로 다시 내면 상위는 {{ nq.rank.new|join(' · ') }} 이다. 들어온 것은 {{ nq.rank.came }}, 나간 것은 {{ nq.rank.went }} 이다.
+    {{ nq.rank.why }}. 축 다섯을 그대로 두고 조성만 고치면 상위 10 에서 하나만 바뀐다 ({{ nq.rank.fix_went }} 가 나가고 {{ nq.rank.fix_came }} 가 들어온다).</p>
+  <p>Li 금속 쪽에서 호스트보다 나은지 못한지가 뒤집힌 설계는 {{ nq.flip|length }} 개다: {{ nq.flip|join(' · ') }}. 이 목록은 DFT 로 확인할 후보이지 추천이 아니다.</p></details>
+
+  <details><summary>말하지 않는 것 · 한계 · 출처</summary>
+  <p><b>말하지 않는 것</b></p><ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for s in nq.forbidden %}<li>{{ s }}</li>{% endfor %}</ul>
+  <p><b>한계</b></p><ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for s in nq.limits %}<li>{{ s }}</li>{% endfor %}</ul>
+  <p class="nq-key">기록 <span class="mono">{{ nq.record }}</span> · 결정 <span class="mono">{{ nq.decision }}</span>{% for k, v in nq.tables.items() if v is string and v.endswith('.csv') %} · {{ k }} <span class="mono">{{ v }}</span>{% endfor %}</p></details>
+  {% endif %}
+</div>
+
