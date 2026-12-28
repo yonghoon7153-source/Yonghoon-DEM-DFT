@@ -388,7 +388,7 @@
 
 ## 13. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄 · litdb 에 카드 없음 확인)
 
-- [44] J. Hartel, L. Ketter, E. Schlautmann, et al., "On the Role of Reaction Current Distribution to Attain Competitive Solid-State Batteries," *Angewandte Chemie International Edition* 65, no. 20 (2026): e2890151. — δ 식을 황화물 복합양극에 옮긴 원전 · 우리 σ_ion,eff 를 두께 한계로 옮길 때 기준 (DOI 접두어 문제 §10)
+- [44] J. Hartel, L. Ketter, E. Schlautmann, et al., "On the Role of Reaction Current Distribution to Attain Competitive Solid-State Batteries," *Angewandte Chemie International Edition* 65, no. 20 (2026): e2890151. — δ 식을 황화물 복합양극에 옮긴 논문 (Yun SI Note 1 의 말 · 원전은 아님: Hartel 원문 p.2 는 Bradbury 2023 · Bernges 2025 를 앞선 예로 듦) (12-28 고침) · 카드 있음 `hartel2026_reaction_current_distribution_high_loading_ncm83_argyrodite_operando_hexrd` · 우리 σ_ion,eff 를 두께 한계로 옮길 때 기준 (DOI 접두어 문제 §10)
 - [33] H.-S. Kim, J. Y. Jung, K. Kim, et al., "Functionalized Electrode Additive for Simultaneously Reinforcing Chemo-Mechanical Properties of Millimeter-Thick Dry-Electrode for High-Energy all-Solid-State Batteries," *Advanced Energy Materials* 14 (2024): 2303965. — 57.7 mg cm⁻² 빈틈 없는 건식 후막 · 압력 균일 서술 (DEM 압밀 · 건식 공정 축)
 - [58] M. S. R. Limon, C. W. Duffee, and Z. Ahmad, "Constriction and Contact Impedance of Ceramic Solid Electrolytes," *ACS Energy Letters* 10, no. 4 (2025): 1999–2006. — 협착 · 접촉 임피던스 (우리 Holm 간선 접촉망과 직접 닿음)
 - [47] M. Otoyama, T. Yamaoka, H. Ito, et al., "Visualizing Local Electrical Properties of Composite Electrodes in Sulfide All-Solid-State Batteries by Scanning Probe Microscopy," *Journal of Physical Chemistry C* 125, no. 5 (2021): 2841–2849. — KPFM 으로 복합전극 국소 상태 읽기 (ΔΦ 해석의 근거)

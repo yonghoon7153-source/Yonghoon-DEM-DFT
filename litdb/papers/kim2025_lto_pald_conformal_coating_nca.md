@@ -365,7 +365,7 @@ LTO 는 `[Claus24Gar]` 의 `D_Li ≳ 1×10⁻¹² cm²/s @100 nm` 문턱을 **1.
 **⛔ 쓰면 안 되는 문장**
 1. *"ALD gives Å-level thickness control, as demonstrated here"* — **이 논문은 성장률을 보고하지 않았다.** 두께 제어는 슈퍼사이클 수 1/3/5 라는 **3점 이산 조절**이 전부다.
 2. *"LTO reversibly accommodates Li and acts as a Li buffer"* — `Fig. S10` 이 **반증**한다(Ti⁴⁺ 불변). §11-4.
-3. *"LTO is stable to 4.25 V"* — 계산 ESW(`zhu2015`)는 **3.71 V** 다. 근거 논문이 갈린다.
+3. *"LTO is stable to 4.25 V"* — 계산 ESW(`zhu2015`)는 **3.71 V** 다. 근거로 든 [52] 의 원전도 3.71 V 다 (12-28 고침).
 4. *"Thicker coating suppresses resistance growth"* — **배율로는 5LTO 가 최악**(5.93×)이다. 절대값 한정어 필수.
 5. *"LTO blocks oxygen release"* — **O₂ 를 잰 적이 없다**(`Fig. 8` 화살표는 추론).
 
@@ -854,8 +854,8 @@ several particles to assess the uniformity of the coating layer (`Fig. S5a-f`)."
 2. ⭐⭐ **[60] Bong et al., *J. Power Sources* 577, 233259 (2023)** — 우리 inbox 에 **이미 있다**
    (`130. JPowerSources_2023_Bong_LiNbO3_thickness_uniformity_NCM523_sulfide_ASSB_MAIN.pdf`).
    *"두께·균일도"* 를 정면으로 다룬 습식/건식 짝 ⇒ **5각형 완성에 필요.** ✅ **2026-09-22 digest 완료** (`papers/bong2023_linbo3_thickness_uniformity_ncm523.md`).
-3. ⭐ **[52] Banerjee et al., *ACS AMI* 11, 43138 (2019)** — *"1.75–4.25 V 에서 LTO 안정"* 의 **원 출처**.
-   `zhu2015` 의 3.71 V 와 어떻게 갈리는지 확인해야 §11-2 판정이 닫힌다.
+3. ⭐ **[52] Banerjee et al., *ACS AMI* 11, 43138 (2019)** — 이 논문이 *"1.75–4.25 V 에서 LTO 안정"* 의 근거로 들었으나 원전 Fig. 8 은 **1.75–3.71 V** 이고 4.25 V 는 원문에 없다 · 카드 있음 `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd` (12-28 고침).
+   원전도 `zhu2015` 와 같은 3.71 V 라 §11-2 판정이 닫혔다 (4.25 V 의 출처는 못 찾음).
 4. **[54] Huang et al., *Natl. Sci. Rev.* 6, 239 (2018)** — *"비정질 LTO 가 더 높은 σ"* 의 근거.
    **압력 유도 비정질화** 연구라 ALD 박막에 이식 가능한지 확인 필요 (§13-2 가정 ③).
 5. **원 데이터 요청** — *"Data will be made available on request"*. 특히

@@ -558,7 +558,7 @@
 |---|---|---|---|
 | 13 | C.C. Hammerquist, J.A. Nairn, Modeling nanoindentation using the material point method, J. Mater. Res. 33 (2018) 1369–1381. | ★ DF 의 d(x) 맞춤식과 얇은 층 문제의 출처 — 이 논문에는 식이 없다 | 카드 없음 |
 | 10 | C.C. Hammerquist, J.A. Nairn, A new method for material point method particle updates that reduces noise and enhances stability, Comput. Methods Appl. Mech. Engrg. 318 (2017) 724–738. | XPIC(m) 의 원전 | 카드 없음 · 새 후보 표 105번 |
-| 8 | J.A. Nairn, Modeling of imperfect interfaces in the material point method using multimaterial methods, Comput. Model. Eng. Sci. 92 (3) (2013) 271–299. | 0.8 칸 고정 보정 · 묶기의 출처 | 카드 없음 · 받을 목록 47번 |
+| 8 | J.A. Nairn, Modeling of imperfect interfaces in the material point method using multimaterial methods, Comput. Model. Eng. Sci. 92 (3) (2013) 271–299. | 0.8 칸 고정 보정 · 묶기의 출처 (0.8 이라는 수는 ref 7 = Lemiale 2010 에서 옴 · Nairn 2013 받은 조판본 p.3) | 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
 | 7 | V. Lemiale, A. Hurmane, J.A. Nairn, Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners, Comput. Model. Eng. Sci. 70 (1) (2010) 41–66. | 0.8 의 다른 출처 · 큰 소성 + 모서리 | 카드 없음 · 받을 목록 46번 |
 | 19 | J. Ma, D. Wang, M.F. Randolph, A new contact algorithm in the material point method for geotechnical simulations, Int. J. Numer. Anal. Methods Geomech. 38 (11) (2014) 1197–1210. | 노드에서의 거리로 거는 벌칙 접촉 (강체 상대) — A′-0 의 다른 꼴 | 카드 없음 |
 

@@ -48,7 +48,7 @@
 | ★ 비대칭 PSD TPB 감소 (σ'_ed=0.4, σ'_el=0) | **21 % 낮음** | 〃 | **stated** | Fig 4 |
 | **★ 평균 배위수 (전체 입자)** ★ | **Z̄ = 6** | random-packing 가정 | stated (널리 채택) | Eq 2 (refs 21,22,33,34) |
 | **★ percolation 임계 (mono-binary, 위 식)** | Z_{k,k} ≈ **1.764** (한 종끼리 접촉 1.764 → percolate) | 식 P_{el₁}=[1−((3.764−Z_{el₁,el₁})/2)^2.5]^0.4 | stated | (mono-binary, ref 22) |
-| **★ percolation 임계 정수 (3.764)** | **3.764** (= 2×1.882 계열 상수) | Eq 7 분자 상수 | stated | Eq 7 |
+| **★ 모두 이어지는 접촉 수 (3.764)** | **3.764** (P = 1 이 되는 Z · 이어지기 시작하는 값은 1.764 [카드 산술]) (12-28 고침) | Eq 7 분자 상수 | stated | Eq 7 |
 | **★ percolation 부피임계 범위 (σ'=0)** | **ψ_ed ∈ [0.30, 0.70]** (단분산) | 양 상 percolate | stated 본문 | Fig 4 |
 | **★ percolation 부피임계 범위 (σ'=0.4)** | **ψ_ed ∈ [0.20, 0.80]** (넓어짐) | 넓은 PSD | **stated** | Fig 4 |
 | ψ^t_ed (σ'=0.4 비대칭 r̄_el/r̄_ed=0.5 예) | 0.46–0.82 (r̄비별 4종, 본문) | Fig 5 | stated | Fig 5 |
@@ -119,7 +119,7 @@
 - **Eq 6 — 단위부피당 입자수:** `n^V_{edₖ} = (1−φ_g)·ψ_{edₖ} / (4π r³_{edₖ}/3)` (φ_g = porosity).
 - **Eq 7 — 다중-크기 percolation 확률(핵심):**
   `P_{elₖ} = [ 1 − ((3.764 − Σ_{ℓ=1}^{n} Z_{elₖ,elₗ}) / 2)^2.5 ]^0.4`
-  — **mono-binary 식 `P_{el₁}=[1−((3.764−Z_{el₁,el₁})/2)^2.5]^0.4`(Costamagna ref22)의 *n-크기 일반화*.** 여기서 분모의 **Z_{elₖ}=Σ_ℓ Z_{elₖ,elₗ}** = elₖ-입자가 *같은 상의 모든 크기* el-입자와 갖는 평균 접촉수. **상수 3.764** = percolation 임계 상수(같은 종끼리 ~1.882 접촉 × 2). ⇒ **Z_{elₖ} 가 임계 미만이면 P→0**(percolate 안 함), 넘으면 P→1. **Kenney ref[20] 수치 결과로 *검증***(Eq 7 validated).
+  — **mono-binary 식 `P_{el₁}=[1−((3.764−Z_{el₁,el₁})/2)^2.5]^0.4`(Costamagna ref22)의 *n-크기 일반화*.** 여기서 분모의 **Z_{elₖ}=Σ_ℓ Z_{elₖ,elₗ}** = elₖ-입자가 *같은 상의 모든 크기* el-입자와 갖는 평균 접촉수. **상수 3.764** = 모두 이어지는 (P = 1) 접촉 수. ⇒ **Z_{elₖ} = 1.764 에서 P = 0**(그 아래는 percolate 안 함), 3.764 에서 P = 1 (12-28 고침). **Kenney ref[20] 수치 결과로 *검증***(Eq 7 validated).
 - **Eq 8 — dense electrolyte 표면당 TPB:** `λ^S_TPB,per = Σ_k (2π r_{edₖ} sinθ)·n^S_{edₖ}·P_{edₖ}`; n^S_{edₖ}=(1−φ_g)ψ_{edₖ}·2π r²_{edₖ}/3 — *전극/dense-electrolyte 계면*의 TPB(전기화학반응은 *복합전극 내부 + 계면* 양쪽).
 - **Eq 9 — effective intra-particle σ:** `σ̃^tra,eff_el = σ^tra,eff_el / [σ^tra,0_el·(1−φ_g)^µ] = [ξ_el]^µ` (Eq 18 무차원형), ξ_el = percolated el-입자의 effective 상대밀도, **µ = Bruggeman 인자**(tortuous 전도경로). σ^tra,0 = intrinsic. ⇒ *입자 내부* 전도(전자·이온 동형).
 - **Eq 10 — effective inter-particle 이온 σ(핵심):**
@@ -227,10 +227,10 @@
 
 우리 파이프라인은 *그것을 측정·정밀화*한다:
 - **배위수:** Chen Eq 2 는 ⟨z⟩ 를 *PSD 로부터 해석적으로 예측*(Z̄=6 가정 위). 우리 DEM 은 압밀 후 **실제 접촉을 카운트**해 ⟨z⟩ 를 *측정* → Chen 식은 우리 측정값의 **literature 해석적 cross-check / analytic prior**. (우리 측정 ⟨z⟩ 가 Chen Eq 2 예측과 같은 부호·범위면 frame[4] 교차검증.)
-- **percolation:** Chen Eq 7 은 percolation *확률*을 Z 의 닫힌식으로 추정(임계 상수 3.764). 우리는 **실제 spanning cluster** 를 검사(f_perc_x/y/z)·f_p³ isotropy. ⇒ Chen 임계 = 우리 φc·percolation 의 *해석적 근사*.
+- **percolation:** Chen Eq 7 은 percolation *확률*을 Z 의 닫힌식으로 추정(시작 1.764 · 완결 3.764 · 12-28 고침). 우리는 **실제 spanning cluster** 를 검사(f_perc_x/y/z)·f_p³ isotropy. ⇒ Chen 임계 = 우리 φc·percolation 의 *해석적 근사*.
 - **σ:** ★ **여기서 Chen 은 Bielefeld 와 다르다 — σ 를 *닫힌식으로 푼다*.** 그러나 (i) intra-입자 = **Bruggeman ξ^µ**(EMT), (ii) inter-입자 = **Σ(면적·접촉수·P)/δ**(박막 면적형) — *각 접촉을 풀지 않는 mean-field*. 우리는 **각 SE–SE 접촉을 Holm R=1/(2σr_c)(수렴저항)로 환산 → Kirchhoff Σ(φ_i−φ_j)/R=0 으로 푼다**(exact 망). ⇒ **Chen σ = 우리 σ 의 *해석적 mean-field 사촌*; 우리는 그 위 한 층(exact network + constriction).**
 
-> 대응 매핑: 그들 **Z_{k,ℓ}(Eq 2)** ↔ 우리 **측정 ⟨z⟩ + CN²항**; 그들 **percolation 확률 P(Eq 7, 임계 3.764)** ↔ 우리 **f_perc/f_p³ + φc**; 그들 **inter-입자 σ(Eq 10, 면적/δ)** ↔ 우리 **Holm constriction(수렴저항)**; 그들 **intra-입자 σ(Eq 9, Bruggeman ξ^µ)** ↔ 우리 **σ_grain × percolation 백본**; 그들 **percolated TPB(Eq 5)** ↔ (우리 직접 대응 *없음* — 배터리는 TPB 가 양 아님; 가장 가까운 건 *active interface/coverage*).
+> 대응 매핑: 그들 **Z_{k,ℓ}(Eq 2)** ↔ 우리 **측정 ⟨z⟩ + CN²항**; 그들 **percolation 확률 P(Eq 7, 임계 1.764 · 12-28 고침)** ↔ 우리 **f_perc/f_p³ + φc**; 그들 **inter-입자 σ(Eq 10, 면적/δ)** ↔ 우리 **Holm constriction(수렴저항)**; 그들 **intra-입자 σ(Eq 9, Bruggeman ξ^µ)** ↔ 우리 **σ_grain × percolation 백본**; 그들 **percolated TPB(Eq 5)** ↔ (우리 직접 대응 *없음* — 배터리는 TPB 가 양 아님; 가장 가까운 건 *active interface/coverage*).
 
 ### A.2 우리 σ_ionic CN² 항 vs Chen 의 배위수·percolation 닫힌식
 
@@ -260,7 +260,7 @@
 
 1. **배위수 해석식 Z_{k,ℓ}(Eq 2)** = 우리 측정 ⟨z⟩ 의 *analytic prior*. 다분산 binary 의 종-간 배위수를 닫힌식으로 → 우리 DEM 측정 ⟨z⟩ 와 부호·범위 비교(frame[4]). 인용:
    > "The analytic binary coordination number Z_{k,ℓ}=0.5(1+r_k²/r_ℓ²)·Z̄·(ψ_ℓ/r_ℓ)/Σ(ψ_k/r_k) (Chen 2011 Eq 2, Z̄=6 random-pack) provides an analytic prior for the DEM-measured ⟨z⟩ entering our CN² term."
-2. **percolation 확률 P(Eq 7, 임계 3.764)** = 우리 f_perc/φc 의 *해석적 근거*. P∝Z → "배위수가 percolation 을 구동" 의 닫힌식. ⚠ 우리 (φ_eff)^½ 지수 0.5 ≠ Chen P 함수형 — *물리 방향*만.
+2. **percolation 확률 P(Eq 7, 임계 1.764 · 12-28 고침)** = 우리 f_perc/φc 의 *해석적 근거*. P∝Z → "배위수가 percolation 을 구동" 의 닫힌식. ⚠ 우리 (φ_eff)^½ 지수 0.5 ≠ Chen P 함수형 — *물리 방향*만.
 3. **inter-입자 σ(Eq 10, 면적/δ·접촉수·P)** = 우리 σ_ionic 의 "배위수·접촉면적·percolation 이 σ 를 정한다"의 *해석적 mean-field 형*. 우리 CN²·cov_Hertz^½·f_p³ 의 곱-구조와 *질적 동형*(σ ∝ Z·a·P). 인용:
    > "The inter-particle ionic conductivity σ_inter ∝ Σ a·Z·P (Chen 2011 Eq 10) is the analytic mean-field counterpart of our σ_ionic ∝ CN²·cov^½·f_p³ — both make σ a product of coordination, contact area, and percolation probability; our Kirchhoff/Holm solve replaces the mean-field with an explicit constriction-resistance network."
 
@@ -277,7 +277,7 @@
 | 우리 feature | Chen 2011 대응 | 인용 근거 |
 |---|---|---|
 | 측정 ⟨z⟩ + CN² 항 | 배위수 Z_{k,ℓ} (Eq 2, Z̄=6) | 다분산 binary 배위수 *해석적 prior* |
-| (φ_eff)^½ / φc | percolation 확률 P(Eq 7, 임계 3.764)·ψ^t | "Z 가 percolation 구동" 닫힌식 |
+| (φ_eff)^½ / φc | percolation 확률 P(Eq 7, 임계 1.764)·ψ^t | "Z 가 percolation 구동" 닫힌식 |
 | φc 의 PSD-의존(g_phys) | 넓은 PSD → ψ^t 0.30→0.18 (Fig 6) | 분산↑→임계↓ *해석 근거* |
 | f_p³ (3D isotropy) | percolated cluster(양 상 모두 연결) | percolation 존재 정의 |
 | σ_ionic ∝ CN²·cov^½·f_p³ | inter-σ ∝ Σ a·Z·P (Eq 10, 면적/δ) | σ=배위수·면적·percolation 곱 *mean-field 동형* |
@@ -294,7 +294,7 @@
 **우리 DEM 이 *측정*하고 Chen 이 *해석적으로 근사*하는 것:**
 
 1. **배위수 ⟨z⟩.** Chen Eq 2 = *PSD 로부터 예측*(Z̄=6 가정 위, random-packing 통계). 우리 DEM = 압밀 후 *실제 접촉 카운트*(압력·소성·재배열 반영). ⇒ Chen 식 = 우리 측정의 *해석적 prior/cross-check*; 우리 측정 = 그 가정(Z̄=6, random-pack)을 *압밀-특이*로 정밀화.
-2. **percolation.** Chen Eq 7 = *확률 닫힌식*(공간 클러스터 라벨링 없음). 우리 = *실제 spanning cluster*(f_perc_x/y/z)·f_p³. ⇒ Chen 임계(3.764, ψ^t) = 우리 φc 의 *해석적 근사*; 우리는 *실제 망의 연결*을 본다.
+2. **percolation.** Chen Eq 7 = *확률 닫힌식*(공간 클러스터 라벨링 없음). 우리 = *실제 spanning cluster*(f_perc_x/y/z)·f_p³. ⇒ Chen 임계(1.764, ψ^t · 12-28 고침) = 우리 φc 의 *해석적 근사*; 우리는 *실제 망의 연결*을 본다.
 3. **σ.** ★ **Chen 은 σ 를 *닫힌식으로 푼다*(Bielefeld 와 다름) — 단 mean-field:** intra=Bruggeman ξ^µ(EMT), inter=Σ a·Z·P/δ(박막 면적형). 우리 = **각 SE–SE 접촉 → Holm R=1/(2σr_c)(수렴저항) → Kirchhoff Σ(φ_i−φ_j)/R=0**(exact 망). ⇒ **Chen σ = 우리 σ 의 *해석적 mean-field 사촌*; 우리는 exact network + 수렴저항 + Stage-E 소성면적.**
 
 **Chen 이 *해석적으로 제공*하는 cross-check (우리가 *측정*으로 확인):**
@@ -325,7 +325,7 @@
 
 ## 8. 적용 인사이트 (내 연구에 어떻게)
 
-- ① ★ **B3 해석적-prior 확정·인용:** Chen Eq 2(배위수)·Eq 7(percolation 확률, 임계 3.764)·Eq 10(inter-σ ∝ a·Z·P) 을 우리 CN²·φc·f_p³ 의 *해석적 mean-field 근거*로 paper/deck 에 인용(Bielefeld 수치 앵커와 *짝*: "Bielefeld 수치 GeoDict + Chen 해석 닫힌식 = 같은 percolation 물리의 두 길"). ⚠ "우리 CN² 지수 2 = Chen P 함수형" 등치 금지 — *물리 방향*만. `docs/data/chen2011_percolation_micromodel.csv`.
+- ① ★ **B3 해석적-prior 확정·인용:** Chen Eq 2(배위수)·Eq 7(percolation 확률, 임계 1.764 · 12-28 고침)·Eq 10(inter-σ ∝ a·Z·P) 을 우리 CN²·φc·f_p³ 의 *해석적 mean-field 근거*로 paper/deck 에 인용(Bielefeld 수치 앵커와 *짝*: "Bielefeld 수치 GeoDict + Chen 해석 닫힌식 = 같은 percolation 물리의 두 길"). ⚠ "우리 CN² 지수 2 = Chen P 함수형" 등치 금지 — *물리 방향*만. `docs/data/chen2011_percolation_micromodel.csv`.
 - ② **φc 의 PSD-의존 방향:** Chen "넓은 PSD → ψ^t 0.30→0.18 하강"(Fig 6)·"큰 r̄_el/r̄_ed → 임계↓·inter-σ↑"(Fig 5,9) = 우리 g_phys(조성-가중 입경 게이트)·SE/AM 입경비(12:1) 이득의 *해석 방향 근거*. ⚠ 절대값 전이 금지(SOFC·무차원) — *민감도 방향*(분산↑→φc↓, 입경비↑→φc↓)만.
 - ③ **다분산 vs bimodal *다른 양* 명시:** Chen 의 "분산↑→percolated TPB↓(~32 %)"(연결성 약화)는 우리 "bimodal→packing↑·dip"(밀도 강화)와 *직교 축* — 비교 시 *반드시* "TPB 연결성(Chen) ≠ packing 밀도(우리)" 병기. 단 *입경비* 축(r̄_el/r̄_ed↑ 유리)에서는 우리 bimodal 과 *같은 방향*.
 - ④ **inter-입자 저항 기하 대비:** Chen Eq 10(면적/δ 박막형, YSZ 입계) vs 우리 Holm(수렴저항) — "우리는 더 물리적인 *수렴저항*(Holm 1967) + 소성 접촉면적(Stage-E)" 차별점 문장화. (Bazzoun RNM 도 Holm 형 → 우리·Bazzoun = 수렴저항 계보, Chen = 박막 계보.)
@@ -350,7 +350,7 @@
 - **random-packing *가정* ≠ 우리 압밀(측정/예측) 구조.** Chen 배위수 = Z̄=6 random-dense-pack *가정*; porosity φ_g = *입력*. 우리 ⟨z⟩·porosity 는 *DEM 압밀로 측정/예측*(압력·소성 반영). **Chen 의 가정 구조를 우리 압밀 구조와 동일시 금지** — 우리 15.6 %(DEM)·16.7 %(MPM)는 *예측*값.
 - **다분산 효과의 *양* 구분.** Chen "분산↑→percolated TPB↓(~32 %)"는 *TPB 연결성* 약화; 우리 bimodal 이득은 *packing 밀도*(porosity↓). **두 양이 다르다** — 비교 시 명시. (단 *입경비 r̄_el/r̄_ed↑ 유리* 축에서는 우리 bimodal 과 같은 방향.) Chen 의 분산-약화는 *연속 정규분포 폭*; 우리 bimodal 은 *이산 2-모드 입경비*.
 - **압밀 역학·소성·형상 *전혀 없음*** → frame[1]/[2] 의 우리 MPM 영역(SHAPE 소성·void-fill·변형장)은 *완전히 그들 밖*. frame[5] 분업에서 Chen 은 *transport-구조 절반*(해석적 mean-field σ + percolation)만; *역학·morphology·exact 망·삼중항·fracture*는 우리.
-- **digitized vs stated:** 다분산 감소율(32/48/21/25 %)·임계범위([0.30,0.70]→[0.20,0.80])·ψ^t 이동(0.30→0.18)·예시 σ(1953·0.87·1.3 S/m)·Eq 1–19·Table 1·θ=29.5°·δ=5 nm·Z̄=6·임계 3.764 = 모두 *본문/식/Table stated*. Fig 의 정확한 곡선 값은 *digitized 추세*. CSV 에 source_type 으로 구분.
+- **digitized vs stated:** 다분산 감소율(32/48/21/25 %)·임계범위([0.30,0.70]→[0.20,0.80])·ψ^t 이동(0.30→0.18)·예시 σ(1953·0.87·1.3 S/m)·Eq 1–19·Table 1·θ=29.5°·δ=5 nm·Z̄=6·상수 3.764 (임계는 1.764 · 12-28 고침) = 모두 *본문/식/Table stated*. Fig 의 정확한 곡선 값은 *digitized 추세*. CSV 에 source_type 으로 구분.
 - **해석식 ≠ 우리 경쟁자.** Chen 은 *해석적 mean-field 모델* — DEM 의 경쟁이 아니라 *해석적 짝/prior*. "흡수"가 아니라 *우리 CN²·φc 의 literature 해석 근거 + 우리 exact 망/소성/삼중항의 차별점 대조*로 사용. 소프트 novelty framing(over-claim 금지).
 
 ---

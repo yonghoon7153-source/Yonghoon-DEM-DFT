@@ -224,7 +224,7 @@ NREL 의 실측 NMC532 양극 X-ray CT 부피 7 개와 그 입도 통계로 만�
 ### 4a. 실측 자료 (NREL NMC532)
 - 출처: NREL Battery Materials Library [26] · Usseglio-Viretta et al. [23, 24] 의 자료에서 NMC532 양극 7 부피. 제작 = Argonne National Laboratory CAMP (Cell Analysis, Modeling, and Prototyping) · 촬영 = University College London X-ray computed tomography. 활물질 = Toda NMC532 (Table 1 캡션 "Toda NMC532 dataset"). [인쇄] p.3
 - 전극 배합 (활물질 · 도전재 · 결착제 wt%) · 전해액 · 집전체 · 캘린더 압력/간극 · CT 장비 · 에너지 · 분할 (이진화) 방법 = 원문에 없음 [미확인] (원문은 [23, 24] 로 넘긴다).
-- 상: 이진 (고체 / 기공). 탄소-결착제 영역을 따로 두지 않는다 — Discussion p.8 이 합성에 대해 "do not reproduce ... explicit carbon-binder domains" 라고 적고, 실측 부피에서 결착제를 어느 상으로 분할했는지는 [미확인].
+- 상: 이진 (고체 / 기공). 탄소-결착제 영역을 따로 두지 않는다 — Discussion p.8 이 합성에 대해 "do not reproduce ... explicit carbon-binder domains" 라고 적고, 실측 부피에서 결착제를 어느 상으로 분할했는지는 [미확인]. → 단서: §3a 의 ε 33.5–51.8 % 는 자료 원전의 배합 기공 (결착제 뺀 값) 과 같고, 기공 + 결착제로 가른 46.7–61.7 % 가 아니다 → 결착제가 고체 쪽에 들어간 판으로 보인다 [카드 해석] (`usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte` · 원전 Table I · III).
 - 표본 · 부피 · 복셀: §3a 표. 1CAL 만 298 nm · 나머지 398 nm. [인쇄] Table 2
 - "The voxel resolutions are sufficiently fine to resolve particle level geometric details" (p.3) — 해상도 민감도 (τ 계산 쪽) 는 시험하지 않았다 (Table 3 의 해상도 시험은 회귀 입력 영상의 해상도).
 

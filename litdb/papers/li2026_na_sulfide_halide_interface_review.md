@@ -162,7 +162,7 @@
 - **핵심 명제**: 높은 음이온 분극률 ⇒ **높은 VBM** ⇒ 산화 **≲2.5 V** (refs 47, 78 = **Famprikis et al. *Nat. Mater.* 18, 1278 (2019)**). *"특정 조성의 우발적 단점이 아니라, 수송 이점과 산화 불안정이 **같은 전자구조에서 나온다**"*.
 - **결정적 반증 실험**: Br 도핑은 σ↑·Ea↓ 를 주지만 **열역학 창은 ≈1.83–1.90 V 로 거의 불변** (ref 57). ⇒ *"σ 와 산화창은 독립적으로 조절되는 파라미터가 아니다."*
   - 🔵 **우리 결과와 구조적으로 같은 문장이다** — 우리도 comp1 → modelc (Cl 1.0→1.6) 에서 **onset 이 2.256 V 로 동일**(S²⁻-limited)했다. 다만 **우리는 halogen 증가, 이쪽은 Br 도핑**이고 **계가 다르다**. §7b 참조
-- **분해 산물**: `Na₃PS₄` 산화 시 **S⁰ · P₂S₅ · 폴리설파이드** (DFT + 정량 XPS, ref 48 = **Tang, Deng, Lin, Wang, Chu, Chen, Zhu, Zheng, Ong, *Chem. Mater.* 30, 163–173 (2018)**) → `Fig. 3a`
+- **분해 산물**: `Na₃PS₄` 산화 시 **S⁰ · P₂S₅ · 폴리설파이드** (DFT + 정량 XPS, ref 48 = **Tang, Deng, Lin, Wang, Chu, Chen, Zhu, Zheng, Ong, *Chem. Mater.* 30, 163–173 (2018)** — 원전은 계산만 있고 산화 산물은 P₂S₅ + S (Table S2)) → `Fig. 3a`
 - **산화물 양극과의 구동력**: **O²⁻ ↔ S²⁻ 교환** (PS₄³⁻ → PO₄³⁻) 이 주된 열역학 구동력 → `Fig. 3b` (ref 73). `Na₃SbS₄`\|`NaCrO₂` AIMD 는 **S 가 양극쪽으로 이동**해 계면 원자재배열을 유발한다고 예측.
 - **실험 증거**: ToF-SIMS + S 2p XPS 에서 **SO₃²⁻ · SO₄²⁻** 명확 검출 → `Fig. 3c` (ref 53). EIS/**DRT** 로 저·중주파 임피던스가 화학열화 + 공간전하 고갈의 결합임을 확인 (ref 53).
 - **탄소 촉매 부작용**: 황 양극은 전자전도가 나빠 도전탄소를 많이 넣는데, **고비표면 탄소가 황화물 산화분해를 촉매**한다. `Na₃SbS₃Se` 무용매 합성으로 `Na‖FeS₂` 1,000 사이클(ref 79) 도달했지만 `Na₃PS₄`/`FeS₂` 의 분해는 완전 억제 못함(ref 80).
@@ -286,7 +286,7 @@
   | 풀셀 방전용량 | **≈3 mAh/g** | **≈108 mAh/g** (**36배↑**) |
   - 리뷰의 교훈 문장: *"**전해질과 양극 사이 이온접촉의 품질**이, 전해질 함량이나 벌크 σ 자체보다 풀셀 성능을 좌우하는 경우가 많다."*
   - `FeS₂` 로도 확장 (ref 87)
-- **불활성 버퍼층 스크리닝** (ref 48 = **Tang/Ong 2018**): 1차원리 **화학 양립성**을 기준으로 `Sc₂O₃`·`SiO₂`·`TiO₂`·`ZrO₂`·`HfO₂` 가 **종래 `Al₂O₃` 보다 양립성이 좋다**고 선별 → `Fig. 10e` ← **⚠ 이 그림의 양이 우리 `interface_reactivity` 와 같은 양이다** (§4c)
+- **불활성 버퍼층 스크리닝** (ref 48 = **Tang/Ong 2018**): 1차원리 **화학 양립성**을 기준으로 `Sc₂O₃`·`SiO₂`·`TiO₂`·`ZrO₂`·`HfO₂` 가 **종래 `Al₂O₃` 보다 양립성이 좋다**고 선별 (원전 p.163 은 *"similarly or more chemically compatible"*) → `Fig. 10e` ← **⚠ 이 그림의 양이 우리 `interface_reactivity` 와 같은 양이다** (§4c)
 - **활성 코팅**: 양극 입자 + 기체 P₂O₅ 고체-기체 반응으로 `NaNi₁/₃Fe₁/₃Mn₁/₃O₂` 표면에 **`NaPO₃` 나노층** in situ 형성 (ref 129). 전자접촉 차단 + **폴리음이온 회전(패들휠)으로 계면 Na⁺ 전달 촉진** → 10C 용량 **60 → 103 mAh/g**
 - **자기 산화환원(self-redox)**: `Na₃SbS₄`(NSS) 가 **이온전도체이자 활물질**로 동시 기능 — in situ Raman + S K-edge XANES + Sb K-edge EXAFS 로 **SbS₄³⁻ 사면체가 충방전 중 구조 유지**됨을 확인. NSS/S 복합양극 RT 방전 **1976 mAh/g** (원소 S 이론용량 초과) → `Fig. 10f,g` (refs 48, 50)
 
@@ -417,7 +417,7 @@ f.u. 당 흡수/방출되는 알칼리 수)와 **정의가 같다**. `Fig. 3a` �
 - **`Fig. 10e`** (안 본 그림 — 캡션·본문으로만 판정): *"Computed reaction energies for oxide buffer layers with
   cathode active materials"*, **ref 48 = Tang/Ong 2018**. 본문(§4.1.1)은 *"First principles calculations, using
   **chemical compatibility as a screening criterion**, identified Sc₂O₃, SiO₂, TiO₂, ZrO₂, HfO₂ as candidate coatings
-  that are **more compatible than conventional Al₂O₃**"* 라고 쓴다.
+  that are **more compatible than conventional Al₂O₃**"* 라고 쓴다. 원전 (Tang 2018 p.163) 은 *"similarly or more chemically compatible"* 이고, Fig. 5 에서 Sc₂O₃ 는 Na₃PS₄ 와 Al₂O₃ 보다 더 반응한다 [판독].
 - **`Fig. 3b`** — `Na[TM]O₂ | SE` 계면에서 TM 종/SE 종별 **상평형 산물 목록**. 내가 본 바로는 패널 안에
   `(1) TM = (V), SE = (Na₃SbS₄)` · `(2) TM = (Cr, Mn, Fe, Co, Ni), SE = (Na₃SbS₄, Na₃SbS₃, NaSbS₂, Na₂S)` 같은
   **조합별 평형상 리스트**가 찍혀 있다 — 이건 pseudo-binary 반응의 **산물 쪽**이다.
@@ -760,7 +760,7 @@ f.u. 당 흡수/방출되는 알칼리 수)와 **정의가 같다**. `Fig. 3a` �
 | **할라이드 음극 실패** | 염화물 계면상 ≈90 μm vs 황화물 ≈10 μm | **ref 51** = G. Deysher, Y.-T. Chen, B. Sayahpour, …, **Y. S. Meng**, *ACS Appl. Mater. Interfaces* **14**, 47706–47715 (2022) | Sn 합금 음극 대조 + EDS/XPS/XRD/DC 분극. **중간층 사양 체크리스트(§3i)도 이 논문 근거** |
 | **DFT 산화한계** | `Na₃YCl₆` 0.51–3.75 V, DOS 로 VBM=Cl 3p | **ref 94** = Y. Qie, S. Wang, S. Fu, H. Xie, Q. Sun, **P. Jena**, *J. Phys. Chem. Lett.* **11**, 3376–3383 (2020) | 1차원리 ESW + DOS |
 | **26종 스크리닝** | 3족·란타나이드 >3.5 V, p블록·3d 는 낮다 | **ref 116** = D. Park, K. Kim, G. H. Chun, **B. C. Wood**, J. H. Shim, **S. Yu**, *J. Mater. Chem. A* **9**, 23037–23045 (2021) | `Na₃MCl₆` 26종 고속 DFT |
-| **황화물 산화 산물** | S⁰·P₂S₅·폴리설파이드 + 버퍼층 스크리닝 | **ref 48** = H. Tang, Z. Deng, Z. Lin, Z. Wang, I.-H. Chu, C. Chen, Z. Zhu, C. Zheng, **S. P. Ong**, *Chem. Mater.* **30**, 163–173 (2018) | DFT + 정량 XPS. **`Fig. 10e` 의 계면반응에너지도 이것** |
+| **황화물 산화 산물** | S⁰·P₂S₅·폴리설파이드 + 버퍼층 스크리닝 | **ref 48** = H. Tang, Z. Deng, Z. Lin, Z. Wang, I.-H. Chu, C. Chen, Z. Zhu, C. Zheng, **S. P. Ong**, *Chem. Mater.* **30**, 163–173 (2018) | DFT + 정량 XPS (원전 ref 48 은 계산만 · 실험 없음). **`Fig. 10e` 의 계면반응에너지도 이것** |
 | **황화물 환원식** | `Na₃PS₄ + 8Na → Na₃P + 4Na₂S`, XPS 159.4/124.8 eV | **ref 83** = S. Wenzel, T. Leichtweiss, D. A. Weber, J. Sann, **W. G. Zeier, J. Janek**, *ACS AMI* **8**, 28216 (2016) | in situ XPS |
 | **탄성 DB** | Na 이온전도체 ~40종 DFT+VRH | **ref 46** = M. Torii, A. Sakuda, K. Motohashi, **A. Hayashi**, *Mater. Adv.* **7**, 484–494 (2026) | DFT 탄성 + K-means |
 | **★ 황화물\|할라이드 접합의 적응형 부동태** | O 치환 할라이드가 황화물과 만나 `Li₃PO₄` in situ 형성 | **ref 146** = H. Zhang, P. Yu, Z. Cui, H. Jin, W. Tang, C. Zhao, J. Lei, S. Liang, Z. Shi, J. Wang, Y. Li, F. Hussain, J. Zhu, **W. Xia**, *Adv. Funct. Mater.* **2025**, e10497 | **Li 계** `Li₄ZrCl₄O₂`\|`Li₆PS₅Cl`. **우리 계다** → §12-1 |

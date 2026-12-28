@@ -181,7 +181,7 @@
 ### 3-8. 전기화학 피로 · 복합 양극의 균열 · 외부 압력 (p.5/8 · Fig. 5 · `txt_p6_electrochemical_fatigue_cathode_damage.png` · `txt_p6_first_cycle_cracking_external_pressure_shear.png`)
 - 양극의 비가역 손상 = 두 길이 · 시간 규모: *"(i) intergranular fracture in polycrystalline cathode particles, and (ii) lithiation-induced dislocation dynamics and transgranular fracture in single cathode particles"* — (i) 은 액체 전해질 전지에서 잘 기록됐고 [71] (ii) 는 덜 이해됐고 층상 산화물에서 피할 수 없어 보인다 [72, 73].
 - 계면: 입자의 치수 변화는 SE–양극 계면 균열을 전파시키기에 충분 · 전해질 안에도 균열 (계면 균열의 연장 또는 새 파면) · ★ *"Available experimental evidence suggests that the majority of such interfacial fracturing occurs within the first cycle and is responsible for the initial capacity loss (74)."* · 그 뒤의 성장이 피로 균열 성장 꼴인지는 *"at present, there is insufficient experimental information to support or reject this hypothesis with confidence"* · NMC811/β-Li₃PS₄ 양극의 계속되는 용량 손실은 균열 손상의 점진적 누적을 시사 [74].
-- ★ 외부 압력: *"The current practice is to negate the effects of cracking in composite cathodes by applying external pressure to the cell. This, however, creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking (75)."* [인쇄 · 2 차 · ref 75 Yamamoto 2020] — 압력 값 · 전단 크기는 없다.
+- ★ 외부 압력: *"The current practice is to negate the effects of cracking in composite cathodes by applying external pressure to the cell. This, however, creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking (75)."* [인쇄 · 2 차 · ref 75 Yamamoto 2020] — 압력 값 · 전단 크기는 없다.  원전 (`yamamoto2020_…`) 에는 전단이라는 말도 응력 값도 없고, 압력에 따라 달라진 균열은 양극이 아니라 Si 음극층에서 본 것이다.
 
 ### 3-9. ★ 접착 · 마찰 (p.5/8–6/8 · `txt_p7_adhesion_friction_stack_pressure.png`)
 - *"The adhesion or wetting of Li metal to the solid electrolyte, as well as the adhesion of the cathode active material to the solid electrolyte, are key for robust cyclic performance of an SSB."* · 외부 압축 스택압의 효용은 입증됐다.
@@ -286,7 +286,7 @@
 | 양 | 이 총설 (인쇄 · 원전 번호) | 정본 카드의 값 (재료 · 방법) | 같음 / 다름 |
 |---|---|---|---|
 | 황화물 K | *"in the range of 0.2 MPa m^1/2 (54)"* | `mcgrogan2017_…` (원전): 70Li₂S–30P₂S₅ **유리** · Vickers 9.8 N · 풀린 시편 **0.23 ± 0.04** · 안 풀린 시편 0.34 ± 0.08 / `song2025_porous_…`: Li₆PS₅Cl 다공 펠릿 (13 %) CT **0.17 ± 0.03** / `fan2026_…` (미출판 draft): 0.2–0.4 | 반올림 일치 (풀린 유리 값) · 총설은 유리 · 조성 · 방법 · 풀림을 떼고 "Sulfide electrolytes" 로 적었다 |
-| 황화물 크리프 | 값 없음 · *"both creep and relaxation within one load-unload cycle"* (70) | `papakyriakou2021_…`: **Li₆PS₅Cl** 열간 펠릿 · 2 mN 유지 150 s 에 +13.9 nm (깊이의 7 %) · n 21.3 ± 3.7 (25 °C) [판독] — 이 총설의 인용 목록에 없다 / `song2025_porous_…` L86: Athanasiou 2022 = Li₂S–P₂S₅ 유리 나노압입 E 10 GPa (그 논문의 2 차 인용) | 총설에 견줄 값이 없다 — 황화물 크리프의 **크기** 는 정본 `papakyriakou2021_…` 가 유일 |
+| 황화물 크리프 | 값 없음 · *"both creep and relaxation within one load-unload cycle"* (70) | `papakyriakou2021_…`: **Li₆PS₅Cl** 열간 펠릿 · 2 mN 유지 150 s 에 +13.9 nm (깊이의 7 %) · n 21.3 ± 3.7 (25 °C) [판독] — 이 총설의 인용 목록에 없다 / `song2025_porous_…` L86: Athanasiou 2022 = Li₂S–P₂S₅ 유리 나노압입 E 10 GPa (그 논문의 2 차 인용 · 원전의 망 형성체는 P₂S₅ · B₂S₃ · SiS₂) | 총설에 견줄 값이 없다 — 황화물 크리프의 **크기** 는 정본 `papakyriakou2021_…` 가 유일 |
 | NMC532 K | "단결정" 0.3 · 다결정 응집체 0.1 (55) | `xu2017_…`: 소결 펠릿 (결정립 ≈10 µm) **0.309 ± 0.04** · 2 차 입자 계면 **0.102 ± 0.03** · SOC 100 % ≈0.058 · 100 사이클 0.036 ± 0.018 | 같은 수 짝 · 표기 다름 · 원전 번호 다름 (55 = de Vasconcelos 2019 ↔ Xu 2017) → §3-12 ④ |
 | LCO K | 0.2–6.5 · 2/3 < 1.1 (56) | `stallard2022_…` L41: LCO 큰 결정립 입내 인성 0.2–6.5 | 같다 (2 차끼리 · 원전 = Qu 2012 · 카드 없음) |
 | NMC 부피 변화 | 2 차 입자 3.3 % (NMC111) – 7.8 % (NMC811) (12) | `koerver2018_…`: 단위 격자 NCM-811 **−6.5 %** (x ≈0.15 · 판독) · **−6 %** (4.3 V · 인쇄) · NCM-111 −2.0 % (판독) / `li2026_electrochemomechanical_…` L44: Kondrakov — 단위포 최대 **5.1 %** (NCM811) · **1.2 %** (NCM111) | 세 묶음의 숫자가 다르다 — 양 (입자 ↔ 격자) · 전압 창이 다를 수 있다 · 원전 미확인 |
@@ -342,14 +342,14 @@
 3. **문헌 역학 값의 원장에 "길이 규모 · 속도 · 온도" 칸 (단계 0)** — 이 총설의 중심 주장.  나노압입 경도 · 크리프를 입자 규모 압밀에 옮길 때 무엇이 달라지는지 (압입 깊이 ↔ 입자 지름 · 유지 시간 ↔ 가압 시간) 를 같이 적는다.
 4. **모델 재료의 "항복 변형률 (또는 E/H)" 을 보고 칸으로 (단계 2 · 4 · 6)** — 연화 영률 (1.53 GPa) + σ_y 0.30 GPa 의 항복 변형률 ≈21 % [우리 산술] ↔ 실제 재료 1.4–3.4 % (§7-3).  탈압 되돌아옴의 탄성 몫이 연화 때문에 커질 수 있다는 점을 단계 6 보고의 한정어로.
 5. **사이클 원장 입력의 수준을 가른다 (흐름 밖: A10 사이클 열화)** — `--dv-pct` 5.1 (help 글 = Kondrakov 2017) ↔ 이 총설이 같은 원전으로 적은 "2 차 입자 7.8 %" — 격자 수준인지 입자 수준인지 원문에서 확인하기 전에는 어느 쪽도 "Kondrakov 값" 이라 단정하지 않는다 (§12 후보).
-6. **스택압 ↔ 재습윤 매핑 (A10 §5 미결) 에 "압력의 두 얼굴" 을 넣는다 (흐름 밖)** — 외부 압력은 균열 효과를 지우지만 국소 고전단으로 균열을 낸다 [2 차 · ref 75] — 원전 (Yamamoto 2020) 을 본 뒤.
+6. **스택압 ↔ 재습윤 매핑 (A10 §5 미결) 에 "압력의 두 얼굴" 을 넣는다 (흐름 밖)** — 외부 압력은 균열 효과를 지우지만 국소 고전단으로 균열을 낸다 [2 차 · ref 75] — 원전 (`yamamoto2020_…`) 을 보니 전단 이야기가 없고 압력별 균열은 Si 음극층의 관찰이다 → 이 총설의 말로만 적는다.
 7. **AM 파괴 인성 라벨 점검 (R7 · CLAUDE.md `SELF-51` 계열)** — 우리 K_IC_AM_P 0.3 · K_IC_AM_S 1.0 ↔ 이 총설 "단결정 0.3 · 다결정 응집체 0.1 · 어림 ~1" ↔ 정본 `xu2017_…` "소결 펠릿 0.309 · 2 차 입자 0.102" — 세 곳의 라벨이 엇갈린다.  ref 55 (de Vasconcelos 2019 = 후보 표 N-24) 원문으로 닫는다.
 8. **DEM 마찰 · 응집 값의 지위 문장 (후보 D0 · 믹서 D3)** — "접착 · 마찰은 SSB 에서 가장 이해가 덜 된 변수이고 정량 측정이 없다" (Kalnaus 2023 p.6/8) → 우리 값은 '모델 선택값 · 실측 앵커 없음' 이라고 적는 근거.
 
 ## 10. 인용 가능 문장 (deck/paper용 — 표지 그대로)
 - "In solid-state batteries the majority of failures are 'first and foremost a mechanical failure'; when inelastic flow cannot be activated at the relevant length and time scale, 'the stress relief proceeds through fracture' (Kalnaus et al., *Science* 381 (2023) eabg5998)."
 - "The review lists 'detailed modeling … that includes length-scale effects, friction, adhesion, and creep' among the open problems, and notes that adhesion and friction 'are among the most poorly understood' variables."
-- "External pressure is the current practice to negate cracking in composite cathodes, but it 'creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking' (Kalnaus et al. 2023, citing Yamamoto et al. 2020)."
+- "External pressure is the current practice to negate cracking in composite cathodes, but it 'creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking' (Kalnaus et al. 2023, citing Yamamoto et al. 2020)."  (⚠ 원전 Yamamoto 2020 에는 전단이라는 말이 없다 — 총설의 말로만 인용)
 - 국문 (2 차 인용 표지와 함께): *"황화물 전해질의 파괴 인성은 0.2 MPa·m^½ 수준이고 (Kalnaus 2023 이 McGrogan 2017 의 유리 값을 인용), 황화물 유리는 상온 나노압입에서 크리프와 이완을 보인다 (같은 총설이 Athanasiou 2022 를 인용 · 값은 원전에서) — 우리 모델은 SE 의 파괴와 시간 의존 변형을 담지 않는다."*
 - ⚠ 이 총설을 근거로 쓰지 않을 문장: "Li₆PS₅Cl 은 소성 변형한다 / 크리프한다" (argyrodite 0 회) · "고분자 전해질은 영률 · 항복강도가 낮다" (그런 문장 없음) · "NMC532 단결정 K 0.3" (라벨 미확인).
 

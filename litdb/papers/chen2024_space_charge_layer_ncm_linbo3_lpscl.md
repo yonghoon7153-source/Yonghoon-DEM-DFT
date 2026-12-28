@@ -19,7 +19,7 @@
 > **저자**: **Ya Chen**§ · **Ling Huang**§ · **Deli Zhou**§ (§ 공동 1저자) · Xin Gao · Tengfei Hu · Zhiyuan Zhang · Zheng Zhen · **Xiaodong Chen\*** · **Lifeng Cui\*** · **Guoxiu Wang\*** — 上海交通大 College of Smart Energy (Y. Chen·X. Gao·Z. Zhen·L. Cui) · 上海科技大 School of Physical Science and Technology (L. Huang) · 香港城市大 Mechanical Engineering (D. Zhou·X. Chen) · 中科院 上海硅酸盐研究所 (T. Hu) · 上海理工大 (Z. Zhang) · UTS Centre for Clean Energy Technology (G. Wang) · 접수 2023-12-22 / 개정 2024-04-03 / 온라인 2024-05-22 · NSFC 21804008·52102209 외 · 데이터 *"available from the corresponding author upon reasonable request"* — **구조 파일 공개 0**
 > 랩 표기: *Adv. Energy Mater.*, 14, 2304443 (2024).
 >
-> **계보**: 실험 원점 Ohta 2006/2007 (LiNbO₃ 버퍼 · 본문 ref [14]) → 계산 원점 **Haruyama 2014** (`papers/haruyama2014_space_charge_layer_oxide_cathode_sulfide_se.md` · 본문 ref [10]=[11d] · SI ref [6]) 의 **"세 계면 × 자리별 E_v"** 설계를 **LiCoO₂ → NCM622 · β-Li₃PS₄ → Li₆PS₅Cl** 로 바꿔 다시 한 것이 본문 §2.3 이다. XPS 결합에너지 이동을 SCL 표지로 읽는 틀은 본문 ref [11b] (Wang 2020 *Nat. Commun.*) 를 따른다.
+> **계보**: 실험 원점 Ohta 2006 (Li₄Ti₅O₁₂) · 2007 (LiNbO₃) 버퍼 (본문 ref [14] · 12-28 고침) → 계산 원점 **Haruyama 2014** (`papers/haruyama2014_space_charge_layer_oxide_cathode_sulfide_se.md` · 본문 ref [10]=[11d] · SI ref [6]) 의 **"세 계면 × 자리별 E_v"** 설계를 **LiCoO₂ → NCM622 · β-Li₃PS₄ → Li₆PS₅Cl** 로 바꿔 다시 한 것이 본문 §2.3 이다. XPS 결합에너지 이동을 SCL 표지로 읽는 틀은 본문 ref [11b] (Wang 2020 *Nat. Commun.*) 를 따른다.
 
 > **본 digest 에서 실제로 본 그림 (2026-11-16)** — 크롭 **46장** (그림 39 + 표 7) 중 **그림 15장**.
 > **본문 6/6**: `Fig. 1` `Fig. 2` `Fig. 3` `Fig. 4` `Fig. 5` `Fig. 6` — 전부.

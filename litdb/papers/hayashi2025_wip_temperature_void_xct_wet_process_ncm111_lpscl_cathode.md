@@ -101,7 +101,7 @@ Kobe Steel 그룹이 자사 CIP 장치에 히터를 단 WIP 로 **슬러리 도�
 | CAM | Li(Ni₁/₃Mn₁/₃Co₁/₃)O₂ · **LiNbO₃ 코팅** (두께 · 방법 · 제조사 [미확인]) · 입경 숫자 없음 — *"which was very coarse after coating"* | [인쇄] p.1 · p.2 |
 | SE | Li₆PS₅Cl (제조사 · 합성 [미확인]) · 입경 *"on the order of several microns, smaller than that for AM"* | [인쇄] p.1 · p.2 |
 | 도전재 · 바인더 · 용매 | 아세틸렌 블랙 · *"a binder"* · *"a solvent"* (종류 · 양 [미확인]) | [인쇄] p.1 |
-| 조성 | *"a slurry with an electrode composition of **74:23:3wt%**"* — 네 성분 (AM · SE · 탄소 · 바인더) 에 숫자 셋 → 무엇이 3 인지 (탄소 + 바인더 합인지 · 바인더는 따로인지) 원문에 없다 | [인쇄] p.1 |
+| 조성 | *"a slurry with an electrode composition of **74:23:3wt%**"* — 네 성분 (AM · SE · 탄소 · 바인더) 에 숫자 셋 → 무엇이 3 인지 (탄소 + 바인더 합인지 · 바인더는 따로인지) 원문에 없다.  뒤 논문 (`hayashi2026_…` p.1946) 은 같은 74:23:3 을 양극재 · SE · 아세틸렌 블랙으로 적고 바인더는 그 뒤에 더한다 — 두 논문의 배합이 같은지는 적혀 있지 않다 | [인쇄] p.1 |
 | 전극 꼴 | 슬러리를 **Al 박 (집전체)** 에 도포 → 건조 (조건 [미확인]) → 두께 *"approximately 170 µm"* → 라미네이트 봉지에 진공 밀봉 → WIP | [인쇄] p.1 |
 | SEM 에서 읽은 크기 (Fig. 6 · 눈금 10 µm = 75–77 px · 시야 ≈60 × 45 µm) | 밝은 (AM) 덩이의 단면 등가 지름 **2.5–8.9 µm · 중앙값 ≈6 µm** (a: 29 개 · c: 22 개) — 다결정 2 차 입자 (안쪽에 잔 기공) · 단면이라 실제 지름보다 작게 읽힌다 · 가압 전 SE = ≈1 µm 이하 알갱이 + 5–10 µm 덩어리 [판독 · 거칢] | [판독] `digitized.csv` fig6 |
 | CT 범주 그림으로 본 AM : SE (가압 뒤 · 면적) | AM/(AM + SE) = 0.484 (RT) · 0.551 (100 °C) · 0.518 (150 °C) [판독 · 한 단면씩] | [판독] Fig. 2 |
@@ -123,7 +123,7 @@ Kobe Steel 그룹이 자사 CIP 장치에 히터를 단 WIP 로 **슬러리 도�
 - **정의** [인쇄 p.3 · Fig. 3 캡션]: void ratio = *"the ratio between the number of voxels for voids/carbon and those for all components"* → **(기공 + 탄소 복셀) ÷ 전체 복셀**.  ⚠ 토질역학의 간극비 e = V_v/V_s 가 아니고, 탄소 (와 아마 바인더) 가 들어 있는 **영상 갈래 분율**이다.
 - **표시** [인쇄 p.2]: 재구성 단면은 대비를 뒤집어 (AM 이 가장 밝게 · SE · 탄소 · 기공 순으로 어둡게) SEM 과 견주기 쉽게 했다 · 범주 그림 = 초록 AM · 빨강 SE · 검정 기공 + 탄소.
 - **표시 그림의 크기** [판독 · 카드 산술]: 눈금 막대 25 µm = 원 래스터 65–67 px → 0.379 µm / px · 한 패널 517 × 173 px = **≈196 × 66 µm** = CT 화소로 ≈301 × 101 개 (그림은 CT 화소를 ≈1.7 배 늘려 실었다).
-- **저자의 해상도 한정** [인쇄 p.3]: *"the value of 0.04 means almost all voids were diminished within the resolution of the CT measurements, as the region contained both voids and carbon-related materials."*  → 0.04 는 "기공 4 %" 가 아니라 "이 해상도에서 남은 기공 + 탄소 갈래".  [카드 산술] 무게비로 본 탄소 + 바인더의 고체 부피 몫이 0.052–0.055 (§3-1) 로 같은 크기다 — 저자 말과 어긋나지 않는다 (단 화소보다 잘게 흩어진 탄소는 이 갈래에 안 잡힌다).
+- **저자의 해상도 한정** [인쇄 p.3]: *"the value of 0.04 means almost all voids were diminished within the resolution of the CT measurements, as the region contained both voids and carbon-related materials."*  → 0.04 는 "기공 4 %" 가 아니라 "이 해상도에서 남은 기공 + 탄소 갈래".  [카드 산술] 무게비로 본 탄소 + 바인더의 고체 부피 몫이 0.052–0.055 (§3-1) 로 같은 크기다 — 저자 말과 어긋나지 않는다 (단 화소보다 잘게 흩어진 탄소는 이 갈래에 안 잡힌다).  뒤 논문 (`hayashi2026_…` · 같은 74:23:3 표기 · 150 °C) 의 값은 0.010–0.029 [판독] 로 모두 더 낮으니 0.04 를 탄소 · 바인더가 정한 바닥으로 읽지 않는다.
 
 ### 3-4. ★ 온도별 void ratio · 두께 — 600 MPa · 60 s (p.3 · Fig. 2 · Fig. 3 · `fig_3.png` · `fig_2.png` · `fig_2a–2d.png`)
 | WIP 온도 | void ratio [판독 · 벡터] | 두께 (µm) [판독 · 벡터] | 본문 [인쇄 p.3] |

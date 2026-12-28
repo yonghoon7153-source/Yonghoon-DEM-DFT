@@ -20,7 +20,7 @@ p_y 도달) → (3) **선형** 소성 분기(접촉압이 p_y에 *고정*) → (
 
 > **Thornton–Ning ≈ Luding eq6 의 소성 분기에 "접촉 평균압 ≤ p_y" 제약을 얹은 것** = 경로 A가 LIGGGHTS에
 > 넣고자 하는 바로 그 LAW. (So 2021은 같은 걸 Tabor 경도 H로, `F_th=2/3·H·A_con`로 함 — eq14. Tabor H≈3σ_y가
-> Thornton–Ning의 p_y≈1.6σ_y와 같은 물리.)
+> Thornton–Ning의 p_y≈1.6σ_y와 같은 물리 — 저자의 2017 논문은 1.6 을 처음 항복, 한계압 p_y 를 2.5σ_y 로 나눠 적음.)
 
 이 digest가 *직접 해소/근거화*하는 것:
 1. **경로 A의 LAW 사양**: 항복 캡 p_y의 정의(eq9·14), 소성 분기 식(eq19), 영구겹침 반경 R_p*(eq20·28),
@@ -73,7 +73,7 @@ hysteresis가 갖지 못한 "항복압 캡"을 가진 접촉 LAW, 그리고 Vark
 | e_max (점착 영향) | 1.0(p_y=3.04) / 0.9(1.0) / 0.5(0.5) | Fig 10 | stated | 무른 입자일수록(p_y↓) e_max↓ |
 | 소성 접촉강성 k_N | k_N = πR*·p_y = 2E*a_y (상수) | 소성 분기 | stated | eq22; Hertz의 감소기울기와 대비 |
 | FE 검증(타 논문) 인용 | 항복 후 압분포가 균일 p_y로; 소성영역이 표면 도달 = 항복력의 ~6배 | §5 인용 | stated | Hardy et al.[8] FEA; "elastic enclave" 중심 잔존 |
-| **E_SE / σ_y / ν** | **소재값 없음** (p_y가 일반 파라미터) | — | — | p_y≈1.6σ_y (또는 H≈3σ_y, Tabor) 로 σ_y 연결 |
+| **E_SE / σ_y / ν** | **소재값 없음** (p_y가 일반 파라미터) | — | — | p_y≈1.6σ_y (또는 H≈3σ_y, Tabor) 로 σ_y 연결 · Thornton 2017 p.340 은 한계압 p_y 를 ≈2.5σ_y 로 적음 (`thornton2017_…`) |
 | porosity / σ / coverage / Z | **n/a** (충돌 LAW — 압밀·전달 안 다룸) | — | — | frame[5]: 단일 접촉 LAW만; 집합거동·전달 0 |
 | PSD | n/a (2구 또는 구-평면 일반) | — | — | mono/poly 무관 — LAW는 R*로 일반화 |
 
@@ -248,7 +248,7 @@ LAW 기반**에 서게 된다(거기에 우리 MPM 형상소성·σ 삼중항이
 | **Tabor 1951** | — | **H ≈ 3σ_y** (완전소성 경도) | p_y·H를 σ_y로 잇는 다리 |
 
 - **p_y ↔ H ↔ σ_y 환산**: Tabor 완전소성 경도 H≈3σ_y; Thornton–Ning p_y는 *항복 개시 시 peak 압*이라
-  ≈1.6σ_y(탄성-소성 전이 시작); 완전소성 도달 시 평균압→H≈3σ_y. So의 F_th=2/3·H·A_con은 포물선 압분포
+  ≈1.6σ_y(탄성-소성 전이 시작 · Thornton 2017 p.340 은 이 1.6σ_y 를 처음 항복 때의 가운데 압력으로, 잘라 내는 한계압 p_y 는 ≈2.5σ_y 로 따로 적음); 완전소성 도달 시 평균압→H≈3σ_y. So의 F_th=2/3·H·A_con은 포물선 압분포
   평균(2/3 인자) → 평균압≈2/3·H≈2σ_y. ⇒ 세 모델 모두 **"접촉압을 σ_y의 ~1.6–3배에서 cap"**하는 같은 물리,
   표현만 다름.
 - **우리 Stage-E의 타당 조건**: Stage-E(Tabor+volume) 소성 접촉면적은 **접촉압 ≈ H(완전소성)** 가정.
@@ -309,7 +309,7 @@ LAW 기반**에 서게 된다(거기에 우리 MPM 형상소성·σ 삼중항이
 
 - ① **★ 경로 A의 LAW 사양으로 직접 사용**: real E_SE=24 GPa + Thornton–Ning 4단계(eq2→9→19→29)를 LIGGGHTS에
   (또는 LIGGGHTS hysteretic/EEPA에 p_y 캡 추가) → **18× 연화 없이** 300 MPa porosity 재현 시험. p_y는 LPSCl
-  σ_y(0.05–0.30 GPa)에서 ≈1.6σ_y로 설정. **So 2021이 H-cap으로 LPS 상대밀도 0.98 달성 = 선례**. →
+  σ_y(0.05–0.30 GPa)에서 ≈1.6σ_y로 설정 (Thornton 2017 p.346 은 항복 응력을 알면 p_y = 2.5σ_y 를 쓰라고 적음). **So 2021이 H-cap으로 LPS 상대밀도 0.98 달성 = 선례**. →
   `elasto_plastic_feasibility.md §1 경로 A` 의 LAW 근거. `docs/data/thorntonning1998_*.csv`에 4단계 식·파라미터.
 - ② **Stage-E 적용 조건 정밀화**: Stage-E(Tabor+volume, 접촉압≈H 가정)는 **α>α_y(항복 후)에서만 물리적**.
   Thornton–Ning이 항복 시점(p_y 도달)을 줌 → 접촉별로 *항복 여부(local 압 vs p_y)* 게이팅하면 탄성 접촉의
@@ -363,7 +363,7 @@ LAW 기반**에 서게 된다(거기에 우리 MPM 형상소성·σ 삼중항이
 - **경로 A에 TN *단독*은 고밀도서 under-stiff 가능**: Varkey FEM 검증(varkey SI Fig S1)이 "Thornton–Ning
   단독은 ρ>0.7서 FEM을 UNDER-predict, multi-contact F_mc가 보정"을 보임 → 경로 A가 18× 연화를 완전히 없앨지는
   **LPSCl @300 MPa 재현으로 미검증**(강하게 동기부여되나, F_mc 보강이 필요할 수 있음).
-- **p_y↔σ_y 환산은 근사**(p_y≈1.6σ_y 항복개시 / H≈3σ_y 완전소성). 우리 압밀 접촉이 부분-항복이면 어느 쪽도
+- **p_y↔σ_y 환산은 근사**(p_y≈1.6σ_y 항복개시 / 2.5σ_y 한계압 (Thornton 2017) / H≈3σ_y 완전소성). 우리 압밀 접촉이 부분-항복이면 어느 쪽도
   단일 상수가 아님 → 경로 A 보정 시 Fig 10식 p_y 민감도를 직접 sweep 권장.
 
 ## Supplementary Information

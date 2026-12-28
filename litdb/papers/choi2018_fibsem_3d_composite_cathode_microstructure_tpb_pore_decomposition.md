@@ -140,7 +140,7 @@
 - [카드 산술]: 두 기공 부피 합 **638.1 µm³** = 전체 기공 788.9 µm³ (14.99 % × 5263) 의 **80.9 %** — 나머지 150.8 µm³ (19.1 %) 는 어느 쪽에도 안 들어갔다 (원문 설명 없음) · 'TPB 에서 온 기공 표면적' 합 5280 µm² = Table 2 기공–나머지 경계 5610 µm² 의 94.1 % (차 330 µm² = 기공–탄소 경계로 읽힌다 [카드 해석]).
 - ⚠ **본문 비율 ↔ 표**: 본문 *"43% of the total pore volume from LPN and 56% from NCM"* — 표의 **부피** 몫은 40.90 / 59.10 % 이고 43.64 / 56.36 % 는 **표면적** 몫이다 (원문 안 어긋남 · §3-9).
 - **해석 (원문 그대로)**: *"The cathode active material (NCM622) and the electrolyte (LPN821) have different effects on the formation of the pore structure because of the difference in the particle size (d50,NCM = 4 μm and d50,LPN = 6 μm) and powder elasticity (e.g., bulk modulus B) … Such difference is due to the fact that the solid electrolyte with a low bulk modulus (B_Li₃PS₄ ≈20 GPa³⁰) has excellent plastic deformation characteristics, and the cathode active material with poor deformability (B_NCM ≈140 GPa³¹) is hard and induces more pore structure."* (p.23744) · 결론: *"rigid cathode active materials induce more pores than sulfide electrolytes"* (p.23745).
-- ⚠ **카드가 본 것 [카드 해석]**: ① 체적 탄성률 B 는 **부피 강성**이지 항복 · 소성의 척도가 아니다 — 낮은 B 에서 소성이 좋다는 연결은 원문이 근거를 대지 않는다 (우리 MPM 은 거꾸로 SE 의 **체적 강성을 실제값 (K 25.5 GPa · ν 0.49) 으로 두고 전단만 무르게** 해야 실물처럼 흐른다 — CLAUDE.md CORRECTION 1 · §7-1) ② B 는 둘 다 **다른 물질의 문헌값** (Li₃PS₄ [30] Baranowski 2016 · NCM 일반 [31] Sun & Zhao 2017 DFT) — 이 논문의 LPN821 · Nb/NCM622 값이 아니다 ③ 기공 원천의 차이에는 **입경 차** (SE 6 µm > AM 4 µm) · 부피 차 (SE 42.5 > AM 40.1 %) · k 규칙도 함께 걸려 있어, '단단함 → 기공' 만 가려낸 것이 아니다 (원문도 입경을 같이 든다).
+- ⚠ **카드가 본 것 [카드 해석]**: ① 체적 탄성률 B 는 **부피 강성**이지 항복 · 소성의 척도가 아니다 — 낮은 B 에서 소성이 좋다는 연결은 원문이 근거를 대지 않는다 (우리 MPM 은 거꾸로 SE 의 **체적 강성을 실제값 (K 25.5 GPa · ν 0.49) 으로 두고 전단만 무르게** 해야 실물처럼 흐른다 — CLAUDE.md CORRECTION 1 · §7-1) ② B 는 둘 다 **다른 물질의 문헌값** (Li₃PS₄ [30] Baranowski 2016 — 원전 p.29577 은 20 GPa 를 자기 값이 아니라 Sakuda 외의 열간 가압 75Li₂S·25P₂S₅ (원전 표현 glass-ceramic) 값으로 적음 · 자기 값은 상대밀도 80 % 급 9.8 · 기공 0 외삽 16.0 ± 2.7 · NCM 일반 [31] Sun & Zhao 2017 DFT) — 이 논문의 LPN821 · Nb/NCM622 값이 아니다 ③ 기공 원천의 차이에는 **입경 차** (SE 6 µm > AM 4 µm) · 부피 차 (SE 42.5 > AM 40.1 %) · k 규칙도 함께 걸려 있어, '단단함 → 기공' 만 가려낸 것이 아니다 (원문도 입경을 같이 든다).
 - ⚠ **숫자 함정**: B_NCM ≈140 GPa 는 우리 DEM 의 NCM **영률** 140 GPa [우리] 와 숫자만 같다 — 양이 다르다 (체적 ↔ 영률) · 우리 140 GPa 는 출처가 검증되지 않은 값이므로 (CLAUDE.md 규율 ⑥) **이 논문을 그 출처로 쓰지 않는다**.
 
 ### 3-6. ★ 두 상 경계 (TPB) — 반응 계면 · AM–SE 접촉 면적 (Table 2 · Fig. 5 · p.23744–23745 · `fig_5.png` · `txt_p5_p6_tpb_definition_23pct_strategies.png`)
@@ -253,7 +253,7 @@ V_i (상 부피) → 부피분율 · Max(V_i)/ΣV_i (연결도) · L/H = Σd(i)/
 | AM–SE 계면 · 피복 | 두 상 경계 1120 µm² · **0.213 µm⁻¹** · 전체 경계의 15.4 % · AM 겉면 몫 **≈26–35 %** [카드 산술 · 가정 둘] | real_14 Hertz **18 %** · Tabor **52 %** · 기하 (간격 ≤ 0) **16 %** · (≤ 0.14 µm = 1 복셀) **49 %** [우리 · CLAUDE.md] | 정의 다름 — 복셀 인접 (화소보다 얇은 틈 = 닿음) 은 우리 '기하 1 복셀 안' 쪽에 가깝다 [카드 해석] · 재료 · 입경 (SE 가 AM 보다 큼) · 바인더 · 사이클 뒤라 값 대조 아님 |
 | 연결도 | Max(V_i)/ΣV_i: SE 0.9959 · AM 0.9884 · 탄소 0.3331 · 기공 0.9984 | LHS 인계 v1.1 `se_largest_comp_frac` (가장 큰 SE 덩어리 분율) [우리 · CLAUDE.md] | **같은 꼴** (최대 덩어리 / 전체) · 다른 이산화 (복셀 ↔ 구 + 접촉 그래프) — 정의 대조의 짝 |
 | tortuosity | 중심점 경로 L/H: SE 6.42 · AM 6.19 · 기공 13.23 | 수송 tortuosity tau2 (ps45 Hertz 5.03–7.24) · τ_geo (벽 Dijkstra 1.26–4.15) [우리 · CLAUDE.md] | **셋 다 다른 양** — 같은 표에 넣지 않는다 (§7-4) |
-| SE 체적 강성 | B_Li₃PS₄ ≈20 GPa (Baranowski 2016 인용 · LPN821 값 아님) | DFT B₀ 26.23 · MPM K 25.5 GPa (E 1.53 · ν 0.49) [우리] | 같은 자릿수 · 재료 다름 — 이 논문은 '낮은 B → 소성 좋음' 으로 읽고, 우리는 '체적은 실제로 단단 · 전단만 연화' 로 둔다 (반대 논리) |
+| SE 체적 강성 | B_Li₃PS₄ ≈20 GPa (Baranowski 2016 인용 · 원전에서는 Sakuda 외의 열간 가압 75Li₂S·25P₂S₅ (glass-ceramic 이라 적음) 값 · LPN821 값 아님) | DFT B₀ 26.23 · MPM K 25.5 GPa (E 1.53 · ν 0.49) [우리] | 같은 자릿수 · 재료 다름 — 이 논문은 '낮은 B → 소성 좋음' 으로 읽고, 우리는 '체적은 실제로 단단 · 전단만 연화' 로 둔다 (반대 논리) |
 | NCM | B_NCM ≈140 GPa (Sun & Zhao 2017 DFT 인용) | DEM NCM **E** 140 GPa (출처 미검증 · 규율 ⑥) [우리] | 숫자만 같다 — **체적 ↔ 영률** · 이 논문을 우리 E 의 출처로 쓰지 않는다 |
 | 성형 | 231 MPa 적층 (습식 시트 · 바인더 2 wt% · 온도 · 시간 [미확인]) | 300 MPa 일축 (건식 분말 DEM) [우리] | 공정 다름 |
 | 크기비 | λ = D_CAM/D_SE = 0.67 (SE 6 µm > AM 4 µm) | AM_P : AM_S : SE = 12 : 4 : 1 (SE 가 가장 작음) [우리] | 반대 쪽 |
@@ -332,7 +332,7 @@ V_i (상 부피) → 부피분율 · Max(V_i)/ΣV_i (연결도) · L/H = Σd(i)/
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| (30) | Baranowski, L. L.; Heveran, C. M.; Ferguson, V. L.; Stoldt, C. R. Multi-Scale Mechanical Behavior of the Li3PS4 Solid-Phase Electrolyte. ACS Appl. Mater. Interfaces 2016, 8, 29573−29579. | ★ B_Li₃PS₄ ≈20 GPa 의 출처 (어떤 밀도 · 방법인지 [미확인]) · 정본 카드 없음 (`song2025_porous_argyrodite_…` · `lee2025_heckel_…` · `var2026_…` 등이 인용만 — song2025 카드는 그 논문의 다공 Li₃PS₄ E 3.49–12.07 GPa 를 옮김 [다른 카드]) |
+| (30) | Baranowski, L. L.; Heveran, C. M.; Ferguson, V. L.; Stoldt, C. R. Multi-Scale Mechanical Behavior of the Li3PS4 Solid-Phase Electrolyte. ACS Appl. Mater. Interfaces 2016, 8, 29573−29579. | ★ B_Li₃PS₄ ≈20 GPa 의 출처 (원전 p.29577: 자기 값이 아니라 Sakuda 외의 열간 가압 75Li₂S·25P₂S₅ (원전 표현 glass-ceramic) 값 · 자기 초음파 값은 상대밀도 60–84 % 에서 K 3.49–9.80 · 외삽 16.0 ± 2.7 GPa) · 카드 있음 `baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet` (`song2025_porous_argyrodite_…` · `lee2025_heckel_…` · `var2026_…` 등이 인용) |
 | (31) | Sun, H.; Zhao, K. Electronic Structure and Comparative Properties of LiNixMnyCozO2 Cathode Materials. J. Phys. Chem. C 2017, 121, 6002−6010. | B_NCM ≈140 GPa 의 출처 (DFT) — 우리 NCM E 140 GPa 와 섞이지 않게 원문 확인 필요 · 카드 없음 (`sharma2023_…` · `sedlatschek2026_…` · `xu2017_…` 가 인용만) |
 | (6) | Park, M.; Jung, H.-G.; Jung, W. D.; Cho, S. Y.; Yun, B.-N.; Lee, Y. S.; Choi, S.; Ahn, J.; Lim, J.; Sung, J. Y.; Jang, Y.-J.; Ahn, J.-P.; Lee, J.-H.; Kim, H. Chemically Evolved Composite Lithium-Ion Conductors with Lithium Thiophosphates and Nickel Sulfides. ACS Energy Lett. 2017, 2, 1740−1745. | LPN821 의 합성 · 전도도 · 상 (이 카드의 SE 물성 [미확인] 을 채움 · 흐름 밖) — 카드 없음 |
 | (29) | Kehrwald, D.; Shearing, P. R.; Brandon, N. P.; Sinha, P. K.; Harris, S. J. Local Tortuosity Inhomogeneities in a Lithium Battery Composite Electrode. J. Electrochem. Soc. 2011, 158, A1393−A1399. | 국소 부피마다 tortuosity 가 3 배까지 다름 [다른 카드 `tjaden2018_…` L58] — 이 논문의 국소 FIB 대표성 문제와 같은 축 · 카드 없음 |
@@ -352,7 +352,7 @@ V_i (상 부피) → 부피분율 · Max(V_i)/ΣV_i (연결도) · L/H = Σd(i)/
 7. 적층 온도 · 시간 · 건조 조건 · 코인 조립 "uniaxial pressing" 압력 · 운전 중 압력.
 8. LPN821 의 이온 전도도 · 밀도 · 기계 물성 (ref 6) · NCM622 단결정 / 다결정 · LiNbO₃ 코팅 방법 · 두께.
 9. 용량 감소 백분율 (75 · 78 %) 의 기준 용량.
-10. B_Li₃PS₄ ≈20 GPa · B_NCM ≈140 GPa 의 원문 조건 (refs 30 · 31 — 카드 없음).
+10. B_NCM ≈140 GPa 의 원문 조건 (ref 31 — 카드 없음).  B_Li₃PS₄ ≈20 GPa 는 풀림: ref 30 이 인용한 Sakuda 외의 열간 가압 75Li₂S·25P₂S₅ (glass-ceramic 이라 적음) 값 (`baranowski2016_…`).
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것 · 2026-11-12)
 - 본문 8 쪽을 글자 층 추출 (줄 좌표 포함) + 그림 · 표 렌더로 읽음.  서지 = 첫 쪽 (제목 · 저자 12 명 · 소속 · 접수 · 수락 · 출판 · 'Cite This' 줄 · 쪽 꼬리 DOI) · p.23746 (교신 · 연구비 · SI 설명).  원문 낱말 셈: DEM · discrete · simulation 0 · model 은 참고문헌 (26) 제목의 'Modeling' 1 · plastic 1 · deform 2 · elastic 1 ('powder elasticity') · pressure 1 (231 MPa) · unload · spring · relax 0 · coverage 0 · voxel · pixel · threshold 0.

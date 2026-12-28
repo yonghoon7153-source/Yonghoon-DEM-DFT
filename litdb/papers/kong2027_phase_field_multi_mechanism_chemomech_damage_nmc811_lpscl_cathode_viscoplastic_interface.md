@@ -111,7 +111,7 @@ Taghikhani 2025 (본 카드) 와 같은 COMSOL 2D phase-field 복합 양극 모�
 | NMC and composite SE Poisson ratio | υ | **0.30** | – | 두 상에 같은 값 · 출처 없음 · 본 카드 LPSC 0.37 |
 | NMC diffusivity [31] | D_p | **7 × 10⁻¹⁵** | m² s⁻¹ | ⚠ ref [31] = **LiMn₀.₄Fe₀.₆PO₄** 합성 비교 논문 (J. Ind. Eng. Chem. 66 (2018) 94) — NMC 값의 출처로 맞지 않는다 (§10 ⑥) |
 | NMC electronic conductivity | κ_AP | 100 | S m⁻¹ | 출처 없음 · 본 카드 Taghikhani K_ed 100 S m⁻¹ 와 같다 |
-| NMC partial molar volume [14] | Ω_Li | **1.8 × 10⁻⁶** | m³ mol⁻¹ | ref [14] = Koerver 2018 — [다른 카드 `koerver2018_…` L133] 그림 2b NCM-811 V̄m ≈2 cm³ mol⁻¹ (x 0.9–0.6) → 6.0 (0.35) → 20.1 (0.24) [그 카드 판독] → **1.8 은 저탈리튬 구간 값을 전 구간에 쓴 것** (§3-14 ④) |
+| NMC partial molar volume [14] | Ω_Li | **1.8 × 10⁻⁶** | m³ mol⁻¹ | ref [14] = Koerver 2018 — [다른 카드 `koerver2018_…` L133] 그림 2b NCM-811 V̄m ≈2 cm³ mol⁻¹ (x 0.9–0.6) → 6.0 (0.35) → 20.1 (0.24) [그 카드 판독] → **1.8 은 저탈리튬 구간 값을 전 구간에 쓴 것** (§3-14 ④) · ⚠ 그림 2b 는 화학식 하나당으로는 ≈1/3 로 보여 (`koerver2018_…` §3-3) 이 판정은 다시 볼 자리 |
 | NMC maximum lithium concentration [32] | c_max | 51 554 | mol m⁻³ | ref [32] = Mele 2020 · 본 카드 Taghikhani 와 같다 |
 | NMC bulk fracture energy [33] | G_c,AP | **0.50** | J m⁻² | ref [33] = Han 2025 Exp. Mech. 평판 펀치 · [다른 카드 `sedlatschek2026_…` L144] 의 2 차 인용 "NMC811 · 172.8–210.6 MPa · G 추정 0.46–0.69 J m⁻²" 와 같은 범위 · 본 카드 Taghikhani NMC 2.5 의 1/5 |
 | Composite SE Young's modulus [34] | E_SE | **29** | GPa | ref [34] = **Vadhva 2023 ACS AMI 15, 42470 (Si 음극 SSB 논문)** Table 1 [미확인 · 카드 없음] · 본 카드 LPSC 22.1 (DFT) · [다른 카드 `lee2025_heckel_…`] 나노압입 27.6 · [다른 카드 `song2025_porous_…`] 다공 펠릿 굽힘 4.7 ± 1.1 |

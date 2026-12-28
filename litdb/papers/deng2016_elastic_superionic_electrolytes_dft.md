@@ -235,9 +235,9 @@ VASP/**PBEsol**(PBE·optB88-vdW 벤치 후 선택)로 **23종 세라믹 알칼�
 |---|---|---|
 | **Deng 2016 DFT** | **단단해짐**: E 22.1→25.3→30.0 (+36 %), C₄₄ +53 % | Table III |
 | Kraft 2017 실험 | **물러짐**: 음속 −24 %·Debye −22 % (Cl→Br₀.₅I₀.₅), 밀도보정 C₄₄ ~−15~30 % | [Kraft] digest |
-| Kim 2025 실험 (UPE) | **물러짐**: Br↑→E↓ (12.59 GPa까지), I-rich 최저 10.68 | elastic.json literature_kim |
+| Kim 2025 실험 (UPE) | **물러짐**: Br↑→E↓ (12.59 GPa 는 열처리 전 볼밀 시료 · 열처리 뒤 최저는 14.77 · Li₆PS₅Cl → Li₆PS₅Br 는 21.29 → 20.70, −2.8 %).  I-rich 최저 10.68 은 이 논문 값이 아니다 (요오드 조성 없음 · INDEX 의 2026 I-rich 논문 LPSI1.4 의 값) (12-28 고침) | elastic.json literature_kim |
 | **우리 DFT** comp2 | **물러짐**: E 22.06→20.03 (−9.2 %), B −18 % (Cl→Cl₀.₅Br₀.₅; Li–Br ICOHP −1.93 < Li–Cl −2.11과 정합) | elastic.json comp2_v3 |
-- **판정: Deng의 halide-경향은 고립된 반대 방향** — 실험 2건(다른 그룹·다른 기법)과 우리 DFT(동일 프로토콜 comp1↔comp2 쌍)가 모두 "큰 할라이드=연화"인데 Deng만 "경화". 원인 후보(우리 추정, 검증 불가): (i) **Li@24g 고정 배치** — 실제 Li 재배치(Kraft: Cl→I에서 48h→24g 점유 이동)를 못 따라감; (ii) **음이온 무질서 0 가정** — 실험 Cl(62 % disorder)→I(0 %)의 무질서 소멸 효과가 모델엔 처음부터 없음; (iii) PBEsol 고정 프로토콜 자체는 무죄일 가능성(우리 PBE도 같은 ordered인데 연화 방향은 재현) → **(i)·(ii) Li-배치/무질서 처리 쪽이 유력**. **⚠ 인용 규칙: Deng의 Cl/Br/I *간* 경향은 인용 금지(방법 의존), Li₆PS₅Cl 단일점 절대값만 소환.**
+- **판정: Deng의 halide-경향은 고립된 반대 방향** — 실험 2건(다른 그룹·다른 기법 — 단 Kim 2025 의 Li₆PS₅Cl → Li₆PS₅Br 는 열처리 뒤 −2.8 % 뿐이고 되풀이 · 오차가 적혀 있지 않음)과 우리 DFT(동일 프로토콜 comp1↔comp2 쌍)가 모두 "큰 할라이드=연화"인데 Deng만 "경화". 원인 후보(우리 추정, 검증 불가): (i) **Li@24g 고정 배치** — 실제 Li 재배치(Kraft: Cl→I에서 48h→24g 점유 이동)를 못 따라감; (ii) **음이온 무질서 0 가정** — 실험 Cl(62 % disorder)→I(0 %)의 무질서 소멸 효과가 모델엔 처음부터 없음; (iii) PBEsol 고정 프로토콜 자체는 무죄일 가능성(우리 PBE도 같은 ordered인데 연화 방향은 재현) → **(i)·(ii) Li-배치/무질서 처리 쪽이 유력**. **⚠ 인용 규칙: Deng의 Cl/Br/I *간* 경향은 인용 금지(방법 의존), Li₆PS₅Cl 단일점 절대값만 소환.**
 
 ### 7.5 Pugh·연성 — cascade mechanical_soft/ductility 테마의 문헌 좌표
 - Deng: **Li₆PS₅Cl G/B=0.28 = 23종 중 최저 = 최연성**; thiophosphate 전체 <0.5; 산화물 0.5–0.6; antiperovskite ~0.7 취성. Pugh 임계(G/B 0.57 ↔ B/G 1.75) 기준 황화물 전원 연성.

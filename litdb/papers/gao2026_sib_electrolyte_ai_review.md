@@ -256,7 +256,7 @@ Na-ion 전해질(GPE·SPE·무기 SE·하이브리드) 연구가 파편화돼 �
 | 창의 **정의** | 없음. 부류별 수치(GPE ~4.0 · SPE >4.0→~5.0 · ISE >4.5 V vs Na⁺/Na)만 | **grand-potential 상평형** (`pymatgen get_element_profile`, μ_Li 스캔, 0 K, GG phase set) = **층①(분해 onset)** | 🔴 **다른 양이다.** 리뷰 수치는 ✎ 실험 겉보기 창(LSV/CV — 동역학·부동태를 포함, `[Schw21]` 의 층②·③ 쪽)으로 보이지만 측정법이 안 적혀 있어 어느 층인지도 확정 못 한다 |
 | 궤도 근사 사용 | LUMO 정성 문장 1개 (§4b) — 에너지/전위 부호 혼동 | **고유값 갭은 ESW 에 쓰지 않는다** — fixed-occ nscf VBM/CBM 은 축 D(전자구조), ESW 는 ΔG | ✅ 우리 규율("gap ↔ ESW 분리")이 이 리뷰가 빠진 함정을 막는다. 근거 문장 = `nolan2018` §9-② (Peljo & Girault 2018 원전) |
 | 무엇이 창을 정하나 | 설명 없음 | 우리 두 무도핑 조성에서 **S²⁻ 가 산화 onset 을 정한다** (2.256 V vs Li⁺/Li · 두 조성 동일) | — |
-| **황화물 창** | *"ISEs, including **sulfide** and NASICON-type ceramics, offer wide stability windows (**>4.5 V vs Na⁺/Na**) and high intrinsic redox stability"* [198,199] | 황화물 열역학 창은 **좁다** — 우리 계(Li)에서 onset 이 S 한계 | 🔴 **진짜 긴장 (같은 Na⁺/Na 눈금 안에서)**: litdb `li2026_na_sulfide_halide_interface_review` `Fig. 3a`(원전 Tang 2018 *Chem. Mater.* 30, 163)의 `Na₃PS₄` 열역학 안정띠는 **figure-read ≈ 1.2–2.5 V vs Na⁺/Na** 다. 리뷰의 ">4.5 V" 를 뒷받침하는 인용 [198] Shimizu 2022(5 V 박막 전고체 **Li** 전지)·[199] Nie 2018(**Li** 양극 계면 리뷰)은 **둘 다 Li 계**다 ⇒ 황화물 Na SE 에 대한 근거가 없다 |
+| **황화물 창** | *"ISEs, including **sulfide** and NASICON-type ceramics, offer wide stability windows (**>4.5 V vs Na⁺/Na**) and high intrinsic redox stability"* [198,199] | 황화물 열역학 창은 **좁다** — 우리 계(Li)에서 onset 이 S 한계 | 🔴 **진짜 긴장 (같은 Na⁺/Na 눈금 안에서)**: litdb `li2026_na_sulfide_halide_interface_review` `Fig. 3a`(원전 Tang 2018 *Chem. Mater.* 30, 163)의 `Na₃PS₄` 열역학 안정띠는 **figure-read ≈ 1.2–2.5 V vs Na⁺/Na** 다 (원전 Table S2 인쇄값 1.16–2.49 V). 리뷰의 ">4.5 V" 를 뒷받침하는 인용 [198] Shimizu 2022(5 V 박막 전고체 **Li** 전지)·[199] Nie 2018(**Li** 양극 계면 리뷰)은 **둘 다 Li 계**다 ⇒ 황화물 Na SE 에 대한 근거가 없다 |
 | 기준 전극 | vs Na⁺/Na (창) · vs SHE (금속) | vs Li⁺/Li | ⛔ 수치 비교 금지 (§0) |
 
 **판정**: 🔴 **방법 차이가 아니라 정의 부재**다. 이 리뷰의 ESW 문장은 **우리 "S-limited onset" 서사와 반대 방향**이므로, 우리 원고에서 *"황화물은 창이 넓다"* 류 문장의 근거로 **절대 쓰지 않는다.** 반대로 이 리뷰를 인용해야 한다면 *"부류 개관"* 역할까지만.
@@ -336,7 +336,7 @@ Na-ion 전해질(GPE·SPE·무기 SE·하이브리드) 연구가 파편화돼 �
 **A. 계산·개념**
 - ① **제목 대비 계산 비중** — AI 절 ≈4 pp / 본문 ≈27 pp, `DFT` 8회, 자체 계산 0. 제목의 *"property-based frameworks and AI"* 는 서술의 일부일 뿐이다.
 - ② **틀이 조작적이지 않다** — `Fig. 2` 는 관계도다. 물성 → 계산법 → 순서 → 문턱이 없고(§5-4), §4.1 물성 축과 §4.2 ML 사례가 대응되지 않는다(§6).
-- ③ **ESW 주장** — *"sulfide … >4.5 V vs Na⁺/Na"* 는 양이 정의되지 않았고, 근거 [198,199] 는 Li 계, 열역학 창(`Na₃PS₄` figure-read ≈1.2–2.5 V vs Na⁺/Na, `li2026_na…` `Fig. 3a`)과 모순 (§7-①).
+- ③ **ESW 주장** — *"sulfide … >4.5 V vs Na⁺/Na"* 는 양이 정의되지 않았고, 근거 [198,199] 는 Li 계, 열역학 창(`Na₃PS₄` figure-read ≈1.2–2.5 V · 원전 인쇄값 1.16–2.49 V vs Na⁺/Na, `li2026_na…` `Fig. 3a`)과 모순 (§7-①).
 - ④ **LUMO 문장** — 에너지/전위 부호 혼동 + 인과 오류 + HOMO/LUMO ≠ ESW (§4b).
 - ⑤ **"conventional SIBs typically employ … graphite … (~2.84 V vs SHE)"** [164] — ✎ SIB 음극의 표준은 hard carbon 이고(리뷰 자신도 p.25 에서 hard carbon 을 SIB 음극으로 적는다 = 자기모순), 흑연은 카보네이트 전해질에서 Na 를 거의 삽입하지 않는다. "+2.84 V vs SHE" 는 음극 전위로 불가능한 값이다(부호 탈락 의심). [164] 는 흑연이 **양극**(음이온 삽입)인 dual-ion 셀 논문이다 → 인용 역할도 불일치.
 - ⑥ **흡착에너지 → 덴드라이트 형태 추론의 비약** — Li >~1 eV [158,159] vs Na 0.51 eV [160] 는 기판(zigzag GNR vs 흑연)·연도(2004–2009)·범함수가 다른 세 편이고 기준상태가 안 적혀 있다. ✎ **단원자 흡착에너지(원자 기준)는 도금의 구동력이 아니다** — 도금의 기준은 **금속 벌크**(응집에너지)여야 하고, SE 나 집전체가 아닌 흑연 흡착으로 SE 내 덴드라이트 형태를 논할 수 없다.

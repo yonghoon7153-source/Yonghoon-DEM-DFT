@@ -168,7 +168,7 @@ SI 표 S1 [인쇄 SI p.17–18 · 두 쪽 이어붙임 · 25 °C 값] (번호 = 
 | Li₃.₂₅Ge₀.₂₅P₀.₇₅S₄ | 95 vol.% | Silicone rubber | N-heptane | / | 0.50 | / | 1 |
 | 0.01Li₃PO₄-0.63Li₂S-0.36SiS₂ | / | Silicone rubber | N-heptane | / | 0.10 | / | 2 Inada 2003 JPS 119, 948 |
 | Li₃.₂₅Ge₀.₂₅P₀.₇₅S₄ | 95 vol.% | Silicone rubber | N-heptane | 100 μm | / | / | 3 Inada 2009 JPS 194, 1085 |
-| 80Li₂S:20P₂S₅ | 98 vol.% | Hydrocarbon | Xylene | 200 μm | / | / | 4 Fujiki 2014 JPS 248, 943 |
+| 80Li₂S:20P₂S₅ | 98 vol.% | Hydrocarbon | Xylene | 200 μm | / | / | 4 Fujiki 2014 JPS 248, 943 (원전 1저자는 Ito · Fujiki 는 둘째 · 카드 있음 `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell`) |
 | β-Li₃PS₄ | / | / | Toluene | 70 μm | 0.20 | 35 Ω cm² | 5 Nam 2015 Nano Lett. 15, 3317 |
 | β-Li₃PS₄ | / | / | ACN | 8 μm | 0.12 | 6.67 | 6 Wang 2016 JMCA 4, 8091 |
 | Li₁₀GeP₂S₁₂ | / | / | Toluene | 90 μm | 0.34 | 26.47 | 5 |

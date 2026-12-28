@@ -357,7 +357,7 @@
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [21] | Y. Chen, J. Yang, R. Dave, R. Pfeffer, Fluidization of coated group C powders, AICHE J. 54 (2008) 104–121. | ★ 식 (1) 다돌기 모형 · 식 (5) 코팅 돌기 힘 · 1 % R972 선택의 원전 — 카드 없음 |
+| [21] | Y. Chen, J. Yang, R. Dave, R. Pfeffer, Fluidization of coated group C powders, AICHE J. 54 (2008) 104–121. | ★ 식 (1) 다돌기 모형 · 식 (5) 코팅 돌기 힘 · 1 % R972 선택의 근거로 든 문헌 (원전은 R972 를 옥수수전분에 0.01–1.2 wt% · 알루미늄에 0.52–1.53 wt% 씀 · 전분 1.0 wt% 의 실험 피복 89.76 % · 1 % 를 고르라는 문장은 없음 · p.113 · 116) — 카드 있음 `chen2008_fluidization_dry_coated_group_c_powders_adhesion_sac_model` |
 | [25] | L. Jallo, Y. Chen, J. Bowen, F. Etzler, R. Dave, Prediction of inter-particle adhesion force from surface energy and surface roughness, J. Adhes. Sci. Technol. 25 (2011) 367–384. | ★ 표면 에너지 + 거칠기 → 점착력 예측의 AFM 검증 (돌기 가정의 근거 · 우리 AFM 설계) — 카드 없음 |
 | [23] | M. Capece, Z. Huang, D. To, M. Aloia, C. Muchira, R. Davé, A. Yu, Prediction of porosity from particle scale interactions: surface modification of fine cohesive powders, Powder Technol. 254 (2014) 103–113. | 같은 1저자 · Bo → 충전 기공률 (압밀 전 출발 침대) — 카드 없음 |
 | [24] | A. Yu, C. Feng, R. Zou, R. Yang, On the relationship between porosity and interparticle forces, Powder Technol. 130 (2003) 70–76. | 기공률 ↔ 입자간 힘 (Bo) 의 원 관계 — 카드 없음 |

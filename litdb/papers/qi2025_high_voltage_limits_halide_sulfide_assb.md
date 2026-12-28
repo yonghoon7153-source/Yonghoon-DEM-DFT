@@ -550,10 +550,10 @@
 
 | 코팅 물질 | 전자전도도 | 이온전도도 | 산화한계 | 코팅 효과 | Ref. |
 |---|---|---|---|---|---|
-| ZrO₂ | high | / | high | poor | [12] (Machida 2012 *SSI*) |
+| ZrO₂ | high | / | high | poor | [12] (Machida 2012 *SSI* — 원전은 ZrO₂ 가 Li⁺ 도 전자도 통하지 않는다고 적고, 0.7 mol% 는 용량 · 저항 · 유지 모두 맨 시료보다 낫다) |
 | Li₂ZrO₃ | high | medium | low | poor | [13] (Zhang/Ceder 2020 *AEM*) |
 | Li₃PO₄ | low | low | high | medium | [14, 15] |
 | Li₂SO₄ | low | low | high | medium | [14, 15] |
 | LiZr₂(PO₄)₃ | medium | medium | high | good | [5] (Wang 2021 *AEM*) |
 
-> ⚠ `Table S2` 의 근거 문헌 [12]·[13] 은 litdb 에 없다 — 각 등급이 그 문헌에 실제로 있는지 **확인하지 못했다**.
+> ⚠ `Table S2` 의 근거 문헌 [12]·[13] 은 litdb 에 없다 — 각 등급이 그 문헌에 실제로 있는지 **확인하지 못했다**. → [12] 는 카드 있음 `machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance`: ZrO₂ 의 두 등급 (전자전도도 high · 효과 poor) 은 그 문헌의 말과 맞지 않는다 (0.7 mol% 는 맨 시료보다 낫다 · 다만 1.4 · 3.5 mol% 는 첫 방전이 맨 시료보다 작다).

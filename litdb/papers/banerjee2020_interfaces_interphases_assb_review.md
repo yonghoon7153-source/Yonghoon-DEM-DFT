@@ -40,8 +40,8 @@
 | **`Fig. 17`** | *"Necessary criteria for an effective cathode coating for ASSBs. Reproduced with permission from ref 51. Copyright 2019 American Chemical Society."* — 그림 제목 *"Screening of Coating Materials"* | ✅ 요청서의 **'코팅 물질 표'** |
 | (본문 한 줄) | 지면 6890 *"Banerjee et al. also used AIMD to study the NCA−LPSCl interface where the P−O bond forms along with the S−S, Ni−S, and Co−S bonds, agreeing well with the thermodynamic calculations."* — 번호 없는 인용 · 그림 0 | AIMD 는 **문장 한 줄**로만 있다 |
 
-⇒ **답**: 요청서의 그림은 이 리뷰가 아니라 **원전 ref 51 = Banerjee et al., *ACS Appl. Mater. Interfaces* 11, 43138–43145 (2019)** (*"Revealing Nanoscale Solid−Solid Interfacial Phenomena for Long-Life and High-Energy All-Solid-State Batteries"*) 의 그림이고, 이 리뷰에서는 **`Fig. 18a` (혼합 곡선) · `Fig. 17` (코팅 표)** 로 다시 실렸다. 요청서의 'Fig. 4 · Fig. 8' 은 **원전 안의 그림 번호일 가능성이 높다 (추정 — 원전 PDF 가 없어 확인 못 함)**. 원전은 **지금도 litdb 에 없다** (이 리뷰 참고문헌에 ref 51 과 ref 327 로 두 번 실렸다 · §9a).
-이 리뷰의 재수록에서 확인되는 사실 둘: ① 혼합 곡선의 세로축은 **eV/f.u.** 이고 f.u. 정의가 그림 · 캡션 · 본문 어디에도 없다 (§4c — 우리 meV/atom 과 단위부터 다르다) ② 코팅 표에서 **Li₂ZrO₃ 는 σ · 띠틈 칸에만** 있고 반응에너지 · 전압창 칸에는 없다 (§3d).
+⇒ **답**: 요청서의 그림은 이 리뷰가 아니라 **원전 ref 51 = Banerjee et al., *ACS Appl. Mater. Interfaces* 11, 43138–43145 (2019)** (*"Revealing Nanoscale Solid−Solid Interfacial Phenomena for Long-Life and High-Energy All-Solid-State Batteries"*) 의 그림이고, 이 리뷰에서는 **`Fig. 18a` (혼합 곡선) · `Fig. 17` (코팅 표)** 로 다시 실렸다. 요청서의 'Fig. 4 · Fig. 8' 은 **원전 안의 그림 번호다 (원전에서 확인 — Fig. 4 = 혼합 반응 · AIMD, Fig. 8 = 코팅 표)**. 원전은 **카드 있음** `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd` (이 리뷰 참고문헌에 ref 51 과 ref 327 로 두 번 실렸다 · §9a).
+이 리뷰의 재수록에서 확인되는 사실 둘: ① 혼합 곡선의 세로축은 **eV/f.u.** 이고 f.u. 정의가 그림 · 캡션 · 본문 어디에도 없다 (§4c — 우리 meV/atom 과 단위부터 다르다 · 원전 Fig. 4a 는 eV/atom 이고 f.u. 는 NCA 108 원자 단위면 맞는다 [카드 산술]) ② 코팅 표에서 **Li₂ZrO₃ 는 σ · 띠틈 칸에만** 있고 반응에너지 · 전압창 칸에는 없다 (§3d). 원전 Fig. 8 에는 Li₂ZrO₃ 행이 있다 (E_rxn 0 (NCA) · −0.13 (LPSCl) eV/atom · 창 0.34–3.41 V).
 
 ### 0d. 가져올 것 / 못 가져올 것
 - ✅ **가져올 것**: 계면 지도 (13 시나리오 · `Fig. 1`) · 화학 반응과 전기화학 분해를 **실험으로 가르는 설계** (`Fig. 14` — 액체 셀로 충전한 NCA 를 LPSCl 과 섞기) · 코팅 5 요건 (`Fig. 17`) · 계산 세 접근의 분류 (§6.1) · 341 편 참고문헌 지도 (§9).
@@ -83,7 +83,7 @@
 | Li₃YCl₆ | `Fig. 3d` 0.6–4.23 V · 실험 분해 개시 *"4.2 V"* (`Fig. 5a` 평탄 figure-read ≈ 4.1 V) | stated · figure-read |
 | 산화 순서 | 염화물 > 산화물 > 황화물 > 질화물 (Li₃YCl₆ > LLZO > LPS > LiPON) · 음이온 전하밀도 N³⁻ > S²⁻ > O²⁻ > Cl⁻ 와 대응 (지면 6882) | stated |
 | 측정 규약 | 평판 Ti 집전체 CV = 반응 면적 부족 → 창 과대 (5–10 V 주장의 원인) · **SE + 탄소 복합 전극**으로 재면 grand potential 과 맞는 봉우리 (`Fig. 3a,c`) · *"should be widely applied for all kinds of SEs"* | stated |
-| LPSCl 가역 redox | 0–4 V 가역 · 4 V 산화에 S · P₂S₅ (XPS) · 계면 임피던스 **2 자릿수 ↑** · 1.3 V 방전 뒤 PS₄³⁻ 복귀 · LiCl 은 첫 산화 뒤 redox 불참 · 0 V 에 Li₃P · Li₂S (ref 41) — `Fig. 8b` 막대 figure-read ≈ OCV 10^1.7 → 4.2 V 10^3.8 → 1.3 V 10^2.2 → 0 V 10^2.6 Ω | stated + figure-read |
+| LPSCl 가역 redox | 0–4 V 가역 · 4 V 산화에 S · P₂S₅ (XPS) · 계면 임피던스 **2 자릿수 ↑** · 1.3 V 방전 뒤 PS₄³⁻ 복귀 · LiCl 은 첫 산화 뒤 redox 불참 · 0 V 에 Li₃P · Li₂S (ref 41) — `Fig. 8b` 막대 figure-read ≈ OCV 10^1.7 → 4.2 V 10^3.8 → 1.3 V 10^2.2 → 0 V 10^2.6 Ω (원전 Tan 2019 Fig. 5 의 0 V 는 1.3 V 다음이 아니라 곧바로 방전한 다른 셀) | stated + figure-read |
 
 ### 3b. 양극–황화물 화학 반응 — 계산 (축 B③)
 
@@ -92,8 +92,8 @@
 | LCO–LGPS · LCO–LPS (Li₃PS₄) | **−340 · −405 meV/atom** · Li₀.₅CoO₂ 와 **−499 · −564** | ref 11 (Zhu 2016 · litdb ✅) stated · `Fig. 10` figure-read 과 일치 (LPS–LCO 최소 x ≈ 0.42–0.48 · L0.5CO 최소 x ≈ 0.40) |
 | LLZO–LCO / Li₀.₅CoO₂ | *"1/53 meV per atom"* (부호 생략 인쇄) · `Fig. 10` L0.5CO 점선 figure-read ≈ −40 | stated / figure-read (얇은 점선이라 판독 불확실) |
 | 산물 (LCO–황화물) | Co₉S₈ · Li₂SO₄ · Li₃PO₄ · Co⁴⁺ 가 반응을 키운다 · 황화물이 TM 을 Co²⁺ 로 환원 (산화물 SE 와는 반대로 Li₀.₅CoO₂ 가 생김) | stated |
-| **NCA–LPSCl · LNO–LPSCl** (`Fig. 18a`, ref 51) | **NCA 최소 ≈ −21 eV/f.u. @ x ≈ 0.37** · **LNO 최소 ≈ −1.3 eV/f.u. @ x ≈ 0.5–0.6** · 산물 주석 *"Li₃PO₄, LiCl, Ni₃S₄, etc"* (x ≈ 0.07–0.12 구간) | figure-read ≈ — ⛔ **세로축 eV/f.u. · f.u. 정의 없음 · NCA 의 충전 상태 표기 없음** (§4c) |
-| Na 계 (`Fig. 12a`, ref 80) | 층상 산화물 (특히 NaNiO₂ · NaCoO₂) 이 Na₃PS₄ · Na₃PSe₄ 와 가장 크게 반응 · 폴리음이온 양극 (NaFePO₄ 등) 은 작다 · SbS₄ 계가 PS₄ · PSe₄ 보다 안정 · 산화물 SE (Na₃Zr₂Si₂PO₁₂) 가 가장 안정 · 반응 부피 변화도 같이 표시 | stated + 색지도 (눈금 −0.6–0 · 단위 *"eV"* 만 · per atom 표기 없음) |
+| **NCA–LPSCl · LNO–LPSCl** (`Fig. 18a`, ref 51) | **NCA 최소 ≈ −21 eV/f.u. @ x ≈ 0.37** · **LNO 최소 ≈ −1.3 eV/f.u. @ x ≈ 0.5–0.6** · 산물 주석 *"Li₃PO₄, LiCl, Ni₃S₄, etc"* (x ≈ 0.07–0.12 구간) | figure-read ≈ — ⛔ **세로축 eV/f.u. · f.u. 정의 없음 · NCA 의 충전 상태 표기 없음** (§4c) · 원전 Fig. 4a 는 방전 상태 NCA · eV/atom · 최저 NCA ≈ −0.47 · LNO ≈ −0.12 [판독] |
+| Na 계 (`Fig. 12a`, ref 80) | 층상 산화물 (특히 NaNiO₂ · NaCoO₂) 이 Na₃PS₄ · Na₃PSe₄ 와 가장 크게 반응 · 폴리음이온 양극 (NaFePO₄ 등) 은 작다 · SbS₄ 계가 PS₄ · PSe₄ 보다 안정 · 산화물 SE (Na₃Zr₂Si₂PO₁₂) 가 가장 안정 · 반응 부피 변화도 같이 표시 | stated + 색지도 (눈금 −0.6–0 · 단위 *"eV"* 만 · per atom 표기 없음 — 원전 식 (3) 은 원자당 · 원전 Fig. 4 의 막대 왼끝 ≈ −0.70 [판독]) |
 
 ### 3c. 양극–황화물 반응 — 실험
 
@@ -101,7 +101,7 @@
 - **방전 상태 계면 산물**: NiS · CoS · MnS · Li₂S · LiPₓCl_y · LiCl / **사이클 뒤**: Mn₃(PO₄)₂ 또는 Ni₃(PO₄)₂ · Li₃PO₄ · POₓ · SOₓ (2 < x < 3) — *"electrochemical delithiation makes oxygen more reactive with P and S"* (지면 6891).
 - ★ **화학 반응만 떼는 설계** (`Fig. 14`, ref 51): NCA (LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂) 를 **액체 반쪽전지에서 4.3 V 까지 충전** (C/100 + 4.3 V 정전압 · figure-read ≈ 200 mAh g⁻¹ ≈ Li₀.₂₈ — 위 가로축) → 꺼내 LPSCl 과 막자 혼합 → XRD · Raman: **결정성 Ni₃S₄ (그림 범례) · Li₃PO₄ · LiCl** 이 충전 상태에서 뚜렷 · 미충전 혼합은 약함 · **LNO 코팅 NCA@4.3 V + LPSCl 은 산물 피크 없음 · Raman PS₄³⁻ (≈ 420 cm⁻¹) 유지** (본 그림). ⚠ 본문은 *"NiS"* 라 쓰고 그림은 *"Ni₃S₄"* (§10-2). ⛔ 이 Li₀.₂₈ (4.3 V) 를 [혁주] y 격자의 전압 라벨로 옮기지 않는다 (stage 1 카드 §5b · G5 — §7b).
 - TEM: LCO–Li₂S·P₂S₅ 계면 비정질 층 (ref 10) · Co · P · S 상호확산 **≈ 50 nm** · Li₂SiO₃ 코팅이 **≈ 30 nm** 로 줄임 (§6.2).
-- XPS: NCA–LPSCl 사이클 뒤 **PO₃⁻ · SO₃⁻ · PSO⁻** (ref 51).
+- XPS: NCA–LPSCl 사이클 뒤 **PO₃⁻ · SO₃⁻ · PSO⁻** (ref 51). (원전의 배정 이름은 P₂Sₓ · P–O 결합 · Ni₃S₄ 또는 NiS₂ (p.43140) 와 Li₂Sₓ · P₂Sₓ (충전 뒤 · p.43144) 이고 PO₃⁻ · SO₃⁻ · PSO⁻ 는 원문 · SI 에 없다)
 - cryo-STEM (`Fig. 33`, 본 그림): NCA–LPSCl 계면에 **Co · S 편석** (점선 띠 · 50 nm 눈금자 대비 수십 nm — 저자가 그린 점선이라 정량 아님) · Cl 도 계면 쪽에 몰린 것처럼 보인다 (본문 언급 없음) · LNO 코팅이 이를 막음 (본문 · ref 327).
 - 산화물 SE (대조): LLZO–LCO 어닐 → Co · La · Zr 상호확산 · 계면 ≈ 20 nm (250 °C) / ≈ 100 nm (500 °C) · La₂CoO₃ (Ogumi · ref 89) · LaCoO₃ · Li₂CO₃ · *"Li₂ZrO₇"* (⚠ 오기로 보임 — La₂Zr₂O₇) (Vardar · ref 91) · Al 이 어디로든 확산 → 정방정 LLZO (10⁻⁷ S/cm) · Li₂CO₃ 는 산소 분위기 350 °C 처리로 제거.
 
@@ -119,9 +119,9 @@
 | Li₇La₃Zr₂O₁₂ | 1.3 | 0.0073 | −0.0059 | −0.19 | 11 | −9 | 0.06–2.92 (→ 3.32) |
 | Li₂La₂Ti₃O₁₀ | 1.5 | 0.02 | −0.015 | −0.13 | 5.5 | −9.3 | 1.16–3.71 |
 | (기준) Li₆PS₅Cl | — | — | — | — | — | — | 1.73–2.36 (→ 3.30) |
-| (기준) NCA | — | — | — | — | — | — | 2.63–4.30 (작동 범위로 보인다) |
+| (기준) NCA | — | — | — | — | — | — | 2.50–4.30 (작동 범위 · 원전 2.5–4.3 V · 12-28 고침) |
 
-- R_c = 확산 채널 반경 (Å · 본문 *"in Å"*) · E_hull 은 eV/atom (본문). **E_rxn · ΔV 는 단위가 인쇄돼 있지 않다** — E_rxn 은 eV/atom 으로 보이고 (§4c 의 LNO 내부 대조가 그 읽기와 맞는다 · 추정) ΔV 는 % 로 보인다 (추정).
+- R_c = 확산 채널 반경 (Å · 본문 *"in Å"*) · E_hull 은 eV/atom (본문). **E_rxn · ΔV 는 단위가 인쇄돼 있지 않다** — E_rxn 은 eV/atom 으로 보이고 (§4c 의 LNO 내부 대조가 그 읽기와 맞는다 · 추정) ΔV 는 % 로 보인다 (추정). → 원전 Fig. 8 설명문이 E_rxn 은 eV/atom, ΔV 는 % 로 적는다 (p.43143).
 - 연한 막대 = 첫 산화 계단 뒤 다음 계단까지로 읽힌다 (LLZO 2.91 → 3.30 V 가 [Zhu15] 의 O₂ 방출 개시와 같다 — 우리 해석 · 범례 없음). 세로 점선 둘: 파랑 ≈ 2.36 V (LPSCl 산화 한계와 같은 자리) · 빨강 ≈ 2.52 V (의미 범례 없음).
 - 🔎 창 막대는 **[Zhu15] SI Table S3 값과 같다** (`zhu2015_esw_grand_potential_origin`: LTO 1.75–3.71 · LiNbO₃ 1.74–3.88 (3.92 Nb₂O₅) · Li₂SiO₃ 0.76–3.74 (3.78 SiO₂) · LLZO 0.05–2.91) — figure-read 가 ±0.03 V 안에서 다 맞는다 ⇒ 이 칸은 Zhu 2015 값을 옮긴 것이다 (우리 판독 근거).
 - ④ 이온/전자 표 (그림 안 인쇄 텍스트):
@@ -134,7 +134,7 @@
 | *"LiLa(PO₄)₃"* ⚠ | 6.35×10⁻⁸ (553 K) | 5.22 |
 
   이 표는 **[Xiao19] Table 2 와 같은 값이다** (`xiao2019_cathode_coating_screening` §4a: Li₂ZrO₃ mp-31941 · Ea 0.48 eV · ~10⁻⁴ (598 K) · 3.99 eV) · ⚠ *"LiLa(PO₄)₃"* 는 전하가 안 맞는다 — [Xiao19] 의 **LiLa(PO₃)₄** 를 잘못 옮긴 것 (§10-6).
-- ⭐ **Li₂ZrO₃ 는 이 표에만 있다** — 반응에너지 칸 (E_rxn^NCA · E_rxn^SE) · 전압창 칸에는 없다. 리뷰 안에서 LZO 라는 이름이 다시 나오는 곳은 `Fig. 15` 도식 (*"Apply Resistive Coating (LNO, LTO, LZO etc.)"*) 과 본문의 *"Li₂O-ZrO₂"* (삼원 코팅 목록) 둘뿐이다.
+- ⭐ **Li₂ZrO₃ 는 이 표에만 있다** — 반응에너지 칸 (E_rxn^NCA · E_rxn^SE) · 전압창 칸에는 없다 (원전 Fig. 8 에는 있다 — 0 · −0.13 eV/atom · 0.34–3.41 V). 리뷰 안에서 LZO 라는 이름이 다시 나오는 곳은 `Fig. 15` 도식 (*"Apply Resistive Coating (LNO, LTO, LZO etc.)"*) 과 본문의 *"Li₂O-ZrO₂"* (삼원 코팅 목록) 둘뿐이다.
 
 **본문의 5 요건** (지면 6895–6896 · stated):
 1. **상안정** — E_hull 낮을수록 (`Fig. 17` 첫 칸 · refs 51, 99–101 ⚠ 100–101 은 내용이 안 맞는다 · §9d).
@@ -145,13 +145,13 @@
 
 **코팅 효과 소환값**:
 - LNO 2 wt% on NCA: CE · 방전 용량 · 양극 전하이동 저항 개선 (ref 51) · 장기 임피던스 안정 (`Fig. 13c–e`) — ⚠ `Fig. 13e` 에서 코팅 복합체의 **절대 임피던스는 모든 시각에서 무코팅보다 크다** (§10-2).
-- LTO on LCO: 양극 저항 **900 → 20 Ω** (stated · refs 51, 82 ⚠ 82 는 LBO 논문) · `Fig. 18b` figure-read ≈ (반원 지름 · 0.5 Hz 점 기준): 무코팅 ≈ 890 Ω → 1 nm ≈ 114 · 2 ≈ 66 · **5 ≈ 44 (최소)** · 7 ≈ 57 · 10 ≈ 59 · 20 ≈ 65 · **30 nm ≈ 111 Ω** (비단조) · `Fig. 18c` 첫 충전 기울기는 **≥ 20 nm 에서 사라진다** (ref 83 Ohta 2006).
-- ZrO₂ 0.7 wt% on NMC: 50 사이클 용량 120 mAh/g · 유지 95 % vs 무코팅 110 mAh/g · < 30 % · 무코팅 임피던스 600 → 1550 Ω/cm² · 코팅은 거의 불변 (ref 115).
+- LTO on LCO: 양극 저항 **900 → 20 Ω** (stated · refs 51, 82 ⚠ 82 는 LBO 논문) · `Fig. 18b` figure-read ≈ (반원 지름 · 0.5 Hz 점 기준): 무코팅 ≈ 890 Ω → 1 nm ≈ 114 · 2 ≈ 66 · **5 ≈ 44 (최소)** · 7 ≈ 57 · 10 ≈ 59 · 20 ≈ 65 · **30 nm ≈ 111 Ω** (비단조) · `Fig. 18c` 첫 충전 기울기는 **≥ 20 nm 에서 사라진다** (ref 83 Ohta 2006). (원전 p.2227 은 **910 → 44 Ω** (5 nm) · *"20 times smaller"* — 20 은 Ω 가 아니라 배수)
+- ZrO₂ 0.7 wt% on NMC: 50 사이클 용량 120 mAh/g · 유지 95 % vs 무코팅 110 mAh/g · < 30 % · 무코팅 임피던스 600 → 1550 Ω/cm² · 코팅은 거의 불변 (ref 115). (원전 Machida 2012: **0.7 mol%** · 첫 방전 맨 시료 약 105 ↔ 코팅 120 mAh/g · 50 사이클 뒤 코팅 115 mAh/g ↔ 맨 시료 유지 약 71 % [판독 Fig. 4a] · 계면 저항 첫 충전 뒤 670 ↔ 250 Ω·cm² · 맨 시료 30 사이클 뒤 ≈ 1,320–1,440 Ω·cm² [판독 Fig. 5a] · `machida2012_…`)
 - 이원 산화물 (ZrO₂ · Al₂O₃ · SiO₂) 은 Li 운반자가 없어 *활성화* 가 필요 — ① 충방전 중 전기화학 리튬화 ② 전극 열처리 중 양극 → 코팅 Li 확산 ③ 표면 LiOH · Li₂CO₃ · Li₂O 와의 반응 · 삼원 산화물 (Li₂SiO₃ · LTO · LiTaO₃ · LiAlO₂ · **Li₂O–ZrO₂** · LiNbO₃) 이 가장 흔하다 (refs 114–122) · Li₂SiO₃ > SiO₂ (ref 117).
 - 비정질 LNO **10⁻⁵ S/cm** vs 결정 **10⁻¹¹ S/cm** (지면 6897) ⚠ 같은 쪽 앞 문단은 비정질 LiNbO₃ / Li₃Nb₄O₆ 를 **10⁻⁶ S/cm** 로 적는다.
 - 산화물 SE 쪽: Nb 층 → LCO–LLZO 계면 2600 → 150 Ω/cm² · 확산 길이 100 → 20 nm (refs 107–108) · LBO: 35 → 80 mAh/g · CE 54 → 84 % (ref 109) · NbO₂ 가 LATP–LCO 의 Co₃O₄ 상변화 억제 (ref 110).
 - 할라이드 SE (Li₃InCl₆ · Li₃YCl₆) 를 코팅으로 (LCO 와 안정 · 4.2 V) · 5 V 급은 불화물.
-- **장기 열화**: Al₂O₃ 45 층 ALD 가 LCO–LGPS 33 사이클 Co 분포를 35 → 17 nm (Woo · ⚠ ref 82 로 인쇄 · Woo 2012 는 ref 86) · LNO 층에 100 사이클 뒤 Co (`Fig. 19a,b` EELS — 본 그림: 코팅 ≈ 2.5–3 nm · 사이클 뒤 코팅 안 Co 신호 figure-read ≈ 3.3×10⁵ counts vs 벌크 ≈ 5×10⁵) · XPS 에 Co–S · −S⁰− · 아황산 · 황산 (`Fig. 19c` — ⚠ *"c-LCO"* 행 Ge 3d 창에 **Ta 4f** 봉우리가 보인다 → Ta 를 포함한 코팅이다 · 본문은 *"LNO-coated"* 로만 씀).
+- **장기 열화**: Al₂O₃ 45 층 ALD 가 LCO–LGPS 33 사이클 Co 분포를 35 → 17 nm (Woo · ⚠ ref 82 로 인쇄 · Woo 2012 는 ref 86) · LNO 층에 100 사이클 뒤 Co (`Fig. 19a,b` EELS — 본 그림: 코팅 ≈ 2.5–3 nm · 사이클 뒤 코팅 안 Co 신호 figure-read ≈ 3.3×10⁵ counts vs 벌크 ≈ 5×10⁵) · XPS 에 Co–S · −S⁰− · 아황산 · 황산 (`Fig. 19c` — ⚠ *"c-LCO"* 행 Ge 3d 창에 **Ta 4f** 봉우리가 보인다 → Ta 를 포함한 코팅이다 · 본문은 *"LNO-coated"* 로만 씀). (원전 Zhang 2018: 코팅은 LiNb₀.₅Ta₀.₅O₃ 1 wt% (SI Fig. S1) · Co 황화물은 XPS 만으로 확정 못 한다고 적고 (p.22231) 산화된 황은 SOₓ 로만 표시한다 · `zhang2018_…`)
 
 ### 3e. 작동창 · 첫 CE · 탄소 (축 B② · B③)
 - LSiPSCl (25 mS/cm) 첫 CE **39 %** vs Li₉.₆P₃S₁₂ (10⁻⁴ S/cm) **73 %** (ref 6 = litdb `kato2016_high_power_assb_lsipscl_superionic`).
@@ -213,14 +213,14 @@
 
 ### 4c. pseudo-binary — **단위 함정** (`Fig. 10` vs `Fig. 18a`) ★★
 - `Fig. 10` (ref 11 Zhu 2016): **meV/atom** · x = SE 몰분율 — 우리 `InterfacialReactivity(norm=True)` 와 같은 정규화.
-- `Fig. 18a` (ref 51 Banerjee 2019): **eV/f.u.** · x 는 *"(1−x) LiPSCl + x NCA"* (위 축 *"x LiNbO₃"*) — **f.u. 정의가 그림 · 캡션 · 본문 어디에도 없다**.
-- **우리 산수 (원전 안의 내부 대조)**: LNO 곡선을 *혼합 화학식단위* (LPSCl 13 원자 + LiNbO₃ 5 원자 · x = 화학식 분율) 로 읽으면 최소 −1.3 eV/f.u. @ x ≈ 0.5–0.6 → **−0.14 ~ −0.16 eV/atom** — 같은 원전의 `Fig. 17` E_rxn^SE(LiNbO₃) **−0.16** 과 맞는다. 같은 읽기를 NCA 곡선 (NCA = LiMO₂ 4 원자) 에 적용하면 −21 eV/f.u. @ x ≈ 0.37 → **≈ −2.2 eV/atom** — 문헌 · 우리 범위 (−0.3 ~ −0.7 eV/atom) 의 3–7 배라 맞지 않는다 ⇒ NCA 쪽은 **더 큰 화학식단위 (정수 슈퍼셀 꼴 조성)** 로 넣었을 가능성이 높다 (추정 · 예: 80 원자 꼴이면 ≈ −0.56 eV/atom).
-- ⇒ **`Fig. 18a` 두 곡선의 깊이 비 (≈ 16 배) 를 반응성 비로 읽지 않는다** — 같은 축에 그렸지만 f.u. 크기가 다를 수 있다. 원전 (ref 51) 의 방법 절로 확정할 때까지 이 그림에서는 **곡선 모양 (최소 위치 · 산물 이름)** 만 쓴다.
+- `Fig. 18a` (ref 51 Banerjee 2019): **eV/f.u.** · x 는 *"(1−x) LiPSCl + x NCA"* (위 축 *"x LiNbO₃"*) — **f.u. 정의가 그림 · 캡션 · 본문 어디에도 없다**. 원전 Fig. 4a 는 eV/atom 으로 그렸다 (식 (S1) 이 총 원자 수로 나눔).
+- **우리 산수 (원전 안의 내부 대조)**: LNO 곡선을 *혼합 화학식단위* (LPSCl 13 원자 + LiNbO₃ 5 원자 · x = 화학식 분율) 로 읽으면 최소 −1.3 eV/f.u. @ x ≈ 0.5–0.6 → **−0.14 ~ −0.16 eV/atom** — 같은 원전의 `Fig. 17` E_rxn^SE(LiNbO₃) **−0.16** 과 맞는다. 같은 읽기를 NCA 곡선 (NCA = LiMO₂ 4 원자) 에 적용하면 −21 eV/f.u. @ x ≈ 0.37 → **≈ −2.2 eV/atom** — 문헌 · 우리 범위 (−0.3 ~ −0.7 eV/atom) 의 3–7 배라 맞지 않는다 ⇒ NCA 쪽은 **더 큰 화학식단위 (정수 슈퍼셀 꼴 조성)** 로 넣었을 가능성이 높다 (추정 · 예: 80 원자 꼴이면 ≈ −0.56 eV/atom). → 원전 Table S1 로 풀면 NCA 단위는 **108 원자** (Li₂₇Ni₂₃Co₃AlO₅₄) 이고 원자당 최저는 ≈ −0.47 eV/atom [판독 Fig. 4a · 카드 산술].
+- ⇒ **`Fig. 18a` 두 곡선의 깊이 비 (≈ 16 배) 를 반응성 비로 읽지 않는다** — 같은 축에 그렸지만 f.u. 크기가 다를 수 있다. 원전 (ref 51) 의 방법 절로 확정할 때까지 이 그림에서는 **곡선 모양 (최소 위치 · 산물 이름)** 만 쓴다. → 원전에서 확인: 원자당 최저는 NCA ≈ −0.47 ↔ LNO ≈ −0.12 eV/atom [판독 Fig. 4a] 로 약 4 배 차이고, LNO 를 같은 원전 Fig. 8 의 인쇄값 −0.16 으로 잡으면 약 3 배다 (LNO 값이 원전 안에서 둘로 갈린다).
 
 ### 4d. AIMD
-- **Tang 2018** (`Fig. 12b` · 본 그림): NaCoO₂ / Na₀.₅CoO₂ – Na₃PS₄ 계면 AIMD (캡션 *"70 ps"* · 그림 세로축 ≈ 60 ps) · S–O · Co–S 쌍 RDF 를 **시간 축 히트맵**으로 · 기준상 RDF (Na₆S₂O₉ · Na₂S₂O₇ · CoSO₄ · Co₂(SO₄)₃ · Co₉S₈ · CoS₂ · Co₃S₄) 와 겹쳐 산물을 판정 · **S–O 는 충전 (Na₀.₅CoO₂) 에서만 즉시 생기고 · Co–S 는 둘 다** · Na–Na 결합은 충전 계면에서 사라진다 (stated).
+- **Tang 2018** (`Fig. 12b` · 본 그림): NaCoO₂ / Na₀.₅CoO₂ – Na₃PS₄ 계면 AIMD (캡션 *"70 ps"* · 그림 세로축 ≈ 60 ps) · S–O · Co–S 쌍 RDF 를 **시간 축 히트맵**으로 · 기준상 RDF (Na₆S₂O₉ · Na₂S₂O₇ · CoSO₄ · Co₂(SO₄)₃ · Co₉S₈ · CoS₂ · Co₃S₄) 와 겹쳐 산물을 판정 · **S–O 는 충전 (Na₀.₅CoO₂) 에서만 즉시 생기고 · Co–S 는 둘 다** · Na–Na 결합은 충전 계면에서 사라진다 (stated). (원전 Tang 2018 Fig. 7 은 방전 ≈ 69 · 충전 ≈ 61 ps [판독] 이고, 원문은 Na–Na 봉우리가 **방전** 계면에서 끝까지 남는다고만 적는다 · p.168)
 - **Banerjee (NCA–LPSCl)**: P–O · S–S · Ni–S · Co–S 결합 형성 (본문 한 줄 · 조건 0).
-- ⚠ 두 계산 다 functional · 온도 · 셀 · 앙상블이 리뷰에 없다 → 우리 MD 관측창 규칙 (`D-2026-10-05-md-observation-window` · Ea₁ = kT ln(ν₀ t n)) 을 대려면 원전이 필요하다.
+- ⚠ 두 계산 다 functional · 온도 · 셀 · 앙상블이 리뷰에 없다 → 우리 MD 관측창 규칙 (`D-2026-10-05-md-observation-window` · Ea₁ = kT ln(ν₀ t n)) 을 대려면 원전이 필요하다. → 원전에서 확인: 둘 다 PBE · Γ 점 · 2 fs · 비스핀 · NpT 뒤 NVT 300 K — Tang 2018 (p.166) · Banerjee 2019 (SI · 50 ps · 절반 충전 NCA).
 
 ### 4e. 코팅 스크리닝 지표 (`Fig. 17`)
 E_hull · E_rxn (양극 · SE 각각) · ΔV (반응 부피 변화 — Tang 2018 의 짝 지표) · grand-potential 창 · R_c · σ · 띠틈 — Xiao 2019 (ref 99) 다목적 깔때기와 같은 계열이고, 실제로 σ · 띠틈 표와 창 막대는 각각 [Xiao19] · [Zhu15] 값을 옮긴 것이다 (§3d).
@@ -244,7 +244,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 5a,b | LPSCl–C vs LYC–C 충전 (2.3 V 기울기 vs ≈ 4.1 V 평탄) · LCO 셀 첫 CE 94.8 / 94.2 / 84.0 % (b 축 vs Li₀.₅In · 본 그림) | 할라이드 vs 황화물 산화의 실측 대조 |
 | 6a,b | NCM 입경 효과 · LCO–LGPS 탄소 유무 첫 충전 기울기 (안 봄) | — |
 | 7a–d | CB vs VGCF SEM · 충전 곡선 · 첫 CE 71 → 78 % (안 봄) | 탄소 표면적 ↔ 분해 속도 |
-| 8a–c | LPSCl–C CV 0–4.2 V · 상태별 Nyquist · 가역 경로 도식 (ref 41 · 본 그림) | 4.2 V 산물 S · P₂S₅ · LiCl · 임피던스 10^1.7 → 10^3.8 Ω (figure-read) |
+| 8a–c | LPSCl–C CV 0–4.2 V · 상태별 Nyquist · 가역 경로 도식 (ref 41 · 본 그림) | 4.2 V 산물 S · P₂S₅ · LiCl · 임피던스 10^1.7 → 10^3.8 Ω (figure-read) · 원전에서 LiCl 은 반응식의 산물 (XRD 로는 양이 적어 안 잡힘 · p.2422) |
 | 9a,b | Li₇P₃S₁₁–C · Li₂S–Li₇P₃S₁₁–C 용량 · dQ/dV (안 봄) | — |
 | 10 | SE–LCO / SE–L0.5CO mutual 반응에너지 (meV/atom · ref 11 · 본 그림) | ✅ 우리와 같은 정규화 · LPS −405 / −564 · LGPS −340 / −499 |
 | 11a,b | NCM–LPS vs NCM–LATP 50 사이클 · EIS (ref 79 · 캡션 '150 °C' 의문 · 본 그림) | 인산염 SE 의 낮은 반응성 실측 (50 사이클 figure-read ≈ 86 vs 77 mAh/g) |
@@ -255,7 +255,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 16a–c | LLZO–LCO 500 °C XRD · FIB · EDX (ref 91 · 안 봄) | — |
 | 17 | 코팅 스크리닝 네 칸 (ref 51 · 창 = [Zhu15] · σ / 띠틈 = [Xiao19] · 본 그림 · 확대 판독) | ★ 요청서의 '코팅 표' · Li₂ZrO₃ 는 σ · 띠틈 칸만 |
 | 18a–c | NCA–LPSCl · LNO–LPSCl pseudo-binary (eV/f.u.) · LTO@LCO 두께별 Nyquist · 충전 곡선 (refs 51 · 83 · 본 그림 · 확대 판독) | ★ 요청서의 '혼합 반응에너지' · ⛔ 단위 함정 (§4c) · 두께 비단조 |
-| 19a–c | LNO@LCO 100 사이클 Co 확산 EELS · LGPS XPS 1/10/100 사이클 (ref 127 · 본 그림) | 코팅의 장기 열화 실측 · Ta 4f (코팅 조성 확인 필요) |
+| 19a–c | LNO@LCO 100 사이클 Co 확산 EELS · LGPS XPS 1/10/100 사이클 (ref 127 · 본 그림) | 코팅의 장기 열화 실측 · Ta 4f (코팅은 LiNb₀.₅Ta₀.₅O₃ 1 wt% · 원전 SI Fig. S1) |
 | 20a–f | operando 압력 · SEM · FIB 균열 · 첫 CE · X선 CT (Sn) (본 그림) | ⚠ 압력 축 단위 10⁵ Pa — 본문 10 배 오기 |
 | 21a–h | 체적 변화 상쇄 도식 (안 봄) | — |
 | 22a,b | Li₂S–Li₆PS₅Br 2D-EXSY NMR · Li₂S–LiI 고용체 (안 봄) | — |
@@ -310,7 +310,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 
 | 우리 원장의 물음 | 이 리뷰 | 판정 |
 |---|---|---|
-| LPSCl–LZO 반응에너지의 문헌값 | **없다** — `Fig. 17` 반응 칸에 Li₂ZrO₃ 가 없다 | 같은 양의 문헌값은 **[Xiao19]** (litdb ✅ `xiao2019_cathode_coating_screening` §4c): **LPSCl/Li₂ZrO₃ −88 meV/atom (MP2018) · 산물 Li₂S · Li₃PO₄ · Li₂ZrS₃ · LiCl** — 우리 −92 와 4 meV/atom 차 · **Zr 쪽 산물이 다르다 (Li₂ZrS₃ ↔ ZrO₂)** = hull 세대가 산물 목록을 바꾼다 |
+| LPSCl–LZO 반응에너지의 문헌값 | **없다** — `Fig. 17` 반응 칸에 Li₂ZrO₃ 가 없다 (원전 Fig. 8 에는 −0.13 eV/atom) | 같은 양의 문헌값은 **[Xiao19]** (litdb ✅ `xiao2019_cathode_coating_screening` §4c): **LPSCl/Li₂ZrO₃ −88 meV/atom (MP2018) · 산물 Li₂S · Li₃PO₄ · Li₂ZrS₃ · LiCl** — 우리 −92 와 4 meV/atom 차 · **Zr 쪽 산물이 다르다 (Li₂ZrS₃ ↔ ZrO₂)** = hull 세대가 산물 목록을 바꾼다 |
 | NCA–LPSCl 혼합 곡선 | `Fig. 18a` (eV/f.u. · NCA 충전 상태 미표기 · AIMD 없음) | ⛔ 같은 축 비교 금지 (stage 1 §5b) — **각자 축 안의 순서만**: 문헌 LNO–LPSCl ≪ NCA–LPSCl · 우리 LZO–LPSCl (−92) ≪ NCA–LPSCl (−377 ~ −696) — 같은 방향 |
 | 산물 | NCA@4.3 V + LPSCl: **Ni₃S₄ · Li₃PO₄ · LiCl** (XRD · Raman) · 방전 상태 NiS · CoS · MnS · Li₂S · LiPₓCl_y · LiCl · 사이클 뒤 POₓ · SOₓ · Ni₃(PO₄)₂ | 우리 LPSCl–NCA 산물 Li₃PO₄ · Li₂SO₄ · Ni₃S₂ · Co₉S₈ (또는 Co₂NiS₄) · LiAlO₂ / Li₅AlO₄ · Li₂S · LiCl — **클래스 일치 (TM 황화물 + Li₃PO₄ + LiCl)** · Ni 황화물 화학량은 다르다 (실측 Ni₃S₄ · 우리 Ni₃S₂) · Li₂SO₄ 는 리뷰의 XRD 에 없다 (SOₓ 는 XPS) |
 | LZO 의 산화 한계 | *"most of the oxide-based coating materials are not stable at voltages greater than 4 V … O²⁻/O₂"* · *"Although the electrochemical stability of these oxide materials is limited to 4 V, their low electronic conductivity … may result in long cycle life"* · `Fig. 26` Li₂ZrO₃ ≈ 3.40 V | 우리 3.40 V 와 **같은 양 · 같은 값** (판독 범위 안). 리뷰의 *'열역학 창은 위치 · 속도론이 수명을 정한다'* 는 1b 카드 §5b (*'LZO 코팅이 4.4 V 에서 분해된다 / 보호하지 못한다' 를 말하지 않는다*) 와 같은 선이다 |
@@ -328,7 +328,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 ### 7e. 섞으면 안 되는 것
 - `Fig. 18a` 의 eV/f.u. 를 우리 meV/atom 옆에 — 금지 (단위 + stage 1 §5b).
 - `Fig. 17` 의 띠틈 3.99 eV 를 우리 PBE 띠틈과 같은 축에 — 금지 (2a §5b).
-- `Fig. 17` 의 E_rxn · ΔV (단위 미인쇄) 를 우리 표에 — 단위를 원전으로 확정하기 전 금지.
+- `Fig. 17` 의 E_rxn · ΔV (단위 미인쇄) 를 우리 표에 — 단위를 원전으로 확정하기 전 금지. → 원전으로 확정됨: E_rxn eV/atom · ΔV % (Fig. 8 설명문).
 - 리뷰가 인쇄한 ref 번호를 원전 확인 없이 인용 — §9d.
 
 ---
@@ -376,8 +376,8 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 
 | 순위 | 원전 | 왜 | 우리 어디 |
 |---|---|---|---|
-| 1 | **ref 51 (= 327)** A. Banerjee, H. Tang, X. Wang, J.-H. Cheng, H. Nguyen, M. Zhang, D. H. S. Tan, T. A. Wynn, E. A. Wu, J.-M. Doux, *et al.* (리뷰가 인쇄한 저자 목록 그대로) — *ACS Appl. Mater. Interfaces* **11**, 43138–43145 (2019) | `Fig. 14` · `Fig. 17` · `Fig. 18a` · `Fig. 33` 의 원전 · NCA–LPSCl AIMD 원문 · [혁주] 요청서가 직접 인용 · `kim2025_lto_pald_conformal_coating_nca` 가 LTO 창 *"1.75–4.25 V"* 를 이 논문 (그쪽 ref [52]) 에서 인용 — 그런데 **이 논문 자신의 표 (`Fig. 17` 재수록) 는 LTO 상한 ≈ 3.71 V** 를 그린다 ⇒ eV/f.u. 의 f.u. · NCA 충전 상태 · AIMD 조건 · 4.25 V 의 출처를 원문으로 확정 | [혁주] stage 1 · MD · B③ · `kim2025` 대조 |
-| 2 | **ref 119** Ito, …, Machida, *J. Power Sources* **248**, 943–950 (2014) — *"A Rocking Chair Type All-Solid-State Lithium Ion Battery Adopting Li₂O−ZrO₂ Coated LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂ and a Sulfide Based Electrolyte"* | LZO 계 코팅 + NCA + 황화물의 가장 가까운 실험 선례 (이 리뷰가 Li₂O–ZrO₂ 를 '흔한 삼원 코팅' 으로 꼽는 근거) | [혁주] 1 · 2 단계 해석 |
+| 1 | **ref 51 (= 327)** A. Banerjee, H. Tang, X. Wang, J.-H. Cheng, H. Nguyen, M. Zhang, D. H. S. Tan, T. A. Wynn, E. A. Wu, J.-M. Doux, *et al.* (리뷰가 인쇄한 저자 목록 그대로) — *ACS Appl. Mater. Interfaces* **11**, 43138–43145 (2019) | `Fig. 14` · `Fig. 17` · `Fig. 18a` · `Fig. 33` 의 원전 · NCA–LPSCl AIMD 원문 · [혁주] 요청서가 직접 인용 · `kim2025_lto_pald_conformal_coating_nca` 가 LTO 창 *"1.75–4.25 V"* 를 이 논문 (그쪽 ref [52]) 에서 인용 — 그런데 **이 논문 자신의 표 (`Fig. 17` 재수록) 는 LTO 상한 ≈ 3.71 V** 를 그린다 ⇒ eV/f.u. 의 f.u. · NCA 충전 상태 · AIMD 조건 · 4.25 V 의 출처를 원문으로 확정 → 카드 있음 `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd`: eV/atom (f.u. 로는 NCA 108 원자 [카드 산술]) · 혼합 계산은 방전 상태 · AIMD 는 절반 충전 300 K 50 ps · LTO 1.75–3.71 V 이고 4.25 V 는 원문에 없다 | [혁주] stage 1 · MD · B③ · `kim2025` 대조 |
+| 2 | **ref 119** Ito, …, Machida, *J. Power Sources* **248**, 943–950 (2014) — *"A Rocking Chair Type All-Solid-State Lithium Ion Battery Adopting Li₂O−ZrO₂ Coated LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂ and a Sulfide Based Electrolyte"* | LZO 계 코팅 + NCA + 황화물의 가장 가까운 실험 선례 (이 리뷰가 Li₂O–ZrO₂ 를 '흔한 삼원 코팅' 으로 꼽는 근거) · 카드 있음 `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell` (전해질은 비정질 80Li₂S·20P₂S₅ · 충전 끝 4.0 V) | [혁주] 1 · 2 단계 해석 |
 | 3 | **ref 80** Tang, …, Ong, *Chem. Mater.* **30**, 163–173 (2018) — *"Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations"* | `Fig. 12` 원전 · §6.1 '세 접근' 분류의 출처 · RDF-시간 판독법 · 반응 부피 변화 지표 | [혁주] MD 판독 정의 |
 | 4 | **ref 87** Auvergniot, …, Dedryvère, *Chem. Mater.* **29**, 3883–3890 (2017) — *"Interface Stability of Argyrodite Li₆PS₅Cl toward LiCoO₂, LiNi₁/₃Co₁/₃Mn₁/₃O₂, and LiMn₂O₄ in Bulk All-Solid-State Batteries"* | 아지로다이트 + 양극 CEI 산물의 XPS 원전 ([Xiao20Rev] 도 인용 · litdb 2 곳 2 차 인용) — 혁주 XPS 해석의 기준 봉우리 | B② · [혁주] XPS |
 | 5 | **ref 41** Tan, …, Meng, *ACS Energy Lett.* **4**, 2418–2427 (2019) — *"Elucidating Reversible Electrochemical Redox of Li₆PS₅Cl Solid Electrolyte"* | `Fig. 7` · `Fig. 8` 원전 · 4.2 V 산물 · 상태별 임피던스 · 우리 B① 2.256 V 의 실측 짝 | B① · B② |
@@ -388,7 +388,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 
 | 자리 | 인쇄된 번호 | 그 번호의 실제 논문 | 맞는 원전 (추정) |
 |---|---|---|---|
-| `Fig. 33` 캡션 | ref 52 | Zhu 2015 (ESW 열역학) | ref 51 / 327 Banerjee 2019 (cryo-STEM NCA–LPSCl · 본문은 326 · 327 — 326 은 Li 금속 cryo-FIB 논문) |
+| `Fig. 33` 캡션 | ref 52 | Zhu 2015 (ESW 열역학) | ref 51 / 327 Banerjee 2019 (cryo-STEM NCA–LPSCl · 본문은 326 · 327 — 326 은 Li 금속 cryo-FIB 논문) — 원전 SI Fig. S14 a–f 와 같은 그림으로 확인 |
 | `Fig. 28` 캡션 | ref 333 · *"Copyright 2016 ACS"* | Wenzel 2015 *Solid State Ionics* (in situ XPS 방법 · ACS 아님) | ref 37 Wenzel 2016 *Chem. Mater.* (LGPS–Li) |
 | `Fig. 4` 캡션 | ref 45 · *"Copyright 2017 ACS"* | Koerver 2017 *J. Mater. Chem. A* (RSC 학술지) | 번호 또는 저작권 줄 중 하나가 틀렸다 (ref 75 Koerver 2017 *Chem. Mater.* 일 수 있다) |
 | 지면 6890 *"good agreement with DFT calculations.86"* | 86 | Woo 2012 (Al₂O₃ ALD 실험 · DFT 아님) | 불명 |
@@ -423,7 +423,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 7. **참고문헌 중복 3 쌍 · 번호 오류 9 곳** (§9d) — 허브 리뷰로서 가장 아픈 약점.
 8. **코팅 표의 NCA 쪽 반응성을 본문이 빠뜨린다**: Li₂PNO₂ (LiPON) 의 E_rxn^NCA −0.34 가 표에서 가장 큰데 본문은 LiPON 을 *'가장 안정'* 으로만 쓴다 (SE 쪽 기준).
 9. *"10 % · 30 % 부피 변화 → 1 % · 10 % 변형"* — 근거 없음 (§3d).
-10. **AIMD 를 '가장 현실적' 이라 하면서** 소환한 두 AIMD (Tang · Banerjee) 의 조건을 하나도 적지 않는다 — 관측창 · 셀 크기를 모르면 *"60 ps 안에 결합이 생겼다"* 를 운동학적 주장으로 쓸 수 없다.
+10. **AIMD 를 '가장 현실적' 이라 하면서** 소환한 두 AIMD (Tang · Banerjee) 의 조건을 하나도 적지 않는다 — 관측창 · 셀 크기를 모르면 *"60 ps 안에 결합이 생겼다"* 를 운동학적 주장으로 쓸 수 없다. (조건은 원전에서 확인 — §4d · 셀 크기는 거기 없음)
 
 ---
 

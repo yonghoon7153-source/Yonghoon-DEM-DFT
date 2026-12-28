@@ -428,7 +428,7 @@ N_M = τ/ε = κ/κ_eff = 4.33 (양극) · 5.82 (음극)
 9. **"15.8 mAh cm⁻² at 30 mA cm⁻² with 10 mS cm⁻¹"** (p.611–612): eq 4 재계산 (τ 2.47 · 3.32 · κ 10 mS cm⁻¹ 양 전극) = 12.9 mAh cm⁻² (R_o 8) · 15.1 (R_o 1) @ 30 mA cm⁻² · 15.8 전량은 ≈ 25–29 mA cm⁻² · Fig S7 (ii) 판독 ≈ 14 mAh cm⁻² — 원문 수치보다 4–18 % 낮다 (R_o 처리 미기재).
 10. **R_o 8 Ω cm²** (Table 4) ↔ Fig 4a 고주파 절편 ≈ 3.8 (L600) · 4.5 Ω (L300) (판독, 1 cm²) — 출처 미기재.
 11. **N 의 두께 비례** (Table S1): "단위 부피당" 요소 수가 양극에서 L300 → L600 으로 1.0 → 2.0×10¹⁰ m⁻³.  **음극 d = 5×10⁻⁵ m (50 µm)** ("SEM 추정") ↔ 원료 흑연 ≈ 10 µm (SI p.7) — 설명 없음.
-12. 인용 번호 의심: SI p.6 *"good electrochemical stability against graphite.¹⁶"* — (16) 은 Ohta 2007 (LiNbO₃ 코팅 LiCoO₂) 이고 흑연 음극 논문은 (15) Takada 2003 이다 [추정 — 원문 의도 미확인].
+12. 인용 번호 의심: SI p.6 *"good electrochemical stability against graphite.¹⁶"* — (16) 은 Ohta 2007 (LiNbO₃ 코팅 LiCoO₂) 이고 흑연 음극 논문은 (15) Takada 2003 이다 [추정 — 원문 의도 미확인]. → 의심은 맞다: Ohta 2007 원문에는 흑연 · 탄소가 나오지 않는다 ((15) 쪽은 미확인).
 13. 사소: "R_0" (p.609 본문) ↔ "R_o" (eq 1) · "coordination of the reaction zone front" (p.609, = coordinate) · "respecitively" (SI p.10) · Fig S7 축 "curent" · 참고문헌 (23) "Electrochim. Electrochim. Acta" · (19) 제목 "Capacity ± Rate" (= Capacity–Rate 의 조판 깨짐).
 
 ### 10-2. 이 논문을 인용하는 정본 카드 넷 — 서술 대조 (그 카드는 고치지 않는다)

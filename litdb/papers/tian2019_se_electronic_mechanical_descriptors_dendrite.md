@@ -43,13 +43,13 @@
 |---|---|
 | 〔DFT-γ〕 | 이완한 슬랩의 표면 에너지 · PBE · 0 K |
 | 〔DFT-2γ 벽개〕 | 원문이 'fracture energy' 라 부른 2γ |
-| 〔문헌 G · 실측〕 · 〔문헌 G · DFT〕 · 〔문헌 G · 부류 미상〕 | 원문 Table 1 의 전단 탄성률 소환값 |
+| 〔문헌 G · 실측〕 · 〔문헌 G · DFT〕 · 〔문헌 G · 실측 환산〕 | 원문 Table 1 의 전단 탄성률 소환값 |
 | 〔모형 입력〕 | phase-field 매개변수 |
 | 〔실측 G_c · K_IC〕 | **이 논문에 없다** |
 
 | 질문 | 원문이 주는 것 | 값 표지 · 위치 |
 |---|---|---|
-| **Q1-a 기계 기술자 — 탄성** | **전단 탄성률 G 만 있고, 직접 계산하지 않았다** ("The shear modulus was obtained from literature and can also be computed directly from DFT." p.7356).<br>· 값: Li₂PO₂N **30** [74] · β-Li₃PS₄ **6** [75] · LATP **56** [76] · c-LLZO **59** [77] GPa.<br>· 출처 부류 (참고문헌 제목으로 가름):<br>　[74] "Mechanical characterization of LiPON films using nanoindentation" = 〔문헌 G · 실측〕. 박막 LiPON 이라 결정 Li₂PO₂N 이 아니다.<br>　[75] "Multi-scale mechanical behavior of the Li3PS4 solid-phase electrolyte" = 〔문헌 G · 부류 미상〕. 제목만으로는 실측인지 계산인지 가를 수 없다.<br>　[76] "Elastic properties of alkali superionic conductor electrolytes from first principles calculations" = 〔문헌 G · DFT〕.<br>　[77] "Room temperature elastic moduli and Vickers hardness of hot-pressed LLZO cubic garnet" = 〔문헌 G · 실측〕.<br>· 본문 서술: c-LLZO 의 "isotropic shear modulus within the range of 56−61 GPa" (p.7356).<br>· E · B · C_ij · ν 는 네 SE 모두 **원문에 없다**.<br>· 〔모형 입력〕 phase-field 에는 LLZO E = 1.5×10¹¹ J m⁻³ · ν 0.257, Li E = 4.9×10⁹ J m⁻³ · ν 0.362 가 들어간다. 이 값의 출처는 원문에 없다. | [인쇄] Table 1 p.7354 (위첨자는 쪽 그림으로 확인) · p.7356 · [인쇄] Table S4 SI p.16<br>[카드 산술] G = E/2(1+ν): LLZO = 150/(2×1.257) ≈ **59.7 GPa** (Table 1 의 59 와 맞음) · Li = 4.9/(2×1.362) ≈ **1.80 GPa** |
+| **Q1-a 기계 기술자 — 탄성** | **전단 탄성률 G 만 있고, 직접 계산하지 않았다** ("The shear modulus was obtained from literature and can also be computed directly from DFT." p.7356).<br>· 값: Li₂PO₂N **30** [74] · β-Li₃PS₄ **6** [75] · LATP **56** [76] · c-LLZO **59** [77] GPa.<br>· 출처 부류 (참고문헌 제목으로 가름):<br>　[74] "Mechanical characterization of LiPON films using nanoindentation" = 〔문헌 G · 실측〕. 박막 LiPON 이라 결정 Li₂PO₂N 이 아니다.<br>　[75] "Multi-scale mechanical behavior of the Li3PS4 solid-phase electrolyte" = 〔문헌 G · 실측 환산〕. 원전에서 확인: 실측 (압입 · 초음파) 을 ν 0.29 로 바꾼 5–6 GPa 의 위 끝이다 (고쳐 셈하면 4.7–4.8 [카드 산술] · `baranowski2016_…`).<br>　[76] "Elastic properties of alkali superionic conductor electrolytes from first principles calculations" = 〔문헌 G · DFT〕.<br>　[77] "Room temperature elastic moduli and Vickers hardness of hot-pressed LLZO cubic garnet" = 〔문헌 G · 실측〕.<br>· 본문 서술: c-LLZO 의 "isotropic shear modulus within the range of 56−61 GPa" (p.7356).<br>· E · B · C_ij · ν 는 네 SE 모두 **원문에 없다**.<br>· 〔모형 입력〕 phase-field 에는 LLZO E = 1.5×10¹¹ J m⁻³ · ν 0.257, Li E = 4.9×10⁹ J m⁻³ · ν 0.362 가 들어간다. 이 값의 출처는 원문에 없다. | [인쇄] Table 1 p.7354 (위첨자는 쪽 그림으로 확인) · p.7356 · [인쇄] Table S4 SI p.16<br>[카드 산술] G = E/2(1+ν): LLZO = 150/(2×1.257) ≈ **59.7 GPa** (Table 1 의 59 와 맞음) · Li = 4.9/(2×1.362) ≈ **1.80 GPa** |
 | **Q1-b 기계 기술자 — 표면 에너지 · 'fracture energy'** | 〔DFT-γ〕 PBE · 이완 · 최저 γ 의 화학량론 대칭 슬랩:<br>· c-LLZO (110) La–Li 끝 **0.85** (비화학량론 Li 과잉 표면 0.88)<br>· β-Li₃PS₄ (100) S 끝 **0.19**<br>· LATP (012) Li · Al 끝 **0.37** (Table S2 의 012-1-Li 는 0.3743)<br>· Li₂PO₂N (100) Li 끝 **0.46** J m⁻²<br>〔DFT-2γ 벽개〕 "The fracture energy is twice the DFT calculated surface energy" (p.7356): Li₂PO₂N **0.92** · β-Li₃PS₄ **0.38** · LATP **0.88** · c-LLZO **1.72** J m⁻².<br>⚠ LATP 의 2γ 는 2 × 0.37 = 0.74 라야 맞다 (§14 불일치 ②). | [인쇄] p.7352 · Table 1 · Table S2 (SI p.7)<br>[카드 산술] 2γ: 0.92 ✓ · 0.38 ✓ · **0.74 ≠ 0.88** · 1.70 ≈ 1.72 |
 | **Q1-c 전자 기술자 — 띠틈 · 정렬** | Eg,bulk · Eg,surface · Tg (= 표면 CBM − Li E_F) 를 PBE 와 HSE06 둘 다 준다 (Table 1 전사는 §3a-3).<br>· c-LLZO 만 표면 띠틈이 크게 준다: 4.30 → **2.20** eV (PBE).<br>· β-Li₃PS₄ · LATP 는 약 0.2 eV 준다.<br>· Li₂PO₂N 은 5.98 → 4.35 eV 로 1.63 eV 준다. 그런데 초록은 "the other three systems do not exhibit significant differences" 라고 쓴다 (§14 ⑥). | [인쇄] Table 1 · p.7353 · [카드 산술] |
 | **Q1-d 전자 기술자 — 과잉 전자** | · 주입량: 모든 슬랩에 **0.0046 e Å⁻²** (Table S3 · p.7354).<br>· 위치 칸: Li₂PO₂N "bulk-O" · β-Li₃PS₄ "bulk-S,P" · LATP "bulk-Ti" · c-LLZO "**surface-La**".<br>· phase-field 입력 c_e = **0.337 mol L⁻¹** (p.7355). 이 값은 *비화학량론* c-LLZO 표면 DOS 를 Eq. S7 (λ_T = 1) 에 넣어 얻었다 (SI p.14).<br>· 나머지 세 SE 의 c_e 는 원문에 없다. | [인쇄] Table 1 · Table S3 SI p.10 · SI p.13–14<br>[카드 산술] Table S3 네 줄 모두 과잉 전자 수 ÷ 단면적 = 0.004617–0.004618 ✓ |
@@ -109,7 +109,7 @@
 | SE | G (GPa) | 부류 | 출처 (원문 참고문헌) |
 |---|---|---|---|
 | Li₂PO₂N | 30 | 〔문헌 G · 실측〕 (LiPON 박막 나노압입 — 결정 Li₂PO₂N 아님) | [74] Herbert, E. G.; et al. *Thin Solid Films* 2011, 520, 413−418 |
-| β-Li₃PS₄ | 6 | 〔문헌 G · 부류 미상〕 | [75] Baranowski, L. L.; et al. *ACS Appl. Mater. Interfaces* 2016, 8, 29573−29579 |
+| β-Li₃PS₄ | 6 | 〔문헌 G · 실측 환산〕 | [75] Baranowski, L. L.; et al. *ACS Appl. Mater. Interfaces* 2016, 8, 29573−29579 (원전은 5–6 — 냉간 펠릿 · 상대밀도 80 % 급 · 체적탄성률 10–12 에서 ν 0.29 로 바꾼 값 · 위 끝 12 는 영률이라 고쳐 셈하면 4.7–4.8 [카드 산술] · `baranowski2016_…`) |
 | LATP | 56 | 〔문헌 G · DFT〕 | [76] Deng, Z.; et al. *J. Electrochem. Soc.* 2016, 163, A67−A74 |
 | c-LLZO | 59 | 〔문헌 G · 실측〕 (열간가압 LLZO) | [77] Ni, J. E.; et al. *J. Mater. Sci.* 2012, 47, 7978−7985 |
 
@@ -678,7 +678,7 @@
 | 띠 끝 성격 | β-Li₃PS₄ **CBM** = S · P (표면 기여 수 %) (Fig. 3) | 우리 기준선은 **VBM** = S 3p 만 기록 · CBM 투영은 [D] 에 없음 | 띠 끝이 서로 달라 직접 비교할 수 없다 |
 | 표면 에너지 γ | β-Li₃PS₄ (100) S 끝 0.19 J m⁻² 〔DFT-γ〕 | `litdb/papers/pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament.md` 의 γ 대조 (값 생략) | 물질 · 면 · 끝 · μ 기준이 다르다. 같은 '황화물 저 γ' 범주로만 쓴다 |
 | 'fracture energy' 2γ | 0.38 (β) · 1.72 (c-LLZO) · 0.88 (LATP · 재산술 0.74) · 0.92 (Li₂PO₂N) 〔DFT-2γ 벽개〕 | W_ad · W_sep: `db/properties/adhesion.json` · `kb/projects/wad_*` | **부류가 다르다** (같은 상의 벽개 vs 이종 계면 점착). 같은 줄 금지 |
-| 탄성 | G 는 문헌 소환 (β 6 GPa [75] · 부류 미상) | `db/properties/elastic.json` · E_VRH · B₀ 는 `our_dft_baseline.md` | 이 논문은 탄성을 계산하지 않았다. 부류 (실측 · DFT) 가 섞여 있다 |
+| 탄성 | G 는 문헌 소환 (β 6 GPa [75] · 실측 환산) | `db/properties/elastic.json` · E_VRH · B₀ 는 `our_dft_baseline.md` | 이 논문은 탄성을 계산하지 않았다. 부류 (실측 · DFT) 가 섞여 있다 |
 | 환원 전위 | β-Li₃PS₄ 1.71 V — [38] Zhu–Mo 상평형 소환 | `our_dft_baseline.md` 환원 한계 (Li₆PS₅Cl · 2026-09-22 라벨 정정) | 축은 같다 (상평형 grand-potential 계열). 물질이 달라 같은 줄에 두지 않는다. 이 논문 자체의 계산도 아니다 |
 | 표면 띠틈 · Tg · 과잉 전자 위치 | 있다 (β: Eg,s 2.67 · Tg 0.13 · bulk-S,P) | **없음** — 우리 기준선에 슬랩 DOS · 일함수 · 과잉 전자 계산이 없다 | 우리 공백 → 7c |
 | 무질서 처리 | 물질마다 배열 하나 (c-LLZO 최저 에너지 Li 배열 · β 질서 · LATP Al 무작위 한 자리) | modelc 무질서 · 3-seed (MLIP) | 이 논문 슬랩 값의 배열 민감도는 원문에 없다 |
@@ -771,7 +771,7 @@
 
 ⑥ **DFT+U 없이 Ti 의 과잉 전자 위치를 판정했다.** LATP CBM 은 Ti d 다 (Fig. 3). 과잉 전자가 Ti 에 국소화하는지는 +U 처리에 따라 달라질 수 있는데, 원문은 "may not be necessary" 로 넘겼다 (SI p.6).
 
-⑦ **기계 기술자의 부류가 섞였다.** G 칸에 LiPON 박막 실측 [74] · DFT [76] · 열간가압 실측 [77] · 미상 [75] 이 한 칸에 있다. 2γ 는 가장 안정한 *표면* 하나에서 냈다. 입계를 따라 침투할 때 관련된 입계 분리 에너지는 계산하지 않았다.
+⑦ **기계 기술자의 부류가 섞였다.** G 칸에 LiPON 박막 실측 [74] · DFT [76] · 열간가압 실측 [77] · 냉간 펠릿 실측 환산 [75] 이 한 칸에 있다. 2γ 는 가장 안정한 *표면* 하나에서 냈다. 입계를 따라 침투할 때 관련된 입계 분리 에너지는 계산하지 않았다.
 
 ⑧ **실험 대조군의 물질 · 조건 불일치.**
 - 전자 전도도 비교 [18] 의 Li₃PS₄ 는 "amorphous" 인데 (p.7351) DFT 는 β 결정이다.
@@ -1072,7 +1072,7 @@
 - **어느 카드든 이 편을 '파괴 에너지 출처' 로 쓰고 있다면** 돌려줄 답:
   - 이 편의 'fracture energy' 는 실측이 아니라 DFT 2γ 다 (p.7356).
   - LATP 0.88 은 γ 0.37 과 맞지 않는다 (§14 ②).
-- **이 편을 'β-Li₃PS₄ 전단 탄성률 6 GPa' 의 출처로 쓰고 있다면**: 이 편은 [75] (Baranowski 2016) 에서 가져왔다. 원 논문으로 고쳐 인용한다. 실측인지 계산인지는 이 편으로는 가를 수 없다.
+- **이 편을 'β-Li₃PS₄ 전단 탄성률 6 GPa' 의 출처로 쓰고 있다면**: 이 편은 [75] (Baranowski 2016) 에서 가져왔다. 원 논문으로 고쳐 인용한다. 원전은 실측을 ν 0.29 로 바꾼 5–6 GPa (냉간 펠릿 · 상대밀도 80 % 급) 로 적고, 위 끝에 섞인 영률을 고쳐 셈하면 4.7–4.8 이다 [카드 산술 · `baranowski2016_…`].
 - **이 편을 'Li₃PS₄ 전자 전도도 2.2×10⁻⁹ S cm⁻¹' 의 출처로 쓰고 있다면**: 원 출처는 [18] (Han et al. *Nat. Energy* 2019, 4, 187−196) 이고, 본문은 이를 "amorphous Li3PS4" 로 적는다 (p.7351).
 - **'표면 띠틈이 줄어든다' 를 황화물 일반의 근거로 쓰고 있다면**: 이 편에서 β-Li₃PS₄ 의 감소는 0.15 eV (PBE) · 0.11 eV (HSE) 뿐이다. 크게 준 것은 c-LLZO 와 Li₂PO₂N 이다.
 
@@ -1132,7 +1132,7 @@ slug: tian2019_se_electronic_mechanical_descriptors_dendrite
   · 진공 두께 · 전하 띤 슬랩 배경 처리 · Fig. 2 등치면 값
   · Table S4 σ_SE 가 이온 · 전자 · 총 전도도 가운데 무엇인지 · κ_GB 값
   · phase-field 무작위 실현 수 · β · LATP · Li₂PO₂N 의 c_e
-  · [75] G 값의 부류 (실측 / 계산)
+  · [75] G 값의 부류 (실측 / 계산) → 풀림: 실측 (압입 · 초음파) 을 ν 0.29 로 바꾼 값 (`baranowski2016_…`)
 못 한 것:
   · pustorino2025 원문 · digest 와 프로토콜 대조 (§17)
   · 공유 파일 (INDEX · comparison · properties · talk 대기열 grep · git)

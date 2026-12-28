@@ -190,7 +190,7 @@
 
 ### 3-6. 기전 해석 · 다른 공정과 견줌 (p.9–11 · 표 2 · 그림 1e · `txt_p11_percolation_limit.png` · `txt_p11_tunability_ref46.png`)
 
-- 저자 그림 (그림 1e): 일반 혼합 (이온 퍼콜레이션 나쁨 · 기공 많음) · **띄엄띄엄 SE 코팅 (이 논문 · 이온 · 전자 균형 · 기공 적음)** · 코어–셸 SE 코팅 (이온 좋음 · 전자 제한) [인쇄 그림 1e — 그림 안 글자].  근거: 고 CAM 에서 연속 코팅이 전자 퍼콜레이션을 막는다는 ref [16] (Hayakawa 2022 APT 103470 · 정본 카드 없음 · §12).
+- 저자 그림 (그림 1e): 일반 혼합 (이온 퍼콜레이션 나쁨 · 기공 많음) · **띄엄띄엄 SE 코팅 (이 논문 · 이온 · 전자 균형 · 기공 적음)** · 코어–셸 SE 코팅 (이온 좋음 · 전자 제한) [인쇄 그림 1e — 그림 안 글자].  근거: 고 CAM 에서 연속 코팅이 전자 퍼콜레이션을 막는다는 ref [16] (Hayakawa 2022 APT 103470 · 카드 있음 `hayakawa2022_se_am_composite_particles_dry_coating_surface_morphologies` · 원전의 말은 "코팅하면 AM 끼리 닿는 넓이가 줄어 전자 전도도가 낮아진다" (그 논문 p.4) 와 "띄엄띄엄 코팅이 연속 코팅보다 전자 · 이온 전도도가 높다" (p.5) · §12).
 - *"the composite microstructure operates close to the practical ionic percolation limit"* — 85 wt% · ≈33 mg cm⁻² · SE ∼29 vol% · PTFE 0.3 wt% 에서 RAM 도 용량이 줄어드는 이유 [인쇄 p.11].  '실용 퍼콜레이션 한계' 의 수치 정의 없음 [미확인].
 - 표 2 = 메카노퓨전 · 건식 충격 혼합 · 고전단 · PLD · 습식 · BM · RAM 을 7 칸 (확장성 · 복잡도 · 기계 부하 · 마모 · 코팅 형태 · 환경) 의 **말** 로 견줌 — 숫자 0 · RAM 'energy-efficient' 의 에너지 측정 0 [인쇄 p.12].
 - 형태 조절 주장: 입경 비 · 가속 · 채움 · 용기에 따라 일반 혼합 ↔ 띄엄띄엄 ↔ 연속 셸을 오갈 수 있다 — 근거 = ref [46] (Smith 2020 Sci. Rep. · 분산 강화 다원 합금 제조) [인쇄 p.11] (§10-12).
@@ -356,7 +356,7 @@
 ## 13. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄 · litdb 에 카드 없음 확인 2026-12-21)
 
 - [23] Y.-J. Kim, R. Rajagopal, S. Kang, K.-S. Ryu, *Novel dry deposition of LiNbO3 or Li2ZrO3 on LiNi0.6Co0.2Mn0.2O2 for high performance all-solid-state lithium batteries*, Chem. Eng. J. 386 (2020) 123975 — 배터리 쪽 유일한 RAM 코팅 선례 (산화물 · 섬 꼴 코팅 · 가속 · 시간 조건) — 혼합 축 §H.
-- [16] E. Hayakawa, H. Nakamura, S. Ohsaki, S. Watano, *Characterization of solid-electrolyte/active-material composite particles with different surface morphologies for all-solid-state batteries*, Adv. Powder Technol. 33 (3) (2022) 103470 — '연속 코팅은 전자 퍼콜레이션을 막는다' 의 원전 (이 논문 그림 1e · §3.5 · §3.6 의 기둥) · 같은 저자들의 [15] · [18] 은 카드 있음.
+- [16] E. Hayakawa, H. Nakamura, S. Ohsaki, S. Watano, *Characterization of solid-electrolyte/active-material composite particles with different surface morphologies for all-solid-state batteries*, Adv. Powder Technol. 33 (3) (2022) 103470 — '연속 코팅은 전자 퍼콜레이션을 막는다' 의 원전으로 인용 (이 논문 그림 1e · §3.5 · §3.6 의 기둥 · 원전의 말은 "코팅하면 AM 끼리 닿는 넓이가 줄어 전자 전도도가 낮아진다" (그 논문 p.4) 와 "띄엄띄엄 코팅이 연속 코팅보다 전자 · 이온 전도도가 높다" (p.5) · 카드 있음 `hayakawa2022_se_am_composite_particles_dry_coating_surface_morphologies`) · 같은 저자들의 [15] · [18] 은 카드 있음.
 - [13] M.J. Kim, J.S. Park, J.W. Lee, J. Kim, J. Kim, S.E. Wang, S. Lee, Y.C. Kang, U. Paik, D.S. Jung, T. Song, *Half-covered "glitter-cake" AM@SE composite: A novel electrode design for high energy density all-solid-state batteries*, Nano-Micro Lett. 17 (2025) 119 — '반만 덮은' 코팅 = 이 논문 '띄엄띄엄' 의 선행 개념 · 피복 분율 숫자를 줄 수 있음.
 - [17] S.C. Han, M. Ali, Y.J. Kim, J.-H. Park, Y.-J. Lee, J.-W. Park, H. Park, G. Park, E. Lee, B.G. Kim, Y.-C. Ha, *Unraveling electrochemo-mechanical aspects of core–shell composite cathode for sulfide based all-solid-state batteries*, J. Mater. Chem. A 12 (37) (2024) 24896–24905 — 코어–셸 복합 양극의 역학 · 전기화학 (우리 R7 · 단계 5).
 - [11] M. Yamamoto, M. Takahashi, Y. Terauchi, Y. Kobayashi, S. Ikeda, A. Sakuda, *Fabrication of composite positive electrode sheet with high active material content and effect of fabrication pressure for all-solid-state battery*, J. Ceram. Soc. Jpn. 125 (5) (2017) 391–395 — 고 AM 시트 · 성형압 효과 (압력 계열 · 단계 5).

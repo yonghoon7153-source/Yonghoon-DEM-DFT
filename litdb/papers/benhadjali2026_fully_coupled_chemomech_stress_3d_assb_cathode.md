@@ -136,7 +136,7 @@
 | (15) | Ω = 3λ / ((x − x₀) C_total) | 부분 몰 부피를 격자 선변형에서 (할선 꼴 · x = x₀ 에서 0/0 — 극한만 정의) [23] · C_total 값 [미확인] | p.12 |
 | (16) | λ = (ΔV/V₀ + 1)^⅓ − 1 = ((V_x − V₀)/V_x + 1)^⅓ − 1 | ΔV = NMC622 탈리튬에서 잰 값 (리튬화에도 가역 가정 · ref [8] = Koerver 2018 · 그림 2b) · ⚠ 둘째 꼴의 분모 V_x 는 첫째 꼴과 같지 않다 (§3-9 ①) · ⚠ *"V_x is the instantaneous volume, and V_x is the reference unit cell volume corresponding to the maximum or the minimum lithium content during charge/discharge"* — V_x 가 두 번 정의됨 (하나는 V₀) | p.12 |
 
-- **[카드 산술 · 다른 카드 값] 결합 크기의 자릿수**: E_eq 이동 = Ωσ_h/F — Ω ≈ 3 cm³/mol (정본 koerver2018 그림 2b NCM-811 V̄ 판독 · x 0.47 부근 · x < 0.4 에서 9–20 으로 급증 · NCM-622 도 비슷 [다른 카드] · 이 논문 식 (15) 의 할선 Ω 는 x 범위 · C_total [미확인] 에 걸린다) 이고 |σ_h| = 100 MPa 이면 3 × 10⁻⁶ × 1 × 10⁸ / 96485 = **3.1 mV** → 그림 3b 의 평균 과전압 차 ≈2.3 mV [판독] 와 같은 자릿수.  NMC622 ΔV −4.8 % 의 선변형 λ = (0.952)^⅓ − 1 = **−1.63 %** [카드 산술].
+- **[카드 산술 · 다른 카드 값] 결합 크기의 자릿수**: E_eq 이동 = Ωσ_h/F — Ω ≈ 3 cm³/mol (정본 koerver2018 그림 2b NCM-811 V̄ 판독 · x 0.47 부근 · x < 0.4 에서 9–20 으로 급증 · NCM-622 도 비슷 [다른 카드] · 단 화학식 하나당으로는 ≈1/3 로 보임 → `koerver2018_…` §3-3 · 이 논문 식 (15) 의 할선 Ω 는 x 범위 · C_total [미확인] 에 걸린다) 이고 |σ_h| = 100 MPa 이면 3 × 10⁻⁶ × 1 × 10⁸ / 96485 = **3.1 mV** → 그림 3b 의 평균 과전압 차 ≈2.3 mV [판독] 와 같은 자릿수.  NMC622 ΔV −4.8 % 의 선변형 λ = (0.952)^⅓ − 1 = **−1.63 %** [카드 산술].
 
 ### 3-4. ★ 경계 · 영역 · 물성 · 풀이기 · 비용 (p.8 · p.10–12 · p.15–16 · p.21 · 그림 2a · `txt_p8_comsol_halfcell_5cycles_hardware.png` · `txt_p10_p11_stack_bc_dv_linear_elastic.png` · `txt_p12_dv_definition_rigid_separator_bcs_tables.png` · `txt_p15_p16_plasticity_ignored_uniaxial_sigmazz.png`)
 
