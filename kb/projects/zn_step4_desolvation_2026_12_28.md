@@ -3,7 +3,7 @@ title: "Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너�
 date: 2026-12-28
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, gabia, cpu, desolvation, runbook]
-status: gabia 에 걸었다 (12-28 13:14) · 결과 0 건
+status: ▶ gabia 에서 도는 중 (12-28 16:29 시작 · 어림 40 시간) · 결과 0 건
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -20,7 +20,7 @@ evidenceScope: single-source
 채정이 부탁한 네 가지 가운데 둘째예요. Zn²⁺ 가 전극에 붙으려면 둘러싼 물을 벗어야 해요. 물을 하나씩 뗄 때마다 에너지가 얼마나 드는지, PAA 의 –COO⁻ 하나가 이미 붙어 있으면 첫 물이 더 쉽게 떨어지는지를 계산해요.
 정의와 읽는 규칙은 결과가 하나도 없을 때 적어 뒀어요 (`db/properties/zn_step4_desolvation_prereg_2026_12_28.json` · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` 2 절 ②). 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md`.
 
-- ✅ **12-28 13:14 에 걸었어요.** gabia 에서 도는 둘째 묶음이 끝나기를 기다렸다가 5 분 뒤에 저절로 시작해요. 도는 것은 건드리지 않아요.
+- ✅ **12-28 13:14 에 걸었고, 둘째 묶음이 끝난 뒤 16:29 에 저절로 시작했어요.** 어림으로 12-30 아침에서 낮에 끝나요.
 - GPU 는 안 써요. 어림 40 시간쯤 걸려요. gabia 에서 첫 묶음을 돌 때 잰 시간을 구조 크기로 늘려 잡은 것이라 반이거나 두 배일 수 있어요.
 - 둘째 묶음의 결과도, 채정의 답도 기다리지 않아요. 사슬 1 (아이소부티르산 이온) 로 하는 단계라서 사슬 길이가 정해지기 전에 할 수 있어요.
 

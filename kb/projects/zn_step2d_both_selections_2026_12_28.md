@@ -3,7 +3,7 @@ title: "Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gab
 date: 2026-12-28
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, gabia, kgy, hit2, cpu, runbook]
-status: ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy 는 02:34:58 시작 · gabia · hit2 는 5 분 뒤 저절로) · 옛 줄 (zn2b_start.sh) 은 이제 붙이지 않는다 · 원장 개정 4 active
+status: ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aacad) · hit2 · kgy 는 도는 중 (12-28 02:35 시작) · 옛 줄 (zn2b_start.sh) 은 이제 붙이지 않는다 · 원장 개정 4 active
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
