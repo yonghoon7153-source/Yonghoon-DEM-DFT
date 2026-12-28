@@ -34,6 +34,7 @@
 #   bml mirrored   WSL 을 mirrored 로 (다른 기계가 이 서버를 보게, WSL 에서 실행)
 #   bml ssh        노트북에서 이 기계로 ssh 가 닿게 한다 (bmlin 과 같은 랩 안 주소)
 #   bml ssh off    그 문을 닫는다
+#   bml speed      느릴 때 — 망·서버·이 PC 중 어디인지 잰다 (느린 그 기계에서 친다)
 #   bml doctor     환경 점검 (WSL 포함) — 안 되면 여기부터
 #   bml repair     파이썬 환경을 새로 만든다 (의존성이 꼬였을 때)
 #   bml repair web node_modules 와 빌드를 새로 만든다
@@ -6238,6 +6239,155 @@ cmd_repair_crlf() {
   say "  ${DIM}다시 겪지 않으려면: git config --global core.autocrlf input${OFF}"
 }
 
+#: 이보다 크면(작으면) 느리다고 한다.  랩 안 유선은 연결 1–5 ms · 받기 10 MB/s
+#: 위, 멀쩡한 와이파이는 10–20 ms · 2–10 MB/s 다.  대시보드 계산은 셀 백이십 개 ·
+#: 셀당 삼백 사이클에서 0.4 초다 (ADR 0048 보완 5).
+SPEED_CONNECT_MS=50
+SPEED_RECEIVE_KBS=1000
+SPEED_SERVER_MS=1500
+
+#: `bml speed [주소]` — 느린 것이 **망인가, 서버인가, 이 PC 의 브라우저인가.**
+#:
+#: 랩 2026-12-28, 동료 PC 에서: "켜지긴 했는데 느리네 … 동료컴에서 확인하는
+#: 명령어같은거 안되나".  셋은 화면에서 똑같이 "느리다" 인데 고칠 곳이 다르다.
+#: 느린 **그 기계에서** 치면 따로 잰다:
+#:
+#:   연결       TCP 가 붙는 시간, 다섯 번의 가운데 값   → 망
+#:   화면 파일  제일 큰 파일 하나를 받는 속도           → 망
+#:   대시보드   요청하고 첫 글자가 올 때까지            → 서버
+#:
+#: 셋 다 빠르면 남는 것은 브라우저다.  재는 것은 터미널의 curl 이라 브라우저
+#: 자신은 못 잰다 -- 그래서 그때는 "브라우저 쪽" 까지만 말한다 (§0.4).
+#:
+#: 문이 있으면 암호를 한 번 묻고, 어디에도 적어 두지 않는다.  암호가 없으면
+#: 연결만 재고 **못 잰 것이 무엇인지** 말한다.
+cmd_speed() {
+  local url="${1:-}" lines connect code first total size page asset served old typed=""
+  local receive="" compute="" again="" net=0 server=0 i
+  local -a auth=()
+  if [ -n "$url" ]; then
+    url="$(normalize_server_url "$url")" || die "주소로 안 보입니다: $1"
+  else
+    url="${SERVER:-$URL}"
+  fi
+  step "재는 중  ${B}${url}${OFF}"
+
+  lines="$(for i in 1 2 3 4 5; do
+    curl -s -o /dev/null -m 10 -w '%{http_code} %{time_connect}\n' "$url/api/health" 2>/dev/null
+  done)"
+  connect="$(printf '%s\n' "$lines" | LC_ALL=C awk '$1 == 200 { print $2 * 1000 }' | LC_ALL=C sort -n \
+             | LC_ALL=C awk '{ v[NR] = $1 } END { if (NR) printf "%.0f", v[int((NR + 1) / 2)] }')"
+  if [ -z "$connect" ]; then
+    printf '%s✕%s 서버가 응답하지 않습니다: %s\n' "$RED" "$OFF" "$url" >&2
+    if [ "$url" = "$URL" ]; then say "  ${DIM}이 기계의 서버라면${OFF} ${GREEN}bml${OFF} ${DIM}로 먼저 띄우세요.${OFF}"
+    else server_unreachable_help "$url"; fi
+    exit 1
+  fi
+  say ""
+  if [ "$connect" = 0 ]; then say "  연결        ${B}1 ms 미만${OFF}"; else say "  연결        ${B}${connect} ms${OFF}"; fi
+  [ "$connect" -gt "$SPEED_CONNECT_MS" ] && net=1
+
+  code="$(curl -s -o /dev/null -m 10 -w '%{http_code}' "$url/api/revision" 2>/dev/null)"
+  if [ "$code" = "401" ]; then
+    typed="${WORKBENCH_PASSWORD:-}"
+    if [ -z "$typed" ] && [ -t 0 ]; then
+      printf '  공유 암호 %s(안 보이게 칩니다 · 적어 두지 않습니다)%s: ' "$DIM" "$OFF" >&2
+      IFS= read -rs typed || :
+      printf '\n' >&2
+    fi
+    if [ -n "$typed" ] && ! WORKBENCH_PASSWORD="$typed" hold_gate_jar "$url"; then
+      warn "암호가 다릅니다 — 연결만 쟀습니다."
+      say "  ${DIM}화면에 들어갈 때 치는 그 암호로${OFF} ${GREEN}bml speed${OFF} ${DIM}를 다시 치면 나머지도 잽니다.${OFF}"
+      speed_verdict "$url" "$net" 0 ""
+      return 0
+    fi
+    if [ -z "$GATE_JAR" ]; then
+      warn "암호가 없어 연결만 쟀습니다 — 받는 속도와 대시보드는 암호가 있어야 잽니다."
+      speed_verdict "$url" "$net" 0 ""
+      return 0
+    fi
+    auth=(-b "$GATE_JAR")
+  fi
+
+  page="$(curl -s -m 20 ${auth[@]+"${auth[@]}"} "$url/" 2>/dev/null)"
+  asset="$(printf '%s' "$page" | grep -o '/assets/[A-Za-z0-9._-]*\.js' | head -n 1)"
+  if [ -n "$asset" ]; then
+    read -r code size total < <(curl -s -o /dev/null -m 120 ${auth[@]+"${auth[@]}"} \
+      -w '%{http_code} %{size_download} %{time_total}\n' "$url$asset" 2>/dev/null)
+    if [ "${code:-}" = "200" ]; then
+      receive="$(LC_ALL=C awk -v s="$size" -v t="$total" 'BEGIN { printf "%.0f", s / (t > 0 ? t : 0.001) / 1000 }')"
+      say "  화면 파일   ${B}$(speed_seconds "$total")${OFF}  ${DIM}$(speed_size "$size") · 초당 $(speed_size "$((receive * 1000))")${OFF}"
+      [ "$receive" -lt "$SPEED_RECEIVE_KBS" ] && net=1
+    fi
+  fi
+
+  # 두 번 잰다.  서버를 막 띄운 뒤의 첫 번은 셀마다 읽어 둘 것이 있어 원래 느리다 —
+  # 판정은 두 번째로 하고, 첫 번이 유난히 길었으면 그것도 적는다.
+  for i in 1 2; do
+    read -r code first total size < <(curl -s -o /dev/null -m 180 ${auth[@]+"${auth[@]}"} \
+      -w '%{http_code} %{time_starttransfer} %{time_total} %{size_download}\n' \
+      "$url/api/dashboard?basis=mAh/g" 2>/dev/null)
+    [ "${code:-}" = "200" ] || break
+    # 첫 글자까지의 시간에는 붙는 왕복과 묻고 답하는 왕복이 들어 있다 — 망의 몫은 뺀다.
+    compute="$(LC_ALL=C awk -v f="$first" -v c="$connect" 'BEGIN { ms = f * 1000 - 2 * c; printf "%.0f", (ms > 0 ? ms : 0) }')"
+    [ "$i" = 1 ] && again="$compute"
+  done
+  if [ -n "$compute" ]; then
+    local note="$(speed_size "$size")"
+    [ "$again" -gt "$((compute * 2 + 300))" ] && note="${note} · 처음 한 번은 $(speed_seconds "$(LC_ALL=C awk -v m="$again" 'BEGIN { print m / 1000 }')")"
+    say "  대시보드    ${B}$(speed_seconds "$(LC_ALL=C awk -v m="$compute" 'BEGIN { print m / 1000 }')")${OFF}  ${DIM}${note}${OFF}"
+    [ "$compute" -gt "$SPEED_SERVER_MS" ] && server=1
+  else
+    warn "대시보드를 재지 못했습니다 (HTTP ${code:-무응답})."
+  fi
+
+  # 서버가 옛 코드면 빨라지게 고친 것도 아직 안 떠 있다.  모르는 커밋이면
+  # (이 기계가 안 받았거나 직접 띄운 서버) 아무 말도 하지 않는다.
+  served="$(curl -s -m 10 ${auth[@]+"${auth[@]}"} "$url/api/revision" 2>/dev/null | tr -d ' \t\r\n' \
+            | sed -n 's/.*"served_commit":"\([0-9a-f]\{7,40\}\)".*/\1/p')"
+  drop_gate_jar
+  if [ -n "$served" ]; then
+    old="$(git -C "$REPO" rev-list --count "$served..HEAD" -- apps packages 2>/dev/null)"
+    if [ -n "$old" ] && [ "$old" -gt 0 ]; then
+      say ""
+      warn "서버가 옛 코드입니다 — 그 뒤로 화면·계산을 고친 커밋이 ${old} 개 있습니다."
+      say "  ${DIM}중추 서버 PC 에서${OFF} ${GREEN}bml${OFF} ${DIM}을 한 번 치면 반영됩니다.${OFF}"
+    fi
+  fi
+  speed_verdict "$url" "$net" "$server" "$compute"
+}
+
+#: 잰 것을 읽어 준다.  <주소> <망이 느린가> <서버가 느린가> <대시보드 ms, 못 쟀으면 빈 값>
+speed_verdict() {
+  local url="$1" net="$2" server="$3" compute="$4"
+  say ""
+  if [ "$net" = 1 ]; then
+    warn "${B}망이 느립니다${OFF} — 서버가 아니라 이 PC 와 서버 사이입니다."
+    say "  ${DIM}와이파이면 유선으로 꽂거나 공유기 가까이에서 다시 재 보세요.${OFF}"
+    # 밖 주소는 VPS 를 돌아온다.  같은 랩 안이면 그 길이 통째로 필요 없다.
+    if [ "$url" = "${WORKBENCH_SERVER_TUNNEL:-}" ] || [ "${url#https://}" != "$url" ]; then
+      say "  ${DIM}서버와 같은 공유기 안이면${OFF} ${GREEN}bmlin <서버 주소>${OFF} ${DIM}가 훨씬 빠릅니다 (중추 서버의 bml status 가 주소를 알려 줍니다).${OFF}"
+    fi
+  fi
+  if [ "$server" = 1 ]; then
+    warn "${B}서버 계산이 느립니다${OFF} — 이 PC 나 망 때문이 아닙니다."
+    say "  ${DIM}중추 서버 PC 에서도${OFF} ${GREEN}bml speed${OFF} ${DIM}를 쳐서 같은 숫자가 나오는지 보고, 두 화면을 함께 보내 주세요.${OFF}"
+  fi
+  [ "$net" = 0 ] && [ "$server" = 0 ] || return 0
+  if [ -z "$compute" ]; then
+    say "  ${DIM}연결은 빠릅니다.${OFF}"
+    return 0
+  fi
+  ok "망도 서버도 빠릅니다 — 느리다면 ${B}이 PC 의 브라우저${OFF} 쪽입니다."
+  say "  ${DIM}1. 워크벤치 탭을 하나만 남기고 닫은 뒤 Ctrl+Shift+R 로 새로 고칩니다.${OFF}"
+  say "  ${DIM}2. 그래도 느리면 시크릿 창(Ctrl+Shift+N)에서 같은 주소를 엽니다 — 거기서 빠르면 확장 프로그램입니다.${OFF}"
+}
+
+#: 초를 사람이 읽는 말로: 0.4 초, 0.02 초.
+speed_seconds() { LC_ALL=C awk -v s="$1" 'BEGIN { printf (s < 0.1 ? "%.2f 초" : "%.1f 초"), s }'; }
+#: 바이트를 KB·MB 로.
+speed_size() { LC_ALL=C awk -v b="$1" 'BEGIN { if (b >= 1e6) printf "%.1f MB", b / 1048576; else printf "%.0f KB", b / 1024 }'; }
+
 cmd_doctor() {
   local problems=0
   say "${B}환경 점검${OFF}  ${DIM}$REPO${OFF}"
@@ -6813,6 +6963,7 @@ main() {
     audit|검수)        shift; sync_repo; cmd_audit ;;
     refit|다시맞춤)    shift; sync_repo; cmd_refit "$@" ;;
     password|passwd)   shift; cmd_password "${1:-}" ;;
+    speed|속도)        shift; sync_repo; cmd_speed "${1:-}" ;;
     share|tunnel)
       shift
       # **여기에도 pull 이 필요하다.**  실측 2026-08-26: `bml share cf <토큰>` 을
