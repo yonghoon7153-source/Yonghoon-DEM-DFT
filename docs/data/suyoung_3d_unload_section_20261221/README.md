@@ -1,5 +1,7 @@
 # 수영 3D 가압 → 탈압 (언로딩 단면용 런) — 잡 434737 (GPU 런) · 435128 (CPU 단면) 회수 기록 (2026-12-21)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 > **표지** — `DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_GRID_UNCONVERGED_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `grid_converged: false` · 끝 표지 *"통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님"*.
 > **실행 근거** — 계획 `docs/reviews/suyoung_3d_unload_section_20261221/plan.md` · 실행 안내 `docs/reviews/suyoung_3d_unload_section_20261221/README.md` · 블록 `docs/reviews/suyoung_3d_unload_section_20261221/ulsec_block.txt` (md5 `618093aefcc867497d95f1595472c8ae`) · 실행기 `docs/reviews/suyoung_3d_unload_section_20261221/ulsec_run.sh` · 생성기 `scripts/make_suyoung_3d_ulsec_block.py` · 잠근 생산자 `scripts/suyoung_3d_am_benchmark.py` (고치지 않음 · 서버 코드 대조 4 파일 OK = `return_434737/out_ulsec/code_check.txt`).
 > **이 폴더가 말하지 않는 것** — 물리 결과 · 격자 수렴 · 실험과의 비교.  되튐 값 (아래) 은 개발 자료이고 판정에 쓰지 않는다.

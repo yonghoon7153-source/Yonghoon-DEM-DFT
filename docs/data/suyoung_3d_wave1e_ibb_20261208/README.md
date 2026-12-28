@@ -1,5 +1,7 @@
 # 수영 3D Wave 1E — ibb 제출 블록 (개발 자료 · Model 3 full_mpm · 8c 기준 · lab20261014)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 - **지위**: 블록 초안 · 결과 0 건 · 실행 0 · 제출은 1저자 발사 GO 뒤 (등록 §7-4 — 등록 끝에 날짜 · 말 한 줄).  라벨 `DEVELOPMENT_DATA_ONLY / WAVE1E_M3_8C_LAB20261014` (등록 머리의 제안 그대로) · 숫자 표지 = **개발 자료 · GPU 첫 실행** · `physics_result` · `stage3_go` · `three_dimensional_go` 모두 false.
 - **계약**: `docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/preregistration.md` §2 · §3 · §4 · §7 + 1저자 12-08 결정 (팔 ①–⑧ · 장 배치 · `--time=19:00:00` · 2027-01-02 전 · 본 세션이 등록 §10 으로 커밋).  재접촉 규칙 Q1 (나) = 평가기 쪽 (따로) · 이 블록 밖.
 - **생산자**: `scripts/suyoung_3d_am_benchmark.py` RUN_3WAY · `scripts/suyoung_3d_stage4_dev.py` · `scripts/additives.py` = Wave 1D 생산자 커밋 d84db0237 과 바이트 같음 (3 파일 · 잡과 점검이 sha256 으로 확인) · 바꾸지 않음 (Q4).

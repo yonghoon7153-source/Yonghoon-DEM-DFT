@@ -1,5 +1,7 @@
 # 수영 3D Wave 1H (12c ↔ 14c 정련 · 두 시드) — 회수 · 등록 평가 봉인 (12-17)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 > **표지**: `DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `contact_area_role: diagnostic_only` · `window_rule: own_window_each_arm`.
 > **판정 (등록 평가기 그대로)**: 기계 **`SCIENTIFIC_HOLD`** · 수송 **`GO`** · `both_go = false` · `next_step = stop_report_to_first_author`.  등록 §3-1 의 '수송 `GO` · `GO` 이고 기계 `SCIENTIFIC_HOLD`' 줄 = **멈춤** (기계 · 수송 둘 다 `GO` 필수).  원인은 시드 `s202` 의 기계 관문 하나 (`Δf_AM`) 다.  기술 결함 0.
 > **등록**: `docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md` (§3 판정 · §8-A A-10 = v0.7 평가) · 도구 `scripts/suyoung_3d_wave1h.py` v0.7 (sha256 `fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654`) · 평가 블록 4 = Codex W1H-V08-RECHECK-1217 GO (`docs/reviews/codex_review_w1h_v08_recheck_20261217.md`) + 1저자 GO (12-17 · 처분 `docs/reviews/rebuttal_w1h_v08_disposition_20261217.md` §4).

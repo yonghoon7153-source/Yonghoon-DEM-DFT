@@ -1,5 +1,7 @@
 # 수영 3D Wave 1G Stage 1 (10c ↔ 12c 정련 · 두 시드) — 회수 · 등록 평가 봉인 (12-14)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 > **12-14 밤 고침 (문구만 · 숫자 · 판정 · 해시 그대로 · `SELF-235`)**: 두 창 반박 W1G-S1-RES-1214 (Codex = 판독 GO · 회수 · 봉인 설명 HOLD (P1 1) · agy = 판독 GO (P1 0) · Antigravity 판정 = Codex verified 아님) 뒤 §1 거부 원인 · §2 관찰 · §4 지문 문장 · 호스트 별칭 · §5 분해 제출 기록을 고쳤다.  판정문 = `docs/reviews/codex_review_w1gs1_20261214.md` · `docs/reviews/agy_review_w1g_s1_res_20261214.md` · 대조표 `docs/reviews/rebuttal_compare_w1gs1_20261214.md`.
 
 > **표지**: `DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `contact_area_role: diagnostic_only`.

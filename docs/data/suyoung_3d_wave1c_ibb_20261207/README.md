@@ -1,5 +1,7 @@
 # Suyoung 3D Wave 1C (`Model 3 full_mpm` 9-Arm Qualification) — `ibb` RTX 3090×4 실행 결과
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 - **지위 표지**: `DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · **개발 자료 · `ibb` 실행**
 - **실행 잡**: `ibb` `rtx3090` 4장 (`--qos=rtx3090-5 -N 1 --gres=gpu:rtx3090:4`) · Job `397914` (`w1c_full`) · `sacct`: **`COMPLETED 0:0`** (`Elapsed = 02:32:42`)
 - **입력 번들**: `wave1c_4fb83ba6f_bundle.tar.gz` (`sha256 = 5216e3de693311d877615ba6b9d894fdca11166a0f73c1a97bbeeb37f092f8ea`, R4 7파일 핀 전수 일치; `w1c_m3_mu25_v010_s101`은 `397861` 검증 완료본 재사용)

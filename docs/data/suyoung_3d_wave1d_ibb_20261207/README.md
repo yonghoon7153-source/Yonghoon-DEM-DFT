@@ -1,5 +1,7 @@
 # Wave 1D (`lab20261014` + `Mach 0.0025`) — `ibb` 10-Arm Full Qualification Results & Bit-Identical Evidence
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 - **Code Commit**: `68cfd752a228b4c84f6389febc3bd2770dc7a327` (`scripts/suyoung_3d_wave1d.py` / `scripts/suyoung_3d_am_benchmark.py`)
 - **Density Generation**: `lab20261014` (`AM 4.85 / SE 1.64 g/cm³`, **랩 표준값 · 진밀도 미확인**; `16` AM + `2,555` SE `42.51 vol%`, `20×20×18 µm`)
 - **Cluster Jobs**:

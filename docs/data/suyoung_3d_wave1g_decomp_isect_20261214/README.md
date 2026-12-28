@@ -1,5 +1,7 @@
 # 수영 3D Wave 1G 등록 §3-3 CPU 분해 진단 (intersect 창) — 회수 · 봉인 (12-15 · 보고 전용)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 > **표지**: `DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `z_alignment_tested: false` (16 위상은 (x, y) 만 옮긴다 · 12-15 반박 agy W1GDC-P3-03) · JSON 자신의 칸 = `role: diagnostic_only` · `decomposition_type: path_specific_conditional` · 개발 자료 · 보고 전용 진단.
 > **판정 없음**: 이 자료는 새 판정을 내지 않는다.  Stage 1 등록 평가 (기계 · 수송 `SCIENTIFIC_HOLD` · 원인 s202 · `docs/data/suyoung_3d_wave1g_stage1_20261214/README.md` §2) 와 등록 §3-3 대응 (문턱 10 % 완화 없음 · Stage 2 (G4–G6) · 14c · 16c GPU 런 중지) 은 그대로다.  문턱 · 정의 변경 0 · GPU 0 (CPU 잡 넷 · 그중 둘은 거부).
 > **등록**: `docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md` §3-3 (v2.2) · 도구 `scripts/suyoung_3d_wave1g.py` 의 `RUN_CPU_DECOMP` (리포 판 sha256 2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a · 실행본의 해시는 묶음에 없다 — §6).

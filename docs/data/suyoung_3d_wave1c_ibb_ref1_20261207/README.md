@@ -1,5 +1,7 @@
 # 수영 3D Wave 1C — `ibb` RTX 3090 1팔 대조 기록 (`397861`, 개발 자료 · ibb 첫 실행)
 
+> ⚠ **옛 접촉 규칙의 숫자 (표지 2026-12-28)** — 이 폴더의 숫자는 알갱이 사이의 틈을 재지 않는 옛 접촉 규칙으로 누른 침대에서 나왔다.  그 규칙에서는 알갱이가 이웃에 닿기 전에 멈춰 가짜 틈이 남고, 답이 격자를 따라 움직인다 (작은 침대에서 확인 · `docs/data/suyoung_3d_gap_only_20261228/README.md` · 원장 `SELF-262` · `SELF-263`).  판정과 숫자는 그대로 두되 전극의 값으로 쓰지 않는다.  새 규칙의 값은 `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 의 계산에서 낸다.
+
 - **표지**: **개발 자료 · ibb 첫 실행** (`docs/ibb_gpu_20261203/README.md` §6·§13 준수)
 - **실행**: `ibb` `rtx3090` 1장 (`--qos=rtx3090-5 -N 1 --gres=gpu:rtx3090:1 --cpus-per-task=20`) · Job `397861` (`w1c_ref1`) · `sacct`: `COMPLETED 0:0` (`00:13:23`)
 - **입력 번들**: `wave1c_4fb83ba6f_bundle.tar.gz` (`sha256 = 5216e3de693311d877615ba6b9d894fdca11166a0f73c1a97bbeeb37f092f8ea`, R4 `4fb83ba6f` 7파일 `manifest_4fb83ba6f.sha256` 전수 일치)
