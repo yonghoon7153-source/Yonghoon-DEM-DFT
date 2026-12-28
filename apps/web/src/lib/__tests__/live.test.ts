@@ -54,6 +54,7 @@ beforeEach(() => {
 
 afterEach(() => {
   document.head.querySelector('meta[name="workbench-revision"]')?.remove()
+  see(true)
   _reset()
   vi.unstubAllGlobals()
 })
@@ -65,6 +66,12 @@ function openPageAt(revision: number) {
   meta.content = String(revision)
   document.head.append(meta)
   _reset()
+}
+
+/** 탭을 보이게 / 가려지게 한다. */
+function see(visible: boolean) {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => !visible })
+  document.dispatchEvent(new Event('visibilitychange'))
 }
 
 describe('변경 알림', () => {
@@ -207,5 +214,66 @@ describe('페이지를 여는 순간', () => {
 
     FakeStream.open[0]!.send(57)
     expect(heard).toEqual([57])
+  })
+})
+
+describe('안 보이는 탭', () => {
+  /** 브라우저는 http 주소 하나에 연결을 여섯 개까지만 연다 — 탭을 통틀어서.
+   *
+   *  탭마다 연결 하나를 계속 쥐고 있으면 여섯 탭이 그것을 다 쓰고, 일곱째 탭은
+   *  영영 안 뜬다.  업로드도 멈춘다 (크로미움에서 재현, 2026-12-28).  `bml` 은 칠
+   *  때마다 새 탭을 연다. */
+  it('가려지면 연결을 놓고, 다시 보면 붙는다', () => {
+    subscribe(() => {})
+    expect(FakeStream.open).toHaveLength(1)
+
+    see(false)
+    expect(FakeStream.open[0]!.closed).toBe(true)
+
+    see(true)
+    expect(FakeStream.open).toHaveLength(2)
+    expect(FakeStream.open[1]!.closed).toBe(false)
+  })
+
+  it('가려져 있던 동안 바뀐 것은 돌아왔을 때 듣는다', () => {
+    openPageAt(57)
+    const heard: number[] = []
+    subscribe((r) => heard.push(r))
+    FakeStream.open[0]!.send(57)
+
+    see(false)
+    see(true)
+    FakeStream.open[1]!.send(60)
+    expect(heard).toEqual([60])
+  })
+
+  it('가려진 채로 열린 탭은 볼 때까지 연결하지 않는다', () => {
+    see(false)
+    subscribe(() => {})
+    expect(FakeStream.open).toHaveLength(0)
+    see(true)
+    expect(FakeStream.open).toHaveLength(1)
+  })
+
+  it('가려져 있는 동안에는 재시도도 연결을 되살리지 않는다', () => {
+    vi.useFakeTimers()
+    try {
+      subscribe(() => {})
+      FakeStream.open[0]!.onerror?.()
+      see(false)
+      vi.advanceTimersByTime(60_000)
+      expect(FakeStream.open).toHaveLength(1)
+      see(true)
+      expect(FakeStream.open).toHaveLength(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('듣는 화면이 없으면 다시 봐도 붙지 않는다', () => {
+    subscribe(() => {})()
+    see(false)
+    see(true)
+    expect(FakeStream.open).toHaveLength(1)
   })
 })

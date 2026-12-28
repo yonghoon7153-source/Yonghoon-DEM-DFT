@@ -14,6 +14,11 @@
  * fetching than strictly needed and it means no screen can be forgotten when
  * a new kind of edit is added -- which is the failure that would be hardest
  * to notice, because only one kind of edit would go missing.
+ *
+ * And only a tab somebody can see holds the connection.  That cap is per
+ * origin across *all* tabs: six workbench tabs left open used up all six, and
+ * the seventh never loaded -- nor did an upload from any of them.  `bml` opens
+ * a new tab every time it is typed, so six is not many.
  */
 
 /** Response header a write carries back: the revision it produced. */
@@ -44,6 +49,7 @@ let mine = 0
 let source: EventSource | null = null
 let poll: ReturnType<typeof setInterval> | null = null
 let retryMs = 1000
+let watching = false
 
 function announce(next: number) {
   if (next <= current) return
@@ -90,7 +96,21 @@ function startPolling() {
   void pollOnce()
 }
 
+/** Let go of the connection when the tab is hidden; take it back when it is not.
+ *
+ * Nothing is missed in between: the stream opens by saying where things are,
+ * so a tab that comes back hears about whatever happened while it was away. */
+function onVisibility() {
+  if (document.hidden) {
+    source?.close()
+    source = null
+  } else if (listeners.size) {
+    connect()
+  }
+}
+
 function connect() {
+  if (document.hidden) return // `onVisibility` comes back for it
   if (source || typeof EventSource === 'undefined') {
     if (!source) startPolling()
     return
@@ -117,6 +137,10 @@ function connect() {
 /** Hear about changes.  Returns the unsubscribe. */
 export function subscribe(listener: Listener): () => void {
   listeners.add(listener)
+  if (!watching) {
+    watching = true
+    document.addEventListener('visibilitychange', onVisibility)
+  }
   connect()
   return () => {
     listeners.delete(listener)
