@@ -1,0 +1,439 @@
+# park2026 digitized: S4/S5 = numbers printed inside the cells (copied, resolution 0.1); 2k/5b/5c/3 = read from the 600 dpi render with the axis frame as scale
+# cell address: row 1 = top, col 1 = left; region from Fig. S2c (high 14, low 37); edge = 1 when one of the four neighbours is outside the map (the blank centre cell row 5 col 6 counts as inside)
+figure,series,x_name,x,y_name,y,note
+S4,Charge 1,cell,r1c5,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r2c2,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r2c3,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r2c4,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 1,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 1,cell,r2c6,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r2c7,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 1,cell,r3c2,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 1,cell,r3c3,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 1,cell,r3c4,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 1,cell,r3c5,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 1,cell,r3c6,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 1,cell,r3c7,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 1,cell,r3c8,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 1,cell,r3c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 1,cell,r4c1,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r4c2,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 1,cell,r4c3,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 1,cell,r4c4,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 1,cell,r4c5,dc_c0_percent,0.4,printed; region=high; edge=0
+S4,Charge 1,cell,r4c6,dc_c0_percent,0.2,printed; region=high; edge=0
+S4,Charge 1,cell,r4c7,dc_c0_percent,0.3,printed; region=high; edge=0
+S4,Charge 1,cell,r4c8,dc_c0_percent,0.7,printed; region=high; edge=0
+S4,Charge 1,cell,r4c9,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r5c1,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r5c2,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 1,cell,r5c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 1,cell,r5c4,dc_c0_percent,0.1,printed; region=high; edge=0
+S4,Charge 1,cell,r5c5,dc_c0_percent,0.5,printed; region=high; edge=0
+S4,Charge 1,cell,r5c7,dc_c0_percent,0.3,printed; region=high; edge=0
+S4,Charge 1,cell,r5c8,dc_c0_percent,0.4,printed; region=high; edge=0
+S4,Charge 1,cell,r5c9,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 1,cell,r5c10,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r6c2,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r6c3,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 1,cell,r6c4,dc_c0_percent,0.4,printed; region=high; edge=0
+S4,Charge 1,cell,r6c5,dc_c0_percent,0.4,printed; region=high; edge=0
+S4,Charge 1,cell,r6c6,dc_c0_percent,0.2,printed; region=high; edge=0
+S4,Charge 1,cell,r6c7,dc_c0_percent,0.7,printed; region=high; edge=0
+S4,Charge 1,cell,r6c8,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 1,cell,r6c9,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r7c2,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r7c3,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 1,cell,r7c4,dc_c0_percent,0.3,printed; region=high; edge=0
+S4,Charge 1,cell,r7c5,dc_c0_percent,0.4,printed; region=high; edge=0
+S4,Charge 1,cell,r7c6,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 1,cell,r7c7,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 1,cell,r7c8,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 1,cell,r8c4,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 1,cell,r8c5,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 1,cell,r8c7,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 2,cell,r1c5,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 2,cell,r2c2,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 2,cell,r2c3,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 2,cell,r2c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 2,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 2,cell,r2c6,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 2,cell,r2c7,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 2,cell,r3c2,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 2,cell,r3c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 2,cell,r3c4,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 2,cell,r3c5,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 2,cell,r3c6,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 2,cell,r3c7,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 2,cell,r3c8,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 2,cell,r3c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 2,cell,r4c1,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 2,cell,r4c2,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 2,cell,r4c3,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 2,cell,r4c4,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 2,cell,r4c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 2,cell,r4c6,dc_c0_percent,0.7,printed; region=high; edge=0
+S4,Charge 2,cell,r4c7,dc_c0_percent,0.8,printed; region=high; edge=0
+S4,Charge 2,cell,r4c8,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 2,cell,r4c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 2,cell,r5c1,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 2,cell,r5c2,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 2,cell,r5c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 2,cell,r5c4,dc_c0_percent,0.6,printed; region=high; edge=0
+S4,Charge 2,cell,r5c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 2,cell,r5c7,dc_c0_percent,0.7,printed; region=high; edge=0
+S4,Charge 2,cell,r5c8,dc_c0_percent,0.6,printed; region=high; edge=0
+S4,Charge 2,cell,r5c9,dc_c0_percent,0.2,printed; region=low; edge=0
+S4,Charge 2,cell,r5c10,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 2,cell,r6c2,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 2,cell,r6c3,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 2,cell,r6c4,dc_c0_percent,0.8,printed; region=high; edge=0
+S4,Charge 2,cell,r6c5,dc_c0_percent,0.6,printed; region=high; edge=0
+S4,Charge 2,cell,r6c6,dc_c0_percent,0.5,printed; region=high; edge=0
+S4,Charge 2,cell,r6c7,dc_c0_percent,0.9,printed; region=high; edge=0
+S4,Charge 2,cell,r6c8,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 2,cell,r6c9,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 2,cell,r7c2,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 2,cell,r7c3,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 2,cell,r7c4,dc_c0_percent,0.8,printed; region=high; edge=0
+S4,Charge 2,cell,r7c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 2,cell,r7c6,dc_c0_percent,0.5,printed; region=low; edge=1
+S4,Charge 2,cell,r7c7,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 2,cell,r7c8,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 2,cell,r8c4,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 2,cell,r8c5,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 2,cell,r8c7,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 3,cell,r1c5,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 3,cell,r2c2,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 3,cell,r2c3,dc_c0_percent,0.5,printed; region=low; edge=1
+S4,Charge 3,cell,r2c4,dc_c0_percent,0.5,printed; region=low; edge=1
+S4,Charge 3,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S4,Charge 3,cell,r2c6,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 3,cell,r2c7,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 3,cell,r3c2,dc_c0_percent,0.7,printed; region=low; edge=1
+S4,Charge 3,cell,r3c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 3,cell,r3c4,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 3,cell,r3c5,dc_c0_percent,0.9,printed; region=low; edge=0
+S4,Charge 3,cell,r3c6,dc_c0_percent,0.9,printed; region=low; edge=0
+S4,Charge 3,cell,r3c7,dc_c0_percent,0.3,printed; region=low; edge=0
+S4,Charge 3,cell,r3c8,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 3,cell,r3c9,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 3,cell,r4c1,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 3,cell,r4c2,dc_c0_percent,0.8,printed; region=low; edge=0
+S4,Charge 3,cell,r4c3,dc_c0_percent,1.0,printed; region=low; edge=0
+S4,Charge 3,cell,r4c4,dc_c0_percent,0.6,printed; region=low; edge=0
+S4,Charge 3,cell,r4c5,dc_c0_percent,1.4,printed; region=high; edge=0
+S4,Charge 3,cell,r4c6,dc_c0_percent,0.7,printed; region=high; edge=0
+S4,Charge 3,cell,r4c7,dc_c0_percent,1.1,printed; region=high; edge=0
+S4,Charge 3,cell,r4c8,dc_c0_percent,1.2,printed; region=high; edge=0
+S4,Charge 3,cell,r4c9,dc_c0_percent,0.7,printed; region=low; edge=1
+S4,Charge 3,cell,r5c1,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 3,cell,r5c2,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 3,cell,r5c3,dc_c0_percent,0.6,printed; region=low; edge=0
+S4,Charge 3,cell,r5c4,dc_c0_percent,0.9,printed; region=high; edge=0
+S4,Charge 3,cell,r5c5,dc_c0_percent,1.4,printed; region=high; edge=0
+S4,Charge 3,cell,r5c7,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 3,cell,r5c8,dc_c0_percent,0.8,printed; region=high; edge=0
+S4,Charge 3,cell,r5c9,dc_c0_percent,0.4,printed; region=low; edge=0
+S4,Charge 3,cell,r5c10,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 3,cell,r6c2,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 3,cell,r6c3,dc_c0_percent,0.9,printed; region=low; edge=0
+S4,Charge 3,cell,r6c4,dc_c0_percent,1.2,printed; region=high; edge=0
+S4,Charge 3,cell,r6c5,dc_c0_percent,0.8,printed; region=high; edge=0
+S4,Charge 3,cell,r6c6,dc_c0_percent,1.2,printed; region=high; edge=0
+S4,Charge 3,cell,r6c7,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 3,cell,r6c8,dc_c0_percent,0.8,printed; region=low; edge=0
+S4,Charge 3,cell,r6c9,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 3,cell,r7c2,dc_c0_percent,0.0,printed; region=low; edge=1
+S4,Charge 3,cell,r7c3,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 3,cell,r7c4,dc_c0_percent,1.3,printed; region=high; edge=0
+S4,Charge 3,cell,r7c5,dc_c0_percent,1.2,printed; region=high; edge=0
+S4,Charge 3,cell,r7c6,dc_c0_percent,0.7,printed; region=low; edge=1
+S4,Charge 3,cell,r7c7,dc_c0_percent,0.9,printed; region=low; edge=0
+S4,Charge 3,cell,r7c8,dc_c0_percent,0.9,printed; region=low; edge=1
+S4,Charge 3,cell,r8c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 3,cell,r8c5,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 3,cell,r8c7,dc_c0_percent,0.7,printed; region=low; edge=1
+S4,Charge 4,cell,r1c5,dc_c0_percent,0.2,printed; region=low; edge=1
+S4,Charge 4,cell,r2c2,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 4,cell,r2c3,dc_c0_percent,0.5,printed; region=low; edge=1
+S4,Charge 4,cell,r2c4,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 4,cell,r2c5,dc_c0_percent,0.0,printed; region=low; edge=0
+S4,Charge 4,cell,r2c6,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 4,cell,r2c7,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 4,cell,r3c2,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 4,cell,r3c3,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 4,cell,r3c4,dc_c0_percent,0.9,printed; region=low; edge=0
+S4,Charge 4,cell,r3c5,dc_c0_percent,1.2,printed; region=low; edge=0
+S4,Charge 4,cell,r3c6,dc_c0_percent,1.2,printed; region=low; edge=0
+S4,Charge 4,cell,r3c7,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 4,cell,r3c8,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 4,cell,r3c9,dc_c0_percent,0.5,printed; region=low; edge=1
+S4,Charge 4,cell,r4c1,dc_c0_percent,0.6,printed; region=low; edge=1
+S4,Charge 4,cell,r4c2,dc_c0_percent,1.0,printed; region=low; edge=0
+S4,Charge 4,cell,r4c3,dc_c0_percent,1.3,printed; region=low; edge=0
+S4,Charge 4,cell,r4c4,dc_c0_percent,0.7,printed; region=low; edge=0
+S4,Charge 4,cell,r4c5,dc_c0_percent,1.5,printed; region=high; edge=0
+S4,Charge 4,cell,r4c6,dc_c0_percent,1.1,printed; region=high; edge=0
+S4,Charge 4,cell,r4c7,dc_c0_percent,1.5,printed; region=high; edge=0
+S4,Charge 4,cell,r4c8,dc_c0_percent,1.4,printed; region=high; edge=0
+S4,Charge 4,cell,r4c9,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 4,cell,r5c1,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 4,cell,r5c2,dc_c0_percent,0.6,printed; region=low; edge=0
+S4,Charge 4,cell,r5c3,dc_c0_percent,0.6,printed; region=low; edge=0
+S4,Charge 4,cell,r5c4,dc_c0_percent,1.1,printed; region=high; edge=0
+S4,Charge 4,cell,r5c5,dc_c0_percent,1.5,printed; region=high; edge=0
+S4,Charge 4,cell,r5c7,dc_c0_percent,1.2,printed; region=high; edge=0
+S4,Charge 4,cell,r5c8,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 4,cell,r5c9,dc_c0_percent,0.5,printed; region=low; edge=0
+S4,Charge 4,cell,r5c10,dc_c0_percent,0.1,printed; region=low; edge=1
+S4,Charge 4,cell,r6c2,dc_c0_percent,1.0,printed; region=low; edge=1
+S4,Charge 4,cell,r6c3,dc_c0_percent,1.1,printed; region=low; edge=0
+S4,Charge 4,cell,r6c4,dc_c0_percent,1.5,printed; region=high; edge=0
+S4,Charge 4,cell,r6c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S4,Charge 4,cell,r6c6,dc_c0_percent,1.4,printed; region=high; edge=0
+S4,Charge 4,cell,r6c7,dc_c0_percent,1.3,printed; region=high; edge=0
+S4,Charge 4,cell,r6c8,dc_c0_percent,1.0,printed; region=low; edge=0
+S4,Charge 4,cell,r6c9,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 4,cell,r7c2,dc_c0_percent,0.3,printed; region=low; edge=1
+S4,Charge 4,cell,r7c3,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 4,cell,r7c4,dc_c0_percent,1.8,printed; region=high; edge=0
+S4,Charge 4,cell,r7c5,dc_c0_percent,1.5,printed; region=high; edge=0
+S4,Charge 4,cell,r7c6,dc_c0_percent,0.8,printed; region=low; edge=1
+S4,Charge 4,cell,r7c7,dc_c0_percent,1.1,printed; region=low; edge=0
+S4,Charge 4,cell,r7c8,dc_c0_percent,1.0,printed; region=low; edge=1
+S4,Charge 4,cell,r8c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S4,Charge 4,cell,r8c5,dc_c0_percent,1.0,printed; region=low; edge=1
+S4,Charge 4,cell,r8c7,dc_c0_percent,0.6,printed; region=low; edge=1
+S5,Discharge 1,cell,r1c5,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 1,cell,r2c2,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 1,cell,r2c3,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 1,cell,r2c4,dc_c0_percent,0.6,printed; region=low; edge=1
+S5,Discharge 1,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 1,cell,r2c6,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 1,cell,r2c7,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 1,cell,r3c2,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 1,cell,r3c3,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 1,cell,r3c4,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 1,cell,r3c5,dc_c0_percent,0.8,printed; region=low; edge=0
+S5,Discharge 1,cell,r3c6,dc_c0_percent,0.8,printed; region=low; edge=0
+S5,Discharge 1,cell,r3c7,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 1,cell,r3c8,dc_c0_percent,0.6,printed; region=low; edge=1
+S5,Discharge 1,cell,r3c9,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 1,cell,r4c1,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 1,cell,r4c2,dc_c0_percent,0.8,printed; region=low; edge=0
+S5,Discharge 1,cell,r4c3,dc_c0_percent,0.6,printed; region=low; edge=0
+S5,Discharge 1,cell,r4c4,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 1,cell,r4c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S5,Discharge 1,cell,r4c6,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 1,cell,r4c7,dc_c0_percent,1.0,printed; region=high; edge=0
+S5,Discharge 1,cell,r4c8,dc_c0_percent,1.0,printed; region=high; edge=0
+S5,Discharge 1,cell,r4c9,dc_c0_percent,0.7,printed; region=low; edge=1
+S5,Discharge 1,cell,r5c1,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 1,cell,r5c2,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 1,cell,r5c3,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 1,cell,r5c4,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 1,cell,r5c5,dc_c0_percent,1.0,printed; region=high; edge=0
+S5,Discharge 1,cell,r5c7,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 1,cell,r5c8,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 1,cell,r5c9,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 1,cell,r5c10,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 1,cell,r6c2,dc_c0_percent,0.8,printed; region=low; edge=1
+S5,Discharge 1,cell,r6c3,dc_c0_percent,0.8,printed; region=low; edge=0
+S5,Discharge 1,cell,r6c4,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 1,cell,r6c5,dc_c0_percent,0.6,printed; region=high; edge=0
+S5,Discharge 1,cell,r6c6,dc_c0_percent,1.1,printed; region=high; edge=0
+S5,Discharge 1,cell,r6c7,dc_c0_percent,0.9,printed; region=high; edge=0
+S5,Discharge 1,cell,r6c8,dc_c0_percent,0.6,printed; region=low; edge=0
+S5,Discharge 1,cell,r6c9,dc_c0_percent,0.6,printed; region=low; edge=1
+S5,Discharge 1,cell,r7c2,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 1,cell,r7c3,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 1,cell,r7c4,dc_c0_percent,1.1,printed; region=high; edge=0
+S5,Discharge 1,cell,r7c5,dc_c0_percent,0.9,printed; region=high; edge=0
+S5,Discharge 1,cell,r7c6,dc_c0_percent,0.7,printed; region=low; edge=1
+S5,Discharge 1,cell,r7c7,dc_c0_percent,0.7,printed; region=low; edge=0
+S5,Discharge 1,cell,r7c8,dc_c0_percent,0.9,printed; region=low; edge=1
+S5,Discharge 1,cell,r8c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 1,cell,r8c5,dc_c0_percent,0.9,printed; region=low; edge=1
+S5,Discharge 1,cell,r8c7,dc_c0_percent,0.7,printed; region=low; edge=1
+S5,Discharge 2,cell,r1c5,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 2,cell,r2c2,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 2,cell,r2c3,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 2,cell,r2c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 2,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 2,cell,r2c6,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r2c7,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 2,cell,r3c2,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r3c3,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 2,cell,r3c4,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 2,cell,r3c5,dc_c0_percent,0.6,printed; region=low; edge=0
+S5,Discharge 2,cell,r3c6,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 2,cell,r3c7,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 2,cell,r3c8,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 2,cell,r3c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 2,cell,r4c1,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 2,cell,r4c2,dc_c0_percent,0.6,printed; region=low; edge=0
+S5,Discharge 2,cell,r4c3,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 2,cell,r4c4,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 2,cell,r4c5,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 2,cell,r4c6,dc_c0_percent,0.2,printed; region=high; edge=0
+S5,Discharge 2,cell,r4c7,dc_c0_percent,0.7,printed; region=high; edge=0
+S5,Discharge 2,cell,r4c8,dc_c0_percent,0.9,printed; region=high; edge=0
+S5,Discharge 2,cell,r4c9,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 2,cell,r5c1,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r5c2,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 2,cell,r5c3,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 2,cell,r5c4,dc_c0_percent,0.2,printed; region=high; edge=0
+S5,Discharge 2,cell,r5c5,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 2,cell,r5c7,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 2,cell,r5c8,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 2,cell,r5c9,dc_c0_percent,0.0,printed; region=low; edge=0
+S5,Discharge 2,cell,r5c10,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r6c2,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 2,cell,r6c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S5,Discharge 2,cell,r6c4,dc_c0_percent,0.4,printed; region=high; edge=0
+S5,Discharge 2,cell,r6c5,dc_c0_percent,0.3,printed; region=high; edge=0
+S5,Discharge 2,cell,r6c6,dc_c0_percent,0.2,printed; region=high; edge=0
+S5,Discharge 2,cell,r6c7,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 2,cell,r6c8,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 2,cell,r6c9,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 2,cell,r7c2,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r7c3,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 2,cell,r7c4,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 2,cell,r7c5,dc_c0_percent,0.7,printed; region=high; edge=0
+S5,Discharge 2,cell,r7c6,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 2,cell,r7c7,dc_c0_percent,0.4,printed; region=low; edge=0
+S5,Discharge 2,cell,r7c8,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 2,cell,r8c4,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 2,cell,r8c5,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 2,cell,r8c7,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 3,cell,r1c5,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r2c2,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 3,cell,r2c3,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 3,cell,r2c4,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 3,cell,r2c5,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 3,cell,r2c6,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r2c7,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r3c2,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r3c3,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 3,cell,r3c4,dc_c0_percent,0.0,printed; region=low; edge=0
+S5,Discharge 3,cell,r3c5,dc_c0_percent,0.5,printed; region=low; edge=0
+S5,Discharge 3,cell,r3c6,dc_c0_percent,0.4,printed; region=low; edge=0
+S5,Discharge 3,cell,r3c7,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 3,cell,r3c8,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 3,cell,r3c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 3,cell,r4c1,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 3,cell,r4c2,dc_c0_percent,0.4,printed; region=low; edge=0
+S5,Discharge 3,cell,r4c3,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 3,cell,r4c4,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 3,cell,r4c5,dc_c0_percent,0.3,printed; region=high; edge=0
+S5,Discharge 3,cell,r4c6,dc_c0_percent,0.2,printed; region=high; edge=0
+S5,Discharge 3,cell,r4c7,dc_c0_percent,0.5,printed; region=high; edge=0
+S5,Discharge 3,cell,r4c8,dc_c0_percent,0.8,printed; region=high; edge=0
+S5,Discharge 3,cell,r4c9,dc_c0_percent,0.3,printed; region=low; edge=1
+S5,Discharge 3,cell,r5c1,dc_c0_percent,0.0,printed; region=low; edge=1
+S5,Discharge 3,cell,r5c2,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 3,cell,r5c3,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 3,cell,r5c4,dc_c0_percent,0.1,printed; region=high; edge=0
+S5,Discharge 3,cell,r5c5,dc_c0_percent,0.3,printed; region=high; edge=0
+S5,Discharge 3,cell,r5c7,dc_c0_percent,0.4,printed; region=high; edge=0
+S5,Discharge 3,cell,r5c8,dc_c0_percent,0.3,printed; region=high; edge=0
+S5,Discharge 3,cell,r5c9,dc_c0_percent,0.2,printed; region=low; edge=0
+S5,Discharge 3,cell,r5c10,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r6c2,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 3,cell,r6c3,dc_c0_percent,0.4,printed; region=low; edge=0
+S5,Discharge 3,cell,r6c4,dc_c0_percent,0.3,printed; region=high; edge=0
+S5,Discharge 3,cell,r6c5,dc_c0_percent,0.2,printed; region=high; edge=0
+S5,Discharge 3,cell,r6c6,dc_c0_percent,0.1,printed; region=high; edge=0
+S5,Discharge 3,cell,r6c7,dc_c0_percent,0.7,printed; region=high; edge=0
+S5,Discharge 3,cell,r6c8,dc_c0_percent,0.1,printed; region=low; edge=0
+S5,Discharge 3,cell,r6c9,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 3,cell,r7c2,dc_c0_percent,0.1,printed; region=low; edge=1
+S5,Discharge 3,cell,r7c3,dc_c0_percent,0.0,printed; region=low; edge=1
+S5,Discharge 3,cell,r7c4,dc_c0_percent,0.6,printed; region=high; edge=0
+S5,Discharge 3,cell,r7c5,dc_c0_percent,0.4,printed; region=high; edge=0
+S5,Discharge 3,cell,r7c6,dc_c0_percent,0.2,printed; region=low; edge=1
+S5,Discharge 3,cell,r7c7,dc_c0_percent,0.3,printed; region=low; edge=0
+S5,Discharge 3,cell,r7c8,dc_c0_percent,0.5,printed; region=low; edge=1
+S5,Discharge 3,cell,r8c4,dc_c0_percent,0.0,printed; region=low; edge=1
+S5,Discharge 3,cell,r8c5,dc_c0_percent,0.4,printed; region=low; edge=1
+S5,Discharge 3,cell,r8c7,dc_c0_percent,0.3,printed; region=low; edge=1
+2k,high pressure mean,step,Charge 1,dc_c0_percent,0.39,read +-0.01
+2k,high pressure mean,step,Charge 2,dc_c0_percent,0.80,read +-0.01
+2k,high pressure mean,step,Charge 3,dc_c0_percent,1.11,read +-0.01
+2k,high pressure mean,step,Charge 4,dc_c0_percent,1.36,read +-0.01
+2k,high pressure mean,step,Discharge 1,dc_c0_percent,0.85,read +-0.01
+2k,high pressure mean,step,Discharge 2,dc_c0_percent,0.51,read +-0.01
+2k,high pressure mean,step,Discharge 3,dc_c0_percent,0.38,read +-0.01
+2k,low pressure mean,step,Pristine,dc_c0_percent,0.00,read +-0.01
+2k,low pressure mean,step,Charge 1,dc_c0_percent,0.17,read +-0.01
+2k,low pressure mean,step,Charge 2,dc_c0_percent,0.36,read +-0.01
+2k,low pressure mean,step,Charge 3,dc_c0_percent,0.54,read +-0.01
+2k,low pressure mean,step,Charge 4,dc_c0_percent,0.67,read +-0.01
+2k,low pressure mean,step,Discharge 1,dc_c0_percent,0.51,read +-0.01
+2k,low pressure mean,step,Discharge 2,dc_c0_percent,0.30,read +-0.01
+2k,low pressure mean,step,Discharge 3,dc_c0_percent,0.24,read +-0.01
+5b,model 100% contact,capacity_mAh_g,10,potential_V,3.46,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,25,potential_V,3.40,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,40,potential_V,3.34,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,50,potential_V,3.32,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,60,potential_V,3.31,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,75,potential_V,3.30,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,80,potential_V,3.30,read +-0.01 V
+5b,model 100% contact,capacity_mAh_g,90,potential_V,3.27,read +-0.01 V
+5b,model 100% contact,potential_V,2.5,capacity_mAh_g,100.1,read +-0.5
+5b,model 100% contact,potential_V,2.2,capacity_mAh_g,101.3,read +-0.5
+5b,model 100% contact,potential_V,2.0,capacity_mAh_g,102.0,read +-0.5
+5b,model 100% contact,potential_V,1.95,capacity_mAh_g,102.0,read +-0.5
+5b,model 100% contact,potential_V,1.85,capacity_mAh_g,103.1,read +-0.5
+5b,experiment 8 MPa,capacity_mAh_g,10,potential_V,3.43,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,25,potential_V,3.36,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,40,potential_V,3.31,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,50,potential_V,3.28,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,60,potential_V,3.26,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,75,potential_V,3.24,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,80,potential_V,3.23,read +-0.01 V
+5b,experiment 8 MPa,capacity_mAh_g,90,potential_V,3.17,read +-0.01 V
+5b,experiment 8 MPa,potential_V,3.0,capacity_mAh_g,96.7,read +-0.5
+5b,experiment 8 MPa,potential_V,2.5,capacity_mAh_g,101.5,read +-0.5
+5b,experiment 8 MPa,potential_V,2.2,capacity_mAh_g,102.7,read +-0.5
+5b,experiment 8 MPa,potential_V,2.0,capacity_mAh_g,102.9,read +-0.5
+5b,experiment 8 MPa,potential_V,1.95,capacity_mAh_g,103.2,read +-0.5
+5c,100% contact,capacity_mAh_g,10,potential_V,3.45,read +-0.01 V
+5c,100% contact,capacity_mAh_g,40,potential_V,3.33,read +-0.01 V
+5c,100% contact,capacity_mAh_g,60,potential_V,3.31,read +-0.01 V
+5c,100% contact,capacity_mAh_g,80,potential_V,3.29,read +-0.01 V
+5c,100% contact,potential_V,2.5,capacity_mAh_g,100.1,read +-0.5
+5c,100% contact,potential_V,2.2,capacity_mAh_g,101.5,read +-0.5
+5c,100% contact,potential_V,1.95,capacity_mAh_g,102.7,read +-0.5
+5c,100% contact,potential_V,1.85,capacity_mAh_g,102.9,read +-0.5
+5c,80% contact,capacity_mAh_g,10,potential_V,3.43,read +-0.01 V
+5c,80% contact,capacity_mAh_g,25,potential_V,3.35,read +-0.01 V
+5c,80% contact,capacity_mAh_g,40,potential_V,3.31,read +-0.01 V
+5c,80% contact,capacity_mAh_g,50,potential_V,3.30,read +-0.01 V
+5c,80% contact,capacity_mAh_g,60,potential_V,3.29,read +-0.01 V
+5c,80% contact,capacity_mAh_g,75,potential_V,3.22,read +-0.01 V
+5c,80% contact,potential_V,3.0,capacity_mAh_g,79.5,read +-0.5
+5c,80% contact,potential_V,2.5,capacity_mAh_g,83.0,read +-0.5
+5c,80% contact,potential_V,2.2,capacity_mAh_g,84.2,read +-0.5
+5c,80% contact,potential_V,2.0,capacity_mAh_g,85.1,read +-0.5
+5c,80% contact,potential_V,1.95,capacity_mAh_g,85.2,read +-0.5
+5c,80% contact,potential_V,1.85,capacity_mAh_g,85.8,read +-0.5
+5c,60% contact,capacity_mAh_g,10,potential_V,3.39,read +-0.01 V
+5c,60% contact,capacity_mAh_g,25,potential_V,3.31,read +-0.01 V
+5c,60% contact,capacity_mAh_g,40,potential_V,3.28,read +-0.01 V
+5c,60% contact,capacity_mAh_g,50,potential_V,3.27,read +-0.01 V
+5c,60% contact,potential_V,3.0,capacity_mAh_g,61.3,read +-0.5
+5c,60% contact,potential_V,2.5,capacity_mAh_g,64.6,read +-0.5
+5c,60% contact,potential_V,2.2,capacity_mAh_g,65.5,read +-0.5
+5c,60% contact,potential_V,2.0,capacity_mAh_g,66.2,read +-0.5
+5c,60% contact,potential_V,1.95,capacity_mAh_g,66.4,read +-0.5
+5c,60% contact,potential_V,1.85,capacity_mAh_g,66.7,read +-0.5
+3,high pressure map,statistic,sd,deviation_eV,0.14,colour inverted with the colour bar; mask of the dashed line removed
+3,high pressure map,statistic,p2_p98,deviation_eV,-0.30 to 0.32,same
+3,high pressure map,statistic,share_abs_gt_0.3,percent,4,same
+3,low pressure map,statistic,sd,deviation_eV,0.24,same
+3,low pressure map,statistic,p2_p98,deviation_eV,-0.54 to 0.43,same
+3,low pressure map,statistic,share_abs_gt_0.3,percent,21,same
+3,high pressure line,statistic,min_max,deviation_eV,-0.21 to 0.10,line profile +-0.02
+3,low pressure line,statistic,min_max,deviation_eV,-0.67 to 0.22,line profile +-0.02

@@ -7232,5 +7232,36 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "hartel2026_reaction_current_distribution_high_loading_ncm83_argyrodite_operando_hexrd": {
+  "figures": 44,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "park2026_pressure_heterogeneity_thin_film_lco_cathode_utilization_eddt": {
+  "figures": 54,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "poletayev2026_li6ps5cl_supercooled_fluid_correlated_hopping_mlip_md": {
+  "figures": 46,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf"
+  ]
+ },
+ "fadillah2026_fluoropyridine_molecular_coating_lpsclbr_li_metal_nmc811": {
+  "figures": 61,
+  "generated": "2026-12-28",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

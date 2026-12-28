@@ -1,0 +1,1579 @@
+{
+ "slug": "fadillah2026_fluoropyridine_molecular_coating_lpsclbr_li_metal_nmc811",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-28",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Molecular surface engineering of LPSClBr via pyridine derivatives. (a) Schematic illustration of the coating process, where LPSClBr particles are dispersed in a colloidal suspension, followed by adsorption of pyridine-based molecules (Py, 2FP, 3FP) onto Li-rich surface sites on LPSClBr and subsequent solvent removal to form a conformal molecular layer. (b) DFT-calculated adsorption energies (E_ads) of pyridine derivatives on the LPSCl surface. (c,e) Optimized adsorption configurations of Py and 3FP on the LPSCl surface, viewed along the yz crystallographic orientation. (d,f) Corresponding projected density of states (PDOS), highlighting the enhanced interfacial electronic interaction for fluorinated pyridine.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    36,
+    566,
+    370
+   ],
+   "w": 2168,
+   "h": 1392,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Structural and spectroscopic characterization of pyridine-modified LPSClBr (a) XRD patterns showing preservation of the cubic argyrodite structure after modification. (b) FTIR spectra displaying characteristic pyridine-derived vibrational bands. (c) Raman spectra of the PS43− units, showing retention of the thiophosphate framework with a slight red shift for 3FP–LPSClBr. (d,e) High-resolution XPS S 2p spectra of pristine and 3FP–LPSClBr, indicating preserved thiophosphate chemistry. (f) F 1s XPS spectrum confirming the presence of fluorine-containing surface species. (g,h) HRTEM images of pristine LPSClBr and 3FP–LPSClBr, respectively. Pristine LPSClBr exhibits a crystalline surface, as confirmed by the corresponding FFT inset in (g). In contrast, 3FP–LPSClBr shows a surface-modified region with an amorphous character, as evidenced by the diffuse FFT pattern in the inset of (h),",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    36,
+    566,
+    606
+   ],
+   "w": 2168,
+   "h": 2375,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Lithium metal interfacial stability of pyridine-modified LPSClBr under a stack pressure of 20 MPa at room temperature. (a) Critical current density (1 mAh cm−2), demonstrating improved current tolerance, with 3FP–LPSClBr showing the highest CCD. (b) Long-term Li | SE | Li symmetric cycling showing stable overpotential for >3000 h. (c-d) Aurbach-type cycling comparing pristine and 3FP-modified LPSClBr, indicating improved interfacial reversibility.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    36,
+    566,
+    417
+   ],
+   "w": 2168,
+   "h": 1588,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Oxidative stability of pyridine-modified LPSClBr under a stack pressure of 20 MPa at room temperature. (a,b) Potentiostatic step measurements to 4.5 V in SS | SE | SS cells for (a) pristine LPSClBr and (b) 3FP–LPSClBr, showing reduced steady-state leakage currents for the modified electrolyte. (c) CTTA accumulated charge vs time, indicating significantly lower oxidative charge growth for 3FP–LPSClBr. (d,e) CV of carbon composite electrodes (C | SE | Li) up to 4.5 V for (d) pristine and (e) 3FP–LPSClBr, revealing suppressed anodic currents after modification. (f,g) SEM images after CTTA showing severe surface degradation at SE for pristine LPSClBr, while 3FP–LPSClBr maintains a smoother morphology.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    36,
+    566,
+    571
+   ],
+   "w": 2168,
+   "h": 2230,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Full-cell electrochemical performance of pristine LPSClBr and 3FP–LPSClBr. (a,b) Initial charge–discharge profiles recorded at 0.05 C, showing initial Coulombic efficiencies of 74.3% for LPSClBr and 77.5% for 3FP–LPSClBr. (c) Rate performance measured by increasing the current density stepwise from 0.05 C to 1 C in 0.1 C increments, followed by decreasing from 1 C to 0.5 C in 0.1 C increments. (d) Long-term cycling performance conducted with two initial cycles at 0.1 C, followed by continuous cycling at 0.2 C. (e,f) XPS S 2p and P 2p spectra after 100 cycles show reduced P-Sx-P formation and better PS43−retention for 3FP compared to pristine, indicating suppressed interfacial degradation.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    36,
+    566,
+    541
+   ],
+   "w": 2168,
+   "h": 2105,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 8,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. DFT-relaxed structures of the investigated molecules (pyridine, 2-fluoropyridine, and 3-fluoropyridine) and the LPSCl (100) surface model used for adsorption calculations, obtained using FHI-aims with the r2SCAN functional. The molecular structures correspond to isolated species in vacuum, while the LPSCl (100) slab contains 208 atoms per unit cell. A short molecular dynamics pre-relaxation was performed to allow surface reconstruction, and the bottom 5 Å of the slab were fixed to mimic bulk constraints.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    257,
+    535,
+    560
+   ],
+   "w": 1947,
+   "h": 1264,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 9,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. DFT-optimized adsorption geometries and corresponding adsorption energies of pyridine, 2-fluoropyridine (2FP), and 3-fluoropyridine (3FP) on the LPSCl (100) surface. Structures are shown in xz, yz, and xy (top) views after full relaxation using the r2SCAN functional. Adsorption energies were calculated as 𝐸𝑎𝑑𝑠= 𝐸𝑡𝑜𝑡𝑎𝑙−(𝐸𝑠𝑢𝑟𝑓𝑎𝑐𝑒+ 𝐸𝑚𝑜𝑙𝑒𝑐𝑢𝑙𝑒) Among the investigated molecules, 3FP exhibits the strongest adsorption on the LPSCl surface, followed by pyridine and 2FP. The enhanced binding of 3FP is associated with a more extended surface contact and cooperative N–Li and F–Li interactions.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    744
+   ],
+   "w": 1926,
+   "h": 2809,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 10,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Projected density of states (PDOS) of isolated LPSCl, pyridine, and 3-fluoropyridine (3FP). The energy is aligned with the HOMO of the isolated molecules.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    554,
+    285
+   ],
+   "w": 2026,
+   "h": 897,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 10,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Molecular identification and thermal behavior of pyridine-based additives. (a) FTIR spectra of pyridine, 2- fluoropyridine (2FP), and 3-fluoropyridine (3FP) prior to electrolyte modification, confirming characteristic aromatic C–H, C=N, and C–F vibrational modes. (b) Thermogravimetric analysis (TGA) of pristine and additive-modified LPSClBr (2.5 wt%), showing mass loss associated with incorporated organic species. Differences in mass-loss profiles suggest variation in interfacial interaction strength, qualitatively consistent with the DFT-derived adsorption energy trend.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    326,
+    561,
+    664
+   ],
+   "w": 2055,
+   "h": 1409,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 11,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Structural characterization of LPSClBr after short-time solvent and additive exposure. (a) XRD patterns, (b) FTIR spectra, and (c) Raman spectra of pristine LPSClBr after THF exposure for different durations (rinsed, 10 min, 30 min, and 1 h). (d) XRD patterns, (e) FTIR spectra, and (f) Raman spectra of LPSClBr fully dispersed in pyridine, 2-fluoropyridine, and 3- fluoropyridine without THF for 10 min. The characteristic argyrodite diffraction peaks and vibrational features are retained after short-term exposure, indicating that neither THF nor the pyridine-based additives induce detectable bulk structural changes in LPSClBr over the investigated time scale.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    552,
+    509
+   ],
+   "w": 2017,
+   "h": 1830,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 12,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Full-range FTIR and Raman spectra of pristine LPSClBr and samples modified with pyridine (Py), 2-fluoropyridine (2FP), and 3-fluoropyridine (3FP). (a) Full FTIR spectra confirming preservation of the thiophosphate vibrational features after additive incorporation. (b) Enlarged FTIR view of the P–S vibration region, showing no additional bands attributable to bulk decomposition products and only minor spectral perturbations upon modification. (c) Full Raman spectra of pristine and modified LPSClBr. (d) Enlarged Raman view of the PS43- vibrational region, revealing a subtle shift toward lower wavenumbers for the 3FP-modified sample, consistent with a localized change in the vibrational environment while retaining the argyrodite framework.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    531,
+    643
+   ],
+   "w": 1930,
+   "h": 2389,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 13,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. XPS analysis of pristine and pyridine-modified LPSClBr electrolytes. (a) High-resolution S 2p and P 2p spectra of pristine LPSClBr confirming the intact thiophosphate framework. (b) Py–LPSClBr showing S 2p, P 2p, and N 1s signals, indicating the presence of pyridine species on the electrolyte surface. (c and d) 2FP– and 3FP–LPSClBr displaying S 2p, P 2p, N 1s and F 1s spectra, confirming incorporation of fluoropyridine-derived surface species, while the unchanged S and P environments indicate preservation of the argyrodite structure after modification.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    91,
+    552,
+    690
+   ],
+   "w": 2017,
+   "h": 2496,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 14,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Temperature-dependent impedance spectra and ionic conductivity of pristine and pyridine-modified LPSClBr. Nyquist plots (a–d) and extracted resistance/conductivity trends (e,f) demonstrate thermally activated Li+ transport with comparable activation energies across all samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    538,
+    437
+   ],
+   "w": 1959,
+   "h": 1530,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Ionic conductivity of Py- and 3FP-modified LPSClBr at different additive loadings (1, 2.5, and 10 wt%).",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    438,
+    530,
+    698
+   ],
+   "w": 1926,
+   "h": 1084,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Arrhenius plots of ionic conductivity, showing comparable activation energies across samples, indicating that additive incorporation does not compromise bulk Li+ transport.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    359
+   ],
+   "w": 1926,
+   "h": 1205,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 15,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. (a) Current density–time profiles from DC polarization measurements of pristine and pyridine-modified LPSClBr. Steady-state currents (inset) were used to calculate electronic conductivity values reported in (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    360,
+    563,
+    648
+   ],
+   "w": 2063,
+   "h": 1200,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 16,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Nyquist impedance spectra of symmetric Li|SE|Li cells recorded during Li aging tests for (a) LPSClBr, (b) Py– LPSClBr, (c) 2FP–LPSClBr, and (d) 3FP–LPSClBr. The evolution of the interfacial impedance over time reflects the stability of the Li|electrolyte interface. Compared with pristine LPSClBr, the fluoropyridine-modified electrolytes exhibit slower impedance growth, indicating improved interfacial stabilization against Li metal.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    553,
+    368
+   ],
+   "w": 2022,
+   "h": 1243,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 17,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Potentiostatic polarization spectroscopy (PSS) measurements performed over a wide voltage range (3.0–4.5 V) for (a) pristine LPSClBr, (b) Py–LPSClBr, (c) 2FP–LPSClBr, and (d) 3FP–LPSClBr. The voltage-dependent current decay profiles provide a rigorous comparison of leakage-current behavior under high-voltage polarization. Lower steady-state currents for the pyridine-modified samples indicate reduced parasitic charge-transfer processes, with the strongest suppression observed for 3FP–LPSClBr.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    531,
+    547
+   ],
+   "w": 1930,
+   "h": 1989,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 18,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Stepwise potentiostatic polarization (PSS) comparison between pristine and 3-fluoropyridine (3FP)–modified LPSClBr solid electrolytes measured in SS|SE|SS cells (3.0–4.5 V, 0.3 V increments, 1 h per step). (a) Residual steady-state leakage current density as a function of applied voltage and (b) Areal charge passed during each potentiostatic hold (Q/A).",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    343
+   ],
+   "w": 1926,
+   "h": 1139,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 18,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Electrochemical stability of asymmetric Li | SE | SS cells using pristine LPSClBr and 3FP–LPSClBr. (a) Long- term galvanostatic cycling profiles showing voltage response during repeated Li stripping and plating. 3FP–LPSClBr exhibits sustained and stable cycling over extended durations, whereas pristine LPSClBr shows early instability and polarization increase. (b) Corresponding Coulombic efficiency (CE) evolution during cycling. 3FP–LPSClBr maintains high and stable CE throughout prolonged operation, while pristine LPSClBr displays significant CE fluctuation and degradation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    344,
+    543,
+    741
+   ],
+   "w": 1980,
+   "h": 1655,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 19,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Voltage–time response during coulometric titration time analysis (CTTA) for pristine LPSClBr (a) and 3FP– LPSClBr (b). Successive charge titration steps reveal progressively increasing polarization and instability for pristine LPSClBr, whereas 3FP–LPSClBr maintains a more stable and controlled voltage response under identical oxidative stressing conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    549,
+    429
+   ],
+   "w": 2005,
+   "h": 1497,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 20,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. SEM images of pristine and 3FP-modified LPSClBr before and after CTTA testing, including corresponding stainless-steel counter electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    450
+   ],
+   "w": 1926,
+   "h": 1584,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 20,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Galvanostatic charge–discharge profiles of full cells employing uncoated cathodes and 3FP–LPSClBr solid electrolyte, recorded at 0.5 C after the rate capability test.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    465,
+    530,
+    750
+   ],
+   "w": 1926,
+   "h": 1188,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 21,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Full-cell charge–discharge profiles using uncoated cathodes. (a,b) Initial charge–discharge curves at 0.1 C for pristine LPSClBr and 3FP–LPSClBr, respectively. (c,d) Long-term charge–discharge profiles at 0.2 C for pristine LPSClBr and 3FP–LPSClBr, respectively, demonstrating improved cycling stability and reduced polarization upon 3FP modification.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    533,
+    567
+   ],
+   "w": 1938,
+   "h": 2072,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 21,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Cross-sectional microstructures of (a,b) pristine LPSClBr and (c,d) 3FP–LPSClBr obtained by focused ion beam scanning electron microscopy (FIB–SEM) before cycling and after 100 charge–discharge cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    583,
+    541,
+    750
+   ],
+   "w": 1972,
+   "h": 696,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 22,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Water content of solvents and pyridine-based additives determined by Karl Fischer titration before electrolyte modification. All values are reported in parts per million (ppm) and confirm low moisture levels suitable for handling moisture- sensitive sulfide solid electrolytes. Sample name Water content (ppm)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    99,
+    532,
+    303
+   ],
+   "w": 1942,
+   "h": 851,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 22,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Characteristic FTIR vibrational bands of pyridine and fluorinated pyridine derivatives. Wavenumber ranges (cm-1), corresponding vibrational assignments, and their chemical interpretation are summarized. The C=N stretching mode (1600– 1550 cm-1) is particularly sensitive to coordination effects, while C–F stretching bands (1250–1000 cm-1) confirm fluorine substitution in 2-fluoropyridine (2FP) and 3-fluoropyridine (3FP). Wavenumber (cm-1) Assignment Interpretation 3100–3000 Aromatic C–H stretching Ring integrity 1600–1550 C=N stretching (pyridine ring) Sensitive to coordination 1500–1400 Ring stretching modes Electronic environment 1250–1000 C–F stretching (2-FP, 3-FP) Fluorine substitution < 900 Ring deformation modes Structural fingerprint",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    328,
+    532,
+    546
+   ],
+   "w": 1942,
+   "h": 909,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 22,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Boiling points of THF and pyridine-based additives as reported in safety data sheets (SDS). The values provide reference temperatures for interpreting mass-loss behavior observed in thermogravimetric analysis (TGA) of modified LPSClBr samples. Compound SDS Boiling Point (°C)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    575,
+    532,
+    776
+   ],
+   "w": 1942,
+   "h": 839,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 23,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Steady-state current (ISS) and calculated electronic conductivity (σₑ) of pristine and pyridine-modified LPSClBr derived from DC polarization measurements. Sample 𝐼𝑠𝑠 (𝑛𝐴) 𝜎𝑒 (S cm-1)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    84,
+    532,
+    264
+   ],
+   "w": 1942,
+   "h": 750,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 23,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Quantitative evaluation of Li|SE interfacial resistance evolution during open-circuit aging. Sample 𝐴𝑆𝑅𝑖𝑛𝑡 at 30 mins",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    294,
+    532,
+    466
+   ],
+   "w": 1984,
+   "h": 717,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 23,
+   "file": "tab_S6.png",
+   "caption": "Table S6. Integrated anodic charge from carbon composite CV measurements and corresponding suppression factor for 3FP– LPSClBr relative to pristine LPSClBr. Pristine LPSClBr 3FP Voltage window Suppression (mC cm-2) (mC cm-2)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    495,
+    546,
+    694
+   ],
+   "w": 2000,
+   "h": 830,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 24,
+   "file": "tab_S7.png",
+   "caption": "Table S7. Quantitative XPS peak-fitting results of the P 2p and S 2p spectra for pristine LPSClBr and 3FP–LPSClBr before cycling and after 100 cycles. LPSClBr 3FP-LPSClBr",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    69,
+    532,
+    386
+   ],
+   "w": 1942,
+   "h": 1322,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "recrop": "2026-12-28 듀엣2 litdb-curator: 도구 크롭에 캡션이 없거나 여백이 고르지 않아 캡션까지 한 장으로 다시 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "vS1",
+   "kind": "figure",
+   "label": "Video S1",
+   "page": 24,
+   "file": "fig_video_S1_stills.png",
+   "caption": "Video S1 (SI p.24 정지 화면). MD trajectories of (a) Py, (b) 2FP, and (c) 3FP on the LPSCl (100) surface, showing orientation sampling and stabilization via N–Li (and F–Li) interactions",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    447,
+    535,
+    700
+   ],
+   "w": 2030,
+   "h": 1055,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "식 (1) 흡착 에너지 E_ads = E_total − (E_surface + E_molecule) 와 기호 설명",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    656,
+    560,
+    739
+   ],
+   "w": 1026,
+   "h": 347,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 4,
+   "file": "eq_2.png",
+   "caption": "SI 식 2 이온 전도도 σ = d/(R·A)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    250,
+    532,
+    361
+   ],
+   "w": 1942,
+   "h": 464,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 4,
+   "file": "eq_3.png",
+   "caption": "SI 식 3 σ = σ₀ exp(−E_a/k_BT)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    343,
+    532,
+    502
+   ],
+   "w": 1942,
+   "h": 663,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 5,
+   "file": "eq_4.png",
+   "caption": "SI 식 4 전자 전도도 σ_e = I_SS·d/(V·A)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    84,
+    532,
+    199
+   ],
+   "w": 1942,
+   "h": 480,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "(5)",
+   "page": 5,
+   "file": "eq_5.png",
+   "caption": "SI 식 5 쿨롱 효율 CE = Q_strip/Q_plate",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    436,
+    532,
+    535
+   ],
+   "w": 1942,
+   "h": 414,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "(6)",
+   "page": 5,
+   "file": "eq_6.png",
+   "caption": "SI 식 6 Aurbach 평균 CE = (nQ_C + Q_S)/(nQ_C + Q_T)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    683,
+    532,
+    744
+   ],
+   "w": 1942,
+   "h": 255,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "(7)",
+   "page": 6,
+   "file": "eq_7.png",
+   "caption": "SI 식 7 정전위 유지마다의 전하 Q_n 과 남은 전류의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    380,
+    532,
+    511
+   ],
+   "w": 1942,
+   "h": 547,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "(8)",
+   "page": 7,
+   "file": "eq_8.png",
+   "caption": "SI 식 8 NMC811 무게 = Q_A·A/C_NMC 와 담지량",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    436,
+    532,
+    611
+   ],
+   "w": 1942,
+   "h": 730,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p1_abstract",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 전문: 3.1 vs 1.9 mA/cm² · 98.5 % vs 85.0 % · 한 자릿수 넘는 산화 전하 감소 · 90.6 % vs 64.8 %",
+   "rotated_deg": 0,
+   "bbox": [
+    61,
+    346,
+    551,
+    517
+   ],
+   "w": 2042,
+   "h": 714,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p2_p3_adsorption",
+   "kind": "text",
+   "label": "p2_p3_adsorption",
+   "page": 2,
+   "file": "txt_p2_p3_adsorption.png",
+   "caption": "흡착 배치 탐색 (8 배치 · 100 ps) 과 세 분자의 흡착 에너지 · 두 이성질체의 차가 작다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    280,
+    561,
+    648
+   ],
+   "w": 1038,
+   "h": 2132,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     2,
+     [
+      312,
+      280,
+      561,
+      648
+     ]
+    ],
+    [
+     3,
+     [
+      51,
+      394,
+      300,
+      533
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p4_tga_thf",
+   "kind": "text",
+   "label": "p4_tga_thf",
+   "page": 3,
+   "file": "txt_p4_tga_thf.png",
+   "caption": "수분 · TGA · THF 노출 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    555,
+    561,
+    739
+   ],
+   "w": 1038,
+   "h": 1795,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     3,
+     [
+      312,
+      555,
+      561,
+      739
+     ]
+    ],
+    [
+     4,
+     [
+      51,
+      39,
+      300,
+      281
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p4_raman_xps_tem",
+   "kind": "text",
+   "label": "p4_raman_xps_tem",
+   "page": 4,
+   "file": "txt_p4_raman_xps_tem.png",
+   "caption": "Raman 이동 · F 1s 685.3 eV 의 풀이 · HRTEM 겉층",
+   "rotated_deg": 0,
+   "bbox": [
+    51,
+    464,
+    300,
+    739
+   ],
+   "w": 1038,
+   "h": 1841,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     4,
+     [
+      51,
+      464,
+      300,
+      739
+     ]
+    ],
+    [
+     4,
+     [
+      312,
+      39,
+      561,
+      201
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p4_conductivity",
+   "kind": "text",
+   "label": "p4_conductivity",
+   "page": 4,
+   "file": "txt_p4_conductivity.png",
+   "caption": "이온 전도도 4.14 → 1.64 · 2.66 · 3.11 mS/cm · E_a · 전자 전도도",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    257,
+    561,
+    613
+   ],
+   "w": 1038,
+   "h": 1485,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p4_p5_li_side",
+   "kind": "text",
+   "label": "p4_p5_li_side",
+   "page": 4,
+   "file": "txt_p4_p5_li_side.png",
+   "caption": "Li|SE 면저항 · CCD · 대칭 셀 · Aurbach CE",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    624,
+    561,
+    739
+   ],
+   "w": 1038,
+   "h": 1605,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     4,
+     [
+      312,
+      624,
+      561,
+      739
+     ]
+    ],
+    [
+     5,
+     [
+      51,
+      623,
+      300,
+      739
+     ]
+    ],
+    [
+     5,
+     [
+      312,
+      623,
+      561,
+      739
+     ]
+    ],
+    [
+     6,
+     [
+      51,
+      440,
+      300,
+      464
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p6_pss",
+   "kind": "text",
+   "label": "p6_pss",
+   "page": 6,
+   "file": "txt_p6_pss.png",
+   "caption": "정전위 계단 시험: 남은 전류 0.0117 → 0.0503 ↔ 0.0234 µA/cm² · 45–55 % · 비대칭 셀 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    51,
+    474,
+    300,
+    739
+   ],
+   "w": 1038,
+   "h": 1105,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p6_p7_ctta_cv",
+   "kind": "text",
+   "label": "p6_p7_ctta_cv",
+   "page": 6,
+   "file": "txt_p6_p7_ctta_cv.png",
+   "caption": "CTTA 를 산화 쪽 증거로 든 문장 · CV · 전하 적분 · SEM",
+   "rotated_deg": 0,
+   "bbox": [
+    51,
+    727,
+    300,
+    739.5
+   ],
+   "w": 1038,
+   "h": 1532,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     6,
+     [
+      51,
+      727,
+      300,
+      739.5
+     ]
+    ],
+    [
+     6,
+     [
+      312,
+      440,
+      561,
+      739
+     ]
+    ],
+    [
+     7,
+     [
+      51,
+      589,
+      300,
+      636
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p7_p8_fullcell",
+   "kind": "text",
+   "label": "p7_p8_fullcell",
+   "page": 7,
+   "file": "txt_p7_p8_fullcell.png",
+   "caption": "첫 용량 · 첫 CE · 율 시험의 단락 · 100 회 유지율",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    669,
+    561,
+    739
+   ],
+   "w": 1038,
+   "h": 1041,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     7,
+     [
+      312,
+      669,
+      561,
+      739
+     ]
+    ],
+    [
+     8,
+     [
+      51,
+      553,
+      300,
+      728
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_p8_xps",
+   "kind": "text",
+   "label": "p8_xps",
+   "page": 8,
+   "file": "txt_p8_xps.png",
+   "caption": "순환 뒤 단면과 XPS",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    554,
+    561,
+    728
+   ],
+   "w": 1038,
+   "h": 726,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p9_discussion",
+   "kind": "text",
+   "label": "p9_discussion",
+   "page": 9,
+   "file": "txt_p9_discussion.png",
+   "caption": "N · F 계면 환경과 LiF · Li–N 상을 잇는 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    51,
+    39,
+    300,
+    258
+   ],
+   "w": 1038,
+   "h": 913,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p9_coating",
+   "kind": "text",
+   "label": "p9_coating",
+   "page": 9,
+   "file": "txt_p9_coating.png",
+   "caption": "코팅 조건: THF 1:10 · 2.5 wt% · 10 분 · 세 번 헹굼 · 100 °C 12 h",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    189,
+    561,
+    419
+   ],
+   "w": 1038,
+   "h": 959,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_p9_p10_cell_assembly",
+   "kind": "text",
+   "label": "p9_p10_cell_assembly",
+   "page": 9,
+   "file": "txt_p9_p10_cell_assembly.png",
+   "caption": "펠릿 80 mg · 310 MPa · 양극 70:27:3 · Li 80 MPa · 도는 압력 20 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    312,
+    680,
+    561,
+    739
+   ],
+   "w": 1038,
+   "h": 1466,
+   "dpi": 300,
+   "src": "main.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     9,
+     [
+      312,
+      680,
+      561,
+      739
+     ]
+    ],
+    [
+     10,
+     [
+      51,
+      39,
+      300,
+      327
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_s1_dft",
+   "kind": "text",
+   "label": "s1_dft",
+   "page": 1,
+   "file": "txt_s1_dft.png",
+   "caption": "DFT 조건: FHI-aims · r²SCAN · 208 원자 · 바닥 5 Å 고정 · 쌍극자 보정 · PET-MAD",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    318,
+    532,
+    729
+   ],
+   "w": 1942,
+   "h": 1713,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_s3_eis",
+   "kind": "text",
+   "label": "s3_eis",
+   "page": 3,
+   "file": "txt_s3_eis.png",
+   "caption": "EIS: 8 mm · 195 MPa · 50 mg · 약 0.7 mm",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    581,
+    532,
+    751
+   ],
+   "w": 1942,
+   "h": 710,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_s5_li_cells",
+   "kind": "text",
+   "label": "s5_li_cells",
+   "page": 5,
+   "file": "txt_s5_li_cells.png",
+   "caption": "대칭 · 비대칭 · Aurbach 시험 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    203,
+    532,
+    681
+   ],
+   "w": 1942,
+   "h": 1993,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_s6_pss",
+   "kind": "text",
+   "label": "s6_pss",
+   "page": 6,
+   "file": "txt_s6_pss.png",
+   "caption": "정전위 계단 시험의 셀과 차례",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    173,
+    532,
+    376
+   ],
+   "w": 1942,
+   "h": 847,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_s6_cv",
+   "kind": "text",
+   "label": "s6_cv",
+   "page": 6,
+   "file": "txt_s6_cv.png",
+   "caption": "CV 조건과 훑는 차례 (0 V 언급 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    535,
+    532,
+    738
+   ],
+   "w": 1942,
+   "h": 846,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)"
+  },
+  {
+   "key": "t_s6_s7_ctta",
+   "kind": "text",
+   "label": "s6_s7_ctta",
+   "page": 6,
+   "file": "txt_s6_s7_ctta.png",
+   "caption": "CTTA: Li 을 1 µAh 씩 입히고 0.05 V 위로 오를 때까지 기다림",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    742,
+    532,
+    779
+   ],
+   "w": 1942,
+   "h": 845,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     6,
+     [
+      66,
+      742,
+      532,
+      779
+     ]
+    ],
+    [
+     7,
+     [
+      66,
+      70,
+      532,
+      231
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "t_s7_s8_fullcell",
+   "kind": "text",
+   "label": "s7_s8_fullcell",
+   "page": 7,
+   "file": "txt_s7_s8_fullcell.png",
+   "caption": "완전지 시험: 20 MPa · 30 분 · 20–22 °C · 2.9–4.3 V · C/20 두 번",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    614,
+    532,
+    755
+   ],
+   "w": 1942,
+   "h": 761,
+   "dpi": 300,
+   "src": "si.pdf",
+   "viewed": true,
+   "viewed_how": "2026-12-28 PNG 를 하나씩 열어 패널 · 축 · 캡션 첫 줄과 끝 줄 · 이웃 글 확인",
+   "manual_crop": "2026-12-28 듀엣2 litdb-curator: 카드가 인용한 문장이나 번호 식을 손으로 자름 (PyMuPDF clip)",
+   "parts": [
+    [
+     7,
+     [
+      66,
+      614,
+      532,
+      755
+     ]
+    ],
+    [
+     8,
+     [
+      66,
+      70,
+      532,
+      107
+     ]
+    ]
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "equations_note": "본문 식 (1) 과 SI 식 2–8 전부",
+ "si_note": "SI 24 쪽 전부 · 동영상 셋은 SI p.24 정지 화면 한 장으로 넣고 GIF 는 따로 열어 봄"
+}

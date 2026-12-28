@@ -1,0 +1,451 @@
+# Hartel 2026 Angew e2890151. source=raw : computed from the open figure csv; source=read : read from the figure raster. LPSCl=Li6PS5Cl, Li5.5=Li5.5PS4.5Cl1.5. x=0 current collector, x=200 um separator. Columns SOC/SOD taken as evenly spaced 0-100 %.
+figure,series,x_name,x,quantity,value,unit,source,note
+5c,LPSCl,SOC_%,20,q_CC_mean_x0-22um,2.5860,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,20,q_sep_mean_x178-200um,2.5913,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,20,dq_sep_minus_CC,0.0053,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,20,dq_sep_minus_mid_x100-122um,0.0028,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,30,q_CC_mean_x0-22um,2.5825,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,30,q_sep_mean_x178-200um,2.5976,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,30,dq_sep_minus_CC,0.0151,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,30,dq_sep_minus_mid_x100-122um,0.0048,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,40,q_CC_mean_x0-22um,2.5847,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,40,q_sep_mean_x178-200um,2.6021,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,40,dq_sep_minus_CC,0.0174,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,40,dq_sep_minus_mid_x100-122um,0.0060,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,50,q_CC_mean_x0-22um,2.5883,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,50,q_sep_mean_x178-200um,2.6049,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,50,dq_sep_minus_CC,0.0167,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,50,dq_sep_minus_mid_x100-122um,0.0063,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,60,q_CC_mean_x0-22um,2.5912,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,60,q_sep_mean_x178-200um,2.6070,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,60,dq_sep_minus_CC,0.0158,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,60,dq_sep_minus_mid_x100-122um,0.0061,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,75,q_CC_mean_x0-22um,2.5949,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,75,q_sep_mean_x178-200um,2.6094,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,75,dq_sep_minus_CC,0.0145,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,75,dq_sep_minus_mid_x100-122um,0.0057,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,100,q_CC_mean_x0-22um,2.6000,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,100,q_sep_mean_x178-200um,2.6126,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,100,dq_sep_minus_CC,0.0127,1/angstrom,raw,Fig5c_loleft.csv
+5c,LPSCl,SOC_%,100,dq_sep_minus_mid_x100-122um,0.0054,1/angstrom,raw,Fig5c_loleft.csv
+5d,Li5.5,SOC_%,20,q_CC_mean_x0-22um,2.5821,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,20,q_sep_mean_x178-200um,2.5884,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,20,dq_sep_minus_CC,0.0063,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,20,dq_sep_minus_mid_x100-122um,0.0063,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,30,q_CC_mean_x0-22um,2.5827,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,30,q_sep_mean_x178-200um,2.5956,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,30,dq_sep_minus_CC,0.0129,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,30,dq_sep_minus_mid_x100-122um,0.0085,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,40,q_CC_mean_x0-22um,2.5933,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,40,q_sep_mean_x178-200um,2.6004,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,40,dq_sep_minus_CC,0.0071,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,40,dq_sep_minus_mid_x100-122um,0.0067,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,50,q_CC_mean_x0-22um,2.6001,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,50,q_sep_mean_x178-200um,2.6038,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,50,dq_sep_minus_CC,0.0036,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,50,dq_sep_minus_mid_x100-122um,0.0056,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,60,q_CC_mean_x0-22um,2.6031,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,60,q_sep_mean_x178-200um,2.6060,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,60,dq_sep_minus_CC,0.0028,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,60,dq_sep_minus_mid_x100-122um,0.0044,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,75,q_CC_mean_x0-22um,2.6081,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,75,q_sep_mean_x178-200um,2.6093,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,75,dq_sep_minus_CC,0.0012,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,75,dq_sep_minus_mid_x100-122um,0.0029,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,100,q_CC_mean_x0-22um,2.6131,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,100,q_sep_mean_x178-200um,2.6134,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,100,dq_sep_minus_CC,0.0004,1/angstrom,raw,Fig5d_loleft.csv
+5d,Li5.5,SOC_%,100,dq_sep_minus_mid_x100-122um,0.0023,1/angstrom,raw,Fig5d_loleft.csv
+5c,LPSCl,SOD_%,0,q_CC_mean_x0-22um,2.6000,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,0,q_sep_mean_x178-200um,2.6126,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,0,dq_sep_minus_CC,0.0127,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,25,q_CC_mean_x0-22um,2.5954,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,25,q_sep_mean_x178-200um,2.6047,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,25,dq_sep_minus_CC,0.0093,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,50,q_CC_mean_x0-22um,2.5892,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,50,q_sep_mean_x178-200um,2.5957,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,50,dq_sep_minus_CC,0.0065,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,75,q_CC_mean_x0-22um,2.5844,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,75,q_sep_mean_x178-200um,2.5928,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,75,dq_sep_minus_CC,0.0084,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,100,q_CC_mean_x0-22um,2.5821,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,100,q_sep_mean_x178-200um,2.5834,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,100,dq_sep_minus_CC,0.0014,1/angstrom,raw,Fig5c_loright.csv
+5c,LPSCl,SOD_%,100,rows_at_lower_value_2.582059727,12,of 19,raw,Fig5c_loright.csv
+5d,Li5.5,SOD_%,0,q_CC_mean_x0-22um,2.6131,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,0,q_sep_mean_x178-200um,2.6134,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,0,dq_sep_minus_CC,0.0004,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,25,q_CC_mean_x0-22um,2.6093,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,25,q_sep_mean_x178-200um,2.6081,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,25,dq_sep_minus_CC,-0.0012,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,50,q_CC_mean_x0-22um,2.6028,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,50,q_sep_mean_x178-200um,2.6005,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,50,dq_sep_minus_CC,-0.0022,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,75,q_CC_mean_x0-22um,2.5921,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,75,q_sep_mean_x178-200um,2.5931,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,75,dq_sep_minus_CC,0.0010,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,100,q_CC_mean_x0-22um,2.5821,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,100,q_sep_mean_x178-200um,2.5821,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,100,dq_sep_minus_CC,0.0000,1/angstrom,raw,Fig5d_loright.csv
+5d,Li5.5,SOD_%,100,rows_at_lower_value_2.582059727,11,of 19,raw,Fig5d_loright.csv
+3a,Li5.5_5mAh,cycle,1,charge_capacity,204.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,1,error_band_value,5.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,1,charge_capacity,168.4,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,1,error_band_value,16.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,1,charge_capacity,183.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,1,error_band_value,15.5,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,1,charge_capacity,167.7,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,1,error_band_value,9.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,1,charge_capacity,186.2,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,1,error_band_value,27.3,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,1,charge_capacity,142.3,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,1,error_band_value,24.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,2,charge_capacity,135.3,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,2,error_band_value,10.8,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,2,charge_capacity,95.4,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,2,error_band_value,19.0,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,2,charge_capacity,122.8,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,2,error_band_value,5.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,2,charge_capacity,104.7,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,2,error_band_value,17.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,2,charge_capacity,125.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,2,error_band_value,14.5,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,2,charge_capacity,80.3,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,2,error_band_value,25.7,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,5,charge_capacity,121.8,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,5,error_band_value,13.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,5,charge_capacity,83.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,5,error_band_value,19.3,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,5,charge_capacity,114.2,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,5,error_band_value,0.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,5,charge_capacity,93.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,5,error_band_value,16.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,5,charge_capacity,116.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,5,error_band_value,7.1,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,5,charge_capacity,69.4,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,5,error_band_value,27.0,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,10,charge_capacity,113.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,10,error_band_value,13.5,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,10,charge_capacity,78.5,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,10,error_band_value,18.8,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,10,charge_capacity,108.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,10,error_band_value,4.1,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,10,charge_capacity,84.7,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,10,error_band_value,9.0,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,10,charge_capacity,110.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,10,error_band_value,4.1,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,10,charge_capacity,60.8,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,10,error_band_value,24.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,20,charge_capacity,110.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,20,error_band_value,12.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,20,charge_capacity,78.3,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,20,error_band_value,17.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,20,charge_capacity,102.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,20,error_band_value,3.7,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,20,charge_capacity,75.8,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,20,error_band_value,5.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,20,charge_capacity,106.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,20,error_band_value,5.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,20,charge_capacity,52.1,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,20,error_band_value,16.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,30,charge_capacity,109.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,30,error_band_value,10.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,30,charge_capacity,77.1,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,30,error_band_value,12.1,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,30,charge_capacity,99.7,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,30,error_band_value,1.8,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,30,charge_capacity,67.2,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,30,error_band_value,12.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,30,charge_capacity,104.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,30,error_band_value,7.6,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,30,charge_capacity,46.8,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,30,error_band_value,9.6,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,50,charge_capacity,102.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_5mAh,cycle,50,error_band_value,9.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,50,charge_capacity,67.5,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_5mAh,cycle,50,error_band_value,5.4,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,50,charge_capacity,91.9,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_6mAh,cycle,50,error_band_value,1.0,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,50,charge_capacity,50.4,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_6mAh,cycle,50,error_band_value,14.7,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,50,charge_capacity,96.7,mAh/g_CAM,raw,Fig3a.csv
+3a,Li5.5_7mAh,cycle,50,error_band_value,10.9,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,50,charge_capacity,38.3,mAh/g_CAM,raw,Fig3a.csv
+3a,LPSCl_7mAh,cycle,50,error_band_value,1.8,mAh/g_CAM,raw,Fig3a.csv
+3b,LPSCl_5mAh,cycle,1,charge_capacity,207.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,1,charge_capacity,200.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,1,charge_capacity,214.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,1,charge_capacity,208.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,2,charge_capacity,151.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,2,charge_capacity,143.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,2,charge_capacity,157.5,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,2,charge_capacity,151.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,3,charge_capacity,142.8,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,3,charge_capacity,136.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,3,charge_capacity,150.7,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,3,charge_capacity,144.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,4,charge_capacity,135.8,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,4,charge_capacity,128.5,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,4,charge_capacity,145.1,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,4,charge_capacity,140.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,5,charge_capacity,128.6,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,5,charge_capacity,120.4,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,5,charge_capacity,141.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,5,charge_capacity,136.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,6,charge_capacity,121.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,6,charge_capacity,112.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,6,charge_capacity,137.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,6,charge_capacity,132.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,7,charge_capacity,89.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,7,charge_capacity,74.1,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,7,charge_capacity,116.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,7,charge_capacity,108.8,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,8,charge_capacity,74.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,8,charge_capacity,59.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,8,charge_capacity,104.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,8,charge_capacity,92.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,9,charge_capacity,71.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,9,charge_capacity,56.4,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,9,charge_capacity,102.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,9,charge_capacity,88.9,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,10,charge_capacity,68.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,10,charge_capacity,53.7,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,10,charge_capacity,101.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,10,charge_capacity,87.6,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,11,charge_capacity,65.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,11,charge_capacity,51.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,11,charge_capacity,100.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,11,charge_capacity,86.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,12,charge_capacity,35.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,12,charge_capacity,26.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,12,charge_capacity,75.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,12,charge_capacity,64.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,13,charge_capacity,28.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,13,charge_capacity,20.4,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,13,charge_capacity,65.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,13,charge_capacity,53.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,14,charge_capacity,27.7,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,14,charge_capacity,18.5,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,14,charge_capacity,65.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,14,charge_capacity,50.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,15,charge_capacity,27.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,15,charge_capacity,17.1,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,15,charge_capacity,64.5,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,15,charge_capacity,48.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,16,charge_capacity,26.8,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,16,charge_capacity,16.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,16,charge_capacity,64.1,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,16,charge_capacity,47.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,17,charge_capacity,10.9,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,17,charge_capacity,6.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,17,charge_capacity,40.1,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,17,charge_capacity,19.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,18,charge_capacity,8.6,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,18,charge_capacity,5.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,18,charge_capacity,33.8,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,18,charge_capacity,20.9,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,19,charge_capacity,8.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,19,charge_capacity,5.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,19,charge_capacity,33.4,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,19,charge_capacity,20.7,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,20,charge_capacity,8.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,20,charge_capacity,4.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,20,charge_capacity,33.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,20,charge_capacity,20.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,21,charge_capacity,8.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,21,charge_capacity,4.7,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,21,charge_capacity,33.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,21,charge_capacity,20.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,22,charge_capacity,2.7,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,22,charge_capacity,1.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,22,charge_capacity,19.6,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,22,charge_capacity,8.8,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,23,charge_capacity,2.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,23,charge_capacity,1.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,23,charge_capacity,16.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,23,charge_capacity,7.7,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,24,charge_capacity,2.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,24,charge_capacity,1.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,24,charge_capacity,16.7,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,24,charge_capacity,7.4,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,25,charge_capacity,2.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,25,charge_capacity,1.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,25,charge_capacity,16.5,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,25,charge_capacity,7.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,26,charge_capacity,2.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,26,charge_capacity,1.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,26,charge_capacity,16.4,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,26,charge_capacity,7.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,27,charge_capacity,64.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,27,charge_capacity,48.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,27,charge_capacity,84.3,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,27,charge_capacity,72.9,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,28,charge_capacity,91.1,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,28,charge_capacity,88.7,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,28,charge_capacity,122.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,28,charge_capacity,115.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,29,charge_capacity,85.7,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,29,charge_capacity,83.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,29,charge_capacity,118.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,29,charge_capacity,112.5,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,30,charge_capacity,81.0,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,30,charge_capacity,77.2,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,30,charge_capacity,115.9,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,30,charge_capacity,110.2,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_5mAh,cycle,31,charge_capacity,76.3,mAh/g_CAM,raw,Fig3b.csv
+3b,LPSCl_7mAh,cycle,31,charge_capacity,72.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_5mAh,cycle,31,charge_capacity,113.0,mAh/g_CAM,raw,Fig3b.csv
+3b,Li5.5_7mAh,cycle,31,charge_capacity,107.9,mAh/g_CAM,raw,Fig3b.csv
+4,LPSCl,NCM_vol%,80,sigma_e_model,3.2301,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,80,sigma_ion_model,0.0034,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,80,sigma_e_model,3.2301,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,80,sigma_ion_model,0.0078,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,70,sigma_e_model,2.3723,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,70,sigma_ion_model,0.0391,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,70,sigma_e_model,2.3723,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,70,sigma_ion_model,0.1183,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,60,sigma_e_model,1.6202,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,60,sigma_ion_model,0.1162,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,60,sigma_e_model,1.6202,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,60,sigma_ion_model,0.4287,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,50,sigma_e_model,0.9958,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,50,sigma_ion_model,0.2413,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,50,sigma_e_model,0.9958,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,50,sigma_ion_model,0.8273,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,40,sigma_e_model,0.5126,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,40,sigma_ion_model,0.4482,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,40,sigma_e_model,0.5126,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,40,sigma_ion_model,1.6795,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,30,sigma_e_model,0.1732,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,30,sigma_ion_model,0.79,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,30,sigma_e_model,0.1732,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,30,sigma_ion_model,2.8459,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,20,sigma_e_model,0.0092,mS/cm,raw,Fig4.csv
+4,LPSCl,NCM_vol%,20,sigma_ion_model,1.2474,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,20,sigma_e_model,0.0092,mS/cm,raw,Fig4.csv
+4,Li5.5,NCM_vol%,20,sigma_ion_model,4.5864,mS/cm,raw,Fig4.csv
+3c,LPSCl,loading_mAh/cm2,5,delta,21.6,-,read,line slope 3.92 per uA/cm (+-0.05)
+3c,Li5.5,loading_mAh/cm2,5,delta,6.9,-,read,line slope 1.26 per uA/cm (+-0.03)
+3c,LPSCl,loading_mAh/cm2,6,delta,30.7,-,read,line slope 3.92 per uA/cm (+-0.05)
+3c,Li5.5,loading_mAh/cm2,6,delta,9.8,-,read,line slope 1.26 per uA/cm (+-0.03)
+3c,LPSCl,loading_mAh/cm2,7,delta,41.2,-,read,line slope 3.92 per uA/cm (+-0.05)
+3c,Li5.5,loading_mAh/cm2,7,delta,13.2,-,read,line slope 1.26 per uA/cm (+-0.03)
+3d,LPSCl_5mAh,rate,C/40,delta,5.4,-,read,slope x j*L
+3d,Li5.5_5mAh,rate,C/40,delta,1.7,-,read,slope x j*L
+3d,LPSCl_5mAh,rate,C/20,delta,10.8,-,read,slope x j*L
+3d,Li5.5_5mAh,rate,C/20,delta,3.5,-,read,slope x j*L
+3d,LPSCl_5mAh,rate,C/10,delta,21.6,-,read,slope x j*L
+3d,Li5.5_5mAh,rate,C/10,delta,6.9,-,read,slope x j*L
+3d,LPSCl_5mAh,rate,C/5,delta,43.1,-,read,slope x j*L
+3d,Li5.5_5mAh,rate,C/5,delta,13.9,-,read,slope x j*L
+3d,LPSCl_5mAh,rate,C/3,delta,72.1,-,read,slope x j*L
+3d,Li5.5_5mAh,rate,C/3,delta,23.2,-,read,slope x j*L
+S4a,LPSCl,-,-,sigma_e_DC,0.88,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,LPSCl,-,-,sigma_e_DC_errorbar,0.2,mS/cm,read,half length
+S4a,Li5.5,-,-,sigma_e_DC,0.49,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,Li5.5,-,-,sigma_e_DC_errorbar,0.14,mS/cm,read,half length
+S4a,Li5.5,-,-,sigma_ion_DC,0.0166,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,Li5.5,-,-,sigma_ion_DC_errorbar,0.005,mS/cm,read,half length
+S4a,LPSCl,-,-,sigma_ion_DC,0.0044,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,LPSCl,-,-,sigma_ion_DC_errorbar,hidden (<0.0017),mS/cm,read,half length
+S4a,LPSCl,-,-,sigma_ion_EIS,0.0048,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,LPSCl,-,-,sigma_ion_EIS_errorbar,hidden (<0.0017),mS/cm,read,half length
+S4a,Li5.5,-,-,sigma_ion_EIS,0.0162,mS/cm,read,pixel fit; +-0.01 (e) +-0.0002 (ion)
+S4a,Li5.5,-,-,sigma_ion_EIS_errorbar,0.0046,mS/cm,read,half length
+S6,LPSCl,-,-,charge_end,54.2,mAh/g_CAM,read,axis end; +-0.5; raw time x 0.7 mA/cm2 agrees
+S6,LPSCl,-,-,discharge_end,22.1,mAh/g_CAM,read,axis end; +-0.5
+S6,Li5.5,-,-,charge_end,62.8,mAh/g_CAM,read,axis end; +-0.5; raw time x 0.7 mA/cm2 agrees
+S6,Li5.5,-,-,discharge_end,30.9,mAh/g_CAM,read,axis end; +-0.5
+S6,LPSCl,state,charge_start,pressure,50.2,MPa,read,+-0.2
+S6,LPSCl,state,charge_end,pressure,50.2,MPa,read,+-0.2
+S6,LPSCl,state,discharge_end,pressure,49.0,MPa,read,+-0.2
+S6,Li5.5,state,charge_start,pressure,48.4,MPa,read,+-0.2
+S6,Li5.5,state,charge_end,pressure,48.6,MPa,read,+-0.2
+S6,Li5.5,state,discharge_end,pressure,46.0,MPa,read,+-0.2
+S6,LPSCl,x_um,5,H1_intensity_charge_start,3400,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,25,H1_intensity_charge_start,5000,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,45,H1_intensity_charge_start,7600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,65,H1_intensity_charge_start,10300,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,85,H1_intensity_charge_start,12900,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,105,H1_intensity_charge_start,12600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,125,H1_intensity_charge_start,11700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,145,H1_intensity_charge_start,8700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,165,H1_intensity_charge_start,7900,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,185,H1_intensity_charge_start,6200,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,195,H1_intensity_charge_start,4800,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,5,H1_intensity_charge_end,1700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,25,H1_intensity_charge_end,2400,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,45,H1_intensity_charge_end,2600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,65,H1_intensity_charge_end,4700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,85,H1_intensity_charge_end,5900,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,105,H1_intensity_charge_end,6700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,125,H1_intensity_charge_end,6200,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,145,H1_intensity_charge_end,4800,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,165,H1_intensity_charge_end,4000,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,185,H1_intensity_charge_end,2400,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,195,H1_intensity_charge_end,2100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,5,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,25,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,45,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,65,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,85,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,105,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,125,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,145,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,165,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,185,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,195,H2_intensity_charge_start,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,5,H2_intensity_charge_end,1700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,25,H2_intensity_charge_end,2600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,45,H2_intensity_charge_end,3100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,65,H2_intensity_charge_end,5600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,85,H2_intensity_charge_end,6700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,105,H2_intensity_charge_end,7700,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,125,H2_intensity_charge_end,8100,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,145,H2_intensity_charge_end,7800,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,165,H2_intensity_charge_end,7600,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,185,H2_intensity_charge_end,6800,as printed,read,colour bar inversion; +-5% of full scale
+S6,LPSCl,x_um,195,H2_intensity_charge_end,5300,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,5,H1_intensity_charge_start,500,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,25,H1_intensity_charge_start,800,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,45,H1_intensity_charge_start,1200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,65,H1_intensity_charge_start,2400,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,85,H1_intensity_charge_start,3100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,125,H1_intensity_charge_start,7700,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,145,H1_intensity_charge_start,8000,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,165,H1_intensity_charge_start,8000,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,185,H1_intensity_charge_start,7100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,195,H1_intensity_charge_start,6400,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,5,H1_intensity_charge_end,100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,25,H1_intensity_charge_end,600,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,45,H1_intensity_charge_end,800,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,65,H1_intensity_charge_end,1400,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,85,H1_intensity_charge_end,2400,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,105,H1_intensity_charge_end,3200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,125,H1_intensity_charge_end,3500,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,145,H1_intensity_charge_end,3800,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,165,H1_intensity_charge_end,3400,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,185,H1_intensity_charge_end,3100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,195,H1_intensity_charge_end,2700,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,5,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,25,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,45,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,65,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,85,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,105,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,125,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,145,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,165,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,185,H2_intensity_charge_start,300,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,195,H2_intensity_charge_start,200,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,5,H2_intensity_charge_end,600,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,25,H2_intensity_charge_end,1700,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,45,H2_intensity_charge_end,2100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,65,H2_intensity_charge_end,2800,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,85,H2_intensity_charge_end,3800,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,105,H2_intensity_charge_end,5100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,125,H2_intensity_charge_end,6100,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,145,H2_intensity_charge_end,7500,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,165,H2_intensity_charge_end,8000,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,185,H2_intensity_charge_end,7500,as printed,read,colour bar inversion; +-5% of full scale
+S6,Li5.5,x_um,195,H2_intensity_charge_end,7400,as printed,read,colour bar inversion; +-5% of full scale
