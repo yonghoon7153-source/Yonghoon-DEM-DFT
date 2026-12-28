@@ -420,7 +420,7 @@ Table S2 슬랩 조성이 `Li₃₆P₆S₂₈Cl₁₀`, `Li₃₇P₈S₃₅Cl�
 
 5. **XPS anchor 확장 — thiosulfate 166.6 eV.** 우리 `xps_reference_sei.csv`는 **Li₂S 160.2 / PS₄ 161.6 / Li₂SO₄ 168.0** 3점을 가지고 있는데, 이 논문이 **원소 S 163.2**와 **thiosulfate 166.6**를 채워 준다. → **S 산화 사다리 5점(160.2 → 161.6 → 163.2 → 166.6 → 168.0)** 이 완성된다. 우리 산화 staircase(2.14 폴리설파이드 → 3.06 원소 S)의 **XPS 대응표**로 바로 쓸 수 있다. ⚠ 이 논문 값은 **실험 BE, 우리 anchor는 문헌/ΔSCF** — 출처 열 구분해 등록.
 
-6. **제조·DEM 축 연결 (공극률 10.1 → 6.9 %).** 소프트 유기 코팅이 **표면 윤활 → 냉간가압 치밀화**를 일으킨다(Liu ACS Energy Lett. 2025와 같은 현상). 이건 **우리 DEM 캠페인의 입자 표면 마찰계수 파라미터에 직접 대응하는 실험 관측량**이다 — DEM 쪽에서 "코팅으로 μ를 낮추면 상대밀도가 얼마나 오르나"의 **실측 앵커**로 쓸 수 있다.
+6. **제조·DEM 축 연결 (공극률 10.1 → 6.9 %).** 소프트 유기 코팅이 **표면 윤활 → 냉간가압 치밀화**를 일으킨다(Liu ACS Energy Lett. 2025와 같은 현상). 이건 **우리 DEM 캠페인의 입자 표면 마찰계수 파라미터에 직접 대응하는 실험 관측량**이다 — DEM 쪽에서 "코팅으로 μ를 낮추면 상대밀도가 얼마나 오르나"의 **실측 앵커**처럼 보이지만, 2 wt% 데칸산의 부피 (≈4 % [카드 산술 · 데칸산 0.89 · LPSCl 1.64–1.86 g/cm³]) 가 기공 감소 3.2 %p 와 같은 크기라, 윤활과 채움이 갈리기 전에는 앵커로 쓰지 않는다 (원문도 둘을 가르지 않음 · 같은 문제 = `liu2025_undecanethiol_…`).
 
 7. **"crack은 계면 화학의 증상" 명제.** 얇은 코팅이 부피변화를 못 막는데도 crack이 준다 → **파단의 1차 원인이 격자 변형이 아니라 계면 반응성**. 이건 우리 `intergranular_cracking_nmc811_jmca2023` / `bucci2017` / DEM-기계 축과 **정면으로 맞물리는 주장**이고, 우리가 chemo-mechanical 커플링을 논할 때 **"화학 → 국소 전류밀도 → 응력"** 경로를 인용할 근거다. ⚠ 단 이 논문의 증거는 **FIB 단면 정성 비교**뿐(정량 crack density 없음) → **"제안된 메커니즘"** 으로만.
 
@@ -464,7 +464,7 @@ Table S2 슬랩 조성이 `Li₃₆P₆S₂₈Cl₁₀`, `Li₃₇P₈S₃₅Cl�
 - "Their PBE surface energies for low-index Li₆PS₅Cl slabs (0.40–0.72 J m⁻², lowest for the Li₅SCl-terminated (010) facet) provide the first external DFT reference for our UMA-derived γ_SE values (0.45–1.21 J m⁻²), with the Li-deficient compositions falling in the same 0.4–0.5 J m⁻² band."
 - "The S 2p binding energies reported here (160.2 free S²⁻, 161.6 PS₄³⁻, 163.2 S⁰, 166.6 thiosulfate, 168 polythiosulfate) match our SEI anchor table to within 0.1 eV at three points and extend it with an intermediate thiosulfate marker."
 - "ToF-SIMS SOₓ/POₓ mapping in coated vs bare composite cathodes reproduces the same decomposition species that our grand-potential interface reactivity predicts (phosphate, sulfate, elemental sulfur, LiCl) — now confirmed independently across Zuo (2022), Liu (2025) and Qian (2026)."
-- "A 25 nm soft organic layer reduced the SE pellet porosity from 10.1 % to 6.9 % and largely removed the stack-pressure dependence of the first-cycle Coulombic efficiency — a direct experimental anchor for surface-friction parameters in our DEM compaction model."
+- "A 25 nm soft organic layer reduced the SE pellet porosity from 10.1 % to 6.9 % and largely removed the stack-pressure dependence of the first-cycle Coulombic efficiency ; because the ~4 vol% of decanoate is as large as the 3.2-point porosity drop, lubrication and pore filling are not separated, so this is not yet an anchor for the friction coefficient in our DEM compaction model."
 - ⚠ 쓰면 안 되는 문장: "*이 논문의 DFT가 우리 표면에너지를 검증한다*"(방법 3중 상이) · "*DA 코팅이 산화 창을 넓힌다*"(저자 주장과 반대) · "*Table S4에서 DA가 최고 수분 안정성*"(조건 비교 불가) · "*머리가 꼬리보다 12배 강하게 결합*"(vdW 부재로 배율 무효).
 
 ---
