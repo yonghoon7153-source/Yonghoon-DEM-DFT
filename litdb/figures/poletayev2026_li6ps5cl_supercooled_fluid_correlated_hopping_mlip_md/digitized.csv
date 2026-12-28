@@ -1,0 +1,2028 @@
+# 그림 판독: arXiv 2612.04931v1 PDF 의 벡터 좌표를 축 눈금 두 개로 맞춰 옮긴 값. 자리 이름은 X4a/Y4d 의 차례 (가운데가 도는 케이지 음이온)
+fig,panel,series,x_name,x,y_name,y,y_lo,y_hi,how
+1,b,이 논문 (모의),T_K,293,D_cm2_s,3.923e-08,,,점 중심
+1,b,이 논문 (모의),T_K,313,D_cm2_s,8.789e-08,,,점 중심
+1,b,이 논문 (모의),T_K,333,D_cm2_s,1.794e-07,,,점 중심
+1,b,이 논문 (모의),T_K,353,D_cm2_s,3.35e-07,,,점 중심
+1,b,이 논문 (모의),T_K,373,D_cm2_s,5.272e-07,,,점 중심
+1,b,이 논문 (모의),T_K,393,D_cm2_s,7.906e-07,,,점 중심
+1,b,이 논문 (모의),T_K,443,D_cm2_s,1.871e-06,,,점 중심
+1,b,이 논문 (모의),T_K,500,D_cm2_s,3.829e-06,,,점 중심
+1,b,이 논문 (모의),T_K,600,D_cm2_s,9.378e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,680.0,D_cm2_s,7.48e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,600.0,D_cm2_s,4.99e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,550.0,D_cm2_s,4.22e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,500.0,D_cm2_s,2.81e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,450.0,D_cm2_s,2.01e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,400.0,D_cm2_s,1.31e-06,,,점 중심
+1,b,Ding 2025 QENS,T_K,300.0,D_cm2_s,7e-07,,,점 중심
+1,b,Schlenker 2020 PFG NMR,T_K,342.9,D_cm2_s,1.28e-07,,,점 중심
+1,b,Schlenker 2020 PFG NMR,T_K,333.0,D_cm2_s,9.72e-08,,,점 중심
+1,b,Schlenker 2020 PFG NMR,T_K,323.0,D_cm2_s,7.31e-08,,,점 중심
+1,b,Schlenker 2020 PFG NMR,T_K,313.0,D_cm2_s,5.31e-08,,,점 중심
+1,b,Schlenker 2020 PFG NMR,T_K,302.9,D_cm2_s,3.7e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,290.0,D_cm2_s,2.31e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,295.0,D_cm2_s,3.05e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,299.5,D_cm2_s,3.79e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,304.5,D_cm2_s,4.69e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,309.1,D_cm2_s,5.88e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,314.3,D_cm2_s,7.07e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,318.2,D_cm2_s,8.19e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,322.7,D_cm2_s,9.53e-08,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,326.9,D_cm2_s,1.09e-07,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,331.1,D_cm2_s,1.25e-07,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,335.3,D_cm2_s,1.45e-07,,,점 중심
+1,b,Adeli 2021 PFG NMR,T_K,339.6,D_cm2_s,1.63e-07,,,점 중심
+1,c,10 ps,T_K,600,sigmaT_K_S_cm,815.6,,,점 중심 · sigma = 1.36e+03 mS/cm
+1,c,10 ps,T_K,500,sigmaT_K_S_cm,398.5,,,점 중심 · sigma = 797 mS/cm
+1,c,10 ps,T_K,443,sigmaT_K_S_cm,243.2,,,점 중심 · sigma = 549 mS/cm
+1,c,10 ps,T_K,393,sigmaT_K_S_cm,141.8,,,점 중심 · sigma = 361 mS/cm
+1,c,10 ps,T_K,373,sigmaT_K_S_cm,113.1,,,점 중심 · sigma = 303 mS/cm
+1,c,10 ps,T_K,353,sigmaT_K_S_cm,96.67,,,점 중심 · sigma = 274 mS/cm
+1,c,10 ps,T_K,333,sigmaT_K_S_cm,73.42,,,점 중심 · sigma = 220 mS/cm
+1,c,10 ps,T_K,313,sigmaT_K_S_cm,58.28,,,점 중심 · sigma = 186 mS/cm
+1,c,10 ps,T_K,293,sigmaT_K_S_cm,46.94,,,점 중심 · sigma = 160 mS/cm
+1,c,100 ps,T_K,600,sigmaT_K_S_cm,660.8,,,점 중심 · sigma = 1.1e+03 mS/cm
+1,c,100 ps,T_K,500,sigmaT_K_S_cm,296.4,,,점 중심 · sigma = 593 mS/cm
+1,c,100 ps,T_K,443,sigmaT_K_S_cm,155.6,,,점 중심 · sigma = 351 mS/cm
+1,c,100 ps,T_K,393,sigmaT_K_S_cm,66.71,,,점 중심 · sigma = 170 mS/cm
+1,c,100 ps,T_K,373,sigmaT_K_S_cm,45.02,,,점 중심 · sigma = 121 mS/cm
+1,c,100 ps,T_K,353,sigmaT_K_S_cm,33.89,,,점 중심 · sigma = 96 mS/cm
+1,c,100 ps,T_K,333,sigmaT_K_S_cm,20.4,,,점 중심 · sigma = 61.3 mS/cm
+1,c,100 ps,T_K,313,sigmaT_K_S_cm,12.99,,,점 중심 · sigma = 41.5 mS/cm
+1,c,100 ps,T_K,293,sigmaT_K_S_cm,8.493,,,점 중심 · sigma = 29 mS/cm
+1,c,1000 ps,T_K,600,sigmaT_K_S_cm,648.9,,,점 중심 · sigma = 1.08e+03 mS/cm
+1,c,1000 ps,T_K,500,sigmaT_K_S_cm,288.1,,,점 중심 · sigma = 576 mS/cm
+1,c,1000 ps,T_K,443,sigmaT_K_S_cm,130.9,,,점 중심 · sigma = 295 mS/cm
+1,c,1000 ps,T_K,393,sigmaT_K_S_cm,63.25,,,점 중심 · sigma = 161 mS/cm
+1,c,1000 ps,T_K,373,sigmaT_K_S_cm,34.77,,,점 중심 · sigma = 93.2 mS/cm
+1,c,1000 ps,T_K,353,sigmaT_K_S_cm,27.22,,,점 중심 · sigma = 77.1 mS/cm
+1,c,1000 ps,T_K,333,sigmaT_K_S_cm,12.42,,,점 중심 · sigma = 37.3 mS/cm
+1,c,1000 ps,T_K,313,sigmaT_K_S_cm,6.887,,,점 중심 · sigma = 22 mS/cm
+1,c,1000 ps,T_K,293,sigmaT_K_S_cm,3.087,,,점 중심 · sigma = 10.5 mS/cm
+1,c,10000 ps,T_K,353,sigmaT_K_S_cm,28.77,,,점 중심 · sigma = 81.5 mS/cm
+1,c,10000 ps,T_K,333,sigmaT_K_S_cm,11.27,,,점 중심 · sigma = 33.8 mS/cm
+1,c,10000 ps,T_K,313,sigmaT_K_S_cm,6.203,,,점 중심 · sigma = 19.8 mS/cm
+1,c,10000 ps,T_K,293,sigmaT_K_S_cm,1.436,,,점 중심 · sigma = 4.9 mS/cm
+1,c,Hanghofer 2019 10 MHz,T_K,293,sigmaT_K_S_cm,1.164,,,점 중심 · sigma = 3.97 mS/cm
+1,c,Hanghofer 2019 10 MHz,T_K,313,sigmaT_K_S_cm,2.987,,,점 중심 · sigma = 9.54 mS/cm
+1,c,Hanghofer 2019 10 MHz,T_K,333,sigmaT_K_S_cm,6.648,,,점 중심 · sigma = 20 mS/cm
+1,c,Hanghofer 2019 10 MHz,T_K,353,sigmaT_K_S_cm,14.51,,,점 중심 · sigma = 41.1 mS/cm
+1,d,노란 점 293 K (되돌아오지 않는 도약의 평균 시간),nu_Hz,1889000000.0,sigma_mS_cm,12.4,,,점 중심 · 1/nu = 529 ps
+1,d,노란 점 313 K (되돌아오지 않는 도약의 평균 시간),nu_Hz,3343000000.0,sigma_mS_cm,26.7,,,점 중심 · 1/nu = 299 ps
+1,d,노란 점 333 K (되돌아오지 않는 도약의 평균 시간),nu_Hz,5520000000.0,sigma_mS_cm,52.9,,,점 중심 · 1/nu = 181 ps
+1,d,노란 점 353 K (되돌아오지 않는 도약의 평균 시간),nu_Hz,8819000000.0,sigma_mS_cm,88.4,,,점 중심 · 1/nu = 113 ps
+1,d,Hanghofer 2019 293 K,nu_Hz,10000000.0,sigma_mS_cm,3.97,,,10 MHz 점
+1,d,Hanghofer 2019 313 K,nu_Hz,10000000.0,sigma_mS_cm,9.54,,,10 MHz 점
+1,d,Hanghofer 2019 333 K,nu_Hz,10000000.0,sigma_mS_cm,20.0,,,10 MHz 점
+1,d,Hanghofer 2019 353 K,nu_Hz,10000000.0,sigma_mS_cm,41.1,,,10 MHz 점
+1,d,모의 곡선 293 K,nu_Hz,50100000.0,sigma_mS_cm,6.09,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,79400000.0,sigma_mS_cm,4.68,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,126000000.0,sigma_mS_cm,5.54,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,200000000.0,sigma_mS_cm,8.07,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,316000000.0,sigma_mS_cm,7.91,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,501000000.0,sigma_mS_cm,8.47,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,794000000.0,sigma_mS_cm,9.02,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,1260000000.0,sigma_mS_cm,10.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,2000000000.0,sigma_mS_cm,13.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,3160000000.0,sigma_mS_cm,14.9,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,5010000000.0,sigma_mS_cm,19.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,7940000000.0,sigma_mS_cm,24.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,12600000000.0,sigma_mS_cm,33.6,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,19900000000.0,sigma_mS_cm,46.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,31600000000.0,sigma_mS_cm,63.1,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,50100000000.0,sigma_mS_cm,91.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,79400000000.0,sigma_mS_cm,131.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,126000000000.0,sigma_mS_cm,189.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,199000000000.0,sigma_mS_cm,279.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,316000000000.0,sigma_mS_cm,414.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,501000000000.0,sigma_mS_cm,616.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 293 K,nu_Hz,794000000000.0,sigma_mS_cm,900.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,44700000.0,sigma_mS_cm,17.9,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,70800000.0,sigma_mS_cm,14.2,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,112000000.0,sigma_mS_cm,21.6,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,178000000.0,sigma_mS_cm,20.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,282000000.0,sigma_mS_cm,19.5,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,447000000.0,sigma_mS_cm,19.4,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,708000000.0,sigma_mS_cm,19.9,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,1120000000.0,sigma_mS_cm,22.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,1780000000.0,sigma_mS_cm,23.2,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,2820000000.0,sigma_mS_cm,25.2,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,4470000000.0,sigma_mS_cm,31.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,7080000000.0,sigma_mS_cm,33.9,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,11200000000.0,sigma_mS_cm,43.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,17800000000.0,sigma_mS_cm,55.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,28200000000.0,sigma_mS_cm,74.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,44700000000.0,sigma_mS_cm,101.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,70800000000.0,sigma_mS_cm,142.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,112000000000.0,sigma_mS_cm,203.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,178000000000.0,sigma_mS_cm,290.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,282000000000.0,sigma_mS_cm,417.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,446000000000.0,sigma_mS_cm,606.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 313 K,nu_Hz,707000000000.0,sigma_mS_cm,887.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,100000000.0,sigma_mS_cm,33.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,158000000.0,sigma_mS_cm,25.4,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,251000000.0,sigma_mS_cm,36.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,398000000.0,sigma_mS_cm,36.9,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,631000000.0,sigma_mS_cm,33.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,1000000000.0,sigma_mS_cm,37.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,1580000000.0,sigma_mS_cm,38.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,2510000000.0,sigma_mS_cm,44.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,3980000000.0,sigma_mS_cm,45.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,6310000000.0,sigma_mS_cm,50.4,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,9990000000.0,sigma_mS_cm,61.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,15800000000.0,sigma_mS_cm,72.8,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,25100000000.0,sigma_mS_cm,93.4,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,39800000000.0,sigma_mS_cm,123.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,63100000000.0,sigma_mS_cm,157.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,99900000000.0,sigma_mS_cm,221.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,158000000000.0,sigma_mS_cm,308.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,251000000000.0,sigma_mS_cm,434.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,398000000000.0,sigma_mS_cm,619.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,631000000000.0,sigma_mS_cm,890.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 333 K,nu_Hz,999000000000.0,sigma_mS_cm,1270.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,79400000.0,sigma_mS_cm,70.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,126000000.0,sigma_mS_cm,78.4,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,200000000.0,sigma_mS_cm,69.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,316000000.0,sigma_mS_cm,66.6,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,501000000.0,sigma_mS_cm,72.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,794000000.0,sigma_mS_cm,78.1,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,1260000000.0,sigma_mS_cm,70.6,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,2000000000.0,sigma_mS_cm,73.7,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,3160000000.0,sigma_mS_cm,78.1,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,5010000000.0,sigma_mS_cm,82.3,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,7940000000.0,sigma_mS_cm,85.5,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,12600000000.0,sigma_mS_cm,100.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,19900000000.0,sigma_mS_cm,119.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,31600000000.0,sigma_mS_cm,146.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,50100000000.0,sigma_mS_cm,182.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,79400000000.0,sigma_mS_cm,237.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,126000000000.0,sigma_mS_cm,318.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,199000000000.0,sigma_mS_cm,434.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,316000000000.0,sigma_mS_cm,604.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,501000000000.0,sigma_mS_cm,846.0,,,곡선 꼭짓점 (넷마다 하나)
+1,d,모의 곡선 353 K,nu_Hz,794000000000.0,sigma_mS_cm,1200.0,,,곡선 꼭짓점 (넷마다 하나)
+1,e,도약 수명,T_K,293,tau_ps,24.69,,,점 중심
+1,e,도약 수명,T_K,313,tau_ps,20.94,,,점 중심
+1,e,도약 수명,T_K,333,tau_ps,18.1,,,점 중심
+1,e,도약 수명,T_K,353,tau_ps,15.6,,,점 중심
+1,e,도약 수명,T_K,373,tau_ps,13.01,,,점 중심
+1,e,도약 수명,T_K,393,tau_ps,11.52,,,점 중심
+1,e,도약 수명,T_K,443,tau_ps,8.75,,,점 중심
+1,e,도약 수명,T_K,500,tau_ps,6.71,,,점 중심
+1,e,도약 수명,T_K,600,tau_ps,4.611,,,점 중심
+1,f,single-ion f,T_K,293,f,0.008073,0.00736,0.00878,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,313,f,0.01374,0.0124,0.0151,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,333,f,0.02377,0.0226,0.0249,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,353,f,0.03733,0.0361,0.0386,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,373,f,0.04854,0.0467,0.0504,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,393,f,0.06379,0.0615,0.0661,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,443,f,0.1125,0.11,0.115,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,500,f,0.1739,0.171,0.177,점 중심 · 오차 막대 끝
+1,f,single-ion f,T_K,600,f,0.2897,0.285,0.294,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,293,fI,0.0055,0.0015,0.0095,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,313,fI,0.013,0.007,0.019,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,333,fI,0.028,0.019,0.037,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,353,fI,0.04899,0.041,0.057,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,373,fI,0.06098,0.046,0.076,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,393,fI,0.08498,0.07,0.1,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,443,fI,0.157,0.142,0.172,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,500,fI,0.2399,0.23,0.25,점 중심 · 오차 막대 끝
+1,f,collective fI,T_K,600,fI,0.3799,0.35,0.41,점 중심 · 오차 막대 끝
+2,b,성공률 313 K 전체,t_ps,0.207,success,0.0,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,0.272,success,0.0,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,0.357,success,0.0,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,0.469,success,0.001,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,0.616,success,0.001,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,0.808,success,0.001,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,1.06,success,0.002,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,1.39,success,0.003,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,1.83,success,0.005,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,2.4,success,0.007,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,3.15,success,0.011,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,4.14,success,0.015,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,5.43,success,0.022,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,7.13,success,0.03,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,9.35,success,0.041,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,12.3,success,0.054,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,16.1,success,0.07,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,21.2,success,0.089,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,27.8,success,0.112,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,36.5,success,0.14,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,47.8,success,0.17,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,62.8,success,0.204,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,82.4,success,0.245,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,108.0,success,0.277,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,142.0,success,0.321,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,186.0,success,0.361,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,245.0,success,0.403,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,321.0,success,0.44,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,422.0,success,0.469,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,554.0,success,0.503,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,726.0,success,0.534,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,954.0,success,0.558,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,1250.0,success,0.579,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,1640.0,success,0.587,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,2160.0,success,0.627,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,2830.0,success,0.619,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,3720.0,success,0.653,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,4880.0,success,0.66,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,6400.0,success,0.682,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,8410.0,success,0.658,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,11000.0,success,0.672,,,곡선 꼭짓점
+2,b,성공률 313 K 전체,t_ps,14500.0,success,0.649,,,곡선 꼭짓점
+2,b,노란 점 313 K,t_ps,299.0,success,0.429,,,점 중심
+2,a,모든 도약 313 K,t_ps,0.208,hops_per_decade_ns_uc,78.8,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,0.358,hops_per_decade_ns_uc,95.8,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,0.616,hops_per_decade_ns_uc,103.0,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,1.06,hops_per_decade_ns_uc,76.6,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,1.83,hops_per_decade_ns_uc,62.7,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,3.15,hops_per_decade_ns_uc,50.1,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,5.43,hops_per_decade_ns_uc,37.0,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,9.36,hops_per_decade_ns_uc,28.0,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,16.1,hops_per_decade_ns_uc,20.5,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,27.8,hops_per_decade_ns_uc,15.0,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,47.8,hops_per_decade_ns_uc,11.0,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,82.4,hops_per_decade_ns_uc,8.06,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,142.0,hops_per_decade_ns_uc,5.99,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,245.0,hops_per_decade_ns_uc,4.33,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,422.0,hops_per_decade_ns_uc,3.03,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,726.0,hops_per_decade_ns_uc,1.99,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,1250.0,hops_per_decade_ns_uc,1.12,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,2160.0,hops_per_decade_ns_uc,0.596,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,3710.0,hops_per_decade_ns_uc,0.25,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,6400.0,hops_per_decade_ns_uc,0.0853,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,11000.0,hops_per_decade_ns_uc,0.021,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,19000.0,hops_per_decade_ns_uc,0.00317,,,곡선 꼭짓점 (둘마다 하나)
+2,a,모든 도약 313 K,t_ps,32700.0,hops_per_decade_ns_uc,0.000352,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,0.208,hops_per_decade_ns_uc,0.0144,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,0.358,hops_per_decade_ns_uc,0.0447,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,0.616,hops_per_decade_ns_uc,0.0963,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,1.06,hops_per_decade_ns_uc,0.17,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,1.83,hops_per_decade_ns_uc,0.289,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,3.15,hops_per_decade_ns_uc,0.527,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,5.43,hops_per_decade_ns_uc,0.798,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,9.36,hops_per_decade_ns_uc,1.14,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,16.1,hops_per_decade_ns_uc,1.43,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,27.8,hops_per_decade_ns_uc,1.69,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,47.8,hops_per_decade_ns_uc,1.88,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,82.4,hops_per_decade_ns_uc,1.97,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,142.0,hops_per_decade_ns_uc,1.92,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,245.0,hops_per_decade_ns_uc,1.74,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,422.0,hops_per_decade_ns_uc,1.42,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,726.0,hops_per_decade_ns_uc,1.06,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,1250.0,hops_per_decade_ns_uc,0.649,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,2160.0,hops_per_decade_ns_uc,0.373,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,3710.0,hops_per_decade_ns_uc,0.163,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,6400.0,hops_per_decade_ns_uc,0.0581,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,11000.0,hops_per_decade_ns_uc,0.0141,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,19000.0,hops_per_decade_ns_uc,0.00211,,,곡선 꼭짓점 (둘마다 하나)
+2,a,되돌아오지 않는 도약 313 K,t_ps,32700.0,hops_per_decade_ns_uc,0.000352,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,0.0918,hops_per_decade_ns_uc,0.0324,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,0.158,hops_per_decade_ns_uc,0.0518,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,0.273,hops_per_decade_ns_uc,0.0819,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,0.47,hops_per_decade_ns_uc,0.128,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,0.809,hops_per_decade_ns_uc,0.195,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,1.39,hops_per_decade_ns_uc,0.293,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,2.4,hops_per_decade_ns_uc,0.429,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,4.14,hops_per_decade_ns_uc,0.61,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,7.13,hops_per_decade_ns_uc,0.841,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,12.3,hops_per_decade_ns_uc,1.11,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,21.2,hops_per_decade_ns_uc,1.41,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,36.4,hops_per_decade_ns_uc,1.7,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,62.8,hops_per_decade_ns_uc,1.92,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,108.0,hops_per_decade_ns_uc,2.01,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,186.0,hops_per_decade_ns_uc,1.94,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,321.0,hops_per_decade_ns_uc,1.69,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,553.0,hops_per_decade_ns_uc,1.31,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,953.0,hops_per_decade_ns_uc,0.887,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,1640.0,hops_per_decade_ns_uc,0.51,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,2830.0,hops_per_decade_ns_uc,0.243,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,4880.0,hops_per_decade_ns_uc,0.0929,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,8400.0,hops_per_decade_ns_uc,0.0273,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,14500.0,hops_per_decade_ns_uc,0.00594,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,24900.0,hops_per_decade_ns_uc,0.000903,,,곡선 꼭짓점 (둘마다 하나)
+2,a,늘어진 지수 (모멘트로 정함) 313 K,t_ps,43000.0,hops_per_decade_ns_uc,9.04e-05,,,곡선 꼭짓점 (둘마다 하나)
+3,a,모든 도약,자리,S intra,Ea_eV,0.0784,0.0505,0.1064,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,모든 도약,자리,S inter,Ea_eV,0.1086,0.0979,0.1193,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,모든 도약,자리,Cl intra,Ea_eV,0.1751,0.151,0.1991,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,모든 도약,자리,Cl inter,Ea_eV,0.1855,0.1784,0.1926,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,되돌아오지 않는 도약,자리,S intra,Ea_eV,0.2211,0.2074,0.2347,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,되돌아오지 않는 도약,자리,S inter,Ea_eV,0.2211,0.2095,0.2326,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,되돌아오지 않는 도약,자리,Cl intra,Ea_eV,0.2338,0.2256,0.242,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,a,되돌아오지 않는 도약,자리,Cl inter,Ea_eV,0.2286,0.2198,0.2375,점 중심 · 오차 막대 (네 자리의 표준편차)
+3,b,Cl-Cl-Cl,nonreturn_hops_per_path_ns,14.9,success,0.486,,,점 중심
+3,b,Cl-Cl-S,nonreturn_hops_per_path_ns,3.72,success,0.68,,,점 중심
+3,b,Cl-S-Cl,nonreturn_hops_per_path_ns,36.1,success,0.237,,,점 중심
+3,b,Cl-S-S,nonreturn_hops_per_path_ns,9.44,success,0.378,,,점 중심
+3,b,S-Cl-Cl,nonreturn_hops_per_path_ns,3.43,success,0.623,,,점 중심
+3,b,S-Cl-S,nonreturn_hops_per_path_ns,3.0,success,0.793,,,점 중심
+3,b,S-S-Cl,nonreturn_hops_per_path_ns,9.61,success,0.386,,,점 중심
+3,b,S-S-S,nonreturn_hops_per_path_ns,9.1,success,0.498,,,점 중심
+3,d,Cl-Cl-Cl,TP_time_ns,0.0247,frac,0.1886,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.0313,frac,0.1664,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.0396,frac,0.1711,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.0502,frac,0.145,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.0636,frac,0.1295,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.0806,frac,0.1201,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.102,frac,0.1198,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.129,frac,0.108,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.164,frac,0.1056,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.208,frac,0.0989,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.263,frac,0.0918,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.334,frac,0.0871,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.423,frac,0.082,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.536,frac,0.0702,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.679,frac,0.0654,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,0.86,frac,0.0618,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,1.09,frac,0.0585,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,1.38,frac,0.0532,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,1.75,frac,0.0493,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,2.22,frac,0.0425,,,곡선 꼭짓점
+3,d,Cl-Cl-Cl,TP_time_ns,2.81,frac,0.0325,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0247,frac,0.0486,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0313,frac,0.042,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0396,frac,0.0465,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0502,frac,0.0426,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0636,frac,0.0435,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.0806,frac,0.0406,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.102,frac,0.0434,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.129,frac,0.0393,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.164,frac,0.0398,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.208,frac,0.0373,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.263,frac,0.0388,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.334,frac,0.0369,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.423,frac,0.0347,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.536,frac,0.0339,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.679,frac,0.0308,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,0.86,frac,0.0294,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,1.09,frac,0.0304,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,1.38,frac,0.0294,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,1.75,frac,0.0269,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,2.22,frac,0.0214,,,곡선 꼭짓점
+3,d,Cl-Cl-S,TP_time_ns,2.81,frac,0.0195,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0247,frac,0.0943,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0313,frac,0.0998,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0396,frac,0.1321,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0502,frac,0.1329,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0636,frac,0.137,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.0806,frac,0.1245,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.102,frac,0.1328,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.129,frac,0.1376,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.164,frac,0.1357,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.208,frac,0.1455,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.263,frac,0.1513,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.334,frac,0.1593,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.423,frac,0.1648,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.536,frac,0.1703,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.679,frac,0.1822,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,0.86,frac,0.1891,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,1.09,frac,0.1907,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,1.38,frac,0.2,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,1.75,frac,0.2179,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,2.22,frac,0.2375,,,곡선 꼭짓점
+3,d,Cl-S-Cl,TP_time_ns,2.81,frac,0.2478,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0247,frac,0.0571,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0313,frac,0.0595,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0396,frac,0.0531,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0502,frac,0.0621,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0636,frac,0.0659,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.0806,frac,0.0736,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.102,frac,0.0737,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.129,frac,0.0776,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.164,frac,0.0804,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.208,frac,0.0834,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.263,frac,0.087,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.334,frac,0.0903,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.423,frac,0.0904,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.536,frac,0.093,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.679,frac,0.0966,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,0.86,frac,0.0976,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,1.09,frac,0.0977,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,1.38,frac,0.0957,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,1.75,frac,0.0961,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,2.22,frac,0.1038,,,곡선 꼭짓점
+3,d,Cl-S-S,TP_time_ns,2.81,frac,0.1144,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0247,frac,0.0457,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0313,frac,0.0578,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0396,frac,0.0482,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0502,frac,0.0394,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0636,frac,0.0457,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.0806,frac,0.0463,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.102,frac,0.0437,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.129,frac,0.0448,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.164,frac,0.0425,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.208,frac,0.0388,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.263,frac,0.0384,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.334,frac,0.0366,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.423,frac,0.0348,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.536,frac,0.0324,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.679,frac,0.0323,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,0.86,frac,0.0308,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,1.09,frac,0.0314,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,1.38,frac,0.0288,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,1.75,frac,0.0261,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,2.22,frac,0.0219,,,곡선 꼭짓점
+3,d,S-Cl-Cl,TP_time_ns,2.81,frac,0.0212,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0247,frac,0.0171,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0313,frac,0.0123,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0396,frac,0.005,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0502,frac,0.0157,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0636,frac,0.013,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.0806,frac,0.0147,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.102,frac,0.0131,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.129,frac,0.0152,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.164,frac,0.0139,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.208,frac,0.0134,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.263,frac,0.0126,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.334,frac,0.0118,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.423,frac,0.0123,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.536,frac,0.0127,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.679,frac,0.0122,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,0.86,frac,0.0117,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,1.09,frac,0.0112,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,1.38,frac,0.0122,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,1.75,frac,0.0119,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,2.22,frac,0.0115,,,곡선 꼭짓점
+3,d,S-Cl-S,TP_time_ns,2.81,frac,0.0108,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0247,frac,0.0343,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0313,frac,0.056,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0396,frac,0.0407,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0502,frac,0.0621,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0636,frac,0.0664,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.0806,frac,0.0699,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.102,frac,0.0744,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.129,frac,0.0774,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.164,frac,0.0769,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.208,frac,0.084,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.263,frac,0.0871,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.334,frac,0.091,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.423,frac,0.0894,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.536,frac,0.0948,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.679,frac,0.0948,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,0.86,frac,0.0952,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,1.09,frac,0.0965,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,1.38,frac,0.0961,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,1.75,frac,0.0959,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,2.22,frac,0.1038,,,곡선 꼭짓점
+3,d,S-S-Cl,TP_time_ns,2.81,frac,0.1123,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0247,frac,0.04,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0313,frac,0.0193,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0396,frac,0.0191,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0502,frac,0.0245,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0636,frac,0.0221,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.0806,frac,0.0293,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.102,frac,0.0314,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.129,frac,0.0313,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.164,frac,0.035,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.208,frac,0.0357,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.263,frac,0.0346,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.334,frac,0.0353,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.423,frac,0.0383,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.536,frac,0.0394,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.679,frac,0.0387,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,0.86,frac,0.0394,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,1.09,frac,0.0389,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,1.38,frac,0.0402,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,1.75,frac,0.0407,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,2.22,frac,0.0343,,,곡선 꼭짓점
+3,d,S-S-S,TP_time_ns,2.81,frac,0.039,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.001,closed_frac,0.0031,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.002,closed_frac,0.0203,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.003,closed_frac,0.0299,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.005,closed_frac,0.0534,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.01,closed_frac,0.0866,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.02,closed_frac,0.1217,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.03,closed_frac,0.1451,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.05,closed_frac,0.1701,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.1,closed_frac,0.1965,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.2,closed_frac,0.2101,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.3,closed_frac,0.2098,,,곡선 꼭짓점
+4,a,293 K,t_ns,0.5,closed_frac,0.2222,,,곡선 꼭짓점
+4,a,293 K,t_ns,1.0,closed_frac,0.2098,,,곡선 꼭짓점
+4,a,293 K,t_ns,2.0,closed_frac,0.192,,,곡선 꼭짓점
+4,a,293 K,t_ns,3.0,closed_frac,0.1703,,,곡선 꼭짓점
+4,a,293 K,t_ns,4.0,closed_frac,0.1576,,,곡선 꼭짓점
+4,a,293 K,t_ns,5.0,closed_frac,0.1422,,,곡선 꼭짓점
+4,a,293 K,t_ns,7.0,closed_frac,0.1119,,,곡선 꼭짓점
+4,a,노란 점 293 K,t_ns,0.529,closed_frac,0.2212,,,점 중심
+4,a,313 K,t_ns,0.001,closed_frac,0.0041,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.002,closed_frac,0.0172,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.003,closed_frac,0.0287,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.005,closed_frac,0.0478,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.01,closed_frac,0.0772,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.02,closed_frac,0.1051,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.03,closed_frac,0.1216,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.05,closed_frac,0.1401,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.1,closed_frac,0.1558,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.2,closed_frac,0.1628,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.3,closed_frac,0.1617,,,곡선 꼭짓점
+4,a,313 K,t_ns,0.5,closed_frac,0.158,,,곡선 꼭짓점
+4,a,313 K,t_ns,1.0,closed_frac,0.1382,,,곡선 꼭짓점
+4,a,313 K,t_ns,2.0,closed_frac,0.1159,,,곡선 꼭짓점
+4,a,313 K,t_ns,3.0,closed_frac,0.0881,,,곡선 꼭짓점
+4,a,노란 점 313 K,t_ns,0.299,closed_frac,0.1617,,,점 중심
+4,a,333 K,t_ns,0.001,closed_frac,0.007,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.002,closed_frac,0.0211,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.003,closed_frac,0.0324,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.005,closed_frac,0.0509,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.01,closed_frac,0.0778,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.02,closed_frac,0.1017,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.03,closed_frac,0.1104,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.05,closed_frac,0.1233,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.1,closed_frac,0.1271,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.2,closed_frac,0.1299,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.3,closed_frac,0.124,,,곡선 꼭짓점
+4,a,333 K,t_ns,0.5,closed_frac,0.114,,,곡선 꼭짓점
+4,a,333 K,t_ns,1.0,closed_frac,0.092,,,곡선 꼭짓점
+4,a,노란 점 333 K,t_ns,0.181,closed_frac,0.1295,,,점 중심
+4,a,353 K,t_ns,0.001,closed_frac,0.0052,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.002,closed_frac,0.0195,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.003,closed_frac,0.0288,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.005,closed_frac,0.0464,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.01,closed_frac,0.0682,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.02,closed_frac,0.0837,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.03,closed_frac,0.0915,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.05,closed_frac,0.0951,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.1,closed_frac,0.0956,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.2,closed_frac,0.0888,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.3,closed_frac,0.0826,,,곡선 꼭짓점
+4,a,353 K,t_ns,0.5,closed_frac,0.0686,,,곡선 꼭짓점
+4,a,노란 점 353 K,t_ns,0.113,closed_frac,0.0944,,,점 중심
+4,a,373 K,t_ns,0.001,closed_frac,0.0062,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.002,closed_frac,0.0196,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.003,closed_frac,0.0306,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.005,closed_frac,0.0434,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.01,closed_frac,0.0617,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.02,closed_frac,0.0755,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.03,closed_frac,0.0795,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.05,closed_frac,0.0832,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.1,closed_frac,0.0786,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.2,closed_frac,0.0703,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.3,closed_frac,0.0599,,,곡선 꼭짓점
+4,a,373 K,t_ns,0.5,closed_frac,0.0491,,,곡선 꼭짓점
+4,a,노란 점 373 K,t_ns,0.082,closed_frac,0.08,,,점 중심
+4,a,393 K,t_ns,0.001,closed_frac,0.0062,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.002,closed_frac,0.0192,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.003,closed_frac,0.0287,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.005,closed_frac,0.0418,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.01,closed_frac,0.0569,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.02,closed_frac,0.067,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.03,closed_frac,0.0674,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.05,closed_frac,0.0697,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.1,closed_frac,0.0615,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.2,closed_frac,0.0534,,,곡선 꼭짓점
+4,a,393 K,t_ns,0.3,closed_frac,0.0429,,,곡선 꼭짓점
+4,a,노란 점 393 K,t_ns,0.058,closed_frac,0.0679,,,점 중심
+4,a,443 K,t_ns,0.001,closed_frac,0.0072,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.002,closed_frac,0.0201,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.003,closed_frac,0.028,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.005,closed_frac,0.0374,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.01,closed_frac,0.046,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.02,closed_frac,0.0494,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.03,closed_frac,0.0488,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.05,closed_frac,0.048,,,곡선 꼭짓점
+4,a,443 K,t_ns,0.1,closed_frac,0.0393,,,곡선 꼭짓점
+4,a,노란 점 443 K,t_ns,0.03,closed_frac,0.0488,,,점 중심
+4,a,500 K,t_ns,0.001,closed_frac,0.0091,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.002,closed_frac,0.0196,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.003,closed_frac,0.0257,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.005,closed_frac,0.0327,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.01,closed_frac,0.0368,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.02,closed_frac,0.0372,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.03,closed_frac,0.0347,,,곡선 꼭짓점
+4,a,500 K,t_ns,0.05,closed_frac,0.0323,,,곡선 꼭짓점
+4,a,노란 점 500 K,t_ns,0.017,closed_frac,0.0371,,,점 중심
+4,a,600 K,t_ns,0.001,closed_frac,0.0108,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.002,closed_frac,0.0188,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.003,closed_frac,0.0228,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.005,closed_frac,0.0256,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.01,closed_frac,0.028,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.02,closed_frac,0.0252,,,곡선 꼭짓점
+4,a,600 K,t_ns,0.03,closed_frac,0.022,,,곡선 꼭짓점
+4,a,노란 점 600 K,t_ns,0.009,closed_frac,0.0277,,,점 중심
+4,b,293 K,n_ions,2,minus_lnP,0.83,,,곡선 꼭짓점
+4,b,293 K,n_ions,3,minus_lnP,1.33,,,곡선 꼭짓점
+4,b,293 K,n_ions,4,minus_lnP,1.69,,,곡선 꼭짓점
+4,b,293 K,n_ions,5,minus_lnP,2.95,,,곡선 꼭짓점
+4,b,293 K,n_ions,6,minus_lnP,3.76,,,곡선 꼭짓점
+4,b,293 K,n_ions,7,minus_lnP,4.15,,,곡선 꼭짓점
+4,b,293 K,n_ions,8,minus_lnP,4.72,,,곡선 꼭짓점
+4,b,293 K,n_ions,9,minus_lnP,5.21,,,곡선 꼭짓점
+4,b,293 K,n_ions,10,minus_lnP,6.09,,,곡선 꼭짓점
+4,b,293 K,n_ions,11,minus_lnP,5.98,,,곡선 꼭짓점
+4,b,293 K,n_ions,12,minus_lnP,6.44,,,곡선 꼭짓점
+4,b,293 K,n_ions,13,minus_lnP,6.44,,,곡선 꼭짓점
+4,b,313 K,n_ions,2,minus_lnP,0.77,,,곡선 꼭짓점
+4,b,313 K,n_ions,3,minus_lnP,1.34,,,곡선 꼭짓점
+4,b,313 K,n_ions,4,minus_lnP,1.83,,,곡선 꼭짓점
+4,b,313 K,n_ions,5,minus_lnP,2.92,,,곡선 꼭짓점
+4,b,313 K,n_ions,6,minus_lnP,3.7,,,곡선 꼭짓점
+4,b,313 K,n_ions,7,minus_lnP,4.29,,,곡선 꼭짓점
+4,b,313 K,n_ions,8,minus_lnP,4.88,,,곡선 꼭짓점
+4,b,313 K,n_ions,9,minus_lnP,5.3,,,곡선 꼭짓점
+4,b,313 K,n_ions,10,minus_lnP,5.63,,,곡선 꼭짓점
+4,b,313 K,n_ions,11,minus_lnP,6.36,,,곡선 꼭짓점
+4,b,313 K,n_ions,12,minus_lnP,7.39,,,곡선 꼭짓점
+4,b,313 K,n_ions,13,minus_lnP,7.22,,,곡선 꼭짓점
+4,b,333 K,n_ions,2,minus_lnP,0.71,,,곡선 꼭짓점
+4,b,333 K,n_ions,3,minus_lnP,1.36,,,곡선 꼭짓점
+4,b,333 K,n_ions,4,minus_lnP,1.89,,,곡선 꼭짓점
+4,b,333 K,n_ions,5,minus_lnP,2.96,,,곡선 꼭짓점
+4,b,333 K,n_ions,6,minus_lnP,3.76,,,곡선 꼭짓점
+4,b,333 K,n_ions,7,minus_lnP,4.34,,,곡선 꼭짓점
+4,b,333 K,n_ions,8,minus_lnP,5.03,,,곡선 꼭짓점
+4,b,333 K,n_ions,9,minus_lnP,5.56,,,곡선 꼭짓점
+4,b,333 K,n_ions,10,minus_lnP,6.18,,,곡선 꼭짓점
+4,b,333 K,n_ions,11,minus_lnP,6.22,,,곡선 꼭짓점
+4,b,333 K,n_ions,12,minus_lnP,7.16,,,곡선 꼭짓점
+4,b,333 K,n_ions,13,minus_lnP,7.97,,,곡선 꼭짓점
+4,b,353 K,n_ions,2,minus_lnP,0.66,,,곡선 꼭짓점
+4,b,353 K,n_ions,3,minus_lnP,1.36,,,곡선 꼭짓점
+4,b,353 K,n_ions,4,minus_lnP,1.98,,,곡선 꼭짓점
+4,b,353 K,n_ions,5,minus_lnP,3.05,,,곡선 꼭짓점
+4,b,353 K,n_ions,6,minus_lnP,3.92,,,곡선 꼭짓점
+4,b,353 K,n_ions,7,minus_lnP,4.56,,,곡선 꼭짓점
+4,b,353 K,n_ions,8,minus_lnP,5.17,,,곡선 꼭짓점
+4,b,353 K,n_ions,9,minus_lnP,5.83,,,곡선 꼭짓점
+4,b,353 K,n_ions,10,minus_lnP,6.18,,,곡선 꼭짓점
+4,b,353 K,n_ions,11,minus_lnP,6.96,,,곡선 꼭짓점
+4,b,353 K,n_ions,12,minus_lnP,7.94,,,곡선 꼭짓점
+4,b,353 K,n_ions,13,minus_lnP,7.99,,,곡선 꼭짓점
+4,b,373 K,n_ions,2,minus_lnP,0.62,,,곡선 꼭짓점
+4,b,373 K,n_ions,3,minus_lnP,1.39,,,곡선 꼭짓점
+4,b,373 K,n_ions,4,minus_lnP,2.04,,,곡선 꼭짓점
+4,b,373 K,n_ions,5,minus_lnP,3.12,,,곡선 꼭짓점
+4,b,373 K,n_ions,6,minus_lnP,3.98,,,곡선 꼭짓점
+4,b,373 K,n_ions,7,minus_lnP,4.69,,,곡선 꼭짓점
+4,b,373 K,n_ions,8,minus_lnP,5.27,,,곡선 꼭짓점
+4,b,373 K,n_ions,9,minus_lnP,5.92,,,곡선 꼭짓점
+4,b,373 K,n_ions,10,minus_lnP,6.43,,,곡선 꼭짓점
+4,b,373 K,n_ions,11,minus_lnP,6.94,,,곡선 꼭짓점
+4,b,373 K,n_ions,12,minus_lnP,7.78,,,곡선 꼭짓점
+4,b,373 K,n_ions,13,minus_lnP,8.73,,,곡선 꼭짓점
+4,b,393 K,n_ions,2,minus_lnP,0.58,,,곡선 꼭짓점
+4,b,393 K,n_ions,3,minus_lnP,1.4,,,곡선 꼭짓점
+4,b,393 K,n_ions,4,minus_lnP,2.13,,,곡선 꼭짓점
+4,b,393 K,n_ions,5,minus_lnP,3.2,,,곡선 꼭짓점
+4,b,393 K,n_ions,6,minus_lnP,4.08,,,곡선 꼭짓점
+4,b,393 K,n_ions,7,minus_lnP,4.78,,,곡선 꼭짓점
+4,b,393 K,n_ions,8,minus_lnP,5.57,,,곡선 꼭짓점
+4,b,393 K,n_ions,9,minus_lnP,6.17,,,곡선 꼭짓점
+4,b,393 K,n_ions,10,minus_lnP,6.73,,,곡선 꼭짓점
+4,b,393 K,n_ions,11,minus_lnP,7.56,,,곡선 꼭짓점
+4,b,393 K,n_ions,12,minus_lnP,8.66,,,곡선 꼭짓점
+4,b,393 K,n_ions,13,minus_lnP,8.95,,,곡선 꼭짓점
+4,b,443 K,n_ions,2,minus_lnP,0.52,,,곡선 꼭짓점
+4,b,443 K,n_ions,3,minus_lnP,1.44,,,곡선 꼭짓점
+4,b,443 K,n_ions,4,minus_lnP,2.23,,,곡선 꼭짓점
+4,b,443 K,n_ions,5,minus_lnP,3.36,,,곡선 꼭짓점
+4,b,443 K,n_ions,6,minus_lnP,4.28,,,곡선 꼭짓점
+4,b,443 K,n_ions,7,minus_lnP,5.06,,,곡선 꼭짓점
+4,b,443 K,n_ions,8,minus_lnP,5.94,,,곡선 꼭짓점
+4,b,443 K,n_ions,9,minus_lnP,6.47,,,곡선 꼭짓점
+4,b,443 K,n_ions,10,minus_lnP,7.3,,,곡선 꼭짓점
+4,b,443 K,n_ions,11,minus_lnP,8.22,,,곡선 꼭짓점
+4,b,443 K,n_ions,12,minus_lnP,8.6,,,곡선 꼭짓점
+4,b,443 K,n_ions,13,minus_lnP,9.94,,,곡선 꼭짓점
+4,b,500 K,n_ions,2,minus_lnP,0.47,,,곡선 꼭짓점
+4,b,500 K,n_ions,3,minus_lnP,1.45,,,곡선 꼭짓점
+4,b,500 K,n_ions,4,minus_lnP,2.39,,,곡선 꼭짓점
+4,b,500 K,n_ions,5,minus_lnP,3.51,,,곡선 꼭짓점
+4,b,500 K,n_ions,6,minus_lnP,4.49,,,곡선 꼭짓점
+4,b,500 K,n_ions,7,minus_lnP,5.34,,,곡선 꼭짓점
+4,b,500 K,n_ions,8,minus_lnP,6.2,,,곡선 꼭짓점
+4,b,500 K,n_ions,9,minus_lnP,6.94,,,곡선 꼭짓점
+4,b,500 K,n_ions,10,minus_lnP,7.99,,,곡선 꼭짓점
+4,b,500 K,n_ions,11,minus_lnP,8.95,,,곡선 꼭짓점
+4,b,500 K,n_ions,12,minus_lnP,9.81,,,곡선 꼭짓점
+4,b,500 K,n_ions,13,minus_lnP,10.42,,,곡선 꼭짓점
+4,b,600 K,n_ions,2,minus_lnP,0.41,,,곡선 꼭짓점
+4,b,600 K,n_ions,3,minus_lnP,1.5,,,곡선 꼭짓점
+4,b,600 K,n_ions,4,minus_lnP,2.54,,,곡선 꼭짓점
+4,b,600 K,n_ions,5,minus_lnP,3.72,,,곡선 꼭짓점
+4,b,600 K,n_ions,6,minus_lnP,4.7,,,곡선 꼭짓점
+4,b,600 K,n_ions,7,minus_lnP,5.76,,,곡선 꼭짓점
+4,b,600 K,n_ions,8,minus_lnP,6.71,,,곡선 꼭짓점
+4,b,600 K,n_ions,9,minus_lnP,7.72,,,곡선 꼭짓점
+4,b,600 K,n_ions,10,minus_lnP,8.56,,,곡선 꼭짓점
+4,b,600 K,n_ions,11,minus_lnP,9.97,,,곡선 꼭짓점
+4,b,600 K,n_ions,12,minus_lnP,10.78,,,곡선 꼭짓점
+4,b,600 K,n_ions,13,minus_lnP,12.17,,,곡선 꼭짓점
+S1,,이 논문,T_K,100,a_A,9.8137,,,곡선 꼭짓점
+S1,,이 논문,T_K,150,a_A,9.8219,,,곡선 꼭짓점
+S1,,이 논문,T_K,200,a_A,9.8334,,,곡선 꼭짓점
+S1,,이 논문,T_K,250,a_A,9.8451,,,곡선 꼭짓점
+S1,,이 논문,T_K,273,a_A,9.8521,,,곡선 꼭짓점
+S1,,이 논문,T_K,293,a_A,9.8587,,,곡선 꼭짓점
+S1,,이 논문,T_K,313,a_A,9.8651,,,곡선 꼭짓점
+S1,,이 논문,T_K,333,a_A,9.8717,,,곡선 꼭짓점
+S1,,이 논문,T_K,353,a_A,9.8787,,,곡선 꼭짓점
+S1,,이 논문,T_K,373,a_A,9.8842,,,곡선 꼭짓점
+S1,,이 논문,T_K,393,a_A,9.8909,,,곡선 꼭짓점
+S1,,이 논문,T_K,443,a_A,9.9077,,,곡선 꼭짓점
+S1,,이 논문,T_K,500,a_A,9.9271,,,곡선 꼭짓점
+S1,,이 논문,T_K,600,a_A,9.9612,,,곡선 꼭짓점
+S1,,Minafra 2020,T_K,150,a_A,9.8185,,,점 중심
+S1,,Minafra 2020,T_K,200,a_A,9.827,,,점 중심
+S1,,Minafra 2020,T_K,250,a_A,9.8367,,,점 중심
+S1,,Minafra 2020,T_K,300,a_A,9.8502,,,점 중심
+S1,,Minafra 2020,T_K,350,a_A,9.8633,,,점 중심
+S1,,Hanghofer 2019,T_K,300,a_A,9.8567,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,293,beta,0.255,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,313,beta,0.293,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,333,beta,0.344,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,353,beta,0.409,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,373,beta,0.45,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,393,beta,0.499,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,443,beta,0.61,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,500,beta,0.727,,,점 중심
+S6,,되돌아오지 않는 도약 beta,T_K,600,beta,0.877,,,점 중심
+S8,,293 K,t_ps,1.0,MSD_A2,0.3179,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,1.9,MSD_A2,0.3589,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,3.9,MSD_A2,0.4016,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,7.9,MSD_A2,0.4584,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,15.8,MSD_A2,0.5409,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,31.6,MSD_A2,0.6661,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,63.0,MSD_A2,0.8666,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,126.0,MSD_A2,1.206,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,251.0,MSD_A2,1.792,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,501.0,MSD_A2,2.829,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,1000.0,MSD_A2,4.565,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,2000.0,MSD_A2,7.59,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,3980.0,MSD_A2,12.79,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,7940.0,MSD_A2,21.85,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,15800.0,MSD_A2,38.58,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,12600.0,MSD_A2,32.27,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,14100.0,MSD_A2,34.83,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,15800.0,MSD_A2,38.58,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,17800.0,MSD_A2,42.28,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,293 K,t_ps,20000.0,MSD_A2,46.67,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,1.0,MSD_A2,0.3657,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,1.9,MSD_A2,0.4188,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,3.9,MSD_A2,0.4822,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,7.9,MSD_A2,0.5721,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,15.8,MSD_A2,0.7066,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,31.6,MSD_A2,0.9237,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,63.0,MSD_A2,1.287,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,126.0,MSD_A2,1.931,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,251.0,MSD_A2,3.056,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,501.0,MSD_A2,5.032,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,1000.0,MSD_A2,8.447,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,2000.0,MSD_A2,14.41,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,3980.0,MSD_A2,25.07,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,7940.0,MSD_A2,45.02,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,15800.0,MSD_A2,83.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,14100.0,MSD_A2,76.36,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,15800.0,MSD_A2,83.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,17800.0,MSD_A2,94.33,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,20000.0,MSD_A2,105.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,313 K,t_ps,22400.0,MSD_A2,115.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,1.0,MSD_A2,0.4172,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,1.9,MSD_A2,0.4875,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,3.9,MSD_A2,0.5798,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,7.9,MSD_A2,0.7175,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,15.8,MSD_A2,0.9351,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,31.6,MSD_A2,1.297,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,63.0,MSD_A2,1.925,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,126.0,MSD_A2,3.041,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,251.0,MSD_A2,5.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,501.0,MSD_A2,8.464,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,1000.0,MSD_A2,14.46,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,2000.0,MSD_A2,25.39,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,3980.0,MSD_A2,45.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,7940.0,MSD_A2,85.77,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,6310.0,MSD_A2,68.93,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,7080.0,MSD_A2,76.77,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,7940.0,MSD_A2,85.77,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,8910.0,MSD_A2,94.74,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,333 K,t_ps,10000.0,MSD_A2,106.2,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,1.0,MSD_A2,0.4814,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,1.9,MSD_A2,0.576,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,3.9,MSD_A2,0.711,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,7.9,MSD_A2,0.9238,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,15.8,MSD_A2,1.272,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,31.6,MSD_A2,1.879,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,63.0,MSD_A2,2.96,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,126.0,MSD_A2,4.882,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,251.0,MSD_A2,8.289,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,501.0,MSD_A2,14.28,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,1000.0,MSD_A2,25.08,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,2000.0,MSD_A2,45.18,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,3980.0,MSD_A2,84.24,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,7940.0,MSD_A2,161.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,7940.0,MSD_A2,161.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,8910.0,MSD_A2,180.4,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,10000.0,MSD_A2,202.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,11200.0,MSD_A2,223.8,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,353 K,t_ps,12600.0,MSD_A2,249.4,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,1.0,MSD_A2,0.5313,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,1.95,MSD_A2,0.6528,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,3.95,MSD_A2,0.8285,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,7.9,MSD_A2,1.109,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,15.8,MSD_A2,1.59,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,31.6,MSD_A2,2.441,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,63.1,MSD_A2,3.954,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,126.0,MSD_A2,6.684,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,251.0,MSD_A2,11.47,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,501.0,MSD_A2,20.06,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,1000.0,MSD_A2,35.65,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,2000.0,MSD_A2,66.26,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,3980.0,MSD_A2,126.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,3160.0,MSD_A2,100.8,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,3550.0,MSD_A2,112.8,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,3980.0,MSD_A2,126.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,4470.0,MSD_A2,139.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,373 K,t_ps,5010.0,MSD_A2,157.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,1.0,MSD_A2,0.679,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,1.95,MSD_A2,0.8392,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,3.95,MSD_A2,1.088,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,7.9,MSD_A2,1.489,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,15.8,MSD_A2,2.182,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,31.6,MSD_A2,3.449,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,63.1,MSD_A2,5.689,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,126.0,MSD_A2,9.653,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,251.0,MSD_A2,16.54,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,501.0,MSD_A2,29.12,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,1000.0,MSD_A2,52.74,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,2000.0,MSD_A2,98.95,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,3980.0,MSD_A2,188.5,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,3160.0,MSD_A2,152.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,3550.0,MSD_A2,169.6,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,3980.0,MSD_A2,188.5,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,4470.0,MSD_A2,211.6,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,393 K,t_ps,5010.0,MSD_A2,232.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,1.0,MSD_A2,0.8032,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,1.95,MSD_A2,1.071,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,3.95,MSD_A2,1.518,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,7.9,MSD_A2,2.296,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,15.8,MSD_A2,3.698,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,31.6,MSD_A2,6.222,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,63.1,MSD_A2,10.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,126.0,MSD_A2,18.72,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,251.0,MSD_A2,33.4,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,501.0,MSD_A2,61.74,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,1000.0,MSD_A2,116.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,2000.0,MSD_A2,227.5,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,3980.0,MSD_A2,451.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,3160.0,MSD_A2,357.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,3550.0,MSD_A2,398.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,3980.0,MSD_A2,451.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,4470.0,MSD_A2,496.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,443 K,t_ps,5010.0,MSD_A2,561.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,1.0,MSD_A2,1.081,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,1.95,MSD_A2,1.526,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,3.95,MSD_A2,2.322,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,7.9,MSD_A2,3.74,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,15.8,MSD_A2,6.293,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,31.6,MSD_A2,10.88,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,63.1,MSD_A2,19.09,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,126.0,MSD_A2,34.26,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,251.0,MSD_A2,63.44,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,501.0,MSD_A2,120.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,1000.0,MSD_A2,235.5,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,2000.0,MSD_A2,464.3,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,3980.0,MSD_A2,914.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,3160.0,MSD_A2,727.9,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,3550.0,MSD_A2,817.1,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,3980.0,MSD_A2,914.7,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,4470.0,MSD_A2,1023.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,500 K,t_ps,5010.0,MSD_A2,1154.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,1.0,MSD_A2,1.675,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,1.95,MSD_A2,2.545,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,3.95,MSD_A2,4.174,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,7.9,MSD_A2,7.098,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,15.8,MSD_A2,12.38,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,31.6,MSD_A2,22.02,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,63.1,MSD_A2,40.15,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,126.0,MSD_A2,75.54,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,251.0,MSD_A2,145.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,501.0,MSD_A2,283.6,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,1000.0,MSD_A2,560.6,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,2000.0,MSD_A2,1120.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,1580.0,MSD_A2,893.8,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,1780.0,MSD_A2,1009.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,2000.0,MSD_A2,1120.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,2240.0,MSD_A2,1262.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S8,,600 K,t_ps,2510.0,MSD_A2,1404.0,,,곡선 꼭짓점 (여섯마다 하나 + 끝 다섯)
+S9,a,Cl-Cl-Cl,T_K,293,rate_norm600,0.02214,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,313,rate_norm600,0.03518,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,333,rate_norm600,0.05459,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,353,rate_norm600,0.08878,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,373,rate_norm600,0.1179,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,393,rate_norm600,0.1588,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,443,rate_norm600,0.2916,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,500,rate_norm600,0.5017,,,곡선 꼭짓점
+S9,a,Cl-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,293,rate_norm600,0.02312,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,313,rate_norm600,0.03877,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,333,rate_norm600,0.0564,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,353,rate_norm600,0.08194,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,373,rate_norm600,0.1033,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,393,rate_norm600,0.1436,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,443,rate_norm600,0.2627,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,500,rate_norm600,0.4657,,,곡선 꼭짓점
+S9,a,Cl-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,293,rate_norm600,0.169,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,313,rate_norm600,0.2023,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,333,rate_norm600,0.2393,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,353,rate_norm600,0.278,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,373,rate_norm600,0.3413,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,393,rate_norm600,0.3917,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,443,rate_norm600,0.5303,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,500,rate_norm600,0.6961,,,곡선 꼭짓점
+S9,a,Cl-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,293,rate_norm600,0.1048,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,313,rate_norm600,0.1313,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,333,rate_norm600,0.1664,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,353,rate_norm600,0.206,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,373,rate_norm600,0.2534,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,393,rate_norm600,0.294,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,443,rate_norm600,0.4289,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,500,rate_norm600,0.6076,,,곡선 꼭짓점
+S9,a,Cl-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,293,rate_norm600,0.02315,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,313,rate_norm600,0.03877,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,333,rate_norm600,0.05635,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,353,rate_norm600,0.08189,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,373,rate_norm600,0.1039,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,393,rate_norm600,0.1447,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,443,rate_norm600,0.2627,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,500,rate_norm600,0.4695,,,곡선 꼭짓점
+S9,a,S-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,293,rate_norm600,0.01229,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,313,rate_norm600,0.02148,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,333,rate_norm600,0.03719,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,353,rate_norm600,0.06918,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,373,rate_norm600,0.09006,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,393,rate_norm600,0.1311,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,443,rate_norm600,0.2428,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,500,rate_norm600,0.4523,,,곡선 꼭짓점
+S9,a,S-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,293,rate_norm600,0.1047,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,313,rate_norm600,0.1313,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,333,rate_norm600,0.1664,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,353,rate_norm600,0.206,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,373,rate_norm600,0.2532,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,393,rate_norm600,0.2937,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,443,rate_norm600,0.4288,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,500,rate_norm600,0.6069,,,곡선 꼭짓점
+S9,a,S-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,293,rate_norm600,0.1095,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,313,rate_norm600,0.121,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,333,rate_norm600,0.1546,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,353,rate_norm600,0.186,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,373,rate_norm600,0.2125,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,393,rate_norm600,0.2657,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,443,rate_norm600,0.3868,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,500,rate_norm600,0.5756,,,곡선 꼭짓점
+S9,a,S-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,293,rate_norm600,0.07747,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,313,rate_norm600,0.09218,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,333,rate_norm600,0.1152,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,353,rate_norm600,0.1402,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,373,rate_norm600,0.1723,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,393,rate_norm600,0.2165,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,443,rate_norm600,0.3452,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,500,rate_norm600,0.5425,,,곡선 꼭짓점
+S9,b,Cl-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,293,rate_norm600,0.03174,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,313,rate_norm600,0.04374,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,333,rate_norm600,0.06323,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,353,rate_norm600,0.08429,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,373,rate_norm600,0.1086,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,393,rate_norm600,0.1448,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,443,rate_norm600,0.2696,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,500,rate_norm600,0.4753,,,곡선 꼭짓점
+S9,b,Cl-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,293,rate_norm600,0.3337,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,313,rate_norm600,0.3892,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,333,rate_norm600,0.4236,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,353,rate_norm600,0.4793,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,373,rate_norm600,0.5555,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,393,rate_norm600,0.6018,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,443,rate_norm600,0.7102,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,500,rate_norm600,0.8226,,,곡선 꼭짓점
+S9,b,Cl-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,293,rate_norm600,0.249,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,313,rate_norm600,0.2904,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,333,rate_norm600,0.3303,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,353,rate_norm600,0.3758,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,373,rate_norm600,0.4462,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,393,rate_norm600,0.4927,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,443,rate_norm600,0.6148,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,500,rate_norm600,0.757,,,곡선 꼭짓점
+S9,b,Cl-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,293,rate_norm600,0.03172,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,313,rate_norm600,0.04374,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,333,rate_norm600,0.06324,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,353,rate_norm600,0.0843,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,373,rate_norm600,0.1083,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,393,rate_norm600,0.1442,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,443,rate_norm600,0.2696,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,500,rate_norm600,0.4735,,,곡선 꼭짓점
+S9,b,S-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,293,rate_norm600,0.01937,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,313,rate_norm600,0.03112,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,333,rate_norm600,0.04742,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,353,rate_norm600,0.06877,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,373,rate_norm600,0.0949,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,393,rate_norm600,0.1286,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,443,rate_norm600,0.2502,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,500,rate_norm600,0.4602,,,곡선 꼭짓점
+S9,b,S-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,293,rate_norm600,0.2491,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,313,rate_norm600,0.2904,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,333,rate_norm600,0.3304,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,353,rate_norm600,0.3758,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,373,rate_norm600,0.4463,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,393,rate_norm600,0.4928,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,443,rate_norm600,0.6148,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,500,rate_norm600,0.7574,,,곡선 꼭짓점
+S9,b,S-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,293,rate_norm600,0.09693,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,313,rate_norm600,0.1294,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,333,rate_norm600,0.1641,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,353,rate_norm600,0.2055,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,373,rate_norm600,0.259,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,393,rate_norm600,0.3112,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,443,rate_norm600,0.4598,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,500,rate_norm600,0.6525,,,곡선 꼭짓점
+S9,b,S-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,293,rate_norm600,0.00587,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,313,rate_norm600,0.01343,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,333,rate_norm600,0.02441,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,353,rate_norm600,0.04829,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,373,rate_norm600,0.07129,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,393,rate_norm600,0.1065,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,443,rate_norm600,0.2319,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,500,rate_norm600,0.4498,,,곡선 꼭짓점
+S9,c,Cl-Cl-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,293,rate_norm600,0.007832,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,313,rate_norm600,0.01713,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,333,rate_norm600,0.03093,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,353,rate_norm600,0.05447,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,373,rate_norm600,0.0747,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,393,rate_norm600,0.1113,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,443,rate_norm600,0.2343,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,500,rate_norm600,0.443,,,곡선 꼭짓점
+S9,c,Cl-Cl-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,293,rate_norm600,0.01394,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,313,rate_norm600,0.02572,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,333,rate_norm600,0.0435,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,353,rate_norm600,0.07158,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,373,rate_norm600,0.1015,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,393,rate_norm600,0.1448,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,443,rate_norm600,0.2877,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,500,rate_norm600,0.5076,,,곡선 꼭짓점
+S9,c,Cl-S-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,293,rate_norm600,0.008574,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,313,rate_norm600,0.01682,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,333,rate_norm600,0.03072,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,353,rate_norm600,0.05553,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,373,rate_norm600,0.08013,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,393,rate_norm600,0.12,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,443,rate_norm600,0.2558,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,500,rate_norm600,0.4777,,,곡선 꼭짓점
+S9,c,Cl-S-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,293,rate_norm600,0.005768,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,313,rate_norm600,0.01231,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,333,rate_norm600,0.02346,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,353,rate_norm600,0.04257,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,373,rate_norm600,0.06224,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,393,rate_norm600,0.09651,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,443,rate_norm600,0.2083,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,500,rate_norm600,0.4249,,,곡선 꼭짓점
+S9,c,S-Cl-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,293,rate_norm600,0.006402,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,313,rate_norm600,0.01391,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,333,rate_norm600,0.02546,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,353,rate_norm600,0.05093,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,373,rate_norm600,0.0712,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,393,rate_norm600,0.1062,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,443,rate_norm600,0.2197,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,500,rate_norm600,0.4302,,,곡선 꼭짓점
+S9,c,S-Cl-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,293,rate_norm600,0.008671,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,313,rate_norm600,0.01673,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,333,rate_norm600,0.0306,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,353,rate_norm600,0.05405,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,373,rate_norm600,0.07827,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,393,rate_norm600,0.1161,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,443,rate_norm600,0.2501,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,500,rate_norm600,0.4676,,,곡선 꼭짓점
+S9,c,S-S-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,293,rate_norm600,0.006606,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,313,rate_norm600,0.01466,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,333,rate_norm600,0.02723,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,353,rate_norm600,0.05039,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,373,rate_norm600,0.07405,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,393,rate_norm600,0.112,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,443,rate_norm600,0.2372,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,500,rate_norm600,0.459,,,곡선 꼭짓점
+S9,c,S-S-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,293,rate_norm600,0.008479,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,313,rate_norm600,0.01653,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,333,rate_norm600,0.03021,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,353,rate_norm600,0.05152,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,373,rate_norm600,0.07442,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,393,rate_norm600,0.1081,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,443,rate_norm600,0.2328,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,500,rate_norm600,0.4466,,,곡선 꼭짓점
+S9,d,Cl-Cl-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,293,rate_norm600,0.006922,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,313,rate_norm600,0.01494,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,333,rate_norm600,0.02658,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,353,rate_norm600,0.04779,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,373,rate_norm600,0.06972,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,393,rate_norm600,0.1028,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,443,rate_norm600,0.2257,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,500,rate_norm600,0.4387,,,곡선 꼭짓점
+S9,d,Cl-Cl-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,293,rate_norm600,0.01208,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,313,rate_norm600,0.02418,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,333,rate_norm600,0.0411,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,353,rate_norm600,0.07143,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,373,rate_norm600,0.1006,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,393,rate_norm600,0.1449,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,443,rate_norm600,0.2862,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,500,rate_norm600,0.5067,,,곡선 꼭짓점
+S9,d,Cl-S-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,293,rate_norm600,0.009096,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,313,rate_norm600,0.01792,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,333,rate_norm600,0.03322,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,353,rate_norm600,0.05759,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,373,rate_norm600,0.08317,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,393,rate_norm600,0.1212,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,443,rate_norm600,0.2603,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,500,rate_norm600,0.4864,,,곡선 꼭짓점
+S9,d,Cl-S-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,293,rate_norm600,0.005245,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,313,rate_norm600,0.01127,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,333,rate_norm600,0.02146,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,353,rate_norm600,0.03994,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,373,rate_norm600,0.05836,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,393,rate_norm600,0.0884,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,443,rate_norm600,0.2041,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,500,rate_norm600,0.415,,,곡선 꼭짓점
+S9,d,S-Cl-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,293,rate_norm600,0.00651,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,313,rate_norm600,0.01388,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,333,rate_norm600,0.02582,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,353,rate_norm600,0.04611,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,373,rate_norm600,0.06771,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,393,rate_norm600,0.09957,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,443,rate_norm600,0.2211,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,500,rate_norm600,0.4334,,,곡선 꼭짓점
+S9,d,S-Cl-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,293,rate_norm600,0.00996,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,313,rate_norm600,0.01902,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,333,rate_norm600,0.0348,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,353,rate_norm600,0.05939,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,373,rate_norm600,0.08507,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,393,rate_norm600,0.1242,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,443,rate_norm600,0.2618,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,500,rate_norm600,0.4873,,,곡선 꼭짓점
+S9,d,S-S-Cl,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,293,rate_norm600,0.005956,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,313,rate_norm600,0.01326,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,333,rate_norm600,0.02506,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,353,rate_norm600,0.0493,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,373,rate_norm600,0.07388,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,393,rate_norm600,0.1131,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,443,rate_norm600,0.252,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,500,rate_norm600,0.4797,,,곡선 꼭짓점
+S9,d,S-S-S,T_K,600,rate_norm600,1.0,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,293,rate_norm600,0.003624,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,313,rate_norm600,0.009136,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,333,rate_norm600,0.01784,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,353,rate_norm600,0.03687,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,373,rate_norm600,0.05753,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,393,rate_norm600,0.08925,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,443,rate_norm600,0.2053,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,500,rate_norm600,0.4222,,,곡선 꼭짓점
+S9,e,Cl-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,293,rate_norm600,0.004001,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,313,rate_norm600,0.009565,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,333,rate_norm600,0.01876,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,353,rate_norm600,0.03575,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,373,rate_norm600,0.05263,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,393,rate_norm600,0.08402,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,443,rate_norm600,0.1962,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,500,rate_norm600,0.4058,,,곡선 꼭짓점
+S9,e,Cl-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,293,rate_norm600,0.007714,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,313,rate_norm600,0.01558,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,333,rate_norm600,0.02831,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,353,rate_norm600,0.05128,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,373,rate_norm600,0.0752,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,393,rate_norm600,0.1138,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,443,rate_norm600,0.2433,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,500,rate_norm600,0.4658,,,곡선 꼭짓점
+S9,e,Cl-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,293,rate_norm600,0.004935,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,313,rate_norm600,0.01066,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,333,rate_norm600,0.02076,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,353,rate_norm600,0.03992,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,373,rate_norm600,0.06061,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,393,rate_norm600,0.0934,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,443,rate_norm600,0.2167,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,500,rate_norm600,0.4401,,,곡선 꼭짓점
+S9,e,Cl-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,293,rate_norm600,0.004003,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,313,rate_norm600,0.009498,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,333,rate_norm600,0.01856,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,353,rate_norm600,0.0355,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,373,rate_norm600,0.05368,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,393,rate_norm600,0.08599,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,443,rate_norm600,0.1959,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,500,rate_norm600,0.413,,,곡선 꼭짓점
+S9,e,S-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,293,rate_norm600,0.00476,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,313,rate_norm600,0.01057,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,333,rate_norm600,0.02034,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,353,rate_norm600,0.04157,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,373,rate_norm600,0.06199,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,393,rate_norm600,0.09242,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,443,rate_norm600,0.2049,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,500,rate_norm600,0.4136,,,곡선 꼭짓점
+S9,e,S-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,293,rate_norm600,0.004928,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,313,rate_norm600,0.0107,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,333,rate_norm600,0.02082,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,353,rate_norm600,0.04001,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,373,rate_norm600,0.06019,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,393,rate_norm600,0.0927,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,443,rate_norm600,0.2168,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,500,rate_norm600,0.4376,,,곡선 꼭짓점
+S9,e,S-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,293,rate_norm600,0.003662,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,313,rate_norm600,0.008988,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,333,rate_norm600,0.01777,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,353,rate_norm600,0.03504,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,373,rate_norm600,0.05288,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,393,rate_norm600,0.08845,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,443,rate_norm600,0.1973,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,500,rate_norm600,0.4163,,,곡선 꼭짓점
+S9,e,S-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,293,rate_norm600,0.004309,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,313,rate_norm600,0.009442,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,333,rate_norm600,0.01897,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,353,rate_norm600,0.03728,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,373,rate_norm600,0.05447,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,393,rate_norm600,0.08539,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,443,rate_norm600,0.1978,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,500,rate_norm600,0.4133,,,곡선 꼭짓점
+S9,f,Cl-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,293,rate_norm600,0.003381,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,313,rate_norm600,0.008384,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,333,rate_norm600,0.01653,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,353,rate_norm600,0.03239,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,373,rate_norm600,0.05022,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,393,rate_norm600,0.07917,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,443,rate_norm600,0.1892,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,500,rate_norm600,0.4036,,,곡선 꼭짓점
+S9,f,Cl-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,293,rate_norm600,0.007714,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,313,rate_norm600,0.01627,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,333,rate_norm600,0.03151,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,353,rate_norm600,0.05778,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,373,rate_norm600,0.08301,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,393,rate_norm600,0.1215,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,443,rate_norm600,0.2561,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,500,rate_norm600,0.4735,,,곡선 꼭짓점
+S9,f,Cl-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,293,rate_norm600,0.006151,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,313,rate_norm600,0.01264,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,333,rate_norm600,0.02446,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,353,rate_norm600,0.04504,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,373,rate_norm600,0.06635,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,393,rate_norm600,0.0999,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,443,rate_norm600,0.2266,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,500,rate_norm600,0.4465,,,곡선 꼭짓점
+S9,f,Cl-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,293,rate_norm600,0.003364,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,313,rate_norm600,0.008428,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,333,rate_norm600,0.01665,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,353,rate_norm600,0.0325,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,373,rate_norm600,0.04947,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,393,rate_norm600,0.07778,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,443,rate_norm600,0.1893,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,500,rate_norm600,0.3988,,,곡선 꼭짓점
+S9,f,S-Cl-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,293,rate_norm600,0.00409,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,313,rate_norm600,0.009529,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,333,rate_norm600,0.0197,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,353,rate_norm600,0.03696,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,373,rate_norm600,0.05661,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,393,rate_norm600,0.08698,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,443,rate_norm600,0.2038,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,500,rate_norm600,0.4153,,,곡선 꼭짓점
+S9,f,S-Cl-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,293,rate_norm600,0.00616,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,313,rate_norm600,0.01261,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,333,rate_norm600,0.0244,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,353,rate_norm600,0.04493,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,373,rate_norm600,0.06695,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,393,rate_norm600,0.101,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,443,rate_norm600,0.2265,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,500,rate_norm600,0.4504,,,곡선 꼭짓점
+S9,f,S-S-Cl,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,293,rate_norm600,0.004218,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,313,rate_norm600,0.00942,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,333,rate_norm600,0.01852,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,353,rate_norm600,0.03824,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,373,rate_norm600,0.05906,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,393,rate_norm600,0.09274,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,443,rate_norm600,0.2166,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,500,rate_norm600,0.4416,,,곡선 꼭짓점
+S9,f,S-S-S,T_K,600,rate_norm600,0.9999,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,293,survival_ps,171.0,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,313,survival_ps,73.6,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,333,survival_ps,36.9,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,353,survival_ps,18.4,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,373,survival_ps,12.2,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,393,survival_ps,7.76,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,443,survival_ps,3.26,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,500,survival_ps,1.61,,,곡선 꼭짓점
+S10,c,1.0 A,T_K,600,survival_ps,0.702,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,293,survival_ps,1660.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,313,survival_ps,753.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,333,survival_ps,394.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,353,survival_ps,221.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,373,survival_ps,152.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,393,survival_ps,102.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,443,survival_ps,45.1,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,500,survival_ps,23.0,,,곡선 꼭짓점
+S10,c,3.0 A,T_K,600,survival_ps,10.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,293,survival_ps,10100.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,313,survival_ps,4240.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,333,survival_ps,2170.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,353,survival_ps,1140.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,373,survival_ps,756.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,393,survival_ps,498.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,443,survival_ps,209.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,500,survival_ps,104.0,,,곡선 꼭짓점
+S10,c,5.4 A,T_K,600,survival_ps,43.5,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,293,survival_ps,17100.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,313,survival_ps,7430.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,333,survival_ps,3830.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,353,survival_ps,2000.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,373,survival_ps,1310.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,393,survival_ps,869.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,443,survival_ps,362.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,500,survival_ps,178.0,,,곡선 꼭짓점
+S10,c,7.0 A,T_K,600,survival_ps,74.1,,,곡선 꼭짓점
+S11,a,모든 도약,자리,S intra,Ea_eV,0.0712,0.0443,0.0981,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,모든 도약,자리,S inter,Ea_eV,0.0892,0.0754,0.1029,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,모든 도약,자리,Cl intra,Ea_eV,0.1427,0.1018,0.1836,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,모든 도약,자리,Cl inter,Ea_eV,0.2078,0.1755,0.2401,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,되돌아오지 않는 도약,자리,S intra,Ea_eV,0.2781,0.2555,0.3006,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,되돌아오지 않는 도약,자리,S inter,Ea_eV,0.2724,0.2488,0.296,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,되돌아오지 않는 도약,자리,Cl intra,Ea_eV,0.2856,0.2723,0.299,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,a,되돌아오지 않는 도약,자리,Cl inter,Ea_eV,0.2987,0.2889,0.3085,점 중심 · 오차 막대 (네 자리의 표준편차)
+S11,b,Cl-Cl-Cl,nonreturn_hops_per_path_ns,0.444,success,0.207,,,점 중심
+S11,b,Cl-Cl-S,nonreturn_hops_per_path_ns,0.144,success,0.316,,,점 중심
+S11,b,Cl-S-Cl,nonreturn_hops_per_path_ns,1.83,success,0.041,,,점 중심
+S11,b,Cl-S-S,nonreturn_hops_per_path_ns,0.333,success,0.062,,,점 중심
+S11,b,S-Cl-Cl,nonreturn_hops_per_path_ns,0.0995,success,0.219,,,점 중심
+S11,b,S-Cl-S,nonreturn_hops_per_path_ns,0.0968,success,0.54,,,점 중심
+S11,b,S-S-Cl,nonreturn_hops_per_path_ns,0.344,success,0.064,,,점 중심
+S11,b,S-S-S,nonreturn_hops_per_path_ns,0.291,success,0.076,,,점 중심
+S11,c,Cl-Cl-Cl,TP_time_ns,1.13,frac,0.0791,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,1.42,frac,0.1077,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,1.8,frac,0.1032,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,2.27,frac,0.0937,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,2.87,frac,0.0983,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,3.63,frac,0.1005,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,4.59,frac,0.1052,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,5.79,frac,0.0983,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,7.32,frac,0.0774,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,9.25,frac,0.076,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,11.7,frac,0.0859,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,14.8,frac,0.0694,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,18.7,frac,0.0566,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,23.6,frac,0.0683,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,29.8,frac,0.0578,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,37.7,frac,0.0566,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,47.6,frac,0.0529,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,60.1,frac,0.0483,,,곡선 꼭짓점
+S11,c,Cl-Cl-Cl,TP_time_ns,76.0,frac,0.0396,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,1.13,frac,0.0144,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,1.42,frac,0.082,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,1.8,frac,0.0548,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,2.27,frac,0.0509,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,2.87,frac,0.0492,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,3.63,frac,0.0492,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,4.59,frac,0.0408,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,5.79,frac,0.0378,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,7.32,frac,0.0443,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,9.25,frac,0.0385,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,11.7,frac,0.0343,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,14.8,frac,0.0371,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,18.7,frac,0.0344,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,23.6,frac,0.0315,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,29.8,frac,0.0317,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,37.7,frac,0.0235,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,47.6,frac,0.0252,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,60.1,frac,0.0246,,,곡선 꼭짓점
+S11,c,Cl-Cl-S,TP_time_ns,76.0,frac,0.0338,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,1.13,frac,0.1583,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,1.42,frac,0.1077,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,1.8,frac,0.1839,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,2.27,frac,0.1609,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,2.87,frac,0.1451,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,3.63,frac,0.1893,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,4.59,frac,0.1546,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,5.79,frac,0.1465,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,7.32,frac,0.1682,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,9.25,frac,0.1931,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,11.7,frac,0.1815,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,14.8,frac,0.1995,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,18.7,frac,0.1841,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,23.6,frac,0.2168,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,29.8,frac,0.2335,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,37.7,frac,0.2214,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,47.6,frac,0.25,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,60.1,frac,0.2072,,,곡선 꼭짓점
+S11,c,Cl-S-Cl,TP_time_ns,76.0,frac,0.1806,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,1.13,frac,0.1151,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,1.42,frac,0.0718,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,1.8,frac,0.0548,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,2.27,frac,0.0672,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,2.87,frac,0.0743,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,3.63,frac,0.0513,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,4.59,frac,0.062,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,5.79,frac,0.0797,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,7.32,frac,0.0783,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,9.25,frac,0.0726,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,11.7,frac,0.0782,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,14.8,frac,0.0804,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,18.7,frac,0.0914,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,23.6,frac,0.0864,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,29.8,frac,0.0847,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,37.7,frac,0.0976,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,47.6,frac,0.0878,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,60.1,frac,0.1016,,,곡선 꼭짓점
+S11,c,Cl-S-S,TP_time_ns,76.0,frac,0.1116,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,1.13,frac,0.0504,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,1.8,frac,0.0484,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,2.27,frac,0.0448,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,2.87,frac,0.0384,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,3.63,frac,0.0428,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,4.59,frac,0.0455,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,5.79,frac,0.0404,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,7.32,frac,0.0448,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,9.25,frac,0.0405,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,11.7,frac,0.0356,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,14.8,frac,0.0386,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,18.7,frac,0.0349,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,23.6,frac,0.0332,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,29.8,frac,0.0317,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,37.7,frac,0.0222,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,47.6,frac,0.0294,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,60.1,frac,0.0213,,,곡선 꼭짓점
+S11,c,S-Cl-Cl,TP_time_ns,76.0,frac,0.0264,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,1.13,frac,0.0072,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,1.42,frac,0.0154,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,1.8,frac,0.0065,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,2.27,frac,0.0204,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,2.87,frac,0.0156,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,3.63,frac,0.0118,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,4.59,frac,0.0181,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,5.79,frac,0.016,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,7.32,frac,0.0172,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,9.25,frac,0.0164,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,11.7,frac,0.0174,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,14.8,frac,0.0139,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,18.7,frac,0.015,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,23.6,frac,0.0136,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,29.8,frac,0.0135,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,37.7,frac,0.0119,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,47.6,frac,0.0092,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,60.1,frac,0.0082,,,곡선 꼭짓점
+S11,c,S-Cl-S,TP_time_ns,76.0,frac,0.0118,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,1.13,frac,0.0791,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,1.8,frac,0.0548,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,2.27,frac,0.0631,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,2.87,frac,0.0731,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,3.63,frac,0.0674,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,4.59,frac,0.0683,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,5.79,frac,0.0828,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,7.32,frac,0.074,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,9.25,frac,0.0733,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,11.7,frac,0.0749,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,14.8,frac,0.0804,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,18.7,frac,0.0953,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,23.6,frac,0.0857,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,29.8,frac,0.0835,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,37.7,frac,0.1029,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,47.6,frac,0.0832,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,60.1,frac,0.1048,,,곡선 꼭짓점
+S11,c,S-S-Cl,TP_time_ns,76.0,frac,0.1131,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,1.13,frac,0.0216,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,1.42,frac,0.0256,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,1.8,frac,0.0129,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,2.27,frac,0.0367,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,2.87,frac,0.0276,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,3.63,frac,0.0235,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,4.59,frac,0.0337,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,5.79,frac,0.0305,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,7.32,frac,0.0349,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,9.25,frac,0.0305,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,11.7,frac,0.0323,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,14.8,frac,0.0373,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,18.7,frac,0.0318,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,23.6,frac,0.0327,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,29.8,frac,0.0349,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,37.7,frac,0.0397,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,47.6,frac,0.0315,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,60.1,frac,0.0401,,,곡선 꼭짓점
+S11,c,S-S-S,TP_time_ns,76.0,frac,0.0499,,,곡선 꼭짓점
+S12,a,Cl-Cl-Cl,nonreturn_hops_per_path_ns,15.1,success,0.311,,,점 중심
+S12,a,Cl-Cl-S,nonreturn_hops_per_path_ns,4.46,success,0.55,,,점 중심
+S12,a,Cl-S-Cl,nonreturn_hops_per_path_ns,29.7,success,0.065,,,점 중심
+S12,a,Cl-S-S,nonreturn_hops_per_path_ns,12.8,success,0.127,,,점 중심
+S12,a,S-Cl-Cl,nonreturn_hops_per_path_ns,3.88,success,0.48,,,점 중심
+S12,a,S-Cl-S,nonreturn_hops_per_path_ns,4.71,success,0.682,,,점 중심
+S12,a,S-S-Cl,nonreturn_hops_per_path_ns,12.3,success,0.122,,,점 중심
+S12,a,S-S-S,nonreturn_hops_per_path_ns,20.0,success,0.245,,,점 중심
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0247,frac,0.0943,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0312,frac,0.1208,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0396,frac,0.1096,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0502,frac,0.0959,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0636,frac,0.0844,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.0806,frac,0.0879,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.102,frac,0.0742,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.129,frac,0.0737,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.164,frac,0.0713,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.208,frac,0.0612,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.263,frac,0.0602,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.334,frac,0.0535,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.423,frac,0.0513,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.536,frac,0.044,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.679,frac,0.0393,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,0.86,frac,0.0376,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,1.09,frac,0.0351,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,1.38,frac,0.0319,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,1.75,frac,0.0286,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,2.22,frac,0.0252,,,곡선 꼭짓점
+S12,b,Cl-Cl-Cl,TP_time_ns,2.81,frac,0.0157,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0247,frac,0.0857,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0312,frac,0.0876,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0396,frac,0.0972,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0502,frac,0.0773,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0636,frac,0.078,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.0806,frac,0.0712,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.102,frac,0.0714,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.129,frac,0.0647,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.164,frac,0.0641,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.208,frac,0.0612,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.263,frac,0.0589,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.334,frac,0.0561,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.423,frac,0.0525,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.536,frac,0.0471,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.679,frac,0.0461,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,0.86,frac,0.0426,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,1.09,frac,0.0409,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,1.38,frac,0.0356,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,1.75,frac,0.0356,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,2.22,frac,0.031,,,곡선 꼭짓점
+S12,b,Cl-Cl-S,TP_time_ns,2.81,frac,0.0282,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0247,frac,0.0314,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0312,frac,0.0333,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0396,frac,0.0316,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0502,frac,0.0329,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0636,frac,0.0407,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.0806,frac,0.0401,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.102,frac,0.0378,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.129,frac,0.0386,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.164,frac,0.0388,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.208,frac,0.0387,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.263,frac,0.0392,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.334,frac,0.0407,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.423,frac,0.0422,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.536,frac,0.0433,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.679,frac,0.0473,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,0.86,frac,0.0487,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,1.09,frac,0.0574,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,1.38,frac,0.0591,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,1.75,frac,0.0637,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,2.22,frac,0.0623,,,곡선 꼭짓점
+S12,b,Cl-S-Cl,TP_time_ns,2.81,frac,0.0531,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0247,frac,0.0457,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0312,frac,0.0385,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0396,frac,0.0299,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0502,frac,0.0408,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0636,frac,0.0415,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.0806,frac,0.0464,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.102,frac,0.0478,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.129,frac,0.05,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.164,frac,0.0514,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.208,frac,0.0543,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.263,frac,0.056,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.334,frac,0.0575,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.423,frac,0.0608,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.536,frac,0.0662,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.679,frac,0.0666,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,0.86,frac,0.0682,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,1.09,frac,0.0706,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,1.38,frac,0.0743,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,1.75,frac,0.0711,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,2.22,frac,0.0681,,,곡선 꼭짓점
+S12,b,Cl-S-S,TP_time_ns,2.81,frac,0.0732,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0247,frac,0.08,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0312,frac,0.0718,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0396,frac,0.0839,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0502,frac,0.0801,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0636,frac,0.0753,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.0806,frac,0.0671,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.102,frac,0.068,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.129,frac,0.066,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.164,frac,0.061,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.208,frac,0.061,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.263,frac,0.058,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.334,frac,0.0562,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.423,frac,0.053,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.536,frac,0.0494,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.679,frac,0.0446,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,0.86,frac,0.0411,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,1.09,frac,0.0392,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,1.38,frac,0.0359,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,1.75,frac,0.0344,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,2.22,frac,0.0312,,,곡선 꼭짓점
+S12,b,S-Cl-Cl,TP_time_ns,2.81,frac,0.0233,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0247,frac,0.0429,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0312,frac,0.056,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0396,frac,0.0507,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0502,frac,0.0607,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0636,frac,0.0595,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.0806,frac,0.0549,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.102,frac,0.0555,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.129,frac,0.0546,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.164,frac,0.0564,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.208,frac,0.0553,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.263,frac,0.0522,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.334,frac,0.0497,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.423,frac,0.0472,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.536,frac,0.047,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.679,frac,0.0451,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,0.86,frac,0.0448,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,1.09,frac,0.0405,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,1.38,frac,0.0393,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,1.75,frac,0.0381,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,2.22,frac,0.042,,,곡선 꼭짓점
+S12,b,S-Cl-S,TP_time_ns,2.81,frac,0.0445,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0247,frac,0.0429,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0312,frac,0.0438,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0396,frac,0.0357,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0502,frac,0.0421,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0636,frac,0.0418,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.0806,frac,0.0484,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.102,frac,0.0476,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.129,frac,0.0516,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.164,frac,0.0552,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.208,frac,0.0535,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.263,frac,0.0564,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.334,frac,0.0565,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.423,frac,0.062,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.536,frac,0.0658,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.679,frac,0.0685,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,0.86,frac,0.0698,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,1.09,frac,0.0716,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,1.38,frac,0.0732,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,1.75,frac,0.0709,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,2.22,frac,0.0688,,,곡선 꼭짓점
+S12,b,S-S-Cl,TP_time_ns,2.81,frac,0.0705,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0247,frac,0.0514,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0312,frac,0.035,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0396,frac,0.0457,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0502,frac,0.0459,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0636,frac,0.0556,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.0806,frac,0.0648,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.102,frac,0.0653,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.129,frac,0.0694,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.164,frac,0.0719,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.208,frac,0.0778,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.263,frac,0.0776,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.334,frac,0.0813,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.423,frac,0.0843,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.536,frac,0.0905,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.679,frac,0.0893,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,0.86,frac,0.0923,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,1.09,frac,0.0893,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,1.38,frac,0.0951,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,1.75,frac,0.0928,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,2.22,frac,0.0949,,,곡선 꼭짓점
+S12,b,S-S-S,TP_time_ns,2.81,frac,0.0938,,,곡선 꼭짓점
+S12,c,Cl-Cl-Cl,nonreturn_hops_per_path_ns,0.56,success,0.069,,,점 중심
+S12,c,Cl-Cl-S,nonreturn_hops_per_path_ns,0.152,success,0.204,,,점 중심
+S12,c,Cl-S-Cl,nonreturn_hops_per_path_ns,1.42,success,0.007,,,점 중심
+S12,c,Cl-S-S,nonreturn_hops_per_path_ns,0.472,success,0.012,,,점 중심
+S12,c,S-Cl-Cl,nonreturn_hops_per_path_ns,0.105,success,0.142,,,점 중심
+S12,c,S-Cl-S,nonreturn_hops_per_path_ns,0.151,success,0.323,,,점 중심
+S12,c,S-S-Cl,nonreturn_hops_per_path_ns,0.48,success,0.012,,,점 중심
+S12,c,S-S-S,nonreturn_hops_per_path_ns,0.553,success,0.034,,,점 중심
+S12,d,Cl-Cl-Cl,TP_time_ns,1.13,frac,0.0432,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,1.42,frac,0.0769,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,1.8,frac,0.0742,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,2.27,frac,0.0631,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,2.87,frac,0.072,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,3.63,frac,0.0749,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,4.59,frac,0.0754,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,5.79,frac,0.0657,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,7.32,frac,0.0577,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,9.25,frac,0.0586,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,11.7,frac,0.0569,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,14.8,frac,0.0458,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,18.7,frac,0.0499,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,23.6,frac,0.0372,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,29.8,frac,0.0389,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,37.6,frac,0.0238,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,47.6,frac,0.0328,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,60.1,frac,0.0172,,,곡선 꼭짓점
+S12,d,Cl-Cl-Cl,TP_time_ns,76.0,frac,0.025,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,1.13,frac,0.0576,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,1.8,frac,0.0774,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,2.27,frac,0.0672,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,2.87,frac,0.0588,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,3.63,frac,0.0599,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,4.59,frac,0.0628,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,5.79,frac,0.0544,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,7.32,frac,0.0512,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,9.25,frac,0.0509,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,11.7,frac,0.0508,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,14.8,frac,0.0483,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,18.7,frac,0.043,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,23.6,frac,0.0389,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,29.8,frac,0.0404,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,37.6,frac,0.0331,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,47.6,frac,0.0311,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,60.1,frac,0.0336,,,곡선 꼭짓점
+S12,d,Cl-Cl-S,TP_time_ns,76.0,frac,0.025,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,1.13,frac,0.0432,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,1.42,frac,0.0462,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,1.8,frac,0.0548,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,2.27,frac,0.0407,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,2.87,frac,0.0552,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,3.63,frac,0.0524,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,4.59,frac,0.0565,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,5.79,frac,0.0466,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,7.32,frac,0.0516,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,9.25,frac,0.0643,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,11.7,frac,0.0605,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,14.8,frac,0.0528,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,18.7,frac,0.0688,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,23.6,frac,0.0625,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,29.8,frac,0.0603,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,37.6,frac,0.0528,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,47.6,frac,0.0592,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,60.1,frac,0.0696,,,곡선 꼭짓점
+S12,d,Cl-S-Cl,TP_time_ns,76.0,frac,0.0793,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,1.13,frac,0.0144,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,1.42,frac,0.041,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,1.8,frac,0.0548,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,2.27,frac,0.0713,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,2.87,frac,0.0564,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,3.63,frac,0.0663,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,4.59,frac,0.0589,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,5.79,frac,0.0626,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,7.32,frac,0.0598,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,9.25,frac,0.0592,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,11.7,frac,0.0682,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,14.8,frac,0.0679,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,18.7,frac,0.0642,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,23.6,frac,0.0657,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,29.8,frac,0.0666,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,37.6,frac,0.0722,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,47.6,frac,0.0756,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,60.1,frac,0.0754,,,곡선 꼭짓점
+S12,d,Cl-S-S,TP_time_ns,76.0,frac,0.0808,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,1.13,frac,0.0648,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,1.42,frac,0.0872,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,1.8,frac,0.0871,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,2.27,frac,0.057,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,2.87,frac,0.0672,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,3.63,frac,0.0503,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,4.59,frac,0.0581,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,5.79,frac,0.0575,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,7.32,frac,0.0546,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,9.25,frac,0.0495,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,11.7,frac,0.0453,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,14.8,frac,0.0465,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,18.7,frac,0.0449,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,23.6,frac,0.0392,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,29.8,frac,0.0406,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,37.6,frac,0.0341,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,47.6,frac,0.0298,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,60.1,frac,0.0369,,,곡선 꼭짓점
+S12,d,S-Cl-Cl,TP_time_ns,76.0,frac,0.0367,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,1.13,frac,0.1511,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,1.8,frac,0.0484,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,2.27,frac,0.055,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,2.87,frac,0.06,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,3.63,frac,0.062,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,4.59,frac,0.0557,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,5.79,frac,0.0492,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,7.32,frac,0.046,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,9.25,frac,0.0515,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,11.7,frac,0.0511,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,14.8,frac,0.0453,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,18.7,frac,0.0435,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,23.6,frac,0.0451,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,29.8,frac,0.0409,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,37.6,frac,0.045,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,47.6,frac,0.0433,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,60.1,frac,0.0377,,,곡선 꼭짓점
+S12,d,S-Cl-S,TP_time_ns,76.0,frac,0.0235,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,1.13,frac,0.0288,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,1.8,frac,0.0484,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,2.27,frac,0.0611,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,2.87,frac,0.0468,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,3.63,frac,0.0567,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,4.59,frac,0.0597,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,5.79,frac,0.06,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,7.32,frac,0.0663,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,9.25,frac,0.0619,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,11.7,frac,0.0688,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,14.8,frac,0.0669,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,18.7,frac,0.0657,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,23.6,frac,0.0685,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,29.8,frac,0.0671,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,37.6,frac,0.0707,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,47.6,frac,0.0756,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,60.1,frac,0.0737,,,곡선 꼭짓점
+S12,d,S-S-Cl,TP_time_ns,76.0,frac,0.0808,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,1.13,frac,0.072,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,1.42,frac,0.0564,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,1.8,frac,0.0355,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,2.27,frac,0.0468,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,2.87,frac,0.0624,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,3.63,frac,0.0417,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,4.59,frac,0.0447,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,5.79,frac,0.072,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,7.32,frac,0.0736,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,9.25,frac,0.0633,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,11.7,frac,0.0583,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,14.8,frac,0.0699,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,18.7,frac,0.0767,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,23.6,frac,0.0747,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,29.8,frac,0.074,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,37.6,frac,0.0926,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,47.6,frac,0.0832,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,60.1,frac,0.0999,,,곡선 꼭짓점
+S12,d,S-S-S,TP_time_ns,76.0,frac,0.0822,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0247,nonreturn_hops_in_path,5.61,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0312,nonreturn_hops_in_path,5.72,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0396,nonreturn_hops_in_path,5.74,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0502,nonreturn_hops_in_path,5.9,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0636,nonreturn_hops_in_path,6.01,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.0806,nonreturn_hops_in_path,6.2,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.102,nonreturn_hops_in_path,6.39,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.129,nonreturn_hops_in_path,6.65,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.164,nonreturn_hops_in_path,6.95,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.208,nonreturn_hops_in_path,7.36,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.263,nonreturn_hops_in_path,7.94,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.334,nonreturn_hops_in_path,8.63,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.423,nonreturn_hops_in_path,9.61,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.536,nonreturn_hops_in_path,10.82,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.679,nonreturn_hops_in_path,12.46,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,0.86,nonreturn_hops_in_path,14.52,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,1.09,nonreturn_hops_in_path,17.04,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,1.38,nonreturn_hops_in_path,20.31,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,1.75,nonreturn_hops_in_path,24.91,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,2.22,nonreturn_hops_in_path,30.76,,,곡선 꼭짓점
+S13,a,500 K 빨강 (위 곡선),TP_time_ns,2.81,nonreturn_hops_in_path,35.15,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0247,nonreturn_hops_in_path,5.57,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0312,nonreturn_hops_in_path,5.67,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0396,nonreturn_hops_in_path,5.71,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0502,nonreturn_hops_in_path,5.87,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0636,nonreturn_hops_in_path,5.96,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.0806,nonreturn_hops_in_path,6.11,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.102,nonreturn_hops_in_path,6.23,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.129,nonreturn_hops_in_path,6.44,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.164,nonreturn_hops_in_path,6.67,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.208,nonreturn_hops_in_path,6.89,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.263,nonreturn_hops_in_path,7.18,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.334,nonreturn_hops_in_path,7.5,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.423,nonreturn_hops_in_path,7.89,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.536,nonreturn_hops_in_path,8.3,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.679,nonreturn_hops_in_path,8.82,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,0.86,nonreturn_hops_in_path,9.31,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,1.09,nonreturn_hops_in_path,9.96,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,1.38,nonreturn_hops_in_path,10.72,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,1.75,nonreturn_hops_in_path,11.17,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,2.22,nonreturn_hops_in_path,12.23,,,곡선 꼭짓점
+S13,a,500 K 주황 (아래 곡선),TP_time_ns,2.81,nonreturn_hops_in_path,12.15,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,1.13,nonreturn_hops_in_path,5.96,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,1.42,nonreturn_hops_in_path,5.87,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,1.8,nonreturn_hops_in_path,6.35,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,2.27,nonreturn_hops_in_path,6.22,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,2.87,nonreturn_hops_in_path,6.83,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,3.63,nonreturn_hops_in_path,6.88,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,4.59,nonreturn_hops_in_path,7.04,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,5.79,nonreturn_hops_in_path,7.44,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,7.32,nonreturn_hops_in_path,7.68,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,9.25,nonreturn_hops_in_path,8.56,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,11.7,nonreturn_hops_in_path,8.85,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,14.8,nonreturn_hops_in_path,9.76,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,18.7,nonreturn_hops_in_path,10.63,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,23.6,nonreturn_hops_in_path,12.17,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,29.8,nonreturn_hops_in_path,13.82,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,37.6,nonreturn_hops_in_path,15.41,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,47.6,nonreturn_hops_in_path,17.53,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,60.1,nonreturn_hops_in_path,19.23,,,곡선 꼭짓점
+S13,c,313 K 빨강 (위 곡선),TP_time_ns,75.9,nonreturn_hops_in_path,22.97,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,1.13,nonreturn_hops_in_path,5.75,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,1.42,nonreturn_hops_in_path,5.8,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,1.8,nonreturn_hops_in_path,6.12,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,2.27,nonreturn_hops_in_path,6.02,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,2.87,nonreturn_hops_in_path,6.49,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,3.63,nonreturn_hops_in_path,6.46,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,4.59,nonreturn_hops_in_path,6.58,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,5.79,nonreturn_hops_in_path,6.78,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,7.32,nonreturn_hops_in_path,6.88,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,9.25,nonreturn_hops_in_path,7.12,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,11.7,nonreturn_hops_in_path,7.27,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,14.8,nonreturn_hops_in_path,7.56,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,18.7,nonreturn_hops_in_path,7.83,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,23.6,nonreturn_hops_in_path,8.02,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,29.8,nonreturn_hops_in_path,8.77,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,37.6,nonreturn_hops_in_path,8.91,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,47.6,nonreturn_hops_in_path,9.68,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,60.1,nonreturn_hops_in_path,9.66,,,곡선 꼭짓점
+S13,c,313 K 주황 (아래 곡선),TP_time_ns,75.9,nonreturn_hops_in_path,10.23,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0247,loop_time_frac,0.003,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0313,loop_time_frac,0.004,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0396,loop_time_frac,0.003,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0502,loop_time_frac,0.003,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0636,loop_time_frac,0.007,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.0806,loop_time_frac,0.011,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.102,loop_time_frac,0.021,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.129,loop_time_frac,0.025,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.164,loop_time_frac,0.035,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.208,loop_time_frac,0.056,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.263,loop_time_frac,0.084,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.334,loop_time_frac,0.119,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.423,loop_time_frac,0.171,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.536,loop_time_frac,0.228,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.679,loop_time_frac,0.291,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,0.86,loop_time_frac,0.366,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,1.09,loop_time_frac,0.428,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,1.38,loop_time_frac,0.493,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,1.75,loop_time_frac,0.575,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,2.22,loop_time_frac,0.626,,,곡선 꼭짓점
+S13,b,500 K,TP_time_ns,2.81,loop_time_frac,0.647,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,1.13,loop_time_frac,0.022,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,1.42,loop_time_frac,0.01,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,1.8,loop_time_frac,0.027,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,2.27,loop_time_frac,0.01,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,2.87,loop_time_frac,0.039,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,3.63,loop_time_frac,0.044,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,4.59,loop_time_frac,0.044,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,5.79,loop_time_frac,0.065,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,7.32,loop_time_frac,0.077,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,9.25,loop_time_frac,0.13,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,11.7,loop_time_frac,0.134,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,14.8,loop_time_frac,0.187,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,18.7,loop_time_frac,0.225,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,23.6,loop_time_frac,0.293,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,29.8,loop_time_frac,0.319,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,37.6,loop_time_frac,0.385,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,47.6,loop_time_frac,0.384,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,60.1,loop_time_frac,0.46,,,곡선 꼭짓점
+S13,d,313 K,TP_time_ns,75.9,loop_time_frac,0.497,,,곡선 꼭짓점
+S2,a,SCAN+rVV10,봉우리 창_meV,28-38,E_peak_meV,33.2,,,창 안에서 가장 높은 꼭짓점
+S2,a,SCAN+rVV10,봉우리 창_meV,45-58,E_peak_meV,52.8,,,창 안에서 가장 높은 꼭짓점
+S2,a,SCAN+rVV10,봉우리 창_meV,62-76,E_peak_meV,70.3,,,창 안에서 가장 높은 꼭짓점
+S2,a,optB88,봉우리 창_meV,28-38,E_peak_meV,30.9,,,창 안에서 가장 높은 꼭짓점
+S2,a,optB88,봉우리 창_meV,45-58,E_peak_meV,48.5,,,창 안에서 가장 높은 꼭짓점
+S2,a,optB88,봉우리 창_meV,62-76,E_peak_meV,65.2,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBEsol,봉우리 창_meV,28-38,E_peak_meV,30.8,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBEsol,봉우리 창_meV,45-58,E_peak_meV,50.3,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBEsol,봉우리 창_meV,62-76,E_peak_meV,67.8,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE0,봉우리 창_meV,28-38,E_peak_meV,33.4,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE0,봉우리 창_meV,45-58,E_peak_meV,53.6,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE0,봉우리 창_meV,62-76,E_peak_meV,71.6,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE,봉우리 창_meV,28-38,E_peak_meV,31.4,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE,봉우리 창_meV,45-58,E_peak_meV,49.8,,,창 안에서 가장 높은 꼭짓점
+S2,a,PBE,봉우리 창_meV,62-76,E_peak_meV,66.8,,,창 안에서 가장 높은 꼭짓점
+S2,c,SCAN+rVV10 lmax2,봉우리 창_meV,28-38,E_peak_meV,33.6,,,창 안에서 가장 높은 꼭짓점
+S2,c,SCAN+rVV10 lmax2,봉우리 창_meV,45-58,E_peak_meV,52.9,,,창 안에서 가장 높은 꼭짓점
+S2,c,SCAN+rVV10 lmax2,봉우리 창_meV,62-76,E_peak_meV,69.5,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE0 lmax2,봉우리 창_meV,28-38,E_peak_meV,33.7,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE0 lmax2,봉우리 창_meV,45-58,E_peak_meV,53.6,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE0 lmax2,봉우리 창_meV,62-76,E_peak_meV,71.3,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE lmax2,봉우리 창_meV,28-38,E_peak_meV,32.2,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE lmax2,봉우리 창_meV,45-58,E_peak_meV,49.8,,,창 안에서 가장 높은 꼭짓점
+S2,c,PBE lmax2,봉우리 창_meV,62-76,E_peak_meV,66.2,,,창 안에서 가장 높은 꼭짓점
+S2,a,라만 선 1,선,1,E_meV,24.7,,,세로 점선 자리
+S2,a,라만 선 2,선,2,E_meV,33.7,,,세로 점선 자리
+S2,a,라만 선 3,선,3,E_meV,52.7,,,세로 점선 자리
+S2,a,라만 선 4,선,4,E_meV,70.7,,,세로 점선 자리
+S2,a,라만 선 5,선,5,E_meV,74.4,,,세로 점선 자리
