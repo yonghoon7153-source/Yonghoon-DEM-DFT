@@ -44,6 +44,27 @@
 
 어림: 20 × 20 µm · 남길 두께 10 µm + 겹침 12 µm → 조각 하나 17 GB · 13 시간 · 두께 115 µm 면 12 조각.  카드 넷이면 이틀 안.  조각끼리 따로 돌므로 카드가 많을수록 빠르다 (1저자 *"gpu는 많으니까 걱정마"*).
 
+### 4-1. 시작 배치를 DEM 이 만드는 것이 맞나 — 논문 서랍으로 확인 (12-29 01:18 · 1저자 *"루즈 파우더까지는 DM으로 하는 게 맞는지 전체적으로 한번 확인하고 DB 확인하고 와 봐"* · 받아쓰기 'DM' = DEM)
+
+논문 가지 판 `b8d947f0d` · 읽은 장 `dem-mpm` · 카드 전체에서 낱말로 찾음 (초기 충전 · 초기 배치 · initial packing).
+
+**맞다.  변형되는 알갱이를 누른 계산은 거의 모두 시작 배치만 DEM 으로 (또는 단단한 공으로) 만들고, 누르는 일은 변형 모델이 한다.**
+
+| 논문 | 시작 배치 | 그다음 |
+|---|---|---|
+| `demirtas2021_mpfem_hollow_sphere_die_compaction` (L246 · L262) | DEM 으로 중력에 떨어뜨려 채움 → 좌표를 옮김 · *"압밀은 DEM 이 전혀 하지 않는다"* | 알갱이마다 유한요소 |
+| `li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading` (L33) | DEM (그냥 채움 · 흔들어 채움) · 상대밀도 약 0.48 | 누르기 · 유지 · 놓기 |
+| `huang2017_mpfem_2d_binary_al_sic_hard_soft_compaction` (L31) | DEM 무작위 배치 (2D) | 누르기 |
+| `audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface` (L285) | DEM (YADE) 무작위 배치 | 누르기 |
+| `cardenasbarrantes2021_soft_pentagons_compaction_micromechanics_nscd` (L137) | 단단한 알갱이를 무작위로 놓고 **작은 힘으로 서로 닿을 때까지** | 그때부터 변형을 켬 |
+| `harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem` (L114) | 상자 안에서 공을 키워 정한 압력에 멈춤 · 0.48 | 누르기 |
+
+**우리의 지금** — 정한 것: DEM 은 초기 충전만 (11-09 피드백) · 메모 v3.1 의 단계 4 는 "DEM 붓기 또는 코드 안 무작위 충전" 둘 다 허용.  돌린 것: **모두 코드 안 배치다** — 복합 = 겹치지 않게 무작위 (기공 67 %) · 순수 전해질 = 규칙적으로 놓고 흔듦.  DEM 좌표를 쓴 것은 10월의 첫 모델뿐이고 그것은 다 누른 뒤의 좌표였다.
+
+**시작 배치가 답을 바꾸나 — 문헌끼리 갈림** — 3D 는 약 100 MPa 위에서 곡선이 모인다 (`li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading` L33) ↔ 2D 는 상대밀도 0.95 아래에서 시작 밀도에 따라 다르고 그 위에서 모인다 (`huang2017_mpfem_2d_binary_al_sic_hard_soft_compaction` L172).  우리는 0.80–0.88 이라 둘째 논문대로면 아직 영향이 남는다.  우리가 잰 적은 없다.
+
+**권하는 꼴 (본 세션 · 1저자 확인 전)** — DEM 으로 붓고 **서로 막 닿을 때까지만** (압력 0 근처 · 겹침 없음) → 좌표와 크기만 옮김 → 30 MPa 든 300 MPa 든 누르기 · 유지 · 놓기는 모두 MPM.  DEM 으로 더 눌러 오지 않는다 (겹침이 생기고, 접촉을 하나씩 따로 보는 한계가 상대밀도 0.7 부근에서 온다).  **할 일**: 단계 ⑤ 를 등록하기 전에 작은 침대에서 DEM 배치 ↔ 무작위 배치의 300 MPa 기공 차이를 한 번 잰다.
+
 ## 5. 걸리는 곳 — 스스로 반박한 것
 
 1. **이음매.**  따로 누른 두 조각의 경계는 꼭 맞지 않는다 → 겹쳐 자르고 가운데만 쓰면 줄어들 것이다 [짐작].  시험 (나).
