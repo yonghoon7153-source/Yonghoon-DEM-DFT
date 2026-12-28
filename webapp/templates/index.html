@@ -181,8 +181,7 @@
 {% for a in sei_axes.axes %}
   <div class="card find-card" style="border-left:3px solid {{ '#15803d' if a.done else '#b45309' }}">
     <div class="fc-t">{{ a.n }}
-      <span class="badge" style="color:{{ 'var(--green)' if a.done else 'var(--amber)' }};
-        background:{{ '#dcfce7' if a.done else '#fef3c7' }}">{{ a.state }}</span></div>
+      <span class="badge {{ 'ok' if a.done else 'warn' }}">{{ a.state }}</span></div>
     <div class="fc-v" style="font-size:.86rem">{{ a.detail }}</div>
     <div class="fc-n">{{ a.why|mdlite }}</div>
   </div>
@@ -316,7 +315,7 @@
   {% for c in CATS %}
     {% set na = NA.get(cid ~ '|' ~ c.id) %}
     {% if cov[cid][c.id] %}<td><span class="cell done" title="{{ (comp.label)|plain }} · {{ (c.label)|plain }} 데이터 있음">✓</span></td>
-    {% elif na %}<td><span class="cell todo" style="opacity:.45" title="{{ (comp.label)|plain }} · {{ (c.label)|plain }} — N/A: {{ (na)|plain }}">—</span></td>
+    {% elif na %}<td><span class="cell todo" title="{{ (comp.label)|plain }} · {{ (c.label)|plain }} — N/A: {{ (na)|plain }}">—</span></td>
     {% else %}<td><span class="cell todo" title="{{ (comp.label)|plain }} · {{ (c.label)|plain }} 미계산 (TODO)">·</span></td>{% endif %}
   {% endfor %}
 </tr>
@@ -349,7 +348,7 @@
       {% else %}{% set nt.todo = nt.todo + 1 %}{% endif %}
     {% endfor %}
     {% if nt.todo %}<span class="cov-chip todo">+{{ nt.todo }} TODO</span>{% endif %}
-    {% if nt.na %}<span class="cov-chip" style="opacity:.6" title="성립하지 않거나 규율상 하지 않는 축">+{{ nt.na }} N/A</span>{% endif %}
+    {% if nt.na %}<span class="cov-chip" style="opacity:.8" title="성립하지 않거나 규율상 하지 않는 축">+{{ nt.na }} N/A</span>{% endif %}
   </div>
 </a>
 {% endfor %}

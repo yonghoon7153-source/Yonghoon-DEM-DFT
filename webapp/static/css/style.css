@@ -271,7 +271,7 @@ textarea:focus-visible,[tabindex]:focus-visible,.tabs button:focus-visible{
 .tabs button .tb-ok,.tabs button .tb-diag,.tabs button .tb-sup{
   font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:20px;margin-left:5px;vertical-align:middle}
 .tabs button .tb-ok{background:color-mix(in srgb,var(--green) 16%,var(--card));color:var(--green)}
-.tabs button .tb-diag{background:color-mix(in srgb,var(--amber) 18%,var(--card));color:var(--amber)}
+.tabs button .tb-diag{background:color-mix(in srgb,var(--amber) 18%,var(--card));color:color-mix(in srgb,var(--amber) 78%,var(--text))}
 .tabs button .tb-sup{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
 
 /* tables */
@@ -319,7 +319,7 @@ textarea:focus-visible,[tabindex]:focus-visible,.tabs button:focus-visible{
   padding:18px 20px;box-shadow:var(--shadow)}
 .flow-box.dark{background:var(--brand-fill);color:var(--on-brand);border-color:var(--navy)}
 .flow-box .fb-t{font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.03em}
-.flow-box.dark .fb-t{color:#9db4ff}
+.flow-box.dark .fb-t{color:#c3d1ff}
 .flow-box .fb-b{font-size:.8rem;color:var(--dim);margin-top:8px}
 .flow-box.dark .fb-b{color:#c9d4ff}
 .flow-arrow{display:flex;align-items:center;color:var(--muted);font-size:1.4rem;padding:0 8px}
@@ -500,7 +500,7 @@ tr.row-hi{background:var(--accent-soft) !important;outline:2px solid var(--accen
 .insight-card .ic-tag{font-weight:700;color:var(--violet);margin-bottom:5px;font-size:.9rem}
 
 .cascade-banner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--card))}
-.cascade-banner .cb-tag{font-weight:800;color:var(--teal);font-size:.82rem;white-space:nowrap}
+.cascade-banner .cb-tag{font-weight:800;color:color-mix(in srgb,var(--teal) 78%,var(--text));font-size:.82rem;white-space:nowrap}
 .cascade-banner .cb-body{flex:1;min-width:240px;font-size:.9rem}
 .cascade-banner .cb-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .cascade-banner .cb-s{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:3px 9px;font-size:.78rem;font-weight:600;color:var(--navy)}
@@ -659,7 +659,7 @@ kbd{font-family:var(--mono);font-size:.72em;background:var(--bg);border:1px soli
 @media(min-width:1100px){.briefing{grid-template-columns:1fr 1fr}.briefing .combo-card,.briefing>.brief-hint{grid-column:1/-1}}
 .brief-hint{grid-column:1/-1;background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);
   padding:34px;text-align:center;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:12px}
-.brief-hint .bh-ico{font-size:2.6rem;opacity:.4}
+.brief-hint .bh-ico{font-size:2.6rem;opacity:.75}
 .brief-hint b{color:var(--text)}
 
 .combo-card{border-left:4px solid var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--card))}
@@ -844,7 +844,7 @@ span.mo-badge.mo-click{border-bottom:none}
 /* ── litdb digest 링크 칩 ── */
 .lit-chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:600;
   padding:1px 8px;border-radius:11px;white-space:nowrap;text-decoration:none;
-  background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
+  background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 78%,var(--text));border:1px solid transparent}
 a.lit-chip{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 a.lit-chip:hover{border-color:var(--accent)}
 .lit-chip.off{background:var(--todo-bg);color:var(--todo-fg)}
@@ -1242,6 +1242,7 @@ tr.row-dim{opacity:.62}
 .achip i{font-style:normal;font-weight:600;color:var(--muted);font-size:.92em}
 /* BVSE 는 계 간 **순위 인용 금지** 자료라 눈에 띄게 표시해 둔다 (파일 자체 규율) */
 .achip-warn{color:#854d0e;background:#fef9c3;border-color:#fde68a}
+.achip-warn i{color:inherit}
 
 /* ── 여백 메모 (docnote.js) — Word 식. 본문 옆에 카드가 붙는다 ────────────
    ⚠ 카드는 gut 안에서 absolute 다. gut 과 본문이 **같은 스크롤 상자** 안에 있어야

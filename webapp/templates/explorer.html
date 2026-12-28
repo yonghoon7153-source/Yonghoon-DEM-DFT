@@ -258,7 +258,7 @@ expApply();  // 기본: '값 있는 조성만' 켜진 상태로 진입 (빈 행 
         <td style="font-size:.78rem">{% for s in nc.systems %}<span class="badge b-fam">{{ s }}</span> {% endfor %}
           {% if nc.group %}<div class="muted mono" style="font-size:.64rem">{{ nc.group }}</div>{% endif %}</td>
         <td style="font-size:.78rem;white-space:nowrap">
-          {% if nc.gate %}<span class="badge" style="color:#6b7280;background:#f3f4f6">◻ {{ nc.gate_outcome or 'unknown' }}</span>
+          {% if nc.gate %}<span class="badge" style="color:#4b5563;background:#f3f4f6">◻ {{ nc.gate_outcome or 'unknown' }}</span>
             <div class="muted mono" style="font-size:.64rem">{{ nc.gate }}</div>{% else %}<span class="muted">—</span>{% endif %}</td>
         <td style="font-size:.78rem;line-height:1.6;max-width:34em">{{ nc.why|bold }}</td>
         <td style="font-size:.78rem;line-height:1.6;max-width:26em">

@@ -4739,9 +4739,15 @@ def _light_boxes_without_ink(html):
         return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
     out = []
     for m in _re.finditer(r'style="([^"]*)"', html):
+        ink = _re.search(r"(?<![-\w])color:\s*#", m.group(1))
         b = _re.search(r"background(?:-color)?:\s*(#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3}))(?![0-9a-fA-F])", m.group(1))
-        if b and lum(b.group(1)) > .6 and not _re.search(r"(?<![-\w])color:\s*#", m.group(1)):
+        if b and lum(b.group(1)) > .6 and not ink:
             out.append((b.group(0).split(":")[0], b.group(1).lower()))
+        # 바탕색을 식 안에서 고르는 곳: background:{{ '#dcfce7' if a.done else '#fef3c7' }} (첫 화면의 '완료' 표지가 이 꼴이라 놓쳤다)
+        e = _re.search(r"(background(?:-color)?):\s*\{\{([^}]*)\}\}", m.group(1))
+        for h in _re.findall(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])", e.group(2)) if e and not ink else ():
+            if lum(h) > .6:
+                out.append((e.group(1), h.lower()))
     return out
 
 
@@ -4776,6 +4782,8 @@ def test_light_boxes_stay_readable_in_dark_mode():
     seen = _light_boxes_without_ink('<p style="background:#d9f99d">a</p><p style="background:#d9f99d;color:#1a2230">b</p>'
                                     '<p style="background:#be123c">c</p>')
     assert seen == [("background", "#d9f99d")] and not ok(*seen[0]), seen
+    seen = _light_boxes_without_ink("""<b style="color:{{ 'var(--green)' }};background:{{ '#dcfce7' if x else '#6b7280' }}">d</b>""")
+    assert seen == [("background", "#dcfce7")] and not ok(*seen[0]), seen
 
 
 def _copied_rules_with_vars(css, pattern):

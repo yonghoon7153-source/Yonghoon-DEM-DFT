@@ -981,7 +981,7 @@ function v3dLegend(atoms){
 
 function _dlNote(name,msg){
   var v=document.getElementById('viewer');
-  if(v)v.innerHTML='<div class="muted" style="padding:28px;line-height:1.7">'+msg+
+  if(v)v.innerHTML='<div style="padding:28px;line-height:1.7;color:#4b5563">'+msg+
     '<br><a class="btn sm" style="margin-top:10px" href="/api/structure/'+encodeURIComponent(name)+'" download>⬇ '+_cesc(name)+' 다운로드</a></div>';
 }
 function loadStruct(name,fmt,btn){
