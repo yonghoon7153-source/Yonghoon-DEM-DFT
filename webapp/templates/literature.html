@@ -82,7 +82,7 @@
      ⚠ 원장이 아니라 **산문 스캔**이다 — 아래 주의문에 그대로 적어 둔다. #}
   <button class="tp-chip" data-tp="__ban" onclick="setTP(this)"
           title="digest 본문에 인용 제한 문구가 있는 논문만 (원장 판정이 아니라 문자열 스캔)"
-          style="border:1px solid #be123c55;background:#be123c14;color:var(--red);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="border:1px solid #be123c55;background:#be123c08;color:var(--red);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     ⛔ 인용제한<span class="muted" style="margin-left:4px">{{ counts.ban }}</span>
   </button>
   {% if counts.skeleton %}
@@ -137,8 +137,8 @@
       <td style="padding:4px 6px;white-space:nowrap">{{ tmeta[r.topic].label if r.topic in tmeta else r.topic }}</td>
       <td class="mono" style="padding:4px 6px;white-space:nowrap">{{ r.scenario|join(',') or '—' }} · {{ r.hyp|join(',') or '—' }} · {{ r.claim|join(',') or '—' }}</td>
       <td style="padding:4px 6px;white-space:nowrap">
-        {% if r.doi %}<a href="https://doi.org/{{ r.doi }}" target="_blank" rel="noopener">doi</a>{% endif %}
-        {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">주소</a>{% endif %}
+        {% if r.doi %}<a class="tap" href="https://doi.org/{{ r.doi }}" target="_blank" rel="noopener">doi</a>{% endif %}
+        {% if r.url %}<a class="tap" href="{{ r.url }}" target="_blank" rel="noopener">주소</a>{% endif %}
       </td>
     </tr>
     {% endfor %}

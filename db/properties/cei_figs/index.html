@@ -9,21 +9,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
   :root{
-    --bg:#fbfaff; --card:#ffffff; --ink:#1f2937; --mut:#6b7280; --line:#e6e2f2;
+    --bg:#fbfaff; --card:#ffffff; --ink:#1f2937; --mut:#6b7280; --mut-soft:#4b5563; --line:#e6e2f2;
     --nd:#6d28d9; --nd-soft:#ede9fe; --ox:#be123c; --ox-soft:#ffe4e6;
-    --warn:#92400e; --warn-soft:#fef9c3; --ok:#0d9488;
+    --warn:#92400e; --warn-soft:#fef9c3; --ok:#0f766e; --su:#c05621; --co:#0369a1;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#141220; --card:#1c1930; --ink:#ece9f5; --mut:#a09ab8; --line:#302a48;
+      --bg:#141220; --card:#1c1930; --ink:#ece9f5; --mut:#a09ab8; --mut-soft:#b8b2cc; --line:#302a48;
       --nd:#a78bfa; --nd-soft:#2a2145; --ox:#fb7185; --ox-soft:#3a1b25;
-      --warn:#fcd34d; --warn-soft:#3a3113; --ok:#2dd4bf;
+      --warn:#fcd34d; --warn-soft:#3a3113; --ok:#2dd4bf; --su:#fb923c; --co:#38bdf8;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#141220; --card:#1c1930; --ink:#ece9f5; --mut:#a09ab8; --line:#302a48;
+    --bg:#141220; --card:#1c1930; --ink:#ece9f5; --mut:#a09ab8; --mut-soft:#b8b2cc; --line:#302a48;
     --nd:#a78bfa; --nd-soft:#2a2145; --ox:#fb7185; --ox-soft:#3a1b25;
-    --warn:#fcd34d; --warn-soft:#3a3113; --ok:#2dd4bf;
+    --warn:#fcd34d; --warn-soft:#3a3113; --ok:#2dd4bf; --su:#fb923c; --co:#38bdf8;
   }
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :where(a){color:var(--nd)} }
   :root[data-theme="dark"] :where(a){color:var(--nd)}
@@ -46,6 +46,7 @@
   code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.84em}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
         padding:16px 18px;margin:16px 0}
+  .answer,.warn,[style*="background:var(--nd-soft)"]{--mut:var(--mut-soft)}
   .answer{border-left:4px solid var(--nd);background:var(--nd-soft)}
   .warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
   figure{margin:20px 0;background:var(--card);border:1px solid var(--line);
@@ -152,9 +153,9 @@
        보라 칸이 흰 칸이 되어 "Nd 가 여는 방" 이라는 뜻이 통째로 사라진다. */
   @media print{
     :root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
-      --bg:#ffffff; --card:#ffffff; --ink:#1f2937; --mut:#4b5563; --line:#d4d0e0;
+      --bg:#ffffff; --card:#ffffff; --ink:#1f2937; --mut:#4b5563; --mut-soft:#4b5563; --line:#d4d0e0;
       --nd:#6d28d9; --nd-soft:#ede9fe; --ox:#be123c; --ox-soft:#ffe4e6;
-      --warn:#92400e; --warn-soft:#fef9c3; --ok:#0d9488;
+      --warn:#92400e; --warn-soft:#fef9c3; --ok:#0f766e; --su:#c05621; --co:#0369a1;
     }
     @page{ margin:14mm; }
     *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -326,11 +327,11 @@ VBM 이 S 지배인 데다, 우리 계산은 <b>frozen-4f</b>(<span class="mono"
 <h3 style="margin:18px 0 6px">그런데 Nd 는 왜 onset 을 <b>내리나</b> — 황이 갈 곳이 바뀐다</h3>
 <p class="plain" style="margin:0 0 8px">“황이 한계를 잡는다” 는 그대로다. 바뀌는 것은 <b>황이 어디로 가느냐</b>다.
 산화 onset 의 반응식을 나란히 놓으면 보인다.</p>
-<div class="rx">무도핑        Li₅.₄PS₄.₄Cl₁.₆ → Li₃PS₄ + 0.1 <span style="color:#c05621;font-weight:600">LiS₄</span> + 1.6 LiCl + 0.7 Li          (2.14 V)
-1저자 조성    Li₅.₄₄Nd₀.₀₂P₀.₉₈S₄.₃₇Cl₁.₆O₀.₀₃ → 0.002 <span style="color:#6d28d9;font-weight:600">Nd₁₀S₁₉</span> + 0.9725 Li₃PS₄ + 0.442 Li₂S + 0.0075 Li₃PO₄ + 1.6 LiCl + 0.016 Li   (1.92 V)
-(x = 0.20)    Li₄₈Nd₂P₁₀S₄₁Cl₁₆O₃ → 0.2 <span style="color:#6d28d9;font-weight:600">Nd₁₀S₁₉</span> + 9.25 Li₃PS₄ + 0.2 Li₂S + 0.75 Li₃PO₄ + 16 LiCl + 1.6 Li   (1.92 V · P 10 개당)
+<div class="rx">무도핑        Li₅.₄PS₄.₄Cl₁.₆ → Li₃PS₄ + 0.1 <span style="color:var(--su);font-weight:600">LiS₄</span> + 1.6 LiCl + 0.7 Li          (2.14 V)
+1저자 조성    Li₅.₄₄Nd₀.₀₂P₀.₉₈S₄.₃₇Cl₁.₆O₀.₀₃ → 0.002 <span style="color:var(--nd);font-weight:600">Nd₁₀S₁₉</span> + 0.9725 Li₃PS₄ + 0.442 Li₂S + 0.0075 Li₃PO₄ + 1.6 LiCl + 0.016 Li   (1.92 V)
+(x = 0.20)    Li₄₈Nd₂P₁₀S₄₁Cl₁₆O₃ → 0.2 <span style="color:var(--nd);font-weight:600">Nd₁₀S₁₉</span> + 9.25 Li₃PS₄ + 0.2 Li₂S + 0.75 Li₃PO₄ + 16 LiCl + 1.6 Li   (1.92 V · P 10 개당)
 
-환원 쪽은 안 움직인다 — 일곱 조성 모두 1.717 V 에서 시작한다 (Nd 계는 중성 조합에 <span style="color:#6d28d9;font-weight:600">Nd₂S₃</span> 가 끼지만 전압은 같다)</div>
+환원 쪽은 안 움직인다 — 일곱 조성 모두 1.717 V 에서 시작한다 (Nd 계는 중성 조합에 <span style="color:var(--nd);font-weight:600">Nd₂S₃</span> 가 끼지만 전압은 같다)</div>
 <p style="margin:10px 0 0">무도핑은 황이 <b>리튬 폴리설파이드(LiS₄)</b> 로 가는데, Nd 계는
 <b>네오디뮴 폴리설파이드(Nd₁₀S₁₉)</b> 로 간다. <b>Nd–S 상이 hull 에 낮게 깔려 있어 새 분해 채널이 열리고</b>,
 그래서 황이 <b>더 낮은 전압에서 먼저 나간다</b>. 환원 쪽은 그렇지 않다 — Nd₂S₃ 가 산물에 끼기는 하지만
@@ -704,13 +705,13 @@ Nd 계에서 P 의 일부가 Nd 인산염으로 가므로 <b>(a) 의 점은 "Nd 
 
 <p>4.5 V · LiCoO₂ 에서 반응식을 나란히 놓으면 차이가 한눈에 보인다.</p>
 
-<div class="rx">LPSCl          Li₆PS₅Cl → 6 Li + SCl + 0.5 <span style="color:#c05621;font-weight:600">P₂S₇</span> + 0.5 S        (자기분해 — 양극이 반응식에 없다)
+<div class="rx">LPSCl          Li₆PS₅Cl → 6 Li + SCl + 0.5 <span style="color:var(--su);font-weight:600">P₂S₇</span> + 0.5 S        (자기분해 — 양극이 반응식에 없다)
 LPSCl<sub>1.6</sub>       0.4211 Li₅.₄PS₄.₄Cl₁.₆ + 0.5789 LiCoO₂
-               → 2.853 Li + 0.1053 <span style="color:#0284c7;font-weight:600">CoP₄O₁₁</span> + 0.6737 SCl + 0.4737 CoS₂ + 0.2316 S
+               → 2.853 Li + 0.1053 <span style="color:var(--co);font-weight:600">CoP₄O₁₁</span> + 0.6737 SCl + 0.4737 CoS₂ + 0.2316 S
 1저자 조성     0.4283 Li₅.₄₄Nd₀.₀₂P₀.₉₈S₄.₃₇Cl₁.₆O₀.₀₃ + 0.5717 LiCoO₂
-(x = 0.02)     → 2.901 Li + 0.09422 <span style="color:#0284c7;font-weight:600">CoP₄O₁₁</span> + 0.008565 <span style="color:#6d28d9;font-weight:600">NdP₅O₁₄</span> + 0.6852 SCl + 0.4775 CoS₂ + 0.2313 S
+(x = 0.02)     → 2.901 Li + 0.09422 <span style="color:var(--co);font-weight:600">CoP₄O₁₁</span> + 0.008565 <span style="color:var(--nd);font-weight:600">NdP₅O₁₄</span> + 0.6852 SCl + 0.4775 CoS₂ + 0.2313 S
 (x = 0.20)     0.4444 Li₄.₈Nd₀.₂PS₄.₁Cl₁.₆O₀.₃ + 0.5556 LiCoO₂
-               → 2.689 Li + 0.08889 <span style="color:#6d28d9;font-weight:600">NdP₅O₁₄</span> + 0.7111 SCl + 0.5556 CoS₂</div>
+               → 2.689 Li + 0.08889 <span style="color:var(--nd);font-weight:600">NdP₅O₁₄</span> + 0.7111 SCl + 0.5556 CoS₂</div>
 <p style="margin:0 0 12px;font-size:.88rem"><b>P 로 세면</b> — 무도핑은 P 의 <b>100 %</b> 가 CoP₄O₁₁ 이고,
 1저자 조성은 <b>10 %</b> 가 NdP₅O₁₄ · <b>90 %</b> 가 CoP₄O₁₁ 이다. x = 0.20 에서만 CoP₄O₁₁ 이 사라진다.
 <span style="color:var(--mut);font-size:.92em">(⛔ 2026-09-28 정정 — LPSCl<sub>1.6</sub> 줄은 전에 자기분해 식
@@ -1280,11 +1281,11 @@ Ceder 그룹이 코팅 후보 10 만 종을 훑어 <b>산화한계가 Li 원자�
 (Nd 가 오는 곳도 같은 음이온끼리 바뀐다 — Nd₂O₃ · Nd₂S₃ · NdCl₃ · 위 표 ① ⑦ ⑧):</p>
 
 <div class="rx">Li₂O 로   Li3PO4 + 0.5 Nd2O3 -> NdPO4 + 1.5 Li2O
-          ΔE = +1.5035 eV/P   <span style="color:#6b7280">(Nd 진다)</span>
+          ΔE = +1.5035 eV/P   <span style="color:var(--mut)">(Nd 진다)</span>
 Li₂S 로   0.5 Nd2S3 + Li3PO4 -> NdPO4 + 1.5 Li2S
-          ΔE = +0.4627 eV/P   <span style="color:#6b7280">(Nd 진다)</span>
+          ΔE = +0.4627 eV/P   <span style="color:var(--mut)">(Nd 진다)</span>
 LiCl 로   NdCl3 + Li3PO4 -> NdPO4 + 3 LiCl
-          ΔE = -0.5029 eV/P   <span style="color:#6d28d9;font-weight:600">(Nd 이긴다)</span></div>
+          ΔE = -0.5029 eV/P   <span style="color:var(--nd);font-weight:600">(Nd 이긴다)</span></div>
 
 <p>2.01 eV/P 차이가 통째로 Li₂O 대 LiCl 이다. 황화물 전해질이라 흔한 행선지인 <b>Li₂S 로 가도 +0.46 으로 진다</b> —
 이 반응들 안에서 Nd 가 이기는 것은 <b>밀려난 Li 를 Cl 이 받아 줄 때</b>뿐이다.
@@ -1673,15 +1674,15 @@ Ga(−0.0757)는 <b>0.6591 로 구분된다.</b> 이어 붙이면 구분되는 �
 <thead><tr><th>상</th><th>우리 공간군</th><th>MP 참조 [eV]</th><th>우리 fixed-occ [eV]</th><th>차</th><th></th></tr></thead>
 <tbody>
 <tr><td>NdPS4</td><td class='mono'>I4_1/acd</td><td class='mono'>2.252</td><td class='mono'>2.264</td><td class='mono'>+0.012 (+0.5%)</td><td></td></tr>
-<tr><td>Nd2O3</td><td class='mono'>Ia-3</td><td class='mono'>3.708</td><td class='mono'>3.827</td><td class='mono'>+0.119 (+3.2%)</td><td><span style='color:#be123c;font-weight:700'>⛔ 옛 −6.460 정정</span> <span style='color:#6b7280;font-size:.86em'>— 2026-08-07 tot_magnetization 미동기화로 VBM&gt;CBM 이던 사고값. 지우지 않고 여기 남긴다</span></td></tr>
-<tr><td>Nd3PO7</td><td class='mono'>Cm</td><td class='mono'>4.284</td><td class='mono'>4.352</td><td class='mono'>+0.068 (+1.6%)</td><td><span style='color:#6b7280;font-size:.86em'>↔ NdCl₃ 와 근접쌍 (MP 간격 0.016 eV)</span></td></tr>
-<tr><td>NdCl3</td><td class='mono'>P6_3/m</td><td class='mono'>4.300</td><td class='mono'>4.337</td><td class='mono'>+0.037 (+0.9%)</td><td><span style='color:#6b7280;font-size:.86em'>↔ Nd₃PO₇ 와 근접쌍 — 순서 주장 안 함</span></td></tr>
-<tr><td>P2O5</td><td class='mono'>Fdd2</td><td class='mono'>5.202</td><td class='mono'>5.186</td><td class='mono'>-0.016 (-0.3%)</td><td><span class="mono" style="color:#92400e">⚠ 바닥상 아님</span></td></tr>
-<tr><td>Nd2(SO4)3</td><td class='mono'>C2/c</td><td class='mono'>5.433</td><td class='mono'>5.548</td><td class='mono'>+0.115 (+2.1%)</td><td><span style='color:#6b7280;font-size:.86em'>↔ Nd(PO₃)₃ 와 근접쌍 (MP 간격 0.054 eV)</span></td></tr>
-<tr><td>Nd(PO3)3</td><td class='mono'>C222_1</td><td class='mono'>5.487</td><td class='mono'>5.497</td><td class='mono'>+0.010 (+0.2%)</td><td><span style='color:#6b7280;font-size:.86em'>↔ Nd₂(SO₄)₃ 와 근접쌍 — 순서 주장 안 함</span></td></tr>
+<tr><td>Nd2O3</td><td class='mono'>Ia-3</td><td class='mono'>3.708</td><td class='mono'>3.827</td><td class='mono'>+0.119 (+3.2%)</td><td><span style='color:var(--ox);font-weight:700'>⛔ 옛 −6.460 정정</span> <span style='color:var(--mut);font-size:.86em'>— 2026-08-07 tot_magnetization 미동기화로 VBM&gt;CBM 이던 사고값. 지우지 않고 여기 남긴다</span></td></tr>
+<tr><td>Nd3PO7</td><td class='mono'>Cm</td><td class='mono'>4.284</td><td class='mono'>4.352</td><td class='mono'>+0.068 (+1.6%)</td><td><span style='color:var(--mut);font-size:.86em'>↔ NdCl₃ 와 근접쌍 (MP 간격 0.016 eV)</span></td></tr>
+<tr><td>NdCl3</td><td class='mono'>P6_3/m</td><td class='mono'>4.300</td><td class='mono'>4.337</td><td class='mono'>+0.037 (+0.9%)</td><td><span style='color:var(--mut);font-size:.86em'>↔ Nd₃PO₇ 와 근접쌍 — 순서 주장 안 함</span></td></tr>
+<tr><td>P2O5</td><td class='mono'>Fdd2</td><td class='mono'>5.202</td><td class='mono'>5.186</td><td class='mono'>-0.016 (-0.3%)</td><td><span class="mono" style="color:var(--warn)">⚠ 바닥상 아님</span></td></tr>
+<tr><td>Nd2(SO4)3</td><td class='mono'>C2/c</td><td class='mono'>5.433</td><td class='mono'>5.548</td><td class='mono'>+0.115 (+2.1%)</td><td><span style='color:var(--mut);font-size:.86em'>↔ Nd(PO₃)₃ 와 근접쌍 (MP 간격 0.054 eV)</span></td></tr>
+<tr><td>Nd(PO3)3</td><td class='mono'>C222_1</td><td class='mono'>5.487</td><td class='mono'>5.497</td><td class='mono'>+0.010 (+0.2%)</td><td><span style='color:var(--mut);font-size:.86em'>↔ Nd₂(SO₄)₃ 와 근접쌍 — 순서 주장 안 함</span></td></tr>
 <tr><td>NdPO4</td><td class='mono'>P2_1/c</td><td class='mono'>5.679</td><td class='mono'>5.799</td><td class='mono'>+0.120 (+2.1%)</td><td></td></tr>
 <tr><td>LiNd(PO3)4</td><td class='mono'>C2/c</td><td class='mono'>5.979</td><td class='mono'>5.993</td><td class='mono'>+0.014 (+0.2%)</td><td></td></tr>
-<tr data-claim="HZ-cei-gap-ndp5o14-unreproduced"><td>NdP5O14</td><td class='mono'>Pmna</td><td class='mono'>6.336</td><td class='mono'><b>5.393</b> <span class="claim-mark">[미재현 · 참조 불일치]</span></td><td class='mono' style='color:#be123c;font-weight:700'>-0.943 (-14.9%)</td><td><span style='color:#be123c;font-weight:700'>⚠ 비교한 MP 값 6.336 은 r2SCAN 구조최적화의 갭 (09-30 확인 — 같은 근사 비교가 아니었다)</span> <span style='color:#6b7280;font-size:.86em'>— 유사 구조로 판정된 다른 엔트리(P2₁/c mp-4736)의 GGA 갭 5.390 대비 +0.003 eV 는 보조 비교(동일 구조·조건 재현 · 원인 분해 아님) · 인용 조건 개정 비준(09-30) · 구조 Pmna 확인(spglib) · nscf fixed-occ, nbnd 332, k 5×5×4(기약 51) · vc-relax 수렴 P −0.35 kbar · 부피 기여(+3.66 %)는 배제하지 않는다. 인용할 때 이 단서를 뗄 수 없다 — 아래 카드</span></td></tr>
+<tr data-claim="HZ-cei-gap-ndp5o14-unreproduced"><td>NdP5O14</td><td class='mono'>Pmna</td><td class='mono'>6.336</td><td class='mono'><b>5.393</b> <span class="claim-mark">[미재현 · 참조 불일치]</span></td><td class='mono' style='color:var(--ox);font-weight:700'>-0.943 (-14.9%)</td><td><span style='color:var(--ox);font-weight:700'>⚠ 비교한 MP 값 6.336 은 r2SCAN 구조최적화의 갭 (09-30 확인 — 같은 근사 비교가 아니었다)</span> <span style='color:var(--mut);font-size:.86em'>— 유사 구조로 판정된 다른 엔트리(P2₁/c mp-4736)의 GGA 갭 5.390 대비 +0.003 eV 는 보조 비교(동일 구조·조건 재현 · 원인 분해 아님) · 인용 조건 개정 비준(09-30) · 구조 Pmna 확인(spglib) · nscf fixed-occ, nbnd 332, k 5×5×4(기약 51) · vc-relax 수렴 P −0.35 kbar · 부피 기여(+3.66 %)는 배제하지 않는다. 인용할 때 이 단서를 뗄 수 없다 — 아래 카드</span></td></tr>
 </tbody></table>
 </div>
 <p style="margin-top:10px"><strong>10/10 완주 (2026-09-21).</strong>
@@ -1894,7 +1895,7 @@ Li<sub>3</sub>PO<sub>4</sub> 는 전해질과 제일 잘 지내지만(&Delta;E&#
 (-0.1470) 도 황산염이다. 유리한 쪽만 싣는 화면은 원장이 아니라 광고다.</p>
 
 <div class="box" style="border-left:3px solid #16a34a">
-<p style="margin:0 0 7px"><b>⭐ 2026-09-18 — 고전압에서는 판정이 <span style="color:#166534">뒤집힌다</span></b></p>
+<p style="margin:0 0 7px"><b>⭐ 2026-09-18 — 고전압에서는 판정이 <span style="color:var(--ok)">뒤집힌다</span></b></p>
 <p style="margin:0 0 7px">빠진 칸을 채우니 <b>NdP₅O₁₄(−0.0790)가 무도핑 경로의 Co·Ni 수용상보다 덜 반응한다</b>:
 CoP₄O₁₁ <b>−0.1334</b> · Ni(PO₃)₂ <b>−0.1270</b> · NiP₄O₁₁ <b>−0.1281</b>.
 차이 <b>0.048~0.054 eV/atom</b> 은 결과 보기 전에 정한 캠페인 공용 유의폭 ±0.010 의 <b>4.8~5.4 배</b>다(이 양 전용으로 사전에 정한 문턱은 아니다 — 아래 3.5 V 카드)

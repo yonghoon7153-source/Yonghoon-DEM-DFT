@@ -47,7 +47,7 @@ evidenceScope: single-source
 
 ## 2. 이 repo 에서 쓰는 법 (화면 결과물)
 
-1. **기계 점검** — `node tools/design/ai_tell_check.js <url|html> [--phone]`
+1. **기계 점검** — `node tools/design/ai_tell_check.js <url|html> [--phone] [--dark]` (어두운 모드도 따로 잰다)
    (기계 티 5 · 실수 몇 가지: 글자 대비 · 버튼–배경 대비 · 자리표시 글 · 가로 넘침 · 카드 그림 높이 어긋남 · 작은 터치 목표).
    잡힌 것은 고치거나, 남기면 이유를 보고에 적는다.
 2. **렌더해서 직접 본다** — 데스크톱 폭 + 폰 폭 (CLAUDE.md §작업 원칙).

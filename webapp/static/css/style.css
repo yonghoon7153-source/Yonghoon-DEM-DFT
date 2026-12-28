@@ -1728,5 +1728,5 @@ body.rail .rail-peek:hover ~ .sidebar,body.rail .sidebar:hover{transform:transla
   summary{min-height:24px}
   select,.btn,button.chip,.pi-chip,.tp-chip,.v3-chip,.cell-cite,a.lit-chip{min-height:26px}
   input[type="checkbox"],input[type="radio"]{width:24px;height:24px;vertical-align:middle}
-  .con-badge,.exp-comp,.dec-id a,.v3-legend-item a{display:inline-flex;align-items:center;min-height:24px}
+  .con-badge,.exp-comp,.dec-id a,.v3-legend-item a,a.tap,.favbtn{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:24px}
 }
