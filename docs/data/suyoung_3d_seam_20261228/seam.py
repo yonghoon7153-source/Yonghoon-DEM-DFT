@@ -262,7 +262,7 @@ def joined(bed, out, at, part_low="low", part_high="high"):
     pl, ph = picked(bl, np.flatnonzero(np.isin(kl, low)), sl), picked(bh, np.flatnonzero(np.isin(kh, high)), sh)
     for a in (ph["x"], ph["mx"]):
         a += shift
-    inside = [both(q["x"][np.isin(b.body, np.flatnonzero(np.isin(k, low)))], q["x"][np.isin(b.body, np.flatnonzero(np.isin(k, high)))], dx, area) for k, b, q in ((kl, bl, sl), (kh, bh, sh))]
+    inside = [both(q["x"][np.isin(b.body, np.flatnonzero(np.isin(k, low)))], q["x"][np.isin(b.body, np.flatnonzero(np.isin(k, high)))], dx, area) for k, b, q in ((kl, bl, sl), (kh, bh, sh))] if len(common) else []     # parts without overlap do not hold the cut
     limit = max(inside) if len(common) else 0.02 * area * dx                       # without common grains: 2 % of one layer of cells, the grain of the counting
     fit = both(pl["x"], ph["x"], dx, area)
     step, up, room = 0.125 * dx, 0.0, []
