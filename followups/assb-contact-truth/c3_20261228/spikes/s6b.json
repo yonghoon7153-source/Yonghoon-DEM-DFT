@@ -1,0 +1,40 @@
+{
+ "spike": "S6b",
+ "ok": true,
+ "elapsed_s": 6.38,
+ "rows": [
+  {
+   "Wa": "0.1",
+   "soc": "0.8",
+   "rest12h_dfn_minus_ours_mV": -0.01994858663056931,
+   "rest4h_dfn_minus_ours_mV": 0.356786288925548,
+   "D2_dfn_mV": -0.22740657584119361,
+   "D10_dfn_mV": -2.858519909665347e-05,
+   "D2_ours_mV": 0.0,
+   "D10_ours_mV": 0.0
+  },
+  {
+   "Wa": "0.1",
+   "soc": "0.5",
+   "rest12h_dfn_minus_ours_mV": -0.007290036646789844,
+   "rest4h_dfn_minus_ours_mV": 1.5146245658406166,
+   "D2_dfn_mV": -0.6419302815512395,
+   "D10_dfn_mV": -0.002577649952595351,
+   "D2_ours_mV": 0.0,
+   "D10_ours_mV": 0.0
+  },
+  {
+   "Wa": "0.1",
+   "soc": "0.2",
+   "rest12h_dfn_minus_ours_mV": 0.02259523492220694,
+   "rest4h_dfn_minus_ours_mV": 2.901869350670161,
+   "D2_dfn_mV": -0.9968962925448466,
+   "D10_dfn_mV": -0.028812857365334565,
+   "D2_ours_mV": 0.0,
+   "D10_ours_mV": 0.0
+  }
+ ],
+ "max_10h_mV": 0.028812857365334565,
+ "over_0.05": false,
+ "note": "진단"
+}

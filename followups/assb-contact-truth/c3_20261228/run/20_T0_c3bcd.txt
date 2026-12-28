@@ -1,0 +1,12 @@
+T0 (C3b · C3c · C3d · 모형과 절차의 시험부터): 2026-12-28T00:36:54Z  (test_c3_model.py 의 첫 줄을 쓰기 직전 · 작성 시간 포함 · 상한 T0 + 4 h)
+승인: DESIGN_C3_v1.md §12-1 (F1–F11 권고대로) · 읽기 고정: §12-2 (커밋 741cdd4a) · 판정기는 C3a 시계 안에서 고정 (run/09_rules_fixed_a.txt)
+repo_head: 65b564f8923cae334d964a3167dda14c3af1722a
+repo_dirty: 1
+design_sha256: 2570115b9ac8a8162f95e4b80ea8330cade182c32ffa82a4699ede60e50a4b49
+copy_base: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+copy_dirty: 0
+diff e9b1d29..HEAD degradation-degeneracy lines: 0
+disk_free: 54069915648
+mem_total_kB: 16473208
+nproc --all: 4
+loadavg: 0.10 0.63 0.37

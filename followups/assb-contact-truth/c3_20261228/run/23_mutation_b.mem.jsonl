@@ -1,0 +1,15 @@
+{"t": 0.0, "total_B": 15945728}
+{"t": 5.13, "total_B": 636116992}
+{"t": 10.28, "total_B": 857497600}
+{"t": 15.4, "total_B": 902479872}
+{"t": 20.56, "total_B": 695029760}
+{"t": 25.71, "total_B": 886034432}
+{"t": 30.83, "total_B": 240848896}
+{"summary": true, "peak_B": 914067456, "n_samples": 151, "duration_s": 31.03, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}
+{"t": 0.0, "total_B": 14553088}
+{"t": 5.15, "total_B": 656113664}
+{"t": 10.26, "total_B": 580575232}
+{"t": 15.37, "total_B": 556560384}
+{"t": 20.49, "total_B": 599228416}
+{"t": 25.61, "total_B": 707497984}
+{"summary": true, "peak_B": 890687488, "n_samples": 142, "duration_s": 29.07, "tripped": false, "cap_B": 12000000000, "interval_s": 0.2}

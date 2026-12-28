@@ -1,0 +1,37 @@
+"""실행 스크립트의 변이 목록 (mutate_c3.py c)"""
+FILES = ["test_c3_runs.py", "c3_ledger.py", "c3_judge.py", "c3_pop.py", "c3_protocol.py", "c3b_run.py", "c3c_run.py", "c3c_judge_run.py", "c3d_run.py"]
+BR, CR, CJ, DR = "c3b_run.py", "c3c_run.py", "c3c_judge_run.py", "c3d_run.py"
+K = {BR: "map", CR: "readout", CJ: "judging", DR: "stored"}        # 그 스크립트를 보는 시험만 돌린다 (빠르게 — 덜 돌리면 '못 잡음' 쪽으로만 틀린다)
+C = [
+    (BR, "M 의 기준을 첫 사이클로", '1 - c["Qd"] / ref[r["op"]]["cycles"][k]["Qd"]', '1 - c["Qd"] / ref[r["op"]]["cycles"][0]["Qd"]'),
+    (BR, "M 의 기준을 충전 용량으로", 'ref[r["op"]]["cycles"][k]["Qd"]', 'ref[r["op"]]["cycles"][k]["Qc"]'),
+    (BR, "느린 무리의 몫으로 안 나눔 (표)", 'M[name[op, w, kind, v], k] / w', 'M[name[op, w, kind, v], k] / W0'),
+    (BR, "첫 사이클을 셋째로 적음", "for k in (1, 2, 3)]\n            rows.append", "for k in (3, 2, 1)]\n            rows.append"),
+    (BR, "② (b) 에서 0.9 를 안 곱함", 'abs(x[q] - 0.9 * y[q])', "abs(x[q] - y[q])"),
+    (BR, "② (b) 를 3.5 V 아래까지 봄", "V_CMP, W0 = 3.5, 0.1", "V_CMP, W0 = 3.0, 0.1"),
+    (BR, "② (b) 의 전압을 안 봄", "if db > 1e-6 or dv > 1e-6 or n < 100:", "if db > 1e-6 or n < 100:"),
+    (BR, "② (a) 를 방전만 봄", 'da = max(abs(x[q] - y[q]) for x, y in zip(a["cycles"], n1["cycles"]) for q in ("Qc", "Qd"))', 'da = max(abs(x[q] - y[q]) for x, y in zip(a["cycles"], n1["cycles"]) for q in ("Qd",))'),
+    (BR, "② (a) 를 멈춤에 안 넣음", 'stops.append("2a")', "pass"),
+    (BR, "④ 를 10 % 로", "if len(fails) > 0.05 * len(runs):", "if len(fails) > 0.1 * len(runs):"),
+    (BR, "④ 를 하나라도 실패하면", "if len(fails) > 0.05 * len(runs):", "if len(fails) > 0:"),
+    (BR, "③ 을 안 봄", "if li is None or li > 1e-6:", "if li is None:"),
+    (BR, "f_w 1 과 0 을 자리 찾기에 넣음", "if 0 < v < 1)", "if v < 1)"),
+    (CR, "두 번 푼 것을 이름으로 고름", 'if v["id"] != k}', "if True}"),
+    (CR, "② (c) 의 전압을 안 봄", 'abs(r["g"] - again[r["id"] + "|안 누름"]["g"])) for r in ok', 'abs(r["g"] - again[r["id"] + "|안 누름"]["g"])) * 0 for r in ok'),
+    (CR, "② (d) 를 f_r 0.1 에도 봄", 'and r["fr"] == 1.0]', "]"),
+    (CR, "② (d) 에 G5 를 넣음", '("G1", "G2", "G3", "G4") and', '("G1", "G2", "G3", "G4", "G5") and'),
+    (CR, "② (d) 에서 남은 용량을 안 봄", ' or abs(wr["Grem"] - wr["Grem_formula"]) > 2e-3:', ":"),
+    (CR, "④ 를 전체 588 로 셈", "if len(fails) > 0.05 * len(ts):", "if len(fails) > 0.05 * (len(ts) + len(un)):"),
+    (CR, "계단에 이름표 조성을 씀", 'L.step_mV(r["qb"], r["xc"], ret)', 'L.step_mV(r["qb"], L.XC[r["soc"]], ret)'),
+    (CJ, "실패한 줄을 판정에 넣음", 'here(r, a, s) and not r["error"]]', "here(r, a, s)]"),
+    (CJ, "빠진 truth 를 안 셈", "need_all[t1], t1, t2, exclude)", "[], t1, t2, exclude)"),
+    (CJ, "주 판독과 보조를 바꿈", "COMBOS = ((10, 10), (10, 2), (2, 10), (2, 2))", "COMBOS = ((2, 2), (10, 2), (2, 10), (10, 10))"),
+    (CJ, "도달 비율을 안 넣음", '{L.g_full(r["ret"]): J._D(r, t2) / L.step_mV(r["qb"], r["xc"], r["ret"]) for r in g}', '{L.g_full(r["ret"]): 1.0 for r in g}'),
+    (CJ, "가정 밖의 어긋남을 반대쪽으로", 'n0["D10"] + s * mv', 'n0["D10"] - s * mv'),
+    (CJ, "가정 밖의 어긋남에 문턱까지 옮김", "nz, t2, s, delta=mv)", "nz, t2, s)"),
+    (CJ, "뺄 이름을 안 읽음", "if len(sys.argv) > 3 else set()", "if len(sys.argv) > 9 else set()"),
+    (CJ, "주장 쪽 부호를 접근과 상관없이", 'toward_claim=J.SIGN[app] * J._D(r, t2) > 0', "toward_claim=-J._D(r, t2) > 0"),
+    (DR, "가장 작은 손실 대신 다음 손실", '(dt, sv, dr, "1")]', '(dt, sv, dr, "2")]'),
+    (DR, "'경계' 도 가른다로 셈", 'sum(x == "가른다" for x in v)}', 'sum(x != "못 가른다" for x in v)}'),
+    (DR, "다른 것을 알리지 않음", "return 3 if bad else 0", "return 0"),
+]

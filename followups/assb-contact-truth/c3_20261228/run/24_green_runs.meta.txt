@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B -m pytest -q -p no:cacheprovider --show-capture=no --tb=short /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_runs.py
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T00:58:14Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 65b564f8923cae334d964a3167dda14c3af1722a
+copy_dirty: 0
+disk_free_start: 53996322816
+end_utc: 2026-12-28T00:58:28Z
+rc: 0
+elapsed_s: 14.04
+disk_free_end: 53995626496
+mem_peak_B: 916598784

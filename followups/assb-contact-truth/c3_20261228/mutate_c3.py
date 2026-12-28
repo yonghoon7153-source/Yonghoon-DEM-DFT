@@ -69,7 +69,7 @@ A = [  # (파일, 이름, 원문, 바꾼 글)  — * 는 설계서 §5 가 적�
 
 
 def one(job):
-    i, (fn, name, a, b), tmp, test, files = job
+    i, (fn, name, a, b), tmp, test, files, sel = job
     src = (HERE / fn).read_text(encoding="utf-8")
     if src.count(a) != 1:
         return {"i": i, "file": fn, "name": name, "status": f"원문이 {src.count(a)} 번 나온다 — 변이 안 됨", "tail": ""}
@@ -82,7 +82,7 @@ def one(job):
     for f in files:
         shutil.copy(HERE / f, d)
     (d / fn).write_text(src.replace(a, b), encoding="utf-8")
-    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", str(d / test)], capture_output=True, text=True, cwd=d)
+    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *(["-k", sel[fn]] if fn in sel else []), str(d / test)], capture_output=True, text=True, cwd=d)
     tail = ([x for x in r.stdout.strip().splitlines() if x] or [""])[-1]
     first = next((x.split("::")[-1][:90] for x in r.stdout.splitlines() if x.startswith("FAILED")), "")
     ok = r.returncode == 1 and "failed" in tail and "error" not in tail
@@ -93,12 +93,15 @@ def one(job):
 def main() -> int:
     which, tmp, out = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     if which == "a":
-        M, test, files = A, "test_c3.py", ["test_c3.py", LG, JD]
-    else:
+        M, test, files, sel = A, "test_c3.py", ["test_c3.py", LG, JD], {}
+    elif which == "b":
         import mutants_b
-        M, test, files = mutants_b.B, "test_c3_model.py", mutants_b.FILES
+        M, test, files, sel = mutants_b.B, "test_c3_model.py", mutants_b.FILES, {}
+    else:
+        import mutants_c
+        M, test, files, sel = mutants_c.C, "test_c3_runs.py", mutants_c.FILES, mutants_c.K
     with ThreadPoolExecutor(4) as ex:
-        res = list(ex.map(one, [(i, m, tmp, test, files) for i, m in enumerate(M)]))
+        res = list(ex.map(one, [(i, m, tmp, test, files, sel) for i, m in enumerate(M)]))
     for r in res:
         print(r["i"], r["status"], r["file"], r["name"], "|", r["tail"], "|", r.get("first", ""), flush=True)
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

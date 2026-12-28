@@ -1,0 +1,12 @@
+argv: timeout 280 /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/spikes.py S6a /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/spikes
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T00:47:02Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 65b564f8923cae334d964a3167dda14c3af1722a
+copy_dirty: 0
+disk_free_start: 54068633600
+end_utc: 2026-12-28T00:47:07Z
+rc: 0
+elapsed_s: 5.08
+disk_free_end: 54068600832
+mem_peak_B: 267460608

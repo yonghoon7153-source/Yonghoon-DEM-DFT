@@ -1,0 +1,40 @@
+2026-12-28T01:00:13Z
+# 규칙 고정 b — 모형 · 절차 · 판정 · 실행 스크립트 (설계서 §1-2 · §3 · §4 · §6 · §7 · 읽기 §12-2). C3b 와 C3c 의 수치를 보기 전에 적는다.
+# 시험: 21_red_model 44 실패 → 22_green_model 49 통과 · 변이 42/42 (23_mutation_b) · 실행 스크립트 25 통과 (24_green_runs) · 변이 31/31 (25_mutation_c). 배관 점검 S0–S10 · P1 은 모두 통과 (30–41 · 진단 S6 · S7 포함).
+2570115b9ac8a8162f95e4b80ea8330cade182c32ffa82a4699ede60e50a4b49  followups/assb-contact-truth/DESIGN_C3_v1.md
+a656a1b7092453b7495e43cbea57899570fa34118a1ad507e4ec7493918dcc3e  followups/assb-contact-truth/c3_20261228/c3_ledger.py
+72db7c6160091f32b9a96c0bb5aeb6d73fa36455f76836ebb88ec56688de9865  followups/assb-contact-truth/c3_20261228/c3_judge.py
+3a3b61084fc281b740dfc3d7fde93c7aca4af269b54d3f10521f48d3877152de  followups/assb-contact-truth/c3_20261228/c3_pop.py
+ba41b0696370d2887b7bf087aa0766e6c46c171ebd66524704cb19a4866afead  followups/assb-contact-truth/c3_20261228/c3_protocol.py
+cf9c4218ad4e96aab139e45de3d336b0ca8c17cb9c96c019defa8f174eed7554  followups/assb-contact-truth/c3_20261228/c3b_run.py
+871b1fe8ba1859ec04c4324032166823fbc76fc2814b3f9ae6a03613f528e9bd  followups/assb-contact-truth/c3_20261228/c3c_run.py
+3570624c48fb00938817e353df043d6c7258961dbde8925e807109eacc9283e6  followups/assb-contact-truth/c3_20261228/c3c_judge_run.py
+ea6cd6bc348b0c2b10c54a472caa4c29ff28a156fb84b2d22d7606ee7c07a204  followups/assb-contact-truth/c3_20261228/c3d_run.py
+bb5eb70910b2a1b753b2287f7cc3ab0414375d7c69617f585a001cd95d0f3c55  followups/assb-contact-truth/c3_20261228/spikes.py
+3796b3625908152036238d3de914a36caf9cb69aa778eb15fff6a72d02cdbf26  followups/assb-contact-truth/c3_20261228/test_c3.py
+d4ed49c6100e79643066fbb0827bf9b2e1704b9f14985934e9414418c80725ae  followups/assb-contact-truth/c3_20261228/test_c3_model.py
+c4c9531bd99bc6e8812624815eff069decb494f4a76ad7909733a05c93e3b7dc  followups/assb-contact-truth/c3_20261228/test_c3_runs.py
+963ed6f9c7f8b7980dce344572426a9d490d17e62434c5ca6461a7aabffb3c95  followups/assb-contact-truth/c3_20261228/mutate_c3.py
+dcd40ab53f5c0bb70fc1cffe9b0b55d9aa52f741c23fba168c1f572cc2f18839  followups/assb-contact-truth/c3_20261228/mutants_b.py
+5c6642bcad23db4180d7033b47df8fd6b1335a2e901cb627e4bc72bac09230a7  followups/assb-contact-truth/c3_20261228/mutants_c.py
+8b081311d8db4e083001d8f6fe6e50b66bb23b67ab3bce7c453395ab7a8671e4  followups/assb-contact-truth/c1_20261124/c1_truth.py
+a21d15677bad3e403208d1d246385596e03275a474a03619c783b6da025ea821  followups/assb-contact-truth/c1_20261124/c1_memguard.py
+533bc84aa9ed97de16061814143fccb8ac076ee1b2f555206b80a7245e98ca00  followups/assb-contact-truth/c1_20261124/run_step.sh
+17f70b60524e882742bafd3a1f49d47aae2b813a321bbb0a1d4a02564397d4b4  followups/assb-contact-truth/c1_20261124/spikes6/s6_registered.json
+b1378f10500865628330a51d302101109c0d7a57a148c7718b596ee3a41c0d63  followups/assb-contact-truth/c1_20261124/run6_tables/c1a_zmap.csv
+e4e3b578966a7717165062aca1b6ceecf4d7130180084319ca85860bff45cbd8  followups/assb-contact-truth/c1_20261124/run6_tables/c1a_verdicts.csv
+fd103d6de580254ca90b26e36ba513408c4f48dbf9c82768262536483369cfbc  followups/assb-contact-truth/c2_20261224/c2b_ocv.py
+2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68  pip_freeze.txt
+# --- 읽기 (§12-2 의 25 개를 그대로 쓴다) · 여기서 더 적는 것 ---
+# a  해법 설정: IDAKLU 에 dt_init 1e-9 와 max_error_test_failures 50 을 준다. 끊겨 있던 무리에 1 V 안팎이 걸린 채 붙이기 (60 s) 를 시작하면 해법이 고른 첫 걸음이 너무 커서 48 상태 가운데 17 이 t = 0 에서 멈췄다 (모형 시험 첫 실행에서 발견). 두 설정을 따로 · 같이 넣은 넷 모두 48 상태가 다 풀리고 끝 전위가 1e-7 V 안에서 같았다. 허용 오차 (1e-9) 와 격자는 그대로다.
+# b  시험 파일은 21_red 뒤에 바뀌었다: 시험 SOC 의 z 를 잘못 옮겨 적은 자리 (등록 조성에서 다시 셈한 값으로) · 한 truth 의 총 시간 (설계서 부록 A-8 의 어림 대신 단계별 손셈) · 다섯 시험을 더함 (느린 무리의 셋째 사이클 · 방전 접근 · 실패 보고 · Li 수지 · 지도 한 줄). 첫 변이 감사에서 '붙이기 끝의 저항을 안 바꿈' 이 살아남아 한 줄을 더했다.
+# c  실행 스크립트의 시험은 스크립트를 쓴 뒤에 썼다 (답을 아는 가짜 결과를 넣음). 그 시험이 스크립트의 잘못 하나를 잡았다 — 두 번 푼 가지 18 개를 이름으로 골라 138 개로 세던 것. 변이 둘이 살아남아 확인 둘을 더했다.
+# d  S1 은 내장 단일 입자 반쪽전지가 그대로 돌아 미리 적은 대체를 쓰지 않았다. 구간 시간은 우리 모형이 정한 값을 내장 모형에 그대로 넣어 같은 시각끼리 견줬다. S3 · S9 의 여섯은 충전된 채 끊긴 것 = 충전 접근 · 신품 그대로 끊긴 것 = 방전 접근.
+# e  S5 (b) 통과 → G5 · N4 의 느린 확산 줄을 판정에 넣는다. S9 통과 → 붙이는 시간 조건을 달지 않는다.
+# f  S6: 10 h 쉰 뒤의 차이는 최대 0.029 mV (선 0.05) 라 조건을 달지 않는다. 다만 4 h 만 쉬면 이온 전도가 지배하는 셀에서 0.4–2.9 mV, 쉬는 중 반응만 10 배로 바꾸고 2 h 뒤에 −0.2 – −1.0 mV 가 난다. 그래서 2 h 로 쉬거나 2 h 에 읽는 보조 표에는 '두께 방향 불균일을 무시한 모형' 이라는 말을 붙인다.
+# g  §12-2 의 24 (안 돌아오는 끊긴 무리를 식에 넣지 않는다) 는 spikes.py P1 이 본다: 세 truth 에서 전압 차 3.8e-8 V · 용량 차 1.2e-8 (선 1e-6).
+# h  ② (c) 는 안 누른 가지가 곧 truth 인 18 개 (N0 12 · 'D_s 만 느린' N4 6) 를 두 번 풀어 본다. 안 누른 가지의 수 = 따로 푸는 126 + 두 번째로 푸는 18.
+# i  C3b 의 표는 셋째 사이클이 기준이고 첫 · 둘째 사이클을 나란히 적는다. 예측과의 차는 100 을 넘는 칸을 100 으로 놓고 센다 (설계서의 표가 그렇게 적혀 있어서).
+# j  G5 · G6 은 몫이 0.05 하나뿐이라, 푼 검출 한계는 도달 비율이 몫에 따라 바뀌지 않는다고 놓은 값이다. 가정 밖의 어긋남 (5 · 10 mV) 은 N0 에 주장 쪽으로 더하고 문턱은 가정한 δ 그대로 둔다.
+# k  병렬: 네 줄 (C3b 는 실행 하나씩 · C3c 는 앞부분이 같은 식구 28 묶음). 비용 투영 (S8): 한 줄로 81 s.
+# l  이 시각까지 본 C3 의 수치: C3a 전체 · 배관 점검의 값 · 시험에 든 truth 넷 (G1 r 0.05 의 충전 · 방전 접근 SOC 0.5 · N2 r_w 10 의 충전 접근 SOC 0.5 t1 2 h · C3b 의 O2 f_w 0) 과 S5 의 넷 · P1 의 셋. 설계 때의 어림과 셋째 검토자의 셈은 알고 있다.

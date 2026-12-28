@@ -1,0 +1,8 @@
+{
+ "spike": "S2",
+ "ok": true,
+ "elapsed_s": 0.24,
+ "max_dV": 3.598983866481831e-08,
+ "points": 1028,
+ "limit": 1e-06
+}

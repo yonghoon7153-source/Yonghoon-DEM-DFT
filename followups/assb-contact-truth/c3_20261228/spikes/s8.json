@@ -1,0 +1,14 @@
+{
+ "spike": "S8",
+ "ok": true,
+ "elapsed_s": 8.86,
+ "families": 28,
+ "largest_family": [
+  "('chg', 0.9, 1.0, 'one', None)",
+  135,
+  8.572448968887329
+ ],
+ "one_O12_s": 0.24221253395080566,
+ "projected_serial_s": 81.24631585015192,
+ "projected_4proc_s": 20.31157896253798
+}

@@ -1,0 +1,9 @@
+{
+ "spike": "S7",
+ "ok": true,
+ "elapsed_s": 0.37,
+ "max_dV": 1.4556530114617772e-05,
+ "points": 1096,
+ "within_1e-4": 1.0,
+ "note": "진단"
+}

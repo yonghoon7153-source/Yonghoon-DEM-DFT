@@ -1,0 +1,921 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF          [100%]
+=================================== FAILURES ===================================
+_____________________ test_t1_registered_points_and_curve ______________________
+
+    def test_t1_registered_points_and_curve():
+        import c1_truth as tr
+>       assert (L.XT, L.X0) == (XT, X0) and L.XC == XC and L.W == X0 - XT
+                ^^^^
+E       AttributeError: 'NoneType' object has no attribute 'XT'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:35: AttributeError
+______ test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.0-0.0] _______
+
+rho_a = 0.0, rho_c = 0.0
+
+    @pytest.mark.parametrize("rho_a, rho_c", [(0.0, 0.0), (0.5, 0.3), (1.0, 1.0), (0.0, 1.0)])
+    def test_t1_shares_sum_to_one_and_reattachment_keeps_lithium(rho_a, rho_c):
+        a = dict(q=0.55, x=0.61, ua=0.2, sa=X0, uc=0.15, sc=XT, l=0.1, sl=0.3)
+>       b = L.reattach(a, rho_a * a["ua"], rho_c * a["uc"])
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'reattach'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:47: AttributeError
+______ test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.5-0.3] _______
+
+rho_a = 0.5, rho_c = 0.3
+
+    @pytest.mark.parametrize("rho_a, rho_c", [(0.0, 0.0), (0.5, 0.3), (1.0, 1.0), (0.0, 1.0)])
+    def test_t1_shares_sum_to_one_and_reattachment_keeps_lithium(rho_a, rho_c):
+        a = dict(q=0.55, x=0.61, ua=0.2, sa=X0, uc=0.15, sc=XT, l=0.1, sl=0.3)
+>       b = L.reattach(a, rho_a * a["ua"], rho_c * a["uc"])
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'reattach'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:47: AttributeError
+______ test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[1.0-1.0] _______
+
+rho_a = 1.0, rho_c = 1.0
+
+    @pytest.mark.parametrize("rho_a, rho_c", [(0.0, 0.0), (0.5, 0.3), (1.0, 1.0), (0.0, 1.0)])
+    def test_t1_shares_sum_to_one_and_reattachment_keeps_lithium(rho_a, rho_c):
+        a = dict(q=0.55, x=0.61, ua=0.2, sa=X0, uc=0.15, sc=XT, l=0.1, sl=0.3)
+>       b = L.reattach(a, rho_a * a["ua"], rho_c * a["uc"])
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'reattach'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:47: AttributeError
+______ test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.0-1.0] _______
+
+rho_a = 0.0, rho_c = 1.0
+
+    @pytest.mark.parametrize("rho_a, rho_c", [(0.0, 0.0), (0.5, 0.3), (1.0, 1.0), (0.0, 1.0)])
+    def test_t1_shares_sum_to_one_and_reattachment_keeps_lithium(rho_a, rho_c):
+        a = dict(q=0.55, x=0.61, ua=0.2, sa=X0, uc=0.15, sc=XT, l=0.1, sl=0.3)
+>       b = L.reattach(a, rho_a * a["ua"], rho_c * a["uc"])
+            ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'reattach'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:47: AttributeError
+___________________ test_t1_ledger_refuses_impossible_moves ____________________
+
+    def test_t1_ledger_refuses_impossible_moves():
+        a = dict(q=0.55, x=0.61, ua=0.2, sa=X0, uc=0.15, sc=XT, l=0.1, sl=0.3)
+        for bad in ((0.21, 0.0), (0.0, 0.16), (-0.01, 0.0)):
+            with pytest.raises(ValueError):
+>               L.reattach(a, *bad)
+                ^^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'reattach'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:60: AttributeError
+__________________________ test_t2_step_table[0.002] ___________________________
+
+r = 0.002
+
+    @pytest.mark.parametrize("r", list(STEP))
+    def test_t2_step_table(r):
+        for s, (up, down) in zip(SOC, STEP[r]):
+>           assert abs(L.step_mV(0.9, XC[s], [(r, XT)]) - up) <= 0.0101
+                       ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:71: AttributeError
+___________________________ test_t2_step_table[0.01] ___________________________
+
+r = 0.01
+
+    @pytest.mark.parametrize("r", list(STEP))
+    def test_t2_step_table(r):
+        for s, (up, down) in zip(SOC, STEP[r]):
+>           assert abs(L.step_mV(0.9, XC[s], [(r, XT)]) - up) <= 0.0101
+                       ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:71: AttributeError
+___________________________ test_t2_step_table[0.05] ___________________________
+
+r = 0.05
+
+    @pytest.mark.parametrize("r", list(STEP))
+    def test_t2_step_table(r):
+        for s, (up, down) in zip(SOC, STEP[r]):
+>           assert abs(L.step_mV(0.9, XC[s], [(r, XT)]) - up) <= 0.0101
+                       ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:71: AttributeError
+___________________________ test_t2_step_table[0.1] ____________________________
+
+r = 0.1
+
+    @pytest.mark.parametrize("r", list(STEP))
+    def test_t2_step_table(r):
+        for s, (up, down) in zip(SOC, STEP[r]):
+>           assert abs(L.step_mV(0.9, XC[s], [(r, XT)]) - up) <= 0.0101
+                       ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:71: AttributeError
+______________________ test_t2_cancel_position_and_mixing ______________________
+
+    def test_t2_cancel_position_and_mixing():
+        for s in SOC:
+            z = (X0 - XC[s]) / (X0 - XT)
+>           assert abs(L.step_mV(0.9, XC[s], [(0.1 * (1 - z), X0), (0.1 * z, XT)])) <= 1e-9               # r_c/r = z 면 지워진다
+                       ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:78: AttributeError
+______________________ test_t3_round_trip_and_unreadable _______________________
+
+    def test_t3_round_trip_and_unreadable():
+        for s in SOC:
+            for ra, rc in ((0.05, 0.0), (0.0, 0.05), (0.02, 0.08), (0.05, 0.05), (0.001, 0.001)):
+>               got = L.read_back(L.step_mV(0.9, XC[s], [(ra, X0), (rc, XT)]), ra + rc, 0.9, XC[s])
+                      ^^^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'read_back'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:90: AttributeError
+_____________________ test_t4_remaining_and_full_capacity ______________________
+
+    def test_t4_remaining_and_full_capacity():
+        two = [(0.03, X0), (0.07, XT)]
+>       assert abs(L.g_rem("chg", two) - 0.03) <= 1e-15 and abs(L.g_rem("dis", two) - 0.07) <= 1e-15
+                   ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'g_rem'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:99: AttributeError
+_____________________ test_t5_point_rules_and_upper_bounds _____________________
+
+    def test_t5_point_rules_and_upper_bounds():
+        m, r = np.array([0.02, 0.05, 0.10]), np.array([0.15, 0.15, 0.15])                                 # u_a 0.30 의 절반 회복 · 접촉 손실 0 · 죽음 0.10
+>       assert abs(L.rule_l3(m, r) - (-0.05)) <= 1e-15
+                   ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'rule_l3'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:112: AttributeError
+________________________ test_t5_point_rules_on_shapes _________________________
+
+    def test_t5_point_rules_on_shapes():
+        f = lambda **k: L.nominal(L.case(**{**dict(contact="첫 사이클 계단", death="선형", du=0.1, dl=0.1, ua=0.0, rho=0.5, rho_a=0.0), **k}))
+        m = lambda n: n["uc"] + n["l"]
+>       good, swapped, late = f(), f(contact="점진", death="계단"), f(contact="늦은 계단")
+                              ^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = {}
+
+>   f = lambda **k: L.nominal(L.case(**{**dict(contact="첫 사이클 계단", death="선형", du=0.1, dl=0.1, ua=0.0, rho=0.5, rho_a=0.0), **k}))
+                    ^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:121: AttributeError
+___________________________ test_t6_nine_examples[0] ___________________________
+
+i = 0
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[1] ___________________________
+
+i = 1
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[2] ___________________________
+
+i = 2
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[3] ___________________________
+
+i = 3
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[4] ___________________________
+
+i = 4
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[5] ___________________________
+
+i = 5
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[6] ___________________________
+
+i = 6
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[7] ___________________________
+
+i = 7
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+___________________________ test_t6_nine_examples[8] ___________________________
+
+i = 8
+
+    @pytest.mark.parametrize("i", range(9))
+    def test_t6_nine_examples(i):
+        c, (lo, hi) = EX[i]
+>       n = L.nominal(L.case(**dict(zip(KEYS, c))))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:144: AttributeError
+_________________________ test_t6_shapes_of_the_shares _________________________
+
+    def test_t6_shapes_of_the_shares():
+>       n = L.nominal(L.case(contact="늦은 계단", death="선형", du=0.1, dl=0.1, ua=0.05, rho="떨어짐", rho_a="ρ 와 같음"))
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'nominal'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:151: AttributeError
+_______________ test_t6_lower_bound_is_zero_exactly_on_one_line ________________
+
+    def test_t6_lower_bound_is_zero_exactly_on_one_line():
+        rng = np.random.default_rng(7)
+        for _ in range(200):
+            m = np.sort(rng.uniform(0.02, 0.4, 5)); rho = rng.uniform(0.2, 1.0)
+>           lo, hi, contra = L.rule_l4(m, rho * m)
+                             ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'rule_l4'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:164: AttributeError
+_________ test_t6_tiny_loss_differences_and_contradiction_are_handled __________
+
+    def test_t6_tiny_loss_differences_and_contradiction_are_handled():
+        m = np.array([0.1, 0.1 + 1e-9, 0.2])                                                              # 차가 10⁻⁹ 이하인 짝은 쓰지 않는다
+>       assert abs(L.rule_l4(m, np.array([0.03, 0.05, 0.10]))[0] - (0.2 - 0.10 / 0.7)) <= 1e-8
+                   ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'rule_l4'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:172: AttributeError
+___________________________ test_t7_margins_by_hand ____________________________
+
+    def test_t7_margins_by_hand():
+>       s = L.margins(2e-3, 0.0, False)
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'margins'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:185: AttributeError
+____________ test_t7_bundles_and_when_the_fresh_gain_is_subtracted _____________
+
+    def test_t7_bundles_and_when_the_fresh_gain_is_subtracted():
+        b = lambda **k: L.bundle(L.case(**{**dict(contact="점진", death="없음", du=0.1, dl=0.0, ua=0.0, rho=0.7, rho_a=0.0), **k}))
+>       assert b() == ("H1", False) and b(rho_a="떨어짐") == ("H1", False) and b(ua=0.1) == ("H2", True) and b(ua=0.1, rho_a="ρ 와 같음") == ("H2", True)
+               ^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = {}
+
+>   b = lambda **k: L.bundle(L.case(**{**dict(contact="점진", death="없음", du=0.1, dl=0.0, ua=0.0, rho=0.7, rho_a=0.0), **k}))
+                    ^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'bundle'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:197: AttributeError
+____________________ test_t7_counter_classifies_known_draws ____________________
+
+    def test_t7_counter_classifies_known_draws():
+        truth = np.array([0.10, 0.10, 0.10, 0.10, 0.10, 0.10])
+        lo = np.array([0.05, 0.11, 0.00, 0.10 + 1e-10, 0.20, 0.12]); hi = np.array([0.15, 0.20, 0.09, 0.15, 0.30, 0.09])
+        contra = np.array([False, False, False, False, True, False])
+>       c = L.count(lo, hi, contra, truth)
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'count'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:210: AttributeError
+_______________ test_t7_known_rates_and_unscattered_zero_shares ________________
+
+    def test_t7_known_rates_and_unscattered_zero_shares():
+>       c = L.case(contact="점진", death="선형", du=0.1, dl=0.1, ua=0.0, rho=1.0, rho_a=0.0, s_cell=0.0)
+            ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'case'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:217: AttributeError
+____________ test_t7_measurement_errors_share_the_pre_press_reading ____________
+
+    def test_t7_measurement_errors_share_the_pre_press_reading():
+>       c = L.case(contact="점진", death="없음", du=0.1, dl=0.0, ua=0.1, rho=0.7, rho_a=0.3, s_cell=0.0)
+            ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'case'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:232: AttributeError
+______________ test_t7_h3_uses_the_same_draws_without_subtracting ______________
+
+    def test_t7_h3_uses_the_same_draws_without_subtracting():
+>       c = L.case(contact="점진", death="선형", du=0.1, dl=0.1, ua=0.3, rho=1.0, rho_a="ρ 와 같음", s_cell=0.0)
+            ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'case'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:242: AttributeError
+___________________ test_t7_bundle_verdict_needs_every_case ____________________
+
+    def test_t7_bundle_verdict_needs_every_case():
+        rows = [dict(bundle="H1", false_death=0.01, false_comfort=0.05, contradiction=0.0), dict(bundle="H1", false_death=0.05, false_comfort=0.0, contradiction=0.02)]
+>       assert L.bundle_verdict(rows)["usable"] and L.bundle_verdict(rows)["false_death"] == 0.05
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'bundle_verdict'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:251: AttributeError
+_________________________ test_t8_finite_lithium_table _________________________
+
+    def test_t8_finite_lithium_table():
+        for lam, gain in ((0.0, 0.05), (0.05, 0.05), (0.10, 0.0), (0.15, 0.0)):
+>           assert abs(L.regained(0.7, uc=0.10, lam=lam, rc=0.05, ra=0.0, finite=True) - gain) <= 1e-15
+                       ^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'regained'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:263: AttributeError
+________________________ test_t8_matches_the_c2b_ledger ________________________
+
+    def test_t8_matches_the_c2b_ledger():
+        sys.path.insert(0, str(HERE.parent / "c2_20261224"))
+        import c2b_ocv as B
+        n = 0
+        for c in B.truth_cases():
+            if c["mode"] not in ("u_x0", "u_xtop", "l_li", "l_de", "lam"):
+                continue
+            m = c["m"]; k = dict(u_x0=dict(q=1 - m), u_xtop=dict(q=1 - m, uc=m), l_li=dict(q=1 - m), l_de=dict(q=1 - m), lam=dict(q=1.0, lam=m))[c["mode"]]
+>           got = L.capacity(k["q"], uc=k.get("uc", 0.0), lam=k.get("lam", 0.0), finite=c["board"] == "F")
+                  ^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'capacity'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:276: AttributeError
+______________________________ test_t9_thresholds ______________________________
+
+    def test_t9_thresholds():
+>       assert abs(J.sigma("보통", 10) - math.sqrt(0.13)) <= 1e-15 and abs(J.d_crit("보통", 10) - 2.3027756) <= 1e-6
+                   ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sigma'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:296: AttributeError
+_______________ test_t9_sign_rule_is_mirrored_between_approaches _______________
+
+    def test_t9_sign_rule_is_mirrored_between_approaches():
+        for nz in NZ:
+>           c = J.d_crit(nz, 10)
+                ^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:303: AttributeError
+__________ test_t9_needed_share_returns_the_share_that_made_the_step ___________
+
+    def test_t9_needed_share_returns_the_share_that_made_the_step():
+        for s in SOC:
+            for r in (0.002, 0.01, 0.05, 0.10):
+                for comp in (XT, X0):
+>                   assert abs(float(J.r_needed(L.step_mV(0.9, XC[s], [(r, comp)]), XC[s], 0.9)) - r) <= 1e-9
+                                     ^^^^^^^^^^
+E                   AttributeError: 'NoneType' object has no attribute 'r_needed'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:316: AttributeError
+_______________ test_t9_hold_compares_with_the_larger_of_the_two _______________
+
+    def test_t9_hold_compares_with_the_larger_of_the_two():
+        s, nz = "0.5", "보통"
+>       c, thr = J.d_crit(nz, 10), J.q_crit(nz)
+                 ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:323: AttributeError
+_____________________ test_t9_rung_three_implies_rung_two ______________________
+
+    def test_t9_rung_three_implies_rung_two():
+        rng = np.random.default_rng(3)
+        for app in ("chg", "dis"):
+            for nz in NZ:
+>               r = J.rungs(app, rng.uniform(-60, 60, 5000), rng.uniform(-0.02, 0.15, 5000), XC["0.2"], 0.9, nz, 10)
+                    ^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'rungs'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:338: AttributeError
+______________ test_t9_draws_match_the_closed_form[\ub099\uad00] _______________
+
+nz = '낙관'
+
+    @pytest.mark.parametrize("nz", NZ)
+    def test_t9_draws_match_the_closed_form(nz):
+        n = 20000
+        for app, sg in (("chg", 1), ("dis", -1)):
+>           c, s = J.d_crit(nz, 10), J.sigma(nz, 10)
+                   ^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:346: AttributeError
+______________ test_t9_draws_match_the_closed_form[\ubcf4\ud1b5] _______________
+
+nz = '보통'
+
+    @pytest.mark.parametrize("nz", NZ)
+    def test_t9_draws_match_the_closed_form(nz):
+        n = 20000
+        for app, sg in (("chg", 1), ("dis", -1)):
+>           c, s = J.d_crit(nz, 10), J.sigma(nz, 10)
+                   ^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:346: AttributeError
+______________ test_t9_draws_match_the_closed_form[\ube44\uad00] _______________
+
+nz = '비관'
+
+    @pytest.mark.parametrize("nz", NZ)
+    def test_t9_draws_match_the_closed_form(nz):
+        n = 20000
+        for app, sg in (("chg", 1), ("dis", -1)):
+>           c, s = J.d_crit(nz, 10), J.sigma(nz, 10)
+                   ^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:346: AttributeError
+_________ test_t10_noise_is_reproducible_and_depends_on_truth_and_set __________
+
+    def test_t10_noise_is_reproducible_and_depends_on_truth_and_set():
+>       a, b = J.noise("t1", "보통", 1000), J.noise("t1", "보통", 1000)
+               ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'noise'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:359: AttributeError
+________________ test_t10_drift_is_multiplied_by_the_rest_time _________________
+
+    def test_t10_drift_is_multiplied_by_the_rest_time():
+>       assert abs(J.sigma("비관", 2) - math.hypot(1.0, 0.2)) <= 1e-15 and abs(J.sigma("비관", 10) - math.hypot(1.0, 1.0)) <= 1e-15
+                   ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'sigma'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:366: AttributeError
+_____________________ test_t10_offset_is_added_against_us ______________________
+
+    def test_t10_offset_is_added_against_us():
+        for nz in NZ:
+>           c, d, s = J.d_crit(nz, 10), J.NOISE[nz]["delta"], J.sigma(nz, 10)
+                      ^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'd_crit'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:372: AttributeError
+_________________________ test_t13_truth_of_the_claim __________________________
+
+    def test_t13_truth_of_the_claim():
+>       t = J.claim_is_true
+            ^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'claim_is_true'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:382: AttributeError
+______________________ test_t13_names_point_opposite_ways ______________________
+
+    def test_t13_names_point_opposite_ways():
+        x = XC["0.5"]
+>       assert J.lagged("chg", x - 0.1, x) and not J.lagged("chg", x + 0.1, x) and J.lagged("dis", x + 0.1, x) and not J.lagged("dis", x - 0.1, x)
+               ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'lagged'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:395: AttributeError
+________________________ test_t13_slowest_passing_value ________________________
+
+    def test_t13_slowest_passing_value():
+>       f = J.last_pass
+            ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'last_pass'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:400: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.8] ________
+
+app = 'chg', soc = '0.8'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.8', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.4071878164441787, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.5] ________
+
+app = 'chg', soc = '0.5'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.5', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.6258441079026611, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.2] ________
+
+app = 'chg', soc = '0.2'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.2', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.8445003993611435, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.8] ________
+
+app = 'dis', soc = '0.8'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'dis', soc = '0.8', group = 'G1', ret = ((0.002, 0.9997948995433517),)
+D10 = None, G = None, xc = 0.4071878164441787, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.5] ________
+
+app = 'dis', soc = '0.5'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'dis', soc = '0.5', group = 'G1', ret = ((0.002, 0.9997948995433517),)
+D10 = None, G = None, xc = 0.6258441079026611, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______ test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.2] ________
+
+app = 'dis', soc = '0.2'
+
+    @pytest.mark.parametrize("app, soc", list(N2D))
+    def test_t13_judging_a_cell_reproduces_the_predicted_table(app, soc):
+        lim = {("chg", "0.8"): (0.28, 1.29, 5.2), ("chg", "0.5"): (0.18, 0.80, 3.1), ("chg", "0.2"): (0.14, 0.62, 2.5),
+               ("dis", "0.8"): (0.07, 0.32, 1.3), ("dis", "0.5"): (0.17, 0.79, 3.3), ("dis", "0.2"): (0.52, 2.39, 10.0)}[app, soc]
+        readable = {("chg", "0.8"): (1, 1, 0), ("chg", "0.5"): (0, 1, 1), ("chg", "0.2"): (0, 0, 0), ("dis", "0.8"): (0, 0, 0), ("dis", "0.5"): (0, 0, 0), ("dis", "0.2"): (1, 1, 0)}[app, soc]
+>       rows = _cell(app, soc)
+               ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'dis', soc = '0.2', group = 'G1', ret = ((0.002, 0.9997948995433517),)
+D10 = None, G = None, xc = 0.8445003993611435, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+_______________ test_t13_missing_truths_make_the_cell_undecided ________________
+
+    def test_t13_missing_truths_make_the_cell_undecided():
+>       rows = _cell("chg", "0.8"); need = {r["id"] for r in rows}
+               ^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:443: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.8', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.4071878164441787, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+__ test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too ___
+
+    def test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too():
+>       rows = _cell("chg", "0.8"); need = {r["id"] for r in rows}
+               ^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:452: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.8', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.4071878164441787, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+___ test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading ____
+
+    def test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading():
+>       rows = _cell("chg", "0.8"); need = {r["id"] for r in rows}
+               ^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:472: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in _cell
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:423: in <listcomp>
+    rows += [_row(app, soc, "G1", ((r, s),)) for r in (0.002, 0.01, 0.05, 0.10) for s in (good, other)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.8', group = 'G1', ret = ((0.002, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.4071878164441787, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+___________ test_t13_detection_grid_must_hold_for_every_larger_share ___________
+
+    def test_t13_detection_grid_must_hold_for_every_larger_share():
+>       assert J.r_star_grid({0.002: 0.95, 0.01: 0.5, 0.05: 0.95, 0.10: 0.99}) == 0.05 and J.r_star_grid({0.002: 0.1, 0.01: 0.2, 0.05: 0.3, 0.10: 0.89}) is None
+               ^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'r_star_grid'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:483: AttributeError
+___________________ test_t13_offsets_outside_the_assumption ____________________
+
+    def test_t13_offsets_outside_the_assumption():
+        want = {("chg", "0.8"): 0.06, ("chg", "0.2"): 0.40, ("dis", "0.8"): 0.99}
+        for (app, soc), p in want.items():
+>           got = J.p_claim(app, 0.0, 0.0, XC[soc], 0.9, "보통", 10, 1 if app == "chg" else -1, delta=10.0)
+                  ^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'p_claim'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:490: AttributeError
+_______________ test_t13_smallest_share_that_makes_a_false_claim _______________
+
+    def test_t13_smallest_share_that_makes_a_false_claim():
+        x = XC["0.5"]
+>       w = J.w_flip("chg", XT, x, "보통", 10)
+            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'w_flip'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:498: AttributeError
+________________ test_t13_composition_interval_covers_the_truth ________________
+
+    def test_t13_composition_interval_covers_the_truth():
+>       r = _row("chg", "0.5", "G1", ((0.05, XT),))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:504: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = 'chg', soc = '0.5', group = 'G1', ret = ((0.05, 0.2614169554718571),)
+D10 = None, G = None, xc = 0.6258441079026611, qb = 0.9, t1 = 10.0, k = {}
+
+    def _row(app="chg", soc="0.5", group="G1", ret=((0.05, XT),), D10=None, G=None, xc=None, qb=0.9, t1=10.0, **k):
+        xc = XC[soc] if xc is None else xc
+>       D = L.step_mV(qb, xc, list(ret)) if D10 is None else D10
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'step_mV'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:288: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_registered_points_and_curve
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.0-0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.5-0.3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[1.0-1.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.0-1.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t1_ledger_refuses_impossible_moves
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t2_step_table[0.002]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t2_step_table[0.01]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t2_step_table[0.05]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t2_step_table[0.1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t2_cancel_position_and_mixing
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t3_round_trip_and_unreadable
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t4_remaining_and_full_capacity
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t5_point_rules_and_upper_bounds
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t5_point_rules_on_shapes
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[4]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[5]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[6]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[7]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_nine_examples[8]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_shapes_of_the_shares
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_lower_bound_is_zero_exactly_on_one_line
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t6_tiny_loss_differences_and_contradiction_are_handled
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_margins_by_hand
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_bundles_and_when_the_fresh_gain_is_subtracted
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_counter_classifies_known_draws
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_known_rates_and_unscattered_zero_shares
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_measurement_errors_share_the_pre_press_reading
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_h3_uses_the_same_draws_without_subtracting
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t7_bundle_verdict_needs_every_case
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t8_finite_lithium_table
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t8_matches_the_c2b_ledger
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_thresholds
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_sign_rule_is_mirrored_between_approaches
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_needed_share_returns_the_share_that_made_the_step
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_hold_compares_with_the_larger_of_the_two
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_rung_three_implies_rung_two
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_draws_match_the_closed_form[\ub099\uad00]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_draws_match_the_closed_form[\ubcf4\ud1b5]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t9_draws_match_the_closed_form[\ube44\uad00]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t10_noise_is_reproducible_and_depends_on_truth_and_set
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t10_drift_is_multiplied_by_the_rest_time
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t10_offset_is_added_against_us
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_truth_of_the_claim
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_names_point_opposite_ways
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_slowest_passing_value
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.8]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.5]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.8]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.5]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_judging_a_cell_reproduces_the_predicted_table[dis-0.2]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_missing_truths_make_the_cell_undecided
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_detection_grid_must_hold_for_every_larger_share
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_offsets_outside_the_assumption
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_smallest_share_that_makes_a_false_claim
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_covers_the_truth
+63 failed in 9.58s

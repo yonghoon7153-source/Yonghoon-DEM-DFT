@@ -1,0 +1,522 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                             [100%]
+=================================== FAILURES ===================================
+______________________________ test_t14_constants ______________________________
+
+    def test_t14_constants():
+>       assert abs(P.A_L - 28.893103448) < 1e-6 and abs(P.I1C - 2.17291955) < 1e-7 and abs(P.C_X - 10594.18209) < 1e-4
+                   ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'A_L'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:39: AttributeError
+______________ test_t14_exchange_current_is_the_regularised_form _______________
+
+    def test_t14_exchange_current_is_the_regularised_form():
+        y = lambda x: x * (1 - x)
+        g = lambda x: y(x) * (y(x) ** 2 + 1e-6) ** -0.25
+        for x in (0.02, L.XT, 0.5, XH, 0.9, 0.99, L.X0):
+>           assert abs(P.i0(x) / (0.13473163329 * g(x) / g(XH)) - 1) < 1e-9
+                       ^^^^
+E           AttributeError: 'NoneType' object has no attribute 'i0'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:46: AttributeError
+________________ test_t14_surface_solver_residual[2.7e-07-0.0] _________________
+
+k = 2.7e-07, r = 0.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+________________ test_t14_surface_solver_residual[2.7e-07-0.3] _________________
+
+k = 2.7e-07, r = 0.3
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+________________ test_t14_surface_solver_residual[2.7e-07-10.0] ________________
+
+k = 2.7e-07, r = 10.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_______________ test_t14_surface_solver_residual[2.7e-07-100.0] ________________
+
+k = 2.7e-07, r = 100.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_________________ test_t14_surface_solver_residual[0.0001-0.0] _________________
+
+k = 0.0001, r = 0.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_________________ test_t14_surface_solver_residual[0.0001-0.3] _________________
+
+k = 0.0001, r = 0.3
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+________________ test_t14_surface_solver_residual[0.0001-10.0] _________________
+
+k = 0.0001, r = 10.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+________________ test_t14_surface_solver_residual[0.0001-100.0] ________________
+
+k = 0.0001, r = 100.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+__________________ test_t14_surface_solver_residual[0.27-0.0] __________________
+
+k = 0.27, r = 0.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+__________________ test_t14_surface_solver_residual[0.27-0.3] __________________
+
+k = 0.27, r = 0.3
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_________________ test_t14_surface_solver_residual[0.27-10.0] __________________
+
+k = 0.27, r = 10.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_________________ test_t14_surface_solver_residual[0.27-100.0] _________________
+
+k = 0.27, r = 100.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+__________________ test_t14_surface_solver_residual[2.7-0.0] ___________________
+
+k = 2.7, r = 0.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+__________________ test_t14_surface_solver_residual[2.7-0.3] ___________________
+
+k = 2.7, r = 0.3
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+__________________ test_t14_surface_solver_residual[2.7-10.0] __________________
+
+k = 2.7, r = 10.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_________________ test_t14_surface_solver_residual[2.7-100.0] __________________
+
+k = 2.7, r = 100.0
+
+    @pytest.mark.parametrize("r", [0.0, 0.3, 10.0, 100.0])
+    @pytest.mark.parametrize("k", [2.7e-7, 1e-4, 0.27, 2.7])
+    def test_t14_surface_solver_residual(k, r):
+        for d in (1.3, 0.3, 1e-3, 1e-9, 0.0, -1e-9, -1e-3, -0.3, -1.3):
+>           j = P.surface_j(d, k, r)
+                ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:54: AttributeError
+_____________________ test_t14_surface_solver_known_values _____________________
+
+    def test_t14_surface_solver_known_values():
+>       assert abs(P.surface_j(0.05, 0.2, 0.0) - 0.2 * math.sinh(0.05 / (2 * VT))) < 1e-15             # 저항이 없으면 그대로의 식
+                   ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'surface_j'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:60: AttributeError
+_______________ test_t14_surface_value_is_the_one_the_model_uses _______________
+
+    def test_t14_surface_value_is_the_one_the_model_uses():
+>       x = 0.4 + 0.3 * P.grid(80)["r"] ** 2
+                        ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'grid'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:66: AttributeError
+____ test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it ____
+
+    def test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it():
+>       assert [P.area_ratio(v) for v in (0.5, 1.0, 2.0)] == [2.0, 1.0, 0.5]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <tuple_iterator object at 0x7efdb3b14040>
+
+>   assert [P.area_ratio(v) for v in (0.5, 1.0, 2.0)] == [2.0, 1.0, 0.5]
+            ^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'area_ratio'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:72: AttributeError
+___________________ test_t14_isolated_group_carries_nothing ____________________
+
+    def test_t14_isolated_group_carries_nothing():
+>       s = P.run([_g(0.9), _g(0.1, x=L.XT, f=0.0)], I=0.1, T=1 * H)
+            ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:79: AttributeError
+_______________ test_t14_series_resistance_is_per_particle_area ________________
+
+    def test_t14_series_resistance_is_per_particle_area():
+>       s = P.run([_g(r=100.0, D=1000.0)], V=3.5, T=600.0)
+            ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:88: AttributeError
+__________ test_t14_resistance_and_reaction_factor_slow_a_group_down ___________
+
+    def test_t14_resistance_and_reaction_factor_slow_a_group_down():
+        for kw in (dict(r=30.0), dict(f=1e-4)):
+>           s = P.run([_g(0.9, x=L.X0), _g(0.1, x=L.X0, **kw)], I=0.1, T=2 * H)
+                ^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:96: AttributeError
+_________ test_t14_rest_exchanges_lithium_through_the_common_potential _________
+
+    def test_t14_rest_exchanges_lithium_through_the_common_potential():
+>       s = P.run([_g(0.9, x=0.6), _g(0.1, x=0.7)], T=200 * H)
+            ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:102: AttributeError
+_________________ test_t14_start_potential_matches_the_solver __________________
+
+    def test_t14_start_potential_matches_the_solver():
+>       gs = [_g(0.85, x=0.5), _g(0.05, x=L.XT, r=30.0), _g(0.1, x=0.8, f=1e-3)]
+              ^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+w = 0.85, x = 0.5, k = {}
+
+    def _g(w=1.0, x=XH, **k):
+>       return P.Group(w=w, x=x, **k)
+               ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'Group'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:34: AttributeError
+_ test_t14_limits_stop_the_segment_and_a_segment_already_past_the_limit_has_no_length _
+
+    def test_t14_limits_stop_the_segment_and_a_segment_already_past_the_limit_has_no_length():
+>       s = P.run([_g(x=L.X0)], I=0.1, V_hi=3.9)
+            ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:117: AttributeError
+____________________ test_t14_ramp_ends_at_the_new_contact _____________________
+
+    def test_t14_ramp_ends_at_the_new_contact():
+>       s = P.run([_g(0.9), _g(0.05, x=L.XT, f=0.0), _g(0.05, r=30.0)], T=60.0, to=[(1.0, 0.0), (0.1, 0.0), (1.0, 0.0)])
+            ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'run'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:131: AttributeError
+___________________ test_t11_steps_of_the_readout_procedure ____________________
+
+    def test_t11_steps_of_the_readout_procedure():
+        z = {"0.8": 0.8025759, "0.5": 0.5064487, "0.2": 0.2103215}
+>       assert all(abs(R.Z[s] - z[s]) < 5e-7 for s in SOC)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <tuple_iterator object at 0x7efdb3ef9f00>
+
+>   assert all(abs(R.Z[s] - z[s]) < 5e-7 for s in SOC)
+                   ^^^
+E   AttributeError: 'NoneType' object has no attribute 'Z'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:139: AttributeError
+______________________ test_t11_slow_particle_operations _______________________
+
+    def test_t11_slow_particle_operations():
+        std, d3 = [("I", 0.1, 4.3), ("V", 4.3, 0.01, 10)], lambda c: [("I", -c, 3.0)]
+        want = {"O1": (std, d3(0.2)), "O2": (std, d3(0.1)), "O3": (std, d3(0.05)), "O4": (std, d3(0.025)),
+                "O5": (std, d3(0.1) + [("R", 1)] + d3(0.05)), "O6": (std, d3(0.1) + [("R", 10)] + d3(0.05)),
+                "O7": (std, d3(0.1) + [("V", 3.0, 0.01, 24)]), "O8": (std, [("I", -0.1, 2.6), ("V", 2.6, None, 24)]),
+                "O9": (std[:1], d3(0.1)), "O10": (std, d3(0.1) + [("V", 3.0, None, 24)]),
+                "O11": ([("I", 0.025, 4.3), ("V", 4.3, 0.01, 10)], d3(0.025)), "O12": ([("I", 0.1, 4.3), ("V", 4.3, None, 24)], [("I", -0.1, 2.6), ("V", 2.6, None, 24)])}
+>       assert R.OPS == want
+               ^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'OPS'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:161: AttributeError
+_________________________ test_t11_slow_particle_runs __________________________
+
+    def test_t11_slow_particle_runs():
+>       runs = R.b_runs()
+               ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'b_runs'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:165: AttributeError
+_______ test_t11_scaled_reference_scales_currents_and_the_cutoff_current _______
+
+    def test_t11_scaled_reference_scales_currents_and_the_cutoff_current():
+>       c, d = R.scaled(R.OPS["O12"], 2.0)
+               ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'scaled'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:182: AttributeError
+________________ test_t11_truth_list_has_the_registered_counts _________________
+
+    def test_t11_truth_list_has_the_registered_counts():
+>       t = R.truths()
+            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'truths'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:188: AttributeError
+___________________________ test_t11_truth_contents ____________________________
+
+    def test_t11_truth_contents():
+>       t = {x["id"]: x for x in R.truths()}
+                                 ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'truths'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:199: AttributeError
+____________________________ test_t11_front_groups _____________________________
+
+    def test_t11_front_groups():
+>       g = R.front(_one(group="G1"))
+            ^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'front'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:221: AttributeError
+________________ test_t11_pressing_changes_only_what_it_should _________________
+
+    def test_t11_pressing_changes_only_what_it_should():
+>       t = next(x for x in R.truths() if x["group"] == "G1" and x["ret"][0][:3] == (0.05, L.XT, 0.1))
+                            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'truths'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:234: AttributeError
+___________ test_t11_exact_cancellation_uses_the_actual_composition ____________
+
+    def test_t11_exact_cancellation_uses_the_actual_composition():
+>       t = next(x for x in R.truths() if x["group"] == "G3" and x["cancel"] and x["soc"] == "0.8")
+                            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'truths'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:255: AttributeError
+_______________________ test_t11_play_follows_the_steps ________________________
+
+    def test_t11_play_follows_the_steps():
+>       g, rec = R.play([_g(x=0.7)], [("I", 0.1, 3.8), ("V", 3.8, 0.05, None), ("R", 2), ("V", 3.7, None, 1.5), ("Q", 0.1, 0.03), ("I", -0.05, 3.7)])
+                 ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'play'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:264: AttributeError
+____________________ test_t12_cycle_capacities_and_the_cut _____________________
+
+    def test_t12_cycle_capacities_and_the_cut():
+        rec = [dict(step=s, q=q, T=1.0, stop="", cur=c) for s, q, c in [(("I", 0.1, 4.3), 0.8, 0.1), (("V", 4.3, 0.01, None), 0.05, 0.01), (("I", -0.05, 3.57), -0.7, -0.05), (("I", -0.05, 3.0), -0.12, -0.05)]]
+>       assert R.q_charge(rec) == pytest.approx(0.85, abs=1e-15) and R.q_discharge(rec) == pytest.approx(0.82, abs=1e-15) and R.q_cut(rec) == pytest.approx(0.70, abs=1e-15)
+               ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'q_charge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:276: AttributeError
+______________ test_t12_observables_subtract_the_unpressed_branch ______________
+
+    def test_t12_observables_subtract_the_unpressed_branch():
+        p = dict(V1=3.8000, V2=3.8021, V10=3.8033, g=0.42, Qa=0.94, Qb=0.89, Qa357=0.86, Qb357=0.81, g357=0.40)
+        u = dict(V1=3.8000, V2=3.7999, V10=3.7995, g=0.38, g357=0.37)
+>       o = R.observe(p, u)
+            ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'observe'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:282: AttributeError
+_________ test_t12_cut_at_357_is_the_charge_when_the_voltage_passes_it _________
+
+    def test_t12_cut_at_357_is_the_charge_when_the_voltage_passes_it():
+>       _, rec = R.play([_g(x=0.8)], [("I", -0.05, 3.57), ("I", -0.05, 3.0)])
+                 ^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'play'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:287: AttributeError
+_______________________ test_t12_slow_particle_map_reads _______________________
+
+    def test_t12_slow_particle_map_reads():
+        rec = [dict(step=s, q=q, T=1.0, stop="", cur=c) for s, q, c in [(("I", 0.1, 4.3), 0.80, 0.1), (("V", 4.3, 0.01, 10), 0.08, 0.01), (("I", -0.1, 3.0), -0.7, -0.1), (("R", 10), 0.0, 0.0), (("I", -0.05, 3.0), -0.09, -0.05)]]
+>       c = R.b_read(rec[:2], rec[2:])
+            ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'b_read'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:295: AttributeError
+____________________ test_t12_crossings_are_grid_intervals _____________________
+
+    def test_t12_crossings_are_grid_intervals():
+        v = [0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+        m = [0.02, 0.18, 0.53, 0.96, 0.94, 0.97]
+>       assert R.crossing(v, m, 0.05) == (0.3, 1.0) and R.crossing(v, m, 0.5) == (1.0, 3.0)
+               ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'crossing'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:302: AttributeError
+__________________________ test_one_truth_end_to_end ___________________________
+
+    def test_one_truth_end_to_end():
+>       ts = [x for x in R.truths() if x["app"] == "chg" and x["soc"] == "0.5" and x["t1"] == 2]
+                         ^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'truths'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py:310: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_constants
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_exchange_current_is_the_regularised_form
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7e-07-0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7e-07-0.3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7e-07-10.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7e-07-100.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.0001-0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.0001-0.3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.0001-10.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.0001-100.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.27-0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.27-0.3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.27-10.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[0.27-100.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7-0.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7-0.3]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7-10.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_residual[2.7-100.0]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_solver_known_values
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_surface_value_is_the_one_the_model_uses
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_isolated_group_carries_nothing
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_series_resistance_is_per_particle_area
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_resistance_and_reaction_factor_slow_a_group_down
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_rest_exchanges_lithium_through_the_common_potential
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_start_potential_matches_the_solver
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_limits_stop_the_segment_and_a_segment_already_past_the_limit_has_no_length
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t14_ramp_ends_at_the_new_contact
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_steps_of_the_readout_procedure
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_slow_particle_operations
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_slow_particle_runs
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_scaled_reference_scales_currents_and_the_cutoff_current
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_truth_list_has_the_registered_counts
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_truth_contents
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_front_groups
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_pressing_changes_only_what_it_should
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_exact_cancellation_uses_the_actual_composition
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t11_play_follows_the_steps
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t12_cycle_capacities_and_the_cut
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t12_observables_subtract_the_unpressed_branch
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t12_cut_at_357_is_the_charge_when_the_voltage_passes_it
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t12_slow_particle_map_reads
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_t12_crossings_are_grid_intervals
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3_model.py::test_one_truth_end_to_end
+44 failed in 0.68s
