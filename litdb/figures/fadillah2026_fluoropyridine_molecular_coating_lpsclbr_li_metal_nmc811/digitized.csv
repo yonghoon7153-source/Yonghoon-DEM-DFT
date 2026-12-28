@@ -1,0 +1,171 @@
+figure,series,x,x_unit,y,y_unit,source,error,note
+Fig. S9,ionic conductivity Py,1,wt% added,2.83,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 1.64 at 2.5 wt% recovered
+Fig. S9,ionic conductivity Py,2.5,wt% added,1.63,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 1.64 at 2.5 wt% recovered
+Fig. S9,ionic conductivity Py,10,wt% added,0.25,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 1.64 at 2.5 wt% recovered
+Fig. S9,ionic conductivity 3FP,0,wt% added,4.15,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 4.14 and 3.11 recovered; error bars drawn about 0.1-0.3 (meaning not stated)
+Fig. S9,ionic conductivity 3FP,1,wt% added,3.82,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 4.14 and 3.11 recovered; error bars drawn about 0.1-0.3 (meaning not stated)
+Fig. S9,ionic conductivity 3FP,2.5,wt% added,3.11,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 4.14 and 3.11 recovered; error bars drawn about 0.1-0.3 (meaning not stated)
+Fig. S9,ionic conductivity 3FP,10,wt% added,3.02,mS/cm,digitized,0.03,figure read (axis ticks to pixels); printed 4.14 and 3.11 recovered; error bars drawn about 0.1-0.3 (meaning not stated)
+Fig. S4b,TGA residual weight at 500 C,pristine,sample,99.3,%,digitized,0.1,figure read (axis ticks to pixels)
+Fig. S4b,TGA residual weight at 500 C,THF-treated,sample,98.2,%,digitized,0.1,figure read (axis ticks to pixels)
+Fig. S4b,TGA residual weight at 500 C,3FP,sample,97.2,%,digitized,0.1,figure read (axis ticks to pixels)
+Fig. S4b,TGA residual weight at 500 C,2FP,sample,96.6,%,digitized,0.1,figure read (axis ticks to pixels)
+Fig. S4b,TGA residual weight at 500 C,Py,sample,95.8,%,digitized,0.1,figure read (axis ticks to pixels)
+Fig. S13b,residual current end of step (panel label Py),3.0,V cell,0.02,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13b,residual current end of step (panel label Py),3.3,V cell,0.038,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13b,residual current end of step (panel label Py),3.6,V cell,0.041,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13b,residual current end of step (panel label Py),3.9,V cell,0.046,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13b,residual current end of step (panel label Py),4.2,V cell,0.049,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13b,residual current end of step (panel label Py),4.5,V cell,0.05,uA/cm2,digitized,0.002,figure read (axis ticks to pixels); curve coincides with raw files named 2FPPSS
+Fig. S13c,residual current end of step (panel label 2FP),3.0,V cell,0.037,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S13c,residual current end of step (panel label 2FP),3.3,V cell,0.032,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S13c,residual current end of step (panel label 2FP),3.6,V cell,0.035,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S13c,residual current end of step (panel label 2FP),3.9,V cell,0.036,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S13c,residual current end of step (panel label 2FP),4.2,V cell,0.039,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S13c,residual current end of step (panel label 2FP),4.5,V cell,0.043,uA/cm2,digitized,0.002,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,3.0,V cell,0.094,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,3.3,V cell,0.071,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,3.6,V cell,0.089,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,3.9,V cell,0.107,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,4.2,V cell,0.11,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S14b,areal charge 3FP as plotted,4.5,V cell,0.113,mC/cm2,digitized,0.003,figure read (axis ticks to pixels)
+Fig. S16,voltage range during CTTA pristine,min after start,,-0.021,V vs Li,digitized,0.002,figure read (axis ticks to pixels); short spike above 0.08 V at t=0 ignored
+Fig. S16,voltage range during CTTA pristine,cutoff,,0.05,V vs Li,digitized,0.002,figure read (axis ticks to pixels); short spike above 0.08 V at t=0 ignored
+Fig. S16,voltage range during CTTA 3FP,min after start,,-0.017,V vs Li,digitized,0.002,figure read (axis ticks to pixels); short spike above 0.08 V at t=0 ignored
+Fig. S16,voltage range during CTTA 3FP,cutoff,,0.05,V vs Li,digitized,0.002,figure read (axis ticks to pixels); short spike above 0.08 V at t=0 ignored
+Fig. S15a,last time shown,pristine last 1 V cutoff,,73,h,digitized,2,figure read (axis ticks to pixels)
+Fig. S15a,last time shown,pristine trace end,,91,h,digitized,2,figure read (axis ticks to pixels)
+Fig. S15a,last time shown,3FP axis end,,200,h,digitized,2,figure read (axis ticks to pixels)
+Fig. S15b,CE pristine first four cycles,1,cycle,93,%,digitized,1,figure read (axis ticks to pixels)
+Fig. S15b,CE pristine first four cycles,2,cycle,94,%,digitized,1,figure read (axis ticks to pixels)
+Fig. S15b,CE pristine first four cycles,3,cycle,95,%,digitized,1,figure read (axis ticks to pixels)
+Fig. S15b,CE pristine first four cycles,4,cycle,95.5,%,digitized,1,figure read (axis ticks to pixels)
+Fig. 4a,residual current pristine (mean of last 10 min),3.0,V cell,0.0117,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,residual current pristine (mean of last 10 min),3.3,V cell,0.0143,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,residual current pristine (mean of last 10 min),3.6,V cell,0.0204,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,residual current pristine (mean of last 10 min),3.9,V cell,0.0297,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,residual current pristine (mean of last 10 min),4.2,V cell,0.0404,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,residual current pristine (mean of last 10 min),4.5,V cell,0.0503,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),3.0,V cell,0.0096,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),3.3,V cell,0.0115,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),3.6,V cell,0.015,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),3.9,V cell,0.0184,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),4.2,V cell,0.0211,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4b,residual current 3FP (mean of last 10 min),4.5,V cell,0.0234,uA/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet
+Fig. 4a,charge per 1 h step pristine,3.0,V cell,0.138,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4a,charge per 1 h step pristine,3.3,V cell,0.101,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4a,charge per 1 h step pristine,3.6,V cell,0.132,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4a,charge per 1 h step pristine,3.9,V cell,0.178,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4a,charge per 1 h step pristine,4.2,V cell,0.234,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4a,charge per 1 h step pristine,4.5,V cell,0.285,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,3.0,V cell,0.095,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,3.3,V cell,0.072,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,3.6,V cell,0.089,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,3.9,V cell,0.107,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,4.2,V cell,0.12,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4b,charge per 1 h step 3FP,4.5,V cell,0.129,mC/cm2,raw,,PSS_LPSClBr / PSS_3FP_LPSClBr sheet; integral 0-3600 s
+Fig. 4c,CTTA accumulated charge pristine,10,h,12,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,25,h,17,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,50,h,24,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,75,h,32,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,100,h,37,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,125,h,45,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge pristine,150,h,73.5,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,10,h,5,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,25,h,7,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,50,h,9,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,75,h,11.1,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,100,h,12.1,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,125,h,14.1,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4c,CTTA accumulated charge 3FP,150,h,15.1,uAh,raw,,CTTA_Charge sheet; interpolated
+Fig. 4d,forward-sweep charge OCV to limit pristine at 0.2 mV/s,3.0 V (3rd),,392,mC/cm2,raw,,CV_LPSClBr sheet; printed 392 1156 8460 15902; at 0.1 mV/s twice as large
+Fig. 4d,forward-sweep charge OCV to limit pristine at 0.2 mV/s,3.5 V (2nd),,1156,mC/cm2,raw,,CV_LPSClBr sheet; printed 392 1156 8460 15902; at 0.1 mV/s twice as large
+Fig. 4d,forward-sweep charge OCV to limit pristine at 0.2 mV/s,4.0 V,,8460,mC/cm2,raw,,CV_LPSClBr sheet; printed 392 1156 8460 15902; at 0.1 mV/s twice as large
+Fig. 4d,forward-sweep charge OCV to limit pristine at 0.2 mV/s,4.5 V,,15903,mC/cm2,raw,,CV_LPSClBr sheet; printed 392 1156 8460 15902; at 0.1 mV/s twice as large
+Fig. 4e,forward-sweep charge OCV to limit 3FP at 0.2 mV/s,3.0 V (3rd),,232,mC/cm2,raw,,CV_3FP_LPSClBr sheet; printed 232 525 1473 1536
+Fig. 4e,forward-sweep charge OCV to limit 3FP at 0.2 mV/s,3.5 V (2nd),,524,mC/cm2,raw,,CV_3FP_LPSClBr sheet; printed 232 525 1473 1536
+Fig. 4e,forward-sweep charge OCV to limit 3FP at 0.2 mV/s,4.0 V,,1473,mC/cm2,raw,,CV_3FP_LPSClBr sheet; printed 232 525 1473 1536
+Fig. 4e,forward-sweep charge OCV to limit 3FP at 0.2 mV/s,4.5 V,,1536,mC/cm2,raw,,CV_3FP_LPSClBr sheet; printed 232 525 1473 1536
+Fig. 4d,peak current near 0.3 V pristine by cycle,1,cycle,2.94,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,2,cycle,5.22,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,3,cycle,9.89,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,4,cycle,14.84,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,5,cycle,15.7,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,6,cycle,17.08,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4d,peak current near 0.3 V pristine by cycle,7,cycle,18.65,mA/cm2,raw,,CV_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,1,cycle,1.86,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,2,cycle,1.89,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,3,cycle,1.86,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,4,cycle,1.95,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,5,cycle,1.97,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,6,cycle,1.97,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 4e,peak current near 0.3 V 3FP by cycle,7,cycle,2.07,mA/cm2,raw,,CV_3FP_LPSClBr sheet; maxima
+Fig. 3a,last current step completed without voltage drop,LPSClBr-THF,sample,1.5,mA/cm2,raw,0.1,CCD sheet; current = 1 mAh/cm2 / half-cycle length; LPSClBr-THF not plotted in the paper
+Fig. 3a,last current step completed without voltage drop,LPSClBr,sample,1.9,mA/cm2,raw,0.1,CCD sheet; current = 1 mAh/cm2 / half-cycle length; LPSClBr-THF not plotted in the paper
+Fig. 3a,last current step completed without voltage drop,Py,sample,1.9,mA/cm2,raw,0.1,CCD sheet; current = 1 mAh/cm2 / half-cycle length; LPSClBr-THF not plotted in the paper
+Fig. 3a,last current step completed without voltage drop,2FP,sample,2.3,mA/cm2,raw,0.1,CCD sheet; current = 1 mAh/cm2 / half-cycle length; LPSClBr-THF not plotted in the paper
+Fig. 3a,last current step completed without voltage drop,3FP,sample,2.9,mA/cm2,raw,0.1,CCD sheet; current = 1 mAh/cm2 / half-cycle length; LPSClBr-THF not plotted in the paper
+Fig. 3a,current step in which the drop starts,LPSClBr-THF,sample,1.6,mA/cm2,raw,0.1,CCD sheet; paper labels 1.9 1.9 2.4 3.1 (THF not shown)
+Fig. 3a,current step in which the drop starts,LPSClBr,sample,2.0,mA/cm2,raw,0.1,CCD sheet; paper labels 1.9 1.9 2.4 3.1 (THF not shown)
+Fig. 3a,current step in which the drop starts,Py,sample,2.0,mA/cm2,raw,0.1,CCD sheet; paper labels 1.9 1.9 2.4 3.1 (THF not shown)
+Fig. 3a,current step in which the drop starts,2FP,sample,2.4,mA/cm2,raw,0.1,CCD sheet; paper labels 1.9 1.9 2.4 3.1 (THF not shown)
+Fig. 3a,current step in which the drop starts,3FP,sample,3.0,mA/cm2,raw,0.1,CCD sheet; paper labels 1.9 1.9 2.4 3.1 (THF not shown)
+Fig. 3b,median |V| within 2 h pristine,5,h,20.0,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,100,h,20.6,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,125,h,20.6,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,150,h,18.3,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,200,h,17.5,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,300,h,15.5,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,380,h,15.7,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h pristine,400,h,1.1,mV,raw,,Stripping_Platting sheet; 1 mA/cm2 1 mAh/cm2
+Fig. 3b,median |V| within 2 h 3FP,5,h,31.7,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 3FP,100,h,34.0,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 3FP,400,h,34.6,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 3FP,1000,h,33.5,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 3FP,2000,h,40.0,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 3FP,3000,h,41.0,mV,raw,,Stripping_Platting sheet
+Fig. 3b,median |V| within 2 h 2FP,5,h,34.9,mV,raw,,Stripping_Platting sheet; record ends at 633 h
+Fig. 3b,median |V| within 2 h 2FP,100,h,35.0,mV,raw,,Stripping_Platting sheet; record ends at 633 h
+Fig. 3b,median |V| within 2 h 2FP,400,h,39.4,mV,raw,,Stripping_Platting sheet; record ends at 633 h
+Fig. 3b,median |V| within 2 h 2FP,600,h,40.9,mV,raw,,Stripping_Platting sheet; record ends at 633 h
+Fig. 3c,final strip time (= mAh/cm2 at 1 mA/cm2),pristine,sample,7.64,h,raw,0.02,Aurbach sheets; printed QS 7.00 and 9.69
+Fig. 3c,final strip time (= mAh/cm2 at 1 mA/cm2),3FP,sample,9.7,h,raw,0.02,Aurbach sheets; printed QS 7.00 and 9.69
+Fig. 5a,first cycle end points pristine,charge,,252.3,mAh/g,raw,,ab_charge_discharge sheet; text prints 198.2 discharge
+Fig. 5a,first cycle end points pristine,discharge,,188.9,mAh/g,raw,,ab_charge_discharge sheet; text prints 198.2 discharge
+Fig. 5b,first cycle end points 3FP,charge,,257.1,mAh/g,raw,,ab_charge_discharge sheet; text prints 201.96 discharge
+Fig. 5b,first cycle end points 3FP,discharge,,200.4,mAh/g,raw,,ab_charge_discharge sheet; text prints 201.96 discharge
+Fig. 5d,discharge capacity pristine,1,cycle,166.56,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity pristine,2,cycle,157.01,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity pristine,3,cycle,137.2,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity pristine,50,cycle,105.8,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity pristine,100,cycle,88.9,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity 3FP,1,cycle,174.86,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity 3FP,2,cycle,165.39,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity 3FP,3,cycle,157.4,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity 3FP,50,cycle,142.2,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 5d,discharge capacity 3FP,100,cycle,142.6,mAh/g,raw,,d_long_term_cycling sheet
+Fig. 2c,Raman PS4 peak position,LPSClBr,sample,416.9,cm-1,raw,0.3,Main_Raman sheet; parabola above half height; point spacing 0.7
+Fig. 2c,Raman PS4 peak position,Py,sample,416.4,cm-1,raw,0.3,Main_Raman sheet; parabola above half height; point spacing 0.7
+Fig. 2c,Raman PS4 peak position,2FP,sample,416.3,cm-1,raw,0.3,Main_Raman sheet; parabola above half height; point spacing 0.7
+Fig. 2c,Raman PS4 peak position,3FP,sample,415.3,cm-1,raw,0.3,Main_Raman sheet; parabola above half height; point spacing 0.7
+Fig. S7,F 1s area / S 2p area (each divided by sweeps),LPSClBr,sample,0.032,ratio,raw,0.002,XPS narrow scans; F 1s measured 10 Mar; sweeps F 1s 35/35/45/45 and S 2p 45 (6 Mar); same ratio in the 6 Mar survey scan 0.034-0.046; F 1s of LPSClBr and Py is not printed in the paper
+Fig. S7,F 1s area / S 2p area (each divided by sweeps),Py,sample,0.044,ratio,raw,0.004,XPS narrow scans; F 1s measured 10 Mar; sweeps F 1s 35/35/45/45 and S 2p 45 (6 Mar); same ratio in the 6 Mar survey scan 0.028-0.043; F 1s of LPSClBr and Py is not printed in the paper
+Fig. S7,F 1s area / S 2p area (each divided by sweeps),2FP,sample,0.046,ratio,raw,0.001,XPS narrow scans; F 1s measured 6 Mar; sweeps F 1s 35/35/45/45 and S 2p 45 (6 Mar); same ratio in the 6 Mar survey scan 0.031-0.043; F 1s of LPSClBr and Py is not printed in the paper
+Fig. S7,F 1s area / S 2p area (each divided by sweeps),3FP,sample,0.039,ratio,raw,0.001,XPS narrow scans; F 1s measured 9 Mar; sweeps F 1s 35/35/45/45 and S 2p 45 (6 Mar); same ratio in the 6 Mar survey scan 0.034-0.047; F 1s of LPSClBr and Py is not printed in the paper
+Fig. S7,F 1s position (C 1s at 284.8),LPSClBr,sample,685.4,eV,raw,0.1,XPS files
+Fig. S7,F 1s position (C 1s at 284.8),Py,sample,685.3,eV,raw,0.1,XPS files
+Fig. S7,F 1s position (C 1s at 284.8),2FP,sample,685.6,eV,raw,0.1,XPS files
+Fig. S7,F 1s position (C 1s at 284.8),3FP,sample,685.4,eV,raw,0.1,XPS files
+Fig. S7,N 1s area per sweep,Py,sample,12.7,counts eV per sweep,raw,0.9,XPS files; 25 sweeps; no N 1s file for LPSClBr
+Fig. S7,N 1s area per sweep,2FP,sample,3.8,counts eV per sweep,raw,1.1,XPS files; 35 sweeps; no N 1s file for LPSClBr
+Fig. S7,N 1s area per sweep,3FP,sample,3.3,counts eV per sweep,raw,1.3,XPS files; 15 sweeps; no N 1s file for LPSClBr
+Fig. 5e,S 2p fit area share pristine after 100 cycles,P-Sx-P,,57.6,%,raw,,S2p_LPSClBr sheet (Fig5 xps)
+Fig. 5e,S 2p fit area share pristine after 100 cycles,PS4,,40.1,%,raw,,S2p_LPSClBr sheet (Fig5 xps)
+Fig. 5e,S 2p fit area share pristine after 100 cycles,SOx,,2.2,%,raw,,S2p_LPSClBr sheet (Fig5 xps)
+Fig. 5f,S 2p fit area share 3FP after 100 cycles,P-Sx-P,,34.9,%,raw,,S2p_3FP_LPSClBr sheet (Fig5 xps)
+Fig. 5f,S 2p fit area share 3FP after 100 cycles,PS4,,62.2,%,raw,,S2p_3FP_LPSClBr sheet (Fig5 xps)
+Fig. 5f,S 2p fit area share 3FP after 100 cycles,SOx,,2.8,%,raw,,S2p_3FP_LPSClBr sheet (Fig5 xps)
+Fig. 5e,P 2p fit area share pristine after 100 cycles,P-Sx-P,,17.1,%,raw,,P2p_LPSClBr sheet (Fig5 xps)
+Fig. 5e,P 2p fit area share pristine after 100 cycles,PS4,,82.9,%,raw,,P2p_LPSClBr sheet (Fig5 xps)
+Fig. 5f,P 2p fit area share 3FP after 100 cycles,P-Sx-P,,11.1,%,raw,,P2p_3FP_LPSClBr sheet (Fig5 xps)
+Fig. 5f,P 2p fit area share 3FP after 100 cycles,PS4,,88.9,%,raw,,P2p_3FP_LPSClBr sheet (Fig5 xps)
