@@ -1,0 +1,47 @@
+{
+ "cases": 15552,
+ "rows": 233280,
+ "elapsed_s": 19.3,
+ "zero_noise_misses_H1_H2": 0,
+ "verdict_L4": {
+  "H1": {
+   "false_death": 0.019,
+   "false_comfort": 0.041,
+   "contradiction": 0.003,
+   "n": 11664,
+   "usable": true
+  },
+  "H2": {
+   "false_death": 0.018,
+   "false_comfort": 0.043,
+   "contradiction": 0.108,
+   "n": 23328,
+   "usable": true
+  },
+  "H3": {
+   "false_death": 1.0,
+   "false_comfort": 1.0,
+   "contradiction": 1.0,
+   "n": 23328,
+   "usable": false
+  },
+  "H4": {
+   "false_death": 1.0,
+   "false_comfort": 0.042,
+   "contradiction": 0.005,
+   "n": 15552,
+   "usable": false
+  },
+  "H5": {
+   "false_death": 1.0,
+   "false_comfort": 0.012,
+   "contradiction": 0.003,
+   "n": 11664,
+   "usable": false
+  }
+ },
+ "sentences": {
+  "L4": "ρ 와 신품 몫의 회복이 사이클 수와 무관하다는 것을 따로 보였을 때만",
+  "모순": false
+ }
+}

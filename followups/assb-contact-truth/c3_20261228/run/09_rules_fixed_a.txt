@@ -1,0 +1,19 @@
+2026-12-28T00:32:58Z
+# 규칙 고정 a — 장부와 판정기 (설계서 §2 · §4-5 · §4-6 · §4-7 · 읽기 §12-2). 시험 64 통과 (01_red 63 실패 → 02_green 64) · 변이 54 / 54 (03_mutation_a). C3a 의 수치를 보기 전에 적는다.
+2570115b9ac8a8162f95e4b80ea8330cade182c32ffa82a4699ede60e50a4b49  followups/assb-contact-truth/DESIGN_C3_v1.md
+a656a1b7092453b7495e43cbea57899570fa34118a1ad507e4ec7493918dcc3e  followups/assb-contact-truth/c3_20261228/c3_ledger.py
+72db7c6160091f32b9a96c0bb5aeb6d73fa36455f76836ebb88ec56688de9865  followups/assb-contact-truth/c3_20261228/c3_judge.py
+3796b3625908152036238d3de914a36caf9cb69aa778eb15fff6a72d02cdbf26  followups/assb-contact-truth/c3_20261228/test_c3.py
+851cfb1e535e9f14e51877235f1c800d02ea216c958913424f60baa064ca0e79  followups/assb-contact-truth/c3_20261228/mutate_c3.py
+d44c2c1d4618e4d2ed07cbe232f7d1bb40b4ee2bd3933daeddd8b3f6b5df307b  followups/assb-contact-truth/c3_20261228/c3a_run.py
+8b081311d8db4e083001d8f6fe6e50b66bb23b67ab3bce7c453395ab7a8671e4  followups/assb-contact-truth/c1_20261124/c1_truth.py
+a21d15677bad3e403208d1d246385596e03275a474a03619c783b6da025ea821  followups/assb-contact-truth/c1_20261124/c1_memguard.py
+533bc84aa9ed97de16061814143fccb8ac076ee1b2f555206b80a7245e98ca00  followups/assb-contact-truth/c1_20261124/run_step.sh
+17f70b60524e882742bafd3a1f49d47aae2b813a321bbb0a1d4a02564397d4b4  followups/assb-contact-truth/c1_20261124/spikes6/s6_registered.json
+fd103d6de580254ca90b26e36ba513408c4f48dbf9c82768262536483369cfbc  followups/assb-contact-truth/c2_20261224/c2b_ocv.py
+b9b9b7d21721ce4bb8e5879a789a31c204aa84ea97e198901ecde00eb3898f88  followups/assb-contact-truth/c2_20261224/c2_width.py
+2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68  pip_freeze.txt
+# --- 읽기 (§12-2 의 25 개를 그대로 쓴다) · 여기서 더 적는 것 ---
+# a  01_red 뒤에 시험 파일이 세 군데 바뀌었다: 검출 한계의 자릿수 (설계서가 비관 묶음을 '10 %' 처럼 적어 그 자릿수까지만 견줌) · 느린 무리 행에 유지 끝 조성을 넣음 · 2 단의 두 부호. 변이 하나 (거짓 죽음을 보지 않음) 가 살아남아 시험 한 줄을 더했다. 구현은 그때 바꾸지 않았다.
+# b  '폭의 평균' = 사례마다의 평균 폭을 다시 평균한 것 (모순뿐인 사례는 빼고).
+# c  이 시각까지 본 C3 의 수치는 없다. 설계 때의 거친 뽑기 (§2-5 마지막 문단) 와 셋째 검토자의 셈만 알고 있다.

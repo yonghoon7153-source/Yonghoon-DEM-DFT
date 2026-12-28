@@ -1,0 +1,13 @@
+T0 (C3a · 장부): 2026-12-28T00:24:34Z  (새 폴더의 코드 첫 줄을 쓰기 직전 · 작성 시간 포함 · 상한 T0 + 1 h)
+승인: DESIGN_C3_v1.md §12-1 (F1–F11 권고대로) · 읽기 고정: §12-2 (커밋 741cdd4a)
+순서: §8 의 1 대로 장부 (T1–T8) 와 판정기 (T9 · T10 · T13) 의 시험 · 구현 · 변이 · 규칙 고정을 모두 이 시계 안에서 한다. 모형 · 절차 (T11 · T12 · T14) 는 둘째 시계다.
+repo_head: 741cdd4a1c2c5435131df3110183349ff4869699
+repo_dirty: 0  (새 폴더 제외)
+design_sha256: 2570115b9ac8a8162f95e4b80ea8330cade182c32ffa82a4699ede60e50a4b49
+copy_base: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+copy_dirty: 0
+diff e9b1d29..HEAD degradation-degeneracy lines: 0
+disk_free: 54096113664
+mem_total_kB: 16473208
+nproc --all: 4
+loadavg: 0.07 0.02 0.00

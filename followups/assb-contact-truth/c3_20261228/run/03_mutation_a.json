@@ -1,0 +1,434 @@
+[
+ {
+  "i": 0,
+  "file": "c3_ledger.py",
+  "name": "* D 부호 뒤집기",
+  "status": "잡힘",
+  "tail": "1 failed, 6 passed in 1.31s",
+  "first": "test_t2_step_table[0.002] - assert 1.0223235233339685 <= 0..."
+ },
+ {
+  "i": 1,
+  "file": "c3_ledger.py",
+  "name": "* x_top 과 x0 바꾸기 (거꾸로 풀기)",
+  "status": "잡힘",
+  "tail": "1 failed, 11 passed in 1.32s",
+  "first": "test_t3_round_trip_and_unreadable - assert (0.050000000000..."
+ },
+ {
+  "i": 2,
+  "file": "c3_ledger.py",
+  "name": "* x_top 과 x0 바꾸기 (등록점)",
+  "status": "잡힘",
+  "tail": "1 failed in 1.25s",
+  "first": "test_t1_registered_points_and_curve - assert ((0.999794899..."
+ },
+ {
+  "i": 3,
+  "file": "c3_ledger.py",
+  "name": "* 신품 증가분을 안 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 32 passed in 1.89s",
+  "first": "test_t7_h3_uses_the_same_draws_without_subtracting - Asser..."
+ },
+ {
+  "i": 4,
+  "file": "c3_ledger.py",
+  "name": "* L4 에서 '줄지 않는다' 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 16 passed in 1.43s",
+  "first": "test_t6_nine_examples[1] - assert (np.float64(0.1) <= 1e-12)"
+ },
+ {
+  "i": 5,
+  "file": "c3_ledger.py",
+  "name": "* rho_lo 의 1 상한 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed in 1.54s",
+  "first": "test_t6_tiny_loss_differences_and_contradiction_are_handled"
+ },
+ {
+  "i": 6,
+  "file": "c3_ledger.py",
+  "name": "* 남은 용량의 접근 바꾸기",
+  "status": "잡힘",
+  "tail": "1 failed, 12 passed in 1.40s",
+  "first": "test_t4_remaining_and_full_capacity - AssertionError: asse..."
+ },
+ {
+  "i": 7,
+  "file": "c3_ledger.py",
+  "name": "* 유한 Li 의 min 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 34 passed in 1.86s",
+  "first": "test_t8_finite_lithium_table - assert 0.050000000000000044..."
+ },
+ {
+  "i": 8,
+  "file": "c3_ledger.py",
+  "name": "* 여유판에서 셀 사이 흩어짐 빼기 (r')",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 1.47s",
+  "first": "test_t7_margins_by_hand - assert False"
+ },
+ {
+  "i": 9,
+  "file": "c3_ledger.py",
+  "name": "* 여유판에서 셀 사이 흩어짐 빼기 (두 셀의 차)",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 1.44s",
+  "first": "test_t7_margins_by_hand - assert False"
+ },
+ {
+  "i": 10,
+  "file": "c3_ledger.py",
+  "name": "여유판을 쓰지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 1.63s",
+  "first": "test_t7_margins_by_hand - assert (np.float64(0.03830000000..."
+ },
+ {
+  "i": 11,
+  "file": "c3_ledger.py",
+  "name": "0 인 몫도 흩어지게",
+  "status": "잡힘",
+  "tail": "1 failed, 30 passed in 1.80s",
+  "first": "test_t7_known_rates_and_unscattered_zero_shares - assert (..."
+ },
+ {
+  "i": 12,
+  "file": "c3_ledger.py",
+  "name": "음수를 자르지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 30 passed in 1.52s",
+  "first": "test_t7_known_rates_and_unscattered_zero_shares - assert (..."
+ },
+ {
+  "i": 13,
+  "file": "c3_ledger.py",
+  "name": "누르기 전 오차를 함께 쓰지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 30 passed in 1.58s",
+  "first": "test_t7_known_rates_and_unscattered_zero_shares - assert 0..."
+ },
+ {
+  "i": 14,
+  "file": "c3_ledger.py",
+  "name": "손실 차가 작은 짝도 씀",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed in 1.53s",
+  "first": "test_t6_tiny_loss_differences_and_contradiction_are_handled"
+ },
+ {
+  "i": 15,
+  "file": "c3_ledger.py",
+  "name": "손실이 0 인 셀의 비율도 씀",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed in 1.66s",
+  "first": "test_t6_tiny_loss_differences_and_contradiction_are_handled"
+ },
+ {
+  "i": 16,
+  "file": "c3_ledger.py",
+  "name": "늦은 계단을 첫 계단으로",
+  "status": "잡힘",
+  "tail": "1 failed, 14 passed in 1.40s",
+  "first": "test_t5_point_rules_on_shapes - AssertionError: assert False"
+ },
+ {
+  "i": 17,
+  "file": "c3_ledger.py",
+  "name": "떨어지는 rho_a 를 일정하게",
+  "status": "잡힘",
+  "tail": "1 failed, 23 passed in 1.42s",
+  "first": "test_t6_nine_examples[8] - assert (np.float64(0.0199999999..."
+ },
+ {
+  "i": 18,
+  "file": "c3_ledger.py",
+  "name": "한 묶음을 평균으로 판정",
+  "status": "잡힘",
+  "tail": "1 failed, 33 passed in 1.46s",
+  "first": "test_t7_bundle_verdict_needs_every_case - assert (True and..."
+ },
+ {
+  "i": 19,
+  "file": "c3_ledger.py",
+  "name": "거짓 안심을 보지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 33 passed in 1.57s",
+  "first": "test_t7_bundle_verdict_needs_every_case - assert not True"
+ },
+ {
+  "i": 20,
+  "file": "c3_ledger.py",
+  "name": "거짓 죽음을 보지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 33 passed in 1.60s",
+  "first": "test_t7_bundle_verdict_needs_every_case - assert not True"
+ },
+ {
+  "i": 21,
+  "file": "c3_ledger.py",
+  "name": "'모순' 문장에 H2 를 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 33 passed in 1.66s",
+  "first": "test_t7_bundle_verdict_needs_every_case - AssertionError: ..."
+ },
+ {
+  "i": 22,
+  "file": "c3_ledger.py",
+  "name": "다시 붙어도 본체 조성을 안 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 2 passed in 1.44s",
+  "first": "test_t1_shares_sum_to_one_and_reattachment_keeps_lithium[0.5-0.3]"
+ },
+ {
+  "i": 23,
+  "file": "c3_ledger.py",
+  "name": "H3 에서도 신품 몫을 뺌",
+  "status": "잡힘",
+  "tail": "1 failed, 32 passed in 1.52s",
+  "first": "test_t7_h3_uses_the_same_draws_without_subtracting - Asser..."
+ },
+ {
+  "i": 24,
+  "file": "c3_ledger.py",
+  "name": "모순인 뽑기도 구간으로 셈",
+  "status": "잡힘",
+  "tail": "1 failed, 29 passed in 1.50s",
+  "first": "test_t7_counter_classifies_known_draws - assert (0.5 == 0...."
+ },
+ {
+  "i": 25,
+  "file": "c3_ledger.py",
+  "name": "비의 음수 처리를 뺌",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed, 1 warning in 1.28s",
+  "first": "test_t6_tiny_loss_differences_and_contradiction_are_handled"
+ },
+ {
+  "i": 26,
+  "file": "c3_judge.py",
+  "name": "* 두 접근의 규칙 바꾸기",
+  "status": "잡힘",
+  "tail": "1 failed, 37 passed in 1.38s",
+  "first": "test_t9_sign_rule_is_mirrored_between_approaches - assert ..."
+ },
+ {
+  "i": 27,
+  "file": "c3_judge.py",
+  "name": "* 이름 붙이기의 방향 뒤집기",
+  "status": "잡힘",
+  "tail": "1 failed, 48 passed in 2.59s",
+  "first": "test_t13_names_point_opposite_ways - AssertionError: asser..."
+ },
+ {
+  "i": 28,
+  "file": "c3_judge.py",
+  "name": "* 어긋남 δ 빠뜨리기 (문턱)",
+  "status": "잡힘",
+  "tail": "1 failed, 36 passed in 1.47s",
+  "first": "test_t9_thresholds - AssertionError: assert (5.55111512312..."
+ },
+ {
+  "i": 29,
+  "file": "c3_judge.py",
+  "name": "* 어긋남 δ 빠뜨리기 (관측)",
+  "status": "잡힘",
+  "tail": "1 failed, 41 passed in 1.81s",
+  "first": "test_t9_draws_match_the_closed_form[\\ub099\\uad00] - Assert..."
+ },
+ {
+  "i": 30,
+  "file": "c3_judge.py",
+  "name": "* '보류' 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 1.75s",
+  "first": "test_t9_hold_compares_with_the_larger_of_the_two - assert ..."
+ },
+ {
+  "i": 31,
+  "file": "c3_judge.py",
+  "name": "* '보류' 의 1.3 배 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 1.54s",
+  "first": "test_t9_hold_compares_with_the_larger_of_the_two - assert ..."
+ },
+ {
+  "i": 32,
+  "file": "c3_judge.py",
+  "name": "'보류' 의 용량 문턱 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 1.66s",
+  "first": "test_t9_hold_compares_with_the_larger_of_the_two - assert ..."
+ },
+ {
+  "i": 33,
+  "file": "c3_judge.py",
+  "name": "* 표류에 t2 안 곱하기",
+  "status": "잡힘",
+  "tail": "1 failed, 36 passed in 1.44s",
+  "first": "test_t9_thresholds - AssertionError: assert (0.05988919997..."
+ },
+ {
+  "i": 34,
+  "file": "c3_judge.py",
+  "name": "* r_D 에서 x_top 과 x0 바꾸기",
+  "status": "잡힘",
+  "tail": "1 failed, 38 passed in 1.45s",
+  "first": "test_t9_needed_share_returns_the_share_that_made_the_step"
+ },
+ {
+  "i": 35,
+  "file": "c3_judge.py",
+  "name": "* 이어져 있던 truth 를 이름으로 봐주기 (판정)",
+  "status": "잡힘",
+  "tail": "1 failed, 50 passed in 3.12s",
+  "first": "test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.8]"
+ },
+ {
+  "i": 36,
+  "file": "c3_judge.py",
+  "name": "* 이어져 있던 truth 를 이름으로 봐주기 (참 · 거짓)",
+  "status": "잡힘",
+  "tail": "1 failed, 47 passed in 3.67s",
+  "first": "test_t13_truth_of_the_claim - assert (not True)"
+ },
+ {
+  "i": 37,
+  "file": "c3_judge.py",
+  "name": "* r_P 대신 걸린 첫 값",
+  "status": "잡힘",
+  "tail": "1 failed, 49 passed in 3.16s",
+  "first": "test_t13_slowest_passing_value - assert 30 == 10"
+ },
+ {
+  "i": 38,
+  "file": "c3_judge.py",
+  "name": "사이에 걸린 값을 지나침",
+  "status": "잡힘",
+  "tail": "1 failed, 49 passed in 2.65s",
+  "first": "test_t13_slowest_passing_value - assert 100 == 10"
+ },
+ {
+  "i": 39,
+  "file": "c3_judge.py",
+  "name": "* 빠진 truth 를 통과로 치기",
+  "status": "잡힘",
+  "tail": "1 failed, 57 passed in 5.75s",
+  "first": "test_t13_missing_truths_make_the_cell_undecided - Assertio..."
+ },
+ {
+  "i": 40,
+  "file": "c3_judge.py",
+  "name": "어긋남을 늘 주장 반대쪽으로",
+  "status": "잡힘",
+  "tail": "1 failed, 46 passed in 2.36s",
+  "first": "test_t10_offset_is_added_against_us - assert (0.3419 < 0.012)"
+ },
+ {
+  "i": 41,
+  "file": "c3_judge.py",
+  "name": "실제 x_c 대신 이름표",
+  "status": "잡힘",
+  "tail": "1 failed, 47 passed in 3.79s",
+  "first": "test_t13_truth_of_the_claim - AssertionError: assert (False)"
+ },
+ {
+  "i": 42,
+  "file": "c3_judge.py",
+  "name": "2 단에서 한 부호만 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 56 passed in 5.31s",
+  "first": "test_t13_rung_two_uses_the_worse_offset_sign - AssertionEr..."
+ },
+ {
+  "i": 43,
+  "file": "c3_judge.py",
+  "name": "2 h 표가 10 h 의 D 를 읽음",
+  "status": "잡힘",
+  "tail": "1 failed, 59 passed in 5.02s",
+  "first": "test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading"
+ },
+ {
+  "i": 44,
+  "file": "c3_judge.py",
+  "name": "f_r 0.1 을 검출 한계에 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 59 passed in 5.41s",
+  "first": "test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading"
+ },
+ {
+  "i": 45,
+  "file": "c3_judge.py",
+  "name": "t1 을 섞음",
+  "status": "잡힘",
+  "tail": "1 failed, 59 passed in 6.00s",
+  "first": "test_t13_opposite_and_two_hour_rows_are_not_mixed_into_the_main_reading"
+ },
+ {
+  "i": 46,
+  "file": "c3_judge.py",
+  "name": "검출 확률을 큰 몫에서 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 60 passed in 5.57s",
+  "first": "test_t13_detection_grid_must_hold_for_every_larger_share"
+ },
+ {
+  "i": 47,
+  "file": "c3_judge.py",
+  "name": "σ_s 에서 δ 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 63 passed in 5.78s",
+  "first": "test_t13_composition_interval_covers_the_truth - assert np..."
+ },
+ {
+  "i": 48,
+  "file": "c3_judge.py",
+  "name": "읽은 몫 0.04 조건 빼기",
+  "status": "잡힘",
+  "tail": "1 failed, 63 passed in 5.74s",
+  "first": "test_t13_composition_interval_covers_the_truth - Assertion..."
+ },
+ {
+  "i": 49,
+  "file": "c3_judge.py",
+  "name": "'읽힌다' 에서 r_P 를 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 51 passed in 3.96s",
+  "first": "test_t13_judging_a_cell_reproduces_the_predicted_table[chg-0.5]"
+ },
+ {
+  "i": 50,
+  "file": "c3_judge.py",
+  "name": "3 단이 (ㄱ) 만 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 58 passed in 5.07s",
+  "first": "test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too"
+ },
+ {
+  "i": 51,
+  "file": "c3_judge.py",
+  "name": "N3 를 빼고 r_P 를 정함",
+  "status": "잡힘",
+  "tail": "1 failed, 58 passed in 4.94s",
+  "first": "test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too"
+ },
+ {
+  "i": 52,
+  "file": "c3_judge.py",
+  "name": "반대쪽 조성을 (ㄱ) 에서 뺌",
+  "status": "잡힘",
+  "tail": "1 failed, 58 passed in 4.75s",
+  "first": "test_t13_first_group_blocks_rung_three_and_no_passing_value_blocks_it_too"
+ },
+ {
+  "i": 53,
+  "file": "c3_judge.py",
+  "name": "보류를 문턱 아래에도 붙임",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 1.68s",
+  "first": "test_t9_hold_compares_with_the_larger_of_the_two - assert ..."
+ }
+]
