@@ -1,22 +1,22 @@
 {
   "source": "동행복권 dhlottery.co.kr (공식)",
-  "fetched_at_utc": "2026-12-21T12:34:23+00:00",
+  "fetched_at_utc": "2026-12-28T09:12:58+00:00",
   "files": {
     "lotto645.json": {
       "url": "https://www.dhlottery.co.kr/lt645/selectPstLt645Info.do?srchStrLtEpsd=1&srchEndLtEpsd=9999",
-      "sha256": "78201e67a23c9b82803c2dc8bcabd8f8264e30cb2764ac6519b54cce291795ba",
-      "bytes": 760833,
-      "records": 1255,
-      "latest_round": 1255,
-      "latest_date": "2026-12-19"
+      "sha256": "dde8a8ed48a01ffb140a3c5be375a780b6fa1e66d06de136e3033c10f6b8a95c",
+      "bytes": 761455,
+      "records": 1256,
+      "latest_round": 1256,
+      "latest_date": "2026-12-26"
     },
     "pension720.json": {
       "url": "https://www.dhlottery.co.kr/pt720/selectPstPt720WnList.do",
-      "sha256": "fc72d631da052b652faba2fa7b57a01863390cc2cc99dd78a97677f7ccedf5cf",
-      "bytes": 32476,
-      "records": 346,
-      "latest_round": 346,
-      "latest_date": "2026-12-17"
+      "sha256": "31415a4abacabf6265e71730b36b1e0c8be19dfea447f5b4cd993da0621a2bd1",
+      "bytes": 32570,
+      "records": 347,
+      "latest_round": 347,
+      "latest_date": "2026-12-24"
     }
   }
 }
