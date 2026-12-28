@@ -45,13 +45,32 @@ export interface UploadTarget {
   setNameFromFile: (value: boolean) => void
   samples: Sample[]
   matches: Sample[]
-  /** 파일마다 어느 셀에 붙일지.  필요하면 셀을 만든다.
+  /** 파일마다 어느 셀에 붙일지.
    *
    *  파일 하나가 셀 하나인 실험이 많아서 (컷오프만 바꾼 열네 개짜리 묶음
    *  같은) 이름을 열네 번 타이핑하게 두지 않는다 — 그때는 파일 이름이
    *  셀 이름이 되고, 같은 이름은 한 번만 만든다.
+   *
+   *  **여기서 셀을 만들지 않는다** (ADR 0024 보완).  예전에는 먼저 만들고 파일을
+   *  올려서, 파일이 거절되거나 이미 다른 셀에 있으면 빈 셀만 남았다.
    */
-  planFor: (files: File[]) => Promise<(number | null)[]>
+  planFor: (files: File[]) => UploadPlan
+}
+
+/** 파일 하나가 갈 자리 — 업로드 요청에 그대로 싣는다.  새 셀이면 **이름만** 준다:
+ *  만드는 것은 그 파일을 받아들인 서버다.  비어 있으면 셀 없이 올린다. */
+export interface UploadPlace {
+  sample_id?: number
+  new_cell?: string
+  group_id?: number
+}
+
+export interface UploadPlan {
+  /** `index` 번째 파일이 갈 자리.  올리기 **직전에** 묻는다 — 앞 파일이 만든 셀을 뒤
+   *  파일이 이어받는다 (`_011` 과 `_012` 는 한 셀이다). */
+  place: (index: number) => UploadPlace
+  /** 서버가 이 파일과 함께 셀을 만들었다. */
+  made: (index: number, sampleId: number) => void
 }
 
 export function useUploadTarget(reloadKey: unknown = 0,
@@ -75,43 +94,38 @@ export function useUploadTarget(reloadKey: unknown = 0,
     return inGroup.filter((s) => s.name.toLowerCase().includes(needle))
   }, [samples.data, query, includes])
 
-  const planFor = useCallback(async (files: File[]) => {
-    if (target !== null) return files.map(() => target)
-
-    if (newName.trim()) {
-      const created = await api.createSample({
-        name: newName.trim(),
-        ...(effective === null ? {} : { group_id: effective }),
-      })
-      // 다음 드롭이 같은 이름으로 또 만들지 않도록 고른 셀로 옮겨 둔다.
-      setTarget(created.id)
-      setNewName('')
-      return files.map(() => created.id)
-    }
-
-    // 화면이 그 길을 안 열어 두면 여기서도 안 만든다.  체크박스만 숨기면
-    // 남아 있는 state 로 셀이 조용히 만들어질 수 있다.
-    if (!perFileCell || !nameFromFile) return files.map(() => null)
-
-    // 같은 이름을 두 번 만들지 않도록 이번 드롭에서 만든 것을 기억한다.
+  const planFor = useCallback((files: File[]): UploadPlan => {
+    const typed = newName.trim()
+    // 이번 드롭에서 만들어진 셀.  같은 이름을 두 번 만들지 않는다.
     const madeHere = new Map<string, number>()
-    const out: (number | null)[] = []
-    for (const file of files) {
-      const wanted = cellNameFor(file.name)
-      const known = madeHere.get(wanted)
-        ?? (samples.data ?? []).find((s) => s.name === wanted)?.id
-      if (known) {
-        out.push(known)
-        continue
-      }
-      const created = await api.createSample({
-        name: wanted,
-        ...(effective === null ? {} : { group_id: effective }),
-      })
-      madeHere.set(wanted, created.id)
-      out.push(created.id)
+    /** 이 파일이 들어갈 셀의 이름.  셀 없이 올릴 것이면 없다. */
+    const wanted = (index: number): string | null => {
+      if (typed) return typed
+      // 화면이 그 길을 안 열어 두면 여기서도 안 만든다.  체크박스만 숨기면
+      // 남아 있는 state 로 셀이 조용히 만들어질 수 있다.
+      return perFileCell && nameFromFile ? cellNameFor(files[index]!.name) : null
     }
-    return out
+    return {
+      place: (index) => {
+        if (target !== null) return { sample_id: target }
+        const name = wanted(index)
+        if (name === null) return {}
+        const known = madeHere.get(name)
+          // 직접 친 이름은 **새 셀**이라고 한 것이다 — 같은 이름의 셀이 있어도 만든다.
+          ?? (typed ? undefined : (samples.data ?? []).find((s) => s.name === name)?.id)
+        if (known) return { sample_id: known }
+        return { new_cell: name, ...(effective === null ? {} : { group_id: effective }) }
+      },
+      made: (index, sampleId) => {
+        const name = wanted(index)
+        if (name !== null) madeHere.set(name, sampleId)
+        if (!typed) return
+        // 다음 드롭이 같은 이름으로 또 만들지 않도록 고른 셀로 옮겨 둔다.  만들어지지
+        // 않았으면 이름이 칸에 그대로 남는다 — 다른 파일로 다시 올리면 된다.
+        setTarget(sampleId)
+        setNewName('')
+      },
+    }
   }, [target, newName, effective, nameFromFile, perFileCell, samples.data])
 
   return {

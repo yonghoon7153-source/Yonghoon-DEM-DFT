@@ -62,6 +62,37 @@ def get_group(session: Session, group_id: int) -> ExperimentGroup:
     return group
 
 
+def checked_new_cell(session: Session, new_cell: str | None, *,
+                     sample_id: int | None, group_id: int | None) -> str | None:
+    """업로드와 함께 만들 셀의 이름.  여기서는 **검사만** 한다.
+
+    셀은 파일을 받아들인 뒤에 ``make_cell`` 이 만든다 (ADR 0024 보완).  먼저 만들면
+    거절된 파일마다 빈 셀이 하나씩 남는다.
+    """
+    if new_cell is None:
+        return None
+    if sample_id is not None:
+        raise HTTPException(422, "give either sample_id or new_cell, not both")
+    name = new_cell.strip()
+    if not name:
+        raise HTTPException(422, "sample name cannot be empty")
+    if group_id is not None and session.get(ExperimentGroup, group_id) is None:
+        raise HTTPException(404, f"group {group_id} not found")
+    return name
+
+
+def make_cell(session: Session, name: str, group_id: int | None) -> int:
+    """셀 하나를 만들고 번호를 돌려준다.
+
+    commit 하지 않는다 -- 부르는 쪽이 파일과 **같은 commit** 에 넣는다.  그 사이에
+    무엇이 실패하면 셀도 함께 없던 일이 된다.
+    """
+    sample = Sample(name=name, group_id=group_id)
+    session.add(sample)
+    session.flush()
+    return sample.id
+
+
 def group_scope(session: Session, group_id: int) -> list[int]:
     """The group ids a filter on ``group_id`` should actually match.
 

@@ -76,7 +76,7 @@ describe('uploads', () => {
   it('sends the file as multipart and names the sample in the query', async () => {
     const fetchMock = mockFetch({ status: 201, json: async () => ({ id: 1 }) })
     const file = new File([new Uint8Array([0, 1])], 'cell_012.wrd')
-    await api.uploadRun(file, 7)
+    await api.uploadRun(file, { sample_id: 7 })
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('/api/runs/upload?sample_id=7')
     expect(init.method).toBe('POST')

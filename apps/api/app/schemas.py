@@ -400,12 +400,16 @@ class RunOut(BaseModel):
     #: 이 업로드가 셀에 무엇을 했는가 -- **올린 답에만** 실린다 (ADR 0032).
     #:
     #: ``new`` 새 계측이다 | ``extended`` 같은 계측의 더 긴 파일이라 앞서 올린 것을
-    #: 대신한다 | ``covered`` 같은 계측을 그만큼 담은 파일이 이미 있어 셀은 그대로다
-    #: | ``duplicate`` 바이트까지 같은 파일이 이미 있다.
+    #: 대신한다 | ``attached`` 셀 없이 올라와 있던 같은 파일을 이번에 셀에 붙였다 |
+    #: ``covered`` 같은 계측을 그만큼 담은 파일이 이미 있어 셀은 그대로다 |
+    #: ``duplicate`` 바이트까지 같은 파일이 이미 있다.
     #:
     #: 뒤의 둘은 화면에서 바뀌는 것이 없다.  그렇다고 말하지 않으면 올린 사람은
     #: 인식이 안 된 줄 안다 (랩 2026-12-28).
     outcome: str = ""
+    #: 이 업로드가 ``new_cell`` 로 셀을 만들었는가.  파일이 이미 다른 셀에 있으면
+    #: 만들지 않는다 -- 빈 셀이 남기 때문이다 (ADR 0024 보완).
+    cell_created: bool = False
     #: 그 계측이 지금 셀에 보여 주는 완료 사이클 수.
     active_cycles: int | None = None
     #: 올리기 전에 보여 주던 수 -- ``extended`` 일 때만.
@@ -757,6 +761,8 @@ class SpectrumOut(BaseModel):
     #: that record was returned -- "올렸습니다" 와 "이미 있었습니다" 는
     #: 다른 일이고, 화면이 구별해 말해야 한다 (Codex #22).
     duplicate: bool = False
+    #: 이 업로드가 ``new_cell`` 로 셀을 만들었는가 (ADR 0024 보완).
+    cell_created: bool = False
     #: 이번 수정이 같은 파일의 다른 스윕 몇 개까지 따라갔는가 (SOC 스캔).
     #:
     #: 한 스캔은 파일 하나이고 셀 하나라 지름·면적·그룹은 스윕이 나눠 갖는다.
@@ -1254,6 +1260,10 @@ class DrtSweepOut(BaseModel):
 # --------------------------------------------------------------------------
 class GittRunOut(BaseModel):
     id: int
+    #: 올린 답에만 뜻이 있다: 이미 있던 기록이 돌아온 것인가, 그리고 이 업로드가
+    #: ``new_cell`` 로 셀을 만들었는가 (ADR 0024 보완).
+    duplicate: bool = False
+    cell_created: bool = False
     #: 어느 셀의 것인가.  `None` 은 "아직 안 붙였다" 이고, 그 상태로도 분석은
     #: 다 된다 -- 소속은 비교와 상호 링크를 위한 것이지 계산의 입력이 아니다.
     sample_id: int | None = None

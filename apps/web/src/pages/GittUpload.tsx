@@ -28,6 +28,8 @@ interface Result {
   file: string
   run?: GittRun
   error?: string
+  /** 이 파일로 만들려던 새 셀의 이름. */
+  newCell?: string
 }
 
 export function GittUpload() {
@@ -52,36 +54,29 @@ export function GittUpload() {
     const list = [...files]
     if (!list.length) return
     setBusy(true)
-    try {
-      const plan = await pick.planFor(list)
-      for (const [index, file] of list.entries()) {
-        try {
-          const sampleId = plan[index]
-          const run = await api.uploadGittRun(file, {
-            ...(sampleId ? { sample_id: sampleId } : {}),
-            // EIS 업로드와 같은 이유로 **그룹을 따로 보낸다** (ADR 0027):
-            // 셀을 안 만들고 파일만 올리면 화면에서 고른 그룹이 사라졌다.
-            ...(pick.group.effective === null
-              ? {} : { group_id: pick.group.effective }),
-            ...(purpose.trim() ? { purpose: purpose.trim() } : {}),
-          })
-          setResults((current) => [{ file: file.name, run }, ...current])
-        } catch (cause) {
-          // 한 파일이 실패했다고 나머지를 멈추지 않는다.
-          setResults((current) => [{
-            file: file.name,
-            error: cause instanceof Error ? cause.message : String(cause),
-          }, ...current])
-        }
+    const plan = pick.planFor(list)
+    for (const [index, file] of list.entries()) {
+      const place = plan.place(index)
+      try {
+        const run = await api.uploadGittRun(file, {
+          ...place,
+          // EIS 업로드와 같은 이유로 **그룹을 따로 보낸다** (ADR 0027):
+          // 셀을 안 만들고 파일만 올리면 화면에서 고른 그룹이 사라졌다.
+          ...(pick.group.effective === null
+            ? {} : { group_id: pick.group.effective }),
+          ...(purpose.trim() ? { purpose: purpose.trim() } : {}),
+        })
+        if (run.cell_created && run.sample_id) plan.made(index, run.sample_id)
+        setResults((current) => [{ file: file.name, run, newCell: place.new_cell }, ...current])
+      } catch (cause) {
+        // 한 파일이 실패했다고 나머지를 멈추지 않는다.
+        setResults((current) => [{
+          file: file.name,
+          error: cause instanceof Error ? cause.message : String(cause),
+        }, ...current])
       }
-    } catch (cause) {
-      setResults((current) => [{
-        file: '셀 만들기',
-        error: cause instanceof Error ? cause.message : String(cause),
-      }, ...current])
-    } finally {
-      setBusy(false)
     }
+    setBusy(false)
   }, [pick, purpose])
 
   return (
@@ -209,6 +204,12 @@ function Result({ result }: { result: Result }) {
           <Link to={`/gitt/${run.id}`}>{run.original_name || run.name}</Link>
         </strong>
         <span className="badge finished">읽음</span>
+        {run.duplicate ? (
+          <span className="tiny dim">
+            {result.newCell && !run.cell_created
+              ? '이미 이 셀에 있던 것 — 새 셀은 만들지 않았습니다' : '이미 있던 것'}
+          </span>
+        ) : null}
         {run.sample_name ? (
           <Link className="tiny" to={`/samples/${run.sample_id}`}>{run.sample_name}</Link>
         ) : <span className="tiny dim">셀 안 붙임</span>}

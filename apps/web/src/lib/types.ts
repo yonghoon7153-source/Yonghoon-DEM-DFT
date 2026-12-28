@@ -215,7 +215,9 @@ export interface Run {
   parse_error: string
   schedule: Schedule
   /** 이 업로드가 셀에 무엇을 했는가 — 올린 답에만 실린다 (ADR 0032). */
-  outcome?: '' | 'new' | 'extended' | 'covered' | 'duplicate'
+  outcome?: '' | 'new' | 'extended' | 'attached' | 'covered' | 'duplicate'
+  /** 이 업로드가 `new_cell` 로 셀을 만들었는가 (ADR 0024 보완). */
+  cell_created?: boolean
   /** 그 계측이 지금 셀에 보여 주는 완료 사이클 수 / 올리기 전의 수. */
   active_cycles?: number | null
   before_cycles?: number | null
@@ -643,6 +645,8 @@ export interface Spectrum {
   capacity_mah?: number | null
   /** 이번 업로드가 같은 바이트의 기존 항목을 돌려준 것인가 (서버 dedup). */
   duplicate?: boolean
+  /** 이 업로드가 `new_cell` 로 셀을 만들었는가 (ADR 0024 보완). */
+  cell_created?: boolean
   /** 이번 수정이 같은 파일의 다른 스윕 몇 개까지 따라갔나 (SOC 스캔).
    *  한 스캔은 파일 하나·셀 하나라 지름·면적·그룹을 스윕이 나눠 갖는다. */
   spread_to_sweeps?: number
@@ -1228,6 +1232,9 @@ export interface DrtSweep {
 // -- GITT (ADR 0020) --------------------------------------------------------
 
 export interface GittRun {
+  /** 올린 답에만: 이미 있던 기록인가, 이 업로드가 셀을 만들었는가 (ADR 0024 보완). */
+  duplicate?: boolean
+  cell_created?: boolean
   /** 어느 셀의 것인가.  `null` 은 아직 안 붙였다는 뜻이고 정상 상태다. */
   sample_id?: number | null
   sample_name?: string | null

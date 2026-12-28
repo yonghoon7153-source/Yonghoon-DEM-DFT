@@ -169,10 +169,12 @@ export const api = {
   // -- runs ----------------------------------------------------------------
   listRuns: (params?: Params) => request<Run[]>(`/api/runs${query(params)}`),
   getRun: (id: number) => request<Run>(`/api/runs/${id}`),
-  uploadRun: (file: File, sampleId?: number | null) => {
+  /** `sample_id` 로 있는 셀에, 또는 `new_cell`(+`group_id`) 로 새 셀에.  새 셀은
+   *  서버가 **파일을 받아들인 뒤에** 만든다 (ADR 0024 보완). */
+  uploadRun: (file: File, params?: Params) => {
     const form = new FormData()
     form.append('file', file)
-    return request<Run>(`/api/runs/upload${query({ sample_id: sampleId })}`, {
+    return request<Run>(`/api/runs/upload${query(params)}`, {
       method: 'POST',
       body: form,
     })

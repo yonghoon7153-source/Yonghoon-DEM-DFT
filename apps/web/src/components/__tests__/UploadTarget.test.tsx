@@ -4,13 +4,13 @@
  *  한 번만 고정한다 — 화면마다 다시 적으면 셋이 갈라져도 테스트가 통과한다.
  */
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
-  DropZone, UploadTargetFields, cellNameFor, useUploadTarget,
+  DropZone, UploadTargetFields, type UploadPlan, cellNameFor, useUploadTarget,
 } from '../UploadTarget'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -95,9 +95,9 @@ describe('파일 이름으로 셀 만들기는 충방전만', () => {
         <UploadTargetFields pick={pick} />
         <button
           type="button"
-          onClick={async () => {
-            const plan = await pick.planFor([new File(['x'], 'cellA_01_C01.mpr')])
-            setGot(JSON.stringify(plan))
+          onClick={() => {
+            const plan = pick.planFor([new File(['x'], 'cellA_01_C01.mpr')])
+            setGot(JSON.stringify(plan.place(0)))
           }}
         >
           계획
@@ -141,7 +141,63 @@ describe('파일 이름으로 셀 만들기는 충방전만', () => {
     render(<Probe perFileCell={false} />)
     await screen.findByLabelText('새 셀 이름')
     await userEvent.click(screen.getByRole('button', { name: '계획' }))
-    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('[null]'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('{}'))
     expect(made).toEqual([])
+  })
+})
+
+/** 셀을 먼저 만들고 파일을 올리면, 파일이 거절될 때마다 빈 셀이 하나씩 남는다
+ *  (랩 2026-12-28).  화면은 **이름만** 내고 셀은 파일을 받아들인 서버가 만든다. */
+describe('새 셀은 파일과 함께 생긴다', () => {
+  let plan: UploadPlan
+  function Probe({ files }: { files: string[] }) {
+    const pick = useUploadTarget(0, true)
+    return (
+      <>
+        <UploadTargetFields pick={pick} />
+        <button type="button"
+                onClick={() => { plan = pick.planFor(files.map((name) => new File(['x'], name))) }}>
+          계획
+        </button>
+        <output>{pick.target ?? '없음'}</output>
+      </>
+    )
+  }
+  const posted: string[] = []
+  beforeEach(() => {
+    posted.length = 0
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') posted.push(url)
+      const cells = [{ id: 7, name: '있던 셀', group_id: null }]
+      return new Response(JSON.stringify(url.startsWith('/api/samples') ? cells : []),
+                          { headers: { 'content-type': 'application/json' } })
+    }))
+  })
+
+  it('이름을 치면 그 이름만 내고, 만들어지면 그 셀로 옮겨 간다', async () => {
+    render(<Probe files={['a.wrd', 'b.wrd']} />)
+    await userEvent.type(await screen.findByLabelText('새 셀 이름'), ' 새 셀 ')
+    await userEvent.click(screen.getByRole('button', { name: '계획' }))
+    expect(plan.place(0)).toEqual({ new_cell: '새 셀' })
+    // 첫 파일이 이미 다른 셀에 있어 셀이 안 만들어졌다 — 둘째 파일이 만든다.
+    expect(plan.place(1)).toEqual({ new_cell: '새 셀' })
+    expect(screen.getByLabelText('새 셀 이름')).toHaveValue(' 새 셀 ')
+
+    act(() => plan.made(1, 42))
+    expect(plan.place(1)).toEqual({ sample_id: 42 })
+    expect(screen.getByRole('status')).toHaveTextContent('42')
+    expect(screen.getByLabelText('새 셀 이름')).toHaveValue('')
+    expect(posted).toEqual([])
+  })
+
+  it('파일 이름으로: 있는 셀이면 거기로, 쪼개진 파일은 앞 파일이 만든 셀로', async () => {
+    render(<Probe files={['있던 셀_011.wrd', '새것_011.wrd', '새것_012.wrd']} />)
+    await userEvent.click(await screen.findByLabelText('파일 이름을 셀 이름으로'))
+    await screen.findByText(/고를 수 있는 셀 1개/)
+    await userEvent.click(screen.getByRole('button', { name: '계획' }))
+    expect(plan.place(0)).toEqual({ sample_id: 7 })
+    expect(plan.place(1)).toEqual({ new_cell: '새것' })
+    act(() => plan.made(1, 43))
+    expect(plan.place(2)).toEqual({ sample_id: 43 })
   })
 })

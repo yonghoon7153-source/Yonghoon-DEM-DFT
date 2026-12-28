@@ -14,6 +14,8 @@ interface Result {
   file: string
   run?: Run
   error?: string
+  /** 이 파일로 만들려던 새 셀의 이름. */
+  newCell?: string
 }
 
 export function Upload() {
@@ -32,28 +34,21 @@ export function Upload() {
       const list = [...files]
       if (!list.length) return
       setBusy(true)
-      try {
-        const plan = await pick.planFor(list)
-        for (const [index, file] of list.entries()) {
-          try {
-            const run = await api.uploadRun(file, plan[index] ?? null)
-            setResults((current) => [{ file: file.name, run }, ...current])
-          } catch (cause) {
-            setResults((current) => [{
-              file: file.name,
-              error: String(cause instanceof Error ? cause.message : cause),
-            }, ...current])
-          }
+      const plan = pick.planFor(list)
+      for (const [index, file] of list.entries()) {
+        const place = plan.place(index)
+        try {
+          const run = await api.uploadRun(file, { ...place })
+          if (run.cell_created && run.sample_id !== null) plan.made(index, run.sample_id)
+          setResults((current) => [{ file: file.name, run, newCell: place.new_cell }, ...current])
+        } catch (cause) {
+          setResults((current) => [{
+            file: file.name,
+            error: String(cause instanceof Error ? cause.message : cause),
+          }, ...current])
         }
-      } catch (cause) {
-        // 셀을 만들다 실패했다.  파일은 하나도 안 올라갔으므로 그렇게 말한다.
-        setResults((current) => [{
-          file: '셀 만들기',
-          error: String(cause instanceof Error ? cause.message : cause),
-        }, ...current])
-      } finally {
-        setBusy(false)
       }
+      setBusy(false)
     },
     [pick],
   )
@@ -138,18 +133,23 @@ const OUTCOME_BADGE: Record<string, string> = {
   duplicate: '이미 있던 파일',
   covered: '바뀐 것 없음',
   extended: '갱신됨',
+  attached: '셀에 붙임',
 }
 
 /** 올린 파일이 셀에 무엇을 했는지.  새 계측이면 덧붙일 말이 없다.
  *
  *  도는 셀의 파일을 며칠에 한 번씩 다시 올리는 것이 랩의 일상이다.  옛 사본을 올리면 셀은
  *  그대로인데, 그 말을 안 하면 "인식이 안 된다" 로 읽힌다 (2026-12-28). */
-function outcomeNote(run: Run): string | null {
+function outcomeNote(run: Run, newCell?: string): string | null {
   const now = run.active_cycles ?? run.complete_cycle_count
   const newer = '실험이 더 돌았다면 측정 PC 에서 파일을 다시 복사해 올려 주세요.'
   switch (run.outcome) {
+    case 'attached':
+      return '전에 셀 없이 올려 둔 같은 파일을 이 셀에 붙였습니다.'
     case 'duplicate':
-      return `똑같은 파일이 이미 올라와 있어 바뀐 것이 없습니다 — 완료 ${now} 사이클. ${newer}`
+      return newCell
+        ? `똑같은 파일이 이미 '${run.sample_name}' 셀에 있어 새 셀은 만들지 않았습니다 — 완료 ${now} 사이클. ${newer}`
+        : `똑같은 파일이 이미 올라와 있어 바뀐 것이 없습니다 — 완료 ${now} 사이클. ${newer}`
     case 'covered':
       return `같은 실험이 이미 이만큼 올라와 있어 바뀐 것이 없습니다 — 완료 ${now} 사이클. ${newer}`
     case 'extended':
@@ -172,7 +172,7 @@ function UploadResult({ result }: { result: Result }) {
   const run = result.run
   if (!run) return null
   const schedule = run.schedule ?? {}
-  const note = outcomeNote(run)
+  const note = outcomeNote(run, result.newCell)
   const unchanged = run.outcome === 'duplicate' || run.outcome === 'covered'
   return (
     <div className="col" style={{ gap: 4 }}>

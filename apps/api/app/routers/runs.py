@@ -12,7 +12,7 @@ from wrdkit import WrdError, read_wrd_bytes
 
 from .. import storage
 from ..db import get_session
-from ..deps import get_run, one_upload_at_a_time
+from ..deps import checked_new_cell, get_run, make_cell, one_upload_at_a_time
 from ..models import CycleRecord, Run, Sample
 from ..schemas import ReparseAllOut, RunOut, RunUpdate
 from ..services import (
@@ -66,12 +66,16 @@ def _out(session: Session, run: Run) -> RunOut:
                   sample_name=sample_name, schedule=schedule)
 
 
-def _uploaded(session: Session, run: Run, *, duplicate: bool = False) -> RunOut:
+def _uploaded(session: Session, run: Run, *, duplicate: bool = False,
+              attached: bool = False, cell_created: bool = False) -> RunOut:
     """The answer to an upload: the run, and what it did to its cell."""
     out = _out(session, run)
+    out.cell_created = cell_created
     shown = session.get(Run, run.superseded_by) if run.superseded_by else run
     out.active_cycles = (shown or run).complete_cycle_count
-    if duplicate:
+    if attached:
+        out.outcome = "attached"
+    elif duplicate:
         out.outcome = "duplicate"
     elif run.superseded_by:
         out.outcome = "covered"
@@ -103,6 +107,9 @@ def list_runs(session: Session = Depends(get_session),
 def upload_run(
     file: UploadFile = File(...),
     sample_id: int | None = Query(None, description="attach to this sample"),
+    new_cell: str | None = Query(
+        None, description="이 이름의 셀을 만들어 붙인다 — 파일을 받아들인 뒤에만"),
+    group_id: int | None = Query(None, description="``new_cell`` 이 들어갈 그룹"),
     session: Session = Depends(get_session),
     _queue: None = Depends(one_upload_at_a_time),
 ):
@@ -110,7 +117,12 @@ def upload_run(
 
     Uploading the same bytes twice returns the existing run rather than
     creating a duplicate -- the same file often arrives from two machines.
+
+    ``new_cell`` makes the cell in the same transaction as the run, and only
+    once there is a run to put in it: a file that cannot be read, or that
+    already has a cell, leaves nothing behind (ADR 0024 보완).
     """
+    new_cell = checked_new_cell(session, new_cell, sample_id=sample_id, group_id=group_id)
     # Starlette has already spooled the body, but reading it turns the whole
     # upload into one bytes object -- refuse before that allocation.  Rejecting
     # before the body arrives at all would need middleware, which is outside
@@ -137,22 +149,29 @@ def upload_run(
     digest = hashlib.sha256(content).hexdigest()
     existing = session.exec(select(Run).where(Run.sha256 == digest)).first()
     if existing is not None:
-        if sample_id is not None and existing.sample_id != sample_id:
+        if new_cell is not None:
             if existing.sample_id is not None:
-                # Re-uploading the same bytes must not move a run out of the
-                # sample it already belongs to: the old sample would lose a
-                # file without a word, and both samples' cycle numbering would
-                # shift.  Moving is an explicit request -- PATCH does it.
-                raise HTTPException(
-                    409,
-                    f"run {existing.id} already belongs to sample "
-                    f"{existing.sample_id}; use PATCH /api/runs/{existing.id} "
-                    "to move it",
-                )
-            _attach_to_sample(session, existing, sample_id)
-            session.commit()
-            session.refresh(existing)
-        return _uploaded(session, existing, duplicate=True)
+                # 이미 셀이 있는 파일이다.  어느 셀인지는 답에 실려 있다.
+                return _uploaded(session, existing, duplicate=True)
+            sample_id = make_cell(session, new_cell, group_id)
+        if sample_id is None or existing.sample_id == sample_id:
+            return _uploaded(session, existing, duplicate=True)
+        if existing.sample_id is not None:
+            # Re-uploading the same bytes must not move a run out of the
+            # sample it already belongs to: the old sample would lose a
+            # file without a word, and both samples' cycle numbering would
+            # shift.  Moving is an explicit request -- PATCH does it.
+            owner = session.get(Sample, existing.sample_id)
+            raise HTTPException(
+                409,
+                f"이미 '{owner.name if owner else existing.sample_id}' 셀에 있는 파일입니다 — "
+                "파일 하나는 한 셀에만 붙습니다. 옮기려면 그 셀의 '파일' 칸에서 지운 뒤 "
+                "다시 올려 주세요",
+            )
+        _attach_to_sample(session, existing, sample_id)
+        session.commit()
+        session.refresh(existing)
+        return _uploaded(session, existing, attached=True, cell_created=new_cell is not None)
 
     try:
         wrd = read_wrd_bytes(content, source_name=file.filename or "upload.wrd")
@@ -163,6 +182,8 @@ def upload_run(
         raise HTTPException(404, f"sample {sample_id} not found")
 
     storage.store_upload(content, digest)
+    if new_cell is not None:
+        sample_id = make_cell(session, new_cell, group_id)
     run = Run(
         sample_id=sample_id,
         original_name=file.filename or "upload.wrd",
@@ -208,7 +229,7 @@ def upload_run(
     renumber_sample_runs(session, run.sample_id)
     session.commit()
     session.refresh(run)
-    return _uploaded(session, run)
+    return _uploaded(session, run, cell_created=new_cell is not None)
 
 
 @router.get("/{run_id}", response_model=RunOut)

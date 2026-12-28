@@ -759,6 +759,8 @@ describe('올린 결과', () => {
   it.each([
     [{ outcome: 'duplicate', active_cycles: 89 }, '이미 있던 파일',
       /똑같은 파일이 이미 올라와 있어 바뀐 것이 없습니다.*완료 89 사이클/],
+    [{ outcome: 'attached', active_cycles: 89 }, '셀에 붙임',
+      /전에 셀 없이 올려 둔 같은 파일을 이 셀에 붙였습니다/],
     [{ outcome: 'covered', active_cycles: 89 }, '바뀐 것 없음',
       /같은 실험이 이미 이만큼 올라와 있어 바뀐 것이 없습니다.*완료 89 사이클/],
     [{ outcome: 'extended', before_cycles: 63, active_cycles: 89 }, '갱신됨',
@@ -769,6 +771,32 @@ describe('올린 결과', () => {
     await uploaded({ complete_cycle_count: 89, cycle_count: 90, ...result }, badge)
     expect(screen.getByText(words)).toBeInTheDocument()
     expect(screen.queryByText('읽음')).toBeNull()
+  })
+
+  it('이미 다른 셀에 있는 파일이면 어느 셀인지, 새 셀은 안 만들었다는 것까지 말한다', async () => {
+    const asked: string[] = []
+    installFetch((url, init) => {
+      if (path(url) === '/api/runs/upload' && init?.method === 'POST') {
+        asked.push(new URL(url, 'http://x').search)
+        return run({ outcome: 'duplicate', cell_created: false, active_cycles: 89,
+                     sample_id: 284, sample_name: 'MFcell14' })
+      }
+      return []
+    })
+    render(
+      <MemoryRouter>
+        <Upload />
+      </MemoryRouter>,
+    )
+    await userEvent.type(await screen.findByLabelText('새 셀 이름'), '또 만든 셀')
+    await userEvent.upload(screen.getByLabelText('여기에 .wrd 파일을 끌어다 놓으세요'),
+                           new File(['x'], 'MFcell14_059.wrd'))
+    expect(await screen.findByText(
+      /이미 'MFcell14' 셀에 있어 새 셀은 만들지 않았습니다 — 완료 89 사이클/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /MFcell14/ })).toHaveAttribute('href', '/samples/284')
+    expect(new URLSearchParams(asked[0]).get('new_cell')).toBe('또 만든 셀')
+    // 친 이름은 남는다 — 다른 파일로 다시 올리면 된다.
+    expect(screen.getByLabelText('새 셀 이름')).toHaveValue('또 만든 셀')
   })
 
   it('바뀐 것이 없을 때는 최신 파일을 가져오는 길을 알려 준다', async () => {
@@ -1261,13 +1289,19 @@ describe('업로드 그룹', () => {
           { id: 4, name: '중Ni', description: '', color: '', sample_count: 1, run_count: 0,
             created_at: '2026-08-20T00:00:00', updated_at: '2026-08-20T00:00:00' },
         ]
-      if (path(url) === '/api/samples' && init?.method === 'POST') {
-        created.push(JSON.parse(String(init.body)))
-        return sample({ id: 99 })
-      }
+      // 셀은 파일과 함께 생긴다 — 화면이 따로 만들면 거절된 파일마다 빈 셀이 남는다.
+      if (path(url) === '/api/samples' && init?.method === 'POST')
+        throw new Error('셀을 먼저 만들면 안 된다')
       if (path(url).startsWith('/api/runs/upload')) {
+        const where = new URL(url, 'http://x').searchParams
+        const name = where.get('new_cell')
+        if (name !== null) {
+          const group = where.get('group_id')
+          created.push({ name, ...(group === null ? {} : { group_id: Number(group) }) })
+        }
         return {
-          id: 501, sample_id: 99, original_name: 'a.wrd', sha256: 'a'.repeat(64),
+          id: 501, sample_id: 99, cell_created: name !== null,
+          original_name: 'a.wrd', sha256: 'a'.repeat(64),
           size_bytes: 3, row_count: 10, cycle_count: 1, complete_cycle_count: 1,
           cycle_offset: 0, cycle_offset_source: 'auto', device_model: 'X',
           serial_no: 'S', channel: 1, app_version: '', firmware_version: '',

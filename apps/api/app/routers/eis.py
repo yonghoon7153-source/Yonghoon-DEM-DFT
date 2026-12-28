@@ -53,7 +53,9 @@ from wrdkit.eis.fit import is_exponent, seed_spread_exceeded
 from .. import storage
 from ..db import get_session
 from ..deps import (
+    checked_new_cell,
     circle_cm2,
+    make_cell,
     one_upload_at_a_time,
     order_by_date_anchor,
     resolve_conditions,
@@ -372,7 +374,7 @@ def _warm_identity_map(session: Session, records) -> None:
 
 
 def _out(session: Session, record: SpectrumRecord, *,
-         duplicate: bool = False, spread_to: int = 0,
+         duplicate: bool = False, spread_to: int = 0, cell_created: bool = False,
          fits: list[SpectrumFit] | None = None) -> SpectrumOut:
     """``fits`` 를 주면 그 스펙트럼의 맞춤을 다시 묻지 않는다 (목록이 한꺼번에 읽어 둔 것)."""
     sample_name = None
@@ -391,6 +393,7 @@ def _out(session: Session, record: SpectrumRecord, *,
         best_chi_squared=best.chi_squared if best else None,
         best_circuit=best.circuit if best else "",
         duplicate=duplicate,
+        cell_created=cell_created,
         spread_to_sweeps=spread_to,
         area_cm2_effective=_geometry(session, record)[1],
         cell_config_effective=_cell_config(record),
@@ -1694,6 +1697,8 @@ def upload_spectrum(
     file: UploadFile = File(...),
     settings_file: UploadFile | None = File(None),
     sample_id: int | None = Query(None),
+    new_cell: str | None = Query(
+        None, description="이 이름의 셀을 만들어 붙인다 — 파일을 받아들인 뒤에만"),
     group_id: int | None = Query(
         None, description="이 측정이 속한 그룹 — 셀에 안 붙이고 올려도 남는다"),
     kind: str = Query(LIQUID),
@@ -1726,6 +1731,7 @@ def upload_spectrum(
     """
     _validate_kind(kind)
     _validate_config(cell_config)
+    new_cell = checked_new_cell(session, new_cell, sample_id=sample_id, group_id=group_id)
     # **그룹은 셀이 없어도 남아야 한다** (ADR 0027: 측정은 제 조건을 갖는다).
     # 예전에는 업로드 화면의 그룹이 **새로 만드는 셀**에만 붙었다.  그래서
     # 셀을 안 만들고 파일만 올리면 -- SOC 스캔을 일단 올려 두는 흔한 순서다 --
@@ -1771,6 +1777,10 @@ def upload_spectrum(
         # ``kind`` stays as it is: its default is a real value, so a repeat
         # upload cannot tell "chose liquid" from "did not choose" (#22).
         changed = False
+        # 셀이 이미 있는 스펙트럼이면 새 셀은 만들지 않는다 (ADR 0024 보완).
+        cell_created = new_cell is not None and existing.sample_id is None
+        if cell_created:
+            sample_id = make_cell(session, new_cell, group_id)
         if sample_id is not None and existing.sample_id is None:
             existing.sample_id = sample_id
             changed = True
@@ -1811,7 +1821,7 @@ def upload_spectrum(
             session.add(existing)
             session.commit()
             session.refresh(existing)
-        return _out(session, existing, duplicate=True)
+        return _out(session, existing, duplicate=True, cell_created=cell_created)
 
     try:
         sweeps, source_format = _parse_sweeps(content, file.filename or "upload")
@@ -1859,6 +1869,8 @@ def upload_spectrum(
                 measured_purpose = "SOC별"
                 break
 
+    if new_cell is not None:
+        sample_id = make_cell(session, new_cell, group_id)
     created: list[SpectrumRecord] = []
     for sweep in sweeps:
         spectrum = sweep.spectrum
@@ -1910,7 +1922,7 @@ def upload_spectrum(
         except Exception:                            # pragma: no cover
             session.rollback()
         session.refresh(created[0])
-    return _out(session, created[0])
+    return _out(session, created[0], cell_created=new_cell is not None)
 
 
 def _float(value) -> float | None:

@@ -24,7 +24,9 @@ from wrdkit.gitt import diffusion, pseudo_ocv, segment_pulses
 from .. import storage
 from ..db import get_session
 from ..deps import (
+    checked_new_cell,
     circle_cm2,
+    make_cell,
     one_upload_at_a_time,
     order_by_date_anchor,
     resolve_conditions,
@@ -150,6 +152,15 @@ def _out(record: GittRun, session: Session | None = None) -> GittRunOut:
                       missing_for_diffusion=_missing(record))
 
 
+def _uploaded(record: GittRun, session: Session, *, duplicate: bool = False,
+              cell_created: bool = False) -> GittRunOut:
+    """올린 답: 기록과, 이미 있던 것인지·셀을 만들었는지."""
+    out = _out(record, session)
+    out.duplicate = duplicate
+    out.cell_created = cell_created
+    return out
+
+
 def _pulse_note(blocks) -> str:
     """펄스와 휴지의 길이에 대한 한 줄.  **판정이 아니라 관찰이다.**
 
@@ -216,6 +227,9 @@ def list_runs(session: Session = Depends(get_session),
 @router.post("/runs/upload", response_model=GittRunOut, status_code=201)
 def upload_run(file: UploadFile = File(...),
                sample_id: int | None = Query(None, description="이 셀에 붙인다"),
+               new_cell: str | None = Query(
+                   None,
+                   description="이 이름의 셀을 만들어 붙인다 — 파일을 받아들인 뒤에만"),
                group_id: int | None = Query(
                    None,
                    description="이 측정이 속한 그룹 — 셀에 안 붙여도 남는다"),
@@ -238,6 +252,7 @@ def upload_run(file: UploadFile = File(...),
 
     if sample_id is not None and session.get(Sample, sample_id) is None:
         raise HTTPException(404, f"sample {sample_id} not found")
+    new_cell = checked_new_cell(session, new_cell, sample_id=sample_id, group_id=group_id)
     # **그룹은 셀이 없어도 남는다** (ADR 0027).  EIS 업로드와 같은 이유:
     # 파일부터 올려 두고 셀은 나중에 만드는 순서가 흔한데, 예전에는 그때
     # 화면에서 고른 그룹이 아무 데도 안 가고 사라졌다.
@@ -253,7 +268,11 @@ def upload_run(file: UploadFile = File(...),
         storage.store_upload(content, digest)
         # 같은 파일을 셀에 붙이려고 다시 올리는 일이 실제로 있다: 파일부터
         # 올려 두고 나중에 셀을 만드는 순서가 흔하기 때문이다.  이미 붙어
-        # 있으면 조용히 옮기지 않는다 -- 남의 셀에서 떼어 오는 것이 된다.
+        # 있으면 조용히 옮기지 않는다 -- 남의 셀에서 떼어 오는 것이 된다.  그때는
+        # 새 셀도 만들지 않는다: 들어갈 파일이 없다 (ADR 0024 보완).
+        cell_created = new_cell is not None and existing.sample_id is None
+        if cell_created:
+            sample_id = make_cell(session, new_cell, group_id)
         if sample_id is not None and existing.sample_id is None:
             existing.sample_id = sample_id
             session.add(existing)
@@ -268,7 +287,7 @@ def upload_run(file: UploadFile = File(...),
         if session.dirty:
             session.commit()
             session.refresh(existing)
-        return _out(existing, session)
+        return _uploaded(existing, session, duplicate=True, cell_created=cell_created)
 
     try:
         wrd = read_wrd_bytes(content, source_name=file.filename or "gitt.wrd")
@@ -285,6 +304,8 @@ def upload_run(file: UploadFile = File(...),
 
     storage.store_upload(content, digest)
     seconds = wrd.seconds("test_time")
+    if new_cell is not None:
+        sample_id = make_cell(session, new_cell, group_id)
     record = GittRun(
         sample_id=sample_id,
         group_id=group_id,
@@ -302,7 +323,7 @@ def upload_run(file: UploadFile = File(...),
     session.add(record)
     session.commit()
     session.refresh(record)
-    return _out(record, session)
+    return _uploaded(record, session, cell_created=new_cell is not None)
 
 
 @router.get("/runs/{gitt_id}", response_model=GittRunOut)

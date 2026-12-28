@@ -33,7 +33,7 @@ def test_reuploading_the_same_bytes_does_not_move_a_run_to_another_sample(
 
     response = _upload(client, wrd_bytes, sample_id=other)
     assert response.status_code == 409
-    assert "PATCH" in response.json()["detail"]
+    assert "'TEST-01'" in response.json()["detail"], "어느 셀에 있는지 말해야 찾아갈 수 있다"
 
     assert client.get(f"/api/runs/{run['id']}").json()["sample_id"] == sample_id
     assert len(client.get("/api/runs", params={"sample_id": other}).json()) == 0

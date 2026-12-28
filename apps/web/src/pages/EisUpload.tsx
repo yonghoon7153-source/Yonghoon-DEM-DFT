@@ -48,6 +48,8 @@ interface Result {
   file: string
   spectrum?: Spectrum
   error?: string
+  /** 이 파일로 만들려던 새 셀의 이름. */
+  newCell?: string
 }
 
 export function EisUpload() {
@@ -81,51 +83,47 @@ export function EisUpload() {
     // 스펙트럼마다 곁들여 보내고, 혼자 왔으면 올릴 것이 없다.
     const settings = all.find((f) => f.name.toLowerCase().endsWith('.mps'))
     const list = all.filter((f) => f !== settings)
-    try {
-      const plan = await pick.planFor(list)
-      for (const [index, file] of list.entries()) {
-        try {
-          const spectrum = await api.uploadSpectrum(
-            file,
-            {
-              kind,
-              cell_config: config || undefined,
-              purpose: purpose.trim() || undefined,
-              sample_id: plan[index] ?? undefined,
-              // **그룹은 셀과 따로 보낸다** (ADR 0027).  예전에는 ① 에서 고른
-              // 그룹이 `planFor` 가 **새로 만드는 셀**에만 붙었다.  그래서
-              // 셀을 안 만들고 파일만 올리면 -- SOC 스캔을 일단 올려 두는
-              // 흔한 순서다 -- 그 그룹이 아무 데도 안 가고 사라졌고, 목록에는
-              // '그룹 없음' 으로 떴다.  화면이 물어본 것을 버리면 안 된다.
-              group_id: pick.group.effective ?? undefined,
-              // 올리면서 회로를 골라 맞춘다.  나중에 맞추면 목록에 저항이
-              // 빈 줄로 쌓이는데, 그 줄은 "이 셀은 안 맞는다" 와 "아직
-              // 아무도 안 눌러 봤다" 를 구분해 주지 않는다.
-              //
-              // 서버 기본은 꺼짐이다 — 스펙트럼 하나에 20 초쯤 걸려서,
-              // 기다리는 화면이 있을 때만 켤 만하다.  여기가 그 화면이다.
-              fit: 'auto',
-            },
-            settings ?? null,
-          )
-          setResults((current) => [{ file: file.name, spectrum }, ...current])
-        } catch (cause) {
-          // 한 파일이 실패했다고 나머지를 안 올리면, 스무 개를 던진 사람이
-          // 어디까지 됐는지 모른 채 처음부터 다시 하게 된다.
-          setResults((current) => [{
-            file: file.name,
-            error: cause instanceof Error ? cause.message : String(cause),
-          }, ...current])
-        }
+    const plan = pick.planFor(list)
+    for (const [index, file] of list.entries()) {
+      const place = plan.place(index)
+      try {
+        const spectrum = await api.uploadSpectrum(
+          file,
+          {
+            kind,
+            cell_config: config || undefined,
+            purpose: purpose.trim() || undefined,
+            sample_id: place.sample_id,
+            new_cell: place.new_cell,
+            // **그룹은 셀과 따로 보낸다** (ADR 0027).  예전에는 ① 에서 고른
+            // 그룹이 `planFor` 가 **새로 만드는 셀**에만 붙었다.  그래서
+            // 셀을 안 만들고 파일만 올리면 -- SOC 스캔을 일단 올려 두는
+            // 흔한 순서다 -- 그 그룹이 아무 데도 안 가고 사라졌고, 목록에는
+            // '그룹 없음' 으로 떴다.  화면이 물어본 것을 버리면 안 된다.
+            group_id: pick.group.effective ?? undefined,
+            // 올리면서 회로를 골라 맞춘다.  나중에 맞추면 목록에 저항이
+            // 빈 줄로 쌓이는데, 그 줄은 "이 셀은 안 맞는다" 와 "아직
+            // 아무도 안 눌러 봤다" 를 구분해 주지 않는다.
+            //
+            // 서버 기본은 꺼짐이다 — 스펙트럼 하나에 20 초쯤 걸려서,
+            // 기다리는 화면이 있을 때만 켤 만하다.  여기가 그 화면이다.
+            fit: 'auto',
+          },
+          settings ?? null,
+        )
+        if (spectrum.cell_created && spectrum.sample_id) plan.made(index, spectrum.sample_id)
+        setResults((current) => [
+          { file: file.name, spectrum, newCell: place.new_cell }, ...current])
+      } catch (cause) {
+        // 한 파일이 실패했다고 나머지를 안 올리면, 스무 개를 던진 사람이
+        // 어디까지 됐는지 모른 채 처음부터 다시 하게 된다.
+        setResults((current) => [{
+          file: file.name,
+          error: cause instanceof Error ? cause.message : String(cause),
+        }, ...current])
       }
-    } catch (cause) {
-      setResults((current) => [{
-        file: '셀 만들기',
-        error: cause instanceof Error ? cause.message : String(cause),
-      }, ...current])
-    } finally {
-      setBusy(false)
     }
+    setBusy(false)
   }, [pick, kind, config, purpose])
 
   return (
@@ -273,7 +271,12 @@ function Result({ result }: { result: Result }) {
         <span className="badge finished">읽음</span>
         {/* 같은 바이트를 다시 올린 것은 새 행이 아니다.  조용히 넘어가면
             "올렸는데 개수가 안 늘었다" 가 된다. */}
-        {item.duplicate ? <span className="tiny dim">이미 있던 것</span> : null}
+        {item.duplicate ? (
+          <span className="tiny dim">
+            {result.newCell && !item.cell_created
+              ? '이미 이 셀에 있던 것 — 새 셀은 만들지 않았습니다' : '이미 있던 것'}
+          </span>
+        ) : null}
         {item.sample_name ? (
           <Link className="tiny" to={`/samples/${item.sample_id}`}>
             {item.sample_name}
