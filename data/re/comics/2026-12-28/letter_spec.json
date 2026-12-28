@@ -1,0 +1,153 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2026-12-28 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [141, 122],
+      "text": "서울 매물 +6.8%에\n평균 16.40억↓!",
+      "font_size": 21,
+      "min_size": 15,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [320, 127],
+      "text": "송파 전용84 27.5억\n드디어 기회?!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [524, 122],
+      "text": "25억 초과는 한도 2억!\n규제 LTV 40%야!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [702, 125],
+      "text": "현금 25억 넘게\n어디서 구해?!",
+      "font_size": 21,
+      "min_size": 15,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [142, 504],
+      "text": "갱신 만기 4.5만건!\n상반기 입주 -52%!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [320, 506],
+      "text": "전세대출 4.63%\n월세로 몰리네…",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [523, 504],
+      "text": "15억↓ 한도 6억 보고\n도봉·노원·금천 보자!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [703, 506],
+      "text": "경기 6.50억이야!\n수원 장안 +0.28%",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [139, 887],
+      "text": "기준 3.25%·COFIX\n3.74%! 5년 주기형!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [319, 887],
+      "text": "DSR 3.0%p 가산\n40%·4.2~5.55%!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [523, 887],
+      "text": "전세난에 조급 말고\n예산부터 꽉 잡자!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [702, 887],
+      "text": "무리는 금물! 한도\n맞는 역세권 임장 고!",
+      "font_size": 21,
+      "min_size": 14,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [225, 256],
+      "text": "서울 16.4억\n매물 +6.8%",
+      "weight": "bold",
+      "ink_rgba": [200, 75, 49, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    },
+    {
+      "seed": [587, 398],
+      "text": "25억 초과\n한도 2억",
+      "weight": "bold",
+      "ink_rgba": [200, 75, 49, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    },
+    {
+      "seed": [225, 653],
+      "text": "입주 9,117\n금리 4.63%",
+      "weight": "bold",
+      "ink_rgba": [39, 60, 88, 255],
+      "font_size": 11,
+      "min_size": 7,
+      "margin_px": 2,
+      "width_ratio": 0.90,
+      "height_ratio": 0.88,
+      "spacing": 2
+    }
+  ],
+  "screens": []
+}
