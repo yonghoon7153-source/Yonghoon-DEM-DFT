@@ -79,8 +79,8 @@
      "n": "5",
      "title": "③ ESP 지도",
      "state": "wait",
-     "text": "",
-     "record": null
+     "text": "겉면의 전위를 읽는 도구와 말하는 규칙을 결과 전에 정해 뒀다. 앞 단계의 구조가 모이는 대로 바로 이어서 셈한다.",
+     "record": "db/properties/zn_step5_esp_prereg_2026_12_28.json"
     },
     {
      "n": "6",
