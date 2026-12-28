@@ -3,7 +3,7 @@ title: "Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –CO
 date: 2026-12-28
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, kgy, cpu, exchange, runbook]
-status: 줄을 만드는 중 (12-28) · 결과 0 건
+status: 줄을 냈다 (12-28) · 결과 0 건
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -21,7 +21,7 @@ evidenceScope: single-source
 본 비교 (PAA 와 PVDF) 는 PAA 사슬 길이가 정해져야 할 수 있어요. 여기 있는 아홉은 사슬 길이가 어떻게 정해지든 그대로 쓰는 것들이라 먼저 돌려요.
 정의와 읽는 규칙은 결과가 하나도 없을 때 적어 뒀어요 (`db/properties/zn_step3a_exchange_prereg_2026_12_28.json` · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` 2 절 ①). 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md`.
 
-- **아직 붙이지 마세요.** 셀룰로스의 시작 구조를 고르는 중이라 아래 시작 줄의 지문이 비어 있어요. 다 되면 이 줄을 바꿔 적어요. 그때는 kgy 의 CPU 에서 도는 둘째 묶음이 끝나기를 기다렸다가 5 분 뒤에 저절로 시작해요. 도는 것은 건드리지 않아요.
+- **지금 붙여도 돼요.** kgy 의 CPU 에서 도는 둘째 묶음이 끝나기를 기다렸다가 5 분 뒤에 저절로 시작해요. 도는 것은 건드리지 않아요.
 - 원래 계획은 사슬 길이를 정한 뒤였는데, 이 아홉만 먼저 돌리기로 했어요 (사용자 12-28 · `D-2026-12-28-zn-binder-cluster-amend5`).
 - GPU 는 안 써요. 어림 사흘 (75 시간) 쯤 걸려요. 지금 kgy 에서 도는 종에서 잰 시간을 구조 크기로 늘려 잡은 것이라 반이거나 두 배일 수 있어요. 그 시간의 3 분의 2 가 셀룰로스예요. 황산 이온이 먼저 돌아요 (열 시간쯤).
 
@@ -60,7 +60,7 @@ RCOO⁻ = 아이소부티르산 이온 (PAA 사슬 1). 이 에너지는 앞 상�
 시작하는 줄이에요. 세웠거나 꺼진 뒤 이어 돌릴 때도 같은 줄이에요. 끝난 잡은 다시 안 돌아요. 이 기계에서 도는 둘째 묶음 (`zn2d`) 이 아직이면 걸어 두고, 끝나면 저절로 시작해요. GPU 에서 도는 Li₂S 는 건드리지 않아요.
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/zn3a_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3a_start.sh > $F && echo "0000000000000000000000000000000000000000000000000000000000000000  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/zn3a_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3a_start.sh > $F && echo "90804d8065ff266d5c09e07b51e5ec0ddc06ec84f060886d8c02e407353827ed  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
 ```
 
 보는 줄이에요.

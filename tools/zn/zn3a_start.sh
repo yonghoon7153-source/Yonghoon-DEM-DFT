@@ -9,8 +9,8 @@
 set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 T=zn3a; W=zn3await; B=claude/friendly-meitner-lldvar; CARD=db/properties/zn_binder_cluster_estimand_2026_12_23.json; SET=db/inputs/zn_step3a_2026_12_28
 PINS="552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
-0000000000000000000000000000000000000000000000000000000000000000  tools/zn/zn_bind.py
-0000000000000000000000000000000000000000000000000000000000000000  tools/zn/zn_strip.py
+cbaf6c5f1b7b538b29d5d49a058ef720729db2a61cf022ba559f2aecb6d76d2a  tools/zn/zn_bind.py
+f08616813e9d3574ae8b4cc882d6f9e00592ae1585b11cef961bbb1af27d9cdf  tools/zn/zn_strip.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
 7092669d51dfb40e9ed2dea5827db31566a58139766fe5a42bcfcddfce8ddbfe  tools/zn/zn_starts.py
@@ -18,7 +18,7 @@ faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_or
 ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_collect.py
 49947b780f6eb217a9a69f466138695f6046afd91ec6b5fc107f31b5788d2dd6  tools/zn/zn_slurm.py
 cdcb4b76ac862e294d7c05ff17d042caa2f1a35c88c8ee7f78a37467363c99b1  tools/sdcp/orca_mpi_env.sh
-0000000000000000000000000000000000000000000000000000000000000000  db/inputs/zn_step3a_2026_12_28/SHA256SUMS"
+c95f38253d808df46837b4ca4003e024983df3bfe56ccb01236e3fb686b1113a  db/inputs/zn_step3a_2026_12_28/SHA256SUMS"
 
 stop() { echo "⛔ $1"; exit 1; }          # 붙이는 줄이 이어서 '화면을 그대로 보내 주세요' 를 찍는다
 M=$HOME/lldvar; K=$HOME/work; A=$HOME/apps; P=$A/openmpi-4.1.6/lib; MIN=3      # kgy 의 저장소 · 작업 자리 · 프로그램 자리 · ORCA 에 맞는 MPI · 비켜서 쓸 코어의 최소 (다른 계정과 같이 쓰는 기계다)

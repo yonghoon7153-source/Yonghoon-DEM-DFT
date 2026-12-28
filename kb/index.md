@@ -16,7 +16,7 @@
 - 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …
 - 2026-12-28 · `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy) · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…
 - 2026-12-28 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …
-- 2026-12-28 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · 줄을 만드는 중 (12-28) · 결과 0 건
+- 2026-12-28 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · 줄을 냈다 (12-28) · 결과 0 건
 - 2026-12-28 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · 붙이기 전 — 세트와 줄을 만들었다 · 결과 0 건
 - 2026-12-28 · `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다 · 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 …
 - 2026-12-27 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
@@ -841,7 +841,7 @@
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
-- `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · 줄을 만드는 중 (12-28) · 결과 0 건)
+- `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · 줄을 냈다 (12-28) · 결과 0 건)
 - `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)  (2026-12-28 · 붙이기 전 — 세트와 줄을 만들었다 · 결과 0 건)
 
 ## questions/ (12)

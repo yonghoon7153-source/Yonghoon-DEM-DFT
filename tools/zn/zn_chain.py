@@ -2,6 +2,7 @@
 """zn_chain.py — Zn 배터리 2 단계의 판정: PAA 사슬을 얼마나 길게 잡아야 하나 (카드 4 절 '2 단계' · 개정 1 ③). 표준 라이브러리만 쓴다.
 
   python3 tools/zn/zn_chain.py read <zn_funnel.py read 가 쓴 JSON …> [--json F]
+  python3 tools/zn/zn_chain.py keep <같은 JSON …> --work <풀어 둔 작업 폴더 …> --to <새 폴더>     종마다 고른 구조 (이완이 끝난 것) 를 한곳에 모은다
   python3 tools/zn/zn_chain.py --selftest
 
 내는 것 (사슬 1 · 2 · 3 · 라세모 하나 · –COOH 와 –COO⁻ 따로)
@@ -12,6 +13,8 @@
   · 종마다 두 묶음의 최저 차 (카드의 고르기) 가 0.05 eV 를 넘는데 시작을 두 배로 안 늘렸으면 판정하지 않는다. 두 배로 늘린 종은 폭을 값 옆에 적고 간다. 한 종이 세트 둘에 있으면 (두 배로 늘린 것) 더 낮은 G 를 쓰고 폭은 시작이 많은 쪽 것이다.
   · I₃⁻ 가 떨어져 나간 종은 결합 칸이 '안 붙음' 이다. 사슬 2 와 3 이 다 안 붙으면 같은 결과로 보고, 하나만 안 붙으면 문턱을 넘은 것으로 센다 (12-28 · 결과 전에 정했다).
   · 종이 하나라도 안 끝났으면 **값을 하나도 찍지 않는다** — 사슬 1 의 값만 먼저 보고 규칙을 손대지 않으려고 (첫 묶음의 판독 기록에 적은 약속).
+
+keep 은 5 단계 (ESP) · 6 단계 (요오드종) 와 페이지의 그림이 같은 구조를 쓰게 하려고 둔다. 에너지는 옮기지 않고 (판독 JSON 이 정본), 어느 세트 · 어느 잡의 구조인지와 그 출력의 지문만 INDEX.json 에 적는다.
 
 ⛔ 이 도구가 못 하는 것
   · '사슬 길이에 수렴했다' 고 말하지 않는다 — 사슬 4 를 안 냈으면 '사슬 2 → 3 의 변화가 문턱 안이다' 까지다.
@@ -63,7 +66,7 @@ def merge(docs, known):
             gone = not a and r["종"].startswith("i3_") and bool(r.get("버린_것")) and all("i3_away" in x for x in r["버린_것"].values())
             if not a and not gone:
                 raise Refuse(f"{r['종']}: 남은 구조가 없다 ({'; '.join(list((r.get('버린_것') or {}).values())[:2]) or '까닭 없음'}) — 손으로 본다")
-            new, old = {"E": a and a["E"], "G": a and a["G"], "폭": w, "K": K[r["종"]], "세트": name, "떨어짐": gone}, got.get(r["종"])
+            new, old = {"E": a and a["E"], "G": a and a["G"], "폭": w, "K": K[r["종"]], "세트": name, "떨어짐": gone, "이름표": a and a.get("이름표"), "잡": a and a.get("잡"), "봉인": d["seal_sha256"]}, got.get(r["종"])
             if old:                                                       # 두 배로 늘린 종: 낮은 G · 폭은 시작이 많은 쪽
                 if old["K"] == new["K"]:
                     raise Refuse(f"{r['종']}: 시작 수가 같은 세트 둘에 있다 ({old['세트']} · {name})")
@@ -111,6 +114,50 @@ def read(docs, known=None, w=None):
     wide = [f"{n} ({x['폭']:.3f} eV)" for n, x in v.items() if x["폭"] is not None and x["폭"] > LIMIT and not x.get("두배")]
     t = table(v, w or water()); say, d = verdict(t, wide)
     return {"말": say, "변화_2→3_eV": d, "표_eV": {f"사슬 {n} {STATE[s]}": x for (n, s), x in t.items()}, "두_배로_늘린_종": {n: {"폭_eV": x["폭"], "세트": x["세트"]} for n, x in v.items() if x.get("두배")}, "두_배로_늘려야_하는_종": wide}
+
+
+def whole(f, want):
+    """그 잡의 출력이 영수증의 것인가 — 올릴 때 이름을 가린 사본이면 원본 지문이 영수증과 같고, 사본의 지문이 목록과 같은가. 목록이 있으면 구조 파일도 목록과 같아야 한다."""
+    w, j = os.path.split(os.path.dirname(f)); sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+    raw, up = ({ln[66:]: ln[:64] for ln in open(p, encoding="utf-8").read().splitlines()} if os.path.exists(p) else {} for p in (os.path.join(w, k) for k in ("RAW_SHA256SUMS", "SHA256SUMS")))
+    if up and any(up.get(f"{j}/{j}{e}") != sha(f + e) for e in (".out", "_final.xyz")):
+        return False
+    return sha(f + ".out") == want or raw.get(f"{j}/{j}.out") == want is not None
+
+
+def keep(docs, works, dest, known=None, funnel=None):
+    """종마다 답으로 고른 구조 → <dest>/<종>.xyz + INDEX.json. 다 끝난 뒤에만 · 두 배로 늘린 종은 G 가 낮은 쪽 · 출력의 지문이 영수증과 다르면 멈춘다."""
+    v, todo = merge(docs, known or sets())
+    if todo:
+        raise Refuse(f"안 끝난 종이 {len(todo)} 개다 — {todo[0]}")
+    if os.path.exists(dest):
+        raise Refuse(f"{dest} 가 이미 있다 — 새 폴더에 쓴다")
+    funnel = funnel or (lambda name: {s["name"]: s for s in json.load(open(os.path.join(REPO, "db/inputs", name, "FUNNEL.json"), encoding="utf-8"))["species"]})
+    out, idx, sha = {}, {}, lambda b: hashlib.sha256(b).hexdigest()
+    for n, x in v.items():
+        if x["떨어짐"]:
+            idx[n] = {"없음": "I₃⁻ 가 붙어 있지 않았다"}; continue
+        job, src = f"{n}__{x['이름표']}_{'po' if x['잡'] == 'pf' else 'opt'}", []
+        for w in works:
+            f = os.path.join(w, job, "receipt.json")
+            r = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+            if r.get("seal_sha256") == x["봉인"]:
+                src.append((os.path.join(w, job, job), r))
+        if len(src) != 1:
+            raise Refuse(f"{job}: 이 잡의 폴더가 {len(src)} 개다 (하나여야 한다)")
+        (f, r), name = src[0], (known or sets())[x["봉인"]][0]
+        if r.get("state") != "done" or not os.path.exists(f + "_final.xyz") or not whole(f, r.get("out_sha256")):
+            raise Refuse(f"{job}: 끝난 잡이 아니거나 출력 · 구조가 영수증이나 올린 지문과 다르다")
+        L = open(f + "_final.xyz", encoding="utf-8").read().split("\n"); k = int(L[0]); s = funnel(name)[n]
+        body = "\n".join([str(k), f"{n} {job} {name} ORCA 6.1.1 r2SCAN-3c {s['env']}"] + [ln.rstrip() for ln in L[2:2 + k]]) + "\n"
+        if len([ln for ln in L[2:2 + k] if len(ln.split()) == 4]) != k:
+            raise Refuse(f"{job}: 구조 파일의 줄 수가 모자란다")
+        out[n] = body; idx[n] = {"파일": n + ".xyz", "세트": name, "잡": job, "전하": s["q"], "용매": s["env"], "출력_sha256": r["out_sha256"], "파일_sha256": sha(body.encode())}
+    os.makedirs(dest)
+    for n, b in out.items():
+        open(os.path.join(dest, n + ".xyz"), "w", encoding="utf-8").write(b)
+    open(os.path.join(dest, "INDEX.json"), "w", encoding="utf-8").write(json.dumps({"schema": "zn_relaxed/v1", "_설명": "종마다 자유 에너지가 가장 낮은 구조 (이완이 끝난 것). 에너지는 여기 없다 — 판독 JSON 이 정본이다.", "_도구": "tools/zn/zn_chain.py keep", "종": idx}, ensure_ascii=False, indent=1) + "\n")
+    return idx
 
 
 def show(r):
@@ -186,6 +233,60 @@ def selftest():
     chk(refuses(lambda: read(world(i3_paa1_m={"답": None, "버린_것": {"opt A1": "꼴이 바뀜 (i3_away)", "opt A2": "이완이 덜 끝남"}}), known, w), "손으로 본다"), "⛔음성: 떨어진 것과 계산이 안 된 것이 섞이면 '안 붙음' 으로 적지 않는다")
     chk(refuses(lambda: read(world(i3_paa1_m={"답": None}), known, w), "손으로 본다") and refuses(lambda: read(world() + [{"schema": "zn_funnel_read/v1", "seal_sha256": "c" * 64, "species": [rec("zn_pvdf", -1.0, -1.0)]}], known, w), "없는 종"),
         "⛔음성: 까닭 없이 답이 없는 종 · 이 판정에 없는 종은 거부")
+    # 고른 구조 모으기 — 가짜 작업 폴더에서
+    import shutil
+    import tempfile
+    T = tempfile.mkdtemp(prefix="zn_chain_")
+    try:
+        spec = lambda name: {n: {"q": len(n) - 9, "env": "gas" if n == "paa1_h" else "smd"} for n in NEED}
+
+        def folders(docs, tag="A1", kind="opt"):
+            """판독이 고른 잡마다 끝난 폴더를 짓는다 (세트마다 작업 폴더 하나)."""
+            W = []
+            for d in docs:
+                w_ = os.path.join(T, f"w{len(os.listdir(T))}"); W.append(w_); os.makedirs(w_)
+                for r_ in d["species"]:
+                    if r_["답"]:
+                        j = f"{r_['종']}__{tag}_{kind}"; o = f"{j} {d['seal_sha256'][:1]}".encode(); os.makedirs(f"{w_}/{j}")
+                        open(f"{w_}/{j}/{j}.out", "wb").write(o); open(f"{w_}/{j}/{j}_final.xyz", "w").write(f"1\nx\n  H 0.0 0.0 {ord(d['seal_sha256'][0])}.0\n")
+                        json.dump({"state": "done", "seal_sha256": d["seal_sha256"], "out_sha256": hashlib.sha256(o).hexdigest()}, open(f"{w_}/{j}/receipt.json", "w"))
+            return W
+        q = world(calm); W = folders(q); new = lambda: os.path.join(T, f"to{len(os.listdir(T))}")
+        a = new(); I = keep(q, W, a, known, spec); x = open(a + "/zn_paa3rr_m.xyz").read().split("\n")
+        chk(set(I) == set(NEED) and sorted(os.listdir(a)) == sorted(["INDEX.json"] + [n + ".xyz" for n in NEED]) and x[0] == "1" and x[1].startswith("zn_paa3rr_m zn_paa3rr_m__A1_opt zn_step2A") and "E" not in json.dumps(I["zn_paa3rr_m"]).split(), "모으기: 종마다 고른 구조 하나와 출처 (에너지는 없다)")
+        chk(all((I[n]["전하"], I[n]["용매"]) == (len(n) - 9, "gas" if n == "paa1_h" else "smd") and I[n]["파일_sha256"] == hashlib.sha256(open(f"{a}/{n}.xyz", "rb").read()).hexdigest() and I[n]["출력_sha256"] != I[n]["파일_sha256"] for n in NEED) and
+            open(a + "/paa1_h.xyz").read().split("\n")[1].endswith(" gas"), "모으기: 전하 · 용매는 세트의 것 · 파일의 지문은 쓴 파일의 것")
+        low, up = more(-0.02, 0.01), more(0.02, 0.01)
+        a1, a2 = (keep(m, folders(m), new(), known, spec)["zn_paa3rr_m"]["세트"] for m in (low, up))
+        chk((a1, a2) == ("zn_step2C", "zn_step2A"), "모으기: 두 배로 늘린 종은 자유 에너지가 낮은 쪽의 세트에서")
+        g = world(calm, {(2, "m"): None, (3, "m"): None}); I = keep(g, folders(g), new(), known, spec)
+        chk("없음" in I["i3_paa3rr_m"] and "파일" in I["i3_paa1_m"], "모으기: I₃⁻ 가 떨어진 종은 없다고 적는다")
+        z = [dict(d, species=[dict(r_, 답=dict(r_["답"], 잡="pf")) if r_["종"] == "paa1_h" else r_ for r_ in d["species"]]) for d in q]; W2 = folders(z); os.rename(W2[0] + "/paa1_h__A1_opt", W2[0] + "/paa1_h__A1_po")
+        for f_ in os.listdir(W2[0] + "/paa1_h__A1_po"):
+            os.rename(f"{W2[0]}/paa1_h__A1_po/{f_}", f"{W2[0]}/paa1_h__A1_po/{f_.replace('_opt', '_po')}")
+        chk(keep(z, W2, new(), known, spec)["paa1_h"]["잡"] == "paa1_h__A1_po", "모으기: 허수 모드로 민 종은 밀어서 이완한 구조를 쓴다")
+        chk(refuses(lambda: keep(q, W, a, known, spec), "이미 있다") and refuses(lambda: keep(q, W[:1], new(), known, spec), "0 개다") and refuses(lambda: keep(q, W + W[:1], new(), known, spec), "2 개다") and refuses(lambda: keep(world(paa2r_h={"남은_잡": ["A3 진동"], "답": None}), W, new(), known, spec), "안 끝난"),
+            "⛔음성: 있는 폴더 · 잡의 폴더가 없거나 둘 · 안 끝난 종이면 거부")
+        bad_ = f"{W[0]}/paa1_h__A1_opt/paa1_h__A1_opt"; open(bad_ + ".out", "a").write("x"); k1 = refuses(lambda: keep(q, W, new(), known, spec), "영수증이나")
+        W3 = folders(q); f_ = f"{W3[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, seal_sha256="e" * 64), open(f_, "w")); k2 = refuses(lambda: keep(q, W3, new(), known, spec), "0 개다")
+        W4 = folders(q); open(f"{W4[0]}/paa1_h__A1_opt/paa1_h__A1_opt_final.xyz", "w").write("2\nx\n H 0 0 0\n"); k3 = refuses(lambda: keep(q, W4, new(), known, spec), "줄 수가")
+        chk(k1 and k2 and k3, "⛔음성: 출력이 영수증과 다르거나 · 다른 세트의 폴더거나 · 구조가 잘렸으면 거부")
+        W6 = folders(q); f_ = f"{W6[0]}/paa1_h__A1_opt/receipt.json"; r_ = json.load(open(f_)); json.dump(dict(r_, state="failed"), open(f_, "w")); k7 = refuses(lambda: keep(q, W6, new(), known, spec), "끝난 잡이 아니거나")
+        W7 = folders(q); os.remove(f"{W7[0]}/paa1_h__A1_opt/paa1_h__A1_opt_final.xyz"); k8 = refuses(lambda: keep(q, W7, new(), known, spec), "끝난 잡이 아니거나")
+        chk(k7 and k8, "⛔음성: 끝나지 않은 잡 · 구조가 없는 잡이면 거부")
+        # 올린 사본: 출력에서 이름을 가려 지문이 영수증과 다르다 — 원본 · 사본의 지문 목록이 있으면 받는다
+        W5 = folders(q); H = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+        for w_ in W5:
+            js = sorted(os.listdir(w_)); raw_ = [f"{H(f'{w_}/{j}/{j}.out')}  {j}/{j}.out" for j in js]
+            for j in js:
+                open(f"{w_}/{j}/{j}.out", "ab").write(b" <host>")
+            open(w_ + "/RAW_SHA256SUMS", "w").write("\n".join(raw_) + "\n"); open(w_ + "/SHA256SUMS", "w").write("".join(f"{H(f'{w_}/{j}/{j}{e}')}  {j}/{j}{e}\n" for j in js for e in (".out", "_final.xyz")))
+        k4 = len(keep(q, W5, new(), known, spec)) == len(NEED); s5 = f"{W5[0]}/paa1_h__A1_opt/paa1_h__A1_opt_final.xyz"; b5 = open(s5).read()
+        open(s5, "w").write(b5.replace("0.0", "0.1")); k5 = refuses(lambda: keep(q, W5, new(), known, spec), "올린 지문과 다르다"); open(s5, "w").write(b5)
+        os.remove(W5[0] + "/RAW_SHA256SUMS"); k6 = refuses(lambda: keep(q, W5, new(), known, spec), "영수증이나")
+        chk(k4 and k5 and k6, "모으기: 이름을 가린 사본은 원본 지문으로 받고, ⛔음성: 구조가 목록과 다르거나 원본 지문이 없으면 거부")
+    finally:
+        shutil.rmtree(T)
     # 진짜 저장소의 것 — 값은 안 본다
     K = sets(); names_ = {n for n, _ in K.values()}
     chk({"zn_step2a_2026_12_24", "zn_step2d_2026_12_28", "zn_step2e_2026_12_28"} <= names_ and set(NEED) == {s for n, k in K.values() if n in ("zn_step2a_2026_12_24", "zn_step2d_2026_12_28") for s in k}, "봉인된 세트 둘 (첫 묶음 · 둘째 묶음) 의 종이 이 판정에 드는 종과 똑같다")
@@ -197,10 +298,16 @@ def selftest():
 def main():
     if "--selftest" in sys.argv:
         return selftest()
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["read"]); ap.add_argument("files", nargs="+"); ap.add_argument("--json")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["read", "keep"]); ap.add_argument("files", nargs="+"); ap.add_argument("--json"); ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--to")
     a = ap.parse_args()
+    if a.cmd == "keep" and not (a.work and a.to):
+        ap.error("keep 에는 --work 와 --to 가 있어야 한다")
     try:
-        r = read([json.load(open(f, encoding="utf-8")) for f in a.files])
+        docs = [json.load(open(f, encoding="utf-8")) for f in a.files]
+        if a.cmd == "keep":
+            idx = keep(docs, a.work, a.to)
+            print(f"구조 {sum('파일' in x for x in idx.values())} 개를 {a.to} 에 모았다" + "".join(f"\n  {n}: {x['없음']}" for n, x in idx.items() if "없음" in x)); return 0
+        r = read(docs)
     except Refuse as x:
         print(f"⛔ {x}"); return 2
     print("\n".join(show(r)))

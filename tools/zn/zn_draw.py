@@ -156,14 +156,14 @@ def stand(atoms):
 
 
 def carboxyl(atoms):
-    """(C · 가까운 O · 먼 O) — Zn 이 있으면 Zn 까지의 거리로 가르고, 카복실기가 없으면 None."""
-    zn = next((p for e, p in atoms if e == "Zn"), None)
+    """(C · 가까운 O · 먼 O) — Zn 이 있으면 Zn 까지의 거리로 가르고, 카복실기가 없으면 None. 여럿이면 (사슬 2 · 3) Zn 에 가장 가까운 것."""
+    zn, hit = next((p for e, p in atoms if e == "Zn"), None), []
     for k, (e, p) in enumerate(atoms):
-        if e == "C":
-            o = [i for i, (f, q) in enumerate(atoms) if f == "O" and S.bonded("O", q, "C", p)]
-            if len(o) == 2 and zn is not None:
-                return (k, *sorted(o, key=lambda i: S.dist(atoms[i][1], zn)))
-    return None
+        if e == "C" and zn is not None:
+            o = sorted((i for i, (f, q) in enumerate(atoms) if f == "O" and S.bonded("O", q, "C", p)), key=lambda i: S.dist(atoms[i][1], zn))
+            if len(o) == 2:
+                hit.append((S.dist(atoms[o[0]][1], zn), (k, *o)))
+    return min(hit)[1] if hit else None
 
 
 def place(atoms, view):
@@ -435,6 +435,33 @@ def fig_relaxed(starts=STARTS, raw=RAW):
     return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
 
 
+GROWN = [("zn_paa1_m", "One unit"), ("zn_paa2r_m", "Two units"), ("zn_paa3rr_m", "Three units")]
+KEPT = os.path.join(REPO, "db", "structures")            # 고른 구조 (zn_chain.py keep) 가 놓이는 곳 — zn_step2_relaxed_<날짜>
+
+
+def fig_grown(starts=STARTS, where=KEPT):
+    """PAA 를 1 · 2 · 3 단위로 늘린 –COO⁻ 토막이 Zn²⁺ 에 붙은 구조 (물속에서 이완 · 종마다 자유 에너지가 가장 낮은 것). 모두 같은 눈금."""
+    d = sorted(n for n in os.listdir(where) if n.startswith("zn_step2_relaxed_"))
+    if not d:
+        raise Refuse("고른 구조가 아직 없다 (db/structures/zn_step2_relaxed_*)")
+    W, H, s, out = 300, 232, 23.0, []
+    for nm, title in GROWN:
+        at = load(nm, os.path.join(where, d[-1]))
+        sh = S.shell(at)
+        if (sh["cn"], sh["carboxyl_o"]) != (6, 1):
+            raise Refuse(f"{nm}: 붙은 산소 {sh['cn']} · 카복실 {sh['carboxyl_o']} — 물 다섯과 카복실 산소 하나가 아니다")
+        zn = next(p for e, p in at if e == "Zn")
+        k, o1, _ = carboxyl(at)
+        P = place(at, VIEW.get(nm) or best_view(at))
+        a, b, c, e = extent(P)
+        if s * (b - a) > W - 8 or s * (e - c) > H - 8:
+            raise Refuse(f"{nm}: 칸보다 크다 ({s * (b - a):.0f} × {s * (e - c):.0f} px)")
+        sub = f"{S.dist(at[o1][1], zn):.2f} Å"
+        out.append(f'<div class="mol">{svg(W, H, f"{title} of PAA on zinc with five waters, Zn–O(carboxylate) {sub}", centered(P, s, W / 2, H / 2))}'
+                   f'<p class="mol-name">{title}</p><p class="mol-sub">Zn–O(–COO⁻) <span class="nb">{sub}</span></p></div>')
+    return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
+
+
 GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
 
 
@@ -550,7 +577,7 @@ def fig_chain(starts=STARTS, where=CHAINS):
 
 
 FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
-        "first_water": fig_first_water, "chain": fig_chain}
+        "first_water": fig_first_water, "chain": fig_chain, "grown": fig_grown}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
 
 
@@ -589,7 +616,7 @@ def selftest():
     ok(len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', t)) == atoms, f"그린 원자 수 = 구조 파일의 원자 수 ({atoms})")
     ok(t == fig_molecules(), "같은 구조면 늘 같은 그림이다")
     ok(t.count("stroke-dasharray") == 1 and refused(lambda: coo_minus(load("paa3_rr")), "0 개"), "점선 동그라미는 수소 없는 카복실기 하나에만 · ⛔음성: –COOH 뿐인 토막에는 없다")
-    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k != "chain"), "그림 글자는 영어뿐이다 (한글 없음)")
+    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown")), "그림 글자는 영어뿐이다 (한글 없음)")
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
@@ -634,6 +661,39 @@ def selftest():
         ok("not bound" in fig_chain(where=tmp), "사슬 그림: 둘 다 안 붙은 것도 글로 적는다")
         put_chain(d=0.01)
         ok(refused(lambda: fig_chain(where=tmp), "다르다"), "⛔음성: 판독에 적힌 변화가 표의 값과 다르면 그리지 않는다")
+    with tempfile.TemporaryDirectory() as tmp:                # 3 일차 — 길어지는 사슬 (봉인한 시작 구조를 끝난 것처럼 놓고)
+        import shutil
+        ok(refused(lambda: fig_grown(where=tmp), "아직 없다"), "⛔음성: 고른 구조가 없으면 그리지 않는다")
+        put_in, src = os.path.join(tmp, "zn_step2_relaxed_2026_01_01"), lambda n: os.path.join(REPO, "db", "inputs", *n)
+        os.makedirs(put_in)
+        for nm, d_ in (("zn_paa1_m", "zn_step2a_2026_12_24"), ("zn_paa2r_m", "zn_step2d_2026_12_28"), ("zn_paa3rr_m", "zn_step2a_2026_12_24")):
+            shutil.copy(src((d_, "starts", nm + "__A1.xyz")), os.path.join(put_in, nm + ".xyz"))
+        u = fig_grown(where=tmp)
+        ok(u.count('class="mol"') == 3 and len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', u)) == 29 + 38 + 47 and len(re.findall(r'Zn–O\(–COO⁻\) <span class="nb">\d\.\d\d Å', u)) == 3 and not re.search("[\u3130-\u318f\uac00-\ud7a3]", u) and u == fig_grown(where=tmp),
+           "길어지는 사슬: 세 칸 · 원자 수가 맞는다 · 붙은 산소까지의 거리를 적는다 · 늘 같은 그림 · 한글 없음")
+        part = u.split('class="mol"')[1:]
+        ok([len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in part] == [29, 38, 47] and [re.search(r'mol-name">([^<]+)<', x)[1] for x in part] == ["One unit", "Two units", "Three units"], "길어지는 사슬: 칸마다 이름과 원자 수가 맞는다")
+        near = []
+        for nm, _ in GROWN:
+            t_ = S.read_xyz(os.path.join(put_in, nm + ".xyz")); z_ = next(p for e, p in t_ if e == "Zn")
+            near.append(f"{min(S.dist(p, z_) for i, (e, p) in enumerate(t_) if e == 'O' and any(f == 'C' and S.bonded('O', p, 'C', q_) for f, q_ in t_)):.2f} Å")
+        ok([re.search(r'class="nb">([^<]+)<', x)[1] for x in part] == near, "길어지는 사슬: 적은 거리는 Zn 에 가장 가까운 카복실 산소까지의 것이다")
+        old_ = os.path.join(tmp, "zn_step2_relaxed_2025_12_31")
+        os.makedirs(old_)
+        for nm, _ in GROWN:
+            shutil.copy(src(("zn_step2a_2026_12_24", "starts", "paa1_m__A1.xyz")), os.path.join(old_, nm + ".xyz"))
+        ok(fig_grown(where=tmp) == u, "길어지는 사슬: 폴더가 둘이면 가장 새것을 쓴다")
+        far = os.path.join(put_in, "zn_paa1_m.xyz")
+        L_, t_ = open(far, encoding="utf-8").read().rstrip("\n").split("\n"), S.read_xyz(far)
+        z_ = next(p for e, p in t_ if e == "Zn")
+        e_ = max((p for _, p in t_), key=lambda p: S.dist(p, z_))
+        tail = [[e_[i] + (e_[i] - z_[i]) / S.dist(e_, z_) * (1.1 + 1.5 * n) for i in range(3)] for n in range(8)]      # 가장 먼 원자에 탄소 여덟을 줄줄이 잇는다
+        open(far, "w", encoding="utf-8").write("\n".join([str(int(L_[0]) + 8)] + L_[1:] + ["C " + " ".join(f"{x:.4f}" for x in p) for p in tail]) + "\n")
+        ok(refused(lambda: fig_grown(where=tmp), "칸보다 크다"), "⛔음성: 칸보다 큰 구조는 그리지 않는다")
+        three = S.read_xyz(os.path.join(put_in, "zn_paa3rr_m.xyz")); k_, o_, _ = carboxyl(three); zn_ = next(p for e, p in three if e == "Zn")
+        ok(S.dist(three[o_][1], zn_) < S.CUT_FIRST and sum(1 for i, (e, p) in enumerate(three) if e == "C" and len([1 for f, q_ in three if f == "O" and S.bonded("O", q_, "C", p)]) == 2) == 3 and three[::-1][carboxyl(three[::-1])[1]] == three[o_], "카복실기가 셋이면 Zn 에 붙은 것을 고른다 (원자 차례를 뒤집어도 같다)")
+        shutil.copy(src(("zn_step2a_2026_12_24", "starts", "paa1_m__A1.xyz")), os.path.join(put_in, "zn_paa1_m.xyz"))
+        ok(refused(lambda: fig_grown(where=tmp), "물 다섯과"), "⛔음성: Zn 에 붙은 꼴이 아니면 그리지 않는다")
     with tempfile.TemporaryDirectory() as tmp:
         import json
         import shutil

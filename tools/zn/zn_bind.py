@@ -327,7 +327,7 @@ def table(v):
         out = {"식": name}
         for k in K:
             a = [v.get(n, {}).get(k) for n in right + left] + [v["h2o"][k]] * bool(water)
-            out[k] = None if None in a else (sum(a[:len(right)]) - sum(a[len(right):len(right + left)]) + water * v["h2o"][k]) * P.EV + water * P.STD_W * (k == "G")
+            out[k] = None if None in a else (sum(a[:len(right)]) - sum(a[len(right):len(right + left)]) + (water * v["h2o"][k] if water else 0)) * P.EV + water * P.STD_W * (k == "G")
         w = [v[n]["폭"] for n in right + left if n in v]; out["폭"] = None if len(w) < len(right + left) or None in w else max(w)
         return out
     L = []
@@ -456,6 +456,8 @@ def selftest():
         chk(eq(c_["반지름E"], -1.0) and a_["폭"] == b_["폭"] == 0.04 and c_["폭"] == 0.01 and eq(a_["반지름E"], 0.1) and eq(e_["혼성E"], 0.1), "표: 물 · 맨 이온에는 반지름을 바꾼 값이 따로 없다 (같은 값을 쓴다) · 폭은 그 식의 종 가운데 가장 넓은 것")
         x_ = {n: dict(y, 혼성E=None) if n == "w6" else y for n, y in v.items() if n != "so4_w5"}; N_ = {r["식"][:12]: r for r in table(x_)}
         chk(N_["황산 이온: 교환 (떨"]["E"] is None and N_["황산 이온: 교환 (떨"]["폭"] is None and N_["셀룰로스: 교환 (카드"]["혼성E"] is None and eq(N_["셀룰로스: 교환 (카드"]["E"], 0.1) and "—" in "\n".join(show(table(x_))), "⛔음성: 빠진 값은 빈칸으로 둔다")
+        y_ = table({n: dict(y, 혼성E=None) if n in ("h2o", "w6") else y for n, y in v.items()}); h_ = [r["혼성E"] is not None for r in y_]      # 4 단계의 확인 값이 아직 없을 때
+        chk(h_ == [True, False, False, True, False, False, False, False] and eq(y_[0]["혼성E"], 0.1), "표: 4 단계의 값이 없어도 멈추지 않는다 — 조성이 같은 짝의 혼성 값은 내고, 물 · Zn(H₂O)₆ 이 드는 식만 빈칸")
         w_ = lambda g, wide=0.01: verdict([{"G": g, "폭": wide}])
         chk("안이다" in w_(0.10) and "안이다" in w_(-0.09) and "더 좋아한다" in w_(-0.10) and "덜 좋아한다" in w_(0.12) and "안이다" in w_(0.12, 0.13) and w_(None).startswith("아직") and w_(0.0, None).startswith("아직") and abs(EXP + 0.025693 * math.log(44 / 56)) < 1e-4, "말: 잰 눈금에서 0.10 eV (훑기 폭이 더 넓으면 그 폭) 안이냐 밖이냐 · 어느 쪽으로")
         k_ = known(); chk(k_["w6"]["혼성E"] is None and k_["w6"]["E"] < k_["coo_w5"]["E"] + 400 and k_["coo"]["G"] > k_["coo"]["E"] and k_["h2o"]["반지름E"] == k_["h2o"]["E"], "앞 단계의 값을 0 단계 · 첫 묶음 기록에서 읽는다")
