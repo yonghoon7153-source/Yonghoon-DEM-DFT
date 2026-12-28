@@ -2419,6 +2419,13 @@ def test_notes_page_renders(tmp_path, monkeypatch):
     h = A.app.test_client().get("/notes").get_data(as_text=True)
     assert "여기 R0 값 출처 확인" in h
     assert "/concept/bvse?note=" in h, "메모 카드가 그 자리로 가는 딥링크여야 한다"
+    # 12-29 — 붙여 넣은 그림이 이 화면에서만 주소 글자로 나왔다. 우리가 저장한 이름만 그림이 되고, 바깥 주소는 그림이 안 된다 (음성)
+    pic = "/api/note-image/" + "0123456789abcdef" * 2 + ".png"
+    D.add_file_comment("kb/concepts/bvse.md", f"**굵게** ![]({pic}) ![](https://example.com/x.png)", anchor="softBV")
+    h = A.app.test_client().get("/notes").get_data(as_text=True)
+    shown = "".join(x.split("</div>")[0] for x in h.split('<div class="ntext">')[1:])   # 찾기용 속성 (data-s) 에는 원문이 남는다
+    assert f'<img class="note-img" src="{pic}"' in shown and f"]({pic})" not in shown and "<strong>굵게</strong>" in shown
+    assert 'src="https://example.com' not in h
 
 
 def test_note_target_gate_is_narrower_than_file_serving():

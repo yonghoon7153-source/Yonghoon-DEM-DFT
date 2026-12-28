@@ -1,14 +1,15 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-28 · managed-files: 897
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-28 · managed-files: 898
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 688건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 689건)
+- 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
+- 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
-- 2026-12-28 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · C · D 는 12-28 에 했다 · B 는 12-29 부터 …
 - 2026-12-28 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
 - 2026-12-28 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
@@ -26,7 +27,6 @@
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
 - 2026-12-24 · `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…
-- 2026-12-24 · `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` — GY 처분표 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 대기 (5 절 둘) · 카드는 아직 안 고침 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -57,7 +57,7 @@
 - `kb/physics/vacancy_effects.md` — Vacancy Effects in Argyrodite
 - `kb/physics/vacancy_mechanism_corrected_2026_05_08.md` — Vacancy + Halogen Distribution → Adhesion: Corrected Mechanism
 
-## methodology/ (61)
+## methodology/ (62)
 - `kb/methodology/PHASE1_QUICKSTART_doping.md` — Phase 1 Quickstart Guide
 - `kb/methodology/adhesion_calibration_decision_2026_05_17.md` — Adhesion Calibration Decision — 2026-05-17
 - `kb/methodology/adhesion_energy.md` — Adhesion Energy (Wad) Calculation
@@ -89,9 +89,10 @@
 - `kb/methodology/estimand_before_running_2026_08_28.md` — 여덟 번 계산하고 여덟 번 반려된 이유 — 우리는 '제대로 돌렸나'만 리뷰했다  (2026-08-28 · 채택)
 - `kb/methodology/esw_grandpotential_staircase_explained.md` — 전기화학 안정성 창(ESW) — 전압별 분해 staircase 완전 해설
 - `kb/methodology/external_review_response_2026_05_16.md` — External Review Response (2026-05-16)
+- `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸)  (2026-12-29 · 보관 — 살아 있는 예외 0 건)
 - `kb/methodology/handoff_2026_08_20_night.md` — 인수인계 2026-08-20 밤 — 밤새 도는 것 · 아침에 볼 것  (2026-08-20 · 진행)
 - `kb/methodology/hard_dopant_handling_protocol.md` — Hard / Compound Dopant Handling Protocol (doping cascade)
-- `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로)  (2026-12-28 · A · C · D 는 12-28 에 했다 · B 는 12-29 부터 …)
+- `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로)  (2026-12-29 · A · B · C · D 를 다 했다 (6 절))
 - `kb/methodology/kisti_setup.md` — KISTI Neuron — Software Installation & Environment Guide
 - `kb/methodology/kserver116_setup.md` — kserver116-27 Server Setup (new lab server)
 - `kb/methodology/li3nd_metal_protocol_note_2026_08_11.md` — Li₃Nd 독자 계산 — 착수 전 프로토콜 점검 (금속 · frozen-4f)  (2026-08-11 · 종결 — 코드 반영 + PP 확보 + 금속 실측 완료, NEB 파일럿…)

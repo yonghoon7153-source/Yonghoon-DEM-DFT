@@ -57,7 +57,7 @@
       {% if c.anchor %}<div class="nquote">{{ c.anchor }}</div>{% endif %}
       {# 2026-09-08 — 여백 메모가 마크다운으로 쓰이는데 그대로 찍고 있었다
          (`**굵게**`·`==하이라이트==` 가 화면에 기호로 노출 · 1저자 신고). #}
-      <div class="ntext">{{ c.text|mdlite }}</div>
+      <div class="ntext">{{ c.text|notehtml }}</div>
     </a>
     {% endfor %}
   </div>

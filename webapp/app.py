@@ -2013,6 +2013,10 @@ def note_html(text: str) -> str:
                   % (m.group(2), m.group(1)), s)
 
 
+#: 메모 모음 (/notes) 도 같은 자리에서 그린다 — 거기만 mdlite 를 써서 붙여 넣은 그림이 주소 글자로 나왔다 (12-29)
+app.jinja_env.filters['notehtml'] = lambda text: Markup(note_html(text))
+
+
 def _with_note_html(obj):
     """코멘트 응답의 모든 item 에 `html` 을 붙인다 (편집용 `text` 는 보존)."""
     if isinstance(obj, dict):

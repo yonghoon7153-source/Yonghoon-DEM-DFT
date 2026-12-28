@@ -1341,7 +1341,7 @@ tr.row-dim{opacity:.62}
 /* 첨부 그림은 **카드 폭에 맞춘다** (1저자 2026-08-28: "사진같은거는 이 사이즈에 맞게").
    세로로도 잘라 둔다 — 긴 캡처 하나가 여백을 통째로 밀어내면 다른 메모가 안 보인다.
    눌러서 원본을 새 창으로 연다. */
-.dn-text .note-img,.cmt-t .note-img{max-width:100%;max-height:min(46vh,420px);
+.dn-text .note-img,.cmt-t .note-img,.ntext .note-img{max-width:100%;max-height:min(46vh,420px);
   object-fit:contain;object-position:left top}
 .dn-card.dn-half .note-img{max-height:min(30vh,260px)}
 .dn-text code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;

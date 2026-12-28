@@ -1,9 +1,9 @@
 ---
 title: "하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로)"
 date: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [methodology, harness, governance]
-status: A · C · D 는 12-28 에 했다 · B 는 12-29 부터 (6 절)
+status: A · B · C · D 를 다 했다 (6 절)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -55,17 +55,17 @@ DEM 세션과 이름은 같고, 보는 것은 조금 더 많다: ① 우리 기�
 
 ## 5. 못 본 것
 
-- B 를 옮긴 뒤 기계별 파일이 제때 뜨는지는 옮겨 봐야 안다.
+- 기계별 파일이 제때 뜨는 것은 봤다 (12-29 이 세션에서 `tools/elastic/pause_relax_at_bfgs.sh` 를 여니 `.claude/rules/machine-gabia.md` 가 실렸다). 맞는 파일을 열 때만 뜨고 [압축되면 사라질 수 있어서](https://code.claude.com/docs/en/context-window), 어느 기계에나 걸리는 `.claude/rules/machine-blocks.md` 는 늘 실리게 했고 `CLAUDE.md` 에는 "그 기계의 잡을 두고 답하기 전에 먼저 읽는다 (압축 뒤에는 다시)" 를 남겼다. 늘 실리는 파일이 압축 뒤에 정말 다시 뜨는지는 다음 압축 때 본다.
 - D 는 Claude 가 하는 push 에만 걸린다. 사용자의 셸에는 걸리지 않는다. 이 가지를 쓰는 다른 Claude 세션에는 걸릴 수 있는데, 거기서 해 보지는 않았다.
 
-## 6. 12-28 에 한 것과 확인 (커밋 `e5e7daa05`)
+## 6. 한 것과 확인 (A · C · D = 12-28 커밋 `e5e7daa05` · B = 12-29)
 
 | | 한 것 | 확인 |
 |---|---|---|
 | A | `kb/NOW.md` 한 장 (34 줄) 과 `CLAUDE.md` 의 불러오기 한 줄 | 압축 뒤에 저절로 떴다 (세 번 봤다). 장이 없거나 · 60 줄 또는 6,000 자를 넘거나 · 주소처럼 보이는 글이나 없는 경로가 있으면 오류, 이틀 넘게 묵으면 경고 |
 | C | 12 쪽을 하나씩 읽고 **9 쪽**에 한 줄을 달았다. 세 쪽은 뒤집힌 말이 없어 그대로 뒀다 (`kb/concepts/neb_intermediate_minimum.md` · `kb/methodology/defect_cell_size_metric_2026_08_16.md` · `kb/seminars/Research_Seminar_2026_08_cascade_final_script_ko.md`) | lint 오류 0 |
 | D | `.claude/settings.json` 의 훅이 push 앞에서 `tools/kb_wiki.py guard` 를 돌린다 | 일부러 깨진 쪽을 두고 push 를 시켰더니 막혔다. 치운 뒤에는 통과했다 |
-| B | 아직 — 12-29 새벽부터 | 옮긴 뒤 사라진 줄이 0 인지 세고, 옮기지 않은 조수가 빠진 규칙을 찾는다 |
+| B | `CLAUDE.md` 의 '계산 자원' 절을 줄이고 기계마다의 규칙을 파일 다섯 (`.claude/rules/machine-gabia.md` · `.claude/rules/machine-kgy.md` · `.claude/rules/machine-ibb.md` · `.claude/rules/machine-local.md` · `.claude/rules/machine-blocks.md`) 으로 나눴다. 끝난 공존 예외 일곱의 기록은 `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` 로 옮겼다 | 옛 절의 줄을 하나씩 세어 사라진 줄 0 · 겹친 줄 0, 다른 절은 글자까지 같다. 옮기지 않은 조수가 옛 글과 새 글을 줄마다 맞춰 보고 상황 여덟을 따라가 열 가지를 찾았고 모두 고쳤다. 큰 것은 둘이다. 죽이는 법 한 줄이 '입력 파일 이름' 만 대서 구조 파일을 함께 쓰는 UMA 런 둘을 같이 죽일 수 있었고, 어느 기계에나 걸리는 규칙이 압축 뒤에 사라질 수 있었다 (그래서 그 파일은 늘 실린다). `CLAUDE.md` 가 파일의 이름을 안 대거나 무늬에 맞는 파일이 없으면 lint 가 멈춘다 (검사를 하나씩 끈 14 가지 모두 빨간불) |
 
 새 검사의 자체 시험은 41 항목을 통과했고, 검사를 하나씩 끈 25 가지는 모두 빨간불이었다. 웹 시험 24 묶음도 통과했다.
-크기는 `CLAUDE.md` 91.9 kB · 620 줄로 두 줄 늘었다. 줄어드는 것은 B 를 한 뒤다 (약 69 kB).
+크기: `CLAUDE.md` 91.9 kB · 620 줄 → 65.5 kB · 423 줄. 늘 실리는 `machine-blocks.md` 를 더하면 77.3 kB 다 (어림은 약 69 kB 였다 — 어느 기계에나 걸리는 규칙을 늘 실리게 하느라 그만큼 덜 줄었다).

@@ -216,6 +216,39 @@ def now_scan(root=None, today=None):
     return err, warn
 
 
+# ── 기계별 규칙 파일 (사용자 2026-12-28 *'네 가지 권고대로'* 의 B) ──────────────────────────
+#   .claude/rules/*.md 는 머리글의 paths 에 맞는 파일을 열 때만 뜬다 — CLAUDE.md 가 이름을 안 대거나 무늬에 맞는 파일이 없으면 아무도 못 읽는 규칙이 된다.
+RULES_DIR = ".claude/rules"
+RULES_RE = re.compile(r"\.claude/rules/[\w-]+(?:\.[\w-]+)*\.md")
+RULES_ALWAYS = {f"{RULES_DIR}/machine-blocks.md"}       # 늘 실려야 하는 것 — paths 가 있으면 묻고 답하는 때와 압축 뒤에 없다 (12-29 조수가 찾음)
+
+
+def rules_scan(root=None, files=None):
+    """기계별 규칙 파일의 오류. ⛔ 못 하는 것: 규칙이 맞는 말인지 · 제때 떴는지는 모른다 — 이름 · 머리글 · 무늬만 본다."""
+    root = Path(root or REPO)
+    have = {f"{RULES_DIR}/{p.name}": p for p in sorted((root / RULES_DIR).glob("*.md"))}
+    c = root / "CLAUDE.md"
+    said = set(RULES_RE.findall(c.read_text(encoding="utf-8", errors="replace"))) if c.is_file() else set()
+    err = [f"CLAUDE.md 가 대는 규칙 파일이 없다 — {x}" for x in sorted(said - set(have))]
+    err += [f"{x}: CLAUDE.md 가 이름을 대지 않는다 — 맞는 파일을 열지 않으면 아무도 못 읽는다" for x in sorted(set(have) - said)]
+    if have and files is None:
+        files = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
+    for x, p in have.items():
+        m = re.match(r"---\n(.*?)\n---\n", p.read_text(encoding="utf-8", errors="replace"), re.S)
+        if x in RULES_ALWAYS:
+            if m and re.search(r"^paths:", m.group(1), re.M):
+                err.append(f"{x}: 늘 실려야 하는 파일인데 paths 가 있다 — 압축되면 사라진다")
+            continue
+        pats = re.findall(r'^ +- "([^"]+)"$', m.group(1), re.M) if m and re.search(r"^paths:$", m.group(1), re.M) else []
+        if not pats:
+            err.append(f"{x}: 머리글에 paths 가 없다 — 그러면 늘 실려서 나눈 뜻이 없다")
+        for g in pats:
+            rx = re.escape(g if "/" in g else "**/" + g).replace(r"\*\*/", "(?:.*/)?").replace(r"\*\*", ".*").replace(r"\*", "[^/]*")
+            if not any(map(re.compile(rx).fullmatch, files)):
+                err.append(f"{x}: 무늬 '{g}' 에 맞는 파일이 없다 — 이 줄로는 안 뜬다")
+    return err
+
+
 def parse_fm(text):
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
@@ -385,6 +418,12 @@ def cmd_lint():
     _ne, _nw = now_scan()
     errors += _ne
     warnings += _nw
+
+    # 기계별 규칙 파일 (사용자 2026-12-28 · B) — CLAUDE.md 가 대는 이름 · 머리글 · 무늬.
+    try:
+        errors += rules_scan()
+    except Exception as _e:                                      # noqa: BLE001
+        errors.append("기계별 규칙 파일 검사 실패: %r" % _e)
 
     # 트랙 단계표 (사용자 2026-12-28) — 웹앱의 홈과 트랙 화면이 읽는다. 깨진 경로 · 못 찾는 문장은 오류 · 허브나 결정보다 낡으면 경고.
     try:
@@ -1323,6 +1362,45 @@ def selftest_now():
     return 0 if ok[0] else 1
 
 
+def selftest_rules():
+    """rules_scan — 멀쩡한 것은 지나가고 · 틀린 것은 하나씩 걸린다."""
+    import tempfile
+    ok = [True]
+
+    def chk(c, m):
+        print(("  ✓ " if c else "  ✗ ") + m)
+        ok[0] &= bool(c)
+
+    a, b = f"{RULES_DIR}/machine-a.md", f"{RULES_DIR}/machine-b.md"
+    head = '---\npaths:\n  - "**/*kgy*"\n  - "tools/zn/*.sh"\n---\n\n# 규칙\n'
+    files = ["db/x/run_kgy.sh", "tools/zn/a.sh", "tools/zn/deep/b.py", "kb/n.md"]
+
+    def go(rules=None, cl=f"먼저 읽는다 `{a}` · `{b}` — 끝.\n", fs=files):
+        with tempfile.TemporaryDirectory() as td:
+            r = Path(td)
+            (r / RULES_DIR).mkdir(parents=True)
+            for n, x in ({a: head, b: head} if rules is None else rules).items():
+                (r / n).write_text(x, encoding="utf-8")
+            (r / "CLAUDE.md").write_text(cl, encoding="utf-8")
+            return rules_scan(r, fs)
+
+    chk(go() == [], "멀쩡한 두 파일")
+    chk(go(rules={}, cl="규칙 파일이 없는 지침\n", fs=None) == [], "나누지 않은 저장소는 지나간다")
+    chk(go(rules={a: head}) == [f"CLAUDE.md 가 대는 규칙 파일이 없다 — {b}"], "음성: 이름만 있고 파일이 없다")
+    chk([x.split(":")[0] for x in go(cl=f"`{a}` 만\n")] == [b], "음성: 파일은 있는데 CLAUDE.md 가 이름을 안 댄다")
+    for bad in ("# 머리글 없음\n", head.replace("paths:", "path:"), head.replace('"', ""), "\n" + head):
+        chk([x for x in go(rules={a: bad, b: head}) if "paths 가 없다" in x and x.startswith(a)] != [], "음성: paths 가 없다: " + bad.split("\n")[1][:12])
+    c = sorted(RULES_ALWAYS)[0]
+    both = f"`{a}` · `{b}` · `{c}`\n"
+    chk(go(rules={a: head, b: head, c: "# 늘 실린다\n"}, cl=both) == [], "늘 실리는 파일은 머리글이 없어도 된다")
+    chk([x.split(":")[0] for x in go(rules={a: head, b: head, c: head}, cl=both)] == [c], "음성: 늘 실려야 하는 파일에 paths 가 있다")
+    chk([x.split(":")[0] for x in go(rules={a: head, b: head, c: "# 늘\n"})] == [c], "음성: 늘 실리는 파일도 CLAUDE.md 가 이름을 대야 한다")
+    for g, n in (("**/*kgy*", 0), ("*kgy*", 0), ("tools/zn/*.sh", 0), ("tools/**", 0), ("**/*.sh", 0), ("tools/zn/*.py", 1), ("tools/*.sh", 1), ("**/*gabia*", 1), ("kb/*.mdx", 1), ("tools/zn/*.s", 1), ("x/**/*.sh", 1)):
+        chk(len(go(rules={a: f'---\npaths:\n  - "{g}"\n---\n', b: head})) == n, ("음성: 맞는 파일이 없는 무늬: " if n else "맞는 무늬: ") + g)
+    print("rules selftest %s" % ("PASS" if ok[0] else "FAIL"))
+    return 0 if ok[0] else 1
+
+
 def selftest_guard():
     """push 만 잡고 · 오류가 있을 때만 막는지."""
     import io
@@ -1354,7 +1432,7 @@ def selftest_guard():
 
 def main():
     if "--selftest" in sys.argv:
-        return selftest_env() or selftest_reviews() or selftest_paths() or selftest_pool47() or selftest_now() or selftest_guard()
+        return selftest_env() or selftest_reviews() or selftest_paths() or selftest_pool47() or selftest_now() or selftest_rules() or selftest_guard()
     if len(sys.argv) < 2 or sys.argv[1] not in ("lint", "index", "new", "env",
                                                 "reviews", "guard"):
         print(__doc__)
