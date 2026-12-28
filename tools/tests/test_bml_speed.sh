@@ -85,6 +85,10 @@ class Workbench(http.server.BaseHTTPRequestHandler):
             return self._send(200, ('{"revision":5,"served_commit":"%s"}' % knob("served", "")).encode())
         if path == "/api/dashboard":
             time.sleep(float(knob("dashboard", "0")))
+            once = os.path.join(root, "queued")             # 밀린 일은 한 번 기다리면 풀린다
+            if os.path.exists(once):
+                os.remove(once)
+                time.sleep(1.5)
             return self._send(200, b"[" + b"1," * 5000 + b"1]")
         if path == "/assets/index-Abcdef12.js":
             return self._send(200, b"x" * 500_000, "text/javascript", slow=knob("narrow", "") == "yes")
@@ -136,6 +140,17 @@ has   "서버 PC 에서도 재 보라고 한다"     "$out" "중추 서버 PC �
 hasnt "망을 탓하지 않는다"                "$out" "망이 느립니다"
 hasnt "이 PC 를 탓하지 않는다"            "$out" "이 PC 의 브라우저"
 rm "$TMP/dashboard"
+
+echo
+echo "처음 한 번이 아주 길었으면 서버가 밀려 있던 것이지 이 PC 탓이 아니다"
+SPEED_STUCK_MS=1000
+touch "$TMP/queued"
+out="$(speed)"
+has   "일이 밀려 있었다고 한다"           "$out" "서버에 일이 밀려 있었습니다"
+has   "얼마나 걸렸는지 적는다"            "$out" "1.5 초"
+hasnt "이 PC 를 탓하지 않는다"            "$out" "이 PC 의 브라우저"
+hasnt "지금 느린 것은 아니라고 본다"      "$out" "서버 계산이 느립니다"
+has   "다시 재면 풀려 있다"               "$(speed)" "이 PC 의 브라우저"
 
 echo
 echo "망이 좁으면 망을 짚는다"
