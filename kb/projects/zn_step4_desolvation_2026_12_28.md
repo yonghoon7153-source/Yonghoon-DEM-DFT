@@ -3,7 +3,7 @@ title: "Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너�
 date: 2026-12-28
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, gabia, cpu, desolvation, runbook]
-status: 붙이기 전 — 세트와 줄을 만들었다 · 결과 0 건
+status: gabia 에 걸었다 (12-28 13:14) · 결과 0 건
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
