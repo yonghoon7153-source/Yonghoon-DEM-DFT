@@ -25,6 +25,7 @@ from fastapi.responses import (  # noqa: E402
     HTMLResponse,
     JSONResponse,
     RedirectResponse,
+    Response,
     StreamingResponse,
 )
 from fastapi.staticfiles import StaticFiles  # noqa: E402
@@ -385,7 +386,7 @@ def mount_web(target: FastAPI, dist: Path) -> bool:
                      name="assets")
 
     @target.get("/{path:path}", include_in_schema=False)
-    def spa(path: str) -> FileResponse:
+    def spa(path: str) -> Response:
         """Serve a built file, falling back to index.html for client routes.
 
         The browser routes /samples/1 itself, so a deep link must return
@@ -397,16 +398,35 @@ def mount_web(target: FastAPI, dist: Path) -> bool:
             # worked; a 404 says what actually happened.
             raise HTTPException(404, "no such endpoint")
 
-        if path:
+        if path and path != "index.html":
             # resolve() before the containment check: ../../etc/passwd must not
             # escape the build directory.
             candidate = (root / path).resolve()
             if candidate.is_file() and candidate.is_relative_to(root):
                 return FileResponse(candidate, headers=_cache_headers(path))
 
-        return FileResponse(root / "index.html", headers=_SHELL_CACHE)
+        return _shell(root / "index.html")
 
     return True
+
+
+def _shell(index: Path) -> HTMLResponse:
+    """``index.html``, told which revision the page is being opened at.
+
+    The change stream opens by saying where the database already is, and a tab
+    that did not know what its own data was read at could only take that line
+    for a change.  So once anybody had edited anything, every page load fetched
+    everything twice and showed the *second* answer -- the dashboard took twice
+    as long to appear, with no error anywhere (measured 2026-12-28).
+
+    The shell is the one thing a page receives before it asks for data, which
+    is what makes the number safe: anything read afterwards is at least this
+    new, and an edit landing in between still arrives as a larger one.
+    """
+    mark = f'<meta name="workbench-revision" content="{revision.value}" />'
+    html = index.read_text(encoding="utf-8")
+    return HTMLResponse(html.replace("</head>", f"{mark}</head>", 1),
+                        headers=_SHELL_CACHE)
 
 
 class _ImmutableStatic(StaticFiles):

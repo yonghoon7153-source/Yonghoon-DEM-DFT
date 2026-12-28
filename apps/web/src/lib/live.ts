@@ -22,7 +22,22 @@ export const REVISION_HEADER = 'x-workbench-revision'
 type Listener = (revision: number) => void
 
 const listeners = new Set<Listener>()
-let current = 0
+
+/** The revision this page was opened at, as the server wrote it into the shell.
+ *
+ * Read before any data was asked for, so what the screens loaded is at least
+ * this new.  Without it the stream's opening line -- "here is where things
+ * already are" -- looks like a change, and every screen throws away what it is
+ * loading and starts again.  0 when nobody wrote it (the dev server, an older
+ * server): then the opening line is taken for a change, which is slow but
+ * never stale. */
+function openedAt(): number {
+  const meta = document.querySelector('meta[name="workbench-revision"]')
+  const value = Number(meta?.getAttribute('content'))
+  return Number.isFinite(value) ? value : 0
+}
+
+let current = openedAt()
 /** The highest revision this tab caused itself.  Its own writes already
  *  updated the screen that made them, so re-fetching for them is churn. */
 let mine = 0
@@ -127,7 +142,7 @@ export function _reset() {
   source = null
   if (poll) clearInterval(poll)
   poll = null
-  current = 0
+  current = openedAt()
   mine = 0
   retryMs = 1000
 }

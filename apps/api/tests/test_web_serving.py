@@ -179,3 +179,39 @@ def test_the_hash_pattern_does_not_fire_on_ordinary_names():
     for name in ("favicon.ico", "manifest.json", "logo-dark.svg",
                  "chart-v2.js", "index.html", "some-file.txt"):
         assert "immutable" not in _cache_headers(name)["Cache-Control"], name
+
+
+# --- 껍데기에 적는 번호 ---------------------------------------------------------
+#
+# 화면을 열 때마다 모든 요청이 두 번씩 나갔다 (2026-12-28).  탭은 자기가 읽은 것이
+# 몇 번째 상태인지 몰라서, 실시간 연결의 첫 줄을 늘 "바뀌었다" 로 읽었다.  데이터를
+# 부르기 **전에** 받는 유일한 것이 index.html 이므로 거기에 적는다.
+
+def _marked(text: str) -> int:
+    import re
+
+    found = re.search(r'<meta name="workbench-revision" content="(\d+)" />', text)
+    assert found, text
+    return int(found.group(1))
+
+
+def test_the_shell_says_which_revision_it_was_opened_at(tmp_path):
+    from app.live import revision
+
+    client = _built(tmp_path)
+    (tmp_path / "index.html").write_text("<html><head><title>app</title></head></html>")
+    for path in ("/", "/samples/1", "/index.html"):
+        assert _marked(client.get(path).text) == revision.value, path
+
+    # 누가 고친 뒤에 여는 페이지는 고친 뒤의 번호를 받는다.
+    before = revision.value
+    revision.bump()
+    opened = client.get("/")
+    assert _marked(opened.text) == before + 1
+    assert "<title>app</title>" in opened.text
+    assert opened.headers["cache-control"] == "no-cache"
+
+
+def test_a_shell_without_a_head_is_served_as_it_is(served):
+    """적을 자리가 없으면 안 적는다 -- 화면은 예전처럼 첫 줄에 한 번 더 읽을 뿐이다."""
+    assert served.get("/").text == "<!doctype html><title>app</title>"

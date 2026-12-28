@@ -53,9 +53,19 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  document.head.querySelector('meta[name="workbench-revision"]')?.remove()
   _reset()
   vi.unstubAllGlobals()
 })
+
+/** 서버가 index.html 에 적어 준 번호로 페이지를 연 셈 친다. */
+function openPageAt(revision: number) {
+  const meta = document.createElement('meta')
+  meta.name = 'workbench-revision'
+  meta.content = String(revision)
+  document.head.append(meta)
+  _reset()
+}
 
 describe('변경 알림', () => {
   it('연결은 탭에 하나다 — 화면마다 열면 브라우저가 연결 수 제한에 걸린다', () => {
@@ -162,5 +172,40 @@ describe('EventSource 를 못 쓰는 브라우저', () => {
     subscribe((r) => heard.push(r))
     await vi.waitFor(() => expect(heard).toEqual([3]))
     expect(fetchSpy).toHaveBeenCalledWith('/api/revision')
+  })
+})
+
+describe('페이지를 여는 순간', () => {
+  /** 화면을 열 때마다 모든 요청이 두 번씩 나갔다 (2026-12-28).
+   *
+   *  서버는 연결한 순간의 번호를 먼저 준다.  탭은 0 에서 시작하므로, 서버에 수정이
+   *  한 번이라도 있었으면 그 첫 줄이 늘 "바뀌었다" 로 읽혔다 — 방금 읽은 것을 버리고
+   *  처음부터 다시 읽느라 대시보드가 두 배로 늦게 떴다. */
+  it('이미 읽은 번호를 첫 줄로 받으면 다시 읽지 않는다', () => {
+    openPageAt(57)
+    const heard: number[] = []
+    subscribe((r) => heard.push(r))
+
+    FakeStream.open[0]!.send(57)
+    expect(heard).toEqual([])
+    FakeStream.open[0]!.send(58)
+    expect(heard).toEqual([58])
+  })
+
+  it('페이지를 받은 뒤 연결하기 전에 남이 바꿨으면 첫 줄에 다시 읽는다', () => {
+    openPageAt(57)
+    const heard: number[] = []
+    subscribe((r) => heard.push(r))
+
+    FakeStream.open[0]!.send(58)
+    expect(heard).toEqual([58])
+  })
+
+  it('번호를 안 적어 주는 서버면 예전처럼 첫 줄에 다시 읽는다', () => {
+    const heard: number[] = []
+    subscribe((r) => heard.push(r))
+
+    FakeStream.open[0]!.send(57)
+    expect(heard).toEqual([57])
   })
 })

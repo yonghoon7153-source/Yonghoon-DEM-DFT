@@ -22,6 +22,7 @@ shared broadcast (Redis, postgres LISTEN), not a bigger number here.
 from __future__ import annotations
 
 import asyncio
+import time
 from dataclasses import dataclass, field
 
 
@@ -61,7 +62,13 @@ class Revision:
 
 
 #: The process-wide counter.
-revision = Revision()
+#:
+#: Starts at the clock, not at zero.  ``bml`` restarts the server on every
+#: update, and a counter that began again at 0 would sit below the number an
+#: open tab already holds -- that tab would take 1, 2, 3 ... for old news and
+#: show nobody's edits until the count passed it again.  Seconds outrun any
+#: real rate of edits, so a newer process is always ahead of the one before.
+revision = Revision(value=int(time.time()))
 
 #: Methods that can change something worth telling other people about.
 WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})

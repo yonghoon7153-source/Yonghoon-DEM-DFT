@@ -177,3 +177,28 @@ def test_waiting_gives_up_so_a_heartbeat_can_go_out():
         return await counter.wait_past(7, timeout=0.01)
 
     assert asyncio.run(scenario()) == 7
+
+
+def test_a_restarted_server_is_ahead_of_the_one_it_replaced():
+    """`bml` 은 갱신할 때마다 서버를 다시 띄운다.
+
+    0 에서 다시 세면, 열려 있던 탭은 예전 번호(57)를 든 채 1, 2, 3 을 "이미 아는
+    것" 으로 넘긴다 -- 57 번을 더 고칠 때까지 남이 바꾼 것이 안 보인다.
+    """
+    import subprocess
+    import sys
+
+    from app.live import revision
+
+    fresh = int(subprocess.run(
+        [sys.executable, "-c", "from app.live import revision; print(revision.value)"],
+        capture_output=True, text=True, check=True, env=_same_paths()).stdout)
+    assert fresh >= revision.value - 1000, "이 시험이 고친 횟수보다 넉넉히"
+    assert fresh > 1_700_000_000
+
+
+def _same_paths() -> dict:
+    import os
+    import sys
+
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
