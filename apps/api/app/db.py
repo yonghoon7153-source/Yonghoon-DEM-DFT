@@ -135,12 +135,13 @@ _NEVER_LOGGED = {"Activity"}
 #: 사람이 고친 것이 아닌 필드.  이것만 바뀐 것은 편집이 아니라 부기다.
 _BOOKKEEPING = {"updated_at", "created_at", "updated_by", "created_by"}
 
-#: Run 에서 사람이 바꾸는 것은 이 셋뿐이다.  나머지 — 장비 모델, 펌웨어,
+#: Run 에서 사람이 하는 일은 이것뿐이다 (``reuploaded_at`` 은 똑같은 파일을 다시
+#: 올린 것 — 바뀐 값은 없어도 사람이 한 일이다).  나머지 — 장비 모델, 펌웨어,
 #: 타임스탬프, 디코딩한 스케줄, 행 수 — 는 파서가 파일에서 읽어 채운다.
 #: 그것까지 세면 업로드 한 번이 두 사건으로 읽히고, 두 번째 줄은 아무도
 #: 건드리지 않은 필드 아홉 개를 나열한다.
 _HUMAN_FIELDS: dict[str, set[str]] = {
-    "Run": {"sample_id", "cycle_offset", "cycle_offset_source"},
+    "Run": {"sample_id", "cycle_offset", "cycle_offset_source", "reuploaded_at"},
 }
 
 

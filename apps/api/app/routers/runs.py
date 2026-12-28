@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from sqlmodel import Session, select
@@ -11,6 +12,7 @@ from sqlmodel import Session, select
 from wrdkit import WrdError, read_wrd_bytes
 
 from .. import storage
+from ..actor import current_actor
 from ..db import get_session
 from ..deps import checked_new_cell, get_run, make_cell, one_upload_at_a_time
 from ..models import CycleRecord, Run, Sample
@@ -36,6 +38,15 @@ def _rewrite_cycle_numbers(session: Session, run: Run) -> None:
         session.add(record)
 
 
+def _came_again(run: Run) -> None:
+    """똑같은 파일이 다시 올라왔다 -- 새 줄은 안 생기지만 일은 있었다.
+
+    활동 기록은 이 열이 바뀐 것을 보고 ``db.py`` 가 남긴다 (ADR 0012).
+    """
+    run.reuploaded_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    run.reuploaded_by = current_actor()
+
+
 def _attach_to_sample(session: Session, run: Run, sample_id: int) -> None:
     """Move an unassigned run into a sample, offsets and numbering included.
 
@@ -46,6 +57,8 @@ def _attach_to_sample(session: Session, run: Run, sample_id: int) -> None:
     if session.get(Sample, sample_id) is None:
         raise HTTPException(404, f"sample {sample_id} not found")
     run.sample_id = sample_id
+    # 같은 flush 에 적는다 -- 따로 적으면 최근 활동에 두 줄이 된다.
+    _came_again(run)
     if run.cycle_offset_source != "manual":
         run.cycle_offset = auto_cycle_offset(session, sample_id, run.start_time,
                                              run.original_name, exclude_run_id=run.id)
@@ -149,12 +162,14 @@ def upload_run(
     digest = hashlib.sha256(content).hexdigest()
     existing = session.exec(select(Run).where(Run.sha256 == digest)).first()
     if existing is not None:
-        if new_cell is not None:
-            if existing.sample_id is not None:
-                # 이미 셀이 있는 파일이다.  어느 셀인지는 답에 실려 있다.
-                return _uploaded(session, existing, duplicate=True)
+        # 이미 셀이 있는 파일이면 새 셀은 안 만든다.  어느 셀인지는 답에 실려 있다.
+        if new_cell is not None and existing.sample_id is None:
             sample_id = make_cell(session, new_cell, group_id)
         if sample_id is None or existing.sample_id == sample_id:
+            _came_again(existing)
+            session.add(existing)
+            session.commit()
+            session.refresh(existing)
             return _uploaded(session, existing, duplicate=True)
         if existing.sample_id is not None:
             # Re-uploading the same bytes must not move a run out of the

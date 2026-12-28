@@ -137,6 +137,11 @@ class Run(SQLModel, table=True):
     #: 누가 올렸는지.  파일은 불변이므로 고친 사람은 없다 (CLAUDE.md §0.2).
     created_by: str = ""
     updated_by: str = ""
+    #: 똑같은 파일이 **다시** 올라온 때와 올린 사람 (마지막 것).  새 줄은 안 생기지만
+    #: 일은 있었다 -- 적어 두지 않으면 올린 사람이 최근 활동에서 자기 파일을 못 찾는다
+    #: (랩 2026-12-28).  ``uploaded_at`` 은 처음 올라온 때 그대로다.
+    reuploaded_at: datetime | None = None
+    reuploaded_by: str = ""
 
     # -- parsed metadata ---------------------------------------------------
     device_model: str = ""

@@ -40,6 +40,7 @@ from ..schemas import (
 )
 from ..services import (
     apply_composition,
+    last_upload,
     leading_records,
     phases_out,
     resolve_cell,
@@ -146,6 +147,7 @@ def _out(session: Session, sample: Sample, *,
         group_name=group_name,
         group_parent_name=parent_name,
         run_count=len(sample.runs),
+        uploaded_at=last_upload(sample),
         cycle_count=cycles,
         spectrum_count=spectrum_count,
         impedance_ohm=impedance_ohm,
@@ -201,17 +203,10 @@ def list_samples(
     # 무리 안의 차례는 **올린 때**다 — "방금 손댄 것" 이 곧 지금 보려는 것이고,
     # 셀 자체에는 그 시각이 없으므로 그 셀의 파일 중 가장 늦게 올라온 것으로
     # 센다.  파일이 아직 없는 셀은 `datetime.min` 이라 제 무리의 아래로 간다.
-    newest: dict[int, datetime] = {}
-    for run_sample_id, uploaded_at in session.exec(
-            select(Run.sample_id, Run.uploaded_at).where(Run.sample_id.is_not(None))):
-        if run_sample_id is None or uploaded_at is None:
-            continue
-        if uploaded_at > newest.get(run_sample_id, datetime.min):
-            newest[run_sample_id] = uploaded_at
     samples = order_by_date_anchor(
         samples,
         anchor=lambda s: s.test_date or "",
-        recency=lambda s: newest.get(s.id or 0, datetime.min),
+        recency=lambda s: last_upload(s) or datetime.min,
     )
     impedances = _impedances(session, (sample.id for sample in samples))
     leading = leading_records(session, samples)

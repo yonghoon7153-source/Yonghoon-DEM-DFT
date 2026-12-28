@@ -7,7 +7,6 @@ request may override the sample's mass/area for a what-if without saving.
 from __future__ import annotations
 
 import json
-from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import selectinload
@@ -33,7 +32,7 @@ from ..deps import (
     resolved_cell_out,
     validate_basis,
 )
-from ..models import CycleRecord, ExperimentGroup, Run, Sample
+from ..models import CycleRecord, ExperimentGroup, Sample
 from ..schemas import (
     CycleOut,
     CycleTableOut,
@@ -54,6 +53,7 @@ from ..services import (
     dvdq_series,
     effective_basis,
     knee_payload,
+    last_upload,
     leading_records,
     normalized,
     phases_out,
@@ -1188,18 +1188,6 @@ def _board(session: Session, group_id: int | None, basis: str) -> dict:
         statement = statement.where(Sample.group_id.in_(group_scope(session, group_id)))
     samples = list(session.exec(statement.order_by(Sample.name)).all())
 
-    # 셀마다 "가장 최근에 올린 파일이 언제냐".  한 셀이 여러 파일로 쪼개지므로
-    # (`..._011.wrd`, `..._012.wrd`) 셀의 나이는 그 중 **가장 늦은** 것이다.
-    #
-    # 셀마다 물으면 셀 수만큼 조회가 는다.  한 번에 읽어 사전으로 만든다.
-    newest: dict[int, datetime] = {}
-    for run_sample_id, uploaded_at in session.exec(
-            select(Run.sample_id, Run.uploaded_at).where(Run.sample_id.is_not(None))):
-        if run_sample_id is None or uploaded_at is None:
-            continue
-        if uploaded_at > newest.get(run_sample_id, datetime.min):
-            newest[run_sample_id] = uploaded_at
-
     rows = []
     # 사이클 행은 한 번만 읽는다.  리포트도 추세선도 같은 행을 쓰는데, 따로 물으면
     # 셀 수만큼 조회가 두 배가 된다.
@@ -1209,6 +1197,7 @@ def _board(session: Session, group_id: int | None, basis: str) -> dict:
         report = build_cell_report(session, sample, records=records, plan=plan)
         used = effective_basis(cell, basis)
         knee = report.knee.primary if report.knee else None
+        uploaded = last_upload(sample)
 
         # A retention percentage says where the cell is; the shape says how it
         # got there.  A handful of points draws that inside a table cell and
@@ -1235,8 +1224,7 @@ def _board(session: Session, group_id: int | None, basis: str) -> dict:
             # 표의 기본 정렬 기준.  화면이 서버가 준 순서를 그대로 그리므로
             # 값 자체도 함께 보낸다 -- 순서만 보내면 화면 쪽에서 다시 묶거나
             # 거르는 날 조용히 이름순으로 돌아간다.
-            "uploaded_at": (newest[sample.id].isoformat()
-                            if sample.id in newest else None),
+            "uploaded_at": uploaded.isoformat() if uploaded else None,
             "group_id": sample.group_id,
             # The group's own name, so the board can show it without a second
             # request and can count cells per group without asking the server

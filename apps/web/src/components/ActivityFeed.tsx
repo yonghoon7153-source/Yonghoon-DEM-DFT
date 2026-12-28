@@ -44,14 +44,27 @@ const FIELD_NAMES: Record<string, string> = {
   name: '이름',
   notes: '메모',
   cycle_offset: '사이클 오프셋',
+  sample_id: '셀',
   temperature_c: '온도',
   c_rate: 'C-rate',
 }
 
-function fieldList(fields: string[]): string {
+/** 똑같은 파일을 다시 올린 것.  서버는 `수정` 으로 적지만 바뀐 값은 없다. */
+const AGAIN = 'reuploaded_at'
+
+function fieldList(changed: string[]): string {
+  const fields = changed.filter((field) => field !== AGAIN)
   if (!fields.length) return ''
   const shown = fields.slice(0, 3).map((field) => FIELD_NAMES[field] ?? field)
   return shown.join(', ') + (fields.length > 3 ? ` 외 ${fields.length - 3}` : '')
+}
+
+/** 다시 올린 것을 "수정" 이라 띄우면 무엇이 바뀌었는지 찾게 되고, 안 띄우면
+ *  올린 사람이 자기 파일을 못 찾는다 (랩 2026-12-28). */
+function ActionTag({ entry }: { entry: Activity }) {
+  return entry.fields.includes(AGAIN)
+    ? <span className="tag again">다시 올림</span>
+    : <span className={`tag ${entry.action}`}>{ACTION[entry.action] ?? entry.action}</span>
 }
 
 export function ActivityFeed({ limit = 12 }: { limit?: number }) {
@@ -67,7 +80,7 @@ export function ActivityFeed({ limit = 12 }: { limit?: number }) {
     <ul className="feed">
       {rows.map((entry) => (
         <li key={entry.id}>
-          <span className={`tag ${entry.action}`}>{ACTION[entry.action] ?? entry.action}</span>
+          <ActionTag entry={entry} />
           <span className="what truncate">
             {/* 셀만 링크로 건다 — 그룹·프리셋·파일은 각자의 화면이 없다. */}
             {entry.entity === 'sample' && entry.entity_id !== null && entry.action !== 'delete' ? (
@@ -75,7 +88,7 @@ export function ActivityFeed({ limit = 12 }: { limit?: number }) {
             ) : (
               <span>{entry.label || `${ENTITY[entry.entity] ?? entry.entity} ${entry.entity_id ?? ''}`}</span>
             )}
-            {entry.fields.length ? (
+            {fieldList(entry.fields) ? (
               <span className="faint"> · {fieldList(entry.fields)}</span>
             ) : null}
           </span>

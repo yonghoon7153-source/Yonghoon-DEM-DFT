@@ -38,6 +38,7 @@ function sample(id: number, name: string, overrides: Partial<Sample> = {}): Samp
   return {
     id,
     name,
+    uploaded_at: null,
     group_id: null,
     group_name: null,
     test_date: null,

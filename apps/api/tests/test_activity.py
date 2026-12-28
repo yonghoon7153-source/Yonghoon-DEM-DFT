@@ -202,3 +202,66 @@ def test_renumbering_after_an_upload_is_not_somebody_s_edit(client, sample_id,
     latest = client.get("/api/activity").json()[0]
     assert latest["action"] == "update"
     assert "cycle_offset" in latest["fields"]
+
+
+def _upload(client, name: str, payload: bytes, who: str, **params):
+    return client.post("/api/runs/upload", params=params, headers=_as(who),
+                       files={"file": (name, payload, "application/octet-stream")})
+
+
+def test_the_same_file_uploaded_again_is_a_line_too(client, sample_id, wrd_bytes):
+    """똑같은 파일을 다시 올리면 새 줄은 안 생기지만, 올린 사람은 최근 활동에서 찾는다.
+
+    아무 흔적이 없으면 "올렸는데 안 뜬다" 로 읽힌다 (랩 2026-12-28).
+    """
+    first = _upload(client, "a.wrd", wrd_bytes, "용훈", sample_id=sample_id).json()
+    assert (first["reuploaded_at"], first["reuploaded_by"]) == (None, "")
+
+    again = _upload(client, "a.wrd", wrd_bytes, "동료", sample_id=sample_id).json()
+    assert again["id"] == first["id"], "파일은 여전히 하나다"
+    # 처음 올린 때와 사람은 그대로 남고, 다시 올린 것만 따로 적힌다.
+    assert (again["uploaded_at"], again["created_by"]) == (first["uploaded_at"], "용훈")
+    assert again["reuploaded_by"] == "동료"
+    assert again["reuploaded_at"] > first["uploaded_at"]
+
+    latest = _feed(client, entity="run")[0]
+    assert (latest["actor"], latest["action"], latest["label"], latest["fields"]) \
+        == ("동료", "update", "a.wrd", ["reuploaded_at"])
+
+
+def test_attaching_a_loose_file_says_both_things(client, sample_id, wrd_bytes):
+    _upload(client, "a.wrd", wrd_bytes, "용훈")
+    _upload(client, "a.wrd", wrd_bytes, "동료", sample_id=sample_id)
+    assert _feed(client, entity="run")[0]["fields"] == ["reuploaded_at", "sample_id"]
+
+
+def test_a_refused_upload_leaves_no_line(client, sample_id, wrd_bytes):
+    """다른 셀의 파일이라 거절된 것은 올라온 것이 아니다."""
+    _upload(client, "a.wrd", wrd_bytes, "용훈", sample_id=sample_id)
+    other = client.post("/api/samples", json={"name": "B"}).json()["id"]
+    before = _feed(client)
+    assert _upload(client, "a.wrd", wrd_bytes, "동료", sample_id=other).status_code == 409
+    assert _feed(client) == before
+
+
+def test_a_cell_whose_file_came_again_goes_to_the_top(client, wrd_bytes, finished_wrd_bytes):
+    """방금 올린 사람이 찾으러 오는 셀이다 — 두 목록의 차례가 같은 말을 해야 한다."""
+    cells = {name: client.post("/api/samples", json={"name": name}).json()["id"]
+             for name in ("A", "B")}
+    _upload(client, "a.wrd", wrd_bytes, "용훈", sample_id=cells["A"])
+    _upload(client, "b.wrd", finished_wrd_bytes, "용훈", sample_id=cells["B"])
+
+    def tables() -> list[list[tuple[str, str]]]:
+        board = client.get("/api/dashboard").json()["rows"]
+        library = client.get("/api/samples").json()
+        return [[(row["sample_name"], row["uploaded_at"]) for row in board],
+                [(cell["name"], cell["uploaded_at"]) for cell in library]]
+
+    before = tables()
+    assert [[name for name, _ in table] for table in before] == [["B", "A"]] * 2
+    _upload(client, "a.wrd", wrd_bytes, "동료", sample_id=cells["A"])
+    after = tables()
+    assert [[name for name, _ in table] for table in after] == [["A", "B"]] * 2
+    for then, now in zip(before, after, strict=True):
+        assert dict(now)["A"] > dict(then)["A"]
+        assert dict(now)["B"] == dict(then)["B"]

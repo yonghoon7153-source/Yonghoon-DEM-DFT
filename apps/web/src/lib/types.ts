@@ -100,6 +100,9 @@ export interface Group {
 export interface Sample {
   id: number
   name: string
+  /** 이 셀의 파일이 마지막으로 올라온 때 (똑같은 파일을 다시 올린 것도).
+   *  파일이 없으면 `null`. */
+  uploaded_at: string | null
   group_id: number | null
   group_name: string | null
   /** 그 그룹이 소그룹이면 그 위 그룹의 이름.  최상위면 빈 문자열. */
@@ -193,6 +196,9 @@ export interface Run {
   uploaded_at: string
   /** 누가 올렸는지 ('' = 이름을 대지 않았거나 이 기능 이전). */
   created_by?: string
+  /** 똑같은 파일이 다시 올라온 마지막 때와 올린 사람. */
+  reuploaded_at?: string | null
+  reuploaded_by?: string
   device_model: string
   serial_no: string
   channel: number | null
@@ -497,7 +503,8 @@ export interface Report {
 export interface DashboardRow {
   sample_id: number
   sample_name: string
-  /** 이 셀의 파일 중 가장 최근에 올린 것의 시각 — 표의 기본 정렬.
+  /** 이 셀의 파일이 마지막으로 올라온 때 (똑같은 파일을 다시 올린 것도) — 표의
+   *  기본 정렬이고, 폴더의 '갱신' 이 이것을 본다.
    *  아직 파일이 없는 셀은 `null` 이고 맨 아래로 간다. */
   uploaded_at: string | null
   group_id: number | null

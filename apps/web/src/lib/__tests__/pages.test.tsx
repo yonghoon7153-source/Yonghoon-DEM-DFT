@@ -88,6 +88,7 @@ function sample(overrides: Partial<Sample> = {}): Sample {
   return {
     id: 1,
     name: 'No_1_dry',
+    uploaded_at: null,
     group_id: null,
     group_name: null,
     test_date: null,

@@ -138,6 +138,16 @@ def run_order_key(start_time: datetime | None, name: str, run_id: int | None):
     )
 
 
+def last_upload(sample: Sample) -> datetime | None:
+    """이 셀의 파일이 마지막으로 올라온 때.  파일이 없으면 ``None``.
+
+    목록의 차례("방금 손댄 것이 위로")와 폴더의 '갱신' 표시가 이것을 본다.  똑같은
+    파일을 다시 올린 것도 올린 것이다 -- 방금 올린 사람이 찾으러 오는 셀이다.
+    """
+    return max((max(run.uploaded_at, run.reuploaded_at or run.uploaded_at)
+                for run in sample.runs if run.uploaded_at), default=None)
+
+
 def acquisition_key(run: Run) -> tuple:
     """이 파일이 **어느 계측**의 것인가.
 

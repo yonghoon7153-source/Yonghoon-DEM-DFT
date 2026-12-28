@@ -306,6 +306,9 @@ class CyclePhasesOut(BaseModel):
 class SampleOut(BaseModel):
     id: int
     name: str
+    #: 이 셀의 파일이 마지막으로 올라온 때 (똑같은 파일을 다시 올린 것도).  파일이
+    #: 없으면 ``None``.  폴더가 지난번에 본 뒤로 갱신된 셀을 이것으로 안다.
+    uploaded_at: datetime | None = None
     group_id: int | None
     group_name: str | None = None
     #: 그룹이 소그룹이면 그 위 그룹의 이름.  최상위 그룹이면 빈 문자열이다.
@@ -376,6 +379,9 @@ class RunOut(BaseModel):
     #: 누가 올렸는지.  파일 카드에 이름이 붙는 이유다 — 20 MB 짜리가 열 개
     #: 쌓이면 "이거 누가 올린 거지" 가 첫 질문이 된다.
     created_by: str = ""
+    #: 똑같은 파일이 다시 올라온 마지막 때와 올린 사람.  없었으면 ``None``.
+    reuploaded_at: datetime | None = None
+    reuploaded_by: str = ""
     device_model: str
     serial_no: str
     channel: int | None

@@ -1379,6 +1379,9 @@ function RunRow({ run, onChanged }: { run: Run; onChanged: () => void }) {
       <div className="row" style={{ gap: 4 }}>
         {/* 누가 올렸는지.  20 MB 짜리가 열 개 쌓이면 첫 질문이 이것이다. */}
         <By who={run.created_by} at={run.uploaded_at} verb="올림" />
+        {run.reuploaded_at ? (
+          <By who={run.reuploaded_by} at={run.reuploaded_at} verb="다시 올림" />
+        ) : null}
         <span className="spacer" />
         <a
           className="tiny"

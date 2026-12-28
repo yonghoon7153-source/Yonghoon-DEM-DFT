@@ -1335,6 +1335,7 @@ button.icon:hover:not(:disabled) { background: var(--neg-wash); color: var(--neg
 .feed .tag.create { background: var(--pos-wash); color: var(--pos); }
 .feed .tag.delete { background: var(--neg-wash); color: var(--neg); }
 .feed .tag.fix { background: var(--warn-wash); color: var(--warn); }
+.feed .tag.again { background: var(--accent-wash); color: var(--accent); }
 
 /* --- 패치노트 --------------------------------------------------------------- */
 
