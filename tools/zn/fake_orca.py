@@ -13,9 +13,9 @@
     FAKE_ORCA_LOG    부른 잡 이름을 이어 적을 파일
 
   모드  ok · syntax (모르는 낱말) · nohess (이완 뒤 진동수 절에서 죽음) · numhess (수치 헤시안 꼴 — 뒤에 어긋난 기하의 에너지 줄이 이어진다) ·
-        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) ·
+        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) · outlast (마지막 물이 멀어진다) ·
         nothermo (진동수만 있고 열화학 절이 없다 — 진짜 I2 가 그랬다) · noend (정상 종료 줄 없음) · scf (SCF 미수렴) · noopt (이완 미수렴) · mpi (전송층 오류) · oldver (6.0.0) · nosolv (용매 절이 없다) ·
-        killself (중간에 SIGKILL) · hang (첫 이완 바퀴 뒤 오래 쉼)
+        noradius (%cpcm 의 반지름을 모른 척한다) · killself (중간에 SIGKILL) · hang (첫 이완 바퀴 뒤 오래 쉼)
 
 ⛔ 못 하는 것: 진짜 ORCA 의 문구 · 속도 · 메모리를 보증하지 않는다. 출력 꼴은 ORCA 6.1.1 실행 기록 (SDCP Stage A 요약) · 5.0.3 출력 · 공개 파서의
    문자열에서 옮겼다 — 진동수 · 열화학 · SMD 절은 이 프로젝트에 진짜 6.1.1 출력이 없어서 첫 프로브가 확인해야 한다.
@@ -119,6 +119,7 @@ def main():
             f = ln.split(); atoms.append((f[0], [float(x) for x in f[1:4]]))
     solv = any(b.startswith(("SMD(", "CPCM(")) for b in bang)
     smd = any(b.startswith("SMD(") for b in bang)
+    user_r = re.search(r"^%cpcm radius\[30\] ([\d.]+) end$", text, re.M)
     e = energy(name, atoms)
     final = [(a, list(p)) for a, p in atoms]
     if mode == "ptransfer":                                 # 물 H 하나를 다른 물 O 옆으로
@@ -127,9 +128,9 @@ def main():
         final[h] = ("H", [final[Os[1]][1][0] + 0.55, final[Os[1]][1][1] + 0.55, final[Os[1]][1][2] + 0.55])
     if mode == "dropatom":
         final = final[:-1]
-    if mode == "cn5":
+    if mode in ("cn5", "outlast"):                          # 첫 산소 (물만 있는 종) · 마지막 산소 (토막이 앞에 있는 종)
         zn = next(p for a, p in final if a == "Zn")
-        o = next(i for i, (a, _) in enumerate(final) if a == "O")
+        o = [i for i, (a, _) in enumerate(final) if a == "O"][0 if mode == "cn5" else -1]
         v = [(final[o][1][k] - zn[k]) / dist(final[o][1], zn) for k in range(3)]
         grp = [i for i, (a, p) in enumerate(atoms) if i == o or (a == "H" and dist(p, atoms[o][1]) < 1.25)]
         for i in grp:
@@ -144,8 +145,10 @@ def main():
             if smd:
                 w("SMD-CDS solvent descriptors:\n  Soln                                            ...    1.3328")
             w("Radii:")
-            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "Zn": 1.39, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
+            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "Zn": 2.10, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
                   {"O": 1.824, "H": 1.32, "C": 2.04, "Zn": 1.668, "I": 2.376}
+            if user_r and mode != "noradius":
+                rad["Zn"] = float(user_r[1])
             for el in sorted({a for a, _ in final}):
                 w(f" Radius for {el:<2s} used is {rad[el] / 0.529177:9.4f} Bohr (= {rad[el]:8.4f} Ang.)")
         w("--------------\nSCF ITERATIONS\n--------------\nITER       Energy         Delta-E        Max-DP      RMS-DP      [F,P]     Damp")
