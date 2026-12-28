@@ -20744,6 +20744,87 @@
           "note": "사용자 12-28 '재계산 준비 시작' 에 따라 카드 · 도구 · 자료를 준비했다. 계산은 비준 뒤에 시작한다."
         }
       ]
+    },
+    {
+      "id": "D-2026-12-28-li2s-stage2-dft-check",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "li2s_cathode.doping_screen",
+      "slot": "li2s_cathode_doping_screen_amend5_stage2_dft",
+      "applies_to": {
+        "systems": [
+          "Li₂S 반형석 (mp-1153 · SEI NEB 이완 구조) · 프리미티브 3×3×3 · 도펀트 1 개 + Li 공공 보상"
+        ],
+        "tasks": [
+          "dissolution_energy",
+          "dopant_vacancy_binding",
+          "vacancy_migration_barrier",
+          "doped_cell_gap_shift"
+        ],
+        "methods": [
+          "qe-pbe-gbrv",
+          "uma-s-1p1-omat"
+        ],
+        "use_cases": [
+          "screening"
+        ]
+      },
+      "title": "Li₂S 양극 도핑 거르기 — 개정 5 (1 단계 순위를 보기 전 · 비준 대기): 2 단계 DFT 확인의 규칙 · GPU 상한 60 시간 · 장벽은 UMA 안장점의 DFT 단일점",
+      "statement": "① 2 단계는 1 단계 순위의 위 다섯을 DFT 로 확인한다 (E1 · E2 · E3 · E4) · 안쪽 대조 둘은 E4 만. ② E3 의 DFT 값은 NEB 를 다시 풀지 않고 UMA 안장점의 DFT 단일점과 DFT 로 이완한 끝점으로 낸다. ③ 그 전에 0 단계의 두 홉 (Zr · Cu/I) 에서 같은 방법의 값이 끝난 DFT 장벽과 0.05 eV 안에서 맞아야 한다 — 안 맞으면 멈추고 묻는다. ④ 안장점에 남은 힘이 0.25 eV/Å 를 넘으면 그 장벽은 확인 못 함으로 둔다. ⑤ E1 의 기준상은 DFT 로 셀까지 이완한다 (vc-relax · 비-argyrodite 기준 결정 · MP 구조에서 시작 · 많아야 10 잡) — CLAUDE.md 의 예외 허락이 이 비준에 든다. ⑥ 상한은 GPU 60 시간이다. 넘으면 새 잡을 시작하지 않고 묻는다. ⑦ 나머지 규칙은 등록 파일의 2 절 (R1 – R8) 과 3 절 그대로다.",
+      "rationale": "카드 §4 비용_상한이 2 단계 상한을 \"0 단계 뒤 개정으로\" 남겼다. 카드의 글대로 NEB 를 다시 풀면 길 열 개에 437 – 589 시간이 들고, 0 단계 자료에서 UMA 안장점은 끝난 DFT 안장점과 다른 원자 기준 0.023 Å 안이라 단일점이면 13 – 46 시간에 된다. 순위를 보기 전에 적어 결과가 규칙을 고르지 못하게 한다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "1 단계 순위를 보지 않았다 (kgy 에서 도는 중). 쓴 것 = 0 단계의 벽시계와 끝난 DFT 경로 둘의 좌표 · 힘.",
+      "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+      "record": "db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json",
+      "amends": [
+        "D-2026-12-08-li2s-cathode-doping-screen"
+      ],
+      "depends_on": [
+        "D-2026-12-08-li2s-cathode-doping-screen",
+        "D-2026-12-24-li2s-stage0-volume-guard",
+        "D-2026-12-28-li2s-stage1-uma-cap"
+      ],
+      "machine": {
+        "cap_gpu_h": 60,
+        "top_k": 5,
+        "max_reference_vc_relax": 10,
+        "saddle_calibration_eV": 0.05,
+        "saddle_force_eV_per_A": 0.25,
+        "on_exceed": "stop_and_ask"
+      },
+      "evidence": [
+        "db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json",
+        "db/properties/li2s_cathode_doping_stage0_g0_2026_12_24.json",
+        "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05/timings.json",
+        "db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s08/timings.json",
+        "kb/projects/li2s_stage2_plan_2026_12_28.md"
+      ],
+      "reopen_criteria": [
+        "견줌 둘이 0.05 eV 를 넘는다",
+        "상한에 닿는다 — 시간만 근거로 올린다"
+      ],
+      "track": {
+        "name": "Li₂S 양극 도핑",
+        "first_author": "재민 (실험 쪽 · 주간보고 작성자 · 사용자 확인 2026-12-08) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다 (CEI · [혁주] 와 같은 꼴)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-28"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-28",
+          "state": "proposed",
+          "by": "claude",
+          "note": "1 단계가 도는 동안 규칙과 비용을 적었다. 순위를 읽은 자리에서 함께 여쭙는다 — 승인 전에는 시작 줄을 내지 않는다."
+        }
+      ]
     }
   ]
 }

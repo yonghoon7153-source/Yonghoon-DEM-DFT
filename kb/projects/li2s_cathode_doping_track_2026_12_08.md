@@ -285,3 +285,4 @@ evidenceScope: single-source
       ⚠ 반지름을 적은 배위수가 섞여 있다 — Li⁺ · Mg²⁺ 는 네 배위의 값이고 Ca²⁺ 의 1.0 Å 은 여섯 배위의 값이다 [우리 메모]. 순서는 안 바뀌지만 차이의 크기로 말하지 않는다.
       ⇒ 넷 다 우리 명단에 있다. **결과 전에 적어 두는 견줄 것**: 고용 문턱이 제 구실을 하면 Mg · Al 이 Ca · Y 보다 녹이는 데 드는 에너지가 낮아야 한다. 이 순서가 아니면 '이 문턱은 실험의 고용 여부를 못 가른다' 를 순위 옆에 적는다 — 등록한 문턱과 순위 규칙은 그대로 둔다.
     고칠 문장 (도구가 멈춘 뒤): `site_preference.py` · `preflight.py` · `substitute_struct.py` 의 출처 글 · `li2s_screen.py` 의 시험 문장 셋.
+  · 🟡 **12-28 밤 2 단계 (DFT 확인) 규칙 초안 · 비준 대기** — 순위를 보기 전에 적었다: `kb/projects/li2s_stage2_plan_2026_12_28.md` · 등록 `db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json` · 결정 `D-2026-12-28-li2s-stage2-dft-check`. 장벽을 NEB 로 다시 풀지 않고 UMA 안장점에서 DFT 를 한 번씩 센다 (먼저 0 단계의 두 홉에서 0.05 eV 안에 맞는지 견준다) · 어림 GPU 13 – 46 시간 · 상한 60 제안.
