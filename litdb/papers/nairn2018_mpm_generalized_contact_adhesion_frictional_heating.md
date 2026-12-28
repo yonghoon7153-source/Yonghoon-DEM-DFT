@@ -77,7 +77,7 @@
 | 차원 | 돌린 것은 2D (§0).  평면변형인지 평면응력인지는 적지 않았다 (블록의 파속 1924 m/s 는 평면변형 P파 1924.6 m/s 와 같다 `[카드 산술]`) |
 | 알갱이 처리 | 변형하는 물질점 묶음.  블록은 탄성 상수만, HMX 는 탄소성, 바인더는 탄성 전단 + 비선형 압력 |
 | 실험 | 없음 |
-| 앞선 논문 | ref 13 (Nairn 2013 · 불완전 계면) 이 넓이 식 · h⊥ · 법선 고르기 · 셋 이상 처리 · 강체 처리의 출처다 — 이 카드 시점에 litdb 에 카드 없음 (받을 목록 47번) |
+| 앞선 논문 | ref 13 (Nairn 2013 · 불완전 계면) 이 넓이 식 · h⊥ · 법선 고르기 · 셋 이상 처리 · 강체 처리의 출처다 — 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
 
 ---
 
@@ -687,8 +687,8 @@
 
 | 원문 번호 | 서지 | 왜 | litdb |
 |---|---|---|---|
-| 13 | Nairn JA (2013) Modeling of imperfect interfaces in the material point method using multimaterial methods. Comput Model Eng Sci 92(3):271–299 | ★ 넓이 식 11 · h⊥ · 법선 고르기 · 셋 이상 · 강체 처리의 출처.  불완전 계면 법칙도 여기다 | 카드 없음 · 받을 목록 47번 |
-| 10 | Lemiale V, Hurmane A, Nairn JA (2010) Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Comput Model Eng Sci 70(1):41–66 | 법선을 정하는 다른 방법 (원문이 ref 13 과 함께 든다) · 큰 소성 변형 + 모서리 접촉 | 카드 없음 · 받을 목록 46번 |
+| 13 | Nairn JA (2013) Modeling of imperfect interfaces in the material point method using multimaterial methods. Comput Model Eng Sci 92(3):271–299 | ★ 넓이 식 11 · h⊥ · 법선 고르기 · 셋 이상 · 강체 처리의 출처.  불완전 계면 법칙도 여기다 | 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
+| 10 | Lemiale V, Hurmane A, Nairn JA (2010) Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Comput Model Eng Sci 70(1):41–66 | 법선을 정하는 다른 방법 (원문이 ref 13 과 함께 든다) · 큰 소성 변형 + 모서리 접촉 | 카드 있음 `lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals` |
 | 19 | Williams JG, Patel Y, Blackman BRK (2010) A fracture mechanics analysis of cutting and machining. Eng Fract Mech 77(2):293–308 | S = S_a + μN 의 출처 — S_a 를 어떻게 재는지 | 카드 없음 |
 | 9 | Huang P, Zhang X, Ma S, Huang X (2011) Contact algorithms for the material point method in impact and penetration simulation. Int J Numer Methods Eng 85(4):498–517 | 힘으로 푸는 접촉 — 이 논문이 "운동량과 같다" 고 맞선 상대 | 카드 없음 · 받을 목록에 이미 있음 |
 | 15 | Pan XF, Xu AG, Zhang GC, Zhang P, Zhu JS, Ma S, Zhang X (2008) Three-dimensional multi-mesh material point method for solving collision problems. Commun Theor Phys 49:1129–1138 | 물체마다 격자를 두는 3D 판 | 카드 없음 |

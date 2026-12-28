@@ -469,7 +469,7 @@ N-274 카드의 속도 쌍 둘 (25 배 = §10-3 · 1200 배 = §12-1 이 제안�
 | 25 | Peric, D., and Owen, D.R.J. (1992). A model for large deformations of elasto-viscoplastic solids at finite strain: computational issues. In Finite Inelastic Deformations—Theory and Applications (Springer), pp. 299–312. | 식 (1) 을 푸는 수치 기법 | 없음 |
 | 29 | Klinsmann, M., Hildebrand, F.E., Ganser, M., and McMeeking, R.M. (2019). Dendritic cracking in solid electrolytes driven by lithium insertion. J. Power Sourc. 442, 227226. | 탄성 SE 의 균열 구동력 기준 | 없음 |
 | 34 | McGrogan, F.P. (2018). Electrochemomechanical Fatigue and Fracture in Electrode and Electrolyte Materials for Li-Ion Batteries (MIT), PhD Thesis. | 같은 유리의 시간 의존 자료가 있을 수 있음 (p.5 가 근거로 듦) | 없음 |
-| 15 · 36 · 39 · 41 · 44 · 48 | McGrogan 2017 · Papakyriakou 2021 · Porz 2017 · Ning 2021 · Doux 2020 · Sakuda 2013 | 본문에서 견준 것 | 15 · 36 · 39 · 44 · 48 **있음** · 41 은 없음 (`ning2023_…` 은 다른 편) |
+| 15 · 36 · 39 · 41 · 44 · 48 | McGrogan 2017 · Papakyriakou 2021 · Porz 2017 · Ning 2021 · Doux 2020 · Sakuda 2013 | 본문에서 견준 것 | 15 · 36 · 39 · 44 · 48 **있음** · 41 도 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` (`ning2023_…` 은 다른 편) |
 
 ## 18. `[미확인]` 목록 (원문에 없는 것)
 1. D 의 단위 · 망 형성체 비율 · 시료 밀도 · 유리 전이 온도 · 풀림 조건.

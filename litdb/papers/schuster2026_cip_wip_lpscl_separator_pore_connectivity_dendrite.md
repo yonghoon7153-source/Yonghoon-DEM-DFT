@@ -391,7 +391,7 @@ SE 등방 치밀화 (130–400 MPa) → 연마 · 기하 밀도 → Li 붙여 **
 - 반복 측정 (CCD · σ · 밀도의 오차 막대 의미 — 밀도 오차는 측정 오차 전파인지 시료 간 퍼짐인지).
 
 ## 13. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
-- (11) Diallo, M. S.; Shi, T.; Zhang, Y.; Peng, X.; Shozib, I.; Wang, Y.; Miara, L. J.; Scott, M. C.; Tu, Q. H.; Ceder, G. Effect of solid-electrolyte pellet density on failure of solid-state batteries. Nature communications 2024, 15, 858. — 펠릿 밀도 ↔ 실패 (CCD 가 밀도에 비선형) · litdb 카드 없음.
+- (11) Diallo, M. S.; Shi, T.; Zhang, Y.; Peng, X.; Shozib, I.; Wang, Y.; Miara, L. J.; Scott, M. C.; Tu, Q. H.; Ceder, G. Effect of solid-electrolyte pellet density on failure of solid-state batteries. Nature communications 2024, 15, 858. — 펠릿 밀도 ↔ 실패 (CCD 가 밀도에 비선형) · 카드 있음 `diallo2024_lps_pellet_density_li_filament_percolating_pores`.
 - (14) Shen, F.; Dixit, M. B.; Xiao, X.; Hatzell, K. B. Effect of Pore Connectivity on Li Dendrite Propagation within LLZO Electrolytes Observed with Synchrotron X-ray Tomography. ACS Energy Lett. 2018, 3, 1056–1061. — 기공 연결성 ↔ 덴드라이트 원전 · litdb 카드 없음.
 - (13) Tran, Q.-A.; Agrawal, M.; Häusler, M.; Hörmann, J.; Moqadam, M. S.; Redhammer, G. J.; Sellæg Ellingsen, I.; Din, M. M. U.; Vullum, P. E.; Zettl, R.; et al. Uni-Axial Densification of Slurry-Casted Li₆PS₅Cl Tapes: The Role of Particle Size Distribution and Densification Pressure. Advanced materials 2025, 37, e2501592. — LPSCl 테이프 일축 치밀화 · 입도 · litdb 카드 없음.
 - (12) Melvin, D. L. R.; Siniscalchi, M.; Spencer-Jolly, D.; Hu, B.; Ning, Z.; Zhang, S.; Bu, J.; Marathe, S.; Bonnin, A.; Ihli, J.; et al. High plating currents without dendrites at the interface between a lithium anode and solid electrolyte. Nat Energy. DOI: 10.1038/s41560-025-01847-0. — 고밀도 · 열처리와 CCD · litdb 카드 없음.

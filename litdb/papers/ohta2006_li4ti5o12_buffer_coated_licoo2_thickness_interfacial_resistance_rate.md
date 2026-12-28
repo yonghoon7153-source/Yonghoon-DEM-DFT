@@ -8,7 +8,7 @@
 >
 > **저자**: Narumi Ohta · **Kazunori Takada\*** · Lianqi Zhang · Renzhi Ma · Minoru Osada · Takayoshi Sasaki (National Institute for Materials Science, 쓰쿠바 · Takada 와 Sasaki 는 CREST-JST 겸임) — *Adv. Mater.* **18** (2006) 2226–2229 · 접수 2005-12-05 · 최종본 2006-05-25 `[본문 p.2226 · 2229]`. 교신 [메일 생략].
 > **이웃 카드**: [`banerjee2020_…`](banerjee2020_interfaces_interphases_assb_review.md) (이 논문을 먼저 옮긴 총설) · [`haruyama2014_…`](haruyama2014_space_charge_layer_oxide_cathode_sulfide_se.md) · [`haruyama2017_…`](haruyama2017_cation_mixing_co_diffusion_lco_lps.md) · [`okuno2020_…`](okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces.md) (같은 풀이의 계산 · Okuno 는 Li₄Ti₅O₁₂ 완충층도 셈) · [`kim2025_lto_pald_…`](kim2025_lto_pald_conformal_coating_nca.md) (같은 코팅 · NCA + Li₆PS₅Cl) · [`zhang2017_lco_lgps_…`](zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance.md) (LiCoO₂ 의 다른 코팅) · [`ito2014_…`](ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell.md) · [`bong2023_…`](bong2023_linbo3_thickness_uniformity_ncm523.md) (두께).
-> **헷갈리지 말 것**: 같은 1저자의 2007년 *Electrochem. Commun.* 9, 1486 은 **LiNbO₃** 코팅 논문이고 (카드 없음 · 받을 논문 77번), 이 논문은 **Li₄Ti₅O₁₂** 다.
+> **헷갈리지 말 것**: 같은 1저자의 2007년 *Electrochem. Commun.* 9, 1486 은 **LiNbO₃** 코팅 논문이고 (카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate`), 이 논문은 **Li₄Ti₅O₁₂** 다.
 > **받은 것**: 본문 4 쪽 (Fig. 1–4 · Table 1) + 보충 자료 4 쪽 (표지 둘 · Fig. S1 · S2). 본문이 부르는 것은 다 있다. XRD 와 라만은 결과만 글로 있고 그림이 실려 있지 않다.
 > **표지**: `[본문]` 인쇄된 값 · `[판독]` 그림에서 읽은 값 (§3-6) · `[카드 산술]` · `[카드 해석]` · `[미확인]` 원문에 없음.
 > **이름**: **LCO** = LiCoO₂ · **LTO** = Li₄Ti₅O₁₂ · **SE** = 고체 전해질 · **시료 1 · 2 · 5 · 7 · 10 · 20 · 30** = 뿌린 용액의 양으로 셈한 평균 두께 (nm) 를 이름으로 쓴 것 · **맨 LCO** = 입히지 않고 같은 열처리만 한 것.

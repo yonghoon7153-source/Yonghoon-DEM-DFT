@@ -394,9 +394,9 @@ LNO 가 화학 반응을 막아도 고체 셀의 첫 충전은 3.3 V 부터 올�
 
 | 원문 번호 | 서지 | 왜 | 카드 |
 |---|---|---|---|
-| 20 | Tang, H.; Deng, Z.; Lin, Z.; Wang, Z.; Chu, I.-H.; Chen, C.; Zhu, Z.; Zheng, C.; Ong, S. P. Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. Chem. Mater. 2018, 30, 163−173. | AIMD 와 혼합 반응의 방법 원전 | 받을 목록 73번 |
-| 9 | Auvergniot, J.; Cassel, A.; Ledeuil, J.-B.; Viallet, V.; Seznec, V.; Dedryvère, R. … Chem. Mater. 2017, 29, 3883−3890. | LPSCl 계면 산물의 XPS | 받을 목록 74번 |
-| 13 | Ohta, N.; Takada, K.; … Electrochem. Commun. 2007, 9, 1486−1490. | LiNbO₃ 코팅의 원조 | 받을 목록 77번 |
+| 20 | Tang, H.; Deng, Z.; Lin, Z.; Wang, Z.; Chu, I.-H.; Chen, C.; Zhu, Z.; Zheng, C.; Ong, S. P. Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. Chem. Mater. 2018, 30, 163−173. | AIMD 와 혼합 반응의 방법 원전 | 카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches` |
+| 9 | Auvergniot, J.; Cassel, A.; Ledeuil, J.-B.; Viallet, V.; Seznec, V.; Dedryvère, R. … Chem. Mater. 2017, 29, 3883−3890. | LPSCl 계면 산물의 XPS | 카드 있음 `auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger` |
+| 13 | Ohta, N.; Takada, K.; … Electrochem. Commun. 2007, 9, 1486−1490. | LiNbO₃ 코팅의 원조 | 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 25 | Koerver, R.; Walther, F.; Aygün, I.; Sann, J.; Dietrich, C.; Zeier, W. G.; Janek, J. Redox-Active Cathode Interphases in Solid-State Batteries. J. Mater. Chem. A 2017, 5, 22750−22760. | Li₂Sₓ · P₂Sₓ 귀속의 근거 | 없음 |
 | 15 | Dietrich, C.; Koerver, R.; Gaultois, M. W.; … Phys. Chem. Chem. Phys. 2018, 20, 20088−20095. | 황화물 XPS · XAS 의 기준 | 없음 |
 | SI 12 | Chu, I.-H.; Nguyen, H.; Hy, S.; … ACS Appl. Mater. Interfaces 2016, 8 (12), 7843-7853. | 창 계산의 방법 원전 | 없음 |

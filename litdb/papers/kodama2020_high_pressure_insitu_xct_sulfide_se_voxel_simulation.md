@@ -360,7 +360,7 @@ PEEK 원통 (X 선 창) 안 분말을 위 · 아래 스테인리스 집전체가
 | 13 | M.B. Dixit, M. Regala, F. Shen, X. Xiao, K.B. Hatzell, Tortuosity Effects in Garnet-Type Li7La3Zr2O12 Solid Electrolytes, 11, 2018, pp. 2022–2030. | 산화물 SE 의 CT 기반 tortuosity (단계 7) | 없음 |
 | 12 | C. Tan, S.R. Daemi, O.O. Taiwo, T.M.M. Heenan, D. Jl Brett, P.R. Shearing, Evolution of electrochemical cell designs for in-situ and operando 3D characterization, Materials 11 (2018) 2157. | in situ CT 셀 재료 (PEEK · PFA) | 없음 |
 | 15 · 16 | M. Tanaka, Y. Okuno, Plasma behavior in a high-temperature noble gas plasma disk-shaped MHD power generator, Electr. Eng. Jpn. 197 (2016) 33–40. · S.P. Frankel, Convergence rate of iterative treatments of partial differential equations, Am. Math. Soc. 4 (1950) 65–75. | FV 이산화 · SOR 의 출처 (방법 추적만 — [15] 는 플라스마 발전기 논문) | 없음 |
-- **같은 그룹 · 이 논문이 인용하지 않은 후속 (다른 카드가 인용)**: M. Kodama, A. Ohashi, S. Hirai, J. Power Sources Adv. 4 (2020) 100019 (단일 SE 입자 고압 XCT · `faka2026` ref 21) · A. Ohashi, M. Kodama, … S. Hirai, J. Power Sources 470 (2020) 228437 (복합 전극 응력 분포 · `heck2026` ref 61) — 정본 카드 없음 (grep "100019" · "228437").
+- **같은 그룹 · 이 논문이 인용하지 않은 후속 (다른 카드가 인용)**: M. Kodama, A. Ohashi, S. Hirai, J. Power Sources Adv. 4 (2020) 100019 (단일 SE 입자 고압 XCT · `faka2026` ref 21) · A. Ohashi, M. Kodama, … S. Hirai, J. Power Sources 470 (2020) 228437 (복합 전극 응력 분포 · `heck2026` ref 61) — 둘 다 카드 있음 `kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity` · `ohashi2020_stress_distribution_composite_electrode_sulfide_assb`.
 
 ---
 

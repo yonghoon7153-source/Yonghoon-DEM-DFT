@@ -630,7 +630,7 @@
 |---|---|---|---|
 | 8 | J. Guilkey, R. Lander, L. Bonnell, A hybrid penalty and grid based contact method for the material point method, Comput. Methods Appl. Mech. Engrg. 379 (2021) 113739 | ★ 겉면 요소로 뚫린 깊이를 재는 벌칙 접촉의 원전 — 벌칙 강성 · 접촉 넓이 · 굽은 면 검증 | 카드 없음 · 새 후보 표 95번 |
 | 9 | N. Daphalapurkar, H. Lu, D. Coker, R. Komanduri, Simulation of dynamic crack growth using the generalized interpolation material point (gimp) method, Int. J. Fract. 143 (2007) 79–102 | ★ MPM 의 첫 응집 영역 · 식 (1)–(4) 와 q · r 의 원래 쓰임 (§14-2 를 가른다) | 카드 없음 |
-| 7 | J.A. Nairn, C.C. Hammerquist, G.D. Smith, New mpm contact methods for improved accuracy, large-deformation problems, and proper null-space filtering, Comput. Methods Appl. Mech. Engrg. 362 (2020) 112859 | 큰 변형에서의 접촉 법선과 틈 | 카드 없음 · 새 후보 표 20번 |
+| 7 | J.A. Nairn, C.C. Hammerquist, G.D. Smith, New mpm contact methods for improved accuracy, large-deformation problems, and proper null-space filtering, Comput. Methods Appl. Mech. Engrg. 362 (2020) 112859 | 큰 변형에서의 접촉 법선과 틈 | 카드 있음 `nairn2020_mpm_contact_logistic_regression_normal_separation_xpic` |
 | 17 | P.C. Wallstedt, J.E. Guilkey, An evaluation of explicit time integration schemes for use with the generalized interpolation material point method, J. Comput. Phys. 227 (2008) 9628–9642 | USF 와 USL 의 수렴 차이 | 카드 없음 · 위시리스트에 있음 |
 | 16 | J. Cook, L. Goodwin, D. Boutt, H. Tobin, The effect of systematic diagenetic changes on the mechanical behavior of a quartz-cemented sandstone, Geophysics 80 (2015) D145–D16. | 사암 모듈러스의 원자료 (기공 8 % 점의 뜻) | 카드 없음 (흐름 밖) |
 

@@ -442,5 +442,5 @@ Na-ion 전해질(GPE·SPE·무기 SE·하이브리드) 연구가 파편화돼 �
 4. **Kim, Kang, Min 2023** *ACS AMI* 15, 41417 — NASICON 3 573 · 84.2 % 의 레이블·클래스 균형 · DFT/AIMD 조건.
 5. **Ishikawa et al. 2019** *PCCP* 21, 26399 — "0.02 eV" vs 그림 0.13 eV 판정.
 6. **Park et al. 2024** *npj Comput. Mater.* 10, 226 — Na 12 670 비지도 군집.
-7. **Tang et al. 2018** *Chem. Mater.* 30, 163 — `Na₃PS₄` 상평형 원전 (현재 litdb 에는 `li2026_na…` 재수록 그림으로만).
+7. **Tang et al. 2018** *Chem. Mater.* 30, 163 — `Na₃PS₄` 상평형 원전 (카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches`).
 8. (선택) Bertani & Pedone 2025 *JPCC* 129, 12697 (`Na₄P₂S₇` 유리 MLIP 미세조정) · Klarbring & Walsh 2024 *Chem. Mater.* 36, 9406 (W 도핑 `Na₃SbS₄` MLFF) — 이 리뷰가 서론에만 묻어 둔 MLIP 편.

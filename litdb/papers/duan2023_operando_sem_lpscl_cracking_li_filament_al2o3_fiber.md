@@ -491,7 +491,7 @@
 | [57] | C.E. Athanasiou et al., Matter 3 (1) (2020) 212. | rGO 로 SE 의 인성을 올린 앞선 보기 (p.41) | 없음 |
 | [53] | S.K. Otto et al., Adv. Mater. Interfaces 9 (2022) 2102387. | LPSCl 의 SEI 두께 200–300 nm 와 구멍 (p.39–40) | 없음 |
 | [42] | C. Yuan et al., Adv. Energy Mater. 11 (2021) 36. | 식 1 의 균열–Li 상장 모형 | 없음 |
-| [40] | Z. Ning et al., Nat. Mater. 20 (8) (2021) 1121. | LPSCl 도금 균열의 X선 CT | 없음 (받을 목록에 있음) |
+| [40] | Z. Ning et al., Nat. Mater. 20 (8) (2021) 1121. | LPSCl 도금 균열의 X선 CT | 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | [26] · [17] · [47] · [51] | Kasemchainan 2019 · Porz 2017 · McGrogan 2017 · Ning 2023 | 보이드 · 표면 흠 · 유리 K_IC · 시작과 전파 | 있음 |
 
 ## [미확인] 목록

@@ -324,7 +324,7 @@ PEEK 펠릿 몰드 + Ti 플런저 (집전체) 조립체를 3 볼트 홀더에 �
 | 14 | F. Wu, W. Fitzhugh, L. Ye, J. Ning and X. Li, Nat. Commun., 2018, 9, 4037. | 적층압이 σ 에 주는 효과를 다룬 선행 (저자 인용) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Wu 2018 은 σ 를 1 MPa 한 점에서만 쟀고 압력 효과를 재지 않았다 — "더 높은 압력이면 더 높을 수 있다 (ref 27)" 고만 쓴다 [인쇄 p.5–6 · SI Fig. 10 캡션] · `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` L43 · L283 | 없음 → **있음 (2026-12-21)**: `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116) |
 | 15 | N. Riphaus, B. Stiaszny, H. Beyer, S. Indris, H. A. Gasteiger and S. J. Sedlmaier, J. Electrochem. Soc., 2019, 166, A975–A983. | 같은 자리 둘째 근거 | 없음 |
 | 28 | D. Pérez-Coll, E. Sánchez-López and G. C. Mather, Solid State Ionics, 2010, 181, 1033–1042. | 낮은 밀도 → 입계 몫 ↑ (산화물) | 없음 |
-| 31 | J. A. Dawson, P. Canepa, M. J. Clarke, T. Famprikis, D. Ghosh and M. S. Islam, Chem. Mater., 2019, 31, 5296–5304. | 황화물 입계의 높은 전도 (산화물 대비) — Rint ② SE–SE 계면 | 없음 |
+| 31 | J. A. Dawson, P. Canepa, M. J. Clarke, T. Famprikis, D. Ghosh and M. S. Islam, Chem. Mater., 2019, 31, 5296–5304. | 황화물 입계의 높은 전도 (산화물 대비) — Rint ② SE–SE 계면 | 카드 있음 `dawson2019_grain_boundaries_na3ps4_na3po4_polycrystal_md` |
 | 33 · 34 | Z. Liu, F. Huang, Z. Cao, J. Yang, M. Liu and Y. Wang, Mater. Lett., 2008, 62, 1366–1368. · M. Falco, S. Ferrari, G. B. Appetecchi and C. Gerbaldi, Mol. Syst. Des. Eng., 2019, 4, 850–871. | 기공 줄이기 (열간 가압 · SPS) | 없음 |
 | 35 | Y. J. Nam, D. Y. Oh, S. H. Jung and Y. S. Jung, J. Power Sources, 2018, 375, 93–101. | 대면적 셀 · 낮은 적층압 | 없음 (다른 카드가 인용만) |
 | 37 | A. Sakuda, K. Kuratani, M. Yamamoto, M. Takahashi, T. Takeuchi and H. Kobayashi, J. Electrochem. Soc., 2017, 164, A2474–A2478. | 같은 자리 | 없음 (인용만) |

@@ -388,10 +388,10 @@ SE 합성 (볼밀 → 550 °C) · NCM622 LiNbO₃ 코팅 → **(건식)** 마노
 | 21 | D.H. Kim, D.Y. Oh, K.H. Park, Y.E. Choi, Y.J. Nam, H.A. Lee, S.-M. Lee, Y.S. Jung, Nano Lett. 17 (2017) 3013–3020. | 슬러리 · 바인더가 접촉을 막는다는 해석의 출처 · GITT 피복 · 펠릿의 기계적 불안정 | 없음 |
 | 22 | Y.E. Choi, K.H. Park, D.H. Kim, D.Y. Oh, H.R. Kwak, Y.-G. Lee, Y.S. Jung, ChemSusChem 10 (2017) 2605–2611. | GITT 피복 식의 세 번째 인용 | 없음 |
 | 54 | R. Koerver, I. Aygün, T. Leichtweiß, C. Dietrich, W. Zhang, J.O. Binder, P. Hartmann, W.G. Zeier, J. Janek, Chem. Mater 29 (2017) 5574–5582. | NCM 내부 미세 공극 · 접촉 손실 (피복이 낮은 이유 후보) | 없음 (`koerver2018_*` 은 다른 논문) |
-| 39 | W. Zhang, D.A. Weber, H. Weigand, T. Arlt, I. Manke, D. Schröder, R. Koerver, T. Leichtweiss, P. Hartmann, W.G. Zeier, J. Janek, ACS Appl. Mat. Inter 9 (2017) 17835–17845. | SE 영역의 긴 Li⁺ 경로 (조성 · 두께 효과) | 없음 (`choi2018_*` · `lee2024_*` 가 인용만) |
+| 39 | W. Zhang, D.A. Weber, H. Weigand, T. Arlt, I. Manke, D. Schröder, R. Koerver, T. Leichtweiss, P. Hartmann, W.G. Zeier, J. Janek, ACS Appl. Mat. Inter 9 (2017) 17835–17845. | SE 영역의 긴 Li⁺ 경로 (조성 · 두께 효과) | 카드 있음 `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` |
 | 27 | A. Sakuda, A. Hayashi, M. Tatsumisago, Sci. Rep. 3 (2013) 2261. | 황화물 변형성 → 면 접촉 | `sakuda2013_sulfide_mechanical_property` |
 | 38 | B.R. Shin, Y.J. Nam, D.Y. Oh, D.H. Kim, J.W. Kim, Y.S. Jung, Electrochim. Acta 146 (2014) 395–402. | EIS 절편 = SE 층 · 반원 해석 · SE 비 효과 | 없음 |
-| 48 | S. Ito, S. Fujiki, T. Yamada, Y. Aihara, Y. Park, T.Y. Kim, S.-W. Baek, J.-M. Lee, S. Doo, N. Machida, J. Power Sources 248 (2014) 943–950. | 앞선 88 × 53 mm² 파우치 (표 2 비교) | 없음 (`hippauf2019_*` 가 인용만) |
+| 48 | S. Ito, S. Fujiki, T. Yamada, Y. Aihara, Y. Park, T.Y. Kim, S.-W. Baek, J.-M. Lee, S. Doo, N. Machida, J. Power Sources 248 (2014) 943–950. | 앞선 88 × 53 mm² 파우치 (표 2 비교) | 카드 있음 `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell` |
 | 50 | K.M. Shaju, G.V.S. Rao, B.V.R. Chowdari, J. Electrochem. Soc. 151 (2004) A1324–A1332. | 식 (1) 의 V_M (LiNi₁/₃Co₁/₃Mn₁/₃O₂) 출처 | 없음 |
 | 55 | Y.-K. Sun, Z. Chen, H.-J. Noh, D.-J. Lee, H.-G. Jung, Y. Ren, S. Wang, C.S. Yoon, S.-T. Myung, K. Amine, Nat. Mater 11 (2012) 942–947. | NCM 내부 공극 (피복 분모 문제) | 없음 |
 

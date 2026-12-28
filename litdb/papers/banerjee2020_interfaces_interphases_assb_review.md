@@ -347,9 +347,9 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 
 ### 9a. 머리 수치
 - **341 편** (번호 1–341 · 마지막 = Han 2019 *Nat. Energy* 4, 187) · 같은 작품 중복 수록 **3 쌍** (51 = 327 Banerjee 2019 *ACS AMI* · 167 = 174 Hakari 2017 · 175 = 177 Lin 2013) ⇒ 서로 다른 작품 **338 편**.
-- **litdb 에 이미 자기 digest 가 있는 것: 21 편** (6.2 % · 제목 문자열 + slug 첫 저자·연도 두 경로로 찾고 하나씩 눈으로 확인 — 같은 성 · 같은 해의 다른 논문 (slug 경로 11 건) 과 제목 앞부분만 같은 다른 논문 (제목 경로 10 건) 은 걸러냈다):
+- **litdb 에 이미 자기 digest 가 있는 것: 21 편** (11-17 기준 — 그 뒤 ref 41 · 51 · 80 · 83 · 87 · 95 · 115 · 119 · 127 카드가 더 생김 · 6.2 % · 제목 문자열 + slug 첫 저자·연도 두 경로로 찾고 하나씩 눈으로 확인 — 같은 성 · 같은 해의 다른 논문 (slug 경로 11 건) 과 제목 앞부분만 같은 다른 논문 (제목 경로 10 건) 은 걸러냈다):
   ref 5 `kamaya2011_lgps_lithium_superionic_conductor` · 6 `kato2016_high_power_assb_lsipscl_superionic` · 11 `zhu2016_first_principles_interface_stability_assb` · 12 `haruyama2017_cation_mixing_co_diffusion_lco_lps` · 30 `richards2016_interface_stability_pseudobinary` · 52 `zhu2015_esw_grand_potential_origin` · 64 `strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation` · 85 `jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb` · 92 `haruyama2014_space_charge_layer_oxide_cathode_sulfide_se` · 99 `xiao2019_cathode_coating_screening` · 136 `sakuda2013_sulfide_mechanical_property` · 138 `deng2016_elastic_superionic_electrolytes_dft` · 139 `mcgrogan2017_compliant_brittle_li2s_p2s5_glass_nanoindentation` · 143 `tian2017_contact_area_loss_assb_simulation` · 144 `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb` · 146 `doux2020_stack_pressure_assb` · 150 `bucci2018_mechanical_instability_interface_delamination` · 151 `bucci2017_chemomech_failure_assb_cycling_czm` · 153 `bielefeld2019_microstructural_modeling_composite_cathode` · 181 `sakuda2011_pld_sulfide_se_coated_licoo2_composite_cathode` · 206 `kawaguchi2018_dry_coating_model_se_particle_powtec`.
-- 자기 카드는 없고 **다른 digest 에 2 차 인용으로만** 나오는 원전 (같은 제목 문자열 검색): ref 75 Koerver 2017 *Chem. Mater.* (digest 6 곳) · 145 Zhang 2017 *JMCA* 압력 모니터 (4) · 87 Auvergniot 2017 (2) · 66 Zhang 2017 탄소 (2) · 37 Wenzel 2016 (2) · 338 Zhang 2017 *ACS AMI* (2) · 그 밖에 1 곳씩 ref 1 · 10 · 31 · 38 · 42 · 43 · 93 · 94 · 95 · 119 · 125 · 140 · 147 · 193 · 194 · 197 · 213 · 286 · 288 · 322.
+- 자기 카드는 없고 **다른 digest 에 2 차 인용으로만** 나오는 원전 (같은 제목 문자열 검색): ref 75 Koerver 2017 *Chem. Mater.* (digest 6 곳) · 145 Zhang 2017 *JMCA* 압력 모니터 (4) · 87 Auvergniot 2017 (2) · 66 Zhang 2017 탄소 (2) · 37 Wenzel 2016 (2) · 338 Zhang 2017 *ACS AMI* (2 · 이제 카드 있음 `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance`) · 그 밖에 1 곳씩 ref 1 · 10 · 31 · 38 · 42 · 43 · 93 · 94 · 95 · 119 · 125 · 140 · 147 · 193 · 194 · 197 · 213 · 286 · 288 · 322. (그 뒤 87 · 95 · 119 는 카드 있음)
 
 ### 9b. 주제별 지도 (첫 인용 절 기준 · 14 묶음 · ✅ = litdb 자기 digest)
 
@@ -378,11 +378,11 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 |---|---|---|---|
 | 1 | **ref 51 (= 327)** A. Banerjee, H. Tang, X. Wang, J.-H. Cheng, H. Nguyen, M. Zhang, D. H. S. Tan, T. A. Wynn, E. A. Wu, J.-M. Doux, *et al.* (리뷰가 인쇄한 저자 목록 그대로) — *ACS Appl. Mater. Interfaces* **11**, 43138–43145 (2019) | `Fig. 14` · `Fig. 17` · `Fig. 18a` · `Fig. 33` 의 원전 · NCA–LPSCl AIMD 원문 · [혁주] 요청서가 직접 인용 · `kim2025_lto_pald_conformal_coating_nca` 가 LTO 창 *"1.75–4.25 V"* 를 이 논문 (그쪽 ref [52]) 에서 인용 — 그런데 **이 논문 자신의 표 (`Fig. 17` 재수록) 는 LTO 상한 ≈ 3.71 V** 를 그린다 ⇒ eV/f.u. 의 f.u. · NCA 충전 상태 · AIMD 조건 · 4.25 V 의 출처를 원문으로 확정 → 카드 있음 `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd`: eV/atom (f.u. 로는 NCA 108 원자 [카드 산술]) · 혼합 계산은 방전 상태 · AIMD 는 절반 충전 300 K 50 ps · LTO 1.75–3.71 V 이고 4.25 V 는 원문에 없다 | [혁주] stage 1 · MD · B③ · `kim2025` 대조 |
 | 2 | **ref 119** Ito, …, Machida, *J. Power Sources* **248**, 943–950 (2014) — *"A Rocking Chair Type All-Solid-State Lithium Ion Battery Adopting Li₂O−ZrO₂ Coated LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂ and a Sulfide Based Electrolyte"* | LZO 계 코팅 + NCA + 황화물의 가장 가까운 실험 선례 (이 리뷰가 Li₂O–ZrO₂ 를 '흔한 삼원 코팅' 으로 꼽는 근거) · 카드 있음 `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell` (전해질은 비정질 80Li₂S·20P₂S₅ · 충전 끝 4.0 V) | [혁주] 1 · 2 단계 해석 |
-| 3 | **ref 80** Tang, …, Ong, *Chem. Mater.* **30**, 163–173 (2018) — *"Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations"* | `Fig. 12` 원전 · §6.1 '세 접근' 분류의 출처 · RDF-시간 판독법 · 반응 부피 변화 지표 | [혁주] MD 판독 정의 |
-| 4 | **ref 87** Auvergniot, …, Dedryvère, *Chem. Mater.* **29**, 3883–3890 (2017) — *"Interface Stability of Argyrodite Li₆PS₅Cl toward LiCoO₂, LiNi₁/₃Co₁/₃Mn₁/₃O₂, and LiMn₂O₄ in Bulk All-Solid-State Batteries"* | 아지로다이트 + 양극 CEI 산물의 XPS 원전 ([Xiao20Rev] 도 인용 · litdb 2 곳 2 차 인용) — 혁주 XPS 해석의 기준 봉우리 | B② · [혁주] XPS |
-| 5 | **ref 41** Tan, …, Meng, *ACS Energy Lett.* **4**, 2418–2427 (2019) — *"Elucidating Reversible Electrochemical Redox of Li₆PS₅Cl Solid Electrolyte"* | `Fig. 7` · `Fig. 8` 원전 · 4.2 V 산물 · 상태별 임피던스 · 우리 B① 2.256 V 의 실측 짝 | B① · B② |
+| 3 | **ref 80** Tang, …, Ong, *Chem. Mater.* **30**, 163–173 (2018) — *"Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations"* | `Fig. 12` 원전 · §6.1 '세 접근' 분류의 출처 · RDF-시간 판독법 · 반응 부피 변화 지표 · 카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches` | [혁주] MD 판독 정의 |
+| 4 | **ref 87** Auvergniot, …, Dedryvère, *Chem. Mater.* **29**, 3883–3890 (2017) — *"Interface Stability of Argyrodite Li₆PS₅Cl toward LiCoO₂, LiNi₁/₃Co₁/₃Mn₁/₃O₂, and LiMn₂O₄ in Bulk All-Solid-State Batteries"* | 아지로다이트 + 양극 CEI 산물의 XPS 원전 ([Xiao20Rev] 도 인용 · litdb 2 곳 2 차 인용) — 혁주 XPS 해석의 기준 봉우리 · 카드 있음 `auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger` | B② · [혁주] XPS |
+| 5 | **ref 41** Tan, …, Meng, *ACS Energy Lett.* **4**, 2418–2427 (2019) — *"Elucidating Reversible Electrochemical Redox of Li₆PS₅Cl Solid Electrolyte"* | `Fig. 7` · `Fig. 8` 원전 · 4.2 V 산물 · 상태별 임피던스 · 우리 B① 2.256 V 의 실측 짝 · 카드 있음 `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite` | B① · B② |
 
-**차순위**: ref 83 Ohta 2006 *Adv. Mater.* (LTO 두께 → 공간전하 · `Fig. 18b,c`) · ref 95 Ohta 2007 *Electrochem. Commun.* (LiNbO₃ 코팅 원전) · ref 115 Machida 2012 (ZrO₂ 코팅 NMC — LZO 산물 ZrO₂ 와 직결) · ref 75 Koerver 2017 *Chem. Mater.* · ref 127 Zhang 2018 *ACS AMI* (`Fig. 19` · 코팅 조성 Ta 확인) · ref 45 Koerver 2017 *JMCA* · ref 42 Dewald 2019 · ref 66 Zhang 2017 · ref 93 Swift 2019 *PRL* · ref 213 Wenzel 2018 · ref 334 Wood 2018 · ref 341 Han 2019 · ref 3 Wang 2015 *Nat. Mater.*.
+**차순위**: ref 83 Ohta 2006 *Adv. Mater.* (LTO 두께 → 공간전하 · `Fig. 18b,c`) · ref 95 Ohta 2007 *Electrochem. Commun.* (LiNbO₃ 코팅 원전) · ref 115 Machida 2012 (ZrO₂ 코팅 NMC — LZO 산물 ZrO₂ 와 직결) · ref 75 Koerver 2017 *Chem. Mater.* · ref 127 Zhang 2018 *ACS AMI* (`Fig. 19` · 코팅 조성 Ta 확인) · ref 45 Koerver 2017 *JMCA* · ref 42 Dewald 2019 · ref 66 Zhang 2017 · ref 93 Swift 2019 *PRL* · ref 213 Wenzel 2018 · ref 334 Wood 2018 · ref 341 Han 2019 · ref 3 Wang 2015 *Nat. Mater.*. → 카드 있음: ref 83 `ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate` · ref 95 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` · ref 115 `machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance` · ref 127 `zhang2018_lgps_lco_cathode_interface_degradation_lnto_coating_xps_stem` (127 의 코팅은 LiNb₀.₅Ta₀.₅O₃ 로 확인).
 
 ### 9d. ⚠ 인용 번호 신뢰도 — 번호가 내용과 안 맞는 곳 (최소 9 곳)
 
@@ -457,7 +457,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 
 ## 13. 한 줄 결론
 
-이 리뷰는 **계산 0 · 실험 0 의 지도**다 — 양극–황화물 계면 · 코팅에 관한 수치는 전부 원전 (Zhu 2015 · Zhu 2016 · Xiao 2019 · Banerjee 2019) 에서 왔고, [혁주] 요청서가 가리킨 그림은 원전 ref 51 의 그림이 이 리뷰에 `Fig. 18a` · `Fig. 17` 로 다시 실린 것이며 그 혼합 곡선은 정의 없는 eV/f.u. 축이다. 우리에게 남는 쓸모는 셋 — 화학 / 전기화학 분리 실험 설계 (`Fig. 14`) · RDF-시간 판독법 (`Fig. 12b`) · 341 편 참고문헌 지도 (21 편 이미 litdb · 양극 계면 + 코팅 53 편 중 4 편만 덮였다 · 다음은 ref 51 → 119 → 80 → 87 → 41).
+이 리뷰는 **계산 0 · 실험 0 의 지도**다 — 양극–황화물 계면 · 코팅에 관한 수치는 전부 원전 (Zhu 2015 · Zhu 2016 · Xiao 2019 · Banerjee 2019) 에서 왔고, [혁주] 요청서가 가리킨 그림은 원전 ref 51 의 그림이 이 리뷰에 `Fig. 18a` · `Fig. 17` 로 다시 실린 것이며 그 혼합 곡선은 정의 없는 eV/f.u. 축이다. 우리에게 남는 쓸모는 셋 — 화학 / 전기화학 분리 실험 설계 (`Fig. 14`) · RDF-시간 판독법 (`Fig. 12b`) · 341 편 참고문헌 지도 (21 편 이미 litdb · 양극 계면 + 코팅 53 편 중 4 편만 덮였다 · 다음은 ref 51 → 119 → 80 → 87 → 41 — 다섯 모두 카드 생김).
 
 ---
 
@@ -507,7 +507,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 38 | Hakari 2015 | All-Solid- State Lithium Batteries with Li3ps4 Glass as Active Material. J. Power Sources | §3.1 | — |
 | 39 | Machida 2005 | Preparation of Amorphous 75L2S·xP2S3·(25−x)P2S5 (Mol%) Solid Electrolytes by a High-Energy Ball-Milling Process and Th… | §3.1 | — |
 | 40 | Swamy 2019 | Electrochemical Redox Behavior of Li Ion Conducting Sulfide Solid Electrolytes. Chem. Mater. | §3.1 | — |
-| 41 | Tan 2019 | Elucidating Reversible Electrochemical Redox of Li6PS5Cl Solid Electrolyte. ACS Energy Letters | §3.1 | — |
+| 41 | Tan 2019 | Elucidating Reversible Electrochemical Redox of Li6PS5Cl Solid Electrolyte. ACS Energy Letters | §3.1 | ✅ `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite` |
 | 42 | Dewald 2019 | Experimental Assessment of the Practical Oxidative Stability of Lithium Thiophosphate Solid Electrolytes. Chem. Mater. | §3.1 | — |
 | 43 | Wang 2019 | Lithium Chlorides and Bromides as Promising Solid-State Chemistries for Fast Ion Conductors with Good Electrochemical … | §3.1 | — |
 | 44 | Kokal 2011 | Sol−Gel Synthesis and Lithium Ion Conductivity of Li7La3Zr2O12 with Garnet-Related Type Structure. Solid State Ionics | §3.1 | — |
@@ -517,7 +517,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 48 | Asano 2018 | Solid Halide Electrolytes with High Lithium-Ion Conductivity for Application in 4 V Class Bulk-Type All-Solid-State Ba… | §3.2 | — |
 | 49 | Banerjee 2019 | Motif-Based Design of an Oxysulfide Class of Lithium Superionic Conductors: Toward Improved Stability and Record-High … | §3.2 | — |
 | 50 | Suzuki 2016 | Synthesis, Structure, and Electrochemical Properties of Crystalline Li−P−S−O Solid Electro- lytes: Novel Lithium-Condu… | §3.2 | — |
-| 51 | Banerjee 2019 | Revealing Nanoscale Solid−Solid Interfacial Phenomena for Long-Life and High-Energy All-Solid-State Batteries. ACS App… | §3.2 | — |
+| 51 | Banerjee 2019 | Revealing Nanoscale Solid−Solid Interfacial Phenomena for Long-Life and High-Energy All-Solid-State Batteries. ACS App… | §3.2 | ✅ `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd` |
 | 52 | Zhu 2015 | Origin of Outstanding Stability in the Lithium Solid Electrolyte Materials: Insights from Thermodynamic Analyses Based… | §3.2 | ✅ `zhu2015_esw_grand_potential_origin` |
 | 53 | Perdew 1985 | Density Functional Theory and the Band Gap Problem. Int. J. Quantum Chem. | §3.2 | — |
 | 54 | Julien 2019 | Sputtered LiCoO (2) Cathode Materials for All-Solid-State Thin-Film Lithium Micro- batteries. Materials | §3.2 | — |
@@ -546,14 +546,14 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 77 | Pervez 2019 | Interface in Solid-State Lithium Battery: Challenges, Progress, and Outlook. ACS Appl. Mater. Interfaces | §4 서두 | — |
 | 78 | Jain 2011 | A High-Throughput Infra- structure for Density Functional Theory Calculations. Comput. Mater. Sci. | §4.1.1 | — |
 | 79 | Yoshinari 2019 | Interfacial Stability of Phosphate-Nasicon Solid Electro- lytes in Ni-Rich NCM Cathode-Based Solid-State Batteries. AC… | §4.1.1 | — |
-| 80 | Tang 2018 | Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. … | §4.1.1 | — |
+| 80 | Tang 2018 | Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. … | §4.1.1 | ✅ `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches` |
 | 81 | Lacivita 2019 | Ab Initio Investigation of the Stability of Electrolyte/Electrode Interfaces in All-Solid-State Na Batteries. J. Mater… | §4.1.1 | — |
 | 82 | Jung 2018 | Li3BO3−Li2CO3: Rationally Designed Buffering Phase for Sulfide All-Solid-State Li-Ion Batteries. Chem. Mater. | §4.1.2 | — |
-| 83 | Ohta 2006 | Enhancement of the High-Rate Capability of Solid-State Lithium Batteries by Nanoscale Interfacial Modification. Adv. M… | §4.1.2 | — |
+| 83 | Ohta 2006 | Enhancement of the High-Rate Capability of Solid-State Lithium Batteries by Nanoscale Interfacial Modification. Adv. M… | §4.1.2 | ✅ `ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 84 | Cao 2020 | Stable Thiophosphate-Based All-Solid-State Lithium Batteries through Conformally Interfacial Nanocoating. Nano Lett. | §4.1.2 | — |
 | 85 | Jung 2019 | Understanding the Effects of Chemical Reactions at the Cathode−Electrolyte Interface in Sulfide Based All- Solid-State… | §4.1.2 | ✅ `jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb` |
 | 86 | Woo 2012 | Nanoscale Interface Modification of LiCoO2 by Al2O3 Atomic Layer Deposition for Solid-State Li Batteries. J. Electroch… | §4.1.2 | — |
-| 87 | Auvergniot 2017 | Interface Stability of Argyrodite Li6PS5Cl toward LiCoO2, LiNi1/3Co1/3Mn1/3O2, and LiMn2O4 in Bulk All-Solid- State Ba… | §4.1.2 | — |
+| 87 | Auvergniot 2017 | Interface Stability of Argyrodite Li6PS5Cl toward LiCoO2, LiNi1/3Co1/3Mn1/3O2, and LiMn2O4 in Bulk All-Solid- State Ba… | §4.1.2 | ✅ `auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger` |
 | 88 | Ohta 2012 | Electrochemical Performance of an All-Solid-State Lithium Ion Battery with Garnet- Type Oxide Electrolyte. J. Power So… | §4.1.2 | — |
 | 89 | Kim 2011 | Characterization of the Interface between Licoo2 and Li7La3Zr2O12 in an All-Solid-State Rechargeable Lithium Battery. … | §4.1.2 | — |
 | 90 | Park 2016 | Electrochemical Nature of the Cathode Interface for a Solid-State Lithium-Ion Battery: Interface between LiCoO2 and Ga… | §4.1.2 | — |
@@ -561,7 +561,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 92 | Haruyama 2014 | Space−Charge Layer Effect at Interface between Oxide Cathode and Sulfide Electrolyte in All-Solid-State Lithium-Ion Ba… | §4.1.3 | ✅ `haruyama2014_space_charge_layer_oxide_cathode_sulfide_se` |
 | 93 | Swift 2019 | First-Principles Prediction of Potentials and Space-Charge Layers in All-Solid-State Batteries. Phys. Rev. Lett. | §4.1.3 | — |
 | 94 | Tateyama 2019 | Theoretical Picture of Positive Electrode−Solid Electrolyte Interface in All-Solid- State Battery from Electrochemistr… | §4.1.3 | — |
-| 95 | Ohta 2007 | LiNbO3-Coated LiCoO2 as Cathode Material for All Solid-State Lithium Secondary Batteries. Electrochem. Commun. | §4.1.3 | — |
+| 95 | Ohta 2007 | LiNbO3-Coated LiCoO2 as Cathode Material for All Solid-State Lithium Secondary Batteries. Electrochem. Commun. | §4.1.3 | ✅ `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 96 | Takada 2015 | Recent Progress in Interfacial Nanoarchitectonics in Solid-State Batteries. J. Inorg. Organomet. Polym. Mater. | §4.1.3 | — |
 | 97 | Masuda 2017 | Internal Potential Mapping of Charged Solid-State-Lithium Ion Batteries Using in Situ Kelvin Probe Force Microscopy. N… | §4.1.3 | — |
 | 98 | Yamamoto 2010 | Dynamic Visualization of the Electric Potential in an All-Solid-State Recharge- able Lithium Battery. Angew. Chem., In… | §4.1.3 | — |
@@ -581,11 +581,11 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 112 | Tatsumisago 2006 | All-Solid-State Lithium Secondary Batteries Using Sulfide-Based Glass−Ceramic Electrolytes. J. Power Sources | §4.1.4 | — |
 | 113 | Sakuda 2009 | All-Solid-State Lithium Secondary Batteries with Oxide-Coated LiCoO2 Electrode and Li2S−P2S5 Electrolyte. J. Power Sou… | §4.1.4 | — |
 | 114 | Hayashi 2014 | Improved Chemical Stability and Cyclability in Li2S−P2S5−P2O5−ZnO Composite Electrolytes for All-Solid-State Rechargea… | §4.1.4 | — |
-| 115 | Machida 2012 | Electrochemical Properties of All-Solid-State Batteries with ZrO2- Coated LiNi1/3Mn1/3Co1/3O2 as Cathode Materials. So… | §4.1.4 | — |
+| 115 | Machida 2012 | Electrochemical Properties of All-Solid-State Batteries with ZrO2- Coated LiNi1/3Mn1/3Co1/3O2 as Cathode Materials. So… | §4.1.4 | ✅ `machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance` |
 | 116 | Seino 2011 | High Rate Capabilities of All- Solid-State Lithium Secondary Batteries Using Li4Ti5O12-Coated LiNi0.8Co0.15Al0.05O2 an… | §4.1.4 | — |
 | 117 | Sakuda 2010 | Electrochemical Performance of All-Solid-State Lithium Secondary Batteries Improved by the Coating of Li2O−TiO2 Films … | §4.1.4 | — |
 | 118 | Noh 2013 | Surface Modification of LiCoO2 with Li3xLa2/3−xTiO3 for All-Solid-State Lithium Ion Batteries Using Li2S−P2S5 Glass−Ce… | §4.1.4 | — |
-| 119 | Ito 2014 | A Rocking Chair Type All- Solid-State Lithium Ion Battery Adopting Li2O−ZrO2 Coated LiNi0.8Co0.15Al0.05O2 and a Sulfid… | §4.1.4 | — |
+| 119 | Ito 2014 | A Rocking Chair Type All- Solid-State Lithium Ion Battery Adopting Li2O−ZrO2 Coated LiNi0.8Co0.15Al0.05O2 and a Sulfid… | §4.1.4 | ✅ `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell` |
 | 120 | Sakuda 2008 | Improvement of High-Rate Performance of All- Solid-State Lithium Secondary Batteries Using LiCoO2 Coated with Li2O−SiO… | §4.1.4 | — |
 | 121 | Okada 2014 | Preparation and Electrochemical Properties of LiAlO2-Coated Li(Ni1/3Mn1/3Co1/3)O2 for All-Solid- State Batteries. Soli… | §4.1.4 | — |
 | 122 | Visbal 2016 | The Effect of Diamond-Like Carbon Coating on LiNi0.8Co0.15A- l0.05O2 Particles for All Solid-State Lithium-Ion Batteri… | §4.1.4 | — |
@@ -593,7 +593,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 124 | Yubuchi 2016 | 5V Class LiNi0.5Mn1.5O4 Positive Electrode Coated with Li3PO4 Thin Film for All-Solid-State Batteries Using Sulfide So… | §4.1.4 | — |
 | 125 | Li 2019 | Water-Mediated Synthesis of a Superionic Halide Solid Electrolyte. Angew. Chem., Int. Ed. | §4.1.4 | — |
 | 126 | Li 2019 | Air-Stable Li3InCl6 Electrolyte with High Voltage Compatibility for All-Solid-State Batteries. Energy Environ. Sci. | §4.1.4 | — |
-| 127 | Zhang 2018 | Degradation Mechanisms at the Li10GeP2S12/LiCoO2 Cathode Interface in an All- Solid-State Lithium-Ion Battery. ACS App… | §4.1.5 | — |
+| 127 | Zhang 2018 | Degradation Mechanisms at the Li10GeP2S12/LiCoO2 Cathode Interface in an All- Solid-State Lithium-Ion Battery. ACS App… | §4.1.5 | ✅ `zhang2018_lgps_lco_cathode_interface_degradation_lnto_coating_xps_stem` |
 | 128 | Wang 2019 | Manipulating Interfacial Nanostructure to Achieve High-Performance All-Solid-State Lithium- Ion Batteries. Small Methods | §4.1.5 | — |
 | 129 | Reimers 1992 | Electrochemical and in Situ X-Ray Diffraction Studies of Lithium Intercalation in LixCoO2. J. Electrochem. Soc. | §4.2 | — |
 | 130 | Cho 2001 | LiCoO2 Cathode Material That Does Not Show a Phase Transition from Hexagonal to Monoclinic Phase. J. Electrochem. Soc. | §4.2 | — |
@@ -804,7 +804,7 @@ AIMD · DFT 가 산화물 양극–황화물 SE 계면의 Li 결핍층을 예측
 | 335 | Rettenwander 2018 | Interface Instability of Fe-Stabilized Li7La3Zr2O12 Versus Li Metal. J. Phys. Chem. C | §6 | — |
 | 336 | Sang 2017 | Evolution at the Solid Electrolyte/Gold Electrode Interface During Lithium Deposition and Stripping. Chem. Mater. | §6 | — |
 | 337 | Otoyama 2016 | Raman Imaging for LiCoO2 Composite Positive Electrodes in All-Solid-State Lithium Batteries Using Li2S−P2S5 Solid Elec… | §6 | — |
-| 338 | Zhang 2017 | Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All-Solid-State… | §6 | — |
+| 338 | Zhang 2017 | Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All-Solid-State… | §6 | ✅ `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` |
 | 339 | Wang 2012 | In Polymers for Energy Storage and Delivery: Polyelectrolytes for Batteries and Fuel Cells; American Chemical Society | §6 | — |
 | 340 | Wang 2017 | In Situ Neutron Depth Profiling of Lithium Metal−Garnet Interfaces for Solid State Batteries. J. Am. Chem. Soc. | §6 | — |
 | 341 | Han 2019 | High Electronic Conductivity as the Origin of Lithium Dendrite Formation within Solid Electrolytes. Nature Energy | §6 | — |

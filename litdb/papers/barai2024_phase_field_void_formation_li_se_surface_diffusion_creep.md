@@ -435,7 +435,7 @@ Li 를 벗기는 동안 계면의 공극 하나가 커지는 것을 보존형 �
 | Krauskopf, T.; Hartmann, H.; Zeier, W. G.; et al. Toward a fundamental understanding of the lithium metal anode in solid-state batteries—an electrochemo-mechanical study on the garnet-type solid electrolyte Li6.25Al0.25La3Zr2O12. ACS Appl. Mater. Interfaces 2019, 11 (15), 14463−14477. | 공극 폭 평균 10 µm 와 셀 만들기의 출처 | 없음 |
 | Jäckle, M.; Helmbrecht, K.; Smits, M.; et al. Self-diffusion barriers: possible descriptors for dendrite growth in batteries? Energy Environ. Sci. 2018, 11 (12), 3400−3407. | D_s 의 출처 셋 가운데 하나 · 2000 배의 근거를 찾을 자리 | 없음 |
 | Yang, M.; Mo, Y. Interfacial Defect of Lithium Metal in Solid-State Batteries. Angew. Chem. 2021, 133 (39), 21664−21671. | 산화물이 있으면 표면 확산이 벌크보다 느려질 수 있다는 유보의 출처 | 없음 |
-| Yan 외 2022 · Zhang, X. 외 2020 · Shishvan 외 2021 · 2023 · Roy 외 2021 · LePage 외 2019 | 크리프와 공극 · Li 항복 | 없음 (받을 목록에 이미 있음) |
+| Yan 외 2022 · Zhang, X. 외 2020 · Shishvan 외 2021 · 2023 · Roy 외 2021 · LePage 외 2019 | 크리프와 공극 · Li 항복 | Yan 외 2022 는 카드 있음 `yan2022_creep_stress_void_formation_li_se_stripping_flux_competition` · 나머지 없음 (받을 목록에 이미 있음) |
 | Kasemchainan 외 2019 · Wang, Choudhury, Sakamoto 2019 · Yang, Liu, Nolan 외 2021 · Agier 외 2022 | 실측과 앞선 계산 | 있음 |
 
 ## [미확인] 목록

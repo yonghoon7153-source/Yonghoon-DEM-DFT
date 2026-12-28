@@ -345,7 +345,7 @@
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [29] | B. Harthong, J.-F. Jérier, V. Richefeu, B. Chareyre, P. Dorémus, D. Imbault and F.-V. Donzé, Int. J. Mech. Sci., 2012, 61, 32–43. | ★ MPFEM 탄소성 입자에서 접촉 독립이 φ ≈ 0.7 근처에서 깨짐 (p.14) — 질문 e · k · 정본 `harthong2009_…` 와 다른 논문 · 카드 없음 |
+| [29] | B. Harthong, J.-F. Jérier, V. Richefeu, B. Chareyre, P. Dorémus, D. Imbault and F.-V. Donzé, Int. J. Mech. Sci., 2012, 61, 32–43. | ★ MPFEM 탄소성 입자에서 접촉 독립이 φ ≈ 0.7 근처에서 깨짐 (p.14) — 질문 e · k · 정본 `harthong2009_…` 와 다른 논문 · 카드 있음 `harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem` |
 | [19] | Q. Ku, J. Zhao, G. Mollon and S. Zhao, Powder Technol., 2023, 421, 118455. | ★ 응집 소성 입자의 MPFEM 압밀 (p.2 · p.14 — 이 논문이 다루지 않은 소성 · 응집) — 질문 l · 카드 없음 |
 | [64] | J. T. Clemmer, K. N. Long and J. A. Brown, Mech. Mater., 2023, 184, 104693. | ★ BPM 결합의 기준 상태 · 변형률 이력 (소성) · 비affine 운동과 비선형 탄성 (p.6 · p.8) — "결합입자 소성" 의 원전 · 카드 없음 |
 | [16] | T. L. Vu, S. Nezamabadi and S. Mora, J. Mech. Phys. Solids, 2021, 146, 104201. | 2D MPM 변형 입자 압밀 · E_eff 척도가 ν 차를 설명 (p.11) — 질문 f · g · 카드 없음 (`vu2019_…` 는 PRE 2019 실험) |

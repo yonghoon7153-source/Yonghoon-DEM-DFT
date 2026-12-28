@@ -343,7 +343,7 @@
 | ★★★ | 180 | Hao W. et al., *Angew* 2025, 64, e202500245 — "Origin of Li Dendrite Formation in Sulfide Electrolyte" (**ionization level**) | 우리 SEI-gap 지표의 형제 서술자 — 정식 벤치마크 대상 |
 | ★★ | 103 | Cao C. et al., *Cell Rep. Phys. Sci.* 2024, 5, 101909 — 황화물 산화열화 원자 기전 | 우리 축 B 메커니즘 심화(자리-분해 관점 비교) |
 | ★★ | 137 | Naillou P. et al., *ESM* 2025, 75, 104050 — LPSCl–NMC 반응성 직접 관찰(2.5–4.1 V) | 우리 onset·[Zuo]와 삼각측량할 최신 operando |
-| ★★ | 134 | Tan D.H.S. et al., *ACS Energy Lett.* 2019, 4, 2418 — LPSCl 가역 redox 규명 | B① kinetic 확장(indirect (de)lithiation)의 LPSCl 원전 |
+| ★★ | 134 | Tan D.H.S. et al., *ACS Energy Lett.* 2019, 4, 2418 — LPSCl 가역 redox 규명 | B① kinetic 확장(indirect (de)lithiation)의 LPSCl 원전 · 카드 있음 `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite` |
 | ★★ | 132 | Rui X. et al., *EES* 2023, 16, 3552 — 황화물 ASSB 열폭주 2경로(GSR/SSR) | 열 축 어휘·Fig 8a |
 | ★★ | 68 | Li S. et al., *Angew* 2023, 62, e202314155 — 고엔트로피 argyrodite(ΔS_conf↔σ) | 우리 disorder-ensemble·Cl-rich 무질서 서사와 직접 접점 |
 | ★ | 83 | Peng L. et al., *Chin. Chem. Lett.* 2025 — **Li₅.₅PS₄.₅Cl₁.₅ O-doping**(공기+Li 호환) | modelc 사촌 조성의 O-doping 실험 — 우리 LPSOCl과 정면 비교 |

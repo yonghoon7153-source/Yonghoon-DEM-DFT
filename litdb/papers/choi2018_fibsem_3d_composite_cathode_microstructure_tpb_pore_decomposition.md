@@ -340,7 +340,7 @@ V_i (상 부피) → 부피분율 · Max(V_i)/ΣV_i (연결도) · L/H = Σd(i)/
 | (22) | Liu, Z.; Chen-Wiegart, Y.-c. K.; Wang, J.; Barnett, S. A.; Faber, K. T. Three-Phase 3D Reconstruction of a LiCoO2 Cathode via FIB-SEM Tomography. Microsc. Microanal. 2016, 22, 140−148. | 3 상 FIB-SEM 분할 방법 · 오차 근거 — 카드 없음 |
 | (28) | Ender, M.; Joos, J.; Carraro, T.; Ivers-Tiffée, E. Three-Dimensional Reconstruction of a Composite Cathode for Lithium-Ion Cells. Electrochem. Commun. 2011, 13, 166−168. | 정본 카드 있음 (`ender2011_3d_reconstruction_composite_cathode`) — τ 정의 (σ_eff = (x/τ)σ · τ vs τ² 경고) 대조 |
 | (23) | Wilson, J. R.; Kobsiriphat, W.; Mendoza, R.; Chen, H.-Y.; Hiller, J. M.; Miller, D. J.; Thornton, K.; Voorhees, P. W.; Adler, S. B.; Barnett, S. A. Three-Dimensional Reconstruction of a Solid-Oxide Fuel-Cell Anode. Nat. Mater. 2006, 5, 541−544. | FIB-SEM 3D 재구성 · (SOFC) TPB 정량의 원형 — 'TPB' 이름의 출처 쪽 · 카드 없음 |
-| (18) · (14) | Zhang, W.; … Janek, J. ACS Appl. Mater. Interfaces 2017, 9, 17835−17845 · Sakuda, A.; … J. Electrochem. Soc. 2017, 164, A2474−A2478 | 복합 양극 미세구조 · 습식 시트 — 정본 카드 `lee2024_shear_force_dry_process_cathode_coverage` 등이 인용만 |
+| (18) · (14) | Zhang, W.; … Janek, J. ACS Appl. Mater. Interfaces 2017, 9, 17835−17845 · Sakuda, A.; … J. Electrochem. Soc. 2017, 164, A2474−A2478 | 복합 양극 미세구조 · 습식 시트 — 정본 카드 `lee2024_shear_force_dry_process_cathode_coverage` 등이 인용만 · 이제 둘 다 카드 있음: (18) `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` · (14) `sakuda2017_assb_electrode_sheets_slurry_coating_sulfide` |
 
 ## 13. [미확인] 목록 (본문 8 쪽 전수 + SI 미입수)
 1. SI 그림 S1–S5 전부 (분할 · 부피 · 연결도 · tortuosity · 기공 분석 절차).

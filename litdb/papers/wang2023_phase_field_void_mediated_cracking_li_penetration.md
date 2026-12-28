@@ -525,8 +525,8 @@
 
 | 원문 번호 | 서지 | 왜 | 카드 |
 |---|---|---|---|
-| [7] | Z. Ning, D. S. Jolly, G. Li, R. De Meyere, S. D. Pu, Y. Chen, J. Kasemchainan, J. Ihli, C. Gong, B. Liu, D. L. R. Melvin, A. Bonnin, O. Magdysyuk, P. Adamson, G. O. Hartley, C. W. Monroe, T. J. Marrow, P. G. Bruce, *Nat. Mater.* 2021, 20, 1121. | 이 모형이 겨눈 관찰의 원전 | 없음 (받을 목록 49번) |
-| [21] | Y. Zhao, R. Wang, E. Martínez-Pañeda, *J. Mech. Phys. Solids* 2022, 167, 104999. | 박리 보이드 상장의 앞선 판 | 없음 (받을 목록 48번) |
+| [7] | Z. Ning, D. S. Jolly, G. Li, R. De Meyere, S. D. Pu, Y. Chen, J. Kasemchainan, J. Ihli, C. Gong, B. Liu, D. L. R. Melvin, A. Bonnin, O. Magdysyuk, P. Adamson, G. O. Hartley, C. W. Monroe, T. J. Marrow, P. G. Bruce, *Nat. Mater.* 2021, 20, 1121. | 이 모형이 겨눈 관찰의 원전 | 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
+| [21] | Y. Zhao, R. Wang, E. Martínez-Pañeda, *J. Mech. Phys. Solids* 2022, 167, 104999. | 박리 보이드 상장의 앞선 판 | 카드 있음 `zhao2022_phase_field_void_evolution_li_llzo_creep_stack_pressure` |
 | [20] | C. Yuan, X. Gao, Y. Jia, W. Zhang, Q. Wu, J. Xu, *Nano Energy* 2021, 86, 106057. | 적층 압력과 입계를 넣은 균열 상장 — 이 논문에 없는 두 가지 | 없음 |
 | [18] | C. Yuan, W. Lu, J. Xu, *Adv. Energy Mater.* 2021, 11, 2101807. | Faraday 응력으로 푼 반대쪽 모형 | 없음 |
 | [46] | T. H. Wan, F. Ciucci, *Electrochim. Acta* 2020, 331, 135355. | SSE 화학 변형 가정의 선례 (LiPON) | 없음 |

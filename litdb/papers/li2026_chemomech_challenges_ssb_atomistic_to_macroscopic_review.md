@@ -489,8 +489,8 @@ DFT 자리: §3.1.1 ΔG_rxn<0 요약만 (값 · 방법 0)
 | 9 | Q. Li et al., *Nat. Energy* 2025, 10, 1064 — stack pressure 의 중요성 | 적층압 창 값 |
 | 22 | Z. Wu et al., *eScience* 2024, 4, 100247 — 제조압 · 적층압 | 제조압 ↔ 적층압 구분 · 과도한 압력 (p.10) 의 출처 |
 | 13 | Randau 2020 | 다른 카드 (puls2024) 에 인용만 |
-| 18 | Ning 2021 *Nat. Mater.* | Fig. 9(d) · pei2026 · sandoval2025 카드에 인용만 |
-| 21 · 168 | Lewis 2019 · 2021 (operando XCT 공극) | 열점 · 최적 창 인용 |
+| 18 | Ning 2021 *Nat. Mater.* | Fig. 9(d) · pei2026 · sandoval2025 카드에 인용 · 이제 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
+| 21 · 168 | Lewis 2019 · 2021 (operando XCT 공극) | 열점 · 최적 창 인용 · 168 은 이제 카드 있음 `lewis2021_operando_xct_void_interphase_li_lsps_contact_loss` |
 | 81 | Zhang 2025 *Adv. Mater.* (저압) | 압력 의존 줄이기 |
 | 86 | Chen 2024 *AEM* (압력 제어) | 평균 압력 유지 ≠ 국부 균일 (p.11) · benhadjali2026 카드에 인용만 |
 | 113 · 157 | Wang 2021 *Joule* · Janek 2023 | 압력 이력 (p.34) |

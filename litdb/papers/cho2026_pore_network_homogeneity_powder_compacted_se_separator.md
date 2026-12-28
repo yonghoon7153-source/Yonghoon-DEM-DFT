@@ -380,12 +380,12 @@
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄 · 정본 카드 없음 확인 = papers/ 목록 + 제목 · 저자 grep, 2026-11-23)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [38] | Diallo, M. S. et al. Effect of solid-electrolyte pellet density on failure of solid-state batteries. Nat. Commun. 15, 858 (2024). | ★ 펠릿 밀도 ↔ 전지 파괴 (제목) — 이 원고 p.5 가 '넓은 PSD = 치밀 · 저항 낮춤' (refs 34 · 37 · 38) 과 '뭉친 공극 · 고르지 않은 하중 길' (refs 34 · 38) 의 근거로 인용 · 정본은 faka2026 · miss2026 이 이름만 언급 · 카드 없음 |
+| [38] | Diallo, M. S. et al. Effect of solid-electrolyte pellet density on failure of solid-state batteries. Nat. Commun. 15, 858 (2024). | ★ 펠릿 밀도 ↔ 전지 파괴 (제목) — 이 원고 p.5 가 '넓은 PSD = 치밀 · 저항 낮춤' (refs 34 · 37 · 38) 과 '뭉친 공극 · 고르지 않은 하중 길' (refs 34 · 38) 의 근거로 인용 · 정본은 faka2026 · miss2026 이 이름만 언급 · 카드 있음 `diallo2024_lps_pellet_density_li_filament_percolating_pores` |
 | [35] | Li, J. et al. Processing-structure-property relationships in practical thin solid-electrolyte separators for all-solid-state batteries. J. Phys. Energy 6, 025023 (2024). | ★ 얇은 SE 분리막의 공정–구조–물성 — 같은 축 · 카드 없음 |
 | [11] | Han, S. Y. et al. Stress evolution during cycling of alloy-anode solid-state batteries. Joule 5, 2450–2465 (2021). | 합금 음극 적층압 변화 (이 원고의 하중 원천) · 카드 없음 |
-| [28] | Sammis, C. G. & Ashby, M. F. The failure of brittle porous solids under compressive stress states. Acta Metall. 34, 511–526 (1986). | 다공 취성체의 압축 파괴 — 공극 ↔ 균열 기전의 고전 · 카드 없음 |
+| [28] | Sammis, C. G. & Ashby, M. F. The failure of brittle porous solids under compressive stress states. Acta Metall. 34, 511–526 (1986). | 다공 취성체의 압축 파괴 — 공극 ↔ 균열 기전의 고전 · 카드 있음 `sammis1986_brittle_porous_solids_compression_crack_growth_from_pores` |
 | [37] | Park, C. et al. Electrochemical Properties of Composite Cathode Using Bimodal Sized Electrolyte for All-Solid-State Batteries. J. Electrochem. Soc. 166, A5318–A5322 (2019). | 두 봉우리 SE 입도 (BD 와 같은 꼴) — 정본 cronau2022 · kawaguchi2023 · park2020 이 인용만 · 카드 없음 |
-| [26] | Dixit, M. et al. Differences in the Interfacial Mechanical Properties of Thiophosphate and Argyrodite Solid Electrolytes and Their Composites. ACS Appl. Mater. Interfaces 14, 44292–44302 (2022). | 계면 역학 물성 (점착 · 박리) — 정본 kang2026 이 인용만 · 카드 없음 |
+| [26] | Dixit, M. et al. Differences in the Interfacial Mechanical Properties of Thiophosphate and Argyrodite Solid Electrolytes and Their Composites. ACS Appl. Mater. Interfaces 14, 44292–44302 (2022). | 계면 역학 물성 (점착 · 박리) — 정본 kang2026 이 인용만 · 카드 있음 `dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces` |
 | [27] · [31] | Inglis 1913 (Trans. Inst. Nav. Archit. 55, 219–230) · Davis, Healy, Bubeck, Walker 2017 (J. Struct. Geol. 102, 193–207) | 구멍 둘레 응력 집중의 해석 · 3D 공극 응력 — 단위 시험 원전 · 카드 없음 |
 | [SI 2] · [SI 3] | Park, C. et al. Nat. Commun. 16, 8838 (2025) · Lee, D. et al. Joule 9, 102046 (2025) | 같은 그룹의 FIB-SEM 절차 · 전기화학–역학 모형 (표 S2 값) · 카드 없음 |
 

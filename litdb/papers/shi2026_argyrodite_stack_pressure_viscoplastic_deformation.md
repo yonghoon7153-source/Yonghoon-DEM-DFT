@@ -13,7 +13,7 @@
 > 기여: 개념·실험 설계 Shi · Sheldon / 전기화학 Shi / 역학 실험 López-Pernía / 현미경 Wang · Watt / 모델링 Liu · Gan. SI3 의 `script_for_pore.m` 머리말 "develop by Chenjie" = Chenjie Gan.
 > ※ 이 편의 저자 목록에는 PI 배지 대상 (사카모토 박사) 이 없다 — 그 이름은 참고문헌 15 · 19 · 44 의 공저자로만 나온다.
 >
-> **계보 (같은 Sheldon–Guduru 그룹)**: Athanasiou 2022 *Cell Rep. Phys. Sci.* (황화물 **유리** 점소성 · 압입 FEM 역해석의 원전 · ref 20 · litdb 없음) → `[Song25Mech]` `song2025_porous_argyrodite_modulus_fracture_toughness` (**같은 펠릿 공정** 1 µm · 360 MPa · 60 °C 2 h · 기공 13 ± 2 % · mm 스케일 E 4.7 GPa · K_Ic 0.17 MPa·m^½ · ref 38) → **본 논문** (그 펠릿의 점소성 + Li\|LPSCl 계면 공극 닫힘 + 스택압 · 유지 운전 프로토콜).
+> **계보 (같은 Sheldon–Guduru 그룹)**: Athanasiou 2022 *Cell Rep. Phys. Sci.* (황화물 **유리** 점소성 · 압입 FEM 역해석의 원전 · ref 20 · 카드 있음 `athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation`) → `[Song25Mech]` `song2025_porous_argyrodite_modulus_fracture_toughness` (**같은 펠릿 공정** 1 µm · 360 MPa · 60 °C 2 h · 기공 13 ± 2 % · mm 스케일 E 4.7 GPa · K_Ic 0.17 MPa·m^½ · ref 38) → **본 논문** (그 펠릿의 점소성 + Li\|LPSCl 계면 공극 닫힘 + 스택압 · 유지 운전 프로토콜).
 
 ---
 

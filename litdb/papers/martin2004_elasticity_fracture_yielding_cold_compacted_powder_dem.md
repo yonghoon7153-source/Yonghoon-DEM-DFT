@@ -531,7 +531,7 @@ E0 · Σ0 · R · w 의 값과 무리마다의 조합 · 강성을 잰 변형 �
 | Heyliger, P.R., McMeeking, R.M., 2001. Cold plastic plastic compaction of powders by a network model. J. Mech. Phys. Solids 49, 2031–2054. | 마찰 없는 DEM 항복면 (Fig. 10 의 ×) | 카드 없음 · 받을 후보 목록에 있음 |
 | Fleck, N.A., 1995. On the cold compaction of powders. J. Mech. Phys. Solids 43, 1409–1431. | 하중 길에 따른 항복면 · 새 접촉의 셈 | 카드 없음 |
 
-이미 카드가 있는 것: Arzt 1982 · Martin 2003 · Martin & Bouvard 2003 · Storåkers, Biwa & Larsson 1997. wishlist 나 받을 목록에 있는 것: Storåkers, Fleck & McMeeking 1999 (40 번) · Martin, Bouvard & Shima 2003 · Sweeney & Martin 2003 · Pavier & Dorémus 1997.
+이미 카드가 있는 것: Arzt 1982 · Martin 2003 · Martin & Bouvard 2003 · Storåkers, Biwa & Larsson 1997. 새로 카드가 생긴 것: Storåkers, Fleck & McMeeking 1999 (`storakers1999_viscoplastic_compaction_composite_powders_constraint_factor`). wishlist 에 있는 것: Martin, Bouvard & Shima 2003 · Sweeney & Martin 2003 · Pavier & Dorémus 1997.
 
 ---
 

@@ -6700,7 +6700,7 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 - *"SIB 흑연 음극 ~2.84 V vs SHE"* · *"fracture toughness 296 MPa"*(단위 오류).
 - **이 리뷰의 인용번호 일체를 원전 재확인 없이** — §3.2 에서 Ding/Wan/Tian 번호가 한 칸씩 밀림(→ [166]/[167]/[168]) · §3.3 "Li et al. [182]" = Wen · [13] WiSE MD 를 SSE 기계강도·덴드라이트 근거로 · `Fig. 17c` 본문 [223] ↔ 캡션 [222].
 
-**6. 📥 확보 대상** — ① **Katcho 2019** *J. Appl. Crystallogr.* 52, 148(BV+ML) · ② **Bekaert 2023** *JPCC* 127, 8503(`Na₃PS₄`/Na NNP-MD) · ③ Pereznieto 2023 *Mater. Lett.* 349, 134848(분할 규약 · `NaPb₃` 갭 필터) · ④ Kim 2023 *ACS AMI* 15, 41417(NASICON 3 573) · ⑤ Ishikawa 2019 *PCCP* 21, 26399(0.02 vs 0.13 eV) · ⑥ Park 2024 *npj Comput. Mater.* 10, 226 · ⑦ Tang 2018 *Chem. Mater.* 30, 163(`Na₃PS₄` 상평형 원전).
+**6. 📥 확보 대상** — ① **Katcho 2019** *J. Appl. Crystallogr.* 52, 148(BV+ML) · ② **Bekaert 2023** *JPCC* 127, 8503(`Na₃PS₄`/Na NNP-MD) · ③ Pereznieto 2023 *Mater. Lett.* 349, 134848(분할 규약 · `NaPb₃` 갭 필터) · ④ Kim 2023 *ACS AMI* 15, 41417(NASICON 3 573) · ⑤ Ishikawa 2019 *PCCP* 21, 26399(0.02 vs 0.13 eV) · ⑥ Park 2024 *npj Comput. Mater.* 10, 226 · ⑦ Tang 2018 *Chem. Mater.* 30, 163(`Na₃PS₄` 상평형 원전 · 카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches`).
 
 ### J-50. 🔧 **실측 앵커 원전 — [Wang15CE] 흑연 벽개에너지: 0.37(비정합·측정)과 0.39(AB·측정+이론)는 다른 양 · C|C 대조 대응표 · 층간에너지 용어(CE/BE/EE/2γ) 교통정리** (2026-09-28 신설)
 
@@ -6815,7 +6815,7 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 - ④ ref 18 Holekevi Chandrappa/Ong *JACS* 144, 18009 (Li–S 계면 MTP · litdb 미 digest)
 - ⑤ ref 28 Yu/Singh/Yu/Nazar *Nat. Mater.* 24, 1082 (LPSCl1.5 자유 S²⁻ · P₂S₇⁴⁻)
 - ⑥ ref 58 Ohno/Zeier *AFM* 31, 2010620 (SE redox 용량)
-- ⑦ ref 67 Tan/Meng *ACS Energy Lett.* 4, 2418 (LPSCl 산화환원 경로)
+- ⑦ ref 67 Tan/Meng *ACS Energy Lett.* 4, 2418 (LPSCl 산화환원 경로) — 카드 있음 `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite`
 - ⑧ ref 59 Kim/Sun *Nat. Commun.* 14, 6404 (3.78/4.10/5.75 의 기준상태)
 
 ### J-53. 🔧🔴 **방법 원전 — [Sun26BDTT] 액체 전해질 첨가제 "ML 스크리닝": 공개 XLSX 로 다시 재 본 ML 주장 · HOMO ≠ 산화안정 · 자성 산화물 위 상태 미선언 단일 E_ads** (2026-10-03 신설)

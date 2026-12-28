@@ -481,7 +481,7 @@ DEM 은 평판 (주기 상자) 을 누르므로 평균 응력 f(d) 를 내고, �
 | 후보 A′ (입자별 속도장) | 없음 | — |
 | 후보 B (입자별 유한요소 + 접촉) | 없음 — 저자의 '앞으로 할 일' (입자 변형 · 파괴) 이 이 부류의 일 | — |
 | 후보 C (큰 변형 접촉 법칙 DEM) | 없음 — Hertz 를 겹침 부피 17 % 까지 그대로 쓴 **반례** | — |
-| 후보 C′ (항복 캡 탄소성 접촉 DEM) | 없음 — [21] Lundkvist 2024 (탄소성 · 점탄성 DEM) 를 E · ν 의 출처로만 인용 | 그 원문은 정본에 없다 (n 절 후보) |
+| 후보 C′ (항복 캡 탄소성 접촉 DEM) | 없음 — [21] Lundkvist 2024 (탄소성 · 점탄성 DEM) 를 E · ν 의 출처로만 인용 | 그 원문은 카드 있음 `lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation` |
 | 후보 M0 (균질화 압밀 모델) | 약함 — DEM f(d) = AM 골격의 평균 응력–두께 곡선 (4 차식 계수 인쇄 · §7-5) | 실험 압밀 곡선 아님 · 겹침 포함 |
 | U0–U6 (단위 시험) | 없음.  가까운 것 하나 — [38] 의 낱알 나노압입 (5.5 µm · 6 mN) 은 **AM 낱알 강도 시험** 이라 U1 (입자 하나 압축 · 해상도) 을 AM 파괴 쪽으로 넓힐 때의 표적 꼴 | 그 원문 미확인 |
 | **R1** (AM 이 움직이고 하중을 나눠 짐) | AM 이 움직인다는 누른 채 CT 증거 — 이웃 거리 −15.61 % (판 쪽) · −10.35 % (박 쪽) · 배위수 4.2 → 5.1 [판독] · DVC 변형 지도 | SE 가 없어 '나눠 지는 몫' 은 없다 (AM 이 전부 진다) |
@@ -530,7 +530,7 @@ DEM 은 평판 (주기 상자) 을 누르므로 평균 응력 f(d) 를 내고, �
 
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 - **[38]** S. Maeng, Y. Chung, S. Min, Y. Shin, Enhanced mechanical strength and electrochemical performance of core–shell structured high–nickel cathode material, J. Power Sources 448 (2020) 227395, https://doi.org/10.1016/j.jpowsour.2019.227395. — ★ 문턱 (5.5 µm · 6 mN) 의 유일한 근거.  재료 (코어-쉘인지 맨 입자인지) · 압자 기하 · '파괴' 판정 · 입경 의존을 확인해야 200 MPa 의 뜻이 정해진다.  정본 카드 없음.
-- **[21] = SI Ref. 1** A. Lundkvist, P.-L. Larsson, A.H.S. Iyer, E. Olsson, Discrete element modelling of the elastic-plastic and viscoelastic properties of a lithium-ion battery electrode layer, Powder Technol. 443 (2024) 119873, https://doi.org/10.1016/j.powtec.2024.119873. — E 47 GPa · ν 0.25 의 출처 (he2026 의 같은 값도 여기일 가능성) · 탄소성 · 점탄성 접촉 DEM (후보 C′) 이기도 하다.  정본 카드 없음.
+- **[21] = SI Ref. 1** A. Lundkvist, P.-L. Larsson, A.H.S. Iyer, E. Olsson, Discrete element modelling of the elastic-plastic and viscoelastic properties of a lithium-ion battery electrode layer, Powder Technol. 443 (2024) 119873, https://doi.org/10.1016/j.powtec.2024.119873. — E 47 GPa · ν 0.25 의 출처 (he2026 의 같은 값도 여기일 가능성) · 탄소성 · 점탄성 접촉 DEM (후보 C′) 이기도 하다.  카드 있음 `lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation`.
 - **[10]** Y. Song, K. Gao, C. He, Y. Wu, S. Yang, N. Li, L. Yang, Y. Mao, W.-L. Song, H. Chen, Exploring particle-current collector contact damage in Li-ion battery using DEM-FEM scheme, Appl. Energy 351 (2023) 121904, https://doi.org/10.1016/j.apenergy.2023.121904. — 같은 그룹의 **DEM → FEM 넘김** 선례 (정독 질문 h).  정본 카드 없음.
 - **[36]** J. de Bono, G. McDowell, Particle breakage criteria in discrete-element modelling, Geotechnique 66 (2016) 1014–1027, https://doi.org/10.1680/jgeot.15.P.280. — 저자가 *"various and controversial"* 의 근거로 든 DEM 파괴 판정 비교 (최대 접촉력 · 평균 응력 · 구속 효과).  정본 카드 없음.
 - **[37]** S. Lobo-Guerrero, L.E. Vallejo, Crushing a weak granular material: experimental numerical analyses, Géotechnique 55 (2005) 245–249, https://doi.org/10.1680/geot.2005.55.3.245. — σm = f_max/d² 정의의 인용처.  정본 카드 없음.

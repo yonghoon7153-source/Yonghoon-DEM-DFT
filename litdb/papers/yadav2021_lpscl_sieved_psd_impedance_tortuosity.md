@@ -315,7 +315,7 @@ Ampcera Li₆PS₅Cl (0.5–150 µm) 를 체로 **<20 µm · 20–50 µm · 50�
 | 번호 | 서지 (원문 목록) | 정본 카드 · 왜 |
 |---|---|---|
 | 1 | Sakuda, A., Hayashi, A. & Tatsumisago, M. Sulfide solid electrolyte with favorable mechanical property for all-solid-state lithium battery. Sci. Rep. 3, 2–6 (2013). | `sakuda2013_sulfide_mechanical_property` |
-| 2 | Lewis, J. A. et al. Linking void and interphase evolution to electrochemistry in solid-state batteries using operando X-ray tomography. Nat. Mater. c, (2021). | 카드 없음 (권호 인쇄 깨짐 "c") |
+| 2 | Lewis, J. A. et al. Linking void and interphase evolution to electrochemistry in solid-state batteries using operando X-ray tomography. Nat. Mater. c, (2021). | 카드 있음 `lewis2021_operando_xct_void_interphase_li_lsps_contact_loss` (권호 인쇄 깨짐 "c") |
 | 3 | Simon, F. J., Hanauer, M., Henss, A., Richter, F. H. & Janek, J. Properties of the Interphase Formed between Argyrodite-Type Li6PS5Cl and Polymer-Based PEO10:LiTFSI. ACS Appl. Mater. Interfaces 11, 42186–42196 (2019). | 카드 없음 |
 | 4 | Luo, S. et al. A high energy and power all-solid-state lithium battery enabled by modified sulfide electrolyte film. J. Power Sources 485, 229325 (2021). | 카드 없음 (`luo2022_…` · `luo2026_…` 은 다른 논문) |
 | 5 | Kodama, M. et al. High-pressure in situ X-ray computed tomography and numerical simulation of sulfide solid electrolyte. J. Power Sources 462, 228160 (2020). | 카드 없음 — 입도 · 치밀화 (faka2026 ref 12 와 같은 논문) |

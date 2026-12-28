@@ -230,7 +230,7 @@
 
 - 우리 덱의 Bo_code 는 떼는 힘 기준 (Bo_po) 의 **6.75 배**다 (`johnson1971_…` §7-1). 이 논문의 축에 놓기 전에 6.75 로 나눈다.
 - **규약이 섞이면 얼마나 틀리나** [카드 산술]: `capece2015_…` 표 1 의 APAP (8.8 µm) 는 200 nm 규약 (돌기 셋 · 앞 계수 1/12) 으로 본드 수 4.8 × 10³, 잰 FFC 1.40 이다. 이 본드 수를 이 논문의 점선에 넣으면 5.2 로 3.7 배 크다. 앞 계수를 그대로 1/12 로 두고 매끈한 구로 셈하면 7.1 × 10⁴ · 점선 2.2 다. 곧 3.7 배 가운데 거칢 가정의 몫이 2.4 배, 남는 몫이 1.6 배다. Fig. 15 가 1/24 라면 (§4-3) 매끈한 구는 3.5 × 10⁴ · 점선 2.7 로 남는 몫이 1.9 배다. 남는 몫은 가루 · 예압 (그쪽 1 kPa · 이쪽 미기재) 의 차이나 흩어짐이다. 곡선은 자기 규약과 함께만 쓰고, 규약을 맞춰도 한 가루의 값은 이만큼 빗나갈 수 있다.
-- Castellanos 2005 는 카드가 없다 (이 논문의 [87] · 받을 논문 65번).
+- Castellanos 2005 는 카드 있음 `castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review` (이 논문의 [87]).
 
 ### 7-2. 우리 SE 의 자리 [카드 산술 · 지름 1 µm · 밀도 2.00 g/cm³ · 표면 에너지 30–50 mJ/m² 는 가정]
 | 규약 | 본드 수 | 이 점선이 주는 FFC |
@@ -386,8 +386,8 @@
 | [31] Y. Chen, et al., Pull-off force of coated fine powders under small consolidation, Phys. Rev. E 79 (4) (2009) 041305. | 눌린 접촉의 떼는 힘 — 우리 쪽 빈칸 (압밀 뒤 점착) 에 가장 가까움 | 없음 |
 | [58] J. Tomas, Product design of cohesive powders – mechanical properties, compression and flow behavior, Chem. Eng. Technol. 27 (6) (2004) 605–618. | 납작해진 접촉의 이력 의존 점착 | 없음 |
 | [93] V. Garg, T. Deng, M.S.A. Bradley, Effects of relative humidity and temperature on particle adhesion measurements using mechanical surface energy tester and prediction of powder flow, Powder Technol. 478 (2026) 122502. | 습도 30–70 % 의 출처 | 없음 |
-| [24] Y. Chen, et al., Fluidization of coated group C powders, AICHE J. 54 (1) (2008) 104–121. | Chen 식의 원전 — 앞 계수를 가를 곳 | 없음 (wishlist 에 이미 있음) |
-| [87] A. Castellanos, … Adv. Phys. 54 (4) (2005) 263–376. | 본드 수와 가루 거동 | 없음 (받을 논문 65번) |
+| [24] Y. Chen, et al., Fluidization of coated group C powders, AICHE J. 54 (1) (2008) 104–121. | Chen 식의 원전 — 앞 계수를 가를 곳 | 카드 있음 `chen2008_fluidization_dry_coated_group_c_powders_adhesion_sac_model` |
+| [87] A. Castellanos, … Adv. Phys. 54 (4) (2005) 263–376. | 본드 수와 가루 거동 | 카드 있음 `castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review` |
 
 ## 17. [미확인] 목록
 1. FFC 의 예압 · 전단 시험기 · 습도 · 되풀이 수.

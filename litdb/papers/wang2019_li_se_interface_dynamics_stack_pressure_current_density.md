@@ -35,7 +35,7 @@
 2. **연속체 · DEM 모형 입력** — 임계 적층압 σ_crit(j) 실측표, Li 크리프 매개변수 (`Table S1` — 2 차 인용), 그리고 그 둘을 잇는 1 차 균형식이 실측을 *못* 맞춘다는 사실 (§3f · §5.11 · §10).
 3. **LLZO 한정** — 아래 상자.
 
-> ⚠⚠ **이 논문의 모든 값은 Li | LLZO (가넷 · 대부분 Ta-LLZO) 계다.** LLZO 는 Li 금속과 화학적으로 안정하다는 것이 논문의 출발 전제이고 (p.2166 — 황화물 · 페로브스카이트와 달리 계면 반응 가능성을 없앤다), 그래서 공극 효과를 화학과 떼어 볼 수 있었다. 우리 LPSCl 은 Li 와 반응해 Li₂S · Li₃P · LiCl 층을 만든다 (`comparison_vs_ours.md` §E · SEI 트랙) — **값을 LPSCl 로 옮기지 않는다.** LPSCl 쪽 대응 실측은 Kasemchainan 2019 (*Nat. Mater.* 18, 1105 — litdb 카드 없음 · 리뷰 카드 넷이 인용) 이다.
+> ⚠⚠ **이 논문의 모든 값은 Li | LLZO (가넷 · 대부분 Ta-LLZO) 계다.** LLZO 는 Li 금속과 화학적으로 안정하다는 것이 논문의 출발 전제이고 (p.2166 — 황화물 · 페로브스카이트와 달리 계면 반응 가능성을 없앤다), 그래서 공극 효과를 화학과 떼어 볼 수 있었다. 우리 LPSCl 은 Li 와 반응해 Li₂S · Li₃P · LiCl 층을 만든다 (`comparison_vs_ours.md` §E · SEI 트랙) — **값을 LPSCl 로 옮기지 않는다.** LPSCl 쪽 대응 실측은 Kasemchainan 2019 (*Nat. Mater.* 18, 1105 — 카드 있음 `kasemchainan2019_critical_stripping_current_dendrite_on_plating` · 리뷰 카드 넷이 인용) 이다.
 
 > ⚠ **'임계 적층압 (critical stack pressure)' 은 논문이 *"Loosely defining"* 이라고 스스로 쓴 정성 판정이다** — 단 간격 0.4 MPa · 단마다 5 h · 단방향 박리 · 조건마다 셀 하나. 연속체 · DEM 에는 **대조 표적** 으로만 쓴다 (frame[4] — 보정 표적 아님).
 

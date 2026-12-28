@@ -73,7 +73,7 @@
 | 계산 넷 | ① 두 블록의 틈 닫기 (Fig. 2) ② 닿은 두 블록을 20 % 까지 단축 (Fig. 5) ③ 타원 30 개를 75 % 압축 (Fig. 6) ④ 니켈 막대 충격 (Fig. 7).  세 물질 블록 5 % 단축 (Fig. 4B) 은 모식에 가까운 작은 예 |
 | 정답으로 쓴 것 | ① 틈 ÷ 속도 ② 단일 물질 MPM ③ 없음 (방법끼리 비교) ④ 단일 물질 MPM · 그 단일 물질은 Hugoniot 이론과 견줬다는 말 |
 | 실험 | 없음 |
-| 앞선 논문 | ref 10 (XPIC · Hammerquist 2017) · ref 13 (나노압입 MPM · d(x) 맞춤 · Hammerquist 2018) · ref 8 (Nairn 2013) — 이 카드 시점에 셋 다 litdb 에 카드 없음 |
+| 앞선 논문 | ref 10 (XPIC · Hammerquist 2017) · ref 13 (나노압입 MPM · d(x) 맞춤 · Hammerquist 2018) · ref 8 (Nairn 2013) — 이 카드 시점에 셋 다 litdb 에 카드 없음 (ref 8 은 이제 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals`) |
 
 ---
 
@@ -559,7 +559,7 @@
 | 13 | C.C. Hammerquist, J.A. Nairn, Modeling nanoindentation using the material point method, J. Mater. Res. 33 (2018) 1369–1381. | ★ DF 의 d(x) 맞춤식과 얇은 층 문제의 출처 — 이 논문에는 식이 없다 | 카드 없음 |
 | 10 | C.C. Hammerquist, J.A. Nairn, A new method for material point method particle updates that reduces noise and enhances stability, Comput. Methods Appl. Mech. Engrg. 318 (2017) 724–738. | XPIC(m) 의 원전 | 카드 없음 · 새 후보 표 105번 |
 | 8 | J.A. Nairn, Modeling of imperfect interfaces in the material point method using multimaterial methods, Comput. Model. Eng. Sci. 92 (3) (2013) 271–299. | 0.8 칸 고정 보정 · 묶기의 출처 (0.8 이라는 수는 ref 7 = Lemiale 2010 에서 옴 · Nairn 2013 받은 조판본 p.3) | 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
-| 7 | V. Lemiale, A. Hurmane, J.A. Nairn, Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners, Comput. Model. Eng. Sci. 70 (1) (2010) 41–66. | 0.8 의 다른 출처 · 큰 소성 + 모서리 | 카드 없음 · 받을 목록 46번 |
+| 7 | V. Lemiale, A. Hurmane, J.A. Nairn, Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners, Comput. Model. Eng. Sci. 70 (1) (2010) 41–66. | 0.8 이라는 수의 첫 출처 · 큰 소성 + 모서리 | 카드 있음 `lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals` |
 | 19 | J. Ma, D. Wang, M.F. Randolph, A new contact algorithm in the material point method for geotechnical simulations, Int. J. Numer. Anal. Methods Geomech. 38 (11) (2014) 1197–1210. | 노드에서의 거리로 거는 벌칙 접촉 (강체 상대) — A′-0 의 다른 꼴 | 카드 없음 |
 
 이미 카드가 있는 것: 1 (Sulsky 1994) · 3 (Bardenhagen & Kober 2004) · 4 (Bardenhagen 2000) · 5 (Bardenhagen 2001) · 9 (Nairn 2018) · 11 (Steffen 2008) · 12 (Nairn & Guilkey 2015) · 14 (Sadeghirad 2011).

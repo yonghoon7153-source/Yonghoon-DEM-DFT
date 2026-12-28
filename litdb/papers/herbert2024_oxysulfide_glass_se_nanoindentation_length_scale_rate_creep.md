@@ -431,7 +431,7 @@ N-274 카드 §10-3 은 속도 비 r 에 유동 응력이 r^(1/n) 배가 되는 
 
 | 번호 | 서지 | 왜 | 카드 |
 |---|---|---|---|
-| 24 | C.E. Athanasiou, X. Liu, M.Y. Jin, E. Nimon, S. Visco, C. Lee, M. Park, J. Yun, N.P. Padture, H. Gao, Rate-dependent deformation of amorphous sulfide glass electrolytes for solid-state batteries. Cell Rep. Phys. Sci. 3, 4 (2022) | ★ 같은 유리의 점소성 법칙 — 이 논문에 없는 n 과 앞 계수의 후보 | 없음 (받을 목록 32번) |
+| 24 | C.E. Athanasiou, X. Liu, M.Y. Jin, E. Nimon, S. Visco, C. Lee, M. Park, J. Yun, N.P. Padture, H. Gao, Rate-dependent deformation of amorphous sulfide glass electrolytes for solid-state batteries. Cell Rep. Phys. Sci. 3, 4 (2022) | ★ 같은 유리의 점소성 법칙 — 이 논문에 없는 n 과 앞 계수의 후보 | 카드 있음 `athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation` |
 | 27 | A. Kato, M. Nose, M. Yamamoto, A. Sakuda, A. Hayashi, M. Tatsumisago, Mechanical properties of sulfide glasses in all-solid-state batteries. J. Ceram. Soc. Jpn. 126(9), 719 (2018) | 산소를 넣은 유리의 E 22 → 27 GPa | 없음 |
 | 45 | T. Yersak, J.R. Salvador, R.D. Schmidt, M. Cai, Hot pressed, fiber-reinforced (Li2S)70(P2S5)30 solid-state electrolyte separators for Li metal batteries. ACS Appl. Energy Mater. 2(5), 3523 (2019) | 진밀도 1.95 의 원전 후보 · 열간 가압 유리의 기공 | 없음 |
 | 46 | R. Garcia-Mendez, J.G. Smith, J.C. Neuefeind, D.J. Siegel, J. Sakamoto, Correlating macro and atomic structure with elastic properties and ionic transport of glassy Li2S-P2S5 (LPS) solid electrolyte for solid-state Li metal batteries. Adv. Energy Mater. 10(19), 2000335 (2020) | 유리의 구조 ↔ 탄성 · 이온 수송 (제목) · 진밀도 1.95 의 원전 후보 | 없음 |
