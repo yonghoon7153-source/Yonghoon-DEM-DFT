@@ -8,6 +8,7 @@
  */
 
 import { act, render, screen } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useAsync } from '../hooks'
@@ -75,6 +76,19 @@ it('여는 동안 바뀐 것이 없으면 한 번만 읽고, 첫 답을 그대�
   // 남이 바꾸면 그때는 다시 읽는다.
   act(() => send(58))
   expect(load).toHaveBeenCalledTimes(2)
+})
+
+it('개발 모드(`bml dev`)는 화면을 붙였다 떼고 다시 붙인다 — 그래도 답이 뜨고, 뒤의 소식도 듣는다', async () => {
+  const { load, answer } = held()
+  render(<StrictMode><Screen load={load} /></StrictMode>)
+  const asked = load.mock.calls.length
+  await answer(asked - 1, '첫 답')
+  expect(screen.getByText('첫 답')).toBeInTheDocument()
+
+  act(() => send(58))
+  expect(load).toHaveBeenCalledTimes(asked + 1)
+  await answer(asked, '둘째 답')
+  expect(screen.getByText('둘째 답')).toBeInTheDocument()
 })
 
 describe('답을 기다리는 동안 바뀌면', () => {
