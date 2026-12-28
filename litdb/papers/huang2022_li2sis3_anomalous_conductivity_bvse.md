@@ -712,7 +712,7 @@ i3 = (0.972, 0.028, ½) 는 대칭연산 (−y, −x, −z) 로 자기 자신이
 Fig S5 에선 빨강 **□**.
 
 **⚠ E14 — ESI 가 LiNbO₃ 를 "LiNiO₃" 라고 쓴다.** ESI p.4 *"LiNiO3-coated LiCoO2 (LNO-coated LCO)"*.
-본문 Fig 4d 캡션은 **LiNbO₃** 로 맞고, 인용한 ref 8(Ohta, *Adv. Mater.* 2006)도 LiNbO₃ 코팅 논문이다.
+본문 Fig 4d 캡션은 **LiNbO₃** 로 맞고, 인용한 ref 8(Ohta, *Adv. Mater.* 2006)은 Li₄Ti₅O₁₂ 코팅 논문이다 (LiNbO₃ 는 같은 1저자의 *Electrochem. Commun.* 2007 · 12-28 고침).
 **LiNiO₃ 라는 화합물은 없다.**
 
 **⚠ E15 — Fig S1 은 13 조성을 찍어 놓고 XRD 는 9개만 준다.**

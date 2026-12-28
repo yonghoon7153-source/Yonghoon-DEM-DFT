@@ -633,7 +633,7 @@ NMC622 양극 (96:2:2 · 3.0 mAh cm⁻²) 과 흑연 음극 (94:3:1.5:1.5 · 3.3
 | [34] | M. Abubaker, C. H. Sohn, H. M. Ali, *Energy Reports* 11 (2024) 2333–2345 · `10.1016/j.egyr.2024.01.069` | 압연 × **집전체 접촉각** (제목) — 이 논문은 집전체의 접촉각을 따로 적지 않았다 (90° 는 전극–전해액 값) | 없음 |
 | [26] | S. G. Lee, D. H. Jeon, *Journal of Power Sources* 265 (2014) 363–369 · `10.1016/j.jpowsour.2014.04.127` | "면내 흐름" 의 근거로 드는 앞선 계산 (p.8) | 없음 |
 | [7] | A. Davoodabadi, J. Li, H. Zhou, D. L. Wood, T. J. Singler, C. Jin, *Journal of Energy Storage* 26 (2019) 101034 · `10.1016/j.est.2019.101034` | 압연 · 온도에 따른 젖음 **실험** — 접촉각 90° 의 근거 셋 [7, 25, 49] 가운데 하나 (p.17) | 없음 |
-| [56] | F. L. E. Usseglio-Viretta, A. Colclasure, A. N. Mistry, et al., *Journal of The Electrochemical Society* 165 (2018) A3403–A3426 · `10.1149/2.0731814jes` | 영상 tortuosity ↔ EIS 불일치를 바인더까지 넣어 푼 논문 — §3-G 의 답에 가장 가깝다 | 없음 (찾아볼 목록에 있음) |
+| [56] | F. L. E. Usseglio-Viretta, A. Colclasure, A. N. Mistry, et al., *Journal of The Electrochemical Society* 165 (2018) A3403–A3426 · `10.1149/2.0731814jes` | 영상 tortuosity ↔ EIS 불일치를 바인더까지 넣어 푼 논문 — §3-G 의 답에 가장 가깝다 | 카드 있음 `usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte` |
 | [53] | J. Qian, C. G. Wiener, Y. Zhu, B. D. Vogt, *Polymer* 143 (2018) 237–244 · `10.1016/j.polymer.2018.04.021` | 촘촘한 양극에서는 바인더 팽윤이 억제된다는 해석의 근거 (p.13) | 없음 |
 | [51] | M. J. Lacey, F. Jeschull, K. Edström, D. Brandell, *The Journal of Physical Chemistry C* 118 (2014) 25890–25898 · `10.1021/jp508137m` | PVDF 가 기공을 막는다는 앞선 보고 — 양극 R_ion 증가 해석의 근거 (p.12) | 없음 |
 

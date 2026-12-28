@@ -289,7 +289,7 @@ ID19 회전대 위의 나사식 일축 프레스 (Fig S1a) — 측정 셀 = 스�
 ### 7-3. ★ 18 배 연화 해석과 견줄 자리 (frame [2])
 - CLAUDE.md frame [2]: DEM 의 E_eff 1.35 GPa (= 실물 24 GPa 의 1/18) 는 강체 구가 못 하는 **재배열 · 입계 미끄럼 · 미세 파괴** 를 겉보기 탄성률에 '뭉쳐 넣은' 값.  이 논문은 같은 재료 (LPSCl · ≤ 510 MPa · 누른 채) 에서 그 뭉쳐진 기전 가운데 둘을 **직접 본다**: (a) **파쇄** — > 30 µm 2 차 입자 개수 −35 % · < 10 µm ×2.9 (Fig 4) (b) **재배열** — 30 분 유지 중 σ 는 그대로인데 PSD 가 움직인다 (p.5).  (c) 큰 입자 내부는 치밀화되지 않는다 (회색값 · SI Note 2) — 치밀화가 '입자 안' 이 아니라 '입자 사이' 에서 일어난다는 증거 [카드 추론].
 - [카드 산술] 같은 분말층의 겉보기 다이 접선 강성 0.8–3.2 GPa (76–510 MPa) 는 결정 E (≈22–25 GPa · DFT · 나노압입) 보다 한 자릿수 작다 — '분말층은 재료보다 훨씬 무르다' 는 같은 방향 (⚠ 양이 다르다: 우리 1.35 GPa 는 접촉 하나의 Hooke 강성 매개변수 · 이 값은 층 전체 · 비선형 · 파쇄 포함).
-- ⚠ 이 논문의 파쇄 입자는 **결정 50 nm 응집체 (수십 µm)** 다 — 단결정 벽개가 아니라 응집체 해체에 가깝다 [카드 추론].  CLAUDE.md 의 Fan 2026 대조 (> 3 µm 파쇄 · < 1 µm 협동 변형 · 우리 r_SE 0.5 µm) 와 같은 방향의 정성 증거지만, 문턱 크기는 이 논문이 정하지 않는다 (1.8 µm 미만 안 보임).
+- ⚠ 이 논문의 파쇄 입자는 **결정 50 nm 응집체 (수십 µm)** 다 — 단결정 벽개가 아니라 응집체 해체에 가깝다 [카드 추론].  CLAUDE.md 의 Fan 2026 대조 (> 3 µm 파쇄 · < 1 µm 협동 변형 · 우리 r_SE 0.5 µm) 는 Li 와 반응해 부풀 때의 값이라 (Zhao 2022) 이 논문의 누를 때 파쇄와 하중이 다르다 — 큰 입자가 먼저 깨진다는 점만 같은 방향의 정성 증거지만, 문턱 크기는 이 논문이 정하지 않는다 (1.8 µm 미만 안 보임).
 
 ### 7-4. σ — 입계 지배 · σ₀ 해석 (CL-81 · CL-91)
 - 저자: σ 는 **GB 지배** (R_GB/R_bulk 2.7–3.4 @ −18 ~ −36 °C · 25 °C 외삽 ≈5 [카드 산술]) · 가압은 GB 를 바꾸고 벌크는 거의 안 바꾼다.  우리 σ_grain 3.0 mS/cm (= Cronau 2021 펠릿 평탄값 · CL-91) 은 **입계 몫이 이미 든 펠릿 값** — 이 논문의 '펠릿 σ 는 GB 가 정한다' 와 같은 그림이고, 복셀 σ (CONTACT_FREE · CL-81) 를 펠릿 값으로 먹이는 관례의 근거 쪽 증거다 [카드 추론].
@@ -362,7 +362,7 @@ ID19 회전대 위의 나사식 일축 프레스 (Fig S1a) — 측정 셀 = 스�
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | # | 서지 (원문 그대로) | 왜 | 정본 카드 |
 |---|---|---|---|
-| 18 | P. Perrenot, A. Fauchier-Magnan, M. Mirolo, L. Lecarme, P.-H. Jouneau, A. Boulineau, P. Bayle-Guillemaud, C. Villevieille, Room-temperature sintering of amorphous thiophosphate solid electrolyte (Li3PS4): coupling morphological evolution to electrochemical properties, Adv. Funct. Mater. n/a (n.d.) 2310739. | 같은 그룹 · 유지 중 재배열 · 같은 σ 다른 기공 분포 (3D 기공 퍼콜레이션 → 덴드라이트) — 단계 0 · 6 | 없음 (papers/ ls · grep '2310739' — jeong2024 · thompson2026 이 인용) |
+| 18 | P. Perrenot, A. Fauchier-Magnan, M. Mirolo, L. Lecarme, P.-H. Jouneau, A. Boulineau, P. Bayle-Guillemaud, C. Villevieille, Room-temperature sintering of amorphous thiophosphate solid electrolyte (Li3PS4): coupling morphological evolution to electrochemical properties, Adv. Funct. Mater. n/a (n.d.) 2310739. | 같은 그룹 · 유지 중 재배열 · 같은 σ 다른 기공 분포 (3D 기공 퍼콜레이션 → 덴드라이트) — 단계 0 · 6 | 카드 있음 `perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem` |
 | 26 | Z. Chen, Y. Zhao, Tortuosity estimation and microstructure optimization of non-uniform porous heterogeneous electrodes, J. Power Sourc. 596 (2024) 234095. | τ_geo 계산법의 출처 (J 절 · 단계 7) | 없음 |
 | 19 | P. Braun, C. Uhlmann, A. Weber, H. Störmer, D. Gerthsen, E. Ivers-Tiffée, Separation of the bulk and grain boundary contributions to the total conductivity of solid lithium-ion conducting electrolytes, J. Electroceram. 38 (2017) 157–167. | 벌크 / GB 분리 방법 (σ₀ = 펠릿 값 해석 · CL-91) | 없음 |
 | 35 | I. Hanghofer, M. Brinek, S.L. Eisbacher, B. Bitschnau, M. Volck, V. Hennige, I. Hanzu, D. Rettenwander, H.M.R. Wilkening, Substitutional disorder: structure and ion dynamics of the argyrodites Li6PS5Cl, Li6PS5Br and Li6 PS5I, Phys. Chem. Chem. Phys. 21 (2019) 8489–8507. | 용량 크기로 벌크 / GB 배정한 근거 · 음이온 무질서 | 없음 |

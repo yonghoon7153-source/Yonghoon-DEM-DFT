@@ -326,7 +326,7 @@ AM + SE 30.0 g (84 : 16) → HSM (팔 100 rpm · 30 min · 칼날 5000 / 12,500 
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | # | 서지 (원문 그대로) | 왜 | 정본 카드 |
 |---|---|---|---|
-| 32 | E. Hayakawa, H. Nakamura, S. Ohsaki, S. Watano, Characterization of solid-electrolyte/active-material composite particles with different surface morphologies for all-solid-state batteries, Adv. Powder Technol. 33 (2022) 103470. | 같은 그룹 · 같은 해 · 같은 재료 — 방전 성능이 AM–SE 계면에 주로 달렸다는 근거 · σ 방법 [30–32] 의 하나 | 없음 (wishlist 에 이미 있음 · batch_130) |
+| 32 | E. Hayakawa, H. Nakamura, S. Ohsaki, S. Watano, Characterization of solid-electrolyte/active-material composite particles with different surface morphologies for all-solid-state batteries, Adv. Powder Technol. 33 (2022) 103470. | 같은 그룹 · 같은 해 · 같은 재료 — 방전 성능이 AM–SE 계면에 주로 달렸다는 근거 · σ 방법 [30–32] 의 하나 | 카드 있음 `hayakawa2022_se_am_composite_particles_dry_coating_surface_morphologies` |
 | 27 | T.M. Chitu, D. Oulahna, M. Hemati, Wet granulation in laboratory-scale high shear mixers: Effect of chopper presence, design and impeller speed, Powder Technol. 206 (2011) 34–43. | 칼날 (chopper) 이 전단 · 탈응집을 맡는다는 근거 — 믹서 실험 설계 | 없음 |
 | 13 | A. Sakuda, A. Hayashi, M. Tatsumisago, Recent progress on interface formation in all-solid-state batteries, Curr. Opin. Electrochem. 6 (1) (2017) 108–114. | "황화물 SE 는 상온에서도 변형성이 높다" 의 출처 (c · l) | 없음 (`ohashi2021_…` 가 인용만) |
 | 14 | D. Geldart, types of gas fluidization, Powder Technol. 7 (5) (1973) 285–292. | < 10 µm 응집성 분체 분류 (유동성 · Bond 수 축) | 없음 (`geldart2006_…` 은 다른 논문) |

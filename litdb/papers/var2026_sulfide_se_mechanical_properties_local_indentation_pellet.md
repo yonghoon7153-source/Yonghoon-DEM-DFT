@@ -231,7 +231,7 @@ Li₆PS₅Cl 의 H 는 성형압에 거의 무관 (545 → 665 MPa) 인데 E_r �
 |---|---|---|
 | Fig. 1 (`fig_1.png`) | 방법 모식: ① 몰드 안 펠릿 + 광유 ② 20 µm 영역 400 점 매핑 ③ 통계 처리로 입자 값 · 삽입 = 하중 함수 (1 mN · 0.5 s 부하 · 0.5 s 제하) | 측정 조건 (하중 함수는 여기에만 있다) |
 | Fig. 2 (`fig_2.png`) | 400 MPa Li₆PS₅Cl: (a) E_r 지도 12–31 GPa (b) SPM 3D (30 µm 주사, 빨간 점선 = 높은 영역) (c) SPM 2D + 군집 색 (높이 800.2 / −622.6 nm) (d) E_r–H 산점도 k = 2 (Green 213 · Red 172) | 군집 규칙의 근거 — 높은 값 = 꼭대기 |
-| Fig. 3a (`fig_3.png`) | 성형압별 H (왼축) · E_r (오른축): 큰 표지 = 평균 · 작은 표지 = 시료 · Baranowski [29] Li₃PS₄ 점 (판독 4.6 · 8.8 · 12.1 GPa @ 75 · 150 · 300 MPa) | ★ 입자 경도 · 탄성률 + 시료 간 산포 (가운데 점은 200 MPa 자리) |
+| Fig. 3a (`fig_3.png`) | 성형압별 H (왼축) · E_r (오른축): 큰 표지 = 평균 · 작은 표지 = 시료 · Baranowski [29] Li₃PS₄ 점 (판독 4.6 · 8.8 · 12.1 GPa @ 75 · 150 · 300 MPa · E_r 이 아니라 영률 — 원전 Table 1 의 4.53 · 8.74 · 12.07) | ★ 입자 경도 · 탄성률 + 시료 간 산포 (가운데 점은 200 MPa 자리) |
 | Fig. 3b | 입경별 ("10 µm · 1 µm · 1 µm (cryo.)") H · E_r | 입경 축 — 단 압흔 > 입자 (§3-4) |
 | Fig. 3c–e | Li₃YBr₂Cl₄: (c) SPM 2D (d) XPM 지도 (색 막대 "H (GPa)") (e) Li₆PS₅Cl (1 µm) vs Li₃YBr₂Cl₄ 막대 | 대조 재료 (전이 안 함) |
 | Fig. 4a (`fig_4.png`) | 2 mN 유지 30 s · 120 s 의 힘 · 깊이 vs 시간 | ★ 크리프 곡선 + 제하 회복 [판독] — U3 (눌렀다 떼기) 의 실험 쪽 모양 |
@@ -351,7 +351,7 @@ Li₆PS₅Cl 의 H 는 성형압에 거의 무관 (545 → 665 MPa) 인데 E_r �
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
 | 7 | J.-M. Doux, H. Nguyen, D.H. S Tan, A. Banerjee, X. Wang, E.A. Wu, C. Jo, H. Yang, Y. Shirley Meng, …, Stack pressure considerations for room-temperature all-solid-state lithium metal batteries, J. Mater. Chem. (2019) 22967–22976, https://doi.org/10.1002/aenm.201903253 | DOI 는 정본 `doux2020_stack_pressure_assb` (Adv. Energy Mater.) — ⚠ 인쇄된 학술지 · 쪽은 [2] 의 것과 섞였다 |
-| 29 | L.L. Baranowski, C.M. Heveran, V.L. Ferguson, C.R. Stoldt, Multi-scale mechanical behavior of the Li 3 PS 4 solid-phase electrolyte, ACS Appl. Mater. Interfaces 8 (2016) 29573–29579 | Fig. 3a 에 겹쳐 그린 Li₃PS₄ 값의 원전 (밀도별 나노압입) — 카드 없음 |
+| 29 | L.L. Baranowski, C.M. Heveran, V.L. Ferguson, C.R. Stoldt, Multi-scale mechanical behavior of the Li 3 PS 4 solid-phase electrolyte, ACS Appl. Mater. Interfaces 8 (2016) 29573–29579 | Fig. 3a 에 겹쳐 그린 Li₃PS₄ 값의 원전 (밀도별 나노압입) — 카드 있음 `baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet` |
 | 32 | A. Kato, M. Nose, M. Yamamoto, A. Sakuda, A. Hayashi, M. Tatsumisago, Mechanical properties of sulfide glasses in all-solid-state batteries, J. Ceram. Soc. Jpn. 126 (2018) 719–727 | 황화물 유리 기계 물성 — 카드 없음 (정본의 `kato2018_…` 은 다른 논문) |
 | 33 | Z. Deng, Z. Wang, I.-H. Chu, J. Luo, S.P. Ong, Elastic properties of alkali superionic conductor electrolytes from first principles calculations, J. Electrochem. Soc. 163 (2016) A67–A74 | 정본 카드 있음 — 원문이 인용한 "24.7 GPa" 와 카드의 22.1 GPa 가 다르다 |
 | 34 | F.P. McGrogan, T. Swamy, S.R. Bishop, E. Eggleton, L. Porz, X. Chen, Y.-M. Chiang, K.J. Van Vliet, …, Compliant yet brittle mechanical behavior of Li 2 S-P 2 S 5 lithium-ion-conducting solid electrolyte, Adv. Energy Mater. 7 (2017) 1602011 | 오일 보호 압입의 원전 — 카드 없음 |

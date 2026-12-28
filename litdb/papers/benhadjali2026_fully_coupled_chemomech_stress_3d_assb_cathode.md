@@ -136,7 +136,7 @@
 | (15) | Ω = 3λ / ((x − x₀) C_total) | 부분 몰 부피를 격자 선변형에서 (할선 꼴 · x = x₀ 에서 0/0 — 극한만 정의) [23] · C_total 값 [미확인] | p.12 |
 | (16) | λ = (ΔV/V₀ + 1)^⅓ − 1 = ((V_x − V₀)/V_x + 1)^⅓ − 1 | ΔV = NMC622 탈리튬에서 잰 값 (리튬화에도 가역 가정 · ref [8] = Koerver 2018 · 그림 2b) · ⚠ 둘째 꼴의 분모 V_x 는 첫째 꼴과 같지 않다 (§3-9 ①) · ⚠ *"V_x is the instantaneous volume, and V_x is the reference unit cell volume corresponding to the maximum or the minimum lithium content during charge/discharge"* — V_x 가 두 번 정의됨 (하나는 V₀) | p.12 |
 
-- **[카드 산술 · 다른 카드 값] 결합 크기의 자릿수**: E_eq 이동 = Ωσ_h/F — Ω ≈ 3 cm³/mol (정본 koerver2018 그림 2b NCM-811 V̄ 판독 · x 0.47 부근 · x < 0.4 에서 9–20 으로 급증 · NCM-622 도 비슷 [다른 카드] · 이 논문 식 (15) 의 할선 Ω 는 x 범위 · C_total [미확인] 에 걸린다) 이고 |σ_h| = 100 MPa 이면 3 × 10⁻⁶ × 1 × 10⁸ / 96485 = **3.1 mV** → 그림 3b 의 평균 과전압 차 ≈2.3 mV [판독] 와 같은 자릿수.  NMC622 ΔV −4.8 % 의 선변형 λ = (0.952)^⅓ − 1 = **−1.63 %** [카드 산술].
+- **[카드 산술 · 다른 카드 값] 결합 크기의 자릿수**: E_eq 이동 = Ωσ_h/F — Ω ≈ 3 cm³/mol (정본 koerver2018 그림 2b NCM-811 V̄ 판독 · x 0.47 부근 · x < 0.4 에서 9–20 으로 급증 · NCM-622 도 비슷 [다른 카드] · 단 화학식 하나당으로는 ≈1/3 로 보임 → `koerver2018_…` §3-3 · 이 논문 식 (15) 의 할선 Ω 는 x 범위 · C_total [미확인] 에 걸린다) 이고 |σ_h| = 100 MPa 이면 3 × 10⁻⁶ × 1 × 10⁸ / 96485 = **3.1 mV** → 그림 3b 의 평균 과전압 차 ≈2.3 mV [판독] 와 같은 자릿수.  NMC622 ΔV −4.8 % 의 선변형 λ = (0.952)^⅓ − 1 = **−1.63 %** [카드 산술].
 
 ### 3-4. ★ 경계 · 영역 · 물성 · 풀이기 · 비용 (p.8 · p.10–12 · p.15–16 · p.21 · 그림 2a · `txt_p8_comsol_halfcell_5cycles_hardware.png` · `txt_p10_p11_stack_bc_dv_linear_elastic.png` · `txt_p12_dv_definition_rigid_separator_bcs_tables.png` · `txt_p15_p16_plasticity_ignored_uniaxial_sigmazz.png`)
 
@@ -405,7 +405,7 @@
 | 34 | X. Zhang, W. Shyy, A.M. Sastry, Numerical Simulation of Intercalation-Induced Stress in Li-Ion Battery Electrode Particles, J. Electrochem. Soc. 154 (2007) A910. https://doi.org/10.1149/1.2759840. | 카드 없음 — 식 (4)–(5) 원전 |
 | 35 | K. Takahashi, K. Higa, S. Mair, M. Chintapalli, N. Balsara, V. Srinivasan, Mechanical Degradation of Graphite/PVDF Composite Electrodes: A Model-Experimental Study, J. Electrochem. Soc. 163 (2015) A385. https://doi.org/10.1149/2.0271603jes. | 카드 없음 — 식 (7) 원전 |
 | 36 | S.B.H. Ali, M. Alabdali, V. Viallet, V. Seznec, A.A. Franco, A New Three-Dimensional Microstructure-Resolved Model to Assess Mechanical Stress in Solid State Battery Electrodes, (2025). https://doi.org/10.26434/chemrxiv-2025-84s4f. | 카드 없음 — [26] 의 프리프린트 판 (한 방향 결합 비교 대상) |
-| 38 | A. Lundkvist, P.-L. Larsson, A.H.S. Iyer, E. Olsson, Discrete element modelling of the elastic-plastic and viscoelastic properties of a lithium-ion battery electrode layer, Powder Technology 443 (2024) 119873. https://doi.org/10.1016/j.powtec.2024.119873. | 카드 없음 (`song2025_insitu_ct_dem_cathode_calendering_nominal_stress_breakage` 에 인용만) — 전극층 탄소성 · 점탄성 DEM (후보 C′ · 질문 e · k · l) |
+| 38 | A. Lundkvist, P.-L. Larsson, A.H.S. Iyer, E. Olsson, Discrete element modelling of the elastic-plastic and viscoelastic properties of a lithium-ion battery electrode layer, Powder Technology 443 (2024) 119873. https://doi.org/10.1016/j.powtec.2024.119873. | 카드 있음 `lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation` — 전극층 탄소성 · 점탄성 DEM (후보 C′ · 질문 e · k · l) |
 | 39 | R. Xu, Y. Yang, F. Yin, P. Liu, P. Cloetens, Y. Liu, F. Lin, K. Zhao, Heterogeneous damage in Li-ion batteries: Experimental analysis and theoretical modeling, Journal of the Mechanics and Physics of Solids 129 (2019) 160–183. https://doi.org/10.1016/j.jmps.2019.05.003. | 카드 없음 — 식 (11)–(12) 인용 |
 
 ## 13. [미확인] 목록 (본문 26 쪽 전수에 없음)

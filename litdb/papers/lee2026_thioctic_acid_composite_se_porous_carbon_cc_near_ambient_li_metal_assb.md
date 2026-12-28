@@ -350,7 +350,7 @@ SI = Note 1 (PFG NMR 다상 맞춤) · Note 2 (코인셀 스프링 하중 → �
 ## 13. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄 · litdb 에 카드 없음 확인)
 
 - 41. Tu Q., Barroso-Luque, L., Shi, T. & Ceder, G. Electrodeposition and mechanical stability at lithium-solid electrolyte interface during plating in solid-state batteries. *Cell Rep. Phys. Sci.* 1, (2020). — 식 (1) σ₀ = F·ΔΦ/V_m 과 '황화물은 수 MPa' 의 원전 (정독 c · j).
-- 42. Duan, J. et al. Solid electrolyte cracking due to lithium filament growth and concept of mechanical reinforcement—an operando study. *Mater. Today* 70, 33–43 (2023). — 식 (1) 의 다른 출처 · '유기 채움재' 보강 개념 (정독 d · m).
+- 42. Duan, J. et al. Solid electrolyte cracking due to lithium filament growth and concept of mechanical reinforcement—an operando study. *Mater. Today* 70, 33–43 (2023). — 식 (1) 의 다른 출처 · '유기 채움재' 보강 개념 (정독 d · m · Lee 원문 p.5 의 말 — 원전의 채움재는 무기 Al₂O₃ 섬유 5 wt%) · 카드 있음 `duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber`.
 - 65. Jeon, J., Yoon, G. H., Vegge, T. & Chang, J. H. Phase-field investigation of lithium electrodeposition at different applied overpotentials and operating temperatures. *ACS Appl. Mater. Interfaces* 14, 15275–15286 (2022). — 위상장 식 (4)–(10) 의 원전 (입력 값이 거기 있을 수 있음 · 정독 f).
 - 13. Yoon, S. G. et al. Interface morphogenesis with a deformable secondary phase in solid-state lithium batteries. *Science* 388, 1062–1068 (2025). — 0.8 MPa Li–S 전지 · 그림 6g / 표 S5 값 어긋남 확인용.
 - 57. Martínez-Pañeda, E. & Fleck, N. A. Crack growth resistance in metallic alloys: the role of isotropic versus kinematic hardening. *J. Appl. Mech.* 85, 111002 (2018). — 배압 · 이동 경화 → 균열 저항 논리의 원전 (정독 l).

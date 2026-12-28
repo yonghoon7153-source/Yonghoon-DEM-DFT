@@ -357,11 +357,11 @@
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [21] | Y. Chen, J. Yang, R. Dave, R. Pfeffer, Fluidization of coated group C powders, AICHE J. 54 (2008) 104–121. | ★ 식 (1) 다돌기 모형 · 식 (5) 코팅 돌기 힘 · 1 % R972 선택의 원전 — 카드 없음 |
+| [21] | Y. Chen, J. Yang, R. Dave, R. Pfeffer, Fluidization of coated group C powders, AICHE J. 54 (2008) 104–121. | ★ 식 (1) 다돌기 모형 · 식 (5) 코팅 돌기 힘 · 1 % R972 선택의 근거로 든 문헌 (원전은 R972 를 옥수수전분에 0.01–1.2 wt% · 알루미늄에 0.52–1.53 wt% 씀 · 전분 1.0 wt% 의 실험 피복 89.76 % · 1 % 를 고르라는 문장은 없음 · p.113 · 116) — 카드 있음 `chen2008_fluidization_dry_coated_group_c_powders_adhesion_sac_model` |
 | [25] | L. Jallo, Y. Chen, J. Bowen, F. Etzler, R. Dave, Prediction of inter-particle adhesion force from surface energy and surface roughness, J. Adhes. Sci. Technol. 25 (2011) 367–384. | ★ 표면 에너지 + 거칠기 → 점착력 예측의 AFM 검증 (돌기 가정의 근거 · 우리 AFM 설계) — 카드 없음 |
 | [23] | M. Capece, Z. Huang, D. To, M. Aloia, C. Muchira, R. Davé, A. Yu, Prediction of porosity from particle scale interactions: surface modification of fine cohesive powders, Powder Technol. 254 (2014) 103–113. | 같은 1저자 · Bo → 충전 기공률 (압밀 전 출발 침대) — 카드 없음 |
 | [24] | A. Yu, C. Feng, R. Zou, R. Yang, On the relationship between porosity and interparticle forces, Powder Technol. 130 (2003) 70–76. | 기공률 ↔ 입자간 힘 (Bo) 의 원 관계 — 카드 없음 |
-| [17] | Castellanos, The relationship between attractive interparticle forces and bulk behaviour in dry and uncharged fine powders, Adv. Phys. 54 (2005) 263–376. | 입상 Bond 수의 정의 · 리뷰 (deng2021 카드도 인용) — 카드 없음 |
+| [17] | Castellanos, The relationship between attractive interparticle forces and bulk behaviour in dry and uncharged fine powders, Adv. Phys. 54 (2005) 263–376. | 입상 Bond 수의 정의 · 리뷰 (deng2021 카드도 인용) — 카드 있음 `castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review` |
 | [26] | Z. Huang, J. Scicolone, L. Gurumuthy, R. Davé, Flow and bulk density enhancements of pharmaceutical powders using a conical screen mill: a continuous dry coating device, Chem. Eng. Sci. (2014) http://dx.doi.org/10.1016/j.ces.2014.05.038. | 표 1 의 γ_d 넷 (PH 105 · 101 · 102 · 코팅 34.00) 의 출처 · Bo ↔ ff_c 선행 |
 | [41] | Z. Huang, J. Scicolone, X. Han, R. Davé, Improved blend and tablet properties of fine pharmaceutical powders via dry particle coating, Int. J. Pharm. 478 (2015) 447–455. | 부피밀도 × ff_c 상태도 (G4 의 저자 제안) |
 | [28] | R. Pfeffer, R. Dave, D. Wei, M. Ramlakhan, Synthesis of engineered particulates with tailored properties using dry particle coating, Powder Technol. 117 (2001) 40–67. | ✅ 정본 카드 `pfeffer2001_dry_particle_coating_engineered_particulates` |

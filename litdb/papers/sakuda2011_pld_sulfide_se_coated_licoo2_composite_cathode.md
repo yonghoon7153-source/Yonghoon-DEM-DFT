@@ -321,8 +321,8 @@ LiCoO₂ (D-10) → LiNbO₃ 선코팅 ([10] 방법 · 이 논문 서술 없음)
 | 25 | A. Sakuda, H. Kitaura, A. Hayashi, K. Tadanaga, M. Tatsumisago, J. Electrochem. Soc. 156 (2009) A27–A32. | '이전 결과 ca. 300 Ω' (SE 30 wt%) 의 출처 셋 가운데 하나 · Li₂O–SiO₂ 코팅 (Rint ② 대조) | 없음 (`kawaguchi2023_*` 가 인용만) |
 | 24 · 26 | A. Sakuda, H. Kitaura, A. Hayashi, K. Tadanaga, M. Tatsumisago, Electrochem. Solid-State Lett. 11 (2008) A1–A3 · J. Power Sources 189 (2009) 527–530. | 같은 300 Ω 출처 | 없음 |
 | 18 | A. Sakuda, A. Hayashi, M. Tatsumisago, Chem. Mater. 22 (2010) 949–956. | LiCoO₂–Li₂S–P₂S₅ 계면 열화 (고저항의 원인 · TEM) | 없음 (`kawaguchi2018_*` 가 인용만) |
-| 10 | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Osada, T. Sasaki, Electrochem. Commun. 9 (2007) 1486–1490. | LiNbO₃ 선코팅의 근거 | 없음 (`jung2019_*` · `haruyama2014_*` 가 인용만) |
-| 9 | N. Ohta, K. Takada, L. Zhang, R. Ma, M. Osada, T. Sasaki, Adv. Mater. 18 (2006) 2226–2229. | 산화물 완충막 (Li₄Ti₅O₁₂) — 계면 저항 감소의 원전 | 없음 (`asano2017_*` · `haruyama2014_*` · `huang2022_*` 가 인용만) |
+| 10 | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Osada, T. Sasaki, Electrochem. Commun. 9 (2007) 1486–1490. | LiNbO₃ 선코팅의 근거 | 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
+| 9 | N. Ohta, K. Takada, L. Zhang, R. Ma, M. Osada, T. Sasaki, Adv. Mater. 18 (2006) 2226–2229. | 산화물 완충막 (Li₄Ti₅O₁₂) — 계면 저항 감소의 원전 | 카드 있음 `ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate` |
 
 ---
 

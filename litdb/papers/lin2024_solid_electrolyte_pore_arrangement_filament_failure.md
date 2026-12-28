@@ -328,7 +328,7 @@
 - [`doux2020_pressure_effects_sulfide_se_jmca`](doux2020_pressure_effects_sulfide_se_jmca.md) — 같은 재료 축: NEI 순수 Li₆PS₅Cl 펠릿의 성형압 50–370 MPa ↔ 상대밀도 · 이온전도도 (이 논문의 100–500 MPa 성형 후 기공과 대조) [메인 세션 연결 2026-11-30]
 - [`korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens`](korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens.md) — 같은 재료 · 방법 축: 순수 NEI Li₆PS₅Cl 을 누른 채 in situ μ-CT + EIS (이 논문은 성형 후 영상) [메인 세션 연결 2026-11-30]
 - [`cho2026_pore_network_homogeneity_powder_compacted_se_separator`](cho2026_pore_network_homogeneity_powder_compacted_se_separator.md) — 같은 질문 축: 분말 압축 황화물 SE 분리막에서 더 치밀해도 공극이 뭉쳐 남는 사례 (평균 기공 ≠ 국소 공극 배치) [메인 세션 연결 2026-11-30]
-- [`kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation`](kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation.md) — 같은 그룹의 하중 중 황화물 SE XCT · 복셀 σ_ion (J. Power Sources 462, 228160) — ref (11) (J. Power Sources Advances 4, 100019) 과는 다른 논문 · ref (11) 카드는 없음 [메인 세션 연결 2026-11-30]
+- [`kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation`](kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation.md) — 같은 그룹의 하중 중 황화물 SE XCT · 복셀 σ_ion (J. Power Sources 462, 228160) — ref (11) (J. Power Sources Advances 4, 100019) 과는 다른 논문 · ref (11) 카드 있음 `kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity` [메인 세션 연결 2026-11-30]
 
 <!-- 끝 보고
 slug lin2024_solid_electrolyte_pore_arrangement_filament_failure · 카드 약 290줄 · 크롭 첨부로 본 13 / 안 본 1(표는 SI 글) · 손/재크롭 없음

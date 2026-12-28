@@ -77,7 +77,7 @@
 | 차원 | 돌린 것은 2D (§0).  평면변형인지 평면응력인지는 적지 않았다 (블록의 파속 1924 m/s 는 평면변형 P파 1924.6 m/s 와 같다 `[카드 산술]`) |
 | 알갱이 처리 | 변형하는 물질점 묶음.  블록은 탄성 상수만, HMX 는 탄소성, 바인더는 탄성 전단 + 비선형 압력 |
 | 실험 | 없음 |
-| 앞선 논문 | ref 13 (Nairn 2013 · 불완전 계면) 이 넓이 식 · h⊥ · 법선 고르기 · 셋 이상 처리 · 강체 처리의 출처다 — 이 카드 시점에 litdb 에 카드 없음 (받을 목록 47번) |
+| 앞선 논문 | ref 13 (Nairn 2013 · 불완전 계면) 이 넓이 식 · h⊥ · 법선 고르기 · 셋 이상 처리 · 강체 처리의 출처다 — 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
 
 ---
 
@@ -623,7 +623,7 @@
 
 **14-12. PBX 의 두께와 압력이 없다.**  마찰 일 0.5 mJ 를 부피당 값으로 바꿀 수 없고, 다른 압밀 자료와 나란히 놓을 수 없다.
 
-**14-13. 0.8h⊥ 를 빼는 위치식 (식 8) 을 쓴 계산이 확인되지 않는다.**  PBX 는 변위식을 썼고 (p.11), 블록 두 문제에 어느 식을 썼는지는 적지 않았다.  변위식을 *"option"* 이라 부르므로 (p.3 · p.11) 블록은 기본인 위치식이었을 수 있지만, 그렇더라도 처음부터 닿아 있는 평평한 면이라 떨어져 있던 면이 닿는 순간은 시험되지 않는다 `[카드 해석]`.  변위식은 변형이 크지 않고 처음부터 닿아 있는 면에 쓰는 것이라 (p.3) 처음에 떨어져 있는 우리 가루에는 못 쓴다 (노드를 나누자마자 닿은 것이 된다).  남는 것은 위치식이므로 **우리가 먼저 시험해야 한다** (§10-3 의 시험 3) `[카드 해석]`.
+**14-13. 0.8h⊥ 를 빼는 위치식 (식 8) 을 쓴 계산이 확인되지 않는다.**  PBX 는 변위식을 썼고 (p.11), 블록 두 문제에 어느 식을 썼는지는 적지 않았다.  변위식을 *"option"* 이라 부르므로 (p.3 · p.11) 블록은 기본인 위치식이었을 수 있지만, 그렇더라도 처음부터 닿아 있는 평평한 면이라 떨어져 있던 면이 닿는 순간은 시험되지 않는다 `[카드 해석]`.  변위식은 변형이 크지 않고 처음부터 닿아 있는 면에 쓰는 것이라 (p.3) 처음에 떨어져 있는 우리 가루에는 못 쓴다 (노드를 나누자마자 닿은 것이 된다).  남는 것은 위치식이므로 **우리가 먼저 시험해야 한다** (§10-3 의 시험 3) `[카드 해석]`.  떨어진 평평한 두 블록이 닿는 순간의 시험은 뒤 논문에 있다 (`nairn2020_…` Fig. 2B · GIMP: 0.8 칸 식은 0.07–0.31 칸 이르게 닿음 `[판독]`) — 우리 B-spline 은 그대로 시험할 몫이다.
 
 ### 오타 수준 (결론에 영향 없음)
 
@@ -687,8 +687,8 @@
 
 | 원문 번호 | 서지 | 왜 | litdb |
 |---|---|---|---|
-| 13 | Nairn JA (2013) Modeling of imperfect interfaces in the material point method using multimaterial methods. Comput Model Eng Sci 92(3):271–299 | ★ 넓이 식 11 · h⊥ · 법선 고르기 · 셋 이상 · 강체 처리의 출처.  불완전 계면 법칙도 여기다 | 카드 없음 · 받을 목록 47번 |
-| 10 | Lemiale V, Hurmane A, Nairn JA (2010) Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Comput Model Eng Sci 70(1):41–66 | 법선을 정하는 다른 방법 (원문이 ref 13 과 함께 든다) · 큰 소성 변형 + 모서리 접촉 | 카드 없음 · 받을 목록 46번 |
+| 13 | Nairn JA (2013) Modeling of imperfect interfaces in the material point method using multimaterial methods. Comput Model Eng Sci 92(3):271–299 | ★ 넓이 식 11 · h⊥ · 법선 고르기 · 셋 이상 · 강체 처리의 출처.  불완전 계면 법칙도 여기다 | 카드 있음 `nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` |
+| 10 | Lemiale V, Hurmane A, Nairn JA (2010) Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Comput Model Eng Sci 70(1):41–66 | 법선을 정하는 다른 방법 (원문이 ref 13 과 함께 든다) · 큰 소성 변형 + 모서리 접촉 | 카드 있음 `lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals` |
 | 19 | Williams JG, Patel Y, Blackman BRK (2010) A fracture mechanics analysis of cutting and machining. Eng Fract Mech 77(2):293–308 | S = S_a + μN 의 출처 — S_a 를 어떻게 재는지 | 카드 없음 |
 | 9 | Huang P, Zhang X, Ma S, Huang X (2011) Contact algorithms for the material point method in impact and penetration simulation. Int J Numer Methods Eng 85(4):498–517 | 힘으로 푸는 접촉 — 이 논문이 "운동량과 같다" 고 맞선 상대 | 카드 없음 · 받을 목록에 이미 있음 |
 | 15 | Pan XF, Xu AG, Zhang GC, Zhang P, Zhu JS, Ma S, Zhang X (2008) Three-dimensional multi-mesh material point method for solving collision problems. Commun Theor Phys 49:1129–1138 | 물체마다 격자를 두는 3D 판 | 카드 없음 |
@@ -710,7 +710,7 @@
 - 셀 크기를 바꾼 결과 · 셋 이상 만나는 노드에서의 오차.
 - PBX 의 두께 · 압력 · 응력 · CFL 에 쓴 파속 · 계산 시간.
 - 평면변형인지 평면응력인지 (파속으로는 평면변형).
-- 직사각 셀에서 h⊥ 의 식 (ref 13 에 있다고 적음).
+- 직사각 셀에서 h⊥ 의 식 (ref 13 에 있다고 적음) → 2D 는 √(n_x²Δx² + n_y²Δy²) (`nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals` 식 22 · 받은 조판본 p.6). 3D 식은 인쇄가 어긋나 있음 (그 카드 §14-5).
 
 ---
 

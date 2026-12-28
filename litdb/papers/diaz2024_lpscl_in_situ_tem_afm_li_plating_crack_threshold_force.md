@@ -497,7 +497,7 @@
 | [51] | H. Sun, Q. Liu, J. Chen, Y. Li, H. Ye, J. Zhao, L. Geng, Q. Dai, T. Yang, H. Li, Z. Wang, L. Zhang, Y. Tang, J. Huang, ACS Nano 2021, 15, 19070. | 무른 탐침 시험의 출처로 적힌 논문 (p.5) | 없음 |
 | [40] | Y. He, X. Ren, Y. Xu, M. H. Engelhard, X. Li, J. Xiao, J. Liu, J.-G. Zhang, W. Xu, C. Wang, Nat. Nanotechnol. 2019, 14, 1042. | Li 이 자라는 힘을 AFM 으로 잰 앞선 연구 (p.2) | 없음 |
 | [58] | N. J. J. de Klerk, M. Wagemaker, ACS Appl. Energy Mater. 2018, 1, 5609. | 계면의 Li 농도가 50 % 넘게 변할 수 있다는 인용의 출처 (p.8) | 없음 |
-| [52] | Z. Ning et al., Nat. Mater. 2021, 20, 1121. | 균열이 Li 보다 앞선다는 X선 CT (p.5) | 없음 (받을 목록에 있음) |
+| [52] | Z. Ning et al., Nat. Mater. 2021, 20, 1121. | 균열이 Li 보다 앞선다는 X선 CT (p.5) | 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | [30] · [37] · [59] | McGrogan 2017 · Porz 2017 · Tian 2019 | 0.23 의 원전 · 좁은 틈의 응력 · 계면 Li 농도 | 있음 |
 
 - 같은 그룹의 뒤 논문 (Mohayman · Diaz · Kushima 2025, ACS Appl. Eng. Mater. 3, 2299 · Li 농도와 LPSCl 의 역학) 이 받을 후보 목록 109 번에 있다.  이 논문의 계산을 이어 파괴 인성까지 다룬다고 목록이 적는다.

@@ -266,7 +266,7 @@ XRT (Phoenix Nanotom) → Avizo 3D 재구성 → STL → **ASG (Cogency) sphere-
 | 3 | M.A. Behjani, N. Rahmanian, N. Fardina bt Abdul Ghani, A. Hassanpour, … Adv. Powder Technol. 28 (2017) 2456–2464 | 응집수 원전 — 카드 없음 |
 | 7 | M. Asachi, A. Hassanpour, M. Ghadiri, A. Bayly, Analysis of minor component segregation in ternary powder mixtures, EPJ Web Conf. 140 (2017) 13013 | 같은 실험의 원전 (2.5 wt% 최적) — 카드 없음 |
 | 8 | I. Figueroa, H. Li, J. McCarthy, Predicting the impact of adhesive forces on particle mixing and segregation, Powder Technol. 195 (2009) 203–212 | 점착 혼합 · 분리 예측 — 카드 없음 · ★ 다음 후보 (McCarthy 계열) |
-| 9 | J. Yang, A. Silva, A. Banerjee, R.N. Dave, R. Pfeffer, Dry particle coating for improving the flowability of cohesive powders, Powder Technol. 158 (2005) 21–33 | 건식 코팅 → 유동성 (같은 날 카드 후보 #23 Pfeffer 2001 의 후속) — 카드 없음 |
+| 9 | J. Yang, A. Silva, A. Banerjee, R.N. Dave, R. Pfeffer, Dry particle coating for improving the flowability of cohesive powders, Powder Technol. 158 (2005) 21–33 | 건식 코팅 → 유동성 (같은 날 카드 후보 #23 Pfeffer 2001 의 후속) — 카드 있음 `yang2005_dry_particle_coating_flowability_cornstarch_silica_guest_size` (원전 첫 쪽의 둘째 저자는 A. Sliva) |
 | 12 | F. Fulchini, U. Zafar, C. Hare, M. Ghadiri, … Powder Technol. 322 (2017) 417–427 | 유동 보조제 표면 피복률 ↔ 유동성 — 카드 없음 |
 | 18 | K.L. Johnson, K. Kendall, A.D. Roberts, Surface energy and the contact of elastic solids, … 324 (1971) 301–313 | 정본 카드 `johnson1971_jkr_surface_energy_contact_elastic_solids` |
 | 20 | M. Pasha, S. Dogbe, C. Hare, A. Hassanpour, M. Ghadiri, A linear model of elasto-plastic and adhesive contact deformation, Granul. Matter 16 (2014) 151–162 | 탄소성 점착 선형 모델 — 카드 없음 |

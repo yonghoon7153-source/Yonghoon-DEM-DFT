@@ -537,7 +537,7 @@ Nernst–Einstein σ ∝ n·D, n 은 두께에 무관 — §11f 로 확인):
 |---|---|---|
 | 1 | **Hu, Tian, Dai, Wang, Wen, Xu, *JACS* 145, 1327 (2023)** [ref 50] | **a-LiF 벌크의 무질서→질서 전이 원전**. 이 논문의 핵심 기전이 전부 거기서 왔고, 두께 문턱·밀도·D 의 진짜 근거가 거기 있을 가능성이 높다. **1순위** |
 | 2 | **He, Zhu, Epstein, Mo, *npj Comput. Mater.* 4, 18 (2018)** [ref 55] | 이 논문의 **오차막대 정의**로 지목된 편. 우리 §H "D 의 확산영역 게이트" 칸과 직접 연결 — 단일 궤적 D 의 통계오차 해석식 |
-| 3 | Banerjee et al., *ACS AMI* 11, 43138 (2019) [ref 35] | **S₂ 이량체를 CEI 성분으로 처음 지목**한 편 (LPSCl 계). 우리 §B 산물 서사의 실험 앵커 가능 |
+| 3 | Banerjee et al., *ACS AMI* 11, 43138 (2019) [ref 35] | **S₂ 이량체를 CEI 성분으로 처음 지목**한 편 (LPSCl 계). 우리 §B 산물 서사의 실험 앵커 가능 · 원전의 말은 *"Elemental S"* 이고 (p.43142) 이량체라는 말은 없다 · 카드 있음 `banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd` |
 | 4 | Hu, Dai, Zhou, Wang, Xu, *J. Phys. Chem. Lett.* 14, 3677 (2023) [ref 49] | 같은 그룹의 **LCO/LPSCl DP 원전** — U(Co)=5.14 의 출처, 훈련셋 계보 |
 | 5 | Sakuda 2009 / Woo 2012 [refs 26,27] | *"Al₂O₃·SiO₂ 는 안정하지만 이온전도가 없다"* 의 실험 원전. **우리 Nd 인산염이 그 칸에 떨어지지 않음을 보여야 할 때 필요한 대조군** |
 

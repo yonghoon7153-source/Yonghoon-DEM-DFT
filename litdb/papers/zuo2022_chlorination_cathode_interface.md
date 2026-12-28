@@ -52,7 +52,7 @@ Cl-rich(Li₅.₅PS₄.₅Cl₁.₅)는 LPSCl 보다 **더 쉽게·더 많이 �
 | 양극 | **NCM851005 (NCM85, BASF SE)** = LiNi₀.₈₅Co₀.₁₀Mn₀.₀₅O₂ · H2–H3 전이에서 격자 O 를 내놓는 고-Ni 층상 |
 | 던지는 질문 | halogenation 이 (a) SE **자체의 전기화학 분해**, (b) **CAM 계면의 화학 분해** 를 각각 어떻게 바꾸나 |
 | 문헌 갭 | Kraft(2017)·Gautam(2021)·Adeli(2019)가 halide 로 σ 를 올리는 데까지는 갔는데, **그 대가(계면 안정성)는 미지** |
-| 선행 축 (Dewald 2019 · Tan 2019) | LPSCl 산화 = **티오인산 폴리음이온의 S²⁻ → Sₓ⁰/Sₓ²⁻ 산화**(= Li 탈리)가 지배. CAM 접촉 시 **oxygenated S/P** 가 추가로 생김(Walther 2019) |
+| 선행 축 (Dewald 2019 · Tan 2019) | LPSCl 산화 = **티오인산 폴리음이온의 S²⁻ → Sₓ⁰/Sₓ²⁻ 산화**(= Li 탈리)가 지배. CAM 접촉 시 **oxygenated S/P** 가 추가로 생김(Walther 2019) · 원전 Tan 2019 의 XPS 산화 산물은 원소 S · P₂S₅ 이고 폴리설파이드 이온 (Sₓ²⁻) 은 나오지 않는다 |
 | 선행 축 (Strauss 2020 · Jung 2017/2018) | NCM 이 고SOC 에서 내놓는 O₂(아마 singlet ¹O₂)가 SE 와 반응해 **SO₂** |
 
 ---

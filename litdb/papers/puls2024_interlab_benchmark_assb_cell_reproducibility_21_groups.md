@@ -352,7 +352,7 @@ NMC 622 (단결정) · Li₆PS₅Cl · In 박을 21 개 연구 그룹에 보내 
 | **후보 B** (입자별 FE + 접촉) | 없음 | — |
 | **후보 C** (큰 변형 접촉 DEM · MDR 류) | 없음 | — |
 | **후보 C′** (항복 캡 탄소성 접촉 DEM) | 없음 | — |
-| **후보 M0** (균질화 압밀 · 캡 소성 · Heckel) | 인용 문장 (*">300 MPa"* + *"several hours"* 가 치밀화에 필요 · [13] Cronau 2021 · [14] Perrenot 2024) — 시간 의존 치밀화 (크리프 쪽) 가 있다는 실험 쪽 진술 · M0 가 시간 항 없이 압력만 쓰면 놓치는 축 | 값 없음 |
+| **후보 M0** (균질화 압밀 · 캡 소성 · Heckel) | 인용 문장 (*">300 MPa"* + *"several hours"* 가 치밀화에 필요 · [13] Cronau 2021 · [14] Perrenot 2024 — 단 [14] 원전은 10 분 → 15 시간에 전체 기공이 그대로라고도 (p.4), 영향을 준다고도 (p.13) 적어 크기를 정해 주지 않음) — 시간 의존 치밀화 (크리프 쪽) 가 있다는 실험 쪽 진술 · M0 가 시간 항 없이 압력만 쓰면 놓치는 축 | 값 없음 |
 | **U0–U6** | 없음 | — |
 | **R1–R7** | **R4** (탈압) — 압력 이력이 미세구조를 바꾼다는 진술 (측정 없음) · **R7** (AM 파괴) — NMC 2 차 입자가 고압 · 긴 압축에서 깨지기 쉽다는 인용 문장 (이 논문 CAM 은 단결정 · 파괴 측정 없음) | R1 · R2 · R3 · R5 · R6 없음 |
 | **결과 전 대조 항목** | ① σ₀ 띠: 같은 MSE LPSCl 의 펠릿 1.63 · 1.85 mS cm⁻¹ (25 °C) · 셀 분리막 겉보기 0.89–2.81 (중앙 1.41 · 20 셀 · 10 그룹) — 우리 σ₀ 보고 1.5 (띠 안) · 솔버 3.0 (띠 위) 표지와 함께 ② 셀 첫 0.1 C 방전의 실험실 간 띠 (중앙 121.9 · IQR 75.8–132.1 · NMC 622) — 우리 STEP4 셀 예측을 실험과 견줄 때 '한 실험실 값' 이 아니라 띠로 · 다른 CAM 이라 값은 흐름 밖 ③ **실험 앵커의 셀 수** — 우리 σ_e DC 분극 앵커 (SBE 1.63 · DBE 4.68 mS cm⁻¹ · 10-16 — 이 논문 펠릿 σ_ion 1.63 과 숫자만 같다 · 다른 양) · Bazzoun 2026 EIS 0.137 의 셀 수 · SD 식 · 실패 수를 적어 두고, 셀이 2 개 이하면 이 논문 기준 (세 벌) 아래라는 표지 | 맞추는 데 쓰지 않음 · 순수 SE 랩 표준 (10–13 % · 1.64) 과 같은 표에 넣지 않는다 |
@@ -387,8 +387,8 @@ NMC 622 (단결정) · Li₆PS₅Cl · In 박을 21 개 연구 그룹에 보내 
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [14] | Perrenot, P. et al. Room‐temperature sintering of amorphous thiophosphate solid electrolyte (Li3PS4): coupling morphological evolution to electrochemical properties. Adv. Funct. Mater. https://doi.org/10.1002/adfm.202310739 (2024). | ★ *"high pressure (>300 MPa) and long compression times (in the order of several hours)"* 의 인용처 (치밀화) — 시간 의존 치밀화 (단계 4 · M0 · 질문 a · c) · 정본 카드 없음 (`jeong2024_…` [20] · `korjus2025_…` [18] · `thompson2026_…` [2] 가 인용만) |
-| [15] | Perrenot, P., Bayle-Guillemaud, P. & Villevieille, C. Composite electrode (LiNi0.6Mn0.2Co0.2O2) engineering for thiophosphate solid-state batteries: morphological evolution and electrochemical properties. ACS Energy Lett. 8, 4957–4965 (2023). | ★ NMC 2 차 입자가 고압 · 긴 압축에서 깨진다는 인용처 (R7 · 질문 d) — 카드 없음 · ⚠ `jeong2024_…` 의 [17] 은 같은 저자 · 같은 해 ACS Energy Lett. 8, **4531** 로 적는다 (다른 논문인지 [미확인]) |
+| [14] | Perrenot, P. et al. Room‐temperature sintering of amorphous thiophosphate solid electrolyte (Li3PS4): coupling morphological evolution to electrochemical properties. Adv. Funct. Mater. https://doi.org/10.1002/adfm.202310739 (2024). | ★ *"high pressure (>300 MPa) and long compression times (in the order of several hours)"* 의 인용처 (치밀화) — 시간 의존 치밀화 (단계 4 · M0 · 질문 a · c) · 원전은 유지 시간이 전체 기공을 바꾸는지를 자리마다 다르게 적음 (p.4 ↔ p.13) · 카드 있음 `perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem` (`jeong2024_…` [20] · `korjus2025_…` [18] · `thompson2026_…` [2] 가 인용만) |
+| [15] | Perrenot, P., Bayle-Guillemaud, P. & Villevieille, C. Composite electrode (LiNi0.6Mn0.2Co0.2O2) engineering for thiophosphate solid-state batteries: morphological evolution and electrochemical properties. ACS Energy Lett. 8, 4957–4965 (2023). | ★ NMC 2 차 입자가 고압 · 긴 압축에서 깨진다는 인용처 (R7 · 질문 d · 원전에서 압력 쪽은 LPS 없이 누른 NMC 의 겉넓이뿐이고, 긴 압축 쪽은 유지 10 분 → 15 시간에 1.72 [카드 산술] → 1.80 µm⁻¹ 로 거의 그대로) — 카드 있음 `perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage` · `jeong2024_…` 의 [17] 이 적은 ACS Energy Lett. 8, **4531** 도 같은 논문으로 읽힌다 (저자 셋 · 해 · 권 같음 · 쪽은 4957–4965 가 맞음) |
 | [22] | Koerver, R. et al. Capacity fade in solid-state batteries: interphase formation and chemomechanical processes in nickel-rich layered oxide cathodes and lithium thiophosphate solid electrolytes. Chem. Mater. 29, 5574–5582 (2017). | ★ 압축 뒤 *"pressure relaxation"* 의 인용처 (질문 b · 단계 6) — 카드 없음 (정본 `koerver2018_…` 은 다른 논문) |
 | [1] | Randau, S. et al. Benchmarking the performance of all-solid-state lithium batteries. Nat. Energy 5, 259–270 (2020). | 셀 수준 벤치마크 · 목표 비에너지 (250–400 Wh kg⁻¹) 의 출처 — 카드 없음 (`beutl2024_…` 가 인용만) |
 | [11] · [13] · [10] · [16] · [31] | Doux 2020 · Cronau 2021 · Minnmann 2021 · Bielefeld 2019 · Ohno 2020 | 정본 카드 있음 (`doux2020_pressure_effects_sulfide_se_jmca` · `cronau2021_stack_pressure_ionic_conductivity` · `minnmann2021_jes_charge_transport_bottlenecks` · `bielefeld2019_microstructural_modeling_composite_cathode` · `ohno2020_interlab_ionic_conductivity_argyrodite`) |
@@ -403,7 +403,7 @@ NMC 622 (단결정) · Li₆PS₅Cl · In 박을 21 개 연구 그룹에 보내 
 6. R0 에 들어간 저항 성분 (분리막 벌크 · 입계 · 접촉 · 배선) 의 분리.
 7. 최선 셀 셋의 In > 85 at% 가 합금 조립 방향 때문인지 (저자 추정 · 미보고).
 8. 그림 2a 의 39 셀 ↔ 그림 1d 'working 39' 의 같은 집합 여부 (Q3 · J1 · P1).
-9. [15] Perrenot 2023 의 쪽 (4957 ↔ 다른 카드의 4531).
+9. [15] Perrenot 2023 의 쪽 (4957 ↔ 다른 카드의 4531) → 풀림: 원문 첫 쪽 8, 4957–4965.
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것 · 2026-11-16)
 - 본문 11 쪽 + SI 42 쪽을 글자 층 추출로 전부 읽고, SI 표 2–20 의 글자 색 (파랑 = 계산 · 가정) 을 span 색으로 가렸다.  서지 = 본문 첫 쪽 (제목 · 저자 55 · 접수 · 수락 · 온라인 · DOI) · 머리글 (Nature Energy | Volume 9 | October 2024 | 1310–1320) · p.1319 (교신 · 기여 · 연구비 · 심사) · p.1320 (CC BY 4.0 · 소속 36).  SI 첫 쪽 = 같은 제목 · DOI.  원문 낱말 셈: DEM · discrete · simulation = 0 · triplicate 2 (p.1310 · p.1316) · immense = 0.

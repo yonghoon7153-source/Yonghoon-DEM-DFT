@@ -606,7 +606,7 @@ Au 100 nm = 19.32 g cm⁻³ × 10⁻⁵ cm ÷ 196.97 = 9.81 × 10⁻⁷ mol cm�
 | 19 | Krauskopf, Richter, Zeier, Janek · *Chem. Rev.* 120, 7745 (2020) | Li 금속 계면 리뷰 | 없음 |
 | 20 | Singh … Janek · *Cell Rep. Phys. Sci.* 3, 101043 (2022) | 계면 관찰 | 없음 |
 | 21 | Raj … Aetukuri · *Nat. Mater.* 21, 1050 (2022) | 필라멘트 (전자 전도) | 없음 |
-| 22 | Lewis … McDowell · *Nat. Mater.* 20, 503 (2021) | ★ operando CT 공극 · 계면상 | 없음 (목록 표 2 #5) |
+| 22 | Lewis … McDowell · *Nat. Mater.* 20, 503 (2021) | ★ operando CT 공극 · 계면상 | 카드 있음 `lewis2021_operando_xct_void_interphase_li_lsps_contact_loss` |
 | 23 | Kasemchainan … Bruce · *Nat. Mater.* 18, 1105 (2019) | 임계 박리 전류 · LPSCl | 없음 (목록 표 2 #2) |
 | 24 | Wang, Choudhury, Sakamoto · *Joule* 3, 2165 (2019) | 적층압 · 전류 | ✅ `wang2019_li_se_interface_dynamics_stack_pressure_current_density` |
 | 25 | Shen, Dixit, Xiao, Hatzell · *ACS Energy Lett.* 3, 1056 (2018) | 공극 · CT | 없음 |
@@ -626,7 +626,7 @@ Au 100 nm = 19.32 g cm⁻³ × 10⁻⁵ cm ÷ 196.97 = 9.81 × 10⁻⁷ mol cm�
 | 39 | Nelson, Sandoval … McDowell · *ACS Energy Lett.* 9, 6085 (2024) | operando CT (같은 그룹) | 없음 |
 | 40 | Spencer-Jolly … Bruce · *ACS Appl. Mater. Interfaces* 13, 22708 (2021) | 단락 CT | 없음 |
 | 41 | Doux … Meng · *Adv. Energy Mater.* 10, 1903253 (2020) | 적층압 · 단락 | ✅ `doux2020_stack_pressure_assb` |
-| 42 | Ning … Bruce · *Nat. Mater.* 20, 1121 (2021) | 균열 먼저 · Li 뒤 (CT) | 없음 (목록 '그 밖') |
+| 42 | Ning … Bruce · *Nat. Mater.* 20, 1121 (2021) | 균열 먼저 · Li 뒤 (CT) | 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | 43 | Hao … Shearing · *Nano Energy* 82, 105744 (2021) | 황화물 필라멘트 CT | 없음 |
 | 44 | Ning … Bruce · *Nature* 618, 287 (2023) | spallation · wedge-opening | 없음 (목록 '그 밖') |
 | 45 | Yu & Siegel · *ACS Appl. Mater. Interfaces* 10, 38151 (2018) | SE 미세구조 | 없음 |

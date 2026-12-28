@@ -217,7 +217,7 @@
 | LLZO HIP: 새 상 없음 · 불투명 → 반투명 (xlsx: 132 MPa · 1180 °C · > 99 % · 0.12 mS/cm) | [33] Sugata 2018 | p.3939 · Fig. 3b |
 | 가넷 소결의 모분말 불필요 | [34] Huang 2018 | p.3939 |
 | 특정 결정 방위 양극 입자가 다결정보다 성능 좋음 | [35] Zahiri 2021 | p.3940 |
-| 단축 가압의 국소 미세구조 차 → 셀에 치명적 | [17] Dixit 2020 (Matter) · [57] Dixit 2020 (ACS AEM) | p.3940 |
+| 단축 가압의 국소 미세구조 차 → 셀에 치명적 | [17] Dixit 2020 (Matter · 원전은 가압 방식을 견주지 않음 · "누르는 법에 따라 펠릿 안 기공 크기가 고르지 않을 수 있다" 는 말과 금이 기공 많은 자리로 자란다는 관찰 · 그 논문 p.2146) · [57] Dixit 2020 (ACS AEM) | p.3940 |
 | 단축 → 기공 · 뚜렷한 입계 → 성능 제한 | [58]–[63] (LLZO 입계 · Li 필라멘트 · 기공 연결성) | p.3940 |
 | LLTO 영률 HIP ~223 'MPa' ↔ 보통 소결 192 'MPa' | [64] Cooper 2014 — ⚠ 인쇄 단위 MPa (세라믹 영률로는 GPa 여야 맞아 보인다 [카드 추론] · 원문 확인 전 [미확인]) | p.3941 |
 | ≈1000 사이클 · WIP 가 층 밀도 · 계면 접착 · Li 석출 균일성 · SE 건전성을 높임 | [69] Lee 2020 (Nat. Energy · Ag–C 음극) | p.3941 |
@@ -459,7 +459,7 @@ LiOH + LiCl (2 : 1) 볼밀 → 350 °C · 6 h 용융 → 대기 급랭 → 글�
 | 30 | Swinkels, F. B.; Wilkinson, D. S.; Arzt, E.; Ashby, M. F. Mechanisms of Hot-Isostatic Pressing. Acta Metall. 1983, 31 (11), 1829−1840. | HIP 기전 지도 (M0 계보) | 없음 — 후보 표 N-65 |
 | 69 | Lee, Y. G.; Fujiki, S.; Jung, C.; Suzuki, N.; Yashiro, N.; Omoda, R.; Ko, D. S.; Shiratsuchi, T.; Sugimoto, T.; Ryu, S.; Ku, J. H.; Watanabe, T.; Park, Y.; Aihara, Y.; Im, D.; Han, I. T. High-Energy Long-Cycling All-Solid-State Lithium Metal Batteries Enabled by Silver−Carbon Composite Anodes. Nat. Energy 2020, 5 (4), 299−308. | ★ LPSCl 계 파우치 셀 WIP 490 MPa — 양산 조건의 원전 · 복합 양극의 WIP 뒤 기공 값이 있는지 (i · 단계 5) | 없음 (`spencerjolly2023_*` · `minnmann2021_jes_*` 가 인용만) |
 | 71 | Kitajima, S.; Ryu, S.; Ku, J.; Kim, S.; Park, Y.; Im, D. Methodology for Enhancing the Ionic Conductivity of Superionic Halogen-Rich Argyrodites for All-Solid-State Lithium Batteries. Mater. Today Commun. 2021, 28, 102727. | LPSCl 계 파우치 WIP 490 MPa (xlsx 10 번) — 조건 · 밀도 (a · i) | 없음 (`he2023_*` · `feng2020_*` 가 인용만) |
-| 17 | Dixit, M. B.; Singh, N.; Horwath, J. P.; Shevchenko, P. D.; Jones, M.; Stach, E. A.; Arthur, T. S.; Hatzell, K. B. In Situ Investigation of Chemomechanical Effects in Thiophosphate Solid Electrolytes. Matter 2020, 3 (6), 2138−2159. | '단축 가압의 국소 미세구조 차가 셀에 치명적' 의 근거 + 이 논문 단층 방법의 출처 (SI ref 28) — 황화물 펠릿의 기공 불균일 (a · j · 단계 7) | 없음 |
+| 17 | Dixit, M. B.; Singh, N.; Horwath, J. P.; Shevchenko, P. D.; Jones, M.; Stach, E. A.; Arthur, T. S.; Hatzell, K. B. In Situ Investigation of Chemomechanical Effects in Thiophosphate Solid Electrolytes. Matter 2020, 3 (6), 2138−2159. | '단축 가압의 국소 미세구조 차가 셀에 치명적' 의 근거 + 이 논문 단층 방법의 출처 (SI ref 28) — 황화물 펠릿의 기공 불균일 (a · j · 단계 7) | 카드 있음 `dixit2020_in_situ_xct_thiophosphate_lps_interphase_microstructure_fracture` |
 | 64 | Cooper, C.; Sutorik, A. C.; Wright, J.; Luoto, E. A.; Gilde, G.; Wolfenstine, J. Mechanical Properties of Hot Isostatically Pressed Li0.35La0.55TiO3. In Advanced Engineering Materials; Wiley-VCH Verlag, 2014; Vol. 16, pp 755−759. | LLTO 영률 '223 ↔ 192 MPa' 의 단위 확인 | 없음 |
 | 70 | Coeler, M.; van Laack, V.; Langer, F.; Potthoff, A.; Höhn, S.; Reuber, S.; Koscheck, K.; Wolter, M. Infiltrated and Isostatic Laminated Ncm and Lto Electrodes with Plastic Crystal Electrolyte Based on Succinonitrile for Lithium-Ion Solid State Batteries. Batteries 2021, 7 (1), 11. | '200 Bar · 70 °C · 10 min' 등방 적층 (xlsx 28 번) — Fig. 3a 의 'WIP 70 °C' 표지가 200 MPa 인지 20 MPa 인지 | 없음 |
 

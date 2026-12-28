@@ -86,7 +86,7 @@
 | 코팅 | **Li₂O–ZrO₂ (LZO) · 두께 5 nm** ("uniformly coated") | p.301 · `Fig. 1e` (TEM 한 장 · 노란 점선 두 줄 사이 5 nm 표시) |
 | 코팅법 | **졸–겔**: 무수 2-프로판올 · 리튬 메톡사이드 (메탄올 중 10 %) · 지르코늄(IV) 테트라프로폭사이드 = **200 : 20 : 1 (몰)** 용액에 NMC 분산 1 h 교반 → 50 °C 수조에서 진공 증발 (초음파 연속) → 여과 → **공기 중 300 °C 1 h** | p.306 |
 | 코팅의 Li : Zr 비 · 결정성 · 함량 (wt%) | **원문에 없다** — 용액 속 Li : Zr = 20 : 1 은 코팅 속 비가 아니다 (여과로 용액이 빠진다) [카드 해석] | p.306 |
-| 출처 | "Based on our previous results" = ref 40 (Ito 2014 *J. Power Sources* 248, 943 · LZO 코팅 NCA + 황화물) | p.301 |
+| 출처 | "Based on our previous results" = ref 40 (Ito 2014 *J. Power Sources* 248, 943 · LZO 코팅 NCA + 황화물 · 그 조리법은 200 : 2 : 1 (몰) · 350 °C 1 h 로 위와 다르다 (p.944) · 카드 있음 `ito2014_li2o_zro2_coated_nca_li2s_p2s5_graphite_all_solid_state_1ah_cell`) | p.301 |
 | 복합 양극 | LZO-NMC : SE (< 1 µm) : 탄소 나노섬유 : PTFE = **85 : 15 : 3 : 1.5 (질량)** · 탈수 자일렌 · **건식 필름 공정** · ≈100 µm · **6.8 mAh cm⁻²** · 이슬점 < −50 °C 건조실 | p.306–307 · ✎ 그대로 합하면 NMC 81.3 wt% (`Table S3` 'AM ratio 86 %' 와 다름 · 정의 미기재) |
 | 면 용량 ↔ 질량 | ✎ 6.8 mAh cm⁻² ÷ 215 mAh g⁻¹ ≈ **31.6 mg cm⁻²** NMC (`Fig. 4a` 표지로도 ≈30 mg cm⁻²) | ✎ 우리 산수 |
 | 작은 SE 입자 | 접촉 면적 · 양극 밀도를 올리려고 < 1 µm — 부반응 우려는 "이 조건에서 유의하지 않았다" | p.306 |

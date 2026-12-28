@@ -80,7 +80,7 @@
 
 **(ii) CAM/SE 계면 반응 (§2.1.2, Fig 3)**
 - Ni-rich NCM/NCA는 **O와 S의 화학퍼텐셜 불일치** → space-charge layer + parasitic 계면 반응. 고전압·고SOC(>~4.2 V)서 **격자 산소 방출** → 방출된 O가 SE의 S를 산화 → **SOₓ(전자절연) 형성** + **Ni⁴⁺→Ni²⁺ 부분환원**(TM dissolution) → CAM 표면 구조 붕괴 + rock-salt 상 형성 (Fig 3a 모식).
-- **Banerjee et al. (ref 51, first-principles)**: Ni-rich NCA와 LPSCl은 **화학적으로 비호환** → **LiCl, Li₃PO₄, NiS₂**가 지배적 계면 산물로 자발 형성 (Fig 3b = pseudo-binary phase diagram LPSCl–delithiated NCA; Fig 3c = AIMD 50 ps 후 원자구조, LiCl·Li₃PO₄·NiS₂ 형성 가시화).
+- **Banerjee et al. (ref 51, first-principles)**: Ni-rich NCA와 LPSCl은 **화학적으로 비호환** → **LiCl, Li₃PO₄, NiS₂**가 지배적 계면 산물로 자발 형성 (Fig 3b = pseudo-binary phase diagram LPSCl–delithiated NCA (원전 Fig. 4a 는 *"discharged NCA"* · AIMD 는 절반 충전); Fig 3c = AIMD 50 ps 후 원자구조, LiCl·Li₃PO₄·NiS₂ 형성 가시화).
 - TEM+EELS(ref 64)·synchrotron XAS(refs 51,65): TM 환원·산소 손실·SE 분해가 **동시 발생** → 화학·구조 열화의 강한 coupling.
 - **열폭주**: Kim et al. (ref 66) — 황화물 ASSB도 Ni-rich NCM–LPSCl 복합에서 **~150 °C에서 thermal runaway/폭발** (inert Ar 분위기에서도) → CAM 산소 방출의 위험성. 반대로 **LiFePO₄는 P–O 결합(polyanion)이 강해 350 °C까지 산소 방출 억제** → LPSCl과 발열반응 안 함. ⭐(P–O > P–S 결합 강도 = O-doping 동기)
 
@@ -287,7 +287,7 @@ Li metal(3860 mAh/g, −3.04 V vs SHE)은 에너지밀도 최강이나 황화물
 | Fig 2a | LPSCl S 2p/P 2p XPS 산화 진화(PSₓ⁻/sulfate) | 산화 분해산물 XPS — 우리 xps_reference_sei.csv 검증축 |
 | Fig 2b | ToF-SIMS PO₂⁻/PO₃⁻ fragment 공간분포(cycling) | phosphate 분해종 누적 |
 | **Fig 3a** | NCA 고SOC 산소방출 → SE 산화 → rock-salt + LPSCl 산화층 모식 | CAM 산소-SE 반응 인과 도식(deck) |
-| **Fig 3b,c** | LPSCl–delithiated NCA pseudo-binary phase diagram + **AIMD 50 ps → LiCl·Li₃PO₄·NiS₂** | **계면 비호환 산물 = 우리 interface_reactivity·Banerjee와 비교**(LiCl/Li₃PO₄ 공통) |
+| **Fig 3b,c** | LPSCl–delithiated NCA (원전은 *"discharged NCA"*) pseudo-binary phase diagram + **AIMD 50 ps → LiCl·Li₃PO₄·NiS₂** | **계면 비호환 산물 = 우리 interface_reactivity·Banerjee와 비교**(LiCl/Li₃PO₄ 공통) |
 | Fig 4a | carbon 유/무 양극 ToF-SIMS POₓ⁻(carbon이 phosphate↑) | CA가 SE 분해 촉매 |
 | **Fig 4b** | **carbon 함량 dilemma** 모식 (저C=활용↓ / 과C=분해↑·Li⁺ 방해) | **[KimCA] 0D/1D 결과의 리뷰 도식** (ref 69=우리그룹) |
 | **Fig 5a,b** | LPS S 2p/P 2p XPS, Li 증착 전후(Li₂S/Li₃P/LiCl, reduced P) | 환원 분해산물 — 우리 grand-potential 환원산물(Li₃P+Li₂S+LiCl) 검증 |

@@ -787,7 +787,7 @@ ref 22 는 **MACE-MP-0 원판**(arXiv:2401.00096, MPtrj 학습)이다. 검증은
 | 🟡 **5** | **ref 26 — Xie et al., "InterOptimus", *J. Energy Chem.* 106, 631 (2025)** | Guo 의 MACE 계면 정확도 주장(0.79 J m⁻²)의 출처이자, `wu2026…` `Fig. 11` 의 원전. **두 인용이 서로 다른 값을 말한다** — 원전에서 확정해야 한다 |
 | 🟡 **6** | **ref 43 — Takahashi et al., *J. Power Sources* 226, 61 (2013)** | Li₃PO₄ 가 *"전자절연 + 이온전도"* 라는 §10-① 근거의 원전 |
 | 🟡 **7** | **ref 8 — Kaeli, …, Chueh, "Decoupling first-cycle capacity loss mechanisms in sulfide solid-state batteries", *EES* 18, 1452 (2025)** | **실험 쪽**에서 계면 손실을 분해한 최신 편. 우리 §H 의 "실험축 요구사항" 을 아는 데 필요 |
-| ⚪ **8** | ref 13 Tang/Ong 2018 (Na-ASSB 계면 제1원리) · ref 18 Ding 2016 (에피택시 기판 선택) | 계면 모델 구축 방법 원전 (우리가 슬랩을 만들 때) |
+| ⚪ **8** | ref 13 Tang/Ong 2018 (Na-ASSB 계면 제1원리 · 카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches`) · ref 18 Ding 2016 (에피택시 기판 선택) | 계면 모델 구축 방법 원전 (우리가 슬랩을 만들 때) |
 
 ---
 

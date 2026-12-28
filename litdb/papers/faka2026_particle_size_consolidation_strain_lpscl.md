@@ -252,7 +252,7 @@ DEM (실측 PSD) 은 작은 입자 · 넓은 PSD 에서 응력 요동이 크고 
 | 13 | O. Korjus, S. Mitra, Q. Berrod, et al., *Energy Storage Mater.* 82 (2025): 104589 | ★ Li₆PS₅Cl in situ 치밀화 · 큰 입자 파쇄 (paper 5 의 같은 축) |
 | 14 | C. A. Heck, T. Scharmann, M. Osenberg, et al., *Batteries & Supercaps* 7 (2024): 202300487 | 황화물 분리막 캘린더링 · 스프링백 |
 | 19 | M. Alabdali, F. M. Zanotto, M. Chouchane, et al., *Energy Storage Mater.* 70 (2024): 103527 | 정본 카드 `dem_mechanical_stresses_ssb_electrode_cycling` — DEM 물성 출처 |
-| 21 | M. Kodama, A. Ohashi, and S. Hirai, *J. Power Sources Adv.* 4 (2020): 100019 | 단일 SE 입자 고압 XCT (접촉 면적 · 구형도 증가) |
+| 21 | M. Kodama, A. Ohashi, and S. Hirai, *J. Power Sources Adv.* 4 (2020): 100019 | 단일 SE 입자 고압 XCT (접촉 면적 · 구형도 증가 — 원전 본문은 처음 값이 낮은 입자로 한정 · 처음 구형도가 높던 입자는 줄어듦 · `kodama2020_single_particle_…`) |
 | 22 | V. Faka, M. T. Agne, M. A. Lange, et al., *J. Am. Chem. Soc.* 146 (2024): 1710–1721 | 압력 유도 전위 (Li₆PS₅Br) |
 | 25 | C. Sun and D. J. W. Grant, *Pharm. Dev. Technol.* 6 (2001): 193–200 | 입자 탄성 변형이 Heckel 에 미치는 영향 — in-die ↔ out-of-die |
 | 26 | V. Faka, M. T. Agne, P. Till, et al., *Energy Adv.* 2 (2023): 1915–1925 | 활성화 부피 (miss2026 AMI 카드 §10-5 가 쓴 값의 원전) |

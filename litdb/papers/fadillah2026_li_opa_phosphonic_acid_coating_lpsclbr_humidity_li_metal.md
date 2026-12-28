@@ -13,7 +13,7 @@
 > elements: Li, P, S, Cl, Br, O, C, H, Ni, Co, Mn, Nb, Cu
 > methods: dft, mlip, functional, xps, ftir, raman, xrd, eis, ccd, ctta, cv, fib-sem, tem
 
-> 🔗 **관련 카드**: `qian2026_decanoate_coating_lpscl_moisture_interface` (**데칸산 (C10 카복실산) 2 wt% 를 LPSCl 에 입힌 같은 발상의 원전** — 습도 · 계산 견줌은 §3c · §7 · §13 · 그 카드 §3d 표가 이 논문을 2 차 인용함 → §9 대조) · `deng2026_polysulfate_layer_moisture_oxidation_lpsc` (표면 S²⁻ 개시 중합 · 13 % RH) · `lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm` (SBS 고분자 · 드라이룸 이슬점 −50 °C 60 min — 이 논문과 **같은 이슬점**) · `seol2023_ga_substitution_li6ps5cl_moisture_stability` (조성으로 수분 내성) · `aktekin2024_operando_xps_lpscl_decomposition` (같은 Janek 계열 · CTTA 원전 [45] 은 그 카드와 다른 논문 · 카드 없음 → §17).
+> 🔗 **관련 카드**: `qian2026_decanoate_coating_lpscl_moisture_interface` (**데칸산 (C10 카복실산) 2 wt% 를 LPSCl 에 입힌 같은 발상의 원전** — 습도 · 계산 견줌은 §3c · §7 · §13 · 그 카드 §3d 표가 이 논문을 2 차 인용함 → §9 대조) · `deng2026_polysulfate_layer_moisture_oxidation_lpsc` (표면 S²⁻ 개시 중합 · 13 % RH) · `lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm` (SBS 고분자 · 드라이룸 이슬점 −50 °C 60 min — 이 논문과 **같은 이슬점**) · `seol2023_ga_substitution_li6ps5cl_moisture_stability` (조성으로 수분 내성) · `aktekin2024_operando_xps_lpscl_decomposition` (같은 Janek 계열 · CTTA 원전 [45] 은 그 카드와 다른 논문 · 카드 없음 → §17) · `fadillah2026_fluoropyridine_molecular_coating_lpsclbr_li_metal_nmc811` (같은 1저자의 다음 논문 · 플루오로피리딘 분자 코팅 · 이 논문을 [22] 로 인용).
 
 > **저자**: Laras Fadillah · Leonie Braks · Jihoon Oh · Mingliang Liu · Hanna Türk · Davide Tisi · Mounir Mensi · Michele Ceriotti · **Jang Wook Choi\*** · **Ali Coskun\*** (Univ. Fribourg 화학과 · 서울대 화학생물공학부 · EPFL 재료연구소 · EPFL ISIC Sion). 계산 쪽 (Türk · Tisi · Ceriotti) = PET-MAD 를 만든 EPFL 그룹 ([52]–[54] 자기 인용).
 >

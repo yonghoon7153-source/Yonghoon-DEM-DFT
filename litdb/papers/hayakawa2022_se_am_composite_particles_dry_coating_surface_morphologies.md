@@ -375,7 +375,7 @@
 | [21] | H. Nakamura, T. Kawaguchi, T. Masuyama, A. Sakuda, T. Saito, K. Kuratani, S. Ohsaki, S. Watano, Dry coating of active material particles with sulfide solid electrolytes for an all-solid-state lithium battery, J. Power Sources 448 (2020) 227579. | `nakamura2020_…` | "응력을 풀어 준다" 는 인용의 출처 |
 | [28] · [29] | Z. Siroma 외, J. Power Sources 316 (2016) 215–223 · T. Asano 외, J. Electrochem. Soc. 164 (14) (2017) A3960–A3963. | `siroma2016_…` · `asano2017_…` | 전도도를 가르는 법 · SOC 의존 |
 | [30] | A. Sakuda, A. Hayashi, M. Tatsumisago, Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery, Sci. Rep. 3 (2013) 1–5. | `sakuda2013_sulfide_mechanical_property` | 상온 합체 |
-| [35] | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Osada, T. Sasaki, LiNbO3-coated LiCoO2 as cathode material for all solid-state lithium secondary batteries, Electrochem. Commun. 9 (7) (2007) 1486–1490. | 없음 (받을 논문 77번) | LiNbO₃ 층 |
+| [35] | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Osada, T. Sasaki, LiNbO3-coated LiCoO2 as cathode material for all solid-state lithium secondary batteries, Electrochem. Commun. 9 (7) (2007) 1486–1490. | 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` | LiNbO₃ 층 |
 | [36] | H. Masuda, K. Matsushita, D. Ito, D. Fujita, N. Ishida, Dynamically visualizing battery reactions by operando Kelvin probe force microscopy, Commun. Chem. 2 (2019) 140. | 없음 | 충전 · 방전의 전위 분포가 다르다는 근거 — §4-5 의 갈림을 가를 원전 |
 
 ## 17. [미확인] 목록

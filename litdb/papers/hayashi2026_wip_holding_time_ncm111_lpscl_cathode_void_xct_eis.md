@@ -423,7 +423,7 @@ void ratio 와 두께는 뺀 뒤 값이다. 첫 호의 폭은 두 카드 모두 
 | [33] | König, C.; Ramanayagam, A.; Kraus, J.; Roling, B. On the Origin of Anode and Cathode Contributions to the Impedance of All-Solid-State Batteries. Batt. Supercaps 2024, 7, No. e202300578. | 없음 — 두 호의 귀속 근거 |
 | [31] | Hori, S.; Kanno, R.; … Ivers-Tiffée, E. Understanding the impedance spectra of all-solid-state lithium battery cells with sulfide superionic conductors. J. Power Sources 2023, 556, No. 232450. | 없음 — R3 을 음극 쪽으로 본 근거 |
 | [32] | Faka, V.; … Zeier, W. G. Pressure-Induced Dislocations and Their Influence on Ionic Transport in Li+-Conducting Argyrodites. J. Am. Chem, Soc. 2024, 146, 1710. | 없음 |
-| [28] | Zhang, W.; … Janek, J. ACS Appl. Mater. Interfaces 2018, 10, 22226. | 없음 (받을 목록에 있음) |
+| [28] | Zhang, W.; … Janek, J. ACS Appl. Mater. Interfaces 2018, 10, 22226. | 카드 있음 `zhang2018_lgps_lco_cathode_interface_degradation_lnto_coating_xps_stem` |
 | [30] | Morino, Y. Electrochemisty 2022, 90, No. 027001. | 없음 (받을 목록에 있음) |
 | [25] | Campéon, B. D. L.; Rajendra, H. B.; Yabuuchi, N. ChemSusChem 2024, 17, No. e202301054. | 없음 (받을 목록에 있음) |
 

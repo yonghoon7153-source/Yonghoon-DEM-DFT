@@ -176,7 +176,7 @@ NMC811 은 리튬이 들어가면 부피가 ≈7 % 늘고 액체가 없는 전�
 | 68 MPa | 0.116 | 0.341 | 0.652 | 0.833 | 0.943 | 0.983 | 0.995 | 0.997 | — |
 - [판독] 정규화 누적 (각 곡선 끝 = 1) · C/20 (캡션) · 겹친 표지 일부는 눈 판독 (digitized.csv note).  [카드 산술] 중앙 지름 **0.61 → 0.80 (9 MPa) · 0.80 µm (68 MPa)** — 팽창 판에서 작은 기공의 **몫** 이 줄어 분포가 **큰 쪽으로** 옮겨졌다.
 - 저자: 9 MPa 에서 *"small and intermediate pores (0.2–2.6 μm) are significantly reduced and shifted toward smaller diameters, while larger pores (3–4.6 μm) are preserved"* · 68 MPa *"the disappearance of larger pores (>3 μm) and the reduction in smaller pore volume fractions (<=1.4 μm) point to enhanced densification"* (p.10–11) — 'smaller diameters 쪽' 은 그림의 꼴과 반대 [판독 · 카드 해석] · 변화 없음 판에도 3 µm 넘는 기공이 없다 (3.0 에서 1.000) → '사라짐' 은 9 MPa 대비 · 9 MPa 판의 3–4.6 µm 기공은 원 구조에 없던 크기 — 분리 기구가 없는 연속체에서 기공이 커지는 경로 · 총 기공 부피 · 계산 도구 [미확인].
-- *"consistent with experimental findings reported in the literature,[65,67]"* (p.11) — [65] Sakka 2022 (`sakka2022_…`) · [67] Yamamoto 2020 (카드 없음) — 정성 문장뿐 · 숫자 대조 없음.
+- *"consistent with experimental findings reported in the literature,[65,67]"* (p.11) — [65] Sakka 2022 (`sakka2022_…`) · [67] Yamamoto 2020 (`yamamoto2020_…` · 원전에 양극의 압력별 기공은 없음) — 정성 문장뿐 · 숫자 대조 없음.
 
 ### 3-11. SE 굴곡도 τ (그림 10 · §5.3 · p.11–12 · `fig_10.png` · `txt_p11_p12_tortuosity_values.png`)
 - *"geometric tortuosity (τ) of the SE phase, which quantifies the effective pathway length for Li⁺ transport through the contiguous SE network"* · C/10 방전 한 번 뒤 · **GeoDict 2024 DiffuDict** (Math2Market) · *"using a standard desktop computer"* · 변화 없음 **τ = 7.736** · 9 MPa **8.182** (+5.8 % [카드 산술]) · 68 MPa **7.765** (+0.4 %) [인쇄 p.11].
@@ -392,7 +392,7 @@ CGMD 습식 제조 (LAMMPS · 슬러리 → 건조 (탄소-바인더-용매 영�
 | [16] | S. B. H. Ali, M. Alabdali, V. Viallet, V. Seznec, A. A. Franco, J. Power Sources 2025, 630, 236131. | 같은 구조의 전기화학 틀 (1 편) | `benhadjali2025_cgmd_calendering_to_3d_electrochemistry_assb_cathode` |
 | [41] | M. Alabdali, F. M. Zanotto, M. Duquesnoy, A.-K. Hatz, D. Ma, J. Auvergniot, V. Viallet, V. Seznec, A. A. Franco, J. Power Sources 2023, 580, 233427. | 구조 원 출처 (CGMD) | `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` |
 | [40] | M. Alabdali, F. M. Zanotto, M. Chouchane, A. C. Ngandjong, V. Viallet, V. Seznec, Y. S. Meng, A. A. Franco, Energy Storage Mater. 2024, 70, 103527. | 같은 그룹 DEM 사이클 응력 | `dem_mechanical_stresses_ssb_electrode_cycling` |
-| [38] | M. So, T. Yano, A. Permatasari, V. L. Nguyen, G. Inoue, Adv. Funct. Mater. 2025, 2423877. | ★ 표 1 의 DEM · 3D · 소성 Yes (실리콘 · 전고체) — 질문 e · k · l | 없음 (papers/ ls · grep '2423877') |
+| [38] | M. So, T. Yano, A. Permatasari, V. L. Nguyen, G. Inoue, Adv. Funct. Mater. 2025, 2423877. | ★ 표 1 의 DEM · 3D · 소성 Yes (실리콘 · 전고체) — 질문 e · k · l | 카드 있음 `so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation` |
 | [69] | B. A. Budiman, A. Saputro, S. Rahardian, M. Aziz, P. Sambegoro, I. P. Nurprasetio, J. Energy Storage 2022, 52, 104810. | 표 1 의 FEM · 전고체 · 3D · 소성 Yes (균질 전극) — 질문 c · l | 없음 |
 | [18] | A. M. Boyce, E. Martínez-Pa˜neda, A. Wade, Y. S. Zhang, J. J. Bailey, T. M. M. Heenan, D. J. L. Brett, P. R. Shearing, J. Power Sources 2022, 526, 231119. | 표 1 의 3D · 소성 Yes · XCT 구조 · 탄성 영역 근거로도 인용 ([18, 56]) — 질문 h · l | 없음 |
 | [39] | H. Hanyu, Y. Bai, S. Benz, T. Weintraut, S. Wang, A. Henss, D. Raabe, J. Janek, Adv. Mater. 2025, 37, 2415006. | 표 1 의 2D 위상장 · 소성 Yes (실리콘) — 질문 g · l | 없음 |
@@ -403,8 +403,8 @@ CGMD 습식 제조 (LAMMPS · 슬러리 → 건조 (탄소-바인더-용매 영�
 | [S8] | Xu, R.; Sun, H.; Vasconcelos, L.S. de; Zhao, K. … J. Electrochem. Soc. 2017, 164, A3333 | NMC ν | `xu2017_nmc532_nanoindentation_modulus_hardness_toughness` |
 | [S3] | Schmidt, C.P.; Sinzig, S.; Gravemeier, V.; Wall, W.A. … Comput. Methods Appl. Mech. Eng. 2023, 417, 116468 | 3D FE 전기화학 + 고체역학 (ρ · 접촉 저항 출처) | 없음 (wishlist 에 이미 있음) |
 | [S1] · [S2] | Bielefeld 2022 JES 169, 020539 · Ruess 2020 JES 167, 100532 | δ_ion · i₀ · OCV · D 출처 | 없음 (Bielefeld 2022 은 wishlist 에 있음) |
-| [54] | A. Lundkvist, P.-L. Larsson, A. H. S. Iyer, E. Olsson, Powder Technol. 2024, 443, 119873. | 'CBD · 기공이 변형을 줄인다' 의 근거 | 없음 (wishlist 에 이미 있음) |
-| [64] · [65] · [67] | Taghikhani 2025 JMPS 198, 106060 · Sakka 2022 JMCA 10, 16602 · Yamamoto 2020 JPS 473, 228595 | 미세구조 변화 · 실험 정합 문장 | `taghikhani2025_…` · `sakka2022_…` · Yamamoto 없음 (wishlist 에 있음) |
+| [54] | A. Lundkvist, P.-L. Larsson, A. H. S. Iyer, E. Olsson, Powder Technol. 2024, 443, 119873. | 'CBD · 기공이 변형을 줄인다' 의 근거 (원문 p.4 가 [54,55] 로 든 말 · 원전에는 그것을 견준 계산이 없음) | 카드 있음 `lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation` |
+| [64] · [65] · [67] | Taghikhani 2025 JMPS 198, 106060 · Sakka 2022 JMCA 10, 16602 · Yamamoto 2020 JPS 473, 228595 | 미세구조 변화 · 실험 정합 문장 | `taghikhani2025_…` · `sakka2022_…` · `yamamoto2020_…` |
 | [14] | A. Neumann, T. R. Hamann, T. Danner, S. Hein, K. Becker-Steinberger, E. Wachsman, A. Latz, ACS Appl. Energy Mater. 2021, 4, 4786. | 미세구조 해상 전기화학 (역학 없음) 선행 | `neumann2021_garnet_3d_structure_grain_boundaries_li_transport` |
 
 ---

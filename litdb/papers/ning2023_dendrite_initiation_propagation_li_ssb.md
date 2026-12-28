@@ -678,7 +678,7 @@ COMSOL [인쇄 SI p.3] · 판 · 메시 · 해법 [미확인] · 시작 = 원통
 ## 16. 인용 카드에 돌려줄 답 (남의 카드는 고치지 않았다 · 메인이 반영)
 
 - **확인 못 함** — 이 호출은 litdb 의 다른 digest 를 볼 수 없다. 메인 세션이 `ning2023` · `05970-4` · `Ning, Z.` · 'Dendrite initiation and propagation' 으로 grep 해서 이 편을 인용한 카드를 찾는다.
-- 이 편이 인용한 문헌 중 litdb 에 카드가 있을 법한 것: [4] Kasemchainan *Nat. Mater.* 18, 1105–1111 (2019) — 형식 예시에 `kasemchainan2019_critical_stripping_current_dendrite_on_plating` 이 litdb 카드로 나온다 (같은 논문인지 메인 대조). [3] Ning *Nat. Mater.* 20, 1121–1129 (2021) · [26] Kinzer · [30] Haslam (Sakamoto 공저) 은 카드 유무 [미확인].
+- 이 편이 인용한 문헌 중 litdb 에 카드가 있을 법한 것: [4] Kasemchainan *Nat. Mater.* 18, 1105–1111 (2019) — 형식 예시에 `kasemchainan2019_critical_stripping_current_dendrite_on_plating` 이 litdb 카드로 나온다 (같은 논문인지 메인 대조). [3] Ning *Nat. Mater.* 20, 1121–1129 (2021) 은 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` · [26] Kinzer · [30] Haslam (Sakamoto 공저) 은 카드 유무 [미확인].
 - 이 편을 인용한 카드에 돌려줄 점:
   - (a) CCD_init 1.0 은 모형값이고 그림과 0.4 자릿수 어긋난다 (§14 ⑥).
   - (b) 젖음각 θ 의 산술 모순 (§14 ①).

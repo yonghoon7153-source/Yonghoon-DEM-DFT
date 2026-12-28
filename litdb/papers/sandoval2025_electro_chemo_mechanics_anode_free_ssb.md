@@ -205,12 +205,12 @@
 | 주장 | 쪽 · 그림 | 인용 1 차 출처 | litdb |
 |---|---|---|---|
 | 다음 충전 때 불완전 접촉 → 불균일 석출 · **공극 둘레 전류 집중 → 수지상·필라멘트가 SSE 를 뚫고 단락** | p. 674 | 14 Kazyak 2022 *Matter* 5, 3912 · 20 · 22 Krauskopf 2019 *ACS AMI* 11, 14463 | — |
-| 필라멘트는 대개 **불균일 고체 접촉 + 전류 집중**에서 시작해 SSE 침투·파괴 확률을 높인다 | p. 676 | 22 · 69 Lewis 2021 *Nat. Mater.* 20, 503 · 70 Vishnugopi 2022 *AEM* 13, 2203671 · 71 Eckhardt 2022 *ACS AMI* 14, 35545 · 72 Vishnugopi 2021 *ACS Energy Lett.* 6, 3734 | — |
+| 필라멘트는 대개 **불균일 고체 접촉 + 전류 집중**에서 시작해 SSE 침투·파괴 확률을 높인다 | p. 676 | 22 · 69 Lewis 2021 *Nat. Mater.* 20, 503 · 70 Vishnugopi 2022 *AEM* 13, 2203671 · 71 Eckhardt 2022 *ACS AMI* 14, 35545 · 72 Vishnugopi 2021 *ACS Energy Lett.* 6, 3734 | 69 ✅ `lewis2021_operando_xct_void_interphase_li_lsps_contact_loss` |
 | 공극 성장 → 전류 집중 → 다음 석출에서 필라멘트 (Li 과잉의 사슬) | p. 676 | 20 · 21 | 21 ✅ |
 | 무음극: 고전류 공극 (`Fig. 3c`) · 불균일 박리 고립 섬 (`Fig. 3d`) 둘 다 **다음 석출에서 필라멘트** | p. 677 · `Fig. 3c,d` | 23 (도식) | — |
 | SSE 파괴 · 필라멘트는 Li 과잉 셀에서 많이 연구됐고 **무음극도 같은 기전으로 '예상'** 된다 (직접 증거 제시 없음) | p. 676 | 52 Ning 2023 *Nature* 618, 287 | — |
 | **두꺼운 CC** → 옆 성장은 좋지만 SSE 에 응력 축적 → **균열 전파 · 필라멘트** | p. 676 · `Fig. 2e` | 52 | — |
-| 적층압 ↔ **SSE 안 Li 침투** · 기계적 파괴 | p. 677 | 59 Vishnugopi 2022 *AEM* 12, 2102825 · 76 Swamy 2018 *JES* 165, A3648 · 77 Ning 2021 *Nat. Mater.* 20, 1121 | — |
+| 적층압 ↔ **SSE 안 Li 침투** · 기계적 파괴 | p. 677 | 59 Vishnugopi 2022 *AEM* 12, 2102825 · 76 Swamy 2018 *JES* 165, A3648 · 77 Ning 2021 *Nat. Mater.* 20, 1121 | 77 ✅ `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | ★ **높은 적층압 → 석출 중 Li 침입 경향 증가** (적층압 딜레마) | p. 677 | 78 Hänsel & Kundu 2021 *Adv. Mater. Interfaces* 8, 2100206 · **79 Doux 2020 *AEM* 10, 1903253** · 80 Fincher 2022 *Joule* 6, 2794 | 79 ✅ `doux2020_stack_pressure_assb` |
 | 고립 Li 는 **크기 의존 항복 강도** 때문에 높은 응력을 받을 수 있다 → Li 변형 증폭 또는 **SSE 파괴** · SSE 역학에도 의존 | p. 675 | 41 Fincher 2020 *Acta Mater.* 186, 215 · 42 Xu 2017 *PNAS* 114, 57 | — |
 | 불균일 응력 → 반응 불균일 · **전류 핫스팟** | p. 675 | 14 | — |
@@ -224,7 +224,7 @@
 | 실험실 적층압 범위 **~1 MPa – 수백 MPa** | p. 675 | 10 Wang 2020 *Nat. Commun.* 11, 5201 · 20 · 22 · 36 Lee 2022 *Joule* 6, 2547 | 10 ✅ `wang2020_lithium_free_insitu_plating_llzo` (같은 묶음) · 36 ✅ `lee2022_thin_insitu_li_void_rewetting_llzo` (같은 묶음) |
 | 실용에서는 **> ~1 MPa 가 걸기 어렵다** | p. 675 | 37 | — |
 | 무음극에서 **> 1 MPa 가 석출 Li 크리프를 촉진** (`Fig. 2c`) | p. 675 · `Fig. 2c` | 10 · 20 · 36 | 10 ✅ · 36 ✅ |
-| Li 의 **점소성** → 옆으로 자라 공극을 메우고 밀착 유지 | p. 675 | 14 · 21 · 38 Lee C. 2021 *ACS Energy Lett.* 6, 3261 | 21 ✅ |
+| Li 의 **점소성** → 옆으로 자라 공극을 메우고 밀착 유지 | p. 675 | 14 · 21 · 38 Lee C. 2021 *ACS Energy Lett.* 6, 3261 | 21 ✅ · 38 ✅ `lee2021_stack_pressure_measurement_li_sulfide_se_interface_evolution` |
 | 고압 + 고온 사이클로 이 기전을 이용한 시도 | p. 675 | 39 · 40 Chang 2021 *Nat. Commun.* 12, 6369 | — |
 | 지그 정렬 불량 · 계면 불균일 → **불균일 적층압** → 불균일 핵생성·성장 · **공칭 적층압 ≠ 국부 응력** | p. 675 | 14 | — |
 | 섬이 합쳐질 때 석출 안 국부 응력이 시공간으로 변함 → 몰부피 (열역학) · 계면 반응속도 | p. 675 | 14 | — |
@@ -661,7 +661,7 @@ Nat. Mater. 관점 논문의 SI 가 출처 없이 1.64 를 썼다 (상대밀도 
 | 35 | Singh 2023 · *Matter* 6, 1463–1483 — Origin of the lithium metal anode instability in solid-state batteries during discharge | 방전 중 Li 금속 음극 불안정 원인 (미세구조 · 석출 조건) | — |
 | 36 | Lee 2022 · *Joule* 6, 2547–2565 — Analyzing void formation and rewetting of thin in situ-formed Li anodes on LLZO | ★ 얇은 in situ Li 공극 · 재젖음 (LLZO) · 적층압 범위 · > 1 MPa 크리프 (⚠ 저자 줄 "Neil, P.") | ✅ `lee2022_thin_insitu_li_void_rewetting_llzo` (같은 묶음) |
 | 37 | Wang 2021 · *Joule* 5, 1371–1390 — Transitioning solid-state batteries from lab to market: linking electro-chemo-mechanics with practical considerations | ★ 실험실 → 시장: > 1 MPa 어려움 · CE > 99.95 % (1,000 사이클) · < 1 MPa 레버 · 폐루프 제어 · SI 에너지밀도 계산기 | — |
-| 38 | Lee 2021 · *ACS Energy Lett.* 6, 3261–3269 — Stack pressure measurements to probe the evolution of the lithium-solid-state electrolyte interface | 적층압 측정으로 Li\|SSE 계면 진화 | — |
+| 38 | Lee 2021 · *ACS Energy Lett.* 6, 3261–3269 — Stack pressure measurements to probe the evolution of the lithium-solid-state electrolyte interface | 적층압 측정으로 Li\|SSE 계면 진화 | ✅ `lee2021_stack_pressure_measurement_li_sulfide_se_interface_evolution` |
 | 39 | Zhang 2020 · *Cell Rep. Phys. Sci.* 1, 100012 — Pressure-driven interface evolution in solid-state lithium metal batteries | 압력 구동 계면 진화 · 공극 회복 | — |
 | 40 | Chang 2021 · *Nat. Commun.* 12, 6369 — Evolving contact mechanics and microstructure formation dynamics of the lithium metal-Li7La3Zr2O12 interface | Li–LLZO 접촉역학 · 미세구조 (고압 + 고온) | — |
 | 41 | Fincher 2020 · *Acta Mater.* 186, 215–222 — Mechanical properties of metallic lithium: from nano to bulk scales | Li 기계 물성 나노 → 벌크 (크기 의존 항복) | — |
@@ -692,7 +692,7 @@ Nat. Mater. 관점 논문의 SI 가 출처 없이 1.64 를 썼다 (상대밀도 
 | 66 | Sanchez 2024 · *J. Am. Chem. Soc.* 146, 4282–4300 — Lithium metal anodes: advancing our mechanistic understanding of cycling phenomena in liquid and solid electrolytes | 액체 · 고체 Li 금속 기전 리뷰 (CE) | — |
 | 67 | Jagger 2023 · *Joule* 7, 2228–2244 — Solid electrolyte interphases in lithium metal batteries | Li 금속 SEI 리뷰 (CE) | — |
 | 68 | Zhu 2015 · *ACS Appl. Mater. Interfaces* 7, 23685–23693 — Origin of outstanding stability in the lithium solid electrolyte materials: Insights from thermodynamic analyses based on first-principles calculations | SSE 안정성 열역학 (CE) | ✅ `zhu2015_esw_grand_potential_origin` |
-| 69 | Lewis 2021 · *Nat. Mater.* 20, 503–510 — Linking void and interphase evolution to electrochemistry in solid-state batteries using operando X-ray tomography | operando X 선 단층 — 공극 · 계면상 진화 | — |
+| 69 | Lewis 2021 · *Nat. Mater.* 20, 503–510 — Linking void and interphase evolution to electrochemistry in solid-state batteries using operando X-ray tomography | operando X 선 단층 — 공극 · 계면상 진화 | ✅ `lewis2021_operando_xct_void_interphase_li_lsps_contact_loss` |
 | 70 | Vishnugopi 2022 · *Adv. Energy Mater.* 13, 2203671 — Asymmetric contact loss dynamics during plating and stripping in solid-state batteries | 석출 vs 박리 비대칭 접촉 상실 | — |
 | 71 | Eckhardt 2022 · *ACS Appl. Mater. Interfaces* 14, 35545–35554 — Interplay of dynamic constriction and interface morphology between reversible metal anode and solid electrolyte in solid state batteries | 동적 수축 · 계면 형태 | — |
 | 72 | Vishnugopi 2021 · *ACS Energy Lett.* 6, 3734–3749 — Challenges and opportunities for fast charging of solid-state lithium metal batteries | 고속 충전 과제 (필라멘트) | — |
@@ -700,7 +700,7 @@ Nat. Mater. 관점 논문의 SI 가 출처 없이 1.64 를 썼다 (상대밀도 
 | 74 | Haslam 2022 · *J. Power Sources* 520, 230831 — The effect of aspect ratio on the mechanical behavior of Li metal in solid-state cells | ★ Li 종횡비 → 기계 거동 · 재분배 · 점착–응력 얽힘 | — |
 | 75 | Shin 2024 · *ACS Energy Lett.* 9, 1035–1042 — Preferential lithium plating in the interfacial void tegion in all-solid-state batteries via pressure gradient-driven lithium-ion flux | 압력 구배 → 공극 영역 우선 석출 · 공극 회복 (⚠ 제목 "tegion") | — |
 | 76 | Swamy 2018 · *J. Electrochem. Soc.* 165, A3648–A3655 — Lithium metal penetration induced by electrodeposition through solid electrolytes: example in single-crystal Li6La3ZrTaO12 garnet | 단결정 LLZTO Li 침투 | — |
-| 77 | Ning 2021 · *Nat. Mater.* 20, 1121–1129 — Visualizing plating-induced cracking in lithium- anode solid-electrolyte cells | 석출 유도 균열 가시화 | — |
+| 77 | Ning 2021 · *Nat. Mater.* 20, 1121–1129 — Visualizing plating-induced cracking in lithium- anode solid-electrolyte cells | 석출 유도 균열 가시화 | ✅ `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | 78 | Hänsel 2021 · *Adv. Mater. Interfaces* 8, 2100206 — The stack pressure dilemma in sulfide electrolyte based Li metal solid-state batteries: a case study with Li6PS5Cl solid electrolyte | LPSCl 적층압 딜레마 (고압 → 침입↑) | — |
 | 79 | Doux 2020 · *Adv. Energy Mater.* 10, 1903253 — Stack pressure considerations for room-temperature all-solid-state lithium metal batteries | 상온 Li 금속 SSB 적층압 고려 (고압 → 침입↑) | ✅ `doux2020_stack_pressure_assb` |
 | 80 | Fincher 2022 · *Joule* 6, 2794–2809 — Controlling dendrite propagation in solid-state batteries with engineered stress | 공학 응력으로 수지상 전파 제어 | — |

@@ -327,7 +327,7 @@ HCl 세척 → 물 헹굼 → 60 °C 건조 → 5 % 디메틸디클로로실란 
 | 40 | Halidan, M., Chandratilleke, G. R., Dong, K. & Yu, A. *AIChE J.* 62, 1023–1037 (2016) | 리본 믹서 점착 DEM — `jadidi2023_…` 가 언급 |
 | 47 | Weinhart, T., Thornton, A. R., Luding, S. & Bokhove, O. *Granul. Matter* 14, 289–294 (2012) | 거칠게 하기 (CG) — 우리 연속장 판독의 원전 후보 · 카드 없음 |
 | 48 | Schutyser, M. et al. *Biotechnol. Bioeng.* 75, 666–675 (2001) | 엔트로피 혼합지수 원전 — 카드 없음 |
-| 50 | Bouvard, D. & Lange, F. *Acta Metall. Mater.* 39, 3083–3090 (1991) | 이원 배위수 (식 8–11 의 원전) — 카드 없음 (같은 저자의 정본 카드 `bouvard2000_hard_soft_powder_densification` · `martinbouvard2003_dem_composite_cold_compaction` 은 **다른 논문**) |
+| 50 | Bouvard, D. & Lange, F. *Acta Metall. Mater.* 39, 3083–3090 (1991) | 이원 배위수 (식 8–11 의 원전) — 카드 있음 `bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio` (같은 저자의 정본 카드 `bouvard2000_hard_soft_powder_densification` · `martinbouvard2003_dem_composite_cold_compaction` 은 **다른 논문**) |
 | 52 | Chandratilleke, G., Yu, A., Bridgwater, J. & Shinohara, K. *AIChE J.* 58, 1099–1118 (2012) | **PSMI 원저** — 같은 날 카드 [`chandratilleke2012_particle_scale_mixing_index`](chandratilleke2012_particle_scale_mixing_index.md) |
 | 53 | Israelachvili, J. N. *Intermolecular and surface forces* (2011) | 식 (13) 의 출처 |
 

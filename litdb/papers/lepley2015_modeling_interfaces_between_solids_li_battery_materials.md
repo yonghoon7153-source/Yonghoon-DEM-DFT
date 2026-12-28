@@ -12,7 +12,7 @@
 > **저자**: **N. D. Lepley** · **N. A. W. Holzwarth**\* — Department of Physics, Wake Forest University, Winston-Salem, North Carolina 27109-7507, USA. 교신 = Holzwarth.
 > 접수 2015-08-31 · 개정 2015-11-10 · 게재 2015-12-01 · PACS 68.35.Md · 82.45.Gj · 82.47.Aa · 자금 NSF DMR-1105485 · 계산 Wake Forest University DEAC cluster · 참고문헌 50 · Crossref 피인용 92 (2026-11-24 조회 · 메타 = 제목 · 저자 · 권 · 논문 번호 214201 · 2015-12-01 일치).
 >
-> **계보**: 선행 Lepley · Holzwarth · Du 2013 *Phys. Rev. B* 88, 104103 (ref 13 · Li₃PS₄ · Li₃PO₄ 벌크 · 표면 · 첫 계면 — litdb 없음) · 정의 원전 Finnis 1996 (ref 2 · 분리 일 대 점착 일) · Benedek · Seidman · Woodward 2002 (ref 3 · 어긋남 변형과 계면 에너지) → **본 논문** → litdb 안의 인용 카드: `yang2021_atomistic_li_stripping_plating_interface_md` (SI `Table S1` [3]) · `seymour2021_void_suppression_interfacial_adhesion_vacancy_transport` (ref 71) · `wang2022_resistive_decomposing_interfaces_se_alkali_metal` (ref 26) · `baer2026_li_metal_argyrodite_interface_stability_transport` (ref 58). 이 카드들에 돌려줄 답은 §11b.
+> **계보**: 선행 Lepley · Holzwarth · Du 2013 *Phys. Rev. B* 88, 104103 (ref 13 · Li₃PS₄ · Li₃PO₄ 벌크 · 표면 · 첫 계면 — 카드 있음 `lepley2013_li3ps4_li3po4_surface_energy_li_interface_first_principles`) · 정의 원전 Finnis 1996 (ref 2 · 분리 일 대 점착 일) · Benedek · Seidman · Woodward 2002 (ref 3 · 어긋남 변형과 계면 에너지) → **본 논문** → litdb 안의 인용 카드: `yang2021_atomistic_li_stripping_plating_interface_md` (SI `Table S1` [3]) · `seymour2021_void_suppression_interfacial_adhesion_vacancy_transport` (ref 71) · `wang2022_resistive_decomposing_interfaces_se_alkali_metal` (ref 26) · `baer2026_li_metal_argyrodite_interface_stability_transport` (ref 58). 이 카드들에 돌려줄 답은 §11b.
 
 ---
 
@@ -145,7 +145,7 @@
 |---|---|---|
 | 식 (10) Li₃PO₄ + 8Li → Li₃P + 4Li₂O | **+6.64 eV 방출** (발열) | ✎ 우리 산수: Li 당 0.83 eV |
 | 식 (11) Li₃PS₄ + 8Li → Li₃P + 4Li₂S | **+12.30 eV 방출** | ✎ Li 당 1.54 eV · P 산화수 +5 → −3 |
-| ✎ 내부 일관 점검 | 두 식을 `Table 1` 로 되짚으면 둘 다 ΔH(Li₃P) ≈ −3.47 eV/f.u. 를 요구 (β-Li₃PO₄ 로) — 일치 | Li₃P 의 ΔH 는 표에 없다 |
+| ✎ 내부 일관 점검 | 두 식을 `Table 1` 로 되짚으면 둘 다 ΔH(Li₃P) ≈ −3.47 eV/f.u. 를 요구 (β-Li₃PO₄ 로) — 일치 | Li₃P 의 ΔH 는 표에 없다 (2013 논문 Table III 에 −3.47 eV 로 인쇄돼 있음 · p.4 · `lepley2013_li3ps4_li3po4_surface_energy_li_interface_first_principles`) |
 | 침입형 Li⁺ (β-Li₃PO₄[010]/Li · 금속 슬랩 Li 11 개 · `Fig. 18`) | 결함 형성 에너지 **2.1 eV** · 전자는 슬랩에 남음 (띠 상태 수를 세어 확인) · 침입 자리가 O 와 2 Å | Santosh 등 (refs 45 · 47) 과 일관 (그쪽 값은 본문에 없음) |
 | 전하 분리 전기장 (P 내핵 준위 이동으로 어림) | eE₁ ≈ **0.54 eV/Å** (침입 자리 위) · eE₂ ≈ **0.27 eV/Å** (아래) | 식 (9) 로 PDOS 를 보정 → `Fig. 19` (안 봄) |
 | P–O 결합 끊기 NEB (β-Li₃PO₄/Li · `Fig. 20`) | 활성화 에너지 **≈ 3 eV** (figure-read 꼭대기 ≈ 3.15 eV · 영상 16 개 · 끝 상태 figure-read ≈ −0.15 eV) | ⚠ 보고 경로를 포함해 일부 경로에 'Li 원자 움직임에 인위적 비용' 을 걸었다 (p.13) |
@@ -428,7 +428,7 @@
 4. **`baer2026_li_metal_argyrodite_interface_stability_transport`** 219 줄 ("Li₃PS₄ (LPSCl 분해산물) 계면의 음의 형성 에너지 — Lepley (ref 58): 점착력 > 응집력 → 자발 반응"):
    → ✅ 이 논문 p.9 문장 (*"The negative sign of the interface energy suggests that the adhesive forces at the interface exceed the cohesive forces … a good indicator of a chemically active interface"*) 과 맞다 · 값 −216 meV/Å² (`Table 2` · 그림은 ≈ −226). 다만 Li₃PS₄ 는 Li 쪽 (환원) 분해산물이 아니라 LPSCl 의 산화 쪽 산물 · 같은 PS₄ 골격의 대리 계로 읽는 게 맞다. 그 카드 '다음 순번' 의 이 논문은 이제 digest 가 있다.
 5. (번외) **`damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0`** 199 줄 "Lepley 2013 β-Li₃PS₄ (100) 0.320 J/m² · 면당 · 두 면 [미확인]":
-   → 2013 편이라 직접 답은 못 한다. 다만 이 논문의 면적 규약은 **A = 두 면 합 → 값은 면 하나당**이고, `Table 2` 의 γ-Li₃PS₄[010]/vac 20 meV/Å² 가 ✎ 0.320 J/m² 로 같은 숫자다 — 같은 계산인지는 2013 원문을 봐야 안다.
+   → 2013 편이라 직접 답은 못 한다. 다만 이 논문의 면적 규약은 **A = 두 면 합 → 값은 면 하나당**이고, `Table 2` 의 γ-Li₃PS₄[010]/vac 20 meV/Å² 가 ✎ 0.320 J/m² 로 같은 숫자다 — 같은 계산인지는 2013 원문을 봐야 안다. → 원문 확인: 겹치는 네 면 (β-Li₃PO₄ [010] 39 · γ-Li₃PO₄ [100] 40 · [010] 73 · γ-Li₃PS₄ [010] 20 meV/Å²) 이 2013 Table V 와 모두 같은 수이고 면 하나당이다. 0.320 J/m² 는 β-Li₃PS₄-b [100] 의 0.020 eV/Å² 다 (`lepley2013_li3ps4_li3po4_surface_energy_li_interface_first_principles` §3-3).
 
 ---
 
@@ -497,7 +497,7 @@
 | 4 | Orlandi, Li J., Kenny, Martinez · *ACS Appl. Mater. Interfaces* 17, 21958 (2025) — "Atomic Structure of the Lithium–Lithium Oxide Interface from First Principles" · DOI 10.1021/acsami.4c22106 | 이 논문 Li₂O \| Li 배치 탐색의 최신 후속 | 없음 |
 | 5 | Marana 외 · *Materials* 18, 3515 (2025) — "A Theoretical Raman Spectra Analysis of the Effect of the Li2S and Li3PS4 Content on the Interface Formation Between (110)Li2S and (100)β-Li3PS4" · DOI 10.3390/ma18153515 | 이 논문 Li₃PS₄ \| Li₂S 계면의 최신 후속 (β 상) | 없음 |
 | 6 | Wang Z., Xiao R., Li H., Chen L. · *J. Materiomics* 12, 101309 (2026) — "Comparative study of the interfacial behaviors of oxides and fluorides with lithium metal anodes from first principles" · DOI 10.1016/j.jmat.2026.101309 | Li \| 산화물 · 불화물 계면 DFT — SEI 성분 W 의 비교 기준 | 없음 |
-| 7 | Lepley, Holzwarth, Du · *Phys. Rev. B* 88, 104103 (2013) — "Structures, Li⁺ mobilities, and interfacial properties of solid electrolytes Li3PS4 and Li3PO4 from first principles" · DOI 10.1103/PhysRevB.88.104103 | 이 논문 ref 13 · Li₃PS₄ 표면 에너지 0.320 J/m² 의 원전 (damore2022 카드 미확인 칸) | 없음 (wishlist 761 줄) |
+| 7 | Lepley, Holzwarth, Du · *Phys. Rev. B* 88, 104103 (2013) — "Structures, Li⁺ mobilities, and interfacial properties of solid electrolytes Li3PS4 and Li3PO4 from first principles" · DOI 10.1103/PhysRevB.88.104103 | 이 논문 ref 13 · Li₃PS₄ 표면 에너지 0.320 J/m² 의 원전 (damore2022 카드 미확인 칸) | 카드 있음 `lepley2013_li3ps4_li3po4_surface_energy_li_interface_first_principles` |
 | 8 | Finnis · *J. Phys.: Condens. Matter* 8, 5811 (1996) — "The theory of metal - ceramic interfaces" · DOI 10.1088/0953-8984/8/32/003 | 이 논문 ref 2 · '분리 일 대 점착 일' 정의 원전 — 우리 W_sep 이름의 뿌리 | 없음 |
 
 다음 순번: Benedek, Seidman, Woodward · *J. Phys.: Condens. Matter* 14, 2877 (2002) — "The effect of misfit on heterophase interface energies" · DOI 10.1088/0953-8984/14/11/307 (ref 3 · 변형과 계면 에너지) · Camacho-Forero & Balbuena · *J. Power Sources* 396, 782 (2018) · DOI 10.1016/j.jpowsour.2018.06.092 (baer2026 ref 57).

@@ -100,7 +100,7 @@
 
 - EIS: 형성 뒤 **2.8 V 까지 충전해 SOC 를 맞춘 뒤** · 10 mHz–800 kHz · 10 mV (p.8).
 - Nyquist [판독 — 벡터 표지 좌표, 마지막 점의 Z_re (적합 저항 아님)]: 25 °C 펠릿 ≈219 · 건식 ≈234 · 습식 ≈322 Ω (습식 호 최저점 ≈309 Ω · 호 꼭대기 −Z_im ≈77 Ω) / 60 °C 펠릿 ≈73 · 건식 ≈82 · 습식 ≈281 Ω.  **적합 등가회로 · 저항 값 [미확인]**.
-- 해석 (p.2–3, ref 40): 펠릿 · 건식의 첫 반원 = 음극–SE 계면, 둘째 = 양극–SE 계면 · 습식은 두 계면의 시정수가 비슷해 한 반원으로 섞인다.
+- 해석 (p.2–3, ref 40): 펠릿 · 건식의 첫 반원 = 음극–SE 계면, 둘째 = 양극–SE 계면 · 습식은 두 계면의 시정수가 비슷해 한 반원으로 섞인다. (원문 그대로 · 단 ref 40 = Zhang 2017 은 차례가 반대로 중간 주파수 1 kHz–100 Hz 반원 = 양극–SE, 낮은 주파수 ~1 Hz 반원 = In 음극–SE 로 적고 (p.17838–17839), 아래 DRT 구역의 차례와도 어긋남)
 - DRT 주파수 구역 (refs 41 · 42) [인쇄 p.3]: Warburg 확산 10⁻³–10⁻¹ Hz · SE–음극 10⁻¹–10¹ · SE–양극 10¹–10⁴ · SE 입계 10⁴–10⁶ Hz.  [판독 S9] 습식 25 °C 의 SE–양극 피크 ≈103 Ω (≈10² Hz) vs 펠릿 ≈23 · 건식 ≈24 / 60 °C 습식 ≈73 (≈10³ Hz) vs 펠릿 · 건식 ≈5–6 (γ(log τ) 단위 Ω).
 - 저자 판정: 습식의 큰 양극 계면 저항 = 용매 탓이 아니라 (§3-9) **바인더가 활물질을 덮은 탓** (p.4) · 펠릿과 건식은 피복 차가 커도 내부 저항이 비슷하고 펠릿이 약간 작다 — *"while the non-covered regions limit electrochemical reaction sites, the absence of binders relatively facilitates the electrochemical reactions in the covered regions"* (p.4).
 
@@ -391,7 +391,7 @@
 | 31 | Sakuda, A. et al. All-solid-state battery electrode sheets prepared by a slurry coating process. *J. Electrochem. Soc.* 164, A2474–A2478 (2017) | 카드 없음 — 습식 시트 |
 | 32 | Nam, Y. J., Oh, D. Y., Jung, S. H. & Jung, Y. S. Toward practical all-solid-state lithium-ion batteries with high energy density and safety: comparative study for electrodes fabricated by dry- and slurry-mixing processes. *J. Power Sources* 375, 93–101 (2018) | 카드 없음 — 건식 vs 슬러리 혼합 비교 선행 |
 | 33 | Lee, D. J. et al. Physio-electrochemically durable dry-processed solid-state electrolyte films for all-solid-state batteries. *Adv. Funct. Mater.* 33, 2301341 (2023) | 카드 없음 — 건식 SE 막 |
-| 40 | Zhang, W. et al. Interfacial processes and influence of composite cathode microstructure controlling the performance of all-solid-state lithium batteries. *ACS Appl. Mater. Interfaces* 9, 17835–17845 (2017) | 카드 없음 — Nyquist 반원 배정의 근거 |
+| 40 | Zhang, W. et al. Interfacial processes and influence of composite cathode microstructure controlling the performance of all-solid-state lithium batteries. *ACS Appl. Mater. Interfaces* 9, 17835–17845 (2017) | 카드 있음 `zhang2017_lco_lgps_composite_cathode_mass_ratio_rate_interfacial_impedance` — Nyquist 반원 배정의 근거 |
 | 41 | Shin, S. S. et al. Quantitative determination of lithium depletion during rapid cycling in sulfide-based all-solid-state batteries. *Chem. Commun.* 57, 3453–3456 (2021) | 카드 없음 — DRT 구역 배정 |
 | 43 · 44 | Santhanagopalan & White, *J. Power Sour.* 161 (2006) · Khaleghi Rahimian et al., *J. Power Sour.* 224 (2013) | 카드 없음 — SPM 원형 |
 | 45 | Kim, J. et al. High-performance all-solid-state batteries enabled by intimate interfacial contact between the cathode and sulfide-based solid electrolytes. *Adv. Funct. Mater.* 33, 2211355 (2023) | ★ 같은 묶음 (2026-10-13) — mechanofusion SE 코팅 · KETI 단서 내용 후보 (§0 ①) |

@@ -302,7 +302,7 @@ PEEK 원통 (X 선 창) 안 분말을 위 · 아래 스테인리스 집전체가
 | **단계 1** (3D 메모리 · 장 수) | 350³ = 42.9 M 셀 정상 전도 한 장 (SOR · OpenMP · 2020 년 계산) [카드 산술] — 크기 감각뿐 | 메모리 · 시간 [미확인] · 역학 장 아님 |
 | **단계 2** (2D MPM 코드 · 단위 시험) | 없음 | — |
 | **단계 3** (2D 접촉 표현 비교) | 없음 | — |
-| **단계 4** (3D 순수 SE · σ_y 하나를 실험 기공에 맞춤) | 압밀 곡선의 **모양** (75–150 µm Li₆PS₅Br: 103 MPa 변형의 81 % 가 27 MPa 까지 · 할선 55 → 211 MPa) · 처음 충전 D₀ ≤ 0.51–0.53 [카드 산술] · 기전 = **파쇄 우세** (큰 입자) — 우리 SE (≈1 µm) 체제와 다를 수 있다는 경고 (CLAUDE.md 의 Fan 2026 '> 3 µm 파쇄 · < 1 µm 협동 변형' 과 같은 방향의 정성 증거 [카드 추론]) | 맞춤 표적 아님 (기공 숫자 없음 · 103 MPa · Br · 입경 75–150 배) — 랩 표준이 표적 |
+| **단계 4** (3D 순수 SE · σ_y 하나를 실험 기공에 맞춤) | 압밀 곡선의 **모양** (75–150 µm Li₆PS₅Br: 103 MPa 변형의 81 % 가 27 MPa 까지 · 할선 55 → 211 MPa) · 처음 충전 D₀ ≤ 0.51–0.53 [카드 산술] · 기전 = **파쇄 우세** (큰 입자) — 우리 SE (≈1 µm) 체제와 다를 수 있다는 경고 (CLAUDE.md 의 Fan 2026 '> 3 µm 파쇄 · < 1 µm 협동 변형' 과 같은 방향 [카드 추론] · 단 그 문턱은 Li 와 반응해 부풀 때의 값이라 누를 때의 근거로 잇지 않는다 · `zhao2022_lgps_…`) | 맞춤 표적 아님 (기공 숫자 없음 · 103 MPa · Br · 입경 75–150 배) — 랩 표준이 표적 |
 | **단계 5** (3D 복합 압밀) | 없음 (순수 SE 만) | — |
 | **단계 6** (탈압 · 되돌아옴) | ★ (1) 치밀화는 **비가역** — 감압 σ 가 같은 압력 가압 값의 1.65 배 (28 MPa) · 구조 유지 (2) 되돌아옴은 측정 해상도 (±0.02) 밖 → 기대 크기: 다이 감압의 기울기 = 구속 탄성률 M (E 아님) · 우리 MPM 이면 M ≈ 26 GPa → 300 MPa 를 뺄 때 치밀 SE 의 탄성 회복 ≈ 1.1 % [카드 산술: 0.3 / 26.2 · 가정 = 기공 없는 SE · 다이 · 순수 탄성 제하] — 이 논문의 '25 GPa' 문장은 근거가 아니다 | 0 MPa 값 · 치수 회복 숫자 · 시간 의존 |
 | **단계 7** (형상 · 피복 · 수송) | ★ 복셀 FV (접촉 저항 0) ÷ 실측: 순수 SE 1.8–2.6 배 (≈9 MPa) → 1.03–1.07 배 (≈100 MPa) — STEP3 (CONTACT_FREE) 의 실측 대조 선례 · 저밀도 목에 흐름이 몰리는 지도 (Fig 7) = 협착의 그림 · 입력 σ 를 치밀 펠릿 값으로 두는 관례 (우리 σ_grain 3.0 · CL-91 과 같은 꼴) | 우리 복합체 · 우리 해상도로 크기 전이 불가 (§7-3) · tortuosity 숫자 없음 |
@@ -360,7 +360,7 @@ PEEK 원통 (X 선 창) 안 분말을 위 · 아래 스테인리스 집전체가
 | 13 | M.B. Dixit, M. Regala, F. Shen, X. Xiao, K.B. Hatzell, Tortuosity Effects in Garnet-Type Li7La3Zr2O12 Solid Electrolytes, 11, 2018, pp. 2022–2030. | 산화물 SE 의 CT 기반 tortuosity (단계 7) | 없음 |
 | 12 | C. Tan, S.R. Daemi, O.O. Taiwo, T.M.M. Heenan, D. Jl Brett, P.R. Shearing, Evolution of electrochemical cell designs for in-situ and operando 3D characterization, Materials 11 (2018) 2157. | in situ CT 셀 재료 (PEEK · PFA) | 없음 |
 | 15 · 16 | M. Tanaka, Y. Okuno, Plasma behavior in a high-temperature noble gas plasma disk-shaped MHD power generator, Electr. Eng. Jpn. 197 (2016) 33–40. · S.P. Frankel, Convergence rate of iterative treatments of partial differential equations, Am. Math. Soc. 4 (1950) 65–75. | FV 이산화 · SOR 의 출처 (방법 추적만 — [15] 는 플라스마 발전기 논문) | 없음 |
-- **같은 그룹 · 이 논문이 인용하지 않은 후속 (다른 카드가 인용)**: M. Kodama, A. Ohashi, S. Hirai, J. Power Sources Adv. 4 (2020) 100019 (단일 SE 입자 고압 XCT · `faka2026` ref 21) · A. Ohashi, M. Kodama, … S. Hirai, J. Power Sources 470 (2020) 228437 (복합 전극 응력 분포 · `heck2026` ref 61) — 정본 카드 없음 (grep "100019" · "228437").
+- **같은 그룹 · 이 논문이 인용하지 않은 후속 (다른 카드가 인용)**: M. Kodama, A. Ohashi, S. Hirai, J. Power Sources Adv. 4 (2020) 100019 (단일 SE 입자 고압 XCT · `faka2026` ref 21) · A. Ohashi, M. Kodama, … S. Hirai, J. Power Sources 470 (2020) 228437 (복합 전극 응력 분포 · `heck2026` ref 61) — 둘 다 카드 있음 `kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity` · `ohashi2020_stress_distribution_composite_electrode_sulfide_assb`.
 
 ---
 

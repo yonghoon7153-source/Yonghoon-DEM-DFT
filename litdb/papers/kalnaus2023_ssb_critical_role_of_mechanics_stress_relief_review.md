@@ -65,7 +65,7 @@
 | `lee2025_heckel_…` L240 | *S. Kalnaus, N. J. Dudney, A. S. Westover, E. Herbert and S. Hackney, Science, 2023, 381* · "고체전지 역학 총설" | 저자 다섯 · 순서 같다 · 논문 번호 eabg5998 은 그 줄에 없다 (그 논문 목록의 인쇄 꼴로 보인다) | **채움** |
 | `yuan2026_layered_…` L59 | 동기: *"고분자 전해질 (SPE) 은 계면 접촉이 좋지만 영률 · 항복강도가 낮아 … (본문 p.2, Kalnaus 2023 ref 11 인용)"* | 이 총설에 **고분자 전해질의 영률 · 항복강도 문장은 없다** — "polymer" 는 본문에 1 회 (p.2/8 · 불순물 많은 Li 박을 *"polymer electrolytes"* 와 쓸 때 결함이 계면에 모인다 [29–31]) | **없음 (받치는 문장 없음)** — 카드는 Yuan 논문의 인용 표기를 옮긴 것이라 카드 오류는 아니다.  "SPE 는 영률 · 항복강도가 낮다" 의 출처로 이 총설을 쓰지 않는다 |
 
-⇒ **의도 대조 결과: 일부** — "SE 의 소성 · 크리프 **문장**" 은 있다 (p.3/8–5/8 · Fig. 3 · Fig. 4); **황화물의 값 · 정의 · 측정 조건은 없다** (K ≈0.2 [ref 54] 하나 · 크리프는 ref 70 을 가리킬 뿐); Li₆PS₅Cl · 압밀 · 입자 계산은 0 회.  이 총설의 쓸모는 값이 아니라 **틀** (응력의 출처 → 해소 기전 → 안 켜지면 파괴) 과 **원전으로 가는 길** (ref 70 Athanasiou 2022 · ref 75 Yamamoto 2020 · ref 74 Koerver 2017 · ref 12 Kondrakov 2017 — 넷 다 정본 카드 없음 · §12).
+⇒ **의도 대조 결과: 일부** — "SE 의 소성 · 크리프 **문장**" 은 있다 (p.3/8–5/8 · Fig. 3 · Fig. 4); **황화물의 값 · 정의 · 측정 조건은 없다** (K ≈0.2 [ref 54] 하나 · 크리프는 ref 70 을 가리킬 뿐); Li₆PS₅Cl · 압밀 · 입자 계산은 0 회.  이 총설의 쓸모는 값이 아니라 **틀** (응력의 출처 → 해소 기전 → 안 켜지면 파괴) 과 **원전으로 가는 길** (ref 70 Athanasiou 2022 · ref 75 Yamamoto 2020 · ref 74 Koerver 2017 · ref 12 Kondrakov 2017 — 앞의 셋은 카드 있음 `athanasiou2022_…` · `yamamoto2020_…` · `koerver2017_…` · Kondrakov 는 정본 카드 없음 · §12).
 
 ---
 
@@ -181,7 +181,7 @@
 ### 3-8. 전기화학 피로 · 복합 양극의 균열 · 외부 압력 (p.5/8 · Fig. 5 · `txt_p6_electrochemical_fatigue_cathode_damage.png` · `txt_p6_first_cycle_cracking_external_pressure_shear.png`)
 - 양극의 비가역 손상 = 두 길이 · 시간 규모: *"(i) intergranular fracture in polycrystalline cathode particles, and (ii) lithiation-induced dislocation dynamics and transgranular fracture in single cathode particles"* — (i) 은 액체 전해질 전지에서 잘 기록됐고 [71] (ii) 는 덜 이해됐고 층상 산화물에서 피할 수 없어 보인다 [72, 73].
 - 계면: 입자의 치수 변화는 SE–양극 계면 균열을 전파시키기에 충분 · 전해질 안에도 균열 (계면 균열의 연장 또는 새 파면) · ★ *"Available experimental evidence suggests that the majority of such interfacial fracturing occurs within the first cycle and is responsible for the initial capacity loss (74)."* · 그 뒤의 성장이 피로 균열 성장 꼴인지는 *"at present, there is insufficient experimental information to support or reject this hypothesis with confidence"* · NMC811/β-Li₃PS₄ 양극의 계속되는 용량 손실은 균열 손상의 점진적 누적을 시사 [74].
-- ★ 외부 압력: *"The current practice is to negate the effects of cracking in composite cathodes by applying external pressure to the cell. This, however, creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking (75)."* [인쇄 · 2 차 · ref 75 Yamamoto 2020] — 압력 값 · 전단 크기는 없다.
+- ★ 외부 압력: *"The current practice is to negate the effects of cracking in composite cathodes by applying external pressure to the cell. This, however, creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking (75)."* [인쇄 · 2 차 · ref 75 Yamamoto 2020] — 압력 값 · 전단 크기는 없다.  원전 (`yamamoto2020_…`) 에는 전단이라는 말도 응력 값도 없고, 압력에 따라 달라진 균열은 양극이 아니라 Si 음극층에서 본 것이다.
 
 ### 3-9. ★ 접착 · 마찰 (p.5/8–6/8 · `txt_p7_adhesion_friction_stack_pressure.png`)
 - *"The adhesion or wetting of Li metal to the solid electrolyte, as well as the adhesion of the cathode active material to the solid electrolyte, are key for robust cyclic performance of an SSB."* · 외부 압축 스택압의 효용은 입증됐다.
@@ -286,7 +286,7 @@
 | 양 | 이 총설 (인쇄 · 원전 번호) | 정본 카드의 값 (재료 · 방법) | 같음 / 다름 |
 |---|---|---|---|
 | 황화물 K | *"in the range of 0.2 MPa m^1/2 (54)"* | `mcgrogan2017_…` (원전): 70Li₂S–30P₂S₅ **유리** · Vickers 9.8 N · 풀린 시편 **0.23 ± 0.04** · 안 풀린 시편 0.34 ± 0.08 / `song2025_porous_…`: Li₆PS₅Cl 다공 펠릿 (13 %) CT **0.17 ± 0.03** / `fan2026_…` (미출판 draft): 0.2–0.4 | 반올림 일치 (풀린 유리 값) · 총설은 유리 · 조성 · 방법 · 풀림을 떼고 "Sulfide electrolytes" 로 적었다 |
-| 황화물 크리프 | 값 없음 · *"both creep and relaxation within one load-unload cycle"* (70) | `papakyriakou2021_…`: **Li₆PS₅Cl** 열간 펠릿 · 2 mN 유지 150 s 에 +13.9 nm (깊이의 7 %) · n 21.3 ± 3.7 (25 °C) [판독] — 이 총설의 인용 목록에 없다 / `song2025_porous_…` L86: Athanasiou 2022 = Li₂S–P₂S₅ 유리 나노압입 E 10 GPa (그 논문의 2 차 인용) | 총설에 견줄 값이 없다 — 황화물 크리프의 **크기** 는 정본 `papakyriakou2021_…` 가 유일 |
+| 황화물 크리프 | 값 없음 · *"both creep and relaxation within one load-unload cycle"* (70) | `papakyriakou2021_…`: **Li₆PS₅Cl** 열간 펠릿 · 2 mN 유지 150 s 에 +13.9 nm (깊이의 7 %) · n 21.3 ± 3.7 (25 °C) [판독] — 이 총설의 인용 목록에 없다 / `song2025_porous_…` L86: Athanasiou 2022 = Li₂S–P₂S₅ 유리 나노압입 E 10 GPa (그 논문의 2 차 인용 · 원전의 망 형성체는 P₂S₅ · B₂S₃ · SiS₂) | 총설에 견줄 값이 없다 — 황화물 크리프의 **크기** 는 정본 `papakyriakou2021_…` 가 유일 |
 | NMC532 K | "단결정" 0.3 · 다결정 응집체 0.1 (55) | `xu2017_…`: 소결 펠릿 (결정립 ≈10 µm) **0.309 ± 0.04** · 2 차 입자 계면 **0.102 ± 0.03** · SOC 100 % ≈0.058 · 100 사이클 0.036 ± 0.018 | 같은 수 짝 · 표기 다름 · 원전 번호 다름 (55 = de Vasconcelos 2019 ↔ Xu 2017) → §3-12 ④ |
 | LCO K | 0.2–6.5 · 2/3 < 1.1 (56) | `stallard2022_…` L41: LCO 큰 결정립 입내 인성 0.2–6.5 | 같다 (2 차끼리 · 원전 = Qu 2012 · 카드 없음) |
 | NMC 부피 변화 | 2 차 입자 3.3 % (NMC111) – 7.8 % (NMC811) (12) | `koerver2018_…`: 단위 격자 NCM-811 **−6.5 %** (x ≈0.15 · 판독) · **−6 %** (4.3 V · 인쇄) · NCM-111 −2.0 % (판독) / `li2026_electrochemomechanical_…` L44: Kondrakov — 단위포 최대 **5.1 %** (NCM811) · **1.2 %** (NCM111) | 세 묶음의 숫자가 다르다 — 양 (입자 ↔ 격자) · 전압 창이 다를 수 있다 · 원전 미확인 |
@@ -332,7 +332,7 @@
 | **후보 M0** (균질화 압밀) | 없음 | — |
 | **U0–U6** | **U3** (단단한 구를 소성 블록에 눌렀다 떼기): Fig. 4 의 꼴 — 유지 중 깊이 증가 (+4.9–6.9 nm / 10 s) · 부분 제하 뒤 시간 의존 회복 · 이력 고리.  속도 무관 탄소성 모델은 유지 중 변화 0 · 제하 뒤 변화 0 을 낸다 → U3 결과를 실험 곡선과 견줄 때 **"유지 구간의 변화는 모델 범위 밖"** 이라고 미리 적는다.  **U2 · U4** 는 값이 없다는 문장만 | U0 · U1 · U5 · U6 없음 · 재료 = Lipon |
 | **R1–R7** | **R2** (미끄럼 · 분리): 접착 · 마찰이 핵심 변수이나 값이 없다 · **R4** (탈압 · 되돌아옴): 가역 변형 요구 · 시간 의존 회복 · **R6** (SE 입자 형상 변형): 반대편 문장 — 결정 세라믹은 슬립 없음 · 비정질은 국소 치밀화 + 전단 (형상 변형의 기전을 하나로 단정하지 말 것) · **R7** (AM 파괴): NMC532 0.1 / 0.3 · LCO 0.2–6.5 · 어림 ~1 [2 차] | R1 · R3 · R5 없음 |
-| **결과 전 대조 항목** | Li₆PS₅Cl · 압밀에 대한 수치 0.  적어 둘 정성 항목 둘: (a) 사이클 모사에서 계면 손상의 대부분이 첫 사이클에 나는가 [74] (b) 외부 압력을 올릴 때 국소 전단이 큰 곳에서 균열이 느는가 [75] — 둘 다 원전 확인 뒤 등록 | 값은 원전 (카드 없음) 에서 |
+| **결과 전 대조 항목** | Li₆PS₅Cl · 압밀에 대한 수치 0.  적어 둘 정성 항목 둘: (a) 사이클 모사에서 계면 손상의 대부분이 첫 사이클에 나는가 [74] (b) 외부 압력을 올릴 때 국소 전단이 큰 곳에서 균열이 느는가 [75] — 둘 다 원전 확인 뒤 등록 | 값은 원전 (카드 있음 `koerver2017_…` · `yamamoto2020_…` · [75] 원전에는 전단 이야기가 없음) 에서 |
 
 - **재료 · 차원 · 조건 차이**: 재료 다름 (Li 금속 · LLZO · Lipon · 황화물 유리 ↔ 결정 Li₆PS₅Cl 분말) · 운전 중 응력 ↔ 제조 압밀 · 나노압입 규모 ↔ 침대 규모 · 계산 없음 (2D / 3D 해당 없음).
 
@@ -342,14 +342,14 @@
 3. **문헌 역학 값의 원장에 "길이 규모 · 속도 · 온도" 칸 (단계 0)** — 이 총설의 중심 주장.  나노압입 경도 · 크리프를 입자 규모 압밀에 옮길 때 무엇이 달라지는지 (압입 깊이 ↔ 입자 지름 · 유지 시간 ↔ 가압 시간) 를 같이 적는다.
 4. **모델 재료의 "항복 변형률 (또는 E/H)" 을 보고 칸으로 (단계 2 · 4 · 6)** — 연화 영률 (1.53 GPa) + σ_y 0.30 GPa 의 항복 변형률 ≈21 % [우리 산술] ↔ 실제 재료 1.4–3.4 % (§7-3).  탈압 되돌아옴의 탄성 몫이 연화 때문에 커질 수 있다는 점을 단계 6 보고의 한정어로.
 5. **사이클 원장 입력의 수준을 가른다 (흐름 밖: A10 사이클 열화)** — `--dv-pct` 5.1 (help 글 = Kondrakov 2017) ↔ 이 총설이 같은 원전으로 적은 "2 차 입자 7.8 %" — 격자 수준인지 입자 수준인지 원문에서 확인하기 전에는 어느 쪽도 "Kondrakov 값" 이라 단정하지 않는다 (§12 후보).
-6. **스택압 ↔ 재습윤 매핑 (A10 §5 미결) 에 "압력의 두 얼굴" 을 넣는다 (흐름 밖)** — 외부 압력은 균열 효과를 지우지만 국소 고전단으로 균열을 낸다 [2 차 · ref 75] — 원전 (Yamamoto 2020) 을 본 뒤.
+6. **스택압 ↔ 재습윤 매핑 (A10 §5 미결) 에 "압력의 두 얼굴" 을 넣는다 (흐름 밖)** — 외부 압력은 균열 효과를 지우지만 국소 고전단으로 균열을 낸다 [2 차 · ref 75] — 원전 (`yamamoto2020_…`) 을 보니 전단 이야기가 없고 압력별 균열은 Si 음극층의 관찰이다 → 이 총설의 말로만 적는다.
 7. **AM 파괴 인성 라벨 점검 (R7 · CLAUDE.md `SELF-51` 계열)** — 우리 K_IC_AM_P 0.3 · K_IC_AM_S 1.0 ↔ 이 총설 "단결정 0.3 · 다결정 응집체 0.1 · 어림 ~1" ↔ 정본 `xu2017_…` "소결 펠릿 0.309 · 2 차 입자 0.102" — 세 곳의 라벨이 엇갈린다.  ref 55 (de Vasconcelos 2019 = 후보 표 N-24) 원문으로 닫는다.
 8. **DEM 마찰 · 응집 값의 지위 문장 (후보 D0 · 믹서 D3)** — "접착 · 마찰은 SSB 에서 가장 이해가 덜 된 변수이고 정량 측정이 없다" (Kalnaus 2023 p.6/8) → 우리 값은 '모델 선택값 · 실측 앵커 없음' 이라고 적는 근거.
 
 ## 10. 인용 가능 문장 (deck/paper용 — 표지 그대로)
 - "In solid-state batteries the majority of failures are 'first and foremost a mechanical failure'; when inelastic flow cannot be activated at the relevant length and time scale, 'the stress relief proceeds through fracture' (Kalnaus et al., *Science* 381 (2023) eabg5998)."
 - "The review lists 'detailed modeling … that includes length-scale effects, friction, adhesion, and creep' among the open problems, and notes that adhesion and friction 'are among the most poorly understood' variables."
-- "External pressure is the current practice to negate cracking in composite cathodes, but it 'creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking' (Kalnaus et al. 2023, citing Yamamoto et al. 2020)."
+- "External pressure is the current practice to negate cracking in composite cathodes, but it 'creates a complex stress state inside the cathode with the possibility of local regions with high shear, which can induce further cracking' (Kalnaus et al. 2023, citing Yamamoto et al. 2020)."  (⚠ 원전 Yamamoto 2020 에는 전단이라는 말이 없다 — 총설의 말로만 인용)
 - 국문 (2 차 인용 표지와 함께): *"황화물 전해질의 파괴 인성은 0.2 MPa·m^½ 수준이고 (Kalnaus 2023 이 McGrogan 2017 의 유리 값을 인용), 황화물 유리는 상온 나노압입에서 크리프와 이완을 보인다 (같은 총설이 Athanasiou 2022 를 인용 · 값은 원전에서) — 우리 모델은 SE 의 파괴와 시간 의존 변형을 담지 않는다."*
 - ⚠ 이 총설을 근거로 쓰지 않을 문장: "Li₆PS₅Cl 은 소성 변형한다 / 크리프한다" (argyrodite 0 회) · "고분자 전해질은 영률 · 항복강도가 낮다" (그런 문장 없음) · "NMC532 단결정 K 0.3" (라벨 미확인).
 
@@ -375,8 +375,8 @@
 
 | 번호 | 서지 (원문 목록 그대로) | 이 총설이 무엇의 출처로 들었나 | 우리 쪽 쓰임 | 정본 확인 |
 |---|---|---|---|---|
-| [70] | C. E. Athanasiou et al., Rate-dependent deformation of amorphous sulfide glass electrolytes for solid-state batteries. Cell Rep. Phys. Sci. 3, 100845 (2022). doi: 10.1016/j.xcrp.2022.100845 | ★★ 황화물 유리의 상온 나노압입 크리프 · 점탄성 · 한 부하–제하 안의 이완 (p.5/8) — 이 총설의 유일한 황화물 크리프 근거 | 질문 b · c · l · 단계 6 · U3 — 값 (하중 · 유지 시간 · 속도 의존 · 조성) | 카드 없음 (`song2025_porous_…` L86 이 E 10 GPa 로 2 차 인용) |
-| [75] | M. Yamamoto, Y. Terauchi, A. Sakuda, A. Kato, M. Takahashi, Effects of volume variations under different compressive pressures on the performance and microstructure of all-solid-state batteries. J. Power Sources 473, 228595 (2020). doi: 10.1016/j.jpowsour.2020.228595 | ★ 외부 압력 → 양극 안 복잡한 응력 · 국소 고전단 → 균열 (p.5/8) · Fig. 5 사진 | 질문 b · d · i · 단계 5–6 · 스택압 ↔ 재습윤 (A10 §5) — 압력별 부피 변화 · 미세구조 | 카드 없음 ("228595" grep 0 · 같은 1 저자의 다른 논문 (2017 J. Ceram. Soc. Jpn. · 2018 Sci. Rep.) 은 `doerrer2021_…` · `hippauf2019_…` 가 인용만) |
+| [70] | C. E. Athanasiou et al., Rate-dependent deformation of amorphous sulfide glass electrolytes for solid-state batteries. Cell Rep. Phys. Sci. 3, 100845 (2022). doi: 10.1016/j.xcrp.2022.100845 | ★★ 황화물 유리의 상온 나노압입 크리프 · 점탄성 · 한 부하–제하 안의 이완 (p.5/8) — 이 총설의 유일한 황화물 크리프 근거 | 질문 b · c · l · 단계 6 · U3 — 값 (하중 · 유지 시간 · 속도 의존 · 조성) | 카드 있음 `athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation` |
+| [75] | M. Yamamoto, Y. Terauchi, A. Sakuda, A. Kato, M. Takahashi, Effects of volume variations under different compressive pressures on the performance and microstructure of all-solid-state batteries. J. Power Sources 473, 228595 (2020). doi: 10.1016/j.jpowsour.2020.228595 | ★ 외부 압력 → 양극 안 복잡한 응력 · 국소 고전단 → 균열 (p.5/8) · Fig. 5 사진 | 질문 b · d · i · 단계 5–6 · 스택압 ↔ 재습윤 (A10 §5) — 압력별 부피 변화 · 미세구조 | 카드 있음 `yamamoto2020_operating_pressure_volume_variation_si_graphite_nmc_full_cell` (같은 1 저자의 다른 논문 (2017 J. Ceram. Soc. Jpn. · 2018 Sci. Rep.) 은 `doerrer2021_…` · `hippauf2019_…` 가 인용만) |
 | [74] | R. Koerver et al., Capacity fade in solid state batteries: Interphase formation and chemomechanical processes in nickel rich layered oxide cathodes and lithium thiophosphate solid electrolytes. Chem. Mater. 29, 5574–5582 (2017). doi: 10.1021/acs.chemmater.7b00931 | ★ 계면 균열의 대부분이 첫 사이클 · 초기 용량 손실 · NMC811/β-Li₃PS₄ (p.5/8) · Fig. 5 사진 | 단계 7 · 사이클 원장의 "즉시 파단" 대조 · 질문 j | 카드 없음 (DOI "chemmater.7b00931" grep 0 · 제목 "Capacity fade in solid" grep = `barai2021_…` · `jung2019_…` · `koerver2018_…` 가 인용만 — `koerver2018_…` 은 같은 1 저자의 다른 논문) |
 | [12] | A. O. Kondrakov et al., Anisotropic lattice strain and mechanical degradation of high- and low-nickel NCM cathode materials for Li-ion batteries. J. Phys. Chem. C 121, 3286–3294 (2017). doi: 10.1021/acs.jpcc.6b12885 | NMC 2 차 입자 부피 변화 3.3 % (NMC111) – 7.8 % (NMC811) (p.1/8) | 사이클 원장 `--dv-pct` 5.1 의 원전 대조 (입자 ↔ 격자 수준) · 후보 A · A′ 의 고유 변형 | 카드 없음 (`koerver2018_…` · `li2026_electrochemomechanical_…` · `intergranular_cracking_nmc811_jmca2023` 이 인용만) |
 | [64] | S. Kalnaus, A. S. Westover, M. Kornbluth, E. Herbert, N. J. Dudney, Resistance to fracture in the glassy solid electrolyte Lipon. J. Mater. Res. 36, 787–796 (2021). doi: 10.1557/s43578-020-00098-x | Fig. 4 (Lipon 반복 압입) · E/H ≈23 · 치밀화 + 전단 · MD (p.4/8–5/8) | U3 · 단계 6 의 실험 곡선 원자료 (압자 · 막 두께 · 표류 보정) — 같은 1 저자 · 다른 해 | 카드 없음 ("s43578" grep 0) |

@@ -615,7 +615,7 @@
 | [24] Martin CL, Lame O, Bouvard D. Mechanics of Materials 2000;32:405. | 다시 누를 때의 S 꼴 곡선 | 카드 없음 |
 | [23] Kotera H, Shima S, Kojima J, Mosbah P. A study of elastic properties of compact and three-dimensional elastoplastic simulation. In: Int Workshop on Modelling of Metal Powder Forming Processes. Grenoble; 1997, p. 33–40. | 압분체의 탄성 계수 | 카드 없음 |
 
-이미 카드가 있는 것: Johnson, Kendall & Roberts 1971 [6] · Derjaguin, Muller & Toporov 1975 [7] · Storåkers, Biwa & Larsson 1997 [10] · Martin & Bouvard 2003 [12] · Mesarovic & Fleck 2000 [13] · Arzt 1982 [21]. 받을 목록에 있는 것: Storåkers, Fleck & McMeeking 1999 [26] (40 번). 뒤이은 논문 Martin 2004 (*J. Mech. Phys. Solids* 52, 1691 · 31 번) 도 받을 목록에 있다. wishlist 에 있는 것: Martin, Bouvard & Shima 2003 [11] (이 DEM 의 누르기 · 재배열).
+이미 카드가 있는 것: Johnson, Kendall & Roberts 1971 [6] · Derjaguin, Muller & Toporov 1975 [7] · Storåkers, Biwa & Larsson 1997 [10] · Martin & Bouvard 2003 [12] · Mesarovic & Fleck 2000 [13] · Arzt 1982 [21]. 새로 카드가 생긴 것: Storåkers, Fleck & McMeeking 1999 [26] (`storakers1999_viscoplastic_compaction_composite_powders_constraint_factor`) · 뒤이은 논문 Martin 2004 (*J. Mech. Phys. Solids* 52, 1691 · `martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem`). wishlist 에 있는 것: Martin, Bouvard & Shima 2003 [11] (이 DEM 의 누르기 · 재배열).
 
 ---
 

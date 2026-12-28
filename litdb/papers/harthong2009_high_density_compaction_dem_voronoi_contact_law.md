@@ -62,7 +62,7 @@
 | "비교 문서가 '확보 1 순위 · litdb 미보유' 로 지목" | **채움 (이제 낡음)** | `comparison_vs_ours_DEM` L767–768 (§A) · L3818 · L3823–3827 (§F) — 이 카드로 '미보유' 는 낡았다 |
 | "→ 점접촉 법칙이 깨지는 밀도" | **채움** | 위 §0 ① — 문헌 ≈ 0.8 · SC MDEM h/R 0.15 (정수압 · ρ 0.662) / 0.35 (die · ρ 0.635) [카드 산술] · 무작위 15 입자 0.85 (h_av/R 0.24) · 단 판독상 Storåkers 의 어긋남은 그보다 이르다 (§3d) |
 | "→ 소성 대안의 맞춘 값 수" | **채움** | 5 함수 · 10 숫자 (+ 함수 꼴 선택) · 맞춘 대상 = SC MDEM · Storåkers (식 14) 는 c² = 1.43e^(−0.97n₂) (출처 표기 없음 — Storåkers 1997 로 읽힌다 [카드 추론]) |
-| (★ 지시서) 재료 · 입자 | **채움** | 납 · 강소성 K₂ 20.5 MPa · n₂ 0.24 ↔ σ_Y 5 · K₁ 15.5 MPa · n₁ 0.35 · E 10 GPa · ν 0.435 · 구 R = 5 mm (기본) · 0.19 mm (15 입자) · 단분산 · 마찰 없음 · 납 값의 출처 표기 없음 [미확인] |
+| (★ 지시서) 재료 · 입자 | **채움** | 납 · 강소성 K₂ 20.5 MPa · n₂ 0.24 ↔ σ_Y 5 · K₁ 15.5 MPa · n₁ 0.35 · E 10 GPa · ν 0.435 · 구 R = 5 mm (기본) · 0.19 mm (15 입자) · 단분산 · 마찰 없음 · 납 값의 출처 표기 없음 (같은 σ_Y · K₁ · n₁ · E · ν 를 쓴 Audry 2024 p.4 는 Chen 2007 을 듦) |
 | (★) 힘–변위 법칙 식 전부 · 변수 뜻 · 맞춘 대상 | **채움** | 식 (1)–(14) — §4 · 크롭 `eq_01` … `eq_14` |
 | (★) 고전 점접촉이 깨지는 상대밀도 · 새 법칙의 최대 | **채움** | ① · ⑤ |
 | (★) 압밀 곡선 DEM ↔ FE ↔ 실험 · 제하 | **일부** | DEM ↔ FE 만 (그림 7 · 8 · 10 · 11 · 12 · 힘 대 h/R 또는 ρ) · **실험 없음** (*"an experimental validation can be easily planned"* p.3358 — 계획만) · **제하 없음** · 압력 축 없음 (SC 정수압 압력 환산 = §3e [카드 산술]) |
@@ -114,7 +114,7 @@
 |---|---|---|
 | MDEM 재료 (식 1) | 탄소성 Von Mises + 경화: σ = σ_Y + K₁ε_plⁿ¹ · **σ_Y 5 MPa · K₁ 15.5 MPa · n₁ 0.35** · 선형 등방 탄성 **E 10,000 MPa · ν 0.435** | p.3358 · `txt_p02_lead_k2_n2_sy_e_nu_r5mm_frictionless` |
 | DEM 재료 (식 2) | 강소성 멱법칙 σ = K₂εⁿ² · **K₂ 20.5 MPa · n₂ 0.24 (납)** — *"The DEM approach is based on Eq. (2) whereas Eq. (1) is used in the MDEM simulations. Then Eqs. (1) and (2) are set equal to one another. By adjusting the values of the coefficients in Eqs. (1) and (2), a similar loading curve should be obtained."* | p.3358 |
-| 납 값의 출처 | 표기 없음 [미확인] · *"By choosing this material, an experimental validation can be easily planned."* (실험은 이 논문에 없음) | p.3358 |
+| 납 값의 출처 | 표기 없음 · 같은 다섯 값 (σ_Y · K₁ · n₁ · E · ν) 을 쓴 Audry 2024 p.4 는 Chen 외 2007 (*Mater. Sci. Forum* 534–536, 301) 이 잰 납 시료라고 적음 (`audry2024_…`) · *"By choosing this material, an experimental validation can be easily planned."* (실험은 이 논문에 없음) · 같은 저자의 뒤 논문 (`harthong2012_…` p.33) 도 같은 값의 재료 (E 10 GPa · ν 0.435 · 20.5 MPa · m 4.16 = 1/0.24) 를 Chen 외의 납 합금으로 적음 | p.3358 |
 | 입자 | 같은 반지름 구 **R = 5 mm** (*"except when mentioned"*) · 무작위 15 입자 **R = 0.19 mm** · **마찰 없음** · 단분산 · 점착 없음 | p.3358 · 3363 |
 | FE 코드 · 메시 | **ABAQUS** · SC 셀 = 구 하나 + 강체 면 → 대칭으로 **1/8 구** · 1/8 구 **2 차 사면체 1200 요소** (곡선 맞춤) · 온 구 **2 차 요소 2600** (여러 입자) · *"designed to investigate large displacements and to reduce computation time"* · 표면에서 잘게 | p.3358 · 그림 2 · `txt_p02_sc_eighth_sphere_abaqus_1200_2600_quadratic_tet` |
 | 하중 (SC) | **단순 압축** (고립 구 두 판 사이) · **정수압** (여섯 면) · **die** (위아래만 · 옆 고정) | p.3358 · 그림 3 |
@@ -244,7 +244,7 @@ If h_ij < 0:   F_ij(h_ij, ρ_ij) = 0                                           (
 | δ₁ | 8 (숫자 1) | 8 | 처음 강성이 줄어드는 빠르기 | 같음 |
 | α₂ | 15 (1 − n₂/2) (숫자 2: 15 · ½) | 13.2 | 소성 비압축 항의 크기 | SC MDEM 정수압 (· die) (그림 6b · 7) [어느 하중을 썼는지 미확인] |
 | ρ₀_ij | (상태 변수) | SC 접촉이 처음 생길 때 = π/6 = 0.524 [카드 추론] | S₂ 가 켜지는 기준 밀도 | 맞춘 값 아님 |
-| K₂ · n₂ · R | 재료 · 기하 입력 | 20.5 MPa · 0.24 · 5 mm | 식 (2) 의 재료 상수 | 재료 응력–변형 곡선 (납 · 출처 표기 없음) |
+| K₂ · n₂ · R | 재료 · 기하 입력 | 20.5 MPa · 0.24 · 5 mm | 식 (2) 의 재료 상수 | 재료 응력–변형 곡선 (납 · 출처 표기 없음 · 같은 납의 σ_Y · K₁ · n₁ 은 Audry 2024 가 Chen 2007 로 적음) |
 
 ⇒ **맞춘 값 = 계수 함수 5 개 · 인쇄 숫자 10 개 + 함수 꼴 (지수 둘 · (ρ−ρ₀)²/(1−ρ))** · 맞춘 기준 = **FE (MDEM) 단일 구 격자 곡선 · 실험 아님**.  이웃 카드의 같은 축과 나란히: Gonzalez 2012 = 0 (닫힌형) · Brodu 2015 = γ 1 개 · Giannis 2021 = β 1 개 (그 카드들 기록) · Storåkers 1997 = c² 함수 (숫자 2) · 이 논문 = 10.
 
@@ -488,18 +488,18 @@ MDEM 은 정확하나 오래 걸린다 · MDEM 에서 뽑은 해석식을 DEM �
 | Kozicki, J., Donzé, F.-V., 2008. A new open-source software developed for numerical simulations using discrete modelling methods. Computer Methods in Applied Mechanics and Engineering 197, 4429–4443. | YADE — 카드 없음 |
 | Martin, C.L., Bouvard, D., 2003. Study of the cold compaction of composite powders by the discrete element method. Acta Materialia 51, 373–386. | 정본 `martinbouvard2003_dem_composite_cold_compaction` |
 | Martin, C.L., Bouvard, D., Shima, S., 2003. Study of particle rearrangement during powder compaction by the discrete element method. Journal of the Mechanics and Physics of Solids 51, 667–693. | ★ '≈ 0.8' 의 근거 둘 중 하나 (e · k) — 카드 없음 |
-| Martin, C.L., 2004. Elasticity, fracture and yielding of cold compacted metal powders. Journal of the Mechanics and Physics of Solids 52, 1691–1717. | DEM 이 재배열을 잘 낸다는 근거로 인용 (p.3357) · 제목상 압밀 뒤 탄성 · 파괴 · 항복 — 탈압 (b) · R4 후보 [제목 근거 · 미열람] — 카드 없음 |
+| Martin, C.L., 2004. Elasticity, fracture and yielding of cold compacted metal powders. Journal of the Mechanics and Physics of Solids 52, 1691–1717. | DEM 이 재배열을 잘 낸다는 근거로 인용 (p.3357) · 제목상 압밀 뒤 탄성 · 파괴 · 항복 — 탈압 (b) · R4 후보 — 카드 있음 `martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem` |
 | Mesarovic, S.D., Fleck, N.A., 2000. Frictionless indentation of dissimilar elastic–plastic spheres. International Journal of Solids and Structures 37, 7071–7091. | 정본 `mesarovicfleck2000_dissimilar_elastoplastic_indentation` (그 카드: B2 단위셀 독립 접촉 D < 0.82) |
 | Mesarovic, S.D., Fleck, N.A., 1999. Spherical indentation of elastic–plastic solids. Proceedings of the Royal Society of London A 455, 2707–2728. | 탄소성 구 압입 (c · U3) — 카드 없음 |
-| Procopio, A.T., Zavaliangos, A., 2005. Simulation of multi-axial compaction of granular media from loose to high relative densities. Journal of the Mechanics and Physics of Solids 53, 1523–1551. | ★ MDEM 고밀도 (후보 B · l) — 카드 없음 (cantor2020 · demirtas2021 · gonzalez2012 에 이름만) |
+| Procopio, A.T., Zavaliangos, A., 2005. Simulation of multi-axial compaction of granular media from loose to high relative densities. Journal of the Mechanics and Physics of Solids 53, 1523–1551. | ★ MDEM 고밀도 (후보 B · l) — 카드 있음 `procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density` |
 | Skrinjar, O., Larsson, P.-L., 2004. On discrete element modelling of compaction of powders with size ratio. Computational Materials Science 31, 131–146. | 크기비 압밀 DEM (d) — 카드 없음 |
 | Storåkers, B., Biwa, S., Larsson, P.-L., 1997. Similarity analysis of inelastic contact. International Journal of Solids and Structures 34, 3061–3083. | 정본 `storakers1997_similarity_inelastic_contact` (식 14) |
-| Storåkers, B., Fleck, N.A., McMeeking, R.M., 1999. The viscoplastic compaction of composite powders. Journal of the Mechanics and Physics of Solids 47, 785–815. | ★ 복합 분말 (단단 + 무름) 압밀 (d) — 카드 없음 |
+| Storåkers, B., Fleck, N.A., McMeeking, R.M., 1999. The viscoplastic compaction of composite powders. Journal of the Mechanics and Physics of Solids 47, 785–815. | ★ 복합 분말 (단단 + 무름) 압밀 (d) — 카드 있음 `storakers1999_viscoplastic_compaction_composite_powders_constraint_factor` |
 | Vu-Quoc, L., Zhang, X., Lesburg, L., 2001. Normal and tangential force–displacement relations for frictional elasto-plastic contact of spheres. International Journal of Solids and Structures 38, 6455–6489. | 작은 소성 변형 접촉 (e) — 카드 없음 |
 | Drucker, D.C., Prager, W., 1952. Soil mechanics and plastic analysis or limit design. Quarterly Journal of Mechanics and Applied Mathematics 10, 157–175. | 연속체 캡 모형 (M0) — 서론 언급만 |
 
 ## [미확인] 목록
-- 납 K₂ 20.5 MPa · n₂ 0.24 (· σ_Y 5 · K₁ 15.5 · n₁ 0.35 · E 10 GPa · ν 0.435) 의 출처 · 맞춘 방법.
+- 납 K₂ 20.5 MPa · n₂ 0.24 (· σ_Y 5 · K₁ 15.5 · n₁ 0.35 · E 10 GPa · ν 0.435) 의 출처 · 맞춘 방법. → 괄호 안 다섯 값은 Audry 2024 p.4 가 Chen 외 2007 의 납 시료라고 적음 · K₂ · n₂ 를 맞춘 방법은 그대로 [미확인].
 - 식 (11) 맞춤에 쓴 하중 (S₂ = 정수압만인지 die 도인지) · 목적 함수 · 데이터 점 · 맞춤 오차.
 - ρ₀_ij 의 실제 값 · 무작위 근사 · 15 입자의 처음 충전 생성법 · Voronoï 셀의 벽 처리 · 겹침 부피 처리.
 - 계산 비용 (MDEM · DEM 벽시계 · Δt · 단계 수 · 15 입자 MDEM 의 요소 수 직접 서술).

@@ -574,11 +574,11 @@
 |---|---|---|---|
 | 65 | I. Srivastava and T. S. Fisher, "Slow Creep in Soft Granular Packings," Soft Matter 13, no. 18 (2017): 3411–3421 | ★ 무른 입자 덩이의 느린 크리프를 계산한 것 — 시간 항을 넣는다면 첫 본보기 | 카드 없음 |
 | 62 | S. Luding, K. Taghizadeh, C. Cheng, and L. Kondic, "Understanding Slow Compression and Decompression of Frictionless Soft Granular Matter by Network Analysis," Soft Matter 18, no. 9 (2022): 1868–1884 | ★ 느린 압축 · 탈압을 DEM 으로 할 때 속도를 어떻게 다루나 (단계 6) | 카드 없음 |
-| 27 | M. S. Diallo, T. Shi, Y. Zhang, et al., "Effect of Solid-Electrolyte Pellet Density on Failure of Solid-State Batteries," Nature Communications 15, no. 1 (January 2024): 858 | 펠릿 밀도 ↔ 파괴 | 카드 없음 · 위시리스트에 있음 |
+| 27 | M. S. Diallo, T. Shi, Y. Zhang, et al., "Effect of Solid-Electrolyte Pellet Density on Failure of Solid-State Batteries," Nature Communications 15, no. 1 (January 2024): 858 | 펠릿 밀도 ↔ 파괴 | 카드 있음 `diallo2024_lps_pellet_density_li_filament_percolating_pores` |
 | 50 | M. Sonzogni, J. M. Vanson, K. Ioannidou, Y. Reynier, S. Martinet, and F. Radjai, "Dynamic Compaction of Cohesive Granular Materials: Scaling Behavior and Bonding Structures," Soft Matter 20, no. 27 (2024): 5296–5313 | 식 (A7) 의 출처 · 점착 입자의 압밀 척도 | 카드 없음 (같은 1저자의 다른 논문 카드 `sonzogni2024_…` 만 있음) |
 | 74 | D. L. R. Melvin, M. Siniscalchi, D. Spencer-Jolly, et al., "High Plating Currents Without Dendrites at the Interface Between a Lithium Anode and Solid Electrolyte," Nature Energy (September 2025) | 99 % 치밀 LPSCl · CCD 10 mA/cm² | 카드 없음 |
 
-이미 카드가 있는 것: 4 (`kalnaus2023_…`) · 5 (`pustorino2025_…`) · 7 (`adeli2019_…`) · 28 (`korjus2025_…`) · 46 (`papakyriakou2021_…`) · 75 (`dixit2022_…`) · 76 (`liu2024_grain_level_…`) · 80 (`deng2016_…`).  같은 그룹의 Cúñez 2026 (2 차 NMC 입자의 부서짐) 은 받을 목록 21번이라 아직 카드가 없다.
+이미 카드가 있는 것: 4 (`kalnaus2023_…`) · 5 (`pustorino2025_…`) · 7 (`adeli2019_…`) · 28 (`korjus2025_…`) · 46 (`papakyriakou2021_…`) · 75 (`dixit2022_…`) · 76 (`liu2024_grain_level_…`) · 80 (`deng2016_…`).  같은 그룹의 Cúñez 2026 (2 차 NMC 입자의 부서짐) 도 카드 있음 `cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem`.
 
 ---
 

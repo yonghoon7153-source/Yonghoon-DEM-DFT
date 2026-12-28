@@ -228,7 +228,7 @@ Nb-3 의 PS₄³⁻ 무손상분(53 %)은 Pristine(55 %)과 사실상 같다. �
 | 항목 | 내용 |
 |---|---|
 | CAM | **NCM523 분말** (Sumitomo Metal Mining) |
-| 전구체 | **Li–Nb 이중 알콕사이드**를 **무수 에탄올**에 용해 (선행 [25] Ohta 2006 절차) |
+| 전구체 | **Li–Nb 이중 알콕사이드**를 **무수 에탄올**에 용해 (선행 [25] Ohta 2006 절차 — 2006년 원전은 Li–Ti 용액이고 Li–Nb 용액은 Ohta 2007 [26] 이다) |
 | 분위기 | **Ar 글로브박스**, **이슬점 < −80 °C**, O₂ < 1 ppm |
 | 장비 | **고압 가스흐름 유동층(fluidized-bed) 분무 코팅기 — JD-1, Kawata** |
 | 방식 | 전구체 용액을 유동화된 NCM 입자에 **분무** → 건조 (= **졸-겔/습식 유동층**; **ALD 아님 · 건식 아님**) |
@@ -442,7 +442,7 @@ Pristine 은 R3 반원이 압도적이고, Nb 계열은 R1·R2·R3 가 비슷한
 ### 6a. 저자들이 스스로 단 단서 — **"9 nm 는 최적값이 아니다"**
 
 > *"the thickness of the Type-III coating **might not be the optimum**. It is possible that a much thicker coating layer may afford **even better (or worse)** results."*
-> Ohta [26] 는 LiCoO₂ 에서 LiNbO₃ 계면저항이 **8–12 nm 에서 최소**이고 **18 nm 초과에서 다시 증가**한다고 보고했다.
+> Ohta [26] 는 LiCoO₂ 에서 LiNbO₃ 계면저항이 **8–12 nm 에서 최소**이고 **18 nm 초과에서 다시 증가**한다고 보고했다. (원전에서 8–12 nm 최소는 본문 문장이고, 18 nm 뒤의 증가는 문장 없이 Fig. 3 으로만 읽힌다 — 18.4 nm ≈ 33 Ω [판독])
 > ⇒ *"we **presume** that the optimum thickness … fall at approximately **18 nm**"* — **근거 없는 추정이라고 저자가 명시.**
 
 ---
@@ -812,7 +812,7 @@ XPS 가 사이클 후 **POₓ 18–33 %** 를 본다. 이건 **CAM 의 O 가 SE 
 
 | # | 무엇 | 왜 |
 |---|---|---|
-| 1 | **Ohta et al., *Electrochem. Commun.* 9, 1486 (2007)** [26] | 이 논문이 *"8–12 nm 최소, >18 nm 증가"* 를 인용한 **유일한 두께-저항 곡선 원전**. **우리 코팅 5각형의 두께축 눈금이 사실상 거기서 온다** ⇒ **1순위** |
+| 1 | **Ohta et al., *Electrochem. Commun.* 9, 1486 (2007)** [26] | 이 논문이 *"8–12 nm 최소, >18 nm 증가"* 를 인용한 **유일한 두께-저항 곡선 원전**. **우리 코팅 5각형의 두께축 눈금이 사실상 거기서 온다** ⇒ **1순위** · 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 2 | **Cao, …, Mo, Wang, Zhu, *Nano Lett.* 20, 1483 (2019)** [30] | 서론의 *"코팅을 두껍게 하면 SE 의 산화 전위를 확장할 수 있다"* 가설의 출처. **Mo 그룹 = 우리 grand-potential 계보**와 직결 |
 | 3 | **Siroma et al., *J. Power Sources* 316, 215 (2016)** [32] | σ_e 분리 측정법 원전. **우리가 실험 동료에게 프로토콜을 넘길 때 필요** |
 | 4 | **Morino, *J. Power Sources* 541, 231672 (2022)** [40] · **Morino, *Electrochemistry* 90, 1 (2021)** [35] | 같은 LIBTEC 그룹의 **열화속도 정량** 선행편. §5.7 자기부동태화 서사의 근거가 거기 있을 가능성 |

@@ -62,7 +62,7 @@
 
 ## n — 논문 에이전트 후보
 
-- [n] J. Hartel, L. Ketter, E. Schlautmann, et al., "On the Role of Reaction Current Distribution to Attain Competitive Solid-State Batteries," Angew. Chem. Int. Ed. 65, no. 20 (2026): e2890151 (DOI 10.1002/ange.2890151 — 접두어 문제) | m (δ 식을 황화물 복합양극에 옮긴 원전 · 카드 §3-3 · §13) | litdb 확인: papers/ 에 hartel · 2890151 없음
+- [n] J. Hartel, L. Ketter, E. Schlautmann, et al., "On the Role of Reaction Current Distribution to Attain Competitive Solid-State Batteries," Angew. Chem. Int. Ed. 65, no. 20 (2026): e2890151 (DOI 10.1002/ange.2890151 — 접두어 문제) | m (δ 식을 황화물 복합양극에 옮긴 논문 — 앞선 예 Bradbury 2023 · Bernges 2025 · Hartel 원문 p.2 · 카드 §3-3 · §13) | litdb 확인: papers/ 에 hartel · 2890151 없음
 - [n] M. S. R. Limon, C. W. Duffee, Z. Ahmad, "Constriction and Contact Impedance of Ceramic Solid Electrolytes," ACS Energy Lett. 10, no. 4 (2025): 1999–2006 · DOI 10.1021/acsenergylett.5c00032 | j · m (협착 · 접촉 임피던스 — 우리 Holm 접촉망 · 카드 §13) | litdb 확인: limon · 5c00032 없음
 - [n] H.-S. Kim, J. Y. Jung, K. Kim, et al., "Functionalized Electrode Additive for Simultaneously Reinforcing Chemo-Mechanical Properties of Millimeter-Thick Dry-Electrode for High-Energy all-Solid-State Batteries," Adv. Energy Mater. 14 (2024): 2303965 | i (빈틈 없는 57.7 mg cm⁻² 건식 후막 · 압력 균일 · 카드 §13) | litdb 확인: 202303965 없음
 - [n] M. Otoyama, T. Yamaoka, H. Ito, et al., "Visualizing Local Electrical Properties of Composite Electrodes in Sulfide All-Solid-State Batteries by Scanning Probe Microscopy," J. Phys. Chem. C 125, no. 5 (2021): 2841–2849 · DOI 10.1021/acs.jpcc.0c10148 | m (KPFM ΔΦ 해석 근거 · 카드 §13) | litdb 확인: otoyama 카드 없음 (다른 카드가 인용만)

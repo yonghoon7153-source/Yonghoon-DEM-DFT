@@ -663,7 +663,7 @@ S 로딩 1–3 mg cm⁻²(실용 >5) · 두께가 늘면 경로가 길고 굴곡
 | 4 | 18 | M. L. Holekevi Chandrappa, J. Qi, C. Chen, S. Banerjee, S. P. Ong, *JACS* **144**, 18009 (2022) — "Thermodynamics and Kinetics of the Cathode–Electrolyte Interface in All-Solid-State Li–S Batteries" | li2s · 방법 | Li–S 양극\|SE 계면의 **MLIP(MTP + 능동학습) 원자 모델** — 우리 `wu2026_ml_driven_electrolyte_interface_design_review` 표에 *"S₈\|β-Li₃PS₄ · >1000 원자"* 로, `kim2026_li_argyrodite_sei_reactive_md` 에 계보로만 등장 · **litdb 미 digest**. li2s MLIP-MD 프로토콜의 가장 가까운 외부 대조 |
 | 5 | 28 | Z. Yu, B. Singh, Y. Yu, L. F. Nazar, *Nat. Mater.* **24**, 1082 (2025) | ESW | Li₅.₅PS₄.₅Cl₁.₅(우리 modelc 계열)의 **자유 S²⁻ 분포 · 첫 탈리튬 · P₂S₇⁴⁻** — 우리 사다리 2단 종과 대조 (§7) |
 | 6 | 58 | S. Ohno, C. Rosenbach, G. F. Dewald, J. Janek, W. G. Zeier, *Adv. Funct. Mater.* **31**, 2010620 (2021) | ESW | SE redox 의 **용량 기여** 정량 — B② 의 외부 앵커 |
-| 7 | 67 | D. H. S. Tan … Y. S. Meng, *ACS Energy Lett.* **4**, 2418 (2019) | ESW | `Fig. 10d` LPSCl 산화환원 경로 원전 — 우리 B① 사다리 화학의 실험 짝 (`[Zuo22]` digest 가 2차로만 언급) |
+| 7 | 67 | D. H. S. Tan … Y. S. Meng, *ACS Energy Lett.* **4**, 2418 (2019) | ESW | `Fig. 10d` LPSCl 산화환원 경로 원전 — 우리 B① 사다리 화학의 실험 짝 (`[Zuo22]` digest 가 2차로만 언급) · 카드 있음 `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite` |
 | 8 | 59 | J. T. Kim … X. Sun, *Nat. Commun.* **14**, 6404 (2023) | li2s · 계산 감사 | 3.78/4.10/5.75 eV 의 **기준상태** 확인 · Li₂S₂ 실험 근거 · `Fig. 6a` hull 역전 |
 | 9 | 115 | J. Gao … J. Wu, *Small* **20**, 2404171 (2024) | 계산 감사 | 1.71 → 0.6 eV 가 무엇인지 (§10-②) |
 | 10 | 142 | F. Han … C. Wang, *Nano Lett.* **16**, 4521 (2016) | li2s | Li₂S–LPSCl–C 550 °C — 반응 여부를 원전이 봤나 |

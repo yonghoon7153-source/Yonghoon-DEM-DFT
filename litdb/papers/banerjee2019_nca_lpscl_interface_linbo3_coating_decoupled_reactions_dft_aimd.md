@@ -29,7 +29,7 @@
 | LNO 는 NCA 보다 "한 자릿수" 덜 반응하나 | 원자당으로는 약 4 배 (−0.47 ↔ −0.12), 표 (Fig. 8) 의 −0.16 으로는 약 3 배다 | §11-2 |
 | Li₂ZrO₃ 값이 있나 | 있다 (총설 표에는 빠져 있던 행). E_rxn 은 NCA 와 0, LPSCl 과 −0.13 eV/atom, 창 0.34–3.41 V | Fig. 8 `[본문]` |
 | LTO 창 "1.75–4.25 V" 의 출처인가 | 아니다. 이 논문의 값은 **1.75–3.71 V** 이고 4.25 라는 수는 본문 · SI 어디에도 없다 | Fig. 8 · 글자 찾기 |
-| SE 의 산화는 정말 멈추나 | SE + 탄소 셀은 첫 충전 뒤 방전도 둘째 충전도 0 이다. 셀 용량은 100 회에 86 % 남는다 `[판독]`. 회차마다 잰 저항은 없다 | Fig. 6b · 요약 그림 · 7d |
+| SE 의 산화는 정말 멈추나 | SE + 탄소 셀은 첫 충전 뒤 방전도 둘째 충전도 0 이다. 셀 용량은 100 회에 86 % 남는다 `[판독]`. 회차마다 잰 저항은 없다. 방전 0 은 하한 2.3 V 가 Tan 2019 의 황 환원 구간 (2.2–1.3 V) 보다 높은 탓일 수 있고, 둘째 충전 0 은 안 풀렸다 `[카드 해석]` | Fig. 6b · 요약 그림 · 7d |
 
 ⛔ **떼면 안 되는 한정어**
 1. **섞음 시험은 셀이 아니다.** 액체 셀에서 4.3 V 로 충전한 NCA 를 LPSCl 과 막자로 15 분 넘게 갈았다. 저자가 *"to exaggerate the chemical reaction"* 이라고 적었다 (S-2).
@@ -251,7 +251,7 @@ LNO 가 화학 반응을 막아도 고체 셀의 첫 충전은 3.3 V 부터 올�
 
 | 근거 | 받치는 것 | 못 받치는 것 |
 |---|---|---|
-| SE + 탄소 셀의 방전 0 (Fig. 6b) · **둘째 충전도 0** (p.1 요약 그림의 범례 *"Discharge and 2nd charge"*) | 이 셀에서 산화가 되풀이되지 않는다 | 분해층이 SE 를 지켜서인지, 탄소 30 wt% 인 복합체의 이온 길이 끊겨서인지 `[카드 해석]` |
+| SE + 탄소 셀의 방전 0 (Fig. 6b) · **둘째 충전도 0** (p.1 요약 그림의 범례 *"Discharge and 2nd charge"*) | 이 셀에서 산화가 되풀이되지 않는다 | 분해층이 SE 를 지켜서인지, 탄소 30 wt% 인 복합체의 이온 길이 끊겨서인지 `[카드 해석]` · 방전 0 은 그보다 먼저 하한 2.3 V 가 Tan 2019 의 황 환원 구간 (2.2–1.3 V) 보다 높은 탓일 수 있다 (둘째 충전 0 은 안 풀림) |
 | 실제 셀의 첫 충전 앞부분 (2.3–3.6 V) 이 둘째 충전부터 사라짐 (Fig. 7c) | 앞부분의 산화는 첫 회의 일이다 | 높은 전압에서 느리게 이어지는 산화 |
 | XPS 성분비 (Fig. 7a · 7b) | 3 회와 50 회의 S 2p 가 같고 (0.22 : 1), P₂Sₓ 의 비도 0.56 → 0.63 으로 비슷하다 | 1 회와의 비교. 1 회 충전 시료는 LPSCl 셀이고 3 · 50 회는 LNO–NCA 복합체다. P 2p 의 이름 없는 진회색 성분은 0.93 → 1.15 로 커진다 (§11-7) |
 | 쿨롱 효율 약 100 % · 100 회 유지율 (Fig. 7d) | 셀이 오래 돈다 | 저항이 그대로인지. 회차별 임피던스는 없다 |
@@ -394,9 +394,9 @@ LNO 가 화학 반응을 막아도 고체 셀의 첫 충전은 3.3 V 부터 올�
 
 | 원문 번호 | 서지 | 왜 | 카드 |
 |---|---|---|---|
-| 20 | Tang, H.; Deng, Z.; Lin, Z.; Wang, Z.; Chu, I.-H.; Chen, C.; Zhu, Z.; Zheng, C.; Ong, S. P. Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. Chem. Mater. 2018, 30, 163−173. | AIMD 와 혼합 반응의 방법 원전 | 받을 목록 73번 |
-| 9 | Auvergniot, J.; Cassel, A.; Ledeuil, J.-B.; Viallet, V.; Seznec, V.; Dedryvère, R. … Chem. Mater. 2017, 29, 3883−3890. | LPSCl 계면 산물의 XPS | 받을 목록 74번 |
-| 13 | Ohta, N.; Takada, K.; … Electrochem. Commun. 2007, 9, 1486−1490. | LiNbO₃ 코팅의 원조 | 받을 목록 77번 |
+| 20 | Tang, H.; Deng, Z.; Lin, Z.; Wang, Z.; Chu, I.-H.; Chen, C.; Zhu, Z.; Zheng, C.; Ong, S. P. Probing Solid−Solid Interfacial Reactions in All-Solid-State Sodium-Ion Batteries with First-Principles Calculations. Chem. Mater. 2018, 30, 163−173. | AIMD 와 혼합 반응의 방법 원전 | 카드 있음 `tang2018_solid_solid_interface_reactions_na_assb_first_principles_three_approaches` |
+| 9 | Auvergniot, J.; Cassel, A.; Ledeuil, J.-B.; Viallet, V.; Seznec, V.; Dedryvère, R. … Chem. Mater. 2017, 29, 3883−3890. | LPSCl 계면 산물의 XPS | 카드 있음 `auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger` |
+| 13 | Ohta, N.; Takada, K.; … Electrochem. Commun. 2007, 9, 1486−1490. | LiNbO₃ 코팅의 원조 | 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 25 | Koerver, R.; Walther, F.; Aygün, I.; Sann, J.; Dietrich, C.; Zeier, W. G.; Janek, J. Redox-Active Cathode Interphases in Solid-State Batteries. J. Mater. Chem. A 2017, 5, 22750−22760. | Li₂Sₓ · P₂Sₓ 귀속의 근거 | 없음 |
 | 15 | Dietrich, C.; Koerver, R.; Gaultois, M. W.; … Phys. Chem. Chem. Phys. 2018, 20, 20088−20095. | 황화물 XPS · XAS 의 기준 | 없음 |
 | SI 12 | Chu, I.-H.; Nguyen, H.; Hy, S.; … ACS Appl. Mater. Interfaces 2016, 8 (12), 7843-7853. | 창 계산의 방법 원전 | 없음 |

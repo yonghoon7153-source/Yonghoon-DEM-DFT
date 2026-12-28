@@ -406,7 +406,7 @@
 | 10 | O.S. Sudah, D. Coffin-Beach, F.J. Muzzio, Effects of blender rotational speed and discharge on the homogeneity of cohesive and free flowing mixtures, Int. J. Pharm. 247 (2002) 57–68. | ★ '비점착 = 회전 무관 · 점착 = 회전 의존' 의 실험 근거 (이 논문이 비점착 회전 런 대신 쓴 인용) — G3 · G4 | 없음 |
 | 8 | T. Shinbrot, A. Alexander, F.J. Muzzio, Spontaneous chaotic granular mixing, Lett. Nat. 397 (1999) 675–678. | 약한 점착이 혼합을 크게 빠르게 (같은 크기 · ≤ 300 µm) — G1 · 'K 0.1 이 빠름' 의 근거 | 없음 |
 | 21 | J.J. McCarthy, Micro-modelling of cohesive mixing processes, Powder Technol. 138 (2003) 63–67. | 젖은 계 '중간 점착에서 혼합이 조금 빨라짐' — 최적의 선례 | 없음 |
-| 22 | N. Duong, et al., Segregation in granular materials and the direct measurement of surface forces using atomic force microscopy, Powder Technol. 145 (2004) 69–72. | AFM 으로 잰 표면력 ↔ 분리 — G2 (측정 입력) 선례 후보 · 서지 일부만 (et al.) | 없음 |
+| 22 | N. Duong, et al., Segregation in granular materials and the direct measurement of surface forces using atomic force microscopy, Powder Technol. 145 (2004) 69–72. | AFM 으로 잰 표면력 ↔ 분리 — G2 (측정 입력) 선례 후보 · 서지 일부만 (et al.) | 카드 있음 `duong2004_afm_surface_force_moisture_glass_bead_segregation` |
 | 35 | A. Alexandar, et al., Avalanching flow of cohesive powders, Powder Technol. 164 (2006) 13–21. | 점착 분말 무너짐 실험 (이 논문의 검증 근거 [34, 35]) · 서지 일부만 | 없음 |
 | 34 | A. Faqih, et al., Dilation effect of cohesive granular material in a rotating drum: experiments and simulation. AICHE J., submitted for publication. | 팽창 실험 + 계산 | 없음 (출판 서지 [미확인]) |
 | 18 | L. Bocquet, et al., Moisture-induced ageing in granular media and the kinetics of capillary condensation, Nature 396 (1998) 735–737. | 약한 점착 혼합 가속의 다른 근거 (p.6) | 없음 |

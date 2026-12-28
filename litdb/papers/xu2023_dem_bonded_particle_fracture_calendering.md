@@ -397,7 +397,7 @@
 | 51 | D. O. Potyondy, P. A. Cundall, Int. J. Rock Mech. Min. Sci. 2004, 41, 1329. | BPM 원전 — 식 (6)–(7) · 파단 기준 · σ_cn = σ_ct 조건의 출처 (질문 l · R7) | 없음 (papers/ ls · grep 'Potyondy' = 인용만) |
 | 56 | M. Schramm, M. Z. Tekeste, C. Plouffe, D. Harby, Biosyst. Eng. 2019, 186, 349. | 쓴 LIGGGHTS BPM 수정판 — 우리 LIGGGHTS 에 결합을 넣는 경로 | 없음 |
 | 52 | Y. Guo, J. Curtis, C. Wassgren, W. Ketterhagen, B. Hancock, AIP Conf. Proc. 2013, 1542, 491. | 결합 힘 · 모멘트 증분식 (모멘트 식은 이 논문에 인쇄 없음) | 없음 |
-| 36 | A. Lundkvist, P.-L. Larsson, E. Olsson, Powder Technol. 2023, 425, 118574. | 바인더 점탄성으로 '하중 뺀 강성' 을 잡는 압연 DEM (질문 b · 단계 6) | 없음 (wishlist 의 Lundkvist 2024 와 다른 논문) |
+| 36 | A. Lundkvist, P.-L. Larsson, E. Olsson, Powder Technol. 2023, 425, 118574. | 바인더 점탄성으로 '하중 뺀 강성' 을 잡는 압연 DEM (질문 b · 단계 6 · ⚠ 뒤 논문 Lundkvist 2024 p.5 는 이 논문에서 옮긴 기준 계산의 바인더를 순수 탄성으로 적음) | 없음 (카드가 있는 `lundkvist2024_…` 와 다른 논문) |
 | 13 | R. Sim, S. Lee, W. Li, A. Manthiram, ACS Appl. Mater. Interfaces 2021, 13, 42898. | 고 Ni 양극 압연 중 균열 · 융합 (SEM) — R7 실험 | 없음 |
 | 15 | F. Huttner, A. Diener, T. Heckmann, J. C. Eser, T. Abali, J. K. Mayer, P. Scharfer, W. Schabel, A. Kwade, J. Electrochem. Soc. 2021, 168, 090539. | NCM622 압연 입자 깨짐 · '큰 입자 먼저' · '초기에도 균열' | 없음 (wishlist L57 에 있음) |
 | 31 · 32 | R. Ge, D. J. Cumming, R. M. Smith, Powder Technol. 2022, 403, 117366. · R. Ge, A. M. Boyce, Y. Shui Zhang, P. R. Shearing, D. J. Cumming, R. M. Smith, Chem. Eng. J. 2023, 465, 142749. | XCT 처음 구조 + AM 사이 결합 (바인더) 압연 DEM | 없음 (wishlist L242 · L326) |

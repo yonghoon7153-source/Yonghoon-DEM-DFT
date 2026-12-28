@@ -296,7 +296,7 @@
 **정의 (본문 식 1)**: `E_v(Li_i) = { E_tot(Li_i 없음) + μ_Li } − E_tot(완전체)`, **μ_Li = Li 금속**.
 ⇒ **eV 값이 그대로 Li/Li⁺ 기준 전압(V)으로 읽힌다** (중성 셀, 전자는 셀 안에 남는다).
 
-**벌크 기준값** (본문): **LCO 4.0 · LNO 5.1 · LPS 3.2 eV** — *"in good agreement with the values in the previous DFT calculations"* (refs 44 Koyama 2012, 45 **Lepley 2013**, 46 Li 2007).
+**벌크 기준값** (본문): **LCO 4.0 · LNO 5.1 · LPS 3.2 eV** — *"in good agreement with the values in the previous DFT calculations"* (refs 44 Koyama 2012, 45 **Lepley 2013**, 46 Li 2007). (Lepley 2013 원문에는 Li 금속 기준의 공공 형성 에너지가 인쇄돼 있지 않음 — 공공–격자 간 쌍의 E_f 와 자리 사이의 차만 있음 · p.4–6)
 
 **자리 라벨** (`Fig. 4` 실독 ✅): `LC`=LCO 유래, `LN`=LNO 유래, `LP`=LPS 유래. 번호가 클수록 대체로 계면에 가깝거나 특수 환경.
 - `Fig. 4`b(LCO/LPS)에서 **LP1 은 CoO₂ 층 끝(산소 능선) 바로 위**, **LP4 는 아래쪽 CoO₂ 층에 붙어** 있다 — 둘 다 **흡착 자리**. LP5·LP6 은 **연두색 LiS₄ 사면체 안**(골격 자리).

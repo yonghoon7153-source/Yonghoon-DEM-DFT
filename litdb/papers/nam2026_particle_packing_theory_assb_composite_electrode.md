@@ -1630,7 +1630,7 @@ target_se_fraction = fill_of_void * _void_frac
   - 이 논문은 ref 36 을 ref 35 와 함께 다음 문장에만 쓴다: "After 300 cycles, the amount of Li2Sn-related species increased, indicating gradual interfacial evolution during extended cycling35,36." (p.7).
   - 근거는 XPS S 2p 의 Li₂Sₙ 성분 증가 (정성 · Fig. S53) 다. 전위 수치 (2.24 V 등) 는 인용하지 않는다.
   - 운전 창은 Li–In 1.9–3.7 V (≈2.52–4.32 V vs Li [카드 산술 +0.62 V]) 다.
-- **ref 33 (Tan 2019) · ref 34 (Walther 2020)**: "X-ray photoelectron spectroscopy showed the formation of P2Sx and Li2Sn species after 30 cycles, indicating solid electrolyte oxidation33,34" (p.7). litdb 카드 유무는 이 실행에서 확인하지 못했다.
+- **ref 33 (Tan 2019) · ref 34 (Walther 2020)**: "X-ray photoelectron spectroscopy showed the formation of P2Sx and Li2Sn species after 30 cycles, indicating solid electrolyte oxidation33,34" (p.7). ref 33 은 카드 있음 `tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite` — 그 XPS 는 첫 사이클의 상태뿐이고 산화 산물은 S · P₂S₅ 다 (30 회 뒤 자료 없음). ref 34 의 카드 유무는 이 실행에서 확인하지 못했다.
 - **충전 · 미세구조 계열 (ref 6 Shi 2020 · ref 8 · 9 Naik · ref 11 Schlautmann 2023 · ref 25 Sharma 2025 · ref 22 · 31 Kwan · Wong)**: 이 논문은 이들을 서론의 배경 인용으로만 쓴다. 수치를 가져다 쓰지 않는다. 카드가 있으면 "Nam 2026 이 2D DEM 역설계 + SEM 디지털 트윈으로 92 wt% 를 다룸 · 해석적 충전 모형 계수는 쓰지 않음" 을 역참조로 달 수 있다. 카드 존재는 메인 세션이 INDEX 로 확인한다.
 - **ref 26 (Nam 2025 리뷰 · 같은 제1저자)**: 카드가 있으면 이 논문이 그 리뷰의 '불균일성 진단' 을 실증한 후속이라는 계보를 단다.
 

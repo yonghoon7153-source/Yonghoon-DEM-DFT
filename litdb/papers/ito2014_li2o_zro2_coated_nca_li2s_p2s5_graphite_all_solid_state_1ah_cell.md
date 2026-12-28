@@ -88,7 +88,7 @@
 |---|---|
 | 셀 | NCA + LZO 0 · 0.5 · 1.0 · 1.5 mol% \| 비정질 80Li₂S·20P₂S₅ (고에너지 볼밀 · 전도도는 적혀 있지 않음) \| 인조 흑연 (구형) · 시험 셀과 큰 셀 |
 | 새로 보인 것 | 코팅 양에 따른 저항 · 율속, 사이클에 따른 저항 증가, 큰 셀 시연 |
-| 원문이 적은 배경 | 고저항층의 까닭에 두 풀이가 있다: 원소의 상호 확산 (Machida 등 2012) ↔ 계면의 쇼트키 장벽 (Takada 2013 등). *"As yet, this is not entirely clear"* (p.944) |
+| 원문이 적은 배경 | 고저항층의 까닭에 두 풀이가 있다: 원소의 상호 확산 (Machida 등 2012 — 그 원문은 SE 와 양극의 반응으로 생긴 고저항층이라 적고 상호 확산이라는 말 · 자료는 없다) ↔ 계면의 쇼트키 장벽 (Takada 2013 등). *"As yet, this is not entirely clear"* (p.944) |
 
 ---
 
@@ -377,9 +377,9 @@
 
 | 원문 번호 | 서지 | 왜 | 카드 |
 |---|---|---|---|
-| 24 | Nobuya Machida, Junji Kashiwagi, Muneyuki Naito, Toshihiko Shigematsu, Solid State Ionics 225 (2012) 354–358. | 졸–겔 ZrO₂ 코팅의 앞 논문 · 상호 확산층의 근거 | 없음 (받을 목록에 있음) |
+| 24 | Nobuya Machida, Junji Kashiwagi, Muneyuki Naito, Toshihiko Shigematsu, Solid State Ionics 225 (2012) 354–358. | 졸–겔 ZrO₂ 코팅의 앞 논문 · 상호 확산층의 근거 | 카드 있음 `machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance` |
 | 28 | Yoshikatsu Seino, Tsuyoshi Ota, Kazunori Takada, J. Power Sources 196 (2011) 6488–6492. | 쇼트키 풀이의 근거 하나 · 총설 카드가 "LTO 코팅 NCA" 로 옮긴 편 | 없음 |
-| 32 | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Okada, T. Sasaki, Electrochem. Commun. 9 (2007) 1486–1490. | 저항층의 두 풀이에 모두 인용됨 | 없음 (받을 목록에 있음) |
+| 32 | N. Ohta, K. Takada, I. Sakaguchi, L. Zhang, R. Ma, K. Fukuda, M. Okada, T. Sasaki, Electrochem. Commun. 9 (2007) 1486–1490. | 저항층의 두 풀이에 모두 인용됨 | 카드 있음 `ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate` |
 | 30 | E.E. Hellstrom, W. Van Gool, Solid State Ionics 2 (1981) 59–64. | LZO 의 낮은 이온 전도도의 근거 | 없음 |
 | 25 | K. Takada, Acta Mater. 61 (2013) 759–770. | 쇼트키 풀이 · 전고체 전지 개관 | 없음 |
 

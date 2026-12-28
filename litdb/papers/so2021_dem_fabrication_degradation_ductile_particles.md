@@ -18,7 +18,7 @@
 > ★ **세 핵심 결과(외우기):**
 > 1. **사이클 열화의 *주범* = SE *tortuosity* 급증(균열 때문), φ_SE 는 거의 안 변함(±10 %)** → **κ_SE^rel 의 변화는 τ_SE 가 지배**(Fig 9).
 > 2. **작은 팽창(SOC 8 %, ΔV 22 %) → 접촉·σ *회복 가능*(near-original); 큰 팽창(SOC 24 %, ΔV 67 %) → 소성+균열 → *영구* σ·접촉 감소**(Abstract).
-> 3. **★ 높은 *제조* 압력 = 사이클 *내구성*** — Pfab↑(100→500 MPa) → 초기 더 조밀 → 사이클 후 **균열 *현저히* 적고**(Fig 7), **κ_SE^rel 영구 감소 *현저히* 작음**(Fig 9d), 접촉면적 손실↓(Fig 10b). = "fabrication condition 이 durability 를 결정한다"는 이 논문의 메시지.
+> 3. **★ 높은 *제조* 압력 = 사이클 *내구성*** — Pfab↑(100→500 MPa) → 초기 더 조밀 → 사이클 후 **균열 *현저히* 적고**(Fig 7), **κ_SE^rel 영구 감소 *현저히* 작음**(Fig 9d), 접촉면적 손실↓(Fig 10b). = "fabrication condition 이 durability 를 결정한다"는 이 논문의 메시지 (잰 것 = 균열 수 · κ_SE · 접촉면적 — 같은 그룹의 So 2025 p.7 · 10 에서는 Si 입자의 손상이 제조 압력과 함께 늘어남).
 >
 > ⚠ **소재가 우리와 다름(절대 전이 금지):** SE = **LPS = 75Li₂S·25P₂S₅ glass(argyrodite *아님*)**, AM = **Si *음극*(NMC 양극 아님; β_Si=2.8 → ~280 % 부피팽창)**. 우리 = **LPSCl + NMC811**. **방법·메커니즘·추세만** 전이; porosity·σ·응력 *절대값* 전이 금지.
 > ⚠ **2D**(저자 명시 Shortcomings: "we simulated only in two dimensions") + **단일 실현** + **κ_SE^rel = TauFactor τ-기반 *상대값***(접촉저항 Holm *없음*).

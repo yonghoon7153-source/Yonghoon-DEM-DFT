@@ -103,7 +103,7 @@
 |---|---|---|---|---|---|
 | 1 (p.371) | 최소 배위수 | 5 | 0.30–0.32 | 2.9–3.6 | 계산 모델 [77] · 중력 침전 영역 단면 [54] · **DEM 300 nm 알루미나 [81]** · 액상 소결 침전 [77] · 정량 현미경 [53] |
 | 2 (p.371) | 무작위 충전 | 35 | 0.51–0.65 | 4.2–9.2 | 실험 13 (납 구 배치 [36][98] · 아크릴 구 CT [100] · 강구 5000 개 [92] · 접촉 + 가까운 이웃 세기 [37] · RDF 추출 [92]) · 계산 · DEM · 모의 20 · 합의값 [21] 2 [카드 산술] |
-| 3 (p.371) | 완전 치밀 (f = 1.00 또는 그 근처) | 15 | 1.00 (VC 0.97) | 12.1–15.0 | 완두 · Al–Sn · 소결 VC 97 % · 연속 단면 강 · 압축 플라스티신 · 납 구 혼합 · 청동 다이 [71] · 해석해 · 기하 모형 · 세포 구조 12 편 · 압축 소금 [134] · 압축 납 [61] · 황동 · 통계 이론 14.9 · 모의 15.0 [93] |
+| 3 (p.371) | 완전 치밀 (f = 1.00 또는 그 근처) | 15 | 1.00 (VC 0.97) | 12.1–15.0 | 완두 · Al–Sn · 소결 VC 97 % · 연속 단면 강 · 압축 플라스티신 · 납 구 혼합 · 청동 다이 [71] · 해석해 · 기하 모형 · 세포 구조 12 편 · 압축 소금 [134] · 압축 납 [61] · 황동 · 통계 이론 14.9 · 모의 15.0 [93] (표 3 인쇄 그대로 · 원전 Bouvard & Lange 1991 은 상대밀도 0.57–0.61 의 쌓기만 다뤄 완전 치밀 배위수가 없음 · `bouvard1991_…`) |
 | 4 (p.372) | 압분 · 소결 (이면각 없음) | 33 | 0.50–0.97 | 4.0–11.8 | 구리 소결 [8] 4 · [25] 7 (싱크로트론 CT) · [144] 1 · 구리 **DEM 소결** [152] 5 · **DEM** [134] 3 · Al–Cu 응고 [153] 1 · **청동 다이 압분** [71] 7 · **청동 CIP** [118] 5 [카드 산술] |
 | 5 (p.372) | 액상 소결 (이면각 7–92°) | 27 | 0.26–0.94 | 2.7–10.8 | W–Ni · W–Ni–Fe · W–Ni–Cu · W–Cu · Mo–Cu · Fe–Cu · VC–Co — 2D 단면 연결수 C_G 에서 식 (2) 로 3D 환산 |
 
@@ -385,7 +385,7 @@
 | [71] | H.F. Fischmeister, E. Arzt, L.R. Olsson, Particle deformation and sliding during compaction of spherical powders: a study by quantitative metallography, Powder Metall. 21 (1978) 179–187. | ★★ 냉간 다이 압분 청동의 Z(f) 0.63–0.97 · 완전 치밀 13.5 · 미끄럼 정량 (arzt1982 카드 [3]) — 카드 없음 |
 | [134] | A. Marmottant, L. Salvo, C.L. Martin, A. Mortensen, Coordination measurements in compacted NaCl irregular powders using X-ray microtomography, J. Eur. Ceram. Soc. 28 (2008) 2441–2449. | ★ 냉간 압분한 비구형 (소금) 분말의 CT 배위수 + DEM (0.63–0.89 · 완전 치밀 14.0) — XCT ↔ DEM Z 대조법 (park2025 대조 선례) — 카드 없음 |
 | [25] | A. Vagnon, J.P. Riviere, J.M. Missiaen, D. Bellet, M. Di Michiel, C. Josserond, D. Bouvard, 3D statistical analysis of a copper powder sintering observed in situ by synchrotron microtomography, Acta Mater. 56 (2008) 1084–1093. | in situ CT 의 Z(f) (표 4 의 7 행 · f 0.72–0.87 → 7.8–8.9) · 본문 'f 0.80 에서 8.0 (팔면체)' 의 근거 (표의 f 0.80 행은 8.5 · §3-10 ⑧) — 카드 없음 |
-| [93] | D. Bouvard, F.F. Lange, Relation between percolation and particle coordination in binary powder mixtures, Acta Metall. Mater. 39 (1991) 3083–3090. | 이원 혼합의 부분 배위수 · 퍼콜레이션 (bouvard2000 · martinbouvard2003 카드가 인용만) — 카드 없음 |
+| [93] | D. Bouvard, F.F. Lange, Relation between percolation and particle coordination in binary powder mixtures, Acta Metall. Mater. 39 (1991) 3083–3090. | 이원 혼합의 부분 배위수 · 퍼콜레이션 (bouvard2000 · martinbouvard2003 카드가 인용만) — 카드 있음 `bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio` |
 | [22] | E. Arzt, The influence of an increasing particle coordination on the densification of spherical powders, Acta Metall. 30 (1982) 1883–1890. | 정본 카드 있음 (`arzt1982_…`) |
 | [29] | A. Jagota, P.R. Dawson, J.T. Jenkins, An anisotropic continuum model for the sintering and compaction of powder packings, Mech. Mater. 7 (1988) 255–269. | 식 (4) 의 귀속처 |
 | [63] | R.W. Heckel, Density–pressure relationships in powder compaction, Trans. TMS-AIME 221 (1961) 671–675. | Heckel 원전 (본문 [61–71] 묶음 인용) — 이미 wishlist 에 있음 |

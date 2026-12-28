@@ -433,7 +433,7 @@
 ## 16. 더 볼 참고문헌 (서지는 원문 목록 그대로 · 카드 유무는 2026-12-27 확인)
 | 서지 | 왜 | litdb |
 |---|---|---|
-| Lemiale, V.; Hurmane, A.; Nairn, J. A. (2010): Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Computer Modeling in Eng. & Sci., vol. 70, no. 1, pp. 41–66. | 0.8 칸의 출처 · 큰 소성 + 모서리 | 받을 목록 46 번 (같은 묶음) |
+| Lemiale, V.; Hurmane, A.; Nairn, J. A. (2010): Material point method simulation of equal channel angular pressing involving large plastic strain and contact through sharp corners. Computer Modeling in Eng. & Sci., vol. 70, no. 1, pp. 41–66. | 0.8 칸의 출처 · 큰 소성 + 모서리 | 카드 있음 `lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals` |
 | Nairn, J. A. (2009): Analytical and numerical modeling of r curves for cracks with bridging zones. Int. J. Fract., vol. 155, pp. 167–181. | ★ 균열면에 응집 견인력 법칙을 싣는 MPM (p.1) — 끊어진 입계를 기억하는 길일 수 있음 · 이력까지 담는지는 원문을 봐야 함 | 카드 없음 |
 | Hashin, Z. (1991): Thermoelastic properties of particulate composites with imperfect interface. Journal of the Mechanics and Physics of Solids, vol. 39, no. 6, pp. 745–762. | 구 입자 + 계면 강성의 해석해 · D 를 계면층 탄성률 ÷ 두께로 얻는 식 | 카드 없음 |
 

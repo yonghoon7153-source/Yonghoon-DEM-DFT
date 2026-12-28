@@ -561,7 +561,7 @@
 | (35) | Wang, Z. Q.; Wu, M.; Liu, G.; Lei, X.; Xu, B.; Ouyang, C. Elastic Properties of New Solid State Electrolyte Material Li10GeP2S12: A Study from First-Principles Calculations. *Int. J. Electrochem. Sci.* 2014, 9, 562−568. | LGPS 37.19 GPa 의 원전.  21.7 GPa (`deng2016_…`) 와 갈리는 까닭 | 없음 |
 | (9) | Madsen, K. E.; Bassett, K. L.; Ta, K.; Sforzo, B. A.; Matusik, K. E.; Kastengren, A. L.; Gewirth, A. A. Direct Observation of Interfacial Mechanical Failure in Thiophosphate Solid Electrolytes with Operando X-Ray Tomography. *Advanced Materials Interfaces* 2020, 7, 2000751. | 같은 자리에서 인용 (p.411) · 제목으로 보아 티오인산염 SE 의 계면 파괴를 셀을 돌리며 X선 CT 로 봄 — 낱알이 아닌 조건 | 없음 |
 | (10) | Tippens, J.; Miers, J. C.; Afshar, A.; Lewis, J. A.; Cortes, F. J. Q.; Qiao, H.; Marchese, T. S.; Di Leo, C. V.; Saldana, C.; McDowell, M. T. Visualizing Chemomechanical Degradation of a Solid-State Battery Electrolyte. *ACS Energy Lett.* 2019, 4, 1475−1483. | 원문이 "계면상이 부풀어 SE 안에 금이 간다" 의 근거로 든 논문 (p.411) · 제목으로 보아 셀 안의 열화를 영상으로 봄 | 없음 |
-| (19) | Ning, Z.; Jolly, D. S.; Li, G.; et al. Visualizing plating-induced cracking in lithium-anode solid-electrolyte cells. *Nat. Mater.* 2021, 20, 1121−1129. | Li₆PS₅Cl 쪽의 도금 균열 | 없음 (받을 목록에 있음) |
+| (19) | Ning, Z.; Jolly, D. S.; Li, G.; et al. Visualizing plating-induced cracking in lithium-anode solid-electrolyte cells. *Nat. Mater.* 2021, 20, 1121−1129. | Li₆PS₅Cl 쪽의 도금 균열 | 카드 있음 `ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct` |
 | (33) | McGrogan, F. P.; Swamy, T.; Bishop, S. R.; et al. *Adv. Energy Mater.* 2017, 7, 1602011. | K_IC 0.34 의 원전 | 있음 (`mcgrogan2017_…`) |
 | (1) | Kamaya, N.; Homma, K.; Yamakawa, Y.; et al. *Nat. Mater.* 2011, 10, 682−686. | LGPS 원전 | 있음 (`kamaya2011_…`) |
 
