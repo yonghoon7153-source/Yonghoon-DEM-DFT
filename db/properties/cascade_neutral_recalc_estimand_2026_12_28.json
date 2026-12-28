@@ -5,7 +5,7 @@
  "date": "2026-12-28",
  "results_seen": false,
  "citable": false,
- "status": "proposed",
+ "status": "active",
  "system": "cascade 도펀트 91 설계 (Li6PS5Cl × 4 셀에 전구체 하나) — 전하가 맞는 조성으로 고쳐 다시 계산",
  "track": "cascade (1저자 = 사용자) — 결정이 그 자리에서 난다",
  "제목": "cascade 91 조성을 전하가 맞는 식 하나로 고쳐 양극 쪽 · Li 금속 쪽 반응을 다시 계산하고, 산소의 몫과 금속의 몫을 나눠 본다",
@@ -319,6 +319,12 @@
    "status": "proposed",
    "by": "claude",
    "note": "결과 전 초안. 새 조성의 값은 계산하지 않았다"
+  },
+  {
+   "at": "2026-12-28",
+   "state": "active",
+   "by": "사용자 (1저자)",
+   "note": "사용자 2026-12-28 22:59 KST — 본 세션의 질문 'cascade 재계산 카드를 승인하고, 여기 클라우드에서 새 조성 계산을 시작할까요?' 에 '권고대로'"
   }
  ]
 }
