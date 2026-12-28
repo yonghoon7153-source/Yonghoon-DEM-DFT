@@ -3,7 +3,7 @@ title: "Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을
 date: 2026-12-28
 updated: 2026-12-28
 tags: [li2s-cathode, Li₂S 양극 도핑, uma, kgy, runbook]
-status: 줄을 드렸다 (12-28) — 사용자가 붙이면 시작한다
+status: 도는 중 (사용자가 12-28 09:00 쯤 시작) — 끝나면 올리는 줄을 붙인다
 kind: runbook
 system: Li₂S 양극 도핑
 confidence: medium

@@ -1,6 +1,6 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-27 · managed-files: 894
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-28 · managed-files: 894
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
@@ -10,12 +10,12 @@
 - 2026-12-28 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · C · D 는 12-28 에 했다 · B 는 12-29 부터 …
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
 - 2026-12-28 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
-- 2026-12-28 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 줄을 드렸다 (12-28) — 사용자가 붙이면 시작한다
+- 2026-12-28 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 도는 중 (사용자가 12-28 09:00 쯤 시작) — 끝나면 올리는…
 - 2026-12-28 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-28 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · ✅ 끝 (12-28) — 세 기계 다 올라왔고 읽었다 = '줄이지 않…
 - 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …
 - 2026-12-28 · `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy) · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…
-- 2026-12-28 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 줄을 드렸다 (12-28) — 붙이면 hit2 의 둘째 묶음이 끝나기…
+- 2026-12-28 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …
 - 2026-12-28 · `kb/syntheses/xu2026_li_nd_rebuttal.md` — Xu 2026 의 "Li–Nd alloy SEI" 주장은 열역학·전자구조로 기각된다 · 방어 중 — Li₃Nd 의 이동 장벽은 SI 조건부 문장으로만 쓴다 …
 - 2026-12-27 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
 - 2026-12-27 · `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄 · ⏸ 쓰지 않는다 — 12-27 에 gabia · kgy 로 옮겼다 (…
@@ -799,7 +799,7 @@
 - `kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-4 · S0-5 블록 (DFT E4 이온 이완 4 · DFT NEB 두 경로 · watch · 잠깐 멈춤 · 회수)  (2026-12-22 · 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판…)
 - `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기)  (2026-12-24 · ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 …)
 - `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` — Li₂S 양극 도핑 0 단계 — kgy S0-8 (띠틈 E4 · 다섯 셀 SCF → 고정 점유 nscf · 시작 · watch · 올리기)  (2026-12-24 · 🟡 준비 끝 · 결과 전 — 비준된 0 단계 카드 (E4) 의 마지막…)
-- `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄  (2026-12-28 · 줄을 드렸다 (12-28) — 사용자가 붙이면 시작한다)
+- `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄  (2026-12-28 · 도는 중 (사용자가 12-28 09:00 쯤 시작) — 끝나면 올리는…)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
@@ -840,7 +840,7 @@
 - `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄  (2026-12-27 · ⏸ 쓰지 않는다 — 12-27 에 gabia · kgy 로 옮겼다 (…)
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ 세 기계에 붙였다 (12-28 02:34 – 02:35 · kgy…)
-- `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 줄을 드렸다 (12-28) — 붙이면 hit2 의 둘째 묶음이 끝나기…)
+- `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)
@@ -957,4 +957,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 971개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 982개 (정본 목록: litdb/INDEX.md)

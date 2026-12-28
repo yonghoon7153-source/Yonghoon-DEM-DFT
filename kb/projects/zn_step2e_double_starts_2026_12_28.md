@@ -3,7 +3,7 @@ title: "Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수
 date: 2026-12-28
 updated: 2026-12-28
 tags: [zn-battery, Zn 배터리, orca, hit2, cpu, runbook]
-status: 줄을 드렸다 (12-28) — 붙이면 hit2 의 둘째 묶음이 끝나기를 기다렸다가 저절로 시작한다
+status: 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 끝나면 저절로 시작한다
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
