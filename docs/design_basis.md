@@ -47,7 +47,7 @@
 | W1 | 실제 강성 22.06 GPa · 항복 0.20 GPa · 마찰 0.3 · 점착 없음 · 10 · 100 · 400 MPa 누른 채 | 항복으로 쓴 값 0.35 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation` L69) – 0.67 GPa (`kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_viscoplastic_interface` L118).  접촉 법칙은 여러 알갱이의 유한요소와 정제 실험으로 확인됨 (`zunker2025_dem_large_deformation_compaction` L51, L52) · 다만 상대 밀도 0.8 위에서는 축 압력을 낮게 낸다 (`zunker2025_dem_large_deformation_compaction` L151) | 0.20 은 문헌의 아래 끝이다.  0.35 면 접촉 면적이 약 0.6 배 [셈] → 상대가 받은 붙은 몫과 세기가 강한 쪽으로 치우친다 | 문헌끼리 갈림 — 항복 0.35 GPa 로 같은 침대를 한 번 더 눌러 붙은 몫의 폭을 함께 넘긴다 (요청자가 답하면) |
 | W2 | 완전히 붙은 입계를 떼는 에너지 0.11 · 0.28 · 0.56 J/m² (DFT 세 입계 · 두 면의 합) | 계산한 쌍정 입계 0.11–1.02 (`xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes` L87, L88, L89, L90).  찬 펠릿을 깨서 잰 값 5.3–6.2 (`song2025_porous_argyrodite_modulus_fracture_toughness` L45, L46).  조밀한 소결체 11.8–14.7 (`perera2024_fracture_toughening_solid_electrolytes_thesis` L179 · `ning2023_dendrite_initiation_propagation_li_ssb` L81) | 같은 "입계 에너지" 라는 이름으로 100 배 다른 양을 섞는다.  소결체의 인성을 우리 탄성률과 짝지은 17.7 은 틀린 조합이다 (그 시편의 탄성률이면 10–12 [셈]) | 문헌끼리 갈림 — 0.11–0.56 은 "되돌릴 수 있는 분리 일 (아래 한계)" 로만 부르고, 17.7 은 쓰지 않는다.  펠릿을 고른 물체로 보는 모형에는 5.3–6.2 를 권한다 |
 | W3 | 붙은 원판의 세기 = √(4E*W/πa) × 붙은 몫 | 작은 외팔보로 잰 입계 세기 91.1 ± 14.5 MPa (`ning2023_dendrite_initiation_propagation_li_ssb` L78) · 160 ± 117 MPa (`perera2024_fracture_toughening_solid_electrolytes_thesis` L163).  찬 펠릿 굽힘 13.3–18.0 MPa (`perera2024_fracture_toughening_solid_electrolytes_thesis` L108) | 인성에서 온 에너지 (5–15) 를 이 식에 넣으면 잰 값의 열 배가 되어 입계가 절대 안 깨지는 표가 된다 | 범위 안 |
-| W4 | 목적 = 방전 중 보이드로 지지가 사라진 자리의 당김 · 어느 입계부터 상하나 | 보이드는 방전 때 쌓이지만 단락은 다음 충전 때 난다 (`kasemchainan2019_critical_stripping_current_dendrite_on_plating` L44) · 리튬으로 찬 균열도 충전 때 기공 옆에서 새로 난다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L38).  방전 중 새 균열을 본 하나는 까닭을 "리튬이 균열 벽에 붙어 당김" 으로 들었다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L258).  만들 때 남은 응력을 넣은 모형은 없다 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode` L222) | 지지가 사라진 것만으로 균열이 안 나올 때 엉뚱하게 세기 값을 의심한다 | 다름 — 요청자에게 두 가지를 알린다 (1저자 확인 뒤): 손상은 방전 뒤의 충전에서 관찰된다 · "받침만 사라짐" 과 "리튬이 벽을 당김" 을 나눠 넣자.  우리 몫 = 눌러 만든 뒤 남은 응력과 입계 상태 |
+| W4 | 목적 = 방전 중 보이드로 지지가 사라진 자리의 당김 · 어느 입계부터 상하나 | 보이드는 방전 때 쌓이지만 단락은 다음 충전 때 난다 (`kasemchainan2019_critical_stripping_current_dendrite_on_plating` L44) · 리튬으로 찬 균열도 충전 때 기공 옆에서 새로 난다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L38).  방전 중 새 균열을 본 하나는 까닭을 "리튬이 균열 벽에 붙어 당김" 으로 들었다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L258).  만들 때 남은 응력을 넣은 모형은 없다 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode` L222) | 지지가 사라진 것만으로 균열이 안 나올 때 엉뚱하게 세기 값을 의심한다 | 다름 — 요청자에게 두 가지를 알린다 (글 `docs/reviews/w_ad_req04_note_literature_20261228.md` · 1저자 12-28 보내기로 함): 손상은 방전 뒤의 충전에서 관찰된다 · "받침만 사라짐" 과 "리튬이 벽을 당김" 을 나눠 넣자.  우리 몫 = 눌러 만든 뒤 남은 응력과 입계 상태 |
 
 ## 5. 혼합 · 건식 코팅 (믹서 DEM)
 
@@ -101,7 +101,7 @@
 4. 단계 ③ 뒤: 크기 분포 침대 하나 (P6).  단계 ⑤: 점착 두 가지 · 두께 회복의 두 끝 등록 (C6).
 5. DEM: 접촉 면적 곡선 (D4 · 후처리만) → 항복 상한이 있는 접촉 법칙으로 같은 침대 하나 (D1).
 6. 믹서: 이미 돈 런을 "활물질–전해질 ÷ 전해질끼리" 축으로 다시 표 (M1b) → 기준 칸 30 바퀴 (M2b).
-7. 펠릿 (요청자가 답하면): 항복 0.35 팔 (W1) · 두 가지 알림 (W4).
+7. 펠릿 (요청자가 답하면): 항복 0.35 팔 (W1).  두 가지 알림 (W4) 은 글을 써서 드림 (12-28).
 
 ## 9. 고치는 법
 

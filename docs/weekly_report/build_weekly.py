@@ -271,8 +271,9 @@ def chart(slide, spec, x, y, w, h):
         va.maximum_scale = spec['ymax']
     if 'ystep' in spec:
         va.major_unit = spec['ystep']
-    va.has_major_gridlines = True
-    va.major_gridlines.format.line.color.rgb = RGBColor(0xD9, 0xD9, 0xD9)
+    va.has_major_gridlines = bool(spec.get('grid', False))     # 기본 = 격자선 없음 (1저자 12-28 세팅)
+    if va.has_major_gridlines:
+        va.major_gridlines.format.line.color.rgb = RGBColor(0xD9, 0xD9, 0xD9)
     va.tick_labels.number_format = spec.get('axfmt', spec.get('fmt', '0.00'))
     va.tick_labels.number_format_is_linked = False
     va.tick_labels.font.size = Pt(9.5)
@@ -283,7 +284,26 @@ def chart(slide, spec, x, y, w, h):
         tf.text = spec['ytitle']
         for r in tf.paragraphs[0].runs:
             font(r, 10, False, INK)
+    _plot_frame(gf)
     return gf
+
+
+def _plot_frame(gf, color='262626', width_emu=15875):
+    """그래프 테두리 = 네 변 (1저자 12-28 · 그 전 11-03 규칙은 왼쪽 · 아래만) — 그림 영역과 두 축에 같은 선 · 바탕은 투명."""
+    for ax in (gf.chart.category_axis, gf.chart.value_axis):
+        ax.format.line.color.rgb = RGBColor.from_string(color); ax.format.line.width = width_emu
+    plot_area = gf.chart._chartSpace.find(qn('c:chart')).find(qn('c:plotArea'))
+    for old in plot_area.findall(qn('c:spPr')):
+        plot_area.remove(old)
+    sp = etree.Element(qn('c:spPr'))
+    etree.SubElement(sp, qn('a:noFill'))
+    ln = etree.SubElement(sp, qn('a:ln')); ln.set('w', str(width_emu))
+    etree.SubElement(etree.SubElement(ln, qn('a:solidFill')), qn('a:srgbClr')).set('val', color)
+    ext = plot_area.find(qn('c:extLst'))                 # 차례 = … 축 · dTable · spPr · extLst
+    if ext is None:
+        plot_area.append(sp)
+    else:
+        ext.addprevious(sp)
 
 
 def _plot_layout(gf, box):
@@ -357,7 +377,7 @@ def xy_chart(slide, spec, x, y, w, h):
             ser.marker.format.fill.solid(); ser.marker.format.fill.fore_color.rgb = col
             ser.marker.format.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
     _axis(ch.category_axis, dict(xa, grid=xa.get('grid', False)))     # XY 의 가로축 = 첫 값 축
-    _axis(ch.value_axis, dict(ya, grid=ya.get('grid', True)))
+    _axis(ch.value_axis, dict(ya, grid=ya.get('grid', False)))
     ch.value_axis.crosses = XL_AXIS_CROSSES.MINIMUM                    # 가로축을 세로 최솟값 자리에
     if spec.get('labels'):                                             # 점 위 값 표지 (1저자 12-14 최종본 꼴)
         for ser, s in zip(ch.plots[0].series, spec['series']):         # python-pptx 는 산점도 묶음 표지를 못 써서
@@ -391,6 +411,7 @@ def xy_chart(slide, spec, x, y, w, h):
             after.addnext(le); after = le
     if spec.get('plot'):
         _plot_layout(gf, spec['plot'])
+    _plot_frame(gf)
     return gf
 
 GRID_STYLE = {                          # 상태 → (채움, 글자색, 테두리, 점선)
@@ -866,8 +887,40 @@ def _selftest():
     ok += n12
     n21, m21 = _selftest_1221()
     ok += n21
-    print(f'selftest {ok}/{14 + m12 + m21} ✓')
+    n28, m28 = _selftest_1228()
+    ok += n28
+    print(f'selftest {ok}/{14 + m12 + m21 + m28} ✓')
     return 0
+
+
+def _selftest_1228():
+    """그래프 테두리 = 네 변 (1저자 12-28) — 막대와 선 그래프의 그림 영역에 같은 선이 네 변으로."""
+    prs = Presentation()
+    sl = prs.slides.add_slide(prs.slide_layouts[6])
+    ok = 0
+    bar = chart(sl, dict(cats=['a', 'b'], series=[['s', (1, 2), '1F3A5F']]), 0.5, 0.5, 4, 2.5)
+    xy = xy_chart(sl, dict(series=[dict(name='s', pts=[[0, 0], [1, 1]], color='1F3A5F')],
+                           x=dict(min=0, max=1, step=0.5), y=dict(min=0, max=1, step=0.5),
+                           plot=[0.15, 0.2, 0.8, 0.6]), 0.5, 3.5, 4, 2.5)
+    for gf in (bar, xy):
+        pa = gf.chart._chartSpace.find(qn('c:chart')).find(qn('c:plotArea'))
+        tags = [k.tag for k in pa]
+        sp = pa.findall(qn('c:spPr'))
+        assert len(sp) == 1, '그림 영역의 틀은 하나'; ok += 1
+        ln = sp[0].find(qn('a:ln'))
+        assert ln is not None and ln.find(qn('a:noFill')) is None and int(ln.get('w')) == 15875 \
+            and ln.find(qn('a:solidFill')).find(qn('a:srgbClr')).get('val') == '262626', '틀 선 1.25 pt'; ok += 1
+        assert sp[0].find(qn('a:noFill')) is not None, '그림 영역의 바탕은 투명'; ok += 1
+        assert tags.index(qn('c:spPr')) > max(i for i, k in enumerate(tags) if k in (qn('c:valAx'), qn('c:catAx'))), \
+            '틀은 축 뒤에 온다 (차트 스키마의 차례)'; ok += 1
+        axes = [k for k in pa if k.tag in (qn('c:valAx'), qn('c:catAx'))]
+        lines = [(x.find(qn('c:spPr')).find(qn('a:ln')).get('w'),
+                  x.find(qn('c:spPr')).find(qn('a:ln')).find(qn('a:solidFill')).find(qn('a:srgbClr')).get('val')) for x in axes]
+        assert lines == [('15875', '262626')] * 2, '축선도 틀과 같은 선 — 아니면 왼쪽과 아래가 회색으로 덮인다'; ok += 1
+        assert not [x for x in axes if x.find(qn('c:majorGridlines')) is not None], '격자선 없음 (12-28 세팅)'; ok += 1
+    grid = chart(sl, dict(cats=['a'], series=[['s', (1,), '1F3A5F']], grid=True), 5, 0.5, 4, 2.5)
+    assert grid.chart.value_axis.has_major_gridlines, '격자선이 필요한 그림은 grid 로 켠다'; ok += 1
+    return ok, 13
 
 
 def _selftest_1221():
