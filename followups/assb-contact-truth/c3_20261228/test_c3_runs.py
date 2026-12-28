@@ -177,6 +177,11 @@ def test_judging_script_gives_the_predicted_cells(monkeypatch, judged, tmp_path)
     assert float(d["G6 top", "chg", "0.5", "보통", "10", "10"]["r_star_solved"]) == pytest.approx(float(d["G1 f_r 1", "chg", "0.5", "보통", "10", "10"]["r_star_solved"]), rel=1e-6)
     w = [r for r in read(tmp_path / "c3c_slow.csv") if r["id"] == "N2|chg|0.5|t10|rw30" and r["noise"] == "보통" and r["t2"] == "10"]
     assert len(w) == 1 and float(w[0]["D"]) == 0.86 and w[0]["toward_claim"] == "True" and w[0]["lagged"] == "True" and 0 < float(w[0]["w_flip"]) < 0.05
+    v = [r for r in read(tmp_path / "c3c_cover.csv") if r["n"]]                                                          # 4 단의 표 — 칸마다의 가장 낮은 값과 '선다' 가 여기서 나온다
+    assert v and {r["side"] for r in v} == {"반대쪽", "주장 쪽"}
+    for r in c:
+        low = min(float(q["cover"]) for q in v if (q["app"], q["soc"], q["noise"]) == (r["app"], r["soc"], r["noise"]))
+        assert float(r["min_cover"]) == low and r["rung4"] == str(r["rung3"] == "True" and low >= 0.90)
 
 
 def test_judging_script_marks_missing_truths_and_leaves_out_named_ones(monkeypatch, judged, tmp_path):

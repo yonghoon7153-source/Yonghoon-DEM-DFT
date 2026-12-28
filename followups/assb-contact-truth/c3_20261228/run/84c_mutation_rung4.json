@@ -1,0 +1,266 @@
+[
+ {
+  "i": 0,
+  "file": "c3b_run.py",
+  "name": "M 의 기준을 첫 사이클로",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 1.92s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 1,
+  "file": "c3b_run.py",
+  "name": "M 의 기준을 충전 용량으로",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.78s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 2,
+  "file": "c3b_run.py",
+  "name": "느린 무리의 몫으로 안 나눔 (표)",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.93s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 3,
+  "file": "c3b_run.py",
+  "name": "첫 사이클을 셋째로 적음",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.72s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 4,
+  "file": "c3b_run.py",
+  "name": "② (b) 에서 0.9 를 안 곱함",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.96s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 5,
+  "file": "c3b_run.py",
+  "name": "② (b) 를 3.5 V 아래까지 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.83s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 6,
+  "file": "c3b_run.py",
+  "name": "② (b) 의 전압을 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 3 passed, 16 deselected in 3.28s",
+  "first": "test_map_stop_rules[fake2-stop2] - AssertionError: as..."
+ },
+ {
+  "i": 7,
+  "file": "c3b_run.py",
+  "name": "② (a) 를 방전만 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 16 deselected in 3.00s",
+  "first": "test_map_stop_rules[fake0-stop0] - AssertionError: as..."
+ },
+ {
+  "i": 8,
+  "file": "c3b_run.py",
+  "name": "② (a) 를 멈춤에 안 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 16 deselected in 3.10s",
+  "first": "test_map_stop_rules[fake0-stop0] - AssertionError: as..."
+ },
+ {
+  "i": 9,
+  "file": "c3b_run.py",
+  "name": "④ 를 10 % 로",
+  "status": "잡힘",
+  "tail": "1 failed, 7 passed, 16 deselected in 4.11s",
+  "first": "test_map_stop_rules[fake6-stop6] - AssertionError: as..."
+ },
+ {
+  "i": 10,
+  "file": "c3b_run.py",
+  "name": "④ 를 하나라도 실패하면",
+  "status": "잡힘",
+  "tail": "1 failed, 6 passed, 16 deselected in 4.31s",
+  "first": "test_map_stop_rules[fake5-stop5] - AssertionError: as..."
+ },
+ {
+  "i": 11,
+  "file": "c3b_run.py",
+  "name": "③ 을 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 5 passed, 16 deselected in 3.78s",
+  "first": "test_map_stop_rules[fake4-stop4] - AssertionError: as..."
+ },
+ {
+  "i": 12,
+  "file": "c3b_run.py",
+  "name": "f_w 1 과 0 을 자리 찾기에 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 16 deselected in 2.04s",
+  "first": "test_map_of_slow_particles_is_tabulated_against_the_same_operation"
+ },
+ {
+  "i": 13,
+  "file": "c3c_run.py",
+  "name": "두 번 푼 것을 이름으로 고름",
+  "status": "잡힘",
+  "tail": "1 failed, 12 deselected in 2.64s",
+  "first": "test_readout_rows_and_stop_rules[fake0-stop0] - Asser..."
+ },
+ {
+  "i": 14,
+  "file": "c3c_run.py",
+  "name": "② (c) 의 전압을 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 2 passed, 12 deselected in 3.46s",
+  "first": "test_readout_rows_and_stop_rules[fake2-stop2] - Asser..."
+ },
+ {
+  "i": 15,
+  "file": "c3c_run.py",
+  "name": "② (d) 를 f_r 0.1 에도 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 9 passed, 12 deselected in 5.11s",
+  "first": "test_readout_rows_and_stop_rules[fake9-stop9] - Asser..."
+ },
+ {
+  "i": 16,
+  "file": "c3c_run.py",
+  "name": "② (d) 에 G5 를 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 10 passed, 12 deselected in 6.47s",
+  "first": "test_readout_rows_and_stop_rules[fake10-stop10] - Ass..."
+ },
+ {
+  "i": 17,
+  "file": "c3c_run.py",
+  "name": "② (d) 에서 남은 용량을 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 7 passed, 12 deselected in 5.93s",
+  "first": "test_readout_rows_and_stop_rules[fake7-stop7] - Asser..."
+ },
+ {
+  "i": 18,
+  "file": "c3c_run.py",
+  "name": "④ 를 전체 588 로 셈",
+  "status": "잡힘",
+  "tail": "1 failed, 12 passed, 12 deselected in 6.72s",
+  "first": "test_readout_rows_and_stop_rules[fake12-stop12] - Ass..."
+ },
+ {
+  "i": 19,
+  "file": "c3c_run.py",
+  "name": "계단에 이름표 조성을 씀",
+  "status": "잡힘",
+  "tail": "1 failed, 12 deselected in 3.24s",
+  "first": "test_readout_rows_and_stop_rules[fake0-stop0] - Asser..."
+ },
+ {
+  "i": 20,
+  "file": "c3c_judge_run.py",
+  "name": "실패한 줄을 판정에 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 23 deselected in 85.37s (0:01:25)",
+  "first": "test_judging_script_marks_missing_truths_and_leaves_out_named_ones"
+ },
+ {
+  "i": 21,
+  "file": "c3c_judge_run.py",
+  "name": "빠진 truth 를 안 셈",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 23 deselected in 84.85s (0:01:24)",
+  "first": "test_judging_script_marks_missing_truths_and_leaves_out_named_ones"
+ },
+ {
+  "i": 22,
+  "file": "c3c_judge_run.py",
+  "name": "주 판독과 보조를 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 80.53s (0:01:20)",
+  "first": "test_judging_script_gives_the_predicted_cells - Asser..."
+ },
+ {
+  "i": 23,
+  "file": "c3c_judge_run.py",
+  "name": "도달 비율을 안 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 80.32s (0:01:20)",
+  "first": "test_judging_script_gives_the_predicted_cells - Asser..."
+ },
+ {
+  "i": 24,
+  "file": "c3c_judge_run.py",
+  "name": "가정 밖의 어긋남을 반대쪽으로",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 79.63s (0:01:19)",
+  "first": "test_judging_script_gives_the_predicted_cells - asser..."
+ },
+ {
+  "i": 25,
+  "file": "c3c_judge_run.py",
+  "name": "가정 밖의 어긋남에 문턱까지 옮김",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 80.64s (0:01:20)",
+  "first": "test_judging_script_gives_the_predicted_cells - asser..."
+ },
+ {
+  "i": 26,
+  "file": "c3c_judge_run.py",
+  "name": "뺄 이름을 안 읽음",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed, 23 deselected in 90.79s (0:01:30)",
+  "first": "test_judging_script_marks_missing_truths_and_leaves_out_named_ones"
+ },
+ {
+  "i": 27,
+  "file": "c3c_judge_run.py",
+  "name": "4 단의 표에 어느 쪽인지 안 적음 (첫 판정 뒤에 더함)",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 79.28s (0:01:19)",
+  "first": "test_judging_script_gives_the_predicted_cells - Asser..."
+ },
+ {
+  "i": 28,
+  "file": "c3c_judge_run.py",
+  "name": "4 단의 표를 보조 판독으로 적음 (첫 판정 뒤에 더함)",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 39.76s",
+  "first": "test_judging_script_gives_the_predicted_cells - Asser..."
+ },
+ {
+  "i": 29,
+  "file": "c3c_judge_run.py",
+  "name": "주장 쪽 부호를 접근과 상관없이",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 39.78s",
+  "first": "test_judging_script_gives_the_predicted_cells - Asser..."
+ },
+ {
+  "i": 30,
+  "file": "c3d_run.py",
+  "name": "가장 작은 손실 대신 다음 손실",
+  "status": "잡힘",
+  "tail": "1 failed, 24 deselected in 6.92s",
+  "first": "test_stored_table_matches_the_design_and_a_changed_one_does_not"
+ },
+ {
+  "i": 31,
+  "file": "c3d_run.py",
+  "name": "'경계' 도 가른다로 셈",
+  "status": "잡힘",
+  "tail": "1 failed, 24 deselected in 9.95s",
+  "first": "test_stored_table_matches_the_design_and_a_changed_one_does_not"
+ },
+ {
+  "i": 32,
+  "file": "c3d_run.py",
+  "name": "다른 것을 알리지 않음",
+  "status": "잡힘",
+  "tail": "1 failed, 24 deselected in 9.88s",
+  "first": "test_stored_table_matches_the_design_and_a_changed_one_does_not"
+ }
+]

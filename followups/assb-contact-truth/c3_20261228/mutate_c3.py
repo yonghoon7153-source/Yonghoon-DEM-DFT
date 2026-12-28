@@ -65,6 +65,13 @@ A = [  # (파일, 이름, 원문, 바꾼 글)  — * 는 설계서 §5 가 적�
     (JD, "N3 를 빼고 r_P 를 정함", 'if r["group"] in ("N2", "N3")]', 'if r["group"] in ("N2",)]'),
     (JD, "반대쪽 조성을 (ㄱ) 에서 뺌", ' or (r["group"][0] == "G" and not claim_is_true(r))', ""),
     (JD, "보류를 문턱 아래에도 붙임", "hold = over & (need", "hold = (need"),
+    # 아래 여섯은 첫 판정 뒤에 더했다 (run/82–85). 첫째가 첫 판정의 결함 그대로다 — 그때의 목록에는 4 단이 어긋남을 넣는 쪽에 손대는 변이가 없었다.
+    (JD, "담는 비율을 검출에 불리한 쪽만 봄 (첫 판정의 결함)", 'for side in ("반대쪽", "주장 쪽")) if c]', 'for side in ("반대쪽",)) if c]'),
+    (JD, "담는 비율을 주장 쪽만 봄", 'for side in ("반대쪽", "주장 쪽")) if c]', 'for side in ("주장 쪽",)) if c]'),
+    (JD, "담는 비율을 두 쪽 가운데 높은 쪽으로", "return min(both, key", "return max(both, key"),
+    (JD, "4 단에서 어긋남의 부호를 거꾸로", '(1 if side == "주장 쪽" else -1)', '(-1 if side == "주장 쪽" else 1)'),
+    (JD, "4 단을 평균으로 판정", "min(seen) >= COVER", "sum(seen) / len(seen) >= COVER"),
+    (JD, "뽑기 5 % 조건 빼기", "if use.sum() < 0.05 * n:", "if use.sum() < 1:"),
 ]
 
 

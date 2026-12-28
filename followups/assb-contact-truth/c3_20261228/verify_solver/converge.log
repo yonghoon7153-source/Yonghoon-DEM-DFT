@@ -1,0 +1,64 @@
+map O1|fw0.01   N=16                                 Qc 3.8e-09 Qd 3.6e-09 cv_share 6.0e-09 x_slow 3.9e-09 x_body 9.4e-11
+map O1|fw0.01   N=24                                 Qc 3.8e-09 Qd 3.6e-09 cv_share 4.7e-09 x_slow 3.9e-09 x_body 9.4e-11
+map O1|fw0.01   N=48                                 Qc 3.8e-09 Qd 3.6e-09 cv_share 6.0e-09 x_slow 3.9e-09 x_body 9.4e-11
+map O1|fw0.01   tol=1e-06                            Qc 3.4e-08 Qd 3.3e-08 cv_share 4.3e-08 x_slow 3.8e-09 x_body 1.0e-10
+map O1|fw0.01   tol=1e-08                            Qc 4.6e-10 Qd 4.5e-10 cv_share 5.5e-10 x_slow 1.7e-10 x_body 1.1e-11
+map O1|fw0.01   h0=0.01                              Qc 3.9e-09 Qd 3.9e-09 cv_share 5.3e-09 x_slow 1.5e-09 x_body 1.2e-10
+map O1|fw0.01   standard (N=32 tol=1e-7 h0=1e-3)     Qc 3.8e-09 Qd 3.6e-09 cv_share 5.7e-09 x_slow 3.9e-09 x_body 9.4e-11
+map O2|rw3      N=16                                 Qc 1.7e-08 Qd 1.5e-08 cv_share 2.0e-08 x_slow 1.3e-08 x_body 4.6e-10
+map O2|rw3      N=24                                 Qc 1.7e-08 Qd 1.6e-08 cv_share 1.9e-08 x_slow 1.4e-08 x_body 4.6e-10
+map O2|rw3      N=48                                 Qc 1.7e-08 Qd 1.6e-08 cv_share 2.0e-08 x_slow 1.4e-08 x_body 4.6e-10
+map O2|rw3      tol=1e-06                            Qc 2.7e-07 Qd 2.5e-07 cv_share 3.1e-07 x_slow 3.0e-07 x_body 3.3e-09
+map O2|rw3      tol=1e-08                            Qc 1.6e-09 Qd 1.5e-09 cv_share 1.8e-09 x_slow 1.5e-09 x_body 3.4e-11
+map O2|rw3      h0=0.01                              Qc 6.2e-09 Qd 6.2e-09 cv_share 7.8e-09 x_slow 3.1e-09 x_body 3.4e-10
+map O2|rw3      standard (N=32 tol=1e-7 h0=1e-3)     Qc 1.7e-08 Qd 1.6e-08 cv_share 2.0e-08 x_slow 1.4e-08 x_body 4.6e-10
+map O7|fw1e-05  N=16                                 Qc 6.7e-09 Qd 6.8e-09 cv_share 7.4e-09 x_slow 5.3e-09 x_body 1.0e-10
+map O7|fw1e-05  N=24                                 Qc 6.3e-09 Qd 6.2e-09 cv_share 7.3e-09 x_slow 2.6e-09 x_body 5.6e-11
+map O7|fw1e-05  N=48                                 Qc 6.4e-09 Qd 6.3e-09 cv_share 8.2e-09 x_slow 2.6e-09 x_body 5.6e-11
+map O7|fw1e-05  tol=1e-06                            Qc 2.3e-07 Qd 2.2e-07 cv_share 2.6e-07 x_slow 4.1e-08 x_body 1.1e-09
+map O7|fw1e-05  tol=1e-08                            Qc 1.9e-09 Qd 1.8e-09 cv_share 2.1e-09 x_slow 8.5e-10 x_body 1.5e-11
+map O7|fw1e-05  h0=0.01                              Qc 1.9e-08 Qd 1.8e-08 cv_share 2.0e-08 x_slow 7.0e-09 x_body 3.0e-10
+map O7|fw1e-05  standard (N=32 tol=1e-7 h0=1e-3)     Qc 6.3e-09 Qd 6.2e-09 cv_share 7.3e-09 x_slow 2.6e-09 x_body 5.6e-11
+map O8|fw0.001  N=16                                 Qc 3.9e-09 Qd 3.9e-09 cv_share 4.4e-09 x_slow 2.3e-13 x_body 0.0e+00
+map O8|fw0.001  N=24                                 Qc 3.9e-09 Qd 3.9e-09 cv_share 4.2e-09 x_slow 2.3e-13 x_body 0.0e+00
+map O8|fw0.001  N=48                                 Qc 3.9e-09 Qd 3.9e-09 cv_share 4.2e-09 x_slow 2.3e-13 x_body 0.0e+00
+map O8|fw0.001  tol=1e-06                            Qc 3.5e-08 Qd 3.5e-08 cv_share 4.7e-08 x_slow 1.1e-12 x_body 0.0e+00
+map O8|fw0.001  tol=1e-08                            Qc 4.7e-10 Qd 4.7e-10 cv_share 5.6e-10 x_slow 4.5e-14 x_body 0.0e+00
+map O8|fw0.001  h0=0.01                              Qc 4.0e-09 Qd 4.0e-09 cv_share 4.6e-09 x_slow 2.3e-13 x_body 0.0e+00
+map O8|fw0.001  standard (N=32 tol=1e-7 h0=1e-3)     Qc 3.9e-09 Qd 3.9e-09 cv_share 4.4e-09 x_slow 2.3e-13 x_body 0.0e+00
+map O12|rw30     N=16                                 Qc 3.8e-10 Qd 3.8e-10 cv_share 1.5e-09 x_slow 6.5e-13 x_body 0.0e+00
+map O12|rw30     N=24                                 Qc 4.3e-10 Qd 4.3e-10 cv_share 1.6e-09 x_slow 6.6e-13 x_body 0.0e+00
+map O12|rw30     N=48                                 Qc 4.0e-10 Qd 4.0e-10 cv_share 1.9e-09 x_slow 6.5e-13 x_body 0.0e+00
+map O12|rw30     tol=1e-06                            Qc 5.3e-08 Qd 5.3e-08 cv_share 1.8e-08 x_slow 9.2e-12 x_body 0.0e+00
+map O12|rw30     tol=1e-08                            Qc 1.6e-11 Qd 1.6e-11 cv_share 6.5e-11 x_slow 1.1e-14 x_body 0.0e+00
+map O12|rw30     h0=0.01                              Qc 3.3e-10 Qd 3.3e-10 cv_share 3.7e-10 x_slow 6.6e-13 x_body 0.0e+00
+map O12|rw30     standard (N=32 tol=1e-7 h0=1e-3)     Qc 4.2e-10 Qd 4.2e-10 cv_share 1.6e-09 x_slow 6.5e-13 x_body 0.0e+00
+G1|dis|0.5|t2|r0.1|x0|fr0.1    N=16                                 xc 1.3e-09 D2 6.1e-07 D10 1.8e-07 Grem 4.1e-11 G 1.8e-09 Qb 3.3e-09 Qa 5.1e-09
+G1|dis|0.5|t2|r0.1|x0|fr0.1    N=24                                 xc 1.3e-09 D2 6.2e-07 D10 1.8e-07 Grem 4.1e-11 G 1.8e-09 Qb 3.3e-09 Qa 5.1e-09
+G1|dis|0.5|t2|r0.1|x0|fr0.1    N=48                                 xc 1.3e-09 D2 6.2e-07 D10 1.8e-07 Grem 4.1e-11 G 1.8e-09 Qb 3.3e-09 Qa 5.1e-09
+G1|dis|0.5|t2|r0.1|x0|fr0.1    tol=1e-06                            xc 3.6e-08 D2 7.4e-06 D10 8.6e-06 Grem 4.9e-10 G 1.7e-07 Qb 8.8e-08 Qa 2.6e-07
+G1|dis|0.5|t2|r0.1|x0|fr0.1    tol=1e-08                            xc 1.4e-10 D2 3.1e-08 D10 4.1e-08 Grem 1.1e-12 G 2.1e-09 Qb 3.5e-10 Qa 2.4e-09
+G1|dis|0.5|t2|r0.1|x0|fr0.1    h0=0.01                              xc 1.6e-09 D2 4.3e-07 D10 2.3e-07 Grem 6.1e-12 G 1.6e-09 Qb 3.9e-09 Qa 5.5e-09
+G1|dis|0.5|t2|r0.1|x0|fr0.1    standard (N=32 tol=1e-7 h0=1e-3)     xc 1.3e-09 D2 6.2e-07 D10 1.8e-07 Grem 4.1e-11 G 1.8e-09 Qb 3.3e-09 Qa 5.1e-09
+G5|dis|0.5|t10|R0.5|x0         N=16                                 xc 2.9e-08 D2 9.5e-06 D10 8.1e-06 Grem 1.5e-10 G 1.6e-08 Qb 7.3e-08 Qa 8.8e-08
+G5|dis|0.5|t10|R0.5|x0         N=24                                 xc 3.0e-08 D2 9.6e-06 D10 8.3e-06 Grem 1.5e-10 G 2.5e-08 Qb 7.4e-08 Qa 4.9e-08
+G5|dis|0.5|t10|R0.5|x0         N=48                                 xc 3.0e-08 D2 9.5e-06 D10 8.3e-06 Grem 1.6e-10 G 2.5e-08 Qb 7.4e-08 Qa 4.9e-08
+G5|dis|0.5|t10|R0.5|x0         tol=1e-06                            xc 2.2e-07 D2 6.9e-05 D10 6.0e-05 Grem 9.2e-10 G 3.2e-07 Qb 5.4e-07 Qa 2.2e-07
+G5|dis|0.5|t10|R0.5|x0         tol=1e-08                            xc 2.9e-09 D2 9.3e-07 D10 8.2e-07 Grem 1.8e-11 G 7.3e-09 Qb 7.3e-09 Qa 3.7e-11
+G5|dis|0.5|t10|R0.5|x0         h0=0.01                              xc 5.4e-08 D2 1.7e-05 D10 1.5e-05 Grem 1.5e-10 G 8.4e-08 Qb 1.3e-07 Qa 4.8e-08
+G5|dis|0.5|t10|R0.5|x0         standard (N=32 tol=1e-7 h0=1e-3)     xc 3.0e-08 D2 9.5e-06 D10 8.3e-06 Grem 1.6e-10 G 2.5e-08 Qb 7.4e-08 Qa 4.9e-08
+N2|dis|0.5|t2|rw10             N=16                                 xc 2.1e-09 D2 4.0e-08 D10 2.8e-08 Grem 6.2e-10 G 1.4e-09 Qb 4.6e-09 Qa 3.3e-09
+N2|dis|0.5|t2|rw10             N=24                                 xc 2.1e-09 D2 3.6e-07 D10 2.4e-07 Grem 4.6e-10 G 1.7e-09 Qb 5.0e-09 Qa 3.3e-09
+N2|dis|0.5|t2|rw10             N=48                                 xc 2.1e-09 D2 3.0e-07 D10 2.0e-07 Grem 4.9e-10 G 1.7e-09 Qb 5.0e-09 Qa 3.3e-09
+N2|dis|0.5|t2|rw10             tol=1e-06                            xc 1.1e-08 D2 2.5e-05 D10 1.7e-05 Grem 2.0e-08 G 8.2e-08 Qb 6.3e-09 Qa 8.8e-08
+N2|dis|0.5|t2|rw10             tol=1e-08                            xc 3.5e-10 D2 6.2e-08 D10 4.2e-08 Grem 2.7e-11 G 4.9e-10 Qb 8.4e-10 Qa 3.5e-10
+N2|dis|0.5|t2|rw10             h0=0.01                              xc 2.7e-09 D2 3.6e-07 D10 2.4e-07 Grem 4.4e-10 G 2.2e-09 Qb 6.1e-09 Qa 3.9e-09
+N2|dis|0.5|t2|rw10             standard (N=32 tol=1e-7 h0=1e-3)     xc 2.1e-09 D2 3.7e-07 D10 2.5e-07 Grem 4.5e-10 G 1.7e-09 Qb 5.0e-09 Qa 3.3e-09
+N4|dis|0.2|t10|two|D0.1        N=16                                 xc 3.3e-09 D2 3.1e-07 D10 2.5e-08 Grem 6.3e-10 G 9.9e-08 Qb 1.1e-08 Qa 1.1e-07
+N4|dis|0.2|t10|two|D0.1        N=24                                 xc 2.8e-08 D2 3.7e-07 D10 8.7e-08 Grem 3.6e-11 G 4.8e-08 Qb 6.9e-08 Qa 1.2e-07
+N4|dis|0.2|t10|two|D0.1        N=48                                 xc 7.2e-09 D2 3.0e-07 D10 3.0e-08 Grem 5.2e-11 G 9.8e-08 Qb 1.7e-08 Qa 1.1e-07
+N4|dis|0.2|t10|two|D0.1        tol=1e-06                            xc 3.3e-07 D2 2.5e-06 D10 1.2e-06 Grem 1.3e-08 G 5.2e-07 Qb 8.2e-07 Qa 3.0e-07
+N4|dis|0.2|t10|two|D0.1        tol=1e-08                            xc 6.8e-10 D2 3.7e-10 D10 3.2e-08 Grem 3.2e-11 G 1.9e-09 Qb 2.0e-09 Qa 3.9e-09
+N4|dis|0.2|t10|two|D0.1        h0=0.01                              xc 6.3e-09 D2 2.4e-07 D10 9.2e-08 Grem 2.5e-10 G 7.8e-09 Qb 1.7e-08 Qa 2.5e-08
+N4|dis|0.2|t10|two|D0.1        standard (N=32 tol=1e-7 h0=1e-3)     xc 7.3e-09 D2 3.0e-07 D10 3.0e-08 Grem 1.8e-11 G 9.8e-08 Qb 1.8e-08 Qa 1.2e-07
+[converge] 56.0 s

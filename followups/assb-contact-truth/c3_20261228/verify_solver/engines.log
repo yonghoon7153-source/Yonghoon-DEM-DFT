@@ -1,0 +1,13 @@
+map O1|fw1      engine 2 - engine 1: Qc +2.2e-11 Qd +2.2e-11 cv_share +2.3e-11 x_slow +1.3e-13 x_body +1.2e-13
+map O2|rw3      engine 2 - engine 1: Qc -2.2e-11 Qd -7.0e-10 cv_share -4.8e-11 x_slow -3.6e-10 x_body -5.2e-10
+map O7|fw0.001  engine 2 - engine 1: Qc -3.5e-11 Qd +1.1e-10 cv_share -2.6e-11 x_slow +5.8e-10 x_body +5.0e-11
+map O9|fw0.01   engine 2 - engine 1: Qc -9.9e-13 Qd +1.0e-11 cv_share +0.0e+00 x_slow -2.4e-10 x_body +3.6e-11
+G1|dis|0.5|t10|r0.1|x0|fr0.1   engine 2 - engine 1: xc -1.3e-10 D2 -3.8e-08 D10 -4.2e-08 Grem -2.9e-11 G -2.2e-09 Qb -3.0e-10 Qa -2.6e-09
+G3|chg|0.5|t10|cancel          engine 2 - engine 1: xc +1.2e-10 D2 -3.9e-10 D10 -3.0e-09 Grem +1.3e-09 G -1.2e-10 Qb -3.0e-10 Qa -4.3e-10
+G5|chg|0.8|t10|R2.0|x0         engine 2 - engine 1: xc +3.5e-09 D2 +2.0e-06 D10 +8.6e-07 Grem +1.4e-08 G +2.2e-09 Qb -5.1e-09 Qa -2.9e-09
+G5|dis|0.5|t10|R0.5|x0         engine 2 - engine 1: xc -2.1e-09 D2 -1.6e-06 D10 -5.8e-07 Grem -2.3e-10 G +5.6e-09 Qb -5.1e-09 Qa +5.8e-10
+G6|chg|0.2|t10|x0              engine 2 - engine 1: xc +4.9e-11 D2 -5.4e-09 D10 -3.2e-09 Grem +1.4e-09 G +1.7e-11 Qb -3.0e-10 Qa -2.9e-10
+N2|dis|0.5|t2|rw10             engine 2 - engine 1: xc -3.7e-10 D2 -7.4e-08 D10 -5.1e-08 Grem +5.7e-11 G +5.8e-10 Qb -8.9e-10 Qa -3.0e-10
+N3|chg|0.5|t10|fw0.0001        engine 2 - engine 1: xc +4.5e-10 D2 +7.4e-08 D10 +7.3e-08 Grem -1.1e-09 G -3.0e-10 Qb -1.0e-09 Qa -1.3e-09
+N4|dis|0.2|t10|two|D0.1        engine 2 - engine 1: xc -6.3e-09 D2 -9.2e-08 D10 +1.1e-07 Grem +6.2e-10 G +2.7e-10 Qb -1.3e-08 Qa -1.3e-08
+[engines] 43.6 s

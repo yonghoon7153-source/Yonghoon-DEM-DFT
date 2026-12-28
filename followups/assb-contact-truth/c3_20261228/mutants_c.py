@@ -30,6 +30,8 @@ C = [
     (CJ, "가정 밖의 어긋남을 반대쪽으로", 'n0["D10"] + s * mv', 'n0["D10"] - s * mv'),
     (CJ, "가정 밖의 어긋남에 문턱까지 옮김", "nz, t2, s, delta=mv)", "nz, t2, s)"),
     (CJ, "뺄 이름을 안 읽음", "if len(sys.argv) > 3 else set()", "if len(sys.argv) > 9 else set()"),
+    (CJ, "4 단의 표에 어느 쪽인지 안 적음 (첫 판정 뒤에 더함)", 'side=v and v["side"]', 'side=None'),
+    (CJ, "4 단의 표를 보조 판독으로 적음 (첫 판정 뒤에 더함)", 'if (t1, t2) == (10, 10):\n                cover +=', 'if (t1, t2) == (2, 2):\n                cover +='),
     (CJ, "주장 쪽 부호를 접근과 상관없이", 'toward_claim=J.SIGN[app] * J._D(r, t2) > 0', "toward_claim=-J._D(r, t2) > 0"),
     (DR, "가장 작은 손실 대신 다음 손실", '(dt, sv, dr, "1")]', '(dt, sv, dr, "2")]'),
     (DR, "'경계' 도 가른다로 셈", 'sum(x == "가른다" for x in v)}', 'sum(x != "못 가른다" for x in v)}'),

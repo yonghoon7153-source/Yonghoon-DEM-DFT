@@ -1,0 +1,2 @@
+sigma_Q 0.002 done 18.3 s
+sigma_Q 0.005 done 35.1 s

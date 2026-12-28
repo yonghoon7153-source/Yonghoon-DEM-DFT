@@ -1,0 +1,338 @@
+[
+ {
+  "i": 0,
+  "file": "c3_protocol.py",
+  "name": "* 안 누른 가지 안 빼기 (D)",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 5.59s",
+  "first": "test_t12_observables_subtract_the_unpressed_branch"
+ },
+ {
+  "i": 1,
+  "file": "c3_protocol.py",
+  "name": "* 안 누른 가지 안 빼기 (남은 용량)",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 5.31s",
+  "first": "test_t12_observables_subtract_the_unpressed_branch"
+ },
+ {
+  "i": 2,
+  "file": "c3_protocol.py",
+  "name": "* 3.57 V 자름을 3.0 V 로",
+  "status": "잡힘",
+  "tail": "1 failed, 28 passed in 4.82s",
+  "first": "test_t11_steps_of_the_readout_procedure - AssertionE..."
+ },
+ {
+  "i": 3,
+  "file": "c3_protocol.py",
+  "name": "자른 용량에 끝까지를 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 38 passed in 5.67s",
+  "first": "test_t12_cycle_capacities_and_the_cut - assert (0.85..."
+ },
+ {
+  "i": 4,
+  "file": "c3_pop.py",
+  "name": "* 끊긴 무리에 전류 새기",
+  "status": "잡힘",
+  "tail": "1 failed, 21 passed in 4.92s",
+  "first": "test_t14_isolated_group_carries_nothing - AssertionE..."
+ },
+ {
+  "i": 5,
+  "file": "c3_protocol.py",
+  "name": "* 시험 SOC 를 이름표로",
+  "status": "잡힘",
+  "tail": "1 failed, 28 passed in 4.95s",
+  "first": "test_t11_steps_of_the_readout_procedure - assert False"
+ },
+ {
+  "i": 6,
+  "file": "c3_pop.py",
+  "name": "* 직렬 저항의 면적 기준 바꾸기 (모형)",
+  "status": "잡힘",
+  "tail": "1 failed, 22 passed in 5.12s",
+  "first": "test_t14_series_resistance_is_per_particle_area - as..."
+ },
+ {
+  "i": 7,
+  "file": "c3_pop.py",
+  "name": "* 직렬 저항의 면적 기준 바꾸기 (시작 전위)",
+  "status": "잡힘",
+  "tail": "1 failed, 25 passed in 5.05s",
+  "first": "test_t14_start_potential_matches_the_solver - assert..."
+ },
+ {
+  "i": 8,
+  "file": "c3_protocol.py",
+  "name": "* f_r 을 본체에 곱하기",
+  "status": "잡힘",
+  "tail": "1 failed, 35 passed in 5.35s",
+  "first": "test_t11_pressing_changes_only_what_it_should - asse..."
+ },
+ {
+  "i": 9,
+  "file": "c3_pop.py",
+  "name": "* 교환전류를 그냥 √ 로 (수치)",
+  "status": "잡힘",
+  "tail": "1 failed, 1 passed in 3.38s",
+  "first": "test_t14_exchange_current_is_the_regularised_form - ..."
+ },
+ {
+  "i": 10,
+  "file": "c3_pop.py",
+  "name": "* 교환전류를 그냥 √ 로 (모형)",
+  "status": "잡힘",
+  "tail": "1 failed, 25 passed in 4.45s",
+  "first": "test_t14_start_potential_matches_the_solver - assert..."
+ },
+ {
+  "i": 11,
+  "file": "c3_pop.py",
+  "name": "비표면적을 반지름에 비례로",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 4.47s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 12,
+  "file": "c3_pop.py",
+  "name": "비표면적을 안 씀 (모형)",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 3.62s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 13,
+  "file": "c3_pop.py",
+  "name": "표면 유속에 반지름을 안 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 4.40s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 14,
+  "file": "c3_pop.py",
+  "name": "확산에 반지름을 안 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 3.93s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 15,
+  "file": "c3_pop.py",
+  "name": "충방전 부호 뒤집기 (유속)",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 3.63s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 16,
+  "file": "c3_pop.py",
+  "name": "평균을 부피로 안 셈",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 4.15s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 17,
+  "file": "c3_pop.py",
+  "name": "표면 값 대신 마지막 칸",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed in 4.79s",
+  "first": "test_t14_limits_stop_the_segment_and_a_segment_already_past_the_limit_has_no_length"
+ },
+ {
+  "i": 18,
+  "file": "c3_pop.py",
+  "name": "휴지에 전류 0 을 안 걸음",
+  "status": "잡힘",
+  "tail": "1 failed, 20 passed in 4.28s",
+  "first": "test_t14_area_goes_as_one_over_radius_and_charge_does_not_depend_on_it"
+ },
+ {
+  "i": 19,
+  "file": "c3_pop.py",
+  "name": "이미 지난 한계를 안 봄",
+  "status": "잡힘",
+  "tail": "1 failed, 26 passed in 4.43s",
+  "first": "test_t14_limits_stop_the_segment_and_a_segment_already_past_the_limit_has_no_length"
+ },
+ {
+  "i": 20,
+  "file": "c3_pop.py",
+  "name": "붙이기 끝의 저항을 안 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 4.66s",
+  "first": "test_t14_ramp_ends_at_the_new_contact - assert np.fl..."
+ },
+ {
+  "i": 21,
+  "file": "c3_pop.py",
+  "name": "붙이기 끝의 배율을 안 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 4.32s",
+  "first": "test_t14_ramp_ends_at_the_new_contact - assert (0.26..."
+ },
+ {
+  "i": 22,
+  "file": "c3_pop.py",
+  "name": "붙이기 끝의 상태를 옛 접촉으로 넘김",
+  "status": "잡힘",
+  "tail": "1 failed, 27 passed in 4.73s",
+  "first": "test_t14_ramp_ends_at_the_new_contact - assert [(1.0..."
+ },
+ {
+  "i": 23,
+  "file": "c3_pop.py",
+  "name": "Li 수지를 늘 0 으로",
+  "status": "잡힘",
+  "tail": "1 failed, 47 passed in 8.47s",
+  "first": "test_lithium_ledger_error_is_measured - assert (0.0 ..."
+ },
+ {
+  "i": 24,
+  "file": "c3_pop.py",
+  "name": "시작 분포를 고르게 펴서 넘김",
+  "status": "잡힘",
+  "tail": "1 failed, 19 passed in 4.38s",
+  "first": "test_t14_surface_value_is_the_one_the_model_uses - a..."
+ },
+ {
+  "i": 25,
+  "file": "c3_protocol.py",
+  "name": "휴지를 붙이기가 끝난 때부터 잼",
+  "status": "잡힘",
+  "tail": "1 failed, 28 passed in 5.48s",
+  "first": "test_t11_steps_of_the_readout_procedure - AssertionE..."
+ },
+ {
+  "i": 26,
+  "file": "c3_protocol.py",
+  "name": "유지 시간을 24 h 대신 전류로",
+  "status": "잡힘",
+  "tail": "1 failed, 29 passed in 5.89s",
+  "first": "test_t11_slow_particle_operations - AssertionError: ..."
+ },
+ {
+  "i": 27,
+  "file": "c3_protocol.py",
+  "name": "두 접근의 전하 바꾸기",
+  "status": "잡힘",
+  "tail": "1 failed, 28 passed in 7.44s",
+  "first": "test_t11_steps_of_the_readout_procedure - AssertionE..."
+ },
+ {
+  "i": 28,
+  "file": "c3_protocol.py",
+  "name": "첫 예비 사이클의 방전을 Q_b 로",
+  "status": "잡힘",
+  "tail": "1 failed, 44 passed in 9.32s",
+  "first": "test_slow_group_family_reads_the_body_and_the_third_cycle"
+ },
+ {
+  "i": 29,
+  "file": "c3_protocol.py",
+  "name": "x_c 에 느린 무리를 넣음",
+  "status": "잡힘",
+  "tail": "1 failed, 44 passed in 8.20s",
+  "first": "test_slow_group_family_reads_the_body_and_the_third_cycle"
+ },
+ {
+  "i": 30,
+  "file": "c3_protocol.py",
+  "name": "느린 무리의 처음 조성을 반대 끝에서",
+  "status": "잡힘",
+  "tail": "1 failed, 34 passed in 5.97s",
+  "first": "test_t11_front_groups - assert [(0.85, 0.999...7, 1...."
+ },
+ {
+  "i": 31,
+  "file": "c3_protocol.py",
+  "name": "돌아온 무리를 붙은 채로 더함",
+  "status": "잡힘",
+  "tail": "1 failed, 35 passed in 3.38s",
+  "first": "test_t11_pressing_changes_only_what_it_should - asse..."
+ },
+ {
+  "i": 32,
+  "file": "c3_protocol.py",
+  "name": "돌아온 무리의 크기를 안 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 35 passed in 3.41s",
+  "first": "test_t11_pressing_changes_only_what_it_should - asse..."
+ },
+ {
+  "i": 33,
+  "file": "c3_protocol.py",
+  "name": "상쇄 비율을 이름표로",
+  "status": "잡힘",
+  "tail": "1 failed, 36 passed in 3.16s",
+  "first": "test_t11_exact_cancellation_uses_the_actual_composition"
+ },
+ {
+  "i": 34,
+  "file": "c3_protocol.py",
+  "name": "느린 무리의 안 누른 가지로 N0 을 씀",
+  "status": "잡힘",
+  "tail": "1 failed, 32 passed in 3.00s",
+  "first": "test_t11_truth_list_has_the_registered_counts - Asse..."
+ },
+ {
+  "i": 35,
+  "file": "c3_protocol.py",
+  "name": "시험 SOC 에 못 가도 넘어감",
+  "status": "잡힘",
+  "tail": "1 failed, 37 passed in 4.37s",
+  "first": "test_t11_play_follows_the_steps - Failed: DID NOT RA..."
+ },
+ {
+  "i": 36,
+  "file": "c3_protocol.py",
+  "name": "실패한 truth 를 조용히 뺌",
+  "status": "잡힘",
+  "tail": "1 failed, 46 passed in 6.05s",
+  "first": "test_a_failing_truth_is_reported_and_does_not_hide_the_others"
+ },
+ {
+  "i": 37,
+  "file": "c3_protocol.py",
+  "name": "기준 셀의 끊는 전류를 안 바꿈",
+  "status": "잡힘",
+  "tail": "1 failed, 31 passed in 3.81s",
+  "first": "test_t11_scaled_reference_scales_currents_and_the_cutoff_current"
+ },
+ {
+  "i": 38,
+  "file": "c3_protocol.py",
+  "name": "쿨롱 효율 뒤집기",
+  "status": "잡힘",
+  "tail": "1 failed, 41 passed in 3.21s",
+  "first": "test_t12_slow_particle_map_reads - assert (0.88 == 0..."
+ },
+ {
+  "i": 39,
+  "file": "c3_protocol.py",
+  "name": "r95 를 처음 넘는 자리로",
+  "status": "잡힘",
+  "tail": "1 failed, 42 passed in 3.57s",
+  "first": "test_t12_crossings_are_grid_intervals - assert (3.0,..."
+ },
+ {
+  "i": 40,
+  "file": "c3_protocol.py",
+  "name": "유지 끝 조성 대신 시험 상태의 조성",
+  "status": "잡힘",
+  "tail": "1 failed, 44 passed in 3.60s",
+  "first": "test_slow_group_family_reads_the_body_and_the_third_cycle"
+ },
+ {
+  "i": 41,
+  "file": "c3_protocol.py",
+  "name": "한 바퀴 증가를 거꾸로",
+  "status": "잡힘",
+  "tail": "1 failed, 39 passed in 3.11s",
+  "first": "test_t12_observables_subtract_the_unpressed_branch"
+ }
+]

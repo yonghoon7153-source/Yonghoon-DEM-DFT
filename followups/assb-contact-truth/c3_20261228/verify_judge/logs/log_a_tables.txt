@@ -1,0 +1,69 @@
+   bundle rule  n_mine    n_pub  usable_mine usable_pub  max_false_death_mine  max_false_death_pub  max_false_comfort_mine  max_false_comfort_pub  max_contradiction_mine  max_contradiction_pub  mean_width_mine  mean_width_pub  mean_lower_pos_mine  mean_lower_pos_pub
+0      H1   L3   11664  11664.0         True       True                 0.000                0.000                   0.040                  0.041                   0.000                  0.000         0.055067        0.055067             0.000000            0.000000
+1      H1  L3p   11664  11664.0         True       True                 0.000                0.000                   0.040                  0.041                   0.000                  0.000         0.055067        0.055067             0.000000            0.000000
+2      H1   L4   11664  11664.0         True       True                 0.017                0.019                   0.040                  0.041                   0.002                  0.003         0.048026        0.048039             0.168301            0.168327
+3      H2   L3   23328  23328.0        False      False                 0.000                0.000                   1.000                  1.000                   0.000                  0.000         0.005049        0.005055             0.000000            0.000000
+4      H2  L3p   23328  23328.0         True       True                 0.000                0.000                   0.042                  0.043                   0.000                  0.000         0.083889        0.083898             0.000000            0.000000
+5      H2   L4   23328  23328.0         True       True                 0.020                0.018                   0.042                  0.043                   0.110                  0.108         0.081016        0.081156             0.066221            0.066224
+6      H3   L3   23328      NaN        False        NaN                 0.000                  NaN                   1.000                    NaN                   0.000                    NaN         0.005049             NaN             0.000000                 NaN
+7      H3  L3p   23328  23328.0        False      False                 0.000                0.000                   1.000                  1.000                   0.000                  0.000         0.005049        0.005055             0.000000            0.000000
+8      H3   L4   23328  23328.0        False      False                 1.000                1.000                   1.000                  1.000                   1.000                  1.000         0.028108        0.027893             0.124857            0.124894
+9      H4   L3   15552  15552.0        False      False                 0.000                0.000                   1.000                  1.000                   0.000                  0.000         0.047162        0.047162             0.000000            0.000000
+10     H4  L3p   15552  15552.0         True       True                 0.000                0.000                   0.040                  0.042                   0.000                  0.000         0.113794        0.113791             0.000000            0.000000
+11     H4   L4   15552  15552.0        False      False                 1.000                1.000                   0.040                  0.042                   0.005                  0.005         0.037405        0.038884             0.273131            0.273045
+12     H5   L3   11664  11664.0        False      False                 0.000                0.000                   1.000                  1.000                   0.000                  0.000        -0.004955       -0.004949             0.000000            0.000000
+13     H5  L3p   11664  11664.0         True       True                 0.000                0.000                   0.013                  0.012                   0.000                  0.000         0.098890        0.098901             0.000000            0.000000
+14     H5   L4   11664  11664.0        False      False                 1.000                1.000                   0.013                  0.012                   0.003                  0.003         0.080877        0.082135             0.125436            0.125472
+{
+ "rows_mine": 240,
+ "rows_pub": 224,
+ "rows_matched": 224,
+ "n_equal": true,
+ "usable_disagree": [
+  [
+   "H5",
+   "L4",
+   0.005,
+   0.003
+  ]
+ ],
+ "largest_abs_diff": {
+  "max_false_death": 0.03899999999999998,
+  "max_false_comfort": 0.01200000000000001,
+  "max_contradiction": 0.011999999999999997,
+  "mean_width": 0.024336547710006734,
+  "mean_lower_pos": 0.0007846364883402623,
+  "over_death": 4.0,
+  "over_comfort": 3.0,
+  "over_contra": 4.0
+ },
+ "zero_noise_abs_diff": {
+  "max_false_death": 0.0,
+  "max_false_comfort": 0.0,
+  "max_contradiction": 0.0,
+  "mean_width": 2.0122792321330962e-16,
+  "mean_lower_pos": 5.551115123125783e-17,
+  "over_death": 0.0,
+  "over_comfort": 0.0,
+  "over_contra": 0.0
+ },
+ "rows_only_one_side": [
+  [
+   "H3",
+   "L3"
+  ]
+ ],
+ "point_rules_equal": true,
+ "zero_error_misses_H1_H2": 0,
+ "zero_error_contradictions_H1_H2": 0
+}
+    contact death  n_mine  l1_wrong_mine  l2_wrong_mine  n_pub  l1_wrong_pub  l2_wrong_pub
+0     늦은 계단    계단     432            288            288    432           288           288
+1     늦은 계단    선형     432            288            288    432           288           288
+2     늦은 계단    없음     432            288            288    432           288           288
+3        점진    계단     432            288            288    432           288           288
+4        점진    선형     432            288            288    432           288           288
+5        점진    없음     432            288            288    432           288           288
+6  첫 사이클 계단    계단     432            288            288    432           288           288
+7  첫 사이클 계단    선형     432            288              0    432           288             0
+8  첫 사이클 계단    없음     432            288              0    432           288             0

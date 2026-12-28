@@ -1,0 +1,92 @@
+{
+ "worst_200k": {
+  "H1 contradiction": {
+   "max_200k": 0.000425,
+   "published_max": 0.003
+  },
+  "H1 false_comfort": {
+   "max_200k": 0.02341,
+   "published_max": 0.041
+  },
+  "H1 false_death": {
+   "max_200k": 0.01189,
+   "published_max": 0.019
+  },
+  "H2 contradiction": {
+   "max_200k": 0.084805,
+   "published_max": 0.108
+  },
+  "H2 false_comfort": {
+   "max_200k": 0.02292,
+   "published_max": 0.043
+  },
+  "H2 false_death": {
+   "max_200k": 0.011295,
+   "published_max": 0.018
+  },
+  "H4 contradiction": {
+   "max_200k": 0.001095,
+   "published_max": 0.005
+  },
+  "H4 false_comfort": {
+   "max_200k": 0.023225,
+   "published_max": 0.042
+  },
+  "H5 contradiction": {
+   "max_200k": 0.000545,
+   "published_max": 0.003
+  },
+  "H5 false_comfort": {
+   "max_200k": 0.006475,
+   "published_max": 0.012
+  }
+ },
+ "closed_upper_end": {
+  "max_closed_by_bundle": {
+   "H1": 0.0227501319481792,
+   "H2": 0.022750131948179195,
+   "H4": 0.022750131948179195,
+   "H5": 0.006209665325776138
+  },
+  "rows": 14661,
+  "z_mean_all": 0.010871821869530974,
+  "z_sd_all": 0.9954802044353062,
+  "z_mean_small_scatter": 0.00703090097050048,
+  "z_sd_small_scatter": 0.9983206820233713
+ },
+ "prob_table_max_over_0_05": {
+  "H1": 0.0007760633980825604,
+  "H2": 0.0006937008564431579,
+  "H4": 0.000194072347159846,
+  "H5": 0.0
+ },
+ "examples_2_5_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "finite_li_gain": [
+  [
+   0,
+   0.04999999999999993
+  ],
+  [
+   0.05,
+   0.04999999999999993
+  ],
+  [
+   0.1,
+   0.0
+  ],
+  [
+   0.15,
+   0.0
+  ]
+ ]
+}

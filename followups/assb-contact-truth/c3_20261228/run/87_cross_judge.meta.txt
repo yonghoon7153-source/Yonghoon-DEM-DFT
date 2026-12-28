@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/cross_judge.py /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/out/c3c_rows.jsonl /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/tables /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/fix4/final_tmp/cross /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/verify_solver/own_chg.json /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/verify_solver/own_dis.json
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T02:10:22Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 763904f98fcf11f94374f197590acd51f321113e
+copy_dirty: 0
+disk_free_start: 53987119104
+end_utc: 2026-12-28T02:10:31Z
+rc: 0
+elapsed_s: 9.77
+disk_free_end: 53985038336
+mem_peak_B: 882921472

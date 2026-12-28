@@ -1,0 +1,140 @@
+................................................................FFFFFFF  [100%]
+=================================== FAILURES ===================================
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.8-0.2614169554718571-0.971-0.94-1] _
+
+app = 'chg', soc = '0.8', comp = 0.2614169554718571, d = 0.971, g = 0.94
+worse = 1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+>       assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+E       AssertionError: ({'n': 20000, 'cover': 0.98635, 's_true': 0.2614169554718571}, {1: 0.8400333333333333, -1: 0.9857666666666667})
+E       assert 0.14631666666666665 < 0.012
+E        +  where 0.14631666666666665 = abs((0.98635 - 0.8400333333333333))
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:548: AssertionError
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.5-0.2614169554718571-0.984-0.934-1] _
+
+app = 'chg', soc = '0.5', comp = 0.2614169554718571, d = 0.984, g = 0.934
+worse = 1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+>       assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+E       AssertionError: ({'n': 20000, 'cover': 0.82325, 's_true': 0.2614169554718571}, {1: 0.5602333333333334, -1: 0.8245166666666667})
+E       assert 0.2630166666666667 < 0.012
+E        +  where 0.2630166666666667 = abs((0.82325 - 0.5602333333333334))
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:548: AssertionError
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.8-0.9997948995433517-0.988-0.927--1] _
+
+app = 'dis', soc = '0.8', comp = 0.9997948995433517, d = 0.988, g = 0.927
+worse = -1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+>       assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+E       AssertionError: ({'n': 20000, 'cover': 0.67515, 's_true': 0.9997948995433517}, {1: 0.6788, -1: 0.4684333333333333})
+E       assert 0.20671666666666672 < 0.012
+E        +  where 0.20671666666666672 = abs((0.67515 - 0.4684333333333333))
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:548: AssertionError
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.2-0.9997948995433517-0.692-0.927-1] _
+
+app = 'dis', soc = '0.2', comp = 0.9997948995433517, d = 0.692, g = 0.927
+worse = 1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+        assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+>       assert c["side"] == ("주장 쪽" if worse == J.SIGN[app] else "반대쪽")
+               ^^^^^^^^^
+E       KeyError: 'side'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:549: KeyError
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.5-0.9997948995433517-0.929-0.927-1] _
+
+app = 'dis', soc = '0.5', comp = 0.9997948995433517, d = 0.929, g = 0.927
+worse = 1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+        assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+>       assert c["side"] == ("주장 쪽" if worse == J.SIGN[app] else "반대쪽")
+               ^^^^^^^^^
+E       KeyError: 'side'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:549: KeyError
+_ test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.2-0.2614169554718571-1.0-1.0--1] _
+
+app = 'chg', soc = '0.2', comp = 0.2614169554718571, d = 1.0, g = 1.0
+worse = -1
+
+    @pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                        ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+    def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+        r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+        r["D10"] = r["D2"] = d * r["D10"]
+        hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+        assert hand[worse] < hand[-worse] - 0.004, hand
+        c = J.coverage(r, "보통", 10, n=20000)
+        assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+>       assert c["side"] == ("주장 쪽" if worse == J.SIGN[app] else "반대쪽")
+               ^^^^^^^^^
+E       KeyError: 'side'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:549: KeyError
+__________ test_t13_composition_side_without_enough_draws_is_left_out __________
+
+    def test_t13_composition_side_without_enough_draws_is_left_out():
+        """한쪽으로 밀면 3 단이 거의 안 나오는 truth — 나오는 쪽만으로 센다"""
+        r = _row("chg", "0.8", "G1", ((0.10, XT),))
+        r["D10"] = J.d_crit("보통", 10) + 0.05
+        against = J.observe(r["D10"], r["G"], "보통", 10, -1, r["id"], 1000)[0]
+        assert np.mean(against > J.d_crit("보통", 10)) > 0.05                                                                  # 이 truth 는 두 쪽 다 5 % 를 넘는다
+        r2 = dict(r, D10=J.d_crit("보통", 10) - 0.35)
+        assert np.mean(J.observe(r2["D10"], r2["G"], "보통", 10, -1, r2["id"], 1000)[0] > J.d_crit("보통", 10)) < 0.05
+        c = J.coverage(r2, "보통", 10, n=1000)
+>       assert c is not None and c["side"] == "주장 쪽"
+E       assert (None is not None)
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py:561: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.8-0.2614169554718571-0.971-0.94-1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.5-0.2614169554718571-0.984-0.934-1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.8-0.9997948995433517-0.988-0.927--1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.2-0.9997948995433517-0.692-0.927-1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[dis-0.5-0.9997948995433517-0.929-0.927-1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_interval_is_judged_at_the_worse_offset_side[chg-0.2-0.2614169554718571-1.0-1.0--1]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/test_c3.py::test_t13_composition_side_without_enough_draws_is_left_out
+7 failed, 64 passed in 6.52s

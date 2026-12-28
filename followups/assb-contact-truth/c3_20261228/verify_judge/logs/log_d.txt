@@ -1,0 +1,84 @@
+{
+ "k_to_factor": {
+  "2": 0.707107,
+  "4": 0.5,
+  "8": 0.25
+ },
+ "loss_by_k": {
+  "0": 0.0,
+  "1": 0.1591,
+  "2": 0.2929,
+  "3": 0.4054,
+  "4": 0.5,
+  "5": 0.5796,
+  "6": 0.6464,
+  "7": 0.7027,
+  "8": 0.75
+ },
+ "k_used": {
+  "loss_0_159": 1,
+  "loss_0_293": 2
+ },
+ "rows": 6,
+ "max_abs_diff_by_column": {
+  "cells_none": 0.0,
+  "min_z_none": 0.0,
+  "n_z5_none": 0.0,
+  "loss_at_z5_none": 8.326672684688674e-17,
+  "cells_free": 0.0,
+  "min_z_free": 0.0,
+  "n_z5_free": 0.0,
+  "loss_at_z5_free": 8.326672684688674e-17,
+  "verdict_cells_none": 0.0,
+  "n_told_none": 0.0,
+  "verdict_cells_free": 0.0,
+  "n_told_free": 0.0
+ },
+ "doc_rows_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "pub_same_as_design": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "stored_verdict_equals_rule": true,
+ "z_in_both_files_max_rel_diff": 0.0
+}
+                              0          1            2          3          4            5
+dt_s                     0.0001     0.0001        0.001      0.001       0.01         0.01
+sigma_V                  0.0001      0.001       0.0001      0.001     0.0001        0.001
+cells_none                   48         48           48         48         48           48
+min_z_none              97.5658    9.75658      31.0552    3.10552    9.83623     0.983623
+n_z5_none                    48         48           48         40         48           28
+loss_at_z5_none        0.008154   0.081537     0.025616   0.256163   0.080876     0.808763
+verdict_cells_none           48         48           48         48         48           48
+n_told_none                  48         48           48         37          6            4
+n_border_none                 0          0            0         11         42           44
+n_not_none                    0          0            0          0          0            0
+n_rule_none                  48         48           48         37          6            4
+z_ratio_min_none       2.068953   2.068953     2.083276   2.083276   2.100359     2.100359
+z_ratio_max_none       2.467653   2.467653     2.471934   2.471934   2.475745     2.475745
+cells_free                   48         48           48         48         48           48
+min_z_free              41.0632    4.10632      12.5234    1.25234    2.45308     0.245308
+n_z5_free                    48         34           48         28         36           16
+loss_at_z5_free        0.019373    0.19373     0.063523   0.635225   0.324294     3.242935
+verdict_cells_free           48         48           48         48         48           48
+n_told_free                  48         48           48         30          6            2
+n_border_free                 0          0            0         18         42           26
+n_not_free                    0          0            0          0          0           20
+n_rule_free                  48         48           48         30          6            2
+z_ratio_min_free       1.937618   1.937618     1.941352   1.941352   1.872597     1.872597
+z_ratio_max_free       2.376222   2.376222     2.379923   2.379923    2.43885      2.43885
+doc_min_z           97.6 / 41.1  9.8 / 4.1  31.1 / 12.5  3.1 / 1.3  9.8 / 2.5  0.98 / 0.25
+doc_n                     48/48      48/34        48/48      40/28      48/36        28/16
+doc_told                  48/48      48/48        48/48      37/30        6/6          4/2
+doc_ok                     True       True         True       True       True         True

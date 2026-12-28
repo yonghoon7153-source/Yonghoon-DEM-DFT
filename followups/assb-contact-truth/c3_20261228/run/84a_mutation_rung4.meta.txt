@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/mutate_c3.py a /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/fix4/mut/a /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/run/84a_mutation_rung4.json
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T01:27:30Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 763904f98fcf11f94374f197590acd51f321113e
+copy_dirty: 0
+disk_free_start: 54018301952
+end_utc: 2026-12-28T01:30:18Z
+rc: 0
+elapsed_s: 167.75
+disk_free_end: 54014291968
+mem_peak_B: 911847424

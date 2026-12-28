@@ -1,0 +1,9 @@
+source,app,soc,noise,t1,t2,field,mine,published
+p_exact,chg,0.5,보통,2,10,r_P,30.0,10.0
+p_exact,chg,0.5,보통,2,10,readable,True,False
+p_exact,dis,0.5,보통,10,10,rung4,False,True
+p_exact,dis,0.5,비관,10,10,rung4,False,True
+p_draw,dis,0.5,보통,10,10,rung4,False,True
+p_draw,dis,0.5,비관,10,10,rung4,False,True
+p_pub,dis,0.5,보통,10,10,rung4,False,True
+p_pub,dis,0.5,비관,10,10,rung4,False,True

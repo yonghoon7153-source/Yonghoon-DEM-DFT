@@ -1,0 +1,34 @@
+part    quantity         n    median    largest  yardstick  outside   at
+map     Qc             558   1.0e-06  +1.24e-05     1e-04       0   O1|w0.1|fw1|x1 Qc cycle 2
+map     Qd             558   2.1e-06  +1.24e-05     1e-04       0   O1|w0.1|fw1|x1 Qd cycle 2
+map     CE             558   4.1e-10  +1.35e-05     1e-04       0   O1|w0.1|fw1e-06|x1 CE cycle 1
+map     cv_share       558   5.7e-06  -8.56e-06     1e-04       0   O2|w0.2|rw3|x1 cv_share cycle 2
+map     end_cur        558   5.4e-11  +1.93e-08     1e-04       0   O1|w0.1|rw1|x1 end_cur cycle 1
+map     end_cur_chg    558   1.3e-14  -1.72e-08     1e-04       0   O12|w0.2|rw3|x1 end_cur_chg cycle 2
+map     x_slow         540   1.5e-06  +2.30e-05     1e-04       0   O1|w0.1|fw0.01|x1 x_slow cycle 1
+map     x_body         558   9.8e-07  +9.42e-06     1e-04       0   O1|w0.1|fw1e-06|x1 x_body cycle 3
+map     M              540   4.2e-07  +6.27e-06     1e-04       0   O7|w0.1|rw3|x1 M cycle 1
+readout xc             444   1.6e-06  +2.58e-05     1e-04       0   N4|dis|0.2|t10|one|D0.1 
+readout D2             444   6.1e-05  +7.62e-03     5e-02       0   G5|dis|0.5|t10|R0.5|x0 
+readout D10            444   5.1e-05  +4.49e-03     5e-02       0   G5|dis|0.5|t10|R0.5|x0 
+readout Grem           444   7.3e-09  +4.24e-06     1e-04       0   G5|dis|0.2|t10|R2.0|top 
+readout G              444   8.1e-08  +8.63e-06     1e-04       0   N4|chg|0.2|t10|two|D0.1 
+readout Grem357        444   0.0e+00  +3.77e-06     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout G357           444   8.1e-08  +1.06e-05     1e-04       0   N4|chg|0.2|t10|two|D0.1 
+readout Qb             444   3.8e-06  +5.36e-05     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout Qa             444   3.8e-06  +6.22e-05     1e-04       0   N4|chg|0.2|t10|two|D0.1 
+readout Qb357          444   3.8e-06  +4.25e-05     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout Qa357          444   3.8e-06  +5.30e-05     1e-04       0   N4|chg|0.2|t10|two|D0.1 
+readout V1             444   1.6e-06  +3.11e-05     5e-05       0   N4|chg|0.8|t10|one|D0.1 
+readout V2             444   1.6e-06  +3.39e-05     5e-05       0   G5|chg|0.8|t10|R0.5|x0 
+readout V10            444   1.6e-06  +3.15e-05     5e-05       0   G5|chg|0.8|t10|R2.0|top 
+readout g              444   1.0e-06  +4.85e-05     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout g357           444   0.0e+00  +4.22e-05     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout u357           444   0.0e+00  +3.85e-05     1e-04       0   N4|dis|0.8|t10|two|D0.1 
+readout step_mV        444   1.1e-05  +4.47e-03     5e-02       0   G5|dis|0.5|t10|R2.0|x0 
+readout G_formula      444   0.0e+00  +0.00e+00     1e-04       0   N4|dis|0.8|t10|two|D1.0 
+readout Grem_formula   444   0.0e+00  -3.37e-07     1e-04       0   G3|chg|0.8|t10|cancel 
+readout time_s         444   1.9e-01  +3.85e+01     6e+01       0   N4|dis|0.8|t10|two|D0.1 
+readout xhold          120   4.5e-07  +2.51e-06     1e-04       0   N3|dis|0.8|t10|rw10 
+rows without a counterpart: []
+[compare] 0.1 s

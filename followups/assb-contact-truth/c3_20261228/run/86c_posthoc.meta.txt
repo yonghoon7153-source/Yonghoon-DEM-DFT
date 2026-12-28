@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/posthoc_readings.py /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/out /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/tables composition
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T02:09:16Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 763904f98fcf11f94374f197590acd51f321113e
+copy_dirty: 0
+disk_free_start: 53987287040
+end_utc: 2026-12-28T02:10:07Z
+rc: 0
+elapsed_s: 51.02
+disk_free_end: 53987213312
+mem_peak_B: 1764884480

@@ -1,0 +1,26 @@
+2026-12-28T01:53:21Z
+# 규칙 고정 c — 4 단의 담는 비율을 세는 코드 하나를 고친 뒤 (규칙 · 문턱 · 읽기는 그대로). C3a · C3b · C3c · C3d 의 결과를 모두 본 뒤에 적는다.
+# 시험: 82_red_rung4 (7 실패 · 64 통과) → 83a · 83b · 83c (72 · 49 · 25 통과) · 변이 84a 60/60 · 84b 42/42 · 84c 33/33.
+2570115b9ac8a8162f95e4b80ea8330cade182c32ffa82a4699ede60e50a4b49  followups/assb-contact-truth/DESIGN_C3_v1.md
+a656a1b7092453b7495e43cbea57899570fa34118a1ad507e4ec7493918dcc3e  followups/assb-contact-truth/c3_20261228/c3_ledger.py
+25d8addb0d090d852bed61cd68b93e5216daa9807b3ff1c3961b1cbc6c598173  followups/assb-contact-truth/c3_20261228/c3_judge.py
+3a3b61084fc281b740dfc3d7fde93c7aca4af269b54d3f10521f48d3877152de  followups/assb-contact-truth/c3_20261228/c3_pop.py
+ba41b0696370d2887b7bf087aa0766e6c46c171ebd66524704cb19a4866afead  followups/assb-contact-truth/c3_20261228/c3_protocol.py
+d44c2c1d4618e4d2ed07cbe232f7d1bb40b4ee2bd3933daeddd8b3f6b5df307b  followups/assb-contact-truth/c3_20261228/c3a_run.py
+cf9c4218ad4e96aab139e45de3d336b0ca8c17cb9c96c019defa8f174eed7554  followups/assb-contact-truth/c3_20261228/c3b_run.py
+871b1fe8ba1859ec04c4324032166823fbc76fc2814b3f9ae6a03613f528e9bd  followups/assb-contact-truth/c3_20261228/c3c_run.py
+4f25d4720d61d13eb19a1ee8dd49db69c38205e140ac01fc700a3c9f645b5548  followups/assb-contact-truth/c3_20261228/c3c_judge_run.py
+ea6cd6bc348b0c2b10c54a472caa4c29ff28a156fb84b2d22d7606ee7c07a204  followups/assb-contact-truth/c3_20261228/c3d_run.py
+bb5eb70910b2a1b753b2287f7cc3ab0414375d7c69617f585a001cd95d0f3c55  followups/assb-contact-truth/c3_20261228/spikes.py
+36da018a1b7e19cefb17488b837f03c9a878144215d03ee752276b2bce89af6c  followups/assb-contact-truth/c3_20261228/test_c3.py
+d4ed49c6100e79643066fbb0827bf9b2e1704b9f14985934e9414418c80725ae  followups/assb-contact-truth/c3_20261228/test_c3_model.py
+75a8db05670016491e6ffc2afba739497e7bd6d8c96136f17f447d0d980f718d  followups/assb-contact-truth/c3_20261228/test_c3_runs.py
+3e73cdf8f6b55f22a9b1adf4ebbb811c1dcefa7d1f82fcafacb2a4b4376386a3  followups/assb-contact-truth/c3_20261228/mutate_c3.py
+dcd40ab53f5c0bb70fc1cffe9b0b55d9aa52f741c23fba168c1f572cc2f18839  followups/assb-contact-truth/c3_20261228/mutants_b.py
+9a1e5ccacdae2f1bcdb97b038d02faba342381d5916474bcb88c3037f4215c05  followups/assb-contact-truth/c3_20261228/mutants_c.py
+# --- 무엇을 왜 ---
+# a  설계서 §4-5 는 '어긋남은 늘 불리한 쪽 부호로 넣는다' 고 정했다. 읽기 §12-2 의 19 는 그 방향을 3 단 (주장 쪽) · 검출 (반대쪽) · 2 단 (두 쪽 가운데 나쁜 쪽) 에만 적고 4 단을 빠뜨렸고, c3_judge.coverage 는 반대쪽 하나만 넣었다. 따로 짠 검산이 찾았다.
+# b  고친 뒤: 두 쪽을 다 넣어 낮은 쪽을 쓴다. 표 c3c_cover.csv 에 어느 쪽이 낮았는지 (side) 를 더한다.
+# c  임시 폴더에 먼저 판정해 본 결과 바뀌는 열은 rung4 · min_cover · n_cover 뿐이다. rung4: 주 판독에서 충전 0.8 보통이 떨어짐 (9 → 8 칸) · 보조에서 둘 (충전 0.8 보통 t1 2 · t2 10 / 방전 0.2 비관 t1 2 · t2 2) 이 떨어짐 · 새로 서는 칸 없음.
+# d  새 시험을 짜며 '하나라도 못 담으면 4 단을 쓰지 않는다' 를 지키는 시험이 없었음을 변이 (평균으로 판정) 로 찾아 한 시험을 더했다. 코드는 처음부터 맞았다.
+# e  posthoc_readings.py 는 판정에 쓰지 않는 사후 읽기라 이 고정에 넣지 않는다 (출력 86a · 86b · 86c).

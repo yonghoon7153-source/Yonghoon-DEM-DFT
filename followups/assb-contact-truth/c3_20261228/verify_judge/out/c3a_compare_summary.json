@@ -1,0 +1,43 @@
+{
+ "rows_mine": 240,
+ "rows_pub": 224,
+ "rows_matched": 224,
+ "n_equal": true,
+ "usable_disagree": [
+  [
+   "H5",
+   "L4",
+   0.005,
+   0.003
+  ]
+ ],
+ "largest_abs_diff": {
+  "max_false_death": 0.03899999999999998,
+  "max_false_comfort": 0.01200000000000001,
+  "max_contradiction": 0.011999999999999997,
+  "mean_width": 0.024336547710006734,
+  "mean_lower_pos": 0.0007846364883402623,
+  "over_death": 4.0,
+  "over_comfort": 3.0,
+  "over_contra": 4.0
+ },
+ "zero_noise_abs_diff": {
+  "max_false_death": 0.0,
+  "max_false_comfort": 0.0,
+  "max_contradiction": 0.0,
+  "mean_width": 2.0122792321330962e-16,
+  "mean_lower_pos": 5.551115123125783e-17,
+  "over_death": 0.0,
+  "over_comfort": 0.0,
+  "over_contra": 0.0
+ },
+ "rows_only_one_side": [
+  [
+   "H3",
+   "L3"
+  ]
+ ],
+ "point_rules_equal": true,
+ "zero_error_misses_H1_H2": 0,
+ "zero_error_contradictions_H1_H2": 0
+}

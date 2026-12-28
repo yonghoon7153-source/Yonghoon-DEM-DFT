@@ -521,3 +521,53 @@ def test_t13_composition_interval_covers_the_truth():
     assert abs(s - math.hypot((1 + k) * sv / abs(L.dU(XC["0.5"] - 0.02)), 0.02 * k / 0.05 * math.sqrt(2) * 2e-3)) <= 1e-12
     biased = dict(r, D10=r["D10"] - 8.0)                                                                 # 전압이 덜 올랐으면 담지 못한다
     assert J.coverage(biased, "낙관", 10, n=1000)["cover"] < 0.05
+
+
+def _cover_by_hand(row, nz, push, n=60000):
+    """담는 비율을 판정기의 뽑기 · 문턱 함수를 쓰지 않고 다시 센 것 (보류가 걸리지 않는 truth 에만 쓴다). push = 어긋남을 넣는 방향"""
+    a = {"낙관": (0.1, 0.0, 0.05, 1e-4), "보통": (0.3, 0.02, 0.5, 2e-3), "비관": (1.0, 0.1, 2.0, 5e-3)}[nz]
+    rng, sg = np.random.default_rng(20261228), math.hypot(a[0], 10 * a[1])
+    d, g = row["D10"] + push * a[2] + sg * rng.standard_normal(n), row["G"] + math.sqrt(2) * a[3] * rng.standard_normal(n)
+    use = (d * (1 if row["app"] == "chg" else -1) > 5 * sg + a[2]) & (g >= 0.04)
+    d, g, xc, qb = d[use], g[use], row["xc"], row["qb"]
+    xm = L.x_of_U(L.U(xc) + d * 1e-3); s = xm + (xm - xc) * qb / g
+    half = 2 * np.hypot((1 + qb / g) * math.hypot(sg, a[2]) * 1e-3 / np.abs(L.dU(xm)), (xm - xc) * qb / g ** 2 * math.sqrt(2) * a[3])
+    want = sum(r * c for r, c in row["ret"]) / sum(r for r, _ in row["ret"])
+    return float(np.mean(np.abs(s - want) <= half))
+
+
+# 어긋남은 '늘 불리한 쪽 부호로 넣는다' (설계서 §4-5) — 담는 비율도 두 쪽 가운데 낮은 쪽이다. 첫 판정 (run/61) 은 검출에 불리한 쪽 하나만 넣었고, 따로 짠 검산이 찾았다 (첫 줄이 그 반례다).
+@pytest.mark.parametrize("app,soc,comp,d,g,worse", [("chg", "0.8", XT, 0.971, 0.940, 1), ("chg", "0.5", XT, 0.984, 0.934, 1), ("dis", "0.8", X0, 0.988, 0.927, -1),       # 용량이 덜 는 쪽이 크면 주장 쪽이 나쁘다
+                                                    ("dis", "0.2", X0, 0.692, 0.927, 1), ("dis", "0.5", X0, 0.929, 0.927, 1), ("chg", "0.2", XT, 1.0, 1.0, -1)])              # 전압이 덜 간 쪽이 크면 반대쪽이 나쁘다
+def test_t13_composition_interval_is_judged_at_the_worse_offset_side(app, soc, comp, d, g, worse):
+    r = _row(app, soc, "G1", ((0.10, comp),), G=0.10 * g)
+    r["D10"] = r["D2"] = d * r["D10"]
+    hand = {p: _cover_by_hand(r, "보통", p) for p in (1, -1)}
+    assert hand[worse] < hand[-worse] - 0.004, hand
+    c = J.coverage(r, "보통", 10, n=20000)
+    assert abs(c["cover"] - hand[worse]) < 0.012, (c, hand)
+    assert c["side"] == ("주장 쪽" if worse == J.SIGN[app] else "반대쪽")
+
+
+def test_t13_composition_side_without_enough_draws_is_left_out():
+    """한쪽으로 밀면 3 단이 거의 안 나오는 truth — 나오는 쪽만으로 센다"""
+    r = _row("chg", "0.8", "G1", ((0.10, XT),))
+    r["D10"] = J.d_crit("보통", 10) + 0.05
+    against = J.observe(r["D10"], r["G"], "보통", 10, -1, r["id"], 1000)[0]
+    assert np.mean(against > J.d_crit("보통", 10)) > 0.05                                                                  # 이 truth 는 두 쪽 다 5 % 를 넘는다
+    r2 = dict(r, D10=J.d_crit("보통", 10) - 0.35)
+    assert np.mean(J.observe(r2["D10"], r2["G"], "보통", 10, -1, r2["id"], 1000)[0] > J.d_crit("보통", 10)) < 0.05
+    c = J.coverage(r2, "보통", 10, n=1000)
+    assert c is not None and c["side"] == "주장 쪽"
+
+
+def test_t13_composition_rung_needs_every_truth():
+    """4 단은 truth 하나하나에서 본다 — 하나가 못 담으면 평균이 높아도 쓰지 않는다"""
+    good = [r for r in _cell("chg", "0.8") if r["group"] != "G1" or r["fr"] == 1.0]
+    slow = _row("chg", "0.8", "G1", ((0.10, XT),), fr=0.1)
+    slow["D10"], slow["G"] = 0.971 * slow["D10"], 0.940 * slow["G"]                                     # 검산이 찾은 칸 (접촉이 10 배 나쁜 채 돌아온 입자)
+    fine = J.judge_cell(good, "chg", "0.8", "보통", need=set())
+    assert fine["rung3"] and fine["rung4"] and min(c["cover"] for c in fine["cover"].values() if c) >= 0.90
+    c = J.judge_cell(good + [slow], "chg", "0.8", "보통", need=set())
+    seen = [v["cover"] for v in c["cover"].values() if v]
+    assert c["rung3"] and np.mean(seen) >= 0.90 > min(seen) and c["rung4"] is False

@@ -143,8 +143,14 @@ def sigma_s(r, xm, xc, qb, nz, t2):
 
 
 def coverage(row: dict, nz: str, t2: float = 10, n: int = NDRAW):
+    """적은 조성 구간이 참값을 담는 비율. 어긋남은 두 쪽으로 다 넣어 보고 낮은 쪽을 쓴다 (§4-5 '늘 불리한 쪽 부호로')."""
+    both = [c for c in (cover_one_side(row, nz, t2, n, side) for side in ("반대쪽", "주장 쪽")) if c]
+    return min(both, key=lambda c: c["cover"]) if both else None
+
+
+def cover_one_side(row: dict, nz: str, t2: float, n: int, side: str):
     """3 단이 서고 읽은 몫이 0.04 이상인 뽑기에서, 적은 조성 구간 (± 2σ_s) 이 참값을 담는 비율. 그런 뽑기가 5 % 에 못 미치면 None."""
-    d, g = observe(_D(row, t2), row["G"], nz, t2, -SIGN[row["app"]], row["id"], n)
+    d, g = observe(_D(row, t2), row["G"], nz, t2, SIGN[row["app"]] * (1 if side == "주장 쪽" else -1), row["id"], n)
     use = rungs(row["app"], d, g, row["xc"], row["qb"], nz, t2)["r3"] & (g >= R4)
     if use.sum() < 0.05 * n:
         return None
@@ -152,7 +158,7 @@ def coverage(row: dict, nz: str, t2: float = 10, n: int = NDRAW):
     xm = L.x_of_U(L.U(xc) + d * 1e-3)
     s_true = sum(r * s for r, s in row["ret"]) / sum(r for r, _ in row["ret"])
     ok = np.abs(xm + (xm - xc) * qb / g - s_true) <= 2 * sigma_s(g, xm, xc, qb, nz, t2)
-    return {"n": int(use.sum()), "cover": float(np.mean(ok)), "s_true": s_true}
+    return {"n": int(use.sum()), "cover": float(np.mean(ok)), "s_true": s_true, "side": side}
 
 
 # ------------------------------------------------------------------------------------ 한 칸의 판정 (접근 × SOC × 잡음 묶음)

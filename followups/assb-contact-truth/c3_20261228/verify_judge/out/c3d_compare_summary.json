@@ -1,0 +1,55 @@
+{
+ "k_to_factor": {
+  "2": 0.707107,
+  "4": 0.5,
+  "8": 0.25
+ },
+ "loss_by_k": {
+  "0": 0.0,
+  "1": 0.1591,
+  "2": 0.2929,
+  "3": 0.4054,
+  "4": 0.5,
+  "5": 0.5796,
+  "6": 0.6464,
+  "7": 0.7027,
+  "8": 0.75
+ },
+ "k_used": {
+  "loss_0_159": 1,
+  "loss_0_293": 2
+ },
+ "rows": 6,
+ "max_abs_diff_by_column": {
+  "cells_none": 0.0,
+  "min_z_none": 0.0,
+  "n_z5_none": 0.0,
+  "loss_at_z5_none": 8.326672684688674e-17,
+  "cells_free": 0.0,
+  "min_z_free": 0.0,
+  "n_z5_free": 0.0,
+  "loss_at_z5_free": 8.326672684688674e-17,
+  "verdict_cells_none": 0.0,
+  "n_told_none": 0.0,
+  "verdict_cells_free": 0.0,
+  "n_told_free": 0.0
+ },
+ "doc_rows_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "pub_same_as_design": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "stored_verdict_equals_rule": true,
+ "z_in_both_files_max_rel_diff": 0.0
+}

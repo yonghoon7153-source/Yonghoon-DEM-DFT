@@ -1,0 +1,177 @@
+{
+ "inputs": {
+  "truths": 444,
+  "by_group": {
+   "G1": 192,
+   "G2": 18,
+   "G3": 24,
+   "G4": 12,
+   "G5": 24,
+   "G6": 12,
+   "N0": 12,
+   "N1": 12,
+   "N2": 108,
+   "N3": 12,
+   "N4": 18
+  },
+  "step_vs_pub_max_abs_mV": 3.552713678800501e-12,
+  "U_top": 4.299999999999999,
+  "U_x0": 3.000000000000009,
+  "slopes_V": [
+   -1.5840761000318668,
+   -1.0090306285902988,
+   -0.8133511391080132
+  ],
+  "reach_D10_over_step_G1_fr1": [
+   0.999999994216353,
+   1.0000000000050062,
+   1.0000000290085356
+  ]
+ },
+ "rates": {
+  "rows": 2664,
+  "rows_pub": 2664,
+  "matched": 2664,
+  "claim_true_disagree": [],
+  "D_max_abs_diff": 0.0,
+  "G_max_abs_diff": 0.0,
+  "exact_vs_pub_closed_max": 6.017408793468348e-14,
+  "Donly_vs_pub_closed_max": 0.0007274683916094205,
+  "n_beyond_3s_mine_vs_pub": 1,
+  "n_beyond_3s_pub_vs_exact": 4,
+  "n_beyond_3s_mine_vs_exact": 2,
+  "n_between": 143,
+  "n2_beyond_3s": 1,
+  "max_abs_diff_draws": 0.039000000000000035
+ },
+ "cells": {
+  "rstar_solved_max_abs_diff": 2.031968343585433e-13,
+  "max_rung2_abs_diff": 0.042325330189265487,
+  "min_cover_abs_diff_main_where_rung4_matters": 0.018639927946869195,
+  "n_cover_differs": 0,
+  "disagreements": 8,
+  "disagreement_list": [
+   "p_exact chg 0.5 보통 2 10 r_P 30.0 10.0",
+   "p_exact chg 0.5 보통 2 10 readable True False",
+   "p_exact dis 0.5 보통 10 10 rung4 False True",
+   "p_exact dis 0.5 비관 10 10 rung4 False True",
+   "p_draw dis 0.5 보통 10 10 rung4 False True",
+   "p_draw dis 0.5 비관 10 10 rung4 False True",
+   "p_pub dis 0.5 보통 10 10 rung4 False True",
+   "p_pub dis 0.5 비관 10 10 rung4 False True"
+  ],
+  "main_counts": {
+   "p_exact": {
+    "rule1a": 18,
+    "readable": 6,
+    "rung2": 16,
+    "rung3": 18,
+    "rung4": 7,
+    "rung4_worse_sign": 6
+   },
+   "p_draw": {
+    "rule1a": 18,
+    "readable": 6,
+    "rung2": 16,
+    "rung3": 18,
+    "rung4": 7,
+    "rung4_worse_sign": 6
+   },
+   "p_pub": {
+    "rule1a": 18,
+    "readable": 6,
+    "rung2": 16,
+    "rung3": 18,
+    "rung4": 7,
+    "rung4_worse_sign": 6
+   }
+  },
+  "readable_by_combo": {
+   "t1 2 t2 2": 6,
+   "t1 2 t2 10": 6,
+   "t1 10 t2 2": 6,
+   "t1 10 t2 10": 6
+  }
+ },
+ "slow": {
+  "rows": 720,
+  "toward_disagree": [],
+  "lagged_disagree": [],
+  "w_F_both": 204,
+  "w_F_only_mine": [],
+  "w_F_only_pub": [],
+  "w_F_max_abs_diff": 2.0076995621565175e-13,
+  "w_F_max_rel_diff": 3.3236587717506e-11
+ },
+ "detect": {
+  "rows": 252,
+  "empty": 0,
+  "grid_disagree": [],
+  "solved_max_abs_diff": 2.4341119397863764e-13,
+  "solved_nan_mismatch": 0,
+  "reach_max_abs_diff": 3.212985433265203e-13,
+  "p_max_abs_diff": 0.02540340832585608
+ },
+ "offset": {
+  "rows": 36,
+  "exact_vs_pub_closed_max": 1.4911682999496634e-13,
+  "pub_draw_beyond_3s": 0
+ },
+ "cover": {
+  "z_rows": 98,
+  "z_mean": 0.20433040019517912,
+  "z_sd": 0.9992739116994237,
+  "z_beyond_3": [],
+  "n_vs_share_max_z": 2.7295826054086803,
+  "rows_pub": 180,
+  "matched": 180,
+  "rows_only_mine": [
+   "G1|chg|0.2|t10|r0.05|x0|fr0.1",
+   "G1|chg|0.2|t10|r0.05|x0|fr1.0",
+   "G1|chg|0.2|t10|r0.1|x0|fr0.1",
+   "G1|chg|0.2|t10|r0.1|x0|fr1.0",
+   "G1|chg|0.5|t10|r0.05|x0|fr0.1",
+   "G1|chg|0.5|t10|r0.05|x0|fr1.0",
+   "G1|chg|0.5|t10|r0.1|x0|fr0.1",
+   "G1|chg|0.5|t10|r0.1|x0|fr1.0",
+   "G1|chg|0.8|t10|r0.05|x0|fr0.1",
+   "G1|chg|0.8|t10|r0.05|x0|fr1.0",
+   "G1|chg|0.8|t10|r0.1|x0|fr0.1",
+   "G1|chg|0.8|t10|r0.1|x0|fr1.0",
+   "G1|dis|0.2|t10|r0.05|top|fr0.1",
+   "G1|dis|0.2|t10|r0.05|top|fr1.0",
+   "G1|dis|0.2|t10|r0.1|top|fr0.1",
+   "G1|dis|0.2|t10|r0.1|top|fr1.0",
+   "G1|dis|0.5|t10|r0.05|top|fr0.1",
+   "G1|dis|0.5|t10|r0.05|top|fr1.0",
+   "G1|dis|0.5|t10|r0.1|top|fr0.1",
+   "G1|dis|0.5|t10|r0.1|top|fr1.0",
+   "G1|dis|0.8|t10|r0.05|top|fr0.1",
+   "G1|dis|0.8|t10|r0.05|top|fr1.0",
+   "G1|dis|0.8|t10|r0.1|top|fr0.1",
+   "G1|dis|0.8|t10|r0.1|top|fr1.0",
+   "G2|chg|0.5|t10|iso0.2",
+   "G2|chg|0.8|t10|iso0.2",
+   "G2|chg|0.8|t10|iso0.5",
+   "G2|dis|0.2|t10|iso0.5",
+   "G2|dis|0.2|t10|iso0.8",
+   "G2|dis|0.5|t10|iso0.8"
+  ],
+  "rows_only_pub": [],
+  "max_abs_diff": {
+   "cov_plus": 0.5922196068313923,
+   "cov_minus": 0.018639927946869195,
+   "covc_plus": 0.5924979683951691,
+   "covc_minus": 0.041467087076398235,
+   "mine_min": 0.2765659610293938
+  },
+  "median_abs_diff": {
+   "cov_plus": 0.01991231894591694,
+   "cov_minus": 0.0034940153042047895,
+   "covc_plus": 0.02333725966024236,
+   "covc_minus": 0.009361519781519556,
+   "mine_min": 0.004774470896571348
+  }
+ },
+ "near_limits_rows": 45
+}

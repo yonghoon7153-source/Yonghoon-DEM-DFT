@@ -61,7 +61,7 @@ def one(job):
                 for mv in (5.0, 10.0):                            # 가정 밖의 어긋남 (규칙 4 의 확인용)
                     off.append(dict(app=app, soc=soc, noise=nz, offset_mV=mv, p_drawn=J.rate(app, n0["D10"] + s * mv, n0["G"], n0["xc"], n0["qb"], nz, t2, 0, n0["id"] + f"|어긋남{mv:g}"), p_closed=J.p_claim(app, n0["D10"], n0["G"], n0["xc"], n0["qb"], nz, t2, s, delta=mv)))
             if (t1, t2) == (10, 10):
-                cover += [dict(id=i, app=app, soc=soc, noise=nz, n=v and v["n"], cover=v and v["cover"]) for i, v in c["cover"].items()]
+                cover += [dict(id=i, app=app, soc=soc, noise=nz, n=v and v["n"], cover=v and v["cover"], side=v and v["side"]) for i, v in c["cover"].items()]
     return cells, rate, slow, det, off, cover
 
 

@@ -1,0 +1,300 @@
+    app  soc noise  t1  t2  max_p_1a  P_1a_pass  r_P  r_P_pub  P_seed_other_r_P    f_P  f_P_pub  P_seed_other_f_P  r_P_without_N3  f_P_without_N3  r_star  r_star_pub  readable  readable_pub  P_seed_readable
+0   chg  0.8    낙관  10  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+1   chg  0.8    낙관  10   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+2   chg  0.8    낙관   2  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+3   chg  0.8    낙관   2   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+4   chg  0.8    보통  10  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+5   chg  0.8    보통  10   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+6   chg  0.8    보통   2  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+7   chg  0.8    보통   2   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+8   chg  0.8    비관  10  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False         9.31e-06
+9   chg  0.8    비관  10   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+10  chg  0.8    비관   2  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False         9.31e-06
+11  chg  0.8    비관   2   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06    0.05        0.05      True          True                1
+12  chg  0.5    낙관  10  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06   0.002       0.002     False         False                0
+13  chg  0.5    낙관  10   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06   0.002       0.002     False         False                0
+14  chg  0.5    낙관   2  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06   0.002       0.002     False         False                0
+15  chg  0.5    낙관   2   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06   0.002       0.002     False         False                0
+16  chg  0.5    보통  10  10  2.87e-07          1   30       30           5.9e-07  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+17  chg  0.5    보통  10   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False          3.3e-25
+18  chg  0.5    보통   2  10  2.87e-07          1   30       10             0.378  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True         False            0.622
+19  chg  0.5    보통   2   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False         2.48e-77
+20  chg  0.5    비관  10  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+21  chg  0.5    비관  10   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+22  chg  0.5    비관   2  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+23  chg  0.5    비관   2   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+24  chg  0.2    낙관  10  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+25  chg  0.2    낙관  10   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+26  chg  0.2    낙관   2  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+27  chg  0.2    낙관   2   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+28  chg  0.2    보통  10  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False                0
+29  chg  0.2    보통  10   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False                0
+30  chg  0.2    보통   2  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False                0
+31  chg  0.2    보통   2   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.01        0.01     False         False                0
+32  chg  0.2    비관  10  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.05        0.05     False         False                0
+33  chg  0.2    비관  10   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.05        0.05     False         False                0
+34  chg  0.2    비관   2  10  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.05        0.05     False         False                0
+35  chg  0.2    비관   2   2  2.87e-07          1   10       10                 0  1e-06    1e-06                 0              10           1e-06    0.05        0.05     False         False                0
+36  dis  0.8    낙관  10  10  2.87e-07          1    3        3                 0   0.01     0.01                 0               3            0.01   0.002       0.002     False         False                0
+37  dis  0.8    낙관  10   2  2.87e-07          1    3        3                 0   0.01     0.01                 0               3            0.01   0.002       0.002     False         False                0
+38  dis  0.8    낙관   2  10  2.87e-07          1    3        3                 0   0.01     0.01                 0               3            0.01   0.002       0.002     False         False                0
+39  dis  0.8    낙관   2   2  2.87e-07          1    3        3                 0   0.01     0.01                 0               3            0.01   0.002       0.002     False         False                0
+40  dis  0.8    보통  10  10  2.87e-07          1    3        3                 0  0.001    0.001                 0               3           0.001    0.01        0.01     False         False                0
+41  dis  0.8    보통  10   2  2.87e-07          1    3        3                 0  0.001    0.001                 0               3           0.001    0.01        0.01     False         False                0
+42  dis  0.8    보통   2  10  2.87e-07          1    3        3                 0  0.001    0.001                 0               3           0.001    0.01        0.01     False         False                0
+43  dis  0.8    보통   2   2  2.87e-07          1    3        3                 0  0.001    0.001                 0               3           0.001    0.01        0.01     False         False                0
+44  dis  0.8    비관  10  10  2.87e-07          1   10       10                 0  0.001    0.001                 0              10           0.001    0.05        0.05     False         False                0
+45  dis  0.8    비관  10   2  2.87e-07          1   10       10          0.000372  0.001    0.001                 0              10           0.001    0.05        0.05     False         False                0
+46  dis  0.8    비관   2  10  2.87e-07          1   10       10                 0  0.001    0.001                 0              10           0.001    0.05        0.05     False         False                0
+47  dis  0.8    비관   2   2  2.87e-07          1    3        3                 0  0.001    0.001                 0               3           0.001    0.05        0.05     False         False                0
+48  dis  0.5    낙관  10  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+49  dis  0.5    낙관  10   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+50  dis  0.5    낙관   2  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+51  dis  0.5    낙관   2   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001   0.002       0.002     False         False                0
+52  dis  0.5    보통  10  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001    0.01        0.01     False         False                0
+53  dis  0.5    보통  10   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001    0.01        0.01     False         False                0
+54  dis  0.5    보통   2  10  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001    0.01        0.01     False         False                0
+55  dis  0.5    보통   2   2  2.87e-07          1   10       10                 0 0.0001   0.0001                 0              10          0.0001    0.01        0.01     False         False                0
+56  dis  0.5    비관  10  10  2.87e-07          1   30       30                 0 0.0001   0.0001                 0              30          0.0001    0.05        0.05     False         False         2.06e-79
+57  dis  0.5    비관  10   2  2.87e-07          1   30       30          1.89e-11 0.0001   0.0001                 0              30          0.0001    0.05        0.05     False         False                0
+58  dis  0.5    비관   2  10  2.87e-07          1   30       30                 0 0.0001   0.0001                 0              30          0.0001    0.05        0.05     False         False         1.99e-79
+59  dis  0.5    비관   2   2  2.87e-07          1   30       30           0.00107 0.0001   0.0001                 0              30          0.0001    0.05        0.05     False         False                0
+60  dis  0.2    낙관  10  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+61  dis  0.2    낙관  10   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+62  dis  0.2    낙관   2  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+63  dis  0.2    낙관   2   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.01        0.01      True          True                1
+64  dis  0.2    보통  10  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+65  dis  0.2    보통  10   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+66  dis  0.2    보통   2  10  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+67  dis  0.2    보통   2   2  2.87e-07          1   30       30                 0  1e-06    1e-06                 0              30           1e-06    0.05        0.05      True          True                1
+68  dis  0.2    비관  10  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False                0
+69  dis  0.2    비관  10   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False                0
+70  dis  0.2    비관   2  10  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False                0
+71  dis  0.2    비관   2   2  2.87e-07          1  100      100                 0  1e-06    1e-06                 0             100           1e-06     0.1         0.1     False         False                0
+    app  soc noise  t1  t2  rung3  rung3_pub  P_seed_rung3  rung2  rung2_pub  max_p_rung2  P_seed_rung2  rung2_rests_on_N4
+0   chg  0.8    낙관  10  10   True       True             1  False      False       0.0678         0.012               True
+1   chg  0.8    낙관  10   2   True       True             1  False      False        0.395     3.79e-143               True
+2   chg  0.8    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+3   chg  0.8    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+4   chg  0.8    보통  10  10   True       True             1   True       True     2.82e-05             1               True
+5   chg  0.8    보통  10   2   True       True             1   True       True     0.000295             1               True
+6   chg  0.8    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+7   chg  0.8    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+8   chg  0.8    비관  10  10   True       True             1   True       True     1.01e-06             1               True
+9   chg  0.8    비관  10   2   True       True             1   True       True     2.87e-06             1               True
+10  chg  0.8    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+11  chg  0.8    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+12  chg  0.5    낙관  10  10   True       True             1   True       True       0.0116             1               True
+13  chg  0.5    낙관  10   2   True       True             1  False      False       0.0887      2.36e-06               True
+14  chg  0.5    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+15  chg  0.5    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+16  chg  0.5    보통  10  10   True       True             1   True       True      1.1e-05             1               True
+17  chg  0.5    보통  10   2   True       True             1   True       True     7.42e-05             1               True
+18  chg  0.5    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+19  chg  0.5    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+20  chg  0.5    비관  10  10   True       True             1   True       True     7.66e-07             1               True
+21  chg  0.5    비관  10   2   True       True             1   True       True     1.73e-06             1               True
+22  chg  0.5    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+23  chg  0.5    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+24  chg  0.2    낙관  10  10   True       True             1   True       True     0.000119             1               True
+25  chg  0.2    낙관  10   2   True       True             1   True       True     0.000564             1               True
+26  chg  0.2    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+27  chg  0.2    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+28  chg  0.2    보통  10  10   True       True             1   True       True     1.81e-06             1               True
+29  chg  0.2    보통  10   2   True       True             1   True       True     4.85e-06             1               True
+30  chg  0.2    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+31  chg  0.2    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+32  chg  0.2    비관  10  10   True       True             1   True       True     4.64e-07             1               True
+33  chg  0.2    비관  10   2   True       True             1   True       True     6.86e-07             1               True
+34  chg  0.2    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+35  chg  0.2    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+36  dis  0.8    낙관  10  10   True       True             1   True       True     1.76e-05             1               True
+37  dis  0.8    낙관  10   2   True       True             1   True       True     7.55e-05             1               True
+38  dis  0.8    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+39  dis  0.8    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+40  dis  0.8    보통  10  10   True       True             1   True       True     9.65e-07             1               True
+41  dis  0.8    보통  10   2   True       True             1   True       True     2.11e-06             1               True
+42  dis  0.8    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+43  dis  0.8    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+44  dis  0.8    비관  10  10   True       True             1   True       True     3.93e-07             1               True
+45  dis  0.8    비관  10   2   True       True             1   True       True     5.27e-07             1               True
+46  dis  0.8    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+47  dis  0.8    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+48  dis  0.5    낙관  10  10   True       True             1   True       True      0.00517             1               True
+49  dis  0.5    낙관  10   2   True       True             1  False      False       0.0527         0.387               True
+50  dis  0.5    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+51  dis  0.5    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+52  dis  0.5    보통  10  10   True       True             1   True       True     7.64e-06             1               True
+53  dis  0.5    보통  10   2   True       True             1   True       True     5.16e-05             1               True
+54  dis  0.5    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+55  dis  0.5    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+56  dis  0.5    비관  10  10   True       True             1   True       True      6.9e-07             1               True
+57  dis  0.5    비관  10   2   True       True             1   True       True     1.52e-06             1               True
+58  dis  0.5    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+59  dis  0.5    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+60  dis  0.2    낙관  10  10   True       True             1  False      False        0.316      3.09e-97               True
+61  dis  0.2    낙관  10   2   True       True             1  False      False        0.837             0               True
+62  dis  0.2    낙관   2  10   True       True             1   True       True     2.88e-07             1              False
+63  dis  0.2    낙관   2   2   True       True             1   True       True     2.88e-07             1              False
+64  dis  0.2    보통  10  10   True       True             1   True       True     8.97e-05             1               True
+65  dis  0.2    보통  10   2   True       True             1   True       True      0.00125             1               True
+66  dis  0.2    보통   2  10   True       True             1   True       True     2.87e-07             1              False
+67  dis  0.2    보통   2   2   True       True             1   True       True     2.87e-07             1              False
+68  dis  0.2    비관  10  10   True       True             1   True       True     1.43e-06             1               True
+69  dis  0.2    비관  10   2   True       True             1   True       True     5.09e-06             1               True
+70  dis  0.2    비관   2  10   True       True             1   True       True     2.87e-07             1              False
+71  dis  0.2    비관   2   2   True       True             1   True       True     2.87e-07             1              False
+
+== rung 4 : published reading (offset against the claim)
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | published reading (offset against the claim)  mincov | published reading (offset against the claim) who | published reading (offset against the claim)  P_seed | published reading (offset against the claim)  n | published reading (offset against the claim)
+0   chg  0.8    낙관      False          0.001                                                 False                                               0.000367                      G1|chg|0.8|t10|r0.1|top|fr0.1                                                      0                                                 6
+4   chg  0.8    보통       True          0.942                                                  True                                                  0.942                     G1|chg|0.8|t10|r0.05|top|fr1.0                                                      1                                                 4
+8   chg  0.8    비관       True          0.949                                                  True                                                  0.952                      G1|chg|0.8|t10|r0.1|top|fr1.0                                                      1                                                 4
+12  chg  0.5    낙관      False              0                                                 False                                               6.52e-86                      G1|chg|0.5|t10|r0.1|top|fr0.1                                                      0                                                 6
+16  chg  0.5    보통      False          0.831                                                 False                                                  0.821                      G1|chg|0.5|t10|r0.1|top|fr0.1                                                2.5e-12                                                 6
+20  chg  0.5    비관       True          0.903                                                  True                                                  0.914                     G1|chg|0.5|t10|r0.05|top|fr1.0                                                  0.932                                                 6
+24  chg  0.2    낙관      False          0.038                                                 False                                                 0.0366                      G1|chg|0.2|t10|r0.1|top|fr0.1                                                      0                                                 8
+28  chg  0.2    보통       True          0.943                                                  True                                                   0.94                              G2|chg|0.2|t10|iso0.8                                                      1                                                 8
+32  chg  0.2    비관       True          0.917                                                  True                                                   0.91                     G1|chg|0.2|t10|r0.05|top|fr1.0                                                  0.765                                                 8
+36  dis  0.8    낙관      False              0                                                 False                                              1.08e-190                       G1|dis|0.8|t10|r0.1|x0|fr0.1                                                      0                                                 9
+40  dis  0.8    보통      False          0.687                                                 False                                                  0.675                       G1|dis|0.8|t10|r0.1|x0|fr0.1                                                2.8e-63                                                 8
+44  dis  0.8    비관       True          0.918                                                  True                                                   0.91                              G2|dis|0.8|t10|iso0.2                                                  0.767                                                 8
+48  dis  0.5    낙관      False          0.087                                                 False                                                 0.0914                       G1|dis|0.5|t10|r0.1|x0|fr0.1                                                      0                                                 7
+52  dis  0.5    보통       True          0.917                                                 False                                                  0.898                       G1|dis|0.5|t10|r0.1|x0|fr0.1                                                  0.458                                                 6
+56  dis  0.5    비관       True          0.901                                                 False                                                  0.899                      G1|dis|0.5|t10|r0.05|x0|fr0.1                                                  0.439                                                 6
+60  dis  0.2    낙관      False              0                                                 False                                                      0                      G1|dis|0.2|t10|r0.05|x0|fr0.1                                                      0                                                 5
+64  dis  0.2    보통      False              0                                                 False                                               1.84e-06                       G1|dis|0.2|t10|r0.1|x0|fr0.1                                                      0                                                 4
+68  dis  0.2    비관       True          0.995                                                  True                                                  0.992                       G1|dis|0.2|t10|r0.1|x0|fr1.0                                                      1                                                 2
+main cells true: 7 published 9
+
+== rung 4 : worse of the two offset signs
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | worse of the two offset signs  mincov | worse of the two offset signs who | worse of the two offset signs  P_seed | worse of the two offset signs  n | worse of the two offset signs
+0   chg  0.8    낙관      False          0.001                                  False                                7.46e-06       G1|chg|0.8|t10|r0.1|top|fr0.1                                       0                                 12
+4   chg  0.8    보통       True          0.942                                  False                                   0.835       G1|chg|0.8|t10|r0.1|top|fr0.1                                3.16e-09                                  8
+8   chg  0.8    비관       True          0.949                                   True                                   0.952       G1|chg|0.8|t10|r0.1|top|fr1.0                                       1                                  8
+12  chg  0.5    낙관      False              0                                  False                                5.93e-99       G1|chg|0.5|t10|r0.1|top|fr0.1                                       0                                 12
+16  chg  0.5    보통      False          0.831                                  False                                   0.554       G1|chg|0.5|t10|r0.1|top|fr0.1                               4.57e-139                                 12
+20  chg  0.5    비관       True          0.903                                   True                                   0.914      G1|chg|0.5|t10|r0.05|top|fr1.0                                   0.927                                 12
+24  chg  0.2    낙관      False          0.038                                  False                                 0.00409       G1|chg|0.2|t10|r0.1|top|fr0.1                                       0                                 16
+28  chg  0.2    보통       True          0.943                                   True                                   0.928       G1|chg|0.2|t10|r0.1|top|fr0.1                                       1                                 16
+32  chg  0.2    비관       True          0.917                                   True                                    0.91      G1|chg|0.2|t10|r0.05|top|fr1.0                                   0.765                                 16
+36  dis  0.8    낙관      False              0                                  False                               2.81e-204        G1|dis|0.8|t10|r0.1|x0|fr0.1                                       0                                 18
+40  dis  0.8    보통      False          0.687                                  False                                   0.466        G1|dis|0.8|t10|r0.1|x0|fr0.1                               4.44e-255                                 16
+44  dis  0.8    비관       True          0.918                                   True                                    0.91               G2|dis|0.8|t10|iso0.2                                   0.678                                 16
+48  dis  0.5    낙관      False          0.087                                  False                                  0.0914        G1|dis|0.5|t10|r0.1|x0|fr0.1                                       0                                 14
+52  dis  0.5    보통       True          0.917                                  False                                   0.898        G1|dis|0.5|t10|r0.1|x0|fr0.1                                   0.458                                 12
+56  dis  0.5    비관       True          0.901                                  False                                   0.899       G1|dis|0.5|t10|r0.05|x0|fr0.1                                   0.439                                 12
+60  dis  0.2    낙관      False              0                                  False                                       0       G1|dis|0.2|t10|r0.05|x0|fr0.1                                       0                                 10
+64  dis  0.2    보통      False              0                                  False                                1.84e-06        G1|dis|0.2|t10|r0.1|x0|fr0.1                                       0                                  8
+68  dis  0.2    비관       True          0.995                                   True                                   0.983        G1|dis|0.2|t10|r0.1|x0|fr1.0                                       1                                  5
+main cells true: 6 published 9
+
+== rung 4 : offset against, f_r 1 only
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | offset against, f_r 1 only  mincov | offset against, f_r 1 only who | offset against, f_r 1 only  P_seed | offset against, f_r 1 only  n | offset against, f_r 1 only
+0   chg  0.8    낙관      False          0.001                                True                                0.956   G1|chg|0.8|t10|r0.05|top|fr1.0                                    1                               4
+4   chg  0.8    보통       True          0.942                                True                                0.942   G1|chg|0.8|t10|r0.05|top|fr1.0                                    1                               2
+8   chg  0.8    비관       True          0.949                                True                                0.952    G1|chg|0.8|t10|r0.1|top|fr1.0                                    1                               2
+12  chg  0.5    낙관      False              0                                True                                0.956   G1|chg|0.5|t10|r0.05|top|fr1.0                                    1                               4
+16  chg  0.5    보통      False          0.831                                True                                0.941   G1|chg|0.5|t10|r0.05|top|fr1.0                                    1                               4
+20  chg  0.5    비관       True          0.903                                True                                0.914   G1|chg|0.5|t10|r0.05|top|fr1.0                                0.932                               4
+24  chg  0.2    낙관      False          0.038                                True                                0.956            G2|chg|0.2|t10|iso0.5                                    1                               6
+28  chg  0.2    보통       True          0.943                                True                                 0.94            G2|chg|0.2|t10|iso0.8                                    1                               6
+32  chg  0.2    비관       True          0.917                                True                                 0.91   G1|chg|0.2|t10|r0.05|top|fr1.0                                0.831                               6
+36  dis  0.8    낙관      False              0                                True                                0.956    G1|dis|0.8|t10|r0.05|x0|fr1.0                                    1                               7
+40  dis  0.8    보통      False          0.687                                True                                 0.94            G2|dis|0.8|t10|iso0.5                                    1                               6
+44  dis  0.8    비관       True          0.918                                True                                 0.91            G2|dis|0.8|t10|iso0.2                                0.767                               6
+48  dis  0.5    낙관      False          0.087                                True                                0.956            G2|dis|0.5|t10|iso0.2                                    1                               5
+52  dis  0.5    보통       True          0.917                                True                                 0.94    G1|dis|0.5|t10|r0.05|x0|fr1.0                                    1                               4
+56  dis  0.5    비관       True          0.901                                True                                0.914    G1|dis|0.5|t10|r0.05|x0|fr1.0                                0.943                               4
+60  dis  0.2    낙관      False              0                                True                                0.956     G3|dis|0.2|t10|ra0.08|rc0.02                                    1                               3
+64  dis  0.2    보통      False              0                                True                                0.954    G1|dis|0.2|t10|r0.05|x0|fr1.0                                    1                               2
+68  dis  0.2    비관       True          0.995                                True                                0.992     G1|dis|0.2|t10|r0.1|x0|fr1.0                                    1                               1
+main cells true: 18 published 9
+
+== rung 4 : worse sign, f_r 1 only
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | worse sign, f_r 1 only  mincov | worse sign, f_r 1 only    who | worse sign, f_r 1 only  P_seed | worse sign, f_r 1 only  n | worse sign, f_r 1 only
+0   chg  0.8    낙관      False          0.001                            True                            0.933           G2|chg|0.8|t10|iso0.8                            0.999                           8
+4   chg  0.8    보통       True          0.942                            True                            0.942  G1|chg|0.8|t10|r0.05|top|fr1.0                                1                           4
+8   chg  0.8    비관       True          0.949                            True                            0.952   G1|chg|0.8|t10|r0.1|top|fr1.0                                1                           4
+12  chg  0.5    낙관      False              0                            True                            0.952   G1|chg|0.5|t10|r0.1|top|fr1.0                                1                           8
+16  chg  0.5    보통      False          0.831                            True                            0.941  G1|chg|0.5|t10|r0.05|top|fr1.0                                1                           8
+20  chg  0.5    비관       True          0.903                            True                            0.914  G1|chg|0.5|t10|r0.05|top|fr1.0                            0.932                           8
+24  chg  0.2    낙관      False          0.038                            True                            0.952   G1|chg|0.2|t10|r0.1|top|fr1.0                                1                          12
+28  chg  0.2    보통       True          0.943                            True                             0.94           G2|chg|0.2|t10|iso0.8                                1                          12
+32  chg  0.2    비관       True          0.917                            True                             0.91  G1|chg|0.2|t10|r0.05|top|fr1.0                            0.831                          12
+36  dis  0.8    낙관      False              0                            True                            0.943    G3|dis|0.8|t10|ra0.02|rc0.08                                1                          14
+40  dis  0.8    보통      False          0.687                            True                             0.94           G2|dis|0.8|t10|iso0.5                                1                          12
+44  dis  0.8    비관       True          0.918                            True                             0.91           G2|dis|0.8|t10|iso0.2                            0.767                          12
+48  dis  0.5    낙관      False          0.087                            True                            0.953    G1|dis|0.5|t10|r0.1|x0|fr1.0                                1                          10
+52  dis  0.5    보통       True          0.917                            True                             0.94   G1|dis|0.5|t10|r0.05|x0|fr1.0                                1                           8
+56  dis  0.5    비관       True          0.901                            True                            0.914   G1|dis|0.5|t10|r0.05|x0|fr1.0                            0.943                           8
+60  dis  0.2    낙관      False              0                            True                            0.955    G1|dis|0.2|t10|r0.1|x0|fr1.0                                1                           6
+64  dis  0.2    보통      False              0                            True                            0.954   G1|dis|0.2|t10|r0.05|x0|fr1.0                                1                           4
+68  dis  0.2    비관       True          0.995                            True                            0.983    G1|dis|0.2|t10|r0.1|x0|fr1.0                                1                           3
+main cells true: 18 published 9
+
+== rung 4 : offset against, slope at x_c
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | offset against, slope at x_c  mincov | offset against, slope at x_c who | offset against, slope at x_c  P_seed | offset against, slope at x_c  n | offset against, slope at x_c
+0   chg  0.8    낙관      False          0.001                                 False                               0.000549      G1|chg|0.8|t10|r0.1|top|fr0.1                                      0                                 6
+4   chg  0.8    보통       True          0.942                                  True                                  0.946     G1|chg|0.8|t10|r0.05|top|fr1.0                                      1                                 4
+8   chg  0.8    비관       True          0.949                                  True                                  0.961      G1|chg|0.8|t10|r0.1|top|fr1.0                                      1                                 4
+12  chg  0.5    낙관      False              0                                 False                               3.75e-78      G1|chg|0.5|t10|r0.1|top|fr0.1                                      0                                 6
+16  chg  0.5    보통      False          0.831                                 False                                  0.859      G1|chg|0.5|t10|r0.1|top|fr0.1                               6.38e-05                                 6
+20  chg  0.5    비관       True          0.903                                  True                                  0.933     G1|chg|0.5|t10|r0.05|top|fr1.0                                      1                                 6
+24  chg  0.2    낙관      False          0.038                                 False                                 0.0363      G1|chg|0.2|t10|r0.1|top|fr0.1                                      0                                 8
+28  chg  0.2    보통       True          0.943                                  True                                   0.94              G2|chg|0.2|t10|iso0.8                                      1                                 8
+32  chg  0.2    비관       True          0.917                                  True                                   0.91     G1|chg|0.2|t10|r0.05|top|fr1.0                                  0.758                                 8
+36  dis  0.8    낙관      False              0                                 False                              4.76e-196       G1|dis|0.8|t10|r0.1|x0|fr0.1                                      0                                 9
+40  dis  0.8    보통      False          0.687                                 False                                  0.658       G1|dis|0.8|t10|r0.1|x0|fr0.1                               7.27e-71                                 8
+44  dis  0.8    비관       True          0.918                                  True                                  0.901              G2|dis|0.8|t10|iso0.2                                  0.307                                 8
+48  dis  0.5    낙관      False          0.087                                 False                                 0.0528       G1|dis|0.5|t10|r0.1|x0|fr0.1                                      0                                 7
+52  dis  0.5    보통       True          0.917                                 False                                  0.877       G1|dis|0.5|t10|r0.1|x0|fr0.1                                 0.0148                                 6
+56  dis  0.5    비관       True          0.901                                 False                                  0.878      G1|dis|0.5|t10|r0.05|x0|fr0.1                                0.00157                                 6
+60  dis  0.2    낙관      False              0                                 False                                      0      G1|dis|0.2|t10|r0.05|x0|fr0.1                                      0                                 5
+64  dis  0.2    보통      False              0                                 False                               1.85e-06       G1|dis|0.2|t10|r0.1|x0|fr0.1                                      0                                 4
+68  dis  0.2    비관       True          0.995                                  True                                  0.992       G1|dis|0.2|t10|r0.1|x0|fr1.0                                      1                                 2
+main cells true: 7 published 9
+
+== rung 4 : offset against, every truth counted
+    app  soc noise  rung4_pub  min_cover_pub  rung4 | offset against, every truth counted  mincov | offset against, every truth counted who | offset against, every truth counted  P_seed | offset against, every truth counted  n | offset against, every truth counted
+0   chg  0.8    낙관      False          0.001                                        False                                      0.000367             G1|chg|0.8|t10|r0.1|top|fr0.1                                             0                                        6
+4   chg  0.8    보통       True          0.942                                         True                                         0.942            G1|chg|0.8|t10|r0.05|top|fr1.0                                             1                                        4
+8   chg  0.8    비관       True          0.949                                         True                                         0.952             G1|chg|0.8|t10|r0.1|top|fr1.0                                             1                                        4
+12  chg  0.5    낙관      False              0                                        False                                             0                     G2|chg|0.5|t10|iso0.5                                             0                                        7
+16  chg  0.5    보통      False          0.831                                        False                                         0.821             G1|chg|0.5|t10|r0.1|top|fr0.1                                       2.5e-12                                        6
+20  chg  0.5    비관       True          0.903                                         True                                         0.914            G1|chg|0.5|t10|r0.05|top|fr1.0                                         0.932                                        6
+24  chg  0.2    낙관      False          0.038                                        False                                        0.0366             G1|chg|0.2|t10|r0.1|top|fr0.1                                             0                                        8
+28  chg  0.2    보통       True          0.943                                         True                                          0.94                     G2|chg|0.2|t10|iso0.8                                             1                                        8
+32  chg  0.2    비관       True          0.917                                         True                                          0.91            G1|chg|0.2|t10|r0.05|top|fr1.0                                         0.765                                        8
+36  dis  0.8    낙관      False              0                                        False                                     1.08e-190              G1|dis|0.8|t10|r0.1|x0|fr0.1                                             0                                        9
+40  dis  0.8    보통      False          0.687                                        False                                         0.675              G1|dis|0.8|t10|r0.1|x0|fr0.1                                       2.8e-63                                        8
+44  dis  0.8    비관       True          0.918                                         True                                          0.91                     G2|dis|0.8|t10|iso0.2                                         0.767                                        8
+48  dis  0.5    낙관      False          0.087                                        False                                             0                     G2|dis|0.5|t10|iso0.5                                             0                                        8
+52  dis  0.5    보통       True          0.917                                        False                                         0.898              G1|dis|0.5|t10|r0.1|x0|fr0.1                                         0.458                                        6
+56  dis  0.5    비관       True          0.901                                        False                                         0.899             G1|dis|0.5|t10|r0.05|x0|fr0.1                                         0.439                                        6
+60  dis  0.2    낙관      False              0                                        False                                             0             G1|dis|0.2|t10|r0.05|x0|fr0.1                                             0                                        6
+64  dis  0.2    보통      False              0                                        False                                      1.84e-06              G1|dis|0.2|t10|r0.1|x0|fr0.1                                             0                                        4
+68  dis  0.2    비관       True          0.995                                         True                                         0.992              G1|dis|0.2|t10|r0.1|x0|fr1.0                                             1                                        3
+main cells true: 7 published 9
+
+== rung 4 : pooled over the truths of a cell
+    app  soc noise  rung4_pub  pooled_cover  rung4 | pooled
+0   chg  0.8    낙관      False         0.612           False
+4   chg  0.8    보통       True         0.965            True
+8   chg  0.8    비관       True         0.968            True
+12  chg  0.5    낙관      False         0.638           False
+16  chg  0.5    보통      False         0.931            True
+20  chg  0.5    비관       True         0.952            True
+24  chg  0.2    낙관      False         0.757           False
+28  chg  0.2    보통       True         0.952            True
+32  chg  0.2    비관       True         0.935            True
+36  dis  0.8    낙관      False         0.729           False
+40  dis  0.8    보통      False          0.91            True
+44  dis  0.8    비관       True         0.937            True
+48  dis  0.5    낙관      False         0.834           False
+52  dis  0.5    보통       True         0.937            True
+56  dis  0.5    비관       True         0.935            True
+60  dis  0.2    낙관      False         0.574           False
+64  dis  0.2    보통      False         0.494           False
+68  dis  0.2    비관       True         0.992            True
+main cells true: 11
