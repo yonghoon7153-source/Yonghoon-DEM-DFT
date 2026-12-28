@@ -1375,7 +1375,27 @@ def test_sei_axes_reflect_campaign_state():
     assert "원장 못 읽음" not in body
 
 
-def test_sei_axes_say_unreadable_instead_of_zero():
+def _overlay(tmp, rels):
+    """`rels` 의 파일만 사본이고 나머지는 진짜 저장소로 가는 링크인 폴더.
+
+    자료 파일을 깨뜨려 보는 시험은 여기서 한다. 전에는 진짜 파일을 깨뜨렸다가 되돌려서, 나란히 돌던
+    다른 시험이 그 사이에 읽으면 빨간불이 났다 (2026-12-28 test_v3_nav). 시험이 가운데서 꺼지면 자료가 깨진 채 남는다.
+    """
+    import shutil
+    root = Path(tmp) / "root"
+    real = {Path(*Path(r).parts[:i]) for r in rels for i in range(len(Path(r).parts))}      # 진짜 폴더로 만들 자리 (뿌리 포함)
+    for d in sorted(real, key=lambda x: len(x.parts)):
+        (root / d).mkdir(parents=True, exist_ok=True)
+        for e in (ROOT / d).iterdir():
+            if d / e.name not in real:
+                (root / d / e.name).symlink_to(e)
+    for r in rels:
+        (root / r).unlink()
+        shutil.copy(ROOT / r, root / r)
+    return root
+
+
+def test_sei_axes_say_unreadable_instead_of_zero(monkeypatch, tmp_path):
     """⛔ 원장을 **못 읽은 것**을 '계산 중' 이나 '0종' 으로 렌더하면 안 된다.
 
     실측 결함 (2026-09-07): `neb_recalc_pending` 이 try 안에서만 묶여 있어
@@ -1388,52 +1408,46 @@ def test_sei_axes_say_unreadable_instead_of_zero():
     를 본다. 양성(정상 렌더)만 보는 시험은 이 결함을 하나도 못 잡았다.
     """
     import shutil
-    import tempfile
 
-    LEDGERS = {
-        "neb": (ROOT / "db/properties/sei_neb.json", 0),
-        "volt": (ROOT / "db/properties/sei_formation_voltage.json", 1),
-        "gap": (ROOT / "db/properties/sei_electronic.json", 2),
-    }
+    LEDGERS = {"neb": ("db/properties/sei_neb.json", 0), "volt": ("db/properties/sei_formation_voltage.json", 1),
+               "gap": ("db/properties/sei_electronic.json", 2)}
+    root = _overlay(tmp_path, [r for r, _ in LEDGERS.values()])
+    for k, v in list(vars(D).items()):                     # data.py 가 들고 있는 경로 상수도 같이 사본 쪽으로
+        if isinstance(v, Path) and v.is_relative_to(ROOT):
+            monkeypatch.setattr(D, k, root / v.relative_to(ROOT))
+    before = {r: (ROOT / r).read_bytes() for r, _ in LEDGERS.values()}
     # 거짓 진행 문구 — 원장을 못 읽었는데 이게 나오면 화면이 거짓말을 하는 것이다
     LIES = ("계산 중", "종 + 분해 산물", "종 (fixed-occ nscf 고유값)")
 
-    for what, (path, axis_i) in LEDGERS.items():
-        orig = path.read_bytes()
-        bak = tempfile.mktemp(suffix=".bak")
-        shutil.copy(path, bak)
-        try:
-            for scenario, mutate in (("깨진 JSON", lambda: path.write_text("{ not json",
-                                                                          encoding="utf-8")),
-                                     ("파일 없음", lambda: path.unlink())):
-                mutate()
-                ax = D.sei_axes()["axes"]          # ① 예외로 죽으면 안 된다
-                a = ax[axis_i]
-                blob = f"{a['state']} {a['detail']}"
-                assert "못 읽" in blob or "없다" in blob, (
-                    f"{what}/{scenario}: 원장을 못 읽었는데 화면이 그 사실을 안 적는다 — {blob!r}")
-                assert not any(l in a["detail"] for l in LIES), (
-                    f"{what}/{scenario}: 못 읽은 원장을 진행/집계 문구로 렌더한다 — {a['detail']!r}")
-                assert "0종" not in a["detail"], (
-                    f"{what}/{scenario}: 못 읽은 것을 '0종' 이라는 없는 집계로 찍는다")
-                if what == "neb":
-                    assert a["done"] is False, "못 읽은 축이 완료로 뜬다"
-                # ② 라우트가 500 이 아니라 그 사실을 실은 화면을 내야 한다
-                rv = A.app.test_client().get("/")
-                assert rv.status_code == 200, (
-                    f"{what}/{scenario}: 원장 하나가 깨졌다고 대시보드가 {rv.status_code}")
-                body = rv.get_data(as_text=True)
-                assert "못 읽" in body or "이(가) 없다" in body, (
-                    f"{what}/{scenario}: 대시보드가 원장을 못 읽은 사실을 화면에 안 적는다")
-                # ③ SEI 절이 **말없이 사라지면** 안 된다 — 사라진 절은 '그런 게 없다' 로 읽힌다
-                assert "SEI 분해상" in body, (
-                    f"{what}/{scenario}: SEI 절이 사유 없이 통째로 사라졌다")
-                shutil.copy(bak, path)
-        finally:
-            path.write_bytes(orig)
-            os.remove(bak)
-    # 복구 확인 — 시험이 원장을 망가뜨린 채 끝나면 뒤 시험이 전부 거짓 통과한다
-    assert D.sei_axes()["axes"][0]["state"] != "⛔ 원장 못 읽음"
+    for what, (rel, axis_i) in LEDGERS.items():
+        path = root / rel
+        for scenario, mutate in (("깨진 JSON", lambda: path.write_text("{ not json",
+                                                                      encoding="utf-8")),
+                                 ("파일 없음", lambda: path.unlink())):
+            mutate()
+            ax = D.sei_axes()["axes"]          # ① 예외로 죽으면 안 된다
+            a = ax[axis_i]
+            blob = f"{a['state']} {a['detail']}"
+            assert "못 읽" in blob or "없다" in blob, (
+                f"{what}/{scenario}: 원장을 못 읽었는데 화면이 그 사실을 안 적는다 — {blob!r}")
+            assert not any(l in a["detail"] for l in LIES), (
+                f"{what}/{scenario}: 못 읽은 원장을 진행/집계 문구로 렌더한다 — {a['detail']!r}")
+            assert "0종" not in a["detail"], (
+                f"{what}/{scenario}: 못 읽은 것을 '0종' 이라는 없는 집계로 찍는다")
+            if what == "neb":
+                assert a["done"] is False, "못 읽은 축이 완료로 뜬다"
+            # ② 라우트가 500 이 아니라 그 사실을 실은 화면을 내야 한다
+            rv = A.app.test_client().get("/")
+            assert rv.status_code == 200, (
+                f"{what}/{scenario}: 원장 하나가 깨졌다고 대시보드가 {rv.status_code}")
+            body = rv.get_data(as_text=True)
+            assert "못 읽" in body or "이(가) 없다" in body, (
+                f"{what}/{scenario}: 대시보드가 원장을 못 읽은 사실을 화면에 안 적는다")
+            # ③ SEI 절이 **말없이 사라지면** 안 된다 — 사라진 절은 '그런 게 없다' 로 읽힌다
+            assert "SEI 분해상" in body, (
+                f"{what}/{scenario}: SEI 절이 사유 없이 통째로 사라졌다")
+            shutil.copy(ROOT / rel, path)
+    assert before == {r: (ROOT / r).read_bytes() for r in before}, "시험이 진짜 자료 파일을 고쳤다"
 
 
 def test_no_hardcoded_metric_lists_in_templates():
@@ -1539,7 +1553,7 @@ def test_cascade_headline_comes_from_the_manifest():
     assert "랭킹된 도펀트</div>" not in h, "47종 타일 라벨이 최상단에 되살아났다"
 
 
-def test_manifest_tamper_fails_closed():
+def test_manifest_tamper_fails_closed(monkeypatch, tmp_path):
     """파일이 바뀌었는데 manifest 가 안 따라오면 숫자를 추측하지 말고 막아야 한다."""
     import hashlib
     m = json.loads(D.CASCADE_MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -1550,17 +1564,13 @@ def test_manifest_tamper_fails_closed():
         assert a["approval_status"] in D._MANIFEST_STATUS
         assert a["use_scope"] in D._MANIFEST_USE_SCOPE
         assert a["actual_x"] == 0.25, "실측 농도는 0.25 다 (라벨 x002/x005/x010 은 농도가 아니다)"
-    # 위조 시나리오: status 를 어휘 밖 값으로 바꾸면 ok=False 여야 한다
-    orig = D.CASCADE_MANIFEST_PATH.read_text(encoding="utf-8")
-    try:
-        bad = json.loads(orig)
-        bad["artifacts"][0]["approval_status"] = "approved_by_nobody"
-        D.CASCADE_MANIFEST_PATH.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
-        D._load_json.cache_clear() if hasattr(D._load_json, "cache_clear") else None
-        assert D.cascade_truth()["ok"] is False, "알 수 없는 status 인데 fail-closed 하지 않았다"
-    finally:
-        D.CASCADE_MANIFEST_PATH.write_text(orig, encoding="utf-8")
-        D._load_json.cache_clear() if hasattr(D._load_json, "cache_clear") else None
+    # 위조 시나리오: status 를 어휘 밖 값으로 바꾸면 ok=False 여야 한다 (사본에서 — 진짜 manifest 는 안 건드린다)
+    assert D.cascade_truth()["ok"] is True, "정상 manifest 가 이미 막혀 있으면 아래 시험은 아무것도 안 본다"
+    m["artifacts"][0]["approval_status"] = "approved_by_nobody"
+    fake = tmp_path / "manifest.json"
+    fake.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(D, "CASCADE_MANIFEST_PATH", fake)
+    assert D.cascade_truth()["ok"] is False, "알 수 없는 status 인데 fail-closed 하지 않았다"
 
 
 def test_na2s_ductility_claim_is_retracted():
