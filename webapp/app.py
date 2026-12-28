@@ -825,6 +825,8 @@ def cascade_page():
                            p4b=D.cascade_pilot_4b(),
                            # 묶음 2 (MP 다축 · 2026-11-11 닫힘) — 마감 결정 active · 판독 sha16 = 마감 기록일 때만 숫자
                            b2=D.cascade_bundle2(),
+                           # 그 조성 가운데 전하가 안 맞는 것 (조성표 2026-12-28 에서 읽는다 · 표시만)
+                           b2q=D.cascade_unbalanced(),
                            # 맨 위 '숫자 세 개' — 10-13 원장에서 읽는다 (템플릿에 숫자를 박지 않는다 · 2026-12-16)
                            pool=D.cascade_pool_counts(),
                            mo_db=D.load_molecular_orbitals())

@@ -169,6 +169,9 @@ NOW_REL = "kb/NOW.md"
 NOW_IMPORT = "@kb/NOW.md"
 NOW_LINES, NOW_CHARS, NOW_DAYS = 60, 6000, 2
 NOW_DATE = re.compile(r"최종 갱신[^\d\n]*(\d{4}-\d{2}-\d{2})")
+#: 웹앱 첫 화면이 글자 그대로 찾는 절 제목 — webapp/tracks.py 의 _NOW_SECTIONS 와 같아야 한다 (그쪽 시험이 견준다).
+#:   2026-12-28 제목에 괄호 글을 붙였더니 화면이 그 절을 못 읽은 채로 올라갔다.
+NOW_HEADS = ("도는 계산", "사용자를 기다리는 것", "다음 차례", "지금 건드리지 않는 것")
 #: 주소처럼 보이는 글 — IP · 계정@기계 · 포트 · 기계 이름 · 토큰 (공개 저장소라 어디에도 안 쓴다)
 NOW_ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|[\w.-]+@[\w-]+(?:\.[\w-]+)+|\b(?:root|kgy|bml)@|\bssh\s+-p\b|"
                          r"\b\w+server\w*|\bserver\d\w*|\bDESKTOP-\w+|\bgh[pousr]_\w{10,}|github_pat_\w+", re.I)
@@ -191,6 +194,8 @@ def now_scan(root=None, today=None):
         if NOW_ADDRESS.search(line):
             err.append(f"{NOW_REL}:{i}: 주소 · 계정 · 토큰처럼 보이는 글 — 공개 저장소다")
     err += [f"{NOW_REL}: 깨진 경로 — {x}" for x in sorted(set(PATH_RE.findall(t))) if not (root / x).exists()]
+    heads = {x[3:].strip() for x in t.split("\n") if x.startswith("## ")}
+    err += [f"{NOW_REL}: 절 제목 '## {h}' 이 없다 — 웹앱 첫 화면이 이 글자 그대로 찾는다 (덧붙일 말은 본문에 쓴다)" for h in NOW_HEADS if h not in heads]
     m = NOW_DATE.search(t)
     try:
         age = (today - datetime.date.fromisoformat(m.group(1))).days if m else None
@@ -1285,7 +1290,8 @@ def selftest_now():
         ok[0] &= bool(c)
 
     day = datetime.date(2026, 12, 28)
-    good, claude = "# 지금\n\n최종 갱신 2026-12-28\n\n- gabia: 도는 중\n", "# 지침\n\n@kb/NOW.md\n"
+    good, claude = "# 지금\n\n최종 갱신 2026-12-28\n\n" + "".join(f"## {h}\n" for h in NOW_HEADS) + "- gabia: 도는 중\n", "# 지침\n\n@kb/NOW.md\n"
+    left = NOW_LINES - good.count("\n")
 
     def go(now=good, cl=claude, today=day):
         with tempfile.TemporaryDirectory() as td:
@@ -1297,14 +1303,18 @@ def selftest_now():
             return now_scan(r, today)
 
     chk(go() == ([], []), "멀쩡한 한 장")
-    chk(go(good + "- 줄\n" * 55) == ([], []) and "60" in go(good + "- 줄\n" * 56)[0][0], "60 줄까지는 지나가고 61 줄은 오류")
+    chk(go(good + "- 줄\n" * left) == ([], []) and "61 줄" in go(good + "- 줄\n" * (left + 1))[0][0], "60 줄까지는 지나가고 61 줄은 오류")
+    for h in NOW_HEADS:
+        for new in ("", f"## {h} (12-28 밤)\n", f"### {h}\n"):
+            e = go(good.replace(f"## {h}\n", new))[0]
+            chk(len(e) == 1 and f"'## {h}'" in e[0], f"음성: 절 제목이 달라졌다: {new.strip() or '없음'}")
     chk(len(go(good + "가" * NOW_CHARS)[0]) == 1, "음성: 줄은 짧아도 글자가 많으면 오류")
     chk("없음" in go(None)[0][0], "음성: 파일이 없으면 오류")
     chk(len(go(good.replace("2026-12-28", "어제"))[0]) == 1 and len(go(good.replace("2026-12-28", "2026-13-41"))[0]) == 1, "음성: 날짜가 없거나 틀리면 오류")
     chk(go(today=day + datetime.timedelta(2)) == ([], []) and len(go(today=day + datetime.timedelta(3))[1]) == 1, "이틀까지는 지나가고 사흘이면 경고")
     for bad in ("서버 192.0.2.7 로", "someone@host.example.org", "root@서버", "ssh -p 2222 어디", "gpuserver12 에서", "server07 에서", "DESKTOP-AB12", "ghp_0123456789abcd"):
         chk(len(go(good + bad + "\n")[0]) == 1, "음성: 주소처럼 보이는 글: " + bad)
-    chk(go(good + "3.5 배 · 12-28 00:17:50 · 192.0.2.1 판 · @kb 줄\n")[0] == [f"{NOW_REL}:6: 주소 · 계정 · 토큰처럼 보이는 글 — 공개 저장소다"], "네 마디 숫자는 주소로 본다 (한계)")
+    chk(go(good + "3.5 배 · 12-28 00:17:50 · 192.0.2.1 판 · @kb 줄\n")[0] == [f"{NOW_REL}:{good.count(chr(10)) + 1}: 주소 · 계정 · 토큰처럼 보이는 글 — 공개 저장소다"], "네 마디 숫자는 주소로 본다 (한계)")
     chk(go(good + "3.5 배 · 12-28 00:17:50 · 7.4.1 판 · `kb/NOW.md`\n") == ([], []), "보통 숫자 · 시각 · 판 번호 · 있는 경로는 지나간다")
     chk(go(good + "`kb/없는쪽.md` · `tools/none.py`\n")[0] == [f"{NOW_REL}: 깨진 경로 — kb/없는쪽.md", f"{NOW_REL}: 깨진 경로 — tools/none.py"], "음성: 없는 경로를 대면 오류")
     for cl in ("# 지침\n", "`@kb/NOW.md`\n", "```\n@kb/NOW.md\n```\n", "여기 @kb/NOW.md\n"):

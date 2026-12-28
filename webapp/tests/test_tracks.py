@@ -114,6 +114,7 @@ def test_now_page_tells_empty_from_unreadable(tmp_path):
 def test_now_days_is_the_same_number_as_the_kb_check():
     import kb_wiki
     assert T.NOW_DAYS == kb_wiki.NOW_DAYS and T.NOW_REL == kb_wiki.NOW_REL
+    assert tuple(T._NOW_SECTIONS.values()) == kb_wiki.NOW_HEADS      # 제목이 갈라지면 올리기 전 검사가 헛것을 잰다
 
 
 # ── 단계표 ───────────────────────────────────────────────────────────────────

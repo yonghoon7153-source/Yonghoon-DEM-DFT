@@ -27,6 +27,7 @@
   .b2-weak{box-shadow:inset 0 0 0 2px var(--amber)}
   .b2-mk{color:var(--teal);font-weight:800}
   .b2-top{color:var(--amber);font-weight:800}
+  .b2-q{color:var(--red);font-weight:800}
   tr.b2-grpB{display:none}
   .b2-showB tr.b2-grpB{display:table-row}
   tr.b2-split td{background:var(--bg);font-size:.72rem;color:var(--muted);text-align:left;font-weight:700}
@@ -44,6 +45,13 @@
     순위는 가중치 없이 <b>가장 나쁜 축 기준 (leximin)</b> 이고, <span class="b2-mk">◆</span> 선택은 위험 표시가 없는 무리 A 줄의 <b>Pareto 층 1</b> 이다 —
     <b>DFT 확인 후보이지 결론이 아니다.</b>
   </p>
+  {% if b2q and b2q.ok and b2q.n %}
+  <div class="callout cal-warn" id="b2-charge" style="font-size:.86rem;line-height:1.6"><b>⚠ 설계 {{ b2q.n_designs }} 가운데 {{ b2q.n }} 개는 조성의 전하가 맞지 않는다 (표에 <span class="b2-q">‡</span>).</b>
+    흔한 산화수로 세면 전하 합이 0 이 아닌 조성으로 계산했다: {{ b2q.species|join(' · ') }}. 이 {{ b2q.n }} 개의 값과 순위는 인용하지 않는다.
+    {% if b2q.state == 'active' %}조성을 고쳐 다시 계산한다.{% else %}조성을 고쳐 다시 계산하는 카드가 승인을 기다린다.{% endif %} 아래 표와 그림은 묶음 2 의 마감 기록 그대로다.</div>
+  {% elif b2q and not b2q.ok %}
+  <div class="callout cal-warn" id="b2-charge" style="font-size:.86rem">⚠ 조성의 전하를 확인하지 못했다: {{ b2q.why }}</div>
+  {% endif %}
   <div class="b2-tiles">
     <div class="b2-tile"><div class="n">{{ b2.n_designs }}</div><div class="t">설계 (전구체 → 도핑 조성)</div></div>
     <div class="b2-tile"><div class="n">{{ b2.groups.get('A') }} · {{ b2.groups.get('B') }} · {{ b2.groups.get('?') }}</div>
@@ -82,7 +90,7 @@
       {% set ns.prev = sect %}
     {% endif %}
     <tr class="{{ 'b2-grpB' if r.group == 'B' else '' }}" data-b2-species="{{ r.species }}">
-      <td class="sp">{% if r.selected %}<span class="b2-mk" title="선택 (Pareto 층 1)">◆</span> {% endif %}{% if r.top %}<span class="b2-top" title="약점 순위 상위 10">★</span> {% endif %}{{ r.species }}</td>
+      <td class="sp">{% if r.selected %}<span class="b2-mk" title="선택 (Pareto 층 1)">◆</span> {% endif %}{% if r.top %}<span class="b2-top" title="약점 순위 상위 10">★</span> {% endif %}{{ r.species }}{% if b2q and b2q.ok and r.species in b2q.species %}<span class="b2-q" title="조성의 전하가 맞지 않는다"> ‡</span>{% endif %}</td>
       <td class="fm">{{ r.formula }}</td>
       <td>{{ r.group }}</td>
       {% for a in b2.axes %}{% set c = r.cls.get(a.key) %}<td class="{{ 'b2-' ~ c if c in ('better', 'worse') else '' }}{{ ' b2-weak' if a.key in r.weakest else '' }}"{% if r.unknown_why.get(a.key) %} title="{{ r.unknown_why.get(a.key)|plain }}"{% endif %}>{{ b2v(a.key, r['values'].get(a.key)) }}{% if r.in_line and r.ranks.get(a.key) is not none %}<span class="b2-r">r{{ r.ranks.get(a.key) }}</span>{% endif %}</td>{% endfor %}

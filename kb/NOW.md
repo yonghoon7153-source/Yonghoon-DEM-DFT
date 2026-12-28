@@ -15,14 +15,14 @@
 
 1. **ibb 접속** (학교에 문의 · 12-27) — 가장 급하다. 01-02 쯤까지 들어가야 입계 결과를 회수한다 (기간 연장도 같이 여쭙기)
 2. 끝나는 대로 올리는 줄 — kgy · hit2 (12-29 아침) → hit2 의 두 배 세트 (12-29 밤) → kgy 의 Li₂S (12-29 밤 – 12-30) → gabia 의 4 단계 (12-30 아침 – 낮 · `kb/projects/zn_step4_desolvation_2026_12_28.md` §5) → kgy 의 3 단계 앞부분 (어림 01-01 · `kb/projects/zn_step3a_exchange_2026_12_28.md` §4)
-3. cascade 재계산 카드 승인 (초안을 12-28 밤에 쓴다)
+3. **cascade 재계산 카드 승인** — `db/properties/cascade_neutral_recalc_estimand_2026_12_28.json` (준비 끝 · 물음은 12-28 밤에 냈다). 승인하면 클라우드에서 30 분 안쪽에 끝난다. 기계도 MP 키도 필요 없다
 4. 태영의 답 (Ag–C) — 오면 두 물음을 다시 여쭙는다. 그 전에는 묻지 않는다
 5. 논문 세션에 Matsuda 2024 를 먼저 넣어 달라고 전하기 (전문이 늦어도 Li₂S 1 단계 판독은 기다리지 않는다)
 6. 우주 사이트 첫 판의 장면 점수 — 급하지 않다
 
-## 다음 차례 (12-28 밤에 잡은 계획)
+## 다음 차례
 
-1. **cascade 재계산 (1저자 = 사용자)**: 91 조성 가운데 전하가 맞지 않는 19 개를 고쳐 다시 계산하는 카드와 도구 (12-28 밤) → 승인 → gabia 에서 한 번 (CPU · 한 시간 안팎) → 읽기 → 1 월 첫 주에 실제 도핑 구조 DFT 카드 (gabia 의 GPU 는 지금 · kgy 의 GPU 는 12-30 부터 빈다)
+1. **cascade 재계산 (1저자 = 사용자)**: 91 조성 가운데 전하가 맞지 않는 19 개를 고치고 산소의 몫과 금속의 몫을 나눠 본다. 카드 · 도구 · 자료 준비 끝 (12-28 밤) → 승인 → 클라우드에서 계산하고 읽기 (30 분 안쪽) → 1 월 첫 주에 실제 도핑 구조 DFT 카드 (gabia 의 GPU 는 지금 · kgy 의 GPU 는 12-30 부터 빈다)
 2. **Zn (상한 01-07)**: 2 단계의 세 묶음이 다 올라오면 함께 읽는다 (12-30 쯤) → 3일차 페이지 → 사슬 길이가 3 이면 3 단계의 나머지 (hit2 · gabia · 어림 3 일) → 6 단계 (I₂ · I₃⁻ · 어림 3 일) → 01-05 쯤 끝난다. 사슬 4 가 필요하면 상한이 빠듯해서 사용자에게 묻는다. 4 단계는 `zn_strip.py read`, 3 단계 앞부분은 `zn_bind.py read` 로 읽는다 (세 줄은 `zn_rank.py` 로) · 5 단계 (ESP 지도) 는 구조가 모이는 대로 여기서 셈한다 · 말하는 규칙은 다 결과 전에 적었다
 3. **Li₂S 양극**: 올라오면 `li2s_stage1.py read` 로 순위를 읽는다 → 2 단계 (DFT 확인 · 다섯) 의 GPU 시간 상한을 정해 승인받는다. 견줄 것 (Matsuda 2024 의 초록 · Landgraf 2025) 은 허브에 적었다
 4. **ibb** 에 들어갈 수 있으면: 110 화면 → 이완 회수 → 응력 셋 올리기 → 010 (`kb/projects/dem_req03_stress_jobs_2026_12_23.md` §6)
@@ -30,7 +30,7 @@
 
 ## 지금 건드리지 않는 것
 
-- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2d_start.sh` · `tools/zn/zn2e_start.sh` · `tools/zn/zn4_start.sh` · `tools/zn/zn3a_start.sh` 의 PINS · 4 단계와 3 단계 앞부분은 그 묶음이 올라올 때까지) · Li₂S 도구와 등록 카드는 1 단계가 끝날 때까지 (`tools/doping/li2s_stage1_kgy.sh` 의 PINS) · `tools/lib/job_collect.py` 와 ibb 응력 · 010 의 도구는 회수할 때까지
+- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2d_start.sh` · `tools/zn/zn2e_start.sh` · `tools/zn/zn4_start.sh` · `tools/zn/zn3a_start.sh` 의 PINS · 4 단계와 3 단계 앞부분은 그 묶음이 올라올 때까지) · Li₂S 도구와 등록 카드는 1 단계가 끝날 때까지 (`tools/doping/li2s_stage1_kgy.sh` 의 PINS) · cascade 재계산 도구 셋과 조성표 · 받은 자료 (`tools/cascade/neutral_recalc.py` · `neutral_rerank.py` · `mp_snapshot.py`) 는 카드의 지문에 묶여 있다 · `tools/lib/job_collect.py` 와 ibb 응력 · 010 의 도구는 회수할 때까지
 - **지우지 않는 폴더**: gabia `s12_es/es` (원자마다의 PDOS 가 여기만 있다) · Zn 의 옛 작업 폴더 (`zn2b` · `zn2c`) · ibb `state_gbrlx010r2` · `input_gbrlx010r2` · `gbrlx010r1_433743` · 대피 가지 (evac `220390aeb`)
 - **닫은 것**: B₂O₃ 의 B 자리 (12-28) · 010 어긋남 (12-24) · 우주 HTCS 1호 (12-23) · li2s 유리 (11-16). 다시 여는 조건은 마감 기록에만 있다
 - **값을 옮기지 않는 것** (위치만): DEM 03 의 W · K1 의 α(T) · Li₂S 양극의 장벽 · 에너지 · 띠틈

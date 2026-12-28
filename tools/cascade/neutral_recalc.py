@@ -7,6 +7,7 @@
   compute --mp DIR --out VALUES.json    받아 둔 Materials Project 자료 (mp_snapshot.py) 로 반응 에너지를 낸다 — 선형 계획 · 카드가 비준된 뒤에만
   pmg     --mp DIR --values VALUES.json  같은 값을 pymatgen (interface_reactivity_v2.py 의 함수 그대로) 으로 다시 내서 견준다 (G2)
   read    --values VALUES.json --json OUT.json   카드 §4 의 규칙으로 판정한다
+  shuffle --mp DIR [--n 200]            규칙이 떨어질 수 있는지 본다: 생성 에너지를 화합물끼리 완전히 뒤섞은 자료 (섞는 법 둘) 에서 V1 · V2 의 첫 문장이 우연히 나오는 몫 (승인 전에도 돌린다)
   --selftest
 
 조성식 (하나뿐이다): 호스트 Li24P4S20Cl4 (= Li6PS5Cl × 4) 에서 양이온 M (형식 산화수 q) n 개를 Li 자리나 P 자리에 넣고, 음이온 X k 개를 O · N 은 S 자리에,
@@ -15,14 +16,17 @@
   둘 다 pymatgen InterfacialReactivity (use_hull_energy) · GrandPotentialInterfacialReactivity (include_no_mixing_energy) 와 같은 정의다.
 
 ⛔ 못 하는 것: 도핑된 결정 구조를 다루지 않는다 — 조성이 평형 상들의 섞임으로 들어간다 (자리는 어느 호스트 원자를 줄이는지의 셈일 뿐이다) · 속도 · 계면 저항 · 전도도를 말하지 않는다 ·
-  MP 에 없는 상을 모른다 · 판정 문턱을 바꾸는 옵션이 없다 (카드에 봉인).
+  MP 에 없는 상을 모른다 · 판정 문턱을 바꾸는 옵션이 없다 (카드에 봉인) · 세어진 수 (29 가운데 n) 는 독립된 확인의 수가 아니다 — 산화물들이 같은 상을 나눠 쓴다 (shuffle 이 그 크기를 잰다).
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
 import sys
+import tempfile
 
 import numpy as np
 
@@ -32,16 +36,18 @@ SRC = "db/properties/cascade_interface_90.jsonl"
 ROSTER = "db/properties/cascade_neutral_roster_2026_12_28.json"
 CARD = "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json"
 DECISION = "D-2026-12-28-cascade-neutral-recalc"
+MP = "db/raw/mp_snapshot_2026_09_28"
 OLD_HALF, OLD_LI = "db/raw/cascade_axis_ncm_v2_2026_11_04/designs_lno.jsonl", "db/raw/cascade_axis_li_2026_11_04/designs_li.jsonl"
 HOST = {"Li": 24, "P": 4, "S": 20, "Cl": 4}
 AN = {"O": 2, "S": 2, "Cl": 1, "Br": 1, "I": 1, "F": 1, "N": 3}
 ON_S, ON_CL = ("O", "N"), ("F", "Br", "I")
-SEEN = ("BaO", "CaO", "Ga2O3", "GeO2", "HfO2", "SnO2")                    # 12-28 에 산소 짝을 이미 본 여섯
+SEEN = ("BaO", "CaO", "Ga2O3", "GeO2", "HfO2", "Na2O", "SnO2")            # 11 월 값만으로 산소 짝이 이미 나와 있는 일곱 (두 조성이 다 안 바뀐 것)
 VOLTS = (2.50, 2.75, 3.00, 3.25, 3.50, 3.75, 4.00, 4.25)                  # 셀 작동창 (vs Li/Li+)
 CLOSED = {"half": "Li0.5NiO2", "full": "LiNiO2", "li": "Li", "half_co": "Li0.5CoO2", "full_co": "LiCoO2"}
 OPEN = {"ni": "LiNiO2", "co": "LiCoO2"}
 SIGMA, DRAWS, SEED = 0.024, 200, 20261228                                 # 상마다의 에너지 오차 (eV/atom · Hautier 2012 의 표준편차) · 뽑기 수 · 씨앗
 HOLD, SHARE, LINE, NEAR, ADD = 0.95, 0.90, 10.0, 0.12, 0.25                # 부호가 선다 · 대다수 · '다르다' (meV/atom) · 오차 셈에 넣는 상의 껍질 거리 (eV/atom) · 더해진다 (산소만 넣은 값의 ±25 %)
+COVER = 2 / 3                                                              # 다른 범함수의 자료로 셀 수 있는 산화물이 이 몫은 돼야 판정한다
 
 
 # ── 조성 ────────────────────────────────────────────────────────────────────────────────────────────
@@ -198,9 +204,9 @@ class Hull:
     def _en(self):
         return self.e if self.noise is None else self.e + self.noise
 
-    def shake(self, draw):
-        """오차 띠: 화학식마다 표준편차 SIGMA 의 흔들림 하나 (뽑기 번호로 정해진다 — 모든 조성이 같은 흔들림을 본다). None 이면 끈다."""
-        self.noise = None if draw is None else np.random.default_rng([SEED, draw]).normal(0.0, SIGMA, len(self.p))
+    def shake(self, draw, times=1.0):
+        """오차 띠: 화학식마다 표준편차 SIGMA × times 의 흔들림 하나 (뽑기 번호로 정해진다 — 모든 조성이 같은 흔들림을 본다). None 이면 끈다."""
+        self.noise = None if draw is None else np.random.default_rng([SEED, draw]).normal(0.0, SIGMA * times, len(self.p))
         self._e = {}                                                      # 껍질 에너지 기억은 흔들림마다 새로
 
     def _mat(self, els, mu):
@@ -269,18 +275,18 @@ def compute(hull, rows, only=None):
     return out
 
 
-def one_draw(hull, need, d):
+def one_draw(hull, need, times, d):
     lane = {n: (parse(p), v) for n, p, v in lanes()}
-    hull.shake(d)
+    hull.shake(d, times)
     r = {f: [round(hull.react(parse(f), *lane[l])[0], 6) for l in ls] for f, ls in need.items()}
     hull.shake(None)
     return r
 
 
-def bands(hull, need, draws=DRAWS, jobs=1):
+def bands(hull, need, draws=DRAWS, jobs=1, times=1.0):
     """오차 띠 — 뽑기마다 need 의 조성 × 갈래 에너지. → {화학식: {갈래: [값 …]}} (몇 갈래로 나눠 돌려도 같은 값이다)"""
     global _SHARED
-    _SHARED = (hull, need)
+    _SHARED = (hull, need, times)
     if jobs > 1:
         import multiprocessing as mp
         with mp.get_context("fork").Pool(jobs) as pool:
@@ -317,8 +323,8 @@ def holds(d0, draws):
     return float(np.mean(s)) if s else 0.0
 
 
-def read(values, band, rows, r2=None):
-    """→ 판정 사전. values · band = compute · bands 의 값 (eV) · r2 = 다른 함수 (r2SCAN) 의 값 (없으면 '확인 못 함')."""
+def read(values, band, rows, r2=None, band2=None):
+    """→ 판정 사전. values · band = compute · bands 의 값 (eV) · r2 = 다른 함수 (r2SCAN) 의 값 (없으면 '확인 못 함') · band2 = 오차를 두 배로 잡은 띠 (기록만)."""
     host = text(HOST)
     E = lambda f, l, src=values: src[f][l][0] * 1000                      # noqa: E731
     B = lambda f, l: np.array(band[f][l]) * 1000                          # noqa: E731
@@ -337,7 +343,10 @@ def read(values, band, rows, r2=None):
             s = E(a, l) - E(b, l)
             r[l]["site_P"], r[l]["site_Li"] = round(E(a, l) - E(host, l), 2), round(E(b, l) - E(host, l), 2)
             r[l]["site_hold"] = round(holds(s, B(a, l) - B(b, l)), 3)
-            if r2:
+            if band2 is not None:
+                T = lambda f, l=l: np.array(band2[f][l]) * 1000           # noqa: E731
+                r[l]["oxygen_hold_2x"], r[l]["site_hold_2x"] = round(holds(d, T(p["oxide"]) - T(p["metal_only"])), 3), round(holds(s, T(a) - T(b)), 3)
+            if r2 is not None:
                 r[l]["oxygen_r2scan"] = None if p["oxide"] not in r2 or p["metal_only"] not in r2 else round(E(p["oxide"], l, r2) - E(p["metal_only"], l, r2), 2)
         r["oxygen_in"], r["metal_in"], r["metal_in_no_oxygen"] = home("O", values[p["oxide"]]["self"]), home(p["metal"], values[p["oxide"]]["self"]), home(p["metal"], values[p["metal_only"]]["self"])
         r["volt"] = {}
@@ -351,25 +360,28 @@ def read(values, band, rows, r2=None):
     new = [r for r in out["pairs"] if not r["seen"]]
     pos = lambda q: q[0] > 0 and q[1] >= HOLD                             # noqa: E731
     n1 = [r["species"] for r in new if all(pos((r[l]["oxygen"], r[l]["oxygen_hold"])) for l in ("half", "li"))]
-    out["V1_oxygen"] = verdict(n1, new, ("산소는 어느 금속과 함께 넣어도 두 전극 쪽 반응을 줄인다", "산소의 몫은 금속에 따라 다르다", "산소가 반응을 줄이는 것은 일반적이지 않다"))
+    out["V1_oxygen"] = verdict(n1, new, ("거의 모든 금속에서 산소가 두 전극 쪽 반응을 줄인다", "산소의 몫은 금속에 따라 다르다", "산소가 반응을 줄이는 것은 일반적이지 않다"))
     n2 = [r["species"] for r in out["pairs"] if all(r[l]["site_P"] > r[l]["site_Li"] and r[l]["site_hold"] >= HOLD for l in ("half", "li"))]
-    out["V2_site"] = verdict(n2, out["pairs"], ("금속은 P 를 대신할 때가 Li 를 대신할 때보다 두 전극 쪽 반응이 작다", "자리의 효과는 금속에 따라 다르다", "자리로는 갈리지 않는다"))
+    out["V2_site"] = verdict(n2, out["pairs"], ("거의 모든 금속이 P 를 대신할 때가 Li 를 대신할 때보다 두 전극 쪽 반응이 작다", "자리의 효과는 금속에 따라 다르다", "자리로는 갈리지 않는다"))
+    if band2 is not None:                                                 # 오차를 두 배로 잡으면 몇이나 남나 — 판정에는 안 쓴다
+        out["V1_oxygen"]["count_2x_error"] = f"{sum(all(r[l]['oxygen'] > 0 and r[l]['oxygen_hold_2x'] >= HOLD for l in ('half', 'li')) for r in new)}/{len(new)}"
+        out["V2_site"]["count_2x_error"] = f"{sum(all(r[l]['site_P'] > r[l]['site_Li'] and r[l]['site_hold_2x'] >= HOLD for l in ('half', 'li')) for r in out['pairs'])}/{len(out['pairs'])}"
     out["V2_site"]["explained"] = {l: explained([(r["metal"] + str(r["k"]), s, r[l]["site_" + s]) for r in out["pairs"] for s in ("P", "Li")]) for l in ("half", "li")}
     cells = {r["species"]: [v for v in r["volt"].values()] for r in new}
     ok = [s for s, v in cells.items() if sum(x is not None for x in v) >= 6 and all(pos(x) for x in v if x is not None)]
     judged = [r for r in new if sum(x is not None for x in r["volt"].values()) >= 6]
-    out["V3_voltage"] = verdict(ok, judged, ("작동 전압 2.5–4.25 V 에서도 산소의 몫은 같은 방향이다", "전압에서의 산소 몫은 금속에 따라 다르다", "전압을 걸면 산소의 몫이 유지되지 않는다"))
+    out["V3_voltage"] = verdict(ok, judged, ("작동 전압 2.5–4.25 V 에서도 거의 모든 금속에서 산소의 몫은 같은 방향이다", "전압에서의 산소 몫은 금속에 따라 다르다", "전압을 걸면 산소의 몫이 유지되지 않는다"))
     out["V3_voltage"]["not_judged"] = sorted(r["species"] for r in new if r not in judged)
     ratio = {r["species"]: [r[l]["oxygen"] / r[l]["oxygen_alone"] if r[l]["oxygen_alone"] else float("nan") for l in ("half", "li")] for r in new}
     out["V5_additive"] = verdict([s for s, q in ratio.items() if all(abs(x - 1) <= ADD for x in q)], new,
-                                 ("산소의 몫은 산소만 넣었을 때와 같다 (금속과 상관없이 더해진다)", "산소의 몫의 크기는 금속에 따라 달라진다", "산소의 몫은 산소만 넣은 값으로 어림할 수 없다"))
+                                 ("거의 모든 금속에서 산소의 몫은 산소만 넣었을 때와 같다 (그냥 더해진다)", "산소의 몫의 크기는 금속에 따라 달라진다", "산소의 몫은 산소만 넣은 값으로 어림할 수 없다"))
     out["V5_additive"]["ratio"] = {l: [round(float(f([q[i] for q in ratio.values()])), 2) for f in (np.min, np.median, np.max)] for i, l in enumerate(("half", "li"))}
-    if r2:
+    if r2 is not None:
         have = [r for r in new if all(r[l].get("oxygen_r2scan") is not None for l in ("half", "li"))]
         same = [r["species"] for r in have if all(r[l]["oxygen_r2scan"] * r[l]["oxygen"] > 0 for l in ("half", "li"))]
-        out["V4_functional"] = verdict(same, have, ("다른 범함수 (r2SCAN) 로도 산소의 몫은 같은 방향이다", "범함수에 따라 일부가 뒤집힌다", "범함수를 바꾸면 유지되지 않는다"))
-        out["V4_functional"]["coverage"] = f"{len(have)}/{len(new)}"
-        if len(have) < SHARE * len(new):
+        out["V4_functional"] = verdict(same, have, ("자료가 있는 산화물의 거의 모두에서 다른 범함수 (r2SCAN) 로도 산소의 몫은 같은 방향이다", "자료가 있는 산화물 가운데 일부는 범함수를 바꾸면 뒤집힌다", "범함수를 바꾸면 유지되지 않는다"))
+        out["V4_functional"].update({"coverage": f"{len(have)}/{len(new)}", "not_judged": sorted(r["species"] for r in new if r not in have)})
+        if len(have) < COVER * len(new):
             out["V4_functional"]["verdict"] = "확인 못 함 (r2SCAN 자료가 모자란다)"
     else:
         out["V4_functional"] = {"verdict": "확인 못 함 (r2SCAN 자료가 없다)"}
@@ -381,6 +393,26 @@ def read(values, band, rows, r2=None):
     ch = [d for d in out["designs"] if d["changed"]]
     out["old_vs_new"] = {"changed": len(ch), **{l: sum(abs(d[l] - d[l + "_old"]) >= LINE for d in ch) for l in ("half", "li")}}
     return out
+
+
+def shuffled(h, seed, phases=None):
+    """규칙의 시험 자료 — 생성 에너지를 화합물끼리 완전히 뒤섞는다. 원소의 기준 · 화학식 · 생성 에너지의 분포는 그대로다.
+    phases = 같은 화학식의 구조까지 다 든 목록. 주면 그것까지 섞고 화학식마다 가장 낮은 것만 남는다 (구조가 많은 화학식이 더 깊어진다)."""
+    mu = {next(iter(p[0])): p[1] for p in h.p if len(p[0]) == 1}
+    P = [({a: x / sum(p[0].values()) for a, x in p[0].items()}, p[1], p[2]) for p in (h.p if phases is None else phases)]
+    ref = np.array([sum(x * mu[a] for a, x in p[0].items()) for p in P]); form = np.array([p[1] for p in P]) - ref
+    comp = np.array([i for i, p in enumerate(P) if len(p[0]) > 1]); g = form.copy()
+    g[comp] = form[np.random.default_rng([SEED, seed]).permutation(comp)]
+    return Hull([(p[0], float(r + q), p[2], 0.0) for p, r, q in zip(P, ref, g)], h.cells)
+
+
+def by_chance(h, rows, seed, phases=None):
+    """뒤섞은 자료 한 벌에서 V1 · V2 의 조건 (바탕값의 부호만) 에 드는 산화물 수."""
+    h = shuffled(h, seed, phases); E = lambda f, part: h.react(parse(f), parse(part))[0]      # noqa: E731
+    P = pairs(rows); two = (CLOSED["half"], CLOSED["li"])
+    v1 = sum(all(E(p["oxide"], x) > E(p["metal_only"], x) for x in two) for p in P if not p["seen"])
+    v2 = sum(all((E(p["metal_only"], x) > E(p["swap_metal"], x)) == (p["site"] == "P") for x in two) for p in P)
+    return int(v1), int(v2)
 
 
 def home(el, dec):
@@ -419,16 +451,37 @@ def snapshot(d, thermo):
 
 
 def ratified(root=ROOT):
-    """카드의 결정이 원장에서 active 인가."""
+    """카드의 결정이 원장에서 active 이고, 비준할 때의 그 카드이고, 카드에 봉인한 지문이 지금 도구 · 조성표 · 자료와 같은가. 아니면 까닭을 찍고 False."""
     D = json.load(open(os.path.join(root, "db/governance/decisions.json"), encoding="utf-8"))["decisions"]
-    return any(d["id"] == DECISION and d.get("card") == CARD and (d.get("decision_state"), d.get("status")) == ("active", "active") for d in D)
+    d = next((d for d in D if d["id"] == DECISION and d.get("card") == CARD and (d.get("decision_state"), d.get("status")) == ("active", "active")), None)
+    if d is None:
+        print("⛔ 카드가 아직 비준되지 않았다 — 새 조성을 계산하지 않는다 (control 만 돌릴 수 있다)")
+        return False
+    if d.get("card_sha256") != hashlib.sha256(open(os.path.join(root, CARD), "rb").read()).hexdigest():
+        print("⛔ 비준한 카드와 지금 카드가 다르다 — 계산하지 않는다")
+        return False
+    pins = json.load(open(os.path.join(root, CARD), encoding="utf-8"))["3b_계산_설정_봉인"]["지문"]
+    bad = [p for p, h in pins.items() if not os.path.exists(os.path.join(root, p)) or hashlib.sha256(open(os.path.join(root, p), "rb").read()).hexdigest() != h]
+    if bad or not {"tools/cascade/neutral_recalc.py", "tools/cascade/neutral_rerank.py", "tools/cascade/mp_snapshot.py", ROSTER} <= set(pins):
+        print("⛔ 카드에 봉인한 지문과 다르다 — 계산하지 않는다:", bad or "지문이 모자란다")
+        return False
+    return True
 
 
-def need_bands(rows):
+def sealed_data(mp, root=ROOT):
+    """받은 자료가 카드에 봉인한 그 폴더인가."""
+    pins = json.load(open(os.path.join(root, CARD), encoding="utf-8"))["3b_계산_설정_봉인"]["지문"]
+    ok = os.path.relpath(os.path.join(mp, "SHA256SUMS"), root) in pins
+    if not ok:
+        print("⛔ 카드에 봉인한 자료 폴더가 아니다:", mp)
+    return ok
+
+
+def need_bands(rows, volts=VOLTS):
     host, need = text(HOST), {}
     for p in pairs(rows):
         for k in ("oxide", "metal_only"):
-            need[p[k]] = ["half", "li"] + [f"ni@{v:.2f}" for v in VOLTS]
+            need[p[k]] = ["half", "li"] + [f"ni@{v:.2f}" for v in volts]
         need.setdefault(p["swap_metal"], ["half", "li"])
     need.setdefault(host, ["half", "li"])
     return need
@@ -443,6 +496,7 @@ def main(argv=None):
     p = sub.add_parser("compute"); p.add_argument("--mp", required=True); p.add_argument("--out", required=True); p.add_argument("--draws", type=int, default=DRAWS); p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--practice", action="store_true", help="에너지를 섞은 가짜 자료로 길만 시험할 때 — 이름이 practice 로 시작하는 폴더만 받는다")
     p = sub.add_parser("pmg"); p.add_argument("--mp", required=True); p.add_argument("--values", required=True); p.add_argument("--shard", default="0/1")
+    p = sub.add_parser("shuffle"); p.add_argument("--mp", required=True); p.add_argument("--n", type=int, default=200); p.add_argument("--jobs", type=int, default=4)
     p = sub.add_parser("read"); p.add_argument("--values", required=True); p.add_argument("--json", required=True)
     a = ap.parse_args(argv)
     if a.selftest:
@@ -467,20 +521,20 @@ def main(argv=None):
     if a.cmd == "compute" and a.practice and not os.path.basename(os.path.normpath(a.mp)).startswith("practice"):
         print("⛔ --practice 는 가짜 자료 폴더 (practice…) 에만 쓴다")
         return 1
-    return {"compute": cmd_compute, "pmg": cmd_pmg, "read": cmd_read}.get(a.cmd, lambda _: ap.print_help() or 2)(a)
+    return {"compute": cmd_compute, "pmg": cmd_pmg, "read": cmd_read, "shuffle": cmd_shuffle}.get(a.cmd, lambda _: ap.print_help() or 2)(a)
 
 
 def cmd_compute(a):
     rows = json.load(open(os.path.join(ROOT, ROSTER), encoding="utf-8"))["rows"]
     out = {"schema": "cascade_neutral_values/v1", "mp": os.path.basename(os.path.normpath(a.mp)), "roster_sha256": hashlib.sha256(open(os.path.join(ROOT, ROSTER), "rb").read()).hexdigest(),
            "tool_sha256": hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest(), "draws": a.draws, "seed": SEED, "sigma_eV": SIGMA}
-    if not a.practice and not ratified():
-        print("⛔ 카드가 아직 비준되지 않았다 — 새 조성을 계산하지 않는다 (control 만 돌릴 수 있다)")
+    if not a.practice and not (ratified() and sealed_data(a.mp)):
         return 1
     h = snapshot(a.mp, "GGA_GGA+U")
     print(f"상 {len(h.p)} (화학식마다 하나) · 조성 {len({r['formula'] for r in rows})} · 갈래 {len(lanes())}", flush=True)
     out["values"] = compute(h, rows)
     out["bands"] = bands(h, need_bands(rows), a.draws, a.jobs)
+    out["bands_2x"] = bands(h, need_bands(rows, ()), a.draws, a.jobs, 2.0)
     h2 = snapshot(a.mp, "r2SCAN"); names = {p[2] for p in h2.p}
     use = [r for r in rows if r["kind"] in ("host", "design", "metal_only")]
     gone = {r["formula"]: in_other(names, out["values"][r["formula"]]) for r in use}
@@ -527,6 +581,34 @@ def cmd_pmg(a):
     return 0 if ok else 1
 
 
+def _chance(k):
+    h, rows, phases = _SHARED
+    return by_chance(h, rows, k, phases)
+
+
+def tally(got):
+    """[(V1 에 든 수, V2 에 든 수)] → 첫 · 둘째 · 셋째 문장이 나온 벌의 수와, 두 첫 문장이 함께 나온 벌의 수."""
+    out = []
+    for i, (k, N) in enumerate((("V1", 29), ("V2", 36))):
+        v = [g[i] for g in got]; one, two = sum(x >= SHARE * N for x in v), sum(0.5 * N <= x < SHARE * N for x in v)
+        out.append(f"{k} 첫 문장 {one} · 둘째 {two} · 셋째 {len(got) - one - two}")
+    return " | ".join([*out, f"두 첫 문장이 함께 {sum(x >= SHARE * 29 and y >= SHARE * 36 for x, y in got)}"])
+
+
+def cmd_shuffle(a):
+    import concurrent.futures as cf
+    global _SHARED
+    rows = json.load(open(os.path.join(ROOT, ROSTER), encoding="utf-8"))["rows"]
+    h = snapshot(a.mp, "GGA_GGA+U")
+    import mp_snapshot
+    for name, phases in (("화학식끼리 섞음", None), ("같은 화학식의 구조까지 섞음", mp_snapshot.Snapshot(a.mp).phases("GGA_GGA+U"))):
+        _SHARED = (h, rows, phases)
+        with cf.ProcessPoolExecutor(a.jobs) as ex:
+            got = list(ex.map(_chance, range(a.n)))
+        print(f"{name} {a.n} 벌 — {tally(got)} (바탕값의 부호만 셈)", flush=True)
+    return 0
+
+
 def cmd_read(a):
     D = json.load(open(a.values, encoding="utf-8"))
     R = json.load(open(os.path.join(ROOT, ROSTER), encoding="utf-8"))
@@ -534,7 +616,7 @@ def cmd_read(a):
         print("⛔ 값이 이 조성표 · 이 규칙으로 낸 것이 아니다 — 판정하지 않는다")
         return 1
     out = {"schema": "cascade_neutral_reading/v1", "values_sha256": hashlib.sha256(open(a.values, "rb").read()).hexdigest(), "card": CARD, "mp": D["mp"], "control": control(D["values"], R["rows"]),
-           **read(D["values"], D["bands"], R["rows"], D.get("r2scan"))}
+           **read(D["values"], D["bands"], R["rows"], D.get("r2scan"), D["bands_2x"])}
     open(a.json, "w", encoding="utf-8").write(dump(out))
     for k in ("V1_oxygen", "V2_site", "V3_voltage", "V4_functional", "V5_additive"):
         print(k, "—", out[k]["verdict"], out[k].get("count", ""))
@@ -594,7 +676,8 @@ def selftest():
     ck(by["SrCl2"]["formula"] == "Li22P4S20Cl4Sr1" and by["SrCl2"]["old_charge"] != 0 and by["BaO"]["formula"] == by["BaO"]["old_formula"], "SrCl2 는 고쳐지고 BaO 는 그대로다")
     ck(by["LiCl"]["formula"] == by["Li2S"]["formula"] == text(HOST) and by["CaCl2"]["formula"] == by["CaS"]["formula"], "염화물 · 황화물은 금속만 남는다 (LiCl · Li2S = 호스트)")
     P = pairs(rows)
-    ck(len(P) == 36 and sum(p["seen"] for p in P) == 6, "산소 짝 36 (이미 본 6 · 새로 보는 30)")
+    keep = {r["formula"] for r in known(rows)}
+    ck(len(P) == 36 and sum(p["seen"] for p in P) == 7 and all(p["seen"] == (p["oxide"] in keep and p["metal_only"] in keep) for p in P), "산소 짝 36 = 이미 본 7 (두 조성이 다 11 월에 있다) + 새로 보는 29")
     ck(all({k: v for k, v in parse(p["oxide"]).items() if k not in ("O", "S")} == {k: v for k, v in parse(p["metal_only"]).items() if k != "S"} and parse(p["oxide"])["O"] == p["k"] for p in P),
        "짝은 S 와 O 만 다르다 (금속 · Li · P · Cl 의 수가 같다)")
     ck(all((parse(p["swap_metal"])["P"] < 4) != (parse(p["metal_only"])["P"] < 4) for p in P), "자리를 바꾼 짝은 P 자리와 Li 자리가 서로 다르다")
@@ -607,18 +690,22 @@ def selftest():
     e, x, p = h.react(parse("Li2S"), parse("NiO"))                        # Li2S + NiO → Li2O + NiS : (−6.0 −1.0) − (−4.5 −2.4) = −0.1 eV / 5 원자
     ck(abs(e + 0.02) < 1e-9 and abs(x - 0.6) < 1e-6 and {n for n, _ in p} == {"Li2O", "NiS"}, "Li2S + NiO → Li2O + NiS : −0.02 eV/atom · 원자 몫 0.6")
     e, x, p = h.react(parse("Li2S"), parse("NiO"), 0.0)                   # 0 V: NiO + 2 Li → Li2O + Ni = −3.6 eV / (Ni · O 두 원자) — 전해질은 안 들어간다
-    ck(abs(e + 1.8) < 1e-6 and x < 1e-9 and {n for n, _ in p} == {"Li2O", "Ni"}, "열린계 0 V: 양극이 혼자 환원된다 (−1.8 eV · 끝점)")
+    ck(abs(e + 1.8) < 1e-6 and x < 1e-9 and dict(p) == {"Li2O": 0.5, "Ni": 0.5}, "열린계 0 V: 양극이 혼자 환원된다 (−1.8 eV · 끝점 · 산물의 양은 Li 를 뺀 원자로)")
     # 열린계 손셈: V 에서 Li2S 는 S + 2 Li 로 (ΔG = 4.5 − 2V eV / S 원자) 갈라진다 → V > 2.25 이면 자기 분해
     e, x, _ = h.react(parse("Li2S"), parse("Ni"), 3.0)
     ck(abs(e - min(4.5 - 6.0, (-1.0 + 4.5 - 6.0) / 2)) < 1e-6, "열린계 3 V: Li2S 의 자기 분해 (−1.5 eV/S) 와 NiS 생성 가운데 더 낮은 쪽")
     ck(raises(lambda: Hull(toy(), [["Li", "S"]]).react(parse("Li2S"), parse("NiO"))) and abs(Hull(toy(), [["Li", "S", "O", "Ni"]]).react(parse("Li2S"), parse("NiO"))[0] + 0.02) < 1e-9, "받지 않은 화학계를 물으면 멈춘다")
     ck(raises(lambda: Hull(toy()[1:]).react(parse("Li2S"), parse("NiO"), 3.0)) and raises(lambda: Hull(toy()[:4]).react(parse("Fe2O3"), parse("Li"))), "Li 금속이 없거나 원소가 상 목록에 없으면 멈춘다")
     h2 = Hull(toy() + [(parse("Li4S2"), -1.4, "Li4S2", 0.1)])
-    ck(len(h2.p) == len(h.p), "같은 화학식은 가장 낮은 하나만 남긴다")
+    ck(len(h2.p) == len(h.p) and abs(h2.energy(parse("Li2S"))[0] + 1.5) < 1e-9, "같은 화학식은 가장 낮은 하나만 남긴다")
     h.shake(3); a1 = h.react(parse("Li2S"), parse("NiO"))[0]; h.shake(4); a2 = h.react(parse("Li2S"), parse("NiO"))[0]; h.shake(3); a3 = h.react(parse("Li2S"), parse("NiO"))[0]; h.shake(None)
+    g = Hull(toy()); g.shake(3)
+    ck(a1 == g.react(parse("Li2S"), parse("NiO"))[0], "흔들 때마다 기준 에너지도 새로 센다")
     ck(a1 == a3 and a1 != a2 and abs(h.react(parse("Li2S"), parse("NiO"))[0] + 0.02) < 1e-9, "흔들림은 뽑기 번호로 정해지고 · 끄면 바탕값으로 돌아온다")
     n = {"Li2S": ["full"], "Li2O": ["full", "li"]}
     b1, b2 = bands(h, n, 6, 1), bands(h, n, 6, 3)
+    b3 = bands(h, n, 6, 1, 2.0); z = {k: h.react(parse(k), parse(CLOSED["full"]))[0] for k in n}
+    ck(b3 != b1 and np.std(b3["Li2S"]["full"]) > 1.3 * np.std(b1["Li2S"]["full"]) and all(np.isfinite(z[k]) for k in z), "오차를 두 배로 잡으면 띠가 넓어진다")
     ck(b1 == b2 and len(b1["Li2O"]["li"]) == 6 and len(set(b1["Li2S"]["full"])) > 1 and h.noise is None, "나눠 돌려도 뽑기 값이 같다 · 끝나면 흔들림이 꺼져 있다")
     print("[판독]")
     host = text(HOST)
@@ -647,38 +734,80 @@ def selftest():
                 r2s[f] = {l: [(-300 + g) / 1000, 0.5, []] for l in ls}
         return val, ban, r2s
     v, b, r2 = fake(); o = read(v, b, rows, r2)
-    ck(o["V1_oxygen"]["count"] == "30/30" and o["V1_oxygen"]["verdict"].startswith("산소는 어느 금속") and o["V3_voltage"]["count"] == "30/30" and o["V4_functional"]["count"] == "30/30", "다 양수면 넷 다 '선다'")
+    ck(o["V1_oxygen"]["count"] == "29/29" and o["V1_oxygen"]["verdict"].startswith("거의 모든 금속에서 산소가") and o["V3_voltage"]["count"] == "29/29" and o["V4_functional"]["count"] == "29/29", "다 양수면 넷 다 '선다'")
     ck(o["V2_site"]["count"] == "36/36" and o["V2_site"]["explained"]["half"]["site"] > 0.99, "자리만으로 갈리면 자리가 변동을 다 설명한다")
-    ck(all(abs(r["half"]["extra"]) < 0.02 for r in o["pairs"]) and o["V5_additive"]["count"] == "30/30" and o["V5_additive"]["ratio"] == {"half": [1.0, 1.0, 1.0], "li": [1.0, 1.0, 1.0]}, "더하기: 산소만 넣은 것과 같으면 남는 몫 0 · 비 1")
+    ck("count_2x_error" not in o["V1_oxygen"], "두 배 오차의 띠를 안 주면 그 칸을 안 만든다")
+    w = {f: {l: list(np.array(x) + np.random.default_rng(5).normal(0, 0.012, DRAWS)) for l, x in g.items()} for f, g in b.items()}      # 산소 몫 (12 – 60 meV) 만큼 흔들리는 띠
+    w.update({p["oxide"]: b[p["oxide"]] for p in P}); q = read(v, b, rows, r2, w)
+    ck(q["V1_oxygen"]["count"] == "29/29" and int(q["V1_oxygen"]["count_2x_error"].split("/")[0]) < 29 and q["V1_oxygen"]["verdict"] == o["V1_oxygen"]["verdict"] and read(v, b, rows, r2, b)["V2_site"]["count_2x_error"] == "36/36", "두 배 오차에서 남는 수를 적되 판정은 안 바꾼다")
+    ck(all(abs(r["half"]["extra"]) < 0.02 for r in o["pairs"]) and o["V5_additive"]["count"] == "29/29" and o["V5_additive"]["ratio"] == {"half": [1.0, 1.0, 1.0], "li": [1.0, 1.0, 1.0]}, "더하기: 산소만 넣은 것과 같으면 남는 몫 0 · 비 1")
     new = [p["species"] for p in P if not p["seen"]]
     v, b, r2 = fake(ox=lambda p, l: -5.0 if p["species"] in new[:4] and l == "li" else 12.0 * p["k"]); o = read(v, b, rows, r2)
-    ck(o["V1_oxygen"]["count"] == "26/30" and o["V1_oxygen"]["misses"] == sorted(new[:4]) and "금속에 따라 다르다" in o["V1_oxygen"]["verdict"], "한쪽 전극에서만 뒤집혀도 그 금속은 빠진다 · 26/30 은 '금속에 따라 다르다'")
+    ck(o["V1_oxygen"]["count"] == "25/29" and o["V1_oxygen"]["misses"] == sorted(new[:4]) and "금속에 따라 다르다" in o["V1_oxygen"]["verdict"], "한쪽 전극에서만 뒤집혀도 그 금속은 빠진다 · 25/29 는 '금속에 따라 다르다'")
     v, b, r2 = fake(ox=lambda p, l: 12.0 * p["k"] * (1.3 if p["species"] in new[:4] and l == "li" else 0.8)); o = read(v, b, rows, r2)
-    ck(o["V5_additive"]["count"] == "26/30" and o["V5_additive"]["misses"] == sorted(new[:4]) and o["V5_additive"]["ratio"]["li"] == [0.8, 0.8, 1.3] and o["V1_oxygen"]["count"] == "30/30", "더하기: 한쪽에서만 ±25 % 를 넘어도 빠진다 (부호 판정과 따로)")
-    v, b, r2 = fake(ox=lambda p, l: -5.0 if p["species"] in new[:3] else 12.0); o = read(v, b, rows, r2)
-    ck(o["V1_oxygen"]["count"] == "27/30" and o["V1_oxygen"]["verdict"].startswith("산소는 어느 금속"), "27/30 (꼭 90 %) 은 선다")
+    ck(o["V5_additive"]["count"] == "25/29" and o["V5_additive"]["misses"] == sorted(new[:4]) and o["V5_additive"]["ratio"]["li"] == [0.8, 0.8, 1.3] and o["V1_oxygen"]["count"] == "29/29", "더하기: 한쪽에서만 ±25 % 를 넘어도 빠진다 (부호 판정과 따로)")
+    got = []
+    for k in (2, 3):
+        v, b, r2 = fake(ox=lambda p, l, k=k: -5.0 if p["species"] in new[:k] else 12.0); o = read(v, b, rows, r2); got.append((o["V1_oxygen"]["count"], o["V1_oxygen"]["verdict"].startswith("거의 모든 금속에서 산소가")))
+    ck(got == [("27/29", True), ("26/29", False)], "90 % 의 경계: 27/29 는 서고 26/29 는 안 선다")
     v, b, r2 = fake(ox=lambda p, l: -5.0 if p["species"] in new[:16] else 12.0); o = read(v, b, rows, r2)
     ck("일반적이지 않다" in o["V1_oxygen"]["verdict"], "절반이 안 되면 '일반적이지 않다'")
     v, b, r2 = fake(ox=lambda p, l: 1.0, wob=5.0); o = read(v, b, rows, r2)
-    ck(o["V1_oxygen"]["count"] == "0/30", "값이 양수라도 오차 안에서 부호가 흔들리면 세지 않는다")
+    ck(o["V1_oxygen"]["count"] == "0/29", "값이 양수라도 오차 안에서 부호가 흔들리면 세지 않는다")
     v, b, r2 = fake(ox=lambda p, l: -5.0 if p["species"] in SEEN else 12.0); o = read(v, b, rows, r2)
-    ck(o["V1_oxygen"]["count"] == "30/30", "이미 본 여섯은 판정에 안 들어간다")
+    ck(o["V1_oxygen"]["count"] == "29/29", "이미 본 일곱은 판정에 안 들어간다")
     v, b, r2 = fake(ox=lambda p, l: -5.0 if l == "ni@3.50" and p["species"] in new[:5] else 12.0); o = read(v, b, rows, r2)
-    ck(o["V3_voltage"]["count"] == "25/30" and o["V1_oxygen"]["count"] == "30/30", "전압 하나에서만 뒤집혀도 전압 판정에서 빠진다")
+    ck(o["V3_voltage"]["count"] == "24/29" and o["V1_oxygen"]["count"] == "29/29", "전압 하나에서만 뒤집혀도 전압 판정에서 빠진다")
     v, b, r2 = fake(ends=new[:2]); o = read(v, b, rows, r2)
     d0 = {d["species"]: d["volt"] for d in o["designs"]}
-    ck(o["V3_voltage"]["count"] == "28/28" and o["V3_voltage"]["not_judged"] == sorted(new[:2]) and set(d0[new[0]].values()) == {None} and None not in d0[new[5]].values(), "양극이 안 들어간 칸은 세지 않고 이름을 적는다")
+    ck(o["V3_voltage"]["count"] == "27/27" and o["V3_voltage"]["not_judged"] == sorted(new[:2]) and set(d0[new[0]].values()) == {None} and None not in d0[new[5]].values(), "양극이 안 들어간 칸은 세지 않고 이름을 적는다")
     v, b, r2 = fake(r2=-1.0); o = read(v, b, rows, r2)
-    ck(o["V4_functional"]["count"] == "0/30" and "유지되지 않는다" in o["V4_functional"]["verdict"], "다른 범함수에서 뒤집히면 드러난다")
+    ck(o["V4_functional"]["count"] == "0/29" and "유지되지 않는다" in o["V4_functional"]["verdict"], "다른 범함수에서 뒤집히면 드러난다")
     v, b, r2 = fake(); o = read(v, b, rows, {k: x for i, (k, x) in enumerate(sorted(r2.items())) if i % 3})
     ck("확인 못 함" in o["V4_functional"]["verdict"] and "확인 못 함" in read(v, b, rows)["V4_functional"]["verdict"], "r2SCAN 자료가 모자라거나 없으면 '확인 못 함'")
+    ox = {p["species"]: p["oxide"] for p in P}; got = []
+    for k in (9, 10):
+        z = read(v, b, rows, {f: x for f, x in r2.items() if f not in {ox[q] for q in new[:k]}})["V4_functional"]; got.append((z["coverage"], z["verdict"].startswith("자료가 있는 산화물의 거의 모두"), z["not_judged"] == sorted(new[:k])))
+    ck(got == [("20/29", True, True), ("19/29", False, True)], "범함수 확인의 경계: 자료가 있는 산화물 20/29 는 판정하고 19/29 는 '확인 못 함' · 빠진 이름을 적는다")
+    ck(read(v, b, rows, {})["V4_functional"]["coverage"] == "0/29", "r2SCAN 을 돌렸는데 셀 것이 없으면 0/29 라고 적는다")
     v, b, r2 = fake(metal=lambda p, l, s: {"P": -8.0, "Li": 20.0}[s]); o = read(v, b, rows, r2)
     ck(o["V2_site"]["count"] == "0/36" and "자리로는 갈리지 않는다" in o["V2_site"]["verdict"], "자리가 거꾸로면 판정도 거꾸로다")
-    ck(home("O", [["Li3PO4", 0.8], ["CaO", 0.2], ["Li2S", 0.3]]) == {"Li3PO4": 0.8, "CaO": 0.2} and home("Zr", [["Li2S", 1.0]]) == {}, "원소가 어느 상에 있는지 원자 수로 센다")
+    ck(home("O", [["Li3PO4", 0.5], ["Li2O", 0.3], ["Li2S", 0.3]]) == {"Li3PO4": 0.714, "Li2O": 0.286} and home("Zr", [["Li2S", 1.0]]) == {}, "원소가 어느 상에 있는지 원자 수로 센다")
     ck(in_other({"Li2S", "Li3PO4"}, {"self": [["Li2S", 1]], "half": [0, 0, [["NiS", 1]]], "li": [0, 0, [["Li3PO4", 1]]]}) == ["NiS"], "다른 범함수의 자료에 없는 상을 찾아낸다")
+    with tempfile.TemporaryDirectory() as t:
+        for q in ("db/governance", "db/properties", "tools/cascade", "mp"):
+            os.makedirs(os.path.join(t, q))
+        need = ["tools/cascade/neutral_recalc.py", "tools/cascade/neutral_rerank.py", "tools/cascade/mp_snapshot.py", ROSTER, "mp/SHA256SUMS"]
+        for q in need:
+            open(os.path.join(t, q), "w").write(q)
+
+        def state(st="active", pins=None, ident=DECISION, seal=""):
+            c = json.dumps({"3b_계산_설정_봉인": {"지문": pins or {q: hashlib.sha256(q.encode()).hexdigest() for q in need}}})
+            open(os.path.join(t, CARD), "w").write(c)
+            json.dump({"decisions": [{"id": ident, "card": CARD, "decision_state": st, "status": st, "card_sha256": hashlib.sha256((c + seal).encode()).hexdigest()}]}, open(os.path.join(t, "db/governance/decisions.json"), "w"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                return ratified(t)
+        ck(state() and not state("proposed") and not state(ident="D-다른-결정"), "카드의 결정이 active 일 때만 계산한다")
+        ck(not state(seal="뒤에 고침"), "비준한 뒤에 카드가 바뀌었으면 계산하지 않는다")
+        ck(not state(pins={q: hashlib.sha256((q + "?" * (q == need[1])).encode()).hexdigest() for q in need}) and not state(pins={need[0]: hashlib.sha256(need[0].encode()).hexdigest()}), "도구가 봉인한 지문과 다르거나 지문이 모자라면 계산하지 않는다")
+        state()
+        with contextlib.redirect_stdout(io.StringIO()):
+            ck_ = sealed_data(os.path.join(t, "mp"), t) and not sealed_data(os.path.join(t, "tools"), t)
+        ck(ck_, "봉인한 자료 폴더만 받는다")
     print("[저장된 표 · 봉인값]")
     p = os.path.join(ROOT, ROSTER)
     ck(os.path.exists(p) and open(p, encoding="utf-8").read() == dump(R), "저장소의 조성표 = 지금 식이 만드는 것")
+    h = snapshot(os.path.join(ROOT, MP), "GGA_GGA+U"); g = shuffled(h, 0)
+    F = lambda q: np.array([p[1] - sum(x * m0[a] for a, x in p[0].items()) for p in q.p])      # noqa: E731
+    m0 = {next(iter(p[0])): p[1] for p in h.p if len(p[0]) == 1}
+    ck(np.allclose(np.sort(F(h)), np.sort(F(g)), atol=1e-9) and np.mean(np.abs(F(h) - F(g)) > 0.01) > 0.8 and all(abs(p[1] - m0[next(iter(p[0]))]) < 1e-9 for p in g.p if len(p[0]) == 1), "뒤섞기는 생성 에너지의 분포와 원소 기준을 그대로 두고 짝만 바꾼다")
+    import mp_snapshot
+    every = mp_snapshot.Snapshot(os.path.join(ROOT, MP)).phases("GGA_GGA+U"); g2 = shuffled(h, 0, every)
+    ck(len(every) > 2 * len(h.p) and {frozenset(p[0]) for p in g2.p} == {frozenset(p[0]) for p in h.p} and len(g2.p) == len(h.p)
+       and np.mean(F(g2)) < np.mean(F(h)) - 0.2 and all(abs(p[1] - m0[next(iter(p[0]))]) < 1e-9 for p in g2.p if len(p[0]) == 1), "구조까지 섞으면 화학식은 그대로고 화학식마다 가장 낮은 것이 남아 더 깊어진다")
+    ck(tally([(29, 36), (27, 10), (20, 33), (14, 17)]) == "V1 첫 문장 2 · 둘째 1 · 셋째 1 | V2 첫 문장 2 · 둘째 0 · 셋째 2 | 두 첫 문장이 함께 1", "우연의 몫을 세는 법")
+    c = [by_chance(h, rows, k) for k in range(4)]
+    ck(len(set(c)) > 1 and any(x < 15 for x, _ in c) and by_chance(h, rows, 0) == c[0] and by_chance(h, rows, 1, every) != c[1], "뒤섞은 자료에서는 규칙이 떨어질 수 있다 (한 벌은 늘 같은 수 · 섞는 법이 다르면 다른 수)")
     ck(sealed_control(), "11 월 봉인값 276 개 (91 조성 + 호스트 × 셋) 를 다른 계산기로 다시 낸다 (차이 2e-5 eV 안)")
     print(f"neutral_recalc 셀프테스트: {'✅ PASS' if not bad else '⛔ ' + str(len(bad)) + ' 건 실패'}")
     return 1 if bad else 0

@@ -2671,6 +2671,31 @@ CASCADE_B2_LABELS = {"d_ncm": ("① NCM 계면", "δ (meV/atom)"), "d_li": ("③
 CASCADE_B2_RELATIVE = ("d_ncm", "d_li", "sv_ncm", "dphi_li")   # 호스트 대비 값 (0 = 호스트) · f_ins 는 설계 자신의 비율
 
 
+#: 조성을 전하가 맞게 고친 표와 그 카드의 결정 (2026-12-28) — 옛 조성 가운데 전하가 안 맞던 것을 화면에 표시한다
+CASCADE_ROSTER = DB / "properties" / "cascade_neutral_roster_2026_12_28.json"
+CASCADE_NEUTRAL_DECISION = "D-2026-12-28-cascade-neutral-recalc"
+
+
+def cascade_unbalanced() -> dict:
+    """묶음 1 · 2 의 조성 가운데 흔한 산화수로 세면 전하 합이 0 이 아닌 설계의 이름과, 고쳐서 다시 계산하는 카드의 상태.
+
+    이름과 수는 조성표 (`cascade_neutral_roster_2026_12_28.json` 의 old_charge) 에서만 읽는다.
+    ⛔ 값을 고치지 않는다 — 묶음 2 의 표는 마감 기록 그대로 두고 표시만 붙인다. 조성표를 못 읽으면 `ok False` (0 개라고 하지 않는다).
+    """
+    r = _load_json(CASCADE_ROSTER)
+    rows = [x for x in r.get("rows") or [] if x.get("kind") == "design"] if isinstance(r, dict) else []
+    if not rows or any("old_charge" not in x for x in rows):
+        return {"ok": False, "why": f"조성표 {CASCADE_ROSTER.name} 을 못 읽었다"}
+    try:
+        import canonical as _C
+        dec = (_C.decisions() or {}).get(CASCADE_NEUTRAL_DECISION)
+        state = _C.decision_state(dec) if dec is not None else None
+    except Exception:                                            # noqa: BLE001
+        state = None
+    bad = sorted((x["species"] for x in rows if abs(x["old_charge"]) > 1e-6), key=str.lower)
+    return {"ok": True, "species": bad, "n": len(bad), "n_designs": len(rows), "state": state, "decision": CASCADE_NEUTRAL_DECISION}
+
+
 def cascade_bundle2() -> dict:
     """`/cascade` 묶음 2 패널 — 원소 (설계) 별 축 효과 · 두 축 Pareto 그림 (사용자 2026-11-11 '원소의 효과를 pareto 로').
 

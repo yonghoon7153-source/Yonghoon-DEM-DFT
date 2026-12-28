@@ -180,3 +180,32 @@ def test_missing_closure_gives_no_numbers(tmp_path, monkeypatch):
     monkeypatch.setattr(D, "CASCADE_B2_CLOSURE", tmp_path / "nope.json")
     b = D.cascade_bundle2()
     assert b["ok"] is False and "rows" not in b
+
+
+# ── 조성의 전하 표시 (2026-12-28) ──────────────────────────────────────────────────────────────────────
+def test_unbalanced_designs_are_named_and_marked(client):
+    """조성표에서 전하가 안 맞는 설계의 이름이 안내에 다 있고, 표의 그 줄에만 ‡ 가 글자로 붙는다."""
+    r = json.loads(D.CASCADE_ROSTER.read_text(encoding="utf-8"))
+    want = {x["species"] for x in r["rows"] if x["kind"] == "design" and abs(x["old_charge"]) > 1e-6}
+    assert len(want) == r["n_unbalanced_old"] and "SrCl2" in want and "BaO" not in want
+    s = _section(client.get("/cascade").get_data(as_text=True))
+    note = re.search(r'id="b2-charge".*?</div>', s, re.S).group(0)
+    assert f"가운데 {len(want)} 개" in note and all(re.search(rf"(?<![A-Za-z0-9]){re.escape(w)}(?![A-Za-z0-9])", note) for w in want)
+    rows = dict(re.findall(r'data-b2-species="([^"]+)">\s*(<td class="sp">.*?</td>)', s, re.S))
+    assert len(rows) == 91 and {k for k, v in rows.items() if "‡" in v} == want
+
+
+def test_unbalanced_note_follows_the_decision(client, monkeypatch):
+    """카드가 비준 전이면 '승인을 기다린다', 비준 뒤에는 그 말이 없다."""
+    b = D.cascade_unbalanced()
+    for state, waits in (("proposed", True), ("active", False)):
+        monkeypatch.setattr(D, "cascade_unbalanced", lambda st=state: {**b, "state": st})
+        assert ("승인을 기다린다" in _section(client.get("/cascade").get_data(as_text=True))) is waits
+
+
+def test_missing_roster_is_said_not_hidden(client, monkeypatch, tmp_path):
+    """음성: 조성표가 없으면 '0 개' 라고 하지 않고 확인하지 못했다고 적는다."""
+    monkeypatch.setattr(D, "CASCADE_ROSTER", tmp_path / "없다.json")
+    assert D.cascade_unbalanced()["ok"] is False
+    s = _section(client.get("/cascade").get_data(as_text=True))
+    assert "전하를 확인하지 못했다" in s and "‡" not in s

@@ -211,7 +211,7 @@ class Rester:
         return False
 
     def get_database_version(self):
-        return self.S.man["database_version"]
+        return self.S.man["database_version"].replace("-", ".")            # API 가 답하는 꼴 (2026.09.28)
 
     def get_entries_in_chemsys(self, elements, additional_criteria=None, **kw):
         if kw or additional_criteria != {"thermo_types": ["GGA_GGA+U"]}:
@@ -234,14 +234,18 @@ class Rester:
                 for r in self._g.get(c.reduced_formula, [])]
 
 
+def offline_env(d, t):
+    """mp_api 자리에 대역을 끼운 폴더를 t 아래 만들고, 그것을 앞에 둔 환경을 준다."""
+    os.makedirs(os.path.join(t, "stand_in", "mp_api", "client"))
+    open(os.path.join(t, "stand_in", "mp_api", "__init__.py"), "w").write("")
+    open(os.path.join(t, "stand_in", "mp_api", "client", "__init__.py"), "w", encoding="utf-8").write("from mp_snapshot import Rester as MPRester\n")
+    return {**os.environ, "MP_SNAPSHOT_DIR": os.path.abspath(d), "MP_API_KEY": "offline", "PYTHONPATH": os.pathsep.join([os.path.join(t, "stand_in"), os.path.dirname(os.path.abspath(__file__)), os.environ.get("PYTHONPATH", "")])}
+
+
 def offline(d, cmd):
-    """옛 도구를 그대로 부른다 — mp_api 자리에 대역을 끼운 임시 폴더를 앞에 둔다."""
+    """옛 도구를 그대로 부른다 (접속 없음)."""
     with tempfile.TemporaryDirectory() as t:
-        os.makedirs(os.path.join(t, "mp_api", "client"))
-        open(os.path.join(t, "mp_api", "__init__.py"), "w").write("")
-        open(os.path.join(t, "mp_api", "client", "__init__.py"), "w", encoding="utf-8").write("from mp_snapshot import Rester as MPRester\n")
-        env = {**os.environ, "MP_SNAPSHOT_DIR": os.path.abspath(d), "MP_API_KEY": "offline", "PYTHONPATH": os.pathsep.join([t, os.path.dirname(os.path.abspath(__file__)), os.environ.get("PYTHONPATH", "")])}
-        return subprocess.run(cmd, env=env).returncode
+        return subprocess.run(cmd, env=offline_env(d, t)).returncode
 
 
 def check(d):
@@ -302,7 +306,7 @@ def selftest():
         return Resp(body[a:b + 1] if a != 200 else body[a:b])
     f = RangeFile("x/y=1%2B/z", opener)
     ck("%252B" in f.url and f.read(4) == body[:4] and calls[-1] == ("bytes=0-3", '"e1"'), "필요한 자리만 · 같은 판 (ETag) 일 때만 읽는다")
-    f.seek(-3, 2); ck(f.read() == body[-3:] and f.read() == b"", "끝에서부터 읽기 · 끝을 넘지 않는다")
+    f.seek(-3, 2); ck(f.read(10) == body[-3:] and f.read() == b"", "끝에서부터 읽기 · 끝을 넘지 않는다")
     f.seek(100); ck(f.read(5) == body[100:105], "한 번 끊겨도 다시 받는다")
     f.seek(200); ck(raises(lambda: f.read(10), OSError), "짧게 오면 멈춘다")
     T = {"material_id": ["a", "b", "c"], "formula_pretty": ["Li2S", "NaCl", "Li"], "composition": [[("Li", 2.0), ("S", 1.0)], [("Na", 1.0), ("Cl", 1.0)], {"Li": 1.0}], "chemsys": ["Li-S", "Cl-Na", "Li"], "nsites": [3, 2, 1],
@@ -316,7 +320,7 @@ def selftest():
         for n in THERMO:
             open(os.path.join(d, f"thermo_{n}.jsonl.xz"), "wb").write(pack(R + [S0]))
         open(os.path.join(d, "gaps.jsonl.xz"), "wb").write(pack([["a", "Li2S", 3.4, False, 0.0, True, {"symbol": "Fm-3m", "number": 225}, False]]))
-        open(os.path.join(d, "manifest.json"), "w", encoding="utf-8").write(json.dumps({"database_version": "v", "cells": [["Li", "S"]], "n_chemsys": 3}))
+        open(os.path.join(d, "manifest.json"), "w", encoding="utf-8").write(json.dumps({"database_version": "2026-09-28", "cells": [["Li", "S"]], "n_chemsys": 3}))
         open(os.path.join(d, "SHA256SUMS"), "w", encoding="utf-8").write(sums(d))
         S = Snapshot(d)
         ck(len(S.phases()) == 3 and S.covered({"Li"}) and not S.covered({"Li", "O"}) and check(d) == 0, "읽기 · 받은 화학계인지 안다")
@@ -326,7 +330,7 @@ def selftest():
             E = S.entries(["Li", "S"])
             ck(len(E) == 3 and abs(E[1].energy_per_atom + 4.1) < 1e-12 and E[1].structure.volume == 46.8 and raises(lambda: S.entries(["Li", "O"])), "엔트리로 바꿔도 에너지 · 부피가 같다 · 안 받은 화학계는 멈춘다")
             code = ("from mp_api.client import MPRester as M\nwith M('k') as m:\n e=m.get_entries_in_chemsys(['Li','S'],additional_criteria={'thermo_types':['GGA_GGA+U']}); g=m.materials.summary.search(formula='Li2S',fields=['band_gap'])\n"
-                    " assert len(e)==3 and g[0].band_gap==3.4 and m.get_database_version()=='v'\n"
+                    " assert len(e)==3 and g[0].band_gap==3.4 and m.get_database_version()=='2026.09.28'\n"
                     " for bad in (lambda: m.get_entries_in_chemsys(['Li','S']), lambda: m.materials.summary.search(formula='Li2O')):\n"
                     "  try: bad()\n  except ValueError: continue\n  raise SystemExit(9)\n")
             ck(offline(d, [sys.executable, "-B", "-c", code]) == 0, "옛 도구는 mp_api 를 부르는 그대로 이 자료를 받는다 (다른 종류 · 안 받은 화학계는 거부)")
@@ -334,11 +338,12 @@ def selftest():
             print("  · pymatgen 이 없는 파이썬이라 엔트리 부분은 건너뛴다")
         open(os.path.join(d, "gaps.jsonl.xz"), "ab").write(b"x")
         ck(raises(lambda: Snapshot(d)) and check(d) == 1, "한 글자라도 바뀌면 안 읽는다")
-        two = os.path.join(t, "two"); os.makedirs(two)
-        for n in THERMO:
-            open(os.path.join(two, f"thermo_{n}.jsonl.xz"), "wb").write(pack(R + R))
-        open(os.path.join(two, "manifest.json"), "w").write(json.dumps({"database_version": "v", "cells": [["Li", "S"]], "n_chemsys": 3})); open(os.path.join(two, "SHA256SUMS"), "w").write(sums(two))
-        ck(check(two) == 1, "같은 물질이 겹치거나 원소 상태가 빠지면 불통과")
+        for name, rows, why in (("겹침", R + [S0, S0], "같은 물질이 겹치면 불통과"), ("빠짐", R, "원소 상태가 빠지면 불통과")):
+            q = os.path.join(t, name); os.makedirs(q)
+            for n in THERMO:
+                open(os.path.join(q, f"thermo_{n}.jsonl.xz"), "wb").write(pack(rows))
+            open(os.path.join(q, "manifest.json"), "w").write(json.dumps({"database_version": "v", "cells": [["Li", "S"]], "n_chemsys": 3})); open(os.path.join(q, "SHA256SUMS"), "w").write(sums(q))
+            ck(check(q) == 1, why)
     print(f"mp_snapshot 셀프테스트: {'✅ PASS' if not bad else '⛔ ' + str(len(bad)) + ' 건 실패'}")
     return 1 if bad else 0
 
