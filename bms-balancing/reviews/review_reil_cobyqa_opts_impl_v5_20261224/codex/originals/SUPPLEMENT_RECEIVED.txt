@@ -1,0 +1,17 @@
+[접근 보충 — REIL-COBYQA-OPTS-IMPL-v5 · 대상 커밋이 없는 검토 기기용 · 검토 본문은 그대로]
+
+- 오프라인 자료: `REIL-COBYQA-OPTS-IMPL-v5_offline_1670043.zip` (6,800,093 B · SHA-256 `eed7435177990a1eb6d60ff5623519816c8577473b6a4c5d44ac4fafd7147f4a`).
+  대상 커밋 `16700431a0f5df76b97e0cdc84eb2d20a2e8dd48` 의 검토용 파일 226 개 (바이트 그대로) · git 원 객체 (대상 커밋 · 경로의 트리 30) · `MANIFEST.json` · `TREES.txt` · `README_OFFLINE.md`.
+- 들어 있는 것: 구현 요청서 v5 · v4 · v3 · v2 · v1 · 옵션 요청서 v2 · 원장 · 재구축 결과 보고서와 그 정정 기록 · 환경 결속 정정 기록 · C4-A 구현 요청서 v4 · C4-A 실행 요청서 v2 · 부속 A · 판정기 · 외곽 · 끝 기록기의 v3 초안과 E1 의 v2 초안 ·
+  바꿀 스크립트 일곱 · 바꾸지 않는 스크립트 열 (감시 · C4-E 실행기 · E1 launcher · 환경 게이트 · 대조기 · 봉인 실행기 · 재구축 실행기 · 비교기 · C6 변이 증명 도구 · 상자 값이 있는 `reil_p0.py`) · `env_profile.py` · 시험 15 파일과 `conftest.py` · 호출 계수기 · 2026-12-08 의 허용표 · 수집 목록 · 구현 때의 실행 기록 둘과 GREEN 의 호출 기록 ·
+  **2026-12-08 C4-A 실행 기록 19 파일** (`evidence/reil_c4a_20261208/` 의 판정 기록 · `07_phase_a.stdout.log` · `07_phase_a.stderr.log` · `07_phase_a.meta.json` · `07_phase_a.precheck.json` · `07_phase_a.porcelain_end.txt` · 바깥 감시 스크립트 `00_outer.py` 와 `run/` 의 열둘 전부 — 요청서 §3-3 · §3-4 의 계산이 읽는 것과 판정기 항목의 재료) ·
+  v2 회신을 다시 확인할 때의 규칙 모형과 그 출력 (`evidence/reil_opts2_impl_v2_review_check_20261223/` 의 둘 — 지난 묶음에도 있던 것) ·
+  폴더 13 개 (이번과 v1 – v4 의 계산 근거 · v3 과 v4 의 회신을 다시 확인한 계산 · 재결속 직전의 게이트 기록 · 옛 C6 봉인 넷 · Phase A 배열).
+- 빠진 것: 실자료 (`LFP_Data.xlsx`) · `util_LFP.py` 와 모든 사본 · `bms-balancing/reviews/` 전부 (앞 회차 회신 포함) · C4-A 실행의 나머지 외곽 기록 · 재구축한 환경 자체 (저장소 밖) · COBYQA 와 SciPy 의 원문 (저장소에 없음) · 그 밖의 저장소 파일 · 이력.
+  다른 파일이 필요하면 멈추지 말고 그 이름을 적어 '확인 못 함' 으로 남겨 주세요.
+- COBYQA 원문은 검토 기기에 이미 설치된 SciPy 가 있으면 그 `cobyqa` 폴더를 텍스트로 읽어 확인합니다 (본문의 규칙 그대로 — import 0). 앞 회차에서도 같은 방법으로 확인했습니다.
+- 요청서의 줄 번호는 커밋 `272b4f7e` 의 바이트가 기준입니다. 이 자료의 스크립트와 시험은 그 커밋과 같은 바이트입니다.
+- 먼저 `README_OFFLINE.md` 의 확인 1–4 로 "대상 커밋 ↔ 파일 바이트" 의 연결을 확인해 주세요 (git `hash-object` 만 · 네트워크 0 · 기존 저장소에 쓰기 0). 확인되면 함께 받은 본문 (14,222 B ·
+  SHA-256 `c4eeb66aec5f0fb1fd71caafa0aaa9efbca7170392dc58c771a7bf4d5d747345`) 그대로 검토하고, 본문의 "대상 커밋이 로컬에 없으면 멈추고" 는 이 확인으로 갈음합니다. 확인이 안 되면 멈추고 어디서 어긋났는지 알려 주세요.
+- `files/` 의 스크립트 · 시험 · 확인 도구는 실행 · import 하지 않습니다 (본문의 금지 그대로). 자기가 쓴 읽기 전용 해시 · 비교 · 산술 계산은 됩니다.
+- 회신 ZIP 이름은 `CODEX_REIL-COBYQA-OPTS-IMPL-v5_review.zip` 으로 해 주세요. 안에 `PROMPT_RECEIVED.txt` (본문) 와 `SUPPLEMENT_RECEIVED.txt` (이 보충의 바이트 그대로) 를 함께 넣어 주세요.

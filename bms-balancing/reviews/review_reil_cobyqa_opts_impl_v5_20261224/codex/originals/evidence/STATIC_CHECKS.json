@@ -1,0 +1,1388 @@
+{
+  "target": "16700431a0f5df76b97e0cdc84eb2d20a2e8dd48",
+  "method": "Offline hash, byte, text and arithmetic checks only. No import or execution of project tools or tests. Output counts below describe supplied logs.",
+  "sha256": {
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v5_20261224.md": "e4dac2af9c7d8cc7b24ab462d0e3968060f20adb7a1fb382d0496cf3b02ba917",
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md": "4815f21e17f08d69ecf95db267bc6f35599c05b4329e61088186d4f4061345b9",
+    "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8",
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": "c15a59e75ebab051d1cf6f148b00b738798ee490a8d088098313bad35f6aefd5",
+    "evidence/reil_opts2_impl_request_v5_20261224/REQUEST_v4_to_v5.diff": "b38d5fff159934110d006b05e0a074b44433a6709be1eb28218677584ed6553b",
+    "scripts/reil_c4_monitor.py": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b",
+    "tests/c4a_callcount.py": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a",
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+  },
+  "pins_2_size_sha256_and_expected": {
+    "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py": [
+      340549,
+      "0170e02d890fe8c63eb0a52821e00edd0923892c09deaf4a72783961df0d126a",
+      "0170e02d890fe8c63eb0a52821e00edd0923892c09deaf4a72783961df0d126a"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/loop_v5.py": [
+      73575,
+      "4a43a670365690f91142351eb4521d6417907732cd775306368a81a6e325e44a",
+      "4a43a670365690f91142351eb4521d6417907732cd775306368a81a6e325e44a"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/field_table_v5.py": [
+      30206,
+      "117c685931a95e936eecbd384cac883c3ee268702c61a0297e53fc1b52ad6bcb",
+      "117c685931a95e936eecbd384cac883c3ee268702c61a0297e53fc1b52ad6bcb"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/FIELD_TABLE_v5.json": [
+      398367,
+      "3d5134e459d29c67a60e3fef7248ab5250bc8ffad1c1818142203668d6fb04ec",
+      "3d5134e459d29c67a60e3fef7248ab5250bc8ffad1c1818142203668d6fb04ec"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/copies_v5.py": [
+      16489,
+      "8eaf50f0c73417c132cf66052406b015122d74d64fc043af067a8cef0f487c86",
+      "8eaf50f0c73417c132cf66052406b015122d74d64fc043af067a8cef0f487c86"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/COPIES_v5.json": [
+      457066,
+      "8ad5d9bc81fde4cc1565db3881a6bea2ffb2baec4e2072ccd3241ff6c909a621",
+      "8ad5d9bc81fde4cc1565db3881a6bea2ffb2baec4e2072ccd3241ff6c909a621"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/facts_v5.py": [
+      84647,
+      "026ffdf237ff2c58ccd5b30ef58fc83661d76708bf654f07badec91dd9ab78c0",
+      "026ffdf237ff2c58ccd5b30ef58fc83661d76708bf654f07badec91dd9ab78c0"
+    ],
+    "evidence/reil_opts2_impl_request_v5_20261224/FACTS_v5.json": [
+      266754,
+      "36e87854717992a54643ac1e2fb3f050a65112963c8adb57e9ddad438daed97c",
+      "36e87854717992a54643ac1e2fb3f050a65112963c8adb57e9ddad438daed97c"
+    ],
+    "scripts/reil_c6_profile.py": [
+      15915,
+      "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+      "408afc4b"
+    ],
+    "scripts/reil_c5_pilot.py": [
+      47164,
+      "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6",
+      "73bee8dc"
+    ],
+    "scripts/reil_c4_e3a.py": [
+      32311,
+      "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3",
+      "33b85537"
+    ],
+    "scripts/reil_c4_h.py": [
+      72864,
+      "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a",
+      "7c614cd1"
+    ],
+    "scripts/reil_c4_hb.py": [
+      85307,
+      "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d",
+      "8b847723"
+    ],
+    "scripts/reil_c4a_run.py": [
+      137867,
+      "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d",
+      "90319a15"
+    ],
+    "scripts/reil_c4a_launch.py": [
+      74614,
+      "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d",
+      "69f996ae"
+    ],
+    "tests/test_c4a_callcount.py": [
+      55035,
+      "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433",
+      "22dc3fd9"
+    ],
+    "tests/test_reil_c4a.py": [
+      99114,
+      "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d",
+      "1612e0bd"
+    ],
+    "tests/test_reil_c4_0b2.py": [
+      55375,
+      "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984",
+      "5bee843f"
+    ],
+    "tests/test_reil_c5_pilot.py": [
+      24574,
+      "2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac",
+      "2375c41d"
+    ],
+    "tests/test_reil_c6_profile.py": [
+      8776,
+      "628dc45581c5f3ca9c970ff4d26969fa73189fa78a8d0eb018987a6bd5549be1",
+      "628dc455"
+    ]
+  },
+  "diff_reconstructs_v5": true,
+  "removed": 302,
+  "added": 722,
+  "ledger225_to_section11_rows": 17,
+  "AD_rows_unchanged": true,
+  "scipy_LF": {
+    "local_distribution": "1.18.1",
+    "expected": {
+      "main.py": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "problem.py": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "framework.py": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "settings.py": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "models.py": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "utils/math.py": "6de4fe4e",
+      "optimize/_cobyqa_py.py": "ff37a382",
+      "optimize/_minimize.py": "5afd3ecb"
+    },
+    "observed_bytes_SHA256_prefix_matches": {
+      "main.py": [
+        57527,
+        "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+        true
+      ],
+      "problem.py": [
+        40203,
+        "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+        true
+      ],
+      "framework.py": [
+        38900,
+        "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+        true
+      ],
+      "settings.py": [
+        3826,
+        "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+        true
+      ],
+      "models.py": [
+        50694,
+        "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+        true
+      ],
+      "utils/math.py": [
+        1611,
+        "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+        true
+      ],
+      "optimize/_cobyqa_py.py": [
+        2931,
+        "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+        false
+      ],
+      "optimize/_minimize.py": [
+        53050,
+        "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+        false
+      ]
+    },
+    "limitation": "Source text only for matching full hashes. Two optimize files mismatch, utils/math compared by prefix only. No proof of installed 1.17.1."
+  },
+  "model_counts": {
+    "normal": 77,
+    "valid": 58,
+    "invalid": [
+      "waves_zero",
+      "invalid_disk_stop",
+      "invalid_output_over_the_limit_in_a_wave",
+      "invalid_rule_error",
+      "invalid_bad_wall_time",
+      "invalid_two_bad_wall_times",
+      "invalid_format_error",
+      "invalid_process_left_behind",
+      "invalid_queue_left_unread",
+      "invalid_child_killed_at_the_limit",
+      "invalid_output_over_the_limit_after_a_wave",
+      "invalid_disk_check_failed_after_a_wave",
+      "invalid_input_changed_at_the_end",
+      "invalid_arrays_changed_at_the_end",
+      "invalid_inputs_not_read_again_at_the_end",
+      "invalid_returned_too_late",
+      "invalid_too_large_after_the_end_record",
+      "invalid_too_late_after_the_end_record",
+      "invalid_too_large_and_too_late_after_the_end_record"
+    ],
+    "full": 5,
+    "random_summary": "A. 무작위 정상 실행 600 — 두 항목 모두 참 600 · 잘못 거부 0",
+    "broken_summary": "  읽지 못하거나 꼴이 다른 파일 15 × 5 = 75 — 그 파일을 읽는 항목만 거짓이고 (없으면 1 unreadable) 예외로 끝나지 않는다 (옵션 항목이 읽지 않는 것 ROWS_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RESOURCES · OPERATION · RUN_A)",
+    "rejection_count": 360,
+    "rejections_by_target": {
+      "S": 319,
+      "OS": 9,
+      "O": 32
+    },
+    "matching_request_log_and_cases": true,
+    "by_case": {
+      "box_file": [
+        "S1 box_file"
+      ],
+      "npy_file": [
+        "S1 npy_files"
+      ],
+      "arrays_manifest": [
+        "S1 arrays_manifest"
+      ],
+      "unit_hidden_wrong_reason": [
+        "S2 not_run_reason"
+      ],
+      "unit_hidden_data_gate": [
+        "S2 not_run_reason"
+      ],
+      "rho_hidden": [
+        "S2 rho_not_run_without_cause"
+      ],
+      "rho_hidden_before_the_stop": [
+        "S2 rho_not_run_without_cause"
+      ],
+      "supervisor_x0": [
+        "S4 line_plan"
+      ],
+      "pair_swap": [
+        "S5 row_identity"
+      ],
+      "unit_swap": [
+        "S5 task_order"
+      ],
+      "row_order_in_unit": [
+        "S5 task_order"
+      ],
+      "duplicate_row": [
+        "S5 task_order"
+      ],
+      "missing_row": [
+        "S5 task_order"
+      ],
+      "rows_a_only": [
+        "S5 rows_copy"
+      ],
+      "x_base_and_x_first_changed": [
+        "S6 start_value"
+      ],
+      "x_first_only": [
+        "S6 first_call"
+      ],
+      "moved_flag_only": [
+        "S6 start_value"
+      ],
+      "no_call_with_value": [
+        "S6 no_call_value"
+      ],
+      "no_call_without_note": [
+        "S6 no_call_note"
+      ],
+      "evaluated_without_value": [
+        "S6 first_call"
+      ],
+      "partial_x_base_and_x_first_changed": [
+        "S7 partial_start_value"
+      ],
+      "partial_missing_in_row": [
+        "S7 pair"
+      ],
+      "partial_missing_in_line": [
+        "S7 pair"
+      ],
+      "partial_no_call_with_value": [
+        "S7 partial_no_call_value"
+      ],
+      "unit_never_observed": [
+        "S8 handoff_unobserved"
+      ],
+      "seal_manifest": [
+        "O1 seal_manifest",
+        "S1 seal_manifest"
+      ],
+      "options_file": [
+        "O1 options_file"
+      ],
+      "planned_value": [
+        "O2 planned"
+      ],
+      "documented_false": [
+        "O2 documented"
+      ],
+      "accepted_false": [
+        "O2 accepted"
+      ],
+      "implementation_names": [
+        "O2 implementation"
+      ],
+      "header_options": [
+        "O3 meta"
+      ],
+      "store_options": [
+        "O3 meta"
+      ],
+      "end_options": [
+        "O3 meta"
+      ],
+      "one_value_everywhere": [
+        "O3 meta"
+      ],
+      "header_generation": [
+        "O4 identity"
+      ],
+      "store_schema_v1": [
+        "O5 schema"
+      ],
+      "end_schema_v1": [
+        "O5 schema"
+      ],
+      "one_row": [
+        "O6 row_options"
+      ],
+      "one_partial": [
+        "O6 partial_options"
+      ],
+      "no_call_but_converged": [
+        "S6 no_call_termination"
+      ],
+      "data_unit_hidden_alone": [
+        "S2 not_run_reason"
+      ],
+      "rho_run_on_a_zero_denominator": [
+        "S2 rho_run_without_precondition"
+      ],
+      "denominator_changed": [
+        "S2 rho_denominators"
+      ],
+      "call_flag_only": [
+        "S4 uncalled_line"
+      ],
+      "partial_task_id_changed": [
+        "S7 partial_identity"
+      ],
+      "partial_count_erased": [
+        "S7 partial_eval_bound"
+      ],
+      "rule_maxfev": [
+        "O3 maxfev",
+        "S13 loop_relation"
+      ],
+      "record_file_changed_later": [
+        "O1 record_files",
+        "S1 record_files"
+      ],
+      "waves_zero_without_the_deadline": [
+        "S2 waves_zero"
+      ],
+      "waves_zero_with_leftovers": [
+        "S2 waves_zero"
+      ],
+      "deadline_flag_with_waves": [
+        "S2 waves_zero"
+      ],
+      "stop_only_in_the_last_line": [
+        "S2 stop"
+      ],
+      "stop_in_an_earlier_line": [
+        "S2 stop"
+      ],
+      "stop_without_a_cause": [
+        "S2 stop"
+      ],
+      "stop_seen_by_the_monitor_only": [
+        "S2 stop"
+      ],
+      "unknown_name_among_the_not_run": [
+        "S2 not_run_reason"
+      ],
+      "rho_hidden_as_a_gate": [
+        "S2 not_run_reason"
+      ],
+      "denominator_for_a_rho_that_did_not_run": [
+        "S2 rho_denominators"
+      ],
+      "rho_value_does_not_follow_the_denominators": [
+        "S2 rho_value"
+      ],
+      "next_task_id_is_short": [
+        "S3 next_task_id"
+      ],
+      "one_line_missing": [
+        "S4 line_count"
+      ],
+      "call_flag_and_count": [
+        "O3 rule_wave",
+        "S4 uncalled_line"
+      ],
+      "uncalled_wave_marked_as_called": [
+        "O3 rule_wave",
+        "S4 called_line"
+      ],
+      "uncalled_line_with_a_structural_list": [
+        "S4 uncalled_line"
+      ],
+      "finished_rows_in_an_uncalled_wave": [
+        "S4 uncalled_line"
+      ],
+      "unfinished_rows_without_a_stop": [
+        "S4 missing_stop"
+      ],
+      "finished_unit_marked_incomplete": [
+        "S4 unit_verdict"
+      ],
+      "call_count_only": [
+        "O3 maxfev",
+        "S4 call_counts"
+      ],
+      "rows_of_a_unit_that_did_not_run": [
+        "S5 unit_set"
+      ],
+      "true_in_x_base": [
+        "S6 start_type"
+      ],
+      "true_in_x_first": [
+        "S6 first_call"
+      ],
+      "partial_x0_changed": [
+        "S7 partial_identity"
+      ],
+      "partial_copies_differ_in_type": [
+        "S7 pair"
+      ],
+      "entry_twice": [
+        "S7 pair"
+      ],
+      "entry_number_is_true": [
+        "S7 entry_task"
+      ],
+      "entry_for_a_task_of_an_earlier_wave": [
+        "S7 entry_task"
+      ],
+      "partial_on_a_finished_row": [
+        "S6 row_result"
+      ],
+      "entry_moved_to_an_earlier_line": [
+        "S4 missing_stop"
+      ],
+      "entry_without_partial": [
+        "S7 entry_partial"
+      ],
+      "returned_partial_without_a_number": [
+        "S7 entry_task"
+      ],
+      "returned_partial_erased_everywhere": [
+        "S7 structural_missing"
+      ],
+      "finished_unit_dropped_from_the_handoff": [
+        "S8 handoff_list"
+      ],
+      "unfinished_unit_in_the_handoff": [
+        "S8 handoff_list"
+      ],
+      "nothing_checked": [
+        "S8 nothing_checked"
+      ],
+      "first_wave_not_started": [
+        "S8 nothing_checked"
+      ],
+      "all_documented_false": [
+        "O2 all_documented"
+      ],
+      "options_error_without_a_field": [
+        "O3 options_error"
+      ],
+      "identity_with_problems": [
+        "O4 identity"
+      ],
+      "returned_partial_made_an_unnumbered_event": [
+        "S7 entry_task"
+      ],
+      "returned_partial_made_a_worker_event": [
+        "S7 structural_reason"
+      ],
+      "first_of_two_events_erased": [
+        "S7 structural_reason"
+      ],
+      "reason_replaced_except_in_the_rows": [
+        "S4 row_reason"
+      ],
+      "over_900_s_called_within": [
+        "S4 unit_verdict"
+      ],
+      "over_900_s_called_within_and_the_check_erased": [
+        "S4 unit_verdict"
+      ],
+      "over_900_s_without_its_post_check": [
+        "S4 post_checks"
+      ],
+      "rules_of_two_waves_swapped": [
+        "O3 rule_wave",
+        "S9 rule_copy"
+      ],
+      "rule_of_one_wave_written_twice": [
+        "O3 rule_wave"
+      ],
+      "nan_component_in_a_valid_rho_row": [
+        "S2 valid_value"
+      ],
+      "nan_value_in_a_denominator_unit": [
+        "S2 valid_value"
+      ],
+      "partial_count_is_text": [
+        "S7 partial_type"
+      ],
+      "called_with_59_s_left": [
+        "S4 line_time"
+      ],
+      "bad_wall_time_in_a_row": [
+        "S4 unit_verdict"
+      ],
+      "bad_wall_time_without_its_post_check": [
+        "S4 post_checks"
+      ],
+      "unknown_row_state": [
+        "S5 row_state"
+      ],
+      "started_row_without_a_start_time": [
+        "S5 row_form"
+      ],
+      "solver_error_with_a_result": [
+        "S6 row_result"
+      ],
+      "witness_against_the_residuals": [
+        "S6 row_witness"
+      ],
+      "class_against_the_residuals": [
+        "S6 row_witness"
+      ],
+      "reason_replaced_everywhere": [
+        "S9 stop_text"
+      ],
+      "sample_over_the_limit_erased": [
+        "S9 stop_text"
+      ],
+      "remaining_time_reworded_everywhere": [
+        "S9 stop_text"
+      ],
+      "post_check_count_reworded_everywhere": [
+        "S9 stop_text"
+      ],
+      "process_left_behind_erased": [
+        "S9 post_items"
+      ],
+      "sample_summary_changed_in_both": [
+        "S9 resources_copy"
+      ],
+      "cost_projection_changed_in_both": [
+        "S9 rule_record"
+      ],
+      "unit_closed_before_its_last_row": [
+        "S9 rule_record"
+      ],
+      "gate_reason_reworded_everywhere": [
+        "S10 not_run_text"
+      ],
+      "rho_reason_reworded_everywhere": [
+        "S10 not_run_text"
+      ],
+      "event_erased_and_renumbered": [
+        "S10 store_copy"
+      ],
+      "start_count_changed_in_both": [
+        "S11 integrity_copy"
+      ],
+      "run_count_changed_in_both": [
+        "S11 counts_copy"
+      ],
+      "late_return_called_valid": [
+        "S12 valid_pieces"
+      ],
+      "changed_input_not_listed": [
+        "S12 identity_copy"
+      ],
+      "arrays_changed_at_the_end_not_told": [
+        "S12 arrays_copy"
+      ],
+      "seal_changed_at_the_end": [
+        "O3 meta"
+      ],
+      "seal_changed_at_the_end_not_told": [
+        "O3 meta",
+        "S12 identity_copy"
+      ],
+      "seal_changed_at_the_end_but_the_options_as_before": [
+        "O4 seal_copy"
+      ],
+      "options_not_read_again_at_the_end": [
+        "O3 meta"
+      ],
+      "deadline_moved_in_all_three": [
+        "S12 deadline_copy"
+      ],
+      "recording_began_late_without_a_wave": [
+        "S12 deadline_copy"
+      ],
+      "no_wave_although_the_preparation_was_in_time": [
+        "S12 prep_time"
+      ],
+      "returned_point_moved_out_of_the_box": [
+        "S6 row_type"
+      ],
+      "uncalled_line_with_samples": [
+        "S4 uncalled_line"
+      ],
+      "called_line_without_its_exit_codes": [
+        "S4 called_line"
+      ],
+      "wave_returned_before_it_began": [
+        "S4 line_time"
+      ],
+      "wave_returned_before_the_watch_stopped": [
+        "S9 stop_text"
+      ],
+      "time_limit_changed_in_one_approval_copy": [
+        "S12 approval_copy"
+      ],
+      "gate_voltage_changed": [
+        "S12 header_copy"
+      ],
+      "input_already_different_at_the_start": [
+        "S12 identity_copy"
+      ],
+      "failed_input_check_called_equal": [
+        "S12 identity_copy"
+      ],
+      "output_over_the_limit_called_complete": [
+        "S12 run_a_copy"
+      ],
+      "size_check_failed_but_the_stage_is_complete": [
+        "S12 launcher_copy"
+      ],
+      "precheck_failed_but_the_run_was_handed_over": [
+        "S12 launcher_copy"
+      ],
+      "started_row_in_a_wave_that_was_not_called": [
+        "S4 uncalled_line"
+      ],
+      "evaluation_count_is_not_an_integer": [
+        "S6 eval_count"
+      ],
+      "span_of_the_long_unit_changed_in_both": [
+        "S9 post_items"
+      ],
+      "integrity_called_bad_in_all_three": [
+        "S11 integrity_copy"
+      ],
+      "missing_columns_listed_for_a_good_row": [
+        "S11 integrity_copy"
+      ],
+      "rule_event_after_a_partial": [
+        "S7 entry_task"
+      ],
+      "second_partial_replaced_by_a_rule_event": [
+        "S7 entry_task"
+      ],
+      "undetermined_only_in_the_rule_record": [
+        "S9 rule_copy"
+      ],
+      "undetermined_everywhere_but_the_rule_record": [
+        "S4 post_checks"
+      ],
+      "undetermined_with_its_post_check_but_not_in_the_basis": [
+        "S9 rule_copy"
+      ],
+      "format_error_in_a_tick_without_a_finished_row": [
+        "S13 loop_relation"
+      ],
+      "nine_samples_before_the_projection": [
+        "S13 loop_relation"
+      ],
+      "time_of_the_last_tick_moved": [
+        "S9 rule_record"
+      ],
+      "request_sha256_in_the_two_nested_copies": [
+        "S14 argv_copy"
+      ],
+      "second_seal_argument_in_the_launcher_record": [
+        "O4 argv_form"
+      ],
+      "second_seal_argument_in_both": [
+        "O4 argv_form"
+      ],
+      "second_seal_argument_with_an_equals_sign": [
+        "O4 argv_form"
+      ],
+      "request_sha256_argument_in_both": [
+        "S14 argv_copy"
+      ],
+      "request_sha256_argument_in_the_launcher_record": [
+        "O4 argv_form"
+      ],
+      "sources_sha256_in_the_header": [
+        "S14 argv_copy"
+      ],
+      "worker_four": [
+        "S13 loop_relation"
+      ],
+      "deadline_seen_before_a_finished_task": [
+        "S13 loop_relation"
+      ],
+      "run_called_valid_after_it_grew_too_large": [
+        "S12 run_a_copy"
+      ],
+      "memory_sample_began_before_the_rule_of_the_round_before": [
+        "S13 loop_relation"
+      ],
+      "disk_sample_lost": [
+        "S13 loop_relation"
+      ],
+      "tick_lost": [
+        "S13 loop_relation"
+      ],
+      "sample_after_the_deadline": [
+        "S13 loop_relation"
+      ],
+      "one_more_round_after_the_cost_stop": [
+        "S13 loop_relation"
+      ],
+      "tick_with_fewer_finished_tasks": [
+        "S13 loop_relation"
+      ],
+      "tick_ahead_of_the_rows": [
+        "S13 loop_relation"
+      ],
+      "unit_closed_one_tick_too_late": [
+        "S13 loop_relation"
+      ],
+      "task_before_the_worker_began": [
+        "S13 loop_relation"
+      ],
+      "two_tasks_of_one_worker_overlap": [
+        "S13 loop_relation"
+      ],
+      "worker_ended_before_its_last_task": [
+        "S13 loop_relation"
+      ],
+      "deadline_seen_before_somebody_elses_task": [
+        "S13 loop_relation"
+      ],
+      "five_worker_events": [
+        "S13 loop_relation"
+      ],
+      "exit_code_missing_without_a_process_left": [
+        "S13 loop_relation"
+      ],
+      "more_evaluations_than_maxfev": [
+        "S13 loop_relation"
+      ],
+      "worker_ended_after_the_last_tick": [
+        "S13 loop_relation"
+      ],
+      "worker_began_in_a_wave_that_never_began": [
+        "S13 loop_relation"
+      ],
+      "deadline_told_as_seen_by_the_workers": [
+        "S13 loop_relation"
+      ],
+      "exit_code_differs_from_the_reason": [
+        "S9 stop_text"
+      ],
+      "length_of_the_memory_gap_reworded_everywhere": [
+        "S9 stop_text"
+      ],
+      "memory_gap_shorter_than_the_samples_say": [
+        "S9 stop_text"
+      ],
+      "memory_gap_told_as_the_deadline": [
+        "S9 stop_text"
+      ],
+      "one_more_round_after_the_sample_over_the_limit": [
+        "S9 stop_text"
+      ],
+      "disk_sample_of_the_memory_gap_lost": [
+        "S13 loop_relation"
+      ],
+      "tick_before_the_memory_gap_lost": [
+        "S13 loop_relation"
+      ],
+      "recording_finished_before_it_began": [
+        "S12 deadline_copy"
+      ],
+      "preparation_longer_than_the_time_it_had": [
+        "S12 deadline_copy"
+      ],
+      "no_call_note_reworded": [
+        "S6 no_call_note"
+      ],
+      "more_nonfinite_values_than_evaluations": [
+        "S6 row_type"
+      ],
+      "structural_error_in_a_finished_row": [
+        "S6 row_type"
+      ],
+      "warning_count_without_its_text": [
+        "S6 row_type"
+      ],
+      "partial_with_half_of_its_counts": [
+        "S7 partial_type"
+      ],
+      "partial_began_after_it_was_sent": [
+        "S7 partial_type"
+      ],
+      "counts_of_another_stage": [
+        "S11 counts_copy"
+      ],
+      "process_left_in_the_group": [
+        "S12 launcher_copy"
+      ],
+      "empty_group_with_a_living_process": [
+        "S12 launcher_copy"
+      ],
+      "killed_although_it_ended_in_time": [
+        "S12 launcher_copy"
+      ],
+      "another_environment_profile": [
+        "S14 file_copy"
+      ],
+      "another_ledger": [
+        "S14 argv_copy"
+      ],
+      "another_implementation_basis": [
+        "S14 argv_copy"
+      ],
+      "raw_data_not_equal_to_p0": [
+        "S12 header_copy"
+      ],
+      "module_loaded_by_another_loader": [
+        "S14 file_copy"
+      ],
+      "four_threads_in_both": [
+        "S14 argv_copy"
+      ],
+      "commit_moved_during_the_run": [
+        "S14 argv_copy"
+      ],
+      "approval_scope_in_the_two_nested_copies": [
+        "S12 approval_copy"
+      ],
+      "approval_called_rejected_in_both": [
+        "S12 approval_copy"
+      ],
+      "expected_hash_of_the_changed_input": [
+        "S12 identity_copy"
+      ],
+      "first_sample_over_the_limit_moved_in_both": [
+        "S9 post_items"
+      ],
+      "judgment_of_the_bad_row_reworded_in_all_three": [
+        "S9 post_items"
+      ],
+      "detail_of_the_broken_row_changed_in_both": [
+        "S11 integrity_copy"
+      ],
+      "kind_of_the_stop_error_in_every_copy": [
+        "S7 entry_form"
+      ],
+      "worker_event_with_a_traceback": [
+        "S7 entry_form"
+      ],
+      "text_of_the_rule_in_every_copy": [
+        "S9 rule_record"
+      ],
+      "name_of_a_tick_field_in_every_copy": [
+        "S9 rule_record"
+      ],
+      "path_of_a_module_in_every_copy": [
+        "S14 file_copy"
+      ],
+      "path_of_an_input_in_every_copy": [
+        "S14 file_copy"
+      ],
+      "path_of_the_environment_profile_in_every_copy": [
+        "S14 file_copy"
+      ],
+      "sha256_of_an_input_in_every_copy": [
+        "S12 identity_copy"
+      ],
+      "sha256_of_a_data_file_in_every_copy": [
+        "S12 identity_copy"
+      ],
+      "size_of_a_data_file_in_every_copy": [
+        "S12 identity_copy"
+      ],
+      "sha256_of_a_file_outside_the_lists_in_every_copy": [
+        "S14 file_copy"
+      ],
+      "rule_event_with_a_partial": [
+        "S7 entry_task"
+      ],
+      "recording_began_later_in_a_run_without_waves": [
+        "S12 deadline_copy"
+      ],
+      "module_row_not_ok_in_the_precheck": [
+        "S14 file_copy"
+      ],
+      "called_row_told_as_not_called": [
+        "S6 no_call_error"
+      ],
+      "called_partial_told_as_not_called": [
+        "S7 partial_no_call_error"
+      ],
+      "counts_missing_in_a_stop_during_the_optimization": [
+        "S7 partial_type"
+      ],
+      "returned_value_in_a_stop_during_the_optimization": [
+        "S7 partial_type"
+      ],
+      "stop_in_the_reevaluation_without_the_returned_point": [
+        "S7 partial_type"
+      ],
+      "stop_in_the_reevaluation_with_another_count": [
+        "S7 partial_type"
+      ],
+      "another_text_of_the_unclassified_end": [
+        "S7 partial_type"
+      ],
+      "only_the_recomputed_value_is_not_finite": [
+        "S6 row_result"
+      ],
+      "converged_without_a_finite_value": [
+        "S6 row_result"
+      ],
+      "converged_against_the_constraint": [
+        "S6 row_result"
+      ],
+      "value_not_finite_without_such_an_evaluation": [
+        "S6 row_type"
+      ],
+      "launcher_told_nothing_of_the_changed_source": [
+        "S14 file_copy"
+      ],
+      "smallest_cost_told_as_the_median": [
+        "S13 loop_relation"
+      ],
+      "slow_unit_not_told_in_a_cost_stop": [
+        "S13 loop_relation"
+      ],
+      "point_within_the_tolerance_told_as_exact": [
+        "S6 row_witness"
+      ],
+      "error_before_the_option_warning_told_as_structural": [
+        "O6 unknown_option",
+        "S7 partial_type"
+      ],
+      "broken_units_in_the_order_of_their_letters": [
+        "S12 valid_pieces"
+      ],
+      "partial_of_a_task_that_never_began": [
+        "S5 row_form"
+      ],
+      "rows_of_a_slow_unit_made_up": [
+        "S13 loop_relation"
+      ],
+      "last_row_of_a_slow_unit_made_up": [
+        "S13 loop_relation"
+      ],
+      "next_unit_told_as_the_slow_one": [
+        "S13 loop_relation"
+      ],
+      "late_end_moved_inside_900_s": [
+        "S13 loop_relation"
+      ],
+      "running_tasks_told_as_never_begun": [
+        "S13 loop_relation"
+      ],
+      "slow_unit_told_as_a_dead_worker": [
+        "S13 loop_relation"
+      ],
+      "error_told_as_the_deadline": [
+        "S13 loop_relation"
+      ],
+      "error_told_as_the_deadline_without_the_clock_of_the_launcher": [
+        "S12 launcher_copy"
+      ],
+      "structural_error_long_before_the_stop": [
+        "S13 loop_relation"
+      ],
+      "last_word_of_a_worker_dropped": [
+        "S13 loop_relation"
+      ],
+      "running_tasks_told_as_never_begun_in_a_busy_wave": [
+        "S13 loop_relation"
+      ],
+      "slow_row_told_as_ended_early": [
+        "S13 loop_relation"
+      ],
+      "worker_told_as_resting_before_a_slow_task": [
+        "S13 loop_relation"
+      ],
+      "last_finished_task_never_counted": [
+        "S13 loop_relation"
+      ],
+      "error_long_before_the_stop_in_a_busy_wave": [
+        "S13 loop_relation"
+      ],
+      "piled_up_notices_told_as_counted_at_once": [
+        "S13 loop_relation"
+      ],
+      "rows_of_a_slow_unit_spread_over_its_900_s": [
+        "S13 loop_relation"
+      ],
+      "last_wave_hidden_behind_a_dead_worker": [
+        "S13 loop_relation"
+      ],
+      "rows_of_a_slow_unit_squeezed_into_its_last_moments": [
+        "S13 output_size"
+      ],
+      "rows_made_up_before_a_memory_stop": [
+        "S13 output_size"
+      ],
+      "best_rows_told_as_failed_before_the_first_evaluation": [
+        "S13 output_size"
+      ],
+      "output_of_a_wave_smaller_than_before": [
+        "S13 output_size"
+      ],
+      "late_return_told_as_in_time_in_the_table_of_deadlines": [
+        "S12 deadline_copy"
+      ],
+      "late_return_told_as_just_in_time": [
+        "S12 deadline_copy"
+      ],
+      "late_return_after_a_wave_that_was_not_called": [
+        "S12 launcher_copy"
+      ],
+      "data_of_another_digest": [
+        "S12 header_copy"
+      ],
+      "half_cell_of_another_digest": [
+        "S12 header_copy"
+      ],
+      "another_number_of_points": [
+        "S12 header_copy"
+      ],
+      "evaluations_not_told_but_their_warnings": [
+        "S6 no_call_warnings"
+      ],
+      "evaluations_not_told_but_their_warnings_in_a_partial": [
+        "S7 partial_no_call_warnings"
+      ],
+      "option_warning_told_as_an_exception_of_the_worker": [
+        "O6 unknown_option"
+      ],
+      "option_warning_in_a_second_event": [
+        "O6 unknown_option"
+      ],
+      "option_warning_only_in_a_partial": [
+        "O6 unknown_option"
+      ],
+      "value_over_another_denominator": [
+        "S2 rho_value"
+      ],
+      "objective_below_zero": [
+        "S6 row_type"
+      ],
+      "denominator_below_zero": [
+        "S6 row_type"
+      ],
+      "two_evaluations_not_told": [
+        "S7 partial_eval_bound"
+      ],
+      "unknown_option_in_every_row": [
+        "O6 unknown_option"
+      ],
+      "stopped_by_an_option_warning": [
+        "O6 unknown_option"
+      ],
+      "stopped_by_an_option_warning_after_an_error": [
+        "O6 unknown_option"
+      ],
+      "late_return_told_as_in_time": [
+        "S12 launcher_copy"
+      ],
+      "last_wave_told_as_not_started": [
+        "S12 launcher_copy"
+      ],
+      "time_out_of_the_launcher_not_told": [
+        "S12 launcher_copy"
+      ],
+      "time_out_of_the_launcher_made_up": [
+        "S12 launcher_copy"
+      ],
+      "waiting_limit_shortened": [
+        "S12 launcher_copy"
+      ],
+      "memory_stop_made_up": [
+        "S12 launcher_copy"
+      ],
+      "ledger_sha256_of_the_precheck_without_its_form": [
+        "S12 approval_copy"
+      ],
+      "approval_names_another_request_in_both": [
+        "S14 argv_copy"
+      ],
+      "row_never_evaluated_told_as_evaluated": [
+        "S6 row_type"
+      ],
+      "partial_never_evaluated_told_as_evaluated": [
+        "S7 partial_type"
+      ],
+      "option_warning_told_as_an_error_of_the_reevaluation": [
+        "S7 partial_type"
+      ],
+      "option_warning_left_in_the_trace_of_another_error": [
+        "S7 entry_form"
+      ],
+      "error_of_a_row_without_its_trace": [
+        "S6 row_type"
+      ],
+      "spent_budget_told_as_converged": [
+        "S6 row_type"
+      ],
+      "warnings_counted_without_a_text": [
+        "S6 row_type"
+      ],
+      "late_end_moved_inside_900_s_with_its_cpu_left": [
+        "S6 row_type"
+      ],
+      "late_end_moved_a_little_inside_900_s": [
+        "S13 loop_relation"
+      ],
+      "slow_task_told_as_shorter_than_its_notices": [
+        "S13 loop_relation"
+      ],
+      "unread_queue_told_as_read": [
+        "S13 loop_relation"
+      ],
+      "queue_left_unread_although_everyone_ended_by_itself": [
+        "S13 loop_relation"
+      ],
+      "worker_failed_in_a_wave_without_a_stop": [
+        "S13 loop_relation"
+      ],
+      "process_left_behind_told_as_gone": [
+        "S13 loop_relation"
+      ],
+      "process_left_behind_made_up": [
+        "S13 loop_relation"
+      ],
+      "finished_wave_told_as_never_begun": [
+        "S13 output_size"
+      ],
+      "median_of_a_tick_dropped": [
+        "S13 loop_relation"
+      ],
+      "preparation_told_as_shorter": [
+        "S12 deadline_copy"
+      ],
+      "output_at_the_end_smaller_than_after_the_last_wave": [
+        "S13 output_size"
+      ],
+      "output_of_the_launcher_smaller_than_of_the_runner": [
+        "S13 output_size"
+      ],
+      "output_of_the_launcher_larger_than_what_was_written": [
+        "S13 output_size"
+      ],
+      "output_over_the_limit_told_as_under": [
+        "S13 output_size"
+      ],
+      "output_over_the_limit_before_the_end_record_not_told": [
+        "S13 output_size"
+      ],
+      "reevaluation_error_on_a_point_that_has_a_value": [
+        "S6 row_result"
+      ],
+      "returned_after_too_few_evaluations": [
+        "S6 row_type"
+      ],
+      "budget_spent_in_too_few_iterations": [
+        "S6 row_type"
+      ],
+      "converged_before_the_radius_could_shrink": [
+        "S6 row_result"
+      ],
+      "converged_over_the_tolerance_of_the_constraint": [
+        "S6 row_result"
+      ],
+      "returned_point_just_outside_the_box": [
+        "S6 row_type"
+      ],
+      "returned_point_that_is_not_a_number": [
+        "S6 row_type"
+      ],
+      "value_far_from_the_one_of_the_neighbouring_point": [
+        "S6 row_result"
+      ],
+      "unclassified_end_with_a_good_result": [
+        "S7 partial_type"
+      ],
+      "unclassified_end_with_the_status_of_the_budget": [
+        "S7 partial_type"
+      ],
+      "early_failure_in_one_objective_only": [
+        "S7 twin_rows"
+      ],
+      "minimum_made_from_a_row_that_failed_early": [
+        "S7 twin_rows"
+      ],
+      "early_failures_of_two_kinds": [
+        "S7 twin_rows"
+      ],
+      "row_never_called_alone": [
+        "S7 twin_rows"
+      ],
+      "one_point_with_two_values": [
+        "S7 twin_rows"
+      ],
+      "many_starts_with_one_result": [
+        "S7 twin_rows"
+      ],
+      "many_starts_with_one_point_and_other_counts": [
+        "S7 twin_rows"
+      ],
+      "many_starts_with_one_point_on_an_edge": [
+        "S7 twin_rows"
+      ],
+      "failure_in_the_ninth_evaluation_alone": [
+        "S7 twin_rows"
+      ],
+      "early_failure_told_by_a_partial_alone": [
+        "S7 twin_rows"
+      ],
+      "value_left_in_a_partial_that_failed": [
+        "S7 partial_type"
+      ],
+      "early_failure_told_as_an_error_of_the_optimizer": [
+        "S6 row_type"
+      ],
+      "error_of_the_optimizer_told_as_from_util": [
+        "S6 row_type"
+      ],
+      "early_failure_of_the_optimizer_alone": [
+        "S7 twin_rows"
+      ],
+      "stop_in_util_told_as_ours": [
+        "S7 entry_form"
+      ],
+      "early_failure_before_an_evaluation_already_begun": [
+        "S7 twin_rows"
+      ],
+      "error_in_our_code_told_as_of_the_optimizer": [
+        "S6 row_type"
+      ],
+      "stop_in_our_code_told_as_of_the_optimizer": [
+        "S7 entry_form"
+      ],
+      "error_of_the_optimizer_in_a_stop_during_the_reevaluation": [
+        "S7 partial_type"
+      ],
+      "sizes_told_as_smaller_than_the_stderr_file": [
+        "S13 output_size"
+      ],
+      "run_told_as_without_a_wave_with_its_output_left": [
+        "S13 output_size"
+      ],
+      "lengths_of_the_watch_lines_missing": [
+        "S13 unreadable"
+      ],
+      "watch_line_longer_than_told": [
+        "S13 output_size"
+      ],
+      "child_ended_by_a_signal_in_time": [
+        "S12 launcher_copy"
+      ],
+      "no_exit_code_although_the_child_ended": [
+        "S12 launcher_copy"
+      ],
+      "stderr_file_larger_than_told": [
+        "S13 output_size"
+      ],
+      "stderr_file_smaller_than_told": [
+        "S13 output_size"
+      ],
+      "stderr_file_missing": [
+        "S13 unreadable"
+      ],
+      "state_text_longer_than_told": [
+        "S13 output_size"
+      ],
+      "optimizer_printed_its_radius": [
+        "O6 printed_option"
+      ]
+    },
+    "against_v4_rows": 211,
+    "accepted_by_v4": 88,
+    "against_v4_summaries": [
+      "== 두 창의 반례와 그 이웃 · 목록과 관계가 찾은 것 77 — v4 의 규칙이 받아들임 59 · 거부 5 · 넣을 수 없음 13",
+      "== 두 창이 적지 않은 것 · 이 판을 쓰면서 우리가 찾은 것 134 — v4 의 규칙이 받아들임 29 · 거부 4 · 넣을 수 없음 101"
+    ]
+  },
+  "tables": {
+    "FACTS": {
+      "갈리는 사실": 82,
+      "고정한 사실": 113,
+      "사실에 들지 않은 칸": 0,
+      "맞춘 칸": 36
+    },
+    "COPIES": {
+      "자리": 565,
+      "묶음": 262,
+      "우연히 같기 쉬운 값의 묶음": 214
+    },
+    "FIELD_TABLE": {
+      "본다": 1674,
+      "일부만 본다": 72,
+      "보지 않는다": 4,
+      "까닭": 7
+    }
+  },
+  "registered_fact_counts_n_rejected1_total1_rejectedN_totalN": [
+    [
+      82,
+      5282,
+      5282,
+      6196,
+      6196
+    ],
+    [
+      113,
+      1184,
+      1184,
+      3313,
+      3313
+    ]
+  ],
+  "partial_size_exceptions_log": [
+    "라. 한 사실로 적은 자리들 가운데 일부만 바꿔도 받아들이는 조각 — 갈리는 사실 82 에서 0 (판정한 기록 68350) · 고정한 사실 113 에서 0 (판정한 기록 14344) · 일부러 두 사실을 묶은 짝에서는 찾는다",
+    "   산출의 크기를 적은 칸만 (같은 때에 잰 것끼리 묶은 넷의 모든 조합 — 판정한 기록 81) 바꿔도 받아들이는 사실 3 — 위에 세지 않았다. 그 폴더에 실행 전부터 있던 것이 얼마였는지는 기록에 없다"
+  ],
+  "copy_example_0_based_121": {
+    "기록": "complete",
+    "견줌": {
+      "PRECHECK.probe.specs.scripts.finder": "start_match 14 file_copy",
+      "PRECHECK.probe.specs.scripts.reil_c4_e3a.finder": "start_match 14 file_copy",
+      "PRECHECK.probe.specs.scripts.reil_c4_h.finder": "start_match 14 file_copy",
+      "PRECHECK.probe.specs.scripts.reil_c4_hb.finder": "start_match 14 file_copy",
+      "PRECHECK.probe.specs.scripts.reil_c4_monitor.finder": "start_match 14 file_copy",
+      "PRECHECK.probe.specs.scripts.reil_c5_pilot.finder": "start_match 14 file_copy"
+    },
+    "밝힘": {
+      "PRECHECK.probe.meta_path[]": "launcher 가 그때 본 값"
+    },
+    "함께": [
+      [
+        [
+          "PRECHECK.probe.specs.scripts.finder",
+          "PRECHECK.probe.specs.scripts.reil_c4_e3a.finder",
+          "PRECHECK.probe.specs.scripts.reil_c4_h.finder",
+          "PRECHECK.probe.specs.scripts.reil_c4_hb.finder",
+          "PRECHECK.probe.specs.scripts.reil_c4_monitor.finder",
+          "PRECHECK.probe.specs.scripts.reil_c5_pilot.finder"
+        ],
+        "start_match 14 file_copy"
+      ]
+    ]
+  },
+  "observed_meta_path": [
+    "_distutils_hack.DistutilsMetaFinder",
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+  ],
+  "new_tests": {
+    "definitions": 54,
+    "expanded": 219,
+    "K1": 371,
+    "RED": 459,
+    "GREEN": 635
+  }
+}

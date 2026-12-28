@@ -1,0 +1,165 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v5",
+  "reviewer": "AGY",
+  "reasoning_effort": "XHigh",
+  "verdict": "REVISION_REQUIRED",
+  "target_branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "16700431a0f5df76b97e0cdc84eb2d20a2e8dd48",
+  "target_tree": "ddafa877b0084723fd1a218dce089021487861ad",
+  "ah2_blocking_counts": {
+    "alpha": 0,
+    "beta": 3,
+    "gamma": 0,
+    "delta": 0,
+    "total": 3
+  },
+  "prior_a_findings": {
+    "CM-IF1": "closed",
+    "CM-IF2": "closed",
+    "CM-IF3": "closed",
+    "CM-IF4": "closed",
+    "CM-N1": "closed"
+  },
+  "claims": {
+    "L1": "confirmed",
+    "L2": "not_confirmed_refuted_by_beta_counterexamples",
+    "L3": "confirmed_static_source_and_output_only",
+    "L4": "not_confirmed_rel21_rel28_and_no_local_cobyqa",
+    "L5": "confirmed_static_model_output_and_json",
+    "L6": "confirmed_static_model_output_and_json",
+    "L7": "confirmed_static_ast_and_output",
+    "L8": "confirmed_design_only_unimplemented"
+  },
+  "questions": {
+    "Q1": "All 17 rows of Ledger §225 (including rows 3, 6, 9, 15 and all [A]/[C] items) are closed; a new separate bug in stop_text stale branch is tracked as CN-IF2.",
+    "Q2": "No missing fact/location or partial-tamper acceptance (alpha) counterexample found in §4-10 (라) or FACTS_v5.json.",
+    "Q3": "Yes — 3 blocking beta false-rejection defects in new v5 rules (CN-B1 output_size, CN-B2 warnings_a_call/one_rate, CN-B3 launcher_copy D_clean) plus 4 conditions (CN-IF1..CN-IF4); twin_rows (SAME_ENDS=8) is empirically safe on 2026-12-08 (CN-N1).",
+    "Q4": "No alpha-leaking misclassification found in §4-10 unknown list, FIELD_TABLE_v5 7 reasons, or (마) aligned fields.",
+    "Q5": "Core loop and StopRule_A match, but sequential p.join in reil_c4_monitor.py:345-364 can exceed Relation 28 with owned_alive_after==0 (CN-IF3) and Watch t_init is omitted in loop_v5.py:894 / judge_model_v5.py:957 (CN-IF2).",
+    "Q6": "C5 test_05 _started_before_the_stop closes [C] CM-B6; however judge_model_v5.py NORMAL lacks label_error and t_rec0~D_clean boundary shapes (CN-IF4).",
+    "Q7": "No delta bypass found in §7-2 or §7-3; M8 6,600 s cap does not alter §7-3 dev-run 1,800 s / 20-run / 60-min caps or pre-run gate checks.",
+    "Q8": "Yes — new v5 rules from pre-send revisions (§229) introduced CN-B1..CN-B3 and CN-IF1..CN-IF3.",
+    "Q9": "No change from v4 — continue to support AD1, AD2, AD3, and AD5 recommendations and provisos (final decision rests with first author)."
+  },
+  "new_findings": [
+    {
+      "id": "CN-B1",
+      "severity": "blocking",
+      "ah2_category": "beta",
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:1285-1314",
+        "evidence/reil_opts2_impl_request_v5_20261224/loop_v5.py:607-639",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v5_20261224.md:480-484",
+        "scripts/reil_c4_h.py:773-805"
+      ],
+      "summary": "output_size block_range has zero downward byte slack (high = n // least) and counts label_error/invalid:NONFINITE rows as full chunks; on 2026-12-08 counts, -1 B in wave 2 or one 0 B row in wave 1 or +1,025 B total rejects the entire valid run."
+    },
+    {
+      "id": "CN-B2",
+      "severity": "blocking",
+      "ah2_category": "beta",
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:428-429",
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:452-453",
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:693-705",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v5_20261224.md:431"
+      ],
+      "summary": "warnings_a_call/one_rate enforces a single exact integer warning count per eval across ~1M untested r=0.1 calls to unopened util_LFP.py, and has an arithmetic bug where other>=1 lowers hi=(total-other)//whole below 16 even while zeroing lo."
+    },
+    {
+      "id": "CN-B3",
+      "severity": "blocking",
+      "ah2_category": "beta",
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:1268-1269",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v5_20261224.md:477",
+        "scripts/reil_c4a_run.py:1543",
+        "scripts/reil_c4a_launch.py:754-771"
+      ],
+      "summary": "launcher_copy requires t_a0 + wait_s <= D_clean, violating reil_c4a_run.py's D_clean (t_rec0) vs D_rec (final_snapshot = D_clean + 900 s) contract and rejecting valid runs returning within recording+boot+exit time (3.811 s in 2026-12-08) of D_clean."
+    },
+    {
+      "id": "CN-IF1",
+      "severity": "condition",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:511",
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:625-627",
+        "scripts/reil_c4_h.py:773-792"
+      ],
+      "summary": "row_result bans reeval_error even on the 4 ULP-shifted lower-bound coordinates (edge==True) where told_twice already acknowledges the returned point differs by 1-5 ULP from the evaluated point."
+    },
+    {
+      "id": "CN-IF2",
+      "severity": "condition",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:955-959",
+        "evidence/reil_opts2_impl_request_v5_20261224/loop_v5.py:894",
+        "scripts/reil_c4_monitor.py:249-250"
+      ],
+      "summary": "stop_shown stale branch substitutes 0.0 when valid[late[1]] is None instead of Watch t_init (0.037876 s in real 2026-12-08 wave 1 > half=0.005 s)."
+    },
+    {
+      "id": "CN-IF3",
+      "severity": "condition",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/loop_v5.py:785-798",
+        "evidence/reil_opts2_impl_request_v5_20261224/loop_v5.py:836-845",
+        "scripts/reil_c4_monitor.py:345-364"
+      ],
+      "summary": "Relation 28 back_in_time rejects valid waves with owned_alive_after==0 when sequential p.join across >=2 workers exceeds 25.1 s (or 20.1 s unstopped); Relation 21 w<1.0 omits SLACK despite L4 claiming zero assumptions for 1-23."
+    },
+    {
+      "id": "CN-IF4",
+      "severity": "condition",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:514",
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:2617-2705"
+      ],
+      "summary": "NORMAL suite (77 records) contains zero label_error records despite row_done explicitly supporting label_error."
+    },
+    {
+      "id": "CN-N1",
+      "severity": "non_blocking",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:581-586"
+      ],
+      "summary": "twin_rows SAME_ENDS=8 is empirically safe on 2026-12-08 (0 non-cornered distinct-x_base collisions even within 1e-12); retain awareness for untested 3-bound edge kinks at r=0.1."
+    },
+    {
+      "id": "CN-N2",
+      "severity": "non_blocking",
+      "ah2_category": null,
+      "existed_in_v4": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v5_20261224/judge_model_v5.py:514"
+      ],
+      "summary": "row_done permits n_out_PE/n_out_NE=='미확인' even when label_error is absent."
+    }
+  ],
+  "non_approvals": [
+    "implementation",
+    "testing",
+    "emit_or_check",
+    "rebuilt_venv_use",
+    "final_seal",
+    "data_restoration",
+    "phase_a_v2",
+    "c4a_execution",
+    "c4b_execution",
+    "util_lfp_reading",
+    "comsol"
+  ]
+}
