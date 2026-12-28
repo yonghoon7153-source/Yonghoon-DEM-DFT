@@ -40,7 +40,7 @@ export function EisDashboard() {
   // 대시보드가 거르는 것이 서로 달라서 (여기는 임피던스를 가진 셀만), 같은
   // 기억을 나눠 쓰면 한쪽에서 걸러진 셀이 다른 쪽에서 '지워졌다' 로 세어진다.
   const [folderView, setFolderView] = useStickyState('bml.eisDashboardFolders', true)
-  const folders = useFolders('eisDashboard', rows, placeEisRow)
+  const folders = useFolders('eisDashboard', rows, placeEisRow, group.effective !== null)
 
   return (
     <main className="page">

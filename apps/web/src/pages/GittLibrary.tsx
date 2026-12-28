@@ -62,7 +62,9 @@ export function GittLibrary() {
   // 가 아니라 "골라서 없음" 으로 읽히고, 그러면 새 기본이 영영 안 온다.
   const [groupBy, setGroupBy] = useStickyState<GroupKey>('bml.gittGroupBy.v2', 'group')
   const groupKey = validGroupKey(groupBy)
-  const folders = useFolders('gitt-library', rows, placeRun)
+  const folders = useFolders(
+    'gitt-library', rows, placeRun,
+    group.effective !== null || [search, owner, purpose].some(Boolean))
   const buckets = useMemo(
     () => bucketize(rows, groupKey, bucketOf), [rows, groupKey])
 

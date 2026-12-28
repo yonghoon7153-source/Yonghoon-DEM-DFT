@@ -58,9 +58,14 @@ export interface FolderView<T> {
  *  기준선은 **화면을 연 순간에 얼려 둔다** (`baseline` 이 ref 인 이유).  보는
  *  동안 상대가 올린 셀은 그 자리에서 `+1` 로 뜨고, 목록이 바뀔 때마다 "지금"
  *  을 저장하므로 다음에 열면 그것이 기준이 된다.
+ *
+ *  `filtered` 는 지금 무엇으로든 걸러 놓았는가다.  걸러져 안 보이는 셀은 나간 셀이
+ *  아니므로 `−n` 을 말하지 않고, 걸러진 목록은 기억하지도 않는다 — 기억하면 다음에
+ *  열 때 걸러졌던 셀 전부가 `+n` 이 된다.  빠뜨리면 틀린 수가 조용히 뜨므로 모든
+ *  화면이 반드시 넘긴다 (기본값이 없다).
  */
 export function useFolders<T>(
-  scope: string, items: T[], place: (item: T) => Placed,
+  scope: string, items: T[], place: (item: T) => Placed, filtered: boolean,
 ): FolderView<T> {
   //: **기본은 깊이가 정한다: 최상위는 펴고, 소그룹은 접는다.**
   //:
@@ -83,6 +88,12 @@ export function useFolders<T>(
     loaded.current = true
   }
 
+  // 서버가 거르는 화면(라이브러리)은 조건을 지운 순간에도 새 답이 올 때까지 걸러진
+  // 목록을 그대로 들고 있다.  그 목록이 그대로인 동안은 아직 걸러 놓은 것이다.
+  const narrowed = useRef<T[] | null>(null)
+  if (filtered) narrowed.current = items
+  const partial = filtered || narrowed.current === items
+
   const folders = useMemo(() => buildFolders(items, place), [items, place])
 
   const snapshot = useMemo(() => {
@@ -98,9 +109,9 @@ export function useFolders<T>(
   useEffect(() => {
     // 목록이 아직 안 왔을 때 저장하면 그 빈 목록이 다음번 기준이 되고, 다음에
     // 열면 있는 셀 전부가 `+n` 으로 뜬다.
-    if (!folders.length) return
+    if (!folders.length || partial) return
     writeSnapshot(scope, snapshot)
-  }, [scope, snapshot, folders.length])
+  }, [scope, snapshot, folders.length, partial])
 
   // 열쇠만 받으므로 깊이를 여기서 찾는다 -- 부르는 쪽 전부가 폴더를 들고
   // 있지는 않다 (`isVisible` 은 부모의 열쇠만 안다).
@@ -114,10 +125,13 @@ export function useFolders<T>(
       folder.depth === 0
       || !folders.some((top) => top.children.includes(folder.key) && isFolded(top.key)),
     toggle: (folder) => setOpen({ ...open, [folder.key]: isFolded(folder.key) }),
-    change: (folder) => folderDelta(
-      snapshot[folder.key] ?? [],
-      baseline.current?.[folder.key],
-      baseline.current !== null),
+    change: (folder) => {
+      const change = folderDelta(
+        snapshot[folder.key] ?? [],
+        baseline.current?.[folder.key],
+        baseline.current !== null)
+      return partial ? { ...change, removed: 0 } : change
+    },
   }
 }
 

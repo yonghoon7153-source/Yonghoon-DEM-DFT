@@ -21,8 +21,8 @@ const CELLS: Row[] = [
   { id: 3, group: null, name: '', parent: '' },
 ]
 
-function Harness({ rows = CELLS }: { rows?: Row[] }) {
-  const view = useFolders('test', rows, place)
+function Harness({ rows = CELLS, filtered = false }: { rows?: Row[]; filtered?: boolean }) {
+  const view = useFolders('test', rows, place, filtered)
   return (
     <table>
       <tbody>
@@ -118,6 +118,53 @@ describe('폴더 줄', () => {
     expect(badges[1]!.className).toContain('less')
     // 그러면서 소그룹은 여전히 접혀 있다 — 셀은 안 보인다.
     expect(screen.queryByText('셀 4')).toBeNull()
+  })
+
+  describe('걸러 놓은 동안', () => {
+    const badges = () => screen.queryAllByTitle(/지난번에 이 화면을 떠날 때/)
+      .map((node) => node.textContent)
+    const onlyFirst = CELLS.slice(0, 1)
+
+    it('안 보이는 셀을 나간 셀로 세지 않는다', () => {
+      render(<Harness />).unmount()
+      const view = render(<Harness />)
+      view.rerender(<Harness rows={onlyFirst} filtered />)
+      expect(badges()).toEqual([])
+    })
+
+    it('그대로 떠나도 다음에 `+n` 이 붙지 않는다 — 걸러진 목록은 기억할 것이 아니다', () => {
+      render(<Harness />).unmount()
+      const view = render(<Harness />)
+      view.rerender(<Harness rows={onlyFirst} filtered />)
+      view.unmount()
+      render(<Harness />)
+      expect(badges()).toEqual([])
+    })
+
+    it('들어온 셀은 걸러 놓아도 센다', () => {
+      render(<Harness rows={CELLS.slice(1)} />).unmount()
+      render(<Harness rows={onlyFirst} filtered />)
+      expect(badges()).toEqual(['+1', '+1'])   // 최상위와 그 소그룹
+    })
+
+    it('조건을 풀어도 새 답이 오기 전의 목록은 아직 걸러진 것이다', () => {
+      // 라이브러리는 서버가 거른다: 조건을 지운 순간에는 옛 답을 그대로 들고 있다.
+      render(<Harness />).unmount()
+      const view = render(<Harness rows={onlyFirst} filtered />)
+      view.rerender(<Harness rows={onlyFirst} />)
+      expect(badges()).toEqual([])
+      view.unmount()                            // 답이 오기 전에 떠나도
+      const next = render(<Harness />)
+      expect(badges()).toEqual([])
+      next.unmount()
+      // 답이 온 뒤에는 다시 센다.
+      const last = render(<Harness rows={onlyFirst} filtered />)
+      last.rerender(<Harness rows={CELLS.slice(0, 2)} />)
+      expect(badges()).toEqual([])              // 남은 두 폴더는 그대로다
+      last.unmount()
+      render(<Harness />)
+      expect(badges()).toEqual(['+1'])          // 그 사이 '그룹 없음' 이 생겼다
+    })
   })
 
   it('묶음 이름만 강조색이다 — 수까지 같이 칠하면 도로 한 덩어리다', () => {

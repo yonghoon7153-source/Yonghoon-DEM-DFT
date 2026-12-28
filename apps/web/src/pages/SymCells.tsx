@@ -127,7 +127,9 @@ export function SymCells() {
 
   const [groupBy, setGroupBy] = useStickyState<GroupKey>('bml.symGroupBy', 'group')
   const groupKey = validGroupKey(groupBy)
-  const folders = useFolders('sym-library', shown, placeSpectrum)
+  const folders = useFolders(
+    'sym-library', shown, placeSpectrum,
+    group.effective !== null || [purpose, search.trim()].some(Boolean))
   const buckets = useMemo(
     () => bucketize(shown, groupKey, bucketOf), [shown, groupKey])
 

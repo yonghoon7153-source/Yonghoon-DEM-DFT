@@ -164,6 +164,8 @@ export function Library() {
               <SampleTable
                 samples={shown}
                 groupBy={groupKey}
+                filtered={group.effective !== null
+                  || [debouncedSearch, owner, cathode, process, dateFrom, dateTo].some(Boolean)}
                 onDeleted={() => bumpReload((v) => !v)}
               />
             ) : (
@@ -206,10 +208,12 @@ const placeSample = (sample: Sample) => ({
 function SampleTable({
   samples,
   groupBy,
+  filtered,
   onDeleted,
 }: {
   samples: Sample[]
   groupBy: GroupKey
+  filtered: boolean
   onDeleted: () => void
 }) {
   // 실패는 표 바깥에 한 번만 그린다.  행 안에 끼우면 열이 밀리고, 묶은 표에서는
@@ -218,7 +222,7 @@ function SampleTable({
   // 그룹으로 묶을 때만 폴더다 (ADR 0035).  나머지 묶음(작성자·양극재·공정·
   // 온도)은 값이지 자리가 아니라, 접을 트리가 없다 — 소그룹이 없으므로
   // 접었다 펴도 얻는 것이 없고, 폴더 모양만 흉내 내면 그룹 트리와 헷갈린다.
-  const folders = useFolders('library', samples, placeSample)
+  const folders = useFolders('library', samples, placeSample, filtered)
 
   const sections = useMemo(
     () => bucketize(samples, groupBy, bucketOf), [samples, groupBy])

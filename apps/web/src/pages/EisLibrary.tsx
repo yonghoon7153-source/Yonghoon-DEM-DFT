@@ -146,7 +146,9 @@ export function EisLibrary() {
   // 가 아니라 "골라서 없음" 으로 읽히고, 그러면 새 기본이 영영 안 온다.
   const [groupBy, setGroupBy] = useStickyState<GroupKey>('bml.eisGroupBy.v2', 'group')
   const groupKey = validGroupKey(groupBy)
-  const folders = useFolders('eis-library', shown, placeSpectrum)
+  const folders = useFolders(
+    'eis-library', shown, placeSpectrum,
+    shape !== 'all' || group.effective !== null || [kind, purpose, search.trim()].some(Boolean))
   const buckets = useMemo(
     () => bucketize(shown, groupKey, bucketOf), [shown, groupKey])
 

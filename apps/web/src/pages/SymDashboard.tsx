@@ -40,7 +40,7 @@ export function SymDashboard() {
   // EIS·충방전 대시보드와 같은 기본 (ADR 0035): 폴더로 시작하고, `목록` 한
   // 번이면 올린 차례로 돌아온다.  기억은 화면마다 따로 둔다.
   const [folderView, setFolderView] = useStickyState('bml.symDashboardFolders', true)
-  const folders = useFolders('symDashboard', rows, placeRow)
+  const folders = useFolders('symDashboard', rows, placeRow, group.effective !== null)
 
   return (
     <main className="page">

@@ -236,6 +236,7 @@ export function Dashboard() {
           <TableSkeleton rows={5} columns={8} />
         ) : rows.length ? (
           <DashboardTable rows={rows} basis={basis} folders={folderView}
+                          filtered={filter !== 'all' || group.effective !== null}
                           onDeleted={() => board.reload()} />
         ) : all.length ? (
           <Empty title="이 조건에 맞는 셀이 없습니다" icon="⌕">
@@ -356,17 +357,19 @@ function DashboardTable({
   rows,
   basis,
   folders: folderView,
+  filtered,
   onDeleted,
 }: {
   rows: DashboardRow[]
   basis: Basis
   folders: boolean
+  filtered: boolean
   onDeleted: () => void
 }) {
   // 폴더는 라이브러리와 **같은 기억**을 쓰지 않는다.  두 화면이 거르는 것이
   // 서로 달라서 (여기는 상태 탭, 저기는 날짜·양극재), 같은 기억을 나눠 쓰면
   // 한쪽에서 걸러진 셀이 다른 쪽에서 "지워졌다" 로 세어진다.
-  const folders = useFolders('dashboard', rows, placeRow)
+  const folders = useFolders('dashboard', rows, placeRow, filtered)
   // 지우기 버튼은 셀 라이브러리와 공유한다 (DeleteSampleButton) — 무엇이
   // 지워지는가를 설명하는 문구가 두 화면에서 갈라지면 안 된다.
   const [deleteError, setDeleteError] = useState<string | null>(null)

@@ -42,7 +42,7 @@ export function GittDashboard() {
   // 따로 둔다 -- 거르는 것이 서로 다르면 한쪽에서 걸러진 셀이 다른 쪽에서
   // '지워졌다' 로 세어진다.
   const [folderView, setFolderView] = useStickyState('bml.gittDashboardFolders', true)
-  const folders = useFolders('gittDashboard', rows, placeGittRow)
+  const folders = useFolders('gittDashboard', rows, placeGittRow, group.effective !== null)
 
   return (
     <main className="page">
