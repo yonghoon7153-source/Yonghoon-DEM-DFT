@@ -122,7 +122,7 @@
 
   {% if it.counter %}
   <details class="v3-fold" style="margin-top:8px">
-    <summary><b style="color:#c05621">반대 증거 {{ it.counter|length }}건</b>
+    <summary><b style="color:var(--orange)">반대 증거 {{ it.counter|length }}건</b>
       <span class="muted" style="font-weight:400">— 숨기지 않는다</span></summary>
     <ul style="margin:6px 0 0;font-size:.8rem;line-height:1.6">
       {% for c in it.counter %}<li>{{ c|mdlite }}</li>{% endfor %}</ul>
@@ -132,11 +132,11 @@
      카드에 절을 더해도 **화면에 한 글자도 안 떴다**. 숫자의 출처는 절 안에 있다. #}
   {% if it.sections %}
   <details class="v3-fold" style="margin-top:8px">
-    <summary><b style="color:#5b21b6">본문 {{ it.sections|length }}절</b>
+    <summary><b style="color:var(--violet)">본문 {{ it.sections|length }}절</b>
       <span class="muted" style="font-weight:400">— 카드 원문</span></summary>
     {% for sec in it.sections %}
     <div style="margin-top:9px">
-      <div style="font-size:.79rem;font-weight:700;color:#5b21b6">{{ sec.title|mdlite }}</div>
+      <div style="font-size:.79rem;font-weight:700;color:var(--violet)">{{ sec.title|mdlite }}</div>
       <div style="font-size:.77rem;line-height:1.6">
         {% for r in sec.body %}
         <div style="margin-left:{{ r.indent * 14 }}px;margin-top:2px">
@@ -233,7 +233,7 @@
     {%- if prov %}<div class="mm mm-prov" title="{{ prov|plain }}">⚠ {{ prov|bold|claimbind }}</div>{% endif %}
     {#- ★ **이 값이 어느 파일에서 왔나** — 종전엔 화면 어디에도 없었다. -#}
     {%- if nt.source_path %}
-    <div class="mm mono" style="font-size:.62rem;opacity:.8"><a href="/files?q={{ nt.source_path.rsplit('/',1)[-1] }}"
+    <div class="mm mono" style="font-size:.62rem"><a href="/files?q={{ nt.source_path.rsplit('/',1)[-1] }}"
       title="원자료 파일">{{ nt.source_path }}</a>{% if nt.updated %} · {{ nt.updated }}{% endif %}</div>
     {%- endif %}
   </div>
@@ -559,7 +559,7 @@
       {% set lowcov = cohp_curves.pairs.values()|selectattr('window_coverage','defined')
                         |rejectattr('window_coverage','ge',0.95)|list %}
       {% if lowcov %}
-      <br><b style="color:#b91c1c">⚠ 상자의 ICOHP ≠ 그림에 보이는 면적</b> — LOBSTER 의 ICOHP 는
+      <br><b style="color:var(--red)">⚠ 상자의 ICOHP ≠ 그림에 보이는 면적</b> — LOBSTER 의 ICOHP 는
       전 에너지 적분인데 COHPCAR 격자가 −∞ 에서 시작하지 않아서, 깊은 결합 기여가 창 밖에 있어요.
       커버리지가 95% 미만인 패널엔 <b>(N% in window)</b> 를 붙였습니다 — 그 패널의 면적으로
       ICOHP 를 주장하면 안 되고, 곡선은 <b>“어느 에너지에서 결합/반결합인가”만</b> 말해요.
@@ -598,7 +598,7 @@
       판정은 결합 경로의 <b>가운데 구간 [{{ elf_curves.window[0] }}, {{ elf_curves.window[1] }}] 최솟값</b>으로 하고
       (&gt; {{ elf_curves.cov }} 공유 · &lt; {{ elf_curves.ion }} 이온),
       노란 띠가 그 구간이에요.
-      <br><b style="color:#b91c1c">⚠ 곡선 전체의 최솟값으로 읽으면 안 돼요.</b>
+      <br><b style="color:var(--red)">⚠ 곡선 전체의 최솟값으로 읽으면 안 돼요.</b>
       Li 결합은 frac 0.65 근처에서 ELF 가 0.03~0.08 까지 떨어지는데, 이건 결합이 아니라
       <b>Li 의 1s|2s 코어 노드</b>예요 (쓰는 유사퍼텐셜에서 Li 1s 가 가전자라 Li 핵에서 ELF→1).
       원자 성질이라 그 골로 줄을 세우면 순서가 뒤집혀요.

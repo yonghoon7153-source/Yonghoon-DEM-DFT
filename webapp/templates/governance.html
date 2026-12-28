@@ -77,8 +77,8 @@
         원문은 각 칸의 title 툴팁에 그대로 남는다. #}
 {% set dk_label = {"policy": "정책", "estimand": "보고량", "closure": "마감",
                    "gate": "게이트", "metric": "지표"} %}
-{% set dk_color = {"policy": "#0284c7", "estimand": "#7c3aed", "closure": "#c05621",
-                   "gate": "#0d9488", "metric": "#65a30d"} %}
+{% set dk_color = {"policy": "#0369a1", "estimand": "#7c3aed", "closure": "#c05621",
+                   "gate": "#0f766e", "metric": "#4d7c0f"} %}
 {# ── 행 하나를 그리는 매크로 ──────────────────────────────────────────────
    현행 표와 '옛 결정' 표가 **같은 매크로**를 쓴다. 두 벌로 베끼면 한쪽만 고쳐져
    같은 원장이 두 규칙으로 그려진다 (이 화면에서 이미 한 번 난 사고다). #}
@@ -98,29 +98,29 @@
         <td class="dec-meta">
           <div><span class="tbadge" title="원장 kind: {{ (d.kind or '미기재')|plain }}"
               style="background:{{ dk_color.get(d.kind, '#6b7280') }};color:#fff">{{ dk_label.get(d.kind, d.kind or '미기재') }}</span></div>
-          <div>{% if d._state == 'active' %}<span style="color:#0d9488">✅ 유효</span>
-            {%- elif d._state == 'proposed' %}<span style="color:#c05621">◻ 제안(비준 대기)</span>
-            {%- elif d._state == 'superseded' %}<span style="color:#6b7280">↩ 대체됨</span>
-            {%- elif d._state == 'retracted' %}<span style="color:#6b7280">↩ 철회</span>
+          <div>{% if d._state == 'active' %}<span style="color:var(--teal)">✅ 유효</span>
+            {%- elif d._state == 'proposed' %}<span style="color:var(--orange)">◻ 제안(비준 대기)</span>
+            {%- elif d._state == 'superseded' %}<span style="color:var(--muted)">↩ 대체됨</span>
+            {%- elif d._state == 'retracted' %}<span style="color:var(--muted)">↩ 철회</span>
             {%- elif d._state %}{{ d._state }}
-            {%- else %}<span style="color:#be123c">⛔ 상태 미기재</span>{% endif %}</div>
+            {%- else %}<span style="color:var(--red)">⛔ 상태 미기재</span>{% endif %}</div>
           {# 사전등록 — 이 repo 의 규율 그 자체다. `results_seen` 이 **없는** 것을
              "결과 보기 전" 으로 읽으면 안 된다(그건 원장에 안 적힌 것이다). #}
           <div>
-            {%- if d._prereg == 'before' %}<span style="color:#0d9488">🔒 결과 보기 전</span>
-            {%- elif d._prereg == 'after' %}<span style="color:#c05621">👁 결과 본 뒤</span>
+            {%- if d._prereg == 'before' %}<span style="color:var(--teal)">🔒 결과 보기 전</span>
+            {%- elif d._prereg == 'after' %}<span style="color:var(--orange)">👁 결과 본 뒤</span>
             {%- else %}<span class="muted">– 미기재</span>{% endif %}
             {%- if d.record_kind %} <span class="sub">· {{ d.record_kind }}</span>{% endif %}</div>
           <div>
-            {%- if d._ratified == 'ratified' %}<span style="color:#0d9488">✅ 비준</span>
-            {%- elif d._ratified == 'revoked' %}<span style="color:#6b7280">↩ 비준 취소</span>
+            {%- if d._ratified == 'ratified' %}<span style="color:var(--teal)">✅ 비준</span>
+            {%- elif d._ratified == 'revoked' %}<span style="color:var(--muted)">↩ 비준 취소</span>
             {%- elif d._ratified %}{{ d._ratified }}
             {%- else %}<span class="muted">– 비준 없음</span>{% endif %}
             {%- if d.ratification and d.ratification.timestamp %} <span class="sub">{{ d|ratified_on }}</span>{% endif %}</div>
           {# ⚠ 아래 두 문구는 시험(`test_governance_digest_binding_shown`)이 **글자 그대로**
              집는다 — "🔒 일치" 와 "본문이 승인 뒤 바뀌었다". 바꾸면 그 음성시험이 죽는다. #}
-          <div>{% if d._digest == 'ok' %}<span class="sub" style="color:#0d9488">지문 🔒 일치</span>
-              {%- elif d._digest == 'bad' %}<span style="color:#be123c">⛔ 본문이 승인 뒤 바뀌었다</span>
+          <div>{% if d._digest == 'ok' %}<span class="sub" style="color:var(--teal)">지문 🔒 일치</span>
+              {%- elif d._digest == 'bad' %}<span style="color:var(--red)">⛔ 본문이 승인 뒤 바뀌었다</span>
               {%- else %}<span class="sub muted">지문 없음</span>{% endif %}</div>
         </td>
         <td class="dec-body">
@@ -229,7 +229,7 @@
   <details class="v3-fold" style="margin-top:10px">
     <summary>↩ 옛 결정 {{ dec_old|length }}건 (대체됨·철회) — 지우지 않고 접어 둔다</summary>
     <div style="overflow-x:auto;margin-top:6px">
-    <table class="data-table dec-table" style="opacity:.82">
+    <table class="data-table dec-table">
       <colgroup><col class="dec-meta-col"><col></colgroup>
     <thead><tr><th>상태</th><th>무엇을 정했나</th></tr></thead>
       <tbody>
@@ -284,15 +284,15 @@
     금지문구 결속 {{ hz_bind_counts.get('phrase', 0) }} ·
     이름만(산문) {{ hz_bind_counts.get('name', 0) }} ·
     결속 해제 {{ hz_bind_counts.get('inactive', 0) }}
-    {%- if hz_bind_counts.get('none') %} · <b style="color:#be123c">id 없음
+    {%- if hz_bind_counts.get('none') %} · <b style="color:var(--red)">id 없음
       {{ hz_bind_counts.get('none') }}</b>{% endif %}
     <br>⚠ <b>결속됨</b> = 그 값·문구를 다른 화면이 쓰면 검사가 잡는다.
     <b>이름만</b> = 화면이 이 위험을 <em>선언</em>할 수는 있으나, 걸리는 형태가 문자열로
     열거돼 있지 않아 <b>사람이 읽어야 잡힌다</b>. 배지는 원장의 <code>binding_scope</code>
     선언을 옮길 뿐이고, 그 선언이 맞는지는 이 화면이 검사하지 않는다.</p>
   {% set hz_color = {"BLOCKED": "#be123c", "HOLD": "#c05621", "STALE": "#b45309",
-                     "SUPERSEDED": "#6b7280", "CONDITIONAL": "#0284c7",
-                     "PREVIEW": "#7c3aed", "RESOLVED": "#0d9488"} %}
+                     "SUPERSEDED": "#6b7280", "CONDITIONAL": "#0369a1",
+                     "PREVIEW": "#7c3aed", "RESOLVED": "#0f766e"} %}
   {# ⭐ 2026-11-11 — 여섯 칸 → 두 칸 (사용자 스크린샷 *'요렇게 길게 나오는 파일을 수정좀 해봐'*).
      종전: '파일' 칸이 `.card .mono{overflow-wrap:anywhere}` 때문에 최소 폭이 **글자 하나**가 돼서
      `db/properties/…json` 이 한 글자씩 세로로 찍혔고 (46 행 전부) · 표가 카드 밖으로 넘쳐 '풀리는 조건' 오른쪽이 잘렸다.
@@ -312,9 +312,9 @@
       <td class="dec-meta">
         <div><span class="tbadge" style="background:{{ hz_color.get(h.level, '#6b7280') }};color:#fff">{{ h.level }}</span></div>
         <div>
-        {%- if h._bind == 'claim' %}<span class="tbadge" style="background:#0d9488;color:#fff"
+        {%- if h._bind == 'claim' %}<span class="tbadge" style="background:#0f766e;color:#fff"
              title="정본값 {{ (h.claim)|plain }} 에 결속 — 그 수치를 쓰면 검사가 잡는다">🔗 결속됨 · 값</span>
-        {%- elif h._bind == 'phrase' %}<span class="tbadge" style="background:#0d9488;color:#fff"
+        {%- elif h._bind == 'phrase' %}<span class="tbadge" style="background:#0f766e;color:#fff"
              title="금지 문구 {{ (h._n_phrase)|plain }}건에 결속 — 그 산문을 쓰면 검사가 잡는다">🔗 결속됨 · 문구 {{ h._n_phrase }}</span>
         {%- elif h._bind == 'name' %}<span class="tbadge" style="background:#c05621;color:#fff"
              title="id 로 이름은 댈 수 있으나 걸리는 형태가 문자열로 열거돼 있지 않다">✎ 이름만(산문)</span>
@@ -324,7 +324,7 @@
              title="원장에 id 가 없어 어느 화면도 이 위험을 이름으로 댈 수 없다">⛔ id 없음</span>{% endif %}</div>
         {%- if h.binding_scope %}<div class="sub mono" style="font-size:.66rem"
           {% if h.binding_scope_why %}title="{{ h.binding_scope_why|plain }}"{% endif %}>{{ h.binding_scope }}</div>{% endif %}
-        {%- if h._n_pending %}<div class="sub" style="font-size:.66rem;color:#c05621"
+        {%- if h._n_pending %}<div class="sub" style="font-size:.66rem;color:var(--orange)"
           title="실제로 걸리지만 아직 집행하지 않는 문구">보류 문구 {{ h._n_pending }}</div>{% endif %}
       </td>
       <td class="dec-body">
@@ -359,11 +359,11 @@
       <tr>
         <td><code>{{ a.id }}</code></td>
         <td>
-          {%- if st == 'lost' %}<span style="color:#be123c">⛔ 유실</span>
-          {%- elif st == 'suspect_banned' %}<span style="color:#c05621">⚠ 밴(의심)</span>
-          {%- elif st == 'superseded' %}<span style="color:#6b7280">↩ 대체됨</span>
-          {%- elif st == 'reference' %}<span style="color:#0284c7">◇ 참고</span>
-          {%- elif st == 'canonical' %}<span style="color:#0d9488">✅ 정본</span>
+          {%- if st == 'lost' %}<span style="color:var(--red)">⛔ 유실</span>
+          {%- elif st == 'suspect_banned' %}<span style="color:var(--orange)">⚠ 밴(의심)</span>
+          {%- elif st == 'superseded' %}<span style="color:var(--muted)">↩ 대체됨</span>
+          {%- elif st == 'reference' %}<span style="color:var(--accent)">◇ 참고</span>
+          {%- elif st == 'canonical' %}<span style="color:var(--teal)">✅ 정본</span>
           {%- else %}{{ st }}{% endif %}
         </td>
         <td>{{ a.copies if a.copies is not none else '?' }}</td>
@@ -417,11 +417,11 @@
         {# ⚠ 2026-11-11 — 이 칸이 1.8 em 폭으로 쪼그라들어 '(철회된 옛 판정 — 지우지 않고 남긴다)' 가 두 글자씩 찍혔다
            (한글은 음절마다 꺾일 수 있어 최소 폭이 글자 하나다). 낱말 단위로만 꺾고 최소 폭을 준다. #}
         <td style="min-width:7.5em;word-break:keep-all">{% set o = a.result or a.gate_outcome or a.outcome %}
-            {%- if o == 'pass' %}<span style="color:#0d9488">✅ 통과</span>
-            {%- elif o == 'fail' %}<span style="color:#be123c">⛔ 실패</span>
-            {%- elif o == 'not_assessed' %}<span style="color:#c05621">◻ 미평가</span>
-            {%- elif o == 'inapplicable' %}<span style="color:#6b7280">– 비해당</span>
-            {%- elif a.kind == 'correction' %}<span style="color:#7c3aed">✎ 정정</span>
+            {%- if o == 'pass' %}<span style="color:var(--teal)">✅ 통과</span>
+            {%- elif o == 'fail' %}<span style="color:var(--red)">⛔ 실패</span>
+            {%- elif o == 'not_assessed' %}<span style="color:var(--orange)">◻ 미평가</span>
+            {%- elif o == 'inapplicable' %}<span style="color:var(--muted)">– 비해당</span>
+            {%- elif a.kind == 'correction' %}<span style="color:var(--violet)">✎ 정정</span>
             {%- else %}{{ o or '–' }}{% endif %}
             {% if a.state == 'retracted' or a.status == 'retracted' %}<span class="sub">(철회된 옛 판정 — 지우지 않고 남긴다)</span>{% endif %}</td>
         <td>

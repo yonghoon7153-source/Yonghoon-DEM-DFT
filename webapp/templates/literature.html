@@ -43,11 +43,11 @@
 <div class="pi-bar" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <span class="muted" style="font-size:.76rem;margin-right:2px">연구책임자</span>
   <button class="pi-chip active" data-pi="" onclick="setPI(this)"
-          style="border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">전체</button>
+          style="border:1px solid var(--btn-line);background:var(--bg);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">전체</button>
   {% for p in pis %}
-  <button class="pi-chip" data-pi="{{ p.key }}" onclick="setPI(this)"
+  <button class="pi-chip cx" data-pi="{{ p.key }}" onclick="setPI(this)"
           title="{{ (p.en)|plain }} · {{ (p.aff)|plain }}{% if p.our %} · 우리 연구실 계보{% endif %}"
-          style="border:1px solid {{ p.color }}44;background:{{ p.color }}12;color:{{ p.color }};border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="--c:{{ p.color }};border:1px solid {{ p.color }}44;background:{{ p.color }}12;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     {% if p.our %}★ {% endif %}{{ p.ko if p.ko != '—' else p.en }}<span class="muted" style="margin-left:4px">{{ p.n }}</span>
   </button>
   {% endfor %}
@@ -63,10 +63,10 @@
 <div class="topic-bar" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <span class="muted" style="font-size:.76rem;margin-right:2px">주제</span>
   <button class="tp-chip active" data-tp="" onclick="setTP(this)"
-          style="border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">전체</button>
+          style="border:1px solid var(--btn-line);background:var(--bg);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">전체</button>
   {% for k, m in tmeta.items() %}
-  <button class="tp-chip" data-tp="{{ k }}" onclick="setTP(this)" title="{{ m.desc|plain }}"
-          style="border:1px solid {{ m.color }}44;background:{{ m.color }}12;color:{{ m.color }};border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+  <button class="tp-chip cx" data-tp="{{ k }}" onclick="setTP(this)" title="{{ m.desc|plain }}"
+          style="--c:{{ m.color }};border:1px solid {{ m.color }}44;background:{{ m.color }}12;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     {{ m.label }}<span class="muted" style="margin-left:4px">{{ tcounts[k] }}</span>
   </button>
   {% endfor %}
@@ -74,7 +74,7 @@
   {# 🚀 우주배터리 세 주제를 한꺼번에 — 소속은 litdb/_curation/space_reading_list.json 의 slug (2026-11-29) #}
   <button class="tp-chip" data-tp="__space" onclick="setTP(this)"
           title="우주배터리 세 주제 (space-*) 를 한꺼번에 — 소속은 우주 읽기 목록의 slug"
-          style="border:1px solid #4338ca55;background:#4338ca14;color:#4338ca;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="border:1px solid #4338ca55;background:#4338ca14;color:var(--violet);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     🚀 우주 전체<span class="muted" style="margin-left:4px">{{ space.counts.in }}</span>
   </button>
   {% endif %}
@@ -82,18 +82,18 @@
      ⚠ 원장이 아니라 **산문 스캔**이다 — 아래 주의문에 그대로 적어 둔다. #}
   <button class="tp-chip" data-tp="__ban" onclick="setTP(this)"
           title="digest 본문에 인용 제한 문구가 있는 논문만 (원장 판정이 아니라 문자열 스캔)"
-          style="border:1px solid #be123c55;background:#be123c14;color:#be123c;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="border:1px solid #be123c55;background:#be123c14;color:var(--red);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     ⛔ 인용제한<span class="muted" style="margin-left:4px">{{ counts.ban }}</span>
   </button>
   {% if counts.skeleton %}
   <button class="tp-chip" data-tp="__skel" onclick="setTP(this)"
           title="아직 실물을 안 읽은 뼈대 카드만 — 인용하지 않는다"
-          style="border:1px solid #6b728055;background:#6b728014;color:#6b7280;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="border:1px solid #6b728055;background:#6b728014;color:var(--muted);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     🌱 뼈대<span class="muted" style="margin-left:4px">{{ counts.skeleton }}</span>
   </button>
   {% endif %}
   <button class="tp-chip" id="favchip" data-tp="__fav" onclick="setTP(this)" title="별을 누른 논문만"
-          style="border:1px solid #f59e0b55;background:#f59e0b14;color:#b45309;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+          style="border:1px solid #f59e0b55;background:#f59e0b14;color:var(--amber);border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
     ★ 즐겨찾기<span class="muted" style="margin-left:4px" id="favn">0</span>
   </button>
 </div>
@@ -105,10 +105,10 @@
     먹일 것 <span data-space-count="feed">{{ space.counts.feed }}</span> ·
     기획 ZIP 정리 대기 <span data-space-count="archive">{{ space.counts.archive }}</span> ·
     문서 <span data-space-count="doc">{{ space.counts.doc }}</span>
-    {% if space.counts.missing %}· <span style="color:#be123c">⚠ digest 없음 <span data-space-count="missing">{{ space.counts.missing }}</span></span>{% endif %}
-    {% if space.counts.mark_bad %}· <span style="color:#be123c">⚠ 표지 어긋남 {{ space.counts.mark_bad }}</span>{% endif %}
+    {% if space.counts.missing %}· <span style="color:var(--red)">⚠ digest 없음 <span data-space-count="missing">{{ space.counts.missing }}</span></span>{% endif %}
+    {% if space.counts.mark_bad %}· <span style="color:var(--red)">⚠ 표지 어긋남 {{ space.counts.mark_bad }}</span>{% endif %}
   </summary>
-  {% if space.error %}<div style="color:#be123c;font-size:.76rem;margin-top:6px">⚠ 읽기 목록을 못 읽었다 — {{ space.error }} (<span class="mono">{{ space.path }}</span>)</div>{% endif %}
+  {% if space.error %}<div style="color:var(--red);font-size:.76rem;margin-top:6px">⚠ 읽기 목록을 못 읽었다 — {{ space.error }} (<span class="mono">{{ space.path }}</span>)</div>{% endif %}
   <div class="muted" style="font-size:.72rem;margin-top:6px;line-height:1.6">
     한 곳 = <span class="mono">litdb/_curation/space_reading_list.json</span> · 상태는 digest 파일이 있느냐로 화면이 계산한다 ·
     V 번호는 기획 주장 등록부의 번호이고 그 상태는 <b>기획이 매긴 것</b>이다 (우리 판정이 아니다) ·
@@ -123,8 +123,8 @@
     {% for r in space.rows %}
     <tr data-space-key="{{ r.key }}" data-space-status="{{ r.status }}" style="border-bottom:1px solid var(--line);vertical-align:top">
       <td style="padding:4px 6px;white-space:nowrap">
-        {% if r.status == 'in' %}✅ 들어옴{% if r.mark_state == '어긋남' %}<div data-space-mark="어긋남" style="color:#be123c">⚠ 표지 어긋남</div>{% elif r.mark_state and r.mark_state != '일치' %}<div class="muted" data-space-mark="{{ r.mark_state }}" title="digest 머리의 [우주] 표지 · space 주석 상태">{{ r.mark_state }}</div>{% endif %}
-        {% elif r.status == 'missing' %}<span style="color:#be123c">⚠ digest 없음</span>
+        {% if r.status == 'in' %}✅ 들어옴{% if r.mark_state == '어긋남' %}<div data-space-mark="어긋남" style="color:var(--red)">⚠ 표지 어긋남</div>{% elif r.mark_state and r.mark_state != '일치' %}<div class="muted" data-space-mark="{{ r.mark_state }}" title="digest 머리의 [우주] 표지 · space 주석 상태">{{ r.mark_state }}</div>{% endif %}
+        {% elif r.status == 'missing' %}<span style="color:var(--red)">⚠ digest 없음</span>
         {% elif r.status == 'feed' %}📥 먹일 것
         {% elif r.status == 'archive' %}🗂 기획 ZIP
         {% else %}📄 문서{% endif %}
@@ -152,10 +152,10 @@
 {% set BSL = {'기획': ('#b45309', '기획'), '문헌': ('#0369a1', '문헌'), '계산': ('#15803d', '우리 산수'), '미확인': ('#64748b', '원문 대조 전')} %}
 <details id="spacex" style="margin-top:8px;border:1px solid #4338ca33;border-radius:10px;padding:8px 12px;background:var(--bg)">
   <summary style="cursor:pointer;font-size:.8rem;font-weight:600">🚀 우주 시나리오 자세히 보기 — A–E 쉬운 설명 · A 대 B 비교 · 볼 만한 자료{% if space_x.watch %} {{ space_x.watch.counts['items'] }}{% endif %}</summary>
-  {% if space_x.error %}<div data-space-x-error style="color:#be123c;font-size:.76rem;margin-top:6px">⚠ 우주 설명 · 볼거리를 못 읽었다 — {{ space_x.error }}</div>{% endif %}
+  {% if space_x.error %}<div data-space-x-error style="color:var(--red);font-size:.76rem;margin-top:6px">⚠ 우주 설명 · 볼거리를 못 읽었다 — {{ space_x.error }}</div>{% endif %}
   <div class="muted" style="font-size:.72rem;margin-top:6px;line-height:1.6">
     한 곳 = <span class="mono">space/content/scenario_explainers.json</span> · <span class="mono">space/content/watchlist.json</span> (우주 사이트와 같은 내용) ·
-    근거 표지 — {% for k, v in BSL.items() %}<b style="color:{{ v[0] }}">{{ v[1] }}</b>{% if not loop.last %} · {% endif %}{% endfor %}
+    근거 표지 — {% for k, v in BSL.items() %}<b class="cx" style="--c:{{ v[0] }}">{{ v[1] }}</b>{% if not loop.last %} · {% endif %}{% endfor %}
     (기획 = 기획 v3.1 1 차 모델 · 문헌 = 우리가 원문을 읽은 digest · 우리 산수 = 식과 가정을 적은 계산 · 원문 대조 전 = 공유받은 외부 설명)
   </div>
   {% if space_x.explain %}
@@ -167,9 +167,9 @@
       {% for para in X.plain %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}
       <div style="font-weight:600;margin-top:8px">근거</div>
       <ul style="margin:4px 0;padding-left:1.1em">
-      {% for f in X.facts %}<li data-basis="{{ f.basis }}"><b style="color:{{ BSL[f.basis][0] }}">{{ BSL[f.basis][1] }}</b> {{ f.text }}{% if f.slug %} <a class="mono" href="/paper/{{ f.slug }}" style="font-size:.7rem">{{ f.slug }}</a>{% endif %}</li>{% endfor %}
+      {% for f in X.facts %}<li data-basis="{{ f.basis }}"><b class="cx" style="--c:{{ BSL[f.basis][0] }}">{{ BSL[f.basis][1] }}</b> {{ f.text }}{% if f.slug %} <a class="mono" href="/paper/{{ f.slug }}" style="font-size:.7rem">{{ f.slug }}</a>{% endif %}</li>{% endfor %}
       </ul>
-      <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px"><div style="font-weight:600;color:#7c3aed">Claude 의견</div>
+      <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px"><div style="font-weight:600;color:var(--violet)">Claude 의견</div>
       {% for para in X.opinion %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}</div>
     </div>
   </details>
@@ -184,12 +184,12 @@
       <tbody>
       {% for r in C.rows %}
       <tr style="border-bottom:1px solid var(--line);vertical-align:top"><td style="padding:4px 6px;font-weight:600;white-space:nowrap">{{ r.axis }}</td>
-        {% for k in ('A', 'B') %}<td style="padding:4px 6px" data-basis="{{ r[k].basis }}">{{ r[k].text }} <b style="color:{{ BSL[r[k].basis][0] }};white-space:nowrap">{{ BSL[r[k].basis][1] }}</b></td>{% endfor %}</tr>
+        {% for k in ('A', 'B') %}<td style="padding:4px 6px" data-basis="{{ r[k].basis }}">{{ r[k].text }} <b class="cx" style="--c:{{ BSL[r[k].basis][0] }};white-space:nowrap">{{ BSL[r[k].basis][1] }}</b></td>{% endfor %}</tr>
       {% endfor %}
       </tbody>
     </table>
     </div>
-    <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px;font-size:.76rem;line-height:1.7"><div style="font-weight:600;color:#7c3aed">Claude 의견</div>
+    <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px;font-size:.76rem;line-height:1.7"><div style="font-weight:600;color:var(--violet)">Claude 의견</div>
     {% for para in C.opinion %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}</div>
   </details>
   {% endif %}
@@ -200,7 +200,7 @@
     <summary style="cursor:pointer;font-size:.78rem;font-weight:600">📺 볼 만한 자료 {{ W.counts['items'] }} — 줄을 누르면 왜 볼 만한지 · 볼 거리 · 주의가 펼쳐진다</summary>
     {% for it in W['items'] %}
     <details data-watch-id="{{ it.id }}" style="margin:2px 0 2px 8px;font-size:.76rem">
-      <summary style="cursor:pointer"><b style="color:#0369a1">{{ W.kinds[it.kind] }}</b> {{ it.title }} <span class="muted">· {{ it.source }}{% if it.date %} · {{ it.date }}{% endif %}{% if it.lang == 'ko' %} · 한국어{% endif %}</span></summary>
+      <summary style="cursor:pointer"><b style="color:var(--accent)">{{ W.kinds[it.kind] }}</b> {{ it.title }} <span class="muted">· {{ it.source }}{% if it.date %} · {{ it.date }}{% endif %}{% if it.lang == 'ko' %} · 한국어{% endif %}</span></summary>
       <div style="margin:4px 0 6px 12px;line-height:1.7">
         <div>{{ it.why }}</div>
         {% if it.title_note %}<div class="muted">{{ it.title_note }}</div>{% endif %}
@@ -229,7 +229,7 @@
   그림에 <b>내가 달아 둔 코멘트</b>도 같이 훑는다 — 그쪽에서 걸리면
   <span style="background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 4px;font-weight:700">💬 코멘트</span> 로 갈라 표시한다(논문 원문과 섞지 않는다).
   그래도 <b>본문 전수</b>는 아니라("screening" 제목 7편 vs 본문 13편) 태그를 따로 둔다.
-  <br>⚠ <span style="color:#be123c;font-weight:700">⛔ 인용제한</span> 배지는
+  <br>⚠ <span style="color:var(--red);font-weight:700">⛔ 인용제한</span> 배지는
   digest 본문에서 <span class="mono">인용 금지</span> 계열 문장을 <b>문자열로 찾은 것</b>이다 —
   <b>원장 판정이 아니다</b>(원장은 <a href="/governance">/governance</a> ·
   <span class="mono">db/properties/citation_hazards.json</span>).
@@ -253,14 +253,14 @@
     {# ⚠ 별은 카드 열기(onclick)와 겹치므로 stopPropagation 필수 #}
     <button class="favbtn" data-id="{{ p.id }}" onclick="event.stopPropagation();toggleFav(this)"
             title="즐겨찾기" aria-label="즐겨찾기"
-            style="border:0;background:none;cursor:pointer;font-size:.95rem;line-height:1;padding:0 4px 0 0;color:#d1d5db">☆</button>
+            style="border:0;background:none;cursor:pointer;font-size:.95rem;line-height:1;padding:0 4px 0 0;color:var(--muted)">☆</button>
     <span class="tbadge tb-{{ p.track }}">{{ 'DFT' if p.track=='dft' else 'DEM' }}</span>
     {# ⛔ digest 본문의 인용 제한 문구 (산문 스캔 — 원장 판정이 아니다). #}
     {% if p.ban_n %}<span title="digest 본문에 인용 제한 문구 {{ (p.ban_n)|plain }}곳 — 첫 줄: {{ (p.ban)|plain }}&#10;(원장 판정이 아니라 문자열 스캔이다)"
-      style="flex:none;background:#be123c18;color:#be123c;border-radius:5px;padding:1px 6px;font-size:.67rem;font-weight:700">⛔ 인용제한 {{ p.ban_n }}</span>{% endif %}
+      style="flex:none;background:#be123c18;color:var(--red);border-radius:5px;padding:1px 6px;font-size:.67rem;font-weight:700">⛔ 인용제한 {{ p.ban_n }}</span>{% endif %}
     {# 🌱 뼈대 — 카드 스스로 인용을 금지한다. 62 KB 정독 digest 와 같은 모양이면 안 된다. #}
     {% if p.skeleton %}<span title="research-agent 가 만든 빈 카드다 — 실물(PDF·SI)을 읽어야 digest 가 된다. ⏳ 문서 대기 가 남아 있으면 인용하지 않는다."
-      style="flex:none;background:#6b728018;color:#6b7280;border-radius:5px;padding:1px 6px;font-size:.67rem;font-weight:700">🌱 뼈대 · 인용금지</span>{% endif %}
+      style="flex:none;background:#6b728018;color:var(--muted);border-radius:5px;padding:1px 6px;font-size:.67rem;font-weight:700">🌱 뼈대 · 인용금지</span>{% endif %}
     {# ⚠ [:38] 하드 컷은 한글 낱말 중간에서 잘려 "…실험 없" 처럼 보인다.
      .ptype 에 이미 ellipsis 가 있으니 CSS 에 맡긴다.
      ⚠ 뼈대의 type 은 `⏳ 문서 대기 (exp|DFT|…)` 플레이스홀더 **원문**이라 안 찍는다. #}
@@ -276,14 +276,14 @@
              padding:1px 6px;font-size:.67rem;font-weight:700">🖼 {{ figcount[p.id] }}</span>{% endif %}
   </div>
   {% if p.topics %}<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">
-    {% for t in p.topics %}<span title="{{ tmeta[t].desc|plain }}"
-      style="background:{{ tmeta[t].color }}18;color:{{ tmeta[t].color }};border-radius:5px;padding:1px 7px;font-size:.67rem;font-weight:700">
+    {% for t in p.topics %}<span class="cx" title="{{ tmeta[t].desc|plain }}"
+      style="--c:{{ tmeta[t].color }};background:{{ tmeta[t].color }}18;border-radius:5px;padding:1px 7px;font-size:.67rem;font-weight:700">
       {{ tmeta[t].label }}</span>{% endfor %}
   </div>{% endif %}
 
   {% if p.pis %}<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">
-    {% for k in p.pis %}<span title="{{ (PI[k].en)|plain }} · {{ (PI[k].aff)|plain }}"
-      style="background:{{ PI[k].color }}18;color:{{ PI[k].color }};border-radius:99px;padding:1px 7px;font-size:.68rem;font-weight:600">
+    {% for k in p.pis %}<span class="cx" title="{{ (PI[k].en)|plain }} · {{ (PI[k].aff)|plain }}"
+      style="--c:{{ PI[k].color }};background:{{ PI[k].color }}18;border-radius:99px;padding:1px 7px;font-size:.68rem;font-weight:600">
       {% if PI[k].our %}★{% endif %}{{ PI[k].ko if PI[k].ko != '—' else PI[k].en }}</span>{% endfor %}
   </div>{% endif %}
   {# 제목 안의 마크다운 강조는 **색**으로 (카드 제목은 이미 굵어 볼드로는 안 갈린다) #}
@@ -328,8 +328,8 @@
     {% if t.session %}<span class="ptype" title="{{ t.session|plain }}" style="min-width:0">{{ t.session|mdlite }}</span>{% endif %}</div>
   <div style="font-weight:600;font-size:.9rem;line-height:1.4;margin-top:7px">{{ t.title_html|safe }}</div>
   {% if t.speaker %}<div class="muted" style="font-size:.76rem;margin-top:4px">{{ t.speaker }}</div>{% endif %}
-  {% if t.pis %}<div style="margin-top:5px">{% for k in t.pis %}<span title="{{ (PI[k].en)|plain }} · {{ (PI[k].aff)|plain }}"
-    style="background:{{ PI[k].color }}18;color:{{ PI[k].color }};border-radius:99px;padding:1px 7px;font-size:.68rem;font-weight:600">
+  {% if t.pis %}<div style="margin-top:5px">{% for k in t.pis %}<span class="cx" title="{{ (PI[k].en)|plain }} · {{ (PI[k].aff)|plain }}"
+    style="--c:{{ PI[k].color }};background:{{ PI[k].color }}18;border-radius:99px;padding:1px 7px;font-size:.68rem;font-weight:600">
     {% if PI[k].our %}★{% endif %}{{ PI[k].ko if PI[k].ko != '—' else PI[k].en }}</span>{% endfor %}</div>{% endif %}
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;gap:8px">
     <span class="mono muted" title="{{ t.id|plain }}"
@@ -410,7 +410,7 @@ function paintFav(){
   var f=favSet();
   document.querySelectorAll('.favbtn').forEach(function(b){
     var on=f.has(b.dataset.id);
-    b.textContent=on?'★':'☆'; b.style.color=on?'#f59e0b':'#d1d5db';
+    b.textContent=on?'★':'☆'; b.style.color=on?'var(--amber)':'var(--muted)';
   });
   var n=document.getElementById('favn'); if(n)n.textContent=f.size;
 }

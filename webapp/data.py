@@ -4079,7 +4079,7 @@ SYSCLASS_LABEL = {
     "Li_cathode_or_cell": ("Li 양극·셀", "#be123c", "전해질이 아님 — 다른 층"),
     "other_ion_carrier":  ("타 이온 운반체", "#65a30d", "Na⁺·F⁻ 등 — 운반체가 다름"),
     "proton_or_oxide_ion": ("양성자·산화물이온", "#6b7280", "⛔ 운반체·온도역이 완전히 다름"),
-    "other":              ("기타", "#9ca3af", "분류 보류"),
+    "other":              ("기타", "#6b7280", "분류 보류"),
 }
 
 

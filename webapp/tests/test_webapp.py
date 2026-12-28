@@ -4718,3 +4718,78 @@ def test_late_axis_tags_are_reported_not_silently_dropped():
         finally:
             bi.LITDB = _orig
             bi.LATE_AXIS_TAGS.clear()
+
+
+def _light_boxes_without_ink(html):
+    """안쪽 스타일로 밝은 바탕을 깔고 글자색을 안 적은 곳의 바탕색 (어두운 모드에서 흰 글자가 된다)."""
+    import re as _re
+
+    def lum(h):
+        h = h.lstrip("#")
+        h = "".join(x * 2 for x in h) if len(h) == 3 else h
+        v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    out = []
+    for m in _re.finditer(r'style="([^"]*)"', html):
+        b = _re.search(r"background(?:-color)?:\s*(#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3}))(?![0-9a-fA-F])", m.group(1))
+        if b and lum(b.group(1)) > .6 and not _re.search(r"(?<![-\w])color:\s*#", m.group(1)):
+            out.append((b.group(0).split(":")[0], b.group(1).lower()))
+    return out
+
+
+def test_light_boxes_stay_readable_in_dark_mode():
+    """12-29: 인용 보류 경고 (`/sdcp`) 를 비롯한 밝은 상자의 글자가 어두운 모드에서 대비 1.02 – 1.15 로 안 읽혔다.
+    style.css 가 그 상자 안에서만 토큰을 밝은 판으로 되돌린다 — 목록 밖의 밝은 바탕이 새로 생기면 여기서 걸린다."""
+    import re as _re
+    css = (D.ROOT / "webapp" / "static" / "css" / "style.css").read_text(encoding="utf-8")
+    m = _re.search(r":where\(:is\(([^{]*)\)\)\{(.*?)\n\}", css, _re.S)
+    assert m, "⛔ 밝은 상자의 토큰을 되돌리는 규칙이 사라졌다"
+    known = _re.findall(r'background:(#[0-9a-f]{3,6})"', m.group(1))
+    assert "#fff" in known and len(known) >= 15, known
+
+    def ok(prop, h):  # [style*="background:#fff"] 는 #fffbeb 도 잡는다 · 'background: #…' · 'background-color' 는 못 잡는다
+        return prop == "background" and any(h.startswith(k) for k in known)
+    bad = []
+    for f in sorted((D.ROOT / "webapp" / "templates").glob("*.html")):
+        t = f.read_text(encoding="utf-8")
+        bad += [(f.name, h) for prop, h in _light_boxes_without_ink(t) if not ok(prop, h)]
+    assert not bad, f"⛔ 어두운 모드에서 안 읽히는 밝은 상자 — .callout 을 쓰거나 style.css 의 목록에 더한다: {bad}"
+
+    # 되돌리는 값은 밝은 판의 값과 같다 (한쪽만 고치면 갈라진다)
+    tok = lambda b: dict(_re.findall(r"(--[a-z0-9-]+):([^;]+);", b))
+    root = tok(css[css.index(":root{"):css.index("color-scheme:light")])
+    isle = tok(m.group(2))
+    assert {"--card", "--text", "--muted", "--red"} <= set(isle), sorted(isle)
+    diff = {k: (v, root.get(k)) for k, v in isle.items() if root.get(k) != v}
+    assert not diff, f"⛔ 밝은 상자의 토큰이 밝은 판과 다르다: {diff}"
+    assert "color:var(--text)" in m.group(2)
+
+    # ⛔ 음성: 목록에 없는 밝은 바탕을 잡고, 글자색을 적은 상자와 어두운 바탕은 안 잡는다
+    seen = _light_boxes_without_ink('<p style="background:#d9f99d">a</p><p style="background:#d9f99d;color:#1a2230">b</p>'
+                                    '<p style="background:#be123c">c</p>')
+    assert seen == [("background", "#d9f99d")] and not ok(*seen[0]), seen
+
+
+def _copied_rules_with_vars(css, pattern):
+    """공유 보고서 (iframe) 안으로 옮겨지는 규칙 가운데 이 앱의 변수를 쓰는 것 — 거기서는 정의가 없어 색이 사라진다."""
+    import re as _re
+    css = _re.sub(r"/\*.*?\*/", "", css, flags=_re.S)
+    out = [sel.strip() for sel, body in _re.findall(r"([^{}]+)\{([^{}]*)\}", css) if _re.search(pattern, sel) and "var(" in body]
+    return out + [n for n, body in _re.findall(r"@keyframes\s+(dn[\w-]*)\s*\{((?:[^{}]*\{[^{}]*\})*)", css) if "var(" in body]
+
+
+def test_rules_copied_into_reports_carry_their_own_colours():
+    """12-29: 형광펜 색을 변수로 바꿨더니 공유 보고서 안에서 칠한 곳이 투명해졌다. 브라우저 시험이 잡았지만 그 시험은
+    노랑 하나만 보고 도구가 없으면 건너뛴다 — 옮겨지는 규칙 전부를 글자로도 본다 (고르는 무늬는 docnote.js 에서 읽는다)."""
+    import re as _re
+    js = (D.ROOT / "webapp" / "static" / "js" / "docnote.js").read_text(encoding="utf-8")
+    m = _re.search(r"var BODY_CSS = /(.+)/;", js)
+    assert m, "⛔ docnote.js 에서 옮길 규칙을 고르는 무늬를 못 찾았다"
+    css = (D.ROOT / "webapp" / "static" / "css" / "style.css").read_text(encoding="utf-8")
+    assert len(_re.findall(m.group(1), css)) >= 15, "⛔ 옮길 규칙이 style.css 에 거의 없다 — 무늬가 어긋났다"
+    assert _copied_rules_with_vars(css, m.group(1)) == []
+    # ⛔ 음성: @media 안쪽과 반짝임까지 잡고, 옮겨지지 않는 규칙은 안 잡는다
+    bad = ("mark.dn-pen{background:var(--x)} .btn{color:var(--y)} @media print{mark.dn-hl{color:var(--z)}}"
+           "@keyframes dnflash{0%{background:var(--w)}100%{background:none}}")
+    assert _copied_rules_with_vars(bad, m.group(1)) == ["mark.dn-pen", "mark.dn-hl", "dnflash"]

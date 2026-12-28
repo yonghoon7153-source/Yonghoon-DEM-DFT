@@ -19,7 +19,7 @@
   {% set n = d.counts_by_system_class.get(cls, 0) %}
   {% if n %}
   <div class="card" style="padding:10px 14px;border-left:3px solid {{ lab[1] }};min-width:170px">
-    <div style="font-weight:600;font-size:.84rem;color:{{ lab[1] }}">{{ lab[0] }}
+    <div class="cx" style="--c:{{ lab[1] }};font-weight:600;font-size:.84rem">{{ lab[0] }}
       <span class="mono" style="font-size:1rem;margin-left:4px">{{ n }}</span></div>
     <div class="muted" style="font-size:.72rem;margin-top:3px">{{ lab[2] }}</div>
   </div>
@@ -64,10 +64,10 @@
     <th title="원문이 'Not discussed.' 로 표시한 범주 수 — 클수록 다루는 축이 좁다">미기술</th></tr></thead>
   <tbody>
   {% for r in d.papers %}
-  {% set lab = LAB.get(r.system_class, ('기타','#9ca3af','')) %}
+  {% set lab = LAB.get(r.system_class, ('기타','#6b7280','')) %}
   <tr data-q="{{ (r.title ~ ' ' ~ (r.material or '') ~ ' ' ~ (r.journal or '') ~ ' ' ~ (r.doi or ''))|lower }}">
     <td class="mono">{{ r.id }}</td>
-    <td><span style="background:{{ lab[1] }}18;color:{{ lab[1] }};border-radius:99px;padding:1px 8px;font-size:.7rem;font-weight:600">{{ lab[0] }}</span>
+    <td><span class="cx" style="--c:{{ lab[1] }};background:{{ lab[1] }}18;border-radius:99px;padding:1px 8px;font-size:.7rem;font-weight:600">{{ lab[0] }}</span>
       {% if r._reclassified %}<span title="{{ r._reclassified|plain }}" class="muted" style="font-size:.68rem">⚠</span>{% endif %}</td>
     <td class="mono">{{ r.year }}</td>
     <td style="font-size:.8rem;max-width:380px">{{ r.title }}

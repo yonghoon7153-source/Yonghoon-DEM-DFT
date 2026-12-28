@@ -132,7 +132,7 @@
       </ul>
     </div>
     <div style="border:1px solid #be123c;border-radius:8px;padding:9px 12px">
-      <b style="color:#be123c">⛔ 말할 수 없다</b>
+      <b style="color:var(--red)">⛔ 말할 수 없다</b>
       <ul style="margin:6px 0 0;padding-left:18px;font-size:.85rem;line-height:1.6">
         <li><b>절대값</b> — 전도도 mS/cm, 장벽 eV 를 그대로 인용 금지</li>
         <li><b>승인된 1위</b> — current ranking 0종이다</li>
@@ -240,7 +240,7 @@
   {% for key, val, label, note in T.tiles if archive or key != 'historical_snapshot_species' %}
   <div class="st{% if val == 0 %} st-zero{% endif %}" title="{{ note|plain }}">
     <div class="st-v">{{ val }}</div><div class="st-l">{{ label }}</div>
-    <div class="st-l" style="opacity:.8">{{ note }}</div>
+    <div class="st-l">{{ note }}</div>
   </div>
   {% endfor %}
 </div>
@@ -271,7 +271,7 @@
 <div class="card" style="border-left:4px solid #be123c">
   <h3 style="margin-top:0">§4b 셀 정책 — <b>{{ p4b.table_title }}</b>
     <span class="lv lv-a">심화</span>
-    {% if not p4b.citable %}<span class="claim-mark" style="color:#be123c">[⛔미완·인용금지]</span>{% endif %}
+    {% if not p4b.citable %}<span class="claim-mark" style="color:var(--red)">[⛔미완·인용금지]</span>{% endif %}
   </h3>
 
   {% if not p4b.citable %}
@@ -432,13 +432,13 @@
       <th>출처</th><th>평균 지표</th><th>순위 지표</th></tr></thead><tbody>
       <tr><td><b>Kalikadien 2026</b> <span class="muted">(우리와 같은 UMA-s-1.1 을 제3자가 감사)</span></td>
           <td>R² 0.96–0.97 · RMSE 2.4–4.9 kJ/mol</td>
-          <td><b style="color:#be123c">Spearman 신뢰율 44–84 %</b> · 역순위 2건</td></tr>
+          <td><b style="color:var(--red)">Spearman 신뢰율 44–84 %</b> · 역순위 2건</td></tr>
       <tr><td><b>UMA 원논문</b> <span class="muted">부록 G</span></td>
           <td>WBM 20.2 meV/atom</td>
-          <td><b style="color:#be123c">우리 버전·우리 task(`omat`) 가 결합영역 밖에서 비물리적 요동</b></td></tr>
+          <td><b style="color:var(--red)">우리 버전·우리 task(`omat`) 가 결합영역 밖에서 비물리적 요동</b></td></tr>
       <tr><td><b>우리 Li₃PS₄ 힘 벤치</b></td>
           <td>MAE 30.0 meV/Å <span class="muted">(전용 모델보다 좋다)</span></td>
-          <td><b style="color:#be123c">최악 0.477 eV/Å = 평균의 16배</b></td></tr>
+          <td><b style="color:var(--red)">최악 0.477 eV/Å = 평균의 16배</b></td></tr>
     </tbody></table></div>
     <p style="font-size:.88rem;margin:8px 0 4px">
       ⛔ <b>저자의 면책을 우리 실패에 쓰면 안 된다.</b> Kalikadien 은
@@ -481,17 +481,17 @@
       <th>단계</th><th>저쪽</th><th>우리</th><th>지금</th></tr></thead><tbody>
       <tr><td><b>① 설계공간</b></td>
           <td>연속 5축 · LHS 1911점</td>
-          <td><b style="color:#be123c">차원 하나가 상수</b> — <code>concentration</code> 3,615행 전부 0.25</td>
+          <td><b style="color:var(--red)">차원 하나가 상수</b> — <code>concentration</code> 3,615행 전부 0.25</td>
           <td><span class="badge warn">미착수</span> A4(비용&gt;0)</td></tr>
       <tr><td><b>② 표본 설계</b></td>
           <td>사람이 균등하게 깖 → 함정 회피</td>
-          <td><b style="color:#be123c">화학이 표본을 정함</b> — 후보 15~150(10배),
+          <td><b style="color:var(--red)">화학이 표본을 정함</b> — 후보 15~150(10배),
               후보 수↔챔피언 r=+0.321 = best-of-N 인공물</td>
           <td><span class="badge ok">도구 준비</span> <code>--fixed_n</code></td></tr>
       <tr><td><b>③ 목적 상관</b></td>
           <td>Pareto <b>전에</b> 목적쌍 산점도 → σ↔Q_CC 가 좁은 띠라 σ 는 −2.9 %,
               독립축 Damage 만 −64.5 %</td>
-          <td><b style="color:#be123c">한 번도 안 봄</b> — 가중합으로 충돌을 뭉갬</td>
+          <td><b style="color:var(--red)">한 번도 안 봄</b> — 가중합으로 충돌을 뭉갬</td>
           <td><span class="badge ok">측정함</span> ↓</td></tr>
     </tbody></table></div>
 
@@ -1177,7 +1177,7 @@
       <tr {% if k in ('SE_LPSCl','Li_anode') %}class="row-warn"{% endif %}>
         <td class="mono">{{ k }}</td>
         <td>{{ g.pass }}/{{ g.n }}</td>
-        <td {% if g.kill > 10 %}style="font-weight:700;color:#dc2626"{% endif %}>{{ g.kill }}</td>
+        <td {% if g.kill > 10 %}style="font-weight:700;color:var(--red)"{% endif %}>{{ g.kill }}</td>
         <td class="mono">{{ g.median }}</td><td class="mono muted">{{ g.worst }}</td>
         <td style="font-size:.76rem">{{ g.unique_kill_vs_core|join(', ') or '—' }}</td></tr>
     {% endfor %}
@@ -1191,9 +1191,9 @@
       <div style="font-size:.82rem;margin-top:8px">
         <div><span class="muted">G1–G4 통과 (기존)</span> —
           <span class="mono">{{ S.T9_interface_axes.core_survivors_before|join(' · ') }}</span></div>
-        <div style="margin-top:6px;color:#dc2626"><b>SE·Li 축에서 탈락</b> —
+        <div style="margin-top:6px;color:var(--red)"><b>SE·Li 축에서 탈락</b> —
           <span class="mono">{{ S.T9_interface_axes.core_killed_by_SE_or_Li|join(' · ') }}</span></div>
-        <div style="margin-top:6px;color:#047857"><b>전 축 통과</b> —
+        <div style="margin-top:6px;color:var(--green)"><b>전 축 통과</b> —
           <span class="mono" style="font-size:1rem">{{ S.T9_interface_axes.core_survivors_after|join(' · ') }}</span></div>
       </div>
       <div class="callout cal-warn" style="margin-top:10px;font-size:.78rem">{{ S.T9_interface_axes.note_survivors|bold }}</div>

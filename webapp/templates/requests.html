@@ -42,9 +42,9 @@
 <div class="card">
   <h2 style="margin-top:0">지금 상태 <span class="sub">{{ ledger|length }}건</span></h2>
   <p>
-    <strong style="color:#0d9488">완료 {{ done|length }}</strong> ·
-    <strong style="color:#c05621">부분 {{ partial|length }}</strong> ·
-    <strong style="color:#be123c">막힘 {{ blocked|length }}</strong>
+    <strong style="color:var(--teal)">완료 {{ done|length }}</strong> ·
+    <strong style="color:var(--orange)">부분 {{ partial|length }}</strong> ·
+    <strong style="color:var(--red)">막힘 {{ blocked|length }}</strong>
   </p>
   {% for r in ledger %}
   <div class="rq rq-{{ r.mark }}">

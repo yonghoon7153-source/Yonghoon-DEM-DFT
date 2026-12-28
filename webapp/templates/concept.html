@@ -319,10 +319,10 @@
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.saved && d.saved.length){ location.reload(); }
-        else st.innerHTML = '<b style="color:#dc2626">실패</b> — ' +
+        else st.innerHTML = '<b style="color:var(--red)">실패</b> — ' +
           ((d.rejected || []).join(', ') || '허용되지 않는 형식');
       })
-      .catch(function(){ st.innerHTML = '<b style="color:#dc2626">업로드 실패</b>'; });
+      .catch(function(){ st.innerHTML = '<b style="color:var(--red)">업로드 실패</b>'; });
   };
 
   window.attOpen = function(rel, name, kind){

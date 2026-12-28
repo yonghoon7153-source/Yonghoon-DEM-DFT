@@ -74,20 +74,20 @@
 {% for v in revisions %}
 <details class="card" style="margin-top:12px;padding:16px 20px;border-left:3px solid #dc2626">
   <summary style="cursor:pointer;font-weight:600;font-size:.94rem">
-    <span class="mono" style="color:#dc2626">{{ v.id }}</span> {{ v.title|mdlite }}
+    <span class="mono" style="color:var(--red)">{{ v.id }}</span> {{ v.title|mdlite }}
     <span class="muted" style="font-weight:400;font-size:.74rem">· {{ v.date }}</span>
   </summary>
 
   <div style="margin-top:12px">
-    <div style="font-size:.78rem;font-weight:600;color:#6b7280;letter-spacing:.03em">① 우리가 주장했던 것</div>
+    <div style="font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.03em">① 우리가 주장했던 것</div>
     <div style="font-size:.84rem;margin-top:4px">{{ v.claimed|bold }}</div>
   </div>
   <div style="margin-top:12px">
-    <div style="font-size:.78rem;font-weight:600;color:#dc2626;letter-spacing:.03em">② 무엇이 틀렸나</div>
+    <div style="font-size:.78rem;font-weight:600;color:var(--red);letter-spacing:.03em">② 무엇이 틀렸나</div>
     <div style="font-size:.84rem;margin-top:4px">{{ v.wrong|bold }}</div>
   </div>
   <div style="margin-top:12px">
-    <div style="font-size:.78rem;font-weight:600;color:#6b7280;letter-spacing:.03em">③ 어떻게 알았나</div>
+    <div style="font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.03em">③ 어떻게 알았나</div>
     <div style="font-size:.84rem;margin-top:4px">{{ v.how_found|bold }}</div>
   </div>
 
@@ -101,7 +101,7 @@
   {% endif %}
 
   <div style="margin-top:12px">
-    <div style="font-size:.78rem;font-weight:600;color:#047857;letter-spacing:.03em">④ 지금 무엇을 아나</div>
+    <div style="font-size:.78rem;font-weight:600;color:var(--green);letter-spacing:.03em">④ 지금 무엇을 아나</div>
     <div style="font-size:.84rem;margin-top:4px">{{ v.now_known|bold }}</div>
   </div>
 
@@ -313,7 +313,7 @@
     <td class="num mono">{{ '%.4f'|format(r.force_scale_eV_per_A)|mdlite }}</td>
     <td class="num mono">{{ '%.4f'|format(r.median)|mdlite }}</td>
     <td class="num mono">{{ '%.4f'|format(r.relative_median)|mdlite }}</td>
-    <td class="num mono" style="color:#b91c1c">{{ r.n_above_fixed|mdlite }}/{{ r.n_frames }}</td>
+    <td class="num mono" style="color:var(--red)">{{ r.n_above_fixed|mdlite }}/{{ r.n_frames }}</td>
     <td class="num mono" style="font-weight:700">{{ r.n_above_scaled|mdlite }}/{{ r.n_frames }}</td></tr>
   {% endfor %}
   </tbody></table></div>

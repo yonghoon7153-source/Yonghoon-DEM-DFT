@@ -25,6 +25,8 @@
     --nd:#a78bfa; --nd-soft:#2a2145; --ox:#fb7185; --ox-soft:#3a1b25;
     --warn:#fcd34d; --warn-soft:#3a3113; --ok:#2dd4bf;
   }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) :where(a){color:var(--nd)} }
+  :root[data-theme="dark"] :where(a){color:var(--nd)}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
        font:400 16px/1.7 "IBM Plex Sans",system-ui,-apple-system,sans-serif;

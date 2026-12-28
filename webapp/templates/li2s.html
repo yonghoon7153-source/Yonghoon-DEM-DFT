@@ -35,7 +35,7 @@
 
   <div class="grid grid-3" style="margin-top:12px">
     {% for b in br.blocks %}
-    <div><div style="font-weight:600;color:#0f766e;font-size:.86rem">{{ b.title }}</div>
+    <div><div style="font-weight:600;color:var(--teal);font-size:.86rem">{{ b.title }}</div>
       <div style="font-size:.82rem;margin-top:4px;line-height:1.6">{{ b.body|bold }}</div></div>
     {% endfor %}
   </div>
@@ -74,11 +74,11 @@
 
   <div class="grid grid-2" style="margin-top:12px">
     <div class="card" style="padding:12px 16px;border-left:3px solid #16a34a">
-      <div style="font-weight:600;color:#16a34a;font-size:.86rem">말할 수 있는 것</div>
+      <div style="font-weight:600;color:var(--green);font-size:.86rem">말할 수 있는 것</div>
       <ul style="margin:6px 0 0;padding-left:18px;font-size:.8rem">{% for x in br.can %}<li style="margin-top:4px">{{ x|bold }}</li>{% endfor %}</ul>
     </div>
     <div class="card" style="padding:12px 16px;border-left:3px solid #dc2626">
-      <div style="font-weight:600;color:#dc2626;font-size:.86rem">말하지 않는 것</div>
+      <div style="font-weight:600;color:var(--red);font-size:.86rem">말하지 않는 것</div>
       <ul style="margin:6px 0 0;padding-left:18px;font-size:.8rem">{% for x in br.cannot %}<li style="margin-top:4px">{{ x|bold }}</li>{% endfor %}</ul>
     </div>
   </div>
@@ -133,13 +133,13 @@
 
   <div class="grid grid-2" style="margin-top:14px">
     <div>
-      <div style="font-weight:600;color:#16a34a;font-size:.86rem">✅ 허용 서술 — 이대로만</div>
+      <div style="font-weight:600;color:var(--green);font-size:.86rem">✅ 허용 서술 — 이대로만</div>
       <ol style="margin:6px 0 0;padding-left:20px;font-size:.78rem">
         {% for k, v in cc.allowed.items() %}<li style="margin-top:5px">{{ v|bold }}</li>{% endfor %}
       </ol>
     </div>
     <div>
-      <div style="font-weight:600;color:#dc2626;font-size:.86rem">⛔ 금지 서술</div>
+      <div style="font-weight:600;color:var(--red);font-size:.86rem">⛔ 금지 서술</div>
       <ol style="margin:6px 0 0;padding-left:20px;font-size:.78rem">
         {% for v in cc.forbidden %}<li style="margin-top:5px">{{ v|bold }}</li>{% endfor %}
       </ol>
@@ -276,8 +276,8 @@
       <tbody>
       {% for f in s.facts %}
       <tr>
-        <td style="width:210px;color:#6b7280">{{ f.label }}</td>
-        <td class="mono">{% if f.unread %}<span style="color:#dc2626">— ⚠ 기록에서 못 읽음</span>
+        <td style="width:210px;color:var(--muted)">{{ f.label }}</td>
+        <td class="mono">{% if f.unread %}<span style="color:var(--red)">— ⚠ 기록에서 못 읽음</span>
             {% elif f.value is sequence and f.value is not string %}<ul style="margin:0;padding-left:16px">{% for x in f.value %}<li>{{ x|bold }}</li>{% endfor %}</ul>
             {% else %}{{ f.value|bold }}{% endif %}</td>
         <td class="muted" style="font-size:.72rem">{{ f.note|bold }}</td>
@@ -310,7 +310,7 @@
     <td class="mono">{{ '%.4f'|format(g.rmse_eVA) }}</td>
     <td class="mono">{{ '%.3f'|format(g.rms_ref_eVA) }}</td>
     <td class="mono">{{ '%.2f'|format(g.rel_mae_pct) }}</td>
-    <td class="mono" style="color:{{ '#c05621' if g.softening_slope < 1 else '#0284c7' }}">
+    <td class="mono" style="color:{{ 'var(--orange)' if g.softening_slope < 1 else 'var(--accent)' }}">
       {{ '%.4f'|format(g.softening_slope) }}</td>
   </tr>
   {% endfor %}
@@ -341,13 +341,13 @@
 
 <div class="grid grid-2" style="margin-top:12px">
   <div class="card" style="padding:14px 18px;border-left:3px solid #16a34a">
-    <div style="font-weight:600;color:#16a34a">✅ 답할 수 있는 것</div>
+    <div style="font-weight:600;color:var(--green)">✅ 답할 수 있는 것</div>
     <ul style="margin:8px 0 0;padding-left:18px;font-size:.8rem">
       {% for x in p.scope.can %}<li style="margin-top:4px">{{ x|bold }}</li>{% endfor %}
     </ul>
   </div>
   <div class="card" style="padding:14px 18px;border-left:3px solid #dc2626">
-    <div style="font-weight:600;color:#dc2626">⛔ 답할 수 없는 것</div>
+    <div style="font-weight:600;color:var(--red)">⛔ 답할 수 없는 것</div>
     <ul style="margin:8px 0 0;padding-left:18px;font-size:.8rem">
       {% for k, v in p.scope.cannot.items() %}
       <li style="margin-top:6px"><b>{{ k.replace('_',' ') }}</b> — {{ v|bold }}</li>{% endfor %}

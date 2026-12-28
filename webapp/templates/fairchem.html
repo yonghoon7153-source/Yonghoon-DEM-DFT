@@ -68,7 +68,7 @@
         즉 UMA 로 뽑은 에너지 차는 <strong>PBE 층위의 값</strong>이지 그보다 높은 이론이 아니다.
         실험과 나란히 놓을 때 이 한 줄이 근거가 된다.</p>
       {% if newer %}
-      <p style="font-size:.84rem;color:#c05621">⚠ 레지스트리에 더 새 UMA 가 있다:
+      <p style="font-size:.84rem;color:var(--orange)">⚠ 레지스트리에 더 새 UMA 가 있다:
         {% for m in newer %}<code>{{ m }}</code>{% if not loop.last %} · {% endif %}{% endfor %}
         — <strong>자동으로 올리지 않는다.</strong> 올리면 옛 값과 새 값을 병합하지 말고 전부 다시 뽑는다.</p>
       {% endif %}
@@ -183,7 +183,7 @@
        공식 commit <code>{{ summary.source_commit[:12] }}</code>
        <span class="sub">({{ summary.commit_time }})</span></p>
   {% else %}
-    <p style="color:#be123c">⛔ <strong>무결성 실패 — 이 화면을 공식 스냅샷이라고 인용하지 말 것.</strong>
+    <p style="color:var(--red)">⛔ <strong>무결성 실패 — 이 화면을 공식 스냅샷이라고 인용하지 말 것.</strong>
       {% if ig.mismatch %}내용 다름 {{ ig.mismatch|length }}건{% endif %}
       {% if ig.missing %} · 없음 {{ ig.missing|length }}건{% endif %}</p>
   {% endif %}

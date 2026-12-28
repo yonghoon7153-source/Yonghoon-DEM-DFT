@@ -135,7 +135,7 @@
       <tr>
         <td><code>{{ r.id }}</code></td>
         <td style="white-space:nowrap"><b>{{ r.what }}</b></td>
-        <td><span class="tq-st" style="color:{{ r.color }}">{{ r.status or "?" }}</span></td>
+        <td><span class="tq-st cx" style="--c:{{ r.color }}">{{ r.status or "?" }}</span></td>
         {# 끝난 행(✅ 완료 · ⛔ 폐기)에는 '값 대기' 가 아니라 '해당 없음(종료)' —
            한 달 반 전에 끝난 항목에 '내일 채워진다' 를 붙이지 않는다. #}
         <td>{% if r.pending and r.closed %}<span class="sub">– 해당 없음(종료)</span>

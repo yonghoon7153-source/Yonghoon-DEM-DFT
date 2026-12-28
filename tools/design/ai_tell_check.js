@@ -5,6 +5,7 @@
  *   node tools/design/ai_tell_check.js space/index.html          # 파일 (폴더를 잠깐 서버로 띄운다)
  *   node tools/design/ai_tell_check.js http://127.0.0.1:5300/     # 떠 있는 주소
  *   node tools/design/ai_tell_check.js <대상> --phone | --desktop  # 한 폭만 (기본 = 둘 다)
+ *   node tools/design/ai_tell_check.js <대상> --dark             # 어두운 모드로 (밝은 모드만 재면 안 읽히는 경고 상자를 놓친다 — 12-29)
  *   node tools/design/ai_tell_check.js <대상> --json out.json     # 결과를 JSON 으로도
  *   node tools/design/ai_tell_check.js --selftest                 # 나쁜 페이지는 다 잡고 깨끗한 페이지는 0 인지
  *
@@ -322,7 +323,8 @@ async function auditUrl(pw, url, vp, limit, waitMs) {
   try { browser = await pw.chromium.launch(); }
   catch (e) { browser = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); }
   try {
-    const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: !!vp.phone, hasTouch: !!vp.phone });
+    const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: !!vp.phone, hasTouch: !!vp.phone,
+      colorScheme: vp.dark ? 'dark' : 'light' });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push('pageerror: ' + String(e.message || e).slice(0, 160)));
@@ -378,6 +380,7 @@ async function run(target, args) {
   const vps = [];
   if (!args.includes('--phone')) vps.push({ name: 'desktop', w: 1440, h: 900, phone: false });
   if (!args.includes('--desktop')) vps.push({ name: 'phone', w: 390, h: 844, phone: true });
+  if (args.includes('--dark')) for (const v of vps) { v.dark = true; v.name += ' · 어두운 모드'; }
   const li = args.indexOf('--limit'); const limit = li >= 0 ? parseInt(args[li + 1], 10) || 12 : 12;
   const wi = args.indexOf('--wait'); const waitMs = wi >= 0 ? parseInt(args[wi + 1], 10) || 1500 : 1500;
   const result = { target, viewports: {} };
@@ -465,6 +468,12 @@ async function selftest() {
       ok(s.tellHits === 0 && s.mistakeHits === 0, `깨끗한 페이지 ${vp.w}px = 0 (${s.lines.join(' / ').replace(/\s+/g, ' ')})`);
       ok(g.T4.blocks >= 3 && g.T4.boxed === 0, `깨끗한 페이지 상자 0 (${g.T4.boxed}/${g.T4.blocks})`);
     }
+    // 어두운 모드에서만 안 읽히는 상자 — 바탕은 밝게 박혀 있고 글자색은 모드를 따라간다
+    fs.writeFileSync(path.join(dir, 'dark.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>t</title><style>
+      body{margin:24px;font:16px/1.6 sans-serif;color:#1a2230;background:#fff}@media(prefers-color-scheme:dark){body{color:#e8ebf2;background:#0e1320}}</style></head><body>
+      <p>본문은 두 모드에서 다 읽힌다.</p><p style="background:#fffbeb;padding:12px">이 경고는 어두운 모드에서 안 읽힌다.</p></body></html>`);
+    const li = await auditUrl(pw, base + 'dark.html', dk, 12, 100), da = await auditUrl(pw, base + 'dark.html', { ...dk, dark: true }, 12, 100);
+    ok(li.M1.length === 0 && da.M1.length === 1 && /안 읽힌다/.test(da.M1[0].text), `어두운 모드에서만 걸리는 대비 (밝은 ${li.M1.length} · 어두운 ${da.M1.length})`);
     // 조각 HTML 에 껍데기를 씌우는지 (공유 페이지 규약)
     fs.writeFileSync(path.join(dir, 'frag.html'), '<title>t</title><p>조각 한글 문장입니다 — 글자가 깨지면 안 된다.</p>');
     // 폰 문맥은 isMobile 이라 meta viewport 가 없으면 레이아웃 폭이 980 이 된다 — 껍데기가 viewport 를 넣는지 본다
@@ -479,7 +488,7 @@ async function selftest() {
   const args = process.argv.slice(2);
   let rc;
   if (args.includes('--selftest')) rc = await selftest();
-  else if (!args.length || args[0].startsWith('--')) { console.error('쓰는 법: node tools/design/ai_tell_check.js <파일|주소> [--phone|--desktop] [--json out.json] | --selftest'); rc = 2; }
+  else if (!args.length || args[0].startsWith('--')) { console.error('쓰는 법: node tools/design/ai_tell_check.js <파일|주소> [--phone|--desktop] [--dark] [--json out.json] | --selftest'); rc = 2; }
   else rc = await run(args[0], args.slice(1));
   process.exit(rc);
 })().catch((e) => { console.error(e); process.exit(2); });

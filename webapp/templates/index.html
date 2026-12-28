@@ -181,7 +181,7 @@
 {% for a in sei_axes.axes %}
   <div class="card find-card" style="border-left:3px solid {{ '#15803d' if a.done else '#b45309' }}">
     <div class="fc-t">{{ a.n }}
-      <span class="badge" style="color:{{ '#15803d' if a.done else '#b45309' }};
+      <span class="badge" style="color:{{ 'var(--green)' if a.done else 'var(--amber)' }};
         background:{{ '#dcfce7' if a.done else '#fef3c7' }}">{{ a.state }}</span></div>
     <div class="fc-v" style="font-size:.86rem">{{ a.detail }}</div>
     <div class="fc-n">{{ a.why|mdlite }}</div>
@@ -209,7 +209,7 @@
               style="color:#0369a1;background:#e0f2fe;font-size:.62rem"
               title="4f 를 core 에 둔 PP 로 계산한 값 — 4f-in-valence 시도 3건은 철회됐다">frozen-4f</span>{% endif %}
           <span class="muted mono" style="font-size:.7rem">{{ r.mp.split('_')[0] }}</span></td>
-        <td class="num"{% if r.gap and r.gap < 2 %} style="color:#b91c1c;font-weight:700"{% endif %}>{{ '%.3f'|format(r.gap) }}</td>
+        <td class="num"{% if r.gap and r.gap < 2 %} style="color:var(--red);font-weight:700"{% endif %}>{{ '%.3f'|format(r.gap) }}</td>
         {# 🔴 2026-09-04 — NEB Ea. 전건 셀 수렴 미시험이라 값 옆에 상태를 **항상** 붙인다.
            숫자만 보여주면 인용 가능한 값으로 읽힌다 (sei_neb.json 은 citable=false 다). #}
         <td class="num">
