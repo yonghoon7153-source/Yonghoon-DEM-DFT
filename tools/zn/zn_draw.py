@@ -469,8 +469,8 @@ GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다�
 
 def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
     """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
-    표식 = ("our" | "ref", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
-    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
+    표식 = ("our" | "ref" | "was", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 ("was" 는 앞 값 — 빈 고리라 새 점과 겹쳐도 보인다) · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
+    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
     W, L, R, top, step = 400, col, 390, (26 if band else 8) + (20 if key else 0), 42
     y1 = top + step * len(rows) + 2
     H = y1 + 40
@@ -483,12 +483,13 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
     def zone(a, b, ya, yb):
         return (f'<rect x="{n1(x(a))}" y="{n1(ya)}" width="{n1(x(b) - x(a))}" height="{n1(yb - ya)}" fill="{BAND}"/>'
                 f'<path d="M{n1(x(a))} {n1(ya)}V{n1(yb)}M{n1(x(b))} {n1(ya)}V{n1(yb)}" stroke="{ACC}" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/>')
-    g = [f'<circle cx="{n1(L + 6 + 132 * k)}" cy="10" r="5" fill="{ACC if kind == "our" else REF}"/>' + text(L + 16 + 132 * k, 14, t, 11.5, INK, anchor="start") for k, (kind, t) in enumerate(key)]
+    look = lambda kind, r: f'r="{r + 2}" fill="none" stroke="{REF}" stroke-width="2"' if kind == "was" else f'r="{r}" fill="{ACC if kind == "our" else REF}"'
+    g = [f'<circle cx="{n1(L + 6 + 132 * k)}" cy="10" {look(kind, 5 - 2 * (kind == "was"))}/>' + text(L + 16 + 132 * k, 14, t, 11.5, INK, anchor="start") for k, (kind, t) in enumerate(key)]
     if band:
         g.append(zone(band[0], band[1], top, y1) + text((x(band[0]) + x(band[1])) / 2, top - 8, band[2], 11.5, MUT))
     g += [f'<path d="M{n1(x(t))} {top}V{y1}" stroke="{GRID}" stroke-width="1"/>' for t in ticks]
     g.append(f'<path d="M{L} {y1}H{R}" stroke="{REF}" stroke-width="1"/>')
-    g += [f'<path d="M{n1(x(t))} {y1}v4" stroke="{REF}" stroke-width="1"/>' + text(x(t), y1 + 16, ("−" if t < 0 else "") + f"{abs(t):g}", 11.5, MUT) for t in ticks]
+    g += [f'<path d="M{n1(x(t))} {y1}v4" stroke="{REF}" stroke-width="1"/>' + text(min(x(t), W - 2 - 3.2 * len(f"{t:g}")), y1 + 16, ("−" if t < 0 else "") + f"{abs(t):g}", 11.5, MUT) for t in ticks]
     g.append(text((L + R) / 2, H - 5, title, 12, INK))
     for k, (name, sub, marks) in enumerate(rows):
         ym = top + step * (k + 0.5) + 1
@@ -504,7 +505,7 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
                          + text(x(m[2]) + 7, ym + 4.5, m[3], 12.5, INK, True, "start"))
             else:
                 kind, v, t, side, *under = m
-                g.append(f'<g>{tip}{signed(v)} eV</title><circle cx="{n1(x(v))}" cy="{n1(ym)}" r="6" fill="{ACC if kind == "our" else REF}" stroke="#fff" stroke-width="2"/></g>'
+                g.append(f'<g>{tip}{signed(v)} eV</title><circle cx="{n1(x(v))}" cy="{n1(ym)}" {look(kind, 6)}{'' if kind == "was" else ' stroke="#fff" stroke-width="2"'}/></g>'
                          + text(x(v) + (11 if side == "right" else -11), ym + 4.5, t, 12.5, INK, True, "start" if side == "right" else "end")
                          + "".join(text(x(v) + (-6 if side == "right" else 6), ym + 19, u, 11, MUT, anchor="start" if side == "right" else "end") for u in under))
     return f'<div class="chart">{svg(W, H, label, "".join(g))}</div>'
@@ -572,10 +573,10 @@ def fig_chain(starts=STARTS, where=CHAINS):
         if b[k] is not None and (b[k] - lo) / (hi - lo) > 0.78 - 0.56 * (side == "left") and side == "right" or b[k] is not None and side == "left" and (b[k] - lo) / (hi - lo) < 0.22:
             side = "left" if side == "right" else "right"
         rows.append((name, sub + ("" if b[k] is not None else ", not bound" if "둘 다" in said[k] else ", one length only"),
-                     ([("ref", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
+                     ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
                 "Change of five energies when the PAA chain grows from 2 to 3 units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
-                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("ref", "1 to 2 units"), ("our", "2 to 3 units")])
+                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", "1 to 2 units"), ("our", "2 to 3 units")])
 
 
 FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
@@ -642,6 +643,13 @@ def selftest():
     def spots(t, col):
         return [float(v) for v in re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{col}"', t)]
 
+    def rings(t):
+        return [float(v) for v in re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="8" fill="none" stroke="{REF}"', t)]
+
+    def inside(t):
+        """축의 숫자가 그림 폭 (400) 안에 다 들어가나 — 한 글자를 6.4 px 로 본다."""
+        return all(3.2 * len(s) <= float(x) <= 400 - 3.2 * len(s) for x, s in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle"[^>]*>(−?[\d.]+)</text>', t))
+
     def value(t, px, lo, hi, col=128):
         return lo + (px - col) * (hi - lo) / (390 - col)
     e2 = fig_exchange_gate()
@@ -664,8 +672,9 @@ def selftest():
         ok(refused(lambda: fig_chain(where=tmp), "아직 없다"), "⛔음성: 판독 파일이 없으면 그리지 않는다")
         put_chain()
         c = fig_chain(where=tmp)
-        ok([round(value(c, v, -0.2, 0.15), 2) for v in spots(c, ACC)] == [-0.03, 0.03, 0.06, -0.14] and [round(value(c, v, -0.2, 0.15), 2) for v in spots(c, REF)] == [-0.04, 0.06, 0.10, -0.01, -0.01] and "−0.140" in c and "one length only" in c
+        ok([round(value(c, v, -0.2, 0.15), 2) for v in spots(c, ACC)] == [-0.03, 0.03, 0.06, -0.14] and [round(value(c, v, -0.2, 0.15), 2) for v in rings(c)] == [-0.04, 0.06, 0.10, -0.01, -0.01] and not spots(c, REF) and "−0.140" in c and "one length only" in c
            and not re.search("[\u3130-\u318f\uac00-\ud7a3]", c), "사슬 그림: 점 아홉이 제 값의 자리에 있다 · 한쪽만 붙은 것은 점을 안 찍고 글로 적는다 · 한글 없음")
+        ok(all(inside(t) for t in (c, e2, w1)) and ">0.15</text>" in c, "점 그림 셋: 축의 숫자가 그림 밖으로 안 나간다")
         z = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', c).groups()]
         ok(abs(value(c, z[0], -0.2, 0.15) + 0.05) < 1e-3 and abs(value(c, z[0] + z[1], -0.2, 0.15) - 0.05) < 1e-3, "사슬 그림: 문턱 ±0.05 가 제자리다")
         put_chain({**i3, 2: (-0.14, None)}, last="둘 다 안 붙음")
