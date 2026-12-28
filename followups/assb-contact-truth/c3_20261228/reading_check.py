@@ -101,14 +101,15 @@ def unpressed_job(t):
 
 
 def unpressed():
-    print("## 안 누른 셀의 한 바퀴 용량 변화 (Q_a − Q_b · 활물질 전체의 몫 · t1 10 h) — 느린 입자가 있을 때와 없을 때")
-    ts = [t for t in R.truths() if t["group"] in ("N0", "N2") and t["t1"] == 10]
+    print("## 안 누른 셀의 한 바퀴 용량 변화 (Q_a − Q_b · 활물질 전체의 몫 · t1 10 h) — N0 고른 본체 · N2 느린 입자 5 % · N4 느린 입자 없이 확산이 10 배 느리거나 (D0.1) 크기가 다른 두 무리로 된 (two) 본체")
+    ts = [t for t in R.truths() if t["group"] in ("N0", "N2", "N4") and t["t1"] == 10]
     with ProcessPoolExecutor(4) as pool:
         got = dict(pool.map(unpressed_job, ts))
-    for g in ("N0", "N2"):
+    for g in ("N0", "N2", "N4"):
         v = {k: x for k, x in got.items() if k.startswith(g)}
         lo, hi = min(v, key=v.get), max(v, key=v.get)
         print(f"  {g}: {v[lo]:+.5f} ({lo}) – {v[hi]:+.5f} ({hi})")
+    print("  N4 줄마다: " + " · ".join(f"{k[3:]} {x:+.5f}" for k, x in got.items() if k.startswith("N4")))
     print("  용량 문턱: " + " · ".join(f"{nz} {J.q_crit(nz):.4f}" for nz in J.NOISE))
 
 

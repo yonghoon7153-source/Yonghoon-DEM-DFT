@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/reading_check.py /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c3_20261228/tables /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c3/fix4/final_tmp/reading unpressed
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-28T02:33:38Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 1c72ddf8515b00c38c251ad650c0c0c5d72f0800
+copy_dirty: 0
+disk_free_start: 53933744128
+end_utc: 2026-12-28T02:33:45Z
+rc: 0
+elapsed_s: 7.07
+disk_free_end: 53933735936
+mem_peak_B: 877527040
