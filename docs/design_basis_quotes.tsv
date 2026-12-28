@@ -1,5 +1,5 @@
 # 근거 지도 (docs/design_basis.md) 의 숫자가 선 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (그대로) · 검사 = scripts/check_method_discipline.py 규칙 P
-# 논문 가지 판 0b3c306dd
+# 논문 가지 판 b8d947f0d
 ai2011_rolling_resistance_contact_models_dem	114	준정적 계에서 *"non-stop oscillating torque"* · *"should be used with care"* · Δt 가 *"sufficiently small"* (p.279)
 alabdali2023_cgmd_wet_manufacturing_ssb_cathode	136	**0.005 S m⁻¹** (= **0.05 mS/cm**)
 alizadeh2018_dem_adhesion_calibration_segregation_heap	95	Γ_EP ≅ **2γ_PEG = 0.086 J m⁻²**
@@ -788,3 +788,14 @@ liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	27
 nairn2018_mpm_generalized_contact_adhesion_frictional_heating	53	셀 크기를 바꾼 자료가 없다.
 zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	25	| 단단한 입자가 하중을 얼마나 지나 | **재지 않았다.**
 liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	122	| LPSC 기공 % `[판독]` | 17.91 | 16.94 | 15.51 | 12.94 | 12.20 | **10.95** |
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	285	속 입자 50 개 (EV) + 둘레 입자 296 개 = 346 개
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	287	메시는 Fig. 1 에 보이는 것 하나다
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	73	≈ **12.5 요소 / 지름**
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	74	≈50 개
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	275	힘 0 에서 a/a0 0.31–0.69 · 접촉 손실 16–35 % · 되돌아옴 배수 0.95–0.72 · p_f ≈0.3–7 MPa
+miss2026_insitu_conductivity_porosity_pressure_compaction	334	CAM 의 7.9 % 는 **위 끝 · 불확실**
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	24	LR 은 0.01 칸 안, DF 는 0.01 (격자선 위) ↔ 0.28 칸 (칸 가운데), CP 0.8 은 0.07 ↔ 0.31, 속도만 보면 0.93 ↔ 1.43 칸 이르다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	24	**빼지 않고 50 MPa 로 내리면 −44 ~ −48 %** (2 MPa 까지면 −69 ~ −87 %) · **2 MPa 까지 뺐다가 50 MPa 를 다시 걸면 −67 ~ −76 %**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	25	**−1 ~ +6 %** (−14 ~ −42 %) · **−15 ~ −23 %** (복합 넷)
+yano2024_eepa_binary_mixture_plasticity_compression_dem	157	0.038 · 3.8 % | 0.037 · 3.8 % | 0.028 · 2.9 % | 0.029 · 3.0 %
+zhou2019_mpfem_2d_copper_powder_die_compaction_release	119	*"When the pressure is completely removed, the bottom of the compact cracked due to the absence of any binder."*

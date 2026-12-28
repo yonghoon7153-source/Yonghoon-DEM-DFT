@@ -1,0 +1,348 @@
+# 단계 5 (누르고 놓기) 근거의 숫자가 온 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (글자 그대로)
+# 논문 가지 판 b8d947f0d
+armstrong1974_elastic_recovery_surface_area_compacted_powders	22	phenacetin **8.0%**, magnesium carbonate **4.3%**
+armstrong1974_elastic_recovery_surface_area_compacted_powders	24	phenacetin **3.6%**, Mg carbonate **<2%**로 낮아지고
+athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation	26	20 초에 +0.096 µm (+7.9 %), 65 초에 +0.144 µm (+11.4 %)
+athanasiou2022_sulfide_glass_rate_dependent_viscoplastic_indentation	27	변위를 묶고 응력이 주는 것을 잰 시험이 없다
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	27	한 번 떨어지면 α 를 0 으로 되돌린다
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	29	*"contact areas decrease down to zero in the case of full unloading"*
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	86	**두 면을 함께 떼는 일**
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	110	평균 응력 13.8 → 0 MPa 에서 **+0.26 %**
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	112	= **−1.3 %** (γ 10) · 34.60 → 33.76 = **−2.4 %** (γ 1)
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	134	| 부착 에너지 γ | 1 · 10 J/m² | 두 면 함께 |
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	166	| 13.71 | 13.87 MPa | **1.01** |
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	168	| 일축 **인장** 강도 | ≈0.3 ± 0.1 | 4.29 | ≈14 |
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	285	속 입자 50 개 (EV) + 둘레 입자 296 개 = 346 개
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	287	메시는 Fig. 1 에 보이는 것 하나다
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	305	α = σ_max / (p₀ + σ_max)
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	307	**접촉면 조각마다** 따로 기억한다
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	308	**떨어지면 α 를 0 으로 되돌린다**
+audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	457	납은 탄성 회복이 거의 없다
+baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet	40	압입 4.53 · 8.74 · 12.07 GPa (58 · 67 · 80 %)
+baranowski2016_li3ps4_nanoindentation_ultrasonic_modulus_porous_pellet	99	296 → 80 (83.4–85.3)
+bardenhagen2001_mpm_improved_contact_granular_stress_waves	22	uniform un-straining will result in bodies of different materials experiencing free separation at different times during departure
+bardenhagen2001_mpm_improved_contact_granular_stress_waves	69	**압축 (< 0) 이면 마찰 접촉 유지**, 아니면 자유 분리
+bardenhagen2001_mpm_improved_contact_granular_stress_waves	182	no more than two bodies
+benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem	164	목표 두께에서 **4 ms 유지 (353 K)**
+benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem	170	**CUP 10.0 % · WIP 2.9 %**
+berkenkemper2023_compressibility_descriptors_binary_mixtures_deformation	124	| MCC_HPC | 8.94 | 8.49 | 8.23 | 8.00 | 7.66 | 7.33 | 6.99 | 6.30 | 5.36 |
+berkenkemper2023_compressibility_descriptors_binary_mixtures_deformation	125	| MCC_DCP | 2.48 | 2.96 | 2.91 | 3.22* | 3.49 | 3.67 | 4.12 | 4.68 | 5.36 |
+berkenkemper2023_compressibility_descriptors_binary_mixtures_deformation	126	| TA_DCP | 2.48 | 2.57* | 2.62* | 2.65 | 2.73 | 2.86 | 3.03 | 3.21 | 3.52 |
+bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio	4	하중은 계산하지 않았다
+bouvard1991_percolation_coordination_binary_powder_mixture_size_ratio	48	**f_p ≈0.36 · 0.38 · 0.32 · 0.20 · 0.14** (고체 기준)
+castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review	21	떼는 힘 ÷ 입자 하나의 무게
+castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review	69	TA005: 누른 힘 8 → 51 nN 에서 떼는 힘 가운데값 14.8 → 32 nN
+castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review	70	인장 항복 응력이 약 10 분 → 하루 안팎에 TA005 22.5 → 41.9 Pa (1.86 배)
+castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review	101	**F_a = (9π/4H³)^(1/2)·w·E·√P** (식 85)
+cho2026_pore_network_homogeneity_powder_compacted_se_separator	110	**일축 냉간 가압 110–440 MPa · 2 분**
+cummins2002_implicit_mpm_granular_newton_krylov	331	지름 8–32 칸 · 격자 수렴 없음
+cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem	19	활물질의 하중 몫도, 압밀 중 NMC 입자에 걸린 힘도 원문 · SI · 공개 자료 어디에도 없다
+cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem	23	σ_T 처음 216 ± 73 (NMC532) · 223 ± 53 MPa (NMC811)
+cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem	25	**직접 증거 없음**
+cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem	30	F/D² 로 적는 카드와 견줄 때는 ×1.122 한다
+dawson2019_grain_boundaries_na3ps4_na3po4_polycrystal_md	31	argyrodite 에 옮길 수 있나 | **아니다.**
+dem_mechanical_stresses_ssb_electrode_cycling	67	**84 → 95 µm** (springback)
+demirtas2021_mpfem_hollow_sphere_die_compaction	357	(변화 ≲ 2 %)
+demirtas2021_mpfem_hollow_sphere_die_compaction	358	= **−23 %**, **plateau 없음**
+demirtas2021_mpfem_hollow_sphere_die_compaction	362	**응력은 메시 무관, 접촉면적은 단조 감소하며 3363 요소에서도 수렴하지 않는다.**
+diallo2024_lps_pellet_density_li_filament_percolating_pores	28	| 300 | 89.2 | 10.8 |
+diallo2024_lps_pellet_density_li_filament_percolating_pores	83	÷ **1.88 g/cm³**
+dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces	19	그러니 점착 입력값이 아니라 방법의 선례
+dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces	23	중앙값 ≈22 nN
+dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces	23	중앙값 ≈22 nN `[본문]`
+dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces	24	가운데 절반 20–31 nN
+doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density	128	*"the cracking persisted even when the fabrication pressure was lowered to 250 MPa"*
+doux2020_pressure_effects_sulfide_se_jmca	21	**50 · 150 · 250 · 370 MPa 로 3 분**
+duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber	28	첫 도금 (0.1 mA/cm² · 2 h) 뒤 계면에 닿은 작은 균열 하나
+faka2026_particle_size_consolidation_strain_lpscl	70	| 40 µm | — | — | 3.24 | 3.61 | **3.74** | 3.44 | 3.00 | ≈1.6 (육안) |
+faka2026_particle_size_consolidation_strain_lpscl	74	감압 최대 → 0.05 GPa 하락: 40 µm ≈ −57 % · 20 µm −51 % · 11 µm −24 % · 4 µm −43 %
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	20	누름식은 상대밀도 0.8–0.85 까지가 어림 한계이고
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	26	영률은 누름을 바꾸지 않고 뺌만 바꾼다
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	50	되돌아옴의 20–40 % 는 봉우리 압력의 1 % 아래 긴 꼬리에서 생긴다
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	96	떼는 데 드는 에너지는 G = ω₁ + ω₂ + G_p = **2ω** = 300 · 1200 J/m² (두 면)
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	147	| 2.54 / 3.00 | 12.3 → 14.5 / 14.9 |
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	164	| 43–51 % | 43–56 % |
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	178	(−1.0 · −1.8 %) | 7.69 → 7.30 → 7.23 (−5 · −6 %) | 0.469 → 0.457 → 0.454 (−2.5 · −3.1 %)
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	180	(−1.3 · −2.3 %) | 9.31 → 8.54 → 8.35 (−8 · −10 %) | 1.011 → 0.951 → 0.935 (−5.9 · −7.5 %)
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	194	| 0.21 → 0.44 | 0.25 → 0.41 |
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	476	LPSCl 의 분리 일이나 파괴 에너지 (0.1–15 J/m²) 와는 한 자리에서 세 자리 넘게 다르다
+gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction	479	결합이 센 재료 1 이 덜 되부푼다
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	24	**풀지 않았다.**
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	29	한계 변위를 넘으면 그 방향의 응력을 0 으로 끊는다
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	31	**강도는 약 10 % 낮아지고**
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	432	| 0.11 | 2.4 nm | 0.017 | 38 |
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	433	| 0.43 | 9.4 nm | 0.067 | 9.7 |
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	434	| 5.31 | 117 nm | 0.83 | 0.78 |
+guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone	504	결합을 ① 처음 닿을 때 ② 가장 세게 눌렸을 때 ③ 다 푼 뒤 심고 끊어지는 순간과 남은 틈을 견준다
+harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem	27	닮음 접촉식 DEM 의 벽 응력이 약 0.85 까지 맞는다
+hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis	24	1 · 60 · 300 · 1800 초에 0.029 · 0.019 · 0.010 · 0.019
+hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis	25	1 → 1800 초에 는 양의 94 % 가 60 초까지 나온다
+hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis	260	용량 78 → 125 → 127 mAh/g
+hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis	267	**상온에서 가루를 누를 때의 첫 1 분은 이 카드들에도 없다.**
+heck2026_densification_sulfide_se_binder_scalable	24	분말 2.01 → 1.88 g/cm³ (두께 +6.9 %)
+heck2026_densification_sulfide_se_binder_scalable	24	3 wt% HNBR **6.7 % (1 mm/min) · 9.2 % (5 mm/min)**
+heck2026_densification_sulfide_se_binder_scalable	143	순수 LPS 는 in-die 감압에서 **공극이 다시 열린 증거가 없다**
+herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep	25	속도 10 배에 응력 5–11 %
+homel2017_mpm_field_gradient_partitioning_fracture_self_contact	264	they do not strictly prevent interpentrability for N > 2 fields
+homel2017_mpm_field_gradient_partitioning_fracture_self_contact	600	Contact surfaces in the MPM are resolved to within a single grid cell spacing
+horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties	68	| NCM: HED™ NCM622 | 95 / 3 / 2 |
+horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties	116	| 최대 압축응력 (MPa) | 51.02 | 183.69 | 290.25 |
+horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties	120	| 36.85 | 10.46 | 13.16 |
+horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties	188	응력이 0 에 닿는 간격 비 s_min/s ≈ NCM 0.96
+horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties	188	대조 조수 판독 · 메인 세션 미재판독
+jeong2024_operando_densification_chemomechanics_se_size_composite_cathode	29	분할 기공 **L 0.16 · S 0.11**
+khala2023_dry_powder_coating_regime_map_stokes_bond_dem	22	떼는 힘 기준으로 맞추면 (÷ 6.75) 0.2–0.6 으로 저자의 어림 문턱 3.5 아래다. 실제 µm 입자의 본드 수면 오른쪽 바깥 (10⁴–10⁵) 이다
+kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map	28	z 1.0 · 1.2 · 1.4 · 1.5 · 1.6 에서 21.29 · 21.52 · 21.26 · 21.59
+kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map	64	454 MPa 로 1 분 누르고 **압력을 뺀 뒤** 봉지에 넣어 쟀다
+kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation	149	σ 감소 103.8 → 28.2 MPa = **−19.7 %**
+kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation	150	**되돌아옴 (springback) 은 이 자료로 잴 수 없다**
+kodama2020_single_particle_sulfide_se_insitu_xct_contact_ratio_sphericity	28	6.0 → 34.9 % (16.5 → 94.1 MPa)
+koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate	25	미사이클 시료에서 밀착했던 NCM 이차입자와 SE 사이에 첫 충전 뒤 둘레 틈이 보이고
+korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens	29	76.2 MPa 감압 뒤 *"mainly remained unchanged"*
+korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens	31	**감압 두께 · 되돌아옴 숫자 없음**
+korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens	148	**510 MPa 30 분**: σ 변화 없음 · μ-CT 에서는 *"the densification is still ongoing at the particle level"*
+kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure	24	**17 · 22 · 45 · 67 %**
+kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure	25	순수 LPSCl 펠릿 **≈8 %** (20 MPa) · 20–70 MPa 사이 차 < 1 %
+kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure	322	셀 몸통에서 590 MPa ≈5 분 → 압력 해제
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	26	**20 °C: 한 펠릿 0.022 → 0.36 mS/cm @7.9 MPa (≈×16
+larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity	58	**~20 °C · 300 MPa · 가압 중 시간 ~5 분**
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	25	흑연 경계의 틈 (대부분 흑연\|SE, 일부 흑연\|흑연).  대부분 가압 방향과 직각으로 눕는다
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	26	폭 0.1–0.7 µm (중앙값 0.25)
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	29	틈 길이가 1 사이클 뒤 약 1/3 · 10 사이클 뒤 약 1/10 이다
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	76	성형 1 분 미만
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	88	pristine 틈 길이의 86 %
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	88	SE 끼리는 7–14 %
+lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode	465	**틈이 "압력을 뺄 때" 생겼다는 직접 증거가 없다.**
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	24	다이 안, ≈900 MPa → 0 (무하중) 회복 = 0.233 mm
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	24	**≈4.7 %**
+lee2025_heckel_argyrodite_powder_densification_nanoindentation	184	회복이 **수 초 안**에 끝났다 [판독]
+lemiale2010_mpm_ecap_large_plastic_strain_sharp_corner_contact_normals	30	하중을 내린 계산은 없다
+lepley2013_li3ps4_li3po4_surface_energy_li_interface_first_principles	23	같은 면끼리 떼는 일로 바꾸면 두 배인 0.64 J/m² 다
+lewis2021_operando_xct_void_interphase_li_lsps_contact_loss	5	닿은 넓이가 겉넓이의 약 1/4 에서 약 1/10 로 준다
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	73	≈ **12.5 요소 / 지름**
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	74	≈50 개
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	122	| **≈230 MPa** (본문 *"about 230 MPa"*) | **≈88 MPa**
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	124	| **≈180 MPa** (본문 *"about 175 MPa, which is 55 MPa lower than"* 단단) | **≈36–40 MPa** |
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	126	단단 −62 % · 무름 −78 %
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	135	다이 벽이 옆을 잡은 채 (배출 없음) 하중만 뺀 상태다
+li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	223	**되튐 숫자는 없다**
+lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation	129	| 10 % | 110.8 µm → 5.5 % |
+lundkvist2024_dem_elastic_plastic_viscoelastic_liion_electrode_layer_relaxation	131	| **1 %** | 114.1 → **8.7 %** |
+machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance	27	670 → 250 Ω·cm² (2.7 배)
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	24	부착이 없으면 **p0/E\* 에 비례**하고 누른 밀도와 함께 는다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	25	부피 **1.6 → 3.5 %** (D0 0.70 → 0.95)
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	26	0.90 → 0.872 로, 기공이 1.1–3.3 %p 는다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	28	χ̄ ≈10⁻⁵ 에서 48–63 %, ≈5·10⁻² 에서 8–18 %. 마지막에 생긴 작은 접촉부터 떨어진다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	31	축을 먼저 빼면 7.0 → 2.4 배
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	32	Φ2 > 0.30 에서 되돌아옴이 커지고 (≤1.19 배)
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	86	**두 면을 함께 떼는 일**
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	151	봉우리 압력의 20 % 까지 뺐을 때 아직 35–37 %, 10 % 에서 22–24 %, 5 % 에서 14–16 % 가 남아 있다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	161	| 48 / 57 / 63 |
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	163	| 35 / 43 / 48 |
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	174	누른 채 넓이의 1.4–3.2 % (무리 3) · 35–58 % (무리 8) 만 남는다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	258	부착이 없는 접촉의 반지름이 누른 끝의 3 분의 1 이다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	267	| **경계** (넣는 항복에 따라 안 ↔ 밖) |
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	274	**LPSCl 의 ≈12 % (항복 0.30 GPa 로 놓은 값 · 축마다 ≈4 %)**
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	274	**다이 밖 값과 자릿수가 같고 다이 안 값의 2.5–5 배**
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	275	힘 0 에서 a/a0 0.31–0.69 · 접촉 손실 16–35 % · 되돌아옴 배수 0.95–0.72 · p_f ≈0.3–7 MPa
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	446	w 0.01–50 J/m² · 누를 때 0 · 뺄 때만
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	527	접촉식이 실제 분말에 맞는지를 본 것이 아니다
+martin2003_unloading_powder_compacts_springback_tensile_strength_dem	595	놓으면 25–49 % 손실로 실측보다 크다
+martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem	26	다이 E/E0 = **0.18 · 0.29 · 0.38 · 0.40** (D0 0.70 · 0.80 · 0.90 · 0.95)
+martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem	27	**항복 Σ0 와 무관**하다 (식 27)
+martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem	28	*"valid only at the onset of unloading"*
+martin2004_elasticity_fracture_yielding_cold_compacted_powder_dem	380	| 0.56 → 0.67 (D0 0.70 → 0.95 · Fig. 5) |
+minnmann2024_microstructure_porosity_visualization	45	공극이 31 %, 다른 CAM 이 19 % 덮음(BM03/01)
+miss2026_insitu_conductivity_porosity_pressure_compaction	23	복합 전극 자료는 **없다**
+miss2026_insitu_conductivity_porosity_pressure_compaction	31	**SE (µc-Li₅.₅PS₄.₅Cl₁.₅) 1.62 %** (0.5880 → 0.5975 mm) · **pc-NMC622 7.90 %** (0.2769 → 0.2988 mm)
+miss2026_insitu_conductivity_porosity_pressure_compaction	32	SE **+6.5 %** (가압 중 400 대비) · NMC **+1.7 %**
+miss2026_insitu_conductivity_porosity_pressure_compaction	96	| **300** | **0.588** | **0.5975** | **+1.62 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	98	| 400 | 0.566875 | 0.5825 | **+2.76 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	109	| **300** | **0.276875** | **0.29875** | **+7.90 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	115	SE 회복 (300 MPa 9.5 µm) 은 불확도의 약 2 배 · NMC 회복 (21.9 µm) 은 약 4 배
+miss2026_insitu_conductivity_porosity_pressure_compaction	129	| **300** | 0.0671 | 0.0713 | **0.0755** | **0.0764** | **0.0861** | **0.0874** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	131	| 400 | 0.0308 | 0.0367 | **0.0426** | 0.0430 | 0.0626 | 0.0629 |
+miss2026_insitu_conductivity_porosity_pressure_compaction	135	**0.1803** (300)
+miss2026_insitu_conductivity_porosity_pressure_compaction	135	**0.2389** (300)
+miss2026_insitu_conductivity_porosity_pressure_compaction	142	**0.6036 mm** | **+6.5 %**
+miss2026_insitu_conductivity_porosity_pressure_compaction	143	| NMC622 | 0.264375 | 0.283125 | **0.2689 mm** | **+1.7 %** | **−5.0 %** |
+miss2026_insitu_conductivity_porosity_pressure_compaction	152	놓을 때 σ_e 는 거의 일정
+miss2026_insitu_conductivity_porosity_pressure_compaction	169	**SE 7.8 %** (ε 0.299 → 0.043, 놓으면 0.063) · **NMC 28.1 %**
+miss2026_insitu_conductivity_porosity_pressure_compaction	197	최소압 ≈ **110 kPa**
+miss2026_insitu_conductivity_porosity_pressure_compaction	199	유지 시간 · 하중 속도 [미확인]
+miss2026_insitu_conductivity_porosity_pressure_compaction	278	**시료–피스톤 접촉이 불완전**할 수 있고 (추정), 그러면 단단한 CAM 의 "놓은 뒤 두께" 에 계면 틈이 섞인다
+miss2026_insitu_conductivity_porosity_pressure_compaction	279	300–400 MPa 회복 1.6–2.8 % 는 p/E (E 22 GPa → 1.4–1.8 %) 와 같은 자릿수
+miss2026_insitu_conductivity_porosity_pressure_compaction	334	CAM 의 7.9 % 는 **위 끝 · 불확실**
+miss2026_insitu_conductivity_porosity_pressure_compaction	338	시료 1 개로 읽힘
+morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis	169	0.0130 (3.6 %)
+morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis	176	Δφ +0.0177 (없음 · 0) → +0.0155 (0.2) → +0.0128 (0.5) → +0.0106 (0.75)
+morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis	178	0.0267 (49 %) · 0.0388 (52 %) · 0.0533 (55 %)
+morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis	181	*"This oscillation is not physical and if the oscillation is sufficiently large, it can lead to premature separation of the particle contacts"*
+morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis	182	*"As the sample is unloaded the lateral pressure ratio increases significantly … The horizontal stresses remain 'locked-in' due to the plastic deformation"*
+nairn2013_mpm_imperfect_interfaces_multimaterial_traction_normals	19	**결합의 끊김은 못 준다.**
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	24	표면 에너지가 아니라 **응력 둘**이다
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	25	N_a 는 *"One option"* 이라며 적은 식뿐이고 값도 시험도 없다
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	31	**이력이 없다.**  부착을 이겨 미끄러져도 힘이 줄면 다시 붙는다
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	53	셀 크기를 바꾼 자료가 없다.
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	525	**판을 빨리 떼면 부착이 보이지 않는다.**
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	525	판 Mach 0.01 이면 262 MPa 다
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	526	**닿은 적 없는 면도 붙는다.**
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	527	떼는 데 드는 일이 재료의 표면 에너지가 아니라 N_a × 셀 크기로 정해질 수 있다
+nairn2018_mpm_generalized_contact_adhesion_frictional_heating	681	**세 가지를 한꺼번에 갖춘 선례는 이 표에 없다**
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	24	LR 은 0.01 칸 안, DF 는 0.01 (격자선 위) ↔ 0.28 칸 (칸 가운데), CP 0.8 은 0.07 ↔ 0.31, 속도만 보면 0.93 ↔ 1.43 칸 이르다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	25	기운 면이나 굽은 면의 틈은 정답과 견주지 않았다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	27	멀어지고 있거나 (Δv·n̂ > 0) 틈이 열렸으면 (d_LR > 0) 닿지 않은 것이다.  둘 다 참이어야 닿음이다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	28	**아니다.**  틈 닫기 · 20 % 단축 · 타원 75 % 압축 · 충격파 넷 모두 누르거나 때리는 쪽이다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	29	d_LR < 0 인 채 멀어지는 노드가 있고, 거기서는 접촉력이 당김이 되기 때문이다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	33	짝마다 푸는 것은 실패했다.  운동량이 정확히 보존되지 않는다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	178	"대략 10–25 %" 로만 읽는다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	389	네 편 어디에도 **소성 알갱이를 눌렀다 빼며 떨어지는 것**을 푼 계산은 없다
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	420	**닫았다가 여는 같은 문제 (새로 · 뺄 때)**
+nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	421	정답은 유한요소 접촉 계산
+nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction	28	없다.  넣을 수 있다는 말뿐이다
+nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction	29	없다.  위 벽은 내려가기만 한다
+nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction	105	σ/E = 0.147 · 0.147 · 0.155 · 0.164 (ζ 0.10 · 0.11 · 0.13 · 0.15 · μ_s 0)
+ngandjong2021_dem_calendering_digital_twin	719	**탄성회복은 25 % vs 실험 16 %**
+ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct	4	# Li₆PS₅Cl 소결 펠릿에 Li 를 도금하면 겉면 가까이가 구덩이 꼴로 쪼개지고
+ohashi2020_stress_distribution_composite_electrode_sulfide_assb	110	≥ **0.62**
+ohashi2020_stress_distribution_composite_electrode_sulfide_assb	111	≥ **0.73**
+ohashi2020_stress_distribution_composite_electrode_sulfide_assb	112	≥ **0.84**
+ohashi2021_am_youngs_modulus_ion_transport_voxel_fem_ct	139	**[0.64, 0.68]**
+ohashi2021_am_youngs_modulus_ion_transport_voxel_fem_ct	140	**[0.77, 0.78]**
+ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate	25	약 715 → 35 Ω·cm²
+palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free	96	= **−33 ~ −37 %** · 1.5–1.8 MPa 끝 ≈0.6–0.7 (−74 ~ −77 %)
+perera2024_fracture_toughening_solid_electrolytes_thesis	108	**13.3 MPa (LGPS, 최저) – 18.0 MPa (β-LPS, 최고)**
+perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage	22	10 분 → 15 시간에 20.2 → 16.7 %
+perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage	22	압력이 반인데 기공이 더 작은 상자도 있다 (127 MPa · 10 분 · ≈16.1 %)
+perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage	112	| **피복 (%)** | — | **25** | **76** | **42** |
+perrenot2023_nmc622_li3ps4_composite_electrode_pressing_time_fibsem_coverage	149	중앙값 81 nm (10–90 % 는 47–138)
+perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem	101	| 영상 기공 (%) | 10.5 | 10.0 | 3.5 | 2.4 |
+perrenot2024_amorphous_li3ps4_room_temperature_sintering_pressure_hold_time_fibsem	102	| 무게 기공 (%) | 15.2 ± 1.2 | 11.6 ± 1.2 | 1.1 ± 1.4 | 1.1 ± 1.4 |
+procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density	28	**0.95 에서는 0.93–0.99 배**
+pycompact2025_dem_mpfem_workflow	310	E **170 GPa** · ν **0.3** · ρ **7130 kg/m³**
+pycompact2025_dem_mpfem_workflow	338	2000 → 100 MPa 동안 기공 +4.0 / +3.6 %p, 100 → 0 MPa 동안 +8.8 / +10.0 %p
+pycompact2025_dem_mpfem_workflow	340	떨어진 뒤의 펀치 이동이 섞였을 수 있다
+pycompact2025_dem_mpfem_workflow	564	µ 0.1 → 0.2 → 0.3 에서 RD **84.2 → 85.5 → 85.9 %**
+pycompact2025_dem_mpfem_workflow	566	**마찰이 제하 시 되돌아감을 잠근다**
+randau2021_carbon_additive_morphology_vgcf_alumina_coated_microwire_composite_cathode	23	"percolation 문턱 약 3 wt%"
+sakka2022_operando_xct_pressure_porosity_tortuosity_anisotropy_ncm111_lgps	137	*"we compared X-ray CT images of the composite electrode under 50 MPa press and at 0 MPa after 50 MPa press (Fig. S14). No clear changes were detected with respect to the void in the pressure-released condition."*
+sammis1986_brittle_porous_solids_compression_crack_growth_from_pores	26	옆에서만 누른 원기둥이 가로 (축에 수직) 로 갈라진 꼴을 그린다
+schneider2023_particle_size_pressure_transport	10	탈압 회복 3.7 · 2.7 %p
+schneider2023_particle_size_pressure_transport	82	0.3 GPa 에선 두 값이 마커 크기 안 (≈ 81.5 · 79.5 %)
+schneider2023_particle_size_pressure_transport	82	out of die = **10 MPa** 적층압에서
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	24	**빼지 않고 50 MPa 로 내리면 −44 ~ −48 %** (2 MPa 까지면 −69 ~ −87 %) · **2 MPa 까지 뺐다가 50 MPa 를 다시 걸면 −67 ~ −76 %**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	24	순수 CAM 펠릿도 −48 % (−87 %) · −74 %
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	25	**−1 ~ +6 %** (−14 ~ −42 %) · **−15 ~ −23 %** (복합 넷)
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	25	체가루 셋 0 ~ −8 % (−14 ~ −33 %) · −9 ~ −21 %
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	26	CAM–CAM 계면 저항 r_el,int — 입자 속 저항보다 한 자릿수 넘게 크다고 적는다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	27	| 되돌아간 기공 · 두께는 | **없다.**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	28	같은 압력에서 내릴 때가 전자 ≈2 배 · 이온 (복합) 1.15–1.4 배 · 순수 SE 1.05–1.2 배 높다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	35	모든 시료를 375 MPa 3 분으로 미리 누른 뒤 2 MPa 에서 시작했다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	37	선은 **시료 2–3 개의 평균**이고 띠는 최소–최대다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	40	2 MPa 근처 값에는 전극과 시료 사이의 남은 접촉 저항이 섞였을 수 있다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	48	LiNi₀.₈₂Co₀.₁₁Mn₀.₀₇O₂ (D₅₀ 3–5 µm · MSE Supplies) : LPSCl (NEI) = 70 : 30 wt · 탄소 · 바인더 없음
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	84	**내림** = 최고 압력에서 빼지 않고 줄이며 잰 값
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	105	복합 11.8 · 14.3 · 14.9 · 12.7 % (SE-L · M · S · WM) · 영상 하나씩
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	106	제조: 375 MPa 3 분 상온
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	107	r_el,int 가 375 → 2 MPa 내림에 3.3–8.5 배 는다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	109	**숫자 없음.**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	174	| 내림 | 1.04 | 0.96 | 0.88 | 0.75 | 0.66 | **0.55** | 0.40 | 0.27 | **0.13** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	176	| 내림 | 1.04 | 0.96 | 0.88 | 0.75 | 0.67 | **0.56** | 0.40 | 0.28 | **0.17** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	178	| 내림 | 1.05 | 0.97 | 0.88 | 0.74 | 0.64 | **0.52** | 0.35 | 0.23 | **0.14** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	180	| 내림 | 1.03 | 0.97 | 0.89 | 0.76 | 0.67 | **0.56** | 0.42 | 0.35 | **0.31** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	182	| 내림 | 1.00 | 0.91 | 0.82 | 0.69 | 0.62 | **0.52** | 0.39 | 0.29 | **0.13** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	184	| 내림 | 0.98 | 1.07 | 1.05 | 1.09 | 1.06 | **1.06** | 1.02 | 0.89 | **0.67** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	186	| 내림 | 1.01 | 1.04 | 1.04 | 0.99 | 0.99 | **0.99** | 0.91 | 0.86 | **0.67** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	188	| 내림 | 1.04 | 1.10 | 1.09 | 1.06 | 1.07 | **1.05** | 1.04 | 1.00 | **0.86** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	190	| 내림 | 1.00 | 1.09 | 1.05 | 1.06 | 1.04 | **1.01** | 0.95 | 0.77 | **0.58** |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	203	전자 쪽은 **내릴 때** 200 MPa 까지 거의 안 줄고 (3–4 %) 100 MPa 아래에서 급히 준다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	232	(12.6 → 9.5 → 9.0 mS/cm)
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	270	| SE 두께 (2 MPa = 1) | 1 | 0.98 | 0.958 | 0.957 | 0.956 | 0.952 | 0.941 (0.925–0.955) |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	271	| 복합체 상대밀도 | 0.730 | 0.754 | 0.805 | 0.830 | 0.849 | 0.863 | 0.870 (0.835–0.903) |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	272	| 복합체 두께 | 1 | 0.97 | 0.909 | 0.883 | 0.863 | 0.850 | 0.844 (0.791–0.899) |
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	277	장치 변형이 1 % 만 틀려도 펠릿 두께가 ≈2 % 틀린다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	278	**이 시료가 미리 375 MPa 로 눌렸는지는 적지 않았다.**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	504	√A 로는 ≈11 % 만 준다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	528	**우리 계산이 어느 길인지 먼저 적고 같은 길과만 견준다.**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	529	**합격 기준이 아니다.**
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	638	★ **놓을 때가 어긋난다** (같은 길): 이 논문 NCM82 펠릿은 50 MPa 에서 절반이 된다
+schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	646	순수 LPSCl 의 손실은 길에 따라 갈린다
+so2022_dem_contact_model_assb_compaction_sintering	93	**영구적으로 붙어 있다**(cold-press 소성)
+so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation	97	**15 MPa 는 150 MPa 의 0.52 배**
+so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation	99	되돌아오는 겹침 = 50–66 %
+so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation	105	AM 덩이의 융착 결합이 min(H/3)·A_con 을 넘는 당김에서 풀림
+song2025_porous_argyrodite_modulus_fracture_toughness	43	**4.7 ± 1.1 GPa** (평균 ± 산포)
+song2025_porous_argyrodite_modulus_fracture_toughness	45	**6.15 J m⁻²** = K_Ic²/E
+song2025_porous_argyrodite_modulus_fracture_toughness	46	**5.31 J m⁻²** = K_Ic²(1 − ν²)/E
+sonzogni2024_dem_rotating_roll_calendering_binder_coated_nmc811	29	간극의 2.6 → 6.0–6.4 %
+sonzogni2024_dem_rotating_roll_calendering_binder_coated_nmc811	145	*"The compression induces a high level of self-equilibrated forces since thickness reduction ratio is high. This comes from the fact that adhesion force increases with plastic surface area between particles.
+steffen2008_mpm_implementation_choices_gimp_bspline_boundary	196	*"the error convergence is in fact reduced to O(h)"*
+storakers1999_viscoplastic_compaction_composite_powders_constraint_factor	30	크기비 4–12 면 **0.004–0.06** ↔ 우리 DEM AM–AM **0.675**
+sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric	29	**식 (1) 이 입자 안 평균 응력의 정의다.**
+sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric	31	**0.10** (굵은–굵은 접촉만) · **0.37** (섞인 접촉을 반씩) · **0.60** (식 1) 이다.  침대는 하나인데 세는 법만으로 5.7 배가 갈린다
+sufian2021_gap_graded_dem_stress_partition_fine_coarse_fabric	34	**세 접촉 몫 (AM–AM · AM–SE · SE–SE) 을 모두.**
+thornton2017_elastic_plastic_normal_contact_models_adhesion_restitution	18	뺄 때의 강성 k₂ 는 √α_max 를 따르고, 접촉은 α > 0 에서 떨어지고
+thornton2017_elastic_plastic_normal_contact_models_adhesion_restitution	101	*"detachment must occur at α > 0"*
+tripathi2027_contact_models_fine_powder_adhesion_bond_number_review	23	**1.6–2.6 × 10⁶** (표면 에너지 30–50 mJ/m² 가정)
+tripathi2027_contact_models_fine_powder_adhesion_bond_number_review	26	저자가 *"unconsolidated elastic contacts"* 에만 맞다고 적었고
+tripathi2027_contact_models_fine_powder_adhesion_bond_number_review	72	곧 1.33 배 안
+tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact	27	두 물체가 격자에서 속도 하나를 나눠 가져 붙은 채 남기 때문이다
+tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact	33	물체 둘 · 탄성 · 충돌과 미끄럼에서만 보였다
+tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact	276	rebound cannot occur if the two bodies get sufficiently close
+usseglioviretta2018_tortuosity_factor_xct_cbd_correction_macromodel_blocking_electrolyte	22	구 골격 1.42–1.81 배
+var2026_sulfide_se_mechanical_properties_local_indentation_pellet	140	*"An initial indentation depth of ~350 nm increases to ~425 nm after 30 s and nearly 500 nm after 120 s."*
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	19	첫 압밀의 속도 (모든 시료 15 초 · 6.7 × 10⁻² s⁻¹) 는 바꾸지 않았다
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	27	1.60 ± 0.23 (느린) · 1.33 ± 0.07 (중간) · 1.05 ± 0.07 (빠른) · 1.34 ± 0.09 mS/cm (대조)
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	27	**다시 누름의 효과로만**
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	29	500 MPa 에서 15 분 → 2 시간으로 늘려도 전도도 · CCD 에 큰 변화가 없다
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	122	| (II) 유지 | 500 MPa | 900 초 |
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	431	**≈1 %p** 다
+vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct	431	≈2 %p 지만 잰 구간을 두 자릿수 벗어난 외삽이다
+wang2023_phase_field_void_mediated_cracking_li_penetration	27	**압축**이 되므로 금이 가지 않는다
+wang2023_phase_field_void_mediated_cracking_li_penetration	28	**인장**이 되고, 세 상이 만나는 점 근처에서 금이 시작해
+xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes	88	| (110) | True (화학량론) | Li₉₆P₁₆S₈₀Cl₁₆ | 208 | 16 LPSC | 0.18 | 0.37 | 0.56 | 1.30 |
+xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes	89	| 0.32 | **0.22** | **0.11** | **0.26** |
+xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes	90	| (010) | True | Li₇₂P₁₂S₆₀Cl₁₂ | 156 | 12 LPSC | 0.40 | 0.34 | 0.28 | 0.65 |
+yamamoto2020_operating_pressure_volume_variation_si_graphite_nmc_full_cell	24	**25 MPa 2.31 · 33 MPa 1.73 · 42 MPa 1.41 · 51 MPa 1.26 · 56 MPa 1.09 배 · 63 MPa 부터 1.02 배 안**
+yano2023_eepa_bimodal_size_plasticity_compression_dem	34	**0.02 s 유지 동안 펀치 위치는 그대로인데 힘이 6.2 · 12.5 · 15.7 · 25.9 % 떨어진다**
+yano2023_eepa_bimodal_size_plasticity_compression_dem	197	**4.16 · 4.25** ≠ phase 2 (400 MPa) **9.30 · 8.94**
+yano2024_eepa_binary_mixture_plasticity_compression_dem	36	**시뮬레이션**: 300 MPa 에서 0 MPa 까지 뺀 뒤 진변형률 **Δε 0.081–0.088** (최대 변형률의 32–49 % · 높이 +8.5–9.2 %)
+yano2024_eepa_binary_mixture_plasticity_compression_dem	36	**실험** (NCM–Na₂SO₄): Δε **0.028–0.038** (최대의 7–10 % · 높이 +2.9–3.8 %)
+yano2024_eepa_binary_mixture_plasticity_compression_dem	36	**잔류 응력 평탄부 8–34 MPa** (Na₂SO₄ ↑ 일수록 큼
+yano2024_eepa_binary_mixture_plasticity_compression_dem	107	f₀ **−1.05 × 10⁻⁵ N** · meso 표면에너지 Δγ **0 J/m²**
+yano2024_eepa_binary_mixture_plasticity_compression_dem	150	0 (0) | 0.224 (10) | 0.527 (30) | 0.722 (50)
+yano2024_eepa_binary_mixture_plasticity_compression_dem	152	292.2 | 292.2 | 290.5 | 291.2
+yano2024_eepa_binary_mixture_plasticity_compression_dem	153	−0.345 | −0.357 | −0.368 | −0.385
+yano2024_eepa_binary_mixture_plasticity_compression_dem	154	−0.365 | −0.374 | −0.385 | −0.398
+yano2024_eepa_binary_mixture_plasticity_compression_dem	155	7.9 | 11.5 | 18.1 | 33.9
+yano2024_eepa_binary_mixture_plasticity_compression_dem	156	−0.327 | −0.337 | −0.357 | −0.369
+yano2024_eepa_binary_mixture_plasticity_compression_dem	157	0.038 · 3.8 % | 0.037 · 3.8 % | 0.028 · 2.9 % | 0.029 · 3.0 %
+yano2024_eepa_binary_mixture_plasticity_compression_dem	160	**Ø 11.3 mm** 다이 · **최대 25 kN** · 장치 변형 보정
+yano2024_eepa_binary_mixture_plasticity_compression_dem	233	LPSに比べて大気安定性に優れることから固体電解質のモデル物質として利用されている
+zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	21	40 · 60 · 80 vol% 에서 상대밀도가 **0.043 · 0.066 · 0.075** (1 Hz) 만큼 더 높다
+zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	25	**재지 않았다.**
+zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	26	**자료가 없다.**
+zhang2026_xct_dem_cathode_calendering_peel_calibration	105	모델은 계면 점착이 없어 **제하 때 코팅이 들뜰 수 있고**
+zhang2026_xct_dem_cathode_calendering_peel_calibration	176	| 200 | ≈ 0.152 | ≈ 0.319 |
+zhang2026_xct_dem_cathode_calendering_peel_calibration	181	**회복의 절반가량이 5 MPa 아래에서** 일어난다
+zhao2022_phase_field_void_evolution_li_llzo_creep_stack_pressure	31	**값은 없다.**
+zhou2019_mpfem_2d_copper_powder_die_compaction_release	116	100 MPa **1.011** · 0 MPa (e) **1.015** · (f) 1.027 · (g) **1.038**
+zhou2019_mpfem_2d_copper_powder_die_compaction_release	118	관측 1.5 % (e) 는 그 ≈3.6 배
+zhou2019_mpfem_2d_copper_powder_die_compaction_release	119	*"When the pressure is completely removed, the bottom of the compact cracked due to the absence of any binder."*
+zhou2019_mpfem_2d_copper_powder_die_compaction_release	120	**379 · 377 · 361 MPa** → 탈압 뒤 (5600 단계) **273 · 257 · 264 MPa**
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	4	−0.67 → −0.89 GPa (인장 쪽 · 판독)
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	29	**없다.** 잰 것은 LPSC 의 응력이다
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	127	375 MPa 10 min (양극까지)
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	210	절대값은 셀마다 영점이 0.5 GPa 갈려 믿기 어렵다
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	210	NCM 셀만 −0.67 이다
+zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode	546	하중 몫의 분모인 외부 하중이 없다
+zunker2025_dem_large_deformation_compaction	84	**96.5 · 297.5 MPa** (0.85 · 0.99 시험
+zunker2025_dem_large_deformation_compaction	86	**11.5 · 31 MPa** (p.10)
+zunker2025_dem_large_deformation_compaction	86	0.119 · 0.104
+zunker2025_dem_large_deformation_compaction	87	= 0.85/0.82 − 1 = 3.7 % · 0.99/0.95 − 1 = 4.2 %
+zunker2025_dem_large_deformation_compaction	278	**Δγ = 900 J/m²** (KIc 경유)
+zunker2025_dem_large_deformation_compaction	324	| 잔류 반경 · 0.99 | 31 MPa | **36.0 MPa** | +16 % |
+zunker2025_dem_large_deformation_compaction	325	| 잔류 반경 · 0.85 | 11.5 MPa | **20.8 MPa** | +81 % |
+zunker2025_dem_large_deformation_compaction	329	4.2 / 3.7 % (적힌 값) | **6.0 / 2.5 %**
+zunker2025_dem_large_deformation_compaction	515	*"material may only adhere once compressed"*
+zunker2025_dem_large_deformation_compaction	523	*"as E increases, ν decreases, or Y decreases, the residual stress tends to increase. Although Δγ does not influence the overall compaction curve, decreasing its value lowers the residual stress. If reduced sufficiently, the tablet will fracture
