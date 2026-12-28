@@ -32,6 +32,7 @@ import re
 import shutil
 import sys
 import tempfile
+from itertools import zip_longest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -134,6 +135,23 @@ def place(sp, seed):
     raise RuntimeError("Zn 을 놓을 자리가 없다")
 
 
+def choose(rows, top):
+    """묶음 · 꼴마다 점수가 낮은 서로 다른 구조 top 개. 토막이 붙은 꼴은 산소 하나로 붙은 것과 둘로 붙은 것을 따로 줄 세워 번갈아 넣는다 (한쪽이 모자라면 다른 쪽으로 채운다).
+    한 줄로 세우면 안 되는 까닭: [Zn(H₂O)₄(토막)]⁺ 에서 이완에 쓴 GFN2-xTB 는 둘로 붙은 꼴이 0.3 eV 낮다고 하고 차례를 세우는 점수는 하나로 붙은 꼴이 0.2 eV 낮다고 한다 — 점수만 따르면 둘로 붙은 꼴이 DFT 까지 못 간다."""
+    if not any(r["state"].endswith("b") for r in rows):
+        return _choose(rows, top)
+    out = []
+    for b in sorted({r["batch"] for r in rows}):
+        for st in sorted({r["state"] for r in rows if r["batch"] == b and not r["state"].startswith("✗")}):
+            mine = [r for r in rows if r["batch"] == b and r["state"] == st]
+            two = sorted((q for q in (_choose([r for r in mine if teeth(r["atoms"]) == n], top) for n in (0, 1, 2)) if q), key=lambda q: q[0]["s"])
+            for i, r in enumerate([x for p in zip_longest(*two) for x in p if x][:top], 1):
+                twin = next((o for o in out if o["state"] == st and o["batch"] != b and not o["same_as"] and S.same((r["e"], r["atoms"]), (o["e"], o["atoms"]))), None)
+                out.append(dict(r, tag=f"{b}{i}", rank=i, same_as=twin["tag"] if twin else None))
+    return out
+
+
+_choose = S.choose
 S0 = S.parse_name                                                         # 2 단계의 이름 읽기 (토막을 만들 때만 쓴다)
 
 
@@ -156,13 +174,13 @@ def _one(job):
 
 
 def search(xtb, out, todo, jobs, k=None, top=None):
-    """종마다 zn_search.run 을 두 걸음으로 (개정 1 의 시작 수 · 넘기는 수). 이름 · 놓는 법 · 주 꼴만 여기 것으로 바꿔 부른다."""
-    keep, bad = {n: getattr(S, n) for n in ("parse_name", "n_atoms", "_one", "MAIN")}, 0
+    """종마다 zn_search.run 을 두 걸음으로 (개정 1 의 시작 수 · 넘기는 수). 이름 · 놓는 법 · 주 꼴 · 고르는 줄만 여기 것으로 바꿔 부른다."""
+    keep, bad = {n: getattr(S, n) for n in ("parse_name", "n_atoms", "_one", "MAIN", "choose")}, 0
     try:
-        S.parse_name, S.n_atoms, S._one = parse, n_atoms, _one
+        S.parse_name, S.n_atoms, S._one, S.choose = parse, n_atoms, _one, choose
         for name in todo:
             S.MAIN = {**keep["MAIN"], "ZnL": parse(name)["main"]}
-            bad |= S.run(xtb, out, [name], k or F.RULE["starts"]["ZnL"], top or F.RULE["pass"], jobs, {"_도구": "tools/zn/zn_strip.py (zn_search.py 를 부른다)"}, two_step=True)
+            bad |= S.run(xtb, out, [name], k or F.RULE["starts"]["ZnL"], top or F.RULE["pass"], jobs, {"_도구": "tools/zn/zn_strip.py (zn_search.py 를 부른다)", **({"토막의_차례": "산소 하나로 붙은 것과 둘로 붙은 것을 따로 줄 세워 번갈아 넣었다"} if parse(name)["coo"] else {})}, two_step=True)
     finally:
         for n, v in keep.items():
             setattr(S, n, v)
@@ -314,6 +332,18 @@ class Strip(F.Funnel):
         open(i, "w", encoding="ascii", newline="\n").write(t)
         return j
 
+    def by_teeth(self, s):
+        """토막이 산소 하나로 붙은 것과 둘로 붙은 것의 최저 (진동까지 끝난 것 가운데) — 어느 쪽이 답이 됐는지만이 아니라 얼마나 차이 나는지 적어 두려고."""
+        low = {}
+        for x in (t["tag"] for t in s["tags"] if not t["same_as"]):
+            for k, g in (("fq", "opt"), ("pf", "po")):
+                r = self.row(s, k, x)
+                if r is not None and r["ok"]:
+                    n = str(teeth(self.geom(s, g, x)))
+                    if n not in low or r["G"] < low[n]["G"]:
+                        low[n] = {"이름표": x, "E": r["E"], "G": r["G"]}
+        return low
+
     def plan(self, s):
         """물속 차례 (zn_funnel.plan) 가 끝나 답이 하나로 정해지면 그 구조에 덧잡을 붙인다."""
         if s["mode"] == "given":
@@ -327,6 +357,8 @@ class Strip(F.Funnel):
             tag = rec["답"]["이름표"]
             self.__dict__.setdefault("src", {})[s["name"]] = {"fq": "opt", "pf": "po"}[rec["답"]["잡"]]
             rec["답"]["토막_산소"] = teeth(self.geom(s, self.src[s["name"]], tag))
+            if s["main"].endswith("b"):
+                rec["붙은_꼴마다"] = self.by_teeth(s)
         more = rec["덧잡"] = {}
         for k in s["extra"]:
             if k == "gf" and not more["go"]["꼴이_그대로"]:
@@ -348,6 +380,9 @@ def lines(rec):
     L, d = _lines(rec), rec.get("두_고르기의_차_eV")
     if d is not None:
         L.append(f"  두 고르기의 최저 차 (줄인 것 − 카드) {d:+.3f} eV")
+    if "붙은_꼴마다" in rec:
+        two = rec["붙은_꼴마다"]
+        L.append("  토막이 산소 둘로 붙은 것 − 하나로 붙은 것 (최저 G) " + (f"{(two['2']['G'] - two['1']['G']) * EV:+.3f} eV" if len(two) == 2 else f"— (산소 {' '.join(two)} 로 붙은 것만 남았다)"))
     for k, d in (rec.get("덧잡") or {}).items():
         note = "" if d["됨"] else f" · ⛔ 못 냄: {d['까닭']}"
         if k == "go" and d["됨"] and not d["꼴이_그대로"]:
@@ -494,6 +529,7 @@ def selftest():
         chk(all(len(x) == n_atoms(sp) and shape(x) == sp["main"] for x in at) and at[0] == place(sp, 1000) != at[1], f"놓기 {n}: 원자 수 · 꼴이 이름과 같고 씨앗마다 다르다")
     k = {teeth(place(parse("coo_w3"), i)) for i in range(20)}
     chk(k == {1, 2}, "놓기: 토막이 산소 하나로 붙은 것과 둘로 붙은 것이 다 나온다")
+    chk(all(dist(x[0][1], p) > (2.0 if e == "H" else 1.85) for n in ("coo_w5", "coo_w3_out2", "w4_out2") for x in (place(parse(n), i) for i in range(25)) for e, p in x[1:]), "놓기: Zn 에 너무 가까이 놓인 원자가 없다")
     lig = S.fake_ligand(None, 5); q = [(e, T.rot([1.0, 2.0, 0.5], 0.8, T.add(p, [3.0, 1.0, -2.0]))) for e, p in lig]; r = stand(q)
     chk(max(abs(dist(q[i][1], q[j][1]) - dist(r[i][1], r[j][1])) for i in range(13) for j in range(i)) < 1e-9 and abs(T.norm(r[0][1])) < 1e-9 and r[1][1][0] > 0 and r[2][1][0] > 0 and abs(r[1][1][2]) < 1e-9, "토막을 바로 세워도 모양은 그대로다")
     w5 = place(parse("coo_w5"), 3)
@@ -503,6 +539,17 @@ def selftest():
     chk(shape(off) == "w5o0x", "⛔음성: 토막이 떨어지면 x — 붙은 꼴로 세지 않는다")
     h = next(j for j, (e, _) in enumerate(w5) if e == "H" and j > 14)
     chk(state_of("ZnL", w5, [(e, [c + 5 for c in p]) if j == h else (e, p) for j, (e, p) in enumerate(w5)]) == "✗ 양성자 이동", "⛔음성: 양성자가 옮겨 가면 버린다")
+    # 고르는 줄 — 산소 하나로 붙은 꼴과 둘로 붙은 꼴
+    sets, i_ = {1: [], 2: []}, 0
+    while min(map(len, sets.values())) < 6:
+        x_ = place(parse("coo_w3"), 5000 + i_); sets[teeth(x_)].append(x_); i_ += 1
+    mk_ = lambda b_, n_, j_, s0: {"batch": b_, "k": 10 * n_ + j_, "state": "w3o0b", "e": -50.0 - n_ - 0.1 * j_, "s": s0 + 0.001 * j_, "atoms": sets[n_][j_]}
+    ra = [mk_("A", 1, j_, -1.0) for j_ in range(6)] + [mk_("A", 2, j_, -0.9) for j_ in range(6)]; pa = choose(ra, 4); n_of = lambda P_: [teeth(p_["atoms"]) for p_ in P_]
+    chk([p_["k"] for p_ in pa] == [10, 20, 11, 21] and [p_["tag"] for p_ in pa] == ["A1", "A2", "A3", "A4"] and [p_["rank"] for p_ in pa] == [1, 2, 3, 4] and n_of(_choose(ra, 4)) == [1, 1, 1, 1] and n_of(choose(ra[:6] + [dict(r_, s=r_["s"] - 0.2) for r_ in ra[6:]], 3)) == [2, 1, 2], "고르기: 산소 하나 · 둘로 붙은 꼴을 번갈아 — 점수만 따르면 하나로 붙은 것만 남는 자리다")
+    pb = choose(ra + [mk_("B", 2, 0, -0.9), mk_("B", 1, 3, -1.0), mk_("B", 1, 5, -1.0)], 4); b_ = [p_ for p_ in pb if p_["batch"] == "B"]
+    chk([(p_["tag"], p_["k"], p_["same_as"]) for p_ in b_] == [("B1", 13, None), ("B2", 20, "A2"), ("B3", 15, None)], "고르기: 한쪽이 모자라면 다른 쪽으로 채우고 · 다른 묶음에서 이미 고른 구조는 그 이름표로 가리킨다")
+    rw = [{"batch": "A", "k": j_, "state": "w3o1", "e": -5.0 - j_, "s": -1.0 * j_, "atoms": place(parse("w3_out1"), j_)} for j_ in range(4)]
+    chk([p_["k"] for p_ in choose(rw, 2)] == [3, 2] and choose([dict(ra[0], state="✗ 결합이 바뀜")] + ra[1:2], 4)[0]["k"] == 11, "고르기: 토막이 없으면 점수 차례 그대로 · 버린 구조는 안 넣는다")
     # ② 단계별 셈 — 손으로 셈한 수와
     z = {"폭": 0.01, "토막_산소": 0}
     mk = lambda e, g=None, s=None, y=None, r=None: dict(z, **{k: None if x is None else x / EV for k, x in (("물속E", e), ("물속G", g), ("기체E", s), ("혼성E", y), ("반지름E", r))})
@@ -539,12 +586,14 @@ def selftest():
     try:
         # ③ 훑기 — 가짜 xtb 로 (zn_search 의 것) · 이름과 꼴이 끝까지 이어지나
         fx = os.path.join(W0, "xtb"); open(fx, "w").write(S.FAKE_XTB.replace("{py}", sys.executable).replace('"%.6f" % (float(r[1]) + 0.5)', 'r[1]')); os.chmod(fx, 0o755)
-        D1 = os.path.join(W0, "s1"); before = (S.parse_name, S.n_atoms, S._one, S.MAIN)
+        D1 = os.path.join(W0, "s1"); before = (S.parse_name, S.n_atoms, S._one, S.MAIN, S.choose)
         with contextlib.redirect_stdout(io.StringIO()) as buf:
-            rc = search(fx, D1, ["w5_out1", "coo_w1"], 2, k=20, top=3)
+            rc = search(fx, D1, ["w5_out1"], 2, k=20, top=3) or search(fx, D1, ["coo_w1"], 2, k=60, top=6)
         d = load(os.path.join(D1, "coo_w1", "SEARCH.json"))
-        chk(rc == 0 and d["주_꼴"] == "w1o0b" and d["원자수"] == 17 and all(g["꼴"] == "w1o0b" for g in d["고른_것"]) and "두_걸음" in d and load(os.path.join(D1, "w5_out1", "SEARCH.json"))["주_꼴"] == "w5o1", "훑기: 종마다 제 주 꼴로 고르고 · 두 걸음으로 한다")
-        chk((S.parse_name, S.n_atoms, S._one, S.MAIN) == before, "훑기가 끝나면 zn_search 의 이름 읽기 · 주 꼴이 제자리로 돌아온다")
+        chk(rc == 0 and d["주_꼴"] == "w1o0b" and d["원자수"] == 17 and all(g["꼴"] == "w1o0b" for g in d["고른_것"]) and "두_걸음" in d and "번갈아" in d["토막의_차례"] and (dw := load(os.path.join(D1, "w5_out1", "SEARCH.json")))["주_꼴"] == "w5o1" and "토막의_차례" not in dw, "훑기: 종마다 제 주 꼴로 고르고 · 두 걸음으로 한다")
+        tt = {c_: [teeth(read_xyz(os.path.join(D1, "coo_w1", g["file"]))) for g in d["고른_것"] if g["이름표"][0] == c_] for c_ in "AB"}
+        chk(all(len(x_) == 6 and sorted(x_) == [1, 1, 1, 2, 2, 2] and x_[0] != x_[1] for x_ in tt.values()), "훑기: 산소 하나 · 둘로 붙은 꼴이 묶음마다 반씩 넘어간다")
+        chk((S.parse_name, S.n_atoms, S._one, S.MAIN, S.choose) == before, "훑기가 끝나면 zn_search 의 이름 읽기 · 주 꼴이 제자리로 돌아온다")
         # ④ 세트
         D2, root = os.path.join(W0, "s2"), os.path.join(W0, "set")
         for n in SEARCHED:
@@ -560,6 +609,8 @@ def selftest():
         chk([s["name"] for s in SP] == ORDER and by["w6"]["extra"] == ["go", "gf", "rz", "hy"] and by["w3"]["extra"] == ["go", "gf", "rz"] and by["coo_w5"]["main"] == "w5o0b" and by["coo_w5"]["받은_값"]["E"] < -2000 and 0.0 < by["coo_w5"]["받은_값"]["폭"] < 0.02 and by["coo_w5"]["받은_값"]["토막_산소"] == 1 and by["h2o"]["받은_값"]["G"] is not None, "세트: 차례 · 덧잡 · 앞 단계에서 받은 구조와 값")
         chk(not os.path.exists(os.path.join(root, "starts", "w6__A9.xyz")) and not os.path.exists(os.path.join(root, "starts", "w6__B1.xyz")) and len(F.files(root)) == 1 + 3 + 15 * 6 - 1, "세트: 주 꼴만 옮기고 같은 구조는 한 번만")
         chk(refuses(lambda: build(root, [D2]), "이미 봉인") and refuses(lambda: build(os.path.join(W0, "x1"), [D2, D2]), "2 개다") and refuses(lambda: build(os.path.join(W0, "x2"), [D1]), "0 개다"), "⛔음성: 두 번 봉인 · 결과가 둘이거나 없는 종")
+        D3 = os.path.join(W0, "s3"); shutil.copytree(D2, D3); f3 = os.path.join(D3, "w5", load(os.path.join(D3, "w5", "SEARCH.json"))["고른_것"][0]["file"]); t3 = open(f3).read(); open(f3, "w").write(t3.replace("1", "2", 1))
+        chk(t3.count("1") > 0 and refuses(lambda: build(os.path.join(W0, "x3"), [D3]), "훑기 기록의 지문과 다르다"), "⛔음성: 훑은 뒤 바뀐 구조는 세트에 넣지 않는다")
 
         def spoil(edit, frag):
             r2 = os.path.join(W0, "bad"); shutil.rmtree(r2, ignore_errors=True); shutil.copytree(root, r2); doc = load(os.path.join(r2, "FUNNEL.json")); edit(r2, {s["name"]: s for s in doc["species"]}, doc); dump(os.path.join(r2, "FUNNEL.json"), doc)
@@ -622,6 +673,21 @@ def selftest():
         else:
             good = False
         chk(rc == 0 and good, "허수 모드로 밀어 다시 이완한 종은 민 뒤의 구조에서 기체 잡을 시작한다")
+        def by_hand(W_):                                 # 도구의 셈과 따로 — 끝난 진동마다 구조에서 붙은 산소를 세고 꼴마다 가장 낮은 G
+            low = {}
+            for x_ in sorted(os.listdir(W_)):
+                o_ = {"_fq": "_opt", "_pf": "_po"}.get(x_[-3:])
+                if o_ and load(os.path.join(W_, x_, "receipt.json"))["state"] == "done":
+                    at_ = read_xyz(os.path.join(W_, x_[:-3] + o_, x_[:-3] + o_ + "_final.xyz")); zp = next(p_ for e_, p_ in at_ if e_ == "Zn")
+                    n_ = sum(dist(p_, zp) < 2.6 for (e_, p_) in at_ if e_ == "O" and any(e2 == "C" and dist(p_, p2) < 1.5 for e2, p2 in at_)); g_ = load(os.path.join(W_, x_, "receipt.json"))["summary"]["G"]
+                    low[n_] = min((g_, x_), low.get(n_, (9e9, "")))
+            return low
+        say_ = lambda low: f"산소 둘로 붙은 것 − 하나로 붙은 것 (최저 G) {(low[2][0] - low[1][0]) * EV:+.3f} eV"
+        W7 = os.path.join(W0, "w7"); rc, o = go(W7, ["coo_w1"]); low = by_hand(W7)
+        chk(rc == 0 and set(low) == {1, 2} and say_(low) in o and "산소 둘로" not in go(W1, ["w1"])[1], "토막이 붙은 종: 산소 둘로 붙은 것과 하나로 붙은 것의 차를 함께 적는다 (손으로 센 것과 같다)")
+        W8 = os.path.join(W0, "w8"); rc, o8 = go(W8, ["coo_w1"], plan_=f"{low[2][1]}=imag"); l8 = by_hand(W8)
+        chk(rc == 0 and low[2][1][:-3] + "_pf" in os.listdir(W8) and say_(l8) in o8, "허수 모드로 밀어 다시 이완한 것도 그 뒤의 구조와 값으로 센다")
+        chk("산소 1 로 붙은 것만 남았다" in "\n".join(lines({"종": "x", "답": None, "고른_것": {}, "민_것": {}, "버린_것": {}, "붙은_꼴마다": {"1": {"G": -1.0}}})), "한 꼴만 남으면 차를 지어내지 않고 그렇다고 적는다")
         recs, sl = F.read(root, [W1]); V = values(recs)
         chk(sl == seal and V["coo_w5"]["기체E"] is not None and V["coo_w5"]["물속E"] == by["coo_w5"]["받은_값"]["E"] and V["zn"]["물속G"] is not None and V["coo_w5"]["폭"] == by["coo_w5"]["받은_값"]["폭"] and V["coo_w5"]["토막_산소"] == 1 and V["zn"]["반지름E"] is not None and V["w1"]["토막_산소"] == 0 and V["w6"]["물속E"] is None, "판독: 받은 값 · 덧잡 값 · 안 돈 종은 빈칸")
         chk(values(F.read(root, [W4])[0])["coo_w5"]["기체E"] is None, "⛔음성: 기체에서 꼴이 바뀐 것은 기체 칸이 빈다")
