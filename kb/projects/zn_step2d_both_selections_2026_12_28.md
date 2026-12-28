@@ -91,6 +91,7 @@ watch -n 30 'bash $HOME/work/zn2d_start.sh kgy watch'
 ```
 python3 tools/zn/zn_collect.py --unpack db/raw/zn_step2d_2026_12_28/<런> --to <새 폴더>          (기계마다)
 python3 tools/zn/zn_funnel.py read db/inputs/zn_step2d_2026_12_28 --work <푼 폴더 셋> --json <파일>
+python3 tools/zn/zn_chain.py read <첫 묶음 · 둘째 묶음 · 두 배 세트의 JSON>          (사슬 길이의 판정)
 ```
 
 카드의 고르기로 잰 훑기 폭 (두 묶음의 최저 차) 이 0.05 eV 를 넘는 종은 카드 3 절대로 시작 수를 한 번 두 배로 늘려요. 첫 묶음에서는 `zn_paa3rr_m` (주 숫자의 종) 이 0.068 eV 로 걸렸어요 — 늘린 시작 구조로 도는 줄은 hit2 용으로 따로 드려요.

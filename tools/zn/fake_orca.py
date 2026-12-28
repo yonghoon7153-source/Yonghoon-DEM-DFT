@@ -13,7 +13,7 @@
     FAKE_ORCA_LOG    부른 잡 이름을 이어 적을 파일
 
   모드  ok · syntax (모르는 낱말) · nohess (이완 뒤 진동수 절에서 죽음) · numhess (수치 헤시안 꼴 — 뒤에 어긋난 기하의 에너지 줄이 이어진다) ·
-        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) · outlast (마지막 물이 멀어진다) ·
+        smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) · outlast (마지막 물이 멀어진다) · nudge (이완이 마지막 원자를 조금 옮긴다) ·
         nothermo (진동수만 있고 열화학 절이 없다 — 진짜 I2 가 그랬다) · noend (정상 종료 줄 없음) · scf (SCF 미수렴) · noopt (이완 미수렴) · mpi (전송층 오류) · oldver (6.0.0) · nosolv (용매 절이 없다) ·
         noradius (%cpcm 의 반지름을 모른 척한다) · killself (중간에 SIGKILL) · hang (첫 이완 바퀴 뒤 오래 쉼)
 
@@ -27,7 +27,7 @@ import signal
 import sys
 import time
 
-BASE = {"H": -0.5, "C": -38.0, "O": -75.0, "F": -99.7, "Zn": -1779.0, "I": -297.8}
+BASE = {"H": -0.5, "C": -38.0, "O": -75.0, "F": -99.7, "Zn": -1779.0, "I": -297.8, "S": -398.0}
 EV = 27.211386245988
 # 지어낸 반응 에너지 (eV) — 판정이 통과하는 자리. 계산값이 아니다.
 RX = {"d1_gas": 1.10, "d1_smd": 0.05, "d1_cpcm": -0.05, "ss_gas": 0.14, "ss_smd": 0.02, "pr": -0.42, "ac": -0.52}
@@ -135,6 +135,8 @@ def main():
         grp = [i for i, (a, p) in enumerate(atoms) if i == o or (a == "H" and dist(p, atoms[o][1]) < 1.25)]
         for i in grp:
             final[i] = (final[i][0], [final[i][1][k] + 1.6 * v[k] for k in range(3)])
+    if mode == "nudge":
+        final[-1] = (final[-1][0], [final[-1][1][0] + 0.02, *final[-1][1][1:]])
     opt = any("OPT" in b for b in bang)
     cyc = int(os.environ.get("FAKE_ORCA_CYCLES", "3")) if opt else 0
 
@@ -145,8 +147,8 @@ def main():
             if smd:
                 w("SMD-CDS solvent descriptors:\n  Soln                                            ...    1.3328")
             w("Radii:")
-            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "Zn": 2.10, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
-                  {"O": 1.824, "H": 1.32, "C": 2.04, "Zn": 1.668, "I": 2.376}
+            rad = {"O": 1.52, "H": 1.20, "C": 1.85, "Zn": 2.10, "S": 2.49, "I": (2.74 if "SMD18" in bang else 1.98)} if smd else \
+                  {"O": 1.824, "H": 1.32, "C": 2.04, "Zn": 1.668, "S": 2.16, "I": 2.376}
             if user_r and mode != "noradius":
                 rad["Zn"] = float(user_r[1])
             for el in sorted({a for a, _ in final}):

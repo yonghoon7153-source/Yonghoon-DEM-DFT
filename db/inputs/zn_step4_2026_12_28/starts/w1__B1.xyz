@@ -1,0 +1,6 @@
+4
+w1 start, w1o0, batch B rank 1, relaxed with GFN2-xTB COSMO water, ranked by g-xTB + CPCM-X (rank only)
+Zn     0.23114876     0.03520184     0.18641857
+O      1.62689962    -0.47376970     1.12007316
+H      2.51253043     0.01295046     0.85942680
+H      1.52184015    -0.34561270     2.14935840

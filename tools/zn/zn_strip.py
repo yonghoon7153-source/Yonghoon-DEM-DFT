@@ -54,6 +54,7 @@ EXTRA = {"go": ("r2o", "기체 이완"), "gf": ("r2f", "기체 진동"), "rz": (
 GAS, NOTE = {"go", "gf", "gs"}, {"rz", "hy"}                              # NOTE = 확인 잡 (주 숫자가 아니다)
 R_ZN = {"smd": 2.10, "smdz": 1.39}                                        # Å — ORCA 가 SMD 에서 쓰는 값 (2 단계의 진짜 출력에서 읽음) · 개정 1 ⑥ 이 바꿔 보라는 값
 STD_1M, STD_W = 0.0820, 0.1031                                            # eV · 298.15 K: 1 기압 → 1 M (RT ln 24.46) · 물 55.34 M (RT ln 55.34) — 카드 2 절 '표준 상태'
+TOOL, STAGE, TITLE, LATER = "tools/zn/zn_strip.py", "4", "4 단계 (물을 하나씩 떼기)", "물 하나씩 떼는 에너지를 셈한다 (기준은 계산 전에 정했다 = 카드 2 절 ② · 개정 1)"      # 3 단계의 도구 (zn_bind.py) 가 제 것으로 바꿔 쓴다
 Z.ENV["smdz"], Z.ENV_NAME["smdz"] = Z.ENV["smd"], "물 (SMD · Zn 반지름 1.39 Å)"
 Z.LEVELS["hyb"] = {"kw": ["wB97X-D4", "def2-TZVPP", "TightSCF"], "freq": False, "이름": "ωB97X-D4/def2-TZVPP 단일점"}
 F.KIND.update(EXTRA)
@@ -239,9 +240,9 @@ def build(root, dirs):
                 if hashlib.sha256(txt.encode()).hexdigest() != t["sha256"]:
                     raise Refuse(f"{n} {t['이름표']}: 훑기 기록의 지문과 다르다")
                 put(f"{n}__{t['이름표']}.xyz", txt)
-        out.append({"name": n, "kind": "ZnL", "q": sp["q"], "env": "smd", "main": sp["main"], "mode": "both", "K": doc["K_묶음마다"], "pass": doc["묶음마다_쓴_수"],
+        out.append({"name": n, "kind": sp["kind"], "q": sp["q"], "env": "smd", "main": sp["main"], "mode": "both", "K": doc["K_묶음마다"], "pass": doc["묶음마다_쓴_수"],
                     "extra": extra_of(n), "tags": tags})
-    dump(os.path.join(root, "FUNNEL.json"), {"schema": "zn_strip/v1", "_설명": "4 단계 (물 하나씩 떼기) 의 시작 구조와 차례의 규칙 — 결과가 아니다. 받은_값 = 앞 단계의 원자료에서 옮긴 값.", "_도구": "tools/zn/zn_strip.py",
+    dump(os.path.join(root, "FUNNEL.json"), {"schema": "zn_strip/v1", "_설명": f"{TITLE} 의 시작 구조와 차례의 규칙 — 결과가 아니다. 받은_값 = 앞 단계의 원자료에서 옮긴 값.", "_도구": TOOL,
                                              "orca": Z.VERSION, "rule": F.RULE, "levels": F.levels(), "species": out})
     with open(os.path.join(root, "SHA256SUMS"), "w", encoding="ascii", newline="\n") as f:
         f.writelines(f"{Z.sha(os.path.join(root, r))}  {r}\n" for r in F.files(root))
@@ -269,9 +270,9 @@ def check(root):
     for s in doc["species"]:
         n, g = s["name"], GIVEN.get(s["name"])
         sp = None if g else parse(n)
-        if (s["q"], s["env"], s["mode"], s["extra"]) != ((g["q"], "smd", "given", g["extra"]) if g else (sp["q"], "smd", "both", extra_of(n))):
-            raise Refuse(f"{n}: 전하 · 용매 · 고르기 · 덧잡이 종의 것과 다르다")
-        if sp and (s["main"] != sp["main"] or s["K"] != F.RULE["starts"]["ZnL"] or s["pass"] != F.RULE["pass"]):
+        if (s["kind"], s["q"], s["env"], s["mode"], s["extra"]) != (("given", g["q"], "smd", "given", g["extra"]) if g else (sp["kind"], sp["q"], "smd", "both", extra_of(n))):
+            raise Refuse(f"{n}: 갈래 · 전하 · 용매 · 고르기 · 덧잡이 종의 것과 다르다")
+        if sp and (s["main"] != sp["main"] or s["K"] != F.RULE["starts"][sp["kind"]] or s["pass"] != F.RULE["pass"]):
             raise Refuse(f"{n}: 주 꼴 {s['main']} · 묶음마다 시작 {s['K']} · 넘긴 수 {s['pass']} 이 규칙과 다르다")
         for b in ("R",) if g else ("A", "B"):
             if not any(t["batch"] == b for t in s["tags"]):
@@ -311,7 +312,7 @@ def read_job(root, work, job):
 class Strip(F.Funnel):
     def job(self, s, kind, tag):
         j = super().job(s, kind, tag)
-        return dict(j, stage="4", env="gas" if kind in GAS else "smdz" if kind == "rz" else j["env"], role="note" if kind in NOTE else j["role"])
+        return dict(j, stage=STAGE, env="gas" if kind in GAS else "smdz" if kind == "rz" else j["env"], role="note" if kind in NOTE else j["role"])
 
     def prepare(self, s, kind, tag):
         """덧잡의 시작 = 고른 구조 (물속에서 이완한 것 · 밀었으면 민 뒤의 것 · 받은 종은 봉인한 것), 기체 진동은 기체에서 이완한 것."""
@@ -394,7 +395,7 @@ def lines(rec):
 
 
 def status(root, work, width=150):
-    t = _status(root, work, width).replace("2 단계부터", "4 단계 (물을 하나씩 떼기)", 1).split("\n")
+    t = _status(root, work, width).replace("2 단계부터", TITLE, 1).split("\n")
     n = {k: [0, 0] for k in EXTRA}
     for d in os.listdir(work) if os.path.isdir(work) else []:
         m, rec = re.fullmatch(r"\w+?__\w+_(" + "|".join(EXTRA) + ")", d), load(os.path.join(work, d, "receipt.json")) or {}
@@ -406,7 +407,7 @@ def status(root, work, width=150):
         i = next((i for i, x in enumerate(t) if x.startswith(("지금", "기계"))), len(t))
         t.insert(i, Z.cut("덧잡     " + " · ".join(got), width))
     if t[-1].startswith("판정"):
-        t[-1] = Z.cut("판정     여기서는 안 한다 — 결과를 올린 뒤 물 하나씩 떼는 에너지를 셈한다 (기준은 계산 전에 정했다 = 카드 2 절 ② · 개정 1)", width)
+        t[-1] = Z.cut("판정     여기서는 안 한다 — 결과를 올린 뒤 " + LATER, width)
     return "\n".join(t)
 
 
@@ -549,7 +550,16 @@ def selftest():
     pb = choose(ra + [mk_("B", 2, 0, -0.9), mk_("B", 1, 3, -1.0), mk_("B", 1, 5, -1.0)], 4); b_ = [p_ for p_ in pb if p_["batch"] == "B"]
     chk([(p_["tag"], p_["k"], p_["same_as"]) for p_ in b_] == [("B1", 13, None), ("B2", 20, "A2"), ("B3", 15, None)], "고르기: 한쪽이 모자라면 다른 쪽으로 채우고 · 다른 묶음에서 이미 고른 구조는 그 이름표로 가리킨다")
     rw = [{"batch": "A", "k": j_, "state": "w3o1", "e": -5.0 - j_, "s": -1.0 * j_, "atoms": place(parse("w3_out1"), j_)} for j_ in range(4)]
-    chk([p_["k"] for p_ in choose(rw, 2)] == [3, 2] and choose([dict(ra[0], state="✗ 결합이 바뀜")] + ra[1:2], 4)[0]["k"] == 11, "고르기: 토막이 없으면 점수 차례 그대로 · 버린 구조는 안 넣는다")
+    chk([p_["k"] for p_ in choose(rw, 2)] == [3, 2] and choose([dict(ra[0], state="✗ 결합이 바뀜"), dict(ra[2], state="✗ 이완 실패", s=-9.0, atoms=None)] + ra[1:2], 4)[0]["k"] == 11, "고르기: 토막이 없으면 점수 차례 그대로 · 버린 구조 (구조가 아예 없는 것도) 는 안 넣는다")
+    class Few(Strip):                                     # 잡 넷만 있는 종: 하나로 붙은 A1 · A3 · 이완하다 둘로 바뀐 A2 · 밀어서 다시 이완하니 둘이 된 A4
+        def __init__(self): pass
+        def start(self, s, x): return sets[1][0]
+        def geom(self, s, g, x): return sets[2 if (g, x) in (("opt", "A2"), ("po", "A4")) else 1][0]
+        def row(self, s, k, x): return {("fq", "A1"): {"ok": True, "E": -1.0, "G": -5.0}, ("fq", "A2"): {"ok": True, "E": -1.1, "G": -5.1}, ("fq", "A3"): {"ok": True, "E": -1.2, "G": -5.3},
+                                        ("fq", "A4"): {"ok": False}, ("pf", "A4"): {"ok": True, "E": -1.4, "G": -5.4}}.get((k, x))
+    got = Few().by_teeth({"tags": [{"tag": q, "same_as": None} for q in ("A1", "A2", "A3", "A4", "A5")] + [{"tag": "B1", "same_as": "A1"}]})
+    chk(got == {"1": {"이름표": "A3", "E": -1.2, "G": -5.3}, "2": {"이름표": "A4", "E": -1.4, "G": -5.4}} and f"(최저 G) {-0.1 * EV:+.3f} eV" in "\n".join(lines({"종": "x", "답": None, "고른_것": {}, "민_것": {}, "버린_것": {}, "붙은_꼴마다": got})),
+        "붙은 꼴마다의 최저: 끝난 구조에서 세고 · 밀어서 다시 이완한 것도 넣고 · 가장 낮은 G 로 · 둘 − 하나")
     # ② 단계별 셈 — 손으로 셈한 수와
     z = {"폭": 0.01, "토막_산소": 0}
     mk = lambda e, g=None, s=None, y=None, r=None: dict(z, **{k: None if x is None else x / EV for k, x in (("물속E", e), ("물속G", g), ("기체E", s), ("혼성E", y), ("반지름E", r))})
@@ -570,13 +580,15 @@ def selftest():
     chk(near_(N["바인더 없음", 1]["물속E"], 0.2) and near_(N["바인더 없음", 2]["물속G"], 0.4) and near_(N["–COO⁻ 있음", 1]["물속G"], 0.02) and N["–COO⁻ 있음", 2]["혼성E"] is None, "둘째 껍질에 남는 식에는 표준 상태 몫을 더하지 않는다")
     D = t["첫_단계의_차 (–COO⁻ 있음 − 없음)"]
     chk(near_(D["먼"]["물속E"], -0.2) and near_(D["먼"]["물속G"], -0.3) and near_(D["곁"]["물속E"], -0.15) and near_(D["먼"]["혼성E"], -0.4) and near_(D["먼"]["반지름E"], -0.25) and t["첫_단계_종의_가장_넓은_훑기_폭"] == 0.03, "첫 단계의 차: 있음 − 없음 · 첫 단계 종의 가장 넓은 훑기 폭")
+    x = steps(dict(v, w4=dict(v["w4"], 물속E=v["w4"]["물속E"] + 0.7 / EV), coo_w3=dict(v["coo_w3"], 물속E=v["coo_w3"]["물속E"] - 0.4 / EV)), -8.0 / EV)
+    chk(x["첫_단계의_차 (–COO⁻ 있음 − 없음)"] == D and near_(x["먼"][1]["물속E"], 1.2), "첫 단계의 차에는 첫 단계만 들어간다 (둘째 단계의 값이 바뀌어도 그대로다)")
     ve = lambda wide=0.02, near=-0.05, **k: verdict({"먼": {**{x: -0.2 for x in K}, **k}, "곁": {"물속E": near}}, wide)
     chk("더 쉽게" in t["첫_단계의_말"] and "사슬 3" in t["첫_단계의_말"] and "더 쉽게" in ve() and "더 어렵게" in ve(near=0.01, 물속E=0.2, 물속G=0.2, 반지름E=0.2, 혼성E=0.2), "말하기 규칙: 네 값이 다 같은 부호로 문턱을 넘고 곁의 식도 부호가 같으면 방향을 말한다 (사슬 3 확인을 붙여)")
     chk("갈리지 않는다" in ve(물속E=-0.1) and "갈리지 않는다" in ve(물속G=-0.05) and "갈리지 않는다" in ve(물속G=0.2) and "0.30" in ve(wide=0.30), "⛔음성: ΔE 나 ΔG 가 문턱 (0.10 eV · 훑기 폭이 더 넓으면 그 폭) 안이면 말하지 않는다")
     chk("반지름에 따라" in ve(반지름E=-0.09) and "반지름에 따라" in ve(반지름E=0.3) and "범함수에 따라" in ve(혼성E=0.2) and "어디에 두느냐" in ve(near=0.02), "⛔음성: 반지름 · 범함수 · 뗀 물의 자리를 바꿨을 때 뒤집히면 '가르지 못한다'")
     chk("확인 값이 없다 (반지름E)" in ve(반지름E=None) and "확인 값이 없다 (혼성E)" in ve(혼성E=None) and "안 모였다" in ve(물속G=None) and "안 모였다" in ve(wide=None), "⛔음성: 확인 값이나 훑기 폭이 없으면 말하지 않는다")
     x = dict(v, w5=dict(v["w5"], 물속G=None)); y = steps(x, -8.0 / EV)
-    chk(y["먼"][0]["물속G"] is None and y["먼"][-6]["물속G"] is not None and [r for r in y["먼"] if r["줄"] == "바인더 없음"][-1]["누적"]["물속G"] is None and "—" in "\n".join(show(y)), "⛔음성: 값이 하나 없으면 그 칸과 누적은 빈칸이다 (0 으로 채우지 않는다)")
+    chk(y["먼"][0]["물속G"] is None and y["먼"][-6]["물속G"] is not None and [r for r in y["먼"] if r["줄"] == "바인더 없음"][-1]["누적"]["물속G"] is None and [p.split()[-4:] for q in show(y) if "6 → 5" in q for p in q.split("|")] == [["+0.50", "—", "+0.70", "+0.60"], ["+1.00", "+0.50", "—", "+0.70"]], "⛔음성: 값이 하나 없으면 그 칸과 누적은 빈칸이다 (0 으로 채우지 않는다)")
     cod = (6.197 - 298.15 * 0.160990 + 0.00831446 * 298.15 * math.log(1.01325)) / 96.48533      # CODATA 1989: Zn(g) S° 160.990 J/(mol K) · H(298)−H(0) 6.197 kJ/mol · 1 bar → 1 atm
     chk(abs((atom_G(-1.0) + 1.0) * EV - cod) < 2e-4 and abs(cod + 0.4329) < 1e-4, "원자 하나의 자유 에너지: CODATA 의 Zn 기체 엔트로피로 낸 −0.433 eV 와 같다")
 
@@ -606,7 +618,8 @@ def selftest():
             S.n_atoms, S.MAIN = n_atoms, {**S.MAIN, "ZnL": sp["main"]}; S.write(D2, sp, [], pk, 480, 24, {})
         S.n_atoms, S.MAIN = before[1], before[3]
         SP, seal = build(root, [D2]); by = {s["name"]: s for s in SP}
-        chk([s["name"] for s in SP] == ORDER and by["w6"]["extra"] == ["go", "gf", "rz", "hy"] and by["w3"]["extra"] == ["go", "gf", "rz"] and by["coo_w5"]["main"] == "w5o0b" and by["coo_w5"]["받은_값"]["E"] < -2000 and 0.0 < by["coo_w5"]["받은_값"]["폭"] < 0.02 and by["coo_w5"]["받은_값"]["토막_산소"] == 1 and by["h2o"]["받은_값"]["G"] is not None, "세트: 차례 · 덧잡 · 앞 단계에서 받은 구조와 값")
+        chk([s["name"] for s in SP] == ORDER and by["w6"]["extra"] == ["go", "gf", "rz", "hy"] and by["w3"]["extra"] == ["go", "gf", "rz"] and by["coo_w5"]["main"] == "w5o0b" and by["coo_w5"]["받은_값"]["E"] < -2000 and 0.0 < by["coo_w5"]["받은_값"]["폭"] < 0.02 and by["coo_w5"]["받은_값"]["토막_산소"] == 1 and by["h2o"]["받은_값"]["G"] is not None
+            and load(os.path.join(root, "FUNNEL.json"))["_설명"].startswith(TITLE + " 의 시작 구조") and [object.__new__(Strip).job(by["w6"], k_, "A1")["stage"] for k_ in ("opt", "go", "rz")] == [STAGE] * 3, "세트: 차례 · 덧잡 · 앞 단계에서 받은 구조와 값 · 단계의 표지")
         chk(not os.path.exists(os.path.join(root, "starts", "w6__A9.xyz")) and not os.path.exists(os.path.join(root, "starts", "w6__B1.xyz")) and len(F.files(root)) == 1 + 3 + 15 * 6 - 1, "세트: 주 꼴만 옮기고 같은 구조는 한 번만")
         chk(refuses(lambda: build(root, [D2]), "이미 봉인") and refuses(lambda: build(os.path.join(W0, "x1"), [D2, D2]), "2 개다") and refuses(lambda: build(os.path.join(W0, "x2"), [D1]), "0 개다"), "⛔음성: 두 번 봉인 · 결과가 둘이거나 없는 종")
         D3 = os.path.join(W0, "s3"); shutil.copytree(D2, D3); f3 = os.path.join(D3, "w5", load(os.path.join(D3, "w5", "SEARCH.json"))["고른_것"][0]["file"]); t3 = open(f3).read(); open(f3, "w").write(t3.replace("1", "2", 1))
@@ -616,12 +629,14 @@ def selftest():
             r2 = os.path.join(W0, "bad"); shutil.rmtree(r2, ignore_errors=True); shutil.copytree(root, r2); doc = load(os.path.join(r2, "FUNNEL.json")); edit(r2, {s["name"]: s for s in doc["species"]}, doc); dump(os.path.join(r2, "FUNNEL.json"), doc)
             open(os.path.join(r2, "SHA256SUMS"), "w").writelines(f"{Z.sha(os.path.join(r2, x))}  {x}\n" for x in F.files(r2)); return refuses(lambda: check(r2), frag)
         st = lambda r, n: os.path.join(r, "starts", n + ".xyz")
-        chk(spoil(lambda r, s, d_: s["w6"].update(q=1), "전하") and spoil(lambda r, s, d_: s["w5"].update(mode="reduced"), "고르기") and spoil(lambda r, s, d_: s["w5"].update(extra=["go"]), "덧잡") and spoil(lambda r, s, d_: s["w4"].update(K=120), "시작 120")
-            and spoil(lambda r, s, d_: d_["species"].reverse(), "차례") and spoil(lambda r, s, d_: d_["levels"].update(hy="x"), "수준") and spoil(lambda r, s, d_: d_["rule"].update(opt_max=9), "규칙"), "⛔음성: 전하 · 고르기 · 덧잡 · 시작 수 · 차례 · 수준 · 규칙이 다르면 거부")
+        chk(spoil(lambda r, s, d_: s["w6"].update(q=1), "전하") and spoil(lambda r, s, d_: s["w6"].update(kind="L"), "갈래") and spoil(lambda r, s, d_: s["w5"].update(mode="reduced"), "고르기") and spoil(lambda r, s, d_: s["w5"].update(extra=["go"]), "덧잡") and spoil(lambda r, s, d_: s["w4"].update(K=120), "시작 120")
+            and spoil(lambda r, s, d_: d_["species"].reverse(), "차례") and spoil(lambda r, s, d_: d_["levels"].update(hy="x"), "수준") and spoil(lambda r, s, d_: d_["rule"].update(opt_max=9), "규칙"), "⛔음성: 전하 · 갈래 · 고르기 · 덧잡 · 시작 수 · 차례 · 수준 · 규칙이 다르면 거부")
         chk(spoil(lambda r, s, d_: shutil.copy(st(r, "w5_out1__A1"), st(r, "w6__A1")), "꼴") and spoil(lambda r, s, d_: shutil.copy(st(r, "coo_w4_out1__A1"), st(r, "coo_w5__R1")), "꼴") and spoil(lambda r, s, d_: s["w6"]["tags"].pop(1), "안 쓰는" if False else "이 없다")
             and spoil(lambda r, s, d_: s["w3"].update(tags=[t_ for t_ in s["w3"]["tags"] if t_["batch"] == "A"]), "묶음 B"), "⛔음성: 원자 수가 같아도 꼴이 다르면 · 가리키는 구조가 없으면 · 묶음이 비면 거부")
         open(st(root, "w3__A1"), "a").write(" "); c1 = refuses(lambda: check(root), "바뀌었다"); open(st(root, "w3__A1"), "r+").truncate(os.path.getsize(st(root, "w3__A1")) - 1)
         chk(c1 and check(root)[1] == seal, "⛔음성: 봉인 뒤 한 글자만 바뀌어도 거부 · 되돌리면 통과")
+        shutil.copy(st(root, "w3__A1"), st(root, "w3__A8")); c1 = refuses(lambda: check(root), "봉인 목록과 파일이 다르다"); os.remove(st(root, "w3__A8")); os.rename(st(root, "w3__A1"), os.path.join(W0, "a1")); c2 = refuses(lambda: check(root), "봉인 목록과 파일이 다르다"); os.rename(os.path.join(W0, "a1"), st(root, "w3__A1"))
+        chk(c1 and c2 and check(root)[1] == seal and spoil(lambda r, s, d_: shutil.copy(st(r, "w3__A1"), st(r, "w3__A8")), "안 쓰는 시작 구조"), "⛔음성: 봉인에 없는 파일이 끼거나 빠지면 · 봉인에는 있는데 안 쓰는 구조가 있으면 거부")
         real_check = F.check; F.check = check
         # ⑤ 가짜 ORCA 로 끝까지
         Z.LEDGER = os.path.join(W0, "ledger.json"); card = {"id": Z.DECISION, "decision_state": "active", "ratification": {"state": "ratified"}, "card_sha256": Z.sha(Z.CARD)}
@@ -666,7 +681,9 @@ def selftest():
         Wm = os.path.join(W0, "wm"); rc, o = go(Wm, ["coo_w5"], plan_="coo_w5__R1_rz=mpi"); chk(rc == 4 and "MPI" in o, "⛔음성: 확인 잡이라도 기계 쪽 까닭이면 멈춘다"); n1 = len(calls()) - 1
         W4 = os.path.join(W0, "w4"); rc, o = go(W4, ["coo_w5"], plan_="coo_w5__R1_go=outlast"); c4 = calls()[n1 + 1:]
         chk(rc == 0 and "기체에서 꼴이 바뀐다 (w4o1b)" in o and c4 == ["coo_w5__R1_rz", "coo_w5__R1_hy", "coo_w5__R1_go"], "⛔음성: 기체에서 물이 떨어져 나가면 기체 칸에 안 쓰고 진동도 안 낸다")
-        W5 = os.path.join(W0, "w5"); rc, o = go(W5, ["coo_w5"], plan_="coo_w5__R1_gf=imag"); chk(rc == 0 and "허수 모드" in o and "값 옆에 적는다" in o, "기체 구조에 허수 모드가 남으면 멈추지 않고 적어 둔다")
+        W5 = os.path.join(W0, "w5"); rc, o = go(W5, ["coo_w5"], plan_="coo_w5__R1_go=nudge,coo_w5__R1_gf=imag"); chk(rc == 0 and "허수 모드" in o and "값 옆에 적는다" in o, "기체 구조에 허수 모드가 남으면 멈추지 않고 적어 둔다")
+        q0, q1, q2 = (read_xyz(os.path.join(W5, f"coo_w5__R1_{x_}.xyz")) for x_ in ("go/coo_w5__R1_go_start", "go/coo_w5__R1_go_final", "gf/coo_w5__R1_gf_start"))
+        chk(same_(q2, q1) and not same_(q1, q0), "기체 이완이 구조를 옮기면 기체 진동은 옮긴 뒤의 구조에서 시작한다")
         first = f"w1__{ans}"; n2 = len(calls()); W6 = os.path.join(W0, "w6"); rc, o = go(W6, ["w1"], plan_=f"{first}_fq=imag"); c6 = calls()[n2:]
         if f"{first}_pf" in c6 and f"{first}_go" in c6:
             p0, p1 = read_xyz(os.path.join(W6, first + "_po", first + "_po_final.xyz")), read_xyz(os.path.join(W6, first + "_go", first + "_go_start.xyz")); good = same_(p0, p1) and not same_(p1, e0)
