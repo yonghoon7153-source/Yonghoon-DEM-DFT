@@ -1,0 +1,25 @@
+{
+ "truths": 444,
+ "unpressed": 126,
+ "solved_twice": 18,
+ "families": 28,
+ "failed": [],
+ "elapsed_s": 12.4,
+ "li_max": 6.154256316030248e-10,
+ "check_2c": {
+  "rows": 18,
+  "max": 0.0
+ },
+ "check_2d": {
+  "rows": 150,
+  "G": [
+   "G3|dis|0.5|t10|ra0.02|rc0.08",
+   -1.1000737334648791e-05
+  ],
+  "Grem": [
+   "G3|dis|0.5|t10|cancel",
+   -1.0914169146065966e-05
+  ]
+ },
+ "stops": []
+}
