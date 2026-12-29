@@ -12,7 +12,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 9740989203.0,
+    "market_cap": 9703001529.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -59,33 +59,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2023-11-29",
-    "bars_count": 772,
+    "bars_count": 773,
     "has_5y": false,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 102.57,
-    "change_1d": -2.98,
+    "close": 102.17,
+    "change_1d": -0.39,
     "change_source": "official",
-    "ret_1w": -3.5,
-    "ret_1w_raw": -3.54523227383864,
-    "ret_3d": -1.1,
-    "dd_5y": -7.7,
-    "dd_1y": -7.7,
-    "dd_6m": -7.7,
-    "dd_3m": -7.7,
-    "dd_1m": -7.7,
-    "ma5": 104.44,
-    "ma20": 103.93,
-    "ma60": 97.46,
-    "rsi14": 49.6,
-    "vol_ratio": 0.76,
-    "avg_tval20": 107080961,
-    "median_tval20": 100040867,
+    "ret_1w": -3.4,
+    "ret_1w_raw": -3.4310018903591644,
+    "ret_3d": -2.1,
+    "dd_5y": -8.1,
+    "dd_1y": -8.1,
+    "dd_6m": -8.1,
+    "dd_3m": -8.1,
+    "dd_1m": -8.1,
+    "ma5": 103.72,
+    "ma20": 103.73,
+    "ma60": 97.61,
+    "rsi14": 49.0,
+    "vol_ratio": 0.7,
+    "avg_tval20": 103577842,
+    "median_tval20": 98711551,
     "zero_vol_days_20d": 0,
-    "last_vol": 864930,
+    "last_vol": 616852,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -93,31 +93,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $102.57 · 5일선 $104.44 · 20일선 $103.93"
+        "detail": "종가 $102.17 · 5일선 $103.72 · 20일선 $103.73"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -0.28 (3일 전 +0.03 · 약세)"
+        "detail": "MACD 히스토그램 -0.44 (3일 전 -0.08 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 49.6 (5일 전 56.0)"
+        "detail": "일봉 RSI(14) 49.0 (5일 전 55.2)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.76배 (20일 추정 거래대금 중앙값 $100.0M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.70배 (20일 추정 거래대금 중앙값 $98.7M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +4.9% · 1M -8%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +4.5% · 1M -8%"
       }
     ],
     "is_confirmed": false,
@@ -127,18 +127,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 91.16,
-        "h": 95.27,
-        "l": 90.48,
-        "c": 93.19,
-        "v": 1235019,
-        "m5": 88.53,
-        "m20": 89.47,
-        "m60": 96.41,
-        "r": 54.3
-      },
       {
         "d": "2026-10-05",
         "o": 92.72,
@@ -841,16 +829,28 @@
         "h": 106.57,
         "l": 102.09,
         "c": 102.57,
-        "v": 864930,
+        "v": 864937,
         "m5": 104.44,
         "m20": 103.93,
         "m60": 97.46,
-        "r": 49.6,
-        "chg": -2.98
+        "r": 49.6
+      },
+      {
+        "d": "2026-12-29",
+        "o": 102.43,
+        "h": 103.93,
+        "l": 101.59,
+        "c": 102.17,
+        "v": 616852,
+        "m5": 103.72,
+        "m20": 103.73,
+        "m60": 97.61,
+        "r": 49.0,
+        "chg": -0.39
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "BRKR": {
     "code": "BRKR",
@@ -865,7 +865,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 8826590241.0,
+    "market_cap": 8781537138.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -912,65 +912,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 57.8,
-    "change_1d": -2.04,
+    "close": 57.5,
+    "change_1d": -0.51,
     "change_source": "official",
-    "ret_1w": -3.1,
-    "ret_1w_raw": -3.14228255404726,
-    "ret_3d": -1.2,
-    "dd_5y": -39.1,
-    "dd_1y": -16.2,
-    "dd_6m": -16.2,
-    "dd_3m": -16.2,
-    "dd_1m": -8.5,
-    "ma5": 58.79,
-    "ma20": 58.32,
-    "ma60": 59.02,
-    "rsi14": 48.0,
+    "ret_1w": -4.6,
+    "ret_1w_raw": -4.611811546118117,
+    "ret_3d": -1.5,
+    "dd_5y": -39.4,
+    "dd_1y": -16.6,
+    "dd_6m": -16.6,
+    "dd_3m": -16.6,
+    "dd_1m": -9.0,
+    "ma5": 58.23,
+    "ma20": 58.17,
+    "ma60": 58.93,
+    "rsi14": 47.2,
     "vol_ratio": 0.63,
-    "avg_tval20": 95073548,
-    "median_tval20": 87416652,
+    "avg_tval20": 92748719,
+    "median_tval20": 86092815,
     "zero_vol_days_20d": 0,
-    "last_vol": 1119694,
+    "last_vol": 1225989,
     "is_low_liquidity": false,
-    "rebound_score": 1,
+    "rebound_score": 2,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $57.80 · 5일선 $58.79 · 20일선 $58.32"
+        "detail": "종가 $57.50 · 5일선 $58.23 · 20일선 $58.17"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.21 (3일 전 +0.27 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.13 (3일 전 +0.26 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 48.0 (5일 전 53.0)"
+        "detail": "일봉 RSI(14) 47.2 (5일 전 54.3)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.63배 (20일 추정 거래대금 중앙값 $87.4M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.63배 (20일 추정 거래대금 중앙값 $86.1M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
-        "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +10.1% · 1M -8%"
+        "passed": true,
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +9.5% · 1M -9%"
       }
     ],
     "is_confirmed": false,
@@ -978,20 +978,8 @@
     "surge_reason": "",
     "has_price_discontinuity": false,
     "is_weak": true,
-    "higher_low_ok": false,
+    "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 62.25,
-        "h": 64.36,
-        "l": 62.25,
-        "c": 63.24,
-        "v": 2227601,
-        "m5": 63.54,
-        "m20": 60.01,
-        "m60": 58.97,
-        "r": 56.7
-      },
       {
         "d": "2026-10-05",
         "o": 63.12,
@@ -1694,16 +1682,28 @@
         "h": 58.89,
         "l": 57.54,
         "c": 57.8,
-        "v": 1119694,
+        "v": 1119711,
         "m5": 58.79,
         "m20": 58.32,
         "m60": 59.02,
-        "r": 48.0,
-        "chg": -2.04
+        "r": 48.0
+      },
+      {
+        "d": "2026-12-29",
+        "o": 57.91,
+        "h": 58.18,
+        "l": 57.09,
+        "c": 57.5,
+        "v": 1225989,
+        "m5": 58.23,
+        "m20": 58.17,
+        "m60": 58.93,
+        "r": 47.2,
+        "chg": -0.51
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "VSAT": {
     "code": "VSAT",
@@ -1718,7 +1718,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 8312401658.0,
+    "market_cap": 8420969530.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -1765,65 +1765,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 59.72,
-    "change_1d": -2.03,
+    "close": 60.5,
+    "change_1d": 1.31,
     "change_source": "official",
-    "ret_1w": -7.0,
-    "ret_1w_raw": -7.036114570361141,
-    "ret_3d": -7.2,
-    "dd_5y": -35.8,
-    "dd_1y": -35.8,
-    "dd_6m": -35.8,
-    "dd_3m": -26.5,
-    "dd_1m": -24.4,
-    "ma5": 62.63,
-    "ma20": 67.33,
-    "ma60": 67.07,
-    "rsi14": 38.7,
-    "vol_ratio": 0.45,
-    "avg_tval20": 205715950,
-    "median_tval20": 153146540,
+    "ret_1w": -5.8,
+    "ret_1w_raw": -5.763239875389412,
+    "ret_3d": -5.4,
+    "dd_5y": -35.0,
+    "dd_1y": -35.0,
+    "dd_6m": -33.0,
+    "dd_3m": -25.6,
+    "dd_1m": -23.4,
+    "ma5": 61.89,
+    "ma20": 66.66,
+    "ma60": 66.88,
+    "rsi14": 40.5,
+    "vol_ratio": 0.42,
+    "avg_tval20": 198756463,
+    "median_tval20": 143973943,
     "zero_vol_days_20d": 0,
-    "last_vol": 1278056,
+    "last_vol": 1218802,
     "is_low_liquidity": false,
-    "rebound_score": 0,
+    "rebound_score": 1,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $59.72 · 5일선 $62.63 · 20일선 $67.33"
+        "detail": "종가 $60.50 · 5일선 $61.89 · 20일선 $66.66"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -0.66 (3일 전 -0.51 · 약세)"
+        "detail": "MACD 히스토그램 -0.63 (3일 전 -0.43 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 38.7 (5일 전 45.7)"
+        "detail": "일봉 RSI(14) 40.5 (5일 전 45.6)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.45배 (20일 추정 거래대금 중앙값 $153.1M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.42배 (20일 추정 거래대금 중앙값 $144.0M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
-        "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +2.0% · 1M -24%"
+        "passed": true,
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +3.3% · 1M -23%"
       }
     ],
     "is_confirmed": false,
@@ -1831,20 +1831,8 @@
     "surge_reason": "",
     "has_price_discontinuity": false,
     "is_weak": true,
-    "higher_low_ok": false,
+    "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 71.41,
-        "h": 73.41,
-        "l": 70.04,
-        "c": 72.0,
-        "v": 1949738,
-        "m5": 70.69,
-        "m20": 73.09,
-        "m60": 74.5,
-        "r": 47.8
-      },
       {
         "d": "2026-10-05",
         "o": 71.66,
@@ -2547,16 +2535,28 @@
         "h": 61.59,
         "l": 58.54,
         "c": 59.72,
-        "v": 1278056,
+        "v": 1278353,
         "m5": 62.63,
         "m20": 67.33,
         "m60": 67.07,
-        "r": 38.7,
-        "chg": -2.03
+        "r": 38.7
+      },
+      {
+        "d": "2026-12-29",
+        "o": 59.45,
+        "h": 61.58,
+        "l": 59.45,
+        "c": 60.5,
+        "v": 1218802,
+        "m5": 61.89,
+        "m20": 66.66,
+        "m60": 66.88,
+        "r": 40.5,
+        "chg": 1.31
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "BPOP": {
     "code": "BPOP",
@@ -2571,7 +2571,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 8203004485.0,
+    "market_cap": 8186156689.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -2618,33 +2618,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 131.46,
-    "change_1d": 0.07,
+    "close": 131.19,
+    "change_1d": -0.21,
     "change_source": "official",
-    "ret_1w": 1.2,
-    "ret_1w_raw": 1.1542012927054477,
-    "ret_3d": 1.2,
-    "dd_5y": -26.7,
-    "dd_1y": -26.7,
-    "dd_6m": -26.7,
-    "dd_3m": -19.3,
-    "dd_1m": -12.2,
-    "ma5": 130.73,
-    "ma20": 136.19,
-    "ma60": 149.41,
-    "rsi14": 27.0,
-    "vol_ratio": 0.58,
-    "avg_tval20": 76658272,
-    "median_tval20": 76439988,
+    "ret_1w": 0.7,
+    "ret_1w_raw": 0.7371573370191261,
+    "ret_3d": 0.4,
+    "dd_5y": -26.8,
+    "dd_1y": -26.8,
+    "dd_6m": -26.8,
+    "dd_3m": -19.5,
+    "dd_1m": -12.4,
+    "ma5": 130.93,
+    "ma20": 135.34,
+    "ma60": 148.96,
+    "rsi14": 26.5,
+    "vol_ratio": 0.51,
+    "avg_tval20": 74363749,
+    "median_tval20": 72179503,
     "zero_vol_days_20d": 0,
-    "last_vol": 290069,
+    "last_vol": 252415,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -2652,31 +2652,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $131.46 · 5일선 $130.73 · 20일선 $136.19"
+        "detail": "종가 $131.19 · 5일선 $130.93 · 20일선 $135.34"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.31 (3일 전 -0.46 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.47 (3일 전 -0.19 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 27.0 (5일 전 19.2)"
+        "detail": "일봉 RSI(14) 26.5 (5일 전 20.4)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.58배 (20일 추정 거래대금 중앙값 $76.4M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.51배 (20일 추정 거래대금 중앙값 $72.2M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +2.5% · 1M -12%"
+        "detail": "미충족 · 20일 저점 대비 +2.3% · 1M -12%"
       }
     ],
     "is_confirmed": false,
@@ -2686,18 +2686,6 @@
     "is_weak": true,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 156.92,
-        "h": 158.44,
-        "l": 156.35,
-        "c": 158.14,
-        "v": 570630,
-        "m5": 157.05,
-        "m20": 161.65,
-        "m60": 168.81,
-        "r": 37.6
-      },
       {
         "d": "2026-10-05",
         "o": 158.82,
@@ -3400,16 +3388,28 @@
         "h": 131.81,
         "l": 130.5,
         "c": 131.46,
-        "v": 290069,
+        "v": 290074,
         "m5": 130.73,
         "m20": 136.19,
         "m60": 149.41,
-        "r": 27.0,
-        "chg": 0.07
+        "r": 27.0
+      },
+      {
+        "d": "2026-12-29",
+        "o": 131.56,
+        "h": 131.56,
+        "l": 130.76,
+        "c": 131.19,
+        "v": 252415,
+        "m5": 130.93,
+        "m20": 135.34,
+        "m60": 148.96,
+        "r": 26.5,
+        "chg": -0.21
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "EWTX": {
     "code": "EWTX",
@@ -3424,7 +3424,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 4685862256.0,
+    "market_cap": 4564336389.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -3471,33 +3471,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 42.8,
-    "change_1d": -1.65,
+    "close": 41.69,
+    "change_1d": -2.59,
     "change_source": "official",
-    "ret_1w": -2.7,
-    "ret_1w_raw": -2.7272727272727337,
-    "ret_3d": -1.2,
-    "dd_5y": -14.3,
-    "dd_1y": -14.3,
-    "dd_6m": -14.3,
-    "dd_3m": -14.3,
-    "dd_1m": -14.3,
-    "ma5": 43.47,
-    "ma20": 45.5,
-    "ma60": 42.59,
-    "rsi14": 43.4,
-    "vol_ratio": 0.66,
-    "avg_tval20": 54607513,
-    "median_tval20": 57678541,
+    "ret_1w": -4.8,
+    "ret_1w_raw": -4.752113319625327,
+    "ret_3d": -5.1,
+    "dd_5y": -16.5,
+    "dd_1y": -16.5,
+    "dd_6m": -16.5,
+    "dd_3m": -16.5,
+    "dd_1m": -16.5,
+    "ma5": 43.05,
+    "ma20": 45.19,
+    "ma60": 42.6,
+    "rsi14": 39.8,
+    "vol_ratio": 0.69,
+    "avg_tval20": 52357653,
+    "median_tval20": 52714834,
     "zero_vol_days_20d": 0,
-    "last_vol": 627991,
+    "last_vol": 523807,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -3505,52 +3505,40 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $42.80 · 5일선 $43.47 · 20일선 $45.50"
+        "detail": "종가 $41.69 · 5일선 $43.05 · 20일선 $45.19"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -0.44 (3일 전 -0.50 · 약세)"
+        "detail": "MACD 히스토그램 -0.50 (3일 전 -0.45 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 43.4 (5일 전 47.2)"
+        "detail": "일봉 RSI(14) 39.8 (5일 전 46.5)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.66배 (20일 추정 거래대금 중앙값 $57.7M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.69배 (20일 추정 거래대금 중앙값 $52.7M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +1.3% · 1M -14%"
+        "detail": "미충족 · 20일 저점 대비 +0.6% · 1M -16%"
       }
     ],
     "is_confirmed": false,
     "is_surge": false,
     "surge_reason": "",
     "has_price_discontinuity": false,
-    "is_weak": false,
+    "is_weak": true,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 41.01,
-        "h": 41.94,
-        "l": 40.42,
-        "c": 41.4,
-        "v": 1459615,
-        "m5": 40.29,
-        "m20": 42.78,
-        "m60": 42.42,
-        "r": 46.5
-      },
       {
         "d": "2026-10-05",
         "o": 41.55,
@@ -4253,16 +4241,28 @@
         "h": 43.78,
         "l": 42.49,
         "c": 42.8,
-        "v": 627991,
+        "v": 886328,
         "m5": 43.47,
         "m20": 45.5,
         "m60": 42.59,
-        "r": 43.4,
-        "chg": -1.65
+        "r": 43.4
+      },
+      {
+        "d": "2026-12-29",
+        "o": 42.29,
+        "h": 43.62,
+        "l": 41.45,
+        "c": 41.69,
+        "v": 523807,
+        "m5": 43.05,
+        "m20": 45.19,
+        "m60": 42.6,
+        "r": 39.8,
+        "chg": -2.59
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "HWKN": {
     "code": "HWKN",
@@ -4277,7 +4277,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 2876581778.0,
+    "market_cap": 2796220458.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -4324,33 +4324,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 138.35,
-    "change_1d": 0.79,
+    "close": 134.49,
+    "change_1d": -2.79,
     "change_source": "official",
-    "ret_1w": -3.3,
-    "ret_1w_raw": -3.346374179125327,
-    "ret_3d": 0.5,
-    "dd_5y": -25.7,
-    "dd_1y": -20.5,
-    "dd_6m": -14.9,
-    "dd_3m": -14.9,
-    "dd_1m": -14.9,
-    "ma5": 138.69,
-    "ma20": 148.6,
-    "ma60": 145.15,
-    "rsi14": 33.9,
-    "vol_ratio": 0.93,
-    "avg_tval20": 18728163,
-    "median_tval20": 16599794,
+    "ret_1w": -5.9,
+    "ret_1w_raw": -5.862382752344953,
+    "ret_3d": -2.0,
+    "dd_5y": -27.8,
+    "dd_1y": -22.8,
+    "dd_6m": -17.3,
+    "dd_3m": -17.3,
+    "dd_1m": -17.3,
+    "ma5": 137.01,
+    "ma20": 147.46,
+    "ma60": 145.2,
+    "rsi14": 29.2,
+    "vol_ratio": 0.82,
+    "avg_tval20": 18396167,
+    "median_tval20": 15183218,
     "zero_vol_days_20d": 0,
-    "last_vol": 144259,
+    "last_vol": 106931,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -4358,52 +4358,40 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $138.35 · 5일선 $138.69 · 20일선 $148.60"
+        "detail": "종가 $134.49 · 5일선 $137.01 · 20일선 $147.46"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -1.68 (3일 전 -2.03 · 약세)"
+        "detail": "MACD 히스토그램 -1.67 (3일 전 -2.04 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 33.9 (5일 전 38.4)"
+        "detail": "일봉 RSI(14) 29.2 (5일 전 38.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.93배 (20일 추정 거래대금 중앙값 $16.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.82배 (20일 추정 거래대금 중앙값 $15.2M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +1.8% · 1M -15%"
+        "detail": "미충족 · 20일 저점 대비 +1.9% · 1M -17%"
       }
     ],
     "is_confirmed": false,
     "is_surge": false,
     "surge_reason": "",
     "has_price_discontinuity": false,
-    "is_weak": false,
+    "is_weak": true,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 129.61,
-        "h": 132.41,
-        "l": 129.45,
-        "c": 131.41,
-        "v": 199668,
-        "m5": 127.72,
-        "m20": 125.26,
-        "m60": 129.21,
-        "r": 61.0
-      },
       {
         "d": "2026-10-05",
         "o": 130.24,
@@ -5106,16 +5094,28 @@
         "h": 139.84,
         "l": 136.55,
         "c": 138.35,
-        "v": 144259,
+        "v": 152260,
         "m5": 138.69,
         "m20": 148.6,
         "m60": 145.15,
-        "r": 33.9,
-        "chg": 0.79
+        "r": 33.9
+      },
+      {
+        "d": "2026-12-29",
+        "o": 138.2,
+        "h": 139.21,
+        "l": 132.0,
+        "c": 134.49,
+        "v": 106931,
+        "m5": 137.01,
+        "m20": 147.46,
+        "m60": 145.2,
+        "r": 29.2,
+        "chg": -2.79
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "WSBC": {
     "code": "WSBC",
@@ -5130,7 +5130,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 3017772393.0,
+    "market_cap": 2991856409.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -5177,33 +5177,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 31.44,
-    "change_1d": -0.32,
+    "close": 31.17,
+    "change_1d": -0.86,
     "change_source": "official",
-    "ret_1w": 1.6,
-    "ret_1w_raw": 1.6488845780795396,
-    "ret_3d": 1.3,
-    "dd_5y": -26.9,
-    "dd_1y": -26.9,
-    "dd_6m": -26.9,
-    "dd_3m": -22.9,
-    "dd_1m": -16.7,
-    "ma5": 31.22,
-    "ma20": 32.99,
-    "ma60": 36.28,
-    "rsi14": 26.9,
-    "vol_ratio": 0.69,
-    "avg_tval20": 31527750,
+    "ret_1w": 0.8,
+    "ret_1w_raw": 0.8411517308314511,
+    "ret_3d": 0.0,
+    "dd_5y": -27.5,
+    "dd_1y": -27.5,
+    "dd_6m": -27.5,
+    "dd_3m": -23.5,
+    "dd_1m": -17.2,
+    "ma5": 31.27,
+    "ma20": 32.7,
+    "ma60": 36.17,
+    "rsi14": 25.4,
+    "vol_ratio": 0.6,
+    "avg_tval20": 30899194,
     "median_tval20": 30623402,
     "zero_vol_days_20d": 0,
-    "last_vol": 459845,
+    "last_vol": 477903,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -5211,31 +5211,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $31.44 · 5일선 $31.22 · 20일선 $32.99"
+        "detail": "종가 $31.17 · 5일선 $31.27 · 20일선 $32.70"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.03 (3일 전 -0.22 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.08 (3일 전 -0.14 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 26.9 (5일 전 18.1)"
+        "detail": "일봉 RSI(14) 25.4 (5일 전 18.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.69배 (20일 추정 거래대금 중앙값 $30.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.60배 (20일 추정 거래대금 중앙값 $30.6M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +3.0% · 1M -17%"
+        "detail": "미충족 · 20일 저점 대비 +2.2% · 1M -17%"
       }
     ],
     "is_confirmed": false,
@@ -5245,18 +5245,6 @@
     "is_weak": true,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 37.93,
-        "h": 38.37,
-        "l": 37.87,
-        "c": 38.11,
-        "v": 1030831,
-        "m5": 37.83,
-        "m20": 39.16,
-        "m60": 40.43,
-        "r": 38.4
-      },
       {
         "d": "2026-10-05",
         "o": 37.75,
@@ -5959,16 +5947,28 @@
         "h": 31.74,
         "l": 31.35,
         "c": 31.44,
-        "v": 459845,
+        "v": 459846,
         "m5": 31.22,
         "m20": 32.99,
         "m60": 36.28,
-        "r": 26.9,
-        "chg": -0.32
+        "r": 26.9
+      },
+      {
+        "d": "2026-12-29",
+        "o": 31.44,
+        "h": 31.48,
+        "l": 31.09,
+        "c": 31.17,
+        "v": 477903,
+        "m5": 31.27,
+        "m20": 32.7,
+        "m60": 36.17,
+        "r": 25.4,
+        "chg": -0.86
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "NTCT": {
     "code": "NTCT",
@@ -5983,7 +5983,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 2827779247.0,
+    "market_cap": 2884633316.0,
     "fin_score": 4,
     "fin_status": "collected",
     "fin_period": "2026.03",
@@ -6187,33 +6187,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 39.79,
-    "change_1d": 1.66,
+    "close": 40.59,
+    "change_1d": 2.01,
     "change_source": "official",
-    "ret_1w": 1.1,
-    "ret_1w_raw": 1.0924796747967473,
-    "ret_3d": 1.7,
-    "dd_5y": -12.1,
-    "dd_1y": -12.1,
-    "dd_6m": -12.1,
-    "dd_3m": -4.8,
-    "dd_1m": -2.7,
-    "ma5": 39.53,
-    "ma20": 36.73,
-    "ma60": 36.59,
-    "rsi14": 64.8,
-    "vol_ratio": 0.58,
-    "avg_tval20": 25392483,
-    "median_tval20": 21240035,
+    "ret_1w": 1.3,
+    "ret_1w_raw": 1.3230154767848255,
+    "ret_3d": 2.7,
+    "dd_5y": -10.4,
+    "dd_1y": -10.4,
+    "dd_6m": -10.4,
+    "dd_3m": -2.9,
+    "dd_1m": -0.7,
+    "ma5": 39.64,
+    "ma20": 37.08,
+    "ma60": 36.58,
+    "rsi14": 67.4,
+    "vol_ratio": 0.56,
+    "avg_tval20": 25030559,
+    "median_tval20": 20918779,
     "zero_vol_days_20d": 0,
-    "last_vol": 512502,
+    "last_vol": 410523,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -6221,31 +6221,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $39.79 · 5일선 $39.53 · 20일선 $36.73"
+        "detail": "종가 $40.59 · 5일선 $39.64 · 20일선 $37.08"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.45 (3일 전 +0.61 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.44 (3일 전 +0.58 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 64.8 (5일 전 67.1)"
+        "detail": "일봉 RSI(14) 67.4 (5일 전 69.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.58배 (20일 추정 거래대금 중앙값 $21.2M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.56배 (20일 추정 거래대금 중앙값 $20.9M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +20.9% · 1M -3%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +23.3% · 1M -1%"
       }
     ],
     "is_confirmed": false,
@@ -6255,18 +6255,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 41.05,
-        "h": 41.58,
-        "l": 40.84,
-        "c": 40.96,
-        "v": 535105,
-        "m5": 39.98,
-        "m20": 38.73,
-        "m60": 39.47,
-        "r": 65.1
-      },
       {
         "d": "2026-10-05",
         "o": 41.2,
@@ -6969,16 +6957,28 @@
         "h": 39.86,
         "l": 38.59,
         "c": 39.79,
-        "v": 512502,
+        "v": 512526,
         "m5": 39.53,
         "m20": 36.73,
         "m60": 36.59,
-        "r": 64.8,
-        "chg": 1.66
+        "r": 64.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 39.76,
+        "h": 40.67,
+        "l": 39.57,
+        "c": 40.59,
+        "v": 410523,
+        "m5": 39.64,
+        "m20": 37.08,
+        "m60": 36.58,
+        "r": 67.4,
+        "chg": 2.01
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "LASR": {
     "code": "LASR",
@@ -6993,7 +6993,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 2431273800.0,
+    "market_cap": 2399827385.0,
     "fin_score": 1,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -7192,33 +7192,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 41.75,
-    "change_1d": -1.14,
+    "close": 41.21,
+    "change_1d": -1.29,
     "change_source": "official",
-    "ret_1w": -8.9,
-    "ret_1w_raw": -8.882584024443476,
-    "ret_3d": -5.3,
-    "dd_5y": -52.0,
-    "dd_1y": -52.0,
-    "dd_6m": -47.9,
-    "dd_3m": -11.7,
-    "dd_1m": -11.7,
-    "ma5": 43.51,
-    "ma20": 41.06,
-    "ma60": 38.71,
-    "rsi14": 52.4,
-    "vol_ratio": 0.81,
-    "avg_tval20": 24874725,
-    "median_tval20": 21957016,
+    "ret_1w": -11.4,
+    "ret_1w_raw": -11.395398838959359,
+    "ret_3d": -4.0,
+    "dd_5y": -52.6,
+    "dd_1y": -52.6,
+    "dd_6m": -48.6,
+    "dd_3m": -12.8,
+    "dd_1m": -12.8,
+    "ma5": 42.45,
+    "ma20": 41.18,
+    "ma60": 38.72,
+    "rsi14": 51.1,
+    "vol_ratio": 0.74,
+    "avg_tval20": 24194564,
+    "median_tval20": 21818709,
     "zero_vol_days_20d": 0,
-    "last_vol": 520626,
+    "last_vol": 523308,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -7226,31 +7226,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $41.75 · 5일선 $43.51 · 20일선 $41.06"
+        "detail": "종가 $41.21 · 5일선 $42.45 · 20일선 $41.18"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.17 (3일 전 +0.73 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.00 (3일 전 +0.55 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 52.4 (5일 전 62.7)"
+        "detail": "일봉 RSI(14) 51.1 (5일 전 63.7)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.81배 (20일 추정 거래대금 중앙값 $22.0M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.74배 (20일 추정 거래대금 중앙값 $21.8M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +13.2% · 1M -12%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +11.7% · 1M -13%"
       }
     ],
     "is_confirmed": false,
@@ -7260,18 +7260,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 40.83,
-        "h": 40.98,
-        "l": 40.02,
-        "c": 40.58,
-        "v": 836479,
-        "m5": 39.6,
-        "m20": 39.84,
-        "m60": 52.25,
-        "r": 43.8
-      },
       {
         "d": "2026-10-05",
         "o": 40.58,
@@ -7974,16 +7962,28 @@
         "h": 42.48,
         "l": 40.8,
         "c": 41.75,
-        "v": 520626,
+        "v": 520763,
         "m5": 43.51,
         "m20": 41.06,
         "m60": 38.71,
-        "r": 52.4,
-        "chg": -1.14
+        "r": 52.4
+      },
+      {
+        "d": "2026-12-29",
+        "o": 41.19,
+        "h": 42.4,
+        "l": 40.73,
+        "c": 41.21,
+        "v": 523308,
+        "m5": 42.45,
+        "m20": 41.18,
+        "m60": 38.72,
+        "r": 51.1,
+        "chg": -1.29
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "DOO": {
     "code": "DOO",
@@ -7998,7 +7998,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 2186492077.0,
+    "market_cap": 2171595736.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -8045,33 +8045,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1308,
+    "bars_count": 1309,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 60.18,
-    "change_1d": 0.0,
+    "close": 59.77,
+    "change_1d": -0.68,
     "change_source": "official",
-    "ret_1w": 4.4,
-    "ret_1w_raw": 4.352349575169061,
-    "ret_3d": 1.8,
-    "dd_5y": -35.1,
-    "dd_1y": -26.5,
-    "dd_6m": -14.2,
-    "dd_3m": -10.7,
-    "dd_1m": -5.1,
-    "ma5": 59.59,
-    "ma20": 59.09,
-    "ma60": 59.64,
-    "rsi14": 51.8,
-    "vol_ratio": 0.42,
-    "avg_tval20": 15536722,
+    "ret_1w": 1.5,
+    "ret_1w_raw": 1.4943114280862668,
+    "ret_3d": 0.3,
+    "dd_5y": -35.6,
+    "dd_1y": -27.0,
+    "dd_6m": -14.7,
+    "dd_3m": -11.3,
+    "dd_1m": -5.7,
+    "ma5": 59.76,
+    "ma20": 58.99,
+    "ma60": 59.7,
+    "rsi14": 50.3,
+    "vol_ratio": 0.38,
+    "avg_tval20": 15324776,
     "median_tval20": 14406851,
     "zero_vol_days_20d": 0,
-    "last_vol": 75049,
+    "last_vol": 99767,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -8079,31 +8079,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $60.18 · 5일선 $59.59 · 20일선 $59.09"
+        "detail": "종가 $59.77 · 5일선 $59.76 · 20일선 $58.99"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.26 (3일 전 -0.03 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.27 (3일 전 +0.08 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 51.8 (5일 전 43.9)"
+        "detail": "일봉 RSI(14) 50.3 (5일 전 47.7)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.42배 (20일 추정 거래대금 중앙값 $14.4M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.38배 (20일 추정 거래대금 중앙값 $14.4M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +7.2% · 1M -5%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +6.4% · 1M -6%"
       }
     ],
     "is_confirmed": false,
@@ -8113,18 +8113,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 55.7,
-        "h": 56.18,
-        "l": 54.39,
-        "c": 56.01,
-        "v": 408045,
-        "m5": 56.16,
-        "m20": 58.68,
-        "m60": 61.36,
-        "r": 40.1
-      },
       {
         "d": "2026-10-05",
         "o": 55.64,
@@ -8827,16 +8815,28 @@
         "h": 60.38,
         "l": 58.0,
         "c": 60.18,
-        "v": 75049,
+        "v": 80795,
         "m5": 59.59,
         "m20": 59.09,
         "m60": 59.64,
-        "r": 51.8,
-        "chg": 0.0
+        "r": 51.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 59.61,
+        "h": 59.97,
+        "l": 59.4,
+        "c": 59.77,
+        "v": 99767,
+        "m5": 59.76,
+        "m20": 58.99,
+        "m60": 59.7,
+        "r": 50.3,
+        "chg": -0.68
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "REAL": {
     "code": "REAL",
@@ -8851,7 +8851,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 1618775142.0,
+    "market_cap": 1682378788.0,
     "fin_score": 1,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -9029,33 +9029,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 12.98,
-    "change_1d": 0.62,
+    "close": 13.49,
+    "change_1d": 3.93,
     "change_source": "official",
-    "ret_1w": -6.5,
-    "ret_1w_raw": -6.484149855907784,
-    "ret_3d": -5.2,
-    "dd_5y": -25.4,
-    "dd_1y": -25.4,
-    "dd_6m": -13.5,
-    "dd_3m": -13.5,
-    "dd_1m": -8.0,
-    "ma5": 13.29,
-    "ma20": 12.44,
-    "ma60": 11.82,
-    "rsi14": 54.1,
-    "vol_ratio": 0.64,
-    "avg_tval20": 36022338,
-    "median_tval20": 30208357,
+    "ret_1w": 1.4,
+    "ret_1w_raw": 1.352366641622838,
+    "ret_3d": -0.6,
+    "dd_5y": -22.4,
+    "dd_1y": -22.4,
+    "dd_6m": -10.1,
+    "dd_3m": -10.1,
+    "dd_1m": -4.4,
+    "ma5": 13.33,
+    "ma20": 12.5,
+    "ma60": 11.9,
+    "rsi14": 57.8,
+    "vol_ratio": 0.68,
+    "avg_tval20": 33532789,
+    "median_tval20": 28437338,
     "zero_vol_days_20d": 0,
-    "last_vol": 1826460,
+    "last_vol": 2057336,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -9063,7 +9063,7 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $12.98 · 5일선 $13.29 · 20일선 $12.44"
+        "detail": "종가 $13.49 · 5일선 $13.33 · 20일선 $12.50"
       },
       {
         "key": "macd",
@@ -9075,19 +9075,19 @@
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 54.1 (5일 전 63.4)"
+        "detail": "일봉 RSI(14) 57.8 (5일 전 58.2)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.64배 (20일 추정 거래대금 중앙값 $30.2M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.68배 (20일 추정 거래대금 중앙값 $28.4M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +16.7% · 1M -8%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +21.3% · 1M -4%"
       }
     ],
     "is_confirmed": false,
@@ -9097,18 +9097,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 9.06,
-        "h": 9.18,
-        "l": 8.86,
-        "c": 8.9,
-        "v": 2024448,
-        "m5": 8.86,
-        "m20": 9.34,
-        "m60": 10.7,
-        "r": 33.2
-      },
       {
         "d": "2026-10-05",
         "o": 9.0,
@@ -9811,16 +9799,28 @@
         "h": 13.15,
         "l": 12.76,
         "c": 12.98,
-        "v": 1826460,
+        "v": 1826471,
         "m5": 13.29,
         "m20": 12.44,
         "m60": 11.82,
-        "r": 54.1,
-        "chg": 0.62
+        "r": 54.1
+      },
+      {
+        "d": "2026-12-29",
+        "o": 12.98,
+        "h": 13.6,
+        "l": 12.97,
+        "c": 13.49,
+        "v": 2057336,
+        "m5": 13.33,
+        "m20": 12.5,
+        "m60": 11.9,
+        "r": 57.8,
+        "chg": 3.93
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "WERN": {
     "code": "WERN",
@@ -9835,7 +9835,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 1589394634.0,
+    "market_cap": 1574400345.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -9882,65 +9882,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 26.5,
-    "change_1d": 0.95,
+    "close": 26.25,
+    "change_1d": -0.94,
     "change_source": "official",
-    "ret_1w": 1.2,
-    "ret_1w_raw": 1.1836578846888075,
-    "ret_3d": 3.0,
-    "dd_5y": -47.3,
-    "dd_1y": -44.2,
-    "dd_6m": -44.2,
-    "dd_3m": -25.6,
-    "dd_1m": -5.5,
-    "ma5": 26.17,
-    "ma20": 25.98,
-    "ma60": 28.22,
-    "rsi14": 50.7,
-    "vol_ratio": 0.59,
-    "avg_tval20": 23109520,
-    "median_tval20": 21130969,
+    "ret_1w": 0.2,
+    "ret_1w_raw": 0.19083969465649128,
+    "ret_3d": 0.4,
+    "dd_5y": -47.8,
+    "dd_1y": -44.7,
+    "dd_6m": -44.7,
+    "dd_3m": -26.3,
+    "dd_1m": -6.4,
+    "ma5": 26.18,
+    "ma20": 25.96,
+    "ma60": 28.06,
+    "rsi14": 48.5,
+    "vol_ratio": 0.52,
+    "avg_tval20": 22074808,
+    "median_tval20": 20757514,
     "zero_vol_days_20d": 0,
-    "last_vol": 398904,
+    "last_vol": 379259,
     "is_low_liquidity": false,
-    "rebound_score": 3,
+    "rebound_score": 4,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $26.50 · 5일선 $26.17 · 20일선 $25.98"
+        "detail": "종가 $26.25 · 5일선 $26.18 · 20일선 $25.96"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.25 (3일 전 +0.19 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.24 (3일 전 +0.21 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 50.7 (5일 전 47.4)"
+        "detail": "일봉 RSI(14) 48.5 (5일 전 47.5)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.59배 (20일 추정 거래대금 중앙값 $21.1M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.52배 (20일 추정 거래대금 중앙값 $20.8M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
-        "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +9.6% · 1M -6%"
+        "passed": true,
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +8.6% · 1M -6%"
       }
     ],
     "is_confirmed": false,
@@ -9948,20 +9948,8 @@
     "surge_reason": "",
     "has_price_discontinuity": false,
     "is_weak": false,
-    "higher_low_ok": false,
+    "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 34.74,
-        "h": 35.61,
-        "l": 34.59,
-        "c": 35.35,
-        "v": 638858,
-        "m5": 34.24,
-        "m20": 35.95,
-        "m60": 38.6,
-        "r": 45.5
-      },
       {
         "d": "2026-10-05",
         "o": 34.15,
@@ -10664,16 +10652,28 @@
         "h": 26.53,
         "l": 26.18,
         "c": 26.5,
-        "v": 398904,
+        "v": 398906,
         "m5": 26.17,
         "m20": 25.98,
         "m60": 28.22,
-        "r": 50.7,
-        "chg": 0.95
+        "r": 50.7
+      },
+      {
+        "d": "2026-12-29",
+        "o": 26.46,
+        "h": 26.48,
+        "l": 26.18,
+        "c": 26.25,
+        "v": 379259,
+        "m5": 26.18,
+        "m20": 25.96,
+        "m60": 28.06,
+        "r": 48.5,
+        "chg": -0.94
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "AAPG": {
     "code": "AAPG",
@@ -10688,7 +10688,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 1497973542.0,
+    "market_cap": 1510159809.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -10735,65 +10735,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2025-02-03",
-    "bars_count": 478,
+    "bars_count": 479,
     "has_5y": false,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 15.98,
-    "change_1d": 0.69,
+    "close": 16.11,
+    "change_1d": 0.81,
     "change_source": "official",
-    "ret_1w": -3.7,
-    "ret_1w_raw": -3.6769138034960784,
-    "ret_3d": 1.3,
-    "dd_5y": -67.0,
-    "dd_1y": -44.5,
-    "dd_6m": -21.7,
-    "dd_3m": -7.8,
-    "dd_1m": -7.8,
-    "ma5": 15.98,
-    "ma20": 16.08,
-    "ma60": 15.04,
-    "rsi14": 53.8,
-    "vol_ratio": 0.55,
-    "avg_tval20": 136052,
+    "ret_1w": -1.1,
+    "ret_1w_raw": -1.104972375690606,
+    "ret_3d": 0.6,
+    "dd_5y": -66.7,
+    "dd_1y": -44.1,
+    "dd_6m": -21.0,
+    "dd_3m": -7.0,
+    "dd_1m": -7.0,
+    "ma5": 15.95,
+    "ma20": 16.09,
+    "ma60": 15.05,
+    "rsi14": 54.9,
+    "vol_ratio": 0.71,
+    "avg_tval20": 104665,
     "median_tval20": 80034,
     "zero_vol_days_20d": 0,
-    "last_vol": 2725,
+    "last_vol": 5583,
     "is_low_liquidity": true,
-    "rebound_score": 2,
+    "rebound_score": 3,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
-        "passed": false,
-        "detail": "종가 $15.98 · 5일선 $15.98 · 20일선 $16.08"
+        "passed": true,
+        "detail": "종가 $16.11 · 5일선 $15.95 · 20일선 $16.09"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -0.04 (3일 전 +0.01 · 약세)"
+        "detail": "MACD 히스토그램 -0.04 (3일 전 -0.01 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 53.8 (5일 전 59.5)"
+        "detail": "일봉 RSI(14) 54.9 (5일 전 56.8)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.55배 (20일 추정 거래대금 중앙값 $80K)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.71배 (20일 추정 거래대금 중앙값 $80K)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +6.0% · 1M -8%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +6.9% · 1M -7%"
       }
     ],
     "is_confirmed": false,
@@ -10803,18 +10803,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 15.25,
-        "h": 15.6,
-        "l": 14.89,
-        "c": 15.37,
-        "v": 8994,
-        "m5": 15.56,
-        "m20": 15.93,
-        "m60": 17.45,
-        "r": 42.8
-      },
       {
         "d": "2026-10-05",
         "o": 14.76,
@@ -11521,12 +11509,24 @@
         "m5": 15.98,
         "m20": 16.08,
         "m60": 15.04,
-        "r": 53.8,
-        "chg": 0.69
+        "r": 53.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 16.05,
+        "h": 16.24,
+        "l": 16.01,
+        "c": 16.11,
+        "v": 5583,
+        "m5": 15.95,
+        "m20": 16.09,
+        "m60": 15.05,
+        "r": 54.9,
+        "chg": 0.81
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "MA": {
     "code": "MA",
@@ -11541,7 +11541,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 594150821509.0,
+    "market_cap": 595170097563.0,
     "fin_score": 3,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -11745,33 +11745,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 682.01,
-    "change_1d": -0.51,
+    "close": 683.18,
+    "change_1d": 0.17,
     "change_source": "official",
-    "ret_1w": 4.2,
-    "ret_1w_raw": 4.155467318265125,
-    "ret_3d": 1.8,
-    "dd_5y": -0.6,
-    "dd_1y": -0.6,
-    "dd_6m": -0.6,
-    "dd_3m": -0.6,
-    "dd_1m": -0.6,
-    "ma5": 673.95,
-    "ma20": 664.76,
-    "ma60": 639.36,
-    "rsi14": 62.8,
-    "vol_ratio": 0.67,
-    "avg_tval20": 1889481463,
-    "median_tval20": 1740888852,
+    "ret_1w": 3.7,
+    "ret_1w_raw": 3.6707689039287303,
+    "ret_3d": 1.5,
+    "dd_5y": -0.4,
+    "dd_1y": -0.4,
+    "dd_6m": -0.4,
+    "dd_3m": -0.4,
+    "dd_1m": -0.4,
+    "ma5": 678.79,
+    "ma20": 665.73,
+    "ma60": 641.54,
+    "rsi14": 63.3,
+    "vol_ratio": 0.66,
+    "avg_tval20": 1804483596,
+    "median_tval20": 1695521320,
     "zero_vol_days_20d": 0,
-    "last_vol": 1398412,
+    "last_vol": 2422859,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -11779,31 +11779,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $682.01 · 5일선 $673.95 · 20일선 $664.76"
+        "detail": "종가 $683.18 · 5일선 $678.79 · 20일선 $665.73"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +1.52 (3일 전 -1.58 · 양수 유지)"
+        "detail": "MACD 히스토그램 +1.83 (3일 전 -0.49 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 62.8 (5일 전 51.3)"
+        "detail": "일봉 RSI(14) 63.3 (5일 전 53.5)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.67배 (20일 추정 거래대금 중앙값 $1.74B)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.66배 (20일 추정 거래대금 중앙값 $1.70B)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +8.0% · 1M -1%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +8.2% · 1M -0%"
       }
     ],
     "is_confirmed": false,
@@ -11813,18 +11813,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 551.32,
-        "h": 554.68,
-        "l": 545.41,
-        "c": 552.26,
-        "v": 2453622,
-        "m5": 557.11,
-        "m20": 565.07,
-        "m60": 565.27,
-        "r": 38.9
-      },
       {
         "d": "2026-10-05",
         "o": 552.04,
@@ -12527,16 +12515,28 @@
         "h": 686.0,
         "l": 680.76,
         "c": 682.01,
-        "v": 1398412,
+        "v": 1398841,
         "m5": 673.95,
         "m20": 664.76,
         "m60": 639.36,
-        "r": 62.8,
-        "chg": -0.51
+        "r": 62.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 683.42,
+        "h": 685.05,
+        "l": 681.39,
+        "c": 683.18,
+        "v": 2422859,
+        "m5": 678.79,
+        "m20": 665.73,
+        "m60": 641.54,
+        "r": 63.3,
+        "chg": 0.17
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "DIS": {
     "code": "DIS",
@@ -12551,7 +12551,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 231096414080.0,
+    "market_cap": 231438020014.0,
     "fin_score": 4,
     "fin_status": "collected",
     "fin_period": "2026.10",
@@ -12760,33 +12760,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 135.3,
-    "change_1d": -0.71,
+    "close": 135.5,
+    "change_1d": 0.15,
     "change_source": "official",
-    "ret_1w": 4.8,
-    "ret_1w_raw": 4.786245353159856,
-    "ret_3d": 2.4,
-    "dd_5y": -15.6,
-    "dd_1y": -1.0,
-    "dd_6m": -1.0,
-    "dd_3m": -1.0,
-    "dd_1m": -1.0,
-    "ma5": 133.88,
-    "ma20": 131.36,
-    "ma60": 119.7,
-    "rsi14": 66.8,
-    "vol_ratio": 0.65,
-    "avg_tval20": 1668685172,
-    "median_tval20": 1531295208,
+    "ret_1w": 3.6,
+    "ret_1w_raw": 3.648741681327936,
+    "ret_3d": 0.4,
+    "dd_5y": -15.0,
+    "dd_1y": -0.8,
+    "dd_6m": -0.8,
+    "dd_3m": -0.8,
+    "dd_1m": -0.8,
+    "ma5": 134.83,
+    "ma20": 131.71,
+    "ma60": 120.25,
+    "rsi14": 67.2,
+    "vol_ratio": 0.6,
+    "avg_tval20": 1552365077,
+    "median_tval20": 1474259625,
     "zero_vol_days_20d": 0,
-    "last_vol": 7578895,
+    "last_vol": 4736303,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -12794,31 +12794,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $135.30 · 5일선 $133.88 · 20일선 $131.36"
+        "detail": "종가 $135.50 · 5일선 $134.83 · 20일선 $131.71"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 -0.01 (3일 전 -0.65 · 음수 구간 개선)"
+        "detail": "MACD 히스토그램 +0.02 (3일 전 -0.35 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 66.8 (5일 전 57.7)"
+        "detail": "일봉 RSI(14) 67.2 (5일 전 60.9)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.65배 (20일 추정 거래대금 중앙값 $1.53B)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.60배 (20일 추정 거래대금 중앙값 $1.47B)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +9.5% · 1M -1%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +9.6% · 1M -1%"
       }
     ],
     "is_confirmed": false,
@@ -12828,18 +12828,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 101.5,
-        "h": 102.63,
-        "l": 101.23,
-        "c": 102.19,
-        "v": 6704917,
-        "m5": 103.88,
-        "m20": 104.98,
-        "m60": 102.97,
-        "r": 42.4
-      },
       {
         "d": "2026-10-05",
         "o": 101.81,
@@ -13542,16 +13530,28 @@
         "h": 136.02,
         "l": 134.84,
         "c": 135.3,
-        "v": 7578895,
+        "v": 7822546,
         "m5": 133.88,
         "m20": 131.36,
         "m60": 119.7,
-        "r": 66.8,
-        "chg": -0.71
+        "r": 66.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 135.06,
+        "h": 135.75,
+        "l": 134.88,
+        "c": 135.5,
+        "v": 4736303,
+        "m5": 134.83,
+        "m20": 131.71,
+        "m60": 120.25,
+        "r": 67.2,
+        "chg": 0.15
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "GD": {
     "code": "GD",
@@ -13566,7 +13566,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 102849845882.0,
+    "market_cap": 102812014563.0,
     "fin_score": 4,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -13775,33 +13775,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 380.61,
-    "change_1d": -0.19,
+    "close": 380.47,
+    "change_1d": -0.04,
     "change_source": "official",
-    "ret_1w": 3.6,
-    "ret_1w_raw": 3.5898971204615964,
-    "ret_3d": 0.6,
-    "dd_5y": -4.8,
-    "dd_1y": -4.8,
-    "dd_6m": -4.8,
-    "dd_3m": -1.5,
+    "ret_1w": 1.5,
+    "ret_1w_raw": 1.491143832693137,
+    "ret_3d": 0.3,
+    "dd_5y": -4.9,
+    "dd_1y": -4.9,
+    "dd_6m": -4.9,
+    "dd_3m": -1.6,
     "dd_1m": -1.1,
-    "ma5": 378.86,
-    "ma20": 372.44,
-    "ma60": 357.94,
-    "rsi14": 61.9,
-    "vol_ratio": 0.7,
-    "avg_tval20": 396960906,
-    "median_tval20": 359869218,
+    "ma5": 379.98,
+    "ma20": 373.31,
+    "ma60": 358.78,
+    "rsi14": 61.7,
+    "vol_ratio": 0.61,
+    "avg_tval20": 388752500,
+    "median_tval20": 337178660,
     "zero_vol_days_20d": 0,
-    "last_vol": 582210,
+    "last_vol": 768229,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -13809,31 +13809,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $380.61 · 5일선 $378.86 · 20일선 $372.44"
+        "detail": "종가 $380.47 · 5일선 $379.98 · 20일선 $373.31"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.78 (3일 전 -0.15 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.77 (3일 전 +0.29 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 61.9 (5일 전 52.5)"
+        "detail": "일봉 RSI(14) 61.7 (5일 전 58.3)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.70배 (20일 추정 거래대금 중앙값 $359.9M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.61배 (20일 추정 거래대금 중앙값 $337.2M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +8.1% · 1M -1%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +8.0% · 1M -1%"
       }
     ],
     "is_confirmed": false,
@@ -13843,18 +13843,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 333.02,
-        "h": 333.22,
-        "l": 328.0,
-        "c": 330.09,
-        "v": 1416091,
-        "m5": 332.23,
-        "m20": 346.9,
-        "m60": 369.82,
-        "r": 21.0
-      },
       {
         "d": "2026-10-05",
         "o": 330.0,
@@ -14557,16 +14545,28 @@
         "h": 384.89,
         "l": 380.12,
         "c": 380.61,
-        "v": 582210,
+        "v": 590617,
         "m5": 378.86,
         "m20": 372.44,
         "m60": 357.94,
-        "r": 61.9,
-        "chg": -0.19
+        "r": 61.9
+      },
+      {
+        "d": "2026-12-29",
+        "o": 380.03,
+        "h": 382.73,
+        "l": 378.85,
+        "c": 380.47,
+        "v": 768229,
+        "m5": 379.98,
+        "m20": 373.31,
+        "m60": 358.78,
+        "r": 61.7,
+        "chg": -0.04
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "DUK": {
     "code": "DUK",
@@ -14581,7 +14581,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 100660341143.0,
+    "market_cap": 100512196566.0,
     "fin_score": 3,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -14790,65 +14790,65 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 129.1,
-    "change_1d": -0.03,
+    "close": 128.91,
+    "change_1d": -0.15,
     "change_source": "official",
-    "ret_1w": 2.9,
-    "ret_1w_raw": 2.8849218999043593,
-    "ret_3d": 1.7,
-    "dd_5y": -4.0,
-    "dd_1y": -4.0,
-    "dd_6m": -3.0,
-    "dd_3m": -3.0,
-    "dd_1m": -3.0,
-    "ma5": 127.67,
-    "ma20": 128.49,
-    "ma60": 125.92,
-    "rsi14": 55.6,
-    "vol_ratio": 0.62,
-    "avg_tval20": 542737024,
-    "median_tval20": 526686284,
+    "ret_1w": 2.6,
+    "ret_1w_raw": 2.6026743075453647,
+    "ret_3d": 1.0,
+    "dd_5y": -4.1,
+    "dd_1y": -4.1,
+    "dd_6m": -3.2,
+    "dd_3m": -3.2,
+    "dd_1m": -3.2,
+    "ma5": 128.32,
+    "ma20": 128.39,
+    "ma60": 126.17,
+    "rsi14": 54.6,
+    "vol_ratio": 0.57,
+    "avg_tval20": 527753594,
+    "median_tval20": 514339225,
     "zero_vol_days_20d": 0,
-    "last_vol": 2333930,
+    "last_vol": 2385179,
     "is_low_liquidity": false,
-    "rebound_score": 3,
+    "rebound_score": 4,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
-        "passed": false,
-        "detail": "종가 $129.10 · 5일선 $127.67 · 20일선 $128.49"
+        "passed": true,
+        "detail": "종가 $128.91 · 5일선 $128.32 · 20일선 $128.39"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 -0.01 (3일 전 -0.62 · 음수 구간 개선)"
+        "detail": "MACD 히스토그램 +0.08 (3일 전 -0.42 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 55.6 (5일 전 40.0)"
+        "detail": "일봉 RSI(14) 54.6 (5일 전 40.8)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.62배 (20일 추정 거래대금 중앙값 $526.7M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.57배 (20일 추정 거래대금 중앙값 $514.3M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "1M 고점 재접근(저점 미상승) · 20일 저점 대비 +4.7% · 1M -3%"
+        "detail": "1M 고점 재접근(저점 미상승) · 20일 저점 대비 +4.5% · 1M -3%"
       }
     ],
     "is_confirmed": false,
@@ -14858,18 +14858,6 @@
     "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 114.21,
-        "h": 115.17,
-        "l": 113.52,
-        "c": 114.13,
-        "v": 3891251,
-        "m5": 113.9,
-        "m20": 116.73,
-        "m60": 121.78,
-        "r": 32.1
-      },
       {
         "d": "2026-10-05",
         "o": 114.0,
@@ -15572,16 +15560,28 @@
         "h": 130.15,
         "l": 128.05,
         "c": 129.1,
-        "v": 2333930,
+        "v": 2357490,
         "m5": 127.67,
         "m20": 128.49,
         "m60": 125.92,
-        "r": 55.6,
-        "chg": -0.03
+        "r": 55.6
+      },
+      {
+        "d": "2026-12-29",
+        "o": 128.64,
+        "h": 129.2,
+        "l": 127.93,
+        "c": 128.91,
+        "v": 2385179,
+        "m5": 128.32,
+        "m20": 128.39,
+        "m60": 126.17,
+        "r": 54.6,
+        "chg": -0.15
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "O": {
     "code": "O",
@@ -15596,7 +15596,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 57154922585.0,
+    "market_cap": 56784033736.0,
     "fin_score": 3,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -15805,33 +15805,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 60.1,
-    "change_1d": 0.28,
+    "close": 59.71,
+    "change_1d": -0.65,
     "change_source": "official",
-    "ret_1w": 3.4,
-    "ret_1w_raw": 3.371173030615757,
-    "ret_3d": 2.0,
-    "dd_5y": -20.3,
-    "dd_1y": -11.5,
-    "dd_6m": -10.5,
-    "dd_3m": -1.2,
-    "dd_1m": -1.2,
-    "ma5": 59.25,
+    "ret_1w": 2.5,
+    "ret_1w_raw": 2.5416452000687,
+    "ret_3d": 1.0,
+    "dd_5y": -20.8,
+    "dd_1y": -12.1,
+    "dd_6m": -11.1,
+    "dd_3m": -1.8,
+    "dd_1m": -1.8,
+    "ma5": 59.55,
     "ma20": 59.1,
-    "ma60": 57.78,
-    "rsi14": 59.8,
-    "vol_ratio": 0.62,
-    "avg_tval20": 350277168,
-    "median_tval20": 322354375,
+    "ma60": 57.87,
+    "rsi14": 56.2,
+    "vol_ratio": 0.58,
+    "avg_tval20": 324889299,
+    "median_tval20": 308590105,
     "zero_vol_days_20d": 0,
-    "last_vol": 3290398,
+    "last_vol": 3258733,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -15839,31 +15839,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $60.10 · 5일선 $59.25 · 20일선 $59.10"
+        "detail": "종가 $59.71 · 5일선 $59.55 · 20일선 $59.10"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.06 (3일 전 -0.15 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.08 (3일 전 -0.09 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 59.8 (5일 전 45.5)"
+        "detail": "일봉 RSI(14) 56.2 (5일 전 46.2)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.62배 (20일 추정 거래대금 중앙값 $322.4M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.58배 (20일 추정 거래대금 중앙값 $308.6M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +4.6% · 1M -1%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +3.9% · 1M -2%"
       }
     ],
     "is_confirmed": false,
@@ -15873,18 +15873,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 53.86,
-        "h": 54.34,
-        "l": 53.44,
-        "c": 54.13,
-        "v": 7675134,
-        "m5": 54.49,
-        "m20": 57.14,
-        "m60": 61.28,
-        "r": 20.3
-      },
       {
         "d": "2026-10-05",
         "o": 54.07,
@@ -16587,16 +16575,28 @@
         "h": 60.35,
         "l": 59.84,
         "c": 60.1,
-        "v": 3290398,
+        "v": 3297932,
         "m5": 59.25,
         "m20": 59.1,
         "m60": 57.78,
-        "r": 59.8,
-        "chg": 0.28
+        "r": 59.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 60.04,
+        "h": 60.07,
+        "l": 59.66,
+        "c": 59.71,
+        "v": 3258733,
+        "m5": 59.55,
+        "m20": 59.1,
+        "m60": 57.87,
+        "r": 56.2,
+        "chg": -0.65
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "CHT": {
     "code": "CHT",
@@ -16611,7 +16611,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 40183575460.0,
+    "market_cap": 40796413773.0,
     "fin_score": 3,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -16810,33 +16810,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 51.8,
-    "change_1d": -0.8,
+    "close": 52.59,
+    "change_1d": 1.53,
     "change_source": "official",
-    "ret_1w": -1.1,
-    "ret_1w_raw": -1.145038167938934,
-    "ret_3d": -1.7,
-    "dd_5y": -1.9,
-    "dd_1y": -1.9,
-    "dd_6m": -1.9,
-    "dd_3m": -1.9,
-    "dd_1m": -1.9,
-    "ma5": 52.31,
-    "ma20": 51.24,
-    "ma60": 49.27,
-    "rsi14": 58.2,
-    "vol_ratio": 0.91,
-    "avg_tval20": 10584499,
+    "ret_1w": -0.2,
+    "ret_1w_raw": -0.2276607854297049,
+    "ret_3d": 0.9,
+    "dd_5y": -0.5,
+    "dd_1y": -0.5,
+    "dd_6m": -0.5,
+    "dd_3m": -0.5,
+    "dd_1m": -0.5,
+    "ma5": 52.28,
+    "ma20": 51.35,
+    "ma60": 49.38,
+    "rsi14": 64.2,
+    "vol_ratio": 0.96,
+    "avg_tval20": 10555890,
     "median_tval20": 9758315,
     "zero_vol_days_20d": 0,
-    "last_vol": 222353,
+    "last_vol": 250065,
     "is_low_liquidity": false,
     "rebound_score": 3,
     "rebound_checks": [
@@ -16844,31 +16844,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $51.80 · 5일선 $52.31 · 20일선 $51.24"
+        "detail": "종가 $52.59 · 5일선 $52.28 · 20일선 $51.35"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": false,
-        "detail": "MACD 히스토그램 -0.03 (3일 전 +0.13 · 약세)"
+        "detail": "MACD 히스토그램 -0.03 (3일 전 +0.07 · 약세)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 58.2 (5일 전 68.9)"
+        "detail": "일봉 RSI(14) 64.2 (5일 전 70.7)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.91배 (20일 추정 거래대금 중앙값 $9.8M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.96배 (20일 추정 거래대금 중앙값 $9.8M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +7.2% · 1M -2%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +8.8% · 1M -0%"
       }
     ],
     "is_confirmed": false,
@@ -16878,18 +16878,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 45.73,
-        "h": 46.16,
-        "l": 45.66,
-        "c": 46.16,
-        "v": 193025,
-        "m5": 45.75,
-        "m20": 45.42,
-        "m60": 43.58,
-        "r": 70.0
-      },
       {
         "d": "2026-10-05",
         "o": 46.21,
@@ -17592,16 +17580,28 @@
         "h": 52.16,
         "l": 51.55,
         "c": 51.8,
-        "v": 222353,
+        "v": 222360,
         "m5": 52.31,
         "m20": 51.24,
         "m60": 49.27,
-        "r": 58.2,
-        "chg": -0.8
+        "r": 58.2
+      },
+      {
+        "d": "2026-12-29",
+        "o": 52.12,
+        "h": 52.62,
+        "l": 52.12,
+        "c": 52.59,
+        "v": 250065,
+        "m5": 52.28,
+        "m20": 51.35,
+        "m60": 49.38,
+        "r": 64.2,
+        "chg": 1.53
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "KB": {
     "code": "KB",
@@ -17616,7 +17616,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 37314835410.0,
+    "market_cap": 37583061916.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -17663,33 +17663,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 107.12,
-    "change_1d": -0.56,
+    "close": 107.89,
+    "change_1d": 0.72,
     "change_source": "official",
-    "ret_1w": 3.1,
-    "ret_1w_raw": 3.1388407471596427,
-    "ret_3d": 1.5,
-    "dd_5y": -19.6,
-    "dd_1y": -19.6,
-    "dd_6m": -19.6,
-    "dd_3m": -16.4,
-    "dd_1m": -9.2,
-    "ma5": 106.5,
-    "ma20": 109.18,
-    "ma60": 113.75,
-    "rsi14": 44.9,
-    "vol_ratio": 0.74,
-    "avg_tval20": 21192860,
-    "median_tval20": 19491079,
+    "ret_1w": 2.8,
+    "ret_1w_raw": 2.7817471658569133,
+    "ret_3d": 0.7,
+    "dd_5y": -19.1,
+    "dd_1y": -19.1,
+    "dd_6m": -19.1,
+    "dd_3m": -14.0,
+    "dd_1m": -8.6,
+    "ma5": 107.08,
+    "ma20": 109.04,
+    "ma60": 113.48,
+    "rsi14": 46.8,
+    "vol_ratio": 0.66,
+    "avg_tval20": 20388601,
+    "median_tval20": 18525791,
     "zero_vol_days_20d": 0,
-    "last_vol": 180927,
+    "last_vol": 90712,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -17697,52 +17697,40 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $107.12 · 5일선 $106.50 · 20일선 $109.18"
+        "detail": "종가 $107.89 · 5일선 $107.08 · 20일선 $109.04"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.12 (3일 전 -0.55 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.27 (3일 전 -0.27 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 44.9 (5일 전 37.0)"
+        "detail": "일봉 RSI(14) 46.8 (5일 전 39.6)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.74배 (20일 추정 거래대금 중앙값 $19.5M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.66배 (20일 추정 거래대금 중앙값 $18.5M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +7.7% · 1M -9%"
+        "detail": "미충족 · 20일 저점 대비 +8.4% · 1M -9%"
       }
     ],
     "is_confirmed": false,
     "is_surge": false,
     "surge_reason": "",
     "has_price_discontinuity": false,
-    "is_weak": true,
+    "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 124.68,
-        "h": 124.71,
-        "l": 122.18,
-        "c": 123.88,
-        "v": 260489,
-        "m5": 124.83,
-        "m20": 127.55,
-        "m60": 122.62,
-        "r": 47.0
-      },
       {
         "d": "2026-10-05",
         "o": 124.0,
@@ -18445,16 +18433,28 @@
         "h": 107.22,
         "l": 106.6,
         "c": 107.12,
-        "v": 180927,
+        "v": 180941,
         "m5": 106.5,
         "m20": 109.18,
         "m60": 113.75,
-        "r": 44.9,
-        "chg": -0.56
+        "r": 44.9
+      },
+      {
+        "d": "2026-12-29",
+        "o": 108.4,
+        "h": 108.78,
+        "l": 107.54,
+        "c": 107.89,
+        "v": 90712,
+        "m5": 107.08,
+        "m20": 109.04,
+        "m60": 113.48,
+        "r": 46.8,
+        "chg": 0.72
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "CNP": {
     "code": "CNP",
@@ -18469,7 +18469,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 27045487925.0,
+    "market_cap": 26972571168.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -18516,33 +18516,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 40.8,
-    "change_1d": -0.1,
+    "close": 40.69,
+    "change_1d": -0.27,
     "change_source": "official",
-    "ret_1w": 2.6,
-    "ret_1w_raw": 2.589891878300211,
-    "ret_3d": 1.7,
-    "dd_5y": -9.9,
-    "dd_1y": -9.9,
-    "dd_6m": -9.9,
-    "dd_3m": -4.6,
-    "dd_1m": -3.9,
-    "ma5": 40.41,
-    "ma20": 40.54,
-    "ma60": 40.36,
-    "rsi14": 54.3,
+    "ret_1w": 2.0,
+    "ret_1w_raw": 2.031093279839506,
+    "ret_3d": 0.7,
+    "dd_5y": -10.1,
+    "dd_1y": -10.1,
+    "dd_6m": -10.1,
+    "dd_3m": -4.8,
+    "dd_1m": -4.1,
+    "ma5": 40.58,
+    "ma20": 40.56,
+    "ma60": 40.41,
+    "rsi14": 53.1,
     "vol_ratio": 0.38,
-    "avg_tval20": 272300831,
-    "median_tval20": 274652461,
+    "avg_tval20": 257401237,
+    "median_tval20": 258794790,
     "zero_vol_days_20d": 0,
-    "last_vol": 2643465,
+    "last_vol": 2802426,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -18550,31 +18550,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $40.80 · 5일선 $40.41 · 20일선 $40.54"
+        "detail": "종가 $40.69 · 5일선 $40.58 · 20일선 $40.56"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.06 (3일 전 -0.11 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.08 (3일 전 -0.05 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 54.3 (5일 전 45.5)"
+        "detail": "일봉 RSI(14) 53.1 (5일 전 46.4)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.38배 (20일 추정 거래대금 중앙값 $274.7M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.38배 (20일 추정 거래대금 중앙값 $258.8M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +5.5% · 1M -4%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +5.3% · 1M -4%"
       }
     ],
     "is_confirmed": false,
@@ -18584,18 +18584,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 37.43,
-        "h": 37.9,
-        "l": 37.31,
-        "c": 37.79,
-        "v": 8756537,
-        "m5": 37.07,
-        "m20": 38.08,
-        "m60": 40.31,
-        "r": 43.9
-      },
       {
         "d": "2026-10-05",
         "o": 37.84,
@@ -19298,16 +19286,28 @@
         "h": 41.0,
         "l": 40.74,
         "c": 40.8,
-        "v": 2643465,
+        "v": 2702870,
         "m5": 40.41,
         "m20": 40.54,
         "m60": 40.36,
-        "r": 54.3,
-        "chg": -0.1
+        "r": 54.3
+      },
+      {
+        "d": "2026-12-29",
+        "o": 40.71,
+        "h": 40.73,
+        "l": 40.3,
+        "c": 40.69,
+        "v": 2802426,
+        "m5": 40.58,
+        "m20": 40.56,
+        "m60": 40.41,
+        "r": 53.1,
+        "chg": -0.27
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "CF": {
     "code": "CF",
@@ -19322,7 +19322,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 16319544671.0,
+    "market_cap": 16471680979.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -19369,33 +19369,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 111.56,
-    "change_1d": 0.76,
+    "close": 112.6,
+    "change_1d": 0.93,
     "change_source": "official",
-    "ret_1w": 2.4,
-    "ret_1w_raw": 2.3955943093161998,
-    "ret_3d": 1.2,
-    "dd_5y": -21.4,
-    "dd_1y": -21.4,
-    "dd_6m": -21.3,
-    "dd_3m": -11.7,
-    "dd_1m": -9.6,
-    "ma5": 110.61,
-    "ma20": 113.19,
-    "ma60": 116.54,
-    "rsi14": 45.9,
-    "vol_ratio": 0.61,
-    "avg_tval20": 232949790,
-    "median_tval20": 203619358,
+    "ret_1w": 1.5,
+    "ret_1w_raw": 1.5329125338142366,
+    "ret_3d": 2.7,
+    "dd_5y": -20.7,
+    "dd_1y": -20.7,
+    "dd_6m": -20.5,
+    "dd_3m": -10.8,
+    "dd_1m": -8.7,
+    "ma5": 110.95,
+    "ma20": 112.89,
+    "ma60": 116.5,
+    "rsi14": 48.5,
+    "vol_ratio": 0.56,
+    "avg_tval20": 226775571,
+    "median_tval20": 196481638,
     "zero_vol_days_20d": 0,
-    "last_vol": 999223,
+    "last_vol": 1049344,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -19403,31 +19403,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $111.56 · 5일선 $110.61 · 20일선 $113.19"
+        "detail": "종가 $112.60 · 5일선 $110.95 · 20일선 $112.89"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.15 (3일 전 -0.43 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.36 (3일 전 -0.27 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 45.9 (5일 전 38.8)"
+        "detail": "일봉 RSI(14) 48.5 (5일 전 43.3)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.61배 (20일 추정 거래대금 중앙값 $203.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.56배 (20일 추정 거래대금 중앙값 $196.5M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +6.8% · 1M -10%"
+        "detail": "미충족 · 20일 저점 대비 +7.8% · 1M -9%"
       }
     ],
     "is_confirmed": false,
@@ -19437,18 +19437,6 @@
     "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 113.84,
-        "h": 116.16,
-        "l": 112.92,
-        "c": 115.01,
-        "v": 1891917,
-        "m5": 115.19,
-        "m20": 125.39,
-        "m60": 123.94,
-        "r": 35.6
-      },
       {
         "d": "2026-10-05",
         "o": 115.49,
@@ -20151,16 +20139,28 @@
         "h": 111.77,
         "l": 110.55,
         "c": 111.56,
-        "v": 999223,
+        "v": 1022244,
         "m5": 110.61,
         "m20": 113.19,
         "m60": 116.54,
-        "r": 45.9,
-        "chg": 0.76
+        "r": 45.9
+      },
+      {
+        "d": "2026-12-29",
+        "o": 112.15,
+        "h": 113.35,
+        "l": 111.83,
+        "c": 112.6,
+        "v": 1049344,
+        "m5": 110.95,
+        "m20": 112.89,
+        "m60": 116.5,
+        "r": 48.5,
+        "chg": 0.93
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "AIT": {
     "code": "AIT",
@@ -20175,7 +20175,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 10695968527.0,
+    "market_cap": 10674789838.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -20222,65 +20222,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 292.92,
-    "change_1d": -0.4,
+    "close": 292.34,
+    "change_1d": -0.2,
     "change_source": "official",
-    "ret_1w": 0.7,
-    "ret_1w_raw": 0.7117070654976768,
-    "ret_3d": 1.4,
-    "dd_5y": -21.8,
-    "dd_1y": -21.8,
-    "dd_6m": -21.8,
-    "dd_3m": -16.8,
-    "dd_1m": -4.4,
-    "ma5": 292.27,
-    "ma20": 292.64,
-    "ma60": 304.36,
-    "rsi14": 49.7,
-    "vol_ratio": 0.59,
-    "avg_tval20": 71631184,
-    "median_tval20": 61484214,
+    "ret_1w": 0.8,
+    "ret_1w_raw": 0.754782009305531,
+    "ret_3d": -1.0,
+    "dd_5y": -22.0,
+    "dd_1y": -22.0,
+    "dd_6m": -22.0,
+    "dd_3m": -17.0,
+    "dd_1m": -4.6,
+    "ma5": 292.71,
+    "ma20": 292.63,
+    "ma60": 303.51,
+    "rsi14": 49.2,
+    "vol_ratio": 0.52,
+    "avg_tval20": 69501111,
+    "median_tval20": 56565578,
     "zero_vol_days_20d": 0,
-    "last_vol": 117304,
+    "last_vol": 120321,
     "is_low_liquidity": false,
-    "rebound_score": 4,
+    "rebound_score": 3,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
-        "passed": true,
-        "detail": "종가 $292.92 · 5일선 $292.27 · 20일선 $292.64"
+        "passed": false,
+        "detail": "종가 $292.34 · 5일선 $292.71 · 20일선 $292.63"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +1.15 (3일 전 +0.53 · 양수 유지)"
+        "detail": "MACD 히스토그램 +1.08 (3일 전 +0.96 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 49.7 (5일 전 47.8)"
+        "detail": "일봉 RSI(14) 49.2 (5일 전 47.3)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.59배 (20일 추정 거래대금 중앙값 $61.5M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.52배 (20일 추정 거래대금 중앙값 $56.6M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +4.3% · 1M -4%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +4.1% · 1M -5%"
       }
     ],
     "is_confirmed": false,
@@ -20290,18 +20290,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 343.95,
-        "h": 348.18,
-        "l": 338.57,
-        "c": 343.45,
-        "v": 268210,
-        "m5": 337.74,
-        "m20": 327.31,
-        "m60": 337.14,
-        "r": 61.8
-      },
       {
         "d": "2026-10-05",
         "o": 342.85,
@@ -21004,16 +20992,28 @@
         "h": 296.64,
         "l": 291.56,
         "c": 292.92,
-        "v": 117304,
+        "v": 117310,
         "m5": 292.27,
         "m20": 292.64,
         "m60": 304.36,
-        "r": 49.7,
-        "chg": -0.4
+        "r": 49.7
+      },
+      {
+        "d": "2026-12-29",
+        "o": 291.18,
+        "h": 292.78,
+        "l": 290.03,
+        "c": 292.34,
+        "v": 120321,
+        "m5": 292.71,
+        "m20": 292.63,
+        "m60": 303.51,
+        "r": 49.2,
+        "chg": -0.2
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "KNTK": {
     "code": "KNTK",
@@ -21028,7 +21028,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 9617953659.0,
+    "market_cap": 9694286625.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -21075,33 +21075,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2022-10-24",
-    "bars_count": 1048,
+    "bars_count": 1049,
     "has_5y": false,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 59.22,
-    "change_1d": 0.14,
+    "close": 59.69,
+    "change_1d": 0.79,
     "change_source": "official",
-    "ret_1w": 1.7,
-    "ret_1w_raw": 1.6826923076923024,
-    "ret_3d": 0.7,
-    "dd_5y": -12.4,
-    "dd_1y": -2.8,
-    "dd_6m": -2.8,
-    "dd_3m": -2.8,
-    "dd_1m": -2.8,
-    "ma5": 58.84,
-    "ma20": 58.21,
-    "ma60": 55.48,
-    "rsi14": 59.7,
-    "vol_ratio": 0.48,
-    "avg_tval20": 141630121,
-    "median_tval20": 85575188,
+    "ret_1w": 2.2,
+    "ret_1w_raw": 2.2089041095890396,
+    "ret_3d": 1.8,
+    "dd_5y": -11.7,
+    "dd_1y": -2.0,
+    "dd_6m": -2.0,
+    "dd_3m": -2.0,
+    "dd_1m": -2.0,
+    "ma5": 59.1,
+    "ma20": 58.38,
+    "ma60": 55.6,
+    "rsi14": 61.5,
+    "vol_ratio": 0.53,
+    "avg_tval20": 116294720,
+    "median_tval20": 81625908,
     "zero_vol_days_20d": 0,
-    "last_vol": 824427,
+    "last_vol": 789628,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -21109,31 +21109,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $59.22 · 5일선 $58.84 · 20일선 $58.21"
+        "detail": "종가 $59.69 · 5일선 $59.10 · 20일선 $58.38"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.01 (3일 전 -0.07 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.05 (3일 전 -0.05 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 59.7 (5일 전 56.4)"
+        "detail": "일봉 RSI(14) 61.5 (5일 전 56.9)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.48배 (20일 추정 거래대금 중앙값 $85.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.53배 (20일 추정 거래대금 중앙값 $81.6M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +6.3% · 1M -3%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +6.0% · 1M -2%"
       }
     ],
     "is_confirmed": false,
@@ -21143,18 +21143,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 50.94,
-        "h": 52.63,
-        "l": 50.74,
-        "c": 52.53,
-        "v": 1745027,
-        "m5": 51.22,
-        "m20": 53.08,
-        "m60": 52.19,
-        "r": 49.4
-      },
       {
         "d": "2026-10-05",
         "o": 52.67,
@@ -21857,16 +21845,28 @@
         "h": 59.59,
         "l": 58.74,
         "c": 59.22,
-        "v": 824427,
+        "v": 824431,
         "m5": 58.84,
         "m20": 58.21,
         "m60": 55.48,
-        "r": 59.7,
-        "chg": 0.14
+        "r": 59.7
+      },
+      {
+        "d": "2026-12-29",
+        "o": 58.97,
+        "h": 59.75,
+        "l": 58.97,
+        "c": 59.69,
+        "v": 789628,
+        "m5": 59.1,
+        "m20": 58.38,
+        "m60": 55.6,
+        "r": 61.5,
+        "chg": 0.79
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "PRI": {
     "code": "PRI",
@@ -21881,7 +21881,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 7966896048.0,
+    "market_cap": 7963557921.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -21928,33 +21928,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 262.53,
-    "change_1d": 0.28,
+    "close": 262.42,
+    "change_1d": -0.04,
     "change_source": "official",
-    "ret_1w": 0.9,
-    "ret_1w_raw": 0.9226156152692797,
-    "ret_3d": 1.4,
+    "ret_1w": 1.7,
+    "ret_1w_raw": 1.6855891812299078,
+    "ret_3d": 1.3,
     "dd_5y": -19.8,
     "dd_1y": -19.8,
     "dd_6m": -19.8,
     "dd_3m": -14.5,
-    "dd_1m": -11.6,
-    "ma5": 260.08,
-    "ma20": 270.09,
-    "ma60": 280.21,
-    "rsi14": 37.6,
-    "vol_ratio": 0.6,
-    "avg_tval20": 64529444,
-    "median_tval20": 59620361,
+    "dd_1m": -11.5,
+    "ma5": 260.95,
+    "ma20": 268.59,
+    "ma60": 279.99,
+    "rsi14": 37.5,
+    "vol_ratio": 0.53,
+    "avg_tval20": 63064700,
+    "median_tval20": 57844304,
     "zero_vol_days_20d": 0,
-    "last_vol": 159694,
+    "last_vol": 169239,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -21962,25 +21962,25 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $262.53 · 5일선 $260.08 · 20일선 $270.09"
+        "detail": "종가 $262.42 · 5일선 $260.95 · 20일선 $268.59"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 -0.21 (3일 전 -1.89 · 음수 구간 개선)"
+        "detail": "MACD 히스토그램 +0.20 (3일 전 -1.39 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": false,
-        "detail": "일봉 RSI(14) 37.6 (5일 전 31.5)"
+        "detail": "일봉 RSI(14) 37.5 (5일 전 30.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.60배 (20일 추정 거래대금 중앙값 $59.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.53배 (20일 추정 거래대금 중앙값 $57.8M)"
       },
       {
         "key": "hl",
@@ -21996,18 +21996,6 @@
     "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 274.21,
-        "h": 277.17,
-        "l": 272.03,
-        "c": 275.42,
-        "v": 163119,
-        "m5": 274.77,
-        "m20": 283.82,
-        "m60": 300.24,
-        "r": 34.1
-      },
       {
         "d": "2026-10-05",
         "o": 275.66,
@@ -22710,16 +22698,28 @@
         "h": 264.01,
         "l": 261.38,
         "c": 262.53,
-        "v": 159694,
+        "v": 159712,
         "m5": 260.08,
         "m20": 270.09,
         "m60": 280.21,
-        "r": 37.6,
-        "chg": 0.28
+        "r": 37.6
+      },
+      {
+        "d": "2026-12-29",
+        "o": 262.57,
+        "h": 263.59,
+        "l": 260.36,
+        "c": 262.42,
+        "v": 169239,
+        "m5": 260.95,
+        "m20": 268.59,
+        "m60": 279.99,
+        "r": 37.5,
+        "chg": -0.04
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "AG": {
     "code": "AG",
@@ -22734,7 +22734,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 5546835135.0,
+    "market_cap": 5374266931.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -22781,86 +22781,74 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 11.25,
-    "change_1d": -1.4,
+    "close": 10.9,
+    "change_1d": -3.11,
     "change_source": "official",
-    "ret_1w": -1.1,
-    "ret_1w_raw": -1.142355008787353,
-    "ret_3d": 0.4,
-    "dd_5y": -64.9,
-    "dd_1y": -64.9,
-    "dd_6m": -49.3,
-    "dd_3m": -38.3,
-    "dd_1m": -13.9,
-    "ma5": 11.35,
-    "ma20": 11.9,
-    "ma60": 13.81,
-    "rsi14": 40.2,
-    "vol_ratio": 0.75,
-    "avg_tval20": 164402863,
-    "median_tval20": 142602174,
+    "ret_1w": -5.2,
+    "ret_1w_raw": -5.217391304347823,
+    "ret_3d": -4.2,
+    "dd_5y": -66.0,
+    "dd_1y": -66.0,
+    "dd_6m": -50.9,
+    "dd_3m": -40.2,
+    "dd_1m": -16.6,
+    "ma5": 11.23,
+    "ma20": 11.83,
+    "ma60": 13.69,
+    "rsi14": 37.3,
+    "vol_ratio": 0.7,
+    "avg_tval20": 161432080,
+    "median_tval20": 140129180,
     "zero_vol_days_20d": 0,
-    "last_vol": 6834086,
+    "last_vol": 9434185,
     "is_low_liquidity": false,
-    "rebound_score": 3,
+    "rebound_score": 2,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": false,
-        "detail": "종가 $11.25 · 5일선 $11.35 · 20일선 $11.90"
+        "detail": "종가 $10.90 · 5일선 $11.23 · 20일선 $11.83"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.06 (3일 전 +0.02 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.04 (3일 전 +0.04 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
-        "passed": true,
-        "detail": "일봉 RSI(14) 40.2 (5일 전 40.2)"
+        "passed": false,
+        "detail": "일봉 RSI(14) 37.3 (5일 전 41.4)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.75배 (20일 추정 거래대금 중앙값 $142.6M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.70배 (20일 추정 거래대금 중앙값 $140.1M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기 충족 · 20일 저점 대비 +12.8% · 1M -14%"
+        "detail": "저점 높이기 충족 · 20일 저점 대비 +9.3% · 1M -17%"
       }
     ],
     "is_confirmed": false,
     "is_surge": false,
     "surge_reason": "",
     "has_price_discontinuity": false,
-    "is_weak": false,
+    "is_weak": true,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 17.99,
-        "h": 18.07,
-        "l": 17.44,
-        "c": 17.67,
-        "v": 9155183,
-        "m5": 17.81,
-        "m20": 19.16,
-        "m60": 18.55,
-        "r": 40.0
-      },
       {
         "d": "2026-10-05",
         "o": 17.82,
@@ -23563,16 +23551,28 @@
         "h": 11.3,
         "l": 11.1,
         "c": 11.25,
-        "v": 6834086,
+        "v": 7300704,
         "m5": 11.35,
         "m20": 11.9,
         "m60": 13.81,
-        "r": 40.2,
-        "chg": -1.4
+        "r": 40.2
+      },
+      {
+        "d": "2026-12-29",
+        "o": 11.24,
+        "h": 11.31,
+        "l": 10.89,
+        "c": 10.9,
+        "v": 9434185,
+        "m5": 11.23,
+        "m20": 11.83,
+        "m60": 13.69,
+        "r": 37.3,
+        "chg": -3.11
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "RLGT": {
     "code": "RLGT",
@@ -23587,7 +23587,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 455232557.0,
+    "market_cap": 452413779.0,
     "fin_score": 0,
     "fin_status": "uncollected",
     "fin_period": "",
@@ -23634,65 +23634,65 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 9.69,
-    "change_1d": 0.94,
+    "close": 9.63,
+    "change_1d": -0.62,
     "change_source": "official",
     "ret_1w": 3.0,
-    "ret_1w_raw": 2.9755579171094513,
-    "ret_3d": 3.4,
-    "dd_5y": -7.4,
-    "dd_1y": -7.4,
-    "dd_6m": -7.4,
-    "dd_3m": -7.4,
-    "dd_1m": -7.4,
-    "ma5": 9.5,
+    "ret_1w_raw": 2.9946524064171247,
+    "ret_3d": 1.6,
+    "dd_5y": -8.0,
+    "dd_1y": -8.0,
+    "dd_6m": -8.0,
+    "dd_3m": -8.0,
+    "dd_1m": -8.0,
+    "ma5": 9.55,
     "ma20": 9.56,
     "ma60": 9.34,
-    "rsi14": 55.8,
-    "vol_ratio": 1.08,
-    "avg_tval20": 2090281,
-    "median_tval20": 1659692,
+    "rsi14": 54.1,
+    "vol_ratio": 0.93,
+    "avg_tval20": 2039573,
+    "median_tval20": 1550828,
     "zero_vol_days_20d": 0,
-    "last_vol": 110661,
+    "last_vol": 95274,
     "is_low_liquidity": true,
-    "rebound_score": 4,
+    "rebound_score": 3,
     "rebound_checks": [
       {
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $9.69 · 5일선 $9.50 · 20일선 $9.56"
+        "detail": "종가 $9.63 · 5일선 $9.55 · 20일선 $9.56"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.01 (3일 전 -0.05 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.01 (3일 전 -0.03 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 55.8 (5일 전 49.2)"
+        "detail": "일봉 RSI(14) 54.1 (5일 전 48.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
-        "passed": true,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 1.08배 (20일 추정 거래대금 중앙값 $1.7M)"
+        "passed": false,
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.93배 (20일 추정 거래대금 중앙값 $1.6M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": false,
-        "detail": "미충족 · 20일 저점 대비 +10.7% · 1M -7%"
+        "detail": "미충족 · 20일 저점 대비 +10.0% · 1M -8%"
       }
     ],
     "is_confirmed": false,
@@ -23702,18 +23702,6 @@
     "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 9.06,
-        "h": 9.36,
-        "l": 9.06,
-        "c": 9.36,
-        "v": 159287,
-        "m5": 8.92,
-        "m20": 8.69,
-        "m60": 8.69,
-        "r": 62.5
-      },
       {
         "d": "2026-10-05",
         "o": 9.39,
@@ -24416,16 +24404,28 @@
         "h": 9.8,
         "l": 9.52,
         "c": 9.69,
-        "v": 110661,
+        "v": 110663,
         "m5": 9.5,
         "m20": 9.56,
         "m60": 9.34,
-        "r": 55.8,
-        "chg": 0.94
+        "r": 55.8
+      },
+      {
+        "d": "2026-12-29",
+        "o": 9.66,
+        "h": 9.8,
+        "l": 9.57,
+        "c": 9.63,
+        "v": 95274,
+        "m5": 9.55,
+        "m20": 9.56,
+        "m60": 9.34,
+        "r": 54.1,
+        "chg": -0.62
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "HYG": {
     "code": "HYG",
@@ -24469,33 +24469,33 @@
       "consensus": null
     },
     "fin_statement": null,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2021-10-11",
-    "bars_count": 1309,
+    "bars_count": 1310,
     "has_5y": true,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 76.29,
-    "change_1d": -0.1,
+    "close": 76.28,
+    "change_1d": -0.01,
     "change_source": "official",
-    "ret_1w": 0.3,
-    "ret_1w_raw": 0.3287743293003682,
-    "ret_3d": 0.2,
-    "dd_5y": -12.3,
+    "ret_1w": 0.2,
+    "ret_1w_raw": 0.15756302521009002,
+    "ret_3d": 0.1,
+    "dd_5y": -12.1,
     "dd_1y": -6.1,
     "dd_6m": -4.6,
     "dd_3m": -1.9,
-    "dd_1m": -0.6,
-    "ma5": 76.23,
-    "ma20": 76.22,
-    "ma60": 76.75,
-    "rsi14": 47.6,
-    "vol_ratio": 0.62,
-    "avg_tval20": 2671588570,
-    "median_tval20": 2643507183,
+    "dd_1m": -0.7,
+    "ma5": 76.25,
+    "ma20": 76.2,
+    "ma60": 76.74,
+    "rsi14": 47.3,
+    "vol_ratio": 0.54,
+    "avg_tval20": 2528283055,
+    "median_tval20": 2515995941,
     "zero_vol_days_20d": 0,
-    "last_vol": 14266351,
+    "last_vol": 15845455,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -24503,25 +24503,25 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $76.29 · 5일선 $76.23 · 20일선 $76.22"
+        "detail": "종가 $76.28 · 5일선 $76.25 · 20일선 $76.20"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.06 (3일 전 +0.03 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.06 (3일 전 +0.04 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 47.6 (5일 전 39.2)"
+        "detail": "일봉 RSI(14) 47.3 (5일 전 43.0)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.62배 (20일 추정 거래대금 중앙값 $2.64B)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.54배 (20일 추정 거래대금 중앙값 $2.52B)"
       },
       {
         "key": "hl",
@@ -24537,18 +24537,6 @@
     "is_weak": false,
     "higher_low_ok": false,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 77.22,
-        "h": 77.28,
-        "l": 76.83,
-        "c": 76.91,
-        "v": 82489824,
-        "m5": 77.18,
-        "m20": 78.21,
-        "m60": 79.11,
-        "r": 17.7
-      },
       {
         "d": "2026-10-05",
         "o": 76.89,
@@ -25251,16 +25239,28 @@
         "h": 76.37,
         "l": 76.26,
         "c": 76.29,
-        "v": 14266351,
+        "v": 14347349,
         "m5": 76.23,
         "m20": 76.22,
         "m60": 76.75,
-        "r": 47.6,
-        "chg": -0.1
+        "r": 47.6
+      },
+      {
+        "d": "2026-12-29",
+        "o": 76.2,
+        "h": 76.3,
+        "l": 76.2,
+        "c": 76.28,
+        "v": 15845455,
+        "m5": 76.25,
+        "m20": 76.2,
+        "m60": 76.74,
+        "r": 47.3,
+        "chg": -0.01
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   },
   "EE": {
     "code": "EE",
@@ -25275,7 +25275,7 @@
     "is_etf": false,
     "is_etn": false,
     "is_spac": false,
-    "market_cap": 4827601775.0,
+    "market_cap": 4886268588.0,
     "fin_score": 3,
     "fin_status": "collected",
     "fin_period": "2025.12",
@@ -25484,33 +25484,33 @@
         "unit": "백만 달러($M)"
       }
     },
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "first_date": "2022-04-13",
-    "bars_count": 1181,
+    "bars_count": 1182,
     "has_5y": false,
     "has_1y": true,
     "has_6m": true,
     "has_3m": true,
-    "close": 42.79,
-    "change_1d": 0.68,
+    "close": 43.31,
+    "change_1d": 1.22,
     "change_source": "official",
-    "ret_1w": 1.4,
-    "ret_1w_raw": 1.3500710563713887,
-    "ret_3d": 1.9,
-    "dd_5y": -2.0,
-    "dd_1y": -2.0,
-    "dd_6m": -2.0,
-    "dd_3m": -2.0,
-    "dd_1m": -2.0,
-    "ma5": 42.37,
-    "ma20": 39.62,
-    "ma60": 36.47,
-    "rsi14": 67.7,
-    "vol_ratio": 0.77,
-    "avg_tval20": 10450950,
-    "median_tval20": 10270189,
+    "ret_1w": 1.1,
+    "ret_1w_raw": 1.0735122520420088,
+    "ret_3d": 3.9,
+    "dd_5y": -1.2,
+    "dd_1y": -1.2,
+    "dd_6m": -1.2,
+    "dd_3m": -1.2,
+    "dd_1m": -1.2,
+    "ma5": 42.46,
+    "ma20": 39.96,
+    "ma60": 36.64,
+    "rsi14": 69.3,
+    "vol_ratio": 0.85,
+    "avg_tval20": 10252883,
+    "median_tval20": 10216159,
     "zero_vol_days_20d": 0,
-    "last_vol": 240154,
+    "last_vol": 215981,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -25518,31 +25518,31 @@
         "key": "ma",
         "label": "단기 이평선 상회",
         "passed": true,
-        "detail": "종가 $42.79 · 5일선 $42.37 · 20일선 $39.62"
+        "detail": "종가 $43.31 · 5일선 $42.46 · 20일선 $39.96"
       },
       {
         "key": "macd",
         "label": "MACD 모멘텀 개선",
         "passed": true,
-        "detail": "MACD 히스토그램 +0.32 (3일 전 +0.41 · 양수 유지)"
+        "detail": "MACD 히스토그램 +0.31 (3일 전 +0.35 · 양수 유지)"
       },
       {
         "key": "rsi",
         "label": "일봉 RSI 중립~강세",
         "passed": true,
-        "detail": "일봉 RSI(14) 67.7 (5일 전 69.5)"
+        "detail": "일봉 RSI(14) 69.3 (5일 전 71.1)"
       },
       {
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.77배 (20일 추정 거래대금 중앙값 $10.3M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.85배 (20일 추정 거래대금 중앙값 $10.2M)"
       },
       {
         "key": "hl",
         "label": "저점 유지·1M 고점 근접",
         "passed": true,
-        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +18.7% · 1M -2%"
+        "detail": "저점 높이기+고점 재접근 · 20일 저점 대비 +17.9% · 1M -1%"
       }
     ],
     "is_confirmed": false,
@@ -25552,18 +25552,6 @@
     "is_weak": false,
     "higher_low_ok": true,
     "chart": [
-      {
-        "d": "2026-10-02",
-        "o": 32.01,
-        "h": 33.22,
-        "l": 32.01,
-        "c": 32.54,
-        "v": 339707,
-        "m5": 32.36,
-        "m20": 35.53,
-        "m60": 37.4,
-        "r": 32.1
-      },
       {
         "d": "2026-10-05",
         "o": 32.6,
@@ -26266,15 +26254,27 @@
         "h": 43.67,
         "l": 42.25,
         "c": 42.79,
-        "v": 240154,
+        "v": 240177,
         "m5": 42.37,
         "m20": 39.62,
         "m60": 36.47,
-        "r": 67.7,
-        "chg": 0.68
+        "r": 67.7
+      },
+      {
+        "d": "2026-12-29",
+        "o": 42.97,
+        "h": 43.84,
+        "l": 42.6,
+        "c": 43.31,
+        "v": 215981,
+        "m5": 42.46,
+        "m20": 39.96,
+        "m60": 36.64,
+        "r": 69.3,
+        "chg": 1.22
       }
     ],
     "is_stale": false,
-    "release_tag": "run37_20261229074625"
+    "release_tag": "run39_20261230073155"
   }
 }
