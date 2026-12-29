@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 524편 · 생성 2026-12-29
+> digest 525편 · 생성 2026-12-29
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -209,7 +209,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (73편)
+## 복합양극 미세구조 · percolation (74편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -247,6 +247,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `ketter2025_resistor_network_models_predict_transport_properties` | Using resistor network models to predict the transport properties of solid-state battery composites — Ketter (Nat. Commun. 2025) · voxel 저항망(RN)으로 NCM83–LPSCl 복합양극의 effective σ_ion | exp (EIS-TLM impedance · DC polarization · LFA thermal diffu | 2026-09-25 | 🖼 31 |
 | `kim2024_carbon_volumetric_occupation_se_domain` | 필독 / 우리-랩 — Accelerated Degradation of ASSBs Induced through Volumetric Occupation of the Carbon Additive in the SE Domain — Kim, Park, Kang, …, Lee, Sun, Cho (Adv. Funct. Mater. 2 | exp | 2026-06-26 | 🖼 5 |
 | `kim2026_a3d_air_electrode_microstructure_transport` | Kim 2026 (Journal of Power Sources 686, 240471) — 디지털트윈 미세구조(GeoDict) → 유효물성 → 1D 전기화학(COMSOL)으로 A3D 공기극 수송 설계 | FEM·digital-twin | 2026-07-28 | — |
+| `kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl` | 양극에 섞은 Li₆PS₅Cl 의 입경만 바꾼 건식 NMC811 후막 양극 — 가장 작은 nano (D50 ≈0.4 µm) 가 0.05–1 mA/cm² 모든 전류에서 용량이 가장 크지만 (0.05 에서 221 ↔ 200 ↔ 181 mAh/g [판독]) 100 회 수명은 2–3 µm 가 낫다 (조건마다 곡선 하나씩 · 92. | experiment (sulfide SE powder 입경 세 등급 nano · 2–3 · 3–5 µm ·  | 2026-12-30 | 🖼 33 |
 | `kim2026_pregranulation_ptfe_dry_nca_cathode_crack_delithiation` | PTFE 건식 후막 NCA 양극에서 탄소를 넣기 전에 NCA + PTFE 만 먼저 과립화 (PGP — Thinky 2000 rpm × 2 min × 5 회, ≈2 mm 과립) 하면 같은 혼합 · 반죽 · 캘린더링 뒤 PTFE 섬유가 가늘고 고르며 (< 20 vs 50–100 nm) 큰 NCA 2차 입자의 공정 균열이 줄었 | exp (PTFE 건식 후막 NCA 양극 · 조기 과립화 PGP · OM/SEM · BET · MCT · U | 2026-10-13 | 🖼 51 |
 | `kissel2025_cathode_mixing_quality_cam_utilization_reproducibility_press_cells` | 같은 재료 · 같은 조립인데 펠릿 셀 용량이 왜 흩어지나 — 단결정 NCM82 : Li₆PS₅Cl : CNF = 70 : 30 : 1 복합 양극을 손 막자 (3 명 · 15 min) 와 미니 진동밀 (30 Hz · 30 min · ZrO₂ 5 mm 9 개 / 300 mg) 로 섞으면 9 셀 0.1 C 평균은 178.0 ↔ | experiment (전고체 펠릿 프레스 셀 · 복합 양극 혼합 = 손 막자 vs 미니 진동밀 Fritsch | 2026-11-16 | 🖼 47 |
 | `landesfeind2016_tortuosity_eis_electrodes_separators` | 전극·분리막 tortuosity 를 임피던스(EIS)로 측정 — 차단 전해질 대칭셀 + 전송선 모델(TLM-Q) · MacMullin 수 · Bruggeman 검증 — Landesfeind (J. Electrochem. Soc. 2016) | exp (EIS impedance — 분리막 HFR · 전극 차단 대칭셀 TLM-Q; liquid-LIB t | 2026-10-02 | 🖼 21 |

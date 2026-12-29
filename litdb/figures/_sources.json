@@ -7279,5 +7279,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl": {
+  "figures": 33,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

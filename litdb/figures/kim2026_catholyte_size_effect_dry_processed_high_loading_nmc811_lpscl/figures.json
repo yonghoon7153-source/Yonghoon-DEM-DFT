@@ -1,0 +1,811 @@
+{
+ "slug": "kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl",
+ "dpi": 300,
+ "maxpx": 2478,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 | FIB–SEM cross‐sectional images of composite cathodes prepared with LPSC catholytes of different particle sizes. (a–c) nano, (d–f) 2–3 µm, and (g–i) 3–5 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    29,
+    553,
+    374.6
+   ],
+   "w": 2478,
+   "h": 1681,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 | Tortuosity analysis and ionic transport field visualization of composite cathodes employing LPSCl catholytes with different particle sizes. Contour maps illustrating the spatial distribution of lithium‐ion concentration gradients for cathodes incorporating (a) nano, (b) 2–3 µm, and (c) 3–5 µm catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    511,
+    553,
+    735.2
+   ],
+   "w": 2478,
+   "h": 1090,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 색 막대 · 캡션 끝 줄 확인 · 원그림으로 검은 넓이를 쟀다"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 | First and second cycle charge–discharge voltage profiles and corresponding differential capacity (dQ/dV) plots of ASSBs employing LPSCl catholytes with different particle sizes at an NMC811 mass loading of 17.85 mg cm−2 under a formation current density of 0.05 mA cm−2. (a,d) nano, (b,e) 2–3 µm, and (c,f) 3–5 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    405.5,
+    553,
+    735.2
+   ],
+   "w": 2478,
+   "h": 1603,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 원그림 눈금에 맞춰 끝 용량을 읽었다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 | (a) Rate capability measured at current densities of 0.05, 0.2, 0.4, 0.6, 0.8, and 1 mA cm−2. (mass loadingNMC811 = 17.85 mg cm−2) (b) Cycling performance measured at 0.4 mA cm−2 over 100 cycles. (mass loadingNMC811 = 17.85 mg cm−2) (c–e) DRT profiles obtained during cycling for cells employing (c) nano, (d) 2–3 µm, and (e) 3–5 µm catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    425.5,
+    553,
+    735.2
+   ],
+   "w": 2478,
+   "h": 1506,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 색 막대 · 캡션 끝 줄 확인 · 원그림 눈금에 맞춰 점과 봉우리를 읽었다"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | GITT‐derived apparent lithium‐ion diffusion coefficients as a function of (a) SoC and (b) SoD for cells with different catholyte particle sizes.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    555.5,
+    553,
+    735.0
+   ],
+   "w": 2478,
+   "h": 873,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄 확인 · 원그림 눈금에 맞춰 점을 전부 읽었다"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 | Schematic illustration of PSD composite cathode microstructures. Fine catholytes (nano) induce clustering, intermediate sizes (2–3 µm) form homogeneous architectures, and coarse catholytes (3–5 µm) generate void‐rich structures with reduced interfacial contact.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    29.5,
+    553,
+    160.4
+   ],
+   "w": 2478,
+   "h": 637,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 | Impedance contributions of each process as determined by DRT analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    31,
+    553,
+    144.0
+   ],
+   "w": 2478,
+   "h": 550,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표와 제목 줄만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. SEM images and particle size distribution analysis of the LPSCl catholytes used in this study: (a,d) nano-LPSCl, (b,e) 2–3 μm LPSCl, and (c,f) 3–5 μm LPSCl.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    388
+   ],
+   "w": 2134,
+   "h": 1423,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 상자 안 숫자 · 캡션 끝 줄 확인 · 막대 높이를 읽었다"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Initial two-cycle voltage profiles of cells employing (a) nano-LPSCl, (b) 2–3 μm LPSCl, and (c) 3–5 μm LPSCl catholytes. Independently prepared replicate cells were tested under identical conditions to verify the reproducibility of the electrochemical performance.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    272
+   ],
+   "w": 2134,
+   "h": 907,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 원그림 눈금에 맞춰 끝 용량을 읽었다"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Additional FIB-SEM images of cells employing (a) nano-LPSCl, (b) 2–3 μm LPSCl, and (c) 3–5 μm LPSCl catholytes. These images were acquired from independently selected regions to verify the consistency and representativeness of the observed microstructural trends.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    546,
+    238
+   ],
+   "w": 2134,
+   "h": 756,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_4a_rate",
+   "kind": "figure",
+   "label": "4a",
+   "page": 5,
+   "file": "fig_4a_rate.png",
+   "caption": "Fig. 4a 확대: 율속 (0.05–1 mA/cm² · 17.85 mg/cm²)",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    428,
+    230.5,
+    559.8
+   ],
+   "w": 830,
+   "h": 642,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_4b_cycle",
+   "kind": "figure",
+   "label": "4b",
+   "page": 5,
+   "file": "fig_4b_cycle.png",
+   "caption": "Fig. 4b 확대: 0.4 mA/cm² 100 회 · nano 는 73 회부터 쿨롱 효율이 흩어진다",
+   "rotated_deg": 0,
+   "bbox": [
+    231.5,
+    428,
+    536,
+    559.0
+   ],
+   "w": 1481,
+   "h": 638,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq_1",
+   "kind": "equation",
+   "label": "1",
+   "page": 8,
+   "file": "eq_1.png",
+   "caption": "식 (1) 과 정의: τ = k_m ε_m / k_eff · 1 ≤ τ ≤ ∞ · Laplace 유한체적법",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    121.5,
+    554.4,
+    231.6
+   ],
+   "w": 1041,
+   "h": 459,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식 번호 · 기호 · 끝 줄 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 전문: 조성과 담지량을 고정하고 입경만 바꿔 접촉 면적과 균일도의 trade-off 를 가른다고 적는다 · nano 는 첫 용량과 율속이 가장 크지만 뭉침으로 빨리 준다",
+   "rotated_deg": 0,
+   "bbox": [
+    53.5,
+    348.6,
+    543.8,
+    542.4
+   ],
+   "w": 2044,
+   "h": 808,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_intro_confounding",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_intro_confounding.png",
+   "caption": "서론의 유보: 입경 줄이기는 전도도 저하 [22] · 응집 [23] · 응력 불균일 [24] · 혼합 질 [25] 과 얽혀 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    526.7,
+    293.6,
+    676.0
+   ],
+   "w": 1043,
+   "h": 623,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_critical_balance",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_critical_balance.png",
+   "caption": "서론 끝: 접촉 면적과 균일도 사이의 critical balance",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    365.7,
+    554.4,
+    469.2
+   ],
+   "w": 1041,
+   "h": 432,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_nano_clustering",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_nano_clustering.png",
+   "caption": "nano 단면 서술: 뭉친 양극 SE · NMC 끼리 바로 닿은 구역 · 고르지 않은 접촉과 계면의 끊김",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    549.2,
+    554.4,
+    652.6
+   ],
+   "w": 1041,
+   "h": 432,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_23um_homogeneous",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_23um_homogeneous.png",
+   "caption": "2–3 µm 단면 서술: 고르고 조밀 · 눈에 띄는 기공이 거의 없다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    641.2,
+    554.4,
+    733.2
+   ],
+   "w": 1041,
+   "h": 384,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_35um_voids_figS2",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_35um_voids_figS2.png",
+   "caption": "3–5 µm 단면 서술: 입자 사이 빈틈 · 다른 자리 단면을 Figure S2 라 부른다 (SI 에서는 Fig. S3)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    391.6,
+    293.6,
+    503.6
+   ],
+   "w": 1043,
+   "h": 468,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_tau_values",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_tau_values.png",
+   "caption": "수송 tortuosity 4.10 · 2.46 · 4.38 과 저자의 까닭 붙이기 · nano 의 접촉 넓이를 nominal 이라 부르고, τ 를 확산과 임피던스를 읽는 바탕으로 든다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    30.6,
+    293.6,
+    356.2
+   ],
+   "w": 1043,
+   "h": 1358,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인 · 문단 끝 문장까지 넣음"
+  },
+  {
+   "key": "txt_p4_replicate_cells",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_replicate_cells.png",
+   "caption": "조건마다 셀 하나를 더 만들어 같은 순서를 확인 · Figure S3 이라 부른다 (SI 에서는 Fig. S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    319.8,
+    554.4,
+    377.2
+   ],
+   "w": 1041,
+   "h": 240,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_rate_all_currents",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_rate_all_currents.png",
+   "caption": "율속: 시험한 모든 전류에서 nano > 2–3 > 3–5 µm · 까닭을 접촉 면적으로 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    216.3,
+    293.6,
+    365.4
+   ],
+   "w": 1043,
+   "h": 622,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_cycling_failure",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_cycling_failure.png",
+   "caption": "수명: 2–3 µm 92.6 % · 3–5 µm 85.4 % · nano 는 72 회까지 ≈77 % 뒤 failure (두 단에 걸친 문단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    32.3,
+    554.4,
+    411.8
+   ],
+   "w": 1043,
+   "h": 830,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "parts": [
+    [
+     43.5,
+     354.3,
+     293.6,
+     411.8
+    ],
+    [
+     304.6,
+     32.3,
+     554.4,
+     169.8
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_p5_growth",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_p5_growth.png",
+   "caption": "DRT: P5 의 정의 (전하 이동 + CEI) · nano 에서 크게 늘고 2–3 µm 는 낮고 안정하다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    226.8,
+    554.4,
+    400.2
+   ],
+   "w": 1041,
+   "h": 723,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_35um_p5_p3",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_35um_p5_p3.png",
+   "caption": "3–5 µm: 처음부터 큰 P5 · 이른 증가 · 큰 P3 와 그 해석",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    160.7,
+    293.6,
+    298.6
+   ],
+   "w": 1043,
+   "h": 576,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_gitt_soc",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_gitt_soc.png",
+   "caption": "GITT 충전: 50 % SoC 위에서 nano 의 겉보기 D 가 떨어진다는 서술과 까닭 · 넓이는 nominal, 실제 접촉은 고르지 않다고 적는다 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    160.7,
+    554.4,
+    540.2
+   ],
+   "w": 1043,
+   "h": 1213,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "parts": [
+    [
+     43.5,
+     310.2,
+     293.6,
+     540.2
+    ],
+    [
+     304.6,
+     160.7,
+     554.4,
+     217.6
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_gitt_sod",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_gitt_sod.png",
+   "caption": "GITT 방전: 50 % SoD 아래에서 nano 가 가장 낮다 · 2–3 과 3–5 µm 는 비슷하다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    218.2,
+    554.4,
+    448.2
+   ],
+   "w": 1041,
+   "h": 959,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_scope_reservation",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_scope_reservation.png",
+   "caption": "저자의 유보: NMC 입경과 꼴을 고정했으니 입경 결론은 이 양극 계에 한정된다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    373.1,
+    293.6,
+    499.6
+   ],
+   "w": 1043,
+   "h": 528,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_conclusion_tradeoff",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_conclusion_tradeoff.png",
+   "caption": "결론의 trade-off 문장 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    177.6,
+    554.4,
+    733.4
+   ],
+   "w": 1043,
+   "h": 354,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "parts": [
+    [
+     43.5,
+     721.6,
+     293.6,
+     733.4
+    ],
+    [
+     304.6,
+     177.6,
+     554.4,
+     246.6
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_se_film",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_se_film.png",
+   "caption": "SE 막: d50 ≈5 µm LPSCl : PIB 95 : 5 · 저에너지 볼밀 18 h · 냉간 롤 — 분리막이지 양극 SE 가 아니다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    296.4,
+    554.4,
+    540.2
+   ],
+   "w": 1041,
+   "h": 1016,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_cathode_prep",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_cathode_prep.png",
+   "caption": "양극: Ampcera 의 입경이 다른 LPSCl · 80 : 16 : 3 : 1 · 손으로 섞음 · 원통 롤 (장비 · 시간 · 힘 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    31.0,
+    293.6,
+    193.8
+   ],
+   "w": 1043,
+   "h": 679,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_cell_electrochem",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_cell_electrochem.png",
+   "caption": "셀: 3 MPa 예압 · 470 MPa 3 min · 30 MPa · 2.0–4.3 V (음극 기준) · EIS · DRT 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    287.6,
+    293.6,
+    577.4
+   ],
+   "w": 1043,
+   "h": 1208,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_tortuosity_method",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_tortuosity_method.png",
+   "caption": "수송 tortuosity: 단면 한 곳 · NMC 를 타원으로 덮고 나머지 고체 전부를 양극 SE 로 본다 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    32.3,
+    554.4,
+    734.0
+   ],
+   "w": 1043,
+   "h": 937,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "parts": [
+    [
+     43.5,
+     594.0,
+     293.6,
+     734.0
+    ],
+    [
+     304.6,
+     32.3,
+     554.4,
+     113.0
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 열 장을 손으로 다시 자르고 패널 확대 · 식 · 근거 문단을 더했다. PDF 가장자리의 내려받기 표시는 넣지 않았다."
+}

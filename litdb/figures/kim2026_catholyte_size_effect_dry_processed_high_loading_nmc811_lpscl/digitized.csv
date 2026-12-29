@@ -1,0 +1,758 @@
+fig,panel,series,quantity,x,x_unit,y,y_unit,err,kind,note
+Fig. 3,a,nano,charge capacity,1,cycle,267.5,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,a,nano,discharge capacity,1,cycle,220.8,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,a,nano,charge capacity,2,cycle,223.4,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,a,nano,discharge capacity,2,cycle,221.8,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,b,2-3um,charge capacity,1,cycle,248.5,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,b,2-3um,discharge capacity,1,cycle,199.0,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,b,2-3um,charge capacity,2,cycle,201.1,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,b,2-3um,discharge capacity,2,cycle,200.0,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,c,3-5um,charge capacity,1,cycle,223.6,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,c,3-5um,discharge capacity,1,cycle,181.0,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,c,3-5um,charge capacity,2,cycle,183.3,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. 3,c,3-5um,discharge capacity,2,cycle,181.4,mAh/g,1.0,read,0.05 mA/cm2; end of curve; cell 1
+Fig. S2,a,nano,charge capacity,1,cycle,276.9,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,a,nano,discharge capacity,1,cycle,207.0,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,a,nano,charge capacity,2,cycle,210.3,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,a,nano,discharge capacity,2,cycle,209.0,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,b,2-3um,charge capacity,1,cycle,251.9,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,b,2-3um,discharge capacity,1,cycle,201.5,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,b,2-3um,charge capacity,2,cycle,203.4,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,b,2-3um,discharge capacity,2,cycle,200.8,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,c,3-5um,charge capacity,1,cycle,251.3,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,c,3-5um,discharge capacity,1,cycle,184.9,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,c,3-5um,charge capacity,2,cycle,202.6,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. S2,c,3-5um,discharge capacity,2,cycle,183.8,mAh/g,1.0,read,0.05 mA/cm2; end of curve; replicate cell
+Fig. 4,a,nano,discharge capacity,1,cycle,221.0,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,nano,discharge capacity,2,cycle,221.6,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,nano,discharge capacity,3,cycle,197.8,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,4,cycle,198.0,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,5,cycle,198.2,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,6,cycle,197.9,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,7,cycle,199.0,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,8,cycle,180.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,nano,discharge capacity,9,cycle,180.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,nano,discharge capacity,10,cycle,181.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,nano,discharge capacity,11,cycle,180.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,nano,discharge capacity,12,cycle,179.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,nano,discharge capacity,13,cycle,165.5,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,nano,discharge capacity,14,cycle,167.4,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,nano,discharge capacity,15,cycle,167.1,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,nano,discharge capacity,16,cycle,167.5,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,nano,discharge capacity,17,cycle,166.6,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,nano,discharge capacity,18,cycle,155.6,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,nano,discharge capacity,19,cycle,157.9,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,nano,discharge capacity,20,cycle,157.1,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,nano,discharge capacity,21,cycle,155.0,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,nano,discharge capacity,22,cycle,16.0,mAh/g,0.5,read,0.8 mA/cm2; isolated low point (excluded from the step mean; the paper does not mention it)
+Fig. 4,a,nano,discharge capacity,23,cycle,145.5,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,nano,discharge capacity,24,cycle,146.8,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,nano,discharge capacity,25,cycle,145.5,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,nano,discharge capacity,26,cycle,143.4,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,nano,discharge capacity,27,cycle,143.3,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,nano,discharge capacity,28,cycle,201.1,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,29,cycle,197.4,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,30,cycle,197.0,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,31,cycle,194.2,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,nano,discharge capacity,32,cycle,192.1,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,1,cycle,199.1,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,2,cycle,199.9,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,3,cycle,178.6,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,4,cycle,178.8,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,5,cycle,179.3,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,6,cycle,179.3,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,7,cycle,179.0,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,8,cycle,162.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,9,cycle,162.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,10,cycle,162.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,11,cycle,163.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,12,cycle,163.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,13,cycle,150.4,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,14,cycle,151.4,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,15,cycle,152.6,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,16,cycle,150.9,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,17,cycle,48.2,mAh/g,0.5,read,0.6 mA/cm2; isolated low point (excluded from the step mean; the paper does not mention it)
+Fig. 4,a,2-3um,discharge capacity,18,cycle,141.1,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,19,cycle,141.3,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,20,cycle,139.7,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,21,cycle,139.2,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,22,cycle,142.9,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,24,cycle,137.3,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,25,cycle,137.6,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,26,cycle,138.0,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,27,cycle,136.5,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,28,cycle,178.8,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,29,cycle,178.6,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,30,cycle,176.6,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,31,cycle,174.8,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,2-3um,discharge capacity,32,cycle,173.4,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,1,cycle,181.5,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,2,cycle,181.5,mAh/g,0.5,read,0.05 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,3,cycle,157.6,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,4,cycle,158.4,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,5,cycle,158.6,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,6,cycle,158.3,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,7,cycle,158.4,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,8,cycle,140.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,9,cycle,139.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,10,cycle,140.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,11,cycle,139.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,12,cycle,139.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,13,cycle,127.3,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,14,cycle,127.5,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,15,cycle,128.0,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,16,cycle,128.5,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,17,cycle,127.9,mAh/g,0.5,read,0.6 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,18,cycle,116.4,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,19,cycle,117.2,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,20,cycle,117.6,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,21,cycle,117.2,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,22,cycle,116.1,mAh/g,0.5,read,0.8 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,23,cycle,106.1,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,24,cycle,106.7,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,25,cycle,108.2,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,26,cycle,107.9,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,27,cycle,106.8,mAh/g,0.5,read,1 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,28,cycle,158.5,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,29,cycle,157.1,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,a,3-5um,discharge capacity,30,cycle,157.4,mAh/g,0.5,read,0.2 mA/cm2
+Fig. 4,b,nano,discharge capacity,1,cycle,167.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,2,cycle,170.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,3,cycle,170.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,4,cycle,169.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,5,cycle,168.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,6,cycle,166.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,7,cycle,166.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,8,cycle,165.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,9,cycle,165.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,10,cycle,165.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,11,cycle,165.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,12,cycle,165.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,13,cycle,165.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,14,cycle,164.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,15,cycle,164.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,16,cycle,163.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,17,cycle,164.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,18,cycle,163.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,19,cycle,162.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,20,cycle,162.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,21,cycle,162.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,22,cycle,161.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,23,cycle,162.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,24,cycle,162.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,25,cycle,160.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,26,cycle,159.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,27,cycle,159.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,28,cycle,159.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,29,cycle,157.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,30,cycle,156.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,31,cycle,156.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,32,cycle,156.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,33,cycle,156.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,34,cycle,155.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,35,cycle,153.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,36,cycle,152.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,37,cycle,152.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,38,cycle,153.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,39,cycle,151.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,40,cycle,150.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,41,cycle,149.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,42,cycle,149.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,43,cycle,148.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,44,cycle,148.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,45,cycle,147.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,46,cycle,147.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,47,cycle,146.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,48,cycle,145.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,49,cycle,145.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,50,cycle,144.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,51,cycle,142.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,52,cycle,143.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,53,cycle,142.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,54,cycle,141.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,55,cycle,141.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,56,cycle,140.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,57,cycle,140.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,58,cycle,138.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,59,cycle,137.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,60,cycle,136.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,61,cycle,135.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,62,cycle,135.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,63,cycle,136.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,64,cycle,134.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,65,cycle,133.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,66,cycle,132.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,67,cycle,133.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,68,cycle,132.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,69,cycle,131.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,70,cycle,131.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,71,cycle,130.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,72,cycle,129.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,73,cycle,137.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,74,cycle,134.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,75,cycle,131.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,76,cycle,129.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,77,cycle,138.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,78,cycle,132.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,79,cycle,130.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,80,cycle,135.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,81,cycle,134.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,82,cycle,133.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,83,cycle,135.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,84,cycle,126.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,85,cycle,125.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,86,cycle,132.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,87,cycle,128.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,88,cycle,129.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,89,cycle,125.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,90,cycle,129.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,91,cycle,126.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,92,cycle,125.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,93,cycle,121.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,94,cycle,127.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,95,cycle,118.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,96,cycle,119.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,97,cycle,116.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,98,cycle,118.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,99,cycle,112.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,nano,discharge capacity,100,cycle,114.2,mAh/g,1.0,read,0.4 mA/cm2; marker half hidden by the frame
+Fig. 4,b,2-3um,discharge capacity,1,cycle,156.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,2,cycle,156.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,3,cycle,156.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,4,cycle,156.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,5,cycle,155.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,6,cycle,154.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,7,cycle,154.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,8,cycle,154.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,9,cycle,154.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,10,cycle,154.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,11,cycle,154.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,12,cycle,154.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,13,cycle,153.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,14,cycle,153.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,15,cycle,153.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,16,cycle,152.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,17,cycle,154.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,18,cycle,153.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,19,cycle,153.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,20,cycle,152.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,21,cycle,152.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,22,cycle,152.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,23,cycle,153.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,24,cycle,153.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,25,cycle,153.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,26,cycle,151.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,27,cycle,151.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,28,cycle,151.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,29,cycle,152.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,30,cycle,151.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,31,cycle,151.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,32,cycle,151.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,33,cycle,152.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,34,cycle,152.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,35,cycle,151.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,36,cycle,150.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,37,cycle,150.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,38,cycle,150.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,40,cycle,151.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,43,cycle,151.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,44,cycle,150.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,45,cycle,151.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,46,cycle,150.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,47,cycle,151.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,48,cycle,150.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,49,cycle,150.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,50,cycle,151.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,51,cycle,150.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,52,cycle,149.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,53,cycle,150.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,54,cycle,150.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,55,cycle,150.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,56,cycle,150.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,57,cycle,150.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,58,cycle,149.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,59,cycle,149.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,60,cycle,149.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,61,cycle,147.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,62,cycle,148.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,63,cycle,149.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,64,cycle,149.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,65,cycle,148.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,66,cycle,148.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,67,cycle,149.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,68,cycle,148.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,69,cycle,149.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,70,cycle,148.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,71,cycle,148.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,72,cycle,148.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,73,cycle,148.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,74,cycle,147.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,75,cycle,147.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,76,cycle,147.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,77,cycle,147.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,78,cycle,147.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,79,cycle,146.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,80,cycle,147.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,81,cycle,147.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,82,cycle,147.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,83,cycle,147.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,84,cycle,146.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,85,cycle,146.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,86,cycle,146.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,87,cycle,146.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,88,cycle,145.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,89,cycle,144.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,90,cycle,144.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,91,cycle,145.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,92,cycle,145.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,93,cycle,145.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,94,cycle,144.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,95,cycle,145.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,96,cycle,144.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,97,cycle,145.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,98,cycle,144.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,99,cycle,144.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,2-3um,discharge capacity,100,cycle,144.6,mAh/g,1.0,read,0.4 mA/cm2; marker half hidden by the frame
+Fig. 4,b,3-5um,discharge capacity,1,cycle,138.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,2,cycle,137.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,3,cycle,139.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,4,cycle,139.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,5,cycle,140.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,6,cycle,140.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,7,cycle,138.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,8,cycle,137.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,9,cycle,137.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,10,cycle,138.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,11,cycle,138.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,12,cycle,136.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,13,cycle,123.4,mAh/g,0.5,read,0.4 mA/cm2; isolated low point
+Fig. 4,b,3-5um,discharge capacity,14,cycle,134.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,15,cycle,134.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,16,cycle,134.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,17,cycle,133.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,18,cycle,132.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,19,cycle,131.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,20,cycle,133.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,21,cycle,133.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,22,cycle,132.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,23,cycle,132.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,24,cycle,131.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,25,cycle,130.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,26,cycle,130.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,27,cycle,130.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,28,cycle,129.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,29,cycle,129.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,30,cycle,129.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,31,cycle,129.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,32,cycle,129.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,33,cycle,130.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,34,cycle,129.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,35,cycle,129.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,36,cycle,128.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,37,cycle,128.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,38,cycle,128.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,39,cycle,128.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,40,cycle,128.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,41,cycle,128.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,42,cycle,128.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,43,cycle,127.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,44,cycle,127.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,45,cycle,127.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,46,cycle,127.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,47,cycle,128.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,48,cycle,128.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,49,cycle,128.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,50,cycle,127.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,51,cycle,125.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,52,cycle,125.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,53,cycle,125.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,54,cycle,126.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,55,cycle,126.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,56,cycle,125.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,57,cycle,124.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,58,cycle,125.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,59,cycle,125.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,60,cycle,125.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,61,cycle,126.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,62,cycle,125.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,63,cycle,124.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,64,cycle,124.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,65,cycle,123.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,66,cycle,124.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,67,cycle,124.1,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,68,cycle,124.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,69,cycle,122.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,70,cycle,122.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,71,cycle,122.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,72,cycle,122.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,73,cycle,122.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,74,cycle,122.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,75,cycle,122.9,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,76,cycle,122.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,77,cycle,122.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,78,cycle,122.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,79,cycle,121.8,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,80,cycle,121.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,81,cycle,121.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,82,cycle,122.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,83,cycle,120.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,84,cycle,120.7,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,85,cycle,121.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,86,cycle,121.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,87,cycle,121.2,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,88,cycle,121.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,89,cycle,120.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,90,cycle,120.3,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,91,cycle,120.4,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,92,cycle,119.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,93,cycle,118.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,94,cycle,118.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,96,cycle,117.0,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,98,cycle,119.6,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,99,cycle,118.5,mAh/g,0.5,read,0.4 mA/cm2
+Fig. 4,b,3-5um,discharge capacity,100,cycle,118.3,mAh/g,1.0,read,0.4 mA/cm2; marker half hidden by the frame
+Fig. 4,b,nano,coulombic efficiency,2,cycle,100.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,3,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,4,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,5,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,6,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,7,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,8,cycle,99.7,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,9,cycle,99.8,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,10,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,11,cycle,99.8,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,12,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,13,cycle,99.7,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,14,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,15,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,16,cycle,99.8,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,17,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,18,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,19,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,20,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,21,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,22,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,23,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,24,cycle,99.8,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,25,cycle,99.1,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,26,cycle,99.8,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,27,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,28,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,29,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,30,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,31,cycle,99.7,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,32,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,33,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,34,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,35,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,36,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,37,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,38,cycle,100.0,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,39,cycle,99.1,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,40,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,41,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,42,cycle,99.7,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,43,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,44,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,45,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,46,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,47,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,48,cycle,99.2,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,49,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,50,cycle,99.2,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,51,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,52,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,53,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,54,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,55,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,56,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,57,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,58,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,59,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,60,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,61,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,62,cycle,99.9,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,63,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,64,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,65,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,66,cycle,99.6,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,67,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,68,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,69,cycle,99.5,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,70,cycle,99.5,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,71,cycle,99.4,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,72,cycle,99.3,%,0.5,read,"open circles, right axis; ring fit, other series lie behind"
+Fig. 4,b,nano,coulombic efficiency,73,cycle,93.8,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,74,cycle,95.5,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,75,cycle,94.1,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,76,cycle,94.3,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,77,cycle,84.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,78,cycle,88.1,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,79,cycle,88.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,80,cycle,81.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,81,cycle,81.7,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,82,cycle,82.6,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,83,cycle,80.0,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,84,cycle,89.8,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,85,cycle,87.5,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,86,cycle,78.0,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,87,cycle,82.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,88,cycle,79.4,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,89,cycle,83.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,90,cycle,71.8,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,91,cycle,76.9,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,92,cycle,76.5,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,93,cycle,79.6,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,94,cycle,70.8,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,95,cycle,80.4,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,96,cycle,78.0,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,97,cycle,82.3,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,98,cycle,79.3,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,99,cycle,84.2,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,100,cycle,85.9,%,0.5,read,"open circles, right axis"
+Fig. 4,b,nano,coulombic efficiency,1,cycle,93.4,%,0.5,read,"open circles, right axis"
+Fig. 4,b,2-3um,coulombic efficiency,1,cycle,95.6,%,0.5,read,"open circles, right axis"
+Fig. 4,b,3-5um,coulombic efficiency,1,cycle,96.9,%,0.5,read,"open circles, right axis"
+Fig. 4,c,nano,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.152,s,264,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, greenest (50th cycle end) curve",0.253,s,730,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, 2nd curve by colour (violet-blue)",0.12,s,247,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, 3rd curve by colour (pink)",0.37,s,480,no unit on axis,15,read,peak at the largest tau (P5 in the text); apex hidden by the other curves
+Fig. 4,c,nano,"gamma(tau) height, 4th curve by colour (mauve)",0.33,s,490,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, 5th curve by colour (grey-green)",0.3,s,500,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, 6th curve by colour (green)",0.23,s,550,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,c,nano,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.0113,s,82,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,c,nano,"gamma(tau) height, greenest (50th cycle end) curve",0.0148,s,206,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,c,nano,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.00113,s,37,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,c,nano,"gamma(tau) height, greenest (50th cycle end) curve",0.00107,s,75,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,c,nano,"gamma(tau) height, greenest (50th cycle end) curve",6.7e-07,s,61,no unit on axis,15,read,peak near 1e-6 s (P1 in Table 1)
+Fig. 4,d,2-3um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.274,s,317,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,d,2-3um,"gamma(tau) height, greenest (50th cycle end) curve",0.31,s,499,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,d,2-3um,"gamma(tau) height, 2nd curve by colour (violet)",0.49,s,410,no unit on axis,15,read,"peak at the largest tau (P5 in the text); still rising where the axis ends (0.50 s), so a lower bound"
+Fig. 4,d,2-3um,"gamma(tau) height, 3rd curve by colour (pink)",0.24,s,350,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,d,2-3um,"gamma(tau) height, 4th curve by colour (mauve)",0.2,s,342,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,d,2-3um,"gamma(tau) height, 5th curve by colour (grey-green)",0.39,s,485,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,d,2-3um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.0146,s,94,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,d,2-3um,"gamma(tau) height, greenest (50th cycle end) curve",0.0186,s,137,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,d,2-3um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.0013,s,38,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,d,2-3um,"gamma(tau) height, greenest (50th cycle end) curve",0.0016,s,54,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,d,2-3um,"gamma(tau) height, greenest (50th cycle end) curve",6.4e-07,s,56,no unit on axis,15,read,peak near 1e-6 s (P1 in Table 1)
+Fig. 4,e,3-5um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.0712,s,939,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,e,3-5um,"gamma(tau) height, greenest (50th cycle end) curve",0.123,s,1542,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,e,3-5um,"gamma(tau) height, 2nd curve by colour (violet-pink)",0.12,s,1420,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,e,3-5um,"gamma(tau) height, 3rd curve by colour (pink)",0.11,s,1390,no unit on axis,15,read,peak at the largest tau (P5 in the text)
+Fig. 4,e,3-5um,"gamma(tau) height, 4th curve by colour (mauve)",0.12,s,1575,no unit on axis,15,read,peak at the largest tau (P5 in the text); highest of the five curves
+Fig. 4,e,3-5um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.00513,s,273,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,e,3-5um,"gamma(tau) height, greenest (50th cycle end) curve",0.00832,s,418,no unit on axis,15,read,second peak from the right (no label in the figure)
+Fig. 4,e,3-5um,"gamma(tau) height, bluest (1st cycle end of the colour bar) curve",0.000444,s,95,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,e,3-5um,"gamma(tau) height, greenest (50th cycle end) curve",0.00074,s,125,no unit on axis,15,read,shoulder near 1 ms (no label in the figure)
+Fig. 4,e,3-5um,"gamma(tau) height, greenest (50th cycle end) curve",6.7e-07,s,84,no unit on axis,15,read,peak near 1e-6 s (P1 in Table 1)
+Fig. 5,a,nano,log10 apparent D_Li,2.4,% SoC,-7.41,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,4.8,% SoC,-10.84,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,7.1,% SoC,-10.73,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,9.5,% SoC,-9.8,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,nano,log10 apparent D_Li,11.9,% SoC,-9.13,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,14.3,% SoC,-8.99,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,16.7,% SoC,-8.92,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,19.0,% SoC,-8.84,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,nano,log10 apparent D_Li,21.4,% SoC,-8.81,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,23.8,% SoC,-8.78,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,26.2,% SoC,-8.83,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,nano,log10 apparent D_Li,28.6,% SoC,-8.89,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,nano,log10 apparent D_Li,31.0,% SoC,-8.95,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,33.3,% SoC,-9.01,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,35.7,% SoC,-9.0,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,38.1,% SoC,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,40.5,% SoC,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,42.9,% SoC,-8.99,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,45.2,% SoC,-9.02,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,47.6,% SoC,-9.09,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,50.0,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,52.4,% SoC,-9.39,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,54.8,% SoC,-9.82,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,57.1,% SoC,-10.36,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,59.5,% SoC,-11.42,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,61.9,% SoC,-12.03,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,64.3,% SoC,-10.99,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,66.7,% SoC,-10.59,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,69.0,% SoC,-11.49,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,71.4,% SoC,-11.36,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,73.8,% SoC,-10.87,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,76.2,% SoC,-10.8,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,78.6,% SoC,-12.2,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,81.0,% SoC,-11.08,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,83.3,% SoC,-11.61,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,85.7,% SoC,-10.74,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,88.1,% SoC,-9.55,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,nano,log10 apparent D_Li,90.5,% SoC,-9.07,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,92.9,% SoC,-8.75,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,95.2,% SoC,-8.55,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,97.6,% SoC,-8.66,log10(cm2/s),0.03,read,
+Fig. 5,a,nano,log10 apparent D_Li,100.0,% SoC,-9.08,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,2-3um,log10 apparent D_Li,3.1,% SoC,-7.44,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,6.3,% SoC,-8.92,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,9.6,% SoC,-9.91,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,12.9,% SoC,-10.32,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,16.2,% SoC,-9.18,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,19.3,% SoC,-8.93,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,22.4,% SoC,-8.84,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,25.7,% SoC,-8.83,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,29.0,% SoC,-8.92,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,32.1,% SoC,-9.08,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,2-3um,log10 apparent D_Li,35.4,% SoC,-9.18,log10(cm2/s),0.1,read,partly hidden marker
+Fig. 5,a,2-3um,log10 apparent D_Li,38.6,% SoC,-9.2,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,41.9,% SoC,-9.27,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,45.1,% SoC,-9.37,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,48.3,% SoC,-9.45,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,51.5,% SoC,-9.73,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,54.8,% SoC,-10.69,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,58.1,% SoC,-10.04,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,61.2,% SoC,-9.41,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,64.4,% SoC,-9.23,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,67.6,% SoC,-9.32,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,70.9,% SoC,-9.48,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,74.2,% SoC,-9.65,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,77.3,% SoC,-9.8,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,80.5,% SoC,-9.65,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,83.8,% SoC,-9.49,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,87.1,% SoC,-9.53,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,90.2,% SoC,-10.73,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,93.5,% SoC,-9.38,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,96.6,% SoC,-8.89,log10(cm2/s),0.03,read,
+Fig. 5,a,2-3um,log10 apparent D_Li,99.9,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,3.8,% SoC,-7.36,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,7.8,% SoC,-10.32,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,11.9,% SoC,-9.97,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,15.8,% SoC,-9.33,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,19.9,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,23.9,% SoC,-9.1,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,27.8,% SoC,-9.09,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,31.9,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,35.8,% SoC,-9.17,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,39.9,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,43.9,% SoC,-9.12,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,47.9,% SoC,-9.24,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,51.9,% SoC,-9.53,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,55.8,% SoC,-10.45,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,59.9,% SoC,-10.48,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,63.8,% SoC,-9.6,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,67.9,% SoC,-9.44,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,71.9,% SoC,-9.61,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,75.9,% SoC,-9.91,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,79.9,% SoC,-9.48,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,83.9,% SoC,-9.79,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,87.9,% SoC,-9.68,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,92.0,% SoC,-12.44,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,95.9,% SoC,-9.16,log10(cm2/s),0.03,read,
+Fig. 5,a,3-5um,log10 apparent D_Li,99.9,% SoC,-8.82,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,3.1,% SoD,-7.88,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,6.2,% SoD,-8.92,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,9.4,% SoD,-9.85,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,12.5,% SoD,-9.49,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,15.6,% SoD,-9.94,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,18.8,% SoD,-11.88,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,21.9,% SoD,-10.0,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,25.0,% SoD,-9.6,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,28.1,% SoD,-9.48,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,31.2,% SoD,-9.58,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,34.4,% SoD,-9.74,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,37.5,% SoD,-9.94,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,40.6,% SoD,-10.14,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,43.8,% SoD,-10.24,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,46.9,% SoD,-10.11,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,50.0,% SoD,-10.01,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,53.1,% SoD,-10.36,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,56.2,% SoD,-11.23,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,59.4,% SoD,-9.82,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,62.5,% SoD,-9.45,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,65.6,% SoD,-9.17,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,68.8,% SoD,-9.08,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,71.9,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,75.0,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,78.1,% SoD,-9.07,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,81.2,% SoD,-9.2,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,84.4,% SoD,-9.35,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,87.5,% SoD,-9.53,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,90.6,% SoD,-9.75,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,93.8,% SoD,-10.12,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,96.9,% SoD,-10.3,log10(cm2/s),0.03,read,
+Fig. 5,b,nano,log10 apparent D_Li,100.0,% SoD,-10.51,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,4.2,% SoD,-7.8,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,8.7,% SoD,-8.93,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,13.0,% SoD,-10.5,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,17.3,% SoD,-9.76,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,21.7,% SoD,-9.16,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,25.9,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,30.5,% SoD,-9.06,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,34.7,% SoD,-9.19,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,39.1,% SoD,-9.29,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,42.7,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,47.8,% SoD,-8.82,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,52.1,% SoD,-8.83,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,56.4,% SoD,-9.06,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,60.8,% SoD,-9.62,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,65.2,% SoD,-11.31,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,69.6,% SoD,-10.08,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,73.8,% SoD,-9.54,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,78.3,% SoD,-9.44,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,82.5,% SoD,-9.54,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,86.9,% SoD,-10.03,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,91.2,% SoD,-11.35,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,95.5,% SoD,-11.07,log10(cm2/s),0.03,read,
+Fig. 5,b,2-3um,log10 apparent D_Li,100.0,% SoD,-11.3,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,5.4,% SoD,-7.93,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,11.0,% SoD,-9.62,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,16.6,% SoD,-9.45,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,22.0,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,27.7,% SoD,-8.83,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,33.2,% SoD,-9.02,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,38.9,% SoD,-9.08,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,44.3,% SoD,-8.98,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,49.8,% SoD,-9.0,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,55.5,% SoD,-9.22,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,60.9,% SoD,-10.07,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,66.5,% SoD,-10.03,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,72.2,% SoD,-9.44,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,77.6,% SoD,-9.36,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,83.3,% SoD,-9.39,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,88.7,% SoD,-9.93,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,94.2,% SoD,-11.61,log10(cm2/s),0.03,read,
+Fig. 5,b,3-5um,log10 apparent D_Li,99.8,% SoD,-11.13,log10(cm2/s),0.03,read,
+Fig. 1,i,3-5um,width of the largest NMC section,,,17.2,um,0.3,read,5 um bar = 112 px of the embedded raster; no tilt correction
+Fig. 1,b,nano,NMC section left out of the Fig. 2a map (width x height),12,um,10,um,1,read,"clear crack outline, right of the centre"
+Fig. 1,b,nano,NMC section left out of the Fig. 2a map (width x height),6,um,9,um,1,read,"upper left, next to the panel letter; outline less clear"
+Fig. 1,c,nano,width of the dark gap at NMC rims,,,0.27,um,0.1,read,median of 6 spots; full width at half depth
+Fig. 1,f,2-3um,width of the dark gap at NMC rims,,,0.28,um,0.1,read,median of 7 spots; full width at half depth
+Fig. 1,i,3-5um,width of the dark gap at NMC rims,,,0.18,um,0.1,read,median of 7 spots; full width at half depth
+Fig. 2,a,nano,area share of NMC ellipses,,,39.2,% of ROI,1.0,read,"dark, large shapes"
+Fig. 2,a,nano,area share of small dark spots,,,0.22,% of ROI,0.1,read,spots outside the ellipses; darker than 50 % of the local background; 2.1 % with a loose 93 % threshold
+Fig. 2,a,nano,area share of coloured region (treated as catholyte),,,60.6,% of ROI,1.0,read,
+Fig. 2,b,2-3um,area share of NMC ellipses,,,42.2,% of ROI,1.0,read,"dark, large shapes"
+Fig. 2,b,2-3um,area share of small dark spots,,,0.16,% of ROI,0.1,read,spots outside the ellipses; darker than 50 % of the local background; 3.2 % with a loose 93 % threshold
+Fig. 2,b,2-3um,area share of coloured region (treated as catholyte),,,57.6,% of ROI,1.0,read,
+Fig. 2,c,3-5um,area share of NMC ellipses,,,46.5,% of ROI,1.0,read,"dark, large shapes"
+Fig. 2,c,3-5um,area share of small dark spots,,,0.17,% of ROI,0.1,read,spots outside the ellipses; darker than 50 % of the local background; 2.0 % with a loose 93 % threshold
+Fig. 2,c,3-5um,area share of coloured region (treated as catholyte),,,53.3,% of ROI,1.0,read,
+Fig. 2,a,nano,ROI size (width x height),48.0,um,88.7,um,1.0,read,scale from Fig. 1 a/d/g after overlay; no tilt correction
+Fig. 2,b,2-3um,ROI size (width x height),47.2,um,69.0,um,1.0,read,scale from Fig. 1 a/d/g after overlay; no tilt correction
+Fig. 2,c,3-5um,ROI size (width x height),39.3,um,64.1,um,1.0,read,scale from Fig. 1 a/d/g after overlay; no tilt correction
+p.4,,nano,tau of Eq. (1),,,4.1,-,,printed,
+p.4,,2-3um,tau of Eq. (1),,,2.46,-,,printed,
+p.4,,3-5um,tau of Eq. (1),,,4.38,-,,printed,
+Fig. S1,e,2-3um,D10,,,1.43,um,,printed,y axis q (%)
+Fig. S1,e,2-3um,D50,,,2.94,um,,printed,y axis q (%)
+Fig. S1,e,2-3um,D90,,,5.5,um,,printed,y axis q (%)
+Fig. S1,f,3-5um,D10,,,1.87,um,,printed,y axis q (%)
+Fig. S1,f,3-5um,D50,,,4.31,um,,printed,y axis q (%)
+Fig. S1,f,3-5um,D90,,,7.7,um,,printed,y axis q (%)
+Fig. S1,d,nano,D10,,,<0.25,um,,printed,y axis Frequency
+Fig. S1,d,nano,D50,,,0.35-0.45,um,,printed,y axis Frequency
+Fig. S1,d,nano,D90,,,<0.9,um,,printed,y axis Frequency
+Fig. S1,d,nano,Frequency (bar height),0.2,um,22,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.3,um,85,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.4,um,65,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.5,um,51,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.6,um,32,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.7,um,22,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.8,um,14,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),0.9,um,22,-,1,read,
+Fig. S1,d,nano,Frequency (bar height),1.0,um,4,-,1,read,
