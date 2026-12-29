@@ -6,6 +6,8 @@
   python3 tools/zn/zn_pack.py check db/properties/zn_step2_interim_2026_12_29.json docs/collab/zn_day03_2026_12_29.html
   python3 tools/zn/zn_pack.py step4 db/properties/zn_step4_reading_<날짜>.json db/structures/zn_step4_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step4_pack_<날짜>.json
       → 물을 하나씩 떼는 단계의 기록. 그다음은 위의 page · check 와 같다
+  python3 tools/zn/zn_pack.py step2 db/properties/zn_step2_chain_reading_<날짜>.json db/structures/zn_step2_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step2_pack_<날짜>.json [--again <zn_again.py read 의 JSON>]
+      → 사슬 길이의 기록
   python3 tools/zn/zn_pack.py --selftest
 
 기록에는 '자료' (이름 · 구조 파일 · 전하 · 설명 · 방법 · 상태) · '방법_확인' · '물_모형' · '두_묶음의_어긋남_eV' 가 있다. 거리와 수소 결합은
@@ -21,6 +23,7 @@
 import argparse
 import base64
 import csv
+import hashlib
 import io
 import json
 import math
@@ -165,6 +168,8 @@ def words(s):
 def tables(rec, got):
     if rec.get("schema") == "zn_pack/step4":
         return tables4(rec, got)
+    if rec.get("schema") == "zn_pack/step2":
+        return tables2(rec, got)
     g = rec["두_묶음의_어긋남_eV"]
     sh = [(r, around(at)) for r, at in got]
     two = [(SETS[k], *words(s), f"{v:.4f}", 0.05, "yes" if v <= 0.05 else "no, being searched again") for k in SETS for s, v in g[k].items()]
@@ -250,9 +255,89 @@ def readme4(rec, got):
 """
 
 
+# ── 2 단계 (사슬 길이) 의 묶음 ─────────────────────────────────────────────────
+CHAIN2 = {1: "paa1", 2: "paa2r", 3: "paa3rr"}
+FORM2 = {"h": ("–COOH", "COOH"), "m": ("–COO⁻", "COO-")}
+KIND2 = [("", 0, "{F}", "PAA fragment, {u}, {f}"), ("zn_", 2, "Zn_5H2O_{F}", "Zn2+ with five water molecules and a PAA fragment, {u}, bound through {f}"), ("i3_", -1, "I3-_{F}", "I3- next to a PAA fragment, {u}, {f}")]
+QUANTITY2 = {"교환 ΔG –COOH": "exchange free energy, -COOH", "교환 ΔG –COO⁻": "exchange free energy, -COO-", "그 둘의 차 (–COO⁻ − –COOH)": "exchange free energy, -COO- minus -COOH",
+             "I₃⁻ 결합 –COOH": "I3- binding energy, -COOH", "I₃⁻ 결합 –COO⁻": "I3- binding energy, -COO-"}
+U_WORD = {1: "one unit", 2: "two units", 3: "three units"}
+
+
+def step2(reading, kept, date, again=None, root=REPO):
+    """사슬 길이의 기록 — 판독의 표 · 변화와, 종마다 답이 된 구조. I₃⁻ 가 떨어진 종은 구조가 없다."""
+    d = json.load(open(os.path.join(root, reading), encoding="utf-8"))
+    if d["말"].startswith("아직"):
+        raise Refuse("판독이 아직이다: " + d["말"])
+    ix = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"]
+    redo = sorted(n for n in d["두_배로_늘린_종"] if n.startswith("i3_"))
+    say = json.load(open(os.path.join(root, again), encoding="utf-8"))["점수의_확인"] if again else {}
+    if redo != sorted(say):
+        raise Refuse("I₃⁻ 종을 다시 찾은 판독 (--again) 이 사슬 판독과 짝이 안 맞는다")
+    rows = []
+    for pre, q0, nm, words2 in KIND2:
+        for u, c in CHAIN2.items():
+            for s, (_, F) in FORM2.items():
+                sp = f"{pre}{c}_{s}"
+                if "없음" in ix[sp]:
+                    continue
+                want = (q0 - (s == "m"), "smd18" if pre == "i3_" else "smd", hashlib.sha256(open(os.path.join(root, kept, sp + ".xyz"), "rb").read()).hexdigest())
+                if want != (ix[sp]["전하"], ix[sp]["용매"], ix[sp]["파일_sha256"]):
+                    raise Refuse(f"{sp}: 전하 · 용매 · 구조 파일이 INDEX.json 과 다르다")
+                rows.append({"이름": f"{len(rows) + 1:02d}_" + nm.format(F=f"PAA{u}_{F}"), "종": sp, "구조": os.path.join(kept, sp + ".xyz"), "전하": want[0], "설명": words2.format(u=U_WORD[u], f="-" + F),
+                             "방법": f"r2SCAN-3c, {'SMD18' if pre == 'i3_' else 'SMD'} water, ORCA 6.1.1", "상태": "final"})
+    return {"schema": "zn_pack/step2", "date": date, "title": "PAA 를 얼마나 길게 잡아야 하나 — 페이지와 함께 보내는 자료", "판독": reading, "자료": rows, "표_eV": d["표_eV"], "변화_2→3_eV": d["변화_2→3_eV"],
+            "더_낮은_꼴이_남아_있을_수_있는_종": sorted(n for n, x in say.items() if not x["말"].startswith("점수가 제 일을 했다"))}
+
+
+def tables2(rec, got):
+    ev = lambda v: None if v is None else f"{v:.3f}"
+    low = set(rec["더_낮은_꼴이_남아_있을_수_있는_종"])
+    val = [(U_WORD[u], "-" + F, ev(r["교환_ΔE"]), ev(r["교환_ΔG"]), ev(r["I3_결합_E"]) if r["I3_결합_E"] is not None else "not bound", *[ev(r["폭"][k]) for k in ("토막", "Zn", "I3")], "a lower shape may exist" if f"i3_{CHAIN2[u]}_{s}" in low else "")
+           for u in CHAIN2 for s, (ko, F) in FORM2.items() for r in [rec["표_eV"][f"사슬 {u} {ko}"]]]
+    if set(rec["변화_2→3_eV"]) != set(QUANTITY2):
+        raise Refuse("변화의 줄이 다르다")
+    chg = [(QUANTITY2[k], {"둘 다 안 붙음": "not bound at either length", "하나만 붙음": "bound at one length only"}[v] if isinstance(v, str) else ev(v), "0.05", "no" if v == "하나만 붙음" or not isinstance(v, str) and abs(v) > 0.05 else "yes") for k, v in rec["변화_2→3_eV"].items()]
+    sh = [(r, around(at)) for r, at in got]
+    return {
+        "0_structures_list.csv": table(["file", "description", "net_charge", "atoms", "formula", "method", "state"], [(r["이름"], r["설명"], r["전하"], len(at), formula(at), r["방법"], r["상태"]) for r, at in got]),
+        "1_values_by_length.csv": table(["PAA_length", "PAA_form", "exchange_dE_eV", "exchange_dG_eV", "I3_binding_dE_eV", "difference_between_two_searches_PAA_eV", "difference_between_two_searches_Zn_eV", "difference_between_two_searches_I3_eV", "note_on_I3_binding"], val),
+        "2_change_from_two_to_three_units.csv": table(["quantity", "change_eV", "threshold_eV", "within_threshold"], chg),
+        "3_Zn_O_distances.csv": table(["file", "Zn_O_PAA_Angstrom"] + [f"Zn_O_water{i}_Angstrom" for i in range(1, 7)], [(r["이름"], next((f"{d:.3f}" for d, w in s if not w), None), *([f"{d:.3f}" for d, w in s if w] + [None] * 6)[:6]) for r, s in sh if s]),
+        "4_hydrogen_bonds.csv": table(["file", "donor", "acceptor", "H_O_distance_Angstrom"], [(r["이름"], a, b, f"{d:.2f}") for r, at in got for a, b, d in bonds(at)])}
+
+
+def readme2(rec, got):
+    return f"""Zn 분리막 바인더 계산 — PAA 의 길이를 정한 계산, 자료 묶음 ({rec['date']})
+
+함께 보낸 페이지에 나온 표와 그림의 숫자, 그리고 계산이 끝난 분자 구조가 들어 있다.
+앞서 보낸 3일차 묶음의 PAA 구조는 이것으로 바꿔 쓴다.
+
+[tables] 표 — CSV 파일. 엑셀이나 Origin 에서 바로 열린다. 글은 영어다.
+  0_structures_list.csv                  구조 파일마다 무엇인지, 전하, 원자 수, 화학식, 계산 방법
+  1_values_by_length.csv                 길이마다의 값. exchange 는 물 하나와 자리를 바꾸는 에너지, I3_binding 은 I3- 가 붙는 에너지
+  2_change_from_two_to_three_units.csv   둘에서 셋으로 늘릴 때의 변화와, 미리 정한 문턱
+  3_Zn_O_distances.csv                   Zn 과 산소 사이의 거리. PAA 는 바인더의 산소, water 는 물의 산소
+  4_hydrogen_bonds.csv                   PAA 가 만든 수소 결합
+
+[structures] 구조 {len(got)} 개 — 같은 구조를 두 가지 꼴로 넣었다.
+  .cif   VESTA 에서 바로 열린다. 결정이 아니라 분자 하나다.
+         상자는 파일을 열려고 붙인 것이라 격자 상수와 부피에는 뜻이 없다.
+  .xyz   좌표만 든 파일 (단위 Å). VESTA, Avogadro, Mercury 에서 열린다.
+  이름의 PAA 뒤 숫자는 반복 단위의 수다. COOH 는 수소가 붙은 꼴, COO- 는 수소 하나가 떨어진 꼴이다.
+
+[쓰기 전에]
+  · 값은 길이를 정하는 데에만 쓴다. PVDF 와 견준 값은 아직 없다.
+  · 음수일수록 붙는 쪽이 유리하다. COO- 는 우리 방법에서 실험보다 0.38 eV 세게 붙는 것으로 나온다.
+  · 분자 여러 모양 가운데 찾은 가장 안정한 것 하나씩이다. 물속에서 이완한 구조다.
+"""
+
+
 def readme(rec, got):
     if rec.get("schema") == "zn_pack/step4":
         return readme4(rec, got)
+    if rec.get("schema") == "zn_pack/step2":
+        return readme2(rec, got)
     d = rec["date"]
     return f"""Zn 분리막 바인더 계산 — 자료 묶음 ({d})
 
@@ -288,7 +373,11 @@ def files(rec, root=REPO):
         bad = [(r["이름"], len(s)) for r, s in ((r, around(at)) for r, at in got) for n in [next(x for x in NAMES4 if x[0] == r["종"])] if r["종"] != "h2o" and (sum(w for _, w in s) != n[2] or bool(len(s) - sum(w for _, w in s)) != bool(n[4]))]
         if bad or len(got) != len(NAMES4):
             raise Refuse(f"이름과 붙은 물의 수가 다른 구조 {bad} · 구조 {len(got)} 개")
-    if "14_Zn_5H2O_PAA3_COO-" in t and "14_Zn_5H2O_PAA3_COO-" not in {r["이름"] for r, _ in got}:
+    if rec.get("schema") == "zn_pack/step2":
+        bad = [r["이름"] for r, at in got if (r["종"].startswith("zn_") and [w for _, w in around(at)].count(True) != 5) or (r["종"].startswith("i3_") and sum(e == "I" for e, _ in at) != 3)]
+        if bad:
+            raise Refuse(f"이름과 다른 구조 {bad}")
+    elif "14_Zn_5H2O_PAA3_COO-" in t and "14_Zn_5H2O_PAA3_COO-" not in {r["이름"] for r, _ in got}:
         raise Refuse("읽는 법에 적은 구조가 묶음에 없다")
     out = {"README.txt": b"\xef\xbb\xbf" + t.replace("\n", "\r\n").encode("utf-8")}
     for k, v in tables(rec, got).items():
@@ -304,7 +393,7 @@ def files(rec, root=REPO):
 
 
 def name_of(rec):
-    return ("zn_water_steps_data_" if rec.get("schema") == "zn_pack/step4" else "zn_binder_data_") + rec["date"].replace("-", "_")
+    return {"zn_pack/step4": "zn_water_steps_data_", "zn_pack/step2": "zn_paa_length_data_"}.get(rec.get("schema"), "zn_binder_data_") + rec["date"].replace("-", "_")
 
 
 def pack(rec, root=REPO):
@@ -459,6 +548,42 @@ def selftest():
     chk(refuses(lambda: files(r4, d), "붙은 물의 수가 다른"), "4 단계: 이름과 다른 구조")
     json.dump({"표": {**T4, "첫_단계의_말": "아직 — 값이 다 안 모였다"}, "봉인": "0" * 64}, open(os.path.join(d, "r2.json"), "w", encoding="utf-8"), ensure_ascii=False)
     chk(refuses(lambda: step4("r2.json", "kept", "2026-01-02", d), "아직이다"), "4 단계: 덜 끝난 판독")
+    # 2 단계 — 실제 이완한 구조 (3일차 것) 를 답처럼 놓고, 없는 종은 같은 꼴로 채운다
+    k2, src2 = os.path.join(d, "kept2"), os.path.join(REPO, "db", "structures", "zn_step2_interim_2026_12_29")
+    os.makedirs(k2)
+    sp2 = [f"{p}{c}_{s}" for p, *_ in KIND2 for c in CHAIN2.values() for s in FORM2]
+    for sp in sp2:
+        g = os.path.join(src2, sp + ".xyz")
+        if not os.path.exists(g):
+            g = os.path.join(src2, re.sub(r"paa\d(?:rr|r)?", "paa1", sp) + ".xyz")
+        open(os.path.join(k2, sp + ".xyz"), "w").write(open(g, encoding="utf-8").read())
+    I2 = {sp: {"없음": "x"} if sp == "i3_paa3rr_m" else {"전하": {"zn": 2, "i3": -1}.get(sp[:2], 0) - sp.endswith("_m"), "용매": "smd18" if sp[:2] == "i3" else "smd", "파일_sha256": hashlib.sha256(open(os.path.join(k2, sp + ".xyz"), "rb").read()).hexdigest()} for sp in sp2}
+    seal2 = lambda **k: json.dump({"종": {**I2, **k}}, open(os.path.join(k2, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    seal2()
+    tab2 = {f"사슬 {u} {ko}": {"교환_ΔE": -0.1 * u, "교환_ΔG": 0.1 * u, "교환_ΔG_5+1": 0.0, "I3_결합_E": None if (u, s) == (3, "m") else -0.2, "폭": {"토막": 0.0, "Zn": 0.03, "I3": 0.01}} for u in CHAIN2 for s, (ko, _) in FORM2.items()}
+    D2 = {"말": "사슬 4 를 더한다 — x", "변화_2→3_eV": dict(zip(QUANTITY2, (0.1, 0.1, 0.0, -0.05, "하나만 붙음"))), "표_eV": tab2, "두_배로_늘린_종": {n_: {} for n_ in ("zn_paa3rr_m", "i3_paa2r_h", "i3_paa3rr_m")}}
+    json.dump(D2, open(os.path.join(d, "c.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"점수의_확인": {"i3_paa2r_h": {"등수": {"A": 1, "B": 20}, "말": "더 낮은 꼴이 남아 있을 수 있다"}, "i3_paa3rr_m": {"등수": {"A": 1, "B": 2}, "말": "점수가 제 일을 했다"}}}, open(os.path.join(d, "g.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    r2 = step2("c.json", "kept2", "2026-01-03", "g.json", d)
+    F2 = files(r2, d)
+    T = {q: list(csv.reader(io.StringIO(v.decode()))) for q, v in F2.items() if q.endswith(".csv")}
+    chk(len(F2) == 1 + 5 + 34 and [x["이름"] for x in r2["자료"]][::6] == ["01_PAA1_COOH", "07_Zn_5H2O_PAA1_COOH", "13_I3-_PAA1_COOH"] and [x["전하"] for x in r2["자료"]] == [0, -1] * 3 + [2, 1] * 3 + [-1, -2] * 2 + [-1], f"2 단계: 파일 {len(F2)} · 이름과 전하")
+    v2 = T["tables/1_values_by_length.csv"]
+    chk(v2[1][:5] == ["one unit", "-COOH", "-0.100", "0.100", "-0.200"] and v2[6][4] == "not bound" and [x[-1] for x in v2[1:]] == ["", "", "a lower shape may exist", "", "", ""], f"2 단계: 길이마다의 값 {v2[3]}")
+    c2 = T["tables/2_change_from_two_to_three_units.csv"]
+    chk([x[-1] for x in c2[1:]] == ["no", "no", "yes", "yes", "no"] and c2[5][1] == "bound at one length only", f"2 단계: 문턱 안인가 {c2}")
+    chk(len(T["tables/3_Zn_O_distances.csv"]) == 7 and name_of(r2) == "zn_paa_length_data_2026_01_03" and all(w in F2["README.txt"].decode("utf-8-sig") for w in ("구조 17 개", "2_change_from_two_to_three_units.csv")) and not any(re.search(rb"-\d{3,}\.\d{5,}", v) for v in F2.values()), "2 단계: 거리 · 이름 · 읽는 법 · 전체 에너지가 없다")
+    chk(refuses(lambda: step2("c.json", "kept2", "2026-01-03", None, d), "짝이 안 맞는다"), "2 단계: 다시 찾은 판독을 안 줌")
+    for k, v in (("전하", 5), ("용매", "smd18"), ("파일_sha256", "0")):
+        seal2(paa2r_h={**I2["paa2r_h"], k: v})
+        chk(refuses(lambda: step2("c.json", "kept2", "2026-01-03", "g.json", d), "INDEX.json 과 다르다"), f"2 단계: {k} 이 구조의 기록과 다름")
+    seal2()
+    json.dump({**D2, "말": "아직 — 안 끝난 종 1 개"}, open(os.path.join(d, "c2.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    chk(refuses(lambda: step2("c2.json", "kept2", "2026-01-03", "g.json", d), "아직이다"), "2 단계: 덜 끝난 판독")
+    chk(refuses(lambda: tables2({**r2, "변화_2→3_eV": {**r2["변화_2→3_eV"], "x": 0.0}}, []), "줄이 다르다"), "2 단계: 모르는 변화의 줄")
+    chk(refuses(lambda: files({**r2, "자료": [dict(x, 구조="kept2/paa1_h.xyz", 전하=0) if x["종"] == "i3_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조 ['13_"), "2 단계: I 가 없는 구조를 I₃⁻ 라고 적음")
+    open(os.path.join(k2, "zn_paa1_h.xyz"), "w").write(open(os.path.join(REPO, "db/inputs/zn_step4_2026_12_28/starts/coo_w4__A1.xyz")).read())
+    chk(refuses(lambda: files({**r2, "자료": [dict(x, 전하=1) if x["종"] == "zn_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조"), "2 단계: 물이 넷인 구조를 다섯이라고 적음")
     print(f"{n - len(bad)} 통과 · {len(bad)} 실패" + "".join(f"\n  ✗ {m}" for m in bad))
     return 1 if bad else 0
 
@@ -475,15 +600,19 @@ def main():
             p.add_argument("--out", required=True)
         else:
             p.add_argument("page")
-    p = sub.add_parser("step4")
-    p.add_argument("reading")
-    p.add_argument("kept")
-    p.add_argument("--date", required=True)
-    p.add_argument("--json", required=True)
+    for c in ("step4", "step2"):
+        p = sub.add_parser(c)
+        p.add_argument("reading")
+        p.add_argument("kept")
+        p.add_argument("--date", required=True)
+        p.add_argument("--json", required=True)
+        if c == "step2":
+            p.add_argument("--again")
     a = ap.parse_args()
     try:
-        if a.cmd == "step4":
-            rec = step4(os.path.relpath(a.reading, REPO), os.path.relpath(a.kept, REPO), a.date)
+        if a.cmd in ("step4", "step2"):
+            at_ = [os.path.relpath(x, REPO) for x in (a.reading, a.kept)]
+            rec = step4(*at_, a.date) if a.cmd == "step4" else step2(*at_, a.date, a.again and os.path.relpath(a.again, REPO))
             files(rec)
             open(a.json, "w", encoding="utf-8").write(json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
             print(f"기록을 적었다: {a.json} · 구조 {len(rec['자료'])} 개")

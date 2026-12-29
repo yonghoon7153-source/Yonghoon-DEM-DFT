@@ -569,11 +569,24 @@ def fig_chain(starts=STARTS, where=CHAINS):
     st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5)
     lo, hi = st * math.floor(min(v) / st - 0.3), st * math.ceil(max(v) / st + 0.3)
     num = lambda x: f"{x:+.3f}".replace("-", "−") if abs(x) >= 5e-4 else "0.000"
+
+    def sides(lo, hi):
+        """점마다 숫자를 둘 쪽 — 앞 값의 고리와 축 끝을 피한다. 자리가 없는 줄이 있으면 None."""
+        at, out = lambda v: 128 + (v - lo) * 262 / (hi - lo), []
+        for p, q in zip(a, b):
+            if q is None:
+                out.append("right"); continue
+            u = at(q); r = u + 999 if p is None else at(p)
+            free = {"left": u - 55 >= 128 and not u - 64 < r < u - 2, "right": u + 55 <= 396 and not u + 2 < r < u + 64}
+            got = [s for s in (("right", "left") if p is None or q >= p else ("left", "right")) if free[s]]
+            if not got:
+                return None
+            out.append(got[0])
+        return out
+    lo, hi, where_ = next((lo - i * st, hi + j * st, s) for n in range(9) for i in range(n + 1) for j in [n - i] for s in [sides(lo - i * st, hi + j * st)] if s)
     rows = []
     for k, (name, sub) in enumerate([("Water exchange", A), ("Water exchange", B), ("Gap of the two", f"{B} minus {A}"), ("I₃⁻ binding", A), ("I₃⁻ binding", B)]):
-        side = "right" if a[k] is None or b[k] is None or b[k] >= a[k] else "left"
-        if b[k] is not None and (b[k] - lo) / (hi - lo) > 0.78 - 0.56 * (side == "left") and side == "right" or b[k] is not None and side == "left" and (b[k] - lo) / (hi - lo) < 0.22:
-            side = "left" if side == "right" else "right"
+        side = where_[k]
         rows.append((name, sub + ("" if b[k] is not None else ", not bound" if "둘 다" in said[k] else ", one length only"),
                      ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
@@ -870,6 +883,19 @@ def selftest():
         ok(all(inside(t) for t in (c, e2, w1)) and ">0.15</text>" in c, "점 그림 셋: 축의 숫자가 그림 밖으로 안 나간다")
         z = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', c).groups()]
         ok(abs(value(c, z[0], -0.2, 0.15) + 0.05) < 1e-3 and abs(value(c, z[0] + z[1], -0.2, 0.15) - 0.05) < 1e-3, "사슬 그림: 문턱 ±0.05 가 제자리다")
+        import random
+        rg, hit = random.Random(7), 0                           # 아무 값이나 넣어도 숫자가 앞 값의 고리 · 축 끝 · 왼쪽 이름을 덮지 않는다
+        for _ in range(150):
+            w = rg.choice((0.01, 0.03, 0.06, 0.12, 0.4)); ex2, i32 = {n: (rg.gauss(0, w), rg.gauss(0, w)) for n in ex}, {n: (rg.gauss(0, w), rg.gauss(0, w)) for n in ex}
+            m2 = [ex2[3][0] - ex2[2][0], ex2[3][1] - ex2[2][1]]; m2 += [m2[1] - m2[0], i32[3][0] - i32[2][0], i32[3][1] - i32[2][1]]
+            json.dump({"표_eV": {f"사슬 {n} {s}": {"교환_ΔG": ex2[n][k], "I3_결합_E": i32[n][k]} for n in ex2 for k, s in enumerate(("–COOH", "–COO⁻"))}, "변화_2→3_eV": dict(zip("가나다라마", m2))},
+                      open(os.path.join(tmp, "zn_step2_chain_reading_2026_01_01.json"), "w", encoding="utf-8"))
+            q = fig_chain(where=tmp); P = lambda look: {float(b): float(a) for a, b in re.findall(rf'<circle cx="([\d.]+)" cy="([\d.]+)" {look}', q) if float(b) > 20}
+            ring, dot = P('r="8" fill="none"'), P(f'r="6" fill="{ACC}"')
+            for x_, y_, an, s_ in re.findall(r'<text x="([\d.]+)" y="([\d.]+)" text-anchor="(start|end)" font-size="12.5"[^>]*>([−+]?\d\.\d{3})</text>', q):
+                y_, x_ = float(y_) - 4.5, float(x_); u_, v_ = (x_, x_ + 44) if an == "start" else (x_ - 44, x_)
+                hit += u_ >= 128 and v_ <= 396 and not (u_ < ring[y_] + 9 and v_ > ring[y_] - 9) and abs(abs(x_ - dot[y_]) - 11) < 0.11
+        ok(hit == 750, f"사슬 그림: 숫자가 앞 값의 고리나 축 끝을 덮지 않는다 ({hit}/750)")
         put_chain({**i3, 2: (-0.14, None)}, last="둘 다 안 붙음")
         ok("not bound" in fig_chain(where=tmp), "사슬 그림: 둘 다 안 붙은 것도 글로 적는다")
         put_chain(d=0.01)

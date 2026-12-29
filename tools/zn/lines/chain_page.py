@@ -1,10 +1,61 @@
 #!/usr/bin/env python3
 """chain_page.py <사슬 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> --day N --kept <폴더> … — 사슬 길이의 판독을 N 일차 페이지로 짓는다 (그림 표식만 두고, 그림은 zn_draw.py fill 이 채운다).
-판정이 '사슬 3 으로 굳힌다' 와 '사슬 4 를 더한다' 두 갈래의 글을 다 갖고 있다. '아직' 이면 짓지 않는다. 숫자는 전부 판독 JSON 에서 온다."""
+판정이 '사슬 3 으로 굳힌다' 와 '사슬 4 를 더한다' 두 갈래의 글을 다 갖고 있다. '아직' 이면 짓지 않는다. 숫자는 전부 판독 JSON 에서 온다.
+--again <zn_again.py read 의 JSON> : I₃⁻ 네 종을 다시 찾았으면 꼭 준다 — 점수가 제 일을 못 한 종은 값 옆에 표시한다 (개정 7 의 규칙 6). --selftest 는 만든 판독으로 갈래를 다 본다."""
 import argparse, html, json, os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../docs/collab/zn_day02_2026_12_24.html")
 
-ap = argparse.ArgumentParser(); ap.add_argument("reading"); ap.add_argument("out"); ap.add_argument("date"); ap.add_argument("--where", default=""); ap.add_argument("--kept", required=True); ap.add_argument("--day", type=int, required=True)
+
+
+def selftest():
+    import copy, shutil, subprocess, tempfile
+    n = [0, 0]
+
+    def ok(c, m):
+        n[0 if c else 1] += 1; print(("  ✓ " if c else "  ⛔ ") + m)
+    tmp = tempfile.mkdtemp(prefix="chain_page_"); W = os.path.join(tmp, "w.json"); json.dump({**{k: "—" for k in ("S3", "T3", "S4", "S5", "T5", "S6", "T6")}, "T4": "끝"}, open(W, "w"))
+    KEEP, IN = os.path.join(tmp, "kept"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../db/structures/zn_step2_interim_2026_12_29"); os.makedirs(KEEP)
+    for nm in ("zn_paa1_m", "zn_paa2r_m", "zn_paa3rr_m"):
+        shutil.copy(os.path.join(IN, nm + ".xyz"), os.path.join(KEEP, nm + ".xyz"))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import zn_chain as Q
+    IODIDE = ("i3_paa2r_m", "i3_paa2r_h", "i3_paa3rr_m", "i3_paa3rr_h")
+
+    def page(ex3=(0.04, -0.43), i33=(-0.16, 0.05), i32=(-0.14, 0.03), wide=None, wd=None, again=None, args=()):
+        ex, i3 = {1: (0.10, -0.50), 2: (0.06, -0.44), 3: ex3}, {1: (-0.13, 0.04), 2: i32, 3: i33}
+        tab = {(k, s): {"교환_ΔE": 0.0, "교환_ΔG": ex[k][j], "교환_ΔG_5+1": 0.0, "I3_결합_E": i3[k][j], "폭": {"토막": 0.0, "Zn": 0.02, "I3": 0.01}} for k in ex for j, s in enumerate("hm")}
+        for (k, s, w), x in (wd or {}).items():
+            tab[k, s]["폭"][w] = x
+        say, d = Q.verdict(tab, []); doc = {"말": say, "변화_2→3_eV": d, "표_eV": {f"사슬 {k} {Q.STATE[s]}": x for (k, s), x in tab.items()}, "두_배로_늘린_종": copy.deepcopy(wide or {}), "두_배로_늘려야_하는_종": []}
+        f, o, g = (os.path.join(tmp, x) for x in ("r.json", "p.html", "a.json")); json.dump(doc, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+        if again is not None:
+            json.dump({"schema": "zn_funnel_read/v1", "점수의_확인": again}, open(g, "w", encoding="utf-8"), ensure_ascii=False)
+        if os.path.exists(o):
+            os.remove(o)
+        p = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), f, o, "2026-01-01", "--day", "5", "--kept", KEEP, "--where", W, *(("--again", g) if again is not None else ()), *args], capture_output=True, text=True)
+        raw = open(o, encoding="utf-8").read() if os.path.exists(o) else ""
+        return p.returncode, re.sub(r"\s+", " ", re.sub("<[^>]+>", "", raw[raw.index("<body"):] if raw else "")), p.stdout + p.stderr, raw
+    good = {k: {"등수": {"A": 1, "B": 2}, "말": "점수가 제 일을 했다"} for k in IODIDE}; W5 = {k: {"폭_eV": 0.02, "세트": "a + b"} for k in IODIDE}
+    rc, t, e, raw = page()
+    ok(rc == 0 and "다섯 값이 모두 정해 둔 문턱 0.05 eV 안에서 움직였다" in t and "반복 단위 셋으로 정했다" in t and "한 번 더 찾았다" not in t and "†" not in t and "*" not in t, "사슬 3 으로 굳는 글 · 다시 찾은 종이 없으면 그 말도 없다")
+    ok("많아야 0.02 eV 어긋났다" in t and "표 다섯 장" in t and raw.count("<!-- zn_draw:") == 2 and raw.count("<!-- zn_pack -->") == 1 and "@@" not in raw and "a.get {" in raw and raw.count('class="state ready">끝<') == 4 and raw.count('class="state wait">—<') == 2, "자리: 그림 둘 · 자료 묶음 하나 · 끝난 단계는 초록")
+    rc, t, e, _ = page(ex3=(0.0, -0.52)); ok(rc == 0 and "문턱을 넘은 것은 2 개다" in t and "반복 단위 넷인 PAA 를 계산한다" in t, "사슬 4 를 더하는 글")
+    rc, t, e, _ = page(wide={"zn_paa3rr_m": {"폭_eV": 0.03, "세트": "a + b"}}); ok(rc == 0 and "처음에 0.07 eV 어긋나서 시작 모양을 두 배로" in t and "차례를 잘못" not in t, "두 배로 늘린 Zn 종")
+    rc, t, e, _ = page(wide=W5); ok(rc != 0 and "--again" in e, "⛔음성: I₃⁻ 네 종을 다시 찾았는데 그 판독을 안 주면 짓지 않는다")
+    rc, t, e, _ = page(again=good); ok(rc != 0 and "다시 찾은 종이 없" in e, "⛔음성: 다시 찾은 종이 없는데 판독을 주면 짓지 않는다")
+    rc, t, e, _ = page(wide=W5, again={**good, "i3_paa3rr_m": {"등수": None, "말": "아직"}}); ok(rc != 0 and "덜 끝났다" in e, "⛔음성: 다시 찾은 세트가 덜 끝남")
+    rc, t, e, _ = page(wide={k: W5[k] for k in IODIDE[:3]}, again=good); ok(rc != 0 and "넷이 아니다" in e, "⛔음성: 네 종이 다 모이지 않음")
+    rc, t, e, raw = page(wide={**W5, "zn_paa3rr_m": {"폭_eV": 0.03, "세트": "a + b"}}, again=good); ok(rc == 0 and "처음에 0.07 eV 어긋나서" in t and "I₃⁻ 를 붙인 둘과 셋 길이의 토막은" in t and "차례를 잘못 매겼기" in t and "더 안정한 모양이 남아 있을 수 있다" not in t, "Zn 종과 I₃⁻ 네 종이 함께")
+    rc, t, e, raw = page(wide=W5, again={**good, "i3_paa3rr_m": {"등수": {"A": 1, "B": 14}, "말": "더 낮은 꼴이 남아 있을 수 있다"}}); ok(rc == 0 and "+0.05*" in t and t.count("*") == 2 and "* 더 안정한 모양이 남아 있을 수 있다" in t, "점수가 제 일을 못 한 종은 값 옆에 별표")
+    rc, t, e, raw = page(wd={(3, "m", "Zn"): 0.061}, wide={"zn_paa3rr_m": {"폭_eV": 0.061, "세트": "x"}}); ok(rc == 0 and "−0.43†" in t and t.count("†") == 2 and t.count("그만큼의 폭이 붙는다") == 1 and "† 두 묶음의 답이 0.06 eV 어긋난다" in t and "많아야 0.06 eV 어긋났다" in t, "폭이 문턱을 넘은 값 옆에 칼표")
+    rc, t, e, _ = page(wd={(2, "h", "토막"): 0.07}); ok(rc == 0 and "+0.06†" in t and "−0.14†" in t and t.count("†") == 3, "맨 토막의 폭은 두 값에 다 걸린다")
+    rc, t, e, _ = page(i33=(-0.16, None)); ok(rc == 0 and "붙지 않는다" in t and t.count("I₃⁻ 는 –COO⁻ 토막에 한 길이에서만 붙어 있었다.") == 1 and "사슬 4" in e, "한쪽만 붙은 것 — 한 번만 말한다")
+    rc, t, e, _ = page(i33=(-0.16, None), i32=(-0.14, None)); ok(rc == 0 and "–COO⁻ 토막에 두 길이에서 다 붙어 있지 않았다" in t and "한 길이에서만" not in t and "사슬 3" in e, "두 길이에서 다 안 붙은 것")
+    shutil.rmtree(tmp); print(f"통과 {n[0]} · 실패 {n[1]}"); return 1 if n[1] else 0
+
+
+if "--selftest" in sys.argv:
+    sys.exit(selftest())
+ap = argparse.ArgumentParser(); ap.add_argument("--again"); ap.add_argument("reading"); ap.add_argument("out"); ap.add_argument("date"); ap.add_argument("--where", default=""); ap.add_argument("--kept", required=True); ap.add_argument("--day", type=int, required=True)
 a = ap.parse_args()
 d = json.load(open(a.reading, encoding="utf-8")); T, D, say = d["표_eV"], d["변화_2→3_eV"], d["말"]
 if say.startswith("아직"):
@@ -45,6 +96,9 @@ css = css.replace("table.checks th:first-child { width: 42%; }\ntable.checks th:
 css = css.replace("table.steps th, table.steps td, table.checks th:first-child { width: 100%; }", "table.steps th, table.steps td, table.values td { width: 100%; }")
 assert "table.checks" not in css and css.count("table.values") == 3, css.count("table.values")
 
+css = css.replace("</style>", "\n".join(m for m in open(os.path.join(os.path.dirname(R), "zn_day03_2026_12_29.html"), encoding="utf-8").read().split("<body")[0].split("\n") if "a.get" in m) + "\n</style>"); assert "a.get {" in css
+
+
 def touch(name):
     """고른 구조에서 수소 결합 (H···O < 2.2 Å) 을 센다 → {(주는 쪽, 받는 쪽)} · 받는 쪽이 –COO⁻ 의 산소면 '이온'."""
     import math
@@ -65,13 +119,37 @@ for n, c in ((1, "zn_paa1_m"), (2, "zn_paa2r_m"), (3, "zn_paa3rr_m")):      # �
     assert ("물", "이온") in hb or ("물", "산") in hb, (c, hb)
     assert n == 1 or ("산", "이온") in hb, (c, hb)
 
+redo, more = ({k: v for k, v in wide.items() if k.startswith("i3_") == b} for b in (True, False))
+again = json.load(open(a.again, encoding="utf-8"))["점수의_확인"] if a.again else {}
+if bool(redo) != bool(again):
+    sys.exit("⛔ I₃⁻ 네 종을 다시 찾았으면 그 판독을 --again 으로 준다 (점수의 확인을 값 옆에 적는다)" if redo else "⛔ 사슬 판독에 다시 찾은 종이 없는데 --again 을 줬다")
+if redo and (len(redo) != 4 or set(redo) != set(again)):
+    sys.exit(f"⛔ 다시 찾은 종이 넷이 아니다: {sorted(redo)} · {sorted(again)}")
+if any(x["등수"] is None for x in again.values()):
+    sys.exit("⛔ 다시 찾은 세트가 덜 끝났다")
+assert len(more) <= 1, more
+unsure = {k for k, x in again.items() if not x["말"].startswith("점수가 제 일을 했다")}
+CHAIN = {1: "paa1", 2: "paa2r", 3: "paa3rr"}
+marks = {"†": 0.0, "*": False}
+
+
+def mark(w, name=None):
+    """값 옆의 표시 — 두 묶음의 폭이 문턱을 넘으면 †, 점수가 제 일을 못 한 I₃⁻ 종이면 *."""
+    w = max((x for x in w if x is not None), default=0.0); s = ""
+    if w > LIMIT:
+        marks["†"] = max(marks["†"], w); s += "<sup>†</sup>"
+    if name in unsure:
+        marks["*"] = True; s += "<sup>*</sup>"
+    return s
+
+
 UNIT = {1: "하나", 2: "둘", 3: "셋"}
 rows = []
 for n in (1, 2, 3):
     H, M = T[f"사슬 {n} –COOH"], T[f"사슬 {n} –COO⁻"]
     bind = lambda r: "붙지 않는다" if r["I3_결합_E"] is None else num(r["I3_결합_E"])
-    rows.append(f'<tr><th scope="row">{UNIT[n]}</th><td data-k="자리 바꾸기 –COOH (eV)" class="num">{num(H["교환_ΔG"])}</td><td data-k="자리 바꾸기 –COO⁻ (eV)" class="num">{num(M["교환_ΔG"])}</td>'
-                f'<td data-k="I₃⁻ 붙기 –COOH (eV)" class="num">{bind(H)}</td><td data-k="I₃⁻ 붙기 –COO⁻ (eV)" class="num">{bind(M)}</td></tr>')
+    rows.append(f'<tr><th scope="row">{UNIT[n]}</th><td data-k="자리 바꾸기 –COOH (eV)" class="num">{num(H["교환_ΔG"])}{mark((H["폭"]["토막"], H["폭"]["Zn"]))}</td><td data-k="자리 바꾸기 –COO⁻ (eV)" class="num">{num(M["교환_ΔG"])}{mark((M["폭"]["토막"], M["폭"]["Zn"]))}</td>'
+                f'<td data-k="I₃⁻ 붙기 –COOH (eV)" class="num">{bind(H)}{mark((H["폭"]["토막"], H["폭"]["I3"]), f"i3_{CHAIN[n]}_h")}</td><td data-k="I₃⁻ 붙기 –COO⁻ (eV)" class="num">{bind(M)}{mark((M["폭"]["토막"], M["폭"]["I3"]), f"i3_{CHAIN[n]}_m")}</td></tr>')
 VALUES = "\n".join(rows)
 
 if FIX:
@@ -83,19 +161,21 @@ if FIX:
     state2 = ("ready", "끝")
 else:
     found = f'둘에서 셋으로 늘릴 때 다섯 값 가운데 {len(over)} 개가 정해 둔 문턱 {LIMIT:g} eV 를 넘게 움직였다. 셋으로는 모자랄 수 있어, 미리 정한 대로 넷을 더 계산한다.'
-    lines = " ".join(f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} {num(D[k], 3)} eV 움직였다.' if not isinstance(D[k], str) else f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} 한쪽 길이에서만 나왔다.' for k in over)
+    lines = " ".join(f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} {num(D[k], 3)} eV 움직였다.' if not isinstance(D[k], str) else f'I₃⁻ 는 {k.split()[-1]} 토막에 한 길이에서만 붙어 있었다.' for k in over)
     read = [f'문턱을 넘은 것은 {len(over)} 개다. {lines}', '결과를 보고 문턱을 넓히지 않는다. 계산 전에 적어 둔 대로 반복 단위 넷을 더해, 셋에서 넷으로 늘릴 때의 변화로 다시 정한다. PVDF 토막의 길이는 PAA 에 맞추기 때문에 그 뒤에 계산한다.']
     nxt = "반복 단위 넷인 PAA 를 계산한다. 그 결과로 길이를 정한 뒤 PVDF 와 견준다."
     step2 = "넷을 더 계산해 길이를 정한다"
     state2 = ("", "계산 중")
-if drift:
-    read.append(" ".join(f'{NAME[k]}: {"두 길이에서 다 붙어 있지 않았다" if "둘 다" in D[k] else "한 길이에서만 붙어 있었다"}.' for k in drift))
+read += [f'I₃⁻ 는 {k.split()[-1]} 토막에 두 길이에서 다 붙어 있지 않았다. 그래서 이 값의 변화는 볼 수 없다.' for k in drift if "둘 다" in D[k]]
 
-if wide:
-    (nm, w), = wide.items() if len(wide) == 1 else [next(iter(wide.items()))]
-    twice = f' 한 곳은 처음에 0.07 eV 어긋나서 시작 모양을 두 배로 늘려 다시 했고, 어긋남이 {w["폭_eV"]:.2f} eV 가 되었다.' + (" 문턱보다 커서 이 값에는 그만큼의 폭이 붙는다." if w["폭_eV"] > LIMIT else "")
+NOTES = "".join(f"\n<p>{x}</p>" for x in ([f'† 두 묶음의 답이 {marks["†"]:.2f} eV 어긋난다. 이 값에는 그만큼의 폭이 붙는다.'] if marks["†"] else []) + (["* 더 안정한 모양이 남아 있을 수 있다. 빠른 방법이 매긴 차례와 정밀한 계산의 차례가 잘 맞지 않았다."] if marks["*"] else []))
+if more:
+    (nm, w), = more.items()
+    twice = f' 한 곳은 처음에 0.07 eV 어긋나서 시작 모양을 두 배로 늘려 다시 했고, 어긋남이 {w["폭_eV"]:.2f} eV 가 되었다.'
 else:
     twice = ""
+if redo:
+    twice += " I₃⁻ 를 붙인 둘과 셋 길이의 토막은 시작 모양을 고르는 방법을 고쳐 한 번 더 찾았다. 처음에 쓴 빠른 방법이 I₃⁻ 가 붙은 모양의 차례를 잘못 매겼기 때문이다. 두 번 가운데 더 안정한 답을 썼다."
 
 body = f"""<body>
 <main>
@@ -145,14 +225,14 @@ body = f"""<body>
 <tbody>
 {VALUES}
 </tbody>
-</table>
+</table>{NOTES}
 <p>둘 다 음수일수록 붙는 쪽이 유리하다. 이 표만으로 결론을 말하지는 않는다. 까닭은 셋이다.</p>
 <ul>
 <li>–COO⁻ 는 우리 방법에서 실험보다 0.38 eV 세게 붙는 것으로 나온다. 2일차에 아세트산 이온으로 확인했다. 그만큼 덜어 내고 읽어야 한다.</li>
 <li>견줄 PVDF 의 값이 아직 없다.</li>
 <li>I₃⁻ 가 붙는지 밀려나는지는 6 단계에서 정해 둔 확인을 마친 뒤에 말한다. 여기의 값은 빠진 확인이 있다.</li>
 </ul>
-<p>토막은 여러 모양으로 접힌다. 시작 모양을 두 묶음으로 나눠 따로 계산했고, 두 묶음의 답은 {top:.2f} eV 안에서 맞았다.{twice}</p>
+<p>토막은 여러 모양으로 접힌다. 시작 모양을 두 묶음으로 나눠 따로 계산했고, 두 묶음의 답은 많아야 {top:.2f} eV 어긋났다.{twice}</p>
 
 <h2 id="status">지금 어디까지 왔나</h2>
 <table class="steps">
@@ -174,6 +254,14 @@ body = f"""<body>
 <li><strong>H 셀 원액</strong> — I₂ 와 I⁻ 를 어떤 비로 섞는지. I₃⁻ 말고 I₅⁻ 도 볼지 정할 때 쓴다.</li>
 </ul>
 
+<h2 id="data">함께 보내는 자료</h2>
+<!-- zn_pack -->
+<!-- /zn_pack -->
+<ul>
+<li><strong>표 다섯 장 (CSV)</strong> — 길이마다의 값, 길이를 늘릴 때의 변화, Zn–O 거리, 수소 결합, 구조 목록. 엑셀이나 Origin 에서 열린다.</li>
+<li><strong>구조 (CIF, XYZ)</strong> — 길이마다의 PAA 토막, 그 토막이 붙은 Zn²⁺, 토막 옆의 I₃⁻. CIF 는 VESTA 에서 바로 열린다. 결정이 아니라 분자 하나를 상자에 담은 것이라 격자 상수에는 뜻이 없다.</li>
+</ul>
+
 <h2 id="method">계산 방법</h2>
 <p>프로그램은 ORCA 6.1.1, 계산 수준은 r2SCAN-3c, 주변의 물은 연속 용매 모형 SMD 다. 자유 에너지는 298 K 이고 물의 농도 55.34 M 를 넣었다. 토막은 아이소부티르산 (하나), 2,4-다이메틸글루타르산 (둘), 헵탄-2,4,6-트라이카복실산 (셋) 이고, 카복실기가 사슬의 양쪽으로 번갈아 놓인 라세모 배열이다. –COO⁻ 는 카복실기 하나만 수소를 떼었다. I₃⁻ 가 붙는 에너지는 붙은 것에서 토막과 I₃⁻ 를 따로 계산한 값을 뺀 전자 에너지다.</p>
 
@@ -188,6 +276,8 @@ body = f"""<body>
 """
 STATE = json.load(open(a.where, encoding="utf-8")) if a.where else {k: "—" for k in ("S3", "T3", "S4", "T4", "S5", "T5", "S6", "T6")}
 for k, v in STATE.items():
+    if k[0] == "T" and v == "끝":
+        body = re.sub(rf'<td class="state(?: wait)?">@@{k}@@', f'<td class="state ready">@@{k}@@', body)
     body = body.replace(f"@@{k}@@", html.escape(v))
 assert "@@" not in body
 open(a.out, "w", encoding="utf-8").write(css + body)
