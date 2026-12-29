@@ -1,0 +1,4 @@
+[2026-12-29 14:40:38 KST] 시작 — 잡 436457 · ~/work/ibb_jobs/gbrlx110_436457 · 03_gb_relax · prefix 03_gb_relax · .bfgs 10786565 B · --at @1798522845 · --late @1798524630 · --end @1798528230
+[2026-12-29 14:40:48 KST] EXIT 생성 ~/work/ibb_jobs/gbrlx110_436457/03_gb_relax.EXIT · BFGS 줄 190
+[2026-12-29 14:41:18 KST] 결과: stopped · 멈춤 문구 있음 · EXIT 먹음 · .bfgs 있음 10786565 B · EXIT 뒤 0 분 · 잡  · rc 0
+[2026-12-29 14:41:18 KST] STOPPED.txt: STOP 03_gb_relax rc=4 (bfgs converged 없음 · 마지막 SCF 수렴 줄 없음 — 카드 R1 · 뒤 단계는 안 돌린다)

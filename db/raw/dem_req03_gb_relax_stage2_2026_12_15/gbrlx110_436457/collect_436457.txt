@@ -1,0 +1,11 @@
+JOB=436457 gbrlx110 · 회수 2026-12-29T07:02:20Z
+RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)
+DONE=RC=4 WALL_S=533170
+STOPPED=STOP 03_gb_relax rc=4 (bfgs converged 없음 · 마지막 SCF 수렴 줄 없음 — 카드 R1 · 뒤 단계는 안 돌린다)
+SEAL=SHA256SUMS sha256 8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5 · sha256sum -c 통과
+PP_LOCAL=ok (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)
+PP_SOURCE=가리기 전 확인 · PP 줄 12 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록
+BOUND=3 (영수증 2 · 사후 검사 1 · 가리기 전 결속 확인 · redaction_proof.txt 3 줄 = 가림이 바꾼 출력 · 안 바뀐 출력은 OUT_SHA256 직접 일치)
+TAINTED=없음
+EXIT_LEFT=없음
+SKIPPED=pseudo_local(d) tmp_03_gb_relax(d) 
