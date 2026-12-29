@@ -1,0 +1,960 @@
+fig,panel,series,quantity,x,x_unit,y,y_unit,err,kind,note
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,0.3,MPa,1.558,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,0.5,MPa,1.559,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,1,MPa,1.569,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,2,MPa,1.579,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,3,MPa,1.587,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,4,MPa,1.595,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,5,MPa,1.602,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,6,MPa,1.609,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,7,MPa,1.617,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,8,MPa,1.628,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,9,MPa,1.645,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,10.3,MPa,1.675,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,11,MPa,1.694,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,12,MPa,1.716,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,13,MPa,1.737,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,14,MPa,1.755,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:1 (random),powder layer density,15,MPa,1.774,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,0.3,MPa,1.583,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,0.5,MPa,1.583,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,1,MPa,1.587,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,2,MPa,1.598,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,3,MPa,1.606,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,4,MPa,1.614,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,5,MPa,1.620,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,6,MPa,1.626,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,7,MPa,1.636,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,8,MPa,1.649,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,9,MPa,1.667,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,10.3,MPa,1.694,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,11,MPa,1.708,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,12,MPa,1.733,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,13,MPa,1.753,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,14,MPa,1.770,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,15,MPa,1.782,g/cm3,0.004,read,partly covered by another curve; plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,16,MPa,1.789,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,17,MPa,1.798,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,18,MPa,1.806,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,19,MPa,1.815,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,20.4,MPa,1.824,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,22,MPa,1.836,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,25,MPa,1.849,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,28,MPa,1.863,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,30.4,MPa,1.872,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,33,MPa,1.882,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,35,MPa,1.887,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,38,MPa,1.895,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,40.4,MPa,1.903,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,43,MPa,1.911,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,45,MPa,1.915,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,48,MPa,1.923,g/cm3,0.004,read,plate moving; under load
+Fig. 3,a,compression:shear 1:5 (random),powder layer density,49.4,MPa,1.927,g/cm3,0.004,read,plate moving; under load
+Fig. 3,b,compression only (random),powder layer density,11,MPa,1.686,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,13,MPa,1.736,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,14,MPa,1.753,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,15.3,MPa,1.773,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,16,MPa,1.783,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,17,MPa,1.794,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,19,MPa,1.811,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression only (random),powder layer density,19.8,MPa,1.820,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,5.3,MPa,1.604,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,6,MPa,1.609,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,7,MPa,1.616,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,8,MPa,1.625,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,9,MPa,1.646,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,10.3,MPa,1.675,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,11,MPa,1.692,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,12,MPa,1.716,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,13,MPa,1.740,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,14,MPa,1.759,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,15.3,MPa,1.778,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,16,MPa,1.787,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:1 (random),powder layer density,17,MPa,1.799,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,5.3,MPa,1.622,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,6,MPa,1.626,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,7,MPa,1.634,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,8,MPa,1.646,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,9,MPa,1.664,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,10.3,MPa,1.691,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,11,MPa,1.704,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,12,MPa,1.730,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,13,MPa,1.751,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,14,MPa,1.766,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,15.3,MPa,1.783,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,16,MPa,1.791,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,17,MPa,1.801,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,18,MPa,1.808,g/cm3,0.003,read,under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,19,MPa,1.817,g/cm3,0.003,read,partly covered by another curve; under load
+Fig. 3,b,compression:shear 1:5 (random),powder layer density,19.8,MPa,1.822,g/cm3,0.003,read,under load
+Fig. 3,c,compression only (random),powder layer density,0.0005,MPa,1.203,g/cm3,0.01,read,under load
+Fig. 3,c,compression only (random),powder layer density,0.0015,MPa,1.402,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression only (random),powder layer density,0.0022,MPa,1.427,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression only (random),powder layer density,0.009,MPa,1.515,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression only (random),powder layer density,0.0098,MPa,1.515,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0003,MPa,1.116,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0005,MPa,1.212,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.001,MPa,1.332,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0015,MPa,1.379,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0022,MPa,1.417,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.003,MPa,1.450,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0042,MPa,1.474,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.005,MPa,1.484,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0062,MPa,1.492,g/cm3,0.01,read,partly covered by another curve; under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.007,MPa,1.495,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0082,MPa,1.500,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.009,MPa,1.500,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:1 (random),powder layer density,0.0098,MPa,1.503,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0003,MPa,1.233,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0005,MPa,1.324,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.001,MPa,1.414,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0015,MPa,1.461,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0022,MPa,1.483,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.003,MPa,1.504,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0042,MPa,1.515,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.005,MPa,1.520,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0062,MPa,1.531,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.007,MPa,1.534,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0082,MPa,1.539,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.009,MPa,1.540,g/cm3,0.01,read,under load
+Fig. 3,c,compression:shear 1:5 (random),powder layer density,0.0098,MPa,1.543,g/cm3,0.01,read,under load
+Fig. 4,a,compression only (random),AM-AM contact number,1.2,g/cm3,49,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.25,g/cm3,55,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.32,g/cm3,46,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.4,g/cm3,52,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.54,g/cm3,51,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.55,g/cm3,53,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.56,g/cm3,55,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.58,g/cm3,71,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.62,g/cm3,86,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.65,g/cm3,95,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.72,g/cm3,101,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.75,g/cm3,106,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.85,g/cm3,131,-,3,read,whole domain
+Fig. 4,a,compression only (random),AM-AM contact number,1.89,g/cm3,134,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,0.93,g/cm3,48,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1,g/cm3,45,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.05,g/cm3,44,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.12,g/cm3,48,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.2,g/cm3,53,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.25,g/cm3,50,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.32,g/cm3,48,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.4,g/cm3,49,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.45,g/cm3,54,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.52,g/cm3,53,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.54,g/cm3,55,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.55,g/cm3,58,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.56,g/cm3,61,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.6,g/cm3,71,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.62,g/cm3,78,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.65,g/cm3,83,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.68,g/cm3,89,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.72,g/cm3,92,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.75,g/cm3,99,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.8,g/cm3,110,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.85,g/cm3,121,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:1 (random),AM-AM contact number,1.89,g/cm3,130,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,0.93,g/cm3,46,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1,g/cm3,49,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.05,g/cm3,40,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.12,g/cm3,40,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.2,g/cm3,46,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.25,g/cm3,55,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.32,g/cm3,53,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.4,g/cm3,56,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.45,g/cm3,59,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.52,g/cm3,50,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.54,g/cm3,47,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.55,g/cm3,48,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.56,g/cm3,51,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.58,g/cm3,68,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.6,g/cm3,78,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.62,g/cm3,81,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.65,g/cm3,89,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.68,g/cm3,96,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.72,g/cm3,106,-,3,read,whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.75,g/cm3,109,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.8,g/cm3,116,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.85,g/cm3,124,-,3,read,partly covered by another curve; whole domain
+Fig. 4,a,compression:shear 1:5 (random),AM-AM contact number,1.89,g/cm3,141,-,3,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.2,g/cm3,8564,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.25,g/cm3,8755,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.32,g/cm3,9138,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.4,g/cm3,9549,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.45,g/cm3,9932,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.52,g/cm3,10479,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.54,g/cm3,10917,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.55,g/cm3,11300,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.56,g/cm3,11655,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.58,g/cm3,12202,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.6,g/cm3,12777,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.62,g/cm3,12859,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.65,g/cm3,12832,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.68,g/cm3,13406,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.72,g/cm3,14501,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.75,g/cm3,15321,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.8,g/cm3,16635,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.85,g/cm3,17811,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:1 (random),AM-SE contact number,1.89,g/cm3,18440,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,0.93,g/cm3,8427,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1,g/cm3,8372,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.05,g/cm3,8181,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.12,g/cm3,8153,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.2,g/cm3,8317,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.25,g/cm3,8482,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.32,g/cm3,8837,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.4,g/cm3,9193,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.45,g/cm3,9631,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.52,g/cm3,10068,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.54,g/cm3,10205,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.55,g/cm3,10369,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.56,g/cm3,10698,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.58,g/cm3,11546,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.6,g/cm3,12066,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.62,g/cm3,12531,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.65,g/cm3,12503,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.68,g/cm3,12996,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.72,g/cm3,14036,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.75,g/cm3,14884,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.8,g/cm3,16279,-,150,read,partly covered by another curve; whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.85,g/cm3,17510,-,150,read,whole domain
+Fig. 4,b,compression:shear 1:5 (random),AM-SE contact number,1.89,g/cm3,18167,-,150,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.2,g/cm3,102857,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.25,g/cm3,101224,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.32,g/cm3,100136,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.45,g/cm3,96054,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.52,g/cm3,90340,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.54,g/cm3,90612,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.55,g/cm3,94694,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.56,g/cm3,98776,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.58,g/cm3,105306,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.6,g/cm3,110612,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.65,g/cm3,117823,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.68,g/cm3,124626,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.72,g/cm3,134966,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.75,g/cm3,143129,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:1 (random),SE-SE contact number,1.8,g/cm3,155102,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,0.93,g/cm3,108571,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1,g/cm3,107211,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.05,g/cm3,105850,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.12,g/cm3,101497,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.2,g/cm3,100408,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.25,g/cm3,99592,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.32,g/cm3,98503,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.4,g/cm3,96054,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.45,g/cm3,93333,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.52,g/cm3,88163,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.54,g/cm3,86259,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.55,g/cm3,86259,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.56,g/cm3,88980,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.58,g/cm3,98503,-,1500,read,whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.6,g/cm3,106395,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.62,g/cm3,111020,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.65,g/cm3,114830,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.68,g/cm3,121088,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.72,g/cm3,131429,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.75,g/cm3,139048,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.8,g/cm3,151837,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.85,g/cm3,162177,-,1500,read,partly covered by another curve; whole domain
+Fig. 4,c,compression:shear 1:5 (random),SE-SE contact number,1.89,g/cm3,169796,-,1500,read,partly covered by another curve; whole domain
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,0.7,MPa,1.495,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,1,MPa,1.502,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,2,MPa,1.520,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,3,MPa,1.531,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,4,MPa,1.542,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,5,MPa,1.551,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,6,MPa,1.563,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,7,MPa,1.579,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression only (AM top, SE bottom)",powder layer density,9,MPa,1.655,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,0.7,MPa,1.511,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,1,MPa,1.518,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,2,MPa,1.534,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,3,MPa,1.546,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,4,MPa,1.557,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,5,MPa,1.567,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,6,MPa,1.579,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,7,MPa,1.598,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,8,MPa,1.629,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,9,MPa,1.670,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,10.6,MPa,1.708,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,12,MPa,1.732,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,14,MPa,1.757,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,15,MPa,1.766,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,17,MPa,1.782,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:1 (AM top, SE bottom)",powder layer density,20.7,MPa,1.804,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,0.7,MPa,1.532,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,1,MPa,1.538,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,2,MPa,1.552,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,3,MPa,1.563,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,4,MPa,1.573,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,5,MPa,1.583,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,6,MPa,1.597,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,7,MPa,1.618,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,8,MPa,1.649,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,9,MPa,1.686,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,10.6,MPa,1.723,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,12,MPa,1.742,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,14,MPa,1.770,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,15,MPa,1.781,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,17,MPa,1.794,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,20.7,MPa,1.816,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,25,MPa,1.837,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,30.7,MPa,1.854,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,35,MPa,1.870,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,40.7,MPa,1.892,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,45,MPa,1.903,g/cm3,0.006,read,under load
+Fig. 5,a,"compression:shear 1:5 (AM top, SE bottom)",powder layer density,49.2,MPa,1.916,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,0.7,MPa,1.354,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,1,MPa,1.362,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,2,MPa,1.377,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,3,MPa,1.385,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,4,MPa,1.394,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,5,MPa,1.402,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,6,MPa,1.412,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,7,MPa,1.431,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,8,MPa,1.463,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,9,MPa,1.485,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:1 (SE top, AM bottom)",powder layer density,10.6,MPa,1.523,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,0.7,MPa,1.376,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,1,MPa,1.380,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,2,MPa,1.393,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,3,MPa,1.403,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,4,MPa,1.410,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,5,MPa,1.419,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,6,MPa,1.430,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,7,MPa,1.447,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,8,MPa,1.474,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,9,MPa,1.503,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,10.6,MPa,1.538,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,12,MPa,1.560,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,14,MPa,1.582,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,15,MPa,1.592,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,17,MPa,1.604,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,20.7,MPa,1.630,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,25,MPa,1.649,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,30.7,MPa,1.674,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,35,MPa,1.687,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,40.7,MPa,1.706,g/cm3,0.006,read,under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,45,MPa,1.718,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 5,b,"compression:shear 1:5 (SE top, AM bottom)",powder layer density,49.2,MPa,1.727,g/cm3,0.006,read,partly covered by another curve; under load
+Fig. 6,a,both (random),AM-AM contact number,1,MPa,66,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,3.5,MPa,69,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,5,MPa,74,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,7,MPa,79,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,9,MPa,91,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,10.8,MPa,94,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,15,MPa,107,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,20.8,MPa,121,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,30.8,MPa,130,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,40.8,MPa,141,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,both (random),AM-AM contact number,49,MPa,147,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,1,MPa,267,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,1,MPa,233,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,3.5,MPa,286,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,3.5,MPa,250,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,5,MPa,288,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,5,MPa,254,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,7,MPa,305,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,7,MPa,262,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,9,MPa,323,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,9,MPa,289,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,10.8,MPa,351,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,10.8,MPa,308,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,15,MPa,368,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,15,MPa,318,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,20.8,MPa,387,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,20.8,MPa,327,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,30.8,MPa,412,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,30.8,MPa,339,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,40.8,MPa,423,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,40.8,MPa,350,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (AM top, SE bottom)",AM-AM contact number,49,MPa,426,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,49,MPa,364,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,1,MPa,588,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,1,MPa,501,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,3.5,MPa,616,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,3.5,MPa,532,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,5,MPa,616,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,5,MPa,532,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,7,MPa,625,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,7,MPa,551,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,9,MPa,649,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,9,MPa,583,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,10.8,MPa,668,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,10.8,MPa,614,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,15,MPa,684,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,15,MPa,657,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,20.8,MPa,708,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,20.8,MPa,674,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,30.8,MPa,741,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,30.8,MPa,715,-,8,read,dashed line; whole domain
+Fig. 6,a,"compression only (SE top, AM bottom)",AM-AM contact number,47.6,MPa,771,-,8,read,solid line; whole domain
+Fig. 6,a,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,47.6,MPa,749,-,8,read,dashed line; whole domain
+Fig. 6,b,both (random),AM-SE contact number,1,MPa,11798,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,3.5,MPa,12534,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,5,MPa,12616,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,7,MPa,12752,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,9,MPa,12779,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,10.8,MPa,13460,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,15,MPa,15831,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,20.8,MPa,17057,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,30.8,MPa,18038,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,40.8,MPa,18610,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,both (random),AM-SE contact number,49,MPa,19019,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,1,MPa,6499,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,1,MPa,6921,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,5,MPa,7534,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,5,MPa,8011,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,7.5,MPa,7425,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,7.5,MPa,7997,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,9.4,MPa,7956,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,9.4,MPa,8638,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,10.3,MPa,8474,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,10.3,MPa,8965,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,15,MPa,10191,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,15,MPa,10654,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,20.8,MPa,11471,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,20.8,MPa,12098,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,30.8,MPa,12807,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,30.8,MPa,13324,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,40.8,MPa,13678,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,40.8,MPa,14223,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (AM top, SE bottom)",AM-SE contact number,49,MPa,14223,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,49,MPa,14659,-,150,read,dashed line; whole domain
+Fig. 6,b,"both (SE top, AM bottom)",AM-SE contact number,1,MPa,8120,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,3.5,MPa,8828,-,150,read,solid line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,4.9,MPa,8980,-,150,read,solid line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,7,MPa,9183,-,150,read,solid line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,9,MPa,9210,-,150,read,solid line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,10.8,MPa,10054,-,150,read,solid line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,15,MPa,11948,-,150,read,solid line; whole domain
+Fig. 6,b,"both (SE top, AM bottom)",AM-SE contact number,20.8,MPa,13651,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"both (SE top, AM bottom)",AM-SE contact number,30.8,MPa,15531,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"both (SE top, AM bottom)",AM-SE contact number,40.8,MPa,17030,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"both (SE top, AM bottom)",AM-SE contact number,49,MPa,17929,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,4.9,MPa,9319,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,6,MPa,9169,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,6,MPa,9462,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,7.5,MPa,9210,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,7.5,MPa,9469,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,10.3,MPa,9880,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,10.3,MPa,10290,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,12,MPa,10627,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,12,MPa,11063,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,14,MPa,11444,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,14,MPa,11880,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,16,MPa,12234,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,16,MPa,12602,-,150,read,dashed line; whole domain
+Fig. 6,b,"compression only (SE top, AM bottom)",AM-SE contact number,16.7,MPa,12425,-,150,read,solid line; whole domain
+Fig. 6,b,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,16.7,MPa,12741,-,150,read,dashed line; whole domain
+Fig. 6,c,both (random),SE-SE contact number,1,MPa,101359,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,3.5,MPa,109239,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,5,MPa,110870,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,7,MPa,111957,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,9,MPa,115489,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,10.8,MPa,124728,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,15,MPa,146467,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,20.8,MPa,158152,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,both (random),SE-SE contact number,49,MPa,178804,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,1,MPa,109783,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,3.5,MPa,116576,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,5,MPa,118207,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,7,MPa,123370,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,9,MPa,138859,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,10.8,MPa,148641,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,15,MPa,158424,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,20.8,MPa,165217,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,30.8,MPa,173641,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,40.8,MPa,180435,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (AM top, SE bottom)",SE-SE contact number,49,MPa,185870,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,1,MPa,106114,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,3.5,MPa,114402,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,5,MPa,115489,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,7,MPa,119293,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,9,MPa,133967,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,10.8,MPa,144293,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,15,MPa,154348,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,20.8,MPa,160326,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,30.8,MPa,167663,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,40.8,MPa,175000,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,c,"both (SE top, AM bottom)",SE-SE contact number,49,MPa,180707,-,1500,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.0005,MPa,51,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.001,MPa,52,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.002,MPa,52,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.003,MPa,54,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.005,MPa,56,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.0075,MPa,52,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,both (random),AM-AM contact number,0.0095,MPa,48,-,8,read,solid and dashed not separable here; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.0005,MPa,404,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.0005,MPa,315,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.001,MPa,391,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.001,MPa,300,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.002,MPa,327,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.002,MPa,237,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.003,MPa,311,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.003,MPa,223,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.005,MPa,284,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.005,MPa,211,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.0075,MPa,278,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.0075,MPa,202,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (AM top, SE bottom)",AM-AM contact number,0.0095,MPa,267,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (AM top, SE bottom)",AM-AM contact number,0.0095,MPa,201,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.0005,MPa,822,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.0005,MPa,780,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.001,MPa,758,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.001,MPa,521,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.002,MPa,599,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.002,MPa,461,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.003,MPa,543,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.003,MPa,445,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.005,MPa,528,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.005,MPa,450,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.0075,MPa,518,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.0075,MPa,448,-,8,read,dashed line; whole domain
+Fig. 6,d,"compression only (SE top, AM bottom)",AM-AM contact number,0.0095,MPa,515,-,8,read,solid line; whole domain
+Fig. 6,d,"compression:shear 1:5 (SE top, AM bottom)",AM-AM contact number,0.0095,MPa,442,-,8,read,dashed line; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.0005,MPa,8638,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.001,MPa,9216,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.002,MPa,9656,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.003,MPa,9876,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.005,MPa,10069,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.0075,MPa,10179,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,both (random),AM-SE contact number,0.0095,MPa,10289,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.0005,MPa,1486,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.0005,MPa,2655,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.001,MPa,2751,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.001,MPa,4209,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.002,MPa,3604,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.002,MPa,4801,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.003,MPa,4017,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.003,MPa,5144,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.005,MPa,4484,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.005,MPa,5447,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.0075,MPa,4842,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.0075,MPa,5640,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression only (AM top, SE bottom)",AM-SE contact number,0.0095,MPa,4952,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (AM top, SE bottom)",AM-SE contact number,0.0095,MPa,5722,-,150,read,dashed line; whole domain
+Fig. 6,e,"both (SE top, AM bottom)",AM-SE contact number,0.0005,MPa,6492,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,"compression only (SE top, AM bottom)",AM-SE contact number,0.001,MPa,6300,-,150,read,solid line; whole domain
+Fig. 6,e,"both (SE top, AM bottom)",AM-SE contact number,0.002,MPa,6217,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,"both (SE top, AM bottom)",AM-SE contact number,0.003,MPa,6355,-,150,read,solid and dashed not separable here; whole domain
+Fig. 6,e,"compression only (SE top, AM bottom)",AM-SE contact number,0.005,MPa,6540,-,150,read,solid line; whole domain
+Fig. 6,e,"compression only (SE top, AM bottom)",AM-SE contact number,0.0075,MPa,6602,-,150,read,solid line; whole domain
+Fig. 6,e,"compression only (SE top, AM bottom)",AM-SE contact number,0.0095,MPa,6740,-,150,read,solid line; whole domain
+Fig. 6,e,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,0.001,MPa,6025,-,150,read,dashed line; whole domain
+Fig. 6,e,"compression:shear 1:5 (SE top, AM bottom)",AM-SE contact number,0.007,MPa,6850,-,150,read,dashed line; whole domain
+Fig. 6,f,compression only (random),SE-SE contact number,0.001,MPa,99176,-,1500,read,solid line; whole domain
+Fig. 6,f,compression:shear 1:5 (random),SE-SE contact number,0.001,MPa,95879,-,1500,read,dashed line; whole domain
+Fig. 6,f,compression only (random),SE-SE contact number,0.002,MPa,95879,-,1500,read,solid line; whole domain
+Fig. 6,f,compression:shear 1:5 (random),SE-SE contact number,0.002,MPa,92308,-,1500,read,dashed line; whole domain
+Fig. 6,f,compression only (random),SE-SE contact number,0.005,MPa,93407,-,1500,read,solid line; whole domain
+Fig. 6,f,compression:shear 1:5 (random),SE-SE contact number,0.005,MPa,89011,-,1500,read,dashed line; whole domain
+Fig. 6,f,compression only (random),SE-SE contact number,0.0075,MPa,92308,-,1500,read,solid line; whole domain
+Fig. 6,f,compression:shear 1:5 (random),SE-SE contact number,0.0075,MPa,86951,-,1500,read,dashed line; whole domain
+Fig. 6,f,compression only (random),SE-SE contact number,0.0095,MPa,90797,-,1500,read,solid line; whole domain
+Fig. 6,f,compression:shear 1:5 (random),SE-SE contact number,0.0095,MPa,86264,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (AM top, SE bottom)",SE-SE contact number,0.0005,MPa,108791,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (AM top, SE bottom)",SE-SE contact number,0.0005,MPa,106044,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (AM top, SE bottom)",SE-SE contact number,0.002,MPa,103846,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (AM top, SE bottom)",SE-SE contact number,0.002,MPa,98489,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (AM top, SE bottom)",SE-SE contact number,0.003,MPa,102198,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (AM top, SE bottom)",SE-SE contact number,0.003,MPa,96978,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (AM top, SE bottom)",SE-SE contact number,0.0095,MPa,98077,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (AM top, SE bottom)",SE-SE contact number,0.0095,MPa,92445,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.001,MPa,103297,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.001,MPa,100000,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.002,MPa,101099,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.002,MPa,96703,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.003,MPa,99451,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.003,MPa,94780,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.005,MPa,97527,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.005,MPa,92582,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.0075,MPa,96429,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.0075,MPa,92033,-,1500,read,dashed line; whole domain
+Fig. 6,f,"compression only (SE top, AM bottom)",SE-SE contact number,0.0095,MPa,95879,-,1500,read,solid line; whole domain
+Fig. 6,f,"compression:shear 1:5 (SE top, AM bottom)",SE-SE contact number,0.0095,MPa,91758,-,1500,read,dashed line; whole domain
+Fig. 7,-,compression:shear 1:5 (random),layer thickness from snapshot,0,MPa,217,um,3,read,median over columns; scaled by the 1 mm box width; snapshot labelled 0 MPa
+Fig. 7,-,"compression:shear 1:5 (AM top, SE bottom)",layer thickness from snapshot,0,MPa,216,um,3,read,median over columns; scaled by the 1 mm box width; snapshot labelled 0 MPa
+Fig. 7,-,"compression:shear 1:5 (SE top, AM bottom)",layer thickness from snapshot,0,MPa,215,um,3,read,median over columns; scaled by the 1 mm box width; snapshot labelled 0 MPa
+Fig. 7,-,compression:shear 1:5 (random),layer thickness from snapshot,15-16.7,MPa,125,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 7,-,"compression:shear 1:5 (AM top, SE bottom)",layer thickness from snapshot,15-16.7,MPa,117,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 7,-,"compression:shear 1:5 (SE top, AM bottom)",layer thickness from snapshot,15-16.7,MPa,131,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 7,-,compression:shear 1:5 (random),layer thickness from snapshot,48.5-53.8,MPa,117,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 7,-,"compression:shear 1:5 (AM top, SE bottom)",layer thickness from snapshot,48.5-53.8,MPa,110,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 7,-,"compression:shear 1:5 (SE top, AM bottom)",layer thickness from snapshot,48.5-53.8,MPa,123,um,3,read,median over columns; scaled by the 1 mm box width; under load
+Fig. 8,a,compression only; upper half,share of AM particles,random,arrangement,45.6,%,0.4,read,about 50 MPa
+Fig. 8,a,compression only; lower half,share of AM particles,random,arrangement,54.4,%,0.4,read,about 50 MPa
+Fig. 8,a,compression only; upper half,share of AM particles,"AM top, SE bottom",arrangement,95.5,%,0.4,read,about 50 MPa
+Fig. 8,a,compression only; lower half,share of AM particles,"AM top, SE bottom",arrangement,4.3,%,0.4,read,about 50 MPa
+Fig. 8,a,compression only; upper half,share of AM particles,"SE top, AM bottom",arrangement,13.4,%,0.4,read,about 50 MPa
+Fig. 8,a,compression only; lower half,share of AM particles,"SE top, AM bottom",arrangement,86.8,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; upper half,share of AM particles,random,arrangement,54.0,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; lower half,share of AM particles,random,arrangement,46.0,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; upper half,share of AM particles,"AM top, SE bottom",arrangement,93.9,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; lower half,share of AM particles,"AM top, SE bottom",arrangement,6.1,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; upper half,share of AM particles,"SE top, AM bottom",arrangement,13.1,%,0.4,read,about 50 MPa
+Fig. 8,b,compression:shear 1:5; lower half,share of AM particles,"SE top, AM bottom",arrangement,86.9,%,0.4,read,about 50 MPa
+Fig. 9,a,compression only,compressive force on AM (definition not given),random,arrangement,0.4443,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,a,compression:shear 1:5,compressive force on AM (definition not given),random,arrangement,0.4430,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,a,compression only,compressive force on AM (definition not given),"AM top, SE bottom",arrangement,0.4699,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,a,compression:shear 1:5,compressive force on AM (definition not given),"AM top, SE bottom",arrangement,0.4512,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,a,compression only,compressive force on AM (definition not given),"SE top, AM bottom",arrangement,0.4626,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,a,compression:shear 1:5,compressive force on AM (definition not given),"SE top, AM bottom",arrangement,0.4536,N,0.0005,read,about 50 MPa; axis starts at 0.40
+Fig. 9,b,compression only,compressive force on SE (definition not given),random,arrangement,0.03197,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 9,b,compression:shear 1:5,compressive force on SE (definition not given),random,arrangement,0.03169,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 9,b,compression only,compressive force on SE (definition not given),"AM top, SE bottom",arrangement,0.03487,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 9,b,compression:shear 1:5,compressive force on SE (definition not given),"AM top, SE bottom",arrangement,0.03411,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 9,b,compression only,compressive force on SE (definition not given),"SE top, AM bottom",arrangement,0.03249,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 9,b,compression:shear 1:5,compressive force on SE (definition not given),"SE top, AM bottom",arrangement,0.03180,N,0.0001,read,about 50 MPa; axis starts at 0.030
+Fig. 10,-,compression only; SE-SE 5 J/m2,powder layer density,2,MPa,2.311,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,2,MPa,2.366,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,2,MPa,2.320,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,2,MPa,2.393,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression only; SE-SE 5 J/m2,powder layer density,3.5,MPa,2.316,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,5,MPa,2.378,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,5,MPa,2.346,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,5,MPa,2.405,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,5,MPa,2.352,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,3.8,MPa,2.344,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,10,MPa,2.394,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,10,MPa,2.356,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,10,MPa,2.419,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,20,MPa,2.417,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,20,MPa,2.377,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,20,MPa,2.440,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,20,MPa,2.392,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,30,MPa,2.435,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,30,MPa,2.457,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,30,MPa,2.406,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,40,MPa,2.450,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,40,MPa,2.427,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,40,MPa,2.470,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,40,MPa,2.418,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,50,MPa,2.463,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,50,MPa,2.438,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,50,MPa,2.482,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,50,MPa,2.430,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression only; SE-SE 0.05 J/m2,powder layer density,60,MPa,2.468,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,60,MPa,2.474,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,60,MPa,2.449,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,60,MPa,2.493,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,60,MPa,2.440,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression only; SE-SE 0.05 J/m2,powder layer density,75,MPa,2.483,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,75,MPa,2.491,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,75,MPa,2.467,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,75,MPa,2.508,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,75,MPa,2.458,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,90,MPa,2.505,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,90,MPa,2.478,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,90,MPa,2.524,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,90,MPa,2.470,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,100,MPa,2.514,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,100,MPa,2.487,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,100,MPa,2.533,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,110,MPa,2.522,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,110,MPa,2.541,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,110,MPa,2.494,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,125,MPa,2.534,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,125,MPa,2.511,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,125,MPa,2.554,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,125,MPa,2.504,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,140,MPa,2.546,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 5 J/m2,powder layer density,140,MPa,2.526,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,140,MPa,2.565,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,140,MPa,2.517,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:1; SE-SE 0.05 J/m2,powder layer density,148,MPa,2.551,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 0.05 J/m2,powder layer density,148,MPa,2.571,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 10,-,compression:shear 1:5; SE-SE 5 J/m2,powder layer density,148,MPa,2.523,g/cm3,0.004,read,one 200 um SE aggregate on AM layer; under load
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,1.5,MPa,1241,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,3,MPa,1281,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,5,MPa,1363,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,30,MPa,1659,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,40,MPa,1684,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,48,MPa,1719,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,60,MPa,1749,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,90,MPa,1809,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,100,MPa,1829,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,110,MPa,1844,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression only; SE-SE 0.05 J/m2,AM-AM contact number,125,MPa,1879,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,1.5,MPa,1231,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,3,MPa,1256,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,5,MPa,1311,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,8,MPa,1410,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,10,MPa,1440,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,15,MPa,1515,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,20,MPa,1545,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,30,MPa,1605,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,40,MPa,1645,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,48,MPa,1674,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,60,MPa,1709,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,75,MPa,1774,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,90,MPa,1839,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,100,MPa,1869,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,110,MPa,1889,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,125,MPa,1914,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,140,MPa,1929,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:1; SE-SE 0.05 J/m2,AM-AM contact number,148.5,MPa,1944,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,1.5,MPa,1166,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,3,MPa,1336,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,5,MPa,1410,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,8,MPa,1460,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,10,MPa,1500,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,15,MPa,1570,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,20,MPa,1595,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,30,MPa,1669,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,40,MPa,1719,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,48,MPa,1749,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,60,MPa,1779,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,75,MPa,1829,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,90,MPa,1879,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,100,MPa,1899,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,110,MPa,1924,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,125,MPa,1963,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,140,MPa,1978,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,a,compression:shear 1:5; SE-SE 0.05 J/m2,AM-AM contact number,148.5,MPa,1988,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,3,MPa,908,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,5,MPa,934,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,15,MPa,1020,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,20,MPa,1043,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,40,MPa,1198,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,48,MPa,1257,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,60,MPa,1264,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,75,MPa,1276,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,90,MPa,1284,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,100,MPa,1294,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,110,MPa,1304,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,125,MPa,1323,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,140,MPa,1323,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression only; SE-SE 0.05 J/m2,AM-SE contact number,148.5,MPa,1323,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,1.5,MPa,818,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,3,MPa,855,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,5,MPa,908,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,8,MPa,974,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,10,MPa,993,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,15,MPa,1036,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,20,MPa,1073,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,30,MPa,1129,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,40,MPa,1172,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,48,MPa,1195,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,60,MPa,1185,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,75,MPa,1248,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,90,MPa,1370,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,100,MPa,1396,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,110,MPa,1416,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,125,MPa,1449,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,140,MPa,1488,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:1; SE-SE 0.05 J/m2,AM-SE contact number,148.5,MPa,1508,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,1.5,MPa,980,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,3,MPa,1003,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,5,MPa,1056,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,8,MPa,1099,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,10,MPa,1106,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,15,MPa,1112,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,20,MPa,1168,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,30,MPa,1297,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,40,MPa,1304,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,48,MPa,1310,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,60,MPa,1350,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,75,MPa,1370,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,90,MPa,1330,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,100,MPa,1330,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,110,MPa,1370,-,12,read,one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,125,MPa,1429,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,140,MPa,1452,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,b,compression:shear 1:5; SE-SE 0.05 J/m2,AM-SE contact number,148.5,MPa,1455,-,12,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,1.5,MPa,3111,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,3,MPa,3185,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,5,MPa,3267,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,8,MPa,3358,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,10,MPa,3375,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,15,MPa,3358,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,20,MPa,3375,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,30,MPa,3449,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,40,MPa,3721,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,48,MPa,3944,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,60,MPa,3952,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,75,MPa,3952,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,90,MPa,3960,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,100,MPa,3993,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,110,MPa,4051,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,125,MPa,4142,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,140,MPa,4224,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression only; SE-SE 0.05 J/m2,SE-SE contact number,148.5,MPa,4266,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,1.5,MPa,2682,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,3,MPa,2698,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,5,MPa,2888,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,8,MPa,3078,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,10,MPa,3028,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,15,MPa,2847,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,20,MPa,2797,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,30,MPa,2772,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,40,MPa,2847,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,48,MPa,2847,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,60,MPa,2698,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,75,MPa,2830,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,90,MPa,3144,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,100,MPa,3111,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,110,MPa,3078,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,125,MPa,3036,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,140,MPa,3020,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:1; SE-SE 0.05 J/m2,SE-SE contact number,148.5,MPa,3012,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,1.5,MPa,2492,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,3,MPa,2517,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,5,MPa,2566,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,8,MPa,2550,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,10,MPa,2500,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,15,MPa,2368,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,20,MPa,2475,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,30,MPa,2698,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,40,MPa,2715,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,48,MPa,2715,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,60,MPa,2640,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,75,MPa,2558,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,90,MPa,2450,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,100,MPa,2434,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,110,MPa,2517,-,30,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,125,MPa,2624,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,140,MPa,2649,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,c,compression:shear 1:5; SE-SE 0.05 J/m2,SE-SE contact number,148.5,MPa,2649,-,30,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,5,MPa,1352,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,8,MPa,1407,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,10,MPa,1437,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,15,MPa,1497,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,20,MPa,1543,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,30,MPa,1608,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,60,MPa,1708,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,75,MPa,1743,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,90,MPa,1783,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,100,MPa,1803,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,110,MPa,1818,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,125,MPa,1843,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,140,MPa,1878,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression only; SE-SE 5 J/m2,AM-AM contact number,148.5,MPa,1883,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,1.5,MPa,1367,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,3,MPa,1407,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,5,MPa,1437,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,8,MPa,1497,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,10,MPa,1533,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,15,MPa,1578,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,20,MPa,1600,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,30,MPa,1578,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,40,MPa,1628,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,48,MPa,1708,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,90,MPa,1828,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,100,MPa,1848,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:1; SE-SE 5 J/m2,AM-AM contact number,148.5,MPa,1938,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,1.5,MPa,1292,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,3,MPa,1322,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,5,MPa,1377,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,8,MPa,1452,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,10,MPa,1497,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,15,MPa,1533,-,20,read,one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,20,MPa,1588,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,30,MPa,1648,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,40,MPa,1703,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,48,MPa,1728,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,60,MPa,1778,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,75,MPa,1818,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,90,MPa,1838,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,100,MPa,1858,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,110,MPa,1878,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,125,MPa,1888,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,140,MPa,1928,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,d,compression:shear 1:5; SE-SE 5 J/m2,AM-AM contact number,148.5,MPa,1943,-,20,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,1.5,MPa,108,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,3,MPa,112,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,5,MPa,116,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,8,MPa,123,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,10,MPa,133,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,15,MPa,141,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,20,MPa,149,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,30,MPa,159,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,40,MPa,168,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,48,MPa,175,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,60,MPa,171,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,75,MPa,169,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,90,MPa,179,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,100,MPa,193,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,110,MPa,209,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,125,MPa,239,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,140,MPa,273,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression only; SE-SE 5 J/m2,AM-SE contact number,148.5,MPa,294,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,1.5,MPa,97,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,3,MPa,102,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,5,MPa,107,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,8,MPa,115,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,10,MPa,120,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,15,MPa,129,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,20,MPa,138,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,30,MPa,133,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,40,MPa,174,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,48,MPa,214,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,60,MPa,234,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,75,MPa,261,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,90,MPa,293,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,100,MPa,311,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,110,MPa,330,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,125,MPa,357,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:1; SE-SE 5 J/m2,AM-SE contact number,140,MPa,380,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,1.5,MPa,70,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,3,MPa,73,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,5,MPa,79,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,8,MPa,94,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,10,MPa,100,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,15,MPa,103,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,20,MPa,107,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,30,MPa,117,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,40,MPa,133,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,48,MPa,148,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,60,MPa,166,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,75,MPa,190,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,90,MPa,227,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,100,MPa,251,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,110,MPa,274,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,125,MPa,310,-,4,read,one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,140,MPa,362,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,e,compression:shear 1:5; SE-SE 5 J/m2,AM-SE contact number,148.5,MPa,390,-,4,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,30,MPa,5587,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,60,MPa,5400,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,75,MPa,5387,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,100,MPa,5560,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,110,MPa,5573,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression only; SE-SE 5 J/m2,SE-SE contact number,125,MPa,5507,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:1; SE-SE 5 J/m2,SE-SE contact number,30,MPa,5373,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:1; SE-SE 5 J/m2,SE-SE contact number,40,MPa,5427,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:1; SE-SE 5 J/m2,SE-SE contact number,48,MPa,5507,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:1; SE-SE 5 J/m2,SE-SE contact number,75,MPa,5507,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,1.5,MPa,5627,-,50,read,one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,3,MPa,5627,-,50,read,one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,5,MPa,5680,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,8,MPa,5680,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,10,MPa,5667,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,15,MPa,5600,-,50,read,one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,20,MPa,5627,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,30,MPa,5613,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,40,MPa,5600,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,48,MPa,5600,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,60,MPa,5587,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,75,MPa,5533,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,90,MPa,5547,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,100,MPa,5533,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,110,MPa,5480,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,125,MPa,5480,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,140,MPa,5453,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 12,f,compression:shear 1:5; SE-SE 5 J/m2,SE-SE contact number,148.5,MPa,5453,-,50,read,partly covered by another curve; one aggregate on AM layer; whole domain
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,projected aggregate area / area at 0 MPa,0,MPa,1.00,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,aggregate extent along x / extent at 0 MPa,0,MPa,1.00,-,0.1,read,top view; perspective not corrected
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,projected aggregate area / area at 0 MPa,0.00023,MPa,2.63,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,aggregate extent along x / extent at 0 MPa,0.00023,MPa,2.04,-,0.1,read,top view; perspective not corrected
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,projected aggregate area / area at 0 MPa,0.00179,MPa,2.66,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,aggregate extent along x / extent at 0 MPa,0.00179,MPa,2.16,-,0.1,read,top view; perspective not corrected
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,projected aggregate area / area at 0 MPa,161.3,MPa,3.12,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,a,compression:shear 1:5; SE-SE 0.05 J/m2,aggregate extent along x / extent at 0 MPa,161.3,MPa,2.57,-,0.1,read,top view; perspective not corrected
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,projected aggregate area / area at 0 MPa,0,MPa,1.00,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,aggregate extent along x / extent at 0 MPa,0,MPa,1.00,-,0.1,read,top view; perspective not corrected
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,projected aggregate area / area at 0 MPa,0.0002,MPa,0.95,-,0.1,read,top view; AM particles hide part of the SE
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,aggregate extent along x / extent at 0 MPa,0.0002,MPa,1.05,-,0.1,read,top view; perspective not corrected
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,projected aggregate area / area at 0 MPa,0.00164,MPa,0.80,-,0.1,read,top view; AM particles hide part of the SE; right edge cut by the periodic boundary
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,aggregate extent along x / extent at 0 MPa,0.00164,MPa,1.07,-,0.1,read,top view; perspective not corrected
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,projected aggregate area / area at 0 MPa,156,MPa,1.04,-,0.1,read,top view; AM particles hide part of the SE; right edge cut by the periodic boundary
+Fig. 11,b,compression:shear 1:5; SE-SE 5 J/m2,aggregate extent along x / extent at 0 MPa,156,MPa,1.37,-,0.1,read,top view; perspective not corrected

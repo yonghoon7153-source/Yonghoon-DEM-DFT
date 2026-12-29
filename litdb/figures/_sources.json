@@ -7295,5 +7295,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration": {
+  "figures": 49,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }

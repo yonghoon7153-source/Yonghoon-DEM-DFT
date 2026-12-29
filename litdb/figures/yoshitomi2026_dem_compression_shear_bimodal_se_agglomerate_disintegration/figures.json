@@ -1,0 +1,1220 @@
+{
+ "slug": "yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 5,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Snapshots of the simulation setup of the compression and mixing processes; (a) compression only (Move in the Z-axis direction), (b) compression: shear = 1:1 (Move in the Z and X directions at a ratio of 1:1), (c) compression: shear = 1:5 (Move in the Z and X directions at a ratio of 1:5.).",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    49,
+    305,
+    305
+   ],
+   "w": 1445,
+   "h": 1423,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Initial arrangement of the powder layer: (1) random arrangement of AM and SE, (2) AM on the top and SE on the bottom, and (3) SE on the top and AM on the bottom. (b) Initial arrangement to analyze the disintegration process of solid electrolyte aggregates on the active material layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    309,
+    49,
+    568,
+    534.5
+   ],
+   "w": 1440,
+   "h": 2698,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. The relationship between the pressure applied on the upper plate and the powder layer density under different consolidation conditions. (a) Full pressure range. Enlarged view of (b) 5–20 MPa and (c) 0–0.01 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    600,
+    568,
+    757.5
+   ],
+   "w": 2549,
+   "h": 767,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. The relationship between the density and the contact number between (a) AM–AM particles, (b) AM–SE particles, (c) SE–SE particles in the randomly packed powder layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    49,
+    568,
+    219.5
+   ],
+   "w": 2549,
+   "h": 830,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. The relationship between the pressure applied to the upper plate and the powder layer density in the case of (a) AM on the top and SE on the bottom, (b) SE on the top and AM on the bottom.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    231,
+    305,
+    591
+   ],
+   "w": 1451,
+   "h": 2001,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. The relationship between the pressure applied on the upper plate and the contact number of (a), (d) AM–AM particles, (b), (e) AM–SE particle, and (c), (f) SE–SE particles for different initial particle arrangements.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    49,
+    568,
+    414
+   ],
+   "w": 2549,
+   "h": 1775,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Figure 7. The cross-sectional snapshots of the powder layer compressed between 0–53.8 MPa in the random arrangement, AM on the top and SE on the bottom, and SE on the top and AM on the bottom under compression: shear = 1: 5.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    439,
+    568,
+    729
+   ],
+   "w": 2549,
+   "h": 1410,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Figure 8. The ratio of AM particles present in the top and bottom sides after consolidation at 50 MPa under (a) only compression and (b) compression: shear = 1: 5.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    49,
+    305,
+    463
+   ],
+   "w": 1451,
+   "h": 2301,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Figure 9. The compressive force applied to (a) AM and (b) SE particles under the different initial arrangements when consolidated at 50 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    309,
+    49,
+    568,
+    417
+   ],
+   "w": 1440,
+   "h": 2045,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Figure 10. The relationship between the pressure applied to the upper plate and the density of the powder layer in the disintegration process of solid elec­ trolyte aggregates.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    210,
+    305,
+    391.5
+   ],
+   "w": 1451,
+   "h": 1009,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 10,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Snapshots of the disintegration process of one SE aggregate on the powder layer of AM particles under the condition of compression: shear = 1:5 and the surface energy of (a) 0.05 J/m2, (b) 5 J/m2.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    405,
+    568,
+    757.5
+   ],
+   "w": 2549,
+   "h": 1715,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 11,
+   "file": "fig_12.png",
+   "caption": "Figure 12. The relationship between pressure applied to the upper plate and the contact number of (a), (d) AM–AM particles, (b), (e) AM–SE particles, (c), (f) SE–SE particles under (a)-(c) low surface energy between SE–SE (0.05 J/m2) and at (d)-(f) high surface energy between SE–SE (5 J/m2).",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    49,
+    568,
+    332.5
+   ],
+   "w": 2549,
+   "h": 1379,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠지거나 이웃 단이 섞여 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Input parameters for the DEM simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    309,
+    617.5,
+    568,
+    754
+   ],
+   "w": 1440,
+   "h": 759,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표 제목 줄부터 끝 괘선까지만 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 제목 줄 · 머리 행 · 끝 행 (Time step · S · 0.00001) 확인"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 3,
+   "file": "eq_01.png",
+   "caption": "식 (1) — 운동 방정식 (병진)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    566.5,
+    568,
+    597
+   ],
+   "w": 1434,
+   "h": 170,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 3,
+   "file": "eq_02.png",
+   "caption": "식 (2) — 운동 방정식 (회전 · 구름 마찰)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    602,
+    568,
+    633
+   ],
+   "w": 1434,
+   "h": 173,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 4,
+   "file": "eq_03.png",
+   "caption": "식 (3) — JKR 법선 힘 F_JKR (γ · E* · R* · 접촉 반지름 a)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    172,
+    304,
+    202
+   ],
+   "w": 1434,
+   "h": 168,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 4,
+   "file": "eq_04.png",
+   "caption": "식 (4) — 등가 영률 E*",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    203,
+    304,
+    247
+   ],
+   "w": 1434,
+   "h": 246,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq5",
+   "kind": "equation",
+   "label": "(5)",
+   "page": 4,
+   "file": "eq_05.png",
+   "caption": "식 (5) — 등가 반지름 R*",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    256.5,
+    304,
+    285
+   ],
+   "w": 1434,
+   "h": 159,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq6",
+   "kind": "equation",
+   "label": "(6)",
+   "page": 4,
+   "file": "eq_06.png",
+   "caption": "식 (6) — 겹침 δ_n 과 접촉 반지름 a",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    289,
+    304,
+    326.5
+   ],
+   "w": 1434,
+   "h": 209,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq7",
+   "kind": "equation",
+   "label": "(7)",
+   "page": 4,
+   "file": "eq_07.png",
+   "caption": "식 (7) — 점착이 남는 가장 큰 틈 δ_c",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    425.6,
+    304,
+    459.5
+   ],
+   "w": 1434,
+   "h": 189,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq8",
+   "kind": "equation",
+   "label": "(8)",
+   "page": 4,
+   "file": "eq_08.png",
+   "caption": "식 (8) — 그때의 접촉 반지름 a_c",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    497,
+    304,
+    539
+   ],
+   "w": 1434,
+   "h": 234,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq9",
+   "kind": "equation",
+   "label": "(9)",
+   "page": 4,
+   "file": "eq_09.png",
+   "caption": "식 (9) — 법선 감쇠력",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    566.5,
+    304,
+    600.5
+   ],
+   "w": 1434,
+   "h": 190,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq10",
+   "kind": "equation",
+   "label": "(10)",
+   "page": 4,
+   "file": "eq_10.png",
+   "caption": "식 (10) — 등가 질량 m*",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    609.5,
+    304,
+    638
+   ],
+   "w": 1434,
+   "h": 159,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq11",
+   "kind": "equation",
+   "label": "(11)",
+   "page": 4,
+   "file": "eq_11.png",
+   "caption": "식 (11) — 감쇠 상수 β (반발 계수 e)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    646,
+    304,
+    679
+   ],
+   "w": 1434,
+   "h": 185,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq12",
+   "kind": "equation",
+   "label": "(12)",
+   "page": 4,
+   "file": "eq_12.png",
+   "caption": "식 (12) — 법선 강성 S_n",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    682,
+    304,
+    705.5
+   ],
+   "w": 1434,
+   "h": 132,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq13",
+   "kind": "equation",
+   "label": "(13)",
+   "page": 4,
+   "file": "eq_13.png",
+   "caption": "식 (13) — 접선 힘 (붙어 있을 때)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    89.2,
+    568,
+    121.5
+   ],
+   "w": 1434,
+   "h": 180,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq14",
+   "kind": "equation",
+   "label": "(14)",
+   "page": 4,
+   "file": "eq_14.png",
+   "caption": "식 (14) — 등가 전단 탄성률 G*",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    130,
+    568,
+    158.5
+   ],
+   "w": 1434,
+   "h": 159,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq15",
+   "kind": "equation",
+   "label": "(15)",
+   "page": 4,
+   "file": "eq_15.png",
+   "caption": "식 (15) — 접선 강성 S_t",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    165,
+    568,
+    187.5
+   ],
+   "w": 1434,
+   "h": 126,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq16",
+   "kind": "equation",
+   "label": "(16)",
+   "page": 4,
+   "file": "eq_16.png",
+   "caption": "식 (16) — 미끄럼 마찰 F_t = μF_n (μ 는 동마찰 · 값은 표에 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    243,
+    568,
+    259.5
+   ],
+   "w": 1434,
+   "h": 92,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq17",
+   "kind": "equation",
+   "label": "(17)",
+   "page": 4,
+   "file": "eq_17.png",
+   "caption": "식 (17) — 구름 마찰 모멘트",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    315,
+    568,
+    331.5
+   ],
+   "w": 1434,
+   "h": 92,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "txt_p02_simple_size_scaling_qualitative",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p02_simple_size_scaling_qualitative.png",
+   "caption": "입자만 키우는 단순 축척을 쓰고 정성 비교에 무게를 둔다 · 힘의 절대 크기와 접촉 수준의 정량성은 한계라고 미리 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    720.9,
+    304,
+    757.5
+   ],
+   "w": 1076,
+   "h": 1056,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      46,
+      720.9,
+      304,
+      757.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      310,
+      51.7,
+      568,
+      267.9
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄, 단이 넘어가는 자리의 이어짐 확인"
+  },
+  {
+   "key": "txt_p02_shear_compression_ratio_indicator",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p02_shear_compression_ratio_indicator.png",
+   "caption": "전단–압축 비를 따로 정해 응력 상태의 지표로 다룬다고 적는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    269.0,
+    568,
+    400.7
+   ],
+   "w": 1076,
+   "h": 550,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p03_enlarged_particles_no_psd",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p03_enlarged_particles_no_psd.png",
+   "caption": "EDEM 2021.1 · 50 과 12.5 µm · 계산을 줄이려고 실제보다 큰 입자 · 입도 분포 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    422.1,
+    568,
+    606.6
+   ],
+   "w": 1076,
+   "h": 770,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p04_modulus_halved_surface_energy",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p04_modulus_halved_surface_energy.png",
+   "caption": "영률을 반으로 · 마찰과 표면 에너지는 앞 연구 값 · 덩어리의 표면 에너지는 일부러 크게",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    317.3,
+    304,
+    475.9
+   ],
+   "w": 1076,
+   "h": 661,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p04_domain_periodic_size_check",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p04_domain_periodic_size_check.png",
+   "caption": "1 mm 세제곱 · x 와 y 주기 · 영역 크기 시험은 했으나 보이지 않는다고 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    476.9,
+    304,
+    597.9
+   ],
+   "w": 1076,
+   "h": 505,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p04_50wt_two_independent_runs",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p04_50wt_two_independent_runs.png",
+   "caption": "50 wt% · 처음 배치가 다른 두 계산",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    598.9,
+    304,
+    695.4
+   ],
+   "w": 1076,
+   "h": 403,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p04_05_plate_speeds_define_ratio",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p04_05_plate_speeds_define_ratio.png",
+   "caption": "압축 : 전단 1:1 · 1:5 = 위 판 속도의 비 (z 25 · x 25 또는 125 mm/s)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    720.5,
+    568,
+    756.3
+   ],
+   "w": 1076,
+   "h": 498,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      310,
+      720.5,
+      568,
+      756.3
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      46,
+      51.7,
+      304,
+      134.8
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p05_aggregate_setup_density_definition",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p05_aggregate_setup_density_definition.png",
+   "caption": "200 µm 덩어리 · SE–SE 0.05 와 5 J/m² · 층 밀도 = 만든 입자의 전체 질량 ÷ 눌린 부피",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    123.0,
+    304,
+    315.1
+   ],
+   "w": 1076,
+   "h": 801,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p05_shear_slightly_higher_below_15MPa",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p05_shear_slightly_higher_below_15MPa.png",
+   "caption": "9 MPa 언저리의 급증 · 1:5 의 밀도가 15 MPa 아래에서 slightly higher",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    432.4,
+    304,
+    588.3
+   ],
+   "w": 1076,
+   "h": 651,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p05_contact_number_slower_mixing_claim",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p05_contact_number_slower_mixing_claim.png",
+   "caption": "1.5–1.6 g/cm³ 에서 접촉 수가 더디게 는다 → 재배열 → 섞임으로 읽는 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    51.7,
+    568,
+    331.7
+   ],
+   "w": 1076,
+   "h": 1168,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p06_adding_se_after_am_three_processes",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p06_adding_se_after_am_three_processes.png",
+   "caption": "SE 를 뒤에 넣으면 더 섞인다는 말 · 압밀의 세 단계",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    257.2,
+    568,
+    610.3
+   ],
+   "w": 1076,
+   "h": 1472,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p06_08_shear_no_position_change_roll_press",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p06_08_shear_no_position_change_roll_press.png",
+   "caption": "나눠 쌓은 배치에서는 전단이 위치를 바꾸지 않는다 · 롤 프레스로는 퍼뜨리지 못한다",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    611.4,
+    568,
+    756.3
+   ],
+   "w": 1076,
+   "h": 1010,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      310,
+      611.4,
+      568,
+      756.3
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      46,
+      475.4,
+      304,
+      572.4
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p08_compressive_force_se_one_tenth",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p08_compressive_force_se_one_tenth.png",
+   "caption": "SE 입자가 받는 힘은 AM 의 1/10 · 전단으로 늘지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    573.4,
+    304,
+    756.3
+   ],
+   "w": 1076,
+   "h": 763,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p08_09_weak_breaks_strong_moves_as_sphere",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p08_09_weak_breaks_strong_moves_as_sphere.png",
+   "caption": "약한 덩어리는 전단으로 움직이며 깨지고 강한 덩어리는 공 하나로 움직인다 · 밀도가 깨짐을 비춘다",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    460.7,
+    568,
+    756.3
+   ],
+   "w": 1076,
+   "h": 1679,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      310,
+      460.7,
+      568,
+      756.3
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      46,
+      51.7,
+      304,
+      158.6
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p09_contact_numbers_as_breakage_index",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p09_contact_numbers_as_breakage_index.png",
+   "caption": "접촉 수로 깨짐을 읽는 문단 (AM–SE 는 늘고 SE–SE 는 준다)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    159.7,
+    304,
+    194.6
+   ],
+   "w": 1076,
+   "h": 858,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      46,
+      159.7,
+      304,
+      194.6
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      310,
+      51.7,
+      568,
+      222.5
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p09_hypotheses_disintegrate_in_advance",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p09_hypotheses_disintegrate_in_advance.png",
+   "caption": "세 가설 (저자가 hypotheses 라 부름) · 덩어리는 미리 깨야 한다",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    223.5,
+    568,
+    394.3
+   ],
+   "w": 1076,
+   "h": 712,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_conclusions",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p10_conclusions.png",
+   "caption": "결론 1–4",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    364.1,
+    304,
+    657.7
+   ],
+   "w": 1076,
+   "h": 1224,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_limits_validation_gamma_binder",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p10_limits_validation_gamma_binder.png",
+   "caption": "저자의 한계 셋: 실험 검증 없음 · γ 는 상대 비교용 · 바인더 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    671.7,
+    304,
+    756.3
+   ],
+   "w": 1076,
+   "h": 1542,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      46,
+      671.7,
+      304,
+      756.3
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      310,
+      345.0,
+      568,
+      630.0
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_funding",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p10_funding.png",
+   "caption": "연구비 일부를 Nissan Motor 가 댐",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    725.4,
+    568,
+    734.9
+   ],
+   "w": 1076,
+   "h": 41,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 열세 장을 모두 다시 자르고 식 17 과 근거 문단을 더했다. 표지 쪽의 내려받기 표시는 넣지 않았다."
+}
