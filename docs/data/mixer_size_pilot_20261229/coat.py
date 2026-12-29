@@ -26,7 +26,9 @@ for x in (0.25,0.50):
     t,k=re.subn(r'(fix pt2 .*density constant )\d+( radius constant )\S+',rf'\g<1>{dS*1000:.1f}\g<2>{rSm:.7f}',t); assert k==1
     mP,mS=n1*dP*fP*RP**3,n2*dS*fS*RS**3; w1=mP/(mP+mS)
     t,k=re.subn(r'pt1 0\.700000 pt2 0\.300000',f'pt1 {w1:.6f} pt2 {1-w1:.6f}',t); assert k==1
-    ne=round(nE*(1-x)); t=t.replace(f'particles_in_region {nE} ntry_mc 20000   # 층 B',f'particles_in_region {ne} ntry_mc 20000   # 층 B')
+    ne=round(nE*(1-x)); t=t.replace(f'particles_in_region {nE} ntry_mc 20000   # 층 B','particles_in_region ${ntg} ntry_mc 20000   # 층 B')
+    # 활물질이 커져 침대가 높아지면 몇 알이 붓는 자리에 든다 → 이미 든 개수를 세어 더한다 (particles_in_region = 영역 안의 총 개수)
+    a='fix insB all insert/pack'; assert t.count(a)==1; t=t.replace(a,f'variable nin equal count(all,ins_hi)\nvariable ntg equal ${{nin}}+{ne}\nprint "IN_REGION ${{nin}} TARGET ${{ntg}}"\n'+a)
     D=f'{W}/X{int(100*x)}_C'; os.makedirs(D,exist_ok=True); open(D+'/in.mixer','w',encoding='utf-8').write(t)
     for f in ('Drum.stl','Front.stl','Back.stl'): shutil.copy(f'{W}/M83_C/{f}',D)
     print(f'x={x} 껍질 {d:.4f} µm · 밀도 {dP:.3f} {dS:.3f} · 무게몫 {w1:.4f} · SE {ne}'); print(block(t,'fix mC all','fix m9 all'))
