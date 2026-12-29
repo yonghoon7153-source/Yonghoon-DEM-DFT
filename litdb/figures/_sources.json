@@ -7263,5 +7263,21 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "yang2026_diffpy_morph_model_independent_1d_comparison_pdf_diffraction": {
+  "figures": 64,
+  "generated": "2026-12-29",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography": {
+  "figures": 57,
+  "generated": "2026-12-29",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

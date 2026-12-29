@@ -1,0 +1,2144 @@
+{
+ "slug": "yang2026_diffpy_morph_model_independent_1d_comparison_pdf_diffraction",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-29",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "note_missing_check": "2026-12-29: 본문 그림 1–13 · SI 그림 S1–S6 · 표 S1 전부 · 본문 식 (1)–(19) · (21)–(23) · (26) · SI 식 가운데 카드가 쓰는 것 · 근거 문단 20 · 도구 크롭 20 장은 모두 설명글이 빠져 다시 자름",
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. PDFs of IrTe2 samples with various forms of substi- tution measured at 10 K (blue) and 300 K (red). The difference curves (green) are plotted below. All Rw values are computed on the grid r ∈[0 Å, 35 Å] with spacing dr = 0.01. (a) Sam- ples are rhodium-substituted Ir0.8Rh0.2Te2. (b) Platinum-substituted Ir0.95Pt0.05Te2. (c) Pure IrTe2. Plots (d), (e), and (f) have the same high-temperature PDF as (a), (b), and (c), respectively, but a “stretch- ing,” “scaling,” and “smearing” morph has been applied to the low-temperature PDF to best ﬁt the high-temperature target PDF.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    436.4
+   ],
+   "w": 1052,
+   "h": 1553,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.835,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. I(Q)’s of IrTe2 samples with various forms of substi- tution measured at 10 K (blue) and 300 K (red). The difference curves (green) are plotted below. All Rw values are computed on the grid Q ∈[0 Å−1, 12 Å−1] with spacing dQ = 0.02. (a) Rhodium- substituted Ir0.8Rh0.2Te2. (b) Platinum-substituted Ir0.95Pt0.05Te2. (c) Pure IrTe2. The I(Q)’s plotted in (a)–(c) were used to generate the PDFs in Figs. 1(a)–1(c). Plots (d), (e), and (f) have the same high- temperature I(Q) as (a), (b), and (c), respectively, but a stretch and scale morph has been applied to the low-temperature I(Q) to best ﬁt the high-temperature target I(Q).",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    64,
+    561.6,
+    450.3
+   ],
+   "w": 1050,
+   "h": 1611,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.877,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. Morphed PDFs of Ir0.8Rh0.2Te2 samples measured at 250 K (blue) plotted against unmorphed PDFs measured at 300 K (red). The difference curves (green) are plotted below. All Rw values are computed on the grid r ∈[0 Å, 35 Å] with spacing dr = 0.01. (a) No morph is applied. (b) A stretch and scale morph is applied to the lower-temperature PDF. (c) A stretch, scale, and smear morph is applied to the lower-temperature PDF. Plots (d), (e), and (f) are the same as (a), (b), and (c), respectively, zoomed into the region 30 ⩽r ⩽35 Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    420.4
+   ],
+   "w": 1052,
+   "h": 1486,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.866,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. (a) Rw (blue) and Pearson correlation coefﬁcient (red) computed between a morphed and target PDF from IrTe2 PDFs measured at temperatures ranging from 9 to 297 K. (b) The stretch parameter η found in each morph indicating thermal expansion. This parameter sharply drops above 263 K. The drop indicates contraction at the phase transition. Dashed lines are linear ﬁts to the low- and high-temperature regions.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    64,
+    561.6,
+    399.5
+   ],
+   "w": 1050,
+   "h": 1399,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.913,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. (a) Rw (blue) and PCC (red) after morphing the PDF from SrFe2As2 measured at T = 150 K onto the PDF measured at target at temperatures up to 246 K. (b) The stretch parameter η obtained from each morph. The dashed and dotted lines show best-ﬁt linear curves in the temperature ranges 156–192 K and 198–246 K, respectively. The slope gives the thermal expansion coefﬁcient in the respective temperature ranges. (c) The Rw’s obtained by ﬁtting a tetragonal (blue) and orthorhombic (red) structure to each PDF on the r-range [0.5 Å, 100 Å]. The black vertical dashed line is a guide to the eye at the ﬁrst measured point above the structural phase transition.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    549.3
+   ],
+   "w": 1052,
+   "h": 2023,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.912,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "FIG. 6. Plots of thermal expansion coefﬁcients [extracted using the approximation in Eq. (3)] at various temperatures. The samples involved are (a) Ir0.95Pt0.05Te2 and (b) IrTe2. Data are ﬁtted to Eq. (4) with parameters A, B, and \u0007D (see the text). The ﬁts have R2 values of (a) 0.7937 and (b) 0.4143.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    385.5
+   ],
+   "w": 1052,
+   "h": 1341,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.914,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "FIG. 7. I(Q)’s (a) and (b) and PDFs (c) and (d) of YSZ samples heated with a 30 W (plotted in blue) and 50 W (plotted in red) laser. Difference curves are plotted offset below in green. No morphs are applied in (a) and (c). stretch and scale morphs are applied to the lower-power (blue) signal in (a) to obtain the blue I(Q) in (b). stretch, scale, and smear morphs are applied to the lower-power signal in (c) to obtain the blue PDF in (d). The Rw is computed from the entire Q, or r, range plotted.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    62,
+    561.6,
+    335.4
+   ],
+   "w": 1050,
+   "h": 1140,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.857,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "FIG. 8. Strains computed by morphing 0 W YSZ PDF data (blue) and I(Q) data (red) to higher-power YSZ data. The corresponding temperature is given by the right axis.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    300.6
+   ],
+   "w": 1052,
+   "h": 987,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.932,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "FIG. 9. (a) Measured PbS nanocrystal PDF (blue) plotted against a computed PDF of the bulk PbS (red). (b) The red curve is now the bulk PbS PDF after applying the spherical nanoparticle shape morph. (c) The red curve is a PDF of a spherical PbS nanocrystal computed from the structural model using PDFGUI. A difference curve (green) is vertically offset below each plot.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    64,
+    298.6,
+    547.5
+   ],
+   "w": 1052,
+   "h": 2016,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.869,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "FIG. 10. I(Q)’s computed from the same diffraction image using the uncalibrated (blue) and calibrated (red) parameters are plotted in (a). In (b) stretch, scale, and shift morphs are applied to the uncalibrated data to maximize agreement with the calibrated data on Q ∈[0.55 Å, 4.05 Å]. For (c), the same morphs are used, but instead maximizing agreement on the Q region encompassing the ﬁrst three peaks (Q ∈[0.55 Å, 2.35 Å]). We include a difference curve (green) below each plot.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    62,
+    298.6,
+    574.4
+   ],
+   "w": 1052,
+   "h": 2136,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.896,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "FIG. 11. (a) I(Q)’s computed from the uncalibrated but morphed data (blue) and calibrated (red) alignment parameters. (b) The PDFs computed from the two I(Q)’s in (a). Difference curves (green) are vertically offset below.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    62,
+    561.6,
+    476.6
+   ],
+   "w": 1050,
+   "h": 1728,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.899,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 10,
+   "file": "fig_12.png",
+   "caption": "FIG. 12. (a),(d) The 1D scattering intensities of PbS nanoparti- cles dissolved in amide solution (blue), the raw signal from the empty solvent (red), and the sample signal with the background subtracted (green). Panels (b) and (e) show the resulting F(Q) functions ob- tained by running the green dataset from the panel above through PDFGETX3 and the blue curves in (c) and (f) show the resulting PDFs. Parameters rpoly = 0.9 and bgscale = 1 were used to obtain the curves in (b) and (c), and bgscale = 3.95 and rpoly = 1.78 were used to obtain the curves in (e) and (f). The latter numbers were obtained by DIFFPY.MORPH. In (c) and (f) the red curve shows the PDF calculated from a bulk PbS structure model [47]. The green curve is the difference plotted offset below.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    62,
+    561.6,
+    552.2
+   ],
+   "w": 1050,
+   "h": 2044,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.853,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 11,
+   "file": "fig_13.png",
+   "caption": "FIG. 13. (a) The 1D scattering intensities of NSWS measured at the XFEL over a narrow Q range (blue) and at the synchrotron over a wide Q range (red). (b) The F(Q) obtained from the XFEL I(Q) using PDFGETX3 and morphing (blue), and the target synchrotron F(Q) (red). (c) The PDFs obtained by the morphed XFEL F(Q) (blue) and target synchrotron F(Q) (red).",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    62,
+    298.6,
+    575.5
+   ],
+   "w": 1052,
+   "h": 2140,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.88,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "FIG. S1: The difference curve (red) between the PDFs of Ir0.8Rh0.2Te2 measured at 250 K minus the PDF measured at 300 K is plotted against the derivative (blue) of the 250 K PDF. The derivative has been rescaled by the grid spacing ∆r. The two curves are visually correlated, especially at high-r.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    60,
+    291.5,
+    306.7
+   ],
+   "w": 1088,
+   "h": 1028,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.859,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "FIG. S2: (a) Rw (blue) and PCC (red) from morphing the 9 K PDF onto PDFs at each temperature point for Ir0.8Rh0.2Te2 measured with x-rays at temperatures ranging from 9 K to 299 K. (b) The resulting stretch parameter η used in each morph. The curves are all relatively smooth when compared to Fig. 4, indicating no interesting structural change occurs across this temperature range.",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    60,
+    564.8,
+    427.1
+   ],
+   "w": 1091,
+   "h": 1530,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.916,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "FIG. S3: (a) Rw (blue) and PCC (red) from morphing the 10 K PDF onto PDFs at each temperature point for Ir0.95Pt0.05Te2 measured with x-rays at temperatures ranging from 10 K to 295 K. (b) The resulting stretch parameter η used in each morph. Like in Fig. S2, we see no interesting structural change in this temperature range.",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    444,
+    564.8,
+    786.5
+   ],
+   "w": 1091,
+   "h": 1428,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.915,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "FIG. S4: (a) CIr,T e(Q) (blue) and Cϵ Ir,T e(Q) (red) computed for ϵ = 0.01. A scale and stretch morph has been applied to CIr,T e(Q). The difference curve (green) is scaled ×1000. (b) The same plot as (a), but for ϵ = 0.001. All Rw values are computed on the grid Q ∈[0 ˚A, 250 ˚A] with grid spacing dQ = 0.01.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    60,
+    291.5,
+    441.0
+   ],
+   "w": 1088,
+   "h": 1588,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.914,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "FIG. S5: The G(r) stretches, 1 + ηgr, and reciprocal of the I(Q) stretches, (1 + ηiq)−1, for the Ir0.8Rh0.2Te2 sample (blue) and the Ir0.95Pt0.05Te2 sample (red). The correlation coefficients are 0.99980 for Ir0.8Rh0.2Te2 and 0.99993 for Ir0.95Pt0.05Te2.",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    60,
+    564.8,
+    370.4
+   ],
+   "w": 1091,
+   "h": 1294,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.926,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "FIG. S6: The angle-averaged nanoparticle characteristic function γto",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    60,
+    291.5,
+    382.0
+   ],
+   "w": 1088,
+   "h": 1342,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.918,
+   "recrop": "2026-12-29 듀엣2: 설명글 끝까지 넣어 다시 자름 (도구 크롭은 그림만 있고 설명글이 없었음)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 5,
+   "file": "tab_S1.png",
+   "caption": "TABLE S1: Test of the effects of the Q dependence of the x-ray form factor on the accuracy of the diffpy.morph parameters, η (stretch) and s (scale). If the approximation is good we expect s to be close to unity and η to be close to −ϵ. We also expect Rw to be small. These conditions are satisfied for reasonable strains of 0.01 and 0.001. We also find that the error scales with ϵ.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    457,
+    291.5,
+    623
+   ],
+   "w": 1088,
+   "h": 692,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.867,
+   "recrop": "2026-12-29 듀엣2: 표와 설명글을 여백 고르게 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e1-2",
+   "kind": "equation",
+   "label": "eq1-2",
+   "page": 5,
+   "file": "eq_1-2.png",
+   "caption": "식 (1)–(2) 선 열팽창 계수 β(Ta) = [η(Tb) − η(Ta)] / {(Tb − Ta)[1 + η(Ta)]} ≈ Δη/ΔT",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    354,
+    561.6,
+    409
+   ],
+   "w": 1050,
+   "h": 230,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.955,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 5,
+   "file": "eq_3.png",
+   "caption": "식 (3) β(T) ≈ ∂η/∂T — Fig. 6 의 세로값을 정의하는 식",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    679,
+    561.6,
+    710
+   ],
+   "w": 1050,
+   "h": 130,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.976,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 6,
+   "file": "eq_4.png",
+   "caption": "식 (4) 준조화 모형 β(T; A, B, θD) = A·(T/θD)³∫…dx / [1 − BT exp(−θD/2T)]",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    444,
+    298.6,
+    484
+   ],
+   "w": 1052,
+   "h": 167,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.945,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e5-6",
+   "kind": "equation",
+   "label": "eq5-6",
+   "page": 7,
+   "file": "eq_5-6.png",
+   "caption": "식 (5)–(6) ΔT ≈ ηgr/β · T = 298 K + ΔT",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    470,
+    298.6,
+    501
+   ],
+   "w": 1052,
+   "h": 204,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.977,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함) · 두 식을 이어 붙임",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      46.5,
+      470,
+      298.6,
+      501
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      46.5,
+      556,
+      298.6,
+      571
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e7-8",
+   "kind": "equation",
+   "label": "eq7-8",
+   "page": 7,
+   "file": "eq_7-8.png",
+   "caption": "식 (7)–(8) I(Q) 의 늘임에서 변형 ε = (1 + ηiq)⁻¹ − 1 · ΔT ≈ [(1 + ηiq)⁻¹ − 1]/β",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    675,
+    298.6,
+    691
+   ],
+   "w": 1052,
+   "h": 208,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.974,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함) · 두 식을 이어 붙임",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      46.5,
+      675,
+      298.6,
+      691
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      46.5,
+      725,
+      298.6,
+      756
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq9",
+   "page": 9,
+   "file": "eq_9.png",
+   "caption": "식 (9) εD = (Dcal − Dunc)/Dunc ≈ −η — 검출기 거리 보정",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    664,
+    298.6,
+    695
+   ],
+   "w": 1052,
+   "h": 130,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.97,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq10",
+   "page": 11,
+   "file": "eq_10.png",
+   "caption": "식 (10) 배율 Gm(r; s) = s·G(r)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    551,
+    561.6,
+    566
+   ],
+   "w": 1050,
+   "h": 64,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.957,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e11-12",
+   "kind": "equation",
+   "label": "eq11-12",
+   "page": 11,
+   "file": "eq_11-12.png",
+   "caption": "식 (11)–(12) 늘임 r′ = r/(1 + η) · Gm(r; η) = G(r/(1 + η))",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    729,
+    561.6,
+    762
+   ],
+   "w": 1052,
+   "h": 291,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.98,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함) · 두 쪽을 이어 붙임",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      309.6,
+      729,
+      561.6,
+      762
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      46.5,
+      81,
+      298.6,
+      115
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq13",
+   "page": 12,
+   "file": "eq_13.png",
+   "caption": "식 (13) 가우스 번짐 함수 Tσ(r)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    284,
+    298.6,
+    324
+   ],
+   "w": 1052,
+   "h": 167,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.965,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq14",
+   "page": 12,
+   "file": "eq_14.png",
+   "caption": "식 (14) 번짐 Rm(r; σ) = (R ⊛ Tσ)(r + rc)/√(2πσ²)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    406,
+    298.6,
+    438.6
+   ],
+   "w": 1052,
+   "h": 137,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.958,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq15",
+   "page": 12,
+   "file": "eq_15.png",
+   "caption": "식 (15) G(r) = R(r)/r − 4πrρ0 (덩어리 재료)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    118,
+    561.6,
+    145
+   ],
+   "w": 1050,
+   "h": 114,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.97,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq16",
+   "page": 12,
+   "file": "eq_16.png",
+   "caption": "식 (16) 가로 · 세로 이동",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    413,
+    561.6,
+    428
+   ],
+   "w": 1050,
+   "h": 64,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.948,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e17-19",
+   "kind": "equation",
+   "label": "eq17-19",
+   "page": 12,
+   "file": "eq_17-19.png",
+   "caption": "식 (17)–(19) 나노입자 모양: Gnano ≈ γ0(r)·Gbulk · 곱하기 · 거꾸로 나누기",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    530.5,
+    561.6,
+    545
+   ],
+   "w": 1050,
+   "h": 268,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.945,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함) · 세 식을 이어 붙임",
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      309.6,
+      530.5,
+      561.6,
+      545
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      309.6,
+      625,
+      561.6,
+      639.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      309.6,
+      673,
+      561.6,
+      703
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e21-23",
+   "kind": "equation",
+   "label": "eq21-23",
+   "page": 13,
+   "file": "eq_21-23.png",
+   "caption": "식 (21)–(23) 다항식 격자 변형 (squeeze) Δr = Σ aₖrᵏ · r′ = r + Δr · Gm(r′) = G(r)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    558,
+    298.6,
+    575
+   ],
+   "w": 1052,
+   "h": 213,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.947,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함) · 세 식을 이어 붙임",
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      46.5,
+      558,
+      298.6,
+      575
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      46.5,
+      642.5,
+      298.6,
+      657
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      46.5,
+      690.5,
+      298.6,
+      705
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "e26",
+   "kind": "equation",
+   "label": "eq26",
+   "page": 14,
+   "file": "eq_26.png",
+   "caption": "식 (26) 사용자 함수 변형 (funcxy) f = (f0, f1)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    276.5,
+    298.6,
+    291.5
+   ],
+   "w": 1052,
+   "h": 63,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.894,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS1-S2",
+   "kind": "equation",
+   "label": "eqS1-S2",
+   "page": 1,
+   "file": "eq_S1-S2.png",
+   "caption": "식 (S1)–(S2) Rw = √[Σw(ft − fm)² / Σw·ft²] · w = 1 (분모는 표적)",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    641,
+    291.5,
+    721
+   ],
+   "w": 1088,
+   "h": 335,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.958,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS3-S4",
+   "kind": "equation",
+   "label": "eqS3-S4",
+   "page": 1,
+   "file": "eq_S3-S4.png",
+   "caption": "식 (S3)–(S4) 피어슨 상관계수 PCC 와 평균",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    514,
+    564.8,
+    622
+   ],
+   "w": 1091,
+   "h": 451,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.952,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS16-S17",
+   "kind": "equation",
+   "label": "eqS16-S17",
+   "page": 3,
+   "file": "eq_S16-S17.png",
+   "caption": "식 (S16)–(S17) 등방 팽창 뒤의 PDF G′(r) = G(r/(1 + ε))/(1 + ε)²",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    213,
+    564.8,
+    272
+   ],
+   "w": 1091,
+   "h": 247,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.954,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS20-S23",
+   "kind": "equation",
+   "label": "eqS20-S23",
+   "page": 4,
+   "file": "eq_S20-S23.png",
+   "caption": "식 (S20)–(S23) 중성자 I(Q): 팽창 뒤 I((1 + ε)Q) · 늘임 ηiq = 1/(1 + ε) − 1 ≈ −ε",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    556,
+    291.5,
+    694
+   ],
+   "w": 1088,
+   "h": 576,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.951,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS33",
+   "kind": "equation",
+   "label": "eqS33",
+   "page": 5,
+   "file": "eq_S33.png",
+   "caption": "식 (S33) 1 + ηgr = 1/(1 + ηiq)",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    494,
+    564.8,
+    527
+   ],
+   "w": 1091,
+   "h": 138,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.979,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS63-S64",
+   "kind": "equation",
+   "label": "eqS63-S64",
+   "page": 7,
+   "file": "eq_S63-S64.png",
+   "caption": "식 (S63)–(S64) 원자 변위 u² = 온도 몫 + 정적 몫 · 디바이 모형의 온도 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    243,
+    564.8,
+    372
+   ],
+   "w": 1091,
+   "h": 538,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.944,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS78",
+   "kind": "equation",
+   "label": "eqS78",
+   "page": 8,
+   "file": "eq_S78.png",
+   "caption": "식 (S78) 번짐은 가우스 봉우리마다 분산을 σ² 만큼 늘린다",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    625,
+    291.5,
+    662
+   ],
+   "w": 1088,
+   "h": 155,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.951,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS117-S119",
+   "kind": "equation",
+   "label": "eqS117-S119",
+   "page": 10,
+   "file": "eq_S117-S119.png",
+   "caption": "식 (S117)–(S119) 거리 D · D′ 로 셈한 Q · Q′ 와 εD = (D′ − D)/D",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    205,
+    564.8,
+    370
+   ],
+   "w": 1091,
+   "h": 688,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.956,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "eS122-S123",
+   "kind": "equation",
+   "label": "eqS122-S123",
+   "page": 10,
+   "file": "eq_S122-S123.png",
+   "caption": "식 (S122)–(S123) 거리 오차를 Q 의 5차 다항식으로 · 작은 Q 에서 Q′ ≈ (1 − εD)Q",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    522,
+    564.8,
+    672
+   ],
+   "w": 1091,
+   "h": 625,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.926,
+   "recrop": "2026-12-29 듀엣2: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p02_caution",
+   "kind": "text",
+   "label": "p02_caution",
+   "page": 2,
+   "file": "txt_p02_caution.png",
+   "caption": "p.2 — 저자의 유보: 과적합을 피하고 변형이 물리적으로 말이 되는지 볼 것 · 로렌츠 봉우리에 가우스 번짐 금지 · 비등방 재료의 값은 조심",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    273.9,
+    561.6,
+    343.0
+   ],
+   "w": 1050,
+   "h": 288,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.821,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 2,
+     "bbox": [
+      309.6,
+      273.9,
+      363.5,
+      285.3
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 2,
+     "bbox": [
+      539.4,
+      332.4,
+      561.6,
+      343.0
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p02_rw_order",
+   "kind": "text",
+   "label": "p02_rw_order",
+   "page": 2,
+   "file": "txt_p02_rw_order.png",
+   "caption": "p.2–3 — 변형 전 Rw 의 차례 (b) 0.6463 > (a) 0.5661 > (c) 0.4764 는 틀린 짐작을 준다 · 변형 뒤에 순수 IrTe2 만 전이가 드러나고 앞 연구의 구조 모형이 확인 [25]",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    571.8,
+    561.6,
+    640.8
+   ],
+   "w": 1052,
+   "h": 540,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.843,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      309.6,
+      571.8,
+      561.6,
+      640.8
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      46.5,
+      491.6,
+      298.6,
+      549.2
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 2,
+     "bbox": [
+      309.6,
+      571.8,
+      416.7,
+      583.2
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 2,
+     "bbox": [
+      420.7,
+      630.2,
+      561.6,
+      640.8
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 3,
+     "bbox": [
+      232.6,
+      538.6,
+      298.6,
+      549.2
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p04_first_peak",
+   "kind": "text",
+   "label": "p04_first_peak",
+   "page": 4,
+   "file": "txt_p04_first_peak.png",
+   "caption": "p.4 — 전이가 없을 때 남는 곳은 첫 봉우리 2.7 Å (상관 운동) · 특징을 골라 지울 수 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    594.7,
+    298.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 671,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.831,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 4,
+     "bbox": [
+      76.6,
+      744.8,
+      298.6,
+      755.4
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p04_transition",
+   "kind": "text",
+   "label": "p04_transition",
+   "page": 4,
+   "file": "txt_p04_transition.png",
+   "caption": "p.4 — Rw 가 263 K 부터 가파르고 283 K 뒤 느려짐 · 문헌 전이 280 K 부근 [27]",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    533.3,
+    561.6,
+    659.7
+   ],
+   "w": 1050,
+   "h": 527,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.824,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 4,
+     "bbox": [
+      444.5,
+      649.1,
+      561.6,
+      659.7
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p05_expansion",
+   "kind": "text",
+   "label": "p05_expansion",
+   "page": 5,
+   "file": "txt_p05_expansion.png",
+   "caption": "p.5 — IrTe2 7.90 ± 0.08 ×10⁻⁶ K⁻¹ (107–263 K) · 1.4 ± 0.9 ×10⁻⁵ K⁻¹ (283–297 K) · 오차 = 늘임 1σ 를 직선 맞춤에 옮긴 것",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    434.8,
+    561.6,
+    526.8
+   ],
+   "w": 1050,
+   "h": 385,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.842,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 5,
+     "bbox": [
+      309.6,
+      434.8,
+      396.3,
+      446.2
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 5,
+     "bbox": [
+      435.3,
+      516.2,
+      561.6,
+      526.8
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p05_anisotropic",
+   "kind": "text",
+   "label": "p05_anisotropic",
+   "page": 5,
+   "file": "txt_p05_anisotropic.png",
+   "caption": "p.5 — 늘임은 등방에 가까울수록 맞다 · 크게 비등방이면 (전이 부근) 열팽창을 못 지운다",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    526.5,
+    561.6,
+    629.9
+   ],
+   "w": 1050,
+   "h": 432,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.828,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 5,
+     "bbox": [
+      451.0,
+      619.3,
+      561.6,
+      629.9
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p05_fig6",
+   "kind": "text",
+   "label": "p05_fig6",
+   "page": 5,
+   "file": "txt_p05_fig6.png",
+   "caption": "p.5 — Fig. 6 은 중앙 차분으로 구한 β(T)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    709.2,
+    561.6,
+    755.4
+   ],
+   "w": 1050,
+   "h": 193,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.835,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 5,
+     "bbox": [
+      309.6,
+      709.2,
+      366.4,
+      720.6
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 5,
+     "bbox": [
+      543.9,
+      744.8,
+      561.6,
+      755.4
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p06_debye",
+   "kind": "text",
+   "label": "p06_debye",
+   "page": 6,
+   "file": "txt_p06_debye.png",
+   "caption": "p.6 — Pt 시료 θD 233 ± 29 K · 순수 IrTe2 39 ± 24 K 는 믿지 않는다 (R² 0.4143)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    594.7,
+    298.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 671,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.83,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 6,
+     "bbox": [
+      46.5,
+      594.7,
+      244.5,
+      606.1
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 6,
+     "bbox": [
+      260.7,
+      744.8,
+      298.6,
+      755.4
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p07_ysz_beta",
+   "kind": "text",
+   "label": "p07_ysz_beta",
+   "page": 7,
+   "file": "txt_p07_ysz_beta.png",
+   "caption": "p.7 — YSZ β = 11.29 ×10⁻⁶ K⁻¹ (광학 팽창계) · 이 값으로 온도를 셈함",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    374.9,
+    298.6,
+    444.0
+   ],
+   "w": 1052,
+   "h": 288,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.827,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 7,
+     "bbox": [
+      264.9,
+      433.4,
+      298.6,
+      444.0
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p07_ysz_agree",
+   "kind": "text",
+   "label": "p07_ysz_agree",
+   "page": 7,
+   "file": "txt_p07_ysz_agree.png",
+   "caption": "p.7 — G(r) 와 I(Q) 두 셈의 일치 · 가장 큰 차 <0.3 % (38 W)",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    67.6,
+    561.6,
+    159.6
+   ],
+   "w": 1050,
+   "h": 385,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.846,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 7,
+     "bbox": [
+      497.4,
+      149.0,
+      561.6,
+      159.6
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p07_pbs_radius",
+   "kind": "text",
+   "label": "p07_pbs_radius",
+   "page": 7,
+   "file": "txt_p07_pbs_radius.png",
+   "caption": "p.7–8 — PbS 반지름 24.5 ± 0.1 Å (모양 변형) ↔ 23.9 ± 0.6 Å (PDFgui) · 몇 초",
+   "rotated_deg": 0,
+   "bbox": [
+    309.6,
+    663.4,
+    561.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 492,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.845,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      309.6,
+      663.4,
+      561.6,
+      755.4
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      46.5,
+      571.8,
+      298.6,
+      595.0
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 7,
+     "bbox": [
+      309.6,
+      663.4,
+      400.5,
+      674.8
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 8,
+     "bbox": [
+      137.7,
+      584.4,
+      298.6,
+      595.0
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p09_distance",
+   "kind": "text",
+   "label": "p09_distance",
+   "page": 9,
+   "file": "txt_p09_distance.png",
+   "caption": "p.9 — 첫 세 봉우리로 맞춘 η = 0.134 ↔ εD = −0.139 (<4 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    697.8,
+    298.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 396,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.853,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      46.5,
+      697.8,
+      298.6,
+      755.4
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      309.6,
+      491.6,
+      561.6,
+      526.3
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 9,
+     "bbox": [
+      346.8,
+      515.7,
+      561.6,
+      526.3
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p10_target",
+   "kind": "text",
+   "label": "p10_target",
+   "page": 10,
+   "file": "txt_p10_target.png",
+   "caption": "p.10 — PDFGetter 를 변형 함수로 · 표적은 PbS 구조 모형에서 셈한 PDF · \"real structural signal could not be lost\" (매개변수 둘만 맞춘다는 근거)",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    525.9,
+    298.6,
+    583.6
+   ],
+   "w": 1052,
+   "h": 493,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.853,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      46.5,
+      525.9,
+      298.6,
+      583.6
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      46.5,
+      629.0,
+      298.6,
+      686.7
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 10,
+     "bbox": [
+      46.5,
+      525.9,
+      149.7,
+      537.3
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 10,
+     "bbox": [
+      201.6,
+      573.0,
+      298.6,
+      583.6
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 10,
+     "bbox": [
+      46.5,
+      629.0,
+      134.2,
+      640.4
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 10,
+     "bbox": [
+      145.8,
+      676.1,
+      298.6,
+      686.7
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p11_nsws",
+   "kind": "text",
+   "label": "p11_nsws",
+   "page": 11,
+   "file": "txt_p11_nsws.png",
+   "caption": "p.11 — Na2.9Sb0.9W0.1S4: XFEL Qmax 10.85 · 방사광 F(Q) 를 표적으로 · 다항식 squeeze 도 함께 · 봉우리가 조금 넓음",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    629.0,
+    298.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 731,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.842,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      46.5,
+      629.0,
+      298.6,
+      755.4
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      309.6,
+      79.1,
+      561.6,
+      125.3
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 11,
+     "bbox": [
+      46.5,
+      629.0,
+      250.4,
+      640.4
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 11,
+     "bbox": [
+      309.6,
+      79.1,
+      378.2,
+      90.5
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 11,
+     "bbox": [
+      460.9,
+      114.7,
+      561.6,
+      125.3
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p14_order_grid",
+   "kind": "text",
+   "label": "p14_order_grid",
+   "page": 14,
+   "file": "txt_p14_order_grid.png",
+   "caption": "p.14 — 변형의 정해진 차례 · 서로 다른 격자는 겹치는 구간에서 넓은 간격으로 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    709.2,
+    298.6,
+    755.4
+   ],
+   "w": 1052,
+   "h": 887,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.841,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "parts": [
+    {
+     "page": 14,
+     "bbox": [
+      46.5,
+      709.2,
+      298.6,
+      755.4
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      309.6,
+      67.6,
+      561.6,
+      113.8
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      309.6,
+      278.6,
+      561.6,
+      393.5
+     ]
+    }
+   ],
+   "masked": [
+    {
+     "page": 14,
+     "bbox": [
+      354.8,
+      103.2,
+      561.6,
+      113.8
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 14,
+     "bbox": [
+      368.6,
+      382.9,
+      561.6,
+      393.5
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_p15_scope",
+   "kind": "text",
+   "label": "p15_scope",
+   "page": 15,
+   "file": "txt_p15_scope.png",
+   "caption": "p.15 — 분말 회절과 PDF 밖은 충분히 시험하지 않았다",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    252.7,
+    298.6,
+    310.3
+   ],
+   "w": 1052,
+   "h": 242,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.861,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 15,
+     "bbox": [
+      46.5,
+      252.7,
+      198.6,
+      264.1
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 15,
+     "bbox": [
+      126.4,
+      299.7,
+      298.6,
+      310.3
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_s03_uniform",
+   "kind": "text",
+   "label": "s03_uniform",
+   "page": 3,
+   "file": "txt_s03_uniform.png",
+   "caption": "SI p.3 — 늘임 식은 고른 팽창에만 엄밀 · 비등방 · 분자 고체는 좋은 어림이 아닐 것",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    393.0,
+    564.8,
+    462.1
+   ],
+   "w": 1091,
+   "h": 289,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.847,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_s05_slopes",
+   "kind": "text",
+   "label": "s05_slopes",
+   "page": 5,
+   "file": "txt_s05_slopes.png",
+   "caption": "SI p.5 — 온도 끝 (Rh 295 · Pt 299 K) 과 기울기 \"within 1.14 %\" (그림은 1.0153 · 0.9886)",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    557.2,
+    564.8,
+    683.5
+   ],
+   "w": 1091,
+   "h": 528,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.869,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 5,
+     "bbox": [
+      303.2,
+      557.2,
+      478.7,
+      568.6
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 5,
+     "bbox": [
+      344.5,
+      672.9,
+      564.8,
+      683.5
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_s07_smear",
+   "kind": "text",
+   "label": "s07_smear",
+   "page": 7,
+   "file": "txt_s07_smear.png",
+   "caption": "SI p.7 — σ² ≥ 0 이라 낮은 온도 → 높은 온도로 · 봉우리마다 다른 번짐의 \"평균\" 만 잡음",
+   "rotated_deg": 0,
+   "bbox": [
+    303.2,
+    520.4,
+    564.8,
+    659.3
+   ],
+   "w": 1091,
+   "h": 579,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.871,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "masked": [
+    {
+     "page": 7,
+     "bbox": [
+      303.2,
+      520.4,
+      427.1,
+      531.8
+     ],
+     "why": "이웃 문장"
+    },
+    {
+     "page": 7,
+     "bbox": [
+      406.7,
+      648.7,
+      564.8,
+      659.3
+     ],
+     "why": "이웃 문장"
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  },
+  {
+   "key": "t_s01_weight",
+   "kind": "text",
+   "label": "s01_weight",
+   "page": 1,
+   "file": "txt_s01_weight.png",
+   "caption": "SI p.1 — 이웃 점이 독립이 아니라 Rw 는 엄밀한 통계량이 아니다",
+   "rotated_deg": 0,
+   "bbox": [
+    30.5,
+    752.0,
+    291.5,
+    798.2
+   ],
+   "w": 1091,
+   "h": 254,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.869,
+   "recrop": "2026-12-29 듀엣2: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 · 두 칸을 이어 붙임",
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      30.5,
+      752.0,
+      291.5,
+      798.2
+     ]
+    },
+    {
+     "page": 1,
+     "bbox": [
+      303.2,
+      490.8,
+      564.8,
+      502.8
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-29 듀엣2 (카드 쓴 세션) 가 모음과 원 크기로 열어 처음 · 끝 줄 · 축 · 식 번호 · 이웃 글 섞임을 확인"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 523편 · 생성 2026-12-28
+> digest 524편 · 생성 2026-12-29
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -467,7 +467,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (102편)
+## 기타 (103편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -499,6 +499,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `hartel2026_reaction_current_distribution_high_loading_ncm83_argyrodite_operando_hexrd` | 전도도가 세 배 높은 SE 를 쓴 두꺼운 양극이 첫 충전 뒤쪽에서 두께 방향으로 더 고르게 반응했고, 이 차례는 δ (회로를 닫는 순간의 반응 분포를 말하는 수) 가 가리킨 대로다 — NCM83 : 황화물 SE 80 : 20 · 7 mAh/cm² · C/10 의 operando HEXRD 에서 충전 끝의 분리막 쪽 − 집 | experiment + 이론 셈 (복합 양극 composite cathode 의 두께 방향 반응 분포 · o | 2026-12-28 | 🖼 44 |
 | `hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis` | 온간 등방 가압 (600 MPa · 150 °C) 의 유지 시간을 1 → 60 초로 늘리면 방전 용량이 약 80 → 125 mAh/g 으로 늘고 임피던스 첫 호의 저항 R2 가 39 → 18 Ω 으로 줄지만, 60 → 1800 초에는 용량이 2–3 mAh/g 만 는다 — CT 로 센 빈 곳 + 탄소의 몫은 0.029 →  | experiment - warm isostatic pressing (WIP) densification / c | 2026-12-27 | 🖼 33 |
 | `hersey1975_ordered_mixing_concept` | 정렬 혼합 (ordered mixing) — 점착 · 상호작용하는 미분은 "무작위로 섞이는 것" 이 아니라 큰 운반 입자 표면에 붙어 단위체를 이루며 (무질서 → 질서) 섞인다 · 단층 부착 수 n = 4fD²/d² · 미분이 모자라면 다성분 · 넘치면 "정렬 단위체 + 남는 미분" 의 이원 혼합 · 정렬 혼합물은 무작위 | theory (powder mixing concept — ordered vs random mixing of  | 2026-10-13 | 🖼 1 |
+| `hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography` | 고체 Na–S 셀의 힘을 도는 동안 재면 부피가 숨 쉬는 때와 충전 끝의 이상 (둘째 봉우리) 을 읽을 수 있지만, 셀 전체의 합이라 어느 자리가 접촉을 잃었는지는 말하지 않는다 [카드 해석] — 저자는 접촉 손실을 X선 영상에서 이끌어 내고, 길어진 충전과 힘의 둘째 봉우리를 그와 맞는 자료로 든다 · 처음 50 MPa | experiment (고체 Na–S 셀 · 도는 동안의 스택압 stack pressure force sens | 2026-12-29 | 🖼 57 |
 | `hollmann2025_tabpfn_tabular_foundation_model` | Hollmann 2025 — TabPFN: 소데이터 표형(tabular) 파운데이션 모델 (Nature) |  | — | — |
 | `hong2026_cbd_viscoelasticity_springback` | Hong 2026 (Energy Storage Materials, ENSM 105321) — CBD 점탄성이 단결정 cathode의 시간의존 Spring-Back을 억제 | FEM·digital-twin | 2026-07-28 | — |
 | `hou2022_mechanofusion_coating_bulk_charging_pathways_ni_rich` | 같은 Ni-rich NMC 분말의 미분으로 이차입자를 건식 자기코팅하면 표면의 고충전 영역이 줄고 내부 균열의 위치가 달라진다 — 초기 용량보다 고전압 반복 충전의 유지율에서 이득이 보이며, 등방 수송 껍질은 관측을 설명하는 FEA 가정이다 — Dong Hou et al. (PNAS 2022) | 실험 (건식 자기코팅·화학 탈리튬·액체 반쪽전지·3D XANES-TXM·SXRD) + FEM (2D 단일 다 | 2026-11-29 | 🖼 19 |

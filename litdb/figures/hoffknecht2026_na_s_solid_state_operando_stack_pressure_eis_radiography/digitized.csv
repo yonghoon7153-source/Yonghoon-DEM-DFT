@@ -1,0 +1,2232 @@
+# 판독값 · 원 래스터에서 축 틀과 눈금으로 맞추고 색으로 좇음 · 오차는 카드 §4-H
+figure,series,x_name,x,y_name,y,y_unit,note
+S2,NPS,cycle,1,discharge,1165.1,mAh/g,
+S2,NPS,cycle,1,charge,462.8,mAh/g,
+S2,NPS,cycle,2,discharge,460,mAh/g,
+S2,NPS,cycle,2,charge,406.6,mAh/g,
+S2,NPS,cycle,3,discharge,415,mAh/g,
+S2,NPS,cycle,3,charge,389.7,mAh/g,
+S2,NPS,cycle,4,discharge,392.5,mAh/g,
+S2,NPS,cycle,4,charge,375.6,mAh/g,
+S2,NPS,cycle,5,discharge,378.4,mAh/g,
+S2,NPS,cycle,5,charge,362.9,mAh/g,
+S2,NPS,cycle,6,discharge,362.9,mAh/g,
+S2,NPS,cycle,6,charge,354.5,mAh/g,
+S2,NPS,cycle,7,discharge,348.9,mAh/g,
+S2,NPS,cycle,7,charge,343.2,mAh/g,
+S2,NPS,cycle,8,discharge,336.2,mAh/g,
+S2,NPS,cycle,8,charge,348.9,mAh/g,
+S2,NPS,cycle,9,discharge,334.8,mAh/g,
+S2,NPS,cycle,9,charge,332,mAh/g,
+S2,NPS,cycle,10,discharge,317.9,mAh/g,
+S2,NPS,cycle,10,charge,315.1,mAh/g,
+S2,NPS,cycle,11,discharge,298.2,mAh/g,
+S2,NPS,cycle,11,charge,299.6,mAh/g,
+S2,NPS,cycle,12,discharge,286.9,mAh/g,
+S2,NPS,cycle,12,charge,291.2,mAh/g,
+S2,NPS,cycle,13,discharge,278.5,mAh/g,
+S2,NPS,cycle,13,charge,271.5,mAh/g,
+S2,NPS,cycle,14,discharge,258.8,mAh/g,
+S2,NPS,cycle,14,charge,261.6,mAh/g,
+S2,NPS,cycle,15,discharge,254.6,mAh/g,
+S2,NPS,cycle,15,charge,257.4,mAh/g,
+S2,NPS,cycle,16,discharge,243.3,mAh/g,
+S2,NPS,cycle,16,charge,264.4,mAh/g,
+S2,NPS,cycle,17,discharge,241.9,mAh/g,
+S2,NPS,cycle,17,charge,268.6,mAh/g,
+S2,NPS,cycle,18,discharge,247.5,mAh/g,
+S2,NPS,cycle,18,charge,405.2,mAh/g,
+S2,NPS,cycle,19,discharge,312.3,mAh/g,
+S2,NPS,cycle,19,charge,335,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NPS,cycle,20,discharge,294,mAh/g,
+S2,NPS,cycle,20,charge,296.8,mAh/g,
+S2,NPS,cycle,21,discharge,250.4,mAh/g,
+S2,NPS,cycle,21,charge,263,mAh/g,
+S2,NPS,cycle,22,discharge,232.1,mAh/g,
+S2,NPS,cycle,22,charge,212,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NPS,cycle,23,discharge,208.1,mAh/g,
+S2,NPS,cycle,23,charge,250.4,mAh/g,
+S2,NPS,cycle,24,discharge,227.8,mAh/g,
+S2,NPS,cycle,24,charge,303.8,mAh/g,
+S2,NPS,cycle,25,discharge,244.7,mAh/g,
+S2,NPS,cycle,25,charge,213,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NPS,cycle,26,discharge,182.8,mAh/g,
+S2,NPS,cycle,26,charge,237.7,mAh/g,
+S2,NPS,cycle,27,discharge,188.4,mAh/g,
+S2,NPS,cycle,27,charge,184.2,mAh/g,
+S2,NPS,cycle,28,discharge,157.5,mAh/g,
+S2,NPS,cycle,28,charge,203.9,mAh/g,
+S2,NPS,cycle,29,discharge,160.3,mAh/g,
+S2,NPS,cycle,29,charge,210.9,mAh/g,
+S2,NPS,cycle,30,discharge,161.7,mAh/g,
+S2,NPS,cycle,30,charge,232.1,mAh/g,
+S2,NPS,cycle,31,discharge,174.4,mAh/g,
+S2,NPS,cycle,31,charge,246.1,mAh/g,
+S2,NPS,cycle,32,discharge,188.4,mAh/g,
+S2,NPS,cycle,32,charge,198.3,mAh/g,
+S2,NPS,cycle,33,discharge,163.1,mAh/g,
+S2,NPS,cycle,33,charge,257.4,mAh/g,
+S2,NPS,cycle,34,discharge,182.8,mAh/g,
+S2,NPS,cycle,34,charge,265.8,mAh/g,
+S2,NPS,cycle,35,discharge,194.1,mAh/g,
+S2,NPS,cycle,35,charge,347.5,mAh/g,
+S2,NPS,cycle,36,discharge,222.2,mAh/g,
+S2,NPS,cycle,36,charge,410.8,mAh/g,
+S2,NPS,cycle,37,discharge,227.8,mAh/g,
+S2,NPS,cycle,37,charge,358.7,mAh/g,
+S2,NPS,cycle,38,discharge,222.2,mAh/g,
+S2,NPS,cycle,38,charge,353.1,mAh/g,
+S2,NPS,cycle,39,discharge,216.6,mAh/g,
+S2,NPS,cycle,39,charge,106.8,mAh/g,
+S2,NPS,cycle,40,discharge,102.6,mAh/g,
+S2,NPS,cycle,40,charge,286.9,mAh/g,
+S2,NPS,cycle,41,discharge,177.2,mAh/g,
+S2,NPS,cycle,41,charge,234.9,mAh/g,
+S2,NPS,cycle,42,discharge,174.4,mAh/g,
+S2,NPS,cycle,42,charge,322.1,mAh/g,
+S2,NPS,cycle,43,discharge,196.9,mAh/g,
+S2,NPS,cycle,43,charge,188.4,mAh/g,
+S2,NPS,cycle,44,discharge,129.3,mAh/g,
+S2,NPS,cycle,44,charge,282.7,mAh/g,
+S2,NPS,cycle,45,discharge,167.3,mAh/g,
+S2,NPS,cycle,45,charge,207,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NPS,cycle,46,discharge,161.7,mAh/g,
+S2,NPS,cycle,46,charge,140.6,mAh/g,
+S2,NPS,cycle,47,discharge,115.3,mAh/g,
+S2,NPS,cycle,47,charge,44.9,mAh/g,
+S2,NPS,cycle,48,discharge,44.9,mAh/g,
+S2,NPS,cycle,48,charge,39.3,mAh/g,
+S2,NPS,cycle,49,discharge,39.3,mAh/g,
+S2,NPS,cycle,49,charge,36.4,mAh/g,
+S2,NPS,cycle,50,discharge,36.4,mAh/g,
+S2,NPS,cycle,50,charge,35,mAh/g,
+S2,NPS-Cl,cycle,1,discharge,1218.3,mAh/g,
+S2,NPS-Cl,cycle,1,charge,220.9,mAh/g,
+S2,NPS-Cl,cycle,2,discharge,239.2,mAh/g,
+S2,NPS-Cl,cycle,2,charge,192.7,mAh/g,
+S2,NPS-Cl,cycle,3,discharge,205.4,mAh/g,
+S2,NPS-Cl,cycle,3,charge,181.5,mAh/g,
+S2,NPS-Cl,cycle,4,discharge,189.9,mAh/g,
+S2,NPS-Cl,cycle,4,charge,174.5,mAh/g,
+S2,NPS-Cl,cycle,5,discharge,181.5,mAh/g,
+S2,NPS-Cl,cycle,5,charge,171.6,mAh/g,
+S2,NPS-Cl,cycle,6,discharge,174.5,mAh/g,
+S2,NPS-Cl,cycle,6,charge,164.6,mAh/g,
+S2,NPS-Cl,cycle,7,discharge,168.8,mAh/g,
+S2,NPS-Cl,cycle,7,charge,161.8,mAh/g,
+S2,NPS-Cl,cycle,8,discharge,164.6,mAh/g,
+S2,NPS-Cl,cycle,8,charge,160.4,mAh/g,
+S2,NPS-Cl,cycle,9,discharge,160.4,mAh/g,
+S2,NPS-Cl,cycle,9,charge,159,mAh/g,
+S2,NPS-Cl,cycle,10,discharge,157.6,mAh/g,
+S2,NPS-Cl,cycle,10,charge,156.2,mAh/g,
+S2,NPS-Cl,cycle,11,discharge,157.6,mAh/g,
+S2,NPS-Cl,cycle,11,charge,156.2,mAh/g,
+S2,NPS-Cl,cycle,12,discharge,154.8,mAh/g,
+S2,NPS-Cl,cycle,12,charge,153.3,mAh/g,
+S2,NPS-Cl,cycle,13,discharge,153.3,mAh/g,
+S2,NPS-Cl,cycle,13,charge,150.5,mAh/g,
+S2,NPS-Cl,cycle,14,discharge,151.9,mAh/g,
+S2,NPS-Cl,cycle,14,charge,150.5,mAh/g,
+S2,NPS-Cl,cycle,15,discharge,150.5,mAh/g,
+S2,NPS-Cl,cycle,15,charge,147.7,mAh/g,
+S2,NPS-Cl,cycle,16,discharge,146.3,mAh/g,
+S2,NPS-Cl,cycle,16,charge,144.9,mAh/g,
+S2,NPS-Cl,cycle,17,discharge,146.3,mAh/g,
+S2,NPS-Cl,cycle,17,charge,144.9,mAh/g,
+S2,NPS-Cl,cycle,18,discharge,143.5,mAh/g,
+S2,NPS-Cl,cycle,18,charge,142.1,mAh/g,
+S2,NPS-Cl,cycle,19,discharge,140.7,mAh/g,
+S2,NPS-Cl,cycle,19,charge,139.3,mAh/g,
+S2,NPS-Cl,cycle,20,discharge,137.9,mAh/g,
+S2,NPS-Cl,cycle,20,charge,139.3,mAh/g,
+S2,NPS-Cl,cycle,21,discharge,136.5,mAh/g,
+S2,NPS-Cl,cycle,21,charge,133.7,mAh/g,
+S2,NPS-Cl,cycle,22,discharge,135.1,mAh/g,
+S2,NPS-Cl,cycle,22,charge,132.2,mAh/g,
+S2,NPS-Cl,cycle,23,discharge,130.8,mAh/g,
+S2,NPS-Cl,cycle,23,charge,130.8,mAh/g,
+S2,NPS-Cl,cycle,24,discharge,130.8,mAh/g,
+S2,NPS-Cl,cycle,24,charge,128,mAh/g,
+S2,NPS-Cl,cycle,25,discharge,126.6,mAh/g,
+S2,NPS-Cl,cycle,25,charge,125.2,mAh/g,
+S2,NPS-Cl,cycle,26,discharge,123.8,mAh/g,
+S2,NPS-Cl,cycle,26,charge,123.8,mAh/g,
+S2,NPS-Cl,cycle,27,discharge,122.4,mAh/g,
+S2,NPS-Cl,cycle,27,charge,122.4,mAh/g,
+S2,NPS-Cl,cycle,28,discharge,121,mAh/g,
+S2,NPS-Cl,cycle,28,charge,119.6,mAh/g,
+S2,NPS-Cl,cycle,29,discharge,119.6,mAh/g,
+S2,NPS-Cl,cycle,29,charge,119.6,mAh/g,
+S2,NPS-Cl,cycle,30,discharge,116.8,mAh/g,
+S2,NPS-Cl,cycle,30,charge,116.8,mAh/g,
+S2,NPS-Cl,cycle,31,discharge,115.4,mAh/g,
+S2,NPS-Cl,cycle,31,charge,114,mAh/g,
+S2,NPS-Cl,cycle,32,discharge,112.5,mAh/g,
+S2,NPS-Cl,cycle,32,charge,111.1,mAh/g,
+S2,NPS-Cl,cycle,33,discharge,109.7,mAh/g,
+S2,NPS-Cl,cycle,33,charge,111.1,mAh/g,
+S2,NPS-Cl,cycle,34,discharge,109.7,mAh/g,
+S2,NPS-Cl,cycle,34,charge,111.1,mAh/g,
+S2,NPS-Cl,cycle,35,discharge,109.7,mAh/g,
+S2,NPS-Cl,cycle,35,charge,108.3,mAh/g,
+S2,NPS-Cl,cycle,36,discharge,108.3,mAh/g,
+S2,NPS-Cl,cycle,36,charge,108.3,mAh/g,
+S2,NPS-Cl,cycle,37,discharge,106.9,mAh/g,
+S2,NPS-Cl,cycle,37,charge,105.5,mAh/g,
+S2,NPS-Cl,cycle,38,discharge,104.1,mAh/g,
+S2,NPS-Cl,cycle,38,charge,104.1,mAh/g,
+S2,NPS-Cl,cycle,39,discharge,104.1,mAh/g,
+S2,NPS-Cl,cycle,39,charge,102.7,mAh/g,
+S2,NPS-Cl,cycle,40,discharge,102.7,mAh/g,
+S2,NPS-Cl,cycle,40,charge,102.7,mAh/g,
+S2,NPS-Cl,cycle,41,discharge,101.3,mAh/g,
+S2,NPS-Cl,cycle,41,charge,102.7,mAh/g,
+S2,NPS-Cl,cycle,42,discharge,99.9,mAh/g,
+S2,NPS-Cl,cycle,42,charge,99.9,mAh/g,
+S2,NPS-Cl,cycle,43,discharge,98.5,mAh/g,
+S2,NPS-Cl,cycle,43,charge,97.1,mAh/g,
+S2,NPS-Cl,cycle,44,discharge,95.7,mAh/g,
+S2,NPS-Cl,cycle,44,charge,94.3,mAh/g,
+S2,NPS-Cl,cycle,45,discharge,95.7,mAh/g,
+S2,NPS-Cl,cycle,45,charge,94.3,mAh/g,
+S2,NPS-Cl,cycle,46,discharge,92.9,mAh/g,
+S2,NPS-Cl,cycle,46,charge,94.3,mAh/g,
+S2,NPS-Cl,cycle,47,discharge,92.9,mAh/g,
+S2,NPS-Cl,cycle,47,charge,91.4,mAh/g,
+S2,NPS-Cl,cycle,48,discharge,91.4,mAh/g,
+S2,NPS-Cl,cycle,48,charge,91.4,mAh/g,
+S2,NPS-Cl,cycle,49,discharge,90,mAh/g,
+S2,NPS-Cl,cycle,49,charge,91.4,mAh/g,
+S2,NPS-Cl,cycle,50,discharge,90,mAh/g,
+S2,NPS-Cl,cycle,50,charge,88.6,mAh/g,
+S2,NSbS,cycle,1,discharge,1011.9,mAh/g,
+S2,NSbS,cycle,1,charge,128.9,mAh/g,
+S2,NSbS,cycle,2,discharge,146.8,mAh/g,
+S2,NSbS,cycle,2,charge,118.4,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NSbS,cycle,3,discharge,126.5,mAh/g,
+S2,NSbS,cycle,3,charge,113,mAh/g,overlapped marker · 눈으로 맞춤
+S2,NSbS,cycle,4,discharge,118.1,mAh/g,
+S2,NSbS,cycle,4,charge,109.8,mAh/g,
+S2,NSbS,cycle,5,discharge,109.8,mAh/g,
+S2,NSbS,cycle,5,charge,107.4,mAh/g,
+S2,NSbS,cycle,6,discharge,107.4,mAh/g,
+S2,NSbS,cycle,6,charge,103.8,mAh/g,
+S2,NSbS,cycle,7,discharge,102.6,mAh/g,
+S2,NSbS,cycle,7,charge,100.2,mAh/g,
+S2,NSbS,cycle,8,discharge,97.9,mAh/g,
+S2,NSbS,cycle,8,charge,97.9,mAh/g,
+S2,NSbS,cycle,9,discharge,95.5,mAh/g,
+S2,NSbS,cycle,9,charge,96.7,mAh/g,
+S2,NSbS,cycle,10,discharge,93.1,mAh/g,
+S2,NSbS,cycle,10,charge,94.3,mAh/g,
+S2,NSbS,cycle,11,discharge,91.9,mAh/g,
+S2,NSbS,cycle,11,charge,91.9,mAh/g,
+S2,NSbS,cycle,12,discharge,90.7,mAh/g,
+S2,NSbS,cycle,12,charge,90.7,mAh/g,
+S2,NSbS,cycle,13,discharge,88.3,mAh/g,
+S2,NSbS,cycle,13,charge,89.5,mAh/g,
+S2,NSbS,cycle,14,discharge,85.9,mAh/g,
+S2,NSbS,cycle,14,charge,87.1,mAh/g,
+S2,NSbS,cycle,15,discharge,83.5,mAh/g,
+S2,NSbS,cycle,15,charge,85.9,mAh/g,
+S2,NSbS,cycle,16,discharge,82.3,mAh/g,
+S2,NSbS,cycle,16,charge,84.7,mAh/g,
+S2,NSbS,cycle,17,discharge,78.8,mAh/g,
+S2,NSbS,cycle,17,charge,82.3,mAh/g,
+S2,NSbS,cycle,18,discharge,76.4,mAh/g,
+S2,NSbS,cycle,18,charge,78.8,mAh/g,
+S2,NSbS,cycle,19,discharge,75.2,mAh/g,
+S2,NSbS,cycle,19,charge,77.6,mAh/g,
+S2,NSbS,cycle,20,discharge,74,mAh/g,
+S2,NSbS,cycle,20,charge,76.4,mAh/g,
+S2,NSbS,cycle,21,discharge,71.6,mAh/g,
+S2,NSbS,cycle,21,charge,76.4,mAh/g,
+S2,NSbS,cycle,22,discharge,69.2,mAh/g,
+S2,NSbS,cycle,22,charge,76.4,mAh/g,
+S2,NSbS,cycle,23,discharge,71.6,mAh/g,
+S2,NSbS,cycle,23,charge,77.6,mAh/g,
+S2,NSbS,cycle,24,discharge,69.2,mAh/g,
+S2,NSbS,cycle,24,charge,76.4,mAh/g,
+S2,NSbS,cycle,25,discharge,69.2,mAh/g,
+S2,NSbS,cycle,25,charge,71.6,mAh/g,
+S2,NSbS,cycle,26,discharge,66.8,mAh/g,
+S2,NSbS,cycle,26,charge,69.2,mAh/g,
+S2,NSbS,cycle,27,discharge,64.4,mAh/g,
+S2,NSbS,cycle,27,charge,70.4,mAh/g,
+S2,NSbS,cycle,28,discharge,62.1,mAh/g,
+S2,NSbS,cycle,28,charge,68,mAh/g,
+S2,NSbS,cycle,29,discharge,59.7,mAh/g,
+S2,NSbS,cycle,29,charge,68,mAh/g,
+S2,NSbS,cycle,30,discharge,59.7,mAh/g,
+S2,NSbS,cycle,30,charge,65.6,mAh/g,
+S2,NSbS,cycle,31,discharge,57.3,mAh/g,
+S2,NSbS,cycle,31,charge,62.1,mAh/g,
+S2,NSbS,cycle,32,discharge,57.3,mAh/g,
+S2,NSbS,cycle,32,charge,63.2,mAh/g,
+S2,NSbS,cycle,33,discharge,57.3,mAh/g,
+S2,NSbS,cycle,33,charge,64.4,mAh/g,
+S2,NSbS,cycle,34,discharge,54.9,mAh/g,
+S2,NSbS,cycle,34,charge,62.1,mAh/g,
+S2,NSbS,cycle,35,discharge,57.3,mAh/g,
+S2,NSbS,cycle,35,charge,62.1,mAh/g,
+S2,NSbS,cycle,36,discharge,53.7,mAh/g,
+S2,NSbS,cycle,36,charge,68,mAh/g,
+S2,NSbS,cycle,37,discharge,54.9,mAh/g,
+S2,NSbS,cycle,37,charge,59.7,mAh/g,
+S2,NSbS,cycle,38,discharge,56.1,mAh/g,
+S2,NSbS,cycle,38,charge,62.1,mAh/g,
+S2,NSbS,cycle,39,discharge,53.7,mAh/g,
+S2,NSbS,cycle,39,charge,63.2,mAh/g,
+S2,NSbS,cycle,40,discharge,54.9,mAh/g,
+S2,NSbS,cycle,40,charge,62.1,mAh/g,
+S2,NSbS,cycle,41,discharge,57.3,mAh/g,
+S2,NSbS,cycle,41,charge,63.2,mAh/g,
+S2,NSbS,cycle,42,discharge,53.7,mAh/g,
+S2,NSbS,cycle,42,charge,62.1,mAh/g,
+S2,NSbS,cycle,43,discharge,53.7,mAh/g,
+S2,NSbS,cycle,43,charge,65.6,mAh/g,
+S2,NSbS,cycle,44,discharge,54.9,mAh/g,
+S2,NSbS,cycle,44,charge,59.7,mAh/g,
+S2,NSbS,cycle,45,discharge,54.9,mAh/g,
+S2,NSbS,cycle,45,charge,59.7,mAh/g,
+S2,NSbS,cycle,46,discharge,54.9,mAh/g,
+S2,NSbS,cycle,46,charge,59.7,mAh/g,
+S2,NSbS,cycle,47,discharge,54.9,mAh/g,
+S2,NSbS,cycle,47,charge,59.7,mAh/g,
+S2,NSbS,cycle,48,discharge,54.9,mAh/g,
+S2,NSbS,cycle,48,charge,59.7,mAh/g,
+S2,NSbS,cycle,49,discharge,56.1,mAh/g,
+S2,NSbS,cycle,49,charge,63.2,mAh/g,
+S2,NSbS,cycle,50,discharge,54.9,mAh/g,
+S2,NSbS,cycle,50,charge,59.7,mAh/g,
+S2,NPS-Cl,cycle,5,CE,106.1,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,6,CE,106.0,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,7,CE,104.4,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,8,CE,103.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,9,CE,102.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,10,CE,101.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,11,CE,103.1,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,12,CE,102.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,13,CE,102.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,14,CE,102.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,15,CE,103.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,16,CE,101.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,17,CE,101.4,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,18,CE,101.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,19,CE,101.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,20,CE,101.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,21,CE,101.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,22,CE,102.4,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,23,CE,99.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,24,CE,103.1,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,25,CE,101.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,26,CE,101.5,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,27,CE,101.5,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,28,CE,100.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,29,CE,101.8,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,30,CE,101.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,31,CE,101.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,32,CE,101.4,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,33,CE,100.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,34,CE,99.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,35,CE,100.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,36,CE,102.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,37,CE,101.5,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,38,CE,100.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,39,CE,100.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,40,CE,100.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,41,CE,100.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,42,CE,100.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,43,CE,101.6,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,44,CE,101.2,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,45,CE,101.5,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,46,CE,99.7,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,47,CE,100.3,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,48,CE,99.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,49,CE,100.9,%,쿨롱 효율 점을 바로 읽음
+S2,NPS-Cl,cycle,50,CE,101.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,5,CE,105.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,6,CE,104.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,7,CE,103.3,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,8,CE,100.8,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,9,CE,100.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,10,CE,99.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,11,CE,100.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,12,CE,99.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,13,CE,98.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,14,CE,97.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,15,CE,97.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,16,CE,97.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,17,CE,97.0,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,18,CE,96.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,19,CE,95.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,20,CE,96.0,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,21,CE,93.6,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,22,CE,84.6,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,23,CE,92.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,24,CE,90.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,25,CE,92.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,26,CE,94.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,27,CE,91.6,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,28,CE,90.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,29,CE,91.0,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,30,CE,91.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,31,CE,89.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,32,CE,84.8,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,33,CE,90.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,34,CE,82.3,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,35,CE,90.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,36,CE,79.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,37,CE,85.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,38,CE,90.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,39,CE,85.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,40,CE,81.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,41,CE,89.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,42,CE,85.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,43,CE,83.8,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,44,CE,85.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,45,CE,86.4,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,46,CE,87.1,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,47,CE,86.5,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,48,CE,85.9,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,49,CE,88.2,%,쿨롱 효율 점을 바로 읽음
+S2,NSbS,cycle,50,CE,86.9,%,쿨롱 효율 점을 바로 읽음
+S21a,NPS,cycle,1,force_amplitude,0.0423,kN,
+S21a,NPS,cycle,2,force_amplitude,0.1312,kN,
+S21a,NPS,cycle,3,force_amplitude,0.1533,kN,
+S21a,NPS,cycle,4,force_amplitude,0.1603,kN,
+S21a,NPS,cycle,5,force_amplitude,0.1604,kN,
+S21a,NPS,cycle,6,force_amplitude,0.1582,kN,
+S21a,NPS,cycle,7,force_amplitude,0.1527,kN,
+S21a,NPS,cycle,8,force_amplitude,0.143,kN,
+S21a,NPS,cycle,9,force_amplitude,0.1276,kN,
+S21a,NPS,cycle,10,force_amplitude,0.0988,kN,
+S21a,NPS,cycle,11,force_amplitude,0.0883,kN,
+S21a,NPS,cycle,12,force_amplitude,0.0718,kN,
+S21a,NPS,cycle,13,force_amplitude,0.0728,kN,
+S21a,NPS,cycle,14,force_amplitude,0.0641,kN,
+S21a,NPS,cycle,15,force_amplitude,0.0545,kN,
+S21a,NPS,cycle,16,force_amplitude,0.0573,kN,
+S21a,NPS,cycle,18,force_amplitude,0.0476,kN,
+S21a,NPS,cycle,19,force_amplitude,0.0539,kN,
+S21a,NPS,cycle,20,force_amplitude,0.051,kN,
+S21a,NPS,cycle,21,force_amplitude,0.0543,kN,
+S21a,NPS,cycle,22,force_amplitude,0.0681,kN,
+S21a,NPS,cycle,23,force_amplitude,0.0592,kN,
+S21a,NPS,cycle,24,force_amplitude,0.0477,kN,
+S21a,NPS,cycle,25,force_amplitude,0.046,kN,
+S21a,NPS,cycle,26,force_amplitude,0.0453,kN,
+S21a,NPS,cycle,27,force_amplitude,0.0392,kN,
+S21a,NPS,cycle,28,force_amplitude,0.0374,kN,
+S21a,NPS,cycle,29,force_amplitude,0.0304,kN,
+S21a,NPS,cycle,30,force_amplitude,0.0224,kN,
+S21a,NPS,cycle,31,force_amplitude,0.0372,kN,
+S21a,NPS,cycle,32,force_amplitude,0.0364,kN,
+S21a,NPS,cycle,33,force_amplitude,0.0327,kN,
+S21a,NPS,cycle,34,force_amplitude,0.0379,kN,
+S21a,NPS,cycle,35,force_amplitude,0.0446,kN,
+S21a,NPS,cycle,38,force_amplitude,0.0418,kN,
+S21a,NPS,cycle,39,force_amplitude,0.0494,kN,
+S21a,NPS,cycle,40,force_amplitude,0.0589,kN,
+S21a,NPS,cycle,42,force_amplitude,0.0333,kN,
+S21a,NPS,cycle,43,force_amplitude,0.0335,kN,
+S21a,NPS,cycle,44,force_amplitude,0.0231,kN,
+S21a,NPS,cycle,46,force_amplitude,0.0322,kN,
+S21a,NPS,cycle,47,force_amplitude,0.024,kN,
+S21a,NPS,cycle,48,force_amplitude,0.0198,kN,
+S21a,NPS-Cl,cycle,1,force_amplitude,0.0084,kN,
+S21a,NPS-Cl,cycle,2,force_amplitude,0.0075,kN,
+S21a,NPS-Cl,cycle,3,force_amplitude,0.0131,kN,
+S21a,NPS-Cl,cycle,4,force_amplitude,0.0127,kN,
+S21a,NPS-Cl,cycle,5,force_amplitude,0.0191,kN,
+S21a,NPS-Cl,cycle,6,force_amplitude,0.0411,kN,
+S21a,NPS-Cl,cycle,7,force_amplitude,0.0447,kN,
+S21a,NPS-Cl,cycle,8,force_amplitude,0.0491,kN,
+S21a,NPS-Cl,cycle,9,force_amplitude,0.055,kN,
+S21a,NPS-Cl,cycle,10,force_amplitude,0.0649,kN,
+S21a,NPS-Cl,cycle,11,force_amplitude,0.062,kN,
+S21a,NPS-Cl,cycle,12,force_amplitude,0.059,kN,
+S21a,NPS-Cl,cycle,13,force_amplitude,0.0568,kN,
+S21a,NPS-Cl,cycle,14,force_amplitude,0.0603,kN,
+S21a,NPS-Cl,cycle,15,force_amplitude,0.0643,kN,
+S21a,NPS-Cl,cycle,16,force_amplitude,0.0609,kN,
+S21a,NPS-Cl,cycle,17,force_amplitude,0.0568,kN,
+S21a,NPS-Cl,cycle,18,force_amplitude,0.0517,kN,
+S21a,NPS-Cl,cycle,19,force_amplitude,0.0496,kN,
+S21a,NPS-Cl,cycle,20,force_amplitude,0.0475,kN,
+S21a,NPS-Cl,cycle,21,force_amplitude,0.0482,kN,
+S21a,NPS-Cl,cycle,22,force_amplitude,0.0507,kN,
+S21a,NPS-Cl,cycle,23,force_amplitude,0.0525,kN,
+S21a,NPS-Cl,cycle,24,force_amplitude,0.0527,kN,
+S21a,NPS-Cl,cycle,25,force_amplitude,0.0512,kN,
+S21a,NPS-Cl,cycle,26,force_amplitude,0.0504,kN,
+S21a,NPS-Cl,cycle,27,force_amplitude,0.0495,kN,
+S21a,NPS-Cl,cycle,28,force_amplitude,0.0495,kN,
+S21a,NPS-Cl,cycle,29,force_amplitude,0.0509,kN,
+S21a,NPS-Cl,cycle,30,force_amplitude,0.0511,kN,
+S21a,NPS-Cl,cycle,31,force_amplitude,0.0505,kN,
+S21a,NPS-Cl,cycle,32,force_amplitude,0.0499,kN,
+S21a,NPS-Cl,cycle,33,force_amplitude,0.0496,kN,
+S21a,NPS-Cl,cycle,34,force_amplitude,0.0489,kN,
+S21a,NPS-Cl,cycle,35,force_amplitude,0.0482,kN,
+S21a,NPS-Cl,cycle,36,force_amplitude,0.0481,kN,
+S21a,NPS-Cl,cycle,37,force_amplitude,0.0481,kN,
+S21a,NPS-Cl,cycle,38,force_amplitude,0.0471,kN,
+S21a,NPS-Cl,cycle,39,force_amplitude,0.0458,kN,
+S21a,NPS-Cl,cycle,40,force_amplitude,0.0445,kN,
+S21a,NPS-Cl,cycle,41,force_amplitude,0.043,kN,
+S21a,NPS-Cl,cycle,42,force_amplitude,0.0422,kN,
+S21a,NPS-Cl,cycle,43,force_amplitude,0.0398,kN,
+S21a,NPS-Cl,cycle,44,force_amplitude,0.0377,kN,
+S21a,NPS-Cl,cycle,45,force_amplitude,0.0363,kN,
+S21a,NPS-Cl,cycle,46,force_amplitude,0.0377,kN,
+S21a,NPS-Cl,cycle,47,force_amplitude,0.0391,kN,
+S21a,NPS-Cl,cycle,48,force_amplitude,0.0408,kN,
+S21a,NPS-Cl,cycle,49,force_amplitude,0.0424,kN,
+S21a,NSbS,cycle,1,force_amplitude,0.0384,kN,
+S21a,NSbS,cycle,2,force_amplitude,0.0259,kN,
+S21a,NSbS,cycle,3,force_amplitude,0.0239,kN,
+S21a,NSbS,cycle,4,force_amplitude,0.0294,kN,
+S21a,NSbS,cycle,5,force_amplitude,0.0324,kN,
+S21a,NSbS,cycle,6,force_amplitude,0.0332,kN,
+S21a,NSbS,cycle,7,force_amplitude,0.0338,kN,
+S21a,NSbS,cycle,8,force_amplitude,0.0308,kN,
+S21a,NSbS,cycle,9,force_amplitude,0.0311,kN,
+S21a,NSbS,cycle,10,force_amplitude,0.0315,kN,
+S21a,NSbS,cycle,11,force_amplitude,0.0303,kN,
+S21a,NSbS,cycle,12,force_amplitude,0.0256,kN,
+S21a,NSbS,cycle,13,force_amplitude,0.0211,kN,
+S21a,NSbS,cycle,14,force_amplitude,0.0181,kN,
+S21a,NSbS,cycle,15,force_amplitude,0.0191,kN,
+S21a,NSbS,cycle,16,force_amplitude,0.0201,kN,
+S21a,NSbS,cycle,17,force_amplitude,0.0203,kN,
+S21a,NSbS,cycle,18,force_amplitude,0.0198,kN,
+S21a,NSbS,cycle,19,force_amplitude,0.0196,kN,
+S21a,NSbS,cycle,20,force_amplitude,0.0183,kN,
+S21a,NSbS,cycle,21,force_amplitude,0.0166,kN,
+S21a,NSbS,cycle,22,force_amplitude,0.0148,kN,
+S21a,NSbS,cycle,23,force_amplitude,0.0133,kN,
+S21a,NSbS,cycle,24,force_amplitude,0.0114,kN,
+S21a,NSbS,cycle,25,force_amplitude,0.0095,kN,
+S21a,NSbS,cycle,26,force_amplitude,0.0093,kN,
+S21a,NSbS,cycle,27,force_amplitude,0.0119,kN,
+S21a,NSbS,cycle,28,force_amplitude,0.0144,kN,
+S21a,NSbS,cycle,29,force_amplitude,0.0168,kN,
+S21a,NSbS,cycle,30,force_amplitude,0.0185,kN,
+S21a,NSbS,cycle,31,force_amplitude,0.0173,kN,
+S21a,NSbS,cycle,32,force_amplitude,0.0161,kN,
+S21a,NSbS,cycle,33,force_amplitude,0.0151,kN,
+S21a,NSbS,cycle,34,force_amplitude,0.0147,kN,
+S21a,NSbS,cycle,35,force_amplitude,0.0151,kN,
+S21a,NSbS,cycle,36,force_amplitude,0.0156,kN,
+S21a,NSbS,cycle,37,force_amplitude,0.0158,kN,
+S21a,NSbS,cycle,38,force_amplitude,0.0156,kN,
+S21a,NSbS,cycle,39,force_amplitude,0.0152,kN,
+S21a,NSbS,cycle,40,force_amplitude,0.0148,kN,
+S21a,NSbS,cycle,41,force_amplitude,0.0146,kN,
+S21a,NSbS,cycle,42,force_amplitude,0.0141,kN,
+S21a,NSbS,cycle,43,force_amplitude,0.0138,kN,
+S21a,NSbS,cycle,44,force_amplitude,0.0137,kN,
+S21a,NSbS,cycle,45,force_amplitude,0.0136,kN,
+S21a,NSbS,cycle,46,force_amplitude,0.0133,kN,
+S21a,NSbS,cycle,47,force_amplitude,0.0144,kN,
+S21a,NSbS,cycle,48,force_amplitude,0.0156,kN,
+S21a,NSbS,cycle,49,force_amplitude,0.0167,kN,
+S21b,NPS,cycle,2,FCR,286.342,N g/(A h),
+S21b,NPS,cycle,3,FCR,372.057,N g/(A h),
+S21b,NPS,cycle,4,FCR,410.675,N g/(A h),
+S21b,NPS,cycle,5,FCR,426.688,N g/(A h),
+S21b,NPS,cycle,6,FCR,438.933,N g/(A h),
+S21b,NPS,cycle,7,FCR,438.462,N g/(A h),
+S21b,NPS,cycle,8,FCR,426.688,N g/(A h),
+S21b,NPS,cycle,9,FCR,381.476,N g/(A h),
+S21b,NPS,cycle,10,FCR,313.187,N g/(A h),
+S21b,NPS,cycle,11,FCR,297.645,N g/(A h),
+S21b,NPS,cycle,12,FCR,250.549,N g/(A h),
+S21b,NPS,cycle,13,FCR,263.265,N g/(A h),
+S21b,NPS,cycle,14,FCR,249.607,N g/(A h),
+S21b,NPS,cycle,15,FCR,215.699,N g/(A h),
+S21b,NPS,cycle,16,FCR,235.479,N g/(A h),
+S21b,NPS,cycle,17,FCR,228.885,N g/(A h),
+S21b,NPS,cycle,18,FCR,193.093,N g/(A h),
+S21b,NPS,cycle,19,FCR,172.841,N g/(A h),
+S21b,NPS,cycle,20,FCR,172.841,N g/(A h),
+S21b,NPS,cycle,21,FCR,216.641,N g/(A h),
+S21b,NPS,cycle,22,FCR,295.761,N g/(A h),
+S21b,NPS,cycle,23,FCR,286.342,N g/(A h),
+S21b,NPS,cycle,24,FCR,210.047,N g/(A h),
+S21b,NPS,cycle,25,FCR,188.854,N g/(A h),
+S21b,NPS,cycle,26,FCR,247.724,N g/(A h),
+S21b,NPS,cycle,27,FCR,210.518,N g/(A h),
+S21b,NPS,cycle,29,FCR,191.209,N g/(A h),
+S21b,NPS,cycle,30,FCR,139.404,N g/(A h),
+S21b,NPS,cycle,31,FCR,213.815,N g/(A h),
+S21b,NPS,cycle,32,FCR,193.093,N g/(A h),
+S21b,NPS,cycle,33,FCR,200.628,N g/(A h),
+S21b,NPS,cycle,34,FCR,207.692,N g/(A h),
+S21b,NPS,cycle,35,FCR,230.769,N g/(A h),
+S21b,NPS,cycle,36,FCR,219.937,N g/(A h),
+S21b,NPS,cycle,37,FCR,207.221,N g/(A h),
+S21b,NPS,cycle,38,FCR,188.383,N g/(A h),
+S21b,NPS,cycle,39,FCR,228.414,N g/(A h),
+S21b,NPS,cycle,41,FCR,244.898,N g/(A h),
+S21b,NPS,cycle,42,FCR,192.151,N g/(A h),
+S21b,NPS,cycle,43,FCR,171.429,N g/(A h),
+S21b,NPS,cycle,44,FCR,180.848,N g/(A h),
+S21b,NPS,cycle,45,FCR,206.75,N g/(A h),
+S21b,NPS,cycle,46,FCR,199.686,N g/(A h),
+S21b,NPS,cycle,47,FCR,207.221,N g/(A h),
+S21b,NPS,cycle,48,FCR,461.067,N g/(A h),
+S21b,NPS,cycle,49,FCR,406.907,N g/(A h),
+S21b,NPS-Cl,cycle,1,FCR,7.5353,N g/(A h),
+S21b,NPS-Cl,cycle,2,FCR,31.5542,N g/(A h),
+S21b,NPS-Cl,cycle,3,FCR,64.0502,N g/(A h),
+S21b,NPS-Cl,cycle,4,FCR,67.3469,N g/(A h),
+S21b,NPS-Cl,cycle,5,FCR,106.436,N g/(A h),
+S21b,NPS-Cl,cycle,6,FCR,236.421,N g/(A h),
+S21b,NPS-Cl,cycle,7,FCR,266.091,N g/(A h),
+S21b,NPS-Cl,cycle,8,FCR,299.058,N g/(A h),
+S21b,NPS-Cl,cycle,9,FCR,341.915,N g/(A h),
+S21b,NPS-Cl,cycle,10,FCR,410.675,N g/(A h),
+S21b,NPS-Cl,cycle,11,FCR,392.779,N g/(A h),
+S21b,NPS-Cl,cycle,12,FCR,380.534,N g/(A h),
+S21b,NPS-Cl,cycle,13,FCR,370.173,N g/(A h),
+S21b,NPS-Cl,cycle,14,FCR,398.43,N g/(A h),
+S21b,NPS-Cl,cycle,15,FCR,428.571,N g/(A h),
+S21b,NPS-Cl,cycle,16,FCR,417.739,N g/(A h),
+S21b,NPS-Cl,cycle,17,FCR,390.895,N g/(A h),
+S21b,NPS-Cl,cycle,18,FCR,361.224,N g/(A h),
+S21b,NPS-Cl,cycle,19,FCR,353.218,N g/(A h),
+S21b,NPS-Cl,cycle,20,FCR,343.799,N g/(A h),
+S21b,NPS-Cl,cycle,21,FCR,355.102,N g/(A h),
+S21b,NPS-Cl,cycle,22,FCR,378.65,N g/(A h),
+S21b,NPS-Cl,cycle,23,FCR,402.669,N g/(A h),
+S21b,NPS-Cl,cycle,24,FCR,405.024,N g/(A h),
+S21b,NPS-Cl,cycle,25,FCR,407.378,N g/(A h),
+S21b,NPS-Cl,cycle,26,FCR,405.024,N g/(A h),
+S21b,NPS-Cl,cycle,27,FCR,405.966,N g/(A h),
+S21b,NPS-Cl,cycle,28,FCR,412.559,N g/(A h),
+S21b,NPS-Cl,cycle,29,FCR,427.63,N g/(A h),
+S21b,NPS-Cl,cycle,30,FCR,437.991,N g/(A h),
+S21b,NPS-Cl,cycle,31,FCR,440.816,N g/(A h),
+S21b,NPS-Cl,cycle,32,FCR,445.997,N g/(A h),
+S21b,NPS-Cl,cycle,33,FCR,448.823,N g/(A h),
+S21b,NPS-Cl,cycle,34,FCR,446.468,N g/(A h),
+S21b,NPS-Cl,cycle,35,FCR,445.055,N g/(A h),
+S21b,NPS-Cl,cycle,36,FCR,445.997,N g/(A h),
+S21b,NPS-Cl,cycle,37,FCR,456.829,N g/(A h),
+S21b,NPS-Cl,cycle,38,FCR,455.416,N g/(A h),
+S21b,NPS-Cl,cycle,39,FCR,444.113,N g/(A h),
+S21b,NPS-Cl,cycle,40,FCR,435.636,N g/(A h),
+S21b,NPS-Cl,cycle,41,FCR,425.275,N g/(A h),
+S21b,NPS-Cl,cycle,42,FCR,423.862,N g/(A h),
+S21b,NPS-Cl,cycle,43,FCR,407.378,N g/(A h),
+S21b,NPS-Cl,cycle,44,FCR,396.075,N g/(A h),
+S21b,NPS-Cl,cycle,45,FCR,385.243,N g/(A h),
+S21b,NPS-Cl,cycle,46,FCR,408.32,N g/(A h),
+S21b,NPS-Cl,cycle,47,FCR,428.101,N g/(A h),
+S21b,NPS-Cl,cycle,48,FCR,450.236,N g/(A h),
+S21b,NPS-Cl,cycle,49,FCR,471.429,N g/(A h),
+S21b,NSbS,cycle,1,FCR,38.1476,N g/(A h),
+S21b,NSbS,cycle,2,FCR,178.964,N g/(A h),
+S21b,NSbS,cycle,3,FCR,191.209,N g/(A h),
+S21b,NSbS,cycle,4,FCR,253.846,N g/(A h),
+S21b,NSbS,cycle,5,FCR,297.645,N g/(A h),
+S21b,NSbS,cycle,6,FCR,314.6,N g/(A h),
+S21b,NSbS,cycle,7,FCR,333.438,N g/(A h),
+S21b,NSbS,cycle,8,FCR,316.483,N g/(A h),
+S21b,NSbS,cycle,9,FCR,325.903,N g/(A h),
+S21b,NSbS,cycle,10,FCR,340.031,N g/(A h),
+S21b,NSbS,cycle,11,FCR,333.438,N g/(A h),
+S21b,NSbS,cycle,12,FCR,289.168,N g/(A h),
+S21b,NSbS,cycle,13,FCR,243.956,N g/(A h),
+S21b,NSbS,cycle,14,FCR,212.873,N g/(A h),
+S21b,NSbS,cycle,15,FCR,229.827,N g/(A h),
+S21b,NSbS,cycle,16,FCR,248.195,N g/(A h),
+S21b,NSbS,cycle,17,FCR,259.969,N g/(A h),
+S21b,NSbS,cycle,18,FCR,262.794,N g/(A h),
+S21b,NSbS,cycle,19,FCR,264.678,N g/(A h),
+S21b,NSbS,cycle,20,FCR,251.962,N g/(A h),
+S21b,NSbS,cycle,21,FCR,237.363,N g/(A h),
+S21b,NSbS,cycle,22,FCR,216.169,N g/(A h),
+S21b,NSbS,cycle,23,FCR,188.383,N g/(A h),
+S21b,NSbS,cycle,24,FCR,168.132,N g/(A h),
+S21b,NSbS,cycle,25,FCR,142.229,N g/(A h),
+S21b,NSbS,cycle,26,FCR,141.287,N g/(A h),
+S21b,NSbS,cycle,27,FCR,189.796,N g/(A h),
+S21b,NSbS,cycle,28,FCR,235.479,N g/(A h),
+S21b,NSbS,cycle,29,FCR,281.633,N g/(A h),
+S21b,NSbS,cycle,30,FCR,313.658,N g/(A h),
+S21b,NSbS,cycle,31,FCR,305.18,N g/(A h),
+S21b,NSbS,cycle,32,FCR,287.284,N g/(A h),
+S21b,NSbS,cycle,33,FCR,267.033,N g/(A h),
+S21b,NSbS,cycle,34,FCR,271.272,N g/(A h),
+S21b,NSbS,cycle,35,FCR,272.214,N g/(A h),
+S21b,NSbS,cycle,36,FCR,292.465,N g/(A h),
+S21b,NSbS,cycle,37,FCR,293.407,N g/(A h),
+S21b,NSbS,cycle,38,FCR,285.4,N g/(A h),
+S21b,NSbS,cycle,39,FCR,287.284,N g/(A h),
+S21b,NSbS,cycle,40,FCR,274.568,N g/(A h),
+S21b,NSbS,cycle,41,FCR,260.911,N g/(A h),
+S21b,NSbS,cycle,42,FCR,260.911,N g/(A h),
+S21b,NSbS,cycle,43,FCR,258.085,N g/(A h),
+S21b,NSbS,cycle,44,FCR,253.375,N g/(A h),
+S21b,NSbS,cycle,45,FCR,252.433,N g/(A h),
+S21b,NSbS,cycle,46,FCR,246.311,N g/(A h),
+S21b,NSbS,cycle,47,FCR,263.736,N g/(A h),
+S21b,NSbS,cycle,48,FCR,287.284,N g/(A h),
+S21b,NSbS,cycle,49,FCR,304.239,N g/(A h),
+S21b,NPS,cycle,1,FCR,36,N g/(A h),눈으로 맞춤 (표식이 겹침)
+S17,NPS,t_h,0.5,total_impedance,1.528,kohm cm2,
+S17,NPS,t_h,1,total_impedance,1.605,kohm cm2,
+S17,NPS,t_h,1.5,total_impedance,1.735,kohm cm2,
+S17,NPS,t_h,2,total_impedance,1.807,kohm cm2,
+S17,NPS,t_h,2.5,total_impedance,1.884,kohm cm2,
+S17,NPS,t_h,3,total_impedance,1.942,kohm cm2,
+S17,NPS,t_h,3.5,total_impedance,2,kohm cm2,
+S17,NPS,t_h,4,total_impedance,2.058,kohm cm2,
+S17,NPS,t_h,4.5,total_impedance,2.106,kohm cm2,
+S17,NPS,t_h,5,total_impedance,2.154,kohm cm2,
+S17,NPS,t_h,5.5,total_impedance,2.198,kohm cm2,
+S17,NPS,t_h,6,total_impedance,2.246,kohm cm2,
+S17,NPS,t_h,6.5,total_impedance,2.289,kohm cm2,
+S17,NPS,t_h,7,total_impedance,2.333,kohm cm2,
+S17,NPS,t_h,7.5,total_impedance,2.376,kohm cm2,
+S17,NPS,t_h,8,total_impedance,2.41,kohm cm2,
+S17,NPS,t_h,8.5,total_impedance,2.453,kohm cm2,
+S17,NPS,t_h,9,total_impedance,2.496,kohm cm2,
+S17,NPS,t_h,9.5,total_impedance,2.535,kohm cm2,
+S17,NPS,t_h,10,total_impedance,2.573,kohm cm2,
+S17,NPS,t_h,10.5,total_impedance,2.612,kohm cm2,
+S17,NPS,t_h,11,total_impedance,2.651,kohm cm2,
+S17,NPS,t_h,11.5,total_impedance,2.689,kohm cm2,
+S17,NPS,t_h,12,total_impedance,2.733,kohm cm2,
+S17,NPS,t_h,12.5,total_impedance,2.776,kohm cm2,
+S17,NPS,t_h,13,total_impedance,2.824,kohm cm2,
+S17,NPS,t_h,13.5,total_impedance,2.867,kohm cm2,
+S17,NPS,t_h,14,total_impedance,2.911,kohm cm2,
+S17,NPS,t_h,14.5,total_impedance,2.959,kohm cm2,
+S17,NPS,t_h,15,total_impedance,3.012,kohm cm2,
+S17,NPS,t_h,15.5,total_impedance,3.06,kohm cm2,
+S17,NPS,t_h,16,total_impedance,3.108,kohm cm2,
+S17,NPS,t_h,16.5,total_impedance,3.157,kohm cm2,
+S17,NPS,t_h,17,total_impedance,3.205,kohm cm2,
+S17,NPS,t_h,17.5,total_impedance,3.263,kohm cm2,
+S17,NPS,t_h,18,total_impedance,3.306,kohm cm2,
+S17,NPS,t_h,18.5,total_impedance,3.369,kohm cm2,
+S17,NPS,t_h,19,total_impedance,3.417,kohm cm2,
+S17,NPS,t_h,19.5,total_impedance,3.475,kohm cm2,
+S17,NPS,t_h,20,total_impedance,3.533,kohm cm2,
+S17,NPS,t_h,20.5,total_impedance,3.586,kohm cm2,
+S17,NPS,t_h,21,total_impedance,3.639,kohm cm2,
+S17,NPS,t_h,21.5,total_impedance,3.701,kohm cm2,
+S17,NPS,t_h,22,total_impedance,3.749,kohm cm2,
+S17,NPS,t_h,22.5,total_impedance,3.812,kohm cm2,
+S17,NPS,t_h,23,total_impedance,3.884,kohm cm2,
+S17,NPS,t_h,23.5,total_impedance,3.947,kohm cm2,
+S17,NPS,t_h,24,total_impedance,3.995,kohm cm2,
+S17,NPS,t_h,24.5,total_impedance,4.043,kohm cm2,
+S17,NPS,t_h,25,total_impedance,4.106,kohm cm2,
+S17,NPS,t_h,25.5,total_impedance,4.183,kohm cm2,
+S17,NPS,t_h,26,total_impedance,4.26,kohm cm2,
+S17,NPS,t_h,26.5,total_impedance,4.308,kohm cm2,
+S17,NPS,t_h,27,total_impedance,4.381,kohm cm2,
+S17,NPS,t_h,27.5,total_impedance,4.443,kohm cm2,
+S17,NPS,t_h,28,total_impedance,4.506,kohm cm2,
+S17,NPS,t_h,28.5,total_impedance,4.578,kohm cm2,
+S17,NPS,t_h,29,total_impedance,4.651,kohm cm2,
+S17,NPS,t_h,29.5,total_impedance,4.718,kohm cm2,
+S17,NPS,t_h,30,total_impedance,4.771,kohm cm2,
+S17,NPS,t_h,30.5,total_impedance,4.848,kohm cm2,
+S17,NPS,t_h,31,total_impedance,4.911,kohm cm2,
+S17,NPS,t_h,31.5,total_impedance,4.935,kohm cm2,
+S17,NPS,t_h,32,total_impedance,4.998,kohm cm2,
+S17,NPS,t_h,32.5,total_impedance,5.041,kohm cm2,
+S17,NPS,t_h,33,total_impedance,5.123,kohm cm2,
+S17,NPS,t_h,33.5,total_impedance,5.133,kohm cm2,
+S17,NPS,t_h,34,total_impedance,5.186,kohm cm2,
+S17,NPS,t_h,34.5,total_impedance,5.239,kohm cm2,
+S17,NPS,t_h,35,total_impedance,5.296,kohm cm2,
+S17,NPS,t_h,35.5,total_impedance,5.364,kohm cm2,
+S17,NPS,t_h,36,total_impedance,5.393,kohm cm2,
+S17,NPS,t_h,36.5,total_impedance,5.412,kohm cm2,
+S17,NPS,t_h,37,total_impedance,5.441,kohm cm2,
+S17,NPS,t_h,37.5,total_impedance,5.508,kohm cm2,
+S17,NPS,t_h,38,total_impedance,5.576,kohm cm2,
+S17,NPS,t_h,38.5,total_impedance,5.619,kohm cm2,
+S17,NPS,t_h,39,total_impedance,5.624,kohm cm2,
+S17,NPS,t_h,39.5,total_impedance,5.706,kohm cm2,
+S17,NPS,t_h,40,total_impedance,5.725,kohm cm2,
+S17,NPS,t_h,40.5,total_impedance,5.769,kohm cm2,
+S17,NPS,t_h,41,total_impedance,5.841,kohm cm2,
+S17,NPS,t_h,41.5,total_impedance,5.87,kohm cm2,
+S17,NPS,t_h,42,total_impedance,5.918,kohm cm2,
+S17,NPS,t_h,42.5,total_impedance,5.904,kohm cm2,
+S17,NPS,t_h,43,total_impedance,5.961,kohm cm2,
+S17,NPS,t_h,43.5,total_impedance,6,kohm cm2,
+S17,NPS,t_h,44,total_impedance,6.024,kohm cm2,
+S17,NPS,t_h,44.5,total_impedance,6.063,kohm cm2,
+S17,NPS,t_h,45,total_impedance,6.164,kohm cm2,
+S17,NPS,t_h,45.5,total_impedance,6.207,kohm cm2,
+S17,NPS,t_h,46,total_impedance,6.193,kohm cm2,
+S17,NPS,t_h,46.5,total_impedance,6.241,kohm cm2,
+S17,NPS,t_h,47,total_impedance,6.284,kohm cm2,
+S17,NPS,t_h,47.5,total_impedance,6.328,kohm cm2,
+S17,NPS,t_h,48,total_impedance,6.381,kohm cm2,
+S17,NPS,t_h,48.5,total_impedance,6.424,kohm cm2,
+S17,NPS,t_h,49,total_impedance,6.439,kohm cm2,
+S17,NPS,t_h,49.5,total_impedance,6.501,kohm cm2,
+S17,NPS,t_h,50,total_impedance,6.511,kohm cm2,
+S17,NPS-Cl,t_h,0.5,total_impedance,0.718,kohm cm2,
+S17,NPS-Cl,t_h,1,total_impedance,0.708,kohm cm2,
+S17,NPS-Cl,t_h,1.5,total_impedance,0.728,kohm cm2,
+S17,NPS-Cl,t_h,2,total_impedance,0.776,kohm cm2,
+S17,NPS-Cl,t_h,2.5,total_impedance,0.843,kohm cm2,
+S17,NPS-Cl,t_h,3,total_impedance,0.92,kohm cm2,
+S17,NPS-Cl,t_h,3.5,total_impedance,0.973,kohm cm2,
+S17,NPS-Cl,t_h,4,total_impedance,1.027,kohm cm2,
+S17,NPS-Cl,t_h,4.5,total_impedance,1.08,kohm cm2,
+S17,NPS-Cl,t_h,5,total_impedance,1.128,kohm cm2,
+S17,NPS-Cl,t_h,5.5,total_impedance,1.176,kohm cm2,
+S17,NPS-Cl,t_h,6,total_impedance,1.214,kohm cm2,
+S17,NPS-Cl,t_h,6.5,total_impedance,1.258,kohm cm2,
+S17,NPS-Cl,t_h,7,total_impedance,1.306,kohm cm2,
+S17,NPS-Cl,t_h,7.5,total_impedance,1.345,kohm cm2,
+S17,NPS-Cl,t_h,8,total_impedance,1.383,kohm cm2,
+S17,NPS-Cl,t_h,8.5,total_impedance,1.427,kohm cm2,
+S17,NPS-Cl,t_h,9,total_impedance,1.47,kohm cm2,
+S17,NPS-Cl,t_h,9.5,total_impedance,1.513,kohm cm2,
+S17,NPS-Cl,t_h,10,total_impedance,1.547,kohm cm2,
+S17,NPS-Cl,t_h,10.5,total_impedance,1.595,kohm cm2,
+S17,NPS-Cl,t_h,11,total_impedance,1.624,kohm cm2,
+S17,NPS-Cl,t_h,11.5,total_impedance,1.667,kohm cm2,
+S17,NPS-Cl,t_h,12,total_impedance,1.706,kohm cm2,
+S17,NPS-Cl,t_h,12.5,total_impedance,1.749,kohm cm2,
+S17,NPS-Cl,t_h,13,total_impedance,1.793,kohm cm2,
+S17,NPS-Cl,t_h,13.5,total_impedance,1.836,kohm cm2,
+S17,NPS-Cl,t_h,14,total_impedance,1.88,kohm cm2,
+S17,NPS-Cl,t_h,14.5,total_impedance,1.918,kohm cm2,
+S17,NPS-Cl,t_h,15,total_impedance,1.961,kohm cm2,
+S17,NPS-Cl,t_h,15.5,total_impedance,2,kohm cm2,
+S17,NPS-Cl,t_h,16,total_impedance,2.048,kohm cm2,
+S17,NPS-Cl,t_h,16.5,total_impedance,2.077,kohm cm2,
+S17,NPS-Cl,t_h,17,total_impedance,2.116,kohm cm2,
+S17,NPS-Cl,t_h,17.5,total_impedance,2.149,kohm cm2,
+S17,NPS-Cl,t_h,18,total_impedance,2.173,kohm cm2,
+S17,NPS-Cl,t_h,18.5,total_impedance,2.212,kohm cm2,
+S17,NPS-Cl,t_h,19,total_impedance,2.251,kohm cm2,
+S17,NPS-Cl,t_h,19.5,total_impedance,2.284,kohm cm2,
+S17,NPS-Cl,t_h,20,total_impedance,2.328,kohm cm2,
+S17,NPS-Cl,t_h,20.5,total_impedance,2.361,kohm cm2,
+S17,NPS-Cl,t_h,21,total_impedance,2.405,kohm cm2,
+S17,NPS-Cl,t_h,21.5,total_impedance,2.443,kohm cm2,
+S17,NPS-Cl,t_h,22,total_impedance,2.492,kohm cm2,
+S17,NPS-Cl,t_h,22.5,total_impedance,2.525,kohm cm2,
+S17,NPS-Cl,t_h,23,total_impedance,2.569,kohm cm2,
+S17,NPS-Cl,t_h,23.5,total_impedance,2.607,kohm cm2,
+S17,NPS-Cl,t_h,24,total_impedance,2.641,kohm cm2,
+S17,NPS-Cl,t_h,24.5,total_impedance,2.675,kohm cm2,
+S17,NPS-Cl,t_h,25,total_impedance,2.718,kohm cm2,
+S17,NPS-Cl,t_h,25.5,total_impedance,2.752,kohm cm2,
+S17,NPS-Cl,t_h,26,total_impedance,2.786,kohm cm2,
+S17,NPS-Cl,t_h,26.5,total_impedance,2.819,kohm cm2,
+S17,NPS-Cl,t_h,27,total_impedance,2.867,kohm cm2,
+S17,NPS-Cl,t_h,27.5,total_impedance,2.911,kohm cm2,
+S17,NPS-Cl,t_h,28,total_impedance,2.969,kohm cm2,
+S17,NPS-Cl,t_h,28.5,total_impedance,3.017,kohm cm2,
+S17,NPS-Cl,t_h,29,total_impedance,3.075,kohm cm2,
+S17,NPS-Cl,t_h,29.5,total_impedance,3.123,kohm cm2,
+S17,NPS-Cl,t_h,30,total_impedance,3.161,kohm cm2,
+S17,NPS-Cl,t_h,30.5,total_impedance,3.21,kohm cm2,
+S17,NPS-Cl,t_h,31,total_impedance,3.258,kohm cm2,
+S17,NPS-Cl,t_h,31.5,total_impedance,3.296,kohm cm2,
+S17,NPS-Cl,t_h,32,total_impedance,3.33,kohm cm2,
+S17,NPS-Cl,t_h,32.5,total_impedance,3.378,kohm cm2,
+S17,NPS-Cl,t_h,33,total_impedance,3.412,kohm cm2,
+S17,NPS-Cl,t_h,33.5,total_impedance,3.465,kohm cm2,
+S17,NPS-Cl,t_h,34,total_impedance,3.508,kohm cm2,
+S17,NPS-Cl,t_h,34.5,total_impedance,3.547,kohm cm2,
+S17,NPS-Cl,t_h,35,total_impedance,3.595,kohm cm2,
+S17,NPS-Cl,t_h,35.5,total_impedance,3.634,kohm cm2,
+S17,NPS-Cl,t_h,36,total_impedance,3.667,kohm cm2,
+S17,NPS-Cl,t_h,36.5,total_impedance,3.696,kohm cm2,
+S17,NPS-Cl,t_h,37,total_impedance,3.73,kohm cm2,
+S17,NPS-Cl,t_h,37.5,total_impedance,3.759,kohm cm2,
+S17,NPS-Cl,t_h,38,total_impedance,3.778,kohm cm2,
+S17,NPS-Cl,t_h,38.5,total_impedance,3.793,kohm cm2,
+S17,NPS-Cl,t_h,39,total_impedance,3.812,kohm cm2,
+S17,NPS-Cl,t_h,39.5,total_impedance,3.836,kohm cm2,
+S17,NPS-Cl,t_h,40,total_impedance,3.865,kohm cm2,
+S17,NPS-Cl,t_h,40.5,total_impedance,3.899,kohm cm2,
+S17,NPS-Cl,t_h,41,total_impedance,3.933,kohm cm2,
+S17,NPS-Cl,t_h,41.5,total_impedance,3.957,kohm cm2,
+S17,NPS-Cl,t_h,42,total_impedance,4,kohm cm2,
+S17,NPS-Cl,t_h,42.5,total_impedance,4.039,kohm cm2,
+S17,NPS-Cl,t_h,43,total_impedance,4.063,kohm cm2,
+S17,NPS-Cl,t_h,43.5,total_impedance,4.092,kohm cm2,
+S17,NPS-Cl,t_h,44,total_impedance,4.12,kohm cm2,
+S17,NPS-Cl,t_h,44.5,total_impedance,4.149,kohm cm2,
+S17,NPS-Cl,t_h,45,total_impedance,4.173,kohm cm2,
+S17,NPS-Cl,t_h,45.5,total_impedance,4.202,kohm cm2,
+S17,NPS-Cl,t_h,46,total_impedance,4.222,kohm cm2,
+S17,NPS-Cl,t_h,46.5,total_impedance,4.27,kohm cm2,
+S17,NPS-Cl,t_h,47,total_impedance,4.376,kohm cm2,
+S17,NPS-Cl,t_h,47.5,total_impedance,4.487,kohm cm2,
+S17,NPS-Cl,t_h,48,total_impedance,4.545,kohm cm2,
+S17,NPS-Cl,t_h,48.5,total_impedance,4.602,kohm cm2,
+S17,NPS-Cl,t_h,49,total_impedance,4.641,kohm cm2,
+S17,NPS-Cl,t_h,49.5,total_impedance,4.675,kohm cm2,
+S17,NPS-Cl,t_h,50,total_impedance,4.704,kohm cm2,
+S17,NSbS,t_h,0.5,total_impedance,0.178,kohm cm2,
+S17,NSbS,t_h,1,total_impedance,0.188,kohm cm2,
+S17,NSbS,t_h,1.5,total_impedance,0.207,kohm cm2,
+S17,NSbS,t_h,2,total_impedance,0.178,kohm cm2,
+S17,NSbS,t_h,2.5,total_impedance,0.188,kohm cm2,
+S17,NSbS,t_h,3,total_impedance,0.207,kohm cm2,
+S17,NSbS,t_h,3.5,total_impedance,0.222,kohm cm2,
+S17,NSbS,t_h,4,total_impedance,0.241,kohm cm2,
+S17,NSbS,t_h,4.5,total_impedance,0.255,kohm cm2,
+S17,NSbS,t_h,5,total_impedance,0.284,kohm cm2,
+S17,NSbS,t_h,5.5,total_impedance,0.318,kohm cm2,
+S17,NSbS,t_h,6,total_impedance,0.347,kohm cm2,
+S17,NSbS,t_h,6.5,total_impedance,0.381,kohm cm2,
+S17,NSbS,t_h,7,total_impedance,0.414,kohm cm2,
+S17,NSbS,t_h,7.5,total_impedance,0.453,kohm cm2,
+S17,NSbS,t_h,8,total_impedance,0.501,kohm cm2,
+S17,NSbS,t_h,8.5,total_impedance,0.569,kohm cm2,
+S17,NSbS,t_h,9,total_impedance,0.665,kohm cm2,
+S17,NSbS,t_h,9.5,total_impedance,0.81,kohm cm2,
+S17,NSbS,t_h,10,total_impedance,0.954,kohm cm2,
+S17,NSbS,t_h,10.5,total_impedance,1.089,kohm cm2,
+S17,NSbS,t_h,11,total_impedance,1.224,kohm cm2,
+S17,NSbS,t_h,11.5,total_impedance,1.364,kohm cm2,
+S17,NSbS,t_h,13.5,total_impedance,2.188,kohm cm2,
+S17,NSbS,t_h,14,total_impedance,2.573,kohm cm2,
+S17,NSbS,t_h,14.5,total_impedance,3.186,kohm cm2,
+S17,NSbS,t_h,15,total_impedance,4.053,kohm cm2,
+S17,NSbS,t_h,15.5,total_impedance,5.137,kohm cm2,
+S17,NSbS,t_h,16,total_impedance,7.364,kohm cm2,
+S17,NSbS,t_h,16.5,total_impedance,9.08,kohm cm2,
+S17,NSbS,t_h,17,total_impedance,9.701,kohm cm2,
+3a,NPS,t_h,58.15,force,7.4626,kN,8 화소마다
+3a,NPS,t_h,58.45,force,7.4553,kN,8 화소마다
+3a,NPS,t_h,58.74,force,7.4472,kN,8 화소마다
+3a,NPS,t_h,59.03,force,7.4409,kN,8 화소마다
+3a,NPS,t_h,59.32,force,7.4373,kN,8 화소마다
+3a,NPS,t_h,59.62,force,7.4382,kN,8 화소마다
+3a,NPS,t_h,59.91,force,7.4337,kN,8 화소마다
+3a,NPS,t_h,60.2,force,7.4373,kN,8 화소마다
+3a,NPS,t_h,60.49,force,7.4427,kN,8 화소마다
+3a,NPS,t_h,60.79,force,7.4472,kN,8 화소마다
+3a,NPS,t_h,61.08,force,7.4571,kN,8 화소마다
+3a,NPS,t_h,61.37,force,7.4689,kN,8 화소마다
+3a,NPS,t_h,61.66,force,7.4783,kN,8 화소마다
+3a,NPS,t_h,61.96,force,7.4941,kN,8 화소마다
+3a,NPS,t_h,62.25,force,7.509,kN,8 화소마다
+3a,NPS,t_h,62.54,force,7.5284,kN,8 화소마다
+3a,NPS,t_h,62.83,force,7.5383,kN,8 화소마다
+3a,NPS,t_h,63.13,force,7.5591,kN,8 화소마다
+3a,NPS,t_h,63.71,force,7.5762,kN,8 화소마다
+3a,NPS,t_h,64,force,7.5699,kN,8 화소마다
+3a,NPS,t_h,64.3,force,7.5681,kN,8 화소마다
+3a,NPS,t_h,64.59,force,7.56,kN,8 화소마다
+3a,NPS,t_h,64.88,force,7.5555,kN,8 화소마다
+3a,NPS,t_h,65.18,force,7.5447,kN,8 화소마다
+3a,NPS,t_h,65.47,force,7.5347,kN,8 화소마다
+3a,NPS,t_h,65.76,force,7.528,kN,8 화소마다
+3a,NPS,t_h,66.05,force,7.5149,kN,8 화소마다
+3a,NPS,t_h,66.35,force,7.5104,kN,8 화소마다
+3a,NPS,t_h,66.64,force,7.4941,kN,8 화소마다
+3a,NPS,t_h,66.93,force,7.4851,kN,8 화소마다
+3a,NPS,t_h,67.22,force,7.4707,kN,8 화소마다
+3a,NPS,t_h,67.52,force,7.4562,kN,8 화소마다
+3a,NPS,t_h,67.81,force,7.4472,kN,8 화소마다
+3a,NPS,t_h,68.1,force,7.4373,kN,8 화소마다
+3a,NPS,t_h,68.39,force,7.4292,kN,8 화소마다
+3a,NPS,t_h,68.69,force,7.422,kN,8 화소마다
+3a,NPS,t_h,68.98,force,7.4156,kN,8 화소마다
+3a,NPS,t_h,69.27,force,7.4075,kN,8 화소마다
+3a,NPS,t_h,69.56,force,7.4057,kN,8 화소마다
+3a,NPS,t_h,69.86,force,7.403,kN,8 화소마다
+3a,NPS,t_h,70.15,force,7.4003,kN,8 화소마다
+3a,NPS,t_h,70.44,force,7.3994,kN,8 화소마다
+3a,NPS,t_h,70.73,force,7.4021,kN,8 화소마다
+3a,NPS,t_h,71.03,force,7.4066,kN,8 화소마다
+3a,NPS,t_h,71.32,force,7.4183,kN,8 화소마다
+3a,NPS,t_h,71.61,force,7.4256,kN,8 화소마다
+3a,NPS,t_h,71.9,force,7.4373,kN,8 화소마다
+3a,NPS,t_h,72.2,force,7.4517,kN,8 화소마다
+3a,NPS,t_h,72.49,force,7.4662,kN,8 화소마다
+3a,NPS,t_h,72.78,force,7.4824,kN,8 화소마다
+3a,NPS,t_h,73.07,force,7.4977,kN,8 화소마다
+3a,NPS,t_h,73.37,force,7.5167,kN,8 화소마다
+3a,NPS,t_h,73.66,force,7.5284,kN,8 화소마다
+3a,NPS,t_h,73.95,force,7.542,kN,8 화소마다
+3a,NPS,t_h,74.25,force,7.5408,kN,8 화소마다
+3a,NPS,t_h,74.54,force,7.5338,kN,8 화소마다
+3a,NPS,t_h,74.83,force,7.5302,kN,8 화소마다
+3a,NPS,t_h,75.12,force,7.5221,kN,8 화소마다
+3a,NPS,t_h,75.42,force,7.5194,kN,8 화소마다
+3a,NPS,t_h,75.71,force,7.5104,kN,8 화소마다
+3a,NPS,t_h,76,force,7.505,kN,8 화소마다
+3a,NPS,t_h,76.29,force,7.495,kN,8 화소마다
+3a,NPS,t_h,76.59,force,7.4833,kN,8 화소마다
+3a,NPS,t_h,76.88,force,7.4689,kN,8 화소마다
+3a,NPS,t_h,77.17,force,7.4526,kN,8 화소마다
+3a,NPS,t_h,77.46,force,7.4445,kN,8 화소마다
+3a,NPS,t_h,77.76,force,7.4337,kN,8 화소마다
+3a,NPS,t_h,78.05,force,7.4229,kN,8 화소마다
+3a,NPS,t_h,78.34,force,7.412,kN,8 화소마다
+3a,NPS,t_h,78.63,force,7.3994,kN,8 화소마다
+3b,NPS-Cl,t_h,32.31,force,8.2551,kN,8 화소마다
+3b,NPS-Cl,t_h,32.46,force,8.2509,kN,8 화소마다
+3b,NPS-Cl,t_h,32.61,force,8.2503,kN,8 화소마다
+3b,NPS-Cl,t_h,32.76,force,8.2482,kN,8 화소마다
+3b,NPS-Cl,t_h,32.91,force,8.2479,kN,8 화소마다
+3b,NPS-Cl,t_h,33.05,force,8.2464,kN,8 화소마다
+3b,NPS-Cl,t_h,33.2,force,8.2461,kN,8 화소마다
+3b,NPS-Cl,t_h,33.35,force,8.2452,kN,8 화소마다
+3b,NPS-Cl,t_h,33.5,force,8.2467,kN,8 화소마다
+3b,NPS-Cl,t_h,33.65,force,8.2479,kN,8 화소마다
+3b,NPS-Cl,t_h,33.8,force,8.2452,kN,8 화소마다
+3b,NPS-Cl,t_h,33.95,force,8.2476,kN,8 화소마다
+3b,NPS-Cl,t_h,34.1,force,8.2497,kN,8 화소마다
+3b,NPS-Cl,t_h,34.25,force,8.2497,kN,8 화소마다
+3b,NPS-Cl,t_h,34.4,force,8.2479,kN,8 화소마다
+3b,NPS-Cl,t_h,34.55,force,8.2479,kN,8 화소마다
+3b,NPS-Cl,t_h,34.7,force,8.2473,kN,8 화소마다
+3b,NPS-Cl,t_h,34.85,force,8.2449,kN,8 화소마다
+3b,NPS-Cl,t_h,35,force,8.2449,kN,8 화소마다
+3b,NPS-Cl,t_h,35.15,force,8.247,kN,8 화소마다
+3b,NPS-Cl,t_h,35.3,force,8.247,kN,8 화소마다
+3b,NPS-Cl,t_h,35.45,force,8.2443,kN,8 화소마다
+3b,NPS-Cl,t_h,35.6,force,8.244,kN,8 화소마다
+3b,NPS-Cl,t_h,35.75,force,8.2395,kN,8 화소마다
+3b,NPS-Cl,t_h,35.9,force,8.2325,kN,8 화소마다
+3b,NPS-Cl,t_h,36.05,force,8.231,kN,8 화소마다
+3b,NPS-Cl,t_h,36.2,force,8.2262,kN,8 화소마다
+3b,NPS-Cl,t_h,36.35,force,8.2247,kN,8 화소마다
+3b,NPS-Cl,t_h,36.5,force,8.222,kN,8 화소마다
+3b,NPS-Cl,t_h,36.65,force,8.2184,kN,8 화소마다
+3b,NPS-Cl,t_h,36.8,force,8.2151,kN,8 화소마다
+3b,NPS-Cl,t_h,36.95,force,8.2133,kN,8 화소마다
+3b,NPS-Cl,t_h,37.1,force,8.2114,kN,8 화소마다
+3b,NPS-Cl,t_h,37.25,force,8.2069,kN,8 화소마다
+3b,NPS-Cl,t_h,37.4,force,8.2054,kN,8 화소마다
+3b,NPS-Cl,t_h,37.55,force,8.2027,kN,8 화소마다
+3b,NPS-Cl,t_h,37.7,force,8.1973,kN,8 화소마다
+3b,NPS-Cl,t_h,37.85,force,8.1961,kN,8 화소마다
+3b,NPS-Cl,t_h,38,force,8.1961,kN,8 화소마다
+3b,NPS-Cl,t_h,38.15,force,8.1952,kN,8 화소마다
+3b,NPS-Cl,t_h,38.29,force,8.1961,kN,8 화소마다
+3b,NPS-Cl,t_h,38.44,force,8.1937,kN,8 화소마다
+3b,NPS-Cl,t_h,38.59,force,8.1922,kN,8 화소마다
+3b,NPS-Cl,t_h,38.74,force,8.1958,kN,8 화소마다
+3b,NPS-Cl,t_h,38.89,force,8.1982,kN,8 화소마다
+3b,NPS-Cl,t_h,39.04,force,8.2027,kN,8 화소마다
+3b,NPS-Cl,t_h,39.19,force,8.203,kN,8 화소마다
+3b,NPS-Cl,t_h,39.34,force,8.2024,kN,8 화소마다
+3b,NPS-Cl,t_h,39.49,force,8.2039,kN,8 화소마다
+3b,NPS-Cl,t_h,39.64,force,8.2054,kN,8 화소마다
+3b,NPS-Cl,t_h,39.79,force,8.2075,kN,8 화소마다
+3b,NPS-Cl,t_h,39.94,force,8.2096,kN,8 화소마다
+3b,NPS-Cl,t_h,40.09,force,8.2042,kN,8 화소마다
+3b,NPS-Cl,t_h,40.24,force,8.203,kN,8 화소마다
+3b,NPS-Cl,t_h,40.39,force,8.2027,kN,8 화소마다
+3b,NPS-Cl,t_h,40.54,force,8.2015,kN,8 화소마다
+3b,NPS-Cl,t_h,40.69,force,8.2021,kN,8 화소마다
+3b,NPS-Cl,t_h,40.84,force,8.1976,kN,8 화소마다
+3b,NPS-Cl,t_h,40.99,force,8.1961,kN,8 화소마다
+3b,NPS-Cl,t_h,41.14,force,8.1949,kN,8 화소마다
+3b,NPS-Cl,t_h,41.29,force,8.1994,kN,8 화소마다
+3b,NPS-Cl,t_h,41.44,force,8.1907,kN,8 화소마다
+3b,NPS-Cl,t_h,41.59,force,8.191,kN,8 화소마다
+3b,NPS-Cl,t_h,41.74,force,8.1816,kN,8 화소마다
+3b,NPS-Cl,t_h,41.89,force,8.1741,kN,8 화소마다
+3b,NPS-Cl,t_h,42.04,force,8.1729,kN,8 화소마다
+3b,NPS-Cl,t_h,42.19,force,8.169,kN,8 화소마다
+3b,NPS-Cl,t_h,42.34,force,8.1666,kN,8 화소마다
+3c,NSbS,t_h,26.79,force,8.3812,kN,8 화소마다
+3c,NSbS,t_h,26.88,force,8.38,kN,8 화소마다
+3c,NSbS,t_h,26.97,force,8.3806,kN,8 화소마다
+3c,NSbS,t_h,27.06,force,8.3827,kN,8 화소마다
+3c,NSbS,t_h,27.15,force,8.3818,kN,8 화소마다
+3c,NSbS,t_h,27.23,force,8.3836,kN,8 화소마다
+3c,NSbS,t_h,27.32,force,8.3854,kN,8 화소마다
+3c,NSbS,t_h,27.41,force,8.3854,kN,8 화소마다
+3c,NSbS,t_h,27.5,force,8.3887,kN,8 화소마다
+3c,NSbS,t_h,27.59,force,8.3911,kN,8 화소마다
+3c,NSbS,t_h,27.68,force,8.3932,kN,8 화소마다
+3c,NSbS,t_h,27.77,force,8.3971,kN,8 화소마다
+3c,NSbS,t_h,27.86,force,8.3998,kN,8 화소마다
+3c,NSbS,t_h,27.95,force,8.3998,kN,8 화소마다
+3c,NSbS,t_h,28.04,force,8.4002,kN,8 화소마다
+3c,NSbS,t_h,28.13,force,8.4011,kN,8 화소마다
+3c,NSbS,t_h,28.22,force,8.4005,kN,8 화소마다
+3c,NSbS,t_h,28.31,force,8.3989,kN,8 화소마다
+3c,NSbS,t_h,28.4,force,8.3998,kN,8 화소마다
+3c,NSbS,t_h,28.48,force,8.3998,kN,8 화소마다
+3c,NSbS,t_h,28.57,force,8.4008,kN,8 화소마다
+3c,NSbS,t_h,28.66,force,8.3974,kN,8 화소마다
+3c,NSbS,t_h,28.75,force,8.3953,kN,8 화소마다
+3c,NSbS,t_h,28.84,force,8.3905,kN,8 화소마다
+3c,NSbS,t_h,28.93,force,8.3857,kN,8 화소마다
+3c,NSbS,t_h,29.02,force,8.3863,kN,8 화소마다
+3c,NSbS,t_h,29.11,force,8.3836,kN,8 화소마다
+3c,NSbS,t_h,29.2,force,8.3806,kN,8 화소마다
+3c,NSbS,t_h,29.29,force,8.3789,kN,8 화소마다
+3c,NSbS,t_h,29.38,force,8.3746,kN,8 화소마다
+3c,NSbS,t_h,29.47,force,8.3743,kN,8 화소마다
+3c,NSbS,t_h,29.56,force,8.3737,kN,8 화소마다
+3c,NSbS,t_h,29.65,force,8.3731,kN,8 화소마다
+3c,NSbS,t_h,29.73,force,8.3689,kN,8 화소마다
+3c,NSbS,t_h,29.82,force,8.3695,kN,8 화소마다
+3c,NSbS,t_h,29.91,force,8.3683,kN,8 화소마다
+3c,NSbS,t_h,30,force,8.3689,kN,8 화소마다
+3c,NSbS,t_h,30.09,force,8.3692,kN,8 화소마다
+3c,NSbS,t_h,30.18,force,8.3707,kN,8 화소마다
+3c,NSbS,t_h,30.27,force,8.3734,kN,8 화소마다
+3c,NSbS,t_h,30.36,force,8.3749,kN,8 화소마다
+3c,NSbS,t_h,30.45,force,8.3761,kN,8 화소마다
+3c,NSbS,t_h,30.54,force,8.3776,kN,8 화소마다
+3c,NSbS,t_h,30.63,force,8.3779,kN,8 화소마다
+3c,NSbS,t_h,30.72,force,8.3818,kN,8 화소마다
+3c,NSbS,t_h,30.81,force,8.3821,kN,8 화소마다
+3c,NSbS,t_h,30.9,force,8.3845,kN,8 화소마다
+3c,NSbS,t_h,30.98,force,8.3859,kN,8 화소마다
+3c,NSbS,t_h,31.07,force,8.3905,kN,8 화소마다
+3c,NSbS,t_h,31.16,force,8.3923,kN,8 화소마다
+3c,NSbS,t_h,31.25,force,8.3929,kN,8 화소마다
+3c,NSbS,t_h,31.34,force,8.3899,kN,8 화소마다
+3c,NSbS,t_h,31.43,force,8.3863,kN,8 화소마다
+3c,NSbS,t_h,31.52,force,8.3854,kN,8 화소마다
+3c,NSbS,t_h,31.61,force,8.3845,kN,8 화소마다
+3c,NSbS,t_h,31.7,force,8.3812,kN,8 화소마다
+3c,NSbS,t_h,31.79,force,8.3812,kN,8 화소마다
+3c,NSbS,t_h,31.88,force,8.3788,kN,8 화소마다
+3c,NSbS,t_h,31.97,force,8.3782,kN,8 화소마다
+3c,NSbS,t_h,32.06,force,8.3752,kN,8 화소마다
+3c,NSbS,t_h,32.15,force,8.374,kN,8 화소마다
+3c,NSbS,t_h,32.23,force,8.3701,kN,8 화소마다
+3c,NSbS,t_h,32.32,force,8.3665,kN,8 화소마다
+3c,NSbS,t_h,32.41,force,8.3662,kN,8 화소마다
+3c,NSbS,t_h,32.5,force,8.3647,kN,8 화소마다
+3c,NSbS,t_h,32.59,force,8.3632,kN,8 화소마다
+3c,NSbS,t_h,32.68,force,8.3605,kN,8 화소마다
+3c,NSbS,t_h,32.77,force,8.3602,kN,8 화소마다
+3d,NPS,t_h,149.72,force,7.2458,kN,8 화소마다
+3d,NPS,t_h,149.93,force,7.2489,kN,8 화소마다
+3d,NPS,t_h,150.15,force,7.2489,kN,8 화소마다
+3d,NPS,t_h,150.36,force,7.2498,kN,8 화소마다
+3d,NPS,t_h,150.57,force,7.2491,kN,8 화소마다
+3d,NPS,t_h,150.78,force,7.252,kN,8 화소마다
+3d,NPS,t_h,150.99,force,7.252,kN,8 화소마다
+3d,NPS,t_h,151.21,force,7.2547,kN,8 화소마다
+3d,NPS,t_h,151.42,force,7.2569,kN,8 화소마다
+3d,NPS,t_h,151.63,force,7.2632,kN,8 화소마다
+3d,NPS,t_h,151.84,force,7.2612,kN,8 화소마다
+3d,NPS,t_h,152.05,force,7.2699,kN,8 화소마다
+3d,NPS,t_h,152.26,force,7.2735,kN,8 화소마다
+3d,NPS,t_h,152.48,force,7.2779,kN,8 화소마다
+3d,NPS,t_h,152.69,force,7.2833,kN,8 화소마다
+3d,NPS,t_h,152.9,force,7.2882,kN,8 화소마다
+3d,NPS,t_h,153.11,force,7.2924,kN,8 화소마다
+3d,NPS,t_h,153.32,force,7.2976,kN,8 화소마다
+3d,NPS,t_h,153.54,force,7.2929,kN,8 화소마다
+3d,NPS,t_h,153.75,force,7.2893,kN,8 화소마다
+3d,NPS,t_h,153.96,force,7.2851,kN,8 화소마다
+3d,NPS,t_h,154.17,force,7.2779,kN,8 화소마다
+3d,NPS,t_h,154.38,force,7.2717,kN,8 화소마다
+3d,NPS,t_h,154.6,force,7.2679,kN,8 화소마다
+3d,NPS,t_h,154.81,force,7.2621,kN,8 화소마다
+3d,NPS,t_h,155.02,force,7.2534,kN,8 화소마다
+3d,NPS,t_h,155.23,force,7.2507,kN,8 화소마다
+3d,NPS,t_h,155.44,force,7.2447,kN,8 화소마다
+3d,NPS,t_h,155.66,force,7.2402,kN,8 화소마다
+3d,NPS,t_h,155.87,force,7.242,kN,8 화소마다
+3d,NPS,t_h,156.08,force,7.2413,kN,8 화소마다
+3d,NPS,t_h,156.29,force,7.2424,kN,8 화소마다
+3d,NPS,t_h,156.5,force,7.2413,kN,8 화소마다
+3d,NPS,t_h,156.72,force,7.2389,kN,8 화소마다
+3d,NPS,t_h,156.93,force,7.2375,kN,8 화소마다
+3d,NPS,t_h,157.14,force,7.2348,kN,8 화소마다
+3d,NPS,t_h,157.35,force,7.2344,kN,8 화소마다
+3d,NPS,t_h,157.56,force,7.2294,kN,8 화소마다
+3d,NPS,t_h,157.77,force,7.2337,kN,8 화소마다
+3d,NPS,t_h,157.99,force,7.2346,kN,8 화소마다
+3d,NPS,t_h,158.2,force,7.2364,kN,8 화소마다
+3d,NPS,t_h,158.41,force,7.24,kN,8 화소마다
+3d,NPS,t_h,158.62,force,7.2387,kN,8 화소마다
+3d,NPS,t_h,158.83,force,7.246,kN,8 화소마다
+3d,NPS,t_h,159.05,force,7.25,kN,8 화소마다
+3d,NPS,t_h,159.26,force,7.2496,kN,8 화소마다
+3d,NPS,t_h,159.47,force,7.2527,kN,8 화소마다
+3d,NPS,t_h,159.68,force,7.2574,kN,8 화소마다
+3d,NPS,t_h,159.89,force,7.2654,kN,8 화소마다
+3d,NPS,t_h,160.11,force,7.2699,kN,8 화소마다
+3d,NPS,t_h,160.32,force,7.2728,kN,8 화소마다
+3d,NPS,t_h,160.53,force,7.2746,kN,8 화소마다
+3d,NPS,t_h,160.74,force,7.2706,kN,8 화소마다
+3d,NPS,t_h,160.95,force,7.2648,kN,8 화소마다
+3d,NPS,t_h,161.17,force,7.2605,kN,8 화소마다
+3d,NPS,t_h,161.38,force,7.2527,kN,8 화소마다
+3d,NPS,t_h,161.59,force,7.2489,kN,8 화소마다
+3d,NPS,t_h,161.8,force,7.24,kN,8 화소마다
+3d,NPS,t_h,162.01,force,7.2359,kN,8 화소마다
+3d,NPS,t_h,162.23,force,7.233,kN,8 화소마다
+3d,NPS,t_h,162.44,force,7.2275,kN,8 화소마다
+3d,NPS,t_h,162.65,force,7.2293,kN,8 화소마다
+3d,NPS,t_h,162.86,force,7.2255,kN,8 화소마다
+3d,NPS,t_h,163.07,force,7.223,kN,8 화소마다
+3d,NPS,t_h,163.28,force,7.2243,kN,8 화소마다
+3d,NPS,t_h,163.5,force,7.2143,kN,8 화소마다
+3d,NPS,t_h,163.71,force,7.2232,kN,8 화소마다
+3d,NPS,t_h,163.92,force,7.2217,kN,8 화소마다
+3d,NPS,t_h,164.13,force,7.2201,kN,8 화소마다
+3e,NPS-Cl,t_h,83.8,force,8.0289,kN,8 화소마다
+3e,NPS-Cl,t_h,83.92,force,8.0271,kN,8 화소마다
+3e,NPS-Cl,t_h,84.04,force,8.0262,kN,8 화소마다
+3e,NPS-Cl,t_h,84.16,force,8.0253,kN,8 화소마다
+3e,NPS-Cl,t_h,84.28,force,8.0271,kN,8 화소마다
+3e,NPS-Cl,t_h,84.4,force,8.0271,kN,8 화소마다
+3e,NPS-Cl,t_h,84.52,force,8.0249,kN,8 화소마다
+3e,NPS-Cl,t_h,84.64,force,8.028,kN,8 화소마다
+3e,NPS-Cl,t_h,84.76,force,8.0284,kN,8 화소마다
+3e,NPS-Cl,t_h,84.88,force,8.0311,kN,8 화소마다
+3e,NPS-Cl,t_h,85.01,force,8.0329,kN,8 화소마다
+3e,NPS-Cl,t_h,85.13,force,8.0356,kN,8 화소마다
+3e,NPS-Cl,t_h,85.25,force,8.0406,kN,8 화소마다
+3e,NPS-Cl,t_h,85.37,force,8.0424,kN,8 화소마다
+3e,NPS-Cl,t_h,85.49,force,8.0482,kN,8 화소마다
+3e,NPS-Cl,t_h,85.61,force,8.05,kN,8 화소마다
+3e,NPS-Cl,t_h,85.73,force,8.0522,kN,8 화소마다
+3e,NPS-Cl,t_h,85.85,force,8.0518,kN,8 화소마다
+3e,NPS-Cl,t_h,85.97,force,8.0563,kN,8 화소마다
+3e,NPS-Cl,t_h,86.09,force,8.0567,kN,8 화소마다
+3e,NPS-Cl,t_h,86.22,force,8.0554,kN,8 화소마다
+3e,NPS-Cl,t_h,86.34,force,8.0536,kN,8 화소마다
+3e,NPS-Cl,t_h,86.46,force,8.0487,kN,8 화소마다
+3e,NPS-Cl,t_h,86.58,force,8.0464,kN,8 화소마다
+3e,NPS-Cl,t_h,86.7,force,8.0428,kN,8 화소마다
+3e,NPS-Cl,t_h,86.82,force,8.0388,kN,8 화소마다
+3e,NPS-Cl,t_h,86.94,force,8.0374,kN,8 화소마다
+3e,NPS-Cl,t_h,87.06,force,8.0356,kN,8 화소마다
+3e,NPS-Cl,t_h,87.18,force,8.0257,kN,8 화소마다
+3e,NPS-Cl,t_h,87.3,force,8.0208,kN,8 화소마다
+3e,NPS-Cl,t_h,87.43,force,8.0231,kN,8 화소마다
+3e,NPS-Cl,t_h,87.55,force,8.0186,kN,8 화소마다
+3e,NPS-Cl,t_h,87.67,force,8.0168,kN,8 화소마다
+3e,NPS-Cl,t_h,87.79,force,8.0123,kN,8 화소마다
+3e,NPS-Cl,t_h,87.91,force,8.0123,kN,8 화소마다
+3e,NPS-Cl,t_h,88.15,force,8.0087,kN,8 화소마다
+3e,NPS-Cl,t_h,88.27,force,8.0046,kN,8 화소마다
+3e,NPS-Cl,t_h,88.39,force,8.0046,kN,8 화소마다
+3e,NPS-Cl,t_h,88.51,force,8.0046,kN,8 화소마다
+3e,NPS-Cl,t_h,88.64,force,8.0046,kN,8 화소마다
+3e,NPS-Cl,t_h,88.76,force,8.001,kN,8 화소마다
+3e,NPS-Cl,t_h,88.88,force,8.0033,kN,8 화소마다
+3e,NPS-Cl,t_h,89,force,8.0168,kN,8 화소마다
+3e,NPS-Cl,t_h,89.12,force,8.0186,kN,8 화소마다
+3e,NPS-Cl,t_h,89.24,force,8.0249,kN,8 화소마다
+3e,NPS-Cl,t_h,89.36,force,8.0298,kN,8 화소마다
+3e,NPS-Cl,t_h,89.48,force,8.0325,kN,8 화소마다
+3e,NPS-Cl,t_h,89.6,force,8.0374,kN,8 화소마다
+3e,NPS-Cl,t_h,89.72,force,8.0455,kN,8 화소마다
+3e,NPS-Cl,t_h,89.84,force,8.0478,kN,8 화소마다
+3e,NPS-Cl,t_h,89.97,force,8.0455,kN,8 화소마다
+3e,NPS-Cl,t_h,90.09,force,8.0509,kN,8 화소마다
+3e,NPS-Cl,t_h,90.21,force,8.0536,kN,8 화소마다
+3e,NPS-Cl,t_h,90.33,force,8.0585,kN,8 화소마다
+3e,NPS-Cl,t_h,90.45,force,8.0563,kN,8 화소마다
+3e,NPS-Cl,t_h,90.57,force,8.0527,kN,8 화소마다
+3e,NPS-Cl,t_h,90.69,force,8.0469,kN,8 화소마다
+3e,NPS-Cl,t_h,90.81,force,8.0442,kN,8 화소마다
+3e,NPS-Cl,t_h,90.93,force,8.0442,kN,8 화소마다
+3e,NPS-Cl,t_h,91.05,force,8.0401,kN,8 화소마다
+3e,NPS-Cl,t_h,91.18,force,8.0338,kN,8 화소마다
+3e,NPS-Cl,t_h,91.3,force,8.0352,kN,8 화소마다
+3e,NPS-Cl,t_h,91.42,force,8.0311,kN,8 화소마다
+3e,NPS-Cl,t_h,91.54,force,8.032,kN,8 화소마다
+3e,NPS-Cl,t_h,91.66,force,8.0298,kN,8 화소마다
+3e,NPS-Cl,t_h,91.78,force,8.028,kN,8 화소마다
+3e,NPS-Cl,t_h,91.9,force,8.0262,kN,8 화소마다
+3e,NPS-Cl,t_h,92.02,force,8.0222,kN,8 화소마다
+3e,NPS-Cl,t_h,92.14,force,8.0199,kN,8 화소마다
+3f,NSbS,t_h,54.47,force,8.1994,kN,8 화소마다
+3f,NSbS,t_h,54.54,force,8.1982,kN,8 화소마다
+3f,NSbS,t_h,54.61,force,8.1982,kN,8 화소마다
+3f,NSbS,t_h,54.69,force,8.197,kN,8 화소마다
+3f,NSbS,t_h,54.76,force,8.1973,kN,8 화소마다
+3f,NSbS,t_h,54.83,force,8.1976,kN,8 화소마다
+3f,NSbS,t_h,54.9,force,8.2011,kN,8 화소마다
+3f,NSbS,t_h,54.97,force,8.2018,kN,8 화소마다
+3f,NSbS,t_h,55.04,force,8.2042,kN,8 화소마다
+3f,NSbS,t_h,55.11,force,8.2054,kN,8 화소마다
+3f,NSbS,t_h,55.18,force,8.2075,kN,8 화소마다
+3f,NSbS,t_h,55.25,force,8.2084,kN,8 화소마다
+3f,NSbS,t_h,55.32,force,8.209,kN,8 화소마다
+3f,NSbS,t_h,55.39,force,8.2111,kN,8 화소마다
+3f,NSbS,t_h,55.47,force,8.2105,kN,8 화소마다
+3f,NSbS,t_h,55.54,force,8.2109,kN,8 화소마다
+3f,NSbS,t_h,55.61,force,8.2069,kN,8 화소마다
+3f,NSbS,t_h,55.68,force,8.2054,kN,8 화소마다
+3f,NSbS,t_h,55.75,force,8.2045,kN,8 화소마다
+3f,NSbS,t_h,55.82,force,8.2033,kN,8 화소마다
+3f,NSbS,t_h,55.89,force,8.2007,kN,8 화소마다
+3f,NSbS,t_h,55.96,force,8.1979,kN,8 화소마다
+3f,NSbS,t_h,56.03,force,8.1967,kN,8 화소마다
+3f,NSbS,t_h,56.1,force,8.1955,kN,8 화소마다
+3f,NSbS,t_h,56.18,force,8.1928,kN,8 화소마다
+3f,NSbS,t_h,56.25,force,8.1913,kN,8 화소마다
+3f,NSbS,t_h,56.32,force,8.1895,kN,8 화소마다
+3f,NSbS,t_h,56.39,force,8.1868,kN,8 화소마다
+3f,NSbS,t_h,56.46,force,8.1859,kN,8 화소마다
+3f,NSbS,t_h,56.53,force,8.1853,kN,8 화소마다
+3f,NSbS,t_h,56.6,force,8.1832,kN,8 화소마다
+3f,NSbS,t_h,56.67,force,8.1826,kN,8 화소마다
+3f,NSbS,t_h,56.74,force,8.182,kN,8 화소마다
+3f,NSbS,t_h,56.81,force,8.182,kN,8 화소마다
+3f,NSbS,t_h,56.88,force,8.1782,kN,8 화소마다
+3f,NSbS,t_h,56.96,force,8.1778,kN,8 화소마다
+3f,NSbS,t_h,57.03,force,8.1775,kN,8 화소마다
+3f,NSbS,t_h,57.1,force,8.176,kN,8 화소마다
+3f,NSbS,t_h,57.17,force,8.1784,kN,8 화소마다
+3f,NSbS,t_h,57.24,force,8.1786,kN,8 화소마다
+3f,NSbS,t_h,57.31,force,8.1781,kN,8 화소마다
+3f,NSbS,t_h,57.38,force,8.1799,kN,8 화소마다
+3f,NSbS,t_h,57.45,force,8.1814,kN,8 화소마다
+3f,NSbS,t_h,57.52,force,8.1835,kN,8 화소마다
+3f,NSbS,t_h,57.59,force,8.1838,kN,8 화소마다
+3f,NSbS,t_h,57.67,force,8.1868,kN,8 화소마다
+3f,NSbS,t_h,57.74,force,8.188,kN,8 화소마다
+3f,NSbS,t_h,57.81,force,8.1895,kN,8 화소마다
+3f,NSbS,t_h,57.88,force,8.1904,kN,8 화소마다
+3f,NSbS,t_h,57.95,force,8.1883,kN,8 화소마다
+3f,NSbS,t_h,58.02,force,8.188,kN,8 화소마다
+3f,NSbS,t_h,58.09,force,8.1853,kN,8 화소마다
+3f,NSbS,t_h,58.16,force,8.1826,kN,8 화소마다
+3f,NSbS,t_h,58.23,force,8.1805,kN,8 화소마다
+3f,NSbS,t_h,58.3,force,8.1796,kN,8 화소마다
+3f,NSbS,t_h,58.37,force,8.1775,kN,8 화소마다
+3f,NSbS,t_h,58.45,force,8.1772,kN,8 화소마다
+3f,NSbS,t_h,58.52,force,8.1725,kN,8 화소마다
+3f,NSbS,t_h,58.59,force,8.1698,kN,8 화소마다
+3f,NSbS,t_h,58.66,force,8.168,kN,8 화소마다
+3f,NSbS,t_h,58.73,force,8.1683,kN,8 화소마다
+3f,NSbS,t_h,58.8,force,8.1656,kN,8 화소마다
+3f,NSbS,t_h,58.87,force,8.1647,kN,8 화소마다
+3f,NSbS,t_h,58.94,force,8.1623,kN,8 화소마다
+3f,NSbS,t_h,59.01,force,8.1608,kN,8 화소마다
+3f,NSbS,t_h,59.08,force,8.1584,kN,8 화소마다
+3f,NSbS,t_h,59.16,force,8.157,kN,8 화소마다
+3f,NSbS,t_h,59.23,force,8.156,kN,8 화소마다
+S18c,NPS,t_h,6.43,force,8.467,kN,12 화소마다
+S18c,NPS,t_h,10.2,force,8.246,kN,12 화소마다
+S18c,NPS,t_h,13.97,force,8.108,kN,12 화소마다
+S18c,NPS,t_h,17.73,force,7.996,kN,12 화소마다
+S18c,NPS,t_h,21.5,force,7.9,kN,12 화소마다
+S18c,NPS,t_h,25.27,force,7.775,kN,12 화소마다
+S18c,NPS,t_h,29.03,force,7.754,kN,12 화소마다
+S18c,NPS,t_h,32.8,force,7.708,kN,12 화소마다
+S18c,NPS,t_h,36.57,force,7.6,kN,12 화소마다
+S18c,NPS,t_h,40.33,force,7.629,kN,12 화소마다
+S18c,NPS,t_h,44.1,force,7.617,kN,12 화소마다
+S18c,NPS,t_h,47.87,force,7.513,kN,12 화소마다
+S18c,NPS,t_h,51.63,force,7.575,kN,12 화소마다
+S18c,NPS,t_h,55.4,force,7.554,kN,12 화소마다
+S18c,NPS,t_h,59.17,force,7.446,kN,12 화소마다
+S18c,NPS,t_h,62.93,force,7.554,kN,12 화소마다
+S18c,NPS,t_h,66.7,force,7.492,kN,12 화소마다
+S18c,NPS,t_h,70.46,force,7.408,kN,12 화소마다
+S18c,NPS,t_h,74.23,force,7.542,kN,12 화소마다
+S18c,NPS,t_h,78,force,7.425,kN,12 화소마다
+S18c,NPS,t_h,81.76,force,7.412,kN,12 화소마다
+S18c,NPS,t_h,85.53,force,7.483,kN,12 화소마다
+S18c,NPS,t_h,89.3,force,7.358,kN,12 화소마다
+S18c,NPS,t_h,93.06,force,7.458,kN,12 화소마다
+S18c,NPS,t_h,96.83,force,7.408,kN,12 화소마다
+S18c,NPS,t_h,100.6,force,7.338,kN,12 화소마다
+S18c,NPS,t_h,104.36,force,7.442,kN,12 화소마다
+S18c,NPS,t_h,108.13,force,7.333,kN,12 화소마다
+S18c,NPS,t_h,111.9,force,7.396,kN,12 화소마다
+S18c,NPS,t_h,115.66,force,7.358,kN,12 화소마다
+S18c,NPS,t_h,119.43,force,7.325,kN,12 화소마다
+S18c,NPS,t_h,123.2,force,7.354,kN,12 화소마다
+S18c,NPS,t_h,126.96,force,7.292,kN,12 화소마다
+S18c,NPS,t_h,130.73,force,7.338,kN,12 화소마다
+S18c,NPS,t_h,134.49,force,7.287,kN,12 화소마다
+S18c,NPS,t_h,138.26,force,7.329,kN,12 화소마다
+S18c,NPS,t_h,142.03,force,7.263,kN,12 화소마다
+S18c,NPS,t_h,145.79,force,7.312,kN,12 화소마다
+S18c,NPS,t_h,149.56,force,7.25,kN,12 화소마다
+S18c,NPS,t_h,153.33,force,7.292,kN,12 화소마다
+S18c,NPS,t_h,157.09,force,7.237,kN,12 화소마다
+S18c,NPS,t_h,160.86,force,7.267,kN,12 화소마다
+S18c,NPS,t_h,164.63,force,7.221,kN,12 화소마다
+S18c,NPS,t_h,168.39,force,7.246,kN,12 화소마다
+S18c,NPS,t_h,172.16,force,7.204,kN,12 화소마다
+S18c,NPS,t_h,175.93,force,7.221,kN,12 화소마다
+S18c,NPS,t_h,179.69,force,7.192,kN,12 화소마다
+S18c,NPS,t_h,183.46,force,7.175,kN,12 화소마다
+S18c,NPS,t_h,187.23,force,7.154,kN,12 화소마다
+S18c,NPS,t_h,190.99,force,7.15,kN,12 화소마다
+S18c,NPS,t_h,194.76,force,7.175,kN,12 화소마다
+S18c,NPS,t_h,198.52,force,7.125,kN,12 화소마다
+S18c,NPS,t_h,202.29,force,7.138,kN,12 화소마다
+S18c,NPS,t_h,206.06,force,7.1,kN,12 화소마다
+S18c,NPS,t_h,209.82,force,7.112,kN,12 화소마다
+S18c,NPS,t_h,213.59,force,7.092,kN,12 화소마다
+S18c,NPS,t_h,217.36,force,7.079,kN,12 화소마다
+S18c,NPS,t_h,221.12,force,7.104,kN,12 화소마다
+S18c,NPS,t_h,224.89,force,7.062,kN,12 화소마다
+S18c,NPS,t_h,228.66,force,7.083,kN,12 화소마다
+S18c,NPS,t_h,232.42,force,7.037,kN,12 화소마다
+S18c,NPS,t_h,236.19,force,7.054,kN,12 화소마다
+S18c,NPS,t_h,239.96,force,7.025,kN,12 화소마다
+S18c,NPS,t_h,243.72,force,7.013,kN,12 화소마다
+S18c,NPS,t_h,247.49,force,7.021,kN,12 화소마다
+S18c,NPS,t_h,251.26,force,7.021,kN,12 화소마다
+S18c,NPS,t_h,255.02,force,7,kN,12 화소마다
+S18c,NPS,t_h,258.79,force,7.004,kN,12 화소마다
+S18c,NPS,t_h,262.55,force,7.008,kN,12 화소마다
+S18c,NPS,t_h,266.32,force,6.987,kN,12 화소마다
+S18c,NPS,t_h,270.09,force,7.008,kN,12 화소마다
+S18c,NPS,t_h,273.85,force,6.996,kN,12 화소마다
+S18c,NPS,t_h,277.62,force,6.979,kN,12 화소마다
+S18c,NPS,t_h,281.39,force,6.987,kN,12 화소마다
+S18c,NPS,t_h,285.15,force,6.979,kN,12 화소마다
+S18c,NPS,t_h,288.92,force,6.979,kN,12 화소마다
+S18c,NPS,t_h,292.69,force,6.975,kN,12 화소마다
+S18c,NPS,t_h,296.45,force,6.979,kN,12 화소마다
+S18c,NPS,t_h,300.22,force,6.946,kN,12 화소마다
+S18c,NPS,t_h,303.99,force,6.967,kN,12 화소마다
+S18c,NPS,t_h,307.75,force,6.946,kN,12 화소마다
+S18c,NPS,t_h,311.52,force,6.954,kN,12 화소마다
+S18c,NPS,t_h,315.29,force,6.946,kN,12 화소마다
+S18c,NPS,t_h,319.05,force,6.95,kN,12 화소마다
+S18c,NPS,t_h,322.82,force,6.946,kN,12 화소마다
+S18c,NPS,t_h,326.59,force,6.929,kN,12 화소마다
+S18c,NPS,t_h,330.35,force,6.917,kN,12 화소마다
+S18c,NPS,t_h,334.12,force,6.925,kN,12 화소마다
+S18c,NPS,t_h,337.88,force,6.95,kN,12 화소마다
+S18c,NPS,t_h,341.65,force,6.925,kN,12 화소마다
+S18c,NPS,t_h,345.42,force,6.946,kN,12 화소마다
+S18c,NPS,t_h,349.18,force,6.925,kN,12 화소마다
+S18c,NPS,t_h,352.95,force,6.912,kN,12 화소마다
+S18c,NPS,t_h,356.72,force,6.925,kN,12 화소마다
+S18c,NPS,t_h,360.48,force,6.908,kN,12 화소마다
+S18c,NPS,t_h,364.25,force,6.921,kN,12 화소마다
+S18c,NPS,t_h,368.02,force,6.912,kN,12 화소마다
+S19c,NPS-Cl,t_h,8.83,force,8.978,kN,12 화소마다
+S19c,NPS-Cl,t_h,10.91,force,8.854,kN,12 화소마다
+S19c,NPS-Cl,t_h,12.98,force,8.741,kN,12 화소마다
+S19c,NPS-Cl,t_h,15.06,force,8.652,kN,12 화소마다
+S19c,NPS-Cl,t_h,17.14,force,8.57,kN,12 화소마다
+S19c,NPS-Cl,t_h,19.22,force,8.525,kN,12 화소마다
+S19c,NPS-Cl,t_h,21.3,force,8.462,kN,12 화소마다
+S19c,NPS-Cl,t_h,23.37,force,8.415,kN,12 화소마다
+S19c,NPS-Cl,t_h,25.45,force,8.373,kN,12 화소마다
+S19c,NPS-Cl,t_h,27.53,force,8.326,kN,12 화소마다
+S19c,NPS-Cl,t_h,29.61,force,8.304,kN,12 화소마다
+S19c,NPS-Cl,t_h,31.68,force,8.269,kN,12 화소마다
+S19c,NPS-Cl,t_h,33.76,force,8.25,kN,12 화소마다
+S19c,NPS-Cl,t_h,35.84,force,8.237,kN,12 화소마다
+S19c,NPS-Cl,t_h,37.92,force,8.199,kN,12 화소마다
+S19c,NPS-Cl,t_h,39.99,force,8.206,kN,12 화소마다
+S19c,NPS-Cl,t_h,42.07,force,8.174,kN,12 화소마다
+S19c,NPS-Cl,t_h,44.15,force,8.168,kN,12 화소마다
+S19c,NPS-Cl,t_h,46.23,force,8.155,kN,12 화소마다
+S19c,NPS-Cl,t_h,48.3,force,8.123,kN,12 화소마다
+S19c,NPS-Cl,t_h,50.38,force,8.146,kN,12 화소마다
+S19c,NPS-Cl,t_h,52.46,force,8.098,kN,12 화소마다
+S19c,NPS-Cl,t_h,54.54,force,8.127,kN,12 화소마다
+S19c,NPS-Cl,t_h,56.61,force,8.092,kN,12 화소마다
+S19c,NPS-Cl,t_h,58.69,force,8.104,kN,12 화소마다
+S19c,NPS-Cl,t_h,60.77,force,8.085,kN,12 화소마다
+S19c,NPS-Cl,t_h,62.85,force,8.079,kN,12 화소마다
+S19c,NPS-Cl,t_h,64.92,force,8.089,kN,12 화소마다
+S19c,NPS-Cl,t_h,67,force,8.066,kN,12 화소마다
+S19c,NPS-Cl,t_h,69.08,force,8.073,kN,12 화소마다
+S19c,NPS-Cl,t_h,71.16,force,8.054,kN,12 화소마다
+S19c,NPS-Cl,t_h,73.23,force,8.085,kN,12 화소마다
+S19c,NPS-Cl,t_h,75.31,force,8.041,kN,12 화소마다
+S19c,NPS-Cl,t_h,77.39,force,8.073,kN,12 화소마다
+S19c,NPS-Cl,t_h,79.47,force,8.028,kN,12 화소마다
+S19c,NPS-Cl,t_h,81.54,force,8.066,kN,12 화소마다
+S19c,NPS-Cl,t_h,83.62,force,8.035,kN,12 화소마다
+S19c,NPS-Cl,t_h,85.7,force,8.054,kN,12 화소마다
+S19c,NPS-Cl,t_h,87.78,force,8.016,kN,12 화소마다
+S19c,NPS-Cl,t_h,89.85,force,8.047,kN,12 화소마다
+S19c,NPS-Cl,t_h,91.93,force,8.022,kN,12 화소마다
+S19c,NPS-Cl,t_h,94.01,force,8.035,kN,12 화소마다
+S19c,NPS-Cl,t_h,96.09,force,8.019,kN,12 화소마다
+S19c,NPS-Cl,t_h,98.16,force,8.041,kN,12 화소마다
+S19c,NPS-Cl,t_h,100.24,force,8.013,kN,12 화소마다
+S19c,NPS-Cl,t_h,102.32,force,8.035,kN,12 화소마다
+S19c,NPS-Cl,t_h,104.4,force,8.006,kN,12 화소마다
+S19c,NPS-Cl,t_h,106.48,force,8.035,kN,12 화소마다
+S19c,NPS-Cl,t_h,108.55,force,7.997,kN,12 화소마다
+S19c,NPS-Cl,t_h,110.63,force,8.028,kN,12 화소마다
+S19c,NPS-Cl,t_h,112.71,force,7.991,kN,12 화소마다
+S19c,NPS-Cl,t_h,114.79,force,8.016,kN,12 화소마다
+S19c,NPS-Cl,t_h,116.86,force,7.987,kN,12 화소마다
+S19c,NPS-Cl,t_h,118.94,force,8.009,kN,12 화소마다
+S19c,NPS-Cl,t_h,121.02,force,7.997,kN,12 화소마다
+S19c,NPS-Cl,t_h,123.1,force,7.991,kN,12 화소마다
+S19c,NPS-Cl,t_h,125.17,force,7.991,kN,12 화소마다
+S19c,NPS-Cl,t_h,127.25,force,7.972,kN,12 화소마다
+S19c,NPS-Cl,t_h,129.33,force,7.997,kN,12 화소마다
+S19c,NPS-Cl,t_h,131.41,force,7.965,kN,12 화소마다
+S19c,NPS-Cl,t_h,133.48,force,7.978,kN,12 화소마다
+S19c,NPS-Cl,t_h,135.56,force,7.984,kN,12 화소마다
+S19c,NPS-Cl,t_h,137.64,force,7.972,kN,12 화소마다
+S19c,NPS-Cl,t_h,139.72,force,7.987,kN,12 화소마다
+S19c,NPS-Cl,t_h,141.79,force,7.956,kN,12 화소마다
+S19c,NPS-Cl,t_h,143.87,force,7.968,kN,12 화소마다
+S19c,NPS-Cl,t_h,145.95,force,7.965,kN,12 화소마다
+S19c,NPS-Cl,t_h,148.03,force,7.946,kN,12 화소마다
+S19c,NPS-Cl,t_h,150.1,force,7.962,kN,12 화소마다
+S19c,NPS-Cl,t_h,152.18,force,7.959,kN,12 화소마다
+S19c,NPS-Cl,t_h,154.26,force,7.94,kN,12 화소마다
+S19c,NPS-Cl,t_h,156.34,force,7.962,kN,12 화소마다
+S19c,NPS-Cl,t_h,158.41,force,7.953,kN,12 화소마다
+S19c,NPS-Cl,t_h,160.49,force,7.953,kN,12 화소마다
+S19c,NPS-Cl,t_h,162.57,force,7.962,kN,12 화소마다
+S19c,NPS-Cl,t_h,164.65,force,7.937,kN,12 화소마다
+S19c,NPS-Cl,t_h,166.72,force,7.924,kN,12 화소마다
+S19c,NPS-Cl,t_h,168.8,force,7.949,kN,12 화소마다
+S19c,NPS-Cl,t_h,170.88,force,7.946,kN,12 화소마다
+S19c,NPS-Cl,t_h,172.96,force,7.924,kN,12 화소마다
+S19c,NPS-Cl,t_h,175.03,force,7.943,kN,12 화소마다
+S19c,NPS-Cl,t_h,177.11,force,7.94,kN,12 화소마다
+S19c,NPS-Cl,t_h,179.19,force,7.921,kN,12 화소마다
+S19c,NPS-Cl,t_h,181.27,force,7.927,kN,12 화소마다
+S19c,NPS-Cl,t_h,183.34,force,7.94,kN,12 화소마다
+S19c,NPS-Cl,t_h,185.42,force,7.918,kN,12 화소마다
+S19c,NPS-Cl,t_h,187.5,force,7.905,kN,12 화소마다
+S19c,NPS-Cl,t_h,189.58,force,7.915,kN,12 화소마다
+S19c,NPS-Cl,t_h,191.66,force,7.924,kN,12 화소마다
+S19c,NPS-Cl,t_h,193.73,force,7.915,kN,12 화소마다
+S19c,NPS-Cl,t_h,195.81,force,7.905,kN,12 화소마다
+S19c,NPS-Cl,t_h,197.89,force,7.908,kN,12 화소마다
+S19c,NPS-Cl,t_h,199.97,force,7.921,kN,12 화소마다
+S19c,NPS-Cl,t_h,202.04,force,7.924,kN,12 화소마다
+S20c,NSbS,t_h,2.75,force,8.488,kN,12 화소마다
+S20c,NSbS,t_h,4.02,force,8.438,kN,12 화소마다
+S20c,NSbS,t_h,5.29,force,8.392,kN,12 화소마다
+S20c,NSbS,t_h,6.56,force,8.365,kN,12 화소마다
+S20c,NSbS,t_h,7.83,force,8.365,kN,12 화소마다
+S20c,NSbS,t_h,9.1,force,8.385,kN,12 화소마다
+S20c,NSbS,t_h,10.37,force,8.425,kN,12 화소마다
+S20c,NSbS,t_h,11.65,force,8.46,kN,12 화소마다
+S20c,NSbS,t_h,12.92,force,8.481,kN,12 화소마다
+S20c,NSbS,t_h,14.19,force,8.475,kN,12 화소마다
+S20c,NSbS,t_h,15.46,force,8.454,kN,12 화소마다
+S20c,NSbS,t_h,16.73,force,8.429,kN,12 화소마다
+S20c,NSbS,t_h,18,force,8.446,kN,12 화소마다
+S20c,NSbS,t_h,19.27,force,8.427,kN,12 화소마다
+S20c,NSbS,t_h,20.54,force,8.412,kN,12 화소마다
+S20c,NSbS,t_h,21.81,force,8.425,kN,12 화소마다
+S20c,NSbS,t_h,23.08,force,8.404,kN,12 화소마다
+S20c,NSbS,t_h,24.35,force,8.406,kN,12 화소마다
+S20c,NSbS,t_h,25.62,force,8.408,kN,12 화소마다
+S20c,NSbS,t_h,26.89,force,8.381,kN,12 화소마다
+S20c,NSbS,t_h,28.16,force,8.4,kN,12 화소마다
+S20c,NSbS,t_h,29.43,force,8.377,kN,12 화소마다
+S20c,NSbS,t_h,30.7,force,8.381,kN,12 화소마다
+S20c,NSbS,t_h,31.97,force,8.379,kN,12 화소마다
+S20c,NSbS,t_h,33.24,force,8.358,kN,12 화소마다
+S20c,NSbS,t_h,34.51,force,8.369,kN,12 화소마다
+S20c,NSbS,t_h,35.78,force,8.342,kN,12 화소마다
+S20c,NSbS,t_h,37.05,force,8.354,kN,12 화소마다
+S20c,NSbS,t_h,38.32,force,8.329,kN,12 화소마다
+S20c,NSbS,t_h,39.59,force,8.335,kN,12 화소마다
+S20c,NSbS,t_h,40.86,force,8.312,kN,12 화소마다
+S20c,NSbS,t_h,42.13,force,8.31,kN,12 화소마다
+S20c,NSbS,t_h,43.4,force,8.296,kN,12 화소마다
+S20c,NSbS,t_h,44.67,force,8.283,kN,12 화소마다
+S20c,NSbS,t_h,45.95,force,8.279,kN,12 화소마다
+S20c,NSbS,t_h,47.22,force,8.263,kN,12 화소마다
+S20c,NSbS,t_h,48.49,force,8.258,kN,12 화소마다
+S20c,NSbS,t_h,49.76,force,8.24,kN,12 화소마다
+S20c,NSbS,t_h,51.03,force,8.235,kN,12 화소마다
+S20c,NSbS,t_h,52.3,force,8.221,kN,12 화소마다
+S20c,NSbS,t_h,53.57,force,8.217,kN,12 화소마다
+S20c,NSbS,t_h,54.84,force,8.2,kN,12 화소마다
+S20c,NSbS,t_h,56.11,force,8.196,kN,12 화소마다
+S20c,NSbS,t_h,57.38,force,8.177,kN,12 화소마다
+S20c,NSbS,t_h,58.65,force,8.169,kN,12 화소마다
+S20c,NSbS,t_h,59.92,force,8.162,kN,12 화소마다
+S20c,NSbS,t_h,61.19,force,8.144,kN,12 화소마다
+S20c,NSbS,t_h,62.46,force,8.146,kN,12 화소마다
+S20c,NSbS,t_h,63.73,force,8.121,kN,12 화소마다
+S20c,NSbS,t_h,65,force,8.127,kN,12 화소마다
+S20c,NSbS,t_h,66.27,force,8.1,kN,12 화소마다
+S20c,NSbS,t_h,67.54,force,8.096,kN,12 화소마다
+S20c,NSbS,t_h,68.81,force,8.083,kN,12 화소마다
+S20c,NSbS,t_h,70.08,force,8.071,kN,12 화소마다
+S20c,NSbS,t_h,71.35,force,8.071,kN,12 화소마다
+S20c,NSbS,t_h,72.62,force,8.046,kN,12 화소마다
+S20c,NSbS,t_h,73.89,force,8.046,kN,12 화소마다
+S20c,NSbS,t_h,75.16,force,8.029,kN,12 화소마다
+S20c,NSbS,t_h,76.43,force,8.021,kN,12 화소마다
+S20c,NSbS,t_h,77.7,force,8.021,kN,12 화소마다
+S20c,NSbS,t_h,78.98,force,8,kN,12 화소마다
+S20c,NSbS,t_h,80.25,force,7.996,kN,12 화소마다
+S20c,NSbS,t_h,81.52,force,7.987,kN,12 화소마다
+S20c,NSbS,t_h,82.79,force,7.973,kN,12 화소마다
+S20c,NSbS,t_h,84.06,force,7.971,kN,12 화소마다
+S20c,NSbS,t_h,85.33,force,7.96,kN,12 화소마다
+S20c,NSbS,t_h,86.6,force,7.946,kN,12 화소마다
+S20c,NSbS,t_h,87.87,force,7.942,kN,12 화소마다
+S20c,NSbS,t_h,89.14,force,7.935,kN,12 화소마다
+S20c,NSbS,t_h,90.41,force,7.919,kN,12 화소마다
+S20c,NSbS,t_h,91.68,force,7.912,kN,12 화소마다
+S20c,NSbS,t_h,92.95,force,7.912,kN,12 화소마다
+S20c,NSbS,t_h,94.22,force,7.896,kN,12 화소마다
+S20c,NSbS,t_h,95.49,force,7.885,kN,12 화소마다
+S20c,NSbS,t_h,96.76,force,7.883,kN,12 화소마다
+S20c,NSbS,t_h,98.03,force,7.879,kN,12 화소마다
+S20c,NSbS,t_h,99.3,force,7.865,kN,12 화소마다
+S20c,NSbS,t_h,100.57,force,7.856,kN,12 화소마다
+S20c,NSbS,t_h,101.84,force,7.856,kN,12 화소마다
+S20c,NSbS,t_h,103.11,force,7.848,kN,12 화소마다
+S20c,NSbS,t_h,104.38,force,7.833,kN,12 화소마다
+S20c,NSbS,t_h,105.65,force,7.825,kN,12 화소마다
+S20c,NSbS,t_h,106.92,force,7.823,kN,12 화소마다
+S20c,NSbS,t_h,108.19,force,7.812,kN,12 화소마다
+S20c,NSbS,t_h,109.46,force,7.8,kN,12 화소마다
+S20c,NSbS,t_h,110.73,force,7.796,kN,12 화소마다
+S20c,NSbS,t_h,112.01,force,7.79,kN,12 화소마다
+S20c,NSbS,t_h,113.28,force,7.775,kN,12 화소마다
+S20c,NSbS,t_h,114.55,force,7.765,kN,12 화소마다
+S20c,NSbS,t_h,115.82,force,7.762,kN,12 화소마다
+S20c,NSbS,t_h,117.09,force,7.752,kN,12 화소마다
+S20c,NSbS,t_h,118.36,force,7.737,kN,12 화소마다
+S20c,NSbS,t_h,119.63,force,7.731,kN,12 화소마다
+S20c,NSbS,t_h,120.9,force,7.729,kN,12 화소마다
+S20c,NSbS,t_h,122.17,force,7.715,kN,12 화소마다
+S26c,uCT,t_h,6.1,force,8.968,kN,12 화소마다
+S26c,uCT,t_h,7.78,force,8.873,kN,12 화소마다
+S26c,uCT,t_h,9.47,force,8.761,kN,12 화소마다
+S26c,uCT,t_h,11.15,force,8.666,kN,12 화소마다
+S26c,uCT,t_h,12.83,force,8.586,kN,12 화소마다
+S26c,uCT,t_h,14.52,force,8.506,kN,12 화소마다
+S26c,uCT,t_h,16.2,force,8.432,kN,12 화소마다
+S26c,uCT,t_h,17.88,force,8.4,kN,12 화소마다
+S26c,uCT,t_h,19.57,force,8.347,kN,12 화소마다
+S26c,uCT,t_h,21.25,force,8.283,kN,12 화소마다
+S26c,uCT,t_h,22.93,force,8.214,kN,12 화소마다
+S26c,uCT,t_h,24.61,force,8.135,kN,12 화소마다
+S26c,uCT,t_h,26.3,force,8.045,kN,12 화소마다
+S26c,uCT,t_h,27.98,force,7.986,kN,12 화소마다
+S26c,uCT,t_h,29.66,force,7.965,kN,12 화소마다
+S26c,uCT,t_h,31.35,force,7.923,kN,12 화소마다
+S26c,uCT,t_h,33.03,force,7.901,kN,12 화소마다
+S26c,uCT,t_h,34.71,force,7.869,kN,12 화소마다
+S26c,uCT,t_h,36.4,force,7.838,kN,12 화소마다
+S26c,uCT,t_h,38.08,force,7.8,kN,12 화소마다
+S26c,uCT,t_h,39.76,force,7.726,kN,12 화소마다
+S26c,uCT,t_h,41.44,force,7.668,kN,12 화소마다
+S26c,uCT,t_h,43.13,force,7.657,kN,12 화소마다
+S26c,uCT,t_h,44.81,force,7.657,kN,12 화소마다
+S26c,uCT,t_h,46.49,force,7.625,kN,12 화소마다
+S26c,uCT,t_h,48.18,force,7.604,kN,12 화소마다
+S26c,uCT,t_h,49.86,force,7.572,kN,12 화소마다
+S26c,uCT,t_h,51.54,force,7.562,kN,12 화소마다
+S26c,uCT,t_h,53.23,force,7.508,kN,12 화소마다
+S26c,uCT,t_h,54.91,force,7.455,kN,12 화소마다
+S26c,uCT,t_h,56.59,force,7.455,kN,12 화소마다
+S26c,uCT,t_h,58.27,force,7.471,kN,12 화소마다
+S26c,uCT,t_h,59.96,force,7.455,kN,12 화소마다
+S26c,uCT,t_h,61.64,force,7.418,kN,12 화소마다
+S26c,uCT,t_h,63.32,force,7.392,kN,12 화소마다
+S26c,uCT,t_h,65.01,force,7.392,kN,12 화소마다
+S26c,uCT,t_h,66.69,force,7.349,kN,12 화소마다
+S26c,uCT,t_h,68.37,force,7.296,kN,12 화소마다
+S26c,uCT,t_h,70.06,force,7.307,kN,12 화소마다
+S26c,uCT,t_h,71.74,force,7.339,kN,12 화소마다
+S26c,uCT,t_h,73.42,force,7.323,kN,12 화소마다
+S26c,uCT,t_h,75.11,force,7.286,kN,12 화소마다
+S26c,uCT,t_h,76.79,force,7.248,kN,12 화소마다
+S26c,uCT,t_h,78.47,force,7.248,kN,12 화소마다
+S26c,uCT,t_h,80.15,force,7.264,kN,12 화소마다
+S26c,uCT,t_h,81.84,force,7.296,kN,12 화소마다
+S26c,uCT,t_h,83.52,force,7.264,kN,12 화소마다
+S26c,uCT,t_h,85.2,force,7.19,kN,12 화소마다
+S26c,uCT,t_h,86.89,force,7.158,kN,12 화소마다
+S26c,uCT,t_h,88.57,force,7.169,kN,12 화소마다
+S26c,uCT,t_h,90.25,force,7.211,kN,12 화소마다
+S26c,uCT,t_h,91.94,force,7.222,kN,12 화소마다
+S26c,uCT,t_h,93.62,force,7.179,kN,12 화소마다
+S26c,uCT,t_h,95.3,force,7.126,kN,12 화소마다
+S26c,uCT,t_h,96.98,force,7.11,kN,12 화소마다
+S26c,uCT,t_h,98.67,force,7.116,kN,12 화소마다
+S26c,uCT,t_h,100.35,force,7.148,kN,12 화소마다
+S26c,uCT,t_h,102.03,force,7.169,kN,12 화소마다
+S26c,uCT,t_h,103.72,force,7.1,kN,12 화소마다
+S26c,uCT,t_h,105.4,force,7.031,kN,12 화소마다
+S26c,uCT,t_h,107.08,force,7.031,kN,12 화소마다
+S26c,uCT,t_h,108.77,force,7.073,kN,12 화소마다
+S26c,uCT,t_h,110.45,force,7.137,kN,12 화소마다
+S26c,uCT,t_h,112.13,force,7.126,kN,12 화소마다
+S26c,uCT,t_h,113.81,force,7.073,kN,12 화소마다
+S26c,uCT,t_h,115.5,force,7.02,kN,12 화소마다
+S26c,uCT,t_h,117.18,force,6.994,kN,12 화소마다
+S26c,uCT,t_h,118.86,force,6.999,kN,12 화소마다
+S26c,uCT,t_h,120.55,force,7.02,kN,12 화소마다
+S26c,uCT,t_h,122.23,force,7.041,kN,12 화소마다
+S26c,uCT,t_h,123.91,force,7.073,kN,12 화소마다
+S26c,uCT,t_h,125.6,force,7.089,kN,12 화소마다
+S26c,uCT,t_h,127.28,force,7.01,kN,12 화소마다
+S26c,uCT,t_h,128.96,force,6.941,kN,12 화소마다
+S26c,uCT,t_h,130.65,force,6.909,kN,12 화소마다
+S26c,uCT,t_h,132.33,force,6.951,kN,12 화소마다
+S26c,uCT,t_h,134.01,force,7.02,kN,12 화소마다
+S26c,uCT,t_h,135.69,force,7.073,kN,12 화소마다
+S26c,uCT,t_h,137.38,force,7.031,kN,12 화소마다
+S26c,uCT,t_h,139.06,force,6.978,kN,12 화소마다
+S26c,uCT,t_h,140.74,force,6.935,kN,12 화소마다
+S26c,uCT,t_h,142.43,force,6.903,kN,12 화소마다
+S26c,uCT,t_h,144.11,force,6.893,kN,12 화소마다
+S26c,uCT,t_h,145.79,force,6.893,kN,12 화소마다
+S26c,uCT,t_h,147.48,force,6.893,kN,12 화소마다
+S26c,uCT,t_h,149.16,force,6.903,kN,12 화소마다
+S26c,uCT,t_h,150.84,force,6.925,kN,12 화소마다
+S26c,uCT,t_h,152.52,force,6.946,kN,12 화소마다
+S26c,uCT,t_h,154.21,force,6.967,kN,12 화소마다
+S26c,uCT,t_h,155.89,force,6.988,kN,12 화소마다
+S26c,uCT,t_h,157.57,force,6.999,kN,12 화소마다
+S26c,uCT,t_h,159.26,force,7.02,kN,12 화소마다
+S26c,uCT,t_h,160.94,force,7.036,kN,12 화소마다
+S26c,uCT,t_h,162.62,force,7.052,kN,12 화소마다
+S26c,uCT,t_h,164.31,force,7.063,kN,12 화소마다
+S18d,NPS,t_h,0.78,Rs,289.4,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,8.32,Rs,295.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,15.85,Rs,305.8,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,23.38,Rs,317.7,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,30.92,Rs,323.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,38.45,Rs,324.9,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,45.98,Rs,323.9,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,53.52,Rs,334.1,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,61.05,Rs,332.4,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,68.58,Rs,330.4,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,76.11,Rs,339.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,83.65,Rs,347.4,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,91.18,Rs,343.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,98.71,Rs,332.8,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,106.25,Rs,344.7,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,113.78,Rs,353.9,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,121.31,Rs,358.7,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,128.84,Rs,356.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,136.38,Rs,359,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,143.91,Rs,363.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,151.44,Rs,362.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,158.98,Rs,364.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,166.51,Rs,365.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,174.04,Rs,367.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,181.58,Rs,356.7,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,189.11,Rs,336.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,196.64,Rs,367.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,204.17,Rs,369.6,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,211.71,Rs,368.9,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,219.24,Rs,357.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,226.77,Rs,357.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,234.31,Rs,385.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,241.84,Rs,390.8,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,249.37,Rs,363.8,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,256.91,Rs,394.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,264.44,Rs,391.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,271.97,Rs,375.8,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,279.5,Rs,371,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,287.04,Rs,400.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,294.57,Rs,402,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,302.1,Rs,341.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,309.64,Rs,357.3,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,317.17,Rs,364.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,324.7,Rs,406.5,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,332.23,Rs,428,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,339.77,Rs,421.2,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,347.3,Rs,425.6,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,354.83,Rs,430.7,ohm,선의 가운데 · 24 화소마다
+S18d,NPS,t_h,362.37,Rs,430,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,0.78,Rp_fast,113.6,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,11.77,Rp_fast,167.8,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,22.13,Rp_fast,178,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,38.76,Rp_fast,215.3,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,50.69,Rp_fast,252.5,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,61.99,Rp_fast,300,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,72.35,Rp_fast,340.7,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,83.96,Rp_fast,398.3,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,94.32,Rp_fast,455.9,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,104.36,Rp_fast,493.2,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,118.49,Rp_fast,503.4,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,127.9,Rp_fast,544.1,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,138.26,Rp_fast,591.5,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,150.5,Rp_fast,628.8,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,160.23,Rp_fast,676.3,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,173.73,Rp_fast,723.7,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,185.66,Rp_fast,778,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,196.01,Rp_fast,740.7,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,208.57,Rp_fast,845.8,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,220.5,Rp_fast,876.3,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,234.31,Rp_fast,947.5,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,245.61,Rp_fast,1005.1,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,256.28,Rp_fast,1055.9,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,268.52,Rp_fast,1086.4,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,280.45,Rp_fast,1144.1,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,293.31,Rp_fast,849.2,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,305.87,Rp_fast,1184.7,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,320.94,Rp_fast,1296.6,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,328.47,Rp_fast,1262.7,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,336,Rp_fast,1361,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,343.53,Rp_fast,1398.3,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,351.07,Rp_fast,1361,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,358.6,Rp_fast,1418.6,ohm,선의 가운데 · 24 화소마다
+S18e,NPS,t_h,366.13,Rp_fast,1462.7,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,0.52,Rs,70.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,4.67,Rs,69.4,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,8.83,Rs,70,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,12.98,Rs,71,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,17.14,Rs,72.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,21.3,Rs,75.3,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,25.45,Rs,76.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,29.61,Rs,76.4,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,33.76,Rs,76.9,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,37.92,Rs,78.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,42.07,Rs,78.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,46.23,Rs,79.7,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,50.38,Rs,80.5,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,54.54,Rs,80.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,58.69,Rs,81,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,62.85,Rs,81.5,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,67,Rs,81.5,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,71.16,Rs,82.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,75.31,Rs,83,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,79.47,Rs,83.8,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,83.62,Rs,83.9,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,87.78,Rs,85,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,91.93,Rs,85,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,96.09,Rs,85.4,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,100.24,Rs,85.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,104.4,Rs,86.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,108.55,Rs,86.5,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,112.71,Rs,87.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,116.86,Rs,87,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,121.02,Rs,86.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,125.17,Rs,87.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,129.33,Rs,87.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,133.48,Rs,88.5,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,137.64,Rs,88.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,141.79,Rs,88.3,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,145.95,Rs,88.4,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,150.1,Rs,89.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,154.26,Rs,89.3,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,158.41,Rs,88.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,162.57,Rs,89.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,166.72,Rs,90.4,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,170.88,Rs,89,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,175.03,Rs,89.7,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,179.19,Rs,90,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,183.34,Rs,89.9,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,187.5,Rs,91.2,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,191.66,Rs,90.6,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,195.81,Rs,91.1,ohm,선의 가운데 · 24 화소마다
+S19d,NPS-Cl,t_h,199.97,Rs,90.9,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,0.52,Rp_fast,114.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,4.67,Rp_fast,123.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,10.56,Rp_fast,144.7,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,14.72,Rp_fast,159.3,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,19.74,Rp_fast,191.7,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,26.14,Rp_fast,208.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,33.93,Rp_fast,179.4,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,40.51,Rp_fast,196.2,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,49.52,Rp_fast,204,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,58.34,Rp_fast,215.2,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,65.96,Rp_fast,559.7,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,72.89,Rp_fast,232,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,80.33,Rp_fast,239.8,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,86.05,Rp_fast,251,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,93.14,Rp_fast,255.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,98.68,Rp_fast,268.9,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,105.61,Rp_fast,271.1,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,110.98,Rp_fast,294.6,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,117.21,Rp_fast,295.7,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,122.58,Rp_fast,318.1,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,129.16,Rp_fast,314.8,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,135.56,Rp_fast,322.6,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,140.58,Rp_fast,378.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,146.99,Rp_fast,374,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,153.05,Rp_fast,368.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,159.28,Rp_fast,383,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,165.34,Rp_fast,396.4,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,171.57,Rp_fast,405.4,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,177.8,Rp_fast,436.7,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,182.65,Rp_fast,434.5,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,187.15,Rp_fast,532.9,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,191.83,Rp_fast,481.4,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,197.2,Rp_fast,496,ohm,선의 가운데 · 24 화소마다
+S19e,NPS-Cl,t_h,201.87,Rp_fast,488.1,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,0.32,Rs,57,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,2.86,Rs,58.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,5.4,Rs,60.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,7.94,Rs,63,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,10.48,Rs,66.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,13.02,Rs,70.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,15.56,Rs,70.6,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,18.1,Rs,72.8,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,20.64,Rs,71.9,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,23.18,Rs,72.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,25.73,Rs,74.9,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,28.27,Rs,75.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,30.81,Rs,75.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,33.35,Rs,76.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,35.89,Rs,76.8,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,38.43,Rs,76.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,40.97,Rs,77.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,43.51,Rs,78.3,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,46.05,Rs,79.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,48.59,Rs,80,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,51.13,Rs,81,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,53.67,Rs,81.4,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,56.21,Rs,81.9,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,58.76,Rs,82,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,61.3,Rs,81.6,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,63.84,Rs,83.3,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,66.38,Rs,86.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,68.92,Rs,87.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,71.46,Rs,88.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,74,Rs,87.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,76.54,Rs,86.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,79.08,Rs,90.6,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,81.62,Rs,93.1,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,84.16,Rs,91.1,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,86.7,Rs,91,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,89.24,Rs,96.1,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,91.78,Rs,90.8,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,94.33,Rs,97.1,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,96.87,Rs,92.5,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,99.41,Rs,98.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,101.95,Rs,95.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,104.49,Rs,100.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,107.03,Rs,98.7,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,109.57,Rs,99.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,112.11,Rs,102.9,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,114.65,Rs,99.6,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,117.19,Rs,104.3,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,119.73,Rs,100.2,ohm,선의 가운데 · 24 화소마다
+S20d,NSbS,t_h,122.27,Rs,109,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,0.32,Rp_fast,100.4,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,2.86,Rp_fast,122.3,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,5.4,Rp_fast,152.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,9.53,Rp_fast,231.4,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,12.07,Rp_fast,318.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,14.61,Rp_fast,406.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,18.21,Rp_fast,397.4,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,21.7,Rp_fast,432.3,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,25.09,Rp_fast,484.7,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,28.37,Rp_fast,545.9,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,31.65,Rp_fast,607,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,34.83,Rp_fast,668.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,37.69,Rp_fast,711.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,40.86,Rp_fast,681.2,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,44.04,Rp_fast,851.5,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,46.9,Rp_fast,899.6,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,50.18,Rp_fast,960.7,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,53.25,Rp_fast,986.9,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,55.9,Rp_fast,921.4,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,58.65,Rp_fast,799.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,61.51,Rp_fast,960.7,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,64.26,Rp_fast,1192.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,67.22,Rp_fast,1165.9,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,71.04,Rp_fast,1318.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,75.91,Rp_fast,1227.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,79.08,Rp_fast,1192.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,81.83,Rp_fast,1458.5,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,84.9,Rp_fast,1126.6,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,87.87,Rp_fast,1030.6,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,91.15,Rp_fast,1423.6,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,94.33,Rp_fast,1633.2,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,97.29,Rp_fast,1152.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,100.25,Rp_fast,1052.4,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,103.43,Rp_fast,1489.1,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,106.92,Rp_fast,1554.6,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,109.99,Rp_fast,1781.7,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,113.59,Rp_fast,1855.9,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,116.13,Rp_fast,925.8,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,118.99,Rp_fast,1938.9,ohm,선의 가운데 · 24 화소마다
+S20e,NSbS,t_h,122.49,Rp_fast,1969.4,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,0.35,Rs,302.7,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,3.72,Rs,300.9,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,7.08,Rs,302.1,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,10.45,Rs,304.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,13.81,Rs,307.6,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,17.18,Rs,309.5,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,20.55,Rs,302.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,23.91,Rs,314,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,27.28,Rs,313.5,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,30.65,Rs,318.3,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,34.01,Rs,311.6,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,37.38,Rs,305,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,40.74,Rs,319.3,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,44.11,Rs,323.9,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,47.48,Rs,316,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,50.84,Rs,305.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,54.21,Rs,323.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,57.57,Rs,329.7,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,60.94,Rs,319.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,64.31,Rs,307,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,67.67,Rs,328.1,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,71.04,Rs,334.3,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,74.4,Rs,322,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,77.77,Rs,305,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,81.14,Rs,305.2,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,84.5,Rs,333,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,87.87,Rs,336.1,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,91.23,Rs,345.4,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,94.6,Rs,320.5,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,97.97,Rs,308.2,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,101.33,Rs,308.2,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,104.7,Rs,338.9,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,108.06,Rs,344.3,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,111.43,Rs,349.2,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,114.8,Rs,314,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,118.16,Rs,300.4,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,121.53,Rs,308.6,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,124.89,Rs,305.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,128.26,Rs,344.9,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,131.63,Rs,349,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,134.99,Rs,358.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,138.36,Rs,318.3,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,141.73,Rs,307.7,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,145.09,Rs,305,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,148.46,Rs,306.8,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,151.82,Rs,304.2,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,155.19,Rs,303.9,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,158.56,Rs,306.4,ohm,선의 가운데 · 24 화소마다
+S26d,uCT,t_h,161.92,Rs,306.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,0.35,Rp_fast,146.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,5.54,Rp_fast,203.5,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,8.91,Rp_fast,222.1,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,12.27,Rp_fast,240.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,15.64,Rp_fast,251.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,20.13,Rp_fast,181.5,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,24.05,Rp_fast,230,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,27.42,Rp_fast,267.1,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,30.79,Rp_fast,287.4,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,38.5,Rp_fast,272.4,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,41.87,Rp_fast,305.9,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,45.23,Rp_fast,297.9,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,53.37,Rp_fast,310.3,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,56.73,Rp_fast,341.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,60.1,Rp_fast,283.8,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,66.97,Rp_fast,331.5,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,70.34,Rp_fast,363.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,73.7,Rp_fast,299.7,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,84.5,Rp_fast,360.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,87.87,Rp_fast,393.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,91.23,Rp_fast,403.8,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,102.31,Rp_fast,371.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,105.68,Rp_fast,407.4,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,109.05,Rp_fast,441.8,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,112.41,Rp_fast,356.2,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,116.48,Rp_fast,302.4,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,125.6,Rp_fast,410,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,128.96,Rp_fast,450.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,132.33,Rp_fast,484.1,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,135.69,Rp_fast,442.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,139.9,Rp_fast,322.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,143.27,Rp_fast,350,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,150.7,Rp_fast,369.4,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,154.07,Rp_fast,382.6,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,158.84,Rp_fast,396.8,ohm,선의 가운데 · 24 화소마다
+S26e,uCT,t_h,163.04,Rp_fast,433.8,ohm,선의 가운데 · 24 화소마다
+S25a,uCT,cycle,1,discharge,1122,mAh/g,
+S25a,uCT,cycle,1,charge,526,mAh/g,
+S25a,uCT,cycle,2,discharge,521,mAh/g,
+S25a,uCT,cycle,2,charge,486,mAh/g,
+S25a,uCT,cycle,3,discharge,487,mAh/g,
+S25a,uCT,cycle,3,charge,484,mAh/g,
+S25a,uCT,cycle,4,discharge,476,mAh/g,
+S25a,uCT,cycle,4,charge,477,mAh/g,
+S25a,uCT,cycle,5,discharge,469,mAh/g,
+S25a,uCT,cycle,5,charge,720,mAh/g,
+S25a,uCT,cycle,6,discharge,599,mAh/g,
+S25a,uCT,cycle,6,charge,750,mAh/g,
+S25a,uCT,cycle,7,discharge,620,mAh/g,
+S25a,uCT,cycle,7,charge,1011,mAh/g,
+S25a,uCT,cycle,8,discharge,689,mAh/g,
+S25a,uCT,cycle,8,charge,2015,mAh/g,8회째는 2.8 V 에 닿기 전에 끝남
+S30b,rim-only,cycle,1,discharge,5.36,mAh,
+S30b,rim-only,cycle,1,charge,12.5,mAh,곡선 끝이 가려짐 ±0.2
+S30b,rim-only,cycle,2,discharge,3.96,mAh,
+S30b,rim-only,cycle,2,charge,11,mAh,
+S30b,rim-only,cycle,3,discharge,3.06,mAh,
+S30b,rim-only,cycle,3,charge,13.1,mAh,
+S30b,rim-only,cycle,4,discharge,2.3,mAh,
+S30b,rim-only,cycle,4,charge,12.6,mAh,
+S30b,rim-only,cycle,5,discharge,1.65,mAh,
+S30b,rim-only,cycle,5,charge,3.8,mAh,중간에 끝남
+S18b,NPS,cycle,1,discharge,10.66,mAh,÷ 1163 mAh/g = 9.17 mg
+S19b,NPS-Cl,cycle,1,discharge,11.17,mAh,÷ 1217 mAh/g = 9.18 mg
+S20b,NSbS,cycle,1,discharge,9.27,mAh,÷ 1011 mAh/g = 9.17 mg
+S26b,uCT,cycle,1,discharge,10.24,mAh,÷ 1122 mAh/g = 9.13 mg
+S13,NPS,curve,last,ReZ_end,6.58,kohm cm2,가장 짙은 (마지막) 곡선의 오른쪽 끝
+S14,NPS-Cl,curve,last,ReZ_end,4.72,kohm cm2,가장 짙은 (마지막) 곡선의 오른쪽 끝
+S16,NSbS,curve,last,ReZ_end,2.58,kohm cm2,가장 짙은 (마지막) 곡선의 오른쪽 끝
+S23a,NPS cycle 6 branch 0,V,0.495,force,7.5279,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,0.589,force,7.5317,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,0.684,force,7.5392,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,0.778,force,7.5235,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,0.872,force,7.4487,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,0.966,force,7.4211,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.06,force,7.4048,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.154,force,7.4016,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.248,force,7.401,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.342,force,7.401,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.436,force,7.3997,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.531,force,7.401,kN,20 화소마다
+S23a,NPS cycle 6 branch 0,V,1.625,force,7.401,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.352,force,7.5285,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.446,force,7.5254,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.54,force,7.5235,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.634,force,7.5216,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.728,force,7.5216,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.822,force,7.5216,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,1.916,force,7.5191,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.011,force,7.5116,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.105,force,7.4946,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.199,force,7.4739,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.293,force,7.4494,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.387,force,7.433,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.481,force,7.4136,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.575,force,7.3935,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.669,force,7.379,kN,20 화소마다
+S23a,NPS cycle 6 branch 1,V,2.764,force,7.374,kN,20 화소마다
+S23b,NPS cycle 16 branch 0,V,0.5,force,7.2515,kN,20 화소마다
+S23b,NPS cycle 16 branch 0,V,0.594,force,7.2651,kN,20 화소마다
+S23b,NPS cycle 16 branch 0,V,0.688,force,7.2707,kN,20 화소마다
+S23b,NPS cycle 16 branch 0,V,0.782,force,7.2583,kN,20 화소마다
+S23b,NPS cycle 16 branch 0,V,0.876,force,7.25,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,0.933,force,7.2459,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.027,force,7.2443,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.121,force,7.2417,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.215,force,7.2406,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.309,force,7.2394,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.404,force,7.2353,kN,20 화소마다
+S23b,NPS cycle 16 branch 1,V,1.498,force,7.2357,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,1.629,force,7.2477,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,1.724,force,7.2477,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,1.818,force,7.2477,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,1.912,force,7.2432,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.006,force,7.2319,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.1,force,7.2319,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.194,force,7.2278,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.288,force,7.2229,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.382,force,7.2217,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.476,force,7.2198,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.571,force,7.2229,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.665,force,7.218,kN,20 화소마다
+S23b,NPS cycle 16 branch 2,V,2.759,force,7.2187,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.491,force,8.1595,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.585,force,8.1646,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.679,force,8.1683,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.773,force,8.1727,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.867,force,8.1847,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,0.961,force,8.1749,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.055,force,8.1671,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.149,force,8.1624,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.244,force,8.1602,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.338,force,8.1568,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.432,force,8.1555,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.526,force,8.1526,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.62,force,8.1514,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.714,force,8.1486,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.808,force,8.1423,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.902,force,8.1344,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,1.996,force,8.1256,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.091,force,8.1225,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.185,force,8.1225,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.279,force,8.1225,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.373,force,8.1212,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.467,force,8.1222,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.561,force,8.1197,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.655,force,8.1241,kN,20 화소마다
+S23c,NPS-Cl cycle 6 branch 0,V,2.749,force,8.1237,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.495,force,8.0334,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.589,force,8.041,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.684,force,8.0427,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.778,force,8.0472,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.872,force,8.055,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,0.966,force,8.0528,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.06,force,8.0388,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.154,force,8.0318,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.248,force,8.0312,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.342,force,8.0296,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.436,force,8.0284,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.531,force,8.0257,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.625,force,8.0239,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.719,force,8.0249,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.813,force,8.0291,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,1.907,force,8.0256,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.001,force,8.0168,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.095,force,8.0111,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.189,force,8.0106,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.284,force,8.0128,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.378,force,8.0136,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.472,force,8.0146,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.566,force,8.0166,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.66,force,8.0158,kN,20 화소마다
+S23d,NPS-Cl cycle 16 branch 0,V,2.754,force,8.0148,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.5,force,8.3654,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.594,force,8.3675,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.688,force,8.3741,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.782,force,8.379,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.876,force,8.3859,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,0.971,force,8.3946,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,1.065,force,8.3916,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,1.159,force,8.3918,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,1.253,force,8.3906,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,1.347,force,8.3857,kN,20 화소마다
+S23e,NSbS cycle 6 branch 0,V,1.441,force,8.3857,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.272,force,8.3639,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.366,force,8.3631,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.46,force,8.3635,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.554,force,8.3654,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.648,force,8.3643,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.742,force,8.3601,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.836,force,8.3594,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,1.931,force,8.3571,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.025,force,8.3558,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.119,force,8.3595,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.213,force,8.3643,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.307,force,8.3654,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.401,force,8.3699,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.495,force,8.3716,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.589,force,8.3742,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.684,force,8.375,kN,20 화소마다
+S23e,NSbS cycle 6 branch 1,V,2.778,force,8.3737,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.5,force,8.1565,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.594,force,8.1629,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.688,force,8.1697,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.782,force,8.1775,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.876,force,8.1799,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,0.971,force,8.1817,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,1.065,force,8.184,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,1.159,force,8.184,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,1.253,force,8.1876,kN,20 화소마다
+S23f,NSbS cycle 16 branch 0,V,1.347,force,8.1881,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,1.62,force,8.1574,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,1.714,force,8.1538,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,1.808,force,8.1557,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,1.902,force,8.1554,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,1.996,force,8.1552,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.091,force,8.1597,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.185,force,8.1616,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.279,force,8.1668,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.373,force,8.1668,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.467,force,8.1671,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.561,force,8.1688,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.655,force,8.168,kN,20 화소마다
+S23f,NSbS cycle 16 branch 1,V,2.749,force,8.1667,kN,20 화소마다
