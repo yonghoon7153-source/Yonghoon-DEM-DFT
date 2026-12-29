@@ -7,6 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 696건)
+- 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다)
 - 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
 - 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
@@ -17,7 +18,6 @@
 - 2026-12-29 · `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-29 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 고친 줄 (12-29 밤) · 첫 시작은 첫 계산에서 멈췄다 (GPU…
 - 2026-12-29 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
-- 2026-12-29 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다)
 - 2026-12-29 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서 · 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
 - 2026-12-28 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
@@ -848,7 +848,7 @@
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
-- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-29 · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다))
+- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-30 · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다))
 - `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서  (2026-12-29 · 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다)
 - `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · kgy 에 걸었다 (12-28 14:35) · 결과 0 건)
 - `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)  (2026-12-28 · ▶ gabia 에서 도는 중 (12-28 16:29 시작 · 어림 4…)
