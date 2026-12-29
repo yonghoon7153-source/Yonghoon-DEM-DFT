@@ -86,8 +86,8 @@ class Strip4(t1.Box):
         return self.until(lambda: self.has("END.txt") or self.has("STOPPED.txt"), t) and self.until(lambda: not self.alive(TM), 20)
 
     def extra(self):
-        """3 단계 나머지의 판독은 앞 단계 둘의 판독 파일을 받는다 — 여기서는 빈 것."""
-        f = os.path.join(self.root, "none.json"); open(f, "w").write('{"종": []}'); return ["--step3a", f, "--step4", f] if B3 else []
+        """3 단계 나머지의 판독은 앞 단계 둘과 사슬 길이의 판독 파일을 받는다 — 여기서는 빈 것과 굳은 척한 것."""
+        f, g = (os.path.join(self.root, x) for x in ("none.json", "chain.json")); open(f, "w").write('{"종": []}'); open(g, "w", encoding="utf-8").write('{"말": "사슬 3 으로 굳힌다 — 시험용"}'); return ["--step3a", f, "--step4", f, "--chain", g] if B3 else []
 
     def log(self):
         p = os.path.join(self.R, "wait.log"); return open(p, encoding="utf-8").read() if os.path.exists(p) else ""

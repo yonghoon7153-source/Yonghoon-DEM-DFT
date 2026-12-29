@@ -21348,6 +21348,98 @@
         }
       ],
       "_note": "proposed — 사용자 승인을 기다린다. 승인 전에는 새 계산을 내지 않는다."
+    },
+    {
+      "id": "D-2026-12-30-zn-binder-cluster-amend8",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend8_step3b_early",
+      "amends": [
+        "D-2026-12-23-zn-binder-cluster"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 — 3 단계의 나머지 열네 종 (PVDF · PAA 사슬 3 의 두 배열 · 이웃한 –COO⁻ 둘)"
+        ],
+        "tasks": [
+          "water_binder_exchange_free_energy"
+        ],
+        "methods": [
+          "등록 zn_step3b_binder_order_prereg 그대로 (r2SCAN-3c · SMD18 물 · ORCA 6.1.1) — 짓는 때만 바꾼다"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 8: 3 단계의 나머지 (PVDF ↔ PAA 의 본 비교) 를 사슬 길이의 판정이 나기 전에 시작한다. 값은 판정이 난 뒤에만 읽는다",
+      "statement": "① 3 단계 나머지의 세트 (열네 종 · 등록 db/properties/zn_step3b_binder_order_prereg_2026_12_28.json) 를 2 단계의 사슬 길이 판정이 나기 전에 짓고 돌린다. 등록의 '판정이 사슬 3 으로 굳힌다 일 때만 세트를 짓는다' 를 이 세트에서만 이렇게 바꾼다. ② 짓는 조건: 2 단계에서 받을 네 종 (paa3rr_m · zn_paa3rr_m · paa3rr_h · zn_paa3rr_h) 의 답이 굳었을 때 — 다 끝났고, 훑기 폭이 0.05 eV 를 넘는 종은 두 배로 늘린 세트까지 올라온 뒤다. ③ 읽는 조건: 판정이 '사슬 3 으로 굳힌다' 로 나온 뒤에만 교환 에너지를 셈하고 바인더의 순서를 말한다. 그 전에는 끝났는지와 훑기 폭만 본다. ④ 판정이 '사슬 4 를 더한다' 여도 이 세트는 세우지 않는다 — 카드 4 절은 3 → 4 의 변화가 문턱 안이면 답을 사슬 3 으로 둔다. 3 → 4 도 문턱을 넘으면 이 세트를 읽기 전에 사용자에게 묻는다. ⑤ 종 · 시작 구조 · 시작 수 · 문턱 · 순서를 말하는 여섯 조건 · 2 주 상한은 그대로다. 도는 곳은 hit2 와 gabia 의 CPU 다 (GPU 는 안 쓴다 · 앞에 걸린 계산이 끝난 뒤 · hit2 는 띄우기 전에 남은 메모리와 도는 프로세스를 본다).",
+      "rationale": "gabia 의 CPU 는 12-30 아침, hit2 는 12-30 낮에 빈다. 사슬 길이의 판정은 I₃⁻ 가 붙은 네 종을 다시 돌리면 12-31 저녁쯤 나온다 (다시 안 돌려도 카드의 두 배 규칙 때문에 한 종을 더 기다린다). 그때까지 비워 두면 3 단계의 끝이 01-03 이 되어 6 단계와 2 주 상한 (01-07) 이 빠듯하다. 사슬 3 의 종은 판정이 어느 쪽이든 쓰인다: 3 으로 굳으면 그대로 답이고, 4 를 더해도 3 → 4 의 변화가 문턱 안이면 답은 3 이다. 헛돌게 되는 때는 3 → 4 도 문턱을 넘을 때뿐이고, 그때 잃는 것은 CPU 시간이다. 값을 먼저 보고 길이의 규칙을 손대는 일은 도구가 막는다 (판독에 사슬 길이의 판독 파일이 있어야 한다).",
+      "decision_state": "proposed",
+      "status": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "교환 에너지와 사슬 길이의 판정은 아직 셈하지 않았다. 본 것: 2 단계의 종이 끝났는지와 훑기 폭.",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "set": "zn_step3b",
+        "given": [
+          "paa3rr_m",
+          "zn_paa3rr_m",
+          "paa3rr_h",
+          "zn_paa3rr_h"
+        ],
+        "species": [
+          "pvdf_w5",
+          "pvdf",
+          "zn_paa3mm_m",
+          "paa3mm_m",
+          "zn_paa3mm_h",
+          "paa3mm_h",
+          "paa3rr_d_w4",
+          "paa3rr_d",
+          "paa3mm_d_w4",
+          "paa3mm_d"
+        ],
+        "read_after": "사슬 3 으로 굳힌다"
+      },
+      "depends_on": [
+        "D-2026-12-23-zn-binder-cluster",
+        "D-2026-12-24-zn-binder-cluster-amend1"
+      ],
+      "evidence": [
+        "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json",
+        "db/raw/zn_step3b_starts_2026_12_29/README.md",
+        "tools/zn/zn_rank.py",
+        "tools/zn/zn_chain.py"
+      ],
+      "reopen_criteria": [
+        "hit2 나 gabia 의 CPU 를 쓸 수 없게 된다",
+        "2 주 상한 (01-07) 을 넘길 것 같다",
+        "값을 본 뒤에 읽는 조건을 결과에 맞춰 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "enforcement": "tools/zn/zn_rank.py: build --early 는 이 항목이 active 이고 machine 이 도구의 종과 똑같을 때만 짓는다 · read 는 --chain 으로 준 사슬 길이의 판독이 '사슬 3 으로 굳힌다' 일 때만 셈한다. tools/zn/zn_chain.py keep --only 는 그 종들의 답이 굳었을 때만 구조를 모은다",
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (계산 쪽 결정 = 사용자)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-30"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-30",
+          "state": "proposed",
+          "by": "claude",
+          "note": "기계가 비는 때와 판정이 나는 때가 하루 반 어긋나는 것을 보고 제안했다. 사용자가 확인하면 active 로 적는다"
+        }
+      ],
+      "_note": "proposed — 사용자 승인을 기다린다. 승인 전에는 세트를 짓지 않는다."
     }
   ]
 }

@@ -26,7 +26,7 @@
    "name": "Zn 배터리",
    "title": "Zn 배터리: MOF-808 분리막의 바인더, PVDF 와 PAA",
    "first_author": "채정",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "hub": "kb/projects/zn_battery_mof808_paa_track_2026_12_21.md",
    "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
    "scopes": [
@@ -65,7 +65,7 @@
      "n": "3",
      "title": "① 교환 에너지 (PAA · PVDF · 셀룰로스)",
      "state": "run",
-     "text": "셀룰로스 두 종은 12월 29일 14시 52분부터 학교 기계의 CPU 에서 돌았고, 토막 하나는 그날 밤 끝났다. 황산 이온과 –COO⁻ 의 짝은 12월 29일 20시 31분부터 kgy 에서 돈다. PAA 와 PVDF 의 비교는 순서를 말하는 여섯 조건을 결과 전에 적어 뒀고 시작 구조도 골라 뒀다. 사슬 길이를 정하면 바로 돌린다.",
+     "text": "셀룰로스 두 종은 12월 29일 14시 52분부터 학교 기계의 CPU 에서 돌았고, 토막 하나는 그날 밤 끝났다. 황산 이온과 –COO⁻ 의 짝은 12월 29일 20시 31분부터 kgy 에서 돈다. PAA 와 PVDF 의 비교는 순서를 말하는 여섯 조건을 결과 전에 적어 뒀고 시작 구조도 골라 뒀다. 사슬 길이를 정하면 바로 돌린다. 그 전에 비는 기계에서 먼저 시작하고 값은 길이를 정한 뒤에 읽자고 제안했다. 아직 승인 전이다.",
      "record": "db/properties/zn_step3a_exchange_prereg_2026_12_28.json"
     },
     {

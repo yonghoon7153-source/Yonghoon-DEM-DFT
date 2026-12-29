@@ -18,7 +18,7 @@ evidenceScope: single-source
 # 3 단계 나머지 — PVDF 와 PAA 가운데 어느 쪽이 물을 더 쉽게 밀어내나
 
 채정이 부탁한 네 가지 가운데 첫째 (교환 에너지) 의 본 비교예요. 분리막의 코팅 바인더를 PVDF 에서 PAA 로 바꿨을 때, Zn²⁺ 를 둘러싼 물 하나를 바인더로 바꾸는 것이 얼마나 유리해지는지를 재요.
-PAA 의 사슬 길이는 2 단계에서 셋으로 굳혔어요 (`@CHAIN@`). 정의와 순서를 말하는 여섯 조건은 결과가 하나도 없을 때 적어 뒀어요 (`db/properties/zn_step3b_binder_order_prereg_2026_12_28.json` · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` 2 절 ①). 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md`.
+@CHAIN@ 정의와 순서를 말하는 여섯 조건은 결과가 하나도 없을 때 적어 뒀어요 (`db/properties/zn_step3b_binder_order_prereg_2026_12_28.json` · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` 2 절 ①). 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md`.
 
 - 두 기계에 나눠 걸어요. **hit2 는 본 비교 (PVDF · PAA)**, **gabia 는 곁줄 (이웃한 –COO⁻ 둘)** 이에요. 기계마다 줄이 달라요.
 - 앞에 걸어 둔 계산이 아직 돌고 있으면 기다렸다가 저절로 시작해요. 도는 것은 건드리지 않아요.
@@ -114,7 +114,7 @@ bash /data/work/zn3b_start.sh gabia stop
 
 ```
 python3 tools/zn/zn_collect.py --unpack @DEST@/<런> --to <새 폴더>            (기계마다)
-python3 tools/zn/zn_rank.py read @SET@ --work <푼 폴더 둘> --step3a <3 단계 앞부분의 판독 JSON> --step4 <4 단계의 판독 JSON> --json <파일>
+python3 tools/zn/zn_rank.py read @SET@ --work <푼 폴더 둘> --step3a <3 단계 앞부분의 판독 JSON> --step4 <4 단계의 판독 JSON> --chain <사슬 길이의 판독 JSON> --json <파일>
 ```
 
 판독기가 바인더마다의 값과 짝마다의 말을 찍어요. 앞부분 (황산 이온 · 셀룰로스) 과 4 단계의 판독이 있어야 말이 나와요.

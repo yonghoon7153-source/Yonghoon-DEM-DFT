@@ -4,10 +4,11 @@
   python3 tools/zn/zn_rank.py list
   python3 tools/zn/zn_rank.py search --xtb /절대/xtb --out D [--species 이름…] [--jobs 4]             시작 구조 훑기 (클라우드에서)
   python3 tools/zn/zn_rank.py build  <세트> --search D… --kept <db/structures/zn_step2_relaxed_…> --step2 <2 단계 판독 JSON…>
+      [--early]   사슬 길이의 판정 전에 짓는다 — 개정 8 이 승인돼 있고 받을 네 종의 답이 굳었을 때만 (zn_chain.py keep --only 로 모은 구조 · 값은 안 찍는다)
   python3 tools/zn/zn_rank.py check  <세트> [--approved]
   python3 tools/zn/zn_rank.py run    <세트> --work W --orca /절대/orca [--species 이름…] [--np_cap 12] [--min_np 4] [--retry]
   python3 tools/zn/zn_rank.py status <세트> --work W [--width 150]
-  python3 tools/zn/zn_rank.py read   <세트> --work W… --step3a F --step4 F [--json F]                  교환의 표 · 황산 이온의 점검 · 바인더 짝마다의 말
+  python3 tools/zn/zn_rank.py read   <세트> --work W… --step3a F --step4 F --chain F [--json F]        교환의 표 · 황산 이온의 점검 · 바인더 짝마다의 말
   python3 tools/zn/zn_rank.py --selftest
 
 앞부분의 도구 zn_bind.py (놓는 법 · 꼴 · 러너) 를 그대로 부르고, 여기서 더하는 것은 셋이다: PAA 사슬 3 의 토막 · 앞 단계에서 받은 구조에 확인 단일점만 붙이는 종 · 순서 판정.
@@ -43,6 +44,7 @@ NAME = re.compile(rf"(zn_)?({'|'.join(PAA)})(_w4_out1)?")
 GIVEN = {"paa3rr_m": -1, "zn_paa3rr_m": 1, "paa3rr_h": 0, "zn_paa3rr_h": 2}                          # 2 단계에서 받는 종 → 전하
 SETS = {"zn_step3b": ["pvdf_w5", "pvdf", "zn_paa3mm_m", "paa3mm_m", "zn_paa3mm_h", "paa3mm_h", "paa3rr_d_w4", "paa3rr_d", "paa3mm_d_w4", "paa3mm_d"]}      # 세트 이름의 앞 (뒤는 _날짜) → 훑은 종의 차례. 받은 종이 늘 맨 앞이다
 FIXED = "사슬 3 으로 굳힌다"                                              # zn_chain.py 의 말 — 이것이 아니면 짓지 않는다
+EARLY = "D-2026-12-30-zn-binder-cluster-amend8"                                # 사슬 길이의 판정 전에 지어도 된다는 결정
 BINDERS = (("PAA –COO⁻", ("paa3rr_m", "paa3mm_m")), ("PAA –COOH", ("paa3rr_h", "paa3mm_h")), ("PVDF", ("pvdf",)), ("셀룰로스", ("cell",)))
 SAME, MIXED, DELTA = 0.05, 0.10, 0.38                                    # eV — 순서의 문턱 (전하가 같은 짝 · 다른 짝: 개정 1 ⑤) · 아세트산 이온에서 잰 치우침 δ
 K = B.K                                                                  # E · G · 반지름E · 혼성E
@@ -99,12 +101,24 @@ def adopt(todo, given=None):
     P.given_start = given or P.given_start
 
 
-def received(kept, docs):
-    """2 단계의 답 → 받은 종의 (구조, 값) 을 내는 함수. 사슬 길이가 3 으로 굳지 않았거나 구조의 지문이 다르면 거부한다."""
-    said = C.read(docs)["말"]
-    if not said.startswith(FIXED):
+def early():
+    """사슬 길이의 판정 전에 지어도 되나 — 개정 8 이 비준돼 있고 그 machine 이 이 도구의 종과 똑같을 때만."""
+    d = next((x for x in P.load(P.Z.LEDGER)["decisions"] if x["id"] == EARLY), {})
+    if d.get("decision_state") != "active" or (d.get("ratification") or {}).get("state") != "ratified":
+        raise P.Refuse(f"{EARLY} 이 아직 승인되지 않았다 — 사슬 길이의 판정 전에는 짓지 않는다")
+    if d.get("machine") != {"set": "zn_step3b", "given": list(GIVEN), "species": SETS["zn_step3b"], "read_after": FIXED}:
+        raise P.Refuse(f"{EARLY} 의 종이 이 도구의 것과 다르다")
+
+
+def received(kept, docs, soon=False):
+    """2 단계의 답 → 받은 종의 (구조, 값) 을 내는 함수. 사슬 길이가 3 으로 굳지 않았거나 구조의 지문이 다르면 거부한다. soon = 판정 전 (개정 8): 받을 네 종의 답이 굳었는지만 본다."""
+    (v, todo), idx = C.merge(docs, C.sets()), P.load(os.path.join(kept, "INDEX.json"))["종"]
+    if soon:
+        early(); late = C.settled(v, todo, list(GIVEN))
+        if late:
+            raise P.Refuse(f"받을 종의 답이 아직 굳지 않았다: {' · '.join(late)}")
+    elif not (said := C.read(docs)["말"]).startswith(FIXED):
         raise P.Refuse(f"2 단계의 판정이 '{FIXED}' 가 아니다 ({said}) — 이 세트는 사슬 3 의 것이다")
-    v, idx = C.merge(docs, C.sets())[0], P.load(os.path.join(kept, "INDEX.json"))["종"]
 
     def start(n):
         f, x, i = os.path.join(kept, n + ".xyz"), v[n], idx[n]; b = open(f, "rb").read()
@@ -326,6 +340,35 @@ def selftest():
                 f(); chk(refuses(lambda: received(W, []), word=FIXED), f"⛔음성: 판정이 '{lab}' 면 세트를 짓지 않는다")
             said[0] = FIXED; val["paa3rr_h"]["이름표"] = "B1"; g = received(W, []); chk(refuses(lambda: g("paa3rr_h"), word="다르다") and g("zn_paa3rr_h"), "⛔음성: 남겨 둔 구조가 판독의 답과 다른 잡이면 거부")
             val["paa3rr_h"]["이름표"] = "A2"; open(os.path.join(W, "paa3rr_m.xyz"), "ab").write(b"\n"); chk(refuses(lambda: g("paa3rr_m"), word="지문"), "⛔음성: 구조 파일이 바뀌었으면 거부")
+            # 판정 전에 짓기 (개정 8)
+            led1 = P.Z.LEDGER; P.Z.LEDGER = os.path.join(W, "led8.json"); M8 = {"set": "zn_step3b", "given": list(GIVEN), "species": list(SETS["zn_step3b"]), "read_after": FIXED}
+            led = lambda st="active", rt="ratified", m=M8: P.dump(os.path.join(W, "led8.json"), {"decisions": [{"id": EARLY, "decision_state": st, "ratification": {"state": rt}, "machine": m}]})
+            said[0] = "아직 — …"; hold = [["i3_paa3rr_m (s)"]]; C.merge = lambda d, k: (val, hold[0]); led()
+            chk(received(W, [], True)("zn_paa3rr_m")[1]["G"] == -0.9 and refuses(lambda: received(W, []), word=FIXED), "판정 전에 짓기: 받을 네 종이 끝났으면 다른 종이 안 끝났어도 받는다 (--early 가 없으면 여전히 거부)")
+            k = [refuses(lambda: (led(*x), received(W, [], True)), word=w_) for x, w_ in ((("proposed",), "승인되지"), (("active", "pending"), "승인되지"), (("active", "ratified", {**M8, "species": M8["species"][:-1]}), "다르다"))]; led()
+            hold[0] = ["paa3rr_h (s)"]; k.append(refuses(lambda: received(W, [], True), word="paa3rr_h (s)")); hold[0] = []
+            val["zn_paa3rr_m"]["폭"] = 0.068; k.append(refuses(lambda: received(W, [], True), word="두 배 세트가 없다")); val["zn_paa3rr_m"]["두배"] = True; k.append(bool(received(W, [], True))); val["zn_paa3rr_m"].update(폭=0.02, 두배=False)
+            P.dump(os.path.join(W, "led8.json"), {"decisions": []}); k.append(refuses(lambda: received(W, [], True), word="승인되지")); P.Z.LEDGER = led1
+            chk(all(k), f"⛔음성: 개정 8 이 제안이거나 · 비준 전이거나 · 종이 다르거나 · 원장에 없거나, 받을 종이 안 끝났거나 훑기 폭이 넓은데 두 배가 없으면 거부 {k}")
+            f_ = os.path.join(W, "chain.json"); g_ = lambda x: (P.dump(f_, x), refuses(lambda: fixed(f_), word="읽지 않는다"))[1]
+            chk(g_({"말": "사슬 4 를 더한다 — …"}) and g_({"말": "아직 — …"}) and g_({}) and not g_({"말": FIXED + " — …"}), "⛔음성: 사슬 길이가 3 으로 굳기 전에는 교환 에너지를 읽지 않는다")
+            def cmd(*x):
+                """명령줄 그대로 → (끝난 코드, 화면). 세트를 짓는 일과 판독은 흉내만 낸다."""
+                av, b0, r0, buf, seen = sys.argv, P.build, P.F.read, io.StringIO(), []; sys.argv = ["zn_rank.py", *x]
+                P.build = lambda root, s: (seen.append("지음"), ([], "x"))[1]; P.F.read = lambda root, w: (_ for _ in ()).throw(P.Refuse("판독까지 갔다"))
+                try:
+                    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                        rc = main()
+                except SystemExit as e_:
+                    rc = e_.code
+                finally:
+                    sys.argv, P.build, P.F.read = av, b0, r0
+                return rc, buf.getvalue(), seen
+            P.Z.LEDGER = os.path.join(W, "led8.json"); hold[0] = ["i3_paa3rr_m (s)"]; led(); P.dump(f_, {"말": "아직 — …"}); st = os.path.join(W, "zn_step3b_2026_12_30"); B_ = ("build", st, "--search", W, "--kept", W, "--step2", f_); R_ = ("read", st, "--work", W, "--step3a", f_, "--step4", f_)
+            x1, x2, x3, x4 = cmd(*B_), cmd(*B_, "--early"), cmd(*R_), cmd(*R_, "--chain", f_); P.dump(f_, {"말": FIXED + " — …"}); x5 = cmd(*R_, "--chain", f_); P.Z.LEDGER = led1
+            chk(x1[0] == 2 and FIXED in x1[1] and not x1[2] and x2[0] == 0 and x2[2] == ["지음"], "명령줄: --early 를 적었을 때만 판정 전에 짓는다")
+            chk(x3[0] == 2 and "--chain" in x3[1] and x4[0] == 2 and "읽지 않는다" in x4[1] and "판독까지" not in x4[1] and "판독까지 갔다" in x5[1], "⛔음성 명령줄: 사슬 길이의 판독을 안 주거나 굳지 않았으면 읽기 전에 멈춘다")
+            said[0] = FIXED; C.merge = lambda d, k: (val, [])
             idx["zn_paa3rr_h"]["파일_sha256"] = hashlib.sha256(open(os.path.join(W, "zn_paa3rr_m.xyz"), "rb").read()).hexdigest(); shutil.copy(os.path.join(W, "zn_paa3rr_m.xyz"), os.path.join(W, "zn_paa3rr_h.xyz")); P.dump(os.path.join(W, "INDEX.json"), {"종": idx}); g = received(W, [])
             chk(refuses(lambda: g("zn_paa3rr_h"), word="원자 수"), "⛔음성: 다른 종의 구조면 거부")
         finally:
@@ -379,6 +422,13 @@ def selftest():
     return 1 if bad else 0
 
 
+def fixed(f):
+    """교환 에너지를 읽어도 되나 — 사슬 길이가 3 으로 굳은 판독이 있어야 한다. 값을 먼저 보고 길이의 규칙을 손대지 않으려는 것이다."""
+    said = P.load(f).get("말", "")
+    if not said.startswith(FIXED):
+        raise P.Refuse(f"사슬 길이의 판정이 '{FIXED}' 가 아니다 ({said or '말이 없다'}) — 그 전에는 교환 에너지를 읽지 않는다")
+
+
 def main():
     if "--selftest" in sys.argv:
         return selftest()
@@ -389,7 +439,7 @@ def main():
             print(f"⛔ {x}"); return 2
         return P.main()
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["list", "search", "build", "check", "run", "status", "read"]); ap.add_argument("set", nargs="?"); ap.add_argument("--xtb"); ap.add_argument("--out"); ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--species", nargs="+", default=[]); ap.add_argument("--search", nargs="+", default=[]); ap.add_argument("--kept"); ap.add_argument("--step2", nargs="+", default=[]); ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--step3a"); ap.add_argument("--step4"); ap.add_argument("--json")
+    ap.add_argument("--species", nargs="+", default=[]); ap.add_argument("--search", nargs="+", default=[]); ap.add_argument("--kept"); ap.add_argument("--step2", nargs="+", default=[]); ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--step3a"); ap.add_argument("--step4"); ap.add_argument("--chain"); ap.add_argument("--early", action="store_true"); ap.add_argument("--json")
     a = ap.parse_args(); todo = a.species or [n for v in SETS.values() for n in v]
     if a.cmd == "list":
         for n in list(GIVEN) * (not a.species) + todo:
@@ -406,10 +456,11 @@ def main():
         if a.cmd == "build":
             if not a.kept or not a.step2 or not a.search:
                 ap.error("build 는 --search · --kept · --step2 가 있어야 한다")
-            adopt(of(root), received(os.path.abspath(a.kept), [P.load(f) for f in a.step2])); sp, h = P.build(root, a.search)
+            adopt(of(root), received(os.path.abspath(a.kept), [P.load(f) for f in a.step2], a.early)); sp, h = P.build(root, a.search)
             print(f"세트를 지었다 · 종 {len(sp)} · 시작 구조 {sum(not t['same_as'] for s in sp for t in s['tags'])} · 봉인 {h}"); return 0
-        if not a.work or not a.step3a or not a.step4:
-            ap.error("read 는 --work · --step3a · --step4 가 있어야 한다")
+        if not a.work or not a.step3a or not a.step4 or not a.chain:
+            ap.error("read 는 --work · --step3a · --step4 · --chain 이 있어야 한다")
+        fixed(a.chain)
         adopt(of(root)); recs, h = P.F.read(root, [os.path.abspath(w) for w in a.work])
         print("\n".join(x for r in recs for x in (P.lines(r) if not r["남은_잡"] else [f"── {r['종']} · 아직 (다음 {r['남은_잡'][0]})"])))
         r = judge(values(P.load(a.step4), P.load(a.step3a), {"종": recs})); print("\n".join(show(r)))
