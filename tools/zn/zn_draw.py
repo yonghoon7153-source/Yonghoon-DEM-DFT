@@ -700,7 +700,78 @@ def fig_twice(starts=STARTS, record=INTERIM):
     return (f'<div class="chart">{svg(W, y1 + 40, "Difference between the lowest free energies found by two separate searches. " + "; ".join(said) + f". The limit fixed before the calculation is {lim:g} eV.", band + grid + axis + "".join(body))}</div>')
 
 
-FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
+# ── 4 단계 (물을 하나씩 떼기) ─────────────────────────────────────────────────
+STRIP = [("w6", "Six waters", (6, 0)), ("w4", "Four waters", (4, 0)), ("w2", "Two waters", (2, 0)),
+         ("coo_w5", "–COO⁻ and five waters", (5, 1)), ("coo_w3", "–COO⁻ and three waters", (3, 1)), ("coo_w1", "–COO⁻ and one water", (1, 1))]
+
+
+def newest(where, head, tail=""):
+    d = sorted(n for n in os.listdir(where) if n.startswith(head) and n.endswith(tail))
+    if not d:
+        raise Refuse(f"아직 없다: {where}/{head}*{tail}")
+    return os.path.join(where, d[-1])
+
+
+def fig_stripped(starts=STARTS, where=None):
+    """물 여섯 · 넷 · 둘만 남은 Zn²⁺ 과, –COO⁻ 가 함께 붙은 것 (물 다섯 · 셋 · 하나) — 물속에서 이완 · 종마다 자유 에너지가 가장 낮은 것 · 모두 같은 눈금. 거리는 그 구조에서 잰다."""
+    d, out = newest(where or KEPT, "zn_step4_relaxed_"), []
+    W, H, s = 300, 190, 23.5
+    for nm, title, (nw, acid) in STRIP:
+        at = load(nm, d); zn = next(p for e, p in at if e == "Zn"); C = [p for e, p in at if e == "C"]
+        near = [(S.dist(p, zn), any(S.bonded("O", p, "C", c) for c in C)) for e, p in at if e == "O" and S.dist(p, zn) < S.CUT_FIRST]
+        wat, coo = sorted(x for x, a in near if not a), sorted(x for x, a in near if a)
+        if len(wat) != nw or bool(coo) != bool(acid) or len(coo) > 2:
+            raise Refuse(f"{nm}: 붙은 물 {len(wat)} · 카복실 산소 {len(coo)} — 이름표와 다르다")
+        span = lambda v: f"{v[0]:.2f} Å" if f"{v[0]:.2f}" == f"{v[-1]:.2f}" else f"{v[0]:.2f}–{v[-1]:.2f} Å"
+        sub = [("Zn–O(water)", span(wat))] + ([("Zn–O(–COO⁻)", span(coo))] if coo else [])
+        P = place(at, VIEW.get("step4_" + nm) or best_view(at)); a, b, c, e = extent(P)
+        if s * (b - a) > W - 8 or s * (e - c) > H - 8:
+            raise Refuse(f"{nm}: 칸보다 크다 ({s * (b - a):.0f} × {s * (e - c):.0f} px)")
+        out.append(f'<div class="mol">{svg(W, H, "Zinc with " + title + ", " + ", ".join(" ".join(x) for x in sub), centered(P, s, W / 2, H / 2))}'
+                   f'<p class="mol-name">{html.escape(title)}</p>' + "".join(f'<p class="mol-sub">{k} <span class="nb">{v}</span></p>' for k, v in sub) + "</div>")
+    return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
+
+
+def strip_table(where=None):
+    import json
+    return json.load(open(newest(where or CHAINS, "zn_step4_reading_", ".json"), encoding="utf-8"))["표"]
+
+
+def fig_strip_steps(starts=STARTS, where=None):
+    """단계마다 물 하나를 떼는 에너지 (용매 없이) — 물만 있을 때와 –COO⁻ 가 있을 때."""
+    t = strip_table(where)["먼"]; line = {k: [(r["물"][0], r["기체E"]) for r in t if r["줄"] == k] for k in ("바인더 없음", "–COO⁻ 있음")}
+    if [[n for n, _ in v] for v in line.values()] != [[6, 5, 4, 3, 2, 1], [5, 4, 3, 2, 1]]:
+        raise Refuse("단계의 차례가 다르다")
+    v = [y for x in line.values() for _, y in x if y is not None]; st = next(s for s in (0.5, 1, 2, 5) if max(v) / s <= 5.2); hi = st * math.ceil(max(v) / st + 0.12)
+    if min(v) < 0:
+        raise Refuse("떼는 에너지가 음수다 — 그림의 축을 다시 본다")
+    W, H, L, R, T, B = 400, 290, 46, 392, 58, 242; x = lambda n: L + 26 + (6 - n) * (R - L - 44) / 5; y = lambda e: B - e * (B - T) / hi
+    g = [f'<path d="M{L} {n1(y(k * st))}H{R}" stroke="{GRID}" stroke-width="1"/>' + text(L - 7, y(k * st) + 4, f"{k * st:g}", 11.5, MUT, anchor="end") for k in range(round(hi / st) + 1)]
+    g += [f'<path d="M{L} {B}H{R}" stroke="{REF}" stroke-width="1"/>'] + [text(x(n), B + 17, f"{n} → {n - 1}", 11.5, MUT) for n in range(6, 0, -1)] + [text((L + R) / 2, B + 38, "Waters on Zn²⁺, before and after", 12, INK), text(2, 13, "Energy to remove one water (eV)", 12, INK, anchor="start")]
+    g += [f'<circle cx="{n1(a)}" cy="32" r="5" fill="{c}"/>' + text(a + 10, 36, s, 11.5, INK, anchor="start") for a, c, s in ((L + 6, REF, "Water only"), (L + 106, ACC, "With one –COO⁻"))]
+    said = []
+    for (key, name, col, up) in (("바인더 없음", "Water only", REF, True), ("–COO⁻ 있음", "With one –COO⁻", ACC, False)):
+        pts = [(n, e) for n, e in line[key] if e is not None]; g.append(f'<path d="M' + "L".join(f"{n1(x(n))} {n1(y(e))}" for n, e in pts) + f'" fill="none" stroke="{col}" stroke-width="2"/>')
+        for n, e in pts:
+            g.append(f'<g><title>{name}, {n} to {n - 1}: {e:.2f} eV</title><circle cx="{n1(x(n))}" cy="{n1(y(e))}" r="5" fill="{col}" stroke="#fff" stroke-width="2"/></g>' + text(x(n) - 5 * up, y(e) + (-11 if up else 20), f"{e:.2f}", 11.5, INK, True))
+        said.append(f"{name}: " + ", ".join(f"{n} to {n - 1} waters {e:.2f}" for n, e in pts))
+    return f'<div class="chart">{svg(W, H, "Energy to remove one water molecule from zinc without solvent, in eV. " + "; ".join(said) + ".", "".join(g))}</div>'
+
+
+def fig_strip_first(starts=STARTS, where=None):
+    """첫 단계의 차 (–COO⁻ 있음 − 물만) — 결과 전에 정한 다섯 가지 확인과 문턱."""
+    t = strip_table(where); d = t["첫_단계의_차 (–COO⁻ 있음 − 없음)"]; thr = max(0.10, t["첫_단계_종의_가장_넓은_훑기_폭"])
+    rows = [("In water", "energy", d["먼"]["물속E"]), ("In water", "free energy", d["먼"]["물속G"]), ("Smaller zinc", "radius 1.39 Å", d["먼"]["반지름E"]), ("Second method", "ωB97X-D4", d["먼"]["혼성E"]), ("Water stays near", "second shell", d["곁"]["물속E"])]
+    if any(v is None for _, _, v in rows):
+        raise Refuse("확인 값이 다 모이지 않았다")
+    v = [z for _, _, z in rows] + [-thr, thr]; st = next(s for s in (0.1, 0.2, 0.5, 1.0) if (max(v) - min(v)) / s <= 5); lo, hi = st * math.floor(min(v) / st - 0.3), st * math.ceil(max(v) / st + 0.3)
+    side = lambda z: "left" if (z - lo) / (hi - lo) > 0.72 else "right"
+    return dots([(a, b, [("our", z, signed(z), side(z))]) for a, b, z in rows], lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "First water: with –COO⁻ minus water only (eV)",
+                "Difference in the energy to remove the first water, with one carboxylate minus water only: " + "; ".join(f"{a} {b} {signed(z)} eV" for a, b, z in rows) + f". The threshold fixed before the calculation is ±{thr:.2f} eV.",
+                (-thr, thr, f"too close to call, ±{thr:.2f} eV"), col=122)
+
+
+FIGS = {"stripped": fig_stripped, "strip_steps": fig_strip_steps, "strip_first": fig_strip_first, "molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
         "cell": fig_cell, "bound": fig_bound, "twice": fig_twice,
         "first_water": fig_first_water, "chain": fig_chain, "grown": fig_grown}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
@@ -750,7 +821,7 @@ def selftest():
     ok(len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', t)) == atoms, f"그린 원자 수 = 구조 파일의 원자 수 ({atoms})")
     ok(t == fig_molecules(), "같은 구조면 늘 같은 그림이다")
     ok(t.count("stroke-dasharray") == 1 and refused(lambda: coo_minus(load("paa3_rr")), "0 개"), "점선 동그라미는 수소 없는 카복실기 하나에만 · ⛔음성: –COOH 뿐인 토막에는 없다")
-    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown")), "그림 글자는 영어뿐이다 (한글 없음)")
+    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown", "stripped", "strip_steps", "strip_first")), "그림 글자는 영어뿐이다 (한글 없음)")
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
@@ -850,6 +921,61 @@ def selftest():
         ok(fig_relaxed(raw=tmp) == r, "같은 구조면 늘 같은 그림이다 (2 일차)")
         shutil.copy(os.path.join(RAW, "zn_w6_r2_smd", "zn_w6_r2_smd_final.xyz"), os.path.join(tmp, "zn_w5_r2_smd", "zn_w5_r2_smd_final.xyz"))
         ok(refused(lambda: fig_relaxed(raw=tmp), "이름표"), "⛔음성: 물이 여섯인 구조를 '하나 뗀 것' 으로 그리지 않는다")
+    with tempfile.TemporaryDirectory() as tmp:                # 4 단계 — 물을 하나씩 떼기 (만든 판독 · 봉인한 시작 구조)
+        import copy
+        import json
+        import shutil
+        ok(refused(lambda: fig_strip_steps(where=tmp), "아직 없다") and refused(lambda: fig_stripped(where=tmp), "아직 없다"), "⛔음성: 4 단계의 판독과 구조가 없으면 그리지 않는다")
+        gw, gc = [1.25, 1.31, 1.92, 2.58, 3.93, 4.41], [0.74, 0.88, 1.31, 1.72, 2.36]
+        T0 = {"먼": [{"줄": a, "물": [n0 - i, n0 - i - 1], "기체E": e} for a, n0, g_ in (("바인더 없음", 6, gw), ("–COO⁻ 있음", 5, gc)) for i, e in enumerate(g_)],
+              "첫_단계의_차 (–COO⁻ 있음 − 없음)": {"먼": {"물속E": -0.22, "물속G": -0.17, "반지름E": 0.05, "혼성E": -0.31}, "곁": {"물속E": -0.11}}, "첫_단계_종의_가장_넓은_훑기_폭": 0.02}
+
+        def put_strip(change=lambda t_: None, day="2026_01_01"):
+            t_ = copy.deepcopy(T0); change(t_)
+            json.dump({"표": t_}, open(os.path.join(tmp, f"zn_step4_reading_{day}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        han = lambda x: re.search("[\u3130-\u318f\uac00-\ud7a3]", x)
+        put_strip()
+        s1 = fig_strip_steps(where=tmp)
+        dot_ = lambda x, col: [(float(a), float(b)) for a, b in re.findall(rf'<circle cx="([\d.]+)" cy="([\d.]+)" r="5" fill="{col}" stroke', x)]
+        y_ = lambda x: {float(m[1]): float(m[0]) - 4 for m in re.findall(r'<text x="39[\d.]*" y="([\d.]+)" text-anchor="end"[^>]*>([\d.]+)</text>', x)}
+        ax = y_(s1); one_ = (ax[0.0] - ax[5.0]) / 5
+        ok([round((ax[0.0] - b) / one_, 2) for _, b in dot_(s1, REF)] == gw and [round((ax[0.0] - b) / one_, 2) for _, b in dot_(s1, ACC)] == gc and dot_(s1, REF)[1][0] == dot_(s1, ACC)[0][0] and not han(s1), "단계 그림: 점 열하나가 제 값의 자리에 있다 · 같은 물의 수는 같은 자리 · 한글 없음")
+        put_strip(lambda t_: t_["먼"][8].update(기체E=None))
+        s2 = fig_strip_steps(where=tmp)
+        ok(len(dot_(s2, ACC)) == 4 and len(dot_(s2, REF)) == 6 and "None" not in s2, "단계 그림: 빈 칸은 점을 안 찍는다")
+        put_strip(lambda t_: t_["먼"][0].update(기체E=-0.1))
+        ok(refused(lambda: fig_strip_steps(where=tmp), "음수"), "⛔음성: 떼는 에너지가 음수면 그리지 않는다")
+        put_strip(lambda t_: t_["먼"].pop(3))
+        ok(refused(lambda: fig_strip_steps(where=tmp), "차례가 다르다"), "⛔음성: 단계가 빠진 판독은 그리지 않는다")
+        put_strip(lambda t_: t_["첫_단계의_차 (–COO⁻ 있음 − 없음)"]["먼"].update(혼성E=None))
+        ok(refused(lambda: fig_strip_first(where=tmp), "모이지 않았다"), "⛔음성: 확인 값이 빠지면 첫 단계 그림을 그리지 않는다")
+
+        def band_(x, px0=122):
+            tk = [(float(a), float(b.replace("−", "-"))) for a, b in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle"[^>]*>(−?[\d.]+)</text>', x)][:3]
+            a_ = (tk[1][1] - tk[0][1]) / (tk[1][0] - tk[0][0]); at_ = lambda p_: round(tk[0][1] + (p_ - tk[0][0]) * a_, 2)
+            z_ = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x).groups()]
+            return [at_(z_[0]), at_(z_[0] + z_[1])], [at_(v) for v in spots(x, ACC)]
+        put_strip()
+        ok(band_(fig_strip_first(where=tmp)) == ([-0.1, 0.1], [-0.22, -0.17, 0.05, -0.31, -0.11]) and not han(fig_strip_first(where=tmp)), "첫 단계 그림: 다섯 점이 제 값의 자리에 있다 · 문턱 ±0.10")
+        put_strip(lambda t_: t_.update(첫_단계_종의_가장_넓은_훑기_폭=0.16))
+        s3 = fig_strip_first(where=tmp)
+        ok(band_(s3)[0] == [-0.16, 0.16] and "±0.16 eV" in s3, "첫 단계 그림: 훑기 폭이 0.10 을 넘으면 그 폭이 문턱이다")
+        put_strip(lambda t_: t_["첫_단계의_차 (–COO⁻ 있음 − 없음)"]["먼"].update(물속E=-0.9), day="2025_12_31")
+        ok(fig_strip_first(where=tmp) == s3, "4 단계: 판독이 둘이면 가장 새것을 쓴다")
+        k4, src4 = os.path.join(tmp, "zn_step4_relaxed_2026_01_01"), os.path.join(REPO, "db", "inputs", "zn_step4_2026_12_28", "starts")
+        os.makedirs(k4)
+        for nm, *_ in STRIP:
+            shutil.copy(os.path.join(src4, sorted(x for x in os.listdir(src4) if x.startswith(nm + "__"))[0]), os.path.join(k4, nm + ".xyz"))
+        u4 = fig_stripped(where=tmp); part = u4.split('class="mol"')[1:]
+        ok([len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in part] == [len(S.read_xyz(os.path.join(k4, nm + ".xyz"))) for nm, *_ in STRIP] == [19, 13, 7, 29, 23, 17] and u4 == fig_stripped(where=tmp) and not han(u4), "물이 줄어드는 그림: 칸마다 원자 수가 맞는다 · 늘 같은 그림 · 한글 없음")
+        near = []
+        for nm, _, (_, acid) in STRIP:
+            q_ = S.read_xyz(os.path.join(k4, nm + ".xyz")); z_ = next(p for e, p in q_ if e == "Zn"); C_ = [p for e, p in q_ if e == "C"]
+            d_ = [[S.dist(p, z_) for e, p in q_ if e == "O" and S.dist(p, z_) < 2.6 and (min((S.dist(p, c_) for c_ in C_), default=9) < 1.6) == own] for own in (False, True)]
+            near.append([f"{min(v):.2f} Å" if f"{min(v):.2f}" == f"{max(v):.2f}" else f"{min(v):.2f}–{max(v):.2f} Å" for v in d_ if v])
+        ok([re.findall(r'class="nb">([^<]+)<', x) for x in part] == near and [len(x) for x in near] == [1, 1, 1, 2, 2, 2], "물이 줄어드는 그림: 거리는 구조에서 잰 값이다")
+        shutil.copy(os.path.join(k4, "w6.xyz"), os.path.join(k4, "w4.xyz"))
+        ok(refused(lambda: fig_stripped(where=tmp), "이름표와 다르다"), "⛔음성: 물이 여섯인 구조를 '물 넷' 으로 그리지 않는다")
     # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남
     c = fig_cell()
     ok(c.count("<svg") == 1 and all(w in c for w in ("Zn anode", "Separator", "I₂ cathode", "MOF-808", "PVDF or PAA", "Zn²⁺ should pass", "I₃⁻ should not")) and c == fig_cell(), "전지의 단면: 이름표가 다 있다 · 늘 같은 그림")
