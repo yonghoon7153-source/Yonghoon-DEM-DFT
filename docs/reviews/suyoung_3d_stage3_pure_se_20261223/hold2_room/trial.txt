@@ -1,0 +1,21 @@
+grown | base: DONE
+STATE_WITH_MORE_COLOURS: [10], now [8]
+grown | hold twice as long: CRASHED | tarts (its clock too)
+STATE_WITH_MORE_COLOURS: [10], now [8]
+STATE_WITH_MORE_COLOURS: [10], now [8]
+grown | hold twice as long: CRASHED | tarts (its clock too)
+STATE_WITH_MORE_COLOURS: [10], now [8]
+STATE_WITH_MORE_COLOURS: [10], now [8]
+자리 - 앞 런: {'colours': 10} / 유지 두 배: {}
+✅ 앞 런과 같은 자리를 적음: {'colours': 10}
+grown | after the mend: DONE
+자리 - 앞 런: {'colours': 10} / 유지 두 배: {'colours': 10}
+⛔ 짐작한 까닭이 아님 - 아무것도 바꾸지 않음.  이 화면을 세션에 붙여 주세요
+grown | read: 19.08259674972331 640 | by hand: ['q_hold2.before.json', 'q_hold2.txt']
+⛔ 짐작한 까닭이 아님 - 아무것도 바꾸지 않음.  이 화면을 세션에 붙여 주세요 exit 1 | room now {}
+OK
+same | base: DONE
+same | hold twice as long: DONE | 
+same | read: 19.08259674972331 640 | by hand: []
+⛔ 짐작한 까닭이 아님 - 아무것도 바꾸지 않음.  이 화면을 세션에 붙여 주세요 exit 1 | room now {}
+OK
