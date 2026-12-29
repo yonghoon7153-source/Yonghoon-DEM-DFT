@@ -1,0 +1,96 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2026-12-29 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 13,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [123, 95],
+      "text": "어, 서울인데도\n집값이 6주 연속\n내렸대!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [311, 115],
+      "text": "15~20년 된 집인데\n왜 이렇게 찬밥이지?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [528, 93],
+      "text": "단지도 멀쩡한데\n왜 자꾸 값이 내려요?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [712, 112],
+      "text": "요즘 '얼죽신'이랑\n재건축 기대 구축 사이에\n낀 연식이라 그래요!",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [215, 489],
+      "text": "신입도 임원도 아닌\n중간 연식이 죄냐!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [216, 774],
+      "text": "딱 어중간한 틈새에\n끼어버렸네…",
+      "font_size": 16,
+      "width_ratio": 0.84,
+      "height_ratio": 0.78,
+      "spacing": 3
+    },
+    {
+      "seed": [528, 497],
+      "text": "오! 그럼 깎인 지금\n싸게 사서 재건축까지\n버티면 되겠네!",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [719, 522],
+      "text": "그 연식이 재건축\n되려면 한참은 더\n기다려야 해…",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [297, 903],
+      "text": "드디어 재건축이다…\n내 무릎도 같이\n리모델링해야겠네!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [525, 905],
+      "text": "집도 사람도 어중간한\n연식이 제일 서럽네…",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [716, 924],
+      "text": "우울해하지 마,\n우리 나이부터 일단\n'신축'으로 우기자!",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    }
+  ]
+}
