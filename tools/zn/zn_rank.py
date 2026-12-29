@@ -9,6 +9,8 @@
   python3 tools/zn/zn_rank.py run    <세트> --work W --orca /절대/orca [--species 이름…] [--np_cap 12] [--min_np 4] [--retry]
   python3 tools/zn/zn_rank.py status <세트> --work W [--width 150]
   python3 tools/zn/zn_rank.py read   <세트> --work W… --step3a F --step4 F --chain F [--json F]        교환의 표 · 황산 이온의 점검 · 바인더 짝마다의 말
+  python3 tools/zn/zn_rank.py build  <zn_step3c_날짜> --search D… --after <위의 판독 JSON>                여섯째 확인의 세트 — 종은 그 판독이 남긴 짝에서 정해진다
+  python3 tools/zn/zn_rank.py read   <zn_step3c_날짜> --work W… --step3a F --step4 F --chain F --after <같은 판독 JSON> [--json F]     앞 판독의 값에 더해 짝마다의 말을 다시 낸다
   python3 tools/zn/zn_rank.py --selftest
 
 앞부분의 도구 zn_bind.py (놓는 법 · 꼴 · 러너) 를 그대로 부르고, 여기서 더하는 것은 셋이다: PAA 사슬 3 의 토막 · 앞 단계에서 받은 구조에 확인 단일점만 붙이는 종 · 순서 판정.
@@ -18,6 +20,7 @@
 
 순서의 규칙 (카드 4 절 · 개정 1 ⑤ ⑥ · 3 단계 앞부분의 등록): 두 바인더의 ΔΔG 가 ① 문턱 (0.05 eV · 전하가 다르면 0.10 · 훑기 폭이 더 넓으면 그 폭) 을 넘고 ② ΔΔE 와 부호가 같고 ③ 혼성 단일점에서도 부호가 같고
 ④ Zn 반지름을 1.39 Å 로 바꾼 만큼 옮겨도 부호 · 문턱이 그대로이고 ⑤ –COO⁻ 가 끼면 그 값을 δ (물 쪽으로 0.38 eV) 만큼, 또 황산 이온에서 잰 치우침이 있으면 그만큼 옮겨도 그대로이고 ⑥ 다섯 + 둘째 껍질 하나의 셈에서도 부호가 같을 때만 순서를 말한다.
+⑥ 은 ① – ⑤ 를 넘은 짝에 든 바인더만 뒤에 낸다 (zn_step3c · 바인더의 답을 낸 토막 하나씩 · 자유 에너지의 부호만 보므로 확인 단일점은 없다). 그 꼴이 이완에서 하나도 안 남으면 ⑥ 을 넘지 못한 것이다.
 표준 상태 (카드 2 절): 분자 수가 느는 만큼 +0.082 eV (1 기압 → 1 M) · 나온 물마다 +0.103 eV (55.34 M).
 
 ⛔ 이 도구가 못 하는 것
@@ -44,6 +47,8 @@ NAME = re.compile(rf"(zn_)?({'|'.join(PAA)})(_w4_out1)?")
 GIVEN = {"paa3rr_m": -1, "zn_paa3rr_m": 1, "paa3rr_h": 0, "zn_paa3rr_h": 2}                          # 2 단계에서 받는 종 → 전하
 SETS = {"zn_step3b": ["pvdf_w5", "pvdf", "zn_paa3mm_m", "paa3mm_m", "zn_paa3mm_h", "paa3mm_h", "paa3rr_d_w4", "paa3rr_d", "paa3mm_d_w4", "paa3mm_d"]}      # 세트 이름의 앞 (뒤는 _날짜) → 훑은 종의 차례. 받은 종이 늘 맨 앞이다
 FIXED = "사슬 3 으로 굳힌다"                                              # zn_chain.py 의 말 — 이것이 아니면 짓지 않는다
+SETS["zn_step3c"] = []                                                  # 여섯째 확인 — 종은 앞 판독이 남긴 짝에서 정해진다 (left)
+FIVE, LEFT = "_w4_out1", " — 다섯 + 하나의 셈이 남았다"                  # 첫 껍질에 물 넷과 바인더 · 둘째 껍질에 물 하나인 꼴 · 그 셈이 남은 짝의 말끝
 EARLY = "D-2026-12-30-zn-binder-cluster-amend8"                                # 사슬 길이의 판정 전에 지어도 된다는 결정
 BINDERS = (("PAA –COO⁻", ("paa3rr_m", "paa3mm_m")), ("PAA –COOH", ("paa3rr_h", "paa3mm_h")), ("PVDF", ("pvdf",)), ("셀룰로스", ("cell",)))
 SAME, MIXED, DELTA = 0.05, 0.10, 0.38                                    # eV — 순서의 문턱 (전하가 같은 짝 · 다른 짝: 개정 1 ⑤) · 아세트산 이온에서 잰 치우침 δ
@@ -84,12 +89,28 @@ B.parse, B.place = parse, place                                          # zn_bi
 
 
 # ── 세트 ────────────────────────────────────────────────────────────────────
-def of(root):
-    """세트 이름 → 훑은 종의 차례. 이름은 <앞>_<날짜> 꼴만 받는다."""
+def left(j):
+    """3 단계의 판독 → 여섯째 확인을 낼 종. 앞의 다섯 조건을 넘은 짝에 든 바인더마다 하나 — 그 바인더의 답을 낸 토막의 것이다."""
+    ko = {k for p in j["순서"] if p["말"].endswith(LEFT) for k in (p["앞"], p["뒤"])}
+    return [j["바인더"][k]["토막"] + FIVE for k, _ in BINDERS if k in ko]
+
+
+def of(root, after=None):
+    """세트 이름 → 훑은 종의 차례. 이름은 <앞>_<날짜> 꼴만 받는다. 여섯째 확인의 세트는 지을 때 앞 판독 (after) 에서, 그 뒤에는 세트에 적힌 것에서 읽는다."""
     m = re.fullmatch(r"(\w+?)_(\d{4}_\d\d_\d\d)", os.path.basename(os.path.abspath(root)))
     if not m or m[1] not in SETS:
         raise P.Refuse(f"모르는 세트 이름 {os.path.basename(os.path.abspath(root))!r} — {' · '.join(SETS)} 뒤에 날짜를 붙인 것만 짓고 돌린다")
-    return SETS[m[1]]
+    if m[1] != "zn_step3c":
+        return SETS[m[1]]
+    if after is None and not os.path.exists(os.path.join(root, "FUNNEL.json")):
+        raise P.Refuse(f"세트가 없다: {root}")
+    todo = left(after) if after is not None else [s["name"] for s in P.load(os.path.join(root, "FUNNEL.json"))["species"]]
+    if not todo:
+        raise P.Refuse("앞 판독에 여섯째 확인이 남은 짝이 없다 — 이 세트는 필요 없다")
+    who = [next((i for i, (_, ns) in enumerate(BINDERS) if n.endswith(FIVE) and n[:-len(FIVE)] in ns), -1) for n in todo]
+    if -1 in who or who != sorted(set(who)):
+        raise P.Refuse(f"여섯째 확인의 종이 아니거나 바인더 하나에 둘이 있다: {' · '.join(todo)}")
+    return todo
 
 
 def adopt(todo, given=None):
@@ -97,6 +118,9 @@ def adopt(todo, given=None):
     B.adopt(todo)
     P.TOOL, P.TITLE = "tools/zn/zn_rank.py", "3 단계 나머지 (물 하나를 PVDF · PAA 로 바꾸기)"
     P.LATER = "교환 에너지와 바인더끼리의 순서를 셈한다 (말하는 규칙은 계산 전에 적었다)"
+    if todo and all(n.endswith(FIVE) for n in todo):                      # 여섯째 확인 — 받는 종도 확인 단일점도 없다
+        P.TITLE, P.extra_of = "3 단계의 여섯째 확인 (첫 껍질의 물을 하나 줄여 세기)", lambda n: []
+        return
     P.GIVEN = {n: {"q": q, "extra": ["rz"] * n.startswith("zn_") + ["hy"]} for n, q in GIVEN.items()}; P.ORDER = list(GIVEN) + list(todo)
     P.given_start = given or P.given_start
 
@@ -178,7 +202,8 @@ def table(v):
         if any(r["G"] is None or r["폭"] is None for r in x.values()):
             out[ko] = {"토막": None, "아직": [n for n, r in x.items() if r["G"] is None or r["폭"] is None]}; continue
         n = min(x, key=lambda i: x[i]["G"]); q = B.LIG[n][0]; o = [r["G"] for r in x.values()]
-        out[ko] = {**x[n], "토막": n, "전하": q, "배열_차": max(o) - min(o) if len(o) > 1 else None, "떨어진_배열": gone, "다섯_더하기_하나": react(v, [n + "_w4_out1"], ["w5_out1", n], 1)["G"]}
+        out[ko] = {**x[n], "토막": n, "전하": q, "배열_차": max(o) - min(o) if len(o) > 1 else None, "떨어진_배열": gone, "다섯_더하기_하나": react(v, [n + FIVE], ["w5_out1", n], 1)["G"],
+                   "다섯_떨어짐": n + FIVE in v and v[n + FIVE]["E"] is None}
     return out
 
 
@@ -207,22 +232,24 @@ def order(a, b, bias):
         for off in [DELTA] + [bias] * (bias != 0):                          # 전하가 더 음인 쪽의 교환 에너지를 off 만큼 올린다 (−면 내린다) — 둘 다 견뎌야 한다
             t = d["G"] + off * (b["전하"] - a["전하"]); why += [f"–COO⁻ 를 {off:+.2f} eV 옮기면 차가 {t:+.2f} eV 가 된다"] * (t * s <= thr)
     win = "앞이 낫다" if s < 0 else "뒤가 낫다"; hold = abs(d["G"]) - thr if (b["전하"] - a["전하"]) * s < 0 else 0.0; r = {"차": d, "문턱": thr, "견디는_옮김": hold if hold > 0 else None}      # –COO⁻ 가 낫다는 말이 몇 eV 를 옮길 때까지 남나
+    if not why and (gone := [x["토막"] for x in (a, b) if x.get("다섯_떨어짐")]):
+        why = [f"다섯 + 둘째 껍질 하나의 꼴이 이완하면 남지 않는다 ({' · '.join(gone)})"]
     if not why:
         five = None if None in (a["다섯_더하기_하나"], b["다섯_더하기_하나"]) else a["다섯_더하기_하나"] - b["다섯_더하기_하나"]
         if five is None:
-            return {**r, "말": win + " — 다섯 + 하나의 셈이 남았다", "까닭": []}
+            return {**r, "말": win + LEFT, "까닭": []}
         why = [f"다섯 + 둘째 껍질 하나로 세면 차가 {five:+.2f} eV 가 된다"] * (five * s <= 0)
     return {**r, "말": "갈리지 않는다" if why else win, "까닭": why}
 
 
 def checks(p, t, bias):
-    """짝 하나 (judge 의 '순서' 줄) 의 확인마다 → [(이름, 차 eV, 넘었나)]. 그 짝에 해당 없는 확인 (–COO⁻ 가 안 낀 짝의 보정) 과 아직 안 낸 다섯 + 하나는 차와 답이 None 이다.
+    """짝 하나 (judge 의 '순서' 줄) 의 확인마다 → [(이름, 차 eV, 넘었나)]. 그 짝에 해당 없는 확인 (–COO⁻ 가 안 낀 짝의 보정) 과 아직 안 낸 다섯 + 하나는 차와 답이 None 이다. 다섯 + 하나의 꼴이 이완에서 안 남았으면 차는 None 이고 답은 False 다.
     order 가 말로 적은 것을 수로 다시 낸다 — 페이지 · 그림 · 자료 묶음이 같은 수를 쓰게 하려고 둔다. 하나라도 False 면 order 의 말은 '갈리지 않는다' 다 (시험이 둘을 맞댄다)."""
     a, b, d, thr = t[p["앞"]], t[p["뒤"]], p["차"], p["문턱"]; s, dq = math.copysign(1.0, d["G"]), b["전하"] - a["전하"]
-    far, same = (lambda x: x * s > thr), (lambda x: x * s > 0); o = [a["다섯_더하기_하나"], b["다섯_더하기_하나"]]
+    far, same = (lambda x: x * s > thr), (lambda x: x * s > 0); o, gone = [a["다섯_더하기_하나"], b["다섯_더하기_하나"]], a.get("다섯_떨어짐") or b.get("다섯_떨어짐")
     out = [("자유 에너지", d["G"], far), ("에너지", d["E"], same), ("다른 방법", d["혼성E"], same), ("Zn 반지름", d["G"] + d["반지름E"] - d["E"], far), ("–COO⁻ 보정", d["G"] + DELTA * dq if dq else None, far),
            ("황산 이온 보정", d["G"] + bias * dq if dq and bias else None, far), ("다섯 + 하나", None if None in o else o[0] - o[1], same)]
-    return [(k, x, None if x is None else bool(g(x))) for k, x, g in out]
+    return [(k, x, (False if k == "다섯 + 하나" and gone else None) if x is None else bool(g(x))) for k, x, g in out]
 
 
 def rows(v):
@@ -240,7 +267,7 @@ def judge(v):
 
 
 def toy(gone=(), hole=(), bias=0.0, five=None, **k):
-    """만든 판독 (시험용) — 바인더마다 e (ΔE eV) · g (ΔG 의 전자 몫 · 없으면 e) · hy (혼성) · rz (Zn 반지름을 바꾼 값) · w (폭) 를 coo= · acid= · pvdf= · cell= 로 준다. gone = 이완에서 떨어진 토막 · hole = 아직 없는 토막 · five = {바인더: 다섯 + 하나의 ΔG}. 말과 까닭은 judge 가 쓴 그대로다."""
+    """만든 판독 (시험용) — 바인더마다 e (ΔE eV) · g (ΔG 의 전자 몫 · 없으면 e) · hy (혼성) · rz (Zn 반지름을 바꾼 값) · w (폭) 를 coo= · acid= · pvdf= · cell= 로 준다. gone = 이완에서 떨어진 토막 · hole = 아직 없는 토막 · five = {바인더: 다섯 + 하나의 ΔG (None 이면 그 꼴이 이완에서 안 남은 것)}. 말과 까닭은 judge 가 쓴 그대로다."""
     v = {n: dict.fromkeys(K, 0.0) | {"폭": 0.0} for n in ("w6", "h2o", "w5_out1", "so4_w6x")}
     v["so4_w5_out1"] = {**dict.fromkeys(K, (B.EXP - bias) / P.EV), "폭": 0.01}
     for (ko, ns), kw, e0 in zip(BINDERS, ("coo", "acid", "pvdf", "cell"), (-0.45, 0.05, 0.35, 0.12)):
@@ -252,7 +279,7 @@ def toy(gone=(), hole=(), bias=0.0, five=None, **k):
             if n in hole:
                 del v[c]
             if five and ko in five:
-                v[n + "_w4_out1"] = {**dict.fromkeys(K, 0.0), "G": (five[ko] - P.STD_W + up) / P.EV, "폭": 0.02}
+                v[n + FIVE] = {**dict.fromkeys(K), "폭": None} if five[ko] is None else {**dict.fromkeys(K, 0.0), "G": (five[ko] - P.STD_W + up) / P.EV, "폭": 0.02}
     return {"세트": "s", "봉인": "0" * 64, "종": [], **judge(v)}
 
 
@@ -368,14 +395,17 @@ def selftest():
             """만든 짝마다 — 확인을 다 넘은 것과 '갈리지 않는다' 가 아닌 것이 같은가. 까닭의 수도 넘지 못한 확인의 수와 같아야 한다 (다섯 + 하나는 앞의 다섯을 넘은 뒤에만 센다)."""
             r_, seen = random.Random(7), set()
             for _ in range(n):
-                g = lambda: round(r_.uniform(-0.7, 0.7) * r_.choice((0.15, 1.0)), 3); mk = lambda q: {**X(g(), q), "E": g(), "혼성E": g(), "반지름E": g(), "폭": r_.choice((0.01, 0.12)), "다섯_더하기_하나": r_.choice((None, g()))}
-                t_ = {"앞": mk(r_.choice((0, -1))), "뒤": mk(0)}; b_ = r_.choice((0.0, 0.0, 0.2, -0.2)); o_ = order(t_["앞"], t_["뒤"], b_); c_ = checks({"앞": "앞", "뒤": "뒤", **o_}, t_, b_)
+                g = lambda: round(r_.uniform(-0.7, 0.7) * r_.choice((0.15, 1.0)), 3); mk = lambda q: {**X(g(), q), "E": g(), "혼성E": g(), "반지름E": g(), "폭": r_.choice((0.01, 0.12)), "다섯_더하기_하나": r_.choice((None, g())), "다섯_떨어짐": False}
+                t_ = {"앞": mk(r_.choice((0, -1))), "뒤": mk(0)}; x_ = t_[r_.choice("앞뒤")]; x_.update({"다섯_더하기_하나": None, "다섯_떨어짐": True} if r_.random() < 0.2 else {}); b_ = r_.choice((0.0, 0.0, 0.2, -0.2)); o_ = order(t_["앞"], t_["뒤"], b_); c_ = checks({"앞": "앞", "뒤": "뒤", **o_}, t_, b_)
                 no = [k for k, x, y in c_ if y is False]; five = "다섯 + 하나" in no; core = [k for k in no if k != "다섯 + 하나"]
                 if (o_["말"] == "갈리지 않는다") != bool(no) or (len(o_["까닭"]) != len(core) if core else len(o_["까닭"]) != five) or not near(c_[0][1], o_["차"]["G"]):
                     return False
                 seen |= {*no, o_["말"]}
             return len(seen) == 7 + 5                                        # 일곱 확인이 다 한 번은 막았고 말 다섯 (앞 · 뒤 · 다섯 + 하나가 남은 것 둘 · 갈리지 않는다) 이 다 나왔나
         chk(agree(), "순서: 확인마다의 차 (checks) 가 말 (order) 과 늘 맞는다 — 만든 짝 4,000 개")
+        no5 = {**X(-0.2), "다섯_떨어짐": True, "토막": "pvdf"}; c5 = checks({"앞": "a", "뒤": "b", **order(no5, X(0.0, five=0.1), 0.0)}, {"a": no5, "b": X(0.0, five=0.1)}, 0.0)[-1]
+        chk(say(no5, X(0.0, five=0.1)) == say(X(0.0, five=0.1), no5) == "갈리지 않는다" and why(no5, X(0.0)) == "다섯 + 둘째 껍질 하나의 꼴이 이완하면 남지 않는다 (pvdf)" and c5 == ("다섯 + 하나", None, False) and "0.05" in why({**no5, "G": -0.01, "E": -0.01, "반지름E": -0.01, "혼성E": -0.01}, X(0.0)), "순서 ⑥: 다섯 + 하나의 꼴이 이완에서 안 남으면 넘지 못한 것이다 · 앞의 다섯에서 막힌 짝에는 적지 않는다")
+        t6 = table({**base_, "pvdf_w4_out1": {**dict.fromkeys(K), "폭": None}}); chk(t6["PVDF"]["다섯_떨어짐"] is True and t4["PVDF"]["다섯_떨어짐"] is False and t["PVDF"]["다섯_떨어짐"] is False, "표: 다섯 + 하나를 돌렸는데 꼴이 안 남은 것과 아직 안 돌린 것을 가른다")
         chk("다섯" in why(X(-0.2, five=0.1), X(0.0, five=0.0)) and say(X(-0.2, five=0.1), X(0.0, five=0.0)) == "갈리지 않는다", "순서 ⑥: 다섯 + 하나의 셈에서 부호가 다르면 갈리지 않는다")
         chk(say(X(-0.6, -1), X(0.0), None) == "아직" and say(X(-0.2), X(0.0), None).startswith("앞이 낫다") and all(say({**X(-0.2), k: None}, X(0.0)) == "아직" for k in K), "⛔음성: 값이나 황산의 점검이 없으면 '아직' — 황산은 –COO⁻ 가 낀 짝에만 필요하다")
         # ⑤ 황산의 치우침
@@ -468,6 +498,47 @@ def selftest():
             chk(sl == seal and V["paa3rr_m"]["답"]["G"] == -4.9 and V["pvdf"]["답"]["G"] is not None and "3 단계 나머지" in s_ and set(vv) >= {"paa3rr_m", "zn_paa3rr_m", "pvdf", "coo"} and vv["zn_paa3rr_m"]["반지름E"] is not None and vv["paa3rr_m"]["폭"] == 0.02 and "zn_paa3mm_m" not in vv, "판독: 받은 값과 덧잡을 한 줄로 모은다 · 안 끝난 종은 빠진다")
             chk(refuses(lambda: values({"종": []}, {"종": recs}, {"종": recs}), word="두 세트"), "⛔음성: 같은 종이 두 세트에 있으면 거부")
             low = {"종": [{"종": "w6", "남은_잡": [], "답": {"E": 0.0, "G": 0.0}, "고른_것": {}, "덧잡": {}}]}; chk(refuses(lambda: values(low), word="0 단계"), "⛔음성: 4 단계의 [Zn(H₂O)₆]²⁺ 가 0 단계의 것보다 높으면 멈춘다")
+            # ⑧ 여섯째 확인의 세트 — 종은 앞 판독이 남긴 짝에서 정해진다
+            H2, W6, F5 = -76.0, B.known()["w6"]["G"], ["paa3mm_m_w4_out1", "paa3rr_h_w4_out1", "pvdf_w4_out1"]
+            one = lambda n_, e_, hy=None: {"종": n_, "남은_잡": [], "답": {"E": e_, "G": e_, "폭": 0.01, "이름표": "A1", "잡": "fq"}, "고른_것": {}, "덧잡": {"hy": {"E": e_ if hy is None else hy}, "rz": {"E": e_}}}
+            none = lambda n_: {"종": n_, "남은_잡": [], "답": None, "고른_것": {}, "덧잡": {}, "버린_것": {"A1": "나갔다"}}; swap = lambda d_, at_=W6: at_ - 500.0 - H2 + d_ / ev      # 토막이 −500 Eh 일 때 물 하나를 바꾸는 데 d_ eV 가 드는 것
+            s4 = {"종": [one("w6", W6), one("h2o", H2), one("w5_out1", W6)]}; s3 = {"종": [one("so4_w6x", -9.0), one("so4_w5_out1", -9.0 + B.EXP / ev), one("cell", -500.0), none("cell_w5")]}
+            mk3 = lambda hy={}, **d_: (lambda r_: {"세트": "zn_step3b_2026_12_30", "봉인": "b" * 64, "종": r_, **judge(values(s4, s3, {"종": r_}))})([one(n_, -500.0) for n_ in d_] + [one(cplx(n_), swap(e_), swap(hy[n_]) if n_ in hy else None) for n_, e_ in d_.items()])
+            D3 = dict(paa3rr_m=-0.6, paa3mm_m=-0.7, paa3rr_h=-0.1, paa3mm_h=0.0, pvdf=0.3); b3 = json.loads(json.dumps(mk3(**D3))); r3 = os.path.join(W, "zn_step3c_2026_12_31")
+            chk(left(b3) == of(r3, b3) == F5, f"여섯째 확인: 남은 짝에 든 바인더마다 답을 낸 배열 하나 · 떨어진 바인더 (셀룰로스) 는 없다 {left(b3)}")
+            two = mk3(hy={"pvdf": -0.9}, **{**D3, "paa3rr_h": 0.31, "paa3mm_h": 0.4}); nil = mk3(**{**D3, "paa3rr_m": -0.1, "paa3mm_m": 0.0, "paa3rr_h": 0.32, "paa3mm_h": 0.4})
+            chk(left(two) == ["paa3mm_m_w4_out1", "paa3rr_h_w4_out1"] and left(nil) == [] and refuses(lambda: of(r3, nil), word="필요 없다") and refuses(lambda: of(r3), word="세트가 없다"), "여섯째 확인: 앞의 다섯에서 다 막힌 바인더는 뺀다 · 남은 짝이 없거나 세트가 없으면 거부")
+            chk(refuses(lambda: of(r3, {**b3, "바인더": {**b3["바인더"], "PVDF": {"토막": "paa3rr_m"}}}), word="둘이 있다") and refuses(lambda: of(r3, {**b3, "바인더": {**b3["바인더"], "PAA –COO⁻": {"토막": "so4"}}}), word="종이 아니거나"), "⛔음성: 한 바인더에서 둘이 나오거나 모르는 토막이면 거부")
+            S5 = os.path.join(W, "s5"); keep = (S.n_atoms, S.MAIN)
+            for n in F5:
+                sp = parse(n); got = [next(q for q in (B.place(sp, S.seed_of(n, c_, 10 * i + j)) for j in range(9)) if B.shape(q) == sp["main"]) for c_ in "AB" for i in (1, 2)]
+                S.n_atoms, S.MAIN = B.n_atoms, {**S.MAIN, sp["kind"]: sp["main"]}; S.write(S5, sp, [], [{"tag": f"{c_}{i}", "batch": c_, "rank": i, "k": i, "state": sp["main"], "atoms": got[k], "same_as": None} for k, (c_, i) in enumerate((c_, i) for c_ in "AB" for i in (1, 2))], B.RULE[sp["kind"]], B.RULE["pass"], {})
+            S.n_atoms, S.MAIN = keep; fb, f4, f3, fc, fj, w3 = (os.path.join(W, x) for x in ("b3.json", "s4.json", "s3.json", "ch.json", "out.json", "w3")); P.dump(fb, b3); P.dump(f4, s4); P.dump(f3, s3); P.dump(fc, {"말": FIXED}); open(log, "w").close()
+
+            def go(*x):
+                """명령줄 그대로 → (끝난 코드, 화면)."""
+                av_, b_ = sys.argv, io.StringIO(); sys.argv = ["zn_rank.py", *x]
+                try:
+                    with contextlib.redirect_stdout(b_), contextlib.redirect_stderr(b_):
+                        rc_ = main()
+                except SystemExit as e_:
+                    rc_ = e_.code
+                finally:
+                    sys.argv = av_
+                return rc_, b_.getvalue()
+            g1 = go("build", r3, "--search", S5, "--after", fb); doc = P.load(os.path.join(r3, "FUNNEL.json"))["species"] if g1[0] == 0 else []
+            chk(g1[0] == 0 and [(s_["name"], s_["mode"], s_["extra"], s_["K"], s_["q"]) for s_ in doc] == [(n, "both", [], 480, q_) for n, q_ in zip(F5, (1, 2, 2))] and of(r3) == F5, "여섯째 확인의 세트: 훑은 종만 · 받는 종과 확인 단일점이 없다 · 다시 읽어도 같은 종")
+            g2, g3 = go("check", r3, "--approved"), go("run", r3, "--work", w3, "--orca", orca); c = {x.split()[0].rsplit("_", 1)[1] for x in open(log).read().split("\n")[:-1]}
+            Q = ("read", r3, "--work", w3, "--step3a", f3, "--step4", f4, "--chain", fc); g4 = go(*Q, "--after", fb, "--json", fj); J = P.load(fj) if g4[0] == 0 else {"순서": [], "종": []}
+            chk(g2[0] == g3[0] == 0 and {"sp", "opt", "fq"} <= c and not c & {"hy", "rz"} and "여섯째 확인" in go("status", r3, "--work", w3)[1], f"끝까지: 이완 · 진동까지만 돌고 확인 단일점은 없다 {sorted(c)}")
+            chk(g4[0] == 0 and [r_["종"] for r_ in J["종"]] == F5 and (J["앞_세트"], J["앞_봉인"]) == ("zn_step3b_2026_12_30", "b" * 64) and J["바인더"]["PVDF"]["다섯_더하기_하나"] is not None and not any(p["말"].endswith(LEFT) for p in J["순서"]) and [p["차"] for p in J["순서"]] == [p["차"] for p in b3["순서"]], "여섯째 확인의 판독: 앞 판독의 값은 그대로 두고 남은 말이 다 정해진다")
+            f5 = lambda **d_: {p["앞"] + p["뒤"]: p for p in judge(values(s4, s3, {"종": b3["종"]}, {"종": [one(n_ + FIVE, swap(e_)) if e_ is not None else none(n_ + FIVE) for n_, e_ in d_.items()]}))["순서"]}
+            a5, z5 = f5(paa3mm_m=-0.2, paa3rr_h=0.1, pvdf=0.4), f5(paa3mm_m=-0.2, paa3rr_h=0.5, pvdf=0.4); l5 = f5(paa3mm_m=-0.2, paa3rr_h=0.1, pvdf=None)
+            chk(a5["PAA –COO⁻PVDF"]["말"] == a5["PAA –COOHPVDF"]["말"] == "앞이 낫다" and z5["PAA –COOHPVDF"]["말"] == "갈리지 않는다" and "+0.10 eV" in z5["PAA –COOHPVDF"]["까닭"][0] and l5["PAA –COO⁻PVDF"]["말"] == "갈리지 않는다" and l5["PAA –COO⁻PAA –COOH"]["말"] == "앞이 낫다", "여섯째 확인: 같은 쪽이면 말이 굳고 · 부호가 바뀌거나 그 꼴이 안 남으면 갈리지 않는다 · 다른 짝은 그대로")
+            P.dump(os.path.join(W, "b4.json"), {**b3, "순서": J["순서"]}); P.dump(os.path.join(W, "s4b.json"), {"종": [one("w6", W6 - 0.001), *s4["종"][1:]]}); q4 = [x if x != f4 else os.path.join(W, "s4b.json") for x in Q]
+            P.dump(os.path.join(W, "s3b.json"), {"종": [s3["종"][0], one("so4_w5_out1", -9.0 + (B.EXP - 0.55) / ev), *s3["종"][2:]]}); q3 = [x if x != f3 else os.path.join(W, "s3b.json") for x in Q]
+            no = [go(*Q), go("build", r3 + "x", "--search", S5), go("read", root, "--work", w, "--step3a", f3, "--step4", f4, "--chain", fc, "--after", fb), go(*Q, "--after", os.path.join(W, "b4.json")), go(*q4, "--after", fb), go(*q3, "--after", fb)]
+            chk([x[0] for x in no] == [2] * 6 and all("--after" in x[1] for x in no[:3]) and "앞 판독이 남긴 종" in no[3][1] and all("값이 다르다" in x[1] for x in no[4:]), f"⛔음성: 앞 판독을 안 주거나 · 다른 세트에 주거나 · 이미 합친 판독이거나 · 4 단계나 앞부분 (황산 이온) 의 판독이 다르면 읽지 않는다 {[x[0] for x in no]}")
         finally:
             SETS["zn_step3b"] = todo; B.rd_piece = rd; P.Z.LEDGER = led0; shutil.rmtree(W, ignore_errors=True)
             for k, x in env0.items():
@@ -486,6 +557,15 @@ def fixed(f):
         raise P.Refuse(f"사슬 길이의 판정이 '{FIXED}' 가 아니다 ({said or '말이 없다'}) — 그 전에는 교환 에너지를 읽지 않는다")
 
 
+def same(before, root, step4, step3a):
+    """앞 판독이 이 세트의 것이고, 지금 준 두 판독 (4 단계 · 3 단계 앞부분) 으로 낸 것인가 — 아니면 거부. 다른 값에서 정해진 짝에 여섯째 확인을 붙이지 않으려는 것이다."""
+    if left(before) != of(root):
+        raise P.Refuse(f"앞 판독이 남긴 종 ({' · '.join(left(before)) or '없음'}) 과 세트의 종 ({' · '.join(of(root))}) 이 다르다")
+    now = judge(values(step4, step3a, {"종": before["종"]})); old = before["바인더"]
+    if [p["말"] for p in now["순서"]] != [p["말"] for p in before["순서"]] or any((x["토막"], [k in x for k in ("떨어짐", "아직")]) != (old[ko]["토막"], [k in old[ko] for k in ("떨어짐", "아직")]) or x["토막"] and any(abs(x[k] - old[ko][k]) > 1e-6 for k in K) for ko, x in now["바인더"].items()):
+        raise P.Refuse("앞 판독을 지금 준 4 단계 · 3 단계 앞부분의 판독으로 다시 내면 값이 다르다 — 같은 파일을 준다")
+
+
 def main():
     if "--selftest" in sys.argv:
         return selftest()
@@ -496,7 +576,7 @@ def main():
             print(f"⛔ {x}"); return 2
         return P.main()
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["list", "search", "build", "check", "run", "status", "read"]); ap.add_argument("set", nargs="?"); ap.add_argument("--xtb"); ap.add_argument("--out"); ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--species", nargs="+", default=[]); ap.add_argument("--search", nargs="+", default=[]); ap.add_argument("--kept"); ap.add_argument("--step2", nargs="+", default=[]); ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--step3a"); ap.add_argument("--step4"); ap.add_argument("--chain"); ap.add_argument("--early", action="store_true"); ap.add_argument("--json")
+    ap.add_argument("--species", nargs="+", default=[]); ap.add_argument("--search", nargs="+", default=[]); ap.add_argument("--kept"); ap.add_argument("--step2", nargs="+", default=[]); ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--step3a"); ap.add_argument("--step4"); ap.add_argument("--chain"); ap.add_argument("--early", action="store_true"); ap.add_argument("--after"); ap.add_argument("--json")
     a = ap.parse_args(); todo = a.species or [n for v in SETS.values() for n in v]
     if a.cmd == "list":
         for n in list(GIVEN) * (not a.species) + todo:
@@ -508,21 +588,23 @@ def main():
         return B.search(a.xtb, os.path.abspath(a.out), todo, a.jobs)
     if not a.set:
         ap.error("세트 폴더가 있어야 한다")
-    root = os.path.abspath(a.set)
+    root = os.path.abspath(a.set); sixth = os.path.basename(root).startswith("zn_step3c_"); before = P.load(a.after) if a.after else None
+    if sixth != bool(a.after):
+        ap.error("--after 는 여섯째 확인의 세트 (zn_step3c_…) 에만, 그 세트에는 늘 있어야 한다")
     try:
         if a.cmd == "build":
-            if not a.kept or not a.step2 or not a.search:
-                ap.error("build 는 --search · --kept · --step2 가 있어야 한다")
-            adopt(of(root), received(os.path.abspath(a.kept), [P.load(f) for f in a.step2], a.early)); sp, h = P.build(root, a.search)
+            if not a.search or not sixth and not (a.kept and a.step2):
+                ap.error("build 는 --search · --kept · --step2 가 있어야 한다 (여섯째 확인의 세트는 --search · --after)")
+            adopt(*((of(root, before),) if sixth else (of(root), received(os.path.abspath(a.kept), [P.load(f) for f in a.step2], a.early)))); sp, h = P.build(root, a.search)
             print(f"세트를 지었다 · 종 {len(sp)} · 시작 구조 {sum(not t['same_as'] for s in sp for t in s['tags'])} · 봉인 {h}"); return 0
         if not a.work or not a.step3a or not a.step4 or not a.chain:
             ap.error("read 는 --work · --step3a · --step4 · --chain 이 있어야 한다")
-        fixed(a.chain)
+        fixed(a.chain); before and same(before, root, P.load(a.step4), P.load(a.step3a))
         adopt(of(root)); recs, h = P.F.read(root, [os.path.abspath(w) for w in a.work])
         print("\n".join(x for r in recs for x in (P.lines(r) if not r["남은_잡"] else [f"── {r['종']} · 아직 (다음 {r['남은_잡'][0]})"])))
-        r = judge(values(P.load(a.step4), P.load(a.step3a), {"종": recs})); print("\n".join(show(r)))
+        r = judge(values(P.load(a.step4), P.load(a.step3a), *[{"종": x["종"]} for x in (before,) if x], {"종": recs})); print("\n".join(show(r)))
         if a.json:
-            P.dump(a.json, {"세트": os.path.basename(root), "봉인": h, "종": recs, **r})
+            P.dump(a.json, {"세트": os.path.basename(root), "봉인": h, **({"앞_세트": before["세트"], "앞_봉인": before["봉인"]} if before else {}), "종": recs, **r})
         return 0
     except P.Refuse as x:
         print(f"⛔ {x}"); return 2

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """order_page.py <3 단계 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> --day N --where <단계 표의 글 JSON> — 물 하나를 바인더로 바꾸는 에너지를 바인더끼리 견준 N 일차 페이지를 짓는다 (그림은 표식만 두고 zn_draw.py fill 이 채운다).
-order_page.py keep <db/structures/zn_step3_relaxed_날짜> <판독 JSON>=<세트>=<푼 폴더[,폴더…]> … — 세트 둘 (3 단계의 앞부분 · 나머지) 에서 종마다 답이 된 구조를 한 폴더에 남긴다 (그림이 이것을 읽는다).
+order_page.py keep <db/structures/zn_step3_relaxed_날짜> <판독 JSON>=<세트>=<푼 폴더[,폴더…]> … — 세트 둘 (3 단계의 앞부분 · 나머지 · 있으면 여섯째 확인까지 셋) 에서 종마다 답이 된 구조를 한 폴더에 남긴다 (그림이 이것을 읽는다).
 order_page.py --selftest
 글은 판정 (zn_rank.py 의 order) 의 갈래마다 다 갖고 있고, 숫자는 전부 판독 JSON 에서 온다. 값이 덜 모인 바인더가 있으면 짓지 않는다.
 ⛔ 문장은 3 단계의 등록 (db/properties/zn_step3b_binder_order_prereg_2026_12_28.json 7 절) 이 허락한 것만 쓴다: 두 바인더의 차로만 말하고, 바인더 하나의 교환 에너지는 본문에 적지 않는다 (자료의 표에만 '차를 낸 재료' 로 싣는다)."""
@@ -72,6 +72,9 @@ def selftest():
             ("에너지와 자유 에너지", dict(coo=dict(e=0.40, g=-0.45, rz=0.40)), [BLOCK, "에너지와 자유 에너지가 서로 다른 쪽을 가리킨다"], []),
             ("황산 이온이 막음", dict(bias=0.75), [BLOCK, "황산 이온으로 잰 치우침 0.75 eV 만큼", "0.75 eV 더 유리하게"], []),
             ("다섯 + 하나가 막음", dict(five={**ALL, "PAA –COO⁻": 0.5}), [BLOCK, "첫 껍질의 물을 하나 줄여 세면 차이가 +0.10 eV 가 된다"], []),
+            ("마지막 확인의 모양이 PVDF 에서 안 남음", dict(five={**ALL, "PVDF": None}), [BLOCK, "첫 껍질의 물을 하나 줄인 모양이 PVDF 의 F 에서는 이완하는 동안 남지 않아, 마지막 확인을 넘지 못했다.", "남지 않음 막힘"], ["계산 중", "아직 결론으로", "PAA 는 –COO⁻ 든"]),
+            ("마지막 확인의 모양이 셀룰로스에서 안 남음", dict(five={**ALL, "셀룰로스": None}), ["PAA 는 –COO⁻ 든 –COOH 든 PVDF 보다 유리하다", "PVDF 의 F 와 셀룰로스의 산소", "셀룰로스의 산소에서는 이완하는 동안 남지 않아"], ["계산 중", "아직 결론으로"]),
+            ("마지막 확인의 모양이 둘 다 안 남음", dict(five={**ALL, "PVDF": None, "셀룰로스": None}), ["모양이 PVDF 의 F 와 셀룰로스의 산소에서는 이완하는 동안 남지 않아"], ["계산 중"]),
             ("PVDF 가 떨어짐", dict(five=ALL, gone=("pvdf",)), ["PVDF 토막의 F 는 이완하면 Zn²⁺ 의 첫 껍질에서 떨어진다", "셀룰로스와 견주었다", "0.57 eV 유리하다"], ["PVDF 보다 유리하다", "PVDF 의 F 는 이 계산으로"]),
             ("PVDF 가 유리", dict(five={**ALL, "PVDF": -0.9}, pvdf=dict(e=-1.0)), ["PVDF 의 F 로 바꾸는 것이 PAA 의 –COOH 로 바꾸는 것보다 1.05 eV 유리하다"], ["PAA 는 –COO⁻ 든"]),
             ("배열 하나가 떨어짐", dict(five=ALL, gone=("paa3rr_h",)), ["–COOH 는 배열 하나가 이완하면 Zn²⁺ 에서 떨어져 남은 배열만 썼다"], []),
@@ -140,6 +143,9 @@ def pair(x, y):
     return (PAIR[x, y], 1) if (x, y) in PAIR else (PAIR[y, x], -1)
 
 
+at_all = lambda ks: " ".join(with_(k, "와" if i < len(ks) - 1 else "에서는") for i, k in enumerate(ks))      # 바인더 하나나 둘 → '… 에서는'
+
+
 def why(s, sg):
     """zn_rank.order 가 적은 까닭 하나 → 처음 보는 사람이 읽을 문장. sg = 우리 표의 부호."""
     v = lambda m, i: num(sg * float(m[i]))
@@ -149,7 +155,8 @@ def why(s, sg):
                    (r"Zn 반지름을 1\.39 Å 로 바꾸면 차가 ([+-][\d.]+) eV 가 된다", lambda m: f"물 모형에 넣는 Zn 의 반지름을 {nb('1.39 Å')} 으로 바꾸면 차이가 {v(m, 1)} eV 가 된다."),
                    (r"–COO⁻ 를 \+0\.38 eV 옮기면 차가 ([+-][\d.]+) eV 가 된다", lambda m: f"–COO⁻ 가 실험보다 세게 붙는 것으로 나오는 몫 0.38 eV 를 덜어 내면 차이가 {v(m, 1)} eV 가 된다."),
                    (r"–COO⁻ 를 ([+-][\d.]+) eV 옮기면 차가 ([+-][\d.]+) eV 가 된다", lambda m: f"황산 이온으로 잰 치우침 {mag(float(m[1]))} eV 만큼 –COO⁻ 의 값을 옮기면 차이가 {v(m, 2)} eV 가 된다."),
-                   (r"다섯 \+ 둘째 껍질 하나로 세면 차가 ([+-][\d.]+) eV 가 된다", lambda m: f"첫 껍질의 물을 하나 줄여 세면 차이가 {v(m, 1)} eV 가 된다.")):
+                   (r"다섯 \+ 둘째 껍질 하나로 세면 차가 ([+-][\d.]+) eV 가 된다", lambda m: f"첫 껍질의 물을 하나 줄여 세면 차이가 {v(m, 1)} eV 가 된다."),
+                   (r"다섯 \+ 둘째 껍질 하나의 꼴이 이완하면 남지 않는다 \(([\w · ]+)\)", lambda m: f"첫 껍질의 물을 하나 줄인 모양이 {at_all([next(k for k, ns in R.BINDERS if n in ns) for n in m[1].split(' · ')])} 이완하는 동안 남지 않아, 마지막 확인을 넘지 못했다.")):
         m = re.fullmatch(pat, s)
         if m:
             return f(m)
@@ -199,6 +206,7 @@ ARR = "PAA 토막은 곁가지가 놓인 배열이 두 가지다. 둘 다 계산
 
 LAB = {"자유 에너지": "자유 에너지 (오늘의 답)", "에너지": "에너지만", "다른 방법": "더 비싼 방법 (ωB97X-D4)", "Zn 반지름": f"Zn 의 반지름을 {nb('1.39 Å')} 으로", "–COO⁻ 보정": "–COO⁻ 를 0.38 eV 덜어 냄", "황산 이온 보정": "황산 이온에서 잰 만큼 옮김", "다섯 + 하나": "첫 껍질의 물을 하나 줄여 셈"}
 col = {k: {n: (x, y) for n, x, y in R.checks(pair(k, REF)[0], T, BIAS)} for k in others}
+BLOCKED = '<span class="nb">막힘</span>'
 rows = []
 for n in LAB:
     if n == "황산 이온 보정" and all(col[k][n][0] is None for k in others):
@@ -206,7 +214,7 @@ for n in LAB:
     cell = []
     for k in others:
         x, y = col[k][n]; sg = pair(k, REF)[1]
-        cell.append(f'<td data-k="{NAME[k]}" class="num">' + ("계산 중" if x is None and n == "다섯 + 하나" and said[k][2] == "남음" else "—" if x is None else num(sg * x) + ("" if y else ' <span class="nb">막힘</span>')) + "</td>")
+        cell.append(f'<td data-k="{NAME[k]}" class="num">' + ("계산 중" if x is None and n == "다섯 + 하나" and said[k][2] == "남음" else "남지 않음 " + BLOCKED if x is None and y is False else "—" if x is None else num(sg * x) + ("" if y else " " + BLOCKED)) + "</td>")
     rows.append(f'<tr><th scope="row">{LAB[n]}</th>' + "".join(cell) + "</tr>")
 CHECKS = "\n".join(rows)
 HEAD = "".join(f'<th scope="col">{NAME[k]}</th>' for k in others)

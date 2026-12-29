@@ -1079,6 +1079,7 @@ def selftest():
             return [[at_(d_), at_(l_[0]), at_(l_[1]), at_(b0), at_(float(b0) + float(b1))] for d_, l_, (b0, b1) in zip(dots_, line_, band_)]
         put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}); a1, u1 = fig_against(where=tmp), fig_binders(where=tmp, kept=tmp); u2 = fig_binders(where=tmp, kept=tmp); near_ = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
         ok(near_(rows_(a1), [[-0.80, -0.80, -0.42, -0.10, 0.10], [-0.30, -0.40, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.20, -0.05, 0.05]]) and [w in a1 for w in ("PAA, –COO⁻", "PAA, –COOH", "Cellulose", "minus PVDF", "−0.80")] == [True] * 5 and not han(a1) and a1 == fig_against(where=tmp), "견준 그림: 점 · 확인마다 움직인 폭 · 말하지 않는 띠가 제 값의 자리에 있다 · 늘 같은 그림 · 한글 없음")
+        put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": None, "셀룰로스": 0.2}); ok(near_(rows_(fig_against(where=tmp)), [[-0.80, -0.80, -0.42, -0.10, 0.10], [-0.30, -0.30, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.23, -0.05, 0.05]]), "견준 그림: 여섯째 확인의 모양이 안 남았으면 그 확인은 가는 줄에 넣지 않는다")
         put3(cell={"e": 0.60}); ok(near_([rows_(fig_against(where=tmp))[2]], [[0.25, 0.25, 0.25, -0.05, 0.05]]), "견준 그림: 판독에 PVDF 가 앞에 적힌 짝은 부호를 뒤집는다 (셀룰로스가 불리하면 양수)")
         put3(acid={"w": 0.13}); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "견준 그림: 훑기 폭이 넓은 짝은 그 폭이 띠다")
         put3(day="2025_12_31"); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "3 단계: 판독이 둘이면 가장 새것을 쓴다")
