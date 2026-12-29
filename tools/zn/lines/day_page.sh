@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# day_page.sh — 올라온 Zn 결과에서 그날의 페이지까지 한 번에: 판독 → 답이 된 구조 → 페이지 → 그림 → 자료 묶음 → 점검 → 화면. 글과 규칙은 여기 없다 (단계마다의 도구가 갖고 있다).
+#
+#   day_page.sh step4 <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step4_날짜>=<푼 폴더>
+#   day_page.sh chain <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step2a_날짜>=<푼 폴더[,폴더…]> <zn_step2d_…>=… <zn_step2e_…>=… [<zn_step2f_…>=…]
+#   day_page.sh --selftest
+#
+#   푼 폴더 = land_zn.sh 나 zn_collect.py --unpack 이 만든 것. zn_step2f_… (I₃⁻ 를 다시 찾은 세트 · 개정 7) 는 zn_again.py 로 읽고 --again 으로 넘긴다.
+#   FROM=page   판독과 구조는 있는 것을 쓰고 페이지부터 다시 짓는다 (페이지와 묶음 기록은 먼저 지운다)
+#   OUT=<폴더>  묶음마다의 판독 · 화면을 둘 곳 (기본 /tmp/zn_day_page_<날짜>) · SHOTS=0 이면 화면을 안 찍는다
+#   저장소에 들어가는 것: 판독 JSON 하나 · 구조 폴더 · 페이지 · 묶음 기록. 이미 있으면 덮어쓰지 않고 멈춘다.
+#
+# ⛔ 못 하는 것: 값이 맞는지 보지 않는다 · 덜 모인 묶음을 거르는 것은 단계마다의 도구다 · 웹앱의 표 (COLLAB_REPORTS · nav) · 사다리 · NOW · 허브는 손으로 고친다 · 화면은 사람이 본다.
+set -e -o pipefail
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=${ROOT:-$(cd "$HERE/../../.." && pwd)}
+
+selftest() {
+  local T n=0 bad=0 o rc; T=$(mktemp -d); mkdir -p "$T"/tools/{zn/lines,design} "$T"/db/{properties,structures} "$T/docs/collab" "$T/w1" "$T/w2" "$T/w3" "$T/w4"
+  ck() { if [ "$1" = 1 ]; then n=$((n + 1)); echo "  ⭕ $2"; else bad=$((bad + 1)); echo "  ⛔ $2"; fi; }
+  for x in zn_strip zn_funnel zn_again zn_chain zn_draw zn_pack lines/strip_page lines/chain_page; do      # 부른 말을 적고, 만들 것을 만드는 척만 한다
+    printf '%s\n' "import os, sys" "a = sys.argv[1:]; open(r'$T/calls', 'a').write(' '.join([os.path.basename(__file__)] + a) + chr(10))" \
+      "if os.environ.get('STUB_FAIL') == os.path.basename(__file__) + ' ' + a[0]: print('가짜 거부'); sys.exit(2)" \
+      "for k in ('--json',):" "    if k in a: open(a[a.index(k) + 1], 'w').write('{}')" \
+      "if a[0] == 'keep': os.makedirs(a[a.index('--to') + 1] if '--to' in a else a[-1])" "if '--day' in a: open(a[1], 'w').write('page')" "print('가짜', a[0])" > "$T/tools/zn/$x.py"; done
+  echo "console.log('걸린 것 없음')" > "$T/tools/design/ai_tell_check.js"; echo '{}' > "$T/w.json"
+  go() { set +e; o=$(cd / && ROOT=$T OUT=$T/out SHOTS=0 STUB_FAIL=$F FROM=$P bash "$HERE/$(basename "${BASH_SOURCE[0]}")" "$@" 2>&1); rc=$?; set -e; }
+  calls() { sed "s|$T|T|g" "$T/calls" 2>/dev/null; }
+  F= P=; go step4 2099-01-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"
+  want="zn_strip.py read db/inputs/zn_step4_2026_12_28 --work T/w1 --json db/properties/zn_step4_reading_2099_01_02.json
+strip_page.py keep db/properties/zn_step4_reading_2099_01_02.json db/inputs/zn_step4_2026_12_28 T/w1 db/structures/zn_step4_relaxed_2099_01_02
+strip_page.py db/properties/zn_step4_reading_2099_01_02.json docs/collab/zn_day04_2099_01_02.html 2099-01-02 --day 4 --where T/w.json
+zn_draw.py fill docs/collab/zn_day04_2099_01_02.html
+zn_pack.py step4 db/properties/zn_step4_reading_2099_01_02.json db/structures/zn_step4_relaxed_2099_01_02 --date 2099-01-02 --json db/properties/zn_step4_pack_2099_01_02.json
+zn_pack.py page db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day04_2099_01_02.html
+zn_draw.py check docs/collab/zn_day04_2099_01_02.html
+zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day04_2099_01_02.html"
+  ck "$([ $rc = 0 ] && [ "$(calls)" = "$want" ] && echo 1)" "4 단계: 여덟 걸음을 차례대로 · 말도 그대로"
+  : > "$T/calls"; go step4 2099-01-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"이미 있다"* ]] && echo 1)" "⛔음성: 같은 날짜의 것이 있으면 아무것도 부르지 않고 멈춘다"
+  rm "$T/docs/collab/zn_day04_2099_01_02.html" "$T/db/properties/zn_step4_pack_2099_01_02.json"; P=page; go step4 2099-01-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; P=
+  ck "$([ $rc = 0 ] && ! calls | grep -q "zn_strip.py read\|strip_page.py keep" && [ "$(calls | wc -l)" = 6 ] && echo 1)" "FROM=page: 판독과 구조는 다시 만들지 않는다"
+  : > "$T/calls"; go chain 2099-01-03 5 "$T/w.json" zn_step2a_2026_12_24="$T/w1,$T/w2" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"
+  ck "$([ $rc = 0 ] && [ "$(calls | sed -n 1p)" = "zn_funnel.py read db/inputs/zn_step2a_2026_12_24 --work T/w1 T/w2 --json T/out/zn_step2a_2026_12_24.json" ] && [ "$(calls | sed -n 4p)" = "zn_again.py read db/inputs/zn_step2f_2026_12_29 --work T/w4 --json T/out/zn_step2f_2026_12_29.json" ] && echo 1)" "사슬: 묶음마다 읽는다 · 폴더가 둘이면 둘 다 · 다시 찾은 세트는 zn_again.py 로"
+  A="T/out/zn_step2a_2026_12_24.json T/out/zn_step2d_2026_12_28.json T/out/zn_step2e_2026_12_28.json T/out/zn_step2f_2026_12_29.json"
+  ck "$([ "$(calls | sed -n 5p)" = "zn_chain.py read $A --json db/properties/zn_step2_chain_reading_2099_01_03.json" ] && [ "$(calls | sed -n 6p)" = "zn_chain.py keep $A --work T/w1 T/w2 T/w3 T/w2 T/w4 --to db/structures/zn_step2_relaxed_2099_01_03" ] && echo 1)" "사슬: 판정과 구조는 네 판독을 다 받아서"
+  ck "$([ "$(calls | sed -n 7p)" = "chain_page.py db/properties/zn_step2_chain_reading_2099_01_03.json docs/collab/zn_day05_2099_01_03.html 2099-01-03 --day 5 --kept db/structures/zn_step2_relaxed_2099_01_03 --where T/w.json --again T/out/zn_step2f_2026_12_29.json" ] && [ "$(calls | grep -c -- "--again T/out/zn_step2f_2026_12_29.json")" = 2 ] && echo 1)" "사슬: 페이지와 자료 묶음이 점수의 확인을 받는다"
+  : > "$T/calls"; go chain 2099-01-04 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2"; ck "$([ $rc = 0 ] && ! calls | grep -q -- "--again" && echo 1)" "사슬: 다시 찾은 세트가 없으면 --again 을 안 준다 (앞에서 남은 판독도 안 줍는다)"
+  : > "$T/calls"; go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"모자라다"* ]] && echo 1)" "⛔음성: 두 배 세트가 빠지면 아무것도 읽지 않는다"
+  go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/none" zn_step2e_2026_12_28="$T/w2"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"폴더가 없다"* ]] && echo 1)" "⛔음성: 푼 폴더가 없으면 아무것도 읽지 않는다"
+  F="zn_strip.py read"; go step4 2099-01-06 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 판독이 거부하면 거기서 멈추고 까닭을 보인다"
+  : > "$T/calls"; go step9 2099-01-06 7 "$T/w.json" x="$T/w1"; r1=$rc; go step4 2099-1-6 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; r2=$rc; go step4 2099-01-06 7 "$T/none.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $r1 != 0 ] && [ $r2 != 0 ] && [ $rc != 0 ] && [ ! -s "$T/calls" ] && echo 1)" "⛔음성: 모르는 이름 · 날짜 꼴 · 없는 글 파일"
+  rm -rf "$T"; echo "  day_page.sh selftest: ⭕ $n · ⛔ $bad"; [ $bad = 0 ]
+}
+
+[ "$1" = --selftest ] && { selftest; exit; }
+KIND=$1; D=$2; DN=$3; WH=$4
+[[ $KIND =~ ^(step4|chain)$ && $D =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $DN =~ ^[0-9]+$ && -f $WH && $# -ge 5 ]] || { sed -n '4,7p' "${BASH_SOURCE[0]}" | cut -c3-; exit 2; }
+WH=$(realpath "$WH"); shift 4; U=${D//-/_}; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
+case $KIND in
+  step4) J=db/properties/zn_step4_reading_$U.json; K=db/structures/zn_step4_relaxed_$U; Q=db/properties/zn_step4_pack_$U.json; [ $# = 1 ] || { echo "⛔ 4 단계는 세트 하나다"; exit 1; };;
+  chain) J=db/properties/zn_step2_chain_reading_$U.json; K=db/structures/zn_step2_relaxed_$U; Q=db/properties/zn_step2_pack_$U.json; for x in 2a 2d 2e; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_… (2 단계는 묶음이 다 온 뒤에만 읽는다)"; exit 1; }; done;;
+esac
+if [ "$FROM" = page ]; then L="$P $Q"; else L="$J $K $P $Q"; fi
+for x in $L; do [ ! -e "$x" ] || { echo "⛔ 이미 있다: $x"; exit 1; }; done
+F=(); W=(); G=()
+for x in "$@"; do IFS=, read -ra d <<< "${x#*=}"; for y in "${d[@]}"; do [ -d "$y" ] || { echo "⛔ 폴더가 없다: $y"; exit 1; }; done; done
+read_one() { python3 -B "tools/zn/$1" read "${@:2}" > "$O/read.txt" 2>&1 || { echo "⛔ 판독 ($1)"; tail -n 5 "$O/read.txt"; exit 1; }; cat "$O/read.txt" >> "$O/reads.txt"; echo "판독 ✅ ${1%.py} · $(basename "$2" .json)"; }
+if [ "$FROM" != page ]; then : > "$O/reads.txt"; fi
+for x in "$@"; do s=${x%%=*}; IFS=, read -ra d <<< "${x#*=}"; W+=("${d[@]}"); f=$O/$s.json; F+=("$f"); t=zn_funnel.py; case $s in zn_step2f_*) t=zn_again.py; G=(--again "$f");; esac
+  [ "$KIND" = chain ] && [ "$FROM" != page ] && read_one $t "db/inputs/$s" --work "${d[@]}" --json "$f"; done
+if [ "$KIND" = step4 ]; then
+  if [ "$FROM" != page ]; then read_one zn_strip.py "db/inputs/${1%%=*}" --work "${W[@]}" --json "$J"; python3 -B tools/zn/lines/strip_page.py keep "$J" "db/inputs/${1%%=*}" "${W[0]}" "$K" | tail -n 1; fi
+  python3 -B tools/zn/lines/strip_page.py "$J" "$P" "$D" --day "$DN" --where "$WH" | tail -n 1
+  python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step4 "$J" "$K" --date "$D" --json "$Q" | tail -n 1
+else
+  if [ "$FROM" != page ]; then read_one zn_chain.py "${F[@]}" --json "$J"; python3 -B tools/zn/zn_chain.py keep "${F[@]}" --work "${W[@]}" --to "$K" | tail -n 1; fi
+  python3 -B tools/zn/lines/chain_page.py "$J" "$P" "$D" --day "$DN" --kept "$K" --where "$WH" "${G[@]}" | tail -n 1
+  python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step2 "$J" "$K" --date "$D" "${G[@]}" --json "$Q" | tail -n 1
+fi
+python3 -B tools/zn/zn_pack.py page "$Q" "$P" | tail -n 1; python3 -B tools/zn/zn_draw.py check "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py check "$Q" "$P" | tail -n 1
+for m in "" --dark --phone; do node tools/design/ai_tell_check.js "$P" $m > "$O/tell$m.txt" 2>&1 || true; echo "디자인 점검 ${m:-밝은 바탕}: $(tail -n 1 "$O/tell$m.txt")"; done
+if [ "$SHOTS" != 0 ]; then
+  for v in "desk 1280 light" "phone 390 light" "dark 1280 dark"; do read -r a b c <<< "$v"
+    node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:$b,height:900},colorScheme:'$c'});const p=await c.newPage();await p.goto('file://$ROOT/$P');await p.screenshot({path:'$O/$a.png',fullPage:true});await b.close()})()"; done; echo "화면 $O/{desk,phone,dark}.png"; fi
+echo "✅ $P · 남은 일: 화면을 본다 → webapp/data.py 의 COLLAB_REPORTS · webapp/nav.py · 사다리 · kb/NOW.md · 허브 · open_items → 시험 → 올리기"

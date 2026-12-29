@@ -54,6 +54,20 @@ def selftest():
     rc, t, e, _ = page(wd={(2, "h", "토막"): 0.07}); ok(rc == 0 and "+0.06†" in t and "−0.14†" in t and t.count("†") == 3, "맨 토막의 폭은 두 값에 다 걸린다")
     rc, t, e, _ = page(i33=(-0.16, None)); ok(rc == 0 and "붙지 않는다" in t and t.count("I₃⁻ 는 –COO⁻ 토막에 한 길이에서만 붙어 있었다.") == 1 and "사슬 4" in e, "한쪽만 붙은 것 — 한 번만 말한다")
     rc, t, e, _ = page(i33=(-0.16, None), i32=(-0.14, None)); ok(rc == 0 and "–COO⁻ 토막에 두 길이에서 다 붙어 있지 않았다" in t and "한 길이에서만" not in t and "사슬 3" in e, "두 길이에서 다 안 붙은 것")
+
+    def turn(nm):
+        """고른 구조에서 –COOH 의 H 를 제 산소의 반대쪽으로 넘긴다 — 수소 결합이 없는 꼴."""
+        p = os.path.join(KEEP, nm + ".xyz"); L = open(os.path.join(IN, nm + ".xyz"), encoding="utf-8").read().split("\n"); at = [(w[0], [float(x) for x in w[1:4]]) for w in (x.split() for x in L[2:2 + int(L[0])])]
+        dd = lambda u, v: sum((x - y) ** 2 for x, y in zip(u, v)) ** 0.5; O = [v for k, v in at if k == "O"]; C = [v for k, v in at if k == "C"]
+        for k, v in at:
+            o = min(O, key=lambda x: dd(x, v))
+            if k == "H" and dd(o, v) < 1.25 and min(dd(c, o) for c in C) < 1.6:
+                v[:] = [2 * x - y for x, y in zip(o, v)]
+        open(p, "w", encoding="utf-8").write("\n".join(L[:2] + [f"{k} " + " ".join(f"{x:.6f}" for x in v) for k, v in at]) + "\n")
+    back = lambda: [shutil.copy(os.path.join(IN, x + ".xyz"), os.path.join(KEEP, x + ".xyz")) for x in ("zn_paa2r_m", "zn_paa3rr_m")]; both = "단위가 둘 이상이면 이웃한 –COOH 가 –COO⁻ 와 수소 결합을 한다."; got = [page()[1]]
+    for who in (("zn_paa3rr_m",), ("zn_paa2r_m",), ("zn_paa2r_m", "zn_paa3rr_m")):
+        [turn(x) for x in who]; got.append(page()[1]); back()
+    ok([both in x for x in got] == [True, False, False, False] and "단위가 둘일 때뿐이다" in got[1] and "단위가 셋일 때뿐이다" in got[2] and "수소 결합을 하지 않고 바깥에 남는다" in got[3] and "달라지는 것은 그 바깥이다" not in got[3], "모양의 문장은 고른 구조에서 센 수소 결합을 따른다 (둘 다 · 둘일 때만 · 셋일 때만 · 없음)")
     shutil.rmtree(tmp); print(f"통과 {n[0]} · 실패 {n[1]}"); return 1 if n[1] else 0
 
 
@@ -125,10 +139,15 @@ def touch(name):
     return {(kind(o), kind(q)) for o in O for h in own[o] for q in O if q != o and dd(h, q) < 2.2}
 
 
-for n, c in ((1, "zn_paa1_m"), (2, "zn_paa2r_m"), (3, "zn_paa3rr_m")):      # 아래 '모양' 절의 문장이 고른 구조에 맞나
-    hb = touch(c)
-    assert ("물", "이온") in hb or ("물", "산") in hb, (c, hb)
-    assert n == 1 or ("산", "이온") in hb, (c, hb)
+def shape_line(two, three):
+    """단위가 둘 · 셋일 때 이웃한 –COOH 가 –COO⁻ 에 수소 결합을 하나 → '모양' 절의 끝 문장."""
+    if not two and not three:
+        return "나머지 카복실기는 –COO⁻ 와 수소 결합을 하지 않고 바깥에 남는다."
+    return "달라지는 것은 그 바깥이다. " + ("단위가 둘 이상이면 이웃한 –COOH 가 –COO⁻ 와 수소 결합을 한다." if two and three else f"이웃한 –COOH 가 –COO⁻ 와 수소 결합을 하는 것은 단위가 {'둘' if two else '셋'}일 때뿐이다.")
+
+
+HB = {n: touch(c) for n, c in ((1, "zn_paa1_m"), (2, "zn_paa2r_m"), (3, "zn_paa3rr_m"))}      # 셋 다 산소 여섯 가운데 하나만 –COO⁻ 의 것인지도 여기서 본다
+SHAPE = shape_line(*(("산", "이온") in HB[n] for n in (2, 3)))
 
 redo, more = ({k: v for k, v in wide.items() if k.startswith("i3_") == b} for b in (True, False))
 again = json.load(open(a.again, encoding="utf-8"))["점수의_확인"] if a.again else {}
@@ -238,7 +257,7 @@ body = f"""<body>
 <!-- /zn_draw -->
 <figcaption>Figure 2. PAA with one, two and three units bound to Zn²⁺ through one carboxylate oxygen, relaxed in water. All three are drawn at one scale. Five water molecules fill the remaining sites.</figcaption>
 </figure>
-<p>세 토막 모두 Zn²⁺ 둘레에 산소가 여섯이다. 물 다섯과 카복실산 이온의 산소 하나다. 사슬이 길어져도 Zn²⁺ 에 직접 닿는 것은 그대로다. 달라지는 것은 그 바깥이다. 단위가 둘 이상이면 이웃한 –COOH 가 –COO⁻ 와 수소 결합을 한다.</p>
+<p>세 토막 모두 Zn²⁺ 둘레에 산소가 여섯이다. 물 다섯과 카복실산 이온의 산소 하나다. 사슬이 길어져도 Zn²⁺ 에 직접 닿는 것은 그대로다. {SHAPE}</p>
 
 <h2 id="values">길이마다의 값</h2>
 <table class="values">
