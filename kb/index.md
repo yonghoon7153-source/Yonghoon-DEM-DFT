@@ -1,20 +1,21 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-29 · managed-files: 903
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-29 · managed-files: 904
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 694건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 695건)
 - 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
 - 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-29 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-29 · `kb/reviews/agy_HA_reply_cascade_metal_site_card_2026_12_29.md` — agy (⚑보조) HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO · P0 여섯 (배치 셈의 한쪽 빈자리 · Cl 적은 상 · MPS₄ · 폭의 칸 겹침 · 호스트 배치 · 크기 확인) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-29 15:31 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-29 · `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …
-- 2026-12-29 · `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 · 둘째 판 (2026-12-29 · 결과 전에 고칠 것 …
+- 2026-12-29 · `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글) · 두 곳에 보냄 12-29 (둘째 판 · 개정 1 의 첫 안을 7 절에…
 - 2026-12-29 · `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…
+- 2026-12-29 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 준비 끝 · 개정 1 확인받음 (12-29 19:28 KST) · 승…
 - 2026-12-29 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
 - 2026-12-29 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서 · 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
@@ -26,7 +27,6 @@
 - 2026-12-28 · `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy) · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…
 - 2026-12-28 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …
 - 2026-12-28 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · kgy 에 걸었다 (12-28 14:35) · 결과 0 건
-- 2026-12-28 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · ▶ gabia 에서 도는 중 (12-28 16:29 시작 · 어림 4…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -601,10 +601,10 @@
 - `kb/reviews/codex_GX_reply_space_htcs_card_rev2_2026_12_22.md` — Codex GX 회신 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) — 조건부 GO (라벨 · 결측 규칙을 고친 뒤 비준) · P0 1 (라벨을 한 잣대로 안 읽음 — Ca 미정 · Ga 저함량 쪽 · Al 근거) · P1 2 (대조 한 자리 결측이 다른 등급을 바꿈 · 미실행과 실패와 비유한값을 안 가름) · P2 2 · Q1–Q9  (2026-12-22 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 …)
 - `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` — GY 프롬프트 — Ag–C 리튬 확산 카드 (리튬이 든 탄소 면 · Li–Ag 합금 면 · 맞닿은 틈 × 리튬화 세 상태) — 재는 양이 맞나 · 이 모형으로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 …)
 - `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md` — Codex GY 회신 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 넷 (운반자를 Q 로 골라 E_m 까지 정함 · 호스트와 이어짐의 정의 · 작은 셀 보정 옮기기 · Maxwell 값을 위쪽 한계로 읽음) · P1 다섯 · P2 둘 · Q1–Q10  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 13 파…)
-- `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 → 사용자…)
+- `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 (kb/r…)
 - `kb/reviews/codex_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — Codex GZ 회신 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류) · P0 다섯 (한 접촉에 어긋남이 고루 들지 않는다 · 자리마다 고른 간격 · 나누는 기준 · 평균 에너지와 파손 강도 · δ 와 빠진 자리) · P1 다섯 · P2 둘 · Q1–Q9  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 15 파…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
-- `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-29 · 발송 대기 · 둘째 판 (2026-12-29 · 결과 전에 고칠 것 …)
+- `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-29 · 두 곳에 보냄 12-29 (둘째 판 · 개정 1 의 첫 안을 7 절에…)
 - `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷  (2026-12-29 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)
@@ -719,7 +719,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (130)
+## projects/ (131)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -729,6 +729,7 @@
 - `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 개정 7 비준 (12-01 · 운영값 · 도구 지문 · 상한 230 …)
 - `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-28 · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…)
 - `kb/projects/cascade_bundle3c_axis7_blocks_2026_12_01.md` — cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙여넣기 블록 (gabia 구조 받기 → bvlain CPU)  (2026-12-01 · 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0…)
+- `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄  (2026-12-29 · 준비 끝 · 개정 1 확인받음 (12-29 19:28 KST) · 승…)
 - `kb/projects/cascade_pipeline_fixes_2026_08_19.md` — cascade 파이프라인 수정 목록 — codex 교차리뷰용 (2026-08-19 전수 정독 산물)  (2026-08-19 · 진행 — 진단 확정, 수정 미착수 (내일 codex 교차리뷰 예정))
 - `kb/projects/cascade_pool_47_marker_2026_12_16.md` — cascade 풀 '47 종' 표시 — 지금 풀은 계획 91 종 (2026-12-16)  (2026-12-16 · 확정 — 표시 끝 (12-16) · 웹앱 기본 화면은 47 뺌 (12…)
 - `kb/projects/cascade_rebuild_log_2026_09.md` — cascade 재건 일지 — 2026-09 (누적)  (2026-10-04 · open)

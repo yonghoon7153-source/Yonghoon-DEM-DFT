@@ -18,7 +18,7 @@
 1. 1 단계가 `db/raw/li2s_cathode_doping_stage1_2026_12_28/` 에 올라왔고 순위를 읽었다. 그 전에는 하지 않는다.
 2. 사용자가 2 단계 (`D-2026-12-28-li2s-stage2-dft-check` — 규칙 · 상한 60 GPU-h · 기준상 vc-relax 10 개까지) 를 승인했고 원장에 비준으로 적었다. 구동기와 시작 줄은 비준 전이면 시작하지 않는다.
 3. 대상 파일: `python3 tools/doping/li2s_stage2.py targets --src1 <올라온 폴더> --src1-sums <그 폴더 SHA256SUMS 의 지문> --out db/properties/li2s_cathode_doping_stage2_targets_<날짜>.json`
-4. `git apply tools/doping/li2s_stage2_line/runner_watch.patch` → 두 파일의 `--selftest` (러너 90 · 감시 120).
+4. `git apply tools/doping/li2s_stage2_line/runner_watch.patch` → 두 파일의 `--selftest` (러너 90 · 감시 120). ⚠ `run_li2s_stage0_kgy.sh` 는 금속 자리 계산의 줄 (`tools/doping/metal_site_gabia.sh`) 의 지문에도 들어 있다. 그 줄을 이미 붙였으면 상관없고 (처음 푼 도구로 돈다), 아직이면 지문을 다시 박는다.
 5. 계획 해시: `python3 tools/doping/li2s_stage2.py dft-plan --targets <대상 파일>` 의 `PLAN_SHA`.
 6. `python3 tools/doping/li2s_stage2_line/install.py . <대상 파일> <계획 해시> <YYYY-MM-DD>`
 7. 시험: `python3 tools/doping/test_li2s_stage2_kgy.py` (kgy 의 옛 git 으로는 `GITBIN=<git 2.25.1 의 bin>`) → 커밋 · 푸시 → 노트의 시작 줄을 준다.

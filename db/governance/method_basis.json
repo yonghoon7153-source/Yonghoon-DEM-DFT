@@ -1700,6 +1700,50 @@
    "action": "우리 값을 이 논문들의 값과 한 표에 놓지 않는다. 부호가 다르면 식이 다른 것부터 적는다."
   },
   {
+   "id": "site.arrangement_search",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "Li 배치를 얼마나 찾나 (셀 하나에서 가장 낮은 배치)",
+   "ours": "시작 배치 24 (점전하 에너지가 낮은 것과 고르게 뽑은 것이 반반) 를 UMA 로 이완하고, 낮은 것에서 Li 을 하나씩 옮기는 사슬 여섯을 온도 사다리 (823 – 205 K) 에 놓아 더 찾는다. 따로 찾은 두 묶음의 가장 낮은 값이 0.10 eV (화학식 넷인 눈금의 셀은 0.20 eV) 안에서 맞아야 받는다. '찾은 것 가운데 가장 낮은 배치' 라고만 적는다",
+   "where": [
+    "db/properties/cascade_metal_site_dft_prereg_2026_12_29.json",
+    "tools/doping/metal_site.py"
+   ],
+   "range": "점전하 에너지로 줄 세워 위 열 개나 하나를 DFT 로 넘긴 것이 보통이고, 가장 넓게 찾은 것은 조성마다 450 개다. 이완한 에너지를 보며 사슬로 찾은 argyrodite 논문은 서랍에 없다 (찾은 말: basin hopping · replica exchange · 모의 담금질 · 몬테카를로)",
+   "verdict": "범위 안",
+   "refs": [
+    {
+     "slug": "jiang2022_se_doped_lpscl_high_throughput_dft",
+     "line": 180,
+     "how": "쓴 선례",
+     "lit": "점전하 에너지 위 10 개 → DFT",
+     "quote": "**Ewald 에너지로 정렬**한 뒤 상위 10개를 DFT 로 완화했다"
+    },
+    {
+     "slug": "schlem2020_li3mcl6_cation_site_disorder",
+     "line": 163,
+     "how": "쓴 선례",
+     "lit": "정전에너지가 가장 낮은 10 개 → DFT (할라이드)",
+     "quote": "대칭 다른 최저 정전에너지 구조 10개를 DFT 재계산"
+    },
+    {
+     "slug": "liu2022_cl_crystallization_interface_argyrodite",
+     "line": 145,
+     "how": "쓴 선례",
+     "lit": "점전하 에너지가 가장 낮은 하나",
+     "quote": "lowest-electrostatic(Ewald) single-config"
+    },
+    {
+     "slug": "jeon2026_concerted_li_motion_argyrodite_assi",
+     "line": 74,
+     "how": "쓴 선례",
+     "lit": "조성마다 450 구조",
+     "quote": "**총 1,800 구조** (조성당 450)"
+    }
+   ],
+   "action": "시작 배치 하나만 이완한 옛 계산 (B · Nd · Y 의 자리 비교) 과 견줄 때는 찾은 정도가 다르다고 적는다. 새 argyrodite 셀은 이 줄부터 본다."
+  },
+  {
    "id": "site.temperature_share",
    "track": "공통 · argyrodite",
    "kind": "방법",
