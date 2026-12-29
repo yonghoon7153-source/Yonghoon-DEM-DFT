@@ -1,6 +1,6 @@
 # 그 밖의 문헌
 
-전극 미세구조 · 공정 · 장 `dem-etc` · 논문 11편 · 읽기 카드 11편
+전극 미세구조 · 공정 · 장 `dem-etc` · 논문 14편 · 읽기 카드 11편
 
 > 위 묶음에 들지 않은 DEM 축 문헌. 저장소 인덱스에서도 '기타'로 남아 있다.
 
@@ -71,7 +71,7 @@
 3. Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) — 실측 입도분포를 대표입자 표본으로 바꾸는 규약과 입자 수 수렴 점검이 우리 DEM 템플릿에 옮길 방법의 뼈대다.
 4. Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`) — 합성 자료로 보정 절차를 검증하는 방식과 그 한계가 뒤의 BattMo, 입도 역산 논문의 검증 범위를 읽는 기준이 된다.
 
-## 이 장의 논문 (11편)
+## 이 장의 논문 (14편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -84,5 +84,8 @@
 | `raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox` | Raynaud 2025 | BattMo - Battery Modelling Toolbox | BattMo는 계산 그래프로 전기화학과 열을 연결하고, 실험에 맞춘 매개변수 보정과 셀 형상 최적화를 한 틀에서 지원한다. |
 | `balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint` | Balasubramanian et al. 2026 | Insights into Electrolyte Effects on Interfacial Kinetics and Transport in Porous Redox Flow Battery Electrodes: A Multiparadigm Modelling Study | MV 농도를 높이면 이중층 동역학은 좋아지지만 기공 수송은 나빠지고, 전극 표면적과 투과율은 서로 다른 지표를 좌우한다. |
 | `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` | Eizenhammer et al. 2026 | Determining the Particle Size Distribution of an LiFePO₄ Electrode for Full-Cell Many-Particle Modeling | 입자 크기마다 다른 스피노달 간극 덕분에 C/50 반쪽셀 곡선에서 LFP 입도분포를 읽고, 그 분포로 풀셀 전압을 재현했다. |
+| `hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography` | Hoffknecht et al. 2026 | Operando Pressure Monitoring, EIS, and X‐Ray Imaging of Solid‐State Sodium‐Sulfur Batteries — Insights into Chemo‐Mechanical Degradation Mechanisms | (카드 없음) |
 | `lee2026_eecfp_dnn_electrolyte_ce_lmb` | Lee et al. 2026 | Interpretable enhanced-ECFP-guided deep learning for rational electrolyte design and Coulombic efficiency prediction in lithium metal batteries | 농도 가중 분자지문으로 학습한 DNN을 SHAP으로 해석해 얻은 규칙대로 조합한 전해질이 Li–Cu CE 99.72 %를 냈다. |
+| `lee2026_mixing_sequence_cam_se_carbon_microenvironment_composite_cathode` | Lee et al. 2026 | Microenvironments between cathode active materials and solid electrolytes for all-solid-state batteries | (카드 없음) |
 | `park2026_ceramic_pp_separator` | Park et al. 2026 | Ultra-thin ceramic-coated dry-biaxially stretched polypropylene separator achieving balanced ionic transport and short-circuit resistance in lithium metal batteries | 건식 이축연신 PP 분리막에 스퍼터 Al₂O₃ 초박막을 입히면 기공구조는 그대로 두고 이온전도와 단락 저항이 함께 오른다. |
+| `yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration` | Yoshitomi et al. 2026 | Numerical Analysis of Consolidation and Agglomerate Disintegration Behavior of Bimodal-Sized Particles Under Compression and Shear Application | (카드 없음) |

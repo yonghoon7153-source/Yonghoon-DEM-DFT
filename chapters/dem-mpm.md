@@ -1,6 +1,6 @@
 # MPM과 연속체 모형
 
-전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 30편 · 읽기 카드 30편
+전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 31편 · 읽기 카드 30편
 
 > 물질점법과 연속체 구성 모형.
 
@@ -72,7 +72,7 @@
 4. Nairn et al. 2020 (`nairn2020_mpm_contact_logistic_regression_normal_separation_xpic`) — 속도장을 나눈 뒤에도 남는 법선과 틈의 오차를 따로 떼어 시험해, 접촉이 어디서 틀리는지 알 수 있다.
 5. Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) — 소성 입자를 입자별 격자로 눌러, 압밀에서 무엇이 풀렸고 무엇이 빠졌는지 알 수 있다.
 
-## 이 장의 논문 (30편)
+## 이 장의 논문 (31편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -105,4 +105,5 @@
 | `guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone` | Guilkey et al. 2023 | Cohesive zones to model bonding in granular material with the material point method | 벌칙 접촉 MPM에 끊기는 응집 영역을 얹으면 원판 묶음의 뻣뻣함과 강도가 결합 매개변수로 조절되지만, 탈압하며 끊는 계산은 없다. |
 | `nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction` | Nezamabadi · Radjai 2024 | Explicit total Lagrangian material point method with implicit frictional-contact model for soft granular materials | 양해법 총 라그랑주 MPM에 겉면 물질점끼리의 접촉 동역학을 붙여 2D 탄성 원판 400개를 Φ 0.98까지 눌렀다. |
 | `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` | Quach et al. 2025 | Exploring inertial effects in the flow of granular media: Double-scale approach MPM×DEM | 기둥과 입자의 관성을 함께 고려한 모형은 붕괴 중 기둥이 약해지는 거동을 입자 결합이 잇따라 끊어지는 과정으로 설명했다. |
+| `shi2025_mpm_sand_rubber_mixture_deformable_grains_dem_like_contact_biaxial` | Shi et al. 2025 | Numerical Investigation of Mechanical Response of Sand‐Rubber Mixture by Material Point Method | (카드 없음) |
 | `pycompact2025_dem_mpfem_workflow` | Mohammadhosseinzadeh et al. 2026 | PyCompact: An integrated workflow for discrete element method–multi-particle finite element method for powder compaction simulation | LIGGGHTS 침강 packing의 (x, y, z, r) 표만 OpenRadioss MPFEM으로 넘겨 압축과 제하를 다시 풀었고, 상대밀도 편차는 최대 2.5 %였다. |
