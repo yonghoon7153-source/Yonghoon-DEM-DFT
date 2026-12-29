@@ -1,0 +1,1458 @@
+{
+ "slug": "unnikrishnan2026_dem_flat_plate_vs_roller_calendering_nmc622_electrode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-29",
+ "sources": [
+  "main.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "본문 14쪽 (보충 자료 없음). 도구 크롭 열한 장은 캡션이 빠졌거나 쪽 전체여서 다시 잘랐다. 판독 원자료 = digitized.csv",
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 | Schematic representation of the DEM simulation setups for electrode compression: (a) uniaxial flat-plate method, where the top plate moves vertically to compact the particle bed, and (b) roller-based method, where the electrode passes beneath a rotating roller with angular velocity ω and translational velocity V.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30,
+    552,
+    203
+   ],
+   "w": 2474,
+   "h": 842,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 화살표 · 범례 · 캡션 끝 줄 확인 (롤 회전 표시 w · 진행 방향 V)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 | Validation of the DEM model against experimental data from literature: (a) plate-based compression showing porosity as a function of applied pressure, compared with experimental data reported by Gu et al. (2023) [12]; (b) roller-based calendering showing porosity as a function of line load, compared with experimental data reported by Zhang et al. (2024) [13].",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30,
+    552,
+    255.5
+   ],
+   "w": 2474,
+   "h": 1098,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 두 패널의 축 · 범례 · 캡션 끝 줄 확인 · 원그림으로 점 22개를 읽음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 | Illustration of tortuosity in a porous medium. The blue line represents the effective transport path length (Leff) through the material, while L indicates the straight geometric thickness.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    31,
+    291.2,
+    225.5
+   ],
+   "w": 1206,
+   "h": 947,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 L · Leff 표시와 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 | Microstructural evolution of electrodes during flat-plate and roller compaction. (a,b) Porosity as a function of applied pressure, showing rapid densification at low loads and a gradual approach to steady porosity at higher pressures, with the roller configuration achieving similar porosity levels at lower pressures. (c) CN versus porosity, illustrating nearly identical structural evolution for both compaction modes. (d) Electrode density as a function of porosity, displaying a linear relationship that indicates comparable densification behaviour.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30,
+    552,
+    444.6
+   ],
+   "w": 2474,
+   "h": 2017,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 네 패널의 축 · 범례 · 캡션 끝 줄 확인 · 원그림으로 점과 곡선을 읽음"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | Schematic representation and comparison of elastic recovery behaviour during electrode compaction. (a) Roller-based compaction showing the initial (hA), compressed (hB), and recovered (hC) stages. (b) Flat-plate compaction illustrating the corresponding height variations during loading and unloading. (c) Specific elastic recovery as a function of compression rate for roller and plate configurations, showing comparable overall trends for both methods and a characteristic decline in recovery at high densification.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    509,
+    552,
+    733.6
+   ],
+   "w": 2474,
+   "h": 1093,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 hA · hB · hC 와 (c) 의 축 · 캡션 끝 줄 확인 · 원그림으로 점 14개를 읽음"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 | Normal stress evolution during electrode compaction for (a) flat-plate and (b) roller configurations. In the plate case, lateral stresses (σxx, σyy) rise sharply at high compression, indicating jamming and plastic deformation. The roller case maintains σzz dominance with smoother lateral stress development, consistent with progressive and localised compaction behaviour.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30,
+    552,
+    238.8
+   ],
+   "w": 2474,
+   "h": 1016,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 두 패널의 축 배율 (×10⁷ Pa) · 범례 · 캡션 끝 줄 확인 · 막대 42개를 읽음"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "FIGURE 7 | Variation of tortuosity with porosity for roller and flat-plate compacted electrodes: (a) pore tortuosity and (b) AM tortuosity.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    546,
+    552,
+    734
+   ],
+   "w": 2474,
+   "h": 915,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 확인 · 원그림으로 점과 곡선을 읽음"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "FIGURE 8 | Representative 3D structure of NMC particles (CBD excluded), illustrating their distribution and direct interfacial contact with the current collector.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    504,
+    552,
+    734
+   ],
+   "w": 2474,
+   "h": 1119,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 좌표축 숫자 (m) 와 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "FIGURE 9 | Contact area between AM particles and the current collector as a function of compression rate for the plate and roller-based approaches.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30.5,
+    291.2,
+    272.6
+   ],
+   "w": 1206,
+   "h": 1178,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션 끝 줄 확인 · 점 16개를 읽음"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 11,
+   "file": "fig_10.png",
+   "caption": "FIGURE 10 | EEC for electrodes compacted using plate and roller configurations: (a) conductivity as a function of applied pressure, and (b) conductivity as a function of porosity with an empirical power-law fit.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    513,
+    552,
+    734
+   ],
+   "w": 2474,
+   "h": 1076,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 두 패널의 축 · 범례 · 안쪽 그림 · 캡션 끝 줄 확인 · 점과 곡선을 읽음"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 | Material parameters in the DEM simulation [18].",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    225.5,
+    291.2,
+    322.5
+   ],
+   "w": 1206,
+   "h": 472,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 네 재료 · 세 물성 열과 맨 아래 줄까지 확인"
+  },
+  {
+   "key": "fig_4a_b_porosity_pressure",
+   "kind": "panel",
+   "label": "4a,b",
+   "page": 7,
+   "file": "fig_4a_b_porosity_pressure.png",
+   "caption": "Fig. 4a,b 확대 — 기공률 ↔ 압력 (평판 · 롤) 과 식 (31) 곡선. 두 가로축의 범위가 다르다 (1000 ↔ 500 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    74,
+    33,
+    521,
+    207
+   ],
+   "w": 2795,
+   "h": 1088,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 숫자와 점을 확인"
+  },
+  {
+   "key": "fig_10b_eec_porosity",
+   "kind": "panel",
+   "label": "10b",
+   "page": 11,
+   "file": "fig_10b_eec_porosity.png",
+   "caption": "Fig. 10b 확대 — 유효 전자전도도 ↔ 기공률. 곡선은 평판 점만의 맞춤과 같다. 곡선에서 벗어난 폭 = 평판 −14 … +9 % · 롤 −8 … −2 % [판독]",
+   "rotated_deg": 0,
+   "bbox": [
+    315,
+    515,
+    525,
+    706.5
+   ],
+   "w": 1314,
+   "h": 1198,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 숫자 · 범례 · 곡선을 확인"
+  },
+  {
+   "key": "eq_01_02_motion",
+   "kind": "equation",
+   "label": "1–2",
+   "page": 2,
+   "file": "eq_01_02_motion.png",
+   "caption": "식 (1)–(2) 병진 · 회전 운동식 (구름 저항 토크 τʳ 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    295,
+    552.0,
+    354
+   ],
+   "w": 1378,
+   "h": 329,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_03_04_hysteretic_linear_spring",
+   "kind": "equation",
+   "label": "3–4",
+   "page": 2,
+   "file": "eq_03_04_hysteretic_linear_spring.png",
+   "caption": "식 (3)–(4) 이력 선형 스프링 — 하중 K_nl · 제하 K_nu · 최소 λK_nl s",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    690,
+    552.0,
+    733.5
+   ],
+   "w": 1378,
+   "h": 242,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_05_series_stiffness_particle",
+   "kind": "equation",
+   "label": "5",
+   "page": 3,
+   "file": "eq_05_series_stiffness_particle.png",
+   "caption": "식 (5) 두 입자의 직렬 강성",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    206,
+    291.2,
+    236.5
+   ],
+   "w": 1377,
+   "h": 170,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_06_series_stiffness_wall",
+   "kind": "equation",
+   "label": "6",
+   "page": 3,
+   "file": "eq_06_series_stiffness_wall.png",
+   "caption": "식 (6) 입자–벽의 직렬 강성",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    297.5,
+    291.2,
+    327.5
+   ],
+   "w": 1377,
+   "h": 168,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_07_unloading_stiffness",
+   "kind": "equation",
+   "label": "7",
+   "page": 3,
+   "file": "eq_07_unloading_stiffness.png",
+   "caption": "식 (7) 제하 강성 K_nu = K_nl/ϵ² (ϵ = 반발 계수 · 값은 원문에 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    390,
+    291.2,
+    419
+   ],
+   "w": 1377,
+   "h": 162,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_08_09_stiffness_from_modulus",
+   "kind": "equation",
+   "label": "8–9",
+   "page": 3,
+   "file": "eq_08_09_stiffness_from_modulus.png",
+   "caption": "식 (8)–(9) 강성 = 영률 × 입자 크기",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    456,
+    291.2,
+    498
+   ],
+   "w": 1377,
+   "h": 234,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_10_tangential_elastic",
+   "kind": "equation",
+   "label": "10",
+   "page": 3,
+   "file": "eq_10_tangential_elastic.png",
+   "caption": "식 (10) 접선 탄성력",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    588,
+    291.2,
+    608.5
+   ],
+   "w": 1377,
+   "h": 115,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_11_tangential_stiffness_ratio",
+   "kind": "equation",
+   "label": "11",
+   "page": 3,
+   "file": "eq_11_tangential_stiffness_ratio.png",
+   "caption": "식 (11) 접선 강성 K_τ = r_K K_nl",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    657,
+    291.2,
+    677
+   ],
+   "w": 1377,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_12_coulomb_limit",
+   "kind": "equation",
+   "label": "12",
+   "page": 3,
+   "file": "eq_12_coulomb_limit.png",
+   "caption": "식 (12) Coulomb 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    30.5,
+    552.0,
+    58.5
+   ],
+   "w": 1378,
+   "h": 156,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_13_14_linear_adhesion",
+   "kind": "equation",
+   "label": "13–14",
+   "page": 3,
+   "file": "eq_13_14_linear_adhesion.png",
+   "caption": "식 (13)–(14) 선형 점착 — δ_adh 안에서 r_adh K_nl (s + δ_adh)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    205,
+    552.0,
+    248
+   ],
+   "w": 1378,
+   "h": 240,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_15_froude",
+   "kind": "equation",
+   "label": "15",
+   "page": 4,
+   "file": "eq_15_froude.png",
+   "caption": "식 (15) Froude 수 Fr = V²/(gR)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    216,
+    552.0,
+    246
+   ],
+   "w": 1378,
+   "h": 167,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_16_porosity",
+   "kind": "equation",
+   "label": "16",
+   "page": 5,
+   "file": "eq_16_porosity.png",
+   "caption": "식 (16) 기공률 ε = 1 − φ_s",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    328,
+    291.2,
+    347
+   ],
+   "w": 1377,
+   "h": 106,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_17_solid_fraction",
+   "kind": "equation",
+   "label": "17",
+   "page": 5,
+   "file": "eq_17_solid_fraction.png",
+   "caption": "식 (17) 고체 분율 = 고체 부피 ÷ 전극 부피 (겹친 부피를 어떻게 세는지는 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    383,
+    291.2,
+    413.5
+   ],
+   "w": 1377,
+   "h": 171,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_18_cn_time_average",
+   "kind": "equation",
+   "label": "18",
+   "page": 5,
+   "file": "eq_18_cn_time_average.png",
+   "caption": "식 (18) 배위수의 시간 누적 평균",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    534,
+    291.2,
+    565
+   ],
+   "w": 1377,
+   "h": 173,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_19_elastic_recovery",
+   "kind": "equation",
+   "label": "19",
+   "page": 5,
+   "file": "eq_19_elastic_recovery.png",
+   "caption": "식 (19) 탄성 회복 (specific elastic recovery) = (h_C − h_B)/h_A — 분모는 처음 두께",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    661,
+    291.2,
+    691.5
+   ],
+   "w": 1377,
+   "h": 170,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_20_particle_stress",
+   "kind": "equation",
+   "label": "20",
+   "page": 5,
+   "file": "eq_20_particle_stress.png",
+   "caption": "식 (20) 입자 응력 텐서",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    334.5,
+    552.0,
+    370
+   ],
+   "w": 1378,
+   "h": 198,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_21_bin_stress",
+   "kind": "equation",
+   "label": "21",
+   "page": 5,
+   "file": "eq_21_bin_stress.png",
+   "caption": "식 (21) 구획 평균 응력 텐서",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    454,
+    552.0,
+    488.5
+   ],
+   "w": 1378,
+   "h": 192,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_22_geometric_tortuosity",
+   "kind": "equation",
+   "label": "22",
+   "page": 5,
+   "file": "eq_22_geometric_tortuosity.png",
+   "caption": "식 (22) 기하 정의 τ = L_eff/L",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    613,
+    552.0,
+    641
+   ],
+   "w": 1378,
+   "h": 157,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_23_transport_tortuosity",
+   "kind": "equation",
+   "label": "23",
+   "page": 6,
+   "file": "eq_23_transport_tortuosity.png",
+   "caption": "식 (23) 수송 정의 τ = ε D/D_eff (TauFactor 가 내는 값)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    231,
+    291.2,
+    261
+   ],
+   "w": 1377,
+   "h": 167,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_30_effective_conductivity",
+   "kind": "equation",
+   "label": "30",
+   "page": 6,
+   "file": "eq_30_effective_conductivity.png",
+   "caption": "식 (30) 유효 전자전도도 = i/(Δφ/Δx) · Δx = 전극 두께",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    323.5,
+    552.0,
+    352.5
+   ],
+   "w": 1378,
+   "h": 162,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_31_exponential_compaction",
+   "kind": "equation",
+   "label": "31",
+   "page": 7,
+   "file": "eq_31_exponential_compaction.png",
+   "caption": "식 (31) 지수 감쇠 압밀식 (원문은 Heckel 식이라 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    470.5,
+    552.0,
+    490
+   ],
+   "w": 1378,
+   "h": 110,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_32_pore_tortuosity_fit",
+   "kind": "equation",
+   "label": "32",
+   "page": 9,
+   "file": "eq_32_pore_tortuosity_fit.png",
+   "caption": "식 (32) τ_pore = a ε^(−b) · a 0.454 · b 1.742",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    450,
+    552.0,
+    471
+   ],
+   "w": 1378,
+   "h": 117,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_33_am_tortuosity_fit",
+   "kind": "equation",
+   "label": "33",
+   "page": 10,
+   "file": "eq_33_am_tortuosity_fit.png",
+   "caption": "식 (33) τ_AM = τ₀ + A exp(R₀ε) · 1.57 · 0.0092 · 13.1",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    170,
+    291.2,
+    190
+   ],
+   "w": 1377,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_34_collector_contact_area",
+   "kind": "equation",
+   "label": "34",
+   "page": 10,
+   "file": "eq_34_collector_contact_area.png",
+   "caption": "식 (34) 집전체 접촉 넓이 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    109.5,
+    552.0,
+    141
+   ],
+   "w": 1378,
+   "h": 176,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "eq_35_conductivity_power_law",
+   "kind": "equation",
+   "label": "35",
+   "page": 11,
+   "file": "eq_35_conductivity_power_law.png",
+   "caption": "식 (35) σ = σ₀(1 − ε)ⁿ (σ₀ · n 값은 원문에 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    385,
+    552.0,
+    405.5
+   ],
+   "w": 1378,
+   "h": 115,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "식 번호별 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 식과 번호가 잘리지 않았는지 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록: 롤이 *much lower pressures* 에서 비슷한 구조 · 전도도는 하중 경로가 아니라 치밀화가 정한다",
+   "rotated_deg": 0,
+   "bbox": [
+    53,
+    322,
+    543,
+    481
+   ],
+   "w": 2043,
+   "h": 664,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_flat_plate_angle_below_1deg",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_flat_plate_angle_below_1deg.png",
+   "caption": "서론: 평판 근사의 전제 (롤–전극 접촉각 1° 미만) 와 그것이 놓친다고 보는 것 (굽은 변형 구역 · 전단)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    487.8,
+    291.2,
+    673
+   ],
+   "w": 1034,
+   "h": 773,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_plate_setup",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_plate_setup.png",
+   "caption": "평판 모델: 100 × 100 × 75 µm · x · y 주기 · 판 0.01 m/s · 2,658 입자 · 96 : 4 wt% · 입도 · 시간 간격 1 × 10⁻¹⁰ s",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    333,
+    552.0,
+    626.5
+   ],
+   "w": 1033,
+   "h": 1224,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_p4_roller_setup",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_p4_roller_setup.png",
+   "caption": "롤 모델: 500 × 100 × 75 µm · x 만 주기 · 13,262 입자 · V = ωR · 지정한 두께 감소까지 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    627.5,
+    552.0,
+    734.5
+   ],
+   "w": 1034,
+   "h": 894,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      304.1,
+      627.5,
+      552.0,
+      734.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      43.4,
+      338.5,
+      291.2,
+      445.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_calibration_adhesion",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_calibration_adhesion.png",
+   "caption": "보정: 점착 매개변수 둘을 문헌 [12] 의 압력–기공률에 맞춤 (맞춘 값은 적혀 있지 않다)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    485.5,
+    291.2,
+    696.5
+   ],
+   "w": 1034,
+   "h": 881,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_froude_scaling",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_froude_scaling.png",
+   "caption": "Froude 축소: R 400 mm · 0.17 m/s → 3000 µm · 0.01 m/s 와 저자의 유보 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    697.5,
+    291.2,
+    734.5
+   ],
+   "w": 1034,
+   "h": 1424,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      43.4,
+      697.5,
+      291.2,
+      734.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      304.1,
+      216,
+      552.0,
+      520.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_validation",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_validation.png",
+   "caption": "검증: 평판은 [12] · 롤은 [13] 의 선하중 — *excellent agreement*",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    522,
+    552.0,
+    668
+   ],
+   "w": 1033,
+   "h": 609,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_porosity_vs_pressure",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_porosity_vs_pressure.png",
+   "caption": "같은 기공의 압력: 평판 0.30 ↔ ~300 · 0.20 ↔ ~900 MPa, 롤 ~200 · ~450 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    558.5,
+    552.0,
+    734.5
+   ],
+   "w": 1033,
+   "h": 734,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_pressure_definition_shear",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p7_pressure_definition_shear.png",
+   "caption": "압력의 정의 (누르는 면의 넓이 평균 법선 접촉 응력 · 나눈 넓이는 적혀 있지 않다) · 롤 지름이 압력을 바꾼다 · 전단 해석 (p.6 끝 줄과 p.7 을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    722.6,
+    552.0,
+    734.5
+   ],
+   "w": 1034,
+   "h": 936,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 이어 붙인 자리 · 끝 줄 확인",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      304.1,
+      722.6,
+      552.0,
+      734.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      43.4,
+      472.5,
+      291.2,
+      684.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p7_exponential_fit",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_exponential_fit.png",
+   "caption": "식 (31) 과 γ_c 181 ↔ 306 MPa 의 해석 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    686,
+    291.2,
+    734.5
+   ],
+   "w": 1034,
+   "h": 1146,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      43.4,
+      686,
+      291.2,
+      734.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      304.1,
+      470.5,
+      552.0,
+      696.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_cn_r2",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_cn_r2.png",
+   "caption": "배위수 ↔ 기공률 직선 (R² 0.992)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    30.5,
+    291.2,
+    184
+   ],
+   "w": 1034,
+   "h": 640,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_density_linear",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_density_linear.png",
+   "caption": "밀도 ↔ 기공률 직선 (R² 0.999) 을 모델의 신뢰성 근거로 든 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    185,
+    291.2,
+    384.5
+   ],
+   "w": 1034,
+   "h": 833,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_elastic_recovery",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_elastic_recovery.png",
+   "caption": "탄성 회복: 롤 ~40 % · 평판 ~45 % 압축까지 늘고 준다 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    424.5,
+    291.2,
+    496.5
+   ],
+   "w": 1034,
+   "h": 941,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      43.4,
+      424.5,
+      291.2,
+      496.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      304.1,
+      30.5,
+      552.0,
+      184
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_plate_stress",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_plate_stress.png",
+   "caption": "평판 응력: 45–50 % 에서 옆 응력이 σ_zz 를 넘는다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    332,
+    552.0,
+    496.5
+   ],
+   "w": 1033,
+   "h": 686,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_roller_stress",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_roller_stress.png",
+   "caption": "롤 응력: σ_zz 가 끝까지 가장 크다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    255,
+    291.2,
+    409.5
+   ],
+   "w": 1034,
+   "h": 645,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_stress_summary",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_stress_summary.png",
+   "caption": "응력 절의 요약: 평판이 응력의 *isotropy* 를 과장한다 (결론 절의 *higher stress anisotropy* 와 반대)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    410.5,
+    291.2,
+    530
+   ],
+   "w": 1034,
+   "h": 499,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_collector_contact",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p10_collector_contact.png",
+   "caption": "집전체 접촉: NMC 만 (CBD 제외) · 53.8 → 70.9 % · 롤 71.3 % (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    407.5,
+    291.2,
+    479.5
+   ],
+   "w": 1034,
+   "h": 1535,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      43.4,
+      407.5,
+      291.2,
+      479.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      304.1,
+      30.5,
+      552.0,
+      326.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_eec_vs_pressure",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_eec_vs_pressure.png",
+   "caption": "전도도 ↔ 압력: 150 MPa 아래는 비슷 · 200–400 MPa 에서 롤이 높다 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    364,
+    291.2,
+    495
+   ],
+   "w": 1034,
+   "h": 1145,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      43.4,
+      364,
+      291.2,
+      495
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      304.1,
+      30.5,
+      552.0,
+      174
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_p12_eec_vs_porosity",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_p12_eec_vs_porosity.png",
+   "caption": "전도도 ↔ 기공률: 한 경향 · 거듭제곱 · *rather than the deformation mechanism* (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.1,
+    175,
+    552.0,
+    495.5
+   ],
+   "w": 1034,
+   "h": 1445,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      304.1,
+      175,
+      552.0,
+      495.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      43.4,
+      30.5,
+      291.2,
+      56.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p12_practical_range_conclusion",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_practical_range_conclusion.png",
+   "caption": "실제 캘린더링은 10–20 % 압축 · 결론 (평판 = *higher stress anisotropy*)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    57.5,
+    291.2,
+    496.5
+   ],
+   "w": 1034,
+   "h": 1830,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ]
+}
