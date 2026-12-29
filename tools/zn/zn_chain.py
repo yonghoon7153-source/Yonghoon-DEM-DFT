@@ -10,6 +10,7 @@
   교환 ΔG = G([Zn(H₂O)₅L]) + G(H₂O) − G([Zn(H₂O)₆]²⁺) − G(L) + 0.103 eV (나온 물의 농도 몫) · 음수 = 물보다 토막 쪽이 좋다. 물 다섯 + 둘째 껍질 하나를 처음 상태로 센 값을 나란히.
   I₃⁻ 결합 E = E(토막 · I₃⁻) − E(토막) − E(I₃⁻) · 음수 = 붙는다.
 판정 (결과 전에 정한 것): 사슬 2 → 3 의 변화가 다섯 (교환 ΔG 둘 · 그 둘의 차 · I₃⁻ 결합 둘) 다 0.05 eV 안이면 사슬 3 으로 굳힌다. 하나라도 넘으면 사슬 4 를 더한다.
+  · 사슬 4 의 세트까지 주면 카드의 원래 규칙 (3 → 4) 으로 판정한다: 같은 다섯이 다 0.05 eV 안이면 사슬 3 으로 굳히고, 하나라도 넘으면 사슬 5 를 더한다. 사슬 4 의 종이 하나라도 들어 있으면 여섯이 다 끝나야 판정한다.
   · 카드의 '바인더 차' 를 이렇게 읽는다: 2 단계에서 셈하는 것은 PAA 뿐이라 –COO⁻ 와 –COOH 의 차다. PVDF · 셀룰로스는 사슬 길이를 안 바꾸니 그쪽과의 차가 변하는 양은 교환 ΔG 가 변하는 양과 같다.
   · 종마다 두 묶음의 최저 차 (카드의 고르기) 가 0.05 eV 를 넘는데 시작을 두 배로 안 늘렸으면 판정하지 않는다. 두 배로 늘린 종은 폭을 값 옆에 적고 간다. 한 종이 세트 둘에 있으면 (두 배로 늘린 것) 더 낮은 G 를 쓰고 폭은 시작이 많은 쪽 것이다.
   · I₃⁻ 가 떨어져 나간 종은 결합 칸이 '안 붙음' 이다. 사슬 2 와 3 이 다 안 붙으면 같은 결과로 보고, 하나만 안 붙으면 문턱을 넘은 것으로 센다 (12-28 · 결과 전에 정했다).
@@ -26,6 +27,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +36,8 @@ RAW0 = os.path.join(REPO, "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542"
 EV, W_STD, LIMIT = 27.211386245988, 0.1031, 0.05                          # Eh → eV · 물 55.34 M (RT ln 55.34 · 카드 2 절 '표준 상태') · 문턱 (카드 4 절 · 개정 1 ③)
 CHAIN = {1: "paa1", 2: "paa2r", 3: "paa3rr"}
 STATE = {"h": "–COOH", "m": "–COO⁻"}
-NEED = ["i3"] + [f"{p}{c}_{s}" for c in CHAIN.values() for s in STATE for p in ("", "zn_", "i3_")]
+FOUR = {4: "paa4rrr"}                                                     # 2 → 3 이 문턱을 넘었을 때만 더하는 사슬
+NEED, MORE = ([f"{p}{c}_{s}" for c in cs.values() for s in STATE for p in ("", "zn_", "i3_")] for cs in (CHAIN, FOUR)); NEED.insert(0, "i3")
 
 
 class Refuse(Exception):
@@ -59,7 +62,7 @@ def merge(docs, known):
             raise Refuse("zn_funnel.py read 가 쓴 JSON 이 아니거나 모르는 세트다")
         name, K = known[d["seal_sha256"]]
         for r in d["species"]:
-            if r["종"] not in NEED:
+            if r["종"] not in NEED + MORE:
                 raise Refuse(f"{name}: 이 판정에 없는 종 {r['종']}")
             if r["남은_잡"]:
                 todo.append(f"{r['종']} ({name})"); continue
@@ -74,7 +77,8 @@ def merge(docs, known):
                 many = max(old, new, key=lambda x: x["K"]); low = min((x for x in (old, new) if x["G"] is not None), key=lambda x: x["G"], default=many)
                 new = dict(low, 폭=many["폭"], K=many["K"], 두배=True, 세트=f"{old['세트']} + {name}")
             got[r["종"]] = new
-    return got, todo + [f"{n} (판독 없음)" for n in NEED if n not in got and not any(t.startswith(n + " (") for t in todo)]
+    want = NEED + MORE * any(r["종"] in MORE for d in docs for r in d["species"])      # 사슬 4 는 하나라도 들어오면 여섯이 다 있어야 한다
+    return got, todo + [f"{n} (판독 없음)" for n in want if n not in got and not any(t.startswith(n + " (") for t in todo)]
 
 
 def settled(v, todo, names):
@@ -91,7 +95,7 @@ def water(raw=RAW0):
 def table(v, w):
     """사슬 · 상태마다의 값 (eV)."""
     out = {}
-    for n, c in CHAIN.items():
+    for n, c in {**CHAIN, **{k: x for k, x in FOUR.items() if x + "_h" in v}}.items():
         for s in STATE:
             L, Z, X = v[f"{c}_{s}"], v[f"zn_{c}_{s}"], v[f"i3_{c}_{s}"]
             dG = (Z["G"] + w["h2o"][1] - w["w6"][1] - L["G"]) * EV + W_STD
@@ -100,17 +104,23 @@ def table(v, w):
     return out
 
 
-def verdict(t, wide):
-    """→ (말, 변화의 줄). wide = 두 배로 늘려야 하는 종."""
-    d = {f"교환 ΔG {STATE[s]}": t[3, s]["교환_ΔG"] - t[2, s]["교환_ΔG"] for s in STATE}
+def change(t, a, b):
+    """사슬 a → b 의 변화 다섯."""
+    d = {f"교환 ΔG {STATE[s]}": t[b, s]["교환_ΔG"] - t[a, s]["교환_ΔG"] for s in STATE}
     d["그 둘의 차 (–COO⁻ − –COOH)"] = d["교환 ΔG –COO⁻"] - d["교환 ΔG –COOH"]
     for s in STATE:
-        a, b = t[2, s]["I3_결합_E"], t[3, s]["I3_결합_E"]
-        d[f"I₃⁻ 결합 {STATE[s]}"] = "둘 다 안 붙음" if a is b is None else "하나만 붙음" if None in (a, b) else b - a
+        x, y = t[a, s]["I3_결합_E"], t[b, s]["I3_결합_E"]
+        d[f"I₃⁻ 결합 {STATE[s]}"] = "둘 다 안 붙음" if x is y is None else "하나만 붙음" if None in (x, y) else y - x
+    return d
+
+
+def verdict(t, wide):
+    """→ (말, 그 판정에 쓴 변화의 줄). wide = 두 배로 늘려야 하는 종. 사슬 4 의 값이 있으면 3 → 4, 없으면 2 → 3."""
+    a = 3 if (4, "h") in t else 2; d = change(t, a, a + 1)
     over = [k for k, x in d.items() if x == "하나만 붙음" or not isinstance(x, str) and abs(x) > LIMIT]
     if wide:
         return "아직 — 시작을 두 배로 늘릴 종이 있다: " + " · ".join(wide), d
-    return ("사슬 4 를 더한다 — 문턱 (0.05 eV) 을 넘은 것: " + " · ".join(over) if over else "사슬 3 으로 굳힌다 — '사슬 2 → 3 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다"), d
+    return (f"사슬 {a + 2} 를 더한다 — 문턱 (0.05 eV) 을 넘은 것: " + " · ".join(over) if over else f"사슬 3 으로 굳힌다 — '사슬 {a} → {a + 1} 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다"), d
 
 
 def read(docs, known=None, w=None):
@@ -119,7 +129,7 @@ def read(docs, known=None, w=None):
         return {"말": "아직 — 안 끝난 종 " + f"{len(todo)} 개", "안_끝난_종": todo}
     wide = [f"{n} ({x['폭']:.3f} eV)" for n, x in v.items() if x["폭"] is not None and x["폭"] > LIMIT and not x.get("두배")]
     t = table(v, w or water()); say, d = verdict(t, wide)
-    return {"말": say, "변화_2→3_eV": d, "표_eV": {f"사슬 {n} {STATE[s]}": x for (n, s), x in t.items()}, "두_배로_늘린_종": {n: {"폭_eV": x["폭"], "세트": x["세트"]} for n, x in v.items() if x.get("두배")}, "두_배로_늘려야_하는_종": wide}
+    return {"말": say, "변화_2→3_eV": change(t, 2, 3), **({"변화_3→4_eV": d} if (4, "h") in t else {}), "표_eV": {f"사슬 {n} {STATE[s]}": x for (n, s), x in t.items()}, "두_배로_늘린_종": {n: {"폭_eV": x["폭"], "세트": x["세트"]} for n, x in v.items() if x.get("두배")}, "두_배로_늘려야_하는_종": wide}
 
 
 def whole(f, want):
@@ -143,8 +153,8 @@ def keep(docs, works, dest, known=None, funnel=None, begin=None, only=None):
     known = known or sets()
     v, todo = merge(docs, known)
     if only:
-        if set(only) - set(NEED):
-            raise Refuse(f"이 판정에 없는 종: {' '.join(sorted(set(only) - set(NEED)))}")
+        if set(only) - set(NEED + MORE):
+            raise Refuse(f"이 판정에 없는 종: {' '.join(sorted(set(only) - set(NEED + MORE)))}")
         todo = settled(v, todo, only); v = {n: v[n] for n in only if n in v}
     if todo:
         raise Refuse(f"안 끝난 종이 {len(todo)} 개다 — {todo[0]}")
@@ -186,8 +196,9 @@ def show(r):
     f = lambda x: " 안 붙음" if x is None else f"{x:+8.3f}"
     L = ["사슬 · 상태            교환 ΔE   교환 ΔG   (5+1 로)   I₃⁻ 결합   훑기 폭 (토막 · Zn · I₃⁻)   [eV]"]
     L += [f"  {k:<16s} " + "  ".join(f(x[c]) for c in ("교환_ΔE", "교환_ΔG", "교환_ΔG_5+1", "I3_결합_E")) + "    " + " · ".join("—" if y is None else f"{y:.3f}" for y in x["폭"].values()) for k, x in r["표_eV"].items()]
-    L.append("사슬 2 → 3 의 변화")
-    L += [f"  {k:<26s} " + (x if isinstance(x, str) else f"{x:+.3f}") for k, x in r["변화_2→3_eV"].items()]
+    for j in ("2 → 3", "3 → 4"):
+        if (d := r.get(f"변화_{j.replace(' ', '')}_eV")) is not None:
+            L += [f"사슬 {j} 의 변화"] + [f"  {k:<26s} " + (x if isinstance(x, str) else f"{x:+.3f}") for k, x in d.items()]
     return L + [f"  ⚠ 두 배로 늘린 {n}: 두 묶음의 최저 차 {x['폭_eV']:.3f} eV" + (" — 아직 문턱을 넘는다 · 값 옆에 적는다" if x["폭_eV"] > LIMIT else "") for n, x in r["두_배로_늘린_종"].items()] + \
         ["→ " + r["말"], "  ⛔ '수렴했다' 고 쓰지 않는다 · –COO⁻ 와 –COOH 의 순서는 3 단계의 확인 뒤에만 문장으로 쓴다"]
 
@@ -207,7 +218,7 @@ def selftest():
             return frag in str(x)
         return False
     w = {"h2o": (-76.0, -76.0), "w6": (-2236.0, -2235.0), "w5w1": (-2235.99, -2234.99)}
-    known = {"a" * 64: ("zn_step2A", {n: 120 for n in NEED if "2r" not in n}), "b" * 64: ("zn_step2B", {n: 120 for n in NEED if "2r" in n}), "c" * 64: ("zn_step2C", {"zn_paa3rr_m": 240})}
+    known = {"a" * 64: ("zn_step2A", {n: 120 for n in NEED if "2r" not in n}), "b" * 64: ("zn_step2B", {n: 120 for n in NEED if "2r" in n}), "c" * 64: ("zn_step2C", {"zn_paa3rr_m": 240}), "f" * 64: ("zn_step2F", dict.fromkeys(MORE, 120))}
 
     def rec(n, e, g, wid=0.01, left=(), drop=None):
         return {"종": n, "고른_것": {} if n == "i3" else {"줄임": {"훑기_폭_eV": 0.0}, "카드": {"훑기_폭_eV": wid}}, "버린_것": drop or {}, "답": None if drop else {"이름표": "A1", "E": e, "G": g}, "남은_잡": list(left)}
@@ -215,14 +226,14 @@ def selftest():
     def world(ex=None, bind=None, **kw):
         """ex · bind = {(사슬, 상태): eV} 로 값을 정해 놓고 에너지를 거꾸로 만든다 (–COO⁻ 는 더 세게 · 사슬마다 조금 다르게)."""
         ex = {**{(1, "h"): 0.10, (2, "h"): 0.06, (3, "h"): 0.03, (1, "m"): -0.50, (2, "m"): -0.44, (3, "m"): -0.41}, **(ex or {})}
-        bind = {**{(n, s): {"h": -0.12, "m": 0.05}[s] - 0.01 * n for n in CHAIN for s in STATE}, **(bind or {})}
+        bind = {**{(n, s): {"h": -0.12, "m": 0.05}[s] - 0.01 * n for n in (*CHAIN, 4) for s in STATE}, **(bind or {})}
         R = [rec("i3", -893.0, None)]
         for (n, s), x in ex.items():
-            c, L = f"{CHAIN[n]}_{s}", -300.0 * n - (0.5 if s == "h" else 0.0); gL = L + 0.1 * n
+            c, L = f"{({**CHAIN, **FOUR})[n]}_{s}", -300.0 * n - (0.5 if s == "h" else 0.0); gL = L + 0.1 * n
             R += [rec(c, L, gL), rec("zn_" + c, L + w["w6"][0] - w["h2o"][0] + (x - 0.2) / EV, gL + w["w6"][1] - w["h2o"][1] + (x - W_STD) / EV), rec("i3_" + c, None if bind[n, s] is None else L - 893.0 + bind[n, s] / EV, None if bind[n, s] is None else L - 893.0,
                   drop={"opt A1": "꼴이 바뀜 (i3_away)"} if bind[n, s] is None else None)]
         R = [dict(r, **kw.get(r["종"], {})) for r in R]
-        return [{"schema": "zn_funnel_read/v1", "seal_sha256": k * 64, "species": [r for r in R if ("2r" in r["종"]) == (k == "b")]} for k in "ab"]
+        return [{"schema": "zn_funnel_read/v1", "seal_sha256": k * 64, "species": [r for r in R if {"b": "2r", "f": "4rrr"}.get(k, "") in r["종"] and (k != "a" or not re.search("2r|4rrr", r["종"]))]} for k in ("abf" if any(n == 4 for n, _ in ex) else "ab")]
     near = lambda x, y: abs(x - y) < 1e-6
     r = read(world(), known, w); T = r["표_eV"]
     chk(near(T["사슬 3 –COO⁻"]["교환_ΔG"], -0.41) and near(T["사슬 1 –COOH"]["교환_ΔG"], 0.10) and near(T["사슬 2 –COO⁻"]["교환_ΔE"], -0.64) and near(T["사슬 2 –COOH"]["I3_결합_E"], -0.14), "값: 거꾸로 만든 교환 ΔG · ΔE · I₃⁻ 결합이 되살아난다 (부호 · 물의 농도 몫)")
@@ -236,6 +247,14 @@ def selftest():
     calm = {(3, "h"): 0.05, (3, "m"): -0.43}
     a, b = read(world(calm, {(2, "m"): None, (3, "m"): None}), known, w), read(world(calm, {(3, "m"): None}), known, w)
     chk(a["말"].startswith("사슬 3") and a["변화_2→3_eV"]["I₃⁻ 결합 –COO⁻"] == "둘 다 안 붙음" and "안 붙음" in "\n".join(show(a)) and "하나만" in b["변화_2→3_eV"]["I₃⁻ 결합 –COO⁻"] and b["말"].startswith("사슬 4"), "I₃⁻ 가 떨어지면 '안 붙음' — 둘 다면 같은 결과 · 하나만이면 넘은 것")
+    c_ = read(world(calm, {(2, "m"): None}), known, w); chk(c_["변화_2→3_eV"]["I₃⁻ 결합 –COO⁻"] == "하나만 붙음" and near(c_["변화_2→3_eV"]["I₃⁻ 결합 –COOH"], -0.01), "I₃⁻ 가 짧은 쪽에서만 떨어져도 '하나만' · 변화의 부호는 긴 것 − 짧은 것")
+    # 사슬 4 — 카드의 원래 규칙 (3 → 4). 2 → 3 이 문턱을 넘은 세계에서 시작한다
+    jump = {(2, "h"): 0.20, (3, "h"): 0.05, (3, "m"): -0.43, (4, "h"): 0.06, (4, "m"): -0.45}; y = read(world(jump), known, w); y2 = read(world({**jump, (4, "h"): 0.13}), known, w); y3 = read(world(jump, {(4, "m"): None}), known, w)
+    chk(y["말"] == "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다" and near(y["변화_3→4_eV"]["교환 ΔG –COOH"], 0.01) and near(y["변화_2→3_eV"]["교환 ΔG –COOH"], -0.15) and near(y["표_eV"]["사슬 4 –COO⁻"]["교환_ΔG"], -0.45) and "사슬 3 → 4 의 변화" in show(y) and "변화_3→4_eV" not in r,
+        "사슬 4: 3 → 4 의 변화가 다 문턱 안이면 사슬 3 으로 굳힌다 (2 → 3 이 넘었어도)")
+    chk(y2["말"] == "사슬 5 를 더한다 — 문턱 (0.05 eV) 을 넘은 것: 교환 ΔG –COOH · 그 둘의 차 (–COO⁻ − –COOH)" and y3["말"].startswith("사슬 5") and "I₃⁻ 결합 –COO⁻" in y3["말"], "사슬 4: 3 → 4 도 넘으면 사슬 5 를 더한다")
+    half = world(jump); half[2] = dict(half[2], species=[x for x in half[2]["species"] if not x["종"].startswith("i3_")]); y4 = read(half, known, w); y5 = read(world(jump, i3_paa4rrr_h={"고른_것": {"카드": {"훑기_폭_eV": 0.07}}}), known, w)
+    chk("표_eV" not in y4 and y4["안_끝난_종"] == ["i3_paa4rrr_h (판독 없음)", "i3_paa4rrr_m (판독 없음)"] and y5["말"].startswith("아직") and "i3_paa4rrr_h (0.070 eV)" in y5["말"], "⛔음성: 사슬 4 의 종이 덜 왔거나 훑기 폭이 넓으면 판정하지 않는다")
     # 두 배로 늘린 종
     q = world(calm, zn_paa3rr_m={"고른_것": {"카드": {"훑기_폭_eV": 0.068}}}); r = read(q, known, w)
     chk(r["말"].startswith("아직") and "zn_paa3rr_m (0.068 eV)" in r["말"], "⛔음성: 두 묶음이 0.05 eV 넘게 다른데 시작을 안 늘렸으면 판정하지 않는다")
