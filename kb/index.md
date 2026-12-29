@@ -12,7 +12,7 @@
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-29 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-29 · `kb/reviews/agy_HA_reply_cascade_metal_site_card_2026_12_29.md` — agy (⚑보조) HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO · P0 여섯 (배치 셈의 한쪽 빈자리 · Cl 적은 상 · MPS₄ · 폭의 칸 겹침 · 호스트 배치 · 크기 확인) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-29 15:31 (사용자가 붙여 넣음 · 증거 Z…
-- 2026-12-29 · `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 대기 (3 절 다섯 칸 · 개정 1 확인) ·…
+- 2026-12-29 · `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …
 - 2026-12-29 · `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 · 둘째 판 (2026-12-29 · 결과 전에 고칠 것 …
 - 2026-12-29 · `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-29 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
@@ -313,7 +313,7 @@
 - `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` — GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-23 · 대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문…)
 - `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` — GY 처분표 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-24 · 대조 끝 · 사용자 답 대기 (5 절 둘) · 카드는 아직 안 고침 …)
 - `kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` — GZ 처분표 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-24 · 대조 끝 · ✅ 사용자 답 12-24 = 계산하지 않고 접는다 (D-…)
-- `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-29 · 대조 끝 · 사용자 답 대기 (3 절 다섯 칸 · 개정 1 확인) ·…)
+- `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-29 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
