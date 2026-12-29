@@ -21,8 +21,8 @@ def selftest():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import zn_chain as Q
     IODIDE = ("i3_paa2r_m", "i3_paa2r_h", "i3_paa3rr_m", "i3_paa3rr_h")
 
-    def page(ex3=(0.04, -0.43), i33=(-0.16, 0.05), i32=(-0.14, 0.03), wide=None, wd=None, again=None, args=()):
-        ex, i3 = {1: (0.10, -0.50), 2: (0.06, -0.44), 3: ex3}, {1: (-0.13, 0.04), 2: i32, 3: i33}
+    def page(ex3=(0.04, -0.43), i33=(-0.16, 0.05), i32=(-0.14, 0.03), wide=None, wd=None, again=None, args=(), four=False):
+        ex, i3 = {1: (0.10, -0.50), 2: (0.06, -0.44), 3: ex3, **({4: ex3} if four else {})}, {1: (-0.13, 0.04), 2: i32, 3: i33, 4: i33}
         tab = {(k, s): {"교환_ΔE": 0.0, "교환_ΔG": ex[k][j], "교환_ΔG_5+1": 0.0, "I3_결합_E": i3[k][j], "폭": {"토막": 0.0, "Zn": 0.02, "I3": 0.01}} for k in ex for j, s in enumerate("hm")}
         for (k, s, w), x in (wd or {}).items():
             tab[k, s]["폭"][w] = x
@@ -42,6 +42,7 @@ def selftest():
     ok(raw.count("<dt>") == 5 and 0 < t.index("먼저 알아 둘 말") < t.index("왜 길이부터 정하나") and "dl.words {" in raw, "낱말 풀이가 본문 앞에 있다")
     w0 = json.load(open(W)); json.dump({**w0, "먼저_시작": True}, open(W, "w")); t1, t2 = page()[1], page(ex3=(0.0, -0.52))[1]; json.dump(w0, open(W, "w"))
     ok("먼저 시작해 둔 PVDF 와 PAA 의 계산이 끝나면" in t1 and "교환 에너지를 구한다. 두 바인더" not in t1 and "단위 셋의 계산도 길이를 정한 뒤에 읽는다" in t2 and "그 뒤에 계산한다" not in t2 and "먼저 시작해 둔" not in t, "3 단계의 나머지를 먼저 시작했으면 그렇게 적는다")
+    rc, t, e, raw = page(ex3=(0.0, -0.52), four=True); ok(rc != 0 and not raw and "3 → 4 의 글은 따로" in e, "⛔음성: 사슬 4 의 값까지 든 판독이면 짓지 않는다 (사슬 3 으로 굳힌 까닭이 2 → 3 이 아니다)")
     rc, t, e, _ = page(ex3=(0.0, -0.52)); ok(rc == 0 and "문턱을 넘은 것은 2 개다" in t and "반복 단위 넷인 PAA 를 계산한다" in t, "사슬 4 를 더하는 글")
     rc, t, e, _ = page(wide={"zn_paa3rr_m": {"폭_eV": 0.03, "세트": "a + b"}}); ok(rc == 0 and "처음에 0.07 eV 어긋나서 시작 모양을 두 배로" in t and "차례를 잘못" not in t, "두 배로 늘린 Zn 종")
     rc, t, e, _ = page(wide=W5); ok(rc != 0 and "--again" in e, "⛔음성: I₃⁻ 네 종을 다시 찾았는데 그 판독을 안 주면 짓지 않는다")
@@ -78,6 +79,8 @@ a = ap.parse_args()
 d = json.load(open(a.reading, encoding="utf-8")); T, D, say = d["표_eV"], d["변화_2→3_eV"], d["말"]
 if say.startswith("아직"):
     sys.exit("판정이 아직이다: " + say)
+if "변화_3→4_eV" in d or any(k.startswith("사슬 4") for k in T):      # 말이 '사슬 3 으로 굳힌다' 로 같아도 까닭이 다르다 (2 → 3 이 아니라 3 → 4)
+    sys.exit("사슬 4 의 값까지 든 판독이다 — 이 글은 사슬 1 · 2 · 3 의 판정만 안다. 3 → 4 의 글은 따로 짓는다")
 FIX = say.startswith("사슬 3 으로 굳힌다")
 assert FIX or say.startswith("사슬 4 를 더한다"), say
 LIMIT = 0.05

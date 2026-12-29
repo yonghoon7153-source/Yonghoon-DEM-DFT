@@ -273,6 +273,8 @@ def step2(reading, kept, date, again=None, root=REPO):
     d = json.load(open(os.path.join(root, reading), encoding="utf-8"))
     if d["말"].startswith("아직"):
         raise Refuse("판독이 아직이다: " + d["말"])
+    if "변화_3→4_eV" in d or len(d["표_eV"]) != len(CHAIN2) * len(FORM2):
+        raise Refuse("사슬 1 · 2 · 3 의 판독이 아니다 — 이 묶음의 표는 길이 셋만 안다")
     ix = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"]
     redo = sorted(n for n in d["두_배로_늘린_종"] if n.startswith("i3_"))
     say = json.load(open(os.path.join(root, again), encoding="utf-8"))["점수의_확인"] if again else {}
@@ -675,6 +677,8 @@ def selftest():
     seal2()
     json.dump({**D2, "말": "아직 — 안 끝난 종 1 개"}, open(os.path.join(d, "c2.json"), "w", encoding="utf-8"), ensure_ascii=False)
     chk(refuses(lambda: step2("c2.json", "kept2", "2026-01-03", "g.json", d), "아직이다"), "2 단계: 덜 끝난 판독")
+    for more in ({"변화_3→4_eV": {}}, {"표_eV": {**tab2, "사슬 4 –COOH": tab2["사슬 3 –COOH"]}}):
+        json.dump({**D2, **more}, open(os.path.join(d, "c3.json"), "w", encoding="utf-8"), ensure_ascii=False); chk(refuses(lambda: step2("c3.json", "kept2", "2026-01-03", "g.json", d), "길이 셋만"), "2 단계: 사슬 4 의 값까지 든 판독")
     chk(refuses(lambda: tables2({**r2, "변화_2→3_eV": {**r2["변화_2→3_eV"], "x": 0.0}}, []), "줄이 다르다"), "2 단계: 모르는 변화의 줄")
     chk(refuses(lambda: files({**r2, "자료": [dict(x, 구조="kept2/paa1_h.xyz", 전하=0) if x["종"] == "i3_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조 ['13_"), "2 단계: I 가 없는 구조를 I₃⁻ 라고 적음")
     open(os.path.join(k2, "zn_paa1_h.xyz"), "w").write(open(os.path.join(REPO, "db/inputs/zn_step4_2026_12_28/starts/coo_w4__A1.xyz")).read())
