@@ -1,0 +1,1957 @@
+{
+ "slug": "shi2025_mpm_sand_rubber_mixture_deformable_grains_dem_like_contact_biaxial",
+ "dpi": 300,
+ "maxpx": 2500,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Schematic of interparticle contact and contact model. (a) Two bodies in contact, (b) contact forces between two contacting particles and (c) a linear contact model with Coulomb’s friction.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    224
+   ],
+   "w": 2471,
+   "h": 944,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Two-dimensional Hertz contact problem: (a) geometry and loading condition; (b) MPM discretization around the contact region.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    66,
+    552,
+    229
+   ],
+   "w": 2471,
+   "h": 794,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Comparison of contact pressure between numerical simulation and analytical solution.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    245,
+    291,
+    483.5
+   ],
+   "w": 1373,
+   "h": 1326,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Contour of (a) vertical displacement and (b) vertical stress at the final state.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    29.5,
+    552,
+    171
+   ],
+   "w": 2471,
+   "h": 689,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Model setting for compression of single rubber grain: (a) geometry and (b) MPM discretization.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    190,
+    552,
+    385
+   ],
+   "w": 2471,
+   "h": 949,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 The normalized loading force for the single grain compression.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    404,
+    291,
+    620.5
+   ],
+   "w": 1373,
+   "h": 1204,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "FIGURE 7 The displacement field of the rubber grain in the (a) x and (b) y directions at ε = 13%.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    29.5,
+    552,
+    201
+   ],
+   "w": 2471,
+   "h": 835,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "FIGURE 8 Contour of (a) vertical stress σyy and (b) shear stress τxy at ε = 13%.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    224,
+    552,
+    397.5
+   ],
+   "w": 2471,
+   "h": 845,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "FIGURE 9 Model setting for modeling the one-dimensional compression of specimen: (a) geometry and boundary conditions and (b) MPM discretization of SRM and loading devices.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    420,
+    552,
+    652
+   ],
+   "w": 2471,
+   "h": 1129,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "FIGURE 10 The packing fraction of specimen particles during the loading process.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30.5,
+    291,
+    259
+   ],
+   "w": 1373,
+   "h": 1270,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 10,
+   "file": "fig_11.png",
+   "caption": "FIGURE 11 Snapshots of vertical stress σyy during the compaction.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    29.5,
+    552,
+    214
+   ],
+   "w": 2471,
+   "h": 898,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 10,
+   "file": "fig_12.png",
+   "caption": "FIGURE 12 The functional relationship between the normalized total strain energy U/DHLμ and the packing fraction Φ.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    232,
+    291,
+    455
+   ],
+   "w": 1373,
+   "h": 1240,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 10,
+   "file": "fig_13.png",
+   "caption": "FIGURE 13 Model setting for modeling the one-dimensional compression of SRM.",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    234,
+    552,
+    548
+   ],
+   "w": 1379,
+   "h": 1745,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 11,
+   "file": "fig_14.png",
+   "caption": "FIGURE 14 The applied loading force on the rigid loading plate.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    291,
+    230.5
+   ],
+   "w": 1373,
+   "h": 1115,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 12,
+   "file": "fig_15.png",
+   "caption": "FIGURE 15 Snapshots of vertical stress σyy during the compaction for RC = (a) 10%, (b) 30%, and (c) 50%, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    29.5,
+    552,
+    530
+   ],
+   "w": 2471,
+   "h": 2434,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 13,
+   "file": "fig_16.png",
+   "caption": "FIGURE 16 Localized magnified views of specimens with (a) RC = 00% and (b) 20% at the final loading step (ε = 0.22). (Blue points represent material points constituting sand particles, red points represent material points constituting rubber particles, and orange, green, and blue segments represent S −S, S −R, and R −R contacts, respectively.)",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    260.5
+   ],
+   "w": 2471,
+   "h": 1122,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 13,
+   "file": "fig_17.png",
+   "caption": "FIGURE 17 Mechanical CN: (a) Total CN, (b) rubber-rubber contacts, (c) sand-rubber contacts, and (d) sand-sand contacts.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    281,
+    552,
+    615.5
+   ],
+   "w": 2471,
+   "h": 1628,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f18",
+   "kind": "figure",
+   "label": "18",
+   "page": 14,
+   "file": "fig_18.png",
+   "caption": "FIGURE 18 Model setting for modeling the biaxial compression of SRM: (a) geometry and boundary conditions; (b) MPM discretization of SRM and loading devices.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    296
+   ],
+   "w": 2471,
+   "h": 1294,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f19",
+   "kind": "figure",
+   "label": "19",
+   "page": 14,
+   "file": "fig_19.png",
+   "caption": "FIGURE 19 (a) Localized magnified views of specimens and (b) applying confining pressure on the material point on the outside of the rubber membrane.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    312,
+    291,
+    536.5
+   ],
+   "w": 1373,
+   "h": 1248,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f20",
+   "kind": "figure",
+   "label": "20",
+   "page": 14,
+   "file": "fig_20.png",
+   "caption": "FIGURE 20 The applied loading force on the rigid plate (σc = 40 kPa).",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    314,
+    552,
+    546
+   ],
+   "w": 1379,
+   "h": 1290,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f21",
+   "kind": "figure",
+   "label": "21",
+   "page": 15,
+   "file": "fig_21.png",
+   "caption": "FIGURE 21 Loading force under varying confining pressures for RC = (a) 10%, (b) 30%, and (c) 50%.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    204.5
+   ],
+   "w": 2471,
+   "h": 850,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f22",
+   "kind": "figure",
+   "label": "22",
+   "page": 15,
+   "file": "fig_22.png",
+   "caption": "FIGURE 22 The snapshots of the SRM specimen (RC = 50%, σc = 40 kPa) at different stages.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    237,
+    552,
+    698.5
+   ],
+   "w": 2471,
+   "h": 2244,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f23",
+   "kind": "figure",
+   "label": "23",
+   "page": 16,
+   "file": "fig_23.png",
+   "caption": "FIGURE 23 Vertical stress σyy distribution of SRM specimen (RC = 50%, σc = 40 kPa) when cumulative compressive strain ε = (a) 0, (b) 0.07, (c) 0.15, and (d) 0.22.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    474
+   ],
+   "w": 2471,
+   "h": 2160,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f24",
+   "kind": "figure",
+   "label": "24",
+   "page": 16,
+   "file": "fig_24.png",
+   "caption": "FIGURE 24 (a) Strain energy of specimens with different RC at various loading stages under a confining pressure of 20 kPa; (b) Strain energy of specimens with different RC values at the final loading stage under different confining pressures σc.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    500,
+    552,
+    696.5
+   ],
+   "w": 2471,
+   "h": 956,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f25",
+   "kind": "figure",
+   "label": "25",
+   "page": 17,
+   "file": "fig_25.png",
+   "caption": "FIGURE 25 Coordination number with different RC and confining pressures: (a) total CN, (b) sand-rubber contacts, (c) rubber-rubber contacts, (d) sand-sand contacts.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    379
+   ],
+   "w": 2471,
+   "h": 1698,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f26",
+   "kind": "figure",
+   "label": "26",
+   "page": 18,
+   "file": "fig_26.png",
+   "caption": "FIGURE 26 Contact anisotropy response of SRM specimens with different RC values at the final loading stage with different confining pressures: (a) Overall contacts, (b) rubber-rubber contacts, (c) sand-sand contacts, and (d) sand-rubber contacts.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    378
+   ],
+   "w": 2471,
+   "h": 1693,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "f27",
+   "kind": "figure",
+   "label": "27",
+   "page": 19,
+   "file": "fig_27.png",
+   "caption": "FIGURE 27 (a) The variation in the proportion of weak force contacts in the entire contact network during the loading process; (b) The isotropy of the weak contact network at the end of loading for SRM with different RC under various confining pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    30,
+    552,
+    239
+   ],
+   "w": 2471,
+   "h": 1017,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭의 이웃 단 · 쪽 머리말이 섞이거나 캡션이 잘려 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 축 · 패널 글자 · 범례 · 캡션 끝 줄 확인 (내려받기 표시 없음)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 9,
+   "file": "tab_1.png",
+   "caption": "Table 1. Material parameters used for MPM modeling in one-dimensional compression.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    277.5,
+    291,
+    358.5
+   ],
+   "w": 1373,
+   "h": 451,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 단 전체라 표 제목 줄부터 끝 괘선까지만 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 11,
+   "file": "tab_2.png",
+   "caption": "Table 2. Material parameters used for MPM modeling in biaxial compression.",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    31,
+    552,
+    127
+   ],
+   "w": 1379,
+   "h": 534,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 단 전체라 표 제목 줄부터 끝 괘선까지만 다시 자름",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 2,
+   "file": "eq_01.png",
+   "caption": "식 (1) — 운동량 보존 (지금 배치)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    645,
+    552,
+    666
+   ],
+   "w": 1376,
+   "h": 117,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 3,
+   "file": "eq_02.png",
+   "caption": "식 (2) — 약한 꼴",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    47,
+    291,
+    109.5
+   ],
+   "w": 1376,
+   "h": 348,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "(3)",
+   "page": 3,
+   "file": "eq_03.png",
+   "caption": "식 (3) — 물질점 → 격자 운동량 (TPIC · 속도 기울기까지 싣는다)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    424,
+    291,
+    459
+   ],
+   "w": 1376,
+   "h": 195,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "(4)",
+   "page": 3,
+   "file": "eq_04.png",
+   "caption": "식 (4) — 격자 마디의 운동 방정식",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    568,
+    291,
+    588
+   ],
+   "w": 1376,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq5",
+   "kind": "equation",
+   "label": "(5)",
+   "page": 3,
+   "file": "eq_05.png",
+   "caption": "식 (5) — 내부력",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    621,
+    291,
+    646
+   ],
+   "w": 1376,
+   "h": 139,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq6",
+   "kind": "equation",
+   "label": "(6)",
+   "page": 3,
+   "file": "eq_06.png",
+   "caption": "식 (6) — 외력",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    650,
+    291,
+    679
+   ],
+   "w": 1376,
+   "h": 162,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq7",
+   "kind": "equation",
+   "label": "(7)",
+   "page": 3,
+   "file": "eq_07.png",
+   "caption": "식 (7) — 마디 힘의 합 (감쇠와 접촉을 더하기 전)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    680,
+    291,
+    698
+   ],
+   "w": 1376,
+   "h": 101,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq8",
+   "kind": "equation",
+   "label": "(8)",
+   "page": 3,
+   "file": "eq_08.png",
+   "caption": "식 (8) — 점성 감쇠력 (α_D · h = √2Δp)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    83,
+    552,
+    117
+   ],
+   "w": 1376,
+   "h": 189,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq9",
+   "kind": "equation",
+   "label": "(9)",
+   "page": 3,
+   "file": "eq_09.png",
+   "caption": "식 (9) — 마디 힘의 합 = 내부력 + 외력 + 감쇠 + 접촉력",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    190,
+    552,
+    208
+   ],
+   "w": 1376,
+   "h": 101,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq10",
+   "kind": "equation",
+   "label": "(10)",
+   "page": 3,
+   "file": "eq_10.png",
+   "caption": "식 (10) — 마디 운동량 갱신",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    246,
+    552,
+    264
+   ],
+   "w": 1376,
+   "h": 101,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq11",
+   "kind": "equation",
+   "label": "(11)",
+   "page": 3,
+   "file": "eq_11.png",
+   "caption": "식 (11) — PIC–FLIP 섞음 (α_pic)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    431,
+    552,
+    449
+   ],
+   "w": 1376,
+   "h": 101,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq12",
+   "kind": "equation",
+   "label": "(12)",
+   "page": 3,
+   "file": "eq_12.png",
+   "caption": "식 (12) — PIC 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    455,
+    552,
+    478
+   ],
+   "w": 1376,
+   "h": 129,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq13",
+   "kind": "equation",
+   "label": "(13)",
+   "page": 3,
+   "file": "eq_13.png",
+   "caption": "식 (13) — FLIP 속도 (인쇄된 첫 항이 마디 속도 v_I)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    481,
+    552,
+    506
+   ],
+   "w": 1376,
+   "h": 140,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq14",
+   "kind": "equation",
+   "label": "(14)",
+   "page": 3,
+   "file": "eq_14.png",
+   "caption": "식 (14) — 물질점 위치 갱신 (인쇄된 식에 vΔt 항이 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    561,
+    552,
+    593
+   ],
+   "w": 1376,
+   "h": 179,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq15",
+   "kind": "equation",
+   "label": "(15)",
+   "page": 3,
+   "file": "eq_15.png",
+   "caption": "식 (15) — CFL 한계 Δt_cr = dx/c",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    676,
+    552,
+    704
+   ],
+   "w": 1376,
+   "h": 157,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq16",
+   "kind": "equation",
+   "label": "(16)",
+   "page": 4,
+   "file": "eq_16.png",
+   "caption": "식 (16) — 파속 c (평면변형 · 3D 의 종파)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    266,
+    291,
+    302
+   ],
+   "w": 1376,
+   "h": 201,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq17",
+   "kind": "equation",
+   "label": "(17)",
+   "page": 4,
+   "file": "eq_17.png",
+   "caption": "식 (17) — neo-Hookean 변형 에너지",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    413,
+    291,
+    441
+   ],
+   "w": 1376,
+   "h": 156,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq18",
+   "kind": "equation",
+   "label": "(18)",
+   "page": 4,
+   "file": "eq_18.png",
+   "caption": "식 (18) — Cauchy 응력 (등적 분리 꼴)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    526,
+    291,
+    558
+   ],
+   "w": 1376,
+   "h": 178,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq19",
+   "kind": "equation",
+   "label": "(19)",
+   "page": 4,
+   "file": "eq_19.png",
+   "caption": "식 (19) — 겹침 δ = R_i + R_j − d_ij",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    334,
+    552,
+    353
+   ],
+   "w": 1376,
+   "h": 107,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq20",
+   "kind": "equation",
+   "label": "(20)",
+   "page": 4,
+   "file": "eq_20.png",
+   "caption": "식 (20) — 접촉 힘을 받은 i 의 이동",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    459,
+    552,
+    488
+   ],
+   "w": 1376,
+   "h": 162,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq21",
+   "kind": "equation",
+   "label": "(21)",
+   "page": 4,
+   "file": "eq_21.png",
+   "caption": "식 (21) — 접촉 힘을 받은 j 의 이동",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    489,
+    552,
+    517
+   ],
+   "w": 1376,
+   "h": 157,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq22",
+   "kind": "equation",
+   "label": "(22)",
+   "page": 4,
+   "file": "eq_22.png",
+   "caption": "식 (22) — 침투를 0 으로 만드는 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    600,
+    552,
+    636
+   ],
+   "w": 1376,
+   "h": 201,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq23",
+   "kind": "equation",
+   "label": "(23)",
+   "page": 4,
+   "file": "eq_23.png",
+   "caption": "식 (23) — 그 조건을 푼 접촉 힘 (1/Δt²)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    658,
+    552,
+    701
+   ],
+   "w": 1376,
+   "h": 240,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq24",
+   "kind": "equation",
+   "label": "(24)",
+   "page": 5,
+   "file": "eq_24.png",
+   "caption": "식 (24) — Coulomb 접선 힘 (첫 꼴)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    51,
+    291,
+    93
+   ],
+   "w": 1376,
+   "h": 234,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq25",
+   "kind": "equation",
+   "label": "(25)",
+   "page": 5,
+   "file": "eq_25.png",
+   "caption": "식 (25) — 접선 방향",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    140,
+    291,
+    178
+   ],
+   "w": 1376,
+   "h": 212,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq26",
+   "kind": "equation",
+   "label": "(26)",
+   "page": 5,
+   "file": "eq_26.png",
+   "caption": "식 (26) — 상대 접선 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    178,
+    291,
+    222
+   ],
+   "w": 1376,
+   "h": 246,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq27",
+   "kind": "equation",
+   "label": "(27)",
+   "page": 5,
+   "file": "eq_27.png",
+   "caption": "식 (27) — 실제로 쓰려고 바꾼 접선 힘 (k_T × 속도 · 상한 μ_f f_N)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    283,
+    291,
+    318
+   ],
+   "w": 1376,
+   "h": 195,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq28",
+   "kind": "equation",
+   "label": "(28)",
+   "page": 5,
+   "file": "eq_28.png",
+   "caption": "식 (28) — 선형 법선 힘 k_N δ n",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    361,
+    291,
+    380
+   ],
+   "w": 1376,
+   "h": 107,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq29",
+   "kind": "equation",
+   "label": "(29)",
+   "page": 5,
+   "file": "eq_29.png",
+   "caption": "식 (29) — 법선 강성 k_N",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    450,
+    291,
+    484
+   ],
+   "w": 1376,
+   "h": 189,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq30",
+   "kind": "equation",
+   "label": "(30)",
+   "page": 5,
+   "file": "eq_30.png",
+   "caption": "식 (30) — 접선 강성 k_T",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    484,
+    291,
+    515
+   ],
+   "w": 1376,
+   "h": 174,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq31",
+   "kind": "equation",
+   "label": "(31)",
+   "page": 5,
+   "file": "eq_31.png",
+   "caption": "식 (31) — Hertz 접촉 압력 p_c 와 b (b 는 접촉 반폭)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    163,
+    552,
+    199
+   ],
+   "w": 1376,
+   "h": 201,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq32",
+   "kind": "equation",
+   "label": "(32)",
+   "page": 6,
+   "file": "eq_32.png",
+   "caption": "식 (32) — 누적 압축 변형 ε = −ln(1 − δ/H)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    655,
+    291,
+    690
+   ],
+   "w": 1376,
+   "h": 196,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq33",
+   "kind": "equation",
+   "label": "(33)",
+   "page": 10,
+   "file": "eq_33.png",
+   "caption": "식 (33) — 역학적 배위수 Z_m",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    637,
+    552,
+    668
+   ],
+   "w": 1376,
+   "h": 174,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "eq34",
+   "kind": "equation",
+   "label": "(34)",
+   "page": 18,
+   "file": "eq_34.png",
+   "caption": "식 (34) — 구조 텐서 Φ_ij (접촉 법선만 · 힘의 크기는 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    600,
+    291,
+    638
+   ],
+   "w": 1376,
+   "h": 212,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 식 번호 · 위아래 잘림 확인"
+  },
+  {
+   "key": "txt_p1_abstract_multiple_meshes_claims",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract_multiple_meshes_claims.png",
+   "caption": "초록: 알갱이마다의 격자 · DEM 꼴 접촉 · 막 · \"more uniform contact force distribution\"",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    358.5,
+    552,
+    556
+   ],
+   "w": 2117,
+   "h": 824,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_dem_rigid_lower_stiffness_limit",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_dem_rigid_lower_stiffness_limit.png",
+   "caption": "DEM 연구의 대부분이 고무를 굳기만 낮춘 단단한 입자로 다룬다는 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    386.4,
+    291,
+    499.9
+   ],
+   "w": 1032,
+   "h": 474,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_fem_mesh_distortion_multibody_cost",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_fem_mesh_distortion_multibody_cost.png",
+   "caption": "유한요소의 한계: 큰 변형에서 메시가 찌그러지고 여러 물체의 접촉이 비싸다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    604.1,
+    291,
+    706.1
+   ],
+   "w": 1032,
+   "h": 427,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_contact_radius_half_spacing",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_contact_radius_half_spacing.png",
+   "caption": "물질점 = 처음 간격의 절반을 반지름으로 갖는 원 · 앞선 비슷한 시도 둘",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    246.6,
+    552,
+    325.7
+   ],
+   "w": 1032,
+   "h": 331,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_two_normal_forces_linear_used",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_two_normal_forces_linear_used.png",
+   "caption": "법선 힘은 식 23 이라고 적고 이어서 식 28 로도 셈할 수 있다고 적는다 · \"the linear force-displacement contact model is used\"",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    326.0,
+    291,
+    445.1
+   ],
+   "w": 1032,
+   "h": 497,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_edge_points_only_rotation",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_edge_points_only_rotation.png",
+   "caption": "접촉 힘은 알갱이 가장자리의 물질점에서만 · 구름 저항 불필요",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    524.0,
+    291,
+    637.5
+   ],
+   "w": 1032,
+   "h": 474,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_hertz_setup_minor_discrepancies",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_hertz_setup_minor_discrepancies.png",
+   "caption": "Hertz 시험의 조건과 저자의 평가 (minor discrepancies)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    247.4,
+    552,
+    555.7
+   ],
+   "w": 1032,
+   "h": 1286,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_6_effective_plane_strain_parameters",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_6_effective_plane_strain_parameters.png",
+   "caption": "등가 물성을 \"plane-strain\" 이라 부르는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    604.2,
+    552,
+    729.1
+   ],
+   "w": 1032,
+   "h": 710,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      304.5,
+      604.2,
+      552,
+      729.1
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      43.5,
+      500.4,
+      291,
+      545.1
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단 · 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_benchmark_parameters_plate_speed",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_benchmark_parameters_plate_speed.png",
+   "caption": "격자 0.002 m · 시간 간격 · 물성 · 마찰 · 감쇠 · 판 속도 0.005 m/s",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    648.5,
+    291,
+    716.2
+   ],
+   "w": 1032,
+   "h": 623,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      43.5,
+      648.5,
+      291,
+      716.2
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      304.5,
+      404.5,
+      552,
+      485.8
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단 · 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p7_no_precompaction_packing_fraction",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_no_precompaction_packing_fraction.png",
+   "caption": "중력 없음 · 미리 누르지 않음 · Φ 의 정의 (물질점 부피의 합)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    498.3,
+    552,
+    646.2
+   ],
+   "w": 1032,
+   "h": 617,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_9_strain_energy_minor_discrepancies",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_9_strain_energy_minor_discrepancies.png",
+   "caption": "변형 에너지 견줌에 대한 저자의 평가",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    704.2,
+    291,
+    726.1
+   ],
+   "w": 1032,
+   "h": 466,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      43.5,
+      704.2,
+      291,
+      726.1
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      304.5,
+      669.9,
+      552,
+      726.1
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      43.5,
+      381.4,
+      291,
+      414.7
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단 · 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_model_size_hardware_runtime",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_model_size_hardware_runtime.png",
+   "caption": "판은 속도를 주고 응력은 셈하지 않음 · 물질점 160,000 개 넘음 · RTX 4080 · 2200 만 걸음 · 5 시간",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    627.1,
+    291,
+    729.1
+   ],
+   "w": 1032,
+   "h": 532,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      43.5,
+      627.1,
+      291,
+      729.1
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      304.5,
+      28.0,
+      552,
+      53.0
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단 · 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_membrane_stiffness_repeated_testing",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_membrane_stiffness_repeated_testing.png",
+   "caption": "막의 굳기를 \"repeated testing\" 으로 정함 · 물질점 10 겹",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    145.4,
+    552,
+    304.7
+   ],
+   "w": 1032,
+   "h": 665,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_confining_pressure_on_outer_layer",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_confining_pressure_on_outer_layer.png",
+   "caption": "★ 옆 압력을 거는 법: 바깥 겹에 막 면에 수직인 일정 압력 · 이웃 두 점의 수직이등분선 · 모양 함수로 격자 외력에",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    294.3,
+    552,
+    533.8
+   ],
+   "w": 1032,
+   "h": 999,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p12_smaller_reactive_force_claim",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_smaller_reactive_force_claim.png",
+   "caption": "1D 와 이축의 차이를 막의 유연함으로 풀이 (\"generating a smaller reactive force\")",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    647.6,
+    291,
+    726.7
+   ],
+   "w": 1032,
+   "h": 470,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      43.5,
+      647.6,
+      291,
+      726.7
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      304.5,
+      544.5,
+      552,
+      577.8
+     ]
+    }
+   ],
+   "manual_crop": "카드가 근거로 인용한 문단 · 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p18_fewer_grains_higher_anisotropy",
+   "kind": "text",
+   "label": "",
+   "page": 18,
+   "file": "txt_p18_fewer_grains_higher_anisotropy.png",
+   "caption": "이방성이 큰 까닭으로 알갱이가 크고 적다는 것을 든다",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    429.9,
+    552,
+    533.1
+   ],
+   "w": 1032,
+   "h": 431,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p18_rubber_uniform_orientation_claim",
+   "kind": "text",
+   "label": "",
+   "page": 18,
+   "file": "txt_p18_rubber_uniform_orientation_claim.png",
+   "caption": "RC 가 늘면 접촉 방향이 고르게 된다는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    544.5,
+    552,
+    635.0
+   ],
+   "w": 1032,
+   "h": 378,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p19_weak_ratio_fluctuation_loading_rate",
+   "kind": "text",
+   "label": "",
+   "page": 19,
+   "file": "txt_p19_weak_ratio_fluctuation_loading_rate.png",
+   "caption": "약한 접촉 몫의 흔들림 · 판 속도 0.005 m/s 가 응력파를 낳는다는 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    452.8,
+    291,
+    669.4
+   ],
+   "w": 1032,
+   "h": 904,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p20_conclusion_c_uniform_forces",
+   "kind": "text",
+   "label": "",
+   "page": 20,
+   "file": "txt_p20_conclusion_c_uniform_forces.png",
+   "caption": "결론 (c): 이방성 감소를 접촉 힘의 고른 분포로 읽는다",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    88.5,
+    291,
+    202.0
+   ],
+   "w": 1032,
+   "h": 474,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p20_limits_two_dimensional_circular",
+   "kind": "text",
+   "label": "",
+   "page": 20,
+   "file": "txt_p20_limits_two_dimensional_circular.png",
+   "caption": "저자의 한계: 2D · 원형 알갱이 · 파쇄 없음 · 3D 는 다음 일",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    397.8,
+    291,
+    465.5
+   ],
+   "w": 1032,
+   "h": 283,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "카드가 근거로 인용한 문단",
+   "viewed": true,
+   "viewed_how": "PNG 를 열어 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 스물아홉 장을 모두 다시 자르고 식 34 와 근거 문단을 더했다. PDF 가장자리의 내려받기 표시는 넣지 않았다."
+}
