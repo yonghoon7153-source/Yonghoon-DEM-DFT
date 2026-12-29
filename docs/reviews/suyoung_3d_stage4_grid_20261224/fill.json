@@ -1,6 +1,6 @@
 {
  "commit": "809a2b177ea901bb583087d23c479a3e2ea3a396",
- "mu05": null,
- "mu00": null,
- "from": null
+ "mu05": 0.426,
+ "mu00": 0.556,
+ "from": "judge_stage3.json sha256 2e40ac863c553028ad2dda318a3d23ea4a10228f22940e296b71d8d029880773"
 }

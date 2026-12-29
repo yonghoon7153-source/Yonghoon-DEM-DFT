@@ -340,8 +340,8 @@ cat > "$S4_DIR/plan.json" <<'S4_PLAN_JSON_END'
  "read_if": {"recount": 0.001, "inside": 0.01},
  "map_voxel_um": 0.125,
  "pairs_within": 1.2,
- "yield_gpa": {"mu05": null, "mu00": null},
- "yield_from": null,
+ "yield_gpa": {"mu05": 0.426, "mu00": 0.556},
+ "yield_from": "judge_stage3.json sha256 2e40ac863c553028ad2dda318a3d23ea4a10228f22940e296b71d8d029880773",
  "fit": {"run": "s202_c14", "steps": 400, "again": 2, "most_s": 1800, "slower": 1.46},
  "box": {"lx_um": 20.0, "ly_um": 20.0, "lz_um": 18.0, "d_am_um": 6.0, "d_se_um": 1.0, "am_wt_frac": 0.8, "n_am_target": 16, "dens_gen": "lab20261014"},
  "packs": {
@@ -361,20 +361,20 @@ cat > "$S4_DIR/plan.json" <<'S4_PLAN_JSON_END'
   "grids": [8, 12, 14],
   "lines": {"left_over": 0.05, "scatter": 0.016, "repeats_lost": 2, "old": {"share": 0.05, "solid": 0.01}, "friction": {"share": 0.05, "solid": 0.01}, "speed": {"share": 0.025, "solid": 0.005}, "se_part": 0.1, "few_grains": 5, "mean": 0.05},
   "runs": [
-   {"run": "s202_c8", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s101_c8", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s202_c12", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s101_c12", "pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s202_c8_x", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.5, 0.0], "lid": "main"},
-   {"run": "s202_c8_y", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.5], "lid": "main"},
-   {"run": "s202_c8_xy", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.5, 0.5], "lid": "main"},
-   {"run": "s101_c8_xy", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.5, 0.5], "lid": "main"},
-   {"run": "s202_c8_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s202_c8_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s202_c8_slow", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "half"},
-   {"run": "s202_c14", "pack": "s202", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"},
-   {"run": "s202_c12_xy", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.5, 0.5], "lid": "main"},
-   {"run": "s101_c14", "pack": "s101", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main"}
+   {"run": "s202_c8", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s101_c8", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c12", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s101_c12", "pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_x", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.0], "lid": "main"},
+   {"run": "s202_c8_y", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.5], "lid": "main"},
+   {"run": "s202_c8_xy", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s101_c8_xy", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s202_c8_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_slow", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "half"},
+   {"run": "s202_c14", "pack": "s202", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c12_xy", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s101_c14", "pack": "s101", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}
   ]
  }
 }
@@ -382,5 +382,5 @@ S4_PLAN_JSON_END
 S4_SUMS='abd5c71e7f9a4362dcf48be16240cfea  s4_tool.sh
 7a6f4cb05f6ee55e19de678e179e5483  s4_job.sh
 33a6502bfb8ecd305aa3c82f3a694b59  s3_run.py
-3616cdfc2b5c9fb48aad3a0c0a1bddc5  plan.json'
+fe0034983a715895c96eba7659aaf83c  plan.json'
 if (cd "$S4_DIR" && printf '%s\n' "$S4_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S4_REPO" > "$S4_DIR/code_source.txt"; bash "$S4_DIR/s4_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

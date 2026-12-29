@@ -1,0 +1,1 @@
+2026-12-29T05:23:58Z room of mu05_y40_p1 given to q_hold2: {'colours': 18} (state with 18 colours, the plan has 15); plan, code and spec untouched

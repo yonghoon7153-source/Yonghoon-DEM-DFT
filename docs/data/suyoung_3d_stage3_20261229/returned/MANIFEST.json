@@ -1,0 +1,180 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE3_PURE_SE",
+ "physics_result": false,
+ "stage": "3",
+ "made": "2026-12-29T07:04:29Z",
+ "complete": true,
+ "ending": "VALUE",
+ "plan_sha256": "e6f3056c26f6d790adfd1a8a281208275b4f801624530de81f3c566f2c5fd1b7",
+ "runner_sha256": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3",
+ "left_on_the_server": [
+  {
+   "file": "confirm_p1.part1.frames.jsonl",
+   "bytes": 9727533
+  },
+  {
+   "file": "confirm_p1.part2.frames.jsonl",
+   "bytes": 1017623
+  },
+  {
+   "file": "confirm_p1.part2.state_end_hold.npz",
+   "bytes": 1353271949
+  },
+  {
+   "file": "confirm_p2.part1.frames.jsonl",
+   "bytes": 10096067
+  },
+  {
+   "file": "confirm_p2.part2.frames.jsonl",
+   "bytes": 309580
+  },
+  {
+   "file": "confirm_p2.part2.state_end_hold.npz",
+   "bytes": 1353271613
+  },
+  {
+   "file": "confirm_p3.part1.frames.jsonl",
+   "bytes": 9910568
+  },
+  {
+   "file": "confirm_p3.part2.frames.jsonl",
+   "bytes": 858804
+  },
+  {
+   "file": "confirm_p3.part2.state_end_hold.npz",
+   "bytes": 1353271985
+  },
+  {
+   "file": "mu00_y40_p1.part1.frames.jsonl",
+   "bytes": 10436012
+  },
+  {
+   "file": "mu00_y49_p1.part1.frames.jsonl",
+   "bytes": 4363605
+  },
+  {
+   "file": "mu00_y49_p1.part2.frames.jsonl",
+   "bytes": 4952840
+  },
+  {
+   "file": "mu00_y60_p1.part1.frames.jsonl",
+   "bytes": 9207203
+  },
+  {
+   "file": "mu05_y33_p1.part1.frames.jsonl",
+   "bytes": 9651924
+  },
+  {
+   "file": "mu05_y33_p1.part2.frames.jsonl",
+   "bytes": 1874518
+  },
+  {
+   "file": "mu05_y33_p1.part2.state_end_hold.npz",
+   "bytes": 1353270365
+  },
+  {
+   "file": "mu05_y33_p2.part1.frames.jsonl",
+   "bytes": 9652951
+  },
+  {
+   "file": "mu05_y33_p2.part2.frames.jsonl",
+   "bytes": 1807951
+  },
+  {
+   "file": "mu05_y33_p3.part1.frames.jsonl",
+   "bytes": 9609912
+  },
+  {
+   "file": "mu05_y33_p3.part2.frames.jsonl",
+   "bytes": 1841150
+  },
+  {
+   "file": "mu05_y40_p1.part1.frames.jsonl",
+   "bytes": 9850062
+  },
+  {
+   "file": "mu05_y40_p1.part2.frames.jsonl",
+   "bytes": 965990
+  },
+  {
+   "file": "mu05_y40_p1.part3.frames.jsonl",
+   "bytes": 24039
+  },
+  {
+   "file": "mu05_y40_p1.part3.state_end_hold.npz",
+   "bytes": 1353277625
+  },
+  {
+   "file": "mu05_y40_p2.part1.frames.jsonl",
+   "bytes": 9445939
+  },
+  {
+   "file": "mu05_y40_p2.part2.frames.jsonl",
+   "bytes": 692062
+  },
+  {
+   "file": "mu05_y40_p3.part1.frames.jsonl",
+   "bytes": 10148882
+  },
+  {
+   "file": "mu05_y49_p1.part1.frames.jsonl",
+   "bytes": 9753025
+  },
+  {
+   "file": "mu05_y49_p1.part1.state_end_hold.npz",
+   "bytes": 1353264901
+  },
+  {
+   "file": "mu05_y49_p2.part1.frames.jsonl",
+   "bytes": 9752743
+  },
+  {
+   "file": "mu05_y49_p3.part1.frames.jsonl",
+   "bytes": 9129068
+  },
+  {
+   "file": "mu05_y49_p3.part2.frames.jsonl",
+   "bytes": 806348
+  },
+  {
+   "file": "q_cells12.part1.frames.jsonl",
+   "bytes": 7284393
+  },
+  {
+   "file": "q_cells16.part1.frames.jsonl",
+   "bytes": 7349812
+  },
+  {
+   "file": "q_height20.part1.frames.jsonl",
+   "bytes": 15871578
+  },
+  {
+   "file": "q_hold2.part4.frames.jsonl",
+   "bytes": 1578363
+  },
+  {
+   "file": "q_side10.part1.frames.jsonl",
+   "bytes": 8994736
+  },
+  {
+   "file": "q_side20.part1.frames.jsonl",
+   "bytes": 1605513
+  },
+  {
+   "file": "q_side20.part2.frames.jsonl",
+   "bytes": 7491639
+  },
+  {
+   "file": "q_slow.part1.frames.jsonl",
+   "bytes": 11445281
+  },
+  {
+   "file": "q_slow.part2.frames.jsonl",
+   "bytes": 1413297
+  },
+  {
+   "file": "q_slow.part3.frames.jsonl",
+   "bytes": 1519698
+  }
+ ]
+}

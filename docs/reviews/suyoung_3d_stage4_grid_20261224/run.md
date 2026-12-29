@@ -2,7 +2,7 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `registration_draft.md`.  **단계 ③ 이 '값 있음' 으로 끝나고 1저자가 GO 한 뒤에 낸다.**
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 지문 (저장소 이름을 채우기 전) — `block4.txt` md5 `2799194d7d638cac62a8d1ccee2cf6d3` · `plan.json` sha256 `6118c1efa863b4fa45da14ce016726e604ef12d64500ab1f190313caf7807ab3` · 코드를 받는 커밋 `809a2b177ea901bb583087d23c479a3e2ea3a396`
+> 지문 (저장소 이름을 채우기 전) — `block4.txt` md5 `3ea7ed94d2b25f36bd2d5d8c87abe737` · `plan.json` sha256 `878fd50b31d1a91b6bf8367a71e3b085baaa18b41ded9e1c308892872e520faa` · 코드를 받는 커밋 `809a2b177ea901bb583087d23c479a3e2ea3a396`
 
 ## 0. 세션이 먼저 할 일 (단계 ③ 의 판정이 나온 날)
 
