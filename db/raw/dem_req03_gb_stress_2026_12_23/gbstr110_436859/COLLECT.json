@@ -1,0 +1,23 @@
+{
+ "schema": "job_collect/v1",
+ "job": "gbstr110_436859",
+ "state": "end",
+ "ended_ok": false,
+ "collected": "2026-12-29T16:01:49+09:00",
+ "tip": "b521dcb3236ee5b3446ec0f4a6a758c764377ea6",
+ "input_seal": "self",
+ "tool_sha256": "a6a532e1d8c7964fbbbd3c3c22fc588749e7e04ec4a0b911b633b6d29b1b2dd3",
+ "redactions": 0,
+ "left_on_machine": [],
+ "stored_sha256": {
+  "STOPPED.txt": "bc827cfd85b18fdc7bf98a99e075ff465aa11909335bcccd6d8b302d75b4e88e",
+  "done.txt": "24c3473cf5750f5a89b08364a670ee55585b179681889a890dc3da9d4c8546fe",
+  "slurm.log": "8946a1e44c701de73ef6356bdc543bd7fee99d349d2febb4798c090a2c1b927a"
+ },
+ "raw_sha256": {
+  "STOPPED.txt": "bc827cfd85b18fdc7bf98a99e075ff465aa11909335bcccd6d8b302d75b4e88e",
+  "done.txt": "24c3473cf5750f5a89b08364a670ee55585b179681889a890dc3da9d4c8546fe",
+  "slurm.log": "8946a1e44c701de73ef6356bdc543bd7fee99d349d2febb4798c090a2c1b927a"
+ },
+ "receipt_mismatch": []
+}

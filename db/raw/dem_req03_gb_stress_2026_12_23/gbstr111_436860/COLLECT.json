@@ -1,0 +1,46 @@
+{
+ "schema": "job_collect/v1",
+ "job": "gbstr111_436860",
+ "state": "end",
+ "ended_ok": true,
+ "collected": "2026-12-29T16:01:50+09:00",
+ "tip": "b521dcb3236ee5b3446ec0f4a6a758c764377ea6",
+ "input_seal": "e9fca626d8c058ef042c412e0872b354bdd63d807081a09c68b269c5f41a7f05",
+ "tool_sha256": "a6a532e1d8c7964fbbbd3c3c22fc588749e7e04ec4a0b911b633b6d29b1b2dd3",
+ "redactions": 4,
+ "left_on_machine": [
+  "pseudo_local"
+ ],
+ "stored_sha256": {
+  "01_stress_scf.err": "a8c06d61839525f7c50770a3ec75781b626e917c6d84a9166b4f7f1bb9da705f",
+  "01_stress_scf.in": "79b6dc6867d510b80fd12e30de0ce19f12f19a5ede8ab8fbb926afe6f9f27ca6",
+  "01_stress_scf.out": "dd5eb1d29b0d5fe74235814928d1d3e1c858d87ff8ec9a787331d2c8e3158deb",
+  "01_stress_scf.receipt": "60a747d48e65c808b056f5bc656a864da85892776b6836f462546e7bc0c67e0c",
+  "PSEUDO_SHA256": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+  "R0.txt": "9a8dfcc1952ad2f5f90dc4a92695f637826241dc3c6e125fcbedadfe0aa0b8f2",
+  "SHA256SUMS": "e9fca626d8c058ef042c412e0872b354bdd63d807081a09c68b269c5f41a7f05",
+  "chain.log": "7b4b7fbce102ce9e650423fc7608061985283541263466862d76c043f3ac4ce3",
+  "done.txt": "cfa1281a3a46a75983d4a128c0229a7e7620b279f4611f4a5a66c1fb3bc7df26",
+  "gpumem.csv": "83759597f8be77effa2fea504f16d23412d9564d46740f09d021ed3d387b5297",
+  "manifest.json": "4d82344ec6c2c8f6c1bf4c07a664698480efb8fdec686f6272b572a57a8a88fd",
+  "node.txt": "40eec27636f9956251f4b981f2ab39b0591c9344464b551cfe7b7f81b7352460",
+  "r0_gate.txt": "fbbfe7b2920686a7b1ec2148f518953e21c75cbebbdf3690d7364a2b515ea13f",
+  "redaction_proof.txt": "0c2727ec235f61a92e49b469ff73780cb700c3555579b60b1b72ca05631c8ff1"
+ },
+ "raw_sha256": {
+  "01_stress_scf.err": "a8c06d61839525f7c50770a3ec75781b626e917c6d84a9166b4f7f1bb9da705f",
+  "01_stress_scf.in": "79b6dc6867d510b80fd12e30de0ce19f12f19a5ede8ab8fbb926afe6f9f27ca6",
+  "01_stress_scf.out": "371a57031420b0e412d62b508ef444bc4259fdcc75a1efed53bbbd3d4782dd2c",
+  "01_stress_scf.receipt": "60a747d48e65c808b056f5bc656a864da85892776b6836f462546e7bc0c67e0c",
+  "PSEUDO_SHA256": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+  "R0.txt": "9a8dfcc1952ad2f5f90dc4a92695f637826241dc3c6e125fcbedadfe0aa0b8f2",
+  "SHA256SUMS": "e9fca626d8c058ef042c412e0872b354bdd63d807081a09c68b269c5f41a7f05",
+  "chain.log": "7b4b7fbce102ce9e650423fc7608061985283541263466862d76c043f3ac4ce3",
+  "done.txt": "cfa1281a3a46a75983d4a128c0229a7e7620b279f4611f4a5a66c1fb3bc7df26",
+  "gpumem.csv": "83759597f8be77effa2fea504f16d23412d9564d46740f09d021ed3d387b5297",
+  "manifest.json": "4d82344ec6c2c8f6c1bf4c07a664698480efb8fdec686f6272b572a57a8a88fd",
+  "node.txt": "40eec27636f9956251f4b981f2ab39b0591c9344464b551cfe7b7f81b7352460",
+  "r0_gate.txt": "fbbfe7b2920686a7b1ec2148f518953e21c75cbebbdf3690d7364a2b515ea13f"
+ },
+ "receipt_mismatch": []
+}
