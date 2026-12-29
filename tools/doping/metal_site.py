@@ -603,11 +603,14 @@ TS_MAX = 1e-5                    # Ry · 부분 점유의 표지 (−TS)
 POS_TOL = 1e-4                   # Å · pw.x 가 읽은 좌표 ↔ 입력
 
 
-def qe_input(sym, pos, cell, k, relax, pp, pdir='../pseudo', soft=False):
+PDIR = '../../pseudo'            # 입력이 놓인 자리에서 본 PP 폴더 — 잡도 시작 전 확인도 <실행 폴더>/<무엇>/<잡>/ 에서 돈다 (12-29: 잡에만 한 단 짧은 길이 들어가 첫 잡이 readpp 로 멈췄다)
+
+
+def qe_input(sym, pos, cell, k, relax, pp, soft=False):
     """pw.x 입력 글 — 카드 3b 의 설정. pp = {원소: 파일}. soft = 앞 조각에서 SCF 가 수렴하지 않았다 — 전하를 섞는 비율만 낮춘다 (수렴한 값은 같다)."""
     el = list(dict.fromkeys(sym))
     n, s = k
-    ctl = ["&CONTROL", f"  calculation = '{'relax' if relax else 'scf'}'", "  prefix = 'x'", "  outdir = './tmp'", f"  pseudo_dir = '{pdir}'",
+    ctl = ["&CONTROL", f"  calculation = '{'relax' if relax else 'scf'}'", "  prefix = 'x'", "  outdir = './tmp'", f"  pseudo_dir = '{PDIR}'",
            "  tstress = .true.", "  tprnfor = .true.", "  disk_io = 'low'", f"  max_seconds = {MAX_S}"]
     if relax:
         ctl += [f"  nstep = {DFT['nstep']}", f"  etot_conv_thr = {DFT['etot_conv_thr']:.1e}", f"  forc_conv_thr = {DFT['forc_conv_thr']:.1e}"]
@@ -1820,19 +1823,19 @@ def door(inp, calc, log=print):
 
 
 def probe(R, look=False):
-    """시작 전에 pw.x 를 한 번 — LiCl 두 원자 SCF (수 초 · 판정에 안 쓴다). look 이면 그 출력을 본 계산과 같은 눈으로 본다."""
+    """시작 전에 pw.x 를 한 번 — LiCl 두 원자 SCF (수 초 · 판정에 안 쓴다). 입력도 폴더의 깊이도 본 잡과 같다. look 이면 그 출력을 본 계산과 같은 눈으로 본다."""
     run, inp = load_run(R)
-    d, D, pp = os.path.join(R, 'probe'), job_def(run, inp, 'LiCl/p3'), read_json(os.path.join(R, 'run.json'))['pp']
+    d, D, pp = os.path.join(R, 'probe', 'LiCl__p3'), job_def(run, inp, 'LiCl/p3'), read_json(os.path.join(R, 'run.json'))['pp']
     if look:
         r = judge(open(os.path.join(d, 'x.out'), encoding='utf-8', errors='replace').read(), *read_in(open(os.path.join(d, 'x.in'), encoding='utf-8').read()), D['k'], False, [pp[e]['md5'] for e in D['sym']])
         if r['st'] != 'ok':
             raise Stop('pw.x 확인: ' + r['why'])
-        shutil.rmtree(d)
+        shutil.rmtree(os.path.dirname(d))
         return f"pw.x 확인 지남 ({r['wall_s']:.0f} 초)"
-    shutil.rmtree(d, ignore_errors=True)
+    shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     os.makedirs(d)
     with open(os.path.join(d, 'x.in'), 'w', encoding='utf-8') as fh:
-        fh.write(qe_input(D['sym'], D['pos'], D['cell'], D['k'], False, {e: pp[e]['file'] for e in pp}, '../pseudo'))
+        fh.write(qe_input(D['sym'], D['pos'], D['cell'], D['k'], False, {e: pp[e]['file'] for e in pp}))
     return d
 
 
@@ -2620,7 +2623,7 @@ def _test_parts(t, stops, h, inp):
     # ---- DFT 입력의 설정 (카드 3b 를 손으로 옮긴 것과)
     pos, cell = [[0, 0, 0], [2.5] * 3], np.eye(3) * 5
     nl = [dict(re.findall(r'^  (\w+) = (.+)$', qe_input(['Li', 'Cl'], pos, cell, K_MAIN, r, {'Li': 'a.UPF', 'Cl': 'b.UPF'}), re.M)) for r in (True, False)]
-    both = {'prefix': "'x'", 'outdir': "'./tmp'", 'pseudo_dir': "'../pseudo'", 'tstress': '.true.', 'tprnfor': '.true.', 'disk_io': "'low'", 'max_seconds': '21600', 'ibrav': '0', 'nat': '2', 'ntyp': '2',
+    both = {'prefix': "'x'", 'outdir': "'./tmp'", 'pseudo_dir': "'../../pseudo'", 'tstress': '.true.', 'tprnfor': '.true.', 'disk_io': "'low'", 'max_seconds': '21600', 'ibrav': '0', 'nat': '2', 'ntyp': '2',
             'ecutwfc': '52.0', 'ecutrho': '520.0', 'occupations': "'smearing'", 'smearing': "'gaussian'", 'degauss': '0.01', 'nspin': '1', 'nosym': '.true.',
             'conv_thr': '1.0e-08', 'mixing_mode': "'plain'", 'mixing_beta': '0.3', 'electron_maxstep': '200'}
     t('입력: 카드 3b 의 설정 그대로 (이완 · 단일점)', nl == [{**both, 'calculation': "'relax'", 'nstep': '200', 'etot_conv_thr': '1.0e-05', 'forc_conv_thr': '1.0e-03', 'ion_dynamics': "'bfgs'"}, {**both, 'calculation': "'scf'"}])
@@ -3257,6 +3260,11 @@ def _test_disk(t, stops, h, inp):
                 D = job_def(run, inp, job)
                 open(os.path.join(d, 'x.out'), 'w').write(_fake_pw(x, e, p, [pp[a]['md5'] for a in dict.fromkeys(D['sym'])], **k))
 
+            def seen(d):                                                 # pw.x 처럼 — 입력이 놓인 자리에서 그 길로 PP 를 열어 본다
+                x = open(os.path.join(d, 'x.in'), encoding='utf-8').read()
+                q = os.path.join(d, re.search(r"^  pseudo_dir = '(.+)'$", x, re.M).group(1))
+                return {e: os.path.isfile(os.path.join(q, f)) and sha_file(os.path.join(q, f)) == pp[e]['sha256'] for e, f in re.findall(r'^  ([A-Z][a-z]?) [\d.]+ (\S+)$', x, re.M)}
+
             # ---- 이완 하나로 끊김과 어긋남을 본다 (LiCl 다음의 UMA 를 채워 넣고)
             n_cut, tried = 0, False
             for step in range(400):
@@ -3272,6 +3280,8 @@ def _test_disk(t, stops, h, inp):
                     continue
                 d = prep(R, what)
                 if what == 'LiCl/p0':
+                    a = probe(R)
+                    t('prep · probe: 입력이 놓인 자리에서 PP 파일이 열린다 (본 잡과 시작 전 확인이 같은 길로)', seen(d) == seen(a) == {'Li': True, 'Cl': True} and os.path.relpath(R, a) == os.path.relpath(R, d))
                     for name, k, word in (('GPU 가 아니다', dict(cpu=1), 'GPU'), ('판이 다르다', dict(version='7.3'), '판'), ('컷오프가 다르다', dict(ecut=60.0), '컷오프'), ('PP 가 다르다', dict(pp=1), 'PP'),
                                           ('k 점 수가 다르다', dict(dk=1), 'k 점'), ('좌표가 다르다', dict(shift=1), '좌표'), ('부분 점유', dict(ts=-0.002), '부분 점유')):
                         pw(what, **k)

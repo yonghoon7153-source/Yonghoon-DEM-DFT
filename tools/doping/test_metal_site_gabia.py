@@ -88,10 +88,15 @@ if open(F + '/smi').read().strip() != '4' or os.path.exists(F + '/uma_on'):
     sys.exit('GPU 를 같이 쓴다')
 x = open('x.in').read()
 os.makedirs('tmp', exist_ok=True)
-job = os.path.basename(os.getcwd())
+job = 'probe' if os.path.basename(os.path.dirname(os.getcwd())) == 'probe' else os.path.basename(os.getcwd())
 sym, pos, cell = t.read_in(x)
 e = sum(t._MU[s] for s in sym) + (0.5 * (cell[0][1] / 2.575 - 1) ** 2 * 100 if len(sym) == 2 else 0.0)
-md5 = [__import__('hashlib').md5(open(os.path.join('..', 'pseudo', re.search(r'^  %s [\d.]+ (\S+)$' % s, x, re.M).group(1)) if job == 'probe' else os.path.join('..', '..', 'pseudo', re.search(r'^  %s [\d.]+ (\S+)$' % s, x, re.M).group(1)), 'rb').read()).hexdigest() for s in dict.fromkeys(sym)]
+pd = re.search(r"^  pseudo_dir = '(.+)'$", x, re.M).group(1)          # 진짜 pw.x 처럼 — 적힌 길로만 찾는다 (12-29: 가짜가 알아서 맞는 폴더를 읽어, 틀린 길을 못 잡았다)
+pp = [os.path.join(pd, re.search(r'^  %s [\d.]+ (\S+)$' % s, x, re.M).group(1)) for s in dict.fromkeys(sym)]
+for f in pp:
+    if not os.path.isfile(f):
+        print(t._fake_pw(x, e, 0.1, ['0'] * len(pp)).split('     bravais-lattice')[0] + f'     Error in routine readpp (1):\n     file {f} not found\n\n     stopping ...'); sys.exit(1)
+md5 = [__import__('hashlib').md5(open(f, 'rb').read()).hexdigest() for f in pp]
 kw = {}
 if os.path.exists(F + '/pw_bad') and open(F + '/pw_bad').read().strip() == job:
     kw = dict(error=1)
@@ -149,7 +154,7 @@ def seed(T, patch=()):
     import metal_site as t
     # 규칙: 사슬만 줄이고, 비준된 개정 1 의 수를 그것에 맞춘다
     r = json.loads(rd(os.path.join(D, IN, 'rules.json')))
-    r.update(gens=2, hop_moves=2)
+    r.update(gens=2, hop_moves=2, allow=[])
     put(os.path.join(D, IN, 'rules.json'), json.dumps(r, ensure_ascii=False, indent=1) + '\n')
     ledger(D, {RULE + '-amend1': dict(id=RULE + '-amend1', status='active', decision_state='active', machine=json.loads(json.dumps(t.machine(r))))})
     # PP: 네 파일과 금속 묶음을 가짜로
@@ -236,15 +241,15 @@ class Box:
         self.git('-C', D, 'push', '-q', self.T + '/origin.git', BR)
 
     def allow(self, *codes):
-        """사용자가 정한 뒤처럼 — 지나갈 멈춤을 규칙에 적고 지문을 다시 낸 판을 저장소에 올린다. 붙이는 줄은 새 스크립트의 것."""
+        """사용자가 정한 뒤처럼 — 지나갈 멈춤을 규칙에 적고 지문을 다 다시 낸 판을 저장소에 올린다 (도구를 고쳤으면 그것까지). 붙이는 줄은 새 스크립트의 것."""
         import metal_site as t
         D = self.env['FAKE_TREE']
         r = json.loads(rd(os.path.join(D, IN, 'rules.json')))
         put(os.path.join(D, IN, 'rules.json'), json.dumps(dict(r, allow=list(codes)), ensure_ascii=False, indent=1) + '\n')
         t.write_sums(os.path.join(D, IN))
         a = rd(os.path.join(D, SH))
-        b, n = re.subn(r'[0-9a-f]{64}(?=  ' + re.escape(IN) + '/SHA256SUMS)', sha(open(os.path.join(D, IN, 'SHA256SUMS'), 'rb').read()), a)
-        assert n == 1 and self.line.count(sha(a)) == 1
+        b = re.sub(r'^((?:PINS=")?)[0-9a-f]{64}(  )(\S+?)("?)$', lambda m: m.group(1) + sha(open(os.path.join(D, m.group(3)), 'rb').read()) + m.group(2) + m.group(3) + m.group(4), a, flags=re.M)
+        assert a != b and self.line.count(sha(a)) == 1
         put(os.path.join(D, SH), b)
         self.line = self.line.replace(sha(a), sha(b))
         self.push()
@@ -370,6 +375,35 @@ def crash(n):
         b.close()
 
 
+
+def mend(n):
+    """첫 잡이 도구의 잘못으로 멈췄을 때 — 도구를 고친 판의 줄을 붙이면 멈춘 잡을 옆으로 치우고 처음부터 다시 해서 끝까지 간다. 그냥 바뀐 도구로는 잇지 않는다."""
+    b = Box(n)
+    try:
+        put(b.F + '/pw_bad', 'LiCl__p0')
+        b.start()
+        chk(n, b.until(lambda: b.has('STOPPED.txt')) and '3 번 이어서 끊겼다' in rd(b.G + '/STOPPED.txt') and not os.path.exists(b.R + '/dft.jsonl'), '첫 잡이 세 번 이어서 끊기면 멈춘다', b.logs())
+        f = b.env['FAKE_TREE'] + '/' + DRV
+        put(f, rd(f) + '\n# 고친 판\n')
+        new = sha(open(f, 'rb').read())[:8]
+        b.allow()
+        rc, o = b.start()
+        chk(n, '다른 판의 도구로 돌던 것이다' in o and new in o and '화면을 그대로' in o and '✅ 시작했다' not in o, '도구가 바뀐 줄은 그 판을 적어 두지 않으면 시작하지 않는다', o)
+        os.remove(b.F + '/pw_bad')
+        b.allow('tool:' + new, 'redo:LiCl/p0')
+        rc, o = b.start()
+        chk(n, rc == 0 and '있던 폴더에서 이어서 한다' in o and '✅ 시작했다' in o, '고친 판을 적은 줄이면 같은 폴더에서 이어 돈다', o)
+        ok = b.until(lambda: b.has('STOPPED.txt') or b.has('END.txt'))
+        J = [json.loads(z)['job'] for z in rd(b.R + '/dft.jsonl').splitlines()] if os.path.exists(b.R + '/dft.jsonl') else []
+        old = b.R + '/dft_old/LiCl__p0/1'
+        chk(n, ok and '눈금 단계가 끝났다' in rd(b.G + '/STOPPED.txt') and J[:7] == [f'LiCl/p{i}' for i in range(7)] and os.path.exists(old + '/x.out') and not os.path.exists(b.R + '/dft/LiCl__p0/x.out.1'), '멈춘 잡을 처음부터 다시 하고 눈금 단계의 끝까지 간다 (앞의 출력은 옆에 남는다)', b.logs())
+        chk(n, [x['sha256'][:8] == new for x in json.loads(rd(b.R + '/run.json'))['tools']] == [False, True], '어느 판으로 돌았는지 적혀 있다')
+        rc, o = b.do('upload')
+        chk(n, rc == 0 and '✅ 올렸다' in o, '올린다', o)
+    finally:
+        b.close()
+
+
 def dead(n):
     """UMA 가 뜰 때마다 죽으면 끝없이 되풀이하지 않고 멈춘다."""
     b = Box(n)
@@ -385,16 +419,18 @@ def dead(n):
 def refuse(n):
     """시작하지 않아야 하는 때 — 까닭을 말하고, 아무것도 걸지 않는다."""
     def one(word, pre):
-        b = Box(n)
+        b = Box(n, () if pre else [(DRV, "\nPDIR = '../../pseudo'", "\nPDIR = '../pseudo'")])      # PP 의 길이 한 단 짧으면 시작 전 확인에서 걸린다 — 본 잡과 같은 길로 확인하니까
         try:
-            pre(b)
+            if pre:
+                pre(b)
             rc, o = b.start()
             chk(n, word in o and '화면을 그대로' in o and not b.has('runner.log') and not os.path.exists(b.R + '/uma.jsonl'), word, o)
         finally:
             b.close()
     J = [('GPU 가 비어 있지 않다', lambda b: put(b.F + '/smi', '20000\n')), ('B 카드에서 쓴 파일과 다르다', lambda b: put(b.K + '/pseudo/li_pbe_v1.4.uspp.F.UPF', 'x')),
          ('받은 GBRV 묶음의 지문이 다르다', lambda b: put(b.T + '/gbrv.tar.gz', 'x')), ('같은 모델이 아니다', lambda b: b.env.update(FAKE_DOOR='0.0')), ('pw.x 확인', lambda b: put(b.F + '/pw_bad', 'probe')),
-         ('남은 메모리가 모자란다', lambda b: b.env.update(MIN_MEM='99999')), ('이 줄이 맞는 기계인가', lambda b: shutil.rmtree(b.T + '/data/apps/qe-7.4.1-gpu'))]
+         ('남은 메모리가 모자란다', lambda b: b.env.update(MIN_MEM='99999')), ('이 줄이 맞는 기계인가', lambda b: shutil.rmtree(b.T + '/data/apps/qe-7.4.1-gpu')),
+         ('QE 오류 readpp', None)]
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda j: one(*j), J))
     b = Box(n)
@@ -445,7 +481,7 @@ def hang(n):
         b.close()
 
 
-CASES = dict(full=full, pause=pause, crash=crash, dead=dead, hang=hang, refuse=refuse)
+CASES = dict(full=full, pause=pause, crash=crash, mend=mend, dead=dead, hang=hang, refuse=refuse)
 if __name__ == '__main__':
     names = [a for a in sys.argv[1:] if not a.startswith('--')] or list(CASES)
     with ThreadPoolExecutor(1 if SHOW else 2) as ex:

@@ -9,7 +9,7 @@
 # ⛔ 못 하는 것: 판정하지 않는다 (저장소에서 읽는다) · 묻고 멈출 때 (STOP) 대신 고르지 않는다 · 도는 중에 다른 잡이 GPU 에 붙는 것은 못 막는다 · 계산 폴더를 지우지 않는다.
 set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 T=metal; IN=db/inputs/cascade_metal_site_2026_12_29; WORKERS=3      # UMA 일꾼 셋이 GPU 한 장을 나눠 쓴다 (54 원자라 하나로는 GPU 가 논다)
-PINS="0e1d8865ea83641788cfef73e5137d59698bcf81b626e07b5570a5e056df8839  tools/doping/metal_site.py
+PINS="ce8857d2d4ac6a4cd326907e050f502648c4b5bce954cda71d7f12836860bc02  tools/doping/metal_site.py
 d12e120ffc4b78358e856341b030a36c8f7e9e5c5f4087746998bfebbce5e2cf  tools/doping/run_anneal.py
 f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py
 ba7c2888509ba01f537c8162156395e44dc41433e87492d0f50170983e2e98bb  tools/doping/li2s_stage0_run.py
@@ -28,7 +28,7 @@ fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464  tools/sei/elec
 de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53  tools/lib/qe_gpu_runtime.sh
 ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_collect.py
 55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf  db/properties/cascade_metal_site_dft_estimand_2026_12_29.json
-bd7fb18e63f6c5d74778b44c3c2f69edc89332c945738095eac0d8fd7120cf8c  db/inputs/cascade_metal_site_2026_12_29/SHA256SUMS"
+2352fa479bd29a989185a3096c72bfc2b979ad7ed6ac4012c5596e60d2b6a60c  db/inputs/cascade_metal_site_2026_12_29/SHA256SUMS"
 M=/data/work/repo; K=/data/work; A=/data/apps        # gabia 의 저장소 · 작업 자리 · 프로그램 자리
 PY=$A/miniforge3/envs/uma/bin/python; PWX=$A/qe-7.4.1-gpu/bin/pw.x; PPD=$K/pseudo; TAR=$K/pseudo_gbrv/all_pbe_UPF_v1.5.tar.gz
 TAR_URL=https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz; TAR_SHA=4ebfeaa4c9d916c1ac2da6e89ec888fdffce096714f1956db01fea5ec9c9e4f0
@@ -76,7 +76,7 @@ prep() {          # 여기까지는 아무 계산도 시작하지 않는다 (확
   echo "== ④ UMA 와 pw.x 를 한 번씩 — 검사용 (GPU 1–2 분 · 결과로 쓰지 않는다)"
   gpu_free || stop "GPU 가 비어 있지 않다 — $GPU_WHY"
   drv door 2> "$G/door.err" || { grep -qi 'offline\|LocalEntryNotFound' "$G/door.err" && echo "   모델 파일이 이 기계의 사본에 없다 — 한 번 받는다" && ONLINE=0 drv door 2> "$G/door.err"; } || { tail -n 3 "$G/door.err"; stop "UMA 확인이 안 됐다"; }
-  i=$(drv probe) && pw "$i"; drv probe --look || { tail -n 3 "$R/probe/x.err" 2> /dev/null; stop "pw.x 확인이 안 됐다"; }
+  i=$(drv probe) && pw "$i"; drv probe --look || { tail -n 3 "$i/x.err" 2> /dev/null; stop "pw.x 확인이 안 됐다"; }
 }
 arm() {
   rm -f "$G"/STOPPED.txt "$G"/PAUSED.txt "$G"/END.txt "$R/STOP"

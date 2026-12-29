@@ -3,7 +3,7 @@ title: "논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차�
 date: 2026-12-29
 updated: 2026-12-29
 tags: [cascade, paper2, metal-site, uma, qe, gabia, runbook]
-status: 준비 끝 · 개정 1 확인받음 (12-29 19:28 KST) · 승인받은 것은 눈금 단계까지 (도구가 거기서 멈춘다)
+status: 고친 줄 (12-29 밤) · 첫 시작은 첫 계산에서 멈췄다 (GPU 시간 0) · 승인받은 것은 눈금 단계까지 (도구가 거기서 멈춘다)
 kind: runbook
 system: Li6PS5Cl 에 금속 하나 (P 자리 ↔ Li 자리)
 confidence: medium
@@ -36,10 +36,12 @@ Li₆PS₅Cl 에 넣은 금속이 P 자리에 앉는 쪽과 Li 자리에 앉는 
 ## 시작 — 이어 돌릴 때도 같은 줄
 
 ```bash
-set +H; M=/data/work/repo; F=/data/work/metal_site_gabia.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/metal_site_gabia.sh > $F && echo "7e5292a1c2bf93e266a53a7ce8283c9173461892cac8c4c63ef3d253ae0a2a4f  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
+set +H; M=/data/work/repo; F=/data/work/metal_site_gabia.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/metal_site_gabia.sh > $F && echo "c5cc9f259962144e1cbafd8909737412a8e07ac05e4182d525c330caba2c09e1  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
 ```
 
 1 – 3 분 기다리면 `✅ 시작했다` 가 나와요. 그 사이에 지문 · 승인 · 유사퍼텐셜을 보고, UMA 와 pw.x 를 한 번씩 돌려 봐요 (검사용 · 결과로 안 써요).
+
+**12-29 밤에 줄이 한 번 바뀌었어요.** 20 시 39 분의 첫 시작은 첫 계산 (`LiCl/p0`) 에서 바로 멈췄어요. 입력에 적은 원소 파일의 길이 한 단 짧아서 pw.x 가 파일을 못 찾았어요 (우리 도구의 잘못 · 쓴 GPU 시간 0). 시작 전 확인은 그 폴더보다 한 단 위에서 돌아서 이걸 못 봤어요. 이제 시작 전 확인도 본 계산과 같은 자리에서 돌아요. 계산의 규칙과 수는 그대로예요. 위의 줄을 붙이면 멈춘 계산만 처음부터 다시 하고 이어서 돌아요.
 
 ## watch
 
@@ -54,7 +56,7 @@ watch -n 30 'bash /data/work/metal_site_gabia.sh watch'
 상태가 `[끝]` 이나 `[멈춤]` 이 되면 붙여요. GitHub 아이디와 토큰을 물어요. 도중에 먼저 보고 싶으면 멈춘 뒤에 올려도 돼요. 나중에 다시 올리면 다른 폴더로 가요.
 
 ```bash
-set +H; F=/data/work/metal_site_gabia.sh; echo "7e5292a1c2bf93e266a53a7ce8283c9173461892cac8c4c63ef3d253ae0a2a4f  $F" | sha256sum -c --quiet - && bash $F upload || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (올리지 않았다)"
+set +H; F=/data/work/metal_site_gabia.sh; echo "c5cc9f259962144e1cbafd8909737412a8e07ac05e4182d525c330caba2c09e1  $F" | sha256sum -c --quiet - && bash $F upload || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (올리지 않았다)"
 ```
 
 ## 멈춤
@@ -90,4 +92,4 @@ pw.x 출력에서 값을 다시 읽어 기록과 견주고, 규칙을 처음부�
 - 화면이나 러너가 판정하지 않아요. 판정은 올라온 뒤 저장소에서 읽어요.
 - 찾은 배치가 진짜 가장 낮은 것인지는 몰라요. 따로 찾은 두 묶음이 같은 값에 닿았는지까지 봐요.
 - Li 이 여러 자리에 흩어져 앉는 몫은 재지 않아요. 두 자리를 같은 잣대로 센 값의 양 끝에서 모두 성립하는 말만 해요.
-- 시험은 가짜 기계 (진짜 tmux · 진짜 git · 장난감 계산기) 에서만 했어요 (`tools/doping/test_metal_site_gabia.py`).
+- 시험은 가짜 기계 (진짜 tmux · 진짜 git · 장난감 계산기) 에서 했어요 (`tools/doping/test_metal_site_gabia.py`). 거기에 진짜 pw.x (7.4 · CPU · 검사용) 를 물려 시작 전 확인과 눈금의 첫 여덟 계산이 끝까지 가는 것을 봤어요. 진짜 GPU 에서의 시간 · 메모리 · 수렴과 UMA 는 gabia 에서 처음 봐요.
