@@ -1,0 +1,26 @@
+{
+  "schema": "coating_stage3b0_r3_run_record_v2",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "arm_id": "S3B0R3_C36_MU50_DT36Q_S404",
+  "attempt": 1,
+  "input_pin": "38fc2eb507c2ab2ac6e9c7ba4d2ec40dbb00751aad849e8da6896c17a76f75d2",
+  "cause": "NORMAL",
+  "exception": null,
+  "env_key": {
+    "python_version": "3.10.20",
+    "numpy_version": "1.26.4",
+    "blas_name": "openblas64",
+    "blas_version": [
+      "0",
+      "3",
+      "23",
+      "dev"
+    ],
+    "blas_core": "SkylakeX",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8368 CPU at 2.40GHz"
+  },
+  "job_id": "436862",
+  "env_change_reason": null,
+  "earlier_job_states": {}
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "coating_stage3b0_r3_record_hashes_v1",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "closed": true,
+  "writes": [
+    {
+      "file": "run_record.json",
+      "sha256": "5f0a21c49836613ca1bdfd43ef5546bb3cc12c41739d31bc49c52e1be9bab556"
+    },
+    {
+      "file": "arm_receipt.json",
+      "sha256": "dd86255bab8d8e6985fa1527a6e4b4a5e080bd049eb28fef8cdf3d2c903e402e"
+    },
+    {
+      "file": "run_record.json",
+      "sha256": "038405cc720d908e77d1e0b35d86090c20b3c5b2e8f24d78ee05ef68515e8771"
+    }
+  ]
+}
