@@ -1,0 +1,1769 @@
+{
+ "slug": "lee2026_mixing_sequence_cam_se_carbon_microenvironment_composite_cathode",
+ "dpi": 300,
+ "maxpx": 2529,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) Schematic illustration of the fabrication procedures for the three CC formulations. (b)–(g) Cross-sectional SEM images and corresponding EDS elemental maps of C, Ni, and S, along with overlay maps, for (b), (c) NCM-A, (d), (e) NCM-B, and (f), (g) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    559,
+    474
+   ],
+   "w": 2180,
+   "h": 1784,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Electrochemical evaluation at 60 °C. (a) Rate capability of ASSB cells measured at various C-rates ranging from C/5 to 2C. (b) Nyquist plots from EIS analyses conducted at the OCV state and after the 1st, 5th, and 10th cycles. Spectra are vertically offset by 400 Ω (OCV) and 50 Ω (post-cycling) for visual clarity. (c) Long-term cycling performance at a constant current rate of C/3.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    392,
+    559,
+    719
+   ],
+   "w": 2180,
+   "h": 1363,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a)–(c) Ex situ XAFS analyses at the Ni K-edge for NCM-A, NCM-B, and NCM-C CC layers at different charging states: pristine, charged to 4.2 VLi, and discharged to 2.5 VLi. (d)–(f) TXM images and corresponding XANES-based chemical state mapping at the Ni K-edge for CAM particles in (d) NCM-A, (e) NCM-B, and (f) NCM-C at the charged state after the 10th cycle. The average edge energy (Eaverage) and edge energies of individual NCM particles are indicated.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    559,
+    402
+   ],
+   "w": 2180,
+   "h": 1484,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) s-XAS at the S K-edge for pristine (as-prepared) and cycled CC layers, highlighting spectral changes in peaks 1–4. The inset provides a magnified view of peak 2. (b) Background-subtracted spectra focusing on peak 4, and (c) quantitative comparison of peak 4 areas between pristine and cycled samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    559,
+    260.5
+   ],
+   "w": 2180,
+   "h": 895,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Electrochemical performance of ASSB cells evaluated at 30 °C. Galvanostatic charge–discharge profiles and rate capabilities of (a), (b) NCM-A, (c), (d) NCM-B, and (e), (f) NCM-C, measured at C-rates ranging from C/8 to C/3. (g) Long-term cycling performance of each configuration at C/5.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    559,
+    536
+   ],
+   "w": 2180,
+   "h": 2043,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 (a) Cross-sectional schematic illustration of the pouch-type ALASSB cell (Ag/C|SE|NCM) during operation. (b) Cycling performance of ALASSB cells employing different CC configurations, tested at 30 °C. The insets show a magnified view of cycling performance and a digital image of the assembled ALASSB cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    559,
+    442
+   ],
+   "w": 2180,
+   "h": 1651,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 6,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. Cross-sectional SEM images and corresponding EDS elemental maps of C, Ni, and S, along with overlay maps, for CC layers prepared using the same protocols as in Fig. 1 but with Super-P as the conductive carbon agent. (a–b) NCM-A, (c–d) NCM-B, and (e–f) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    102,
+    534,
+    442
+   ],
+   "w": 1959,
+   "h": 1417,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Electrochemical cycling tests at 60 oC for CC layers prepared with Super-P as the conductive carbon agent.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    450
+   ],
+   "w": 1959,
+   "h": 1546,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. SEM and EDS mapping images of pristine powders: (a–e) NCM, (f–i) LPSCl, and (j–k) VGCF.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    356
+   ],
+   "w": 1959,
+   "h": 1155,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Synchrotron-based XRD patterns of (a) NCM and (b) LPSCl. Reference XRD profiles were obtained from the Materials Project (mp-25411 and mp-985592).14, 15",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    330
+   ],
+   "w": 1959,
+   "h": 1046,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. SEM and EDS mapping images of (a–d) pristine LPSCl and ball-milled LPSCl after (e–h) 5 min and (i–l) 25 min of ball-milling.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    405
+   ],
+   "w": 1959,
+   "h": 1359,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 11,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. Magnified elemental overlay maps for (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    237
+   ],
+   "w": 1959,
+   "h": 659,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. Galvanostatic charge/discharge curves from the rate capability test at 60 °C for (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    284
+   ],
+   "w": 1959,
+   "h": 855,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. (a–c) EIS analysis of (a) NCM-A, (b) NCM-B, and (c) NCM-C after the 1st, 5th, and 10th cycles at 60 ℃, and (d–f) the corresponding DRT profiles for (d) NCM-A, (e) NCM-B, and (f) NCM-C after the same cycles. (g–i) Comparative DRT profiles at the (g) 1st, (h) 5th, and (i) 10th cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    628
+   ],
+   "w": 1959,
+   "h": 2288,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. Galvanostatic charge/discharge curves from the cycling performance test at 60 °C for (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    290
+   ],
+   "w": 1959,
+   "h": 880,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10. (a) Galvanostatic charge/discharge curves at the 1st and 20th cycles and (b) cycling performance of the cathode composite layer at 60 ℃ comprising NCM and LPSCl (i.e., without conducting carbon).",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    361
+   ],
+   "w": 1959,
+   "h": 1176,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. Comparison of XANES spectra at the Ni K-edge at the charged state (4.2 VLi) for the three CC layers. (a) First derivative XANES spectra and (b) corresponding overlaid XANES spectra for NCM-A, NCM-B, and NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    348
+   ],
+   "w": 1959,
+   "h": 1121,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12. EXAFS profiles of CC layers at different charging states: (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    324
+   ],
+   "w": 1959,
+   "h": 1021,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 18,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13. EXAFS fitting result of the NCM pristine powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    286
+   ],
+   "w": 1959,
+   "h": 863,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 19,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14. EXAFS fitting results of NCM-A at different charging states.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    264
+   ],
+   "w": 1959,
+   "h": 771,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 20,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15. EXAFS fitting results of NCM-B at different charging states.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    264
+   ],
+   "w": 1959,
+   "h": 771,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 21,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16. EXAFS fitting results of NCM-C at different charging states.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    266
+   ],
+   "w": 1959,
+   "h": 780,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 22,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17. TXM images and XANES mapping at the Ni K-edge for NCM-A, NCM-B, and NCM- C CC layers in (a–c) the pristine state, (d–f) the charged state after the 10th cycle, and (g–i) the discharged state after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    575
+   ],
+   "w": 1959,
+   "h": 2067,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 23,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18. TXM images and XANES mapping at the Ni K-edge for reference samples: (a) NiO, (b) delithiated NCM at 4.5 VLi, and (c) pristine NCM powder. (d) Plot of the oxidation states of Ni (Ni2+ and Ni4+) versus the average edge energy values for the reference samples (NiO and delithiated NCM) along with the pristine NCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    480
+   ],
+   "w": 1959,
+   "h": 1671,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 24,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19. (a) First-derivative XANES spectra and (b) corresponding stacked XANES spectra for samples measured at the S K-edge.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    339
+   ],
+   "w": 1959,
+   "h": 1084,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 25,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20. (a–d) EIS analysis at the OCV state and after the 1st, 5th, and 10th cycles at 30 ℃. Each profile is vertically shifted by 1200 Ω (OCV state) or 50 Ω (after the 1st, 5th, and 10th cycles) for visual clarity. (e–g) Corresponding DRT profiles for (e) NCM-A, (f) NCM-B, and (g) NCM-C after the same cycles. (h–j) Comparative DRT profiles at the (h) 1st, (i) 5th, and (j) 10th cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    675
+   ],
+   "w": 1959,
+   "h": 2484,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 26,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21. Galvanostatic charge/discharge curves from the cycling performance test at 30 °C for (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    287
+   ],
+   "w": 1959,
+   "h": 867,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 27,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22. (a) Cycling performance of NCM-D at 60 ℃ and corresponding galvanostatic charge/discharge curves depending on the mixing time: (b) 15 min and (c) 25 min, obtained from (a).",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    501
+   ],
+   "w": 1959,
+   "h": 1759,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 28,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23. Cross-sectional SEM images and corresponding EDS elemental maps of C, Ni, and S, along with overlay maps, for (a–b) NCM-D-15 and (c–d) NCM-D-25.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    313
+   ],
+   "w": 1959,
+   "h": 976,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 29,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24. (a) Galvanostatic charge/discharge curves and (b–c) XAFS analysis results at the Ag K-edge for Ag/C electrodes at various states of charge (SoC) indicated in (a).",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    384
+   ],
+   "w": 1959,
+   "h": 1271,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 30,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25. Galvanostatic charge/discharge curves from the cycling performance test of ALASSB cells at 30 °C for (a) NCM-A, (b) NCM-B, and (c) NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    79,
+    534,
+    287
+   ],
+   "w": 1959,
+   "h": 867,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 31,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Structural model used for EXAFS fitting.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    100,
+    500,
+    290
+   ],
+   "w": 1818,
+   "h": 793,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.94,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 32,
+   "file": "tab_S2.png",
+   "caption": "Table S2. EXAFS fitting results for pristine NCM powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    398
+   ],
+   "w": 1959,
+   "h": 1326,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.724,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 33,
+   "file": "tab_S3.png",
+   "caption": "Table S3. EXAFS fitting results for pristine NCM-A.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    371
+   ],
+   "w": 1959,
+   "h": 1213,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.727,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 34,
+   "file": "tab_S4.png",
+   "caption": "Table S4. EXAFS fitting results for NCM-A charged to 4.2 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    355
+   ],
+   "w": 1959,
+   "h": 1147,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.712,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 35,
+   "file": "tab_S5.png",
+   "caption": "Table S5. EXAFS fitting results for NCM-A discharged to 2.5 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    371
+   ],
+   "w": 1959,
+   "h": 1213,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.724,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 36,
+   "file": "tab_S6.png",
+   "caption": "Table 6. EXAFS fitting results for pristine NCM-B.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    371
+   ],
+   "w": 1959,
+   "h": 1213,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.728,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 37,
+   "file": "tab_S7.png",
+   "caption": "Table S7. EXAFS fitting results for NCM-B charged to 4.2 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    355
+   ],
+   "w": 1959,
+   "h": 1147,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.712,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 38,
+   "file": "tab_S8.png",
+   "caption": "Table S8. EXAFS fitting results for NCM-B discharged to 2.5 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    398
+   ],
+   "w": 1959,
+   "h": 1326,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.725,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 39,
+   "file": "tab_S9.png",
+   "caption": "Table S9. EXAFS fitting results for pristine NCM-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    398
+   ],
+   "w": 1959,
+   "h": 1326,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.724,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 40,
+   "file": "tab_S10.png",
+   "caption": "Table S10. EXAFS fitting results for NCM-C charged to 4.2 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    355
+   ],
+   "w": 1959,
+   "h": 1147,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.711,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 41,
+   "file": "tab_S11.png",
+   "caption": "Table S11. EXAFS fitting results for NCM-C discharged to 2.5 VLi after the 10th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    80,
+    534,
+    371
+   ],
+   "w": 1959,
+   "h": 1213,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.725,
+   "recrop": "표와 제목 줄에 맞춰 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 표 제목 · 열 이름 · 마지막 행과 각주 확인"
+  },
+  {
+   "key": "fig_2a_rate",
+   "kind": "figure",
+   "label": "2a",
+   "page": 5,
+   "file": "fig_2a_rate.png",
+   "caption": "Fig. 2a 확대: 60 °C 율속 (15 mg/cm² · C/5 → 2C · 세 회씩 · C/5 로 되돌림) — 첫 회는 셋이 175–179 mAh/g 로 차가 작다",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    393,
+    250,
+    545.6
+   ],
+   "w": 896,
+   "h": 743,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대 · 아래 패널의 글자 조각은 가림",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자와 가장자리 확인"
+  },
+  {
+   "key": "fig_2c_cycle",
+   "kind": "figure",
+   "label": "2c",
+   "page": 5,
+   "file": "fig_2c_cycle.png",
+   "caption": "Fig. 2c 확대: 60 °C · C/3 · 10 mg/cm² 수명 — 87.2 · 70.3 · 53.3 % (100 회), B 134 회 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    551,
+    530,
+    686
+   ],
+   "w": 2257,
+   "h": 657,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_3df_txm",
+   "kind": "figure",
+   "label": "3d–f",
+   "page": 7,
+   "file": "fig_3df_txm.png",
+   "caption": "Fig. 3d–f 확대: 충전 뒤 입자별 흡수단 에너지 (A 5 · B 5 · C 4 개)",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    204,
+    528,
+    353
+   ],
+   "w": 2247,
+   "h": 725,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_4bc_sulfate",
+   "kind": "figure",
+   "label": "4b,c",
+   "page": 8,
+   "file": "fig_4bc_sulfate.png",
+   "caption": "Fig. 4b · c 확대: 봉우리 4 의 바탕을 뺀 곡선과 넓이 — A 시험 뒤의 넓이가 곡선과 맞지 않는다",
+   "rotated_deg": 0,
+   "bbox": [
+    352,
+    46,
+    528,
+    224
+   ],
+   "w": 856,
+   "h": 866,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_5g_cycle30",
+   "kind": "figure",
+   "label": "5g",
+   "page": 9,
+   "file": "fig_5g_cycle30.png",
+   "caption": "Fig. 5g 확대: 30 °C · C/5 수명 — 84.1 · 68.1 % (100 회), B 52 회 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    361.5,
+    528,
+    508
+   ],
+   "w": 2247,
+   "h": 713,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대 · 위 패널의 축 이름은 가림",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자와 가장자리 확인"
+  },
+  {
+   "key": "fig_6b_pouch",
+   "kind": "figure",
+   "label": "6b",
+   "page": 11,
+   "file": "fig_6b_pouch.png",
+   "caption": "Fig. 6b 확대: 파우치 30 °C · C/5 · 100 회 (안쪽 그림에서 1 회째와 100 회째 값을 읽는다)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    212,
+    540,
+    407
+   ],
+   "w": 2353,
+   "h": 949,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_S22a_onepot",
+   "kind": "figure",
+   "label": "S22a",
+   "page": 27,
+   "file": "fig_S22a_onepot.png",
+   "caption": "Fig. S22a 확대: 한꺼번에 섞은 D-15 · D-25 의 60 °C 수명",
+   "rotated_deg": 0,
+   "bbox": [
+    82,
+    82,
+    512,
+    235
+   ],
+   "w": 2091,
+   "h": 745,
+   "dpi": 350,
+   "src": "si.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_S8ef_drt",
+   "kind": "figure",
+   "label": "S8e,f",
+   "page": 13,
+   "file": "fig_S8ef_drt.png",
+   "caption": "Fig. S8e · f 확대: 60 °C DRT 의 B · C — 안쪽 그림의 화살표가 1 회의 봉우리 P3 · P4 · P5 를 10 회의 어느 봉우리로 잇는지 보인다 (P6 앞에서 자리가 하나씩 밀린다)",
+   "rotated_deg": 0,
+   "bbox": [
+    220.6,
+    239.3,
+    524,
+    373.2
+   ],
+   "w": 2529,
+   "h": 1116,
+   "dpi": 600,
+   "src": "si.pdf",
+   "manual_crop": "핵심 패널 확대 · 위 패널의 축 이름과 왼쪽 패널 (d) 의 눈금 글자 조각은 가림",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자와 가장자리 확인"
+  },
+  {
+   "key": "txt_p737_vgcf_not_superp",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p737_vgcf_not_superp.png",
+   "caption": "탄소로 VGCF 를 고른 까닭: Super P 는 CAM 과 SE 를 빽빽하게 덮어 이온 길을 막고 SE 분해를 키운다고 적는다 (자기 대조 실험 = Fig. S1 · S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    360,
+    556.4,
+    574
+   ],
+   "w": 1070,
+   "h": 892,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p737_powders",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p737_powders.png",
+   "caption": "원료: LiNbO₃ 1 wt% 코팅 NCM · LPSCl 1차 ≈3 µm · 2차 덩어리 ≈65 µm · VGCF (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    574,
+    556.4,
+    719
+   ],
+   "w": 1070,
+   "h": 727,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "parts": [
+    [
+     3,
+     299.8,
+     574,
+     556.4,
+     719
+    ],
+    [
+     4,
+     39,
+     489.5,
+     295.5,
+     514.6
+    ]
+   ]
+  },
+  {
+   "key": "txt_p738_a_b_morphology",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p738_a_b_morphology.png",
+   "caption": "세 순서의 단면 서술: A 는 고른 SE 코팅 · B 는 막대 모양 SE 덩어리 (밀링이 모자란 탓 · 밀링 시간을 일부러 제한) · C 는 VGCF–SE 덩어리 ≈25 µm (두 단과 다음 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    514,
+    295.5,
+    718
+   ],
+   "w": 1070,
+   "h": 2130,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 3 조각을 이어 붙임",
+   "parts": [
+    [
+     4,
+     39,
+     514,
+     295.5,
+     718
+    ],
+    [
+     4,
+     299.8,
+     490,
+     556.4,
+     718
+    ],
+    [
+     5,
+     39,
+     49,
+     295.5,
+     120
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p739_rate_60c",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p739_rate_60c.png",
+   "caption": "60 °C 율속: 78.6 · 68.1 · 73.2 % 와 용량, 까닭을 SE 피복의 정도로 돌린다 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    216,
+    295.5,
+    371
+   ],
+   "w": 1070,
+   "h": 1208,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     5,
+     39,
+     216,
+     295.5,
+     371
+    ],
+    [
+     5,
+     299.8,
+     49,
+     556.4,
+     180
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p739_eis_60c",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p739_eis_60c.png",
+   "caption": "60 °C EIS: 저주파 영역을 R_CT 로 읽고 B 만 커지며 꼬리가 눕는다고 적는다 (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    180.5,
+    556.4,
+    371
+   ],
+   "w": 1070,
+   "h": 1158,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임 · 끝 줄의 다음 문장 첫머리는 가림",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "parts": [
+    [
+     5,
+     299.8,
+     180.5,
+     556.4,
+     371
+    ],
+    [
+     6,
+     39,
+     49,
+     295.5,
+     132.3
+    ]
+   ]
+  },
+  {
+   "key": "txt_p740_drt_60c",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p740_drt_60c.png",
+   "caption": "60 °C DRT: P1–P6 의 지정 · B 와 C 에서 P2–P5 가 자란다는 서술",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    121.5,
+    295.5,
+    335
+   ],
+   "w": 1070,
+   "h": 890,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p740_cycling_60c",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p740_cycling_60c.png",
+   "caption": "60 °C 수명: 87.2 · 60.4 / 70.3 · 42.0 / 53.3 % 와 134 회 단락",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    336,
+    295.5,
+    550.5
+   ],
+   "w": 1070,
+   "h": 894,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p740_no_carbon",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p740_no_carbon.png",
+   "caption": "탄소를 뺀 대조 셀도 안정하다는 문장과 그 풀이 (Fig. S10)",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    551,
+    295.5,
+    670
+   ],
+   "w": 1070,
+   "h": 497,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p740_xanes_ensemble",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p740_xanes_ensemble.png",
+   "caption": "전극 평균 XANES: 충전 뒤 A · C 는 Ni⁴⁺, B 는 Ni³⁺ 와 Ni⁴⁺ 사이라고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    168.5,
+    556.4,
+    419
+   ],
+   "w": 1070,
+   "h": 1044,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p740_txm_particles",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p740_txm_particles.png",
+   "caption": "TXM: 기준 에너지 · 순서별 평균 ± 흩어짐 · B 의 입자 2 · 3 · 4 를 과충전으로 부르고 접촉이 나쁜 입자 탓으로 푼다 (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    419.5,
+    556.4,
+    718
+   ],
+   "w": 1070,
+   "h": 2456,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     6,
+     299.8,
+     419.5,
+     556.4,
+     718
+    ],
+    [
+     7,
+     39,
+     430.5,
+     295.5,
+     717
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p742_sxas_decomposition",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p742_sxas_decomposition.png",
+   "caption": "S K-edge: 봉우리 2 는 B 가 가장 크게 자라고 봉우리 4 (황산염) 는 B · C 에서 늘고 A 에서 준다 (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    704.5,
+    556.4,
+    717.5
+   ],
+   "w": 1070,
+   "h": 1116,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     7,
+     299.8,
+     704.5,
+     556.4,
+     717.5
+    ],
+    [
+     8,
+     39,
+     275,
+     295.5,
+     525.5
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p743_cycling_30c",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p743_cycling_30c.png",
+   "caption": "30 °C 수명: 75.7 · 56.0 % 와 B 의 52 회 단락 (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    646.5,
+    556.4,
+    718
+   ],
+   "w": 1070,
+   "h": 678,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     9,
+     299.8,
+     646.5,
+     556.4,
+     718
+    ],
+    [
+     10,
+     39,
+     45,
+     295.5,
+     132
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p744_one_pot",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p744_one_pot.png",
+   "caption": "한꺼번에 섞기 (D-15 · D-25): 62.9 ↔ 36.1 %, 같은 25 min 인데 A · C 보다 덜 고르다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    39,
+    132.5,
+    295.5,
+    514.5
+   ],
+   "w": 1070,
+   "h": 1592,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p744_pouch",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p744_pouch.png",
+   "caption": "파우치: 84.4 · 77.9 · 78.7 % 와 낮은 압력에서 불균일의 한계가 더 심해진다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    299.8,
+    120,
+    556.4,
+    395
+   ],
+   "w": 1070,
+   "h": 1146,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s2_materials",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_s2_materials.png",
+   "caption": "SI 원료: LPSCl 3 µm (Wellcos) · NCM811 LiNbO₃ 1 wt% (L&F) · VGCF (Showa Denko) · NCM 입경 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    117,
+    534,
+    305
+   ],
+   "w": 1959,
+   "h": 784,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s2_mixing_sequence",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_s2_mixing_sequence.png",
+   "caption": "SI 혼합: 72.5 : 25 : 2.5 wt · Pulverisette 23 · A · B · C · D 의 차례와 회전수 · 시간 (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    348,
+    534,
+    761
+   ],
+   "w": 1959,
+   "h": 1915,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     2,
+     64,
+     348,
+     534,
+     761
+    ],
+    [
+     3,
+     64,
+     81.5,
+     534,
+     124
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s3_wet_cathode_half_cell",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_s3_wet_cathode_half_cell.png",
+   "caption": "SI 습식 양극 (BR 2 wt%) 과 반쪽 셀: 70 MPa → 500 MPa · 10 / 15 mg/cm² · Li 30 µm · 40 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    158,
+    534,
+    524
+   ],
+   "w": 1959,
+   "h": 1526,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s3_pouch",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_s3_pouch.png",
+   "caption": "SI 파우치: Ag/C 음극 · WIP 500 MPa 75 °C 600 min · 5.5 MPa (쪽을 넘어 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    535,
+    534,
+    761
+   ],
+   "w": 1959,
+   "h": 1232,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     3,
+     64,
+     535,
+     534,
+     761
+    ],
+    [
+     4,
+     64,
+     81.5,
+     534,
+     147
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s4_electrochem_sem",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_s4_electrochem_sem.png",
+   "caption": "SI 전기화학 (2.5–4.2 V · 파우치 2.5–4.25 V · EIS 1 MHz – 2.5 mHz) 과 SEM/EDS (단면을 어떻게 냈는지 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    158,
+    534,
+    385
+   ],
+   "w": 1959,
+   "h": 1651,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단 · 2 조각을 이어 붙임",
+   "parts": [
+    [
+     4,
+     64,
+     158,
+     534,
+     385
+    ],
+    [
+     4,
+     64,
+     427,
+     534,
+     592
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s5_txm",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_s5_txm.png",
+   "caption": "SI TXM: 1 eV 걸음 · 시야 50 × 50 µm · 흡수 봉우리에 2차식을 맞춰 Ni 산화수를 낸다",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    473,
+    534,
+    662
+   ],
+   "w": 1959,
+   "h": 789,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_s6_superp_note",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_s6_superp_note.png",
+   "caption": "SI Fig. S1 의 주석: Super P 는 잘 퍼지지 않고 CAM 겉을 빽빽하게 덮어 이온 길을 막고 SE 가 분해될 접촉을 늘린다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    458.5,
+    534,
+    585
+   ],
+   "w": 1959,
+   "h": 528,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 42 장 (그림 31 · 표 11) 을 모두 캡션 끝 줄과 각주까지 다시 자르고 패널 확대 8 장과 근거 문단 21 장을 더했다. 저자의 메일 주소와 내려받기 표시는 넣지 않았다."
+}

@@ -7316,5 +7316,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "lee2026_mixing_sequence_cam_se_carbon_microenvironment_composite_cathode": {
+  "figures": 71,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

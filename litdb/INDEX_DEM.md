@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 529편 · 생성 2026-12-29
+> digest 530편 · 생성 2026-12-29
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -471,7 +471,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (104편)
+## 기타 (105편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -523,6 +523,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `lawrence2008_single_vgcnf_elastic_modulus_morphology` | 개별 기상성장 탄소나노섬유(VGCNF) 17가닥의 탄성률 6–207 GPa 와 벽 구조 — AFM 3점 굽힘 · FIB Pt 양단고정 · HRTEM — Lawrence, Berhan, Nadarajah (ACS Nano 2008) | experiment (single-nanofibre AFM three-point bending, FIB Pt | 2026-09-26 | 🖼 8 |
 | `lee2024_multiphysics_dem_fem_initial_pressure_assb` | 초기압력의 ASSB 역학·전기화학 성능 영향 — DEM+FEM 멀티피직스 (Lee, J. Energy Storage 2024) | DEM+FEM (mixed, echem-mech coupled) | 2026-06-26 | 🖼 11 |
 | `lee2026_eecfp_dnn_electrolyte_ce_lmb` | Interpretable Enhanced-ECFP-Guided Deep Learning for Rational Electrolyte Design and Coulombic Efficiency Prediction in Lithium Metal Batteries — Lee et al. (Energy Storage Materia | exp(셀·Raman·SEM·XPS) + ML(e-ECFP/DNN/SHAP) — **자체 DFT/MD 0** | 2026-07-17 | — |
+| `lee2026_mixing_sequence_cam_se_carbon_microenvironment_composite_cathode` | NCM811 · Li₆PS₅Cl · VGCF 를 섞는 순서만 바꾼 복합 양극 — NCM 과 SE 를 먼저 20 분 섞고 탄소를 마지막 5 분에 넣은 쪽이 율속과 수명에서 이긴다 (60 °C 100 회 유지율 87.2 ↔ SE + 탄소 먼저 70.3 ↔ NCM + 탄소 먼저 53.3 %) · 저자는 고른 SE 피복 → 고른 | experiment (sulfide SE powder · NCM811 · VGCF 의 투입 순서와 ball  | 2026-12-30 | 🖼 71 |
 | `li2007_tunneling_resistance_cnt_composites` | Dominant role of tunneling resistance in the electrical conductivity of carbon nanotube–based composites — Li (APL 2007) · 교차 CNT 사이 절연막의 Simmons 터널 저항 + 몬테카를로 퍼콜레이션 망 — 막 1.0 nm ≈ | simulation (Monte-Carlo percolation network of straight CNTs | 2026-11-03 | 🖼 4 |
 | `lindblad2005_surface_area_weighted_local_configurations` | Surface area estimation of digitized 3D objects using weighted local configurations — Lindblad (Image and Vision Computing 2005) · 2×2×2 이웃 (m-cube) 13 경우에 넓이 가중을 주는 국소 추정기 — 평면 불편 | method (digital geometry — 2×2×2 configuration-weighted surf | 2026-11-03 | 🖼 18 |
 | `luan2025_graded_cathode_400whkg_pouch` | Luan 2025 (Adv. Funct. Mater. 36, e26239) — 이온/전자 flux 에 맞춘 전하운반체 공간분포로 만든 graded 복합양극 → 5 Ah 파우치 404 Wh/kg ★ 우리 Phase-5(층상 양극) + 백로그 A7(graded-z) 의 실험적 실현판 | exp + FEM (COMSOL phase-field) | 2026-08-11 | 🖼 7 |
