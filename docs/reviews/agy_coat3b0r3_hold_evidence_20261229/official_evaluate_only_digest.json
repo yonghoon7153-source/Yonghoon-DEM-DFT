@@ -1,0 +1,97 @@
+{
+  "verify_out": {
+    "pass": true,
+    "errors": []
+  },
+  "evaluate_only_stdout_sha256": "15a43d5d50dd7c48b64c99cc2e784bdb260bbb0e973a4677bf314a9c49cdb2ed",
+  "verdict": "3B0_R3_HOLD",
+  "reasons": [
+    "GATE_FAIL_C"
+  ],
+  "gates": {
+    "G3B0-R3-L": true,
+    "G3B0-R3-NEG": true,
+    "G3B0-R3-C": false
+  },
+  "diff_keys_vs_r3_summary": [],
+  "n_keys_compared": 21,
+  "replay": {
+    "R7": {
+      "n_compared": 350,
+      "n_mismatches": 0,
+      "mode": "RECORD_ONLY"
+    },
+    "R8": {
+      "n_compared": 21,
+      "n_mismatches": 0,
+      "mode": "RECORD_ONLY"
+    }
+  },
+  "hypothetical_summary": [
+    [
+      "S1",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S2",
+      true,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S3",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S4",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S5",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S6",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S7",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S8",
+      true,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S9",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "S10",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "L1",
+      false,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "L2",
+      true,
+      "3B0_R3_HOLD"
+    ],
+    [
+      "L3",
+      true,
+      "3B0_R3_HOLD"
+    ]
+  ]
+}

@@ -1,0 +1,62 @@
+=== [INTEGRITY] ===
+SHA256SUMS: 31/31 all_ok=True
+record_hashes 9/9 all_ok=True
+tool_sha256=13ac6bc56788e63c8993b927fe9f05a082ab812f2f581ae2b59e1bea46fbbedb prefix_13ac6bc5=True
+
+=== [Q1: INDEPENDENT GATES & RECHECK MATCH] ===
+G3B0-R3-L=True G3B0-R3-NEG=True G3B0-R3-C=False => 3B0_R3_HOLD ['GATE_FAIL_C']
+comparison_vs_recheck_and_summary all_exact_match=True diffs=[]
+  TP P_bar_W:R2->R5: 0.5414275146 -> 0.5547448006 | rel=2.400615% pass=True | bit_eq=True max_diff=0.00e+00
+  TP P_bar_W:R3->R6: 0.5364560922 -> 0.5367952359 | rel=0.063179% pass=True | bit_eq=True max_diff=0.00e+00
+  TP P_dwell:R1->R4: 0.4867099201 -> 0.5087738125 | rel=4.336680% pass=True | bit_eq=True max_diff=0.00e+00
+  TP P_dwell:R2->R5: 0.4817543205 -> 0.4866154857 | rel=0.998975% pass=True | bit_eq=True max_diff=0.00e+00
+  TP P_dwell:R3->R6: 0.4949625841 -> 0.5048121191 | rel=1.951129% pass=True | bit_eq=True max_diff=0.00e+00
+  LD P_bar_W: x=[0.541428, 0.536456, 0.511336] | d1_rel=0.972242% d2_rel=4.912617% R=0.197907 ga=True sat=False ord=False pass=False | bit_eq={'d1_rel': True, 'd2_rel': True, 'R': True}
+  LD P_dwell: x=[0.48671, 0.481754, 0.494963] | d1_rel=1.001207% d2_rel=2.668538% R=0.375189 ga=True sat=False ord=False pass=False | bit_eq={'d1_rel': True, 'd2_rel': True, 'R': True}
+  Hypotheticals 13/13: [('S1', False, '3B0_R3_HOLD'), ('S2', True, '3B0_R3_HOLD'), ('S3', False, '3B0_R3_HOLD'), ('S4', False, '3B0_R3_HOLD'), ('S5', False, '3B0_R3_HOLD'), ('S6', False, '3B0_R3_HOLD'), ('S7', False, '3B0_R3_HOLD'), ('S8', True, '3B0_R3_HOLD'), ('S9', False, '3B0_R3_HOLD'), ('S10', False, '3B0_R3_HOLD'), ('L1', False, '3B0_R3_HOLD'), ('L2', True, '3B0_R3_HOLD'), ('L3', True, '3B0_R3_HOLD')]
+  Replays: {'R7': (True, 350, 0), 'R8': (True, 21, 0)}
+
+=== [Q2: ADJACENT GRID PAIRS EXCEEDING 5% (IN return_436862)] ===
+  nu=1/2 18->24c (R1->R2) I_pinch       : 0.768617 -> 0.825169 | rel_fine=6.8534% rel_coarse=7.3576% rel_mean=7.0966%
+  nu=1/2 24->36c (R2->R3) I_pinch       : 0.825169 -> 0.685811 | rel_fine=20.3202% rel_coarse=16.8884% rel_mean=18.4460%
+  nu=1/2 36->48c (R3->R9) P_bar_W_half  : 0.599784 -> 0.558351 | rel_fine=7.4206% rel_coarse=6.9080% rel_mean=7.1551%
+  nu=1/2 36->48c (R3->R9) P_bar_W_double: 0.450321 -> 0.420100 | rel_fine=7.1937% rel_coarse=6.7110% rel_mean=6.9440%
+  nu=1/2 36->48c (R3->R9) I_pinch       : 0.685811 -> 0.636937 | rel_fine=7.6732% rel_coarse=7.1264% rel_mean=7.3897%
+  nu=1/4 18->24c (R4->R5) P_bar_W       : 0.585189 -> 0.554745 | rel_fine=5.4879% rel_coarse=5.2024% rel_mean=5.3413%
+  nu=1/4 18->24c (R4->R5) P_bar_W_half  : 0.637139 -> 0.605573 | rel_fine=5.2126% rel_coarse=4.9543% rel_mean=5.0802%
+  nu=1/4 18->24c (R4->R5) P_bar_W_double: 0.476948 -> 0.453618 | rel_fine=5.1430% rel_coarse=4.8914% rel_mean=5.0140%
+  nu=1/4 24->36c (R5->R6) I_pinch       : 1.004546 -> 0.737457 | rel_fine=36.2175% rel_coarse=26.5880% rel_mean=30.6646%
+
+=== [Q2: ALL nu=1/2 & nu=1/4 P_bar_W / P_dwell ADJACENT PAIRS] ===
+  nu=1/2 18->24c (R1->R2) P_bar_W: rel_fine=0.0941% rel_coarse=0.0940% (>5%=False)
+  nu=1/2 18->24c (R1->R2) P_dwell: rel_fine=1.0287% rel_coarse=1.0182% (>5%=False)
+  nu=1/2 24->36c (R2->R3) P_bar_W: rel_fine=0.9267% rel_coarse=0.9182% (>5%=False)
+  nu=1/2 24->36c (R2->R3) P_dwell: rel_fine=2.6685% rel_coarse=2.7417% (>5%=False)
+  nu=1/2 36->48c (R3->R9) P_bar_W: rel_fine=4.9126% rel_coarse=4.6826% (>5%=False)
+  nu=1/2 36->48c (R3->R9) P_dwell: rel_fine=0.7700% rel_coarse=0.7760% (>5%=False)
+  nu=1/4 18->24c (R4->R5) P_bar_W: rel_fine=5.4879% rel_coarse=5.2024% (>5%=True)
+  nu=1/4 18->24c (R4->R5) P_dwell: rel_fine=4.5536% rel_coarse=4.3552% (>5%=False)
+  nu=1/4 24->36c (R5->R6) P_bar_W: rel_fine=3.3438% rel_coarse=3.2356% (>5%=False)
+  nu=1/4 24->36c (R5->R6) P_dwell: rel_fine=3.6046% rel_coarse=3.7394% (>5%=False)
+
+=== [Q2: 36c SEED CONTRASTS] ===
+  s404_vs_s202 P_bar_W: 0.536456 vs 0.490095 | /a=8.6421% /b=9.4596%
+  s404_vs_s202 P_dwell: 0.494963 vs 0.491886 | /a=0.6217% /b=0.6255%
+  s404_vs_s101 P_bar_W: 0.536456 vs 0.429447 | /a=19.9474% /b=24.9178%
+  s404_vs_s101 P_dwell: 0.494963 vs 0.340197 | /a=31.2682% /b=45.4930%
+  s202_vs_s101 P_bar_W: 0.490095 vs 0.429447 | /a=12.3747% /b=14.1223%
+  s202_vs_s101 P_dwell: 0.491886 vs 0.340197 | /a=30.8382% /b=44.5885%
+
+=== [Q3: KE SHARE & DWELL OSCILLATION & U_EL] ===
+  ke_dwell_last (all 9): min=R1 39.6614% .. max=R8 58.4879%
+  ke_dwell_last (s404 7): min=R1 39.6614% .. max=R6 53.0735%
+  ke_rel_start (all 9):  min=R1 39.6590% .. max=R8 58.4891%
+  R1 (18c nu=1/2 s404): pinched=[3, 5, 6] ke_tot=39.66% ke_pinched= 7.221% ke_3_6=0.004% dwell_span= 2.77% u_el_3_6=6.458e-06 L_c=0.1012
+  R4 (18c nu=1/4 s404): pinched=[1, 3, 6] ke_tot=41.46% ke_pinched= 0.391% ke_3_6=0.001% dwell_span= 2.99% u_el_3_6=6.356e-06 L_c=0.1002
+  R2 (24c nu=1/2 s404): pinched=[3, 5, 6] ke_tot=47.67% ke_pinched= 7.433% ke_3_6=0.026% dwell_span= 7.27% u_el_3_6=5.316e-06 L_c=0.0945
+  R5 (24c nu=1/4 s404): pinched=[3, 6]    ke_tot=49.58% ke_pinched= 0.013% ke_3_6=0.013% dwell_span= 6.15% u_el_3_6=5.297e-06 L_c=0.0906
+  R3 (36c nu=1/2 s404): pinched=[3, 5, 6] ke_tot=52.53% ke_pinched=16.710% ke_3_6=0.051% dwell_span=14.17% u_el_3_6=4.611e-06 L_c=0.0920
+  R6 (36c nu=1/4 s404): pinched=[3, 6]    ke_tot=53.07% ke_pinched= 0.038% ke_3_6=0.038% dwell_span=10.94% u_el_3_6=4.425e-06 L_c=0.0884
+  R9 (48c nu=1/2 s404): pinched=[3, 6]    ke_tot=53.02% ke_pinched= 0.173% ke_3_6=0.173% dwell_span=14.79% u_el_3_6=4.074e-06 L_c=0.0870
+  R7 (36c nu=1/2 s202): pinched=[3, 6]    ke_tot=49.94% ke_pinched= 0.126% ke_3_6=0.126% dwell_span=13.52% u_el_3_6=4.818e-06 L_c=0.0826
+  R8 (36c nu=1/2 s101): pinched=[3, 5, 6] ke_tot=58.49% ke_pinched= 0.595% ke_3_6=0.346% dwell_span=46.59% u_el_3_6=2.883e-06 L_c=0.0801
