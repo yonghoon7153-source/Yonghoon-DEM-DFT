@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 525편 · 생성 2026-12-29
+> digest 526편 · 생성 2026-12-29
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -81,10 +81,11 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (123편)
+## 접촉역학 · 소성 (DEM 이론) (124편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `agrawal2026_uniaxial_vs_isostatic_pressing_nmc811_lpscl_bilayer_densification` | 같은 압력에서 등방으로 누른 NMC811 / Li₆PS₅Cl 두 층 시트는 일축보다 냉간 (100–350 MPa) 에서 10–11 %, 90 °C (50–600 MPa) 에서 1–7 % 더 조밀하고 옆으로 퍼지지 않는다 [판독 · 뺀 뒤 · 기하 밀도] — 일축의 기공은 자유 가장자리 150–200 µm (10 mm 원판 | experiment (cold / warm isostatic pressing vs uniaxial press | 2026-12-30 | 🖼 48 |
 | `ai2011_rolling_resistance_contact_models_dem` | DEM 구름저항 (rolling resistance) 모델 네 부류 — A 방향 일정 토크 (Zhou 1999 형 · LIGGGHTS `cdt` 와 같은 꼴) · B 점성 · C 탄소성 스프링–대시포트 (이 논문의 일반 모델 · 되굴림 가지) · D 접촉 무관 (평형 위반 · 제외) — 2D PFC2D 기준 시험 셋 +  | DEM 이론 (구름저항 모델 리뷰 · 네 부류 분류 + 일반 모델 제안) + 2D 기준 시험 (PFC2D · | 2026-11-12 | 🖼 67 |
 | `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` | ASSB 양극 습식 제조 사슬 전체(슬러리→건조→압연)를 CGMD(LAMMPS, LJ + Granular-Hertz) 로 — 유변학(점도·밀도)으로 force field 를 보정하고 GeoDict 로 δ_e·τ_g 산출 — Franco 그룹 ASSB 제조모델 1호(구형 AM) — Alabdali / Zanotto / Du | CGMD/DEM (LAMMPS, Lennard-Jones + Granular-Hertzian; 슬러리 NPT | 2026-08-19 | 🖼 11 |
 | `alizadeh2018_dem_adhesion_calibration_segregation_heap` | 코팅으로 끈적해진 소량 성분의 점착을 안식각으로 보정 하는 DEM 절차 — PEG 400 코팅 효소 위약 과립 (2 wt%) + 세제 분말 3 성분 더미 형성 · JKR 계면 에너지 Γ 를 응집수 (Cohesion number) 불변 으로 강성 · 크기 환산 · 코팅–비코팅 접촉 = Γ 의 절반 · 코팅이 분리 지수를 낮 | DEM (EDEM 2.7.1, Hertz–Mindlin + JKR adhesion, sphere clumps | 2026-10-13 | 🖼 23 |

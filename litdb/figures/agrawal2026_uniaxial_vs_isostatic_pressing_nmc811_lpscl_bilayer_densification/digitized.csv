@@ -1,0 +1,331 @@
+fig,panel,series,quantity,x,x_unit,y,y_unit,err,kind,note
+Fig. 1,k,composite cathode single layer,density,0,MPa,1.396,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,0,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,0,MPa,1.075,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,0,MPa,5.0,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,0,MPa,5.0,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,5,MPa,1.57,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,5,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,5,MPa,1.152,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,5,MPa,5.0,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,5,MPa,5.0,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,10,MPa,1.637,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,10,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,10,MPa,1.19,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,10,MPa,5.0,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,10,MPa,5.0,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,25,MPa,1.79,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,25,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,25,MPa,1.234,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,25,MPa,5.02,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,25,MPa,5.02,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,50,MPa,1.941,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,50,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,50,MPa,1.347,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,50,MPa,5.04,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,50,MPa,5.04,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,100,MPa,2.083,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,100,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,100,MPa,1.407,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,100,MPa,5.06,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,100,MPa,5.06,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,150,MPa,2.246,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,150,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,150,MPa,1.456,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,150,MPa,5.075,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,150,MPa,5.075,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,200,MPa,2.338,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,200,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,200,MPa,1.525,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,200,MPa,5.1,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,200,MPa,5.1,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,250,MPa,2.386,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,250,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,250,MPa,1.603,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,250,MPa,5.125,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,250,MPa,5.15,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,300,MPa,2.437,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,300,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,300,MPa,1.613,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,300,MPa,5.15,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,300,MPa,5.2,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,400,MPa,2.439,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,400,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,400,MPa,1.622,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,400,MPa,5.175,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,400,MPa,5.225,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,500,MPa,2.49,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,500,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,500,MPa,1.62,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,500,MPa,5.22,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,500,MPa,5.27,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,k,composite cathode single layer,density,600,MPa,2.49,g/cm3,0.006,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,k,composite cathode single layer,radius,600,MPa,5.0,mm,0.02,read,axis 0-5.5 mm
+Fig. 1,l,separator single layer,density,600,MPa,1.62,g/cm3,0.003,read,geometric; after unloading; uniaxial unconfined; 90 C (inferred from p.12)
+Fig. 1,l,separator single layer,radius_even_ticks,600,MPa,5.22,mm,0.003,read,right axis read as evenly spaced 0.05 mm per tick
+Fig. 1,l,separator single layer,radius_printed_labels,600,MPa,5.27,mm,0.003,read,right axis read with printed labels 5.00 5.05 5.10 5.20 5.25 5.30
+Fig. 1,m,CIP bilayer,density,0,MPa,1.28,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,5,MPa,1.369,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,10,MPa,1.403,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,20,MPa,1.453,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,40,MPa,1.548,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,100,MPa,1.592,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,150,MPa,1.623,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,200,MPa,1.642,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,250,MPa,1.672,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CIP bilayer,density,350,MPa,1.691,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,25,MPa,1.317,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,50,MPa,1.356,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,100,MPa,1.438,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,150,MPa,1.457,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,200,MPa,1.484,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,250,MPa,1.503,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,300,MPa,1.525,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP bilayer,density,350,MPa,1.534,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,m,CUP confined bilayer,density,20,MPa,1.337,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,40,MPa,1.399,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,100,MPa,1.522,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,150,MPa,1.561,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,200,MPa,1.582,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,250,MPa,1.613,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,300,MPa,1.623,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,m,CUP confined bilayer,density,350,MPa,1.634,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WIP bilayer,density,0,MPa,1.28,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,50,MPa,1.593,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,75,MPa,1.669,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,100,MPa,1.705,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,150,MPa,1.769,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,200,MPa,1.817,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,250,MPa,1.838,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,300,MPa,1.853,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,400,MPa,1.87,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,500,MPa,1.897,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WIP bilayer,density,600,MPa,1.912,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,5,MPa,1.347,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,10,MPa,1.421,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,25,MPa,1.481,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,50,MPa,1.547,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,100,MPa,1.683,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,150,MPa,1.727,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,200,MPa,1.742,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,250,MPa,1.756,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,300,MPa,1.771,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,400,MPa,1.771,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,500,MPa,1.787,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP bilayer,density,600,MPa,1.787,g/cm3,0.004,read,geometric; after unloading; 3 min hold
+Fig. 1,n,WUP confined bilayer,density,5,MPa,1.359,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,10,MPa,1.446,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,25,MPa,1.506,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,50,MPa,1.587,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,100,MPa,1.662,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,150,MPa,1.732,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,200,MPa,1.767,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,250,MPa,1.784,g/cm3,0.004,read,geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,300,MPa,1.784,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,400,MPa,1.785,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,500,MPa,1.789,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,n,WUP confined bilayer,density,600,MPa,1.789,g/cm3,0.006,read,partly hidden marker; geometric; after unloading; 3 min hold; 12 mm die but 10 mm electrode: area used for pressure not stated
+Fig. 1,o,CUP,final density,350,MPa,1.53,g/cm3,0.01,read,pressure not printed; value equals the last point of panel m or n
+Fig. 1,o,CIP,final density,350,MPa,1.69,g/cm3,0.01,read,pressure not printed; value equals the last point of panel m or n
+Fig. 1,o,WUP,final density,600,MPa,1.79,g/cm3,0.01,read,pressure not printed; value equals the last point of panel m or n
+Fig. 1,o,WIP,final density,600,MPa,1.91,g/cm3,0.01,read,pressure not printed; value equals the last point of panel m or n
+Fig. S4,g,cathode WUP,image porosity (area %) edge,,,8.3,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,g,cathode WUP,image porosity (area %) center,,,5.1,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,g,cathode WUP confined,image porosity (area %) edge,,,5.3,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,g,cathode WUP confined,image porosity (area %) center,,,4.0,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,g,cathode WIP,image porosity (area %) edge,,,3.0,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,g,cathode WIP,image porosity (area %) center,,,2.9,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WUP,image porosity (area %) edge,,,9.3,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WUP,image porosity (area %) center,,,1.2,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WUP confined,image porosity (area %) edge,,,5.7,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WUP confined,image porosity (area %) center,,,1.0,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WIP,image porosity (area %) edge,,,0.5,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S4,h,separator WIP,image porosity (area %) center,,,0.5,%,0.05,read,ImageJ area fraction; one image per bar shown; number averaged not stated; no error bar; after unloading
+Fig. S10,a,separator exp,axial compaction strain,0,MPa,0,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,5,MPa,0.0596,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,10,MPa,0.0851,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,25,MPa,0.1194,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,50,MPa,0.1878,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,100,MPa,0.2218,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,150,MPa,0.2473,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,200,MPa,0.2729,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,250,MPa,0.3154,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,300,MPa,0.3236,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,400,MPa,0.3319,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,500,MPa,0.3316,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,a,separator exp,axial compaction strain,600,MPa,0.331,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,0,MPa,0,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,5,MPa,0.0925,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,10,MPa,0.1237,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,25,MPa,0.185,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,50,MPa,0.2369,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,100,MPa,0.2675,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,150,MPa,0.3188,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,200,MPa,0.3392,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,250,MPa,0.3493,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,300,MPa,0.3594,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,400,MPa,0.3591,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,500,MPa,0.3692,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,b,cathode exp,axial compaction strain,600,MPa,0.3682,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,0,MPa,0,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,5,MPa,0.049,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,10,MPa,0.0979,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,25,MPa,0.1344,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,50,MPa,0.1778,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,100,MPa,0.2143,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,150,MPa,0.2449,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,200,MPa,0.2638,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,250,MPa,0.2757,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,300,MPa,0.2821,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,400,MPa,0.2883,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,500,MPa,0.3005,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer exp,axial compaction strain,600,MPa,0.3005,-,0.0008,read,warm uniaxial; includes the 15 um Al foil in the thickness (card inference)
+Fig. S10,c,bilayer model,axial pressure,0.049,strain,39,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.098,strain,47,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.134,strain,64,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.178,strain,93,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.214,strain,128,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.245,strain,157,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.264,strain,200,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.3,strain,377,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.34,strain,555,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.36,strain,670,MPa,8,read,loaded state; displacement controlled
+Fig. S10,c,bilayer model,axial pressure,0.38,strain,885,MPa,8,read,loaded state; displacement controlled
+Fig. S1,a,CIP,d2rho/dP2,0,MPa,-0.0011,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,5,MPa,-0.00116,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,10,MPa,-0.000855,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,20,MPa,-0.0001,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,40,MPa,-5.5e-05,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,100,MPa,-3.4e-05,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,200,MPa,0,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,250,MPa,0,g/cm3/MPa2,2e-05,read,
+Fig. S1,a,CIP,d2rho/dP2,350,MPa,0,g/cm3/MPa2,2e-05,read,
+Fig. S1,b,CUP,d2rho/dP2,0,MPa,5.5e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,25,MPa,6.3e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,50,MPa,1e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,100,MPa,-1.12e-05,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,150,MPa,-5.6e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,200,MPa,-5e-07,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,250,MPa,-1.4e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,300,MPa,-1.9e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,400,MPa,-1.2e-06,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,500,MPa,0,g/cm3/MPa2,2e-07,read,
+Fig. S1,b,CUP,d2rho/dP2,600,MPa,0,g/cm3/MPa2,2e-07,read,
+Fig. S1,c,WIP,d2rho/dP2,0,MPa,-4.3e-05,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,50,MPa,-6.4e-05,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,75,MPa,-5.5e-05,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,100,MPa,-2.5e-05,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,150,MPa,-7e-06,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,200,MPa,-8e-06,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,250,MPa,-4e-06,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,300,MPa,-1.4e-06,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,400,MPa,0,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,500,MPa,0,g/cm3/MPa2,1e-06,read,
+Fig. S1,c,WIP,d2rho/dP2,600,MPa,0,g/cm3/MPa2,1e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,0,MPa,0.00019,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,5,MPa,-0.00015,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,10,MPa,-0.00054,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,25,MPa,-0.00045,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,50,MPa,-3.5e-05,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,100,MPa,-1.6e-05,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,150,MPa,-1e-05,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,200,MPa,-1e-05,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,250,MPa,-5e-06,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,300,MPa,0,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,400,MPa,0,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,500,MPa,0,g/cm3/MPa2,5e-06,read,
+Fig. S1,d,WUP,d2rho/dP2,600,MPa,0,g/cm3/MPa2,5e-06,read,
+Fig. 3,d,WIP,capacity retention,1,cycle,100,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,5,cycle,95.0,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,10,cycle,90.2,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,13,cycle,87.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,20,cycle,81.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,25,cycle,81.1,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,30,cycle,80.4,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,40,cycle,76.4,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,50,cycle,73.3,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,60,cycle,71.8,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,70,cycle,70.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,80,cycle,68.2,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,90,cycle,62.7,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WIP,capacity retention,100,cycle,66.6,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,1,cycle,100,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,2,cycle,97.3,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,3,cycle,92.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,4,cycle,90.4,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,5,cycle,87.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,6,cycle,85.5,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,8,cycle,81.4,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,10,cycle,78.4,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,12,cycle,75.9,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,13,cycle,74.6,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,14,cycle,66.3,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa; red marker
+Fig. 3,d,WUP,capacity retention,15,cycle,55.2,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,18,cycle,52.7,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa
+Fig. 3,d,WUP,capacity retention,20,cycle,51.7,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa; red marker
+Fig. 3,d,WUP,capacity retention,21,cycle,50.5,%,0.4,read,mean of the cells still alive (3 to start); 10 MPa; red marker
+Fig. 3,d,WIP,retention lower SD end,100,cycle,51.3,%,0.5,read,
+Fig. 3,d,WIP,retention upper SD end,100,cycle,81.9,%,0.5,read,
+Fig. 3,e,representative WUP cell,first charge CC+CV,,,166,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,first discharge CC,,,53.5,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,first discharge CC+CV,,,148,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,discharge cycle 5,,,65,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,discharge cycle 10,,,57,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,discharge cycle 15,,,48,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,discharge cycle 20,,,39.5,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,e,representative WUP cell,discharge cycle 23,,,34.4,mAh/g,1,read,10 MPa; short in cycle 24
+Fig. 3,c,10 mm disk,areal loading,,,8.38,mg/cm2,0.01,read,
+Fig. 3,c,2x2 cm2,areal loading,,,8.38,mg/cm2,0.01,read,bar 8.28-8.47
+Fig. 3,c,6x4 cm2,areal loading,,,8.29,mg/cm2,0.01,read,bar 8.02-8.56
+Fig. S14,a,WUP,discharge capacity,1,cycle,54.8,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,2,cycle,48.4,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,3,cycle,49.2,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,4,cycle,49.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,5,cycle,46.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,6,cycle,40.3,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,7,cycle,37.8,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,9,cycle,40.9,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,10,cycle,41.3,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,11,cycle,38.6,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,12,cycle,34.5,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,13,cycle,33.8,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WUP,discharge capacity,14,cycle,25.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,3,cycle,64.6,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,4,cycle,56.5,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,5,cycle,48.6,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,6,cycle,43.4,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,7,cycle,40.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,8,cycle,38.2,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,9,cycle,35.7,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,10,cycle,33.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,11,cycle,30.6,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,12,cycle,29.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,13,cycle,27.8,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,14,cycle,27.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,20,cycle,22.3,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,40,cycle,17.5,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,60,cycle,16.0,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. S14,a,WIP,discharge capacity,100,cycle,16.1,mAh/g,0.5,read,0.06 MPa; one cell
+Fig. 2,b,cathode uniaxial,lateral strain centre,,,0.01,-,0.01,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given; first colour cell 0-0.023
+Fig. 2,b,cathode uniaxial,lateral strain edge,,,0.034,-,0.011,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given; second colour cell 0.023-0.045
+Fig. 2,d,separator uniaxial,lateral strain centre,,,0.0,-,0.01,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given
+Fig. 2,d,separator uniaxial,lateral strain edge maximum,,,0.18,-,0.01,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given; bar runs to 0.25
+Fig. 2,f,bilayer uniaxial (separator side),lateral strain edge maximum,,,0.18,-,0.01,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given; bar runs to 0.25
+Fig. 2,f,bilayer uniaxial (cathode side),lateral strain edge maximum,,,0.06,-,0.01,read,FEM; loaded state; pixel colour matched to the colour bar; sign not given; away from the interface
+Fig. 2,c,cathode isostatic,lateral strain (uniform),,,0.31,-,,printed,FEM; loaded state; number printed beside a single colour patch; no colour bar; sign not given
+Fig. 2,e,separator isostatic,lateral strain (uniform),,,0.26,-,,printed,FEM; loaded state; number printed beside a single colour patch; no colour bar; sign not given
+Fig. 2,g,bilayer isostatic,lateral strain (uniform),,,0.26,-,,printed,FEM; loaded state; number printed beside a single colour patch; no colour bar; sign not given
+Fig. 2,h,cathode uniaxial,vM centre,,,0.48,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,h,cathode uniaxial,vM edge band,,,0.55,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale; thin corner lines are higher
+Fig. 2,h,cathode uniaxial,vM outer skin,,,0.37,GPa,0.08,read,FEM; loaded state; 3D shading mixed with the colour scale; hue only
+Fig. 2,j,separator uniaxial,vM centre,,,0.35,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,j,separator uniaxial,vM edge band,,,0.65,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale; cut face just inside the free edge
+Fig. 2,j,separator uniaxial,vM outer skin,,,0.25,GPa,0.08,read,FEM; loaded state; 3D shading mixed with the colour scale; hue only
+Fig. 2,l,bilayer uniaxial (separator),vM centre,,,0.35,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,l,bilayer uniaxial (cathode),vM centre,,,0.45,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,l,bilayer uniaxial,vM edge band,,,0.75,GPa,0.1,read,FEM; loaded state; 3D shading mixed with the colour scale; cut face just inside the free edge
+Fig. 2,l,bilayer uniaxial (separator),vM outer skin,,,0.16,GPa,0.08,read,FEM; loaded state; 3D shading mixed with the colour scale; hue only
+Fig. 2,i,cathode isostatic,vM,,,0.01,GPa,0.02,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,k,separator isostatic,vM,,,0.01,GPa,0.02,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,m,bilayer isostatic (separator),vM,,,0.06,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale
+Fig. 2,m,bilayer isostatic (cathode),vM,,,0.14,GPa,0.05,read,FEM; loaded state; 3D shading mixed with the colour scale

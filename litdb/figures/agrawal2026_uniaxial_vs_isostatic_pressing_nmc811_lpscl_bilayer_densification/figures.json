@@ -1,0 +1,1252 @@
+{
+ "slug": "agrawal2026_uniaxial_vs_isostatic_pressing_nmc811_lpscl_bilayer_densification",
+ "dpi": 300,
+ "maxpx": 2838,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Densification behavior under uniaxial and isostatic pressing. (a) Schematic illustration of the three pressing configurations investigated: uniaxial pressing without lateral confinement, uniaxial pressing with lateral confinement in a rigid die, and isostatic pressing, shown for an LPSCl separator | NMC811/LPSCl cathode bilayer. (b) Optical image of the pristine bilayer before densification. (c) Bilayer after unconfined uniaxial pressing, showing lateral expansion and geometric distortion relative to the pristine electrode. (d) Bilayer after isostatic pressing, showing preserved lateral dimensions and well-defined edges. (e) Dimensional comparison of the pristine and uniaxially pressed bilayers, highlighting the lateral expansion induced by unconfined uniaxial loading. (f) 2 × 2 cm2 bilayer pouch cell electrode after uniaxial pressing, showing lateral spreading, bending, and pro",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    37,
+    566,
+    571
+   ],
+   "w": 2366,
+   "h": 2449,
+   "dpi": 330,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 원그림 (2050 × 1494 화소) 눈금에 맞춰 밀도 · 반지름을 읽었다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Spatially resolved microstructure and finite-element stress–strain analysis of uniaxially and isostatically densified electrodes. (a) Cross- sectional SEM images comparing the center and edge regions of the NMC811/LPSCl/HNBR composite cathode, LPSCl/HNBR separator, and cathode- separator bilayer after WUP and WIP. WUP produces pronounced center-to-edge variations in residual porosity and particle contact, together with local interfacial gaps and variations in layer thickness in the bilayer, whereas WIP yields comparable microstructures at the center and edge. (b–g) Simulated lateral strain distributions for the (b,c) composite cathode, (d,e) separator, and (f,g) bilayer under WUP and WIP, respectively. WUP produces pronounced strain localization toward the free edge, with the largest deformation occurring in the mechanically compliant separator, whereas WIP results in a nearly u",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    37,
+    566,
+    656
+   ],
+   "w": 2366,
+   "h": 2838,
+   "dpi": 330,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 변형률 숫자 (0.31 · 0.26 · 0.26) 와 색 막대 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Electrochemical performance and failure analysis of uniaxially and isostatically densified sulfide solid-state cells. (a) Representative NMC811/LPSCl composite cathode tape prior to separator coating. (b) Spatial variation in cathode areal loading along the casting direction, with electrode formats (10 mm disk, 2 × 2 cm2 , and 6 × 4 cm2 ) indicated at representative sampling positions. (c) Areal loading and corresponding effective C-rate ranges for the three electrode formats, illustrating how spatial variations in cathode loading translate into variations in electrochemical testing conditions. (d) Capacity retention as a function of cycle number for Li-In | LPSCl | NMC811/LPSCl cells prepared from bilayers densified by WUP and WIP (mean of three cells each). Cells were assembled in 10 mm diameter compression cells and cycled at room temperature under a constant stack pressure o",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    37,
+    566,
+    462
+   ],
+   "w": 2366,
+   "h": 1949,
+   "dpi": 330,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 원그림 (1947 × 895 화소) 눈금에 맞춰 유지율을 읽었다"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Second derivative of density with respect to pressure as a function of applied pressure for (a) CIP, (b) CUP, (c) WIP, and (d) WUP bilayer electrodes. Vertical dashed lines mark P1 and P2, the pressures at which the second derivative changes sign, identifying the boundaries between the particle rearrangement, plastic consolidation, and elastic compression regimes for each processing condition.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    108,
+    530,
+    453
+   ],
+   "w": 2119,
+   "h": 1582,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 점과 두 점선의 자리를 눈금에 견줬다"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Effect of specimen geometry on the simulated mechanical response under uniaxial compression. Distributions of lateral strain (left) and von Mises stress (right) for circular (top) and rectangular (bottom) geometries.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    70,
+    530,
+    405
+   ],
+   "w": 2119,
+   "h": 1537,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Cross-sectional SEM images of the pouch cell format bilayer, cathode, and separator electrodes after warm uniaxial pressing (WUP) and warm isostatic pressing (WIP), comparing the edge and center regions of each sample. (a, b) Bilayer cross sections showing the cathode-separator interface under WUP and WIP, respectively. (c, d) Cathode composite cross sections under WUP and WIP. (e, f) Separator cross sections under WUP and WIP.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    408,
+    530,
+    758
+   ],
+   "w": 2119,
+   "h": 1605,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Spatial porosity distribution in the cathode and separator as a function of densification method. Representative cross-sectional scanning electron microscopy images of the cathode (a, c, e) and separator (b, d, f) acquired at the edge (100 µm from the outer edge) and center of bilayers densified by uniaxial pressing (a, b), uniaxial pressing with boundary constraint (c, d), and isostatic pressing (e, f). Pores identified through ImageJ are highlighted in red and were used to quantify the local area fraction of porosity at each position. Average porosity extracted from the segmented images is plotted for the cathode (g) and the separator (h) as a function of densification type, comparing edge and center regions. Under uniaxial pressing, porosity is consistently higher at the electrode edge than at the center for both the cathode and the separator, and this asymmetry is substant",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    128,
+    530,
+    667
+   ],
+   "w": 1959,
+   "h": 2247,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 막대 끝을 눈금에 맞춰 읽고 사진을 Fig. 2a 와 맞춰 봤다"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Panoramic cross-sectional SEM image of a bilayer electrode pressed by warm uniaxial pressing (WUP) without lateral confinement, with the free edge on the right. Pores and defect sites are highlighted in red. The defect density remains low and sparsely distributed across the central region of the electrode but increases markedly toward the free edge, where a dense band of pores and disrupted particle contact accumulates near the unconstrained boundary. This spatial distribution is consistent with the elevated von Mises stress and lateral strain predicted at the free edges in the finite-element simulations, confirming that the localized stress concentration generated under unconfined uniaxial loading directly produces the corresponding localized defect population observed experimentally.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    92,
+    530,
+    317
+   ],
+   "w": 2119,
+   "h": 1032,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 빨간 칸의 자리를 셌다"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Voltage profiles as a function of specific capacity for cells assembled from electrodes extracted away from the center of the cast tape",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    346,
+    530,
+    536
+   ],
+   "w": 2119,
+   "h": 872,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Voltage profiles as a function of specific capacity for cells assembled from electrodes extracted from the center of the cast tape",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    540,
+    540,
+    712
+   ],
+   "w": 2164,
+   "h": 789,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: First-cycle initial capacity loss (ICL) of WIP and WUP processed cells. Recoverable and irrecoverable ICL are shown as stacked mean values, with total ICL reported as mean ± SD (n = 3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    530,
+    326
+   ],
+   "w": 2119,
+   "h": 1184,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Picture of a 2 × 2 cm² pouch cell electrode prepared for isostatic pressing. The sealed bag is attached to a metal plate on one side and subsequently sealed in a rubber bag ready for pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    370,
+    530,
+    613
+   ],
+   "w": 1926,
+   "h": 1014,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: Calibration and validation of the finite-element model against experimental compression data for uniaxial tests: (a) separator and (b) cathode model calibration, and (c) prediction of the bilayer response using the calibrated material parameters. Green symbols represent experimental measurements and blue lines represent model results.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    554,
+    409
+   ],
+   "w": 2229,
+   "h": 1564,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 점을 눈금에 맞춰 읽었다"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: Experimental microstructures and simulated strain and von Mises stress distributions of the cathode, separator, and bilayer under uniaxial compression with lateral confinement.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    437,
+    554,
+    726
+   ],
+   "w": 2229,
+   "h": 1326,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인 · 변형률 칸의 제목 글자를 확대해 읽었다"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Figure S12: Model geometry for (a) uniaxial pressing with and without confinement and (b) isostatic pressing. ABCD represents the specimen, while AEFG and ICHJ are the pressing platens, sized larger than the specimen to maintain full contact during radial expansion.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    88,
+    530,
+    303
+   ],
+   "w": 2119,
+   "h": 986,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 10,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Sensitivity analysis of the finite-element model to the elastic material parameters in uniaxial tests. Influence of (a) Young’s modulus and (b) Poisson’s ratio on the predicted axial compression response of the cathode, and (c) Young’s modulus and (d) Poisson’s ratio on that of the separator. Solid lines represent numerical predictions obtained using different parameter values, while cyan symbols represent experimental measurements. The remaining constitutive parameters were held constant during each analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    304,
+    530,
+    758
+   ],
+   "w": 2119,
+   "h": 2082,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 11,
+   "file": "fig_S14.png",
+   "caption": "Figure S14: Cycling of WUP and WIP cells at a low stack pressure of about 0.06 MPa (0.5 kg load), corresponding to only the fixture plate. (a) Specific discharge capacity versus cycle number. Voltage profiles of the (b) WUP cell and (c) WIP cell. The WUP cell short circuits after 14 cycles, whereas the capacity of the WIP cell decreases gradually without short-circuiting.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    530,
+    262
+   ],
+   "w": 2119,
+   "h": 890,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 11,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Transition pressures P1 and P2, marking the onset of particle rearrangement and plastic deformation of the LPSCl rich matrix respectively, extracted from the compaction curves in Figure 1m,n for cold uniaxial pressing, cold isostatic pressing, warm uniaxial pressing, and warm isostatic pressing. S.No. WIP (MPa) WUP (MPa) CIP (MPa) CUP (MPa) P1 50 50 20 100 P2 150 150 200 300 NOTE: The P1 value for WIP corresponds to the lowest pressure accessible with the isostatic press in warm operation and represents an upper bound.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    343,
+    530,
+    511
+   ],
+   "w": 2119,
+   "h": 771,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭이 표 밖까지 들어가거나 끝 줄이 빠져 제목 줄부터 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 11,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Mechanical and constitutive parameters used in the Capped Drucker-Prager models for the cathode and separator. Property Cathode Separator Unit Young’s modulus 200 50 GPa Poisson’s ratio 0.25 0.3 - Material model Capped Drucker-Prager Capped Drucker-Prager - Equivalent Plastic Strain Von Mises Von Mises - Initial Yield Stress 10 10 MPa Yield Function Parameter 8 4.5 - Initial Void Volume Fraction 0.5 0.9 - Cap Model Elliptic Elliptic - Initial Pressure limit 10 10 MPa Initial Ellipse Centroid 1.25 1.25 MPa Hardening model Hardening Function Hardening Function -",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    516,
+    530,
+    759
+   ],
+   "w": 2119,
+   "h": 1234,
+   "dpi": 330,
+   "src": "si.pdf",
+   "parts": [
+    [
+     11,
+     68,
+     516,
+     530,
+     759
+    ],
+    [
+     12,
+     68,
+     69,
+     530,
+     92
+    ]
+   ],
+   "recrop": "도구 크롭이 표 밖까지 들어가거나 끝 줄이 빠져 제목 줄부터 끝 줄까지 다시 자름 (두 쪽에 걸친 표를 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 12,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Loading and boundary conditions used for uniaxial, confined uniaxial, and isostatic compression simulations. Loading condition Boundary/domain Boundary condition Uniaxial compression EI Axial symmetry AB and CD Frictional contact, (µ = 0.7) Upper platen, Domain 3 Prescribed axial displacement, (X) EI Axial symmetry Uniaxial compression with confinement AB and CD Frictional contact, (µ = 0.7) Upper platen, Domain 3 Prescribed axial displacement, (X) BD Roller condition, (𝑢⋅𝑛= 0) Isostatic compression AC Axial symmetry AB Prescribed axial displacement, (X) BD Prescribed radial displacement, (3X) CD Roller condition, (𝑢⋅𝑛= 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    110,
+    530,
+    349
+   ],
+   "w": 2119,
+   "h": 1096,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭이 표 밖까지 들어가거나 끝 줄이 빠져 제목 줄부터 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 12,
+   "file": "tab_S4.png",
+   "caption": "Table S4: Imposed displacements and corresponding average boundary reaction pressures during displacement-controlled isostatic compression. Radial and axial stresses remain equal throughout the compression process. Axial Hydrostatic stress Radial force force Radial pressure Axial pressure (MPa) 0.00 0.00 0.00 0.00 0.00 -11.31 -3.07 -2.05 -10.86 -10.86 -12.64 -3.29 -2.20 -11.65 -11.65 -14.01 -3.50 -2.33 -12.38 -12.38 -16.41 -3.93 -2.62 -13.89 -13.89 -21.17 -4.85 -3.23 -17.15 -17.15 -27.83 -6.09 -4.06 -21.55 -21.55 -34.64 -7.24 -4.83 -25.62 -25.62 -48.47 -9.67 -6.45 -34.20 -34.20 -70.01 -13.31 -8.87 -47.07 -47.07 -115.54 -20.91 -13.94 -73.94 -73.94 -145.82 -25.08 -16.72 -88.71 -88.71 -203.24 -33.19 -22.13 -117.38 -117.38 -509.63 -78.91 -52.60 -279.04 -279.04 (MPa) (N) (N) (MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    364,
+    530,
+    684
+   ],
+   "w": 2119,
+   "h": 1467,
+   "dpi": 330,
+   "src": "si.pdf",
+   "recrop": "도구 크롭이 표 밖까지 들어가거나 끝 줄이 빠져 제목 줄부터 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "fig_1k_l_single_layers",
+   "kind": "figure",
+   "label": "1k,l",
+   "page": 4,
+   "file": "fig_1k_l_single_layers.png",
+   "caption": "Fig. 1k · l 확대: 한 층씩 누른 밀도와 반지름 (양극 · 분리막) · l 의 오른쪽 축은 5.10 다음이 5.20 이다",
+   "rotated_deg": 0,
+   "bbox": [
+    217.6,
+    142.6,
+    551.9,
+    266.8
+   ],
+   "w": 2787,
+   "h": 1036,
+   "dpi": 600,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 패널 글자 · 양쪽 축 이름표 · 눈금 · 범례 · 점을 확인"
+  },
+  {
+   "key": "fig_1m_n_bilayer_curves",
+   "kind": "figure",
+   "label": "1m,n",
+   "page": 4,
+   "file": "fig_1m_n_bilayer_curves.png",
+   "caption": "Fig. 1m · n 확대: 두 층 시료의 밀도 ↔ 압력 · 냉간 (0–350 MPa) 과 온간 (0–600 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    58.9,
+    267.8,
+    389.2,
+    399.3
+   ],
+   "w": 2753,
+   "h": 1097,
+   "dpi": 600,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 패널 글자 · 양쪽 축 이름표 · 눈금 · 범례 · 점을 확인"
+  },
+  {
+   "key": "fig_1o_final_density",
+   "kind": "figure",
+   "label": "1o",
+   "page": 4,
+   "file": "fig_1o_final_density.png",
+   "caption": "Fig. 1o 확대: 네 경로의 마지막 밀도 — 냉간 막대는 350 MPa, 온간 막대는 600 MPa 의 값과 같다",
+   "rotated_deg": 0,
+   "bbox": [
+    390.1,
+    267.3,
+    551.9,
+    393.5
+   ],
+   "w": 1349,
+   "h": 1053,
+   "dpi": 600,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 눈금 · 범례 · 점을 확인"
+  },
+  {
+   "key": "fig_S4gh_porosity_bars",
+   "kind": "figure",
+   "label": "S4g,h",
+   "page": 6,
+   "file": "fig_S4gh_porosity_bars.png",
+   "caption": "Fig. S4g · h 확대: 사진에서 센 기공 (넓이 %) · 양극과 분리막 · 가장자리 ↔ 가운데 · 오차 막대 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    388,
+    304,
+    490
+   ],
+   "w": 1968,
+   "h": 851,
+   "dpi": 600,
+   "src": "si.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 막대 확인"
+  },
+  {
+   "key": "eq_plastic_strain",
+   "kind": "equation",
+   "label": "",
+   "page": 12,
+   "file": "eq_plastic_strain.png",
+   "caption": "등가 소성 변형률의 정의 (축대칭 · 전단 성분 0) — 굳힘의 변수",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    280,
+    303,
+    430
+   ],
+   "w": 1160,
+   "h": 688,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "번호 없는 핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식과 기호 풀이 끝 줄 확인"
+  },
+  {
+   "key": "eq_radial_strain",
+   "kind": "equation",
+   "label": "",
+   "page": 13,
+   "file": "eq_radial_strain.png",
+   "caption": "옆 변형률 ε_rr = ∂u_r/∂r — 탄성과 소성을 합친 값",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    212,
+    564,
+    399
+   ],
+   "w": 1160,
+   "h": 858,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "번호 없는 핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식과 기호 풀이 끝 줄 확인"
+  },
+  {
+   "key": "eq_von_mises",
+   "kind": "equation",
+   "label": "",
+   "page": 13,
+   "file": "eq_von_mises.png",
+   "caption": "폰 미제스 응력의 정의와 쓰임 (입자 재배열이나 치밀화를 바로 재는 양이 아니라고 적는다)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    408,
+    564,
+    648
+   ],
+   "w": 1160,
+   "h": 1100,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "번호 없는 핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식과 기호 풀이 끝 줄 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 전문: 등방과 온도는 치밀화의 효율을 올릴 뿐 기전을 바꾸지 않는다 · 옆 퍼짐과 가장자리의 낮은 밀도를 줄이는 것이 핵심이라고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    356,
+    555,
+    552
+   ],
+   "w": 2269,
+   "h": 899,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_lateral_expansion",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_lateral_expansion.png",
+   "caption": "옆으로 늘어남: 일축은 퍼지고 등방은 치수를 지킨다 · 까닭을 HNBR 의 점탄성과 응력 상태로 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    38.5,
+    564.8,
+    281.6
+   ],
+   "w": 1163,
+   "h": 1115,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_cathode_radius_constant",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_cathode_radius_constant.png",
+   "caption": "양극 한 층: 300 MPa 부근부터 평평 · 반지름은 거의 그대로 · NMC 뼈대가 하중을 진다는 해석",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    668.4,
+    303.5,
+    739.7
+   ],
+   "w": 1163,
+   "h": 775,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     4,
+     50.5,
+     668.4,
+     303.5,
+     739.7
+    ],
+    [
+     4,
+     311.3,
+     588.2,
+     564.8,
+     682.4
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_separator_flow",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p5_separator_flow.png",
+   "caption": "분리막 한 층: 반지름이 압력과 함께 계속 는다 · 두 쪽에 걸친 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    691.3,
+    564.8,
+    739.7
+   ],
+   "w": 1163,
+   "h": 775,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     4,
+     311.3,
+     691.3,
+     564.8,
+     739.7
+    ],
+    [
+     5,
+     50.5,
+     38.5,
+     303.5,
+     155.6
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_cold_transitions",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_cold_transitions.png",
+   "caption": "냉간의 전이 압력: P1 100 → 20 · P2 300 → 200 MPa · 이차 미분으로 골랐다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    221.9,
+    564.8,
+    430.6
+   ],
+   "w": 1163,
+   "h": 957,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_warm_not_resolved",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p6_warm_not_resolved.png",
+   "caption": "온간: WUP 와 WIP 의 전이 압력은 가를 수 없다 · 이점은 마지막 밀도와 균일성에 있다 · LPSCl 의 온도 의존도 배제하지 못한다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    668.8,
+    564.8,
+    741.2
+   ],
+   "w": 1163,
+   "h": 1620,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     5,
+     311.3,
+     668.8,
+     564.8,
+     741.2
+    ],
+    [
+     6,
+     50.5,
+     38.5,
+     303.5,
+     316.0
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_edge_band",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_edge_band.png",
+   "caption": "가장자리 띠: 밀려 나온 고리 30 µm + 기공이 느는 150–200 µm = 10 mm 전극 넓이의 6–8 %",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    485.5,
+    564.8,
+    740.0
+   ],
+   "w": 1163,
+   "h": 1298,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     6,
+     311.3,
+     485.5,
+     564.8,
+     740.0
+    ],
+    [
+     7,
+     50.5,
+     668.4,
+     303.5,
+     693.8
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_icl_loss",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_icl_loss.png",
+   "caption": "첫 회 용량 손실 (ICL) · WUP 셀 셋의 단락 회차 · 압력을 뺀 뒤의 되돌아옴은 참고 [34] 의 값",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    267.6,
+    303.5,
+    717.0
+   ],
+   "w": 1163,
+   "h": 2350,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     9,
+     50.5,
+     267.6,
+     303.5,
+     717.0
+    ],
+    [
+     9,
+     311.3,
+     38.5,
+     564.8,
+     98.3
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_edge_not_alone",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_edge_not_alone.png",
+   "caption": "가장자리 6–8 % 로는 용량 차를 설명할 수 없다 · 용량은 평균 밀도, 단락은 가장자리로 나눈다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    221.8,
+    564.8,
+    316.0
+   ],
+   "w": 1163,
+   "h": 433,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_postmortem_006MPa",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_postmortem_006MPa.png",
+   "caption": "사후 단면은 0.06 MPa 셀이다 · 10 MPa 셀은 붙어서 꺼내지 못했다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    324.9,
+    564.8,
+    717.0
+   ],
+   "w": 1163,
+   "h": 2139,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     9,
+     311.3,
+     324.9,
+     564.8,
+     717.0
+    ],
+    [
+     10,
+     50.5,
+     38.5,
+     303.5,
+     109.7
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_cut_after",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p10_cut_after.png",
+   "caption": "누른 뒤에 가장자리를 잘라 내자는 제안 (시험하지 않음)",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    405.1,
+    303.5,
+    613.8
+   ],
+   "w": 1161,
+   "h": 958,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p10_fabrication",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p10_fabrication.png",
+   "caption": "시료: 70 : 26 : 3 : 1 양극 · 97.5 : 2.5 분리막 · 15 µm Al 박 · 차례로 두 번 도포",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    485.5,
+    564.8,
+    740.0
+   ],
+   "w": 1163,
+   "h": 1167,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_densification",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_densification.png",
+   "caption": "가압: 프레스 · 다이 · 등방 장비 · 90 °C · 3 min · 한쪽 금속판 · 밀도는 질량 ÷ (넓이 × 두께)",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    38.4,
+    303.5,
+    396.8
+   ],
+   "w": 1161,
+   "h": 1643,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p11_imaging",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p11_imaging.png",
+   "caption": "단면: 가장자리 시료는 테두리에서 100 µm 를 잘라 냈다 · 기공은 ImageJ 넓이 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    508.4,
+    564.8,
+    740.0
+   ],
+   "w": 1163,
+   "h": 1062,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p12_calibration",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_calibration.png",
+   "caption": "보정: E 200 GPa · ν 0.25 · 굳힘 곡선은 실험에서 · 처음 빈 부피 몫은 맞춘 값 · 보정 자료는 온간 온도",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    577.1,
+    303.5,
+    740.0
+   ],
+   "w": 1163,
+   "h": 1272,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     12,
+     50.5,
+     577.1,
+     303.5,
+     740.0
+    ],
+    [
+     12,
+     311.3,
+     38.5,
+     564.8,
+     63.9
+    ],
+    [
+     12,
+     311.3,
+     187.4,
+     564.8,
+     270.1
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p12_model_size",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_model_size.png",
+   "caption": "모델 크기: 반지름 300 µm × 두께 100 µm · 실물보다 작고 정성 비교용이라고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    565.5,
+    564.8,
+    739.9
+   ],
+   "w": 1163,
+   "h": 932,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     12,
+     311.3,
+     565.5,
+     564.8,
+     739.9
+    ],
+    [
+     13,
+     50.5,
+     38.5,
+     303.5,
+     63.9
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p13_loading_bc",
+   "kind": "text",
+   "label": "",
+   "page": 13,
+   "file": "txt_p13_loading_bc.png",
+   "caption": "하중과 경계: 자유 일축 · 옆 막은 일축 · 등방 (옆과 위를 처음 치수에 비례한 변위로)",
+   "rotated_deg": 0,
+   "bbox": [
+    50.5,
+    382.2,
+    303.5,
+    739.9
+   ],
+   "w": 1163,
+   "h": 2245,
+   "dpi": 330,
+   "src": "main.pdf",
+   "parts": [
+    [
+     13,
+     50.5,
+     382.2,
+     303.5,
+     739.9
+    ],
+    [
+     13,
+     311.3,
+     38.5,
+     564.8,
+     167.0
+    ]
+   ],
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p13_loaded_vs_unloaded",
+   "kind": "text",
+   "label": "",
+   "page": 13,
+   "file": "txt_p13_loaded_vs_unloaded.png",
+   "caption": "응력 · 변형률 그림은 누른 채, 사진은 뺀 뒤 — 탈압은 풀지 않았다",
+   "rotated_deg": 0,
+   "bbox": [
+    311.3,
+    657.3,
+    564.8,
+    740.0
+   ],
+   "w": 1163,
+   "h": 380,
+   "dpi": 330,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_sp2_second_derivative",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_sp2_second_derivative.png",
+   "caption": "SI 주 1: P1 · P2 는 이차 미분의 부호가 바뀌는 자리라고 정의한다",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    134.6,
+    529,
+    394.2
+   ],
+   "w": 2109,
+   "h": 1191,
+   "dpi": 330,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_sp3_confined",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_sp3_confined.png",
+   "caption": "SI 주 3: 옆을 막으면 가장자리가 나아진다 · 실제로는 옆이 완전히 막히지 않아 조금 밀렸을 것이라고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    93.1,
+    529,
+    316.4
+   ],
+   "w": 2109,
+   "h": 1025,
+   "dpi": 330,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 21 장을 캡션 끝 줄까지 손으로 다시 자르고 패널 확대 · 식 · 근거 문단을 더했다. PDF 가장자리의 내려받기 표시는 넣지 않았다."
+}
