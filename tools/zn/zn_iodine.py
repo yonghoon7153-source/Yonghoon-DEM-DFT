@@ -560,6 +560,69 @@ def judge(v):
     return out
 
 
+def checks(b, p, x):
+    """결합 하나 (bind 의 줄) 의 확인마다 → [(이름, 그때의 값 eV, 넘었나)]. 어느 쪽인지는 ΔE 의 부호로 본다 (음수면 붙는 쪽). 그 줄에 해당 없는 확인은 값과 답이 None 이다.
+    다 넘으면 word 의 말이 '붙는다' (양수 쪽이면 '밀려난다') 이고, 하나라도 못 넘으면 '가르지 못한다' 다. Zn 반지름과 –COO⁻ 보정의 값은 ΔE · ΔG 가운데 문턱에 가까운 쪽을 옮긴 것이다."""
+    q, _, zn, _ = PIECE[p]; w = max(MIXED if q or X[x]["q"] else SAME, b["폭"]); E, G, R = b["E"], b["G"], b["반지름E"] - b["E"]; s = -1 if E < 0 else 1
+    far, hard, ion = (lambda v: v * s > w), (max if s < 0 else min)(E, G), p == ION and s < 0
+    return [("에너지", E, far(E)), ("자유 에너지", G, far(G)), ("다른 방법", b["혼성E"], b["혼성E"] * s > 0), ("Zn 반지름", hard + R if zn else None, far(hard + R) if zn else None), ("–COO⁻ 보정", hard + DELTA if ion else None, far(hard + DELTA) if ion else None)]
+
+
+def toy_at(n, _kept={}):
+    """만든 구조 (시험용) — 종 n 의 모양 하나. 이완한 답이 아니다: 토막은 앞 단계의 시작이나 중간 구조를 그대로 쓰고, 요오드종은 놓는 규칙 (place) 대로 붙인다 (rdkit 이 없어도 된다)."""
+    global piece
+    if n not in _kept:
+        rd = lambda *q: read_xyz(os.path.join(P.REPO, "db", *q))
+        if n in X or n == "iodide":
+            _kept[n] = alone(n)
+        elif n in PIECE:
+            _kept[n] = rd("inputs/zn_binder_cluster_2026_12_23/starts/pvdf3.xyz") if n == "pvdf" else rd("inputs/zn_step3a_2026_12_28/starts/cell__A1.xyz") if n == "cell" else rd("structures/zn_step2_interim_2026_12_29", n + ".xyz")
+        else:
+            real, piece = piece, lambda lig, seed, rng: toy_at(lig)
+            try:
+                _kept[n] = place(parse(n), 3)
+            finally:
+                piece = real
+    return [(e, list(p)) for e, p in _kept[n]]
+
+
+TOY = {"i3_pvdf": (-0.18, 0.12), "i3_paa3rr_h": (-0.24, 0.06), "i3_paa3rr_m": (0.03, 0.27), "i3_zn_paa3rr_m": (-0.42, -0.17), "i3_cell": (-0.26, 0.05), "i2_pvdf": (-0.17, 0.11), "i2_paa3rr_h": (-0.22, 0.07), "i2_paa3rr_m": (-0.62, -0.30), "i2_zn_paa3rr_m": (-0.25, 0.04), "i2_cell": (-0.24, 0.06)}      # 지어낸 ΔE · ΔG (eV) — 시험의 바탕. 계산값이 아니다
+
+
+def toy(gone=(), hole=(), hand=(), mark=(), tri=-0.15, two=-0.35, old=0.0, **k):
+    """만든 판독 (시험용) — 종마다 e (ΔE eV) · g (ΔG) · hy (혼성) · rz (Zn 반지름을 바꾼 값) · w (폭) 를 i3_pvdf=dict(…) 꼴로 준다 (안 준 것은 TOY). gone = 이완하면 떨어지는 종 · hole = 아직 없는 종 · hand = 손으로 볼 종 ·
+    mark = 점수가 덜 맞은 종 · tri = I₂ + I⁻ → I₃⁻ 의 ΔG · two = 사슬 둘의 ΔE (None 이면 떨어진 것) · old = 홀로인 요오드종이 앞 단계와 다른 폭. 말과 까닭은 judge 가 쓴 그대로다."""
+    one_ = lambda E, G, **q: {**dict.fromkeys(K, E / EV), "G": G / EV, "D4": -0.2 / EV, "폭": 0.0, "SMD18_차": None, "요오드": None, "점수": None, **q}
+    v = {n: one_(0.0, 0.0, D4=0.0) for n in (*X, "iodide", *PIECE)}; v["i3"]["G"] = (tri + P.STD_1M) / EV
+    for n, (e0, g0) in TOY.items():
+        q = {"e": e0, "g": g0, **k.get(n, {})}; x = parse(n)["x"]
+        v[n] = one_(q["e"], q["g"] + P.STD_1M + v[x]["G"] * EV, 반지름E=q.get("rz", q["e"]) / EV, 혼성E=q.get("hy", q["e"]) / EV, 기체E=2 * q["e"] / EV, 폭=q.get("w", 0.02), 요오드=facts(toy_at(n)))
+    v["i3_2paa3rr_h"] = {"없음": "안 붙음", "말": "이완하면 1 개가 다 5 Å 밖으로 떨어진다"} if two is None else one_(two, 0.0, 요오드=facts(toy_at("i3_2paa3rr_h")))
+    for n in gone:
+        v[n] = {"없음": "안 붙음", "말": "이완하면 6 개가 다 5 Å 밖으로 떨어진다"}
+    for n in hand:
+        v[n] = {"없음": "손으로", "말": "쓸 구조가 하나도 안 남았다 — ✗ 요오드가 갈라짐"}
+    for n in hole:
+        del v[n]
+    r = {"세트": "zn_step6b_2099_01_01", "봉인": "0" * 64, "종": [], "없는_종": {}, **judge(v)}; r["앞_단계와의_차_eV"] = dict.fromkeys(X, old)
+    for t in r["토막"]:
+        if f"{t['X']}_{t['토막']}" in mark:
+            t["결합"]["점수"] = {"등수": {"A": 15, "B": 3}, "말": "더 낮은 꼴이 남아 있을 수 있다"}
+    return r
+
+
+def toy_kept(d, gone=()):
+    """만든 구조 폴더 (시험용) — 6 단계의 종마다 toy_at 의 모양과 INDEX.json."""
+    import hashlib
+    import json
+    os.makedirs(d); ix = {}
+    for n in dict.fromkeys(n for v in SETS.values() for ns in v.values() for n in ns):
+        if n in gone:
+            ix[n] = {"없음": "_away"}; continue
+        t = xyz_text(toy_at(n), f"{n} toy"); open(os.path.join(d, n + ".xyz"), "w", encoding="ascii").write(t); ix[n] = {"파일": n + ".xyz", "파일_sha256": hashlib.sha256(t.encode()).hexdigest()}
+    json.dump({"종": ix}, open(os.path.join(d, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def show(r):
     f = lambda x: "     —" if x is None else f"{x:+6.2f}"; L = ["결합 에너지 (eV · 음수 = 붙는 쪽 · 괄호 = 복합체의 전하)  ΔE     ΔG   ΔE[Zn 1.39 Å] 혼성 ΔE  기체 ΔE*  D4 몫  훑기 폭   I–I (Å) · 각 · 닿은 원자 (Å)"]
 
@@ -784,6 +847,22 @@ def selftest():
     finally:
         globals()["again"] = old
     ref = {n: {"E": P.load(os.path.join(P.REPO, os.path.dirname(f), "receipt.json"))["summary"]["E"]} for n, f in (("i2", RAW_I2), ("i3", RAW_I3))}; chk(all(near(x, 0.0) for x in again(ref).values()) and len(again(ref)) == 2 and near(again({"i2": {"E": ref["i2"]["E"] + 0.001 / EV}})["i2"], 0.001), "홀로인 I₂ · I₃⁻ 를 앞 단계의 값과 견준다")
+    # ⑧ 확인마다의 값 (checks) 은 word 와 같은 규칙인가 · 만든 판독과 구조 (toy — 페이지 도구의 시험이 쓴다)
+    rng, miss, seen = random.Random(7), 0, {}
+    for _ in range(4000):
+        x, p = rng.choice(list(X)), rng.choice(list(PIECE)); g = lambda: rng.uniform(-0.9, 0.9) * rng.choice((0.15, 1.0)); E = g()
+        b = {"E": E, "G": rng.choice((g(), E + rng.uniform(0, 0.4))), "반지름E": g() if PIECE[p][2] else E, "혼성E": rng.choice((g(), E)), "폭": rng.choice((0.01, 0.2))}
+        c, w = checks(b, p, x), word(b, p, x)["말"]; seen[w] = seen.get(w, 0) + 1; miss += w != (("붙는다" if E < 0 else "밀려난다") if all(y is not False for _, _, y in c) else "가르지 못한다")
+    chk(miss == 0 and len(seen) == 3 and min(seen.values()) > 100, f"확인마다의 값: 난수 4000 줄에서 word 의 말과 같다 {seen}")
+    v_ = lambda b, p, x="i3": [None if v is None else (round(v, 2), y) for _, v, y in checks({"폭": 0.01, "반지름E": b["E"], "혼성E": b["E"], **b}, p, x)]
+    chk(v_({"E": -0.42, "G": -0.17, "반지름E": -0.20}, "zn_paa3rr_m") == [(-0.42, True), (-0.17, True), (-0.42, True), (0.05, False), None] and v_({"E": -0.62, "G": -0.30, "혼성E": 0.1}, ION, "i2") == [(-0.62, True), (-0.30, True), (0.1, False), None, (0.08, False)] and v_({"E": 0.3, "G": 0.5}, ION) == [(0.3, True), (0.5, True), (0.3, True), None, None]
+        and v_({"E": 0.5, "G": 0.3, "반지름E": 0.25}, "zn_paa3rr_m")[3] == (0.05, False) and v_({"E": -0.07, "G": -0.06}, "cell", "i2")[:2] == [(-0.07, True), (-0.06, True)] and v_({"E": -0.07, "G": -0.06}, "cell")[:2] == [(-0.07, False), (-0.06, False)], "확인마다의 값: 문턱에 가까운 쪽을 옮긴다 · 해당 없는 칸은 비운다 · 전하가 끼면 문턱 0.10")
+    r_ = toy(); chk([t["말"] for t in r_["토막"]].count("붙는다") == 1 and r_["토막"][3]["말"] == "붙는다" and len(r_["짝"]) == 20 and r_["기준"]["된다"] and near(r_["기준"]["ΔG"], -0.15, 1e-6) and near(r_["사슬_둘"]["둘이_감쌀_때 (2 L + I₃⁻)"], -0.35, 1e-6) and not toy(tri=-0.5)["기준"]["된다"] and toy(gone=("i3_cell",))["토막"][4]["결합"]["없음"] == "안 붙음"
+                       and toy(hand=("i3_cell",))["토막"][4]["말"] == "손으로 본다" and toy(hole=("i3_cell",))["토막"][4]["말"] == "아직" and toy(two=None)["사슬_둘"]["까닭"] and near(toy(i2_pvdf={"g": 0.33})["토막"][5]["결합"]["G"], 0.33, 1e-6), "만든 판독: 준 값이 그대로 나온다 · 떨어짐 · 손으로 · 아직이 갈린다")
+    chk(all(shape(toy_at(n)) == parse(n)["main"] and len(toy_at(n)) == count(n) for n in [*TOY, "i3_2paa3rr_h"]) and toy_at("i3_cell") == toy_at("i3_cell"), "만든 구조: 종마다 주 꼴이고 원자 수가 맞는다 · 늘 같은 구조")
+    with tempfile.TemporaryDirectory() as W:
+        toy_kept(os.path.join(W, "k"), ("i2_cell",)); ix = P.load(os.path.join(W, "k", "INDEX.json"))["종"]; got = {x[:-4] for x in os.listdir(os.path.join(W, "k")) if x.endswith(".xyz")}
+        chk(set(ix) == {n for v in SETS.values() for ns in v.values() for n in ns} and got == set(ix) - {"i2_cell"} and "없음" in ix["i2_cell"] and len(read_xyz(os.path.join(W, "k", "i3_zn_paa3rr_m.xyz"))) == 50, "만든 구조 폴더: 두 세트의 종이 다 있고, 떨어진 종은 파일이 없다")
     print(f"  zn_iodine selftest: ⭕ {ok} · ⛔ {bad}")
     return 1 if bad else 0
 

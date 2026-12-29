@@ -469,10 +469,11 @@ def fig_grown(starts=STARTS, where=KEPT):
 GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
 
 
-def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
+def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=(), halo=False):
     """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
     표식 = ("our" | "ref" | "was", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 ("was" 는 앞 값 — 빈 고리라 새 점과 겹쳐도 보인다) · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
-    ("link", 값, 값) 잇는 줄 · ("spread", 낮은 값, 높은 값) 점 밑의 가는 줄 (확인마다 움직인 폭). band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
+    ("link", 값, 값) 잇는 줄 · ("spread", 낮은 값, 높은 값) 점 밑의 가는 줄 (확인마다 움직인 폭). band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다.
+    halo = 숫자에 흰 테두리를 둘러 띠의 점선 위에서도 읽히게 한다."""
     W, L, R, top, step = 400, col, 390, (26 if band else 8) + (20 if key else 0), 42
     y1 = top + step * len(rows) + 2
     H = y1 + 40
@@ -485,6 +486,7 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
     def zone(a, b, ya, yb):
         return (f'<rect x="{n1(x(a))}" y="{n1(ya)}" width="{n1(x(b) - x(a))}" height="{n1(yb - ya)}" fill="{BAND}"/>'
                 f'<path d="M{n1(x(a))} {n1(ya)}V{n1(yb)}M{n1(x(b))} {n1(ya)}V{n1(yb)}" stroke="{ACC}" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/>')
+    over = lambda t: t.replace("<text ", '<text stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" ', 1) if halo else t
     look = lambda kind, r: f'r="{r + 2}" fill="none" stroke="{REF}" stroke-width="2"' if kind == "was" else f'r="{r}" fill="{ACC if kind == "our" else REF}"'
     g = [f'<circle cx="{n1(L + 6 + 132 * k)}" cy="10" {look(kind, 5 - 2 * (kind == "was"))}/>' + text(L + 16 + 132 * k, 14, t, 11.5, INK, anchor="start") for k, (kind, t) in enumerate(key)]
     if band:
@@ -510,7 +512,7 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
             else:
                 kind, v, t, side, *under = m
                 g.append(f'<g>{tip}{signed(v)} eV</title><circle cx="{n1(x(v))}" cy="{n1(ym)}" {look(kind, 6)}{'' if kind == "was" else ' stroke="#fff" stroke-width="2"'}/></g>'
-                         + text(x(v) + (11 if side == "right" else -11), ym + 4.5, t, 12.5, INK, True, "start" if side == "right" else "end")
+                         + over(text(x(v) + (11 if side == "right" else -11), ym + 4.5, t, 12.5, INK, True, "start" if side == "right" else "end"))
                          + "".join(text(x(v) + (-6 if side == "right" else 6), ym + 19, u, 11, MUT, anchor="start" if side == "right" else "end") for u in under))
     return f'<div class="chart">{svg(W, H, label, "".join(g))}</div>'
 
@@ -846,7 +848,64 @@ def fig_against(starts=STARTS, where=None):
                 f"Free energy of replacing one water on zinc by a binder, minus the same energy for {en[ref]}: " + "; ".join(f"{n} {signed(g)} eV, {signed(a)} to {signed(b)} over the checks, too close to call within {w:.2f} eV" for n, g, a, b, w in got) + ".", col=110)
 
 
-FIGS = {"binders": fig_binders, "against": fig_against, "stripped": fig_stripped, "strip_steps": fig_strip_steps, "strip_first": fig_strip_first, "molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
+HOLD = (("pvdf", "PVDF", ""), ("paa3rr_h", "PAA, –COOH", ""), ("paa3rr_m", "PAA, –COO⁻", ""), ("zn_paa3rr_m", "PAA, –COO⁻", "with Zn²⁺"), ("cell", "Cellulose", ""))      # 6 단계의 토막 → 영어 이름 두 줄
+HALO = {"i3": "I₃⁻", "i2": "I₂"}
+
+
+def iodine_reading(where=None):
+    import json
+    r = json.load(open(newest(where or CHAINS, "zn_step6_reading_", ".json"), encoding="utf-8")); late = [f"{t['X']}_{t['토막']}" for t in r["토막"] if t["말"] in ("아직", "손으로 본다")]
+    if late:                                                              # 안 끝난 것을 '떨어졌다' 로 그리지 않는다
+        raise Refuse(f"값이 다 모이지 않았다: {late}")
+    return {(t["X"], t["토막"]): t for t in r["토막"]}
+
+
+def fig_touch(x, where=None, kept=None, most=19.5):
+    """요오드종 x 가 토막에 닿은 구조 — 물속에서 이완 · 토막마다 답이 된 것 · 모두 같은 눈금 (칸에 다 들어가는 가장 큰 것). 이완하면 떨어진 토막은 그릴 모양이 없어서 뺀다."""
+    import zn_iodine as I
+    r, d, got = iodine_reading(where), newest(kept or KEPT, "zn_step6_relaxed_"), []
+    W, H = 300, 226; near = {"H (O–H)": "I···H–O", "H (C–H)": "I···H–C", "O": "I···O", "C": "I···C", "F": "I···F"}
+    for p, en, more in HOLD:
+        b = r[x, p]["결합"]
+        if "없음" in b:
+            continue
+        nm = f"{x}_{p}"; at = load(nm, d, 2); f = I.facts(at); k, v = next(iter(f["닿은_원자_Å"].items()))
+        if I.shape(at) != I.parse(nm)["main"]:
+            raise Refuse(f"{nm}: 꼴이 {I.shape(at)} — 닿은 모양이 아니다")
+        if f["닿은_원자_Å"] != b["요오드"]["닿은_원자_Å"]:
+            raise Refuse(f"{nm}: 남긴 구조의 거리가 판독의 것과 다르다")
+        P = place(at, VIEW.get("step6_" + nm) or best_view(at)); a, b_, c, e = extent(P)
+        if e - c > b_ - a:                                                # 긴 쪽을 가로로
+            P = [(q, (y[1], -y[0], y[2])) for q, y in P]; a, b_, c, e = extent(P)
+        got.append((en + (" " + more if more else ""), near[k], f"{v:.2f} Å", P, min((W - 6) / (b_ - a), (H - 6) / (e - c)), {q for q, _ in at}))
+    if not got:
+        raise Refuse(f"{HALO[x]} 가 닿은 채로 남은 토막이 없다")
+    s, out = min(most, *(g[4] for g in got)), []
+    for en, k, v, P, _, _ in got:
+        out.append(f'<div class="mol">{svg(W, H, f"{HALO[x]} next to {en}, closest contact {k} {v}", centered(P, s, W / 2, H / 2))}<p class="mol-name">{en}</p><p class="mol-sub">{k} <span class="nb">{v}</span></p></div>')
+    return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend([e for e in ("I", "Zn", "O", "C", "H", "F") if any(e in g[5] for g in got)])
+
+
+def fig_held(x, where=None):
+    """요오드종 x 가 토막에 닿을 때의 에너지 (채운 점) 와 1 M 자유 에너지 (빈 고리) — 음수면 닿은 쪽이 낮다. 띠는 결과 전에 정한 '말하지 않는' 범위 (토막마다 다르다). 떨어진 토막은 뺀다."""
+    r = iodine_reading(where); got = [(en, more, r[x, p]) for p, en, more in HOLD if "없음" not in r[x, p]["결합"]]
+    if not got:
+        raise Refuse(f"{HALO[x]} 가 닿은 채로 남은 토막이 없다")
+    v = [z for _, _, t in got for z in (t["결합"]["E"], t["결합"]["G"], -t["문턱"], t["문턱"])]; st = next((s for s in (0.05, 0.1, 0.2, 0.5, 1.0) if (max(v) - min(v)) / s <= 6), None)
+    if st is None:
+        raise Refuse(f"{HALO[x]}: 값이 {min(v):.1f} 에서 {max(v):.1f} eV 까지 벌어졌다 — 손으로 본다")
+    lo, hi = st * math.floor(min(v) / st - 0.7), st * math.ceil(max(v) / st + 0.7)
+    rows = []
+    for en, more, t in got:
+        E, G, w = t["결합"]["E"], t["결합"]["G"], t["문턱"]; a, b = ("left", "right") if E <= G else ("right", "left")
+        rows.append((en, more, [("ok", -w, w), ("link", min(E, G), max(E, G)), ("our", E, signed(E), a), ("was", G, signed(G), b)]))
+    return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], f"Change when {HALO[x]} touches the binder (eV)",
+                f"Energy and free energy change when {HALO[x]} touches a binder fragment in water: " + "; ".join(f"{en}{' ' + more if more else ''} {signed(t['결합']['E'])} and {signed(t['결합']['G'])} eV, too close to call within {t['문턱']:.2f} eV" for en, more, t in got) + ".",
+                col=104, key=(("our", "Energy"), ("was", "Free energy at 1 M")), halo=True)
+
+
+FIGS = {"touch_iodide": lambda starts=STARTS: fig_touch("i3"), "touch_iodine": lambda starts=STARTS: fig_touch("i2"), "held_iodide": lambda starts=STARTS: fig_held("i3"), "held_iodine": lambda starts=STARTS: fig_held("i2"),
+        "binders": fig_binders, "against": fig_against, "stripped": fig_stripped, "strip_steps": fig_strip_steps, "strip_first": fig_strip_first, "molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
         "cell": fig_cell, "bound": fig_bound, "twice": fig_twice,
         "first_water": fig_first_water, "chain": fig_chain, "grown": fig_grown}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
@@ -896,7 +955,7 @@ def selftest():
     ok(len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', t)) == atoms, f"그린 원자 수 = 구조 파일의 원자 수 ({atoms})")
     ok(t == fig_molecules(), "같은 구조면 늘 같은 그림이다")
     ok(t.count("stroke-dasharray") == 1 and refused(lambda: coo_minus(load("paa3_rr")), "0 개"), "점선 동그라미는 수소 없는 카복실기 하나에만 · ⛔음성: –COOH 뿐인 토막에는 없다")
-    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown", "stripped", "strip_steps", "strip_first", "binders", "against")), "그림 글자는 영어뿐이다 (한글 없음)")
+    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown", "stripped", "strip_steps", "strip_first", "binders", "against", "touch_iodide", "touch_iodine", "held_iodide", "held_iodine")), "그림 글자는 영어뿐이다 (한글 없음)")
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
@@ -1102,6 +1161,37 @@ def selftest():
         put3(change=lambda r_: r_["순서"][1].update(차=None)); ok(refused(lambda: fig_against(where=tmp), "모이지 않았다"), "⛔음성: 짝의 차가 비어 있으면 그리지 않는다")
         put3(change=lambda r_: r_["바인더"]["PVDF"].update(G=0.0)); ok(refused(lambda: fig_against(where=tmp), "바인더의 값이 다르다"), "⛔음성: 적힌 차와 바인더의 값이 다르면 그리지 않는다")
         put3(); shutil.copy(os.path.join(k3, "zn_paa3rr_h.xyz"), os.path.join(k3, "pvdf_w5.xyz")); ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "물 다섯과 바인더 하나가 아니다"), "⛔음성: 산소로 붙은 구조를 PVDF 라고 그리지 않는다")
+    # 6 단계 — 요오드종이 닿은 모양 · 닿을 때의 에너지와 자유 에너지
+    with tempfile.TemporaryDirectory() as tmp:
+        import zn_iodine as I
+        k6 = os.path.join(tmp, "zn_step6_relaxed_2026_01_01"); I.toy_kept(k6)
+
+        def put6(change=None, **k):
+            r_ = I.toy(**k); change and change(r_); json.dump(r_, open(os.path.join(tmp, "zn_step6_reading_2026_01_01.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+        def held_(x):
+            """그린 자리에서 되읽은 줄마다의 [채운 점, 빈 고리, 띠의 두 끝, 이음줄의 두 끝] (eV)."""
+            tk = [(float(a), float(b.replace("−", "-"))) for a, b in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle" font-size="11.5"[^>]*>(−?[\d.]+)</text>', x)]; b_ = (tk[-2][1] - tk[0][1]) / (tk[-2][0] - tk[0][0]); at_ = lambda p_: round(tk[0][1] + (float(p_) - tk[0][0]) * b_, 2)      # noqa: E731
+            full = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{ACC}"', x); ring = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="8" fill="none" stroke="{REF}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); link_ = re.findall(rf'<path d="M([\d.]+) [\d.]+H([\d.]+)" stroke="{ACC}"', x)
+            return [[at_(e_), at_(g_), at_(b0), at_(float(b0) + float(b1)), at_(l0), at_(l1)] for e_, g_, (b0, b1), (l0, l1) in zip(full, ring, band_, link_)]
+        near6 = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
+        put6(); h3, h2 = fig_held("i3", tmp), fig_held("i2", tmp); m3, m2 = fig_touch("i3", tmp, tmp), fig_touch("i2", tmp, tmp); want6 = lambda x, w: [[e, g, -w[i], w[i], min(e, g), max(e, g)] for i, (e, g) in enumerate(I.TOY[f"{x}_{p}"] for p, *_ in HOLD)]      # noqa: E731
+        ok(near6(held_(h3), want6("i3", [0.1] * 5)) and near6(held_(h2), want6("i2", [0.05, 0.05, 0.1, 0.1, 0.05])), "닿을 때의 에너지: 점과 고리와 띠가 제 값의 자리에 있다 · 전하가 끼면 띠가 0.10")
+        ok(all(w in h3 for w in ("PVDF", "PAA, –COOH", "PAA, –COO⁻", "with Zn²⁺", "Cellulose", "Free energy at 1 M", "I₃⁻ touches", "−0.42", "+0.27")) and "I₂ touches" in h2 and h3.count('paint-order="stroke"') == 10 and h3 == fig_held("i3", tmp) and not any(han(q) for q in (h3, h2, m3, m2)), "닿을 때의 에너지: 이름표와 숫자 · 늘 같은 그림 · 한글 없음")
+        part = [x.split('class="mol"')[1:] for x in (m3, m2)]; size = [[I.count(f"{x}_{p}") for p, *_ in HOLD] for x in ("i3", "i2")]
+        ok([[len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', q)) for q in w] for w in part] == size == [[26, 35, 34, 50, 54], [25, 34, 33, 49, 53]] and m3 == fig_touch("i3", tmp, tmp), "닿은 모양: 칸마다 원자 수가 맞는다 · 늘 같은 그림")
+        dist6 = [[next(iter(I.facts(I.toy_at(f"{x}_{p}"))["닿은_원자_Å"].items())) for p, *_ in HOLD] for x in ("i3", "i2")]; ok([[(re.search(r'mol-sub">(\S+)', q)[1], re.search(r'class="nb">([^<]+)<', q)[1]) for q in w] for w in part] == [[({"H (C–H)": "I···H–C", "H (O–H)": "I···H–O"}.get(k_, "I···" + k_), f"{v_:.2f} Å") for k_, v_ in w] for w in dist6], "닿은 모양: 적힌 원자와 거리는 구조에서 잰 가장 빡빡한 것이다")
+        big = [[max(float(r_) for r_ in re.findall(r'r="([\d.]+)" fill="#\w+" stroke="#\w+" stroke-width="1"', q)) for q in w] for w in part]      # 칸마다 요오드 (가장 큰 원자) 의 반지름
+        ok(all(len(set(w)) == 1 and w[0] > 9 for w in big) and legend(["I", "Zn", "O", "C", "H", "F"]) in m3, "닿은 모양: 칸이 달라도 한 눈금이다 · 원소의 이름표")
+        put6(gone=("i3_pvdf", "i3_paa3rr_m")); ok(fig_touch("i3", tmp, tmp).count('class="mol"') == 3 and legend(["I", "Zn", "O", "C", "H"]) in fig_touch("i3", tmp, tmp) and len(held_(fig_held("i3", tmp))) == 3 and ">PVDF<" not in fig_held("i3", tmp), "떨어진 토막은 두 그림에서 다 빠진다 · F 의 이름표도")
+        put6(i3_cell={"w": 0.25}); ok(held_(fig_held("i3", tmp))[4][2:4] == [-0.25, 0.25], "닿을 때의 에너지: 훑기 폭이 넓으면 그 폭이 띠다")
+        put6(i3_paa3rr_m={"e": 0.40, "g": 0.10}); q_ = fig_held("i3", tmp); ok(near6([held_(q_)[2]], [[0.40, 0.10, -0.1, 0.1, 0.10, 0.40]]) and re.search(r'text-anchor="start"[^>]*>\+0\.40<', q_) and re.search(r'text-anchor="end"[^>]*>\+0\.10<', q_), "닿을 때의 에너지: 자유 에너지가 더 낮으면 숫자의 자리를 바꾼다")
+        put6(gone=tuple(f"i2_{p}" for p, *_ in HOLD)); ok(refused(lambda: fig_held("i2", tmp), "남은 토막이 없다") and refused(lambda: fig_touch("i2", tmp, tmp), "남은 토막이 없다"), "⛔음성: 다 떨어졌으면 그리지 않는다")
+        put6(i3_cell={"e": 0.05, "g": 0.10, "w": 0.95}, i3_zn_paa3rr_m={"e": 0.0, "g": 0.1}); q_ = [float(b.replace("−", "-")) for b in re.findall(r'text-anchor="middle" font-size="11.5"[^>]*>(−?[\d.]+)</text>', fig_held("i3", tmp))]; ok(min(q_) <= -0.95 and max(q_) >= 0.95, "닿을 때의 에너지: 띠가 점보다 넓으면 축이 띠를 담는다")
+        put6(i3_cell={"e": -7.0}); ok(refused(lambda: fig_held("i3", tmp), "벌어졌다"), "⛔음성: 한 축에 못 담을 만큼 벌어진 값은 까닭을 말하고 멈춘다")
+        put6(hole=("i2_cell",)); ok(refused(lambda: fig_held("i3", tmp), "모이지 않았다") and refused(lambda: fig_touch("i3", tmp, tmp), "모이지 않았다"), "⛔음성: 덜 모인 판독은 그리지 않는다"); put6(hand=("i2_cell",)); ok(refused(lambda: fig_held("i3", tmp), "모이지 않았다"), "⛔음성: 손으로 볼 종이 있으면 그리지 않는다")
+        put6(change=lambda r_: r_["토막"][0]["결합"]["요오드"]["닿은_원자_Å"].update(F=3.40)); ok(refused(lambda: fig_touch("i3", tmp, tmp), "판독의 것과 다르다"), "⛔음성: 남긴 구조의 거리가 판독과 다르면 그리지 않는다")
+        far = [(e, [p[0] + 9.0 * (e == "I"), p[1], p[2]]) for e, p in I.toy_at("i3_pvdf")]; put6(change=lambda r_: r_["토막"][0]["결합"].update(요오드=I.facts(far))); open(os.path.join(k6, "i3_pvdf.xyz"), "w").write(S.xyz_text(far, "far")); ok(refused(lambda: fig_touch("i3", tmp, tmp), "닿은 모양이 아니다"), "⛔음성: 떨어진 구조를 닿은 모양이라고 그리지 않는다")
     # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남
     c = fig_cell()
     ok(c.count("<svg") == 1 and all(w in c for w in ("Zn anode", "Separator", "I₂ cathode", "MOF-808", "PVDF or PAA", "Zn²⁺ should pass", "I₃⁻ should not")) and c == fig_cell(), "전지의 단면: 이름표가 다 있다 · 늘 같은 그림")

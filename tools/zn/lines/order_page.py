@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """order_page.py <3 단계 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> --day N --where <단계 표의 글 JSON> — 물 하나를 바인더로 바꾸는 에너지를 바인더끼리 견준 N 일차 페이지를 짓는다 (그림은 표식만 두고 zn_draw.py fill 이 채운다).
-order_page.py keep <db/structures/zn_step3_relaxed_날짜> <판독 JSON>=<세트>=<푼 폴더[,폴더…]> … — 세트 둘 (3 단계의 앞부분 · 나머지 · 있으면 여섯째 확인까지 셋) 에서 종마다 답이 된 구조를 한 폴더에 남긴다 (그림이 이것을 읽는다).
+order_page.py keep <db/structures/zn_step3_relaxed_날짜> <판독 JSON>=<세트>=<푼 폴더[,폴더…]> … — 세트 둘 (3 단계의 앞부분 · 나머지 · 있으면 여섯째 확인까지 셋) 에서 종마다 답이 된 구조를 한 폴더에 남긴다 (그림이 이것을 읽는다). 6 단계 (요오드종) 의 두 세트에도 그대로 쓴다.
 order_page.py --selftest
 글은 판정 (zn_rank.py 의 order) 의 갈래마다 다 갖고 있고, 숫자는 전부 판독 JSON 에서 온다. 값이 덜 모인 바인더가 있으면 짓지 않는다.
 ⛔ 문장은 3 단계의 등록 (db/properties/zn_step3b_binder_order_prereg_2026_12_28.json 7 절) 이 허락한 것만 쓴다: 두 바인더의 차로만 말하고, 바인더 하나의 교환 에너지는 본문에 적지 않는다 (자료의 표에만 '차를 낸 재료' 로 싣는다)."""
@@ -33,14 +33,14 @@ def keep(dest, *parts):
                 w, f = got[0]; up = os.path.join(w, "SHA256SUMS"); sums = {x[66:].rstrip("\n"): x[:64] for x in open(up, encoding="utf-8")} if os.path.exists(up) else {}
                 if sums and sums.get(f"{job}/{job}_final.xyz") != S(f):
                     sys.exit(f"⛔ {job}: 구조가 올린 지문과 다르다")
-            L = open(f, encoding="utf-8").read().split("\n"); k = int(L[0]); body = "\n".join([str(k), f"{n} {job if job != '받은 구조' else 'received'} {d['세트']} ORCA 6.1.1 r2SCAN-3c smd"] + [x.rstrip() for x in L[2:2 + k]]) + "\n"
+            L = open(f, encoding="utf-8").read().split("\n"); k = int(L[0]); body = "\n".join([str(k), f"{n} {job if job != '받은 구조' else 'received'} {d['세트']} ORCA 6.1.1 r2SCAN-3c {'smd18' if re.match('i2|i3|iodide', n) else 'smd'}"] + [x.rstrip() for x in L[2:2 + k]]) + "\n"
             if len(body.split("\n")) != k + 3 or any(len(x.split()) < 4 for x in body.split("\n")[2:-1]):
                 sys.exit(f"⛔ {n}: 원자 수가 첫 줄과 다르다")
             out[n] = body; idx[n] = {"파일": n + ".xyz", "잡": job, "세트": d["세트"], "파일_sha256": hashlib.sha256(body.encode()).hexdigest(), "원본_sha256": S(f)}
     os.makedirs(dest)
     for n, b in out.items():
         open(os.path.join(dest, n + ".xyz"), "w", encoding="utf-8").write(b)
-    json.dump({"schema": "zn_relaxed/v1", "_설명": "3 단계 (교환 에너지) 에서 종마다 자유 에너지가 가장 낮은 구조. 에너지는 여기 없다 — 판독 JSON 이 정본이다.", "봉인": seals, "종": idx}, open(os.path.join(dest, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"schema": "zn_relaxed/v1", "_설명": f"{'6 단계 (요오드종의 결합)' if any(k.startswith('zn_step6') for k in seals) else '3 단계 (교환 에너지)'} 에서 종마다 자유 에너지가 가장 낮은 구조. 에너지는 여기 없다 — 판독 JSON 이 정본이다.", "봉인": seals, "종": idx}, open(os.path.join(dest, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"✅ 구조 {len(out)} 개 → {dest}" + (f" · 없는 종 {len(idx) - len(out)}" if len(idx) > len(out) else ""))
 
 
@@ -104,6 +104,9 @@ def selftest():
     sums(); rc, e = kept("k1", A, B_); I = json.load(open(os.path.join(tmp, "k1", "INDEX.json"), encoding="utf-8")) if rc == 0 else {"종": {}}
     ok(rc == 0 and [I["종"][x].get("잡") for x in ("cell_w5", "cell", "paa3rr_m")] == ["cell_w5__A2_opt", "cell__B1_opt", "받은 구조"] and I["종"]["pvdf_w5"]["없음"] == "F 가 첫 껍질에서 나갔다" and not os.path.exists(os.path.join(tmp, "k1", "pvdf_w5.xyz")) and "-1.123456" not in open(os.path.join(tmp, "k1", "cell.xyz")).read() and I["봉인"] == {"sa": "a" * 64, "sb": "b" * 64}, "구조 남기기: 세트 둘 · 폴더 둘 · 받은 구조 · 떨어진 종은 까닭만 · 에너지가 적힌 줄은 우리 것으로")
     ok("이미 있다" in kept("k1", A, B_)[1], "⛔음성: 있는 폴더에 덮어쓰지 않는다")
+    six = "6 단계 (요오드종의 결합)"; ok("3 단계 (교환 에너지)" in I["_설명"] and "r2SCAN-3c smd\n" in open(os.path.join(tmp, "k1", "cell.xyz"), encoding="utf-8").read(), "남긴 구조: 어느 단계의 것이고 어느 물 모형인지 적는다")
+    put(wk[0], "i2_cell__A2_opt", 5); sums(); open(os.path.join(wk[0], "SHA256SUMS"), "a").write(f"{H(os.path.join(wk[0], 'i2_cell__A2_opt', 'i2_cell__A2_opt_final.xyz'))}  i2_cell__A2_opt/i2_cell__A2_opt_final.xyz\n"); rc, e = kept("k6", {"세트": "zn_step6a_2026_01_01", "봉인": "c", "종": [rec("i2_cell", "A2")]}, B_); I6 = json.load(open(os.path.join(tmp, "k6", "INDEX.json"), encoding="utf-8")) if rc == 0 else {"_설명": ""}
+    ok(rc == 0 and six in I6["_설명"] and "r2SCAN-3c smd18\n" in open(os.path.join(tmp, "k6", "i2_cell.xyz"), encoding="utf-8").read(), "남긴 구조: 요오드가 든 종은 SMD18 이라고 적는다 (6 단계)")
     ok("세트 둘에 다 있다" in kept("k2", A, {**B_, "종": A["종"]})[1] and "아직 안 끝났다" in kept("k3", A, {**B_, "종": [rec("pvdf", "A1", ["pvdf__A1_fq"])]})[1] and not os.path.exists(os.path.join(tmp, "k3")), "⛔음성: 같은 종이 두 세트에 있거나 덜 끝났으면 아무것도 안 남긴다")
     sums(True); ok("지문과 다르다" in kept("k4", A, B_)[1], "⛔음성: 올린 지문과 다른 구조"); sums(); put(wk[1], "cell_w5__A2_opt", 5); ok("구조가 다르다" in kept("k5", A, B_)[1], "⛔음성: 폴더 둘에 다른 구조가 있으면 고르지 않는다")
     shutil.rmtree(tmp); print(f"통과 {n[0]} · 실패 {n[1]}"); return 1 if n[1] else 0

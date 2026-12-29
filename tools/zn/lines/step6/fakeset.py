@@ -16,7 +16,10 @@ for n in I.SETS[pre]["훑음"]:
         pk += [{"tag": f"{c}{i}", "batch": c, "rank": i, "k": i, "state": sp["main"], "atoms": at, "same_as": None} for i, at in enumerate(got, 1)]
     if len(pk) > 4:
         pk[4]["same_as"] = "A1"
-    S.n_atoms, S.MAIN = I.n_atoms, {**keep[1], sp["kind"]: sp["main"]}; S.write(out, sp, [], pk, w["K"], w["pass"], {}); print(n, "ok", flush=True)
+    S.n_atoms, S.MAIN = I.n_atoms, {**keep[1], sp["kind"]: sp["main"]}; S.write(out, sp, [], pk, w["K"], w["pass"], {}); f = os.path.join(out, n, "SEARCH.json")
+    if hasattr(I, "A"):                                                     # 둘째 훑기로만 짓는 판의 도구 (개정 7) 는 그 점수의 이름을 본다
+        P.dump(f, {**P.load(f), "순위의_뜻": I.A.MEAN})
+    print(n, "ok", flush=True)
 S.n_atoms, S.MAIN = keep; I.adopt(order)
 first = lambda st, n: P.read_xyz(os.path.join(IN, st, "starts", sorted(f for f in os.listdir(os.path.join(IN, st, "starts")) if f.startswith(n + "__"))[0]))
 FROM = {"paa3rr_m": "zn_step2a_2026_12_24", "zn_paa3rr_m": "zn_step2a_2026_12_24", "paa3rr_h": "zn_step2d_2026_12_28", "i3_paa3rr_h": "zn_step2d_2026_12_28", "i3_paa3rr_m": "zn_step2d_2026_12_28", "cell": "zn_step3a_2026_12_28"}
