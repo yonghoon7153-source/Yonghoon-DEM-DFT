@@ -72,6 +72,7 @@ def selftest():
         rc, t, _, raw = page(**k)
         ok(rc == 0 and all(m in t for m in must) and not any(m in t for m in [*no, *BAD]), f"갈래 — {name}")
         ok("첫 물은 1.25 eV, 마지막 물은 4.41 eV" in t and "모두 15.4 eV" in t and "물이 셋 남았을 때부터 산소 두 개로" in t and "@@" not in raw and raw.count("<!-- zn_draw:") == 3 and raw.count("<!-- zn_pack -->") == 1, f"　　 {name}: 값과 자리가 다 들어 있다")
+    ok(raw.count("<dt>") == 7 and 0 < t.index("먼저 알아 둘 말") < t.index("왜 물을 떼는 에너지를 보나") and "dl.words {" in raw, "낱말 풀이가 본문 앞에 있다")
     rc, t, _, _ = page(gas_hole=("–COO⁻ 있음", 2))
     ok(rc == 0 and "모양이 바뀐 것이다" in t, "빈 칸 하나는 까닭을 적고 비운다")
     rc, _, e, _ = page(gas_hole=("바인더 없음", 3)); ok(rc != 0 and "너무 비었다" in e, "⛔음성: 물만의 줄에 빈 칸이 있으면 짓지 않는다")
@@ -163,7 +164,23 @@ TABLE = "\n".join(rows)
 css = open(os.path.join(REPO, "docs/collab/zn_day02_2026_12_24.html"), encoding="utf-8").read(); css = css[:css.index("<body")].replace("<title>Zn 분리막 바인더 계산 2일차</title>", f"<title>Zn 분리막 바인더 계산 {a.day}일차</title>"); assert f"{a.day}일차" in css
 css = css.replace("table.checks th:first-child { width: 42%; }\ntable.checks th:nth-child(2), table.checks th:nth-child(3) { width: 21%; }", "table.values thead th[colspan] { border-bottom: none; padding-bottom: .1rem; }")
 css = css.replace("</style>", "\n".join(m for m in open(os.path.join(REPO, "docs/collab/zn_day03_2026_12_29.html"), encoding="utf-8").read().split("<body")[0].split("\n") if "a.get" in m) + "\n</style>"); assert "a.get {" in css
+WCSS = """dl.words { display: grid; grid-template-columns: 8.2rem 1fr; gap: .6rem 1rem; margin: 1rem 0; }
+dl.words dt { font-weight: 650; }
+dl.words dd { margin: 0; min-width: 0; }
+@media (max-width: 600px) { dl.words { grid-template-columns: 1fr; gap: .1rem; } dl.words dd { margin-bottom: .75rem; } }"""
+css = css.replace("</style>", WCSS + "\n</style>")
 css = css.replace("table.steps th, table.steps td, table.checks th:first-child { width: 100%; }", "table.steps th, table.steps td, table.values td { width: 100%; }"); assert "table.checks" not in css and css.count("table.values") == 2, css.count("table.values")
+
+WORDS = """<h2 id="words">먼저 알아 둘 말</h2>
+<dl class="words">
+<dt>탈용매화</dt><dd>이온을 둘러싼 용매 분자를 벗겨 내는 것. 여기서는 Zn²⁺ 에 붙은 물을 하나씩 떼면서 본다.</dd>
+<dt>–COO⁻</dt><dd>PAA 에 줄줄이 달린 카복실기 (–COOH) 에서 수소가 떨어져 음전하를 띤 꼴. 산소로 Zn²⁺ 에 붙는다.</dd>
+<dt>토막</dt><dd>고분자 사슬을 짧게 자른 것. 긴 사슬은 통째로 계산할 수 없어서 대신 쓴다. 오늘은 카복실기가 하나인 토막이다.</dd>
+<dt>물 모형</dt><dd>Zn²⁺ 에 직접 붙은 물만 원자로 넣고, 그 바깥의 물은 고른 배경으로 대신하는 방법. 계산이 빨라지는 대신 값이 흔들린다.</dd>
+<dt>용매 없이, 물속</dt><dd>‘용매 없이’ 는 그 배경까지 뺀 값, ‘물속’ 은 배경을 넣은 값이다. 용매 없이 셈하면 배경의 설정에 흔들리지 않지만, 전하끼리 당기는 힘이 실제보다 크게 나온다.</dd>
+<dt>자유 에너지</dt><dd>에너지에 298 K 의 열운동과, 떨어진 물이 자유로워지는 몫까지 더한 값. 물이 떨어지는 쪽이 유리한지는 이 값으로 본다.</dd>
+<dt>eV, Å</dt><dd>에너지와 길이의 단위. 0.05 eV 가 다르면 실온에서 평형 상수가 일곱 배쯤 달라진다. 1 Å 은 0.1 nm 다.</dd>
+</dl>"""
 
 body = f"""<body>
 <main>
@@ -173,11 +190,13 @@ body = f"""<body>
 
 <section class="summary" aria-label="요약">
 <p><strong>한 것.</strong> 아연 이온 (Zn²⁺) 은 물속에서 물 분자 여섯 개에 둘러싸여 있다. 전극에 붙어 아연 금속이 되려면 이 물을 벗어야 한다. 물을 하나씩 뗄 때마다 에너지가 얼마나 드는지 계산했다. PAA 의 –COO⁻ 하나가 붙어 있을 때와 없을 때를 나란히 했다.</p>
-<p><strong>나온 것.</strong> 용매를 뺀 계산에서 {head}.{grow} {short}</p>
+<p><strong>나온 것.</strong> 용매 없이 셈하면 {head}.{grow} {short}</p>
 <p><strong>아직 모르는 것.</strong> PVDF 와 PAA 가운데 어느 쪽이 아연 이온을 더 세게 붙잡는지, 요오드를 붙잡는지 밀어내는지.</p>
 <p><strong>다음에 할 것.</strong> @@NEXT@@</p>
 <p><strong>물어볼 것.</strong> {a.day - 1}일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
 </section>
+
+{WORDS}
 
 <h2 id="why">왜 물을 떼는 에너지를 보나</h2>
 <p>전해질 속의 Zn²⁺ 는 물 여섯 개를 두르고 다닌다. 아연 표면에서 전자를 받으려면 그 물을 하나씩 내려놓아야 한다. 이 값이 작을수록 물을 쉽게 벗는다.</p>

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """chain_page.py <사슬 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> --day N --kept <폴더> … — 사슬 길이의 판독을 N 일차 페이지로 짓는다 (그림 표식만 두고, 그림은 zn_draw.py fill 이 채운다).
 판정이 '사슬 3 으로 굳힌다' 와 '사슬 4 를 더한다' 두 갈래의 글을 다 갖고 있다. '아직' 이면 짓지 않는다. 숫자는 전부 판독 JSON 에서 온다.
+--where <JSON> : 다음 단계의 형편 (S3 T3 … S6 T6). 3 단계의 나머지를 이 판정 전에 시작했으면 (개정 8) "먼저_시작": true 를 넣는다 — 글이 거기에 맞게 바뀐다.
 --again <zn_again.py read 의 JSON> : I₃⁻ 네 종을 다시 찾았으면 꼭 준다 — 점수가 제 일을 못 한 종은 값 옆에 표시한다 (개정 7 의 규칙 6). --selftest 는 만든 판독으로 갈래를 다 본다."""
 import argparse, html, json, os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../docs/collab/zn_day02_2026_12_24.html")
@@ -38,6 +39,9 @@ def selftest():
     rc, t, e, raw = page()
     ok(rc == 0 and "다섯 값이 모두 정해 둔 문턱 0.05 eV 안에서 움직였다" in t and "반복 단위 셋으로 정했다" in t and "한 번 더 찾았다" not in t and "†" not in t and "*" not in t, "사슬 3 으로 굳는 글 · 다시 찾은 종이 없으면 그 말도 없다")
     ok("많아야 0.02 eV 어긋났다" in t and "표 다섯 장" in t and raw.count("<!-- zn_draw:") == 2 and raw.count("<!-- zn_pack -->") == 1 and "@@" not in raw and "a.get {" in raw and raw.count('class="state ready">끝<') == 4 and raw.count('class="state wait">—<') == 2, "자리: 그림 둘 · 자료 묶음 하나 · 끝난 단계는 초록")
+    ok(raw.count("<dt>") == 5 and 0 < t.index("먼저 알아 둘 말") < t.index("왜 길이부터 정하나") and "dl.words {" in raw, "낱말 풀이가 본문 앞에 있다")
+    w0 = json.load(open(W)); json.dump({**w0, "먼저_시작": True}, open(W, "w")); t1, t2 = page()[1], page(ex3=(0.0, -0.52))[1]; json.dump(w0, open(W, "w"))
+    ok("먼저 시작해 둔 PVDF 와 PAA 의 계산이 끝나면" in t1 and "교환 에너지를 구한다. 두 바인더" not in t1 and "단위 셋의 계산도 길이를 정한 뒤에 읽는다" in t2 and "그 뒤에 계산한다" not in t2 and "먼저 시작해 둔" not in t, "3 단계의 나머지를 먼저 시작했으면 그렇게 적는다")
     rc, t, e, _ = page(ex3=(0.0, -0.52)); ok(rc == 0 and "문턱을 넘은 것은 2 개다" in t and "반복 단위 넷인 PAA 를 계산한다" in t, "사슬 4 를 더하는 글")
     rc, t, e, _ = page(wide={"zn_paa3rr_m": {"폭_eV": 0.03, "세트": "a + b"}}); ok(rc == 0 and "처음에 0.07 eV 어긋나서 시작 모양을 두 배로" in t and "차례를 잘못" not in t, "두 배로 늘린 Zn 종")
     rc, t, e, _ = page(wide=W5); ok(rc != 0 and "--again" in e, "⛔음성: I₃⁻ 네 종을 다시 찾았는데 그 판독을 안 주면 짓지 않는다")
@@ -97,6 +101,13 @@ css = css.replace("table.steps th, table.steps td, table.checks th:first-child {
 assert "table.checks" not in css and css.count("table.values") == 3, css.count("table.values")
 
 css = css.replace("</style>", "\n".join(m for m in open(os.path.join(os.path.dirname(R), "zn_day03_2026_12_29.html"), encoding="utf-8").read().split("<body")[0].split("\n") if "a.get" in m) + "\n</style>"); assert "a.get {" in css
+WCSS = """dl.words { display: grid; grid-template-columns: 8.2rem 1fr; gap: .6rem 1rem; margin: 1rem 0; }
+dl.words dt { font-weight: 650; }
+dl.words dd { margin: 0; min-width: 0; }
+@media (max-width: 600px) { dl.words { grid-template-columns: 1fr; gap: .1rem; } dl.words dd { margin-bottom: .75rem; } }"""
+css = css.replace("</style>", WCSS + "\n</style>")
+STATE = json.load(open(a.where, encoding="utf-8")) if a.where else {k: "—" for k in ("S3", "T3", "S4", "T4", "S5", "T5", "S6", "T6")}
+SOON = bool(STATE.pop("먼저_시작", False))              # 3 단계의 나머지를 이 판정 전에 시작했나 (개정 8)
 
 
 def touch(name):
@@ -156,13 +167,13 @@ if FIX:
     found = f'둘에서 셋으로 늘릴 때 다섯 값이 모두 정해 둔 문턱 {LIMIT:g} eV 안에서 움직였다. 가장 많이 움직인 것은 {NAME[big]}로 {num(val[big], 3)} eV 다. 앞으로의 계산은 반복 단위 셋으로 한다.'
     read = [f'둘에서 셋으로 늘릴 때의 변화가 다섯 값 모두 {LIMIT:g} eV 안이다. 가장 많이 움직인 것도 {num(val[big], 3)} eV 다. 그래서 토막의 길이는 반복 단위 셋으로 정했다. PVDF 토막도 여기에 등뼈의 길이를 맞춘다.',
             '여기까지 말할 수 있다. 넷은 계산하지 않았으므로 ‘더 늘려도 변하지 않는다’ 고는 적지 않는다.']
-    nxt = "3 단계의 나머지인 PVDF 와 PAA 의 교환 에너지를 구한다. 두 바인더를 처음으로 견주는 계산이다."
+    nxt = "먼저 시작해 둔 PVDF 와 PAA 의 계산이 끝나면 교환 에너지를 읽는다. 두 바인더를 처음으로 견주는 값이다." if SOON else "3 단계의 나머지인 PVDF 와 PAA 의 교환 에너지를 구한다. 두 바인더를 처음으로 견주는 계산이다."
     step2 = "반복 단위 셋으로 정했다"
     state2 = ("ready", "끝")
 else:
     found = f'둘에서 셋으로 늘릴 때 다섯 값 가운데 {len(over)} 개가 정해 둔 문턱 {LIMIT:g} eV 를 넘게 움직였다. 셋으로는 모자랄 수 있어, 미리 정한 대로 넷을 더 계산한다.'
     lines = " ".join(f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} {num(D[k], 3)} eV 움직였다.' if not isinstance(D[k], str) else f'I₃⁻ 는 {k.split()[-1]} 토막에 한 길이에서만 붙어 있었다.' for k in over)
-    read = [f'문턱을 넘은 것은 {len(over)} 개다. {lines}', '결과를 보고 문턱을 넓히지 않는다. 계산 전에 적어 둔 대로 반복 단위 넷을 더해, 셋에서 넷으로 늘릴 때의 변화로 다시 정한다. PVDF 토막의 길이는 PAA 에 맞추기 때문에 그 뒤에 계산한다.']
+    read = [f'문턱을 넘은 것은 {len(over)} 개다. {lines}', '결과를 보고 문턱을 넓히지 않는다. 계산 전에 적어 둔 대로 반복 단위 넷을 더해, 셋에서 넷으로 늘릴 때의 변화로 다시 정한다. PVDF 토막의 길이는 PAA 에 맞추기 때문에 ' + ('먼저 시작해 둔 단위 셋의 계산도 길이를 정한 뒤에 읽는다.' if SOON else '그 뒤에 계산한다.')]
     nxt = "반복 단위 넷인 PAA 를 계산한다. 그 결과로 길이를 정한 뒤 PVDF 와 견준다."
     step2 = "넷을 더 계산해 길이를 정한다"
     state2 = ("", "계산 중")
@@ -177,6 +188,15 @@ else:
 if redo:
     twice += " I₃⁻ 를 붙인 둘과 셋 길이의 토막은 시작 모양을 고르는 방법을 고쳐 한 번 더 찾았다. 처음에 쓴 빠른 방법이 I₃⁻ 가 붙은 모양의 차례를 잘못 매겼기 때문이다. 두 번 가운데 더 안정한 답을 썼다."
 
+WORDS = """<h2 id="words">먼저 알아 둘 말</h2>
+<dl class="words">
+<dt>–COOH 와 –COO⁻</dt><dd>같은 카복실기의 두 꼴이다. 수소가 달려 있으면 –COOH, 수소가 떨어져 음전하를 띠면 –COO⁻ 다. 이 전해질에서는 둘이 섞여 있을 것으로 보고 따로 계산한다.</dd>
+<dt>토막, 반복 단위</dt><dd>토막은 고분자 사슬을 짧게 자른 것이고, 반복 단위는 사슬에서 되풀이되는 한 마디다. PAA 는 한 마디마다 카복실기가 하나 달려 있다.</dd>
+<dt>자리 바꾸기</dt><dd>Zn²⁺ 를 둘러싼 물 하나가 나가고 바인더의 산소가 그 자리에 들어가는 것. 그때의 에너지 변화가 교환 에너지다. 음수가 클수록 잘 붙는다.</dd>
+<dt>I₃⁻</dt><dd>요오드가 물에 녹아 생긴 이온. 아연 쪽으로 건너가면 전지가 저절로 방전되므로 분리막이 막아야 한다.</dd>
+<dt>eV</dt><dd>에너지의 단위. 0.05 eV 가 다르면 실온에서 평형 상수가 일곱 배쯤 달라진다.</dd>
+</dl>"""
+
 body = f"""<body>
 <main>
 
@@ -190,6 +210,8 @@ body = f"""<body>
 <p><strong>다음에 할 것.</strong> {nxt}</p>
 <p><strong>물어볼 것.</strong> {a.day - 1}일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
 </section>
+
+{WORDS}
 
 <h2 id="why">왜 길이부터 정하나</h2>
 <p>실제 PAA 는 긴 사슬이다. 사슬 전체를 이 방법으로 계산할 수는 없어서 짧은 토막을 떼어 낸다. 토막이 너무 짧으면 잘린 끝이 결과를 바꾼다. 선행 연구 <a class="ref" href="#ref-1">[1]</a> 는 카복실기가 하나인 프로판산으로 PAA 를 대신했다. 우리는 카복실기를 하나씩 늘려 보고, 값이 크게 달라지지 않는 길이를 쓴다.</p>
@@ -274,7 +296,6 @@ body = f"""<body>
 </body>
 </html>
 """
-STATE = json.load(open(a.where, encoding="utf-8")) if a.where else {k: "—" for k in ("S3", "T3", "S4", "T4", "S5", "T5", "S6", "T6")}
 for k, v in STATE.items():
     if k[0] == "T" and v == "끝":
         body = re.sub(rf'<td class="state(?: wait)?">@@{k}@@', f'<td class="state ready">@@{k}@@', body)
