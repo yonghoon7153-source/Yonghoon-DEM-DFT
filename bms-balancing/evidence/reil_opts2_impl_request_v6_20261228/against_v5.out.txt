@@ -1,0 +1,288 @@
+== 정상 기록 177 — v5 거부 → 지금 받음 3 · v5 거부 → 지금 보류 66 · v5 받아들임 → 지금 받음 80 · v5 받아들임 → 지금 보류 28
+   first_wave_stop_midway: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   stopped_after_all_rows_finished: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   unit_that_took_895_s: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   last_task_seen_too_late: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   rows_accepted_within_the_tolerance: v5 받아들임 → start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음
+   error_read_long_after: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   notices_lost_at_the_stop: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   notices_held_back_at_the_stop: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   dead_worker_while_the_others_went_on: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   returned_just_before_the_cleaning_deadline: v5 start_match 거짓 12 launcher_copy (정리 마감) · options_binding 참 → start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음
+   notice_held_back_after_a_rest: v5 start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   first_notice_of_a_late_worker_held_back: v5 start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참 → start_match 받음 · options_binding 받음
+   worker_held_by_one_task_until_a_stop: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   unit_of_895_s_in_a_wave_that_ended: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) · options_binding 받음
+   first_unit_lost_a_row_before_a_stop: v5 start_match 거짓 13 loop_relation (한 번에 한 작업) · options_binding 참 → start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음
+   late_memory_sample_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   failed_memory_sample_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   memory_gap_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   failed_disk_sample_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   stop_rule_event_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   worker_event_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   deadline_with_one_unit_left: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   deadline_during_a_memory_sample_with_one_unit_left: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   deadline_during_a_disk_sample_with_one_unit_left: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   cost_stop_after_two_units: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   unit_first_seen_whole_after_900_s: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   only_the_last_unit_left_whole: v5 start_match 거짓 13 loop_relation (한 번에 한 작업) · options_binding 참 → start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음
+   late_first_memory_sample_after_a_whole_wave: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   late_first_disk_sample_after_a_whole_wave: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   finished_notice_sent_late: v5 start_match 거짓 13 loop_relation (완료 통지가 늦은 정도) · options_binding 참 → start_match 보류 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음
+   worker_born_late: v5 start_match 거짓 13 loop_relation (쉬지 않는 작업자) · options_binding 참 → start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   error_notice_held_back: v5 start_match 거짓 13 loop_relation (멈출 일이 난 뒤) · options_binding 참 → start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음
+   watch_froze_into_the_deadline: v5 start_match 거짓 13 loop_relation (마지막 표본 뒤) · options_binding 참 → start_match 보류 13 loop_relation (마지막 표본 뒤) · options_binding 받음
+   worker_fell_at_the_exit: v5 start_match 거짓 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 참 → start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 받음
+   workers_left_slowly: v5 start_match 거짓 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 참 → start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음
+   workers_left_slowly_after_a_stop: v5 start_match 거짓 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 참 → start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음
+   invalid_queue_broken_after_everyone_left: v5 start_match 거짓 13 loop_relation (깨진 큐) · options_binding 참 → start_match 보류 13 loop_relation (깨진 큐) · options_binding 받음
+   row_without_its_line: v5 start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 → start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   words_that_are_not_of_a_row: v5 start_match 거짓 13 output_size (돌아온 행의 수) · options_binding 참 → start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   watch_file_counted_twice: v5 start_match 거짓 13 output_size (줄지 않음) · options_binding 참 → start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   invalid_words_before_the_end_record: v5 start_match 거짓 13 output_size (끝 기록을 쓰기 전) · options_binding 참 → start_match 보류 13 output_size (끝 기록을 쓰기 전) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   evaluation_with_fifteen_warnings: v5 start_match 거짓 6 row_type (경고와 평가 수) · options_binding 참 → start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음
+   another_text_among_the_warnings: v5 start_match 거짓 6 row_type (경고와 평가 수) · options_binding 참 → start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음
+   partial_with_a_warning_less: v5 start_match 거짓 7 partial_type (경고와 평가 수) · options_binding 참 → start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음
+   more_processor_time_than_time: v5 start_match 거짓 6 row_type (수와 점) · options_binding 참 → start_match 보류 6 row_type (프로세서 시간) · options_binding 받음
+   pairs_of_starts_at_four_points: v5 start_match 거짓 7 twin_rows (다른 시작점의 같은 점) · options_binding 참 → start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음
+   launcher_waited_70_s_longer: v5 start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 → start_match 보류 12 launcher_copy (기다린 시간의 위쪽) · options_binding 받음
+   precheck_of_320_s: v5 start_match 거짓 12 launcher_copy (기다린 시간) · options_binding 참 → start_match 보류 12 launcher_copy (기다리는 한도의 아래쪽) · options_binding 받음
+   memory_counted_in_two_ways: v5 start_match 거짓 12 launcher_copy (메모리) · options_binding 참 → start_match 보류 12 launcher_copy (메모리) · options_binding 받음
+   memory_error_before_the_first_count: v5 start_match 거짓 7 partial_no_call_error · options_binding 참 → start_match 보류 7 partial_no_call_error (세기 앞의 메모리 오류) · options_binding 받음
+   records_written_70_s_later: v5 start_match 거짓 12 deadline_copy (마지막 반환 뒤) · options_binding 참 → start_match 보류 12 deadline_copy (마지막 반환 뒤) · options_binding 받음
+   run_started_2_s_after_its_header: v5 start_match 거짓 12 deadline_copy (준비의 끝) · options_binding 참 → start_match 보류 12 deadline_copy (준비의 끝의 위쪽) · options_binding 받음
+   reevaluation_failed_on_an_edge: v5 start_match 거짓 6 row_result (재평가의 오류) · options_binding 참 → start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   reevaluation_of_a_ratio_failed_on_an_edge: v5 start_match 거짓 6 row_result (재평가의 오류) · options_binding 참 → start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   data_of_another_library: v5 start_match 거짓 12 header_copy (읽은 자료) · options_binding 참 → start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음
+   start_of_a_worker_lost_in_the_queue: v5 start_match 거짓 13 loop_relation (작업자의 시작) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   finished_notice_lost_in_the_queue: v5 start_match 거짓 4 missing_stop · options_binding 참 → start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음
+   both_notices_of_a_task_lost_in_the_queue: v5 start_match 거짓 4 missing_stop · options_binding 참 → start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음
+   last_word_of_a_worker_lost_in_the_queue: v5 start_match 거짓 13 loop_relation (종료 코드) · options_binding 참 → start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음
+   notices_lost_while_they_piled_up: v5 start_match 거짓 13 loop_relation (작업자의 시작) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   worker_that_could_not_say_a_word: v5 start_match 거짓 13 loop_relation (종료 코드) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   both_notices_of_a_task_lost_before_a_stop: v5 start_match 거짓 13 loop_relation (한 번에 한 작업) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   start_of_a_worker_lost_before_it_died: v5 start_match 거짓 13 loop_relation (작업자의 시작) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   last_row_lost_before_the_deadline_was_seen: v5 start_match 거짓 13 loop_relation (끝을 알린 작업자) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   start_of_a_late_worker_lost_at_the_stop: v5 start_match 거짓 13 loop_relation (작업자의 시작) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   last_task_lost_before_the_deadline_was_seen: v5 start_match 거짓 13 loop_relation (마감을 본 작업자) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   last_row_lost_just_after_the_stop: v5 start_match 거짓 13 loop_relation (끝을 알린 작업자) · options_binding 참 → start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   worker_broke_after_it_saw_the_deadline: v5 start_match 거짓 13 loop_relation (마지막 말은 하나) · options_binding 참 → start_match 받음 · options_binding 받음
+   memory_error_before_the_first_warning_was_kept: v5 start_match 거짓 7 partial_type (수와 경고) · options_binding 참 → start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음
+   memory_error_while_the_cells_were_filled: v5 start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 → start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음
+   linear_algebra_failed_in_an_early_evaluation: v5 start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   linear_algebra_failed_in_the_first_evaluation: v5 start_match 거짓 7 partial_type (돌려받은 칸) · options_binding 참 → start_match 받음 · options_binding 받음
+   one_value_not_finite_on_an_edge: v5 start_match 거짓 6 row_result (두 번 적힌 수) · options_binding 참 → start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음
+   rule_failed_twice: v5 start_match 거짓 9 rule_record (ticks) · options_binding 참 → start_match 보류 9 rule_record (tick 이 없는 부름) · options_binding 받음
+   rule_failed_twice_after_closing_a_unit: v5 start_match 거짓 9 rule_record (ticks) · options_binding 참 → start_match 보류 9 rule_record (tick 이 없는 부름) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   rule_failed_twice_after_telling_a_slow_unit: v5 start_match 거짓 9 rule_record (ticks) · options_binding 참 → start_match 보류 9 rule_record (tick 이 없는 부름) · options_binding 받음
+   one_more_word_after_the_last_end: v5 start_match 거짓 4 missing_stop · options_binding 참 → start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) · options_binding 받음
+   one_more_word_before_the_last_end: v5 start_match 거짓 13 loop_relation (마지막 말은 하나) · options_binding 참 → start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   four_errors_and_four_more_words: v5 start_match 거짓 13 loop_relation (마지막 말은 하나) · options_binding 참 → start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) · options_binding 받음
+   failure_named_like_a_stop: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   label_failure_named_like_a_stop: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   stop_named_like_an_ordinary_failure: v5 받아들임 → start_match 보류 7 entry_form (오류의 이름) · options_binding 받음
+   row_misjudged_for_lack_of_memory: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음
+   row_misjudged_in_the_first_wave: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 rule_record (판정 함수의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   row_judged_again_for_lack_of_memory: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음
+   failed_row_judged_again_for_lack_of_memory: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음
+   two_rows_judged_again_in_the_first_wave: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 rule_record (판정 함수의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   bounds_of_a_row_refused_for_lack_of_memory: v5 start_match 거짓 7 twin_rows (불리지 않음) · options_binding 참 → start_match 보류 7 twin_rows (불리지 않음) · options_binding 받음
+   sample_missing_from_the_summary: v5 start_match 거짓 9 resources_copy (표본의 요약) · options_binding 참 → start_match 보류 9 resources_copy (표본의 요약) · options_binding 받음
+   last_word_left_unread: v5 start_match 거짓 9 stop_text (감시) · options_binding 참 → start_match 보류 9 stop_text (다 읽지 못한 큐) · options_binding 받음
+   completion_not_compared_before_the_end_record: v5 start_match 거짓 8 handoff_list (인계) · options_binding 참 → start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음
+   completion_not_compared_after_the_end_record: v5 start_match 거짓 12 run_a_copy (handoff) · options_binding 참 → start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음
+   completion_of_an_unfinished_unit_not_compared: v5 start_match 거짓 12 handoff_reason · options_binding 참 → start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음
+   number_told_by_its_type_in_a_slow_unit: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음
+   number_told_by_its_type_in_a_cost_stop: v5 start_match 거짓 9 rule_record (까닭의 글) · options_binding 참 → start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음
+   number_told_by_its_type_in_a_wave_not_started: v5 start_match 거짓 9 stop_text (남은 시간) · options_binding 참 → start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음
+   stopped_after_a_failure_named_like_a_stop: v5 받아들임 → start_match 보류 7 partial_type (오류의 이름) · options_binding 받음
+== 받지 않아야 하는 기록 826 — v5 거부 → 지금 거부 648 · v5 거부 → 지금 보류 80 · v5 받아들임 → 지금 거부 75 · v5 받아들임 → 지금 보류 23
+   late_end_moved_one_second_inside_900_s: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   late_end_moved_half_a_second_inside_900_s: v5 받아들임 → start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   value_a_little_off_the_one_of_the_neighbouring_point: v5 받아들임 → start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음
+   finders_erased_from_the_probe: v5 받아들임 → start_match 거부 14 file_copy (찾은 도구) · options_binding 받음
+   deadline_seen_after_the_worker_ended: v5 받아들임 → start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음
+   deadline_seen_after_the_wave_returned: v5 받아들임 → start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음
+   tasks_told_as_finished_after_the_stop: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음
+   tasks_told_as_finished_after_the_deadline: v5 받아들임 → start_match 거부 13 loop_relation (한 번에 한 작업) · options_binding 받음
+   tasks_told_as_finished_just_before_the_stop: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   slow_unit_told_as_ended_ten_seconds_sooner: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   one_point_written_with_a_negative_zero: v5 받아들임 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   memory_error_kept_as_the_failure_of_a_row: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   array_memory_error_kept_as_the_failure_of_a_row: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   system_error_kept_as_the_failure_of_a_label: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   ordinary_error_in_util_told_as_a_stop: v5 받아들임 → start_match 보류 7 entry_form (오류의 이름) · options_binding 받음
+   memory_never_sampled_in_a_wave: v5 받아들임 → start_match 거부 9 stop_text (감시) · options_binding 받음
+   deadline_seen_before_the_last_task_ended: v5 받아들임 → start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음
+   old_check_of_the_seal_told_as_credited: v5 받아들임 → start_match 받음 · options_binding 거부 4 identity (전체 대조)
+   request_path_written_with_two_dots: v5 받아들임 → start_match 거부 14 argv_copy (승인한 요청서의 자리) · options_binding 받음
+   failure_named_like_a_stop_in_a_stopped_wave: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   rule_error_beside_a_memory_stop: v5 받아들임 → start_match 거부 9 stop_text (감시) · options_binding 받음
+   request_approved_from_the_root: v5 받아들임 → start_match 거부 14 argv_copy (승인한 요청서의 자리) · options_binding 받음
+   held_task_told_as_ended_a_minute_sooner: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   tasks_left_told_as_ended_in_one_round: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   value_lost_away_from_the_start: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_from_a_start_that_kept_it: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_by_a_hair_from_a_start_that_kept_it: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_at_a_point_worse_than_the_start: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_although_the_fourth_point_kept_it: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   partial_that_lost_its_value_at_a_point_worse_than_the_start: v5 받아들임 → start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음
+   start_without_a_value_for_one_objective_only: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   start_without_a_value_left_by_the_ratio: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   start_without_a_ratio_alone: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_never_finite_while_its_parts_were: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   parts_never_finite_while_the_ratio_was: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   one_ratio_not_finite_among_nine_evaluations: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   gap_broken_in_the_second_objective: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_in_a_finished_ratio: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_in_a_late_run: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_when_the_iterations_ran_out: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_although_only_the_ninth_point_kept_it: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_beside_one_lost_value: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_in_a_wave_that_stopped: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_elsewhere_in_another_region: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_away_from_the_start: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_at_the_start_and_no_other: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   point_of_no_evaluation_after_nine: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_beside_both_lost_values_of_one_objective: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_seventh_point: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_of_the_second_objective: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   equal_value_at_an_earlier_point: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_third_point_beside_a_lost_one: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_fourth_point_beside_a_lost_one: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_among_the_nine_by_one_objective: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_by_a_row_that_failed_later: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_partial_alone: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_returned_partial: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_at_the_second_of_nine_evaluations: v5 받아들임 → start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음
+   ratio_left_at_a_point_worse_than_the_ninth: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_that_never_overflowed: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_partial_before_its_fourth_point: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_at_a_start_worse_than_its_fourth_point: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_at_the_fourth_of_nine_that_kept_the_gap: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   gap_broken_at_the_fifth_point_beside_kept_ones: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_beside_three_finite_ones: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_at_the_start_beside_finite_ones: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_at_the_fourth_point_beside_finite_ones: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_on_an_edge_beside_finite_ones: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_on_an_edge_at_the_fourth_point: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_at_a_point_that_the_lost_start_shut_out: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_after_the_nine_and_none_at_the_start: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   equal_value_of_the_second_objective_at_the_start: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   equal_value_at_a_point_that_broke_the_gap_less: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_a_point_that_kept_the_gap: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   linear_algebra_failure_inside_the_nine_left_in_the_rows: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   linear_algebra_failure_in_the_first_evaluation_left_in_the_rows: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   linear_algebra_failure_in_the_ninth_evaluation_left_in_the_rows: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   linear_algebra_failure_of_the_optimizer_after_two_evaluations: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   linear_algebra_failure_before_the_first_evaluation: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   linear_algebra_failure_inside_the_nine_noted_by_a_partial: v5 받아들임 → start_match 보류 7 partial_type (오류의 이름) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   linear_algebra_failure_in_util_told_as_a_stop: v5 받아들임 → start_match 보류 7 entry_form (오류의 이름) · options_binding 받음
+   values_lost_by_a_row_that_failed_right_after_the_ninth: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_by_a_row_that_failed_in_the_tenth_evaluation: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_by_one_of_the_rows_that_failed_together: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_in_the_evaluation_that_failed: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   one_value_too_many_lost_in_a_partial: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_an_early_partial_alone: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_own_start: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_third_point: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   better_value_at_its_fourth_point_from_outside: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   worse_ratio_than_its_parts_gave_at_the_start: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_part_at_the_start_counted_nowhere: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   worse_value_on_the_edge_of_the_gap: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_at_its_eighth_point_beside_a_ninth_that_broke_the_gap_less: v5 받아들임 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   a1_infinite_value_left_after_nine_evaluations: v5 받아들임 → start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   a2_name_of_an_error: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   later_name_of_an_error: v5 받아들임 → start_match 보류 6 row_type (오류의 이름) · options_binding 받음
+   a1_worse_than_the_same_point_in_the_other_region: v5 받아들임 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+== v5 의 거부 경우 360 (모두 이 판에도 같은 이름으로 있다 True) — 지금도 거부 304 · 보류로 바뀐 것 56
+   unit_never_observed: start_match 보류 8 handoff_unobserved · options_binding 받음
+   nothing_checked: start_match 보류 8 nothing_checked · options_binding 받음
+   first_wave_not_started: start_match 보류 8 nothing_checked · options_binding 받음
+   sample_summary_changed_in_both: start_match 보류 9 resources_copy (표본의 요약) · options_binding 받음
+   rows_of_a_slow_unit_made_up: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   last_row_of_a_slow_unit_made_up: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   next_unit_told_as_the_slow_one: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음
+   late_end_moved_inside_900_s: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   running_tasks_told_as_never_begun: start_match 보류 13 loop_relation (쉬지 않는 작업자) + 13 loop_relation (빠진 통지) · options_binding 받음
+   structural_error_long_before_the_stop: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음
+   last_word_of_a_worker_dropped: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   running_tasks_told_as_never_begun_in_a_busy_wave: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음
+   slow_row_told_as_ended_early: start_match 보류 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음
+   worker_told_as_resting_before_a_slow_task: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   error_long_before_the_stop_in_a_busy_wave: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음
+   rows_of_a_slow_unit_squeezed_into_its_last_moments: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   rows_made_up_before_a_memory_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   best_rows_told_as_failed_before_the_first_evaluation: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   output_of_a_wave_smaller_than_before: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   late_return_told_as_in_time_in_the_table_of_deadlines: start_match 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (정리 마감) · options_binding 받음
+   late_return_told_as_just_in_time: start_match 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (정리 마감) · options_binding 받음
+   late_return_after_a_wave_that_was_not_called: start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음
+   data_of_another_digest: start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음
+   half_cell_of_another_digest: start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음
+   late_return_told_as_in_time: start_match 보류 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · options_binding 받음
+   time_out_of_the_launcher_not_told: start_match 보류 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · options_binding 받음
+   waiting_limit_shortened: start_match 보류 12 launcher_copy (기다리는 한도의 아래쪽) · options_binding 받음
+   memory_stop_made_up: start_match 보류 12 launcher_copy (메모리) · options_binding 받음
+   row_never_evaluated_told_as_evaluated: start_match 보류 6 row_type (경고와 평가 수) + 7 twin_rows (불리지 않음) · options_binding 받음
+   partial_never_evaluated_told_as_evaluated: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음
+   option_warning_told_as_an_error_of_the_reevaluation: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음
+   spent_budget_told_as_converged: start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음
+   late_end_moved_inside_900_s_with_its_cpu_left: start_match 보류 6 row_type (프로세서 시간) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   late_end_moved_a_little_inside_900_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   slow_task_told_as_shorter_than_its_notices: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음
+   queue_left_unread_although_everyone_ended_by_itself: start_match 보류 13 loop_relation (깨진 큐) · options_binding 받음
+   worker_failed_in_a_wave_without_a_stop: start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 받음
+   process_left_behind_told_as_gone: start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음
+   finished_wave_told_as_never_begun: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   preparation_told_as_shorter: start_match 보류 12 deadline_copy (준비의 끝의 위쪽) · options_binding 받음
+   output_of_the_launcher_smaller_than_of_the_runner: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   output_of_the_launcher_larger_than_what_was_written: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   output_over_the_limit_told_as_under: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   output_over_the_limit_before_the_end_record_not_told: start_match 보류 13 output_size (끝 기록을 쓰기 전) · options_binding 받음
+   value_far_from_the_one_of_the_neighbouring_point: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음
+   row_never_called_alone: start_match 보류 7 twin_rows (불리지 않음) · options_binding 받음
+   many_starts_with_one_result: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음
+   many_starts_with_one_point_and_other_counts: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음
+   many_starts_with_one_point_on_an_edge: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음
+   run_told_as_without_a_wave_with_its_output_left: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   lengths_of_the_watch_lines_missing: start_match 보류 13 unreadable (TypeError) · options_binding 받음
+   watch_line_longer_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   stderr_file_larger_than_told: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+   stderr_file_smaller_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+   stderr_file_missing: start_match 보류 13 unreadable (TypeError) · options_binding 받음
+   state_text_longer_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음
+== 확인의 목록 — v5 454 · 이 판 482 · v5 에만 있는 것 2 · 이 판에만 있는 것 30
+== 이 판에만 있는 이름 30 = 새로 보는 것 9 + 있던 것을 답에 따라 나눈 것 21
+   v5 에만: start_match 12 header_copy 읽은 자료
+   v5 에만: start_match 4 missing_stop
+   이 판에만 (새로 보는 것): options_binding 4 identity 전체 대조
+   이 판에만 (새로 보는 것): start_match 14 file_copy 찾은 도구
+   이 판에만 (새로 보는 것): start_match 4 unit_verdict 900 s 바로 아래
+   이 판에만 (새로 보는 것): start_match 6 row_result 돌려준 점
+   이 판에만 (새로 보는 것): start_match 6 row_type 오류의 이름
+   이 판에만 (새로 보는 것): start_match 7 entry_form 오류의 이름
+   이 판에만 (새로 보는 것): start_match 7 partial_type 오류의 이름
+   이 판에만 (새로 보는 것): start_match 7 twin_rows 처음 아홉 점
+   이 판에만 (새로 보는 것): start_match 9 rule_record 멈춘 wave 의 unit
+   이 판에만 (나눈 것): start_match 12 deadline_copy 준비의 끝의 위쪽
+   이 판에만 (나눈 것): start_match 12 header_copy P0 와 견준 수
+   이 판에만 (나눈 것): start_match 12 header_copy 읽은 자료의 지문
+   이 판에만 (나눈 것): start_match 12 launcher_copy 기다리는 한도의 아래쪽
+   이 판에만 (나눈 것): start_match 12 launcher_copy 기다린 시간의 위쪽
+   이 판에만 (나눈 것): start_match 12 launcher_copy 메모리의 형
+   이 판에만 (나눈 것): start_match 13 loop_relation 빠진 통지
+   이 판에만 (나눈 것): start_match 13 output_size stderr 보다 작지 않음
+   이 판에만 (나눈 것): start_match 4 missing_stop 구조 사건
+   이 판에만 (나눈 것): start_match 4 missing_stop 끝나지 않은 작업
+   이 판에만 (나눈 것): start_match 6 row_result 끝자리 좌표의 두 수
+   이 판에만 (나눈 것): start_match 6 row_result 끝자리 좌표의 재평가 오류
+   이 판에만 (나눈 것): start_match 6 row_type 프로세서 시간
+   이 판에만 (나눈 것): start_match 7 entry_task 마지막 말 뒤의 메모리 오류
+   이 판에만 (나눈 것): start_match 7 partial_no_call_error 세기 앞의 메모리 오류
+   이 판에만 (나눈 것): start_match 7 partial_type 메모리 오류로 끊긴 칸
+   이 판에만 (나눈 것): start_match 8 handoff_list 완료 대조의 메모리 오류
+   이 판에만 (나눈 것): start_match 9 rule_record tick 이 없는 부름
+   이 판에만 (나눈 것): start_match 9 rule_record 판정 함수의 메모리 오류
+   이 판에만 (나눈 것): start_match 9 stop_text 다 읽지 못한 큐
+   이 판에만 (나눈 것): start_match 9 stop_text 수 대신 적힌 이름

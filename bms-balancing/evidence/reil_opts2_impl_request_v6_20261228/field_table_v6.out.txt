@@ -1,0 +1,119 @@
+0. 바탕 27 (모두 받음) 이 덮는 칸 1812 · 보류가 되는 정상 기록 4 에만 있는 칸 16 — 둘을 합치면 정상 기록 177 의 칸 1828 모두다
+1. 칸 1812 (파일별 STORE_A 520 · ROWS_A 3 · SUPERVISOR_A 201 · HEADER 226 · IDENTITY 25 · COUNTS 42 · ROW_INTEGRITY_A 19 · WARNINGS 14 · RULE_A 156 · RESOURCES 19 · OPERATION 75 · END_RECORD 119 · RUN_A 40 · META 160 · PRECHECK 193) · 바꾼 기록 9515 = 거부 8419 + 보류 651 + 받음 445
+   어떻게 바꿔도 받지 않음 1682 · 일부만 받지 않음 78 · 보지 않음 52 — 까닭 7 가지 · 까닭 없는 칸 0 · 보류가 나오는 칸 356 · 확인을 하다 예외가 난 기록 696 (보류)
+   보류 · 읽지 못함 651
+   보류 · 12 header_copy (읽은 자료의 지문) 15
+   보류 · 7 twin_rows (불리지 않음) 8
+   보류 · 9 resources_copy (표본의 요약) 6
+   보류 · 13 output_size (줄지 않음) 5
+   보류 · 13 output_size (돌아온 행의 수) 5
+   보류 · 13 loop_relation (빠진 통지) 3
+   보류 · 13 loop_relation (스스로 끝난 작업자의 코드) 2
+   보류 · 6 row_type (경고와 평가 수) 2
+   보류 · 7 partial_type (경고와 평가 수) 1
+   보류가 되는 정상 기록에만 있는 칸 16 — 바꾼 기록 58 = 거부 42 + 보류 16 (그 가운데 바탕의 답 그대로 16) + 받음 0
+      WARNINGS||keys.RuntimeWarning: overflow encountered in exp: 값 start_match 거부 11 warnings_copy · 형 start_match 거부 11 warnings_copy · 빠짐 start_match 거부 11 warnings_copy · 아래로 start_match 거부 11 warnings_copy
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.kind: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.message: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result · 글 속의 수 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.origin: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.stage: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.traceback: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.traceback[]: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 글 속의 수 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error.type: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A||summaries.<unit>.invalid_by_reason.REEVAL_ERROR: 값 start_match 거부 10 store_copy · 형 start_match 거부 10 store_copy · 빠짐 start_match 거부 10 store_copy · 아래로 start_match 거부 10 store_copy
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.kind: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.message: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result · 글 속의 수 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.origin: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.stage: 값 start_match 거부 6 row_result · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.traceback: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.traceback[]: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 글 속의 수 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error.type: 값 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · 형 start_match 거부 6 row_result · 빠짐 start_match 거부 6 row_result
+   이은 표 (wave 7) 의 바탕에서 SUPERVISOR_A · RULE_A · OPERATION · RESOURCES 의 칸 451 마다 마지막 자리를 값과 형으로 바꾼 기록 902 — 답이 모두 위와 같다
+   표는 FIELD_TABLE_v6.json · sha256 1d8859b1e5bf30d698bd13dd34956ce81f4a7f1c2cbd02fa4f77a89050c9379a
+2. 일부만 보는 칸
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].cpu: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_nonfinite: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 6 row_result — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_NE: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_PE: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nit: 값 받음 · 형 start_match 거부 6 row_result · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].t_start_rel: 값 start_match 거부 4 unit_verdict · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x[]: 값 start_match 거부 10 store_copy / start_match 거부 6 row_witness · 형 start_match 거부 6 row_type · 아래로 start_match 거부 10 store_copy / start_match 거부 6 row_type · 바로 위 start_match 거부 10 store_copy / 받음 · 바로 아래 start_match 거부 10 store_copy / start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].cpu: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_nonfinite: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 6 row_result — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_NE: 값 받음 / start_match 거부 7 twin_rows · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_PE: 값 받음 / start_match 거부 7 twin_rows · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].nit: 값 받음 · 형 start_match 거부 6 row_result · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].t_start_rel: 값 start_match 거부 4 unit_verdict · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].x[]: 값 받음 · 형 start_match 거부 6 row_type · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].components.J_V: 값 start_match 거부 2 rho_value · 형 start_match 거부 6 row_type / start_match 거부 2 valid_value · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 start_match 거부 2 rho_value · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].components.J_D: 값 start_match 거부 2 rho_value · 형 start_match 거부 6 row_type / start_match 거부 2 valid_value · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 start_match 거부 2 rho_value · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].cpu: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_nonfinite: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 6 row_result — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_out_NE: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_out_PE: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].nit: 값 받음 · 형 start_match 거부 6 row_result · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].t_start_rel: 값 start_match 거부 4 unit_verdict · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 거부 9 rule_copy / start_match 거부 13 loop_relation · 바로 위 start_match 거부 9 rule_copy / 받음 · 바로 아래 start_match 거부 9 rule_copy / 받음 — 감시가 그때 본 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].x[]: 값 받음 / start_match 거부 6 row_witness · 형 start_match 거부 6 row_type · 아래로 받음 / start_match 거부 6 row_type · 바로 위 받음 · 바로 아래 받음 / start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].t_start_rel: 값 start_match 거부 7 partial_type · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].elapsed_s: 값 start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.t_start: 값 받음 · 형 start_match 거부 7 partial_type · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 7 partial_type · 바로 위 받음 · 바로 아래 받음 — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings[]: 값 받음 · 형 start_match 거부 7 partial_type — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_total: 값 start_match 보류 7 partial_type (경고와 평가 수) · 형 start_match 거부 7 partial_type · 빠짐 start_match 거부 7 partial_type · 아래로 받음 — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_eval: 값 받음 · 형 start_match 거부 7 partial_type · 빠짐 start_match 거부 7 partial_type · 아래로 start_match 거부 7 partial_eval_bound — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_nonfinite: 값 받음 · 형 start_match 거부 7 partial_type · 빠짐 start_match 거부 7 partial_type · 아래로 start_match 거부 7 partial_type — 부분 기록의 수와 점
+   STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].t_start_rel: 값 start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].n_eval_observed: 값 start_match 거부 13 loop_relation · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 글 속의 수 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].elapsed_s: 값 start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].samples.rss[].value: 값 받음 / start_match 보류 9 resources_copy (표본의 요약) · 형 start_match 거부 9 resources_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 / start_match 보류 9 resources_copy (표본의 요약) — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].samples.rss[].gap_since_valid: 값 받음 / start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 / start_match 거부 9 stop_text · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 / start_match 거부 9 stop_text · 바로 위 받음 / start_match 거부 9 stop_text · 바로 아래 받음 / start_match 거부 9 stop_text — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].samples.disk[].value.new: 값 받음 / start_match 보류 9 resources_copy (표본의 요약) · 형 start_match 거부 9 resources_copy · 아래로 받음 / start_match 보류 9 resources_copy (표본의 요약) + start_match 보류 13 output_size (줄지 않음) + start_match 보류 13 output_size (돌아온 행의 수) — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].samples.disk[].value.free: 값 받음 / start_match 보류 9 resources_copy (표본의 요약) · 형 start_match 거부 9 resources_copy · 아래로 받음 / start_match 보류 9 resources_copy (표본의 요약) — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].samples.disk[].gap_since_valid: 값 받음 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].workers.<번호>.t: 값 start_match 거부 13 loop_relation · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].worker_end.<번호>.t: 값 받음 / start_match 거부 13 loop_relation · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].t_stop: 값 start_match 거부 13 loop_relation / start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 4 called_line · 아래로 받음 / start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].exitcodes.<번호>: 값 start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) / 받음 · 형 start_match 거부 13 loop_relation · 빠짐 start_match 거부 13 loop_relation · 아래로 start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) / 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].structural[].t: 값 start_match 거부 13 loop_relation · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   HEADER||prepare_elapsed_s: 값 start_match 거부 12 deadline_copy · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   END_RECORD||stderr_bytes_at_end.bytes: 값 start_match 보류 13 output_size (줄지 않음) + start_match 보류 13 output_size (돌아온 행의 수) · 형 start_match 거부 13 output_size · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 — 끝에서 잰 시각과 용량
+   RUN_A||record.final_snapshot: 값 받음 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 끝에서 잰 시각과 용량
+   META||check4.bytes: 값 받음 · 형 start_match 거부 12 launcher_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 보류 13 output_size (줄지 않음) + start_match 보류 13 output_size (돌아온 행의 수) — launcher 가 그때 본 값
+   META||child.group: 값 받음 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 — launcher 가 그때 본 값
+   META||child.group.observations: 값 받음 · 형 start_match 거부 12 launcher_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 12 launcher_copy — launcher 가 그때 본 값
+   META||child.timeout_s: 값 받음 · 형 start_match 거부 12 launcher_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — launcher 가 그때 본 값
+   META||child.wait_s: 값 받음 · 형 start_match 거부 12 launcher_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — launcher 가 그때 본 값
+   META||child_maxrss_kib: 값 받음 · 형 start_match 거부 12 launcher_copy · 빠짐 start_match 보류 읽지 못함 · 아래로 받음 — launcher 가 그때 본 값
+   META||postcheck: 값 받음 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 — launcher 가 그때 본 값
+   PRECHECK||approval.ledger_sha256: 값 받음 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 — launcher 가 그때 본 값
+   PRECHECK||probe.meta_path[]: 값 받음 / start_match 거부 14 file_copy · 형 받음 / start_match 거부 14 file_copy — launcher 가 그때 본 값
+   PRECHECK||seal_lock.lock_first_line: 값 받음 · 형 start_match 거부 14 file_copy · 빠짐 start_match 보류 읽지 못함 · 글 속의 수 start_match 거부 14 file_copy — launcher 가 그때 본 값
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].cpu: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].t_start_rel: 값 start_match 거부 4 unit_verdict · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].t_start_rel: 값 start_match 거부 7 partial_type · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].elapsed_s: 값 start_match 거부 9 stop_text · 형 start_match 보류 읽지 못함 · 빠짐 start_match 거부 5 row_form · 아래로 start_match 거부 9 stop_text · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.t_start: 값 받음 · 형 start_match 거부 7 partial_type · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 7 partial_type · 바로 위 받음 · 바로 아래 받음 — 부분 기록의 수와 점
+   STORE_A|완료 · 오류|phase_a.<unit>[].cpu: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 받음 · 바로 위 받음 · 바로 아래 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].error.message: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type · 글 속의 수 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].error.traceback: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].error.traceback[]: 값 받음 · 형 start_match 거부 6 row_type · 글 속의 수 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].error.type: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].n_eval: 값 받음 · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 보류 6 row_type (경고와 평가 수) — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].n_nonfinite: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_result · 아래로 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · 오류|phase_a.<unit>[].t_start_rel: 값 start_match 거부 4 unit_verdict · 형 start_match 거부 4 unit_verdict · 빠짐 start_match 거부 4 unit_verdict · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x[]: 값 받음 · 형 start_match 거부 7 partial_type · 아래로 받음 / start_match 거부 7 partial_type · 바로 위 받음 · 바로 아래 받음 / start_match 거부 7 partial_type — 부분 기록의 수와 점
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.nit: 값 받음 · 형 start_match 거부 7 partial_type · 빠짐 start_match 거부 7 partial_type · 아래로 받음 — 부분 기록의 수와 점
+   SUPERVISOR_A|부른 wave|[].worker_deadline.<번호>: 값 start_match 보류 읽지 못함 · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 13 loop_relation (빠진 통지) / 받음 — 감시가 그때 본 값
+   SUPERVISOR_A|부른 wave|[].worker_deadline.<번호>.t: 값 start_match 거부 13 loop_relation · 형 start_match 보류 읽지 못함 · 빠짐 start_match 보류 읽지 못함 · 아래로 start_match 거부 13 loop_relation · 바로 위 받음 · 바로 아래 받음 — 감시가 그때 본 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].label_error: 값 start_match 거부 6 row_type · 형 start_match 보류 읽지 못함 · 빠짐 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].label_error.message: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type · 글 속의 수 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].label_error.traceback: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].label_error.traceback[]: 값 받음 · 형 start_match 거부 6 row_type · 글 속의 수 받음 — 최적화기가 돌려준 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].label_error.type: 값 받음 · 형 start_match 거부 6 row_type · 빠짐 start_match 거부 6 row_type — 최적화기가 돌려준 값
+3. 받는 칸의 까닭 — (보지 않는 칸 + 일부만 보는 칸)
+   최적화기가 돌려준 값 (0 + 33): 실험 자료로 다시 계산해야 맞는지 알 수 있는데 판정기는 자료를 열지 않는다. 점은 상자 안인지, 잔차 · 등급 · 닿은 경계 · 증인과 맞는지를, 수는 형과 범위 (평가 9 ≤ `nfev` ≤ 9 + 2 × `nit`) 를 본다 (6). 같은 자료의 같은 점을 돌려준 두 행은 값과 성분도 같아야 한다 (7). 평가 수는 경고의 수와 견준다 (평가 하나에 나는 경고의 수는 2026-12-08 의 버릇이라 어긋나면 보류다 — 오류로 끝난 행은 마지막 평가 하나의 폭이 있다). 다음 단계가 읽는 목적함수 값과 ρ 의 분모는 서로 견준다 (6 · 5). ρ 행의 두 성분은 값에서 되짚는다 — 값을 정한 쪽은 정확히 견주고, 다른 쪽은 그보다 크지 않다는 것만 본다 (C4-B 가 마지막 분모로 다시 나눌 때 읽는 값이다). 외삽 라벨을 세다 난 오류는 꼴과, 두 라벨이 `미확인` 인 것만 본다. 오류 없이 `미확인` 인 행도 있어 그 칸이 빠진 것은 모른다 (reil_c5_pilot.py:264). [scripts/reil_c5_pilot.py:264]
+   부분 기록의 수와 점 (0 + 8): 작업자가 구조 오류와 함께 돌려준 것이다. 세 곳의 사본이 서로 같은지 (7 의 `pair`) 와 형 · 범위, 돌려받은 칸끼리 맞는지를 본다 — 평가 수는 감시가 본 하한이거나 그보다 하나 크고, 시작한 때는 시작 통지 뒤 · 받은 때 앞이다. 끝나지 않은 작업의 값이라 다음 단계는 읽지 않는다. 여기서는 세 곳을 함께 바꿨다.
+   감시가 그때 본 값 (1 + 25): 표본의 값 · 첫 표본의 공백 · 작업자의 번호와 시작 · 끝 시각 · 작업의 시작 통지와 구조 사건의 시각 · 돌려받지 못한 작업의 평가 수 · 멈춘 시각 · 끝을 알린 뒤의 종료 코드 · 준비에 걸린 시간이다. 멈춘 까닭과 요약에 쓰인 것은 9 가 견주고, 산출의 크기는 돌려준 행의 수와 폭 안에서 견준다 (13). 나머지는 다른 시각과의 앞뒤 (12 · 13) 만 볼 수 있다. 중단 행의 지난 시간은 반올림의 여유 1 µs 안에서 견준다.
+   적기만 하는 옛 값 (3 + 0): 배열을 봉인한 때의 C6 세대와, 이 단계가 쓰지 않는 배열의 표시다. 실행기도 견주지 않고 적기만 한다.
+   launcher 가 그때 본 값 (31 + 10): 시각 · 프로세스 번호 · 메모리와 디스크의 양 · 그 기기의 자리와 이름이다. 판정에 쓰이는 것 (종료 코드 · 시간 초과 · 정리 · 한도 · 사후 대조) 은 12 와 14 가 견주고, 기다린 시간과 한도 · 쓴 메모리는 실행기의 기록과 폭 안에서만 견준다 (12). 한도에서 끊은 자식의 신호와 남은 프로세스는 적기만 한다 — 그런 실행은 인계가 없다. 자식이 끝난 뒤에 잰 산출은 실행기가 잰 것에 그 뒤에 쓴 두 글의 길이를 더한 것보다 작지 않고 1 KiB 안이다 (13). 원장은 실행기가 따로 다시 읽으므로, 그 사이에 뒤에 글이 붙었으면 파일의 sha256 이 다를 수 있다 (승인 절은 12 가 견준다).
+   끝에서 잰 시각과 용량 (0 + 2): 끝의 시각은 마지막 wave 가 돌아온 뒤이고, 인계가 있으면 거기서 60 s 안이다. 기록 한도를 넘었으면 `state` · 유효성 · 인계가 그것과 맞아야 한다 (12). stderr 의 크기는 돌려준 행의 수에서 나오는 크기와 폭 안에서 견주고, 산출의 크기를 넘지 않는다 (13).
+   설명 글 (17 + 0): 사람이 읽는 글이다. 어느 단계도 읽지 않는다.
