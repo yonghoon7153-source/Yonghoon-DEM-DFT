@@ -1,0 +1,1499 @@
+# Yang 2026 diffpy.morph 판독 · 2026-12-29
+# source=vector: PDF 벡터 표식의 가운데를 축 눈금에 맞춰 읽음 (Fig. 4b 는 1e-6 · Fig. 6 은 0.05e-5 눈금 안에서 맞음) · source=raw: 공개 자료 (Zenodo 10.5281/zenodo.20680507) 의 .gr 로 카드가 짠 셈 (저자의 프로그램 아님 · 늘임 = 직선 보간 · 번짐 = 가우스 합성곱 · 최소제곱)
+# Fig. 4 · 5 · 6 · S2 · S3 의 x = 온도 K · Fig. 8 의 x = 레이저 출력 W · Fig. S5 의 x = 1 + eta_gr, y = 1/(1 + eta_iq)
+# source=raw 의 S2a · S3a 와 6a · 6b 는 r 0–35 Å 로 셈한 값 (6a · 6b 는 번짐까지 켠 eta 의 차분) · 그림의 S2 · S3 · 6a 는 번짐 없이 r 0–100 Å 로 셈한 값과 맞음
+figure,series,x,y,unit,source,note
+4a,IrTe2 Rw,13.59,0.0081,-,vector,
+4a,IrTe2 Rw,19.03,0.0092,-,vector,
+4a,IrTe2 Rw,24.34,0.0100,-,vector,
+4a,IrTe2 Rw,29.39,0.0137,-,vector,
+4a,IrTe2 Rw,34.54,0.0167,-,vector,
+4a,IrTe2 Rw,39.48,0.0210,-,vector,
+4a,IrTe2 Rw,44.94,0.0259,-,vector,
+4a,IrTe2 Rw,49.43,0.0267,-,vector,
+4a,IrTe2 Rw,55.00,0.0304,-,vector,
+4a,IrTe2 Rw,59.54,0.0306,-,vector,
+4a,IrTe2 Rw,64.54,0.0408,-,vector,
+4a,IrTe2 Rw,69.54,0.0351,-,vector,
+4a,IrTe2 Rw,74.57,0.0368,-,vector,
+4a,IrTe2 Rw,79.62,0.0395,-,vector,
+4a,IrTe2 Rw,84.69,0.0427,-,vector,
+4a,IrTe2 Rw,89.69,0.0447,-,vector,
+4a,IrTe2 Rw,94.78,0.0466,-,vector,
+4a,IrTe2 Rw,99.63,0.0497,-,vector,
+4a,IrTe2 Rw,99.77,0.0506,-,vector,
+4a,IrTe2 Rw,107.20,0.0520,-,vector,
+4a,IrTe2 Rw,112.34,0.0565,-,vector,
+4a,IrTe2 Rw,115.03,0.0579,-,vector,
+4a,IrTe2 Rw,122.47,0.0603,-,vector,
+4a,IrTe2 Rw,127.55,0.0617,-,vector,
+4a,IrTe2 Rw,132.62,0.0651,-,vector,
+4a,IrTe2 Rw,137.72,0.0673,-,vector,
+4a,IrTe2 Rw,142.60,0.0687,-,vector,
+4a,IrTe2 Rw,147.79,0.0711,-,vector,
+4a,IrTe2 Rw,149.91,0.0751,-,vector,
+4a,IrTe2 Rw,157.84,0.0781,-,vector,
+4a,IrTe2 Rw,162.73,0.0821,-,vector,
+4a,IrTe2 Rw,167.71,0.0848,-,vector,
+4a,IrTe2 Rw,172.74,0.0875,-,vector,
+4a,IrTe2 Rw,177.87,0.0910,-,vector,
+4a,IrTe2 Rw,182.90,0.0934,-,vector,
+4a,IrTe2 Rw,184.79,0.0925,-,vector,
+4a,IrTe2 Rw,193.02,0.0946,-,vector,
+4a,IrTe2 Rw,197.84,0.0993,-,vector,
+4a,IrTe2 Rw,202.93,0.1078,-,vector,
+4a,IrTe2 Rw,207.81,0.1109,-,vector,
+4a,IrTe2 Rw,212.91,0.1144,-,vector,
+4a,IrTe2 Rw,217.90,0.1177,-,vector,
+4a,IrTe2 Rw,223.04,0.1194,-,vector,
+4a,IrTe2 Rw,227.81,0.1222,-,vector,
+4a,IrTe2 Rw,229.59,0.1243,-,vector,
+4a,IrTe2 Rw,237.70,0.1333,-,vector,
+4a,IrTe2 Rw,242.72,0.1398,-,vector,
+4a,IrTe2 Rw,247.62,0.1498,-,vector,
+4a,IrTe2 Rw,252.72,0.1659,-,vector,
+4a,IrTe2 Rw,257.78,0.1796,-,vector,
+4a,IrTe2 Rw,262.71,0.1926,-,vector,
+4a,IrTe2 Rw,264.24,0.2187,-,vector,
+4a,IrTe2 Rw,272.49,0.2471,-,vector,
+4a,IrTe2 Rw,277.20,0.3268,-,vector,
+4a,IrTe2 Rw,282.56,0.3782,-,vector,
+4a,IrTe2 Rw,287.40,0.3909,-,vector,
+4a,IrTe2 Rw,292.15,0.3982,-,vector,
+4a,IrTe2 Rw,297.46,0.4041,-,vector,
+4a,IrTe2 PCC,13.59,1.0000,-,vector,
+4a,IrTe2 PCC,19.03,1.0000,-,vector,
+4a,IrTe2 PCC,24.34,1.0000,-,vector,
+4a,IrTe2 PCC,29.39,0.9999,-,vector,
+4a,IrTe2 PCC,34.54,0.9999,-,vector,
+4a,IrTe2 PCC,39.48,0.9998,-,vector,
+4a,IrTe2 PCC,44.94,0.9997,-,vector,
+4a,IrTe2 PCC,49.43,0.9997,-,vector,
+4a,IrTe2 PCC,55.00,0.9995,-,vector,
+4a,IrTe2 PCC,59.54,0.9995,-,vector,
+4a,IrTe2 PCC,64.54,0.9992,-,vector,
+4a,IrTe2 PCC,69.54,0.9994,-,vector,
+4a,IrTe2 PCC,74.57,0.9993,-,vector,
+4a,IrTe2 PCC,79.62,0.9992,-,vector,
+4a,IrTe2 PCC,84.69,0.9991,-,vector,
+4a,IrTe2 PCC,89.69,0.9990,-,vector,
+4a,IrTe2 PCC,94.78,0.9989,-,vector,
+4a,IrTe2 PCC,99.63,0.9988,-,vector,
+4a,IrTe2 PCC,99.77,0.9987,-,vector,
+4a,IrTe2 PCC,107.20,0.9987,-,vector,
+4a,IrTe2 PCC,112.34,0.9984,-,vector,
+4a,IrTe2 PCC,115.03,0.9983,-,vector,
+4a,IrTe2 PCC,122.47,0.9982,-,vector,
+4a,IrTe2 PCC,127.55,0.9981,-,vector,
+4a,IrTe2 PCC,132.62,0.9979,-,vector,
+4a,IrTe2 PCC,137.72,0.9977,-,vector,
+4a,IrTe2 PCC,142.60,0.9976,-,vector,
+4a,IrTe2 PCC,147.79,0.9975,-,vector,
+4a,IrTe2 PCC,149.91,0.9972,-,vector,
+4a,IrTe2 PCC,157.84,0.9970,-,vector,
+4a,IrTe2 PCC,162.73,0.9966,-,vector,
+4a,IrTe2 PCC,167.71,0.9964,-,vector,
+4a,IrTe2 PCC,172.74,0.9962,-,vector,
+4a,IrTe2 PCC,177.87,0.9959,-,vector,
+4a,IrTe2 PCC,182.90,0.9956,-,vector,
+4a,IrTe2 PCC,184.79,0.9957,-,vector,
+4a,IrTe2 PCC,193.02,0.9955,-,vector,
+4a,IrTe2 PCC,197.84,0.9951,-,vector,
+4a,IrTe2 PCC,202.93,0.9942,-,vector,
+4a,IrTe2 PCC,207.81,0.9938,-,vector,
+4a,IrTe2 PCC,212.91,0.9934,-,vector,
+4a,IrTe2 PCC,217.90,0.9931,-,vector,
+4a,IrTe2 PCC,223.04,0.9928,-,vector,
+4a,IrTe2 PCC,227.81,0.9925,-,vector,
+4a,IrTe2 PCC,229.59,0.9922,-,vector,
+4a,IrTe2 PCC,237.70,0.9911,-,vector,
+4a,IrTe2 PCC,242.72,0.9902,-,vector,
+4a,IrTe2 PCC,247.62,0.9887,-,vector,
+4a,IrTe2 PCC,252.72,0.9861,-,vector,
+4a,IrTe2 PCC,257.78,0.9837,-,vector,
+4a,IrTe2 PCC,262.71,0.9813,-,vector,
+4a,IrTe2 PCC,264.24,0.9758,-,vector,
+4a,IrTe2 PCC,272.49,0.9690,-,vector,
+4a,IrTe2 PCC,277.20,0.9450,-,vector,
+4a,IrTe2 PCC,282.56,0.9257,-,vector,
+4a,IrTe2 PCC,287.40,0.9204,-,vector,
+4a,IrTe2 PCC,292.15,0.9172,-,vector,
+4a,IrTe2 PCC,297.46,0.9146,-,vector,
+4b,IrTe2 eta,13.59,0.0300,1e-3,vector,
+4b,IrTe2 eta,19.03,0.0560,1e-3,vector,
+4b,IrTe2 eta,24.34,0.0910,1e-3,vector,
+4b,IrTe2 eta,29.39,0.1040,1e-3,vector,
+4b,IrTe2 eta,34.54,0.1200,1e-3,vector,
+4b,IrTe2 eta,39.48,0.1340,1e-3,vector,
+4b,IrTe2 eta,44.94,0.1710,1e-3,vector,
+4b,IrTe2 eta,49.43,0.1890,1e-3,vector,
+4b,IrTe2 eta,55.00,0.2140,1e-3,vector,
+4b,IrTe2 eta,59.54,0.2350,1e-3,vector,
+4b,IrTe2 eta,64.54,0.2640,1e-3,vector,
+4b,IrTe2 eta,69.54,0.2879,1e-3,vector,
+4b,IrTe2 eta,74.57,0.3259,1e-3,vector,
+4b,IrTe2 eta,79.62,0.3569,1e-3,vector,
+4b,IrTe2 eta,84.69,0.3989,1e-3,vector,
+4b,IrTe2 eta,89.69,0.4449,1e-3,vector,
+4b,IrTe2 eta,94.78,0.4869,1e-3,vector,
+4b,IrTe2 eta,99.63,0.5069,1e-3,vector,
+4b,IrTe2 eta,99.77,0.5379,1e-3,vector,
+4b,IrTe2 eta,107.20,0.5619,1e-3,vector,
+4b,IrTe2 eta,112.34,0.5789,1e-3,vector,
+4b,IrTe2 eta,115.03,0.6708,1e-3,vector,
+4b,IrTe2 eta,122.47,0.6788,1e-3,vector,
+4b,IrTe2 eta,127.55,0.7498,1e-3,vector,
+4b,IrTe2 eta,132.62,0.7628,1e-3,vector,
+4b,IrTe2 eta,137.72,0.8058,1e-3,vector,
+4b,IrTe2 eta,142.60,0.8428,1e-3,vector,
+4b,IrTe2 eta,147.79,0.8957,1e-3,vector,
+4b,IrTe2 eta,149.91,0.9547,1e-3,vector,
+4b,IrTe2 eta,157.84,0.9777,1e-3,vector,
+4b,IrTe2 eta,162.73,1.0127,1e-3,vector,
+4b,IrTe2 eta,167.71,1.0507,1e-3,vector,
+4b,IrTe2 eta,172.74,1.1017,1e-3,vector,
+4b,IrTe2 eta,177.87,1.1557,1e-3,vector,
+4b,IrTe2 eta,182.90,1.2126,1e-3,vector,
+4b,IrTe2 eta,184.79,1.2666,1e-3,vector,
+4b,IrTe2 eta,193.02,1.2766,1e-3,vector,
+4b,IrTe2 eta,197.84,1.3036,1e-3,vector,
+4b,IrTe2 eta,202.93,1.3536,1e-3,vector,
+4b,IrTe2 eta,207.81,1.3976,1e-3,vector,
+4b,IrTe2 eta,212.91,1.4536,1e-3,vector,
+4b,IrTe2 eta,217.90,1.5025,1e-3,vector,
+4b,IrTe2 eta,223.04,1.3696,1e-3,vector,
+4b,IrTe2 eta,227.81,1.4206,1e-3,vector,
+4b,IrTe2 eta,229.59,1.5266,1e-3,vector,
+4b,IrTe2 eta,237.70,1.6155,1e-3,vector,
+4b,IrTe2 eta,242.72,1.6385,1e-3,vector,
+4b,IrTe2 eta,247.62,1.6815,1e-3,vector,
+4b,IrTe2 eta,252.72,1.7475,1e-3,vector,
+4b,IrTe2 eta,257.78,1.7965,1e-3,vector,
+4b,IrTe2 eta,262.71,1.7815,1e-3,vector,
+4b,IrTe2 eta,264.24,1.7345,1e-3,vector,
+4b,IrTe2 eta,272.49,1.6865,1e-3,vector,
+4b,IrTe2 eta,277.20,1.4775,1e-3,vector,
+4b,IrTe2 eta,282.56,1.3756,1e-3,vector,
+4b,IrTe2 eta,287.40,1.4126,1e-3,vector,
+4b,IrTe2 eta,292.15,1.4806,1e-3,vector,
+4b,IrTe2 eta,297.46,1.5885,1e-3,vector,
+4a,IrTe2 Rw,13.58,0.0081,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,19.02,0.0092,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,24.33,0.0100,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,29.39,0.0137,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,34.53,0.0168,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,39.48,0.0210,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,44.94,0.0260,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,49.43,0.0268,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,55.00,0.0305,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,59.54,0.0307,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,64.54,0.0329,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,69.54,0.0351,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,74.57,0.0368,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,79.62,0.0395,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,84.69,0.0427,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,89.69,0.0447,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,94.78,0.0467,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,99.63,0.0497,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,99.77,0.0506,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,107.20,0.0521,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,112.35,0.0565,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,115.03,0.0579,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,122.48,0.0604,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,127.56,0.0618,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,132.62,0.0652,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,137.73,0.0673,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,142.61,0.0687,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,147.80,0.0711,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,149.92,0.0752,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,157.85,0.0781,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,162.74,0.0822,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,167.72,0.0848,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,172.75,0.0875,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,177.88,0.0911,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,182.91,0.0934,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,184.80,0.0925,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,193.03,0.0947,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,197.85,0.0993,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,202.94,0.1079,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,207.82,0.1110,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,212.92,0.1144,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,217.91,0.1177,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,223.06,0.1195,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,227.83,0.1223,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,229.60,0.1243,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,237.72,0.1334,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,242.74,0.1398,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,247.64,0.1499,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,252.74,0.1660,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,257.80,0.1796,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,262.73,0.1926,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,264.26,0.2187,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,272.51,0.2472,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,277.22,0.3269,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,282.58,0.3783,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,287.42,0.3910,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,292.17,0.3983,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 Rw,297.48,0.4043,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,13.58,1.0000,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,19.02,1.0000,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,24.33,0.9999,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,29.39,0.9999,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,34.53,0.9999,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,39.48,0.9998,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,44.94,0.9997,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,49.43,0.9996,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,55.00,0.9995,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,59.54,0.9995,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,64.54,0.9995,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,69.54,0.9994,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,74.57,0.9993,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,79.62,0.9992,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,84.69,0.9991,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,89.69,0.9990,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,94.78,0.9989,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,99.63,0.9988,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,99.77,0.9987,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,107.20,0.9986,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,112.35,0.9984,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,115.03,0.9983,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,122.48,0.9982,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,127.56,0.9981,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,132.62,0.9979,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,137.73,0.9977,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,142.61,0.9976,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,147.80,0.9975,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,149.92,0.9972,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,157.85,0.9969,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,162.74,0.9966,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,167.72,0.9964,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,172.75,0.9962,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,177.88,0.9958,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,182.91,0.9956,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,184.80,0.9957,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,193.03,0.9955,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,197.85,0.9951,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,202.94,0.9942,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,207.82,0.9938,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,212.92,0.9934,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,217.91,0.9930,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,223.06,0.9928,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,227.83,0.9925,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,229.60,0.9922,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,237.72,0.9911,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,242.74,0.9902,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,247.64,0.9887,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,252.74,0.9861,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,257.80,0.9837,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,262.73,0.9813,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,264.26,0.9758,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,272.51,0.9690,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,277.22,0.9450,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,282.58,0.9257,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,287.42,0.9204,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,292.17,0.9172,-,raw,stretch+scale+smear-pdf · r 0-35
+4a,IrTe2 PCC,297.48,0.9146,-,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,13.58,0.0303,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,19.02,0.0561,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,24.33,0.0914,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,29.39,0.1037,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,34.53,0.1198,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,39.48,0.1341,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,44.94,0.1711,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,49.43,0.1885,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,55.00,0.2141,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,59.54,0.2348,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,64.54,0.2625,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,69.54,0.2882,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,74.57,0.3256,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,79.62,0.3574,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,84.69,0.3990,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,89.69,0.4448,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,94.78,0.4867,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,99.63,0.5065,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,99.77,0.5377,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,107.20,0.5621,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,112.35,0.5793,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,115.03,0.6707,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,122.48,0.6788,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,127.56,0.7500,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,132.62,0.7629,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,137.73,0.8059,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,142.61,0.8432,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,147.80,0.8958,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,149.92,0.9548,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,157.85,0.9785,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,162.74,1.0129,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,167.72,1.0514,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,172.75,1.1022,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,177.88,1.1556,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,182.91,1.2126,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,184.80,1.2670,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,193.03,1.2777,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,197.85,1.3035,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,202.94,1.3550,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,207.82,1.3981,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,212.92,1.4539,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,217.91,1.5028,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,223.06,1.3693,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,227.83,1.4203,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,229.60,1.5271,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,237.72,1.6162,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,242.74,1.6391,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,247.64,1.6821,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,252.74,1.7481,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,257.80,1.7965,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,262.73,1.7826,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,264.26,1.7344,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,272.51,1.6874,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,277.22,1.4793,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,282.58,1.3774,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,287.42,1.4169,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,292.17,1.4863,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+4b,IrTe2 eta,297.48,1.5928,1e-3,raw,stretch+scale+smear-pdf · r 0-35
+5a,SrFe2As2 Rw,156.01,0.0187,-,vector,
+5a,SrFe2As2 Rw,162.01,0.0291,-,vector,
+5a,SrFe2As2 Rw,168.01,0.0408,-,vector,
+5a,SrFe2As2 Rw,174.01,0.0543,-,vector,
+5a,SrFe2As2 Rw,180.01,0.0636,-,vector,
+5a,SrFe2As2 Rw,186.01,0.0736,-,vector,
+5a,SrFe2As2 Rw,192.00,0.0944,-,vector,
+5a,SrFe2As2 Rw,198.00,0.1325,-,vector,
+5a,SrFe2As2 Rw,204.00,0.1419,-,vector,
+5a,SrFe2As2 Rw,210.00,0.1468,-,vector,
+5a,SrFe2As2 Rw,216.00,0.1511,-,vector,
+5a,SrFe2As2 Rw,221.99,0.1562,-,vector,
+5a,SrFe2As2 Rw,227.99,0.1603,-,vector,
+5a,SrFe2As2 Rw,233.99,0.1634,-,vector,
+5a,SrFe2As2 Rw,239.99,0.1685,-,vector,
+5a,SrFe2As2 Rw,245.99,0.1751,-,vector,
+5a,SrFe2As2 PCC,156.01,0.9998,-,vector,
+5a,SrFe2As2 PCC,162.01,0.9996,-,vector,
+5a,SrFe2As2 PCC,168.01,0.9992,-,vector,
+5a,SrFe2As2 PCC,174.01,0.9985,-,vector,
+5a,SrFe2As2 PCC,180.01,0.9980,-,vector,
+5a,SrFe2As2 PCC,186.01,0.9973,-,vector,
+5a,SrFe2As2 PCC,192.00,0.9955,-,vector,
+5a,SrFe2As2 PCC,198.00,0.9912,-,vector,
+5a,SrFe2As2 PCC,204.00,0.9899,-,vector,
+5a,SrFe2As2 PCC,210.00,0.9892,-,vector,
+5a,SrFe2As2 PCC,216.00,0.9885,-,vector,
+5a,SrFe2As2 PCC,221.99,0.9877,-,vector,
+5a,SrFe2As2 PCC,227.99,0.9871,-,vector,
+5a,SrFe2As2 PCC,233.99,0.9866,-,vector,
+5a,SrFe2As2 PCC,239.99,0.9857,-,vector,
+5a,SrFe2As2 PCC,245.99,0.9846,-,vector,
+5b,SrFe2As2 eta,156.01,0.0943,1e-3,vector,
+5b,SrFe2As2 eta,162.01,0.1643,1e-3,vector,
+5b,SrFe2As2 eta,168.01,0.2492,1e-3,vector,
+5b,SrFe2As2 eta,174.01,0.3372,1e-3,vector,
+5b,SrFe2As2 eta,180.01,0.4012,1e-3,vector,
+5b,SrFe2As2 eta,186.01,0.4621,1e-3,vector,
+5b,SrFe2As2 eta,192.00,0.5081,1e-3,vector,
+5b,SrFe2As2 eta,198.00,0.5101,1e-3,vector,
+5b,SrFe2As2 eta,204.00,0.5791,1e-3,vector,
+5b,SrFe2As2 eta,210.00,0.6820,1e-3,vector,
+5b,SrFe2As2 eta,216.00,0.7630,1e-3,vector,
+5b,SrFe2As2 eta,221.99,0.8509,1e-3,vector,
+5b,SrFe2As2 eta,227.99,0.9678,1e-3,vector,
+5b,SrFe2As2 eta,233.99,1.0728,1e-3,vector,
+5b,SrFe2As2 eta,239.99,1.1837,1e-3,vector,
+5b,SrFe2As2 eta,245.99,1.3167,1e-3,vector,
+5c,SrFe2As2 tetragonal Rw,150.02,0.1596,-,vector,
+5c,SrFe2As2 tetragonal Rw,156.01,0.1558,-,vector,
+5c,SrFe2As2 tetragonal Rw,162.01,0.1521,-,vector,
+5c,SrFe2As2 tetragonal Rw,168.01,0.1497,-,vector,
+5c,SrFe2As2 tetragonal Rw,174.01,0.1450,-,vector,
+5c,SrFe2As2 tetragonal Rw,180.01,0.1396,-,vector,
+5c,SrFe2As2 tetragonal Rw,186.01,0.1338,-,vector,
+5c,SrFe2As2 tetragonal Rw,192.00,0.1243,-,vector,
+5c,SrFe2As2 tetragonal Rw,198.00,0.1205,-,vector,
+5c,SrFe2As2 tetragonal Rw,204.00,0.1202,-,vector,
+5c,SrFe2As2 tetragonal Rw,210.00,0.1194,-,vector,
+5c,SrFe2As2 tetragonal Rw,216.00,0.1165,-,vector,
+5c,SrFe2As2 tetragonal Rw,221.99,0.1176,-,vector,
+5c,SrFe2As2 tetragonal Rw,227.99,0.1162,-,vector,
+5c,SrFe2As2 tetragonal Rw,233.99,0.1158,-,vector,
+5c,SrFe2As2 tetragonal Rw,239.99,0.1152,-,vector,
+5c,SrFe2As2 tetragonal Rw,245.99,0.1197,-,vector,
+5c,SrFe2As2 orthorhombic Rw,150.02,0.1119,-,vector,
+5c,SrFe2As2 orthorhombic Rw,156.01,0.1114,-,vector,
+5c,SrFe2As2 orthorhombic Rw,162.01,0.1098,-,vector,
+5c,SrFe2As2 orthorhombic Rw,168.01,0.1116,-,vector,
+5c,SrFe2As2 orthorhombic Rw,174.01,0.1121,-,vector,
+5c,SrFe2As2 orthorhombic Rw,180.01,0.1109,-,vector,
+5c,SrFe2As2 orthorhombic Rw,186.01,0.1104,-,vector,
+5c,SrFe2As2 orthorhombic Rw,192.00,0.1129,-,vector,
+5c,SrFe2As2 orthorhombic Rw,198.00,0.1184,-,vector,
+5c,SrFe2As2 orthorhombic Rw,204.00,0.1186,-,vector,
+5c,SrFe2As2 orthorhombic Rw,210.00,0.1177,-,vector,
+5c,SrFe2As2 orthorhombic Rw,216.00,0.1148,-,vector,
+5c,SrFe2As2 orthorhombic Rw,221.99,0.1157,-,vector,
+5c,SrFe2As2 orthorhombic Rw,227.99,0.1143,-,vector,
+5c,SrFe2As2 orthorhombic Rw,233.99,0.1140,-,vector,
+5c,SrFe2As2 orthorhombic Rw,239.99,0.1132,-,vector,
+5c,SrFe2As2 orthorhombic Rw,245.99,0.1175,-,vector,
+6a,Ir0.95Pt0.05Te2 plotted,14.96,0.4012,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,19.97,0.3512,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,24.97,0.8012,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,29.99,1.5012,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,35.00,2.2511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,39.99,2.2011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,44.98,2.0511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,49.98,2.1011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,54.98,2.5011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,59.98,3.1511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,64.99,2.7511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,69.99,3.2011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,74.99,3.5011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,80.00,2.6511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,84.99,3.0511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,89.99,4.1010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,94.99,3.8511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,99.98,1.4012,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,99.99,1.8012,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,105.00,4.4510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,109.98,4.0011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,114.99,3.6011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,119.98,4.4010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,124.99,4.8510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,129.98,4.6011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,135.00,4.6511,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,139.99,5.3011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,144.97,5.6510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,149.98,5.3510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,154.99,5.0510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,159.97,5.2010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,164.98,5.2510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,169.97,5.4510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,174.99,6.2510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,179.97,6.3510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,184.97,5.2510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,189.98,4.9011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,194.97,5.7510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,199.98,5.2510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,204.97,4.7010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,209.97,5.8510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,214.98,5.9510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,219.96,5.1510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,224.99,6.1010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,229.97,6.4010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,234.99,5.4510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,239.99,5.6510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,244.97,5.7010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,249.97,5.7010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,254.99,5.4010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,260.00,4.9011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,264.99,4.7010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,269.98,4.2011,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,274.99,4.7510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,279.99,6.4510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,284.98,6.7510,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,289.97,5.6010,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 plotted,294.99,5.1010,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,13.55,2.6009,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,19.00,3.0507,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,24.30,2.4010,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,29.36,1.4513,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,34.50,1.5013,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,39.45,2.5509,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,44.91,2.7508,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,49.40,2.1510,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,54.97,2.3010,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,59.51,2.5009,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,64.51,2.6509,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,69.51,3.1007,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,74.54,3.4506,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,79.59,3.6505,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,84.66,4.4002,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,89.66,4.4002,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,94.75,3.1007,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,99.60,2.5509,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,99.74,2.7508,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,107.17,2.0511,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,112.32,5.4499,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,115.00,5.0000,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,122.45,3.9504,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,127.53,4.2003,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,132.59,2.8008,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,137.70,4.0004,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,142.58,4.5002,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,147.77,5.5998,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,149.89,4.1004,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,157.82,2.9008,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,162.71,3.6505,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,167.69,4.4502,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,172.72,5.2499,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,177.85,5.5498,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,182.88,5.5498,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,184.77,3.2007,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,193.00,1.8512,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,197.82,3.8504,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,202.91,4.7002,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,207.79,5.0000,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,212.89,5.2499,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,237.69,5.5998,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,242.71,3.3007,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,247.61,5.4499,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,252.71,5.7498,1e-5 (축은 1/K),vector,
+6b,IrTe2 plotted,257.77,4.9001,1e-5 (축은 1/K),vector,
+6a,Ir0.95Pt0.05Te2 per step,14.99,0.2978,1e-5 per step,raw,eta[1]-eta[0] · 끝 점은 이웃 하나와의 차
+6a,Ir0.95Pt0.05Te2 per step,20.00,0.3936,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,25.00,0.7671,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,30.02,1.2743,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,35.03,2.2478,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,40.02,2.2591,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,45.01,2.0006,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,50.01,2.0849,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,55.01,2.5403,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,60.01,3.2954,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,65.02,2.9019,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,70.02,3.3571,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,75.02,3.6511,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,80.03,2.7479,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,85.02,3.1159,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,90.02,4.3038,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,95.02,4.1188,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,100.01,1.4571,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,100.02,1.9379,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,105.03,4.7579,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,110.01,4.2979,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,115.02,3.9423,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,120.01,4.6126,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,125.02,5.0032,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,130.01,4.7447,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,135.03,4.5469,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,140.02,5.0827,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,145.00,5.2198,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,150.01,5.1478,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,155.02,5.1098,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,160.00,5.4541,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,165.01,5.7509,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,170.00,5.9530,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,175.02,6.4841,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,180.00,6.1280,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,185.00,5.3598,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,190.01,5.3039,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,195.00,5.9823,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,200.01,5.5095,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,205.00,4.7218,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,210.00,5.5889,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,215.01,5.9387,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,219.99,5.7454,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,225.02,6.1626,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,230.00,6.2368,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,235.02,5.5728,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,240.02,5.5777,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,245.00,6.0442,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,250.00,6.2171,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,255.02,6.0445,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,260.03,5.4823,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,265.02,5.0417,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,270.01,4.1847,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,275.02,4.9169,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,280.02,6.3308,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,285.01,6.5912,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,290.00,6.0963,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6a,Ir0.95Pt0.05Te2 per step,295.02,5.5198,1e-5 per step,raw,eta[n]-eta[n-1] · 끝 점은 이웃 하나와의 차
+6a,Ir0.95Pt0.05Te2 per K,14.99,0.0594,1e-5 1/K,raw,(eta[1]-eta[0])/(T[1]-T[0]) · 끝 점은 이웃 하나와의 차
+6a,Ir0.95Pt0.05Te2 per K,20.00,0.0786,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,25.00,0.1531,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,30.02,0.2541,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,35.03,0.4496,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,40.02,0.4527,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,45.01,0.4005,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,50.01,0.4170,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,55.01,0.5081,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,60.01,0.6584,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,65.02,0.5798,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,70.02,0.6714,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,75.02,0.7295,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,80.03,0.5496,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,85.02,0.6238,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,90.02,0.8608,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,95.02,0.8246,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,100.01,0.5828,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,100.02,0.7721,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,105.03,0.9525,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,110.01,0.8604,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,115.02,0.7885,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,120.01,0.9225,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,125.02,1.0006,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,130.01,0.9480,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,135.03,0.9085,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,140.02,1.0196,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,145.00,1.0450,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,150.01,1.0275,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,155.02,1.0230,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,160.00,1.0919,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,165.01,1.1502,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,170.00,1.1894,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,175.02,1.2968,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,180.00,1.2281,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,185.00,1.0709,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,190.01,1.0608,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,195.00,1.1965,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,200.01,1.1019,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,205.00,0.9453,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,210.00,1.1167,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,215.01,1.1889,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,219.99,1.1479,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,225.02,1.2313,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,230.00,1.2474,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,235.02,1.1123,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,240.02,1.1178,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,245.00,1.2113,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,250.00,1.2409,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,255.02,1.2053,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,260.03,1.0965,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,265.02,1.0104,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,270.01,0.8369,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,275.02,0.9824,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,280.02,1.2674,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,285.01,1.3209,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,290.00,1.2181,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6a,Ir0.95Pt0.05Te2 per K,295.02,1.0996,1e-5 1/K,raw,(eta[n]-eta[n-1])/(T[n]-T[n-1]) · 끝 점은 이웃 하나와의 차
+6b,IrTe2 per step,13.58,2.5735,1e-5 per step,raw,eta[1]-eta[0] · 끝 점은 이웃 하나와의 차
+6b,IrTe2 per step,19.02,3.0509,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,24.33,2.3799,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,29.39,1.4234,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,34.53,1.5204,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,39.48,2.5632,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,44.94,2.7208,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,49.43,2.1499,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,55.00,2.3135,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,59.54,2.4207,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,64.54,2.6695,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,69.54,3.1557,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,74.57,3.4606,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,79.62,3.6712,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,84.69,4.3707,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,89.69,4.3818,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,94.78,3.0873,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,99.63,2.5518,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,99.77,2.7758,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,107.20,2.0767,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,112.35,5.4307,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,115.03,4.9793,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,122.48,3.9684,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,127.56,4.2019,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,132.62,2.7925,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,137.73,4.0145,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,142.61,4.4939,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,147.80,5.5824,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,149.92,4.1384,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,157.85,2.9048,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,162.74,3.6444,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,167.72,4.4640,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,172.75,5.2089,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,177.88,5.5199,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,182.91,5.5693,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,184.80,3.2542,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,193.03,1.8258,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,197.85,3.8644,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,202.94,4.7314,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,207.82,4.9479,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,212.92,5.2332,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,217.91,-4.2313,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,223.06,-4.1224,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,227.83,7.8903,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,229.60,9.7948,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,237.72,5.6025,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,242.74,3.2923,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,247.64,5.4480,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,252.74,5.7193,1e-5 per step,raw,(eta[i+1]-eta[i-1])/2
+6b,IrTe2 per step,257.80,4.8359,1e-5 per step,raw,eta[n]-eta[n-1] · 끝 점은 이웃 하나와의 차
+6b,IrTe2 per K,13.58,0.4731,1e-5 1/K,raw,(eta[1]-eta[0])/(T[1]-T[0]) · 끝 점은 이웃 하나와의 차
+6b,IrTe2 per K,19.02,0.5676,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,24.33,0.4590,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,29.39,0.2791,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,34.53,0.3014,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,39.48,0.4925,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,44.94,0.5469,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,49.43,0.4274,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,55.00,0.4577,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,59.54,0.5075,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,64.54,0.5339,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,69.54,0.6292,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,74.57,0.6866,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,79.62,0.7255,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,84.69,0.8681,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,89.69,0.8686,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,94.78,0.6212,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,99.63,1.0228,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,99.77,0.7334,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,107.20,0.3302,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,112.35,1.3872,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,115.03,0.9831,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,122.48,0.6334,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,127.56,0.8288,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,132.62,0.5492,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,137.73,0.8037,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,142.61,0.8925,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,147.80,1.5273,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,149.92,0.8236,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,157.85,0.4532,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,162.74,0.7385,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,167.72,0.8919,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,172.75,1.0254,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,177.88,1.0866,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,182.91,1.6096,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,184.80,0.6431,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,193.03,0.2798,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,197.85,0.7799,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,202.94,0.9491,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,207.82,0.9916,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,212.92,1.0373,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,217.91,-0.8346,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,223.06,-0.8311,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,227.83,2.4129,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,229.60,1.9807,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,237.72,0.8527,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,242.74,0.6638,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,247.64,1.0896,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,252.74,1.1258,1e-5 1/K,raw,(eta[i+1]-eta[i-1])/(T[i+1]-T[i-1])
+6b,IrTe2 per K,257.80,0.9557,1e-5 1/K,raw,(eta[n]-eta[n-1])/(T[n]-T[n-1]) · 끝 점은 이웃 하나와의 차
+8,YSZ PDF strain,30.00,12.739,1e-3,vector,
+8,YSZ PDF strain,34.00,14.958,1e-3,vector,
+8,YSZ PDF strain,38.00,15.916,1e-3,vector,
+8,YSZ PDF strain,42.00,17.086,1e-3,vector,
+8,YSZ PDF strain,46.00,18.051,1e-3,vector,
+8,YSZ PDF strain,50.00,18.751,1e-3,vector,
+8,YSZ PDF T,30.00,1426.3,K,vector,298 + strain/11.29e-6
+8,YSZ PDF T,34.00,1622.9,K,vector,298 + strain/11.29e-6
+8,YSZ PDF T,38.00,1707.7,K,vector,298 + strain/11.29e-6
+8,YSZ PDF T,42.00,1811.4,K,vector,298 + strain/11.29e-6
+8,YSZ PDF T,46.00,1896.9,K,vector,298 + strain/11.29e-6
+8,YSZ PDF T,50.00,1958.9,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) strain,30.00,12.758,1e-3,vector,
+8,YSZ I(Q) strain,34.00,14.951,1e-3,vector,
+8,YSZ I(Q) strain,38.00,15.821,1e-3,vector,
+8,YSZ I(Q) strain,42.00,17.039,1e-3,vector,
+8,YSZ I(Q) strain,46.00,17.978,1e-3,vector,
+8,YSZ I(Q) strain,50.00,18.698,1e-3,vector,
+8,YSZ I(Q) T,30.00,1428.0,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) T,34.00,1622.3,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) T,38.00,1699.4,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) T,42.00,1807.2,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) T,46.00,1890.4,K,vector,298 + strain/11.29e-6
+8,YSZ I(Q) T,50.00,1954.1,K,vector,298 + strain/11.29e-6
+8,YSZ PDF strain,30.00,12.739,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,34.00,15.062,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,38.00,16.116,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,42.00,17.314,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,46.00,18.219,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,50.00,19.013,1e-3,raw,stretch+scale · r 0-30
+8,YSZ PDF strain,30.00,12.717,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,34.00,14.894,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,38.00,15.841,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,42.00,17.013,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,46.00,17.940,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,50.00,18.671,1e-3,raw,stretch+scale+smear · r 0-30
+8,YSZ PDF strain,30.00,12.899,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+8,YSZ PDF strain,34.00,15.197,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+8,YSZ PDF strain,38.00,16.255,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+8,YSZ PDF strain,42.00,17.466,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+8,YSZ PDF strain,46.00,18.445,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+8,YSZ PDF strain,50.00,19.188,1e-3,raw,stretch+scale+smear-pdf · r 0-30
+S2a,Ir0.8Rh0.2Te2 Rw,14.36,0.0056,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,19.55,0.0068,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,24.38,0.0093,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,29.61,0.0126,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,34.76,0.0177,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,39.46,0.0210,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,44.42,0.0265,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,49.90,0.0337,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,54.95,0.0399,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,60.00,0.0464,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,65.05,0.0531,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,70.10,0.0599,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,74.65,0.0641,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,80.26,0.0739,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,85.37,0.0806,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,90.57,0.0875,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,95.67,0.0948,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,100.02,0.1015,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,100.53,0.1013,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,104.98,0.1076,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,110.00,0.1144,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,117.59,0.1186,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,122.71,0.1253,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,127.61,0.1322,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,132.65,0.1396,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,137.72,0.1459,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,142.70,0.1523,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,147.72,0.1585,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,150.03,0.1679,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,155.03,0.1741,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,160.17,0.1804,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,167.66,0.1852,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,170.02,0.1932,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,174.95,0.1992,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,179.94,0.2057,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,185.24,0.2123,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,192.87,0.2166,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,194.82,0.2237,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,199.79,0.2297,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,204.76,0.2357,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,209.62,0.2414,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,214.62,0.2475,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,220.27,0.2529,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,227.74,0.2576,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,229.67,0.2638,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,234.57,0.2690,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,239.52,0.2746,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,244.45,0.2799,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,249.35,0.2852,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,254.37,0.2905,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,259.19,0.2957,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,264.15,0.3004,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,269.06,0.3059,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,274.12,0.3108,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,279.05,0.3152,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,284.02,0.3200,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,289.00,0.3251,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,293.97,0.3297,-,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,298.92,0.3340,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,14.36,1.0000,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,19.55,1.0000,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,24.38,1.0000,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,29.61,0.9999,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,34.76,0.9998,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,39.46,0.9998,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,44.42,0.9996,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,49.90,0.9994,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,54.95,0.9992,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,60.00,0.9989,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,65.05,0.9986,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,70.10,0.9982,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,74.65,0.9979,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,80.26,0.9973,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,85.37,0.9967,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,90.57,0.9962,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,95.67,0.9955,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,100.02,0.9948,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,100.53,0.9949,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,104.98,0.9942,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,110.00,0.9934,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,117.59,0.9929,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,122.71,0.9921,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,127.61,0.9912,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,132.65,0.9902,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,137.72,0.9893,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,142.70,0.9883,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,147.72,0.9874,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,150.03,0.9858,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,155.03,0.9847,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,160.17,0.9836,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,167.66,0.9827,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,170.02,0.9812,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,174.95,0.9799,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,179.94,0.9786,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,185.24,0.9772,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,192.87,0.9763,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,194.82,0.9746,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,199.79,0.9733,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,204.76,0.9718,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,209.62,0.9704,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,214.62,0.9689,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,220.27,0.9675,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,227.74,0.9663,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,229.67,0.9646,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,234.57,0.9631,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,239.52,0.9615,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,244.45,0.9600,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,249.35,0.9585,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,254.37,0.9569,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,259.19,0.9553,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,264.15,0.9538,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,269.06,0.9520,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,274.12,0.9505,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,279.05,0.9490,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,284.02,0.9474,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,289.00,0.9457,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,293.97,0.9441,-,vector,
+S2a,Ir0.8Rh0.2Te2 PCC,298.92,0.9426,-,vector,
+S2b,Ir0.8Rh0.2Te2 eta,14.36,0.0132,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,19.55,0.0082,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,24.38,0.0262,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,29.61,0.0403,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,34.76,0.0492,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,39.46,0.0662,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,44.42,0.0882,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,49.90,0.1123,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,54.95,0.1343,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,60.00,0.1783,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,65.05,0.2063,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,70.10,0.2223,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,74.65,0.2663,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,80.26,0.2923,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,85.37,0.3033,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,90.57,0.3543,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,95.67,0.4033,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,100.02,0.4604,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,100.53,0.4413,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,104.98,0.4974,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,110.00,0.5273,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,117.59,0.5674,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,122.71,0.6214,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,127.61,0.6664,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,132.65,0.7685,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,137.72,0.8485,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,142.70,0.8305,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,147.72,0.9325,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,150.03,0.9595,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,155.03,0.9975,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,160.17,1.0425,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,167.66,1.1686,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,170.02,1.1706,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,174.95,1.1996,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,179.94,1.2496,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,185.24,1.3156,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,192.87,1.4166,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,194.82,1.4407,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,199.79,1.4886,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,204.76,1.5447,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,209.62,1.6077,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,214.62,1.6767,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,220.27,1.6887,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,227.74,1.8068,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,229.67,1.8538,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,234.57,1.9108,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,239.52,1.9638,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,244.45,1.9898,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,249.35,2.0799,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,254.37,2.1399,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,259.19,2.2199,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,264.15,2.2449,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,269.06,2.3409,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,274.12,2.4349,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,279.05,2.4649,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,284.02,2.5400,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,289.00,2.6590,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,293.97,2.7400,1e-3,vector,
+S2b,Ir0.8Rh0.2Te2 eta,298.92,2.8320,1e-3,vector,
+S2a,Ir0.8Rh0.2Te2 Rw,14.39,0.0048,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,19.58,0.0064,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,24.41,0.0087,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,29.64,0.0122,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,34.78,0.0176,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,39.48,0.0208,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,44.44,0.0264,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,49.92,0.0338,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,54.97,0.0399,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,60.02,0.0464,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,65.07,0.0531,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,70.12,0.0600,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,74.67,0.0641,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,80.28,0.0740,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,85.39,0.0808,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,90.59,0.0877,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,95.69,0.0950,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,100.04,0.1016,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,100.55,0.1015,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,105.00,0.1077,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,110.02,0.1146,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,117.61,0.1187,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,122.73,0.1253,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,127.63,0.1322,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,132.66,0.1395,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,137.73,0.1457,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,142.71,0.1523,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,147.73,0.1583,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,150.04,0.1679,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,155.04,0.1741,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,160.18,0.1804,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,167.67,0.1848,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,170.03,0.1931,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,174.96,0.1991,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,179.95,0.2055,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,185.25,0.2120,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,192.88,0.2161,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,194.82,0.2234,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,199.80,0.2292,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,204.76,0.2351,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,209.63,0.2407,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,214.62,0.2467,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,220.27,0.2522,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,227.74,0.2564,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,229.67,0.2626,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,234.57,0.2678,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,239.52,0.2733,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,244.45,0.2786,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,249.35,0.2837,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,254.37,0.2890,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,259.19,0.2941,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,264.15,0.2989,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,269.06,0.3042,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,274.12,0.3088,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,279.04,0.3132,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,284.02,0.3181,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,288.99,0.3228,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,293.97,0.3273,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,298.91,0.3314,-,raw,stretch+scale · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,14.39,0.0044,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,19.58,0.0048,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,24.41,0.0057,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,29.64,0.0074,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,34.78,0.0099,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,39.48,0.0115,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,44.44,0.0144,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,49.92,0.0184,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,54.97,0.0207,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,60.02,0.0241,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,65.07,0.0273,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,70.12,0.0305,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,74.67,0.0326,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,80.28,0.0370,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,85.39,0.0396,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,90.59,0.0432,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,95.69,0.0461,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,100.04,0.0493,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,100.55,0.0492,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,105.00,0.0514,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,110.02,0.0541,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,117.61,0.0564,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,122.73,0.0592,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,127.63,0.0619,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,132.66,0.0656,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,137.73,0.0684,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,142.71,0.0705,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,147.73,0.0732,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,150.04,0.0763,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,155.04,0.0790,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,160.18,0.0813,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,167.67,0.0845,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,170.03,0.0866,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,174.96,0.0891,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,179.95,0.0912,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,185.25,0.0940,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,192.88,0.0964,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,194.82,0.0991,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,199.80,0.1012,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,204.76,0.1037,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,209.63,0.1061,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,214.62,0.1084,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,220.27,0.1105,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,227.74,0.1132,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,229.67,0.1154,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,234.57,0.1179,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,239.52,0.1201,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,244.45,0.1219,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,249.35,0.1245,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,254.37,0.1267,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,259.19,0.1291,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,264.15,0.1311,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,269.06,0.1341,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,274.12,0.1360,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,279.04,0.1382,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,284.02,0.1401,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,288.99,0.1436,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,293.97,0.1458,-,raw,stretch+scale+smear-pdf · r 0-35
+S2a,Ir0.8Rh0.2Te2 Rw,298.91,0.1480,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,15.04,0.0047,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,20.05,0.0073,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,25.05,0.0097,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,30.07,0.0147,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,35.08,0.0197,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,40.07,0.0254,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,45.05,0.0320,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,50.05,0.0387,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,55.05,0.0457,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,60.05,0.0530,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,65.06,0.0605,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,70.06,0.0680,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,75.06,0.0758,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,80.07,0.0834,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,85.06,0.0910,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,90.05,0.0990,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,95.05,0.1066,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,100.04,0.1143,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,100.05,0.1143,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,105.06,0.1221,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,110.04,0.1299,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,115.05,0.1371,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,120.03,0.1448,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,125.04,0.1522,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,130.03,0.1598,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,135.05,0.1670,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,140.04,0.1745,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,145.02,0.1817,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,150.03,0.1890,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,155.04,0.1957,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,160.01,0.2023,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,165.02,0.2093,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,170.01,0.2160,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,175.03,0.2228,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,180.01,0.2295,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,185.01,0.2358,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,190.02,0.2424,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,195.00,0.2485,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,200.01,0.2546,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,205.00,0.2608,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,210.00,0.2665,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,215.01,0.2728,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,219.99,0.2781,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,225.02,0.2844,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,230.00,0.2902,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,235.01,0.2959,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,240.01,0.3014,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,244.99,0.3070,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,249.99,0.3125,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,255.01,0.3179,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,260.01,0.3233,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,265.01,0.3285,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,269.99,0.3338,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,275.00,0.3391,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,280.00,0.3444,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,284.99,0.3495,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,289.98,0.3543,-,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,295.00,0.3592,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,15.04,1.0000,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,20.05,1.0000,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,25.05,1.0000,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,30.07,0.9999,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,35.08,0.9998,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,40.07,0.9997,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,45.05,0.9995,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,50.05,0.9993,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,55.05,0.9990,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,60.05,0.9986,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,65.06,0.9982,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,70.06,0.9977,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,75.06,0.9971,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,80.07,0.9965,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,85.06,0.9959,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,90.05,0.9951,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,95.05,0.9943,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,100.04,0.9935,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,100.05,0.9935,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,105.06,0.9925,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,110.04,0.9915,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,115.05,0.9906,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,120.03,0.9895,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,125.04,0.9884,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,130.03,0.9872,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,135.05,0.9860,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,140.04,0.9847,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,145.02,0.9834,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,150.03,0.9820,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,155.04,0.9807,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,160.01,0.9793,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,165.02,0.9779,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,170.01,0.9764,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,175.03,0.9749,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,180.01,0.9733,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,185.01,0.9718,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,190.02,0.9702,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,195.00,0.9687,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,200.01,0.9671,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,205.00,0.9654,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,210.00,0.9639,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,215.01,0.9621,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,219.99,0.9606,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,225.02,0.9587,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,230.00,0.9570,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,235.01,0.9553,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,240.01,0.9535,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,244.99,0.9517,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,249.99,0.9500,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,255.01,0.9482,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,260.01,0.9464,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,265.01,0.9445,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,269.99,0.9427,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,275.00,0.9408,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,280.00,0.9389,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,284.99,0.9370,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,289.98,0.9352,-,vector,
+S3a,Ir0.95Pt0.05Te2 PCC,295.00,0.9333,-,vector,
+S3b,Ir0.95Pt0.05Te2 eta,15.04,0.0064,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,20.05,0.0104,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,25.05,0.0134,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,30.07,0.0264,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,35.08,0.0434,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,40.07,0.0714,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,45.05,0.0874,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,50.05,0.1124,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,55.05,0.1294,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,60.05,0.1624,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,65.06,0.1924,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,70.06,0.2174,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,75.06,0.2564,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,80.07,0.2874,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,85.06,0.3094,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,90.05,0.3484,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,95.05,0.3914,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,100.04,0.4254,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,100.05,0.4194,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,105.06,0.4614,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,110.04,0.5084,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,115.05,0.5414,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,120.03,0.5804,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,125.04,0.6294,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,130.03,0.6774,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,135.05,0.7214,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,140.04,0.7704,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,145.02,0.8274,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,150.03,0.8834,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,155.04,0.9344,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,160.01,0.9844,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,165.02,1.0384,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,170.01,1.0894,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,175.03,1.1474,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,180.01,1.2144,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,185.01,1.2744,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,190.02,1.3194,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,195.00,1.3724,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,200.01,1.4344,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,205.00,1.4774,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,210.00,1.5284,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,215.01,1.5944,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,219.99,1.6474,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,225.02,1.6974,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,230.00,1.7694,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,235.01,1.8254,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,240.01,1.8784,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,244.99,1.9384,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,249.99,1.9924,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,255.01,2.0524,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,260.01,2.1004,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,265.01,2.1504,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,269.99,2.1944,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,275.00,2.2344,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,280.00,2.2894,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,284.99,2.3634,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,289.98,2.4244,1e-3,vector,
+S3b,Ir0.95Pt0.05Te2 eta,295.00,2.4754,1e-3,vector,
+S3a,Ir0.95Pt0.05Te2 Rw,14.99,0.0030,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,20.00,0.0052,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,25.00,0.0092,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,30.02,0.0138,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,35.03,0.0189,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,40.02,0.0250,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,45.01,0.0317,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,50.01,0.0385,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,55.01,0.0457,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,60.01,0.0530,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,65.02,0.0607,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,70.02,0.0682,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,75.02,0.0761,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,80.03,0.0837,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,85.02,0.0913,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,90.02,0.0995,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,95.02,0.1071,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,100.01,0.1149,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,100.02,0.1150,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,105.03,0.1229,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,110.01,0.1308,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,115.02,0.1380,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,120.01,0.1457,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,125.02,0.1531,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,130.01,0.1608,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,135.03,0.1680,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,140.02,0.1755,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,145.00,0.1827,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,150.01,0.1900,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,155.02,0.1967,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,160.00,0.2034,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,165.01,0.2104,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,170.00,0.2171,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,175.02,0.2239,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,180.00,0.2306,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,185.00,0.2369,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,190.01,0.2435,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,195.00,0.2496,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,200.01,0.2557,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,205.00,0.2619,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,210.00,0.2675,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,215.01,0.2738,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,219.99,0.2791,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,225.02,0.2854,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,230.00,0.2911,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,235.02,0.2968,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,240.02,0.3022,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,245.00,0.3079,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,250.00,0.3133,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,255.02,0.3186,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,260.03,0.3239,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,265.02,0.3291,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,270.01,0.3343,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,275.02,0.3394,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,280.02,0.3447,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,285.01,0.3496,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,290.00,0.3543,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,295.02,0.3590,-,raw,stretch+scale · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,14.99,0.0026,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,20.00,0.0036,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,25.00,0.0048,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,30.02,0.0069,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,35.03,0.0093,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,40.02,0.0117,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,45.01,0.0147,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,50.01,0.0176,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,55.01,0.0208,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,60.01,0.0238,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,65.02,0.0269,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,70.02,0.0304,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,75.02,0.0335,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,80.03,0.0367,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,85.02,0.0397,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,90.02,0.0431,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,95.02,0.0463,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,100.01,0.0494,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,100.02,0.0492,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,105.03,0.0527,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,110.01,0.0557,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,115.02,0.0587,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,120.01,0.0617,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,125.02,0.0647,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,130.01,0.0678,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,135.03,0.0708,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,140.02,0.0737,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,145.00,0.0765,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,150.01,0.0795,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,155.02,0.0821,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,160.00,0.0848,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,165.01,0.0875,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,170.00,0.0901,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,175.02,0.0927,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,180.00,0.0951,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,185.00,0.0975,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,190.01,0.0998,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,195.00,0.1021,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,200.01,0.1045,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,205.00,0.1068,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,210.00,0.1089,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,215.01,0.1113,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,219.99,0.1135,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,225.02,0.1156,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,230.00,0.1175,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,235.02,0.1199,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,240.02,0.1217,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,245.00,0.1236,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,250.00,0.1255,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,255.02,0.1274,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,260.03,0.1295,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,265.02,0.1315,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,270.01,0.1334,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,275.02,0.1353,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,280.02,0.1373,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,285.01,0.1392,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,290.00,0.1410,-,raw,stretch+scale+smear-pdf · r 0-35
+S3a,Ir0.95Pt0.05Te2 Rw,295.02,0.1429,-,raw,stretch+scale+smear-pdf · r 0-35
+S5,Ir0.8Rh0.2Te2,1.000008,1.000004,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000012,1.000023,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000024,1.000037,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000038,1.000048,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000048,1.000046,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000064,1.000077,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000085,1.000101,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000110,1.000105,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000134,1.000131,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000178,1.000181,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000205,1.000213,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000222,1.000226,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000265,1.000288,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000294,1.000297,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000306,1.000302,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000358,1.000355,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000409,1.000410,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000446,1.000451,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000466,1.000480,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000504,1.000517,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000537,1.000546,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000577,1.000607,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000634,1.000666,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000679,1.000718,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000777,1.000827,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000838,1.000880,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000851,1.000910,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000935,1.000996,-,vector,
+S5,Ir0.8Rh0.2Te2,1.000965,1.001000,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001005,1.001042,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001053,1.001082,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001174,1.001248,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001182,1.001220,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001212,1.001247,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001262,1.001296,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001325,1.001362,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001424,1.001479,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001456,1.001488,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001504,1.001532,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001557,1.001583,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001617,1.001640,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001686,1.001711,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001697,1.001708,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001811,1.001842,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001866,1.001876,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001915,1.001921,-,vector,
+S5,Ir0.8Rh0.2Te2,1.001970,1.001978,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002001,1.002012,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002090,1.002111,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002156,1.002173,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002229,1.002267,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002257,1.002294,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002340,1.002393,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002427,1.002475,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002467,1.002516,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002526,1.002556,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002650,1.002716,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002733,1.002808,-,vector,
+S5,Ir0.8Rh0.2Te2,1.002812,1.002887,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000003,1.000001,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000006,1.000003,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000011,1.000005,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000021,1.000012,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000036,1.000028,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000066,1.000060,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000081,1.000071,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000106,1.000095,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000123,1.000114,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000157,1.000148,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000189,1.000179,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000215,1.000204,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000256,1.000248,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000288,1.000279,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000311,1.000300,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000350,1.000343,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000397,1.000394,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000426,1.000419,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000433,1.000426,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000472,1.000465,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000522,1.000517,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000558,1.000549,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000600,1.000595,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000650,1.000648,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000701,1.000698,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000745,1.000744,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000792,1.000790,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000847,1.000848,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000896,1.000897,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000950,1.000955,-,vector,
+S5,Ir0.95Pt0.05Te2,1.000998,1.001002,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001059,1.001060,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001113,1.001112,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001178,1.001178,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001243,1.001240,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001300,1.001300,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001350,1.001347,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001406,1.001395,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001470,1.001455,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001517,1.001507,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001565,1.001557,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001629,1.001617,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001683,1.001673,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001743,1.001726,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001807,1.001783,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001868,1.001840,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001918,1.001884,-,vector,
+S5,Ir0.95Pt0.05Te2,1.001980,1.001943,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002041,1.002000,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002104,1.002078,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002160,1.002130,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002213,1.002182,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002261,1.002232,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002298,1.002263,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002359,1.002323,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002422,1.002385,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002491,1.002453,-,vector,
+S5,Ir0.95Pt0.05Te2,1.002547,1.002504,-,vector,

@@ -7263,5 +7263,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "yang2026_diffpy_morph_model_independent_1d_comparison_pdf_diffraction": {
+  "figures": 64,
+  "generated": "2026-12-29",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
