@@ -7986,10 +7986,12 @@ COLLAB_REPORTS = (
      "title": "Zn 분리막 바인더 계산 — 1–3일차 종합", "date": "2026-12-29",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "1 – 3일차를 한 장으로 합친 종합본 — 처음 보는 사람은 이것부터 · 방법을 시험한 결과 · PAA 토막이 Zn²⁺ 에 붙은 구조 · 첫 ESP 지도 · 값을 읽는 규칙 · 표와 구조 파일 내려받기", "earlier": ()},
     # 2026-12-28 (사용자 '이거 관련해서 Zn 처럼 보고할 수 있게 html로 만들어줘') — B 자리 비교를 닫는 까닭.
-    #   그림 셋은 tools/doping/b2o3_site_figs.py 가 원자료에서 그린다 (손으로 고치지 않는다 · check 로 견준다).
-    {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html",
-     "title": "B₂O₃ 를 넣은 LPSCl1.6 에서 B 의 자리 — DFT 로도 못 가른다", "date": "2026-12-28",
-     "track": "B₂O₃ 도핑", "note": "B 가 P 자리와 Li 자리 가운데 어디에 앉는지 견준 계산의 마감 보고 — 차이가 결과 전에 정한 문턱 (B 하나당 0.10 eV) 안이다", "earlier": ()},
+    #   12-29 (사용자 '이거 도저히 이해 안돼서 좀더 쉽게 이해할 수 있게 작성해서 줘봐') — 처음 보는 사람도 따라오게 다시 썼다. 결론과 숫자는 그대로다.
+    #   그림은 tools/doping/b2o3_site_figs.py 가 원자료에서 그린다 (손으로 고치지 않는다 · check 로 견준다 · 두 판 다).
+    {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_easy_2026_12_29.html",
+     "title": "B₂O₃ 를 넣으면 붕소는 어느 자리에 들어갈까", "date": "2026-12-29",
+     "track": "B₂O₃ 도핑", "note": "붕소가 P 자리와 Li 자리 가운데 어디에 들어가는지 비교한 계산 — 처음 보는 사람도 이해되게 쓴 판 · 차이가 결과 전에 정한 기준 (B 하나당 0.10 eV) 보다 작아 구분할 수 없다",
+     "earlier": ({"rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html", "label": "앞 판 (12-28 · 이완 전 후보 열둘의 그림까지)"},)},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 

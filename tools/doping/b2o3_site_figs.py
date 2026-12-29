@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""b2o3_site_figs.py — B 자리 비교 (B₂O₃-LPSCl1.6) 공유 페이지의 그림 셋을 원자료에서 그려 넣는다.
+"""b2o3_site_figs.py — B 자리 비교 (B₂O₃-LPSCl1.6) 공유 페이지 둘의 그림을 원자료에서 그려 넣는다.
 
-  python3 tools/doping/b2o3_site_figs.py fill  docs/collab/b2o3_b_site_dft_2026_12_28.html   # 표식 사이의 그림을 다시 그려 넣는다
-  python3 tools/doping/b2o3_site_figs.py check docs/collab/b2o3_b_site_dft_2026_12_28.html   # 페이지의 그림이 지금 원자료와 같은가 (다르면 종료 1)
+  python3 tools/doping/b2o3_site_figs.py fill  <페이지>     # 표식 사이의 그림을 다시 그려 넣는다
+  python3 tools/doping/b2o3_site_figs.py check <페이지>     # 페이지의 그림이 지금 원자료와 같은가 (다르면 종료 1)
+    페이지 = docs/collab/b2o3_b_site_easy_2026_12_29.html (쉬운 판) · docs/collab/b2o3_b_site_dft_2026_12_28.html (앞 판)
   python3 tools/doping/b2o3_site_figs.py numbers                                             # 페이지 글에 쓴 값의 출처를 한 번에 찍는다
   python3 tools/doping/b2o3_site_figs.py --selftest
 
@@ -10,6 +11,9 @@
   around_b  이온 이완이 끝난 두 자리의 최저 구조에서 B 둘레만 (relax_dft/<잡>/scf.in 의 셀 · scf.out.gz 의 마지막 좌표)
   gap       두 자리의 에너지 차이 D 와 결과 전에 정한 문턱 (판정 파일)
   oxygen    이완 전 후보 열둘의 에너지 — 산소를 어디에 두었나로 묶는다 (sp_read_v2.json + 기준상 전체 에너지)
+  where     (쉬운 판) 붕소가 앉을 수 있는 두 곳 — 손으로 놓은 모식도다. Li 이 늘고 주는 수만 계산한 셀의 화학식에서 센다
+  reach     (쉬운 판) 나온 차이의 크기와 결과 전에 그은 선 — gap 과 같은 값의 절댓값
+  lean      (쉬운 판) 산소를 둔 곳에 따라 어느 자리가 낮은가 — oxygen 의 묶음 안 최저끼리의 차
 그림에 찍히는 값은 손으로 적지 않는다. 그리는 부품 (분자 투영 · 글 · 색 섞기) 은 tools/zn/zn_draw.py 것을 쓰고, 색과 결합 문턱만 이 계의 것이다.
 
 ⛔ 이 도구가 못 하는 것
@@ -287,7 +291,99 @@ def fig_oxygen(raw=RAW):
     return f'<div class="chart">{Z.svg(W, y1 + 42, lab, "".join(g))}</div>'
 
 
-FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen}
+# ── 쉬운 판의 그림 (2026-12-29 · 사용자 '도저히 이해 안돼서 좀더 쉽게') ─────────────────
+LI = "#0d9488"
+#: 모식도의 자리 (그림 좌표) — PS₄ 덩어리 여섯 · 원래 Li 일곱 · 비어 있던 곳 둘. 실제 결정의 좌표가 아니다.
+UNITS = [(x, y) for y in (36, 138) for x in (44, 120, 196)]
+LIS, FREE = [(82, 36), (158, 36), (44, 87), (120, 87), (196, 87), (82, 138), (158, 138)], [(82, 87), (158, 87)]
+
+
+def lithium(raw=RAW):
+    """계산한 두 셀에서 붕소 하나에 Li 이 몇 개 늘고 주나 — 바탕은 Li₅.₄PS₄.₄Cl₁.₆ 의 Li · P 수 (54 · 10). → (P 자리, Li 자리)"""
+    out = []
+    for site in ("P site", "Li site"):
+        el, *_ = relaxed(next(j for j, _, t, _ in PANELS if t == site), raw)
+        d = (el.count("Li") - 54) / el.count("B")
+        if d != int(d) or el.count("P") != (8 if site == "P site" else 10):
+            raise Refuse(f"{site}: 셀의 Li · P 수가 뜻밖이다 (Li {el.count('Li')} · P {el.count('P')})")
+        out.append(int(d))
+    return tuple(out)
+
+
+def fig_where(raw=RAW):
+    """모식도 셋 — 넣기 전 · B 가 P 자리 · B 가 Li 자리."""
+    up, down = lithium(raw)
+    if (up, down) != (len(FREE), -3):
+        raise Refuse(f"모식도의 Li 수 (+{len(FREE)} · −3) 가 계산한 셀 ({up:+d} · {down:+d}) 과 다르다")
+    ball = lambda x, y, r, c, t="": (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{Z.mix(c, "#000000", 0.25)}"/>'                                              # noqa: E731
+                                     + (Z.text(x, y + 4.6, t, 13, "#fff", True) if t else ""))
+    ring = lambda x, y, r, c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{c}" stroke-width="2.4"/>'                                                         # noqa: E731
+
+    def panel(b=None, more=(), gone=()):
+        g = []
+        for x, y in UNITS:
+            S4 = [(x + a, y + c) for a in (-15, 15) for c in (-15, 15)]
+            g += [f'<path d="M{x} {y}L{p} {q}" stroke="#9ca3af" stroke-width="3"/>' for p, q in S4] + [ball(p, q, 8, ELEM["S"][0]) for p, q in S4]
+            g.append(ball(x, y, 11, ELEM["B"][0], "B") + ring(x, y, 15.5, ELEM["B"][0]) if (x, y) == b else ball(x, y, 11, ELEM["P"][0], "P"))
+        for x, y in LIS:
+            if (x, y) == b:
+                g.append(ball(x, y, 11, ELEM["B"][0], "B") + ring(x, y, 15.5, ELEM["B"][0]))
+            elif (x, y) in gone:
+                g.append(f'<circle cx="{x}" cy="{y}" r="7.5" fill="#fff" stroke="{LI}" stroke-width="1.8" stroke-dasharray="3 2.6"/>')
+            else:
+                g.append(ball(x, y, 7.5, LI))
+        g += [ball(x, y, 7.5, LI) + ring(x, y, 11.5, LI) for x, y in more]
+        return "".join(g)
+    cards = [("Before adding boron", "P in every group of four S", "Schematic of the electrolyte before adding boron: phosphorus atoms each surrounded by four sulfur atoms, with lithium between the groups.", panel()),
+             ("Boron on a P site", f"{up} more Li per B", f"Schematic: one phosphorus is replaced by boron and {up} lithium atoms are added.", panel(UNITS[1], FREE)),
+             ("Boron on a Li site", f"{-down} fewer Li per B", f"Schematic: one lithium between the groups is replaced by boron and {-down - 1} more lithium atoms leave.", panel(LIS[3], (), (LIS[2], LIS[4])))]
+    body = "\n".join(f'<div class="mol">{Z.svg(240, 174, lab, g)}<p class="mol-name">{t}</p><p class="mol-sub">{u}</p></div>' for t, u, lab, g in cards)
+    key = "".join(f'<span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="{c}" stroke="{Z.mix(c, "#000000", 0.25)}"/></svg>{e}</span>'
+                  for e, c in (("B", ELEM["B"][0]), ("P", ELEM["P"][0]), ("S", ELEM["S"][0]), ("Li", LI)))
+    key += (f'<span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="{LI}"/><circle cx="8" cy="8" r="6.9" fill="none" stroke="{LI}" stroke-width="1.6"/></svg>Li added</span>'
+            f'<span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#fff" stroke="{LI}" stroke-width="1.6" stroke-dasharray="2.6 2.2"/></svg>Li gone</span>')
+    return f'<div class="mol-grid three">\n{body}\n</div>\n<p class="mol-legend">{key}</p>'
+
+
+def fig_reach(raw=RAW):
+    """차이의 크기 (절댓값) 가 결과 전에 그은 선까지 왔나. 어느 쪽이 낮은지는 일부러 안 보인다."""
+    n = numbers(raw)
+    v = [abs(q) for q in (n["D"], n["D_dense_k"], *n["D_volume"])]
+    lo, hi, lim = min(v), max(v), n["limit"]
+    W, L, R, top, y1 = 400, 12, 388, 40, 104
+    x, g = frame(0, 0.2, (0, 0.05, 0.1, 0.15, 0.2), top, y1, L, R, "Energy difference between the two sites (eV per B)")
+    a = x(lim)
+    band = f'<rect x="{L}" y="{top}" width="{Z.n1(a - L)}" height="{y1 - top}" fill="{BAND}"/>'
+    line = f'<path d="M{Z.n1(a)} {top - 8}V{y1}" stroke="{ACC}" stroke-width="2" stroke-dasharray="5 4"/>'
+    words = (Z.text((L + a) / 2, top - 13, "too close to call", 13, INK, True) + Z.text((a + R) / 2, top - 13, "clear difference", 13, INK, True)
+             + halo(Z.text(a + 8, top + 18, "0.10, set beforehand", 12, INK, anchor="start")))
+    bar = (f'<g><title>Our result: {lo:.2f} to {hi:.2f} eV per B</title><rect x="{Z.n1(x(lo))}" y="{top + 26}" width="{Z.n1(x(hi) - x(lo))}" height="16" rx="4" fill="{ACC}"/></g>'
+           + Z.text(x(lo), top + 19, "our result", 12.5, INK, anchor="start") + Z.text(x(hi) + 7, top + 38.5, f"{lo:.2f} to {hi:.2f}", 13, INK, True, "start"))
+    lab = f"The energy difference between the two sites is {lo:.2f} to {hi:.2f} eV per boron atom. The line set beforehand for calling it a clear difference is {lim:.2f} eV."
+    return f'<div class="chart">{Z.svg(W, y1 + 42, lab, band + "".join(g) + line + words + bar)}</div>'
+
+
+def fig_lean(raw=RAW):
+    """산소를 둔 곳마다 어느 자리가 낮은가 — 가운데 줄에서 낮은 자리 쪽으로 막대를 낸다 (이완 전)."""
+    n = numbers(raw)
+    W, mid, s, top, step, h = 400, 200, 1000.0, 30, 44, 20
+    y1 = top + 2 * step
+    g = [Z.text(mid - 10, 15, "P site lower", 13, INK, True, "end"), Z.text(mid + 10, 15, "Li site lower", 13, INK, True, "start"),
+         f'<path d="M{mid} 4V{y1}" stroke="{REF}" stroke-width="1.5"/>']
+    said = []
+    for i, (fam, name) in enumerate((("O-B", "O next to B"), ("O-P", "O next to P"))):
+        d = n["lean"][fam]
+        if abs(d) * s > mid - 60:
+            raise Refuse(f"{fam}: 막대가 그림 밖이다")
+        y, w, side = top + step * i + (step - h) / 2, abs(d) * s, -1 if d < 0 else 1
+        col = OXY[fam][1]
+        g.append(f'<g><title>{name}: {"P" if d < 0 else "Li"} site lower by {abs(d):.2f} eV per B</title><rect x="{Z.n1(mid - w if d < 0 else mid)}" y="{Z.n1(y)}" width="{Z.n1(w)}" height="{h}" rx="3" fill="{col}"/></g>'
+                 + Z.text(mid + side * (w + 7), y + 14.5, f"{abs(d):.2f} eV", 13, INK, True, "end" if d < 0 else "start") + Z.text(mid - side * 10, y + 14.5, name, 13, INK, anchor="start" if d < 0 else "end"))
+        said.append(f"With {name.replace('O ', 'oxygen ', 1)}, the {'P' if d < 0 else 'Li'} site is lower by {abs(d):.2f} eV per boron atom")
+    return f'<div class="chart">{Z.svg(W, y1 + 8, ". ".join(said) + ". Energies before relaxation.", "".join(g))}</div>'
+
+
+FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen, "where": fig_where, "reach": fig_reach, "lean": fig_lean}
 MARK = re.compile(r"(<!-- site_fig:([a-z_]+) -->\n?)(.*?)(\n?<!-- /site_fig -->)", re.S)
 
 
@@ -376,6 +472,25 @@ def selftest():
     want = sorted((round(e, 2), i > 0) for r in n["single_point"].values() for i, (e, _) in enumerate(r))
     chk(len(got) == 12 and all(abs(a[0] - b[0]) < 0.011 and a[1] == b[1] for a, b in zip(got, want)), "산소 그림: 점 열둘이 값의 자리에 있고 묶음마다 최저 하나만 찼다")
     chk("P site lower by 0.107 eV" in g and "Li site lower by 0.131 eV" in g and n["lean"]["O-B"] < 0 < n["lean"]["O-P"], "산소 그림: 어느 쪽이 낮은지가 부호와 맞는다")
+    # 쉬운 판의 그림 셋
+    up, down = lithium()
+    g = fig_where()
+    P = g.split('class="mol"')[1:]
+    count = lambda q, c: len(re.findall(rf'<circle cx="[0-9]+" cy="[0-9]+" r="(?:7.5|8|11)" fill="{c}"', q))                                                           # noqa: E731
+    got = [tuple(count(q.split("</svg>")[0], c) for c in (ELEM["B"][0], ELEM["P"][0], ELEM["S"][0], LI)) for q in P]
+    chk(got == [(0, 6, 24, 7), (1, 5, 24, 7 + up), (1, 6, 24, 7 + down)] and (up, down) == (2, -3), f"모식도: 붕소가 밀어낸 원자와 Li 의 수가 계산한 셀과 같다 {got}")
+    chk(all((g.count(f">{e}</text>") == n) for e, n in (("B", 2), ("P", 17))) and f"{up} more Li per B" in g and f"{-down} fewer Li per B" in g and P[2].count("stroke-dasharray") >= 2, "모식도: 글자와 빠진 Li 의 표시")
+    g = fig_reach()
+    at = axis(g)
+    r = re.search(rf'<rect x="{num}" y="66" width="{num}" height="16"', g)
+    v = [abs(q) for q in (n["D"], n["D_dense_k"], *n["D_volume"])]
+    edge = re.search(rf'<path d="M{num} 32V104" stroke="{ACC}"', g)
+    chk(r and abs(at(r.group(1)) - min(v)) < 1e-3 and abs(at(float(r.group(1)) + float(r.group(2))) - max(v)) < 1e-3 and edge and abs(at(edge.group(1)) - 0.1) < 1e-3, "쉬운 차이 그림: 막대의 두 끝과 기준 줄이 값의 자리에 있다")
+    chk(f"{min(v):.2f} to {max(v):.2f}" in g and "0.01 to 0.05" in g and "P site" not in g and "−" not in g, "쉬운 차이 그림: 크기만 적고 어느 쪽이 낮은지는 적지 않는다")
+    g = fig_lean()
+    R = [(float(a), float(b)) for a, b in re.findall(rf'<rect x="{num}" y="[0-9.]+" width="{num}" height="20"', g)]
+    chk(len(R) == 2 and abs(R[0][0] + R[0][1] - 200) < 0.06 and R[1][0] == 200 and all(abs(w / 1000 - abs(n["lean"][k])) < 1e-3 for (_, w), k in zip(R, ("O-B", "O-P"))), "산소 막대: 낮은 자리 쪽으로 값만큼 뻗는다")
+    chk(g.index("0.11 eV</text>") < g.index("O next to B</text>") < g.index("0.13 eV</text>") < g.index("O next to P</text>") and "the P site is lower by 0.11" in g and "the Li site is lower by 0.13" in g, "산소 막대: 적힌 값과 읽어 주는 글이 부호와 맞는다")
     old = (Z.ELEM, Z.linked)
     g = fig_around_b()
     chk(g.count('class="mol"') == 4 and (Z.ELEM, Z.linked) == old, "구조 그림 넷 · 빌려 온 부품의 색과 결합 규칙을 되돌려 놓는다")
