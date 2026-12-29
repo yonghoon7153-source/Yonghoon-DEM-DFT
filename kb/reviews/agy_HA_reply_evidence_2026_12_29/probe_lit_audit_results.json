@@ -1,0 +1,1089 @@
+{
+  "n_files": 37,
+  "missing_files": [],
+  "extra_files": [
+    "hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling"
+  ],
+  "quote_summary": {
+    "total": 30,
+    "exact_line": 30,
+    "line_drift": 0,
+    "mismatch": 0
+  },
+  "quotes": [
+    {
+      "idx": 1,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "cited_line": 192,
+      "quoted_text": "사면체 자리 전부와 P 자리를 시험해 T5 에서만 점유가 나왔다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        192
+      ],
+      "actual_line_text": "- **Zn 자리**: 사면체 자리 전부와 P 자리를 시험해 T5 에서만 점유가 나왔다. 중성자에서는 P 와 Zn 의 산란 길이가 비슷해 X 선이 필요했다고 적는다. Zn 점유는 전하 제약으로 묶이지 않은 자유 변수다 (`Table S1` 의 Occ2 · `Table S2` 의 Occ3 — 묶인 것은 Li 다). 그런데도 정련 x 여섯 가운데 다섯은 명목과 1.6 σ 안에서 맞는다. 예외는 계열 A x 0.10 으로 0.122(9) — 명목보다 **2.6 σ** 크다 [원자료 `Fig. 2` · 카드 산술] (저자 말은 *\"agrees well\"* · p.10736) → 자리 배정의 근거로 이 논문에서 가장 강한 점이다.",
+      "context_minus1": "- 여덟 조성 모두 입방 F4̄3m. 두 계열 다 Zn 이 늘수록 격자가 직선으로 준다. 저자는 Vegard 법칙을 들어 고용체가 생겼다고 읽는다 (p.10736 [본문]). Li⁺ 0.59 Å · Zn²⁺ 0.60 Å (ref 51) 로 크기가 같으니 저자는 2 가 양이온의 강한 쿨롱 인력과 공공 때문이라고 본다.",
+      "context_plus1": "- **녹는 한계**: 계열 A 는 x 0.15 에서 ZnS 1.1 wt% 가 나왔다. 계열 B 는 0.15 까지 구조로 보이는 한계가 없지만 σ 가 낮아 더 가지 않았다. LiCl · LiBr 은 치환 전부터 있던 둘째 상이다."
+    },
+    {
+      "idx": 2,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+      "cited_line": 27,
+      "quoted_text": "다른 자리 (P 4b 등) 와의 비교는 안 실렸다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        27
+      ],
+      "actual_line_text": "| Zn 은 Li 자리 (48h) 에 있다 | p.4 · p.5 · `Table S1`–`S4` | ⚠ 중성자 Rietveld 로 Zn 양을 풀어 명목과 맞았다 (0.096 / 0.1). 그러나 Zn 을 **Li 좌표에 묶어 넣은 모형**이고 다른 자리 (P 4b 등) 와의 비교는 안 실렸다. Cl 계의 점유는 0.004(2) 로 2σ 다 |",
+      "context_minus1": "| Zn 은 Br · Cl 에서 x = 0.2 까지 들어가고 I 에는 안 들어간다 | 초록 p.1 · p.4 · p.5 · p.12 | ✅ **Br**: x = 0.3 에서 ZnS 가 나오고 격자상수가 멈춘다 (`Fig. 1a,c`). ⚠ **Cl**: x = 0.2 가 **시도한 최댓값**이다. 그 위를 안 만들었고 격자상수는 0.2 까지 멈추지 않는다 → 한계가 아니라 **아래 경계 (≥ 0.2)** 다. ✅ **I**: x = 0.1 하나만 시도 · Li₄PS₄I 꼴 상 + ZnS · 격자상수 그대로 (`Fig. S2`) |",
+      "context_plus1": "| Zn 이 Br⁻/S²⁻ 자리 뒤바뀜을 12.65 → 33.5 → 39.7 % 로 키운다 | p.4 · `Table S1` · `Table S2` | ✅ 이 논문의 가장 단단한 결과. 중성자 · Raman · ³¹P NMR 이 같은 방향. 단 x = 0 의 정련 표는 SI 에 없다 |"
+    },
+    {
+      "idx": 3,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "jang2023_zno_cosubstitution_argyrodite",
+      "cited_line": 81,
+      "quoted_text": "**Li 자리(주장), 증거는 \"소거법\" 하나뿐**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        81
+      ],
+      "actual_line_text": "### 4a. Zn 은 어느 자리인가 — **Li 자리(주장), 증거는 \"소거법\" 하나뿐**",
+      "context_minus1": "",
+      "context_plus1": ""
+    },
+    {
+      "idx": 4,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+      "cited_line": 204,
+      "quoted_text": "P 자리 가능성을 시험하지 않았다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        204
+      ],
+      "actual_line_text": "| Al³⁺ · Ga³⁺ 가 Li 자리에 들어간다 | 조성식 · 격자 상수 하나씩 · EDX 비 | **약함** — 점유 정련 0 · NMR 0. P 자리 가능성을 시험하지 않았다 |",
+      "context_minus1": "| Ca²⁺ 가 Li 48h 에 들어간다 | 중성자 정련 (U 고정) · ⁷Li 둘째 봉우리 · NOESY · 격자 수축 | **중간** — 세 갈래가 같은 쪽을 가리킨다. 다른 자리 (24g · 4b · 16e 사이 틈) 모형과 견준 R 값은 없다 |",
+      "context_plus1": "| 공공 ↑ → σ ↑ (Cl 1.0) | σ 다섯 점 · Ea 그대로 · 무질서 그대로 | **중간** — σ 는 66 % 오르는데 D 는 15 % 만 오른다 (아래) |"
+    },
+    {
+      "idx": 5,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+      "cited_line": 134,
+      "quoted_text": "'Al 은 Li 자리' 는 이 논문에서 측정이 아니라 조성식의 가정이다.",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        134
+      ],
+      "actual_line_text": "⇒ **'Al 은 Li 자리' 는 이 논문에서 측정이 아니라 조성식의 가정이다.** 저자도 근거로 ref 24 (XRD 정련으로 Li 자리 치환을 보고했다고 소개 · p.2) 를 든다 (p.2 · p.5 · p.8). 저장소에서 이 논문을 'Al = Li_24g 의 인용 근거' 로 쓰는 줄은 §8 에 적었다.",
+      "context_minus1": "",
+      "context_plus1": ""
+    },
+    {
+      "idx": 6,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+      "cited_line": 128,
+      "quoted_text": "투입한 비율이다. 어느 자리에 갔는지는 아니다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        128
+      ],
+      "actual_line_text": "| *\"P is substituted with softer acid Ga\"* (초록 p.1) · *\"doping Ga in the P site\"* (p.9) | 화학식 · 원료 바꿈 (P₂S₅ → Ga₂S₃) | 투입한 비율이다. 어느 자리에 갔는지는 아니다 |",
+      "context_minus1": "|---|---|---|",
+      "context_plus1": "| *\"Three structural analyses indicate that Ga substitutes into the argyrodite structure\"* (p.3) | XRD · Raman — 원문에 있는 구조 분석은 **이 둘뿐**이다 | 셋째가 무엇인지 적혀 있지 않다 |"
+    },
+    {
+      "idx": 7,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+      "cited_line": 72,
+      "quoted_text": "\"자리 결정\"이 아니라 \"자리 가정\"",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        72
+      ],
+      "actual_line_text": "- ⚠ **Table S1 정독 판정 — \"자리 결정\"이 아니라 \"자리 가정\"**: ① **La(4b)는 P1(4b)과 좌표(0,0,0.5)·U_iso(0.0553) 완전 동일, frac=명목값 0.04 고정**; **O(16e)도 S2(16e)와 좌표(0.123621,−0.12362,0.623621)·U_iso(0.0704) 완전 동일, frac 0.06 고정** — 점유·위치·ADP 어느 것도 독립 refine되지 않은, 명목 조성을 P/S 자리에 \"칠해 넣은\" 모델. lab-XRD에서 La(Z=57) 정도는 보이지만 이 fit 구조로는 La@4b vs La@Li(48h) 판별 불가([Liu23] Mg 자리 논쟁과 동형). ② 템플릿 자체가 **Li₆PS₅Cl형**: Li 48h frac 0.5(=Li 6.0/f.u., 명목 5.58 아님)·cage 4a/4d Cl+S 합 1.0/f.u.(명목 Cl 1.5 미반영; Cl 4a 0.385/4d 0.615)·O frac 0.06을 16e에 두면 활자 그대로는 0.24/f.u.(명목 0.06의 4×, 점유 규약이 다르지 않는 한 내부 불일치). ③ **지표 불일치**: 본문 Rwp 4.14/Rp 2.98/a 9.823359 vs Table S1 Rwp 4.12/**Rp 5.76**/a **9.823930**. → 격자 팽창 trend만 취하고, 자리 배치는 \"가정\"으로 인용할 것.",
+      "context_minus1": "- Rietveld(x=0.04): a=9.823359 Å vs undoped 9.792987 Å — **미세 팽창**. 저자 해석: **La가 4b(P 자리) 치환 → LaS₄ 사면체 형성, O는 PS₄의 S 자리 → PS₃O 사면체**.",
+      "context_plus1": "- SEM: 입자 크기 undoped와 동급. EDS(Figure S1): P·S·Cl·La·O 균일분포 = 응집 없는 균일 도입."
+    },
+    {
+      "idx": 8,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+      "cited_line": 427,
+      "quoted_text": "Si 의 자리가 실험적으로 확정되지 않았다.",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        427
+      ],
+      "actual_line_text": "- **Si 의 자리가 실험적으로 확정되지 않았다.** XPS 는 Si–O·Si–S 결합만 말한다. **4b(P 자리) 점유의 직접 증거",
+      "context_minus1": "- **XRM 은 50 cy, SEM 피복률은 500 cy** 로 **시점이 다르다.** 두 값을 한 서사로 이을 때 명시해야 한다.",
+      "context_plus1": "  (Rietveld / ²⁹Si NMR)가 없다.** `Fig. 1a` 의 자리 배정은 **가정**이다."
+    },
+    {
+      "idx": 9,
+      "row": 0,
+      "topic": "금속이 앉는 자리",
+      "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+      "cited_line": 151,
+      "quoted_text": "**Zn 자리 = O 근처의 Li 자리** — 전하중성 위해 **가장 가까운 2차 Li 하나를 같이 제거**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        151
+      ],
+      "actual_line_text": "- **Zn 자리 = O 근처의 Li 자리** — 전하중성 위해 **가장 가까운 2차 Li 하나를 같이 제거**. 최종적으로",
+      "context_minus1": "- **O 치환자리 = PS₄ 사면체 안의 S 4자리 중 하나** (자유 S²⁻ 자리가 아니다). ref [87](Hood 외)와 일치.",
+      "context_plus1": "  **Zn–O 가 결합거리 안**에 놓이고 셀이 변형됨."
+    },
+    {
+      "idx": 10,
+      "row": 1,
+      "topic": "실험 대조 둘",
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "cited_line": 37,
+      "quoted_text": "T5 (48h · Li 자리) 만",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        37
+      ],
+      "actual_line_text": "| Zn 자리 (정련) | T5 (48h · Li 자리) 만 | T5 (48h · Li 자리) 만 |",
+      "context_minus1": "| 열처리 | 450 °C 3 일 × 2 번 · 자연 냉각 | 550 °C 14 일 · 액체 질소 급랭 |",
+      "context_plus1": "| 녹는 한계 | x 0.10 까지 ZnS 없음 · **0.15 에서 ZnS 1.1 wt%** | 0.15 까지 ZnS 없음 (한계 못 봄) |"
+    },
+    {
+      "idx": 11,
+      "row": 1,
+      "topic": "실험 대조 둘",
+      "slug": "he2023_halogen_chemistry_solid_electrolytes",
+      "cited_line": 377,
+      "quoted_text": "P⁵⁺ 자리 (Li₆.₆**Ge₀.₆**P₀.₄S₅I)",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        377
+      ],
+      "actual_line_text": "| **Ge⁴⁺** | P⁵⁺ 자리 (Li₆.₆**Ge₀.₆**P₀.₄S₅I) | Li 증가 | 5.4×10⁻³ | – | 본문-ref 134 = Kraft 2018 *JACS* |",
+      "context_minus1": "| **Si⁴⁺** | **P⁵⁺ 자리** (Li₆.₅₅P₀.₄₅**Si₀.₅₅**S₅I) | **Li 가 늘어난다**(Li₆₊ₓ) | 1.1×10⁻³ | 0.19 | 본문-ref 150 = Zhang J. 2020 |",
+      "context_plus1": "| **Zr⁴⁺** | M³⁺ 자리 (Li₂.₅Y₀.₅**Zr₀.₅**Cl₆ 등) | Li 감소(Li₃₋ₓ) + 사면체 간극 생성 | 1.1–1.5×10⁻³ | 0.26–0.33 | 본문-ref 96·100·101 |"
+    },
+    {
+      "idx": 12,
+      "row": 1,
+      "topic": "실험 대조 둘",
+      "slug": "zhang2020_al_substitution_li6ps5br_argyrodite",
+      "cited_line": 188,
+      "quoted_text": "**심한 다상** — 주 봉우리가 갈라짐 · ≈28.2° ◆ [판독]",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        188
+      ],
+      "actual_line_text": "| Li₅.₂Ge₀.₂PS₅Br | Ge (4+) | 〃 | 0.20 / — | **심한 다상** — 주 봉우리가 갈라짐 · ≈28.2° ◆ [판독] | 0.65×10⁻³ | 상온 | 〃 | 없음 | 없음 | — | 〃 |",
+      "context_minus1": "| Li₅.₄B₀.₂PS₅Cl | B (3+) | 〃 | 0.20 / — | 표시된 불순물 없음 · ≈17.5° 약한 봉우리 (Al–Cl · Si–Cl 과 같은 자리) [판독] · 본문은 Cl 계 전체를 불순물이 더 많다고 묶음 (p.3) | 2.3×10⁻³ | 상온 | 〃 | 없음 | 없음 | — | 〃 |",
+      "context_plus1": "| Li₅.₂Si₀.₂PS₅Br | Si (4+) | 〃 | 0.20 / — | 불순물 있음 [본문 p.3] · 약한 봉우리 [판독] | 1.57×10⁻³ | 상온 | 〃 | 없음 | 없음 | — | 〃 |"
+    },
+    {
+      "idx": 13,
+      "row": 1,
+      "topic": "실험 대조 둘",
+      "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+      "cited_line": 349,
+      "quoted_text": "**'가능하지 않았다'** (한 줄 · 자료 없음)",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        349
+      ],
+      "actual_line_text": "| (조성 없음) | Si⁴⁺ · Zr⁴⁺ (Li 자리 시도) | — | 미기재 | **'가능하지 않았다'** (한 줄 · 자료 없음) | — | — | — | — | p.5 [본문] |",
+      "context_minus1": "| Li₅.₄₅Ga₀.₁PS₄.₇₅Cl₁.₂₅ | Ga³⁺ + Cl | — | 0.10 / — | 회절 없음 | 4.8 | — | 없음 | 없음 | Table S7 [본문] |",
+      "context_plus1": ""
+    },
+    {
+      "idx": 14,
+      "row": 2,
+      "topic": "두 자리를 견주는 식",
+      "slug": "li2024_inf3_argyrodite_ultrathin_film",
+      "cited_line": 539,
+      "quoted_text": "이들은 **Eq S1 형성에너지**(기준상태가 원소 In·P 금속/원소상)로 **비교 기준이 다르다**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        539
+      ],
+      "actual_line_text": "| M³⁺ 선호 자리 | **In → P(4b)**, E_f +0.32 vs Li24g −0.79 eV (**Δ 1.11 eV 로 4b 압승**) | `doping_cascade_trivalent_M3.json` — **3가 champion 26 종 전원 Li_24g, P_4b 0 건** | **정면 충돌.** 단 (i) 우리 cascade 는 **산화물 전구체(M₂O₃)** 를 넣고 이들은 **불화물(InF₃)**, (ii) 우리 판정 기준은 **총에너지 최저 배열**, 이들은 **Eq S1 형성에너지**(기준상태가 원소 In·P 금속/원소상)로 **비교 기준이 다르다**, (iii) 이들은 In 25 % 과도핑 셀에서 1 자리만 비교 |",
+      "context_minus1": "|---|---|---|---|",
+      "context_plus1": "| F 선호 자리 | **Cl 4a (+0.81)** > Cl 4d (+0.64) ≫ PS₄-S (−1.56) | 우리 F 도핑 데이터 없음 | **우리에게 없는 칸** — F 를 넣는다면 4a 부터 시험 |"
+    },
+    {
+      "idx": 15,
+      "row": 2,
+      "topic": "두 자리를 견주는 식",
+      "slug": "wang2025_electronic_localization_yo_argyrodite",
+      "cited_line": 190,
+      "quoted_text": "**조성이 다르고**(P 3+Li 24 vs P 4+Li 23) 차에 **E(P)−E(Li)** 기준에너지 차가 섞인다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        190
+      ],
+      "actual_line_text": "| 사이트 선호 | 형성E(고립원자 기준): Y@P+O@S **−4.27846** vs **Y@Li**+O@S **−4.26615 eV/atom** (Δ0.0123 eV/atom) → Y@P 결론 | **✗✗ [3차] 이 비교는 자리 선호가 아니다**(§19.4): 두 모델은 **조성이 다르고**(P 3+Li 24 vs P 4+Li 23) 차에 **E(P)−E(Li)** 기준에너지 차가 섞인다. 전하 보상 없음(O→S는 등가라 보상 못 함), 배열 각 1개, 결함 1개 차를 **원자당**으로 표기(52원자면 총차 0.64 eV) → **우리 cascade site-rule을 반증하는 계산은 이 논문에 없다** |",
+      "context_minus1": "| 도핑 모델 | Methods p.4: **\"3×5×5 supercell\"에 Y 1개(P 자리)+O 2개(Cl 자리!)** / Fig S3: **O는 S 자리** / Fig S19b 실물: **O 5개, 전부 S 자리** | ① **[3차 확정]** Fig S3 그림의 셀 박스가 **1×1×1 관례셀**(52원자) — 3×5×5는 오기 확정. 그러면 **Y = P의 25 %, O = S의 10 %(O 0.5/f.u.)** = 실험 조성의 5×/6.7×(§19.5). ② **[3차 신규] SI가 자기 DFT 구조를 세 가지로 서술**(O 자리 Cl vs S, 개수 2 vs 5) → 어떤 구조에서 ELF/PDOS/Madelung이 나왔는지 특정 불가(§19.6) |",
+      "context_plus1": "| AIMD / NEB / MLIP | 없음 / 없음 / 없음 | Ea·경로는 전부 BVSE에 위임 |"
+    },
+    {
+      "idx": 16,
+      "row": 2,
+      "topic": "두 자리를 견주는 식",
+      "slug": "liu2023_electron_redistribution_redox_resistible_mgf2",
+      "cited_line": 40,
+      "quoted_text": "**P(4b) ΔE=−1.20937** < Li(48h) −1.20363 eV/atom",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        40
+      ],
+      "actual_line_text": "| Mg 자리 선호 | **P(4b) ΔE=−1.20937** < Li(48h) −1.20363 eV/atom | — | DFT, Fig S2 |",
+      "context_minus1": "| **PS₄ vs MgS₄ \"gap\"(전자이동)** | **MgS₄ ~4.2 eV** (Mg-s/S-p) | **PS₄ ~2.0 eV** (P-p/S-p) | PDOS, Fig 5e,f,g |",
+      "context_plus1": "| 풀셀 LCO‖Li 1차방전/CE | **113.0 mAh g⁻¹ / 92.6 %** | 82.9 / 85.5 % (40cyc후 단락) | 0.1C, Fig 6b,c |"
+    },
+    {
+      "idx": 17,
+      "row": 2,
+      "topic": "두 자리를 견주는 식",
+      "slug": "muy2025_li7ps6_dopant_engineering_conductivity",
+      "cited_line": 135,
+      "quoted_text": "C, Sn, B, Al, Ga, In, Y, La, Ce, Zr, Hf | **< −20 (막대 없음)**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        135
+      ],
+      "actual_line_text": "| S | I | −5.8 | | P | C, Sn, B, Al, Ga, In, Y, La, Ce, Zr, Hf | **< −20 (막대 없음)** |",
+      "context_minus1": "| S | **Cl** | **+4.6** | | P | Ge | −13.9 |",
+      "context_plus1": "| S | F | −11.5 | | Li | **Cu** | **+14.1** |"
+    },
+    {
+      "idx": 18,
+      "row": 3,
+      "topic": "기준의 범위",
+      "slug": "miara2015_llzo_cation_dopants_cathode_interphases",
+      "cited_line": 96,
+      "quoted_text": "**도핑 조성을 포함하는 다상 평형(hull 면)에서의 기울기**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        96
+      ],
+      "actual_line_text": "| **기준 화학퍼텐셜** | **도핑 조성을 포함하는 다상 평형(hull 면)에서의 기울기** — *\"the slope in the direction of element i in the phase diagram\"*. 원소 기준(금속·O₂)도 고정 저장고도 아니다. pymatgen 으로 계산 (ref 37) | p. 4041 |",
+      "context_minus1": "| 결함에너지 정의 | **Eq. [1]** `E_defect = E_pure − E_doped + Σ Δn_i μ_i` (인쇄 그대로 — 부호 문제 §10-1). Δn_i = 도핑·전하보상으로 넣거나 뺀 i 원자 수 | p. 4041 |",
+      "context_plus1": "| 상평형도 | 각 도펀트마다 **Li–La–Zr–O–M 5원계의 모든 화합물** 계산: ICSD (ref 38) + **data-mined 치환 규칙으로 만든 가상 구조** (ref 39, Hautier 2011) | p. 4041 |"
+    },
+    {
+      "idx": 19,
+      "row": 3,
+      "topic": "기준의 범위",
+      "slug": "kansara2026_experiment_computation_integration_assb_review",
+      "cited_line": 105,
+      "quoted_text": "**+19 meV/atom** (vs Li₃PS₄ + Li₂S + LiCl)",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        105
+      ],
+      "actual_line_text": "| **E_hull** | **+19 meV/atom** (vs Li₃PS₄ + Li₂S + LiCl) — \"준안정\" | **Li₆PS₅Cl** (LPSC) | 본문 [81] · `Fig. 4b` (LPSC 점이 Li₃PS₄–Li₂S–LiCl 단체 안에 있다) |",
+      "context_minus1": "| E_hull (hull 아래) | **−28 meV/atom** (Li₃InCl₆ → InCl₃ + 3 LiCl 대비 안정) | Li₃InCl₆ (LIC) | 본문 [81 C.-M. Wang 2025 *J. Power Sources* 640, 236719] — litdb 미보유 |",
+      "context_plus1": "| ab initio ESW | LIC **2.5–4.3 V** · LPSC **1.8–2.0 V** | grand-potential (MP 자료) | 본문 [81] · `Fig. 4c,d` |"
+    },
+    {
+      "idx": 20,
+      "row": 3,
+      "topic": "기준의 범위",
+      "slug": "rao2025_iodide_argyrodite",
+      "cited_line": 51,
+      "quoted_text": "**24 meV/atom** (문헌 21) | DFT convex hull",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        51
+      ],
+      "actual_line_text": "| **E_hull** Li₆PS₅Cl (순수 Cl) | **24 meV/atom** (문헌 21) | DFT convex hull, rigorous enumeration | Fig 1b — Cl 기준 |",
+      "context_minus1": "| **Ea (활성화에너지)** | **최소 0.18 eV @ 등량 I/Cl** | Arrhenius fit (600–1000 K) | Fig 4c — I 증가서 Ea↑ 후 등량서 최소 |",
+      "context_plus1": "| E_hull Li₅.₅PS₄.₅Cl₁.₅ | **28 meV/atom** | DFT | Cl 추가가 E_hull *증가*(반발↑) |"
+    },
+    {
+      "idx": 21,
+      "row": 5,
+      "topic": "반응 에너지의 함수",
+      "slug": "he2019_dft_for_battery_materials_review",
+      "cited_line": 118,
+      "quoted_text": "**에너지 관련(전압 등) 계산엔 LDA/GGA보다 SCAN/HSE06.**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        118
+      ],
+      "actual_line_text": "**(5) 종합 권고.** 일반적으로 **에너지 관련(전압 등) 계산엔 LDA/GGA보다 SCAN/HSE06.** Li 폴리설파이드(Li₂Sₙ) atomization E 벤치(LiSAE38, WMS법): **PW6B95·B97-1·B3LYP-D3·TPSS·DSD-PBEP86가 가장 정확**; 절대 atomization엔 mPW2-PLYP-D·DSD-PBEP86·PBEQIDH; 상대안정성엔 MN15-L·revM06-L.",
+      "context_minus1": "",
+      "context_plus1": ""
+    },
+    {
+      "idx": 22,
+      "row": 6,
+      "topic": "읽는 온도",
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "cited_line": 36,
+      "quoted_text": "450 °C 3 일 × 2 번 · 자연 냉각 | 550 °C 14 일 · 액체 질소 급랭",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        36
+      ],
+      "actual_line_text": "| 열처리 | 450 °C 3 일 × 2 번 · 자연 냉각 | 550 °C 14 일 · 액체 질소 급랭 |",
+      "context_minus1": "| x (명목) | 0 · 0.05 · 0.1 · 0.15 | 0 · 0.05 · 0.1 · 0.15 |",
+      "context_plus1": "| Zn 자리 (정련) | T5 (48h · Li 자리) 만 | T5 (48h · Li 자리) 만 |"
+    },
+    {
+      "idx": 23,
+      "row": 6,
+      "topic": "읽는 온도",
+      "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+      "cited_line": 43,
+      "quoted_text": "열처리 (500 °C 10 h · Ar)",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        43
+      ],
+      "actual_line_text": "Li₆PS₅Cl 의 P₂S₅ 일부를 Ga₂S₃ 로 바꿔 Li₆₊₂ₓGaₓP₁₋ₓS₅Cl (x ≤ 0.075) 여섯 조성을 볼밀 (300 rpm 40 h) 과 열처리 (500 °C 10 h · Ar) 로 만들었다 [본문 p.2]. σ (30 °C) 는 3.00 → 2.32 mS/cm 로 줄지만 [본문 Table 1], 저자가 고른 x = 0.05 는 NCM622 반쪽 전지 유지율 · 건조 공기 노출 뒤 σ · H₂S 발생 · Li 대칭 셀에서 치환 안 한 시료보다 좋다 [본문]. 저자는 까닭을 HSAB (무른 산 – 무른 염기가 더 세게 묶인다는 규칙) 로 설명하며, 이를 직접 잰 결합 자료나 계산은 없다.",
+      "context_minus1": "",
+      "context_plus1": ""
+    },
+    {
+      "idx": 24,
+      "row": 8,
+      "topic": "셀과 농도",
+      "slug": "wu2026_ta_argyrodite_selfpassivating",
+      "cited_line": 221,
+      "quoted_text": "**1 Ta / 4 P = x_DFT = 0.25**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        221
+      ],
+      "actual_line_text": "⇒ **1 Ta / 4 P = x_DFT = 0.25**, 명목 조성 x = 0.06 의 **4배**. (x = 0.06 ≈ 1/16 을 구현하려면 P 16개 = 2×2×1 슈퍼셀 ≈ 4000 Å³ 가 필요한데 그런 셀은 어디에도 없다. 셀 원자수 자체는 여전히 ⛔ 미기재이므로 \"확인\"이 아니라 **figure-count 기반 강한 판정**으로 남긴다.)",
+      "context_minus1": "Fig. S12b 를 [100] 투영으로 읽으면 점선 셀 안의 P/Ta 사면체가 **모서리 4 × ¼ + 변중점 4 × ½ + 중심 1 × 1 = 4개** (= 4b 자리 4개, conventional 셀 1개분과 정확히 일치). 그중 **분홍 테두리로 강조된 Ta–S₄ 는 정확히 1개이고, 그것이 무게 1 의 중심 자리**다.",
+      "context_plus1": ""
+    },
+    {
+      "idx": 25,
+      "row": 11,
+      "topic": "S 와 Cl 을 섞지 않은 호스트",
+      "slug": "kraft2017_lattice_polarizability_argyrodite_Li6PS5X",
+      "cited_line": 50,
+      "quoted_text": "**Cl 62 % → I 0 %로 단조 소멸**",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        50
+      ],
+      "actual_line_text": "*무질서 = 할라이드가 S²⁻ 자리(4d)에 앉은 비율(=Cl-2/Br-2/I-2 occ 합), SI 점유율표에서 계산. Fig 3c와 일치. **Cl 62 % → I 0 %로 단조 소멸** (I⁻ 반경 2.2 Å ≫ S²⁻ 1.84 Å라 섞이지 못함; Cl⁻ 1.81 ≈ S²⁻ 1.84 ≈ Br⁻ 1.96 Å라 잘 섞임).",
+      "context_minus1": "",
+      "context_plus1": ""
+    },
+    {
+      "idx": 26,
+      "row": 12,
+      "topic": "격자 변화의 부호",
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "cited_line": 191,
+      "quoted_text": "두 계열 다 Zn 이 늘수록 격자가 직선으로 준다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        191
+      ],
+      "actual_line_text": "- 여덟 조성 모두 입방 F4̄3m. 두 계열 다 Zn 이 늘수록 격자가 직선으로 준다. 저자는 Vegard 법칙을 들어 고용체가 생겼다고 읽는다 (p.10736 [본문]). Li⁺ 0.59 Å · Zn²⁺ 0.60 Å (ref 51) 로 크기가 같으니 저자는 2 가 양이온의 강한 쿨롱 인력과 공공 때문이라고 본다.",
+      "context_minus1": "",
+      "context_plus1": "- **Zn 자리**: 사면체 자리 전부와 P 자리를 시험해 T5 에서만 점유가 나왔다. 중성자에서는 P 와 Zn 의 산란 길이가 비슷해 X 선이 필요했다고 적는다. Zn 점유는 전하 제약으로 묶이지 않은 자유 변수다 (`Table S1` 의 Occ2 · `Table S2` 의 Occ3 — 묶인 것은 Li 다). 그런데도 정련 x 여섯 가운데 다섯은 명목과 1.6 σ 안에서 맞는다. 예외는 계열 A x 0.10 으로 0.122(9) — 명목보다 **2.6 σ** 크다 [원자료 `Fig. 2` · 카드 산술] (저자 말은 *\"agrees well\"* · p.10736) → 자리 배정의 근거로 이 논문에서 가장 강한 점이다."
+    },
+    {
+      "idx": 27,
+      "row": 12,
+      "topic": "격자 변화의 부호",
+      "slug": "li2024_inf3_argyrodite_ultrathin_film",
+      "cited_line": 86,
+      "quoted_text": "**9.825 Å (x=0) → 9.856 Å (x=0.1)**, 단조 증가 (+0.32 %)",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        86
+      ],
+      "actual_line_text": "| 격자상수 a | **9.825 Å (x=0) → 9.856 Å (x=0.1)**, 단조 증가 (+0.32 %) | [본문] `Fig. S1` |",
+      "context_minus1": "| 공간군 | **F-43m** (cubic argyrodite), 참조 카드 **Li₇PS₆ PDF#34-0688** | [본문] `Fig. 1a` |",
+      "context_plus1": "| 팽창 근거 | P⁵⁺ **38 pm** → In³⁺ **81 pm** (팽창) vs Cl⁻ **181 pm** → F⁻ **136 pm** (수축) ⇒ *\"In³⁺ substitution plays a more significant role in crystal lattice than F⁻ doping\"* | [본문] |"
+    },
+    {
+      "idx": 28,
+      "row": 12,
+      "topic": "격자 변화의 부호",
+      "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+      "cited_line": 71,
+      "quoted_text": "a=9.823359 Å vs undoped 9.792987 Å",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        71
+      ],
+      "actual_line_text": "- Rietveld(x=0.04): a=9.823359 Å vs undoped 9.792987 Å — **미세 팽창**. 저자 해석: **La가 4b(P 자리) 치환 → LaS₄ 사면체 형성, O는 PS₄의 S 자리 → PS₃O 사면체**.",
+      "context_minus1": "- XRD: 전 조성 cubic argyrodite(F-43m, Li₇PS₆ PDF#34-0688 기준) 주상. **x≥0.05에서 불순물 피크(♦, 미동정)** → \"dopant 용해한계\" (Li/Jiang의 산화물 도핑 문헌과 동일 현상 인용). **x=0.04까지 상순수.**",
+      "context_plus1": "- ⚠ **Table S1 정독 판정 — \"자리 결정\"이 아니라 \"자리 가정\"**: ① **La(4b)는 P1(4b)과 좌표(0,0,0.5)·U_iso(0.0553) 완전 동일, frac=명목값 0.04 고정**; **O(16e)도 S2(16e)와 좌표(0.123621,−0.12362,0.623621)·U_iso(0.0704) 완전 동일, frac 0.06 고정** — 점유·위치·ADP 어느 것도 독립 refine되지 않은, 명목 조성을 P/S 자리에 \"칠해 넣은\" 모델. lab-XRD에서 La(Z=57) 정도는 보이지만 이 fit 구조로는 La@4b vs La@Li(48h) 판별 불가([Liu23] Mg 자리 논쟁과 동형). ② 템플릿 자체가 **Li₆PS₅Cl형**: Li 48h frac 0.5(=Li 6.0/f.u., 명목 5.58 아님)·cage 4a/4d Cl+S 합 1.0/f.u.(명목 Cl 1.5 미반영; Cl 4a 0.385/4d 0.615)·O frac 0.06을 16e에 두면 활자 그대로는 0.24/f.u.(명목 0.06의 4×, 점유 규약이 다르지 않는 한 내부 불일치). ③ **지표 불일치**: 본문 Rwp 4.14/Rp 2.98/a 9.823359 vs Table S1 Rwp 4.12/**Rp 5.76**/a **9.823930**. → 격자 팽창 trend만 취하고, 자리 배치는 \"가정\"으로 인용할 것."
+    },
+    {
+      "idx": 29,
+      "row": 12,
+      "topic": "격자 변화의 부호",
+      "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+      "cited_line": 129,
+      "quoted_text": "Li 를 빼기만 해도 줄 수 있어 자리를 정하지 못한다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        129
+      ],
+      "actual_line_text": "| XRD 이동 (`Fig. 2a` · `Fig. 3a`) | Al³⁺ 가 Li⁺ 보다 작아 격자가 준다 (p.5) | 격자가 조금 준다 (y 0 → 0.15 에서 ≈ −0.3 % [카드 산술]). Li 를 빼기만 해도 줄 수 있어 자리를 정하지 못한다 |",
+      "context_minus1": "|---|---|---|",
+      "context_plus1": "| Rietveld (`Fig. S2` · `Table S1`) | \"to reveal the detailed structure and site\" (p.5) | **Al 이 정련 모형에 없다.** 원자는 Li1 · P1 · S1 · S2 · Cl1 다섯이고 점유가 전부 1 이다 → Li₆PS₅Cl 그대로다. 자리 · 공공 · 섞임 정보 0 |"
+    },
+    {
+      "idx": 30,
+      "row": 12,
+      "topic": "격자 변화의 부호",
+      "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+      "cited_line": 311,
+      "quoted_text": "섞임을 넣어야 수축이 맞는다",
+      "status": "EXACT_LINE_MATCH",
+      "found_lines": [
+        311
+      ],
+      "actual_line_text": "- **격자상수** (`Fig. 6a`): 실험 섞임 + Zn 모형의 오차 ≈ +0.008 Å · 섞임을 고정하면 ≈ +0.038 · 빈자리만 + 실험 섞임 ≈ −0.014 · 빈자리만 + 섞임 고정 ≈ +0.016 [판독]. 본문: 0.2 % 안 · RMSE 17 mÅ. → 섞임을 넣어야 수축이 맞는다. ⚠ 견준 실험값이 XRD 인지 NPD 인지 안 적혔는데 둘은 x = 0.1 에서 0.0073 Å 다르다 (9.9692 대 9.9619) — 오차 막대와 같은 크기다.",
+      "context_minus1": "",
+      "context_plus1": "- **vDOS** (`Fig. 6b`): 본문은 네 모드 (204 · 276 · 421 · 571) 를 재현했다고 쓰지만 **그림은 300 cm⁻¹ 위만** 보인다. 204 · 276 의 일치와 276 의 넓어짐은 그림으로 확인할 수 없다. 보이는 쪽은 421 이 맞고, 571 자리는 실제로 ≈ 555 · 583 두 봉우리 사이 골이다 [판독]. vDOS 의 세기는 Raman 세기가 아니다. 저자는 ∼100 cm⁻¹ 아래에도 큰 변화가 없어 격자가 물러진 흔적이 없다고 적는데 (*\"no detectable lattice softening with Zn incorporation\"* · p.10 [본문]), 이 구간도 그림에 없다."
+    }
+  ],
+  "paper_summary": {
+    "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite": {
+      "lines": 482,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "실험 대조 둘",
+        "읽는 온도"
+      ],
+      "tech_counts": {
+        "NMR": 62,
+        "Raman": 5,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 33,
+        "XPS": 0,
+        "DFT_calc": 3
+      }
+    },
+    "agarwal2026_umlip_applicability_domain_ssb_interfaces": {
+      "lines": 681,
+      "role": [],
+      "table_rows": [
+        "UMA 로 찾고 DFT 로 정한다"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 7,
+        "XPS": 0,
+        "DFT_calc": 120
+      }
+    },
+    "baer2026_li_metal_argyrodite_interface_stability_transport": {
+      "lines": 606,
+      "role": [],
+      "table_rows": [
+        "argyrodite 의 DFT 이완"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 6,
+        "XPS": 3,
+        "DFT_calc": 96
+      }
+    },
+    "banik2022_substitutions_oxidative_stability_argyrodite": {
+      "lines": 181,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 1,
+        "XPS": 0,
+        "DFT_calc": 17
+      }
+    },
+    "choi2022_cl_al_codoping_li6ps5cl_argyrodite": {
+      "lines": 418,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "격자 변화의 부호"
+      ],
+      "tech_counts": {
+        "NMR": 1,
+        "Raman": 6,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 15,
+        "XPS": 13,
+        "DFT_calc": 4
+      }
+    },
+    "choi2025_silver_exsolution_argyrodite_anode_free": {
+      "lines": 496,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 10,
+        "XPS": 10,
+        "DFT_calc": 58
+      }
+    },
+    "hartel2024_transition_metal_substitution_argyrodite_structure_transport": {
+      "lines": 458,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "실험 대조 둘",
+        "읽는 온도",
+        "격자 변화의 부호"
+      ],
+      "tech_counts": {
+        "NMR": 1,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 27,
+        "XPS": 16,
+        "DFT_calc": 3
+      }
+    },
+    "he2019_dft_for_battery_materials_review": {
+      "lines": 226,
+      "role": [],
+      "table_rows": [
+        "반응 에너지의 함수"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 2,
+        "XPS": 0,
+        "DFT_calc": 74
+      }
+    },
+    "he2023_halogen_chemistry_solid_electrolytes": {
+      "lines": 624,
+      "role": [],
+      "table_rows": [
+        "실험 대조 둘"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 7,
+        "XPS": 1,
+        "DFT_calc": 16
+      }
+    },
+    "hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling": {
+      "lines": 413,
+      "role": [
+        "NOT_IN_TABLE_OR_24"
+      ],
+      "table_rows": [],
+      "tech_counts": {
+        "NMR": 3,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 29,
+        "XPS": 0,
+        "DFT_calc": 4
+      }
+    },
+    "hwang2024_sn_substituted_argyrodite_air_stability_li_metal": {
+      "lines": 381,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 3,
+        "Raman": 18,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 21,
+        "XPS": 9,
+        "DFT_calc": 3
+      }
+    },
+    "jang2023_zno_cosubstitution_argyrodite": {
+      "lines": 633,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "도핑 조성의 전하 맞추기"
+      ],
+      "tech_counts": {
+        "NMR": 43,
+        "Raman": 7,
+        "XAS_EXAFS_XANES": 2,
+        "Neutron_Synch_Rietveld": 10,
+        "XPS": 13,
+        "DFT_calc": 7
+      }
+    },
+    "jang2025_thioarsenate_argyrodite_mlip_mechanism": {
+      "lines": 855,
+      "role": [],
+      "table_rows": [
+        "기준의 범위"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 10,
+        "XPS": 0,
+        "DFT_calc": 24
+      }
+    },
+    "jung2026_sio2_cosubstitution_mechanical_argyrodite": {
+      "lines": 490,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "argyrodite 의 DFT 이완"
+      ],
+      "tech_counts": {
+        "NMR": 8,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 6,
+        "XPS": 8,
+        "DFT_calc": 43
+      }
+    },
+    "kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability": {
+      "lines": 340,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 5,
+        "Raman": 6,
+        "XAS_EXAFS_XANES": 1,
+        "Neutron_Synch_Rietveld": 5,
+        "XPS": 1,
+        "DFT_calc": 4
+      }
+    },
+    "kansara2026_experiment_computation_integration_assb_review": {
+      "lines": 627,
+      "role": [],
+      "table_rows": [
+        "기준의 범위"
+      ],
+      "tech_counts": {
+        "NMR": 5,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 11,
+        "XPS": 1,
+        "DFT_calc": 151
+      }
+    },
+    "kraft2017_lattice_polarizability_argyrodite_Li6PS5X": {
+      "lines": 245,
+      "role": [],
+      "table_rows": [
+        "S 와 Cl 을 섞지 않은 호스트"
+      ],
+      "tech_counts": {
+        "NMR": 2,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 47,
+        "XPS": 0,
+        "DFT_calc": 10
+      }
+    },
+    "li2024_inf3_argyrodite_ultrathin_film": {
+      "lines": 808,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "두 자리를 견주는 식",
+        "격자 변화의 부호"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 9,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 15,
+        "XPS": 19,
+        "DFT_calc": 40
+      }
+    },
+    "li2025_cubr2_dualdoping_argyrodite": {
+      "lines": 201,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 6,
+        "Raman": 7,
+        "XAS_EXAFS_XANES": 6,
+        "Neutron_Synch_Rietveld": 13,
+        "XPS": 10,
+        "DFT_calc": 35
+      }
+    },
+    "liu2023_electron_redistribution_redox_resistible_mgf2": {
+      "lines": 221,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "두 자리를 견주는 식"
+      ],
+      "tech_counts": {
+        "NMR": 4,
+        "Raman": 5,
+        "XAS_EXAFS_XANES": 3,
+        "Neutron_Synch_Rietveld": 11,
+        "XPS": 4,
+        "DFT_calc": 27
+      }
+    },
+    "liu2024_pband_center_sbo_dual_interface": {
+      "lines": 485,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 8,
+        "Raman": 10,
+        "XAS_EXAFS_XANES": 11,
+        "Neutron_Synch_Rietveld": 20,
+        "XPS": 21,
+        "DFT_calc": 59
+      }
+    },
+    "liyaru_gaf3_codoping_argyrodite": {
+      "lines": 681,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 1,
+        "Raman": 12,
+        "XAS_EXAFS_XANES": 1,
+        "Neutron_Synch_Rietveld": 15,
+        "XPS": 20,
+        "DFT_calc": 16
+      }
+    },
+    "lynch2026_greenkubo_mlip_conductivity_thesis": {
+      "lines": 691,
+      "role": [],
+      "table_rows": [],
+      "tech_counts": {
+        "NMR": 1,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 4,
+        "XPS": 0,
+        "DFT_calc": 27
+      }
+    },
+    "ma2024_sb_doping_lpsc_conductivity": {
+      "lines": 263,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 8,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 6,
+        "XPS": 14,
+        "DFT_calc": 33
+      }
+    },
+    "miara2015_llzo_cation_dopants_cathode_interphases": {
+      "lines": 511,
+      "role": [],
+      "table_rows": [
+        "기준의 범위"
+      ],
+      "tech_counts": {
+        "NMR": 2,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 11,
+        "XPS": 0,
+        "DFT_calc": 26
+      }
+    },
+    "muy2025_li7ps6_dopant_engineering_conductivity": {
+      "lines": 656,
+      "role": [],
+      "table_rows": [
+        "두 자리를 견주는 식"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 9,
+        "XPS": 0,
+        "DFT_calc": 40
+      }
+    },
+    "nosrati2026_anion_engineering_sulfide_se_review": {
+      "lines": 719,
+      "role": [],
+      "table_rows": [
+        "실험 대조 둘"
+      ],
+      "tech_counts": {
+        "NMR": 3,
+        "Raman": 6,
+        "XAS_EXAFS_XANES": 1,
+        "Neutron_Synch_Rietveld": 9,
+        "XPS": 5,
+        "DFT_calc": 38
+      }
+    },
+    "rao2025_iodide_argyrodite": {
+      "lines": 183,
+      "role": [],
+      "table_rows": [
+        "기준의 범위"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 4,
+        "XPS": 0,
+        "DFT_calc": 68
+      }
+    },
+    "seol2023_ga_substitution_li6ps5cl_moisture_stability": {
+      "lines": 386,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "읽는 온도"
+      ],
+      "tech_counts": {
+        "NMR": 10,
+        "Raman": 26,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 10,
+        "XPS": 9,
+        "DFT_calc": 3
+      }
+    },
+    "shanbhag2026_zn_incorporation_li6ps5x_argyrodite": {
+      "lines": 558,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "격자 변화의 부호"
+      ],
+      "tech_counts": {
+        "NMR": 39,
+        "Raman": 16,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 19,
+        "XPS": 2,
+        "DFT_calc": 21
+      }
+    },
+    "taklu2021_cucl_dualdoping_air_stability_argyrodite": {
+      "lines": 265,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 10,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 11,
+        "XPS": 15,
+        "DFT_calc": 28
+      }
+    },
+    "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent": {
+      "lines": 477,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "도핑 조성의 전하 맞추기"
+      ],
+      "tech_counts": {
+        "NMR": 16,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 14,
+        "XPS": 0,
+        "DFT_calc": 4
+      }
+    },
+    "wang2025_electronic_localization_yo_argyrodite": {
+      "lines": 869,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "두 자리를 견주는 식",
+        "읽는 온도"
+      ],
+      "tech_counts": {
+        "NMR": 0,
+        "Raman": 4,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 30,
+        "XPS": 21,
+        "DFT_calc": 41
+      }
+    },
+    "wu2026_ta_argyrodite_selfpassivating": {
+      "lines": 775,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "셀과 농도",
+        "argyrodite 의 DFT 이완"
+      ],
+      "tech_counts": {
+        "NMR": 28,
+        "Raman": 5,
+        "XAS_EXAFS_XANES": 12,
+        "Neutron_Synch_Rietveld": 17,
+        "XPS": 14,
+        "DFT_calc": 56
+      }
+    },
+    "xu2026_ndo_codoping_argyrodite": {
+      "lines": 241,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리"
+      ],
+      "tech_counts": {
+        "NMR": 5,
+        "Raman": 8,
+        "XAS_EXAFS_XANES": 4,
+        "Neutron_Synch_Rietveld": 8,
+        "XPS": 13,
+        "DFT_calc": 15
+      }
+    },
+    "yang2025_lao_dualdoping_argyrodite_lacl3": {
+      "lines": 244,
+      "role": [
+        "EXP_24:P_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "읽는 온도",
+        "격자 변화의 부호"
+      ],
+      "tech_counts": {
+        "NMR": 2,
+        "Raman": 3,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 15,
+        "XPS": 21,
+        "DFT_calc": 10
+      }
+    },
+    "zhang2020_al_substitution_li6ps5br_argyrodite": {
+      "lines": 451,
+      "role": [
+        "EXP_24:Li_자리_식"
+      ],
+      "table_rows": [
+        "금속이 앉는 자리",
+        "실험 대조 둘"
+      ],
+      "tech_counts": {
+        "NMR": 2,
+        "Raman": 0,
+        "XAS_EXAFS_XANES": 0,
+        "Neutron_Synch_Rietveld": 25,
+        "XPS": 0,
+        "DFT_calc": 6
+      }
+    }
+  }
+}

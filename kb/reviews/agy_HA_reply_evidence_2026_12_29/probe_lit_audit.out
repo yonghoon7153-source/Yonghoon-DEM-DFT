@@ -1,0 +1,67 @@
+=== 1. INVENTORY: 37 .md files in <litdb/papers> ===
+  Cited slugs in table+groups: 36 | missing from litdb dir: [] | extra in dir (e.g., 어긋나는_논문/other): ['hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling']
+  Total inline quotes in 근거_논문.표: 30
+  24 exp site papers: 8 Li_자리_식 + 16 P_자리_식 = 24
+
+=== 2. INLINE QUOTE VERIFICATION (ALL 27 QUOTES) ===
+  [ 1] EXACT_LINE_MATCH                 | hartel2024_transition_metal_substitution_argyrodite_structure_transport:L192 (금속이 앉는 자리)
+  [ 2] EXACT_LINE_MATCH                 | shanbhag2026_zn_incorporation_li6ps5x_argyrodite:L27 (금속이 앉는 자리)
+  [ 3] EXACT_LINE_MATCH                 | jang2023_zno_cosubstitution_argyrodite:L81 (금속이 앉는 자리)
+  [ 4] EXACT_LINE_MATCH                 | adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite:L204 (금속이 앉는 자리)
+  [ 5] EXACT_LINE_MATCH                 | choi2022_cl_al_codoping_li6ps5cl_argyrodite:L134 (금속이 앉는 자리)
+  [ 6] EXACT_LINE_MATCH                 | seol2023_ga_substitution_li6ps5cl_moisture_stability:L128 (금속이 앉는 자리)
+  [ 7] EXACT_LINE_MATCH                 | yang2025_lao_dualdoping_argyrodite_lacl3:L72 (금속이 앉는 자리)
+  [ 8] EXACT_LINE_MATCH                 | jung2026_sio2_cosubstitution_mechanical_argyrodite:L427 (금속이 앉는 자리)
+  [ 9] EXACT_LINE_MATCH                 | lynch2026_greenkubo_mlip_conductivity_thesis:L151 (금속이 앉는 자리)
+  [10] EXACT_LINE_MATCH                 | hartel2024_transition_metal_substitution_argyrodite_structure_transport:L37 (실험 대조 둘)
+  [11] EXACT_LINE_MATCH                 | he2023_halogen_chemistry_solid_electrolytes:L377 (실험 대조 둘)
+  [12] EXACT_LINE_MATCH                 | zhang2020_al_substitution_li6ps5br_argyrodite:L188 (실험 대조 둘)
+  [13] EXACT_LINE_MATCH                 | adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite:L349 (실험 대조 둘)
+  [14] EXACT_LINE_MATCH                 | li2024_inf3_argyrodite_ultrathin_film:L539 (두 자리를 견주는 식)
+  [15] EXACT_LINE_MATCH                 | wang2025_electronic_localization_yo_argyrodite:L190 (두 자리를 견주는 식)
+  [16] EXACT_LINE_MATCH                 | liu2023_electron_redistribution_redox_resistible_mgf2:L40 (두 자리를 견주는 식)
+  [17] EXACT_LINE_MATCH                 | muy2025_li7ps6_dopant_engineering_conductivity:L135 (두 자리를 견주는 식)
+  [18] EXACT_LINE_MATCH                 | miara2015_llzo_cation_dopants_cathode_interphases:L96 (기준의 범위)
+  [19] EXACT_LINE_MATCH                 | kansara2026_experiment_computation_integration_assb_review:L105 (기준의 범위)
+  [20] EXACT_LINE_MATCH                 | rao2025_iodide_argyrodite:L51 (기준의 범위)
+  [21] EXACT_LINE_MATCH                 | he2019_dft_for_battery_materials_review:L118 (반응 에너지의 함수)
+  [22] EXACT_LINE_MATCH                 | hartel2024_transition_metal_substitution_argyrodite_structure_transport:L36 (읽는 온도)
+  [23] EXACT_LINE_MATCH                 | seol2023_ga_substitution_li6ps5cl_moisture_stability:L43 (읽는 온도)
+  [24] EXACT_LINE_MATCH                 | wu2026_ta_argyrodite_selfpassivating:L221 (셀과 농도)
+  [25] EXACT_LINE_MATCH                 | kraft2017_lattice_polarizability_argyrodite_Li6PS5X:L50 (S 와 Cl 을 섞지 않은 호스트)
+  [26] EXACT_LINE_MATCH                 | hartel2024_transition_metal_substitution_argyrodite_structure_transport:L191 (격자 변화의 부호)
+  [27] EXACT_LINE_MATCH                 | li2024_inf3_argyrodite_ultrathin_film:L86 (격자 변화의 부호)
+  [28] EXACT_LINE_MATCH                 | yang2025_lao_dualdoping_argyrodite_lacl3:L71 (격자 변화의 부호)
+  [29] EXACT_LINE_MATCH                 | choi2022_cl_al_codoping_li6ps5cl_argyrodite:L129 (격자 변화의 부호)
+  [30] EXACT_LINE_MATCH                 | shanbhag2026_zn_incorporation_li6ps5x_argyrodite:L311 (격자 변화의 부호)
+
+  QUOTE SUMMARY: exact_line=30/30, line_drift=0/30, mismatch=0/30
+
+=== 3. TECH SIGNAL MATRIX ACROSS THE 24 EXP SITE-CLAIM PAPERS ===
+  Group  Slug                                             |  NMR  Ram  XAS Riet  XPS  DFT
+  Li_식   hartel2024_transition_metal_substitution_argyrod |    1    0    0   27   16    3
+  Li_식   shanbhag2026_zn_incorporation_li6ps5x_argyrodite |   39   16    0   19    2   21
+  Li_식   jang2023_zno_cosubstitution_argyrodite           |   43    7    2   10   13    7
+  Li_식   adeli2021_aliovalent_cation_substitution_mechani |   62    5    0   33    0    3
+  Li_식   zhang2020_al_substitution_li6ps5br_argyrodite    |    2    0    0   25    0    6
+  Li_식   choi2022_cl_al_codoping_li6ps5cl_argyrodite      |    1    6    0   15   13    4
+  Li_식   toan2024_ac_conductivity_mechanochemical_li6ps5c |   16    0    0   14    0    4
+  Li_식   choi2025_silver_exsolution_argyrodite_anode_free |    0    0    0   10   10   58
+  P_식    seol2023_ga_substitution_li6ps5cl_moisture_stabi |   10   26    0   10    9    3
+  P_식    liyaru_gaf3_codoping_argyrodite                  |    1   12    1   15   20   16
+  P_식    li2024_inf3_argyrodite_ultrathin_film            |    0    9    0   15   19   40
+  P_식    wang2025_electronic_localization_yo_argyrodite   |    0    4    0   30   21   41
+  P_식    yang2025_lao_dualdoping_argyrodite_lacl3         |    2    3    0   15   21   10
+  P_식    xu2026_ndo_codoping_argyrodite                   |    5    8    4    8   13   15
+  P_식    jung2026_sio2_cosubstitution_mechanical_argyrodi |    8    0    0    6    8   43
+  P_식    liu2023_electron_redistribution_redox_resistible |    4    5    3   11    4   27
+  P_식    li2025_cubr2_dualdoping_argyrodite               |    6    7    6   13   10   35
+  P_식    taklu2021_cucl_dualdoping_air_stability_argyrodi |    0   10    0   11   15   28
+  P_식    wu2026_ta_argyrodite_selfpassivating             |   28    5   12   17   14   56
+  P_식    liu2024_pband_center_sbo_dual_interface          |    8   10   11   20   21   59
+  P_식    hwang2024_sn_substituted_argyrodite_air_stabilit |    3   18    0   21    9    3
+  P_식    kang2023_sn_substituted_li6ps5cl_interfacial_atm |    5    6    1    5    1    4
+  P_식    ma2024_sb_doping_lpsc_conductivity               |    0    8    0    6   14   33
+  P_식    banik2022_substitutions_oxidative_stability_argy |    0    0    0    1    0   17
+
+Saved JSON to <out>/probe_lit_audit_results.json and detailed evidence extract to <out>/lit_37_evidence_extract.txt

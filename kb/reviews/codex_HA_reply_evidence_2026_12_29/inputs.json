@@ -1,0 +1,500 @@
+{
+  "commit": "e02f324d37e0dcfbef5ab34bdc731ec328a9dc7e",
+  "repository": "yonghoon7153-source/Yonghoon-DEM-DFT",
+  "request_sha256": "6a91615bcf1f53ea1a7e62f69dc7afce489dc4f6fb4051cf7477450a59342ade",
+  "files": [
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",
+    "db/structures/comp1_V0_k444.xyz",
+    "db/properties/b2o3_site_dft_stage2_read_2026_12_22.json",
+    "db/properties/b2o3_site_dft_closed_2026_12_24.json",
+    "db/properties/nd_q123_closed_2026_11_03.json"
+  ],
+  "blobs": {
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json": "83fcba1f8ef052c77dfa65509e56d12bbebf238d",
+    "db/structures/comp1_V0_k444.xyz": "d9f2a77a5a64f4330becfa80ea034d142b044e58",
+    "db/properties/b2o3_site_dft_stage2_read_2026_12_22.json": "79fd9d062f3d5014d286dcda0444b7533fb51308",
+    "db/properties/b2o3_site_dft_closed_2026_12_24.json": "c158ed3de589ebe3b3813a5b78a12259b97ae8da",
+    "db/properties/nd_q123_closed_2026_11_03.json": "bfbde289c5b8e1ebea608cec101057565bcbbbc8",
+    "litdb/papers/hartel2024_transition_metal_substitution_argyrodite_structure_transport.md": "61a28136446b05367fcc1b315c14889e24ed3940",
+    "litdb/papers/shanbhag2026_zn_incorporation_li6ps5x_argyrodite.md": "bd3a0e6c5d2f5529c74c2f1d8a456e7bb372acab",
+    "litdb/papers/jang2023_zno_cosubstitution_argyrodite.md": "3b177828b4e1b562540fe26e34370131824737f1",
+    "litdb/papers/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md": "e6716023d7fabdb65f3cc45f233df58f47742d7d",
+    "litdb/papers/zhang2020_al_substitution_li6ps5br_argyrodite.md": "247c1a04b3a209498031a92d198cb1b65d042a89",
+    "litdb/papers/choi2022_cl_al_codoping_li6ps5cl_argyrodite.md": "e6a62ac6aa4d178fe3bb2f3e407a7c747632ee33",
+    "litdb/papers/toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent.md": "79f7b5a208aee48b6c73e3b01feb88e098836066",
+    "litdb/papers/choi2025_silver_exsolution_argyrodite_anode_free.md": "f25bca724235a93b944bd6f075d63b4f477b361f",
+    "litdb/papers/seol2023_ga_substitution_li6ps5cl_moisture_stability.md": "68779072b507681bd5bd386281b327dced97bb6e",
+    "litdb/papers/liyaru_gaf3_codoping_argyrodite.md": "2fb48767a6d4031873f2ca6015945a7e2a153591",
+    "litdb/papers/li2024_inf3_argyrodite_ultrathin_film.md": "78c9b62dff752b01bc2ada4b7e9f778c0e27c45e",
+    "litdb/papers/wang2025_electronic_localization_yo_argyrodite.md": "57550638e4e089d8ffea71dfa77792af0584dc31",
+    "litdb/papers/yang2025_lao_dualdoping_argyrodite_lacl3.md": "c0fc08f6ca15fc3619873ea0090c0b6453df402f",
+    "litdb/papers/xu2026_ndo_codoping_argyrodite.md": "a15a0ccddb76635ccb63334a107d83f2233beffb",
+    "litdb/papers/jung2026_sio2_cosubstitution_mechanical_argyrodite.md": "cab04bd0af8dcec5d0ecaf73a1e9899d66eb87ea",
+    "litdb/papers/liu2023_electron_redistribution_redox_resistible_mgf2.md": "276bdae3f82b6fcbc710fde0bc0da5320af79e24",
+    "litdb/papers/li2025_cubr2_dualdoping_argyrodite.md": "4b1c81ec78f72b05d0709eb7d02082082dc98b1e",
+    "litdb/papers/taklu2021_cucl_dualdoping_air_stability_argyrodite.md": "46ccd0811b564e3ecd6e6e00d59f8d81b3063798",
+    "litdb/papers/wu2026_ta_argyrodite_selfpassivating.md": "a901a948064de4bb678b7ec6a408be707c744721",
+    "litdb/papers/liu2024_pband_center_sbo_dual_interface.md": "705414e574f92accedf1159a49c0c4616b9b31a3",
+    "litdb/papers/hwang2024_sn_substituted_argyrodite_air_stability_li_metal.md": "3d16827c201a07ef5930b82a3e5e5a20c46d968d",
+    "litdb/papers/kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability.md": "d153f999102c1f6d707b3b5fb570818d3f915271",
+    "litdb/papers/ma2024_sb_doping_lpsc_conductivity.md": "ed7a6ee5e95bb03f3e38f6a771fc88bacfd7ebd5",
+    "litdb/papers/banik2022_substitutions_oxidative_stability_argyrodite.md": "99784f3614529218945ca1a3b3767abe5cfc02d2",
+    "litdb/papers/he2023_halogen_chemistry_solid_electrolytes.md": "3c4cc73bbafed0fae60285cd01857320dbca678c",
+    "litdb/papers/nosrati2026_anion_engineering_sulfide_se_review.md": "8a16bc35e3dbb49e2cfad39c7e484e7a2b9cb809",
+    "litdb/papers/muy2025_li7ps6_dopant_engineering_conductivity.md": "5e592d9b6a3b2d1ee225e4e61d0059be09a099ad",
+    "litdb/papers/miara2015_llzo_cation_dopants_cathode_interphases.md": "24aa9c0cb2e28dc48b92c3dcb3e2f24b1d904bd9",
+    "litdb/papers/kansara2026_experiment_computation_integration_assb_review.md": "312fe9c7437c29c35fda166d197017eafe81ba8b",
+    "litdb/papers/rao2025_iodide_argyrodite.md": "c3fa6101603d27f192595e1b1016393a9dbd547f",
+    "litdb/papers/jang2025_thioarsenate_argyrodite_mlip_mechanism.md": "31e22f905cebfcef01d393f9ee6d047d6f4fa326",
+    "litdb/papers/he2019_dft_for_battery_materials_review.md": "33f9db865b3abccec473222a6b274d3f452c3f37",
+    "litdb/papers/baer2026_li_metal_argyrodite_interface_stability_transport.md": "d40f4d6fea90e2a0bae7a9e429b423fe601fc9b2",
+    "litdb/papers/agarwal2026_umlip_applicability_domain_ssb_interfaces.md": "c522872a8fcb96bf27c98c340cd1d2c8fbbe27eb",
+    "litdb/papers/kraft2017_lattice_polarizability_argyrodite_Li6PS5X.md": "c64b2c7681ecd590adf3a67a21fe4093546a7545",
+    "litdb/papers/hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling.md": "3d7a56559735361b804fe798af69f81e895ad3fd",
+    "litdb/papers/lynch2026_greenkubo_mlip_conductivity_thesis.md": "721258c4b07c8f51799911e81102320642d266ce"
+  },
+  "litdb": [
+    {
+      "i": 0,
+      "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+      "doi": "10.1021/acs.chemmater.4c02281",
+      "sha": "61a28136446b05367fcc1b315c14889e24ed3940",
+      "lines": 459
+    },
+    {
+      "i": 1,
+      "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+      "doi": "10.1021/acs.chemmater.6c01878",
+      "sha": "bd3a0e6c5d2f5529c74c2f1d8a456e7bb372acab",
+      "lines": 559
+    },
+    {
+      "i": 2,
+      "slug": "jang2023_zno_cosubstitution_argyrodite",
+      "doi": "10.1016/j.jallcom.2023.170273",
+      "sha": "3b177828b4e1b562540fe26e34370131824737f1",
+      "lines": 634
+    },
+    {
+      "i": 3,
+      "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+      "doi": "10.1021/acs.chemmater.0c03090",
+      "sha": "e6716023d7fabdb65f3cc45f233df58f47742d7d",
+      "lines": 483
+    },
+    {
+      "i": 4,
+      "slug": "zhang2020_al_substitution_li6ps5br_argyrodite",
+      "doi": "10.1016/j.jpowsour.2019.227601",
+      "sha": "247c1a04b3a209498031a92d198cb1b65d042a89",
+      "lines": 452
+    },
+    {
+      "i": 5,
+      "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+      "doi": "10.3390/nano12244355",
+      "sha": "e6a62ac6aa4d178fe3bb2f3e407a7c747632ee33",
+      "lines": 419
+    },
+    {
+      "i": 6,
+      "slug": "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent",
+      "doi": "10.1039/d4ra02621g",
+      "sha": "79f7b5a208aee48b6c73e3b01feb88e098836066",
+      "lines": 478
+    },
+    {
+      "i": 7,
+      "slug": "choi2025_silver_exsolution_argyrodite_anode_free",
+      "doi": "10.1038/s41467-025-61074-9",
+      "sha": "f25bca724235a93b944bd6f075d63b4f477b361f",
+      "lines": 497
+    },
+    {
+      "i": 8,
+      "slug": "seol2023_ga_substitution_li6ps5cl_moisture_stability",
+      "doi": "10.1016/j.electacta.2022.141757",
+      "sha": "68779072b507681bd5bd386281b327dced97bb6e",
+      "lines": 387
+    },
+    {
+      "i": 9,
+      "slug": "liyaru_gaf3_codoping_argyrodite",
+      "doi": "10.34133/energymatadv.0227",
+      "sha": "2fb48767a6d4031873f2ca6015945a7e2a153591",
+      "lines": 682
+    },
+    {
+      "i": 10,
+      "slug": "li2024_inf3_argyrodite_ultrathin_film",
+      "doi": "10.1002/aenm.202402929",
+      "sha": "78c9b62dff752b01bc2ada4b7e9f778c0e27c45e",
+      "lines": 809
+    },
+    {
+      "i": 11,
+      "slug": "wang2025_electronic_localization_yo_argyrodite",
+      "doi": "10.1002/anie.202501411",
+      "sha": "57550638e4e089d8ffea71dfa77792af0584dc31",
+      "lines": 870
+    },
+    {
+      "i": 12,
+      "slug": "yang2025_lao_dualdoping_argyrodite_lacl3",
+      "doi": "10.1016/j.electacta.2025.146619",
+      "sha": "c0fc08f6ca15fc3619873ea0090c0b6453df402f",
+      "lines": 245
+    },
+    {
+      "i": 13,
+      "slug": "xu2026_ndo_codoping_argyrodite",
+      "doi": "10.1016/j.nanoen.2026.112246",
+      "sha": "a15a0ccddb76635ccb63334a107d83f2233beffb",
+      "lines": 242
+    },
+    {
+      "i": 14,
+      "slug": "jung2026_sio2_cosubstitution_mechanical_argyrodite",
+      "doi": "10.1002/adfm.78249",
+      "sha": "cab04bd0af8dcec5d0ecaf73a1e9899d66eb87ea",
+      "lines": 491
+    },
+    {
+      "i": 15,
+      "slug": "liu2023_electron_redistribution_redox_resistible_mgf2",
+      "doi": "10.1002/anie.202302655",
+      "sha": "276bdae3f82b6fcbc710fde0bc0da5320af79e24",
+      "lines": 222
+    },
+    {
+      "i": 16,
+      "slug": "li2025_cubr2_dualdoping_argyrodite",
+      "doi": "10.1016/j.ensm.2025.104221",
+      "sha": "4b1c81ec78f72b05d0709eb7d02082082dc98b1e",
+      "lines": 202
+    },
+    {
+      "i": 17,
+      "slug": "taklu2021_cucl_dualdoping_air_stability_argyrodite",
+      "doi": "10.1016/j.nanoen.2021.106542",
+      "sha": "46ccd0811b564e3ecd6e6e00d59f8d81b3063798",
+      "lines": 266
+    },
+    {
+      "i": 18,
+      "slug": "wu2026_ta_argyrodite_selfpassivating",
+      "doi": "10.1002/anie.202523225",
+      "sha": "a901a948064de4bb678b7ec6a408be707c744721",
+      "lines": 776
+    },
+    {
+      "i": 19,
+      "slug": "liu2024_pband_center_sbo_dual_interface",
+      "doi": "10.1002/adfm.202412144",
+      "sha": "705414e574f92accedf1159a49c0c4616b9b31a3",
+      "lines": 486
+    },
+    {
+      "i": 20,
+      "slug": "hwang2024_sn_substituted_argyrodite_air_stability_li_metal",
+      "doi": "10.1021/acsaem.4c02036",
+      "sha": "3d16827c201a07ef5930b82a3e5e5a20c46d968d",
+      "lines": 382
+    },
+    {
+      "i": 21,
+      "slug": "kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability",
+      "doi": "10.3390/ma16072751",
+      "sha": "d153f999102c1f6d707b3b5fb570818d3f915271",
+      "lines": 341
+    },
+    {
+      "i": 22,
+      "slug": "ma2024_sb_doping_lpsc_conductivity",
+      "doi": "10.1039/d4ta03873h",
+      "sha": "ed7a6ee5e95bb03f3e38f6a771fc88bacfd7ebd5",
+      "lines": 264
+    },
+    {
+      "i": 23,
+      "slug": "banik2022_substitutions_oxidative_stability_argyrodite",
+      "doi": null,
+      "sha": "99784f3614529218945ca1a3b3767abe5cfc02d2",
+      "lines": 182
+    },
+    {
+      "i": 24,
+      "slug": "he2023_halogen_chemistry_solid_electrolytes",
+      "doi": "10.1038/s41570-023-00541-7",
+      "sha": "3c4cc73bbafed0fae60285cd01857320dbca678c",
+      "lines": 625
+    },
+    {
+      "i": 25,
+      "slug": "nosrati2026_anion_engineering_sulfide_se_review",
+      "doi": "10.1002/smll.76005",
+      "sha": "8a16bc35e3dbb49e2cfad39c7e484e7a2b9cb809",
+      "lines": 720
+    },
+    {
+      "i": 26,
+      "slug": "muy2025_li7ps6_dopant_engineering_conductivity",
+      "doi": "10.1021/acs.chemmater.4c01049",
+      "sha": "5e592d9b6a3b2d1ee225e4e61d0059be09a099ad",
+      "lines": 657
+    },
+    {
+      "i": 27,
+      "slug": "miara2015_llzo_cation_dopants_cathode_interphases",
+      "doi": "10.1021/acs.chemmater.5b01023",
+      "sha": "24aa9c0cb2e28dc48b92c3dcb3e2f24b1d904bd9",
+      "lines": 512
+    },
+    {
+      "i": 28,
+      "slug": "kansara2026_experiment_computation_integration_assb_review",
+      "doi": "10.1039/d6ta02406h",
+      "sha": "312fe9c7437c29c35fda166d197017eafe81ba8b",
+      "lines": 628
+    },
+    {
+      "i": 29,
+      "slug": "rao2025_iodide_argyrodite",
+      "doi": "10.1039/d5tc00529a",
+      "sha": "c3fa6101603d27f192595e1b1016393a9dbd547f",
+      "lines": 184
+    },
+    {
+      "i": 30,
+      "slug": "jang2025_thioarsenate_argyrodite_mlip_mechanism",
+      "doi": "10.1039/d5ta05538e",
+      "sha": "31e22f905cebfcef01d393f9ee6d047d6f4fa326",
+      "lines": 856
+    },
+    {
+      "i": 31,
+      "slug": "he2019_dft_for_battery_materials_review",
+      "doi": "10.1002/eem.12056",
+      "sha": "33f9db865b3abccec473222a6b274d3f452c3f37",
+      "lines": 227
+    },
+    {
+      "i": 32,
+      "slug": "baer2026_li_metal_argyrodite_interface_stability_transport",
+      "doi": "10.1039/D6TA00922K",
+      "sha": "d40f4d6fea90e2a0bae7a9e429b423fe601fc9b2",
+      "lines": 607
+    },
+    {
+      "i": 33,
+      "slug": "agarwal2026_umlip_applicability_domain_ssb_interfaces",
+      "doi": "10.26434/chemrxiv.15011777/v1",
+      "sha": "c522872a8fcb96bf27c98c340cd1d2c8fbbe27eb",
+      "lines": 682
+    },
+    {
+      "i": 34,
+      "slug": "kraft2017_lattice_polarizability_argyrodite_Li6PS5X",
+      "doi": "10.1021/jacs.7b06327",
+      "sha": "c64b2c7681ecd590adf3a67a21fe4093546a7545",
+      "lines": 246
+    },
+    {
+      "i": 35,
+      "slug": "hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling",
+      "doi": "10.1039/d0ra02545c",
+      "sha": "3d7a56559735361b804fe798af69f81e895ad3fd",
+      "lines": 414
+    },
+    {
+      "i": 36,
+      "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+      "doi": null,
+      "sha": "721258c4b07c8f51799911e81102320642d266ce",
+      "lines": 692
+    }
+  ],
+  "quoted_line_matches": [
+    {
+      "i": 0,
+      "ref_line": 192,
+      "exact": true,
+      "first_matching_line": 192
+    },
+    {
+      "i": 1,
+      "ref_line": 27,
+      "exact": true,
+      "first_matching_line": 27
+    },
+    {
+      "i": 2,
+      "ref_line": 81,
+      "exact": true,
+      "first_matching_line": 81
+    },
+    {
+      "i": 3,
+      "ref_line": 204,
+      "exact": true,
+      "first_matching_line": 204
+    },
+    {
+      "i": 5,
+      "ref_line": 134,
+      "exact": true,
+      "first_matching_line": 134
+    },
+    {
+      "i": 8,
+      "ref_line": 128,
+      "exact": true,
+      "first_matching_line": 128
+    },
+    {
+      "i": 12,
+      "ref_line": 72,
+      "exact": true,
+      "first_matching_line": 72
+    },
+    {
+      "i": 14,
+      "ref_line": 427,
+      "exact": true,
+      "first_matching_line": 427
+    },
+    {
+      "i": 36,
+      "ref_line": 151,
+      "exact": true,
+      "first_matching_line": 151
+    },
+    {
+      "i": 0,
+      "ref_line": 37,
+      "exact": true,
+      "first_matching_line": 37
+    },
+    {
+      "i": 24,
+      "ref_line": 377,
+      "exact": true,
+      "first_matching_line": 377
+    },
+    {
+      "i": 4,
+      "ref_line": 188,
+      "exact": true,
+      "first_matching_line": 188
+    },
+    {
+      "i": 3,
+      "ref_line": 349,
+      "exact": true,
+      "first_matching_line": 349
+    },
+    {
+      "i": 10,
+      "ref_line": 539,
+      "exact": true,
+      "first_matching_line": 539
+    },
+    {
+      "i": 11,
+      "ref_line": 190,
+      "exact": true,
+      "first_matching_line": 190
+    },
+    {
+      "i": 15,
+      "ref_line": 40,
+      "exact": true,
+      "first_matching_line": 40
+    },
+    {
+      "i": 26,
+      "ref_line": 135,
+      "exact": true,
+      "first_matching_line": 135
+    },
+    {
+      "i": 27,
+      "ref_line": 96,
+      "exact": true,
+      "first_matching_line": 96
+    },
+    {
+      "i": 28,
+      "ref_line": 105,
+      "exact": true,
+      "first_matching_line": 105
+    },
+    {
+      "i": 29,
+      "ref_line": 51,
+      "exact": true,
+      "first_matching_line": 51
+    },
+    {
+      "i": 31,
+      "ref_line": 118,
+      "exact": true,
+      "first_matching_line": 118
+    },
+    {
+      "i": 0,
+      "ref_line": 36,
+      "exact": true,
+      "first_matching_line": 36
+    },
+    {
+      "i": 8,
+      "ref_line": 43,
+      "exact": true,
+      "first_matching_line": 43
+    },
+    {
+      "i": 18,
+      "ref_line": 221,
+      "exact": true,
+      "first_matching_line": 221
+    },
+    {
+      "i": 34,
+      "ref_line": 50,
+      "exact": true,
+      "first_matching_line": 50
+    },
+    {
+      "i": 0,
+      "ref_line": 191,
+      "exact": true,
+      "first_matching_line": 191
+    },
+    {
+      "i": 10,
+      "ref_line": 86,
+      "exact": true,
+      "first_matching_line": 86
+    },
+    {
+      "i": 12,
+      "ref_line": 71,
+      "exact": true,
+      "first_matching_line": 71
+    },
+    {
+      "i": 5,
+      "ref_line": 129,
+      "exact": true,
+      "first_matching_line": 129
+    },
+    {
+      "i": 1,
+      "ref_line": 311,
+      "exact": true,
+      "first_matching_line": 311
+    }
+  ],
+  "note": "i indexes the 37 repository notes, not primary-paper verification. Exact matches checked at the cited lines. input xyz contains only the original cell, species and coordinates. Original provenance path and energy attribute omitted."
+}

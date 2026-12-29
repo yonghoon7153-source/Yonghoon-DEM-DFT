@@ -33,7 +33,7 @@
 | 그림에서 따로 보이는 것은 | Ba · Zn · Y 무늬에 27.1–27.2° 의 작은 봉우리 [판독]. 원문은 말하지 않는다. 짝 논문은 같은 자리를 Li₂S 라고 적었다 | §5.2 |
 | 열처리를 했나 | **안 했다** (550 rpm · 20 h 볼밀만) | p.2 · `txt_p2_synthesis_550rpm_20h_no_heat` |
 | σ 는 얼마나 올랐나 | 25 °C 1.25 → 2.36 mS/cm (Al 0.02). 단 이 '25 °C' 는 잰 온도가 아니라 20–110 °C 직선에서 뽑은 값으로 보인다 (§6b) | p.6 · `Fig. 3` d |
-| 꼭 조심할 것 | ① `Fig. 1` 에서 **라벨이 다른 무늬들이 잡음까지 겹쳐 보인다** — Ca 0.005 ↔ Ca 0.03 ↔ Mg 0.03 · Ca 0.1 ↔ Al 0.02 (§5.4) ② **Ca 0.03 의 전기 그림 셋이 Ca 0.002 의 SI 그림 셋과 겹쳐 보인다** (§9 ②) ③ 격자 상수의 변화 (0.005 Å) 에 오차가 없다 (§5.3) | §5 · §9 |
+| 꼭 조심할 것 | ① `Fig. 1` 의 회절 그림에 확인할 점이 있다 (§5.4) ② **Ca 0.03 의 전기 그림 셋이 Ca 0.002 의 SI 그림 셋과 겹쳐 보인다** (§9 ②) ③ 격자 상수의 변화 (0.005 Å) 에 오차가 없다 (§5.3) | §5 · §9 |
 
 비유 하나: 저울이 0.5 g 줄었다고 할 때, 그 0.5 g 을 읽으려면 저울의 오차부터 알아야 한다. 이 논문의 0.005 Å 이 그 0.5 g 이다. 진짜 변화일 수도 있지만 오차가 적혀 있지 않아 이 자료만으로는 가를 수 없다.
 
@@ -57,14 +57,14 @@ Li₆₋ₐM₍ₐ⁄ₙ₎PS₅Cl 을 염화물 원료로 **볼밀만** 해서 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | 없음 (무치환) | Li2S · P2S5 · LiCl | Li6PS5Cl | 0 | 해당 없음 · a0 9.8401 Å (Table 1) | 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a · Fig. 1b (맨 아래 · 두 칸이 같은 무늬) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.0° 근처의 낮은 언덕은 잡음 크기 (≈1 배 · 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "The a0 of Li6PS5Cl was 9.8401 Å and was consistent with the reported 9.8397(4) Å of Li6PS5Cl prepared via the mechanochemical method." (p.3) |
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.996Ca0.002PS5Cl (Fig. 3a · 3b) = Li5.96Ca0.002PS5Cl (p.4 · p.6 · p.7 · Table 2 · Table S1 · Fig. S1a · S3a · S5a) | 0.002 ([카드 산술] 5.996 + 2×0.002 = 6.000 전하 맞음 · 5.96 + 2×0.002 = 5.964 안 맞음 → 5.96 은 오기로 보임) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: 이 조성의 a0 · d · 변형은 원문에 없음 · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.996) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.004 만큼 LiCl 을 0.996 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | 안 보임 (Fig. 1a 에 없음 · 전기 자료만 있음) | 표시 없음 (이 조성의 회절을 싣지 않음) | 해당 없음 | 볼 그림 없음 | "Fig. S1a–c† show the conductivity isotherms of Li5.96Ca0.002PS5Cl, Li5.9Ca0.05PS5Cl, and Li5.8Ca0.1PS5Cl, respectively." (p.4) |
-| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.99Ca0.005PS5Cl (Fig. 1a · Table 1 · Fig. 3a · 3b · p.4) | 0.005 ([카드 산술] 5.99 + 2×0.005 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8400 Å 로 무치환과 거의 같다고 적음 (p.4) · 변형 ε 0.00418 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.99) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.01 만큼 LiCl 을 0.99 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (아래에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 이 무늬는 Fig. 1a 의 Ca 0.03 · Fig. 1b 의 Mg 0.03 과 잡음까지 겹쳐 보인다 (상관 0.97 · 0.96 · 카드 §5.4) | "The a0 of Li5.99Ca0.005PS5Cl was practically similar to that of Li6PS5Cl, indicating that the doping amount was too small to influence the measurement result." (p.3–4) |
-| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.94Ca0.03PS5Cl (Fig. 1a · 2b · 3 · 4b · 5b · Table 1 · 2 · S1) | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8346 Å (무치환보다 0.0055 작음) · d 감소 · ε 0.00433 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (가운데) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3.5 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 이 무늬는 Fig. 1a 의 Ca 0.005 · Fig. 1b 의 Mg 0.03 과 잡음까지 겹쳐 보인다 (상관 0.97 · 0.96 · 카드 §5.4) | "The a0 of Li5.94Ca0.03PS5Cl was 9.8346 Å, which was smaller than that of Li6PS5Cl." (p.4) |
+| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.99Ca0.005PS5Cl (Fig. 1a · Table 1 · Fig. 3a · 3b · p.4) | 0.005 ([카드 산술] 5.99 + 2×0.005 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8400 Å 로 무치환과 거의 같다고 적음 (p.4) · 변형 ε 0.00418 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.99) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.01 만큼 LiCl 을 0.99 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (아래에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 회절 그림에 확인할 점이 있다 (§5.4) | "The a0 of Li5.99Ca0.005PS5Cl was practically similar to that of Li6PS5Cl, indicating that the doping amount was too small to influence the measurement result." (p.3–4) |
+| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.94Ca0.03PS5Cl (Fig. 1a · 2b · 3 · 4b · 5b · Table 1 · 2 · S1) | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8346 Å (무치환보다 0.0055 작음) · d 감소 · ε 0.00433 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (가운데) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3.5 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 회절 그림에 확인할 점이 있다 (§5.4) | "The a0 of Li5.94Ca0.03PS5Cl was 9.8346 Å, which was smaller than that of Li6PS5Cl." (p.4) |
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.9Ca0.05PS5Cl (Fig. 1a · 3a · 3b · Table 2 · S1 · Fig. S1b · S3b · S5b) | 0.05 ([카드 산술] 5.9 + 2×0.05 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: 이 조성의 a0 · d · 변형은 원문에 없음 (Table 1 에 빠짐) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.9) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.10 만큼 LiCl 을 0.90 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (위에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 없음 · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "No impurity was detected, and all the peaks were assignable to the argyrodite phase (JCPDS 34-0688)." (p.2) |
-| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.8Ca0.1PS5Cl (Fig. 1a · 1c · Table 1 · 2 · S1 · Fig. S1c · S3c · S5c · Fig. 3 에는 없음) | 0.1 ([카드 산술] 5.8 + 2×0.1 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8341 Å (무치환보다 0.0060 작음) · ε 0.00390 (Table 1) · SEM-EDS 의 Ca 분포 (Fig. 1c) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.8) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.20 만큼 LiCl 을 0.80 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (맨 위) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 는 잡음 크기 (≈1 배 · 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 이 무늬는 Fig. 1b 의 Al 0.02 와 잡음까지 겹쳐 보인다 (상관 0.96 · 카드 §5.4) | "EDS results indicated that Ca was well dispersed in the prepared powder sample. The results suggest that the multivalent cations were successfully incorporated into the crystal structure of Li6PS5Cl." (p.4) |
-| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Mg | MgCl2 + Li2S · P2S5 · LiCl | Li5.94Mg0.03PS5Cl | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8356 Å (−0.0045) · d 감소 · ε 0.00488 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (맨 위) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 이 무늬는 Fig. 1a 의 Ca 0.005 · Ca 0.03 과 잡음까지 겹쳐 보인다 (상관 0.96 · 0.96 · 카드 §5.4) | "The change in the shape of the plots of Li5.94Mg0.03PS5Cl suggests that a change occurred in the microstructure, and this process was temperature-dependent." (p.6) |
+| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ca | CaCl2 + Li2S · P2S5 · LiCl | Li5.8Ca0.1PS5Cl (Fig. 1a · 1c · Table 1 · 2 · S1 · Fig. S1c · S3c · S5c · Fig. 3 에는 없음) | 0.1 ([카드 산술] 5.8 + 2×0.1 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8341 Å (무치환보다 0.0060 작음) · ε 0.00390 (Table 1) · SEM-EDS 의 Ca 분포 (Fig. 1c) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.8) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.20 만큼 LiCl 을 0.80 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1a (맨 위) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 는 잡음 크기 (≈1 배 · 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 회절 그림에 확인할 점이 있다 (§5.4) | "EDS results indicated that Ca was well dispersed in the prepared powder sample. The results suggest that the multivalent cations were successfully incorporated into the crystal structure of Li6PS5Cl." (p.4) |
+| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Mg | MgCl2 + Li2S · P2S5 · LiCl | Li5.94Mg0.03PS5Cl | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8356 Å (−0.0045) · d 감소 · ε 0.00488 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (맨 위) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 약한 돌기 (잡음의 ≈3 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 회절 그림에 확인할 점이 있다 (§5.4) | "The change in the shape of the plots of Li5.94Mg0.03PS5Cl suggests that a change occurred in the microstructure, and this process was temperature-dependent." (p.6) |
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ba | BaCl2 + Li2S · P2S5 · LiCl | Li5.94Ba0.03PS5Cl | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8347 Å (−0.0054) · d 감소 · ε 0.00460 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (아래에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.2° 뚜렷한 작은 봉우리 (잡음의 ≈6.5 배 · Li2S 111 자리 27.0° 와 겹침 · 상 이름은 단정하지 않음 · 같은 그림 무치환에서는 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "The a0 values of Li5.94M0.06/n^nPS5Cl (M^n = Mg2+, Ca2+, Ba2+, Zn2+, Al3+, Y3+) were close to each other." (p.4) |
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Zn | ZnCl2 + Li2S · P2S5 · LiCl | Li5.94Zn0.03PS5Cl | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8348 Å (−0.0053) · d 감소 · ε 0.00458 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (아래에서 셋째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 뚜렷한 작은 봉우리 (잡음의 ≈6 배 · Li2S 111 자리와 겹침 · 상 이름은 단정하지 않음) · 무늬 전체가 약함 (311 높이가 무치환의 ≈0.4 배) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "The σDC and Ea,DC results confirmed that the multivalent cation was successfully incorporated into the crystal structure of Li6PS5Cl." (p.6) |
-| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Al | AlCl3 + Li2S · P2S5 · LiCl | Li5.94Al0.02PS5Cl | 0.02 ([카드 산술] a/n = 0.06/3 · 5.94 + 3×0.02 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8354 Å (−0.0047) · d 감소 · ε 0.00418 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (위에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 는 잡음 크기 (≈1 배 · 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 이 무늬는 Fig. 1a 의 Ca 0.1 과 잡음까지 겹쳐 보인다 (상관 0.96 · 카드 §5.4) | "Li5.94Al0.02PS5Cl exhibited the highest σDC (approximately 2.36 × 10−3 S cm−1) at 25 °C." (p.6) |
+| toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Al | AlCl3 + Li2S · P2S5 · LiCl | Li5.94Al0.02PS5Cl | 0.02 ([카드 산술] a/n = 0.06/3 · 5.94 + 3×0.02 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8354 Å (−0.0047) · d 감소 · ε 0.00418 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (위에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.1° 는 잡음 크기 (≈1 배 · 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° · ⚠ 회절 그림에 확인할 점이 있다 (§5.4) | "Li5.94Al0.02PS5Cl exhibited the highest σDC (approximately 2.36 × 10−3 S cm−1) at 25 °C." (p.6) |
 | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Y | YCl3 + Li2S · P2S5 · LiCl | Li5.94Y0.02PS5Cl | 0.02 ([카드 산술] a/n = 0.06/3 · 5.94 + 3×0.02 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8349 Å (−0.0052) · d 감소 · ε 0.00445 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (위에서 셋째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.15° 뚜렷한 작은 봉우리 (잡음의 ≈5.5 배 · Li2S 111 자리와 겹침 · 상 이름은 단정하지 않음) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "The a0; d220, d311, d222; ε; and σDC values confirmed that the multivalent cations were successfully incorporated into the crystal structure of Li6PS5Cl." (p.7) |
 
 **표 읽는 법 · 셈**
@@ -157,27 +157,27 @@ argyrodite 선은 a = 9.8401 Å 의 F-43m 으로 셈한 자리 (15.59 · 18.01 �
 - **양과도 비례하지 않는다**: Ca 0.005 → 0.03 에서 −0.0054 Å, 0.03 → 0.1 에서 −0.0005 Å 다 [카드 산술]. 550 °C 로 구운 `adeli2021_…` 의 Ca 0.15 는 9.8598 → 9.8414 Å (−0.018) 다 (그 카드의 값). 저자는 격자가 준 것이 ref 11 · 12 와 맞는다고 적는다 (p.4). ref 12 의 카드 (`zhang2020_…` §10 ①) 는 그쪽의 줄어듦이 자기 회절과 0.2 Å 어긋나는 대조군 값에 기댄 것이라고 적었으므로, 뒷받침으로는 ref 11 쪽만 센다 [카드 해석].
 - **변형 ε**: 모두 양수이고 넣은 쪽이 크다 (0.0033 → 0.0039–0.0049). 그러나 a₀ 가 안 변했다는 Ca 0.005 에서 이미 0.0042 로 뛰고 Ca 0.1 에서 도로 준다. 넣은 양과 나란하지 않다. 기기 폭 보정은 원문에 없다.
 
-### 5.4 서로 다른 라벨의 무늬가 겹쳐 보이는 문제 ⚠
+### 5.4 이 논문의 회절을 쓰는 법 ⚠
 
-`Fig. 1` a · b 와 짝 논문의 `Fig. 1` · `Fig. 3` 을 화소로 옮긴 뒤, 봉우리가 없는 네 구간 (10.6–14.4 · 18.9–24.3 · 33.8–38.9 · 41.6–43.8°) 에서 느린 바탕을 빼고 **잡음끼리의 상관**을 봤다. 보통 따로 잰 두 무늬의 잡음은 닮지 않는다. [판독 + 카드 산술]
-
-| 견준 짝 | 잡음 상관 | 뜻 |
-|---|---|---|
-| (기준) `Fig. 1` a 무치환 ↔ `Fig. 1` b 무치환 | 0.90–0.98 (읽는 법 둘) | 같은 라벨을 두 칸에서 읽었을 때의 크기 (기준) |
-| (기준) 이 논문 안 그 밖의 다른 라벨끼리 | 0.01–0.36 | 겹쳐 보이지 않는 짝의 크기 |
-| (기준) 같은 짝을 0.5–1.5° 밀어 견줌 | 절댓값 0.35 이하 | 우연의 크기 |
-| **Ca 0.005 ↔ Ca 0.03** | **0.97** | 라벨은 다른 조성 · 상관은 위 기준과 비슷한 크기 |
-| **Ca 0.005 ↔ Mg 0.03** · **Ca 0.03 ↔ Mg 0.03** | **0.96–0.97 · 0.96** | 라벨은 다른 금속 |
-| **Ca 0.1 ↔ Al 0.02** | **0.96** | 라벨은 다른 금속 |
-| 이 논문 ↔ 짝 논문 (같은 금속): Ca 0.05 0.92 · Ca 0.03 0.91 · Ca 0.1 0.90–0.91 · Al 0.91 · Y 0.90–0.91 · Ba 0.84–0.85 · 무치환 0.67–0.80 | 0.67–0.92 | 두 논문의 무늬끼리 |
-| 〃 Zn ↔ 짝 논문의 'ZrCl2' 라벨 | 네 구간 합 ≈0.7–0.9 (읽는 법에 따라) | 겹쳐 보임 · 짝 논문 그림의 y 축 눈금을 곡선과 함께 읽으면 첫 구간 (10.6–14.4°) 만 0.1–0.4 로 떨어짐 |
-| 〃 라벨이 다른데 겹침: 이 논문 Ca 0.005 · Mg 0.03 ↔ 짝 논문 Ca 0.03 · Sr 0.03 · 이 논문 Al 0.02 ↔ 짝 논문 Ca 0.1 | 0.89–0.93 | 〃 |
-
-- 이 카드가 말하는 것은 **'그림으로는 같은 무늬로 보인다' 까지**다. 봉우리 자리도 일곱 곳 모두 0.01–0.02° 안에서 같다. 까닭은 모르고 원자료도 없다 [미확인].
-- **값은 재는 법에 따라 달라진다**: 이 표는 구간마다 3 차식으로 바탕을 뺐고 상대 카드 (`hikima2020_…` §5.4) 는 0.9° 이동 평균으로 뺐다. 그래서 두 논문 사이의 같은 짝이 여기서는 0.67–0.92, 거기서는 0.70–0.84 다. 겹쳐 보이는 짝은 두 법에서 같다. 두 카드의 상관 값끼리는 견주지 않고, 저마다의 기준과만 견준다. 두 논문 사이에서 겹치지 않는 짝은 0.35 이하이고, 이 논문 Ca 0.05 ↔ 짝 논문 Ca 0.2 하나만 0.38–0.45 다 [판독 + 카드 산술].
-- **Zn 짝도 겹쳐 보인다**: 네 구간 합은 읽는 법에 따라 ≈0.7–0.9 이고, 상대 카드의 0.77 (라벨 색 화소만 따라 읽은 값) 도 그 안이다. 짝 논문 `Fig. 3` 에서는 y 축 눈금이 이 곡선 바로 아래 (≈11° 까지) 에 있어, 눈금까지 함께 읽으면 첫 구간 (10.6–14.4°) 의 상관이 떨어져 합이 낮게 나온다. 눈금을 빼고 읽으면 첫 구간도 나머지 구간과 비슷하게 닮았다 [판독 + 카드 산술].
+- 이 논문과 짝 논문 (`hikima2020_…`) 의 회절은 **서로 독립인 두 번의 확인으로 세지 않는다.**
+- `Fig. 1` 의 Ca 0.005 · Ca 0.03 · Mg 0.03 · Ca 0.1 · Al 0.02 무늬는, 원자료를 확인하기 전에는 그 조성의 근거로 쓰지 않는 편이 안전하다. `Table 1` 의 a₀ (9.8400 · 9.8346 · 9.8356) 와 ε (0.00418 · 0.00433 · 0.00488) 의 차이도 조성의 차이로 읽지 않는다. 표의 값을 어느 무늬와 어떤 맞춤으로 냈는지는 [미확인].
 - 두 논문의 방법 절이 적은 조건: 이 논문은 Bruker X8 · 550 rpm · 염화물 원료 (p.2), 짝 논문은 Rigaku Ultima IV · 600 rpm · Ca 와 Ba 는 황화물 원료 (짝 논문 p.2).
-- **그래서 생기는 제약**: (1) `Fig. 1` 의 Ca 0.005 · Ca 0.03 · Mg 0.03 · Ca 0.1 · Al 0.02 무늬가 저마다 그 라벨의 조성을 나타내는지 이 논문만으로는 확인할 수 없다. (2) 무늬가 같다면 `Table 1` 의 서로 다른 a₀ (9.8400 · 9.8346 · 9.8356) 와 ε (0.00418 · 0.00433 · 0.00488) 은 조성의 차이로 읽을 수 없다. 표의 값을 어느 무늬와 어떤 맞춤으로 냈는지는 [미확인]. (3) 이 논문과 짝 논문의 회절을 **독립인 두 번의 확인으로 세지 않는다.**
+- 이렇게 정한 까닭 (그림을 견준 표) 은 공개 카드에 두지 않는다 (사용자 2026-12-29).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### 5.5 EDS (Ca 0.1 · `Fig. 1` c)
 
@@ -275,7 +275,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 | 50 °C 최고 | Al 6.0 · Y 5.0 | Y 13 · Al ≈6 [판독] |
 
 - **양이 겹치는 곳에서 두 논문의 표시는 어긋나지 않는다**: 이 논문의 Ca 최대 0.1 은 상대 논문이 CaS 를 표시하지 않은 0.111 보다 작고, Y 0.02 도 상대 논문의 YCl₃ 표시 (0.111) 앞이다. 갈리는 것은 **27° 의 Li₂S** (한쪽은 적고 한쪽은 안 적음) 와 **금속이 있는 곳의 해석**이다.
-- 회절에서 해석이 갈린 곳은 봉우리 자리를 a₀ 로 셈했느냐로 보인다 [카드 해석]. 짝 논문은 여기에 방사광 회절과 TEM (전자 회절) 도 근거로 들었고, 이 논문에는 둘 다 없다. §5.4 대로 두 논문의 실험실 무늬는 잡음까지 겹쳐 보인다.
+- 회절에서 해석이 갈린 곳은 봉우리 자리를 a₀ 로 셈했느냐로 보인다 [카드 해석]. 짝 논문은 여기에 방사광 회절과 TEM (전자 회절) 도 근거로 들었고, 이 논문에는 둘 다 없다. 두 논문의 실험실 회절은 독립인 두 번으로 세지 않는다 (§5.4).
 - 이 논문은 상대 논문을 p.1 에서 '입계의 다가 양이온 덕에 σ 가 조금 올랐다' 고 소개한다. 상대 논문의 '격자에 들어가지 않았다' 는 문장은 본문에 나오지 않는다.
 - 이 카드는 어느 쪽이 맞는지 판정하지 않는다.
 
@@ -283,7 +283,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 
 | 저자의 말 | 받치는 자료 | 자료의 성격 |
 |---|---|---|
-| 불순물이 없다 (p.2) | `Fig. 1` a · b | 참조 막대 없음 · Ba · Zn · Y 의 27.1–27.2° 봉우리를 말하지 않음 (§5.2) · 라벨이 다른 무늬가 겹쳐 보임 (§5.4) |
+| 불순물이 없다 (p.2) | `Fig. 1` a · b | 참조 막대 없음 · Ba · Zn · Y 의 27.1–27.2° 봉우리를 말하지 않음 (§5.2) · 회절 그림에 확인할 점이 있다 (§5.4) |
 | 격자 상수가 줄었다 (p.4) | `Table 1` a₀ | 변화 ≤0.006 Å · 오차 없음 · 그림에서 되셈하면 가를 수 없음 (§5.3) |
 | 면 간격도 줄었다 (p.4) | `Table 1` d | 아홉 줄 가운데 여섯은 a₀ 를 다시 적은 것 |
 | 변형이 커졌다 (p.4) | `Table 1` ε | 볼밀 · 나노 결정도 봉우리를 넓힌다. 기기 폭 보정 없음 |
@@ -295,7 +295,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 
 ## 9. 원문 문제 (본문 ↔ 그림 ↔ 표 ↔ SI · 산술 재현)
 
-① **회절 무늬가 서로 다른 라벨로 겹쳐 보인다** — Ca 0.005 ↔ Ca 0.03 ↔ Mg 0.03 · Ca 0.1 ↔ Al 0.02 (§5.4 · 까닭은 모름). `Table 1` 은 이들에 서로 다른 a₀ · ε 을 준다.
+① `Fig. 1` 의 회절 그림에 확인할 점이 있다 (§5.4). `Table 1` 의 a₀ · ε 차이는 조성의 차이로 읽지 않는다.
 
 ② **Ca 0.03 의 전기 그림 셋이 Ca 0.002 의 그림 셋과 겹쳐 보인다.** `Fig. 2` b ↔ `Fig. S1` a · `Fig. 4` b ↔ `Fig. S3` a · `Fig. 5` b ↔ `Fig. S5` a. 축을 맞춰 포개면 튀는 점까지 겹친다 (σ′ 의 차 20 °C 에서 가운데값 0.007 자릿수 · 다른 시료끼리는 0.05–0.2 자릿수) [판독]. 인쇄된 맞춤값으로 식 (5) 를 그려 어느 쪽 자료인지 보면 [카드 산술 · 10⁵ Hz · mS/cm]:
 
@@ -347,7 +347,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 
 - 본문 문장과 그림 표시가 갈리지 않는다 (둘 다 '없음'). 기준 = 저자의 문장과 표시.
 - **둘째 상이 처음 나오는 x 를 이 논문은 주지 않는다.** 모든 금속에서 경계의 한쪽만 있다.
-- 짝 논문과 이으면 (저자 표시 기준 · 열처리 없는 볼밀) Ca 는 0.111 까지 표시 없음 ↔ 0.25 CaS, Y 는 0.020 까지 표시 없음 ↔ 0.111 YCl₃ 다. 단 두 논문의 무늬가 겹쳐 보여 자료 수는 하나로 센다.
+- 짝 논문과 이으면 (저자 표시 기준 · 열처리 없는 볼밀) Ca 는 0.111 까지 표시 없음 ↔ 0.25 CaS, Y 는 0.020 까지 표시 없음 ↔ 0.111 YCl₃ 다. 단 두 논문의 회절은 자료 하나로 센다 (§5.4).
 - '표시 없음' 은 저자가 그림과 글에 적지 않았다는 뜻이다. 이 카드의 판독 (27.1–27.2° 봉우리) 은 저자 표시가 아니므로 (가) · (나) 에 넣지 않았다.
 - 구운 시료 (`adeli2021_…` 550 °C) 의 값과 한 줄에 놓지 않는다.
 
@@ -392,12 +392,12 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 > 두 쪽을 따로 적는다. 우리 값은 싣지 않는다 (자리 이름만: `db/doping/site_preference_initial.json` · `litdb/our_dft_baseline.md`).
 
 **DFT 쪽 — HTCS 도펀트 자료로 주는 것**
-- 열처리 없는 볼밀에서 저자가 둘째 상을 표시하지 않은 x: Ca 0.1 · Mg · Ba · Zn 0.03 · Al · Y 0.02. **Mg 의 회절은 두 논문 가운데 이 논문에만 있지만** (짝 논문은 본문 한 문장에서 이름만 나옴), 그 무늬가 Ca 의 것과 겹쳐 보인다 (§5.4).
+- 열처리 없는 볼밀에서 저자가 둘째 상을 표시하지 않은 x: Ca 0.1 · Mg · Ba · Zn 0.03 · Al · Y 0.02. **Mg 의 회절은 두 논문 가운데 이 논문에만 있지만** (짝 논문은 본문 한 문장에서 이름만 나옴), 그 무늬에는 §5.4 단서가 붙는다.
 - 식 Li₆₋ₐM₍ₐ⁄ₙ₎PS₅Cl 은 Li 공공으로 전하를 맞추는 셀과 셈이 같다.
 
 **DFT 쪽 — 못 주는 것**
 - 둘째 상이 나오는 x · 도펀트의 자리 · 점유 · 오차 있는 격자 상수 · 벌크 σ. 0.02–0.03 은 단위포 (화학식 4 개) 에 0.08–0.12 개라 작은 셀의 도펀트 하나보다 훨씬 묽다 [카드 산술].
-- `Table 1` 의 a₀ 변화를 계산 격자와 견주는 기준으로 쓰지 않는 편이 안전하다 (오차 없음 · 무늬 겹침).
+- `Table 1` 의 a₀ 변화를 계산 격자와 견주는 기준으로 쓰지 않는 편이 안전하다 (오차 없음 · §5.4 단서).
 
 **해 볼 수 있는 것**
 - 라벨을 넣기 전에 저자에게 `Fig. 1` 원자료와 Ca 0.03 의 임피던스 원자료를 묻는 것.
@@ -417,7 +417,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 
 - ⛔ "볼밀만으로 Ca 가 0.1 까지 격자에 들어감이 **증명**됐다 (Toan 2024)" — 저자의 해석이고 점유 정련 · NMR 이 없다.
 - ⛔ 이 논문과 `hikima2020_…` 를 **독립된 두 회절**로 세기 (§5.4).
-- ⛔ "Mg²⁺ 도핑 Li₆PS₅Cl 의 회절은 깨끗하다" 를 단독 근거로 — 무늬가 Ca 시료와 겹쳐 보인다.
+- ⛔ "Mg²⁺ 도핑 Li₆PS₅Cl 의 회절은 깨끗하다" 를 단독 근거로 (§5.4).
 - ⛔ "25 °C 에서 모든 도펀트가 σ 를 올린다" — `Fig. 3` 과 어긋난다.
 - ⛔ "상온에서 2.36 mS/cm 를 쟀다" — 온도 곡선에 실린 온도는 20 · 50 · 70 · 90 · 110 °C 이고, `Fig. 3` d 의 25 °C 막대 2.36 은 맞춤 직선 값으로 보인다.
 - ⛔ "도핑으로 Li 이동이 100 배 빨라졌다" — 앞자리 값 τ₀ 의 비다.
@@ -430,7 +430,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 
 **Q2. 그러면 그림에 정말 아무것도 없나?** — Ba · Zn · Y 의 27.1–27.2° 에 작은 봉우리가 있다 [판독]. 짝 논문은 같은 자리를 Li₂S 라고 적었다. 이 카드는 자리만 적는다.
 
-**Q3. 왜 짝 논문과 결론이 반대인가?** — 짝 논문은 봉우리가 눈에 띄게 움직이지 않은 것 (방사광 · TEM 포함) 을, 이 논문은 a₀ 가 0.005 Å 준 것을 근거로 삼았다. 둘 다 정련이나 NMR 이 없고, 두 논문의 실험실 무늬는 겹쳐 보인다.
+**Q3. 왜 짝 논문과 결론이 반대인가?** — 짝 논문은 봉우리가 눈에 띄게 움직이지 않은 것 (방사광 · TEM 포함) 을, 이 논문은 a₀ 가 0.005 Å 준 것을 근거로 삼았다. 둘 다 정련이나 NMR 이 없고, 두 논문의 실험실 회절은 독립인 두 번으로 세지 않는다 (§5.4).
 
 **Q4. a₀ 9.8401 → 9.8346 Å 는 믿을 만한가?** — 오차가 적혀 있지 않다. 그림에서 되셈하면 무치환 값은 그대로 나오지만 맞춤 오차가 ±0.005 Å 라 그 차이를 가를 수 없다. 원자료가 있어야 답할 수 있다.
 
@@ -452,7 +452,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 - **tan δ (손실 계수)**: ε″/ε′. 봉우리 자리의 주파수가 어떤 완화의 속도를 뜻한다.
 - **전극 분극**: 차단 전극 앞에 이온이 쌓여 저주파에서 σ′ 가 떨어지고 ε′ 가 커지는 현상.
 - **앞자리 값 τ₀**: Arrhenius 식의 앞 계수. 실제 시간은 여기에 exp(Ea/k_BT) 를 곱한 것이다.
-- **잡음 상관**: 두 무늬에서 봉우리와 느린 바탕을 뺀 흔들림이 닮은 정도. 같은 자료면 1 에 가깝고 따로 잰 자료면 0 에 가깝다.
+
 
 ## 18. 볼 참고문헌 (원문 서지 그대로)
 
@@ -465,7 +465,7 @@ Ea 도 같은 직선 (lnσ · 20–110 °C) 으로 다시 나온다: 무치환 0
 ## 19. [미확인] 목록
 
 - 원료를 실제로 단 양 — LiCl 을 금속 염화물만큼 줄였는지 (p.2)
-- `Fig. 1` 의 Ca 0.005 · Ca 0.03 · Mg 0.03 과 Ca 0.1 · Al 0.02 무늬가 겹쳐 보이는 까닭 · 어느 라벨이 맞는지 · 짝 논문의 무늬와 겹쳐 보이는 까닭
+- `Fig. 1` 회절의 원자료 (§5.4)
 - `Fig. 2` b · 4b · 5b 가 Ca 0.002 의 것과 겹쳐 보이는 까닭 · Ca 0.03 의 원자료
 - a₀ · d · ε 의 오차 · 외삽에 쓴 봉우리와 지수 · 기기 폭 보정
 - Ca 0.03 · Ca 0.1 · Al 0.02 의 a₀ 와 d 가 서로 안 맞는 까닭 (`Table 1`)

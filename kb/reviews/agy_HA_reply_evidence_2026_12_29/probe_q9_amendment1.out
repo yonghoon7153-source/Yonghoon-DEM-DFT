@@ -1,0 +1,139 @@
+
+==========================================================================================
+1. AMENDMENT 1 SEC 7A: VIBRATIONS (3N/(3N-3) FILL BIAS & 0.5 THz FLOOR PERVERSE BONUS)
+==========================================================================================
+--- (a) Quantum harmonic free energy per mode f(nu, T) in eV/mode ---
+  nu (THz) |   f(723 K) |   f(823 K) | Bonus vs 2.0 THz (823 K)
+----------------------------------------------------------------
+      0.20 |    -0.2693 |    -0.3157 |                  -0.1633
+      0.50 |    -0.2122 |    -0.2507 |                  -0.0984
+      1.00 |    -0.1690 |    -0.2015 |                  -0.0492
+      1.50 |    -0.1437 |    -0.1728 |                  -0.0204
+      2.00 |    -0.1258 |    -0.1524 |                  +0.0000
+      3.00 |    -0.1004 |    -0.1235 |                  +0.0288
+      5.00 |    -0.0684 |    -0.0872 |                  +0.0652
+      8.00 |    -0.0387 |    -0.0534 |                  +0.0989
+     12.00 |    -0.0125 |    -0.0239 |                  +0.1285
+     17.00 |    +0.0108 |    +0.0023 |                  +0.1546
+
+--- (b) Perverse bonus for imaginary/soft modes clamped to 0.5 THz ---
+  Clamping 1 imaginary mode to 0.5 THz vs real 1.5 THz mode: -0.0685 eV/mode (723 K) | -0.0779 eV/mode (823 K)
+    -> 3 imaginary modes in M_P (0 in M_Li) gives spurious -0.2338 eV shift at 823 K!
+  Clamping 1 imaginary mode to 0.5 THz vs real 2.0 THz mode: -0.0864 eV/mode (723 K) | -0.0984 eV/mode (823 K)
+    -> 3 imaginary modes in M_P (0 in M_Li) gives spurious -0.2951 eV shift at 823 K!
+  Clamping 1 imaginary mode to 0.5 THz vs real 3.0 THz mode: -0.1117 eV/mode (723 K) | -0.1272 eV/mode (823 K)
+    -> 3 imaginary modes in M_P (0 in M_Li) gives spurious -0.3815 eV shift at 823 K!
+
+--- (c) Exact mode-count & acoustic-vs-optical bias: Unfilled vs 3N/(3N-3) vs BZ-integrated ---
+Phase (N atoms, fu)    | f_ac/mode | f_bar/mode | 3*(f_bar-f_ac) | Dropped/fu
+----------------------------------------------------------------------------
+Li2S (96, 32 fu)       |   -0.2117 |    -0.0607 |        +0.4530 |     0.0938
+Li3PS4 (128, 16 fu)    |   -0.2389 |    -0.0587 |        +0.5405 |     0.1875
+Li7PS6 (56, 4 fu)      |   -0.2547 |    -0.0767 |        +0.5339 |     0.7500
+M_P (54, 4 fu)         |   -0.2547 |    -0.0788 |        +0.5277 |     0.7500
+M_Li (50, 4 fu)        |   -0.2547 |    -0.0745 |        +0.5405 |     0.7500
+
+  Reaction vibrational free energy bias at T = 723 K (eV):
+    Quantity                 |   True BZ |  Unfilled (err)     | 3N/(3N-3) (err)
+    ------------------------------------------------------------------------
+    X_ours (Li7PS6 gauge)    |   -0.6979 |   -0.6073 (+0.0906) |   -0.6351 (+0.0628)
+    D_T (M_Li+4Li2S->M_P)    |   -0.6832 |   -0.7121 (-0.0289) |   -0.7146 (-0.0314)
+    D* vib (D_T - 2*X_ours)  |   +0.7126 |   +0.5026 (-0.2100) |   +0.5557 (-0.1570)
+    Note: Dropped-mode count imbalance in X_ours = 3/4 - 3/16 - 6/32 = +0.375 modes/fu!
+          Dropped-mode count imbalance in D_T    = (3 + 3/16) - (3 + 12/32) = -0.1875 modes!
+          Dropped-mode count imbalance in D*     = (3 + 9/16) - (3 + 6/4) = -0.9375 modes!
+
+  Reaction vibrational free energy bias at T = 823 K (eV):
+    Quantity                 |   True BZ |  Unfilled (err)     | 3N/(3N-3) (err)
+    ------------------------------------------------------------------------
+    X_ours (Li7PS6 gauge)    |   -0.7918 |   -0.6853 (+0.1065) |   -0.7204 (+0.0714)
+    D_T (M_Li+4Li2S->M_P)    |   -0.7744 |   -0.8090 (-0.0346) |   -0.8101 (-0.0357)
+    D* vib (D_T - 2*X_ours)  |   +0.8092 |   +0.5616 (-0.2477) |   +0.6308 (-0.1784)
+    Note: Dropped-mode count imbalance in X_ours = 3/4 - 3/16 - 6/32 = +0.375 modes/fu!
+          Dropped-mode count imbalance in D_T    = (3 + 3/16) - (3 + 12/32) = -0.1875 modes!
+          Dropped-mode count imbalance in D*     = (3 + 9/16) - (3 + 6/4) = -0.9375 modes!
+
+==========================================================================================
+2. AMENDMENT 1 SEC 7C: W BUDGET VERIFICATION & ERROR-SLOT COLLISION BUG
+==========================================================================================
+Baseline L84 quadrature W0 = sqrt(0.0894) = 0.298998 eV (card: 0.30 eV)
+  배치 (conf entropy, L65 +/-0.20)      : 0.20 (v^2 = 0.0400)
+  눈금 (Kam digitizing + r2SCAN)        : 0.12 (v^2 = 0.0144)
+  진동의 남은 몫 (vib residual)             : 0.10 (v^2 = 0.0100)
+  S/Cl 섞임 (S/Cl disorder)             : 0.10 (v^2 = 0.0100)
+  셀 크기 (cell size)                    : 0.10 (v^2 = 0.0100)
+  DFT 설정과 찾기 (DFT + search!)          : 0.05 (v^2 = 0.0025)
+  고온꼴과 열팽창 (highT + thermal)          : 0.05 (v^2 = 0.0025)
+
+Error-slot collision in §7 C: replaces 0.20^2 (conf ENTROPY!) with max(0.20, sqrt(gap_P^2+gap_Li^2))^2
+instead of keeping entropy 0.20^2 intact and adding search gaps in quadrature (or replacing 0.05^2):
+ gap_P | gap_Li | rss_gap |   W_§7C | W_quad_add | W_rep0.05 | Underest(add) | Stop(>0.50)?
+--------------------------------------------------------------------------------------------
+  0.00 |   0.00 |  0.0000 |  0.2990 |     0.2990 |    0.2990 |       +0.0000 | §7C:False / Quad:False
+  0.10 |   0.10 |  0.1414 |  0.2990 |     0.3308 |    0.3270 |       -0.0318 | §7C:False / Quad:False
+  0.14 |   0.14 |  0.1980 |  0.2990 |     0.3586 |    0.3551 |       -0.0596 | §7C:False / Quad:False
+  0.18 |   0.08 |  0.1970 |  0.2990 |     0.3581 |    0.3545 |       -0.0591 | §7C:False / Quad:False
+  0.20 |   0.15 |  0.2500 |  0.3345 |     0.3897 |    0.3865 |       -0.0552 | §7C:False / Quad:False
+  0.25 |   0.25 |  0.3536 |  0.4176 |     0.4630 |    0.4603 |       -0.0454 | §7C:False / Quad:False
+  0.30 |   0.30 |  0.4243 |  0.4790 |     0.5190 |    0.5166 |       -0.0401 | §7C:False / Quad:True 
+  0.35 |   0.25 |  0.4301 |  0.4841 |     0.5238 |    0.5214 |       -0.0397 | §7C:False / Quad:True 
+
+3-way W aggregation inconsistency across Card + Amendment 1:
+  (1) L84 baseline: quadrature sqrt(sum sigma_i^2) = 0.299 eV
+  (2) L219 (Gates 6-2 and 9): LINEAR addition ('그대로 더한다') on top of W!
+  (3) §7 C (Check 1): max-replacement of WRONG 0.20 slot (dead zone up to rss_gap=0.20 eV!).
+
+==========================================================================================
+3. AMENDMENT 1 SEC 7E: CELL SIZE (52 -> 104 -> 416 ATOMS) & IMAGE INTERACTION SCALING
+==========================================================================================
+Neutral defect dipole p = 3.0 e*A, eps_r = 10.0, host a = 10.0551 A (tin-foil / standard DFT BC):
+Cell (atoms)         | Dipole dir |  a^3*S_sph |   a^3*Surf |  E_img (eV) | Fraction of 1x1x1
+----------------------------------------------------------------------------------------
+1x1x1 (52 at)        |  any [100] |    +0.0000 |    -4.1888 |     -0.0267 |     +1.000
+2x1x1 (104 at)       | p || x(2a) |    +4.8455 |    -2.0944 |     +0.0175 |     -0.657
+2x1x1 (104 at)       |  p || y(a) |    -2.4228 |    -2.0944 |     -0.0288 |     +1.078
+2x1x1 (104 at)       | p || [111] |    -0.0000 |    -2.0944 |     -0.0133 |     +0.500
+2x2x2 (416 at)       |  any [100] |    +0.0000 |    -0.5236 |     -0.0033 |     +0.125
+
+KEY GEOMETRIC FINDING FOR 104-ATOM (2x1x1) DFT CHECK (L191):
+  - In 2x2x2 (416 at), cubic symmetry preserves S_sph = 0 and image error drops cleanly by 1/8 (87.5% removed).
+  - In 2x1x1 (104 at), cubic symmetry BREAKS: S_sph != 0 with OPPOSITE signs for p||x vs p||y,z!
+    * If dipole points along the SHORT axis (y or z, dist=a), E_img is LARGER in magnitude (+108% of 1x1x1!) or flips sign if p||x (long axis, +67% OPPOSITE SIGN!)!
+    * Thus a 2x1x1 (104-atom) DFT cell is a DANGEROUS anisotropic proxy for 2x2x2 (416-atom) finite-size shift!
+
+==========================================================================================
+4. Q5 (CONTROL GATE 10) & Q7 (STOPPING RULE AFTER Al & La)
+==========================================================================================
+--- Q5: Control Gate 10 (L205) Pass Region ---
+Pass conditions (L205):
+  1) D*(Zn) not in Line 4/5 => D*(Zn) > -(W + 2g) = -0.53 eV (823 K) / -0.42 eV (723 K)
+  2) D*(Ge) not in Line 1/2 => D*(Ge) < +W        = +0.30 eV
+  3) D*(Zn) > D*(Ge)
+
+Concrete large-bias / wrong-sign counterexamples that PASS Gate 10 (at W=0.30, 823 K):
+  True unbiased (Zn=+0.15, Ge=-0.35)              : Zn=+0.15, Ge=-0.35 -> PASS=True
+  Massive -0.60 eV systematic bias (toward P!)    : Zn=-0.45, Ge=-0.95 -> PASS=True
+  Massive +0.60 eV systematic bias (toward Li!)   : Zn=+0.75, Ge=+0.25 -> PASS=True
+  WRONG SIGN on Zn (-0.50 eV!), Ge=-0.55 eV       : Zn=-0.50, Ge=-0.55 -> PASS=True
+  WRONG SIGN on Ge (+0.28 eV!), Zn=+0.29 eV       : Zn=+0.29, Ge=+0.28 -> PASS=True
+  Pure noise near 0 (Zn=+0.01, Ge=-0.01)          : Zn=+0.01, Ge=-0.01 -> PASS=True
+
+Perverse W-expansion effect: if W inflates to 0.45 eV (via 6-2 / 9 / 7C),
+  Gate 10 widens to D*(Zn) > -0.68 eV and D*(Ge) < +0.45 eV (1.13 eV dead band!).
+
+--- Q7: Non-Monotonicity of {Al, Ga, In, Y, La} vs Stopping Rule (L226, L268) ---
+  Ion | Shell                |  r_IV |  r_VI | |r_IV-r_P| | |r_IV-r_Li| | Sulfide chemistry
+--------------------------------------------------------------------------------------------------
+ Al3+ | 2p6 (hard acid)      |  0.39 | 0.535 |       0.22 |        0.20 | ionic / hard
+ Ga3+ | 3d10 (thiophilic!)   |  0.47 | 0.620 |       0.30 |        0.12 | strong covalent tet GaS4
+ In3+ | 4d10 (thiophilic)    |  0.62 | 0.800 |       0.45 |        0.03 | covalent tet InS4; ~Li+ size!
+  Y3+ | 4p6/d0 (hard acid)   |  0.75 | 0.900 |       0.58 |        0.16 | prefers 6-coord YS6 (no tet LiYS2)
+ La3+ | 5p6/d0 (hard acid)   |  0.90 | 1.032 |       0.73 |        0.31 | prefers 6-8 coord (no tet LiLaS2)
+
+Why stopping when Al and La both fall in Line 3 (-0.53, +0.30) [width 0.83 eV!] is scientifically invalid:
+  1. Two-site mismatch is NON-MONOTONIC: |r_IV - r(Li+)| has a deep interior minimum at In3+ (0.03 A)
+     and Ga3+ (0.12 A), while Al3+ (-0.20 A) and La3+ (+0.31 A) are both mismatched to Li+!
+  2. Electronic-shell discontinuity (HSAB): Ga3+ (3d10) and In3+ (4d10) have filled shallow d-shells
+     with strong covalent d-p/sp3 tetrahedral thiophilicity (GaS4) that Al3+ (2p6 hard acid) lacks.
+  3. Concrete scenario: Al3+ = -0.35 eV (Line 3) and La3+ = +0.20 eV (Line 3) trigger STOP (L226),
+     MISSING Ga3+ = -0.65 eV cleanly inside Line 4 (decisive P-site preference in P-site formula)!

@@ -1,0 +1,96 @@
+{
+  "toy_q5": {
+    "Zn_ge_weak_stop_pass_undecided": true,
+    "Zn_line_4_is_P_formula_only": 4,
+    "Ge_line_2_is_Li_formula_only": 2
+  },
+  "different_T_same_statement": {
+    "rows": [
+      1,
+      2
+    ],
+    "common": "Li-formula only"
+  },
+  "nontransitive_rank_tie": {
+    "D": [
+      0.0,
+      0.09,
+      0.18
+    ],
+    "pairs_nearer_than_0p10": [
+      [
+        0.0,
+        0.09
+      ],
+      [
+        0.09,
+        0.18
+      ]
+    ]
+  },
+  "blocks": {
+    "terminal_minima_above_best": [
+      0,
+      0.04,
+      0.18,
+      0.19
+    ],
+    "max_minus_min": 0.19,
+    "adjacent_pair_diff": 0.04,
+    "best_pair_within_0p1": true,
+    "whole_range_within_0p1": false
+  },
+  "toy_dstar_minus0p60_before": [
+    4,
+    4
+  ],
+  "toy_after_only_X_changed": [
+    4,
+    3
+  ],
+  "option_b_if_equal_entropy_per_Li": [
+    {
+      "T": 723,
+      "new_coeff": 0.624474356151772,
+      "change_in_config_if_only_0p56_replaced": -0.02008483204966703
+    },
+    {
+      "T": 823,
+      "new_coeff": 0.6870173479644668,
+      "change_in_config_if_only_0p56_replaced": -0.04504076613945198
+    }
+  ],
+  "width_if_gap_point_three": {
+    "replacement_proposed": 0.3733630940518894,
+    "separate_RSS_only_illustration": 0.4235563716909474
+  },
+  "same_local_return_different_remote": {
+    "max_d": 0.7999999999999998,
+    "central_returns": true,
+    "remote_occupancies": [
+      0,
+      1
+    ]
+  },
+  "geometric_cut_toy": {
+    "initial": 9.95,
+    "final": 10.15,
+    "edge": 10.0551,
+    "retained_by_geometric_slice": false,
+    "displacement": 0.2
+  },
+  "coupled_coefficients": {
+    "d_plus_4eps": [
+      1,
+      4,
+      0,
+      5
+    ],
+    "minus_d_plus_eps": [
+      -1,
+      1,
+      -2.5,
+      0
+    ]
+  }
+}

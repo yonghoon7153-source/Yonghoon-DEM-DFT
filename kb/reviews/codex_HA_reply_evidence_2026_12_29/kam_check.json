@@ -1,0 +1,50 @@
+{
+  "source_sha256": [
+    "a9045981d91bbac135a32bf613402bd4935cb7283836059ff0d5c97b2f3c0608",
+    "34639b49ff148a8ee32726f5e2b66816c8e12dfe2ae0ef18fe6e61ab2284d70c",
+    "36a97adcabdb2d78caf46990c2dab6c7cc88d0c6d23ca20e5feec5d5b96c8eb0"
+  ],
+  "X_electronic_eV_per_reaction": 0.21805609375000046,
+  "geometry_volume_change_percent_U_to_host": 5.676480124596472,
+  "rows": [
+    {
+      "T": 0,
+      "X_S7": 0.1991253998554282,
+      "vib_S8": -0.01893066648970715,
+      "X_entries_plus_S8": 0.1991254272602933
+    },
+    {
+      "T": 723,
+      "X_S7": 0.1465385958928489,
+      "vib_S8": -0.07151375119165837,
+      "X_entries_plus_S8": 0.1465423425583421,
+      "C7_S7": -0.2723477772519426,
+      "g_S7": 0.059889629180420734,
+      "h_S7": -0.06591955217867307,
+      "Cbeta_S7": -0.017244411639802948,
+      "C7_Fig15_minus_integral_from_zero": -0.21728548439558895,
+      "X_inferred_using_Fig15": 0.09147630303649515,
+      "g_combining_card_X_h_with_Fig15": 0.08728548439558895,
+      "shift_Dstar_if_only_X_changed": 0.1130771917856978,
+      "shift_Dstar_if_X_and_h_changed_only": 0.08715763960702474,
+      "vib_change_since_zero": -0.05258308470195122
+    },
+    {
+      "T": 823,
+      "X_S7": 0.13695346330292502,
+      "vib_S8": -0.08110007671841357,
+      "X_entries_plus_S8": 0.13695601703158689,
+      "C7_S7": -0.34106603136524993,
+      "g_S7": 0.1087445031908858,
+      "h_S7": -0.09536806487143923,
+      "Cbeta_S7": -0.027073111170488717,
+      "C7_Fig15_minus_integral_from_zero": -0.27846079132263446,
+      "X_inferred_using_Fig15": 0.07434822326030943,
+      "g_combining_card_X_h_with_Fig15": 0.13846079132263445,
+      "shift_Dstar_if_only_X_changed": 0.13390692660585002,
+      "shift_Dstar_if_X_and_h_changed_only": 0.1085388617344108,
+      "vib_change_since_zero": -0.06216941022870642
+    }
+  ],
+  "warning": "Curve interpolation, NOT the authors numerical tables. Fig.15 integral assumes F_config(0)=0 and is not a second independent measurement."
+}

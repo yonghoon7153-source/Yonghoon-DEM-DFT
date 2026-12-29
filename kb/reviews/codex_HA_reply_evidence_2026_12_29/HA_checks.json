@@ -1,0 +1,192 @@
+{
+  "host_geometry": {
+    "atom_counts": {
+      "P": 4,
+      "S": 20,
+      "Li": 24,
+      "Cl": 4
+    },
+    "a_A": 10.055095635733188,
+    "V_A3": 1016.6199238366661,
+    "P_S_pairs_under_2p4A": 16,
+    "P_S_range_A": [
+      2.0360534576807217,
+      2.108640387760313
+    ]
+  },
+  "stoichiometry": {
+    "2": {
+      "nat_P_Li_by_host_fu": {
+        "4": [
+          55,
+          51
+        ],
+        "8": [
+          107,
+          103
+        ],
+        "32": [
+          419,
+          415
+        ]
+      },
+      "full_reaction_balances": 6,
+      "M_over_MplusP_P_Li": [
+        0.25,
+        0.2
+      ]
+    },
+    "3": {
+      "nat_P_Li_by_host_fu": {
+        "4": [
+          54,
+          50
+        ],
+        "8": [
+          106,
+          102
+        ],
+        "32": [
+          418,
+          414
+        ]
+      },
+      "full_reaction_balances": 6,
+      "M_over_MplusP_P_Li": [
+        0.25,
+        0.2
+      ]
+    },
+    "4": {
+      "nat_P_Li_by_host_fu": {
+        "4": [
+          53,
+          49
+        ],
+        "8": [
+          105,
+          101
+        ],
+        "32": [
+          417,
+          413
+        ]
+      },
+      "full_reaction_balances": 6,
+      "M_over_MplusP_P_Li": [
+        0.25,
+        0.2
+      ]
+    }
+  },
+  "LP": {
+    "feasible_cases": 791,
+    "total_cases": 1004,
+    "conditional_formula_boundaries_passed": true,
+    "ties_possible": true
+  },
+  "toy_Cl_poor": {
+    "0.06": {
+      "Dstar": -0.55,
+      "extra_phase_epsilon": 0.285,
+      "epsilon": 0.2,
+      "min_P_minus_Li": 0.1,
+      "direct_P_to_Li": -0.1
+    },
+    "0.115": {
+      "Dstar": -0.55,
+      "extra_phase_epsilon": 0.285,
+      "epsilon": 0.2,
+      "min_P_minus_Li": 0.1,
+      "direct_P_to_Li": -0.1
+    }
+  },
+  "reservoir": {
+    "host_per_M_left_at_x_025": 0.0,
+    "full_conversion_x_max_with_extra_H": [
+      0.125,
+      0.2,
+      0.1,
+      0.06666666666666667
+    ]
+  },
+  "gauge": {
+    "Dstar_coefficients_P_Li_beta_Li2S_U_XKam_h_cfg": [
+      1,
+      -1,
+      3,
+      0,
+      -2,
+      2,
+      1,
+      1
+    ],
+    "Dstar_plus_4eps_invariant_under_deltaX": true,
+    "823_card_literals_g": 0.14,
+    "823_card_g_doubled": 0.22,
+    "823_ledger_G": 0.23
+  },
+  "uncertainty": {
+    "rss": 0.29899832775452106,
+    "aligned_sum": 0.72,
+    "card_max_offset_Zn_3plus_Ge": [
+      0.21,
+      0.22,
+      0.23
+    ],
+    "host_rehearsal_effect_on_epsilon_if_same_method": 0.17,
+    "effect_on_4eps": 0.68,
+    "upper_eps_all_extremes_from_card_if_independent": 0.22999999999999998,
+    "x_over_4_fu": 0.25,
+    "event_gap_if_ABC": [
+      0.0,
+      0.09,
+      0.18
+    ]
+  },
+  "toy_E": {
+    "dstar": 0.56,
+    "assumed_E": 0.25,
+    "possible_d": 0.27,
+    "possible_epsilon": 0.3,
+    "min_delta": -0.02999999999999997
+  },
+  "pressure": {
+    "common_B_shift": 0.0,
+    "opposite_B_shift_magnitude_eV": 0.19433851480457975
+  },
+  "toy_search": {
+    "p_miss_all_if_iid_p_hit_01": [
+      0.81,
+      0.6561
+    ],
+    "moves_per_block": 1440,
+    "min_moves_for_2blocks_7metals_both_sites_2references_4swaps_both_sites": 69120,
+    "F_degeneracy_factor_24_eV_at_823K": 0.22538965211482068
+  },
+  "mode_sensitivity": {
+    "723": {
+      "two_modes_05_to_1_eV": 0.08638789743486308,
+      "one_mode_05_to_01_eV": -0.100276069662467
+    },
+    "823": {
+      "two_modes_05_to_1_eV": 0.09833197341746658,
+      "one_mode_05_to_01_eV": -0.11414479896225516
+    }
+  },
+  "toy_return": {
+    "small_min_A": 0,
+    "large_local_min_A": 0.6,
+    "reoptimised_cut_min_A": 0,
+    "large_outside_shift_A": 0.8,
+    "returned_energy_difference": 0,
+    "passes_E": true,
+    "outside_checked_by_return": false
+  },
+  "controls": {
+    "Zn_Dstar": -0.1,
+    "Ge_Dstar": -0.15,
+    "both_undecided_but_pass_10": true
+  },
+  "scope": "Geometry, balanced stoichiometry, bounded LP and synthetic algebra only. No new materials energies."
+}

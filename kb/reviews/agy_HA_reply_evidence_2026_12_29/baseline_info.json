@@ -1,0 +1,35 @@
+{
+  "baseline_short": "e02f324d3",
+  "baseline_full": "e02f324d37e0dcfbef5ab34bdc731ec328a9dc7e",
+  "branch_head": "e02f324d37e0dcfbef5ab34bdc731ec328a9dc7e",
+  "later_commits_touched_targets": [],
+  "litdb_papers_extracted": 37,
+  "litdb_papers_missing": 0,
+  "files": {
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json": {
+      "size": 49417,
+      "sha256": "55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf",
+      "lines": 696
+    },
+    "db/structures/comp1_V0_k444.xyz": {
+      "size": 3136,
+      "sha256": "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332",
+      "lines": 54
+    },
+    "db/properties/b2o3_site_dft_stage2_read_2026_12_22.json": {
+      "size": 10541,
+      "sha256": "10ea0508bcd0200a1b6dfc9badd6c73caeb81fb391fbd5372f18feed82e73a04",
+      "lines": 422
+    },
+    "db/properties/b2o3_site_dft_closed_2026_12_24.json": {
+      "size": 5702,
+      "sha256": "e82a6cc848e55da3699fce723a774ff935cb807fea360cfeafe43b00873debdd",
+      "lines": 95
+    },
+    "db/properties/nd_q123_closed_2026_11_03.json": {
+      "size": 18227,
+      "sha256": "735d52e928eca1da88ed083ca29bedecab5ccd7b30d94db435698d0c42e9dc7f",
+      "lines": 163
+    }
+  }
+}

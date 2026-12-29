@@ -1,0 +1,237 @@
+=== 1. BASIC LATTICE & STOICHIOMETRY ===
+Cubic: True, a = 10.055095635733 A, V = 1016.619924 A^3 (V/f.u. = 254.1550 A^3)
+Stoichiometry: {'Cl': 4, 'Li': 24, 'P': 4, 'S': 20} (total 52 atoms)
+P count: 4, tet S: 16, free S: 4, Cl: 4, Li: 24
+P-S bonds (all 16): min=2.03605, max=2.10864, mean=2.07235, std=0.03629 A
+Unique P-S lengths (4dp): [2.0361, 2.1086]
+S-P-S angles: min=107.116, max=119.352, mean=109.416 deg
+
+=== 2. FRACTIONAL COORDINATES (ORIGIN = Cl[0] AT 4a (0,0,0)) ===
+Number of FCC-equivalent 4-atom orbits: 13 (13 = EXACT F-centered 1x1x1 primitive cell periodicity!)
+Max deviation from EXACT FCC translation symmetry across ALL 52 atoms: 0.000171 A
+  P      (n=4): frac(Cl0=0) = (+0.57818, +0.50000, +0.50000)
+  S_tet  (n=4): frac(Cl0=0) = (+0.68042, +0.62356, +0.62362)
+  S_tet  (n=4): frac(Cl0=0) = (+0.45583, +0.37958, +0.62045)
+  S_tet  (n=4): frac(Cl0=0) = (+0.45583, +0.62042, +0.37956)
+  S_tet  (n=4): frac(Cl0=0) = (+0.68042, +0.37644, +0.37637)
+  Li     (n=4): frac(Cl0=0) = (+0.34971, +0.47416, +0.22054)
+  Li     (n=4): frac(Cl0=0) = (+0.84949, +0.77926, +0.02576)
+  Li     (n=4): frac(Cl0=0) = (+0.84950, +0.22073, +0.97423)
+  Li     (n=4): frac(Cl0=0) = (+0.34972, +0.52585, +0.77947)
+  Li     (n=4): frac(Cl0=0) = (+0.09182, +0.34238, +0.34217)
+  Li     (n=4): frac(Cl0=0) = (+0.09182, +0.65761, +0.65783)
+  Cl     (n=4): frac(Cl0=0) = (+0.00000, +0.00000, +0.00000)
+  S_free (n=4): frac(Cl0=0) = (+0.28880, +0.25000, +0.25000)
+
+=== 2b. POLAR SHIFT / F-43m WYCKOFF DEVIATION (ORIGIN = P[0] AT 4b (0.5,0.5,0.5)) ===
+  P[0]-S_tet[ 4]: d=2.03605 A, dfrac=(+0.10224, +0.12356, +0.12362)
+  P[0]-S_tet[ 8]: d=2.10864 A, dfrac=(-0.12235, -0.12042, +0.12045)
+  P[0]-S_tet[12]: d=2.10864 A, dfrac=(-0.12235, +0.12042, -0.12044)
+  P[0]-S_tet[16]: d=2.03605 A, dfrac=(+0.10223, -0.12356, -0.12363)
+  Ideal 4a (0,0,0)          : min d(S_tet)=4.114, d(Cl)=0.786, d(S_free)=4.138, d(P)=5.028 A
+  Ideal 4b (0.5,0.5,0.5)    : min d(S_tet)=2.036, d(Cl)=4.241, d(S_free)=4.138, d(P)=0.000 A
+  Ideal 4c (0.25,0.25,0.25) : min d(S_tet)=3.972, d(Cl)=3.953, d(S_free)=0.396, d(P)=4.354 A
+  Ideal 4d (0.75,0.75,0.75) : min d(S_tet)=2.245, d(Cl)=3.953, d(S_free)=4.631, d(P)=4.354 A
+  Cl near 4a (0,0,0): dfrac=[-0.07818 -0.      -0.     ] -> shift = [-0.7862 -0.     -0.    ] A (|dr|=0.7862 A)
+  S_free near 4c (1/4,1/4,1/4): dfrac=[-0.03939  0.       0.     ] -> shift = [-0.3961  0.      0.    ] A (|dr|=0.3961 A)
+  S_free near 4d (3/4,3/4,3/4): dfrac=[0.46061 0.      0.     ] -> shift = [4.6315 0.     0.    ] A (|dr|=4.6315 A)
+
+=== 3. DETAILED AUDIT OF ALL 24 Li (6 FCC ORBITS) ===
+  Li_orbit[0] (idx [20, 21, 22, 23]):
+    frac(P4b)     = (0.2715, 0.4742, 0.2205)
+    nearest S_free: d=2.3544 A (vec from S_free: [ 0.613  2.254 -0.296]), 2nd=5.2224 A
+    nearest Cl    : d=2.6960 A (vec from Cl    : [-1.511 -0.26   2.218]), 2nd=4.5087 A
+    nearest S_tet : [2.42, 2.471, 3.805, 3.98]
+    nearest Li (6): [2.771, 3.119, 3.158, 3.504, 3.606, 4.154], 7th=4.340
+  Li_orbit[1] (idx [24, 25, 26, 27]):
+    frac(P4b)     = (0.7713, 0.7793, 0.0258)
+    nearest S_free: d=2.3543 A (vec from S_free: [ 0.61   0.294 -2.255]), 2nd=5.2237 A
+    nearest Cl    : d=2.6988 A (vec from Cl    : [-1.513 -2.22   0.259]), 2nd=4.5057 A
+    nearest S_tet : [2.42, 2.47, 3.807, 3.98]
+    nearest Li (6): [2.771, 3.122, 3.158, 3.504, 3.606, 4.152], 7th=4.339
+  Li_orbit[2] (idx [28, 29, 30, 31]):
+    frac(P4b)     = (0.7713, 0.2207, 0.9742)
+    nearest S_free: d=2.3543 A (vec from S_free: [ 0.61  -0.294  2.255]), 2nd=5.2236 A
+    nearest Cl    : d=2.6987 A (vec from Cl    : [-1.513  2.219 -0.259]), 2nd=4.5058 A
+    nearest S_tet : [2.42, 2.47, 3.807, 3.98]
+    nearest Li (6): [2.771, 3.122, 3.158, 3.504, 3.606, 4.152], 7th=4.340
+  Li_orbit[3] (idx [32, 33, 34, 35]):
+    frac(P4b)     = (0.2715, 0.5258, 0.7795)
+    nearest S_free: d=2.3544 A (vec from S_free: [ 0.613 -2.254  0.296]), 2nd=5.2224 A
+    nearest Cl    : d=2.6959 A (vec from Cl    : [-1.511  0.26  -2.217]), 2nd=4.5088 A
+    nearest S_tet : [2.42, 2.471, 3.805, 3.98]
+    nearest Li (6): [2.771, 3.119, 3.158, 3.504, 3.606, 4.154], 7th=4.340
+  Li_orbit[4] (idx [36, 37, 38, 39]):
+    frac(P4b)     = (0.0136, 0.3424, 0.3422)
+    nearest S_free: d=2.3758 A (vec from S_free: [-1.981  0.929  0.927]), 2nd=5.1905 A
+    nearest Cl    : d=2.4254 A (vec from Cl    : [ 0.923 -1.585 -1.587]), 2nd=4.9540 A
+    nearest S_tet : [2.642, 2.644, 3.69, 3.694]
+    nearest Li (6): [2.624, 3.119, 3.122, 3.158, 3.158, 4.152], 7th=4.154
+  Li_orbit[5] (idx [40, 41, 42, 43]):
+    frac(P4b)     = (0.0136, 0.6576, 0.6578)
+    nearest S_free: d=2.3758 A (vec from S_free: [-1.981 -0.929 -0.927]), 2nd=5.1905 A
+    nearest Cl    : d=2.4254 A (vec from Cl    : [0.923 1.585 1.587]), 2nd=4.9540 A
+    nearest S_tet : [2.642, 2.644, 3.69, 3.694]
+    nearest Li (6): [2.624, 3.119, 3.122, 3.158, 3.158, 4.152], 7th=4.154
+
+  Coordination around each free anion:
+    S_free[48]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.354, 2.354, 2.354, 2.354, 2.376, 2.376, 5.191, 5.191]
+    S_free[49]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.354, 2.354, 2.354, 2.354, 2.376, 2.376, 5.191, 5.191]
+    S_free[50]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.354, 2.354, 2.354, 2.354, 2.376, 2.376, 5.191, 5.191]
+    S_free[51]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.354, 2.354, 2.354, 2.354, 2.376, 2.376, 5.191, 5.191]
+    Cl    [44]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.425, 2.425, 2.696, 2.696, 2.699, 2.699, 4.506, 4.506]
+    Cl    [45]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.425, 2.425, 2.696, 2.696, 2.699, 2.699, 4.506, 4.506]
+    Cl    [46]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.425, 2.425, 2.696, 2.696, 2.699, 2.699, 4.506, 4.506]
+    Cl    [47]: n(Li < 2.8A)=6, n(Li < 3.0A)=6, closest 8 Li = [2.425, 2.425, 2.696, 2.696, 2.699, 2.699, 4.506, 4.506]
+
+  Global Li-Li pair distances: min=2.6244 A, #pairs < 2.5A = 0, < 3.0A = 12
+  Shortest 12 Li-Li pairs: [(2.6244, 36, 43), (2.6244, 37, 42), (2.6244, 38, 41), (2.6244, 39, 40), (2.7705, 29, 32), (2.7705, 30, 35), (2.7705, 28, 33), (2.7705, 22, 27), (2.7705, 31, 34), (2.7705, 21, 24), (2.7705, 23, 26), (2.7705, 20, 25)]
+
+=== 3b. EXACT SYMMETRY & POLARIZATION OF comp1_V0_k444.xyz ===
+Point group order fixing P[0] (within 0.05 A): 4 (ideal F-43m has 24 = Td)
+  det=+1, trace=-1, M=[[1, 0, 0], [0, -1, 0], [0, 0, -1]], max_err=0.00012 A
+  det=+1, trace=+3, M=[[1, 0, 0], [0, 1, 0], [0, 0, 1]], max_err=0.00000 A
+  det=-1, trace=+1, M=[[1, 0, 0], [0, 0, -1], [0, -1, 0]], max_err=0.00324 A
+  det=-1, trace=+1, M=[[1, 0, 0], [0, 0, 1], [0, 1, 0]], max_err=0.00320 A
+  PS4 S_tet centroid - P[0]: [-0.1011  0.      0.    ] A
+  Cl - ideal 4a            : [-0.7862 -0.     -0.    ] A
+  S_free Wyckoff = 4c (1/4,1/4,1/4), S_free - ideal: [-0.3961  0.      0.    ] A
+  6 Li atoms closest to S_free[48] (vectors from S_free in A):
+    Li[30]: d=2.3543 A, vec=(+0.6103, -0.2942, +2.2547)
+    Li[25]: d=2.3543 A, vec=(+0.6103, +0.2942, -2.2547)
+    Li[20]: d=2.3544 A, vec=(+0.6125, +2.2539, -0.2963)
+    Li[35]: d=2.3544 A, vec=(+0.6126, -2.2539, +0.2963)
+    Li[36]: d=2.3758 A, vec=(-1.9806, +0.9289, +0.9268)
+    Li[43]: d=2.3758 A, vec=(-1.9806, -0.9290, -0.9268)
+    Sum of 6 Li vectors from S_free[48] = (-1.5155, -0.0000, +0.0000) A
+
+=== 4. IDEAL 48h & 24g SITES AND EWALD ENERGY DIAGNOSIS ===
+  PS4 S_tet tetrahedral sign pattern: [(1, 1, 1), (-1, -1, 1), (-1, 1, -1), (1, -1, -1)], |df|_mean = 0.11877
+  Ideal F-43m Delaunay anion tetrahedra count = 136 (Morgan Table 1 = 136)
+    Breakdown: {('Cl', 'S_free', 'S_tet', 'S_tet'): 96, ('Cl', 'S_tet', 'S_tet', 'S_tet'): 16, ('S_tet', 'S_tet', 'S_tet', 'S_tet'): 8, ('S_free', 'S_tet', 'S_tet', 'S_tet'): 16}
+  Actual comp1_V0_k444 Delaunay anion tetrahedra count = 136
+    Breakdown: {('Cl', 'S_free', 'S_tet', 'S_tet'): 96, ('S_free', 'S_tet', 'S_tet', 'S_tet'): 16, ('S_tet', 'S_tet', 'S_tet', 'S_tet'): 8, ('Cl', 'S_tet', 'S_tet', 'S_tet'): 16}
+  Ideal F-43m Morgan 2021 tetrahedral hole types (exact 136 = 4+4+16+16+48+48):
+    T0_PS4(4b)     : n= 4, d(P)=0.000, d(Cl)=5.028, d(S_free)=4.354, min_d_self=7.110, r_circ=2.069 A
+    T1_face(16e)   : n=16, d(P)=1.606, d(Cl)=4.305, d(S_free)=2.748, min_d_self=2.622, r_circ=2.351 A
+    T2_edge(48h)   : n=48, d(P)=2.637, d(Cl)=2.696, d(S_free)=2.666, min_d_self=1.778, r_circ=2.517 A
+    T3_void(4d)    : n= 4, d(P)=4.354, d(Cl)=4.354, d(S_free)=5.028, min_d_self=7.110, r_circ=2.285 A
+    T4_Cl(16e)     : n=16, d(P)=4.110, d(Cl)=2.694, d(S_free)=4.289, min_d_self=2.711, r_circ=2.442 A
+    T5_cage(48h)   : n=48, d(P)=3.665, d(Cl)=2.666, d(S_free)=2.637, min_d_self=1.778, r_circ=2.539 A
+  Actual comp1 Morgan counts: {'T0_PS4(4b)': 4, 'T1_face(16e)': 16, 'T2_edge(48h)': 48, 'T3_void(4d)': 4, 'T4_Cl(16e)': 16, 'T5_cage(48h)': 48}
+
+  Mapping the 24 Li in comp1_V0_k444 to exact Morgan 2021 tetrahedral holes:
+    Li_orbit[0]: nearest ideal = T5_cage(48h) (d=0.576 A; 2nd=T5_cage(48h) d=1.273 A) | actual = T5_cage(48h) (d=0.411 A)
+    Li_orbit[1]: nearest ideal = T5_cage(48h) (d=0.579 A; 2nd=T5_cage(48h) d=1.270 A) | actual = T5_cage(48h) (d=0.413 A)
+    Li_orbit[2]: nearest ideal = T5_cage(48h) (d=0.579 A; 2nd=T5_cage(48h) d=1.270 A) | actual = T5_cage(48h) (d=0.413 A)
+    Li_orbit[3]: nearest ideal = T5_cage(48h) (d=0.576 A; 2nd=T5_cage(48h) d=1.273 A) | actual = T5_cage(48h) (d=0.411 A)
+    Li_orbit[4]: nearest ideal = T5_cage(48h) (d=0.436 A; 2nd=T2_edge(48h) d=1.440 A) | actual = T5_cage(48h) (d=0.596 A)
+    Li_orbit[5]: nearest ideal = T5_cage(48h) (d=0.436 A; 2nd=T2_edge(48h) d=1.440 A) | actual = T5_cage(48h) (d=0.596 A)
+
+  Type-5 (48h) sites: 48 -> 24 doublets (24g), doublet sep = 1.7775 A
+    24g distances: d(S_free) = 2.4825..2.4825 A, d(Cl) = 3.5552..3.5552 A
+
+=== 4b. EXACT PERIODIC EWALD ELECTROSTATIC ENERGY DIAGNOSIS ===
+  Actual comp1 Li mapped to 96 ideal (48 T5 + 48 T2) holes: 24 in T5, 0 in T2, unique=24, max_dist=0.579 A
+  Actual comp1 anion lattice tetrahedral holes: 48 T5-like + 48 T2-like
+  E_Ewald(actual relaxed comp1_V0_k444.xyz)              = -994.9700 eV
+  E_Ewald(comp1 Li positions on ideal F-43m framework)   = -994.8069 eV
+  E_Ewald(comp1 Li mapped to nearest ideal T5/T2 holes)  = -974.4614 eV
+  E_Ewald(24 Li at ideal 24g sites)                      = -1020.3148 eV
+  E_Ewald(FCC-locked 48h T5, all 64 states)              = -998.9249 .. -986.5246 eV
+  E_Ewald(random 1-per-doublet 48h T5, n=60 mean)        = -991.1446 eV (range -998.2001..-981.0727)
+  E_Ewald(optimized 1-per-doublet 48h T5)                = -999.3910 eV (min Li-Li = 2.622 A)
+  E_Ewald(optimized free 24/96: 24 T5 + 0 T2)      = -1000.0047 eV (min Li-Li = 2.622 A)
+  comp1_mapped T5 doublet occupancy (0/1/2 Li per doublet): {0: 4, 1: 16, 2: 4}
+  opt96        T5 doublet occupancy (0/1/2 Li per doublet): {1: 24}
+  Raw Ewald penalty (comp1_mapped - opt_T5)    = +24.9296 eV (eps=5..10 -> +2.493..+4.986 eV)
+  Raw Ewald penalty (comp1_mapped - opt_96)    = +25.5433 eV (eps=5..10 -> +2.554..+5.109 eV)
+  Raw Ewald penalty (comp1Li_idFW - opt_T5)    = +4.5841 eV (eps=5..10 -> +0.458..+0.917 eV)
+  Raw Ewald penalty (comp1Li_idFW - opt_96)    = +5.1977 eV (eps=5..10 -> +0.520..+1.040 eV)
+  Raw Ewald penalty (best_FCC_T5 - opt_T5)     = +0.4661 eV (pure FCC-locking penalty!)
+
+=== 5. AMENDMENT 1 B & E GEOMETRIC SITE COUNTS ===
+  Around P[0] at frac(P4b)=[0.5 0.5 0.5] (all 4 P sites are FCC-equivalent):
+    Ideal 48h (T5, n=48)    : total<=4.5A=24 | occ(<1.0A)=12 | free(>=1.0A)=12 | >=1.5A: 4 | >=1.8A: 4 | >=2.0A: 4 | >=2.2A: 4
+      free(>=1.0A) (d_P, d_existLi): [(3.665, 1.27), (3.665, 1.273), (3.665, 2.808), (3.665, 2.808), (3.665, 1.27), (3.665, 1.27), (3.665, 1.27), (3.665, 1.273), (3.665, 1.273), (3.665, 1.273), (3.665, 2.808), (3.665, 2.808)]
+      Insert k=1 Li: C(12,1)=12, 8/12 have Li-Li<1.8A, BEST min(Li-Li)=2.808 A
+      Insert k=2 Li: C(12,2)=66, 62/66 have Li-Li<1.8A, BEST min(Li-Li)=2.808 A
+      Insert k=3 Li: C(12,3)=220, 220/220 have Li-Li<1.8A, BEST min(Li-Li)=1.778 A
+    Ideal 24g (n=24)        : total<=4.5A=12 | occ(<1.0A)= 8 | free(>=1.0A)= 4 | >=1.5A: 2 | >=1.8A: 2 | >=2.0A: 2 | >=2.2A: 2
+      free(>=1.0A) (d_P, d_existLi): [(3.555, 1.316), (3.555, 1.316), (3.555, 3.21), (3.555, 3.21)]
+      Insert k=1 Li: C(4,1)=4, 2/4 have Li-Li<1.8A, BEST min(Li-Li)=3.210 A
+      Insert k=2 Li: C(4,2)=6, 5/6 have Li-Li<1.8A, BEST min(Li-Li)=3.210 A
+      Insert k=3 Li: C(4,3)=4, 4/4 have Li-Li<1.8A, BEST min(Li-Li)=1.316 A
+    Ideal T2 (48h, n=48)    : total<=4.5A=12 | occ(<1.0A)= 0 | free(>=1.0A)=12 | >=1.5A: 8 | >=1.8A: 2 | >=2.0A: 2 | >=2.2A: 2
+      free(>=1.0A) (d_P, d_existLi): [(2.637, 1.44), (2.637, 1.443), (2.637, 1.74), (2.637, 1.742), (2.637, 2.218), (2.637, 2.218), (2.637, 1.44), (2.637, 1.443), (2.637, 1.65), (2.637, 1.65), (2.637, 1.74), (2.637, 1.742)]
+      Insert k=1 Li: C(12,1)=12, 10/12 have Li-Li<1.8A, BEST min(Li-Li)=2.218 A
+      Insert k=2 Li: C(12,2)=66, 66/66 have Li-Li<1.8A, BEST min(Li-Li)=1.778 A
+      Insert k=3 Li: C(12,3)=220, 220/220 have Li-Li<1.8A, BEST min(Li-Li)=1.742 A
+    Actual T5 Delaunay      : total<=4.5A=24 | occ(<1.0A)=12 | free(>=1.0A)=12 | >=1.5A:12 | >=1.8A: 4 | >=2.0A: 4 | >=2.2A: 4
+      free(>=1.0A) (d_P, d_existLi): [(3.506, 1.529), (3.506, 1.529), (3.506, 1.532), (3.506, 1.532), (3.687, 2.513), (3.687, 2.513), (3.687, 2.513), (3.687, 2.513), (3.961, 1.533), (3.961, 1.532), (3.961, 1.529), (3.962, 1.529)]
+      Insert k=1 Li: C(12,1)=12, 8/12 have Li-Li<1.8A, BEST min(Li-Li)=2.513 A
+      Insert k=2 Li: C(12,2)=66, 62/66 have Li-Li<1.8A, BEST min(Li-Li)=2.513 A
+      Insert k=3 Li: C(12,3)=220, 220/220 have Li-Li<1.8A, BEST min(Li-Li)=1.778 A
+    Actual T2 Delaunay      : total<=4.5A=12 | occ(<1.0A)= 0 | free(>=1.0A)=12 | >=1.5A: 4 | >=1.8A: 2 | >=2.0A: 2 | >=2.2A: 2
+      free(>=1.0A) (d_P, d_existLi): [(2.284, 1.747), (2.284, 1.747), (2.59, 1.359), (2.59, 1.359), (2.59, 1.356), (2.59, 1.356), (2.756, 1.412), (2.756, 1.412), (2.757, 1.41), (2.757, 1.41), (2.934, 2.266), (2.934, 2.266)]
+      Insert k=1 Li: C(12,1)=12, 10/12 have Li-Li<1.8A, BEST min(Li-Li)=2.266 A
+      Insert k=2 Li: C(12,2)=66, 66/66 have Li-Li<1.8A, BEST min(Li-Li)=1.778 A
+      Insert k=3 Li: C(12,3)=220, 220/220 have Li-Li<1.8A, BEST min(Li-Li)=1.747 A
+    ALL ideal (T5+24g+T2) holes <= 4.5A from P[0] with d_existLi >= 1.8A: n=8 -> [('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('24g', 3.555, 3.21), ('24g', 3.555, 3.21), ('T2', 2.637, 2.218), ('T2', 2.637, 2.218)]
+    ALL ideal (T5+24g+T2) holes <= 5.0A from P[0] with d_existLi >= 1.8A: n=8 -> [('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('T5', 3.665, 2.808), ('24g', 3.555, 3.21), ('24g', 3.555, 3.21), ('T2', 2.637, 2.218), ('T2', 2.637, 2.218)]
+
+  5b. Around each Li site (6 FCC orbits): distances to 8 nearest Li neighbors:
+    Li_orbit[0] (idx 20): 6 nearest = [2.7705, 3.1188, 3.1584, 3.5044, 3.6056, 4.1536] | 7th=4.3395, 8th=4.4653 A
+    Li_orbit[1] (idx 24): 6 nearest = [2.7705, 3.1221, 3.1579, 3.5044, 3.6056, 4.1519] | 7th=4.3395, 8th=4.4691 A
+    Li_orbit[2] (idx 28): 6 nearest = [2.7705, 3.1221, 3.1579, 3.5044, 3.6056, 4.1519] | 7th=4.3395, 8th=4.4691 A
+    Li_orbit[3] (idx 32): 6 nearest = [2.7705, 3.1189, 3.1585, 3.5044, 3.6056, 4.1536] | 7th=4.3395, 8th=4.4653 A
+    Li_orbit[4] (idx 36): 6 nearest = [2.6244, 3.1188, 3.1221, 3.1579, 3.1584, 4.1518] | 7th=4.1536, 8th=4.4856 A
+    Li_orbit[5] (idx 40): 6 nearest = [2.6244, 3.1188, 3.1221, 3.1579, 3.1585, 4.1518] | 7th=4.1536, 8th=4.4856 A
+  Combinatorial check for removing (q-1) Li from the 'six nearest' (§7 E):
+    q=2 (Zn2+                ): remove q-1=1 from 6 -> C(6,1) =  6 distinct candidates (card requests 12!)
+    q=3 (M3+ (Al/Ga/In/Y/La) ): remove q-1=2 from 6 -> C(6,2) = 15 distinct candidates (card requests 12!)
+    q=4 (Ge4+                ): remove q-1=3 from 6 -> C(6,3) = 20 distinct candidates (card requests 12!)
+  Note: a/2 = 5.0275 A > 4.5 A, so 416-atom (2x2x2) supercell has IDENTICAL local sites within 4.5 A!
+
+=== 6. S/Cl SWAP CHECK ⑨: ALL 36 50/50 (2-PAIR) PATTERNS ===
+  Ideal F-43m symmetry: 2 inequivalent 50/50 patterns (orbit sizes: [12, 24])
+  Actual comp1_V0_k444 symmetry (order 4x4=16): 6 inequivalent 50/50 patterns (orbit sizes: [8, 8, 8, 8, 2, 2])
+  Actual comp1 distances from P[0] to 4a: [4.241, 5.089, 5.089, 8.279] | to 4c: [4.138, 4.138, 4.594, 4.594]
+  Ideal F-43m distances from P(4b) to 4a: [5.028, 5.028, 5.028, 8.708] | to 4c: [4.354, 4.354, 4.354, 4.354]
+    F-43m Orbit 0 (size 12, rep=(0, 0, 1, 1, 0, 0, 1, 1)):
+      Ideal-24g Ewald = -1005.6037 eV (vs ordered 24g -1020.3148, dE=+14.7111 eV)
+      Actual-comp1 Ewald across orbit = -985.2620..-984.2225 eV (spread=1.0395 eV)
+      P(4b) 6-nbr 4a Cl counts (4 P sites) = [2, 2, 4, 4]
+      P(4b) 2-closest 4c Cl counts (polar comp1) = {0: 8, 1: 32, 2: 8}
+      Li 1st-shell (4c_is_Cl, 4a_is_Cl) across orbit = {(0, 0): 72, (0, 1): 72, (1, 0): 72, (1, 1): 72}
+      Single-pattern rep: Li 1st-shell Cl count (0/1/2 Cl) across 24 Li = {0: 6, 1: 12, 2: 6}
+    F-43m Orbit 1 (size 24, rep=(0, 0, 1, 1, 0, 1, 0, 1)):
+      Ideal-24g Ewald = -1005.6037 eV (vs ordered 24g -1020.3148, dE=+14.7111 eV)
+      Actual-comp1 Ewald across orbit = -984.7424..-984.7422 eV (spread=0.0001 eV)
+      P(4b) 6-nbr 4a Cl counts (4 P sites) = [2, 2, 4, 4]
+      P(4b) 2-closest 4c Cl counts (polar comp1) = {0: 16, 1: 64, 2: 16}
+      Li 1st-shell (4c_is_Cl, 4a_is_Cl) across orbit = {(0, 0): 144, (0, 1): 144, (1, 0): 144, (1, 1): 144}
+      Single-pattern rep: Li 1st-shell Cl count (0/1/2 Cl) across 24 Li = {0: 6, 1: 12, 2: 6}
+
+=== 7. VOLUME & HYDROSTATIC PRESSURE ESTIMATE (FIXED CELL V = 1016.62 A^3) ===
+  comp1_V0_k444.xyz: a = 10.05510 A, V = 1016.62 A^3
+  Exp Li6PS5Cl (9.850..9.859 A): V = 955.67..958.29 A^3 -> PBE V overestimate = +6.09% .. +6.38%
+  4*V(Li2S) - V(Li3PS4) = +19.82 A^3 (+1.95% of V_host)
+  Given DFT stress P at V = 1016.62 A^3, dE_V = -P^2 * V / (2B):
+    |P| =  0.5 GPa -> dE_V(21.7)=-0.0366 eV, dE_V(32.5)=-0.0244 eV, mid=-0.0305 eV, spread=0.0121 eV
+    |P| =  1.0 GPa -> dE_V(21.7)=-0.1462 eV, dE_V(32.5)=-0.0976 eV, mid=-0.1219 eV, spread=0.0486 eV
+    |P| =  1.5 GPa -> dE_V(21.7)=-0.3290 eV, dE_V(32.5)=-0.2196 eV, mid=-0.2743 eV, spread=0.1093 eV
+    |P| =  2.0 GPa -> dE_V(21.7)=-0.5848 eV, dE_V(32.5)=-0.3905 eV, mid=-0.4876 eV, spread=0.1943 eV
+    |P| =  2.5 GPa -> dE_V(21.7)=-0.9138 eV, dE_V(32.5)=-0.6101 eV, mid=-0.7619 eV, spread=0.3037 eV
+    |P| =  3.0 GPa -> dE_V(21.7)=-1.3158 eV, dE_V(32.5)=-0.8786 eV, mid=-1.0972 eV, spread=0.4373 eV
+    |P| =  4.0 GPa -> dE_V(21.7)=-2.3393 eV, dE_V(32.5)=-1.5619 eV, mid=-1.9506 eV, spread=0.7774 eV
+  Estimated fixed-cell P = B*(dV/V) and dE_V difference [dE_V(M_P) - dE_V(M_Li)]:
+    Ge (+4) : M_P dV=+19A3 P=+0.41..+0.61GPa | M_Li dV=-35A3 P=-0.75..-1.12GPa | ddE_V=+0.058..+0.086 eV
+    Al (+3) : M_P dV=+29A3 P=+0.62..+0.93GPa | M_Li dV=-25A3 P=-0.53..-0.80GPa | ddE_V=-0.014..-0.022 eV
+    Ga (+3) : M_P dV=+34A3 P=+0.73..+1.09GPa | M_Li dV=-20A3 P=-0.43..-0.64GPa | ddE_V=-0.050..-0.075 eV
+    Zn (+2) : M_P dV=+50A3 P=+1.07..+1.60GPa | M_Li dV=-12A3 P=-0.26..-0.38GPa | ddE_V=-0.157..-0.235 eV
+    In (+3) : M_P dV=+55A3 P=+1.17..+1.76GPa | M_Li dV= -5A3 P=-0.11..-0.16GPa | ddE_V=-0.200..-0.299 eV
+    Y  (+3) : M_P dV=+65A3 P=+1.39..+2.08GPa | M_Li dV= +5A3 P=+0.11..+0.16GPa | ddE_V=-0.280..-0.419 eV
+    La (+3) : M_P dV=+85A3 P=+1.81..+2.72GPa | M_Li dV=+10A3 P=+0.21..+0.32GPa | ddE_V=-0.475..-0.711 eV
+
+Saved JSON summary to <out>/probe_host_structure_results.json

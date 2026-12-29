@@ -1,0 +1,75 @@
+=== 1. b2o3_site_dft_stage2_read_2026_12_22.json REFERENCE PHASES & SETTINGS ===
+HA 3b_계산_설정_봉인:
+  DFT: QE 7.4.1 (GPU) · PBE · ecutwfc 52 · ecutrho 520 Ry · gaussian 0.01 Ry · nspin 1 · nosym · conv_thr 1e-8 · mixing plain 0.3 · electron_maxstep 200 · k 2×2×2 (밀린 격자 · 4 점). 이완: 셀 고정, 이온만 · bfgs · forc_conv_thr 1e-3 · etot_conv_thr 1e-5 · nstep 200 · tstress
+  유사퍼텐셜: Li · S · Cl · 금속 = GBRV v1.4, P = P.pbe-n-rrkjus_psl.1.0.0. B 카드와 같은 파일을 쓰고, 금속 일곱의 파일은 시작하기 전에 있는지와 지문을 확인한다
+  기준상: Li2S (mp-1153) 는 db/properties/b2o3_site_dft_stage2_read_2026_12_22.json 의 값을 그대로 쓴다 (PP · 컷오프 · 번짐이 같을 때만). Li3PS4 는 β (Pnma · mp-985583) 의 원자를 0.05 Å 안에서 흔들어 다시 이완한 것을 쓴다. mp-985583 은 대칭 때문에 안장점에 머문 구조라서, 대칭을 깨면 화학식당 0.03 eV 쯤 내려간다 (Kam 2023). 새로 내는 것은 이것과 호스트의 이온 이완, LiCl (입방 · 부피 5–7 점), Li7PS6 (56 원자 · 호스트와 같은 셀에서 Li 배치를 찾는다. Kam 2023 의 구조 파일을 받으면 그것도 같이 넣는다) 이다. vc-relax 는 쓰지 않는다
+  압력: 셀마다 −P²V/(2B) 를 B = 21.7 과 32.5 GPa 로 내고 그 가운데 값으로 보정한다. 보정 전 값을 같이 싣는다
+  UMA: uma-s-1p1 (omat). 찾기는 호스트의 고정 셀에서 한다. 시작 배치 = 점전하 에너지가 낮은 것 12 + 고르게 뽑은 것 12 (자리마다 24) → 이완 → 낮은 넷을 500 K 에서 20 ps 담금질한 뒤 다시 이완
+  진동: UMA 로 이온을 이완한 구조에서 원자를 0.01 Å 씩 밀어 낸 조화 진동수 (셀의 Γ 점 · 셀은 DFT 와 같은 것). 도핑 셀 둘 · 호스트 · Li7PS6 은 그 셀 그대로, 결정 셋 (Li2S · β Li3PS4 · LiCl) 은 12 Å 안팎으로 키운 셀을 쓴다. 양자 식의 자유에너지를 쓰고, 셀이 통째로 움직이는 모드 셋은 뺀다
+
+b2o3 estimand 4_DFT_사다리 설정:
+  설정: 9 단계와 같은 값 (db/raw/b2o3_bo_stage9_dft_2026_11_20/dft_plan.json contract): ecutwfc 52 · ecutrho 520 · smearing gaussian 0.01 · nspin 1 · nosym · conv_thr 1e-8 · mixing plain 0.3 · electron_maxstep 200 · david · 같은 PP 6 개 (파일 · sha256 · MD5 대조) · QE 7.4.1 · relax: bfgs · forc_conv_thr 1e-3 · etot_conv_thr 1e-5 · nstep 200 · tstress · disk_io 는 숫자에 영향이 없어 기계 메모리에 맞춰 nowf (9 단계 · gabia) / medium (kgy — k 점이 둘 이상이면 파동함수를 디스크에 · nowf · low 는 메모리에) (기록)
+  k:    k_main [3,3,1] (면 간격 × k 의 최소 ≈ 17 Å = 9 단계 [3,2,1] 의 최소와 같다) · 탐침 [4,4,1] · 기준상은 ceil(13.9 Å / 축 길이) (10-15 선례)
+  기준상: Li₂S (MP mp-1153 · Fm-3m) · Li₃PS₄ 다형 셋 (mp-985583 Pnma · mp-2646995 I-42m · mp-1097036 Pnma) — DFT vc-relax (사용자 허락 11-23 · argyrodite 아님) · Li₃PS₄ = 셋 중 f.u. 당 최저 · 구조는 10월 카드의 MP 파일 (없으면 MP 에서 받아 sha256 기록)
+  개정4 믹싱: 이완 = 판독 결과의 settings_from_plan.mixing (개정 1 · local-TF β 0.2 · 도구가 판독 결과 ↔ 계획을 대조) · 기준상 = 판 고정 plain 0.3 (작은 벌크 결정 셀 · 57 Å 막대 문제 없음 · 카드 4 설정 그대로)
+
+b2o3 stage2_read references:
+  Li2S_mp-1153      : n_fu=1, k=[4, 4, 4], nk=36, V= 46.4815 A^3 (V/fu=46.4815), P=+0.0020 GPa, final_conv_thr=1e-10, final-last_bfgs=-0.00526 meV/at, E/fu=-725.735811 eV
+  Li3PS4_mp-1097036 : n_fu=4, k=[3, 2, 2], nk= 8, V=658.6832 A^3 (V/fu=164.6708), P=+0.0010 GPa, final_conv_thr=1e-10, final-last_bfgs=-0.01338 meV/at, E/fu=-2100.715714 eV
+  Li3PS4_mp-2646995 : n_fu=1, k=[3, 3, 3], nk=14, V=159.0534 A^3 (V/fu=159.0534), P=-0.0300 GPa, final_conv_thr=1e-10, final-last_bfgs=+0.00121 meV/at, E/fu=-2100.787025 eV
+  Li3PS4_mp-985583  : n_fu=4, k=[3, 2, 2], nk= 8, V=664.4139 A^3 (V/fu=166.1035), P=-0.0150 GPa, final_conv_thr=1e-10, final-last_bfgs=-0.01553 meV/at, E/fu=-2100.838439 eV
+
+b2o3 Li3PS4 polymorph ordering (PBE):
+  Li3PS4_mp-985583  : +0.000000 eV/f.u. (+0.000 meV/atom)
+  Li3PS4_mp-2646995 : +0.051414 eV/f.u. (+6.427 meV/atom)
+  Li3PS4_mp-1097036 : +0.122725 eV/f.u. (+15.341 meV/atom)
+
+=== 2. K-POINT GRID & RECIPROCAL DENSITY AUDIT (nosym + time-reversal) ===
+  comp1/doped 2x2x2 shifted (HA L125)   : nk= 4 (trim=0), k*L=[20.11, 20.11, 20.11], k*d=[20.11, 20.11, 20.11], dk=[0.3124, 0.3124, 0.3124] 1/A [b2o3 obs nk=4: EXACT MATCH]
+  comp1/doped 2x2x2 unshifted (ref)     : nk= 8 (trim=8), k*L=[20.11, 20.11, 20.11], k*d=[20.11, 20.11, 20.11], dk=[0.3124, 0.3124, 0.3124] 1/A
+  comp1/doped 3x3x3 unshifted (HA ⑤)    : nk=14 (trim=1), k*L=[30.17, 30.17, 30.17], k*d=[30.17, 30.17, 30.17], dk=[0.2083, 0.2083, 0.2083] 1/A
+  comp1/doped 3x3x3 shifted (HA ⑤)      : nk=14 (trim=1), k*L=[30.17, 30.17, 30.17], k*d=[30.17, 30.17, 30.17], dk=[0.2083, 0.2083, 0.2083] 1/A
+  Li2S mp-1153 4x4x4 unshifted (b2o3)   : nk=36 (trim=8), k*L=[16.14, 16.14, 16.14], k*d=[13.18, 13.18, 13.18], dk=[0.4767, 0.4767, 0.4767] 1/A [b2o3 obs nk=36: EXACT MATCH]
+  Li2S mp-1153 4x4x4 shifted (check)    : nk=32 (trim=0), k*L=[16.14, 16.14, 16.14], k*d=[13.18, 13.18, 13.18], dk=[0.4767, 0.4767, 0.4767] 1/A
+  Li3PS4 mp-985583 3x2x2 unshifted      : nk= 8 (trim=4), k*L=[18.7, 16.2, 26.32], k*d=[18.7, 16.2, 26.32], dk=[0.336, 0.3879, 0.2387] 1/A [b2o3 obs nk=8: EXACT MATCH]
+  b2o3 doped 3x3x1 unshifted (k_main)   : nk= 5 (trim=1), k*L=[21.03, 21.03, 70.11], k*d=[17.17, 17.17, 57.24], dk=[0.3659, 0.3659, 0.1098] 1/A [b2o3 obs nk=5: EXACT MATCH]
+  b2o3 doped 4x4x1 unshifted (kprobe)   : nk=10 (trim=4), k*L=[28.04, 28.04, 70.11], k*d=[22.9, 22.9, 57.24], dk=[0.2744, 0.2744, 0.1098] 1/A [b2o3 obs nk=10: EXACT MATCH]
+
+=== 3. REPO CIF CELL VOLUMES vs DFT RELAXED VOLUMES (vc-relax / fixed-cell CHECK!) ===
+  li3ps4_mp-985583.cif: a=6.17177, b=8.01860, c=13.03282 A, V_cif=644.9800 A^3 (161.2450/fu) vs b2o3 vc-relax V=664.4139 A^3 (diff=+3.01%)
+  li7ps6_mp-1211324_Pna21.cif: a=7.17337, b=14.16857, c=9.85701 A, V_cif=1001.8309 A^3, Z=4, formula='Li28 P4 S24'
+  Li7PS6 4 f.u. MP PBE volume (1001.83 A^3) vs comp1 fixed cell (1016.62 A^3): dV = -14.79 A^3 (-1.45%)
+    -> Estimated pressure of 56-atom Li7PS6 forced into comp1 cell: P ~ -0.32 .. -0.47 GPa
+    -> If shaken beta-Li3PS4 (L127) uses raw MP CIF cell instead of b2o3 vc-relax cell (no vc-relax!), dV = +3.01% -> P ~ +0.75 GPa!
+
+=== 4. CROSS-REFERENCE VERIFICATION (L16-18, L61, L256, L638) ===
+  b2o3_site_dft_closed (L16): verdict='(b) 못 가른다', D_eV_per_B=-0.048, sign='D < 0 이면 P 자리 쪽이 낮다 · 문턱 |D| ≥ 0.10'
+  Recomputed b2o3 D_eV_per_B = -0.047974966492 (reported -0.047974966493, diff=9.09e-13)
+  nd_q123_closed (L17): Q1=''Li₃PS₄/Li₂S 교환 기준 · Nd/(Nd+P) 0.40 셀 · frozen-4f PBE 에서 Nd@4b 모델이 Nd@Li 모델보다 0.49 eV/Nd 높다. 다른 저장소와 x = 0.02 에서의 크기는 확인하지 않았다.' (+ 하한 쪽 · 모델마다 후보 10 개 안의 최저)'
+  ndo_site_dft_v0_readout: dG_site = +0.489945 eV/Nd, refs Li2S=-725.7358107864 (identical to b2o3 to 0.00e+00 eV!), Li3PS4=-2100.8386191037 (diff from b2o3=-0.000180 eV)
+  L638 check: Nd 0K (+0.490 eV) + (-0.18 temp - 0.25 func) = +0.060 eV (near 0, inside ③; caveat: Nd was Nd2O3+LPSCl1.6 at x=0.40, NOT pure Li6PS5Cl!)
+  y_site_preference_dft (L18): delta_G_per_Y = +1.8779 eV/Y (LPSC-YO, with O!)
+  Reaction & sign consistency across HA / B / Nd / Y: ALL IDENTICAL (D = E(M_P) + E(Li3PS4) - E(M_Li) - 4*E(Li2S) per M; D > 0 => Li-site favored).
+
+=== 5. PSEUDOPOTENTIAL VERSION CHECK (GBRV v1.4 CLAIM IN L126) ===
+  All UPF filenames referenced anywhere in db/properties/*.json (18):
+    B.pbe-n-kjpaw_psl.1.0.0.UPF
+    C.pbe-n-kjpaw_psl.1.0.0.UPF
+    Cl.pbe-nl-kjpaw_psl.1.0.0.UPF
+    H.pbe-rrkjus_psl.1.0.0.UPF
+    Li.pbe-sl-kjpaw_psl.1.0.0.UPF
+    Nd.pbe-spdn-kjpaw_psl.1.0.0.UPF
+    O.pbe-n-kjpaw_psl.0.1.UPF
+    P.pbe-n-kjpaw_psl.1.0.0.UPF
+    P.pbe-n-rrkjus_psl.1.0.0.UPF
+    P_pbe-n-rrkjus_psl_1_0_0.UPF
+    S.pbe-nl-kjpaw_psl.1.0.0.UPF
+    Zr_pbe_v1.uspp.F.UPF
+    cl_pbe_v1.4.uspp.F.UPF
+    cl_pbe_v1_4_uspp_F.UPF
+    li_pbe_v1.4.uspp.F.UPF
+    li_pbe_v1_4_uspp_F.UPF
+    s_pbe_v1.4.uspp.F.UPF
+    s_pbe_v1_4_uspp_F.UPF
+
+Saved JSON summary to <out>/probe_refs_settings_results.json
