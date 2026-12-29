@@ -20937,6 +20937,108 @@
         "근거_발화": "사용자 2026-12-29 08:55 KST — 본 세션의 질문 'gabia GPU에서 금속 자리 계산을 카드대로, 모두 합쳐 150 GPU 시간 안에서 시작해도 될까요?' 에 '자리 계산 승인'",
         "decision_digest": "sha256:71e1a46cfa119091c66ddc7de0d0147c33a5186b4a8e8d99a9e28c6fefcfd7eb"
       }
+    },
+    {
+      "id": "D-2026-12-29-zn-binder-cluster-amend6",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend6_cellulose_on_ibb",
+      "amends": [
+        "D-2026-12-28-zn-binder-cluster-amend5"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 — 셀룰로스 토막 (메틸 4-O-메틸-β-셀로비오사이드) 이 홀로 · [Zn(H₂O)₅] 에 붙은 것"
+        ],
+        "tasks": [
+          "ligand_exchange_free_energy"
+        ],
+        "methods": [
+          "개정 1 의 차례 + 카드의 고르기 (GFN2-xTB COSMO 물 → 점수 → r2SCAN-3c · SMD 단일점 → 이완 → 진동 · ORCA 6.1.1)"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 6: 3 단계 앞부분 가운데 셀룰로스 두 종을 kgy 대신 ibb 의 CPU 에서 돌린다 (도는 곳만 바꾼다)",
+      "statement": "바꾸는 것은 도는 곳뿐이다. 개정 5 의 아홉 종 가운데 셀룰로스 두 종 (cell_w5 · cell) 을 ibb 의 CPU 에서 돌린다 (칸 40 까지 · DEM 몫 20 을 남긴다). 나머지 일곱 종 (so4_w5 · so4 · so4_w6x · so4_w5_out1 · coo_aq2 · coo_w6x · coo_w5_out1) 은 kgy 그대로다. 종 하나는 한 기계에서 끝까지 돈다. kgy 에 걸린 줄은 아홉 종을 차례로 돌고 셀룰로스가 맨 뒤라서, 일곱이 끝나면 세운다. 그 전에 kgy 가 셀룰로스를 시작했더라도 판독에는 ibb 것만 쓴다 (값을 보기 전에 정했다). 세트 · 방법 · 시작 수 · 고르기 · 문턱 · 읽는 규칙 · 상한 2 주는 그대로다.",
+      "rationale": "ibb 에 다시 들어갈 수 있게 됐고 (12-29) CPU 가 비어 있다. 셀룰로스 두 종은 원자가 가장 많아 아홉 종 시간의 3 분의 2 를 넘고, kgy (네 랭크) 에서는 01-01 을 넘길 수 있다. ibb 의 ORCA 는 12-24 에 hit2 와 1.3 × 10⁻⁷ Eh 안에서 같다고 확인했다 (잡 437342).",
+      "decision_state": "proposed",
+      "status": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "3 단계의 DFT 값 0 건.",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "set": "db/inputs/zn_step3a_2026_12_28",
+        "species": [
+          "so4_w5",
+          "so4",
+          "so4_w6x",
+          "so4_w5_out1",
+          "coo_aq2",
+          "coo_w6x",
+          "coo_w5_out1",
+          "cell_w5",
+          "cell"
+        ],
+        "where": {
+          "kgy": [
+            "so4_w5",
+            "so4",
+            "so4_w6x",
+            "so4_w5_out1",
+            "coo_aq2",
+            "coo_w6x",
+            "coo_w5_out1"
+          ],
+          "ibb": [
+            "cell_w5",
+            "cell"
+          ]
+        },
+        "read": {
+          "cell_w5": "ibb",
+          "cell": "ibb"
+        }
+      },
+      "depends_on": [
+        "D-2026-12-28-zn-binder-cluster-amend5"
+      ],
+      "evidence": [
+        "kb/projects/zn_step3_ibb_line_2026_12_29.md",
+        "tools/zn/zn3_ibb.sh",
+        "tools/zn/test_zn3_ibb.py",
+        "kb/projects/zn_step2_ibb_check_2026_12_24.md"
+      ],
+      "reopen_criteria": [
+        "ibb 를 01-02 뒤에 쓸 수 없는데 두 종이 끝나지 않았다",
+        "ibb 의 자리를 다른 일에 써야 한다",
+        "3 단계의 값을 본 뒤에 종 · 문턱 · 규칙을 결과에 맞춰 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "enforcement": "tools/zn/zn3_ibb.sh 의 표가 이 두 종만 낸다 · 세트 · 종 · 비준은 zn_bind.py 가 개정 5 로 본다 (도는 곳은 도구가 보지 않는다 — 이 항목이 기록이다)",
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (계산 쪽 결정 = 사용자)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-29"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-29",
+          "state": "proposed",
+          "by": "claude",
+          "note": "사용자 2026-12-29 14:2x KST 'ibb cpu도 사용가능한거니까 Zn 시뮬 관련해서 참고해용' 뒤에 만들었다. 사용자가 이 옮김을 확인하면 active 로 적는다"
+        }
+      ],
+      "_note": "proposed — 사용자 12-29 의 말은 ibb CPU 를 쓰라는 것이고, 어느 종을 옮길지는 아직 묻는 중이다."
     }
   ]
 }

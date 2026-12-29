@@ -1,0 +1,89 @@
+---
+title: "Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서"
+date: 2026-12-29
+updated: 2026-12-29
+tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, exchange, runbook]
+status: 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다
+kind: runbook
+system: Zn 배터리 (MOF-808 · PAA 바인더)
+confidence: medium
+verificationStatus: unverified
+explored: false
+authoredBy: agent
+effort: medium
+claimType: prescriptive
+evidenceScope: single-source
+---
+
+# 3 단계의 셀룰로스를 ibb CPU 에서
+
+사용자 12-29 *'ibb cpu도 사용가능한거니까 Zn 시뮬 관련해서 참고해용'*. 3 단계 앞부분의 아홉 종은 kgy 에 걸려 있는데, 그 시간의 3 분의 2 가 셀룰로스 두 종이에요. 그 둘만 ibb 로 가져와서 같이 돌려요.
+바뀌는 것은 도는 곳뿐이에요 (`D-2026-12-29-zn-binder-cluster-amend6`). 시작 구조 · 방법 · 읽는 규칙은 그대로예요 (`db/properties/zn_step3a_exchange_prereg_2026_12_28.json` · 세트 `db/inputs/zn_step3a_2026_12_28`).
+허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · kgy 의 줄 `kb/projects/zn_step3a_exchange_2026_12_28.md` · ibb 점검 `kb/projects/zn_step2_ibb_check_2026_12_24.md`.
+
+| 잡 | 종 | 어림 (시간) |
+|---|---|---|
+| zn3_a | cell_w5 — 셀룰로스 토막이 아연에 붙은 것 (원자 67 개) | 28 – 65 |
+| zn3_b | cell — 맨 셀룰로스 토막 (원자 51 개) | 10 – 20 |
+
+- 잡마다 작업 열 (Slurm 칸 스물) · 메모리 64 GB 예요. 둘이 같이 돌아 칸 마흔이고 DEM 몫 스물이 남아요. GPU 는 안 써요.
+- 어림의 아래쪽은 kgy 의 어림 (아홉 종 75 시간) 을 구조 크기로 나눈 것이고, 위쪽은 gabia 에서 끝난 종 (원자 38 개까지) 의 이완 한 바퀴 시간을 원자 67 개로 늘린 거예요. 어느 쪽이든 01-02 전이에요. 첫 화면에서 다시 봐요.
+- **kgy 는 나머지 일곱 종 (황산 이온 · –COO⁻) 만 맡아요.** 거기 걸린 줄은 아홉 종을 차례로 돌고 셀룰로스가 맨 뒤예요. 일곱이 끝나면 kgy 에서 세우는 줄과 올리는 줄을 붙여요. 늦게 세워도 잘못되는 것은 없어요 — kgy 가 셀룰로스를 겹쳐 돌 뿐이고, 읽을 때 셀룰로스는 ibb 것만 써요.
+
+## 제출하는 줄 — ibb 로그인 노드
+
+꺼졌거나 시간 한도에 걸린 뒤 이어 돌릴 때도 **같은 줄**이에요. 큐에 있는 잡은 또 내지 않고, 끝난 계산은 다시 안 돌아요.
+
+```bash
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn3_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3_ibb.sh > $F && echo "0c577fe849b7f69b35bef6d8e6310f9c00ba457be86c5352a97779b664138a1a  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
+```
+
+## 보는 줄
+
+```bash
+watch -n 30 'bash $HOME/work/runs/zn3_ibb_2026_12_29/watch.sh'
+```
+
+## 올리는 줄
+
+잡 하나가 끝날 때마다 붙여도 되고 다 끝난 뒤 한 번에 붙여도 돼요. 큐에 있는 잡은 건너뛰어요. 잡마다 GitHub 아이디와 토큰을 물어요. ibb 를 쓸 수 있는 날이 01-02 쯤까지라서 끝나는 대로 붙여요.
+
+```bash
+bash $HOME/work/zn3_ibb.sh upload
+```
+
+- 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 `db/raw/zn_step3a_2026_12_28/ibb<잡>_<시각>` 에 올려요. 계산 노드의 이름도 가려요.
+
+## 거두는 줄
+
+자리를 비워야 할 때만 써요. 돌던 계산 하나씩은 버려지고 끝난 계산은 남아요.
+
+```bash
+bash $HOME/work/zn3_ibb.sh stop
+```
+
+## 멈췄을 때
+
+| 화면에 나오는 글 | 뜻과 할 일 |
+|---|---|
+| `이미 큐에 있다` | 벌써 냈어요. 보는 줄을 붙여요 |
+| `기다리는 중 (Priority)` · `(Resources)` | 자리가 나면 저절로 시작해요. 할 일이 없어요 |
+| `시간 한도에 걸려 시작하지 않는다` | 화면을 보내 주세요 — 한도를 줄인 줄을 드려요 |
+| `지문이나 비준이 안 맞는다` | 저장소의 도구가 이 줄과 달라졌어요. 새 줄을 드릴게요 |
+| `다시 붙이지 말고` | 잡이 들어갔는지 모르는 상태예요. 화면을 보내 주세요 |
+| `큐에 없다 (끝났거나 꺼졌다)` | 러너 줄이 `끝` 이면 올리는 줄을, `멈춤` 이나 `사라짐` 이면 제출하는 줄을 다시 붙여요 |
+
+러너 줄이 `멈춤` 이고 까닭이 메모리 · 통신처럼 기계 탓이면 제출하는 줄의 `bash $F` 를 `RETRY=1 bash $F` 로 바꿔 붙여요.
+
+## 올린 뒤 읽기 (이 저장소에서)
+
+```
+python3 tools/zn/zn_collect.py --unpack db/raw/zn_step3a_2026_12_28/<런> --to <새 폴더>          (ibb 의 잡 둘 · kgy — kgy 에서 푼 폴더에서는 cell_w5 와 cell 을 뺀다)
+python3 tools/zn/zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work <푼 kgy> <푼 ibb a> <푼 ibb b> [--step4 <4 단계의 판독 JSON>] --json <파일>
+```
+
+## 못 하는 것
+
+- 셀룰로스 착물 (원자 67 개) 의 진짜 시간과 메모리는 첫 화면에서 봐요. ibb 에서는 원자 19 개까지만 재 봤어요.
+- 자리가 언제 나는지는 Slurm 이 정해요.
+- 시험은 가짜 ibb (가짜 Slurm · ORCA) 에서만 했어요 (`tools/zn/test_zn3_ibb.py`).

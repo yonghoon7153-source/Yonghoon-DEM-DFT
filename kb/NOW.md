@@ -1,6 +1,6 @@
 # 지금 한 장
 
-최종 갱신 2026-12-29 (새벽 · KST) · `CLAUDE.md` 가 저절로 불러온다 · 60 줄 아래로 두고 바뀔 때마다 이 장만 고친다 · 트랙마다 자세한 것은 `kb/open_items.md` · 주소 · 계정 · 값은 적지 않는다.
+최종 갱신 2026-12-29 (오후 · KST) · `CLAUDE.md` 가 저절로 불러온다 · 60 줄 아래로 두고 바뀔 때마다 이 장만 고친다 · 트랙마다 자세한 것은 `kb/open_items.md` · 주소 · 계정 · 값은 적지 않는다.
 
 ## 도는 계산
 
@@ -8,12 +8,12 @@
 |---|---|---|
 | gabia | Zn 4 단계 (물을 하나씩 떼기 · CPU · `zn4` · 12-28 16:29 시작 · 12-29 08:55 에 6/18 · 남은 시간 25 시간쯤 → 12-30 아침 10 시쯤) · GPU 는 비었다. 둘째 묶음 네 종은 끝나서 올라왔다 (12-28 16:37 · `ebc3aacad`) | 올리는 줄 `zn4_start.sh upload` → 논문 2 의 금속 자리 계산 (GPU · 도구를 만드는 중) |
 | hit2 | Zn 둘째 묶음의 요오드 세 종 (두 고르기 · 12-28 02:40 쯤 시작 · 어림 12-29 새벽) → 그 뒤 `zn_paa3rr_m` 두 배 (`zn2e` · 12-28 08:58 에 걸었다 · 저절로 시작 · 어림 10 – 18 시간) | 올리는 줄 `zn2d_start.sh hit2 upload` → `zn2e_start.sh upload` |
-| kgy | Zn 둘째 묶음 세 종 (CPU 4 랭크 · 12-28 02:34:58 시작 · 어림 12-29 아침) → 그 뒤 3 단계 앞부분 (황산 이온 · –COO⁻ 의 짝 · 셀룰로스 · `zn3a` · 12-28 14:35 에 걸었다 · 저절로 시작 · 어림 3 일) · GPU 에서 Li₂S 1 단계 (UMA · 12-28 09:00 에 도는 것을 확인 · 어림 35 – 50 시간 · 상한 72 시간) | 올리는 줄 `zn2d_start.sh kgy upload` → `zn3a_start.sh upload` · `li2s_stage1_kgy.sh upload` |
-| ibb | 입계 110 (436457 · 한도 12-30 10:34) → 응력 셋 (436859 · 436860 · 436861) → 입계 010 (436627) 이 저절로 이어진다 | ⚠ 사용자가 지금 못 들어간다 (학교에 문의 · 12-27) · 01-02 쯤까지 들어가야 회수한다 |
+| kgy | Zn 둘째 묶음 세 종 (CPU 4 랭크 · 12-28 02:34:58 시작 · 12-29 14:40 에도 돈다 — 어림보다 늦다) → 그 뒤 3 단계 앞부분 (황산 이온 · –COO⁻ 의 짝 · 셀룰로스 · `zn3a` · 12-28 14:35 에 걸었다 · 저절로 시작 · 어림 3 일) · GPU 에서 Li₂S 1 단계 (UMA · 12-28 09:00 에 도는 것을 확인 · 어림 35 – 50 시간 · 상한 72 시간) | 올리는 줄 `zn2d_start.sh kgy upload` → `zn3a_start.sh upload` · `li2s_stage1_kgy.sh upload` |
+| ibb | 응력 둘 (436860 · 436861 · 저마다 한 시간쯤) → 입계 010 (436627 · 어림 이틀 반) 이 저절로 이어진다. 입계 110 (436457) 은 12-29 14:41 에 사용자가 세웠다 (셋째 단계 · 이어 돌릴 파일은 ibb 에 남아 있다 · 그래서 응력 110 은 계산 없이 끝난다) · CPU 는 Zn 셀룰로스 두 종을 낼 차례 | 12-29 14:16 부터 다시 들어갈 수 있다 · 끝나는 대로 회수한다 (01-02 쯤까지) |
 
 ## 사용자를 기다리는 것
 
-1. **ibb 접속** (학교에 문의 · 12-27) — 가장 급하다. 01-02 쯤까지 들어가야 입계 결과를 회수한다 (기간 연장도 같이 여쭙기)
+1. **ibb 셋** (12-29 오후): ① Zn 의 셀룰로스 두 종을 ibb CPU 에 내기 (`kb/projects/zn_step3_ibb_line_2026_12_29.md` · 개정 6 의 확인) ② 세운 입계 110 의 결과 올리기 ③ 사용 기간 연장을 학교에 여쭙기 (110 을 이어서 끝내려면 일주일쯤 더 · 이어 돌리기는 따로 승인)
 2. 끝나는 대로 올리는 줄 — kgy · hit2 (12-29 아침) → hit2 의 두 배 세트 (12-29 밤) → kgy 의 Li₂S (12-29 밤 – 12-30) → gabia 의 4 단계 (12-30 아침 – 낮 · `kb/projects/zn_step4_desolvation_2026_12_28.md` §5) → kgy 의 3 단계 앞부분 (어림 01-01 · `kb/projects/zn_step3a_exchange_2026_12_28.md` §4)
 3. **반박 요청서 HA 보내기** (논문 2 의 금속 자리 카드 · Codex 와 agy 에 같은 글 · `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` · 파일로 드렸다) — 계산은 승인받았다 (12-29 08:55). 지적은 결과가 나오기 전에 반영한다
 4. 태영의 답 (Ag–C) — 오면 두 물음을 다시 여쭙는다. 그 전에는 묻지 않는다
@@ -29,7 +29,7 @@
 
 ## 지금 건드리지 않는 것
 
-- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2d_start.sh` · `tools/zn/zn2e_start.sh` · `tools/zn/zn4_start.sh` · `tools/zn/zn3a_start.sh` 의 PINS · 4 단계와 3 단계 앞부분은 그 묶음이 올라올 때까지) · Li₂S 도구와 등록 카드는 1 단계가 끝날 때까지 (`tools/doping/li2s_stage1_kgy.sh` 의 PINS) · cascade 재계산 도구 셋과 조성표 · 받은 자료 (`tools/cascade/neutral_recalc.py` · `neutral_rerank.py` · `mp_snapshot.py`) 는 카드의 지문에 묶여 있다 · `tools/lib/job_collect.py` 와 ibb 응력 · 010 의 도구는 회수할 때까지
+- **지문을 박은 파일**: Zn 도구는 둘째 묶음이 다 올라올 때까지 (`tools/zn/zn2d_start.sh` · `tools/zn/zn2e_start.sh` · `tools/zn/zn4_start.sh` · `tools/zn/zn3a_start.sh` · `tools/zn/zn3_ibb.sh` 의 PINS · 4 단계와 3 단계 앞부분은 그 묶음이 올라올 때까지) · Li₂S 도구와 등록 카드는 1 단계가 끝날 때까지 (`tools/doping/li2s_stage1_kgy.sh` 의 PINS) · cascade 재계산 도구 셋과 조성표 · 받은 자료 (`tools/cascade/neutral_recalc.py` · `neutral_rerank.py` · `mp_snapshot.py`) 는 카드의 지문에 묶여 있다 · `tools/lib/job_collect.py` 와 ibb 응력 · 010 의 도구는 회수할 때까지
 - **지우지 않는 폴더**: gabia `s12_es/es` (원자마다의 PDOS 가 여기만 있다) · Zn 의 옛 작업 폴더 (`zn2b` · `zn2c`) · ibb `state_gbrlx010r2` · `input_gbrlx010r2` · `gbrlx010r1_433743` · 대피 가지 (evac `220390aeb`)
 - **닫은 것**: B₂O₃ 의 B 자리 (12-28) · 010 어긋남 (12-24) · 우주 HTCS 1호 (12-23) · li2s 유리 (11-16). 다시 여는 조건은 마감 기록에만 있다
 - **값을 옮기지 않는 것** (위치만): DEM 03 의 W · K1 의 α(T) · Li₂S 양극의 장벽 · 에너지 · 띠틈
