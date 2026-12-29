@@ -60,7 +60,7 @@ def linked(a, b):
     (e1, p1), (e2, p2) = a, b
     pair = {e1, e2}
     d = S.dist(p1, p2)
-    if pair == {"Zn", "O"}:
+    if pair in ({"Zn", "O"}, {"Zn", "F"}):
         return d < S.CUT_FIRST
     if e1 == e2 == "I":
         return d < II_CUT
@@ -472,7 +472,7 @@ GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다�
 def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
     """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
     표식 = ("our" | "ref" | "was", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 ("was" 는 앞 값 — 빈 고리라 새 점과 겹쳐도 보인다) · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
-    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
+    ("link", 값, 값) 잇는 줄 · ("spread", 낮은 값, 높은 값) 점 밑의 가는 줄 (확인마다 움직인 폭). band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다."""
     W, L, R, top, step = 400, col, 390, (26 if band else 8) + (20 if key else 0), 42
     y1 = top + step * len(rows) + 2
     H = y1 + 40
@@ -502,6 +502,8 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=()):
                 g.append(zone(m[1], m[2], ym - 13, ym + 13))
             elif m[0] == "link":
                 g.append(f'<path d="M{n1(x(m[1]))} {n1(ym)}H{n1(x(m[2]))}" stroke="{ACC}" stroke-width="2" opacity=".5"/>')
+            elif m[0] == "spread":
+                g.append(f'<g>{tip}{signed(m[1])} to {signed(m[2])} eV over the checks</title><path d="M{n1(x(m[1]))} {n1(ym + 9)}v6M{n1(x(m[1]))} {n1(ym + 12)}H{n1(x(m[2]))}M{n1(x(m[2]))} {n1(ym + 9)}v6" stroke="{REF}" stroke-width="1.5" fill="none"/></g>')
             elif m[0] == "range":
                 g.append(f'<g>{tip}{signed(m[1])} to {signed(m[2])} eV</title><rect x="{n1(x(m[1]))}" y="{n1(ym - 4)}" width="{n1(x(m[2]) - x(m[1]))}" height="8" rx="4" fill="{REF}" opacity=".6"/></g>'
                          + text(x(m[2]) + 7, ym + 4.5, m[3], 12.5, INK, True, "start"))
@@ -784,7 +786,67 @@ def fig_strip_first(starts=STARTS, where=None):
                 (-thr, thr, f"too close to call, ±{thr:.2f} eV"), col=122)
 
 
-FIGS = {"stripped": fig_stripped, "strip_steps": fig_strip_steps, "strip_first": fig_strip_first, "molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
+BINDER = (("PAA –COO⁻", "PAA, –COO⁻", "Zn–O(–COO⁻)"), ("PAA –COOH", "PAA, –COOH", "Zn–O(–COOH)"), ("PVDF", "PVDF", "Zn–F"), ("셀룰로스", "Cellulose", "Zn–O(cellulose)"))      # 3 단계의 바인더 → 영어 이름 · 거리의 이름
+
+
+def order_reading(where=None):
+    import json
+    r = json.load(open(newest(where or CHAINS, "zn_step3_reading_", ".json"), encoding="utf-8")); late = [k for k, x in r["바인더"].items() if "아직" in x]
+    if late or any(p["말"] == "아직" for p in r["순서"]):                    # 아직 안 온 바인더를 '떨어졌다' 로 그리지 않는다
+        raise Refuse(f"값이 다 모이지 않았다: {late}")
+    return r
+
+
+def fig_binders(starts=STARTS, where=None, kept=None, s=19.5):
+    """바인더의 원자 하나가 물 하나를 대신해 Zn²⁺ 에 붙은 구조 — 물속에서 이완 · 바인더마다 답이 된 것 · 모두 같은 눈금. 이완하면 떨어지는 바인더는 그릴 모양이 없어서 뺀다."""
+    import zn_rank as R
+    r, d, out = order_reading(where)["바인더"], newest(kept or KEPT, "zn_step3_relaxed_"), []
+    W, H = 300, 226
+    for ko, en, lab in BINDER:
+        if not r[ko]["토막"]:
+            continue
+        nm = R.cplx(r[ko]["토막"]); at = load(nm, d); zn = next(p for e, p in at if e == "Zn"); C = [p for e, p in at if e == "C"]
+        near = [(S.dist(p, zn), e, any(S.bonded(e, p, "C", c) for c in C)) for e, p in at if e in ("O", "F") and S.dist(p, zn) < S.CUT_FIRST]
+        own = [(x, e) for x, e, b in near if b]
+        if len(near) - len(own) != 5 or len(own) != 1 or own[0][1] != ("F" if ko == "PVDF" else "O"):
+            raise Refuse(f"{nm}: 붙은 물 {len(near) - len(own)} · 바인더의 원자 {[e for _, e in own]} — 물 다섯과 바인더 하나가 아니다")
+        P = place(at, VIEW.get("step3_" + nm) or best_view(at)); a, b, c, e = extent(P)
+        if e - c > b - a:                                                 # 긴 쪽을 가로로
+            P = [(k, (p[1], -p[0], p[2])) for k, p in P]; a, b, c, e = extent(P)
+        if s * (b - a) > W - 6 or s * (e - c) > H - 6:
+            raise Refuse(f"{nm}: 칸보다 크다 ({s * (b - a):.0f} × {s * (e - c):.0f} px)")
+        dist = f"{own[0][0]:.2f} Å"
+        out.append(f'<div class="mol">{svg(W, H, f"{en} on zinc with five waters, {lab} {dist}", centered(P, s, W / 2, H / 2))}<p class="mol-name">{en}</p><p class="mol-sub">{lab} <span class="nb">{dist}</span></p></div>')
+    if not out:
+        raise Refuse("붙은 채로 남은 바인더가 없다")
+    return f'<div class="mol-grid{" three" if len(out) == 3 else ""}"{"" if len(out) == 3 else " style=" + chr(34) + "grid-template-columns: repeat(2, 1fr)" + chr(34)}>\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"] + ["F"] * bool(r["PVDF"]["토막"]))
+
+
+def fig_against(starts=STARTS, where=None):
+    """바인더로 물 하나를 바꾸는 자유 에너지를 PVDF 의 것과 견준 차 (음수 = PVDF 보다 유리하다) — 점은 그 차, 점 밑의 가는 줄은 확인마다 움직인 폭, 띠는 결과 전에 정한 '말하지 않는' 범위 (짝마다 다르다).
+    PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다. 확인마다의 차는 zn_rank.checks 의 것이고, 판독에 적힌 차와 바인더의 값이 서로 안 맞으면 그리지 않는다."""
+    import zn_rank as R
+    r = order_reading(where); t = r["바인더"]; ref = next((k for k in ("PVDF", "셀룰로스") if t[k]["토막"]), None); en = {k: e for k, e, _ in BINDER}
+    if not ref:
+        raise Refuse("견줄 바인더가 없다 (PVDF 도 셀룰로스도 떨어졌다)")
+    got = []
+    for ko, name, _ in BINDER:
+        p = next((x for x in r["순서"] if {x["앞"], x["뒤"]} == {ko, ref}), None)
+        if ko == ref or not t[ko]["토막"]:
+            continue
+        if p is None or p["차"] is None:
+            raise Refuse(f"{ko} ↔ {ref}: 값이 다 모이지 않았다")
+        if any(abs(p["차"][k] - (t[p["앞"]][k] - t[p["뒤"]][k])) > 1e-9 for k in R.K):
+            raise Refuse(f"{ko} ↔ {ref}: 적힌 차와 바인더의 값이 다르다")
+        sg = 1 if p["앞"] == ko else -1; v = [sg * x for _, x, _ in R.checks(p, t, r["치우침_황산"]) if x is not None]; got.append((name, sg * p["차"]["G"], min(v), max(v), p["문턱"]))
+    v = [y for g in got for y in (g[2], g[3], -g[4], g[4])]; st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5.5); lo, hi = st * math.floor(min(v) / st - 0.25), st * math.ceil(max(v) / st + 0.25)
+    px = lambda z: 110 + (z - lo) * 280 / (hi - lo); hits = lambda z, w, s: (lambda a, b: a < 112 or b > 396 or a < px(w) + 2 and b > px(-w) - 2)(*((px(z) + 9, px(z) + 52) if s == "right" else (px(z) - 52, px(z) - 9)))
+    side = lambda z, w: next((s for s in (("left", "right") if z < 0 else ("right", "left")) if not hits(z, w, s)), "right" if px(z) < 250 else "left")      # 숫자가 띠와 축 끝을 피하는 쪽 (띠 안에 든 점은 넓은 쪽)
+    return dots([(n, f"minus {en[ref]}", [("ok", -w, w), ("spread", a, b), ("our", g, signed(g), side(g, w))]) for n, g, a, b, w in got], lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], f"Water exchange, difference from {en[ref]} (eV)",
+                f"Free energy of replacing one water on zinc by a binder, minus the same energy for {en[ref]}: " + "; ".join(f"{n} {signed(g)} eV, {signed(a)} to {signed(b)} over the checks, too close to call within {w:.2f} eV" for n, g, a, b, w in got) + ".", col=110)
+
+
+FIGS = {"binders": fig_binders, "against": fig_against, "stripped": fig_stripped, "strip_steps": fig_strip_steps, "strip_first": fig_strip_first, "molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
         "cell": fig_cell, "bound": fig_bound, "twice": fig_twice,
         "first_water": fig_first_water, "chain": fig_chain, "grown": fig_grown}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
@@ -834,7 +896,7 @@ def selftest():
     ok(len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', t)) == atoms, f"그린 원자 수 = 구조 파일의 원자 수 ({atoms})")
     ok(t == fig_molecules(), "같은 구조면 늘 같은 그림이다")
     ok(t.count("stroke-dasharray") == 1 and refused(lambda: coo_minus(load("paa3_rr")), "0 개"), "점선 동그라미는 수소 없는 카복실기 하나에만 · ⛔음성: –COOH 뿐인 토막에는 없다")
-    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown", "stripped", "strip_steps", "strip_first")), "그림 글자는 영어뿐이다 (한글 없음)")
+    ok(not any(re.search("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", f()) for k, f in FIGS.items() if k not in ("chain", "grown", "stripped", "strip_steps", "strip_first", "binders", "against")), "그림 글자는 영어뿐이다 (한글 없음)")
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
@@ -1002,6 +1064,43 @@ def selftest():
         ok([re.findall(r'class="nb">([^<]+)<', x) for x in part] == near and [len(x) for x in near] == [1, 1, 1, 2, 2, 2], "물이 줄어드는 그림: 거리는 구조에서 잰 값이다")
         shutil.copy(os.path.join(k4, "w6.xyz"), os.path.join(k4, "w4.xyz"))
         ok(refused(lambda: fig_stripped(where=tmp), "이름표와 다르다"), "⛔음성: 물이 여섯인 구조를 '물 넷' 으로 그리지 않는다")
+    # 3 단계 — 바인더 넷의 모양 · PVDF 와 견준 차
+    with tempfile.TemporaryDirectory() as tmp:
+        import zn_rank as R
+        k3 = os.path.join(tmp, "zn_step3_relaxed_2026_01_01"); R.toy_kept(k3)
+
+        def put3(day="2026_01_01", change=None, **k):
+            r_ = R.toy(**k); change and change(r_); json.dump(r_, open(os.path.join(tmp, f"zn_step3_reading_{day}.json"), "w", encoding="utf-8"), ensure_ascii=False); return r_
+
+        def rows_(x):
+            """그린 자리에서 되읽은 줄마다의 [점, 가는 줄의 두 끝, 띠의 두 끝] (eV). 맨 끝의 숫자는 폭 안으로 당겨 적어서 자로 쓰지 않는다."""
+            tk = [(float(a), float(b.replace("−", "-"))) for a, b in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle"[^>]*>(−?[\d.]+)</text>', x)]; b_ = (tk[-2][1] - tk[0][1]) / (tk[-2][0] - tk[0][0]); at_ = lambda p_: round(tk[0][1] + (float(p_) - tk[0][0]) * b_, 2)      # noqa: E731
+            dots_ = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{ACC}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); line_ = re.findall(r'<path d="M([\d.]+) [\d.]+v6M\1 [\d.]+H([\d.]+)M\2 [\d.]+v6"', x)
+            return [[at_(d_), at_(l_[0]), at_(l_[1]), at_(b0), at_(float(b0) + float(b1))] for d_, l_, (b0, b1) in zip(dots_, line_, band_)]
+        put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}); a1, u1 = fig_against(where=tmp), fig_binders(where=tmp, kept=tmp); u2 = fig_binders(where=tmp, kept=tmp); near_ = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
+        ok(near_(rows_(a1), [[-0.80, -0.80, -0.42, -0.10, 0.10], [-0.30, -0.40, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.20, -0.05, 0.05]]) and [w in a1 for w in ("PAA, –COO⁻", "PAA, –COOH", "Cellulose", "minus PVDF", "−0.80")] == [True] * 5 and not han(a1) and a1 == fig_against(where=tmp), "견준 그림: 점 · 확인마다 움직인 폭 · 말하지 않는 띠가 제 값의 자리에 있다 · 늘 같은 그림 · 한글 없음")
+        put3(cell={"e": 0.60}); ok(near_([rows_(fig_against(where=tmp))[2]], [[0.25, 0.25, 0.25, -0.05, 0.05]]), "견준 그림: 판독에 PVDF 가 앞에 적힌 짝은 부호를 뒤집는다 (셀룰로스가 불리하면 양수)")
+        put3(acid={"w": 0.13}); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "견준 그림: 훑기 폭이 넓은 짝은 그 폭이 띠다")
+        put3(day="2025_12_31"); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "3 단계: 판독이 둘이면 가장 새것을 쓴다")
+        put3(gone=("pvdf",)); a2 = fig_against(where=tmp)
+        ok(near_(rows_(a2), [[-0.57, -0.57, -0.19, -0.10, 0.10], [-0.07, -0.07, -0.07, -0.05, 0.05]]) and "minus cellulose" in a2.lower() and "PVDF" not in a2, "견준 그림: PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다")
+        part = u1.split('class="mol"')[1:]; want_ = [len(S.read_xyz(os.path.join(k3, n_ + ".xyz"))) for n_ in ("zn_paa3rr_m", "zn_paa3rr_h", "pvdf_w5", "cell_w5")]
+        ok([len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in part] == want_ == [47, 48, 39, 67] and u1 == u2 and [re.search(r'mol-sub">([^ ]+) ', x)[1] for x in part] == ["Zn–O(–COO⁻)", "Zn–O(–COOH)", "Zn–F", "Zn–O(cellulose)"] and not han(u1), "바인더의 모양: 칸마다 원자 수와 이름표가 맞는다 · 늘 같은 그림 · 한글 없음")
+        near_z = []
+        for n_ in ("zn_paa3rr_m", "zn_paa3rr_h", "pvdf_w5", "cell_w5"):
+            q_ = S.read_xyz(os.path.join(k3, n_ + ".xyz")); z_ = next(p for e, p in q_ if e == "Zn"); C_ = [p for e, p in q_ if e == "C"]
+            near_z.append(f"{min(S.dist(p, z_) for e, p in q_ if e == ('F' if n_ == 'pvdf_w5' else 'O') and min(S.dist(p, c_) for c_ in C_) < 1.6):.2f} Å")
+        ok([re.search(r'class="nb">([^<]+)<', x)[1] for x in part] == near_z, "바인더의 모양: 거리는 구조에서 잰 바인더 원자의 것이다")
+        el_ = lambda x: re.findall(r"</svg>\s*([A-Z][a-z]?)\s*</span>", x)      # noqa: E731
+        ok(el_(u1) == ["Zn", "O", "C", "H", "F"] and el_(fig_binders(where=tmp, kept=tmp)) == ["Zn", "O", "C", "H"], "바인더의 모양: 원소의 이름표에 F 는 PVDF 가 있을 때만")
+        ok(refused(lambda: fig_binders(where=tmp, kept=tmp, s=40), "칸보다 크다"), "⛔음성: 칸을 넘는 그림은 그리지 않는다")
+        ok("PVDF" not in fig_binders(where=tmp, kept=tmp) and ' three"' in fig_binders(where=tmp, kept=tmp), "바인더의 모양: 떨어진 바인더의 칸은 없다")
+        put3(gone=("pvdf", "cell")); ok(refused(lambda: fig_against(where=tmp), "견줄 바인더가 없다"), "⛔음성: 견줄 바인더가 없으면 그리지 않는다")
+        put3(hole=("cell",)); ok(refused(lambda: fig_against(where=tmp), "모이지 않았다"), "⛔음성: 덜 모인 판독은 그리지 않는다")
+        ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "모이지 않았다"), "⛔음성: 덜 모인 판독이면 모양도 그리지 않는다 ('떨어졌다' 와 다르다)")
+        put3(change=lambda r_: r_["순서"][1].update(차=None)); ok(refused(lambda: fig_against(where=tmp), "모이지 않았다"), "⛔음성: 짝의 차가 비어 있으면 그리지 않는다")
+        put3(change=lambda r_: r_["바인더"]["PVDF"].update(G=0.0)); ok(refused(lambda: fig_against(where=tmp), "바인더의 값이 다르다"), "⛔음성: 적힌 차와 바인더의 값이 다르면 그리지 않는다")
+        put3(); shutil.copy(os.path.join(k3, "zn_paa3rr_h.xyz"), os.path.join(k3, "pvdf_w5.xyz")); ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "물 다섯과 바인더 하나가 아니다"), "⛔음성: 산소로 붙은 구조를 PVDF 라고 그리지 않는다")
     # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남
     c = fig_cell()
     ok(c.count("<svg") == 1 and all(w in c for w in ("Zn anode", "Separator", "I₂ cathode", "MOF-808", "PVDF or PAA", "Zn²⁺ should pass", "I₃⁻ should not")) and c == fig_cell(), "전지의 단면: 이름표가 다 있다 · 늘 같은 그림")

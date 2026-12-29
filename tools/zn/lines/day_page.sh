@@ -3,12 +3,14 @@
 #
 #   day_page.sh step4 <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step4_날짜>=<푼 폴더>
 #   day_page.sh chain <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step2a_날짜>=<푼 폴더[,폴더…]> <zn_step2d_…>=… <zn_step2e_…>=… [<zn_step2f_…>=…]
+#   day_page.sh order <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step3a_날짜>=<푼 폴더[,폴더…]> <zn_step3b_날짜>=<푼 폴더[,폴더…]>
 #   day_page.sh --selftest
 #
 #   푼 폴더 = land_zn.sh 나 zn_collect.py --unpack 이 만든 것. zn_step2f_… (I₃⁻ 를 다시 찾은 세트 · 개정 7) 는 zn_again.py 로 읽고 --again 으로 넘긴다.
+#   order (3 단계 · 바인더끼리 견주기) 는 저장소에 있는 가장 새 4 단계 판독과 사슬 길이의 판독을 같이 읽는다. 둘 가운데 하나라도 없으면 시작하지 않는다.
 #   FROM=page   판독과 구조는 있는 것을 쓰고 페이지부터 다시 짓는다 (페이지와 묶음 기록은 먼저 지운다)
 #   OUT=<폴더>  묶음마다의 판독 · 화면을 둘 곳 (기본 /tmp/zn_day_page_<날짜>) · SHOTS=0 이면 화면을 안 찍는다
-#   저장소에 들어가는 것: 판독 JSON 하나 · 구조 폴더 · 페이지 · 묶음 기록. 이미 있으면 덮어쓰지 않고 멈춘다.
+#   저장소에 들어가는 것: 판독 JSON 하나 (order 는 앞부분의 것까지 둘) · 구조 폴더 · 페이지 · 묶음 기록. 이미 있으면 덮어쓰지 않고 멈춘다.
 #
 # ⛔ 못 하는 것: 값이 맞는지 보지 않는다 · 덜 모인 묶음을 거르는 것은 단계마다의 도구다 · 웹앱의 표 (COLLAB_REPORTS · nav) · 사다리 · NOW · 허브는 손으로 고친다 · 화면은 사람이 본다.
 set -e -o pipefail
@@ -17,11 +19,11 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=${ROOT:-$(cd "$HERE/../
 selftest() {
   local T n=0 bad=0 o rc; T=$(mktemp -d); mkdir -p "$T"/tools/{zn/lines,design} "$T"/db/{properties,structures} "$T/docs/collab" "$T/w1" "$T/w2" "$T/w3" "$T/w4"
   ck() { if [ "$1" = 1 ]; then n=$((n + 1)); echo "  ⭕ $2"; else bad=$((bad + 1)); echo "  ⛔ $2"; fi; }
-  for x in zn_strip zn_funnel zn_again zn_chain zn_draw zn_pack lines/strip_page lines/chain_page; do      # 부른 말을 적고, 만들 것을 만드는 척만 한다
+  for x in zn_strip zn_funnel zn_again zn_chain zn_bind zn_rank zn_draw zn_pack lines/strip_page lines/chain_page lines/order_page; do      # 부른 말을 적고, 만들 것을 만드는 척만 한다
     printf '%s\n' "import os, sys" "a = sys.argv[1:]; open(r'$T/calls', 'a').write(' '.join([os.path.basename(__file__)] + a) + chr(10))" \
       "if os.environ.get('STUB_FAIL') == os.path.basename(__file__) + ' ' + a[0]: print('가짜 거부'); sys.exit(2)" \
       "for k in ('--json',):" "    if k in a: open(a[a.index(k) + 1], 'w').write('{}')" \
-      "if a[0] == 'keep': os.makedirs(a[a.index('--to') + 1] if '--to' in a else a[-1])" "if '--day' in a: open(a[1], 'w').write('page')" "print('가짜', a[0])" > "$T/tools/zn/$x.py"; done
+      "if a[0] == 'keep': os.makedirs(a[a.index('--to') + 1] if '--to' in a else a[1] if 'order_page' in __file__ else a[-1])" "if '--day' in a: open(a[1], 'w').write('page')" "print('가짜', a[0])" > "$T/tools/zn/$x.py"; done
   echo "console.log('걸린 것 없음')" > "$T/tools/design/ai_tell_check.js"; echo '{}' > "$T/w.json"
   go() { set +e; o=$(cd / && ROOT=$T OUT=$T/out SHOTS=0 STUB_FAIL=$F FROM=$P bash "$HERE/$(basename "${BASH_SOURCE[0]}")" "$@" 2>&1); rc=$?; set -e; }
   calls() { sed "s|$T|T|g" "$T/calls" 2>/dev/null; }
@@ -47,19 +49,36 @@ zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day0
   : > "$T/calls"; go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"모자라다"* ]] && echo 1)" "⛔음성: 두 배 세트가 빠지면 아무것도 읽지 않는다"
   go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/none" zn_step2e_2026_12_28="$T/w2"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"폴더가 없다"* ]] && echo 1)" "⛔음성: 푼 폴더가 없으면 아무것도 읽지 않는다"
   F="zn_strip.py read"; go step4 2099-01-06 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 판독이 거부하면 거기서 멈추고 까닭을 보인다"
+  : > "$T/calls"; go order 2099-01-07 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1,$T/w2" zn_step3b_2026_12_31="$T/w3,$T/w4"
+  R4=db/properties/zn_step4_reading_2099_01_02.json; RC=db/properties/zn_step2_chain_reading_2099_01_04.json; R3=db/properties/zn_step3a_reading_2099_01_07.json; R=db/properties/zn_step3_reading_2099_01_07.json; KK=db/structures/zn_step3_relaxed_2099_01_07; PG=docs/collab/zn_day06_2099_01_07.html; PK=db/properties/zn_step3_pack_2099_01_07.json
+  want="zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work T/w1 T/w2 --step4 $R4 --json $R3
+zn_rank.py read db/inputs/zn_step3b_2026_12_31 --work T/w3 T/w4 --step3a $R3 --step4 $R4 --chain $RC --json $R
+order_page.py keep $KK $R3=db/inputs/zn_step3a_2026_12_28=T/w1,T/w2 $R=db/inputs/zn_step3b_2026_12_31=T/w3,T/w4
+order_page.py $R $PG 2099-01-07 --day 6 --where T/w.json
+zn_draw.py fill $PG
+zn_pack.py step3 $R $KK --date 2099-01-07 --json $PK
+zn_pack.py page $PK $PG
+zn_draw.py check $PG
+zn_pack.py check $PK $PG"
+  ck "$([ $rc = 0 ] && [ "$(calls)" = "$want" ] && echo 1)" "3 단계: 아홉 걸음을 차례대로 · 가장 새 4 단계 판독과 사슬 길이의 판독을 넘긴다"
+  : > "$T/calls"; echo '{}' > "$T/db/properties/zn_step3a_reading_2099_01_09.json"; go order 2099-01-09 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; ck "$([ $rc = 1 ] && [ ! -s "$T/calls" ] && [[ $o == *"이미 있다: db/properties/zn_step3a_reading_2099_01_09.json"* ]] && echo 1)" "⛔음성: 앞부분의 판독이 이미 있으면 덮어쓰지 않는다"
+  : > "$T/calls"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1"; r1=$([[ $o == *"모자라다"* ]] && echo $rc); mv "$T/$RC" "$T/rc.json"; mv "$T/db/properties/zn_step2_chain_reading_2099_01_03.json" "$T/rc3.json"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; r2=$([[ $o == *"사슬 길이의 판독이 없다"* ]] && echo $rc); mv "$T/rc.json" "$T/$RC"
+  mv "$T/$R4" "$T/r4.json"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; r3=$([[ $o == *"4 단계의 판독이 없다"* ]] && echo $rc); mv "$T/r4.json" "$T/$R4"; ck "$([ "$r1$r2$r3" = 111 ] && [ ! -s "$T/calls" ] && echo 1)" "⛔음성: 나머지 세트 · 사슬 길이의 판독 · 4 단계의 판독 가운데 하나라도 없으면 아무것도 읽지 않는다"
   : > "$T/calls"; go step9 2099-01-06 7 "$T/w.json" x="$T/w1"; r1=$rc; go step4 2099-1-6 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; r2=$rc; go step4 2099-01-06 7 "$T/none.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $r1 != 0 ] && [ $r2 != 0 ] && [ $rc != 0 ] && [ ! -s "$T/calls" ] && echo 1)" "⛔음성: 모르는 이름 · 날짜 꼴 · 없는 글 파일"
   rm -rf "$T"; echo "  day_page.sh selftest: ⭕ $n · ⛔ $bad"; [ $bad = 0 ]
 }
 
 [ "$1" = --selftest ] && { selftest; exit; }
 KIND=$1; D=$2; DN=$3; WH=$4
-[[ $KIND =~ ^(step4|chain)$ && $D =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $DN =~ ^[0-9]+$ && -f $WH && $# -ge 5 ]] || { sed -n '4,7p' "${BASH_SOURCE[0]}" | cut -c3-; exit 2; }
-WH=$(realpath "$WH"); shift 4; U=${D//-/_}; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
+[[ $KIND =~ ^(step4|chain|order)$ && $D =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $DN =~ ^[0-9]+$ && -f $WH && $# -ge 5 ]] || { sed -n '4,8p' "${BASH_SOURCE[0]}" | cut -c3-; exit 2; }
+WH=$(realpath "$WH"); shift 4; U=${D//-/_}; J3=; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
 case $KIND in
   step4) J=db/properties/zn_step4_reading_$U.json; K=db/structures/zn_step4_relaxed_$U; Q=db/properties/zn_step4_pack_$U.json; [ $# = 1 ] || { echo "⛔ 4 단계는 세트 하나다"; exit 1; };;
+  order) J=db/properties/zn_step3_reading_$U.json; J3=db/properties/zn_step3a_reading_$U.json; K=db/structures/zn_step3_relaxed_$U; Q=db/properties/zn_step3_pack_$U.json; for x in 3a 3b; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_…"; exit 1; }; done
+         S4=$(ls db/properties/zn_step4_reading_*.json 2>/dev/null | tail -n 1 || true); CH=$(ls db/properties/zn_step2_chain_reading_*.json 2>/dev/null | tail -n 1 || true); [ -n "$S4" ] || { echo "⛔ 4 단계의 판독이 없다 (db/properties/zn_step4_reading_…)"; exit 1; }; [ -n "$CH" ] || { echo "⛔ 사슬 길이의 판독이 없다 (db/properties/zn_step2_chain_reading_…)"; exit 1; };;
   chain) J=db/properties/zn_step2_chain_reading_$U.json; K=db/structures/zn_step2_relaxed_$U; Q=db/properties/zn_step2_pack_$U.json; for x in 2a 2d 2e; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_… (2 단계는 묶음이 다 온 뒤에만 읽는다)"; exit 1; }; done;;
 esac
-if [ "$FROM" = page ]; then L="$P $Q"; else L="$J $K $P $Q"; fi
+if [ "$FROM" = page ]; then L="$P $Q"; else L="$J $J3 $K $P $Q"; fi
 for x in $L; do [ ! -e "$x" ] || { echo "⛔ 이미 있다: $x"; exit 1; }; done
 F=(); W=(); G=()
 for x in "$@"; do IFS=, read -ra d <<< "${x#*=}"; for y in "${d[@]}"; do [ -d "$y" ] || { echo "⛔ 폴더가 없다: $y"; exit 1; }; done; done
@@ -71,6 +90,13 @@ if [ "$KIND" = step4 ]; then
   if [ "$FROM" != page ]; then read_one zn_strip.py "db/inputs/${1%%=*}" --work "${W[@]}" --json "$J"; python3 -B tools/zn/lines/strip_page.py keep "$J" "db/inputs/${1%%=*}" "${W[0]}" "$K" | tail -n 1; fi
   python3 -B tools/zn/lines/strip_page.py "$J" "$P" "$D" --day "$DN" --where "$WH" | tail -n 1
   python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step4 "$J" "$K" --date "$D" --json "$Q" | tail -n 1
+elif [ "$KIND" = order ]; then
+  for x in "$@"; do case $x in zn_step3a_*) A3=${x%%=*}; WA=${x#*=};; zn_step3b_*) B3=${x%%=*}; WB=${x#*=};; esac; done; IFS=, read -ra da <<< "$WA"; IFS=, read -ra db <<< "$WB"
+  if [ "$FROM" != page ]; then
+    read_one zn_bind.py "db/inputs/$A3" --work "${da[@]}" --step4 "$S4" --json "$J3"; read_one zn_rank.py "db/inputs/$B3" --work "${db[@]}" --step3a "$J3" --step4 "$S4" --chain "$CH" --json "$J"
+    python3 -B tools/zn/lines/order_page.py keep "$K" "$J3=db/inputs/$A3=$WA" "$J=db/inputs/$B3=$WB" | tail -n 1; fi
+  python3 -B tools/zn/lines/order_page.py "$J" "$P" "$D" --day "$DN" --where "$WH" | tail -n 1
+  python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step3 "$J" "$K" --date "$D" --json "$Q" | tail -n 1
 else
   if [ "$FROM" != page ]; then read_one zn_chain.py "${F[@]}" --json "$J"; python3 -B tools/zn/zn_chain.py keep "${F[@]}" --work "${W[@]}" --to "$K" | tail -n 1; fi
   python3 -B tools/zn/lines/chain_page.py "$J" "$P" "$D" --day "$DN" --kept "$K" --where "$WH" "${G[@]}" | tail -n 1

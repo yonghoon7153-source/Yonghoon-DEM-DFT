@@ -8,6 +8,8 @@
       → 물을 하나씩 떼는 단계의 기록. 그다음은 위의 page · check 와 같다
   python3 tools/zn/zn_pack.py step2 db/properties/zn_step2_chain_reading_<날짜>.json db/structures/zn_step2_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step2_pack_<날짜>.json [--again <zn_again.py read 의 JSON>]
       → 사슬 길이의 기록
+  python3 tools/zn/zn_pack.py step3 db/properties/zn_step3_reading_<날짜>.json db/structures/zn_step3_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step3_pack_<날짜>.json
+      → 바인더끼리 견준 기록
   python3 tools/zn/zn_pack.py --selftest
 
 기록에는 '자료' (이름 · 구조 파일 · 전하 · 설명 · 방법 · 상태) · '방법_확인' · '물_모형' · '두_묶음의_어긋남_eV' 가 있다. 거리와 수소 결합은
@@ -39,7 +41,7 @@ import zn_draw as W       # noqa: E402  (수소 결합 · 구조 읽기)
 import zn_starts as S     # noqa: E402  (결합 문턱)
 
 REPO = os.path.dirname(os.path.dirname(HERE))
-Z = {"H": 1, "C": 6, "O": 8, "F": 9, "Zn": 30, "I": 53}
+Z = {"H": 1, "C": 6, "O": 8, "F": 9, "S": 16, "Zn": 30, "I": 53}
 PAD = 5.0                                       # 분자와 상자 벽 사이 (Å)
 MARK = re.compile(r"(<!-- zn_pack -->).*?(<!-- /zn_pack -->)", re.S)
 STAMP = (2026, 1, 1, 0, 0, 0)                   # ZIP 안의 시각 — 늘 같게 (같은 기록 = 같은 바이트)
@@ -166,6 +168,8 @@ def words(s):
 
 
 def tables(rec, got):
+    if rec.get("schema") == "zn_pack/step3":
+        return tables3(rec, got)
     if rec.get("schema") == "zn_pack/step4":
         return tables4(rec, got)
     if rec.get("schema") == "zn_pack/step2":
@@ -333,7 +337,94 @@ def readme2(rec, got):
 """
 
 
+# ── 3 단계 (바인더끼리 견주기) 의 묶음 ─────────────────────────────────────────
+_P3 = "PAA fragment, three units, {t}, "
+_T3 = {"rr": "side groups alternating", "mm": "side groups on one side"}
+_ON = "Zn2+ with five water molecules and a "
+#: 종 → (전하, 파일 이름, 설명, 붙은 물, 붙은 바인더 원자)
+NAMES3 = {**{f"zn_paa3{t}_{s}": (2 - (s == "m"), f"Zn_5H2O_PAA3{t}_{F}", _ON + _P3.format(t=_T3[t]) + f"bound through -{F}", 5, 1) for s, F in (("m", "COO-"), ("h", "COOH")) for t in _T3},
+          "pvdf_w5": (2, "Zn_5H2O_PVDF3", _ON + "PVDF fragment, three units, bound through F", 5, 1), "cell_w5": (2, "Zn_5H2O_cellulose", _ON + "cellulose fragment, two rings, bound through O", 5, 1),
+          **{f"paa3{t}_{s}": (-(s == "m"), f"PAA3{t}_{F}", _P3.format(t=_T3[t]) + f"-{F}", 0, 0) for s, F in (("m", "COO-"), ("h", "COOH")) for t in _T3},
+          "pvdf": (0, "PVDF3", "PVDF fragment, three units", 0, 0), "cell": (0, "cellulose", "cellulose fragment, two rings", 0, 0),
+          **{f"paa3{t}_d_w4": (0, f"Zn_4H2O_PAA3{t}_2COO-", "Zn2+ with four water molecules and a " + _P3.format(t=_T3[t]) + "bound through two neighbouring -COO-", 4, 2) for t in _T3}, **{f"paa3{t}_d": (-2, f"PAA3{t}_2COO-", _P3.format(t=_T3[t]) + "two neighbouring -COO-", 0, 0) for t in _T3},
+          "so4_w5_out1": (0, "Zn_5H2O_SO4_plus_1_outside", "Zn2+ with five water molecules and a sulfate ion in contact, one water in the second shell", 5, 1), "so4_w6x": (0, "Zn_6H2O_SO4_outside", "Zn2+ with six water molecules, sulfate ion in the second shell", 6, 0)}
+BINDER3 = {"PAA –COO⁻": "PAA -COO-", "PAA –COOH": "PAA -COOH", "PVDF": "PVDF F", "셀룰로스": "cellulose O"}
+CHECK3 = {"자유 에너지": "free energy", "에너지": "energy", "다른 방법": "energy with wB97X-D4", "Zn 반지름": "free energy with Zn radius 1.39 Angstrom", "–COO⁻ 보정": "free energy with -COO- weakened by 0.38 eV", "황산 이온 보정": "free energy with -COO- shifted as in the sulfate test",
+          "다섯 + 하나": "free energy with one water kept in the second shell"}
+OTHER3 = {**{f"{k}: {x}": f"{e}: {y}" for k, e in (("황산 이온", "sulfate ion"), ("–COO⁻ (사슬 1)", "isobutyrate ion")) for x, y in (("물 낀 쌍 → 맞닿은 쌍 (나온 물은 둘째 껍질에)", "from water-separated to contact pair, released water stays in the second shell"), ("물 낀 쌍 → 맞닿은 쌍 + 물", "from water-separated to contact pair plus free water"), ("교환 (떨어진 이온에서)", "exchange starting from separated ions"))},
+          "–COO⁻ (사슬 1): 교환 (물 둘을 단 이온에서)": "isobutyrate ion: exchange starting from the ion with two water molecules", **{f"이웃한 –COO⁻ 둘 ({t}): 물 둘을 바꾸기": f"PAA, two neighbouring -COO- ({_T3[t]}): replaces two waters" for t in _T3}}
+
+
+def near3(at):
+    """Zn 의 첫 껍질 — [(거리, 물인가)] 가까운 차례. 물 = 수소가 둘 달린 O · 나머지 O 와 F 는 바인더 (황산 이온) 의 것."""
+    zn = next((p for e, p in at if e == "Zn"), None)
+    return [] if zn is None else sorted((S.dist(p, zn), e == "O" and sum(x == "H" and S.dist(p, q) < 1.2 for x, q in at) == 2) for e, p in at if e in ("O", "F") and S.dist(p, zn) < S.CUT_FIRST)
+
+
+def step3(reading, kept, date, root=REPO):
+    """바인더끼리 견준 기록 — 판독의 표와, 종마다의 구조. 이완에서 떨어져 구조가 없는 종은 뺀다 (INDEX.json 의 '없음')."""
+    d = json.load(open(os.path.join(root, reading), encoding="utf-8"))
+    if any("아직" in x for x in d["바인더"].values()) or any(p["말"] == "아직" for p in d["순서"]):
+        raise Refuse("판독이 아직이다")
+    ix, rows = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"], []
+    for sp, (q, nm, say, _, _) in NAMES3.items():
+        if sp not in ix or "없음" in ix[sp]:
+            continue
+        if ix[sp]["파일_sha256"] != hashlib.sha256(open(os.path.join(root, kept, sp + ".xyz"), "rb").read()).hexdigest():
+            raise Refuse(f"{sp}: 구조 파일이 INDEX.json 과 다르다")
+        rows.append({"이름": f"{len(rows) + 1:02d}_{nm}", "종": sp, "구조": os.path.join(kept, sp + ".xyz"), "전하": q, "설명": say, "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1", "상태": "final"})
+    need = {("zn_" if x["토막"].startswith("paa") else "") + x["토막"] + ("" if x["토막"].startswith("paa") else "_w5") for x in d["바인더"].values() if x["토막"]}
+    if need - {r["종"] for r in rows}:
+        raise Refuse(f"답이 된 구조가 없다: {sorted(need - {r['종'] for r in rows})}")
+    return {"schema": "zn_pack/step3", "date": date, "title": "물 하나를 바인더로 바꾸는 에너지 — 페이지와 함께 보내는 자료", "판독": reading, "봉인": d["봉인"], "자료": rows, **{k: d[k] for k in ("바인더", "치우침_황산", "순서", "그_밖의_식")}}
+
+
+def tables3(rec, got):
+    import zn_rank as R
+    ev, T, wd = (lambda v: None if v is None else f"{v:.3f}"), rec["바인더"], {"앞이 낫다": "A is favoured", "뒤가 낫다": "B is favoured", "갈리지 않는다": "cannot tell", "셈하지 않는다": "no value, a binder leaves the first shell on relaxation"}
+    say = lambda s: wd[s] if s in wd else wd[s.split(" — ")[0]] + " so far, one check still running"
+    chk = {(p["앞"], p["뒤"]): R.checks(p, T, rec["치우침_황산"]) if p["차"] else [] for p in rec["순서"]}
+    who = lambda p: (BINDER3[p["앞"]], BINDER3[p["뒤"]])
+    val = [(f"one water replaced by {BINDER3[k]}", x["토막"].replace("paa3rr", "PAA3rr").replace("paa3mm", "PAA3mm").replace("_m", "_COO-").replace("_h", "_COOH").replace("pvdf", "PVDF3").replace("cell", "cellulose") if x["토막"] else None, *([ev(x[c]) for c in ("E", "G", "반지름E", "혼성E", "폭", "배열_차", "다섯_더하기_하나")] if x["토막"] else [None] * 7),
+            "only for taking differences between binders" if x["토막"] else "the binder leaves the first shell on relaxation") for k, x in T.items()]
+    val += [(OTHER3[x["식"]], None, ev(x["E"]), ev(x["G"]), ev(x["반지름E"]), ev(x["혼성E"]), ev(x["폭"]), None, None, "not comparable with the rows above" if x["식"].startswith("이웃한") else "method check") for x in rec["그_밖의_식"] if x["G"] is not None]
+    sh = [(r, near3(at)) for r, at in got]
+    return {
+        "0_structures_list.csv": table(["file", "description", "net_charge", "atoms", "formula", "method", "state"], [(r["이름"], r["설명"], r["전하"], len(at), formula(at), r["방법"], r["상태"]) for r, at in got]),
+        "1_pairs.csv": table(["binder_A", "binder_B", "dG_A_minus_B_eV", "threshold_eV", "answer", "checks_not_passed"], [(*who(p), ev(p["차"] and p["차"]["G"]), p["문턱"] and f"{p['문턱']:.2f}", say(p["말"]), "; ".join(CHECK3[k] for k, _, y in chk[p["앞"], p["뒤"]] if y is False)) for p in rec["순서"]]),
+        "2_checks.csv": table(["binder_A", "binder_B", "quantity", "A_minus_B_eV", "passed"], [(*who(p), CHECK3[k], ev(x), "yes" if y else "no") for p in rec["순서"] for k, x, y in chk[p["앞"], p["뒤"]] if x is not None]),
+        "3_values_behind_the_differences.csv": table(["reaction", "fragment", "dE_eV", "dG_eV", "dE_Zn_radius_1.39_eV", "dE_wB97X-D4_eV", "difference_between_two_searches_eV", "difference_between_two_arrangements_eV", "dG_one_water_kept_in_second_shell_eV", "how_to_use"], val),
+        "4_Zn_distances.csv": table(["file", "Zn_binder1_Angstrom", "Zn_binder2_Angstrom"] + [f"Zn_O_water{i}_Angstrom" for i in range(1, 7)], [(r["이름"], *([f"{d:.3f}" for d, w in s if not w] + [None] * 2)[:2], *([f"{d:.3f}" for d, w in s if w] + [None] * 6)[:6]) for r, s in sh if s])}
+
+
+def readme3(rec, got):
+    return f"""Zn 분리막 바인더 계산 — 물 하나를 바인더로 바꾸는 에너지, 자료 묶음 ({rec['date']})
+
+함께 보낸 페이지에 나온 표와 그림의 숫자, 그리고 계산한 분자 구조가 들어 있다.
+
+[tables] 표 — CSV 파일. 엑셀이나 Origin 에서 바로 열린다. 글은 영어다.
+  0_structures_list.csv                  구조 파일마다 무엇인지, 전하, 원자 수, 화학식, 계산 방법
+  1_pairs.csv                            바인더 둘씩 견준 답. 음수면 A 로 바꾸는 쪽이 유리하다
+  2_checks.csv                           조건을 바꿨을 때의 차이. 하나라도 no 면 cannot tell 로 적는다
+  3_values_behind_the_differences.csv    차이를 낸 재료. 바인더 하나의 값은 따로 인용하지 않는다
+  4_Zn_distances.csv                     Zn 과 산소 (PVDF 는 F) 사이의 거리. binder 는 바인더의 원자, water 는 물의 산소
+
+[structures] 구조 {len(got)} 개 — 같은 구조를 두 가지 꼴로 넣었다.
+  .cif   VESTA 에서 바로 열린다. 결정이 아니라 분자 하나다.
+         상자는 파일을 열려고 붙인 것이라 격자 상수와 부피에는 뜻이 없다.
+  .xyz   좌표만 든 파일 (단위 Å). VESTA, Avogadro, Mercury 에서 열린다.
+  이름의 PAA3 은 반복 단위가 셋이라는 뜻이다. rr 은 곁가지가 양쪽으로 번갈아 놓인 배열, mm 은 한쪽에 놓인 배열이다.
+
+[쓰기 전에]
+  · 두 바인더의 차이로만 말한다. 물과 자리를 바꿀 때 어느 쪽이 유리한지를 본 것이고, 붙잡는 힘이 아니다.
+  · 두 물을 내보내는 식 (two neighbouring -COO-) 은 물 하나를 내보내는 식과 견주지 않는다.
+  · 분자 여러 모양 가운데 찾은 가장 안정한 것 하나씩이다. 물속에서 이완한 구조다.
+"""
+
+
 def readme(rec, got):
+    if rec.get("schema") == "zn_pack/step3":
+        return readme3(rec, got)
     if rec.get("schema") == "zn_pack/step4":
         return readme4(rec, got)
     if rec.get("schema") == "zn_pack/step2":
@@ -373,6 +464,10 @@ def files(rec, root=REPO):
         bad = [(r["이름"], len(s)) for r, s in ((r, around(at)) for r, at in got) for n in [next(x for x in NAMES4 if x[0] == r["종"])] if r["종"] != "h2o" and (sum(w for _, w in s) != n[2] or bool(len(s) - sum(w for _, w in s)) != bool(n[4]))]
         if bad or len(got) != len(NAMES4):
             raise Refuse(f"이름과 붙은 물의 수가 다른 구조 {bad} · 구조 {len(got)} 개")
+    if rec.get("schema") == "zn_pack/step3":
+        bad = [r["이름"] for r, at in got for s in [near3(at)] if (sum(w for _, w in s), sum(not w for _, w in s)) != NAMES3[r["종"]][3:]]
+        if bad:
+            raise Refuse(f"이름과 붙은 원자의 수가 다른 구조 {bad}")
     if rec.get("schema") == "zn_pack/step2":
         bad = [r["이름"] for r, at in got if (r["종"].startswith("zn_") and [w for _, w in around(at)].count(True) != 5) or (r["종"].startswith("i3_") and sum(e == "I" for e, _ in at) != 3)]
         if bad:
@@ -393,7 +488,7 @@ def files(rec, root=REPO):
 
 
 def name_of(rec):
-    return {"zn_pack/step4": "zn_water_steps_data_", "zn_pack/step2": "zn_paa_length_data_"}.get(rec.get("schema"), "zn_binder_data_") + rec["date"].replace("-", "_")
+    return {"zn_pack/step3": "zn_binder_comparison_data_", "zn_pack/step4": "zn_water_steps_data_", "zn_pack/step2": "zn_paa_length_data_"}.get(rec.get("schema"), "zn_binder_data_") + rec["date"].replace("-", "_")
 
 
 def pack(rec, root=REPO):
@@ -584,6 +679,31 @@ def selftest():
     chk(refuses(lambda: files({**r2, "자료": [dict(x, 구조="kept2/paa1_h.xyz", 전하=0) if x["종"] == "i3_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조 ['13_"), "2 단계: I 가 없는 구조를 I₃⁻ 라고 적음")
     open(os.path.join(k2, "zn_paa1_h.xyz"), "w").write(open(os.path.join(REPO, "db/inputs/zn_step4_2026_12_28/starts/coo_w4__A1.xyz")).read())
     chk(refuses(lambda: files({**r2, "자료": [dict(x, 전하=1) if x["종"] == "zn_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조"), "2 단계: 물이 넷인 구조를 다섯이라고 적음")
+    # 3 단계 — 만든 판독과 시작 구조 (zn_rank.toy · toy_kept). PVDF 가 이완에서 떨어진 갈래도 본다
+    import zn_rank as R
+    five3 = {"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}
+
+    def put3(nm, gone=(), lost=(), **k):
+        R.toy_kept(os.path.join(d, "kept3" + nm), lost); json.dump(R.toy(gone, **k), open(os.path.join(d, f"o{nm}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        return lambda: step3(f"o{nm}.json", "kept3" + nm, "2026-01-05", d)
+    r3 = put3("a", five=five3, acid={"hy": 0.33})(); F3 = files(r3, d); T3 = {q: list(csv.reader(io.StringIO(v.decode()))) for q, v in F3.items() if q.endswith(".csv")}
+    chk(len(F3) == 1 + 5 + 36 and [x["전하"] for x in r3["자료"]] == [1, 1, 2, 2, 2, 2, -1, -1, 0, 0, 0, 0, 0, 0, -2, -2, 0, 0] and r3["자료"][4]["이름"] == "05_Zn_5H2O_PVDF3" and name_of(r3) == "zn_binder_comparison_data_2026_01_05", f"3 단계: 파일 {len(F3)} · 이름과 전하")
+    p3, c3, v3, z3 = (T3[f"tables/{x}.csv"] for x in ("1_pairs", "2_checks", "3_values_behind_the_differences", "4_Zn_distances"))
+    chk(p3[2] == ["PAA -COO-", "PVDF F", "-0.800", "0.10", "A is favoured", ""] and p3[6][:5] == ["PVDF F", "cellulose O", "0.230", "0.05", "B is favoured"] and p3[4][4:] == ["A is favoured", ""] and p3[5][4:] == ["cannot tell", "energy with wB97X-D4"], f"3 단계: 짝의 답과 못 넘은 확인 {p3[5]}")
+    chk([x[3:] for x in c3[1:] if x[:2] == ["PAA -COOH", "PVDF F"]] == [["-0.300", "yes"], ["-0.300", "yes"], ["-0.020", "yes"], ["-0.300", "yes"], ["-0.400", "yes"]] and [x[3:] for x in c3[1:] if x[:3] == ["PAA -COOH", "cellulose O", "energy with wB97X-D4"]] == [["0.210", "no"]], "3 단계: 확인마다의 차와 넘었는지")
+    chk([x[:4] for x in v3[1:5]] == [["one water replaced by PAA -COO-", "PAA3rr_COO-", "-0.450", "-0.450"], ["one water replaced by PAA -COOH", "PAA3rr_COOH", "0.050", "0.050"], ["one water replaced by PVDF F", "PVDF3", "0.350", "0.350"], ["one water replaced by cellulose O", "cellulose", "0.120", "0.120"]] and all(x[-1] == "only for taking differences between binders" for x in v3[1:5]) and v3[5][-1] == "method check" and len(v3) == 6, "3 단계: 차이를 낸 재료에는 쓰는 법이 붙는다 · 셈하지 않은 식은 싣지 않는다")
+    chk(len(z3) == 1 + 10 and [sum(bool(q) for q in x[3:]) for x in z3[1:]] == [5] * 6 + [4, 4, 5, 6] and [sum(bool(q) for q in x[1:3]) for x in z3[1:]] == [1] * 6 + [2, 2, 1, 0], "3 단계: 거리 표의 물과 바인더의 수")
+    q3 = tables({**r3, "그_밖의_식": [*r3["그_밖의_식"][:-2], *(dict(x, E=-1.0, G=-1.2, 반지름E=-1.0, 혼성E=-1.0, 폭=0.01) for x in r3["그_밖의_식"][-2:])]}, [])["3_values_behind_the_differences.csv"]; q3 = list(csv.reader(io.StringIO(q3.decode("utf-8-sig") if isinstance(q3, bytes) else q3)))
+    chk([x[-1] for x in q3[-2:]] == ["not comparable with the rows above"] * 2 and "side groups on one side" in q3[-1][0], "3 단계: 물 둘을 내보내는 식에는 견주지 말라고 적는다")
+    m3 = F3["README.txt"].decode("utf-8-sig"); chk("구조 18 개" in m3 and all(q.split("/")[1] in m3 for q in F3 if q.startswith("tables/")) and "붙잡는 힘이 아니다" in m3, "3 단계: 설명 파일이 표와 구조를 다 말한다")
+    rb = put3("b", ("pvdf",), ("pvdf_w5",))(); Tb = {q: list(csv.reader(io.StringIO(v.decode()))) for q, v in files(rb, d).items() if q.endswith(".csv")}
+    chk(len(rb["자료"]) == 17 and not any("Zn" in x["이름"] and "PVDF" in x["이름"] for x in rb["자료"]) and Tb["tables/1_pairs.csv"][2][2:] == ["", "", "no value, a binder leaves the first shell on relaxation", ""] and Tb["tables/3_values_behind_the_differences.csv"][3][1:] == [""] * 8 + ["the binder leaves the first shell on relaxation"] and not any("PVDF F" in x[:2] for x in Tb["tables/2_checks.csv"]), "3 단계: 떨어진 바인더는 값 없이 그 말만 남는다")
+    chk(Tb["tables/1_pairs.csv"][1][4] == "A is favoured so far, one check still running", "3 단계: 다섯 + 하나가 남은 답은 아직이라고 적는다")
+    chk(refuses(put3("c", hole=("cell",)), "아직이다"), "3 단계: 덜 모인 판독")
+    chk(refuses(put3("d", (), ("pvdf_w5",)), "답이 된 구조가 없다"), "3 단계: 값은 있는데 구조가 없는 바인더")
+    open(os.path.join(d, "kept3a", "pvdf.xyz"), "a").write("\n"); chk(refuses(lambda: step3("oa.json", "kept3a", "2026-01-05", d), "INDEX.json 과 다르다"), "3 단계: 기록과 다른 구조 파일")
+    chk(refuses(lambda: files({**r3, "자료": [dict(x, 구조="kept3a/zn_paa3rr_h.xyz") if x["종"] == "pvdf_w5" else x for x in r3["자료"]]}, d), "나눠떨어") or refuses(lambda: files({**r3, "자료": [dict(x, 구조="kept3a/so4_w6x.xyz") if x["종"] == "so4_w5_out1" else x for x in r3["자료"]]}, d), "붙은 원자의 수가 다른"), "3 단계: 둘째 껍질의 황산 이온을 맞닿았다고 적음")
+    chk(near3([("Zn", (0, 0, 0)), ("O", (2.1, 0, 0)), ("H", (2.4, 0.9, 0)), ("H", (2.4, -0.9, 0)), ("O", (-2.0, 0, 0)), ("H", (-2.6, 0.8, 0)), ("F", (0, 2.45, 0)), ("O", (0, -2.7, 0))]) == [(2.0, False), (2.1, True), (2.45, False)], "3 단계: 물 = 수소가 둘 달린 산소 · 2.60 Å 밖은 세지 않는다")
     print(f"{n - len(bad)} 통과 · {len(bad)} 실패" + "".join(f"\n  ✗ {m}" for m in bad))
     return 1 if bad else 0
 
@@ -600,7 +720,7 @@ def main():
             p.add_argument("--out", required=True)
         else:
             p.add_argument("page")
-    for c in ("step4", "step2"):
+    for c in ("step4", "step2", "step3"):
         p = sub.add_parser(c)
         p.add_argument("reading")
         p.add_argument("kept")
@@ -610,9 +730,9 @@ def main():
             p.add_argument("--again")
     a = ap.parse_args()
     try:
-        if a.cmd in ("step4", "step2"):
+        if a.cmd in ("step4", "step2", "step3"):
             at_ = [os.path.relpath(x, REPO) for x in (a.reading, a.kept)]
-            rec = step4(*at_, a.date) if a.cmd == "step4" else step2(*at_, a.date, a.again and os.path.relpath(a.again, REPO))
+            rec = {"step4": step4, "step3": step3}[a.cmd](*at_, a.date) if a.cmd != "step2" else step2(*at_, a.date, a.again and os.path.relpath(a.again, REPO))
             files(rec)
             open(a.json, "w", encoding="utf-8").write(json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
             print(f"기록을 적었다: {a.json} · 구조 {len(rec['자료'])} 개")

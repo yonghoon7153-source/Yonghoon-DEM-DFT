@@ -215,6 +215,16 @@ def order(a, b, bias):
     return {**r, "말": "갈리지 않는다" if why else win, "까닭": why}
 
 
+def checks(p, t, bias):
+    """짝 하나 (judge 의 '순서' 줄) 의 확인마다 → [(이름, 차 eV, 넘었나)]. 그 짝에 해당 없는 확인 (–COO⁻ 가 안 낀 짝의 보정) 과 아직 안 낸 다섯 + 하나는 차와 답이 None 이다.
+    order 가 말로 적은 것을 수로 다시 낸다 — 페이지 · 그림 · 자료 묶음이 같은 수를 쓰게 하려고 둔다. 하나라도 False 면 order 의 말은 '갈리지 않는다' 다 (시험이 둘을 맞댄다)."""
+    a, b, d, thr = t[p["앞"]], t[p["뒤"]], p["차"], p["문턱"]; s, dq = math.copysign(1.0, d["G"]), b["전하"] - a["전하"]
+    far, same = (lambda x: x * s > thr), (lambda x: x * s > 0); o = [a["다섯_더하기_하나"], b["다섯_더하기_하나"]]
+    out = [("자유 에너지", d["G"], far), ("에너지", d["E"], same), ("다른 방법", d["혼성E"], same), ("Zn 반지름", d["G"] + d["반지름E"] - d["E"], far), ("–COO⁻ 보정", d["G"] + DELTA * dq if dq else None, far),
+           ("황산 이온 보정", d["G"] + bias * dq if dq and bias else None, far), ("다섯 + 하나", None if None in o else o[0] - o[1], same)]
+    return [(k, x, None if x is None else bool(g(x))) for k, x, g in out]
+
+
 def rows(v):
     """순서와 상관없는 줄 — 3 단계 앞부분의 식과 이웃한 –COO⁻ 둘 (물이 둘 나온다)."""
     L = []
@@ -227,6 +237,41 @@ def rows(v):
 def judge(v):
     t, b = table(v), lean(v); names = [ko for ko, _ in BINDERS]
     return {"바인더": t, "치우침_황산": b, "순서": [{"앞": x, "뒤": y, **order(t[x], t[y], b)} for i, x in enumerate(names) for y in names[i + 1:]], "그_밖의_식": rows(v)}
+
+
+def toy(gone=(), hole=(), bias=0.0, five=None, **k):
+    """만든 판독 (시험용) — 바인더마다 e (ΔE eV) · g (ΔG 의 전자 몫 · 없으면 e) · hy (혼성) · rz (Zn 반지름을 바꾼 값) · w (폭) 를 coo= · acid= · pvdf= · cell= 로 준다. gone = 이완에서 떨어진 토막 · hole = 아직 없는 토막 · five = {바인더: 다섯 + 하나의 ΔG}. 말과 까닭은 judge 가 쓴 그대로다."""
+    v = {n: dict.fromkeys(K, 0.0) | {"폭": 0.0} for n in ("w6", "h2o", "w5_out1", "so4_w6x")}
+    v["so4_w5_out1"] = {**dict.fromkeys(K, (B.EXP - bias) / P.EV), "폭": 0.01}
+    for (ko, ns), kw, e0 in zip(BINDERS, ("coo", "acid", "pvdf", "cell"), (-0.45, 0.05, 0.35, 0.12)):
+        x = {"e": e0, **k.get(kw, {})}
+        for i, n in enumerate(ns):
+            up, c = (0.0 if i == 0 else x.get("other", 0.04)), cplx(n); v[n] = {**dict.fromkeys(K, 0.0), "폭": 0.01}
+            e = {"E": x["e"], "G": x.get("g", x["e"]) - P.STD_W, "반지름E": x.get("rz", x["e"]), "혼성E": x.get("hy", x["e"])}
+            v[c] = {**dict.fromkeys(K), "폭": None} if n in gone else {**{q: (y + up) / P.EV for q, y in e.items()}, "폭": x.get("w", 0.02)}
+            if n in hole:
+                del v[c]
+            if five and ko in five:
+                v[n + "_w4_out1"] = {**dict.fromkeys(K, 0.0), "G": (five[ko] - P.STD_W + up) / P.EV, "폭": 0.02}
+    return {"세트": "s", "봉인": "0" * 64, "종": [], **judge(v)}
+
+
+def toy_kept(d, gone=()):
+    """만든 구조 폴더 (시험용) — 3 단계의 종마다 시작 구조 하나와 INDEX.json. 이완한 구조가 아니다 — 원자 수 · 전하 · 붙은 꼴만 제 것이다. gone = 이완에서 떨어져 구조가 없는 종."""
+    import io, json, tarfile  # noqa: E401
+    os.makedirs(d); raw = os.path.join(P.REPO, "db/raw/zn_step3b_starts_2026_12_29/structures.tar.xz"); st = os.path.join(P.REPO, "db/inputs/zn_step3a_2026_12_28/starts"); two = os.path.join(P.REPO, "db/structures/zn_step2_interim_2026_12_29"); got = {}
+    with tarfile.open(raw) as z:
+        for m in z:
+            if m.isfile() and m.name.split("/")[0] not in got:
+                got[m.name.split("/")[0]] = z.extractfile(m).read()
+    for f in sorted(os.listdir(st)):
+        got.setdefault(f.split("__")[0], open(os.path.join(st, f), "rb").read())
+    got.update({n: open(os.path.join(two, n + ".xyz"), "rb").read() for n in ("paa3rr_h", "paa3rr_m", "zn_paa3rr_m")}); got["zn_paa3rr_h"] = got["zn_paa3mm_h"]; ix = {}
+    for n in [*GIVEN, *SETS["zn_step3b"], "cell_w5", "cell", "so4_w5_out1", "so4_w6x"]:
+        if n in gone:
+            ix[n] = {"없음": "이완하면 떨어진다"}; continue
+        open(os.path.join(d, n + ".xyz"), "wb").write(got[n]); ix[n] = {"파일": n + ".xyz", "파일_sha256": hashlib.sha256(got[n]).hexdigest()}
+    json.dump({"종": ix}, io.open(os.path.join(d, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
 def show(r):
@@ -319,6 +364,18 @@ def selftest():
         chk("-0.20" in why(X(0.25, -1), X(0.0), -0.2) and why(X(0.35, -1), X(0.0), -0.2) == "" and why(X(-0.6, -1), X(0.0), -0.2) == "" and why(X(-0.2), X(0.0), -9.0) == "", "순서 ⑤: 황산이 거꾸로 (음이온을 덜 좋아하는 쪽) 치우쳤으면 –COO⁻ 가 못하다는 말이 그만큼 내려도 남아야 한다 · 중성 짝은 옮기지 않는다")
         chk("0.38" in why(X(0.0), X(-0.47, -1)) and why(X(0.0), X(-0.49, -1)) == "" and why(X(0.12, -1), X(0.0)) == "" and "문턱 0.10" in why(X(0.09, -1), X(0.0)), "순서 ⑤: 뒤에 와도 같은 말이고, –COO⁻ 가 더 나쁘다는 말은 옮겨도 그대로다 (문턱은 0.10)")
         h_ = lambda a, b: order(a, b, 0.0)["견디는_옮김"]; chk(near(h_(X(-0.6, -1), X(0.0)), 0.5) and near(h_(X(0.0), X(-0.6, -1)), 0.5) and h_(X(0.6, -1), X(0.0)) is h_(X(-0.6), X(0.0)) is h_(X(-0.05, -1), X(0.0)) is None, "순서: –COO⁻ 가 낫다는 차가 몇 eV 옮길 때까지 문턱을 넘는지 적는다 (–COO⁻ 가 낀 짝에서만)")
+        def agree(n=4000):
+            """만든 짝마다 — 확인을 다 넘은 것과 '갈리지 않는다' 가 아닌 것이 같은가. 까닭의 수도 넘지 못한 확인의 수와 같아야 한다 (다섯 + 하나는 앞의 다섯을 넘은 뒤에만 센다)."""
+            r_, seen = random.Random(7), set()
+            for _ in range(n):
+                g = lambda: round(r_.uniform(-0.7, 0.7) * r_.choice((0.15, 1.0)), 3); mk = lambda q: {**X(g(), q), "E": g(), "혼성E": g(), "반지름E": g(), "폭": r_.choice((0.01, 0.12)), "다섯_더하기_하나": r_.choice((None, g()))}
+                t_ = {"앞": mk(r_.choice((0, -1))), "뒤": mk(0)}; b_ = r_.choice((0.0, 0.0, 0.2, -0.2)); o_ = order(t_["앞"], t_["뒤"], b_); c_ = checks({"앞": "앞", "뒤": "뒤", **o_}, t_, b_)
+                no = [k for k, x, y in c_ if y is False]; five = "다섯 + 하나" in no; core = [k for k in no if k != "다섯 + 하나"]
+                if (o_["말"] == "갈리지 않는다") != bool(no) or (len(o_["까닭"]) != len(core) if core else len(o_["까닭"]) != five) or not near(c_[0][1], o_["차"]["G"]):
+                    return False
+                seen |= {*no, o_["말"]}
+            return len(seen) == 7 + 5                                        # 일곱 확인이 다 한 번은 막았고 말 다섯 (앞 · 뒤 · 다섯 + 하나가 남은 것 둘 · 갈리지 않는다) 이 다 나왔나
+        chk(agree(), "순서: 확인마다의 차 (checks) 가 말 (order) 과 늘 맞는다 — 만든 짝 4,000 개")
         chk("다섯" in why(X(-0.2, five=0.1), X(0.0, five=0.0)) and say(X(-0.2, five=0.1), X(0.0, five=0.0)) == "갈리지 않는다", "순서 ⑥: 다섯 + 하나의 셈에서 부호가 다르면 갈리지 않는다")
         chk(say(X(-0.6, -1), X(0.0), None) == "아직" and say(X(-0.2), X(0.0), None).startswith("앞이 낫다") and all(say({**X(-0.2), k: None}, X(0.0)) == "아직" for k in K), "⛔음성: 값이나 황산의 점검이 없으면 '아직' — 황산은 –COO⁻ 가 낀 짝에만 필요하다")
         # ⑤ 황산의 치우침
