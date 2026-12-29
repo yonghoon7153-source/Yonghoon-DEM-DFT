@@ -21240,6 +21240,114 @@
         "근거_발화": "사용자 2026-12-29 14:52 KST — 본 세션의 물음 'Zn 셀룰로스 두 종을 kgy 대신 ibb CPU에서 돌릴까요? 위 첫 줄을 붙이시면 승인으로 적을게요.' (12-29 14:48 KST) 에 그 줄을 붙여 넣은 화면",
         "decision_digest": "sha256:b7d5a21c3697930acff2d5c58d8b69c240017f611c84840708615fc894f97940"
       }
+    },
+    {
+      "id": "D-2026-12-29-zn-binder-cluster-amend7",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "zn_battery.separator_binder.cluster",
+      "slot": "zn_separator_binder_cluster_amend7_iodide_starts",
+      "amends": [
+        "D-2026-12-24-zn-binder-cluster-amend1"
+      ],
+      "applies_to": {
+        "systems": [
+          "수계 Zn–I₂ 전지 — PAA 토막 (사슬 2 · 3 · –COO⁻ 와 –COOH) 에 I₃⁻ 가 붙은 네 종"
+        ],
+        "tasks": [
+          "iodine_species_binding_free_energy"
+        ],
+        "methods": [
+          "개정 1 의 차례 그대로 (GFN2-xTB COSMO 물 → 점수 → r2SCAN-3c · SMD18 단일점 → 이완 → 진동 · ORCA 6.1.1) — 이 네 종만 점수의 물 모형과 시작을 바꾼다"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 7: I₃⁻ 가 붙은 사슬 2 · 3 의 네 종은 시작 구조를 다시 찾아 한 번 더 돌린다 (점수의 물 모형을 바꾸고, 맨 토막의 낮은 꼴에서 출발한 시작을 더한다)",
+      "statement": "네 종 (i3_paa2r_m · i3_paa2r_h · i3_paa3rr_m · i3_paa3rr_h) 만 바꾼다. ① 시작: 묶음마다 첫 훑기의 난수 시작 120 개 (이완은 그대로 · 점수만 다시) 에, DFT 로 이완한 맨 토막의 낮은 꼴 (최저에서 0.15 eV 안 · 많아야 여섯) 에 I₃⁻ 를 놓은 시작 120 개를 더한다 (카드 3 절의 '한 번 두 배' 와 같은 수). ② 점수: g-xTB 기체 + (GFN2 ALPB 물 − GFN2 기체). 첫 점수에서 물의 몫만 CPCM-X → ALPB 로 바뀐다. 이완은 COSMO 물 그대로다. ③ 그 뒤 (묶음마다 24 개 → DFT 단일점 → 두 고르기 → 이완 → 진동) 는 그대로다. ④ 값은 첫 세트와 이 세트를 합쳐 가장 낮은 G, 폭은 이 세트 안의 두 묶음 차이다. 폭이 0.05 eV 를 넘어도 더 늘리지 않고 값 옆에 적는다. ⑤ 점수의 확인: 이 세트의 DFT 단일점 최저가 두 묶음 다 점수로 12 등 안이면 점수가 제 일을 한 것으로 보고, 아니면 그 종의 값 옆에 '더 낮은 꼴이 남아 있을 수 있다' 를 적는다 (더 훑지 않는다). ⑥ 이 세트와 zn_paa3rr_m 의 두 배 세트가 다 올라오기 전에는 교환 · 결합 에너지를 셈하지 않는다. ⑦ 6 단계에서 I₃⁻ 가 든 종은 같은 점수와 같은 시작을 쓴다. I₂ 종은 세트를 짓기 전에 구조 스무 개쯤의 DFT 단일점으로 두 점수를 견줘 하나를 고른다. ⑧ 도는 곳은 ibb 의 CPU (한 번에 두 잡 · 칸 40 까지 · DEM 몫 20 을 남긴다). 문턱 · 표준 상태 · 말하는 규칙 · 상한 2 주는 그대로다. Zn 이 붙은 종 · 사슬 1 의 종 · 맨 토막은 바꾸지 않는다.",
+      "rationale": "시작 구조를 추린 xTB 점수는 12-24 에 Zn 착물과 산으로만 확인했다. 둘째 묶음이 다 올라온 뒤 (12-29) 넘긴 구조 48 개씩의 DFT 단일점과 맞대 보니, I₃⁻ 가 붙은 이 네 종에서는 상관이 −0.24 – −0.07 이고 점수로 낮은 넷이 DFT 최저를 0.130 – 0.541 eV 놓쳤다. 물의 몫을 ALPB 로 내면 상관 +0.84 – +0.88 · 놓치는 폭 0.000 이다. 맨 토막의 가장 낮은 꼴 (–COOH 가 옆 –COO⁻ 에 수소 결합) 에서 출발한 시작도 거의 없었다. 그대로 읽으면 I₃⁻ 결합이 약하게 나올 수 있고, 사슬 길이의 판정 (0.05 eV) 이 찾기의 잘못으로 갈린다. Zn 종은 첫 점수가 낮은 넷에서 DFT 최저를 0.044 eV 안으로 잡아서 그대로 둔다.",
+      "decision_state": "proposed",
+      "status": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "교환 · 결합 에너지는 아직 셈하지 않았다. 본 것: 같은 종 안에서 꼴끼리의 DFT 에너지 차이와 훑기 폭.",
+      "card": "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
+      "card_sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "machine": {
+        "set": "db/inputs/zn_step2f_2026_12_29",
+        "species": [
+          "i3_paa2r_m",
+          "i3_paa2r_h",
+          "i3_paa3rr_m",
+          "i3_paa3rr_h"
+        ],
+        "score": [
+          [
+            1,
+            [
+              "--gxtb"
+            ]
+          ],
+          [
+            1,
+            [
+              "--gfn",
+              "2",
+              "--alpb",
+              "water"
+            ]
+          ],
+          [
+            -1,
+            [
+              "--gfn",
+              "2"
+            ]
+          ]
+        ],
+        "seed_window_eV": 0.15,
+        "seed_max": 6,
+        "starts_per_batch": {
+          "첫 훑기": 120,
+          "씨앗": 120
+        }
+      },
+      "depends_on": [
+        "D-2026-12-23-zn-binder-cluster",
+        "D-2026-12-24-zn-binder-cluster-amend1"
+      ],
+      "evidence": [
+        "kb/projects/zn_step2f_iodide_starts_2026_12_29.md",
+        "db/raw/zn_start_score_iodide_2026_12_29/README.md",
+        "tools/zn/zn_again.py"
+      ],
+      "reopen_criteria": [
+        "ibb 의 CPU 를 쓸 수 없게 된다",
+        "2 주 상한 (01-07) 을 넘길 것 같다",
+        "값을 본 뒤에 점수 · 시작 · 문턱을 결과에 맞춰 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "enforcement": "tools/zn/zn_again.py 가 이 항목이 active 이고 machine 이 도구의 규칙 (rule()) 과 똑같을 때만 돌린다 (check --approved · run) · 카드와 개정 1 의 비준은 zn_funnel.py 가 본다",
+      "track": {
+        "name": "Zn 배터리",
+        "first_author": "채정 (계산 쪽 결정 = 사용자)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-29"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-29",
+          "state": "proposed",
+          "by": "claude",
+          "note": "둘째 묶음이 다 올라온 뒤 (12-29 21:31 KST) 값을 셈하기 전에 구조를 보다가 찾았다. 사용자가 확인하면 active 로 적는다"
+        }
+      ],
+      "_note": "proposed — 사용자 승인을 기다린다. 승인 전에는 새 계산을 내지 않는다."
     }
   ]
 }
