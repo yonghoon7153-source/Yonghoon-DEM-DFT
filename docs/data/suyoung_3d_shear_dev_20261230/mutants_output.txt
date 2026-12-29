@@ -1,0 +1,20 @@
+red: lid speed left out of the slip: NodeLaw.test_one_body_by_hand: AssertionError: Max absolute difference: 0.025
+red: lid speed left out of the slip: Shear: AssertionError: 1.0037114544349717 not less than or equal to 0.01
+red: lid speed left out of the slip: Roll: AssertionError: 0.0978682968376987 not greater than 0.9
+red: load of the whole node, not the body's own: NodeLaw.test_two_bodies_and_a_floor_by_hand: AssertionError: Max absolute difference: 0.0999996
+red: impulse of the earlier sweeps forgotten: NodeLaw.test_two_bodies_and_a_floor_by_hand: AssertionError: Max absolute difference: 0.34285715
+red: impulse of the earlier sweeps forgotten: NodeLaw.test_random_nodes_obey_the_law: AssertionError: False is not true
+red: floor and lid coefficients exchanged: SlipLimit: AssertionError: Max absolute difference: 0.24767962
+red: x and y limited one by one: SlipLimit: AssertionError: Max absolute difference: 0.3660254
+red: friction multiplied by the share once more: NodeLaw.test_one_body_by_hand: AssertionError: Max absolute difference: 0.0375
+red: a tenth of the sideways work of the lid left out: Yield.test_the_stress_levels_off_at_yield: AssertionError: 0.10912670630369034 not less than or equal to 0.02
+red: rubbing at the floor booked with the wrong sign: Brake: AssertionError: False is not true : 1.3299885641125782
+red: stops at the walls sideways not booked: NodeLaw.test_the_books_balance_at_a_node: AssertionError: 0.006413847544229093 not less than or equal to 1e-06 : floor: gain -21.7487, work +0.0000, friction 0.6072, rub 0.2811, slip 1.6034, stop 19.1174, left over 
+red: force of the floor not written down: Brake: AssertionError: Max absolute difference: 0.2
+red: a thousandth of the impulse does not reach the body: Brake: AssertionError: 0.0009929645674771072 not less than or equal to 0.0001
+red: sideways speed of the lid along y lost: Bed.test_x_and_y_are_alike: AssertionError: 0.8880108844173707 not less than or equal to 0.001
+red: damping goes on: Damping: AssertionError: Tuples differ: (3.18480031754417e-05, 0.01) != (1.3153743916120978e-05, 0.01)
+red: way of the lid not saved: Bed.test_saved_and_gone_on: AssertionError: False != True : side_travel_um
+red: E's text repeated with a slip: Same.test_without_friction_it_is_the_engine: AssertionError: False is not true : iterated
+red: ratio of the lid program taken from the plan of the hold too: Program.test_sideways_with_the_press: AssertionError: Max absolute difference: 1.83464387e-06
+red: steps of the shear count as hold: Program.test_shear_after_the_target: AssertionError: 71 != 100

@@ -1,0 +1,72 @@
+
+bed5: uni: OK, 19 min in 5 parts, 23213 steps; rub: OK, 16 min in 4 parts, 23073 steps; shear: OK, 18 min in 5 parts, 22333 steps
+at the end of the loading (last frame) and of the hold
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load   22800   295.3    22.85   2.375  0.581  0.929    0.205      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+uni    hold   23213   272.9    22.82   2.375  0.579  0.929    0.207      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   22660   297.3    26.62   2.497  0.507  0.917    0.207    -42.9    12.4     42.0  -0.144  0.52  0.56   0.000  0.000    nan     0
+rub    hold   23073   275.8    26.59   2.497  0.508  0.916    0.208    -40.6    12.5     40.0  -0.147  0.32  0.27   0.000  0.000    nan     0
+shear  load   21920   294.4    22.98   2.379  0.343  0.926    0.262     15.9     1.3    -17.0   0.054  0.42  0.48   1.594  0.670  0.330     0
+shear  hold   22333   275.6    22.96   2.379  0.336  0.926    0.263     15.3     0.7    -12.1   0.055  0.15  0.18   1.594  0.670  0.330     0
+at the same lid pressure while loading (means of 5 frames)
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load   14540    50.0    43.05   3.218  0.673  0.800    0.006      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   14460    50.8    43.27   3.231  0.350  0.819    0.020     -3.8    -1.1     -2.5  -0.076  0.59  0.49   0.000  0.000    nan     0
+shear  load   12940    51.1    47.28   3.476  0.560  0.805    0.007      6.4     2.0      1.5   0.126  0.71  0.86   1.045  0.301  0.218     0
+uni    load   17360   100.5    33.65   2.762  0.414  0.833    0.053      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   16280   100.2    37.59   2.937  0.471  0.856    0.060    -10.0     0.7     12.4  -0.100  0.42  0.62   0.000  0.000    nan     0
+shear  load   16600   100.7    36.47   2.885  0.351  0.804    0.070      5.8    -0.8     -6.8   0.058  0.40  0.64   1.341  0.465  0.248     0
+uni    load   18340   203.1    29.62   2.604  0.535  0.883    0.097      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   17420   200.3    33.42   2.752  0.544  0.892    0.103    -32.8    -0.5     33.9  -0.163  0.83  0.78   0.000  0.000    nan     0
+shear  load   18600   200.5    28.46   2.562  0.358  0.876    0.170     10.1     2.4    -11.8   0.050  0.44  0.50   1.503  0.587  0.299     4
+uni    load   22300   290.1    23.49   2.395  0.570  0.927    0.193      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   22160   290.0    27.20   2.517  0.512  0.914    0.196    -42.6    12.3     42.8  -0.147  0.56  0.55   0.000  0.000    nan     0
+shear  load   21520   290.5    23.49   2.395  0.336  0.923    0.252     15.9     0.8    -16.6   0.055  0.43  0.50   1.586  0.662  0.327    26
+at the same porosity while loading (means of 5 frames)
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load   17020    83.6    34.94   2.817  0.417  0.810    0.044      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   17020   175.2    34.94   2.817  0.533  0.883    0.085    -26.1    -0.6     26.8  -0.149  0.73  0.78   0.000  0.000    nan     0
+shear  load   17020   115.0    34.94   2.817  0.319  0.820    0.085      8.5     1.7     -9.1   0.074  0.49  0.46   1.375  0.488  0.258     0
+uni    load   18260   187.0    29.96   2.617  0.516  0.877    0.093      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   19680   249.5    29.99   2.617  0.512  0.904    0.151    -36.6     6.9     36.8  -0.147  0.79  0.41   0.000  0.000    nan     0
+shear  load   18260   186.0    29.96   2.617  0.351  0.865    0.148     13.5     3.4    -10.3   0.073  0.44  0.53   1.475  0.564  0.290     0
+uni    load   19460   209.9    26.99   2.510  0.566  0.907    0.136      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   22340   290.9    26.99   2.510  0.512  0.914    0.200    -42.3    12.3     42.9  -0.145  0.57  0.56   0.000  0.000    nan     0
+shear  load   18920   219.6    26.99   2.510  0.370  0.886    0.192      8.8     2.9    -10.7   0.040  0.38  0.53   1.528  0.609  0.307     0
+energy: lid down, lid sideways, plastic, friction of the grains, rubbing at the walls, left over (GPa um)
+uni       0.1163    0.0000    0.0693    0.0167    0.0000    0.0177   left over / work +0.152
+rub       0.1300    0.0000    0.0696    0.0207    0.0083    0.0148   left over / work +0.114
+shear     0.1339    0.0035    0.0880    0.0133    0.0048    0.0199   left over / work +0.145
+
+bed5_s102: uni: OK, 17 min in 4 parts, 23313 steps; rub: OK, 9 min in 2 parts, 13673 steps; shear: OK, 13 min in 4 parts, 13433 steps
+at the end of the loading (last frame) and of the hold
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load   22900   295.0    24.46   2.426  0.711  0.847    0.258      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     7
+uni    hold   23313   273.7    24.43   2.425  0.708  0.849    0.260      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan    13
+rub    load   13260   300.1    49.81   3.652  0.996  0.991    0.031    -13.4    17.8     14.1  -0.045  0.01  0.01   0.000  0.000    nan     0
+rub    hold   13673   296.1    49.81   3.651  0.996  0.993    0.032    -13.3    17.0     13.9  -0.045  0.01  0.01   0.000  0.000    nan     0
+shear  load   13020   298.9    49.31   3.615  0.997  0.992    0.030    -38.2    11.1     34.0  -0.128  0.03  0.02   0.946  0.262  0.161     0
+shear  hold   13433   297.4    49.30   3.615  0.994  0.993    0.031    -37.7    12.4     34.6  -0.127  0.03  0.02   0.946  0.262  0.160     0
+at the same lid pressure while loading (means of 5 frames)
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load    9060    50.8    54.68   4.044  0.997  0.981    0.000      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load    9260    51.1    54.32   4.012  0.971  0.914    0.002     -1.0     1.2     -0.0  -0.019  0.11  1.00   0.000  0.000    nan     0
+shear  load    9060    50.7    54.68   4.044  0.982  0.952    0.002     -4.9     4.7     -0.4  -0.096  0.09  1.00   0.732  0.181  0.127     0
+uni    load   10000   101.5    52.91   3.892  0.998  0.971    0.001      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load    9980   120.5    52.95   3.895  0.991  0.946    0.002     -7.8     9.9      1.6  -0.064  0.04  0.07   0.000  0.000    nan     0
+shear  load   10000   103.9    52.91   3.892  0.989  0.956    0.002     -8.9     4.6      3.5  -0.086  0.23  0.97   0.808  0.208  0.135     0
+uni    load   17440   200.9    31.87   2.690  0.748  0.810    0.133      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+rub    load   10880   208.2    51.13   3.750  0.994  0.984    0.008    -10.7    11.4     10.9  -0.051  0.03  0.05   0.000  0.000    nan     0
+shear  load   10960   201.7    50.96   3.737  0.998  0.992    0.007    -19.5     5.2     16.7  -0.097  0.00  0.07   0.885  0.237  0.147     0
+uni    load   22280   290.2    25.22   2.451  0.710  0.846    0.243      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan    20
+rub    load   12980   290.3    49.96   3.663  0.997  0.992    0.028    -12.5    17.4     13.3  -0.043  0.01  0.02   0.000  0.000    nan     0
+shear  load   12640   290.4    49.52   3.630  0.998  0.992    0.025    -36.4    14.2     32.2  -0.126  0.05  0.02   0.939  0.259  0.159     0
+at the same porosity while loading (means of 5 frames)
+run    phase  steps lid MPa porosity  height AM lid AM ins plastic  lid x   lid y  floor x  / load  slips lid / floor  way um  /height bed_sh unsolved
+uni    load   16640   161.8    34.99   2.819  0.799  0.794    0.093      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+uni    load   18160   224.6    29.98   2.617  0.744  0.824    0.163      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan     0
+uni    load   20820   257.9    26.98   2.510  0.730  0.840    0.211      0.0     0.0      0.0   0.000  0.00  0.00   0.000  0.000    nan    20
+energy: lid down, lid sideways, plastic, friction of the grains, rubbing at the walls, left over (GPa um)
+uni       0.1680    0.0000    0.0869    0.0291    0.0000    0.0349   left over / work +0.208
+rub       0.0526    0.0000    0.0108    0.0011    0.0008    0.0065   left over / work +0.123
+shear     0.0549   -0.0023    0.0105    0.0009    0.0010    0.0071   left over / work +0.135
