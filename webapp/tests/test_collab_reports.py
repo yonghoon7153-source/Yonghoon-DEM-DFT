@@ -8,11 +8,14 @@
   /reports/<slug>/raw 를 그대로 훑는다 — 아래 test_routes_are_in_the_surface_scan 이 그 열거에 실제로 드는지 본다).
   iframe 높이 · 칠하기 (JS) 는 브라우저 없이는 못 본다 (같은 장치를 interface_thermo 쪽 docnote_paint.test.mjs 가 본다).
 """
+import base64
 import hashlib
 import importlib.util
+import io
 import json
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -30,7 +33,13 @@ def _client():
 
 
 def _text(html):
-    return re.sub(r"data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+", "", html)
+    """그림 데이터를 뺀 글. 내려받기 묶음 (ZIP) 은 풀어서 안의 글을 붙인다 — 압축한 글자에는 'SDI' 같은 세 글자가 우연히 나오고
+    (12-29 zn-day03), 그냥 빼면 묶음 안의 이름을 못 본다."""
+    out = [re.sub(r"data:[a-z0-9.+/-]+;base64,[A-Za-z0-9+/=]+", "", html)]
+    for b in re.findall(r"data:application/zip;base64,([A-Za-z0-9+/=]+)", html):
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(b))) as z:
+            out += [n + "\n" + z.read(n).decode("utf-8") for n in z.namelist()]
+    return "\n".join(out)
 
 
 def _raw_url(r):
@@ -45,7 +54,7 @@ def _company_hits(t):
 def test_registry_titles_are_the_documents_own_h1():
     """양성+⛔음성: 표의 제목은 그 문서의 <h1> 그대로다 (화면이 제목을 지어내지 않는다) · 슬러그 유일 · docs/collab 의 있는 HTML."""
     slugs = [r["slug"] for r in D.COLLAB_REPORTS]
-    assert len(slugs) == len(set(slugs)) == 9, slugs
+    assert len(slugs) == len(set(slugs)) == 11, slugs
     for r in D.COLLAB_REPORTS:
         assert r["rel"].endswith(".html") and str(Path(r["rel"]).parent.as_posix()) in D.collab_dirs(), r["rel"]
         p = D.ROOT / r["rel"]
@@ -121,6 +130,20 @@ def test_company_check_is_not_blind(monkeypatch):
     monkeypatch.setitem(D.COLLAB_BY_SLUG, "agc-crack", {**r, "title": r["title"] + " (SDI)"})
     h = _client().get("/reports").get_data(as_text=True)
     assert _company_hits(h) == ["SDI"]
+
+
+def test_company_check_reads_inside_the_download_bundle():
+    """⛔음성: 내려받기 묶음 안에 이름이 있으면 잡고, 압축한 글자에 우연히 나온 것은 안 잡는다."""
+    def page(text):
+        f = io.BytesIO()
+        with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("README.txt", text)
+        return f'<p>글</p><a href="data:application/zip;base64,{base64.b64encode(f.getvalue()).decode()}">받기</a>'
+    assert _company_hits(_text(page("SDI 에서 받은 시료"))) == ["SDI"]
+    assert not _company_hits(_text(page("물만 두른 Zn")))
+    assert not _company_hits(_text('<img src="data:image/png;base64,AASDIA==">'))
+    n = [r["slug"] for r in D.COLLAB_REPORTS if "README.txt" in _text((D.ROOT / r["rel"]).read_text(encoding="utf-8"))]
+    assert {"zn-day03", "zn-day01-03"} <= set(n), n                                            # 진짜 묶음을 실제로 풀어 본다
 
 
 def test_missing_report_says_so_not_blank(monkeypatch):

@@ -7969,13 +7969,22 @@ COLLAB_REPORTS = (
      "title": "Zn–I₂ 전지 분리막 바인더 (PVDF · PAA) — 계산 설계 안내", "date": "2026-12-21",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "처음 보는 사람용 계산 설계 안내 — 계산 전 · 숫자는 문헌 값만 · 12-22 고침 (논문 37 편 반영) · 12-23 고침 (먼저 구할 넷 · 전해질 · 셀룰로스 확정)", "earlier": ()},
     # 2026-12-23 (사용자 '매일 진행한 부분 관련해서 html로 1일차, 2일차 이렇게 저장해보자') — Zn 배터리 날짜별 진행 페이지.
-    #   ⚠ 새 날의 페이지는 slug 를 `zn-day<NN>` 으로 넣는다 (/zn 화면이 이 앞머리로 모은다 · nav.py 의 also 에도 같이).
+    #   ⚠ 새 날의 페이지는 slug 를 `zn-day<NN>` 으로 넣는다 (nav.py 의 also 에도 같이 · /zn 화면은 nav_parent 로 모아 날짜와 slug 의 거꾸로 순서로 싣는다).
     {"slug": "zn-day01", "nav_parent": "/zn", "rel": "docs/collab/zn_day01_2026_12_23.html",
      "title": "Zn 분리막 바인더 계산 1일차 — 무엇을 어떤 순서로 계산하나", "date": "2026-12-23",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "날마다 한 장 — 1일차: 계산할 분자 · 순서 · 결과 전에 정한 확인 기준 (계산 전 · 숫자는 문헌 값과 기준만)", "earlier": ()},
     {"slug": "zn-day02", "nav_parent": "/zn", "rel": "docs/collab/zn_day02_2026_12_24.html",
      "title": "Zn 분리막 바인더 계산 2일차 — 계산 방법이 맞는지 확인한 결과", "date": "2026-12-24",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "2일차: 물만 두른 Zn²⁺ 는 기준 넷을 넘음 · 프로판산 이온의 교환 에너지는 정해 둔 범위 밖 (까닭 = 프로그램마다 다른 연속 용매 셈법) · 바인더 값은 아직 없음", "earlier": ()},
+    # 3일차 (사용자 12-29 '오늘자까지의 계산을 html 급으로' · '처음보는 사람도 이해되게 · csv나 cif 같은거 있음 같이'): 그림과 자료 묶음 (CSV · CIF · XYZ) 은 중간 기록
+    #   db/properties/zn_step2_interim_2026_12_29.json 에서 나온다 — tools/zn/zn_draw.py check · tools/zn/zn_pack.py check 가 페이지와 견준다.
+    {"slug": "zn-day03", "nav_parent": "/zn", "rel": "docs/collab/zn_day03_2026_12_29.html",
+     "title": "Zn 분리막 바인더 계산 3일차 — 오늘까지 나온 것과 남은 것", "date": "2026-12-29",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "3일차: 처음 보는 사람도 따라오게 배경부터 · PAA 토막이 Zn²⁺ 에 붙은 구조 · 첫 ESP 지도 · 표와 구조 파일 (CSV · CIF) 내려받기 · 바인더를 견준 에너지는 아직 없음", "earlier": ()},
+    # 1–3일차 종합 (사용자 12-29 '1~3일차 다 합쳐서 최종본을 줘봐용') — 날짜 페이지 셋은 그대로 두고, 겹치는 글을 하나로 모은 한 장이다. 그림과 자료 묶음은 3일차와 같은 도구가 견준다.
+    {"slug": "zn-day01-03", "nav_parent": "/zn", "rel": "docs/collab/zn_day01_03_2026_12_29.html",
+     "title": "Zn 분리막 바인더 계산 — 1–3일차 종합", "date": "2026-12-29",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "1 – 3일차를 한 장으로 합친 종합본 — 처음 보는 사람은 이것부터 · 방법을 시험한 결과 · PAA 토막이 Zn²⁺ 에 붙은 구조 · 첫 ESP 지도 · 값을 읽는 규칙 · 표와 구조 파일 내려받기", "earlier": ()},
     # 2026-12-28 (사용자 '이거 관련해서 Zn 처럼 보고할 수 있게 html로 만들어줘') — B 자리 비교를 닫는 까닭.
     #   그림 셋은 tools/doping/b2o3_site_figs.py 가 원자료에서 그린다 (손으로 고치지 않는다 · check 로 견준다).
     {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html",

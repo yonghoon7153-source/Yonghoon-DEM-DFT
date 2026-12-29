@@ -323,7 +323,16 @@ print("이완 판독 안에서", g.read_relax(os.path.join(v, q, "gbrlx111_41218
 PY
   chk "c21 올라간 폴더 셋을 판독 도구의 R4 관문이 받는다 (영수증 = 가림 증명)" bash -c '[ "$(grep -c "^gbstr[01]*_[0-9]* True 통과 \[(.01_stress_scf.receipt., .가림 증명.)\]" "$1")" = 3 ] && grep -qx "이완 판독 안에서 True" "$1"' _ "$CUR/read.txt"; [ -z "${VERBOSE:-}" ] || cut -c1-300 "$CUR/read.txt" | tail -5
   N=$(git -C "$CUR/origin.git" rev-parse "$BR"); up "$L"; chk "c21 다시 붙이면 아무것도 안 한다" bash -c 'grep -qF "✅ 같은 내용이 이미 올라가 있다" "$1" && [ "$(git -C "$2" rev-parse "$3")" = "$4" ]' _ "$CUR/out.txt" "$CUR/origin.git" "$BR" "$N"; }
-ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21"
+c22() {  # 110 의 입계 이완을 사람이 세웠을 때 (12-29 의 실제 꼴): 110 몫은 입력 없이 멈춘 기록만 · 111 과 010 은 끝 → 올리는 줄이 그 기록까지 셋을 커밋 하나로 올린다
+  local L N j d; L=$(awk '/^```bash$/ { f = 1; next } /^```$/ { f = 0 } f' "$DOC" | grep job_collect.py); mk_case c22; paste; [ "$RC" = 0 ] || { chk "c22 제출" false; return; }
+  relax110; d=$JB/gbrlx110_436457; rm -f "$d/03_gb_relax.receipt" "$d"/04_*; echo "STOP 03_gb_relax rc=4 (미수렴 — 카드 R1 · 뒤 단계는 안 돌린다)" > "$d/STOPPED.txt"; echo "RC=4 WALL_S=360000" > "$d/done.txt"
+  jobrun 1 510001; chk "c22 110 몫은 계산 없이 까닭을 남기고 끝난다" bash -c '[ "$1" = 4 ] && [ "$(ls "$2" | tr "\n" " ")" = "STOPPED.txt done.txt " ]' _ "$RC" "$JB/gbstr110_510001"
+  jobrun 2 510002; jobrun 3 510003; for j in gbstr110_510001 gbstr111_510002 gbstr010_510003; do printf 'log\n' > "$JB/$j.log"; done
+  up() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LANG="${2:-C.UTF-8}" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; }
+  N=$(git -C "$CUR/origin.git" rev-parse "$BR"); up "$L" C; [ -z "${VERBOSE:-}" ] || sed 's/^/    │ /' "$CUR/out.txt"
+  chk "c22 셋을 커밋 하나로 올렸다 (110 = 멈춘 기록과 Slurm 기록)" bash -c 'grep -qF "✅ 올렸다" "$1" && ! grep -q "^⛔" "$1" && ! grep -qF "$2" "$1" && [ "$(git -C "$3" rev-list --count "$5..$4")" = 1 ] && [ "$(git -C "$3" ls-tree --name-only "$4" db/raw/dem_req03_gb_stress_2026_12_23/gbstr110_510001/ | sed "s#.*/##" | tr "\n" " ")" = "COLLECT.json RAW_SHA256SUMS STOPPED.txt done.txt slurm.log " ] && [ "$(git -C "$3" ls-tree --name-only "$4" db/raw/dem_req03_gb_stress_2026_12_23/ | wc -l)" = 3 ]' _ "$CUR/out.txt" "$H" "$CUR/origin.git" "$BR" "$N"
+  N=$(git -C "$CUR/origin.git" rev-parse "$BR"); up "$L"; chk "c22 다시 붙이면 아무것도 안 한다" bash -c 'grep -qF "✅ 같은 내용이 이미 올라가 있다" "$1" && [ "$(git -C "$2" rev-parse "$3")" = "$4" ]' _ "$CUR/out.txt" "$CUR/origin.git" "$BR" "$N"; }
+ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22"
 
 if [ "${1:-}" = --mutate ]; then
   MT=(); MO=(); MN=(); MW=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(0); }; mutw() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(1); }; mutc() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(2); }

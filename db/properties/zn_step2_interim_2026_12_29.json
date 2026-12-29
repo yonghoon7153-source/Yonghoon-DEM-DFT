@@ -1,0 +1,396 @@
+{
+ "schema": "zn_step2_interim/v1",
+ "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 12-29 까지 끝난 것의 중간 기록 (2 단계의 에너지는 없다)",
+ "date": "2026-12-29",
+ "status": "중간 — 2 단계의 열여덟 종 가운데 열두 종이 끝났다. 나머지 여섯 종과 두 배 세트가 올라오면 zn_chain.py keep 이 고른 구조로 바꾼다",
+ "citable": false,
+ "왜": "3일차 페이지 (docs/collab/zn_day03_2026_12_29.html) 의 그림 · 숫자와 함께 보내는 자료 묶음 (tools/zn/zn_pack.py) 이 여기서 나온다 (사용자 12-29 'Zn 배터리도 오늘자까지의 계산을 html 급으로 정리해서 줘야돼' · '처음보는 사람도 이해되게 해주고 csv나 cif 같은거 있음 같이 추출해서 보내자')",
+ "끝난_종": [
+  "i3_paa1_h",
+  "i3_paa1_m",
+  "paa1_h",
+  "paa1_m",
+  "paa2r_h",
+  "paa2r_m",
+  "paa3rr_h",
+  "paa3rr_m",
+  "zn_paa1_h",
+  "zn_paa1_m",
+  "zn_paa2r_m",
+  "zn_paa3rr_m"
+ ],
+ "끝난_계산": {
+  "이완": 124,
+  "단일점": 458,
+  "진동": 83
+ },
+ "훑은_시작_모양": {
+  "사슬만 · I₃⁻ 와 함께": 240,
+  "Zn²⁺ 에 붙은 것": 960,
+  "열두 종을 합치면": 5760
+ },
+ "두_묶음의_어긋남_eV": {
+  "뜻": "시작 모양을 둘로 나눠 따로 찾은 가장 낮은 자유 에너지의 차 (카드의 고르기) · 문턱 0.05 는 카드 3 절",
+  "PAA 만": {
+   "paa1_h": 0.0,
+   "paa1_m": 0.0,
+   "paa2r_h": 0.0,
+   "paa2r_m": 0.0,
+   "paa3rr_h": 0.0167,
+   "paa3rr_m": 0.0225
+  },
+  "I₃⁻ 와 함께": {
+   "i3_paa1_h": 0.0133,
+   "i3_paa1_m": 0.0106
+  },
+  "Zn²⁺ 에 붙은 것": {
+   "zn_paa1_h": 0.0208,
+   "zn_paa1_m": 0.013,
+   "zn_paa2r_m": 0.0353,
+   "zn_paa3rr_m": 0.0684
+  },
+  "문턱을_넘은_것": [
+   "zn_paa3rr_m"
+  ]
+ },
+ "구조": {
+  "i3_paa1_h": {
+   "고른_구조": "B1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/gabia_1228_015150/i3_paa1_h__B1_opt",
+   "sha256": "f9f8cdc3e2c32da4b5ca2901b1e66b89baa5f854789bf7bc5b5bed8507992bc4"
+  },
+  "i3_paa1_m": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/kgy_1228_015859/i3_paa1_m__A1_opt",
+   "sha256": "f46836bacb64fd0e110ebf529c1dad2e83083f5b6ea271c652c54c16eee4d167"
+  },
+  "paa1_h": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/gabia_1228_015150/paa1_h__A1_opt",
+   "sha256": "4e477cff36ee6bcb0d5fa755c1b82a0735357f5a6f6304c6d6e384f6dd663e31"
+  },
+  "paa1_m": {
+   "고른_구조": "A7",
+   "원자료": "db/raw/zn_step2a_2026_12_24/kgy_1228_015859/paa1_m__A7_opt",
+   "sha256": "238b8e02931ec973fbe90cb1eed58016932509bbf3f4a1992f1507b749cdd46e"
+  },
+  "paa2r_h": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2d_2026_12_28/gabia_1228_163729/paa2r_h__A1_opt",
+   "sha256": "02eaecb3f4f15a8822c60f2068b111921b68e0f6f310c3466d50071147043c1b"
+  },
+  "paa2r_m": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2d_2026_12_28/gabia_1228_163729/paa2r_m__A1_opt",
+   "sha256": "107f12d825f39e7daee78a10c419f788e718753522660cfbe4040b5e5107b44d"
+  },
+  "paa3rr_h": {
+   "고른_구조": "B2",
+   "원자료": "db/raw/zn_step2d_2026_12_28/gabia_1228_163729/paa3rr_h__B2_opt",
+   "sha256": "b6bb21cb485f90b080ba6720611d309edc77ec890f3c3d1b03f8750fee65853e"
+  },
+  "paa3rr_m": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/kgy_1228_015859/paa3rr_m__A1_opt",
+   "sha256": "5c6bc0d3d51ac760bc288c7bc510a331d4a0864c95699238f79e88bbe5c82c9d"
+  },
+  "zn_paa1_h": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/gabia_1228_015150/zn_paa1_h__A1_opt",
+   "sha256": "d8d6a77584a625e052e6e919c333fcd5e4fbe59f874339ae203bc36d56499c24",
+   "Zn–O(PAA)_Å": 2.104,
+   "Zn–O(물)_Å": [
+    2.096,
+    2.154
+   ]
+  },
+  "zn_paa1_m": {
+   "고른_구조": "A6",
+   "원자료": "db/raw/zn_step2a_2026_12_24/gabia_1228_015150/zn_paa1_m__A6_opt",
+   "sha256": "c21910dd99ed7ac26b4bede64ce826ab6069dd613a4e7826914597d277b4d4bd",
+   "Zn–O(PAA)_Å": 2.031,
+   "Zn–O(물)_Å": [
+    2.121,
+    2.159
+   ]
+  },
+  "zn_paa2r_m": {
+   "고른_구조": "A3",
+   "원자료": "db/raw/zn_step2d_2026_12_28/gabia_1228_163729/zn_paa2r_m__A3_opt",
+   "sha256": "80f4a98575b8b4d1cbfac1d41564ad0342b5c6b1e140721c5e652c0a261017c9",
+   "Zn–O(PAA)_Å": 2.058,
+   "Zn–O(물)_Å": [
+    2.117,
+    2.147
+   ]
+  },
+  "zn_paa3rr_m": {
+   "고른_구조": "A1",
+   "원자료": "db/raw/zn_step2a_2026_12_24/hit2_1228_011648/zn_paa3rr_m__A1_opt",
+   "sha256": "a5a6cde83522f6942a3b3dd3980e257ab9fabb007c965778ca1a7c6c440857cd",
+   "Zn–O(PAA)_Å": 2.05,
+   "Zn–O(물)_Å": [
+    2.115,
+    2.154
+   ]
+  }
+ },
+ "구조_폴더": "db/structures/zn_step2_interim_2026_12_29",
+ "방법_확인": [
+  {
+   "check": "Water molecules around Zn2+",
+   "our": 6,
+   "unit": "",
+   "low": 6,
+   "high": 6,
+   "ref": 6,
+   "result": "within range",
+   "source": "J. Chem. Theory Comput. 6, 2059 (2010)"
+  },
+  {
+   "check": "Zn-O distance, gas phase (mean of six)",
+   "our": 2.106,
+   "unit": "Angstrom",
+   "low": 2.06,
+   "high": 2.16,
+   "ref": 2.11,
+   "result": "within range",
+   "source": "J. Chem. Theory Comput. 9, 555 (2013)"
+  },
+  {
+   "check": "Zn-O distance, in water (mean of six)",
+   "our": 2.116,
+   "unit": "Angstrom",
+   "low": 2.05,
+   "high": 2.15,
+   "ref": 2.07,
+   "result": "within range",
+   "source": "J. Chem. Theory Comput. 6, 2059 (2010)"
+  },
+  {
+   "check": "Energy to remove the first water, gas phase",
+   "our": 1.256,
+   "unit": "eV",
+   "low": 0.99,
+   "high": 1.29,
+   "ref": 1.14,
+   "result": "within range",
+   "source": "J. Chem. Theory Comput. 9, 555 (2013)"
+  },
+  {
+   "check": "Energy to exchange one water for propionate, in water",
+   "our": -0.592,
+   "unit": "eV",
+   "low": -0.54,
+   "high": -0.34,
+   "ref": -0.44,
+   "result": "outside range",
+   "source": "Adv. Energy Mater. 16, e70929 (2026)"
+  },
+  {
+   "check": "Free energy to exchange one water for acetate, in water, 298 K",
+   "our": -0.437,
+   "unit": "eV",
+   "low": null,
+   "high": null,
+   "ref": -0.055,
+   "result": "only the difference is recorded (-0.38 eV)",
+   "source": "Arch. Biochem. Biophys. 611, 3 (2016) (measured)"
+  }
+ ],
+ "물_모형": [
+  {
+   "quantity": "Remove the first water from Zn2+",
+   "environment": "gas phase",
+   "program": "ORCA",
+   "zn_radius_A": null,
+   "energy_eV": 1.256
+  },
+  {
+   "quantity": "Remove the first water from Zn2+",
+   "environment": "water",
+   "program": "ORCA",
+   "zn_radius_A": 2.1,
+   "energy_eV": 0.518
+  },
+  {
+   "quantity": "Remove the first water from Zn2+",
+   "environment": "water",
+   "program": "PySCF",
+   "zn_radius_A": 2.1,
+   "energy_eV": 0.512
+  },
+  {
+   "quantity": "Remove the first water from Zn2+",
+   "environment": "water",
+   "program": "PySCF",
+   "zn_radius_A": 1.39,
+   "energy_eV": 0.247
+  },
+  {
+   "quantity": "Exchange one water for propionate",
+   "environment": "water",
+   "program": "ORCA",
+   "zn_radius_A": 2.1,
+   "energy_eV": -0.592
+  },
+  {
+   "quantity": "Exchange one water for propionate",
+   "environment": "water",
+   "program": "NWChem",
+   "zn_radius_A": 2.1,
+   "energy_eV": -0.502
+  },
+  {
+   "quantity": "Exchange one water for propionate",
+   "environment": "water",
+   "program": "PySCF",
+   "zn_radius_A": 2.1,
+   "energy_eV": -0.588
+  },
+  {
+   "quantity": "Exchange one water for propionate",
+   "environment": "water",
+   "program": "PySCF",
+   "zn_radius_A": 1.39,
+   "energy_eV": -0.521
+  }
+ ],
+ "방법_확인의_출처": "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542 (ORCA 출력) · db/raw/zn_nwchem_check_2026_12_23/split.json · db/raw/zn_pyscf_check_2026_12_24/summary.json · 아세트산 이온의 −0.437 eV 와 맞댄 값은 허브 §2-5 의 표 (저장소 도구와 따로 짠 셈이 같은 값)",
+ "자료": [
+  {
+   "이름": "01_Zn_6H2O",
+   "구조": "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w6_r2_smd/zn_w6_r2_smd.xyz",
+   "전하": 2,
+   "설명": "Zn2+ with six water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "02_Zn_5H2O",
+   "구조": "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w5_r2_smd/zn_w5_r2_smd.xyz",
+   "전하": 2,
+   "설명": "Zn2+ after one water molecule is removed",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "03_Zn_5H2O_acetate",
+   "구조": "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w5_ac_mono_r2_smd/zn_w5_ac_mono_r2_smd.xyz",
+   "전하": 1,
+   "설명": "Acetate bound to Zn2+ with five water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "04_Zn_5H2O_propionate",
+   "구조": "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w5_pr_mono_b3g_smd/zn_w5_pr_mono_b3g_smd.xyz",
+   "전하": 1,
+   "설명": "Propionate bound to Zn2+ with five water molecules, method of the published study",
+   "방법": "B3LYP/def2-TZVPP, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "05_PAA1_COOH",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa1_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, one unit, -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "06_PAA1_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa1_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, one unit, -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "07_PAA2_COOH",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa2r_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, two units, both -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "08_PAA2_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa2r_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, two units, one -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "09_PAA3_COOH",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa3rr_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, three units, all -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "10_PAA3_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/paa3rr_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, three units, one -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "11_Zn_5H2O_PAA1_COOH",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/zn_paa1_h.xyz",
+   "전하": 2,
+   "설명": "One-unit PAA (-COOH) bound to Zn2+ with five water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "12_Zn_5H2O_PAA1_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/zn_paa1_m.xyz",
+   "전하": 1,
+   "설명": "One-unit PAA (-COO-) bound to Zn2+ with five water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "13_Zn_5H2O_PAA2_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/zn_paa2r_m.xyz",
+   "전하": 1,
+   "설명": "Two-unit PAA (one -COO-) bound to Zn2+ with five water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "14_Zn_5H2O_PAA3_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/zn_paa3rr_m.xyz",
+   "전하": 1,
+   "설명": "Three-unit PAA (one -COO-) bound to Zn2+ with five water molecules",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29; being searched again, may change"
+  },
+  {
+   "이름": "15_I3-_PAA1_COOH",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/i3_paa1_h.xyz",
+   "전하": -1,
+   "설명": "I3- next to one-unit PAA (-COOH)",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  },
+  {
+   "이름": "16_I3-_PAA1_COO-",
+   "구조": "db/structures/zn_step2_interim_2026_12_29/i3_paa1_m.xyz",
+   "전하": -2,
+   "설명": "I3- next to one-unit PAA (-COO-)",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "lowest free energy found by 2026-12-29"
+  }
+ ],
+ "낸_법": "네 폴더의 지문을 zn_collect.py --unpack 으로 확인하고, 첫 묶음의 판독 (zn_step2_first_set_reading_2026_12_28.json) 과 zn_funnel.py read 의 답이 가리키는 이완 구조를 옮겼다",
+ "못_말하는_것": [
+  "zn_paa3rr_m 은 두 묶음이 0.068 eV 어긋나 시작 모양을 두 배로 늘려 다시 찾는 중이다. 더 낮은 모양이 나오면 구조와 거리가 바뀐다",
+  "거리가 짧다는 것은 결합이 세다는 뜻이 아니다",
+  "교환 · 결합 에너지는 열 종이 다 모인 뒤에 낸다"
+ ]
+}

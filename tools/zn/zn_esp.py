@@ -3,7 +3,7 @@
 
   <pyscf 가 있는 파이썬> tools/zn/zn_esp.py calc  <구조.xyz …> --q 0 --out <새 폴더>      # 구조마다 밀도 → 등치면 → 자리마다의 극값
   python3 tools/zn/zn_esp.py table <결과 폴더 …> [--json F]                               # 종마다의 표 (배좌가 여럿이면 가장 낮은 것과 폭)
-  python3 tools/zn/zn_esp.py draw  <결과 폴더> --names a b c --out F.png [--lim 50]         # 한 눈금의 지도
+  python3 tools/zn/zn_esp.py draw  <결과 폴더> --names a b c --out F.png [--lim 50]         # 한 눈금의 지도 (--no-values = 극값을 안 적는다 · --mark 이름 원자 글 x y = 원자에 이름표)
   python3 tools/zn/zn_esp.py --selftest
 
 정의: 물속 (SMD) 에서 이완이 끝난 구조를 그대로 두고, 용매를 뺀 r2SCAN/def2-mTZVPP 밀도를 구한다 (r2SCAN-3c 의 밀도 — 분산 · 기저 보정은 밀도를 안 바꾼다).
@@ -22,6 +22,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -336,8 +337,14 @@ def under(rec):
     return f"{rec['V_s,min']:+.0f} to {rec['V_s,max']:+.0f} kcal/mol".replace("-", "−")
 
 
-def draw(folder, names, titles, f, lim=50.0, dpi=300):
-    """한 눈금의 지도 — 토막마다 칸 하나 · 색 막대 하나. 글자는 영어만."""
+def side(V):
+    """겉면이 다 음이면 −1 · 다 양이면 1 · 섞였으면 0 — 색 막대를 그쪽 절반만 그릴지 정한다."""
+    return -1 if all(v.max() < 0 for v in V) else 1 if all(v.min() > 0 for v in V) else 0
+
+
+def draw(folder, names, titles, f, lim=50.0, dpi=300, values=True, marks=()):
+    """한 눈금의 지도 — 토막마다 칸 하나 · 색 막대 하나. 글자는 영어만. values=False 면 극값을 적지 않는다 (표를 내기 전의 미리 보기). 겉면이 온통 음 (양) 이면 색 막대도 그쪽 절반만 그린다.
+    marks = [(이름, 원자 번호, 글, x, y)] — 그 원자에서 (x, y) 의 글까지 가는 줄을 긋는다 (화면 좌표 Å)."""
     S_ = {n: dict(np.load(os.path.join(folder, n + ".npz"))) for n in names}
     J = {n: json.load(open(os.path.join(folder, n + ".json"), encoding="utf-8")) for n in names}
     q, iso = {n: j["전하"] for n, j in J.items()}, {j.get("등치면", ISO) for j in J.values()}
@@ -345,6 +352,8 @@ def draw(folder, names, titles, f, lim=50.0, dpi=300):
         raise Refuse(f"전하가 다른 토막을 한 눈금에 놓지 않는다: {q}")
     if len(iso) != 1:
         raise Refuse(f"등치면이 다른 토막을 한 그림에 놓지 않는다: {sorted(iso)}")
+    if {m[0] for m in marks} - set(names):
+        raise Refuse(f"줄을 그을 토막이 그림에 없다: {sorted({m[0] for m in marks} - set(names))}")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -365,14 +374,23 @@ def draw(folder, names, titles, f, lim=50.0, dpi=300):
         half = max(half, np.abs(turned[n](S_[n]["P"])[:, :2]).max())
     for ax, n, t in zip(axs[0], names, titles):
         picture(ax, S_[n], turned[n], lim, cm)
+        for m, i, word, x, y in marks:
+            if m == n:
+                p = turned[n](S_[n]["X"][int(i)][None])[0]
+                ax.annotate(word, p[:2], (x, y), fontsize=9, color="#1f2937", ha="center", va="center", zorder=5, arrowprops=dict(arrowstyle="-", color="#1f2937", lw=0.9, shrinkA=1, shrinkB=2.5))
         ax.set_xlim(-half * 1.03, half * 1.03)
         ax.set_ylim(-half * 1.03, half * 1.03)
         ax.set_aspect("equal")
         ax.axis("off")
         ax.set_title(t, fontsize=10, color="#1f2937", fontweight="bold", pad=2)
-        ax.text(0.5, -0.02, under(J[n]), transform=ax.transAxes, ha="center", va="top", fontsize=8.5, color="#4b5563")
+        if values:
+            ax.text(0.5, -0.02, under(J[n]), transform=ax.transAxes, ha="center", va="top", fontsize=8.5, color="#4b5563")
     sm = plt.cm.ScalarMappable(cmap=cm, norm=plt.Normalize(-lim, lim))
-    cb = fig.colorbar(sm, ax=axs[0].tolist(), orientation="horizontal", fraction=0.05, pad=0.10, aspect=38, extend="both" if max(big.values()) > lim else "neither")
+    one = side([S_[n]["V"] for n in names])
+    cb = fig.colorbar(sm, ax=axs[0].tolist(), orientation="horizontal", fraction=0.05, pad=0.10 if values else 0.04, aspect=38 if len(names) > 1 else 24,
+                      extend="neither" if max(big.values()) <= lim else "both" if not one else "min" if one < 0 else "max")
+    if one:
+        cb.ax.set_xlim(*((-lim, 0) if one < 0 else (0, lim)))
     cb.set_label(f"Electrostatic potential on the {iso.pop():g} e/bohr³ surface (kcal/mol)", fontsize=9, color="#1f2937")
     cb.ax.tick_params(labelsize=8, color="#6b7280", labelcolor="#4b5563")
     cb.outline.set_visible(False)
@@ -493,6 +511,25 @@ def selftest():
         chk(refuses(lambda: draw(tmp, ["a", "c"], ["A", "C"], os.path.join(tmp, "x.png")), "등치면이 다른"), "⛔음성: 등치면이 다른 토막을 한 그림에 놓지 않는다")
         chk(under({"V_s,min": -21.44, "V_s,max": 18.35}) == "−21 to +18 kcal/mol" and under({"V_s,min": -160.2, "V_s,max": -71.0}) == "−160 to −71 kcal/mol", "그림 밑의 글: 표와 같은 값 · 부호를 늘 적는다")
         chk(refuses(lambda: draw(tmp, ["a", "b"], ["A", "B"], os.path.join(tmp, "x.png")), "전하가 다른"), "⛔음성: 전하가 다른 토막을 한 눈금에 놓지 않는다")
+        chk(refuses(lambda: draw(tmp, ["a"], ["A"], os.path.join(tmp, "x.png"), marks=[("b", 0, "here", 0.0, 1.0)]), "그림에 없다"), "⛔음성: 그림에 없는 토막에 이름표를 달지 않는다")
+        U = lambda *a_: [np.array(v, float) for v in a_]      # noqa: E731
+        chk((side(U([-9, -1], [-5, -2])), side(U([1, 9])), side(U([-9, 1])), side(U([-9, -1], [-5, 2])), side(U([-9, 0]))) == (-1, 1, 0, 0, 0), "색 막대: 토막이 다 음이면 음의 절반만 · 하나라도 섞이면 둘 다")
+        try:
+            import matplotlib
+        except ImportError:
+            print("  — 그림: 이 파이썬에 matplotlib 이 없어 건너뛰었다")
+        else:
+            matplotlib.use("Agg")
+            with matplotlib.rc_context({"svg.fonttype": "none"}):                      # 글자를 글자로 남겨 읽어 본다
+                json.dump({"전하": -1, "등치면": 0.001, "V_s,min": -160.2, "V_s,max": -71.0}, open(os.path.join(tmp, "b.json"), "w"))
+                np.savez(os.path.join(tmp, "b.npz"), P=P * 0.5, T=T, V=z * 40 - 90, own=np.zeros(len(P), int), E=np.array(["C", "O"]), X=np.array([[-0.6, 0.0, 0.0], [0.6, 0.0, 0.0]]))
+                said = {}
+                for v_ in (True, False):
+                    f_ = os.path.join(tmp, f"{v_}.svg")
+                    draw(tmp, ["b"], ["B"], f_, 150, dpi=60, values=v_, marks=[("b", 0, "here", 0.0, 1.0)])
+                    said[v_] = re.findall(r"<text[^>]*>([^<]*)</text>", open(f_, encoding="utf-8").read())
+            chk("−160 to −71 kcal/mol" in said[True] and not any("to −71" in w or "160" in w for w in said[False]) and all("here" in w for w in said.values()), "그림: --no-values 면 극값을 적지 않는다 · 이름표는 적는다")
+            chk("0" in said[False] and any(w.startswith("−") for w in said[False]) and not any(w in said[False] for w in ("50", "100", "150")), "그림: 온통 음인 토막의 색 막대에는 음의 눈금만 있다")
     # 밀도 — pyscf 가 있을 때만
     try:
         import pyscf  # noqa: F401
@@ -540,6 +577,8 @@ def main():
     d.add_argument("--titles", nargs="+")
     d.add_argument("--out", required=True)
     d.add_argument("--lim", type=float, default=50.0)
+    d.add_argument("--mark", nargs=5, action="append", default=[], metavar=("이름", "원자", "글", "x", "y"))
+    d.add_argument("--no-values", action="store_true", help="극값을 적지 않는다 (표를 내기 전의 미리 보기)")
     a = ap.parse_args()
     try:
         if a.cmd == "calc":
@@ -571,7 +610,7 @@ def main():
             if a.json:
                 open(a.json, "w", encoding="utf-8").write(json.dumps({"schema": "zn_esp_table/v1", "표 (kcal/mol)": T}, ensure_ascii=False, indent=1) + "\n")
         else:
-            draw(a.dir, a.names, a.titles or a.names, a.out, a.lim)
+            draw(a.dir, a.names, a.titles or a.names, a.out, a.lim, values=not a.no_values, marks=[(m, int(i), w, float(x), float(y)) for m, i, w, x, y in a.mark])
             print(f"그렸다: {a.out}")
     except Refuse as x:
         print(f"⛔ {x}")

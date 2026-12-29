@@ -20964,8 +20964,8 @@
       "title": "Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) — 카드 개정 6: 3 단계 앞부분 가운데 셀룰로스 두 종을 kgy 대신 ibb 의 CPU 에서 돌린다 (도는 곳만 바꾼다)",
       "statement": "바꾸는 것은 도는 곳뿐이다. 개정 5 의 아홉 종 가운데 셀룰로스 두 종 (cell_w5 · cell) 을 ibb 의 CPU 에서 돌린다 (칸 40 까지 · DEM 몫 20 을 남긴다). 나머지 일곱 종 (so4_w5 · so4 · so4_w6x · so4_w5_out1 · coo_aq2 · coo_w6x · coo_w5_out1) 은 kgy 그대로다. 종 하나는 한 기계에서 끝까지 돈다. kgy 에 걸린 줄은 아홉 종을 차례로 돌고 셀룰로스가 맨 뒤라서, 일곱이 끝나면 세운다. 그 전에 kgy 가 셀룰로스를 시작했더라도 판독에는 ibb 것만 쓴다 (값을 보기 전에 정했다). 세트 · 방법 · 시작 수 · 고르기 · 문턱 · 읽는 규칙 · 상한 2 주는 그대로다.",
       "rationale": "ibb 에 다시 들어갈 수 있게 됐고 (12-29) CPU 가 비어 있다. 셀룰로스 두 종은 원자가 가장 많아 아홉 종 시간의 3 분의 2 를 넘고, kgy (네 랭크) 에서는 01-01 을 넘길 수 있다. ibb 의 ORCA 는 12-24 에 hit2 와 1.3 × 10⁻⁷ Eh 안에서 같다고 확인했다 (잡 437342).",
-      "decision_state": "proposed",
-      "status": "proposed",
+      "decision_state": "active",
+      "status": "active",
       "record_kind": "estimand_amendment",
       "results_seen": false,
       "results_seen_note": "3 단계의 DFT 값 0 건.",
@@ -21036,9 +21036,25 @@
           "state": "proposed",
           "by": "claude",
           "note": "사용자 2026-12-29 14:2x KST 'ibb cpu도 사용가능한거니까 Zn 시뮬 관련해서 참고해용' 뒤에 만들었다. 사용자가 이 옮김을 확인하면 active 로 적는다"
+        },
+        {
+          "at": "2026-12-29",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 채정)",
+          "note": "사용자 2026-12-29 14:52 KST — 본 세션의 물음 'Zn 셀룰로스 두 종을 kgy 대신 ibb CPU에서 돌릴까요? 위 첫 줄을 붙이시면 승인으로 적을게요.' (12-29 14:48 KST) 에 그 줄을 붙여 넣고 화면을 보냈다 (잡 445343 = cell_w5 · 445344 = cell · 둘 다 14:51:59 시작 · 칸 20 씩 · 한도 7 일). 물음과 함께 보인 것: 옮기는 것은 이 두 종뿐 · 나머지 일곱 종은 kgy 그대로 · 두 곳에서 다 나오면 ibb 것만 쓴다"
         }
       ],
-      "_note": "proposed — 사용자 12-29 의 말은 ibb CPU 를 쓰라는 것이고, 어느 종을 옮길지는 아직 묻는 중이다."
+      "_note": "active — 사용자 2026-12-29 14:52 KST 에 시작 줄을 붙여 승인했다 (잡 445343 · 445344). 바꾸는 것은 도는 곳뿐이다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-29T05:52:05Z",
+        "commit": "e02f324d37e0dcfbef5ab34bdc731ec328a9dc7e",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-29 14:52 KST — 본 세션의 물음 'Zn 셀룰로스 두 종을 kgy 대신 ibb CPU에서 돌릴까요? 위 첫 줄을 붙이시면 승인으로 적을게요.' (12-29 14:48 KST) 에 그 줄을 붙여 넣은 화면",
+        "decision_digest": "sha256:b7d5a21c3697930acff2d5c58d8b69c240017f611c84840708615fc894f97940"
+      }
     }
   ]
 }

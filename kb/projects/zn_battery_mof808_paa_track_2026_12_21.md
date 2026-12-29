@@ -156,6 +156,8 @@ evidenceScope: single-source
 | 붙이는 한 줄 · 감시 | `kb/projects/zn_step0_hit2_block_2026_12_23.md` · `tools/zn/start_zn_hit2.sh` · `tools/zn/watch_zn_gabia.sh` | **hit2** 에서 돌린다 (사용자 12-23 *'cpu 관련해서는 hit2가 비니까'*) — 붙이면 된다 · 앞의 gabia 블록 (`kb/projects/zn_step0_gabia_block_2026_12_23.md`) 은 돌리지 않는다 (hit2 가 안 될 때의 예비) |
 | 1일차 페이지 | `docs/collab/zn_day01_2026_12_23.html` (웹앱 `/reports/zn-day01`) · 분자 그림은 시작 구조에서 그린다 (`tools/zn/zn_draw.py`) | 냄 |
 | 2일차 페이지 | `docs/collab/zn_day02_2026_12_24.html` (웹앱 `/reports/zn-day02`) · 0 · 1 단계의 결과와 어긋난 까닭 · 그림의 우리 값은 올라온 출력에서 바로 읽어 그린다 | 냄 (12-24) |
+| 3일차 페이지 | `docs/collab/zn_day03_2026_12_29.html` (웹앱 `/reports/zn-day03`) · 처음 보는 사람이 따라오게 배경부터 · 2 단계에서 끝난 열두 종의 구조와 두 번 찾은 답의 어긋남 (기록 `db/properties/zn_step2_interim_2026_12_29.json` · 구조 `db/structures/zn_step2_interim_2026_12_29/`) · PAA 의 첫 ESP 지도 둘 (값 없이 · 5 단계 등록의 12-29 덧) · 표와 구조를 CSV · CIF · XYZ 로 내려받기 (`tools/zn/zn_pack.py`) | 냄 (12-29) |
+| 1 – 3일차 종합본 | `docs/collab/zn_day01_03_2026_12_29.html` (웹앱 `/reports/zn-day01-03`) · 날짜 페이지 셋의 겹치는 글을 한 장으로 모은 것 (사용자 12-29 *'1~3일차 다 합쳐서 최종본을 줘봐용'*) · 그림 열 · 방법을 시험한 결과는 맞은 것과 어긋난 것을 같이 적었다 · 자료 묶음은 3일차와 같다 · 새 결과가 나오면 날짜 페이지를 새로 내고 이 장은 고치지 않는다 | 냄 (12-29) |
 
 카드에서 굳은 것 — 계획 글 (§2 · §2-3) 과 다른 곳만:
 

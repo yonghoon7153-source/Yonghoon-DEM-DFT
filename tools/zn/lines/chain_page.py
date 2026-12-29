@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""day3_page.py <사슬 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> [--state3 글] … — 3일차 페이지를 판독에서 짓는다 (그림 표식만 두고, 그림은 zn_draw.py fill 이 채운다).
+"""chain_page.py <사슬 판독 JSON> <나갈 html> <날짜 YYYY-MM-DD> --day N --kept <폴더> … — 사슬 길이의 판독을 N 일차 페이지로 짓는다 (그림 표식만 두고, 그림은 zn_draw.py fill 이 채운다).
 판정이 '사슬 3 으로 굳힌다' 와 '사슬 4 를 더한다' 두 갈래의 글을 다 갖고 있다. '아직' 이면 짓지 않는다. 숫자는 전부 판독 JSON 에서 온다."""
 import argparse, html, json, os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../docs/collab/zn_day02_2026_12_24.html")
 
-ap = argparse.ArgumentParser(); ap.add_argument("reading"); ap.add_argument("out"); ap.add_argument("date"); ap.add_argument("--where", default=""); ap.add_argument("--kept", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("reading"); ap.add_argument("out"); ap.add_argument("date"); ap.add_argument("--where", default=""); ap.add_argument("--kept", required=True); ap.add_argument("--day", type=int, required=True)
 a = ap.parse_args()
 d = json.load(open(a.reading, encoding="utf-8")); T, D, say = d["표_eV"], d["변화_2→3_eV"], d["말"]
 if say.startswith("아직"):
@@ -38,8 +38,8 @@ wide = d.get("두_배로_늘린_종") or {}
 widths = [y for r in T.values() for y in r["폭"].values() if y is not None]
 top = max(widths)
 
-css = open(R, encoding="utf-8").read(); css = css[:css.index("<body")].replace("<title>Zn 분리막 바인더 계산 2일차</title>", "<title>Zn 분리막 바인더 계산 3일차</title>")
-assert "3일차" in css
+css = open(R, encoding="utf-8").read(); css = css[:css.index("<body")].replace("<title>Zn 분리막 바인더 계산 2일차</title>", f"<title>Zn 분리막 바인더 계산 {a.day}일차</title>")
+assert f"{a.day}일차" in css
 css = css.replace("table.checks th:first-child { width: 42%; }\ntable.checks th:nth-child(2), table.checks th:nth-child(3) { width: 21%; }",
                   "table.values td { width: 20%; }\ntable.values thead th[colspan] { border-bottom: none; padding-bottom: .1rem; }")
 css = css.replace("table.steps th, table.steps td, table.checks th:first-child { width: 100%; }", "table.steps th, table.steps td, table.values td { width: 100%; }")
@@ -100,7 +100,7 @@ else:
 body = f"""<body>
 <main>
 
-<h1>Zn 분리막 바인더 계산 3일차 — PAA 를 얼마나 길게 잡아야 하나</h1>
+<h1>Zn 분리막 바인더 계산 {a.day}일차 — PAA 를 얼마나 길게 잡아야 하나</h1>
 <p class="byline"><time datetime="{a.date}">{a.date}</time> · Zn–I₂ 전지 · MOF-808 분리막의 바인더 PVDF 와 PAA 비교</p>
 
 <section class="summary" aria-label="요약">
@@ -108,7 +108,7 @@ body = f"""<body>
 <p><strong>나온 것.</strong> {found}</p>
 <p><strong>아직 모르는 것.</strong> PAA 와 PVDF 가운데 어느 쪽이 Zn²⁺ 에 더 세게 붙는지, I₃⁻ 를 붙잡는지 밀어내는지. 아래의 값은 길이를 정하는 데에만 쓴다.</p>
 <p><strong>다음에 할 것.</strong> {nxt}</p>
-<p><strong>물어볼 것.</strong> 2일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
+<p><strong>물어볼 것.</strong> {a.day - 1}일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
 </section>
 
 <h2 id="why">왜 길이부터 정하나</h2>

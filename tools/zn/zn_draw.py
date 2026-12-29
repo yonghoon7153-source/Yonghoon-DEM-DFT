@@ -10,10 +10,12 @@
 여기 한 곳에 적혀 있어서, 구조가 바뀌면 check 가 옛 그림을 잡는다 (손으로 고친 그림도 잡는다).
 2 일차부터의 그림 (relaxed · exchange_gate · first_water) 은 올라온 원자료 (RAW · NWC · PYS) 를 읽는다. 그림에 찍히는 우리 값은 손으로 적지 않고
 출력에서 셈하고, 문헌 값과 기준 범위만 아래 표 (LIT) 에 적혀 있다.
+3 일차의 그림 (bound · twice) 은 중간 기록 (INTERIM) 과 그 기록이 가리키는 구조를 읽는다 — 기록의 거리와 구조에서 잰 거리가 다르면 그리지 않는다. cell 은 손으로 그린 개념도다 (값 없음).
 
 ⛔ 이 도구가 못 하는 것
   · 투영 그림이다 — 앞뒤로 누운 결합은 짧아 보인다. 그림에서 거리 · 각을 재지 않는다 (숫자는 zn_orca.py read 가 낸다).
-  · 결합은 거리로만 긋는다 (tools/zn/zn_starts.py 의 문턱 · Zn–O 는 첫 껍질 2.60 Å · I–I 3.30 Å). 이중 결합 · 수소 결합은 안 그린다.
+  · 결합은 거리로만 긋는다 (tools/zn/zn_starts.py 의 문턱 · Zn–O 는 첫 껍질 2.60 Å · I–I 3.30 Å). 이중 결합은 안 그린다.
+  · 수소 결합은 bound 그림에만 점선으로 긋는다 (H···O 2.0 Å 안 · PAA 의 산소가 낀 것만). 에너지로 확인한 결합이 아니라 거리로 고른 것이다.
   · 보기 좋은지는 판정하지 않는다 — 렌더해서 사람이 본다.
 """
 import html
@@ -579,7 +581,127 @@ def fig_chain(starts=STARTS, where=CHAINS):
                 + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", "1 to 2 units"), ("our", "2 to 3 units")])
 
 
+def fig_cell(starts=STARTS):
+    """전지의 단면과 분리막 코팅의 확대 — 처음 보는 사람을 위한 모식도 (축척 없음 · 계산값 없음)."""
+    W, H = 420, 372
+    zinc, iod, bind = "#1d4ed8", "#6d28d9", "#c2410c"
+    box = lambda x, y, w, h, f, c="none", r=0: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{c}" stroke-width="1.2"/>'
+    line = lambda d, c, w=1.4, dash="": f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>"
+    tip = lambda x, y, c, k=-1: f'<path d="M{x} {y}l{-9 * k} -5v10z" fill="{c}"/>'
+    ball = lambda x, y, r, c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="#fff" stroke-width="1"/>'
+    b = [box(66, 28, 288, 116, "#e0f2fe"), box(8, 28, 58, 116, "#cbd5e1", "#475569"), box(354, 28, 58, 116, "#ede9fe", "#7c3aed"),
+         box(188, 28, 44, 116, "#fef3c7", "#b45309"), box(176, 28, 12, 116, "#99f6e4", "#0d9488"), box(232, 28, 12, 116, "#99f6e4", "#0d9488")]
+    b += [line(f"M{x} 31Q{x + 6} 56 {x - 1} 84T{x + 1} 141", "#d97706", 1.3) for x in (197, 209, 221)]
+    b += [text(37, 18, "Zn anode", 12.5, INK, True), text(210, 18, "Separator", 12.5, INK, True), text(381, 18, "I₂ cathode", 12.5, INK, True)]
+    b += [line("M346 60H80", zinc, 2.4), tip(74, 60, zinc), text(299, 52, "Zn²⁺ should pass", 11.5, zinc, True),
+          line("M346 108H262", iod, 2.4), tip(256, 108, iod), line("M247 101L256 115M256 101L247 115", "#b91c1c", 2.6), text(303, 100, "I₃⁻ should not", 11.5, iod, True),
+          text(121, 134, "ZnSO₄ in water", 11.5, "#0c4a6e")]
+    b += [line("M232 144L46 184", MUT, 1, "3 3"), line("M244 144L374 184", MUT, 1, "3 3")]
+    # 양극 쪽 코팅의 확대: 셀룰로스 · 가루와 바인더 · 물 (위 단면과 같은 방향)
+    b += [box(40, 184, 340, 136, "#f0fdfa", MUT, 8), box(41, 185, 46, 134, "#fef3c7"), box(300, 185, 79, 134, "#e0f2fe")]
+    b += [line(f"M{x} 188Q{x + 7} 222 {x - 1} 254T{x + 1} 316", "#d97706", 1.5) for x in (50, 63, 76)]
+    hexa = lambda x, y, r: '<path d="M' + "L".join(f"{n1(x + r * math.cos(math.pi * k / 3 + 0.3))} {n1(y + r * math.sin(math.pi * k / 3 + 0.3))}" for k in range(6)) + 'Z" fill="#5eead4" stroke="#0f766e" stroke-width="1.2"/>'
+    b += [hexa(*g) for g in ((112, 208, 18), (160, 213, 19), (214, 208, 18), (260, 213, 17), (134, 256, 19), (189, 257, 20), (242, 257, 18), (112, 300, 16), (160, 302, 16), (216, 302, 16), (262, 298, 15))]
+    b += [line("M92 236C104 226 118 238 134 234S156 238 168 235S184 230 194 234S214 229 226 234S246 238 258 235S288 226 304 237", bind, 2.6),
+          line("M92 276C106 284 120 275 136 278S164 285 178 282S208 278 222 282S250 275 264 279S290 286 304 277", bind, 2.6)]
+    b += [ball(319, 237, 6.5, zinc), text(345, 241, "Zn²⁺", 12, zinc, True), ball(317, 284, 4.6, iod), ball(326, 281, 4.6, iod), ball(335, 278, 4.6, iod), text(352, 288, "I₃⁻", 12, iod, True)]
+    b += [f'<ellipse cx="322" cy="260" rx="53" ry="49" fill="none" stroke="{INK}" stroke-width="1.6" stroke-dasharray="5 4"/>', line("M322 309V333", INK, 1.2), text(322, 347, "What we calculate:", 12, INK, True), text(322, 362, "ions meeting the binder", 12, INK)]
+    b += [line("M112 306L98 333", "#0f766e", 1.2), text(92, 347, "MOF-808", 12, "#0f766e", True), text(92, 362, "grains", 12, INK), line("M188 283V333", bind, 1.2), text(188, 347, "Binder", 12, bind, True), text(188, 362, "PVDF or PAA", 12, INK)]
+    return f'<div class="chart">{svg(W, H, "Cross-section of an aqueous zinc–iodine cell and a close-up of the separator coating, where MOF-808 grains are held together by the binder. Zinc ions pass through the separator while triiodide should be kept out. The calculation looks at ions meeting the binder.", "".join(b))}</div>'
+
+
+# ── 3 일차: 중간 기록 (12-29 까지 끝난 것) ────────────────────────────────────
+INTERIM = os.path.join(REPO, "db", "properties", "zn_step2_interim_2026_12_29.json")      # 구조 넷의 자리 · 두 묶음의 어긋남 (뒤에 고른 구조가 바뀌어도 이 날의 그림은 그대로 남는다)
+#: 구조 · 이름표 · 투영각 (수소 결합이 다른 원자에 안 가리는 각) · 칸 높이
+BOUND = [("zn_paa1_h", "One unit, –COOH", (-48, 24, 0), 178), ("zn_paa1_m", "One unit, –COO⁻", (-40, 40, 0), 178),
+         ("zn_paa2r_m", "Two units, –COO⁻", (-32, -32, 0), 230), ("zn_paa3rr_m", "Three units, –COO⁻", (40, 16, 0), 230)]
+
+
+def h_links(at, cut=2.0):
+    """PAA 의 산소가 낀 수소 결합 [(H 번호, 받는 O 번호)] — 물끼리는 안 센다. 주는 산소와 받는 산소가 같은 작용기면 뺀다."""
+    C = [i for i, (e, _) in enumerate(at) if e == "C"]
+    O = [i for i, (e, _) in enumerate(at) if e == "O"]
+    d = lambda i, j: S.dist(at[i][1], at[j][1])
+    host = {o: next((c for c in C if S.bonded("O", at[o][1], "C", at[c][1])), None) for o in O}
+    own = {h: min(O, key=lambda o: d(h, o)) for h, (e, _) in enumerate(at) if e == "H" and min(d(h, o) for o in O) < 1.25}
+    return [(h, o) for h, w in own.items() for o in O if o != w and d(h, o) < cut and (host[w], host[o]) != (None, None) and (host[w] is None or host[w] != host[o])]
+
+
+def fig_bound(starts=STARTS, record=INTERIM):
+    """PAA 토막이 Zn²⁺ 에 붙은 구조 넷 (물속에서 이완 · 12-29 까지 찾은 가장 낮은 것) 과 PAA 가 낀 수소 결합 (점선). 이름표의 거리는 구조에서 재고 기록과 맞대 본다."""
+    import json
+    rec = json.load(open(record, encoding="utf-8"))
+    where, W, s, out = os.path.join(REPO, rec["구조_폴더"]), 300, 23.0, []
+    for nm, title, view, H in BOUND:
+        at = load(nm, where)
+        sh = S.shell(at)
+        if (sh["cn"], sh["carboxyl_o"]) != (6, 1):
+            raise Refuse(f"{nm}: 붙은 산소 {sh['cn']} · 카복실 {sh['carboxyl_o']} — 물 다섯과 카복실 산소 하나가 아니다")
+        zn = next(p for e, p in at if e == "Zn")
+        k, o1, _ = carboxyl(at)
+        wat = sorted(S.dist(p, zn) for i, (e, p) in enumerate(at) if e == "O" and i != o1 and S.dist(p, zn) < S.CUT_FIRST)
+        said = rec["구조"][nm]
+        if abs(said["Zn–O(PAA)_Å"] - S.dist(at[o1][1], zn)) > 6e-4 or abs(said["Zn–O(물)_Å"][0] - wat[0]) > 6e-4 or abs(said["Zn–O(물)_Å"][1] - wat[-1]) > 6e-4:
+            raise Refuse(f"{nm}: 기록의 거리와 구조에서 잰 거리가 다르다")
+        P = place(at, view)
+        a, b, c, e = extent(P)
+        if s * (b - a) > W - 8 or s * (e - c) > H - 8:
+            raise Refuse(f"{nm}: 칸보다 크다 ({s * (b - a):.0f} × {s * (e - c):.0f} px)")
+        x0, y0 = W / 2 - s * (a + b) / 2, H / 2 + s * (c + e) / 2
+        links = ""
+        for h, o in h_links(at):
+            (x1, y1), (x2, y2) = ((x0 + s * P[i][1][0], y0 - s * P[i][1][1]) for i in (h, o))
+            L = math.hypot(x2 - x1, y2 - y1)
+            t1, t2 = (s * ELEM["H"][1] + 2) / max(L, 1e-9), 1 - (s * ELEM["O"][1] + 2) / max(L, 1e-9)
+            if t2 - t1 > 0.1:
+                q = [n1(v) for v in (x1 + t1 * (x2 - x1), y1 + t1 * (y2 - y1), x1 + t2 * (x2 - x1), y1 + t2 * (y2 - y1))]
+                links += f'<path d="M{q[0]} {q[1]}L{q[2]} {q[3]}" stroke="{ACC}" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>'
+        mine, rest = f"{S.dist(at[o1][1], zn):.2f} Å", f"{wat[0]:.2f}–{wat[-1]:.2f} Å"
+        out.append(f'<div class="mol">{svg(W, H, f"{title} of PAA on zinc with five waters. Zn–O(PAA) {mine}, Zn–O(water) {rest}", centered(P, s, W / 2, H / 2) + links)}'
+                   f'<p class="mol-name">{title}</p><p class="mol-sub">Zn–O(PAA) <span class="nb">{mine}</span></p><p class="mol-sub">Zn–O(water) <span class="nb">{rest}</span></p></div>')
+    return '<div class="mol-grid two">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
+
+
+def fig_twice(starts=STARTS, record=INTERIM):
+    """시작 모양을 둘로 나눠 따로 찾은 가장 낮은 자유 에너지가 서로 얼마나 다른가 — 종 하나가 점 하나 · 결과 전에 정한 문턱."""
+    import json
+    G = json.load(open(record, encoding="utf-8"))["두_묶음의_어긋남_eV"]
+    W, L, R, hi, lim, top, r = 400, 128, 388, 0.08, 0.05, 28, 5.5
+    x = lambda v: L + v * (R - L) / hi
+    rows, y, body = [("PAA alone", "PAA 만"), ("PAA with I₃⁻", "I₃⁻ 와 함께"), ("PAA on Zn²⁺", "Zn²⁺ 에 붙은 것")], top, []
+    said = []
+    for name, key in rows:
+        v = sorted(G[key].values())
+        if not v or v[-1] > hi or v[0] < 0:
+            raise Refuse(f"{key}: 어긋남이 축 [0, {hi}] 밖이다")
+        spot, tall = [], 0
+        for a in v:                                             # 겹치는 점은 위로 쌓는다
+            k = 0
+            while any(abs(x(a) - px) < 2 * r + 0.5 and k == pk for px, pk in spot):
+                k += 1
+            spot.append((x(a), k))
+            tall = max(tall, k)
+        h = max(56 if v[-1] > lim else 40, 22 + (2 * r + 1.5) * tall + 14)
+        base = y + h - 13
+        body.append(text(2, y + h / 2 - 1.5, name, 12.5, INK, True, "start") + text(2, y + h / 2 + 13, f"{len(v)} species", 11.5, MUT, anchor="start"))
+        for a, (px, k) in zip(v, spot):
+            py = base - k * (2 * r + 1.5)
+            body.append(f'<g><title>{name}: {a:.3f} eV</title><circle cx="{n1(px)}" cy="{n1(py)}" r="{r}" fill="{ACC}" stroke="#fff" stroke-width="1.5"/></g>')
+            if a > lim:
+                body.append(text(px, py - 25, f"{a:.2f}", 12.5, INK, True) + text(px, py - 11, "searched again", 11, MUT))
+        said.append(f"{name}, {len(v)} species, up to {v[-1]:.3f} eV")
+        y += h
+    y1 = y + 2
+    band = (f'<rect x="{L}" y="{top}" width="{n1(x(lim) - L)}" height="{n1(y1 - top)}" fill="{BAND}"/><path d="M{n1(x(lim))} {top}V{n1(y1)}" stroke="{ACC}" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/>'
+            + text((L + x(lim)) / 2, top - 9, "accepted, fixed beforehand", 11.5, MUT))
+    grid = "".join(f'<path d="M{n1(x(t))} {top}V{n1(y1)}" stroke="{GRID}" stroke-width="1"/>' for t in (0.02, 0.04, 0.06, 0.08))
+    axis = f'<path d="M{L} {n1(y1)}H{R}" stroke="{REF}" stroke-width="1"/>' + "".join(f'<path d="M{n1(x(t))} {n1(y1)}v4" stroke="{REF}" stroke-width="1"/>' + text(x(t), y1 + 16, f"{t:g}", 11.5, MUT) for t in (0, 0.02, 0.04, 0.06, 0.08))
+    axis += text((L + R) / 2, y1 + 35, "Difference between two separate searches (eV)", 12, INK)
+    return (f'<div class="chart">{svg(W, y1 + 40, "Difference between the lowest free energies found by two separate searches. " + "; ".join(said) + f". The limit fixed before the calculation is {lim:g} eV.", band + grid + axis + "".join(body))}</div>')
+
+
 FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
+        "cell": fig_cell, "bound": fig_bound, "twice": fig_twice,
         "first_water": fig_first_water, "chain": fig_chain, "grown": fig_grown}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
 
@@ -728,6 +850,42 @@ def selftest():
         ok(fig_relaxed(raw=tmp) == r, "같은 구조면 늘 같은 그림이다 (2 일차)")
         shutil.copy(os.path.join(RAW, "zn_w6_r2_smd", "zn_w6_r2_smd_final.xyz"), os.path.join(tmp, "zn_w5_r2_smd", "zn_w5_r2_smd_final.xyz"))
         ok(refused(lambda: fig_relaxed(raw=tmp), "이름표"), "⛔음성: 물이 여섯인 구조를 '하나 뗀 것' 으로 그리지 않는다")
+    # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남
+    c = fig_cell()
+    ok(c.count("<svg") == 1 and all(w in c for w in ("Zn anode", "Separator", "I₂ cathode", "MOF-808", "PVDF or PAA", "Zn²⁺ should pass", "I₃⁻ should not")) and c == fig_cell(), "전지의 단면: 이름표가 다 있다 · 늘 같은 그림")
+    O_ = lambda z: [("C", (0.0, 0.0, 0.0)), ("O", (1.22, 0.0, 0.0)), ("O", (-1.30, 0.0, 0.0)), ("H", (-1.60, 0.92, 0.0)), ("O", (z, 0.0, 0.0)), ("H", (z - 0.97, 0.0, 0.0)), ("H", (z + 0.3, 0.92, 0.0))]      # noqa: E731
+    ok(h_links(O_(3.99)) == [(5, 1)] and h_links(O_(4.29)) == [], "수소 결합: 물의 H 에서 C=O 의 산소까지 1.80 Å 는 긋고 2.10 Å 는 안 긋는다")
+    ok(h_links([("O", (0.0, 0, 0)), ("H", (0.97, 0, 0)), ("H", (-0.3, 0.92, 0)), ("O", (2.7, 0, 0)), ("H", (3.0, 0.92, 0)), ("H", (3.0, -0.92, 0))]) == [], "⛔음성: 물끼리의 수소 결합은 안 긋는다")
+    ok(h_links([("C", (0.0, 0, 0)), ("O", (1.2, 0, 0)), ("O", (-0.66, 1.12, 0)), ("H", (0.10, 1.62, 0))]) == [], "⛔음성: 같은 카복실기 안의 O–H 와 C=O 는 수소 결합으로 안 센다")
+    b_ = fig_bound()
+    part = b_.split('class="mol"')[1:]
+    size = [len(load(nm, os.path.join(REPO, "db", "structures", "zn_step2_interim_2026_12_29"))) for nm, *_ in BOUND]
+    ok([len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in part] == size == [30, 29, 38, 47] and [x.count("stroke-dasharray") for x in part] == [1, 1, 2, 3], "붙은 구조 넷: 칸마다 원자 수가 맞는다 · 점선 1 · 1 · 2 · 3")
+    ok([re.findall(r'class="nb">([^<]+)<', x) for x in part] == [["2.10 Å", "2.10–2.15 Å"], ["2.03 Å", "2.12–2.16 Å"], ["2.06 Å", "2.12–2.15 Å"], ["2.05 Å", "2.12–2.15 Å"]] and b_ == fig_bound(), "붙은 구조 넷: 거리는 구조에서 잰 값이다 · 늘 같은 그림")
+    w = fig_twice()
+    pt = sorted(float(v) for v in re.findall(r"<title>[^<]*: ([\d.]+) eV</title>", w))
+    px = sorted((float(v) - 128) * 0.08 / 260 for v in re.findall(r'<circle cx="([\d.]+)"', w))
+    ok(len(pt) == len(px) == 12 and all(abs(u - v) < 7e-4 for u, v in zip(pt, px)) and sum(v > 0.05 for v in pt) == 1 and w.count("searched again") == 1, "두 번 찾은 답: 점 열둘이 제 값의 자리에 있다 · 문턱을 넘은 하나에만 글을 단다")
+    with tempfile.TemporaryDirectory() as tmp:
+        import json
+        rec = json.load(open(INTERIM, encoding="utf-8"))
+
+        def bent(f):
+            r_ = json.loads(json.dumps(rec))
+            f(r_)
+            json.dump(r_, open(os.path.join(tmp, "r.json"), "w", encoding="utf-8"))
+            return os.path.join(tmp, "r.json")
+        for k_, i_ in (("Zn–O(PAA)_Å", None), ("Zn–O(물)_Å", 0), ("Zn–O(물)_Å", 1)):
+            def off(r_, k_=k_, i_=i_):
+                g_ = r_["구조"]["zn_paa1_m"]
+                g_[k_] = g_[k_] + 0.004 if i_ is None else [v + 0.004 * (j == i_) for j, v in enumerate(g_[k_])]
+            ok(refused(lambda: fig_bound(record=bent(off)), "거리가 다르다"), f"⛔음성: 기록의 {k_}{'' if i_ is None else f'[{i_}]'} 가 구조와 0.004 Å 다르면 그리지 않는다")
+        d_ = os.path.join(tmp, "s")
+        os.makedirs(d_)
+        for nm, *_ in BOUND:
+            open(os.path.join(d_, nm + ".xyz"), "w", encoding="utf-8").write(open(os.path.join(REPO, rec["구조_폴더"], "paa1_m.xyz" if nm == "zn_paa1_h" else nm + ".xyz"), encoding="utf-8").read())
+        ok(refused(lambda: fig_bound(record=bent(lambda r_: r_.update(구조_폴더=d_))), "물 다섯과"), "⛔음성: Zn 에 붙은 꼴이 아니면 그리지 않는다")
+        ok(refused(lambda: fig_twice(record=bent(lambda r_: r_["두_묶음의_어긋남_eV"]["PAA 만"].update(paa1_m=0.081))), "밖이다") and refused(lambda: fig_twice(record=bent(lambda r_: r_["두_묶음의_어긋남_eV"].update({"PAA 만": {}}))), "밖이다"), "⛔음성: 축 밖의 어긋남이나 빈 줄은 그리지 않는다")
     P = place(load("paa3_rr"), (0, 0, 0))
     a, b, c, d = extent(P)
     ok(b - a > d - c, "주축을 가로로 눕힌다")
