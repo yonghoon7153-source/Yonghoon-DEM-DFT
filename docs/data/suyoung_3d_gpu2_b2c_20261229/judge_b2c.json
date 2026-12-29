@@ -1,0 +1,128 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2",
+ "physics_result": false,
+ "stage": "2c",
+ "verdict": "선 13 개 가운데 13 개를 넘었다.",
+ "rows": [
+  {
+   "part": "문 · base",
+   "item": "V0 운동량의 변화 · base",
+   "line": "≤ 1e-05",
+   "value": "6.3e-08 (CPU 2.5e-06)",
+   "met": true
+  },
+  {
+   "part": "문 · base",
+   "item": "V0 모양의 변화 · base",
+   "line": "≤ 0.02 칸",
+   "value": "0.0128 칸 (CPU 0.0128)",
+   "met": true
+  },
+  {
+   "part": "문 · base",
+   "item": "V2 응력 (손으로 푼 해와의 가장 큰 차)",
+   "line": "≤ 1 %",
+   "value": "0.60 % (CPU 0.60 %)",
+   "met": true
+  },
+  {
+   "part": "문 · base",
+   "item": "V3 공 둘 24 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)",
+   "line": "≤ 5 %",
+   "value": "2.63 % (CPU 2.63 %)",
+   "met": true
+  },
+  {
+   "part": "문 · base",
+   "item": "V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일",
+   "line": "≥ 95 % · 당기지 않음",
+   "value": "97.9 % (CPU 97.9 %) · 당기지 않음",
+   "met": true
+  },
+  {
+   "part": "문 · base",
+   "item": "작은 침대: GPU 와 CPU 의 뚜껑 압력 차",
+   "line": "≤ 0.1 MPa",
+   "value": "2.19 kPa (한 프레임의 가장 큰 차 21.1 kPa · 끝 압력 666 MPa)",
+   "met": true
+  },
+  {
+   "part": "문 · again",
+   "item": "V0 운동량의 변화 · again",
+   "line": "≤ 1e-05",
+   "value": "6.3e-08 (CPU 2.5e-06)",
+   "met": true
+  },
+  {
+   "part": "문 · again",
+   "item": "V0 모양의 변화 · again",
+   "line": "≤ 0.02 칸",
+   "value": "0.0128 칸 (CPU 0.0128)",
+   "met": true
+  },
+  {
+   "part": "문 · renumber",
+   "item": "V0 운동량의 변화 · renumber",
+   "line": "≤ 1e-05",
+   "value": "6.3e-08 (CPU 2.5e-06)",
+   "met": true
+  },
+  {
+   "part": "문 · renumber",
+   "item": "V0 모양의 변화 · renumber",
+   "line": "≤ 0.02 칸",
+   "value": "0.0128 칸 (CPU 0.0128)",
+   "met": true
+  },
+  {
+   "part": "문 · shake",
+   "item": "V0 운동량의 변화 · shake",
+   "line": "≤ 1e-05",
+   "value": "6.3e-08 (CPU 2.5e-06)",
+   "met": true
+  },
+  {
+   "part": "문 · shake",
+   "item": "V0 모양의 변화 · shake",
+   "line": "≤ 0.02 칸",
+   "value": "0.0128 칸 (CPU 0.0128)",
+   "met": true
+  },
+  {
+   "part": "번호 짝",
+   "item": "번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근)",
+   "line": "번호만 바꾼 짝의 차 ≤ 되풀이한 짝과 흔든 짝의 차 가운데 가장 큰 것",
+   "value": "번호 3.02e+03 ↔ 되풀이 5.83e+03 · 흔듦 3.74e+03 kPa",
+   "met": true,
+   "by_luck": false
+  },
+  {
+   "part": "번호 짝",
+   "item": "같은 네 팔의 여섯 짝 모두 (둘째 읽기)",
+   "line": "없음 (운을 가리려고 함께 적음)",
+   "value": "번호가 낀 세 짝의 평균 4.12e+03 ↔ 끼지 않은 세 짝의 가장 큰 것 5.83e+03 kPa",
+   "met": null
+  },
+  {
+   "part": "옛 값과",
+   "item": "고체 몫 (유지 끝)",
+   "line": "없음 (견줌)",
+   "value": "0.7986 ↔ 옛 프로그램 0.7327",
+   "met": null
+  },
+  {
+   "part": "옛 값과",
+   "item": "AM 하중 몫 (침대 안쪽 · 유지 끝)",
+   "line": "없음 (견줌)",
+   "value": "0.954 · 옆에 적음: 뚜껑 0.865 (옛 프로그램의 뚜껑 0.763) · 바닥 0.926",
+   "met": null
+  },
+  {
+   "part": "떼기",
+   "item": "되튐 (알갱이 높이 · 옛 프로그램의 정의)",
+   "line": "없음 (기록)",
+   "value": "감쇠 0.05 → 5.5 % · 감쇠 0 → 8.1 % ↔ 옛 프로그램 10.9 % (감쇠 0.05)",
+   "met": null
+  }
+ ]
+}

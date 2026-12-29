@@ -32348,32 +32348,47 @@
   {
    "id": "SELF-262",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 접촉 = 셋 이상이 한 격자점에서 만나면 장 번호 차례로 한 쌍씩 푼다 — 2D 에서 번호만 뒤집어도 판 힘이 8.2 % 달라져 버린 방식 (2D 는 한꺼번에 푸는 방식으로 고침) · 3D 등록 (Phase 1 §1-2) 이 약속한 2D 방식과의 교차 검증 기록 없음 · Wave 1B–1H 전부 이 규칙",
-   "note": "코드 scripts/suyoung_3d_am_benchmark.py L4247–4289 · 2D = docs/reviews/suyoung_u6c_order_return_20261122/README.md · docs/reviews/suyoung_u6c_f8_pair_readback_20261122/README.md · 복합 침대에서의 크기 = [미확인] · 셈 docs/reviews/suyoung_3d_foundation_20261222/calc/node_order_session.py · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
+   "note": "코드 scripts/suyoung_3d_am_benchmark.py L4247–4289 · 2D = docs/reviews/suyoung_u6c_order_return_20261122/README.md · docs/reviews/suyoung_u6c_f8_pair_readback_20261122/README.md · 복합 침대에서의 크기 = [미확인] · 셈 docs/reviews/suyoung_3d_foundation_20261222/calc/node_order_session.py · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지  ★ 12-29 — 새 엔진 (한꺼번에 풀기) 이 카드의 번호 줄을 넘음: 번호만 바꾼 침대의 뚜껑 압력 차 3.02 MPa ≤ 흔든 침대 3.74 · 똑같이 다시 돌린 침대 5.83 (셋 이상이 만난 점이 한 순간에 많게는 22 만 개인 침대) · `docs/data/suyoung_3d_gpu2_b2c_20261229/README.md` §2.  Wave 1B–1H 의 옛 숫자는 옛 접촉 규칙의 값이다 (같은 README §5).",
+   "claimed_fixed_sha": "bf7a57623",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_engine_v2.py",
+    "docs/data/suyoung_3d_gpu2_b2c_20261229/README.md"
+   ]
   },
   {
    "id": "SELF-263",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 알갱이 색 (속도장) 을 누르기 전 배치로 한 번만 정함 — 눌린 뒤 같은 색끼리 만나면 접촉 법칙 없이 한 덩어리로 움직인다 · 방향 메모 (memo_v3_2 L330) 가 조건으로 건 걸음마다 검사와 다시 칠하기가 코드에 없음",
-   "note": "고르게 눌린다고 치면 겹치는 AM 쌍 가운데 같은 색 = s101 15 중 5 · s202 14 중 2 [산술] · 실제 침대의 수 = [미확인] · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
+   "note": "고르게 눌린다고 치면 겹치는 AM 쌍 가운데 같은 색 = s101 15 중 5 · s202 14 중 2 [산술] · 실제 침대의 수 = [미확인] · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지  ★ 12-29 — 새 엔진은 누르는 동안 다시 칠한다: 네 침대에서 597–632 번 · 같은 색 두 알갱이가 한 점을 나눈 적 = 모든 프레임에서 0 · `docs/data/suyoung_3d_gpu2_b2c_20261229/README.md` §4.",
+   "claimed_fixed_sha": "bf7a57623",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_engine_v2.py",
+    "docs/data/suyoung_3d_gpu2_b2c_20261229/README.md"
+   ]
   },
   {
    "id": "SELF-264",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 접촉을 답을 아는 문제 (공 둘 · Hertz) 와 견준 기록이 없고, 2D 가 고른 틈 보정도 3D 에 없다 — 시험 이름 U10 은 Hertz 를 검증한다고 적었으나 GPU 배열 네 칸만 본다 · 2D 원판 하나 시험도 5 % 선을 못 넘음 (14.9 · 18.0 %)",
-   "note": "2D 기록 docs/reviews/suyoung_contact_mini_return_20261126/README.md (그때 3D 적용 = 보류) · 3D 는 12-02 1저자 개발 예외로 열림 · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
+   "note": "2D 기록 docs/reviews/suyoung_contact_mini_return_20261126/README.md (그때 3D 적용 = 보류) · 3D 는 12-02 1저자 개발 예외로 열림 · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지  ★ 12-29 — 답을 아는 문제: 공 둘을 누른 힘 ↔ 유한요소 2.63 % (선 5 %) · 되돌아온 일 97.9 % (선 95 %) · 덩어리 응력 0.60 % (선 1 %) — 카드와 CPU 가 같은 값 · `docs/data/suyoung_3d_gpu2_b2c_20261229/README.md` §4.",
+   "claimed_fixed_sha": "bf7a57623",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_engine_v2.py",
+    "docs/data/suyoung_3d_gpu2_b2c_20261229/README.md"
+   ]
   },
   {
    "id": "SELF-265",
@@ -32693,11 +32708,12 @@
    "found_by": "블록 2 의 문 (12-23 · 잡 436670–436673 · 1저자 화면)",
    "opened_in": "docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md",
    "title": "새 3D 엔진: 카드에서만 자유 비행의 운동량이 걸음마다 1.1e-8 씩 줄어 선 (한 바퀴 1e-5) 을 5 배 넘김 · 본 세션이 까닭 하나 (어림 나눗셈) 를 성급히 지웠다가 되살림",
-   "note": "**12-23 20:39 카드에서 가름 = 나눗셈** (운동량 ÷ 질량 · 걸음마다 -1.1e-8 의 전부) · 고친 엔진 (transfer=double) = 문 여섯 선 모두 넘음 · 운동량 6.3e-8 (선 1e-5) · 걸음마다 시간 1.39 배 (1저자 화면 · evidence/status_2c_20261223_2038.txt) → 반납 묶음을 본 뒤 닫는다.  앞의 기록: 앞선 후보 = 카드의 어림 나눗셈 (Taichi 1.7.3 은 fast_math 를 꺼도 rcp.approx 를 시킴 · 카드가 받는 명령에서 확인 → 블록 2 는 이것을 시험하지 못했고 \"틀렸다\" 는 반박은 성립하지 않음) · 단정밀도 합도 치우치지만 이 공에서는 작다 [CPU 흉내] · 고침 = 엔진 선택 transfer=double (2feb88572 · 4fb36e8fb · 고르지 않으면 비트까지 같음 = 본 세션이 따로 확인 · 공 한 바퀴 4e-7 아래 · 점 차례와 무관) · 카드에서는 아직 돌지 않음 → 블록 2c 의 첫 잡이 까닭을 재고 같은 선으로 문을 다시 묻는다 · 그때 닫는다",
+   "note": "**12-23 20:39 카드에서 가름 = 나눗셈** (운동량 ÷ 질량 · 걸음마다 -1.1e-8 의 전부) · 고친 엔진 (transfer=double) = 문 여섯 선 모두 넘음 · 운동량 6.3e-8 (선 1e-5) · 걸음마다 시간 1.39 배 (1저자 화면 · evidence/status_2c_20261223_2038.txt) → 반납 묶음을 본 뒤 닫는다.  앞의 기록: 앞선 후보 = 카드의 어림 나눗셈 (Taichi 1.7.3 은 fast_math 를 꺼도 rcp.approx 를 시킴 · 카드가 받는 명령에서 확인 → 블록 2 는 이것을 시험하지 못했고 \"틀렸다\" 는 반박은 성립하지 않음) · 단정밀도 합도 치우치지만 이 공에서는 작다 [CPU 흉내] · 고침 = 엔진 선택 transfer=double (2feb88572 · 4fb36e8fb · 고르지 않으면 비트까지 같음 = 본 세션이 따로 확인 · 공 한 바퀴 4e-7 아래 · 점 차례와 무관) · 카드에서는 아직 돌지 않음 → 블록 2c 의 첫 잡이 까닭을 재고 같은 선으로 문을 다시 묻는다 · 그때 닫는다  ★ 12-29 반납 묶음을 판정기로 봄 (`docs/data/suyoung_3d_gpu2_b2c_20261229/README.md`): 네 문 모두 6.3e-8 (선 1e-5) · 까닭 = 나눗셈 (고친 엔진은 걸음마다 -6e-11) · 선 13 개 모두 넘음.  고친 쪽이 스스로 verified 로 올리지 않는다 → claimed_fixed 로 둔다.",
    "claimed_fixed_sha": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74",
    "evidence_tests": [
     "scripts/test_suyoung_3d_engine_v2.py",
-    "scripts/test_suyoung_3d_engine_gpu2.py"
+    "scripts/test_suyoung_3d_engine_gpu2.py",
+    "docs/data/suyoung_3d_gpu2_b2c_20261229/README.md"
    ]
   },
   {
