@@ -10,6 +10,8 @@
       → 사슬 길이의 기록
   python3 tools/zn/zn_pack.py step3 db/properties/zn_step3_reading_<날짜>.json db/structures/zn_step3_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step3_pack_<날짜>.json
       → 바인더끼리 견준 기록
+  python3 tools/zn/zn_pack.py step5 db/properties/zn_step5_reading_<날짜>.json db/structures/zn_step5_esp_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step5_pack_<날짜>.json
+      → 겉면의 정전 퍼텐셜의 기록 (그림과 cube 는 커서 zn_esp.py bundle 로 따로 묶는다)
   python3 tools/zn/zn_pack.py step6 db/properties/zn_step6_reading_<날짜>.json db/structures/zn_step6_relaxed_<날짜> --date <YYYY-MM-DD> --json db/properties/zn_step6_pack_<날짜>.json
       → I₂ 와 I₃⁻ 가 토막에 닿은 기록
   python3 tools/zn/zn_pack.py --selftest
@@ -170,6 +172,8 @@ def words(s):
 
 
 def tables(rec, got):
+    if rec.get("schema") == "zn_pack/step5":
+        return tables5(rec, got)
     if rec.get("schema") == "zn_pack/step6":
         return tables6(rec, got)
     if rec.get("schema") == "zn_pack/step3":
@@ -430,6 +434,83 @@ def readme3(rec, got):
 """
 
 
+# ── 5 단계 (겉면의 정전 퍼텐셜) 의 묶음 ─────────────────────────────────────────
+#: 종 → 화학식 (대표 구조가 제 것인지 본다) · 자리 → 영어 · 못 넘은 까닭 → 넷 가운데 몇째 조건
+FORM5 = {"pvdf": "C7 H10 F6", "cell": "C14 H26 O11", **{f"paa3{t}_{s}": f"C10 H{15 + (s == 'h')} O6" for t in _T3 for s in "hm"}}
+SITE5 = {"F: C–F": "F of C-F", "O: COOH, C=O": "O of C=O in -COOH", "O: COOH, O–H": "O of O-H in -COOH", "O: COO⁻": "O of -COO-", "O: C–OH": "O of C-OH", "O: C–O–C": "O of C-O-C",
+         "H: COOH, O–H": "H of O-H in -COOH", "H: C–OH": "H of C-OH", "H: C–H": "H of C-H", "C: C": "C"}
+PIECE5 = {"pvdf": "PVDF", "paa_h": "PAA -COOH form", "cell": "cellulose", "paa_m": "PAA -COO- form"}
+CHECK5 = (("배좌의 범위가 겹친다", "ranges over the shapes do not overlap"), ("차가 5 kcal/mol 을 넘지 않는다", "difference larger than 5 kcal/mol"),
+          ("등치면 0.002 에서 순서가 다르다", "same order on the 0.002 e/bohr3 surface"), ("혼성 범함수의 밀도에서 순서가 다르다", "same order with the wB97X-D4/def2-TZVPP density"))
+
+
+def step5(reading, kept, date, root=REPO):
+    """겉면의 정전 퍼텐셜의 기록 — 판독의 표 셋과 모양마다의 값, 지도를 그린 대표 구조 넷."""
+    import zn_esp as E
+    d = json.load(open(os.path.join(root, reading), encoding="utf-8"))
+    if set(d["토막"]) != set(PIECE5) or set(d["표"]) != set(PIECE5):
+        raise Refuse(f"판독이 아직이다: 없는 토막 {sorted(set(PIECE5) - set(d['표']))}")
+    far = E.wide(d["표"], E.ASK)[0]
+    if far or d["벌어진_것"]:
+        raise Refuse(f"모양 사이가 너무 벌어진 값이 있다 — 멈추고 사용자에게 묻는 때다: {far}")
+    w, why = E.order({"main": d["표"], "iso": d["표_0.002"], "hybrid": d["표_혼성"]}, *E.ASK)
+    if (w, why) != (d["순서"]["말"], d["순서"]["까닭"]) or set(why) - {k for k, _ in CHECK5}:
+        raise Refuse(f"적힌 순서가 값과 다르거나 모르는 까닭이다: {d['순서']} ↔ {w} {why}")
+    ix, rows = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"], []
+    for g in PIECE5:
+        x, p = d["토막"][g]["배좌"][g], os.path.join(kept, g + ".xyz")
+        h = hashlib.sha256(open(os.path.join(root, p), "rb").read()).hexdigest() if os.path.exists(os.path.join(root, p)) else None
+        if h is None or h != x["파일_sha256"] or h != ix[g]["파일_sha256"]:
+            raise Refuse(f"{g}: 지도를 그린 구조가 없거나, 판독이 적은 것과 다르다")
+        q, nm, say = NAMES3[x["종"]][:3]
+        rows.append({"이름": f"{len(rows) + 1:02d}_{nm}", "종": x["종"], "구조": p, "전하": q, "설명": say, "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1", "상태": "final"})
+    return {"schema": "zn_pack/step5", "date": date, "title": "바인더 겉면의 정전 퍼텐셜 — 페이지와 함께 보내는 자료", "판독": reading, "자료": rows, **{k: d[k] for k in ("표", "표_0.002", "표_혼성", "순서", "배좌")},
+            "모양": {n: {"토막": g, **{k: s[k] for k in ("종", "최저에서_eV")}} for g, v in d["토막"].items() for n, s in v["배좌"].items()}}
+
+
+def tables5(rec, got):
+    import zn_esp as E
+    v1, T = (lambda v: None if v is None else f"{v:.1f}"), rec["표"]
+    if set(rec["모양"]) != set(rec["배좌"]):
+        raise Refuse("모양의 목록이 값과 다르다")
+    site = [(PIECE5[g], T[g]["전하"], SITE5[s], {"낮은": "lowest", "높은": "highest"}[k], v1(c["값"]), *map(v1, c["배좌_사이"]), T[g]["배좌"]) for g in PIECE5 for s in sorted(T[g]["자리"], key=list(SITE5).index) for k, c in T[g]["자리"][s].items()]
+    shape = [(PIECE5[m["토막"]], NAMES3[m["종"]][1], (rec["배좌"][n]["등뼈"] or "").replace("′", "'") or None, f"{m['최저에서_eV']:.3f}", v1(rec["배좌"][n]["V_s,min"]), v1(rec["배좌"][n]["V_s,max"]), "yes" if n == m["토막"] else "no")
+             for g in PIECE5 for n, m in rec["모양"].items() if m["토막"] == g]
+    low = lambda k: [rec[k][g]["자리"][s]["낮은"] for g, s in E.ASK]
+    a, b = low("표"); say = lambda c: f"{v1(c['배좌_사이'][0])} to {v1(c['배좌_사이'][1])}"
+    val = [(say(a), say(b)), (v1(a["값"]), v1(b["값"])), *[tuple(v1(c["값"]) for c in low(k)) for k in ("표_0.002", "표_혼성")]]
+    return {
+        "0_structures_list.csv": table(["file", "description", "net_charge", "atoms", "formula", "method", "state"], [(r["이름"], r["설명"], r["전하"], len(x), formula(x), r["방법"], r["상태"]) for r, x in got]),
+        "1_extremes_per_site.csv": table(["fragment", "net_charge", "site", "extreme", "shape_in_the_map_kcal_mol", "lowest_over_shapes_kcal_mol", "highest_over_shapes_kcal_mol", "number_of_shapes"], site),
+        "2_shapes.csv": table(["fragment", "molecule", "backbone", "energy_above_lowest_eV", "most_negative_kcal_mol", "most_positive_kcal_mol", "shown_in_the_map"], shape),
+        "3_PAA_against_PVDF.csv": table(["check", "PAA_O_of_C=O_kcal_mol", "PVDF_F_kcal_mol", "passed"], [(e, *v, "no" if k in rec["순서"]["까닭"] else "yes") for (k, e), v in zip(CHECK5, val)])}
+
+
+def readme5(rec, got):
+    return f"""Zn 분리막 바인더 계산 — 바인더 겉면의 정전 퍼텐셜, 자료 묶음 ({rec['date']})
+
+함께 보낸 페이지에 나온 표의 숫자와, 지도를 그린 분자 구조가 들어 있다.
+
+[tables] 표 — CSV 파일. 엑셀이나 Origin 에서 바로 열린다. 글은 영어고 값의 단위는 kcal/mol 이다.
+  0_structures_list.csv     구조 파일마다 무엇인지, 전하, 원자 수, 화학식, 계산 방법
+  1_extremes_per_site.csv   자리마다 겉면에서 가장 낮은 값과 높은 값. 음수면 양이온이 끌리는 쪽이다
+  2_shapes.csv              함께 본 모양마다의 값과, 가장 낮은 모양보다 에너지가 얼마나 높은지
+  3_PAA_against_PVDF.csv    PAA 의 C=O 쪽과 PVDF 의 F 쪽을 견줄 때 본 네 조건. 하나라도 no 면 순서를 말하지 않는다
+
+[structures] 구조 {len(got)} 개 — 같은 구조를 두 가지 꼴로 넣었다.
+  .cif   VESTA 에서 바로 열린다. 결정이 아니라 분자 하나다.
+         상자는 파일을 열려고 붙인 것이라 격자 상수와 부피에는 뜻이 없다.
+  .xyz   좌표만 든 파일 (단위 Å). VESTA, Avogadro, Mercury 에서 열린다.
+  이름의 PAA3 은 반복 단위가 셋이라는 뜻이다. rr 은 곁가지가 양쪽으로 번갈아 놓인 배열, mm 은 한쪽에 놓인 배열이다.
+
+[쓰기 전에]
+  · 양이온이나 음이온이 먼저 끌리는 곳을 보는 값이다. 붙는 세기로 읽지 않는다.
+  · 겉면은 전자 밀도가 0.001 e/bohr3 인 면이다. 물속에서 이완한 구조를 그대로 두고, 물을 뺀 r2SCAN/def2-mTZVPP 전자 밀도로 셈했다 (PySCF 2.15.1).
+  · -COO- 토막은 전하가 -1 이라 나머지 셋과 값을 견주지 않는다.
+  · 원고에 쓸 300 dpi 그림과 cube 파일은 용량이 커서 따로 보낸다.
+"""
+
+
 # ── 6 단계 (요오드종이 바인더에 붙나) 의 묶음 ──────────────────────────────────
 #: 토막 → (전하, 파일 이름, 설명) · 요오드종 → 같은 꼴
 _F6 = {"pvdf": (0, "PVDF3", "PVDF fragment, three units"), "paa3rr_h": (0, "PAA3_COOH", "PAA fragment, three units, -COOH"), "paa3rr_m": (-1, "PAA3_COO-", "PAA fragment, three units, one -COO-"),
@@ -526,6 +607,8 @@ def readme6(rec, got):
 
 
 def readme(rec, got):
+    if rec.get("schema") == "zn_pack/step5":
+        return readme5(rec, got)
     if rec.get("schema") == "zn_pack/step6":
         return readme6(rec, got)
     if rec.get("schema") == "zn_pack/step3":
@@ -573,6 +656,10 @@ def files(rec, root=REPO):
         bad = [r["이름"] for r, at in got for s in [near3(at)] if (sum(w for _, w in s), sum(not w for _, w in s)) != NAMES3[r["종"]][3:]]
         if bad:
             raise Refuse(f"이름과 붙은 원자의 수가 다른 구조 {bad}")
+    if rec.get("schema") == "zn_pack/step5":
+        bad = [r["이름"] for r, at in got if formula(at) != FORM5[r["종"]]]
+        if bad:
+            raise Refuse(f"이름과 다른 구조 {bad}")
     if rec.get("schema") == "zn_pack/step6":
         import zn_iodine as I
         main = lambda n: n if n in _X6 else "w5o0_O1" if n == "zn_paa3rr_m" else "free" if n in _F6 else I.parse(n)["main"]; bad = [r["이름"] for r, at in got if I.shape(at) != main(r["종"]) or len(at) != I.count(r["종"])]
@@ -598,7 +685,7 @@ def files(rec, root=REPO):
 
 
 def name_of(rec):
-    return {"zn_pack/step6": "zn_iodine_data_", "zn_pack/step3": "zn_binder_comparison_data_", "zn_pack/step4": "zn_water_steps_data_", "zn_pack/step2": "zn_paa_length_data_"}.get(rec.get("schema"), "zn_binder_data_") + rec["date"].replace("-", "_")
+    return {"zn_pack/step5": "zn_esp_data_", "zn_pack/step6": "zn_iodine_data_", "zn_pack/step3": "zn_binder_comparison_data_", "zn_pack/step4": "zn_water_steps_data_", "zn_pack/step2": "zn_paa_length_data_"}.get(rec.get("schema"), "zn_binder_data_") + rec["date"].replace("-", "_")
 
 
 def pack(rec, root=REPO):
@@ -822,6 +909,27 @@ def selftest():
     open(os.path.join(d, "kept3a", "pvdf.xyz"), "a").write("\n"); chk(refuses(lambda: step3("oa.json", "kept3a", "2026-01-05", d), "INDEX.json 과 다르다"), "3 단계: 기록과 다른 구조 파일")
     chk(refuses(lambda: files({**r3, "자료": [dict(x, 구조="kept3a/zn_paa3rr_h.xyz") if x["종"] == "pvdf_w5" else x for x in r3["자료"]]}, d), "나눠떨어") or refuses(lambda: files({**r3, "자료": [dict(x, 구조="kept3a/so4_w6x.xyz") if x["종"] == "so4_w5_out1" else x for x in r3["자료"]]}, d), "붙은 원자의 수가 다른"), "3 단계: 둘째 껍질의 황산 이온을 맞닿았다고 적음")
     chk(near3([("Zn", (0, 0, 0)), ("O", (2.1, 0, 0)), ("H", (2.4, 0.9, 0)), ("H", (2.4, -0.9, 0)), ("O", (-2.0, 0, 0)), ("H", (-2.6, 0.8, 0)), ("F", (0, 2.45, 0)), ("O", (0, -2.7, 0))]) == [(2.0, False), (2.1, True), (2.45, False)], "3 단계: 물 = 수소가 둘 달린 산소 · 2.60 Å 밖은 세지 않는다")
+    # 5 단계 — 만든 판독 (zn_esp.toy) 과, 위에서 만든 구조 폴더의 것을 대표로
+    import zn_esp as E
+
+    def put5(nm, change=None, wrong=None, **k):
+        q5 = os.path.join(d, "kept5" + nm); os.makedirs(q5); r_, ix_ = E.toy(**k), {}
+        for g in PIECE5:
+            sp = r_["토막"][g]["배좌"][g]["종"]; b5 = open(os.path.join(d, "kept3b" if g == "pvdf" else "kept3a", (wrong if wrong and g == "cell" else sp) + ".xyz"), "rb").read(); open(os.path.join(q5, g + ".xyz"), "wb").write(b5)
+            ix_[g] = {"파일": g + ".xyz", "파일_sha256": hashlib.sha256(b5).hexdigest()}; r_["토막"][g]["배좌"][g]["파일_sha256"] = ix_[g]["파일_sha256"]
+        change and change(r_, ix_); json.dump({"종": ix_}, open(os.path.join(q5, "INDEX.json"), "w", encoding="utf-8")); json.dump(r_, open(os.path.join(d, f"e{nm}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        return lambda: step5(f"e{nm}.json", "kept5" + nm, "2026-01-07", d)
+    csv5 = lambda F_: {q[7:-4]: list(csv.reader(io.StringIO(v.decode()))) for q, v in F_.items() if q.endswith(".csv")}
+    r5 = put5("a")(); F5 = files(r5, d); T5 = csv5(F5)
+    chk(len(F5) == 1 + 4 + 8 and [(x["이름"], x["전하"]) for x in r5["자료"]] == [("01_PVDF3", 0), ("02_PAA3rr_COOH", 0), ("03_cellulose", 0), ("04_PAA3rr_COO-", -1)] and name_of(r5) == "zn_esp_data_2026_01_07" and [x[4] for x in T5["0_structures_list"][1:]] == ["C7 H10 F6", "C10 H16 O6", "C14 H26 O11", "C10 H15 O6"], f"5 단계: 파일 {len(F5)} · 이름 · 전하 · 화학식")
+    s5 = {tuple(x[:4:2]) + (x[3],): x[4:] for x in T5["1_extremes_per_site"][1:]}
+    chk(s5["PVDF", "F of C-F", "lowest"] == ["-21.0", "-28.0", "-17.0", "3"] and s5["PAA -COOH form", "O of C=O in -COOH", "lowest"] == ["-35.0", "-38.0", "-33.0", "3"] and s5["PAA -COO- form", "O of -COO-", "lowest"][:1] == ["-160.0"] and s5["cellulose", "H of C-OH", "highest"] == ["46.0", "44.0", "46.0", "3"], "5 단계: 자리마다의 값과 모양 사이의 범위")
+    chk([x[:4] + x[-1:] for x in T5["2_shapes"][1:4]] == [["PVDF", "PVDF3", "TGTG'", "0.000", "yes"], ["PVDF", "PVDF3", "TTTT", "0.030", "no"], ["PVDF", "PVDF3", "TTTT", "0.060", "no"]] and len(T5["2_shapes"]) == 1 + 12 and [x[4] for x in T5["2_shapes"][1:4]] == ["-21.0", "-28.0", "-17.0"], "5 단계: 모양마다의 값 · 등뼈의 꼴 · 지도에 그린 것")
+    chk([x[1:] for x in T5["3_PAA_against_PVDF"][1:]] == [["-38.0 to -33.0", "-28.0 to -17.0", "yes"], ["-35.0", "-21.0", "yes"], ["-38.0", "-24.0", "yes"], ["-36.0", "-23.0", "yes"]] and [x[-1] for x in csv5(files(put5("b", iso=(-24, -26), hybrid=(-22, -23))(), d))["3_PAA_against_PVDF"][1:]] == ["yes", "yes", "no", "no"], "5 단계: 네 조건의 값과 넘었는지")
+    m5 = F5["README.txt"].decode("utf-8-sig"); chk("구조 4 개" in m5 and all(q.split("/")[1] in m5 for q in F5 if q.startswith("tables/")) and "붙는 세기로 읽지 않는다" in m5, "5 단계: 설명 파일이 표와 구조를 다 말한다")
+    chk(refuses(put5("c", lambda r_, i_: (r_["표"].pop("cell"), r_["토막"].pop("cell"))), "아직이다") and refuses(put5("e", f=(-21, -40, -17)), "묻는 때다") and refuses(put5("f", lambda r_, i_: r_["순서"].update(말="순서를 말하지 않는다")), "값과 다르거나"), "5 단계: 빠진 토막 · 벌어진 모양 · 값과 다른 순서")
+    chk(refuses(put5("g", lambda r_, i_: r_["토막"]["cell"]["배좌"]["cell"].update(파일_sha256="0" * 64)), "다르다") and refuses(put5("h", lambda r_, i_: i_["cell"].update(파일_sha256="0" * 64)), "다르다") and refuses(lambda: files(put5("i", wrong="paa3rr_h")(), d), "이름과 다른 구조"), "5 단계: 판독이 적은 것과 다른 구조 · 다른 분자")
+    chk(refuses(lambda: files({**r5, "모양": {k: v for k, v in r5["모양"].items() if k != "cell__A2"}}, d), "목록이 값과 다르다"), "5 단계: 모양의 목록과 값이 어긋남")
     # 6 단계 — 만든 판독과 구조 (zn_iodine.toy · toy_kept)
     import zn_iodine as I
 
@@ -864,7 +972,7 @@ def main():
             p.add_argument("--out", required=True)
         else:
             p.add_argument("page")
-    for c in ("step4", "step2", "step3", "step6"):
+    for c in ("step4", "step2", "step3", "step5", "step6"):
         p = sub.add_parser(c)
         p.add_argument("reading")
         p.add_argument("kept")
@@ -874,9 +982,9 @@ def main():
             p.add_argument("--again")
     a = ap.parse_args()
     try:
-        if a.cmd in ("step4", "step2", "step3", "step6"):
+        if a.cmd in ("step4", "step2", "step3", "step5", "step6"):
             at_ = [os.path.relpath(x, REPO) for x in (a.reading, a.kept)]
-            rec = {"step4": step4, "step3": step3, "step6": step6}[a.cmd](*at_, a.date) if a.cmd != "step2" else step2(*at_, a.date, a.again and os.path.relpath(a.again, REPO))
+            rec = {"step4": step4, "step3": step3, "step5": step5, "step6": step6}[a.cmd](*at_, a.date) if a.cmd != "step2" else step2(*at_, a.date, a.again and os.path.relpath(a.again, REPO))
             files(rec)
             open(a.json, "w", encoding="utf-8").write(json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
             print(f"기록을 적었다: {a.json} · 구조 {len(rec['자료'])} 개")

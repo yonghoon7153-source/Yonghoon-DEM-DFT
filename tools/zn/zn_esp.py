@@ -4,6 +4,12 @@
   <pyscf 가 있는 파이썬> tools/zn/zn_esp.py calc  <구조.xyz …> --q 0 --out <새 폴더>      # 구조마다 밀도 → 등치면 → 자리마다의 극값
   python3 tools/zn/zn_esp.py table <결과 폴더 …> [--json F]                               # 종마다의 표 (배좌가 여럿이면 가장 낮은 것과 폭)
   python3 tools/zn/zn_esp.py draw  <결과 폴더> --names a b c --out F.png [--lim 50]         # 한 눈금의 지도 (--no-values = 극값을 안 적는다 · --mark 이름 원자 글 x y = 원자에 이름표)
+  python3 tools/zn/zn_esp.py pick  <새 폴더> <세트>=<판독 JSON>=<푼 폴더[,…]> … [--only pvdf …]    # 앞 단계의 이완한 구조에서 토막마다 쓸 배좌를 모은다
+  <pyscf 가 있는 파이썬> tools/zn/zn_esp.py run   <모은 폴더> [--stop 초]                     # 모은 배좌를 차례로 셈한다 (이어서 된다 · 값은 안 찍는다)
+  python3 tools/zn/zn_esp.py read  <모은 폴더 …> --json F                                  # 표 셋 (0.001 · 0.002 · 혼성) 과 순서를 말해도 되는지
+  python3 tools/zn/zn_esp.py keep  <모은 폴더 …> --to <새 폴더>                              # 셈한 배좌의 구조를 저장소에 남길 꼴로
+  python3 tools/zn/zn_esp.py maps  <모은 폴더 …> --out D [--marks F]                       # 페이지에 놓을 그림 조각과, 모아 그린 300 dpi 두 장
+  python3 tools/zn/zn_esp.py bundle <모은 폴더 …> --maps D --date YYYY-MM-DD --out F.zip     # 따로 보내는 묶음 (300 dpi 그림 · cube)
   python3 tools/zn/zn_esp.py --selftest
 
 정의: 물속 (SMD) 에서 이완이 끝난 구조를 그대로 두고, 용매를 뺀 r2SCAN/def2-mTZVPP 밀도를 구한다 (r2SCAN-3c 의 밀도 — 분산 · 기저 보정은 밀도를 안 바꾼다).
@@ -16,14 +22,18 @@ ORCA 가 아니라 PySCF 로 구한다: 같은 구조 · 같은 범함수 · 같
 ⛔ 이 도구가 못 하는 것
   · V_s 의 차를 결합 에너지로 옮기지 못한다 — 다가오는 이온이 전자를 끌어당기는 몫과 물을 밀어내는 값이 없다.
   · 물속의 퍼텐셜이 아니다 (용매를 뺀 밀도). 전하가 다른 토막 (–COO⁻) 은 알짜 전하가 겉면 전체를 옮기므로 중성 토막과 한 줄에 세우지 않는다.
-  · 배좌를 찾지 않는다. 준 구조만 본다.
+  · 배좌를 찾지 않는다. 앞 단계가 이완한 구조만 본다 (pick 은 그 가운데 등록의 2 절대로 고르기만 한다).
+  · cube 를 VESTA 에서 열어 보지 못했다 (이 기계에 VESTA 가 없다). 꼴은 Gaussian cube 그대로이고, 되읽어 같은 값인지만 본다.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
 import re
 import sys
+import time
+import zipfile
 
 import numpy as np
 
@@ -211,9 +221,9 @@ def skin(m, D, h=0.35, iso=ISO):
     return surface(rho_at(m, D, lo + h * G).reshape(n), lo, h, iso)
 
 
-def calc(E, X, q, h=0.35, iso=ISO, **kw):
-    """→ 기록 (dict) 과 겉면 (점 Å · 삼각형 · V kcal/mol · 주인 원자)."""
-    m, D, mu = density(E, X, q, **kw)
+def calc(E, X, q, h=0.35, iso=ISO, dens=None, **kw):
+    """→ 기록 (dict) 과 겉면 (점 Å · 삼각형 · V kcal/mol · 주인 원자). dens = 미리 구한 밀도 (등치면만 바꿔 한 번 더 볼 때)."""
+    m, D, mu = dens or density(E, X, q, **kw)
     P, T = skin(m, D, h, iso)
     B, V = P, np.concatenate([fitted(m, D)(P[i:i + 20000]) for i in range(0, len(P), 20000)]) * KCAL
     P = P * BOHR
@@ -231,6 +241,17 @@ def calc(E, X, q, h=0.35, iso=ISO, **kw):
             by.setdefault(name[own[i]], {}).setdefault(k, []).append([round(float(V[i]), 2), int(own[i])])
     rec = {"전하": q, "원자": len(E), "등뼈": backbone(E, X), "쌍극자_D": round(mu, 4), "격자_bohr": h, "점": len(P), "맞춤의_어긋남_최대": round(off, 2), "V_s,min": round(float(V[ex["min"]].min()), 2), "V_s,max": round(float(V[ex["max"]].max()), 2), "자리": by}
     return rec, dict(P=P, T=T, V=V, own=own, E=np.array(E), X=X)
+
+
+def save(folder, n, E, X, q, h, iso, xc, basis, dens=None):
+    """한 구조를 셈해 folder/<이름>.npz 와 .json 으로. 끝까지 쓴 뒤에만 .json 이 생긴다 (이어 돌릴 때 그것으로 본다)."""
+    r, s = calc(E, X, q, h, iso, dens, **({} if dens else dict(xc=xc, basis=basis)))
+    os.makedirs(folder, exist_ok=True)
+    np.savez_compressed(os.path.join(folder, n + ".npz"), **s)
+    r = {"이름": n, "범함수": xc, "기저": basis, "등치면": iso, **r}
+    open(os.path.join(folder, n + ".json.new"), "w", encoding="utf-8").write(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+    os.replace(os.path.join(folder, n + ".json.new"), os.path.join(folder, n + ".json"))
+    return r
 
 
 # ── 표 ───────────────────────────────────────────────────────────────────────
@@ -282,7 +303,7 @@ WIDE = 20.0                                                                     
 
 def order(tables, one, two):
     """'one 이 two 보다 더 음이다' 를 말해도 되나 → (말, 까닭 목록). tables = {'main': 표, 'iso': 0.002 의 표, 'hybrid': 혼성 밀도의 표} · one · two = (종, 자리)."""
-    why, cell = [], {k: [t[sp]["자리"].get(si, {}).get("낮은") for sp, si in (one, two)] for k, t in tables.items()}
+    why, cell = [], {k: [t.get(sp, {}).get("자리", {}).get(si, {}).get("낮은") for sp, si in (one, two)] for k, t in tables.items()}
     if set(tables) != {"main", "iso", "hybrid"} or any(c is None or c["값"] is None for x in cell.values() for c in x):
         return "값이 다 있지 않다", ["세 표 (0.001 · 0.002 · 혼성) 에 두 자리의 값이 다 있어야 한다"]
     if len({tables["main"][sp]["전하"] for sp, _ in (one, two)}) != 1:
@@ -299,9 +320,206 @@ def order(tables, one, two):
     return ("순서를 말하지 않는다" if why else f"{(one if side else two)[0]} 쪽이 더 음이다"), why
 
 
-def wide(T):
-    """배좌 사이가 WIDE 보다 벌어진 (종, 자리, 폭) — 있으면 멈추고 묻는다."""
-    return [(sp, s, round(x["배좌_사이"][1] - x["배좌_사이"][0], 1)) for sp, r in T.items() for s, d in r["자리"].items() for w, x in d.items() if (w == "낮은") == (s[0] in "OF") and x["배좌_사이"][1] - x["배좌_사이"][0] > WIDE]
+def wide(T, asked=()):
+    """배좌 사이가 WIDE 보다 벌어진 것 → (멈추고 물을 것, 적기만 할 것) — 저마다 [(종, 무엇, 폭)].
+    멈추는 것은 페이지의 말이 기대는 값뿐이다 (등록의 추가 기록 12-30): 토막마다 가장 음인 곳 · 중성 토막의 가장 양인 곳 · 견주는 두 자리 (asked)."""
+    far = lambda x: round(x["배좌_사이"][1] - x["배좌_사이"][0], 1)
+    cell = [((sp, w, far(r[k])), True) for sp, r in T.items() for w, k in (("가장 음인 곳", "V_s,min"), ("가장 양인 곳", "V_s,max")) if k == "V_s,min" or r["전하"] == 0]
+    cell += [((sp, s, far(x)), (sp, s) in asked) for sp, r in T.items() for s, d in r["자리"].items() for w, x in d.items() if (w == "낮은") == (s[0] in "OF")]
+    return tuple([c for c, stop in cell if c[2] > WIDE and stop == k] for k in (True, False))
+
+
+# ── 앞 단계의 구조를 모아 돌리고 읽기 (등록 2 · 3 절) ──────────────────────
+GROUPS = {"pvdf": (0, "pvdf"), "paa_h": (0, "paa3rr_h", "paa3mm_h"), "cell": (0, "cell"), "paa_m": (-1, "paa3rr_m", "paa3mm_m")}      # 토막 → (전하, 그 토막의 종). PAA 는 배열 둘을 합쳐 본다
+WITHIN, HARTREE = 0.10, 27.211386245988                                                   # eV — 물속 전자 에너지가 가장 낮은 것에서 이 안의 배좌를 다 본다
+HOW = {"main": ("r2scan", "def2-mtzvpp", ISO), "iso": ("r2scan", "def2-mtzvpp", 2e-3), "hybrid": ("wb97x_v", "def2-tzvpp", ISO)}      # 뒤의 둘 = 순서를 말하기 전의 확인 (대표 배좌만 · 중성만)
+ASK = (("paa_h", "O: COOH, C=O"), ("pvdf", "F: C–F"))                                     # 순서를 물을 수 있는 짝은 이것 하나다 (등록 3 · 7 절)
+sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()                          # noqa: E731
+
+
+def relaxed(n, works, rec):
+    """종 하나에서 이완이 끝난 구조 → {이름표: (E, 원자, 잡, 출력 지문)}. 허수 모드가 나와 밀어서 다시 이완한 것은 다시 한 것만 쓰고, 판독이 버린 것은 뺀다."""
+    import zn_chain as C
+    import zn_funnel as F
+    out, again = {}, {k.split()[1] for k in rec["민_것"]}
+    for w in works:
+        for job in sorted(x for x in os.listdir(w) if x.startswith(n + "__")):
+            tag, kind = job[len(n) + 2:].rsplit("_", 1)
+            if kind != ("po" if tag in again else "opt") or any(f"{k} {tag}" in rec["버린_것"] for k in ("opt", "po", "fq", "pf")):
+                continue
+            f, r = os.path.join(w, job, job), json.load(open(os.path.join(w, job, "receipt.json"), encoding="utf-8"))
+            p = F.parse_any(open(f + ".out", encoding="utf-8", errors="replace").read())
+            if r.get("state") != "done" or not C.whole(f, r.get("out_sha256")) or not (p["normal"] and p["converged"] and p["E"] is not None):
+                raise Refuse(f"{job}: 끝난 이완이 아니거나, 출력 · 구조가 영수증이나 올린 지문과 다르다")
+            if tag in out:
+                raise Refuse(f"{job}: 폴더 둘에 있다")
+            out[tag] = (p["E"], F.read_xyz(f + "_final.xyz"), job, r["out_sha256"])
+    return out
+
+
+def pick(dest, parts, only=None):
+    """앞 단계의 판독과 푼 폴더 → dest/<토막>.xyz (자유 에너지가 가장 낮은 배좌 = 대표) · <토막>__<배열·이름표>.xyz (그 곁의 배좌) · PICK.json. 겹친 구조는 하나로 친다."""
+    import zn_search as S
+    from zn_starts import xyz_text
+    of, got, want = {n: g for g, (_, *ns) in GROUPS.items() for n in ns}, {}, list(only or GROUPS)
+    if set(want) - set(GROUPS):
+        raise Refuse(f"모르는 토막: {sorted(set(want) - set(GROUPS))}")
+    if os.path.exists(dest):
+        raise Refuse(f"{dest} 가 이미 있다 — 새 폴더에 모은다")
+    for part in parts:
+        name, reading, works = part.split("=", 2)
+        works, d = works.split(","), json.load(open(reading, encoding="utf-8"))
+        for r in d.get("species") or d["종"]:
+            n = r["종"]
+            if of.get(n) not in want or not any(x.startswith(n + "__") and x.endswith("_opt") for w in works for x in os.listdir(w)):      # 받은 종은 그것을 이완한 세트에서 온다
+                continue
+            if n in got:
+                raise Refuse(f"{n}: 세트 둘에서 이완했다")
+            if r["남은_잡"] or not r.get("답"):
+                raise Refuse(f"{n}: 아직 안 끝났거나 쓸 구조가 없다")
+            got[n] = (r["답"], relaxed(n, works, r), name)
+    late = [n for g in want for n in GROUPS[g][1:] if n not in got]
+    if late:
+        raise Refuse("덜 모였다: " + " · ".join(late))
+    doc, text = {}, {}
+    for g in want:
+        q, *ns = GROUPS[g]
+        L = sorted(((E, n, tag, a, job, h) for n in ns for tag, (E, a, job, h) in got[n][1].items()), key=lambda x: x[:3])
+        if len({tuple(sorted(e for e, _ in x[3])) for x in L}) != 1:
+            raise Refuse(f"{g}: 배좌마다 원소의 수가 다르다")
+        n0 = min(ns, key=lambda n: got[n][0]["G"])
+        first = [x for x in L if x[1:3] == (n0, got[n0][0]["이름표"])]
+        if len(first) != 1:
+            raise Refuse(f"{g}: 답의 구조 ({n0} {got[n0][0]['이름표']}) 가 이완 목록에 없다")
+        keep = first[:]
+        for x in L:
+            if (x[0] - L[0][0]) * HARTREE <= WITHIN and not any(S.same((x[0], x[3]), (y[0], y[3])) for y in keep):
+                keep.append(x)
+        doc[g] = {"전하": q, "이완이_끝난_구조": len(L), "배좌": {}}
+        for x in keep:
+            nm = g if x is first[0] else f"{g}__{x[1][4:6] + '_' if len(ns) > 1 else ''}{x[2]}"
+            text[nm] = xyz_text(x[3], f"{x[1]} {x[4]} {got[x[1]][2]} ORCA 6.1.1 r2SCAN-3c smd")
+            doc[g]["배좌"][nm] = {"종": x[1], "잡": x[4], "세트": got[x[1]][2], "출력_sha256": x[5], "파일_sha256": hashlib.sha256(text[nm].encode()).hexdigest(), "최저에서_eV": round((x[0] - L[0][0]) * HARTREE, 4)}
+    os.makedirs(dest)
+    for nm, b in text.items():
+        open(os.path.join(dest, nm + ".xyz"), "w", encoding="utf-8").write(b)
+    json.dump({"schema": "zn_esp_pick/v1", "_설명": f"겉면의 퍼텐셜을 셈할 배좌 — 이완이 끝난 구조 가운데 물속 전자 에너지가 가장 낮은 것에서 {WITHIN:g} eV 안의 서로 다른 것 전부. 꼬리 없는 이름이 자유 에너지가 가장 낮은 대표다.", "토막": doc},
+              open(os.path.join(dest, "PICK.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return doc
+
+
+def needs(g, n, d):
+    """배좌 하나에 셈할 것 — 대표는 (중성이면) 확인 둘까지."""
+    return ["main", "iso", "hybrid"] if n == g and d["전하"] == 0 else ["main"]
+
+
+def cube(f, m, lo, h, F, what):
+    """Gaussian cube (ASCII · bohr · a.u.) — VESTA 와 VMD 가 읽는 꼴."""
+    n = F.shape
+    L = [f"{what} | zn_esp.py", "grid in bohr, values in atomic units", f"{len(m.atom_charges()):5d}" + "".join(f"{v:12.6f}" for v in lo)]
+    L += [f"{n[i]:5d}" + "".join(f"{h if i == j else 0:12.6f}" for j in range(3)) for i in range(3)]
+    L += [f"{int(round(z)):5d}{z:12.6f}" + "".join(f"{v:12.6f}" for v in r) for z, r in zip(m.atom_charges(), m.atom_coords())]
+    with open(f, "w", encoding="ascii") as o:
+        o.write("\n".join(L) + "\n")
+        for row in F.reshape(-1, n[2]):
+            o.write("\n".join("".join(f"{v:12.4E}" for v in row[k:k + 6]) for k in range(0, n[2], 6)) + "\n")
+
+
+def cubes(folder, n, m, D, h=0.4, pad=5.0):
+    """대표 배좌의 밀도와 퍼텐셜을 cube 둘로 — 등치면을 다른 프로그램에서 다시 그릴 때 쓴다."""
+    R = m.atom_coords()
+    lo = R.min(0) - pad
+    k = np.ceil((R.max(0) + pad - lo) / h).astype(int) + 1
+    G = lo + h * np.stack(np.meshgrid(*[np.arange(v) for v in k], indexing="ij"), -1).reshape(-1, 3)
+    pot = fitted(m, D)
+    os.makedirs(folder, exist_ok=True)
+    cube(os.path.join(folder, n + "_density.cube"), m, lo, h, rho_at(m, D, G).reshape(k), f"{n} electron density, r2SCAN/def2-mTZVPP, no solvent")
+    cube(os.path.join(folder, n + "_potential.cube"), m, lo, h, np.concatenate([pot(G[i:i + 20000]) for i in range(0, len(G), 20000)]).reshape(k), f"{n} electrostatic potential, r2SCAN/def2-mTZVPP, no solvent")
+
+
+def run(dest, stop=None, h=0.3, say=print):
+    """모은 배좌를 차례로 셈한다 — 있는 것은 건너뛴다. 등치면 둘은 밀도 하나로 낸다. 값은 찍지 않는다. 다 했으면 True."""
+    t0 = time.time()
+    for g, d in json.load(open(os.path.join(dest, "PICK.json"), encoding="utf-8"))["토막"].items():
+        for n, s in d["배좌"].items():
+            f, dens = os.path.join(dest, n + ".xyz"), {}
+            if sha(f) != s["파일_sha256"]:
+                raise Refuse(f"{n}: 구조 파일이 PICK.json 과 다르다")
+            E, X = read_xyz(f)
+            for k in needs(g, n, d):
+                if os.path.exists(os.path.join(dest, k, n + ".json")):
+                    continue
+                if stop is not None and time.time() - t0 > stop:
+                    say("정해 둔 시간이 됐다 — 다시 부르면 남은 것만 한다")
+                    return False
+                t1, (xc, basis, iso) = time.time(), HOW[k]
+                if (xc, basis) not in dens:
+                    dens = {(xc, basis): density(E, X, d["전하"], xc, basis)}
+                if k == "main" and n == g:                 # 기록 (.json) 보다 먼저 — 끊기면 이 배좌를 다시 한다
+                    cubes(os.path.join(dest, "cube"), n, *dens[xc, basis][:2])
+                save(os.path.join(dest, k), n, E, X, d["전하"], h, iso, xc, basis, dens[xc, basis])
+                say(f"  {n} · {k}: 끝 ({(time.time() - t1) / 60:.1f} 분)", flush=True)
+    return True
+
+
+def gather(dests):
+    """모은 폴더의 기록 → 판독 (표 셋 · 순서를 말해도 되나 · 배좌마다의 값). 덜 셈했거나 설정이 다르면 거부한다."""
+    recs, who = {k: {} for k in HOW}, {}
+    for q in dests:
+        for g, d in json.load(open(os.path.join(q, "PICK.json"), encoding="utf-8"))["토막"].items():
+            if g in who:
+                raise Refuse(f"{g} 이 폴더 둘에 있다")
+            who[g] = d
+            for n, s in d["배좌"].items():
+                if sha(os.path.join(q, n + ".xyz")) != s["파일_sha256"]:
+                    raise Refuse(f"{n}: 구조 파일이 PICK.json 과 다르다")
+                for k in needs(g, n, d):
+                    f = os.path.join(q, k, n + ".json")
+                    if not os.path.exists(f):
+                        raise Refuse(f"아직 안 셈한 것이 있다: {n} · {k}")
+                    r = json.load(open(f, encoding="utf-8"))
+                    if (r["범함수"], r["기저"], r["등치면"]) != HOW[k] or (r["이름"], r["전하"]) != (n, d["전하"]):
+                        raise Refuse(f"{n} · {k}: 다른 설정이나 다른 구조의 기록이다")
+                    recs[k][n] = r
+    T = {k: table(v) if v else {} for k, v in recs.items()}
+    word, why = order(T, *ASK)
+    spread = [[list(x) for x in v] for v in wide(T["main"], ASK)]
+    each = {n: {"토막": n.split("__")[0], **{k: r[k] for k in ("등뼈", "쌍극자_D", "점", "맞춤의_어긋남_최대", "V_s,min", "V_s,max")}, "자리": {s: low_high(r, s) for s in r["자리"]}} for n, r in recs["main"].items()}
+    return {"schema": "zn_esp_read/v1", "단위": "kcal/mol", "토막": who, "표": T["main"], "표_0.002": T["iso"], "표_혼성": T["hybrid"], "순서": {"말": word, "까닭": why}, "벌어진_것": spread[0], "크게_달라지는_자리": spread[1], "배좌": each}
+
+
+def keep(dests, to):
+    """셈한 배좌의 구조를 한 폴더에 — 판독에 적힌 이름 그대로. 에너지는 없다."""
+    who = gather(dests)["토막"]
+    if os.path.exists(to):
+        raise Refuse(f"{to} 가 이미 있다 — 새 폴더에 쓴다")
+    os.makedirs(to)
+    for q in dests:
+        for d in json.load(open(os.path.join(q, "PICK.json"), encoding="utf-8"))["토막"].values():
+            for n in d["배좌"]:
+                open(os.path.join(to, n + ".xyz"), "wb").write(open(os.path.join(q, n + ".xyz"), "rb").read())
+    json.dump({"schema": "zn_relaxed/v1", "_설명": "겉면의 퍼텐셜을 셈한 배좌 (5 단계). 꼬리 없는 이름이 자유 에너지가 가장 낮은 대표다. 값은 여기 없다 — 판독 JSON 이 정본이다.", "종": {n: {"파일": n + ".xyz", **{k: s[k] for k in ("종", "잡", "세트", "파일_sha256")}} for d in who.values() for n, s in d["배좌"].items()}},
+              open(os.path.join(to, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return sum(len(d["배좌"]) for d in who.values())
+
+
+def toy(a=(-35.0, -38.0, -33.0), f=(-21.0, -28.0, -17.0), iso=(-38.0, -24.0), hybrid=(-36.0, -23.0), ion_top=-71.0, alone=False, hydroxyl=(-12.0, -13.0, -14.0), acid=(52.0, 53.0, 54.0)):
+    """시험용 판독 — 지어낸 값이다. a · f = PAA 의 C=O 쪽 · PVDF 의 F 쪽의 (대표, 낮은 끝, 높은 끝) · iso · hybrid = 확인 둘에서 (PAA, PVDF)."""
+    def rec(n, q, low, high, bone=None):
+        z = {s: {"min": [[v, 0]]} for s, v in low.items()}
+        for s, v in high.items():
+            z.setdefault(s, {})["max"] = [[v, 1]]
+        return {"이름": n, "전하": q, "등뼈": bone, "V_s,min": min(low.values()), "V_s,max": max(high.values()), "자리": z}
+    tail = ("", "__A2", "__B1")
+    R = {f"pvdf{k}": rec("pvdf", 0, {"F: C–F": v}, {"H: C–H": 31.0 + i}, "TTTT" if i else "TGTG′") for i, (k, v) in enumerate(zip(tail[:1 if alone else 3], f))}
+    R.update({f"paa_h{k}": rec("paa_h", 0, {"O: COOH, C=O": v, "O: COOH, O–H": hydroxyl[i]}, {"H: COOH, O–H": acid[i], "H: C–H": 22.0, "O: COOH, O–H": 3.0}) for i, (k, v) in enumerate(zip(tail, a))})
+    R.update({f"cell{k}": rec("cell", 0, {"O: C–OH": v, "O: C–O–C": -30.0}, {"H: C–OH": 46.0 - i, "H: C–H": 20.0}) for i, (k, v) in enumerate(zip(tail, (-42.0, -47.0, -38.0)))})
+    R.update({f"paa_m{k}": rec("paa_m", -1, {"O: COO⁻": v, "O: COOH, C=O": -95.0}, {"H: C–H": ion_top}) for k, v in zip(tail, (-160.0, -166.0, -158.0))})
+    T = {"main": table(R), **{k: table({"paa_h": rec("paa_h", 0, {"O: COOH, C=O": v[0]}, {"H: COOH, O–H": 52.0}), "pvdf": rec("pvdf", 0, {"F: C–F": v[1]}, {"H: C–H": 31.0}, "TGTG′"), "cell": rec("cell", 0, {"O: C–OH": -45.0}, {"H: C–OH": 47.0})}) for k, v in (("iso", iso), ("hybrid", hybrid))}}
+    word, why = order(T, *ASK)
+    who = {g: {"전하": GROUPS[g][0], "이완이_끝난_구조": 8, "배좌": {n: {"종": GROUPS[g][1], "잡": f"{GROUPS[g][1]}__{(n.split('__') + ['A1'])[1]}_opt", "세트": "zn_step9_2099_01_01", "출력_sha256": "0" * 64, "파일_sha256": "0" * 64, "최저에서_eV": 0.03 * i} for i, n in enumerate(k for k in R if k.split("__")[0] == g)}} for g in GROUPS}
+    return json.loads(json.dumps({"schema": "zn_esp_read/v1", "단위": "kcal/mol", "토막": who, "표": T["main"], "표_0.002": T["iso"], "표_혼성": T["hybrid"], "순서": {"말": word, "까닭": why}, "벌어진_것": wide(T["main"], ASK)[0], "크게_달라지는_자리": wide(T["main"], ASK)[1],
+                                  "배좌": {n: {"토막": n.split("__")[0], **{k: r[k] for k in ("등뼈", "V_s,min", "V_s,max")}, "자리": {s: low_high(r, s) for s in r["자리"]}} for n, r in R.items()}}))
 
 
 # ── 지도 ─────────────────────────────────────────────────────────────────────
@@ -342,6 +560,171 @@ def side(V):
     return -1 if all(v.max() < 0 for v in V) else 1 if all(v.min() > 0 for v in V) else 0
 
 
+def turns(S_):
+    """토막마다의 돌리기 — zn_draw.py 가 세우는 대로. {이름: 점 배열 → 화면 좌표}."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import zn_draw as W
+    out = {}
+    for n, s in S_.items():
+        at = [(e, list(p)) for e, p in zip(s["E"].tolist(), s["X"])]
+        A = np.linalg.lstsq(np.c_[s["X"], np.ones(len(at))], np.array([p for _, p in W.stand(at)]), rcond=None)[0]     # 세우는 돌리기를 겉면에도 똑같이
+        view = W.VIEW.get(n) or W.best_view(at)
+        R = np.array([W.turn(list(v), view) for v in np.eye(3)])
+        out[n] = lambda Q, A=A, R=R: (np.c_[Q, np.ones(len(Q))] @ A) @ R
+    return out
+
+
+EN = {"pvdf": "PVDF", "paa_h": "PAA, –COOH form", "cell": "Cellulose", "paa_m": "PAA, –COO⁻ form"}
+BACK = np.diag([-1.0, 1.0, -1.0])                                                         # 세로축으로 반 바퀴 — 뒤에서 본 모습
+num = lambda v: f"{v:+.0f}".replace("-", "−")                                              # noqa: E731
+
+
+def spots(s, turn):
+    """겉면에서 가장 음인 점과 가장 양인 점 → [(값, 앞 (0) · 뒤 (1), 화면 좌표)]. 어느 쪽에서도 다른 겉면에 가리면 None 자리."""
+    out = []
+    for i in (int(s["V"].argmin()), int(s["V"].argmax())):
+        seen = []
+        for k, M in enumerate((np.eye(3), BACK)):
+            P = turn(s["P"]) @ M
+            q, p = P[s["T"]], P[i]
+            a, b, c = q[:, 0, :2] - p[:2], q[:, 1, :2] - p[:2], q[:, 2, :2] - p[:2]
+            x = lambda u, v: u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]      # noqa: E731
+            w = np.stack([x(b, c), x(c, a), x(a, b)], 1)
+            on = ((w >= 0).all(1) | (w <= 0).all(1)) & (np.abs(w.sum(1)) > 1e-12)      # 화면에서 이 점을 덮는 삼각형 (변 위 · 꼭짓점 위도)
+            z = (w[on] * q[on][:, :, 2]).sum(1) / w[on].sum(1)
+            seen.append((max((z - p[2]).max(initial=0.0), 0.0), k, p[:2]))      # 앞을 가린 겉면까지의 거리 (0 = 안 가린다)
+        d, k, p = min(seen, key=lambda v: (round(v[0], 1), v[1]))
+        out.append((float(s["V"][i]), k, p) if d < 0.3 else (float(s["V"][i]), None, None))
+    return out
+
+
+def view(ax, s, turn, k, lim, cm, box, marks=(), dots=()):
+    """토막 하나의 한쪽 면 — 겉면 · 뼈대 · 이름표 · 극값의 점."""
+    M = BACK if k else np.eye(3)
+    picture(ax, s, lambda Q: turn(Q) @ M, lim, cm)
+    for i, word, x, y in marks:
+        ax.annotate(word, (turn(s["X"][int(i)][None])[0] @ M)[:2], (x, y), fontsize=9, color="#1f2937", ha="center", va="center", zorder=5, arrowprops=dict(arrowstyle="-", color="#1f2937", lw=0.9, shrinkA=1, shrinkB=2.5))
+    if dots:
+        from matplotlib import patheffects as fx
+        for v, side_, p in dots:
+            if side_ == k:
+                ax.scatter(*p, s=26, color="#7f1d1d" if v < 0 else "#1e3a8a", edgecolors="white", linewidths=1.1, zorder=6)
+                left = p[0] > 0.72 * box[0]
+                ax.annotate(num(v), p, (-6 if left else 6, 0), textcoords="offset points", ha="right" if left else "left", va="center", fontsize=9.5, fontweight="bold", color="#111827", zorder=7, path_effects=[fx.withStroke(linewidth=2.6, foreground="white")])
+    ax.set_xlim(-box[0], box[0])
+    ax.set_ylim(-box[1], box[1])
+    ax.axis("off")
+
+
+def colorbar(fig, lim, S_, cm, **k):
+    """색 막대 — 겉면이 온통 음 (양) 이면 그쪽 절반만 · 눈금 밖의 값이 있으면 그쪽 끝을 뾰족하게."""
+    import matplotlib.pyplot as plt
+    one, big = side([s["V"] for s in S_]), max(np.abs(s["V"]).max() for s in S_)
+    cb = fig.colorbar(plt.cm.ScalarMappable(cmap=cm, norm=plt.Normalize(-lim, lim)), orientation="horizontal", extend="neither" if big <= lim else "both" if not one else "min" if one < 0 else "max", **k)
+    if one:
+        cb.ax.set_xlim(*((-lim, 0) if one < 0 else (0, lim)))
+    cb.set_ticks(np.linspace(-lim, 0, 5) if one < 0 else np.linspace(0, lim, 5) if one else np.linspace(-lim, lim, 5))
+    cb.ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}".replace("-", "−"))
+    cb.ax.tick_params(labelsize=8, color="#6b7280", labelcolor="#4b5563")
+    cb.outline.set_visible(False)
+    return cb
+
+
+def maps(dests, out, marks=(), dpi=220):
+    """페이지에 놓을 조각 — 토막마다 앞뒤 두 면을 위아래로 (<토막>.png) · 색 막대 (bar_0.png · bar_-1.png) 와, 모아 그린 300 dpi 두 장 (neutral.png · charged.png). 같은 전하끼리는 크기도 색 눈금도 같다. → {전하: 눈금}."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    at = {n: os.path.join(q, "main") for q in dests for n in json.load(open(os.path.join(q, "PICK.json"), encoding="utf-8"))["토막"]}
+    if {m[0] for m in marks} - set(at):
+        raise Refuse(f"줄을 그을 토막이 그림에 없다: {sorted({m[0] for m in marks} - set(at))}")
+    os.makedirs(out, exist_ok=True)
+    lims, cm = {}, plt.get_cmap("RdBu")
+    for q, f in ((0, "neutral"), (-1, "charged")):
+        names = [g for g in GROUPS if g in at and GROUPS[g][0] == q]
+        if not names:
+            continue
+        S_ = {n: dict(np.load(os.path.join(at[n], n + ".npz"))) for n in names}
+        if {(j["전하"], j["등치면"]) for j in (json.load(open(os.path.join(at[n], n + ".json"), encoding="utf-8")) for n in names)} != {(q, ISO)}:
+            raise Refuse("전하나 등치면이 다른 기록이다")
+        lim = 50.0 if q == 0 else math.ceil(max(np.abs(s["V"]).max() for s in S_.values()) / 20) * 20.0      # 중성은 등록한 눈금 · 전하가 있으면 그 토막의 끝까지
+        turned = turns(S_)
+        box = [max(np.abs(turned[n](S_[n]["P"])[:, k]).max() for n in names) * 1.03 for k in (0, 1)]
+        dots = {n: spots(S_[n], turned[n]) for n in names}
+        mine = {n: [m[1:] for m in marks if m[0] == n] for n in names}
+        high = box[1] / box[0]
+        for n in names:
+            fig = plt.figure(figsize=(3.0, 6.0 * high))
+            for k in (0, 1):
+                view(fig.add_axes([0, 0.5 - k / 2, 1, 0.5]), S_[n], turned[n], k, lim, cm, box, () if k else mine[n], dots[n])
+            fig.savefig(os.path.join(out, n + ".png"), dpi=dpi, facecolor="white")
+            plt.close(fig)
+        fig = plt.figure(figsize=(4.6, 0.62))
+        colorbar(fig, lim, S_.values(), cm, cax=fig.add_axes([0.06, 0.72, 0.88, 0.2])).set_label(f"Electrostatic potential on the {ISO:g} e/bohr³ surface (kcal/mol)", fontsize=9, color="#1f2937")
+        fig.savefig(os.path.join(out, f"bar_{q}.png"), dpi=dpi, facecolor="white")
+        plt.close(fig)
+        w, top, low, gap = 2.7, 0.3, 0.6 + 0.16 * (len(names) == 1) + 0.12, 0.06           # 인치 — 모아 그린 한 장
+        W, H = max(w * len(names), 3.4), top + 2 * w * high + gap + low
+        fig = plt.figure(figsize=(W, H))
+        for i, n in enumerate(names):
+            x0 = (W - w * len(names)) / 2 + i * w
+            for k in (0, 1):
+                view(fig.add_axes([x0 / W, (low + (1 - k) * (w * high + gap)) / H, w / W, w * high / H]), S_[n], turned[n], k, lim, cm, box, () if k else mine[n], dots[n])
+            fig.text((x0 + w / 2) / W, 1 - 0.16 / H, EN[n], ha="center", va="center", fontsize=10, fontweight="bold", color="#1f2937")
+        bw = min(4.2, W * 0.86)
+        colorbar(fig, lim, S_.values(), cm, cax=fig.add_axes([(1 - bw / W) / 2, (low - 0.2) / H, bw / W, 0.13 / H])).set_label(f"Electrostatic potential on the{' ' if W > 5 else chr(10)}{ISO:g} e/bohr³ surface (kcal/mol)", fontsize=9, color="#1f2937")
+        fig.savefig(os.path.join(out, f + ".png"), dpi=300, facecolor="white")
+        plt.close(fig)
+        lims[q] = lim
+        for n in names:
+            for v, k, _ in dots[n]:
+                if k is None:
+                    print(f"  ⚠ {n}: 극값 {'(가장 음인 곳)' if v < 0 else '(가장 양인 곳)'} 이 앞뒤 어느 쪽에서도 가려서 점을 못 찍었다")
+    return lims
+
+
+def readme(date, files):
+    return f"""Electrostatic potential maps of the binder fragments ({date})
+
+neutral.png   PVDF, PAA (-COOH form) and cellulose on one colour scale, 300 dpi. Top row: front. Bottom row: the same
+              fragments turned by 180 degrees. Dots mark the most negative and the most positive point of each surface.
+charged.png   PAA with one -COO- group, on its own colour scale, 300 dpi
+cube/         electron density and electrostatic potential of the same four structures (Gaussian cube, atomic units)
+
+Surface: electron density of 0.001 e/bohr^3. Red is negative (attracts cations), blue is positive (attracts anions).
+Method: r2SCAN/def2-mTZVPP density without solvent (PySCF 2.15.1) at the structure relaxed in water (ORCA 6.1.1, r2SCAN-3c, SMD).
+1 atomic unit of potential = 627.51 kcal/mol = 27.211 eV per unit charge.
+
+To redraw a map in VESTA: open <name>_density.cube, then Edit > Edit Data > Volumetric Data, import <name>_potential.cube under
+"Surface coloring", and set the isosurface level to 0.001. The colour range is under Properties > Isosurfaces (or Sections).
+Do not put the two forms on one colour scale: the -COO- form carries a net charge of -1.
+A deeper colour does not mean stronger binding.
+
+Files: {files}
+"""
+
+
+def bundle(dests, pics, date, f):
+    """따로 보내는 묶음 — 300 dpi 그림 두 장과 대표 배좌의 cube. 안의 시각을 고정해 다시 묶어도 같은 파일이 나온다."""
+    put = [(os.path.join(pics, p), p) for p in ("neutral.png", "charged.png") if os.path.exists(os.path.join(pics, p))]
+    for q in dests:
+        for g in json.load(open(os.path.join(q, "PICK.json"), encoding="utf-8"))["토막"]:
+            for e in ("density", "potential"):
+                p = os.path.join(q, "cube", f"{g}_{e}.cube")
+                if not os.path.exists(p):
+                    raise Refuse(f"{g}: cube 가 없다")
+                put.append((p, f"cube/{g}_{e}.cube"))
+    if len(put) != 10:
+        raise Refuse(f"그림 둘과 cube 여덟이 다 있어야 한다 (지금 {len(put)})")
+    top = f"zn_esp_maps_{date.replace('-', '_')}/"
+    with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for n, b in [("README.txt", readme(date, len(put)).encode())] + [(n, open(p, "rb").read()) for p, n in put]:
+            i = zipfile.ZipInfo(top + n, (*map(int, date.split("-")), 0, 0, 0))
+            i.compress_type, i.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+            z.writestr(i, b)
+    return len(put)
+
+
 def draw(folder, names, titles, f, lim=50.0, dpi=300, values=True, marks=()):
     """한 눈금의 지도 — 토막마다 칸 하나 · 색 막대 하나. 글자는 영어만. values=False 면 극값을 적지 않는다 (표를 내기 전의 미리 보기). 겉면이 온통 음 (양) 이면 색 막대도 그쪽 절반만 그린다.
     marks = [(이름, 원자 번호, 글, x, y)] — 그 원자에서 (x, y) 의 글까지 가는 줄을 긋는다 (화면 좌표 Å)."""
@@ -357,21 +740,11 @@ def draw(folder, names, titles, f, lim=50.0, dpi=300, values=True, marks=()):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import zn_draw as W
     big = {n: max(abs(S_[n]["V"].min()), abs(S_[n]["V"].max())) for n in names}
     fig, axs = plt.subplots(1, len(names), figsize=(2.7 * len(names), 3.0), squeeze=False)
     cm = plt.get_cmap("RdBu")                           # 빨강 = 음 · 파랑 = 양
-    half = 0.0
-    turned = {}
-    for n in names:
-        at = [(e, list(p)) for e, p in zip(S_[n]["E"].tolist(), S_[n]["X"])]
-        base = W.stand(at)
-        A = np.linalg.lstsq(np.c_[S_[n]["X"], np.ones(len(at))], np.array([p for _, p in base]), rcond=None)[0]     # 세우는 돌리기를 겉면에도 똑같이
-        view = W.VIEW.get(n) or W.best_view(at)
-        R = np.array([W.turn(list(v), view) for v in np.eye(3)])
-        turned[n] = lambda Q, A=A, R=R: (np.c_[Q, np.ones(len(Q))] @ A) @ R
-        half = max(half, np.abs(turned[n](S_[n]["P"])[:, :2]).max())
+    turned = turns(S_)
+    half = max(np.abs(turned[n](S_[n]["P"])[:, :2]).max() for n in names)
     for ax, n, t in zip(axs[0], names, titles):
         picture(ax, S_[n], turned[n], lim, cm)
         for m, i, word, x, y in marks:
@@ -501,7 +874,10 @@ def selftest():
     two = g3()
     two.pop("hybrid")
     chk(order(two, A, F_)[0] == "값이 다 있지 않다" and order({k: {**t, **r(*F_, -21.0, -28.0, -17.0, q=-1)} for k, t in g3().items()}, A, F_) == ("순서를 말하지 않는다", ["전하가 다르다"]), "⛔음성: 표가 셋이 아니거나 전하가 다르면 말하지 않는다")
-    chk(wide({**r(*F_, -21.0, -38.0, -17.0), **r(*A, -35.0, -40.0, -21.0)}) == [("pvdf", "F: C–F", 21.0)], "멈춤: 배좌 사이가 20 을 넘는 자리만 짚는다")
+    w1 = lambda sp, si, low, high, a_, b_, q_=0: {sp: {**r(sp, si, low, low, high, q=q_)[sp], "V_s,min": {"값": low, "배좌_사이": list(a_)}, "V_s,max": {"값": 30.0, "배좌_사이": list(b_)}}}      # noqa: E731
+    chk(wide({**w1(*F_, -38.0, -17.0, (-38.0, -30.0), (30.0, 33.0)), **w1(*A, -40.0, -21.0, (-40.0, -35.0), (30.0, 33.0))}, (F_,)) == ([("pvdf", "F: C–F", 21.0)], []), "멈춤: 견주는 자리의 배좌 사이가 20 을 넘으면 짚는다")
+    chk(wide({**w1(*F_, -38.0, -17.0, (-38.0, -30.0), (30.0, 33.0)), **w1(*A, -40.0, -21.0, (-41.0, -20.9), (20.0, 41.0))}) == ([("paa3rr_h", "가장 음인 곳", 20.1), ("paa3rr_h", "가장 양인 곳", 21.0)], [("pvdf", "F: C–F", 21.0)]), "멈춤: 토막의 가장 음인 곳과 가장 양인 곳은 늘 본다 · 견주지 않는 자리는 적기만 한다")
+    chk(wide(w1(*A, -40.0, -25.0, (-40.0, -25.0), (-90.0, -60.0), -1)) == ([], []), "멈춤: 전하를 띤 토막의 가장 양인 곳은 페이지에 값을 안 적으므로 보지 않는다")
     # 지도
     with tempfile.TemporaryDirectory() as tmp:
         k = P * 0.5
@@ -530,6 +906,140 @@ def selftest():
                     said[v_] = re.findall(r"<text[^>]*>([^<]*)</text>", open(f_, encoding="utf-8").read())
             chk("−160 to −71 kcal/mol" in said[True] and not any("to −71" in w or "160" in w for w in said[False]) and all("here" in w for w in said.values()), "그림: --no-values 면 극값을 적지 않는다 · 이름표는 적는다")
             chk("0" in said[False] and any(w.startswith("−") for w in said[False]) and not any(w in said[False] for w in ("50", "100", "150")), "그림: 온통 음인 토막의 색 막대에는 음의 눈금만 있다")
+    # 모으기 · 돌리기 · 판독 (가짜 이완 잡 · 가짜 밀도)
+    import zn_funnel as F
+    with tempfile.TemporaryDirectory() as tmp:
+        keepers = F.parse_any, globals()["density"], globals()["rho_at"], globals()["pot_at"], globals()["fitted"]
+        F.parse_any = json.loads                                             # 가짜 출력은 JSON 한 줄이다
+        base = {"paa": [w.split() for w in AA.strip().split("\n")[2:]], "pvdf": [["C", 0, 0, 0], ["C", 1.52, 0, 0], ["F", 2.05, 1.25, 0], ["F", 2.05, -0.62, 1.08], ["H", 1.90, -0.60, -0.92], ["H", -0.4, 1.02, 0], ["H", -0.4, -0.51, 0.88], ["H", -0.4, -0.51, -0.88]],
+                "cell": [["C", 0, 0, 0], ["O", 1.42, 0, 0], ["H", 1.75, 0.91, 0], ["H", -0.4, 1.02, 0], ["H", -0.4, -0.51, 0.88], ["H", -0.4, -0.51, -0.88]]}
+        base["ion"] = base["paa"][:-1]
+        w1 = os.path.join(tmp, "w1")
+
+        def job(n, tag, e, kind="opt", stretch=0.0, what=None, w=w1, **k):
+            d = os.path.join(w, f"{n}__{tag}_{kind}")
+            os.makedirs(d, exist_ok=True)
+            f_ = os.path.join(d, os.path.basename(d))
+            at = [[a_[0], *(float(v) * (1 + stretch) for v in a_[1:])] for a_ in base[what or ("ion" if n.endswith("_m") else "paa" if n.startswith("paa") else n)]]
+            open(f_ + ".out", "w").write(json.dumps({"normal": True, "converged": True, "E": e, **k}))
+            open(f_ + "_final.xyz", "w").write(f"{len(at)}\nx\n" + "".join("%s %.6f %.6f %.6f\n" % tuple(a_) for a_ in at))
+            json.dump({"state": "done", "out_sha256": sha(f_ + ".out")}, open(os.path.join(d, "receipt.json"), "w"))
+        eV = 1 / HARTREE
+        job("paa3rr_h", "A1", -10.0), job("paa3rr_h", "A2", -10.0 + 0.04 * eV, stretch=0.05), job("paa3rr_h", "B1", -10.0 + 1e-6, stretch=0.001), job("paa3rr_h", "B2", -10.0 + 0.13 * eV, stretch=0.09), job("paa3rr_h", "A3", -10.4, stretch=0.2)
+        job("paa3mm_h", "A1", -10.0 + 0.06 * eV, stretch=0.12), job("paa3mm_h", "A2", -10.0 - 0.02 * eV, stretch=0.15), job("paa3mm_h", "A2", -10.0 + 0.03 * eV, kind="po", stretch=0.16)
+        for n_i in ("paa3rr_m", "paa3mm_m", "pvdf", "cell"):
+            job(n_i, "A1", -20.0)
+        row = lambda n, tag, g_, drop=(), push=(), left=(): {"종": n, "답": {"이름표": tag, "G": g_}, "민_것": {k_: "imag" for k_ in push}, "버린_것": {k_: "x" for k_ in drop}, "남은_잡": list(left)}      # noqa: E731
+        one, two = os.path.join(tmp, "r1.json"), os.path.join(tmp, "r2.json")
+        R1 = [row("paa3rr_h", "A2", -9.9, drop=["opt A3"]), row("paa3rr_m", "A1", -19.8), row("zn_paa3rr_m", "A1", -1.0)]
+        R2 = [row("paa3mm_h", "A1", -9.8, push=["fq A2"]), row("paa3mm_m", "A1", -19.9), row("pvdf", "A1", -19.9), row("cell", "A1", -19.9), row("paa3rr_h", "R1", -9.9)]
+        json.dump({"species": R1}, open(one, "w")), json.dump({"종": R2}, open(two, "w"))
+        w2 = os.path.join(tmp, "w2")
+        os.makedirs(w2)
+        for d_ in os.listdir(w1):                                            # 둘째 세트의 것은 다른 폴더에
+            if d_.startswith(("paa3mm", "pvdf", "cell")):
+                os.rename(os.path.join(w1, d_), os.path.join(w2, d_))
+        P_ = [f"zn_step2x={one}={w1}", f"zn_step3x={two}={w2}"]
+        d1 = os.path.join(tmp, "p1")
+        got = pick(d1, P_)
+        chk(list(got["paa_h"]["배좌"]) == ["paa_h", "paa_h__rr_A1", "paa_h__mm_A2", "paa_h__mm_A1"] and [v["잡"] for v in got["paa_h"]["배좌"].values()] == ["paa3rr_h__A2_opt", "paa3rr_h__A1_opt", "paa3mm_h__A2_po", "paa3mm_h__A1_opt"],
+            "모으기: 이 토막은 배열 rr 의 A2 가 대표 · 배열 둘을 합쳐 최저에서 0.10 eV 안 · 겹친 것은 하나로 · 밀어서 다시 이완한 것은 다시 한 것만 · 판독이 버린 것은 안 쓴다")
+        chk({g_: (d_["전하"], len(d_["배좌"])) for g_, d_ in got.items()} == {"pvdf": (0, 1), "paa_h": (0, 4), "cell": (0, 1), "paa_m": (-1, 1)} and all(sha(os.path.join(d1, n_i + ".xyz")) == s_["파일_sha256"] for d_ in got.values() for n_i, s_ in d_["배좌"].items()) and got["paa_m"]["배좌"]["paa_m"]["종"] == "paa3mm_m", "모으기: 토막마다의 전하와 배좌 수 · 구조의 지문 · 자유 에너지가 더 낮은 배열이 대표다")
+        d2 = os.path.join(tmp, "p2")
+        chk(refuses(lambda: pick(d1, P_), "이미 있다") and refuses(lambda: pick(d2, P_[:1]), "덜 모였다") and refuses(lambda: pick(d2, P_[:1] + [f"zn_step4x={one}={w1}"], ["paa_m"]), "세트 둘") and refuses(lambda: pick(d2, P_, ["x"]), "모르는 토막"), "⛔음성: 있는 폴더 · 빠진 종 · 세트 둘에서 이완한 종 · 모르는 토막이면 거부")
+        json.dump({"종": [dict(x, 남은_잡=["B1 이완"]) if x["종"] == "cell" else x for x in R2]}, open(two, "w"))
+        chk(refuses(lambda: pick(d2, P_), "아직 안 끝났거나"), "⛔음성: 안 끝난 종이 있으면 거부")
+        json.dump({"종": [dict(x, 답={"이름표": "A9", "G": -30.0}) if x["종"] == "cell" else x for x in R2]}, open(two, "w"))
+        chk(refuses(lambda: pick(d2, P_), "이완 목록에 없다"), "⛔음성: 답의 구조가 이완한 것 가운데 없으면 거부")
+        json.dump({"종": R2}, open(two, "w"))
+        o_ = os.path.join(w2, "cell__A1_opt", "cell__A1_opt.out")
+        was = open(o_).read()
+        open(o_, "w").write(was + " ")
+        chk(refuses(lambda: pick(d2, P_), "지문과 다르다") and not os.path.exists(d2), "⛔음성: 출력이 영수증의 지문과 다르면 거부하고 아무것도 안 남긴다")
+        open(o_, "w").write(was)
+        chk(list(pick(d2, P_, ["paa_m", "pvdf"])) == ["paa_m", "pvdf"], "모으기: 준비된 토막만 먼저 모을 수 있다")
+        # 가짜 밀도 — 원자마다의 구름과 점전하
+        calls = []
+
+        class Mol:
+            def __init__(s_, E_, X_):
+                s_.R, s_.Z = np.array(X_) / BOHR, np.array([ZNUM[e_] for e_ in E_], float)
+                s_.c = np.array([{"O": -0.4, "F": -0.2, "H": 0.1}.get(e_, 0.05) for e_ in E_])
+            atom_coords, atom_charges = lambda s_: s_.R, lambda s_: s_.Z
+
+        def den(E_, X_, q_, xc="r2scan", basis="def2-mtzvpp", grid=4):
+            calls.append(xc)
+            return Mol(E_, X_), {"r2scan": 1.0, "wb97x_v": 1.1}[xc], 1.0
+        cut = lambda P__: np.array_split(P__, len(P__) // 20000 + 1)      # noqa: E731
+        pot = lambda m_, D_, P__, k=0: np.concatenate([(D_ * m_.c / np.linalg.norm(p_[:, None] - m_.R[None], axis=-1)).sum(1) for p_ in cut(P__)])      # noqa: E731
+        globals().update(density=den, pot_at=pot, fitted=lambda m_, D_: lambda P__: pot(m_, D_, P__), rho_at=lambda m_, D_, P__: np.concatenate([(1e-3 * np.exp(-1.9 * (np.linalg.norm(p_[:, None] - m_.R[None], axis=-1) - 3.4))).sum(1) for p_ in cut(P__)]))
+        try:
+            hush = lambda *a_, **k_: None      # noqa: E731
+            chk(run(d1, stop=0, h=0.6, say=hush) is False and not calls, "돌리기: 정해 둔 시간이 지났으면 새 셈을 시작하지 않는다")
+            chk(refuses(lambda: gather([d1]), "아직 안 셈한"), "⛔음성: 덜 셈했으면 읽지 않는다")
+            chk(run(d1, h=0.6, say=hush) is True and calls.count("r2scan") == 7 and calls.count("wb97x_v") == 3 and sorted(os.listdir(os.path.join(d1, "iso"))) == sorted(f"{g_}.{e_}" for g_ in ("pvdf", "paa_h", "cell") for e_ in ("json", "npz")) and not os.path.exists(os.path.join(d1, "hybrid", "paa_m.json")),
+                "돌리기: 배좌마다 밀도 하나 (등치면 둘을 같은 밀도로) · 확인 둘은 중성 토막의 대표만")
+            n0 = len(calls)
+            run(d1, h=0.6, say=hush)
+            os.remove(os.path.join(d1, "iso", "cell.json"))
+            run(d1, h=0.6, say=hush)
+            chk(len(calls) == n0 + 1, "돌리기: 있는 것은 건너뛰고 빠진 것만 다시 한다")
+            g_ = gather([d1])
+            chk(set(g_["표"]) == set(GROUPS) and set(g_["표_0.002"]) == set(g_["표_혼성"]) == {"pvdf", "paa_h", "cell"} and g_["표"]["paa_h"]["배좌"] == 4 and abs(g_["표_혼성"]["pvdf"]["V_s,min"]["값"] / g_["표"]["pvdf"]["V_s,min"]["값"] - 1.1) < 0.01 and g_["배좌"]["paa_h__mm_A1"]["토막"] == "paa_h" and g_["배좌"]["cell"]["맞춤의_어긋남_최대"] == 0,
+                "판독: 표 셋이 저마다의 설정에서 온다 (혼성은 지어낸 밀도가 1.1 배) · 배좌마다의 값도 적는다")
+            globals()["WIDE"] = 1e-6
+            g_ = gather([d1])
+            globals()["WIDE"] = 20.0
+            chk({x_[0] for x_ in g_["벌어진_것"]} == {"paa_h"} and g_["크게_달라지는_자리"], "판독: 벌어진 폭은 배좌를 다 본 표에서 잰다 (확인 둘에는 대표 하나뿐이다)")
+            chk(refuses(lambda: gather([d1, d2]), "폴더 둘에"), "⛔음성: 같은 토막이 폴더 둘에 있으면 읽지 않는다")
+            js = os.path.join(d1, "iso", "pvdf.json")
+            old = open(js, encoding="utf-8").read()
+            open(js, "w", encoding="utf-8").write(old.replace('"등치면": 0.002', '"등치면": 0.001'))
+            bad1 = refuses(lambda: gather([d1]), "다른 설정")
+            open(js, "w", encoding="utf-8").write(old)
+            xf = os.path.join(d1, "paa_h__rr_A1.xyz")
+            keep_ = open(xf, encoding="utf-8").read()
+            open(xf, "w", encoding="utf-8").write(keep_.replace("0.10", "0.11", 1))
+            chk(bad1 and refuses(lambda: gather([d1]), "PICK.json 과 다르다") and refuses(lambda: run(d1, say=hush), "PICK.json 과 다르다"), "⛔음성: 설정이 다른 기록이나 바뀐 구조를 섞지 않는다")
+            open(xf, "w", encoding="utf-8").write(keep_)
+            k1 = os.path.join(tmp, "kept")
+            chk(keep([d1], k1) == 7 and json.load(open(os.path.join(k1, "INDEX.json"), encoding="utf-8"))["종"]["paa_h"]["잡"] == "paa3rr_h__A2_opt" and len(os.listdir(k1)) == 8 and refuses(lambda: keep([d1], k1), "이미 있다"), "구조 남기기: 배좌 전부와 어디서 왔는지 · 있는 폴더에는 안 쓴다")
+            # cube 를 되읽는다
+            L_ = open(os.path.join(d1, "cube", "pvdf_potential.cube"), encoding="ascii").read().split("\n")
+            na, o0 = int(L_[2].split()[0]), np.array(L_[2].split()[1:], float)
+            ax_ = [(int(x_.split()[0]), np.array(x_.split()[1:], float)) for x_ in L_[3:6]]
+            v_ = np.array(" ".join(L_[6 + na:]).split(), float)
+            at_ = np.array([x_.split() for x_ in L_[6:6 + na]], float)
+            E_, X_ = read_xyz(os.path.join(d1, "pvdf.xyz"))
+            i3 = (3, 5, 7)
+            pt = o0 + sum(i3[k_] * ax_[k_][1] for k_ in range(3))
+            chk(len(v_) == ax_[0][0] * ax_[1][0] * ax_[2][0] and np.allclose(at_[:, 2:] * BOHR, X_, atol=1e-5) and list(at_[:, 0]) == [ZNUM[e_] for e_ in E_] and abs(v_.reshape([x_[0] for x_ in ax_])[i3] / pot(Mol(E_, X_), 1.0, pt[None])[0] - 1) < 1e-3, "cube: 되읽으면 원자 자리와 격자점의 값이 같다")
+            try:
+                import matplotlib  # noqa: F401
+            except ImportError:
+                print("  — 조각 그림: 이 파이썬에 matplotlib 이 없어 건너뛰었다")
+            else:
+                pics = os.path.join(tmp, "maps")
+                lims = maps([d1], pics, dpi=50)
+                from PIL import Image
+                size = {n_i: Image.open(os.path.join(pics, n_i + ".png")).size for n_i in ("pvdf", "paa_h", "cell")}
+                chk(lims[0] == 50 and lims[-1] % 20 == 0 and len(set(size.values())) == 1 and {"paa_m.png", "bar_0.png", "bar_-1.png", "neutral.png", "charged.png"} <= set(os.listdir(pics)), "조각 그림: 중성 셋은 크기도 눈금도 하나 · 전하가 있는 것은 따로 · 모아 그린 두 장")
+                chk(refuses(lambda: maps([d1], pics, marks=[("x", 0, "here", 0, 0)]), "그림에 없다"), "⛔음성: 그림에 없는 토막에 이름표를 달지 않는다")
+                z1, z2 = (os.path.join(tmp, f"{k_}.zip") for k_ in "ab")
+                n1, n2 = (bundle([d1], pics, "2026-01-02", z_) for z_ in (z1, z2))
+                names_ = zipfile.ZipFile(z1).namelist()
+                chk(n1 == n2 == 10 and sha(z1) == sha(z2) and names_[0] == "zn_esp_maps_2026_01_02/README.txt" and sum(x_.endswith(".cube") for x_ in names_) == 8 and zipfile.ZipFile(z1).read(names_[0]).isascii() and {i_.date_time for i_ in zipfile.ZipFile(z1).infolist()} == {(2026, 1, 2, 0, 0, 0)}, "묶음: 그림 둘 · cube 여덟 · 설명 · 다시 묶어도 같은 파일")
+                chk(refuses(lambda: bundle([d2], pics, "2026-01-02", z1), "cube 가 없다"), "⛔음성: cube 가 없으면 묶지 않는다")
+        finally:
+            F.parse_any, globals()["density"], globals()["rho_at"], globals()["pot_at"], globals()["fitted"] = keepers
+    # 극값의 점 — 공 하나 (앞이 음 · 뒤가 양)
+    ball = dict(P=P, T=T, V=-P[:, 2], X=np.zeros((1, 3)), E=np.array(["O"]), own=np.zeros(len(P), int))
+    s1 = spots(ball, lambda Q_: Q_)
+    chk([(round(v_), k_) for v_, k_, _ in s1] == [(-5, 0), (5, 1)] and np.abs(s1[0][2]).max() < 0.3, "극값의 점: 앞을 보는 것은 앞 그림에 · 뒤를 보는 것은 뒤 그림에")
+    big_ = dict(ball, P=np.vstack([P, P * 0.2]), T=np.vstack([T, T + len(P)]), V=np.r_[np.zeros(len(P)), np.where(np.arange(len(P)) == 7, -9.0, 1.0)])
+    chk([k_ for _, k_, _ in spots(big_, lambda Q_: Q_)] == [None, None], "⛔음성: 앞뒤 어느 쪽에서도 다른 겉면에 가리는 점은 찍지 않는다")
+    y = toy()
+    chk(y["순서"]["말"] == "paa_h 쪽이 더 음이다" and not y["벌어진_것"] and toy(f=(-21, -40, -17))["벌어진_것"] == [["pvdf", "가장 음인 곳", 23], ["pvdf", "F: C–F", 23]] and [toy(hydroxyl=(-12, -33, -11))[k_] for k_ in ("벌어진_것", "크게_달라지는_자리")] == [[], [["paa_h", "O: COOH, O–H", 22]]] and toy(acid=(52, 53, 75))["벌어진_것"] == [["paa_h", "가장 양인 곳", 23]] and order({"main": {k_: v_ for k_, v_ in y["표"].items() if k_ != "pvdf"}, "iso": y["표_0.002"], "hybrid": y["표_혼성"]}, *ASK)[0] == "값이 다 있지 않다", "시험용 판독: 순서와 벌어진 것이 같은 규칙에서 나온다 · 토막이 없으면 '값이 다 있지 않다'")
     # 밀도 — pyscf 가 있을 때만
     try:
         import pyscf  # noqa: F401
@@ -579,20 +1089,59 @@ def main():
     d.add_argument("--lim", type=float, default=50.0)
     d.add_argument("--mark", nargs=5, action="append", default=[], metavar=("이름", "원자", "글", "x", "y"))
     d.add_argument("--no-values", action="store_true", help="극값을 적지 않는다 (표를 내기 전의 미리 보기)")
+    p = sub.add_parser("pick")
+    p.add_argument("dest")
+    p.add_argument("parts", nargs="+", metavar="세트=판독 JSON=푼 폴더[,…]")
+    p.add_argument("--only", nargs="+")
+    r = sub.add_parser("run")
+    r.add_argument("dest")
+    r.add_argument("--stop", type=float, help="이 초가 지나면 새 셈을 시작하지 않는다")
+    g = sub.add_parser("read")
+    g.add_argument("dests", nargs="+")
+    g.add_argument("--json", required=True)
+    k = sub.add_parser("keep")
+    k.add_argument("dests", nargs="+")
+    k.add_argument("--to", required=True)
+    m = sub.add_parser("maps")
+    m.add_argument("dests", nargs="+")
+    m.add_argument("--out", required=True)
+    m.add_argument("--marks", help="[[토막, 원자 번호, 글, x, y], …] 를 담은 JSON")
+    b = sub.add_parser("bundle")
+    b.add_argument("dests", nargs="+")
+    b.add_argument("--maps", required=True)
+    b.add_argument("--date", required=True)
+    b.add_argument("--out", required=True)
     a = ap.parse_args()
     try:
-        if a.cmd == "calc":
+        if a.cmd == "pick":
+            for g, d in pick(a.dest, a.parts, a.only).items():
+                print(f"  {g}: 이완이 끝난 구조 {d['이완이_끝난_구조']} → 쓸 배좌 {len(d['배좌'])}")
+        elif a.cmd == "run":
+            return 0 if run(a.dest, a.stop) else 124
+        elif a.cmd == "read":
+            d = gather(a.dests)
+            print("\n".join(show(d["표"])))
+            print("순서: " + d["순서"]["말"] + (" — " + " · ".join(d["순서"]["까닭"]) if d["순서"]["까닭"] else ""))
+            for g_, s_, v_ in d["크게_달라지는_자리"]:
+                print(f"  모양에 따라 크게 달라지는 자리 (페이지에 적는다): {g_} · {s_} · {v_:g} kcal/mol")
+            if d["벌어진_것"]:
+                print(f"⛔ 배좌 사이가 {WIDE:g} kcal/mol 보다 벌어졌다 — 멈추고 사용자에게 묻는 때다 (판독 파일은 안 썼다): {d['벌어진_것']}")
+                return 1
+            open(a.json, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+        elif a.cmd == "keep":
+            print(f"구조 {keep(a.dests, a.to)} 개 → {a.to}")
+        elif a.cmd == "maps":
+            print("그렸다 · 눈금 ±" + " · ±".join(f"{v:g}" for v in maps(a.dests, a.out, json.load(open(a.marks, encoding="utf-8")) if a.marks else ()).values()))
+        elif a.cmd == "bundle":
+            print(f"묶었다: 파일 {bundle(a.dests, a.maps, a.date, a.out)} · {os.path.getsize(a.out) / 1e6:.1f} MB")
+        elif a.cmd == "calc":
             os.makedirs(a.out, exist_ok=True)
             for f in a.xyz:
                 n = os.path.splitext(os.path.basename(f))[0]
                 if os.path.exists(os.path.join(a.out, n + ".json")):
                     print(f"  {n}: 이미 있다 — 건너뛴다")
                     continue
-                E, X = read_xyz(f)
-                r, s = calc(E, X, a.q, a.h, iso=a.iso, xc=a.xc, basis=a.basis)
-                np.savez_compressed(os.path.join(a.out, n + ".npz"), **s)
-                r = {"이름": n, "범함수": a.xc, "기저": a.basis, "등치면": a.iso, **r}
-                open(os.path.join(a.out, n + ".json"), "w", encoding="utf-8").write(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+                r = save(a.out, n, *read_xyz(f), a.q, a.h, a.iso, a.xc, a.basis)
                 print(f"  {n}: 원자 {r['원자']} · 겉면 점 {r['점']} · 끝", flush=True)       # 값은 table 이 낸다
         elif a.cmd == "table":
             recs = {}
@@ -612,8 +1161,8 @@ def main():
         else:
             draw(a.dir, a.names, a.titles or a.names, a.out, a.lim, values=not a.no_values, marks=[(m, int(i), w, float(x), float(y)) for m, i, w, x, y in a.mark])
             print(f"그렸다: {a.out}")
-    except Refuse as x:
-        print(f"⛔ {x}")
+    except (Refuse, OSError, KeyError) as x:
+        print(f"⛔ {x if isinstance(x, Refuse) else repr(x)}")
         return 2
     return 0
 
