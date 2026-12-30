@@ -345,7 +345,7 @@ class Program(unittest.TestCase):
             self.assertAlmostEqual(legs[i], 4000 * math.log(a / b), delta=60)          # 1/e in every 4000 steps, whole frames
         free = [q["v"] for q in opened if q["mode"] == "free"]
         self.assertAlmostEqual(free[-1], 0.001 * Spring.WAVE, delta=1e-4 * Spring.WAVE)
-        self.assertLess(max(np.diff(free)), 0.06 * 0.001 * Spring.WAVE)                 # it sets out softly
+        self.assertLess(max([free[0]] + list(np.diff(free))), 0.06 * 0.001 * Spring.WAVE)      # it sets out softly
 
     def test_twice_as_slow_is_twice_as_long(self):
         spring, steps = Spring(), []
@@ -708,6 +708,10 @@ class Map(Case):
         only = R.bonds_of_state(bed, mx, sim.z_lid, energy_j_m2={"AM-SE": 0.5, "SE-SE": 0.0})
         there = only["to"] >= 0
         self.assertTrue((am[bed.mbody[there]] != am[only["to"][there]]).all() and there.any())
+        soft = R.bonds_of_state(bed, mx, sim.z_lid, energy_j_m2=0.28, kinds=("SE-SE",))
+        there = soft["to"] >= 0
+        self.assertFalse((am[bed.mbody[there]] | am[soft["to"][there]]).any())
+        self.assertGreater(there.sum(), 0)
         with self.assertRaises(ValueError):
             R.bonds_of_state(bed, mx, sim.z_lid)
 
@@ -794,8 +798,7 @@ MUTANTS = {
     "the unit is not used": ("max(1, round(release.fold_steps * unit))", "release.fold_steps", "Program.test_twice_as_slow_is_twice_as_long"),
     "a hold that ended early goes on": ("                self.s.update({k: q for k, q in s.items() if k in self.s and k not in self.OURS})\n                self._open()\n",
                                         "                super().restore({**self.OURS, \"stops\": [], **{k: q for k, q in s.items() if k in self.s}})\n", "Program.test_it_opens_from_the_end_of_other_programs"),
-    "height from after the first step": ("            self.s.update(z_start=float(z), z=float(z))\n        return super().move(z, v)",
-                                         "            self.s.update(z_start=float(super().move(z, 40.0 * v)), z=float(z))\n        return super().move(z, v)", "Program.test_it_opens_from_the_end_of_other_programs"),
+    "height from somewhere else": ("self.s.update(z_start=float(z), z=float(z))", "self.s.update(z_start=float(z) + 1e-9, z=float(z))", "Program.test_it_opens_from_the_end_of_other_programs"),
     "a cut forgets the window": ("        self.s = dict(s)\n\n    def report", "        self.s = dict(s, window=None)\n\n    def report", "Program.test_cut_after_any_frame_it_goes_on_as_if_nothing_had_happened"),
     "stops that are over may change": ("if list(s[\"stops\"]) and", "if False and", "Program.test_what_is_refused"),
 }

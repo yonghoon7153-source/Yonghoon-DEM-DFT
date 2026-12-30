@@ -1,0 +1,37 @@
+일부러 낸 고장과 그 시험 (scripts/test_suyoung_3d_release_dev.py --mutants) · 2026-12-31 · 첫 번에 놓친 넷은 시험을 고친 뒤의 줄
+red: ties never pull: NodeLaw.test_random_nodes_obey_the_law: AssertionError: 2.8704832407740275 not less than 1e-05
+red: ties never pull: NodeLaw.test_two_bodies_by_hand: AssertionError: 
+red: ties pull without end: NodeLaw.test_random_nodes_obey_the_law: AssertionError: 23.970914403729964 not less than 1e-05
+red: ties close a gap: NodeLaw.test_random_nodes_obey_the_law: AssertionError: 3.1046444323030586 not less than 1e-05
+red: as strong sideways whatever shear says: NodeLaw.test_random_nodes_obey_the_law: AssertionError: 1.0316883231901228 not less than 1e-05
+red: a pull makes friction: NodeLaw.test_random_nodes_obey_the_law: AssertionError: 0.7458904566271511 not less than 1e-05
+red: both sides count whole: Ties.test_they_part_at_the_strength: AssertionError: 2.000000185155292 != 1.0 within 0.03 delta (1.000000185155292 difference)
+red: what a node cannot use is lost: Ties.test_they_part_at_the_strength: AssertionError: 0.9687500099389568 != 1.0 within 0.03 delta (0.03124999006104323 difference)
+red: strength per step, not per time: Ties.test_they_part_at_the_strength: AssertionError: 0.9133464621474033 != 1.0 within 0.03 delta (0.08665353785259666 difference)
+red: area in box units: Ties.test_they_part_at_the_strength: AssertionError: 3.000000065077904 != 1.0 within 0.03 delta (2.000000065077904 difference)
+red: ties never let go: Ties.test_they_part_at_the_strength: AssertionError: unexpectedly None
+red: ties let go at once: Ties.test_the_energy_it_takes_and_then_they_are_free: AssertionError: 0.0019731711655603915 != 1.0 within 0.05 delta (0.9980268288344396 difference)
+red: a slide does not wear a tie: Ties.test_they_part_at_the_strength: AssertionError: unexpectedly None
+red: work of the ties not booked: Ties.test_the_energy_it_takes_and_then_they_are_free: AssertionError: 0.0 != 1.0 within 0.05 delta (1.0 difference)
+red: a state forgets what has let go: Ties.test_a_state_on_the_disk_keeps_them: AssertionError: 
+red: a state forgets how far a tie has opened: Ties.test_a_state_on_the_disk_keeps_them: AssertionError: 
+red: ties not among the settings: Ties.test_a_state_on_the_disk_keeps_them: AssertionError: Refused not raised
+red: energy in the wrong unit: Map.test_ties_are_the_contacts_of_the_reader: AssertionError: 
+red: radius from the area of one side: Map.test_ties_are_the_contacts_of_the_reader: AssertionError: 
+red: area of a triangle counted at every corner: Map.test_ties_are_the_contacts_of_the_reader: AssertionError: 0.8265928835856996 != 0.27553096119523324 within 0.0005107027960141798 delta (0.5510619223904664 difference)
+red: yz and xz exchanged: Stress.test_sums_against_numpy: AssertionError: 0.0005211922055737014 not less than 1e-05
+red: a wider slice: Stress.test_sums_against_numpy: AssertionError: 0.001648506801621829 not less than 1e-05
+red: solid as poured: Stress.test_sums_against_numpy: AssertionError: 
+red: stress without the volume part: Stress.test_sums_against_numpy: AssertionError: 7.125358773158637e-05 not less than 1e-05
+red: the load asked for falls twice as fast: Program.test_loads_heights_and_speeds: AssertionError: 2220 != 4394.449154672438 within 60 delta (2174.4491546724385 difference)
+red: the whole rest is read: Program.test_loads_heights_and_speeds: AssertionError: 1.0118408154264495 != 1.0 within 0.01 delta (0.011840815426449547 difference)
+red: the servo does not follow the softer bed: Program.test_loads_heights_and_speeds: AssertionError: 2.1745784926822544 != 1.0 within 0.01 delta (1.1745784926822544 difference)
+red: no limit to the speed: Program.test_loads_heights_and_speeds: AssertionError: -6.75835442701015e-14 not greater than or equal to 0.0
+red: the unit is not used: Program.test_twice_as_slow_is_twice_as_long: AssertionError: 37640 != 51280 within 1 delta (13640 difference)
+red: a hold that ended early goes on: Program.test_it_opens_from_the_end_of_other_programs: AssertionError: Tuples differ: ('unload', None) != ('unload', 'go')
+red: a cut forgets the window: Program.test_cut_after_any_frame_it_goes_on_as_if_nothing_had_happened: AssertionError: {'end[388 chars].10000099940998623, 'p_low_gpa': 0.10000097611[715 chars]14}]} != {'end[388 chars].10002147504133872, 'p_low_gpa': 0.10000097
+red: stops that are over may change: Program.test_what_is_refused: AssertionError: Refused not raised
+red: pressing wears a tie: Ties.test_coming_together_does_not_wear_them: AssertionError: False is not true
+red: all kinds tied: Map.test_ties_are_the_contacts_of_the_reader: AssertionError: True is not false
+red: the last opening starts with a jerk: Program.test_loads_heights_and_speeds: AssertionError: 0.006 not less than 0.00036
+red: height from somewhere else: Program.test_it_opens_from_the_end_of_other_programs: AssertionError: 0.8291310699135215 != 0.8291310689135214 within 1e-12 delta (1.000000082740371e-09 difference)
