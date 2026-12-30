@@ -1,5 +1,5 @@
 # 근거 지도 (docs/design_basis.md) 의 숫자가 선 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (그대로) · 검사 = scripts/check_method_discipline.py 규칙 P
-# 논문 가지 판 b8d947f0d
+# 논문 가지 판 25f5dd5eb
 ai2011_rolling_resistance_contact_models_dem	114	준정적 계에서 *"non-stop oscillating torque"* · *"should be used with care"* · Δt 가 *"sufficiently small"* (p.279)
 alabdali2023_cgmd_wet_manufacturing_ssb_cathode	136	**0.005 S m⁻¹** (= **0.05 mS/cm**)
 alizadeh2018_dem_adhesion_calibration_segregation_heap	95	Γ_EP ≅ **2γ_PEG = 0.086 J m⁻²**
@@ -790,12 +790,20 @@ zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction	25	| 단단한
 liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	122	| LPSC 기공 % `[판독]` | 17.91 | 16.94 | 15.51 | 12.94 | 12.20 | **10.95** |
 audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	285	속 입자 50 개 (EV) + 둘레 입자 296 개 = 346 개
 audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	287	메시는 Fig. 1 에 보이는 것 하나다
+chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle	32	1C 100 회에 6.32 µm 62.6 % ↔ 0.49 µm 94.4 % ↔ 0.25 µm 94.9 %
+guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing	98	**D50 0.90 · D90 1.46 µm** · D10 0.71 µm
+jeong2024_operando_densification_chemomechanics_se_size_composite_cathode	113	*"LPSC-L exhibits greater aggregation effects"* (p.2)
+kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl	107	D10 1.43 · **D50 2.94** · D90 5.5 µm
 li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	73	≈ **12.5 요소 / 지름**
 li2022_mpfem_3d_soft_hard_composite_compaction_vibration_unloading	74	≈50 개
 martin2003_unloading_powder_compacts_springback_tensile_strength_dem	275	힘 0 에서 a/a0 0.31–0.69 · 접촉 손실 16–35 % · 되돌아옴 배수 0.95–0.72 · p_f ≈0.3–7 MPa
 miss2026_insitu_conductivity_porosity_pressure_compaction	334	CAM 의 7.9 % 는 **위 끝 · 불확실**
 nairn2020_mpm_contact_logistic_regression_normal_separation_xpic	24	LR 은 0.01 칸 안, DF 는 0.01 (격자선 위) ↔ 0.28 칸 (칸 가운데), CP 0.8 은 0.07 ↔ 0.31, 속도만 보면 0.93 ↔ 1.43 칸 이르다
+schlautmann2023_se_particle_size_composite_transport	217	S 는 노란 SE 가 잘게 흩어져 있고, L·XL 은 **수십 µm 급 노란 섬**이 보인다
 schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	24	**빼지 않고 50 MPa 로 내리면 −44 ~ −48 %** (2 MPa 까지면 −69 ~ −87 %) · **2 MPa 까지 뺐다가 50 MPa 를 다시 걸면 −67 ~ −76 %**
 schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode	25	**−1 ~ +6 %** (−14 ~ −42 %) · **−15 ~ −23 %** (복합 넷)
+tailored_cathode_microstructure_low_pressure_assb	84	**coarse-LPSC = LPSC 심한 응집·NCM811 주위 불균일 분포**
 yano2024_eepa_binary_mixture_plasticity_compression_dem	157	0.038 · 3.8 % | 0.037 · 3.8 % | 0.028 · 2.9 % | 0.029 · 3.0 %
+zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb	10	1 µm 아래가 ≈74 %, 1–10 µm 가 ≈26 % 인 두 봉우리 가루다
+zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb	113	**아니다.** 0.25C 용량과 첫 효율은 48 분, 0.5–5C 용량과 수명은 36 분이 가장 좋다
 zhou2019_mpfem_2d_copper_powder_die_compaction_release	119	*"When the pressure is completely removed, the bottom of the compact cracked due to the absence of any binder."*
