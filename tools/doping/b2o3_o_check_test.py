@@ -5,6 +5,7 @@
 
 장난감 세계: 원자마다 자기 자리로 당기는 용수철 + 산소가 앉은 꼭짓점마다의 에너지. 'UMA' 와 'DFT' 는 용수철의 세기 · 자리 · 꼭짓점 에너지가 조금씩 다르다 — 그래서 답 (가장 낮은 것 · 두 꼴의 차) 을 따로 셈할 수 있다.
 ⛔ 못 하는 것: 진짜 UMA · QE 의 값 · 속도 · 메모리 · 수렴은 못 본다.
+도구를 63 곳에서 일부러 깨 보고, 시험이 못 잡던 열 곳의 시험을 더했다 (2026-12-31 · 결과 전). 남은 한 곳 (다른 입력으로 돈 앞데우기를 받는 것) 은 metal_site.judge 가 입력이 다르면 늘 끊긴 것으로 돌려줘서 일어나지 않는다.
 """
 import contextlib
 import io
@@ -245,6 +246,9 @@ def selftest():
     f = [X.place(s, x, cell, p) for p in (P2[0], next(p for p in P2 if sum(dict(X.corners(s, x, cell))[a] == 'B' for a in p) == 1), next(p for p in P2 if all(dict(X.corners(s, x, cell))[a] == 'B' for a in p)))]
     t('놓은 뒤의 꼴: P · 섞임 · B', [X.family(a, b, cell) for a, b in f] == ['P', 'M', 'B'])
     t('놓아도 조성이 같고 산소의 결합 길이가 정한 값이다', all(sorted(a) == sorted(sym) for a, _ in f) and all(abs(np.linalg.norm(w[1]) - X.BOND[f[2][0][w[0]], 'O']) < 1e-9 for a, w in X.owners(*f[2], cell).items() if f[2][0][a] == 'O'))
+    s1, x1 = X.place(sym, pos, cell, X.placements(sym, pos, cell, (3,))[0])
+    w0, o0 = X.owners(sym, pos, cell), [i for i, e in enumerate(sym) if e == 'O']
+    t('산소가 이미 있는 구조에 바로 놓아도 산소는 셋이고, 옛 산소 자리는 S 의 결합 길이다', sorted(s1) == sorted(sym) and X.family(s1, x1, cell) == 'B' and all(s1[i] == 'S' and abs(np.linalg.norm(X.mic(x1[i] - x1[w0[i][0]], cell)) - X.BOND['P', 'S']) < 1e-9 for i in o0))
     t('다른 산소 자리에는 없던 충돌이 없다', min(M.closest(M.atoms(*X.place(s, x, cell, p), cell)) for p in q) > 1.3)
     y = pos.copy()
     o = sym.index('O')
@@ -286,6 +290,18 @@ def selftest():
     bad2 = [dict(pos=W.ref(sym).tolist(), E=0.0, F=(0 * W.shift).tolist()), dict(pos=(W.ref(sym) + 10 * W.shift).tolist(), E=5.0, F=(-W.kd * 10 * W.shift).tolist())]
     g = X.shortcut(calc, sym, cell, bad2)
     t('지름길: 마지막 걸음이 더 높으면 낮은 쪽에서 다시 시작한다', g['base'] == 0 and g['state'] == 'done')
+    mid = World(inp, shift=0.3)
+    r0, u0 = mid.ref(sym), mid.shift / 0.3
+    two = [dict(pos=x_.tolist(), E=e_, F=mid.energy(sym, x_, cell, dft=True)[1].tolist()) for x_, e_ in ((r0, 0.0), (r0 + 0.1 * u0, 1.0))]
+    a1, a2 = X.shortcut(mid.uma(), sym, cell, two[:1]), X.shortcut(mid.uma(), sym, cell, two)
+    t('지름길: 마지막 걸음이 더 높으면 그 걸음의 반에서 끊는다', a1['state'] == 'step' and a1['move'] > 0.29 and a2['base'] == 0 and a2['state'] == 'edge' and a2['move'] < 0.25, f"{a1['state']} {a1['move']:.3f} · {a2['state']} {a2['move']:.3f}")
+    left_ = X.shortcut(calc, sym, cell, D[:1], tol=9)['pred']
+    t('지름길: 남은 양이 문턱보다 크면 끝났다고 하지 않는다 (문턱의 세 배 · 문턱 아래)', X.shortcut(calc, sym, cell, D[:1], tol=left_ / 3)['state'] == 'step' and X.shortcut(calc, sym, cell, D[:1], tol=1.01 * left_)['state'] == 'done')
+
+    # ── 고르기 (기록만 지어 넣는다)
+    al = {k_: dict(task=k_, state='ok', fam=f_, E=e_) for k_, f_, e_ in (('a1/3.0', 'B', -0.90), ('a1/3.1', 'B', -1.00), ('a1/3.2', 'B', -0.95), ('a1/0.0', 'P', 0.30))}
+    T_ = X.targets(X.Run(dict(al, j=dict(E=0.0)), {}, inp, {}))
+    t('대상: B 꼴에서는 가장 낮은 것이 첫째다', [(z, r_ and r_['task']) for z, r_ in T_][:2] == [('J', None), ('B1', 'a1/3.1')] and dict(T_).get('B2', dict(task='a1/3.2'))['task'] == 'a1/3.2', str([(z, r_ and r_['task']) for z, r_ in T_]))
 
     # ── 말하는 규칙
     v = lambda D, dv=(0, 0), left=0.0: X.verdict(0.0, D, dv, left)[:2]
@@ -308,6 +324,10 @@ def selftest():
         for e in X.COMP:
             fl[e] = os.path.join(td, e + '.UPF')
             open(fl[e], 'w').write(fake_upf(e))
+        r_ = os.path.join(td, 'flat.UPF')
+        open(r_, 'w').write(''.join(f"<{k_}>{' '.join(map(str, v_))}</{k_}>" for k_, v_ in (('PP_R', range(14)), ('PP_RAB', [1] * 14), ('PP_RHOATOM', [3] * 14))))
+        z = X.upf_rho(r_)
+        t('유사퍼텐셜의 원자 전하: 10 bohr 까지 · 심프슨 무게 1 4 2 … 4 1', z[0].tolist() == list(range(11)) and np.allclose(z[1], [1, 4, 2, 4, 2, 4, 2, 4, 2, 4, 1]), str(z[1]))
         m = mills()
         a_ = cell / M.BOHR_A
         got = X.atoms_rho(m, 2 * np.pi * np.linalg.inv(a_).T, abs(np.linalg.det(a_)), sym, pos @ np.linalg.inv(cell), fl)
@@ -399,6 +419,11 @@ def selftest():
                 run = X.load_run(R)
                 T = [z for z, _ in X.targets(run)]
                 t('대상: 6월 구조가 처음 · B 꼴이 다음', T[:2] == ['J', 'B1'], str(T))
+                t('6월 구조의 첫 단일점은 6월에 DFT 로 이완한 좌표 그대로다 (UMA 로 다시 이완한 것이 아니다)', np.abs(np.asarray(X.geometry(run, 'J', 0)[1]) - pos).max() < 1e-7 and np.abs(np.asarray(run.uma['j']['pos']) - pos).max() > 1e-3 and np.abs(np.asarray(run.sps('J')[0]['pos']) - pos).max() < 1e-7)
+                h_ = {z: X.job_of(run, z) for z in ('h1', 'h2', 'h3')}
+                t('훑기의 틀은 산소가 없는 구조에서 이완한다', all(z['sym'].count('O') == 0 and z['sym'].count('S') == 44 and z['do'] == 'relax' for z in h_.values()) and all(abs(np.linalg.norm(w_[1]) - X.BOND[h_['h1']['sym'][w_[0]], 'S']) < 1e-6 for i, w_ in X.owners(h_['h1']['sym'], h_['h1']['pos'], cell).items() if w_ and i in [k_ for k_, e in enumerate(run.uma['j']['sym']) if e == 'O']))
+                ev, s_ = {z: X.value(run, z) for z in T}, {z: run.sps(z) for z in T}
+                t('값은 가장 낮은 단일점에서 남은 양의 어림을 뺀 것이다', all(abs(ev[z]['E'] - (min(q_['E'] for q_ in s_[z]) - run.uma[f'g/{z}.{len(s_[z]) - 1}']['pred'])) < 1e-9 and ev[z]['left'] >= 0 for z in T) and abs(ev['J']['E'] - W.energy(sym, W.ref(sym) + W.shift, cell, dft=True)[0]) < 0.01, str({z: v_['E'] for z, v_ in ev.items()}))
                 t('대상마다 단일점이 여덟 번 안에 끝난다 · 앞의 전하에서 잇는다', all(1 <= len(run.sps(z)) <= X.N_MAX and all(s_['way'] == 'next' for s_ in run.sps(z)) for z in T) and [z['job'] for z in M.jsonl(os.path.join(R, 'warm.jsonl'))] == [f'{z}/0' for z in T], str(M.jsonl(os.path.join(R, 'warm.jsonl'))))
                 t('끝난 대상의 파동함수와 전하는 지운다', not any(os.path.exists(os.path.join(R, 'dft', z, f_)) for z in T for f_ in ('tmp', 'last.save', 'last.json')))
                 r = X.read_out(run)
@@ -435,6 +460,14 @@ def selftest():
                 (kind, what, _), log = play(q_, W, tamper={'only': 'electron_maxstep = 15\n', 'J/0': dict(acc=5.0)}, stop=lambda run: 'J/0' in run.dft)
                 run3 = X.load_run(q_)
                 t('앞데우기가 거친 앞부분을 못 지났으면 12월의 길로 끝까지 푼다', run3.dft['J/0']['way'] == 'first' and [z['way'] for z in run3.bad] == ['warm'] and not M.jsonl(os.path.join(q_, 'warm.jsonl')), str(run3.bad))
+                q_ = branch('cut', pre)
+                d = X.prep(q_, 'J/0')
+                s_ = open(os.path.join(d, 'x.in'), encoding='utf-8').read()
+                o_ = fake_out(W, s_, [md[e] for e in dict.fromkeys(M.read_in(s_)[0])])
+                open(os.path.join(d, 'x.out'), 'w').write(o_[:o_.index('     convergence NOT')] + '     Error in routine cdiaghg (1):\n     problems computing cholesky\n')
+                fake_save(d, *M.read_in(s_), 'J/0 warm')
+                w_ = X.done(q_, 'J/0')
+                t('⛔음성: 앞데우기가 도중에 끊기면 앞데우기를 마친 것으로 치지 않는다', 'electron_maxstep = 15' in s_ and not M.jsonl(os.path.join(q_, 'warm.jsonl')) and [z['kind'] for z in M.jsonl(os.path.join(q_, 'bad.jsonl'))] == ['crash'] and '다시 한다' in w_, w_)
                 q_ = branch('crash', pre)
                 (kind, what, _), log = play(q_, W, tamper={'J/0': dict(error=1)})
                 t('⛔음성: 네 번 끊기면 멈춘다', kind == 'STOP' and '4 번 끊겼다' in what and len(M.jsonl(os.path.join(q_, 'bad.jsonl'))) == 4, str(what))
@@ -506,6 +539,9 @@ def selftest():
                 f_ = os.path.join(R, 'pseudo', X.PP['O'][0])
                 open(f_, 'a').write('x')
                 stops('⛔음성: 유사퍼텐셜이 바뀌면 잇지 않는다', lambda: X.init(ip, R, os.path.join(td, 'pp')), '유사퍼텐셜이 바뀌었다')
+                shutil.copytree(os.path.join(td, 'pp'), os.path.join(td, 'pp2'))
+                open(os.path.join(td, 'pp2', X.PP['B'][0]), 'a').write('x')
+                stops('⛔음성: 유사퍼텐셜이 12월에 쓴 파일과 다르면 시작하지 않는다', lambda: X.init(ip, os.path.join(td, 'new2'), os.path.join(td, 'pp2')), '다르다')
                 stops('⛔음성: 없는 유사퍼텐셜이면 시작하지 않는다', lambda: X.init(ip, os.path.join(td, 'new'), os.path.join(td, 'none')), '유사퍼텐셜')
         finally:
             X.PP = old
