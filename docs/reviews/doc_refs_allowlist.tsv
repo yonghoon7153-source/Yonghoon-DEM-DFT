@@ -604,3 +604,5 @@ E/edges.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_
 E/official.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/official.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
 return_436862/r3_summary.json	external	리포 안 docs/data/coating_stage3b0_r3_20261229/return_436862/r3_summary.json (같은 파일)	agy 판정문 원문 그대로 (Antigravity · 12-29 COAT3B0R3-HOLD-1229 반입 · 줄인 상대 표기 · 우리가 고치지 않는 파일)
 return_436862/SHA256SUMS.txt	external	리포 안 docs/data/coating_stage3b0_r3_20261229/return_436862/SHA256SUMS.txt (같은 파일)	agy 판정문 원문 그대로 (Antigravity · 12-29 COAT3B0R3-HOLD-1229 반입 · 줄인 상대 표기 · 우리가 고치지 않는 파일)
+by_hand/q_hold2.txt	external	리포 안 docs/data/suyoung_3d_stage3_20261229/returned/ 아래의 줄인 이름	agy 판정문 원문 그대로 (Antigravity · 12-30 MPM3D-BASE-1230 반입)
+fig4d/digitized.csv	external	litdb 가지의 sonzogni2024 그림 판독 (줄인 이름)	agy 판정문 원문 그대로 (Antigravity · 12-30 MPM3D-BASE-1230 반입)
