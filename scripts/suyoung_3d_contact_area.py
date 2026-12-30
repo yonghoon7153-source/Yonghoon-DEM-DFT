@@ -7,7 +7,8 @@ distance    from a surface point to the surface of another grain (um), below 0 i
 touching    distance <= TOUCH: the surfaces meet or lie in one another.  In the engine pressed surfaces come to rest 0.1 to 0.2 cells inside each other.
             The limit was set by finite elements of a yielding ball: it gives their contact area at 6, 8 and 12 cells per um alike, once a side is flattened by
             0.15 R (docs/data/suyoung_3d_contact_area_20261230/README.md); a limit of 0.25 cells gives a third too much.  Contacts narrower than
-            about two cells are not resolved: too small, or missed.
+            about two cells are not resolved: too small, or missed.  Points deeper than REACH in another grain touch it too: deep_points
+            says how many there are (the engine's beds have none, or single ones that went astray).
 area        of a contact = the mean of its two sides.  Inside a triangle the distance runs straight from corner to corner: the part below the limit counts.
 coverage    touched by SE / free surface of the AM grain = its surface - what other AM grains touch - what floor and lid touch
             (docs/reviews/mpm_coverage_interface_design_memo_20261103.md 4-1, Q1 and Q2).  In x and y the box repeats, in z it does not.
@@ -175,7 +176,7 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
     images = np.array([(i * sides_um[0], j * sides_um[1], 0.0) for i in (-1, 0, 1) for j in (-1, 0, 1)])
 
     # the nearest grain or wall of every surface point
-    near, who, through = np.full(len(points), np.inf), np.full(len(points), NOBODY), np.zeros(len(points), int)
+    near, who, through, deep = np.full(len(points), np.inf), np.full(len(points), NOBODY), np.zeros(len(points), int), 0
     for a in range(n):
         s = slice(first[a], first[a + 1])
         for wall, away in ((FLOOR, None if floor_um is None else skins[a].place[:, 2] - floor_um), (LID, None if lid_um is None else lid_um - skins[a].place[:, 2])):
@@ -187,9 +188,15 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
             if b == a:
                 continue
             shift = images[image]
-            mine = np.flatnonzero(((skins[a].place - centre[b] - shift) ** 2).sum(1) < (bound[b] + reach) ** 2)
+            apart = ((skins[a].place - centre[b] - shift) ** 2).sum(1)
+            mine = np.flatnonzero(apart < (bound[b] + reach) ** 2)
             if len(mine):
                 far = skins[b].distance(skins[a].place[mine] - shift, reach)
+                lost = np.flatnonzero(np.isinf(far) & (apart[mine] < bound[b] ** 2))                            # no surface near them, yet not farther out than the grain goes: beside it, or deep inside it?
+                if len(lost):
+                    far[lost] = skins[b].distance(skins[a].place[mine[lost]] - shift, np.inf)
+                    far[lost[far[lost] > 0.0]] = np.inf
+                    deep += int(np.isfinite(far[lost]).sum())
                 closer = far < near[s][mine]
                 at = first[a] + mine[closer]
                 near[at], who[at], through[at] = far[closer], b, image
@@ -241,7 +248,7 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
     def total(limit):
         some = below(limit)
         return {k: sum(0.5 * float(some[q[0]].sum() + some[q[1]].sum()) for name, q in areas(some).items() if kind(*name[:2]) == k) for k in KINDS}
-    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), grains=grains, pairs=pairs, contacts=count, area_um2=summed,
+    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), deep_points=deep, grains=grains, pairs=pairs, contacts=count, area_um2=summed,
                 area_at_um2={f"{q:g}": total(q) for q in also}, surface_um2={k: sum(q["surface_um2"] for q in grains if q["kind"] == k) if any(q["kind"] == k for q in grains) else None for k in ("AM", "SE")},
                 coverage=sum(q["touches_SE_um2"] for q in ams) / open_um2 if open_um2 > 0 else None, normals={k: of(k) for k in KINDS},
                 centres={k: tensor(np.array(centres[k]), np.ones(count[k])) if count[k] else None for k in KINDS}, points=dict(distance_um=near, partner=who, corner=corner, area_um2=area, touching_um2=much))

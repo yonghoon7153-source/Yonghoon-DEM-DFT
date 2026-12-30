@@ -66,7 +66,7 @@ def one(run, spec, file, plan):
     t = time.time()
     g = A.read(points, body, is_am, np.vstack([A.directions(k) for k in np.bincount(body)]), radius, (lx, float(box["ly_um"])), 1.0 / cells, floor_um=0.0, lid_um=lid, also=LIMITS + tuple(q * cells for q in BANDS_UM))
     am, off = [q for q in g["grains"] if q["kind"] == "AM"], lambda n: None if n is None else [n[0][0], n[1][1], n[2][2], n[0][2], n[1][2], n[0][1]]
-    return dict(label=A.LABEL, physics_result=False, run=spec["run"], cells=spec["cells"], state=file.name, height_um=lid, touch_cells=g["touch_cells"], coverage=g["coverage"], coverage_of_grains=[q["coverage"] for q in am],
+    return dict(label=A.LABEL, physics_result=False, run=spec["run"], cells=spec["cells"], state=file.name, height_um=lid, touch_cells=g["touch_cells"], deep_points=g["deep_points"], coverage=g["coverage"], coverage_of_grains=[q["coverage"] for q in am],
                 free_am_um2=sum(A.free(q) for q in am), area_um2=g["area_um2"], area_at_um2={f"{q:g}": g["area_at_um2"][f"{q:g}"] for q in LIMITS}, area_nearer_than_um2={f"{q:g} um": g["area_at_um2"][f"{q * cells:g}"] for q in BANDS_UM}, contacts=g["contacts"], surface_um2=g["surface_um2"],
                 normals_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["normals"].items()}, centres_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["centres"].items()},
                 at_walls_um2={k: sum(q[f"touches_{k}_um2"] for q in g["grains"]) for k in ("floor", "lid")}, points=len(points), seconds=round(time.time() - t, 1))
@@ -76,15 +76,22 @@ def main(run, target):
     run, target = Path(run), Path(target)
     plan, done = json.loads((run / "plan.json").read_text()), json.loads(target.read_text()) if target.is_file() else {}
     for name, (spec, file) in states(run).items():
-        if name in done and done[name]["state"] == file.name:
+        if name in done and done[name]["state"] == file.name and "not_read" not in done[name]:
             continue
-        done[name] = q = one(run, spec, file, plan)
+        try:
+            q = one(run, spec, file, plan)
+        except (Exception, SystemExit) as why:                                       # the others are read all the same; this one is tried again the next time
+            q = dict(run=name, state=file.name, not_read=f"{type(why).__name__}: {why}")
+        done[name] = q
         beside = target.with_name(target.name + ".tmp")
         beside.write_text(json.dumps(done, indent=1))
         beside.replace(target)
+        if "not_read" in q:
+            print(f"{name}: ⛔ 읽지 못함 — {q['not_read']}", flush=True)
+            continue
         k = q["area_um2"]
         print(f"{name}: 피복 {100 * q['coverage']:.2f} % · 넓이 AM-SE {k['AM-SE']:.1f} · SE-SE {k['SE-SE']:.1f} · AM-AM {k['AM-AM']:.2f} um2 · {q['seconds']:.0f} s", flush=True)
-    print(f"READ {len(done)} · {target}")
+    print(f"READ {sum('not_read' not in q for q in done.values())} of {len(done)} · {target}")
 
 
 if __name__ == "__main__":

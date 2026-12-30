@@ -155,6 +155,19 @@ class Area(unittest.TestCase):
         self.assertAlmostEqual(whole["area_um2"]["AM-SE"], got["area_um2"], places=12)
         self.assertAlmostEqual(whole["area_at_um2"][f"{A.TOUCH:g}"]["AM-SE"], got["area_um2"], places=12)
 
+    def test_what_lies_deep_in_another_grain_touches_it(self):
+        """Found on 2026-12-30 with whole balls pushed into each other as a trial bed: the same shapes had 16.6 % coverage with coarse cells and 11.6 % with fine ones, because points deeper than REACH in
+        another grain found no surface near them and passed for free ones.  Whole balls: what lies inside is a cap, 2 pi r h, however fine the cells are."""
+        for apart, across, cell in ((0.85, 0.0, CELL), (0.4, 0.0, CELL), (0.4, 9.8, CELL), (0.4, 0.0, 2 * CELL), (0.7, 0.0, CELL / 2)):       # 1.2, 3.2, 3.2, 1.6 and 4.8 cells deep
+            q = grains([ball((10.0 + across, 10.0, 5.0), SE), ball((10.0 + across + apart, 10.0, 5.0), SE)], ["SE", "SE"])
+            got = A.read(**dict(q, cell_um=cell), touch=0.0)
+            self.assertAlmostEqual(got["area_um2"]["SE-SE"] / (2 * math.pi * SE * (SE - 0.5 * apart)), 1.0, delta=0.03, msg=(apart, across, cell))
+            self.assertEqual((got["contacts"]["SE-SE"], got["deep_points"] > 0), (1, min(apart, 2 * SE - apart) > A.REACH * cell), (apart, across, cell))
+        flat = cut((10, 10, 5.0), AM, (0, 0, 1), 1.5)                                              # a small ball over its flat face, 4 cells away: nearer to its middle than its rim is, yet beside it
+        for q in (grains(pressed_pair(0.4), ["SE", "SE"]), grains([flat, ball((10, 10, 7.0 + SE), SE)], ["AM", "SE"])):
+            self.assertEqual(A.read(**q)["deep_points"], 0)
+        self.assertEqual((A.read(**q)["contacts"]["AM-SE"], A.read(**q)["coverage"]), (0, 0.0))
+
     def test_the_distance_against_every_triangle(self):
         """The reader looks at the triangles around the three nearest points only."""
         r = np.random.default_rng(5)
@@ -405,6 +418,29 @@ class Stage4(unittest.TestCase):
             before = (run / "areas.json").read_text()
             Q.main(run, run / "areas.json")                                                     # what is there is not read again
             self.assertEqual(before, (run / "areas.json").read_text())
+            self.assertEqual(q["deep_points"], 0)
+
+    def test_a_state_that_cannot_be_read_does_not_stop_the_others(self):
+        """It is listed with the reason, and tried again the next time."""
+        with tempfile.TemporaryDirectory() as d:
+            Q, run, now, plan = self.folder(d)
+            plan["walk"]["runs"][1]["shift"] = [0.5, 0]
+            (run / "plan.json").write_text(json.dumps(plan))
+            with np.load(run / "out" / "beds" / "s1_c8_x.part2.state_end_hold.npz") as good:
+                mx, host = good["mx"].copy(), good["host"]
+            for broken, word in ((dict(mx=mx * np.nan, host=host), "FLOOR_OR_LID"), (dict(mx=mx[:-1], host=host), "ANOTHER_BED"), (dict(mx=np.where(np.arange(len(mx))[:, None] == 40, np.nan, mx), host=host), "")):
+                np.savez(run / "out" / "beds" / "s1_c8.part1.state_end_hold.npz", **broken)
+                Q.main(run, run / "areas.json")
+                got = json.loads((run / "areas.json").read_text())
+                self.assertEqual((sorted(got), list(got["s1_c8"]), "coverage" in got["s1_c8_x"]), (["s1_c8", "s1_c8_x"], ["run", "state", "not_read"], True))
+                self.assertIn(word, got["s1_c8"]["not_read"])
+            (run / "out" / "beds" / "s1_c8.part1.state_end_hold.npz").write_bytes(b"PK\x03\x04 cut off")
+            Q.main(run, run / "areas.json")
+            self.assertIn("not_read", json.loads((run / "areas.json").read_text())["s1_c8"])
+            np.savez(run / "out" / "beds" / "s1_c8.part1.state_end_hold.npz", mx=mx, host=host)
+            Q.main(run, run / "areas.json")
+            got = json.loads((run / "areas.json").read_text())
+            self.assertEqual(got["s1_c8"]["area_um2"], got["s1_c8_x"]["area_um2"])
 
     def test_a_bed_that_is_not_the_plans(self):
         with tempfile.TemporaryDirectory() as d:
@@ -444,6 +480,8 @@ FAULTS = {                                                    # what is broken -
     "the edges of a triangle do not count": ("cases.append((edge, 1.0 - w, w))", ""),
     "the plates are taken from the wrong face": ("z[z > middle]", "z[z <= middle]"),
     "the lid is that of the engine, not the plate": ("lid = float(np.median(z[z <= middle]))", "pass"),
+    "what lies deep in a grain passes for free": ("if len(lost):", "if False:"),
+    "what lies beside a grain passes for deep in it": ("far[lost[far[lost] > 0.0]] = np.inf", "far[lost] = -np.abs(far[lost])"),
 }
 
 
@@ -455,7 +493,8 @@ def mutants():
             raise SystemExit(f"the text for the fault '{name}' is not in the reader: {was}")
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "suyoung_3d_contact_area.py").write_text(source.replace(was, now))
-            (Path(d) / Path(__file__).name).write_text(Path(__file__).read_text())
+            for beside in (Path(__file__).name, "suyoung_3d_stage4_areas.py"):
+                (Path(d) / beside).write_text((HERE / beside).read_text())
             out = subprocess.run([sys.executable, "-B", str(Path(d) / Path(__file__).name)], capture_output=True, text=True, env={**os.environ, "AREA_REPO": str(HERE.parent)})
         red = out.returncode != 0
         print(f"{'red  ' if red else 'GREEN'} {name}", flush=True)
