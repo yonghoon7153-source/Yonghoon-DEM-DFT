@@ -1,0 +1,707 @@
+{
+ "slug": "attia2019_carbon_black_sei_growth_model_experiment_part1",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-31",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematics illustrating capacity vs cycle number for symmetric and asymmetric SEI growth as a function of current direction. The dotted red line represents the reversible capacity of the electrode. (a) Completely asymmetric SEI growth on lithiation, in which the capacities measured on lithiation are the sum of the reversible capacity of the electrode and the SEI capacity, which decays with cycle number due to self-passivation. (b) Completely symmetric SEI growth, in which the capacities measured on delithiation are the difference between the reversible electrode capacity and the decaying SEI capacity. (c) Completely asymmetric SEI growth on delithiation. The contributions to ionic current on lithiation (d) and delithiation (e) include both the reversible electrode and the SEI.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    287,
+    359
+   ],
+   "w": 1429,
+   "h": 1651,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "SEI 가 한 방향으로만 자랄 때와 두 방향으로 자랄 때 회마다의 용량이 어떤 꼴이 되는지 그린 약도 — 실험 자료가 아니다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Physical characterization of TIMCAL Super P carbon black. (a) SEM micrograph of carbon black electrode. (b) TEM micrograph of carbon black particle. The graphitic nanodomains, approximately 2 nm in size, are visible. (c) XRD patterns of graphite and carbon black with indexed peaks. (d) Magnification of the interplanar spacing peak (002) in XRD. (e) Synchrotron PDF pattern of carbon black. The yellow dots represent carbon-carbon distances calculated for a graphene plane. (f) C1s XPS spectra for graphite and carbon black.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    555,
+    375
+   ],
+   "w": 2188,
+   "h": 1305,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Super P 의 SEM · TEM · XRD · PDF · C 1s XPS — 흑연처럼 겹쳐 있으나 결정이 몇 nm 뿐인 탄소임을 보인다"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Electrochemical characterization of TIMCAL Super P carbon black. (a) Voltage vs capacity during lithiation (blue) and delithiation (red) for a carbon black/Li half cell nominally cycled at C/10 between 0.01 and 1.2 V. Note the anomalous plateau of the first lithiation. (b) Capacity vs cycle number during lithiation and delithiation for the same cell in (a). This plot resembles the asymmetric growth on lithiation case presented in Figure 1a. The capacity of the first lithiation (not shown) is 536 mAh g−1. (c) Voltage vs capacity of carbon black cells as a function of rate for lithiation (blue) and delithiation (red). (d) Capacity vs cycle number of carbon black cells as a function of rate during lithiation and delithiation. In both (c) and (d), the (de)lithiation step not under investigation is cycled at C/10 to isolate the rate of each step; for example, the lithiation rate test is performed with C/10 delithiation steps.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    554,
+    442
+   ],
+   "w": 2184,
+   "h": 1584,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Super P/Li 반쪽 셀의 전압 곡선 · 회마다의 용량 · 속도 시험 — C/10 · 위 자름 1.2 V. 빼는 쪽 용량은 거의 그대로이고 넣는 쪽만 준다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Method of measuring SEI growth via voltage-dependent coulometry. (a) Capacity vs cycle number for a carbon black/Li half cell nominally cycled at C/20 between 0.01 and 2.0 V. The baseline cycle is selected by determining the point at which the lithiation and delithiation capacities are stable with cycle number, as illustrated by the dashed and dotted lines, respectively. The capacity of the first lithiation (not shown) is 539 mAh g−1. (b) dQ/dV of cycle 2 and the baseline cycle (cycle 50) during lithiation as a function of voltage. The gray region represents the difference as a function of voltage, or ΔdQ/dV, which is also displayed in (c). (d) dQ/dV of cycle 2 and the baseline cycle (cycle 50) during delithiation as a function of voltage. The gray region represents the difference as a function of voltage, or ΔdQ/dV, which is also displayed in (e). The colored arrows indicate the direction of the change in voltage with time. In these plots, dQ/dV is negative for lithiation and positive for delithiation; capacity loss presents as negative values of ΔdQ/dV during both lithiation and delithiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    554,
+    364
+   ],
+   "w": 2549,
+   "h": 1469,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "재는 법 — C/20 · 위 자름 2.0 V 에서 2회의 dQ/dV 에서 50회의 dQ/dV 를 뺀 것이 ΔdQ/dV"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. ΔdQ/dV measurements between cycle 2 and the baseline cycle for five different nominal C rates: (a) C/100, (b) C/50, (c) C/20, (d) C/10, and (e) C/5. The blue and red lines represent lithiation and delithiation, respectively. Three cells were measured per condition and are represented by solid, dashed, and dotted lines. The colored arrows indicate the direction of the change in voltage with time.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    554,
+    368
+   ],
+   "w": 2549,
+   "h": 1488,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "다섯 C 율에서 넣는 쪽과 빼는 쪽의 ΔdQ/dV — 조건마다 셀 셋"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Second-cycle SEI growth as a function of current magnitude and current direction, averaged over three cells. (a) Dependence of second-cycle SEI growth on nominal C rate. These capacities are calculated from the integral of the ΔdQ/dV curves in Figure 5. (b) Dependence of second-cycle average SEI growth rate on nominal C rate. The average SEI growth rate (units of mA g−1) is calculated by dividing the SEI capacity (mAh g−1) by the time per cycle (h). A linear fit of the lithiation data to nominal applied current yields the equation y = (0.11 ± 0.01)x + (0.5 ± 0.3 mA g−1), where errors represent the 95% CI. In both subplots, the error bars represent 95% confidence intervals of the mean.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    288,
+    493
+   ],
+   "w": 1434,
+   "h": 2395,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "(a) 2회에 자란 SEI 의 전하 (b) 그것을 그 반 회의 시간으로 나눈 평균 속도 — C 율이 크면 전하는 줄고 속도는 는다"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Figure 7. SEI growth during cycling with potentiostatic interruptions. (a) Overview of potentiostatic experiment. The cell nominally cycles at C/20 with a 5 hour constant-voltage hold performed at 100 mV in both directions. (b, c) Current vs time for lithiation (c) and delithiation (d) as a function of cycle number. Cycle 13 was selected as the baseline cycle. (d) ΔI between cycles 2 and 13 as a function of time for lithiation and delithiation, as well as ΔI between cycles 3 and 13 for lithiation. The directional asymmetry in SEI growth between lithiation and delithiation persists in potentiostatic mode.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    62,
+    554,
+    420
+   ],
+   "w": 2549,
+   "h": 1741,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.1 V 에 5시간씩 붙잡은 실험 — (b) 넣는 쪽 전류 (c) 빼는 쪽 전류 (d) 13회를 뺀 차. 빼는 쪽의 차가 0 이 아니다"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Schematics of hypotheses for the observed asymmetry in SEI growth as a function of current direction. (a) Carbon particles expand during lithiation and contract during delithiation. Particle expansion may cause cracking in the SEI if the SEI is mechanically fragile, while cracking is less likely on particle contraction. If SEI growth is proportional to the freshly exposed surface area of carbon black, new SEI would only grow on lithiation. (b) The net (de)intercalation reaction, xLi+ + xe− + LiyC6 → Lix+yC6, is reversible, but an asymmetry in either the rate (phenomenologically captured by the charge-transfer coefficient) or the mechanistic pathway could couple to the observed asymmetry in SEI growth. This mechanism could also apply to the capacitive charge storage process. (c) We consider the SEI to be an intrinsic mixed ionic electronic conductor, for which the ionic and electronic concentrations are approximately equal. Thus, the ionic concentration controls the electron concentration, which in turn controls the electronic conductivity. Specifically, for electron-limited SEI growth, the lithium ion concentration in the SEI could affect its electronic conductivity, and thus the rate of SEI growth. If the lithium ion concentration in the SEI was a function of current direction, we would achieve the observed directional asymmetry.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    64,
+    288,
+    557
+   ],
+   "w": 1434,
+   "h": 2740,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "방향에 따른 비대칭을 설명하려는 가설 셋 — (a) 균열 (b) 삽입 반응의 비대칭 (c) 이온과 전자가 함께 흐르는 막"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 3,
+   "file": "txt_p3_driving_force_e0.png",
+   "caption": "SEI 반응의 구동력을 η = E0 − E 로 두고 E0 을 관례의 0.8 V vs Li⁺/Li 로 적은 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    565.4,
+    287,
+    704.4
+   ],
+   "w": 1071,
+   "h": 580,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "SEI 반응의 구동력을 η = E0 − E 로 두고 E0 을 관례의 0.8 V vs Li⁺/Li 로 적은 문단"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 4,
+   "file": "txt_p4_cells_and_cycling.png",
+   "caption": "전극 두께 45–55 µm · 셀 조립과 사이클 조건 — 활물질 약 1 mg · 1.33 cm² · 1.0 M LiPF6 EC:DEC 1:1 (무게) · 30.0 °C · 2.0–0.01 V · 첫 회 C/10 · 1C = 200 mA/g",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    391,
+    287,
+    663
+   ],
+   "w": 1071,
+   "h": 1134,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "전극 두께 45–55 µm · 셀 조립과 사이클 조건 — 활물질 약 1 mg · 1.33 cm² · 1.0 M LiPF6 EC:DEC 1:1 (무게) · 30.0 °C · 2.0–0.01 V · 첫 회 C/10 · 1C = 200 mA/g"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 4,
+   "file": "txt_p4_xrd_domains.png",
+   "caption": "XRD 풀이 — (002) 가 5.2 % 크다 · La 4.1 · Lc 1.7 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    390,
+    554,
+    601
+   ],
+   "w": 1059,
+   "h": 880,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "XRD 풀이 — (002) 가 5.2 % 크다 · La 4.1 · Lc 1.7 nm"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 5,
+   "file": "txt_p5_first_plateau.png",
+   "caption": "첫 넣기의 약 0.9 V 평탄부를 에틸렌 (EC 의 환원) 으로 돌리고 첫 회를 C/10 으로 통일한 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    448,
+    286,
+    551.6
+   ],
+   "w": 1067,
+   "h": 433,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "첫 넣기의 약 0.9 V 평탄부를 에틸렌 (EC 의 환원) 으로 돌리고 첫 회를 C/10 으로 통일한 까닭"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 5,
+   "file": "txt_p5_capacitance.png",
+   "caption": "0.5–1.0 V 의 기울기 118 mAh/g/V 에서 정전 용량 140 mAh/g · 423 F/g · 63.3 % 를 셈한 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    552,
+    286,
+    691.2
+   ],
+   "w": 1067,
+   "h": 580,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.5–1.0 V 의 기울기 118 mAh/g/V 에서 정전 용량 140 mAh/g · 423 F/g · 63.3 % 를 셈한 문단"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 5,
+   "file": "txt_p5_rate_capability.png",
+   "caption": "속도 시험 — 5C 에서 74.9 % (넣기) · 99.0 % (빼기), C/5 에서 98.8 %. C/5 아래를 준평형으로 보는 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    471.7,
+    554,
+    720.6
+   ],
+   "w": 1059,
+   "h": 1038,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "속도 시험 — 5C 에서 74.9 % (넣기) · 99.0 % (빼기), C/5 에서 98.8 %. C/5 아래를 준평형으로 보는 근거"
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 6,
+   "file": "txt_p6_baseline_and_upper_window.png",
+   "caption": "기준 회를 빼는 원리와 1.2–2.0 V 에서 빼는 쪽 용량이 변하는 것에 저자가 든 세 가능성",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    381,
+    287,
+    601
+   ],
+   "w": 1071,
+   "h": 918,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "기준 회를 빼는 원리와 1.2–2.0 V 에서 빼는 쪽 용량이 변하는 것에 저자가 든 세 가능성"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 6,
+   "file": "txt_p6_assumption_active_loss.png",
+   "caption": "가정 1 · 2 — 탄소의 저장이 회마다 같다 · 활물질 손실이 작다는 두 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    381,
+    554,
+    551.2
+   ],
+   "w": 1059,
+   "h": 710,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "가정 1 · 2 — 탄소의 저장이 회마다 같다 · 활물질 손실이 작다는 두 근거"
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 6,
+   "file": "txt_p6_assumption_rate_effects.png",
+   "caption": "가정 3 · 4 — 임피던스 증가와 흐름을 나눠 갖는 효과가 낮은 C 율에서 작다는 근거 (0.04 mA · 0.03 mA/cm²)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    551.5,
+    554,
+    751
+   ],
+   "w": 1059,
+   "h": 833,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "가정 3 · 4 — 임피던스 증가와 흐름을 나눠 갖는 효과가 낮은 C 율에서 작다는 근거 (0.04 mA · 0.03 mA/cm²)"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 7,
+   "file": "txt_p7_counter_crosstalk_baseline.png",
+   "caption": "가정 5 · 6 · 7 — 리튬 쪽 SEI 는 안 재진다 · 두 전극 사이의 섞임은 작다 · 기준 회는 손으로 고름 (약 10회 C/100 – 약 150회 C/5)",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    381,
+    286,
+    571.4
+   ],
+   "w": 1067,
+   "h": 794,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "가정 5 · 6 · 7 — 리튬 쪽 SEI 는 안 재진다 · 두 전극 사이의 섞임은 작다 · 기준 회는 손으로 고름 (약 10회 C/100 – 약 150회 C/5)"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 7,
+   "file": "txt_p7_c_rate_comparison.png",
+   "caption": "다섯 C 율을 견준 문단 — 셀 셋이 맞고 빼는 쪽은 작고 C 율에 거의 안 변하며 바뀜이 순간적이라는 말",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    580,
+    286,
+    751
+   ],
+   "bbox_more": [
+    {
+     "page": 7,
+     "bbox": [
+      300,
+      381,
+      554,
+      401.4
+     ]
+    }
+   ],
+   "w": 1067,
+   "h": 820,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi · 단이 나뉜 문단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "다섯 C 율을 견준 문단 — 셀 셋이 맞고 빼는 쪽은 작고 C 율에 거의 안 변하며 바뀜이 순간적이라는 말"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 7,
+   "file": "txt_p7_voltage_dependence.png",
+   "caption": "약 0.3 V 바로 아래에서 보이기 시작하고 약 0.1 V 아래에서 빨라진다 · 반응이 느린 단계일 수 있다는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    401.8,
+    554,
+    591
+   ],
+   "w": 1059,
+   "h": 789,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "약 0.3 V 바로 아래에서 보이기 시작하고 약 0.1 V 아래에서 빨라진다 · 반응이 느린 단계일 수 있다는 풀이"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 7,
+   "file": "txt_p7_sei_capacity_rate.png",
+   "caption": "0.01–0.7 V 의 전하를 시간으로 나눈 평균 속도와 기울기 0.11 ± 0.01",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    591.3,
+    554,
+    751
+   ],
+   "w": 1059,
+   "h": 667,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.01–0.7 V 의 전하를 시간으로 나눈 평균 속도와 기울기 0.11 ± 0.01"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 8,
+   "file": "txt_p8_11_percent.png",
+   "caption": "적용 전류의 약 11 % 를 늘 먹는다는 말과, 시간만의 모형이면 속도가 C 율에 상관없어야 한다는 견줌",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    514,
+    287,
+    644.6
+   ],
+   "w": 1071,
+   "h": 545,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "적용 전류의 약 11 % 를 늘 먹는다는 말과, 시간만의 모형이면 속도가 C 율에 상관없어야 한다는 견줌"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 8,
+   "file": "txt_p8_fast_charging.png",
+   "caption": "빠른 충전에서 큰 열화가 될 수 있다 — 더 높은 C 율에서도 경향이 이어진다면이라는 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    645,
+    287,
+    734.3
+   ],
+   "w": 1071,
+   "h": 373,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "빠른 충전에서 큰 열화가 될 수 있다 — 더 높은 C 율에서도 경향이 이어진다면이라는 조건"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 8,
+   "file": "txt_p8_constant_current_asymmetry.png",
+   "caption": "정전류가 만드는 비대칭 — i_total = i_CB + i_SEI, 그것만으로는 모자라다는 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    185,
+    554,
+    585.1
+   ],
+   "w": 1059,
+   "h": 1668,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "정전류가 만드는 비대칭 — i_total = i_CB + i_SEI, 그것만으로는 모자라다는 결론"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 9,
+   "file": "txt_p9_potentiostatic_result.png",
+   "caption": "0.1 V 정전위 실험의 풀이 — 3회의 넣는 쪽도 2회의 빼는 쪽보다 크다",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    431,
+    286,
+    581
+   ],
+   "w": 1067,
+   "h": 626,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.1 V 정전위 실험의 풀이 — 3회의 넣는 쪽도 2회의 빼는 쪽보다 크다"
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 9,
+   "file": "txt_p9_hypothesis_cracking.png",
+   "caption": "가설이 풀어야 할 조건과 균열 가설 — 부피 팽창 약 6 % · 저자는 unlikely 라 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    590,
+    286,
+    751
+   ],
+   "bbox_more": [
+    {
+     "page": 9,
+     "bbox": [
+      300,
+      428,
+      554,
+      501.8
+     ]
+    }
+   ],
+   "w": 1067,
+   "h": 1000,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi · 단이 나뉜 문단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "가설이 풀어야 할 조건과 균열 가설 — 부피 팽창 약 6 % · 저자는 unlikely 라 적음"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 9,
+   "file": "txt_p9_hypothesis_charge_transfer.png",
+   "caption": "삽입 반응의 비대칭 가설 — 흑연의 전하 이동 계수 약 0.65 (문헌) · 탈용매화",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    502.2,
+    554,
+    751
+   ],
+   "w": 1059,
+   "h": 1038,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "삽입 반응의 비대칭 가설 — 흑연의 전하 이동 계수 약 0.65 (문헌) · 탈용매화"
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 10,
+   "file": "txt_p10_miec_and_conclusions.png",
+   "caption": "섞인 전도체 가설 (2부로 이어짐) 과 결론 — nearly exclusively · 빠른 충전 · 저장보다 사이클",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    574,
+    287,
+    755
+   ],
+   "bbox_more": [
+    {
+     "page": 10,
+     "bbox": [
+      300,
+      66,
+      554,
+      87
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      300,
+      125,
+      554,
+      415
+     ]
+    }
+   ],
+   "w": 1071,
+   "h": 2093,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-40: 카드가 근거로 쓰는 문단을 자름 (300 dpi · 단이 나뉜 문단을 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-40): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "섞인 전도체 가설 (2부로 이어짐) 과 결론 — nearly exclusively · 빠른 충전 · 저장보다 사이클"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
