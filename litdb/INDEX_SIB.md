@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 28편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 30편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -23,11 +23,13 @@
 | `cresce2017_na_carbonate_electrolyte_solvation_nmr_raman` | 소듐 카보네이트 전해질의 Na⁺ 용매화를 라만 · 적외선 · 질량 분석 · NMR 과 덩어리 셈으로 본 논문 — DMC 속 Na⁺ 는 '카보닐 산소 약 3.1 + PF₆⁻ 의 F 약 2.5', PC 속은 '5–6' 이라고 적는다. 다만 두 수를 낸 셈은 글에 없고 (붙은 용매 분자를 센 라만은 낮은 쪽 어림이다) 5–6  | exp+DFT | 2026-12-30 | 🖼 40 |
 | `liu2020_na_solvation_carbonate_ether_solvents_dft` | Na⁺ 하나에 용매를 하나씩 붙이면 단계 ΔG 는 EC · PC · DEC · DMC · EMC · THF 에서 넷째까지, DOL · DME 에서 셋째까지 음수다 — 다만 바깥 용매도 음이온도 없는 덩어리의 값이라 액체의 배위수가 아니고, 넷째의 부호 (DEC −0.24 · DOL +1.84 · DME +2.72 kcal | DFT | 2026-12-30 | 🖼 46 |
 
-## SEI 의 녹음 · 이온 이동 (2편)
+## SEI 의 녹음 · 이온 이동 (4편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `ma2021_sei_dissolution_mitigation_naf_na2co3_solubility` | NaF 는 PC 에 8.6 · EC:DEC 에 3.1 mg/L, Na₂CO₃ 는 6.6 · 3.6 mg/L 녹는다 (염 없는 용매 · 온도와 오차 미기재 · ICP-OES) — 카드 산술로는 몰로 리튬 염의 19–34 배 (염의 무게로 읽음 · 금속 무게면 8–17) 이고, 두 염이 포화까지 녹아도 같은 논문이 잰 첫 5 | exp | 2026-12-30 | 🖼 42 |
 | `mogensen2016_sei_solubility_na_vs_li_self_discharge` | 100 h 쉬는 동안 소듐 셀은 충전 용량의 75 % 를, 리튬 셀은 20 % 를 잃는다 (첫 쉼 · Super P 탄소) — 용해도를 잰 논문이 아니다. 'SEI 가 녹았다' 를 따로 가리키는 자료는 72 h 와 168 h 쉰 소듐 전극의 C 1s HAXPES 하나이고, 녹은 물질의 이름도 농도도 없다 — Mogense | exp | 2026-12-30 | 🖼 28 |
+| `schuster2026_vc_fec_sei_stability_dissolution_sib` | VC 나 FEC 를 2 wt% 넣으면 환원 전하가 더 들고 50 h 쉰 뒤에도 더 많이 다시 든다 (탄소 입힌 Al · 0.3 V 까지) — 그러나 용해도를 잰 논문이 아니다. 실린 NaF 3.057 · Na₂CO₃ 3.648 mg/L 는 같은 무리의 2021년 값을 옮긴 것이고, 'SEI 가 더 잘 녹아서' 라는 까닭은 | exp | 2026-12-31 | 🖼 32 |
 | `tasaki2010_li_sei_salts_solubility_dmc_ec_dissolution_heat` | 리튬 SEI 염 아홉이 DMC · EC 에 녹는 열 (엔탈피) 을 고전 MD 로 셈했다 — DMC 에서 LiF +16.58 · Li₂CO₃ +31.61 은 흡열, 메틸 탄산 리튬 −3.95 · LiEDC −21.65 kcal/mol 은 발열이다. 잰 용해도의 차례는 실험 오차 안에서 맞지만 차이의 크기는 로그로 10–25 | MD | 2026-12-30 | 🖼 32 |
 
 ## 기체 · NMR · XPS · 비교할 실험 (3편)
