@@ -1,0 +1,122 @@
+{
+  "id": "CP-IF2",
+  "basis": "Static arithmetic. No judge, test, simulation, source edit or experiment. This is a reconstruction recipe, not an observed verdict.",
+  "files": [
+    "STORE_A.json phase_a[unit][run_id].structural_partial.n_eval",
+    "ROWS_A.json rows where task_id matches, structural_partial.n_eval",
+    "SUPERVISOR_A.jsonl matching wave structural entry, partial.n_eval"
+  ],
+  "before": "Build the indicated partial at 2000, not the example at 3. Change only its n_eval in the three matching copies after the record is made.",
+  "unchanged": {
+    "n_eval_observed": "≥ 2000 · 미확인",
+    "warnings_n_total": 32000,
+    "n_nonfinite": 0,
+    "type": "KeyError",
+    "origin": "ours",
+    "stage": "optimize",
+    "traceback": [
+      "problem.py:77:__call__",
+      "reil_c4_h.py:828:fun"
+    ],
+    "GIVEN": []
+  },
+  "bases": [
+    {
+      "base": "SMALL",
+      "unit": "rho|A0|1",
+      "run_id": 5,
+      "wave_1based": 3,
+      "input_tid": 1029,
+      "task_id": 1029,
+      "locations": [
+        "run 64 앞",
+        "앞의 네 wave",
+        "멈춘 wave",
+        "줄인 표의 unit"
+      ]
+    },
+    {
+      "base": "JOINED",
+      "unit": "rho|A0|9",
+      "run_id": 69,
+      "wave_1based": 6,
+      "input_tid": 1093,
+      "task_id": 2373,
+      "locations": [
+        "run 64 뒤",
+        "다섯째 뒤의 wave",
+        "멈춘 wave",
+        "행 3 – 10"
+      ]
+    }
+  ],
+  "published_claims": [
+    "   시작점 7 partial_eval_count — run 64 앞 — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)",
+    "   시작점 7 partial_eval_count — 다섯째 뒤의 wave — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)",
+    "   시작점 7 partial_eval_count — 멈춘 wave — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)",
+    "   시작점 7 partial_eval_count — 앞의 네 wave — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)",
+    "   시작점 7 partial_eval_count — 줄인 표의 unit — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)",
+    "   시작점 7 partial_eval_count — 행 3 – 10 — 앞의 partial_eval_bound 가 그런 평가 수를 먼저 막는다 (위의 목록에도 있다)"
+  ],
+  "comparison": [
+    {
+      "observed": 2000,
+      "partial": 1999,
+      "range_0_1": false,
+      "partial_cap": true,
+      "observed_cap": true,
+      "warning_rate_bounds": [
+        17,
+        16
+      ],
+      "final_call_interrupted": true
+    },
+    {
+      "observed": 2000,
+      "partial": 2000,
+      "range_0_1": true,
+      "partial_cap": true,
+      "observed_cap": true,
+      "warning_rate_bounds": [
+        16,
+        16
+      ],
+      "final_call_interrupted": true
+    },
+    {
+      "observed": 2000,
+      "partial": 2001,
+      "range_0_1": true,
+      "partial_cap": false,
+      "observed_cap": true,
+      "warning_rate_bounds": [
+        16,
+        16
+      ],
+      "final_call_interrupted": true
+    },
+    {
+      "observed": 2000,
+      "partial": 2002,
+      "range_0_1": false,
+      "partial_cap": false,
+      "observed_cap": true,
+      "warning_rate_bounds": [
+        16,
+        15
+      ],
+      "final_call_interrupted": true
+    }
+  ],
+  "key": [
+    "start_match",
+    7,
+    "partial_eval_count",
+    ""
+  ],
+  "interpretation": "Current rule rejects at 2001. Omitting this comparison is not logically equivalent to keeping it. The observed lower bound plus one can exceed the maximum. The two adjacent rows 1999 and 2002 are arithmetic guards, not assertions of full-folder reachability.",
+  "other_independent_checks": {
+    "CP-B1": "adjacent z and lower endpoint recomputed, changed denominator gives 1/0.99",
+    "CP-B2": "two task numbers, nine positive residuals from exact rational differences, identical P0/P1 gap and strict inverse-image neighbors, warning counts and evaluation ranges recomputed"
+  }
+}

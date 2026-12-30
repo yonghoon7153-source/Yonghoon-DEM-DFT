@@ -1,0 +1,268 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v6",
+  "reviewer": "CODEX",
+  "label": "CODEX 독립 리뷰",
+  "reasoning": "ultra",
+  "verdict": "REVISION_REQUIRED",
+  "scope": "2b 구현 요청서의 좁은 정적 재검토",
+  "branch_as_supplied": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "acfdc775338c33a653278e99ed06e147c6d40204",
+  "archive_sha256": "07d944439e837067906c41c4e9f35c057d73248ddd4737ca75b91198d91eeaee",
+  "request_file": "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md",
+  "request_sha256": "cf352a6a829d21d25ba75bd3534664cc64a3d1ccc72956341bb36f464236c6be",
+  "offline_checks_1_4": true,
+  "independence": {
+    "current_other_reviewer_verdict_seen": false,
+    "current_integration_draft_seen": false,
+    "previous_issues_source": "공동 제공 원장 §231–234와 요청서 §11"
+  },
+  "blocking_ids": [
+    "CP-B1",
+    "CP-B2",
+    "CP-B3"
+  ],
+  "blocking_count_by_type": {
+    "㉠": 2,
+    "㉢": 1,
+    "㉣": 0
+  },
+  "confirmed_new_false_rejection_of_valid_run": false,
+  "questions": {
+    "Q1": "§231의 20줄과 §11의 대응을 확인했습니다. 4·13의 원 반례는 닫힙니다. 13에서 확대한 '21개 전부 중복'의 근거는 일부 틀렸습니다. 6의 보류 전환과 15의 예외 없는 무값 거부, 8의 분리 계산은 아래 범위에서 수용합니다.",
+    "Q2": "440개 거부의 분류와 인용을 대조했습니다. ρ 비유한 분기에는 제곱근 **입력**의 범위가 더 필요합니다(CP-IF1). 유효한 실행의 거부, 추가로 삼켜진 메모리 예외, 반드시 거부로 강화해야 할 보류를 새로 확정한 사례는 없습니다.",
+    "Q3": "있습니다. `complete`에서 A0 분모가 1.0에서 0.99로 바뀝니다(CP-B1). `full_complete`에서 A2 최솟값이 1.0에서 0.5로 바뀝니다(CP-B2). 양쪽 모두 사본 간 일치와 고정 소스의 반환 조건을 함께 확인해야 합니다.",
+    "Q4": "한계 6·7의 가능성을 실제 좌표와 두 행 관계로 구체화했습니다. §4-10 끝 3의 '최적화기가 돌려준 값' 일부는 실자료가 없어도 배제할 수 있습니다. (마)의 같게 맞춘 칸에서 별도의 보호값 반례까지 확인하지는 못했습니다.",
+    "Q5": "59·95와 긴 표는 기존 누락에 효과가 있습니다. 좌표의 역상과 같은 평가점의 재등장을 놓칩니다(CP-B3). `partial_eval_count` 중복 주장은 CP-IF2, 같은 항목의 보류 뒤 거부 단언은 CP-N1을 보십시오.",
+    "Q6": "§7-2·3의 명령 단위, 번호와 폴더, 게이트, 상한 및 실패 처리를 읽은 범위에서 새 ㉣ 경로를 찾지 못했습니다. 실제 동작은 미확인입니다.",
+    "Q7": "L3의 정상 예시와 L7의 중복 근거를 고쳐야 합니다. 긴 표의 '모두 같다'에는 예외 한 건이 있습니다.",
+    "Q8": "AD1·AD2·AD3·AD5의 기존 방향과 단서를 바꿀 근거를 찾지 못했습니다. 새로운 결정이나 승인은 없습니다."
+  },
+  "claims": {
+    "L1": {
+      "status": "확인함",
+      "checked": "원장 §231–234 및 요청서 1792–1811, 1817–1827줄에서 20행의 대응 및 차이 11개를 확인했습니다. 표 6·15의 처분 변경과 표 8의 추가 조정도 기재됐습니다.",
+      "limits_or_counterexample": "문서 밖의 합의나 전체 변경의 완전성은 보증하지 않습니다."
+    },
+    "L2": {
+      "status": "확인함 · 제출 집계",
+      "checked": "J의 등록 177 = 받음 83 + 보류 94, 거부 0. 전체 크기 5개 받음. 무작위 A 출력은 600 = 520 + 80입니다.",
+      "limits_or_counterexample": "무작위 원본 재생은 하지 않았습니다. 정상이라는 이름과 실행 가능성은 L3에서 따로 봅니다."
+    },
+    "L3": {
+      "status": "확인 못 함 · 일부 반증",
+      "checked": "과거 반경 1.0의 두 사본 7,040행과 tick 19,334개를 대조했습니다. 상태 0의 반환 5,141행은 `fun/value`의 비트가 같고 역상 없음 0건입니다. 나머지는 `solver_error` 1,899행입니다. 기록된 중앙값 기반 예상 시간 18,974개와 12개 wave의 마지막 중앙값을 계산했습니다.",
+      "limits_or_counterexample": "**정상 예시 전부가 가능하다는 문장은 CP-B1로 반증됩니다.** 모든 중간 시점의 완료 집합, 비용 고리의 재실행 및 실제 중지 기록과의 일치는 미확인입니다."
+    },
+    "L4": {
+      "status": "확인 못 함 · 조건",
+      "checked": "§4-12의 301행을 개별 키로 펴면 482개 = 거부 440 + 보류 42입니다. 인용 650곳 중 649곳의 글을 찾았습니다.",
+      "limits_or_counterexample": "1043줄의 보류 근거 `minimize:1113–1117`은 원문 해시 미일치로 미확인입니다. 인용이 존재해도 거부의 타당성 전부가 증명되지는 않습니다. CP-IF1을 남깁니다."
+    },
+    "L5": {
+      "status": "확인함 · 제출 집계",
+      "checked": "등록 826개 이름과 항목별 기대·출력에서 거부 723 + 보류 103입니다. 사실 86+114개의 6,861+9,782=16,643건은 거부 16,408 + 보류 235입니다. 무작위 600·혼합 720의 출력 집계에서 받음 0을 확인했습니다.",
+      "limits_or_counterexample": "재생은 하지 않았습니다. 같은 보류 38쌍은 720에 더하지 않았습니다. (마)의 930 중 438 및 등록 밖 모든 변경을 독립 확정하지 않았습니다. CP-B1·B2는 네 묶음의 수치와 양립합니다."
+    },
+    "L6": {
+      "status": "확인 못 함 · 근거 일부 반증",
+      "checked": "사본 260+216=476묶음, 중복 제거한 칸과 위치의 쌍 2,513 = 감지 2,494 + 공개된 19입니다. 일부만 바꿔 받은 2개는 `n_nonfinite`·`nit`이며 서로 다른 작업이 섞입니다. 칸 표의 항상 검사 1,682·부분 78·미검사 52와 보류 전용 16 및 이유 7가지를 대조했습니다.",
+      "limits_or_counterexample": "'최적화기가 돌려준 값' 33칸 중 일부는 고정된 반환식과 다른 행으로 더 배제할 수 있습니다. 모든 값의 복원 가능성을 뜻하지 않습니다."
+    },
+    "L7": {
+      "status": "확인 못 함 · 일부 반증",
+      "checked": "9개 위치군 합 1,236, 제출 결과 986 + 229 + 21이 맞습니다.",
+      "limits_or_counterexample": "**21건 전부 중복이라는 해석을 CP-IF2로 반증합니다.** 다른 위치의 생략 실험을 실행하지 않았습니다."
+    },
+    "L8": {
+      "status": "확인 못 함 · 일부 대조",
+      "checked": "봉인 배열 4쌍을 대조하고 시작 384개 × 9점, 꼴 34종을 독립 계산했습니다. 제약 있는 영역의 최소 절대 간격 잔차는 약 0.0002670999173입니다. 264,504와 153,544는 제출 출력 범위로 봤습니다.",
+      "limits_or_counterexample": "19,683가지 중 꼴별 219가지입니다. 모든 평가 재현 및 실제 COBYQA 일치는 미확인입니다. 한 행에 대한 부분 실험으로 CP-B2의 두 행을 배제할 수 없습니다."
+    },
+    "L9": {
+      "status": "확인함 · 설계에 한정",
+      "checked": "§6–8의 설계 및 지정 파일에서 답 세 가지, 확인 이름·번호, 59·95, 긴 표 예외와 GREEN 642개 이름의 준비·실행·정리 각 642건을 대조했습니다.",
+      "limits_or_counterexample": "v4 구현과 새 시험의 실행은 미확인입니다. 실제 반환점의 출처와 같은 항목의 보류 보존은 CP-B3·N1을 봐 주십시오."
+    }
+  },
+  "prior_CODEX": {
+    "CN-B1": {
+      "ledger_231_rows": "3",
+      "disposition": "닫힘",
+      "basis": "M:482의 890초 초과∼900초 경계와 M:1190의 중지 wave 인계 보류가 원 반례를 막습니다. 더 일찍 끝난 양립 가능한 기록으로 전부 바꾸는 문제는 AI1에 남습니다."
+    },
+    "CN-B2": {
+      "ledger_231_rows": "4",
+      "disposition": "닫힘",
+      "basis": "M:611–622, 852–860. 네 끝자리에서 작은 차이도 보류하고 그 밖의 불일치는 거부합니다. 작업 3539의 옛 허용 폭으로 받던 경로를 막았습니다."
+    },
+    "CN-B3": {
+      "ledger_231_rows": "5",
+      "disposition": "닫힘 · 이월",
+      "basis": "반경을 섞어 모순 없이 맞춘 것은 AI1의 한계입니다. ρ의 덜 큰 쪽을 포함한 두 성분은 C4-B가 쓰기 전에 재계산할 조건이 남습니다."
+    },
+    "CN-B4": {
+      "ledger_231_rows": "6·7",
+      "disposition": "닫힘",
+      "basis": "M:1561의 식은 유지하고 위반을 보류합니다. 실행기가 적는 쓰기 시작을 당겨 마감을 늘릴 수 있어 식을 완화하지 않은 이유가 타당합니다. §4-11 관계 28의 20.1·25.1초도 보류입니다."
+    },
+    "CN-B5": {
+      "ledger_231_rows": "8",
+      "disposition": "닫힘",
+      "basis": "관계 25에서 휴식 1초와 통지 5초를 더하고, 첫 통지 전에는 기동까지 합쳐 10초입니다. `notice_held_back_after_a_rest`의 보류는 중지 wave 인계 규칙에서 발생합니다. 관계 25는 통과합니다."
+    },
+    "CN-B6": {
+      "ledger_231_rows": "13",
+      "disposition": "닫힘 · 원 반례 한정",
+      "basis": "A2에서만 `row_options`를 빠뜨린 경우를 `a2_options` 등으로 겨냥합니다. 부분 기록도 `a2_partial_options`로 분리합니다. J:1004–1005, M:6954–7013. 누락을 전부 설명했다는 확대 결론은 일부만 지지합니다(CP-IF2)."
+    },
+    "CN-IF1": {
+      "ledger_231_rows": "18",
+      "disposition": "닫힘",
+      "basis": "M:1626에서 finder 소속, 관계 15와 L:872 부근에서 worker·wave가 끝난 뒤 마감 관측을 대조합니다."
+    },
+    "CN-IF2": {
+      "ledger_231_rows": "10·11·12",
+      "disposition": "닫힘",
+      "basis": "경고율, 다른 시작점인데 끝점이 같은 8행, 깨진 큐에 관한 경험적 조건은 보류로 분리했습니다(M:523,549,701 및 관계 23)."
+    },
+    "CN-N1": {
+      "ledger_231_rows": "19",
+      "disposition": "닫힘",
+      "basis": "정상으로 분류한 자료 177개를 유효 156개와 일관적인 무효 21개로 구분합니다. `waves_zero`는 21개에 포함됩니다. 과거 실행을 이용한 합성 바탕도 명시했습니다."
+    }
+  },
+  "issues": [
+    {
+      "id": "CP-B1",
+      "class": "㉠",
+      "blocking": true,
+      "title": "상자 안의 도달 불가능한 좌표가 유효값과 ρ 분모를 바꿀 수 있음",
+      "v5": "좌표 규칙은 기존, A0의 정상 예시는 v6",
+      "evidence_level": "제출 J:33과 독립 산술, 분모 영향은 정적 예측",
+      "references": [
+        "M:619–631,872–879,2010–2016,3322–3329",
+        "problem:735–740,1130–1148,1292–1296",
+        "main:1446,1471",
+        "evidence/POINTS.json",
+        "evidence/CONTROL_IMAGES.json"
+      ],
+      "recommended_action": "네 좌표의 가능한 출력 여부를 원래 순서대로 확인하고 경계 예시와 내부 대조를 분리"
+    },
+    {
+      "id": "CP-B2",
+      "class": "㉠",
+      "blocking": true,
+      "title": "뒤에서 같은 점을 평가한 경우의 확정 가능한 지배 관계 누락",
+      "v5": "v5에도 방어 부재, v6의 새 판정에서 불확실성 분기로 남음",
+      "evidence_level": "역상·잔차 독립 산술 및 정적 예측",
+      "references": [
+        "M:244–249,686–697,734–761,785–805",
+        "problem:819–879,1192–1296",
+        "evidence/FULL_PAIR.json",
+        "evidence/POINTS.json",
+        "evidence/CONTROL_IMAGES.json"
+      ],
+      "recommended_action": "제약 관련 내부 좌표가 유일하고 같을 때 뒤의 평가에도 같은 위반량을 적용"
+    },
+    {
+      "id": "CP-B3",
+      "class": "㉢",
+      "blocking": true,
+      "title": "정상 예시와 시험이 위 두 반례를 가려내지 못함",
+      "v5": "좌표 공백은 기존, 정상 예시와 후속 경로 대조는 v6",
+      "evidence_level": "시험 설계와 제출 출력 대조",
+      "references": [
+        "요청서:1287–1294",
+        "filter_v6.py:233–272,317–328",
+        "M:3563,3885–3886,6954–6959",
+        "J:33"
+      ],
+      "recommended_action": "단일 좌표 도달 여부와 두 행의 양립 여부를 따로 확인하고 바탕 수정 뒤 최초로 걸리는 번호도 확인"
+    },
+    {
+      "id": "CP-IF1",
+      "class": "조건",
+      "blocking": false,
+      "title": "제곱근 입력의 상한 근거 미확인",
+      "v5": "v6의 9점 분기",
+      "evidence_level": "조건부 산술, 실제 유효한 실행의 거부 미확정",
+      "references": [
+        "h:467–480",
+        "M:785–805",
+        "요청서:472,1042"
+      ],
+      "recommended_action": "고정 소스에서 상한을 입증하거나 이 가정에만 의존하는 모순을 보류"
+    },
+    {
+      "id": "CP-IF2",
+      "class": "조건",
+      "blocking": false,
+      "title": "부분 평가 수 상한과 관측 차이 검사는 동치가 아님",
+      "v5": "식은 v5에도 있었고 v6의 생략 해석에 영향",
+      "evidence_level": "독립 산술 및 정적 예측",
+      "references": [
+        "M:569–570,643,958–985",
+        "field_table_v6_checks.out.txt:24–29",
+        "evidence/BOUNDARY.json"
+      ],
+      "recommended_action": "2000/2000과 2000/2001 비교를 두 위치에 두고 11개와 21개 전부 중복이라는 설명 정정"
+    },
+    {
+      "id": "CP-N1",
+      "class": "비차단",
+      "blocking": false,
+      "title": "같은 항목에서 거부 전에 모은 보류의 보존 단언",
+      "v5": "v6",
+      "evidence_level": "정적 설계 대조",
+      "references": [
+        "M:625,629,1827–1828,7063–7065",
+        "요청서:390,1289"
+      ],
+      "recommended_action": "한 항목의 먼저 발생한 보류와 뒤의 거부를 함께 단언"
+    },
+    {
+      "id": "CP-N2",
+      "class": "비차단",
+      "blocking": false,
+      "title": "긴 표에서 확인 목록이 한 건 다름",
+      "v5": "v6",
+      "evidence_level": "출력 문구와 원문 대조",
+      "references": [
+        "M:7148,7210,7297–7298",
+        "J:1013",
+        "요청서:1288"
+      ],
+      "recommended_action": "최종 답이 모두 같고 확인 목록은 한 건 다르다고 표기"
+    }
+  ],
+  "verification": {
+    "own_work": "읽기 전용 해시·비교·산술과 검토 인계물 작성",
+    "supplied_program_runs_or_imports": 0,
+    "tests_run": 0,
+    "network_fetches": 0,
+    "real_data_or_util_opened": false,
+    "stderr_content_reviewed": false,
+    "COMSOL_runs": 0,
+    "new_judge_observed": false,
+    "source_mismatches_not_used": [
+      "optimize/_minimize.py",
+      "optimize/_cobyqa_py.py"
+    ],
+    "static_counterexamples_are_observed_judge_runs": false
+  },
+  "next": "AH3에 따라 1저자의 보완 범위 판단 대기",
+  "implementation_approval_recommended_now": false,
+  "execution_authorized": false,
+  "phase_a_v2_authorized": false,
+  "automatic_next_revision": false,
+  "comsol": "사용자 재개 통지까지 보류",
+  "evidence_files": [
+    "evidence/BOUNDARY.json",
+    "evidence/CONTROL_IMAGES.json",
+    "evidence/COUNTS.json",
+    "evidence/FULL_PAIR.json",
+    "evidence/OFFLINE_LINKS.json",
+    "evidence/POINTS.json",
+    "evidence/SOURCE_CHECKS.json"
+  ]
+}

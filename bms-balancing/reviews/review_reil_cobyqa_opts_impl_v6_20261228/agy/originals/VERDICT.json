@@ -1,0 +1,101 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v6",
+  "reviewer": "AGY",
+  "reasoning_strength": "최상(XHigh)",
+  "verdict": "ACCEPT_IF",
+  "blocking_definition": "원장 §232 (AI1–AI3 · AJ1–AJ2 · AH3): 차단 = ㉠·㉢·㉣, 조건 = ㉡ 및 그 밖의 비-㉠ 결함, 비차단 = 문구·표기·후속 단계 세부",
+  "counts": {
+    "blocking": 0,
+    "conditional": 2,
+    "non_blocking": 1
+  },
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "acfdc775338c33a653278e99ed06e147c6d40204",
+  "root_tree": "017ff6e88df259a3df9d7b819b72a761c998e923",
+  "request_sha256": "cf352a6a829d21d25ba75bd3534664cc64a3d1ccc72956341bb36f464236c6be",
+  "claims": {
+    "L1": "확인함",
+    "L2": "확인 못 함",
+    "L3": "확인 못 함",
+    "L4": "확인 못 함",
+    "L5": "확인 못 함",
+    "L6": "확인 못 함",
+    "L7": "확인 못 함",
+    "L8": "확인 못 함",
+    "L9": "확인함"
+  },
+  "prior_agy_findings_closure": {
+    "CN-B1": "닫힘",
+    "CN-B2": "닫힘",
+    "CN-B3": "닫힘",
+    "CN-IF1": "닫힘",
+    "CN-IF2": "닫힘",
+    "CN-IF3(1)": "닫힘",
+    "CN-IF3(2)": "닫힘",
+    "CN-IF4": "닫힘",
+    "CN-N1": "닫힘",
+    "CN-N2": "닫힘"
+  },
+  "findings": [
+    {
+      "id": "CP-IF1",
+      "severity": "conditional",
+      "category": "㉡ (유효 정상 실행 거부) + §9 (6) 나 ⑫ / §4-10 끝 10 누락 및 _check1_disk 사실 오류",
+      "preexisted_in_v5": true,
+      "locations": [
+        "scripts/reil_c4a_run.py:172-181",
+        "scripts/reil_c4a_run.py:201",
+        "scripts/reil_c4a_run.py:324",
+        "scripts/reil_c4a_run.py:338",
+        "scripts/reil_c4a_run.py:800",
+        "scripts/reil_c4a_run.py:815",
+        "scripts/reil_c4a_run.py:964",
+        "evidence/reil_opts2_impl_request_v6_20261228/loop_v6.py:165-176",
+        "evidence/reil_opts2_impl_request_v6_20261228/loop_v6.py:811-837",
+        "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py:1164-1190",
+        "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py:1260-1264",
+        "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py:1286-1315",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:1748",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:854"
+      ],
+      "summary": "_finite 가 MemoryError 를 삼켜 False 를 반환하는 미포괄 유효 실행 호출처 5곳(_n3, _judgment, _unit_tick starts, _unit_tick bounds/_wall_ok, _check1_disk)에서 유효한 정상 실행이 여전히 거부됨. _check1_disk 가 유효 실행의 답에 닿지 않는다는 §9 (6) 나 ⑫ 진술은 사실 오류.",
+      "close_in_m1": "5개 경로를 보류로 전환·완화하고 §9 (6) 나 ⑫ / §4-10 끝 10 정정 및 M1 회귀 시험 추가."
+    },
+    {
+      "id": "CP-IF2",
+      "severity": "conditional",
+      "category": "비-㉠ 조건 (AI2 STOP 우선 원칙 위반 · HOLD 가림)",
+      "preexisted_in_v5": false,
+      "locations": [
+        "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py:612-616",
+        "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py:852-855",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:455",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:853",
+        "scripts/reil_c4_h.py:787-803"
+      ],
+      "summary": "row_done 의 if lost: return o 조기 반환이 끝자리 좌표 reeval_error 행의 나머지 11개 완료행 거부 검사를 생략해 명백한 거부 위반을 STOP 대신 HOLD 로만 보고함.",
+      "close_in_m1": "조기 반환을 제거하고 lost 행에 적용 가능한 거부 검사(ended_ok, best_of_nine, 칸의 이름, nfev==n_eval, returned_ok, warned, row_witness)를 유지하며 M1 회귀 시험 추가."
+    },
+    {
+      "id": "CP-N1",
+      "severity": "non_blocking",
+      "category": "표기 명확화",
+      "preexisted_in_v5": true,
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:1604",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md:1618",
+        "tests/test_c4a_callcount.py:38",
+        "tests/test_c4a_callcount.py:44"
+      ],
+      "summary": "tests/test_c4a_callcount.py 사전 등록 해시(55,095 B · 60b3e4aa…)와 selfcheck_script_d(204 B · 9937e96f…)를 맞추려면 10개 줄에서 -B 를 -I 뒤에 두고 44행은 작은따옴표를 써야 함.",
+      "close_in_m1": "M1 구현 시 -I 뒤 -B 순서(44행 작은따옴표)를 적용해 해시 일치 확인."
+    }
+  ],
+  "ad_opinions_unchanged_from_v5": {
+    "AD1": "지지 (단서 유지)",
+    "AD2": "지지 (단서 유지)",
+    "AD3": "지지 (단서 유지)",
+    "AD5": "지지 (단서 유지)"
+  },
+  "non_approval_notice": "정적 검토 전용. 구현 · 시험 · emit/check · 재구축 환경 사용 · 최종 봉인 · 자료 복원 · Phase A v2 · C4-A · C4-B · util_LFP.py 읽기 · COMSOL 승인 아님."
+}

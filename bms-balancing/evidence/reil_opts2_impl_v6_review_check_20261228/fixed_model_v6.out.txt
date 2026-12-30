@@ -1,0 +1,108 @@
+$ python3 -I -B fixed_model_v6.py coordinates_only normals   → rc 0
+coordinates_only · normals 177 · 기대대로 177 · 아닌 것 0 · 16 s
+
+$ python3 -I -B fixed_model_v6.py coordinates_only cases   → rc 0
+coordinates_only · cases 826 · 기대대로 826 · 아닌 것 0 · 72 s
+
+$ python3 -I -B fixed_model_v6.py b1_only normals   → rc 0
+b1_only · normals 177 · 기대대로 176 · 아닌 것 1 · 17 s
+  rows_without_a_witness
+      기대 받음 · 이름이 말하는 일 True
+      나온 답: start_match 거부 6 row_type (수와 점)
+
+$ python3 -I -B fixed_model_v6.py b1_only cases   → rc 0
+b1_only · cases 826 · 기대대로 813 · 아닌 것 13 · 69 s
+  gap_broken_from_a_start_that_kept_it
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  value_lost_at_a_point_worse_than_the_start
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_although_the_fourth_point_kept_it
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_in_the_second_objective
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_in_a_finished_ratio
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_in_a_late_run
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_when_the_iterations_ran_out
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_although_only_the_ninth_point_kept_it
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_beside_one_lost_value
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_in_a_wave_that_stopped
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  gap_broken_beside_both_lost_values_of_one_objective
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  worse_value_on_the_edge_of_the_gap
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+  later_returned_point
+      기대 {'start_match': (6, 'row_result', '돌려준 점')}
+      나온 답: start_match 거부 6 row_type (수와 점)
+
+$ python3 -I -B fixed_model_v6.py b1_b2 normals   → rc 0
+b1_b2 · normals 177 · 기대대로 177 · 아닌 것 0 · 16 s
+
+$ python3 -I -B fixed_model_v6.py b1_b2 cases   → rc 0
+b1_b2 · cases 826 · 기대대로 824 · 아닌 것 2 · 69 s
+  infinite_value_on_an_edge_beside_finite_ones
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_result (돌려준 점)
+  infinite_value_on_an_edge_at_the_fourth_point
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_result (돌려준 점)
+
+$ python3 -I -B fixed_model_v6.py agy normals   → rc 0
+agy · normals 177 · 기대대로 177 · 아닌 것 0 · 16 s
+
+$ python3 -I -B fixed_model_v6.py agy cases   → rc 0
+agy · cases 826 · 기대대로 826 · 아닌 것 0 · 71 s
+
+$ python3 -I -B fixed_model_v6.py all normals   → rc 0
+all · normals 177 · 기대대로 177 · 아닌 것 0 · 19 s
+
+$ python3 -I -B fixed_model_v6.py all cases   → rc 0
+all · cases 826 · 기대대로 817 · 아닌 것 9 · 75 s
+  one_ratio_not_finite_among_nine_evaluations
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  values_lost_in_a_partial_alone
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  values_lost_in_a_returned_partial
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  values_lost_in_a_partial_before_its_fourth_point
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  infinite_value_on_an_edge_beside_finite_ones
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_result (돌려준 점)
+  infinite_value_on_an_edge_at_the_fourth_point
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 거부 6 row_result (돌려준 점)
+  ratio_after_the_nine_and_none_at_the_start
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  one_value_too_many_lost_in_a_partial
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+  values_lost_in_an_early_partial_alone
+      기대 {'start_match': (7, 'twin_rows', '처음 아홉 점')}
+      나온 답: start_match 보류 7 twin_rows (넘친 비)
+
+$ python3 -I -B fixed_model_v6.py all full   → rc 0
+all · full 5 · 기대대로 5 · 아닌 것 0 · 61 s
+

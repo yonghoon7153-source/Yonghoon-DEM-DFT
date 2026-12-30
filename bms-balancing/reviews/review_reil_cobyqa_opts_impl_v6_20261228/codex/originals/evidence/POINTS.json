@@ -1,0 +1,730 @@
+{
+  "kind": "Independent arithmetic and static branch traces only",
+  "target": "acfdc775338c33a653278e99ed06e147c6d40204",
+  "data_files": [
+    "reil_c4_arrays_20261013/sobol_A0_their_box_seed0.npy",
+    "reil_c6_rebuild_20261124/SOBOL_PHASE_A.json",
+    "evidence/reil_c4a_20261208/run/STORE_A.json",
+    "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py"
+  ],
+  "candidate_or_model_runs": 0,
+  "no_artificial_folder_was_executed": true,
+  "transformed_lower_end_exclusions": [
+    {
+      "region": "A0_their_box",
+      "coordinate": 0,
+      "lo": 0.6,
+      "hi": 1.1,
+      "center": 0.8500000000000001,
+      "half": 0.25000000000000006,
+      "image_lower": 0.6000000000000001,
+      "unreachable_decimal": "0.6",
+      "impossible_float_hex": "0x1.3333333333333p-1"
+    },
+    {
+      "region": "A0_their_box",
+      "coordinate": 2,
+      "lo": 0.005,
+      "hi": 0.5,
+      "center": 0.2525,
+      "half": 0.2475,
+      "image_lower": 0.0050000000000000044,
+      "unreachable_decimal": "0.005",
+      "impossible_float_hex": "0x1.47ae147ae147bp-8"
+    },
+    {
+      "region": "A1_A2_wide_box",
+      "coordinate": 0,
+      "lo": 0.3,
+      "hi": 1.5,
+      "center": 0.9,
+      "half": 0.6,
+      "image_lower": 0.30000000000000004,
+      "unreachable_decimal": "0.3",
+      "impossible_float_hex": "0x1.3333333333333p-2"
+    },
+    {
+      "region": "A1_A2_wide_box",
+      "coordinate": 1,
+      "lo": 0.3,
+      "hi": 1.5,
+      "center": 0.9,
+      "half": 0.6,
+      "image_lower": 0.30000000000000004,
+      "unreachable_decimal": "0.3",
+      "impossible_float_hex": "0x1.3333333333333p-2"
+    }
+  ],
+  "observed_in_sent_files": {
+    "fixture": "rows_without_a_witness",
+    "model_lines": [
+      2014,
+      2015,
+      3326,
+      3327,
+      3563,
+      3885,
+      3886
+    ],
+    "output": "  rows_without_a_witness: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0",
+    "rows": [
+      {
+        "run_id": 2,
+        "SMALL_task_id": 386,
+        "unit": "J_V|A0|1",
+        "point": [
+          1.0592972861606007,
+          1.0012127430299074,
+          0.005,
+          0.255
+        ],
+        "reported_d_P": 0.005,
+        "minimum_possible_d_P": 0.0050000000000000044,
+        "feasible_initial_points_1based": [],
+        "invalid_witness": true
+      },
+      {
+        "run_id": 24,
+        "SMALL_task_id": 408,
+        "unit": "J_V|A0|1",
+        "point": [
+          1.0593192861606007,
+          1.0012127430299074,
+          0.005,
+          0.255
+        ],
+        "reported_d_P": 0.005,
+        "minimum_possible_d_P": 0.0050000000000000044,
+        "feasible_initial_points_1based": [
+          4,
+          9
+        ],
+        "invalid_witness": true
+      }
+    ]
+  },
+  "CP-B1": {
+    "d_N_image_adjacent_values": [
+      {
+        "z": -0.75,
+        "z_hex": "-0x1.8000000000000p-1",
+        "projected": 0.125,
+        "y_hex": "0x1.0000000000000p-3"
+      },
+      {
+        "z": -0.7499999999999999,
+        "z_hex": "-0x1.7ffffffffffffp-1",
+        "projected": 0.12500000000000006,
+        "y_hex": "0x1.0000000000002p-3"
+      }
+    ],
+    "bad_hex": "0x1.0000000000001p-3",
+    "coordinate_is_between_adjacent_values": true,
+    "examples": [
+      {
+        "base": "complete (SMALL)",
+        "unit": "J_V|A0|0",
+        "task_id": 1,
+        "run_id": 1,
+        "seed": 0,
+        "before": {
+          "x": [
+            1.0592962861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.0
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [
+              [
+                "d_N",
+                "lo"
+              ]
+            ],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 1.001,
+          "value": 1.001
+        },
+        "bad": {
+          "x": [
+            1.0592962861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.12500000000000003
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 1.0005,
+          "value": 1.0005
+        },
+        "coordinate_control": {
+          "x": [
+            1.0592962861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.12500000000000006
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 1.0005,
+          "value": 1.0005
+        },
+        "unchanged": {
+          "witness": "valid",
+          "n_eval": 214,
+          "nfev": 214,
+          "nit": 163,
+          "n_nonfinite": 0,
+          "status": 0
+        },
+        "denominators_before": [
+          1.0,
+          2.0
+        ],
+        "denominators_after": [
+          1.0,
+          2.0
+        ],
+        "rho_run0_value_after": 1.0
+      },
+      {
+        "base": "complete (SMALL)",
+        "unit": "J_V|A0|0",
+        "task_id": 0,
+        "run_id": 0,
+        "seed": 0,
+        "before": {
+          "x": [
+            1.0592952861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.0
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [
+              [
+                "d_N",
+                "lo"
+              ]
+            ],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 1.0,
+          "value": 1.0
+        },
+        "bad": {
+          "x": [
+            1.0592952861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.12500000000000003
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 0.99,
+          "value": 0.99
+        },
+        "coordinate_control": {
+          "x": [
+            1.0592952861606006,
+            1.0012127430299074,
+            0.24296235768151186,
+            0.12500000000000006
+          ],
+          "residuals": {
+            "box": "0",
+            "box_by_coord": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "g": "0"
+          },
+          "active": {
+            "bounds": [],
+            "g": false
+          },
+          "feasibility_class": "exact_feasible",
+          "fun": 0.99,
+          "value": 0.99
+        },
+        "unchanged": {
+          "witness": "valid",
+          "n_eval": 214,
+          "nfev": 214,
+          "nit": 163,
+          "n_nonfinite": 0,
+          "status": 0
+        },
+        "denominators_before": [
+          1.0,
+          2.0
+        ],
+        "denominators_after": [
+          0.99,
+          2.0
+        ],
+        "rho_run0_value_after": 1.0101010101010102
+      }
+    ],
+    "preimage_test": "For each coordinate, lower_bound by monotone rounded transform over all binary64 bit patterns on [-1,1] in value order. No inverse or round-trip equality heuristic.",
+    "edge_alternative": {
+      "x": [
+        0.6,
+        1.0012127430299074,
+        0.24296235768151186,
+        0.0
+      ],
+      "residuals": {
+        "box": "1/45035996273704960",
+        "box_by_coord": [
+          "1/45035996273704960",
+          "0",
+          "0",
+          "0"
+        ],
+        "g": "0"
+      },
+      "active": {
+        "bounds": [
+          [
+            "m_P",
+            "lo"
+          ],
+          [
+            "d_N",
+            "lo"
+          ]
+        ],
+        "g": false
+      },
+      "feasibility_class": "numerically_accepted",
+      "for_task": 0,
+      "fun": 0.99,
+      "value": 0.99
+    }
+  },
+  "CP-B2": {
+    "base": "complete (SMALL), analogous to M 3347 but run 34",
+    "other_source_positive_candidate": "The control exchanges the J_V output for p0 at 3.0, matching the component read at p0. This removes the dominance contradiction only.",
+    "control_J_V": {
+      "task_id": 34,
+      "x0": [
+        1.033566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "run_id": 34,
+      "seed": 0,
+      "x": [
+        1.033566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "residuals": {
+        "box": "0",
+        "box_by_coord": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "g": "664696695054925749/11258999068426240000"
+      },
+      "active": {
+        "bounds": [],
+        "g": false
+      },
+      "feasibility_class": "infeasible",
+      "fun": 3.0,
+      "value": 3.0,
+      "n_eval": 2000,
+      "nfev": 2000,
+      "nit": 1200,
+      "status": 5,
+      "termination": "budget",
+      "message": "The maximum number of function evaluations has been exceeded",
+      "warnings_n_total": 32000,
+      "n_nonfinite": 0,
+      "n_out_PE": 0,
+      "n_out_NE": 0,
+      "witness": "invalid:INFEASIBLE_RETURN",
+      "unit": "J_V|A0|0",
+      "components": null
+    },
+    "J_V": {
+      "task_id": 34,
+      "x0": [
+        1.033566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "run_id": 34,
+      "seed": 0,
+      "x": [
+        1.058566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "residuals": {
+        "box": "0",
+        "box_by_coord": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "g": "664696695054925749/11258999068426240000"
+      },
+      "active": {
+        "bounds": [],
+        "g": false
+      },
+      "feasibility_class": "infeasible",
+      "fun": 3.5,
+      "value": 3.5,
+      "n_eval": 2000,
+      "nfev": 2000,
+      "nit": 1200,
+      "status": 5,
+      "termination": "budget",
+      "message": "The maximum number of function evaluations has been exceeded",
+      "warnings_n_total": 32000,
+      "n_nonfinite": 0,
+      "n_out_PE": 0,
+      "n_out_NE": 0,
+      "witness": "invalid:INFEASIBLE_RETURN",
+      "unit": "J_V|A0|0",
+      "components": null
+    },
+    "rho": {
+      "task_id": 930,
+      "x0": [
+        1.033566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "run_id": 34,
+      "seed": 0,
+      "x": [
+        1.033566439896822,
+        1.0695519868284464,
+        0.07115159514825792,
+        0.13008852116763592
+      ],
+      "residuals": {
+        "box": "0",
+        "box_by_coord": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "g": "664696695054925749/11258999068426240000"
+      },
+      "active": {
+        "bounds": [],
+        "g": false
+      },
+      "feasibility_class": "infeasible",
+      "fun": 3.0,
+      "value": 3.0,
+      "n_eval": 2000,
+      "nfev": 2000,
+      "nit": 1200,
+      "status": 5,
+      "termination": "budget",
+      "message": "The maximum number of function evaluations has been exceeded",
+      "warnings_n_total": 32000,
+      "n_nonfinite": 0,
+      "n_out_PE": 0,
+      "n_out_NE": 0,
+      "witness": "invalid:INFEASIBLE_RETURN",
+      "unit": "rho|A0|0",
+      "components": {
+        "J_V": 3.0,
+        "J_D": 2.5
+      }
+    },
+    "unchanged_J_D_task": 290,
+    "denominators": [
+      1.0,
+      2.0
+    ],
+    "max_ratio": 3.0,
+    "violations_decimal_as_fraction": [
+      "664696695054925749/11258999068426240000",
+      "664696695054925749/11258999068426240000",
+      "664696695054925749/11258999068426240000",
+      "193018234055688187/5629499534213120000",
+      "153455831059529703/1407374883553280000",
+      "664696695054925749/11258999068426240000",
+      "664696695054925749/11258999068426240000",
+      "235839230499618781/2814749767106560000",
+      "50873370816806937/5629499534213120000"
+    ],
+    "point_order_0_based": [
+      {
+        "k": 0,
+        "scaled": [
+          0.7342657595872878,
+          0.8985066227614878,
+          -0.7327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0695519868284464,
+          0.07115159514825792,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 1,
+        "scaled": [
+          0.8342657595872878,
+          0.8985066227614878,
+          -0.7327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.058566439896822,
+          1.0695519868284464,
+          0.07115159514825792,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 2,
+        "scaled": [
+          0.7342657595872878,
+          0.9985066227614878,
+          -0.7327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0995519868284465,
+          0.07115159514825792,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 3,
+        "scaled": [
+          0.7342657595872878,
+          0.8985066227614878,
+          -0.6327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0695519868284464,
+          0.09590159514825791,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 4,
+        "scaled": [
+          0.7342657595872878,
+          0.8985066227614878,
+          -0.7327208276838064,
+          -0.6398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0695519868284464,
+          0.07115159514825792,
+          0.1800885211676359
+        ]
+      },
+      {
+        "k": 5,
+        "scaled": [
+          0.6342657595872878,
+          0.8985066227614878,
+          -0.7327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.0085664398968222,
+          1.0695519868284464,
+          0.07115159514825792,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 6,
+        "scaled": [
+          0.7342657595872878,
+          0.7985066227614879,
+          -0.7327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0395519868284464,
+          0.07115159514825792,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 7,
+        "scaled": [
+          0.7342657595872878,
+          0.8985066227614878,
+          -0.8327208276838064,
+          -0.7398229576647282
+        ],
+        "original": [
+          1.033566439896822,
+          1.0695519868284464,
+          0.046401595148257924,
+          0.13008852116763592
+        ]
+      },
+      {
+        "k": 8,
+        "scaled": [
+          0.7342657595872878,
+          0.8985066227614878,
+          -0.7327208276838064,
+          -0.8398229576647281
+        ],
+        "original": [
+          1.033566439896822,
+          1.0695519868284464,
+          0.07115159514825792,
+          0.08008852116763593
+        ]
+      }
+    ],
+    "unique_preimages": [
+      {
+        "index": 2,
+        "neighbors": [
+          {
+            "z": -0.7327208276838065,
+            "z_hex": "-0x1.77272f3000001p-1",
+            "result": 0.07115159514825789
+          },
+          {
+            "z": -0.7327208276838064,
+            "z_hex": "-0x1.77272f3000000p-1",
+            "result": 0.07115159514825792
+          },
+          {
+            "z": -0.7327208276838063,
+            "z_hex": "-0x1.77272f2ffffffp-1",
+            "result": 0.07115159514825795
+          }
+        ],
+        "only_possible_preimage": -0.7327208276838064
+      },
+      {
+        "index": 3,
+        "neighbors": [
+          {
+            "z": -0.7398229576647283,
+            "z_hex": "-0x1.7aca132000001p-1",
+            "result": 0.13008852116763586
+          },
+          {
+            "z": -0.7398229576647282,
+            "z_hex": "-0x1.7aca132000000p-1",
+            "result": 0.13008852116763592
+          },
+          {
+            "z": -0.739822957664728,
+            "z_hex": "-0x1.7aca131ffffffp-1",
+            "result": 0.13008852116763597
+          }
+        ],
+        "only_possible_preimage": -0.7398229576647282
+      }
+    ],
+    "SHAPE_own_n_out": [
+      0,
+      0
+    ],
+    "other_runs_including_34_with_unique_interior_base_gap_coordinates_and_nine_infeasible": [
+      3,
+      34,
+      72,
+      83,
+      105
+    ],
+    "not_the_producers_run_5": "run 5 is not used as a counterexample",
+    "static_route": "M 749 uses at=9 when after=1991, M 746 passes None, M 247-249 gives None rather than 0. M 747 does not require eliminating the dominated result here. Choose all 9 values finite for all 3 rows.",
+    "arithmetic_basis": "The two adjacent representable arguments map strictly below and above each coordinate. Preimages are unique by monotonicity. The linear constraint has coefficients 0 for the only coordinates that can vary."
+  }
+}

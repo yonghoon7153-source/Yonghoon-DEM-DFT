@@ -1,0 +1,569 @@
+{
+  "scope": "Static readback of supplied logs and tables plus independent numeric comparisons. No producer program, test, replay or random generator run.",
+  "L2": {
+    "registered": {
+      "받음": 83,
+      "보류": 94
+    },
+    "per_producer_label_valid": 156,
+    "invalid_prefix_plus_waves_zero": 21,
+    "full": {
+      "받음": 5
+    },
+    "random_A_summary_only": {
+      "받음": 520,
+      "보류": 80
+    },
+    "random_A_overlapping_hold_indicators": 108
+  },
+  "L3": {
+    "historical_radius": 1.0,
+    "rows_copies_matched": 7040,
+    "completed_without_solver_error": 5141,
+    "solver_error": 1899,
+    "return_status": {
+      "0": 5141
+    },
+    "returned_nfev_min_max": [
+      40,
+      1952
+    ],
+    "bitwise_fun_value_matches": 5141,
+    "warnings_16_per_eval_matches": 7040,
+    "no_inverse_image_rows": [],
+    "on_edge_rows": 126,
+    "tick_rows": 19334,
+    "cost_projections_checked": 18974,
+    "checks": [
+      "STORE_A compared with ROWS_A by task id",
+      "timestamps vs RSS samples",
+      "n_calls and tick count",
+      "done splits",
+      "n_remaining",
+      "projections from stored medians and deadlines",
+      "upper median at end of each wave from wall/n_eval of eligible rows",
+      "equal copied stop_rule in all waves"
+    ],
+    "not_claimed": "The original event stream or all intermediate eligible task identities were not reproduced.",
+    "waves": [
+      {
+        "wave": 1,
+        "n_tasks": 5632,
+        "ticks": 15017,
+        "disk": 156,
+        "last_upper_median": 0.0038213657191010827,
+        "computed_projections": 14987,
+        "eligible": 3733
+      },
+      {
+        "wave": 2,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 4,
+        "last_upper_median": 0.003670038163636491,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 3,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 4,
+        "last_upper_median": 0.0035044145045862473,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 4,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 4,
+        "last_upper_median": 0.003620754881355532,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 5,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 4,
+        "last_upper_median": 0.0037083289903858505,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 6,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 3,
+        "last_upper_median": 0.0035824997709503845,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 7,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 6,
+        "last_upper_median": 0.003634829119266565,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 8,
+        "n_tasks": 128,
+        "ticks": 395,
+        "disk": 6,
+        "last_upper_median": 0.0035324024950496814,
+        "computed_projections": 365,
+        "eligible": 128
+      },
+      {
+        "wave": 9,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 4,
+        "last_upper_median": 0.0035475028172034704,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 10,
+        "n_tasks": 128,
+        "ticks": 394,
+        "disk": 7,
+        "last_upper_median": 0.0034794173056991854,
+        "computed_projections": 364,
+        "eligible": 128
+      },
+      {
+        "wave": 11,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 5,
+        "last_upper_median": 0.003552111375000777,
+        "computed_projections": 362,
+        "eligible": 128
+      },
+      {
+        "wave": 12,
+        "n_tasks": 128,
+        "ticks": 392,
+        "disk": 5,
+        "last_upper_median": 0.0035595071372551733,
+        "computed_projections": 362,
+        "eligible": 128
+      }
+    ]
+  },
+  "L4": {
+    "questions": 301,
+    "expanded": 482,
+    "ref": "SOURCE_CHECKS.json"
+  },
+  "L5": {
+    "registered": {
+      "거부": 723,
+      "보류": 103
+    },
+    "subgroups": [
+      {
+        "count": 40,
+        "answers": {
+          "거부": 39,
+          "보류": 1
+        }
+      },
+      {
+        "count": 49,
+        "answers": {
+          "거부": 47,
+          "보류": 2
+        }
+      },
+      {
+        "count": 60,
+        "answers": {
+          "거부": 59,
+          "보류": 1
+        }
+      },
+      {
+        "count": 211,
+        "answers": {
+          "거부": 159,
+          "보류": 52
+        }
+      },
+      {
+        "count": 312,
+        "answers": {
+          "거부": 274,
+          "보류": 38
+        }
+      },
+      {
+        "count": 59,
+        "answers": {
+          "거부": 58,
+          "보류": 1
+        }
+      },
+      {
+        "count": 95,
+        "answers": {
+          "거부": 87,
+          "보류": 8
+        }
+      }
+    ],
+    "matched_names_in_request": 826,
+    "case_file_names": 826,
+    "matching_checks_by_item": 826,
+    "item_order_differences": [
+      "a2_unknown_option",
+      "later_unknown_option"
+    ],
+    "facts_by_type": [
+      86,
+      114
+    ],
+    "facts_single_multiple_hold": [
+      6861,
+      9782,
+      235
+    ],
+    "facts_reject": 16408,
+    "pieces": [
+      72681,
+      14405
+    ],
+    "separate_control_merged_two_facts": [
+      191,
+      3
+    ],
+    "random_BC_counts_by_group": [
+      600,
+      720
+    ],
+    "random_B_hold_group_total": 29,
+    "random_C_note": "Group totals only. Printed example subcounts are truncated. The 38 identical-hold pairs are outside the 720."
+  },
+  "L6": {
+    "copies": [
+      {
+        "groups": 260,
+        "watched": 1517,
+        "one": 9,
+        "together": 459,
+        "pair_union": 1524,
+        "watched_only": 1515
+      },
+      {
+        "groups": 216,
+        "watched": 979,
+        "one": 10,
+        "together": 442,
+        "pair_union": 989,
+        "watched_only": 979
+      }
+    ],
+    "distinct_pairs": 2513,
+    "disclosed_19": 19,
+    "partly_accepted": [
+      {
+        "base": "stopped",
+        "edited": [
+          "ROWS_A.rows[].n_nonfinite",
+          "STORE_A.phase_a.<unit>[].n_nonfinite"
+        ],
+        "rest": [
+          "ROWS_A.rows[].structural_partial.n_nonfinite",
+          "STORE_A.phase_a.<unit>[].structural_partial.n_nonfinite",
+          "SUPERVISOR_A[].structural[].partial.n_nonfinite"
+        ]
+      },
+      {
+        "base": "partial_with_nan",
+        "edited": [
+          "ROWS_A.rows[].nit",
+          "STORE_A.phase_a.<unit>[].nit"
+        ],
+        "rest": [
+          "ROWS_A.rows[].structural_partial.nit",
+          "STORE_A.phase_a.<unit>[].structural_partial.nit",
+          "SUPERVISOR_A[].structural[].partial.nit"
+        ]
+      }
+    ],
+    "overlap_examples_zero_based": [
+      [
+        0,
+        25,
+        "SUPERVISOR_A[].samples.rss[].value",
+        [
+          "받음",
+          "start_match 보류 9 resources_copy (표본의 요약)"
+        ],
+        "감시가 그때 본 값"
+      ],
+      [
+        0,
+        27,
+        "SUPERVISOR_A[].samples.disk[].value[]",
+        [
+          "받음",
+          "start_match 보류 9 resources_copy (표본의 요약)"
+        ],
+        "감시가 그때 본 값"
+      ]
+    ],
+    "seven_categories_unchecked_and_partly_checked": {
+      "최적화기가 돌려준 값": [
+        0,
+        33
+      ],
+      "부분 기록의 수와 점": [
+        0,
+        8
+      ],
+      "감시가 그때 본 값": [
+        1,
+        25
+      ],
+      "적기만 하는 옛 값": [
+        3,
+        0
+      ],
+      "launcher 가 그때 본 값": [
+        31,
+        10
+      ],
+      "끝에서 잰 시각과 용량": [
+        0,
+        2
+      ],
+      "설명 글": [
+        17,
+        0
+      ]
+    },
+    "always_checked": 1682,
+    "hold_only": 16
+  },
+  "L7": {
+    "repeated_checks": 214,
+    "group_sizes": [
+      108,
+      81,
+      108,
+      94,
+      74,
+      209,
+      208,
+      198,
+      156
+    ],
+    "sum": 1236,
+    "registered_and_additional_per_report": [
+      986,
+      229
+    ],
+    "residual_rows": 21,
+    "source": "field_table_v6_checks.out.txt, lines 13–35",
+    "claim_limit": "Enumeration and count checks, no omission experiments."
+  },
+  "L8": {
+    "identical_sobol_copies": [
+      "reil_c4_arrays_20261013/sobol_A0_their_box_seed0.npy",
+      "reil_c4_arrays_20261013/sobol_A0_their_box_seed1.npy",
+      "reil_c4_arrays_20261013/sobol_A1_A2_wide_box_seed0.npy",
+      "reil_c4_arrays_20261013/sobol_A1_A2_wide_box_seed1.npy"
+    ],
+    "initials": 384,
+    "calculated_points_with_repeats": 3456,
+    "calculated_shapes": 34,
+    "minimum_abs_gap_for_constrained_regions": 0.00026709991730748385,
+    "summed_random_returned": 264504,
+    "synthetic_branches_per_shape": 219,
+    "all_branch_vectors": 19683,
+    "not_independently_reproduced": [
+      "153544 outcomes",
+      "264504 returned cases",
+      "40000 placements"
+    ]
+  },
+  "L9": {
+    "joined_prediction_from_small": {
+      "받음": 83,
+      "보류": 188,
+      "거부": 578
+    },
+    "joined_exception": "last_row_of_a_slow_unit_made_up + SPOKEN",
+    "cases": {
+      "joined_partial_59": [
+        "a2_partial_base_type",
+        "later_partial_base_type",
+        "a2_partial_moved_type",
+        "later_partial_moved_type",
+        "a2_partial_any_type",
+        "later_partial_any_type",
+        "a2_partial_fixed_type",
+        "later_partial_fixed_type",
+        "a2_partial_projected_type",
+        "later_partial_projected_type",
+        "a2_partial_base_value",
+        "later_partial_base_value",
+        "a2_partial_moved_value",
+        "later_partial_moved_value",
+        "a2_partial_any_value",
+        "later_partial_any_value",
+        "a2_partial_fixed_value",
+        "later_partial_fixed_value",
+        "a2_partial_projected_value",
+        "later_partial_projected_value",
+        "a2_partial_count_type",
+        "later_partial_count_type",
+        "a2_partial_first_type",
+        "later_partial_first_type",
+        "a2_partial_first_value",
+        "later_partial_first_value",
+        "a2_partial_first_note",
+        "later_partial_first_note",
+        "a2_partial_identity_run_id",
+        "later_partial_identity_run_id",
+        "a2_partial_identity_unit",
+        "later_partial_identity_unit",
+        "a2_partial_identity_objective",
+        "later_partial_identity_objective",
+        "a2_partial_identity_region",
+        "later_partial_identity_region",
+        "a2_partial_identity_row",
+        "later_partial_identity_row",
+        "a2_partial_identity_seed",
+        "later_partial_identity_seed",
+        "a2_partial_identity_x0",
+        "later_partial_identity_x0",
+        "a2_partial_identity_worker",
+        "later_partial_identity_worker",
+        "a2_partial_no_call_value",
+        "later_partial_no_call_value",
+        "a2_partial_no_call_note",
+        "later_partial_no_call_note",
+        "a2_partial_options",
+        "later_partial_options",
+        "a2_partial_unknown_option",
+        "later_partial_unknown_option",
+        "a2_row_state_beside_a_partial",
+        "later_row_state_beside_a_partial",
+        "a2_row_form_beside_a_partial",
+        "later_row_form_beside_a_partial",
+        "a2_evaluation_count_is_not_an_integer",
+        "later_evaluation_count_is_not_an_integer",
+        "a1_infinite_value_left_after_nine_evaluations"
+      ],
+      "full_completed_95": [
+        "a2_base_type",
+        "later_base_type",
+        "a2_moved_type",
+        "later_moved_type",
+        "a2_any_type",
+        "later_any_type",
+        "a2_fixed_type",
+        "later_fixed_type",
+        "a2_projected_type",
+        "later_projected_type",
+        "a2_base_value",
+        "later_base_value",
+        "a2_moved_value",
+        "later_moved_value",
+        "a2_any_value",
+        "later_any_value",
+        "a2_fixed_value",
+        "later_fixed_value",
+        "a2_projected_value",
+        "later_projected_value",
+        "a2_count_type",
+        "later_count_type",
+        "a2_first_type",
+        "later_first_type",
+        "a2_first_value",
+        "later_first_value",
+        "a2_first_note",
+        "later_first_note",
+        "a2_identity_run_id",
+        "later_identity_run_id",
+        "a2_identity_unit",
+        "later_identity_unit",
+        "a2_identity_objective",
+        "later_identity_objective",
+        "a2_identity_region",
+        "later_identity_region",
+        "a2_identity_row",
+        "later_identity_row",
+        "a2_identity_seed",
+        "later_identity_seed",
+        "a2_identity_x0",
+        "later_identity_x0",
+        "a2_identity_worker",
+        "later_identity_worker",
+        "a2_no_call_termination",
+        "later_no_call_termination",
+        "a2_no_call_value",
+        "later_no_call_value",
+        "a2_no_call_note",
+        "later_no_call_note",
+        "a2_no_call_error",
+        "later_no_call_error",
+        "a2_no_call_warnings",
+        "later_no_call_warnings",
+        "a2_error_beside_a_result",
+        "later_error_beside_a_result",
+        "a2_reevaluation_error",
+        "later_reevaluation_error",
+        "a2_reevaluation_error_on_an_edge",
+        "later_reevaluation_error_on_an_edge",
+        "a2_pieces",
+        "later_pieces",
+        "a2_message",
+        "later_message",
+        "a2_returned_point",
+        "later_returned_point",
+        "a2_column",
+        "later_column",
+        "a2_two_values",
+        "later_two_values",
+        "a2_two_values_on_an_edge",
+        "later_two_values_on_an_edge",
+        "a2_numbers",
+        "later_numbers",
+        "a2_processor_time",
+        "later_processor_time",
+        "a2_shape_of_an_error",
+        "later_shape_of_an_error",
+        "a2_name_of_an_error",
+        "later_name_of_an_error",
+        "a2_warnings",
+        "later_warnings",
+        "a2_residuals",
+        "later_residuals",
+        "a2_witness",
+        "later_witness",
+        "a2_options",
+        "later_options",
+        "a2_unknown_option",
+        "later_unknown_option",
+        "a1_failed_early_alone",
+        "a1_lost_its_values_alone",
+        "a1_worse_than_the_same_point_in_the_other_region",
+        "a1_worse_than_a_point_that_broke_the_gap_less",
+        "a2_infinite_beside_finite_evaluations"
+      ]
+    },
+    "green_stage_counts_required": [
+      642,
+      642,
+      642
+    ]
+  }
+}

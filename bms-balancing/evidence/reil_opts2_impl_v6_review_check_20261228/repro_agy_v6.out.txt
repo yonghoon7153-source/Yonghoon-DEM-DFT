@@ -1,0 +1,82 @@
+1. CP-IF1 — 회신이 든 다섯 기록 가운데 넷 (셋째는 짓지 않고 판정기의 줄로 읽었다). 앞의 셋은 실제로 생길 수 없으므로 (memory_v6.py) 거부가 맞고, 마지막만 고칠 자리다
+  (1) 남은 시간을 12.006099999998696 로 적음
+      지금    start_match 거부 9 stop_text (남은 시간)
+      고친 뒤 start_match 거부 9 stop_text (남은 시간)
+  (2) 멀쩡한 c 를 수가 아니라고 적음
+      지금    start_match 거부 9 rule_record (까닭의 글)
+      고친 뒤 start_match 거부 9 rule_record (까닭의 글)
+  (4) '하한에서 뺀 wall 1' 로 적음
+      지금    start_match 거부 9 rule_record (까닭의 글)
+      고친 뒤 start_match 거부 9 rule_record (까닭의 글)
+  바탕 그대로 — 디스크 표본이 15 s 를 넘겨 늦어 멈춘 정상 기록
+      지금    start_match 보류 9 rule_record (멈춘 wave 의 unit)
+      고친 뒤 start_match 보류 9 rule_record (멈춘 wave 의 unit)
+  (5) 그 표본의 빈 자리가 한도보다 1 B 작은데 사후 검사에 적히지 않음
+      지금    start_match 거부 9 post_items
+      고친 뒤 start_match 보류 9 post_items (세지 않은 용량 표본) + 9 rule_record (멈춘 wave 의 unit)
+  (5) 그 표본의 새 산출이 한도보다 1 B 큰데 사후 검사에 적히지 않음
+      지금    start_match 거부 9 post_items
+      고친 뒤 start_match 보류 9 post_items (세지 않은 용량 표본) + 9 rule_record (멈춘 wave 의 unit)
+
+2. CP-IF2 — 끝자리 좌표에서 재평가만 실패한 행의 나머지 칸
+ reevaluation_failed_on_an_edge
+  바탕 그대로
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+  회신의 보기 — x[1] 상자 밖 · fun 음수 · nfev · status · n_out_PE 를 함께
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (끝난 까닭)
+  x[1] 만 상자 밖
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_type (수와 점)
+  fun 만 음수
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_type (수와 점)
+  nfev 만 하나 많음
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (두 번 적힌 수)
+  status 만 999
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (끝난 까닭)
+  n_out_PE 만 123
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (칸의 이름)
+  등급만 바꿈
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계)
+  라벨 오류를 더함
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (칸의 이름)
+ reevaluation_of_a_ratio_failed_on_an_edge
+  바탕 그대로
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+  회신의 보기 — x[1] 상자 밖 · fun 음수 · nfev · status · n_out_PE 를 함께
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (끝난 까닭)
+  x[1] 만 상자 밖
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_type (수와 점)
+  fun 만 음수
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_type (수와 점)
+  nfev 만 하나 많음
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (두 번 적힌 수)
+  status 만 999
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (끝난 까닭)
+  n_out_PE 만 123
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (칸의 이름)
+  등급만 바꿈
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계)
+  라벨 오류를 더함
+      지금    start_match 보류 6 row_result (끝자리 좌표의 재평가 오류)
+      고친 뒤 start_match 거부 6 row_result (칸의 이름)
+
+3. CP-N1 — tests/test_c4a_callcount.py 의 열 줄에 `-B` 를 더한 바이트 (글로만 읽었다)
+  `-I` 뒤에 넣음: 55,095 B 60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da — 요청서 §6-2 의 값과 같음 True
+  `-I` 앞에 넣음: 55,095 B 25fd1664c210d87beacc0faa7dda7a38ca923017b51f2d0e7180a07d71243347 — 요청서 §6-2 의 값과 같음 False
+

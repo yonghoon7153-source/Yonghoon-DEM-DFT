@@ -1,0 +1,338 @@
+{
+  "commit": "acfdc775338c33a653278e99ed06e147c6d40204",
+  "request": {
+    "path": "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md",
+    "bytes": 544382,
+    "sha256": "cf352a6a829d21d25ba75bd3534664cc64a3d1ccc72956341bb36f464236c6be"
+  },
+  "checked_pins": [
+    {
+      "line": 106,
+      "path": "docs/REIL_C4_ENV_REBUILD_RESULT_CORRECTION_20261223.md",
+      "bytes": 13926,
+      "sha256": "a5bc81b6aed584eb154eb78a603ba24b0a3ebb90945e2d6946702fb96951ce36",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 108,
+      "path": "scripts/reil_c4a_env_gate.py",
+      "bytes": 21268,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 108,
+      "path": "scripts/reil_c4_env_reseal_check.py",
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 108,
+      "path": "degradation-degeneracy/tools/env_profile.py",
+      "bytes": 22333,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 109,
+      "path": "reil_c6_rebuild_20261124/MANIFEST.json",
+      "bytes": 954,
+      "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 109,
+      "path": "reil_c6_rebuild_20261124/COBYQA_OPTIONS.json",
+      "bytes": 2823,
+      "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 109,
+      "path": "reil_c6_rebuild_20261124/SOBOL_PHASE_A.json",
+      "bytes": 2641,
+      "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 110,
+      "path": "reil_c4_arrays_20261013/MANIFEST.json",
+      "bytes": 495,
+      "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/judge_model_v6.py",
+      "bytes": 572250,
+      "sha256": "9fd5b319ac1e92ef3ebee2605cb2a10f9352a80dfff41349ad17354e414c51e9",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/loop_v6.py",
+      "bytes": 91557,
+      "sha256": "1892acf12eff9dd6f7a60d478679c373978882826ac8d34ef427f7d9dc02caed",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/field_table_v6.py",
+      "bytes": 48734,
+      "sha256": "fa97c1066d9fdc32f688675fcae418cd72c23c7ec575dfc1314582605203d8a8",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/FIELD_TABLE_v6.json",
+      "bytes": 453590,
+      "sha256": "1d8859b1e5bf30d698bd13dd34956ce81f4a7f1c2cbd02fa4f77a89050c9379a",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/copies_v6.py",
+      "bytes": 17403,
+      "sha256": "eb90f1f3eb2d706ebe6e083f55eafc61775c1d0b727699be8931294f0b107207",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/COPIES_v6.json",
+      "bytes": 482632,
+      "sha256": "6be65fb2aa8e3ab725e831bf7ec48f81177a574889170a48f9b4f58df7242fc5",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/facts_v6.py",
+      "bytes": 89083,
+      "sha256": "7295e4aef02f7da848567f266047608c23b41f7a0ae74db624f0de5bda20c4c7",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/FACTS_v6.json",
+      "bytes": 312993,
+      "sha256": "37650b96cdcf4de30f513b0a9e10108063600399b61454546889656f508daa20",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/checks_table_v6.py",
+      "bytes": 89341,
+      "sha256": "7f8dbff4f1a76e88dbc4641b8fa051df565b01ec964a6a6bafc06b7ac1e6096a",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 112,
+      "path": "evidence/reil_opts2_impl_request_v6_20261228/CHECKS_v6.json",
+      "bytes": 192888,
+      "sha256": "93fbaed35dca49bd865a84426d10d2ccd262c8bb37daa2bd46947d4ff36162ce",
+      "declared_hex_digits": 64
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c6_profile.py",
+      "bytes": 15915,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c5_pilot.py",
+      "bytes": 47164,
+      "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c4_e3a.py",
+      "bytes": 32311,
+      "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c4_h.py",
+      "bytes": 72864,
+      "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c4_hb.py",
+      "bytes": 85307,
+      "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c4a_run.py",
+      "bytes": 137867,
+      "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 115,
+      "path": "scripts/reil_c4a_launch.py",
+      "bytes": 74614,
+      "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 117,
+      "path": "tests/test_c4a_callcount.py",
+      "bytes": 55035,
+      "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 117,
+      "path": "tests/test_reil_c4a.py",
+      "bytes": 99114,
+      "sha256": "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 117,
+      "path": "tests/test_reil_c4_0b2.py",
+      "bytes": 55375,
+      "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 117,
+      "path": "tests/test_reil_c5_pilot.py",
+      "bytes": 24574,
+      "sha256": "2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 117,
+      "path": "tests/test_reil_c6_profile.py",
+      "bytes": 8776,
+      "sha256": "628dc45581c5f3ca9c970ff4d26969fa73189fa78a8d0eb018987a6bd5549be1",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 113,
+      "path": "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt",
+      "bytes": 11793,
+      "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 113,
+      "path": "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+      "bytes": 46813,
+      "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564",
+      "declared_hex_digits": 8
+    },
+    {
+      "line": 113,
+      "path": "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+      "bytes": 42583,
+      "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c",
+      "declared_hex_digits": 8
+    }
+  ],
+  "v5_to_v6": {
+    "hunks": 115,
+    "removed": 635,
+    "added": 1051,
+    "matched": true
+  },
+  "source_search": {
+    "submitted_rows": 301,
+    "expanded_unique": 482,
+    "expanded_by_verdict": {
+      "거부": 440,
+      "보류": 42
+    },
+    "quoted_locations": {
+      "run": 242,
+      "c5": 16,
+      "mon": 123,
+      "hb": 42,
+      "h": 72,
+      "§4-4": 15,
+      "§4-5": 22,
+      "main": 22,
+      "framework": 1,
+      "problem": 14,
+      "models": 6,
+      "settings": 1,
+      "minimize": 1,
+      "launch": 70,
+      "§4-6": 3
+    },
+    "found_by_mode": {
+      "exact": 649
+    },
+    "missing": [],
+    "not_read": [
+      [
+        1043,
+        "보류",
+        {
+          "at": "minimize:1113–1117",
+          "text": "raise ValueError(msg) from e"
+        }
+      ]
+    ],
+    "caveat": "Text occurrence and structural equality only. Does not prove entailment or all runtime implications."
+  },
+  "scipy_lf": {
+    "framework.py": {
+      "sha256_LF": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "expected": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "match_expected": true,
+      "read_as_text_for_this_check": true
+    },
+    "main.py": {
+      "sha256_LF": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "expected": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "match_expected": true,
+      "read_as_text_for_this_check": true
+    },
+    "problem.py": {
+      "sha256_LF": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "expected": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "match_expected": true,
+      "read_as_text_for_this_check": true
+    },
+    "settings.py": {
+      "sha256_LF": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "expected": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "match_expected": true,
+      "read_as_text_for_this_check": true
+    },
+    "models.py": {
+      "sha256_LF": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "expected": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "match_expected": true,
+      "read_as_text_for_this_check": true
+    },
+    "utils/math.py": {
+      "sha256_LF": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+      "expected": "6de4fe4e",
+      "match_expected": true,
+      "read_as_text_for_this_check": false
+    },
+    "optimize/_cobyqa_py.py": {
+      "sha256_LF": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+      "expected": "ff37a382",
+      "match_expected": false,
+      "read_as_text_for_this_check": false
+    },
+    "optimize/_minimize.py": {
+      "sha256_LF": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+      "expected": "5afd3ecb",
+      "match_expected": false,
+      "read_as_text_for_this_check": false
+    }
+  },
+  "scipy_note": "Separate local source tree. Read implementation text for full SHA-256 matches only. Local chain is not an installation audit."
+}
