@@ -1,0 +1,44 @@
+{
+ "schema": "zn_relaxed/v1",
+ "_설명": "종마다 자유 에너지가 가장 낮은 구조 (이완이 끝난 것). 에너지는 여기 없다 — 판독 JSON 이 정본이다.",
+ "_도구": "tools/zn/zn_chain.py keep",
+ "일부": "사슬 길이의 판정 전에 이 종들만 모았다",
+ "종": {
+  "paa3rr_m": {
+   "파일": "paa3rr_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "잡": "paa3rr_m__A1_opt",
+   "전하": -1,
+   "용매": "smd",
+   "출력_sha256": "77cb9955471e3ed2824e1cdb09be0975dabe1aceb6ec57a9ecde6f5cc750c3d1",
+   "파일_sha256": "87328a052f58fba1b3bac2767ab3bb2ac500d282c5bfb26fd1d893cae00892e4"
+  },
+  "zn_paa3rr_m": {
+   "파일": "zn_paa3rr_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "잡": "zn_paa3rr_m__A1_opt",
+   "전하": 1,
+   "용매": "smd",
+   "출력_sha256": "0a366b1459b53bc374e39368ad7923a1301099e7cde47d40dd5dee67754f7e84",
+   "파일_sha256": "e85be0acd53af40b5ff3b4a7232f67d8ca4e6d4c8d57668a3c192c58bc099214"
+  },
+  "paa3rr_h": {
+   "파일": "paa3rr_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "잡": "paa3rr_h__B2_opt",
+   "전하": 0,
+   "용매": "smd",
+   "출력_sha256": "ba9e2f58e2fe5ad0d11df48ab1749866ed5ad8fd083d7bd4c52be817fc0cd37c",
+   "파일_sha256": "683006cf7a5012dbd64992acc201db2c529008b389568ea816797f726ed621ee"
+  },
+  "zn_paa3rr_h": {
+   "파일": "zn_paa3rr_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "잡": "zn_paa3rr_h__B1_opt",
+   "전하": 2,
+   "용매": "smd",
+   "출력_sha256": "78bed12acf7cb8ca22a19fabe00971916a2da376e48dd20e38e1443ef3b1a736",
+   "파일_sha256": "84f09b9bbf45580939b745e20411efac2fd6a9e1f6f69553c8657a2c6b6b5f2d"
+  }
+ }
+}

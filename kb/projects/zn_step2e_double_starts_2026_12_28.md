@@ -1,7 +1,7 @@
 ---
 title: "Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)"
 date: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [zn-battery, Zn 배터리, orca, hit2, cpu, runbook]
 status: 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 끝나면 저절로 시작한다
 kind: runbook
@@ -57,6 +57,8 @@ bash $HOME/work/zn2e_start.sh upload
 ```bash
 bash $HOME/work/zn2e_start.sh stop
 ```
+
+> ⏩ **12-30 14:20 올라왔다** (`a9b0b5676` · `db/raw/zn_step2e_2026_12_28/hit2_1230_142031` · 지문 302 다 맞음). 첫 묶음과 구조가 같은 19 개의 에너지는 모두 같다 (규칙 4). 두 묶음의 최저 차는 이번에도 0.068 eV 다 (고르는 법 둘 다) → 규칙 3 대로 더 늘리지 않고 이 폭을 값 옆에 적는다. 가장 낮은 답은 첫 묶음의 것과 같다 (차 0.0001 eV 아래) — 새로 찾은 960 개에서도 더 낮은 것은 안 나왔다.
 
 ## 멈췄을 때
 
