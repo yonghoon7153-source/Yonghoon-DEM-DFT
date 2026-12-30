@@ -7394,5 +7394,12 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "zhou2026_fmkd_foundation_model_knowledge_distillation_nep_md": {
+  "figures": 30,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
