@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 15편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 16편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -27,10 +27,11 @@
 |---|---|---|---|---|
 | `mogensen2016_sei_solubility_na_vs_li_self_discharge` | 100 h 쉬는 동안 소듐 셀은 충전 용량의 75 % 를, 리튬 셀은 20 % 를 잃는다 (첫 쉼 · Super P 탄소) — 용해도를 잰 논문이 아니다. 'SEI 가 녹았다' 를 따로 가리키는 자료는 72 h 와 168 h 쉰 소듐 전극의 C 1s HAXPES 하나이고, 녹은 물질의 이름도 농도도 없다 — Mogense | exp | 2026-12-30 | 🖼 28 |
 
-## 기체 · NMR · XPS · 비교할 실험 (2편)
+## 기체 · NMR · XPS · 비교할 실험 (3편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `jin2017_fec_sei_silicon_nmr_dnp_assignment` | FEC 를 넣은 리튬 · 실리콘 나노선 셀의 분해물을 NMR 로 배정한 논문 — 용액에서 VC (¹H 7.77 · ¹³C 132.9 ppm) 와 HC(=O)CH₂OR, 전극에서 산소 둘이 붙은 탄소 (¹³C 103 ppm) 를 잡았다. VC 는 표준 시료와 J 로 묶여 단단하지만, LEDC (¹H 4.30) · 34 pp | exp | 2026-12-30 | 🖼 52 |
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
