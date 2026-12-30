@@ -237,6 +237,7 @@ evidenceScope: multi-source-primary
 | HB | 2026-12-30 | `codex_HB_prompt_cascade_metal_site_gauge_2026_12_30.md` | ⚑보조 (확인됨 아님) `agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` | 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 fc73cc0ab · 도핑한 셀의 계산 0 건 — 본문 sha256 6b0edf8efd8307ccdcf9f08cd3d2f05280de9ef7668ac9abb4cd9f407e6832d0 | 회신 본문의 `요청:` 역링크 |
 | HC | 2026-12-30 | `codex_HC_prompt_li2s_cathode_doping_stage2_2026_12_30.md` | ⚑보조 (확인됨 아님) `agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` · `codex_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` · 대조표 `claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` | 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 623032829 · 2 단계 계산 0 건 · 비준 전 — 본문 sha256 3cde7c18ec617c30bde5185539b07b9acb3e46d0439a3fdf0344360a1e566faf | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 | HD | 2026-12-30 | `codex_HD_prompt_zn_binder_cluster_rules_2026_12_30.md` | ⚑보조 (확인됨 아님) `agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` | 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 b97844783 · 바인더의 교환 · 결합 에너지 0 건 · 4 단계만 읽었다 — 본문 sha256 d9ac762fd6d542cbe0e44a2ce52c2ccd851afc267bbbd8a9d0c2247f79e2f470 | 회신 본문의 `요청:` 역링크 |
+| HE | 2026-12-30 | `codex_HE_prompt_cascade_neutral_recalc_claims_2026_12_30.md` | — | 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 eb3690640 · 결과를 본 뒤의 요청 (다섯 답은 12-28 · 우리가 두드려 본 것은 12-30) — 본문 sha256 4be708a40767cb0c17d019645292b413c1ad9ce7b4b1ec5f46984614d416f110 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
