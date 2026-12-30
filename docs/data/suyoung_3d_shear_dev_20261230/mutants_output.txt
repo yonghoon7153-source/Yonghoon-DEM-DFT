@@ -9,12 +9,52 @@ red: x and y limited one by one: SlipLimit: AssertionError: Max absolute differe
 red: friction multiplied by the share once more: NodeLaw.test_one_body_by_hand: AssertionError: Max absolute difference: 0.0375
 red: a tenth of the sideways work of the lid left out: Yield.test_the_stress_levels_off_at_yield: AssertionError: 0.10912670630369034 not less than or equal to 0.02
 red: rubbing at the floor booked with the wrong sign: Brake: AssertionError: False is not true : 1.3299885641125782
-red: stops at the walls sideways not booked: NodeLaw.test_the_books_balance_at_a_node: AssertionError: 0.006413847544229093 not less than or equal to 1e-06 : floor: gain -21.7487, work +0.0000, friction 0.6072, rub 0.2811, slip 1.6034, stop 19.1174, left over 
+red: stops at the walls sideways not booked: NodeLaw.test_the_books_balance_at_a_node: AssertionError: 0.006413847544229093 not less than or equal to 1e-06 : floor: gain -21.7487, work +0.0000, friction 0.6072, rub 0.2811, slip 1.6034, stop 19.1174, left over +6.4e-03
 red: force of the floor not written down: Brake: AssertionError: Max absolute difference: 0.2
 red: a thousandth of the impulse does not reach the body: Brake: AssertionError: 0.0009929645674771072 not less than or equal to 0.0001
 red: sideways speed of the lid along y lost: Bed.test_x_and_y_are_alike: AssertionError: 0.8880108844173707 not less than or equal to 0.001
-red: damping goes on: Damping: AssertionError: Tuples differ: (3.18480031754417e-05, 0.01) != (1.3153743916120978e-05, 0.01)
 red: way of the lid not saved: Bed.test_saved_and_gone_on: AssertionError: False != True : side_travel_um
 red: E's text repeated with a slip: Same.test_without_friction_it_is_the_engine: AssertionError: False is not true : iterated
 red: ratio of the lid program taken from the plan of the hold too: Program.test_sideways_with_the_press: AssertionError: Max absolute difference: 1.83464387e-06
+red: shear counted as way / height of the end: Program.test_the_shear_received_is_the_sum_of_way_over_height: AssertionError: 1.0000000000000004 != 0.892570543211611 within 1e-06 delta (0.10742945678838944 difference)
+red: the same in the path: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: 0.47050302654171633 != 0.4 within 0.0002914285714285715 delta (0.07050302654171631 difference)
+red: shear of the lid with the first height: StagesOnDisk.test_a_block: AssertionError: 0.036136363636363626 != 0.04017727460726578 within 1e-06 delta (0.004040910970902152 difference)
+red: finished shear measured anew after a restart: Program.test_a_finished_shear_stays_finished: AssertionError: True is not false
+red: the same in the path, always: Stages.test_cut_after_any_frame_it_goes_on_as_if_nothing_had_happened: AssertionError: False != True
+red: another target taken up without a word: StagesOnDisk.test_a_block: AssertionError: Refused not raised
+red: a stage that is over may be changed: Stages.test_what_is_over_cannot_be_changed: AssertionError: Refused not raised
+red: a longer last stage is told as a third one: Stages.test_what_is_over_cannot_be_changed: AssertionError: Tuples differ: ('hold', None, 20, 2) != ('hold', None, 20, 1)
+red: shear that ends a step late: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: 0.400693613088091 != 0.4 within 0.0002914285714285715 delta (0.0006936130880909608 difference)
+red: stage B sheared like A: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: 0.00053675984563378 != 0.2 within 0.0002914285714285715 delta (0.19946324015436623 difference)
+red: steps with shear do not count for the stage: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: Tuples differ: (2048, {True}) != (1200, {True})
+red: short stage not noticed: Stages.test_a_stage_that_is_too_short_is_refused_at_the_start: AssertionError: Refused not raised
+red: short stage not noticed: Stages.test_what_is_over_cannot_be_changed: AssertionError: Refused not raised
+red: stage B held at the load of A: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: Tuples differ: ('B', 0.1, 600, 0.0) != ('B', 0.3, 600, 0.0)
+red: second load at full speed: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: Lists differ: [{-0.02, -0.005}, {-0.02, -0.005}] != [{-0.02, -0.005}, {-0.005}]
+red: one name for the states of both halves: StagesOnDisk.test_a_block: AssertionError: Lists differ: ['who[14 chars]_end_hold.npz', 'whole.part1.state_end_load.npz'] != ['who[14 chars]_end_load_A.npz', 'whole.part1.state_end_load_[76 chars]npz']
+red: servo looks at the last frame after all: Stages.test_the_servo_may_look_at_a_running_mean: AssertionError: 0.00014933718750054434 != 0.00012913589843804586 within 1e-15 delta (2.0201289062498484e-05 difference)
+red: lowest load of nought forgotten: Stages.test_the_servo_may_look_at_a_running_mean: AssertionError: Max absolute difference: 0.45
+red: servo that clatters not refused: Stages.test_the_command_line_hands_everything_on: AssertionError: Tuples differ: (4, ['a.json', 'a.part1.frames.jsonl', 'a.part1.state_stopped_step_0.npz']) != (2, [])
+red: plates that slide along the walls not refused: Stages.test_the_command_line_hands_everything_on: AssertionError: Tuples differ: (4, ['a.json', 'a.part1.frames.jsonl', 'a.part1.state_stopped_step_0.npz']) != (2, [])
+red: shear without friction not refused: Stages.test_the_command_line_hands_everything_on: AssertionError: 'SHEAR_WITHOUT_FRICTION' not found in 'STAGE_TOO_SHORT: stage A: 9284 steps are left, a shear of 1 takes 14087 at the height of now: the stage needs 4656 steps more in the count of the option, or a faster lid.  (Fr
+red: wall without friction at its limit: NodeLaw.test_a_wall_without_friction_is_never_at_its_limit: AssertionError: Tuples differ: (1.0, 0.0) != (0.0, 0.0)
+red: no damping while the lid goes sideways: Damping.test_vertical_speed_only: AssertionError: 0.9998771621119634 not less than 0.6
+red: damping brakes the sideways motion: Damping.test_vertical_speed_only: AssertionError: 0.09795295604632837 not less than or equal to 1e-06
+red: arms without shear damped by the engine's rule: Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else: AssertionError: Tuples differ: (1200, {False}) != (1200, {True})
+red: damping booked before the walls answer: Damping.test_a_block_at_rest_loses_nothing: AssertionError: 0.06384502466529642 not less than or equal to 0.0001
+red: damping booked before the walls answer: Book: AssertionError: 0.17456491319663586 not less than or equal to 0.02
+red: plates that yield: Plates.test_what_is_added_to_a_bed: AssertionError: 0.1 not greater than or equal to 1000000.0
+red: plates that yield: Plates.test_the_shear_reaches_the_bed: AssertionError: 0.9247084283794601 not less than or equal to 0.1 : -0.45
+red: plates with the friction of AM: Plates.test_what_is_added_to_a_bed: AssertionError: Tuples differ: (6, 0.2222222222222222, {0.25, 0.8}, {0.25, 0.8}) != (6, 0.2222222222222222, {0.8}, {0.8})
+red: bed read from wall to wall: Plates.test_no_reading_counts_the_plates: AssertionError: 3.2414982610845797 != 2.2414982610845793 within 1e-09 delta (1.0000000000000004 difference)
+red: bed read from wall to wall: StagesOnDisk.test_two_grains_between_plates: AssertionError: 1.920245408615725 != 0.920245408615725 within 1e-09 delta (1.0 difference)
+red: plates counted as solid: Plates.test_no_reading_counts_the_plates: AssertionError: 0.6819174934850559 != 0.23517065307394833 within 1e-06 delta (0.44674684041110757 difference)
+red: points of the plates in the shear of the bed: Plates.test_no_reading_counts_the_plates: AssertionError: 0.056319083955488264 != 0.043304825707020385 within 4.330482570702038e-08 delta (0.013014258248467879 difference)
+red: loads of the walls left in the list of the grains: Plates.test_no_reading_counts_the_plates: AssertionError: 0.3314346589819924 not less than or equal to 0.0001
+red: loads of the walls left in the list of the grains: StagesOnDisk.test_two_grains_between_plates: AssertionError: False is not true
+red: friction of the plates left out of the loads: Plates.test_loads_by_grain: AssertionError: 0.005516495329365658 not less than or equal to 0.0001
+red: grains at the upper plate not found: Plates.test_loads_by_grain: AssertionError: 3.191547064726461 not less than or equal to 0.0001
+red: lid program sees the plates as bed: StagesOnDisk.test_two_grains_between_plates: AssertionError: 0.8724829445487848 != 0.7653189252546537 within 1e-09 delta (0.10716401929413111 difference)
+red: lid program sees the plates as solid: StagesOnDisk.test_two_grains_between_plates: AssertionError: Tuples differ: ('TARGET_NOT_REACHED: 0.0000 of 0.1 GPa aft[53 chars]], 3) != ('OK', ['AM', 'SE', 'PLATE'], [1, 1, 2], 3)
+red: step clock without the plates: Plates.test_what_is_added_to_a_bed: AssertionError: Tuples differ: (0.0018247913742508207, {'cfl_se': {'dt': 0.001[1785 chars]619}) != (0.001474184345160939, {'cfl_se': {'dt': 0.0018[1784 chars]619})
 red: steps of the shear count as hold: Program.test_shear_after_the_target: AssertionError: 71 != 100

@@ -1,5 +1,5 @@
 # 근거 지도 (docs/design_basis.md) 의 숫자가 선 자리 — 논문 이름 ⇥ digest 줄 번호 ⇥ 그 줄의 글 (그대로) · 검사 = scripts/check_method_discipline.py 규칙 P
-# 논문 가지 판 25f5dd5eb
+# 논문 가지 판 c168a6f17
 ai2011_rolling_resistance_contact_models_dem	114	준정적 계에서 *"non-stop oscillating torque"* · *"should be used with care"* · Δt 가 *"sufficiently small"* (p.279)
 alabdali2023_cgmd_wet_manufacturing_ssb_cathode	136	**0.005 S m⁻¹** (= **0.05 mS/cm**)
 alizadeh2018_dem_adhesion_calibration_segregation_heap	95	Γ_EP ≅ **2γ_PEG = 0.086 J m⁻²**
@@ -791,6 +791,8 @@ liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity	12
 audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	285	속 입자 50 개 (EV) + 둘레 입자 296 개 = 346 개
 audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface	287	메시는 Fig. 1 에 보이는 것 하나다
 chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle	32	1C 100 회에 6.32 µm 62.6 % ↔ 0.49 µm 94.4 % ↔ 0.25 µm 94.9 %
+feng2026_deformable_particle_dem_critical_review_kinematic_classification	29	처음 격자를 옮겨 보고, 잘게 하며 접촉 충격량을 견주라는 시험 하나 (표 1). 몇 칸이면 되는지는 **없음**
+feng2026_deformable_particle_dem_critical_review_kinematic_classification	45	마찰 없는 두 판으로 구를 Δ/D 0.20 까지 누르고 옆 틈 g₀/R = 0.005 · 0.01 · 0.02 에서 처음 닿는 Δ\* 를 잰다
 guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing	98	**D50 0.90 · D90 1.46 µm** · D10 0.71 µm
 jeong2024_operando_densification_chemomechanics_se_size_composite_cathode	113	*"LPSC-L exhibits greater aggregation effects"* (p.2)
 kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl	107	D10 1.43 · **D50 2.94** · D90 5.5 µm
