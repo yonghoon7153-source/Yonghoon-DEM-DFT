@@ -251,3 +251,4 @@ scripts/test_suyoung_3d_stage4.py	--selftest	fast	none	claude	초록 116/116 · 
 scripts/test_suyoung_3d_engine_v2.py	--selftest	fast	none	claude	초록 약 1 s (실측 2026-12-23 · Taichi 가 없으면 잠긴 옛 프로그램의 지문만 보고 나머지를 건너뜀 · Taichi 환경에서 빠른 것 49 개 약 1–5 분 · --slow 까지 61 개 약 8 분)
 scripts/test_suyoung_3d_w1h_hold_check.py	--selftest	fast	none	claude	초록 약 2 s (실측 2026-12-22 · 시험 17)
 scripts/test_suyoung_3d_contact_area.py	--selftest	fast	none	claude	초록 28/28 · 약 8 s (실측 2026-12-30 · numpy · scipy) — 접촉 넓이 · 피복 · 접촉의 방향을 읽는 도구: 모양을 아는 접촉 · 돌린 것 · 상자의 경계 · 벽 · 엔진이 누른 공 ↔ 유한요소 · 단계 ④ 의 폴더 꼴
+scripts/test_suyoung_3d_elastic_share.py	--selftest	fast	none	claude	초록 23 · 약 2 s (실측 2026-12-31 · numpy 만) — 눌린 침대를 통째로 붙은 탄성체로 보았을 때 활물질이 지는 몫 (단계 ④ 의 알갱이 지도에서 셈): 손으로 푼 답 (한 재료 · 포갠 층 · 나란히 선 판 · 옆이 빈 기둥) · 층마다 힘이 같은지 · 상자의 경계 · 칸을 두 배로 · 묶음 파일에서 읽기.  일부러 낸 고장 21 가지는 `--mutants` (따로)
