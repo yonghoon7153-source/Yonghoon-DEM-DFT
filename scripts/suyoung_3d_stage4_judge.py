@@ -61,7 +61,8 @@ def by_the_text(p, w, seen, exact=None):
     """w (what the runner's weigh() makes of the readings) with everything that leads to the ending counted once more to the letter of registration_draft.md 3 and 4: the numbers of the text, and
     exact arithmetic on the readings as they are written down, so that a value on a line lies on it (exact: {run: means of the recorded frames as fractions}; without it the means as noted).  The runner counts with the fractions behind those numbers (7/3, 14/9, 2/9, Student's t) and
     in binary; next to a line the two can part (docs/reviews/rebuttal_compare_mpm3d_base_20261230.md, C).
-    Which grains are asked when 12 cells do not do: those of the pair of grids that carries what is left over there (the text leaves this open)."""
+    Which grains are asked when 12 cells do not do: those of the pair of grids that carries what is left over there (the text left this open; the author settled it on
+    30 December, before any reading on 14 cells was there: reading_note_20261230.md beside the text)."""
     if w["ending"] in (None, "HOLD"):
         return w
     line, packs, (coarse, middle, fine) = p["walk"]["lines"], list(p["packs"]), p["walk"]["grids"]

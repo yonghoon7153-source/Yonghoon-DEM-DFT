@@ -33671,7 +33671,7 @@
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "300 MPa 에서 거친 판이 미끄러지지 않아도 마지막 한 칸만 밀리고 침대는 밀리지 않는다 (뚜껑 0.08 ↔ 침대 0.008) (판정문 표기 MPM3D-B-01 · Antigravity 표지)",
-   "note": "우리 재현 같음.  얇은 활물질 판을 끼우면 민 만큼 밀림 (작은 시험).  ⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "우리 재현 같음.  얇은 활물질 판을 끼우면 민 만큼 밀림 (작은 시험 · ✅ 1저자 12-30 \"권고대로\").  ⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
    ]
@@ -33697,7 +33697,7 @@
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "격자에 달림일 때 알갱이를 세는 짝이 등록 글에 없고, 가장 벌어진 짝으로 세면 진행과 중단이 뒤집힘 (판정문 표기 MPM3D-C-01 · Antigravity 표지)",
-   "note": "12 칸의 남은 오차를 정한 짝으로 세게 고침 (1저자 확인을 기다림).  닫는 조건 = 다음에 이 기록을 보는 밖의 창이 확인.",
+   "note": "12 칸의 남은 오차를 정한 짝으로 세게 고침 (✅ 1저자 12-30 \"권고대로\" · 14 칸 결과 전).  닫는 조건 = 다음에 이 기록을 보는 밖의 창이 확인.",
    "claimed_fixed_sha": "d30824323",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/check_c_stage4_judge.py"
