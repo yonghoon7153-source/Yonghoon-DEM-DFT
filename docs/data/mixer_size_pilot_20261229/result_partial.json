@@ -1156,7 +1156,44 @@
     0.287,
     0.264
    ],
-   "cv_region_20um_random": 0.307
+   "cv_region_20um_random": 0.307,
+   "four_more_turns": {
+    "run": "SE4M_U",
+    "turn": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "clump_pct": [
+     45.6,
+     45.6,
+     45.3,
+     45.5,
+     45.7,
+     45.5
+    ],
+    "contact_pct": [
+     9.2,
+     9.3,
+     9.3,
+     9.3,
+     9.4,
+     9.5
+    ],
+    "cv_region_20um": [
+     0.287,
+     0.264,
+     0.268,
+     0.277,
+     0.264,
+     0.272
+    ],
+    "rule_written_before": "mean of the ninth and tenth turn more than 0.03 above 0.214 -> the words stay",
+    "answer": "0.268, difference 0.054: they stay"
+   }
   },
   "3um": {
    "runs": [
@@ -1199,6 +1236,6 @@
   },
   "2um": "uncoated_six_turns_1230 (2 um grains with the adhesion over weight of 1 um)",
   "rule_written_before": "sixth turn, region cv in the order 4 > 3 > 2 um and 4 minus 2 above 0.03 -> keep 'the smaller the more even by region'",
-  "answer": "kept (0.264 > 0.232 > 0.214, difference 0.050; 0.029 of it is also there for random places); 4 um still falling at the sixth turn -> four more turns (SE4M_U)"
+  "answer": "kept (0.264 > 0.232 > 0.214, difference 0.050; 0.029 of it is also there for random places)"
  }
 }
