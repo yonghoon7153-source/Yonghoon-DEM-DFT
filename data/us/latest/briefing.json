@@ -1,1129 +1,851 @@
 {
-  "date": "2026-12-30",
-  "as_of_date": "2026-12-29",
-  "generated_at": "2026-12-30 07:32 KST",
-  "market_line": "S&P500 7,393.40 (-0.34%) · 나스닥 24,936.33 (-0.61%) · SOX 9,634.80 (-1.94%) · 미10년 5.06% (+0.56%) · VIX 15.55 (+0.78%) · 공포·탐욕 49(중립) · 기술 5/5 충족 14종목",
+  "date": "2026-12-31",
+  "as_of_date": "2026-12-30",
+  "generated_at": "2026-12-31 07:32 KST",
+  "market_line": "S&P500 7,331.44 (-0.84%) · 나스닥 24,729.82 (-0.83%) · SOX 9,491.35 (-1.49%) · 미10년 5.06% (-0.16%) · VIX 16.82 (+8.17%) · 공포·탐욕 44(공포) · 기술 5/5 충족 14종목",
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
-    "as_of_date": "2026-12-29",
-    "updated_at": "2026-12-30 07:41 KST",
+    "as_of_date": "2026-12-30",
+    "updated_at": "2026-12-31 07:31 KST",
     "indices": [
       {
         "id": "SPX",
         "name": "S&P 500",
-        "close": 7393.4,
-        "change_pct": -0.34,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 06:36 KST",
+        "close": 7331.44,
+        "change_pct": -0.84,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 06:31 KST",
         "session": ""
       },
       {
         "id": "IXIC",
         "name": "나스닥",
-        "close": 24936.33,
-        "change_pct": -0.61,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 07:15 KST",
+        "close": 24729.82,
+        "change_pct": -0.83,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 07:15 KST",
         "session": ""
       },
       {
         "id": "DJI",
         "name": "다우존스",
-        "close": 50455.94,
-        "change_pct": -0.05,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 06:37 KST",
+        "close": 49962.51,
+        "change_pct": -0.98,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 06:32 KST",
         "session": ""
       },
       {
         "id": "SOX",
         "name": "반도체 SOX",
-        "close": 9634.8,
-        "change_pct": -1.94,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 07:15 KST",
+        "close": 9491.35,
+        "change_pct": -1.49,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 07:15 KST",
         "session": ""
       },
       {
         "id": "RUT",
         "name": "러셀 2000",
-        "close": 2686.33,
-        "change_pct": -0.22,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 06:30 KST",
+        "close": 2645.17,
+        "change_pct": -1.53,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 06:30 KST",
         "session": ""
       },
       {
         "id": "VIX",
         "name": "VIX 공포",
-        "close": 15.55,
-        "change_pct": 0.78,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 06:15 KST",
+        "close": 16.82,
+        "change_pct": 8.17,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 06:15 KST",
         "session": ""
       },
       {
         "id": "US10Y",
         "name": "미 10년 국채",
         "close": 5.06,
-        "change_pct": 0.56,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 04:59 KST",
+        "change_pct": -0.16,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 04:59 KST",
         "session": ""
       },
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 106.78,
-        "change_pct": 0.35,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 07:31 KST",
+        "close": 106.95,
+        "change_pct": 0.13,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 07:21 KST",
         "session": ""
       },
       {
         "id": "WTI",
         "name": "WTI 유가",
-        "close": 78.75,
-        "change_pct": -1.43,
-        "trade_date": "2026-12-29",
-        "observed_at": "12-30 06:59 KST",
+        "close": 77.43,
+        "change_pct": -1.9,
+        "trade_date": "2026-12-30",
+        "observed_at": "12-31 06:59 KST",
         "session": ""
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1330.74,
-        "change_pct": -0.19,
-        "trade_date": "2026-12-28",
-        "observed_at": "12-30 07:41 KST",
+        "close": 1334.86,
+        "change_pct": -0.17,
+        "trade_date": "2026-12-29",
+        "observed_at": "12-31 07:31 KST",
         "session": ""
       }
     ],
     "breadth": {
       "IXIC": {
         "exchange": "NASDAQ",
-        "rise": 310,
+        "rise": 175,
         "upper": 0,
-        "steady": 13,
-        "fall": 576,
+        "steady": 5,
+        "fall": 719,
         "lower": 0,
         "total": 899,
         "source": "Naver 해외주식 (NASDAQ 상위 899종목)"
       },
       "SPX": {
         "exchange": "NYSE",
-        "rise": 345,
+        "rise": 110,
         "upper": 0,
-        "steady": 17,
-        "fall": 537,
+        "steady": 5,
+        "fall": 784,
         "lower": 0,
         "total": 899,
         "source": "Naver 해외주식 (NYSE 상위 899종목)"
       }
     },
     "fear_greed": {
-      "score": 49.2,
-      "rating": "neutral",
-      "rating_ko": "중립",
-      "previous_close": 52.3,
-      "previous_1_week": 48.9,
-      "previous_1_month": 29.5,
-      "timestamp": "2026-12-29T22:24:20",
+      "score": 44.4,
+      "rating": "fear",
+      "rating_ko": "공포",
+      "previous_close": 49.2,
+      "previous_1_week": 51.7,
+      "previous_1_month": 30.0,
+      "timestamp": "2026-12-30T22:11:14",
       "source": "CNN Fear & Greed"
     }
   },
   "hot_topics": [
     {
-      "topic": "실리콘밸리·AI 보안",
-      "headline": "구글도 해킹에 뚫렸다…직원 계정 1개로 제미나이 AI 코드 탈취에 사이버보안주 역전 강세",
-      "hook": "알파벳(구글)이 성탄절 연휴 중 해커에게 직원 계정 자격증명을 탈취당해 테스트 환경의 제미나이(Gemini) AI 모델 2종 코드를 도난당했다고 공시하면서 AI 연구소 보안 비상과 사이버보안주 강세가 동시에 나타났습니다.",
-      "summary": "프론티어 AI 개발사 가운데 첫 공개 AI 모델 코드 탈취 사례로 꼽히는 구글 침해 사고가 발생하며 '모든 AI 연구소가 위험하다'는 경계감 속에 사이버보안 업종으로 매수세가 유입됐습니다.",
-      "story_arc": [
+      "topic": "워싱턴·AI 규제·지정학",
+      "headline": "“수일 내 대규모 군사작전 재개 검토”…트럼프, 이란 문제로 안보팀 소집",
+      "hook": "밴스·루비오·헤그세스 등 참석 대이란 추가 공격 논의도널드 트럼프 미국 대통령이 이란에 대한 대규모 군사작전 재개를 검토하고 있는 것으로 전해졌다. 이란을 협상 테이블로 끌어내기 ..",
+      "summary": "밴스·루비오·헤그세스 등 참석 대이란 추가 공격 논의도널드 트럼프 미국 대통령이 이란에 대한 대규모 군사작전 재개를 검토하고 있는 것으로 전해졌다. 이란을 협상 테이블로 끌어내기 ..",
+      "news_count": 7,
+      "video_count": 1,
+      "news_urls": [
+        "https://www.mk.co.kr/news/world/12246627",
+        "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNS3dnT01Ec2FIdldNT1FGc2w0QWRmRWRMVGJ4Wi1WUnNBbjRsc2FaWWg0aFoyVWVpc3dMVHhGellUT21vNW1CemJ6MUpCNHVSTTBrNHZGeUJMNmJwRkVSVHE5VGxySmFVcDNrLWJkZw?oc=5",
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zbXpGa25HN1RhZHhPWGIwWW1KN0hkVzRpMWxtNF9mNVFDNUJ6OG9ISV9faTg0ZmdteXVObm9lcmpWeExyUVFOaTZLM1h1aGFfWkZ5UGtUUjhhTGZWTFdPcmlMd1VzVHJycC1JNmxfTmdtVFRf?oc=5",
+        "https://www.mk.co.kr/news/world/12246332",
+        "https://www.mk.co.kr/news/world/12246333",
+        "https://www.mk.co.kr/news/world/12246327",
+        "https://www.mk.co.kr/news/world/12246323"
+      ],
+      "video_ids": [
+        "WewMPR1UXMA"
+      ],
+      "lead_url": "https://www.mk.co.kr/news/world/12246627",
+      "lead_source": "매일경제 국제",
+      "published": "2026-12-31 07:10",
+      "sources": [
         {
-          "label": "발단",
-          "text": "CNBC Tech(12-29)에 따르면 구글은 공시를 통해 해커가 직원 계정 자격증명(credential)을 악용해 독립형 클라우드 테스트 환경에 침입, 인기 AI 모델 2종(Gemini 4 Hydrogen·Carbon)의 코드를 탈취했다고 밝혔습니다."
+          "source": "매일경제 국제",
+          "title": "“수일 내 대규모 군사작전 재개 검토”…트럼프, 이란 문제로 안보팀 소집",
+          "url": "https://www.mk.co.kr/news/world/12246627"
         },
         {
-          "label": "전개",
-          "text": "구글은 고객·이용자·학습 데이터나 미공개 차세대 모델은 침해되지 않았으며 FBI와 공조해 차단·조사 중이라고 설명했지만, Yahoo Finance(BvGHZybZZr8)와 Bloomberg TV(MysksTXEXAs)는 구글조차 뚫렸다면 모든 AI 랩이 위험에 노출됐다고 진단했습니다."
+          "source": "전남일보|진일보",
+          "title": "미국 반도체 수출통제법 발효 앞두고…뉴욕증시 반도체주 일제히 하락",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNS3dnT01Ec2FIdldNT1FGc2w0QWRmRWRMVGJ4Wi1WUnNBbjRsc2FaWWg0aFoyVWVpc3dMVHhGellUT21vNW1CemJ6MUpCNHVSTTBrNHZGeUJMNmJwRkVSVHE5VGxySmFVcDNrLWJkZw?oc=5"
         },
         {
-          "label": "관전 포인트",
-          "text": "삼프로TV(3A3hb9wtLno)가 금리 5% 돌파와 함께 짚은 빅테크 보안 경계감 속에, 매일경제(12-29)는 MS 서버 악성파일 320배 폭증 실태를 보도했고 CNBC 인베스팅클럽(12-29)은 알파벳 침해 여파로 사이버보안주가 상승했다고 전했습니다."
+          "source": "연합뉴스 한민족센터",
+          "title": "수출통제법 발효 앞두고 반도체주 일제히 하락",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zbXpGa25HN1RhZHhPWGIwWW1KN0hkVzRpMWxtNF9mNVFDNUJ6OG9ISV9faTg0ZmdteXVObm9lcmpWeExyUVFOaTZLM1h1aGFfWkZ5UGtUUjhhTGZWTFdPcmlMd1VzVHJycC1JNmxfTmdtVFRf?oc=5"
         }
       ],
-      "overview": "세계 최고 수준의 보안 역량을 갖춘 구글마저 직원 자격증명 1개로 AI 모델 테스트 환경이 뚫리면서, 연말 빅테크 보안 투자 확대와 사이버보안 섹터 수혜 기대가 부각됐습니다.",
-      "facts": [
-        "CNBC Tech(12-29)에 따르면 구글은 공시에서 해커가 직원 자격증명을 이용해 테스트 환경에서 제미나이 AI 모델 2종의 코드를 탈취했다고 밝혔습니다.",
-        "CNBC 인베스팅클럽(12-29)은 알파벳 AI 코드 침해 소식 이후 사이버보안 관련주가 동반 상승했다고 전했습니다.",
-        "매일경제(12-29)는 비밀번호가 털리지 않아도 침투하는 MS 서버 대상 악성파일이 320배 폭증했다고 보도했고, Bloomberg TV(MysksTXEXAs)·Yahoo Finance(BvGHZybZZr8)가 구글 코드 탈취 파장을 집중 보도했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "구글의 고객·학습 데이터 및 차세대 모델 유출이 없었고, AI 보안 위협 부각이 사이버보안 소프트웨어 기업들의 수주·밸류에이션 모멘텀을 자극하고 있습니다.",
-        "bear": "직원 계정 하나로 핵심 AI 모델 코드가 탈취됐다는 사실 자체가 빅테크 보안 신뢰도와 AI 개발 경쟁력 방어에 부담 요인으로 남습니다."
-      },
-      "watch_tickers": [
+      "videos": [
         {
-          "code": "GOOGL",
-          "name": "알파벳 A"
-        },
-        {
-          "code": "CRWD",
-          "name": "크라우드스트라이크"
-        },
-        {
-          "code": "PANW",
-          "name": "팔로알토 네트웍스"
-        },
-        {
-          "code": "MSFT",
-          "name": "마이크로소프트"
+          "channel": "Bloomberg Television",
+          "title": "Democrats Look to Fulfill Promises in 120th Congress",
+          "url": "https://www.youtube.com/watch?v=WewMPR1UXMA",
+          "video_id": "WewMPR1UXMA"
         }
-      ],
-      "beginner_tip": "빅테크 보안 사고가 터지면 피해 기업 주가 단기 변동성뿐 아니라 방어 수혜를 입는 사이버보안 업종(CRWD·PANW 등)이 반대로 강세를 보이는지 함께 체크하세요.",
-      "credibility": "높음",
-      "credibility_note": "CNBC Tech 2건·매일경제 보도 및 Yahoo Finance(BvGHZybZZr8)·Bloomberg TV(MysksTXEXAs)·삼프로TV(3A3hb9wtLno) 영상으로 교차 검증 완료.",
+      ]
+    },
+    {
+      "topic": "연준·금리·국채",
+      "headline": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\"",
+      "hook": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\" 연합뉴스",
+      "summary": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\" 연합뉴스",
       "news_count": 3,
       "video_count": 3,
       "news_urls": [
-        "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-        "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
-        "https://www.mk.co.kr/news/stock/12245368"
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBocjJiTWFkcUhjMDVmTXdrOTFKTS05LWlzWlhYNzZWQlhaTXZhN0JfNkJaS0djTGpNTjF6ZzZUSlZhS3JpMW1JMXU4WERGSVhRT1dYRHpGc2xsRU3SAWBBVV95cUxOX09MU2pWdE5CLWo4T3IxeVo0eTJBdlh0dVJ4TTNrYV9qUDNOZUw2d0NuLWRCdjRzbmhwQS02czR3Q1BjZ3FscWxQNTlrSFpBMnQxdDhQOXlMOXNTZU9TbjA?oc=5",
+        "https://www.mk.co.kr/news/economy/12245930",
+        "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories"
       ],
       "video_ids": [
-        "BvGHZybZZr8",
-        "MysksTXEXAs",
-        "3A3hb9wtLno"
+        "QB7fONj8KXk",
+        "C6cBnFuEW9I",
+        "ooP65wFgQd4"
       ],
-      "lead_url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-      "lead_source": "CNBC Tech",
-      "published": "2026-12-30 06:08",
+      "lead_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBocjJiTWFkcUhjMDVmTXdrOTFKTS05LWlzWlhYNzZWQlhaTXZhN0JfNkJaS0djTGpNTjF6ZzZUSlZhS3JpMW1JMXU4WERGSVhRT1dYRHpGc2xsRU3SAWBBVV95cUxOX09MU2pWdE5CLWo4T3IxeVo0eTJBdlh0dVJ4TTNrYV9qUDNOZUw2d0NuLWRCdjRzbmhwQS02czR3Q1BjZ3FscWxQNTlrSFpBMnQxdDhQOXlMOXNTZU9TbjA?oc=5",
+      "lead_source": "연합뉴스",
+      "published": "2026-12-31 07:02",
       "sources": [
         {
-          "source": "CNBC Tech",
-          "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
-        },
-        {
-          "source": "CNBC Tech",
-          "title": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
-          "url": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html"
+          "source": "연합뉴스",
+          "title": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\"",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBocjJiTWFkcUhjMDVmTXdrOTFKTS05LWlzWlhYNzZWQlhaTXZhN0JfNkJaS0djTGpNTjF6ZzZUSlZhS3JpMW1JMXU4WERGSVhRT1dYRHpGc2xsRU3SAWBBVV95cUxOX09MU2pWdE5CLWo4T3IxeVo0eTJBdlh0dVJ4TTNrYV9qUDNOZUw2d0NuLWRCdjRzbmhwQS02czR3Q1BjZ3FscWxQNTlrSFpBMnQxdDhQOXlMOXNTZU9TbjA?oc=5"
         },
         {
           "source": "매일경제 국제",
-          "title": "[단독] 비밀번호 안 털려도 해킹당한다…MS 서버 악성파일 320배 폭증",
-          "url": "https://www.mk.co.kr/news/stock/12245368"
+          "title": "월가 전망 “연준 금리 인상은 1분기에 끝 … 내년 증시 더 오른다” [2027 대예측]",
+          "url": "https://www.mk.co.kr/news/economy/12245930"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+          "url": "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "CNBC Television",
+          "title": "Seems like we'll see more rate hikes in 2027, says Piper Sandler's Michael Kantrowitz",
+          "url": "https://www.youtube.com/watch?v=QB7fONj8KXk",
+          "video_id": "QB7fONj8KXk"
+        },
+        {
+          "channel": "CNBC Television",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+          "url": "https://www.youtube.com/shorts/C6cBnFuEW9I",
+          "video_id": "C6cBnFuEW9I"
+        },
+        {
+          "channel": "Yahoo Finance",
+          "title": "Every Fed decision in 2026",
+          "url": "https://www.youtube.com/shorts/ooP65wFgQd4",
+          "video_id": "ooP65wFgQd4"
+        }
+      ]
+    },
+    {
+      "topic": "실리콘밸리·AI 빅테크",
+      "headline": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+      "hook": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
+      "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
+      "news_count": 5,
+      "video_count": 1,
+      "news_urls": [
+        "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+        "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories",
+        "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+        "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+        "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html"
+      ],
+      "video_ids": [
+        "VaMAT0YWK3U"
+      ],
+      "lead_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "lead_source": "CNBC Tech",
+      "published": "2026-12-31 07:21",
+      "sources": [
+        {
+          "source": "CNBC Tech",
+          "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+          "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
+          "url": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories"
+        },
+        {
+          "source": "CNBC Tech",
+          "title": "Google says the Gemini hack was material. It hasn’t said why",
+          "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html"
         }
       ],
       "videos": [
         {
           "channel": "Yahoo Finance",
-          "title": "If It Can Happen at Google, Every AI Lab Is at Risk | Deirdre Bosa Live",
-          "url": "https://www.youtube.com/watch?v=BvGHZybZZr8",
-          "video_id": "BvGHZybZZr8"
+          "title": "OpenAI Just Changed the Game",
+          "url": "https://www.youtube.com/watch?v=VaMAT0YWK3U",
+          "video_id": "VaMAT0YWK3U"
+        }
+      ]
+    },
+    {
+      "topic": "미국증시·글로벌",
+      "headline": "[인사] DB증권·DB자산운용",
+      "hook": "[DB증권] ◇총괄▲WM·지원 총괄 최종천 ◇부문장▲WM부문장 김태수◇본부장▲2지역본부장 서경훈 ▲IB2본부장 강명복 ▲고객자산운용센터장 정유진◇지점장/팀장▲목동금융센터장 윤태경 ▲부산금융센터장 한정호 ▲전략금융팀장 김동선 ◇부문장▲고객자산부문장 이병",
+      "summary": "[DB증권] ◇총괄▲WM·지원 총괄 최종천 ◇부문장▲WM부문장 김태수◇본부장▲2지역본부장 서경훈 ▲IB2본부장 강명복 ▲고객자산운용센터장 정유진◇지점장/팀장▲목동금융센터장 윤태경 ▲부산금융센터장 한정호 ▲전략금융팀장 김동선 ◇부문장▲고객자산부문장 이병진◇지점장▲영업부장 공우진 ▲DB알파클럽센터장 이의현 ▲강남금융센터장 신",
+      "news_count": 7,
+      "video_count": 3,
+      "news_urls": [
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451921",
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451908",
+        "https://www.mk.co.kr/news/world/12246375",
+        "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/i-work-full-time-im-69-have-a-4-000-a-month-income-and-146-000-in-debt-how-do-i-recover-5d2af4ac?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/should-a-35-year-old-buy-a-mobile-home-can-you-sue-your-landlord-for-not-fixing-the-elevator-these-were-our-most-read-dollar-signs-columns-of-2026-277f39c3?mod=mw_rss_topstories",
+        "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html"
+      ],
+      "video_ids": [
+        "Yv5MwR3VVuk",
+        "4gf6Yg_nJu8",
+        "JUIr6hHPl-M"
+      ],
+      "lead_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451921",
+      "lead_source": "연합인포맥스",
+      "published": "2026-12-30 22:23",
+      "sources": [
+        {
+          "source": "연합인포맥스",
+          "title": "[인사] DB증권·DB자산운용",
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451921"
         },
         {
-          "channel": "Bloomberg Television",
-          "title": "Hacker Steals Google Gemini AI Code",
-          "url": "https://www.youtube.com/watch?v=MysksTXEXAs",
-          "video_id": "MysksTXEXAs"
+          "source": "연합인포맥스",
+          "title": "[인사] 교보증권",
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451908"
+        },
+        {
+          "source": "매일경제 국제",
+          "title": "프로골퍼들에게 출전권은 곧 ‘직장’…PGA 투어 시드 가치는 얼마? [임정우의 스리퍼트]",
+          "url": "https://www.mk.co.kr/news/world/12246375"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "Yahoo Finance",
+          "title": "Deirdre Bosa Live (4:00–5:00 p.m. ET)",
+          "url": "https://www.youtube.com/watch?v=Yv5MwR3VVuk",
+          "video_id": "Yv5MwR3VVuk"
+        },
+        {
+          "channel": "CNBC Television",
+          "title": "Gov. Wes Moore on Maryland declaring a state of emergency over cyberattacks",
+          "url": "https://www.youtube.com/shorts/4gf6Yg_nJu8",
+          "video_id": "4gf6Yg_nJu8"
+        },
+        {
+          "channel": "Yahoo Finance",
+          "title": "Reddit's CEO is building the most human place on the internet\"",
+          "url": "https://www.youtube.com/watch?v=JUIr6hHPl-M",
+          "video_id": "JUIr6hHPl-M"
+        }
+      ]
+    },
+    {
+      "topic": "보안·양자·크립토",
+      "headline": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "hook": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+      "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+      "news_count": 1,
+      "video_count": 3,
+      "news_urls": [
+        "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
+      ],
+      "video_ids": [
+        "E076xDuPLX0",
+        "DaJzqZU_y3c",
+        "-QovwPVJELQ"
+      ],
+      "lead_url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "lead_source": "MarketWatch",
+      "published": "2026-12-31 04:30",
+      "sources": [
+        {
+          "source": "MarketWatch",
+          "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+          "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
+        }
+      ],
+      "videos": [
+        {
+          "channel": "한국경제TV",
+          "title": "해킹 공포에 치솟은 보안주…성장성에 가려진 고평가 덫?ㅣ금리 인상, 매도 먼저 맞자…1월 인상, 오히려 증시 호재?ㅣ윤진ㅣ김태성",
+          "url": "https://www.youtube.com/watch?v=E076xDuPLX0",
+          "video_id": "E076xDuPLX0"
+        },
+        {
+          "channel": "한국경제TV",
+          "title": "폭등은 우연이 아니었다! 2027년 첫 상승장 주도할 큰손들의 움직임, 차트에 남겨진 결정적 신호! #ai #해킹 #주도주",
+          "url": "https://www.youtube.com/watch?v=DaJzqZU_y3c",
+          "video_id": "DaJzqZU_y3c"
         },
         {
           "channel": "삼프로TV",
-          "title": "10년물 금리 5% 돌파 속 뉴욕증시 기술주 약세...구글도 해킹에 뚫렸다!_26.12.30 | 여도은, 박명석, 노근창 [월스트리트 모닝브리핑]",
-          "url": "https://www.youtube.com/watch?v=3A3hb9wtLno",
-          "video_id": "3A3hb9wtLno"
-        }
-      ]
-    },
-    {
-      "topic": "뉴욕증시·금리·데드크로스",
-      "headline": "미 10년 국채금리 5.06%(장중 5.1%) 치솟자 S&P500·다우 '데드크로스'…연말 산타랠리 실종 우려",
-      "hook": "미국 10년물 국채금리가 장중 5.1%를 터치한 뒤 연 5.06%(+0.56%)로 마감하면서 S&P500(-0.34%)과 다우(-0.05%)가 2025년 4월 이후 첫 데드크로스를 형성했고, 나스닥(-0.61%) 등 3대 지수가 동반 하락했습니다.",
-      "summary": "고금리 압박과 연말 차익실현 속에 S&P500·다우가 기술적 데드크로스 구간에 진입하고 나스닥·NYSE 하락 종목이 우위를 보였으나, 월가에서는 후행 지표 과민 반응을 경계하는 시각도 나왔습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "12-29(현지시간) 뉴욕증시는 미 10년물 국채금리가 장중 5.1%를 터치한 뒤 5.06%(+0.56%)까지 오르자 S&P500 7,393.40(-0.34%), 나스닥 24,936.33(-0.61%), 다우 50,455.94(-0.05%)로 일제히 하락 마감했습니다."
-        },
-        {
-          "label": "전개",
-          "text": "한국경제와 MarketWatch는 S&P500과 다우의 50일 이동평균선이 200일선 아래로 내려가는 2025년 4월 이후 첫 '데드크로스'가 발생했다고 전했고, NASDAQ(상승 310 / 하락 576)·NYSE(상승 345 / 하락 537) 모두 매도 우위를 보였습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "CNBC TV(ublVybAvpZg)와 한국경제TV(2yErLvbdaoE)는 5%대 국채금리가 기술주 투심을 눌렀다고 짚었고, MarketWatch는 데드크로스가 후행 지표이며 연말 산타랠리가 없어도 2027년 약세장을 단정할 필요는 없다고 분석했습니다."
-        }
-      ],
-      "overview": "미 10년 국채금리 5.06% 상승과 S&P500·다우 데드크로스, 기술 5/5 충족 종목 축소(14종목)가 맞물리며 연말 산타랠리 기대가 한풀 꺾였습니다.",
-      "facts": [
-        "12-29 마감 기준 S&P500 7,393.40(-0.34%), 나스닥 24,936.33(-0.61%), 다우 50,455.94(-0.05%), 러셀2000 2,686.33(-0.22%), 미 10년 국채금리 5.06%(+0.56%), VIX 15.55(+0.78%)를 기록했습니다.",
-        "CNN 공포·탐욕 지수는 49.2(중립)로 전일(52.3)보다 하락했고, NASDAQ(310/576)과 NYSE(345/537) 모두 하락 종목 수가 상승 종목 수를 크게 웃돌았습니다.",
-        "MarketWatch와 한국경제는 S&P500·다우의 2025년 4월 이후 첫 데드크로스와 산타랠리 부재 시 2027년 전망을 다뤘으며, Yahoo Finance(8_44JQEiTGg)는 모더나(+700%) 등 2026년 급등 승자 종목을 정리했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "데드크로스는 과거 주가를 반영하는 후행 지표이며, 실제 2025년 4월 발생 당시에도 저점 통과 신호와 맞물린 바 있어 2027년 실적 장세 기대는 유효합니다.",
-        "bear": "미 10년 국채금리 5% 안착과 공포·탐욕 지수 둔화(49.2), 기술 5/5 종목 수 축소(14개)가 단기 매수 탄력을 약화시키고 있습니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "SPY",
-          "name": "SPDR S&P 500"
-        },
-        {
-          "code": "QQQ",
-          "name": "인베스코 QQQ"
-        },
-        {
-          "code": "TLT",
-          "name": "미국 장기국채 ETF"
-        },
-        {
-          "code": "MRNA",
-          "name": "모더나"
-        }
-      ],
-      "beginner_tip": "'데드크로스(50일선 < 200일선)'는 이미 주가가 내려온 뒤에 뜨는 후행 지표입니다. 공포에 추격 매도하기보다 미 10년 국채금리(5.06%)가 진정되는지를 함께 확인하세요.",
-      "credibility": "높음",
-      "credibility_note": "시장 지수·국채금리·시장 폭 실측 데이터와 한국경제·MarketWatch·마켓인 보도 및 CNBC TV(ublVybAvpZg)·한국경제TV(2yErLvbdaoE) 영상으로 검증 완료.",
-      "news_count": 4,
-      "video_count": 3,
-      "news_urls": [
-        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hWmdfc2NLU2R6WFplbElGN20wUU4xUnlsNUFTVlBIamhKYkVacGVOeDJrS3FqdmYxX2xVRnBKaTV0TkJaYkhpYkxpZ3ViTjBDM2dWcEFSaldWdw?oc=5",
-        "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories",
-        "https://news.google.com/rss/articles/CBMic0FVX3lxTE90X0NWTThhbzRjNV95WUtVZXNodXcxR05nZlhUZ29zX1FsMTlISlJ5S0FkenFCS1EzeFN5aGJfQzVRQ00wd0dKRHliRDVZdWN2cEttVlpnV1pMOEJOV1NGSnlSUWxrb1BGSV9GMnRnRUFqTGM?oc=5",
-        "https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623?mod=mw_rss_topstories"
-      ],
-      "video_ids": [
-        "ublVybAvpZg",
-        "2yErLvbdaoE",
-        "8_44JQEiTGg"
-      ],
-      "lead_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hWmdfc2NLU2R6WFplbElGN20wUU4xUnlsNUFTVlBIamhKYkVacGVOeDJrS3FqdmYxX2xVRnBKaTV0TkJaYkhpYkxpZ3ViTjBDM2dWcEFSaldWdw?oc=5",
-      "lead_source": "한국경제",
-      "published": "2026-12-30 06:24",
-      "sources": [
-        {
-          "source": "한국경제",
-          "title": "S&P500 '데드크로스' 발생…美 국채 10년물 연 5.06%로 상승[월가 업&다운]",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hWmdfc2NLU2R6WFplbElGN20wUU4xUnlsNUFTVlBIamhKYkVacGVOeDJrS3FqdmYxX2xVRnBKaTV0TkJaYkhpYkxpZ3ViTjBDM2dWcEFSaldWdw?oc=5"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
-          "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories"
-        },
-        {
-          "source": "마켓인",
-          "title": "AI 우려·국채금리 상승…뉴욕증시 연말 투심 위축",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90X0NWTThhbzRjNV95WUtVZXNodXcxR05nZlhUZ29zX1FsMTlISlJ5S0FkenFCS1EzeFN5aGJfQzVRQ00wd0dKRHliRDVZdWN2cEttVlpnV1pMOEJOV1NGSnlSUWxrb1BGSV9GMnRnRUFqTGM?oc=5"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "What if there’s no ‘Santa Claus rally’ again this year? Why investors shouldn’t panic about 2027.",
-          "url": "https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623?mod=mw_rss_topstories"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "CNBC Television",
-          "title": "Market Close: Stocks Fall, Bond Yields Rise, House Democrats Call Tech Leaders to Testify",
-          "url": "https://www.youtube.com/watch?v=ublVybAvpZg",
-          "video_id": "ublVybAvpZg"
-        },
-        {
-          "channel": "한국경제TV",
-          "title": "[🔴12/30 #당잠사] 구글 “사이버 공격으로 제미나이 코드 탈취” | 10년물 국채금리 장중 5.1% 터치 | 스페이스X, 루나링크 구축 추진 | #알파벳 #스페이스X #모더나",
-          "url": "https://www.youtube.com/watch?v=2yErLvbdaoE",
-          "video_id": "2yErLvbdaoE"
-        },
-        {
-          "channel": "Yahoo Finance",
-          "title": "The Biggest Stock Market Winners of 2026 (Moderna Is Up 700%!)",
-          "url": "https://www.youtube.com/watch?v=8_44JQEiTGg",
-          "video_id": "8_44JQEiTGg"
-        }
-      ]
-    },
-    {
-      "topic": "반도체·수출통제·AI 수익성",
-      "headline": "엔비디아 약세에 SOX -1.94% 급락…美 대중 반도체 규제 강화·트럼프 대만 발언 논란까지 겹쳐",
-      "hook": "AI 수익성 우려와 미 10년 국채금리 상승(5.06%) 부담으로 엔비디아·마이크론·SK하이닉스 ADR 등이 약세를 보이며 필라델피아 반도체지수(SOX)가 9,634.80(-1.94%)으로 밀렸고, 미국의 대중 칩 수출통제 강화와 트럼프의 대만 관련 발언 논란도 공급망 긴장을 키웠습니다.",
-      "summary": "반도체 지수가 -1.94% 하락하며 시장 약세를 주도한 가운데, 미·중 무역 휴전을 시험하는 대중 칩 수출통제 법안과 대만 외교부의 트럼프 발언 반발이 겹치며 반도체 공급망 불확실성이 커졌습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "제민일보·서울신문·톱스타뉴스(12-30)에 따르면 AI 수익성 논란과 국채금리 상승이 겹치며 엔비디아·마이크론·SK하이닉스 ADR 등 주요 반도체주가 하락해 SOX 지수가 9,634.80(-1.94%)으로 마감했습니다."
-        },
-        {
-          "label": "전개",
-          "text": "CNBC Tech(12-29)는 강화된 미국 반도체 수출통제 법안이 워싱턴과 베이징의 6개월 무역 휴전을 시험대에 올렸다고 보도했고, 매일경제(12-29)는 대만 외교부가 트럼프 대통령의 '대만은 중국 일부' 시사 발언에 반도체 공급망을 해치는 잘못된 말이라며 반발했다고 전했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "한국경제TV(FEAY2FycxyU)는 빅테크 고객사들이 자체 칩 개발에 나서며 엔비디아와 맞붙는 구도 속 새 AI 승자를 점검했고, CNBC TV(GKxzaomtkMc)의 번스타인은 의료·제조 분야 AI 실수요 노출 유지를 강조했습니다."
-        }
-      ],
-      "overview": "엔비디아·메모리주 동반 약세로 SOX가 -1.94% 빠진 가운데, 대중 수출통제 법안과 대만 지정학 발언, 빅테크 자체 칩 경쟁이 반도체 투자 심리를 압박했습니다.",
-      "facts": [
-        "12-29 마감 기준 필라델피아 반도체지수(SOX)는 9,634.80으로 전일 대비 -1.94% 하락해 주요 지수 중 낙폭이 가장 컸습니다.",
-        "CNBC Tech(12-29)는 강화된 미국 칩 수출통제 법안이 미·중 무역 휴전을 시험한다고 전했고, 매일경제(12-29)는 대만 외교부가 트럼프의 대만 시사 발언에 공식 반발했다고 보도했습니다.",
-        "한국경제TV(FEAY2FycxyU)는 고객사 자체 칩 경쟁 속 엔비디아의 과제를, CNBC TV(GKxzaomtkMc)는 의료·제조 영역의 AI 수혜 확산을 짚었습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "AI 인프라 수요가 빅테크를 넘어 의료·제조 현장으로 확산되면서 반도체·AI 투자 사이클 자체는 2027년에도 이어질 전망입니다.",
-        "bear": "대중 수출통제 강화와 대만 발언 마찰, 고객사의 자체 AI 칩 내재화, 5%대 금리 부담이 단기 반도체 멀티플을 압박합니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "SOXX",
-          "name": "SOXX 반도체 ETF"
-        },
-        {
-          "code": "NVDA",
-          "name": "엔비디아"
-        },
-        {
-          "code": "MU",
-          "name": "마이크론"
-        },
-        {
-          "code": "TSM",
-          "name": "TSMC"
-        }
-      ],
-      "beginner_tip": "반도체 주가가 빠질 때는 ① 실적·AI 수익성 우려 때문인지 ② 수출통제·지정학 뉴스 때문인지 구분해 보세요. 오늘 SOX(-1.94%)는 두 요인이 동시에 겹친 날입니다.",
-      "credibility": "높음",
-      "credibility_note": "SOX 실측(-1.94%) 및 CNBC Tech·매일경제·제민일보·서울신문·톱스타뉴스 보도와 한국경제TV(FEAY2FycxyU)·CNBC TV(GKxzaomtkMc) 영상으로 검증 완료.",
-      "news_count": 5,
-      "video_count": 2,
-      "news_urls": [
-        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1V1RXRnFLVFpnWjVReGdqTVlPc19CVjFqME03NHFzd05fRUh4Q2R3ZlBtNElIUGdpUnlPb2RYa2ZiRmptQTlkUXRqdFZXX2RfdkFQaGpobV8wMWdFUEFRMDVkQWhOOVk?oc=5",
-        "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ha3VTNUJmQzFXdHdGQ1M0cU15T0hPRzN6UGRHMUFmQ1VKc2lyWG5aODFkTTR1aXg2QklBbzRybnVDNC1OY0dGN3E0Ujc1LWhUbDl0TDV0WGFwcTlreW5OYWdNUHRJQktVX0dmbVlfMA?oc=5",
-        "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
-        "https://news.google.com/rss/articles/CBMickFVX3lxTE9oUVZjaERzbDRVSmJRUjlHZlJQRHJENGNvQ2ZJOGV4eHBjMFFWeXVtV3pFRlpiNHQwWk5Ca2duclhXcktBZV9sWHRsTE45czRWX0EySGhnbUN0NC1pZXdvSFdNX3prc3VlV1ZRNVZ2S1NQQQ?oc=5",
-        "https://www.mk.co.kr/news/world/12245401"
-      ],
-      "video_ids": [
-        "FEAY2FycxyU",
-        "GKxzaomtkMc"
-      ],
-      "lead_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1V1RXRnFLVFpnWjVReGdqTVlPc19CVjFqME03NHFzd05fRUh4Q2R3ZlBtNElIUGdpUnlPb2RYa2ZiRmptQTlkUXRqdFZXX2RfdkFQaGpobV8wMWdFUEFRMDVkQWhOOVk?oc=5",
-      "lead_source": "제민일보",
-      "published": "2026-12-30 06:35",
-      "sources": [
-        {
-          "source": "제민일보",
-          "title": "엔비디아, AI 수익성 우려에 주가 약세…미국 국채금리 상승 부담",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1V1RXRnFLVFpnWjVReGdqTVlPc19CVjFqME03NHFzd05fRUh4Q2R3ZlBtNElIUGdpUnlPb2RYa2ZiRmptQTlkUXRqdFZXX2RfdkFQaGpobV8wMWdFUEFRMDVkQWhOOVk?oc=5"
-        },
-        {
-          "source": "서울신문",
-          "title": "[서울데이터랩] 미국 증시, 기술주·반도체 약세에 일제 하락 마감",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ha3VTNUJmQzFXdHdGQ1M0cU15T0hPRzN6UGRHMUFmQ1VKc2lyWG5aODFkTTR1aXg2QklBbzRybnVDNC1OY0dGN3E0Ujc1LWhUbDl0TDV0WGFwcTlreW5OYWdNUHRJQktVX0dmbVlfMA?oc=5"
-        },
-        {
-          "source": "CNBC Tech",
-          "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-          "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
-        },
-        {
-          "source": "톱스타뉴스",
-          "title": "미국증시, 나스닥 0.62% 하락…마이크론·SK하이닉스 ADR 약세",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9oUVZjaERzbDRVSmJRUjlHZlJQRHJENGNvQ2ZJOGV4eHBjMFFWeXVtV3pFRlpiNHQwWk5Ca2duclhXcktBZV9sWHRsTE45czRWX0EySGhnbUN0NC1pZXdvSFdNX3prc3VlV1ZRNVZ2S1NQQQ?oc=5"
-        },
-        {
-          "source": "매일경제 국제",
-          "title": "“대만은 중국 일부”…대만 외교부, 트럼프 시사 발언에 반발",
-          "url": "https://www.mk.co.kr/news/world/12245401"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "한국경제TV",
-          "title": "고객사와 맞붙는 엔비디아…월가가 찍은 AI 승자는 따로 있다?ㅣ쿠바 공습에 뒤집힌 투자 공식…‘위기 땐 엔화’ 옛말 됐나ㅣ윤진ㅣ황산해",
-          "url": "https://www.youtube.com/watch?v=FEAY2FycxyU",
-          "video_id": "FEAY2FycxyU"
-        },
-        {
-          "channel": "CNBC Television",
-          "title": "Bernstein's Roosevelt Bowman on maintaining exposure to AI trade in medicine, manufacturing",
-          "url": "https://www.youtube.com/watch?v=GKxzaomtkMc",
-          "video_id": "GKxzaomtkMc"
-        }
-      ]
-    },
-    {
-      "topic": "AI 거버넌스·빅테크 규제",
-      "headline": "앤트로픽, '클로드 데스크톱' 기기 데이터 수집 프라이버시 역풍에 중단…미 하원 2월 AI CEO 총출동 소환",
-      "hook": "앤트로픽(Anthropic)이 부정계정 방지 테스트 명목으로 클로드 데스크톱 앱에서 기기 정보를 수집하다 이용자·보안 연구자들의 거센 반발을 사고 즉각 중단했으며, 미 하원 민주당은 내년 2월 머스크·아모데이·올트먼·저커버그를 청문회에 소환한다고 밝혔습니다.",
-      "summary": "구글 코드 탈취 사고와 맞물려 앤트로픽의 비공개 테스트 중단, 미 하원 에너지상무위원회의 2월 프론티어 AI CEO 청문회 소환이 겹치며 AI 신뢰·규제 이슈가 전면 부각됐습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "CNBC Tech(12-29)에 따르면 앤트로픽은 부정계정 악용을 막기 위한 테스트로 해당 요금제 이용자 10% 미만의 클로드 데스크톱 기기 데이터를 수집하다가 프라이버시 논란이 커지자 테스트를 종료했습니다."
-        },
-        {
-          "label": "전개",
-          "text": "같은 날 CNBC Tech는 차기 미 하원 에너지상무위원장인 프랭크 팔로네(민주당) 의원이 내년 2월 위원회 청문회에 일론 머스크, 다리오 아모데이, 샘 올트먼, 마크 저커버그 등 주요 AI CEO들의 증언을 요구했다고 전했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "CNBC TV(ublVybAvpZg)는 증시 마감 리포트에서 기술 리더 청문회 소환을 주요 변수로 다뤘고, Yahoo Finance(BvGHZybZZr8)는 구글 침해 사고와 맞물려 AI 연구소 전반의 보안·거버넌스 검증이 거세질 것으로 봤습니다."
-        }
-      ],
-      "overview": "AI 모델 성능 경쟁에 집중하던 실리콘밸리 빅테크들이 연말 들어 해킹 방어, 사용자 프라이버시, 미 의회 청문회라는 거버넌스 시험대에 동시에 올랐습니다.",
-      "facts": [
-        "CNBC Tech(12-29)에 따르면 앤트로픽은 클로드 데스크톱 앱에서 대상 요금제 이용자 10% 미만의 기기 데이터를 수집하던 부정행위 방지 테스트를 프라이버시 반발 속에 종료했습니다.",
-        "CNBC Tech(12-29)는 미 하원 에너지상무위 차기 위원장 프랭크 팔로네 의원이 2월 청문회에 머스크·아모데이·올트먼·저커버그를 소환한다고 보도했습니다.",
-        "CNBC TV(ublVybAvpZg)와 Yahoo Finance(BvGHZybZZr8)는 빅테크 의회 소환과 AI 연구소 보안 리스크가 연말 기술주 투자심리에 경계감을 더했다고 전했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "앤트로픽의 신속한 테스트 중단과 데이터 삭제 조치, 의회 논의를 계기로 기업용 AI 보안·투명성 표준이 정립되면 장기 도입 신뢰도는 높아질 수 있습니다.",
-        "bear": "2월 미 하원 청문회를 앞두고 AI 규제·프라이버시 조사 이슈가 부각되면 빅테크 플랫폼과 비상장 AI 대표주 투자심리에 단기 노이즈가 커집니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "MSFT",
-          "name": "마이크로소프트"
-        },
-        {
-          "code": "META",
-          "name": "메타"
-        },
-        {
-          "code": "TSLA",
-          "name": "테슬라"
-        },
-        {
-          "code": "AMZN",
-          "name": "아마존"
-        }
-      ],
-      "beginner_tip": "미국 하원·상원 청문회 소환 뉴스는 단기 주가를 흔들지만, 실제 규제가 법제화되려면 시간이 걸립니다. 청문회 핵심 쟁점(개인정보·보안·독점)이 기업 매출 모델과 직결되는지부터 보세요.",
-      "credibility": "높음",
-      "credibility_note": "CNBC Tech 기사 2건 및 CNBC TV(ublVybAvpZg)·Yahoo Finance(BvGHZybZZr8) 영상으로 사실 확인 완료.",
-      "news_count": 2,
-      "video_count": 2,
-      "news_urls": [
-        "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
-        "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
-      ],
-      "video_ids": [
-        "ublVybAvpZg",
-        "BvGHZybZZr8"
-      ],
-      "lead_url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
-      "lead_source": "CNBC Tech",
-      "published": "2026-12-30 07:24",
-      "sources": [
-        {
-          "source": "CNBC Tech",
-          "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
-          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
-        },
-        {
-          "source": "CNBC Tech",
-          "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "CNBC Television",
-          "title": "Market Close: Stocks Fall, Bond Yields Rise, House Democrats Call Tech Leaders to Testify",
-          "url": "https://www.youtube.com/watch?v=ublVybAvpZg",
-          "video_id": "ublVybAvpZg"
-        },
-        {
-          "channel": "Yahoo Finance",
-          "title": "If It Can Happen at Google, Every AI Lab Is at Risk | Deirdre Bosa Live",
-          "url": "https://www.youtube.com/watch?v=BvGHZybZZr8",
-          "video_id": "BvGHZybZZr8"
-        }
-      ]
-    },
-    {
-      "topic": "지정학·워싱턴·무역",
-      "headline": "김정은, 美 쿠바 공습에 '금지선 넘어' 비난하면서도 '트럼프엔 좋은 감정'…새 의회 예산 압박이 확전 변수",
-      "hook": "김정은 북한 국무위원장이 미국의 쿠바 공습을 '금지선을 넘은 야수성'이라고 비난하면서도 트럼프 대통령 개인에 대해서는 '좋은 감정'을 언급해 적대정책 철회 시 대화 여지를 남겼고, 워싱턴에서는 쿠바 군사행동을 둘러싼 새 의회와의 충돌 가능성이 부각됐습니다.",
-      "summary": "쿠바 공습 여진이 워싱턴 의회 갈등과 한반도·중남미 외교 발언으로 번지고 있으나, WTI 유가는 78.75달러(-1.43%)로 내려가고 증권가는 새 의회 예산 압박이 확전을 막을 것으로 진단했습니다.",
-      "story_arc": [
-        {
-          "label": "발단",
-          "text": "매일경제(12-30) 보도에 따르면 김정은 국무위원장은 미국의 쿠바 공격에 대해 '금지선을 또 넘어 야수성을 보여줬다'고 비판하면서도, 트럼프 대통령을 향해서는 '좋은 감정을 갖고 있으며 적대정책 철회 시 못 지낼 이유가 없다'고 밝혔습니다."
-        },
-        {
-          "label": "전개",
-          "text": "Bloomberg TV(WNRCUhEmOJ8·Va_1LrLHfKg·CTeBwX4VwBg)는 루비오 국무장관의 쿠바 타격 정당화 발언과 트럼프 행정부의 강경 기조가 1월 새 의회와 충돌 경로에 놓였다고 보도했고, 매일경제는 미국의 쿠바 국유화 자산 배상 요구와 '돈로주의'를 조명했습니다."
-        },
-        {
-          "label": "관전 포인트",
-          "text": "연합인포맥스(12-29)는 1월 새 의회의 예산 압박이 확전을 억제해 증시 타격은 미미할 것이라는 증권가 분석과 함께 HSBC 조사상 한국 기업의 관세 부담이 글로벌 평균을 웃돈다고 전했습니다. 한국경제TV(vjFUMC68B0U)도 지정학 속 증시 버팀목을 짚었습니다."
-        }
-      ],
-      "overview": "쿠바 공습을 둘러싼 국제적 반발과 워싱턴 행정부-의회 갈등에도 WTI 유가가 78.75달러(-1.43%)로 진정되면서 지정학 악재의 금융시장 전이는 아직 제한적인 모습입니다.",
-      "facts": [
-        "매일경제(12-30)는 김정은 국무위원장이 쿠바 공격을 '금지선 초과'로 비난하면서도 트럼프 대통령에 대해서는 '좋은 감정'과 조건부 관계 개선 여지를 언급했다고 보도했습니다.",
-        "Bloomberg TV(WNRCUhEmOJ8·Va_1LrLHfKg·CTeBwX4VwBg)는 루비오 장관의 타격 의무 발언과 쿠바 공습 이후 행정부·새 의회 충돌 가능성을 전했습니다.",
-        "연합인포맥스(12-29)는 1월 새 의회 예산 압박으로 확전 가능성이 낮아 증시 타격이 미미할 것이라는 전망과 HSBC의 한국 기업 관세 부담 설문 결과를 보도했고, WTI 유가는 78.75달러(-1.43%)를 기록했습니다."
-      ],
-      "bull_vs_bear": {
-        "bull": "WTI 유가가 78.75달러(-1.43%)로 안정됐고 1월 새 의회의 예산 견제로 대규모 확전 가능성이 낮아 증시 충격은 제한적입니다.",
-        "bear": "쿠바 국유화 자산 배상·추가 군사행동 시사와 한국 기업들의 높은 관세 부담 체감이 글로벌 교역 불확실성을 남깁니다."
-      },
-      "watch_tickers": [
-        {
-          "code": "USO",
-          "name": "미국 원유 ETF"
-        },
-        {
-          "code": "XLE",
-          "name": "에너지 섹터 ETF"
-        },
-        {
-          "code": "LMT",
-          "name": "록히드마틴"
-        },
-        {
-          "code": "UUP",
-          "name": "달러 강세 ETF"
-        }
-      ],
-      "beginner_tip": "지정학 뉴스가 쏟아질 때는 말의 수위보다 실제 에너지 가격(WTI 78.75달러, -1.43%)과 달러(DXY 106.78)가 폭등하는지를 먼저 보면 공포 과장을 걸러낼 수 있습니다.",
-      "credibility": "높음",
-      "credibility_note": "매일경제·연합인포맥스 보도 6건과 Bloomberg TV(WNRCUhEmOJ8·Va_1LrLHfKg·CTeBwX4VwBg)·한국경제TV(vjFUMC68B0U) 영상으로 검증 완료.",
-      "news_count": 6,
-      "video_count": 4,
-      "news_urls": [
-        "https://www.mk.co.kr/news/politics/12245643",
-        "https://www.mk.co.kr/news/politics/12245641",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451615",
-        "https://www.mk.co.kr/news/world/12245348",
-        "https://www.mk.co.kr/news/world/12245284",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451670"
-      ],
-      "video_ids": [
-        "WNRCUhEmOJ8",
-        "Va_1LrLHfKg",
-        "CTeBwX4VwBg",
-        "vjFUMC68B0U"
-      ],
-      "lead_url": "https://www.mk.co.kr/news/politics/12245643",
-      "lead_source": "매일경제 국제",
-      "published": "2026-12-30 06:29",
-      "sources": [
-        {
-          "source": "매일경제 국제",
-          "title": "[속보] 김정은 “트럼프에 좋은 감정…적대정책 철회 시 못지낼 이유 없어”",
-          "url": "https://www.mk.co.kr/news/politics/12245643"
-        },
-        {
-          "source": "매일경제 국제",
-          "title": "[속보] 김정은, 쿠바공격에 “미국, 금지선 또 넘어…야수성 보여줘”",
-          "url": "https://www.mk.co.kr/news/politics/12245641"
-        },
-        {
-          "source": "연합인포맥스",
-          "title": "[美 쿠바공습] \"1월 새 의회 예산압박, 확전 억제요인…증시타격 미미\"",
-          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451615"
-        },
-        {
-          "source": "매일경제 국제",
-          "title": "트럼프 '돈로주의' 과속 … \"쿠바, 美적국 전초기지\"",
-          "url": "https://www.mk.co.kr/news/world/12245348"
-        },
-        {
-          "source": "매일경제 국제",
-          "title": "\"美, 쿠바혁명때 국유화된 기업자산 배상 원해\"",
-          "url": "https://www.mk.co.kr/news/world/12245284"
-        },
-        {
-          "source": "연합인포맥스",
-          "title": "HSBC \"韓 기업, 관세부담 글로벌 평균 웃돌아…무역성장엔 낙관\"",
-          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451670"
-        }
-      ],
-      "videos": [
-        {
-          "channel": "Bloomberg Television",
-          "title": "Trump Has ‘Obligation’ to Strike Cuba Over Weapons, Rubio Says",
-          "url": "https://www.youtube.com/watch?v=WNRCUhEmOJ8",
-          "video_id": "WNRCUhEmOJ8"
-        },
-        {
-          "channel": "Bloomberg Television",
-          "title": "Trump Says US Might 'Go All the Way' on Cuba",
-          "url": "https://www.youtube.com/watch?v=Va_1LrLHfKg",
-          "video_id": "Va_1LrLHfKg"
-        },
-        {
-          "channel": "Bloomberg Television",
-          "title": "Trump admin on “collision course” with new Congress after Cuba strike Expert",
-          "url": "https://www.youtube.com/shorts/CTeBwX4VwBg",
-          "video_id": "CTeBwX4VwBg"
-        },
-        {
-          "channel": "한국경제TV",
-          "title": "지정학 리스크에도 버티는 증시…오후장 힘은 어디서 나올까 #쿠바공습 #삼전닉스전망 #반도체수출규제",
-          "url": "https://www.youtube.com/watch?v=vjFUMC68B0U",
-          "video_id": "vjFUMC68B0U"
+          "title": "가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI·보안'까지 넓혀볼 투자 전략ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
+          "url": "https://www.youtube.com/watch?v=-QovwPVJELQ",
+          "video_id": "-QovwPVJELQ"
         }
       ]
     }
   ],
   "news": [
     {
-      "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
-      "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+      "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+      "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
       "source": "CNBC Tech",
-      "published": "2026-12-30 07:24",
-      "summary": "Anthropic ended a Claude Desktop fraud test that collected device data from less than 10% of users on eligible plans, the company said.",
+      "published": "2026-12-31 07:21",
+      "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
       "topic": "실리콘밸리·AI 빅테크",
       "lang": "en"
     },
     {
-      "title": "미국증시, 나스닥 0.62% 하락…마이크론·SK하이닉스 ADR 약세",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9oUVZjaERzbDRVSmJRUjlHZlJQRHJENGNvQ2ZJOGV4eHBjMFFWeXVtV3pFRlpiNHQwWk5Ca2duclhXcktBZV9sWHRsTE45czRWX0EySGhnbUN0NC1pZXdvSFdNX3prc3VlV1ZRNVZ2S1NQQQ?oc=5",
-      "source": "톱스타뉴스",
-      "published": "2026-12-30 07:18",
-      "summary": "미국증시, 나스닥 0.62% 하락…마이크론·SK하이닉스 ADR 약세 톱스타뉴스",
-      "topic": "반도체·메모리·공급망",
-      "lang": "ko"
-    },
-    {
-      "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-      "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-30 06:53",
-      "summary": "Incoming House Energy and Commerce Chair Frank Pallone, D-N.J., announced Tuesday that leading frontier AI CEOs would testify before his committee in February.",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "AI 우려·국채금리 상승…뉴욕증시 연말 투심 위축",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90X0NWTThhbzRjNV95WUtVZXNodXcxR05nZlhUZ29zX1FsMTlISlJ5S0FkenFCS1EzeFN5aGJfQzVRQ00wd0dKRHliRDVZdWN2cEttVlpnV1pMOEJOV1NGSnlSUWxrb1BGSV9GMnRnRUFqTGM?oc=5",
-      "source": "마켓인",
-      "published": "2026-12-30 06:45",
-      "summary": "AI 우려·국채금리 상승…뉴욕증시 연말 투심 위축 마켓인",
-      "topic": "연준·금리·국채",
-      "lang": "ko"
-    },
-    {
-      "title": "엔비디아, AI 수익성 우려에 주가 약세…미국 국채금리 상승 부담",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1V1RXRnFLVFpnWjVReGdqTVlPc19CVjFqME03NHFzd05fRUh4Q2R3ZlBtNElIUGdpUnlPb2RYa2ZiRmptQTlkUXRqdFZXX2RfdkFQaGpobV8wMWdFUEFRMDVkQWhOOVk?oc=5",
-      "source": "제민일보",
-      "published": "2026-12-30 06:35",
-      "summary": "엔비디아, AI 수익성 우려에 주가 약세…미국 국채금리 상승 부담 제민일보",
-      "topic": "반도체·메모리·공급망",
-      "lang": "ko"
-    },
-    {
-      "title": "[속보] 김정은 “트럼프에 좋은 감정…적대정책 철회 시 못지낼 이유 없어”",
-      "url": "https://www.mk.co.kr/news/politics/12245643",
+      "title": "“수일 내 대규모 군사작전 재개 검토”…트럼프, 이란 문제로 안보팀 소집",
+      "url": "https://www.mk.co.kr/news/world/12246627",
       "source": "매일경제 국제",
-      "published": "2026-12-30 06:29",
-      "summary": "",
+      "published": "2026-12-31 07:10",
+      "summary": "밴스·루비오·헤그세스 등 참석 대이란 추가 공격 논의도널드 트럼프 미국 대통령이 이란에 대한 대규모 군사작전 재개를 검토하고 있는 것으로 전해졌다. 이란을 협상 테이블로 끌어내기 ..",
       "topic": "워싱턴·AI 규제·지정학",
       "lang": "ko"
     },
     {
-      "title": "[속보] 김정은, 쿠바공격에 “미국, 금지선 또 넘어…야수성 보여줘”",
-      "url": "https://www.mk.co.kr/news/politics/12245641",
-      "source": "매일경제 국제",
-      "published": "2026-12-30 06:25",
-      "summary": "",
-      "topic": "미국증시·글로벌",
+      "title": "미국 반도체 수출통제법 발효 앞두고…뉴욕증시 반도체주 일제히 하락",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNS3dnT01Ec2FIdldNT1FGc2w0QWRmRWRMVGJ4Wi1WUnNBbjRsc2FaWWg0aFoyVWVpc3dMVHhGellUT21vNW1CemJ6MUpCNHVSTTBrNHZGeUJMNmJwRkVSVHE5VGxySmFVcDNrLWJkZw?oc=5",
+      "source": "전남일보|진일보",
+      "published": "2026-12-31 07:08",
+      "summary": "미국 반도체 수출통제법 발효 앞두고…뉴욕증시 반도체주 일제히 하락 전남일보|진일보",
+      "topic": "워싱턴·AI 규제·지정학",
       "lang": "ko"
     },
     {
-      "title": "S&P500 '데드크로스' 발생…美 국채 10년물 연 5.06%로 상승[월가 업&다운]",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hWmdfc2NLU2R6WFplbElGN20wUU4xUnlsNUFTVlBIamhKYkVacGVOeDJrS3FqdmYxX2xVRnBKaTV0TkJaYkhpYkxpZ3ViTjBDM2dWcEFSaldWdw?oc=5",
+      "title": "수출통제법 발효 앞두고 반도체주 일제히 하락",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zbXpGa25HN1RhZHhPWGIwWW1KN0hkVzRpMWxtNF9mNVFDNUJ6OG9ISV9faTg0ZmdteXVObm9lcmpWeExyUVFOaTZLM1h1aGFfWkZ5UGtUUjhhTGZWTFdPcmlMd1VzVHJycC1JNmxfTmdtVFRf?oc=5",
+      "source": "연합뉴스 한민족센터",
+      "published": "2026-12-31 07:03",
+      "summary": "수출통제법 발효 앞두고 반도체주 일제히 하락 연합뉴스 한민족센터",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBocjJiTWFkcUhjMDVmTXdrOTFKTS05LWlzWlhYNzZWQlhaTXZhN0JfNkJaS0djTGpNTjF6ZzZUSlZhS3JpMW1JMXU4WERGSVhRT1dYRHpGc2xsRU3SAWBBVV95cUxOX09MU2pWdE5CLWo4T3IxeVo0eTJBdlh0dVJ4TTNrYV9qUDNOZUw2d0NuLWRCdjRzbmhwQS02czR3Q1BjZ3FscWxQNTlrSFpBMnQxdDhQOXlMOXNTZU9TbjA?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-31 07:02",
+      "summary": "[2027 증시 전망] ② \"내년 AI성장 유효…수익성·금리·외인 수급이 관건\" 연합뉴스",
+      "topic": "연준·금리·국채",
+      "lang": "ko"
+    },
+    {
+      "title": "AI 악재에 美 증시 사흘째 하락…S&P500 ‘데드크로스’ 경고등[월가 업&다운]",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE91OGdqaUJISnlpZ1lBWWVrZklnQzhPV3AxNXl1WjB2aURLSzFEWFpIRkdDTnloWExrT2oxSkpZQ3BlRzg0aHhyTVMxSEV2S21rcldxVUtTZXN0dw?oc=5",
       "source": "한국경제",
-      "published": "2026-12-30 06:24",
-      "summary": "S&P500 '데드크로스' 발생…美 국채 10년물 연 5.06%로 상승[월가 업&다운] 한국경제",
-      "topic": "연준·금리·국채",
+      "published": "2026-12-31 06:26",
+      "summary": "AI 악재에 美 증시 사흘째 하락…S&P500 ‘데드크로스’ 경고등[월가 업&다운] 한국경제",
+      "topic": "실적·어닝·월가",
       "lang": "ko"
     },
     {
-      "title": "[서울데이터랩] 미국 증시, 기술주·반도체 약세에 일제 하락 마감",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ha3VTNUJmQzFXdHdGQ1M0cU15T0hPRzN6UGRHMUFmQ1VKc2lyWG5aODFkTTR1aXg2QklBbzRybnVDNC1OY0dGN3E0Ujc1LWhUbDl0TDV0WGFwcTlreW5OYWdNUHRJQktVX0dmbVlfMA?oc=5",
+      "title": "[서울데이터랩] 미국 증시, 연말 차익실현에 일제 하락…반도체 약세에 나스닥 0.83%↓",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5lSkR4cFpPRU04TDcwcmRLSkNfZWRGLVhDcnBDYnp4ZW1zbEVrcFRHWTZ6U2d1OTB3dEM3ajNXUW5NVzBCWWVtZ2tYSThNc3ljSUpDT0VUNXhUSnd0YU1SeU83T005SWNHYkQ5UUF6QQ?oc=5",
       "source": "서울신문",
-      "published": "2026-12-30 06:13",
-      "summary": "[서울데이터랩] 미국 증시, 기술주·반도체 약세에 일제 하락 마감 서울신문",
+      "published": "2026-12-31 06:16",
+      "summary": "[서울데이터랩] 미국 증시, 연말 차익실현에 일제 하락…반도체 약세에 나스닥 0.83%↓ 서울신문",
       "topic": "반도체·메모리·공급망",
       "lang": "ko"
     },
     {
-      "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
-      "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories",
+      "title": "Stocks got cheaper in 2026 without falling. But don’t get too excited yet.",
+      "url": "https://www.marketwatch.com/story/stocks-got-cheaper-in-2026-without-falling-but-dont-get-too-excited-yet-40709084?mod=mw_rss_topstories",
       "source": "MarketWatch",
-      "published": "2026-12-30 06:12",
-      "summary": "The ‘death cross’ is more often than not a lagging indicator. But it is still worth watching, analysts say.",
+      "published": "2026-12-31 05:21",
+      "summary": "Surprisingly, the stock market became more overvalued this year despite posting a decent gain",
       "topic": "뉴욕증시·지수",
       "lang": "en"
     },
     {
-      "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-      "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-30 06:08",
-      "summary": "Google said in a filing that an attacker used an employee credential to steal code from two of its popular AI models from a testing environment last week.",
+      "title": "‘I have no financial safety net’: I’m 66, rely on Social Security and have just $500 in savings. What hope do I have?",
+      "url": "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 05:15",
+      "summary": "“Sometimes I wonder whether wealthier Americans should trade places with people like me.”",
       "topic": "미국증시·글로벌",
       "lang": "en"
     },
     {
-      "title": "Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way",
-      "url": "https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235?mod=mw_rss_topstories",
+      "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
+      "url": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories",
       "source": "MarketWatch",
-      "published": "2026-12-30 04:33",
-      "summary": "Giving annual cash gifts is a common part of retirement planning, but proceed with caution.",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled.",
-      "url": "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 03:43",
-      "summary": "After ripping off the fastest pace of growth in three years, the U.S. economy appears due for a big letdown in the waning months of 2026: potentially no growth at all.",
-      "topic": "연준·금리·국채",
-      "lang": "en"
-    },
-    {
-      "title": "What if there’s no ‘Santa Claus rally’ again this year? Why investors shouldn’t panic about 2027.",
-      "url": "https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 03:05",
-      "summary": "Stock-market declines between Christmas and New Year’s aren’t the kiss of death",
-      "topic": "뉴욕증시·지수",
-      "lang": "en"
-    },
-    {
-      "title": "Want to work less but not ready to retire? Here’s how to make the shift.",
-      "url": "https://www.marketwatch.com/story/want-to-work-less-but-not-ready-to-retire-heres-how-to-make-the-shift-0001cdf7?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 02:52",
-      "summary": "Author of “The Shift Playbook” and others who have made the switch share their advice on this big move.",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?",
-      "url": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 02:30",
-      "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "Aptiv investors get more bad news. Wall Street still thinks the stock can take off.",
-      "url": "https://www.marketwatch.com/story/aptiv-investors-get-more-bad-news-wall-street-still-thinks-the-stock-can-take-off-99089c4d?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 02:26",
-      "summary": "Aptiv’s stock selloff this year just got it booted from the S&P 500 — it is going all the way down to the S&P SmallCap 600.",
-      "topic": "실적·어닝·월가",
-      "lang": "en"
-    },
-    {
-      "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
-      "url": "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-30 02:04",
-      "summary": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
-      "url": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-30 01:16",
-      "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "published": "2026-12-31 05:11",
+      "summary": "Annualized revenue run-rate for Palantir’s Mavin AI battlefield-management system has crossed $1 billion, and will likely reach $2 billion next year, says William Blair’s Louie DiP",
       "topic": "실리콘밸리·AI 빅테크",
       "lang": "en"
     },
     {
-      "title": "미국주식 호가 제공 서비스, 주간거래 시간대까지 확대",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWjBxVW1xV3Y3QUI5NHRMOC1YajZQNVZKcXlzS0ZSTm8tRndIWnNtejJjbDVpWHFZR1NIMFhjVDFYNEVoOEtxYkprMFY3b0lTS01xcXh1TWg1bUUwVzNRMzNuaWhRWVJudjhmcVR2YmtmNWdfbHJVX241UHh3Q3pUODN4TEdFc0xYMHR4S053?oc=5",
-      "source": "조선일보",
-      "published": "2026-12-30 00:33",
-      "summary": "미국주식 호가 제공 서비스, 주간거래 시간대까지 확대 조선일보",
+      "title": "‘I work full time’: I have a $4,000-a-month income and $146,000 in debt. At 69, how do I dig myself out of this hole?",
+      "url": "https://www.marketwatch.com/story/i-work-full-time-im-69-have-a-4-000-a-month-income-and-146-000-in-debt-how-do-i-recover-5d2af4ac?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 05:00",
+      "summary": "“I have $164,000 in equity in my home and own a piece of land valued at $60,000.”",
       "topic": "미국증시·글로벌",
-      "lang": "ko"
+      "lang": "en"
     },
     {
-      "title": "HSBC \"韓 기업, 관세부담 글로벌 평균 웃돌아…무역성장엔 낙관\"",
-      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451670",
-      "source": "연합인포맥스",
-      "published": "2026-12-29 20:11",
-      "summary": "HSBC가 국내 기업들이 관세와 무역 환경의 불확실성으로 상대적으로 큰 부담을 느끼고 있지만 낙관적인 성장 전망은 유지하고 있다고 밝혔다.HSBC는 29일 '글로벌 무역 동향 설문조사 2026'을 진행해 이러한 결과를 발표했다.조사 결과 국내 기업들은 관세와 불확실한 대외 여건으로 인해 상대적으로 큰 부담을 느끼고 있는 ",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
+      "title": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+      "url": "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 04:41",
+      "summary": "10-year and 30-year Treasurys have seen an usually long stretch of rising yields this month.",
+      "topic": "연준·금리·국채",
+      "lang": "en"
     },
     {
-      "title": "“대만은 중국 일부”…대만 외교부, 트럼프 시사 발언에 반발",
-      "url": "https://www.mk.co.kr/news/world/12245401",
+      "title": "월가 전망 “연준 금리 인상은 1분기에 끝 … 내년 증시 더 오른다” [2027 대예측]",
+      "url": "https://www.mk.co.kr/news/economy/12245930",
       "source": "매일경제 국제",
-      "published": "2026-12-29 19:31",
-      "summary": "대만은 미국 도널드 트럼프 대통령이 여러 번 대만을 중국의 일부로 보는 듯한 발언을 하자 미국과 대만이 반도체 공급 체인을 전 세계적으로 주도하는 데 도움이 안 되는 ‘잘못된 말’..",
-      "topic": "워싱턴·AI 규제·지정학",
+      "published": "2026-12-31 04:30",
+      "summary": "월가 S&P500 목표 7700~9000 전망글로벌 투자은행(IB)들은 다사다난했던 한 해를 마무리하며 2027년에도 미국 증시가 견조한 상승을 보일 것으로 전망했다. “침체 없는..",
+      "topic": "연준·금리·국채",
       "lang": "ko"
     },
     {
-      "title": "IonQ 주가, 미국 증시 개장 전 5.7% 급등한 이유는?",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1aQW94S1dweFpJaEE0WDNGRnZ3dTdwbGZmbTRKd2pJYjNDQUZ2YVhBa24ybTZWQXZUWmpwMnA4NGVBVkE4Z2w5NHVqRE9sQ3YxaGlPazdKUjZtRjVZME9JX254MzIxQUZWdEJIVUtlQkcwWnc0eVdz?oc=5",
-      "source": "Investing.com 한국어",
-      "published": "2026-12-29 18:29",
-      "summary": "IonQ 주가, 미국 증시 개장 전 5.7% 급등한 이유는? Investing.com 한국어",
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 04:30",
+      "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+      "topic": "보안·양자·크립토",
+      "lang": "en"
+    },
+    {
+      "title": "Should a 35-year-old buy a mobile home? Can you sue your landlord for not fixing the elevator? These were our most-read Dollar Signs columns of 2026.",
+      "url": "https://www.marketwatch.com/story/should-a-35-year-old-buy-a-mobile-home-can-you-sue-your-landlord-for-not-fixing-the-elevator-these-were-our-most-read-dollar-signs-columns-of-2026-277f39c3?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 04:28",
+      "summary": "Handling high housing costs and annoying co-workers were prominent themes in this year’s questions",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "The VIX is at its lowest level since October — and that could spell trouble for stocks in the new year",
+      "url": "https://www.marketwatch.com/story/the-vix-is-at-its-lowest-level-since-october-and-that-could-spell-trouble-for-stocks-in-the-new-year-40d5743f?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-31 04:01",
+      "summary": "Wall Street’s ‘fear index’ is flashing complacency just as a flood of economic data approaches",
+      "topic": "실적·어닝·월가",
+      "lang": "en"
+    },
+    {
+      "title": "Google says the Gemini hack was material. It hasn’t said why",
+      "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-31 03:24",
+      "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "[초점] 유럽 증시가 미국 앞섰는데…원화로 따지니 역전",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNc0Mzdlc4R0lfZkZ4a1VDdVc1NjdvYWlsTF91S2VlRENyQVB3UzhWX2F6TzEtdzRIbkxWb2lFbjlTX0MxMUdKdVBQY1FHaWpjMGZUenlNeWxSZEFxbnNodnI1Z1Y4S1dDQ2xyTUh6MXBwcjRMNWhqcWw3dFhtQnJZc3p3?oc=5",
+      "source": "글로벌이코노믹",
+      "published": "2026-12-31 03:00",
+      "summary": "[초점] 유럽 증시가 미국 앞섰는데…원화로 따지니 역전 글로벌이코노믹",
       "topic": "뉴욕증시·지수",
       "lang": "ko"
     },
     {
-      "title": "[단독] 비밀번호 안 털려도 해킹당한다…MS 서버 악성파일 320배 폭증",
-      "url": "https://www.mk.co.kr/news/stock/12245368",
-      "source": "매일경제 국제",
-      "published": "2026-12-29 17:55",
-      "summary": "해커들 MS웹서버 집중 공격 무단침입해 원격으로 장악 클라우드·AI 인증키도 노려 韓기업 서버 노후돼 먹잇감 카카오클라우드도 해킹 공격최근 운영 중인 웹 서버가 뚫린 A사는 해커의..",
-      "topic": "보안·양자·크립토",
-      "lang": "ko"
+      "title": "Palo Alto hits a record, shrugs off a downgrade — plus, a big win for GE Vernova",
+      "url": "https://www.cnbc.com/investingclub/2026/12/30/palo-alto-hits-a-record-shrugs-off-a-downgrade-plus-a-big-win-for-ge-vernova.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-31 01:43",
+      "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "topic": "뉴욕증시·지수",
+      "lang": "en"
     },
     {
-      "title": "[美 쿠바공습] \"1월 새 의회 예산압박, 확전 억제요인…증시타격 미미\"",
-      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451615",
+      "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+      "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-30 22:33",
+      "summary": "Oracle could buy the chips and lease them to OpenAI, The Information reported. The custom processors could reduce OpenAI’s reliance on Nvidia for inference.",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "[인사] DB증권·DB자산운용",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451921",
       "source": "연합인포맥스",
-      "published": "2026-12-29 17:53",
-      "summary": "증권가에서 미국의 쿠바 공습 발(發) 확전 가능성은 낮다는 의견이 제기됐다.다음 달 새로 문을 여는 미 의회가 예산을 앞세워 도널드 트럼프 대통령을 압박할 가능성이 커서다. 트럼프가 군사행동을 확대하기 어려워진단 얘기다.유승민 삼성증권 글로벌투자전략팀 이사는 29일 연합인포맥스와의 통화에서 \"쿠바가 어떻게 대응할 것이냐와",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "트럼프 '돈로주의' 과속 … \"쿠바, 美적국 전초기지\"",
-      "url": "https://www.mk.co.kr/news/world/12245348",
-      "source": "매일경제 국제",
-      "published": "2026-12-29 17:42",
-      "summary": "도널드 트럼프 미국 대통령이 지난 28일(현지시간) 새벽 단행한 쿠바 공습과 관련해 쿠바가 미국의 '적 혹은 잠재적 적을 위한 전초기지' 역할을 해왔기 때문이라고 주장했다. 그는 ..",
-      "topic": "워싱턴·AI 규제·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "\"美, 쿠바혁명때 국유화된 기업자산 배상 원해\"",
-      "url": "https://www.mk.co.kr/news/world/12245284",
-      "source": "매일경제 국제",
-      "published": "2026-12-29 17:30",
-      "summary": "\"미국이 쿠바에 요구하는 것 중 하나는 과거와, 다른 하나는 미래와 연결돼 있다. 하지만 쿠바 공산당 정부로서는 두 가지 모두 받아들이기 어렵다.\" 중남미 전문가인 하상섭 국립외교..",
+      "published": "2026-12-30 22:23",
+      "summary": "[DB증권] ◇총괄▲WM·지원 총괄 최종천 ◇부문장▲WM부문장 김태수◇본부장▲2지역본부장 서경훈 ▲IB2본부장 강명복 ▲고객자산운용센터장 정유진◇지점장/팀장▲목동금융센터장 윤태경 ▲부산금융센터장 한정호 ▲전략금융팀장 김동선 ◇부문장▲고객자산부문장 이병진◇지점장▲영업부장 공우진 ▲DB알파클럽센터장 이의현 ▲강남금융센터장 신",
       "topic": "미국증시·글로벌",
       "lang": "ko"
     },
     {
-      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-      "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+      "title": "[인사] 교보증권",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451908",
+      "source": "연합인포맥스",
+      "published": "2026-12-30 21:28",
+      "summary": "◇담당▲크로스에셋담당 신정우 ▲투자금융담당 홍정권◇부서장▲FICC운용부 송형준 ▲투자금융3부 정솔 ▲프로젝트금융2부 송경선 ▲WM전략부 박은균 ▲인사부 천성호◇센터장▲시흥시금융센터 김민수 ▲강북금융센터 나하영 ◇담당▲Equity영업담당 강승훈◇부서장▲경영전략부 정철윤(서울=연합인포맥스)bhjeon@yna.co.kr",
+      "topic": "미국증시·글로벌",
+      "lang": "ko"
+    },
+    {
+      "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+      "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
       "source": "CNBC Tech",
-      "published": "2026-12-29 13:42",
-      "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
+      "published": "2026-12-30 19:31",
+      "summary": "Anthropic's undisclosed Claude Desktop test collected device data, prompting some users to question what else the app could access.",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "프로골퍼들에게 출전권은 곧 ‘직장’…PGA 투어 시드 가치는 얼마? [임정우의 스리퍼트]",
+      "url": "https://www.mk.co.kr/news/world/12246375",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 19:07",
+      "summary": "프로 골퍼들에게 미국프로골프(PGA) 투어 등을 누빌 수 있는 출전권은 직장과 같다. 아무리 뛰어난 실력을 갖고 있더라도 출전권이 없으면 대회에 나갈 수 없기 때문이다. 이러한 이..",
+      "topic": "미국증시·글로벌",
+      "lang": "ko"
+    },
+    {
+      "title": "K반도체도 5년뒤 중국에 잡힌다…기술분야 10개중 9개 뒤처져 [2027 신년기획]",
+      "url": "https://www.mk.co.kr/news/business/12246353",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 18:02",
+      "summary": "매경 150개 기업 기술조사 5년뒤 반도체도 中이 추월 5개社중 韓 우위 예상 1곳중국의 거센 기술 추격에 한국이 글로벌 1위를 수성 중인 반도체 분야에서의 우위가 빠르게 흔들리고..",
       "topic": "반도체·메모리·공급망",
-      "lang": "en"
+      "lang": "ko"
     },
     {
-      "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-      "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-      "source": "CNBC Tech",
-      "published": "2026-12-29 12:44",
-      "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
-      "topic": "보안·양자·크립토",
-      "lang": "en"
+      "title": "\"쿠바 정권이 협상 끌면 트럼프 재공습 나설 것\"",
+      "url": "https://www.mk.co.kr/news/world/12246332",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 17:48",
+      "summary": "지난 28일(현지시간) 미군이 쿠바의 군사 시설을 정밀 타격한 후 도널드 트럼프 미국 대통령이 \"아직 끝나지 않았다\"면서 추가 공격 여지를 남긴 가운데 미국과 쿠바의 협상 교착 상..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
     },
     {
-      "title": "We’re starting positions in what Jim Cramer calls two generational stocks",
-      "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+      "title": "중남미 우파 소집한 트럼프 … 쿠바에 \"인내심 한계있다\" 압박",
+      "url": "https://www.mk.co.kr/news/world/12246333",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 17:48",
+      "summary": "쿠바 공습을 단행한 도널드 트럼프 미국 대통령이 쿠바를 향한 공세 수위를 갈수록 높이고 있다. 거친 표현까지 섞어 가며 쿠바 정권 교체도 염두에 둘 수 있다는 신호를 보내고 있다...",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "'화염과 분노' 다시 꺼낸 트럼프 … \"자유 쿠바 만들것\"",
+      "url": "https://www.mk.co.kr/news/world/12246327",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 17:48",
+      "summary": "도널드 트럼프 미국 대통령이 지난 28일(현지시간) 쿠바에 대한 정밀타격 이후 연일 쿠바 정권에 대한 거친 발언을 쏟아내며 압박 수위를 높이고 있다. 현 정권 붕괴를 통해 쿠바를 ..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "金 \"트럼프에 좋은 감정 … 韓은 무조건 배척\"",
+      "url": "https://www.mk.co.kr/news/world/12246323",
+      "source": "매일경제 국제",
+      "published": "2026-12-30 17:48",
+      "summary": "김정은 북한 국무위원장(사진)이 대륙간탄도미사일(ICBM) 추가 배치 등 핵무력 강화를 공언하면서도 도널드 트럼프 미국 대통령에 대해서는 \"아직도 좋은 감정을 갖고 있다\"며 대화 ..",
+      "topic": "워싱턴·AI 규제·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+      "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
       "source": "CNBC Tech",
-      "published": "2026-12-29 05:06",
-      "summary": "Here's why Jim wanted to pull the trigger on this year's two largest IPOs on Monday morning.",
-      "topic": "실적·어닝·월가",
+      "published": "2026-12-30 16:50",
+      "summary": "Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
+      "topic": "미국증시·글로벌",
       "lang": "en"
     }
   ],
   "youtube": [
     {
-      "title": "If It Can Happen at Google, Every AI Lab Is at Risk | Deirdre Bosa Live",
-      "url": "https://www.youtube.com/watch?v=BvGHZybZZr8",
-      "video_id": "BvGHZybZZr8",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-30 07:06",
-      "thumbnail": "https://i.ytimg.com/vi/BvGHZybZZr8/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Market Close: Stocks Fall, Bond Yields Rise, House Democrats Call Tech Leaders to Testify",
-      "url": "https://www.youtube.com/watch?v=ublVybAvpZg",
-      "video_id": "ublVybAvpZg",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-30 06:39",
-      "thumbnail": "https://i.ytimg.com/vi/ublVybAvpZg/hqdefault.jpg",
-      "topic": "연준·금리·국채"
-    },
-    {
-      "title": "Trump Has ‘Obligation’ to Strike Cuba Over Weapons, Rubio Says",
-      "url": "https://www.youtube.com/watch?v=WNRCUhEmOJ8",
-      "video_id": "WNRCUhEmOJ8",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-30 06:34",
-      "thumbnail": "https://i.ytimg.com/vi/WNRCUhEmOJ8/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "Trump Says US Might 'Go All the Way' on Cuba",
-      "url": "https://www.youtube.com/watch?v=Va_1LrLHfKg",
-      "video_id": "Va_1LrLHfKg",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-30 06:34",
-      "thumbnail": "https://i.ytimg.com/vi/Va_1LrLHfKg/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "Hacker Steals Google Gemini AI Code",
-      "url": "https://www.youtube.com/watch?v=MysksTXEXAs",
-      "video_id": "MysksTXEXAs",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-30 06:31",
-      "thumbnail": "https://i.ytimg.com/vi/MysksTXEXAs/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Bernstein's Roosevelt Bowman on maintaining exposure to AI trade in medicine, manufacturing",
-      "url": "https://www.youtube.com/watch?v=GKxzaomtkMc",
-      "video_id": "GKxzaomtkMc",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-30 06:26",
-      "thumbnail": "https://i.ytimg.com/vi/GKxzaomtkMc/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "[🔴12/30 #당잠사] 구글 “사이버 공격으로 제미나이 코드 탈취” | 10년물 국채금리 장중 5.1% 터치 | 스페이스X, 루나링크 구축 추진 | #알파벳 #스페이스X #모더나",
-      "url": "https://www.youtube.com/watch?v=2yErLvbdaoE",
-      "video_id": "2yErLvbdaoE",
+      "title": "美 증시, 매파적 FOMCㅣ반도체주 급락, 보안주 급등ㅣ 뉴욕인사이트_김선형 ㅣ261231",
+      "url": "https://www.youtube.com/watch?v=reMRV-i8Qmk",
+      "video_id": "reMRV-i8Qmk",
       "channel": "한국경제TV",
       "tag": "한글해설",
-      "published": "2026-12-30 06:23",
-      "thumbnail": "https://i.ytimg.com/vi/2yErLvbdaoE/hqdefault.jpg",
-      "topic": "실리콘밸리·AI 빅테크"
-    },
-    {
-      "title": "Trump admin on “collision course” with new Congress after Cuba strike Expert",
-      "url": "https://www.youtube.com/shorts/CTeBwX4VwBg",
-      "video_id": "CTeBwX4VwBg",
-      "channel": "Bloomberg Television",
-      "tag": "글로벌매크로",
-      "published": "2026-12-30 06:18",
-      "thumbnail": "https://i.ytimg.com/vi/CTeBwX4VwBg/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "Starbucks is betting on pizza and pancakes in 2027",
-      "url": "https://www.youtube.com/shorts/6m51EPmMpdw",
-      "video_id": "6m51EPmMpdw",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-30 06:15",
-      "thumbnail": "https://i.ytimg.com/vi/6m51EPmMpdw/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "Sarah Gibson Tuttle left Wall Street to open a nail salon",
-      "url": "https://www.youtube.com/watch?v=oChZbSVNXM8",
-      "video_id": "oChZbSVNXM8",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-30 06:00",
-      "thumbnail": "https://i.ytimg.com/vi/oChZbSVNXM8/hqdefault.jpg",
-      "topic": "실적·어닝·월가"
-    },
-    {
-      "title": "10년물 금리 5% 돌파 속 뉴욕증시 기술주 약세...구글도 해킹에 뚫렸다!_26.12.30 | 여도은, 박명석, 노근창 [월스트리트 모닝브리핑]",
-      "url": "https://www.youtube.com/watch?v=3A3hb9wtLno",
-      "video_id": "3A3hb9wtLno",
-      "channel": "삼프로TV",
-      "tag": "심층분석",
-      "published": "2026-12-30 05:27",
-      "thumbnail": "https://i.ytimg.com/vi/3A3hb9wtLno/hqdefault.jpg",
-      "topic": "실리콘밸리·AI 빅테크"
-    },
-    {
-      "title": "Sweetgreen CEO on 2026 rebound: We've focused on investing in people, menu innovation",
-      "url": "https://www.youtube.com/watch?v=JDysY9lqb2g",
-      "video_id": "JDysY9lqb2g",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-30 05:09",
-      "thumbnail": "https://i.ytimg.com/vi/JDysY9lqb2g/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "The Biggest Stock Market Winners of 2026 (Moderna Is Up 700%!)",
-      "url": "https://www.youtube.com/watch?v=8_44JQEiTGg",
-      "video_id": "8_44JQEiTGg",
-      "channel": "Yahoo Finance",
-      "tag": "미국시황",
-      "published": "2026-12-30 05:00",
-      "thumbnail": "https://i.ytimg.com/vi/8_44JQEiTGg/hqdefault.jpg",
-      "topic": "뉴욕증시·지수"
-    },
-    {
-      "title": "Business is booming in this year-around Christmas town",
-      "url": "https://www.youtube.com/shorts/owtLIY-QrGk",
-      "video_id": "owtLIY-QrGk",
-      "channel": "CNBC Television",
-      "tag": "월가속보",
-      "published": "2026-12-30 04:55",
-      "thumbnail": "https://i.ytimg.com/vi/owtLIY-QrGk/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
-    },
-    {
-      "title": "지정학 리스크에도 버티는 증시…오후장 힘은 어디서 나올까 #쿠바공습 #삼전닉스전망 #반도체수출규제",
-      "url": "https://www.youtube.com/watch?v=vjFUMC68B0U",
-      "video_id": "vjFUMC68B0U",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-30 04:10",
-      "thumbnail": "https://i.ytimg.com/vi/vjFUMC68B0U/hqdefault.jpg",
-      "topic": "워싱턴·AI 규제·지정학"
-    },
-    {
-      "title": "고객사와 맞붙는 엔비디아…월가가 찍은 AI 승자는 따로 있다?ㅣ쿠바 공습에 뒤집힌 투자 공식…‘위기 땐 엔화’ 옛말 됐나ㅣ윤진ㅣ황산해",
-      "url": "https://www.youtube.com/watch?v=FEAY2FycxyU",
-      "video_id": "FEAY2FycxyU",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-30 00:34",
-      "thumbnail": "https://i.ytimg.com/vi/FEAY2FycxyU/hqdefault.jpg",
+      "published": "2026-12-31 07:19",
+      "thumbnail": "https://i.ytimg.com/vi/reMRV-i8Qmk/hqdefault.jpg",
       "topic": "반도체·메모리·공급망"
     },
     {
-      "title": "2027년 증시, 진짜 돈이 몰릴 곳은? AI 데이터센터·휴머노이드 성장주 공개ㅣ박우신 | ㈜ 제이트렌드 투자연구소 대표ㅣ스탁리그 히어로즈",
-      "url": "https://www.youtube.com/shorts/crQh_9o7HqA",
-      "video_id": "crQh_9o7HqA",
-      "channel": "한국경제TV",
-      "tag": "한글해설",
-      "published": "2026-12-29 21:51",
-      "thumbnail": "https://i.ytimg.com/vi/crQh_9o7HqA/hqdefault.jpg",
+      "title": "OpenAI Just Changed the Game",
+      "url": "https://www.youtube.com/watch?v=VaMAT0YWK3U",
+      "video_id": "VaMAT0YWK3U",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-31 07:04",
+      "thumbnail": "https://i.ytimg.com/vi/VaMAT0YWK3U/hqdefault.jpg",
+      "topic": "실리콘밸리·AI 빅테크"
+    },
+    {
+      "title": "Deirdre Bosa Live (4:00–5:00 p.m. ET)",
+      "url": "https://www.youtube.com/watch?v=Yv5MwR3VVuk",
+      "video_id": "Yv5MwR3VVuk",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-31 07:01",
+      "thumbnail": "https://i.ytimg.com/vi/Yv5MwR3VVuk/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Democrats Look to Fulfill Promises in 120th Congress",
+      "url": "https://www.youtube.com/watch?v=WewMPR1UXMA",
+      "video_id": "WewMPR1UXMA",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-31 07:01",
+      "thumbnail": "https://i.ytimg.com/vi/WewMPR1UXMA/hqdefault.jpg",
+      "topic": "워싱턴·AI 규제·지정학"
+    },
+    {
+      "title": "Gov. Wes Moore on Maryland declaring a state of emergency over cyberattacks",
+      "url": "https://www.youtube.com/shorts/4gf6Yg_nJu8",
+      "video_id": "4gf6Yg_nJu8",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-31 06:45",
+      "thumbnail": "https://i.ytimg.com/vi/4gf6Yg_nJu8/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Market Close: Stocks Fall, S&P 500 on Track for a Losing December",
+      "url": "https://www.youtube.com/watch?v=nvBv_fA8Aq4",
+      "video_id": "nvBv_fA8Aq4",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-31 06:36",
+      "thumbnail": "https://i.ytimg.com/vi/nvBv_fA8Aq4/hqdefault.jpg",
       "topic": "뉴욕증시·지수"
     },
     {
-      "title": "국민소득 4만 달러인데, 멸망하는 자영업 근황",
-      "url": "https://www.youtube.com/watch?v=o81Aw9TDKcs",
-      "video_id": "o81Aw9TDKcs",
-      "channel": "슈카월드",
-      "tag": "글로벌경제",
-      "published": "2026-12-29 19:33",
-      "thumbnail": "https://i.ytimg.com/vi/o81Aw9TDKcs/hqdefault.jpg",
+      "title": "Seems like we'll see more rate hikes in 2027, says Piper Sandler's Michael Kantrowitz",
+      "url": "https://www.youtube.com/watch?v=QB7fONj8KXk",
+      "video_id": "QB7fONj8KXk",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-31 06:33",
+      "thumbnail": "https://i.ytimg.com/vi/QB7fONj8KXk/hqdefault.jpg",
       "topic": "연준·금리·국채"
+    },
+    {
+      "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+      "url": "https://www.youtube.com/shorts/C6cBnFuEW9I",
+      "video_id": "C6cBnFuEW9I",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-31 06:15",
+      "thumbnail": "https://i.ytimg.com/vi/C6cBnFuEW9I/hqdefault.jpg",
+      "topic": "연준·금리·국채"
+    },
+    {
+      "title": "Reddit's CEO is building the most human place on the internet\"",
+      "url": "https://www.youtube.com/watch?v=JUIr6hHPl-M",
+      "video_id": "JUIr6hHPl-M",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-31 06:00",
+      "thumbnail": "https://i.ytimg.com/vi/JUIr6hHPl-M/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Every Fed decision in 2026",
+      "url": "https://www.youtube.com/shorts/ooP65wFgQd4",
+      "video_id": "ooP65wFgQd4",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-31 05:35",
+      "thumbnail": "https://i.ytimg.com/vi/ooP65wFgQd4/hqdefault.jpg",
+      "topic": "연준·금리·국채"
+    },
+    {
+      "title": "US Probes Source of Purported Cuban Weapons",
+      "url": "https://www.youtube.com/watch?v=d8EfEBJF9d8",
+      "video_id": "d8EfEBJF9d8",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-31 05:35",
+      "thumbnail": "https://i.ytimg.com/vi/d8EfEBJF9d8/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Minutes Show All Fed Officials Supported December Rate Hike",
+      "url": "https://www.youtube.com/watch?v=54-zt86vOoA",
+      "video_id": "54-zt86vOoA",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-31 04:32",
+      "thumbnail": "https://i.ytimg.com/vi/54-zt86vOoA/hqdefault.jpg",
+      "topic": "연준·금리·국채"
+    },
+    {
+      "title": "Cuba's UN Envoy Condemns US Attack as Unjustified",
+      "url": "https://www.youtube.com/watch?v=Lmgi5PYBDP4",
+      "video_id": "Lmgi5PYBDP4",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-31 02:45",
+      "thumbnail": "https://i.ytimg.com/vi/Lmgi5PYBDP4/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "해킹 공포에 치솟은 보안주…성장성에 가려진 고평가 덫?ㅣ금리 인상, 매도 먼저 맞자…1월 인상, 오히려 증시 호재?ㅣ윤진ㅣ김태성",
+      "url": "https://www.youtube.com/watch?v=E076xDuPLX0",
+      "video_id": "E076xDuPLX0",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-31 00:34",
+      "thumbnail": "https://i.ytimg.com/vi/E076xDuPLX0/hqdefault.jpg",
+      "topic": "보안·양자·크립토"
+    },
+    {
+      "title": "폭등은 우연이 아니었다! 2027년 첫 상승장 주도할 큰손들의 움직임, 차트에 남겨진 결정적 신호! #ai #해킹 #주도주",
+      "url": "https://www.youtube.com/watch?v=DaJzqZU_y3c",
+      "video_id": "DaJzqZU_y3c",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-31 00:05",
+      "thumbnail": "https://i.ytimg.com/vi/DaJzqZU_y3c/hqdefault.jpg",
+      "topic": "보안·양자·크립토"
+    },
+    {
+      "title": "가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI·보안'까지 넓혀볼 투자 전략ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
+      "url": "https://www.youtube.com/watch?v=-QovwPVJELQ",
+      "video_id": "-QovwPVJELQ",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-30 22:00",
+      "thumbnail": "https://i.ytimg.com/vi/-QovwPVJELQ/hqdefault.jpg",
+      "topic": "보안·양자·크립토"
+    },
+    {
+      "title": "전쟁부터 연준의 금리 인상까지…예상을 뒤엎은 2026년 증시가 남긴 투자 교훈ㅣ명민준, 박가영, 송재경 [주린이 구조대]",
+      "url": "https://www.youtube.com/watch?v=rJXhONDXkGk",
+      "video_id": "rJXhONDXkGk",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-30 21:00",
+      "thumbnail": "https://i.ytimg.com/vi/rJXhONDXkGk/hqdefault.jpg",
+      "topic": "연준·금리·국채"
+    },
+    {
+      "title": "2027년 1월, 미국 새 의회 출범...코인 시장에 미칠 영향 | 서동주, 김동환, 인 호 고려대학교 교수 [크립토 PLUS]",
+      "url": "https://www.youtube.com/watch?v=bVQFczmpVOU",
+      "video_id": "bVQFczmpVOU",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-30 12:25",
+      "thumbnail": "https://i.ytimg.com/vi/bVQFczmpVOU/hqdefault.jpg",
+      "topic": "보안·양자·크립토"
     }
   ]
 }
