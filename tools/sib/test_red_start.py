@@ -70,7 +70,7 @@ class Box(t1.Box):
 def t_wait(H):
     H.tm("new-session", "-d", "-s", AHEAD, "sleep 900"); o = H.go(); w = [x for x in o.split("\n") if x.startswith("watch -n 30 '")]
     chk("✅ 걸어 뒀다 — Zn 3 단계 앞부분 (tmux zn3a) 이 아직 돈다" in o and "⛔" not in o and f"종 {len(PICK)}" in o and "승인 D-2026-12-30" in o and o.count("\n== ") == 3 and w == [H.watch.replace("$HOME", "/home")] and H.alive(TM + "wait"), "기다림: Zn 이 도는 동안 붙이면 확인만 하고 걸어 둔다 · 준 watch 줄 = 문서의 줄")
-    s = H.screen(); o = H.go(); chk("[기다림] Zn 3 단계 앞부분 (tmux zn3a) 이 아직 돈다" in s and "SIB 환원 차례" in s and "이미 걸려 있다" in o and not H.ran(), "기다림: 화면에 까닭이 보이고 · ⛔음성: 두 번 걸지 않는다")
+    s = H.screen(); o = H.go(); chk("[기다림] Zn 3 단계 앞부분 (tmux zn3a) 이 아직 돈다" in s and "SIB 환원 차례" in s and "이미 걸려 있다" in o and "== ①" not in o and not H.ran(), "기다림: 화면에 까닭이 보이고 · ⛔음성: 두 번 걸지 않는다")
     p = "tools/sib/red_orca.py"; H.put(p, rd(p) + "\n# later\n"); H.push("tool changed later"); t0.sh(["git", "fetch", "-q", "origin", t0.BR], H.repo, H.env); H.tm("kill-session", "-t", "=" + AHEAD)
     chk(H.until(lambda: H.alive(TM) or H.has("END.txt"), 60) and H.finish() and H.has("END.txt") and "✅ 시작했다" in H.log() and "Zn 이 내려갔다" in H.log(), "기다림: Zn 이 내려가면 저절로 시작해 끝까지 — 그 사이 저장소의 도구가 바뀌어도 풀어 둔 것으로")
     if not H.has("END.txt"):
@@ -84,7 +84,7 @@ def t_wait(H):
 
 def t_stop(H):
     H.fake(**{J1: {"모드": "hang"}}); o = H.go(); chk(H.until(lambda: H.ran()[-1:] == [J1], 90) and H.alive(TM) and "✅ 돌고 있다" in o and "걸었다" not in H.log(), "세우기: 앞 계산이 없으면 바로 시작한다")
-    s = H.screen(); n = len(H.ran()); o = H.go(); chk("러너     도는 중" in s and "[진행] na_ec" in s and J1 in s and "이미 있다" in o and "보내 주세요" in o and len(H.ran()) == n, "watch 에 지금 잡이 보인다 · ⛔음성: 도는 중에 다시 붙이면 아무것도 안 한다")
+    s = H.screen(); n = len(H.ran()); o = H.go(); chk("러너     도는 중" in s and "[진행] na_ec" in s and J1 in s and "이미 있다" in o and "== ①" not in o and "보내 주세요" in o and len(H.ran()) == n, "watch 에 지금 잡이 보인다 · ⛔음성: 도는 중에 다시 붙이면 아무것도 안 한다")
     o = H.go(H.load); chk("아직 돌고 있다" in o and not H.up(), "⛔음성: 도는 중에는 올리지 않는다"); o = H.go(H.halt); chk("✅ 멈췄다" in o and not H.alive(TM) and H.alive("b2o3_chain") and not subprocess.run(["pgrep", "-f", H.root + f"/.*{J1}.inp"], capture_output=True, text=True).stdout.strip(), "세우는 줄: 러너와 ORCA 가 꺼지고 남의 세션은 그대로다")
     if H.alive(TM):
         return

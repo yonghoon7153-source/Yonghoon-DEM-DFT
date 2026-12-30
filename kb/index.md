@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 922
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 923
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 713건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 714건)
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` — agy (⚑보조) HB 회신 — 도펀트 금속의 자리의 눈금 (fc73cc0ab) — NO-GO · P0 셋 (늘어난 Li₇PS₆ 의 진동 · 부분합 A 는 상한이 아니다 · 격자 모형 B 기각) · P1 다섯 · P2 셋 · Q1–Q7 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
@@ -17,6 +17,7 @@
 - 2026-12-30 · `kb/reviews/codex_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — Codex HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO (59 잡 일괄 착수 보류 · 1 단계 선발은 유지) · P0 둘 (판독기가 보류를 순서에 넣는다 · 끝점보다 낮은 안장점을 받는다) · P1 여섯 · Q1–Q10 · 수령 2026-12-30 10:52 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/codex_HD_prompt_zn_binder_cluster_rules_2026_12_30.md` — HD 프롬프트 — Zn–I₂ 전지 분리막의 바인더 (PVDF · PAA): 값을 읽기 전에 정한 규칙이 맞나 · 진짜 물을 둘째 층까지 둔 계산으로 못 가른 것을 가르나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 b9784478…
 - 2026-12-30 · `kb/reviews/codex_HE_prompt_cascade_neutral_recalc_claims_2026_12_30.md` — HE 프롬프트 — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 산소의 몫과 금속의 몫 — 재계산의 다섯 답 가운데 무엇이 서고, 어떤 말로 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 eb369064…
+- 2026-12-30 · `kb/reviews/codex_HF_prompt_sib_reduction_order_card_2026_12_30.md` — HF 프롬프트 — 소듐 전해질의 음극 쪽에서 카보네이트와 PF₆⁻ 는 어떤 차례로 깨지나 — 계산 전의 설계 검토 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 7f405bec…
 - 2026-12-30 · `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 줄이 준비됐다 · 결과 0 건
 - 2026-12-30 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…
 - 2026-12-30 · `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기 · 끝났다 (12-30 오후 · GPU 1.154 시간 · e625843…
@@ -26,7 +27,6 @@
 - 2026-12-30 · `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
 - 2026-12-30 · `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
 - 2026-12-30 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문…
-- 2026-12-30 · `kb/projects/sib_reduction_line_2026_12_30.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄 · 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 ·…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -219,7 +219,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (494)
+## reviews/ (495)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-30 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -615,6 +615,7 @@
 - `kb/reviews/codex_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — Codex HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO (59 잡 일괄 착수 보류 · 1 단계 선발은 유지) · P0 둘 (판독기가 보류를 순서에 넣는다 · 끝점보다 낮은 안장점을 받는다) · P1 여섯 · Q1–Q10  (2026-12-30 · 수령 2026-12-30 10:52 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/codex_HD_prompt_zn_binder_cluster_rules_2026_12_30.md` — HD 프롬프트 — Zn–I₂ 전지 분리막의 바인더 (PVDF · PAA): 값을 읽기 전에 정한 규칙이 맞나 · 진짜 물을 둘째 층까지 둔 계산으로 못 가른 것을 가르나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-30 · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 b9784478…)
 - `kb/reviews/codex_HE_prompt_cascade_neutral_recalc_claims_2026_12_30.md` — HE 프롬프트 — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 산소의 몫과 금속의 몫 — 재계산의 다섯 답 가운데 무엇이 서고, 어떤 말로 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-30 · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 eb369064…)
+- `kb/reviews/codex_HF_prompt_sib_reduction_order_card_2026_12_30.md` — HF 프롬프트 — 소듐 전해질의 음극 쪽에서 카보네이트와 PF₆⁻ 는 어떤 차례로 깨지나 — 계산 전의 설계 검토 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-30 · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 7f405bec…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)
 - `kb/reviews/codex_I_reply_neb_hold_2026_08_27.md` — 회신 I — 3주 NEB 는 HOLD (영구 폐기 아님). 우리 잠정판단 N3 이 기각됐고 P0 3건이 나왔다  (2026-08-27 · 반영중)
