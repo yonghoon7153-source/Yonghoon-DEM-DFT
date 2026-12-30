@@ -1,0 +1,1174 @@
+{
+ "slug": "liu2020_na_solvation_carbonate_ether_solvents_dft",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) The stepwise Na+ solvation reaction Gibbs free energy curves in EC and PC with the change of solvent numbers. (b) The solvation structures of nEC–Na+ and nPC–Na+ (1 ≤ n ≤ 5) after optimization. Theoretical IR spectra of (c) nEC–Na+ and (d) nPC–Na+ complexes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    557,
+    390
+   ],
+   "w": 2524,
+   "h": 1683,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "EC · PC 의 단계 ΔG 곡선 · 덩어리 구조와 Na–O 거리 (다섯째 5.44 · 5.02 Å) · 계산 IR"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Theoretical Raman spectra of (a) nEC–Na+ and (b) nPC–Na+ complexes (1 ≤ n ≤ 5).",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    44,
+    557,
+    388
+   ],
+   "w": 1250,
+   "h": 1674,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "EC · PC 덩어리의 계산 라만 (맨 용매 곡선 포함)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) The stepwise Na+ solvation reaction Gibbs free energy curves in DEC, DMC and EMC with the change of solvent numbers. Theoretical IR spectra of (b) nDEC–Na+ (c) nDMC–Na+ and (d) nEMC–Na+ complexes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    372,
+    557,
+    719
+   ],
+   "w": 2524,
+   "h": 1688,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "DEC · DMC · EMC 의 단계 ΔG 곡선과 계산 IR"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) The solvation structures of nDEC–Na+, nDMC–Na+ and nEMC–Na+ (1 ≤ n ≤ 5) after optimization. Theoretical Raman spectra of (b) nDEC–Na+ (c) nDMC–Na+ and (d) nEMC–Na+ complexes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    557,
+    399.5
+   ],
+   "w": 2524,
+   "h": 1730,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "사슬 카보네이트 덩어리 구조: 5DMC 만 다섯이 모두 2.33–2.40 Å"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 (a) The stepwise Na+ solvation reaction Gibbs free energy curves in DOL and THF with the change in solvent numbers. (b) The solvation structures of nDOL–Na+ and nTHF–Na+ (1 ≤ n ≤ 5) after optimization. Theoretical IR spectra of (c) nDOL–Na+ and (d) nTHF–Na+ complexes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    557,
+    387
+   ],
+   "w": 2524,
+   "h": 1669,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "DOL · THF 의 단계 ΔG 곡선 · 구조 (둘 다 다섯까지 안쪽) · 계산 IR"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Theoretical Raman spectra of (a) nDOL–Na+ and (b) nTHF–Na+ complexes (1 ≤ n ≤ 5).",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    557,
+    224.5
+   ],
+   "w": 2524,
+   "h": 879,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "DOL · THF 덩어리의 계산 라만"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 (a) The stepwise Na+ solvation reaction Gibbs free energy curves in DME with the change in solvent numbers. (b) The solvation structures of nDME–Na+ (1 ≤ n ≤ 5) after optimization. Theoretical (c) IR and (d) Raman spectra of nDME–Na+ complexes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    240,
+    557,
+    591.5
+   ],
+   "w": 2524,
+   "h": 1710,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "DME 의 단계 ΔG · 구조: DME 하나가 산소 하나로만 붙은 펴진 꼴"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 (a) The stepwise Na+ solvation reaction Gibbs free energy curves in all the different solvents with the change in solvent numbers. (b) The overall Na+ solvation reaction Gibbs free energy curves in different solvation numbers.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    528,
+    557,
+    719
+   ],
+   "w": 2524,
+   "h": 930,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 한 장씩 열어 보고, 캡션까지 다시 자른 것을 모음으로 확인",
+   "meaning": "여덟 용매의 단계 ΔG 와 누적 ΔG 를 한 그림에"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 The stepwise solvation reaction energies (ΔE), enthalpies (ΔH) and Gibbs (ΔG) of EC and PC solvents with Na+, unit is kcal mol−1",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    402,
+    557,
+    545
+   ],
+   "w": 1076,
+   "h": 596,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭이 쪽째로 잘려 표와 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "EC · PC 의 단계 ΔE · ΔH · ΔG"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "Table 2 The stepwise solvation reactions ΔE, ΔH and ΔG of DEC, DMC and EMC solvents with Na+, unit is kcal mol−1",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    44,
+    557,
+    231
+   ],
+   "w": 1076,
+   "h": 780,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭이 쪽째로 잘려 표와 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DEC · DMC · EMC 의 단계 ΔE · ΔH · ΔG (DEC 넷째 −0.24)"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 8,
+   "file": "tab_3.png",
+   "caption": "Table 3 The stepwise solvation reactions ΔE, ΔH and ΔG of DOL and THF solvents with Na+, unit is kcal mol−1",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    402,
+    296,
+    545
+   ],
+   "w": 1076,
+   "h": 596,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭이 쪽째로 잘려 표와 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DOL · THF 의 단계 ΔE · ΔH · ΔG (DOL 넷째 +1.84)"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 10,
+   "file": "tab_4.png",
+   "caption": "Table 4 The stepwise solvation reactions ΔE, ΔH and ΔG of DME solvents with Na+, unit is kcal mol−1",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    296,
+    141.5
+   ],
+   "w": 1076,
+   "h": 407,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 도구 크롭이 쪽째로 잘려 표와 캡션만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DME 의 단계 ΔE · ΔH · ΔG (넷째 +2.72)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 1,
+   "file": "tab_S1.png",
+   "caption": "Table S1 Length of all Na-O bonds after optimization for nEC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    373.3,
+    479.8,
+    539.9
+   ],
+   "w": 1646,
+   "h": 695,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.938,
+   "meaning": "nEC–Na⁺ 의 Na–O 거리",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 1,
+   "file": "tab_S2.png",
+   "caption": "Table S2 Length of C=O bonds after optimization for nEC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    563.5,
+    489.4,
+    706.8
+   ],
+   "w": 1686,
+   "h": 597,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.927,
+   "meaning": "nEC–Na⁺ 의 C=O 길이",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 2,
+   "file": "tab_S3.png",
+   "caption": "Table S3 Length of all Na-O bonds after optimization for nPC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    84.7,
+    479.2,
+    227.9
+   ],
+   "w": 1643,
+   "h": 597,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.929,
+   "meaning": "nPC–Na⁺ 의 Na–O 거리",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 2,
+   "file": "tab_S4.png",
+   "caption": "Table S4 Length of C=O bonds after optimization for nPC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    267.1,
+    465.4,
+    410.4
+   ],
+   "w": 1586,
+   "h": 597,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.923,
+   "meaning": "nPC–Na⁺ 의 C=O 길이",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 2,
+   "file": "tab_S5.png",
+   "caption": "Table S5 Length of all Na-O bonds after optimization for nDEC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    465.1,
+    487.3,
+    608.3
+   ],
+   "w": 1677,
+   "h": 597,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.928,
+   "meaning": "nDEC–Na⁺ 의 Na–O 거리 (다섯째 4.65)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 2,
+   "file": "tab_S6.png",
+   "caption": "Table S6 Length of C=O bonds after optimization for nDEC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     85,
+     631.9,
+     490,
+     750
+    ],
+    [
+     85,
+     70,
+     490,
+     99
+    ]
+   ],
+   "w": 1688,
+   "h": 615,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 두 쪽에 걸친 표라 앞쪽과 뒤쪽을 위아래로 붙임",
+   "pages": [
+    2,
+    3
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "nDEC–Na⁺ 의 C=O 길이"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 3,
+   "file": "tab_S7.png",
+   "caption": "Table S7 Length of all Na-O bonds after optimization for nDMC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    109.1,
+    490.2,
+    252.4
+   ],
+   "w": 1689,
+   "h": 598,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.93,
+   "meaning": "nDMC–Na⁺ 의 Na–O 거리 (다섯째 2.4)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 3,
+   "file": "tab_S8.png",
+   "caption": "Table S8 Length of C=O bonds after optimization for nDMC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    275.9,
+    480.4,
+    442.5
+   ],
+   "w": 1648,
+   "h": 695,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.931,
+   "meaning": "nDMC–Na⁺ 의 C=O 길이",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 3,
+   "file": "tab_S9.png",
+   "caption": "Table S9 Length of all Na-O bonds after optimization for nEMC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    466.1,
+    489.1,
+    609.3
+   ],
+   "w": 1684,
+   "h": 597,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.931,
+   "meaning": "nEMC–Na⁺ 의 Na–O 거리 (다섯째 4.59)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 3,
+   "file": "tab_S10.png",
+   "caption": "Table S10 Length of C=O bonds after optimization for all nEMC-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     85,
+     632.9,
+     495,
+     751.5
+    ],
+    [
+     85,
+     70,
+     495,
+     99
+    ]
+   ],
+   "w": 1709,
+   "h": 617,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 두 쪽에 걸친 표라 앞쪽과 뒤쪽을 위아래로 붙임",
+   "pages": [
+    3,
+    4
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "nEMC–Na⁺ 의 C=O 길이"
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 4,
+   "file": "tab_S11.png",
+   "caption": "Table S11 Length of all Na-O bonds after optimization for nDOL-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    155.9,
+    493.2,
+    299.1
+   ],
+   "w": 1701,
+   "h": 598,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.927,
+   "meaning": "nDOL–Na⁺ 의 Na–O 거리 — DOL 하나에 하나씩",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS12",
+   "kind": "table",
+   "label": "S12",
+   "page": 4,
+   "file": "tab_S12.png",
+   "caption": "Table S12 Length of C-O bonds in C-O-C group closing to O-Na bond after optimization for nDOL- Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    322.8,
+    510.3,
+    481.5
+   ],
+   "w": 1773,
+   "h": 662,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.929,
+   "meaning": "nDOL–Na⁺ 의 C–O 길이",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS13",
+   "kind": "table",
+   "label": "S13",
+   "page": 4,
+   "file": "tab_S13.png",
+   "caption": "Table S13 Length of all Na-O bonds after optimization for nTHF-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    505.1,
+    491.4,
+    648.3
+   ],
+   "w": 1694,
+   "h": 598,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.929,
+   "meaning": "nTHF–Na⁺ 의 Na–O 거리",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tS14",
+   "kind": "table",
+   "label": "S14",
+   "page": 4,
+   "file": "tab_S14.png",
+   "caption": "Table S14 Length of all C-O bonds after optimization for nTHF-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     85,
+     671.9,
+     490,
+     756.5
+    ],
+    [
+     85,
+     70,
+     490,
+     168.8
+    ]
+   ],
+   "w": 1688,
+   "h": 767,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 두 쪽에 걸친 표라 앞쪽과 뒤쪽을 위아래로 붙임",
+   "pages": [
+    4,
+    5
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "nTHF–Na⁺ 의 C–O 길이"
+  },
+  {
+   "key": "tS15",
+   "kind": "table",
+   "label": "S15",
+   "page": 5,
+   "file": "tab_S15.png",
+   "caption": "Table S15 Length of all Na-O bonds after optimization for nDME-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    169.2,
+    494.9,
+    308
+   ],
+   "w": 1709,
+   "h": 579,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 위 표의 아래 테두리가 섞여 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "nDME–Na⁺ 의 Na–O 거리 — DME 하나에 하나씩 (다섯째 5.58)"
+  },
+  {
+   "key": "tS16",
+   "kind": "table",
+   "label": "S16",
+   "page": 5,
+   "file": "tab_S16.png",
+   "caption": "Table S16 Length of all C-O bonds of CH3-O and CH2-O closing to O-Na bond after optimization for nDME-Na+ complexes, units are Å.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    331.6,
+    512.8,
+    529.3
+   ],
+   "w": 1783,
+   "h": 825,
+   "dpi": 300,
+   "src": "si.pdf",
+   "blank": 0.928,
+   "meaning": "nDME–Na⁺ 의 C–O 길이",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 도구 크롭을 Read 로 열어 봄 (모음으로 · 캡션과 마지막 행까지 들어 있어 그대로 둠)"
+  },
+  {
+   "key": "tA1a",
+   "kind": "table",
+   "label": "Appendix 1 (SI p.6)",
+   "page": 6,
+   "file": "tab_A1_p6.png",
+   "caption": "Appendix 1: IR spectra vibration peaks ascription of Na+ solvation complexes in carbonate ester and ether solvents. (SI p.6 · EC n 1–5 · PC n 1–4)",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    163,
+    510,
+    767
+   ],
+   "w": 1771,
+   "h": 2517,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 번호 없는 부록 표라 도구가 잡지 못함",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "EC · PC 덩어리의 IR 봉우리와 배정"
+  },
+  {
+   "key": "tA1b",
+   "kind": "table",
+   "label": "Appendix 1 (SI p.7)",
+   "page": 7,
+   "file": "tab_A1_p7.png",
+   "caption": "Appendix 1 이어짐 (SI p.7 · PC n 5 · DEC · DMC n 1–5)",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    68,
+    510,
+    775
+   ],
+   "w": 1771,
+   "h": 2947,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 번호 없는 부록 표라 도구가 잡지 못함",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DEC · DMC 덩어리의 IR 봉우리와 배정 (DEC n 1 의 C=O 1685.79)"
+  },
+  {
+   "key": "tA1c",
+   "kind": "table",
+   "label": "Appendix 1 (SI p.8)",
+   "page": 8,
+   "file": "tab_A1_p8.png",
+   "caption": "Appendix 1 이어짐 (SI p.8 · EMC n 1–5 · DOL n 1–4)",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    68,
+    510,
+    775
+   ],
+   "w": 1771,
+   "h": 2947,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 번호 없는 부록 표라 도구가 잡지 못함",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "EMC · DOL 덩어리의 IR 봉우리와 배정"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 — 넷까지 · 셋까지와 용매의 차례",
+   "rotated_deg": 0,
+   "bbox": [
+    168,
+    204,
+    557,
+    410
+   ],
+   "w": 1621,
+   "h": 859,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "초록의 결론 (4sol · 3sol · 고리형 > 사슬형 > 에터)"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_method_level_and_free_energy.png",
+   "caption": "2. 계산 방법 전문 — 범함수 · 기저 · ΔG 와 ΔH 의 식",
+   "rotated_deg": 0,
+   "bbox": [
+    299.3,
+    304,
+    556.8,
+    604
+   ],
+   "w": 1073,
+   "h": 1251,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "구조와 진동수 6-311++G(d,p) ↔ 식의 열 보정 6-31+G(d,p) · 용매 모형과 상이 안 적힘"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 2,
+   "file": "txt_p3_stepwise_definition_max_number.png",
+   "caption": "3.1 단계 반응의 정의와 \"가장 안정한 수\" 를 정한 법 (p.2 끝 → p.3 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     299.3,
+     656,
+     556.8,
+     717.5
+    ],
+    [
+     38.5,
+     403,
+     296,
+     574
+    ]
+   ],
+   "w": 1074,
+   "h": 970,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "pages": [
+    2,
+    3
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "ΔG 가 음수인 마지막 n 을 최대 용매 수로 본다"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 3,
+   "file": "txt_p3_5ec_shell_and_m062x.png",
+   "caption": "3.1 5EC 의 다섯째 5.44 Å 과 앞선 M06-2X 연구 (ref 15)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38.5,
+     598,
+     296,
+     717.5
+    ],
+    [
+     299.3,
+     558,
+     556.8,
+     645
+    ]
+   ],
+   "w": 1074,
+   "h": 862,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "5EC 가 첫 껍질이라는 앞선 계산과의 차이 · 저자의 유보"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 4,
+   "file": "txt_p4_co_stretch_vs_n.png",
+   "caption": "3.1 C=O 신축과 길이가 n 에 따라 움직이는 방향",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    60,
+    296,
+    323
+   ],
+   "w": 1074,
+   "h": 1096,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "n 이 느는 것을 \"Na⁺ 농도가 준다\" 로 읽음"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 4,
+   "file": "txt_p4_pc_ftir_1808.png",
+   "caption": "3.1 PC–NaPF₆ 의 FTIR (ref 19) 과 견줌",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    490,
+    296,
+    609.5
+   ],
+   "w": 1074,
+   "h": 499,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "1808 cm⁻¹ 과 \"agreement\""
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 5,
+   "file": "txt_p5_linear_carbonates_four.png",
+   "caption": "3.1 사슬 카보네이트의 넷까지 · 다섯은 저절로 안 됨",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    107.5,
+    296,
+    251
+   ],
+   "w": 1074,
+   "h": 599,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DMC · EMC 가 DEC 보다 잘 붙는다는 말"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 6,
+   "file": "txt_p6_first_shell_linear.png",
+   "caption": "3.1 사슬 카보네이트의 안쪽 껍질 (DME 로 적힌 두 곳)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38.5,
+     692,
+     296,
+     717.5
+    ],
+    [
+     299.3,
+     44,
+     556.8,
+     167.5
+    ]
+   ],
+   "w": 1074,
+   "h": 622,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "5DMC 가 안쪽 껍질 · \"4DME–Na⁺\" 는 문맥상 DEC"
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 6,
+   "file": "txt_p6_raman_dec_905_anion.png",
+   "caption": "3.1 DEC/NaPF₆ 라만 905 cm⁻¹ 과의 차 14 cm⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    299.3,
+    299.5,
+    556.8,
+    370.5
+   ],
+   "w": 1073,
+   "h": 297,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "음이온을 넣지 않은 것을 저자가 까닭으로 듦"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 6,
+   "file": "txt_p6_raman_emc_939.png",
+   "caption": "3.1 EMC/NaPF₆ 라만 939 cm⁻¹ 과의 차 20 cm⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    299.3,
+    598.8,
+    556.8,
+    634
+   ],
+   "w": 1073,
+   "h": 147,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "EMC 의 실험 대조"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 7,
+   "file": "txt_p7_dol_three_thf_four.png",
+   "caption": "3.2 DOL 은 셋 · THF 는 넷 · 안쪽 껍질은 둘 다 다섯",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    415.5,
+    296,
+    657.5
+   ],
+   "w": 1074,
+   "h": 1009,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "두 잣대 (ΔG 부호 · 거리) 가 갈리는 자리"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 8,
+   "file": "txt_p8_dme_three_and_four.png",
+   "caption": "3.2 DME 는 셋까지 저절로 · 안쪽 껍질은 넷 (p.8 끝 → p.9)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     299.3,
+     561.5,
+     556.8,
+     717.5
+    ],
+    [
+     38.5,
+     606,
+     296,
+     657.5
+    ]
+   ],
+   "w": 1074,
+   "h": 866,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "pages": [
+    8,
+    9
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "DME 의 두 잣대 · 다섯째 5.58 Å"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 9,
+   "file": "txt_p10_dme_ftir_1110_1085.png",
+   "caption": "3.2 DME 의 C–O 띠와 NaFSI–DME FTIR (ref 43)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     299.3,
+     668.9,
+     556.8,
+     717.5
+    ],
+    [
+     38.5,
+     152.5,
+     296,
+     287.6
+    ]
+   ],
+   "w": 1074,
+   "h": 767,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "pages": [
+    9,
+    10
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "맨 DME 1110 · 새 봉우리 1085 cm⁻¹ 과의 견줌"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 10,
+   "file": "txt_p10_overall_order.png",
+   "caption": "3.2 끝 — 여덟 용매의 차례와 누적 ΔG 의 바닥",
+   "rotated_deg": 0,
+   "bbox": [
+    299.3,
+    72.5,
+    556.8,
+    359.5
+   ],
+   "w": 1073,
+   "h": 1196,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "차례의 근거 문단"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 11,
+   "file": "txt_p11_conclusion_limits.png",
+   "caption": "4. 결론 끝 — 스펙트럼 요지와 저자가 적은 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    179.8,
+    296,
+    371.5
+   ],
+   "w": 1074,
+   "h": 799,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-10: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-10): 자른 뒤 Read 로 열어 봄 (모음으로 · 가장자리 · 캡션 확인)",
+   "meaning": "용매 섞임과 음이온을 넣지 않음"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 2,
+   "below_adjacent": 16,
+   "caption_below": false
+  }
+ ]
+}

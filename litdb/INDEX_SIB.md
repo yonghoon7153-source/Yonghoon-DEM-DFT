@@ -1,12 +1,18 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 9편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 10편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
+
+## Na⁺ 용매화 (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `liu2020_na_solvation_carbonate_ether_solvents_dft` | Na⁺ 하나에 용매를 하나씩 붙이면 단계 ΔG 는 EC · PC · DEC · DMC · EMC · THF 에서 넷째까지, DOL · DME 에서 셋째까지 음수다 — 다만 바깥 용매도 음이온도 없는 덩어리의 값이라 액체의 배위수가 아니고, 넷째의 부호 (DEC −0.24 · DOL +1.84 · DME +2.72 kcal | DFT | 2026-12-30 | 🖼 46 |
 
 ## 환원 전위 · 분해 경로 (DFT) (9편)
 
