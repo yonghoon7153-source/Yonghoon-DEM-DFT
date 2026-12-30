@@ -1,0 +1,989 @@
+{
+ "slug": "zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb",
+ "dpi": 350,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 (a) XRD patterns of the Li6PS5Cl electrolytes at different grinding times. (b)Electrochemical impedance spectroscopy and (c) direct current polarization results of the different Li6PS5Cl electrolytes. (d) Effect of grinding time on the ionic conductivity and electronic conductivity of the Li6PS5Cl electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    429
+   ],
+   "w": 2475,
+   "h": 1941,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 네 패널 축 · 막대 위 글자 · 캡션 끝 줄 확인 · (b) 절편은 원그림을 키워 읽음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 (a–f) The particle size distribution diagrams for different grinding times. (g) The variation trends of D10, D50, and D90 of electrolytes with the duration of grinding times. (h) The particle size distribution diagram of CAM.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    441.5
+   ],
+   "w": 2475,
+   "h": 2002,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 여덟 패널 축 · 인쇄된 D 값 · 캡션 끝 줄 확인 · 누적 곡선은 원그림 눈금에 맞춰 읽음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 (a) The rate performance of lithium-metal all-solid-state batteries with electrolytes subjected to different grinding times in composite cathodes. (b,c) The first circle of the dQ/dV curves of the batteries assembled with the different electrolytes, and the local magnified area of it (d–i) The charging and discharging curves of the batteries with the different electrolytes at rates of 0.25C, 0.5C, 1C, 2C, 3C, and 5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    468
+   ],
+   "w": 2475,
+   "h": 2130,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 패널 축 · 범례 · 캡션 끝 줄 확인 · (a) 점과 (d–i) 곡선 끝은 원그림 눈금에 맞춰 읽음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 (a) After the rate test, the cycling performance of the batteries from 50 cycles to 300 cycles under a current density of 1C. (b–g) The dQ/dV curves of different batteries at the 50th cycle, the 100th cycle, the 150th cycle, the 200th cycle, the 250th cycle, and the 300th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    440.5
+   ],
+   "w": 2475,
+   "h": 1997,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 (a) 의 유지율 글자 · dQ/dV 봉우리 이름표 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 (a) The long-cycle performance of the batteries using the electrolyte with 36-min grinding time under the rates of (a) 0.5C, (b) 3C, and (c) 5C. The enlarged graphs of the dQ/dV curves of the battery within the phase transition range of H2-H3 for different cycle numbers at (d) 0.5C, (e) 3C, and (f) 5C rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    498
+   ],
+   "w": 2475,
+   "h": 2276,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 세 수명 곡선의 글자 · dQ/dV 확대 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 The FIB-SEM images of the pristine Li6PS5Cl at (a) 4000X and (b) 12000X magnifications, and (c–f) the corresponding element distribution maps. The FIB-SEM images of the 36-min sample at (g) 8000X and (h) 15000X magnifications, and (i–l) the corresponding element distribution maps.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    398
+   ],
+   "w": 2475,
+   "h": 1790,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (쪽 여백의 내려받기 표시는 뺌)",
+   "viewed": true,
+   "viewed_how": "열어서 열두 패널 눈금자 · 빨간 원 · 화살표 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 The reversible capacity of different batteries under different current densities, as well as the capacity retention rates of 0.5C/0.25C, 1C/0.25C, 2C/0.25C, 3C/0.25C, 5C/0.25C, and 1C/1C.",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    552,
+    274.5
+   ],
+   "w": 2475,
+   "h": 1190,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표와 제목 줄만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행과 60 min 의 0.5C 칸 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 The magnified partial view of Fig. 1a",
+   "rotated_deg": 0,
+   "bbox": [
+    150,
+    66,
+    445,
+    294
+   ],
+   "w": 1312,
+   "h": 1014,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 The results of the SEM detection of the pristine Li6PS5Cl, as well as Li6PS5Cl after being ground for 12 minutes, 24 minutes, 36 minutes, 48 minutes, and 60 minutes, and the active materials, with an amplification factor of 1000 times",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    74,
+    511,
+    310
+   ],
+   "w": 1890,
+   "h": 1050,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 The results of the SEM detection of the pristine Li6PS5Cl, as well as Li6PS5Cl after being ground for 12 minutes, 24 minutes, 36 minutes, 48 minutes, and 60 minutes, and the active materials, with an amplification factor of 3000 times",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    74,
+    511,
+    310
+   ],
+   "w": 1890,
+   "h": 1050,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 The results of the SEM detection of Li6PS5Cl after being ground for 12 minutes, 24 minutes, 36 minutes, 48 minutes, and 60 minutes, and the active materials, with an amplification factor of 5000 times",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    68,
+    508,
+    325.5
+   ],
+   "w": 1858,
+   "h": 1145,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 The long-cycle performance of the battery using the 36-minute electrolyte sample under the rate of 10C",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    68,
+    512,
+    224
+   ],
+   "w": 1903,
+   "h": 694,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 The long-cycle performance of the battery using the 36-minute electrolyte sample with an active material loading of 10.2 mg/cm2 at 0.5C",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    92,
+    512,
+    248
+   ],
+   "w": 1903,
+   "h": 695,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 The long-cycle performance of the battery using the 36-minute electrolyte sample with the active material loading of 20.4 mg/cm2 and 30.6 mg/cm2 at 0.5C",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    70,
+    512,
+    302
+   ],
+   "w": 1894,
+   "h": 1032,
+   "dpi": 320,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 패널 이름 · 눈금 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2af",
+   "kind": "panel",
+   "label": "2a–f",
+   "page": 4,
+   "file": "fig_2af_psd.png",
+   "caption": "Fig. 2a–f 확대: 여섯 SE 등급의 입도 (막대) 와 누적 곡선 (빨강) · 인쇄된 D10 · D50 · D90",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    31,
+    547,
+    276.5
+   ],
+   "w": 3107,
+   "h": 1536,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널만 크게 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 글자 확인"
+  },
+  {
+   "key": "f3a",
+   "kind": "panel",
+   "label": "3a",
+   "page": 5,
+   "file": "fig_3a_rate.png",
+   "caption": "Fig. 3a 확대: 율속 0.25–5C 와 뒤이은 1C (50 회까지)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    31,
+    307,
+    161.85
+   ],
+   "w": 1607,
+   "h": 819,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널만 크게 자름 · 아래 패널의 이름표 (d)(e) 조각을 흰색으로 가림",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 글자 확인"
+  },
+  {
+   "key": "f3bc",
+   "kind": "panel",
+   "label": "3b,c",
+   "page": 5,
+   "file": "fig_3bc_first_dqdv.png",
+   "caption": "Fig. 3b,c 확대: 첫 사이클 dQ/dV 와 H1–M 봉우리",
+   "rotated_deg": 0,
+   "bbox": [
+    307.5,
+    31,
+    547,
+    158.3
+   ],
+   "w": 1498,
+   "h": 797,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널만 크게 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 글자 확인"
+  },
+  {
+   "key": "f4a",
+   "kind": "panel",
+   "label": "4a",
+   "page": 7,
+   "file": "fig_4a_cycle300.png",
+   "caption": "Fig. 4a 확대: 50–300 회 1C · 유지율 글자 (36 min 96.3 % · 48 min 93.8 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    31,
+    547,
+    144
+   ],
+   "w": 3107,
+   "h": 707,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "패널만 크게 자름 · 아래 패널의 이름표 (b)(c)(d) 를 흰색으로 가림",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 글자 확인"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p1",
+   "page": 1,
+   "file": "txt_p1_abstract_window.png",
+   "caption": "초록 전문: 202.2 mAh/g · \"76% … 5C/0.25C\" · 크기 비의 창 · 3.5 ≤ D90 비에서 성능 저하",
+   "rotated_deg": 0,
+   "bbox": [
+    52,
+    381,
+    543,
+    551
+   ],
+   "w": 2047,
+   "h": 709,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p2",
+   "page": 2,
+   "file": "txt_p2_prior_se_size_studies.png",
+   "caption": "앞선 연구 문단: Yu [31] · Lee [32] 1.4 ↔ 4.9 µm · Zeier [33] 4–40 µm 와 \"poor\"",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    316,
+    291.5,
+    719
+   ],
+   "w": 1036,
+   "h": 2042,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      43,
+      316,
+      291.5,
+      719
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      303.5,
+      30,
+      552,
+      112
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p3",
+   "page": 3,
+   "file": "txt_p3_conductivity_vs_grinding.png",
+   "caption": "이온 · 전자 전도도가 분쇄 시간에 따라 준다",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    440,
+    552,
+    671
+   ],
+   "w": 1036,
+   "h": 963,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p4",
+   "page": 4,
+   "file": "txt_p4_bimodal_d50_d90.png",
+   "caption": "두 봉우리 분포 · D10 약 200 nm 그대로 · D50 약 400 nm 에서 멈춤 · D90 은 계속 줄어듦",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    462.5,
+    291.5,
+    694
+   ],
+   "w": 1036,
+   "h": 965,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p5",
+   "page": 5,
+   "file": "txt_p5_capacity_vs_size.png",
+   "caption": "0.25C 용량과 입경 · 24→36 분에서 뜀 · \"cannot be determined solely by D50\"",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    486,
+    291.5,
+    728
+   ],
+   "w": 1036,
+   "h": 1615,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      43,
+      486,
+      291.5,
+      728
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      303.5,
+      486,
+      552,
+      626.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_dqdv_first_ce.png",
+   "caption": "H1–M 전이 전압 · 60 분의 M–H2 · H2–H3 · 첫 쿨롱 효율 83 · 87 · 63 %",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    291.5,
+    291.5,
+    476.5
+   ],
+   "w": 1036,
+   "h": 772,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_rate_and_choice_of_36min.png",
+   "caption": "율속 서술과 36 분을 고른 잣대",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    486,
+    291.5,
+    728.5
+   ],
+   "w": 1036,
+   "h": 1182,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      43,
+      486,
+      291.5,
+      728.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      303.5,
+      291.5,
+      552,
+      327.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_retention_300_sentence.png",
+   "caption": "50–300 회 유지율 문장 (36 분 93.8 · 48 분 96.3 으로 적힘) 과 \"36-min … best cyclability\"",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    337.5,
+    552,
+    465
+   ],
+   "w": 1036,
+   "h": 532,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p6",
+   "page": 6,
+   "file": "txt_p6_cycling_dqdv_polarization.png",
+   "caption": "50–300 회 dQ/dV: 간 시료 모두 약 0.04 V (저자의 어림) · 원 분말 0.09 · 0.09 · 0.13 V",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    475,
+    552,
+    728.5
+   ],
+   "w": 1036,
+   "h": 1057,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p7",
+   "page": 7,
+   "file": "txt_p7_interim_conclusions.png",
+   "caption": "중간 정리: 용량 · 율속 · 수명별로 36 분",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    463,
+    291.5,
+    659.5
+   ],
+   "w": 1036,
+   "h": 819,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p7",
+   "page": 7,
+   "file": "txt_p7_window_rate_vs_cyclability.png",
+   "caption": "크기 비 7.3 · 2.0 이 나온 자리 · 2.0–3.5 는 율속의 말 · D90 이 2 µm 아래면 수명 저하",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    669.5,
+    291.5,
+    730
+   ],
+   "w": 1036,
+   "h": 1140,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      43,
+      669.5,
+      291.5,
+      730
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      303.5,
+      463,
+      552,
+      671
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p8",
+   "page": 8,
+   "file": "txt_p8_10c_and_short.png",
+   "caption": "0.5 · 3 · 5C 수명과 10C 의 187 회 뒤 효율 저하 (미세 단락 가능성)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    520.5,
+    291.5,
+    728
+   ],
+   "w": 1036,
+   "h": 1752,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      43,
+      520.5,
+      291.5,
+      728
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      303.5,
+      520.5,
+      552,
+      728
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p9",
+   "page": 9,
+   "file": "txt_p9_polarization_loading.png",
+   "caption": "장기 셀의 분극과 담지량 10.2 · 20.4 · 30.6 mg/cm² 의 유지율",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    30,
+    291.5,
+    455.5
+   ],
+   "w": 1036,
+   "h": 1773,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p9",
+   "page": 9,
+   "file": "txt_p9_fibsem_pristine_island.png",
+   "caption": "사이클 뒤 FIB-SEM: 원 분말의 빈틈 · \"island-like\"",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    465.5,
+    291.5,
+    730.5
+   ],
+   "w": 1036,
+   "h": 1375,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      43,
+      465.5,
+      291.5,
+      730.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      303.5,
+      30,
+      552,
+      90
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p9",
+   "page": 9,
+   "file": "txt_p9_fibsem_36min_highways.png",
+   "caption": "36 분 시료의 단면 · \"highways\" 와 \"rural paths\"",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    98.5,
+    552,
+    432.5
+   ],
+   "w": 1036,
+   "h": 1393,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p9",
+   "page": 9,
+   "file": "txt_p9_10_conclusion_window.png",
+   "caption": "결론: 크기 비의 창과 그 밖에서의 말 (\"may deteriorate\")",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    453,
+    552,
+    732.5
+   ],
+   "w": 1036,
+   "h": 1435,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      303.5,
+      453,
+      552,
+      732.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      43,
+      416.5,
+      291.5,
+      476
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p10",
+   "page": 10,
+   "file": "txt_p10_synthesis_sand_mill.png",
+   "caption": "합성 · 자일렌 모래 분쇄 조건 · 80 °C 진공 건조 · 양극재 공급",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    545.5,
+    291.5,
+    730.5
+   ],
+   "w": 1036,
+   "h": 1041,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      43,
+      545.5,
+      291.5,
+      730.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      303.5,
+      416.5,
+      552,
+      476
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단 손 크롭 (단이나 쪽을 넘는 문단은 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p11",
+   "page": 11,
+   "file": "txt_p11_conductivity_method.png",
+   "caption": "전도도 재는 법: 80 mg · 지름 10 mm · 누른 압력은 적혀 있지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    134.5,
+    291.5,
+    285.5
+   ],
+   "w": 1036,
+   "h": 630,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p11",
+   "page": 11,
+   "file": "txt_p11_cathode_cell_test.png",
+   "caption": "양극 배합 80:17:3 · 손 연마 30 분 · 가압 127 → 508 → 5 · 3–4.2 V · 33 °C · 210 mAh/g 기준",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    295,
+    291.5,
+    549
+   ],
+   "w": 1036,
+   "h": 1059,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 손 크롭",
+   "viewed": true,
+   "viewed_how": "열어서 문단 처음과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "note": "도구 크롭 열네 장을 손으로 다시 자르고 패널 확대 넷과 근거 문단 열아홉을 더했다. PDF 여백의 내려받기 표시는 넣지 않았다."
+}

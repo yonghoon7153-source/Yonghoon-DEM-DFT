@@ -7356,5 +7356,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb": {
+  "figures": 37,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

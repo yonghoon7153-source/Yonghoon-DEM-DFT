@@ -1,0 +1,1010 @@
+figure,series,x,x_unit,y,y_unit,error,note
+2a,pristine,0.0559,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.0629,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.0708,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.0797,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.0897,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.101,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.1137,um (axis),0.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.1279,um (axis),0.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.144,um (axis),2.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.162,um (axis),5.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.1824,um (axis),9.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.2053,um (axis),13.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.231,um (axis),17.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.26,um (axis),19.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.2927,um (axis),21.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.3294,um (axis),22.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.3708,um (axis),23.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.4173,um (axis),23.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.4697,um (axis),24.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.5286,um (axis),24.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.595,um (axis),25.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.6696,um (axis),25.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.7537,um (axis),25.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.8483,um (axis),25.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,0.9547,um (axis),25.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.0746,um (axis),25.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.2094,um (axis),25.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.3612,um (axis),25.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.5321,um (axis),25.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.7244,um (axis),26.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,1.9408,um (axis),26.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,2.1844,um (axis),27.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,2.4586,um (axis),28.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,2.7671,um (axis),29.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,3.1144,um (axis),32.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,3.5053,um (axis),36.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,3.9453,um (axis),40.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,4.4404,um (axis),45.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,4.9978,um (axis),48.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,5.625,um (axis),51.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,6.331,um (axis),54.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,7.1256,um (axis),57.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,8.02,um (axis),60.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,9.0265,um (axis),64.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,10.1594,um (axis),68.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,11.4346,um (axis),72.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,12.8697,um (axis),76.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,14.485,um (axis),80.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,16.303,um (axis),83.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,18.3492,um (axis),86.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,20.6522,um (axis),89.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,23.2442,um (axis),91.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,26.1616,um (axis),93.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,29.4451,um (axis),95.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,33.1407,um (axis),96.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,37.3002,um (axis),97.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,41.9818,um (axis),98.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,47.2509,um (axis),99.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,53.1813,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,59.8561,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,67.3686,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,75.824,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,85.3406,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,96.0517,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,108.1071,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,121.6756,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,136.947,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,154.1352,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2a,pristine,173.4806,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0523,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0588,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0661,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0744,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0836,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.0941,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1058,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1189,um (axis),0.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1337,um (axis),0.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1504,um (axis),1.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1691,um (axis),3.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.1902,um (axis),6.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.2139,um (axis),10.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.2405,um (axis),14.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.2704,um (axis),18.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.3041,um (axis),22.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.342,um (axis),26.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.3845,um (axis),30.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.4324,um (axis),33.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.4862,um (axis),35.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.5468,um (axis),37.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.6149,um (axis),38.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.6914,um (axis),39.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.7775,um (axis),40.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.8743,um (axis),40.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,0.9832,um (axis),40.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.1056,um (axis),41.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.2432,um (axis),42.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.398,um (axis),43.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.5721,um (axis),45.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.7678,um (axis),47.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,1.9879,um (axis),49.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,2.2354,um (axis),52.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,2.5137,um (axis),56.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,2.8267,um (axis),60.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,3.1786,um (axis),65.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,3.5744,um (axis),71.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,4.0194,um (axis),77.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,4.5199,um (axis),83.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,5.0826,um (axis),87.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,5.7154,um (axis),89.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,6.427,um (axis),92.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,7.2272,um (axis),93.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,8.1271,um (axis),95.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,9.1389,um (axis),96.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,10.2768,um (axis),97.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,11.5563,um (axis),98.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,12.9951,um (axis),99.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,14.6131,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,16.4325,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,18.4784,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,20.7791,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,23.3662,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,26.2754,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,29.5469,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,33.2256,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,37.3624,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,42.0143,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,47.2453,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,53.1276,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,59.7423,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,67.1805,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,75.5449,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,84.9506,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2b,12 min,95.5275,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.0554,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.0624,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.0703,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.0792,um (axis),0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.0892,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1004,um (axis),0.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1131,um (axis),0.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1273,um (axis),1.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1434,um (axis),2.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1614,um (axis),3.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.1818,um (axis),7.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.2047,um (axis),9.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.2305,um (axis),14.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.2596,um (axis),20.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.2923,um (axis),26.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.3292,um (axis),31.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.3707,um (axis),37.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.4174,um (axis),42.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.4701,um (axis),46.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.5293,um (axis),49.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.5961,um (axis),50.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.6712,um (axis),52.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.7559,um (axis),53.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.8512,um (axis),54.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,0.9585,um (axis),55.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.0794,um (axis),56.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.2155,um (axis),57.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.3687,um (axis),58.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.5413,um (axis),60.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.7356,um (axis),63.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,1.9545,um (axis),66.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,2.2009,um (axis),69.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,2.4784,um (axis),72.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,2.7909,um (axis),76.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,3.1428,um (axis),81.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,3.539,um (axis),85.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,3.9853,um (axis),89.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,4.4877,um (axis),92.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,5.0536,um (axis),95.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,5.6908,um (axis),96.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,6.4083,um (axis),97.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,7.2163,um (axis),98.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,8.1262,um (axis),98.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,9.1508,um (axis),99.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,10.3046,um (axis),99.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,11.6038,um (axis),99.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,13.0669,um (axis),99.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,14.7145,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,16.5698,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,18.659,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,21.0116,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,23.6609,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,26.6442,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,30.0037,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,33.7867,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,38.0468,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,42.8439,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,48.246,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2c,24 min,54.3291,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.0532,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.0598,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.0672,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.0756,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.085,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.0955,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1073,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1206,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1356,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1524,um (axis),0.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1713,um (axis),0.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.1926,um (axis),1.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.2165,um (axis),3.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.2433,um (axis),7.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.2735,um (axis),15.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.3074,um (axis),26.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.3455,um (axis),38.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.3884,um (axis),48.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.4365,um (axis),56.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.4907,um (axis),61.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.5515,um (axis),64.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.62,um (axis),67.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.6968,um (axis),69.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.7833,um (axis),71.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.8804,um (axis),73.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,0.9896,um (axis),75.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.1123,um (axis),76.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.2503,um (axis),77.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.4054,um (axis),78.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.5797,um (axis),81.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.7756,um (axis),83.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,1.9958,um (axis),85.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,2.2433,um (axis),88.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,2.5215,um (axis),90.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,2.8343,um (axis),92.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,3.1858,um (axis),94.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,3.5809,um (axis),95.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,4.025,um (axis),97.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,4.5242,um (axis),98.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,5.0853,um (axis),99.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,5.716,um (axis),99.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,6.425,um (axis),99.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,7.2218,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,8.1175,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,9.1243,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,10.2559,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,11.5279,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,12.9576,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,14.5647,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,16.3711,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,18.4015,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,20.6837,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,23.249,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,26.1324,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2d,36 min,29.3735,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.053,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.0595,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.0669,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.0752,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.0845,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.095,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.1068,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.12,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.1349,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.1517,um (axis),0.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.1705,um (axis),1.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.1916,um (axis),2.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.2154,um (axis),5.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.2421,um (axis),10.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.2721,um (axis),19.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.3059,um (axis),31.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.3438,um (axis),44.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.3864,um (axis),54.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.4343,um (axis),61.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.4882,um (axis),66.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.5488,um (axis),69.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.6168,um (axis),72.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.6933,um (axis),75.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.7793,um (axis),77.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.8759,um (axis),79.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,0.9845,um (axis),80.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.1066,um (axis),82.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.2439,um (axis),83.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.3981,um (axis),85.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.5715,um (axis),87.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.7664,um (axis),89.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,1.9855,um (axis),91.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,2.2317,um (axis),93.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,2.5085,um (axis),94.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,2.8195,um (axis),95.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,3.1692,um (axis),96.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,3.5622,um (axis),97.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,4.004,um (axis),98.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,4.5005,um (axis),99.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,5.0586,um (axis),99.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,5.686,um (axis),99.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,6.3911,um (axis),99.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,7.1837,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,8.0746,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,9.0759,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,10.2014,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,11.4665,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,12.8885,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,14.4869,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,16.2834,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,18.3028,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,20.5726,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,23.1238,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,25.9915,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2e,48 min,29.2148,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0532,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0598,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0672,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0755,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0849,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.0954,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.1072,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.1205,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.1354,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.1522,um (axis),0.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.171,um (axis),0.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.1922,um (axis),2.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.216,um (axis),5.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.2428,um (axis),10.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.2729,um (axis),19.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.3067,um (axis),32.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.3446,um (axis),45.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.3873,um (axis),56.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.4353,um (axis),64.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.4892,um (axis),69.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.5498,um (axis),72.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.6179,um (axis),75.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.6945,um (axis),78.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.7805,um (axis),81.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.8772,um (axis),83.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,0.9858,um (axis),85.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.108,um (axis),86.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.2452,um (axis),88.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.3994,um (axis),90.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.5728,um (axis),91.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.7676,um (axis),93.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,1.9865,um (axis),95.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,2.2326,um (axis),97.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,2.5091,um (axis),98.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,2.8199,um (axis),98.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,3.1692,um (axis),99.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,3.5618,um (axis),99.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,4.003,um (axis),99.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,4.4988,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,5.0561,um (axis),99.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,5.6824,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,6.3862,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,7.1773,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,8.0663,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,9.0655,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,10.1884,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,11.4504,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,12.8687,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,14.4628,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,16.2542,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,18.2676,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,20.5303,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,23.0734,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,25.9314,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2f,60 min,29.1434,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.5504,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.6189,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.6959,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.7825,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.88,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,0.9895,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,1.1127,um (axis),0.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,1.2512,um (axis),0.1,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,1.407,um (axis),0.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,1.5821,um (axis),2.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,1.7791,um (axis),6.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,2.0005,um (axis),13.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,2.2496,um (axis),24.4,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,2.5296,um (axis),37.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,2.8445,um (axis),49.9,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,3.1986,um (axis),61.6,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,3.5968,um (axis),71.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,4.0446,um (axis),80.2,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,4.5481,um (axis),86.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,5.1142,um (axis),91.5,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,5.7509,um (axis),94.7,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,6.4668,um (axis),96.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,7.2719,um (axis),98.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,8.1771,um (axis),99.3,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,9.1951,um (axis),99.8,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,10.3398,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,11.6269,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,13.0743,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,14.7019,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,16.5322,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,18.5902,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,20.9045,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,23.5068,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,26.4331,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,29.7237,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,33.424,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,37.5849,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,42.2637,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,47.525,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,53.4413,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,60.0941,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,67.5751,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,75.9874,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+2h,NCM,85.4469,um (axis),100.0,cumulative %,±0.5,참 크기 = 축 값 x 1.12 (인쇄된 D 값에 맞춤)
+3a,pristine,4,cycle,135.0,mAh/g,±1.5,0.25C · 다른 점에 가려 어림
+3a,pristine,5,cycle,115.1,mAh/g,±0.5,0.5C
+3a,pristine,6,cycle,114.5,mAh/g,±0.5,0.5C
+3a,pristine,7,cycle,113.9,mAh/g,±0.5,0.5C
+3a,pristine,8,cycle,113.9,mAh/g,±0.5,0.5C
+3a,pristine,9,cycle,83.6,mAh/g,±0.5,1C
+3a,pristine,10,cycle,84.9,mAh/g,±0.5,1C
+3a,pristine,11,cycle,84.5,mAh/g,±0.5,1C
+3a,pristine,12,cycle,84.2,mAh/g,±0.5,1C
+3a,pristine,13,cycle,51.4,mAh/g,±0.5,2C
+3a,pristine,14,cycle,52.7,mAh/g,±0.5,2C
+3a,pristine,15,cycle,52.7,mAh/g,±0.5,2C
+3a,pristine,16,cycle,52.7,mAh/g,±0.5,2C
+3a,pristine,17,cycle,36.3,mAh/g,±0.5,3C
+3a,pristine,18,cycle,36.9,mAh/g,±0.5,3C
+3a,pristine,19,cycle,36.9,mAh/g,±0.5,3C
+3a,pristine,20,cycle,36.9,mAh/g,±0.5,3C
+3a,pristine,21,cycle,19.9,mAh/g,±0.5,5C
+3a,pristine,22,cycle,20.5,mAh/g,±0.5,5C
+3a,pristine,23,cycle,20.5,mAh/g,±0.5,5C
+3a,pristine,24,cycle,20.5,mAh/g,±0.5,5C
+3a,pristine,25,cycle,84.2,mAh/g,±0.5,1C (되돌림)
+3a,pristine,26,cycle,83.6,mAh/g,±0.5,1C (되돌림)
+3a,pristine,27,cycle,83.0,mAh/g,±0.5,1C (되돌림)
+3a,pristine,28,cycle,83.0,mAh/g,±0.5,1C (되돌림)
+3a,pristine,29,cycle,82.6,mAh/g,±0.5,1C (되돌림)
+3a,pristine,30,cycle,82.6,mAh/g,±0.5,1C (되돌림)
+3a,pristine,31,cycle,82.3,mAh/g,±0.5,1C (되돌림)
+3a,pristine,32,cycle,82.3,mAh/g,±0.5,1C (되돌림)
+3a,pristine,33,cycle,82.3,mAh/g,±0.5,1C (되돌림)
+3a,pristine,34,cycle,82.3,mAh/g,±0.5,1C (되돌림)
+3a,pristine,35,cycle,82.0,mAh/g,±0.5,1C (되돌림)
+3a,pristine,36,cycle,81.7,mAh/g,±0.5,1C (되돌림)
+3a,pristine,37,cycle,81.7,mAh/g,±0.5,1C (되돌림)
+3a,pristine,38,cycle,81.7,mAh/g,±0.5,1C (되돌림)
+3a,pristine,39,cycle,81.1,mAh/g,±0.5,1C (되돌림)
+3a,pristine,40,cycle,81.1,mAh/g,±0.5,1C (되돌림)
+3a,pristine,41,cycle,81.1,mAh/g,±0.5,1C (되돌림)
+3a,pristine,42,cycle,81.1,mAh/g,±0.5,1C (되돌림)
+3a,pristine,43,cycle,81.1,mAh/g,±0.5,1C (되돌림)
+3a,pristine,44,cycle,80.4,mAh/g,±0.5,1C (되돌림)
+3a,pristine,45,cycle,80.4,mAh/g,±0.5,1C (되돌림)
+3a,pristine,46,cycle,80.4,mAh/g,±0.5,1C (되돌림)
+3a,pristine,47,cycle,80.0,mAh/g,±0.5,1C (되돌림)
+3a,pristine,48,cycle,79.8,mAh/g,±0.5,1C (되돌림)
+3a,pristine,49,cycle,79.8,mAh/g,±0.5,1C (되돌림)
+3a,pristine,50,cycle,79.8,mAh/g,±0.5,1C (되돌림)
+3a,12 min,1,cycle,141.0,mAh/g,±0.5,0.25C
+3a,12 min,2,cycle,140.1,mAh/g,±0.5,0.25C
+3a,12 min,3,cycle,139.1,mAh/g,±0.5,0.25C
+3a,12 min,4,cycle,138.5,mAh/g,±0.5,0.25C
+3a,12 min,5,cycle,128.1,mAh/g,±0.5,0.5C
+3a,12 min,6,cycle,127.8,mAh/g,±0.5,0.5C
+3a,12 min,7,cycle,128.1,mAh/g,±0.5,0.5C
+3a,12 min,8,cycle,127.8,mAh/g,±0.5,0.5C
+3a,12 min,9,cycle,118.0,mAh/g,±0.5,1C
+3a,12 min,10,cycle,118.3,mAh/g,±0.5,1C
+3a,12 min,11,cycle,117.7,mAh/g,±0.5,1C
+3a,12 min,12,cycle,117.8,mAh/g,±0.5,1C
+3a,12 min,13,cycle,107.4,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,12 min,14,cycle,107.7,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,12 min,15,cycle,107.6,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,12 min,16,cycle,107.6,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,12 min,25,cycle,117.5,mAh/g,±0.5,1C (되돌림)
+3a,12 min,26,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,27,cycle,117.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,28,cycle,117.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,29,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,30,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,31,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,32,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,33,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,34,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,35,cycle,117.0,mAh/g,±0.5,1C (되돌림)
+3a,12 min,36,cycle,116.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,37,cycle,116.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,38,cycle,116.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,39,cycle,116.7,mAh/g,±0.5,1C (되돌림)
+3a,12 min,40,cycle,116.7,mAh/g,±0.5,1C (되돌림)
+3a,12 min,41,cycle,116.7,mAh/g,±0.5,1C (되돌림)
+3a,12 min,42,cycle,116.7,mAh/g,±0.5,1C (되돌림)
+3a,12 min,43,cycle,116.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,44,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,12 min,45,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,12 min,46,cycle,116.4,mAh/g,±0.5,1C (되돌림)
+3a,12 min,47,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,12 min,48,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,12 min,49,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,12 min,50,cycle,116.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,1,cycle,148.3,mAh/g,±0.5,0.25C
+3a,24 min,2,cycle,146.7,mAh/g,±0.5,0.25C
+3a,24 min,3,cycle,145.7,mAh/g,±0.5,0.25C
+3a,24 min,4,cycle,146.1,mAh/g,±0.5,0.25C
+3a,24 min,5,cycle,133.4,mAh/g,±0.5,0.5C
+3a,24 min,6,cycle,134.1,mAh/g,±0.5,0.5C
+3a,24 min,7,cycle,134.1,mAh/g,±0.5,0.5C
+3a,24 min,8,cycle,133.9,mAh/g,±0.5,0.5C
+3a,24 min,9,cycle,123.3,mAh/g,±0.5,1C
+3a,24 min,10,cycle,124.0,mAh/g,±0.5,1C
+3a,24 min,11,cycle,123.8,mAh/g,±0.5,1C
+3a,24 min,12,cycle,124.0,mAh/g,±0.5,1C
+3a,24 min,13,cycle,112.0,mAh/g,±0.5,2C
+3a,24 min,14,cycle,112.0,mAh/g,±0.5,2C
+3a,24 min,15,cycle,112.0,mAh/g,±0.5,2C
+3a,24 min,16,cycle,112.0,mAh/g,±0.5,2C
+3a,24 min,17,cycle,102.8,mAh/g,±0.5,3C
+3a,24 min,18,cycle,102.5,mAh/g,±0.5,3C
+3a,24 min,19,cycle,102.5,mAh/g,±0.5,3C
+3a,24 min,20,cycle,102.5,mAh/g,±0.5,3C
+3a,24 min,21,cycle,87.4,mAh/g,±0.5,5C
+3a,24 min,22,cycle,88.0,mAh/g,±0.5,5C
+3a,24 min,23,cycle,88.0,mAh/g,±0.5,5C
+3a,24 min,24,cycle,88.0,mAh/g,±0.5,5C
+3a,24 min,25,cycle,123.3,mAh/g,±0.5,1C (되돌림)
+3a,24 min,26,cycle,123.3,mAh/g,±0.5,1C (되돌림)
+3a,24 min,27,cycle,123.0,mAh/g,±0.5,1C (되돌림)
+3a,24 min,28,cycle,123.0,mAh/g,±0.5,1C (되돌림)
+3a,24 min,29,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,30,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,31,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,32,cycle,123.3,mAh/g,±0.5,1C (되돌림)
+3a,24 min,33,cycle,123.0,mAh/g,±0.5,1C (되돌림)
+3a,24 min,34,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,35,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,36,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,37,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,38,cycle,122.4,mAh/g,±0.5,1C (되돌림)
+3a,24 min,39,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,40,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,41,cycle,122.7,mAh/g,±0.5,1C (되돌림)
+3a,24 min,42,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,43,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,44,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,45,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,46,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,47,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,48,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,49,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,24 min,50,cycle,122.1,mAh/g,±0.5,1C (되돌림)
+3a,36 min,1,cycle,200.9,mAh/g,±0.5,0.25C
+3a,36 min,2,cycle,201.6,mAh/g,±0.5,0.25C
+3a,36 min,3,cycle,201.3,mAh/g,±1.5,0.25C · 다른 점에 가려 어림
+3a,36 min,4,cycle,201.7,mAh/g,±1.5,0.25C · 다른 점에 가려 어림
+3a,36 min,5,cycle,189.8,mAh/g,±1.5,0.5C · 다른 점에 가려 어림
+3a,36 min,6,cycle,190.9,mAh/g,±1.5,0.5C · 다른 점에 가려 어림
+3a,36 min,7,cycle,190.9,mAh/g,±0.5,0.5C
+3a,36 min,8,cycle,191.0,mAh/g,±0.5,0.5C
+3a,36 min,9,cycle,174.2,mAh/g,±0.5,1C
+3a,36 min,10,cycle,175.1,mAh/g,±0.5,1C
+3a,36 min,11,cycle,174.8,mAh/g,±0.5,1C
+3a,36 min,12,cycle,175.1,mAh/g,±0.5,1C
+3a,36 min,13,cycle,161.2,mAh/g,±0.5,2C
+3a,36 min,14,cycle,161.5,mAh/g,±0.5,2C
+3a,36 min,15,cycle,161.8,mAh/g,±0.5,2C
+3a,36 min,16,cycle,161.8,mAh/g,±0.5,2C
+3a,36 min,17,cycle,153.6,mAh/g,±0.5,3C
+3a,36 min,18,cycle,153.6,mAh/g,±0.5,3C
+3a,36 min,19,cycle,153.6,mAh/g,±0.5,3C
+3a,36 min,20,cycle,153.6,mAh/g,±0.5,3C
+3a,36 min,21,cycle,140.4,mAh/g,±0.5,5C
+3a,36 min,22,cycle,141.0,mAh/g,±0.5,5C
+3a,36 min,23,cycle,141.0,mAh/g,±0.5,5C
+3a,36 min,24,cycle,141.0,mAh/g,±0.5,5C
+3a,36 min,25,cycle,177.0,mAh/g,±1.5,1C (되돌림) · 다른 점에 가려 어림
+3a,36 min,26,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,27,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,28,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,29,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,30,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,31,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,32,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,33,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,34,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,35,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,36,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,37,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,38,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,39,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,40,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,41,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,42,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,43,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,44,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,45,cycle,175.7,mAh/g,±0.5,1C (되돌림)
+3a,36 min,46,cycle,175.1,mAh/g,±0.5,1C (되돌림)
+3a,36 min,47,cycle,175.1,mAh/g,±0.5,1C (되돌림)
+3a,36 min,48,cycle,175.1,mAh/g,±0.5,1C (되돌림)
+3a,36 min,49,cycle,175.1,mAh/g,±0.5,1C (되돌림)
+3a,36 min,50,cycle,174.4,mAh/g,±0.5,1C (되돌림)
+3a,48 min,1,cycle,212.3,mAh/g,±0.5,0.25C
+3a,48 min,2,cycle,208.2,mAh/g,±0.5,0.25C
+3a,48 min,3,cycle,206.0,mAh/g,±0.5,0.25C
+3a,48 min,4,cycle,206.0,mAh/g,±0.5,0.25C
+3a,48 min,5,cycle,184.5,mAh/g,±0.5,0.5C
+3a,48 min,6,cycle,185.2,mAh/g,±0.5,0.5C
+3a,48 min,7,cycle,185.2,mAh/g,±0.5,0.5C
+3a,48 min,8,cycle,185.2,mAh/g,±0.5,0.5C
+3a,48 min,9,cycle,168.6,mAh/g,±0.5,1C
+3a,48 min,10,cycle,168.8,mAh/g,±0.5,1C
+3a,48 min,11,cycle,168.8,mAh/g,±0.5,1C
+3a,48 min,12,cycle,168.8,mAh/g,±0.5,1C
+3a,48 min,13,cycle,154.9,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,48 min,14,cycle,154.9,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,48 min,15,cycle,154.9,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,48 min,16,cycle,154.9,mAh/g,±1.5,2C · 다른 점에 가려 어림
+3a,48 min,21,cycle,120.8,mAh/g,±0.5,5C
+3a,48 min,22,cycle,122.7,mAh/g,±0.5,5C
+3a,48 min,23,cycle,123.0,mAh/g,±0.5,5C
+3a,48 min,24,cycle,123.0,mAh/g,±0.5,5C
+3a,48 min,25,cycle,171.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,26,cycle,169.7,mAh/g,±0.5,1C (되돌림)
+3a,48 min,27,cycle,169.4,mAh/g,±0.5,1C (되돌림)
+3a,48 min,28,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,29,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,30,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,31,cycle,169.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,32,cycle,169.0,mAh/g,±0.5,1C (되돌림)
+3a,48 min,33,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,34,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,35,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,36,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,37,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,38,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,39,cycle,167.9,mAh/g,±0.5,1C (되돌림)
+3a,48 min,40,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,41,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,42,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,43,cycle,168.8,mAh/g,±0.5,1C (되돌림)
+3a,48 min,44,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,45,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,46,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,47,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,48,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,49,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,48 min,50,cycle,168.1,mAh/g,±0.5,1C (되돌림)
+3a,60 min,1,cycle,182.6,mAh/g,±0.5,0.25C
+3a,60 min,2,cycle,187.5,mAh/g,±0.5,0.25C
+3a,60 min,3,cycle,182.6,mAh/g,±0.5,0.25C
+3a,60 min,4,cycle,182.3,mAh/g,±0.5,0.25C
+3a,60 min,5,cycle,177.0,mAh/g,±0.5,0.5C
+3a,60 min,6,cycle,176.3,mAh/g,±0.5,0.5C
+3a,60 min,7,cycle,176.3,mAh/g,±0.5,0.5C
+3a,60 min,8,cycle,176.3,mAh/g,±0.5,0.5C
+3a,60 min,9,cycle,162.5,mAh/g,±0.5,1C
+3a,60 min,10,cycle,162.5,mAh/g,±0.5,1C
+3a,60 min,11,cycle,162.5,mAh/g,±0.5,1C
+3a,60 min,12,cycle,162.5,mAh/g,±0.5,1C
+3a,60 min,13,cycle,149.8,mAh/g,±0.5,2C
+3a,60 min,14,cycle,149.8,mAh/g,±0.5,2C
+3a,60 min,15,cycle,149.8,mAh/g,±0.5,2C
+3a,60 min,16,cycle,149.8,mAh/g,±0.5,2C
+3a,60 min,17,cycle,142.3,mAh/g,±0.5,3C
+3a,60 min,18,cycle,142.3,mAh/g,±0.5,3C
+3a,60 min,19,cycle,142.3,mAh/g,±0.5,3C
+3a,60 min,20,cycle,142.3,mAh/g,±0.5,3C
+3a,60 min,21,cycle,129.0,mAh/g,±0.5,5C
+3a,60 min,22,cycle,129.7,mAh/g,±0.5,5C
+3a,60 min,23,cycle,129.7,mAh/g,±0.5,5C
+3a,60 min,24,cycle,129.7,mAh/g,±0.5,5C
+3a,60 min,25,cycle,161.2,mAh/g,±0.5,1C (되돌림)
+3a,60 min,26,cycle,160.9,mAh/g,±0.5,1C (되돌림)
+3a,60 min,27,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,28,cycle,157.4,mAh/g,±0.5,1C (되돌림)
+3a,60 min,29,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3a,60 min,30,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3a,60 min,31,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,32,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,33,cycle,159.6,mAh/g,±0.5,1C (되돌림)
+3a,60 min,34,cycle,159.6,mAh/g,±0.5,1C (되돌림)
+3a,60 min,35,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,36,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,37,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,38,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,39,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,40,cycle,159.3,mAh/g,±0.5,1C (되돌림)
+3a,60 min,42,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,43,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,44,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,45,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,46,cycle,158.7,mAh/g,±0.5,1C (되돌림)
+3a,60 min,47,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3a,60 min,48,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3a,60 min,49,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3a,60 min,50,cycle,158.0,mAh/g,±0.5,1C (되돌림)
+3d,pristine,0.25C,rate,138.9,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,0.25C,rate,141.5,mAh/g charge end (4.2 V),±0.7,
+3d,pristine,0.5C,rate,114.7,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,0.5C,rate,115.1,mAh/g charge end (4.2 V),±0.7,
+3d,pristine,1C,rate,84.9,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,1C,rate,85.3,mAh/g charge end (4.2 V),±0.7,
+3d,pristine,2C,rate,52.5,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,2C,rate,53.8,mAh/g charge end (4.2 V),±0.7,
+3d,pristine,3C,rate,36.5,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,3C,rate,37.4,mAh/g charge end (4.2 V),±0.7,
+3d,pristine,5C,rate,20.5,mAh/g discharge end (3.0 V),±0.5,
+3d,pristine,5C,rate,21.0,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,0.25C,rate,140.4,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,0.25C,rate,141.5,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,0.5C,rate,129.0,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,0.5C,rate,129.0,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,1C,rate,118.6,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,1C,rate,118.6,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,2C,rate,109.1,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,2C,rate,109.5,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,3C,rate,102.6,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,3C,rate,102.6,mAh/g charge end (4.2 V),±0.7,
+3e,12 min,5C,rate,91.4,mAh/g discharge end (3.0 V),±0.5,
+3e,12 min,5C,rate,91.8,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,0.25C,rate,146.7,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,0.25C,rate,148.2,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,0.5C,rate,134.1,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,0.5C,rate,134.4,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,1C,rate,123.6,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,1C,rate,123.6,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,2C,rate,111.9,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,2C,rate,112.3,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,3C,rate,102.8,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,3C,rate,103.3,mAh/g charge end (4.2 V),±0.7,
+3f,24 min,5C,rate,87.7,mAh/g discharge end (3.0 V),±0.5,
+3f,24 min,5C,rate,88.1,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,0.25C,rate,202.0,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,0.25C,rate,201.5,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,0.5C,rate,189.9,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,0.5C,rate,190.3,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,1C,rate,174.5,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,1C,rate,174.8,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,2C,rate,161.4,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,2C,rate,161.4,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,3C,rate,153.6,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,3C,rate,153.6,mAh/g charge end (4.2 V),±0.7,
+3g,36 min,5C,rate,141.1,mAh/g discharge end (3.0 V),±0.5,
+3g,36 min,5C,rate,141.1,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,0.25C,rate,208.1,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,0.25C,rate,210.3,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,0.5C,rate,184.8,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,0.5C,rate,186.1,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,1C,rate,167.9,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,1C,rate,168.8,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,2C,rate,153.7,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,2C,rate,153.7,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,3C,rate,142.7,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,3C,rate,142.4,mAh/g charge end (4.2 V),±0.7,
+3h,48 min,5C,rate,122.6,mAh/g discharge end (3.0 V),±0.5,
+3h,48 min,5C,rate,122.6,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,0.25C,rate,187.3,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,0.25C,rate,216.7,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,0.5C,rate,176.7,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,0.5C,rate,183.6,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,1C,rate,162.4,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,1C,rate,165.0,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,2C,rate,149.9,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,2C,rate,151.6,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,3C,rate,142.4,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,3C,rate,143.4,mAh/g charge end (4.2 V),±0.7,
+3i,60 min,5C,rate,129.6,mAh/g discharge end (3.0 V),±0.5,
+3i,60 min,5C,rate,130.5,mAh/g charge end (4.2 V),±0.7,
+3b,12 min charge,3.55,V,0.29,mAh/V,±0.03,
+3b,12 min charge,3.6,V,0.95,mAh/V,±0.03,
+3b,12 min charge,3.65,V,1.03,mAh/V,±0.03,
+3b,12 min charge,3.73,V,0.67,mAh/V,±0.03,
+3b,12 min charge,3.76,V,0.67,mAh/V,±0.03,
+3b,12 min charge,3.8,V,0.61,mAh/V,±0.03,
+3b,12 min charge,3.85,V,0.44,mAh/V,±0.03,
+3b,12 min charge,3.89,V,0.39,mAh/V,±0.03,
+3b,12 min charge,3.95,V,0.43,mAh/V,±0.03,
+3b,12 min charge,4.01,V,0.56,mAh/V,±0.03,
+3b,12 min charge,4.05,V,0.47,mAh/V,±0.03,
+3b,12 min charge,4.09,V,0.33,mAh/V,±0.03,
+3b,12 min charge,4.12,V,0.35,mAh/V,±0.03,
+3b,12 min discharge,3.55,V,-0.23,mAh/V,±0.03,
+3b,12 min discharge,3.6,V,-0.29,mAh/V,±0.03,
+3b,12 min discharge,3.65,V,-0.64,mAh/V,±0.03,
+3b,12 min discharge,3.7,V,-0.64,mAh/V,±0.03,
+3b,12 min discharge,3.73,V,-0.62,mAh/V,±0.03,
+3b,12 min discharge,3.76,V,-0.61,mAh/V,±0.03,
+3b,12 min discharge,3.95,V,-0.44,mAh/V,±0.03,
+3b,24 min charge,3.55,V,0.39,mAh/V,±0.03,
+3b,24 min charge,3.6,V,1.03,mAh/V,±0.03,
+3b,24 min charge,3.65,V,0.99,mAh/V,±0.03,
+3b,24 min charge,3.7,V,0.75,mAh/V,±0.03,
+3b,24 min charge,3.73,V,0.71,mAh/V,±0.03,
+3b,24 min charge,3.76,V,0.7,mAh/V,±0.03,
+3b,24 min charge,3.8,V,0.65,mAh/V,±0.03,
+3b,24 min charge,3.85,V,0.48,mAh/V,±0.03,
+3b,24 min charge,3.89,V,0.42,mAh/V,±0.03,
+3b,24 min charge,3.95,V,0.47,mAh/V,±0.03,
+3b,24 min charge,4.05,V,0.51,mAh/V,±0.03,
+3b,24 min charge,4.09,V,0.37,mAh/V,±0.03,
+3b,24 min charge,4.12,V,0.4,mAh/V,±0.03,
+3b,24 min discharge,3.55,V,-0.31,mAh/V,±0.03,
+3b,24 min discharge,3.6,V,-0.36,mAh/V,±0.03,
+3b,24 min discharge,3.65,V,-0.69,mAh/V,±0.03,
+3b,24 min discharge,3.7,V,-0.67,mAh/V,±0.03,
+3b,24 min discharge,3.73,V,-0.64,mAh/V,±0.03,
+3b,24 min discharge,3.76,V,-0.64,mAh/V,±0.03,
+3b,24 min discharge,3.8,V,-0.56,mAh/V,±0.03,
+3b,24 min discharge,3.85,V,-0.41,mAh/V,±0.03,
+3b,24 min discharge,3.89,V,-0.39,mAh/V,±0.03,
+3b,24 min discharge,3.95,V,-0.47,mAh/V,±0.03,
+3b,24 min discharge,4.05,V,-0.41,mAh/V,±0.03,
+3b,24 min discharge,4.09,V,-0.31,mAh/V,±0.03,
+3b,24 min discharge,4.12,V,-0.34,mAh/V,±0.03,
+3b,36 min charge,3.55,V,0.61,mAh/V,±0.03,
+3b,36 min charge,3.6,V,1.37,mAh/V,±0.03,
+3b,36 min charge,3.65,V,1.13,mAh/V,±0.03,
+3b,36 min charge,3.7,V,0.95,mAh/V,±0.03,
+3b,36 min charge,3.73,V,0.92,mAh/V,±0.03,
+3b,36 min charge,3.76,V,0.93,mAh/V,±0.03,
+3b,36 min charge,3.8,V,0.83,mAh/V,±0.03,
+3b,36 min charge,3.85,V,0.6,mAh/V,±0.03,
+3b,36 min discharge,3.55,V,-0.46,mAh/V,±0.03,
+3b,36 min discharge,3.6,V,-0.48,mAh/V,±0.03,
+3b,36 min discharge,3.65,V,-0.96,mAh/V,±0.03,
+3b,36 min discharge,3.7,V,-0.89,mAh/V,±0.03,
+3b,36 min discharge,3.73,V,-0.86,mAh/V,±0.03,
+3b,36 min discharge,3.76,V,-0.85,mAh/V,±0.03,
+3b,36 min discharge,3.8,V,-0.71,mAh/V,±0.03,
+3b,36 min discharge,3.85,V,-0.54,mAh/V,±0.03,
+3b,36 min discharge,3.89,V,-0.52,mAh/V,±0.03,
+3b,36 min discharge,4.05,V,-0.5,mAh/V,±0.03,
+3b,48 min charge,3.55,V,0.72,mAh/V,±0.03,
+3b,48 min charge,3.6,V,1.45,mAh/V,±0.03,
+3b,48 min charge,3.7,V,1.0,mAh/V,±0.03,
+3b,48 min charge,3.73,V,0.96,mAh/V,±0.03,
+3b,48 min charge,3.76,V,0.96,mAh/V,±0.03,
+3b,48 min charge,3.8,V,0.88,mAh/V,±0.03,
+3b,48 min charge,3.85,V,0.64,mAh/V,±0.03,
+3b,48 min charge,3.89,V,0.57,mAh/V,±0.03,
+3b,48 min charge,3.95,V,0.64,mAh/V,±0.03,
+3b,48 min charge,4.01,V,0.82,mAh/V,±0.03,
+3b,48 min charge,4.05,V,0.68,mAh/V,±0.03,
+3b,48 min charge,4.09,V,0.46,mAh/V,±0.03,
+3b,48 min charge,4.12,V,0.53,mAh/V,±0.03,
+3b,48 min discharge,3.55,V,-0.5,mAh/V,±0.03,
+3b,48 min discharge,3.6,V,-0.54,mAh/V,±0.03,
+3b,48 min discharge,3.65,V,-1.01,mAh/V,±0.03,
+3b,48 min discharge,3.7,V,-0.92,mAh/V,±0.03,
+3b,48 min discharge,3.73,V,-0.9,mAh/V,±0.03,
+3b,48 min discharge,3.76,V,-0.89,mAh/V,±0.03,
+3b,48 min discharge,3.8,V,-0.76,mAh/V,±0.03,
+3b,48 min discharge,3.85,V,-0.57,mAh/V,±0.03,
+3b,48 min discharge,3.89,V,-0.55,mAh/V,±0.03,
+3b,48 min discharge,3.95,V,-0.67,mAh/V,±0.03,
+3b,48 min discharge,4.01,V,-0.79,mAh/V,±0.03,
+3b,48 min discharge,4.05,V,-0.53,mAh/V,±0.03,
+3b,48 min discharge,4.09,V,-0.4,mAh/V,±0.03,
+3b,48 min discharge,4.12,V,-0.49,mAh/V,±0.03,
+3b,60 min charge,3.55,V,0.82,mAh/V,±0.03,
+3b,60 min charge,3.6,V,1.42,mAh/V,±0.03,
+3b,60 min charge,3.65,V,1.18,mAh/V,±0.03,
+3b,60 min charge,3.7,V,1.13,mAh/V,±0.03,
+3b,60 min charge,3.73,V,1.17,mAh/V,±0.03,
+3b,60 min charge,3.76,V,1.32,mAh/V,±0.03,
+3b,60 min charge,3.8,V,1.12,mAh/V,±0.03,
+3b,60 min charge,3.85,V,0.82,mAh/V,±0.03,
+3b,60 min charge,3.89,V,0.75,mAh/V,±0.03,
+3b,60 min charge,3.95,V,0.82,mAh/V,±0.03,
+3b,60 min charge,4.01,V,0.99,mAh/V,±0.03,
+3b,60 min charge,4.05,V,0.75,mAh/V,±0.03,
+3b,60 min charge,4.09,V,0.55,mAh/V,±0.03,
+3b,60 min charge,4.12,V,0.69,mAh/V,±0.03,
+3b,60 min discharge,3.55,V,-0.42,mAh/V,±0.03,
+3b,60 min discharge,3.6,V,-0.43,mAh/V,±0.03,
+3b,60 min discharge,3.65,V,-0.9,mAh/V,±0.03,
+3b,60 min discharge,3.7,V,-0.81,mAh/V,±0.03,
+3b,60 min discharge,3.73,V,-0.78,mAh/V,±0.03,
+3b,60 min discharge,3.76,V,-0.77,mAh/V,±0.03,
+3b,60 min discharge,3.8,V,-0.66,mAh/V,±0.03,
+3b,60 min discharge,3.85,V,-0.48,mAh/V,±0.03,
+3b,60 min discharge,3.89,V,-0.46,mAh/V,±0.03,
+3b,60 min discharge,3.95,V,-0.57,mAh/V,±0.03,
+3b,60 min discharge,4.01,V,-0.68,mAh/V,±0.03,
+3b,60 min discharge,4.05,V,-0.44,mAh/V,±0.03,
+3b,60 min discharge,4.09,V,-0.34,mAh/V,±0.03,
+3b,60 min discharge,4.12,V,-0.41,mAh/V,±0.03,
+4a,36 min,50,cycle,174.7,mAh/g,±0.7,위 가장자리에서
+4a,36 min,100,cycle,174.1,mAh/g,±0.7,위 가장자리에서
+4a,36 min,150,cycle,171.1,mAh/g,±0.7,위 가장자리에서
+4a,36 min,200,cycle,169.6,mAh/g,±0.7,위 가장자리에서
+4a,36 min,250,cycle,168.5,mAh/g,±0.7,위 가장자리에서
+4a,36 min,300,cycle,168.5,mAh/g,±0.7,위 가장자리에서
+4a,48 min,50,cycle,168.5,mAh/g,±0.7,위 가장자리에서
+4a,48 min,100,cycle,165.5,mAh/g,±0.7,위 가장자리에서
+4a,48 min,150,cycle,162.9,mAh/g,±0.7,위 가장자리에서
+4a,48 min,200,cycle,161.4,mAh/g,±0.7,위 가장자리에서
+4a,48 min,250,cycle,159.9,mAh/g,±0.7,위 가장자리에서
+4a,48 min,300,cycle,158.4,mAh/g,±0.7,위 가장자리에서
+4a,60 min,50,cycle,158.4,mAh/g,±0.7,위 가장자리에서
+4a,60 min,100,cycle,151.2,mAh/g,±0.7,위 가장자리에서
+4a,60 min,150,cycle,146.1,mAh/g,±0.7,위 가장자리에서
+4a,60 min,200,cycle,141.6,mAh/g,±0.7,위 가장자리에서
+4a,60 min,250,cycle,138.0,mAh/g,±0.7,위 가장자리에서
+4a,60 min,300,cycle,132.4,mAh/g,±0.7,위 가장자리에서
+4a,24 min,50,cycle,122.7,mAh/g,±0.7,위 가장자리에서
+4a,24 min,100,cycle,120.2,mAh/g,±0.7,위 가장자리에서
+4a,24 min,150,cycle,119.2,mAh/g,±0.7,위 가장자리에서
+4a,24 min,200,cycle,117.1,mAh/g,±0.7,위 가장자리에서
+4a,24 min,250,cycle,116.1,mAh/g,±0.7,위 가장자리에서
+4a,24 min,300,cycle,115.1,mAh/g,±0.7,위 가장자리에서
+4a,12 min,50,cycle,116.6,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,12 min,100,cycle,115.6,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,12 min,150,cycle,113.5,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,12 min,200,cycle,112.5,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,12 min,250,cycle,110.5,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,12 min,300,cycle,110.5,mAh/g,±0.7,아래 가장자리에서 (24 min 에 반쯤 가림)
+4a,pristine,50,cycle,79.9,mAh/g,±0.7,위 가장자리에서
+4a,pristine,100,cycle,76.4,mAh/g,±0.7,위 가장자리에서
+4a,pristine,150,cycle,73.8,mAh/g,±0.7,위 가장자리에서
+4a,pristine,200,cycle,71.8,mAh/g,±0.7,위 가장자리에서
+4a,pristine,250,cycle,69.8,mAh/g,±0.7,위 가장자리에서
+4a,pristine,300,cycle,67.7,mAh/g,±0.7,위 가장자리에서
+5a,36 min 0.5C,10,cycle,173.8,mAh/g,±1.5,
+5a,36 min 0.5C,20,cycle,173.8,mAh/g,±1.5,
+5a,36 min 0.5C,40,cycle,177.4,mAh/g,±1.5,
+5a,36 min 0.5C,60,cycle,177.4,mAh/g,±1.5,
+5a,36 min 0.5C,100,cycle,173.8,mAh/g,±1.5,
+5a,36 min 0.5C,200,cycle,168.8,mAh/g,±1.5,
+5a,36 min 0.5C,300,cycle,163.0,mAh/g,±1.5,
+5a,36 min 0.5C,400,cycle,158.0,mAh/g,±1.5,
+5a,36 min 0.5C,500,cycle,153.6,mAh/g,±1.5,
+5a,36 min 0.5C,598,cycle,147.9,mAh/g,±1.5,
+5b,36 min 3C,100,cycle,154.5,mAh/g,±1.5,
+5b,36 min 3C,500,cycle,152.3,mAh/g,±1.5,
+5b,36 min 3C,1000,cycle,148.0,mAh/g,±1.5,
+5b,36 min 3C,2000,cycle,141.5,mAh/g,±1.5,
+5b,36 min 3C,3000,cycle,133.5,mAh/g,±1.5,
+5b,36 min 3C,3990,cycle,126.3,mAh/g,±1.5,
+5c,36 min 5C,200,cycle,135.5,mAh/g,±1.5,
+5c,36 min 5C,500,cycle,134.1,mAh/g,±1.5,
+5c,36 min 5C,1000,cycle,130.4,mAh/g,±1.5,
+5c,36 min 5C,2000,cycle,121.7,mAh/g,±1.5,
+5c,36 min 5C,3000,cycle,115.9,mAh/g,±1.5,
+5c,36 min 5C,3900,cycle,110.9,mAh/g,±1.5,
+5c,36 min 5C,3960,cycle,110.1,mAh/g,±1.5,
+5c,36 min 5C,3990,cycle,107.2,mAh/g,±1.5,
+5c,36 min 5C,4050,cycle,107.2,mAh/g,±1.5,
+5c,36 min 5C,4500,cycle,106.5,mAh/g,±1.5,
+5c,36 min 5C,4960,cycle,103.6,mAh/g,±1.5,
+S7,30.6 mg/cm2,1,cycle,146.7,mAh/g,±1,
+S7,30.6 mg/cm2,2,cycle,154.9,mAh/g,±1,
+S7,30.6 mg/cm2,3,cycle,162.8,mAh/g,±1,
+S7,30.6 mg/cm2,4,cycle,164.5,mAh/g,±1,
+S7,30.6 mg/cm2,5,cycle,165.3,mAh/g,±1,
+S7,30.6 mg/cm2,6,cycle,167.2,mAh/g,±1,
+S7,30.6 mg/cm2,7,cycle,166.7,mAh/g,±1,
+S7,30.6 mg/cm2,8,cycle,166.4,mAh/g,±1,
+S7,30.6 mg/cm2,9,cycle,165.6,mAh/g,±1,
+S7,30.6 mg/cm2,10,cycle,165.8,mAh/g,±1,
+S7,30.6 mg/cm2,20,cycle,161.7,mAh/g,±1,
+S7,30.6 mg/cm2,50,cycle,159.0,mAh/g,±1,
+S7,30.6 mg/cm2,100,cycle,153.6,mAh/g,±1,
+S7,30.6 mg/cm2,110,cycle,158.5,mAh/g,±1,
+S7,30.6 mg/cm2,150,cycle,144.3,mAh/g,±1,
+S7,30.6 mg/cm2,199,cycle,135.2,mAh/g,±1,
+S7,30.6 mg/cm2,200,cycle,134.4,mAh/g,±1,
+S7,20.4 mg/cm2,2,cycle,169.9,mAh/g,±1,
+S7,20.4 mg/cm2,3,cycle,163.7,mAh/g,±1,
+S7,20.4 mg/cm2,4,cycle,157.9,mAh/g,±1,
+S7,20.4 mg/cm2,5,cycle,166.9,mAh/g,±1,
+S7,20.4 mg/cm2,6,cycle,175.4,mAh/g,±1,
+S7,20.4 mg/cm2,7,cycle,178.1,mAh/g,±1,
+S7,20.4 mg/cm2,8,cycle,180.9,mAh/g,±1,
+S7,20.4 mg/cm2,9,cycle,179.8,mAh/g,±1,
+S7,20.4 mg/cm2,10,cycle,177.9,mAh/g,±1,
+S7,20.4 mg/cm2,20,cycle,175.1,mAh/g,±1,
+S7,20.4 mg/cm2,50,cycle,171.9,mAh/g,±1,
+S7,20.4 mg/cm2,90,cycle,171.9,mAh/g,±1,
+S7,20.4 mg/cm2,98,cycle,170.2,mAh/g,±1,
+S7,20.4 mg/cm2,99,cycle,168.9,mAh/g,±1,
+S7,20.4 mg/cm2,100,cycle,167.5,mAh/g,±1,
+1b,pristine,0,-Zim (ohm),16.9,Zre intercept (ohm),±0.4,
+1b,12 min,0,-Zim (ohm),24.4,Zre intercept (ohm),±0.4,
+1b,24 min,0,-Zim (ohm),29.3,Zre intercept (ohm),±0.4,
+1b,36 min,0,-Zim (ohm),29.1,Zre intercept (ohm),±0.4,
+1b,48 min,0,-Zim (ohm),29.6,Zre intercept (ohm),±0.4,
+1b,60 min,0,-Zim (ohm),33.3,Zre intercept (ohm),±0.4,
+S1,pristine,25.45,2theta (deg),0.22,FWHM (deg),±0.05,점선이 꼭대기를 가림
+S1,pristine,29.96,2theta (deg),0.21,FWHM (deg),±0.05,
+S1,pristine,31.34,2theta (deg),0.23,FWHM (deg),±0.05,
+S1,12 min,25.45,2theta (deg),0.24,FWHM (deg),±0.05,세기가 약해 어림
+S1,12 min,29.96,2theta (deg),0.37,FWHM (deg),±0.05,세기가 약해 어림
+S1,12 min,31.34,2theta (deg),0.28,FWHM (deg),±0.05,세기가 약해 어림
+S1,24 min,25.45,2theta (deg),0.24,FWHM (deg),±0.05,점선이 꼭대기를 가림
+S1,24 min,29.96,2theta (deg),0.22,FWHM (deg),±0.05,
+S1,24 min,31.34,2theta (deg),0.21,FWHM (deg),±0.05,
+S1,36 min,25.45,2theta (deg),0.25,FWHM (deg),±0.05,점선이 꼭대기를 가림
+S1,36 min,29.96,2theta (deg),0.28,FWHM (deg),±0.05,
+S1,36 min,31.34,2theta (deg),0.26,FWHM (deg),±0.05,
+S1,48 min,25.45,2theta (deg),0.24,FWHM (deg),±0.05,점선이 꼭대기를 가림
+S1,48 min,29.96,2theta (deg),0.25,FWHM (deg),±0.05,
+S1,48 min,31.34,2theta (deg),0.25,FWHM (deg),±0.05,
+S1,60 min,25.45,2theta (deg),0.35,FWHM (deg),±0.05,기준선과 왼쪽 어깨에 따라 0.25-0.35 (점선이 꼭대기를 가림)
+S1,60 min,29.96,2theta (deg),0.29,FWHM (deg),±0.05,
+S1,60 min,31.34,2theta (deg),0.29,FWHM (deg),±0.05,
+4d,24 min charge peak,3.69,V (printed),0.8,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4d,24 min charge peak,3.78,V (printed),0.62,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4d,24 min charge peak,4.03,V (printed),0.56,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4e,36 min charge peak,3.68,V (printed),1.19,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4e,36 min charge peak,3.78,V (printed),0.9,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4e,36 min charge peak,4.01,V (printed),0.83,mAh/V,±0.03,50-300회 곡선의 봉우리 높이
+4g,60 min charge onset shift,0.2-0.6,mAh/V,0.02,V,±0.01,50 -> 300회에 오른쪽으로 밀린 폭 (선 굵기를 뺌)
+4e,36 min charge onset shift,0.2-0.6,mAh/V,0.01,V,±0.01,50 -> 300회에 오른쪽으로 밀린 폭 (선 굵기를 뺌)
+S6,10.2 mg/cm2 capacity,200,cycle,100,mAh/g,±2,마지막 점
+S6,10.2 mg/cm2 CE,200,cycle,64,%,±2,마지막 점
+6a,pristine cathode thickness (lower bound),0,-,52,um,±5 %,위가 잘림 · 기울임 보정 모름
+6,"largest SE domain, pristine, long",0,-,29,um,±5 %,
+6,"largest SE domain, pristine, short",0,-,19,um,±5 %,

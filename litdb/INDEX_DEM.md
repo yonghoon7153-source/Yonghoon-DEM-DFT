@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 532편 · 생성 2026-12-30
+> digest 533편 · 생성 2026-12-30
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -472,7 +472,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (106편)
+## 기타 (107편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -581,6 +581,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration` | 큰 입자 50 µm (AM) + 작은 입자 12.5 µm (SE) 층을 눌러 가며 옆으로 끈 DEM — 옆 속도를 누름 속도의 5 배로 올려도 고르게 섞인 층의 밀도는 1–10 MPa 에서 ≈0.02 g/cm³ (상대밀도 ≈0.7 %p) 만 오르고 20 MPa 위에서는 차가 없으며 [판독], 층으로 나눠 넣은 AM 과 S | DEM (EDEM 2021.1 · Hertz–Mindlin + JKR 탄성 접촉 · 큰 입자 50 µm +  | 2026-12-30 | 🖼 49 |
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | 후막(80 µm · 6 mAh/cm²) NMC811 양극을 PFIB-SEM 으로 전(全)두께 3D 실측 → 그 복셀을 그대로 4D(공간+시간) Newman 모델에 넣어 열화 기전 규명 — Zhang & Chouchane / Meng (UCSD) + Franco (LRCS) (Joule 2023) | exp (PFIB-SEM 3D 대용적 + cryo-(S)TEM/EDX + 코인셀) + 3D-resolved  | 2026-08-19 | 🖼 19 |
 | `zhang2026_polymer_electrolyte_modeling_perspective` | 고분자계 전해질 (SPE · 겔 · 이온겔 · 복합) 모델링을 고르는 틀 — 목적 (기전 · 예측 · 선별/최적화 · 신호 분류) × 근거 (물리 · 데이터 · 혼성) × 결합도 (비결합 · 뭉뚱그림 · 약결합 · 완전결합) × 축척 (분자 · 메조 · 연속체/소자 · 신호/데이터) · 이온겔 모델 연구 24 편 지도 = | perspective (모델링 방법론 틀 · 고분자계 전해질 · 이온겔 문헌 지도 · 복합전극 microst | 2026-10-13 | 🖼 7 |
+| `zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb` | 자일렌 모래 분쇄로 만든 Li₆PS₅Cl 여섯 등급을 단결정 고니켈 양극에 넣은 Li 금속 셀 — 가장 작은 등급이 가장 좋은 것은 아니다: D50 이 5.95 → 0.63 µm 로 줄 때 0.25C 용량은 139 → 147 mAh/g 로 거의 그대로이고, 36 분 (D50 0.43 · D90 2.78 µm) 에서 202 | experiment (sulfide SE powder 입도 여섯 등급 · xylene sand mill 분쇄 | 2026-12-30 | 🖼 37 |
 | `ziegel2010_surface_area_measure_digitizations` | Estimation of surface area and surface area measure of three-dimensional sets from digitizations — Ziegel & Kiderlen (Image and Vision Computing 2010) · 2×2×2 배치 수의 점근 이론 (h-함수) 으로 | method/theory (stochastic & integral geometry — asymptotic s | 2026-11-03 | 🖼 13 |
 
 ## 🎤 발표 덱 (1편) — ⚠ 인용 등급이 papers/ 보다 한 단계 낮다
