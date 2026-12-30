@@ -1,0 +1,91 @@
+========================================================================================
+Q5-1. COAT.PY SHELL GEOMETRY, DENSITY, MASS CONSERVATION, AND PARTICLE BUDGET
+========================================================================================
+Baseline 1 um plan: n_P=143 n_S=699 n_SE=99158 R_drum=12.5832mm L=5.0333mm dt=2.3729e-07 (SE)
+Baseline 2 um plan: n_P=143 n_S=699 n_SE=12395 R_drum=12.5832mm L=5.0333mm dt=4.7458e-07 (SE)
+Composition check: make_mixer_deck wt = {'AM_P': 57.1429, 'AM_S': 24.4898, 'SE': 18.3673}, phi = {'AM_P': 0.42032, 'AM_S': 0.18014, 'SE': 0.39954}
+
+--- Actual .npz particle inventory & SE conservation (from pack frames/) ---
+  M83_U  : nP=143 nS=699 nSE=12395 | R_real=(4.5000, 2.0000, 1.0000) um | V_SE=51920.1 um3 (shell= 0.00%, of which AM_P= 0.0% AM_S= 0.0%) | phi_SE=0.39961 wt_SE=18.371% AM_P/(AM)=69.97% | V_tot=129927.4
+  M83_C  : nP=143 nS=699 nSE=12395 | R_real=(4.5000, 2.0000, 1.0000) um | V_SE=51920.1 um3 (shell= 0.00%, of which AM_P= 0.0% AM_S= 0.0%) | phi_SE=0.39961 wt_SE=18.371% AM_P/(AM)=69.97% | V_tot=129927.4
+  X25_C  : nP=143 nS=699 nSE=9296 | R_real=(4.6711, 2.1711, 1.0000) um | V_SE=51943.1 um3 (shell=25.04%, of which AM_P=49.7% AM_S=50.3%) | phi_SE=0.39971 wt_SE=18.378% AM_P/(AM)=69.97% | V_tot=129950.5
+  X50_C  : nP=143 nS=699 nSE=6198 | R_real=(4.8236, 2.3236, 1.0000) um | V_SE=51917.5 um3 (shell=49.99%, of which AM_P=48.7% AM_S=51.3%) | phi_SE=0.39960 wt_SE=18.371% AM_P/(AM)=69.97% | V_tot=129924.9
+  SE2_N0 : nP=143 nS=699 nSE=12395 | R_real=(4.5000, 2.0000, 1.0000) um | V_SE=51920.1 um3 (shell= 0.00%, of which AM_P= 0.0% AM_S= 0.0%) | phi_SE=0.39961 wt_SE=18.371% AM_P/(AM)=69.97% | V_tot=129927.4
+  Delta X25_C vs M83_C: dnP=+0, dnS=+0, dV_SE=+0.044%, dV_solid=+0.018%, dphi_SE=+0.00011
+  Delta X50_C vs M83_C: dnP=+0, dnS=+0, dV_SE=-0.005%, dV_solid=-0.002%, dphi_SE=-0.00001
+
+========================================================================================
+Q5-2. COAT.PY SHELL MASS/DENSITY/TIMESTEP/FILL-RATIO & PAIRWISE COHESION AUDIT
+========================================================================================
+
+[M83_U (2um small, rho=0.1)] d_real={'AM_P': 9.0, 'AM_S': 4.0, 'SE': 2.0} | rho={'AM_P': 4.85, 'AM_S': 4.85, 'SE': 1.64}
+  Rayleigh dt (deck=4.7460e-07): AM_P=1.5956e-06, AM_S=7.0915e-07, SE=4.7458e-07 -> safe=True
+  Pair              CED   R*(mm)      F0(N)  F0/Fss   Bo_act   d0/r%   U_sep(J)
+  AM_P-AM_P   3.483e+05   0.3407 2.2358e-06  0.4500    0.035  0.0004  6.706e-16
+  AM_P-AM_S   4.094e+05   0.2096 1.3759e-06  0.2769    0.249  0.0008  3.510e-16
+  AM_P-SE      3.43e+05   0.1239 2.5710e-06  0.5175   10.993  0.0064  2.476e-15
+  AM_P-WALL   1.685e+05   0.6813 7.1545e-07  0.1440    0.011  0.0001  7.094e-17
+  AM_S-AM_S   4.563e+05   0.1514 9.9368e-07  0.2000    0.180  0.0008  2.275e-16
+  AM_S-SE     3.673e+05   0.1009 2.0949e-06  0.4216    8.957  0.0059  1.884e-15
+  AM_S-WALL   2.209e+05   0.3028 3.1798e-07  0.0640    0.057  0.0002  2.406e-17
+  SE-SE       4.218e+05   0.0757 4.9684e-06  1.0000   21.244  0.0164  1.230e-14
+  SE-WALL     1.806e+05   0.1514 5.0277e-07  0.1012    2.150  0.0019  1.471e-16
+
+[M83_C (2um small, surface=SE)] d_real={'AM_P': 9.0, 'AM_S': 4.0, 'SE': 2.0} | rho={'AM_P': 4.85, 'AM_S': 4.85, 'SE': 1.64}
+  Rayleigh dt (deck=4.7460e-07): AM_P=1.5956e-06, AM_S=7.0915e-07, SE=4.7458e-07 -> safe=True
+  Pair              CED   R*(mm)      F0(N)  F0/Fss   Bo_act   d0/r%   U_sep(J)
+  AM_P-AM_P   7.503e+05   0.3407 2.2358e-05  4.5000    0.355  0.0020  3.113e-14
+  AM_P-AM_S   8.821e+05   0.2096 1.3759e-05  2.7692    2.487  0.0039  1.629e-14
+  AM_P-SE     5.035e+05   0.1239 8.1301e-06  1.6364   34.763  0.0137  1.687e-14
+  AM_P-WALL   2.474e+05   0.6813 2.2624e-06  0.4554    0.036  0.0003  4.833e-16
+  AM_S-AM_S   9.832e+05   0.1514 9.9368e-06  2.0000    1.796  0.0035  1.056e-14
+  AM_S-SE     5.391e+05   0.1009 6.6245e-06  1.3333   28.325  0.0128  1.284e-14
+  AM_S-WALL   3.242e+05   0.3028 1.0055e-06  0.2024    0.182  0.0005  1.639e-16
+  SE-SE       4.218e+05   0.0757 4.9684e-06  1.0000   21.244  0.0164  1.230e-14
+  SE-WALL     1.806e+05   0.1514 5.0277e-07  0.1012    2.150  0.0019  1.471e-16
+
+  [coat.py x=0.25] d=0.1708 um | fP=1.1182 (+11.8% vol) fS=1.2786 (+27.9% vol) | dP=4.5106 dS=4.1505 g/cm3 | w1(coat.py)=0.688933 vs w1(exact)=0.689215
+    shell SE per particle: AM_P=10.77 SE-2um-equiv, AM_S=2.23 SE-2um-equiv | shell mass ratio AM_S/AM_P = 2.357x per unit core mass!
+
+[X25_C (coat.py)] d_real={'AM_P': 9.341538304178938, 'AM_S': 4.341538304178939, 'SE': 2.0} | rho={'AM_P': 4.510630956641276, 'AM_S': 4.1504645624716145, 'SE': 1.64}
+  Rayleigh dt (deck=4.7460e-07): AM_P=1.5972e-06, AM_S=7.1204e-07, SE=4.7458e-07 -> safe=True
+  Pair              CED   R*(mm)      F0(N)  F0/Fss   Bo_act   d0/r%   U_sep(J)
+  AM_P-AM_P    7.41e+05   0.3536 2.3206e-05  4.6708    0.354  0.0020  3.271e-14
+  AM_P-AM_S   8.623e+05   0.2244 1.4726e-05  2.9640    2.432  0.0037  1.784e-14
+  AM_P-SE     5.024e+05   0.1247 8.1845e-06  1.6473   34.996  0.0137  1.702e-14
+  AM_P-WALL   2.443e+05   0.7072 2.3483e-06  0.4726    0.036  0.0003  5.079e-16
+  AM_S-AM_S   9.567e+05   0.1643 1.0785e-05  2.1708    1.781  0.0033  1.178e-14
+  AM_S-SE     5.343e+05   0.1037 6.8029e-06  1.3692   29.088  0.0129  1.330e-14
+  AM_S-WALL   3.154e+05   0.3287 1.0914e-06  0.2197    0.180  0.0005  1.829e-16
+  SE-SE       4.218e+05   0.0757 4.9684e-06  1.0000   21.244  0.0164  1.230e-14
+  SE-WALL     1.806e+05   0.1514 5.0277e-07  0.1012    2.150  0.0019  1.471e-16
+    Stiffness artifact (keeping hard E_AM=1.037e9 on LPSCl shell vs E_SE=2e8 at fixed F0):
+      AM_P-SE E*: 1.833e+08 vs 1.083e+08 -> U_sep_soft/U_sep_hard = 1.421x
+      AM_P-AM_P E*: 5.531e+08 vs 1.067e+08 -> U_sep_soft/U_sep_hard = 2.996x
+
+  [coat.py x=0.50] d=0.3237 um | fP=1.2317 (+23.2% vol) fS=1.5684 (+56.8% vol) | dP=4.2462 dS=3.6867 g/cm3 | w1(coat.py)=0.678223 vs w1(exact)=0.678510
+    shell SE per particle: AM_P=21.11 SE-2um-equiv, AM_S=4.55 SE-2um-equiv | shell mass ratio AM_S/AM_P = 2.453x per unit core mass!
+
+[X50_C (coat.py)] d_real={'AM_P': 9.647397506097285, 'AM_S': 4.647397506097286, 'SE': 2.0} | rho={'AM_P': 4.246165796321825, 'AM_S': 3.6867063858291313, 'SE': 1.64}
+  Rayleigh dt (deck=4.7460e-07): AM_P=1.6004e-06, AM_S=7.1835e-07, SE=4.7458e-07 -> safe=True
+  Pair              CED   R*(mm)      F0(N)  F0/Fss   Bo_act   d0/r%   U_sep(J)
+  AM_P-AM_P   7.331e+05   0.3652 2.3966e-05  4.8237    0.353  0.0020  3.415e-14
+  AM_P-AM_S   8.462e+05   0.2374 1.5583e-05  3.1365    2.362  0.0035  1.924e-14
+  AM_P-SE     5.015e+05   0.1254 8.2305e-06  1.6566   35.192  0.0138  1.714e-14
+  AM_P-WALL   2.417e+05   0.7303 2.4252e-06  0.4881    0.036  0.0003  5.302e-16
+  AM_S-AM_S   9.352e+05   0.1759 1.1545e-05  2.3237    1.750  0.0032  1.290e-14
+  AM_S-SE     5.306e+05   0.1058 6.9471e-06  1.3983   29.705  0.0130  1.368e-14
+  AM_S-WALL   3.084e+05   0.3518 1.1683e-06  0.2351    0.177  0.0005  2.002e-16
+  SE-SE       4.218e+05   0.0757 4.9684e-06  1.0000   21.244  0.0164  1.230e-14
+  SE-WALL     1.806e+05   0.1514 5.0277e-07  0.1012    2.150  0.0019  1.471e-16
+    Stiffness artifact (keeping hard E_AM=1.037e9 on LPSCl shell vs E_SE=2e8 at fixed F0):
+      AM_P-SE E*: 1.833e+08 vs 1.083e+08 -> U_sep_soft/U_sep_hard = 1.421x
+      AM_P-AM_P E*: 5.531e+08 vs 1.067e+08 -> U_sep_soft/U_sep_hard = 2.996x
+
+========================================================================================
+Q5-3. 2 um SMALL-MODEL (Bo=21.244) vs 1 um REFERENCE SCALING AUDIT
+========================================================================================
+  d_SE=1um: n_SE=99158 | beta_P=0.111 beta_S=0.250 | F_AP-SE/F_SS(U/C)=0.569/1.800  F_AS-SE/F_SS(U/C)=0.506/1.600 | Figueroa R1_P(U/C)=1.757/0.556 R1_S(U/C)=1.976/0.625 | A_SE_tot/S_AM=1.0888 | max_mono(P/S)=362/90
+  d_SE=2um: n_SE=12395 | beta_P=0.222 beta_S=0.500 | F_AP-SE/F_SS(U/C)=0.517/1.636  F_AS-SE/F_SS(U/C)=0.422/1.333 | Figueroa R1_P(U/C)=1.933/0.611 R1_S(U/C)=2.372/0.750 | A_SE_tot/S_AM=0.5444 | max_mono(P/S)=109/32
+  d_SE=3um: n_SE= 3673 | beta_P=0.333 beta_S=0.750 | F_AP-SE/F_SS(U/C)=0.474/1.500  F_AS-SE/F_SS(U/C)=0.361/1.143 | Figueroa R1_P(U/C)=2.108/0.667 R1_S(U/C)=2.767/0.875 | A_SE_tot/S_AM=0.3630 | max_mono(P/S)=57/19
+  d_SE=4um: n_SE= 1549 | beta_P=0.444 beta_S=1.000 | F_AP-SE/F_SS(U/C)=0.438/1.385  F_AS-SE/F_SS(U/C)=0.316/1.000 | Figueroa R1_P(U/C)=2.284/0.722 R1_S(U/C)=3.162/1.000 | A_SE_tot/S_AM=0.2721 | max_mono(P/S)=37/14

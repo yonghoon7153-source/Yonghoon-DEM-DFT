@@ -1,0 +1,214 @@
+========================================================================================
+Q1. EXACT SCENE-TO-CSV RECOMPUTATION CHECK (50 rotating scenes vs *_last100.csv)
+========================================================================================
+
+[M83_U] matched 10/10 scenes | n_P=143 n_S=699 n_SE=12395
+  max|recompute - CSV|: cl=0.00e+00 on=0.00e+00 cov=1.39e-17 bare_P=0.00e+00 bare_S=0.00e+00 big=0.00e+00 mean_size=0.00e+00 cn_ss=0.00e+00
+  contact_area_pct max|diff|: unique/actual_AM=3.55e-15 | unique/core_AM=0.0000 | all_pairs/actual_AM=1.9590
+  multi-contact ratio (all AM-SE pairs / unique touching SE) = 1.1687 (SE touching >=2 AM: 2.75%)
+
+[M83_C] matched 10/10 scenes | n_P=143 n_S=699 n_SE=12395
+  max|recompute - CSV|: cl=0.00e+00 on=0.00e+00 cov=1.39e-17 bare_P=0.00e+00 bare_S=0.00e+00 big=0.00e+00 mean_size=0.00e+00 cn_ss=0.00e+00
+  contact_area_pct max|diff|: unique/actual_AM=3.55e-15 | unique/core_AM=0.0000 | all_pairs/actual_AM=2.1742
+  multi-contact ratio (all AM-SE pairs / unique touching SE) = 1.1315 (SE touching >=2 AM: 3.09%)
+
+[X25_C] matched 10/10 scenes | n_P=143 n_S=699 n_SE=9296
+  max|recompute - CSV|: cl=0.00e+00 on=0.00e+00 cov=1.39e-17 bare_P=0.00e+00 bare_S=0.00e+00 big=0.00e+00 mean_size=0.00e+00 cn_ss=0.00e+00
+  contact_area_pct max|diff|: unique/actual_AM=3.55e-15 | unique/core_AM=1.4378 | all_pairs/actual_AM=1.7070
+  multi-contact ratio (all AM-SE pairs / unique touching SE) = 1.1340 (SE touching >=2 AM: 3.40%)
+
+[X50_C] matched 10/10 scenes | n_P=143 n_S=699 n_SE=6198
+  max|recompute - CSV|: cl=0.00e+00 on=0.00e+00 cov=1.39e-17 bare_P=0.00e+00 bare_S=0.00e+00 big=0.00e+00 mean_size=0.00e+00 cn_ss=0.00e+00
+  contact_area_pct max|diff|: unique/actual_AM=3.55e-15 | unique/core_AM=2.0245 | all_pairs/actual_AM=1.2850
+  multi-contact ratio (all AM-SE pairs / unique touching SE) = 1.1396 (SE touching >=2 AM: 3.99%)
+
+[SE2_N0] matched 10/10 scenes | n_P=143 n_S=699 n_SE=12395
+  max|recompute - CSV|: cl=0.00e+00 on=0.00e+00 cov=6.94e-18 bare_P=0.00e+00 bare_S=0.00e+00 big=0.00e+00 mean_size=0.00e+00 cn_ss=0.00e+00
+  contact_area_pct max|diff|: unique/actual_AM=1.78e-15 | unique/core_AM=0.0000 | all_pairs/actual_AM=1.7965
+  multi-contact ratio (all AM-SE pairs / unique touching SE) = 1.2108 (SE touching >=2 AM: 2.55%)
+
+--- Overall max|recompute - CSV| across all 50 rotating scenes ---
+  bare_P      : 0.000e+00
+  bare_S      : 0.000e+00
+  big         : 0.000e+00
+  cl          : 0.000e+00
+  cn_ss       : 0.000e+00
+  cov         : 1.388e-17
+  mean_size   : 0.000e+00
+  n_per_P     : 0.000e+00
+  n_per_S     : 0.000e+00
+  n_se        : 0.000e+00
+  on          : 0.000e+00
+
+========================================================================================
+Q1b. CSV 100-FRAME MEAN/SD & CONVERGENCE (Q1..Q4 quarters) vs 10-FRAME SUBSET
+========================================================================================
+M83_U   | 100f: cl=71.92±4.69%  on=17.67%  ca= 9.62±1.22%  cov= 6.33% | 10f: cl=72.09% ca= 9.42% ca_pairs=11.01% cv20=0.345 (rnd=0.280, mean=0.335)
+        | quarters cl=[72.7, 72.6, 72.3, 70.0]  ca=[7.95, 9.99, 9.70, 10.84]
+M83_C   | 100f: cl=68.13±4.15%  on=25.19%  ca=13.72±1.32%  cov= 8.74% | 10f: cl=68.51% ca=13.68% ca_pairs=15.48% cv20=0.319 (rnd=0.280, mean=0.340)
+        | quarters cl=[68.6, 69.1, 68.6, 66.3]  ca=[11.72, 14.02, 14.15, 14.96]
+X25_C   | 100f: cl=62.44±6.96%  on=27.04%  ca= 9.80±1.20%  cov= 6.45% | 10f: cl=62.96% ca= 9.83% ca_pairs=11.16% cv20=0.284 (rnd=0.231, mean=0.363)
+        | quarters cl=[63.5, 64.4, 61.5, 60.3]  ca=[8.22, 9.98, 10.13, 10.86]
+X50_C   | 100f: cl=53.11±9.31%  on=30.34%  ca= 6.62±1.10%  cov= 4.47% | 10f: cl=53.61% ca= 6.65% ca_pairs= 7.58% cv20=0.217 (rnd=0.182, mean=0.384)
+        | quarters cl=[54.4, 57.3, 50.0, 50.6]  ca=[5.58, 7.31, 6.37, 7.23]
+SE2_N0  | 100f: cl=37.84±8.44%  on=13.53%  ca= 7.37±0.89%  cov= 5.03% | 10f: cl=37.72% ca= 7.11% ca_pairs= 8.60% cv20=0.335 (rnd=0.275, mean=0.340)
+        | quarters cl=[39.6, 38.8, 39.6, 33.4]  ca=[6.48, 7.65, 7.67, 7.66]
+
+========================================================================================
+Q1c. STOPPED BED SCENES (stop/, 18 scenes = 6 runs x 3 final frames)
+========================================================================================
+M83stop_U  (n=3) | cl=95.44%  on=39.64%  ca=21.58% (pairs=25.92%, mc=1.201)  cov=14.24% | cvP_tot=0.616 (free=0.616) cvS_tot=0.508 | bareP= 8.4% bareS= 4.7% | cv20=0.340 (rnd=0.268, ratio=1.270, mean=0.348) | big=88.32% cn_ss=2.395 S2=9671.5
+M83stop_C  (n=3) | cl=94.31%  on=47.68%  ca=25.96% (pairs=30.97%, mc=1.193)  cov=16.97% | cvP_tot=0.543 (free=0.543) cvS_tot=0.415 | bareP= 1.6% bareS= 2.3% | cv20=0.350 (rnd=0.269, ratio=1.302, mean=0.335) | big=86.22% cn_ss=2.335 S2=9216.9
+M30stop_U  (n=3) | cl=95.12%  on=41.24%  ca=22.45% (pairs=27.79%, mc=1.238)  cov=15.44% | cvP_tot=0.330 (free=0.330) cvS_tot=0.439 | bareP= 0.7% bareS= 2.8% | cv20=0.188 (rnd=0.265, ratio=0.710, mean=0.343) | big=84.00% cn_ss=2.326 S2=8752.3
+M30stop_C  (n=3) | cl=92.15%  on=46.74%  ca=25.45% (pairs=30.55%, mc=1.200)  cov=17.16% | cvP_tot=0.314 (free=0.314) cvS_tot=0.427 | bareP= 0.9% bareS= 1.0% | cv20=0.194 (rnd=0.267, ratio=0.724, mean=0.345) | big=77.57% cn_ss=2.177 S2=7465.7
+X25stop_C  (n=3) | cl=90.37%  on=53.59%  ca=19.41% (pairs=23.56%, mc=1.214)  cov=13.18% | cvP_tot=0.404 (free=0.670) cvS_tot=0.363 | bareP=11.0% bareS= 5.3% | cv20=0.283 (rnd=0.221, ratio=1.280, mean=0.379) | big=69.01% cn_ss=2.069 S2=4445.4
+X50stop_C  (n=3) | cl=84.20%  on=64.41%  ca=14.05% (pairs=17.80%, mc=1.267)  cov=10.14% | cvP_tot=0.278 (free=0.737) cvS_tot=0.295 | bareP= 9.3% bareS= 7.4% | cv20=0.257 (rnd=0.173, ratio=1.484, mean=0.376) | big=38.05% cn_ss=1.685 S2=908.3
+
+========================================================================================
+Q3. C4 DECOMPOSITION (72 -> 47 -> 27 %): ACCOUNTING vs SURFACE vs DILUTION vs EXTRA
+========================================================================================
+
+X25_C (x=0.25):
+  Total cl_all: M83_U=71.92% -> acct_only=53.94% -> +surf(M83_C)=51.10% -> obs=46.83%
+  Delta total = -25.08%p:
+    (1) Accounting/definition (-x*cl_U) : -17.98%p (71.7% of drop)
+    (2) Surface switch (M83_U->M83_C)   : -2.84%p (11.3% of drop; free cl: 71.92->68.13%)
+    (3) Free-SE drop (M83_C->X_C)       : -4.27%p (17.0% of drop; free cl: 68.13->62.44%)
+  Free-SE cn_ss: M83_C=1.3587, linear dilution (1-x)*cn_ss(M83_C)=1.0190, OBS=1.1681 (ratio obs/lin=1.1463)
+
+X50_C (x=0.50):
+  Total cl_all: M83_U=71.92% -> acct_only=35.96% -> +surf(M83_C)=34.07% -> obs=26.55%
+  Delta total = -45.36%p:
+    (1) Accounting/definition (-x*cl_U) : -35.96%p (79.3% of drop)
+    (2) Surface switch (M83_U->M83_C)   : -1.89%p (4.2% of drop; free cl: 71.92->68.13%)
+    (3) Free-SE drop (M83_C->X_C)       : -7.51%p (16.6% of drop; free cl: 68.13->53.11%)
+  Free-SE cn_ss: M83_C=1.3587, linear dilution (1-x)*cn_ss(M83_C)=0.6793, OBS=0.8892 (ratio obs/lin=1.3089)
+
+--- Monte Carlo Random-Thinning Null Model (pure concentration drop at fixed positions, 40 trials/frame) ---
+  Thin M83_C (rot,10f)      keep=0.75 -> NULL: cl=60.21% big=14.98% S2= 382.6 cn_ss=1.037 | OBS X25_C    : cl=62.96% big=27.74% S2=1022.1 cn_ss=1.195 | diff(OBS-NULL) cl=+2.75%p cn_ss=+0.157
+  Thin M83_C (rot,10f)      keep=0.50 -> NULL: cl=47.59% big= 0.95% S2=   4.9 cn_ss=0.692 | OBS X50_C    : cl=53.61% big=13.10% S2= 251.5 cn_ss=0.907 | diff(OBS-NULL) cl=+6.02%p cn_ss=+0.216
+  Thin M83_U (rot,10f)      keep=0.75 -> NULL: cl=63.57% big=19.08% S2= 558.0 cn_ss=1.110 | OBS X25_C    : cl=62.96% big=27.74% S2=1022.1 cn_ss=1.195 | diff(OBS-NULL) cl=-0.60%p cn_ss=+0.084
+  Thin M83_U (rot,10f)      keep=0.50 -> NULL: cl=50.40% big= 1.21% S2=   6.2 cn_ss=0.739 | OBS X50_C    : cl=53.61% big=13.10% S2= 251.5 cn_ss=0.907 | diff(OBS-NULL) cl=+3.21%p cn_ss=+0.169
+  Thin SE2_N0 (rot,10f)     keep=0.75 -> NULL: cl=33.04% big= 7.53% S2= 120.6 cn_ss=0.559 | OBS X25_C    : cl=62.96% big=27.74% S2=1022.1 cn_ss=1.195 | diff(OBS-NULL) cl=+29.93%p cn_ss=+0.636
+  Thin SE2_N0 (rot,10f)     keep=0.50 -> NULL: cl=25.93% big= 0.69% S2=   2.9 cn_ss=0.372 | OBS X50_C    : cl=53.61% big=13.10% S2= 251.5 cn_ss=0.907 | diff(OBS-NULL) cl=+27.68%p cn_ss=+0.535
+  Thin M83stop_C (stop,3f)  keep=0.75 -> NULL: cl=87.17% big=33.09% S2=1170.6 cn_ss=1.749 | OBS X25stop_C: cl=90.37% big=69.01% S2=4445.4 cn_ss=2.069 | diff(OBS-NULL) cl=+3.20%p cn_ss=+0.320
+  Thin M83stop_C (stop,3f)  keep=0.50 -> NULL: cl=72.68% big= 1.08% S2=   8.2 cn_ss=1.169 | OBS X50stop_C: cl=84.20% big=38.05% S2= 908.3 cn_ss=1.685 | diff(OBS-NULL) cl=+11.52%p cn_ss=+0.516
+
+========================================================================================
+Q4a. C8 PER-AM SE CV DECOMPOSITION (DETERMINISTIC SHELL CONSTANT OFFSET vs REAL MIXING)
+========================================================================================
+
+[ROTATING (10f)]
+  M83_U     : 9um CV_tot=0.993 (CV_free=0.993, shell_eq=  0.0 SE, free_n= 8.51, shell_share= 0.0%) | 4um CV_tot=1.158 (CV_free=1.158, shell_share= 0.0%)
+  M83_C     : 9um CV_tot=0.817 (CV_free=0.817, shell_eq=  0.0 SE, free_n=12.13, shell_share= 0.0%) | 4um CV_tot=0.949 (CV_free=0.949, shell_share= 0.0%)
+  X25_C     : 9um CV_tot=0.444 (CV_free=0.940, shell_eq= 10.8 SE, free_n= 9.71, shell_share=52.7%) | 4um CV_tot=0.532 (CV_free=1.116, shell_share=51.8%)
+  X50_C     : 9um CV_tot=0.262 (CV_free=1.015, shell_eq= 21.1 SE, free_n= 7.23, shell_share=74.6%) | 4um CV_tot=0.319 (CV_free=1.244, shell_share=74.2%)
+  SE2_N0    : 9um CV_tot=1.134 (CV_free=1.134, shell_eq=  0.0 SE, free_n= 6.70, shell_share= 0.0%) | 4um CV_tot=1.310 (CV_free=1.310, shell_share= 0.0%)
+    Null(M83_U->X25_C): if free_CV unchanged=0.466, if Poisson free=0.152, OBS=0.444
+    Null(M83_U->X50_C): if free_CV unchanged=0.251, if Poisson free=0.095, OBS=0.262
+    Null(M83_C->X25_C): if free_CV unchanged=0.381, if Poisson free=0.152, OBS=0.444
+    Null(M83_C->X50_C): if free_CV unchanged=0.205, if Poisson free=0.095, OBS=0.262
+
+[STOPPED  (3f)]
+  M83stop_U : 9um CV_tot=0.616 (CV_free=0.616, shell_eq=  0.0 SE, free_n=17.44, shell_share= 0.0%) | 4um CV_tot=0.508 (CV_free=0.508, shell_share= 0.0%)
+  M83stop_C : 9um CV_tot=0.543 (CV_free=0.543, shell_eq=  0.0 SE, free_n=20.50, shell_share= 0.0%) | 4um CV_tot=0.415 (CV_free=0.415, shell_share= 0.0%)
+  X25stop_C : 9um CV_tot=0.404 (CV_free=0.670, shell_eq= 10.8 SE, free_n=16.38, shell_share=39.7%) | 4um CV_tot=0.363 (CV_free=0.516, shell_share=29.7%)
+  X50stop_C : 9um CV_tot=0.278 (CV_free=0.737, shell_eq= 21.1 SE, free_n=12.78, shell_share=62.3%) | 4um CV_tot=0.295 (CV_free=0.586, shell_share=49.6%)
+  M30stop_U : 9um CV_tot=0.330 (CV_free=0.330, shell_eq=  0.0 SE, free_n=19.94, shell_share= 0.0%) | 4um CV_tot=0.439 (CV_free=0.439, shell_share= 0.0%)
+  M30stop_C : 9um CV_tot=0.314 (CV_free=0.314, shell_eq=  0.0 SE, free_n=23.27, shell_share= 0.0%) | 4um CV_tot=0.427 (CV_free=0.427, shell_share= 0.0%)
+    Null(M83stop_U->X25stop_C): if free_CV unchanged=0.371, if Poisson free=0.149, OBS=0.404
+    Null(M83stop_U->X50stop_C): if free_CV unchanged=0.232, if Poisson free=0.105, OBS=0.278
+    Null(M83stop_C->X25stop_C): if free_CV unchanged=0.327, if Poisson free=0.149, OBS=0.404
+    Null(M83stop_C->X50stop_C): if free_CV unchanged=0.205, if Poisson free=0.105, OBS=0.278
+
+========================================================================================
+Q4b. BETTER AGGLOMERATION METRICS (CLUSTER SIZE DISTRIBUTION, S2, BIG, CN_SS, BARE_AM)
+========================================================================================
+Run        |  cl>=2    ge3    ge5   ge10   ge50 |    big   msz      S2  S2_ex cn_ss | bareP bareS | tot>=2 tot>=5 tot>=10
+--- ROTATING (10f) ---
+M83_U      |  72.09  62.35  54.03  47.96  42.33 |  39.98  2.84  2273.6   10.8  1.48 |  17.2  36.2 |  72.09  54.03   47.96
+M83_C      |  68.51  58.77  50.95  45.05  39.79 |  36.70  2.57  1923.7   20.1  1.38 |  10.1  23.9 |  68.51  50.95   45.05
+X25_C      |  62.96  52.19  43.28  36.66  30.35 |  27.74  2.26  1022.1    7.1  1.19 |  14.1  31.1 |  47.22  32.46   27.50
+X50_C      |  53.61  41.09  31.39  24.39  16.65 |  13.10  1.84   251.5    8.7  0.91 |  20.4  40.4 |  26.80  15.69   12.19
+SE2_N0     |  37.72  32.56  28.51  24.96  21.61 |  20.67  1.53   734.7    4.0  0.75 |  23.4  44.3 |  37.72  28.51   24.96
+--- STOPPED (3f) ---
+M83stop_U  |  95.44  93.50  91.86  90.56  88.32 |  88.32 15.95  9671.5    5.9  2.39 |   8.4   4.7 |  95.44  91.86   90.56
+M83stop_C  |  94.31  92.29  90.71  89.01  86.96 |  86.22 13.25  9216.9    8.7  2.33 |   1.6   2.3 |  94.31  90.71   89.01
+M30stop_U  |  95.12  92.97  90.88  88.73  85.58 |  84.00 14.53  8752.3   16.2  2.33 |   0.7   2.8 |  95.12  90.88   88.73
+M30stop_C  |  92.15  89.41  86.42  83.87  79.02 |  77.57  9.35  7465.7   13.9  2.18 |   0.9   1.0 |  92.15  86.42   83.87
+X25stop_C  |  90.37  87.07  82.99  79.68  75.94 |  69.01  7.55  4445.4   36.9  2.07 |  11.0   5.3 |  67.77  62.24   59.76
+X50stop_C  |  84.20  78.25  70.80  61.73  45.50 |  38.05  4.27   908.3   17.3  1.69 |   9.3   7.4 |  42.10  35.40   30.87
+
+========================================================================================
+Q4c. SPATIAL UNIFORMITY (20 um WINDOW) CUTOFF SENSITIVITY & SEGREGATION / DILATION BIAS
+========================================================================================
+
+--- ROTATING (10f) ---
+  M83_U      (phi_glob=0.3996, z_SE-z_AM=+0.511mm, r_SE-r_AM=+0.288mm, bed_p90-p10=12.09mm)
+    sf>0.0: n= 73.9 cv20=0.638 rnd=9.762 cv/rnd=0.193 mean_SE=0.370 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 59.6 cv20=0.432 rnd=0.323 cv/rnd=1.339 mean_SE=0.332 (excl SE= 1.2% AM= 1.1%)
+    sf>0.2: n= 53.7 cv20=0.376 rnd=0.290 cv/rnd=1.295 mean_SE=0.331 (excl SE= 3.9% AM= 4.1%)
+    sf>0.3: n= 50.2 cv20=0.345 rnd=0.280 cv/rnd=1.234 mean_SE=0.335 (excl SE= 6.3% AM= 7.3%)
+    sf>0.4: n= 44.2 cv20=0.315 rnd=0.271 cv/rnd=1.164 mean_SE=0.337 (excl SE=13.1% AM=14.7%)
+  M83_C      (phi_glob=0.3996, z_SE-z_AM=+0.504mm, r_SE-r_AM=+0.324mm, bed_p90-p10=12.39mm)
+    sf>0.0: n= 73.3 cv20=0.575 rnd=3.676 cv/rnd=0.273 mean_SE=0.371 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 59.7 cv20=0.386 rnd=0.322 cv/rnd=1.199 mean_SE=0.335 (excl SE= 1.5% AM= 1.2%)
+    sf>0.2: n= 54.4 cv20=0.354 rnd=0.293 cv/rnd=1.204 mean_SE=0.338 (excl SE= 3.7% AM= 4.1%)
+    sf>0.3: n= 49.6 cv20=0.319 rnd=0.280 cv/rnd=1.142 mean_SE=0.340 (excl SE= 7.6% AM= 8.3%)
+    sf>0.4: n= 44.3 cv20=0.302 rnd=0.272 cv/rnd=1.110 mean_SE=0.342 (excl SE=13.6% AM=15.1%)
+  X25_C      (phi_glob=0.3997, z_SE-z_AM=+0.579mm, r_SE-r_AM=+0.275mm, bed_p90-p10=11.91mm)
+    sf>0.0: n= 74.6 cv20=0.482 rnd=4.919 cv/rnd=0.246 mean_SE=0.390 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 60.6 cv20=0.328 rnd=0.263 cv/rnd=1.246 mean_SE=0.355 (excl SE= 1.3% AM= 1.4%)
+    sf>0.2: n= 54.7 cv20=0.302 rnd=0.239 cv/rnd=1.260 mean_SE=0.358 (excl SE= 4.0% AM= 4.7%)
+    sf>0.3: n= 50.6 cv20=0.284 rnd=0.231 cv/rnd=1.232 mean_SE=0.363 (excl SE= 6.9% AM= 8.7%)
+    sf>0.4: n= 43.8 cv20=0.255 rnd=0.222 cv/rnd=1.148 mean_SE=0.372 (excl SE=13.7% AM=17.6%)
+  X50_C      (phi_glob=0.3996, z_SE-z_AM=+0.648mm, r_SE-r_AM=+0.240mm, bed_p90-p10=11.48mm)
+    sf>0.0: n= 77.2 cv20=0.397 rnd=13.589 cv/rnd=0.272 mean_SE=0.404 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 63.4 cv20=0.244 rnd=0.209 cv/rnd=1.169 mean_SE=0.371 (excl SE= 1.1% AM= 1.3%)
+    sf>0.2: n= 57.3 cv20=0.229 rnd=0.190 cv/rnd=1.206 mean_SE=0.378 (excl SE= 3.6% AM= 4.8%)
+    sf>0.3: n= 52.6 cv20=0.217 rnd=0.182 cv/rnd=1.193 mean_SE=0.384 (excl SE= 6.7% AM= 9.1%)
+    sf>0.4: n= 46.5 cv20=0.203 rnd=0.176 cv/rnd=1.152 mean_SE=0.393 (excl SE=12.5% AM=16.9%)
+  SE2_N0     (phi_glob=0.3996, z_SE-z_AM=+0.522mm, r_SE-r_AM=+0.357mm, bed_p90-p10=11.62mm)
+    sf>0.0: n= 70.9 cv20=0.595 rnd=3.441 cv/rnd=0.344 mean_SE=0.348 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 57.3 cv20=0.395 rnd=0.316 cv/rnd=1.253 mean_SE=0.329 (excl SE= 1.1% AM= 1.4%)
+    sf>0.2: n= 52.0 cv20=0.361 rnd=0.287 cv/rnd=1.252 mean_SE=0.334 (excl SE= 3.4% AM= 4.5%)
+    sf>0.3: n= 48.1 cv20=0.335 rnd=0.275 cv/rnd=1.219 mean_SE=0.340 (excl SE= 5.9% AM= 8.1%)
+    sf>0.4: n= 43.7 cv20=0.304 rnd=0.268 cv/rnd=1.136 mean_SE=0.342 (excl SE=11.0% AM=13.7%)
+
+--- STOPPED (3f) ---
+  M83stop_U  (phi_glob=0.3996, z_SE-z_AM=-0.277mm, r_SE-r_AM=+0.355mm, bed_p90-p10=8.80mm)
+    sf>0.0: n= 63.3 cv20=0.590 rnd=8.629 cv/rnd=0.109 mean_SE=0.284 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 52.0 cv20=0.439 rnd=0.305 cv/rnd=1.440 mean_SE=0.317 (excl SE= 0.2% AM= 1.2%)
+    sf>0.2: n= 48.7 cv20=0.368 rnd=0.283 cv/rnd=1.301 mean_SE=0.336 (excl SE= 0.5% AM= 3.8%)
+    sf>0.3: n= 44.7 cv20=0.340 rnd=0.268 cv/rnd=1.270 mean_SE=0.348 (excl SE= 2.4% AM= 8.1%)
+    sf>0.4: n= 40.0 cv20=0.282 rnd=0.259 cv/rnd=1.091 mean_SE=0.364 (excl SE= 6.1% AM=15.3%)
+  M83stop_C  (phi_glob=0.3996, z_SE-z_AM=-0.200mm, r_SE-r_AM=+0.409mm, bed_p90-p10=8.87mm)
+    sf>0.0: n= 63.3 cv20=0.616 rnd=1.347 cv/rnd=0.471 mean_SE=0.290 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 52.0 cv20=0.447 rnd=0.291 cv/rnd=1.538 mean_SE=0.307 (excl SE= 0.5% AM= 2.1%)
+    sf>0.2: n= 51.0 cv20=0.426 rnd=0.284 cv/rnd=1.498 mean_SE=0.313 (excl SE= 0.6% AM= 2.8%)
+    sf>0.3: n= 46.3 cv20=0.350 rnd=0.269 cv/rnd=1.302 mean_SE=0.335 (excl SE= 1.8% AM= 8.3%)
+    sf>0.4: n= 43.0 cv20=0.292 rnd=0.262 cv/rnd=1.118 mean_SE=0.351 (excl SE= 3.1% AM=13.5%)
+  M30stop_U  (phi_glob=0.3996, z_SE-z_AM=+0.556mm, r_SE-r_AM=-0.050mm, bed_p90-p10=8.71mm)
+    sf>0.0: n= 62.3 cv20=0.463 rnd=2.445 cv/rnd=0.190 mean_SE=0.335 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 51.7 cv20=0.207 rnd=0.305 cv/rnd=0.679 mean_SE=0.340 (excl SE= 0.7% AM= 1.2%)
+    sf>0.2: n= 49.7 cv20=0.184 rnd=0.288 cv/rnd=0.641 mean_SE=0.342 (excl SE= 1.4% AM= 2.2%)
+    sf>0.3: n= 44.0 cv20=0.188 rnd=0.265 cv/rnd=0.710 mean_SE=0.343 (excl SE= 5.8% AM= 6.8%)
+    sf>0.4: n= 42.0 cv20=0.191 rnd=0.261 cv/rnd=0.731 mean_SE=0.343 (excl SE= 8.4% AM= 9.4%)
+  M30stop_C  (phi_glob=0.3996, z_SE-z_AM=+0.438mm, r_SE-r_AM=+0.029mm, bed_p90-p10=8.99mm)
+    sf>0.0: n= 63.3 cv20=0.433 rnd=6.506 cv/rnd=0.070 mean_SE=0.355 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 52.0 cv20=0.255 rnd=0.307 cv/rnd=0.830 mean_SE=0.342 (excl SE= 1.3% AM= 1.5%)
+    sf>0.2: n= 47.0 cv20=0.195 rnd=0.273 cv/rnd=0.712 mean_SE=0.345 (excl SE= 3.9% AM= 4.3%)
+    sf>0.3: n= 45.0 cv20=0.194 rnd=0.267 cv/rnd=0.724 mean_SE=0.345 (excl SE= 5.8% AM= 6.2%)
+    sf>0.4: n= 42.7 cv20=0.199 rnd=0.262 cv/rnd=0.757 mean_SE=0.345 (excl SE= 8.8% AM= 9.1%)
+  X25stop_C  (phi_glob=0.3997, z_SE-z_AM=+0.252mm, r_SE-r_AM=+0.289mm, bed_p90-p10=8.72mm)
+    sf>0.0: n= 62.7 cv20=0.396 rnd=1.946 cv/rnd=0.242 mean_SE=0.352 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 51.3 cv20=0.337 rnd=0.242 cv/rnd=1.392 mean_SE=0.357 (excl SE= 1.0% AM= 1.7%)
+    sf>0.2: n= 49.0 cv20=0.322 rnd=0.229 cv/rnd=1.405 mean_SE=0.364 (excl SE= 1.7% AM= 3.2%)
+    sf>0.3: n= 45.7 cv20=0.283 rnd=0.221 cv/rnd=1.280 mean_SE=0.379 (excl SE= 3.0% AM= 7.4%)
+    sf>0.4: n= 42.0 cv20=0.262 rnd=0.214 cv/rnd=1.219 mean_SE=0.390 (excl SE= 6.1% AM=12.8%)
+  X50stop_C  (phi_glob=0.3996, z_SE-z_AM=+0.527mm, r_SE-r_AM=+0.098mm, bed_p90-p10=8.17mm)
+    sf>0.0: n= 65.0 cv20=0.359 rnd=1.673 cv/rnd=0.307 mean_SE=0.362 (excl SE= 0.0% AM= 0.0%)
+    sf>0.1: n= 54.7 cv20=0.284 rnd=0.195 cv/rnd=1.459 mean_SE=0.358 (excl SE= 0.8% AM= 1.3%)
+    sf>0.2: n= 50.3 cv20=0.261 rnd=0.178 cv/rnd=1.464 mean_SE=0.371 (excl SE= 2.1% AM= 4.2%)
+    sf>0.3: n= 47.3 cv20=0.257 rnd=0.173 cv/rnd=1.484 mean_SE=0.376 (excl SE= 4.3% AM= 7.5%)
+    sf>0.4: n= 42.7 cv20=0.220 rnd=0.167 cv/rnd=1.318 mean_SE=0.393 (excl SE= 7.7% AM=14.5%)

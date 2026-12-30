@@ -1,0 +1,36 @@
+========================================================================================
+1. WALL-SHELL SE ENRICHMENT (r_xy > RD - 1.514 mm excluded by 20 um sphere centers)
+========================================================================================
+
+--- ROTATING (10f) ---
+  M83_U     : r_in/out=0.397/0.408 | x_mid(|x|<=1.51mm)=0.343 x_endwall(|x|>1.51mm)=0.500 (endwall_vol=36.2%) | per-AM9 CV: inst=0.993 -> time_avg=0.405
+  M83_C     : r_in/out=0.398/0.404 | x_mid(|x|<=1.51mm)=0.342 x_endwall(|x|>1.51mm)=0.503 (endwall_vol=36.1%) | per-AM9 CV: inst=0.817 -> time_avg=0.337
+  X25_C     : r_in/out=0.405/0.385 | x_mid(|x|<=1.51mm)=0.360 x_endwall(|x|>1.51mm)=0.470 (endwall_vol=36.5%) | per-AM9 CV: inst=0.444 -> time_avg=0.210
+  X50_C     : r_in/out=0.411/0.369 | x_mid(|x|<=1.51mm)=0.374 x_endwall(|x|>1.51mm)=0.446 (endwall_vol=35.9%) | per-AM9 CV: inst=0.262 -> time_avg=0.135
+  SE2_N0    : r_in/out=0.397/0.407 | x_mid(|x|<=1.51mm)=0.350 x_endwall(|x|>1.51mm)=0.483 (endwall_vol=37.4%) | per-AM9 CV: inst=1.134 -> time_avg=0.456
+
+--- STOPPED  (3f) ---
+  M83stop_U : r_in/out=0.402/0.393 | x_mid(|x|<=1.51mm)=0.351 x_endwall(|x|>1.51mm)=0.480 (endwall_vol=37.9%) | per-AM9 CV: inst=0.616 -> time_avg=0.612
+  M83stop_C : r_in/out=0.399/0.402 | x_mid(|x|<=1.51mm)=0.344 x_endwall(|x|>1.51mm)=0.496 (endwall_vol=36.5%) | per-AM9 CV: inst=0.543 -> time_avg=0.542
+  M30stop_U : r_in/out=0.414/0.367 | x_mid(|x|<=1.51mm)=0.336 x_endwall(|x|>1.51mm)=0.509 (endwall_vol=36.6%) | per-AM9 CV: inst=0.330 -> time_avg=0.325
+  M30stop_C : r_in/out=0.405/0.388 | x_mid(|x|<=1.51mm)=0.347 x_endwall(|x|>1.51mm)=0.486 (endwall_vol=37.7%) | per-AM9 CV: inst=0.314 -> time_avg=0.310
+  X25stop_C : r_in/out=0.414/0.364 | x_mid(|x|<=1.51mm)=0.369 x_endwall(|x|>1.51mm)=0.448 (endwall_vol=38.6%) | per-AM9 CV: inst=0.404 -> time_avg=0.403
+  X50stop_C : r_in/out=0.411/0.368 | x_mid(|x|<=1.51mm)=0.382 x_endwall(|x|>1.51mm)=0.426 (endwall_vol=40.0%) | per-AM9 CV: inst=0.278 -> time_avg=0.278
+
+========================================================================================
+2. UNI.PY DENOMINATOR MISMATCH AUDIT (result_partial.json 100-frame 20 um values)
+========================================================================================
+  Run    cv(uni.py)    mean     phi     rnd | cv/rnd(raw)   cv_phi cv_phi/rnd bias_fac(phi/mean)
+  M83_U      0.3374  0.3378  0.3996  0.2790 |      1.2095   0.2853     1.0226             1.1828
+  M83_C      0.3054  0.3430  0.3996  0.2802 |      1.0899   0.2621     0.9354             1.1652
+  X25_C      0.2744  0.3641  0.3997  0.2299 |      1.1937   0.2500     1.0873             1.0978
+  X50_C      0.2127  0.3872  0.3996  0.1814 |      1.1726   0.2061     1.1363             1.0320
+
+========================================================================================
+3. 100-FRAME TIME-SERIES STATIONARITY & DISCONTINUITY CHECK (*_last100.csv)
+========================================================================================
+  M83_U  : steps=2225880..3858192 (dstep=[16488]) | 100f drift: cl=-3.64%p ca=+3.34%p | max_step_jump: cl=2.03%p ca=1.15%p
+  M83_C  : steps=2225880..3858192 (dstep=[16488]) | 100f drift: cl=-3.64%p ca=+3.73%p | max_step_jump: cl=2.90%p ca=1.28%p
+  X25_C  : steps=2225880..3858192 (dstep=[16488]) | 100f drift: cl=-5.62%p ca=+3.11%p | max_step_jump: cl=3.40%p ca=0.90%p
+  X50_C  : steps=2225880..3858192 (dstep=[16488]) | 100f drift: cl=-8.08%p ca=+1.56%p | max_step_jump: cl=3.82%p ca=0.75%p
+  SE2_N0 : steps=2225880..3858192 (dstep=[16488]) | 100f drift: cl=-7.70%p ca=+1.36%p | max_step_jump: cl=5.68%p ca=1.26%p
