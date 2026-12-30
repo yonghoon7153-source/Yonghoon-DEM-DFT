@@ -7464,5 +7464,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte": {
+  "figures": 46,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
