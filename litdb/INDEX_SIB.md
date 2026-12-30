@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 20편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 21편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -35,7 +35,7 @@
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
-## 환원 전위 · 분해 경로 (DFT) (13편)
+## 환원 전위 · 분해 경로 (DFT) (14편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@
 | `li2025_additive_effectiveness_electrostatic_potential_vc_reduction_sib` | 첨가제가 소듐 전지에서도 듣는지를 '전자 하나를 받은 분자의 정전기 퍼텐셜이 Li⁺ 곁과 비슷한가' 로 가르자는 제안 — 네 분자의 판정이 셀 결과와 다 맞지만, 계산을 먼저 하고 셀로 시험했다고 적은 것은 Chl (염소가 든 VC 유도체) 하나뿐이고 VC · DFEC · FEC 는 이미 알려진 결과를 뒤에 설명한 것이다 | mixed | 2026-12-30 | 🖼 57 |
 | `liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft` | DFT Research into the Reduction Mechanism for the Solvent/Additive in a Sodium-Ion Battery — Liu et al. (ChemSusChem 2017 · 10 · 786–796) — 여섯 분자의 분해 경로는 자세하지만 전위는 없고, 카보네이트끼리의 1전자 | DFT | 2026-12-30 | 🖼 40 |
 | `okuno2016_fec_reductive_decomposition_lif_glue_dft` | 리튬 전해질 (EC 31 + FEC 하나) 의 제일원리 분자동역학에서 전자 하나를 받은 FEC 는 카보닐 쪽 C–O 와 C–F 가 함께 끊겨 F⁻ 를 내놓는다 — Li⁺ 가 고리 산소 O_F 곁이면 장벽 1.8 kcal/mol 이고 카보닐 산소 끝이면 2.3 Å 에서 7.7 까지 오르기만 한다 (PBE · 353 K ·  | DFT+MD | 2026-12-30 | 🖼 48 |
+| `peljo2018_homo_lumo_misconception_electrolyte_redox_window` | HOMO · LUMO 는 전해질의 산화 · 환원 전위가 아니다 — 옮겨 온 계산값으로 EC 의 HOMO −10.51 eV 는 홀로 산화되는 전위 7.87 V (절대 눈금) 와 2.64 eV, 산화가 실제로 일어난다는 곳과 약 4 eV 어긋난다 · 다만 카보네이트의 숫자는 산화 쪽뿐이고 LUMO ↔ 환원 전위의 카보네이트  | review | 2026-12-30 | 🖼 25 |
 | `purushotham2016_fec_dfec_pc_reduction_na_smd_dft` | Na⁺ 곁의 PC · FEC · DFEC 가 전자를 하나 받은 뒤 첫 고리 열림 장벽은 FEC 7.05 (카보닐 쪽 C–O) < PC 11.70 < DFEC 15.13 kcal/mol (둘 다 알킬 쪽 C–O · DFEC 는 출발 상태의 꼴도 다름 · B3LYP · 기체 ΔE) — 첨가제 둘이 PC 보다 먼저 환원된다는  | DFT | 2026-12-30 | 🖼 39 |
 | `tasaki2005_carbonate_reduction_li_edc_pdc_dft_md` | Solvent Decompositions and Physical Properties of Decomposition Compounds in Li-Ion Battery Electrolytes Studied by DFT Calculations and Molecular Dynamics Simulations — Tasaki (J. | DFT+MD | 2026-12-30 | 🖼 59 |
 | `zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark` | 맨 용매 분자의 한 전자 환원 전위를 CCSD(T) 급 합성 방법 (WMS) 에 맞대면 M08-HX 가 산화 · 환원 평균에서 가장 가깝다 (AMUE 0.20 V · 환원 열 분자만은 N12 0.14 · M08-HX 0.25 V · 35 범함수) — 다만 환원 오차의 대부분은 음이온의 구조가 중성과 거의 같은 다섯 분자에 | DFT | 2026-12-30 | 🖼 34 |

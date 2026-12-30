@@ -7560,5 +7560,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "peljo2018_homo_lumo_misconception_electrolyte_redox_window": {
+  "figures": 25,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

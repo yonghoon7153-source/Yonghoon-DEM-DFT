@@ -1,0 +1,629 @@
+{
+ "slug": "peljo2018_homo_lumo_misconception_electrolyte_redox_window",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 1,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Example of a misuse of the concepts of HOMO and LUMO for lithium-ion battery literature. Modified with permission from ref. 4.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    500,
+    556,
+    641
+   ],
+   "w": 1280,
+   "h": 705,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "meaning": "전압 ↔ 용량 그림에 그은 HOMO 선 · LUMO 선을 저자가 붉은 점선으로 지운 것 (바탕 그림은 ref 4)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 HOMO, LUMO and the thermodynamic potential window of the stability of water at pH 7.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    538,
+    295,
+    719
+   ],
+   "w": 1275,
+   "h": 905,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "meaning": "물: 전도띠 바닥 −1.2 · 원자가띠 꼭대기 −9.9 eV 와 수소 · 산소 발생 −4.02 · −5.25 eV 를 한 눈금에 놓음 (−4.02 · −5.25 eV 는 ref 13 · 14 의 값을 저자가 옮긴 것이고 띠 가장자리의 출처는 안 적힘)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 2,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Concept of the Fermi level of an electron in solution for a given redox couple.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    44,
+    556,
+    140
+   ],
+   "w": 1280,
+   "h": 480,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "meaning": "ψ = 0 일 때 진공에 멈춘 전자에서 용액 속 페르미 준위까지의 거리 = α_e",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Energy levels of different aqueous Fe-species, and the Fermi level of electrons in Fe(III)/Fe(II) redox couple.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    494,
+    295,
+    719
+   ],
+   "w": 1275,
+   "h": 1125,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "meaning": "철 착이온 둘의 HOMO · LUMO 와 짝의 페르미 준위. 그림의 −5.05 eV 는 본문 · SI 의 −5.21 과 다르다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Correct notation for the negative and positive potential limits for the electrolyte stability, and the energy levels of HOMO and LUMO.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    44,
+    295,
+    234
+   ],
+   "w": 1275,
+   "h": 950,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "meaning": "저자가 내놓은 바른 그림 (숫자 없음): 안정 창은 −e[E_reduction] 과 −e[E_oxidation] 사이이고 LUMO · HOMO 는 그 바깥",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Thermodynamic cycle to estimate the absolute redox potential of Fe(III)/(II) couple considering the work to remove the solvation shell upon transfer of the Fe2+ into the gas phase, ionization energy and the solvation energy of Fe3+, resulting in the absolute potential of 5.20 V. The alternative approach is to utilize the standard redox potential of Fe(III)/(II) couple of 0.77 V vs. SHE and the definition of the SHE at the absolute vacuum scale of 4.44 V, resulting in the absolute potential of 5.21 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    92,
+    530,
+    463
+   ],
+   "w": 1926,
+   "h": 1547,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "meaning": "저자의 교과서 (SI ref 1) 를 인용한 고리: −(−1930 + 4385 − 2957)/96.485 = 5.20 V ↔ 4.44 + 0.77 = 5.21 V",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Correlation of the experimental HOMO energies (vertical ionization energy) and standard reduction potentials (black) and oxidation potentials (red) of the transition metals.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    418,
+    530,
+    772
+   ],
+   "w": 1926,
+   "h": 1476,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "meaning": "세로 = HOMO (−VIE), 가로 = 표준 전위. 검은 점은 열하나 (표 S1 은 열), 빨간 점 둘은 0 V 에 있다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Experimental vertical ionization energies (VIE) of some hexaqua complexes of transition metal ions and the corresponding standard oxidation and reduction potentials.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    112,
+    512,
+    358
+   ],
+   "w": 1851,
+   "h": 1026,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 도구 크롭에 캡션이 빠졌거나 옆 단 · 쪽 글이 섞여 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "meaning": "상관 맞춤의 바탕. Cr3+/Cr2+ 와 Fe3+/Fe2+ 가 산화 칸에서는 0, 환원 칸에서는 −0.407 · 0.771 로 다르게 적혀 있다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq 1",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "식 (1) 용액 속 전자의 전기화학 퍼텐셜",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    434,
+    294,
+    456
+   ],
+   "w": 1401,
+   "h": 123,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "첫 등호의 두 항 (Ox − Red) 이 바로 위 글 (Red − Ox) · 식 (2)–(4) 와 앞뒤가 반대다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq 2",
+   "page": 2,
+   "file": "eq_2.png",
+   "caption": "식 (2) 절대 눈금의 표준 산화환원 전위",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    246,
+    554,
+    266
+   ],
+   "w": 1401,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "−ΔG_reduction = e[E + φ] · 전자는 진공에 멈춘 것을 0 으로",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq 3",
+   "page": 2,
+   "file": "eq_3.png",
+   "caption": "식 (3)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    298,
+    554,
+    320
+   ],
+   "w": 1401,
+   "h": 123,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "−(전자의 전기화학 퍼텐셜) = e[E + φ]",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq 4",
+   "page": 2,
+   "file": "eq_4.png",
+   "caption": "식 (4) 용액에 남는 전하가 없을 때 (ψ = 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    355,
+    554,
+    378
+   ],
+   "w": 1401,
+   "h": 128,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "−α_e = e[E + φ] = α_Ox − α_Red",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq 5",
+   "page": 2,
+   "file": "eq_5.png",
+   "caption": "식 (5) 열역학 고리로 낸 절대 전위",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    434,
+    554,
+    464
+   ],
+   "w": 1401,
+   "h": 167,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "용매화 두 항과 진공 이온화 에너지로 절대 전위를 낸다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq 6",
+   "page": 2,
+   "file": "eq_6.png",
+   "caption": "식 (6) 페르미 준위 ↔ SHE 눈금의 표준 전위 (4.44 V 의 정의 포함)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    533,
+    554,
+    647
+   ],
+   "w": 1401,
+   "h": 634,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 식을 번호대로 손 크롭 (글자층에 부호와 그리스 문자가 빠져 있어 쪽 그림으로 확인) (400 dpi)",
+   "meaning": "활동도 비 · φ · SHE 의 절대값이 다 든 식",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록",
+   "rotated_deg": 0,
+   "bbox": [
+    170,
+    204,
+    555,
+    362
+   ],
+   "w": 1605,
+   "h": 659,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "4 eV 가 무엇과 무엇의 차인지 · HOMO 와의 센 상관을 저자가 먼저 인정하는 자리",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p1_broader_context",
+   "page": 1,
+   "file": "txt_p1_broader_context.png",
+   "caption": "상자글 Broader context (p.1)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    383,
+    551,
+    470
+   ],
+   "w": 2117,
+   "h": 364,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "전해질의 안정은 용매의 전위뿐 아니라 다른 분자 · 염 · 전극 표면과의 반응까지 보아야 한다는 저자의 유보",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p1_misuse_claim",
+   "page": 1,
+   "file": "txt_p1_misuse_claim.png",
+   "caption": "본문 첫 문단 (p.1 두 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     40,
+     501,
+     294,
+     636
+    ],
+    [
+     301,
+     656,
+     555,
+     718
+    ]
+   ],
+   "w": 1059,
+   "h": 822,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi) · 두 단으로 갈린 같은 글을 위아래로 붙임",
+   "meaning": "비판하는 주장의 원문 (전자 에너지가 LUMO 보다 높으면 환원된다는 말) 과 저자의 까닭",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p2_water_example",
+   "page": 2,
+   "file": "txt_p2_water_example.png",
+   "caption": "물의 예 (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    107,
+    294,
+    312
+   ],
+   "w": 1059,
+   "h": 855,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "띠 간격 8.7–8.9 eV ↔ 열역학 창 1.23 V · 0 V vs SHE = −4.44 eV 의 약속 · Na-ion 이라는 말이 나오는 한 자리",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p2_fermi_level_definition",
+   "page": 2,
+   "file": "txt_p2_fermi_level_definition.png",
+   "caption": "용액 속 전자의 페르미 준위 정의와 식 (1) 의 기호 (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     40,
+     311,
+     294,
+     524
+    ],
+    [
+     301,
+     158,
+     555,
+     183
+    ]
+   ],
+   "w": 1059,
+   "h": 994,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi) · 두 단으로 갈린 같은 글을 위아래로 붙임",
+   "meaning": "글은 Red − Ox 의 차라고 적는다 · φ = χ + ψ · α 는 표면 퍼텐셜을 품는다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p3_fe_couple",
+   "page": 3,
+   "file": "txt_p3_fe_couple.png",
+   "caption": "철 짝의 들뜸 · 이온화 · 전위 · 재배열 에너지 (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    107,
+    294,
+    371
+   ],
+   "w": 1059,
+   "h": 1101,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "간격 1.02 · 1.56 eV 가 HOMO–LUMO 전이가 아니라는 저자의 괄호 · 1.92 eV",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p3_fe_levels_concentration",
+   "page": 3,
+   "file": "txt_p3_fe_levels_concentration.png",
+   "caption": "철 짝의 준위 정리와 농도 의존 (p.3 두 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     40,
+     371.5,
+     294,
+     479
+    ],
+    [
+     301,
+     47,
+     555,
+     216
+    ]
+   ],
+   "w": 1059,
+   "h": 1154,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi) · 두 단으로 갈린 같은 글을 위아래로 붙임",
+   "meaning": "−7.1 · −6.1 · −10.3 · −8.74 ↔ −5.21 eV · 59 · 118 mV · 원자 이온과 용매화 이온의 차",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p3_correlations",
+   "page": 3,
+   "file": "txt_p3_correlations.png",
+   "caption": "궤도 에너지와 전위의 상관 (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    215,
+    555,
+    395
+   ],
+   "w": 1059,
+   "h": 751,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "LUMO 74 개 R² 0.9917 · by no means universal · 환원 −1.23 / −8.9 / 0.32",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p3_carbonate_oxidation",
+   "page": 3,
+   "file": "txt_p3_carbonate_oxidation.png",
+   "caption": "카보네이트의 HOMO 와 산화 전위 (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    394,
+    555,
+    647
+   ],
+   "w": 1059,
+   "h": 1055,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi)",
+   "meaning": "전지 용매 숫자가 나오는 유일한 문단이고 모두 산화 쪽이다",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p3_p4_conclusion",
+   "page": 3,
+   "file": "txt_p3_p4_conclusion.png",
+   "caption": "맺음 (p.3 끝 – p.4 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     301,
+     645,
+     555,
+     718
+    ],
+    [
+     40,
+     247,
+     294,
+     278
+    ]
+   ],
+   "w": 1059,
+   "h": 435,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi) · 두 단으로 갈린 같은 글을 위아래로 붙임",
+   "meaning": "HOMO · LUMO 대신 전해질 환원 전위 · 산화 전위라고 부르자는 제안",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p4_refs_1_10",
+   "page": 4,
+   "file": "txt_p4_refs_1_10.png",
+   "caption": "참고문헌 1–10 (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     40,
+     430,
+     294,
+     586
+    ],
+    [
+     301,
+     47,
+     555,
+     133
+    ]
+   ],
+   "w": 1059,
+   "h": 1011,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-22: 근거 문단 손 크롭 (300 dpi) · 두 단으로 갈린 같은 글을 위아래로 붙임",
+   "meaning": "저자가 잘못 쓴 예로 든 열 편",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-22): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}
