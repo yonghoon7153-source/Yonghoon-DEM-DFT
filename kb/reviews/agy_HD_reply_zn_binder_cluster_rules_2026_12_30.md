@@ -19,7 +19,7 @@ evidenceScope: multi-source-primary
 
 요청: `kb/reviews/codex_HD_prompt_zn_binder_cluster_rules_2026_12_30.md` · 증거 `kb/reviews/agy_HD_reply_evidence_2026_12_30/` (ZIP sha256 `7fb42e2a416979f5…`) · 요청 때의 우리 셈 `kb/reviews/claude_HD_repro_2026_12_30/README.md` · 우리가 다시 본 것 `kb/reviews/claude_HD_checks_2026_12_30/README.md`
 
-> ⚑보조: agy 의 판정은 Codex 판정과 같은 무게로 '확인됨' 처리하지 않는다. 아래는 증거 ZIP 의 회신 원문 그대로다.
+> ⚑보조: agy 의 판정은 Codex 판정과 같은 무게로 '확인됨' 처리하지 않는다. 아래는 증거 ZIP 의 회신 원문 그대로다 (줄여 적은 논문 파일 이름 하나만 온전히 풀었다 — 검사기가 깨진 경로로 본다 · ZIP 의 글은 그대로 둔다).
 > 원 논문의 PDF 가 아니라 우리 저장소의 digest 를 읽었다고 밝혔다. 바인더의 교환 · 결합 에너지는 안 봤다고 밝혔다 (db/raw 를 안 받은 사본에서 감사). 고칠 규칙은 두 회신을 대조하고 사용자가 확인한 뒤에만 쓴다.
 
 NO-GO — 현재 규칙과 판독 도구 그대로 31일(사슬 길이)·1월 3일(바인더·ESP·요오드) 결과를 판독하는 것을 보류합니다. 아래 **12월 31일 전(사슬 길이·도구 기본 방어)** 및 **1월 3일 전(바인더·요오드·ESP 규칙·도구)** P0 필수 수정을 닫고 재검증한 뒤 판독하세요.
@@ -92,7 +92,7 @@ Section 5: C — 정적 클러스터-연속 용매 단계 물 떼기(4단계)는
 
 9. **[P0-9 · 1월 3일 전 · `reproduced` (`litdb/papers/*.md` 대조, 원문 PDF 미열람)] `wei2022` 인용의 직접 사실 오기**
    - **위치:** `db/properties/zn_step3b_binder_order_prereg_2026_12_28.json:154–162`.
-   - **재현된 불일치 (`probe_lit_audit.py`):** 사전등록표는 `wei2022`를 근거로 *"같은 `–COO⁻` 인데 토막이 다르면 `0.6 eV`까지 움직인 예"*라고 적었으나, `litdb/papers/wei2022_...md:23, 86–88, 121–123`에 따르면 `wei2022`에는 **`–COO⁻` 계산이 0건**이며 `~0.63 eV` 차이는 기상 4물 탈용매화에서 **술폰산염(`–SO₃⁻`)** 고분자(sPPB vs Nafion) 비교입니다(정리본 249줄의 비유를 실험·계산 결과로 오인).
+   - **재현된 불일치 (`probe_lit_audit.py`):** 사전등록표는 `wei2022`를 근거로 *"같은 `–COO⁻` 인데 토막이 다르면 `0.6 eV`까지 움직인 예"*라고 적었으나, `litdb/papers/wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2.md:23, 86–88, 121–123`에 따르면 `wei2022`에는 **`–COO⁻` 계산이 0건**이며 `~0.63 eV` 차이는 기상 4물 탈용매화에서 **술폰산염(`–SO₃⁻`)** 고분자(sPPB vs Nafion) 비교입니다(정리본 249줄의 비유를 실험·계산 결과로 오인).
    - **최소 수정:** 해당 행을 `–SO₃⁻` 비유로 정정하거나 실제 카복실산염 비교 문헌으로 교체하세요.
 
 ---

@@ -1,14 +1,16 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 916
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 920
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 707건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 711건)
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-30 · `kb/reviews/agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` — agy (⚑보조) HB 회신 — 도펀트 금속의 자리의 눈금 (fc73cc0ab) — NO-GO · P0 셋 (늘어난 Li₇PS₆ 의 진동 · 부분합 A 는 상한이 아니다 · 격자 모형 B 기각) · P1 다섯 · P2 셋 · Q1–Q7 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
+- 2026-12-30 · `kb/reviews/agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` — agy (⚑보조) HD 회신 — Zn–I₂ 분리막 바인더의 규칙 (b97844783) — NO-GO · P0 아홉 (사슬 길이 규칙 · 못 잰 폭 · 수가 아닌 값 · 떨어짐의 까닭 · 6 단계의 밀어냄 …) · P1 여섯 · P2 셋 · 첫 물 떼기는 C (여기서 멈춤) · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…
 - 2026-12-30 · `kb/reviews/codex_HB_prompt_cascade_metal_site_gauge_2026_12_30.md` — HB 프롬프트 — 도펀트 금속의 자리: 도핑 안 한 다섯 결정으로 잰 눈금과 여유 폭 (W · E) 을 확정했다 — 금속으로 가도 되나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 fc73cc0a…
 - 2026-12-30 · `kb/reviews/codex_HC_prompt_li2s_cathode_doping_stage2_2026_12_30.md` — HC 프롬프트 — Li₂S 양극 도핑: UMA 순위를 읽었다 — 위 다섯을 DFT 로 확인하는 2 단계의 규칙이 맞나 · 시작하기 전에 무엇을 고치나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 62303282…
@@ -16,17 +18,15 @@
 - 2026-12-30 · `kb/reviews/codex_HD_prompt_zn_binder_cluster_rules_2026_12_30.md` — HD 프롬프트 — Zn–I₂ 전지 분리막의 바인더 (PVDF · PAA): 값을 읽기 전에 정한 규칙이 맞나 · 진짜 물을 둘째 층까지 둔 계산으로 못 가른 것을 가르나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 b9784478…
 - 2026-12-30 · `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 줄이 준비됐다 · 결과 0 건
 - 2026-12-30 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…
-- 2026-12-30 · `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기 · 돌고 있다 (12-30 14:23 시작) · 결과 0 건
+- 2026-12-30 · `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기 · 끝났다 (12-30 오후 · GPU 1.154 시간 · e625843…
 - 2026-12-30 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 - 2026-12-30 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 끝 · 올라옴 (12-30 · acb3504e9) · 순위 읽음 — …
 - 2026-12-30 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨) · 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해')…
+- 2026-12-30 · `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
+- 2026-12-30 · `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
 - 2026-12-30 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 개설 (12-30) · 논문 47 편 목록과 논문 에이전트 프롬프트 …
 - 2026-12-30 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-30 · `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2) · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …
-- 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…
-- 2026-12-30 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ …
-- 2026-12-30 · `kb/projects/zn_step3b_binders_2026_12_30.md` — Zn 배터리 3 단계 나머지 — 물 하나를 PVDF · PAA 로 바꾸기 (hit2 · gabia) · 줄 나감 · 결과 0 건
-- 2026-12-30 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d5…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -219,7 +219,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (491)
+## reviews/ (493)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-30 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -255,7 +255,9 @@
 - `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…)
 - `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…)
 - `kb/reviews/agy_HA_reply_cascade_metal_site_card_2026_12_29.md` — agy (⚑보조) HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO · P0 여섯 (배치 셈의 한쪽 빈자리 · Cl 적은 상 · MPS₄ · 폭의 칸 겹침 · 호스트 배치 · 크기 확인) · P1 여섯 · P2 넷 · Q1–Q10  (2026-12-29 · 수령 2026-12-29 15:31 (사용자가 붙여 넣음 · 증거 Z…)
+- `kb/reviews/agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` — agy (⚑보조) HB 회신 — 도펀트 금속의 자리의 눈금 (fc73cc0ab) — NO-GO · P0 셋 (늘어난 Li₇PS₆ 의 진동 · 부분합 A 는 상한이 아니다 · 격자 모형 B 기각) · P1 다섯 · P2 셋 · Q1–Q7  (2026-12-30 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10  (2026-12-30 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…)
+- `kb/reviews/agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` — agy (⚑보조) HD 회신 — Zn–I₂ 분리막 바인더의 규칙 (b97844783) — NO-GO · P0 아홉 (사슬 길이 규칙 · 못 잰 폭 · 수가 아닌 값 · 떨어짐의 까닭 · 6 단계의 밀어냄 …) · P1 여섯 · P2 셋 · 첫 물 떼기는 C (여기서 멈춤)  (2026-12-30 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -725,7 +727,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (137)
+## projects/ (139)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -798,7 +800,7 @@
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
 - `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트)  (2026-12-24 · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …)
-- `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기  (2026-12-30 · 돌고 있다 (12-30 14:23 시작) · 결과 0 건)
+- `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기  (2026-12-30 · 끝났다 (12-30 오후 · GPU 1.154 시간 · e625843…)
 - `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-30 · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …)
 - `kb/projects/li2s_glass_bmeas_650k_letter_DA_send_2026_10_19.md` — li2s_glass_bmeas_650k_letter_DA_send_2026_10_19
 - `kb/projects/li2s_glass_control_cost_letter_CS_send_2026_10_05.md` — li2s_glass_control_cost_letter_CS_send_2026_10_05
@@ -815,6 +817,8 @@
 - `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` — Li₂S 양극 도핑 0 단계 — kgy S0-8 (띠틈 E4 · 다섯 셀 SCF → 고정 점유 nscf · 시작 · watch · 올리기)  (2026-12-24 · 🟡 준비 끝 · 결과 전 — 비준된 0 단계 카드 (E4) 의 마지막…)
 - `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄  (2026-12-30 · 끝 · 올라옴 (12-30 · acb3504e9) · 순위 읽음 — …)
 - `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨)  (2026-12-30 · 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해')…)
+- `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지)  (2026-12-30 · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다)
+- `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나)  (2026-12-30 · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
@@ -979,4 +983,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 1008개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 1011개 (정본 목록: litdb/INDEX.md)

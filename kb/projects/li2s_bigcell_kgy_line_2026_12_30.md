@@ -3,7 +3,7 @@ title: "Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가�
 date: 2026-12-30
 updated: 2026-12-30
 tags: [li2s-cathode, Li₂S 양극 도핑, uma, kgy, runbook]
-status: 돌고 있다 (12-30 14:23 시작) · 결과 0 건
+status: 끝났다 (12-30 오후 · GPU 1.154 시간 · e625843aa) · 읽었다 → db/properties/li2s_cathode_doping_bigcell_reading_2026_12_30.json
 kind: runbook
 system: Li₂S 양극 도핑
 confidence: medium
