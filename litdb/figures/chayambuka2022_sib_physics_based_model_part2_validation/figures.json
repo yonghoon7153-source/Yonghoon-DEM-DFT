@@ -1,0 +1,1736 @@
+{
+ "slug": "chayambuka2022_sib_physics_based_model_part2_validation",
+ "dpi": 400,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. HC//NVPF full cell configuration and potentiostat connections to the microporous battery SIB electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    125,
+    50,
+    472,
+    485
+   ],
+   "w": 1929,
+   "h": 2418,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "세 전극 셀과 좌표: 0 – 64 HC · 64 – 89 분리막 · 89 – 157 µm NVPF · 기준 전극 (Na) 은 분리막 안",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Control volume method showing the microscopic mass balance and interface discretization for the boundary of the separator and porous electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    62,
+    50,
+    538,
+    269
+   ],
+   "w": 2645,
+   "h": 1218,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "분리막과 전극의 경계에서 흐름과 만들어지는 양 S = (1 − t₊)·a·j 를 맞추는 그림",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. P2D model setup and dimensions of the studied HC//NVPF SIB.",
+   "rotated_deg": 0,
+   "bbox": [
+    135,
+    50,
+    462,
+    281
+   ],
+   "w": 1817,
+   "h": 1285,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "P2D 의 두 축 (x 와 r) 과 치수 · 입자 반지름 3.48 · 0.59 µm",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Simulated (solid lines) and experimental (symbols) results of an optimized P2D model for an HC//NVPF SIB. Battery voltage (a) and potential of the positive electrode (b) and negative electrode vs. Na-RE (c). Dashed lines show the corresponding EMF curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    50,
+    565,
+    530
+   ],
+   "w": 2951,
+   "h": 2668,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "1 · 5 · 10 · 12 A/m² 방전 넷의 셀 전압 · 양극 · 음극 전위 (vs Na 기준 전극) · 모형 ↔ 실험",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Evolution of the electrolyte concentration (c2) profiles as a function of position (x) and discharge time (t) upon discharging at 1 (a) and 12 A m−2 (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    322,
+    543,
+    749
+   ],
+   "w": 2706,
+   "h": 2374,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전해질 농도의 모형 결과 · 12 A/m² 에서 양극 집전체 쪽이 바닥나는 그림 (잰 것이 아님)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Simulated intercalated Na+ concentration at the active particle surface, cs1,m (solid lines) and the average concentration in the active particles, c̄1,m (dashed lines) in the porous HC negative electrode (m = n) (a),(c) and in the NVPF positive electrode (m = p) (b),(d) as a function of position (x) and various indicated discharge times related to tmax during discharging at 1 (a),(b) and 12 A m2 (c),(d).",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    50,
+    566,
+    596
+   ],
+   "w": 2923,
+   "h": 3000,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자 겉과 평균의 Na 농도 · HC 는 겉과 평균이 크게 갈리고 NVPF 는 두께 방향으로 갈림",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. SOC profiles along active particle radii, rm and active particles position, x in the negative electrode (m = n) (a) to (d), and in the positive electrode (m = p) (e) to (h). Profiles are obtained at 1 A m−2 for which tmax = 10.92 h.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    50,
+    566,
+    681
+   ],
+   "w": 2529,
+   "h": 3000,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "느린 방전 (1 A/m²) 의 입자 속 SOC 지도 · 거의 고름",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 12,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. SOC profiles along active particle radii, rm and active particles position, x in the negative electrode (m = n) (a) to (d), and in the positive electrode (m = p) (e) to (h). Profiles are obtained at 12 A m−2 for which tmax = 41.39 min.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    72,
+    566,
+    730
+   ],
+   "w": 2425,
+   "h": 3000,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "빠른 방전 (12 A/m²) 의 입자 속 SOC 지도 · HC 한가운데의 Na 가 못 나옴 · 색 막대는 0.2–0.8 에서 잘림",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 13,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Profiles of the electrolyte current density, i2 at different positions, x and% discharge time. The i2 profiles are normalized with respect to the applied current iapp and compared with the voltage profile of the NVPF cathode. (a) and (b) i2/iapp and NVPF voltage profiles at 1 A m−2 respectively. (c) and (d) i2/iapp and NVPF voltage profiles at 12 A m−2 respectively. The stair-case voltage profile of the NVPF electrode results in the nonlinear i2 profile in the cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    50,
+    566,
+    490
+   ],
+   "w": 2957,
+   "h": 2446,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전해질 속 전류의 몫과 양극 EMF 의 계단",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 14,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Ragone plot of the HC//NVPF SIB showing the simulation (blue) and experimental (black) results.",
+   "rotated_deg": 0,
+   "bbox": [
+    122,
+    50,
+    472,
+    327
+   ],
+   "w": 1946,
+   "h": 1540,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "에너지–출력 · 가장 빠른 점 (24 A/m² 로 읽힘) 에서 모형이 실험보다 높음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fA1",
+   "kind": "figure",
+   "label": "A1",
+   "page": 15,
+   "file": "fig_A1.png",
+   "caption": "Fig. A1. HC electrode parameters from the P2D GITT model (symbols) and from the optimized full cell P2D model (solid line) as function of the intercalated Na+ concentration, c1,n. The diffusion coefficient in HC, D1,n (a) and the kinetic rate constant, kn (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    418,
+    566,
+    749
+   ],
+   "w": 2957,
+   "h": 1840,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "HC 의 D · k: 점 (GITT) → 선 (맞춘 뒤) 이 2.07 배 · 6.0 배로 고름 (판독)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fA2",
+   "kind": "figure",
+   "label": "A2",
+   "page": 16,
+   "file": "fig_A2.png",
+   "caption": "Fig. A2. NVPF positive electrode parameters from the P2D GITT model (symbols) and from the optimized full cell P2D model (solid line) as function of the intercalated Na+ concentration, c1,p. The diffusion coefficient in NVPF, D1,p (a) and kinetic rate constant, kn (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    66,
+    566,
+    403
+   ],
+   "w": 2957,
+   "h": 1873,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "NVPF 의 D · k: 3.7 배 · 5.0 배로 고름 (판독)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fA3",
+   "kind": "figure",
+   "label": "A3",
+   "page": 16,
+   "file": "fig_A3.png",
+   "caption": "Fig. A3. Electrolyte properties of NaPF6 salt dissolved in EC0.5:PC0.5 (w/w) solvent from the AEM (symbols) and from the optimized P2D model (solid line) as function of the salt concentration, c2. The diffusion coefficient in the electrolyte, D2 (a) and the electrolyte conductivity, κ (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    430,
+    566,
+    734
+   ],
+   "w": 2957,
+   "h": 1690,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "액체의 확산 계수: 맞춘 선이 AEM 의 0.17–0.45 배 (판독) · 전도도는 그대로",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. Development of the electrolyte concentration (c2) profiles inside the SIB stack during discharging at 1 A m−2 (a) and at 12 A m−2 (b) as a function of position (x) and discharge time (t). The concentration shown in (a) is magnified in comparison to that shown in Fig. 5a in order to visualize the waves in the concentration profile even during low current discharging.",
+   "rotated_deg": 0,
+   "bbox": [
+    174,
+    340,
+    440,
+    696
+   ],
+   "w": 2662,
+   "h": 2326,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "그림 5 를 키운 것 (그림은 SI p.1 · 설명은 SI p.2)",
+   "parts": [
+    {
+     "src": "si.pdf",
+     "page": 1,
+     "bbox": [
+      174,
+      340,
+      440,
+      696
+     ]
+    },
+    {
+     "src": "si.pdf",
+     "page": 2,
+     "bbox": [
+      68,
+      70,
+      547,
+      130
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Effect of the low electrolyte concentration in the positive electrode. Development of the electrolyte concentration, c2 (a), electrolyte potential, ϕ2 (b) and charge transfer overpotential ηct,p (c) at different indicated positions in the positive electrode as a function of time during high current (12 A m−2) discharge. At the positive electrode/current collector interface (green line), a low c2 = 3.7 mol m−3 is recorded between 20 to 30 minutes, which results in a low ϕ2 and a drop in ηct,p.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    132,
+    547,
+    712
+   ],
+   "w": 2502,
+   "h": 3000,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "양극 세 자리의 농도 · 액체 전위 · 과전압 · 3.7 mol/m³ 의 자리",
+   "parts": [
+    {
+     "src": "si.pdf",
+     "page": 2,
+     "bbox": [
+      68,
+      132,
+      547,
+      712
+     ]
+    },
+    {
+     "src": "si.pdf",
+     "page": 3,
+     "bbox": [
+      68,
+      70,
+      547,
+      102
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Evolution of the difference in surface concentration and surface concentration at the anode and cathode particles. (a) and (b) HC and NVPF particles at the discharge rate of 1 A m−2, respectively. (c) and (d) HC and NVPF particles at the discharge rate of 12 A m−2, respectively. …",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    120,
+    552,
+    690
+   ],
+   "w": 2502,
+   "h": 3000,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자 겉 − 평균 농도의 시간 변화 · 축 이름이 네 칸 다 양극 (p) 으로 찍혀 있음",
+   "parts": [
+    {
+     "src": "si.pdf",
+     "page": 3,
+     "bbox": [
+      68,
+      120,
+      552,
+      690
+     ]
+    },
+    {
+     "src": "si.pdf",
+     "page": 4,
+     "bbox": [
+      68,
+      70,
+      547,
+      102
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Average interfacial flux, jn distribution in the negative electrode and positive electrode. (a) and (b) average jn in negative and positive electrode at the discharge rate of 1 A m−2, respectively. (c) and (d) average jn in negative and positive electrode at the discharge rate of 12 A m−2, respectively. …",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    143,
+    560,
+    694
+   ],
+   "w": 2463,
+   "h": 3000,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭에 캡션이 빠지거나 잘려 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "반응 흐름의 두께 방향 분포 · 음극은 고르고 양극은 물결침",
+   "parts": [
+    {
+     "src": "si.pdf",
+     "page": 4,
+     "bbox": [
+      68,
+      143,
+      560,
+      694
+     ]
+    },
+    {
+     "src": "si.pdf",
+     "page": 5,
+     "bbox": [
+      68,
+      70,
+      547,
+      115
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 한 장씩 열어 봄 (글자 · 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table 1. Simulation errors obtained at different (dis)charging rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    330,
+    55,
+    532,
+    145
+   ],
+   "w": 1123,
+   "h": 501,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭을 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "율 넷의 오차: V_bat % 와 평균 절대 오차 (V_bat · V_p · V_n mV)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "tA1",
+   "kind": "table",
+   "label": "A1",
+   "page": 15,
+   "file": "tab_A1.png",
+   "caption": "Table A1. Parameters used in the model.",
+   "rotated_deg": 0,
+   "bbox": [
+    140,
+    169,
+    452,
+    412
+   ],
+   "w": 1735,
+   "h": 1351,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 도구 크롭을 다시 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "상수 매개변수 23 줄과 출처 칸 ([27] · [39] · [65] · optimization)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_1",
+   "kind": "equation",
+   "label": "eq_1",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "Eq. (1) (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    629,
+    565,
+    703
+   ],
+   "w": 1451,
+   "h": 412,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자 속 Na 의 확산 (농도에 따라 바뀌는 D)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_2_3",
+   "kind": "equation",
+   "label": "eq_2_3",
+   "page": 3,
+   "file": "eq_2_3.png",
+   "caption": "Eq. (2 · 3) (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    512,
+    296,
+    571
+   ],
+   "w": 1451,
+   "h": 329,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자 겉과 한가운데의 경계 조건",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_4",
+   "kind": "equation",
+   "label": "eq_4",
+   "page": 3,
+   "file": "eq_4.png",
+   "caption": "Eq. (4) (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    630,
+    296,
+    647
+   ],
+   "w": 1451,
+   "h": 95,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자의 처음 농도",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_5",
+   "kind": "equation",
+   "label": "eq_5",
+   "page": 3,
+   "file": "eq_5.png",
+   "caption": "Eq. (5) (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    613,
+    565,
+    680
+   ],
+   "w": 1451,
+   "h": 373,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "버틀러–폴머 (겉 · 평균 농도와 c2 가 든 꼴)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_6",
+   "kind": "equation",
+   "label": "eq_6",
+   "page": 4,
+   "file": "eq_6.png",
+   "caption": "Eq. (6) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    78,
+    296,
+    109
+   ],
+   "w": 1451,
+   "h": 173,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "교환 흐름 j0 = F·k·(…)^α",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_7",
+   "kind": "equation",
+   "label": "eq_7",
+   "page": 4,
+   "file": "eq_7.png",
+   "caption": "Eq. (7) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    123.3,
+    296,
+    152
+   ],
+   "w": 1451,
+   "h": 160,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전하 이동 과전압 — 막 저항 항이 없음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_8",
+   "kind": "equation",
+   "label": "eq_8",
+   "page": 4,
+   "file": "eq_8.png",
+   "caption": "Eq. (8) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    281,
+    296,
+    297
+   ],
+   "w": 1451,
+   "h": 89,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전체 전류 = 전자 전류 + 이온 전류",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_9",
+   "kind": "equation",
+   "label": "eq_9",
+   "page": 4,
+   "file": "eq_9.png",
+   "caption": "Eq. (9) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    309,
+    296,
+    338
+   ],
+   "w": 1451,
+   "h": 162,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "분리막에서는 이온 전류만",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_10_11",
+   "kind": "equation",
+   "label": "eq_10_11",
+   "page": 4,
+   "file": "eq_10_11.png",
+   "caption": "Eq. (10 · 11) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    340,
+    296,
+    419
+   ],
+   "w": 1451,
+   "h": 440,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "집전체에서는 전자 전류만",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_12",
+   "kind": "equation",
+   "label": "eq_12",
+   "page": 4,
+   "file": "eq_12.png",
+   "caption": "Eq. (12) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    443,
+    296,
+    471
+   ],
+   "w": 1451,
+   "h": 156,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전극 속 옴 법칙",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_13",
+   "kind": "equation",
+   "label": "eq_13",
+   "page": 4,
+   "file": "eq_13.png",
+   "caption": "Eq. (13) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    507,
+    296,
+    533
+   ],
+   "w": 1451,
+   "h": 146,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "이온 전류의 기울기 = a·F·j",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_14",
+   "kind": "equation",
+   "label": "eq_14",
+   "page": 4,
+   "file": "eq_14.png",
+   "caption": "Eq. (14) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    545.3,
+    296,
+    596
+   ],
+   "w": 1451,
+   "h": 283,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자 부피당 겉넓이",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_15",
+   "kind": "equation",
+   "label": "eq_15",
+   "page": 4,
+   "file": "eq_15.png",
+   "caption": "Eq. (15) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    84,
+    565,
+    109
+   ],
+   "w": 1451,
+   "h": 140,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "액체 속 전류: 이동 + 확산 (1 − 2t₊)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_16",
+   "kind": "equation",
+   "label": "eq_16",
+   "page": 4,
+   "file": "eq_16.png",
+   "caption": "Eq. (16) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    202,
+    565,
+    218
+   ],
+   "w": 1451,
+   "h": 90,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "액체 전위의 기준",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_17",
+   "kind": "equation",
+   "label": "eq_17",
+   "page": 4,
+   "file": "eq_17.png",
+   "caption": "Eq. (17) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    327,
+    565,
+    382
+   ],
+   "w": 1451,
+   "h": 307,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "전극 속 염의 보존 — 왼쪽에 기공 몫이 없음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_18",
+   "kind": "equation",
+   "label": "eq_18",
+   "page": 4,
+   "file": "eq_18.png",
+   "caption": "Eq. (18) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    386,
+    565,
+    431
+   ],
+   "w": 1451,
+   "h": 251,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "분리막 속 염의 보존",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_19_20",
+   "kind": "equation",
+   "label": "eq_19_20",
+   "page": 4,
+   "file": "eq_19_20.png",
+   "caption": "Eq. (19 · 20) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    551,
+    565,
+    613
+   ],
+   "w": 1451,
+   "h": 345,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "양 끝에서 염의 흐름 0",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_21",
+   "kind": "equation",
+   "label": "eq_21",
+   "page": 4,
+   "file": "eq_21.png",
+   "caption": "Eq. (21) (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    684,
+    565,
+    702
+   ],
+   "w": 1451,
+   "h": 100,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "처음 염 농도",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_22_23",
+   "kind": "equation",
+   "label": "eq_22_23",
+   "page": 5,
+   "file": "eq_22_23.png",
+   "caption": "Eq. (22 · 23) (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    369,
+    296,
+    411
+   ],
+   "w": 1451,
+   "h": 234,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "브루그만 1.5 제곱 (κ · D2)",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_24",
+   "kind": "equation",
+   "label": "eq_24",
+   "page": 5,
+   "file": "eq_24.png",
+   "caption": "Eq. (24) (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    510,
+    296,
+    526
+   ],
+   "w": 1451,
+   "h": 90,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "기공까지 넣은 농도 c2,m = ε·c2",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_25",
+   "kind": "equation",
+   "label": "eq_25",
+   "page": 5,
+   "file": "eq_25.png",
+   "caption": "Eq. (25) (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    420,
+    565,
+    472
+   ],
+   "w": 1451,
+   "h": 290,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "경계의 보존 — 왼쪽에 기공 몫이 들어 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_26_27",
+   "kind": "equation",
+   "label": "eq_26_27",
+   "page": 5,
+   "file": "eq_26_27.png",
+   "caption": "Eq. (26 · 27) (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    677,
+    565,
+    725
+   ],
+   "w": 1451,
+   "h": 267,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "두 전극을 푸는 조건",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_28",
+   "kind": "equation",
+   "label": "eq_28",
+   "page": 6,
+   "file": "eq_28.png",
+   "caption": "Eq. (28) (p.6)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    558,
+    296,
+    574
+   ],
+   "w": 1451,
+   "h": 89,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "셀 전압: 접촉 저항 × 전류 밀도",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_29",
+   "kind": "equation",
+   "label": "eq_29",
+   "page": 6,
+   "file": "eq_29.png",
+   "caption": "Eq. (29) (p.6)",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    734,
+    296,
+    749
+   ],
+   "w": 1451,
+   "h": 85,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "양극 전위 — A_cc 가 곱해져 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_30",
+   "kind": "equation",
+   "label": "eq_30",
+   "page": 6,
+   "file": "eq_30.png",
+   "caption": "Eq. (30) (p.6)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    310,
+    565,
+    325
+   ],
+   "w": 1451,
+   "h": 84,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "음극 전위 — A_cc 가 곱해져 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "eq_31_32",
+   "kind": "equation",
+   "label": "eq_31_32",
+   "page": 9,
+   "file": "eq_31_32.png",
+   "caption": "Eq. (31 · 32) (p.9)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    480,
+    565,
+    536
+   ],
+   "w": 1451,
+   "h": 312,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 번호 식을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "두 전극의 SOC 정의",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "txt_p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "p.1 — 초록",
+   "rotated_deg": 0,
+   "bbox": [
+    196,
+    305,
+    565,
+    454
+   ],
+   "w": 2051,
+   "h": 829,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "\"highly accurate in predicting\" 이라는 말",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p2_model_scope",
+   "kind": "text",
+   "label": "txt_p2_model_scope",
+   "page": 2,
+   "file": "txt_p2_model_scope.png",
+   "caption": "p.2 — 등온 P2D 의 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    489,
+    565,
+    596
+   ],
+   "w": 1451,
+   "h": 596,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "구 입자 · 고른 크기 · 변수",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p3_F_constant",
+   "kind": "text",
+   "label": "txt_p3_F_constant",
+   "page": 3,
+   "file": "txt_p3_F_constant.png",
+   "caption": "p.3 — 식 5 의 기호",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    684,
+    565,
+    749
+   ],
+   "w": 1451,
+   "h": 362,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "F 가 95,485 로 찍혀 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p4_k_unit",
+   "kind": "text",
+   "label": "txt_p4_k_unit",
+   "page": 4,
+   "file": "txt_p4_k_unit.png",
+   "caption": "p.4 — j0 의 식과 k 의 단위",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    55,
+    296,
+    135
+   ],
+   "w": 1451,
+   "h": 445,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "k 의 단위 m^2.5 mol^-1.5 s^-1",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p4_dilute_solution",
+   "kind": "text",
+   "label": "txt_p4_dilute_solution",
+   "page": 4,
+   "file": "txt_p4_dilute_solution.png",
+   "caption": "p.4 — 묽은 용액 이론을 쓴 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    663,
+    296,
+    749
+   ],
+   "w": 1451,
+   "h": 625,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "이온쌍이 많지 않다는 말 [39]",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 4,
+     "bbox": [
+      35,
+      663,
+      296,
+      749
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 4,
+     "bbox": [
+      304,
+      55,
+      565,
+      79
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p4_D2_definition",
+   "kind": "text",
+   "label": "txt_p4_D2_definition",
+   "page": 4,
+   "file": "txt_p4_D2_definition.png",
+   "caption": "p.4 — D2 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    435,
+    565,
+    505
+   ],
+   "w": 1451,
+   "h": 390,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "두 이온 확산 계수의 조화 평균",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p5_bruggeman",
+   "kind": "text",
+   "label": "txt_p5_bruggeman",
+   "page": 5,
+   "file": "txt_p5_bruggeman.png",
+   "caption": "p.5 — 1.5 제곱에 든 기공 하나",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    466,
+    296,
+    655
+   ],
+   "w": 1451,
+   "h": 1051,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "c2 를 쓰는 까닭 · σ_eff 에는 안 씀",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p6_validation_scheme",
+   "kind": "text",
+   "label": "txt_p6_validation_scheme",
+   "page": 6,
+   "file": "txt_p6_validation_scheme.png",
+   "caption": "p.6 — 접촉 저항의 출처와 전극 전위로 견주는 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    574,
+    296,
+    749
+   ],
+   "w": 1451,
+   "h": 974,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "V_bat 은 두 전위가 틀려도 맞을 수 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p6_parameters_start",
+   "kind": "text",
+   "label": "txt_p6_parameters_start",
+   "page": 6,
+   "file": "txt_p6_parameters_start.png",
+   "caption": "p.6 — 잰 값은 출발점",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    359,
+    565,
+    581
+   ],
+   "w": 1451,
+   "h": 1234,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "정의가 달라 그대로는 안 맞는다는 말",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p7_parameter_sources",
+   "kind": "text",
+   "label": "txt_p7_parameter_sources",
+   "page": 7,
+   "file": "txt_p7_parameter_sources.png",
+   "caption": "p.7 — D · k · D2 · κ · t₊ 의 출처",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    547,
+    296,
+    726
+   ],
+   "w": 1451,
+   "h": 996,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "GITT + P2D · AEM + 실험 [39]",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p7_genetic_algorithm",
+   "kind": "text",
+   "label": "txt_p7_genetic_algorithm",
+   "page": 7,
+   "file": "txt_p7_genetic_algorithm.png",
+   "caption": "p.7 — 맞춘 법",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    725,
+    296,
+    747
+   ],
+   "w": 1451,
+   "h": 842,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "RMSE · 유전 알고리듬 · 두 단계 · 배율",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 7,
+     "bbox": [
+      35,
+      725,
+      296,
+      747
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 7,
+     "bbox": [
+      304,
+      547,
+      565,
+      674
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p8_errors",
+   "kind": "text",
+   "label": "txt_p8_errors",
+   "page": 8,
+   "file": "txt_p8_errors.png",
+   "caption": "p.8 — 견준 결과",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    171,
+    296,
+    310
+   ],
+   "w": 1451,
+   "h": 969,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "가장 큰 오차 1.47 % = 48.1 mV",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 8,
+     "bbox": [
+      35,
+      171,
+      296,
+      310
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 8,
+     "bbox": [
+      304,
+      161,
+      565,
+      194
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p9_depletion",
+   "kind": "text",
+   "label": "txt_p9_depletion",
+   "page": 9,
+   "file": "txt_p9_depletion.png",
+   "caption": "p.9 — 양극의 고갈",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    139,
+    296,
+    341
+   ],
+   "w": 1451,
+   "h": 1123,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "최저 3.7 mol/m³ · 25 분쯤",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p9_particle_gradients",
+   "kind": "text",
+   "label": "txt_p9_particle_gradients",
+   "page": 9,
+   "file": "txt_p9_particle_gradients.png",
+   "caption": "p.9 — 겉과 평균의 차",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    707.6,
+    296,
+    752
+   ],
+   "w": 1451,
+   "h": 1288,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "HC 3.5 · NVPF 2 kmol/m³ · 확산 시간 1 · 2 h 는 [27]",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 9,
+     "bbox": [
+      35,
+      707.6,
+      296,
+      752
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 9,
+     "bbox": [
+      304,
+      55,
+      565,
+      240
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p10_hc_core",
+   "kind": "text",
+   "label": "txt_p10_hc_core",
+   "page": 10,
+   "file": "txt_p10_hc_core.png",
+   "caption": "p.10 — HC 한가운데의 SOC",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    619,
+    296,
+    749
+   ],
+   "w": 1451,
+   "h": 860,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "입자가 너무 크다는 풀이",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 10,
+     "bbox": [
+      35,
+      619,
+      296,
+      749
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 10,
+     "bbox": [
+      304,
+      619,
+      565,
+      641
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p13_ragone_deviation",
+   "kind": "text",
+   "label": "txt_p13_ragone_deviation",
+   "page": 13,
+   "file": "txt_p13_ragone_deviation.png",
+   "caption": "p.13 — 1 시간 율보다 빠르면 벌어짐",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    566,
+    565,
+    704
+   ],
+   "w": 1451,
+   "h": 768,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "상전이를 안 넣은 탓일 수 있음",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p14_conclusions",
+   "kind": "text",
+   "label": "txt_p14_conclusions",
+   "page": 14,
+   "file": "txt_p14_conclusions.png",
+   "caption": "p.14 — 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    443,
+    296,
+    749
+   ],
+   "w": 1451,
+   "h": 2192,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "한계 셋 · 앞으로의 일 (수명 예측 · 온도 · 여러 상)",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 14,
+     "bbox": [
+      35,
+      443,
+      296,
+      749
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 14,
+     "bbox": [
+      304,
+      341,
+      565,
+      427
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p15_parameter_differences",
+   "kind": "text",
+   "label": "txt_p15_parameter_differences",
+   "page": 15,
+   "file": "txt_p15_parameter_differences.png",
+   "caption": "p.15 — 맞춘 값이 GITT 값보다 높은 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    56,
+    296,
+    152
+   ],
+   "w": 1451,
+   "h": 1080,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "\"could be\" · 모형 불확실 · 빠른 방전의 온도",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 15,
+     "bbox": [
+      35,
+      56,
+      296,
+      152
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 15,
+     "bbox": [
+      304,
+      56,
+      565,
+      152
+     ]
+    }
+   ],
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  },
+  {
+   "key": "txt_p17_D2_difference",
+   "kind": "text",
+   "label": "txt_p17_D2_difference",
+   "page": 17,
+   "file": "txt_p17_D2_difference.png",
+   "caption": "p.17 — D2 가 AEM 보다 낮다",
+   "rotated_deg": 0,
+   "bbox": [
+    35,
+    56,
+    296,
+    110
+   ],
+   "w": 1451,
+   "h": 301,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-46: 근거 문단을 손으로 자름 (쪽 머리글 제외)",
+   "viewed": true,
+   "meaning": "더 재야 한다는 유보",
+   "viewed_how": "2026-12-31 듀엣2 (SIB-46): 자른 뒤 글자가 읽히는 크기의 모음으로 열어 봄 (글자 · 가장자리 확인)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
