@@ -1,0 +1,472 @@
+figure,series,x_name,x,x_unit,y_name,y,y_unit,err,note
+Fig. 4B,Pristine,component,(i),,normalized 31P peak area,3.2,a.u.,0.5,pristine (i) 는 (iv) 표식과 겹쳐 합 100 에서 되돌림
+Fig. 4B,Pristine,component,(ii),,normalized 31P peak area,37.4,a.u.,0.5,
+Fig. 4B,Pristine,component,(iii),,normalized 31P peak area,59.4,a.u.,0.5,
+Fig. 4B,Pristine,component,(iv),,normalized 31P peak area,0,a.u.,0.5,
+Fig. 4B,EtOH,component,(i),,normalized 31P peak area,2.0,a.u.,0.5,
+Fig. 4B,EtOH,component,(ii),,normalized 31P peak area,27.7,a.u.,0.5,
+Fig. 4B,EtOH,component,(iii),,normalized 31P peak area,57.4,a.u.,0.5,
+Fig. 4B,EtOH,component,(iv),,normalized 31P peak area,12.4,a.u.,0.5,
+Fig. 4B,R_3.7V,component,(i),,normalized 31P peak area,2.0,a.u.,0.5,
+Fig. 4B,R_3.7V,component,(ii),,normalized 31P peak area,28.0,a.u.,0.5,
+Fig. 4B,R_3.7V,component,(iii),,normalized 31P peak area,57.2,a.u.,0.5,
+Fig. 4B,R_3.7V,component,(iv),,normalized 31P peak area,12.6,a.u.,0.5,
+Fig. 4B,R_4.1V,component,(i),,normalized 31P peak area,1.4,a.u.,0.5,
+Fig. 4B,R_4.1V,component,(ii),,normalized 31P peak area,24.3,a.u.,0.5,
+Fig. 4B,R_4.1V,component,(iii),,normalized 31P peak area,53.4,a.u.,0.5,
+Fig. 4B,R_4.1V,component,(iv),,normalized 31P peak area,20.3,a.u.,0.5,
+Fig. 5A,Pristine,T,60,C,ln(sigma*T),7.786,ln(mS/cm K),0.03,sigma = 7.221 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,50,C,ln(sigma*T),7.369,ln(mS/cm K),0.03,sigma = 4.91 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,40,C,ln(sigma*T),6.945,ln(mS/cm K),0.03,sigma = 3.313 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,30,C,ln(sigma*T),6.447,ln(mS/cm K),0.03,sigma = 2.081 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,25,C,ln(sigma*T),6.194,ln(mS/cm K),0.03,sigma = 1.643 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,20,C,ln(sigma*T),5.941,ln(mS/cm K),0.03,sigma = 1.298 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,10,C,ln(sigma*T),5.358,ln(mS/cm K),0.03,sigma = 0.7498 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,0,C,ln(sigma*T),4.743,ln(mS/cm K),0.03,sigma = 0.4204 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,-10,C,ln(sigma*T),4.098,ln(mS/cm K),0.03,sigma = 0.2288 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,-20,C,ln(sigma*T),3.384,ln(mS/cm K),0.03,sigma = 0.1164 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,-30,C,ln(sigma*T),2.631,ln(mS/cm K),0.03,sigma = 0.05711 mS/cm [카드 산술]
+Fig. 5A,Pristine,T,-40,C,ln(sigma*T),1.849,ln(mS/cm K),0.03,sigma = 0.02724 mS/cm [카드 산술]
+Fig. 5A,EtOH,T,60,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,50,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,40,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,30,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,25,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,20,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,10,C,ln(sigma*T),,ln(mS/cm K),,다른 표식에 가려 읽지 못함
+Fig. 5A,EtOH,T,0,C,ln(sigma*T),4.372,ln(mS/cm K),0.06,sigma = 0.2898 mS/cm [카드 산술]
+Fig. 5A,EtOH,T,-10,C,ln(sigma*T),3.59,ln(mS/cm K),0.06,sigma = 0.1378 mS/cm [카드 산술]
+Fig. 5A,EtOH,T,-20,C,ln(sigma*T),2.725,ln(mS/cm K),0.03,sigma = 0.06029 mS/cm [카드 산술]
+Fig. 5A,EtOH,T,-30,C,ln(sigma*T),1.833,ln(mS/cm K),0.03,sigma = 0.02571 mS/cm [카드 산술]
+Fig. 5A,EtOH,T,-40,C,ln(sigma*T),0.954,ln(mS/cm K),0.03,sigma = 0.01114 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,60,C,ln(sigma*T),7.931,ln(mS/cm K),0.03,sigma = 8.354 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,50,C,ln(sigma*T),7.443,ln(mS/cm K),0.03,sigma = 5.283 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,40,C,ln(sigma*T),6.93,ln(mS/cm K),0.03,sigma = 3.266 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,30,C,ln(sigma*T),6.371,ln(mS/cm K),0.03,sigma = 1.928 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,25,C,ln(sigma*T),6.029,ln(mS/cm K),0.03,sigma = 1.394 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,20,C,ln(sigma*T),5.705,ln(mS/cm K),0.03,sigma = 1.025 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,10,C,ln(sigma*T),5.017,ln(mS/cm K),0.03,sigma = 0.5329 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,0,C,ln(sigma*T),4.255,ln(mS/cm K),0.03,sigma = 0.2578 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,-10,C,ln(sigma*T),3.448,ln(mS/cm K),0.03,sigma = 0.1194 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,-20,C,ln(sigma*T),2.613,ln(mS/cm K),0.03,sigma = 0.05388 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,-30,C,ln(sigma*T),1.722,ln(mS/cm K),0.03,sigma = 0.023 mS/cm [카드 산술]
+Fig. 5A,R_3.7V,T,-40,C,ln(sigma*T),0.84,ln(mS/cm K),0.03,sigma = 0.00994 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,60,C,ln(sigma*T),8.092,ln(mS/cm K),0.03,sigma = 9.813 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,50,C,ln(sigma*T),7.6,ln(mS/cm K),0.03,sigma = 6.181 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,40,C,ln(sigma*T),7.012,ln(mS/cm K),0.03,sigma = 3.545 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,30,C,ln(sigma*T),6.341,ln(mS/cm K),0.03,sigma = 1.871 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,25,C,ln(sigma*T),6.009,ln(mS/cm K),0.03,sigma = 1.366 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,20,C,ln(sigma*T),5.694,ln(mS/cm K),0.03,sigma = 1.013 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,10,C,ln(sigma*T),4.969,ln(mS/cm K),0.03,sigma = 0.5081 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,0,C,ln(sigma*T),4.221,ln(mS/cm K),0.03,sigma = 0.2493 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,-10,C,ln(sigma*T),3.377,ln(mS/cm K),0.03,sigma = 0.1112 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,-20,C,ln(sigma*T),2.433,ln(mS/cm K),0.03,sigma = 0.04499 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,-30,C,ln(sigma*T),1.427,ln(mS/cm K),0.03,sigma = 0.01713 mS/cm [카드 산술]
+Fig. 5A,R_4.1V,T,-40,C,ln(sigma*T),0.39,ln(mS/cm K),0.03,sigma = 0.00634 mS/cm [카드 산술]
+Fig. 5C,Pristine,T,25,C,sigma_ion total,1.656,mS/cm,0.01,
+Fig. 5C,Pristine,,,,Ea EIS,0.398,eV,0.005,
+Fig. 5C,Pristine,,,,Ea NMR HT,0.322,eV,0.005,Fig. S23 인쇄값 0.32
+Fig. 5C,Pristine,,,,Ea NMR LT,0.138,eV,0.005,"Fig. S23 인쇄 beta x Ea,HT = 0.138"
+Fig. 5C,EtOH,T,25,C,sigma_ion total,1.478,mS/cm,0.01,
+Fig. 5C,EtOH,,,,Ea EIS,0.478,eV,0.005,
+Fig. 5C,EtOH,,,,Ea NMR HT,0.267,eV,0.005,Fig. S23 인쇄값 0.27
+Fig. 5C,EtOH,,,,Ea NMR LT,0.121,eV,0.005,"Fig. S23 인쇄 beta x Ea,HT = 0.119"
+Fig. 5C,R_3.7V,T,25,C,sigma_ion total,1.428,mS/cm,0.01,
+Fig. 5C,R_3.7V,,,,Ea EIS,0.482,eV,0.005,
+Fig. 5C,R_3.7V,,,,Ea NMR HT,0.282,eV,0.005,Fig. S23 인쇄값 0.29
+Fig. 5C,R_3.7V,,,,Ea NMR LT,0.108,eV,0.005,"Fig. S23 인쇄 beta x Ea,HT = 0.113"
+Fig. 5C,R_4.1V,T,25,C,sigma_ion total,1.394,mS/cm,0.01,
+Fig. 5C,R_4.1V,,,,Ea EIS,0.518,eV,0.005,
+Fig. 5C,R_4.1V,,,,Ea NMR HT,0.23,eV,0.005,Fig. S23 인쇄값 0.23
+Fig. 5C,R_4.1V,,,,Ea NMR LT,0.118,eV,0.005,"Fig. S23 인쇄 beta x Ea,HT = 0.115"
+Fig. 5D,Pristine,T,-10,C,ln(R_bulk),6.192,ln(ohm),0.05,R = 489 ohm
+Fig. 5D,Pristine,T,-20,C,ln(R_bulk),6.774,ln(ohm),0.05,R = 875 ohm
+Fig. 5D,Pristine,T,-30,C,ln(R_bulk),7.301,ln(ohm),0.05,R = 1482 ohm
+Fig. 5D,Pristine,T,-40,C,ln(R_bulk),8.149,ln(ohm),0.05,R = 3460 ohm
+Fig. 5D,EtOH,T,-10,C,ln(R_bulk),6.572,ln(ohm),0.10,R = 715 ohm
+Fig. 5D,EtOH,T,-20,C,ln(R_bulk),7.2,ln(ohm),0.10,R = 1339 ohm
+Fig. 5D,EtOH,T,-30,C,ln(R_bulk),7.999,ln(ohm),0.10,R = 2978 ohm
+Fig. 5D,EtOH,T,-40,C,ln(R_bulk),8.89,ln(ohm),0.10,R = 7259 ohm
+Fig. 5D,R_3.7V,T,-10,C,ln(R_bulk),6.447,ln(ohm),0.05,R = 631 ohm
+Fig. 5D,R_3.7V,T,-20,C,ln(R_bulk),7.031,ln(ohm),0.05,R = 1131 ohm
+Fig. 5D,R_3.7V,T,-30,C,ln(R_bulk),7.797,ln(ohm),0.05,R = 2433 ohm
+Fig. 5D,R_3.7V,T,-40,C,ln(R_bulk),8.773,ln(ohm),0.05,R = 6458 ohm
+Fig. 5D,R_4.1V,T,-10,C,ln(R_bulk),6.511,ln(ohm),0.05,R = 672 ohm
+Fig. 5D,R_4.1V,T,-20,C,ln(R_bulk),7.065,ln(ohm),0.05,R = 1170 ohm
+Fig. 5D,R_4.1V,T,-30,C,ln(R_bulk),8.097,ln(ohm),0.05,R = 3285 ohm
+Fig. 5D,R_4.1V,T,-40,C,ln(R_bulk),8.817,ln(ohm),0.05,R = 6748 ohm
+Fig. 5E,Pristine,T,-10,C,ln(R_GB),5.376,ln(ohm),0.05,R = 216 ohm
+Fig. 5E,Pristine,T,-20,C,ln(R_GB),6.221,ln(ohm),0.05,R = 503 ohm
+Fig. 5E,Pristine,T,-30,C,ln(R_GB),7.154,ln(ohm),0.05,R = 1279 ohm
+Fig. 5E,Pristine,T,-40,C,ln(R_GB),7.71,ln(ohm),0.05,R = 2231 ohm
+Fig. 5E,EtOH,T,-10,C,ln(R_GB),6.271,ln(ohm),0.05,R = 529 ohm
+Fig. 5E,EtOH,T,-20,C,ln(R_GB),7.271,ln(ohm),0.05,R = 1438 ohm
+Fig. 5E,EtOH,T,-30,C,ln(R_GB),8.11,ln(ohm),0.05,R = 3328 ohm
+Fig. 5E,EtOH,T,-40,C,ln(R_GB),8.994,ln(ohm),0.05,R = 8055 ohm
+Fig. 5E,R_3.7V,T,-10,C,ln(R_GB),6.393,ln(ohm),0.05,R = 598 ohm
+Fig. 5E,R_3.7V,T,-20,C,ln(R_GB),7.449,ln(ohm),0.05,R = 1718 ohm
+Fig. 5E,R_3.7V,T,-30,C,ln(R_GB),8.361,ln(ohm),0.05,R = 4277 ohm
+Fig. 5E,R_3.7V,T,-40,C,ln(R_GB),9.139,ln(ohm),0.05,R = 9311 ohm
+Fig. 5E,R_4.1V,T,-10,C,ln(R_GB),6.636,ln(ohm),0.05,R = 762 ohm
+Fig. 5E,R_4.1V,T,-20,C,ln(R_GB),7.739,ln(ohm),0.05,R = 2296 ohm
+Fig. 5E,R_4.1V,T,-30,C,ln(R_GB),8.703,ln(ohm),0.05,R = 6021 ohm
+Fig. 5E,R_4.1V,T,-40,C,ln(R_GB),9.789,ln(ohm),0.05,R = 17836 ohm
+Fig. 6,Pristine,quantity,1st charge Q at 2.9 V,,Q,0.36,mAh/g,0.2,
+Fig. 6,Pristine,quantity,1st charge Q at 3.0 V,,Q,1.0,mAh/g,0.3,
+Fig. 6,Pristine,quantity,1st charge end,,Q,189.0,mAh/g,1,
+Fig. 6,Pristine,quantity,1st discharge end (axis position),,Q,55.3,mAh/g,1,
+Fig. 6,Pristine,quantity,2nd charge end,,Q,133.5,mAh/g,1,
+Fig. 6,Pristine,quantity,3rd charge end,,Q,129.8,mAh/g,1,
+Fig. 6,EtOH,quantity,1st charge Q at 2.9 V,,Q,0.87,mAh/g,0.2,
+Fig. 6,EtOH,quantity,1st charge Q at 3.0 V,,Q,1.7,mAh/g,0.3,
+Fig. 6,EtOH,quantity,1st charge end,,Q,181.4,mAh/g,1,
+Fig. 6,EtOH,quantity,1st discharge end (axis position),,Q,49.3,mAh/g,1,
+Fig. 6,EtOH,quantity,2nd charge end,,Q,137.2,mAh/g,1,
+Fig. 6,EtOH,quantity,3rd charge end,,Q,134.2,mAh/g,1,
+Fig. 6,R_3.7V,quantity,1st charge Q at 2.9 V,,Q,2.12,mAh/g,0.2,
+Fig. 6,R_3.7V,quantity,1st charge Q at 3.0 V,,Q,2.73,mAh/g,0.3,
+Fig. 6,R_3.7V,quantity,1st charge end,,Q,183.8,mAh/g,1,
+Fig. 6,R_3.7V,quantity,1st discharge end (axis position),,Q,56.3,mAh/g,1,
+Fig. 6,R_3.7V,quantity,2nd charge end,,Q,133.0,mAh/g,1,
+Fig. 6,R_3.7V,quantity,3rd charge end,,Q,132.3,mAh/g,1,
+Fig. 6,R_4.1V,quantity,1st charge Q at 2.9 V,,Q,7.36,mAh/g,0.2,
+Fig. 6,R_4.1V,quantity,1st charge Q at 3.0 V,,Q,8.42,mAh/g,0.3,
+Fig. 6,R_4.1V,quantity,1st charge end,,Q,189.3,mAh/g,1,
+Fig. 6,R_4.1V,quantity,1st discharge end (axis position),,Q,70.2,mAh/g,1,
+Fig. 6,R_4.1V,quantity,2nd charge end,,Q,127.0,mAh/g,1,
+Fig. 6,R_4.1V,quantity,3rd charge end,,Q,125.6,mAh/g,1,
+Fig. 8A,Pristine,cycle,1,,discharge capacity at C/20,142.8,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,2,,discharge capacity at C/20,140.2,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,3,,discharge capacity at C/20,140.2,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,4,,discharge capacity at C/20,140.1,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,5,,discharge capacity at C/20,140.4,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,6,,discharge capacity at C/10,122.8,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,7,,discharge capacity at C/10,125.1,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,8,,discharge capacity at C/10,127.3,mAh/g,3,표식이 가려짐
+Fig. 8A,Pristine,cycle,9,,discharge capacity at C/10,125.9,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,10,,discharge capacity at C/10,126.9,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,11,,discharge capacity at C/5,106.7,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,12,,discharge capacity at C/5,108.9,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,13,,discharge capacity at C/5,110.1,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,14,,discharge capacity at C/5,110.7,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,15,,discharge capacity at C/5,111.2,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,16,,discharge capacity at C/2,75.3,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,17,,discharge capacity at C/2,77.5,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,18,,discharge capacity at C/2,78.7,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,19,,discharge capacity at C/2,79.4,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,20,,discharge capacity at C/2,80.1,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,21,,discharge capacity at 1C,46.7,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,22,,discharge capacity at 1C,47.3,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,23,,discharge capacity at 1C,46.5,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,24,,discharge capacity at 1C,46.5,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,25,,discharge capacity at 1C,46.6,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,26,,discharge capacity at C/5 (return),113.0,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,27,,discharge capacity at C/5 (return),110.3,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,28,,discharge capacity at C/5 (return),110.2,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,29,,discharge capacity at C/5 (return),111.2,mAh/g,1.5,
+Fig. 8A,Pristine,cycle,30,,discharge capacity at C/5 (return),111.2,mAh/g,1.5,
+Fig. 8B,Pristine,cycle,1,,std of triplicate at C/20,3.94,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,2,,std of triplicate at C/20,4.88,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,3,,std of triplicate at C/20,5.19,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,4,,std of triplicate at C/20,5.45,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,5,,std of triplicate at C/20,5.65,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,6,,std of triplicate at C/10,5.79,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,7,,std of triplicate at C/10,5.87,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,8,,std of triplicate at C/10,5.9,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,9,,std of triplicate at C/10,6.01,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,10,,std of triplicate at C/10,6.07,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,11,,std of triplicate at C/5,6.3,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,12,,std of triplicate at C/5,6.44,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,13,,std of triplicate at C/5,6.74,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,14,,std of triplicate at C/5,6.75,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,15,,std of triplicate at C/5,6.84,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,16,,std of triplicate at C/2,4.38,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,17,,std of triplicate at C/2,5.15,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,18,,std of triplicate at C/2,5.55,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,19,,std of triplicate at C/2,5.88,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,20,,std of triplicate at C/2,6.07,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,21,,std of triplicate at 1C,3.01,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,22,,std of triplicate at 1C,3.55,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,23,,std of triplicate at 1C,4.12,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,24,,std of triplicate at 1C,4.51,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,25,,std of triplicate at 1C,4.85,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,26,,std of triplicate at C/5 (return),7.6,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,27,,std of triplicate at C/5 (return),6.43,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,28,,std of triplicate at C/5 (return),6.43,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,29,,std of triplicate at C/5 (return),6.54,mAh/g,0.1,
+Fig. 8B,Pristine,cycle,30,,std of triplicate at C/5 (return),6.54,mAh/g,0.1,
+Fig. 8A,EtOH,cycle,1,,discharge capacity at C/20,140.7,mAh/g,1,
+Fig. 8A,EtOH,cycle,2,,discharge capacity at C/20,137.4,mAh/g,1,
+Fig. 8A,EtOH,cycle,3,,discharge capacity at C/20,135.6,mAh/g,1,
+Fig. 8A,EtOH,cycle,4,,discharge capacity at C/20,134.5,mAh/g,1,
+Fig. 8A,EtOH,cycle,5,,discharge capacity at C/20,133.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,6,,discharge capacity at C/10,115.0,mAh/g,1,
+Fig. 8A,EtOH,cycle,7,,discharge capacity at C/10,116.6,mAh/g,1,
+Fig. 8A,EtOH,cycle,8,,discharge capacity at C/10,117.2,mAh/g,1,
+Fig. 8A,EtOH,cycle,9,,discharge capacity at C/10,117.7,mAh/g,1,
+Fig. 8A,EtOH,cycle,10,,discharge capacity at C/10,118.4,mAh/g,1,
+Fig. 8A,EtOH,cycle,11,,discharge capacity at C/5,98.5,mAh/g,3,표식이 가려짐
+Fig. 8A,EtOH,cycle,12,,discharge capacity at C/5,100.4,mAh/g,1,
+Fig. 8A,EtOH,cycle,13,,discharge capacity at C/5,101.8,mAh/g,1,
+Fig. 8A,EtOH,cycle,14,,discharge capacity at C/5,102.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,15,,discharge capacity at C/5,103.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,16,,discharge capacity at C/2,69.5,mAh/g,1,
+Fig. 8A,EtOH,cycle,17,,discharge capacity at C/2,71.7,mAh/g,1,
+Fig. 8A,EtOH,cycle,18,,discharge capacity at C/2,72.9,mAh/g,1,
+Fig. 8A,EtOH,cycle,19,,discharge capacity at C/2,73.5,mAh/g,1,
+Fig. 8A,EtOH,cycle,20,,discharge capacity at C/2,74.0,mAh/g,1,
+Fig. 8A,EtOH,cycle,21,,discharge capacity at 1C,39.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,22,,discharge capacity at 1C,40.5,mAh/g,1,
+Fig. 8A,EtOH,cycle,23,,discharge capacity at 1C,41.2,mAh/g,1,
+Fig. 8A,EtOH,cycle,24,,discharge capacity at 1C,41.6,mAh/g,1,
+Fig. 8A,EtOH,cycle,25,,discharge capacity at 1C,41.7,mAh/g,1,
+Fig. 8A,EtOH,cycle,26,,discharge capacity at C/5 (return),105.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,27,,discharge capacity at C/5 (return),103.3,mAh/g,1,
+Fig. 8A,EtOH,cycle,28,,discharge capacity at C/5 (return),103.6,mAh/g,1,
+Fig. 8A,EtOH,cycle,29,,discharge capacity at C/5 (return),103.9,mAh/g,1,
+Fig. 8A,EtOH,cycle,30,,discharge capacity at C/5 (return),103.9,mAh/g,1,
+Fig. 8B,EtOH,cycle,1,,std of triplicate at C/20,5.04,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,2,,std of triplicate at C/20,5.72,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,3,,std of triplicate at C/20,6.02,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,4,,std of triplicate at C/20,6.23,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,5,,std of triplicate at C/20,6.54,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,6,,std of triplicate at C/10,6.11,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,7,,std of triplicate at C/10,6.33,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,8,,std of triplicate at C/10,6.54,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,9,,std of triplicate at C/10,6.75,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,10,,std of triplicate at C/10,6.95,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,11,,std of triplicate at C/5,5.92,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,12,,std of triplicate at C/5,6.44,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,13,,std of triplicate at C/5,6.74,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,14,,std of triplicate at C/5,6.95,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,15,,std of triplicate at C/5,7.11,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,16,,std of triplicate at C/2,4.94,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,17,,std of triplicate at C/2,5.3,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,18,,std of triplicate at C/2,5.51,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,19,,std of triplicate at C/2,5.72,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,20,,std of triplicate at C/2,5.92,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,21,,std of triplicate at 1C,4.11,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,22,,std of triplicate at 1C,4.11,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,23,,std of triplicate at 1C,4.21,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,24,,std of triplicate at 1C,4.32,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,25,,std of triplicate at 1C,4.37,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,26,,std of triplicate at C/5 (return),8.19,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,27,,std of triplicate at C/5 (return),7.83,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,28,,std of triplicate at C/5 (return),7.88,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,29,,std of triplicate at C/5 (return),8.04,mAh/g,0.1,
+Fig. 8B,EtOH,cycle,30,,std of triplicate at C/5 (return),8.14,mAh/g,0.1,
+Fig. 8A,R_3.7V,cycle,1,,discharge capacity at C/20,144.0,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,2,,discharge capacity at C/20,143.0,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,3,,discharge capacity at C/20,142.9,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,4,,discharge capacity at C/20,142.9,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,5,,discharge capacity at C/20,142.6,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,6,,discharge capacity at C/10,124.5,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,7,,discharge capacity at C/10,126.4,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,8,,discharge capacity at C/10,127.5,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,9,,discharge capacity at C/10,128.0,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,10,,discharge capacity at C/10,128.5,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,11,,discharge capacity at C/5,105.7,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,12,,discharge capacity at C/5,107.9,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,13,,discharge capacity at C/5,109.2,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,14,,discharge capacity at C/5,109.7,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,15,,discharge capacity at C/5,110.3,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,16,,discharge capacity at C/2,72.5,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,17,,discharge capacity at C/2,74.6,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,18,,discharge capacity at C/2,75.9,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,19,,discharge capacity at C/2,77.1,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,20,,discharge capacity at C/2,77.8,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,21,,discharge capacity at 1C,42.4,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,22,,discharge capacity at 1C,43.1,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,23,,discharge capacity at 1C,43.6,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,24,,discharge capacity at 1C,43.7,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,25,,discharge capacity at 1C,44.2,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,26,,discharge capacity at C/5 (return),112.1,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,27,,discharge capacity at C/5 (return),111.2,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,28,,discharge capacity at C/5 (return),111.2,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,29,,discharge capacity at C/5 (return),110.8,mAh/g,1,
+Fig. 8A,R_3.7V,cycle,30,,discharge capacity at C/5 (return),110.8,mAh/g,1,
+Fig. 8B,R_3.7V,cycle,1,,std of triplicate at C/20,12.07,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,2,,std of triplicate at C/20,11.76,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,3,,std of triplicate at C/20,11.91,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,4,,std of triplicate at C/20,12.02,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,5,,std of triplicate at C/20,11.96,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,6,,std of triplicate at C/10,12.84,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,7,,std of triplicate at C/10,12.33,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,8,,std of triplicate at C/10,12.01,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,9,,std of triplicate at C/10,11.81,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,10,,std of triplicate at C/10,11.65,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,11,,std of triplicate at C/5,13.26,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,12,,std of triplicate at C/5,13.1,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,13,,std of triplicate at C/5,12.94,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,14,,std of triplicate at C/5,12.89,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,15,,std of triplicate at C/5,12.89,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,16,,std of triplicate at C/2,12.07,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,17,,std of triplicate at C/2,12.43,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,18,,std of triplicate at C/2,12.69,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,19,,std of triplicate at C/2,12.95,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,20,,std of triplicate at C/2,13.1,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,21,,std of triplicate at 1C,10.16,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,22,,std of triplicate at 1C,10.25,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,23,,std of triplicate at 1C,10.83,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,24,,std of triplicate at 1C,11.03,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,25,,std of triplicate at 1C,11.19,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,26,,std of triplicate at C/5 (return),13.51,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,27,,std of triplicate at C/5 (return),12.9,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,28,,std of triplicate at C/5 (return),12.89,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,29,,std of triplicate at C/5 (return),13.0,mAh/g,0.1,
+Fig. 8B,R_3.7V,cycle,30,,std of triplicate at C/5 (return),13.1,mAh/g,0.1,
+Fig. 8A,R_4.1V,cycle,1,,discharge capacity at C/20,150.5,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,2,,discharge capacity at C/20,149.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,3,,discharge capacity at C/20,148.9,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,4,,discharge capacity at C/20,148.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,5,,discharge capacity at C/20,147.0,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,6,,discharge capacity at C/10,126.2,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,7,,discharge capacity at C/10,126.0,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,8,,discharge capacity at C/10,125.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,9,,discharge capacity at C/10,124.6,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,10,,discharge capacity at C/10,123.6,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,11,,discharge capacity at C/5,97.4,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,12,,discharge capacity at C/5,98.2,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,13,,discharge capacity at C/5,98.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,14,,discharge capacity at C/5,98.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,15,,discharge capacity at C/5,98.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,16,,discharge capacity at C/2,55.1,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,17,,discharge capacity at C/2,56.9,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,18,,discharge capacity at C/2,58.0,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,19,,discharge capacity at C/2,58.5,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,20,,discharge capacity at C/2,58.5,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,21,,discharge capacity at 1C,21.7,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,22,,discharge capacity at 1C,22.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,23,,discharge capacity at 1C,22.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,24,,discharge capacity at 1C,22.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,25,,discharge capacity at 1C,22.3,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,26,,discharge capacity at C/5 (return),98.2,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,27,,discharge capacity at C/5 (return),97.1,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,28,,discharge capacity at C/5 (return),96.5,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,29,,discharge capacity at C/5 (return),96.0,mAh/g,1,
+Fig. 8A,R_4.1V,cycle,30,,discharge capacity at C/5 (return),95.4,mAh/g,1,
+Fig. 8B,R_4.1V,cycle,1,,std of triplicate at C/20,4.51,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,2,,std of triplicate at C/20,3.38,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,3,,std of triplicate at C/20,2.75,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,4,,std of triplicate at C/20,2.64,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,5,,std of triplicate at C/20,3.18,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,6,,std of triplicate at C/10,6.65,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,7,,std of triplicate at C/10,7.16,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,8,,std of triplicate at C/10,7.68,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,9,,std of triplicate at C/10,8.19,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,10,,std of triplicate at C/10,8.56,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,11,,std of triplicate at C/5,12.33,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,12,,std of triplicate at C/5,11.96,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,13,,std of triplicate at C/5,11.81,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,14,,std of triplicate at C/5,11.7,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,15,,std of triplicate at C/5,11.65,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,16,,std of triplicate at C/2,15.86,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,17,,std of triplicate at C/2,15.35,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,18,,std of triplicate at C/2,15.08,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,19,,std of triplicate at C/2,14.87,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,20,,std of triplicate at C/2,14.77,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,21,,std of triplicate at 1C,14.98,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,22,,std of triplicate at 1C,15.24,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,23,,std of triplicate at 1C,15.34,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,24,,std of triplicate at 1C,15.5,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,25,,std of triplicate at 1C,15.55,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,26,,std of triplicate at C/5 (return),11.55,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,27,,std of triplicate at C/5 (return),11.5,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,28,,std of triplicate at C/5 (return),11.4,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,29,,std of triplicate at C/5 (return),11.35,mAh/g,0.1,
+Fig. 8B,R_4.1V,cycle,30,,std of triplicate at C/5 (return),11.3,mAh/g,0.1,
+Fig. S38,Pristine discharge 1,log10 tau,-3.71,s,P_C peak height gamma,21.9,ohm,2,
+Fig. S38,Pristine discharge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),69.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,EtOH discharge 1,log10 tau,-3.32,s,P_C peak height gamma,31.2,ohm,2,
+Fig. S38,EtOH discharge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),97.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V discharge 1,log10 tau,-2.6,s,P_C peak height gamma,50.0,ohm,2,
+Fig. S38,R_3.7V discharge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),120.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V discharge 1,log10 tau,-2.24,s,P_C peak height gamma,213.0,ohm,2,
+Fig. S38,R_4.1V discharge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),197.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,Pristine discharge 2,log10 tau,-3.62,s,P_C peak height gamma,32.6,ohm,2,
+Fig. S38,Pristine discharge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),103.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,EtOH discharge 2,log10 tau,-3.3,s,P_C peak height gamma,45.9,ohm,2,
+Fig. S38,EtOH discharge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),136.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V discharge 2,log10 tau,-2.54,s,P_C peak height gamma,63.3,ohm,2,
+Fig. S38,R_3.7V discharge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),149.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V discharge 2,log10 tau,-2.25,s,P_C peak height gamma,253.1,ohm,2,
+Fig. S38,R_4.1V discharge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),229.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,Pristine discharge 3,log10 tau,-3.57,s,P_C peak height gamma,41.9,ohm,2,
+Fig. S38,Pristine discharge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),112.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,EtOH discharge 3,log10 tau,-3.18,s,P_C peak height gamma,59.3,ohm,2,
+Fig. S38,EtOH discharge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),167.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V discharge 3,log10 tau,-2.53,s,P_C peak height gamma,74.0,ohm,2,
+Fig. S38,R_3.7V discharge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),170.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V discharge 3,log10 tau,-2.14,s,P_C peak height gamma,338.6,ohm,2,
+Fig. S38,R_4.1V discharge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),266.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,Pristine charge 1,,,,P_C peak height,,ohm,,다른 곡선에 가려 읽지 못함
+Fig. S38,EtOH charge 1,log10 tau,-3.94,s,P_C peak height gamma,11.2,ohm,2,
+Fig. S38,EtOH charge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),41.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V charge 1,log10 tau,-3.09,s,P_C peak height gamma,13.9,ohm,2,
+Fig. S38,R_3.7V charge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),55.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V charge 1,log10 tau,-2.63,s,P_C peak height gamma,42.0,ohm,2,
+Fig. S38,R_4.1V charge 1,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),76.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,Pristine charge 2,log10 tau,-3.92,s,P_C peak height gamma,20.6,ohm,2,
+Fig. S38,Pristine charge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),62.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,EtOH charge 2,log10 tau,-3.56,s,P_C peak height gamma,25.9,ohm,2,
+Fig. S38,EtOH charge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),80.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V charge 2,log10 tau,-2.71,s,P_C peak height gamma,39.3,ohm,2,
+Fig. S38,R_3.7V charge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),99.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V charge 2,log10 tau,-2.41,s,P_C peak height gamma,137.1,ohm,2,
+Fig. S38,R_4.1V charge 2,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),149.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,Pristine charge 3,log10 tau,-3.8,s,P_C peak height gamma,29.9,ohm,2,
+Fig. S38,Pristine charge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),91.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,EtOH charge 3,log10 tau,-3.44,s,P_C peak height gamma,38.0,ohm,2,
+Fig. S38,EtOH charge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),110.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_3.7V charge 3,log10 tau,-2.66,s,P_C peak height gamma,50.0,ohm,2,
+Fig. S38,R_3.7V charge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),124.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S38,R_4.1V charge 3,log10 tau,-2.36,s,P_C peak height gamma,210.7,ohm,2,
+Fig. S38,R_4.1V charge 3,log10 tau window,-5 to -1.6,s,area = ln10 x integral gamma dlog10(tau),187.0,ohm,15,가려진 토막은 이어 그은 값 · 낮은 바탕 포함
+Fig. S39,Pristine discharge 1,,,,Z' at low-frequency minimum,164,ohm,3,
+Fig. S39,EtOH discharge 1,,,,Z' at low-frequency minimum,197,ohm,3,
+Fig. S39,R_3.7V discharge 1,,,,Z' at low-frequency minimum,213,ohm,3,
+Fig. S39,R_4.1V discharge 1,,,,Z' at low-frequency minimum,292,ohm,3,
+Fig. S39,Pristine discharge 2,,,,Z' at low-frequency minimum,193,ohm,3,
+Fig. S39,EtOH discharge 2,,,,Z' at low-frequency minimum,255,ohm,6,파란 점에 가려 꼬리 끝에서 어림
+Fig. S39,R_3.7V discharge 2,,,,Z' at low-frequency minimum,252,ohm,3,
+Fig. S39,R_4.1V discharge 2,,,,Z' at low-frequency minimum,323,ohm,3,
+Fig. S39,Pristine discharge 3,,,,Z' at low-frequency minimum,218,ohm,3,
+Fig. S39,EtOH discharge 3,,,,Z' at low-frequency minimum,293,ohm,3,
+Fig. S39,R_3.7V discharge 3,,,,Z' at low-frequency minimum,278,ohm,3,
+Fig. S39,R_4.1V discharge 3,,,,Z' at low-frequency minimum,358,ohm,3,
+Fig. S39,Pristine charge 1,,,,Z' at low-frequency minimum,,ohm,,가려서 읽지 못함
+Fig. S39,EtOH charge 1,,,,Z' at low-frequency minimum,,ohm,,가려서 읽지 못함
+Fig. S39,R_3.7V charge 1,,,,Z' at low-frequency minimum,127,ohm,3,
+Fig. S39,R_4.1V charge 1,,,,Z' at low-frequency minimum,157,ohm,3,
+Fig. S39,Pristine charge 2,,,,Z' at low-frequency minimum,147,ohm,3,
+Fig. S39,EtOH charge 2,,,,Z' at low-frequency minimum,177,ohm,6,파란 점에 가려 꼬리 끝에서 어림
+Fig. S39,R_3.7V charge 2,,,,Z' at low-frequency minimum,180,ohm,3,
+Fig. S39,R_4.1V charge 2,,,,Z' at low-frequency minimum,231,ohm,3,
+Fig. S39,Pristine charge 3,,,,Z' at low-frequency minimum,177,ohm,3,
+Fig. S39,EtOH charge 3,,,,Z' at low-frequency minimum,220,ohm,6,파란 점에 가려 꼬리 끝에서 어림
+Fig. S39,R_3.7V charge 3,,,,Z' at low-frequency minimum,216,ohm,3,
+Fig. S39,R_4.1V charge 3,,,,Z' at low-frequency minimum,270,ohm,3,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,C/20,,charge end Q,140.2,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,C/20,,charge end Q,144.2,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,C/20,,charge end Q,142.2,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,C/20,,charge end Q,152.8,mAh/g,1,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,C/10,,charge end Q,126.0,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,C/10,,charge end Q,128.3,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,C/10,,charge end Q,125.0,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,C/10,,charge end Q,127.0,mAh/g,1,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,C/5,,charge end Q,106.5,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,C/5,,charge end Q,113.5,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,C/5,,charge end Q,106.2,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,C/5,,charge end Q,98.3,mAh/g,1,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,C/2,,charge end Q,75.5,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,C/2,,charge end Q,83.4,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,C/2,,charge end Q,72.9,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,C/2,,charge end Q,55.7,mAh/g,1,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,1C,,charge end Q,43.4,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,1C,,charge end Q,48.7,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,1C,,charge end Q,41.4,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,1C,,charge end Q,18.4,mAh/g,1,
+Fig. S41,Pristine (그 그림의 이름표대로),rate,C/5 (return),,charge end Q,107.5,mAh/g,1,
+Fig. S41,EtOH (그 그림의 이름표대로),rate,C/5 (return),,charge end Q,116.1,mAh/g,1,
+Fig. S41,R_3.7V (그 그림의 이름표대로),rate,C/5 (return),,charge end Q,110.8,mAh/g,1,
+Fig. S41,R_4.1V (그 그림의 이름표대로),rate,C/5 (return),,charge end Q,94.3,mAh/g,1,
