@@ -1,0 +1,366 @@
+state,molecule,species,quantity,unit,gas,solution,source,note
+1,EC,EC + Na+,E1 (E + ZPE),kcal/mol,0.00,,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+1,EC,EC + Na+,E,kcal/mol,0.00,,Table 1,printed
+1,EC,EC + Na+,E1,kcal/mol,0.00,,Table 1,printed
+1,EC,EC + Na+,G,kcal/mol,0.00,,Table 1,printed
+1,EC,EC + Na+,H,kcal/mol,0.00,,Table 1,printed
+2,EC,EC@Na+,E1 (E + ZPE),kcal/mol,-36.93,-2.88,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+2,EC,EC@Na+,E,kcal/mol,-37.86,,Table 1,printed
+2,EC,EC@Na+,E1,kcal/mol,-36.93,,Table 1,printed
+2,EC,EC@Na+,G,kcal/mol,-30.82,,Table 1,printed
+2,EC,EC@Na+,H,kcal/mol,-37.09,,Table 1,printed
+3,EC,EC@Na,E1 (E + ZPE),kcal/mol,-129.69,-31.25,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+3,EC,EC@Na,E,kcal/mol,-130.15,,Table 1,printed
+3,EC,EC@Na,E1,kcal/mol,-129.69,,Table 1,printed
+3,EC,EC@Na,G,kcal/mol,-124.29,,Table 1,printed
+3,EC,EC@Na,H,kcal/mol,-129.72,,Table 1,printed
+TS1,EC,C-O (CH2) opening,E1 (E + ZPE),kcal/mol,-121.70,-33.24,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS1,EC,C-O (CH2) opening,E,kcal/mol,-119.42,,Table 1,printed
+TS1,EC,C-O (CH2) opening,E1,kcal/mol,-121.70,,Table 1,printed
+TS1,EC,C-O (CH2) opening,G,kcal/mol,-116.67,,Table 1,printed
+TS1,EC,C-O (CH2) opening,H,kcal/mol,-121.67,,Table 1,printed
+TS1,EC,C-O (CH2) opening,imaginary frequency,cm-1,-696.31,,Table 1,printed with minus sign
+4,EC,CH2CH2CO3Na radical,E1 (E + ZPE),kcal/mol,-148.39,-66.99,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+4,EC,CH2CH2CO3Na radical,E,kcal/mol,-145.24,,Table 1,printed
+4,EC,CH2CH2CO3Na radical,E1,kcal/mol,-148.39,,Table 1,printed
+4,EC,CH2CH2CO3Na radical,G,kcal/mol,-142.88,,Table 1,printed
+4,EC,CH2CH2CO3Na radical,H,kcal/mol,-147.80,,Table 1,printed
+5,EC,(CH2CH2CO3Na)2; E = E(5) - E(4) - E(1),E1 (E + ZPE),kcal/mol,-227.78,-153.34,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+5,EC,(CH2CH2CO3Na)2; E = E(5) - E(4) - E(1),E,kcal/mol,-231.79,,Table 1,printed
+5,EC,(CH2CH2CO3Na)2; E = E(5) - E(4) - E(1),E1,kcal/mol,-227.78,,Table 1,printed
+5,EC,(CH2CH2CO3Na)2; E = E(5) - E(4) - E(1),G,kcal/mol,-209.06,,Table 1,printed
+5,EC,(CH2CH2CO3Na)2; E = E(5) - E(4) - E(1),H,kcal/mol,-228.44,,Table 1,printed
+6,EC,4 + Na+,E1 (E + ZPE),kcal/mol,-202.19,-74.67,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+6,EC,4 + Na+,E,kcal/mol,-198.99,,Table 1,printed
+6,EC,4 + Na+,E1,kcal/mol,-202.19,,Table 1,printed
+6,EC,4 + Na+,G,kcal/mol,-188.84,,Table 1,printed
+6,EC,4 + Na+,H,kcal/mol,-201.05,,Table 1,printed
+7,EC,C2H4...Na2CO3,E1 (E + ZPE),kcal/mol,-348.87,-182.94,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+7,EC,C2H4...Na2CO3,E,kcal/mol,-344.87,,Table 1,printed
+7,EC,C2H4...Na2CO3,E1,kcal/mol,-348.87,,Table 1,printed
+7,EC,C2H4...Na2CO3,G,kcal/mol,-337.13,,Table 1,printed
+7,EC,C2H4...Na2CO3,H,kcal/mol,-347.22,,Table 1,printed
+8,EC,C2H4 + Na2CO3,E1 (E + ZPE),kcal/mol,-344.01,-183.80,Fig. 1,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+8,EC,C2H4 + Na2CO3,E,kcal/mol,-339.14,,Table 1,printed
+8,EC,C2H4 + Na2CO3,E1,kcal/mol,-344.01,,Table 1,printed
+8,EC,C2H4 + Na2CO3,G,kcal/mol,-340.47,,Table 1,printed
+8,EC,C2H4 + Na2CO3,H,kcal/mol,-342.84,,Table 1,printed
+9,PC,PC + Na+,E1 (E + ZPE),kcal/mol,0.00,,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+9,PC,PC + Na+,E,kcal/mol,0.00,,Table 2,printed
+9,PC,PC + Na+,E1,kcal/mol,0.00,,Table 2,printed
+9,PC,PC + Na+,G,kcal/mol,0.00,,Table 2,printed
+9,PC,PC + Na+,H,kcal/mol,0.00,,Table 2,printed
+10,PC,PC@Na+,E1 (E + ZPE),kcal/mol,-38.24,-2.92,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+10,PC,PC@Na+,E,kcal/mol,-39.16,,Table 2,printed
+10,PC,PC@Na+,E1,kcal/mol,-38.24,,Table 2,printed
+10,PC,PC@Na+,G,kcal/mol,-31.95,,Table 2,printed
+10,PC,PC@Na+,H,kcal/mol,-38.42,,Table 2,printed
+11,PC,PC@Na,E1 (E + ZPE),kcal/mol,-129.88,-31.08,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+11,PC,PC@Na,E,kcal/mol,-130.32,,Table 2,printed
+11,PC,PC@Na,E1,kcal/mol,-129.88,,Table 2,printed
+11,PC,PC@Na,G,kcal/mol,-124.68,,Table 2,printed
+11,PC,PC@Na,H,kcal/mol,-129.88,,Table 2,printed
+TS2,PC,C-O (CH2 side) opening,E1 (E + ZPE),kcal/mol,-120.17,-31.17,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS2,PC,C-O (CH2 side) opening,E,kcal/mol,-117.98,,Table 2,printed
+TS2,PC,C-O (CH2 side) opening,E1,kcal/mol,-120.17,,Table 2,printed
+TS2,PC,C-O (CH2 side) opening,G,kcal/mol,-114.21,,Table 2,printed
+TS2,PC,C-O (CH2 side) opening,H,kcal/mol,-120.23,,Table 2,printed
+TS2,PC,C-O (CH2 side) opening,imaginary frequency,cm-1,-701.75,,Table 2,printed with minus sign
+12,PC,CH2CH(CH3)CO3Na radical (printed CH3CH2CH2CO3Na),E1 (E + ZPE),kcal/mol,-146.64,-65.23,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+12,PC,CH2CH(CH3)CO3Na radical (printed CH3CH2CH2CO3Na),E,kcal/mol,-143.48,,Table 2,printed
+12,PC,CH2CH(CH3)CO3Na radical (printed CH3CH2CH2CO3Na),E1,kcal/mol,-146.64,,Table 2,printed
+12,PC,CH2CH(CH3)CO3Na radical (printed CH3CH2CH2CO3Na),G,kcal/mol,-140.94,,Table 2,printed
+12,PC,CH2CH(CH3)CO3Na radical (printed CH3CH2CH2CO3Na),H,kcal/mol,-146.09,,Table 2,printed
+13,PC,dimer of 12; E = E(13) - E(12) - E(9),E1 (E + ZPE),kcal/mol,-254.44,-154.23,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+13,PC,dimer of 12; E = E(13) - E(12) - E(9),E,kcal/mol,-259.08,,Table 2,printed
+13,PC,dimer of 12; E = E(13) - E(12) - E(9),E1,kcal/mol,-254.44,,Table 2,printed
+13,PC,dimer of 12; E = E(13) - E(12) - E(9),G,kcal/mol,-231.92,,Table 2,printed
+13,PC,dimer of 12; E = E(13) - E(12) - E(9),H,kcal/mol,-255.56,,Table 2,printed
+14,PC,12 + Na+,E1 (E + ZPE),kcal/mol,-200.53,-72.94,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+14,PC,12 + Na+,E,kcal/mol,-198.06,,Table 2,printed
+14,PC,12 + Na+,E1,kcal/mol,-200.53,,Table 2,printed
+14,PC,12 + Na+,G,kcal/mol,-187.84,,Table 2,printed
+14,PC,12 + Na+,H,kcal/mol,-200.20,,Table 2,printed
+15,PC,C3H6...Na2CO3 (printed CH3CH2CH2),E1 (E + ZPE),kcal/mol,-348.65,-182.41,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+15,PC,C3H6...Na2CO3 (printed CH3CH2CH2),E,kcal/mol,-345.85,,Table 2,printed
+15,PC,C3H6...Na2CO3 (printed CH3CH2CH2),E1,kcal/mol,-348.65,,Table 2,printed
+15,PC,C3H6...Na2CO3 (printed CH3CH2CH2),G,kcal/mol,-337.38,,Table 2,printed
+15,PC,C3H6...Na2CO3 (printed CH3CH2CH2),H,kcal/mol,-347.96,,Table 2,printed
+16,PC,C3H6 + Na2CO3,E1 (E + ZPE),kcal/mol,-341.75,-182.97,Fig. 2,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+16,PC,C3H6 + Na2CO3,E,kcal/mol,-338.20,,Table 2,printed
+16,PC,C3H6 + Na2CO3,E1,kcal/mol,-341.75,,Table 2,printed
+16,PC,C3H6 + Na2CO3,G,kcal/mol,-339.61,,Table 2,printed
+16,PC,C3H6 + Na2CO3,H,kcal/mol,-341.60,,Table 2,printed
+17,VC,VC + Na+,E1 (E + ZPE),kcal/mol,0.00,,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+17,VC,VC + Na+,E,kcal/mol,0.00,,Table 3,printed
+17,VC,VC + Na+,E1,kcal/mol,0.00,,Table 3,printed
+17,VC,VC + Na+,G,kcal/mol,0.00,,Table 3,printed
+17,VC,VC + Na+,H,kcal/mol,0.00,,Table 3,printed
+18,VC,VC@Na+,E1 (E + ZPE),kcal/mol,-33.45,-2.07,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+18,VC,VC@Na+,E,kcal/mol,-34.36,,Table 3,printed
+18,VC,VC@Na+,E1,kcal/mol,-33.45,,Table 3,printed
+18,VC,VC@Na+,G,kcal/mol,-27.10,,Table 3,printed
+18,VC,VC@Na+,H,kcal/mol,-33.69,,Table 3,printed
+19,VC,VC@Na,E1 (E + ZPE),kcal/mol,-128.71,-30.79,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+19,VC,VC@Na,E,kcal/mol,-129.13,,Table 3,printed
+19,VC,VC@Na,E1,kcal/mol,-128.71,,Table 3,printed
+19,VC,VC@Na,G,kcal/mol,-123.39,,Table 3,printed
+19,VC,VC@Na,H,kcal/mol,-128.75,,Table 3,printed
+TS3,VC,C-O (CH) opening,E1 (E + ZPE),kcal/mol,-113.06,-28.07,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS3,VC,C-O (CH) opening,E,kcal/mol,-110.29,,Table 3,printed
+TS3,VC,C-O (CH) opening,E1,kcal/mol,-113.06,,Table 3,printed
+TS3,VC,C-O (CH) opening,G,kcal/mol,-107.04,,Table 3,printed
+TS3,VC,C-O (CH) opening,H,kcal/mol,-112.94,,Table 3,printed
+TS3,VC,C-O (CH) opening,imaginary frequency,cm-1,-787.48,,Table 3,printed with minus sign
+20,VC,CHCHCO3Na radical,E1 (E + ZPE),kcal/mol,-133.63,-56.39,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+20,VC,CHCHCO3Na radical,E,kcal/mol,-131.25,,Table 3,printed
+20,VC,CHCHCO3Na radical,E1,kcal/mol,-133.63,,Table 3,printed
+20,VC,CHCHCO3Na radical,G,kcal/mol,-127.85,,Table 3,printed
+20,VC,CHCHCO3Na radical,H,kcal/mol,-133.21,,Table 3,printed
+21,VC,(CHCHCO3Na)2; E = E(21) - E(20) - E(17),E1 (E + ZPE),kcal/mol,-251.66,-178.49,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+21,VC,(CHCHCO3Na)2; E = E(21) - E(20) - E(17),E,kcal/mol,-255.61,,Table 3,printed
+21,VC,(CHCHCO3Na)2; E = E(21) - E(20) - E(17),E1,kcal/mol,-251.66,,Table 3,printed
+21,VC,(CHCHCO3Na)2; E = E(21) - E(20) - E(17),G,kcal/mol,-232.99,,Table 3,printed
+21,VC,(CHCHCO3Na)2; E = E(21) - E(20) - E(17),H,kcal/mol,-251.99,,Table 3,printed
+22,VC,20 + Na+,E1 (E + ZPE),kcal/mol,-182.44,-62.53,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+22,VC,20 + Na+,E,kcal/mol,-180.62,,Table 3,printed
+22,VC,20 + Na+,E1,kcal/mol,-182.44,,Table 3,printed
+22,VC,20 + Na+,G,kcal/mol,-169.71,,Table 3,printed
+22,VC,20 + Na+,H,kcal/mol,-182.23,,Table 3,printed
+23,VC,22 + e-,E1 (E + ZPE),kcal/mol,-314.68,-151.54,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+23,VC,22 + e-,E,kcal/mol,-313.04,,Table 3,printed
+23,VC,22 + e-,E1,kcal/mol,-314.68,,Table 3,printed
+23,VC,22 + e-,G,kcal/mol,-300.92,,Table 3,printed
+23,VC,22 + e-,H,kcal/mol,-314.80,,Table 3,printed
+TS4,VC,second C-O opening,E1 (E + ZPE),kcal/mol,-310.99,-143.02,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS4,VC,second C-O opening,E,kcal/mol,-307.85,,Table 3,printed
+TS4,VC,second C-O opening,E1,kcal/mol,-310.99,,Table 3,printed
+TS4,VC,second C-O opening,G,kcal/mol,-297.25,,Table 3,printed
+TS4,VC,second C-O opening,H,kcal/mol,-311.09,,Table 3,printed
+TS4,VC,second C-O opening,imaginary frequency,cm-1,-388.39,,Table 3,printed with minus sign
+24,VC,C2H2...Na2CO3,E1 (E + ZPE),kcal/mol,-333.16,-169.84,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+24,VC,C2H2...Na2CO3,E,kcal/mol,-329.99,,Table 3,printed
+24,VC,C2H2...Na2CO3,E1,kcal/mol,-333.16,,Table 3,printed
+24,VC,C2H2...Na2CO3,G,kcal/mol,-321.69,,Table 3,printed
+24,VC,C2H2...Na2CO3,H,kcal/mol,-332.36,,Table 3,printed
+25,VC,C2H2 + Na2CO3,E1 (E + ZPE),kcal/mol,-325.49,-169.68,Fig. 3,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+25,VC,C2H2 + Na2CO3,E,kcal/mol,-321.54,,Table 3,printed
+25,VC,C2H2 + Na2CO3,E1,kcal/mol,-325.49,,Table 3,printed
+25,VC,C2H2 + Na2CO3,G,kcal/mol,-321.67,,Table 3,printed
+25,VC,C2H2 + Na2CO3,H,kcal/mol,-324.90,,Table 3,printed
+26,ES,ES + Na+,E1 (E + ZPE),kcal/mol,0.00,,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+26,ES,ES + Na+,E,kcal/mol,0.00,,Table 4,printed
+26,ES,ES + Na+,E1,kcal/mol,0.00,,Table 4,printed
+26,ES,ES + Na+,G,kcal/mol,0.00,,Table 4,printed
+26,ES,ES + Na+,H,kcal/mol,0.00,,Table 4,printed
+27,ES,ES@Na+,E1 (E + ZPE),kcal/mol,-32.69,-1.96,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+27,ES,ES@Na+,E,kcal/mol,-33.44,,Table 4,printed
+27,ES,ES@Na+,E1,kcal/mol,-32.69,,Table 4,printed
+27,ES,ES@Na+,G,kcal/mol,-26.15,,Table 4,printed
+27,ES,ES@Na+,H,kcal/mol,-32.93,,Table 4,printed
+28,ES,ES@Na,E1 (E + ZPE),kcal/mol,-129.11,-30.86,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+28,ES,ES@Na,E,kcal/mol,-129.32,,Table 4,printed
+28,ES,ES@Na,E1,kcal/mol,-129.11,,Table 4,printed
+28,ES,ES@Na,G,kcal/mol,-123.13,,Table 4,printed
+28,ES,ES@Na,H,kcal/mol,-129.62,,Table 4,printed
+TS5,ES,S-O opening,E1 (E + ZPE),kcal/mol,-127.62,-47.89,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS5,ES,S-O opening,E,kcal/mol,-126.56,,Table 4,printed
+TS5,ES,S-O opening,E1,kcal/mol,-127.62,,Table 4,printed
+TS5,ES,S-O opening,G,kcal/mol,-121.78,,Table 4,printed
+TS5,ES,S-O opening,H,kcal/mol,-127.78,,Table 4,printed
+TS5,ES,S-O opening,imaginary frequency,cm-1,-212.13,,Table 4,printed with minus sign
+29,ES,OCH2CH2OSONa,E1 (E + ZPE),kcal/mol,-155.08,-71.10,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+29,ES,OCH2CH2OSONa,E,kcal/mol,-154.01,,Table 4,printed
+29,ES,OCH2CH2OSONa,E1,kcal/mol,-155.08,,Table 4,printed
+29,ES,OCH2CH2OSONa,G,kcal/mol,-148.48,,Table 4,printed
+29,ES,OCH2CH2OSONa,H,kcal/mol,-155.09,,Table 4,printed
+TS6,ES,C-O opening with S-O re-formed,E1 (E + ZPE),kcal/mol,-118.76,-37.49,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS6,ES,C-O opening with S-O re-formed,E,kcal/mol,-116.13,,Table 4,printed
+TS6,ES,C-O opening with S-O re-formed,E1,kcal/mol,-118.76,,Table 4,printed
+TS6,ES,C-O opening with S-O re-formed,G,kcal/mol,-112.26,,Table 4,printed
+TS6,ES,C-O opening with S-O re-formed,H,kcal/mol,-118.81,,Table 4,printed
+TS6,ES,C-O opening with S-O re-formed,imaginary frequency,cm-1,-861.87,,Table 4,printed with minus sign
+30,ES,CH2CH2SO3Na radical,E1 (E + ZPE),kcal/mol,-154.54,-72.12,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+30,ES,CH2CH2SO3Na radical,E,kcal/mol,-151.53,,Table 4,printed
+30,ES,CH2CH2SO3Na radical,E1,kcal/mol,-154.54,,Table 4,printed
+30,ES,CH2CH2SO3Na radical,G,kcal/mol,-148.13,,Table 4,printed
+30,ES,CH2CH2SO3Na radical,H,kcal/mol,-154.23,,Table 4,printed
+31,ES,dimer of 30 with two SO2; E relative to 26 and 30,E1 (E + ZPE),kcal/mol,-271.22,-170.14,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+31,ES,dimer of 30 with two SO2; E relative to 26 and 30,E,kcal/mol,-275.55,,Table 4,printed
+31,ES,dimer of 30 with two SO2; E relative to 26 and 30,E1,kcal/mol,-271.22,,Table 4,printed
+31,ES,dimer of 30 with two SO2; E relative to 26 and 30,G,kcal/mol,-249.23,,Table 4,printed
+31,ES,dimer of 30 with two SO2; E relative to 26 and 30,H,kcal/mol,-272.33,,Table 4,printed
+32,ES,NaO(CH2)4ONa + 2 SO2,E1 (E + ZPE),kcal/mol,-188.23,-97.09,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+32,ES,NaO(CH2)4ONa + 2 SO2,E,kcal/mol,-187.52,,Table 4,printed
+32,ES,NaO(CH2)4ONa + 2 SO2,E1,kcal/mol,-188.23,,Table 4,printed
+32,ES,NaO(CH2)4ONa + 2 SO2,G,kcal/mol,-191.70,,Table 4,printed
+32,ES,NaO(CH2)4ONa + 2 SO2,H,kcal/mol,-188.26,,Table 4,printed
+33,ES,30 + Na+,E1 (E + ZPE),kcal/mol,-202.51,-79.72,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+33,ES,30 + Na+,E,kcal/mol,-200.14,,Table 4,printed
+33,ES,30 + Na+,E1,kcal/mol,-202.51,,Table 4,printed
+33,ES,30 + Na+,G,kcal/mol,-190.30,,Table 4,printed
+33,ES,30 + Na+,H,kcal/mol,-202.04,,Table 4,printed
+34,ES,C2H4...Na2SO3,E1 (E + ZPE),kcal/mol,-358.62,-195.62,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+34,ES,C2H4...Na2SO3,E,kcal/mol,-356.07,,Table 4,printed
+34,ES,C2H4...Na2SO3,E1,kcal/mol,-358.62,,Table 4,printed
+34,ES,C2H4...Na2SO3,G,kcal/mol,-347.41,,Table 4,printed
+34,ES,C2H4...Na2SO3,H,kcal/mol,-357.89,,Table 4,printed
+35,ES,C2H4 + Na2SO3,E1 (E + ZPE),kcal/mol,-353.71,-196.35,Fig. 5,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+35,ES,C2H4 + Na2SO3,E,kcal/mol,-350.29,,Table 4,printed
+35,ES,C2H4 + Na2SO3,E1,kcal/mol,-353.71,,Table 4,printed
+35,ES,C2H4 + Na2SO3,G,kcal/mol,-350.78,,Table 4,printed
+35,ES,C2H4 + Na2SO3,H,kcal/mol,-353.45,,Table 4,printed
+36,PS,PS + Na+,E1 (E + ZPE),kcal/mol,0.00,,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+36,PS,PS + Na+,E,kcal/mol,0.00,,Table 5,printed
+36,PS,PS + Na+,E1,kcal/mol,0.00,,Table 5,printed
+36,PS,PS + Na+,G,kcal/mol,0.00,,Table 5,printed
+36,PS,PS + Na+,H,kcal/mol,0.00,,Table 5,printed
+37,PS,PS@Na+,E1 (E + ZPE),kcal/mol,-35.02,-2.29,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+37,PS,PS@Na+,E,kcal/mol,-35.79,,Table 5,printed
+37,PS,PS@Na+,E1,kcal/mol,-35.02,,Table 5,printed
+37,PS,PS@Na+,G,kcal/mol,-28.65,,Table 5,printed
+37,PS,PS@Na+,H,kcal/mol,-35.20,,Table 5,printed
+38,PS,PS@Na,E1 (E + ZPE),kcal/mol,-129.41,-31.16,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+38,PS,PS@Na,E,kcal/mol,-129.71,,Table 5,printed
+38,PS,PS@Na,E1,kcal/mol,-129.41,,Table 5,printed
+38,PS,PS@Na,G,kcal/mol,-124.48,,Table 5,printed
+38,PS,PS@Na,H,kcal/mol,-129.39,,Table 5,printed
+TS7,PS,S-O opening,E1 (E + ZPE),kcal/mol,-128.56,-38.42,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS7,PS,S-O opening,E,kcal/mol,-128.17,,Table 5,printed
+TS7,PS,S-O opening,E1,kcal/mol,-128.56,,Table 5,printed
+TS7,PS,S-O opening,G,kcal/mol,-122.10,,Table 5,printed
+TS7,PS,S-O opening,H,kcal/mol,-128.92,,Table 5,printed
+TS7,PS,S-O opening,imaginary frequency,cm-1,-132.40,,Table 5,printed with minus sign
+39,PS,OCH2CH2CH2OSONa,E1 (E + ZPE),kcal/mol,-153.36,-68.14,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+39,PS,OCH2CH2CH2OSONa,E,kcal/mol,-152.20,,Table 5,printed
+39,PS,OCH2CH2CH2OSONa,E1,kcal/mol,-153.36,,Table 5,printed
+39,PS,OCH2CH2CH2OSONa,G,kcal/mol,-146.88,,Table 5,printed
+39,PS,OCH2CH2CH2OSONa,H,kcal/mol,-153.26,,Table 5,printed
+TS8,PS,C-O opening with S-O re-formed,E1 (E + ZPE),kcal/mol,-119.88,-37.87,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS8,PS,C-O opening with S-O re-formed,E,kcal/mol,-117.24,,Table 5,printed
+TS8,PS,C-O opening with S-O re-formed,E1,kcal/mol,-119.88,,Table 5,printed
+TS8,PS,C-O opening with S-O re-formed,G,kcal/mol,-113.66,,Table 5,printed
+TS8,PS,C-O opening with S-O re-formed,H,kcal/mol,-119.85,,Table 5,printed
+TS8,PS,C-O opening with S-O re-formed,imaginary frequency,cm-1,-717.42,,Table 5,printed with minus sign
+40,PS,CH2CH2CH2SO3Na radical,E1 (E + ZPE),kcal/mol,-156.62,-73.19,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+40,PS,CH2CH2CH2SO3Na radical,E,kcal/mol,-153.55,,Table 5,printed
+40,PS,CH2CH2CH2SO3Na radical,E1,kcal/mol,-156.62,,Table 5,printed
+40,PS,CH2CH2CH2SO3Na radical,G,kcal/mol,-150.48,,Table 5,printed
+40,PS,CH2CH2CH2SO3Na radical,H,kcal/mol,-156.20,,Table 5,printed
+41,PS,dimer of 40 with SO2; E relative to 36 and 40,E1 (E + ZPE),kcal/mol,-270.82,-170.34,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+41,PS,dimer of 40 with SO2; E relative to 36 and 40,E,kcal/mol,-274.93,,Table 5,printed
+41,PS,dimer of 40 with SO2; E relative to 36 and 40,E1,kcal/mol,-270.82,,Table 5,printed
+41,PS,dimer of 40 with SO2; E relative to 36 and 40,G,kcal/mol,-249.23,,Table 5,printed
+41,PS,dimer of 40 with SO2; E relative to 36 and 40,H,kcal/mol,-271.41,,Table 5,printed
+42,PS,NaO(CH2)6SO3Na + SO2,E1 (E + ZPE),kcal/mol,-230.79,-134.40,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+42,PS,NaO(CH2)6SO3Na + SO2,E,kcal/mol,-232.32,,Table 5,printed
+42,PS,NaO(CH2)6SO3Na + SO2,E1,kcal/mol,-230.79,,Table 5,printed
+42,PS,NaO(CH2)6SO3Na + SO2,G,kcal/mol,-222.27,,Table 5,printed
+42,PS,NaO(CH2)6SO3Na + SO2,H,kcal/mol,-230.90,,Table 5,printed
+43,PS,40 + Na+,E1 (E + ZPE),kcal/mol,-208.46,-82.21,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+43,PS,40 + Na+,E,kcal/mol,-206.06,,Table 5,printed
+43,PS,40 + Na+,E1,kcal/mol,-208.46,,Table 5,printed
+43,PS,40 + Na+,G,kcal/mol,-195.88,,Table 5,printed
+43,PS,40 + Na+,H,kcal/mol,-208.12,,Table 5,printed
+TS9,PS,"C-O opening with 1,2-H shift",E1 (E + ZPE),kcal/mol,-162.91,-31.03,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS9,PS,"C-O opening with 1,2-H shift",E,kcal/mol,-156.83,,Table 5,printed
+TS9,PS,"C-O opening with 1,2-H shift",E1,kcal/mol,-162.91,,Table 5,printed
+TS9,PS,"C-O opening with 1,2-H shift",G,kcal/mol,-150.78,,Table 5,printed
+TS9,PS,"C-O opening with 1,2-H shift",H,kcal/mol,-162.46,,Table 5,printed
+TS9,PS,"C-O opening with 1,2-H shift",imaginary frequency,cm-1,-851.72,,Table 5,printed with minus sign
+44,PS,C3H6...Na2SO3+,E1 (E + ZPE),kcal/mol,-221.99,-95.86,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+44,PS,C3H6...Na2SO3+,E,kcal/mol,-218.81,,Table 5,printed
+44,PS,C3H6...Na2SO3+,E1,kcal/mol,-221.99,,Table 5,printed
+44,PS,C3H6...Na2SO3+,G,kcal/mol,-212.87,,Table 5,printed
+44,PS,C3H6...Na2SO3+,H,kcal/mol,-220.72,,Table 5,printed
+45,PS,C3H6...Na2SO3,E1 (E + ZPE),kcal/mol,-366.45,-201.49,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+45,PS,C3H6...Na2SO3,E,kcal/mol,-363.46,,Table 5,printed
+45,PS,C3H6...Na2SO3,E1,kcal/mol,-366.45,,Table 5,printed
+45,PS,C3H6...Na2SO3,G,kcal/mol,-355.21,,Table 5,printed
+45,PS,C3H6...Na2SO3,H,kcal/mol,-365.63,,Table 5,printed
+46,PS,C3H6 + Na2SO3,E1 (E + ZPE),kcal/mol,-359.61,-201.86,Fig. 7,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+46,PS,C3H6 + Na2SO3,E,kcal/mol,-355.87,,Table 5,printed
+46,PS,C3H6 + Na2SO3,E1,kcal/mol,-359.61,,Table 5,printed
+46,PS,C3H6 + Na2SO3,G,kcal/mol,-357.62,,Table 5,printed
+46,PS,C3H6 + Na2SO3,H,kcal/mol,-359.33,,Table 5,printed
+47,FEC,FEC (no Na+),E1 (E + ZPE),kcal/mol,0.00,,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+47,FEC,FEC (no Na+),E,kcal/mol,0.00,,Table 6,printed
+47,FEC,FEC (no Na+),E1,kcal/mol,0.00,,Table 6,printed
+47,FEC,FEC (no Na+),G,kcal/mol,0.00,,Table 6,printed
+47,FEC,FEC (no Na+),H,kcal/mol,0.00,,Table 6,printed
+TS10,FEC,HF elimination,E1 (E + ZPE),kcal/mol,54.99,56.76,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS10,FEC,HF elimination,E,kcal/mol,59.90,,Table 6,printed
+TS10,FEC,HF elimination,E1,kcal/mol,54.99,,Table 6,printed
+TS10,FEC,HF elimination,G,kcal/mol,54.79,,Table 6,printed
+TS10,FEC,HF elimination,H,kcal/mol,55.19,,Table 6,printed
+TS10,FEC,HF elimination,imaginary frequency,cm-1,-1578.84,,Table 6,printed with minus sign
+48,FEC,VC + HF,E1 (E + ZPE),kcal/mol,11.85,14.67,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+48,FEC,VC + HF,E,kcal/mol,15.35,,Table 6,printed
+48,FEC,VC + HF,E1,kcal/mol,11.85,,Table 6,printed
+48,FEC,VC + HF,G,kcal/mol,9.31,,Table 6,printed
+48,FEC,VC + HF,H,kcal/mol,13.16,,Table 6,printed
+49,FEC,FEC-,E1 (E + ZPE),kcal/mol,6.57,-19.76,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+49,FEC,FEC-,E,kcal/mol,7.76,,Table 6,printed
+49,FEC,FEC-,E1,kcal/mol,6.57,,Table 6,printed
+49,FEC,FEC-,G,kcal/mol,6.17,,Table 6,printed
+49,FEC,FEC-,H,kcal/mol,6.64,,Table 6,printed
+TS11,FEC,carbonyl C-O opening,E1 (E + ZPE),kcal/mol,8.50,-24.21,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS11,FEC,carbonyl C-O opening,E,kcal/mol,10.93,,Table 6,printed
+TS11,FEC,carbonyl C-O opening,E1,kcal/mol,8.50,,Table 6,printed
+TS11,FEC,carbonyl C-O opening,G,kcal/mol,8.14,,Table 6,printed
+TS11,FEC,carbonyl C-O opening,H,kcal/mol,8.48,,Table 6,printed
+TS11,FEC,carbonyl C-O opening,imaginary frequency,cm-1,-549.72,,Table 6,printed with minus sign
+50,FEC,OCOCH2CHO / F- complex,E1 (E + ZPE),kcal/mol,7.19,-38.70,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+50,FEC,OCOCH2CHO / F- complex,E,kcal/mol,10.99,,Table 6,printed
+50,FEC,OCOCH2CHO / F- complex,E1,kcal/mol,7.19,,Table 6,printed
+50,FEC,OCOCH2CHO / F- complex,G,kcal/mol,5.73,,Table 6,printed
+50,FEC,OCOCH2CHO / F- complex,H,kcal/mol,8.00,,Table 6,printed
+51,FEC,50 + Na+ (NaF),E1 (E + ZPE),kcal/mol,-132.58,-44.56,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+51,FEC,50 + Na+ (NaF),E,kcal/mol,-130.04,,Table 6,printed
+51,FEC,50 + Na+ (NaF),E1,kcal/mol,-132.58,,Table 6,printed
+51,FEC,50 + Na+ (NaF),G,kcal/mol,-126.24,,Table 6,printed
+51,FEC,50 + Na+ (NaF),H,kcal/mol,-132.18,,Table 6,printed
+52,FEC,FEC2-,E1 (E + ZPE),kcal/mol,87.03,-38.06,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+52,FEC,FEC2-,E,kcal/mol,88.80,,Table 6,printed
+52,FEC,FEC2-,E1,kcal/mol,87.03,,Table 6,printed
+52,FEC,FEC2-,G,kcal/mol,87.01,,Table 6,printed
+52,FEC,FEC2-,H,kcal/mol,87.20,,Table 6,printed
+TS12,FEC,two C-O opening,E1 (E + ZPE),kcal/mol,94.79,-56.15,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+TS12,FEC,two C-O opening,E,kcal/mol,98.10,,Table 6,printed
+TS12,FEC,two C-O opening,E1,kcal/mol,94.79,,Table 6,printed
+TS12,FEC,two C-O opening,G,kcal/mol,94.83,,Table 6,printed
+TS12,FEC,two C-O opening,H,kcal/mol,94.85,,Table 6,printed
+TS12,FEC,two C-O opening,imaginary frequency,cm-1,-234.82,,Table 6,printed with minus sign
+53,FEC,CO + OCH2CHO- + F-,E1 (E + ZPE),kcal/mol,14.90,-125.40,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+53,FEC,CO + OCH2CHO- + F-,E,kcal/mol,23.54,,Table 6,printed
+53,FEC,CO + OCH2CHO- + F-,E1,kcal/mol,14.90,,Table 6,printed
+53,FEC,CO + OCH2CHO- + F-,G,kcal/mol,20.27,,Table 6,printed
+53,FEC,CO + OCH2CHO- + F-,H,kcal/mol,17.12,,Table 6,printed
+54,FEC,53 + Na+ (NaF),E1 (E + ZPE),kcal/mol,-141.20,-136.85,Fig. 8,printed; solution = parenthesis (C-PCM single point; ZPE inclusion not stated)
+54,FEC,53 + Na+ (NaF),E,kcal/mol,-133.31,,Table 6,printed
+54,FEC,53 + Na+ (NaF),E1,kcal/mol,-141.20,,Table 6,printed
+54,FEC,53 + Na+ (NaF),G,kcal/mol,-131.20,,Table 6,printed
+54,FEC,53 + Na+ (NaF),H,kcal/mol,-139.75,,Table 6,printed
+4+4->5,EC,step,G,kcal/mol,-66.18,,Fig. 1,printed beside arrow
+12+12->13,PC,step,G,kcal/mol,-90.98,,Fig. 2,printed beside arrow
+20+20->21,VC,step,G,kcal/mol,-105.14,,Fig. 3,printed beside arrow
+30+30->31,ES,step,G,kcal/mol,-101.10,,Fig. 5,printed beside arrow
+31->32,ES,step,G,kcal/mol,57.53,,Fig. 5,printed beside arrow
+40+40->41,PS,step,G,kcal/mol,-98.75,,Fig. 7,printed beside arrow
+41->42,PS,step,G,kcal/mol,26.96,,Fig. 7,printed beside arrow
+53+Na+->54,FEC,step,G,kcal/mol,-151.47,,Fig. 8,printed beside arrow
+overall,EC,EC + 2Na+ + 2e- -> Na2CO3 + C2H4,G,kcal/mol,-340.47,,Scheme 1,printed
+overall,PC,PC + 2Na+ + 2e- -> Na2CO3 + CH3CHCH2,G,kcal/mol,-339.61,,Scheme 1,printed
+overall,VC,VC + 2Na+ + 2e- -> Na2CO3 + C2H2,G,kcal/mol,-321.67,,Scheme 1,printed
+overall,EC,2EC + 2Na+ + 2e- -> (CH2CH2CO3Na)2,G,kcal/mol,-351.94,,Scheme 1,printed
+overall,PC,2PC + 2Na+ + 2e- -> (CH3CH2CH2CO3Na)2 [as printed],G,kcal/mol,-372.86,,Scheme 1,printed
+overall,VC,2VC + 2Na+ + 2e- -> (CHCHCO3Na)2,G,kcal/mol,-360.84,,Scheme 1,printed
+overall,ES,ES + 2Na+ + 2e- -> Na2SO3 + C2H4,G,kcal/mol,-350.78,,Scheme 1,printed
+overall,PS,PS + 2Na+ + 2e- -> Na2SO3 + CH3CHCH2,G,kcal/mol,-357.62,,Scheme 1,printed
+overall,ES,ES + Na+ + e- -> OCH2CH2OSONa,G,kcal/mol,-148.48,,Scheme 1,printed
+overall,PS,PS + Na+ + e- -> OCH2CH2CH2OSONa,G,kcal/mol,-146.88,,Scheme 1,printed
+overall,ES,2ES + 2Na+ + 2e- -> NaO(CH2)4ONa + 2SO2,G,kcal/mol,-339.83,,Scheme 1,printed
+overall,PS,2PS + 2Na+ + 2e- -> NaO(CH2)6SO3Na + SO2,G,kcal/mol,-372.75,,Scheme 1,printed
+overall,FEC,FEC -> VC + HF,G,kcal/mol,9.31,,Scheme 1,printed
+overall,FEC,FEC + Na+ + e- -> OCOCH2CHO + NaF,G,kcal/mol,-126.24,,Scheme 1,printed
+overall,FEC,FEC + Na+ + 2e- -> OCH2CHO- + NaF + CO,G,kcal/mol,-131.20,,Scheme 1,printed
