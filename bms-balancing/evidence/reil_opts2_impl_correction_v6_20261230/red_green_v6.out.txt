@@ -1,0 +1,158 @@
+== 새 기록과 기대 답만 — 규칙은 요청서 v6 그대로 — 정상 196: 기대대로 192 · 아닌 것 4 · 경우 942: 기대대로 828 · 아닌 것 114
+  지금 규칙의 답 — 받음 82 · 보류 25 · 거부 11
+   values_lost_before_the_failures: start_match 받음 · options_binding 받음
+   disk_sample_over_the_limit_left_uncounted: start_match 거부 9 post_items · options_binding 받음
+   rows_that_never_saw_a_value: start_match 받음 · options_binding 받음
+   value_at_a_second_point_that_was_never_evaluated: start_match 받음 · options_binding 받음
+   one_ratio_not_finite_among_nine_evaluations: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_partial_alone: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_returned_partial: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_a_partial_before_its_fourth_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_on_an_edge_beside_finite_ones: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_on_an_edge_at_the_fourth_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_after_the_nine_and_none_at_the_start: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   one_value_too_many_lost_in_a_partial: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   values_lost_in_an_early_partial_alone: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   smallest_value_at_a_number_that_nothing_gives: start_match 받음 · options_binding 받음
+   returned_number_that_nothing_gives: start_match 받음 · options_binding 받음
+   returned_number_that_nothing_gives_in_a_partial: start_match 받음 · options_binding 받음
+   ratio_at_the_start_that_broke_the_gap_as_much: start_match 받음 · options_binding 받음
+   value_lost_where_the_ninth_broke_the_gap_as_much: start_match 받음 · options_binding 받음
+   value_lost_where_the_ninth_was_already_the_closest: start_match 받음 · options_binding 받음
+   value_lost_one_step_beyond_the_ninth: start_match 받음 · options_binding 받음
+   value_lost_a_little_beyond_the_ninth: start_match 받음 · options_binding 받음
+   value_beside_the_ninth_that_was_already_the_closest: start_match 받음 · options_binding 받음
+   value_a_little_beyond_the_ninth_that_was_smaller: start_match 받음 · options_binding 받음
+   row_failed_again_beside_five_cells: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_point_outside: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_negative_value: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_one_more_evaluation: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_unknown_status: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_one_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_other_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_no_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_label_error: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_class: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   row_failed_again_beside_witness: start_match 거부 10 store_copy (summaries) · options_binding 받음
+   ratio_failed_again_beside_five_cells: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_point_outside: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_negative_value: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_one_more_evaluation: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_unknown_status: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_one_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_other_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_no_label: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_label_error: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_class: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_failed_again_beside_witness: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   ratio_found_where_a_part_never_had_a_value: start_match 받음 · options_binding 받음
+   two_ends_of_one_road: start_match 받음 · options_binding 받음
+   two_ends_of_one_road_in_two_data_rows: start_match 받음 · options_binding 받음
+   two_points_at_the_end_of_one_road: start_match 받음 · options_binding 받음
+   ratio_that_went_on_where_a_part_failed: start_match 받음 · options_binding 받음
+   ratio_that_went_on_after_the_ninth: start_match 받음 · options_binding 받음
+   value_too_small_for_a_root: start_match 받음 · options_binding 받음
+   value_too_large_for_a_root: start_match 받음 · options_binding 받음
+   part_too_small_for_a_root: start_match 받음 · options_binding 받음
+   value_between_two_roots: start_match 받음 · options_binding 받음
+   converged_beyond_the_tolerance: start_match 받음 · options_binding 받음
+   gap_broken_a_little_from_a_start_that_kept_it: start_match 받음 · options_binding 받음
+   unclassified_end_inside_the_tolerance: start_match 받음 · options_binding 받음
+   gap_broken_a_little_beside_a_ratio_that_kept_it: start_match 받음 · options_binding 받음
+   partial_converged_beyond_the_tolerance: start_match 받음 · options_binding 받음
+   value_at_a_start_that_failed: start_match 받음 · options_binding 받음
+   value_of_the_second_objective_at_a_fifth_point_that_failed: start_match 받음 · options_binding 받음
+   ratio_at_a_ninth_point_that_failed: start_match 받음 · options_binding 받음
+   value_at_a_third_point_that_failed_in_the_other_region: start_match 받음 · options_binding 받음
+   value_at_a_point_where_a_partial_failed_in_linear_algebra: start_match 받음 · options_binding 받음
+   value_at_a_point_where_a_partial_had_failed: start_match 받음 · options_binding 받음
+   value_lost_at_a_fourth_point_that_failed: start_match 받음 · options_binding 받음
+   value_at_a_second_point_that_failed: start_match 받음 · options_binding 받음
+   value_at_a_start_that_failed_in_linear_algebra: start_match 받음 · options_binding 받음
+   value_at_an_unmoved_start_that_failed_in_linear_algebra: start_match 받음 · options_binding 받음
+   value_at_a_start_where_a_partial_failed_in_linear_algebra: start_match 받음 · options_binding 받음
+   value_at_a_second_point_where_a_partial_failed_in_linear_algebra: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_at_a_fourth_point_that_failed: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_at_a_second_point_that_failed: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_below_its_first_part: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_below_its_second_part: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_above_both_of_its_parts: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_lost_where_its_parts_were_not: start_match 받음 · options_binding 받음
+   value_of_a_partial_unlike_the_value_at_the_same_point: start_match 받음 · options_binding 받음
+   value_of_a_partial_unlike_the_second_part_at_the_same_point: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   first_part_told_by_a_partial_unlike_the_value_at_the_same_point: start_match 받음 · options_binding 받음
+   second_part_told_by_a_partial_unlike_the_value_at_the_same_point: start_match 받음 · options_binding 받음
+   part_told_by_a_partial_on_an_edge_unlike_the_value_there: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_unlike_its_own_parts: start_match 받음 · options_binding 받음
+   value_of_a_partial_unlike_its_own_recalculation: start_match 받음 · options_binding 받음
+   recalculation_of_a_partial_failed_where_it_had_a_value: start_match 받음 · options_binding 받음
+   recalculation_of_a_partial_failed_where_another_row_had_a_value: start_match 받음 · options_binding 받음
+   recalculation_failed_where_another_objective_had_a_value: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   recalculation_of_a_partial_failed_at_a_point_that_other_rows_had_passed: start_match 받음 · options_binding 받음
+   recalculation_of_a_partial_failed_at_a_point_it_had_passed: start_match 받음 · options_binding 받음
+   recalculation_failed_at_a_point_it_had_passed: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   infinite_ratio_of_a_partial_where_a_part_was_infinite: start_match 받음 · options_binding 받음
+   infinite_ratio_of_a_partial_where_both_parts_were_finite: start_match 받음 · options_binding 받음
+   first_part_worse_than_the_ratio_of_a_partial_allows: start_match 받음 · options_binding 받음
+   second_part_worse_than_the_ratio_of_a_partial_allows: start_match 받음 · options_binding 받음
+   ratio_worse_than_the_ratio_of_a_partial_allows: start_match 받음 · options_binding 받음
+   ratio_of_a_partial_at_a_start_that_lost_its_value: start_match 받음 · options_binding 받음
+   value_lost_in_the_evaluation_that_stopped_inside_util: start_match 받음 · options_binding 받음
+   value_returned_early_where_the_third_was_better: start_match 받음 · options_binding 받음
+   value_returned_early_where_a_point_further_out_was_better: start_match 받음 · options_binding 받음
+   value_returned_before_the_first_turn_where_a_point_further_out_was_better: start_match 받음 · options_binding 받음
+   value_returned_early_in_cells_cut_before_the_turns: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음
+   value_returned_early_on_an_edge_unlike_the_value_there: start_match 받음 · options_binding 받음
+   infinite_value_that_broke_the_gap_as_much_as_the_fourth: start_match 받음 · options_binding 받음
+   infinite_value_that_broke_the_gap_a_hair_more_than_the_fourth: start_match 받음 · options_binding 받음
+   value_that_the_ninth_beat_or_shut_out: start_match 받음 · options_binding 받음
+   value_never_seen_before_a_stop: start_match 받음 · options_binding 받음
+   part_too_small_for_a_root_before_a_stop: start_match 받음 · options_binding 받음
+   a2_number_that_nothing_gives: start_match 받음 · options_binding 받음
+   later_number_that_nothing_gives: start_match 받음 · options_binding 받음
+   a1_worse_than_its_own_start_in_the_other_region: start_match 받음 · options_binding 받음
+   a2_value_never_seen: start_match 받음 · options_binding 받음
+   later_value_never_seen: start_match 받음 · options_binding 받음
+   a2_value_at_a_point_that_failed: start_match 받음 · options_binding 받음
+   later_value_at_a_point_that_failed: start_match 받음 · options_binding 받음
+   later_value_at_a_second_point_that_failed: start_match 받음 · options_binding 받음
+   a2_value_too_large_for_a_root: start_match 받음 · options_binding 받음
+   later_part_too_small_for_a_root: start_match 받음 · options_binding 받음
+== R1 나올 수 없는 좌표 — 정상 196: 기대대로 192 · 아닌 것 4 · 경우 942: 기대대로 833 · 아닌 것 109
+  기대대로가 된 것 5: smallest_value_at_a_number_that_nothing_gives · returned_number_that_nothing_gives · returned_number_that_nothing_gives_in_a_partial · a2_number_that_nothing_gives · later_number_that_nothing_gives
+  기대에서 벗어난 것 0
+== R2 뒤에 평가한 점 (7 '처음 아홉 점' · 6 '돌려준 점') — 정상 196: 기대대로 192 · 아닌 것 4 · 경우 942: 기대대로 837 · 아닌 것 105
+  기대대로가 된 것 4: ratio_at_the_start_that_broke_the_gap_as_much · value_beside_the_ninth_that_was_already_the_closest · value_a_little_beyond_the_ninth_that_was_smaller · a1_worse_than_its_own_start_in_the_other_region
+  기대에서 벗어난 것 0
+== R2 뒤에 평가한 점 (아홉이 모두 NaN 이던 목록) — 정상 196: 기대대로 192 · 아닌 것 4 · 경우 942: 기대대로 843 · 아닌 것 99
+  기대대로가 된 것 6: infinite_value_on_an_edge_beside_finite_ones · infinite_value_on_an_edge_at_the_fourth_point · value_lost_where_the_ninth_broke_the_gap_as_much · value_lost_where_the_ninth_was_already_the_closest · value_lost_one_step_beyond_the_ninth · value_lost_a_little_beyond_the_ninth
+  기대에서 벗어난 것 0
+== R3 넘친 비 — 정상 196: 기대대로 192 · 아닌 것 4 · 경우 942: 기대대로 850 · 아닌 것 92
+  기대대로가 된 것 7: one_ratio_not_finite_among_nine_evaluations · values_lost_in_a_partial_alone · values_lost_in_a_returned_partial · values_lost_in_a_partial_before_its_fourth_point · ratio_after_the_nine_and_none_at_the_start · one_value_too_many_lost_in_a_partial · values_lost_in_an_early_partial_alone
+  기대에서 벗어난 것 0
+== R4 세지 않은 용량 표본 — 정상 196: 기대대로 193 · 아닌 것 3 · 경우 942: 기대대로 850 · 아닌 것 92
+  기대대로가 된 것 1: disk_sample_over_the_limit_left_uncounted
+  기대에서 벗어난 것 0
+== R5 재평가가 실패한 행의 나머지 확인 — 정상 196: 기대대로 193 · 아닌 것 3 · 경우 942: 기대대로 872 · 아닌 것 70
+  기대대로가 된 것 22: row_failed_again_beside_five_cells · row_failed_again_beside_point_outside · row_failed_again_beside_negative_value · row_failed_again_beside_one_more_evaluation · row_failed_again_beside_unknown_status · row_failed_again_beside_one_label · row_failed_again_beside_other_label · row_failed_again_beside_no_label · row_failed_again_beside_label_error · row_failed_again_beside_class · row_failed_again_beside_witness · ratio_failed_again_beside_five_cells · ratio_failed_again_beside_point_outside · ratio_failed_again_beside_negative_value · ratio_failed_again_beside_one_more_evaluation · ratio_failed_again_beside_unknown_status · ratio_failed_again_beside_one_label · ratio_failed_again_beside_other_label · ratio_failed_again_beside_no_label · ratio_failed_again_beside_label_error · ratio_failed_again_beside_class · ratio_failed_again_beside_witness
+  기대에서 벗어난 것 0
+== R6 값이 없던 행 — 정상 196: 기대대로 195 · 아닌 것 1 · 경우 942: 기대대로 881 · 아닌 것 61
+  기대대로가 된 것 11: values_lost_before_the_failures · rows_that_never_saw_a_value · ratio_found_where_a_part_never_had_a_value · two_ends_of_one_road · two_ends_of_one_road_in_two_data_rows · two_points_at_the_end_of_one_road · ratio_that_went_on_where_a_part_failed · ratio_that_went_on_after_the_ninth · value_never_seen_before_a_stop · a2_value_never_seen · later_value_never_seen
+  아직 기대와 다르지만 답이나 걸린 확인이 달라진 것 1: ratio_of_a_partial_at_a_start_that_lost_its_value
+  기대에서 벗어난 것 0
+== R7 제곱근의 크기 — 정상 196: 기대대로 195 · 아닌 것 1 · 경우 942: 기대대로 888 · 아닌 것 54
+  기대대로가 된 것 7: value_too_small_for_a_root · value_too_large_for_a_root · part_too_small_for_a_root · value_between_two_roots · part_too_small_for_a_root_before_a_stop · a2_value_too_large_for_a_root · later_part_too_small_for_a_root
+  기대에서 벗어난 것 0
+== R8 간격 제약의 폭 — 정상 196: 기대대로 195 · 아닌 것 1 · 경우 942: 기대대로 893 · 아닌 것 49
+  기대대로가 된 것 5: converged_beyond_the_tolerance · gap_broken_a_little_from_a_start_that_kept_it · unclassified_end_inside_the_tolerance · gap_broken_a_little_beside_a_ratio_that_kept_it · partial_converged_beyond_the_tolerance
+  기대에서 벗어난 것 0
+== R9 오류가 난 점의 값 — 정상 196: 기대대로 196 · 아닌 것 0 · 경우 942: 기대대로 908 · 아닌 것 34
+  기대대로가 된 것 16: value_at_a_second_point_that_was_never_evaluated · value_at_a_start_that_failed · value_of_the_second_objective_at_a_fifth_point_that_failed · ratio_at_a_ninth_point_that_failed · value_at_a_third_point_that_failed_in_the_other_region · value_at_a_point_where_a_partial_failed_in_linear_algebra · value_at_a_point_where_a_partial_had_failed · value_lost_at_a_fourth_point_that_failed · value_at_a_second_point_that_failed · value_at_a_start_that_failed_in_linear_algebra · value_at_an_unmoved_start_that_failed_in_linear_algebra · value_at_a_start_where_a_partial_failed_in_linear_algebra · value_at_a_second_point_where_a_partial_failed_in_linear_algebra · a2_value_at_a_point_that_failed · later_value_at_a_point_that_failed · later_value_at_a_second_point_that_failed
+  기대에서 벗어난 것 0
+== R10 멈춘 작업의 부분 기록이 그 점에 대해 말하는 것 — 정상 196: 기대대로 196 · 아닌 것 0 · 경우 942: 기대대로 939 · 아닌 것 3
+  기대대로가 된 것 31: ratio_of_a_partial_at_a_fourth_point_that_failed · ratio_of_a_partial_at_a_second_point_that_failed · ratio_of_a_partial_below_its_first_part · ratio_of_a_partial_below_its_second_part · ratio_of_a_partial_above_both_of_its_parts · ratio_of_a_partial_lost_where_its_parts_were_not · value_of_a_partial_unlike_the_value_at_the_same_point · value_of_a_partial_unlike_the_second_part_at_the_same_point · first_part_told_by_a_partial_unlike_the_value_at_the_same_point · second_part_told_by_a_partial_unlike_the_value_at_the_same_point · part_told_by_a_partial_on_an_edge_unlike_the_value_there · ratio_of_a_partial_unlike_its_own_parts · value_of_a_partial_unlike_its_own_recalculation · recalculation_of_a_partial_failed_where_it_had_a_value · recalculation_of_a_partial_failed_where_another_row_had_a_value · recalculation_failed_where_another_objective_had_a_value · recalculation_of_a_partial_failed_at_a_point_that_other_rows_had_passed · recalculation_of_a_partial_failed_at_a_point_it_had_passed · recalculation_failed_at_a_point_it_had_passed · infinite_ratio_of_a_partial_where_a_part_was_infinite · infinite_ratio_of_a_partial_where_both_parts_were_finite · first_part_worse_than_the_ratio_of_a_partial_allows · second_part_worse_than_the_ratio_of_a_partial_allows · ratio_worse_than_the_ratio_of_a_partial_allows · ratio_of_a_partial_at_a_start_that_lost_its_value · value_lost_in_the_evaluation_that_stopped_inside_util · value_returned_early_where_the_third_was_better · value_returned_early_where_a_point_further_out_was_better · value_returned_before_the_first_turn_where_a_point_further_out_was_better · value_returned_early_in_cells_cut_before_the_turns · value_returned_early_on_an_edge_unlike_the_value_there
+  기대에서 벗어난 것 0
+== R11 목록에 처음 든 값의 식 — 정상 196: 기대대로 196 · 아닌 것 0 · 경우 942: 기대대로 942 · 아닌 것 0
+  기대대로가 된 것 3: infinite_value_that_broke_the_gap_as_much_as_the_fourth · infinite_value_that_broke_the_gap_a_hair_more_than_the_fourth · value_that_the_ninth_beat_or_shut_out
+  기대에서 벗어난 것 0
+== 끝 (이 폴더의 모형) — 전체 크기의 정상 5: 기대대로 5 · 이은 표에서 다시 972: 기대대로 972

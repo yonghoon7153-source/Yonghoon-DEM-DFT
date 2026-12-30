@@ -1,0 +1,215 @@
+== 정상 기록 201 (v6 에도 있던 이름 182) — v6 거부 → 지금 보류 1 · v6 받음 → 지금 받음 102 · v6 받음 → 지금 보류 3 · v6 보류 → 지금 보류 95
+  있던 이름 가운데 두 규칙의 답이나 걸린 확인이 다른 것 1
+   values_lost_before_the_failures: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+  있던 이름 가운데 기록의 내용이 바뀐 것 7: partial_with_nan · rows_without_a_witness · starts_without_a_value · ratio_over_a_denominator_near_zero · rows_that_came_back_in_rare_ways · values_lost_before_the_failures · one_value_not_finite_on_an_edge
+  바뀐 까닭마다 기록의 수 — 유한하지 않은 평가 2,000 번 → 1,000 번 4 · 다른 행으로 2 · 돌려준 점의 끝자리 1 · 제곱근이 아니던 값 1 · 까닭이 둘인 기록 1
+   partial_with_nan: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   rows_without_a_witness: 돌려준 점의 끝자리 (행 2) · 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   starts_without_a_value: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 3)
+   ratio_over_a_denominator_near_zero: 제곱근이 아니던 값 (행 259)
+   rows_that_came_back_in_rare_ways: 다른 행으로 (행 6)
+   values_lost_before_the_failures: 다른 행으로 (행 5)
+   one_value_not_finite_on_an_edge: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+  새 이름 19 — v6 거부 → 지금 보류 1 · v6 받음 → 지금 받음 15 · v6 받음 → 지금 보류 2 · v6 보류 → 지금 보류 1
+   returned_beside_a_number_that_nothing_gives: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   start_returned_by_two_objectives: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   evaluated_again_a_little_closer: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   stopped_in_the_last_evaluation: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   disk_sample_over_the_limit_left_uncounted: v6 start_match 거부 9 post_items · options_binding 받음 → start_match 보류 9 post_items (세지 않은 용량 표본) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음
+   rows_that_never_saw_a_value: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   values_beside_the_points_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   reevaluation_failed_at_a_point_that_had_failed: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음
+   value_at_a_second_point_that_was_never_evaluated: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   converged_a_hair_over_the_tolerance: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   stopped_a_hair_inside_the_tolerance: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   partials_that_came_back_to_the_points_of_other_rows: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   stopped_where_other_rows_had_a_value: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   linear_algebra_failed_in_the_second_evaluation: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   better_value_than_the_ninth_that_was_closer: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   stopped_after_the_value_was_recalculated: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   linear_algebra_failed_before_the_better_value: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   linear_algebra_failed_where_a_closer_point_was_worse: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+   ratio_of_a_partial_that_multiplies_back_to_less_than_its_part: v6 start_match 받음 · options_binding 받음 → start_match 받음 · options_binding 받음
+== 받지 않아야 하는 경우 942 (v6 에도 있던 이름 826) — v6 거부 → 지금 거부 727 · v6 거부 → 지금 보류 7 · v6 받음 → 지금 거부 55 · v6 받음 → 지금 보류 24 · v6 보류 → 지금 거부 25 · v6 보류 → 지금 보류 104
+  있던 이름 가운데 두 규칙의 답이나 걸린 확인이 다른 것 9
+   one_ratio_not_finite_among_nine_evaluations: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   values_lost_in_a_partial_alone: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   values_lost_in_a_returned_partial: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   values_lost_in_a_partial_before_its_fourth_point: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   infinite_value_on_an_edge_beside_finite_ones: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_on_an_edge_at_the_fourth_point: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   ratio_after_the_nine_and_none_at_the_start: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   one_value_too_many_lost_in_a_partial: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   values_lost_in_an_early_partial_alone: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+  있던 이름 가운데 기록의 내용이 바뀐 것 29: converged_against_the_constraint · value_not_finite_without_such_an_evaluation · value_over_another_denominator · returned_point_that_is_not_a_number · value_lost_away_from_the_start · gap_broken_from_a_start_that_kept_it · value_lost_at_a_point_worse_than_the_start · gap_broken_although_the_fourth_point_kept_it · partial_that_lost_its_value_at_a_point_worse_than_the_start · start_without_a_value_for_one_objective_only · start_without_a_value_left_by_the_ratio · start_without_a_ratio_alone · ratio_never_finite_while_its_parts_were · parts_never_finite_while_the_ratio_was · gap_broken_in_the_second_objective · gap_broken_in_a_finished_ratio · gap_broken_in_a_late_run · gap_broken_when_the_iterations_ran_out · gap_broken_although_only_the_ninth_point_kept_it · gap_broken_beside_one_lost_value · gap_broken_in_a_wave_that_stopped · value_lost_elsewhere_in_another_region · gap_broken_beside_both_lost_values_of_one_objective · ratio_left_at_a_point_worse_than_the_ninth · ratio_that_never_overflowed · worse_value_on_the_edge_of_the_gap · a2_returned_point · later_returned_point · a1_lost_its_values_alone
+  바뀐 까닭마다 기록의 수 — 돌려준 점의 끝자리 17 · 유한하지 않은 평가 2,000 번 → 1,000 번 14 · 제곱근이 아니던 값 1 · 까닭이 둘인 기록 3
+   converged_against_the_constraint: 돌려준 점의 끝자리 (행 1)
+   value_not_finite_without_such_an_evaluation: 돌려준 점의 끝자리 (행 2)
+   value_over_another_denominator: 돌려준 점의 끝자리 (행 1)
+   returned_point_that_is_not_a_number: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   value_lost_away_from_the_start: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   gap_broken_from_a_start_that_kept_it: 돌려준 점의 끝자리 (행 1)
+   value_lost_at_a_point_worse_than_the_start: 돌려준 점의 끝자리 (행 1) · 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   gap_broken_although_the_fourth_point_kept_it: 돌려준 점의 끝자리 (행 1)
+   partial_that_lost_its_value_at_a_point_worse_than_the_start: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1) · 돌려준 점의 끝자리 (행 1)
+   start_without_a_value_for_one_objective_only: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   start_without_a_value_left_by_the_ratio: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   start_without_a_ratio_alone: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   ratio_never_finite_while_its_parts_were: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   parts_never_finite_while_the_ratio_was: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   gap_broken_in_the_second_objective: 돌려준 점의 끝자리 (행 1)
+   gap_broken_in_a_finished_ratio: 돌려준 점의 끝자리 (행 1)
+   gap_broken_in_a_late_run: 돌려준 점의 끝자리 (행 1)
+   gap_broken_when_the_iterations_ran_out: 돌려준 점의 끝자리 (행 1)
+   gap_broken_although_only_the_ninth_point_kept_it: 돌려준 점의 끝자리 (행 1)
+   gap_broken_beside_one_lost_value: 돌려준 점의 끝자리 (행 1)
+   gap_broken_in_a_wave_that_stopped: 돌려준 점의 끝자리 (행 1)
+   value_lost_elsewhere_in_another_region: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   gap_broken_beside_both_lost_values_of_one_objective: 돌려준 점의 끝자리 (행 1)
+   ratio_left_at_a_point_worse_than_the_ninth: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   ratio_that_never_overflowed: 제곱근이 아니던 값 (행 259)
+   worse_value_on_the_edge_of_the_gap: 돌려준 점의 끝자리 (행 1)
+   a2_returned_point: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   later_returned_point: 돌려준 점의 끝자리 (행 1) · 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+   a1_lost_its_values_alone: 유한하지 않은 평가 2,000 번 → 1,000 번 (행 1)
+  새 이름 116 — v6 거부 → 지금 거부 11 · v6 받음 → 지금 거부 55 · v6 받음 → 지금 보류 24 · v6 보류 → 지금 거부 25 · v6 보류 → 지금 보류 1
+   smallest_value_at_a_number_that_nothing_gives: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   returned_number_that_nothing_gives: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   returned_number_that_nothing_gives_in_a_partial: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음
+   ratio_at_the_start_that_broke_the_gap_as_much: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_where_the_ninth_broke_the_gap_as_much: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_where_the_ninth_was_already_the_closest: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_one_step_beyond_the_ninth: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_lost_a_little_beyond_the_ninth: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_beside_the_ninth_that_was_already_the_closest: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_a_little_beyond_the_ninth_that_was_smaller: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   equal_value_at_the_eighth_point_that_broke_the_gap_more: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   worse_value_a_hair_beyond_the_edge_of_the_gap: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_on_another_edge_beside_finite_ones: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   infinite_value_on_another_edge_at_the_fourth_point: v6 start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   partial_of_one_evaluation_too_many: v6 start_match 거부 7 partial_eval_count · options_binding 받음 → start_match 거부 7 partial_eval_count · options_binding 받음
+   processor_time_held_beside_a_wrong_edge: v6 start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 → start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음
+   row_without_one_of_its_labels: v6 start_match 거부 6 row_result (칸의 이름) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   row_failed_again_beside_five_cells: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (끝난 까닭) · options_binding 받음
+   row_failed_again_beside_point_outside: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   row_failed_again_beside_negative_value: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   row_failed_again_beside_one_more_evaluation: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음
+   row_failed_again_beside_unknown_status: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (끝난 까닭) · options_binding 받음
+   row_failed_again_beside_one_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   row_failed_again_beside_other_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   row_failed_again_beside_no_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   row_failed_again_beside_label_error: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   row_failed_again_beside_class: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음
+   row_failed_again_beside_witness: v6 start_match 거부 10 store_copy (summaries) · options_binding 받음 → start_match 거부 6 row_witness (증인) · options_binding 받음
+   ratio_failed_again_beside_five_cells: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (끝난 까닭) · options_binding 받음
+   ratio_failed_again_beside_point_outside: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   ratio_failed_again_beside_negative_value: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   ratio_failed_again_beside_one_more_evaluation: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음
+   ratio_failed_again_beside_unknown_status: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (끝난 까닭) · options_binding 받음
+   ratio_failed_again_beside_one_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   ratio_failed_again_beside_other_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   ratio_failed_again_beside_no_label: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   ratio_failed_again_beside_label_error: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_result (칸의 이름) · options_binding 받음
+   ratio_failed_again_beside_class: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음
+   ratio_failed_again_beside_witness: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 6 row_witness (증인) · options_binding 받음
+   disk_stop_without_its_check: v6 start_match 거부 9 post_items · options_binding 받음 → start_match 거부 9 post_items · options_binding 받음
+   ratio_found_where_a_part_never_had_a_value: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   two_ends_of_one_road: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   two_ends_of_one_road_in_two_data_rows: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   two_points_at_the_end_of_one_road: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   ratio_that_went_on_where_a_part_failed: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   ratio_that_went_on_after_the_ninth: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   value_too_small_for_a_root: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   value_too_large_for_a_root: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   part_too_small_for_a_root: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   value_between_two_roots: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   converged_beyond_the_tolerance: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (끝난 까닭) · options_binding 받음
+   gap_broken_a_little_from_a_start_that_kept_it: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   unclassified_end_inside_the_tolerance: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음
+   gap_broken_a_little_beside_a_ratio_that_kept_it: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   partial_converged_beyond_the_tolerance: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음
+   value_at_a_start_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_of_the_second_objective_at_a_fifth_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   ratio_at_a_ninth_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_at_a_third_point_that_failed_in_the_other_region: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_at_a_point_where_a_partial_failed_in_linear_algebra: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_at_a_point_where_a_partial_had_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_lost_at_a_fourth_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   value_at_a_second_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   value_at_a_start_that_failed_in_linear_algebra: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   value_at_an_unmoved_start_that_failed_in_linear_algebra: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   value_at_a_start_where_a_partial_failed_in_linear_algebra: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   value_at_a_second_point_where_a_partial_failed_in_linear_algebra: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   ratio_of_a_partial_at_a_fourth_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   ratio_of_a_partial_at_a_second_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   ratio_of_a_partial_below_its_first_part: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   ratio_of_a_partial_below_its_second_part: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   ratio_of_a_partial_above_both_of_its_parts: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   ratio_of_a_partial_lost_where_its_parts_were_not: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   value_of_a_partial_unlike_the_value_at_the_same_point: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   value_of_a_partial_unlike_the_second_part_at_the_same_point: v6 start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   first_part_told_by_a_partial_unlike_the_value_at_the_same_point: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   second_part_told_by_a_partial_unlike_the_value_at_the_same_point: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   part_told_by_a_partial_on_an_edge_unlike_the_value_there: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   ratio_of_a_partial_unlike_its_own_parts: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   value_of_a_partial_unlike_its_own_recalculation: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   recalculation_of_a_partial_failed_where_it_had_a_value: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   recalculation_of_a_partial_failed_where_another_row_had_a_value: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   recalculation_failed_where_another_objective_had_a_value: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   recalculation_of_a_partial_failed_at_a_point_that_other_rows_had_passed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   recalculation_of_a_partial_failed_at_a_point_it_had_passed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   recalculation_failed_at_a_point_it_had_passed: v6 start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   infinite_ratio_of_a_partial_where_a_part_was_infinite: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   infinite_ratio_of_a_partial_where_both_parts_were_finite: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (넘친 비) · options_binding 받음
+   first_part_worse_than_the_ratio_of_a_partial_allows: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   second_part_worse_than_the_ratio_of_a_partial_allows: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_worse_than_the_ratio_of_a_partial_allows: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   ratio_of_a_partial_at_a_start_that_lost_its_value: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_lost_in_the_evaluation_that_stopped_inside_util: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_returned_early_where_the_third_was_better: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_returned_early_where_a_point_further_out_was_better: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_returned_before_the_first_turn_where_a_point_further_out_was_better: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_returned_early_in_cells_cut_before_the_turns: v6 start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_returned_late_in_cells_cut_before_the_turns: v6 start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 → start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음
+   value_returned_early_on_an_edge_unlike_the_value_there: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음
+   infinite_value_that_broke_the_gap_as_much_as_the_fourth: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   infinite_value_that_broke_the_gap_a_hair_more_than_the_fourth: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_result (돌려준 점) · options_binding 받음
+   value_that_the_ninth_beat_or_shut_out: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   value_never_seen_before_a_stop: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   part_too_small_for_a_root_before_a_stop: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   a2_partial_one_evaluation_too_many: v6 start_match 거부 7 partial_eval_count · options_binding 받음 → start_match 거부 7 partial_eval_count · options_binding 받음
+   later_partial_one_evaluation_too_many: v6 start_match 거부 7 partial_eval_count · options_binding 받음 → start_match 거부 7 partial_eval_count · options_binding 받음
+   a2_number_that_nothing_gives: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   later_number_that_nothing_gives: v6 start_match 받음 · options_binding 받음 → start_match 거부 6 row_type (수와 점) · options_binding 받음
+   a1_worse_than_its_own_start_in_the_other_region: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음
+   a2_value_never_seen: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   later_value_never_seen: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   a2_value_at_a_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   later_value_at_a_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음
+   later_value_at_a_second_point_that_failed: v6 start_match 받음 · options_binding 받음 → start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음
+   a2_value_too_large_for_a_root: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   later_part_too_small_for_a_root: v6 start_match 받음 · options_binding 받음 → start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+== 새 경우 가운데 v6 의 규칙으로도 답이 같은 것 11 — 규칙이 아니라 시험이 없던 것이다: equal_value_at_the_eighth_point_that_broke_the_gap_more · worse_value_a_hair_beyond_the_edge_of_the_gap · infinite_value_on_another_edge_beside_finite_ones · infinite_value_on_another_edge_at_the_fourth_point · partial_of_one_evaluation_too_many · processor_time_held_beside_a_wrong_edge · row_without_one_of_its_labels · disk_stop_without_its_check · value_returned_late_in_cells_cut_before_the_turns · a2_partial_one_evaluation_too_many · later_partial_one_evaluation_too_many
+== v6 의 경우 826 는 모두 그 이름으로 남아 있다 True — 등록한 답이나 먼저 걸리는 확인을 바꾼 것 9
+   one_ratio_not_finite_among_nine_evaluations: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   values_lost_in_a_partial_alone: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   values_lost_in_a_returned_partial: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   values_lost_in_a_partial_before_its_fourth_point: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   infinite_value_on_an_edge_beside_finite_ones: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': (6, 'row_result', '돌려준 점')}
+   infinite_value_on_an_edge_at_the_fourth_point: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': (6, 'row_result', '돌려준 점')}
+   ratio_after_the_nine_and_none_at_the_start: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   one_value_too_many_lost_in_a_partial: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+   values_lost_in_an_early_partial_alone: {'start_match': (7, 'twin_rows', '처음 아홉 점')} → {'start_match': ((7, 'twin_rows', '넘친 비'),)}
+== v6 의 모형이 지은 정상 기록 177 을 고친 판정기에 넣으면 — 거부 1 · 받음 78 · 보류 98
+   partial_with_nan: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   rows_without_a_witness: start_match 거부 6 row_type (수와 점) · options_binding 받음
+   starts_without_a_value: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+   ratio_over_a_denominator_near_zero: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음
+   values_lost_before_the_failures: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음
+== 확인의 목록 — v6 482 · 고친 모형 488 · v6 에만 있는 것 0 · 고친 모형에만 있는 것 6
+   고친 모형 에만: start_match 6 row_result 값이 없던 행
+   고친 모형 에만: start_match 6 row_type 제곱근의 크기
+   고친 모형 에만: start_match 7 twin_rows 넘친 비
+   고친 모형 에만: start_match 7 twin_rows 둘째 평가의 오류가 난 점의 값
+   고친 모형 에만: start_match 7 twin_rows 오류가 난 점의 값
+   고친 모형 에만: start_match 9 post_items 세지 않은 용량 표본

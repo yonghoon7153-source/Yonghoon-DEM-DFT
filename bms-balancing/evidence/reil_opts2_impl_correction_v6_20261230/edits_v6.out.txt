@@ -1,0 +1,9 @@
+judge_model_v6.py: 바꾸기 130 — 옛 파일 9fd5b319… 에서 이 폴더의 파일 a8b86b05… 이 된다
+filter_v6.py: 바꾸기 76 — 옛 파일 ea5f4bef… 에서 이 폴더의 파일 3bcacde1… 이 된다
+checks_table_v6.py: 바꾸기 16 — 옛 파일 7f8dbff4… 에서 이 폴더의 파일 dd7a885c… 이 된다
+field_table_v6.py: 바꾸기 6 — 옛 파일 fa97c106… 에서 이 폴더의 파일 4d25f267… 이 된다
+copies_v6.py: 바꾸기 2 — 옛 파일 eb90f1f3… 에서 이 폴더의 파일 86c2f22f… 이 된다
+facts_v6.py: 바꾸기 2 — 옛 파일 7295e4ae… 에서 이 폴더의 파일 14a3e1ab… 이 된다
+replay_v6.py: 바꾸기 7 — 옛 파일 2f7e17d6… 에서 이 폴더의 파일 f079a20f… 이 된다
+random_runs_v6.py: 바꾸기 0 — 옛 파일 29f44ac2… 에서 이 폴더의 파일 96d37fea… 이 된다
+옛 폴더의 것과 바이트까지 같은 도구 3: loop_v6.py · cases_v6.py · cost_v6.py

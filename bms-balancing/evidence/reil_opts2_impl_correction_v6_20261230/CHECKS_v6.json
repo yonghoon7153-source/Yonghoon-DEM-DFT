@@ -1,0 +1,10438 @@
+{
+ "premises": {
+  "가": "단조 시계는 뒤로 가지 않고, 한 기기의 프로세스는 모두 같은 시계를 읽는다",
+  "나": "같은 점을 같은 코드로 계산하면, 앞에서 무엇을 계산했든 같은 비트가 나온다. 메모리가 모자랄 때 `util_LFP.py` 나 라이브러리의 C 코드가 그것을 다른 오류나 값으로 바꾸지 않는 것까지다 (둘 다 열지 않았다 — 2026-12-08 의 재평가 5,141 번이 모두 비트까지 같았다)",
+  "다": "한 작업자가 큐에 넣은 글은 넣은 차례로 도착한다",
+  "라": "launcher 는 자식 하나만 띄우고, `run/` 에는 그 자식만 쓴다"
+ },
+ "files": {
+  "run": "bms-balancing/scripts/reil_c4a_run.py",
+  "mon": "bms-balancing/scripts/reil_c4_monitor.py",
+  "h": "bms-balancing/scripts/reil_c4_h.py",
+  "hb": "bms-balancing/scripts/reil_c4_hb.py",
+  "c5": "bms-balancing/scripts/reil_c5_pilot.py",
+  "launch": "bms-balancing/scripts/reil_c4a_launch.py",
+  "main": "scipy/_lib/cobyqa/main.py",
+  "problem": "scipy/_lib/cobyqa/problem.py",
+  "models": "scipy/_lib/cobyqa/models.py",
+  "framework": "scipy/_lib/cobyqa/framework.py",
+  "settings": "scipy/_lib/cobyqa/settings.py",
+  "minimize": "scipy/optimize/_minimize.py"
+ },
+ "rows": [
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "seal_manifest",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "읽은 봉인 MANIFEST 의 sha256 이 코드의 상수와 다르면 실행기가 시작하지 않는다 (상수는 이 구현이 새 봉인의 것으로 바꾼다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1700–1701",
+     "text": "if seal_manifest_sha256 != SEAL_MANIFEST_SHA256:"
+    },
+    {
+     "at": "run:538–539",
+     "text": "if _sha(c6_b) != seal_manifest_sha256:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "arrays_manifest",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "읽은 배열 MANIFEST 의 sha256 이 코드의 상수와 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:549–550",
+     "text": "if _sha(mb) != arrays_manifest_sha256:"
+    },
+    {
+     "at": "run:1739",
+     "text": "arrays_manifest_sha256=ARRAYS_MANIFEST_SHA256"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "box_file",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "봉인 폴더의 파일이 봉인 MANIFEST 와 다르면 앞단 식별이 거부하고 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:669–671",
+     "text": "_sha((sealed / n).read_bytes()) != h:"
+    },
+    {
+     "at": "run:1733–1734",
+     "text": "not ident.get(\"ok\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "npy_files",
+   "where": [
+    "봉인 MANIFEST"
+   ],
+   "answer": "거부",
+   "why": "배열 넷을 하나씩 봉인 MANIFEST 와 견주고, 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:543–546",
+     "text": "got != c6[n]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "npy_files",
+   "where": [
+    "배열 MANIFEST"
+   ],
+   "answer": "거부",
+   "why": "배열 넷을 하나씩 배열 MANIFEST 와 견주고, 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:555–557",
+     "text": "!= man[n]]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "npy_files",
+   "where": [
+    "상자 파일"
+   ],
+   "answer": "거부",
+   "why": "봉인 폴더의 상자 파일과 배열 넷이 같은 봉인 MANIFEST 하나에 묶인다 — 어느 하나라도 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:669–671",
+     "text": "_sha((sealed / n).read_bytes()) != h:"
+    },
+    {
+     "at": "run:543–546",
+     "text": "got != c6[n]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "record_files",
+   "where": [
+    "END_RECORD.json"
+   ],
+   "answer": "거부",
+   "why": "끝 기록을 쓰고 다시 읽은 바이트의 sha256 을 run-a 의 마지막 줄에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1915–1917",
+     "text": "files.update(fr2[\"files\"])"
+    },
+    {
+     "at": "run:1928",
+     "text": "\"record\": {\"state\": final_state, \"files\": files"
+    },
+    {
+     "at": "mon:385–395",
+     "text": "if back != data:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 1,
+   "check": "record_files",
+   "where": [
+    "COUNTS.json",
+    "HEADER.json",
+    "IDENTITY.json",
+    "OPERATION.json",
+    "RESOURCES.json",
+    "ROWS_A.json",
+    "ROW_INTEGRITY_A.json",
+    "RULE_A.json",
+    "STORE_A.json",
+    "WARNINGS.json"
+   ],
+   "answer": "거부",
+   "why": "파일마다 쓰고 다시 읽은 바이트의 sha256 을 끝 기록에 적는다 — 다시 읽은 것이 다르면 스스로 무효로 적는다 (STORE_A 는 다시 읽어 같을 때에만 그 이름을 붙인다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:385–395",
+     "text": "if back != data:"
+    },
+    {
+     "at": "run:1490–1508",
+     "text": "if tmp.read_bytes() != data:"
+    },
+    {
+     "at": "run:1856",
+     "text": "files[STORE_A_NAME] = pub[\"sha256\"]"
+    },
+    {
+     "at": "run:1886",
+     "text": "files.update(fr1[\"files\"])"
+    },
+    {
+     "at": "run:1906",
+     "text": "\"records_before_end\": {\"files\": dict(files)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "waves_zero",
+   "where": [
+    "wave 가 있으면 준비가 마감 안",
+    "모두 비었음",
+    "부른 수 0",
+    "준비가 마감을 넘김"
+   ],
+   "answer": "거부",
+   "why": "wave 를 하나도 부르지 않는 길은 준비가 마감을 넘긴 것 하나이고, 그때는 빈 저장소가 그대로 적힌다. 준비가 마감 안이면 첫 wave 를 반드시 부른다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1958",
+     "text": "prep_exceeded = t_run0 > dl[\"D_prep\"]"
+    },
+    {
+     "at": "run:1963",
+     "text": "if not prep_exceeded:"
+    },
+    {
+     "at": "run:1955",
+     "text": "store = hb.new_store()"
+    },
+    {
+     "at": "hb:997",
+     "text": "\"planned_units\": [], \"next_task_id\": 0, \"seq\": 0}"
+    },
+    {
+     "at": "hb:1103–1105",
+     "text": "out = runner(tasks, ctx, h.run_phase_a)"
+    },
+    {
+     "at": "run:1905",
+     "text": "\"waves\": rec[\"calls\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "planned_units",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "계획은 unit 표를 만드는 함수 하나에서 나오고, 단계 A 가 그 차례대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1802",
+     "text": "\"units\": [u[\"unit\"] for u in h.units()]"
+    },
+    {
+     "at": "run:1966",
+     "text": "stage[\"result\"] = hb.stage_a(list(prep[\"units\"])"
+    },
+    {
+     "at": "hb:1092",
+     "text": "store[\"planned_units\"].append(u[\"unit\"])"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "stop",
+   "where": [
+    "마지막 줄에만"
+   ],
+   "answer": "거부",
+   "why": "중지가 나면 남은 ρ 를 돌리지 않고 미실행으로 적는다 — wave 를 더 부르지 않으므로 뒤의 줄이 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1120",
+     "text": "stopped=stop"
+    },
+    {
+     "at": "hb:1143",
+     "text": "problems = [] if not stopped else ["
+    },
+    {
+     "at": "hb:1174",
+     "text": "raise WaveStop("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "stop",
+   "where": [
+    "끝 기록과 같음"
+   ],
+   "answer": "거부",
+   "why": "줄에 적는 중지와 끝 기록에 적는 중지가 같은 변수에서 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1275–1276",
+     "text": "self._persistent = first"
+    },
+    {
+     "at": "run:1319",
+     "text": "\"persistent_stop\": self._persistent,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "stop",
+   "where": [
+    "감시의 중지와 같음"
+   ],
+   "answer": "거부",
+   "why": "감시가 중지를 돌려주면 그 글을 그대로 쓴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1263",
+     "text": "first = sup_stop"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "stop",
+   "where": [
+    "까닭이 있음"
+   ],
+   "answer": "거부",
+   "why": "감시의 중지가 없으면, 사후 검사가 하나라도 실패한 때에만 그리고 그때는 반드시 중지를 만든다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1264–1265",
+     "text": "if first is None and fails:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "not_run_reason",
+   "where": [
+    "표 밖의 이름"
+   ],
+   "answer": "거부",
+   "why": "미실행은 계획의 unit 을 차례로 보며 그 이름으로만 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1005–1007",
+     "text": "store[\"not_run\"][unit] = {\"category\": category, \"reason\": reason}"
+    },
+    {
+     "at": "hb:1097–1099",
+     "text": "_set_not_run(store, u[\"unit\"], *nr)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "not_run_reason",
+   "where": [
+    "J_Vs"
+   ],
+   "answer": "거부",
+   "why": "끝점 관문은 sha256 으로 묶인 P0 의 값만 보고, 그 값으로는 어느 행도 지나지 못한다 (2026-12-08 의 HEADER 에 열한 행 모두 거짓)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1011–1012",
+     "text": "return \"NOT_RUN:ENDPOINT_GATE\""
+    },
+    {
+     "at": "h:514",
+     "text": "\"accepted\": dev_a <= NU and dev_b <= NU"
+    },
+    {
+     "at": "run:1776",
+     "text": "gates = gates_a(p0_doc)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "not_run_reason",
+   "where": [
+    "J_V · J_D"
+   ],
+   "answer": "거부",
+   "why": "J_V 를 미실행으로 적는 길은 없고, J_D 는 자료의 마스크가 빌 때뿐이다 — sha256 이 다른 자료로는 시작하지 않고, 같은 자료로는 열한 행이 모두 돌았다",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "hb:1013–1016",
+     "text": "return \"NOT_RUN:JD_EMPTY_MASK\""
+    },
+    {
+     "at": "h:483–487",
+     "text": "np.any(m)"
+    },
+    {
+     "at": "run:600–601",
+     "text": "raise _stop(\"입력 결속 불일치 (시작 전 거부) — \""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "not_run_reason",
+   "where": [
+    "ρ"
+   ],
+   "answer": "거부",
+   "why": "ρ 를 미실행으로 적는 자리는 셋이다. 둘은 앞 조건의 이름으로 적고, 나머지 하나는 그 행의 마스크가 빌 때인데 이 자료에는 그런 행이 없다 (J_D 와 같은 까닭)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "hb:1139–1142",
+     "text": "nr = _not_run_a(_unit_of(unit), ctx)"
+    },
+    {
+     "at": "hb:1153",
+     "text": "_set_not_run(store, unit, \"NOT_RUN:RHO_PRECONDITION\", reason)"
+    },
+    {
+     "at": "hb:1160",
+     "text": "_set_not_run(store, unit, \"NOT_RUN:RHO_PRECONDITION\", reason)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "valid_value",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "값이 유한하지 않은 행은 증인이 `valid` 가 되지 못하고, ρ 의 값은 두 성분이 다 유한해야 유한하다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:631–633",
+     "text": "if value is None or not math.isfinite(value) or residuals is None:"
+    },
+    {
+     "at": "h:478–479",
+     "text": "return float(\"nan\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "rho_not_run_without_cause",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "앞 wave 의 중지 · 선행 미완 · 분모가 유한한 양수가 아님 — 이 셋 밖에는 ρ 를 미실행으로 적지 않는다 (넷째 자리인 빈 마스크에서는 J_D 도 돌지 않았으므로 선행 미완이다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1139–1142",
+     "text": "nr = _not_run_a(_unit_of(unit), ctx)"
+    },
+    {
+     "at": "hb:1143–1161",
+     "text": "if problems:"
+    },
+    {
+     "at": "hb:1143–1161",
+     "text": "if den is None:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "rho_run_without_precondition",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "그 셋 가운데 하나라도 있으면 그 ρ 의 wave 를 부르기 앞에 미실행으로 적고 돌아간다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1143–1161",
+     "text": "if problems:"
+    },
+    {
+     "at": "hb:1143–1161",
+     "text": "if den is None:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "rho_denominators",
+   "where": [
+    "값"
+   ],
+   "answer": "거부",
+   "why": "분모는 앞 wave 두 unit 의, 증인이 `valid` 인 행 가운데 가장 작은 값이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1157",
+     "text": "den = h.rho_denominators(sums, row)"
+    },
+    {
+     "at": "h:914",
+     "text": "\"J0\": best[\"value\"] if best else None"
+    },
+    {
+     "at": "h:927",
+     "text": "return float(sv[\"J0\"]), float(sd[\"J0\"])"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "rho_denominators",
+   "where": [
+    "이름"
+   ],
+   "answer": "거부",
+   "why": "분모는 ρ 의 wave 를 부른 바로 뒤에, 부른 것마다 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1167",
+     "text": "store[\"rho_denominators\"][unit] = list(den)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 2,
+   "check": "rho_value",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "ρ 의 값은 두 성분을 분모로 나눈 것 가운데 큰 것이고, 성분 하나라도 유한하지 않으면 NaN 이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:723",
+     "text": "return rho(jv, jd, den[0], den[1]), {\"J_V\": jv, \"J_D\": jd}"
+    },
+    {
+     "at": "h:478–480",
+     "text": "return max(float(jv) / float(jhat_v), float(jd) / float(jhat_d))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 3,
+   "check": "next_task_id",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "작업 번호는 부른 wave 의 작업 수만큼만 늘어난다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:420–423",
+     "text": "store[\"next_task_id\"] += n"
+    },
+    {
+     "at": "hb:1104",
+     "text": "start_id=_tids(store"
+    },
+    {
+     "at": "hb:1164",
+     "text": "start_id=_tids(store"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "line_count",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "wave 를 부를 때마다 줄 하나를 쓴다 — 수가 다르면 스스로 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1055",
+     "text": "self._calls += 1"
+    },
+    {
+     "at": "run:1269",
+     "text": "ok, err = self._write_line(line)"
+    },
+    {
+     "at": "run:1119",
+     "text": "ok, err = self._write_line({\"wave\": wave"
+    },
+    {
+     "at": "run:1308–1309",
+     "text": "if lines != self._calls:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "line_plan",
+   "where": [
+    "first_unit",
+    "n_tasks",
+    "task_ids",
+    "task_run_x0",
+    "task_unit",
+    "wave",
+    "worker_assignment"
+   ],
+   "answer": "거부",
+   "why": "여섯 칸은 그 wave 의 계획에서 그대로 베끼고 (작업자는 작업 번호를 4 로 나눈 나머지다), wave 의 번호는 부를 때마다 하나씩 센다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1055–1056",
+     "text": "wave = self._calls"
+    },
+    {
+     "at": "run:1061",
+     "text": "ident = _wave_identity(tasks, now, remaining)"
+    },
+    {
+     "at": "run:901–906",
+     "text": "\"n_tasks\": len(tasks)"
+    },
+    {
+     "at": "h:698–709",
+     "text": "\"worker\": tid % n_workers"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "called_line",
+   "where": [
+    "구조 목록이 있음"
+   ],
+   "answer": "거부",
+   "why": "감시가 돌려준 것에 그 목록이 없으면 사후 검사가 실패로 적고 실행이 무효가 된다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1190–1192",
+     "text": "fail(\"P2\", \"missing_key\", key=k)"
+    },
+    {
+     "at": "run:1303–1305",
+     "text": "bad = Counter("
+    },
+    {
+     "at": "mon:363–367",
+     "text": "\"structural\": ev[\"structural\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "called_line",
+   "where": [
+    "까닭 칸은 null",
+    "칸의 이름"
+   ],
+   "answer": "거부",
+   "why": "부른 wave 의 줄은 이 한 자리에서 이 칸들로만 짓고, 까닭 칸은 늘 비운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1266–1268",
+     "text": "line = {\"wave\": wave, \"supervise_called\": True, \"reason\": None, **ident, \"limits\": limits,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "uncalled_line",
+   "where": [
+    "까닭 = 중지"
+   ],
+   "answer": "거부",
+   "why": "부르지 않는 까닭은 남은 시간이 모자란 것 하나이고, 그 글이 곧 중지다 (중지가 이미 난 뒤에는 wave 를 넘기지 않는다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1110–1114",
+     "text": "self._persistent = why"
+    },
+    {
+     "at": "hb:1143",
+     "text": "problems = [] if not stopped else ["
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "uncalled_line",
+   "where": [
+    "행이 모두 시작 안 함"
+   ],
+   "answer": "거부",
+   "why": "부르지 않은 wave 의 작업은 모두 `NOT_STARTED` 로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1115",
+     "text": "\"state\": \"NOT_STARTED\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "uncalled_line",
+   "where": [
+    "칸의 이름",
+    "표지"
+   ],
+   "answer": "거부",
+   "why": "부르지 않은 wave 의 줄은 이 한 자리에서 이 칸들로만 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1119–1120",
+     "text": "\"global_stop_returned\": stop})"
+    },
+    {
+     "at": "run:1119",
+     "text": "\"supervise_called\": False"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "line_time",
+   "where": [
+    "남은 시간"
+   ],
+   "answer": "거부",
+   "why": "남은 시간은 측정 마감에서 그 줄의 시작을 뺀 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1060",
+     "text": "remaining = self.d_meas - now"
+    },
+    {
+     "at": "run:1061",
+     "text": "ident = _wave_identity(tasks, now, remaining)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "line_time",
+   "where": [
+    "부르는 조건"
+   ],
+   "answer": "거부",
+   "why": "부를지는 남은 시간 하나로 정한다 (중지가 이미 난 뒤에는 wave 를 넘기지 않는다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1063",
+     "text": "remaining <= self.min_remaining_s:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "line_time",
+   "where": [
+    "차례"
+   ],
+   "answer": "거부",
+   "why": "시각은 모두 같은 시계로, 이 차례로 잰다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:1059",
+     "text": "now = self.clock()"
+    },
+    {
+     "at": "run:1174",
+     "text": "t_ret = self.clock()"
+    },
+    {
+     "at": "run:1969",
+     "text": "t_rec0 = t_run0 if prep_exceeded else clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "missing_stop",
+   "where": [
+    "구조 사건"
+   ],
+   "answer": "거부",
+   "why": "감시는 구조 사건을 읽은 바퀴에서 멈추고, 넷이 모두 끝을 알렸을 때에만 중지 없이 돌아온다 — 작업의 구조 사건을 보낸 작업자는 끝을 알리지 않는다 (끝을 알리는 바로 그 줄에서 난 메모리 오류는 7 의 `entry_task` 에서 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–289",
+     "text": "if ev[\"structural\"]:"
+    },
+    {
+     "at": "mon:336–342",
+     "text": "== n_workers:"
+    },
+    {
+     "at": "mon:182–185",
+     "text": "return"
+    },
+    {
+     "at": "mon:187–190",
+     "text": "q.put((\"structural\", None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "missing_stop",
+   "where": [
+    "끝나지 않은 작업"
+   ],
+   "answer": "보류",
+   "why": "작업이 끝났다는 통지를 큐가 잃으면 (`loop_v6.py` 의 '빠진 통지') 감시는 그 행을 끝난 것으로 적지 못한 채 중지 없이 끝난다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:336–342",
+     "text": "== n_workers:"
+    },
+    {
+     "at": "mon:186",
+     "text": "q.put((\"done\", tid, _jsonable(row)))"
+    },
+    {
+     "at": "mon:211",
+     "text": "\"작업자가 끝난 뒤 남은 작업\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "unit_verdict",
+   "where": [
+    "이름"
+   ],
+   "answer": "거부",
+   "why": "그 wave 의 unit 을 차례로 돌며 하나씩 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1236",
+     "text": "for u in order:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "unit_verdict",
+   "where": [
+    "미완 표시"
+   ],
+   "answer": "거부",
+   "why": "끝나지 않은 행이 있을 때에만 그렇게 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1132–1133",
+     "text": "return \"INCOMPLETE\", {}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "unit_verdict",
+   "where": [
+    "행의 시각"
+   ],
+   "answer": "거부",
+   "why": "다 끝난 unit 의 판정은 행에 적힌 시작과 끝에서 계산한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1137–1141",
+     "text": "verdict = \"EXCEEDED_900\" if span > self.unit_limit_s else \"WITHIN_900\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "unit_verdict",
+   "where": [
+    "P4"
+   ],
+   "answer": "거부",
+   "why": "그 unit 의 행에 P4 실패가 없을 때에만 참이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1240",
+     "text": "p4_ok = not any(f[\"check\"] == \"P4\" and f[\"unit\"] == u for f in fails)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "unit_verdict",
+   "where": [
+    "900 s 바로 아래"
+   ],
+   "answer": "보류",
+   "why": "끝이 890 – 900 s 인 unit 은 정상으로도 나온다 — 인계가 걸린 경계라 사람이 본다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1137–1141",
+     "text": "verdict = \"EXCEEDED_900\" if span > self.unit_limit_s else \"WITHIN_900\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "post_checks",
+   "where": [
+    "목록"
+   ],
+   "answer": "거부",
+   "why": "사후 검사의 결과는 늘 목록으로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1176",
+     "text": "fails = []"
+    },
+    {
+     "at": "run:1266–1268",
+     "text": "\"post_checks\": fails"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "post_checks",
+   "where": [
+    "P4"
+   ],
+   "answer": "거부",
+   "why": "끝난 행마다 다시 보고, 걸린 것을 모두 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1227–1228",
+     "text": "fail(\"P4\", item, task_id=tid, unit=u, **val)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "post_checks",
+   "where": [
+    "P5"
+   ],
+   "answer": "거부",
+   "why": "900 s 를 넘은 unit 과 말할 수 없는 unit 을 모두 적고 나머지는 적지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1238–1239",
+     "text": "fail(\"P5\", verdict, unit=u, **info)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "row_reason",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "끝나지 않은 행의 까닭은 그 wave 를 멈춘 글이다. 중지 없이 끝난 wave 의 시작 안 한 행에는 정해진 글 (\"작업자가 끝난 뒤 남은 작업\") 이 적힌다 (그런 기록은 앞의 `missing_stop` 에서 이미 보류다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:205",
+     "text": "\"interrupt_reason\": reason}"
+    },
+    {
+     "at": "mon:211",
+     "text": "\"interrupt_reason\": reason or"
+    },
+    {
+     "at": "run:1115",
+     "text": "\"interrupt_reason\": why}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 4,
+   "check": "call_counts",
+   "where": [
+    "wave 의 수",
+    "부른 수"
+   ],
+   "answer": "거부",
+   "why": "부를 때마다 하나씩 센 것이고, 줄의 수는 파일을 다시 읽어 센다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1055",
+     "text": "self._calls += 1"
+    },
+    {
+     "at": "run:1153",
+     "text": "self._supervise_calls += 1"
+    },
+    {
+     "at": "run:1319",
+     "text": "return {\"calls\": self._calls, \"supervise_calls\": self._supervise_calls, \"supervisor_lines\": lines"
+    },
+    {
+     "at": "run:1905",
+     "text": "\"waves\": rec[\"calls\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "unit_set",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "부른 wave 의 unit 만, 그리고 모두 저장한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1108",
+     "text": "store[\"phase_a\"][u[\"unit\"]] = by.get(u[\"unit\"], [])"
+    },
+    {
+     "at": "hb:1166",
+     "text": "store[\"phase_a\"][unit] = out[\"states\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "task_order",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "감시는 계획의 차례대로 작업마다 상태 하나를 돌려준다 — 빠지거나 겹치면 사후 검사가 실패다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:196",
+     "text": "for task in tasks:"
+    },
+    {
+     "at": "hb:1052",
+     "text": "out.setdefault(by[s[\"task_id\"]], []).append(s)"
+    },
+    {
+     "at": "run:1214–1218",
+     "text": "fail(\"P3\", \"missing\", task_id=tid"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "row_state",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "행의 상태를 적는 자리는 넷이고 이름은 셋이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1115",
+     "text": "\"state\": \"NOT_STARTED\""
+    },
+    {
+     "at": "mon:200–211",
+     "text": "\"state\": \"COMPLETED\""
+    },
+    {
+     "at": "mon:200–211",
+     "text": "\"state\": \"STARTED_INTERRUPTED\""
+    },
+    {
+     "at": "mon:200–211",
+     "text": "\"state\": \"NOT_STARTED\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "row_form",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "끝나지 않은 두 상태의 칸은 그 자리에서 정해지고, 부분 기록은 시작한 행에만 붙는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:203–207",
+     "text": "row[\"structural_partial\"] = partial[tid]"
+    },
+    {
+     "at": "mon:210–211",
+     "text": "\"t_start_rel\": None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "row_identity",
+   "where": [
+    "objective",
+    "region",
+    "row",
+    "run_id",
+    "seed",
+    "unit",
+    "worker",
+    "x0"
+   ],
+   "answer": "거부",
+   "why": "행의 신원 여덟 칸은 계획에서 베낀다. 그 가운데 셋 (`run_id` · `x0` · `unit`) 은 실행기가 저장하기 앞에 계획과 다시 견줘 다르면 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:751",
+     "text": "_ROW_KEYS"
+    },
+    {
+     "at": "h:815–817",
+     "text": "row = {k: task[k] for k in _ROW_KEYS}"
+    },
+    {
+     "at": "run:1353–1363",
+     "text": "errs.append((\"run_id_mismatch\""
+    },
+    {
+     "at": "run:1410–1411",
+     "text": "row_errs.append((\"unit_mismatch\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 5,
+   "check": "rows_copy",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "ROWS_A 의 행은 저장소의 행을 그대로 이어 붙인 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1830",
+     "text": "rows = [r for u in store[\"phase_a\"]"
+    },
+    {
+     "at": "run:1869",
+     "text": "\"ROWS_A.json\": {\"rows\": rows, \"n_rows\": len(rows)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "start_type",
+   "where": [
+    "start_fixed",
+    "start_moved",
+    "start_moved_any",
+    "start_projected",
+    "x_base"
+   ],
+   "answer": "거부",
+   "why": "다섯 칸은 행을 만들 때 한 함수가 적고, 실행기가 저장하기 앞에 같은 식으로 다시 구해 다르면 실행 전체를 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(predict_start("
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "start_value",
+   "where": [
+    "start_fixed",
+    "start_moved",
+    "start_moved_any",
+    "start_projected",
+    "x_base"
+   ],
+   "answer": "거부",
+   "why": "위와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(predict_start("
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "eval_count",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "평가는 부를 때마다 하나씩 세고, 최적화기는 maxfev 번을 넘겨 부르지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:822–825",
+     "text": "count[\"n\"] += 1"
+    },
+    {
+     "at": "h:848",
+     "text": "row.update(n_eval=count[\"n\"]"
+    },
+    {
+     "at": "main:1426–1427",
+     "text": "raise MaxEvalError"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "first_call",
+   "where": [
+    "값",
+    "형"
+   ],
+   "answer": "거부",
+   "why": "첫 평가의 점을 그 자리에서 적고, 실행기가 예측과 견줘 다르면 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"x_first\"] = [float(v) for v in x]"
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "first_call_note",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "첫 평가의 점을 적을 때 까닭 칸을 비운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"x_first_note\"] = None"
+    },
+    {
+     "at": "§4-5",
+     "text": "start_unobserved"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "no_call_termination",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "평가 없이 돌아온 행은 오류로 끝난 것뿐이다 — 아니면 실행기가 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1340–1341",
+     "text": "elif not (_is_int(n) and n > 0):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "no_call_value",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "행을 만들 때 비워 두고, 첫 평가에서만 채운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(x_first=None, x_first_note=\"fun 이 한 번도 불리지 않았다\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "no_call_note",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "행을 만들 때 그 글을 넣고, 첫 평가에서만 비운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(x_first=None, x_first_note=\"fun 이 한 번도 불리지 않았다\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "no_call_error",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "`fun` 안이나 그 뒤에서만 날 수 있는 오류다. 세기 앞의 `fun` 안에서 날 수 있는 것은 메모리 오류뿐이고, 그것은 행으로 남지 않고 전체를 멈춘다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:824–828",
+     "text": "v = _evaluate("
+    },
+    {
+     "at": "h:672",
+     "text": "local = not isinstance(exc, c5.STRUCTURAL) and ("
+    },
+    {
+     "at": "c5:73",
+     "text": "STRUCTURAL = (MemoryError, OSError, KeyboardInterrupt, SystemExit, RecursionError)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "no_call_warnings",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "첫 평가 앞에 날 수 있는 경고는 모르는 옵션의 것뿐이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:836–841",
+     "text": "warnings.simplefilter(\"always\")"
+    },
+    {
+     "at": "main:1076",
+     "text": "Unknown option:"
+    },
+    {
+     "at": "main:1418",
+     "text": "Unknown constant:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "오류를 받은 행은 그 열넷을 한꺼번에 비우고, 돌아온 행은 한꺼번에 채운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:849–863",
+     "text": "row.update(termination=\"solver_error\", witness=\"invalid:SOLVER_ERROR\", x=None"
+    },
+    {
+     "at": "h:853–855",
+     "text": "status=int(res.status), message=str(res.message)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "목적함수의 조각"
+   ],
+   "answer": "거부",
+   "why": "성분을 돌려주는 목적함수는 둘이고, 그 가운데 J_Vs 는 이 자료에서 돌지 않는다 (시작점 2 의 `not_run_reason`)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:714–716",
+     "text": "rec = j_vs(util, x, model, hc"
+    },
+    {
+     "at": "h:712–723",
+     "text": "return jv, None"
+    },
+    {
+     "at": "h:723",
+     "text": "{\"J_V\": jv, \"J_D\": jd}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "끝난 까닭"
+   ],
+   "answer": "거부",
+   "why": "상태 번호 · 글 · 종류를 한 함수가 짝지어 적고, 짝지을 수 없는 끝은 전체를 멈춘다. '수렴' 은 반경이 마지막 값까지 준 뒤에만 나오고, 한 번에 줄이는 정도가 정해져 있다. 최적화기가 제약을 재는 좌표는 옮기고 늘린 것뿐이라, 다시 잰 것과는 반올림만큼만 다르다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:187–194",
+     "text": "return \"unclassified\""
+    },
+    {
+     "at": "main:1441–1470",
+     "text": "result.success = success"
+    },
+    {
+     "at": "main:1447–1449",
+     "text": "success = success and maxcv <= options[Options.FEASIBILITY_TOL]"
+    },
+    {
+     "at": "h:868–872",
+     "text": "if row[\"termination\"] == \"unclassified\":"
+    },
+    {
+     "at": "main:807–812",
+     "text": "if framework.resolution <= options[Options.RHOEND]:"
+    },
+    {
+     "at": "framework:1090–1106",
+     "text": "self.resolution = options[Options.RHOEND]"
+    },
+    {
+     "at": "problem:736–751",
+     "text": "self._linear.a_ub @ np.diag(self._scaling_factor)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "돌려준 점"
+   ],
+   "answer": "거부",
+   "why": "처음 아홉 점은 시작점 · 상자 · 반경으로만 정해지고, 최적화기는 평가한 점을 하나씩 목록에 걸러 넣어 어떤 까닭으로 끝나든 거기서 고른 점을 돌려준다 — 그 아홉 점의 값이 무엇이었든 이 행이 나올 수 없는 것만 어긋난 것으로 본다. 제약은 축척한 d_P · d_N 으로만 재고 그 셈은 수의 차례를 지키므로, 뒤에 평가한 점의 두 수가 아홉의 어느 점의 것보다 덜 어긴 쪽이 아니면 그 점보다 덜 어겼을 수 없다. NaN 뿐이던 목록에 처음 드는 값의 점은 그 앞의 모든 점보다 덜 어긴 것이라, 그 값이 돌려준 값보다 나쁘지 않으면 돌려준 점은 그 앞의 모든 점보다도 덜 어겨야 한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "problem:819–873",
+     "text": "fun_val < fun_filter or maxcv_val < maxcv_filter"
+    },
+    {
+     "at": "problem:1192–1296",
+     "text": "def best_eval("
+    },
+    {
+     "at": "main:1441–1475",
+     "text": "x, fun, maxcv = pb.best_eval(penalty)"
+    },
+    {
+     "at": "models:33–91",
+     "text": "self.xpt[k - 1, k] = options[Options.RHOBEG]"
+    },
+    {
+     "at": "settings:75",
+     "text": "Options.FILTER_SIZE.value: sys.maxsize"
+    },
+    {
+     "at": "problem:1130–1148",
+     "text": "return self._orig_bounds.project(x_full)"
+    },
+    {
+     "at": "problem:742–749",
+     "text": "self._linear.a_ub @ np.diag(self._scaling_factor)"
+    },
+    {
+     "at": "problem:809",
+     "text": "maxcv_val = self.maxcv(x, cub_val, ceq_val)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "칸의 이름"
+   ],
+   "answer": "거부",
+   "why": "행의 칸은 이 함수 하나가 넣는 것이 전부이고 (라벨만 실패한 행에 하나 더), 상태와 시작한 때는 감시가 붙인다. 재평가가 실패한 행에서는 라벨을 세지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:199–201",
+     "text": "\"t_start_rel\": rel"
+    },
+    {
+     "at": "h:815–877",
+     "text": "row = {k: task[k] for k in _ROW_KEYS}"
+    },
+    {
+     "at": "h:795",
+     "text": "if rerr is None and resid is not None:"
+    },
+    {
+     "at": "h:791–803",
+     "text": "out.update(lab)"
+    },
+    {
+     "at": "§4-4",
+     "text": "row.update(predict_start("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "두 번 적힌 수"
+   ],
+   "answer": "거부",
+   "why": "평가 수는 최적화기와 우리가 따로 센 같은 수이고, 두 값은 같은 점을 같은 코드로 계산한 것이다 (끝자리가 갈리는 네 좌표는 아래의 보류로 뺀다)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "h:853–855",
+     "text": "nfev=int(getattr(res, \"nfev\", -1))"
+    },
+    {
+     "at": "h:781",
+     "text": "value, comp = _evaluate(task, ctx, np.asarray(x, dtype=float)"
+    },
+    {
+     "at": "problem:806",
+     "text": "x_full = self.build_x(x)"
+    },
+    {
+     "at": "main:1471",
+     "text": "result.x = pb.build_x(x)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "재평가의 오류"
+   ],
+   "answer": "거부",
+   "why": "최적화기가 이미 값을 얻은 점을 같은 코드로 다시 계산하므로 오류가 나지 않는다 (끝자리가 갈리는 네 좌표는 아래의 보류로 뺀다)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "h:781",
+     "text": "value, comp = _evaluate(task, ctx, np.asarray(x, dtype=float)"
+    },
+    {
+     "at": "problem:806",
+     "text": "x_full = self.build_x(x)"
+    },
+    {
+     "at": "main:1471",
+     "text": "result.x = pb.build_x(x)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "끝자리 좌표의 두 수"
+   ],
+   "answer": "보류",
+   "why": "돌려준 점이 축척을 되돌린 아래 끝이면 평가한 점은 상자의 끝 자신이었을 수 있어, 다시 계산한 값이 다를 수 있다 (한쪽만 유한하지 않을 수도 있다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "problem:736–737",
+     "text": "self._scaling_factor = 0.5 * (self._bounds.xu - self._bounds.xl)"
+    },
+    {
+     "at": "problem:1146–1148",
+     "text": "return self._orig_bounds.project(x_full)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "값이 없던 행"
+   ],
+   "answer": "보류",
+   "why": "최적화기는 유한하지 않은 값을 모두 같은 수로 받는다 (cobyqa/problem.py:901–905) — 값을 하나도 얻지 못한 행의 길은 목적함수와 상관없이 하나다. 첫 점이 간격 제약을 지켰으면 (제약이 없는 A2 도) 그 길에서는 반경이 줄기만 해서, 평가 2,000 번에 닿기 훨씬 앞에서 분류하지 못한 끝으로 끝나고 실행 전체가 멈춘다. 다만 보간 식이 거의 풀리지 않는다는 표시 (models.py:568–571) 가 이어지지 않는다는 것, 첫 점이 어긴 행도 그렇게 끝난다는 것, 같은 수를 넣은 선형 계산이 작업자가 달라도 비트까지 같다는 것을 소스의 줄로는 말할 수 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "problem:901–905",
+     "text": "fun_val = max(min(fun_val, BARRIER), -BARRIER)"
+    },
+    {
+     "at": "framework:1061–1062",
+     "text": "self.radius *= self._constants[Constants.DECREASE_RADIUS_FACTOR]"
+    },
+    {
+     "at": "main:785–799",
+     "text": "ill_conditioned"
+    },
+    {
+     "at": "models:568–571",
+     "text": "ill_conditioned = ~np.all(large_eig_values, 0)"
+    },
+    {
+     "at": "main:1447",
+     "text": "success = success and np.isfinite(fun) and np.isfinite(maxcv)"
+    },
+    {
+     "at": "c5:187–194",
+     "text": "return \"unclassified\""
+    },
+    {
+     "at": "h:868–872",
+     "text": "if row[\"termination\"] == \"unclassified\":"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_result",
+   "where": [
+    "끝자리 좌표의 재평가 오류"
+   ],
+   "answer": "보류",
+   "why": "같은 까닭으로, 최적화 때는 값을 얻은 자리에서 재평가만 실패할 수 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "problem:1146–1148",
+     "text": "return self._orig_bounds.project(x_full)"
+    },
+    {
+     "at": "h:781",
+     "text": "value, comp = _evaluate(task, ctx, np.asarray(x, dtype=float)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "수와 점"
+   ],
+   "answer": "거부",
+   "why": "형을 바꿔 적는 자리가 한 곳씩이다. 점은 [−1, 1] 에 넣은 축척한 좌표에 0 이 아닌 수를 더해 상자로 되돌린 것이라, 좌표마다 그것을 내는 축척한 좌표가 있고 상자 안이며 −0.0 이 없다. 처음 아홉 점 뒤로는 반복마다 많아야 두 번 평가한다 (셋째 자리는 비선형 제약이 있을 때에만 온다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "problem:736–737",
+     "text": "self._scaling_shift = 0.5 * (self._bounds.xu + self._bounds.xl)"
+    },
+    {
+     "at": "main:683",
+     "text": "pb.type == \"nonlinearly constrained\""
+    },
+    {
+     "at": "h:853–855",
+     "text": "nfev=int(getattr(res, \"nfev\", -1))"
+    },
+    {
+     "at": "h:829–830",
+     "text": "count[\"nonfinite\"] += 1"
+    },
+    {
+     "at": "h:877",
+     "text": "cpu=time.process_time() - c0"
+    },
+    {
+     "at": "problem:1130–1148",
+     "text": "return self._orig_bounds.project(x_full)"
+    },
+    {
+     "at": "problem:1292–1296",
+     "text": "self.bounds.project(x_filter[i, :])"
+    },
+    {
+     "at": "main:1446",
+     "text": "x, fun, maxcv = pb.best_eval(penalty)"
+    },
+    {
+     "at": "main:1471",
+     "text": "result.x = pb.build_x(x)"
+    },
+    {
+     "at": "models:655–677",
+     "text": "for k in range(options[Options.NPT]):"
+    },
+    {
+     "at": "main:650",
+     "text": "= _eval("
+    },
+    {
+     "at": "main:840",
+     "text": "= _eval("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "오류의 꼴"
+   ],
+   "answer": "거부",
+   "why": "오류를 적는 함수가 하나이고, 추적 줄도 거기서 `파일:줄:함수` 로 만든다. 행에 남는 것은 그들 코드에서 난 오류뿐이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:672–674",
+     "text": "local = not isinstance(exc, c5.STRUCTURAL) and ("
+    },
+    {
+     "at": "h:655–675",
+     "text": "\"traceback\": [f\"{Path(fr.filename).name}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "오류의 이름"
+   ],
+   "answer": "보류",
+   "why": "행에 적고 이어 간 오류의 이름이 전체를 멈추는 다섯의 하나거나, 처음 아홉 평가 안에서 났다는 선형 계산 오류여도 (최적화기가 제 것으로 받아 돌아온다 — cobyqa/main.py:525–576), 이름만 같은 다른 종류의 예외였을 수 있다 — 실행기는 종류로 가르고 (reil_c4_h.py:672–676) 기록에는 이름만 남는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:73",
+     "text": "STRUCTURAL = (MemoryError, OSError, KeyboardInterrupt, SystemExit, RecursionError)"
+    },
+    {
+     "at": "h:672–676",
+     "text": "\"type\": type(exc).__name__"
+    },
+    {
+     "at": "main:525–576",
+     "text": "except np.linalg.LinAlgError:"
+    },
+    {
+     "at": "problem:1213–1215",
+     "text": "self.x0"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "경고의 수"
+   ],
+   "answer": "거부",
+   "why": "여섯 칸은 경고를 하나씩 세는 상자 하나에서 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:1053–1083",
+     "text": "self.n_total += 1"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "제곱근의 크기"
+   ],
+   "answer": "보류",
+   "why": "J_V 와 J_D 는 제곱근이다 (reil_c4_h.py:468–471) — 배정도 실수의 제곱근은 2.2e-162 와 1.4e154 사이에 있고 (0 은 따로), 1.5e-154 아래에서는 띄엄띄엄 있다. 그런데 배정도로 바꾸는 것은 제곱근을 구한 뒤라, util 이 더 넓은 형의 수를 돌려주면 그 밖의 값도 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:468–471",
+     "text": "return float(np.sqrt(f[1])), float(np.sqrt(f[3]))"
+    },
+    {
+     "at": "h:590",
+     "text": "val = float(np.sqrt(np.mean((v_sim - v_exp) ** 2)))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "프로세서 시간"
+   ],
+   "answer": "보류",
+   "why": "두 시계의 어긋남과 통지를 보내는 가닥의 몫으로 봐준 1 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:877",
+     "text": "cpu=time.process_time() - c0"
+    },
+    {
+     "at": "h:814",
+     "text": "t0, c0 = time.monotonic(), time.process_time()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_type",
+   "where": [
+    "경고와 평가 수"
+   ],
+   "answer": "보류",
+   "why": "평가마다 나는 경고의 수가 한 기록 안에서 모두 같다는 것은 2026-12-08 의 기록에서 잰 버릇이다 (그때는 평가마다 16) — util 의 코드로 보인 것이 아니다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:1053–1083",
+     "text": "self.n_total += 1"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_witness",
+   "where": [
+    "잔차 · 등급 · 활성 경계"
+   ],
+   "answer": "거부",
+   "why": "셋은 적힌 점과 상자만으로 정확한 유리수 계산이 정한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:598–652",
+     "text": "by = [max(F(a) - v, v - F(b), F(0))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 6,
+   "check": "row_witness",
+   "where": [
+    "증인"
+   ],
+   "answer": "거부",
+   "why": "증인은 종료 · 값 · 등급에서 한 함수가 정한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:624–633",
+     "text": "return \"invalid:SOLVER_ERROR\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_task",
+   "where": [
+    "그 wave 의 작업"
+   ],
+   "answer": "거부",
+   "why": "사건의 번호는 하던 작업의 번호다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:172",
+     "text": "tid = task[\"task_id\"]"
+    },
+    {
+     "at": "mon:183",
+     "text": "q.put((\"structural\", tid, {"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_task",
+   "where": [
+    "번호의 형"
+   ],
+   "answer": "거부",
+   "why": "번호가 없는 사건은 null 이고 나머지는 계획의 정수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:172",
+     "text": "tid = task[\"task_id\"]"
+    },
+    {
+     "at": "mon:189",
+     "text": "q.put((\"structural\", None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_task",
+   "where": [
+    "번호 없는 항목의 꼴"
+   ],
+   "answer": "거부",
+   "why": "번호 없는 사건을 적는 자리는 둘이다 — 규칙의 예외와 작업자 자신의 예외. 어느 쪽도 부분 기록이 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:232",
+     "text": "ev[\"structural\"].append({\"task_id\": None"
+    },
+    {
+     "at": "mon:189",
+     "text": "q.put((\"structural\", None, {\"kind\": \"structural\", \"origin\": \"worker\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_task",
+   "where": [
+    "규칙의 사건은 맨 앞에 하나"
+   ],
+   "answer": "거부",
+   "why": "구조 사건이 있으면 규칙을 부르기 앞에 멈추고, 규칙의 사건이 나면 그 자리에서 멈춘다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–289",
+     "text": "if ev[\"structural\"]:"
+    },
+    {
+     "at": "mon:315–318",
+     "text": "reason = apply_rule(stop_rule"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_task",
+   "where": [
+    "마지막 말 뒤의 메모리 오류"
+   ],
+   "answer": "보류",
+   "why": "큐는 글을 버퍼에 넣고 나서 알린다 (multiprocessing/queues.py:95–96) — 작업자가 마지막 말을 넣은 바로 그 줄에서 메모리가 모자라면 번호 없는 사건을 하나 더 보낸다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:182–190",
+     "text": "q.put((\"structural\", None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_form",
+   "where": [
+    "번호 없는 사건"
+   ],
+   "answer": "거부",
+   "why": "두 자리가 넣는 칸이 정해져 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:189–190",
+     "text": "\"origin\": \"worker\""
+    },
+    {
+     "at": "mon:232–233",
+     "text": "\"stage\": \"stop_rule\","
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_form",
+   "where": [
+    "작업의 사건"
+   ],
+   "answer": "거부",
+   "why": "오류를 적는 함수 하나의 여섯 칸에 부분 기록과 시각을 더한 것이다 (우리 코드가 스스로 세우는 두 중지도 같은 여섯 칸이다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:857–858",
+     "text": "\"type\": \"OptimizeWarning\""
+    },
+    {
+     "at": "h:869–871",
+     "text": "\"type\": \"UnclassifiedTermination\""
+    },
+    {
+     "at": "mon:183–184",
+     "text": "\"partial\": _jsonable(s.partial), \"t\": clock()}))"
+    },
+    {
+     "at": "h:674–675",
+     "text": "return {\"kind\": \"local\" if local else \"structural\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_form",
+   "where": [
+    "오류의 이름"
+   ],
+   "answer": "보류",
+   "why": "행에 적고 이어 갔을 오류의 이름으로 적힌 구조 사건도, 전체를 멈추는 다섯의 아래에 있는 같은 이름의 예외였을 수 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:672–676",
+     "text": "\"type\": type(exc).__name__"
+    },
+    {
+     "at": "c5:73",
+     "text": "STRUCTURAL = (MemoryError, OSError, KeyboardInterrupt, SystemExit, RecursionError)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "entry_partial",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "작업의 사건에는 부분 기록을 늘 싣는다 — 없으면 실행기가 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:184",
+     "text": "\"partial\": _jsonable(s.partial)"
+    },
+    {
+     "at": "§4-5",
+     "text": "partial_entry"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "pair",
+   "where": [
+    "두 사본이 같음"
+   ],
+   "answer": "거부",
+   "why": "행의 사본은 사건의 것을 그대로 붙인 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:194",
+     "text": "partial = {s.get(\"task_id\"): s[\"partial\"]"
+    },
+    {
+     "at": "mon:206–207",
+     "text": "row[\"structural_partial\"] = partial[tid]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "pair",
+   "where": [
+    "중지 오류"
+   ],
+   "answer": "거부",
+   "why": "부분 기록의 중지 오류와 사건의 여섯 칸은 같은 것을 두 번 적은 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:747",
+     "text": "part[\"stop_error\"] = info"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "pair",
+   "where": [
+    "행마다 항목 하나"
+   ],
+   "answer": "거부",
+   "why": "작업자는 구조 사건을 보내면 바로 끝난다 — 한 작업의 사건은 하나다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:182–185",
+     "text": "return"
+    },
+    {
+     "at": "§4-5",
+     "text": "partial_pair"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_identity",
+   "where": [
+    "objective",
+    "region",
+    "row",
+    "run_id",
+    "seed",
+    "task_id",
+    "unit",
+    "worker",
+    "x0"
+   ],
+   "answer": "거부",
+   "why": "부분 기록은 만들던 행의 사본이고, 행의 신원은 계획에서 베낀다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:740",
+     "text": "part = dict(acc.get(\"row\") or {})"
+    },
+    {
+     "at": "h:815–817",
+     "text": "row = {k: task[k] for k in _ROW_KEYS}"
+    },
+    {
+     "at": "§4-5",
+     "text": "partial_identity"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_start_type",
+   "where": [
+    "start_fixed",
+    "start_moved",
+    "start_moved_any",
+    "start_projected",
+    "x_base"
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같은 함수가 같은 자리에서 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(predict_start("
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_start_value",
+   "where": [
+    "start_fixed",
+    "start_moved",
+    "start_moved_any",
+    "start_projected",
+    "x_base"
+   ],
+   "answer": "거부",
+   "why": "위와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(predict_start("
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_eval_count",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같은 세기이고, 부분 기록에 그 수를 그대로 싣는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:742–743",
+     "text": "part.update(n_eval=count[\"n\"], n_nonfinite=count[\"nonfinite\"])"
+    },
+    {
+     "at": "main:1426–1427",
+     "text": "raise MaxEvalError"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_eval_bound",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "세자마자 알리므로, 알리다가 실패한 그 하나 말고는 두 수가 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:825–827",
+     "text": "progress(count[\"n\"])"
+    },
+    {
+     "at": "mon:176",
+     "text": "prog[tid] = n"
+    },
+    {
+     "at": "mon:204",
+     "text": "\"n_eval_observed\": f\"≥ "
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_first_call",
+   "where": [
+    "값",
+    "형"
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"x_first\"] = [float(v) for v in x]"
+    },
+    {
+     "at": "§4-5",
+     "text": "start_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_first_call_note",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"x_first_note\"] = None"
+    },
+    {
+     "at": "§4-5",
+     "text": "start_unobserved"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_no_call_value",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(x_first=None, x_first_note=\"fun 이 한 번도 불리지 않았다\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_no_call_note",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row.update(x_first=None, x_first_note=\"fun 이 한 번도 불리지 않았다\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_no_call_error",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "`fun` 안이나 그 뒤에서만 날 수 있는 오류다 (메모리 오류는 아래의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:824–828",
+     "text": "v = _evaluate("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_no_call_error",
+   "where": [
+    "세기 앞의 메모리 오류"
+   ],
+   "answer": "보류",
+   "why": "`fun` 에 들어와 평가를 세기 바로 앞에서 메모리가 모자랄 수 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:822–825",
+     "text": "count[\"n\"] += 1"
+    },
+    {
+     "at": "c5:73",
+     "text": "STRUCTURAL = (MemoryError"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_no_call_warnings",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행과 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:836–841",
+     "text": "warnings.simplefilter(\"always\")"
+    },
+    {
+     "at": "main:1076",
+     "text": "Unknown option:"
+    },
+    {
+     "at": "main:1418",
+     "text": "Unknown constant:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "수와 경고"
+   ],
+   "answer": "거부",
+   "why": "평가 수의 두 칸은 함께, 경고의 여섯 칸도 함께 있거나 없다 (최적화기를 부르기 앞에 멈춘 것만 없다 · 메모리 오류로 끊긴 것은 아래의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:742–746",
+     "text": "part.update(box.fields())"
+    },
+    {
+     "at": "h:1053–1083",
+     "text": "self.n_total += 1"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "돌려받은 칸"
+   ],
+   "answer": "거부",
+   "why": "최적화기가 돌아온 뒤에만 여덟 칸을 한꺼번에 채운다 — 어디서 멈췄는지로 있을지 없을지가 정해지고, 채운 것은 완료 행의 `row_result` · `row_type` 과 같은 까닭으로 서로 맞는다 (메모리 오류로 끊긴 것은 아래의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:849–863",
+     "text": "row.update(termination=\"solver_error\""
+    },
+    {
+     "at": "h:837–873",
+     "text": "status=int(res.status), message=str(res.message)"
+    },
+    {
+     "at": "main:1441–1475",
+     "text": "x, fun, maxcv = pb.best_eval(penalty)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "시작한 때"
+   ],
+   "answer": "거부",
+   "why": "시작을 알린 뒤에 행의 시계를 재고, 사건은 그 뒤에 적는다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:173",
+     "text": "q.put((\"start\", tid, {\"worker\": wid, \"t\": clock()}))"
+    },
+    {
+     "at": "h:814",
+     "text": "t0, c0 = time.monotonic(), time.process_time()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "메모리 오류로 끊긴 칸"
+   ],
+   "answer": "보류",
+   "why": "메모리는 어느 줄에서나 모자랄 수 있다 — 경고 하나를 세고 저장하기 앞이나 여러 칸을 한꺼번에 채우던 중이면 앞의 것만 남는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:1053–1083",
+     "text": "self.n_total += 1"
+    },
+    {
+     "at": "h:742–746",
+     "text": "part.update(box.fields())"
+    },
+    {
+     "at": "h:853–855",
+     "text": "status=int(res.status), message=str(res.message)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "오류의 이름"
+   ],
+   "answer": "보류",
+   "why": "완료된 행의 '오류의 이름' (`row_type`) 과 같은 까닭이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:672–676",
+     "text": "\"type\": type(exc).__name__"
+    },
+    {
+     "at": "c5:73",
+     "text": "STRUCTURAL = (MemoryError, OSError, KeyboardInterrupt, SystemExit, RecursionError)"
+    },
+    {
+     "at": "main:525–576",
+     "text": "except np.linalg.LinAlgError:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "partial_type",
+   "where": [
+    "경고와 평가 수"
+   ],
+   "answer": "보류",
+   "why": "완료된 행의 '경고와 평가 수' (`row_type`) 와 같은 까닭이다 — 평가마다 같은 수가 난다는 것은 잰 버릇이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:1053–1083",
+     "text": "self.n_total += 1"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "structural_missing",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "그 머리의 까닭은 구조 사건이 있을 때에만 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–288",
+     "text": "reason = f\"구조 오류: "
+    },
+    {
+     "at": "mon:232–234",
+     "text": "return f\"구조 오류: "
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "structural_reason",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "그 글은 첫 사건의 칸으로 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–288",
+     "text": "s = ev[\"structural\"][0]"
+    },
+    {
+     "at": "mon:232–234",
+     "text": "return f\"구조 오류: "
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "처음 아홉 평가"
+   ],
+   "answer": "거부",
+   "why": "처음 아홉 점은 시작점 · 상자 · 반경으로만 정해지고 평가는 그 점과 자료 행만 본다 (거기서 난 선형대수 오류는 최적화기가 스스로 끝내고, 나머지 오류는 그대로 올라온다)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "main:567–573",
+     "text": "ExitStatus.LINALG_ERROR,"
+    },
+    {
+     "at": "models:33–91",
+     "text": "options[Options.RHOBEG"
+    },
+    {
+     "at": "models:655–677",
+     "text": "for k in range(options[Options.NPT]):"
+    },
+    {
+     "at": "h:717",
+     "text": "jv, jd = jv_jd(util, x, model, hc)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "처음 아홉 점"
+   ],
+   "answer": "거부",
+   "why": "처음 아홉 점의 값은 같은 점 · 같은 자료 행이면 어느 행에서나 같고, ρ 는 두 성분 가운데 하나라도 유한하지 않으면 NaN 이다 — 그 아홉 점의 값이 무엇이었든 이 행들이 함께 나올 수 없는 것만 어긋난 것으로 본다. 오류로 끝난 행은 마친 점까지만 말한다 — 아홉을 마치기 앞에 돌아온 부분 기록도 그렇고 (하나만 마친 것은 보지 않는다. 반복을 시작하기 앞에 돌아올 때는 벌점이 0 이라, 간격을 어긴 점끼리는 더 어겼어도 값이 작은 쪽이 돌아온다), util 안에서 멈춘 평가는 마치지 못한 것이다. 뒤에 평가한 점이 덜 어겼는지와 목록에 처음 드는 값은 6 의 '돌려준 점' 과 같다 (두 성분이 유한한데 비가 넘친 것은 아래의 보류로 뺀다). 그 점의 값을 같은 자료 행의 다른 칸이 말하면 그 값으로 놓는다 — 돌려받은 뒤에 멈춘 작업의 부분 기록이 적은 것도 그런 칸이고, 비만 알면 비가 유한할 때 두 성분도 유한하고 저마다 비에 분모를 곱한 것보다 크지 않다 (나눗셈과 곱셈의 반올림만큼 넉넉히 본다)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "problem:742–749",
+     "text": "self._linear.a_ub @ np.diag(self._scaling_factor)"
+    },
+    {
+     "at": "problem:809",
+     "text": "maxcv_val = self.maxcv(x, cub_val, ceq_val)"
+    },
+    {
+     "at": "h:854–855",
+     "text": "fun=float(res.fun)"
+    },
+    {
+     "at": "h:474–480",
+     "text": "return max(float(jv) / float(jhat_v), float(jd) / float(jhat_d))"
+    },
+    {
+     "at": "main:565–576",
+     "text": "except np.linalg.LinAlgError:"
+    },
+    {
+     "at": "problem:1250–1252",
+     "text": "fun_filter[finite_idx] + penalty * maxcv_filter[finite_idx]"
+    },
+    {
+     "at": "models:655–677",
+     "text": "for k in range(options[Options.NPT]):"
+    },
+    {
+     "at": "problem:819–873",
+     "text": "fun_val < fun_filter or maxcv_val < maxcv_filter"
+    },
+    {
+     "at": "problem:1192–1296",
+     "text": "def best_eval("
+    },
+    {
+     "at": "main:1441–1475",
+     "text": "x, fun, maxcv = pb.best_eval(penalty)"
+    },
+    {
+     "at": "h:468–471",
+     "text": "return float(np.sqrt(f[1])), float(np.sqrt(f[3]))"
+    },
+    {
+     "at": "h:474–480",
+     "text": "return float(\"nan\")"
+    },
+    {
+     "at": "h:823–831",
+     "text": "if not math.isfinite(v):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "넘친 비"
+   ],
+   "answer": "보류",
+   "why": "실행기는 제곱근을 구한 뒤에 배정도로 바꾼다 (reil_c4_h.py:468–471) — util 이 더 넓은 형의 수를 돌려주면 유한한 두 성분의 비도 넘칠 수 있고, util 을 열지 않고는 그 형을 말할 수 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:468–471",
+     "text": "return float(np.sqrt(f[1])), float(np.sqrt(f[3]))"
+    },
+    {
+     "at": "h:474–480",
+     "text": "return max(float(jv) / float(jhat_v), float(jd) / float(jhat_d))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "불리지 않음"
+   ],
+   "answer": "보류",
+   "why": "SciPy 는 상자를 시작점에 맞추다가 난 예외를 종류와 상관없이 ValueError 로 바꾼다 (scipy/optimize/_minimize.py:1113–1117) — 거기서 메모리가 모자라면 전체가 멈추지 않고 그 행 하나만 `fun` 앞에서 끝난 것으로 적힌다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "minimize:1113–1117",
+     "text": "raise ValueError(msg) from e"
+    },
+    {
+     "at": "h:840–841",
+     "text": "res = minimize(fun, np.asarray(prob[\"x0\"], dtype=float)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "같은 점의 값"
+   ],
+   "answer": "거부",
+   "why": "점이 비트까지 같으면 다시 계산한 값과 라벨도 같다. ρ 의 두 성분은 J_V · J_D 의 값과 같은 함수가 함께 계산한다. 재평가가 실패했으면 같은 목적함수의 같은 점에서도 실패한다. 돌려받은 뒤에 멈춘 작업의 부분 기록은 최적화기가 적은 값을 남긴다 — 끝자리가 갈리는 좌표에 놓인 점이 아니면 (평가가 아홉을 넘지 않았으면 거기서도) 바로 그 점의 값이고, ρ 면 두 성분을 저마다의 분모로 나눈 것 가운데 큰 쪽이다 (하나라도 유한하지 않으면 NaN). 재평가의 칸까지 적은 뒤에 멈췄으면 다시 계산한 값과 두 성분도 남고, 그것은 늘 바로 그 점의 것이다",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "h:737–748",
+     "text": "part = dict(acc.get(\"row\") or {})"
+    },
+    {
+     "at": "h:854–855",
+     "text": "fun=float(res.fun)"
+    },
+    {
+     "at": "h:780–791",
+     "text": "value, comp = _evaluate(task, ctx, np.asarray(x, dtype=float)"
+    },
+    {
+     "at": "h:875–877",
+     "text": "row.update(_assess(task, ctx, x, prob, acc))"
+    },
+    {
+     "at": "h:474–480",
+     "text": "return max(float(jv) / float(jhat_v), float(jd) / float(jhat_d))"
+    },
+    {
+     "at": "h:717",
+     "text": "jv, jd = jv_jd(util, x, model, hc)"
+    },
+    {
+     "at": "h:723",
+     "text": "{\"J_V\": jv, \"J_D\": jd}"
+    },
+    {
+     "at": "h:781",
+     "text": "value, comp = _evaluate(task, ctx, np.asarray(x, dtype=float)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "오류가 난 점의 값"
+   ],
+   "answer": "거부",
+   "why": "평가가 보는 것은 점과 자료 행뿐이고 J_V · J_D · ρ 가 같은 계산을 부르므로, 거기서 오류가 난 점은 같은 자료 행의 어느 행에도 값을 주지 못한다 — 끝까지 간 행에도, 돌려받은 뒤에 멈춘 작업의 부분 기록에도 (끝자리가 갈리는 좌표에 놓인 점이면 최적화기가 적은 값은 바로 그 점의 것인지 모르므로 보지 않는다 — 평가가 아홉을 넘지 않았으면 안다). 다시 계산하다 오류가 난 점도 그렇고, 거기서는 처음 아홉에서 그 점을 오류 없이 지나간 행도 있을 수 없다. 처음 아홉 점은 차례가 정해져 있어 몇째 평가에서 났는지가 그 점을 말한다 (둘째 평가의 것은 아래의 보류로 뺀다)",
+   "premise": [
+    "나"
+   ],
+   "lines": [
+    {
+     "at": "h:712–724",
+     "text": "jv, jd = jv_jd(util, x, model, hc)"
+    },
+    {
+     "at": "h:468–471",
+     "text": "return float(np.sqrt(f[1])), float(np.sqrt(f[3]))"
+    },
+    {
+     "at": "h:780–791",
+     "text": "rerr = info"
+    },
+    {
+     "at": "models:655–677",
+     "text": "x_eval = self.interpolation.point(k)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "둘째 평가의 오류가 난 점의 값"
+   ],
+   "answer": "보류",
+   "why": "둘째 평가에서 난 오류는 난 점이 둘 가운데 하나다 — 첫 평가가 선형 계산 오류로 실패하면 최적화기가 그것을 받고 옮기기 앞의 시작점을 새로 평가하므로 (cobyqa/main.py:565–576 · problem.py:1213–1215), 거기서 또 난 것도 둘째 평가의 것이다. 어느 쪽인지는 오류의 이름으로만 가른다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "main:565–576",
+     "text": "except np.linalg.LinAlgError:"
+    },
+    {
+     "at": "problem:1213–1215",
+     "text": "self(self.x0)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 7,
+   "check": "twin_rows",
+   "where": [
+    "다른 시작점의 같은 점"
+   ],
+   "answer": "보류",
+   "why": "다른 시작점이 비트까지 같은 점에 닿는 일을 코드가 막지 않는다 — 여덟은 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "main:1471",
+     "text": "result.x = pb.build_x(x)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 8,
+   "check": "handoff_list",
+   "where": [
+    "인계"
+   ],
+   "answer": "거부",
+   "why": "인계는 실행이 유효하고 · 128 행이 끝났고 · P4 를 지났고 · 900 s 안인 unit 의 이름을 차례로 적은 것이다 (128 행을 견주다가 난 메모리 오류는 아래의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1579–1581",
+     "text": "return {\"units\": sorted(units), \"excluded\": excluded}"
+    },
+    {
+     "at": "run:1555",
+     "text": "\"실행 유효성 false — 인계 0\""
+    },
+    {
+     "at": "hb:1020–1045",
+     "text": "return {\"complete\": not reasons, \"reasons\": reasons}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 8,
+   "check": "handoff_list",
+   "where": [
+    "뺀 것"
+   ],
+   "answer": "거부",
+   "why": "돌린 unit 은 인계하거나 빼거나 둘 가운데 하나다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1553",
+     "text": "run_units = [u for u in phase_a if u not in not_run]"
+    },
+    {
+     "at": "run:1577–1578",
+     "text": "excluded[u] = why"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 8,
+   "check": "handoff_list",
+   "where": [
+    "완료 대조의 메모리 오류"
+   ],
+   "answer": "보류",
+   "why": "인계를 정하면서 unit 의 완료를 견주다가 메모리가 모자라면, 다 끝난 unit 도 '미완' 으로 빠지고 실행은 유효로 남는다 (reil_c4a_run.py:1563–1568)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1563–1568",
+     "text": "완료 대조 예외"
+    },
+    {
+     "at": "run:1895",
+     "text": "ho_pre = handoff_a("
+    },
+    {
+     "at": "run:1925",
+     "text": "ho = handoff_a("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 8,
+   "check": "handoff_unobserved",
+   "where": [
+    ""
+   ],
+   "answer": "보류",
+   "why": "첫 호출을 하나도 관측하지 못한 unit 도 실행기는 인계할 수 있다 (128 행이 모두 첫 평가 앞에서 최적화 오류로 끝난 것)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1577–1578",
+     "text": "excluded[u] = why"
+    },
+    {
+     "at": "hb:1020–1045",
+     "text": "return {\"complete\": not reasons, \"reasons\": reasons}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 8,
+   "check": "nothing_checked",
+   "where": [
+    ""
+   ],
+   "answer": "보류",
+   "why": "첫 wave 가 아무것도 돌려받기 앞에 멈춘 실행도 유효하다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–289",
+     "text": "if ev[\"structural\"]:"
+    },
+    {
+     "at": "mon:210–211",
+     "text": "\"t_start_rel\": None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "line_limits",
+   "where": [
+    "HEADER"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수를 그대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1863",
+     "text": "\"limits_a\": LIMITS_A, \"times_s\": TIMES_S"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "line_limits",
+   "where": [
+    "RESOURCES"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수를 그대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1876",
+     "text": "\"limits_a\": LIMITS_A,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "line_limits",
+   "where": [
+    "감시 줄"
+   ],
+   "answer": "거부",
+   "why": "상수에 그 wave 의 남은 시간을 더해 감시에 넘기고, 마감은 감시가 그것으로 계산한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1149",
+     "text": "limits = dict(self.limits, measure=remaining)"
+    },
+    {
+     "at": "mon:245",
+     "text": "deadline_abs = t0 + float(limits[\"measure\"])"
+    },
+    {
+     "at": "mon:366",
+     "text": "\"deadline_rel\": deadline_abs - t0,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "operation_copy",
+   "where": [
+    "waves.line_ok"
+   ],
+   "answer": "거부",
+   "why": "줄 쓰기가 실패하면 스스로 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1310–1311",
+     "text": "if self._line_errors:"
+    },
+    {
+     "at": "run:1286",
+     "text": "\"line_ok\": ok, \"line_error\": err,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "operation_copy",
+   "where": [
+    "waves 의 칸",
+    "waves.first_unit",
+    "waves.global_stop_returned",
+    "waves.global_stop_supervise",
+    "waves.n_post_checks",
+    "waves.n_tasks",
+    "waves.reason",
+    "waves.remaining",
+    "waves.supervise_called",
+    "waves.t0",
+    "waves.t0_utc",
+    "waves.t_return",
+    "waves.task_ids",
+    "waves.wave"
+   ],
+   "answer": "거부",
+   "why": "같은 자리에서 같은 변수로 감시 줄과 나란히 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1283–1287",
+     "text": "\"resources\": _resources(res_d.get(\"samples\"), p6)})"
+    },
+    {
+     "at": "run:1123–1125",
+     "text": "\"remaining\": remaining, \"global_stop_returned\": stop"
+    },
+    {
+     "at": "run:1878",
+     "text": "\"waves\": rec[\"waves\"],"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "post_items",
+   "where": [
+    "세지 않은 용량 표본"
+   ],
+   "answer": "보류",
+   "why": "용량 확인도 표본이 수인지 같은 함수로 본다 (reil_c4a_run.py:954–970) — 거기서 메모리가 모자라면 한도를 넘은 표본을 세지 못하고, 멈춘 까닭이 다른 것이면 사후 검사에 적히지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:172–179",
+     "text": "except Exception:"
+    },
+    {
+     "at": "run:954–970",
+     "text": "_finite(d[0]) and _finite(d[1])"
+    },
+    {
+     "at": "run:1244–1246",
+     "text": "if c1[\"by_reason\"] or c1[\"samples_over\"]:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "post_items",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "사후 검사의 항목과 값은 같은 줄의 칸 · 행 · 다시 잰 용량에서 차례로 만든다 (세지 못한 디스크 표본은 위의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1182–1261",
+     "text": "fail(\"P6\", \"disk_free\""
+    },
+    {
+     "at": "run:1303–1305",
+     "text": "bad = Counter("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "resources_copy",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "운영 기록의 것을 그대로 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1876",
+     "text": "\"resources\": w.get(\"resources\")}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "resources_copy",
+   "where": [
+    "표본의 요약"
+   ],
+   "answer": "보류",
+   "why": "표본이 수인지 보다가 난 예외를 실행기는 '수가 아니다' 로 읽는다 (reil_c4a_run.py:172–179) — 거기서 메모리가 모자라면 그 표본만 요약에서 빠지고, 유효성은 그것을 보지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:172–181",
+     "text": "except Exception:"
+    },
+    {
+     "at": "run:942–951",
+     "text": "\"rss_max\": max(rv) if rv else None"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "resources_copy",
+   "where": [
+    "표본의 형"
+   ],
+   "answer": "거부",
+   "why": "두 표본은 정수의 합이고 (디스크에는 남은 용량이 붙는다), 실패한 표본은 null 이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:130",
+     "text": "shutil.disk_usage(str(free_path)).free"
+    },
+    {
+     "at": "mon:325",
+     "text": "d, err = None, f\"{type(e).__name__}: {e}\""
+    },
+    {
+     "at": "mon:125",
+     "text": "total += f.stat().st_size"
+    },
+    {
+     "at": "mon:143",
+     "text": "tot += int(ln.split()[1]) * 1024"
+    },
+    {
+     "at": "mon:306",
+     "text": "v, err = None, f\"{type(e).__name__}: {e}\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_copy",
+   "where": [
+    "post_checks",
+    "units",
+    "waves 의 수",
+    "waves 의 칸",
+    "waves.p4_failures",
+    "waves.p5_units",
+    "waves.reason",
+    "waves.supervise_called",
+    "waves.wave",
+    "감시 줄의 P5 = 규칙 기록의 P5"
+   ],
+   "answer": "거부",
+   "why": "감시 줄에 적은 것과 같은 변수를 규칙 기록에도 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1873",
+     "text": "\"RULE_A.json\": {\"rules\": rec[\"rules\"]"
+    },
+    {
+     "at": "run:1277–1282",
+     "text": "\"p5_units\": p5_basis})"
+    },
+    {
+     "at": "run:1126–1127",
+     "text": "\"stop_rule\": None, \"p4_failures\": [],"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "params"
+   ],
+   "answer": "거부",
+   "why": "규칙을 만들 때 넘긴 값을 그대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1151",
+     "text": "rule = StopRule_A(wave, task_unit, self.maxfev"
+    },
+    {
+     "at": "run:890–897",
+     "text": "\"deadline_rel\": self.deadline_rel,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "설명 글"
+   ],
+   "answer": "거부",
+   "why": "코드에 적힌 글을 그대로 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:890–897",
+     "text": "\"rules\": dict(_RULE_TEXT), \"tick_fields\": list(_TICK_FIELDS)}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "ticks"
+   ],
+   "answer": "거부",
+   "why": "부를 때마다 세고 tick 하나를 적으며, 까닭을 돌려주면 감시가 멈추므로 까닭은 마지막에만 있다 (tick 이 남지 않은 부름은 아래의 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:833",
+     "text": "self._n_calls += 1"
+    },
+    {
+     "at": "run:885",
+     "text": "self._ticks.append([now, len(done), len(eligible)"
+    },
+    {
+     "at": "run:842",
+     "text": "self._ticks.append([None]"
+    },
+    {
+     "at": "mon:315–318",
+     "text": "reason = apply_rule(stop_rule"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "tick 이 없는 부름"
+   ],
+   "answer": "보류",
+   "why": "비용 규칙이 안에서 난 예외의 까닭을 적다가 메모리가 한 번 더 모자라면 부른 수만 오르고 tick 이 남지 않는다 (reil_c4a_run.py:833–845)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:833–845",
+     "text": "except Exception as e:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "판정 함수의 메모리 오류"
+   ],
+   "answer": "보류",
+   "why": "비용 표본을 판정하는 함수의 예외는 글로 바뀌어 형식 오류로 세어진다 (reil_c4a_run.py:318–321) — 멀쩡한 행에서도 메모리가 모자라면 그 까닭으로 멈춘다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:316–326",
+     "text": "판정 함수 예외"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "closed_units"
+   ],
+   "answer": "거부",
+   "why": "unit 은 모두 끝난 것을 첫 시작 + 900 s 안에 본 때에만 닫힌다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:805–807",
+     "text": "self._closed[u] = now"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "멈춘 wave 의 unit"
+   ],
+   "answer": "보류",
+   "why": "멈춘 wave 에서 어느 작업이 언제 끝났는지는 그 실행이 스스로 적은 시각과 셈에만 있고, 통지가 늦거나 빠지는 데에 코드의 상한이 없다 — 적힌 것이 서로 맞아도 끝난 것과 끝났다고 적은 것을 가를 수 없어 사람이 본다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1548–1581",
+     "text": "def handoff_a("
+    },
+    {
+     "at": "mon:281–285",
+     "text": "handle(q.get(timeout=tick))"
+    },
+    {
+     "at": "mon:360",
+     "text": "drained_ok = drain(0.1)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "errors"
+   ],
+   "answer": "거부",
+   "why": "규칙 안의 예외마다 그 글을 하나 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:841",
+     "text": "self._errors.append(reason)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "stop"
+   ],
+   "answer": "거부",
+   "why": "규칙이 처음 돌려준 까닭이 감시의 중지다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:886–887",
+     "text": "self._stop = reason"
+    },
+    {
+     "at": "mon:315–318",
+     "text": "reason = apply_rule(stop_rule"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "unit_reasons"
+   ],
+   "answer": "거부",
+   "why": "unit 의 까닭은 그 tick 에서 멈출 때에만 적힌다 (tick 이 남지 않은 부름에서는 까닭만 적혀 있을 수 있다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:827",
+     "text": "self._unit_reasons.setdefault(u, text)"
+    },
+    {
+     "at": "run:882–883",
+     "text": "reasons.append((\"unit\", unit_reason))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "rule_record",
+   "where": [
+    "까닭의 글"
+   ],
+   "answer": "거부",
+   "why": "글은 마지막 tick 과 행의 수로 짓는다 (늦게 온 통지 때문에 될 수 있는 글이 여럿이면 그 가운데 하나다 · 메모리 오류로 달라진 글 둘은 다른 자리의 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:812–824",
+     "text": "text = (f\"unit {u} {lim:g} s 초과 (진행 중)"
+    },
+    {
+     "at": "run:870",
+     "text": "reasons.append((\"format\", f\"{COST_FORMAT_PREFIX}{tid}: "
+    },
+    {
+     "at": "run:878–880",
+     "text": "reasons.append((\"cost\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "감시"
+   ],
+   "answer": "거부",
+   "why": "멈춘 글은 같은 줄에 적히는 표본 · 시각 · 종료 코드로 짓는다. 재는 함수는 값을 내거나 예외를 내고, 예외가 나면 그 글을 적고 거기서 멈춘다 (큐를 비우다가 난 예외로 끝난 작업자를 말없이 끝났다고 적은 것은 아래의 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:302–307",
+     "text": "v, err = None, f\"{type(e).__name__}: {e}\""
+    },
+    {
+     "at": "mon:320–326",
+     "text": "d, err = None, f\"{type(e).__name__}: {e}\""
+    },
+    {
+     "at": "mon:57–81",
+     "text": "gap = t_after - self.last_valid"
+    },
+    {
+     "at": "mon:308–341",
+     "text": "reason = fresh(clock() - t0)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "다 읽지 못한 큐"
+   ],
+   "answer": "보류",
+   "why": "끝난 작업자를 보고 큐를 비우다가 난 예외를 감시는 보지 않는다 (reil_c4_monitor.py:270–271 · :296) — 그러면 끝을 알린 작업자도 말없이 끝났다고 적힌다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:264–271",
+     "text": "return False"
+    },
+    {
+     "at": "mon:293–300",
+     "text": "drain()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "수 대신 적힌 이름"
+   ],
+   "answer": "보류",
+   "why": "규칙이 까닭에 넣을 수를 글로 바꾸다가 메모리가 모자라면 그 수 대신 형의 이름이 적힌다 (reil_c4a_run.py:199–203)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:199–203",
+     "text": "return f\"<{type(v).__name__}>\""
+    },
+    {
+     "at": "run:812–824",
+     "text": "text = (f\"unit {u} {lim:g} s 초과 (진행 중)"
+    },
+    {
+     "at": "run:1111–1112",
+     "text": "{REMAINING_REASON} {_n3(remaining)} s ≤"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "남은 시간"
+   ],
+   "answer": "거부",
+   "why": "그 글은 같은 줄의 남은 시간으로 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1111–1112",
+     "text": "{REMAINING_REASON} {_n3(remaining)} s ≤"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "멈춘 뒤에 돌아옴"
+   ],
+   "answer": "거부",
+   "why": "멈춘 때를 재고 나서 돌려준다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:343",
+     "text": "t_stop = clock()"
+    },
+    {
+     "at": "run:1174",
+     "text": "t_ret = self.clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "사후 검사"
+   ],
+   "answer": "거부",
+   "why": "번호가 가장 앞선 실패로 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1264–1265",
+     "text": "first = (POST_PREFIX + _describe(_first_fail(fails))"
+    },
+    {
+     "at": "run:973–987",
+     "text": "def _describe(f) -> str:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 9,
+   "check": "stop_text",
+   "where": [
+    "중단 행의 지난 시간"
+   ],
+   "answer": "거부",
+   "why": "같은 두 시각의 차이를 두 번 적는다 (1e-6 은 실수 계산의 끝자리다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:199",
+     "text": "rel = (st[\"t\"] - t0) if st else None"
+    },
+    {
+     "at": "mon:205",
+     "text": "\"elapsed_s\": t_stop - st[\"t\"]"
+    },
+    {
+     "at": "mon:366",
+     "text": "\"t_stop\": t_stop - t0"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "not_run_text",
+   "where": [
+    "J_Vs"
+   ],
+   "answer": "거부",
+   "why": "글이 코드에 적혀 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1012",
+     "text": "\"P0 끝점 수용 아님 → 그 셀 H4 UNFIT"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "not_run_text",
+   "where": [
+    "ρ"
+   ],
+   "answer": "거부",
+   "why": "앞 조건의 까닭들로 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1143–1160",
+     "text": "reason = \"선행 미완 — \""
+    },
+    {
+     "at": "hb:1143–1160",
+     "text": "reason = f\"분모 Ĵ⁽⁰⁾"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "store_copy",
+   "where": [
+    "events"
+   ],
+   "answer": "거부",
+   "why": "사건을 적는 자리와 차례가 코드에 정해져 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1005–1007",
+     "text": "_event(store, \"not_run\", unit, category=category)"
+    },
+    {
+     "at": "hb:1000–1002",
+     "text": "store[\"events\"].append({\"seq\": store[\"seq\"]"
+    },
+    {
+     "at": "hb:1111–1114",
+     "text": "_event(store, \"phase_a_complete\""
+    },
+    {
+     "at": "hb:1162",
+     "text": "_event(store, \"rho_start\""
+    },
+    {
+     "at": "hb:1170–1172",
+     "text": "_event(store, \"global_stop\", unit, reason=stop)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "store_copy",
+   "where": [
+    "seq"
+   ],
+   "answer": "거부",
+   "why": "사건마다 하나씩 센다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1001",
+     "text": "store[\"seq\"] += 1"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "store_copy",
+   "where": [
+    "summaries"
+   ],
+   "answer": "거부",
+   "why": "ρ 의 분모를 구할 때에만, 그 두 unit 의 행으로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "hb:1155–1156",
+     "text": "store[\"summaries\"].update(sums)"
+    },
+    {
+     "at": "h:903–917",
+     "text": "\"ranked_run_ids\": [r[\"run_id\"] for r in valid]}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "stage_copy",
+   "where": [
+    "END_RECORD"
+   ],
+   "answer": "거부",
+   "why": "단계의 결과 하나를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1896",
+     "text": "experiment = {\"stage_a\": stage_rec"
+    },
+    {
+     "at": "hb:1125–1126",
+     "text": "return {\"planned\": want, \"wave1\": [u[\"unit\"] for u in wave1], \"rho\": rho}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 10,
+   "check": "stage_copy",
+   "where": [
+    "OPERATION"
+   ],
+   "answer": "거부",
+   "why": "단계의 결과 하나를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1878",
+     "text": "\"OPERATION.json\": {\"stage_a\": stage_rec"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "counts_copy",
+   "where": [
+    "END_RECORD"
+   ],
+   "answer": "거부",
+   "why": "저장소와 unit 표에서 다시 센 것을 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1908–1909",
+     "text": "\"counts_for_validity\": {"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "counts_copy",
+   "where": [
+    "executed_runs",
+    "global_stops",
+    "identities",
+    "not_run",
+    "not_run 의 까닭",
+    "not_run_runs",
+    "planned_runs",
+    "planned_units",
+    "row_count_mismatch",
+    "run_states",
+    "run_units",
+    "unaccounted_runs",
+    "unaccounted_units",
+    "unfit_units",
+    "unit_classes",
+    "다른 단계의 칸"
+   ],
+   "answer": "거부",
+   "why": "저장소에서 한 함수가 센다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1870",
+     "text": "\"COUNTS.json\": counts,"
+    },
+    {
+     "at": "run:1435–1442",
+     "text": "pc = hb.plan_counts(store)"
+    },
+    {
+     "at": "hb:1380",
+     "text": "pa = {\"planned_units\": len(planned)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "experiment_copy",
+   "where": [
+    "executed_runs",
+    "global_stops",
+    "not_run",
+    "persistent_stop",
+    "post_checks",
+    "run_states",
+    "unfit_units",
+    "unit_classes",
+    "unit_verdicts"
+   ],
+   "answer": "거부",
+   "why": "감시 기록과 셈에서 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1896–1899",
+     "text": "\"unit_verdicts\": {u: v.get(\"p5\") for u, v in rec[\"units\"].items()}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "integrity_copy",
+   "where": [
+    "STORE_A"
+   ],
+   "answer": "거부",
+   "why": "행 무결성의 결과 하나를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1849",
+     "text": "pub = publish_store_a(out, store, integrity=integrity)"
+    },
+    {
+     "at": "run:1871",
+     "text": "\"ROW_INTEGRITY_A.json\": integrity,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "integrity_copy",
+   "where": [
+    "END_RECORD"
+   ],
+   "answer": "거부",
+   "why": "행 무결성의 결과를 그대로 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1912",
+     "text": "\"row_integrity_ok\": integrity[\"ok\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "integrity_copy",
+   "where": [
+    "ok",
+    "structural",
+    "units"
+   ],
+   "answer": "거부",
+   "why": "저장소의 행을 계획과 견줘 한 함수가 적는다 (시작점의 셈은 이 구현이 더한다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1426–1427",
+     "text": "units[u] = {\"integrity_ok\": not errs"
+    },
+    {
+     "at": "§4-5",
+     "text": "ROW_INTEGRITY_A.units[<unit>].start"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "rows_copy",
+   "where": [
+    "ROWS_A.n_rows"
+   ],
+   "answer": "거부",
+   "why": "적은 행의 수를 그 자리에서 센다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1869",
+     "text": "\"n_rows\": len(rows)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 11,
+   "check": "warnings_copy",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "완료 행의 경고를 한 함수가 모은다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1872",
+     "text": "warnings_summary_a(rows)"
+    },
+    {
+     "at": "run:1445–1476",
+     "text": "def warnings_summary_a("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "header_copy",
+   "where": [
+    "units"
+   ],
+   "answer": "거부",
+   "why": "unit 표를 만드는 함수의 결과를 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1802",
+     "text": "\"units\": [u[\"unit\"] for u in h.units()]"
+    },
+    {
+     "at": "run:1864",
+     "text": "\"units\": list(prep.get(\"units\") or [])"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "header_copy",
+   "where": [
+    "P0 와 견준 수"
+   ],
+   "answer": "거부",
+   "why": "실행기 자신이 sha256 으로 묶인 P0 의 결과와 정확히 견주고, 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1763–1764",
+     "text": "raise C4AStop(\"P0 적재 대조 불일치"
+    },
+    {
+     "at": "run:1794",
+     "text": "\"p0_binding\": {\"equal\": True"
+    },
+    {
+     "at": "run:1660–1688",
+     "text": "def _binding_problems_a(loaded, res)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "header_copy",
+   "where": [
+    "gates"
+   ],
+   "answer": "거부",
+   "why": "관문의 답은 바로 그 P0 의 값에서 한 식으로 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:418",
+     "text": "return {r: h.endpoint_gate(ext[r][\"V_first\"], ext[r][\"V_last\"]) for r in h.ROWS}"
+    },
+    {
+     "at": "run:1796",
+     "text": "\"gates\": {str(r): g for r, g in gates.items()}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "header_copy",
+   "where": [
+    "읽은 자료의 지문"
+   ],
+   "answer": "보류",
+   "why": "2026-12-08 의 값과 견준다 — 그 뒤에 환경을 다시 지었고, 지문은 수를 다루는 라이브러리의 끝자리에 달려 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:127–149",
+     "text": "hashlib.sha256("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "승인의 뜻"
+   ],
+   "answer": "거부",
+   "why": "승인의 종류 · 결정 · 범위가 이것이 아니거나 사용자 원문이 비었으면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:690–694",
+     "text": "if approval[\"decision\"] != APPROVAL_DECISION:"
+    },
+    {
+     "at": "run:710",
+     "text": "approval[\"user_text\"].strip()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "원장의 sha256"
+   ],
+   "answer": "거부",
+   "why": "원장을 읽은 바이트의 sha256 을 적는다 (두 프로그램이 따로 읽으므로 둘이 같을 까닭은 없다 — 꼴만 본다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:731",
+     "text": "\"ledger_sha256\""
+    },
+    {
+     "at": "launch:886",
+     "text": "rec[\"ledger_sha256\"] = _sha256(lb)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "한도"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수와 다른 승인은 받지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1721",
+     "text": "\"limits_a\": dict(LIMITS_A), \"times_s\": dict(TIMES_S)"
+    },
+    {
+     "at": "run:727",
+     "text": "elif _canon(binding[k]) != _canon(consumed[k]):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "입력의 sha256 · 크기"
+   ],
+   "answer": "거부",
+   "why": "읽은 입력의 표와 다른 승인은 받지 않고, 시작의 표는 코드의 기대값과 같아야 한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1720",
+     "text": "\"inputs\":"
+    },
+    {
+     "at": "run:727",
+     "text": "elif _canon(binding[k]) != _canon(consumed[k]):"
+    },
+    {
+     "at": "run:1738",
+     "text": "id_start = input_binding_a(files_all, expected_all)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "IDENTITY 의 세 해시"
+   ],
+   "answer": "거부",
+   "why": "승인을 읽은 결과에서 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1867–1868",
+     "text": "\"ledger_sha256\": apv.get(\"ledger_sha256\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "approval_copy",
+   "where": [
+    "HEADER.approval",
+    "HEADER.consumed_binding",
+    "PRECHECK.consumed",
+    "PRECHECK.inputs"
+   ],
+   "answer": "거부",
+   "why": "launcher 와 실행기가 같은 승인 절을 읽고, 저마다 실제로 쓰는 것과 견줘 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1724",
+     "text": "approval = check_approval_a("
+    },
+    {
+     "at": "run:727",
+     "text": "elif _canon(binding[k]) != _canon(consumed[k]):"
+    },
+    {
+     "at": "run:1790",
+     "text": "\"consumed_binding\": consumed,"
+    },
+    {
+     "at": "launch:954–958",
+     "text": "consumed = {\"sources_a\":"
+    },
+    {
+     "at": "launch:599–616",
+     "text": "elif _canon(doc[k]) != _canon(have[k]):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "arrays_copy",
+   "where": [
+    "npy 넷"
+   ],
+   "answer": "거부",
+   "why": "넷이 모두 같을 때에만 시작하고, 그때 참을 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:547",
+     "text": "direct[n] = True"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "arrays_copy",
+   "where": [
+    "HEADER.approval",
+    "HEADER.arrays",
+    "HEADER.consumed_binding",
+    "HEADER.inputs_start",
+    "HEADER.inputs_start 의 기대값",
+    "IDENTITY.end",
+    "IDENTITY.end 의 기대값",
+    "IDENTITY.start",
+    "IDENTITY.start 의 기대값",
+    "PRECHECK.approval",
+    "PRECHECK.consumed",
+    "PRECHECK.inputs"
+   ],
+   "answer": "거부",
+   "why": "배열 MANIFEST 의 sha256 은 코드의 상수이고, 다른 것을 읽으면 시작하지 않는다. 끝에서 달라졌으면 스스로 무효로 적으므로 그때는 보지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:562",
+     "text": "\"manifest_sha256\": _sha(mb)"
+    },
+    {
+     "at": "run:1603",
+     "text": "\"ARRAYS_MANIFEST.json\": {\"sha256\": ARRAYS_MANIFEST_SHA256}}"
+    },
+    {
+     "at": "run:1738",
+     "text": "id_start = input_binding_a(files_all, expected_all)"
+    },
+    {
+     "at": "launch:818",
+     "text": "take(INPUT_ARRAYS, Path(arrays) / \"MANIFEST.json\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "식"
+   ],
+   "answer": "거부",
+   "why": "네 마감은 두 시각에 상수를 더한 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:738–740",
+     "text": "d_meas = t_run0 + MEASURE_A"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "HEADER",
+    "OPERATION"
+   ],
+   "answer": "거부",
+   "why": "한 표를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1819",
+     "text": "deadlines = {\"t_a0\": t_a0, \"t_run0\": t_run0, **dl, \"t_rec0\": t_rec0}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "HEADER 의 시작 시각"
+   ],
+   "answer": "거부",
+   "why": "같은 변수를 두 번 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1787",
+     "text": "\"t_a0\": t_a0,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "wave 0 의 t_rec0"
+   ],
+   "answer": "거부",
+   "why": "준비가 마감을 넘겼으면 시작한 때를 그대로 쓴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1969",
+     "text": "t_rec0 = t_run0 if prep_exceeded else clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "준비의 끝"
+   ],
+   "answer": "거부",
+   "why": "HEADER 의 재료를 다 만든 뒤에 실행을 시작한 때를 잰다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:1798",
+     "text": "\"prepare_elapsed_s\": clock() - t_a0}"
+    },
+    {
+     "at": "run:1952",
+     "text": "t_run0 = clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "차례"
+   ],
+   "answer": "거부",
+   "why": "네 시각은 같은 시계로 이 차례로 잰다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:1952",
+     "text": "t_run0 = clock()"
+    },
+    {
+     "at": "run:1969",
+     "text": "t_rec0 = t_run0 if prep_exceeded else clock()"
+    },
+    {
+     "at": "mon:397",
+     "text": "snap = clock() - t0"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "준비의 끝의 위쪽"
+   ],
+   "answer": "보류",
+   "why": "HEADER 를 만든 때에서 실행을 시작한 때까지의 1 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1798",
+     "text": "\"prepare_elapsed_s\": clock() - t_a0}"
+    },
+    {
+     "at": "run:1952",
+     "text": "t_run0 = clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "deadline_copy",
+   "where": [
+    "마지막 반환 뒤"
+   ],
+   "answer": "보류",
+   "why": "기록을 쓰는 데 드는 시간의 60 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1174",
+     "text": "t_ret = self.clock()"
+    },
+    {
+     "at": "mon:397",
+     "text": "snap = clock() - t0"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "prep_time",
+   "where": [
+    "END_RECORD",
+    "OPERATION"
+   ],
+   "answer": "거부",
+   "why": "한 비교의 답을 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1958",
+     "text": "prep_exceeded = t_run0 > dl[\"D_prep\"]"
+    },
+    {
+     "at": "run:1878",
+     "text": "\"prep_exceeded\": bool(prep_exceeded)"
+    },
+    {
+     "at": "run:1904",
+     "text": "\"prep_exceeded\": bool(prep_exceeded),"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "runner_copy",
+   "where": [
+    "supervise_errors",
+    "line_errors"
+   ],
+   "answer": "거부",
+   "why": "하나라도 있으면 스스로 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1310–1313",
+     "text": "if self._errors:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "runner_copy",
+   "where": [
+    "calls",
+    "ok",
+    "persistent_stop",
+    "problems",
+    "supervise_calls",
+    "supervisor_lines"
+   ],
+   "answer": "거부",
+   "why": "감시 기록 하나를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1879",
+     "text": "\"runner\": {k: rec[k] for k in ("
+    },
+    {
+     "at": "run:1910",
+     "text": "\"runner\": {k: rec[k] for k in ("
+    },
+    {
+     "at": "run:1319–1323",
+     "text": "\"ok\": not problems, \"problems\": problems,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "HEADER"
+   ],
+   "answer": "거부",
+   "why": "시작의 표 하나를 두 파일에 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1791",
+     "text": "\"inputs_start\": id_start,"
+    },
+    {
+     "at": "run:1866",
+     "text": "\"start\": id_start"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "changed"
+   ],
+   "answer": "거부",
+   "why": "시작과 끝의 두 표를 한 함수가 견준다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1837",
+     "text": "changed = _identity_changed(id_start, id_end)"
+    },
+    {
+     "at": "run:1806–1810",
+     "text": "def _identity_changed("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "launcher 가 읽은 자료 파일"
+   ],
+   "answer": "거부",
+   "why": "launcher 는 기대값과 다른 자료로는 자식을 띄우지 않고, 끝에서 다르면 사후 대조가 실패다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:950",
+     "text": "data_rows, p = _check_files(data, data_files, label=\"자료\")"
+    },
+    {
+     "at": "launch:60",
+     "text": "DATA_FILES = {"
+    },
+    {
+     "at": "launch:255",
+     "text": "row[\"ok\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "기대값과의 비교"
+   ],
+   "answer": "거부",
+   "why": "읽은 것과 기대값을 견준 답을 그 자리에서 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:578–580",
+     "text": "\"ok\": bool(ok)}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "시작의 입력"
+   ],
+   "answer": "거부",
+   "why": "하나라도 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:600–601",
+     "text": "raise _stop(\"입력 결속 불일치 (시작 전 거부) — \""
+    },
+    {
+     "at": "run:1738",
+     "text": "id_start = input_binding_a(files_all, expected_all)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "입력의 기대값"
+   ],
+   "answer": "거부",
+   "why": "기대값은 코드의 상수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1598–1605",
+     "text": "\"ARRAYS_MANIFEST.json\": {\"sha256\": ARRAYS_MANIFEST_SHA256}}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "identity_copy",
+   "where": [
+    "끝의 나머지 칸",
+    "끝의 이름과 기대값"
+   ],
+   "answer": "거부",
+   "why": "끝에서는 같은 파일들을 같은 기대값으로 다시 읽는다 — 달라진 것은 `changed` 에 있고, 다시 읽지 못했으면 표를 비운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1803",
+     "text": "\"rehash\": lambda: _binding_table(files_all, expected_all)[0]}"
+    },
+    {
+     "at": "run:1832–1836",
+     "text": "rehash_error = f\"{type(e).__name__}: {e}\"[:300]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "valid_pieces",
+   "where": [
+    "사전 대조"
+   ],
+   "answer": "거부",
+   "why": "까닭은 끝 식별과 옵션의 비교에서만 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1838–1844",
+     "text": "pre_v = {\"ok\":"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "valid_pieces",
+   "where": [
+    "runner_a"
+   ],
+   "answer": "거부",
+   "why": "까닭은 사후 검사의 실패 수와 규칙의 예외에서 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1303–1323",
+     "text": "\"ok\": not problems, \"problems\": problems,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "valid_pieces",
+   "where": [
+    "파일 이름"
+   ],
+   "answer": "거부",
+   "why": "있어야 할 이름은 wave 를 불렀는지로 정해지고, 답은 읽은 이름과 견준 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1891–1893",
+     "text": "expected = {STORE_A_NAME, *RECORD_FILES_A}"
+    },
+    {
+     "at": "run:1891–1893",
+     "text": "before = {\"file_set_ok\":"
+    },
+    {
+     "at": "run:1907",
+     "text": "\"expected\":"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "valid_pieces",
+   "where": [
+    "STORE_A 게시"
+   ],
+   "answer": "거부",
+   "why": "읽을 수 있는 STORE_A 는 게시가 성공한 것이다 — 다시 읽은 바이트의 sha256 과 크기를 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1855–1857",
+     "text": "files[STORE_A_NAME] = pub[\"sha256\"]"
+    },
+    {
+     "at": "run:1508",
+     "text": "\"bytes\": len("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "valid_pieces",
+   "where": [
+    "유효성"
+   ],
+   "answer": "거부",
+   "why": "일곱 조각에서 한 함수가 정하고, 까닭의 글도 거기서 짓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1520–1545",
+     "text": "return {\"valid\": not reasons, \"reasons\": reasons}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "handoff_reason",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "빼는 자리마다 까닭의 글이 정해져 있다 (128 행을 견주다가 난 메모리 오류의 글은 8 의 `handoff_list` 에서 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1555–1576",
+     "text": "\"실행 유효성 false — 인계 0\""
+    },
+    {
+     "at": "hb:1020–1045",
+     "text": "return {\"complete\": not reasons, \"reasons\": reasons}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "run_a_copy",
+   "where": [
+    "record"
+   ],
+   "answer": "거부",
+   "why": "끝 기록을 쓴 뒤에 이름을 다시 읽는다 — 그사이에 느는 것은 끝 기록 하나다",
+   "premise": [
+    "라"
+   ],
+   "lines": [
+    {
+     "at": "run:1921–1932",
+     "text": "\"names\": sorted(names_end)"
+    },
+    {
+     "at": "run:1922–1923",
+     "text": "names_end == expected"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "run_a_copy",
+   "where": [
+    "handoff",
+    "ok",
+    "record 의 상태",
+    "store_publish",
+    "validity"
+   ],
+   "answer": "거부",
+   "why": "끝 기록에 적은 것을 run-a 의 마지막 줄에 옮기고, 끝 기록을 쓴 뒤의 시각과 용량으로 유효성과 인계를 한 번 더 정한다 (그때에만 난 메모리 오류의 글은 8 의 `handoff_list` 에서 보류로 뺀다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1921–1932",
+     "text": "\"record\": {\"state\": final_state, \"files\": files"
+    },
+    {
+     "at": "run:2037",
+     "text": "summary = {\"ok\": res[\"validity\"][\"valid\"]"
+    },
+    {
+     "at": "mon:397–410",
+     "text": "violations"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "child_result"
+   ],
+   "answer": "거부",
+   "why": "run-a 의 마지막 줄에서 여섯 칸을 옮긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:451–464",
+     "text": "return doc.get(\"ok\") is True, {\"ok\": doc.get(\"ok\")"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "rc"
+   ],
+   "answer": "거부",
+   "why": "실행기는 유효하면 0, 아니면 2 로 끝난다 (한도를 넘겨 launcher 가 끝낸 자식만 다르다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:2043",
+     "text": "return 0 if summary.get(\"ok\") else 2"
+    },
+    {
+     "at": "launch:765",
+     "text": "p.wait(timeout=timeout), False"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "stage 의 여섯"
+   ],
+   "answer": "거부",
+   "why": "여섯 답은 같은 기록의 다른 칸에서 나온다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1028–1033",
+     "text": "\"complete\": all(terms.values())}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "인계 허용"
+   ],
+   "answer": "거부",
+   "why": "여섯이 모두 참일 때에만 참이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1137",
+     "text": "handoff_allowed = stage[\"complete\"] is True and check4_ok"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "사전 대조"
+   ],
+   "answer": "거부",
+   "why": "하나라도 걸리면 자식을 띄우지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:969",
+     "text": "return {\"ok\": not probs, \"problems\": probs"
+    },
+    {
+     "at": "launch:1095",
+     "text": "if pre.get(\"ok\") is True and not errors:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "사후 대조"
+   ],
+   "answer": "거부",
+   "why": "까닭이 없을 때에만 참이고, 처음 난 오류를 따로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1024",
+     "text": "\"ok\": not probs"
+    },
+    {
+     "at": "launch:1139",
+     "text": "first_error=errors[0] if errors else None"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "자식의 끝"
+   ],
+   "answer": "거부",
+   "why": "사후 대조는 자식을 띄웠고 · 남은 프로세스가 없고 · 정리가 제때 끝났고 · 오류가 없을 때에만 참이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1012–1019",
+     "text": "if group.get(\"status\") != \"empty\":"
+    },
+    {
+     "at": "launch:1012–1019",
+     "text": "if child.get(\"deadline_hit\") is not False:"
+    },
+    {
+     "at": "launch:748–750",
+     "text": "deadline_hit=clock() >= deadline"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "자식의 정리"
+   ],
+   "answer": "거부",
+   "why": "처음부터 비어 있던 그룹에는 신호를 보내지 않는다 — 한도를 넘긴 자식에만 하나를 보낸다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:712–751",
+     "text": "rec[\"kill\"].append(_kill_group(p.pid, killpg))"
+    },
+    {
+     "at": "launch:689–690",
+     "text": "\"status\": \"empty\", \"alive\": []"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "기다리는 한도"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수를 그대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:130",
+     "text": "CHILD_WAIT_S = 28_500.0"
+    },
+    {
+     "at": "launch:1060",
+     "text": "\"child_wait_s\": child_wait_s, \"kill_wait_s\": kill_wait"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "기다린 시간"
+   ],
+   "answer": "거부",
+   "why": "자식을 띄우기 앞에서부터 끝날 때까지 잰 것이라, 자식이 스스로 잰 시간보다 짧을 수 없다 (0.001 은 반올림의 몫이다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "launch:757–771",
+     "text": "rec[\"wait_s\"] = round(t_c0 - t, 3)"
+    },
+    {
+     "at": "launch:1104",
+     "text": "timeout = max(0.0, t_l0 + child_wait_s - clock())"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "메모리의 형"
+   ],
+   "answer": "거부",
+   "why": "운영체제가 주는 정수를 그대로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1143",
+     "text": "child_maxrss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "용량 확인"
+   ],
+   "answer": "거부",
+   "why": "잰 크기와 상한을 견준 답을 그 자리에서 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:976–981",
+     "text": "\"ok\": within and not errors, \"bytes\": total"
+    },
+    {
+     "at": "launch:1126",
+     "text": "c4 = check4([ev], limits[\"disk_new\"])"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "기다린 시간의 위쪽"
+   ],
+   "answer": "보류",
+   "why": "자식을 띄우고 끝내는 데 드는 시간의 60 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:757–771",
+     "text": "rec[\"wait_s\"] = round(t_c0 - t, 3)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "기다리는 한도의 아래쪽"
+   ],
+   "answer": "보류",
+   "why": "launcher 가 자식을 띄우기 앞에 쓴 시간에는 상한이 없다 — 300 s 를 넘기면 한도가 실행기의 한도 넷의 합보다 짧아진다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1104",
+     "text": "timeout = max(0.0, t_l0 + child_wait_s - clock())"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "메모리"
+   ],
+   "answer": "보류",
+   "why": "두 방법으로 잰 메모리의 어긋남 64 MiB 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1143",
+     "text": "resource.RUSAGE_CHILDREN"
+    },
+    {
+     "at": "mon:143",
+     "text": "tot += int(ln.split()[1]) * 1024"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 12,
+   "check": "launcher_copy",
+   "where": [
+    "정리 마감"
+   ],
+   "answer": "보류",
+   "why": "마감 안에 돌아온 실행도 기록을 쓰고 끝나는 동안 그 마감을 지날 수 있다 — 언제 돌아왔는지는 실행기의 기록에만 있어 사람이 본다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:757–771",
+     "text": "rec[\"wait_s\"] = round(t_c0 - t, 3)"
+    },
+    {
+     "at": "run:738–740",
+     "text": "d_meas = t_run0 + MEASURE_A"
+    },
+    {
+     "at": "run:1174",
+     "text": "t_ret = self.clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "표본의 차례"
+   ],
+   "answer": "거부",
+   "why": "한 바퀴 안의 차례가 코드에 그대로 있고, 시각은 모두 같은 시계로 잰다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:302–333",
+     "text": "ta = clock()"
+    },
+    {
+     "at": "mon:343",
+     "text": "t_stop = clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "디스크 표본의 때"
+   ],
+   "answer": "거부",
+   "why": "디스크를 잴지는 이 비교 하나로 정한다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:319–320",
+     "text": "if ta - last_disk_try >= disk_every:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "규칙을 부른 수"
+   ],
+   "answer": "거부",
+   "why": "규칙을 부르는 자리는 하나이고, 부를 때마다 tick 하나를 적는다 (tick 이 남지 않은 부름은 9 의 `rule_record` 에서 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:315–318",
+     "text": "reason = apply_rule(stop_rule"
+    },
+    {
+     "at": "run:833",
+     "text": "self._n_calls += 1"
+    },
+    {
+     "at": "run:885",
+     "text": "self._ticks.append([now, len(done), len(eligible)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "마감과 표본"
+   ],
+   "answer": "거부",
+   "why": "표본을 잰 바로 뒤에 마감을 다시 본다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:311–312",
+     "text": "if reason is None and clock() >= deadline_abs:"
+    },
+    {
+     "at": "mon:330–331",
+     "text": "if reason is None and clock() >= deadline_abs:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "tick 의 셈"
+   ],
+   "answer": "거부",
+   "why": "끝난 행마다 셋 가운데 하나로 세고, 남은 것은 계획에서 끝난 것을 뺀 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:856–863",
+     "text": "elif j[\"class\"] == \"excluded_solver_error\":"
+    },
+    {
+     "at": "run:871",
+     "text": "n_rem = sum(1 for t in planned if t not in done)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "비용의 투영"
+   ],
+   "answer": "거부",
+   "why": "식이 하나이고 적격 여덟부터 계산한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:873–876",
+     "text": "proj = now + (n_rem * self.maxfev * c_med) / self.n_workers"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "멈춘 종류의 차례"
+   ],
+   "answer": "거부",
+   "why": "형식 · 비용 · unit 의 차례로 모으고 맨 앞의 것을 적는다 (tick 이 남지 않은 부름이 있으면 그 자리까지만 본다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:884–885",
+     "text": "reasons[0][0] if reasons else None"
+    },
+    {
+     "at": "run:877",
+     "text": "if proj > self.deadline_rel:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "tick 은 줄지 않음"
+   ],
+   "answer": "거부",
+   "why": "끝난 행의 표에는 더해지기만 하고, 같은 행의 판정은 예외가 없으면 늘 같다 (메모리가 모자라 이미 센 행을 다시 판정했을 수 있는 마지막 tick 은 관계가 봐준다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:784–792",
+     "text": "_same_raw(hit[0], raw):"
+    },
+    {
+     "at": "mon:257–262",
+     "text": "ev[\"started\" if kind == \"start\" else kind][key] = payload"
+    },
+    {
+     "at": "run:856–863",
+     "text": "j = self._judge(tid, d)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "tick 과 행"
+   ],
+   "answer": "거부",
+   "why": "규칙은 통지로 받은 행만 보고, 저장된 행이 바로 그 통지다 (행을 판정하다가 메모리가 모자라 형식 오류로 센 하나는 9 의 `rule_record` 에서 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:200–201",
+     "text": "out.append({**ev[\"done\"][tid]"
+    },
+    {
+     "at": "mon:215–221",
+     "text": "for tid, d in ev[\"done\"].items()}"
+    },
+    {
+     "at": "run:874–875",
+     "text": "c_med = cs[len(cs) // 2]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "unit 이 닫힌 때"
+   ],
+   "answer": "거부",
+   "why": "unit 마다 tick 마다 이 한 자리에서 닫거나 까닭을 적는다 (tick 이 남지 않은 부름은 9 의 `rule_record` 에서 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "run:805–807",
+     "text": "self._closed[u] = now"
+    },
+    {
+     "at": "run:808–809",
+     "text": "if not now - first > lim:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "작업자의 번호"
+   ],
+   "answer": "거부",
+   "why": "작업자 넷을 0 부터 번호를 매겨 띄운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:273–274",
+     "text": "for w in range(n_workers)}"
+    },
+    {
+     "at": "mon:367",
+     "text": "\"exitcodes\": {w: p.exitcode for w, p in procs.items()}}"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "작업자의 시작"
+   ],
+   "answer": "거부",
+   "why": "작업자는 맨 먼저 시작을 알린다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:165",
+     "text": "q.put((\"worker_start\", wid,"
+    },
+    {
+     "at": "mon:173",
+     "text": "q.put((\"start\", tid,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "한 번에 한 작업"
+   ],
+   "answer": "거부",
+   "why": "작업자는 자기 작업을 차례로 하나씩 하고, 시작하기 바로 앞마다 측정 마감을 본다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:166",
+     "text": "for task in tasks:"
+    },
+    {
+     "at": "mon:168–171",
+     "text": "if clock() >= deadline_abs:"
+    },
+    {
+     "at": "mon:186",
+     "text": "q.put((\"done\", tid, _jsonable(row)))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "끝을 알린 작업자"
+   ],
+   "answer": "거부",
+   "why": "끝은 작업의 되풀이가 끝난 뒤에만 알린다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:166–187",
+     "text": "q.put((\"worker_end\", wid, {\"t\": clock()}))"
+    },
+    {
+     "at": "mon:167–168",
+     "text": "if stop.is_set():"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "마감을 본 작업자"
+   ],
+   "answer": "거부",
+   "why": "마감을 본 작업자는 다음 작업의 번호를 적고 되풀이를 끝낸 뒤 끝을 알린다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:187",
+     "text": "q.put((\"worker_end\", wid, {\"t\": clock()}))"
+    },
+    {
+     "at": "mon:169–171",
+     "text": "\"next_task\": task[\"task_id\"]}))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "마지막 말은 하나"
+   ],
+   "answer": "거부",
+   "why": "작업의 구조 사건을 보낸 작업자는 끝을 알리지 않고 돌아가고, 번호 없는 사건은 작업자의 마지막 줄에서만 보낸다 (마지막 말을 넣은 바로 그 줄에서 난 메모리 오류는 7 의 `entry_task` 에서 보류로 뺀다)",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:182–185",
+     "text": "return"
+    },
+    {
+     "at": "mon:188–190",
+     "text": "q.put((\"structural\", None,"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "종료 코드"
+   ],
+   "answer": "거부",
+   "why": "코드가 없는 작업자는 살아 있는 것뿐이고, 감시는 살아 있는 수를 세고 나서 코드를 읽는다. 시작하지 못한 wave 에서는 작업자를 띄우지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:362",
+     "text": "alive_after = sum(1 for p in procs.values() if p.is_alive())"
+    },
+    {
+     "at": "mon:367",
+     "text": "\"exitcodes\": {w: p.exitcode"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "하던 작업의 평가 수"
+   ],
+   "answer": "거부",
+   "why": "알린 수를 그 글로 적고, 최적화기는 maxfev 번을 넘겨 부르지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "models:655–677",
+     "text": "if k >= options[Options.MAX_EVAL]:"
+    },
+    {
+     "at": "mon:204",
+     "text": "\"n_eval_observed\": f\"≥ "
+    },
+    {
+     "at": "main:1426–1427",
+     "text": "raise MaxEvalError"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "중지 없이 끝난 wave"
+   ],
+   "answer": "거부",
+   "why": "중지 없이 되풀이를 나가는 자리는 하나이고, 거기서는 넷이 모두 끝을 알렸다. 끝을 알린 작업자의 앞의 통지는 그 앞에 다 왔다 (그 뒤에 온 번호 없는 메모리 오류는 7 의 `entry_task` 에서 보류로 뺀다)",
+   "premise": [
+    "가",
+    "다"
+   ],
+   "lines": [
+    {
+     "at": "mon:336–342",
+     "text": "== n_workers:"
+    },
+    {
+     "at": "mon:314–318",
+     "text": "reason = apply_rule(stop_rule"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "시작하지 못한 wave"
+   ],
+   "answer": "거부",
+   "why": "마감이 이미 지났으면 작업자를 띄우지 않고 되풀이에도 들어가지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:275–276",
+     "text": "전에 시작하지 못했다"
+    },
+    {
+     "at": "mon:281",
+     "text": "while reason is None:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "바퀴와 통지"
+   ],
+   "answer": "거부",
+   "why": "한 바퀴는 통지를 하나 읽거나 1 s 를 다 기다린다. 큐를 한꺼번에 비우는 것은 말없이 끝난 작업자를 보았거나 넷의 마지막 말을 다 읽은 뒤뿐이다",
+   "premise": [
+    "가",
+    "다"
+   ],
+   "lines": [
+    {
+     "at": "mon:281–285",
+     "text": "handle(q.get(timeout=tick))"
+    },
+    {
+     "at": "mon:293–300",
+     "text": "drain()"
+    },
+    {
+     "at": "mon:336–342",
+     "text": "drain()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "돌아오기까지 걸린 시간"
+   ],
+   "answer": "거부",
+   "why": "작업자가 끝나기를 정해진 만큼 기다리고, 큐가 비었다고 말하려면 0.1 s 를 기다린다",
+   "premise": [
+    "가"
+   ],
+   "lines": [
+    {
+     "at": "mon:349–359",
+     "text": "p.join(limits[\"grace\"])"
+    },
+    {
+     "at": "mon:353–356",
+     "text": "p.join(5)"
+    },
+    {
+     "at": "mon:360",
+     "text": "drained_ok = drain(0.1)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "깨진 큐"
+   ],
+   "answer": "보류",
+   "why": "감시는 큐를 비우다 난 예외를 종류를 가리지 않고 잡는다 — 죽은 작업자의 깨진 글 말고 다른 까닭이 없다고 보이지 못했다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:264–271",
+     "text": "except Exception:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "완료 통지가 늦은 정도"
+   ],
+   "answer": "보류",
+   "why": "보낸 통지가 읽히기까지 걸리는 시간에 코드의 상한이 없다 — 5 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:281–285",
+     "text": "handle(q.get(timeout=tick))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "쉬지 않는 작업자"
+   ],
+   "answer": "보류",
+   "why": "작업자가 두 일 사이에 쉬는 시간에 코드의 상한이 없다 — 1 s 와 (띄울 때의) 5 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:166–187",
+     "text": "if stop.is_set():"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "멈출 일이 난 뒤"
+   ],
+   "answer": "보류",
+   "why": "멈출 까닭이 난 때에서 감시가 그것을 읽을 때까지에 코드의 상한이 없다 — 5 s 는 우리가 골랐다. 멈춘 때를 적고 (reil_c4_monitor.py:343) 작업자들에게 알리기 (:345) 앞의 짧은 사이에 작업자가 다음 작업을 시작할 수도 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:286–289",
+     "text": "if ev[\"structural\"]:"
+    },
+    {
+     "at": "mon:336–342",
+     "text": "== n_workers:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "마지막 표본 뒤"
+   ],
+   "answer": "보류",
+   "why": "감시가 멎어 있을 수 있는 시간에 코드의 상한이 없다 — 7 s 는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:343",
+     "text": "t_stop = clock()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "돌아온 때의 위쪽 끝"
+   ],
+   "answer": "보류",
+   "why": "작업자를 하나씩 차례로 기다리므로, 저마다 한도 안에 끝나도 다 더하면 이보다 길 수 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:344–359",
+     "text": "p.join(limits[\"grace\"])"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "스스로 끝난 작업자의 코드"
+   ],
+   "answer": "보류",
+   "why": "마지막 말을 한 작업자도 끝나는 길에 넘어지거나 밖에서 죽을 수 있고, 감시는 그 종료 코드를 중지의 까닭으로 보지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:293–300",
+     "text": "비정상 종료"
+    },
+    {
+     "at": "mon:336–342",
+     "text": "== n_workers:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "loop_relation",
+   "where": [
+    "빠진 통지"
+   ],
+   "answer": "보류",
+   "why": "파이썬의 큐는 글 하나를 싸다가 오류가 나면 그 글만 버리고 이어 간다 (multiprocessing/queues.py 의 `_feed`) — 작업자가 넣은 글이 다 왔다고 코드가 보장하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:162–190",
+     "text": "q.put((\"worker_start\", wid,"
+    },
+    {
+     "at": "mon:264–272",
+     "text": "handle(q.get(timeout=timeout))"
+    },
+    {
+     "at": "mon:273–300",
+     "text": "종료 메시지 없음"
+    },
+    {
+     "at": "mon:281–285",
+     "text": "handle(q.get(timeout=tick))"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "output_size",
+   "where": [
+    "stderr 의 형"
+   ],
+   "answer": "거부",
+   "why": "launcher 가 만든 보통 파일의 크기를 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:306–313",
+     "text": "reg = stat.S_ISREG(st.st_mode)"
+    },
+    {
+     "at": "launch:1105",
+     "text": "open(files[\"stderr.log\"], \"xb\") as fe:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "output_size",
+   "where": [
+    "stderr 보다 작지 않음"
+   ],
+   "answer": "거부",
+   "why": "산출의 크기는 그 파일을 품은 폴더를 재는 것이고, 끝 기록을 쓰기 앞에 잰 stderr 는 그 뒤로 줄지 않는다",
+   "premise": [
+    "라"
+   ],
+   "lines": [
+    {
+     "at": "run:1905",
+     "text": "\"stderr_bytes_at_end\": _stderr_bytes(),"
+    },
+    {
+     "at": "mon:396",
+     "text": "after = output_bytes(roots)"
+    },
+    {
+     "at": "mon:113–126",
+     "text": "total += f.stat().st_size"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "output_size",
+   "where": [
+    "줄지 않음"
+   ],
+   "answer": "보류",
+   "why": "바깥 단계 실행기가 그 폴더에 쓰는 작은 파일이 표본 하나에서만 두 번 세어질 수 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:113–126",
+     "text": "total += f.stat().st_size"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "output_size",
+   "where": [
+    "끝 기록을 쓰기 전"
+   ],
+   "answer": "보류",
+   "why": "봐주는 바이트를 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:404–408",
+     "text": "if after > limit_bytes:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 13,
+   "check": "output_size",
+   "where": [
+    "돌아온 행의 수"
+   ],
+   "answer": "보류",
+   "why": "행마다 같은 덩어리 하나를 적는다는 것은 2026-12-08 의 버릇이고, 행과 무관한 글의 바이트는 우리가 골랐다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:113–126",
+     "text": "total += f.stat().st_size"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "소스 목록 밖 파일의 기대값"
+   ],
+   "answer": "거부",
+   "why": "launcher 에 적힌 상수다 (이 구현이 고친 뒤의 값으로 바꾼다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:57",
+     "text": "EXTRA_EXECUTED = {"
+    },
+    {
+     "at": "launch:935",
+     "text": "extra_rows, p = _check_files(repo, extra"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "이름"
+   ],
+   "answer": "거부",
+   "why": "세 표의 이름은 승인한 소스 목록에서 나오고, 목록이 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:929–950",
+     "text": "modules, p = _check_files(bms, entries"
+    },
+    {
+     "at": "launch:998–1005",
+     "text": "modules, p = _check_files(bms, entries"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "찾은 도구"
+   ],
+   "answer": "거부",
+   "why": "모듈을 찾은 것은 그 목록을 차례로 돌며 처음 답한 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:94",
+     "text": "\"meta_path\": [name(f) for f in sys.meta_path]"
+    },
+    {
+     "at": "launch:95–113",
+     "text": "return name(f), s"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "launcher 가 다시 견준 IDENTITY"
+   ],
+   "answer": "거부",
+   "why": "launcher 가 끝에서 같은 견줌을 하고 그 답을 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:1006",
+     "text": "link = _identity_link("
+    },
+    {
+     "at": "launch:417–448",
+     "text": "def _identity_link("
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "두 대조의 판정"
+   ],
+   "answer": "거부",
+   "why": "앞의 대조는 하나라도 다르면 띄우지 않고, 뒤의 대조는 하나라도 다르면 거짓이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:969",
+     "text": "return {\"ok\": not probs, \"problems\": probs"
+    },
+    {
+     "at": "launch:1024",
+     "text": "\"ok\": not probs"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "자리"
+   ],
+   "answer": "거부",
+   "why": "파일의 자리는 저장소의 뿌리에 그 이름을 붙인 것이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:247",
+     "text": "p = Path(base) / rel"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "META.launcher"
+   ],
+   "answer": "거부",
+   "why": "launcher 자신도 묶인 표의 파일이고, 띄우기 앞에 견줬다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:933",
+     "text": "frame_rows, p = frame_problems("
+    },
+    {
+     "at": "launch:1080–1081",
+     "text": "meta[\"launcher\"] = {"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "SOURCES_A_FRAME"
+   ],
+   "answer": "거부",
+   "why": "승인한 묶음 표와 다른 표로는 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:954–958",
+     "text": "\"sources_a_frame\":"
+    },
+    {
+     "at": "launch:599–616",
+     "text": "elif _canon(doc[k]) != _canon(have[k]):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "봉인의 환경 표"
+   ],
+   "answer": "거부",
+   "why": "지금 환경에서 다시 만든 두 글이 봉인의 것과 다르면 앞단 식별이 거부한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:675–685",
+     "text": "if pb != (sealed / \"PROFILE.json\").read_bytes():"
+    },
+    {
+     "at": "c5:675–685",
+     "text": "if lock != (sealed / \"REIL_C6.lock.txt\").read_bytes():"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "봉인의 lock"
+   ],
+   "answer": "거부",
+   "why": "lock 이 봉인 MANIFEST 의 항목과 다르거나 첫 줄이 환경 도구의 sha256 과 다르면 띄우지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:262–287",
+     "text": "rec[\"lock_first_line\"]"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "모듈을 찾은 자리"
+   ],
+   "answer": "거부",
+   "why": "다섯 모듈이 묶인 파일이 아닌 곳에서 적재되면 띄우지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:323–336",
+     "text": "s.get(\"origin\") != want"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "file_copy",
+   "where": [
+    "HEADER.sources",
+    "IDENTITY.start",
+    "META.postcheck.data",
+    "META.postcheck.extra_executed",
+    "META.postcheck.frame",
+    "META.postcheck.modules",
+    "PRECHECK.data",
+    "PRECHECK.extra_executed",
+    "PRECHECK.frame",
+    "PRECHECK.modules",
+    "PRECHECK.sources"
+   ],
+   "answer": "거부",
+   "why": "표마다 파일을 읽은 자리에서 해시 · 크기 · 자리를 적고 기대값과 견준다 — 이름이 같으면 같은 파일이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:243–259",
+     "text": "row[\"ok\"] = row[\"sha256\"] == want.get(\"sha256\") and row[\"bytes\"] == want.get(\"bytes\")"
+    },
+    {
+     "at": "run:578–580",
+     "text": "\"ok\": bool(ok)}"
+    },
+    {
+     "at": "run:1791",
+     "text": "\"sources\":"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "승인한 요청서의 자리"
+   ],
+   "answer": "거부",
+   "why": "뿌리에서 센 자리나 `..` 을 지나는 자리, 다른 파일을 가리키는 자리면 두 프로그램 모두 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:699–701",
+     "text": "\"..\" in PurePosixPath(rel).parts"
+    },
+    {
+     "at": "launch:579–582",
+     "text": "\"..\" in PurePosixPath(rel).parts"
+    },
+    {
+     "at": "run:703",
+     "text": "same_request = (Path(bms) / rel).resolve() == Path(request).resolve()"
+    },
+    {
+     "at": "launch:585",
+     "text": "same = (Path(bms) / rel).resolve() == Path(request).resolve()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "해석기"
+   ],
+   "answer": "거부",
+   "why": "명령의 앞 다섯이 고정값과 다르면 띄우지 않고, 탐침도 그 해석기로 부른다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:339–341",
+     "text": "\"-I\", \"-B\", \"-X\""
+    },
+    {
+     "at": "launch:940–941",
+     "text": "if list(argv[:5]) != _interp(py, prefix):"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "해석기의 표지"
+   ],
+   "answer": "거부",
+   "why": "다섯 표지가 이 값이 아니면 띄우지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:344–347",
+     "text": "\"safe_path\": True"
+    },
+    {
+     "at": "launch:949",
+     "text": "probs += _flag_problems(doc, prefix, py)"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "환경 변수"
+   ],
+   "answer": "거부",
+   "why": "launcher 가 이 값으로 환경을 짓고, 실행기도 가닥 수 셋을 스스로 1 로 놓는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:377–378",
+     "text": "\"OMP_NUM_THREADS\": \"1\""
+    },
+    {
+     "at": "launch:1075",
+     "text": "env_set={k: env[k] for k in ENV_SET_KEYS}"
+    },
+    {
+     "at": "run:1797",
+     "text": "\"blas_env\""
+    },
+    {
+     "at": "run:2031–2032",
+     "text": "os.environ[k] = \"1\""
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "단계의 이름"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:68",
+     "text": "STEP = \"phase_a\""
+    },
+    {
+     "at": "launch:69",
+     "text": "STEP_NAME = \"07_phase_a\""
+    },
+    {
+     "at": "launch:1059",
+     "text": "\"step\": STEP, \"name\": name"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "저장소의 기록"
+   ],
+   "answer": "거부",
+   "why": "앞과 뒤에 같은 두 명령을 부르고, HEAD 가 움직였으면 사후 대조가 실패다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:398–414",
+     "text": "단계 중 HEAD 가 바뀌었다:"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "원장과 구현 기준"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수다 (옵션의 구현 기준은 이 구현이 더한다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1788",
+     "text": "\"implementation_basis\""
+    },
+    {
+     "at": "run:1790",
+     "text": "\"ledger\": str(LEDGER)"
+    },
+    {
+     "at": "§4-5",
+     "text": "opts_path"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "실행 파일과 폴더"
+   ],
+   "answer": "거부",
+   "why": "launcher 가 저장소의 그 파일을 그 폴더에서 띄운다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:942–944",
+     "text": "if script != str(bms / RUN_SCRIPT)"
+    },
+    {
+     "at": "launch:759",
+     "text": "cwd=str(cwd)"
+    },
+    {
+     "at": "run:1787",
+     "text": "\"cwd\": os.getcwd()"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "argv_copy",
+   "where": [
+    "--approval-section",
+    "--arrays",
+    "--evidence",
+    "--execution-request",
+    "--execution-request-sha256",
+    "--out",
+    "--seal",
+    "--sources",
+    "--sources-sha256",
+    "--util",
+    "--venv",
+    "--work",
+    "--xlsx"
+   ],
+   "answer": "거부",
+   "why": "인자를 받은 그대로 적고, 그 값으로 읽은 자리마다 같은 값을 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:792–797",
+     "text": "\"--seal\", str(seal)"
+    },
+    {
+     "at": "run:1787",
+     "text": "\"argv\": list(sys.argv)"
+    },
+    {
+     "at": "run:1788–1797",
+     "text": "\"evidence\": str(evidence), \"out\": str(out)"
+    },
+    {
+     "at": "run:1718–1722",
+     "text": "consumed = {"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "list_copy",
+   "where": [
+    "HEADER.record_files"
+   ],
+   "answer": "거부",
+   "why": "코드의 상수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1865",
+     "text": "\"record_files\": [STORE_A_NAME, SUPERVISOR_NAME, *RECORD_FILES_A]},"
+    }
+   ]
+  },
+  {
+   "item": "start_match",
+   "no": 14,
+   "check": "list_copy",
+   "where": [
+    "META.postcheck.run_files"
+   ],
+   "answer": "거부",
+   "why": "그 폴더를 launcher 가 다시 읽는다 — 그사이에 쓰는 것이 없다",
+   "premise": [
+    "라"
+   ],
+   "lines": [
+    {
+     "at": "launch:1022",
+     "text": "run_files = sorted("
+    },
+    {
+     "at": "run:1929",
+     "text": "\"names\": sorted(names_end)"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 1,
+   "check": "seal_manifest",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "읽은 봉인 MANIFEST 의 sha256 이 코드의 상수와 다르면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1700–1701",
+     "text": "if seal_manifest_sha256 != SEAL_MANIFEST_SHA256:"
+    },
+    {
+     "at": "run:537–539",
+     "text": "if _sha(c6_b) != seal_manifest_sha256:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 1,
+   "check": "options_file",
+   "where": [
+    "MANIFEST 의 항목",
+    "적어 둔 값"
+   ],
+   "answer": "거부",
+   "why": "옵션 표가 봉인 MANIFEST 의 항목과 다르면 앞단 식별이 거부한다. 그 항목은 이미 등록한 봉인에 적혀 있다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:669–671",
+     "text": "_sha((sealed / n).read_bytes()) != h:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 1,
+   "check": "record_files",
+   "where": [
+    "HEADER.json",
+    "IDENTITY.json",
+    "RULE_A.json",
+    "STORE_A.json"
+   ],
+   "answer": "거부",
+   "why": "시작점 1 의 `record_files` 와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "mon:385–395",
+     "text": "if back != data:"
+    },
+    {
+     "at": "run:1906",
+     "text": "\"records_before_end\": {\"files\": dict(files)"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 2,
+   "check": "planned",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "봉인의 표가 코드의 옵션과 다르면 앞단 식별이 거부한다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:646–655",
+     "text": "t.get(\"planned\") != repr(v) or t.get(\"documented\") is not True:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 2,
+   "check": "documented",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "위와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:646–655",
+     "text": "t.get(\"documented\") is not True:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 2,
+   "check": "all_documented",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "봉인 표의 이 표지가 참이 아니면 시작하지 않는다 (이 구현이 더한다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "봉인 표의 `accepted` 와 `all_documented` 가 True"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 2,
+   "check": "accepted",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "위와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "봉인 표의 `accepted` 와 `all_documented` 가 True"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 2,
+   "check": "implementation",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "봉인에 적힌 구현 파일의 이름이 그 세대의 것과 다르면 시작하지 않는다 (이 구현이 더한다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-6",
+     "text": "구현 파일 이름 집합이 그것과 같은지도 본다"
+    },
+    {
+     "at": "§4-5",
+     "text": "구현 파일 이름 집합이 그 세대의 것과 같다"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 3,
+   "check": "meta",
+   "where": [
+    "END_RECORD",
+    "HEADER",
+    "STORE_A"
+   ],
+   "answer": "거부",
+   "why": "세 파일의 옵션 칸을 한 함수가 만든다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "options_meta_a("
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 3,
+   "check": "options_error",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "끝에서 다시 만들다 예외가 나면 실행이 무효다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "END_RECORD.options_error"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 3,
+   "check": "maxfev",
+   "where": [
+    "부르지 않은 wave"
+   ],
+   "answer": "거부",
+   "why": "감시를 부르지 않은 wave 에는 규칙이 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1126",
+     "text": "\"stop_rule\": None"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 3,
+   "check": "maxfev",
+   "where": [
+    "HEADER",
+    "HEADER.options",
+    "RULE_A.rules",
+    "RULE_A.waves",
+    "규칙 기록의 수"
+   ],
+   "answer": "거부",
+   "why": "봉인의 옵션에서 한 번 읽은 수를 모든 자리에 넘긴다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1772–1774",
+     "text": "if not _is_int(maxfev) or maxfev < 1:"
+    },
+    {
+     "at": "run:1795",
+     "text": "\"maxfev\": maxfev},"
+    },
+    {
+     "at": "run:1864",
+     "text": "\"maxfev\""
+    },
+    {
+     "at": "run:1151",
+     "text": "rule = StopRule_A(wave, task_unit, self.maxfev"
+    },
+    {
+     "at": "run:893",
+     "text": "\"maxfev\": self.maxfev"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 3,
+   "check": "rule_wave",
+   "where": [
+    "차례",
+    "한 wave 에 규칙 하나"
+   ],
+   "answer": "거부",
+   "why": "wave 마다 번호를 하나씩 매기고 규칙을 하나씩 만든다. 부르지 않은 wave 뒤에는 wave 가 없다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1056",
+     "text": "wave = self._calls"
+    },
+    {
+     "at": "run:1279–1281",
+     "text": "self._rules.append(rule_rec)"
+    },
+    {
+     "at": "run:1106–1114",
+     "text": "self._persistent = why"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 4,
+   "check": "identity",
+   "where": [
+    "세대"
+   ],
+   "answer": "거부",
+   "why": "앞단 식별의 결과에 이 구현이 더하는 칸이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-6",
+     "text": "options_generation"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 4,
+   "check": "identity",
+   "where": [
+    "전체 대조"
+   ],
+   "answer": "거부",
+   "why": "앞단 식별은 전체 대조를 하지 않았다고 적는다. 옛 봉인에서 한 대조의 인정은 새 세대의 결과로 옮기지 않는다 (이 구현이 그렇게 정한다)",
+   "premise": [],
+   "lines": [
+    {
+     "at": "c5:700",
+     "text": "\"full_c6_check\": \"NOT_RUN\""
+    },
+    {
+     "at": "§4-6",
+     "text": "NOT_RUN"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 4,
+   "check": "identity",
+   "where": [
+    "맞아야 할 MANIFEST",
+    "문제 없음",
+    "읽은 MANIFEST"
+   ],
+   "answer": "거부",
+   "why": "앞단 식별이 문제를 하나라도 적으면 시작하지 않는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:1733–1734",
+     "text": "not ident.get(\"ok\")"
+    },
+    {
+     "at": "run:1730–1732",
+     "text": "ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=seal_manifest_sha256)"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 4,
+   "check": "seal_copy",
+   "where": [
+    "HEADER.approval",
+    "HEADER.argv",
+    "HEADER.arrays",
+    "HEADER.consumed_binding",
+    "HEADER.identity.record",
+    "HEADER.inputs_start",
+    "HEADER.inputs_start 의 기대값",
+    "IDENTITY.end",
+    "IDENTITY.end 의 기대값",
+    "IDENTITY.start",
+    "IDENTITY.start 의 기대값",
+    "META.argv",
+    "PRECHECK.approval",
+    "PRECHECK.consumed",
+    "PRECHECK.inputs",
+    "PRECHECK.seal_lock"
+   ],
+   "answer": "거부",
+   "why": "봉인 MANIFEST 의 sha256 은 코드의 상수이고 다른 것을 읽으면 시작하지 않는다. 끝에서 달라진 봉인은 실행기가 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "run:562",
+     "text": "\"c6_manifest_sha256\""
+    },
+    {
+     "at": "run:1602",
+     "text": "\"C6_MANIFEST.json\""
+    },
+    {
+     "at": "run:1791–1792",
+     "text": "\"inputs_start\": id_start,"
+    },
+    {
+     "at": "launch:817",
+     "text": "take(INPUT_C6, Path(seal) / \"MANIFEST.json\")"
+    },
+    {
+     "at": "launch:269–270",
+     "text": "if rec[\"manifest_sha256\"] != manifest_sha256:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 4,
+   "check": "argv_form",
+   "where": [
+    "launcher 가 띄운 명령 = 자식이 적은 명령",
+    "인자 열넷이 정해진 차례대로 한 번씩"
+   ],
+   "answer": "거부",
+   "why": "launcher 가 이 차례로 명령을 짓고, 그것을 띄우고, 띄운 것을 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "launch:784–797",
+     "text": "\"--seal-manifest-sha256\", str(seal_manifest_sha256)"
+    },
+    {
+     "at": "launch:1079",
+     "text": "meta[\"argv\"] = argv"
+    },
+    {
+     "at": "run:1787",
+     "text": "\"argv\": list(sys.argv)"
+    },
+    {
+     "at": "run:2017",
+     "text": "\"--seal-manifest-sha256\""
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 5,
+   "check": "schema",
+   "where": [
+    "STORE_A"
+   ],
+   "answer": "거부",
+   "why": "이 구현이 바꾸는 상수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "reil-c4a-store-a-v2"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 5,
+   "check": "schema",
+   "where": [
+    "END_RECORD"
+   ],
+   "answer": "거부",
+   "why": "이 구현이 바꾸는 상수다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-5",
+     "text": "reil-c4a-end-record-v2"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 6,
+   "check": "row_options",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "행을 만들 때 받은 옵션을 적고, 실행기가 견줘 다르면 무효로 적는다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"options_received\"] = {k: repr(v)"
+    },
+    {
+     "at": "§4-5",
+     "text": "options_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 6,
+   "check": "partial_options",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "위와 같다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "§4-4",
+     "text": "row[\"options_received\"] = {k: repr(v)"
+    },
+    {
+     "at": "§4-5",
+     "text": "options_mismatch"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 6,
+   "check": "unknown_option",
+   "where": [
+    "멈춘 까닭과 사건",
+    "부분 기록",
+    "완료 행"
+   ],
+   "answer": "거부",
+   "why": "최적화기가 모르는 옵션을 하나라도 알리면 전체를 멈춘다 — 봉인한 구현은 이 여덟을 다 안다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "h:856–859",
+     "text": "if box.unknown_option:"
+    },
+    {
+     "at": "c5:694–697",
+     "text": "_sha(p.read_bytes()) != h:"
+    }
+   ]
+  },
+  {
+   "item": "options_binding",
+   "no": 6,
+   "check": "printed_option",
+   "where": [
+    ""
+   ],
+   "answer": "거부",
+   "why": "그 글은 `disp` 가 참일 때에만 찍히고, 봉인한 값은 거짓이다",
+   "premise": [],
+   "lines": [
+    {
+     "at": "main:515–524",
+     "text": "Initial trust-region radius"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  [
+   "options_binding",
+   1,
+   "options_file",
+   "MANIFEST 의 항목",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "options_file",
+   "적어 둔 값",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "record_files",
+   "HEADER.json",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "record_files",
+   "IDENTITY.json",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "record_files",
+   "RULE_A.json",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "record_files",
+   "STORE_A.json",
+   "거부"
+  ],
+  [
+   "options_binding",
+   1,
+   "seal_manifest",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   2,
+   "accepted",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   2,
+   "all_documented",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   2,
+   "documented",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   2,
+   "implementation",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   2,
+   "planned",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "HEADER",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "HEADER.options",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "RULE_A.rules",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "RULE_A.waves",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "규칙 기록의 수",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "maxfev",
+   "부르지 않은 wave",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "meta",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "meta",
+   "HEADER",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "meta",
+   "STORE_A",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "options_error",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "rule_wave",
+   "차례",
+   "거부"
+  ],
+  [
+   "options_binding",
+   3,
+   "rule_wave",
+   "한 wave 에 규칙 하나",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "argv_form",
+   "launcher 가 띄운 명령 = 자식이 적은 명령",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "argv_form",
+   "인자 열넷이 정해진 차례대로 한 번씩",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "identity",
+   "맞아야 할 MANIFEST",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "identity",
+   "문제 없음",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "identity",
+   "세대",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "identity",
+   "읽은 MANIFEST",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "identity",
+   "전체 대조",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.approval",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.argv",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.arrays",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.consumed_binding",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.identity.record",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.inputs_start",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "HEADER.inputs_start 의 기대값",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "IDENTITY.end",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "IDENTITY.end 의 기대값",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "IDENTITY.start",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "IDENTITY.start 의 기대값",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "META.argv",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "PRECHECK.approval",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "PRECHECK.consumed",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "PRECHECK.inputs",
+   "거부"
+  ],
+  [
+   "options_binding",
+   4,
+   "seal_copy",
+   "PRECHECK.seal_lock",
+   "거부"
+  ],
+  [
+   "options_binding",
+   5,
+   "schema",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "options_binding",
+   5,
+   "schema",
+   "STORE_A",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "partial_options",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "printed_option",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "row_options",
+   "",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "unknown_option",
+   "멈춘 까닭과 사건",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "unknown_option",
+   "부분 기록",
+   "거부"
+  ],
+  [
+   "options_binding",
+   6,
+   "unknown_option",
+   "완료 행",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "arrays_manifest",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "box_file",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "npy_files",
+   "배열 MANIFEST",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "npy_files",
+   "봉인 MANIFEST",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "npy_files",
+   "상자 파일",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "COUNTS.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "END_RECORD.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "HEADER.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "IDENTITY.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "OPERATION.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "RESOURCES.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "ROWS_A.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "ROW_INTEGRITY_A.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "RULE_A.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "STORE_A.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "record_files",
+   "WARNINGS.json",
+   "거부"
+  ],
+  [
+   "start_match",
+   1,
+   "seal_manifest",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "not_run_reason",
+   "J_V · J_D",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "not_run_reason",
+   "J_Vs",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "not_run_reason",
+   "ρ",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "not_run_reason",
+   "표 밖의 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "planned_units",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "rho_denominators",
+   "값",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "rho_denominators",
+   "이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "rho_not_run_without_cause",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "rho_run_without_precondition",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "rho_value",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "stop",
+   "감시의 중지와 같음",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "stop",
+   "까닭이 있음",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "stop",
+   "끝 기록과 같음",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "stop",
+   "마지막 줄에만",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "valid_value",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "waves_zero",
+   "wave 가 있으면 준비가 마감 안",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "waves_zero",
+   "모두 비었음",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "waves_zero",
+   "부른 수 0",
+   "거부"
+  ],
+  [
+   "start_match",
+   2,
+   "waves_zero",
+   "준비가 마감을 넘김",
+   "거부"
+  ],
+  [
+   "start_match",
+   3,
+   "next_task_id",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "call_counts",
+   "wave 의 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "call_counts",
+   "부른 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "called_line",
+   "구조 목록이 있음",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "called_line",
+   "까닭 칸은 null",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "called_line",
+   "칸의 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_count",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "first_unit",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "n_tasks",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "task_ids",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "task_run_x0",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "task_unit",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "wave",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_plan",
+   "worker_assignment",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_time",
+   "남은 시간",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_time",
+   "부르는 조건",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "line_time",
+   "차례",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "missing_stop",
+   "구조 사건",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "missing_stop",
+   "끝나지 않은 작업",
+   "보류"
+  ],
+  [
+   "start_match",
+   4,
+   "post_checks",
+   "P4",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "post_checks",
+   "P5",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "post_checks",
+   "목록",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "row_reason",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "uncalled_line",
+   "까닭 = 중지",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "uncalled_line",
+   "칸의 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "uncalled_line",
+   "표지",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "uncalled_line",
+   "행이 모두 시작 안 함",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "unit_verdict",
+   "900 s 바로 아래",
+   "보류"
+  ],
+  [
+   "start_match",
+   4,
+   "unit_verdict",
+   "P4",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "unit_verdict",
+   "미완 표시",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "unit_verdict",
+   "이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   4,
+   "unit_verdict",
+   "행의 시각",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_form",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "objective",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "region",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "row",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "run_id",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "seed",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "unit",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "worker",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_identity",
+   "x0",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "row_state",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "rows_copy",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "task_order",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   5,
+   "unit_set",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "eval_count",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "first_call",
+   "값",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "first_call",
+   "형",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "first_call_note",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "no_call_error",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "no_call_note",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "no_call_termination",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "no_call_value",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "no_call_warnings",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "값이 없던 행",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "끝난 까닭",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "끝자리 좌표의 두 수",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "끝자리 좌표의 재평가 오류",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "돌려준 점",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "두 번 적힌 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "목적함수의 조각",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "재평가의 오류",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_result",
+   "칸의 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "경고와 평가 수",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "경고의 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "수와 점",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "오류의 꼴",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "오류의 이름",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "제곱근의 크기",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_type",
+   "프로세서 시간",
+   "보류"
+  ],
+  [
+   "start_match",
+   6,
+   "row_witness",
+   "잔차 · 등급 · 활성 경계",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "row_witness",
+   "증인",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_type",
+   "start_fixed",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_type",
+   "start_moved",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_type",
+   "start_moved_any",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_type",
+   "start_projected",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_type",
+   "x_base",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_value",
+   "start_fixed",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_value",
+   "start_moved",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_value",
+   "start_moved_any",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_value",
+   "start_projected",
+   "거부"
+  ],
+  [
+   "start_match",
+   6,
+   "start_value",
+   "x_base",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_form",
+   "번호 없는 사건",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_form",
+   "오류의 이름",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_form",
+   "작업의 사건",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_partial",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_task",
+   "규칙의 사건은 맨 앞에 하나",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_task",
+   "그 wave 의 작업",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_task",
+   "마지막 말 뒤의 메모리 오류",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_task",
+   "번호 없는 항목의 꼴",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "entry_task",
+   "번호의 형",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "pair",
+   "두 사본이 같음",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "pair",
+   "중지 오류",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "pair",
+   "행마다 항목 하나",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_eval_bound",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_eval_count",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_first_call",
+   "값",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_first_call",
+   "형",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_first_call_note",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "objective",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "region",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "row",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "run_id",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "seed",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "task_id",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "unit",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "worker",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_identity",
+   "x0",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_no_call_error",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_no_call_error",
+   "세기 앞의 메모리 오류",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_no_call_note",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_no_call_value",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_no_call_warnings",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_type",
+   "start_fixed",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_type",
+   "start_moved",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_type",
+   "start_moved_any",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_type",
+   "start_projected",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_type",
+   "x_base",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_value",
+   "start_fixed",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_value",
+   "start_moved",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_value",
+   "start_moved_any",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_value",
+   "start_projected",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_start_value",
+   "x_base",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "경고와 평가 수",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "돌려받은 칸",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "메모리 오류로 끊긴 칸",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "수와 경고",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "시작한 때",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "partial_type",
+   "오류의 이름",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "structural_missing",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "structural_reason",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "같은 점의 값",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "넘친 비",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "다른 시작점의 같은 점",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "둘째 평가의 오류가 난 점의 값",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "불리지 않음",
+   "보류"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "오류가 난 점의 값",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "처음 아홉 점",
+   "거부"
+  ],
+  [
+   "start_match",
+   7,
+   "twin_rows",
+   "처음 아홉 평가",
+   "거부"
+  ],
+  [
+   "start_match",
+   8,
+   "handoff_list",
+   "뺀 것",
+   "거부"
+  ],
+  [
+   "start_match",
+   8,
+   "handoff_list",
+   "완료 대조의 메모리 오류",
+   "보류"
+  ],
+  [
+   "start_match",
+   8,
+   "handoff_list",
+   "인계",
+   "거부"
+  ],
+  [
+   "start_match",
+   8,
+   "handoff_unobserved",
+   "",
+   "보류"
+  ],
+  [
+   "start_match",
+   8,
+   "nothing_checked",
+   "",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "line_limits",
+   "HEADER",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "line_limits",
+   "RESOURCES",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "line_limits",
+   "감시 줄",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves 의 칸",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.first_unit",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.global_stop_returned",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.global_stop_supervise",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.line_ok",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.n_post_checks",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.n_tasks",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.reason",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.remaining",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.supervise_called",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.t0",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.t0_utc",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.t_return",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.task_ids",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "operation_copy",
+   "waves.wave",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "post_items",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "post_items",
+   "세지 않은 용량 표본",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "resources_copy",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "resources_copy",
+   "표본의 요약",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "resources_copy",
+   "표본의 형",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "post_checks",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "units",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves 의 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves 의 칸",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves.p4_failures",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves.p5_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves.reason",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves.supervise_called",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "waves.wave",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_copy",
+   "감시 줄의 P5 = 규칙 기록의 P5",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "closed_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "errors",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "params",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "stop",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "tick 이 없는 부름",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "ticks",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "unit_reasons",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "까닭의 글",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "멈춘 wave 의 unit",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "설명 글",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "rule_record",
+   "판정 함수의 메모리 오류",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "감시",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "남은 시간",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "다 읽지 못한 큐",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "멈춘 뒤에 돌아옴",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "사후 검사",
+   "거부"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "수 대신 적힌 이름",
+   "보류"
+  ],
+  [
+   "start_match",
+   9,
+   "stop_text",
+   "중단 행의 지난 시간",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "not_run_text",
+   "J_Vs",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "not_run_text",
+   "ρ",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "stage_copy",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "stage_copy",
+   "OPERATION",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "store_copy",
+   "events",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "store_copy",
+   "seq",
+   "거부"
+  ],
+  [
+   "start_match",
+   10,
+   "store_copy",
+   "summaries",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "executed_runs",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "global_stops",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "identities",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "not_run",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "not_run 의 까닭",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "not_run_runs",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "planned_runs",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "planned_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "row_count_mismatch",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "run_states",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "run_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "unaccounted_runs",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "unaccounted_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "unfit_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "unit_classes",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "counts_copy",
+   "다른 단계의 칸",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "executed_runs",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "global_stops",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "not_run",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "persistent_stop",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "post_checks",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "run_states",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "unfit_units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "unit_classes",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "experiment_copy",
+   "unit_verdicts",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "integrity_copy",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "integrity_copy",
+   "STORE_A",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "integrity_copy",
+   "ok",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "integrity_copy",
+   "structural",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "integrity_copy",
+   "units",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "rows_copy",
+   "ROWS_A.n_rows",
+   "거부"
+  ],
+  [
+   "start_match",
+   11,
+   "warnings_copy",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "HEADER.approval",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "HEADER.consumed_binding",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "IDENTITY 의 세 해시",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "PRECHECK.consumed",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "PRECHECK.inputs",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "승인의 뜻",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "원장의 sha256",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "입력의 sha256 · 크기",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "approval_copy",
+   "한도",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "HEADER.approval",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "HEADER.arrays",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "HEADER.consumed_binding",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "HEADER.inputs_start",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "HEADER.inputs_start 의 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "IDENTITY.end",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "IDENTITY.end 의 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "IDENTITY.start",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "IDENTITY.start 의 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "PRECHECK.approval",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "PRECHECK.consumed",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "PRECHECK.inputs",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "arrays_copy",
+   "npy 넷",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "HEADER",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "HEADER 의 시작 시각",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "OPERATION",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "wave 0 의 t_rec0",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "마지막 반환 뒤",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "식",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "준비의 끝",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "준비의 끝의 위쪽",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "deadline_copy",
+   "차례",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "handoff_reason",
+   "",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "header_copy",
+   "P0 와 견준 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "header_copy",
+   "gates",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "header_copy",
+   "units",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "header_copy",
+   "읽은 자료의 지문",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "HEADER",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "changed",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "launcher 가 읽은 자료 파일",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "기대값과의 비교",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "끝의 나머지 칸",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "끝의 이름과 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "시작의 입력",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "identity_copy",
+   "입력의 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "child_result",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "rc",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "stage 의 여섯",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "기다리는 한도",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "기다리는 한도의 아래쪽",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "기다린 시간",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "기다린 시간의 위쪽",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "메모리",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "메모리의 형",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "사전 대조",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "사후 대조",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "용량 확인",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "인계 허용",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "자식의 끝",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "자식의 정리",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "launcher_copy",
+   "정리 마감",
+   "보류"
+  ],
+  [
+   "start_match",
+   12,
+   "prep_time",
+   "END_RECORD",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "prep_time",
+   "OPERATION",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "handoff",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "ok",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "record",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "record 의 상태",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "store_publish",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "run_a_copy",
+   "validity",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "calls",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "line_errors",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "ok",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "persistent_stop",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "problems",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "supervise_calls",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "supervise_errors",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "runner_copy",
+   "supervisor_lines",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "valid_pieces",
+   "STORE_A 게시",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "valid_pieces",
+   "runner_a",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "valid_pieces",
+   "사전 대조",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "valid_pieces",
+   "유효성",
+   "거부"
+  ],
+  [
+   "start_match",
+   12,
+   "valid_pieces",
+   "파일 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "tick 과 행",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "tick 은 줄지 않음",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "tick 의 셈",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "unit 이 닫힌 때",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "규칙을 부른 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "깨진 큐",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "끝을 알린 작업자",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "돌아오기까지 걸린 시간",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "돌아온 때의 위쪽 끝",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "디스크 표본의 때",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "마감과 표본",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "마감을 본 작업자",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "마지막 말은 하나",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "마지막 표본 뒤",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "멈춘 종류의 차례",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "멈출 일이 난 뒤",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "바퀴와 통지",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "비용의 투영",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "빠진 통지",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "쉬지 않는 작업자",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "스스로 끝난 작업자의 코드",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "시작하지 못한 wave",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "완료 통지가 늦은 정도",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "작업자의 번호",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "작업자의 시작",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "종료 코드",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "중지 없이 끝난 wave",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "표본의 차례",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "하던 작업의 평가 수",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "loop_relation",
+   "한 번에 한 작업",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "output_size",
+   "stderr 보다 작지 않음",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "output_size",
+   "stderr 의 형",
+   "거부"
+  ],
+  [
+   "start_match",
+   13,
+   "output_size",
+   "끝 기록을 쓰기 전",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "output_size",
+   "돌아온 행의 수",
+   "보류"
+  ],
+  [
+   "start_match",
+   13,
+   "output_size",
+   "줄지 않음",
+   "보류"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--approval-section",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--arrays",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--evidence",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--execution-request",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--execution-request-sha256",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--out",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--seal",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--sources",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--sources-sha256",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--util",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--venv",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--work",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "--xlsx",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "단계의 이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "승인한 요청서의 자리",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "실행 파일과 폴더",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "원장과 구현 기준",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "저장소의 기록",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "해석기",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "해석기의 표지",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "argv_copy",
+   "환경 변수",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "HEADER.sources",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "IDENTITY.start",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "META.launcher",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "META.postcheck.data",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "META.postcheck.extra_executed",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "META.postcheck.frame",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "META.postcheck.modules",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "PRECHECK.data",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "PRECHECK.extra_executed",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "PRECHECK.frame",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "PRECHECK.modules",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "PRECHECK.sources",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "SOURCES_A_FRAME",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "launcher 가 다시 견준 IDENTITY",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "두 대조의 판정",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "모듈을 찾은 자리",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "봉인의 lock",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "봉인의 환경 표",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "소스 목록 밖 파일의 기대값",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "이름",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "자리",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "file_copy",
+   "찾은 도구",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "list_copy",
+   "HEADER.record_files",
+   "거부"
+  ],
+  [
+   "start_match",
+   14,
+   "list_copy",
+   "META.postcheck.run_files",
+   "거부"
+  ]
+ ]
+}

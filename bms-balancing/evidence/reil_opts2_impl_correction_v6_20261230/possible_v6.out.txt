@@ -1,0 +1,4 @@
+== 요청서 v6 의 정상 기록 177 과 전체 크기의 것 5 — 셈의 차례 셋에서 다시 판정한 것 546 · 답이 달라진 기록 2
+   rows_without_a_witness: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 (3 차례 — 둘을 따로 반올림한 뒤 더하기 · d_N 의 곱을 더하기와 함께 · d_P 의 곱을 더하기와 함께)
+   rows_that_came_back_in_rare_ways: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 (3 차례 — 둘을 따로 반올림한 뒤 더하기 · d_N 의 곱을 더하기와 함께 · d_P 의 곱을 더하기와 함께)
+== 이 폴더 의 정상 기록 196 과 전체 크기의 것 5 — 셈의 차례 셋에서 다시 판정한 것 603 · 답이 달라진 기록 0
