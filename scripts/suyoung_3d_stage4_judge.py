@@ -7,7 +7,8 @@ physics_result false.
     ... --tiny KIND                                                                  a trial made on this machine
 
 The lines are those of docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md and nothing else; they stand in the plan (scripts/make_suyoung_3d_stage4_block.py), and the ending is
-said by the same function that the screen on the cluster asked (weigh, scripts/suyoung_3d_stage4_run.py), from the readings counted here again:
+counted to the letter of that text (by_the_text); the function that the screen on the cluster asked (weigh, scripts/suyoung_3d_stage4_run.py) stands beside it.  Both from the readings counted
+here again:
   - the lid: 30 MPa, 300 MPa, and the stop rule asked once more of all frames (as in stage 3, scripts/suyoung_3d_stage3_judge.py)
   - the share, the solid fraction: means once more from the raw frames of the stretch in which the lid stood still; those frames must be the last ones of the curve
   - the share at the end once more from the table of the loads by height, which the runner took from the strain of the points by another formula than the engine's; the solid fraction from the
@@ -23,6 +24,8 @@ from __future__ import annotations
 
 import argparse
 import copy
+from decimal import Decimal, localcontext
+from fractions import Fraction
 import hashlib
 import io
 import json
@@ -49,6 +52,59 @@ BREAKS_MPA, NEIGHBOUR_UM = (67.0, 207.0), 0.65           # force / diameter^2 at
 near = lambda a, b, by=1e-6: a is None and b is None or a is not None and b is not None and abs(a - b) <= by * max(1.0, abs(a), abs(b))
 
 
+# The numbers that registration_draft.md 3 and 4 print, as they are printed; they were fixed before any result.  on: on 8 and on 12 cells, what the widest difference and what the one between 12 and
+# 14 cells is multiplied by; line_up: the part of the difference between 8 and 14 cells; more: packings that stage 5 takes when the two differ by more than this.
+TEXT = dict(on=(("2.33", "10.5"), ("1.56", "7")), line_up="0.22", more=(("0.084", None), ("0.056", 8), ("0.028", 5)))
+
+
+def by_the_text(p, w, seen, exact=None):
+    """w (what the runner's weigh() makes of the readings) with everything that leads to the ending counted once more to the letter of registration_draft.md 3 and 4: the numbers of the text, and
+    exact arithmetic on the readings as they are written down, so that a value on a line lies on it (exact: {run: means of the recorded frames as fractions}; without it the means as noted).  The runner counts with the fractions behind those numbers (7/3, 14/9, 2/9, Student's t) and
+    in binary; next to a line the two can part (docs/reviews/rebuttal_compare_mpm3d_base_20261230.md, C).
+    Which grains are asked when 12 cells do not do: those of the pair of grids that carries what is left over there (the text leaves this open)."""
+    if w["ending"] in (None, "HOLD"):
+        return w
+    line, packs, (coarse, middle, fine) = p["walk"]["lines"], list(p["packs"]), p["walk"]["grids"]
+    with localcontext() as many_digits:
+        many_digits.prec = 60
+        D = lambda v: Fraction(v if isinstance(v, str) else repr(float(v)))
+        of = lambda run, what: exact[run][what] if exact else D(seen[run][what])
+        off = lambda one, two, what: of(two, what) - of(one, what)
+        again, scatter, left = [q for q in w["again"].values() if q], {}, {k: {} for k in packs}
+        for what in ("share", "solid"):
+            squares = sum(off(q["one"], q["two"], what) ** 2 for q in again)
+            scatter[what] = Fraction((Decimal(squares.numerator) / Decimal(squares.denominator * len(again))).sqrt())
+            if what == "share":
+                calm = squares < len(again) * D(line["scatter"]) ** 2
+            for k in packs:
+                ab, ac, bc = (abs(off(f"{k}_c{a}", f"{k}_c{b}", what)) for a, b in ((coarse, middle), (coarse, fine), (middle, fine)))
+                far, edge = max(ab, ac, bc) + 2 * scatter[what], D(TEXT["line_up"]) * ac + 2 * scatter[what]
+                in_line = bc < edge
+                wide, near_ = ({c: D(q[i]) * d for c, q in zip((coarse, middle), TEXT["on"])} for i, d in enumerate((far, bc)))
+                on = {c: wide[c] if in_line else max(wide[c], near_[c]) for c in wide}
+                carry = {f"{middle}-{fine}"} if on[middle] > wide[middle] else {n for n, d in ((f"{coarse}-{middle}", ab), (f"{coarse}-{fine}", ac), (f"{middle}-{fine}", bc)) if d == max(ab, ac, bc)} | ({f"{middle}-{fine}"} if not in_line and near_[middle] == wide[middle] else set())
+                left[k][what] = dict(far=far, edge=edge, close=bc, in_line=in_line, on=on, carry=sorted(carry))
+        meets = {k: {c: v <= D(line["left_over"]) for c, v in q["share"]["on"].items()} for k, q in left.items()}
+        ending, grid = ("SCATTER", None) if not calm else ("EIGHT", coarse) if all(q[coarse] for q in meets.values()) else ("TWELVE", middle) if all(q[middle] for q in meets.values()) else ("GRID", middle)
+        at = grid or middle
+
+        def are_many(q):
+            moved = [abs(D(b) - D(a)) for a, b in zip(seen[q["one"]]["grains"], seen[q["two"]]["grains"])]
+            return sum(moved) ** 2 > D(line["few_grains"]) * sum(d * d for d in moved)
+        worst = [w["pairs"][k][n] for k in packs if not meets[k][middle] for n in left[k]["share"]["carry"]] if ending == "GRID" else []
+        many = any(map(are_many, worst)) if worst else None
+        apart = abs(off(f"{packs[0]}_c{at}", f"{packs[1]}_c{at}", "share"))
+        enough = next((n for limit, n in TEXT["more"] if apart > D(limit)), 3)
+        se = {}
+        for k in packs:
+            part, over = 1 - of(f"{k}_c{at}", "share"), left[k]["share"]["on"][at]
+            se[k] = dict(part=float(part), left=float(over), ratio=float(over / part) if part > 0 else None, met=part > 0 and over <= D(line["se_part"]) * part)
+        plain = {k: {what: dict(q, far=float(q["far"]), edge=float(q["edge"]), close=float(q["close"]), on={c: float(v) for c, v in q["on"].items()}) for what, q in each.items()} for k, each in left.items()}
+        out = dict(w, scatter=dict(w["scatter"], share=float(scatter["share"]), solid=float(scatter["solid"]), met=calm), left=plain, meets=meets, ending=ending, grid=grid, at=at, worst=worst, many=many, enough=enough, se=se,
+                   se_told=ending in ("EIGHT", "TWELVE") and all(q["met"] for q in se.values()), packings=dict(EIGHT=8, TWELVE=enough, GRID=None if many else 8, SCATTER=8)[ending])
+    return dict(out, **rn.said(p, out))
+
+
 class Return(three.Return):
     """The files of one tar file, after everything that can be checked without weighing a result has been checked.  How the tar file is opened, its sums, the doors of the jobs and the lid
     program are looked at as in stage 3."""
@@ -69,6 +125,7 @@ class Return(three.Return):
             need(run in asked, "RUN_NOBODY_ASKED_FOR", run)
             need(q["spec"] in (asked[run], None), "OTHER_RUN_THAN_ASKED_FOR", run)
         self.runs = {run: self.runs[run] for run in asked if run in self.runs}                      # in the order of the plan
+        self.exact = {}                                                                # {run: means of the frames as fractions}
         self.fit, self.maps = self._fit(look), {}                                     # the trial before the plan; {run: what its map adds up to}
         self.read = {run: self._run(run) for run, q in self.runs.items() if q["status"] == "DONE"}
         stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read or q.startswith("out/maps/") and Path(q).stem not in {v["engine_name"] for v in self.read.values()}]
@@ -77,6 +134,7 @@ class Return(three.Return):
         self.walk = rn.walk(self.plan, self.seen)
         need(look or self.walk["ending"], "NOT_FINISHED", ", ".join(q["run"] for q in self.walk["runs"]))
         need(look or self.manifest.get("ending") == self.walk["ending"], "ENDING_DIFFERS", f"the runner said {self.manifest.get('ending')}, the readings say {self.walk['ending']}")
+        self.said = by_the_text(self.plan, self.walk, self.seen, self.exact)                       # what counts; the runner's own answer stands beside it
 
     def _fit(self, look):
         """The trial before the plan: of this plan, and decided.  Where it found no room, no run on that grid can have been begun."""
@@ -145,8 +203,11 @@ class Return(three.Return):
         table, end, n_am = got["loads"], rows[-1], p["packs"][spec["pack"]]["n_am"]
         need(all(len(table[k]) == rn.SLICES for k in ("am", "se", "am_um3", "se_um3")) and near(table["height_um"], end["lid_height_um"], 1e-6), "READING_DIFFERS", run, "the table by height")
         share, inside = rn.share_of(table, area)
+        need(not 0 in (end["p_inside_gpa"], mean["p_lid_gpa"]), "NO_READING", run, "a pressure of nothing")
         why = rn.why_not_read(p, mean, end, share, inside)
         need(why is None, "NO_READING", run, why)
+        self.exact[run] = {k: sum(Fraction(repr(q[name])) for q in rows) / len(rows) for k, name in (("share", "am_share_inside"), ("solid", "solid_fraction"))}
+        need(all(abs(float(v) - mean[k]) < 1e-12 for k, v in self.exact[run].items()), "READING_DIFFERS", run, "means")
         need(near(share, got["at_end"]["share"], 1e-9), "READING_DIFFERS", run, f"share at the end {share:.5f}, noted {got['at_end']['share']:.5f}")
         need(len(table["grains_band"]) == len(table["grains_whole"]) == n_am and near(sum(table["grains_band"]), sum(table["am"][rn.BAND[0]:rn.BAND[1]]), 1e-6) and near(sum(table["grains_whole"]), sum(table["am"]) + table["behind"]["am"], 1e-6),
              "READING_DIFFERS", run, "the loads of the grains do not add up")
@@ -201,11 +262,14 @@ SAYS = dict(EIGHT="8 칸으로 됨 — 남은 오차가 두 충전 모두 선 �
 
 
 def report(r, tgz=None):
-    p, w = r.plan, r.walk
+    p, w = r.plan, r.said
     out = "# 단계 ④ AM 하중 몫과 격자 — 판정\n\n"
     out += f"> {p['label']} · physics_result false" + (f" · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}" if tgz else "") + "\n> 기준 = `docs/reviews/suyoung_3d_stage4_grid_20261224/registration_draft.md` 그대로 · 정밀한 셈 · 고친 엔진 (배정밀도로 옮김)\n"
     y = p["yield_gpa"]
     out += f"> 항복 (단계 ③) = 마찰 0.5 에서 {y['mu05']} GPa" + ("" if y["mu00"] is None else f" · 마찰 0 에서 {y['mu00']} GPa") + f"\n> 판 = {p['lid_of']}\n"
+    if w["ending"]:
+        other = [f"{words} {a} ↔ {b}" for words, k in (("끝", "ending"), ("충전 수", "packings"), ("여러 알갱이인가", "many")) for a, b in [(r.walk[k], w[k])] if not a == b]
+        out += "> 셈 = 등록 글에 적힌 수 그대로 (2.33 · 1.56 · 0.22 · 0.028 · 0.056 · 0.084) · 십진수 / 서버 화면의 셈 (그 수들의 바탕인 분수 · 이진수) 은 " + ("**다른 답이다** (서버 ↔ 글): " + " · ".join(other) + " → 글을 따른다" if other else "같은 답이다") + "\n"
     if p["arch"] != "cuda":
         out += "> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**\n"
     if w["ending"]:
@@ -313,8 +377,8 @@ def main(argv=None):
         a.save.mkdir(parents=True, exist_ok=True)
         (a.save / "judge_stage4.md").write_text(text, encoding="utf-8")
         keep = ("ending", "grid", "packings", "why", "next", "beside", "scatter", "left", "pairs", "between", "again", "friction", "speed", "old", "se", "table")
-        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], fit=r.fit, **{k: r.walk.get(k) for k in keep}, readings={k: kept(r, k) for k in r.read}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0 if r.walk["ending"] in ("EIGHT", "TWELVE") else 1
+        (a.save / "judge_stage4.json").write_text(json.dumps(dict(label=r.plan["label"], physics_result=False, yield_gpa=r.plan["yield_gpa"], fit=r.fit, **{k: r.said.get(k) for k in keep}, runner={k: r.walk.get(k) for k in ("ending", "grid", "packings", "many")}, readings={k: kept(r, k) for k in r.read}), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0 if r.said["ending"] in ("EIGHT", "TWELVE") else 1
 
 
 if __name__ == "__main__":

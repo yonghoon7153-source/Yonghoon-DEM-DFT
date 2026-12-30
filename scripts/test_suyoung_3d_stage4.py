@@ -5,6 +5,7 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU; no registered 
 
   Plan        the numbers of the plan are those of the registration text and, where they were taken over, those of Wave 1H and of stage 3; the blanks; the time table
   Weigh       made-up readings of every kind -> scatter, what is left over, the ending, what it says and what it asks of stage 5; every line just inside, on it and just outside
+  Text        the same ending to the letter of the registration text (its printed numbers, decimal arithmetic); the counterexamples of two outside readers; away from the lines both say the same
   Reading     loads and volumes by height and by grain of strains whose stress is known without the program (a ball squeezed between two plates among them); the means over the stretch in which
               the lid stood still; when a run may be read; the grain map and the distances of grains from places that are known
   Room        what a bed takes of the card; colours, lists and layers for every start; what the engine says when it needs more
@@ -817,6 +818,107 @@ class Weigh(unittest.TestCase):
         b = json.dumps([self.p, a])
         rn.walk(self.p, a)
         self.assertEqual(json.dumps([self.p, a]), b)
+
+
+class Text(unittest.TestCase):
+    """The ending once more, to the letter of registration_draft.md 3 and 4 (jd.by_the_text of the judge): its printed numbers, decimal arithmetic.  The counterexamples of the two outside readers (MPM3D-BASE-1230)."""
+
+    def setUp(self):
+        with filled():
+            self.p = json.loads(json.dumps(mk.plan()))
+
+    def both(self, **k):
+        q = seen(**k)
+        w = rn.walk(self.p, q)
+        return w, jd.by_the_text(self.p, w, q)
+
+    def flat(self, a, b, c, r=0.0, between=0.0, grains=None):
+        """Both packings with the same three shares (s101 'between' further at every grid), the five repeats all r away from their base."""
+        base = {f"{k}_c{n}": round(v + d, 7) for k, d in (("s202", 0.0), ("s101", between)) for n, v in ((8, a), (12, b), (14, c))}
+        off = {q: r for q in REPEATS}
+        return self.both(change=base, off=off, grains=grains)
+
+    def test_the_numbers_are_those_the_text_prints(self):
+        text = text_of("registration_draft.md")
+        (far_8, close_8), (far_12, close_12) = jd.TEXT["on"]
+        self.assertIn(f"× {far_12} (12 칸에서 쓸 때) 또는 × {far_8} (8 칸에서 쓸 때)", text)
+        self.assertIn(f"× {close_12} (12 칸) · × {close_8} (8 칸)", text)
+        self.assertIn(f"8 ↔ 14 칸 차의 {jd.TEXT['line_up']} 배 + 흔들림의 두 배보다 작음", text)
+        five, eight, box = (limit for limit, _ in reversed(jd.TEXT["more"]))
+        self.assertIn(f"몫이 {five} 넘게 다르면 다섯, {eight} 을 넘으면 여덟, {box} 를 넘으면 상자부터 키운다", text)
+
+    def test_the_printed_numbers_decide(self):
+        """Rows of the first reader's table (C-101): the fractions behind the numbers say another ending there."""
+        for shares, r, runner, text in (((0.90, 0.92145, 0.92145), 0.0, "TWELVE", "EIGHT"), ((0.90, 0.93206, 0.93206), 0.0, "TWELVE", "GRID"), ((0.90, 0.91281, 0.92000), 0.00139, "TWELVE", "GRID")):
+            w, q = self.flat(*shares, r=r)
+            self.assertEqual((w["ending"], q["ending"]), (runner, text), shares)
+
+    def test_how_many_packings(self):
+        for between, runner, text in ((0.0282, 3, 5), (0.0565, 5, 8), (0.0843, 8, None), (0.028, 3, 3), (0.056, 5, 5), (0.084, 8, 8)):
+            w, q = self.flat(0.90, 0.92500, 0.92500, between=between)
+            self.assertEqual((w["ending"], q["ending"], w["packings"], q["packings"]), ("TWELVE", "TWELVE", runner, text), between)
+
+    def test_scatter_on_its_line(self):
+        """0.016 is not smaller than 0.016, whatever share it is added to; a hair below it is."""
+        for base in (0.92, 0.916, 0.93, 0.7, 0.123):
+            for r, calm in ((0.016, False), (0.0159999, True), (0.0160001, False)):
+                w, q = self.flat(base, base, base, r=r)
+                self.assertEqual((q["ending"] == "SCATTER", q["scatter"]["met"]), (not calm, calm), (base, r))
+
+    def test_five_alike_are_few(self):
+        """Five grains that move by the same recorded number: five, not a hair more."""
+        g = [0.0580758] * 16
+        for d in (0.0030012, 0.01, 0.0123457):
+            for n, many in ((5, False), (6, True)):
+                low = [q - d if i < n else q for i, q in enumerate(g)]
+                w, q = self.both(change=dict(s202_c8=0.80, s202_c12=0.90, s202_c14=0.90), grains=dict(s202_c8=[round(v, 7) for v in low], s202_c12=g, s202_c14=g))
+                self.assertEqual((q["ending"], q["many"]), ("GRID", many), (d, n))
+
+    def test_the_pair_that_carries_the_error_is_asked(self):
+        """Out of line it is the pair of the two fine grids that takes 12 cells over the line: then its grains are asked, not those of the widest pair (the second reader's C14 and C15)."""
+        g = grains_of(0.900)
+        one, all_ = lambda d: [g[0] + d] + g[1:], lambda d: [q + d / 16 for q in g]
+        change = dict(s202_c8=0.890, s202_c12=0.900, s202_c14=0.908)                                          # 12 to 14: 0.008 x 7 = 0.056; 8 to 14: 0.018 x 1.56 = 0.028
+        for eight, fourteen, many in ((one(-0.010), all_(0.008), True), (all_(-0.010), one(0.008), False)):
+            w, q = self.both(change=change, off={k: 0.0 for k in REPEATS}, grains=dict(s202_c8=eight, s202_c12=g, s202_c14=fourteen))
+            self.assertEqual((w["ending"], q["ending"], q["many"], q["packings"]), ("GRID", "GRID", many, None if many else 8))
+            self.assertEqual([(v["one"], v["two"]) for v in q["worst"]], [("s202_c12", "s202_c14")])
+        w, q = self.both(change=dict(s202_c8=0.85, s202_c12=0.90, s202_c14=0.899), grains=dict(s202_c8=one(-0.05), s202_c12=g, s202_c14=all_(-0.001)))      # here the widest pair carries it
+        self.assertEqual(([(v["one"], v["two"]) for v in q["worst"]], q["many"]), ([("s202_c8", "s202_c12")], False))
+
+    def test_two_pairs_that_carry_it_alike(self):
+        """Both are asked, and one of many grains is enough."""
+        g = grains_of(0.90)
+        for a, b in ((0.0, 1.0), (1.0, 0.0)):                                                                # 8 and 12, 8 and 14 lie equally far apart
+            low = [g[0] - 0.04] + g[1:]
+            other = [q - 0.04 / 16 for q in g]
+            w, q = self.both(change=dict(s202_c8=0.86, s202_c12=0.90, s202_c14=0.90), off={k: 0.0 for k in REPEATS}, grains=dict(s202_c8=low if a else other, s202_c12=g, s202_c14=g))
+            self.assertEqual((q["ending"], len(q["worst"]), q["many"]), ("GRID", 2, not a))
+
+    def test_away_from_the_lines_nothing_changes(self):
+        """A thousand made-up answers: where no number lies within 2 % of a line, both say the same."""
+        rng, close, told = np.random.default_rng(7), 0, set()
+        for _ in range(1000):
+            s = {q: round(float(v), 6) for q, v in zip(BASE, 0.92 + 0.02 * rng.standard_normal(6) * rng.random())}
+            w, q = self.both(change=s, off={k: round(float(v), 6) for k, v in zip(REPEATS, 0.02 * rng.random() * rng.standard_normal(5))})
+            tight = [v for k in w["left"].values() for v in (k["share"]["on"][8] / 0.05, k["share"]["on"][12] / 0.05, k["share"]["close"] / k["share"]["edge"])] + [w["scatter"]["share"] / 0.016] if w["left"]["s202"] else [1.0]
+            tight += [abs(w["between"][w["at"]]["share"]) / v for v in (0.0282, 0.0565, 0.0843)] if w["at"] else []
+            if any(abs(v - 1.0) < 0.02 for v in tight):
+                close += 1
+                continue
+            told.add(q["ending"])
+            self.assertEqual((w["ending"], w["grid"]), (q["ending"], q["grid"]), s)
+            if not w["ending"] == "GRID":
+                self.assertEqual(w["packings"], q["packings"], s)
+        self.assertEqual(told, {"EIGHT", "TWELVE", "GRID", "SCATTER"})
+        self.assertLess(close, 400)
+
+    def test_hold_stays_hold(self):
+        for k in (dict(failed=["s101_c14"]), dict(failed=["s202_c8_x", "s202_c8_y", "s202_c8_xy"])):
+            w, q = self.both(**k)
+            self.assertEqual((w["ending"], q["ending"], q["packings"]), ("HOLD", "HOLD", None))
+        w, q = self.both(without=["s101_c14"])                                                               # not finished: nothing is said
+        self.assertEqual((w["ending"], q), (None, w))
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1777,6 +1879,22 @@ class Judge(Temp):
             self.assertIn(f"## {jd.SAYS[ending]}", text)
             self.assertIn(words, text)
         self.assertIn("스스로 멈춘 런 (다시 하지 않는다): s101 · 14 칸: SURFACE_POINTS_LOST", text)
+
+    def test_the_text_counts_where_the_runner_says_another_thing(self):
+        """Next to a line the fractions of the runner and the printed numbers part: both are told, the text counts.  Away from the lines they are one (all the other cases here)."""
+        flat = lambda a, b, c: {f"{k}_c{n}": v for k in ("s202", "s101") for n, v in ((8, a), (12, b), (14, c))}
+        still = {q: 0.0 for q in REPEATS}
+        for shares, off, runner, ending in ((flat(0.90, 0.92145, 0.92145), still, "TWELVE", "EIGHT"), (flat(0.90, 0.93206, 0.93206), still, "TWELVE", "GRID"), (flat(0.92, 0.92, 0.92), {q: 0.016 for q in REPEATS}, None, "SCATTER")):
+            r, text = self.judged(shares=shares, off=off)
+            self.assertEqual(r.said["ending"], ending, shares)
+            self.assertIn(f"## {jd.SAYS[ending]}", text)
+            if runner:
+                self.assertEqual(r.walk["ending"], runner)
+                self.assertIn(f"**다른 답이다** (서버 ↔ 글): 끝 {runner} ↔ {ending}", text)
+                self.assertIn("→ 글을 따른다", text)
+        r, text = self.judged()
+        self.assertEqual((r.said["ending"], r.walk["ending"]), ("EIGHT", "EIGHT"))
+        self.assertIn("서버 화면의 셈 (그 수들의 바탕인 분수 · 이진수) 은 같은 답이다", text)
 
     def test_without_a_value_for_friction_0(self):
         r, text = self.judged(mu00=None)
@@ -3017,7 +3135,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Weigh", "Reading", "Room", "Press", "Finish", "Fit", "Judge", "Blocks"]
+        argv += ["Plan", "Weigh", "Text", "Reading", "Room", "Press", "Finish", "Fit", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 
