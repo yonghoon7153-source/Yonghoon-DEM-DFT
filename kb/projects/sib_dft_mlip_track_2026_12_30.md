@@ -44,13 +44,26 @@ evidenceScope: single-source
 
 목적: 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산을 설계하려고 한다. 볼 것은 넷이다. ① 액체 카보네이트 전해질에서 무엇이 먼저 환원되고 무엇이 생기나 ② 전해질 속 Na⁺ 둘레에 무엇이 있나 ③ 분해물의 NMR · XPS 배정 ④ SEI 성분이 용매에 녹는 정도. 계산을 짜는 데 바로 쓸 수 있게 방법과 숫자를 자세히 뽑아 달라.
 
-받을 목록: litdb/_curation/to_get_sib_2026_12_30.md (47 편). PDF 는 사용자가 넘긴다. 받은 것부터 하되 1–16 번이 먼저, 17–37 번이 그다음, 38–47 번 (COMSOL · 연속체 모형) 이 마지막이다. 기다리고 있는 DFT 58 편보다 이 목록이 앞선다.
+받을 목록: litdb/_curation/to_get_sib_2026_12_30.md (47 편). PDF 는 사용자가 다 받아 두었다. 제목 · DOI 로 목록의 번호와 맞춘 다음 시작한다. 1–16 번이 먼저, 17–37 번이 그다음, 38–47 번 (COMSOL · 연속체 모형) 이 마지막이다. 기다리고 있는 DFT 58 편보다 이 목록이 앞선다.
 
 태그 · 축 (꼭):
-- 모든 카드에 태그 `SIB` 를 붙인다. litdb/topics.json 의 _topics 에는 이미 등록해 두었으니 slug 항목만 더한다.
+- 편마다 카드와 같은 커밋에서 litdb/topics.json 에 slug 항목을 더한다. 태그는 대문자 `SIB` 하나다:
+  "<slug>": {"topics": ["SIB"], "gloss": "① 무엇을 계산하거나 쟀나 ② 어떤 정의 · 기준으로 ③ 위 넷 가운데 어디에 쓰나", "caution": "옮겨 쓸 때 걸리는 것 (없으면 뺀다)"}
+- `sib` · `Na-ion` · `소듐` 처럼 다른 말을 만들지 않는다. 다른 축 태그 (`Zn-battery` 등) 도 함께 붙이지 않는다. COMSOL · 연속체 논문 (38–47 번) 과 리튬 전지 논문도 이 목록에 있으면 다 `SIB` 다.
+- 카드 머리에도 한 줄 적는다: `> 축 = **SIB** (topics.json 태그 SIB · INDEX_SIB.md · comparison_vs_ours_SIB.md) · SE 축 · DEM 축 · Zn 축 아님`
 - INDEX.md · INDEX_DEM.md · INDEX_ZN.md 에 섞지 않는다. `python3 tools/litdb/build_index.py` 가 INDEX_SIB.md 를 만들고, `--check` 가 rc 0 이어야 한다.
 - 비교는 litdb/comparison_vs_ours_SIB.md 에 행을 덧붙인다. 우리 계산값은 아직 없으니 마지막 칸은 '우리 계획과 비교' 다.
 - 카드 더하는 법 = litdb/README.md § 소듐 이온전지 축.
+
+lit-reader 에 'SIB' 항목으로 보이게 (꼭):
+- 지금 읽기 사이트의 Zn 항목 37 편은 topics.json 에서 `Zn-battery` 태그가 붙은 37 편과 똑같다. SIB 도 같은 방식으로 `SIB` 태그를 보고 묶게 한다. 태그가 빠지거나 글자가 다르면 사이트에서 안 보이거나 DFT 쪽에 섞인다.
+- 사이트를 만드는 연구실 PC 의 도구에 SIB 가 없으면, Zn 배터리 축을 넣을 때와 같은 자리에 더한다. 축 id `sib` · 화면 이름 `SIB` · 장 넷:
+  · `sib-reduction` 전해질의 환원과 분해 · 기체 (1–9 · 14 · 17–25 · 32 · 33 번)
+  · `sib-solvation` Na⁺ 용매화와 MLIP (10–12 · 26 · 27 번)
+  · `sib-sei` SEI 성분 · 녹는 정도 · NMR · XPS (13 · 15 · 16 · 28–31 · 34–37 번)
+  · `sib-model` SEI 연속체 모형과 매개변수 (38–47 번)
+- 그 도구를 다른 세션이 맡고 있으면 이 묶음 ('lit-reader 에 …') 을 그대로 넘긴다. `lit-reader` 가지에는 손으로 커밋하지 않는다 (밤마다 새로 덮인다).
+- 첫 카드들을 올린 다음 날 아침에 확인한다: 사이트 목록에 SIB 가 보이는가, lit-reader 의 papers.csv 에서 그 slug 들의 axis 가 `sib` 인가. 안 보이면 까닭과 함께 알린다.
 
 digest 에 꼭 적을 것 (계산 설계용. 원문에 없으면 '없음' 이라고 적는다):
 1. code · 판 / 범함수 · 기저 · 분산 보정 / 용매 모형 (유전율 · 반지름)
@@ -74,7 +87,7 @@ digest 에 꼭 적을 것 (계산 설계용. 원문에 없으면 '없음' 이라
 - 커밋은 litdb/ 만 한다. `claude/friendly-meitner-lldvar` 에만 push 하고, 시작할 때와 push 직전에 fetch 해서 원격 끝 위에 얹는다. force 금지.
 - 공개 저장소다. 카드에는 그 논문 이야기만 쓰고, 어느 원고에 쓰려는지는 적지 않는다.
 - 못 구한 PDF 는 번호 목록으로 돌려준다.
-- 끝나면 번호 · slug · DOI · type · 한 줄 요약 표로 보고한다.
+- 끝나면 번호 · slug · DOI · type · 태그 · 한 줄 요약 표로 보고한다. SIB 태그가 붙은 편 수 = 올린 카드 수 = INDEX_SIB.md 의 편 수인지 함께 적는다.
 ```
 
 ## 4. 차례

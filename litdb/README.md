@@ -90,6 +90,8 @@
 > 규칙은 위의 Zn 배터리 축과 같다. 여기는 **다른 것만** 적는다.
 
 1. **태그** `"topics": ["SIB"]` → `python3 tools/litdb/build_index.py` 가 `INDEX_SIB.md` 를 만든다 · `--check` 에서 "소듐 이온전지 축 … ✅" 줄이 나와야 한다.
+   글자는 대문자 `SIB` 그대로 · 카드와 같은 커밋에서 · 다른 축 태그와 함께 붙이지 않는다. 카드 머리에도 `> 축 = **SIB** (topics.json 태그 SIB · INDEX_SIB.md · comparison_vs_ours_SIB.md)` 한 줄.
+   읽기 사이트 (`lit-reader`) 의 SIB 항목도 이 태그로 묶는다 (사용자 2026-12-30) — 축 id `sib` · 장 넷 (`sib-reduction` · `sib-solvation` · `sib-sei` · `sib-model`) 과 번호 배정은 허브 §3 의 프롬프트에 있다.
 2. **카드의 § '계산 설계용 방법'** 에 꼭 채울 칸 (원문에 없으면 `없음`):
    - code · 판 / 범함수 · 기저 · 분산 보정 / 용매 모형 (유전율 · 반지름)
    - 덩어리 — Na⁺ 하나에 용매 몇 개 · 음이온이 들었나 · 전하와 스핀 · 구조를 고른 법
