@@ -7433,5 +7433,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "kim2026_pc_reduction_defective_hard_carbon_na_dft": {
+  "figures": 38,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
