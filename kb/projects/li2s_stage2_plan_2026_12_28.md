@@ -1,9 +1,9 @@
 ---
 title: "Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기)"
 date: 2026-12-28
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [li2s-cathode, Li₂S 양극 도핑, qe, kgy, gpu, neb, plan]
-status: 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
+status: 비준 대기 (사용자에게 묻는 중) · 1 단계 순위를 보기 전에 적었다 · 순위는 12-30 에 읽었다 · 계산 0 건
 kind: plan
 system: Li₂S 양극 도핑
 confidence: medium

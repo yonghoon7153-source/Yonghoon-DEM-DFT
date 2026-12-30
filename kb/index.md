@@ -8,7 +8,11 @@
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 696건)
 - 2026-12-30 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…
-- 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다)
+- 2026-12-30 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
+- 2026-12-30 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 끝 · 올라옴 (12-30 · acb3504e9) · 순위 읽음 — …
+- 2026-12-30 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 (사용자에게 묻는 중) · 1 단계 순위를 보기 전에 적었…
+- 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…
+- 2026-12-30 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 …
 - 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
 - 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
@@ -17,11 +21,7 @@
 - 2026-12-29 · `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …
 - 2026-12-29 · `kb/reviews/codex_HA_prompt_cascade_metal_site_card_2026_12_29.md` — HA 프롬프트 — 도펀트 금속의 자리 카드 (P 자리 대 Li 자리 · 도핑한 셀의 DFT) — 재는 양이 맞나 · 판정선이 그 말을 받쳐 주나 — 반박 두 곳 (Codex · agy 같은 글) · 두 곳에 보냄 12-29 (둘째 판 · 개정 1 의 첫 안을 7 절에…
 - 2026-12-29 · `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…
-- 2026-12-29 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건
-- 2026-12-29 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서 · 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
-- 2026-12-28 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
-- 2026-12-28 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 도는 중 (사용자가 12-28 09:00 쯤 시작) — 끝나면 올리는…
 - 2026-12-28 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-28 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · ✅ 끝 (12-28) — 세 기계 다 올라왔고 읽었다 = '줄이지 않…
 - 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …
@@ -791,7 +791,7 @@
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
 - `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트)  (2026-12-24 · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …)
-- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-28 · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …)
+- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-30 · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …)
 - `kb/projects/li2s_glass_bmeas_650k_letter_DA_send_2026_10_19.md` — li2s_glass_bmeas_650k_letter_DA_send_2026_10_19
 - `kb/projects/li2s_glass_control_cost_letter_CS_send_2026_10_05.md` — li2s_glass_control_cost_letter_CS_send_2026_10_05
 - `kb/projects/li2s_glass_control_readout_letter_CX_send_2026_10_14.md` — li2s_glass_control_readout_letter_CX_send_2026_10_14
@@ -805,8 +805,8 @@
 - `kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-4 · S0-5 블록 (DFT E4 이온 이완 4 · DFT NEB 두 경로 · watch · 잠깐 멈춤 · 회수)  (2026-12-22 · 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판…)
 - `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기)  (2026-12-24 · ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 …)
 - `kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md` — Li₂S 양극 도핑 0 단계 — kgy S0-8 (띠틈 E4 · 다섯 셀 SCF → 고정 점유 nscf · 시작 · watch · 올리기)  (2026-12-24 · 🟡 준비 끝 · 결과 전 — 비준된 0 단계 카드 (E4) 의 마지막…)
-- `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄  (2026-12-28 · 도는 중 (사용자가 12-28 09:00 쯤 시작) — 끝나면 올리는…)
-- `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기)  (2026-12-29 · 비준 대기 · 1 단계 순위를 보기 전에 적었다 · 계산 0 건)
+- `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄  (2026-12-30 · 끝 · 올라옴 (12-30 · acb3504e9) · 순위 읽음 — …)
+- `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기)  (2026-12-30 · 비준 대기 (사용자에게 묻는 중) · 1 단계 순위를 보기 전에 적었…)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
@@ -848,8 +848,8 @@
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
-- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-30 · 제안 — 사용자 승인을 기다린다 (승인 전에는 새 계산을 내지 않는다))
-- `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서  (2026-12-29 · 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다)
+- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-30 · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…)
+- `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서  (2026-12-30 · 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 …)
 - `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · kgy 에 걸었다 (12-28 14:35) · 결과 0 건)
 - `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)  (2026-12-28 · ▶ gabia 에서 도는 중 (12-28 16:29 시작 · 어림 4…)
 

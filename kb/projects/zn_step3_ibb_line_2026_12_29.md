@@ -1,9 +1,9 @@
 ---
-title: "Zn 배터리 3 단계 — 셀룰로스 두 종을 ibb 의 CPU 에서"
+title: "Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서"
 date: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, exchange, runbook]
-status: 줄을 만들고 가짜 클러스터에서 시험했다 · 아직 안 냈다
+status: 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 에 끝났다) · I₃⁻ 네 종을 같은 줄에 더했다 (개정 7)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -15,19 +15,26 @@ claimType: prescriptive
 evidenceScope: single-source
 ---
 
-# 3 단계의 셀룰로스를 ibb CPU 에서
+# 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb CPU 에서
 
 사용자 12-29 *'ibb cpu도 사용가능한거니까 Zn 시뮬 관련해서 참고해용'*. 3 단계 앞부분의 아홉 종은 kgy 에 걸려 있는데, 그 시간의 3 분의 2 가 셀룰로스 두 종이에요. 그 둘만 ibb 로 가져와서 같이 돌려요.
 바뀌는 것은 도는 곳뿐이에요 (`D-2026-12-29-zn-binder-cluster-amend6`). 시작 구조 · 방법 · 읽는 규칙은 그대로예요 (`db/properties/zn_step3a_exchange_prereg_2026_12_28.json` · 세트 `db/inputs/zn_step3a_2026_12_28`).
+
+**더한 네 종 (개정 7 · `D-2026-12-29-zn-binder-cluster-amend7`)**: 2 단계에서 I₃⁻ 가 붙은 네 종의 시작 구조를 잘못 추린 것을 찾아, 새로 찾은 구조로 한 번 더 돌려요. 까닭과 규칙은 `kb/projects/zn_step2f_iodide_starts_2026_12_29.md`, 세트는 `db/inputs/zn_step2f_2026_12_29`, 도구는 `tools/zn/zn_again.py` 예요. 셀룰로스 잡과 같은 스크립트에 줄만 넷 더했어요. 두 줄로 돌아요: `cell` 이 끝난 줄에서 c 다음 e, `cell_w5` 가 끝난 줄에서 d 다음 f.
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · kgy 의 줄 `kb/projects/zn_step3a_exchange_2026_12_28.md` · ibb 점검 `kb/projects/zn_step2_ibb_check_2026_12_24.md`.
 
 | 잡 | 종 | 어림 (시간) |
 |---|---|---|
 | zn3_a | cell_w5 — 셀룰로스 토막이 아연에 붙은 것 (원자 67 개) | 28 – 65 |
-| zn3_b | cell — 맨 셀룰로스 토막 (원자 51 개) | 10 – 20 |
+| zn3_b | cell — 맨 셀룰로스 토막 (원자 51 개) | 10 – 20 (잰 것 6.0) |
+| zn3_c | i3_paa3rr_m — I₃⁻ 가 붙은 PAA 토막 (단위 셋 · 가운데 –COO⁻) | 13 – 22 |
+| zn3_d | i3_paa3rr_h — 위와 같고 셋 다 –COOH | 9 – 15 |
+| zn3_e | i3_paa2r_m — 단위 둘 · 하나가 –COO⁻ | 6 – 11 |
+| zn3_f | i3_paa2r_h — 단위 둘 · 둘 다 –COOH | 6 – 11 |
 
 - 잡마다 작업 열 (Slurm 칸 스물) · 메모리 64 GB 예요. 둘이 같이 돌아 칸 마흔이고 DEM 몫 스물이 남아요. GPU 는 안 써요.
-- 어림의 아래쪽은 kgy 의 어림 (아홉 종 75 시간) 을 구조 크기로 나눈 것이고, 위쪽은 gabia 에서 끝난 종 (원자 38 개까지) 의 이완 한 바퀴 시간을 원자 67 개로 늘린 거예요. 첫 화면에서 다시 봐요.
+- 셀룰로스의 어림: 아래쪽은 kgy 의 어림 (아홉 종 75 시간) 을 구조 크기로 나눈 것이고, 위쪽은 gabia 에서 끝난 종 (원자 38 개까지) 의 이완 한 바퀴 시간을 원자 67 개로 늘린 거예요.
+- I₃⁻ 네 종의 어림은 같은 종이 hit2 와 kgy 에서 걸린 시간 (10.5 – 21.3) 에서 나왔어요. 넷이 다 끝나는 때는 12-31 낮쯤이에요.
 - **kgy 는 나머지 일곱 종 (황산 이온 · –COO⁻) 만 맡아요.** 거기 걸린 줄은 아홉 종을 차례로 돌고 셀룰로스가 맨 뒤예요. 일곱이 끝나면 kgy 에서 세우는 줄과 올리는 줄을 붙여요. 늦게 세워도 잘못되는 것은 없어요 — kgy 가 셀룰로스를 겹쳐 돌 뿐이고, 읽을 때 셀룰로스는 ibb 것만 써요.
 
 ## 제출하는 줄 — ibb 로그인 노드
@@ -35,7 +42,7 @@ evidenceScope: single-source
 꺼졌거나 시간 한도에 걸린 뒤 이어 돌릴 때도 **같은 줄**이에요. 큐에 있는 잡은 또 내지 않고, 끝난 계산은 다시 안 돌아요.
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn3_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3_ibb.sh > $F && echo "0c577fe849b7f69b35bef6d8e6310f9c00ba457be86c5352a97779b664138a1a  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn3_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3_ibb.sh > $F && echo "f4e221def30bf95deb4c22b0c274a56d58b6ba1f3ae5e7337fc1ed86a3a16bc9  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
 ```
 
 ## 보는 줄
@@ -52,7 +59,7 @@ watch -n 30 'bash $HOME/work/runs/zn3_ibb_2026_12_29/watch.sh'
 bash $HOME/work/zn3_ibb.sh upload
 ```
 
-- 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 `db/raw/zn_step3a_2026_12_28/ibb<잡>_<시각>` 에 올려요. 계산 노드의 이름도 가려요.
+- 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 세트마다의 폴더에 올려요: 셀룰로스는 `db/raw/zn_step3a_2026_12_28/ibb<잡>_<시각>`, I₃⁻ 네 종은 `db/raw/zn_step2f_2026_12_29/ibb<잡>_<시각>`. 계산 노드의 이름도 가려요.
 
 ## 거두는 줄
 
@@ -80,6 +87,13 @@ bash $HOME/work/zn3_ibb.sh stop
 ```
 python3 tools/zn/zn_collect.py --unpack db/raw/zn_step3a_2026_12_28/<런> --to <새 폴더>          (ibb 의 잡 둘 · kgy — kgy 에서 푼 폴더에서는 cell_w5 와 cell 을 뺀다)
 python3 tools/zn/zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work <푼 kgy> <푼 ibb a> <푼 ibb b> [--step4 <4 단계의 판독 JSON>] --json <파일>
+```
+
+I₃⁻ 네 종은 잡 넷을 다 푼 뒤 한 번에 읽어요. 그 JSON 을 2 단계의 다른 세트 셋과 함께 `zn_chain.py read` 에 넣으면 종마다 가장 낮은 G 를 골라 줘요.
+
+```
+python3 tools/zn/zn_collect.py --unpack db/raw/zn_step2f_2026_12_29/<런> --to <새 폴더>          (잡마다)
+python3 tools/zn/zn_again.py read db/inputs/zn_step2f_2026_12_29 --work <푼 넷> --json <파일>
 ```
 
 ## 못 하는 것

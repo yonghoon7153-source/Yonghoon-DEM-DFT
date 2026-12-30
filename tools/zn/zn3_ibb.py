@@ -23,7 +23,7 @@ import zn_collect as C  # noqa: E402
 import zn_orca as Z  # noqa: E402
 import zn_slurm as S  # noqa: E402
 
-RUNNERS = ("zn_bind", "zn_rank", "zn_iodine", "zn_strip")
+RUNNERS = ("zn_bind", "zn_rank", "zn_iodine", "zn_strip", "zn_again")
 
 
 def run(argv):

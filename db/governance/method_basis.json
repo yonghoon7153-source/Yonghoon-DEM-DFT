@@ -1106,10 +1106,11 @@
    "track": "Zn 배터리",
    "kind": "방법",
    "what": "시작 구조를 고르는 법",
-   "ours": "값싼 방법 (xTB) 으로 수백 개를 훑고 0.15 eV 안의 것을 ORCA 로 다시 이완한다",
+   "ours": "값싼 방법 (xTB) 으로 수백 개를 이완해 점수로 줄을 세우고, 묶음마다 24 개를 DFT 단일점으로 다시 본 뒤 이완한다. 점수의 물 모형은 DFT 와 맞댄 것을 쓴다 (Zn 종 · 맨 토막 = CPCM-X · I₃⁻ 가 붙은 사슬 2 · 3 = ALPB)",
    "where": [
     "db/properties/zn_binder_cluster_estimand_2026_12_23.json",
-    "tools/zn/zn_funnel.py"
+    "tools/zn/zn_funnel.py",
+    "db/raw/zn_start_score_iodide_2026_12_29/README.md"
    ],
    "range": "값싼 모델 (UMA) 의 배좌 순위는 뻣뻣한 리간드에서 84 % · 유연한 리간드에서 53 % 만 믿을 만하다",
    "verdict": "맞음",
@@ -1122,7 +1123,7 @@
      "quote": "84 %(강직) → 53 %(유연)"
     }
    ],
-   "action": "하나만 골라 쓰지 않고 여럿을 정밀 계산으로 다시 본다. \"전역 최저\" 라고 쓰지 않는다."
+   "action": "하나만 골라 쓰지 않고 여럿을 정밀 계산으로 다시 본다. 종의 갈래가 바뀌면 점수를 DFT 와 다시 맞댄다 (12-29 에 I₃⁻ 종에서 어긋난 것을 늦게 찾았다). \"전역 최저\" 라고 쓰지 않는다."
   },
   {
    "id": "zn.iodine_binding",

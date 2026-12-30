@@ -22,8 +22,10 @@
   · Zn 이 붙은 종 · 사슬 1 · 6 단계의 종은 다루지 않는다 (아래 SPECIES 넷만).
 """
 import argparse
+import contextlib
 import glob
 import hashlib
+import io
 import json
 import multiprocessing
 import os
@@ -43,6 +45,7 @@ SPECIES = ("i3_paa2r_m", "i3_paa2r_h", "i3_paa3rr_m", "i3_paa3rr_h")
 SET, AMEND = "zn_step2f_2026_12_29", "D-2026-12-29-zn-binder-cluster-amend7"
 SCORE = [(1, ["--gxtb"]), (1, ["--gfn", "2", "--alpb", "water"]), (-1, ["--gfn", "2"])]      # 부호 · 단일점 — 물의 몫만 zn_search.py 와 다르다
 WINDOW, MOST = 0.15, 6                                                   # 씨앗: 맨 토막의 최저에서 이 안 (eV) · 많아야 이만큼
+LIMIT = 12                                                               # 점수의 확인 (문서 3 절의 6): DFT 단일점의 최저가 두 묶음 다 점수로 이 등수 안이면 점수가 제 일을 한 것
 EV = 27.211386245988
 MEAN = "xTB 순위 — g-xTB 기체 + GFN2-xTB 의 ALPB 물 (GFN2-xTB · COSMO 물로 이완한 구조에서)"
 
@@ -246,6 +249,15 @@ def allowed():
     return AMEND
 
 
+def told(r):
+    """문서 3 절의 6 — 종 하나의 판독 → 값 옆에 적을 말. 한 묶음이라도 LIMIT 등 뒤거나 쓸 단일점이 없으면 점수를 믿지 않는다."""
+    if r["남은_잡"]:
+        return {"등수": None, "말": "아직"}
+    k = r.get("단일점_최저의_xTB_순위") or {}
+    ok = sorted(k) == ["A", "B"] and all(x is not None and x <= LIMIT for x in k.values())
+    return {"등수": k, "말": "점수가 제 일을 했다" if ok else "더 낮은 꼴이 남아 있을 수 있다"}
+
+
 def on_set(argv):
     """세트를 다루는 명령 — 이 도구의 세트인지와 개정 7 의 비준을 본 뒤 zn_funnel.py 에 넘긴다."""
     cmd, root = argv[0], argv[1] if len(argv) > 1 else ""
@@ -258,7 +270,23 @@ def on_set(argv):
     else:
         sps, h = build(root, argv[3]); print(f"세트 확인 · 종 {len(sps)} · 시작 구조 {len(F.files(os.path.abspath(root))) - 1} · 봉인 {h}"); return 0
     sys.argv = [os.path.join(HERE, "zn_funnel.py"), *argv]
-    return F.main()
+    if cmd != "read":
+        return F.main()
+    mine, d = "--json" in argv, tempfile.mkdtemp(prefix="zn_again_")      # 판독 뒤에 점수의 확인 (문서 3 절의 6) 을 더 적는다
+    try:
+        f = argv[argv.index("--json") + 1] if mine else os.path.join(d, "read.json"); sys.argv += [] if mine else ["--json", f]
+        rc = F.main()
+        if rc:
+            return rc
+        doc = F.load(f); doc["점수의_확인"] = {r["종"]: told(r) for r in doc["species"]}
+        print(f"── 점수의 확인 — DFT 단일점의 최저가 두 묶음 다 점수로 {LIMIT} 등 안인가")
+        for n, x in doc["점수의_확인"].items():
+            print(f"  {n}: {x['말']}" + ("" if x["등수"] is None else " (" + " · ".join(f"{b} {'—' if k is None else k} 등" for b, k in sorted(x["등수"].items())) + ")"))
+        if mine:
+            F.dump(f, doc)
+        return 0
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 
 # ── selftest ────────────────────────────────────────────────────────────────
@@ -415,6 +443,13 @@ if "--opt" in a:
                     for e in ([], [dict(mine, decision_state="proposed")], [dict(mine, ratification={"state": "none"})], [dict(mine, machine=dict(rule(), seed_max=5))], [dict(mine, machine=dict(rule(), species=list(SPECIES)[:3]))], [mine, mine]):
                         ledger(*e); bads.append(refuses(lambda: on_set(["run", R0, "--work", "w"]), "비준") and refuses(lambda: on_set(["check", R0, "--approved"]), "비준"))
                     chk(all(bads) and not seen and on_set(["check", R0]) == 0, "⛔음성: 개정 7 이 없거나 · 비준 전이거나 · 규칙이나 종이 다르거나 · 둘이면 돌리지 않는다 (비준을 안 묻는 대조는 된다)")
+                    one = lambda a, b, left=(): {"종": "x", "남은_잡": list(left), "단일점_최저의_xTB_순위": {"A": a, "B": b}}
+                    chk([told(z)["말"].split()[0] for z in (one(1, 12), one(12, 13), one(13, 1), one(3, None), {"종": "x", "남은_잡": []}, one(1, 1, ["A1 이완"]))] == ["점수가", "더", "더", "더", "더", "아직"], "점수의 확인: 두 묶음 다 12 등 안이면 제 일을 한 것 · ⛔음성: 한 묶음이라도 13 등 뒤 · 단일점이 없음 · 덜 끝남")
+                    js = os.path.join(t, "r.json"); F.main = lambda: seen.append(list(sys.argv)) or F.dump(sys.argv[sys.argv.index("--json") + 1], {"schema": "zn_funnel_read/v1", "species": [dict(one(2, 14), 종="i3_paa2r_m")]}) or 0; buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc_ = on_set(["read", R0, "--work", "w", "--json", js]), on_set(["read", R0, "--work", "w"])
+                    F.main = lambda: 2; chk(rc_ == (0, 0) and F.load(js)["점수의_확인"] == {"i3_paa2r_m": {"등수": {"A": 2, "B": 14}, "말": "더 낮은 꼴이 남아 있을 수 있다"}} and buf.getvalue().count("i3_paa2r_m: 더 낮은 꼴이 남아 있을 수 있다 (A 2 등 · B 14 등)") == 2 and F.load(js)["schema"] == "zn_funnel_read/v1", "판독: 확인한 말을 화면과 JSON 에 적는다 (--json 이 없어도 화면에는 나온다)")
+                    chk(on_set(["read", R0, "--work", "w", "--json", js]) == 2, "⛔음성: 판독이 거부되면 그대로 거부한다"); F.main = lambda: seen.append(list(sys.argv)) or 0
                     other = os.path.join(F.Z.REPO, "db/inputs/zn_step2e_2026_12_28"); F.RULE["starts"].update(ruler); F.RULE["pass"] = passed
                     chk(refuses(lambda: on_set(["run", other, "--work", "w"]), "이 도구의 세트가 아니다"), "⛔음성: 다른 세트 (두 배로 늘린 Zn 종) 는 이 도구로 돌리지 않는다")
                 finally:

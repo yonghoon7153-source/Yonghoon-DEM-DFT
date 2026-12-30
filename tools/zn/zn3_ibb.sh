@@ -13,9 +13,14 @@ O=$A/orca-6.1.1/orca; P=$A/openmpi-4.1.6-conda; CARD=db/properties/zn_binder_clu
 R=$HOME/work/runs/zn3_ibb_2026_12_29
 # 잡 | 세트 | 종 | 줄 (같은 줄의 잡은 하나씩 차례로 — 한 번에 도는 잡이 둘을 넘지 않는다) | 그 단계의 도구
 T="a|db/inputs/zn_step3a_2026_12_28|cell_w5|1|zn_bind
-b|db/inputs/zn_step3a_2026_12_28|cell|2|zn_bind"
+b|db/inputs/zn_step3a_2026_12_28|cell|2|zn_bind
+c|db/inputs/zn_step2f_2026_12_29|i3_paa3rr_m|2|zn_again
+d|db/inputs/zn_step2f_2026_12_29|i3_paa3rr_h|1|zn_again
+e|db/inputs/zn_step2f_2026_12_29|i3_paa2r_m|2|zn_again
+f|db/inputs/zn_step2f_2026_12_29|i3_paa2r_h|1|zn_again"
 PINS="552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
 cbaf6c5f1b7b538b29d5d49a058ef720729db2a61cf022ba559f2aecb6d76d2a  tools/zn/zn_bind.py
+447bcc8f05aef4a23345e79367fe9ecb79d9bc0e3b97a1b4832eed4f480bb533  tools/zn/zn_again.py
 f08616813e9d3574ae8b4cc882d6f9e00592ae1585b11cef961bbb1af27d9cdf  tools/zn/zn_strip.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
@@ -24,10 +29,11 @@ faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_or
 ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_collect.py
 49947b780f6eb217a9a69f466138695f6046afd91ec6b5fc107f31b5788d2dd6  tools/zn/zn_slurm.py
 458d188dcbb34bf55c089578aff47813600460df5966ece6a0fc0fa26f2c7865  tools/zn/zn2_ibb.py
-726ccff2692828a10b6533003f2edc4dce38b6678e08044fe82867449b1bb67b  tools/zn/zn3_ibb.py
+e309153e7bd05ea4b5f3e2bf5b6aa63e61b03541420643c9e5b892ae7e040f74  tools/zn/zn3_ibb.py
 a9a1505da80bbb192e57d50a2e5a65afad9207287b5a85e6828d67be6e105e3d  tools/zn/zn3_ibb.sbatch
 cdcb4b76ac862e294d7c05ff17d042caa2f1a35c88c8ee7f78a37467363c99b1  tools/sdcp/orca_mpi_env.sh
-c95f38253d808df46837b4ca4003e024983df3bfe56ccb01236e3fb686b1113a  db/inputs/zn_step3a_2026_12_28/SHA256SUMS"
+c95f38253d808df46837b4ca4003e024983df3bfe56ccb01236e3fb686b1113a  db/inputs/zn_step3a_2026_12_28/SHA256SUMS
+eaefcb26b6283a6fbe456bbe3cd87b108b842f189bc99f32bb505a45c7302f89  db/inputs/zn_step2f_2026_12_29/SHA256SUMS"
 for v in $(compgen -e | grep -E '^(OMPI|PMIX|PRTE|OPAL)_'); do unset "$v"; done      # 이 기계의 다른 MPI 설정이 섞이지 않게 (이 스크립트 안에서만)
 
 stop() { echo "⛔ $1"; exit 1; }          # 붙이는 줄이 이어서 '화면을 그대로 보내 주세요' 를 찍는다
@@ -55,7 +61,7 @@ if [ "$what" = upload ]; then
   done; [ $n -gt 0 ] || stop "올릴 것이 없다"; exit 0
 fi
 
-echo "CPU ORCA (분자 계산 · GPU 를 안 쓴다) — ibb · 3 단계 (셀룰로스) · 한 번에 잡 둘 (칸 스물씩) · 다른 잡은 건드리지 않는다"
+echo "CPU ORCA (분자 계산 · GPU 를 안 쓴다) — ibb · Zn 배터리 (셀룰로스 둘 · I₃⁻ 넷) · 한 번에 잡 둘 (칸 스물씩) · 다른 잡은 건드리지 않는다"
 echo "== ① 프로그램 · 큐"
 case "$HOME" in *,*) stop "홈 폴더 이름에 쉼표가 있다 — Slurm 이 잡에 넘길 변수를 쉼표로 자른다";; esac
 [ -x "$O" ] && [ -x "$P/bin/mpirun" ] || stop "ORCA 나 MPI 가 없다 ($(short "$A")) — 12-24 의 점검 줄 (kb/projects/zn_step2_ibb_check_2026_12_24.md) 이 먼저다"
@@ -72,7 +78,7 @@ git -C "$M" fetch -q origin "+refs/heads/$B:$FR" && REV=$(git -C "$M" rev-parse 
 W=$HOME/work/zn_ibb/${REV:0:12}; F="$(printf '%s\n' "$PINS" | awk '$2 !~ /SHA256SUMS$/ { print $2 }' | tr '\n' ' ')$(echo $SETS) $CARD db/governance/decisions.json"
 git -C "$M" ls-tree -r "$REV" -- $F | awk '{ print $3 }' | sort -u | git -C "$M" -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin 2> /dev/null      # 한 번에 받아 둔다 (안 되면 아래에서 하나씩 받는다)
 mkdir -p "$W" && git -C "$M" archive "$REV" $F | tar -x -C "$W" || stop "파일을 못 풀었다"
-echo "   판: $(git -C "$M" --no-pager log -1 --format='%h %s' "$REV" | cut -c1-80)"
+echo "   판: $(git -C "$M" --no-pager log -1 --format='%h · %ci' "$REV")"
 
 echo "== ③ 지문 · 세트 · 비준"
 printf '%s\n' "$PINS" > "$W/ZN_PINS" && ( cd "$W" && sha256sum -c --quiet ZN_PINS && for x in $(printf '%s\n' "$T" | awk -F'|' '!s[$2]++ { print $1 }'); do "$PYX" -B "tools/zn/$(col $x 5).py" check "$(col $x 2)" --approved || exit 1; done ) || stop "지문이나 비준이 안 맞는다 — 내지 않았다"
