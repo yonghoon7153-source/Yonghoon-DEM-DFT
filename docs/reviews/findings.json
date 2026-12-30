@@ -33491,15 +33491,18 @@
   {
    "id": "MB30C-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/codex_review_mpm3d_base_20261230.md",
    "title": "뚜껑이 격자의 반 칸을 지날 때 판 힘이 뛴다 (한 층 평판 · 높이 고정에서 8 · 12 · 14 칸에 −17 · −12 · −11 %) (판정문 표기 A-101)",
-   "note": "압력 제어에서는 높이로 커야 0.013 칸 · ③ 의 실제 곡선에서 안쪽 압력은 0.04 % 만 변함 → ③ · ④ 의 읽는 값은 그대로.  닫는 조건 = ⑤ 의 시험에 반 칸 양옆의 힘 · 높이 시험을 넣음.",
+   "note": "압력 제어에서는 높이로 커야 0.013 칸 · ③ 의 실제 곡선에서 안쪽 압력은 0.04 % 만 변함 → ③ · ④ 의 읽는 값은 그대로.  닫는 조건 = ⑤ 의 시험에 반 칸 양옆의 힘 · 높이 시험을 넣음.  → 12-30 낮: 전단 도구의 시험에 넣음 (`Layer` — 한 층 평판을 하중으로 누르면 높이가 −0.001 · −0.010 칸 안 · 높이로 누르면 반 칸 아래 0.99, 위 0.88 = 알려진 성질로 적음).  엔진의 식은 그대로다 → ⑤ 는 판 힘 대신 `p_inside_gpa` 를 읽는다.",
    "evidence_tests": [
-    "docs/reviews/codex_mpm3d_base_evidence_20261230/a2_phase.py"
-   ]
+    "docs/reviews/codex_mpm3d_base_evidence_20261230/a2_phase.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30C-P102",
@@ -33571,28 +33574,34 @@
   {
    "id": "MB30C-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/codex_review_mpm3d_base_20261230.md",
    "title": "마지막 칸이 넘기는 전단 0.92–0.56 은 모든 자리의 범위가 아니다 (반 칸 아래 0.50) (판정문 표기 B-201)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  메모는 얇은 활물질 판으로 바꿈.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  메모는 얇은 활물질 판으로 바꿈.  → 12-30 낮: 범위를 0.92–0.50 으로 고쳐 적음 (README \"쓰기 전에 알 것\" 2) · 얇은 활물질 판을 끼우면 뚜껑이 민 전단의 0.99–1.01 이 침대에 닿음 (`Plates` · `Yield`).",
    "evidence_tests": [
-    "docs/reviews/codex_mpm3d_base_evidence_20261230/b2_lp.py"
-   ]
+    "docs/reviews/codex_mpm3d_base_evidence_20261230/b2_lp.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30C-P205",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/codex_review_mpm3d_base_20261230.md",
    "title": "다 민 뒤 유지 중에 높이가 조금 바뀌면 한 걸음 더 밀게 됨 (완료를 상태에 남기지 않음) (판정문 표기 B-202)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: 다 민 것을 상태에 남김 (`Program.test_a_finished_shear_stays_finished`).",
    "evidence_tests": [
-    "docs/reviews/codex_mpm3d_base_evidence_20261230/b_schedule.py"
-   ]
+    "docs/reviews/codex_mpm3d_base_evidence_20261230/b_schedule.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30C-P206",
@@ -33653,41 +33662,50 @@
   {
    "id": "MB30C-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/codex_review_mpm3d_base_20261230.md",
    "title": "한계에 닿기만 해도 slipping = 1 → 한계 도달률로 적을 것 (판정문 표기 B-301)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: `slipping_*` → `at_limit_*` (하중 가운데 마찰 한계에 닿은 몫).",
    "evidence_tests": [
-    "docs/reviews/codex_mpm3d_base_evidence_20261230/b1_own.py"
-   ]
+    "docs/reviews/codex_mpm3d_base_evidence_20261230/b1_own.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "300 MPa 에서 거친 판이 미끄러지지 않아도 마지막 한 칸만 밀리고 침대는 밀리지 않는다 (뚜껑 0.08 ↔ 침대 0.008) (판정문 표기 MPM3D-B-01 · Antigravity 표지)",
-   "note": "우리 재현 같음.  얇은 활물질 판을 끼우면 민 만큼 밀림 (작은 시험 · ✅ 1저자 12-30 \"권고대로\").  ⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "우리 재현 같음.  얇은 활물질 판을 끼우면 민 만큼 밀림 (작은 시험 · ✅ 1저자 12-30 \"권고대로\").  ⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: `--plate-cells` · `--mu-plate` (`Plates.test_the_shear_reaches_the_bed` · 0.990 · 1.007 · 0.995, 판 없이 0.32).",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "밀고 나서 다시 누르는 차례가 없고, 누르며 밀 때 전단량을 12 % 크게 적음 (판정문 표기 MPM3D-B-02 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: 두 단계 길 (누름 → 머묾 A → 누름 → 머묾 B) · 받은 전단 = Σ (간 거리 ÷ 그때의 높이) (`Stages` · `Program.test_the_shear_received_is_the_sum_of_way_over_height`).",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P103",
@@ -33745,15 +33763,18 @@
   {
    "id": "MB30A-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "감쇠를 직접 0.05 로 주면 멈춘 판의 힘이 5 % 낮게 나옴 (run_bed 의 감쇠에서는 0.03 %) (판정문 표기 MPM3D-A-04 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  작은 시험에서 감쇠를 직접 주지 않는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  작은 시험에서 감쇠를 직접 주지 않는다.  → 12-30 낮: 엔진의 식은 그대로 (④ 가 쓰는 중).  도구의 시험은 `run_bed` 의 감쇠로 재고, 감쇠의 일은 충격 × 걸음 뒤 속도로 적어 멈춘 침대에서 자라지 않음 (`Damping.test_a_block_at_rest_loses_nothing`) · 하중은 `p_inside_gpa` 로 읽음.",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a4_readings.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a4_readings.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P205",
@@ -33784,41 +33805,50 @@
   {
    "id": "MB30A-P207",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "마찰 0 인 바닥을 미끄러짐 1 로 적음 (판정문 표기 MPM3D-B-04 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: 마찰 없는 벽은 빈 값 (`NodeLaw.test_a_wall_without_friction_is_never_at_its_limit`).",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P208",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "옆으로 미는 동안 위아래 감쇠까지 모두 꺼짐 (판정문 표기 MPM3D-B-05 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: 감쇠를 세로 속도에만 건다 · 모든 팔 같게 (`Damping.test_vertical_speed_only`).",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P209",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "두 물체 충격 전단에서 일의 장부가 23 % 안 맞음 (감쇠 0.05) (판정문 표기 MPM3D-B-06 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮: 두 공을 `run_bed` 의 감쇠로 누르고 밀면 −0.5 % (`Book`).  조용한 경우만이다 — 빠르게 밀면 전단 일의 4–8 % 가 남는다 (README \"쓰기 전에 알 것\" 6).",
    "evidence_tests": [
-    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+    "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py",
+    "scripts/test_suyoung_3d_shear_dev.py",
+    "docs/data/suyoung_3d_shear_dev_20261230/README.md"
+   ],
+   "claimed_fixed_sha": "588f642a3"
   },
   {
    "id": "MB30A-P210",
@@ -33925,7 +33955,7 @@
    "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-BASE-1230)",
    "opened_in": "docs/reviews/agy_review_mpm3d_base_20261230.md",
    "title": "한 물체가 바닥과 뚜껑에 함께 닿으면 바닥을 무시함 (큰 침대에서는 없음) (판정문 표기 MPM3D-A-06 · Antigravity 표지)",
-   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.",
+   "note": "⑤ 를 등록하기 전에 도구에서 고치고 시험으로 닫는다.  → 12-30 낮의 고침에 들지 않음 (엔진의 식 · ④ 가 끝난 뒤).  큰 침대에서는 일어나지 않고, 얇은 판이 바닥과 뚜껑 사이에 한 물체로 닿는 일도 없다 (판은 위아래 따로 한 물체).",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a1_contact.py"
    ]
