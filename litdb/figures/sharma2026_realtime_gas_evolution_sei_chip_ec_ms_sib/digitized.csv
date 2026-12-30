@@ -1,0 +1,86 @@
+state,quantity,unit,value,condition,kind,source,note
+EC:DMC 1:1 + 1 M NaPF6,H2,umol/g,5.17,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),막대 끝 · ±0.03
+EC:DMC 1:1 + 1 M NaPF6,C2H4,umol/g,8.38,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),막대 끝 · ±0.03
+EC:DMC 1:1 + 1 M NaPF6,CO,umol/g,3.35,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),막대 끝 · ±0.03
+diglyme + 1 M NaPF6,H2,umol/g,5.07,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),막대 끝 · ±0.03
+diglyme + 1 M NaPF6,C2H4,umol/g,2.74,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),막대 끝 · ±0.03
+diglyme + 1 M NaPF6,CO,umol/g,막대 없음,활물질 g 당 · 첫 사이클 · 0.1 C · 상온,판독,Fig 5 (p.10),표 1 은 Not detected
+EC:DMC 1:1 + 1 M NaPF6,전류,mA,0.007,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),계단의 높이
+diglyme + 1 M NaPF6,전류,mA,0.0058,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),계단의 높이
+EC:DMC 1:1 + 1 M NaPF6,전류 켜진 때,h,0.19,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,첫 방전 끝,h,10.17,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,첫 충전 끝,h,19.25,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,둘째 방전 끝,h,28.75,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+diglyme + 1 M NaPF6,전류 켜진 때,h,0.49,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+diglyme + 1 M NaPF6,첫 방전 끝,h,9.67,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+diglyme + 1 M NaPF6,첫 충전 끝,h,17.63,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+diglyme + 1 M NaPF6,둘째 방전 끝,h,25.75,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,쉬는 셀 전압,V,1.9,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.02
+diglyme + 1 M NaPF6,쉬는 셀 전압,V,2.02,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.02
+EC:DMC 1:1 + 1 M NaPF6,C2H4 어깨 높이,pmol/s,0.18,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),0.5-1.0 h · 셀 전압 0.93-0.68 V
+EC:DMC 1:1 + 1 M NaPF6,C2H4 꼭대기,pmol/s,0.9,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),선의 윗끝 (가운데는 0.8)
+EC:DMC 1:1 + 1 M NaPF6,C2H4 꼭대기의 때,h,1.45,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,C2H4 꼭대기의 셀 전압,V,0.49,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),±0.04
+EC:DMC 1:1 + 1 M NaPF6,C2H4 가 바탕으로 돌아온 때,h,2.0,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),셀 전압 0.30 V
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 2 % 의 셀 전압,V,0.99,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),0.19-2.1 h 의 합을 100 %
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 10 % 의 셀 전압,V,0.85,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 50 % 의 셀 전압,V,0.52,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 70 % 의 셀 전압,V,0.46,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 2 % 의 셀 전압 (1.0 h 뒤의 큰 봉우리만),V,0.68,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),1.0-2.1 h 의 합을 100 % · 어깨 몫을 곧게 빼면 0.63
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 10 % 의 셀 전압 (1.0 h 뒤의 큰 봉우리만),V,0.61,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃 · 빼면 0.57
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 50 % 의 셀 전압 (1.0 h 뒤의 큰 봉우리만),V,0.49,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃 · 빼면 0.48
+EC:DMC 1:1 + 1 M NaPF6,C2H4 누적 70 % 의 셀 전압 (1.0 h 뒤의 큰 봉우리만),V,0.45,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),〃 · 빼면 0.44
+diglyme + 1 M NaPF6,C2H4 꼭대기,pmol/s,0.1,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),흔들리는 폭 ±0.06
+diglyme + 1 M NaPF6,C2H4 꼭대기의 때,h,1.9,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),셀 전압 0.45 V
+diglyme + 1 M NaPF6,C2H4 언덕의 시작,h,1.0,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),셀 전압 0.85 V · 흔들림 위로 올라오는 때
+diglyme + 1 M NaPF6,C2H4 언덕의 끝,h,2.6,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),셀 전압 0.23 V
+EC:DMC 1:1 + 1 M NaPF6,H2 첫 언덕 꼭대기,pmol/s,0.09,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),2.2 h · 셀 전압 0.23 V · 1.5 h (0.47 V) 에 시작
+EC:DMC 1:1 + 1 M NaPF6,H2 둘째 언덕 꼭대기,pmol/s,0.03,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),6.0 h · 셀 전압 0.05 V
+EC:DMC 1:1 + 1 M NaPF6,H2 충전 끝 봉우리,pmol/s,0.48,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),선의 윗끝 · 19.2 h · 전류가 바뀌는 자리
+EC:DMC 1:1 + 1 M NaPF6,H2 뾰족점,pmol/s,0.35,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),18.4 h · CO 에도 같은 때 0.9
+diglyme + 1 M NaPF6,H2 첫 언덕 꼭대기,pmol/s,0.1,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),2.35 h · 셀 전압 0.31 V
+diglyme + 1 M NaPF6,H2 뾰족점,pmol/s,0.32,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),2.9 h · CO 와 C2H4 는 같은 때 아래로 튐
+diglyme + 1 M NaPF6,H2 충전 끝 봉우리,pmol/s,0.32,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),선의 윗끝 · 17.6 h
+EC:DMC 1:1 + 1 M NaPF6,CO 넓은 언덕 꼭대기,pmol/s,0.17,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),5.8 h · 띠의 가운데 · 띠의 반폭 0.16
+EC:DMC 1:1 + 1 M NaPF6,CO 의 골,pmol/s,-0.14,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),1.45 h · C2H4 꼭대기와 같은 때
+EC:DMC 1:1 + 1 M NaPF6,CO 의 처음 골,pmol/s,-0.22,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),0.5-0.9 h
+EC:DMC 1:1 + 1 M NaPF6,CO2,pmol/s,0.03,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),5.5 h 의 가장 높은 값 · 나머지는 0 ± 0.01
+diglyme + 1 M NaPF6,CO2,pmol/s,0.05,셀 전압 0.001-2.5 V vs Na+/Na (두 극) · 0.1 C,판독,Fig 4 (p.7),처음부터 끝까지 거의 일정한 값
+EC:DMC 1:1 + 1 M NaPF6,C2H4 넓이 0.19-2.1 h,umol/g,8.4,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),막대 8.38 과 맞음
+EC:DMC 1:1 + 1 M NaPF6,H2 넓이 첫 방전 (1.4-3.1 · 5-7 h),umol/g,1.8,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),1.19 + 0.61
+EC:DMC 1:1 + 1 M NaPF6,H2 넓이 충전 끝 (18.35-20.1 h),umol/g,3.5,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),합 5.3 ↔ 막대 5.17 · 18.4 h 뾰족점 0.5 와 꼬리 0.9 포함
+EC:DMC 1:1 + 1 M NaPF6,CO 넓이 4.6-6.8 h,umol/g,2.7,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),바탕선 ±0.03 pmol/s 에 1.7-3.7
+EC:DMC 1:1 + 1 M NaPF6,CO 넓이 18.4-20.1 h,umol/g,2.1,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),18.4 h 의 튐 0.6 포함 · 튐 뒤 평균 +0.07 pmol/s (18.6-19.2 h 에 0.03 · 19.3-20.1 h 에 0.09)
+EC:DMC 1:1 + 1 M NaPF6,CO 넓이 0.3-10.2 h,umol/g,-3.6,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),0 을 바탕선으로 두면 음수
+diglyme + 1 M NaPF6,C2H4 넓이 0.9-2.85 h,umol/g,2.2,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),막대 2.74 · 바탕을 ±0.01 pmol/s 옮기면 ±0.4
+diglyme + 1 M NaPF6,H2 넓이 첫 방전 (1.5-3.05 h),umol/g,2.3,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),1.56 + 뾰족점 0.69
+diglyme + 1 M NaPF6,H2 넓이 충전 끝 (16.7-18.6 h),umol/g,2.6,무게 0.233 · 0.193 mg (1 C = 300 mAh/g 으로 둠),판독 + 카드 산술,Fig 4 (p.7),합 4.8 ↔ 막대 5.07
+EC:DMC 1:1 + 1 M NaPF6,ICE,%,91.2 ± 0.8,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.1 C,인쇄,p.6,
+diglyme + 1 M NaPF6,ICE,%,93.82 ± 0.5,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.1 C,인쇄,p.6,
+둘 다,가역 용량,mAh/g,약 305,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.1 C,인쇄,p.6,
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 2 C,mAh/g,약 50,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,인쇄,p.6,
+diglyme + 1 M NaPF6,방전 용량 2 C,mAh/g,약 270,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,인쇄,p.6,
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 1째,mAh/g,328,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+diglyme + 1 M NaPF6,방전 용량 1째,mAh/g,326,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 2째,mAh/g,304,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+diglyme + 1 M NaPF6,방전 용량 2째,mAh/g,307,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 6째 (0.2 C),mAh/g,250,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 11째 (0.5 C),mAh/g,111,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 15째 (0.5 C),mAh/g,88,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+diglyme + 1 M NaPF6,방전 용량 15째 (0.5 C),mAh/g,292,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 0.1 C 로 돌아온 26-30째,mAh/g,263-272,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+diglyme + 1 M NaPF6,방전 용량 0.1 C 로 돌아온 27-30째,mAh/g,301-302,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온,판독,Fig 2a (p.6),±3
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 31째,mAh/g,88,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 32째,mAh/g,81,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+EC:DMC 1:1 + 1 M NaPF6,방전 용량 130째,mAh/g,86,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+diglyme + 1 M NaPF6,방전 용량 31째,mAh/g,298,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+diglyme + 1 M NaPF6,방전 용량 32째,mAh/g,292,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+diglyme + 1 M NaPF6,방전 용량 130째,mAh/g,287,CR2032 반쪽 셀 · 0.001-2.5 V vs Na+/Na · 상온 · 0.5 C,판독,Fig 2b (p.6),±2
+EC:DMC 1:1 + 1 M NaPF6,물,ppm,10.1,Karl Fischer,인쇄,p.4,
+diglyme + 1 M NaPF6,물,ppm,23.33,Karl Fischer,인쇄,p.4,
+DME,Na+ 탈용매화 에너지,kJ/mol,88,재인용 (ref 13 = Lv 2022),인쇄,p.2-3,끝에서 둘째 단계
+DEGDME,Na+ 탈용매화 에너지,kJ/mol,100,재인용 (ref 13 = Lv 2022),인쇄,p.2-3,끝에서 둘째 단계
+EC,Na+ 탈용매화 에너지,kJ/mol,109,재인용 (ref 13 = Lv 2022),인쇄,p.2-3,마지막 단계
+DEC,Na+ 탈용매화 에너지,kJ/mol,128,재인용 (ref 13 = Lv 2022),인쇄,p.2-3,마지막 단계
+Na+/Na,표준 전위,V vs SHE,-2.71,재인용 (ref 2),인쇄,p.2,
+Li+/Li,표준 전위,V vs SHE,-3.02,재인용 (ref 2),인쇄,p.2,

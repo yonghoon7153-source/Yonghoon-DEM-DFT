@@ -7660,5 +7660,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "sharma2026_realtime_gas_evolution_sei_chip_ec_ms_sib": {
+  "figures": 35,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }

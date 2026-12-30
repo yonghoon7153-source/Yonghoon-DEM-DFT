@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 33편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 34편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -33,7 +33,7 @@
 | `tasaki2010_li_sei_salts_solubility_dmc_ec_dissolution_heat` | 리튬 SEI 염 아홉이 DMC · EC 에 녹는 열 (엔탈피) 을 고전 MD 로 셈했다 — DMC 에서 LiF +16.58 · Li₂CO₃ +31.61 은 흡열, 메틸 탄산 리튬 −3.95 · LiEDC −21.65 kcal/mol 은 발열이다. 잰 용해도의 차례는 실험 오차 안에서 맞지만 차이의 크기는 로그로 10–25 | MD | 2026-12-30 | 🖼 32 |
 | `yildirim2015_lif_naf_defect_thermodynamics_ion_migration_sei` | NaF 와 LiF 결정 속에서 이온이 뛰는 장벽 (PBE · NEB) — 양이온 빈자리 V_Na′ 1.08 ↔ V_Li′ 0.75 eV, 끼인 이온의 밀어내기 0.56 ↔ 0.27 eV 로, 중성 F 빈자리만 빼면 같은 결함끼리 NaF 가 0.21–0.33 eV 높다. 다만 표에 인쇄된 전도도 (S/cm) 는 되셈하면 단 | DFT | 2026-12-30 | 🖼 38 |
 
-## 기체 · NMR · XPS · 비교할 실험 (5편)
+## 기체 · NMR · XPS · 비교할 실험 (6편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@
 | `jin2017_fec_sei_silicon_nmr_dnp_assignment` | FEC 를 넣은 리튬 · 실리콘 나노선 셀의 분해물을 NMR 로 배정한 논문 — 용액에서 VC (¹H 7.77 · ¹³C 132.9 ppm) 와 HC(=O)CH₂OR, 전극에서 산소 둘이 붙은 탄소 (¹³C 103 ppm) 를 잡았다. VC 는 표준 시료와 J 로 묶여 단단하지만, LEDC (¹H 4.30) · 34 pp | exp | 2026-12-30 | 🖼 52 |
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
+| `sharma2026_realtime_gas_evolution_sei_chip_ec_ms_sib` | 하드카본에 소듐을 처음 넣을 때 EC:DMC 전해질은 C₂H₄ 를 가장 많이 내고 diglyme 은 그 1/3 쯤을 낸다 (칩 위 질량 분석) — 저자는 이 기체에서 막의 산물 (SEDC · Na₂CO₃) 과 두께까지 짐작하지만 막을 잰 자료는 없고, C₂H₄ 가 설명하는 전하는 첫 사이클 비가역 전하의 2 % 가 안 된 | exp | 2026-12-31 | 🖼 35 |
 | `stottmeister2024_propylene_oxide_formation_alkali_metal_gas` | 소듐 금속을 NaClO₄/PC 에 1 주 담가 두면 프로필렌 옥사이드 (PO) 가 아주 작은 GC–MS 봉우리로 잡히고, 저자는 소금 (NaCl) 층 위에서 PC 조각의 고리가 닫혀 생긴다고 본다 — 다만 그 기전의 핵심 값 −2.56 eV (NaCl(100) · 진공 · 0 K · 전하 중성 판) 는 같은 논문의 표 1 | mixed | 2026-12-30 | 🖼 52 |
 
 ## 환원 전위 · 분해 경로 (DFT) (18편)
