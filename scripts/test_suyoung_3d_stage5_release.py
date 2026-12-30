@@ -235,5 +235,6 @@ class Tiny(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    sys.argv = [a for a in sys.argv if a != "--selftest"]
+    if "--selftest" in sys.argv:
+        sys.argv.remove("--selftest")
     unittest.main()
