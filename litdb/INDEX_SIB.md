@@ -1,14 +1,14 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 6편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 7편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## 환원 전위 · 분해 경로 (DFT) (6편)
+## 환원 전위 · 분해 경로 (DFT) (7편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -18,3 +18,4 @@
 | `liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft` | DFT Research into the Reduction Mechanism for the Solvent/Additive in a Sodium-Ion Battery — Liu et al. (ChemSusChem 2017 · 10 · 786–796) — 여섯 분자의 분해 경로는 자세하지만 전위는 없고, 카보네이트끼리의 1전자 | DFT | 2026-12-30 | 🖼 40 |
 | `purushotham2016_fec_dfec_pc_reduction_na_smd_dft` | Na⁺ 곁의 PC · FEC · DFEC 가 전자를 하나 받은 뒤 첫 고리 열림 장벽은 FEC 7.05 (카보닐 쪽 C–O) < PC 11.70 < DFEC 15.13 kcal/mol (둘 다 알킬 쪽 C–O · DFEC 는 출발 상태의 꼴도 다름 · B3LYP · 기체 ΔE) — 첨가제 둘이 PC 보다 먼저 환원된다는  | DFT | 2026-12-30 | 🖼 39 |
 | `tasaki2005_carbonate_reduction_li_edc_pdc_dft_md` | Solvent Decompositions and Physical Properties of Decomposition Compounds in Li-Ion Battery Electrolytes Studied by DFT Calculations and Molecular Dynamics Simulations — Tasaki (J. | DFT+MD | 2026-12-30 | 🖼 59 |
+| `zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark` | 맨 용매 분자의 한 전자 환원 전위를 CCSD(T) 급 합성 방법 (WMS) 에 맞대면 M08-HX 가 산화 · 환원 평균에서 가장 가깝다 (AMUE 0.20 V · 환원 열 분자만은 N12 0.14 · M08-HX 0.25 V · 35 범함수) — 다만 환원 오차의 대부분은 음이온의 구조가 중성과 거의 같은 다섯 분자에 | DFT | 2026-12-30 | 🖼 34 |

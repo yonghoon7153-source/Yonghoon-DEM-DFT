@@ -7448,5 +7448,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark": {
+  "figures": 34,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
