@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 16편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 17편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -35,12 +35,13 @@
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
-## 환원 전위 · 분해 경로 (DFT) (9편)
+## 환원 전위 · 분해 경로 (DFT) (10편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte` | MD 배치 200 개의 QM/MM 평균 — 수직 값으로는 용매가 PF₆⁻ · BF₄⁻ 보다 전자를 쉽게 받지만 (2–4 eV), 배치 퍼짐이 1.9–2.8 eV 라 EC ↔ PC ↔ TFSI⁻ 의 앞뒤와 종마다의 첨가제 이동 (0.1–0.4 eV) 은 못 가른다 · 전위 (V) 가 아니라 HOMO · LUMO · IP · | DFT+MD | 2026-12-30 | 🖼 46 |
 | `debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark` | Li⁺ 곁 EC 의 고리 열림 장벽은 평면 꼴에서 CCSD(T) 로 12.84 kcal/mol 인데 범함수 열일곱은 3.01–17.15 로 흩어진다 — CCSD(T) 기준 EC 여섯 단계의 평균 절대 차로는 M06-2X-D3 1.48 · B2GP-PLYP 1.49 · CAM-B3LYP-D3 1.65 가 앞서지만, 앞자리는 | DFT | 2026-12-30 | 🖼 45 |
+| `hankins2024_kmc_sei_growth_na_reaction_network` | DFT 로 셈한 값과 빌리거나 가정한 장벽으로 반응 25 단계를 채운 kMC 에서 소듐 SEI 는 거의 Na₂CO₃ (기준 계 끝에서 97%) 로 자라고 NaF 는 한 번도 안 생긴다 — 다만 NaF 0 은 입력한 첫 환원 −1.649 V 가 정한 것이라 같은 저자들이 2026년에 뒤집었고, 두께는 바꿔 본 값 가운데 전 | DFT+kMC | 2026-12-30 | 🖼 53 |
 | `hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc` | NaPF₆ 가 Na⁺ 곁에서 전자를 둘 받아 PF₃ + 3 NaF 로 가는 길을 계산해 SEI 의 kMC 에 넣었더니 안쪽 Na₂CO₃ · 바깥 NaF 의 층이 나왔다 — 다만 첫 P–F 가 끊기는 장벽 5.26 kcal/mol 의 전이 상태에는 본문이 까닭으로 든 셋째 Na⁺ 가 없고, 층의 조성은 크기를 조절한 앞 계 | DFT+kMC | 2026-12-30 | 🖼 55 |
 | `kim2026_pc_reduction_defective_hard_carbon_na_dft` | 표 2 의 0 을 그래핀 조각 (C₄₈H₁₈) 에 붙은 Na–PC 착물로 읽으면 PC 가 NaCO₃ + C₃H₆ 로 깨지는 1전자 반응은 +4.05 ~ +23.90, Na₂CO₃ + C₃H₆ 로 깨지는 2전자 반응은 −0.36 ~ −44.29 kcal/mol 이다 (B3LYP/6-31G · SMD · ΔG 298.15 K | DFT | 2026-12-30 | 🖼 38 |
 | `kumar2016_ec_vc_fec_reduction_na_ion_sei_dft` | EC–Na⁺ 에 전자 하나를 넣는 자유 에너지는 연속 용매 속 −52.65 kcal/mol, C_E–O_C 고리 열림 장벽은 4.50 kcal/mol 이다 — 다만 가장 낮은 상태는 전자가 EC 가 아니라 소듐에 앉은 꼴이고, 첨가제 이합체와 용매화 값은 기체 상태다 — Kumar et al. (Chem. Mater. 2 | DFT | 2026-12-30 | 🖼 34 |
