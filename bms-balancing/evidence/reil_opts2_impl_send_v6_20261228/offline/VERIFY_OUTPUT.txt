@@ -1,0 +1,26 @@
+# 0) 해석기 (주 세션 · 2026-12-30 · 저장소 밖 새 빈 폴더에서 · 빌더는 git 객체를 읽기만)
+$ command -v python3 ; python3 --version
+/usr/local/bin/python3
+Python 3.13.18
+
+# 1) 다시 만들기 (같은 설정 · 같은 대상 커밋 → 같은 바이트여야 한다)
+$ python3 -I build_offline_generic.py CONFIG.json REIL-COBYQA-OPTS-IMPL-v6_offline_acfdc77.zip
+zip 7841131 07d944439e837067906c41c4e9f35c057d73248ddd4737ca75b91198d91eeaee · files 274 · trees 32 · raw bytes 59754372
+$ python3 -I build_offline_generic.py CONFIG.json REBUILT.zip
+zip 7841131 07d944439e837067906c41c4e9f35c057d73248ddd4737ca75b91198d91eeaee · files 274 · trees 32 · raw bytes 59754372
+rc=0
+REBUILT == 발송 ZIP: 같음
+
+# 2) 검토자 절차 (README 확인 1–4 · 새 빈 폴더 · 저장소 밖)
+$ python3 -I verify_offline.py REIL-COBYQA-OPTS-IMPL-v6_offline_acfdc77.zip WORKDIR
+1 commit ok acfdc775338c33a653278e99ed06e147c6d40204
+2 trees ok 32
+3 files ok 274
+4 chains ok
+4' ls-tree root lines 43
+package 7841131 07d944439e837067906c41c4e9f35c057d73248ddd4737ca75b91198d91eeaee
+rc=0
+
+# 3) 자료 안 (주 세션 · 읽기만): 폴더 15 개의 파일 수 = 대상 커밋의 파일 수 · 파일 274 개의 바이트 = 대상 커밋 · 요청서 sha256 cf352a6a… · 바꿀 파일 12 개 (스크립트 7 · 시험 5) 의 크기와 sha256 = 요청서 §2 · 제외 대상 (util · 실자료 · reviews/) 0 · ZIP 안의 MANIFEST.json · README_OFFLINE.md · TREES.txt = 이 폴더의 같은 이름 파일
+# 4) 푼 자리에서 근거 도구 (주 세션 · 시스템 파이썬 3.11 · 검토자는 돌리지 않는다): replay_v6.py · checks_table_v6.py --cobyqa DIR --write · filter_v6.py · field_table_v6.py --write · copies_v6.py --write · random_runs_v6.py · facts_v6.py --write · judge_model_v6.py · field_table_v6.py --shape · against_v5.py · cases_v6.py · field_table_v6.py --checks → 보존한 출력과 같은 바이트 · 비우고 새로 쓴 표 넷 (FIELD_TABLE_v6.json · COPIES_v6.json · FACTS_v6.json · CHECKS_v6.json) 도 같은 바이트 (FACTS_v6.json 은 맨 위 이름만 남기고 비웠다 — 지우고 쓰면 값은 같고 그 이름의 차례만 달라질 수 있다) (facts_v6.py --pieces 는 오래 걸려 빼고 돌렸다 — 읽는 파일이 facts_v6.py 와 같다 · 시간을 재는 cost_v6.py 는 돌릴 때마다 값이 다르다 · checks_table_v6.py 의 DIR 은 설치된 SciPy 1.17.1 의 cobyqa 폴더 — 글로 읽기만 했다) · check_request.py → rc 0 · 확인 5773 · 문제 0 (이 자리에 없어 바이트를 보지 못한 것 ['reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt'])
+#    묶음을 두 번 만들었다: 앞의 도구들은 앞 묶음 (7,825,827 B · sha256 baab975a… · 파일 273) 을 푼 자리에서 돌렸다. 거기서 check_request.py 는 rc 1 이었다 — 요청서 §6-1 이 이름을 쓰는 00_judge.py 가 묶음에 없다는 문제 1. 그래서 그 파일 하나를 더해 다시 만들었고 (나머지 파일은 모두 같은 바이트 · MANIFEST 대조), 폴더의 파일 이름을 보는 도구는 check_request.py 하나라 그것만 새 묶음을 푼 자리에서 다시 돌렸다.
