@@ -7380,5 +7380,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area": {
+  "figures": 11,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }

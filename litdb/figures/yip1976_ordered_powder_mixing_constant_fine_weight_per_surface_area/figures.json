@@ -1,0 +1,280 @@
+{
+ "slug": "yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area",
+ "dpi": 400,
+ "maxpx": 2870,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 Ordered mixing of microfine salicylic acid with coarse sucrose crystals (체 구간 여섯 · 구간마다 세 값 · 표 전체)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.3,
+    45.4,
+    550.7,
+    288.9
+   ],
+   "w": 2870,
+   "h": 1353,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 (다른 글이 함께 들어감) 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "표 머리의 단위 · 여섯 구간 · 세 값씩 · 아래 괘선까지 열어 확인하고 54 값을 옮김"
+  },
+  {
+   "key": "t1_head",
+   "kind": "table",
+   "label": "1 (머리)",
+   "page": 2,
+   "file": "tab_1_head_units.png",
+   "caption": "Table 1 의 제목과 열 머리 — 자당 무게당 (×10⁻⁴) · 표면적당 (10⁻⁷ g cm⁻²) · 덮인 넓이 (%)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.3,
+    45.4,
+    550.7,
+    102.4
+   ],
+   "w": 2870,
+   "h": 317,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "단위 확인용 확대",
+   "viewed": true,
+   "viewed_how": "지수 −4 · −7 · −2 를 열어 확인"
+  },
+  {
+   "key": "t1_tail",
+   "kind": "table",
+   "label": "1 (끝 두 구간)",
+   "page": 2,
+   "file": "tab_1_rows_168_137.png",
+   "caption": "Table 1 의 168.0 · 137.5 µm 구간 — 표면적당 값이 자기 두 이웃 열과 맞지 않는 자리 (카드 §14)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.3,
+    223.0,
+    550.7,
+    288.9
+   ],
+   "w": 2870,
+   "h": 366,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "인쇄 숫자 확인용 확대",
+   "viewed": true,
+   "viewed_how": "7.37 ↔ 2.84 · 168.0 을 열어 확인"
+  },
+  {
+   "key": "txt_p202_title_intro",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p202_title_intro_ordered_mixing.png",
+   "caption": "제목 · 정렬 혼합 개념의 자리 (무작위화 [1] → 정렬 혼합 [2] → 지지 [3–5]). 마지막 줄 끝에 다음 문장의 첫 낱말이 걸린다",
+   "rotated_deg": 0,
+   "bbox": [
+    293.3,
+    546.8,
+    549.0,
+    638.7
+   ],
+   "w": 1422,
+   "h": 512,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p202_condition",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p202_condition_constant_weight_per_unit_area.png",
+   "caption": "정렬 혼합의 기본 원리 · 붙는 힘의 후보 · ★ 조건 문장 (표면적당 고운 가루 무게가 일정해야) · 재료와 1 : 1,000. 첫 줄 앞에 앞 문장의 끝이 걸린다",
+   "rotated_deg": 0,
+   "bbox": [
+    293.3,
+    629.3,
+    549.0,
+    729.4
+   ],
+   "w": 1422,
+   "h": 558,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p202_p203_method",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p202_p203_method_cube_mixer_6h_sieve_assay.png",
+   "caption": "방법 전부: Revolvo-Cube 6 h → 체 분류 → 50 % 에탄올에 녹여 정량 (두 쪽에 걸친 두 조각을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    293.3,
+    727.8,
+    549.0,
+    759.3
+   ],
+   "w": 1440,
+   "h": 291,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 · 두 조각을 이어 붙임",
+   "parts": [
+    [
+     1,
+     293.3,
+     727.8,
+     549.0,
+     759.3
+    ],
+    [
+     2,
+     31.0,
+     314.9,
+     290.0,
+     335.4
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p203_result",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p203_result_constant_within_error_2p5pct_coated.png",
+   "caption": "결과: 표면적당 무게는 실험 오차 안에서 일정 (정육면체 가정) · 덮인 넓이 ≈2.5 %",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    334.8,
+    290.0,
+    405.1
+   ],
+   "w": 1440,
+   "h": 391,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p203_segregation",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p203_no_segregation_finest_sieve.png",
+   "caption": "체 분류 때 분리가 보이지 않음 — 가장 고운 체를 지난 것이 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    404.0,
+    290.0,
+    435.0
+   ],
+   "w": 1440,
+   "h": 173,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p203_conclusion",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p203_conclusion_possibility_homogeneous.png",
+   "caption": "결론: 고른 혼합물을 만드는 정렬 혼합 공정의 가능성",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    433.9,
+    290.0,
+    483.7
+   ],
+   "w": 1440,
+   "h": 278,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p203_authors",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p203_authors_received_accepted.png",
+   "caption": "저자 · 소속 · 접수와 승인 날짜",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    483.1,
+    290.0,
+    563.4
+   ],
+   "w": 1440,
+   "h": 446,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "서지 근거",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p203_refs",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p203_references.png",
+   "caption": "참고문헌 1–5",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    563.9,
+    290.0,
+    599.9
+   ],
+   "w": 1440,
+   "h": 200,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "서지 근거",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "이 논문에는 그림이 없고 표가 하나다. 같은 쪽에 실린 다른 두 글의 그림 (도구가 자른 둘) 은 이 논문의 것이 아니어서 뺐다. 크롭에는 이 논문의 문장과 표만 들어 있다."
+}

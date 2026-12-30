@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 534편 · 생성 2026-12-30
+> digest 535편 · 생성 2026-12-30
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -473,7 +473,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (107편)
+## 기타 (108편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -579,6 +579,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes` | Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes — Xie et al. (Adv. Energy Mater. 2024, 14, 2304230) | DFT (VASP 6.3.0 · GGA-PBE · 표면 슬랩 + 쌍정 입계 '590 모형') + 문헌 탄성값 | 2026-12-06 | 🖼 20 |
 | `xu2026_dem_cnt_polymer_composite_conductivity` | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite — Xu et al. (Polymers and Polymer Composites 2026, 34: 1–17) | 모형 — 선형 섬유 = 구 요소 사슬 · coarse-grained MD (LAMMPS) 로 형상 생성 ·  | 2026-12-01 | 🖼 21 |
 | `yamamoto2020_operating_pressure_volume_variation_si_graphite_nmc_full_cell` | 황화물 유리 (75Li₂S·25P₂S₅) 전지를 300–330 MPa 로 만든 뒤 나사 틀로 75 ↔ 50 MPa 를 걸고 돌린 실험 — 양극 안의 응력은 재지도 셈하지도 않았고, 양극 균열은 75 MPa · 150 회 뒤 사진 두 장 (Si · 흑연 음극) 뿐이다 · 우리에게 쓸모 있는 것은 330 MPa 로 누른 SE | experiment (운전 스택압 15–80 MPa · 나사 틀 bolt holder · 황화물 유리 pow | 2026-12-27 | 🖼 35 |
+| `yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area` | 크기가 섞인 자당 결정 (체 구간 평균 137.5–462.5 µm) 에 2.6 µm 살리실산을 1 : 1,000 으로 6 h 섞어 체로 가르니 살리실산의 무게가 결정의 겉넓이를 거의 따라간다 — 다섯 구간 (무게의 96.7 %) 은 겉넓이당 1.10 배 안, 가장 큰 462.5 µm (3.3 %) 만 23 % 낮고 저자는 | experiment (powder mixing — ordered mixing of a fine cohesiv | 2026-12-30 | 🖼 11 |
 | `yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration` | 큰 입자 50 µm (AM) + 작은 입자 12.5 µm (SE) 층을 눌러 가며 옆으로 끈 DEM — 옆 속도를 누름 속도의 5 배로 올려도 고르게 섞인 층의 밀도는 1–10 MPa 에서 ≈0.02 g/cm³ (상대밀도 ≈0.7 %p) 만 오르고 20 MPa 위에서는 차가 없으며 [판독], 층으로 나눠 넣은 AM 과 S | DEM (EDEM 2021.1 · Hertz–Mindlin + JKR 탄성 접촉 · 큰 입자 50 µm +  | 2026-12-30 | 🖼 49 |
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | 후막(80 µm · 6 mAh/cm²) NMC811 양극을 PFIB-SEM 으로 전(全)두께 3D 실측 → 그 복셀을 그대로 4D(공간+시간) Newman 모델에 넣어 열화 기전 규명 — Zhang & Chouchane / Meng (UCSD) + Franco (LRCS) (Joule 2023) | exp (PFIB-SEM 3D 대용적 + cryo-(S)TEM/EDX + 코인셀) + 3D-resolved  | 2026-08-19 | 🖼 19 |
 | `zhang2026_polymer_electrolyte_modeling_perspective` | 고분자계 전해질 (SPE · 겔 · 이온겔 · 복합) 모델링을 고르는 틀 — 목적 (기전 · 예측 · 선별/최적화 · 신호 분류) × 근거 (물리 · 데이터 · 혼성) × 결합도 (비결합 · 뭉뚱그림 · 약결합 · 완전결합) × 축척 (분자 · 메조 · 연속체/소자 · 신호/데이터) · 이온겔 모델 연구 24 편 지도 = | perspective (모델링 방법론 틀 · 고분자계 전해질 · 이온겔 문헌 지도 · 복합전극 microst | 2026-10-13 | 🖼 7 |
