@@ -1,0 +1,145 @@
+state,route,quantity,unit,gas,solution,source,note
+PC-IN1,P1,relative energy (gas dE / solution dGsol),kcal/mol,0.000,0.000,Fig 1; Fig S1,Na+-PC + e- (reference)
+PC-IN2,P1,relative energy (gas dE / solution dGsol),kcal/mol,-84.678,-49.874,Fig 1; Fig S1,after 1st electron
+PC-TS3,P1,relative energy (gas dE / solution dGsol),kcal/mol,-72.982,-39.881,Fig 1; Fig S1,TS of C4-O3 cleavage
+PC-IN4,P1,relative energy (gas dE / solution dGsol),kcal/mol,-99.566,-68.043,Fig 1; Fig S1,ring-opened radical anion
+PC-IN5,P1,relative energy (gas dE / solution dGsol),kcal/mol,-133.743,-66.834,Fig 1; Fig S1,after 2nd electron; SI Fig S3 shows NaCO3- + propene
+PC-IN6,P1,relative energy (gas dE / solution dGsol),kcal/mol,-247.432,-236.445,Fig 1; Fig S1,after adding Na+; Na2CO3 + propene
+PC-TS7,P2,relative energy (gas dE / solution dGsol),kcal/mol,-47.657,,Fig S1,TS of C2-O1 cleavage
+PC-IN8,P2,relative energy (gas dE / solution dGsol),kcal/mol,-82.552,,Fig S1,2-methyloxirane + CO2 (bent 1.240/1.242 A in Fig S3) + Na
+FEC-IN1,F1,relative energy (gas dE / solution dGsol),kcal/mol,0.000,0.000,Fig 2; Fig S2,Na+-FEC + e- (reference)
+FEC-IN2,F1,relative energy (gas dE / solution dGsol),kcal/mol,-88.410,-53.822,Fig 2; Fig S2,after 1st electron
+FEC-TS3,F1,relative energy (gas dE / solution dGsol),kcal/mol,-81.360,-47.228,Fig 2; Fig S2,TS of C2-O3 cleavage
+FEC-IN4,F1,relative energy (gas dE / solution dGsol),kcal/mol,-90.314,-55.147,Fig 2; Fig S2,ring-opened (acyl side); SI Fig S4 shows no C4-F7 bond line or length
+FEC-TS5,F1,relative energy (gas dE / solution dGsol),kcal/mol,-83.784,-49.345,Fig 2; Fig S2,TS of C4-F7 cleavage
+FEC-IN6,F1,relative energy (gas dE / solution dGsol),kcal/mol,-87.172,-52.828,Fig 2; Fig S2,NaF still attached (Na-F 2.013 A)
+FEC-IN7,F1,relative energy (gas dE / solution dGsol),kcal/mol,-67.658,-13.485,Fig 2; Fig S2,NaF removed and reoptimized (+ NaF)
+FEC-TS8,F1,relative energy (gas dE / solution dGsol),kcal/mol,-61.387,-8.702,Fig 2; Fig S2,TS of C5-O1 cleavage (CO2 loss)
+FEC-IN9,F1,relative energy (gas dE / solution dGsol),kcal/mol,-100.742,-53.958,Fig 2; Fig S2,CO2 + CH2CHO radical + NaF
+FEC-TS10,F2,relative energy (gas dE / solution dGsol),kcal/mol,-76.542,-43.683,Fig 2; Fig S2,TS of C5-O1 cleavage
+FEC-IN11,F2,relative energy (gas dE / solution dGsol),kcal/mol,-107.798,-75.087,Fig 2; Fig S2,ring-opened (alkyl side)
+FEC-IN12,F2,relative energy (gas dE / solution dGsol),kcal/mol,-198.837,-129.476,Fig 2; Fig S2,after 2nd electron; SI Fig S4 shows F detached next to Na
+FEC-TS13,F2,relative energy (gas dE / solution dGsol),kcal/mol,-116.989,-48.588,Fig 2; Fig S2,TS of C4-O3 cleavage
+FEC-IN14,F2,relative energy (gas dE / solution dGsol),kcal/mol,-141.422,-72.996,Fig 2; Fig S2,NaCO3- + fluoroethene
+FEC-IN15,F2,relative energy (gas dE / solution dGsol),kcal/mol,-253.135,-196.275,Fig 2; Fig S2,after adding Na+; Na2CO3 + fluoroethene
+FEC-TS16,F3,relative energy (gas dE / solution dGsol),kcal/mol,-48.680,,Fig S2,TS of C2-O1 cleavage (CO loss)
+FEC-IN17,F3,relative energy (gas dE / solution dGsol),kcal/mol,-49.844,,Fig S2,CO + OCH2CHO radical
+FEC-TS18,F4,relative energy (gas dE / solution dGsol),kcal/mol,-73.141,,Fig S2,TS of C4-O3 cleavage
+FEC-IN19,F4,relative energy (gas dE / solution dGsol),kcal/mol,-102.959,,Fig S2,ring-opened (CHF side)
+FEC-IN20,F4,relative energy (gas dE / solution dGsol),kcal/mol,-114.720,,Fig S2,after 2nd electron; C-F 1.388 A kept
+FEC-TS21,F5,relative energy (gas dE / solution dGsol),kcal/mol,-49.792,,Fig S2,TS of HF elimination
+FEC-IN22,F5,relative energy (gas dE / solution dGsol),kcal/mol,-149.629,,Fig S2,"VC (vinylene carbonate) - Na, HF lost"
+DFEC-IN1,D1,relative energy (gas dE / solution dGsol),kcal/mol,0.000,0.000,Fig 3,Na+-DFEC (trans) + e- (reference)
+DFEC-IN2,D1,relative energy (gas dE / solution dGsol),kcal/mol,-87.092,-53.388,Fig 3,after 1st electron
+DFEC-TS3,D1,relative energy (gas dE / solution dGsol),kcal/mol,-71.967,-39.376,Fig 3,TS of C4-O3 cleavage
+DFEC-IN4,D1,relative energy (gas dE / solution dGsol),kcal/mol,-104.074,-70.743,Fig 3,ring-opened (CHF side)
+DFEC-IN5,D1,relative energy (gas dE / solution dGsol),kcal/mol,-111.347,-41.857,Fig 3,after 2nd electron; both C-F kept
+DFEC-TS6,D1,relative energy (gas dE / solution dGsol),kcal/mol,-109.766,-41.018,Fig 3,TS of C5-O1 cleavage
+DFEC-IN7,D1,relative energy (gas dE / solution dGsol),kcal/mol,-129.214,-60.705,Fig 3,NaCO3- + difluoroethene
+DFEC-IN8,D1,relative energy (gas dE / solution dGsol),kcal/mol,-159.686,-102.782,Fig 3,after adding Na+; Na2CO3 + difluoroethene
+DFEC-TS9,D2,relative energy (gas dE / solution dGsol),kcal/mol,-64.409,-31.559,Fig 3,TS of C2-O3 cleavage
+DFEC-IN10,D2,relative energy (gas dE / solution dGsol),kcal/mol,-93.276,-58.599,Fig 3,ring-opened (acyl side); SI Fig S5 (as IN9) shows no C4-F7 bond line or length
+DFEC-TS11,D2,relative energy (gas dE / solution dGsol),kcal/mol,-84.347,-50.148,Fig 3,TS of C4-F7 cleavage
+DFEC-IN12,D2,relative energy (gas dE / solution dGsol),kcal/mol,-86.663,-51.596,Fig 3,NaF attached (Na-F 2.074 A)
+DFEC-IN13,D2,relative energy (gas dE / solution dGsol),kcal/mol,-63.845,-9.743,Fig 3,NaF removed and reoptimized (+ NaF)
+DFEC-TS14,D2,relative energy (gas dE / solution dGsol),kcal/mol,-57.896,-4.902,Fig 3,TS of C5-O1 cleavage (CO2 loss)
+DFEC-IN15,D2,relative energy (gas dE / solution dGsol),kcal/mol,-101.980,-50.275,Fig 3,CO2 + CHFCHO radical + NaF
+DFEC-TS16,D3,relative energy (gas dE / solution dGsol),kcal/mol,-53.060,-0.859,Fig 3,TS of C2-O1 cleavage (CO loss)
+DFEC-IN17,D3,relative energy (gas dE / solution dGsol),kcal/mol,-59.774,-19.719,Fig 3,CO + OCHFCHO radical + NaF
+DFEC-IN18,D3,relative energy (gas dE / solution dGsol),kcal/mol,-124.387,-57.262,Fig 3,after 2nd electron; SI Fig S5 (as IN17) both C=O 1.222 A; F half hidden behind C with no length printed
+DFEC-IN19,D3,relative energy (gas dE / solution dGsol),kcal/mol,-134.160,-76.969,Fig 3,after adding Na+; glyoxal + 2 NaF + CO
+PC-IN2 -> PC-IN4,,activation barrier (gas dE / solution dGsol),kcal/mol,11.696,9.993,Table 3,matches PC-TS3 - PC-IN2 in the profile
+FEC-IN2 -> FEC-IN4,,activation barrier (gas dE / solution dGsol),kcal/mol,7.050,6.594,Table 3,matches FEC-TS3 - FEC-IN2 in the profile
+FEC-IN4 -> FEC-IN6,,activation barrier (gas dE / solution dGsol),kcal/mol,6.530,5.802,Table 3,matches FEC-TS5 - FEC-IN4 in the profile
+FEC-IN7 -> FEC-IN9,,activation barrier (gas dE / solution dGsol),kcal/mol,6.271,4.783,Table 3,matches FEC-TS8 - FEC-IN7 in the profile
+FEC-IN2 -> FEC-IN11,,activation barrier (gas dE / solution dGsol),kcal/mol,11.868,10.139,Table 3,matches FEC-TS10 - FEC-IN2 in the profile
+FEC-IN12 -> FEC-IN14,,activation barrier (gas dE / solution dGsol),kcal/mol,81.848,80.888,Table 3,matches FEC-TS13 - FEC-IN12 in the profile
+DFEC-IN2 -> DFEC-IN4,,activation barrier (gas dE / solution dGsol),kcal/mol,15.125,14.012,Table 3,matches DFEC-TS3 - DFEC-IN2 in the profile
+DFEC-IN5 -> DFEC-IN7,,activation barrier (gas dE / solution dGsol),kcal/mol,1.581,0.839,Table 3,matches DFEC-TS6 - DFEC-IN5 in the profile
+DFEC-IN2 -> DFEC-IN10,,activation barrier (gas dE / solution dGsol),kcal/mol,22.683,21.829,Table 3,matches DFEC-TS9 - DFEC-IN2 in the profile
+DFEC-IN10 -> DFEC-IN12,,activation barrier (gas dE / solution dGsol),kcal/mol,8.929,8.451,Table 3,matches DFEC-TS11 - DFEC-IN10 in the profile
+DFEC-IN13 -> DFEC-IN15,,activation barrier (gas dE / solution dGsol),kcal/mol,5.949,4.841,Table 3,matches DFEC-TS14 - DFEC-IN13 in the profile
+DFEC-IN13 -> DFEC-IN17,,activation barrier (gas dE / solution dGsol),kcal/mol,10.785,8.884,Table 3,matches DFEC-TS16 - DFEC-IN13 in the profile
+PC,,E0 vs Na/Na+ (bare molecule),V,,0.97,Table 1,absolute Na/Na+ 1.73 V
+Na+-PC,,E0 vs Na/Na+ (Na+ complex),V,,1.66,Table 1,absolute Na/Na+ 1.73 V; not consistent with Fig 1-3 first step (see card)
+FEC,,E0 vs Na/Na+ (bare molecule),V,,1.37,Table 1,absolute Na/Na+ 1.73 V
+Na+-FEC,,E0 vs Na/Na+ (Na+ complex),V,,1.83,Table 1,absolute Na/Na+ 1.73 V; not consistent with Fig 1-3 first step (see card)
+DFEC,,E0 vs Na/Na+ (bare molecule),V,,1.35,Table 1,absolute Na/Na+ 1.73 V
+Na+-DFEC,,E0 vs Na/Na+ (Na+ complex),V,,1.89,Table 1,absolute Na/Na+ 1.73 V; not consistent with Fig 1-3 first step (see card)
+PC,,E0 vs Li/Li+ (bare molecule),V,,1.31,p.3,absolute Li/Li+ 1.39 V
+PC,,HOMO energy,eV,-8.364,,Table 1,phase not stated
+PC,,LUMO energy,eV,-0.599,,Table 1,phase not stated
+FEC,,HOMO energy,eV,-8.974,,Table 1,phase not stated
+FEC,,LUMO energy,eV,-0.641,,Table 1,phase not stated
+DFEC,,HOMO energy,eV,-9.467,,Table 1,phase not stated
+DFEC,,LUMO energy,eV,-0.659,,Table 1,phase not stated
+PC-IN1,,"""bond order"" C4-C5",-,1.987,,Table 2,as printed
+PC-IN2,,"""bond order"" C4-C5",-,0.994,,Table 2,as printed
+PC-IN1,,"""bond order"" C4-O3",-,1.978,,Table 2,as printed
+PC-IN2,,"""bond order"" C4-O3",-,0.991,,Table 2,as printed
+PC-IN1,,"""bond order"" C5-O1",-,1.982,,Table 2,as printed
+PC-IN2,,"""bond order"" C5-O1",-,0.992,,Table 2,as printed
+PC-IN1,,"""bond order"" C2-O1",-,1.993,,Table 2,as printed
+PC-IN2,,"""bond order"" C2-O1",-,0.995,,Table 2,as printed
+PC-IN1,,"""bond order"" C2-O3",-,1.992,,Table 2,as printed
+PC-IN2,,"""bond order"" C2-O3",-,0.995,,Table 2,as printed
+PC-IN1,,bond length C2-O6,angstrom,1.218,,Fig S3,as printed
+PC-IN1,,bond length C2-O1,angstrom,1.327,,Fig S3,as printed
+PC-IN1,,bond length C2-O3,angstrom,1.322,,Fig S3,as printed
+PC-IN1,,bond length C5-O1,angstrom,1.455,,Fig S3,as printed
+PC-IN1,,bond length C4-O3,angstrom,1.474,,Fig S3,as printed
+PC-IN1,,bond length C4-C5,angstrom,1.536,,Fig S3,as printed
+PC-IN2,,bond length C2-O6,angstrom,1.199,,Fig S3,as printed
+PC-IN2,,bond length C2-O1,angstrom,1.348,,Fig S3,as printed
+PC-IN2,,bond length C2-O3,angstrom,1.344,,Fig S3,as printed
+PC-IN2,,bond length C5-O1,angstrom,1.442,,Fig S3,as printed
+PC-IN2,,bond length C4-O3,angstrom,1.456,,Fig S3,as printed
+PC-IN2,,bond length C4-C5,angstrom,1.534,,Fig S3,as printed
+FEC-IN1,,bond length C2-O6,angstrom,1.211,,Fig S4,as printed
+FEC-IN1,,bond length C2-O1,angstrom,1.322,,Fig S4,as printed
+FEC-IN1,,bond length C2-O3,angstrom,1.341,,Fig S4,as printed
+FEC-IN1,,bond length C5-O1,angstrom,1.452,,Fig S4,as printed
+FEC-IN1,,bond length C4-O3,angstrom,1.428,,Fig S4,as printed
+FEC-IN1,,bond length C4-C5,angstrom,1.528,,Fig S4,as printed
+FEC-IN1,,bond length C4-F7,angstrom,1.364,,Fig S4,as printed
+FEC-IN2,,bond length C2-O6,angstrom,1.194,,Fig S4,as printed
+FEC-IN2,,bond length C2-O1,angstrom,1.343,,Fig S4,as printed
+FEC-IN2,,bond length C2-O3,angstrom,1.367,,Fig S4,as printed
+FEC-IN2,,bond length C5-O1,angstrom,1.439,,Fig S4,as printed
+FEC-IN2,,bond length C4-O3,angstrom,1.405,,Fig S4,as printed
+FEC-IN2,,bond length C4-C5,angstrom,1.527,,Fig S4,as printed
+FEC-IN2,,bond length C4-F7,angstrom,1.379,,Fig S4,as printed
+FEC-TS3,,bond length C2-O6,angstrom,1.224,,Fig S4,as printed
+FEC-TS3,,bond length C2-O1,angstrom,1.372,,Fig S4,as printed
+FEC-TS3,,bond length C2-O3,angstrom,1.441,,Fig S4,as printed
+FEC-TS3,,bond length C5-O1,angstrom,1.429,,Fig S4,as printed
+FEC-TS3,,bond length C4-O3,angstrom,1.396,,Fig S4,as printed
+FEC-TS3,,bond length C4-C5,angstrom,1.526,,Fig S4,as printed
+FEC-TS3,,bond length C4-F7,angstrom,1.396,,Fig S4,as printed
+DFEC-IN1,,bond length C2-O6,angstrom,1.206,,Fig S5,as printed
+DFEC-IN1,,bond length C2-O1,angstrom,1.338,,Fig S5,as printed
+DFEC-IN1,,bond length C2-O3,angstrom,1.338,,Fig S5,as printed
+DFEC-IN1,,bond length C5-O1,angstrom,1.426,,Fig S5,as printed
+DFEC-IN1,,bond length C4-O3,angstrom,1.426,,Fig S5,as printed
+DFEC-IN1,,bond length C4-C5,angstrom,1.538,,Fig S5,as printed
+DFEC-IN1,,bond length C4-F7,angstrom,1.357,,Fig S5,as printed
+DFEC-IN2,,bond length C2-O6,angstrom,1.241,,Fig S5,as printed
+DFEC-IN2,,bond length C2-O1,angstrom,1.443,,Fig S5,as printed
+DFEC-IN2,,bond length C2-O3,angstrom,,,Fig S5,no bond line or length printed
+DFEC-IN2,,bond length C5-O1,angstrom,1.366,,Fig S5,as printed
+DFEC-IN2,,bond length C4-O3,angstrom,1.362,,Fig S5,as printed
+DFEC-IN2,,bond length C4-C5,angstrom,1.537,,Fig S5,as printed
+DFEC-IN2,,bond length C4-F7,angstrom,1.403,,Fig S5,as printed
+FEC-IN4,,bond length C4-O3,angstrom,1.250,,Fig S4,as printed
+FEC-IN4,,bond length C4-F7,angstrom,,,Fig S4,no bond line or length printed
+FEC-TS5,,bond length C4-O3,angstrom,1.294,,Fig S4,as printed
+FEC-IN11,,bond length C4-C5,angstrom,1.476,,Fig S4,as printed
+FEC-IN11,,bond length C4-F7,angstrom,1.427,,Fig S4,as printed
+FEC-IN12,,bond length C4-C5,angstrom,1.336,,Fig S4,as printed
+FEC-IN12,,bond length C4-F7,angstrom,,,Fig S4,no bond line or length printed
+DFEC-IN5,,bond length C4-C5,angstrom,1.468,,Fig S5,as printed
+DFEC-IN5,,bond length C4-F7,angstrom,1.441,,Fig S5,as printed
+DFEC-IN5,,bond length C5-F8,angstrom,1.414,,Fig S5,as printed
+DFEC-IN10,,bond length C4-O3,angstrom,1.274,,Fig S5 (as IN9),as printed
+DFEC-IN10,,bond length C4-F7,angstrom,,,Fig S5 (as IN9),no bond line or length printed
+DFEC-TS11,,bond length C4-O3,angstrom,1.281,,Fig S5 (as TS10),as printed
