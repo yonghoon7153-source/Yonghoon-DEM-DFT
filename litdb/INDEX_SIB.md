@@ -1,18 +1,19 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 44편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 45편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## 연속체 · COMSOL 모형 (반응식 · 매개변수) (7편)
+## 연속체 · COMSOL 모형 (반응식 · 매개변수) (8편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `attia2019_carbon_black_sei_growth_model_experiment_part1` | 카본블랙 (Super P) / 리튬 셀의 2회에서 SEI 로 간 전하는 거의 리튬을 넣을 때 쌓이고, 그 평균 속도는 전류를 따라 는다 (기울기 0.11 ± 0.01). 다만 전류의 '늘 11 %' 는 아니고 C/100 에서 27 % · C/5 에서 12 % 이며 (그림 판독 · 카드 산술), 0.1 V 에 붙잡으면 빼는 | exp | 2026-12-31 | 🖼 28 |
+| `chayambuka2022_sib_physics_based_model_part1_parameters` | 하드카본 ∥ NVPF 소듐 셀의 모형 (P2D) 에 넣을 값을 실험으로 뽑은 1부다 (1 M NaPF₆ · EC:PC 무게 1:1 · 첨가제 없음 · 25 °C) — 두께 · 반지름 · EMF · 최대 농도와, GITT 곡선에 모형을 맞춰 뽑은 확산 계수 · 속도 상수. SEI 의 반응 · 두께 · 저항 · 녹음은 값도  | exp | 2026-12-31 | 🖼 46 |
 | `das2019_carbon_black_sei_growth_model_kinetics_part2` | 카본 블랙 위 리튬 SEI 의 둘째 사이클 자람 — 전자 전도도를 (SEI 속 Li⁺ 농도)² 로 둔 연속체 모형이 매개변수 한 벌로 C/100–C/5 의 '넣을 때만 자라는' 비대칭을 그려 낸다 (R² 0.67–0.88). 다만 맞춘 실험과 견준 실험이 같고, 인쇄된 식만으로는 그림 6a 의 두 전류의 비와 부호가 되살 | continuum | 2026-12-31 | 🖼 45 |
 | `ekstrom2015_sei_capacity_fade_growth_model_graphite_lfp` | 저장과 1C 순환의 용량 손실을 식 하나 (식 20) 로 낸 0차원 SEI 성장 모형 (리튬 · 상용 흑연/LiFePO₄ · 25 와 45 °C) — 온도마다 네 값 (α · J · f · H) 을 맞춰 선을 잘 그리지만, SEI 반응의 평형 전위를 임의로 0 V 에 두어 환원 전위와 반응 속도가 J 하나에, 용매 확산  | continuum | 2026-12-31 | 🖼 48 |
 | `roeder2017_multiscale_sei_film_growth_kmc_continuum` | 흑연 입자 하나의 연속체 모형에 막이 자라는 격자 kMC 를 시간마다 이어 리튬 셀의 첫 충전을 푼 틀이다 — 카드 산술로는 평탄역의 자리를 빌려 온 DFT 장벽 하나 (42.68 kJ/mol) 와 출처 없는 앞 계수가 정하고, 0 V 의 막 두께 32 nm 는 '알맞은 두께가 나오게' 고른 전자 누설 값이 정하며, 그림 | continuum+kMC | 2026-12-31 | 🖼 43 |
