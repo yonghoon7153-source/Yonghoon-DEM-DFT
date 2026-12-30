@@ -33745,7 +33745,8 @@
    "note": "고치지 않음 — 실리는 힘을 재면 5 MPa 에서 0.045 칸 · 20 MPa 에서 0.006 칸 → ③ · ④ 의 압력에서 걸리지 않음 (`docs/reviews/mpm3d_base_repro_20261230/tilt_press.txt`).",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a2_local_gap.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 실리는 힘을 재면 5 MPa 에서 0.045 칸 · 20 MPa 에서 0.006 칸 → ③ · ④ 의 압력에서 걸리지 않음 (`docs/reviews/mpm3d_base_repro_20261230/tilt_press.txt`)."
   },
   {
    "id": "MB30A-P203",
@@ -33861,7 +33862,8 @@
    "note": "고치지 않음 — 적기만 하는 선.  꼭 그 값이 나오면 글대로 안으로 적는다.",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/check_c_stage4_judge.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 적기만 하는 선.  꼭 그 값이 나오면 글대로 안으로 적는다."
   },
   {
    "id": "MB30A-P211",
@@ -33971,7 +33973,8 @@
    "note": "고치지 않음 — 정의다.  0.426 은 이 정의의 문턱이라고 적는다.",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a3_plasticity.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 정의다.  0.426 은 이 정의의 문턱이라고 적는다."
   },
   {
    "id": "MB30A-P303",
@@ -33984,7 +33987,8 @@
    "note": "고치지 않음 — 두 값을 섞어 쓰지 않는다 (읽는 값은 안쪽 기공).",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_a4_readings.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 두 값을 섞어 쓰지 않는다 (읽는 값은 안쪽 기공)."
   },
   {
    "id": "MB30A-P304",
@@ -33997,7 +34001,8 @@
    "note": "고치지 않음 — 얇은 활물질 판을 쓰면 짝마다의 마찰로 들어간다.",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/attack_b_shear_dev.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 얇은 활물질 판을 쓰면 짝마다의 마찰로 들어간다."
   },
   {
    "id": "MB30A-P305",
@@ -34010,7 +34015,8 @@
    "note": "고치지 않음 — 답이 바뀌지 않는 문구.",
    "evidence_tests": [
     "docs/reviews/agy_mpm3d_base_evidence_20261230/check_c_stage4_judge.py"
-   ]
+   ],
+   "decision_note": "고치지 않음 — 답이 바뀌지 않는 문구."
   },
   {
    "id": "MB30A-P306",
@@ -34323,6 +34329,20 @@
    "opened_in": "docs/design_basis.md",
    "title": "믹서 발표 글 (리포 밖) 에 가정과 셈의 정의를 효과처럼 적었다 — ① 비코팅 활물질의 부착력을 근거 지도 M1c 의 표지 (\"아주 약한 부착 가정\") 없이 적음 · 우리 그룹의 계산값 (전해질끼리의 1.3 배) 이 반대쪽인데 지도에도 없었음 ② 껍질을 알마다 똑같이 둔 몫을 \"고르게 나뉜다\" 로 적음 ③ 껍질이 든 '닿은 전해질' 을 껍질 표지 없이 적음",
    "note": "발표 글 셋을 고쳐 드림 (12-30 14:00) · README §2-5 에 껍질을 뺀 값 · 지도 M1c 에 우리 그룹 값.  배운 것 = 발표 글의 숫자마다 '가정이 만든 몫' 을 빼면 얼마인지 먼저 세고, 지도의 표지를 글에 옮긴다.  닫는 조건 = 실제 표면의 부착력 (계산 또는 측정) 을 넣어 표면만 바꾼 계산을 다시 읽는 것."
+  },
+  {
+   "id": "SELF-288",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "본 세션 (12-30 밤 · 서버 블록을 등록 크기의 시험 침대로 돌려 보다가)",
+   "opened_in": "docs/data/suyoung_3d_contact_area_20261230/README.md",
+   "title": "접촉 넓이를 읽는 도구가 다른 알갱이 속으로 두 칸보다 깊이 들어간 겉면 점을 빈 겉면으로 셌다 — 같은 모양의 침대에서 피복이 8 칸 16.6 % · 14 칸 11.6 % 로 갈렸다.  같은 커밋의 '일부러 낸 고장 16 가지 모두 빨강 · 고장 없는 사본은 통과' 도 그 커밋의 파일로는 되풀이되지 않는다 (사본 옆에 읽는 스크립트가 없어 고장 없는 사본도 빨강)",
+   "note": "깊이 들어간 점도 닿은 것으로 세고 그 수 (deep_points) 를 함께 낸다.  같은 시험 침대 = 8 칸 20.4 · 14 칸 20.3 %.  유한요소와 맞춘 표는 바이트까지 그대로 · 6 칸 침대 가운데 이어 붙인 둘만 18.2 → 18.3 % (길 잃은 점 셋).  고장 돌리기를 고쳐 18 가지 모두 빨강 · 사본은 초록.  배운 것 = 도구를 다 만든 뒤에 시험을 더했으면 고장 돌리기도 그 판으로 다시 돌리고, 격자만 다른 같은 모양으로 먼저 읽어 본다.",
+   "claimed_fixed_sha": "16ad2191d",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_contact_area.py"
+   ]
   }
  ]
 }
