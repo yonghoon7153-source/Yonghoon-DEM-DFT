@@ -7760,5 +7760,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "landesfeind2021_lipf6_napf6_transport_properties_electrolyte": {
+  "figures": 41,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
