@@ -7456,5 +7456,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark": {
+  "figures": 45,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
