@@ -1,0 +1,80 @@
+{
+ "schema": "li2s_big_plan/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "cap": {
+  "decision": "D-2026-12-28-li2s-stage2-dft-check",
+  "hours": 4,
+  "of_hours": 60
+ },
+ "stage1": {
+  "raw": "db/raw/li2s_cathode_doping_stage1_2026_12_28/kgy_END_0",
+  "sha256sums": "3251cf00a4e98822150464acd725aee1de150b08afd281d306139c1531e33d42",
+  "plan": "4186b1c7757d69f2b96666e3a7a8a573b1e3c2cae4de8c78ff72ef97646d6700"
+ },
+ "cell": 4,
+ "dopants": [
+  {
+   "key": "Zn_8c",
+   "k_V": 1,
+   "n": 18,
+   "orbits": "fc1244188cd605ed",
+   "stage1": "8c+1V|n4|X-|V064"
+  },
+  {
+   "key": "Al_8c",
+   "k_V": 2,
+   "n": 491,
+   "orbits": "642cea005bf4bea5",
+   "stage1": "8c+2V|n4|X-|V064.069"
+  },
+  {
+   "key": "Ga_8c",
+   "k_V": 2,
+   "n": 491,
+   "orbits": "642cea005bf4bea5",
+   "stage1": "8c+2V|n4|X-|V064.069"
+  },
+  {
+   "key": "Mg_8c",
+   "k_V": 1,
+   "n": 18,
+   "orbits": "fc1244188cd605ed",
+   "stage1": "8c+1V|n4|X-|V065"
+  },
+  {
+   "key": "Cl_4a",
+   "k_V": 1,
+   "n": 8,
+   "orbits": "cc070169462b983d",
+   "stage1": "4a+1V|n4|X-|V000"
+  },
+  {
+   "key": "Br_4a",
+   "k_V": 1,
+   "n": 8,
+   "orbits": "cc070169462b983d",
+   "stage1": "4a+1V|n4|X-|V000"
+  }
+ ],
+ "n_configs": 1034,
+ "relax": {
+  "fmax_eV_A": "0.05",
+  "steps": 1500
+ },
+ "neb": {
+  "spring_eV_A2": "0.1",
+  "fmax_eV_A": "0.03",
+  "steps": "1500",
+  "band_fmax_eV_A": "0.05",
+  "n_images_total": "9",
+  "D01": "interior",
+  "D02": "staged",
+  "D03": "improvedtangent",
+  "D04": "union"
+ },
+ "rules": {
+  "same_eV": "0.01",
+  "near_eV": "0.1",
+  "tie_eV": "0.05"
+ }
+}

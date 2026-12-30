@@ -1,0 +1,7 @@
+{
+ "schema": "li2s_big_run/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "59abd5be57894e2828818c77124e3e19fc48582b1c32f211e05dc6a16e413a54",
+ "tool": "92cdac2b68c2e2e2",
+ "created": "2026-12-30T14:22:42"
+}
