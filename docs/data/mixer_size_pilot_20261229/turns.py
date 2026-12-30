@@ -24,7 +24,8 @@ def turn(fs, shell):
 
 
 if __name__ == '__main__':
-    a, b = (sorted(glob.glob(f'{S}/{r}/npz/*.npz')) for r in sys.argv[1:3]); fs = a[-200:] + b; shell = sys.argv[1].startswith('X')
+    a, b = (sorted(glob.glob(f'{S}/{r}/npz/*.npz')) for r in sys.argv[1:3]); last = int(np.load(a[-1])['step']); shell = sys.argv[1].startswith('X')
+    fs = a[-200:] + [f for f in b if int(np.load(f)['step']) > last]                  # 마지막 체크포인트가 끝보다 앞이면 뒤 런의 첫 장들이 겹친다 (SE4 · SE3)
     assert len({int(np.load(q)['step']) - int(np.load(p)['step']) for p, q in zip(fs, fs[1:])}) == 1, '장 사이의 걸음이 고르지 않다'
     print('바퀴 | 뭉침 접촉 SE없는9um | 9um 변동계수 하위10% | 20um 구역 (무작위)')
     for k in range(len(fs) // 100):
