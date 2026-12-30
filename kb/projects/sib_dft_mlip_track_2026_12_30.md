@@ -3,7 +3,7 @@ title: SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT
 date: 2026-12-30
 updated: 2026-12-31
 tags: [sib, sodium-ion, sei, dft, mlip, track-hub]
-status: 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문 47 편 가운데 28 편의 카드가 들어왔다 · 둘째 계산 (Na⁺ 둘레) 설계 중 · 결과로 쓰는 계산 0 건
+status: 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 받을 논문 52 편 가운데 41 편의 카드가 들어왔다 (12-31) · 둘째 계산 (Na⁺ 둘레) 은 작은 확인으로 줄인다 · 결과로 쓰는 계산 0 건
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -118,3 +118,8 @@ digest 에 꼭 적을 것 (계산 설계용. 원문에 없으면 '없음' 이라
    - ⚠ **어긋나 보이는 것 하나**: Dahbi 2016 (`dahbi2016_hard_carbon_pf6_fec_surface_layer_xps`). NaPF₆/PC 의 하드카본 셀에 FEC 를 넣으면 환원 봉우리가 0.96 V 에서 0.74 V 로 **내려간다** (미분 곡선 판독 · Na 금속을 상대로 둔 두 극 셀). 0.8 V 위의 전하가 줄고 0.8 – 0.6 V 의 전하가 그만큼 는다. 우리가 미리 본 답은 'FEC 가 PC 보다 높은 전위에서 먼저' 다. 저자는 이 단이 어느 분자의 것인지 정하지 못했다. 셀의 봉우리에는 먼저 생긴 막이 그다음 반응을 얼마나 막는지까지 들어 있다 (우리 풀이). 그래서 **계산한 전위의 차례를 셀 봉우리의 차례와 바로 견주지 않는다**.
    - Sharma 2026 (`sharma2026_realtime_gas_evolution_sei_chip_ec_ms_sib`): EC : DMC 에서 C₂H₄ 는 셀 전압 1.0 V 쯤부터 나와 0.49 V 에서 가장 많다 (판독). 그 전하는 첫 비가역 전하의 2 % 가 안 된다 (카드 산술). 기체의 양으로 '무엇이 주로 깨지나' 를 말하지 않는다.
    - 셋째 계산 (NMR) 에 주는 것: 계산한 ¹³C 이동은 에스터 · 아마이드의 카보닐에서 2 – 10 ppm 높고 (Atwi 2022 · `atwi2022_high_throughput_nmr_shift_prediction_liquid_solution` · 카보네이트는 그 집합에 없다), 기체로 셈한 리튬 알킬 탄산염에서 8 – 15 ppm 높다 (Michan 2016 · `michan2016_voltage_dependent_sei_silicon_nmr` · 중성 EC 는 0.3 ppm 안에서 맞는다). 가르려는 산물끼리는 1 – 2 ppm 차이다. 이온이 붙은 산물을 절대 이동 하나로 배정하지 않고, 같은 방법으로 낸 후보끼리의 차를 쓴다.
+5. 연속체 모형 (COMSOL 쪽) 에 값을 넘길 때 (38 – 41 번 · 12-31 에 읽음 · 넷 다 리튬 전지의 것이다). 첫 카드의 양 · 규칙은 바뀌지 않는다.
+   - **전위 하나만 넘기지 않는다.** 이 모형들에서 환원 전위와 속도 상수는 한 묶음으로만 결과에 든다. 전위를 0.1 V 올리는 것이 속도 상수를 49 배 (Weng 2023 · `weng2023_formation_sei_growth_model_multi_reaction` §1) 또는 7 배 (Das 2019 · `das2019_carbon_black_sei_growth_model_kinetics_part2` §3-4) 로 키우는 것과 똑같다 (두 값 모두 카드 산술). 그래서 전위 · 장벽 · 앞 계수 · 전자 수 · 온도를 한 벌로 넘긴다.
+   - **전위의 뜻부터 맞춘다.** 첫 카드의 값은 전자 하나를 받는 전위다. 모형의 값은 전자 둘로 산물까지 가는 반응의 것이거나 (Weng · 문헌에서 옮긴 0.8 · 1.35 V), 여러 반응을 묶어 맞춘 것이다 (Das · 0.73 V). 우리가 넘길 수 있는 것은 절대값이 아니라 분자끼리의 차다.
+   - **장벽의 오차가 크게 번진다.** Röder 2017 의 모형 (`roeder2017_multiscale_sei_film_growth_kmc_continuum` §1 · §3-5) 에서는 장벽 1 kcal/mol 이 전위의 평탄한 곳을 0.087 V 움직인다 (카드 산술). Na⁺ 곁 EC 의 고리 열림 장벽은 논문과 출발 상태에 따라 4.5 에서 14.3 kcal/mol 까지 갈린다 (`kumar2016_ec_vc_fec_reduction_na_ion_sei_dft` · `hankins2024_kmc_sei_growth_na_reaction_network`). 장벽을 넘길 때는 정의와 오차 폭을 같이 적는다.
+   - **SEI 가 녹는 항은 모형 셋 (38 · 39 · 41 번) 어디에도 없다.** 넷째 계산 (녹는 정도) 의 값을 쓰려면 모형에 항을 새로 넣어야 한다.
