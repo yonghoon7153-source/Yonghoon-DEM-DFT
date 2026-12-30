@@ -7,6 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 714건)
+- 2026-12-31 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문…
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` — agy (⚑보조) HB 회신 — 도펀트 금속의 자리의 눈금 (fc73cc0ab) — NO-GO · P0 셋 (늘어난 Li₇PS₆ 의 진동 · 부분합 A 는 상한이 아니다 · 격자 모형 B 기각) · P1 다섯 · P2 셋 · Q1–Q7 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
@@ -26,7 +27,6 @@
 - 2026-12-30 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨) · 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해')…
 - 2026-12-30 · `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
 - 2026-12-30 · `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나) · 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
-- 2026-12-30 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -838,7 +838,7 @@
 - `kb/projects/sdcp_phaseB_direction_2026_08_06.md` — 🎯 SDCP Phase-B 방향 정리 (2026-08-06)
 - `kb/projects/sdcp_v7c_structure_spectroscopy_report_2026_07_10.md` — SDCP v7c — 구조·분광 판정 보고 (입문자용 완전판)
 - `kb/projects/sei_products_2026_08_06.md` — SEI 분해상 6종 캠페인 — 확산장벽 · 형성전위 · 밴드갭
-- `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍)  (2026-12-30 · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문…)
+- `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍)  (2026-12-31 · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 논문…)
 - `kb/projects/sib_reduction_line_2026_12_30.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄  (2026-12-30 · 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 ·…)
 - `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-12-23 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…)
 - `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)  (2026-12-09 · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …)
