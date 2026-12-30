@@ -1,0 +1,63 @@
+DEVELOPMENT_DATA_ONLY. Public source contrasts in percent / percentage points unless CV or stated.
+C1-C3: d, onU, projected U/onU, U projected, C-U projected, U cl, N0 cl, C-U cl, U-N0 cl
+4 24.134280 0.272148 6.568103 0.627575 49.559716 39.910265 -0.989671 9.649451
+3 20.748979 0.362992 7.531724 0.637831 50.563572 39.772121 -0.083855 10.791451
+2 16.157160 0.544428 8.796416 1.360654 56.373296 37.840904 -0.850827 18.532392
+1 10.990000 1.117550 12.281877 4.481377 74.080000 38.440000 -1.820000 35.640000
+4->1 contrasts U,N0,U-N0 24.520284 -1.470265 25.990549
+1 um projected U,C from rounded on, original on, and 146 rpm rounded on (readback L60)
+12.281877 12.285660 6.396858
+16.763254 16.759952 9.787505
+100-row CSV aggregated vs public means
+U matches within printed precision 9 max gap 0.003007
+C matches within printed precision 9 max gap 0.003190
+X25 matches within printed precision 9 max gap 0.003722
+X50 matches within printed precision 9 max gap 0.004825
+N cl and projected verified
+C4: 100 rows. x, U, accounting only, observed all-SE cl, net beyond accounting, all-SE on, CV20 and CV20/random from public summary
+U 0.000000 71.917063 71.917063 71.917063 0.000000 17.667447 0.337436 1.209542
+C 0.000000 71.917063 71.917063 68.133360 -3.783703 25.191932 0.305356 1.089941
+X25 0.250000 71.917063 53.937797 46.832966 -7.104832 45.281223 0.274413 1.193695
+X50 0.500000 71.917063 35.958532 26.554050 -9.404482 65.172152 0.212710 1.172635
+C5: 77,146,146 followed by 77. projected, cl, bare 9, largest share
+M83_U 9.619000 71.917000 15.990000 38.920000
+M30_U 4.915000 62.287000 30.330000 27.980000
+HL_U 10.840000 70.330000 13.610000 34.880000
+M83_C 13.715000 68.133000 8.840000 35.500000
+M30_C 7.655000 61.052000 17.960000 28.420000
+HL_C 14.931000 66.747000 6.760000 31.170000
+speed U delta, N0 delta, excess slow, fast, change -9.630000 -11.840904 34.076096 36.287000 2.210904
+speed C delta, N0 delta, excess slow, fast, change -7.081000 -11.840904 30.292096 35.052000 4.759904
+C6: available quarter-mean cross-check on public summaries. Not a frame-level validation.
+M83_C projected, CV20, bare9, last quarter bare9 13.715000 0.305356 8.840000 5.700000
+quarter-CV average, minus full, exceeds 0.0005 print tolerance: 0.306000 0.000644 True
+cl, projected and bare9 match CSV in each of four quarters
+S1_C projected, CV20, bare9, last quarter bare9 13.690000 0.433482 9.220000 12.700000
+quarter-CV average, minus full, exceeds 0.0005 print tolerance: 0.434000 0.000518 True
+S2_C projected, CV20, bare9, last quarter bare9 12.394000 0.610467 27.910000 3.000000
+quarter-CV average, minus full, exceeds 0.0005 print tolerance: 0.610000 -0.000467 False
+M83_U projected, CV20, bare9, last quarter bare9 9.619000 0.337436 15.990000 12.400000
+quarter-CV average, minus full, exceeds 0.0005 print tolerance: 0.337000 -0.000436 False
+cl, projected and bare9 match CSV in each of four quarters
+S2_U projected, CV20, bare9, last quarter bare9 9.193000 0.598356 34.030000 8.900000
+quarter-CV average, minus full, exceeds 0.0005 print tolerance: 0.601500 0.003144 True
+C8 and stop sensitivity. CV9 total: per neighbor, equal split, closest normalized distance.
+Then CV4 free and total, CV9 free, bare9 and bare4 (fractions), all AM per core area and absolute CV, external projected percent
+moving U 0.992975 1.004295 1.018671 1.157785 1.157785 0.992975 0.172028 0.361946 1.136456 1.594471 9.419335
+moving C 0.816995 0.822384 0.830070 0.948755 0.948755 0.816995 0.100699 0.239342 0.930514 1.413352 13.677691
+moving X25 0.444329 0.422601 0.414080 1.115984 0.532238 0.940063 0.141259 0.311445 0.521326 1.055939 9.833013
+moving X50 0.261602 0.240925 0.234070 1.244431 0.318992 1.015239 0.204196 0.404435 0.314253 0.917255 6.647287
+X50 - U aggregate and free CV9 -0.731373 0.022264
+X50 - U leave-one-paired-time-out range (sensitivity only)
+0 -0.755880 -0.704438
+5 0.007107 0.044864
+9 um below U, of 10 samples, X25 then X50 (total, free)
+X25 10 7
+X50 10 5
+stop U 0.615750 0.634008 0.649781 0.507685 0.507685 0.615750 0.083916 0.047210 0.534879 0.977005 21.582407
+stop C 0.542847 0.557967 0.570581 0.414718 0.414718 0.542847 0.016317 0.022890 0.448357 0.894137 25.960088
+stop X25 0.403618 0.385979 0.378945 0.516416 0.363226 0.669548 0.109557 0.052933 0.386580 0.828451 19.413228
+stop X50 0.277980 0.252198 0.237240 0.585570 0.295154 0.737208 0.093240 0.073915 0.313672 0.775077 14.053580
+stop FU 0.330061 0.348158 0.374306 0.439479 0.439479 0.330061 0.006993 0.027659 0.437389 0.872045 22.453551
+stop FC 0.313554 0.327469 0.342036 0.427080 0.427080 0.313554 0.009324 0.009537 0.415941 0.931760 25.449115
+Stopped change in external projected %p, C-U slow, C-U fast, fast-slow U, fast-slow C: 4.377681 2.995564 0.871144 -0.510973

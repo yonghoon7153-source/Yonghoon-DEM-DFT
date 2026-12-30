@@ -1,0 +1,25 @@
+physical d 1 plan counts [143, 699, 99158] counts implied by area using plan SE and total AM [134, 708, 99158] area per on-fraction 1.117550266 SE vol percent implied 40.947984
+pairs checked 9 max |F/Ftarget-1| 3.2333968e-06 pair (2, 3) AM-P/SE AM-S/SE SE/SE F0 per SE weight 38.23922 33.990411 21.243935
+physical d 2 plan counts [143, 699, 12395] counts implied by area using plan SE and total AM [143, 699, 12395] area per on-fraction 0.544428339 SE vol percent implied 39.960829
+physical d 3 plan counts [143, 699, 3673] counts implied by area using plan SE and total AM [143, 699, 3673] area per on-fraction 0.362992489 SE vol percent implied 39.963490
+physical d 4 plan counts [143, 699, 1549] counts implied by area using plan SE and total AM [143, 699, 1549] area per on-fraction 0.272148285 SE vol percent implied 39.955022
+small uncoated and energy-only coating
+pairs checked 9 max |F/Ftarget-1| 5.90982131e-06 pair (1, 3) AM-P/SE AM-S/SE SE/SE F0 per SE weight 10.992958 8.957262 21.244042
+pairs checked 9 max |F/Ftarget-1| 2.31423608e-06 pair (0, 2) AM-P/SE AM-S/SE SE/SE F0 per SE weight 34.762829 28.325289 21.244042
+2 vs 1 nominal force ratio: PP, PS, PE, P-wall, SS, SE, S-wall, EE, E-wall
+3.999994 4.000001 7.272707 4.000006 3.999986 6.666654 3.999998 8.000040 8.000026
+U 10/10 radius/count checks, nominal shell %, geometric shell % 0.0 0.000000 SE change vs U (geometry, mass, percent) 0.000000 0.000000
+U equal-mass whole-SE cl and on using actual radii (%) 71.9171 17.6674
+C 10/10 radius/count checks, nominal shell %, geometric shell % 0.0 0.000000 SE change vs U (geometry, mass, percent) 0.000000 0.000000
+C equal-mass whole-SE cl and on using actual radii (%) 68.1334 25.1919
+shell fraction 0.25
+thickness theory/rounded (um) 0.17076915 [0.17107001 0.17107001] density theory/rounded [4.510631 4.150465] [4.5106 4.1505] first mass share 0.688933
+pairs checked 9 max |F/Ftarget-1| 0.000138719899 pair (1, 3) AM-P/SE AM-S/SE SE/SE F0 per SE weight 34.996296 29.090578 21.244042
+X25 10/10 radius/count checks, nominal shell %, geometric shell % 25.0 25.035352 SE change vs U (geometry, mass, percent) 0.044468 0.119983
+X25 equal-mass whole-SE cl and on using actual radii (%) 46.8109 45.3070
+shell fraction 0.5
+thickness theory/rounded (um) 0.32369875 [0.32364597 0.32364597] density theory/rounded [4.246166 3.686706] [4.2462 3.6867] first mass share 0.678223
+pairs checked 9 max |F/Ftarget-1| 2.50625122e-05 pair (1, 3) AM-P/SE AM-S/SE SE/SE F0 per SE weight 35.192122 29.704317 21.244042
+X50 10/10 radius/count checks, nominal shell %, geometric shell % 50.0 49.993552 SE change vs U (geometry, mass, percent) -0.004827 -0.015175
+X50 equal-mass whole-SE cl and on using actual radii (%) 26.5575 65.1677
+No run executed. Mass checks use generated density; scenes have no density field.

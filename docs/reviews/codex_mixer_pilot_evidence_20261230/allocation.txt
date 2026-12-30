@@ -1,0 +1,11 @@
+DEVELOPMENT_DATA_ONLY, contact graph only. PCG64(1230); 512 removals per snapshot.
+X25 U; X mobile; X total from radii; X total via exact conservation; null sqrt(E[var])/(E[mean]+h); null E[CV total]; null E[CV mobile]; actual ratio; identity; actual - null
+means 0.9929753 0.9400630 0.4443294 0.4447360 0.3740185 0.3739888 1.0131094 0.4726735 0.4726735 0.0703406
+time samples X total CV below deletion reference 0 out of 10
+absolute last contrast / gap from U 0.1282075657908535
+X50 U; X mobile; X total from radii; X total via exact conservation; null sqrt(E[var])/(E[mean]+h); null E[CV total]; null E[CV mobile]; actual ratio; identity; actual - null
+means 0.9929753 1.0152391 0.2616021 0.2615842 0.1751241 0.1749395 1.0518627 0.2538322 0.2538322 0.0866626
+time samples X total CV below deletion reference 0 out of 10
+absolute last contrast / gap from U 0.1184929896829261
+12 vertices, six isolated pairs vs one 12-cycle: nonisolated fraction 1 vs 1, largest 1/6 vs 1.
+Nominal duration difference (%), 2 turns at 146 then 1 at 77 vs 2 at 77: 2.739726027397249

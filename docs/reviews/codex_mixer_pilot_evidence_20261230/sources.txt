@@ -1,0 +1,21 @@
+MIXPILOT-1230 public inputs / Git blob IDs
+review tree d33e6c579b1069fe1531b104c1574c17e139ed54
+4853cb27e5fcfa44242def5d1f5ec3249a4db22f  docs/data/mixer_size_pilot_20261229/README.md
+f99a9adf38ed39885ed53efccb69fc2d1d036f6e  docs/data/mixer_size_pilot_20261229/result_partial.json
+2f1381bea0ed63397ae8212db9bf0ec8e2da95b2  docs/data/mixer_size_pilot_20261229/met.py
+99bba21cfe0d4a72069b60626c8f475bbceea756  docs/data/mixer_size_pilot_20261229/uni.py
+04fcad44b3a0723a75ce2afb12fba87bb315c2bb  docs/data/mixer_size_pilot_20261229/gen.py
+9451999f1f4180fc1afd8a50a20d3f404d235de7  docs/data/mixer_size_pilot_20261229/coat.py
+07147cb9d3abde4d5baf776b57cbdad64b503116  docs/data/mixer_size_pilot_20261229/seq.py
+82439cf3523342e16645eb27b51acf51936405f6  scripts/make_mixer_deck.py
+775cca0fd76c17a1c9d86a8c194b0f2a048d2419  docs/reviews/mixer_b2_pair_return_20261124/b2_u_c_contacts.json
+9b9b354fa1d8b77c720bfdbf9d63e2b85a47d47f  docs/reviews/mixer_ladder_readback_20261130/README.md
+8ac8273a239a3f2ec83026c2620ad640cd10578b  docs/data/mixer_d3_r1b3_readout_436522_20261223/README.md
+ff27d0fdf31b64b268a6d882f2ffc582af4d4e0b  docs/reviews/mixer_fr030_readback_20261201/README.md
+paper cards d704a40fd0233a2acc615ef8c1c7fd5fd9d9be75
+55739d148aa319e456a73eab1b0046b89c8812c6  doi 10.1016/j.jpowsour.2019.227579
+8db844d1e094fbb35ad2ec7a2116dfa5ab17efbd  doi 10.1002/adfm.202211355
+e1f28ad01c19ddc32ac012efd960d30cdfa9a977  doi 10.1016/j.ensm.2024.103607
+e3228cd1312dc895c2cc498f84d0b0da37c0a556  doi 10.1016/j.apt.2022.103705
+92ea1922d14f4725734c59c18435ad7e5a99a332  doi 10.1002/smll.202507279
+b0ff7119626a1ad0b72987b9d1af387cd2b31144  doi 10.1038/s41598-019-49451-z

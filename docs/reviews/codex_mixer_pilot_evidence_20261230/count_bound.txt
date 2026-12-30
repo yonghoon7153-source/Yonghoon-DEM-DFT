@@ -1,0 +1,5 @@
+DEVELOPMENT_DATA_ONLY. Graph feasibility only. No coordinates assigned; no DEM inference.
+Same uncoated SE degrees to 9 um AM, unchanged SE-SE and small-AM edges, constant radii.
+cl, on and projected index invariant. Bare large-AM fraction and its contact CV can vary.
+Motion U, 10 samples. CV actual mean, count lower bound mean and max, balanced bare mean:
+0.99297529 0.05011205 0.06637015 0.00000000

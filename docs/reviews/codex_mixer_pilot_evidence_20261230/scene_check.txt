@@ -1,0 +1,112 @@
+MIXPILOT-1230 independent audit. DEVELOPMENT_DATA_ONLY. No raw scene or row output.
+zip digest and CRC verified a3713d189dc92a9f16c512e2131a7c2affc401a540172c2b3670a83effb2b408 python 3.11.18 numpy 2.4.6 scipy 1.17.1
+PASS exact tangent, chain and combinatorial thinning controls.
+Verified step crosswalk; 5 x 10 matched rotating scenes; 6 x 3 stopped, no stopped CSV.
+CV20 column present? False
+Max absolute differences vs CSV (fractions, projected area in %, or counts)
+cl 0 matched 50 of 50
+on 0 matched 50 of 50
+contact_area_pct 3.90798504668e-14 matched 50 of 50
+bare_P 0 matched 50 of 50
+bare_S 0 matched 50 of 50
+big 0 matched 50 of 50
+mean_size 0 matched 50 of 50
+cn_ss 0 matched 50 of 50
+n_per_P 0 matched 50 of 50
+n_per_S 0 matched 50 of 50
+n_se 0 matched 50 of 50
+cov 4.85722573274e-17 matched 50 of 50
+Mean of 100 rows, then 10 independently read frames. cl,on,bare,big in fractions; projected in percent.
+arm cl on contact_area_pct bare_P bare_S big mean_size cn_ss
+U 0.719171 0.176674 9.618659 0.159930 0.343605 0.389186 2.801681 1.462346
+C 0.681334 0.251919 13.715202 0.088392 0.232332 0.354983 2.517373 1.358698
+X25 0.624440 0.270416 9.796730 0.141119 0.309199 0.261537 2.198817 1.168072
+X50 0.531081 0.303443 6.621025 0.201748 0.395536 0.111665 1.798590 0.889180
+N 0.378409 0.135297 7.365968 0.234056 0.432175 0.202830 1.526544 0.745499
+arm cl on contact_area_pct bare_P bare_S big mean_size cn_ss
+U 0.720863 0.173013 9.419335 0.172028 0.361946 0.399806 2.844227 1.480081
+C 0.685067 0.251230 13.677691 0.100699 0.239342 0.367011 2.571515 1.384413
+X25 0.629626 0.271418 9.833013 0.141259 0.311445 0.277420 2.262067 1.194729
+X50 0.536092 0.304647 6.647287 0.204196 0.404435 0.131010 1.838327 0.907293
+N 0.377233 0.130617 7.111170 0.234266 0.443491 0.206672 1.527812 0.745252
+Motion. Fraction of mobile SE particles by component size, weighted statistics.
+arm single two s3_9 s10_99 s100 big wtmean exc_big cn2 cn_ss
+U 0.279137 0.097394 0.143840 0.063719 0.415910 0.399806 2273.644954 10.776401 0.448778 1.480081
+C 0.314933 0.097378 0.137217 0.058943 0.391529 0.367011 1923.672562 20.087278 0.419250 1.384413
+X25 0.370374 0.107681 0.155303 0.076850 0.289791 0.277420 1022.072268 7.062927 0.355293 1.194729
+X50 0.463908 0.125202 0.167005 0.098064 0.145821 0.131010 251.505357 8.711271 0.254921 0.907293
+N 0.622767 0.051601 0.076015 0.036942 0.212674 0.206672 734.720791 4.019057 0.223397 0.745252
+Stopped. Same mobile definition.
+arm cl on contact_area_pct bare_P bare_S big s100 cn_ss pluscv weightedcv
+U 0.954444 0.396423 21.582407 0.083916 0.047210 0.883206 0.883206 2.394568 0.615750 0.634008
+C 0.943068 0.476832 25.960088 0.016317 0.022890 0.862229 0.862229 2.334974 0.542847 0.557967
+X25 0.903650 0.535858 19.413228 0.109557 0.052933 0.690118 0.739386 2.068703 0.403618 0.385979
+X50 0.841992 0.644079 14.053580 0.093240 0.073915 0.380499 0.401850 1.685490 0.277980 0.252198
+FU 0.951244 0.412424 22.453551 0.006993 0.027659 0.839962 0.848514 2.325938 0.330061 0.348158
+FC 0.921527 0.467447 25.449115 0.009324 0.009537 0.775689 0.783085 2.176899 0.313554 0.327469
+moving Mobile contacts, duplicate and unique sections, active particles without external SE
+arm bare bareA multi pairs_pct contact_area_pct both any_am_in_group
+U 0.329691 0.265323 0.027495 11.005842 9.419335 0.141452 0.578249
+C 0.215796 0.168806 0.030932 15.475030 13.677691 0.176466 0.627721
+X25 0.282542 0.228669 0.034025 11.155721 9.833013 0.173171 0.596988
+X50 0.370428 0.310616 0.039932 7.575626 6.647287 0.165328 0.549064
+N 0.407957 0.337045 0.025494 8.595335 7.111170 0.094958 0.354417
+moving 9 um contact counts; equal allocation across adjacent AM, shell volume in mobile-SE units
+arm mean_P avg_split one_shell ncv pluscv splitcv weightedcv free_std split_std
+U 8.514685 7.372494 0.000000 0.992975 0.992975 1.004295 1.004295 8.378227 7.367393
+C 12.132168 10.914277 0.000000 0.816995 0.816995 0.822384 0.822384 9.763614 8.853586
+X25 9.710490 8.704429 10.792586 0.940063 0.444329 0.947903 0.422601 9.128070 8.261332
+X50 7.229371 6.426282 21.109474 1.015239 0.261602 1.020918 0.240925 7.486151 6.696567
+N 6.700699 5.578963 0.000000 1.134055 1.134055 1.167451 1.167451 7.637685 6.589236
+moving Geometric shell correction from actual radii. Means in fractions.
+arm fraction totalcl totalon mass_check
+U 1.000000 0.720863 0.173013 0.000000
+C 1.000000 0.685067 0.251230 0.000000
+X25 0.749646 0.471997 0.453821 0.000445
+X50 0.500064 0.268081 0.652278 -0.000048
+N 1.000000 0.377233 0.130617 0.000000
+moving largest fraction losing hits at relative overlap margin 1e-6: 0.003953206938281606 0.00403388463089957
+stopped Mobile contacts, duplicate and unique sections, active particles without external SE
+arm bare bareA multi pairs_pct contact_area_pct both any_am_in_group
+U 0.053444 0.065885 0.074008 25.924950 21.582407 0.365604 0.973134
+C 0.021774 0.019546 0.085841 30.967336 25.960088 0.422751 0.993734
+X25 0.062549 0.080474 0.105314 23.561143 19.413228 0.446464 0.988095
+X50 0.077197 0.082970 0.156395 17.804018 14.053580 0.491503 0.989244
+FU 0.024149 0.017145 0.090332 27.790223 22.453551 0.378809 0.976361
+FC 0.009501 0.009429 0.087724 30.550065 25.449115 0.402420 0.979373
+stopped 9 um contact counts; equal allocation across adjacent AM, shell volume in mobile-SE units
+arm mean_P avg_split one_shell ncv pluscv splitcv weightedcv free_std split_std
+U 17.435897 14.697747 0.000000 0.615750 0.615750 0.634008 0.634008 10.734492 9.317070
+C 20.496503 17.632867 0.000000 0.542847 0.542847 0.557967 0.557967 11.125816 9.838015
+X25 16.382284 13.800699 10.792586 0.669548 0.403618 0.687841 0.385979 10.968032 9.492465
+X50 12.778555 10.462121 21.109474 0.737208 0.277980 0.761060 0.252198 9.420222 7.962327
+FU 19.941725 16.362859 0.000000 0.330061 0.330061 0.348158 0.348158 6.573646 5.690924
+FC 23.272727 19.817211 0.000000 0.313554 0.313554 0.327469 0.327469 7.294394 6.488371
+stopped Geometric shell correction from actual radii. Means in fractions.
+arm fraction totalcl totalon mass_check
+U 1.000000 0.954444 0.396423 0.000000
+C 1.000000 0.943068 0.476832 0.000000
+X25 0.749646 0.677418 0.652057 0.000445
+X50 0.500064 0.421050 0.822016 -0.000048
+FU 1.000000 0.951244 0.412424 0.000000
+FC 1.000000 0.921527 0.467447 0.000000
+stopped largest fraction losing hits at relative overlap margin 1e-6: 0.00010757314974174648 0.00048406615570795175
+C4: percentage POINT contrasts; 10 frames, no fitting to 100-frame means.
+shell 25 conditional thinning U,C; observed mobile (%) 63.572361 60.241535 62.962565
+remove first accounting, number, surface contrast, unexplained, net -18.02158 -6.38547 -2.49812 +2.04077 -24.86440
+surface first accounting, number, surface contrast, unexplained, net -18.02158 -6.19884 -2.68475 +2.04077 -24.86440
+observed above C thinning residual: positive snapshots 8 of 10; no monotonicity guaranteed
+shell 50 conditional thinning U,C; observed mobile (%) 50.463153 47.651665 53.609229
+remove first accounting, number, surface contrast, unexplained, net -36.04316 -10.81159 -1.40574 +2.97878 -45.28171
+surface first accounting, number, surface contrast, unexplained, net -36.04316 -10.42750 -1.78983 +2.97878 -45.28171
+observed above C thinning residual: positive snapshots 8 of 10; no monotonicity guaranteed
+Sparse sampling: all ten offsets of the available 100 rows; extrema of 10-frame means in %
+U 71.6813 72.1718
+C 67.6386 68.5067
+X25 61.8567 62.9669
+X50 51.8393 53.8948
+N 36.3542 38.5591
+unchanged U + equal shell, diagnostic only, not mass balanced X25 mean_P CV 0.434488
+unchanged U + equal shell, diagnostic only, not mass balanced X50 mean_P CV 0.282915
+unchanged U + equal shell, diagnostic only, not mass balanced X25 avg_split CV 0.405421
+unchanged U + equal shell, diagnostic only, not mass balanced X50 avg_split CV 0.258509

@@ -1,0 +1,12 @@
+DEVELOPMENT_DATA_ONLY, fixed-vertex deletion diagnostics. Not a physical shell injection.
+First four columns: % mobile nonisolated. Fifth: % that would geometrically intersect the larger AM.
+Last column: scenes requiring more moves than deletions if no overlaps were allowed.
+arm %nominal unmodified random remove-near-first remove-far-first overlap-marginal #infeasible
+U 25 72.086325 63.572361 65.163511 66.228485 46.278338 10
+actual less null in percentage points of total SE: random, near-first, far-first -0.457347 -1.650710 -2.449441
+U 50 72.086325 50.463153 64.161020 51.560181 52.598628 7
+actual less null in percentage points of total SE: random, near-first, far-first +1.573038 -5.275895 +1.024524
+C 25 68.506656 60.241535 63.340146 61.577022 48.167003 10
+actual less null in percentage points of total SE: random, near-first, far-first +2.040772 -0.283186 +1.039157
+C 50 68.506656 47.651665 62.349145 45.248467 54.475998 8
+actual less null in percentage points of total SE: random, near-first, far-first +2.978782 -4.369958 +4.180381
