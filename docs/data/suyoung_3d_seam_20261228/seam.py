@@ -11,11 +11,13 @@ DEVELOPMENT_DATA_ONLY, physics_result false, 2026-12-28.  What is asked and how 
   python seam.py again MODE OUT [0]    the joined bed after its hold, pressed to 300 MPa and held once more (12-29: in `join` the lid stands at 300 MPa in the first frame, because the
                                        upper half brings its stress along, and the bed then sinks away from it to about 90 MPa: what `join` leaves is a settled bed, not a pressed one)
   python seam.py again whole OUT       the bed pressed in one piece, pressed once more in the same way: what a second press does by itself, without any seam
+  python seam.py late one OUT          (12-30) `again_own` as it is at the end of its loading, every grain with its own field up to there; only now all electrolyte one field, to 300 MPa
+                                       and the hold: the seam and the merging in one run, the merging where it did no harm without a seam
   python seam.py read OUT              the table and the misfit of the grains that both parts have
   python seam.py test                  known answers (a minute)
 
 A run ends on SIGTERM with its state saved; the same command goes on from there.  Points, grain numbers and strain are carried over as they are: a part is a choice of grains,
-never a cut through one."""
+never a cut through one.  SEAM_CELLS=8 in the environment: 8 cells per electrolyte diameter instead of 6 (the same spheres, the same cut)."""
 from dataclasses import replace
 import json
 import math
@@ -28,7 +30,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import suyoung_3d_engine_v2 as E  # noqa: E402
 
-BED = dict(cells_per_d_se=6, seed=101, lx_um=4.0, ly_um=4.0, lz_um=22.0, d_am_um=2.0, d_se_um=1.0, n_am_target=16)
+BED = dict(cells_per_d_se=int(os.environ.get("SEAM_CELLS", "6")), seed=101, lx_um=4.0, ly_um=4.0, lz_um=22.0, d_am_um=2.0, d_se_um=1.0, n_am_target=16)
 MU, YIELD_GPA = 0.5, 0.43                  # all pairs of grains; electrolyte (stage 3 on the screen, still preliminary)
 PROGRAM = dict(target_gpa=0.30, platen_mach=0.0025, slow_at=0.75, slow_factor=0.5, hold_steps=400, stop_after="hold")
 DAMP_HOLD = 0.05
@@ -219,6 +221,14 @@ def last_state(out, name, phase=None):
     return None if d["go_on_from"] is None else Path(out) / d["go_on_from"]
 
 
+def end_of_load(out, name):
+    """The state a run left at the end of its last loading."""
+    f = sorted(Path(out).glob(f"{name}.part*.state_end_load.npz"), key=lambda q: int(q.name.split(".part")[1].split(".")[0]))
+    if not f:
+        raise SystemExit(f"{name}: no end of loading")
+    return f[-1]
+
+
 def load(path):
     with np.load(path, allow_pickle=False) as q:
         return {k: q[k] for k in ("x", "F", "mx", "host")}
@@ -304,7 +314,7 @@ def read(out):
     at = places(bed)
     um = bed.lx_um
     print(f"{'run':12s} {'phase':>5s} {'lid GPa':>8s} {'porosity %':>10s} {'height um':>9s} {'AM share':>8s}")
-    for name in ("whole", "low", "high", "low0", "high0", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "join0_own", "join0_block", "join0_one", "again0_one"):
+    for name in ("whole", "low", "high", "low0", "high0", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "late_one", "join0_own", "join0_block", "join0_one", "again0_one"):
         r = frames(out, name)
         if r:
             e = r[-1]
@@ -324,7 +334,7 @@ def read(out):
         print(f"{b:6d} {bed.materials[bed.body_material[b]].name:>4s} {at[b]:10.3f}   " + " ".join(f"{v * um:7.3f}" for v in q))
     for what, m in (("near the cut", near), ("all", np.ones(len(common), bool))):
         print(f"{what}: {m.sum()} grains, rms sideways {um * math.sqrt((d[m][:, :2] ** 2).sum(1).mean()):.3f} um, rms up {um * math.sqrt((d[m][:, 2] ** 2).mean()):.3f} um")
-    for name in ("whole", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "join0_one", "again0_one"):
+    for name in ("whole", "join_own", "join_block", "join_one", "again_whole", "again_own", "again_block", "again_one", "late_one", "join0_one", "again0_one"):
         f = Path(out) / f"{name}.json"
         if f.is_file() and json.loads(f.read_text())["status"] == "OK":
             s = load(last_state(out, name))
@@ -397,16 +407,42 @@ def test():
             assert len(np.unique(colour[bed.body_material == 1])) == k and len(np.unique(colour)) == k + (bed.body_material == 0).sum()
             assert np.abs(folded(x - j["x"], bed.area)).max() < 0.5 * dx, "goes on from where it was put"
             E.Engine._begin = begin0
+        for k, name in enumerate(("part2.state_end_load", "part10.state_end_load", "part10.state_end_hold", "part9.state_step_5000")):
+            np.savez(Path(t) / f"again_own.{name}.npz", x=j["x"] + 1e-3 * k, F=j["F"], mx=j["mx"], host=np.array([lid, 40, 0, 0, 0]))
+        assert end_of_load(t, "again_own").name == "again_own.part10.state_end_load.npz", "the last end of loading, not the hold and not the ninth part"
+        try:
+            end_of_load(t, "again_one")
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError("no end of loading there: must stop")
+        late(bed, t, "", max_frames=0)
+        with np.load(Path(t) / "late_one.first_state.npz", allow_pickle=False) as s:
+            colour, n_am = s["colour"], int((bed.body_material == 0).sum())
+            assert np.array_equal(s["x"], j["x"] + 1e-3) and np.array_equal(s["mx"], j["mx"]) and np.array_equal(s["F"], j["F"]) and float(s["host"][0]) == lid, "points, strain and lid as they were at the end of loading"
+            assert np.array_equal(colour[bed.body_material == 0], np.arange(n_am)) and np.array_equal(np.unique(colour[bed.body_material == 1]), [n_am]), "every active grain its own field, all electrolyte one"
+        E.Engine._begin = begin0
     print("all known answers right")
     return 0
+
+
+def late(bed, out, zero="", max_frames=None):
+    """All electrolyte into one field at the end of the second press, not before it."""
+    share_electrolyte(None)
+    options, name = dict(RULES, n_colours=(int((bed.body_material == 0).sum()), 1)), f"late{zero}_one"
+    first = Path(out) / f"{name}.first_state.npz"
+    if last_state(out, name) is None:
+        st = load(end_of_load(out, f"again{zero}_own"))
+        write_state(first, bed, options, st, float(st["host"][0]), f"again{zero}_own")
+    return 0 if max_frames == 0 else press(bed, out, name, options, first, max_frames)
 
 
 def main(a):
     if a[:1] == ["test"]:
         return test()
-    if len(a) < 2 or a[0] not in ("join", "again", "read", *PARTS):
+    if len(a) < 2 or a[0] not in ("join", "again", "late", "read", *PARTS):
         sys.exit(__doc__)
-    out = a[2] if a[0] in ("join", "again") else a[1]
+    out = a[2] if a[0] in ("join", "again", "late") else a[1]
     if a[0] == "read":
         return read(out)
     E.start("cpu", 1)
@@ -416,6 +452,8 @@ def main(a):
         sub = bed if a[0] == "whole" else part_of(bed, chosen(at, a[0]))
         return press(sub, out, a[0], dict(RULES, n_colours=E.default_colours(sub)))
     mode, zero = a[1], "0" if len(a) > 3 else ""
+    if a[0] == "late":
+        return late(bed, out, zero) if mode == "one" else sys.exit(__doc__)
     if mode == "whole" and (a[0] != "again" or zero):
         sys.exit(__doc__)
     if mode in ("own", "whole"):

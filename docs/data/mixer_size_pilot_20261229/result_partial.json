@@ -835,5 +835,60 @@
    0.31,
    0.174
   ]
+ },
+ "uncoated_three_quarters_electrolyte_1230": {
+  "script": "read100 (last 100 frames of the second revolution) · pernc (last five frames after the drum stopped)",
+  "rpm": 77,
+  "initial_packings": 1,
+  "runs": [
+   "M83_U",
+   "Y75_U",
+   "X25_C"
+  ],
+  "total_electrolyte_rel": [
+   100,
+   75,
+   100
+  ],
+  "clump_loose_pct": [
+   71.9,
+   65.6,
+   62.4
+  ],
+  "frame_sd_pct_points": [
+   4.7,
+   5.7,
+   7.0
+  ],
+  "loose_on_am_pct_of_loose": [
+   17.7,
+   17.6,
+   27.0
+  ],
+  "cv_per_am_9um_after_stop": [
+   0.63,
+   0.64,
+   0.41
+  ],
+  "cv_per_am_9um_loose_only": [
+   0.63,
+   0.64,
+   0.68
+  ],
+  "p10_over_mean_9um": [
+   0.05,
+   0.06,
+   0.4
+  ],
+  "cv_region_20um": [
+   0.331,
+   0.361,
+   0.275
+  ],
+  "cv_region_20um_random": [
+   0.268,
+   0.284,
+   0.22
+  ]
  }
 }
