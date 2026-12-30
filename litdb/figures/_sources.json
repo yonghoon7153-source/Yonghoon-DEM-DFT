@@ -7497,5 +7497,13 @@
    "si.pdf",
    "si2.pdf"
   ]
+ },
+ "mogensen2016_sei_solubility_na_vs_li_self_discharge": {
+  "figures": 28,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
