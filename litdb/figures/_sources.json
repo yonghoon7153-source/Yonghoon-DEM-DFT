@@ -7698,5 +7698,14 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "das2019_carbon_black_sei_growth_model_kinetics_part2": {
+  "figures": 45,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf",
+   "si2.pdf"
+  ]
  }
 }

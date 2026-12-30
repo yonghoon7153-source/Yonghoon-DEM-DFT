@@ -1,17 +1,18 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 38편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 39편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## 연속체 · COMSOL 모형 (반응식 · 매개변수) (1편)
+## 연속체 · COMSOL 모형 (반응식 · 매개변수) (2편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `das2019_carbon_black_sei_growth_model_kinetics_part2` | 카본 블랙 위 리튬 SEI 의 둘째 사이클 자람 — 전자 전도도를 (SEI 속 Li⁺ 농도)² 로 둔 연속체 모형이 매개변수 한 벌로 C/100–C/5 의 '넣을 때만 자라는' 비대칭을 그려 낸다 (R² 0.67–0.88). 다만 맞춘 실험과 견준 실험이 같고, 인쇄된 식만으로는 그림 6a 의 두 전류의 비와 부호가 되살 | continuum | 2026-12-31 | 🖼 45 |
 | `weng2023_formation_sei_growth_model_multi_reaction` | 포메이션 때 EC 와 VC 의 두 반응이 한 막 (SEI) 을 같이 키우는 0차원 모형 (리튬 · 흑연/NMC622 · 45 °C 셀 하나) — 반응식 두 줄과 매개변수 표를 주지만, 환원 전위 0.8 · 1.35 V 는 문헌에서 옮긴 입력이고 속도 상수와 확산도는 견준 것과 같은 셀 하나에 맞춘 값이라 물성으로 옮기지  | continuum | 2026-12-31 | 🖼 54 |
 
 ## MLIP · MD (전해질 · 계면) (3편)
