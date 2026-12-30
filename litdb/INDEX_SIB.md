@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 23편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 24편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -35,13 +35,14 @@
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
-## 환원 전위 · 분해 경로 (DFT) (16편)
+## 환원 전위 · 분해 경로 (DFT) (17편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte` | MD 배치 200 개의 QM/MM 평균 — 수직 값으로는 용매가 PF₆⁻ · BF₄⁻ 보다 전자를 쉽게 받지만 (2–4 eV), 배치 퍼짐이 1.9–2.8 eV 라 EC ↔ PC ↔ TFSI⁻ 의 앞뒤와 종마다의 첨가제 이동 (0.1–0.4 eV) 은 못 가른다 · 전위 (V) 가 아니라 HOMO · LUMO · IP · | DFT+MD | 2026-12-30 | 🖼 46 |
 | `bouibes2018_fec_concentration_sei_film_red_moon_na` | FEC 를 1 vol % 넣은 상자에서 유기 이합체가 가장 많고 유기물의 원자당 퍼텐셜 에너지가 가장 낮다 (3 % 와는 구간이 겹침) — 다만 반응 다섯 개를 미리 정해 넣은 모의 (Red Moon) 라 무엇이 먼저 환원되는지는 답하지 않고, 반응 에너지 · 장벽 · 받아들일 확률 · 온도 · 전위가 이 논문에 없다 — | MD | 2026-12-30 | 🖼 38 |
 | `debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark` | Li⁺ 곁 EC 의 고리 열림 장벽은 평면 꼴에서 CCSD(T) 로 12.84 kcal/mol 인데 범함수 열일곱은 3.01–17.15 로 흩어진다 — CCSD(T) 기준 EC 여섯 단계의 평균 절대 차로는 M06-2X-D3 1.48 · B2GP-PLYP 1.49 · CAM-B3LYP-D3 1.65 가 앞서지만, 앞자리는 | DFT | 2026-12-30 | 🖼 45 |
+| `delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc` | 리튬 전해질 성분의 계산한 환원 전위 열여덟 줄 ↔ 유리질 탄소 위에서 잰 전위 — LiF 가 떨어지는 (LiPF₆)₂ 1.61 ↔ 1.7 V 와 LiDFOB 1.57 ↔ 1.8 V 는 0.3 V 안이고, FEC 는 0.9 (LiF 없이) 와 2.25 (LiF 가 생김) 사이에 잰 1.4 V 가 놓이며, LiTDI 는 0 | mixed | 2026-12-30 | 🖼 52 |
 | `eilmes2022_explicit_hybrid_solvent_ec_reduction_potential` | EC 덩어리를 연속 용매로 감싸면 −EA 와 LUMO 가 무한 크기 외삽에서 −1.90 · −1.94 eV 로 모인다 (저자의 환산 0.5 V vs Li⁺/Li) — 다만 수직 · 고리 닫힘 · 전자 에너지이고, 실제로 셈한 EC 25 개까지는 두 값이 0.17 eV 벌어진 채 계속 내려가며, 'Li⁺ 는 올리고 TFSI | DFT+MD | 2026-12-30 | 🖼 32 |
 | `hankins2024_kmc_sei_growth_na_reaction_network` | DFT 로 셈한 값과 빌리거나 가정한 장벽으로 반응 25 단계를 채운 kMC 에서 소듐 SEI 는 거의 Na₂CO₃ (기준 계 끝에서 97%) 로 자라고 NaF 는 한 번도 안 생긴다 — 다만 NaF 0 은 입력한 첫 환원 −1.649 V 가 정한 것이라 같은 저자들이 2026년에 뒤집었고, 두께는 바꿔 본 값 가운데 전 | DFT+kMC | 2026-12-30 | 🖼 53 |
 | `hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc` | NaPF₆ 가 Na⁺ 곁에서 전자를 둘 받아 PF₃ + 3 NaF 로 가는 길을 계산해 SEI 의 kMC 에 넣었더니 안쪽 Na₂CO₃ · 바깥 NaF 의 층이 나왔다 — 다만 첫 P–F 가 끊기는 장벽 5.26 kcal/mol 의 전이 상태에는 본문이 까닭으로 든 셋째 Na⁺ 가 없고, 층의 조성은 크기를 조절한 앞 계 | DFT+kMC | 2026-12-30 | 🖼 55 |
