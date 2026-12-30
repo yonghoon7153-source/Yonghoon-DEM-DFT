@@ -1,0 +1,13 @@
+J_AM J_SE gap of first centre threshold 0.9982190537456702 0.9920052509740084 0.00356189250865957
+nominal thickness subtracted per plate (cells) 0 weight centre p_MPa, AM_share for L=3.002 (299.9666666666667, 0.22239508093491867) L=2.9800..3.0200 by .0001 N 401 over_5pct 1 max_abs_p_error_pct 11.1111111111111 max_abs_share_error_pp 5.554197535665317
+nominal thickness subtracted per plate (cells) 0 weight overlap p_MPa, AM_share for L=3.002 (300.0, 0.16711111111111107) L=2.9800..3.0200 by .0001 N 401 over_5pct 0 max_abs_p_error_pct 0.0 max_abs_share_error_pp 1.1102230246251565e-14
+nominal thickness subtracted per plate (cells) 3 weight centre p_MPa, AM_share for L=3.002 (266.92803409944776, 0.12510939779120647) L=2.9800..3.0200 by .0001 N 401 over_5pct 107 max_abs_p_error_pct 11.037894032251486 max_abs_share_error_pp 5.506672890133582
+nominal thickness subtracted per plate (cells) 3 weight overlap p_MPa, AM_share for L=3.002 (300.0, 0.1667154031415104) L=2.9800..3.0200 by .0001 N 401 over_5pct 0 max_abs_p_error_pct 1.4210854715202004e-14 max_abs_share_error_pp 0.04015194351088269
+Only for a planar, fully occupied column: use actual faces and fraction of each row inside the band.
+B3 illustration in MPa: mean tolerance 5%, pair gap 3%, final 10% mean 2%
+target 100 mean (95.0, 105.0) pair gap 3.0 tail (98.0, 102.0) 80-120% band (80.0, 120.0)
+target 300 mean (285.0, 315.0) pair gap 9.0 tail (294.0, 306.0) 80-120% band (240.0, 360.0)
+Input from the request only: 100 MPa, control deficit 1%, shear deficits 20,9,4
+mean MPa 80 paired shortfall MPa 19 passes these two tests only False
+mean MPa 91 paired shortfall MPa 8 passes these two tests only False
+mean MPa 96 paired shortfall MPa 3 passes these two tests only True

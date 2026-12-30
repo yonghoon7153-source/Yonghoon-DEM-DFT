@@ -1,0 +1,16 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+plates 0 book_stops False side Mach 0.004 steps 2870 R/W percent before 5.429849 after 7.051341 stop 0.000000 shear-only dR/Wside 30.288992 unsolved 0
+[Taichi] Starting on arch=x64
+plates 0 book_stops True side Mach 0.004 steps 2870 R/W percent before -0.740592 after -0.497136 stop 7.548477 shear-only dR/Wside 2.991840 unsolved 0
+  changed arrays ['sums'] Roff-Ron-stop 5.421010862427522e-20
+[Taichi] Starting on arch=x64
+plates 3 book_stops False side Mach 0.004 steps 2870 R/W percent before 7.620543 after 12.303624 stop 0.000000 shear-only dR/Wside 70.802599 unsolved 0
+[Taichi] Starting on arch=x64
+plates 3 book_stops True side Mach 0.004 steps 2870 R/W percent before 0.727580 after 3.499430 stop 8.804194 shear-only dR/Wside 38.124150 unsolved 0
+  changed arrays ['sums'] Roff-Ron-stop -1.0842021724855044e-19
+[Taichi] Starting on arch=x64
+plates 3 book_stops False side Mach 0.0025 steps 3870 R/W percent before 7.620543 after 11.550050 stop 0.000000 shear-only dR/Wside 110.553793 unsolved 0
+[Taichi] Starting on arch=x64
+plates 3 book_stops True side Mach 0.0025 steps 3870 R/W percent before 0.727580 after 2.552060 stop 8.997990 shear-only dR/Wside 48.519737 unsolved 0
+  changed arrays ['sums'] Roff-Ron-stop 0.0

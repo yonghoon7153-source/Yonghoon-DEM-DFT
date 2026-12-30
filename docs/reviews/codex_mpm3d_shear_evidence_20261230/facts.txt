@@ -1,0 +1,13 @@
+DEVELOPMENT_DATA_ONLY physics_result=false
+review pin 0d557074fdfb0825aeabaeef8694cc3eb8f64392
+Linux x86_64 Python 3.11.18 git version 2.55.0
+numpy 2.4.6 scipy 1.17.1 taichi 1.7.3
+equal c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a 57106 scripts/suyoung_3d_shear_dev.py
+equal 88cd2bf0b8f47ccc2b32f2eda983ef778e9eb33e9ef1fef523ac4b112cda8676 117989 scripts/test_suyoung_3d_shear_dev.py
+equal 4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d 129446 scripts/suyoung_3d_engine_v2.py
+equal 8d2ad39539da3e94a3d5f05a87389f79b5f54af1c20bce630e9fe99cc130675f 8585 docs/data/suyoung_3d_shear_dev_20261230/README.md
+equal e2f270a4d677092f3dcd1d5d851af4c9be815b1e386c5e0bd74fe4292d2ba9c7 9149 docs/reviews/rebuttal_mpm3d_shear_request_20261230.md
+previous tool 2bfe70bfa6aa9f7851a74669c474c99f0e84e189 2a12ae9ad8ba86bb2d2cbeaeafd19593c642e36535330c2d7f9074db77e6455d
+changes in tool, tests, engine
+460	60	scripts/suyoung_3d_shear_dev.py
+683	63	scripts/test_suyoung_3d_shear_dev.py

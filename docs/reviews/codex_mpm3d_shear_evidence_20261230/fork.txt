@@ -1,0 +1,11 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+position 699 A/B (steps, weighted sample MPa, shear of named frames) [(223, 298.04744196099733, 0.003982578119136068), (149, 232.47120524721828, 0.0019788092202184977)] final arrays equal True
+step 700 stage A vx 0.015222440312762939 delta_lid_shear 0.0010226869086490734
+position 700 A/B (steps, weighted sample MPa, shear of named frames) [(203, 270.6441912016119, 0.0029598912104869947), (149, 232.47120524721828, 0.0019788092202184977)] final arrays equal True
+step 700 stage None vx 0.0 delta_lid_shear 0.0010226869086490734
+position 701 A/B (steps, weighted sample MPa, shear of named frames) [(223, 298.04744196099733, 0.003982578119136068), (149, 232.47120524721828, 0.0019788092202184977)] final arrays equal True
+step 700 stage A vx 0.015222440312762939 delta_lid_shear 0.0010226869086490734
+fork A ask/step 0.25 ask 1.2790452576030854e-05 fresh 5.116050157218515e-05 branched 0.0 bed shear x -1.3444904040905447e-09 -1.3444904040905447e-09 max_dx_box 0.0 max_dv 0.0 changed ['host', 'schedule']
+fork A ask/step 1.25 ask 6.395226288015426e-05 fresh 5.116050157218515e-05 branched 5.116050157218515e-05 bed shear x -1.3444904040905447e-09 -1.3444904040905447e-09 max_dx_box 0.0 max_dv 0.0 changed []
+fork B ask/step 0.25 ask 1.2697555496663246e-05 fresh 5.0788932196082617e-05 branched 0.0 bed shear x -1.3444904040905447e-09 -1.3444904040905447e-09 max_dx_box 0.0 max_dv 0.0 changed ['host', 'schedule']
+fork B ask/step 1.25 ask 6.348777748331624e-05 fresh 5.0788932196082617e-05 branched 5.0788932196082617e-05 bed shear x -1.3444904040905447e-09 -1.3444904040905447e-09 max_dx_box 0.0 max_dv 0.0 changed []

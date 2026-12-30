@@ -1,0 +1,57 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+J_AM 0.998219053746 J_SE 0.992005250974
+[Taichi] Starting on arch=x64
+shape block plate 3 h 8.0 lower 0.0 centres 8 of 16
+  exact -> read: H_um 1.00000000 0.99866429 pore -0.008059180 -0.009407455 solid 1.000000000 1.001337461
+  exact -> discrete -> read: p_MPa 300.0000000 300.4012489 300.4020858 error_pct +0.134029; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.7000000023
+[Taichi] Starting on arch=x64
+shape block plate 3 h 7.55 lower 0.0 centres 7 of 15
+  exact -> read: H_um 0.94375000 0.94241429 pore -0.008059180 -0.009487930 solid 1.000000000 1.001417321
+  exact -> discrete -> read: p_MPa 300.0000000 280.3968517 280.3976410 error_pct -6.534120; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.6999999913
+[Taichi] Starting on arch=x64
+shape block plate 3 h 8.49 lower 0.0 centres 9 of 17
+  exact -> read: H_um 1.06125000 1.05991429 pore -0.008059180 -0.009329542 solid 1.000000000 1.001260227
+  exact -> discrete -> read: p_MPa 300.0000000 318.0473594 318.0482637 error_pct +6.016088; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.6999999960
+[Taichi] Starting on arch=x64
+shape block plate 3 h 8.51 lower 0.0 centres 9 of 17
+  exact -> read: H_um 1.06375000 1.06241429 pore -0.008059180 -0.009326552 solid 1.000000000 1.001257265
+  exact -> discrete -> read: p_MPa 300.0000000 318.0464174 318.0473228 error_pct +6.015774; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.7000000032
+[Taichi] Starting on arch=x64
+shape block plate 3 h 9.0 lower 0.0 centres 8 of 18
+  exact -> read: H_um 1.12500000 1.12366429 pore -0.008059180 -0.009257469 solid 1.000000000 1.001188673
+  exact -> discrete -> read: p_MPa 300.0000000 266.9836557 266.9843995 error_pct -11.005200; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.7000000033
+[Taichi] Starting on arch=x64
+shape block plate 3 h 16.5 lower 0.0 centres 17 of 33
+  exact -> read: H_um 2.06250000 2.06116429 pore -0.008059180 -0.008712439 solid 1.000000000 1.000648001
+  exact -> discrete -> read: p_MPa 300.0000000 309.2912113 309.2920730 error_pct +3.097358; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.6999999998
+[Taichi] Starting on arch=x64
+shape layers plate 3 h 8.5 lower 3.0 centres 9 of 17
+  exact -> read: H_um 1.06250000 1.06116429 pore -0.005844454 -0.007110532 solid 1.000000000 1.001258685
+  exact -> discrete -> read: p_MPa 300.0000000 318.0468878 318.0468147 error_pct +6.015605; AM_share 0.20588235 0.22222222 0.22221988
+  prescribed affine rate 0.7 recovered 0.7000000005
+[Taichi] Starting on arch=x64
+shape layers plate 3 h 8.0 lower 4.0 centres 8 of 16
+  exact -> read: H_um 1.00000000 0.99866429 pore -0.004921652 -0.006265731 solid 1.000000000 1.001337460
+  exact -> discrete -> read: p_MPa 300.0000000 300.4012489 300.4000472 error_pct +0.133349; AM_share 0.50000000 0.50000000 0.49999661
+  prescribed affine rate 0.7 recovered 0.7000000039
+[Taichi] Starting on arch=x64
+shape balls plate 3 h 20.0 lower 0.0 centres 24 of 24
+  exact -> read: H_um 2.50000000 2.49866429 pore 0.952876110 0.952850919 solid 0.046893555 0.046918626
+  exact -> discrete -> read: p_MPa 28.1361332 28.1511740 28.1510633 error_pct +0.053064; AM_share 0.50156108 0.50156108 0.50155769
+  prescribed affine rate 0.7 recovered 0.7000000076
+[Taichi] Starting on arch=x64
+shape block plate 0 h 7.55 lower 0.0 centres 7 of 15
+  exact -> read: H_um 0.94375000 0.94375000 pore -0.008059180 -0.008059180 solid 1.000000000 0.999999994
+  exact -> discrete -> read: p_MPa 300.0000000 280.0000000 280.0007882 error_pct -6.666404; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.6999999913
+[Taichi] Starting on arch=x64
+shape block plate 0 h 8.49 lower 0.0 centres 9 of 17
+  exact -> read: H_um 1.06125000 1.06125000 pore -0.008059180 -0.008059180 solid 1.000000000 1.000000022
+  exact -> discrete -> read: p_MPa 300.0000000 317.6470588 317.6479621 error_pct +5.882654; AM_share 0.00000000 0.00000000 0.00000000
+  prescribed affine rate 0.7 recovered 0.6999999960

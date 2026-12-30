@@ -1,0 +1,17 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+AM_cells 3.002000 SE_cells 5.998000 plate 0 exact_p_MPa 300 exact_share 0.167111111
+  actual h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.966667 read_MPa=299.966622 rel_pct=-0.011126 share=0.222392731
+  tool h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.966667 read_MPa=299.966622 rel_pct=-0.011126 share=0.222392731
+[Taichi] Starting on arch=x64
+AM_cells 3.002000 SE_cells 5.998000 plate 3 exact_p_MPa 300 exact_share 0.167111111
+  actual h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.966667 read_MPa=299.966622 rel_pct=-0.011126 share=0.222392731
+  tool h=8.989314322 band=[2.252671419,6.747328581] centres=1+7 discrete_MPa=266.928034 read_MPa=266.928347 rel_pct=-11.023884 share=0.125107911
+[Taichi] Starting on arch=x64
+AM_cells 3.006000 SE_cells 5.994000 plate 0 exact_p_MPa 300 exact_share 0.168000000
+  actual h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.900000 read_MPa=299.899934 rel_pct=-0.033355 share=0.222738557
+  tool h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.900000 read_MPa=299.899934 rel_pct=-0.033355 share=0.222738557
+[Taichi] Starting on arch=x64
+AM_cells 3.006000 SE_cells 5.994000 plate 3 exact_p_MPa 300 exact_share 0.168000000
+  actual h=9.000000000 band=[2.250000000,6.750000000] centres=2+7 discrete_MPa=299.900000 read_MPa=299.899934 rel_pct=-0.033355 share=0.222738557
+  tool h=8.989314322 band=[2.252671419,6.747328581] centres=2+7 discrete_MPa=300.256494 read_MPa=300.256427 rel_pct=+0.085476 share=0.222738557

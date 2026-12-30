@@ -1,0 +1,22 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+plate 3 offset 0.0 c 0.001812844 fixed lid/inside MPa (0, .05 direct, recipe) [[298.643, 299.054], [284.422, 299.053], [298.103, 299.053]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.081968, 300.104382, 301.057264, -0.000498, 0.0] lid range [299.427, 300.735] inside range [300.443, 301.583] inside error_pct 0.3524 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 3 offset -0.45 c 0.001873049 fixed lid/inside MPa (0, .05 direct, recipe) [[291.874, 273.104], [277.975, 273.103], [291.329, 273.104]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.442144, 300.307477, 281.590456, -0.002238, 0.0] lid range [290.559, 310.857] inside range [278.129, 284.596] inside error_pct -6.1365 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 3 offset 0.49 c 0.001751540 fixed lid/inside MPa (0, .05 direct, recipe) [[299.414, 317.387], [285.156, 317.386], [298.89, 317.386]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.019348, 300.023688, 318.591713, -0.0003, 0.0] lid range [299.818, 300.224] inside range [318.317, 318.868] inside error_pct 6.1972 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 3 offset 0.51 c 0.001749126 fixed lid/inside MPa (0, .05 direct, recipe) [[299.343, 317.402], [285.089, 317.403], [298.82, 317.404]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.03381, 300.040856, 318.727292, -0.001019, 0.0] lid range [299.741, 300.342] inside range [318.335, 319.108] inside error_pct 6.2424 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 3 offset 0.53 c 0.001746718 fixed lid/inside MPa (0, .05 direct, recipe) [[292.014, 309.799], [278.108, 309.798], [291.505, 309.799]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.070585, 299.788719, 318.60284, -0.002277, 0.0] lid range [286.578, 313.079] inside range [313.991, 323.162] inside error_pct 6.2009 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 0 offset 0.49 c 0.003700345 fixed lid/inside MPa (0, .05 direct, recipe) [[296.663, 314.197], [282.536, 314.196], [295.569, 314.196]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [300.406221, 300.454251, 319.324449, -0.001146, 0.0] lid range [294.838, 305.65] inside range [313.066, 325.278] inside error_pct 6.4415 unsolved total 0
+[Taichi] Starting on arch=x64
+plate 0 offset 0.51 c 0.003691648 fixed lid/inside MPa (0, .05 direct, recipe) [[263.611, 280.52], [251.058, 280.52], [262.641, 280.518]]
+  final 60 frames: lid floor inside MPa dH_cells (vs original compressed stack) unsolved mean [297.790602, 297.56981, 318.33086, -0.011398, 0.0] lid range [259.576, 341.57] inside range [275.098, 365.707] inside error_pct 6.1103 unsolved total 0

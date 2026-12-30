@@ -1,0 +1,227 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+test_momentum_and_energy (__main__.Bed.test_momentum_and_energy)
+Sideways momentum = impulses of the two walls; what stands in no account is as small a part of the work as in the engine without friction. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Bed] momentum left over 4.8e-09; work of the lid: down 0.784, sideways 0.216; rubbed at the walls 0.053
+  [Bed] left over / work: without friction +0.0492, with friction and shear +0.0464ok
+test_saved_and_gone_on (__main__.Bed.test_saved_and_gone_on)
+Half of the run, a state on the disk, a new engine, other colours for the bodies: the same as in one go, bit for bit.  A state with other walls is refused. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+ok
+test_x_and_y_are_alike (__main__.Bed.test_x_and_y_are_alike) ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Bed] x and y exchanged: speeds differ by 2.2e-06 of the lid's, places by 9.0e-08 cells, wall forces by 8.4e-08; force of the lid [1.54186672e+02 2.37640089e-02] MPa, of the floor [-2.14578743e-08  1.18244269e-08] MPa under 624.6 MPaok
+test_two_grains_sheared_with_the_damping_of_run_bed (__main__.Book.test_two_grains_sheared_with_the_damping_of_run_bed)
+Second reader: two bodies sheared with damping, 23 % of the work in no account (they were hit at a hundredth of the wave speed and damped twenty times as hard as run_bed does). ... [Taichi] Starting on arch=x64
+
+  [Book] two balls, damping 3.2e-03: left over -0.0074 of the work after pressing and rest, -0.0050 after a shear of 0.15 (sideways 0.07 of all work; plastic 0.352, friction 0.000, rub 0.001, slip 0.001, stop 0.075, damping 0.005)ok
+test_a_sliding_block_brakes_and_stops (__main__.Brake.test_a_sliding_block_brakes_and_stops)
+The normal force is read from the stress inside the block, not from the walls' own book.  With rule 'none' it falls while the lid stands still (see ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Brake] local_gap: speed / first speed off by 0.0006 at most down to 0.21; way until it stops / expected 0.9973; speed at the end +0.0103; walls -0.10000 (lid), -0.20000 (floor) x their load; load 0.0978 -> 0.0978 GPa; momentum left over -6.1e-09; energy: rubbed 0.997, left over +0.0026 of the first[Taichi] Starting on arch=x64
+
+  [Brake] none: speed / first speed off by 0.0018 at most down to 0.89; walls -0.10000 (lid), -0.20000 (floor) x their load; load 0.0291 -> 0.0076 GPa; momentum left over +3.5e-06; energy: rubbed 0.212, left over +0.0003 of the firstok
+test_a_block_at_rest_loses_nothing (__main__.Damping.test_a_block_at_rest_loses_nothing)
+What the damping takes is its impulse x the speed after the step, as the engine books friction.  The engine's own account of the damping (half m v^2 before - after, both before the wall answers) ... [Taichi] Starting on arch=x64
+
+  [Damping] pressed block at rest, 400 steps with damping 3.9e-03: booked -7.9e-08 of its elastic energy, left over -1.8e-06 (the engine's account: +6.4e-02, -6.4e-02)ok
+test_vertical_speed_only (__main__.Damping.test_vertical_speed_only)
+A pressed block on a floor without friction is struck upwards, at rest or going sideways with the lid.  Second reader: with sideways motion nothing at all was damped. ... [Taichi] Starting on arch=x64
+
+  [Damping] struck block, 240 steps with damping 0.01: what is left of the swing 0.433 of that without damping; difference of the vertical motion: with sideways motion 7.2e-05, the same without being told (upright) 7.2e-05, the engine's damping 2.9e-05 of the first swing; sideways speed lost 5.8e-07ok
+test_the_engine_is_the_one_this_was_written_on (__main__.Guard.test_the_engine_is_the_one_this_was_written_on) ... ok
+test_pressed_by_load_it_rests_at_the_right_height (__main__.Layer.test_pressed_by_load_it_rests_at_the_right_height)
+A flat layer, one grain of 8 cells thick, whose height at 300 MPa is known by hand.  First reader: pressed to that HEIGHT the lid carries 11 to 17 % less when it stands just above half a cell than just below ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Layer] flat layer, lid 0.49 cell above a grid plane: pressed by height it carries 0.989 of the load; pressed by load it rests -0.0010 cell from the exact height; flat layer, lid 0.51 cell above a grid plane: pressed by height it carries 0.879 of the load; pressed by load it rests -0.0104 cell from the exact heightok
+test_a_wall_without_friction_is_never_at_its_limit (__main__.NodeLaw.test_a_wall_without_friction_is_never_at_its_limit)
+Second reader: floor without friction under a lid with it: all of the floor counted as slipping.  First reader: friction that only just ends the slip is at its limit, though nothing ... [Taichi] Starting on arch=x64
+ok
+test_one_body_by_hand (__main__.NodeLaw.test_one_body_by_hand) ... [Taichi] Starting on arch=x64
+ok
+test_random_nodes_obey_the_law (__main__.NodeLaw.test_random_nodes_obey_the_law) ... [Taichi] Starting on arch=x64
+
+  [NodeLaw] 180 random nodes of 2 - 4 bodies, mu 0.3 floor, 0.2 lid: left over of the law 1.7e-06, 99% of the bodies slide; 20 need more than 200 sweeps (without friction at the walls 21)
+  [NodeLaw] 180 random nodes of 2 - 4 bodies, mu 1.5 floor, 1.2 lid: left over of the law 1.8e-06, 78% of the bodies slide; 20 need more than 200 sweeps (without friction at the walls 21)ok
+test_the_books_balance_at_a_node (__main__.NodeLaw.test_the_books_balance_at_a_node)
+Change of the kinetic energy of random nodes = work of the lid (down and sideways) - rubbing of pairs - rubbing at the walls - slip through - stops: an identity, whatever the impulses. ... [Taichi] Starting on arch=x64
+
+  [NodeLaw] books of 40 random nodes: floor: gain -21.7487, work +0.0000, friction 0.6072, rub 0.2811, slip 1.6034, stop 19.2569, left over -4.2e-10; lid: gain -23.7885, work +5.0153, friction 0.1987, rub 1.0843, slip 2.0349, stop 25.4859, left over -1.8e-09ok
+test_two_bodies_and_a_floor_by_hand (__main__.NodeLaw.test_two_bodies_and_a_floor_by_hand)
+B (mass 3, speed 1 sideways, 1 down) on A (mass 1, at rest) on the floor, B itself far from the floor (its gap says so): both normal impulses are 3. ... [Taichi] Starting on arch=x64
+ok
+test_loops_written_for_many_threads (__main__.Parallel.test_loops_written_for_many_threads)
+The loops as they are compiled for several threads or a card (additions one at a time), still run by one thread: the same to rounding.  With plates and the damping of a stage: all loops of this layer. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Parallel] loops for many threads, run by one: speeds and places differ by 0.0e+00, force of the lid by 0.0e+00, accounts by 2.6e-14, loads of the plates on the grains by 0.0e+00ok
+test_a_standing_lid_lets_go_at_nodes_it_covers_in_part (__main__.PartCover.test_a_standing_lid_lets_go_at_nodes_it_covers_in_part)
+A property of the engine's wall rule 'none', not of the friction: at a node with share c < 1 only the part c of the upward speed is taken away in a step, so the ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [PartCover] local_gap, lid +0.00 cell from a grid plane: 0.9776 of the load is left, column model 0.9774; first plane that holds +0.00 cell from the lid, 0.0000 of the load below it[Taichi] Starting on arch=x64
+
+  [PartCover] local_gap, lid +0.45 cell from a grid plane: 0.9895 of the load is left, column model 0.9893; first plane that holds -0.45 cell from the lid, 0.0000 of the load below it[Taichi] Starting on arch=x64
+
+  [PartCover] local_gap, lid -0.45 cell from a grid plane: 0.8850 of the load is left, column model 0.8863; first plane that holds +0.45 cell from the lid, 0.0000 of the load below it[Taichi] Starting on arch=x64
+
+  [PartCover] none, lid +0.45 cell from a grid plane: 0.8399 of the load is left, column model 0.8411; first plane that holds +0.55 cell from the lid, 0.0000 of the load below it[Taichi] Starting on arch=x64
+
+  [PartCover] none, lid +0.25 cell from a grid plane: 0.6079 of the load is left, column model 0.5964; first plane that holds +0.75 cell from the lid, 0.0000 of the load below it[Taichi] Starting on arch=x64
+
+  [PartCover] none, lid +0.00 cell from a grid plane: 0.0780 of the load is left, column model 0.0607; first plane that holds +1.00 cell from the lid, 0.0001 of the load below itok
+test_loads_by_grain (__main__.Plates.test_loads_by_grain)
+Two balls that do not touch each other: what the plates hand to each of them is the change of its momentum. ... [Taichi] Starting on arch=x64
+
+  [Plates] two balls between plates: loads [141.75  26.94] MPa (AM, SE); force that no change of momentum explains 2.5e-08 of the loadok
+test_no_reading_counts_the_plates (__main__.Plates.test_no_reading_counts_the_plates)
+Six grains between plates, pressed and sheared: every reading of a frame against plain numpy over the points of the grains alone, between the inner faces of the plates. ... [Taichi] Starting on arch=x64
+
+  [Plates] six grains between plates: height 2.241 um, solid 0.2352, AM carries 0.901 inside, 1.000 at the upper plate; shear of the bed 0.0433 (lid 0.0808); loads on the grains 587.77 MPa, by the momentum of the plate 587.77, lid 291.38ok
+test_the_shear_reaches_the_bed (__main__.Plates.test_the_shear_reaches_the_bed)
+A solid SE block, held at 300 MPa by the engine's servo as in a stage.  Second reader: between rubbing walls only the last cell gives way, the more so the farther the lid stands below a grid plane, and ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Plates] solid block, 3 cells of plate, lid -0.45 cell from a grid plane: load 276 MPa, shear stress 242 MPa (0.98 of the yield in shear); shear of the block / of the lid 0.990 (from the places of its points 0.990); at the limit of friction 0.00[Taichi] Starting on arch=x64
+
+  [Plates] solid block, 3 cells of plate, lid +0.00 cell from a grid plane: load 277 MPa, shear stress 249 MPa (1.01 of the yield in shear); shear of the block / of the lid 1.007 (from the places of its points 1.007); at the limit of friction 0.00[Taichi] Starting on arch=x64
+
+  [Plates] solid block, 3 cells of plate, lid +0.25 cell from a grid plane: load 276 MPa, shear stress 246 MPa (1.00 of the yield in shear); shear of the block / of the lid 0.995 (from the places of its points 0.995); at the limit of friction 0.00[Taichi] Starting on arch=x64
+
+  [Plates] solid block, no cells of plate, lid -0.45 cell from a grid plane: load 291 MPa, shear stress 151 MPa (0.61 of the yield in shear); shear of the block / of the lid 0.324 (from the places of its points 0.326); at the limit of friction 0.00ok
+test_what_is_added_to_a_bed (__main__.Plates.test_what_is_added_to_a_bed)
+Two more bodies of a material of their own; the grains go up by whole cells and stay what they were.  No plates: the bed itself. ... [Taichi] Starting on arch=x64
+ok
+test_a_block_on_the_disk (__main__.Program.test_a_block_on_the_disk)
+run_bed of the engine with our classes: files, states, going on after a stop. ... [Taichi] Starting on arch=x64
+load step 20 height 1.095 um lid 0.0000 floor 0.0000 GPa unsolved 0 painted 0 0.382 s/step
+load step 20 height 1.095 um lid 0.0000 floor 0.0000 GPa unsolved 0 painted 0 0.407 s/step
+hold step 620 height 0.990 um lid 0.2651 floor 0.3910 GPa unsolved 0 painted 0 0.406 s/step
+
+  [Program] block on the disk: 33 frames, shear stress at the end of the shear 0.1569 GPa under 0.258ok
+test_a_finished_shear_stays_finished (__main__.Program.test_a_finished_shear_stays_finished)
+First reader: 1 % more load than asked after the shear lifts the lid, the bed is higher than when the shear ended, and a run that goes on from there gave it one step more (and held it once more). ... ok
+test_shear_after_the_target (__main__.Program.test_shear_after_the_target) ... ok
+test_sideways_with_the_press (__main__.Program.test_sideways_with_the_press) ... ok
+test_the_command_line_hands_everything_on (__main__.Program.test_the_command_line_hands_everything_on) ... ok
+test_the_shear_received_is_the_sum_of_way_over_height (__main__.Program.test_the_shear_received_is_the_sum_of_way_over_height)
+Second reader: the lid goes sideways at constant load while the bed gets 20 % lower.  Way / last height is 12 % more than the bed was given, and the lid stopped that much too early. ... ok
+test_what_is_refused (__main__.Program.test_what_is_refused) ... ok
+test_without_a_program_it_is_the_engines (__main__.Program.test_without_a_program_it_is_the_engines) ... ok
+test_without_friction_the_run_is_the_engines (__main__.Program.test_without_friction_the_run_is_the_engines)
+The whole way through run_bed, load and hold: every number of every frame. ... [Taichi] Starting on arch=x64
+load step 20 height 1.095 um lid 0.0000 floor 0.0000 GPa unsolved 0 painted 0 0.399 s/step
+[Taichi] Starting on arch=x64
+load step 20 height 1.095 um lid 0.0000 floor 0.0000 GPa unsolved 0 painted 0 0.410 s/step
+ok
+test_a_ball_rolls_between_the_plates (__main__.Roll.test_a_ball_rolls_between_the_plates)
+A pressed ball that rolls goes with half the speed of the lid and turns with lid speed / height; it needs no force to go on, also over a whole cell of the grid. ... [Taichi] Starting on arch=x64
+
+  [Roll] ball, 10 cells wide, over 0.99 cells: centre / lid 0.4930, turn x height / way of the lid 0.9528 (as if +0.49 cell higher); force of the walls at most 0.077 of the load (mu 0.5), on average +0.0189 (lid), -0.0249 (floor)ok
+test_the_new_lines_alone_do_not_change_it (__main__.Same.test_the_new_lines_alone_do_not_change_it)
+The friction compiled in, with a coefficient of 1e-30: the compiler may order the float32 sums anew, so this one has a line and not 'bit for bit'. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] friction compiled in, coefficient 1e-30: largest difference of places 0.0e+00 (box), speeds 0.0e+00 (lid), strain 0.0e+00ok
+test_the_old_programs_give_the_old_numbers (__main__.Same.test_the_old_programs_give_the_old_numbers)
+The whole way through run_bed with the tool of then and with this one: rubbing plates with a damped hold; sideways with the press and after it.  Every number of every frame. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] no sideways motion, damping 0.05: 29 frames equal to those of the tool of then, bit for bit[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] {'with_press': 0.5, 'after': 0.02, 'keep': 'height', 'angle_deg': 30.0}, damping 0.0: 33 frames equal to those of the tool of then, bit for bitok
+test_without_friction_it_is_the_engine (__main__.Same.test_without_friction_it_is_the_engine)
+Pressed bed of six spheres, three bodies at a node, both touch rules, both transfers, the account of stops: every number. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] {'touch_rule': 'local_gap', 'wall_touch_rule': 'local_gap', 'book_stops': True, 'damping': 0.0001}: 2 runs equal to the engine's, bit for bit[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] {'transfer': 'double'}: 2 runs equal to the engine's, bit for bit[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Same] {'touch_rule': 'local_gap', 'wall_touch_rule': 'local_gap', 'transfer': 'double'}: 2 runs equal to the engine's, bit for bitok
+test_a_block_that_sticks (__main__.Shear.test_a_block_that_sticks)
+Stress = G x shear.  The strain is read from the points in the middle; way / height differs from it by the last cell at the walls (column_model). ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Shear] lid +0.00 cell from a grid plane: stress / (G x shear) 1.0020 (lid), 1.0020 (floor); shear in the middle / (way / height) 0.9721, column model 0.9719; at rest for 500 steps -0.0003[Taichi] Starting on arch=x64
+
+  [Shear] lid +0.25 cell from a grid plane: stress / (G x shear) 1.0016 (lid), 1.0050 (floor); shear in the middle / (way / height) 0.9957, column model 0.9944; at rest for 500 steps -0.0001[Taichi] Starting on arch=x64
+
+  [Shear] lid +0.45 cell from a grid plane: stress / (G x shear) 1.0009 (lid), 1.0066 (floor); shear in the middle / (way / height) 1.0125, column model 1.0102; at rest for 500 steps +0.0004[Taichi] Starting on arch=x64
+
+  [Shear] lid -0.25 cell from a grid plane: stress / (G x shear) 1.0046 (lid), 0.9986 (floor); shear in the middle / (way / height) 0.9358, column model 0.9376; at rest for 500 steps -0.0020[Taichi] Starting on arch=x64
+
+  [Shear] lid -0.45 cell from a grid plane: stress / (G x shear) 1.0088 (lid), 0.9929 (floor); shear in the middle / (way / height) 0.8841, column model 0.8806; at rest for 500 steps -0.0071ok
+test_the_force_levels_off (__main__.SlipLimit.test_the_force_levels_off)
+The wall with the smaller coefficient slides; the other one holds the block.  Second: with the float64 transfer (for a card); third: a slanting direction. ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [SlipLimit] floor 0.3, lid 0.1, 0 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.040 of the lid's speed; force across the way 3.8e-07
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.007, 0.061[Taichi] Starting on arch=x64
+
+  [SlipLimit] floor 0.1, lid 0.3, 0 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.960 of the lid's speed; force across the way 2.1e-06
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.939, 0.993[Taichi] Starting on arch=x64
+
+  [SlipLimit] floor 0.3, lid 0.1, 30 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.040 of the lid's speed; force across the way 4.8e-07
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.007, 0.061ok
+test_a_stage_that_is_too_short_is_refused_at_the_start (__main__.Stages.test_a_stage_that_is_too_short_is_refused_at_the_start)
+The bed is never higher than the lid stands: 1200 steps of 4e-4 give a shear of 0.48 at least. ... ok
+test_cut_after_any_frame_it_goes_on_as_if_nothing_had_happened (__main__.Stages.test_cut_after_any_frame_it_goes_on_as_if_nothing_had_happened)
+Also when the bed gets higher after the shear (a spring that stiffens lifts the lid), and with a servo that looks at a running mean. ... ok
+test_the_arms_differ_by_the_shear_and_by_nothing_else (__main__.Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else)
+A spring does not feel the shear: every frame, lid speed, height, load and damping rule has to be the same in all arms, and a stage as long.  The sideways motion lies inside its stage. ... ok
+test_the_command_line_hands_everything_on (__main__.Stages.test_the_command_line_hands_everything_on) ... ok
+test_the_servo_may_look_at_a_running_mean (__main__.Stages.test_the_servo_may_look_at_a_running_mean)
+The engine's servo looks at the last frame alone.  A hard plate answers every move of the lid at once with a push: when the speed that the servo commands for a missing load makes more than that load ... ok
+test_what_is_over_cannot_be_changed (__main__.Stages.test_what_is_over_cannot_be_changed)
+A state is taken up with another program (the settings in the state want a reason for that, see on the disk): what still comes may change, a stage that is over may not; at the height of the ... ok
+test_a_block (__main__.StagesOnDisk.test_a_block)
+The whole way through run_bed: names of the states, a run cut in the middle of a frame by a signal, a second arm that branches off from the state of the first, a changed program. ... [Taichi] Starting on arch=x64
+
+  [StagesOnDisk] block: 35 frames; stages A 80 steps, shear 0.0303, load 0.060 - 0.474 GPa; B 40 steps, shear 0.0099, load 0.267 - 0.372 GPaok
+test_two_grains_between_plates (__main__.StagesOnDisk.test_two_grains_between_plates)
+The whole way with plates: rows and receipt speak of the bed between them; cut and gone on; a state goes with its own plates only. ... [Taichi] Starting on arch=x64
+
+  [StagesOnDisk] two balls between plates: height 0.920 um, porosity 0.6965, load 62 MPa, AM carries 0.864 at the upper plate, 0.901 insideok
+test_a_plate_that_sticks_gives_way_in_its_last_cell (__main__.Yield.test_a_plate_that_sticks_gives_way_in_its_last_cell)
+Known limit, not a pass of the law: a block that yields right up to the plates levels off too low, because the walls hold only the nodes at their plane and the last cell ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Yield] soft up to the plates, lid +0.00 cell from a grid plane: plateau 0.9703 of sigma_y / sqrt(3); what the last cell can hand over at rest 0.9219; left over +0.0334 of the work[Taichi] Starting on arch=x64
+
+  [Yield] soft up to the plates, lid -0.45 cell from a grid plane: plateau 0.6250 of sigma_y / sqrt(3); what the last cell can hand over at rest 0.5557; left over +0.0895 of the workok
+test_the_stress_levels_off_at_yield (__main__.Yield.test_the_stress_levels_off_at_yield)
+A soft layer between two hard ones that stick to the walls, sheared slowly: sigma_y / sqrt(3) (von Mises).  Yielding has no hardening and does not change the volume: in the end ... [Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  [Yield] soft layer, lid sideways with 0.0004 of the wave speed: plateau 1.0074 (lid), 1.0074 (floor) of sigma_y / sqrt(3); in the middle of it 1.0030, normal stresses apart by 0.0216 (by hand 0.0214); normal load 0.9045 of the first; plastic 0.772 of the work, left over +0.0018[Taichi] Starting on arch=x64
+
+  [Yield] soft layer, lid sideways with 0.0025 of the wave speed: plateau 1.0158 (lid), 1.0158 (floor) of sigma_y / sqrt(3); in the middle of it 1.0030, normal stresses apart by 0.0222 (by hand 0.0214); normal load 0.8972 of the first; plastic 0.761 of the work, left over +0.0054ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 670.086s
+
+OK
+seconds (first run: with compilation): Same.test_without_friction_it_is_the_engine 58.1, Plates.test_the_shear_reaches_the_bed 42.4, Shear.test_a_block_that_sticks 38.7, PartCover.test_a_standing_lid_lets_go_at_nodes_it_covers_in_part 37.4, StagesOnDisk.test_two_grains_between_plates 29.5, Bed.test_saved_and_gone_on 26.5, Book.test_two_grains_sheared_with_the_damping_of_run_bed 22.3, Bed.test_momentum_and_energy 22.0, Parallel.test_loops_written_for_many_threads 21.8, Brake.test_a_sliding_block_brakes_and_stops 21.5, Yield.test_the_stress_levels_off_at_yield 18.5, SlipLimit.test_the_force_levels_off 18.0, Layer.test_pressed_by_load_it_rests_at_the_right_height 17.5, Roll.test_a_ball_rolls_between_the_plates 14.6 ; all 489

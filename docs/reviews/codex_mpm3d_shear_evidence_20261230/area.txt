@@ -1,0 +1,13 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+width 4 initial area fraction 1.0 last 50 preparation frames MPa (lid, floor, inside) [100.3775, 97.2071, 97.856] unsolved (controlled) 0
+  speed ratio 0 steps 800 mean lid, floor, inside MPa [99.01, 102.6223, 101.9829] lid span MPa [3.109, 247.129] unsolved 0 gamma_lid 0.0 gamma_bed 2.536619804647765e-11 by slope and by displacement None
+  speed ratio 1 steps 800 mean lid, floor, inside MPa [99.0021, 102.6361, 101.9831] lid span MPa [2.125, 247.21] unsolved 0 gamma_lid 0.04052347788748543 gamma_bed 0.00572800155155526 by slope and by displacement (np.float64(0.14135019623585163), np.float64(0.1433620864656922))
+[Taichi] Starting on arch=x64
+width 8 initial area fraction 0.5 last 50 preparation frames MPa (lid, floor, inside) [99.459, 99.4897, 100.6488] unsolved (controlled) 0
+  speed ratio 0 steps 780 mean lid, floor, inside MPa [102.3603, 100.7766, 100.2731] lid span MPa [0.0, 335.534] unsolved 0 gamma_lid 0.0 gamma_bed 1.3589080345231084e-08 by slope and by displacement None
+  speed ratio 1 steps 780 mean lid, floor, inside MPa [104.4035, 101.2629, 100.8832] lid span MPa [0.0, 336.108] unsolved 0 gamma_lid 0.04024943086768177 gamma_bed 0.036475396969053636 by slope and by displacement (np.float64(0.9062338567957618), np.float64(0.9064927815017797))
+[Taichi] Starting on arch=x64
+width 16 initial area fraction 0.25 last 50 preparation frames MPa (lid, floor, inside) [100.0781, 100.1314, 102.2571] unsolved (controlled) 0
+  speed ratio 0 steps 760 mean lid, floor, inside MPa [99.952, 99.9106, 102.0296] lid span MPa [99.869, 100.068] unsolved 0 gamma_lid 0.0 gamma_bed -4.642059658271389e-09 by slope and by displacement None
+  speed ratio 1 steps 760 mean lid, floor, inside MPa [98.3148, 97.2643, 99.2852] lid span MPa [87.07, 110.467] unsolved 0 gamma_lid 0.04105942750297272 gamma_bed 0.03854962685030247 by slope and by displacement (np.float64(0.938873949168226), np.float64(0.9395296145941898))

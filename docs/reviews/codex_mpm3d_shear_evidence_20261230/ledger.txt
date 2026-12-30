@@ -1,0 +1,7 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+asked B 0.0 book_stops False steps 3662 W 0.0033237284822181276 W_side 0.0 R/W pct 23.18933588834208 stop/W pct 0.0 B dR 4.308687808370244e-05 B dR/dW_side pct None unsolved 0
+asked B 0.0 book_stops True steps 3662 W 0.0033237284822181276 W_side 0.0 R/W pct 13.638034159507871 stop/W pct 9.551301728834206 B dR 3.318610935191483e-05 B dR/dW_side pct None unsolved 0
+  changed final arrays ['sums'] check R_default - R_full - d_stop -5.421010862427522e-20
+asked B 0.012 book_stops False steps 3662 W 0.0034145766087107995 W_side 8.236819536203607e-05 R/W pct 23.653680850719777 stop/W pct 0.0 B dR 8.000936975343037e-05 B dR/dW_side pct 97.13624221310438 unsolved 0
+asked B 0.012 book_stops True steps 3662 W 0.0034145766087107995 W_side 8.236819536203607e-05 R/W pct 14.032031889050993 stop/W pct 9.621648961668788 B dR 5.902936218809022e-05 B dR/dW_side pct 71.66523671987254 unsolved 0
+  changed final arrays ['sums'] check R_default - R_full - d_stop 0.0

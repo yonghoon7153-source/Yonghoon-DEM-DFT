@@ -1,0 +1,12 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+column rough status OK stage load/hold steps [(680, 22900), (200, 2290)]
+A hold n 22900 lid bed ratio 0.0 7e-09 None wall base inside MPa [92.4665, 93.3699, 93.3561] wall range [0.0, 1241.138] fraction beyond 20pct 0.98166 at limit mean 0.0 unsolved 0
+B hold n 2290 lid bed ratio 0.0 1e-09 None wall base inside MPa [297.4876, 301.7728, 300.0621] wall range [0.0, 713.16] fraction beyond 20pct 0.57205 at limit mean 0.0 unsolved 0
+column low status OK stage load/hold steps [(680, 22900), (200, 2290)]
+A hold n 22900 lid bed ratio 1.000006419 -0.000239771 -0.00024 wall base inside MPa [92.4205, 93.4254, 93.3713] wall range [0.0, 1241.261] fraction beyond 20pct 0.9738 at limit mean 0.39916 unsolved 0
+A frames_with_side_motion n 19840 lid bed ratio 1.000006419 0.005151493 0.005151 wall base inside MPa [91.2475, 92.4278, 92.3213] wall range [0.0, 1241.261] fraction beyond 20pct 0.96976 at limit mean 0.45748 unsolved 0
+B hold n 2290 lid bed ratio 0.0 2.1572e-05 None wall base inside MPa [282.2058, 284.8275, 284.8651] wall range [0.0, 677.195] fraction beyond 20pct 0.66812 at limit mean 0.0 unsolved 0
+column high status OK stage load/hold steps [(680, 22900), (200, 2290)]
+A hold n 22900 lid bed ratio 0.0 7e-09 None wall base inside MPa [92.4665, 93.3699, 93.3561] wall range [0.0, 1241.138] fraction beyond 20pct 0.98166 at limit mean 0.0 unsolved 0
+B hold n 2290 lid bed ratio 0.100005818 0.044405548 0.44403 wall base inside MPa [297.252, 301.3865, 299.7297] wall range [0.0, 713.305] fraction beyond 20pct 0.55459 at limit mean 0.27465 unsolved 0
+B frames_with_side_motion n 1980 lid bed ratio 0.100005818 0.053256602 0.532535 wall base inside MPa [299.5611, 304.6925, 304.3584] wall range [0.0, 713.305] fraction beyond 20pct 0.56566 at limit mean 0.26441 unsolved 0

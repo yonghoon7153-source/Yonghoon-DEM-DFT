@@ -1,0 +1,14 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+high exact direct vs branch+observer: all frames, 11 arrays; B steps 2290 end 26070 per-step vs recorded p_lid and lid_shear OK
+active steps 1961 lid shear 0.10000581753612756 schedule 0.10000590591889413
+B prefix 1961 strain/lid: step-trapezoid 0.52739523 end-position 0.52881626 frame-trapezoid None
+B prefix 1980 strain/lid: step-trapezoid 0.53265173 end-position 0.53399570 frame-trapezoid 0.53253504
+B prefix 2290 strain/lid: step-trapezoid 0.44326879 end-position 0.44420641 frame-trapezoid 0.44402965
+matched lid MPa 300.31559 start 1 stop 1961
+hold lid MPa 297.25198 start 1 stop 2290
+tail10 lid MPa 285.29071 start 2062 stop 2290
+plain exact direct vs branch+observer: all frames, 11 arrays; B steps 2290 end 26070 per-step vs recorded p_lid and lid_shear OK
+matched lid MPa 301.61112 start 1 stop 1961
+hold lid MPa 297.48760 start 1 stop 2290
+tail10 lid MPa 272.64623 start 2062 stop 2290
+high minus plain (matched, full, tail) MPa [-1.29553, -0.23562, 12.64448]

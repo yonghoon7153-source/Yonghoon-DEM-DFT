@@ -1,0 +1,9 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+target 0.1 kp 10.0 window 40 frames 99 lid 0.10001837492555808 transfer by v, x 0.11019669410970107 0.10976441093993311 mean (lid, floor, inside) MPa [100.34, 99.792, 100.174] wall span MPa [57.073, 150.289] mean limit 0.79337 unsolved 0
+target 0.1 kp 0.5 window 40 frames 99 lid 0.10001822337202794 transfer by v, x 0.12083259644821387 0.12081719447152175 mean (lid, floor, inside) MPa [99.984, 99.983, 100.213] wall span MPa [99.362, 100.654] mean limit 0.88615 unsolved 0
+target 0.1 kp 0.5 window 1 frames 99 lid 0.10001078606496043 transfer by v, x 0.06406757875774613 0.05944926599117761 mean (lid, floor, inside) MPa [100.586, 101.156, 100.787] wall span MPa [0.0, 322.611] mean limit 0.23027 unsolved 0
+[Taichi] Starting on arch=x64
+target 0.3 kp 10.0 window 40 frames 99 lid 0.1001969929239205 transfer by v, x 1.0626393865158672 1.0618072124993683 mean (lid, floor, inside) MPa [298.778, 298.3, 299.191] wall span MPa [286.286, 311.475] mean limit 0.00143 unsolved 0
+target 0.3 kp 0.5 window 40 frames 99 lid 0.10013953126142434 transfer by v, x 1.030408540784159 1.030205707468743 mean (lid, floor, inside) MPa [282.245, 281.929, 282.668] wall span MPa [262.725, 302.15] mean limit 0.00143 unsolved 0
+target 0.3 kp 0.5 window 1 frames 99 lid 0.10016408823081398 transfer by v, x 1.0511531962469485 1.0506739344440732 mean (lid, floor, inside) MPa [289.298, 288.98, 289.774] wall span MPa [278.01, 302.509] mean limit 0.00143 unsolved 0

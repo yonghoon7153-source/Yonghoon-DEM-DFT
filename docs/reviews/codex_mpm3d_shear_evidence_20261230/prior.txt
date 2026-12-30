@@ -1,0 +1,150 @@
+Original labels and comments in the following prints describe the previous tool.
+file b_schedule.py sha256 69b68b1f6fe1c24632da58dc90483b71d98ca396797b5004c2c2d9eb3d9b0a66
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+pressure 0.3 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999835
+  uninterrupted OK 0.08550000000000006 0.8550000000000137 0.09999999999999835
+  mid_hold asked again? False hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+  after_hold asked again? False hold steps before and after restore 200 200
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+pressure 0.303 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999835
+  uninterrupted OK 0.08550000000000006 0.8552000000000195 0.09999999999999835
+  mid_hold asked again? False hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+  after_hold asked again? False hold steps before and after restore 200 200
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+pressure 0.33 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999835
+  uninterrupted OK 0.08550000000000006 0.8570000000000046 0.09999999999999835
+  mid_hold asked again? False hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+  after_hold asked again? False hold steps before and after restore 200 200
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+file b2_lp.py sha256 bd8c4cee9816fc9416cc89507723489de73e9696b22cee7e1e251d28005a8704
+height first_lid_node LP lid_bound base_bound pure_shear_cap_MPa
+  7.499 7 0.921883328 1.000016659 0.921883328 226.738324
+  7.500 8 0.500000000 0.500000000 0.921875000 122.975607
+  7.501 8 0.501116712 0.501116712 0.921866662 123.250264
+  7.550 8 0.555743047 0.555743047 0.921446745 136.685677
+  7.750 8 0.745650157 0.745650157 0.923462257 183.393562
+  8.000 8 0.921875000 0.921875000 0.921875000 226.736276
+  8.499 8 0.921882349 1.000014700 0.921882349 226.738084
+  8.500 9 0.500000000 0.500000000 0.921875000 122.975607
+ 11.499 11 0.921880433 1.000010866 0.921880433 226.737612
+ 11.500 12 0.500000000 0.500000000 0.921875000 122.975607
+ 11.501 12 0.501119595 0.501119595 0.921869563 123.250973
+ 11.550 12 0.555835480 0.555835480 0.921598197 136.708411
+ 11.750 12 0.746784937 0.746784937 0.923027766 183.672662
+ 12.000 12 0.921875000 0.921875000 0.921875000 226.736276
+ 12.499 12 0.921879998 1.000009997 0.921879998 226.737505
+ 12.500 13 0.500000000 0.500000000 0.921875000 122.975607
+ 15.499 15 0.921879031 1.000008063 0.921879031 226.737267
+ 15.500 16 0.500000000 0.500000000 0.921875000 122.975607
+ 15.501 16 0.501120989 0.501120989 0.921870967 123.251316
+ 15.550 16 0.555879043 0.555879043 0.921670564 136.719126
+ 15.750 16 0.747464857 0.747464857 0.922771356 183.839890
+ 16.000 16 0.921875000 0.921875000 0.921875000 226.736276
+ 16.499 16 0.921878787 1.000007574 0.921878787 226.737207
+ 16.500 17 0.500000000 0.500000000 0.921875000 122.975607
+ 31.499 31 0.921876984 1.000003968 0.921876984 226.736764
+ 31.500 32 0.500000000 0.500000000 0.921875000 122.975607
+ 31.501 32 0.501123026 0.501123026 0.921873016 123.251817
+ 31.550 32 0.555941282 0.555941282 0.921775097 136.734434
+ 31.750 32 0.748635964 0.748635964 0.922344664 184.127925
+ 32.000 32 0.921875000 0.921875000 0.921875000 226.736276
+ 32.499 32 0.921876923 1.000003846 0.921876923 226.736749
+ 32.500 33 0.500000000 0.500000000 0.921875000 122.975607
+h=7.500 mu*p=130 MPa: cap=122.97561 MPa, lower=grid
+h=7.550 mu*p=130 MPa: cap=136.68568 MPa, lower=friction
+h=7.750 mu*p=130 MPa: cap=183.39356 MPa, lower=friction
+h=8.000 mu*p=130 MPa: cap=226.73628 MPa, lower=friction
+file b1_own.py sha256 35e6c924d07e9575ce083f7167499b38e3edcdb786842a92a5e2d27de7c0537e
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+w/u 2.0 iter 33 lam/u 1.99999614 lid/u 2.49999614 Tx/u 0.74999884 pair_tau_x/u -0.39999923 final_vx/u [0.19999962 0.34999961]
+combined rows delta_KE -1.996736281 W 2.244860635 pair_rub wall_rub gap stop [5.99998814e-02 1.82968170e+00 3.86300000e-06 2.35191150e+00] energy_residual/u^2 -2.50353178e-08 max_over_own_cone/u 0
+independent lid ratios [0.3 0.3] floor [0.17 0.17]
+w/u 0.1 iter 35 lam/u 1.99999828 lid/u 2.49999828 Tx/u 0.29999979 pair_tau_x/u -0.19999979 final_vx/u [0.0999999 0.1      ]
+combined rows delta_KE -2.317468865 W 0.004696678538 pair_rub wall_rub gap stop [2.06000000e-08 6.14999180e-02 1.71690000e-06 2.26066391e+00] energy_residual/u^2 -2.08287148e-08 max_over_own_cone/u 0
+independent lid ratios [0.28284271 0.3       ] floor [0.17 0.17]
+w/u -2.0 iter 33 lam/u 1.99999614 lid/u 2.49999614 Tx/u -0.74999884 pair_tau_x/u 0.39999923 final_vx/u [-0.19999962 -0.34999961]
+combined rows delta_KE -2.218276918 W 2.247178123 pair_rub wall_rub gap stop [5.99998814e-02 2.05353983e+00 3.86300000e-06 2.35191149e+00] energy_residual/u^2 -1.9343009e-08 max_over_own_cone/u 0
+independent lid ratios [0.3 0.3] floor [0.17 0.17]
+edge: slip speed 0.0 reported slipping 1.0 rub 0.0
+file b1_work.py sha256 7e97132175ba1c4750741ab92c1653e24ff842288a75f63d17502f568c992207
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+cells=12.000 mu=0.3 steps=4800 late lid/floor MPa 295.926719 295.923582 shear MPa 88.778016 88.777074 tau/Yshear=0.3609578 cap_fraction=1.0000000
+W=0.01985210511 W_relative_error=1.11e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0017311138 0.073498368 0.92408813 0 0.00032580033 0 0 0 0.00035658747 0.00034343901
+command gamma=0.0800000 mass-slope gamma=0.0107420
+cells=11.550 mu=0.3 steps=4620 late lid/floor MPa 276.600312 276.603065 shear MPa 82.980094 82.980920 tau/Yshear=0.3373844 cap_fraction=1.0000000
+W=0.01781050498 W_relative_error=-2.78e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0013280266 0.075243476 0.9228217 0 0.00063055703 0 0 0 -2.3756144e-05 -1.8989244e-05
+command gamma=0.0800000 mass-slope gamma=0.0099926
+cells=11.500 mu=0.3 steps=4620 late lid/floor MPa 270.825647 270.822375 shear MPa 81.247694 81.246713 tau/Yshear=0.3303407 cap_fraction=1.0000000
+W=0.01743629267 W_relative_error=-1.55e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0010616966 0.075507061 0.92281134 0 0.00089808287 0 0 0 -0.00027817878 -0.00027305747
+command gamma=0.0803471 mass-slope gamma=0.0098065
+cells=12.000 mu=1.5 steps=4800 late lid/floor MPa 273.511620 273.496856 shear MPa 232.399671 232.399433 tau/Yshear=0.9449015 cap_fraction=0.0000000
+W=0.04529887601 W_relative_error=-6.66e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.00033414767 0.21857052 -6.0272139e-17 0.77041097 0.010954367 0 0 0 -0.00027000565 -0.00027464783
+command gamma=0.0800000 mass-slope gamma=0.0408713
+cells=11.550 mu=1.5 steps=4620 late lid/floor MPa 258.797644 258.803618 shear MPa 145.014905 145.014838 tau/Yshear=0.5896084 cap_fraction=0.0000000
+W=0.02899738583 W_relative_error=-8.88e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 2.6310629e-05 0.14032132 -6.7513302e-17 0.83413316 0.058109002 0 0 0 -0.0325898 -0.0325864
+command gamma=0.0800000 mass-slope gamma=0.0232362
+cells=11.500 mu=1.5 steps=4620 late lid/floor MPa 251.515293 251.520365 shear MPa 131.820588 131.822232 tau/Yshear=0.5359623 cap_fraction=0.0000000
+W=0.02655277461 W_relative_error=-8.88e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 2.4216357e-05 0.12996785 -7.0577323e-17 0.84003487 0.06966186 0 0 0 -0.0396888 -0.039684369
+command gamma=0.0803471 mass-slope gamma=0.0208944
+file attack_b_shear_dev.py sha256 602e488e43dc5dea0135f6c10dab8379fa0b0617224cb228c9ecc005adccb348
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+=== B1-1: Per-grain load*mu bound & simultaneous pair+wall solve in WallNodes ===
+  grain 0: m= 1.0, j_floor=1.836364, |t_floor|=0.454545, bound(mu*j)=0.918182, viol=0.00e+00, v_after=[0. 0. 0.]
+  grain 1: m=10.0, j_floor=18.363636, |t_floor|=4.545455, bound(mu*j)=9.181818, viol=0.00e+00, v_after=[-0.  0.  0.]
+  pair (0,1): lam=4.545455, rel_n=+3.331e-17, sweeps=2, solved=True
+
+=== B1-2: High mass-ratio AM(M) pushing SE(m) on rough floor (mu_floor=0.5, mu_pair=0.5) ===
+Analytical: AM (+2, 0, -1), SE (0, 0, -1) on floor -> SE pinned (v=0), lam_p=M, j_flr=M+m, v_AM_x=+1.500
+  M/m=     1: sw= 20 solved=True  lam_p/M=1.00000 j_flr/(M+m)=1.00000 |t_flr|/(0.5*j_flr)=0.50000 pen_z=+1.907e-06 v_AM_x=+1.50000
+  M/m=    10: sw=139 solved=True  lam_p/M=1.00000 j_flr/(M+m)=1.00000 |t_flr|/(0.5*j_flr)=0.90909 pen_z=+1.940e-06 v_AM_x=+1.50000
+  M/m=   100: sw=200 solved=False lam_p/M=0.86195 j_flr/(M+m)=0.86331 |t_flr|/(0.5*j_flr)=0.98853 pen_z=+1.381e-01 v_AM_x=+1.56903
+  M/m=  1000: sw=200 solved=False lam_p/M=0.18037 j_flr/(M+m)=0.18119 |t_flr|/(0.5*j_flr)=0.99449 pen_z=+8.196e-01 v_AM_x=+1.90982
+  M/m= 10000: sw=200 solved=False lam_p/M=0.01970 j_flr/(M+m)=0.01980 |t_flr|/(0.5*j_flr)=0.99495 pen_z=+9.803e-01 v_AM_x=+1.99015
+
+=== B1-3: at_limit_floor bug (mu_floor=0, mu_lid=0.5) & 1-body floor+lid patch check ===
+  mu_floor=0.0, mu_lid=0.5: s_floor=1.000000, s_floor_at_limit=0.000000 -> at_limit_floor=0.0000 (BUG: 1.0000 for frictionless floor with |t|=0!)
+  1-body floor+lid rough=True: sw=200 solved=False v=[ 0.5  0.  -1. ] floor=199.0000 lid=200.0000
+
+=== B1-4: Work ledger closure in REAL ShearEngine (sim.run(), book_stops=True, transfer='double') ===
+  plastic_SE_d0_height    : w_lid=1.1328e-02 w_side=3.1987e-03 d_plast=2.6390e-03 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+1.06% d_rem/dW=+1.99% indep_diff=0.0e+00
+     p_lid=856.5 MPa, shear_lid_x=106.6 MPa, shear_flr_x=-102.7 MPa, slip_lid=0.0, slip_flr=0.0, d_damp_during_shear=0.00e+00
+  plastic_SE_d005_height  : w_lid=1.2818e-02 w_side=3.1777e-03 d_plast=2.5650e-03 d_damp=5.555e-03 rem_pre=-30.06% rem_tot=-23.95% d_rem/dW=+0.70% indep_diff=0.0e+00
+     p_lid=818.4 MPa, shear_lid_x=105.9 MPa, shear_flr_x=-101.2 MPa, slip_lid=0.0, slip_flr=0.0, d_damp_during_shear=2.71e-06
+  plastic_SE_d0_load      : w_lid=5.2706e-03 w_side=3.4277e-03 d_plast=1.2520e-03 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+2.06% d_rem/dW=+3.38% indep_diff=6.5e-19
+     p_lid=583.2 MPa, shear_lid_x=198.4 MPa, shear_flr_x=-207.7 MPa, slip_lid=0.0, slip_flr=0.0, d_damp_during_shear=0.00e+00
+  asym_mu_floor0_lid05    : w_lid=1.1328e-02 w_side=1.1779e-04 d_plast=5.1682e-04 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+1.44% d_rem/dW=+63.22% indep_diff=3.8e-19
+     p_lid=871.4 MPa, shear_lid_x=3.9 MPa, shear_flr_x=0.0 MPa, slip_lid=0.0, slip_flr=None, d_damp_during_shear=0.00e+00
+  2body_AM_on_SE_shear    : w_lid=1.6626e-03 w_side=1.1373e-04 d_plast=1.9960e-05 d_fric=4.8775e-06 d_rub=6.2234e-06 rem=+1.287e-04 (+7.245%)
+
+=== B1-5: Damping shutoff side effect & ShearSchedule keep='load' height-drop strain ===
+  mu_lid=0.0, mu_floor=0.5, side_v=(1e-9*c_p, 0) during vertical press: d_damping=1.197e-03 (SHUT OFF globally!)
+  keep='load' height 0.80 -> 0.640: target after=1.000, way=0.7090, reported shear_after (way/h_final)=1.0004, true int(ds/h(t))=1.0004 (diff=+0.00%)
+
+=== B2: Analytical B-spline & APIC flux cap vs live ShearEngine last-cell shear limit ===
+   off   cont_N2  APIC_2ppc  cont_top_pt
+ +0.45    0.9988     1.0000       0.9550
+ +0.25    0.9688     1.0000       0.8750
+ +0.00    0.8750     0.9219       0.7188
+ -0.25    0.7188     0.7500       0.5000
+ -0.45    0.5487     0.5560       0.3200
+
+Live ShearEngine verification (SE sy=0.426 -> tau_y=0.24595 GPa, mu=2.0 -> sticking walls, 6c vs 12c):
+cells    off  lid_cell p_lid_GPa tau_lid/ty tau_flr/ty slip_lid slip_flr
+    6  +0.25     6.250    1.2221     1.0234     1.0116   0.0000   0.0000
+    6  +0.00     6.000    1.2765     1.0046     1.0010   0.0000   0.0000
+    6  -0.25     5.750    1.3148     0.8718     0.8798   0.0000   0.0000
+    6  -0.45     5.550    1.2876     0.7072     0.7173   0.0000   0.0000
+   12  +0.25    12.250    0.6437     1.0073     0.9878   0.0000   0.0000
+   12  +0.00    12.000    0.6776     0.9879     0.9817   0.0000   0.0000
+   12  -0.25    11.750    0.7352     0.8453     0.8642   0.0000   0.0000
+   12  -0.45    11.550    0.7629     0.6799     0.6908   0.0000   0.0000
+
+Stage-5 operating regime check: p ~ 300 MPa (SE tau_y = 246 MPa), mu_lid = 0.5 vs 1.0 at off = -0.45:
+  mu_wall=0.5 off=-0.45: p_lid= 301.0 MPa | mu*p= 150.5 MPa vs tau_y=246.0 MPa | tau_lid= 150.5 MPa (tau_lid/tau_y=0.612) | slip_lid=1.0 bed_shear=0.0008
+  mu_wall=1.0 off=-0.45: p_lid= 299.3 MPa | mu*p= 299.3 MPa vs tau_y=246.0 MPa | tau_lid= 160.6 MPa (tau_lid/tau_y=0.653) | slip_lid=0.0 bed_shear=0.0079

@@ -1,0 +1,40 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+parser only: same device options and packing options x4 8 101 20.0 20.0 18.0
+smooth different keys ['mu_plate', 'name'] mu 0.0 shears 0.0 0.0 None None
+low different keys ['side', 'name', 'resume', 'allow_change'] mu 1.0 shears 1.0 0.0 OUT/rough.part1.state_end_load_A.npz arm 2
+rough different keys [] mu 1.0 shears 0.0 0.0 None None
+high different keys ['side', 'name', 'resume', 'allow_change'] mu 1.0 shears 0.0 0.1 OUT/rough.part1.state_end_load_B.npz arm 4
+8c scheduled A B 231062 23106 um/step 5.0491537209499306e-05 Hmax(A,B) um 11.666675570701328 11.66657458762691 h at .1s/step A B 6.418388888888889 0.6418333333333334
+B loading 5080/10180 in stage-A units and excess minutes at .1s/step 0.021985441137010845 0.04405743912889181 8.5
+start height um 11.6 low accepted
+start height um 11.6 high accepted
+start height um 11.666 low accepted
+start height um 11.666 high accepted
+start height um 11.67 low STAGE_TOO_SHORT: stage A: 231062 steps are left, a shear of 1 takes 231128
+start height um 11.67 high STAGE_TOO_SHORT: stage B: 23106 steps are left, a shear of 0.1 takes 23113
+start height um 11.7 low STAGE_TOO_SHORT: stage A: 231062 steps are left, a shear of 1 takes 231723
+start height um 11.7 high STAGE_TOO_SHORT: stage B: 23106 steps are left, a shear of 0.1 takes 23173
+start height um 18.0 low STAGE_TOO_SHORT: stage A: 231062 steps are left, a shear of 1 takes 356496
+start height um 18.0 high STAGE_TOO_SHORT: stage B: 23106 steps are left, a shear of 0.1 takes 35650
+mini rough status OK damping 0.0016697246564823024 unsolved total 0
+ stage A load/hold 1220 594 p_lid/p_inside MPa 64.733771 90.546181 shear 0.000000000
+ stage B load/hold 1320 396 p_lid/p_inside MPa 283.240696 322.337735 shear 0.000000000
+mini smooth status OK damping 0.0016697246564823024 unsolved total 0
+ stage A load/hold 1240 594 p_lid/p_inside MPa 64.399409 88.296453 shear 0.000000000
+ stage B load/hold 1380 396 p_lid/p_inside MPa 295.080356 332.734429 shear 0.000000000
+mini low status OK damping 0.0016697246564823024 unsolved total 0
+ stage A load/hold 1220 594 p_lid/p_inside MPa 64.900889 91.016526 shear 0.014981677
+ stage B load/hold 1320 396 p_lid/p_inside MPa 285.382004 324.106176 shear 0.000000000
+ fork low changed settings ['side'] changed final fields [] equal frames True
+mini high status OK damping 0.0016697246564823024 unsolved total 0
+ stage A load/hold 1220 594 p_lid/p_inside MPa 64.733771 90.546181 shear 0.000000000
+ stage B load/hold 1320 396 p_lid/p_inside MPa 282.115054 321.419967 shear 0.009998775
+ fork high changed settings ['side'] changed final fields [] equal frames True
+ delta {'allow_change': None} rejected STATE_WITH_OTHER_RULES: side: {'a_gpa': 0.1, 'a_steps': 360, 'a_shear'
+ delta {'allow_change': None, 'mu_plate': 0.8} rejected STATE_WITH_OTHER_RULES: friction: [[0.5, 0.5, 1.0], [0.5, 0.5, 1.0], [
+ delta {'allow_change': None, 'damp_hold': 0.01} rejected STATE_WITH_OTHER_RULES: damp_hold: 0.05
+ delta {'allow_change': None, 'servo_kp': 7.0} rejected STATE_WITH_OTHER_RULES: servo_kp: 10.0
+ delta {'allow_change': None, 'plate_cells': 2} rejected STATE_OF_ANOTHER_BED
+ delta {'mu_plate': 0.8} accepted MAX_FRAMES changed ['friction', 'side']
+ delta {'damp_hold': 0.01} accepted MAX_FRAMES changed ['damp_hold', 'side']
+ delta {'servo_kp': 7.0} accepted MAX_FRAMES changed ['servo_kp', 'side']

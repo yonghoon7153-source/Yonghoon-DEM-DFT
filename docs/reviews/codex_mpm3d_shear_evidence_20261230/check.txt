@@ -1,0 +1,8 @@
+5 inputs match, 45 passes, 52 mutants / 60 detections, 5 replays, 6 completed shear controls
+P101 actual face / nominal face MPa 299.966622 266.928347 tool relative error percent -11.023884
+P102 same 11 final arrays at 20 cuts, missing stage at [20, 680, 700, 903, 983, 1003, 1132] 3 flushed controls match
+P103 max abs delta x by A/B at 0.25 and 1.25 steps [1.22371270028232e-06, 0.0, 1.931227194051921e-05, 0.0]
+all three output sizes and hashes match repeat.txt
+load duration contrast 5100 steps as pct of two holds 2.2072 22.0722
+fork controls 2/2, refused 5/5, stated changes accepted 3/3, preloaded plateau ratio range 0.990434 1.006536
+paired B checks match direct at full requested B strain and zero shear

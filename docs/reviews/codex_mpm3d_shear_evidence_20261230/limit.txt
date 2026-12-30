@@ -1,0 +1,7 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+A equilibrium 11.6 at fork 11.596663251079804 status OK asked 1.0 record 1.0000016966259766 per-step sum 1.00000169599989 missing in steps -0.38964150850345086 half-step 2.176359362478419e-06 target_frames_mean 0.09999296807621741
+A equilibrium 11.668 at fork 11.665331741684854 status OK asked 1.0 record 0.9998860378145642 per-step sum 0.9998860373197317 missing in steps 26.33543415114053 half-step 2.163675746036138e-06 target_frames_mean 0.09999470958258311
+A equilibrium 11.7 at fork 11.696636494754815 STAGE_TOO_SHORT
+B equilibrium 11.6 at fork 11.59702402041985 status OK asked 0.1 record 0.09999927479172445 per-step sum 0.09999927423325244 missing in steps 0.16673871973395296 half-step 2.176359362478419e-06 target_frames_mean 0.29999009590665193
+B equilibrium 11.668 at fork 11.665024020419763 status OK asked 0.1 record 0.0999876993699343 per-step sum 0.09998769881795361 missing in steps 2.842658394848185 half-step 2.163675746036138e-06 target_frames_mean 0.2999900959066459
+B equilibrium 11.7 at fork 11.697024020419839 STAGE_TOO_SHORT

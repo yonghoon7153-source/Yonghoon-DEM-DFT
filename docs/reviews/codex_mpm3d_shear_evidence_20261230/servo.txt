@@ -1,0 +1,14 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+common B start 23780 points 576 initial span in cells 7.4116027712459855
+kp 10.0 settings ['side'] post-B bed/lid 0.44402964566758835 by x displacement/lid 0.4442064095779287 delta 0.00017676391034032976 min-max dx in periods 0.08866956549689642 0.19319371397307478 zero lid frames 1 of 115
+A hold n 22900 lid bed ratio 0.0 7e-09 None wall base inside MPa [92.4665, 93.3699, 93.3561] wall range [0.0, 1241.138] fraction beyond 20pct 0.98166 at limit mean 0.0 unsolved 0
+B hold n 2290 lid bed ratio 0.100005818 0.044405548 0.44403 wall base inside MPa [297.252, 301.3865, 299.7297] wall range [0.0, 713.305] fraction beyond 20pct 0.55459 at limit mean 0.27465 unsolved 0
+B frames_with_side_motion n 1980 lid bed ratio 0.100005818 0.053256602 0.532535 wall base inside MPa [299.5611, 304.6925, 304.3584] wall range [0.0, 713.305] fraction beyond 20pct 0.56566 at limit mean 0.26441 unsolved 0
+kp 2.0 settings ['servo_kp', 'side'] post-B bed/lid 0.779865285245683 by x displacement/lid 0.7820049986738468 delta 0.0021397134281637585 min-max dx in periods 0.042953908034436106 0.22041394921490803 zero lid frames 1 of 115
+A hold n 22900 lid bed ratio 0.0 7e-09 None wall base inside MPa [92.4665, 93.3699, 93.3561] wall range [0.0, 1241.138] fraction beyond 20pct 0.98166 at limit mean 0.0 unsolved 0
+B hold n 2290 lid bed ratio 0.099999144 0.077985861 0.779865 wall base inside MPa [302.336, 306.8219, 305.7546] wall range [0.0, 663.041] fraction beyond 20pct 0.32314 at limit mean 0.14515 unsolved 0
+B frames_with_side_motion n 1980 lid bed ratio 0.099999144 0.077887674 0.778883 wall base inside MPa [299.4272, 304.6128, 303.2354] wall range [0.0, 663.041] fraction beyond 20pct 0.37374 at limit mean 0.15497 unsolved 0
+kp 0.5 settings ['servo_kp', 'side'] post-B bed/lid 0.7818310265271681 by x displacement/lid 0.7840155923297694 delta 0.0021845658026013216 min-max dx in periods 0.04169250180993472 0.22141977056456436 zero lid frames 0 of 115
+A hold n 22900 lid bed ratio 0.0 7e-09 None wall base inside MPa [92.4665, 93.3699, 93.3561] wall range [0.0, 1241.138] fraction beyond 20pct 0.98166 at limit mean 0.0 unsolved 0
+B hold n 2290 lid bed ratio 0.099978394 0.07816621 0.781831 wall base inside MPa [305.1717, 309.5365, 308.2769] wall range [0.031, 654.36] fraction beyond 20pct 0.34934 at limit mean 0.33227 unsolved 0
+B frames_with_side_motion n 1960 lid bed ratio 0.099978394 0.077919195 0.77936 wall base inside MPa [312.3124, 317.7142, 315.9831] wall range [0.031, 654.36] fraction beyond 20pct 0.40816 at limit mean 0.3654 unsolved 0
