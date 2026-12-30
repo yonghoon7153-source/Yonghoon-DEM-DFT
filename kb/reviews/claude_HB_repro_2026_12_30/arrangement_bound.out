@@ -1,0 +1,11 @@
+symmetry operations 96 - closed under multiplication True
+Li7PS6: relaxed records 482, different minima 86, with copies 7716, largest energy spread inside one label 0.014 eV per cell
+  723 K: share at most -0.083 eV per formula unit, merged -0.077   (Kam 2023, all arrangements: -0.272)
+  823 K: share at most -0.099 eV per formula unit, merged -0.092   (Kam 2023, all arrangements: -0.341)
+Li6PS5Cl: relaxed records 544, different minima 113, with copies 9970, largest energy spread inside one label 0.026 eV per cell
+  723 K: share at most -0.123 eV per formula unit, merged -0.107
+  823 K: share at most -0.142 eV per formula unit, merged -0.124   (our rule uses -0.06 at 823 K as the weak end)
+effect on W (0.268 + twice the shortfall of the low end of the host tolerance below -0.15 eV):
+  rule now   share -0.060 -> low end -0.227 eV -> W 0.422 eV
+  merged     share -0.124 -> low end -0.163 eV -> W 0.294 eV
+  not merged share -0.142 -> low end -0.145 eV -> W 0.268 eV
