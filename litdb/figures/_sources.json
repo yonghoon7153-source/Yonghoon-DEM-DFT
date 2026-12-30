@@ -7575,5 +7575,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "wu2023_edl_multicomponent_electrolyte_reduction_sei_li": {
+  "figures": 45,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
