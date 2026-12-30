@@ -1,6 +1,6 @@
 # 지금 한 장
 
-최종 갱신 2026-12-30 (밤 23:40 · KST) · KST) · `CLAUDE.md` 가 저절로 불러온다 · 60 줄 아래로 두고 바뀔 때마다 이 장만 고친다 · 트랙마다 자세한 것은 `kb/open_items.md` · 주소 · 계정 · 값은 적지 않는다.
+최종 갱신 2026-12-31 (새벽 00:48 · KST) · `CLAUDE.md` 가 저절로 불러온다 · 60 줄 아래로 두고 바뀔 때마다 이 장만 고친다 · 트랙마다 자세한 것은 `kb/open_items.md` · 주소 · 계정 · 값은 적지 않는다.
 
 ## 도는 계산
 
@@ -14,7 +14,7 @@
 ## 사용자를 기다리는 것
 
 1. ⭐ **붙일 줄 둘 — Li₂S 의 DFT**: 작은 셀은 kgy (`kb/projects/li2s_stage2a_kgy_line_2026_12_30.md`), 큰 셀은 gabia (`kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` · B₂O₃ 가 끝나면 저절로 시작한다)
-2. ⭐ **Codex 의 회신 둘 (HD · HB)**: agy (⚑보조) 의 것은 왔다 (12-30 17:00 · 둘 다 NO-GO). HD 의 허점 가운데 규칙과 상관없는 것은 고쳤다 (고친 사본으로 읽는다 · `tools/zn/lines/reading_fixes.py`). 우리가 다시 본 것은 `kb/reviews/claude_HD_checks_2026_12_30` · `kb/reviews/claude_HB_checks_2026_12_30`. HD 는 12-31 저녁 (사슬 판정) 전에 오면 값을 읽기 전에 규칙을 고칠 수 있다. 다 오면 대조표로 정리해 여쭙는다. ⭐ **보낼 글 둘**: HE (논문 2 의 재계산 · `kb/reviews/codex_HE_prompt_cascade_neutral_recalc_claims_2026_12_30.md`) · HF (SIB 의 첫 카드)
+2. ⭐ **Codex 의 회신 둘 (HD · HB)**: agy (⚑보조) 의 것은 왔다 (12-30 17:00 · 둘 다 NO-GO). HD 의 허점 가운데 규칙과 상관없는 것은 고쳤다 (고친 사본으로 읽는다). 규칙을 고친 도구도 만들어 뒀다 (승인 전 · 아래 HD 폴더 6 절). 우리가 다시 본 것은 `kb/reviews/claude_HD_checks_2026_12_30` · `kb/reviews/claude_HB_checks_2026_12_30`. HD 는 12-31 저녁 (사슬 판정) 전에 오면 값을 읽기 전에 규칙을 고칠 수 있다. 다 오면 대조표로 정리해 여쭙는다. ⭐ **보낼 글 둘**: HE (논문 2 의 재계산 · `kb/reviews/codex_HE_prompt_cascade_neutral_recalc_claims_2026_12_30.md`) · HF (SIB 의 첫 카드)
 3. ⭐ **SIB (1저자 = 진홍)**: 첫 카드 (환원 차례) 의 승인 (`db/properties/sib_reduction_order_estimand_2026_12_30.json`). 승인되면 kgy 줄 (`kb/projects/sib_reduction_line_2026_12_30.md` · CPU · 어림 3 – 5 일). 시뮬레이션 의견은 01-05 까지 보내신다
 4. **ibb**: 010 이 끝난 뒤 (01-01 쯤) 110 을 이어서 끝낼지 (새 제출 · 네 장으로 나흘쯤) — 그때 여쭙는다
 5. 올리는 줄 — 끝나는 대로: gabia 의 4 단계 한 종 (12-30 저녁 7 시쯤) → kgy 의 3 단계 앞부분 (12-30 밤 9 – 11 시 · 먼저 세운다 · `kb/projects/zn_step3a_exchange_2026_12_28.md` §4)
