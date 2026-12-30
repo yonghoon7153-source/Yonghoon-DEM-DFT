@@ -7667,5 +7667,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "michan2016_voltage_dependent_sei_silicon_nmr": {
+  "figures": 44,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

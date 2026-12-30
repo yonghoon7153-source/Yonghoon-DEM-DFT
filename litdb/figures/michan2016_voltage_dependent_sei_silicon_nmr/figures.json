@@ -1,0 +1,1162 @@
+{
+ "slug": "michan2016_voltage_dependent_sei_silicon_nmr",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "toc",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_toc.png",
+   "caption": "초록 그림 (번호 없음 · p.1)",
+   "rotated_deg": 0,
+   "bbox": [
+    330,
+    244,
+    558,
+    327
+   ],
+   "w": 1584,
+   "h": 577,
+   "dpi": 500,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 도구가 못 잡아 손으로 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "EC 표지 (파랑) 와 DMC 표지 (보라) 전극의 ¹³C 스펙트럼을 견준 초록 그림",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Selectively enriched (A) 13C3 EC, (B) 13C1 EC, and (C) 13C3 DMC electrolyte molecules.",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    64,
+    567,
+    154
+   ],
+   "w": 1362,
+   "h": 501,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "표지 세 가지 — (A) ¹³C₃-EC · (B) ¹³C₁-EC (C=O 만) · (C) ¹³C₃-DMC",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. First electrochemical cycle of a C/Si electrode galvanostatically cycled against Li metal and plotted as a function of (a) capacity per g of Si and (b) diﬀerential capacity dQdV−1. The C SuperP cell was galvanostatically cycled (at an equivalent current rate to a C/Si electrode based on the theoretical capacity of Si) and plotted as a function of (c) capacity per g and (d) diﬀerential capacity. Key electrochemical processes are labeled 1−3, with Si processes clearly absent in the C-only sample. c-Si indicates crystalline Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    64,
+    567,
+    358
+   ],
+   "w": 2828,
+   "h": 1634,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "첫 사이클의 전압 곡선과 dQ/dV — C/Si (Si 1 g 당) 와 탄소만 (C 1 g 당). 0.8 V 언저리의 봉우리는 탄소만 있는 셀에도 있다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) The electrochemical proﬁles of C/Si coin cells cycled to decreasing low voltage limits and charged to 2 V. (b) 1H Hahn echo ssNMR spectra of the unrinsed C/Si electrode samples, with their corresponding voltage limits indicated. The spectra were acquired with 60 kHz MAS and are scaled by their mass. Residual EC and mass error due to separator material adhering to electrode surfaces leads to some quantitative variation in the spectra.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    117,
+    303,
+    479
+   ],
+   "w": 1532,
+   "h": 2263,
+   "dpi": 450,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "(a) 끊은 전압을 낮춰 가며 잰 여섯 셀 (b) ¹H 는 넷 (350 · 150 · 40 · 1 mV) 뿐 · 모두 2 V 로 되돌린 뒤 · 1.3 ppm 은 1 mV 시료에서만 갈라져 보인다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Unrinsed C/Si electrode sample discharged to a 1 mV limit was investigated using (a) 7Li single-pulse, (b) 19F Hahn echo, and (c) 1H−7Li heteronuclear correlation ssNMR experiments. Slices of the 2D spectrum are shown in (d). The correlation spectrum was acquired using a CP contact time of 4 ms to transfer magnetization from 1H to 7Li. Spinning sidebands are indicated with (*) LiPF6 and (**) LiF.",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    66,
+    567,
+    549
+   ],
+   "w": 1362,
+   "h": 2684,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "1 mV 시료의 ⁷Li · ¹⁹F · ¹H–⁷Li 상관 — LiPF₆ 와 LiF 만 보이고, 1.3 ppm 은 −0.4 와 −2.5 ppm (LiPF₆) 둘과 이어진다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. NMR spectra of Si anodes extracted from coin cells cycled using (A) 13C3 EC, (B) 13C1 EC, and (C) 13C3 DMC labeled electrolytes. The electrode samples were probed using a combination of (i) 1H Hahn echo (HEcho), (ii) 1H−13C CP with a short contact time of 500 μs to transfer magnetization from 1H to 13C, and (iii) 7Li−13C CP with a long contact time of 5000 μs to transfer magnetization from 7Li to 13C. The spectra of sample A were acquired with 12 kHz MAS rate and samples B and C with 10 kHz MAS rate. Spectra are scaled by maximum signal intensity and are not quantitatively comparable.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    395,
+    567,
+    686
+   ],
+   "w": 2970,
+   "h": 1698,
+   "dpi": 420,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "표지 셋 × 실험 셋 (¹³C 에코 · ¹H–¹³C CP · ⁷Li–¹³C CP) — 161 ppm 은 Li 쪽에서 커진다. 캡션의 \"1H Hahn echo\" 는 본문대로면 ¹³C",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. 13C−13C Homonuclear correlation experiment of a sample prepared with 13C3 EC labeled electrolyte. The spectrum was acquired on a 700 MHz spectrometer with a 10 kHz MAS rate and an RFDR mixing time of 5 ms. Panel (a) shows the cross peaks between resonances in (b) and (c). Correlating and noncorrelating resonances are indicated in red and blue, respectively. Summed projections of the ranges shown and their deconvolutions are presented in each panel (a, b, c).",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    64,
+    567,
+    511
+   ],
+   "w": 2828,
+   "h": 2484,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "¹³C–¹³C 상관 (RFDR 5 ms) — 161 · 160 · 159 ppm 이 65–68 ppm 과 이어지고 61–65 ppm 은 이어진 점이 없다. 전체 그림은 figure-read ≈ 40–180 ppm 만 보인다. 103 · 124 ppm 의 점은 회전 띠 자리다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7. 1H−13C Heteronuclear correlation of a sample prepared with 13C3 EC labeled electrolyte. The spectrum overview of panel (a) is presented with more contour levels in panel (b) to show evidence of 1H correlations (purple). Panels (c) and (d) show enlargements of the carbonate and CH2 regions of the 13C spectrum, with the resonances labeled in red and blue corresponding to Figure 6. The spectrum was acquired on a 400 MHz spectrometer with 12 kHz MAS rate and contact time of 1000 μs to transfer magnetization from 1H to 13C.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    64,
+    567,
+    517
+   ],
+   "w": 2828,
+   "h": 2518,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "¹³C₃-EC 시료의 ¹H–¹³C 상관 — 포름산 리튬 (\"may be present\") 8.5 / 185 · 지방족 1.3 / 25–30 · RCH₂O 셋 (점선 자리 figure-read ≈ 66.7 · 64 · 61.7)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Figure 8. 1H−13C Heteronuclear correlation of a sample prepared with 13C1 EC labeled electrolyte. Panel (a) shows the spectrum of panel (b) on a larger 1H scale to show the ssNMR sidebands conﬁrming multiple environments. The spectrum was acquired on a 700 MHz spectrometer with 10 kHz MAS rate and contact time of 500 μs to transfer magnetization from 1H to 13C. See Supporting Information for the full spectrum.",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    64,
+    567,
+    554
+   ],
+   "w": 1362,
+   "h": 2723,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "¹³C₁-EC 시료의 ¹H–¹³C 상관 — 161 의 어깨는 ¹H 3.5, 160 · 159 는 4.6 쪽. 회전 띠에도 161 이 되풀이된다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Figure 9. 1H−13C Heteronuclear correlation of a sample prepared with 13C3 DMC labeled electrolyte. Panel (a) shows the enlarged spectrum of panel (b) to show the ssNMR sidebands conﬁrming multiple environments. The spectrum was acquired on a 700 MHz spectrometer with 10 kHz MAS rate and contact time of 500 μs to transfer magnetization from 1H to 13C. See Supporting Information for the full spectrum.",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    64,
+    303,
+    562
+   ],
+   "w": 1362,
+   "h": 2768,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "¹³C₃-DMC 시료의 ¹H–¹³C 상관 — CH₃OX 53 / 3.3 · 남은 DMC 56 / 3.7",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "Figure 10. 13C direct excitation spectra of samples prepared using (a) 13C3 EC and (b, c) 13C3 DMC labeled electrolytes. Relative intensities of the carbon functionalities contained in SEI decomposition products for each sample were determined by peak ﬁtting (see Supporting Information). Spectrum (a) was acquired using a 400 MHz spectrometer with 12 kHz MAS rate and recycle interval of 25 s. Spectra (b, c) were acquired using a 700 MHz spectrometer with 10 kHz MAS rate and recycle interval of 60 s. The background signal of the probes (in blue) are denoted bg (a, b).",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    238,
+    567,
+    765
+   ],
+   "w": 1362,
+   "h": 2928,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "양을 센 ¹³C 직접 들뜸 (a) EC 표지 (b) DMC 표지 · 8 h 말림 (c) 다른 DMC 표지 시료 · 16 h 말림 · 씻기 전후 (이름표는 \"Rinsed EC & PEO\")",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Figure 11. DFT calculations of the chemical shifts of 13C and 7Li with increasing distance between the nuclei (indicated by the blue arrow in the molecule).",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    318,
+    303,
+    521
+   ],
+   "w": 1532,
+   "h": 1270,
+   "dpi": 450,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "LEDC 에서 Li 하나를 2.1 → 4.0 Å 으로 떼며 셈한 ¹³C · ⁷Li 이동 — 4 Å 에서도 C=O 는 figure-read ≈ 166.2 ppm 이다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1. Predicted SEI Decomposition Products and Their Tabulated 13C, 1H, and 7Li Chemical Shiftsa",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    64,
+    567,
+    393
+   ],
+   "w": 2828,
+   "h": 1829,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "후보 산물 다섯의 이동 — ChemNMR · DFT · 문헌의 잰 값",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 10,
+   "file": "tab_2.png",
+   "caption": "Table 2. Proposed 13C Assignment of EC and DMC SEI Decomposition Products, Based on the Relative Ratios of Their Fragments Observed (Figure 10a,b) Combined with the Results of the ssNMR Correlation Experimentsa",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    65,
+    303,
+    289
+   ],
+   "w": 1362,
+   "h": 1245,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 도구가 못 잡아 손으로 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "제안한 조성 — 상대 신호 (탄소 100 %) 와 분자 비. 남은 EC 의 줄이 (a) 에 없다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 10,
+   "file": "sch_1.png",
+   "caption": "Scheme 1. Possible Decomposition Reactions of EC Supported by the ssNMR Resultsa",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    441,
+    567,
+    655
+   ],
+   "w": 1362,
+   "h": 1189,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "EC 의 가능한 반응식 넷 — PEO + CO₂ · 1 전자 고리 열림 → LEC · LBDC · LEDC + C₂H₄ · Li₂CO₃ + C₂H₄",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "s2",
+   "kind": "scheme",
+   "label": "2",
+   "page": 11,
+   "file": "sch_2.png",
+   "caption": "Scheme 2. Possible Decomposition Reactions of DMC Supported by the ssNMR Resultsa",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    131,
+    303,
+    254
+   ],
+   "w": 1362,
+   "h": 685,
+   "dpi": 400,
+   "src": "main.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "DMC 의 가능한 반응식 둘 — LMC + CH₃• · Li₂CO₃ + \"CH₂=CH₂\" (원자와 전자가 안 맞음)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 14,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: (a) 1H Hahn echo and (b) 13C single pulse ssNMR control experiments of an uncycled C/Si electrode sample in its pristine state before any cell assembly. The same electrode was investigated after soaking with the electrolyte, but prior to cycling. The spectra were acquired with 10 kHz MAS rate.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    426,
+    522,
+    667
+   ],
+   "w": 1800,
+   "h": 1005,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "안 돌린 전극 — 전해질을 적셔 밤새 말려도 EC 가 남는다 (¹H 4.6 · ¹³C 160 · 67)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 15,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: 1H-13C Heteronuclear correlation of a sample prepared with 13C1 EC labelled electrolyte. The spectrum was acquired on a 700 MHz spectrometer with 10 kHz MAS rate and contact time of 500 µs to transfer magnetization from 1H to 13C.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    130,
+    522,
+    407
+   ],
+   "w": 2101,
+   "h": 1348,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "그림 8 의 전체 범위 — 161 의 어깨 (3.5 ppm 단면) 와 정체를 안 밝힌 174 / 8 ppm 의 점",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 15,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: 1H-13C Heteronuclear correlation of a sample prepared with 13C3 DMC labelled electrolyte. The spectrum was acquired on a 700 MHz spectrometer with 10 kHz MAS rate and contact time of 500 µs to transfer magnetization from 1H to 13C.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    422,
+    522,
+    680
+   ],
+   "w": 2101,
+   "h": 1255,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "그림 9 의 전체 범위 — CH₃OX · 남은 DMC · EC · C=O 의 약한 점 (figure-read ≈ 160 / 3.5)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 19,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Direct excitation spectra of samples prepared using (a) 13C3 EC and (b) 13C3 DMC labelled electrolytes. Relative intensities of the carbon functionalities contained in SEI decomposition products for each sample were determined by peak ﬁtting. Multiple peaks are used to accurately integrate the non-Lorentzian peaks and their intensities are summed. Overlapping peaks could not be accurately quantiﬁed individually. Spectrum (a) was acquired using a 400 MHz spectrometer with 12 kHz MAS rate and recycle interval of 25 s. Spectrum (b) was acquired using a 700 MHz spectrometer with 10 kHz MAS rate and recycle interval of 60 s.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    104,
+    522,
+    690
+   ],
+   "w": 2101,
+   "h": 2850,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "직접 들뜸 스펙트럼의 맞춤 성분 — (a) RCH₂O 셋 · 카보네이트 셋이 선으로 그려져 있어 넓이를 되셈할 수 있다",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Chemical shifts of proposed reduction products of EC and DMC.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    194,
+    522,
+    668
+   ],
+   "w": 1800,
+   "h": 1976,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "이동 표 앞쪽 — EC · DMC · LEDC · LBDC · Li₂CO₃",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "tS1p2",
+   "kind": "table",
+   "label": "S1 (p.3)",
+   "page": 3,
+   "file": "tab_S1_p2.png",
+   "caption": "Table S1: Chemical shifts of proposed reduction products of EC and DMC.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    105,
+    522,
+    687
+   ],
+   "w": 1800,
+   "h": 2426,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "2026-12-30 듀엣2 SIB-34: 도구 크롭에 캡션이 빠졌거나 가장자리가 잘려 캡션 끝 줄까지 다시 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "이동 표 뒤쪽 — PEO 형 둘 · CH₃OLi · LMC · LEC · HF",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "1",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "식 (1) (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    364,
+    567,
+    383
+   ],
+   "w": 1702,
+   "h": 133,
+   "dpi": 500,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 도구가 못 잡아 손으로 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "전류 = Si 의 이론 용량 3579 mAh/g × Si 무게 ÷ 75 h",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "2",
+   "page": 2,
+   "file": "eq_2.png",
+   "caption": "식 (2) (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    535.5,
+    567,
+    555
+   ],
+   "w": 1702,
+   "h": 137,
+   "dpi": 500,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 도구가 못 잡아 손으로 자름 (300 dpi 이상 · RGB 그대로 · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "탄소만 있는 셀도 같은 전류 밀도로 (Si 의 이론 용량 × 탄소 무게)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (PDF 에 든 원래 크기로 한 장씩 보고, 자른 뒤 모음으로 가장자리 · 캡션 확인)"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 2,
+   "file": "txt_p2_cell_rate_no_rinse.png",
+   "caption": "전극 · 셀 · C/75 · 밤새 말리고 씻지 않음 (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    183,
+    567,
+    454
+   ],
+   "w": 1022,
+   "h": 1130,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "전지 조건의 근거",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_ssnmr_references.png",
+   "caption": "자석 · 회전 · 기준 물질 (p.2)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    575,
+    567,
+    705
+   ],
+   "w": 1022,
+   "h": 543,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "¹H 1.9 · ¹³C 38.5 (아다만테인) · ⁷Li −1 · ¹⁹F −204 (LiF)",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 3,
+   "file": "txt_p3_dft_and_fit_method.png",
+   "caption": "이동의 계산법과 스펙트럼 맞춤 (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    560,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 855,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "Gaussian 09 · B3LYP · 기체 · 맞춤 진폭 10 % 안",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 4,
+   "file": "txt_p4_voltage_series_1h.png",
+   "caption": "1 mV 에 12 h · 2 V 에 붙들어 둠 (p.3) · 전압을 낮춰 가며 본 ¹H 와 남은 EC 의 확인 (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    489,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 1690,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 3 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "1.3 ppm \"resolved below 40 mV\" · EC 4.6 / 160 / 67",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      322,
+      540.8,
+      567,
+      619.2
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      58,
+      68,
+      303,
+      112
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      58,
+      489,
+      303,
+      765
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 7,
+   "file": "txt_p7_cp_three_carbonates.png",
+   "caption": "161–159 ppm 의 겹친 세 봉우리와 0–50 ppm 의 넓은 띠 (p.7)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    548.8,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 1309,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 2 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "160 = 남은 EC",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      58,
+      548.8,
+      303,
+      765
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      527,
+      567,
+      621.1
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 7,
+   "file": "txt_p7_7li_cp_161_rco2li.png",
+   "caption": "⁷Li–¹³C CP — 161 ppm 이 커짐 · RCO₂Li 는 DMC 시료에서 거의 안 보임 (p.7 → p.8 첫 두 줄)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    621.1,
+    567,
+    765
+   ],
+   "w": 1022,
+   "h": 706,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 2 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "161 = Li 가까운 ROCO₂Li · 185 · 170",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      322,
+      621.1,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      58,
+      68,
+      303,
+      89.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 8,
+   "file": "txt_p8_rfdr_assignment.png",
+   "caption": "¹³C–¹³C 상관의 배정과 유보 (p.8)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    89.5,
+    303,
+    486.8
+   ],
+   "w": 1022,
+   "h": 1657,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "±0.5 · ±1.0 ppm · 159 · 161 이 EC 의 다른 쌓임일 가능성을 다 뺄 수 없음 · 61–65 = PEO 형",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 8,
+   "file": "txt_p8_hetcor_ec_labels.png",
+   "caption": "¹³C₃-EC 시료의 ¹H 상관 (p.8 왼쪽 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    487,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 1159,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "포름산 리튬 \"may be present\" 8.5 / 185 · 지방족 1.3 / 25–30 은 \"very weak\"",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 8,
+   "file": "txt_p8_hetcor_161_159.png",
+   "caption": "161 ↔ 3.5 · 159 ↔ 4.6 과 더 넓은 범위 (p.8 오른쪽 단 → p.9 첫 세 줄)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    565.3,
+    567,
+    765
+   ],
+   "w": 1022,
+   "h": 992,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 2 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "62–64 ppm 의 조각을 LEDC · LBDC · PEO · LEC 에 다 둠 · 159 는 EC 의 다른 쌓임일 수도 있다고 적음",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      322,
+      565.3,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      58,
+      574.0,
+      303,
+      608.56
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 9,
+   "file": "txt_p9_lmc_hetcor.png",
+   "caption": "CH₃OX 53 / 3.3 = LMC · 남은 DMC 56 / 3.7 (p.9)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    608.56,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 769,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 2 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "49 ppm 의 어깨는 못 받친다고 스스로 적음",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      58,
+      608.56,
+      303,
+      765
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      322,
+      68,
+      567,
+      92.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 10,
+   "file": "txt_p10_quant_ec_sample.png",
+   "caption": "EC 표지 시료의 양 — \"up to\" 로 센 몫 (p.10)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    333,
+    303,
+    587
+   ],
+   "w": 1022,
+   "h": 1059,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "LEC + LBDC 6 · LEDC 14 까지 · 나머지가 PEO 형",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 10,
+   "file": "txt_p10_quant_dmc_sample.png",
+   "caption": "DMC 표지 시료의 양 (p.10)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    586.0,
+    303,
+    765
+   ],
+   "w": 1022,
+   "h": 747,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "CH₃ 30 → LMC 60 % · EC 산물이 더 많다는 추론",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 10,
+   "file": "txt_p10_rinsing.png",
+   "caption": "씻기 실험 (p.10)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    65,
+    567,
+    389
+   ],
+   "w": 1022,
+   "h": 1351,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "67 · 62 만 줄고 카보네이트와 CH₃ 는 그대로",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 11,
+   "file": "txt_p11_lipf6_products.png",
+   "caption": "LiPF₆ 쪽 산물 — LiF 만 · PFx · POFx 는 \"if present\" (p.11)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    312,
+    303,
+    621
+   ],
+   "w": 1022,
+   "h": 1288,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "³¹P 는 앞으로의 일",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 11,
+   "file": "txt_p11_rinse_or_soluble_water.png",
+   "caption": "겉에 있거나 더 잘 녹거나 · 물의 영향 (p.11)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    68,
+    567,
+    365
+   ],
+   "w": 1022,
+   "h": 1238,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "초록보다 넓은 유보",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 11,
+   "file": "txt_p11_voltage_si_plateau.png",
+   "caption": "탄소의 0.8 V 와 실리콘의 낮은 전압 (p.11)",
+   "rotated_deg": 0,
+   "bbox": [
+    322,
+    365,
+    567,
+    543
+   ],
+   "w": 1022,
+   "h": 743,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "용량 손실과 ¹H 의 이음",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 12,
+   "file": "txt_p12_dft_limits_li_distance.png",
+   "caption": "계산의 한계 — 확정 배정에 못 쓴다 · C=O 가 높게 나오는 까닭과 Li 거리 (p.11 끝 → p.12)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    68,
+    303,
+    312
+   ],
+   "w": 1022,
+   "h": 1428,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외 · 문장이 단이나 쪽을 넘어가 조각 3 개를 아래위로 이어 붙임 · 윗줄 글자가 비치지 않게 자름)",
+   "viewed": true,
+   "meaning": "\"cannot be used to make definitive assignments\" · \"systematically higher than expected\"",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 다시 자른 뒤 한 장씩 열어 봄",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      322,
+      708.2,
+      567,
+      765
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      58,
+      68,
+      303,
+      312
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      58,
+      531.5,
+      303,
+      566
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 8,
+   "file": "txt_sp8_reference_caveat.png",
+   "caption": "기준 물질을 기체 분자로 셈했다는 유보 (SI p.8)",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    319,
+    522,
+    487
+   ],
+   "w": 1800,
+   "h": 701,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "계통 오차가 생길 수 있다고 적음",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 17,
+   "file": "txt_sp17_161_ledc_159_lec_lbdc.png",
+   "caption": "161 = LEDC · 159 = LEC / LBDC 의 잠정 배정 (SI p.17)",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    102,
+    522,
+    578
+   ],
+   "w": 1800,
+   "h": 1984,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "\"preliminary assignment\" 두 번",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 18,
+   "file": "txt_sp18_dmc_158_182.png",
+   "caption": "DMC 표지 시료 — 158 이 가장 큼 · 182 · 170 (SI p.18)",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    102,
+    522,
+    385
+   ],
+   "w": 1800,
+   "h": 1180,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-34: 근거 문단 손 크롭 (300 dpi · 내려받기 표시 제외)",
+   "viewed": true,
+   "meaning": "LMC 의 C=O 는 EC 보다 낮은 쪽",
+   "viewed_how": "2026-12-30 듀엣2 SIB-34: 자른 뒤 열어 봄 (모음으로 · 가장자리 확인)"
+  }
+ ]
+}
