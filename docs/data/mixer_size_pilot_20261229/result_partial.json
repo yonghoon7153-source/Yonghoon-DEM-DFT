@@ -1105,5 +1105,100 @@
    "25 % · 77 rpm · 2 turns": "above 1.2",
    "25 % · 146 rpm · 2 turns": 1.1
   }
+ },
+ "electrolyte_size_six_turns_1230": {
+  "script": "turns.py (100 frames a turn, evenness from every fourth frame)",
+  "rpm": 77,
+  "initial_packings": 1,
+  "coated": false,
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "4um": {
+   "runs": [
+    "SE4_U",
+    "SE4L_U"
+   ],
+   "clump_pct": [
+    64.9,
+    49.6,
+    47.0,
+    46.1,
+    45.6,
+    45.6
+   ],
+   "contact_pct": [
+    3.2,
+    6.6,
+    8.5,
+    9.1,
+    9.2,
+    9.3
+   ],
+   "am_9um_without_electrolyte_pct": [
+    70.7,
+    44.2,
+    35.9,
+    34.5,
+    33.9,
+    33.1
+   ],
+   "cv_region_20um": [
+    1.04,
+    0.557,
+    0.339,
+    0.295,
+    0.287,
+    0.264
+   ],
+   "cv_region_20um_random": 0.307
+  },
+  "3um": {
+   "runs": [
+    "SE3_U",
+    "SE3L_U"
+   ],
+   "clump_pct": [
+    66.8,
+    50.6,
+    49.1,
+    48.9,
+    48.5,
+    48.5
+   ],
+   "contact_pct": [
+    3.8,
+    7.5,
+    9.3,
+    9.8,
+    9.8,
+    9.8
+   ],
+   "am_9um_without_electrolyte_pct": [
+    62.8,
+    31.4,
+    28.6,
+    27.7,
+    26.9,
+    27.4
+   ],
+   "cv_region_20um": [
+    0.962,
+    0.41,
+    0.263,
+    0.239,
+    0.226,
+    0.232
+   ],
+   "cv_region_20um_random": 0.289
+  },
+  "2um": "uncoated_six_turns_1230 (2 um grains with the adhesion over weight of 1 um)",
+  "rule_written_before": "sixth turn, region cv in the order 4 > 3 > 2 um and 4 minus 2 above 0.03 -> keep 'the smaller the more even by region'",
+  "answer": "kept (0.264 > 0.232 > 0.214, difference 0.050; 0.029 of it is also there for random places); 4 um still falling at the sixth turn -> four more turns (SE4M_U)"
  }
 }
