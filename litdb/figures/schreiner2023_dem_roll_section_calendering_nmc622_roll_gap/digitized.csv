@@ -1,0 +1,887 @@
+figure,series,x,x_unit,y,y_unit,x_err,y_err,note
+3,measurement 10 um loading,0.050,um,0.033,MPa,,,
+3,measurement 10 um loading,0.350,um,0.933,MPa,,,
+3,measurement 10 um loading,0.600,um,1.124,MPa,,,
+3,measurement 10 um loading,0.900,um,1.779,MPa,,,
+3,measurement 10 um loading,1.200,um,2.571,MPa,,,
+3,measurement 10 um loading,1.450,um,3.281,MPa,,,
+3,measurement 10 um loading,1.750,um,4.263,MPa,,,
+3,measurement 10 um loading,2.050,um,5.341,MPa,,,
+3,measurement 10 um loading,2.300,um,6.365,MPa,,,
+3,measurement 10 um loading,2.600,um,7.729,MPa,,,
+3,measurement 10 um loading,2.900,um,9.121,MPa,,,
+3,measurement 10 um loading,3.150,um,10.281,MPa,,,
+3,measurement 10 um loading,3.450,um,11.769,MPa,,,
+3,measurement 10 um loading,3.750,um,13.338,MPa,,,
+3,measurement 10 um loading,4.000,um,14.648,MPa,,,
+3,measurement 10 um loading,4.300,um,16.190,MPa,,,
+3,measurement 10 um loading,4.600,um,17.787,MPa,,,
+3,measurement 10 um loading,4.850,um,19.192,MPa,,,
+3,measurement 10 um loading,5.150,um,20.775,MPa,,,
+3,measurement 10 um loading,5.400,um,22.126,MPa,,,
+3,measurement 10 um loading,5.700,um,23.764,MPa,,,
+3,measurement 10 um loading,6.000,um,25.374,MPa,,,
+3,measurement 10 um loading,6.250,um,26.711,MPa,,,
+3,measurement 10 um loading,6.550,um,28.335,MPa,,,
+3,measurement 10 um loading,6.850,um,29.877,MPa,,,
+3,measurement 10 um loading,7.100,um,31.187,MPa,,,
+3,measurement 10 um loading,7.400,um,32.675,MPa,,,
+3,measurement 10 um loading,7.700,um,34.135,MPa,,,
+3,measurement 10 um loading,7.950,um,35.295,MPa,,,
+3,measurement 10 um loading,8.250,um,36.700,MPa,,,
+3,measurement 10 um loading,8.550,um,38.038,MPa,,,
+3,measurement 10 um loading,8.800,um,39.143,MPa,,,
+3,measurement 10 um loading,9.100,um,40.426,MPa,,,
+3,measurement 10 um loading,9.400,um,41.736,MPa,,,
+3,measurement 10 um loading,9.650,um,42.759,MPa,,,
+3,measurement 10 um loading,9.950,um,41.081,MPa,,,
+3,measurement 10 um unloading,9.950,um,43.500,MPa,,,
+3,measurement 10 um unloading,9.932,um,41.500,MPa,,,
+3,measurement 10 um unloading,9.919,um,40.000,MPa,,,
+3,measurement 10 um unloading,9.896,um,38.000,MPa,,,
+3,measurement 10 um unloading,9.874,um,36.000,MPa,,,
+3,measurement 10 um unloading,9.844,um,34.000,MPa,,,
+3,measurement 10 um unloading,9.822,um,32.500,MPa,,,
+3,measurement 10 um unloading,9.788,um,30.500,MPa,,,
+3,measurement 10 um unloading,9.755,um,28.500,MPa,,,
+3,measurement 10 um unloading,9.720,um,26.500,MPa,,,
+3,measurement 10 um unloading,9.693,um,25.000,MPa,,,
+3,measurement 10 um unloading,9.649,um,23.000,MPa,,,
+3,measurement 10 um unloading,9.601,um,21.000,MPa,,,
+3,measurement 10 um unloading,9.551,um,19.000,MPa,,,
+3,measurement 10 um unloading,9.510,um,17.500,MPa,,,
+3,measurement 10 um unloading,9.449,um,15.500,MPa,,,
+3,measurement 10 um unloading,9.379,um,13.500,MPa,,,
+3,measurement 10 um unloading,9.302,um,11.500,MPa,,,
+3,measurement 10 um unloading,9.231,um,10.000,MPa,,,
+3,measurement 10 um unloading,9.117,um,8.000,MPa,,,
+3,measurement 10 um unloading,8.974,um,6.000,MPa,,,
+3,measurement 10 um unloading,8.774,um,4.000,MPa,,,
+3,measurement 10 um unloading,8.552,um,2.500,MPa,,,
+3,measurement 10 um unloading,8.090,um,0.500,MPa,,,
+3,simulation 10 um loading,0.029,um,2.350,MPa,,,dash centroid
+3,simulation 10 um loading,0.179,um,2.539,MPa,,,dash centroid
+3,simulation 10 um loading,0.312,um,2.729,MPa,,,dash centroid
+3,simulation 10 um loading,0.965,um,3.566,MPa,,,dash centroid
+3,simulation 10 um loading,1.230,um,3.945,MPa,,,dash centroid
+3,simulation 10 um loading,1.317,um,4.020,MPa,,,dash centroid
+3,simulation 10 um loading,1.895,um,5.006,MPa,,,dash centroid
+3,simulation 10 um loading,1.976,um,5.120,MPa,,,dash centroid
+3,simulation 10 um loading,2.120,um,5.386,MPa,,,dash centroid
+3,simulation 10 um loading,2.241,um,5.613,MPa,,,dash centroid
+3,simulation 10 um loading,2.871,um,7.320,MPa,,,dash centroid
+3,simulation 10 um loading,3.021,um,7.926,MPa,,,dash centroid
+3,simulation 10 um loading,3.119,um,8.267,MPa,,,dash centroid
+3,simulation 10 um loading,3.656,um,10.354,MPa,,,dash centroid
+3,simulation 10 um loading,3.772,um,10.847,MPa,,,dash centroid
+3,simulation 10 um loading,3.911,um,11.378,MPa,,,dash centroid
+3,simulation 10 um loading,4.523,um,13.690,MPa,,,dash centroid
+3,simulation 10 um loading,4.783,um,14.676,MPa,,,dash centroid
+3,simulation 10 um loading,5.314,um,16.840,MPa,,,dash centroid
+3,simulation 10 um loading,5.424,um,17.219,MPa,,,dash centroid
+3,simulation 10 um loading,5.563,um,17.750,MPa,,,dash centroid
+3,simulation 10 um loading,6.180,um,20.442,MPa,,,dash centroid
+3,simulation 10 um loading,6.325,um,20.897,MPa,,,dash centroid
+3,simulation 10 um loading,6.423,um,21.200,MPa,,,dash centroid
+3,simulation 10 um loading,7.076,um,24.046,MPa,,,dash centroid
+3,simulation 10 um loading,7.203,um,24.576,MPa,,,dash centroid
+3,simulation 10 um loading,7.827,um,27.268,MPa,,,dash centroid
+3,simulation 10 um loading,7.977,um,27.914,MPa,,,dash centroid
+3,simulation 10 um loading,8.058,um,28.257,MPa,,,dash centroid
+3,simulation 10 um loading,8.601,um,30.797,MPa,,,dash centroid
+3,simulation 10 um loading,8.838,um,31.972,MPa,,,dash centroid
+3,simulation 10 um loading,9.364,um,34.400,MPa,,,dash centroid
+3,simulation 10 um loading,9.479,um,35.007,MPa,,,dash centroid
+3,simulation 10 um loading,9.612,um,35.689,MPa,,,dash centroid
+3,simulation 10 um unloading,9.970,um,34.286,MPa,,,dash centroid
+3,simulation 10 um unloading,9.895,um,27.838,MPa,,,dash centroid
+3,simulation 10 um unloading,9.814,um,21.466,MPa,,,dash centroid
+3,simulation 10 um unloading,9.687,um,14.184,MPa,,,dash centroid
+3,simulation 10 um unloading,9.427,um,9.975,MPa,,,dash centroid
+3,simulation 10 um unloading,9.340,um,8.761,MPa,,,dash centroid
+3,simulation 10 um unloading,8.838,um,5.120,MPa,,,dash centroid
+3,simulation 10 um unloading,8.728,um,4.590,MPa,,,dash centroid
+3,simulation 10 um unloading,7.925,um,2.463,MPa,,,dash centroid
+3,simulation 10 um unloading,7.827,um,2.312,MPa,,,dash centroid
+3,simulation 10 um unloading,7.677,um,2.084,MPa,,,dash centroid
+3,simulation 10 um unloading,7.567,um,1.933,MPa,,,dash centroid
+3,simulation 10 um unloading,6.908,um,1.288,MPa,,,dash centroid
+3,simulation 10 um unloading,6.631,um,1.061,MPa,,,dash centroid
+3,simulation 10 um unloading,5.973,um,0.681,MPa,,,dash centroid
+3,simulation 10 um unloading,5.874,um,0.643,MPa,,,dash centroid
+3,simulation 10 um unloading,5.724,um,0.567,MPa,,,dash centroid
+3,simulation 10 um unloading,5.615,um,0.529,MPa,,,dash centroid
+3,simulation 10 um unloading,4.823,um,0.265,MPa,,,dash centroid
+3,simulation 10 um unloading,4.673,um,0.226,MPa,,,dash centroid
+3,simulation 10 um unloading,4.015,um,0.177,MPa,,,dash centroid
+3,simulation 10 um unloading,3.922,um,0.113,MPa,,,dash centroid
+3,simulation 10 um unloading,3.731,um,0.139,MPa,,,dash centroid
+3,simulation 10 um unloading,1.860,um,0.100,MPa,,,dash centroid
+3,simulation 10 um unloading,1.045,um,0.100,MPa,,,dash centroid
+3,simulation 10 um unloading,1.045,um,0.100,MPa,,,dash centroid
+3,measurement 15 um loading,0.050,um,0.046,MPa,,,
+3,measurement 15 um loading,0.500,um,0.770,MPa,,,
+3,measurement 15 um loading,0.900,um,1.616,MPa,,,
+3,measurement 15 um loading,1.350,um,2.898,MPa,,,
+3,measurement 15 um loading,1.750,um,4.168,MPa,,,
+3,measurement 15 um loading,2.200,um,5.846,MPa,,,
+3,measurement 15 um loading,2.600,um,7.511,MPa,,,
+3,measurement 15 um loading,3.050,um,9.681,MPa,,,
+3,measurement 15 um loading,3.450,um,11.687,MPa,,,
+3,measurement 15 um loading,3.900,um,14.102,MPa,,,
+3,measurement 15 um loading,4.300,um,16.299,MPa,,,
+3,measurement 15 um loading,4.750,um,18.865,MPa,,,
+3,measurement 15 um loading,5.150,um,21.089,MPa,,,
+3,measurement 15 um loading,5.600,um,23.586,MPa,,,
+3,measurement 15 um loading,6.000,um,25.729,MPa,,,
+3,measurement 15 um loading,6.450,um,28.049,MPa,,,
+3,measurement 15 um loading,6.850,um,30.123,MPa,,,
+3,measurement 15 um loading,7.300,um,32.415,MPa,,,
+3,measurement 15 um loading,7.700,um,34.367,MPa,,,
+3,measurement 15 um loading,8.150,um,36.537,MPa,,,
+3,measurement 15 um loading,8.550,um,38.420,MPa,,,
+3,measurement 15 um loading,9.000,um,40.398,MPa,,,
+3,measurement 15 um loading,9.400,um,42.186,MPa,,,
+3,measurement 15 um loading,9.850,um,44.028,MPa,,,
+3,measurement 15 um loading,10.250,um,45.666,MPa,,,
+3,measurement 15 um loading,10.700,um,47.495,MPa,,,
+3,measurement 15 um loading,11.100,um,49.050,MPa,,,
+3,measurement 15 um loading,11.550,um,50.715,MPa,,,
+3,measurement 15 um loading,11.950,um,52.175,MPa,,,
+3,measurement 15 um loading,12.400,um,53.922,MPa,,,
+3,measurement 15 um loading,12.800,um,55.177,MPa,,,
+3,measurement 15 um loading,13.250,um,56.665,MPa,,,
+3,measurement 15 um loading,13.650,um,58.166,MPa,,,
+3,measurement 15 um loading,14.100,um,59.531,MPa,,,
+3,measurement 15 um loading,14.500,um,60.800,MPa,,,
+3,measurement 15 um loading,14.950,um,59.490,MPa,,,
+3,measurement 15 um unloading,14.839,um,62.000,MPa,,,
+3,measurement 15 um unloading,14.908,um,59.500,MPa,,,
+3,measurement 15 um unloading,14.887,um,56.500,MPa,,,
+3,measurement 15 um unloading,14.862,um,54.000,MPa,,,
+3,measurement 15 um unloading,14.839,um,51.500,MPa,,,
+3,measurement 15 um unloading,14.802,um,48.500,MPa,,,
+3,measurement 15 um unloading,14.770,um,46.000,MPa,,,
+3,measurement 15 um unloading,14.735,um,43.500,MPa,,,
+3,measurement 15 um unloading,14.696,um,40.500,MPa,,,
+3,measurement 15 um unloading,14.660,um,38.000,MPa,,,
+3,measurement 15 um unloading,14.621,um,35.500,MPa,,,
+3,measurement 15 um unloading,14.571,um,32.500,MPa,,,
+3,measurement 15 um unloading,14.525,um,30.000,MPa,,,
+3,measurement 15 um unloading,14.461,um,27.000,MPa,,,
+3,measurement 15 um unloading,14.405,um,24.500,MPa,,,
+3,measurement 15 um unloading,14.340,um,22.000,MPa,,,
+3,measurement 15 um unloading,14.247,um,19.000,MPa,,,
+3,measurement 15 um unloading,14.164,um,16.500,MPa,,,
+3,measurement 15 um unloading,14.053,um,14.000,MPa,,,
+3,measurement 15 um unloading,13.910,um,11.000,MPa,,,
+3,measurement 15 um unloading,13.754,um,8.500,MPa,,,
+3,measurement 15 um unloading,13.540,um,6.000,MPa,,,
+3,measurement 15 um unloading,13.110,um,3.000,MPa,,,
+3,measurement 15 um unloading,12.463,um,0.500,MPa,,,
+3,simulation 15 um loading,0.029,um,2.350,MPa,,,dash centroid
+3,simulation 15 um loading,0.312,um,2.729,MPa,,,dash centroid
+3,simulation 15 um loading,0.965,um,3.566,MPa,,,dash centroid
+3,simulation 15 um loading,1.230,um,3.945,MPa,,,dash centroid
+3,simulation 15 um loading,1.895,um,5.006,MPa,,,dash centroid
+3,simulation 15 um loading,2.120,um,5.385,MPa,,,dash centroid
+3,simulation 15 um loading,2.241,um,5.613,MPa,,,dash centroid
+3,simulation 15 um loading,2.871,um,7.320,MPa,,,dash centroid
+3,simulation 15 um loading,3.119,um,8.267,MPa,,,dash centroid
+3,simulation 15 um loading,3.772,um,10.847,MPa,,,dash centroid
+3,simulation 15 um loading,3.911,um,11.377,MPa,,,dash centroid
+3,simulation 15 um loading,4.673,um,14.297,MPa,,,dash centroid
+3,simulation 15 um loading,5.314,um,16.840,MPa,,,dash centroid
+3,simulation 15 um loading,5.424,um,17.219,MPa,,,dash centroid
+3,simulation 15 um loading,6.180,um,20.441,MPa,,,dash centroid
+3,simulation 15 um loading,6.423,um,21.200,MPa,,,dash centroid
+3,simulation 15 um loading,7.076,um,24.045,MPa,,,dash centroid
+3,simulation 15 um loading,7.203,um,24.576,MPa,,,dash centroid
+3,simulation 15 um loading,7.977,um,27.914,MPa,,,dash centroid
+3,simulation 15 um loading,8.601,um,30.797,MPa,,,dash centroid
+3,simulation 15 um loading,8.838,um,31.972,MPa,,,dash centroid
+3,simulation 15 um loading,9.364,um,34.400,MPa,,,dash centroid
+3,simulation 15 um loading,9.612,um,35.689,MPa,,,dash centroid
+3,simulation 15 um loading,10.230,um,38.647,MPa,,,dash centroid
+3,simulation 15 um loading,10.374,um,39.291,MPa,,,dash centroid
+3,simulation 15 um loading,10.981,um,42.062,MPa,,,dash centroid
+3,simulation 15 um loading,11.738,um,45.739,MPa,,,dash centroid
+3,simulation 15 um loading,11.986,um,46.993,MPa,,,dash centroid
+3,simulation 15 um loading,12.552,um,49.532,MPa,,,dash centroid
+3,simulation 15 um loading,12.772,um,50.669,MPa,,,dash centroid
+3,simulation 15 um loading,13.522,um,54.577,MPa,,,dash centroid
+3,simulation 15 um loading,14.135,um,58.179,MPa,,,dash centroid
+3,simulation 15 um loading,14.273,um,58.939,MPa,,,dash centroid
+3,simulation 15 um loading,14.938,um,60.835,MPa,,,dash centroid
+3,simulation 15 um unloading,14.897,um,54.387,MPa,,,dash centroid
+3,simulation 15 um unloading,14.810,um,41.492,MPa,,,dash centroid
+3,simulation 15 um unloading,14.660,um,29.243,MPa,,,dash centroid
+3,simulation 15 um unloading,14.516,um,22.908,MPa,,,dash centroid
+3,simulation 15 um unloading,14.256,um,16.422,MPa,,,dash centroid
+3,simulation 15 um unloading,13.921,um,11.530,MPa,,,dash centroid
+3,simulation 15 um unloading,13.730,um,9.862,MPa,,,dash centroid
+3,simulation 15 um unloading,13.072,um,6.258,MPa,,,dash centroid
+3,simulation 15 um unloading,12.298,um,4.097,MPa,,,dash centroid
+3,simulation 15 um unloading,12.032,um,3.604,MPa,,,dash centroid
+3,simulation 15 um unloading,11.368,um,2.653,MPa,,,dash centroid
+3,simulation 15 um unloading,11.131,um,2.426,MPa,,,dash centroid
+3,simulation 15 um unloading,10.357,um,1.705,MPa,,,dash centroid
+3,simulation 15 um unloading,10.230,um,1.629,MPa,,,dash centroid
+3,simulation 15 um unloading,9.999,um,1.515,MPa,,,dash centroid
+3,simulation 15 um unloading,9.329,um,1.099,MPa,,,dash centroid
+3,simulation 15 um unloading,9.057,um,0.947,MPa,,,dash centroid
+3,simulation 15 um unloading,8.277,um,0.643,MPa,,,dash centroid
+3,simulation 15 um unloading,7.307,um,0.378,MPa,,,dash centroid
+3,simulation 15 um unloading,6.273,um,0.226,MPa,,,dash centroid
+3,simulation 15 um unloading,5.141,um,0.113,MPa,,,dash centroid
+3,simulation 15 um unloading,3.466,um,0.138,MPa,,,dash centroid
+3,simulation 15 um unloading,3.183,um,0.037,MPa,,,dash centroid
+3,simulation 15 um unloading,1.363,um,0.100,MPa,,,dash centroid
+3,simulation 15 um unloading,0.480,um,0.037,MPa,,,dash centroid
+3,simulation 15 um unloading,0.214,um,0.037,MPa,,,dash centroid
+3,measurement 20 um loading,0.050,um,0.033,MPa,,,
+3,measurement 20 um loading,0.600,um,1.302,MPa,,,
+3,measurement 20 um loading,1.200,um,2.366,MPa,,,
+3,measurement 20 um loading,1.750,um,4.168,MPa,,,
+3,measurement 20 um loading,2.300,um,5.983,MPa,,,
+3,measurement 20 um loading,2.900,um,8.562,MPa,,,
+3,measurement 20 um loading,3.450,um,11.373,MPa,,,
+3,measurement 20 um loading,4.000,um,14.334,MPa,,,
+3,measurement 20 um loading,4.600,um,17.582,MPa,,,
+3,measurement 20 um loading,5.150,um,20.584,MPa,,,
+3,measurement 20 um loading,5.700,um,23.682,MPa,,,
+3,measurement 20 um loading,6.300,um,26.984,MPa,,,
+3,measurement 20 um loading,6.850,um,29.891,MPa,,,
+3,measurement 20 um loading,7.400,um,32.716,MPa,,,
+3,measurement 20 um loading,8.000,um,35.691,MPa,,,
+3,measurement 20 um loading,8.550,um,38.270,MPa,,,
+3,measurement 20 um loading,9.100,um,40.753,MPa,,,
+3,measurement 20 um loading,9.700,um,43.360,MPa,,,
+3,measurement 20 um loading,10.250,um,45.680,MPa,,,
+3,measurement 20 um loading,10.850,um,48.122,MPa,,,
+3,measurement 20 um loading,11.400,um,50.197,MPa,,,
+3,measurement 20 um loading,11.950,um,52.230,MPa,,,
+3,measurement 20 um loading,12.550,um,54.359,MPa,,,
+3,measurement 20 um loading,13.100,um,56.283,MPa,,,
+3,measurement 20 um loading,13.650,um,58.166,MPa,,,
+3,measurement 20 um loading,14.250,um,60.186,MPa,,,
+3,measurement 20 um loading,14.800,um,61.960,MPa,,,
+3,measurement 20 um loading,15.350,um,63.720,MPa,,,
+3,measurement 20 um loading,15.950,um,65.644,MPa,,,
+3,measurement 20 um loading,16.500,um,67.404,MPa,,,
+3,measurement 20 um loading,17.050,um,69.124,MPa,,,
+3,measurement 20 um loading,17.650,um,70.953,MPa,,,
+3,measurement 20 um loading,18.200,um,72.699,MPa,,,
+3,measurement 20 um loading,18.750,um,74.350,MPa,,,
+3,measurement 20 um loading,19.350,um,76.466,MPa,,,
+3,measurement 20 um loading,19.900,um,73.586,MPa,,,
+3,measurement 20 um unloading,19.875,um,77.500,MPa,,,
+3,measurement 20 um unloading,19.879,um,74.000,MPa,,,
+3,measurement 20 um unloading,19.857,um,71.000,MPa,,,
+3,measurement 20 um unloading,19.834,um,67.500,MPa,,,
+3,measurement 20 um unloading,19.794,um,64.000,MPa,,,
+3,measurement 20 um unloading,19.767,um,61.000,MPa,,,
+3,measurement 20 um unloading,19.730,um,57.500,MPa,,,
+3,measurement 20 um unloading,19.688,um,54.000,MPa,,,
+3,measurement 20 um unloading,19.649,um,50.500,MPa,,,
+3,measurement 20 um unloading,19.607,um,47.500,MPa,,,
+3,measurement 20 um unloading,19.563,um,44.000,MPa,,,
+3,measurement 20 um unloading,19.514,um,40.500,MPa,,,
+3,measurement 20 um unloading,19.464,um,37.500,MPa,,,
+3,measurement 20 um unloading,19.403,um,34.000,MPa,,,
+3,measurement 20 um unloading,19.333,um,30.500,MPa,,,
+3,measurement 20 um unloading,19.260,um,27.500,MPa,,,
+3,measurement 20 um unloading,19.173,um,24.000,MPa,,,
+3,measurement 20 um unloading,19.067,um,20.500,MPa,,,
+3,measurement 20 um unloading,18.946,um,17.000,MPa,,,
+3,measurement 20 um unloading,18.811,um,14.000,MPa,,,
+3,measurement 20 um unloading,18.614,um,10.500,MPa,,,
+3,measurement 20 um unloading,18.321,um,7.000,MPa,,,
+3,measurement 20 um unloading,17.911,um,4.000,MPa,,,
+3,measurement 20 um unloading,16.814,um,0.500,MPa,,,
+3,simulation 20 um loading,0.029,um,2.350,MPa,,,dash centroid
+3,simulation 20 um loading,0.312,um,2.729,MPa,,,dash centroid
+3,simulation 20 um loading,1.230,um,3.945,MPa,,,dash centroid
+3,simulation 20 um loading,1.895,um,5.006,MPa,,,dash centroid
+3,simulation 20 um loading,2.120,um,5.386,MPa,,,dash centroid
+3,simulation 20 um loading,2.871,um,7.320,MPa,,,dash centroid
+3,simulation 20 um loading,3.119,um,8.267,MPa,,,dash centroid
+3,simulation 20 um loading,3.772,um,10.847,MPa,,,dash centroid
+3,simulation 20 um loading,4.523,um,13.690,MPa,,,dash centroid
+3,simulation 20 um loading,5.314,um,16.840,MPa,,,dash centroid
+3,simulation 20 um loading,5.563,um,17.750,MPa,,,dash centroid
+3,simulation 20 um loading,6.325,um,20.897,MPa,,,dash centroid
+3,simulation 20 um loading,7.076,um,24.046,MPa,,,dash centroid
+3,simulation 20 um loading,7.827,um,27.268,MPa,,,dash centroid
+3,simulation 20 um loading,8.058,um,28.257,MPa,,,dash centroid
+3,simulation 20 um loading,8.838,um,31.972,MPa,,,dash centroid
+3,simulation 20 um loading,9.479,um,35.007,MPa,,,dash centroid
+3,simulation 20 um loading,10.132,um,38.192,MPa,,,dash centroid
+3,simulation 20 um loading,10.374,um,39.291,MPa,,,dash centroid
+3,simulation 20 um loading,11.131,um,42.782,MPa,,,dash centroid
+3,simulation 20 um loading,11.882,um,46.574,MPa,,,dash centroid
+3,simulation 20 um loading,12.552,um,49.532,MPa,,,dash centroid
+3,simulation 20 um loading,13.389,um,53.895,MPa,,,dash centroid
+3,simulation 20 um loading,13.626,um,55.223,MPa,,,dash centroid
+3,simulation 20 um loading,14.273,um,58.939,MPa,,,dash centroid
+3,simulation 20 um loading,15.024,um,62.882,MPa,,,dash centroid
+3,simulation 20 um loading,15.637,um,66.525,MPa,,,dash centroid
+3,simulation 20 um loading,15.885,um,67.662,MPa,,,dash centroid
+3,simulation 20 um loading,16.526,um,71.417,MPa,,,dash centroid
+3,simulation 20 um loading,17.277,um,75.057,MPa,,,dash centroid
+3,simulation 20 um loading,17.878,um,79.154,MPa,,,dash centroid
+3,simulation 20 um loading,18.484,um,82.756,MPa,,,dash centroid
+3,simulation 20 um loading,19.229,um,86.284,MPa,,,dash centroid
+3,simulation 20 um loading,19.853,um,89.734,MPa,,,dash centroid
+3,simulation 20 um unloading,19.911,um,89.014,MPa,,,dash centroid
+3,simulation 20 um unloading,19.945,um,76.461,MPa,,,dash centroid
+3,simulation 20 um unloading,19.957,um,69.179,MPa,,,dash centroid
+3,simulation 20 um unloading,19.870,um,57.118,MPa,,,dash centroid
+3,simulation 20 um unloading,19.807,um,49.760,MPa,,,dash centroid
+3,simulation 20 um unloading,19.628,um,37.851,MPa,,,dash centroid
+3,simulation 20 um unloading,19.489,um,31.025,MPa,,,dash centroid
+3,simulation 20 um unloading,19.097,um,19.532,MPa,,,dash centroid
+3,simulation 20 um unloading,18.681,um,13.653,MPa,,,dash centroid
+3,simulation 20 um unloading,18.085,um,9.064,MPa,,,dash centroid
+3,simulation 20 um unloading,17.831,um,7.850,MPa,,,dash centroid
+3,simulation 20 um unloading,17.184,um,5.803,MPa,,,dash centroid
+3,simulation 20 um unloading,16.913,um,5.158,MPa,,,dash centroid
+3,simulation 20 um unloading,16.133,um,3.756,MPa,,,dash centroid
+3,simulation 20 um unloading,15.330,um,2.843,MPa,,,dash centroid
+3,simulation 20 um unloading,15.093,um,2.653,MPa,,,dash centroid
+3,simulation 20 um unloading,14.320,um,2.009,MPa,,,dash centroid
+3,simulation 20 um unloading,14.042,um,1.819,MPa,,,dash centroid
+3,simulation 20 um unloading,13.378,um,1.440,MPa,,,dash centroid
+3,simulation 20 um unloading,13.020,um,1.250,MPa,,,dash centroid
+3,simulation 20 um unloading,12.240,um,0.947,MPa,,,dash centroid
+3,simulation 20 um unloading,12.003,um,0.833,MPa,,,dash centroid
+3,simulation 20 um unloading,11.339,um,0.643,MPa,,,dash centroid
+3,simulation 20 um unloading,10.403,um,0.492,MPa,,,dash centroid
+3,simulation 20 um unloading,9.387,um,0.341,MPa,,,dash centroid
+3,simulation 20 um unloading,8.272,um,0.226,MPa,,,dash centroid
+3,measurement 25 um loading,0.050,um,0.033,MPa,,,
+3,measurement 25 um loading,0.750,um,1.343,MPa,,,
+3,measurement 25 um loading,1.450,um,3.294,MPa,,,
+3,measurement 25 um loading,2.200,um,6.283,MPa,,,
+3,measurement 25 um loading,2.900,um,9.763,MPa,,,
+3,measurement 25 um loading,3.600,um,13.502,MPa,,,
+3,measurement 25 um loading,4.300,um,17.541,MPa,,,
+3,measurement 25 um loading,5.000,um,21.730,MPa,,,
+3,measurement 25 um loading,5.700,um,25.824,MPa,,,
+3,measurement 25 um loading,6.450,um,29.945,MPa,,,
+3,measurement 25 um loading,7.150,um,33.644,MPa,,,
+3,measurement 25 um loading,7.850,um,37.110,MPa,,,
+3,measurement 25 um loading,8.550,um,40.494,MPa,,,
+3,measurement 25 um loading,9.250,um,43.674,MPa,,,
+3,measurement 25 um loading,9.950,um,46.689,MPa,,,
+3,measurement 25 um loading,10.700,um,49.733,MPa,,,
+3,measurement 25 um loading,11.400,um,52.407,MPa,,,
+3,measurement 25 um loading,12.100,um,55.000,MPa,,,
+3,measurement 25 um loading,12.800,um,57.538,MPa,,,
+3,measurement 25 um loading,13.500,um,60.267,MPa,,,
+3,measurement 25 um loading,14.200,um,62.628,MPa,,,
+3,measurement 25 um loading,14.950,um,64.771,MPa,,,
+3,measurement 25 um loading,15.650,um,67.050,MPa,,,
+3,measurement 25 um loading,16.350,um,69.315,MPa,,,
+3,measurement 25 um loading,17.050,um,71.580,MPa,,,
+3,measurement 25 um loading,17.750,um,73.750,MPa,,,
+3,measurement 25 um loading,18.450,um,75.933,MPa,,,
+3,measurement 25 um loading,19.200,um,78.267,MPa,,,
+3,measurement 25 um loading,19.900,um,80.655,MPa,,,
+3,measurement 25 um loading,20.600,um,82.497,MPa,,,
+3,measurement 25 um loading,21.300,um,84.653,MPa,,,
+3,measurement 25 um loading,22.000,um,86.864,MPa,,,
+3,measurement 25 um loading,22.700,um,89.007,MPa,,,
+3,measurement 25 um loading,23.450,um,91.354,MPa,,,
+3,measurement 25 um loading,24.150,um,93.551,MPa,,,
+3,measurement 25 um loading,24.850,um,89.907,MPa,,,
+3,measurement 25 um unloading,24.762,um,95.500,MPa,,,
+3,measurement 25 um unloading,24.849,um,91.500,MPa,,,
+3,measurement 25 um unloading,24.818,um,87.000,MPa,,,
+3,measurement 25 um unloading,24.793,um,83.000,MPa,,,
+3,measurement 25 um unloading,24.762,um,79.000,MPa,,,
+3,measurement 25 um unloading,24.724,um,75.000,MPa,,,
+3,measurement 25 um unloading,24.681,um,70.500,MPa,,,
+3,measurement 25 um unloading,24.637,um,66.500,MPa,,,
+3,measurement 25 um unloading,24.598,um,62.500,MPa,,,
+3,measurement 25 um unloading,24.556,um,58.500,MPa,,,
+3,measurement 25 um unloading,24.502,um,54.000,MPa,,,
+3,measurement 25 um unloading,24.456,um,50.000,MPa,,,
+3,measurement 25 um unloading,24.394,um,46.000,MPa,,,
+3,measurement 25 um unloading,24.334,um,42.000,MPa,,,
+3,measurement 25 um unloading,24.259,um,37.500,MPa,,,
+3,measurement 25 um unloading,24.184,um,33.500,MPa,,,
+3,measurement 25 um unloading,24.097,um,29.500,MPa,,,
+3,measurement 25 um unloading,23.997,um,25.500,MPa,,,
+3,measurement 25 um unloading,23.860,um,21.000,MPa,,,
+3,measurement 25 um unloading,23.710,um,17.000,MPa,,,
+3,measurement 25 um unloading,23.513,um,13.000,MPa,,,
+3,measurement 25 um unloading,23.234,um,9.000,MPa,,,
+3,measurement 25 um unloading,22.696,um,4.500,MPa,,,
+3,measurement 25 um unloading,21.586,um,0.500,MPa,,,
+3,simulation 25 um loading,0.000,um,2.312,MPa,,,dash centroid
+3,simulation 25 um loading,0.930,um,3.528,MPa,,,dash centroid
+3,simulation 25 um loading,1.866,um,4.931,MPa,,,dash centroid
+3,simulation 25 um loading,2.212,um,5.575,MPa,,,dash centroid
+3,simulation 25 um loading,2.871,um,7.320,MPa,,,dash centroid
+3,simulation 25 um loading,3.622,um,10.203,MPa,,,dash centroid
+3,simulation 25 um loading,4.407,um,13.160,MPa,,,dash centroid
+3,simulation 25 um loading,5.280,um,16.688,MPa,,,dash centroid
+3,simulation 25 um loading,6.065,um,19.949,MPa,,,dash centroid
+3,simulation 25 um loading,6.931,um,23.439,MPa,,,dash centroid
+3,simulation 25 um loading,7.180,um,24.463,MPa,,,dash centroid
+3,simulation 25 um loading,7.977,um,27.914,MPa,,,dash centroid
+3,simulation 25 um loading,8.832,um,31.934,MPa,,,dash centroid
+3,simulation 25 um loading,9.606,um,35.652,MPa,,,dash centroid
+3,simulation 25 um loading,10.374,um,39.291,MPa,,,dash centroid
+3,simulation 25 um loading,11.131,um,42.782,MPa,,,dash centroid
+3,simulation 25 um loading,11.986,um,46.993,MPa,,,dash centroid
+3,simulation 25 um loading,12.633,um,49.874,MPa,,,dash centroid
+3,simulation 25 um loading,13.522,um,54.577,MPa,,,dash centroid
+3,simulation 25 um loading,14.273,um,58.939,MPa,,,dash centroid
+3,simulation 25 um loading,15.024,um,62.882,MPa,,,dash centroid
+3,simulation 25 um loading,15.775,um,67.207,MPa,,,dash centroid
+3,simulation 25 um loading,16.526,um,71.417,MPa,,,dash centroid
+3,simulation 25 um loading,17.427,um,76.043,MPa,,,dash centroid
+3,simulation 25 um loading,17.924,um,79.458,MPa,,,dash centroid
+3,simulation 25 um loading,18.692,um,83.780,MPa,,,dash centroid
+3,simulation 25 um loading,19.431,um,87.308,MPa,,,dash centroid
+3,simulation 25 um loading,20.286,um,92.353,MPa,,,dash centroid
+3,simulation 25 um loading,21.025,um,97.511,MPa,,,dash centroid
+3,simulation 25 um loading,21.753,um,102.555,MPa,,,dash centroid
+3,simulation 25 um loading,22.383,um,106.499,MPa,,,dash centroid
+3,simulation 25 um loading,23.122,um,110.861,MPa,,,dash centroid
+3,simulation 25 um loading,23.839,um,116.171,MPa,,,dash centroid
+3,simulation 25 um loading,24.942,um,123.301,MPa,,,dash centroid
+3,simulation 25 um unloading,24.994,um,122.657,MPa,,,dash centroid
+3,simulation 25 um unloading,24.936,um,103.692,MPa,,,dash centroid
+3,simulation 25 um unloading,24.878,um,84.350,MPa,,,dash centroid
+3,simulation 25 um unloading,24.757,um,65.007,MPa,,,dash centroid
+3,simulation 25 um unloading,24.549,um,46.992,MPa,,,dash centroid
+3,simulation 25 um unloading,24.284,um,32.959,MPa,,,dash centroid
+3,simulation 25 um unloading,23.845,um,21.049,MPa,,,dash centroid
+3,simulation 25 um unloading,23.434,um,15.057,MPa,,,dash centroid
+3,simulation 25 um unloading,22.834,um,10.279,MPa,,,dash centroid
+3,simulation 25 um unloading,21.932,um,6.713,MPa,,,dash centroid
+3,simulation 25 um unloading,20.881,um,4.590,MPa,,,dash centroid
+3,simulation 25 um unloading,19.980,um,3.414,MPa,,,dash centroid
+3,simulation 25 um unloading,19.079,um,2.615,MPa,,,dash centroid
+3,simulation 25 um unloading,18.178,um,2.009,MPa,,,dash centroid
+3,simulation 25 um unloading,17.161,um,1.591,MPa,,,dash centroid
+3,simulation 25 um unloading,16.220,um,1.175,MPa,,,dash centroid
+3,simulation 25 um unloading,14.262,um,0.795,MPa,,,dash centroid
+3,simulation 25 um unloading,13.222,um,0.643,MPa,,,dash centroid
+3,simulation 25 um unloading,12.153,um,0.530,MPa,,,dash centroid
+3,simulation 25 um unloading,10.190,um,0.378,MPa,,,dash centroid
+3,simulation 25 um unloading,8.127,um,0.265,MPa,,,dash centroid
+3,simulation 25 um unloading,7.226,um,0.189,MPa,,,dash centroid
+3,simulation 25 um unloading,4.477,um,0.177,MPa,,,dash centroid
+3,simulation 25 um unloading,3.316,um,0.177,MPa,,,dash centroid
+3,simulation 25 um unloading,1.381,um,0.151,MPa,,,dash centroid
+3,simulation 25 um unloading,0.370,um,0.139,MPa,,,dash centroid
+6,64a exp,52.225,um (gap),54.455,um (electrode after),,,Table 2: 52.23 / 54.44
+6,64a sim,52.225,um (gap),60.357,um (electrode after),,,Table 2: 52.23 / 60.32
+6,64b exp,46.144,um (gap),52.237,um (electrode after),,,Table 2: 46.14 / 52.23
+6,64b sim,46.144,um (gap),57.347,um (electrode after),,,Table 2: 46.14 / 57.32
+6,86a exp,62.506,um (gap),73.467,um (electrode after),,,Table 2: 62.51 / 73.44
+6,86a sim,62.508,um (gap),75.805,um (electrode after),,,Table 2: 62.51 / 75.78
+6,86b exp,55.400,um (gap),70.893,um (electrode after),,,Table 2: 55.4 / 70.89
+6,86b sim,55.402,um (gap),72.757,um (electrode after),,,Table 2: 55.4 / 72.73
+6,97a exp,66.095,um (gap),82.876,um (electrode after),,,Table 2: 66.11 / 82.89
+6,97a sim,66.095,um (gap),82.362,um (electrode after),,,Table 2: 66.11 / 82.36
+6,97b exp,63.190,um (gap),80.104,um (electrode after),,,Table 2: 63.19 / 80.11
+6,97b sim,63.190,um (gap),80.896,um (electrode after),,,Table 2: 63.19 / 80.89
+6,109a exp,81.981,um (gap),93.888,um (electrode after),,,Table 2: 82.0 / 93.83
+6,109a sim,81.981,um (gap),96.105,um (electrode after),,,Table 2: 82.0 / 96.09
+6,109b exp,68.794,um (gap),89.770,um (electrode after),,,Table 2: 68.81 / 89.78
+6,109b sim,68.794,um (gap),91.235,um (electrode after),,,Table 2: 68.81 / 91.25
+6,117a exp,78.822,um (gap),101.650,um (electrode after),,,Table 2: 78.81 / 101.67
+6,117a sim,78.822,um (gap),99.235,um (electrode after),,,Table 2: 78.81 / 99.25
+6,117b exp,63.823,um (gap),91.116,um (electrode after),,,Table 2: 63.81 / 91.11
+6,117b sim,63.823,um (gap),93.729,um (electrode after),,,Table 2: 63.81 / 93.75
+6,130a exp,91.497,um (gap),114.467,um (electrode after),,,Table 2: 91.51 / 114.44
+6,130a sim,91.496,um (gap),111.891,um (electrode after),,,Table 2: 91.51 / 111.87
+6,130b exp,78.172,um (gap),108.444,um (electrode after),,,Table 2: 78.18 / 108.44
+6,130b sim,78.171,um (gap),106.820,um (electrode after),,,Table 2: 78.18 / 106.8
+7,"compressed (simulation, 0.1 mm bucket)",0.098,mm (bed length),75.177,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.197,mm (bed length),75.737,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.297,mm (bed length),75.675,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.396,mm (bed length),76.017,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.496,mm (bed length),77.916,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.600,mm (bed length),79.411,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.700,mm (bed length),80.065,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.799,mm (bed length),80.532,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",0.899,mm (bed length),80.438,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.098,mm (bed length),80.812,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.198,mm (bed length),80.874,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.297,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.397,mm (bed length),80.625,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.497,mm (bed length),80.594,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.596,mm (bed length),80.750,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.696,mm (bed length),80.750,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.800,mm (bed length),80.625,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.899,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",1.999,mm (bed length),80.500,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.099,mm (bed length),80.843,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.198,mm (bed length),80.469,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.298,mm (bed length),80.625,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.397,mm (bed length),80.812,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.497,mm (bed length),80.656,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.597,mm (bed length),80.750,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.696,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.796,mm (bed length),80.438,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.895,mm (bed length),80.438,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",2.999,mm (bed length),80.812,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.099,mm (bed length),80.750,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.199,mm (bed length),80.594,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.298,mm (bed length),80.532,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.398,mm (bed length),80.345,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.497,mm (bed length),80.594,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.597,mm (bed length),80.781,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.697,mm (bed length),80.968,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.796,mm (bed length),80.750,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.896,mm (bed length),80.376,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",3.996,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.095,mm (bed length),81.030,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.199,mm (bed length),80.843,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.299,mm (bed length),80.687,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.398,mm (bed length),80.500,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.498,mm (bed length),80.936,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.597,mm (bed length),81.092,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.697,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.797,mm (bed length),80.625,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.896,mm (bed length),80.936,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",4.996,mm (bed length),80.936,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.096,mm (bed length),80.781,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.195,mm (bed length),80.687,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.295,mm (bed length),80.781,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.399,mm (bed length),80.781,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.498,mm (bed length),80.968,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.598,mm (bed length),80.874,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.698,mm (bed length),81.123,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.797,mm (bed length),80.843,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.897,mm (bed length),80.500,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",5.996,mm (bed length),80.781,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.096,mm (bed length),80.718,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.196,mm (bed length),80.345,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.295,mm (bed length),79.443,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.395,mm (bed length),78.259,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.494,mm (bed length),77.045,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.599,mm (bed length),75.830,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.698,mm (bed length),74.772,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.798,mm (bed length),73.837,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.897,mm (bed length),72.779,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",6.997,mm (bed length),71.752,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.097,mm (bed length),70.911,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.196,mm (bed length),70.071,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.296,mm (bed length),69.293,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.395,mm (bed length),68.576,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.595,mm (bed length),67.144,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.694,mm (bed length),66.615,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.798,mm (bed length),66.147,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.898,mm (bed length),65.556,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",7.997,mm (bed length),65.058,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.097,mm (bed length),64.623,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.197,mm (bed length),64.311,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.296,mm (bed length),64.062,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.396,mm (bed length),63.720,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.495,mm (bed length),63.501,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.595,mm (bed length),63.407,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.695,mm (bed length),62.879,um (electrode),,,
+7,"compressed (simulation, 0.1 mm bucket)",8.794,mm (bed length),63.376,um (electrode),,,
+7,uncompressed,0.000,mm (bed length),97.030,um (electrode),,,
+7,gap width,0.000,mm (bed length),63.170,um (electrode),,,
+7,measured thickness lower,0.000,mm (bed length),79.360,um (electrode),,,
+7,measured thickness upper,0.000,mm (bed length),80.860,um (electrode),,,
+9,78 % solid,81.525,um (electrode),42.441,% porosity,1.80,,
+9,78 % solid,86.764,um (electrode),43.901,% porosity,1.39,,
+9,78 % solid,81.182,um (electrode),43.550,% porosity,1.52,,
+9,78 % solid,81.525,um (electrode),43.261,% porosity,2.00,,
+9,78 % solid,104.195,um (electrode),43.272,% porosity,1.73,,
+9,78 % solid,105.633,um (electrode),43.662,% porosity,2.55,,
+9,78 % solid,98.510,um (electrode),43.310,% porosity,1.66,,
+9,78 % solid,98.852,um (electrode),43.111,% porosity,2.11,,
+9,78 % solid,98.305,um (electrode),42.591,% porosity,0.80,,
+9,78 % solid,97.757,um (electrode),43.461,% porosity,2.28,,
+9,78 % solid,94.641,um (electrode),42.791,% porosity,1.69,,
+9,78 % solid,95.634,um (electrode),42.701,% porosity,1.46,,
+9,78 % solid,96.970,um (electrode),43.710,% porosity,1.49,,
+9,78 % solid,96.079,um (electrode),43.402,% porosity,2.45,,
+9,78 % solid,128.955,um (electrode),43.542,% porosity,4.33,,
+9,78 % solid,129.640,um (electrode),42.041,% porosity,2.14,,
+9,78 % solid,129.983,um (electrode),42.141,% porosity,2.00,,
+9,78 % solid,130.530,um (electrode),43.402,% porosity,1.46,,
+9,78 % solid,128.749,um (electrode),43.121,% porosity,1.73,,
+9,78 % solid,130.428,um (electrode),43.891,% porosity,2.59,,
+9,78 % solid,130.530,um (electrode),43.820,% porosity,2.93,,
+9,78 % solid,128.647,um (electrode),42.752,% porosity,2.24,,
+9,78 % solid,131.182,um (electrode),43.221,% porosity,2.89,,
+9,78 % solid,131.079,um (electrode),42.877,% porosity,1.76,,
+9,78 % solid,132.620,um (electrode),43.402,% porosity,1.76,,
+9,78 % solid,118.750,um (electrode),43.802,% porosity,1.73,,
+9,78 % solid,116.969,um (electrode),42.541,% porosity,2.52,,
+9,78 % solid,118.064,um (electrode),43.111,% porosity,2.31,,
+9,78 % solid,118.853,um (electrode),42.731,% porosity,1.70,,
+9,78 % solid,118.647,um (electrode),43.662,% porosity,1.63,,
+9,78 % solid,115.120,um (electrode),43.371,% porosity,3.27,,
+9,78 % solid,113.065,um (electrode),43.601,% porosity,2.35,,
+9,78 % solid,114.092,um (electrode),43.611,% porosity,1.35,,
+9,78 % solid,114.743,um (electrode),43.932,% porosity,1.87,,
+9,78 % solid,108.956,um (electrode),42.890,% porosity,2.62,,
+9,78 % solid,108.065,um (electrode),42.431,% porosity,2.62,,
+9,78 % solid,108.853,um (electrode),42.171,% porosity,2.07,,
+9,78 % solid,108.751,um (electrode),42.240,% porosity,2.07,,
+9,78 % solid,109.846,um (electrode),42.951,% porosity,1.63,,
+9,78 % solid,108.202,um (electrode),42.561,% porosity,2.04,,
+9,79 % solid,61.422,um (electrode),42.711,% porosity,3.68,,
+9,79 % solid,64.744,um (electrode),43.680,% porosity,1.90,,
+9,79 % solid,64.538,um (electrode),43.710,% porosity,3.34,,
+9,79 % solid,65.634,um (electrode),43.061,% porosity,2.62,,
+9,79 % solid,64.093,um (electrode),43.690,% porosity,1.73,,
+9,79 % solid,84.401,um (electrode),43.631,% porosity,1.73,,
+9,79 % solid,84.846,um (electrode),43.891,% porosity,1.70,,
+9,79 % solid,86.079,um (electrode),43.932,% porosity,1.08,,
+9,79 % solid,86.525,um (electrode),43.381,% porosity,1.49,,
+9,79 % solid,86.627,um (electrode),43.002,% porosity,1.45,,
+9,79 % solid,78.511,um (electrode),42.890,% porosity,2.38,,
+9,79 % solid,77.861,um (electrode),43.071,% porosity,2.31,,
+10,indentation 10 um loading,0.050,um,0.423,mN,,,
+10,indentation 10 um loading,0.350,um,8.512,mN,,,
+10,indentation 10 um loading,0.600,um,10.675,mN,,,
+10,indentation 10 um loading,0.900,um,15.847,mN,,,
+10,indentation 10 um loading,1.200,um,25.629,mN,,,
+10,indentation 10 um loading,1.450,um,28.168,mN,,,
+10,indentation 10 um loading,1.750,um,36.538,mN,,,
+10,indentation 10 um loading,2.050,um,45.567,mN,,,
+10,indentation 10 um loading,2.300,um,54.126,mN,,,
+10,indentation 10 um loading,2.600,um,65.412,mN,,,
+10,indentation 10 um loading,2.900,um,77.262,mN,,,
+10,indentation 10 um loading,3.150,um,88.172,mN,,,
+10,indentation 10 um loading,3.450,um,101.715,mN,,,
+10,indentation 10 um loading,3.750,um,115.822,mN,,,
+10,indentation 10 um loading,4.000,um,127.390,mN,,,
+10,indentation 10 um loading,4.300,um,141.780,mN,,,
+10,indentation 10 um loading,4.600,um,156.264,mN,,,
+10,indentation 10 um loading,4.850,um,168.960,mN,,,
+10,indentation 10 um loading,5.150,um,183.726,mN,,,
+10,indentation 10 um loading,5.400,um,196.047,mN,,,
+10,indentation 10 um loading,5.700,um,210.813,mN,,,
+10,indentation 10 um loading,6.000,um,225.955,mN,,,
+10,indentation 10 um loading,6.250,um,237.711,mN,,,
+10,indentation 10 um loading,6.550,um,251.536,mN,,,
+10,indentation 10 um loading,6.850,um,265.644,mN,,,
+10,indentation 10 um loading,7.100,um,277.306,mN,,,
+10,indentation 10 um loading,7.400,um,290.661,mN,,,
+10,indentation 10 um loading,7.700,um,303.546,mN,,,
+10,indentation 10 um loading,7.950,um,314.361,mN,,,
+10,indentation 10 um loading,8.250,um,327.152,mN,,,
+10,indentation 10 um loading,8.550,um,339.473,mN,,,
+10,indentation 10 um loading,8.800,um,349.630,mN,,,
+10,indentation 10 um loading,9.100,um,361.951,mN,,,
+10,indentation 10 um loading,9.400,um,373.801,mN,,,
+10,indentation 10 um loading,9.650,um,382.736,mN,,,
+10,indentation 10 um loading,9.950,um,355.555,mN,,,
+10,indentation 10 um unloading,9.935,um,390.000,mN,,,
+10,indentation 10 um unloading,9.928,um,375.000,mN,,,
+10,indentation 10 um unloading,9.913,um,355.000,mN,,,
+10,indentation 10 um unloading,9.898,um,340.000,mN,,,
+10,indentation 10 um unloading,9.876,um,325.000,mN,,,
+10,indentation 10 um unloading,9.853,um,305.000,mN,,,
+10,indentation 10 um unloading,9.835,um,290.000,mN,,,
+10,indentation 10 um unloading,9.816,um,275.000,mN,,,
+10,indentation 10 um unloading,9.786,um,255.000,mN,,,
+10,indentation 10 um unloading,9.760,um,240.000,mN,,,
+10,indentation 10 um unloading,9.734,um,225.000,mN,,,
+10,indentation 10 um unloading,9.698,um,205.000,mN,,,
+10,indentation 10 um unloading,9.670,um,190.000,mN,,,
+10,indentation 10 um unloading,9.629,um,170.000,mN,,,
+10,indentation 10 um unloading,9.590,um,155.000,mN,,,
+10,indentation 10 um unloading,9.549,um,140.000,mN,,,
+10,indentation 10 um unloading,9.484,um,120.000,mN,,,
+10,indentation 10 um unloading,9.431,um,105.000,mN,,,
+10,indentation 10 um unloading,9.370,um,90.000,mN,,,
+10,indentation 10 um unloading,9.278,um,70.000,mN,,,
+10,indentation 10 um unloading,9.181,um,55.000,mN,,,
+10,indentation 10 um unloading,9.052,um,40.000,mN,,,
+10,indentation 10 um unloading,8.793,um,20.000,mN,,,
+10,indentation 10 um unloading,8.492,um,5.000,mN,,,
+10,indentation 15 um loading,0.050,um,0.047,mN,,,
+10,indentation 15 um loading,0.500,um,6.913,mN,,,
+10,indentation 15 um loading,0.900,um,18.011,mN,,,
+10,indentation 15 um loading,1.350,um,25.252,mN,,,
+10,indentation 15 um loading,1.750,um,36.350,mN,,,
+10,indentation 15 um loading,2.200,um,51.304,mN,,,
+10,indentation 15 um loading,2.600,um,65.788,mN,,,
+10,indentation 15 um loading,3.050,um,83.469,mN,,,
+10,indentation 15 um loading,3.450,um,100.116,mN,,,
+10,indentation 15 um loading,3.900,um,119.960,mN,,,
+10,indentation 15 um loading,4.300,um,137.736,mN,,,
+10,indentation 15 um loading,4.750,um,158.427,mN,,,
+10,indentation 15 um loading,5.150,um,177.049,mN,,,
+10,indentation 15 um loading,5.600,um,198.398,mN,,,
+10,indentation 15 um loading,6.000,um,217.114,mN,,,
+10,indentation 15 um loading,6.450,um,237.523,mN,,,
+10,indentation 15 um loading,6.850,um,255.486,mN,,,
+10,indentation 15 um loading,7.300,um,275.331,mN,,,
+10,indentation 15 um loading,7.700,um,292.448,mN,,,
+10,indentation 15 um loading,8.150,um,311.634,mN,,,
+10,indentation 15 um loading,8.550,um,328.093,mN,,,
+10,indentation 15 um loading,9.000,um,345.586,mN,,,
+10,indentation 15 um loading,9.400,um,360.540,mN,,,
+10,indentation 15 um loading,9.850,um,377.469,mN,,,
+10,indentation 15 um loading,10.250,um,392.235,mN,,,
+10,indentation 15 um loading,10.700,um,408.129,mN,,,
+10,indentation 15 um loading,11.100,um,421.954,mN,,,
+10,indentation 15 um loading,11.550,um,437.284,mN,,,
+10,indentation 15 um loading,11.950,um,451.110,mN,,,
+10,indentation 15 um loading,12.400,um,465.593,mN,,,
+10,indentation 15 um loading,12.800,um,478.949,mN,,,
+10,indentation 15 um loading,13.250,um,493.244,mN,,,
+10,indentation 15 um loading,13.650,um,505.847,mN,,,
+10,indentation 15 um loading,14.100,um,519.672,mN,,,
+10,indentation 15 um loading,14.500,um,532.181,mN,,,
+10,indentation 15 um loading,14.950,um,517.979,mN,,,
+10,indentation 15 um unloading,14.920,um,540.000,mN,,,
+10,indentation 15 um unloading,14.886,um,515.000,mN,,,
+10,indentation 15 um unloading,14.868,um,495.000,mN,,,
+10,indentation 15 um unloading,14.843,um,470.000,mN,,,
+10,indentation 15 um unloading,14.815,um,445.000,mN,,,
+10,indentation 15 um unloading,14.784,um,425.000,mN,,,
+10,indentation 15 um unloading,14.754,um,400.000,mN,,,
+10,indentation 15 um unloading,14.720,um,375.000,mN,,,
+10,indentation 15 um unloading,14.690,um,355.000,mN,,,
+10,indentation 15 um unloading,14.649,um,330.000,mN,,,
+10,indentation 15 um unloading,14.604,um,305.000,mN,,,
+10,indentation 15 um unloading,14.565,um,285.000,mN,,,
+10,indentation 15 um unloading,14.520,um,260.000,mN,,,
+10,indentation 15 um unloading,14.474,um,240.000,mN,,,
+10,indentation 15 um unloading,14.416,um,215.000,mN,,,
+10,indentation 15 um unloading,14.345,um,190.000,mN,,,
+10,indentation 15 um unloading,14.283,um,170.000,mN,,,
+10,indentation 15 um unloading,14.199,um,145.000,mN,,,
+10,indentation 15 um unloading,14.091,um,120.000,mN,,,
+10,indentation 15 um unloading,13.994,um,100.000,mN,,,
+10,indentation 15 um unloading,13.837,um,75.000,mN,,,
+10,indentation 15 um unloading,13.624,um,50.000,mN,,,
+10,indentation 15 um unloading,13.354,um,30.000,mN,,,
+10,indentation 15 um unloading,12.790,um,5.000,mN,,,
+10,indentation 20 um loading,0.050,um,4.279,mN,,,
+10,indentation 20 um loading,0.600,um,12.368,mN,,,
+10,indentation 20 um loading,1.200,um,20.926,mN,,,
+10,indentation 20 um loading,1.750,um,35.786,mN,,,
+10,indentation 20 um loading,2.300,um,54.690,mN,,,
+10,indentation 20 um loading,2.900,um,77.920,mN,,,
+10,indentation 20 um loading,3.450,um,101.245,mN,,,
+10,indentation 20 um loading,4.000,um,125.886,mN,,,
+10,indentation 20 um loading,4.600,um,153.630,mN,,,
+10,indentation 20 um loading,5.150,um,179.776,mN,,,
+10,indentation 20 um loading,5.700,um,204.982,mN,,,
+10,indentation 20 um loading,6.300,um,232.162,mN,,,
+10,indentation 20 um loading,6.850,um,256.521,mN,,,
+10,indentation 20 um loading,7.400,um,280.692,mN,,,
+10,indentation 20 um loading,8.000,um,306.837,mN,,,
+10,indentation 20 um loading,8.550,um,328.939,mN,,,
+10,indentation 20 um loading,9.100,um,350.947,mN,,,
+10,indentation 20 um loading,9.700,um,373.707,mN,,,
+10,indentation 20 um loading,10.250,um,393.739,mN,,,
+10,indentation 20 um loading,10.850,um,415.183,mN,,,
+10,indentation 20 um loading,11.400,um,434.275,mN,,,
+10,indentation 20 um loading,11.950,um,453.649,mN,,,
+10,indentation 20 um loading,12.550,um,473.964,mN,,,
+10,indentation 20 um loading,13.100,um,491.833,mN,,,
+10,indentation 20 um loading,13.650,um,509.609,mN,,,
+10,indentation 20 um loading,14.250,um,527.948,mN,,,
+10,indentation 20 um loading,14.800,um,544.689,mN,,,
+10,indentation 20 um loading,15.350,um,561.336,mN,,,
+10,indentation 20 um loading,15.950,um,579.582,mN,,,
+10,indentation 20 um loading,16.500,um,595.852,mN,,,
+10,indentation 20 um loading,17.050,um,612.311,mN,,,
+10,indentation 20 um loading,17.650,um,629.616,mN,,,
+10,indentation 20 um loading,18.200,um,646.169,mN,,,
+10,indentation 20 um loading,18.750,um,661.969,mN,,,
+10,indentation 20 um loading,19.350,um,679.745,mN,,,
+10,indentation 20 um loading,19.900,um,662.816,mN,,,
+10,indentation 20 um unloading,19.869,um,690.000,mN,,,
+10,indentation 20 um unloading,19.845,um,660.000,mN,,,
+10,indentation 20 um unloading,19.817,um,630.000,mN,,,
+10,indentation 20 um unloading,19.785,um,600.000,mN,,,
+10,indentation 20 um unloading,19.746,um,570.000,mN,,,
+10,indentation 20 um unloading,19.718,um,540.000,mN,,,
+10,indentation 20 um unloading,19.673,um,510.000,mN,,,
+10,indentation 20 um unloading,19.632,um,480.000,mN,,,
+10,indentation 20 um unloading,19.583,um,450.000,mN,,,
+10,indentation 20 um unloading,19.537,um,420.000,mN,,,
+10,indentation 20 um unloading,19.490,um,390.000,mN,,,
+10,indentation 20 um unloading,19.434,um,360.000,mN,,,
+10,indentation 20 um unloading,19.389,um,335.000,mN,,,
+10,indentation 20 um unloading,19.322,um,305.000,mN,,,
+10,indentation 20 um unloading,19.249,um,275.000,mN,,,
+10,indentation 20 um unloading,19.161,um,245.000,mN,,,
+10,indentation 20 um unloading,19.064,um,215.000,mN,,,
+10,indentation 20 um unloading,18.952,um,185.000,mN,,,
+10,indentation 20 um unloading,18.814,um,155.000,mN,,,
+10,indentation 20 um unloading,18.659,um,125.000,mN,,,
+10,indentation 20 um unloading,18.448,um,95.000,mN,,,
+10,indentation 20 um unloading,18.174,um,65.000,mN,,,
+10,indentation 20 um unloading,17.752,um,35.000,mN,,,
+10,indentation 20 um unloading,16.985,um,5.000,mN,,,
+10,indentation 25 um loading,0.050,um,0.329,mN,,,
+10,indentation 25 um loading,0.750,um,12.085,mN,,,
+10,indentation 25 um loading,1.450,um,27.227,mN,,,
+10,indentation 25 um loading,2.200,um,48.012,mN,,,
+10,indentation 25 um loading,2.900,um,72.936,mN,,,
+10,indentation 25 um loading,3.600,um,101.433,mN,,,
+10,indentation 25 um loading,4.300,um,132.093,mN,,,
+10,indentation 25 um loading,5.000,um,166.703,mN,,,
+10,indentation 25 um loading,5.700,um,201.031,mN,,,
+10,indentation 25 um loading,6.450,um,237.899,mN,,,
+10,indentation 25 um loading,7.150,um,269.970,mN,,,
+10,indentation 25 um loading,7.850,um,300.912,mN,,,
+10,indentation 25 um loading,8.550,um,330.726,mN,,,
+10,indentation 25 um loading,9.250,um,359.505,mN,,,
+10,indentation 25 um loading,9.950,um,386.968,mN,,,
+10,indentation 25 um loading,10.700,um,414.618,mN,,,
+10,indentation 25 um loading,11.400,um,440.388,mN,,,
+10,indentation 25 um loading,12.100,um,466.064,mN,,,
+10,indentation 25 um loading,12.800,um,490.140,mN,,,
+10,indentation 25 um loading,13.500,um,513.747,mN,,,
+10,indentation 25 um loading,14.200,um,537.824,mN,,,
+10,indentation 25 um loading,14.950,um,563.217,mN,,,
+10,indentation 25 um loading,15.650,um,586.824,mN,,,
+10,indentation 25 um loading,16.350,um,610.618,mN,,,
+10,indentation 25 um loading,17.050,um,633.660,mN,,,
+10,indentation 25 um loading,17.750,um,657.267,mN,,,
+10,indentation 25 um loading,18.450,um,681.156,mN,,,
+10,indentation 25 um loading,19.200,um,707.772,mN,,,
+10,indentation 25 um loading,19.900,um,732.789,mN,,,
+10,indentation 25 um loading,20.600,um,758.182,mN,,,
+10,indentation 25 um loading,21.300,um,784.422,mN,,,
+10,indentation 25 um loading,22.000,um,810.004,mN,,,
+10,indentation 25 um loading,22.700,um,836.056,mN,,,
+10,indentation 25 um loading,23.450,um,864.741,mN,,,
+10,indentation 25 um loading,24.150,um,892.015,mN,,,
+10,indentation 25 um loading,24.850,um,859.474,mN,,,
+10,indentation 25 um unloading,24.725,um,915.000,mN,,,
+10,indentation 25 um unloading,24.803,um,875.000,mN,,,
+10,indentation 25 um unloading,24.792,um,835.000,mN,,,
+10,indentation 25 um unloading,24.764,um,795.000,mN,,,
+10,indentation 25 um unloading,24.736,um,755.000,mN,,,
+10,indentation 25 um unloading,24.704,um,715.000,mN,,,
+10,indentation 25 um unloading,24.678,um,680.000,mN,,,
+10,indentation 25 um unloading,24.650,um,640.000,mN,,,
+10,indentation 25 um unloading,24.618,um,600.000,mN,,,
+10,indentation 25 um unloading,24.581,um,560.000,mN,,,
+10,indentation 25 um unloading,24.542,um,520.000,mN,,,
+10,indentation 25 um unloading,24.506,um,480.000,mN,,,
+10,indentation 25 um unloading,24.461,um,440.000,mN,,,
+10,indentation 25 um unloading,24.411,um,400.000,mN,,,
+10,indentation 25 um unloading,24.357,um,360.000,mN,,,
+10,indentation 25 um unloading,24.299,um,320.000,mN,,,
+10,indentation 25 um unloading,24.234,um,280.000,mN,,,
+10,indentation 25 um unloading,24.155,um,240.000,mN,,,
+10,indentation 25 um unloading,24.069,um,205.000,mN,,,
+10,indentation 25 um unloading,23.954,um,165.000,mN,,,
+10,indentation 25 um unloading,23.802,um,125.000,mN,,,
+10,indentation 25 um unloading,23.584,um,85.000,mN,,,
+10,indentation 25 um unloading,23.216,um,45.000,mN,,,
+10,indentation 25 um unloading,22.344,um,5.000,mN,,,

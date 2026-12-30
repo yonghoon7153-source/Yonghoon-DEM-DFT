@@ -7340,5 +7340,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "schreiner2023_dem_roll_section_calendering_nmc622_roll_gap": {
+  "figures": 52,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

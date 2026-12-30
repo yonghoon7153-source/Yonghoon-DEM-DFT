@@ -1,0 +1,1373 @@
+{
+ "slug": "schreiner2023_dem_roll_section_calendering_nmc622_roll_gap",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Procedure for the simulative prediction of the calendering process.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    520,
+    544,
+    720
+   ],
+   "w": 2067,
+   "h": 834,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 V 꼴 흐름의 상자 열과 화살표, 캡션 끝을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. SEM image of the indentation impression, with a flat cylinder head of 100 μm diameter and a constant compression rate of 0.15 μm s−1 of an NMC-622 cathode with 25 μm indentation depth at a zoom-in factor of a) 430 and b) 1200.",
+   "rotated_deg": 0,
+   "bbox": [
+    51,
+    536,
+    547,
+    720
+   ],
+   "w": 2068,
+   "h": 767,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 두 배율과 축척 막대 (50 · 10 µm), 캡션 두 줄을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Comparison of the results for experimental nanoindentation and initial parameters before optimization for different compaction depths of a single-side-coated cathode with 130 μm thickness (15 μm substrate foil thickness).",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    278,
+    549,
+    529
+   ],
+   "w": 1211,
+   "h": 1221,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 여덟 줄 · 캡션 끝 줄을 확인 · 벡터 경로로 여덟 곡선을 읽음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Illustration of the compaction process through a roll section (hidden), based on the representation of the compression force of NMC-622 particles. Three phases of roll engagement are shown: a) the particle bed before engagement, b) the particle bed at the start of roll engagement, and c) the particle bed at full roll engagement length.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    322,
+    294,
+    720
+   ],
+   "w": 1025,
+   "h": 1659,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 색 막대 (N) · 세 단계 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Illustration of the simulative particle forces after, in, and before the smallest roll gap width. Starting from the smallest roll gap width, a) the compression forces form a vortex structure; b) the transmission of the compression forces applied by the roller is mainly in a network like structure.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    494,
+    549,
+    720
+   ],
+   "w": 1026,
+   "h": 942,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 색 막대 (N) · 화살표 방향 · 캡션 끝 줄을 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Comparison of the resulting electrode thicknesses after calendering (y-axis) from the process simulation with the electrode thicknesses from the experiment of the six clusters studied. The adjusted roll gap width is illustrated on the x-axis.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    64,
+    546,
+    313
+   ],
+   "w": 1197,
+   "h": 1211,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 범례 · 캡션을 확인 · 벡터 경로로 24 점을 읽음 (표 2 와 ≤0.06 µm)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Process simulation results at a roll gap width of 63.19 μm, an electrode thickness before calendering of 97 μm, and a target thickness after calendering of 80.11 ± 0.74 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    326,
+    294,
+    571
+   ],
+   "w": 1197,
+   "h": 1192,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 파란 줄 (간극) · 점선 (실험) · 캡션을 확인 · 벡터 경로로 86 점을 읽음"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Representation of a calendering sheet with defined measuring points for the coating thickness and the mass determination. The length of the calendering sheet is ≈300 mm and the coating width is ≈115 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    66,
+    546,
+    213.5
+   ],
+   "w": 1025,
+   "h": 615,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 측정점 아홉 · 펀치 넷 · 캡션의 단위 (115 μm) 를 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Illustration of the NMC-622 cathodes sheet clusters classified by electrode thickness and porosity after coating and before calendering.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    64,
+    294,
+    278
+   ],
+   "w": 1197,
+   "h": 1041,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 묶음의 번호 · 두 고형분 표지 · 캡션을 확인 · 벡터 경로로 52 점을 읽음"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Results of the nanoindentation for the electrode thickness of 109 μm (94 μm coating thickness) for the indentation depths 10, 15, 20 and 25 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    64,
+    291,
+    305.5
+   ],
+   "w": 1197,
+   "h": 1175,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 (mN) · 범례 · 캡션을 확인 · 벡터 경로로 네 곡선을 읽음"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Illustration of the electrode model with 250·250 μm particle bed length (x-direction) and width (y-direction), substrate foil (light gray), and compression plate (blue gray) on top.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    68,
+    291,
+    236
+   ],
+   "w": 1022,
+   "h": 701,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 방향 · 치수 · 캡션을 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 12,
+   "file": "fig_12.png",
+   "caption": "Figure 12. Illustration of the process model with 9 mm particle bed length (x-direction), substrate foil (light gray), and roll section (blue gray).",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    588,
+    291,
+    720
+   ],
+   "w": 1022,
+   "h": 550,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 방향 · 9000 μm · 캡션을 확인"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 13,
+   "file": "fig_13.png",
+   "caption": "Figure 13. Top view on the particle bed a) before and b) after calendering in the process model.",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    66,
+    294,
+    468
+   ],
+   "w": 1021,
+   "h": 1675,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 (a) · (b) · 축 방향 · 캡션을 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Error integral for the initial parameters and the optimized simulation parameters of the electrode thicknesses 130, 117, 109, 97, 86, and 64 μm, respectively, for the indentation depths 10, 15, 20, and 25 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    481,
+    547,
+    720
+   ],
+   "w": 2093,
+   "h": 996,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 두께 × 네 깊이의 E0 · Eopt 와 각주를 확인"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2. Adjusted roll gap width for experiment/simulation and specification of the electrode thicknesses before and after calendering in simulation and experiment and porosity of the electrode in simulation and experiment. For the electrode thickness and roll gap width in the experiment the standard deviation is listed.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    68,
+    550,
+    317
+   ],
+   "w": 2441,
+   "h": 1211,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 열두 줄 · 표준편차 · 각주를 확인"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 9,
+   "file": "tab_3.png",
+   "caption": "Table 3. Mean value and standard deviation of the cathode thicknesses from Figure 9.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    300,
+    294,
+    447
+   ],
+   "w": 1025,
+   "h": 613,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 묶음의 평균 · SD 를 확인"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 9,
+   "file": "tab_4.png",
+   "caption": "Table 4. Mean value and standard deviation of the coating mass loading from Figure 9.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    465,
+    294,
+    612
+   ],
+   "w": 1025,
+   "h": 613,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 묶음의 담지량 · SD 를 확인"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 10,
+   "file": "tab_5.png",
+   "caption": "Table 5. Material parameters in the simulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    599,
+    291.5,
+    720
+   ],
+   "w": 1028,
+   "h": 505,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 네 재료의 ν · ρ · E 와 각주를 확인"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 10,
+   "file": "tab_6.png",
+   "caption": "Table 6. Initial values for particle–particle interaction parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.5,
+    551,
+    546.5,
+    720
+   ],
+   "w": 1026,
+   "h": 705,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 일곱 짝의 마찰 · 구름 · 반발과 각주를 확인"
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 11,
+   "file": "tab_7.png",
+   "caption": "Table 7. Initial values for particle–particle EEPA parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    68.5,
+    550,
+    186
+   ],
+   "w": 2092,
+   "h": 490,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 세 짝의 EEPA 값과 각주 d (0.5 로 낮춤) 를 확인"
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 11,
+   "file": "tab_8.png",
+   "caption": "Table 8. Initial values for particle–geometry EEPA parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    200.5,
+    550,
+    331
+   ],
+   "w": 2092,
+   "h": 545,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 네 짝의 EEPA 값과 각주 E · F (−75 μN · 0.5) 를 확인"
+  },
+  {
+   "key": "t9",
+   "kind": "table",
+   "label": "9",
+   "page": 11,
+   "file": "tab_9.png",
+   "caption": "Table 9. Initial values for the bonding parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    344,
+    550,
+    451
+   ],
+   "w": 2092,
+   "h": 447,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 세 짝의 결합 값과 단위 (N m−3) 를 확인"
+  },
+  {
+   "key": "t10",
+   "kind": "table",
+   "label": "10",
+   "page": 11,
+   "file": "tab_10.png",
+   "caption": "Table 10. Number of particles and specifications of simulative electrode coatings in the electrode model.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    468.5,
+    550,
+    597
+   ],
+   "w": 2092,
+   "h": 536,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 줄과 4번 줄의 합 (29,701) 을 확인"
+  },
+  {
+   "key": "t11",
+   "kind": "table",
+   "label": "11",
+   "page": 13,
+   "file": "tab_11.png",
+   "caption": "Table 11. Number of particles and specifications of simulative electrode coatings in the process model.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    581.5,
+    294,
+    718
+   ],
+   "w": 1025,
+   "h": 570,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭이 쪽 전체에 가까워 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 여섯 줄의 입자 수를 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 1,
+   "file": "tab_S1.png",
+   "caption": "Table A1: 64 µm electrode thickness (본문은 Table SA1 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    254
+   ],
+   "w": 1917,
+   "h": 776,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 1,
+   "file": "tab_S2.png",
+   "caption": "Table A2: 86 µm electrode thickness (본문은 Table SA2 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    281,
+    528,
+    467.5
+   ],
+   "w": 1917,
+   "h": 778,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 1,
+   "file": "tab_S3.png",
+   "caption": "Table A3: 97 µm electrode thickness (본문은 Table SA3 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    494,
+    528,
+    681
+   ],
+   "w": 1917,
+   "h": 780,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 2,
+   "file": "tab_S4.png",
+   "caption": "Table A4: 109 µm electrode thickness (본문은 Table SA4 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    528,
+    254
+   ],
+   "w": 1917,
+   "h": 776,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 2,
+   "file": "tab_S5.png",
+   "caption": "Table A5: 117 µm electrode thickness (본문은 Table SA5 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    281,
+    528,
+    467.5
+   ],
+   "w": 1917,
+   "h": 778,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 2,
+   "file": "tab_S6.png",
+   "caption": "Table A6: 130 µm electrode thickness (본문은 Table SA6 로 부른다)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    494,
+    528,
+    681
+   ],
+   "w": 1917,
+   "h": 780,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "도구가 못 자른 보충 자료 표를 손으로 자름",
+   "viewed": true,
+   "viewed_how": "열어서 아홉 매개변수 · 네 깊이 · E0 · Eopt · 표 이름을 확인"
+  },
+  {
+   "key": "eq_01_porosity",
+   "kind": "equation",
+   "label": "1",
+   "page": 8,
+   "file": "eq_01_porosity.png",
+   "caption": "식 (1): 코팅 기공률 = 1 − (성분 부피 합) ÷ (코팅 두께 × 넓이) — 분모는 호일을 뺀 코팅 두께",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    448,
+    546,
+    484
+   ],
+   "w": 1368,
+   "h": 201,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 분자 · 분모 · 식 번호를 확인"
+  },
+  {
+   "key": "txt_p1_abstract_validated",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract_validated.png",
+   "caption": "초록: 간극을 *set and measured* · *different porosities* · *experimentally validated using nanoindentation measurements*",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    176,
+    365,
+    398
+   ],
+   "w": 1317,
+   "h": 926,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p2_sangros_roll_as_plate",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_sangros_roll_as_plate.png",
+   "caption": "[23] 의 \"롤을 수평판으로 봐도 된다\" 를 소개하는 문장 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    482.8,
+    291,
+    517
+   ],
+   "w": 1022,
+   "h": 480,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      46,
+      482.8,
+      291,
+      517
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      301,
+      69,
+      546,
+      146.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p2_first_time_claim",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_first_time_claim.png",
+   "caption": "첫째 *first time* 주장: 입자 단위 거동과 뒤 두께를 압연에서 처음 예측",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    257,
+    546,
+    424
+   ],
+   "w": 1021,
+   "h": 697,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_p5_initial_parameters_used",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_p5_initial_parameters_used.png",
+   "caption": "공정 모델에는 최적화한 값이 아니라 처음 값을 쓰고 몇 개를 고쳤다 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    369.5,
+    546,
+    471.5
+   ],
+   "w": 1021,
+   "h": 587,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      301,
+      369.5,
+      546,
+      471.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      49,
+      69,
+      294,
+      104.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p4_curve_shape_limit",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p4_curve_shape_limit.png",
+   "caption": "깊이에 따른 어긋남 · 점점 완만해지는 실험 곡선은 EEPA + 결합으로 못 낸다 · 되돌아옴은 모든 깊이에서 가깝다 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    202.8,
+    549,
+    269
+   ],
+   "w": 1022,
+   "h": 991,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      304,
+      202.8,
+      549,
+      269
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      46,
+      69,
+      291,
+      237.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p4_error_integral",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_error_integral.png",
+   "caption": "오차 적분의 정의 (저장된 시간 걸음마다의 차 · MPa µm)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    236,
+    291,
+    391.3
+   ],
+   "w": 1022,
+   "h": 648,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p5_tangential_force_flow",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_tangential_force_flow.png",
+   "caption": "롤의 접선 힘이 1축과 힘의 흐름을 다르게 한다는 서술 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    244,
+    294,
+    313
+   ],
+   "w": 1022,
+   "h": 1381,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      49,
+      244,
+      294,
+      313
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      304,
+      69,
+      549,
+      328
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p5_fig5_arrows",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_fig5_arrows.png",
+   "caption": "Fig. 5a 의 화살표: 크기 = 입자 지름 · 색 = 압축력 · 둘째 *first time* 주장 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    326,
+    549,
+    473
+   ],
+   "w": 1022,
+   "h": 721,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      304,
+      326,
+      549,
+      473
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      46,
+      69,
+      291,
+      91.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p6_springback_definition",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_springback_definition.png",
+   "caption": "되돌아옴의 정의 (간극 ÷ 뒤 두께의 비) 와 저자가 든 까닭 (탄성 입자 + 갇힌 공기)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    91.8,
+    291,
+    213
+   ],
+   "w": 1022,
+   "h": 506,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인"
+  },
+  {
+   "key": "txt_p6_highest_tangential_vortex",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_highest_tangential_vortex.png",
+   "caption": "간극이 가장 좁은 곳에서 접선 힘이 가장 크다는 서술 · 소용돌이 구조",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    212,
+    291,
+    389.5
+   ],
+   "w": 1022,
+   "h": 740,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p6_tolerance_almost",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_tolerance_almost.png",
+   "caption": "*almost precisely enough* · 64 µm 는 6 µm 두껍다 · 저자의 까닭 둘 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    597,
+    291,
+    719.5
+   ],
+   "w": 1022,
+   "h": 622,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      46,
+      597,
+      291,
+      719.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      301,
+      340,
+      546,
+      363.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p6_springback_range_deviation",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_springback_range_deviation.png",
+   "caption": "간극은 잰 평균값을 넣었다 · 되돌아옴 4–30 % ↔ 8–32 % · ±2.88 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    418,
+    546,
+    586
+   ],
+   "w": 1021,
+   "h": 1080,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      301,
+      418,
+      546,
+      586
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      301,
+      585,
+      546,
+      672.8
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p7_conclusion_deviation",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_conclusion_deviation.png",
+   "caption": "결론: ±2.88 · ±1.97 µm · *accurately enough* · *49–115 μm*",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    471.5,
+    549,
+    696.5
+   ],
+   "w": 1022,
+   "h": 939,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p7_p8_real_scale_outlook",
+   "kind": "text",
+   "label": "",
+   "page": 7,
+   "file": "txt_p7_p8_real_scale_outlook.png",
+   "caption": "셋째 *first* 주장과 할 일 (탄소성 결합 · 파쇄 · 온도 조절 롤) (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    695.5,
+    549,
+    719
+   ],
+   "w": 1022,
+   "h": 768,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      304,
+      695.5,
+      549,
+      719
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      46,
+      69,
+      291,
+      226.5
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p9_gap_sensors",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_gap_sensors.png",
+   "caption": "간극 제어 압연과 정전 용량 센서 넷 · 보정 상수 1,790 · 1,836 µm",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    102.8,
+    549,
+    315.5
+   ],
+   "w": 1022,
+   "h": 887,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인"
+  },
+  {
+   "key": "txt_p9_nanoindentation",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_nanoindentation.png",
+   "caption": "나노압입 조건: 지름 100 µm 평펀치 · 네 깊이 · 100번 이상 · 0.15 µm/s",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    330,
+    549,
+    553.5
+   ],
+   "w": 1022,
+   "h": 932,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p10_plate_footprint",
+   "kind": "text",
+   "label": "",
+   "page": 10,
+   "file": "txt_p10_plate_footprint.png",
+   "caption": "전극 모델: 온 면을 덮는 판 · [22] 는 더 작은 판 · 1.5 m/s · x y 주기",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    357.5,
+    291,
+    516
+   ],
+   "w": 1022,
+   "h": 661,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p12_roll_motion_overlap",
+   "kind": "text",
+   "label": "",
+   "page": 11,
+   "file": "txt_p12_roll_motion_overlap.png",
+   "caption": "롤 지름 400 mm · 호일은 변형하지 않고 겹침이 변형을 대신한다 · 롤의 움직임 (1 · 30 m/s · 150 rad/s) · 시험한 속도 아홉 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    641.5,
+    549,
+    719.5
+   ],
+   "w": 1022,
+   "h": 1181,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      304,
+      641.5,
+      549,
+      719.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      46,
+      254.8,
+      291,
+      456.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt_p12_thickness_procedure",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_thickness_procedure.png",
+   "caption": "뒤 두께를 재는 셈의 앞부분: 90 칸 · 바인더는 중심에 반지름을 더함 · 가장 높은 다섯을 뺌 · 1.05 배 넘게 다르면 더 뺌 · 다음 다섯의 평균 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    456.9,
+    291,
+    580
+   ],
+   "w": 1022,
+   "h": 942,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      46,
+      456.9,
+      291,
+      580
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      301,
+      69,
+      546,
+      168.6
+     ]
+    }
+   ],
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문장의 처음과 끝이 온전한지 확인"
+  },
+  {
+   "key": "txt_p12_thickness_evaluation",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_thickness_evaluation.png",
+   "caption": "뒤 두께를 재는 셈의 뒷부분: 바인더와 NMC 가운데 고르기 · 1–6 mm 의 50 칸 · *plastic deformation is not taken into account*",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    168.8,
+    546,
+    311.5
+   ],
+   "w": 1021,
+   "h": 595,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  },
+  {
+   "key": "txt_p12_plasticity_lowered",
+   "kind": "text",
+   "label": "",
+   "page": 12,
+   "file": "txt_p12_plasticity_lowered.png",
+   "caption": "*too plastic* → 소성비를 >0.9 에서 0.5 로 · 당김 힘 0 → −75 µN",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    520.5,
+    546,
+    642
+   ],
+   "w": 1021,
+   "h": 507,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄을 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "본문 14쪽 + 보충 자료 2쪽. 도구 크롭 스물네 장은 캡션이 빠졌거나 쪽 전체에 가까워 모두 다시 잘랐고, 보충 자료 표 여섯은 손으로 잘랐다. 판독 원자료 = digitized.csv (벡터 경로)"
+}
