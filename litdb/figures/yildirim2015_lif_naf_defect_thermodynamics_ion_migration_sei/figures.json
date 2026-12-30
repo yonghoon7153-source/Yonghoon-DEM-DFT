@@ -1,0 +1,1042 @@
+{
+ "slug": "yildirim2015_lif_naf_defect_thermodynamics_ion_migration_sei",
+ "dpi": 400,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "ftoc",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_toc.png",
+   "caption": "초록 그림 (캡션 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    408,
+    238,
+    560,
+    384
+   ],
+   "w": 846,
+   "h": 812,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "LiF · NaF 를 벽돌담으로 그린 약도 · 값 없음"
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. DFT computed total electronic density of states (DOS) for (a) LiF and (b) NaF. Valence band maxima (Ev) are set to zero in both cases.",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    388,
+    304,
+    596
+   ],
+   "w": 1378,
+   "h": 1157,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "PBE 의 상태 밀도 · 전도띠는 이 뒤에 실험 간격까지 밀어 올려 씀"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Calculated Lattice Parameters and Band Gaps for LiF and NaF Using GGA-PBE",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    204,
+    304,
+    294
+   ],
+   "w": 1378,
+   "h": 501,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 제목이나 각주가 빠졌거나 표를 못 잡아 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "격자 4.068 · 4.698 Å (실험보다 2.6 % 큼) · 띠 간격 8.70 · 6.10 eV"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "Table 2. Evaluated Defects in LiF and NaF and Corresponding Charge States",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    66,
+    304,
+    210
+   ],
+   "w": 1378,
+   "h": 801,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 제목이나 각주가 빠졌거나 표를 못 잡아 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "결함 여섯 종류와 셈한 전하 상태 · Frenkel 과 Schottky 는 붙어 있는 짝"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Formation energies (ΔH) of selected defects in bulk (a) LiF and (b) NaF with respect to the Fermi energy. For a given defect, only the charge state having the lowest ΔH is shown. For identification of defects and their charges, Kroger−Vink notation is used (Table 2). The formation energies are calculated from eq 1, and the chemical potential of Li (Na) is assumed to be that of bulk Li (Na) metal, or 0.0 V on the appropriate reference scales.",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    547,
+    568,
+    765
+   ],
+   "w": 2845,
+   "h": 1212,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "0 V 에서 페르미 준위에 따른 형성 에너지 · 회색 띠가 V_F• 와 V_M′ 가 만나는 자리"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a and c) Formation energies and (b and d) concentrations of the low energy defects versus cation chemical potential. μLi and μNa are referenced to bulk metals. Their limits are shown by vertical dotted lines at 0 and 4 V. The formation energies and concentrations are determined at T = 300 K. See Table 2 for the notation about charge states.",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    66,
+    568,
+    419
+   ],
+   "w": 2845,
+   "h": 1962,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "ε_static 으로 셈한 형성 에너지와 농도 · 빈자리 농도 LiF 약 10¹⁰ · NaF 약 10⁶ cm⁻³ 은 표 3 과 13 · 17 자리 다르다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Schematic representations of the diffusion mechanisms for Li interstitials via (a) direct hopping and (b) knock-off mechanism. Gray and green balls represent F and Li, respectively. Yellow balls represent the interstitial Li. The letters i, f1, and f2 are the initial and final positions of a Li interstitial for the knock-off mechanism.",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    66,
+    568,
+    301
+   ],
+   "w": 2845,
+   "h": 1307,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "끼인 Li 의 두 길 — 바로 뜀 · 밀어내기"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 7,
+   "file": "tab_3.png",
+   "caption": "Table 3. Diffusion Mechanisms and Associated Barriers (Eb), Diffusion Coefficients (Dd,q), Defect Concentrations (cd,q), and Ionic Conductivities (σd,q) of Considered Defects in Bulk LiF and NaF",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    305,
+    568,
+    632
+   ],
+   "w": 2845,
+   "h": 1818,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 제목이나 각주가 빠졌거나 표를 못 잡아 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "핵심 표 (ε_static) — 장벽은 서고, σ 칸은 6.02 × 10²³ 배 크며, V_M′ · V_F• 의 농도는 그림 3 과 다른 규칙 (저자가 각주에 밝힘) 으로 셈했다"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Potential energy profiles of defects via a direct hopping for (a) negatively charged Li vacancy (VLi′), (b) neutral Li−F vacancy couple (VLiF×), and (c) positively charged F vacancy (VF•).",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    66,
+    568,
+    208
+   ],
+   "w": 2845,
+   "h": 790,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "LiF 의 NEB 곡선 셋 (이미지 셋) · NaF 의 곡선은 원문에 없음"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "1",
+   "page": 3,
+   "file": "eq_1.png",
+   "caption": "식 (1) ΔH_{d,q} = E_{d,q} − E_0 − Σ n_i μ_i + q(E_V + E_F)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    464,
+    304,
+    496
+   ],
+   "w": 1378,
+   "h": 179,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "형성 에너지의 정의"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "2",
+   "page": 3,
+   "file": "eq_2.png",
+   "caption": "식 (2) Q = Σ q c_{d,q} + h − e = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    405,
+    568,
+    440
+   ],
+   "w": 1379,
+   "h": 195,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "전하 중성 — 여기서 페르미 준위가 정해진다"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "3",
+   "page": 3,
+   "file": "eq_3.png",
+   "caption": "식 (3) c_{d,q} = N_d exp[−ΔH_{d,q}/k_BT]",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    460,
+    568,
+    501
+   ],
+   "w": 1379,
+   "h": 229,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "농도의 식 — N_d 는 자리의 수"
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "4",
+   "page": 3,
+   "file": "eq_4.png",
+   "caption": "식 (4) h − e = ∫[1 − f]g dE − ∫ f g dE",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    570,
+    568,
+    614
+   ],
+   "w": 1379,
+   "h": 246,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "정공과 전자의 수"
+  },
+  {
+   "key": "eq5",
+   "kind": "equation",
+   "label": "5",
+   "page": 8,
+   "file": "eq_5.png",
+   "caption": "식 (5) D_{d,q} = g a² ν exp[−E^b_{d,q}/k_BT]",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    584,
+    568,
+    629.5
+   ],
+   "w": 1379,
+   "h": 254,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "결함 하나의 확산 계수"
+  },
+  {
+   "key": "eq6",
+   "kind": "equation",
+   "label": "6",
+   "page": 8,
+   "file": "eq_6.png",
+   "caption": "식 (6) σ_{d,q} = D_{d,q} c_{d,q} q²F²/RT",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    732,
+    568,
+    767
+   ],
+   "w": 1379,
+   "h": 196,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 번호 붙은 식 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "전도도의 식 — F²/RT 를 쓰면 c 는 mol/cm³ 여야 한다"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Calculated formation energies of the low energy defects in (a) LiF and (b) NaF versus cation chemical potentials. Electronic dielectric constants (εelectronic) are used in calculation of Makov-Payne correction. µLi and µNa are referenced to bulk metals. Their limits are shown by vertical dotted lines at 0V and 4V. The formation energies and concentrations are determined at T=300 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    186,
+    545,
+    422
+   ],
+   "w": 2662,
+   "h": 1312,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "ε_electronic 이면 V_Li′ 1.40 · V_Na′ 1.49 eV 로 오른다"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Calculated concentrations of the low energy defects in (a) LiF and (b) NaF versus cation chemical potentials. Electronic dielectric constants (εelectronic) are used in calculation of Makov-Payne correction. µLi and µNa are referenced to bulk metals. Their limits are shown by vertical dotted lines at 0V and 4V. The formation energies and concentrations are determined at T=300 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    440,
+    545,
+    680
+   ],
+   "w": 2662,
+   "h": 1334,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 캡션이 빠져 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "ε_electronic 의 농도 — V_Li′ 약 0.18 cm⁻³ 인데 표 S1 은 0"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Diffusion mechanisms and associated barriers (Eb), diffusion coefficients (D), defect concentrations (cd,q), and ionic conductivities (σ) of considered defects in bulk LiF and NaF.",
+   "rotated_deg": 0,
+   "bbox": [
+    18,
+    66,
+    560,
+    494
+   ],
+   "w": 3012,
+   "h": 2379,
+   "dpi": 400,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 도구 크롭에 제목이나 각주가 빠졌거나 표를 못 잡아 다시 자름 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "ε_electronic 판의 표 3 — 끼인 Li⁺ 의 농도가 5.8 × 10⁻¹⁷ 로 줄어 LiF 의 σ 가 10⁻¹³ 이 된다"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 1,
+   "file": "txt_p1_abstract_conductivity_claims.png",
+   "caption": "초록 — \"more than ten orders of magnitude\" · \"at least three orders\"",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    385.2,
+    560,
+    452
+   ],
+   "w": 2757,
+   "h": 372,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "전도도에 기댄 초록의 두 문장"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_lif_barrier_literature.png",
+   "caption": "p.2 — LiF 장벽의 앞선 값 0.80 · 0.73 · 실험 0.65–0.73 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    565.6,
+    568,
+    676
+   ],
+   "w": 1379,
+   "h": 614,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "견줄 값은 LiF 뿐이고 NaF 는 없다"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 3,
+   "file": "txt_p3_dft_settings.png",
+   "caption": "p.3 §2.1 — VASP · PBE · 500 / 800 eV · 64 · 216 원자",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    212,
+    304,
+    433
+   ],
+   "w": 1378,
+   "h": 1229,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "DFT 의 설정"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 3,
+   "file": "txt_p3_formation_energy_mu_f.png",
+   "caption": "p.3 — 기호의 뜻 · μ_F = E(LiF 또는 NaF) − μ_M",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    496,
+    304,
+    655
+   ],
+   "w": 1378,
+   "h": 884,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "화학 퍼텐셜과 전압의 관계"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 3,
+   "file": "txt_p3_makov_payne.png",
+   "caption": "p.3 — Makov–Payne 한 항과 두 유전율 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    655,
+    304,
+    764
+   ],
+   "w": 1379,
+   "h": 1004,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "보정 식의 글자와 ε 의 두 값",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 3,
+     "bbox": [
+      56,
+      655,
+      304,
+      764
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 3,
+     "bbox": [
+      320,
+      66,
+      568,
+      137.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 3,
+   "file": "txt_p3_cell_size_test.png",
+   "caption": "p.3 — 512 ↔ 216 원자의 차 5 · 100 · 60 meV",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    137,
+    568,
+    355
+   ],
+   "w": 1379,
+   "h": 1212,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "상자 크기 시험은 형성 에너지에만 있다"
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 3,
+   "file": "txt_p3_neb_images.png",
+   "caption": "p.3–4 §2.3 — NEB 이미지 셋 (다섯과 같음) · 시험한 길 (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    664,
+    568,
+    764
+   ],
+   "w": 1379,
+   "h": 903,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "장벽을 낸 법",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 3,
+     "bbox": [
+      320,
+      664,
+      568,
+      764
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 4,
+     "bbox": [
+      56,
+      66,
+      304,
+      128
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 4,
+   "file": "txt_p4_band_shift.png",
+   "caption": "p.4 — 전도띠를 실험 간격까지 밀어 올림 (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    654,
+    304,
+    764
+   ],
+   "w": 1379,
+   "h": 874,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "페르미 준위를 정할 때 쓴 손질",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 4,
+     "bbox": [
+      56,
+      654,
+      304,
+      764
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 4,
+     "bbox": [
+      320,
+      66,
+      568,
+      113
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 4,
+   "file": "txt_p4_dielectric_choice.png",
+   "caption": "p.4 — ε_electronic 2.04 · 1.86 ↔ ε_static 9.03 · 5.07 · 보정 0.82 (0.78) ↔ 0.18 (0.29) eV",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    112,
+    568,
+    532
+   ],
+   "w": 1379,
+   "h": 2334,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "ε 를 둘 다 쓴 까닭과 보정의 크기"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 5,
+   "file": "txt_p5_vacancy_pair_and_concentration.png",
+   "caption": "p.5 — V_F• 와 V_Li′ 의 농도는 같다 · 가장 진한 결함 10⁶–10¹⁰ cm⁻³",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    217.4,
+    568,
+    540
+   ],
+   "w": 1379,
+   "h": 1793,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "그림 3b · d 의 농도를 글로 적은 자리"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 6,
+   "file": "txt_p6_schottky_convention.png",
+   "caption": "p.6 — c ∝ exp(−E_exp/2kT) · 2ΔH_Schottky = E_exp · 2.46–3.04 · 2.90–3.98 eV (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    428,
+    304,
+    765
+   ],
+   "w": 1379,
+   "h": 2313,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "실험과 견준 정의",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 6,
+     "bbox": [
+      56,
+      428,
+      304,
+      765
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 6,
+     "bbox": [
+      320,
+      428,
+      568,
+      507
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 6,
+   "file": "txt_p6_hse_check.png",
+   "caption": "p.6–7 — HSE 점검 −61 · 117 meV (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    506,
+    568,
+    766
+   ],
+   "w": 1379,
+   "h": 1779,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "범함수를 바꾼 시험의 크기",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 6,
+     "bbox": [
+      320,
+      506,
+      568,
+      766
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 7,
+     "bbox": [
+      56,
+      633,
+      304,
+      693
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 8,
+   "file": "txt_p8_lif_barriers.png",
+   "caption": "p.8 — LiF 의 장벽들",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    407,
+    304,
+    764
+   ],
+   "w": 1378,
+   "h": 1984,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "V_Li′ 0.75 · Li_i• 0.56 · 0.27 · V_F× 1.89 eV · 빈자리를 predominant carriers 라고 부르는 자리"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 8,
+   "file": "txt_p8_naf_barriers_200mev.png",
+   "caption": "p.8 — NaF 의 장벽들 · \"higher by about 200 meV\"",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    275,
+    568,
+    538
+   ],
+   "w": 1379,
+   "h": 1462,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "V_Na′ 1.08 · Na_i• 최저 · V_F× 1.65 eV"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 8,
+   "file": "txt_p8_diffusion_prefactor.png",
+   "caption": "p.8 — ν 10¹² s⁻¹ · a ∼2.03 Å · g 1 또는 3",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    630,
+    568,
+    732
+   ],
+   "w": 1379,
+   "h": 567,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "확산 계수에 넣은 값"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 9,
+   "file": "txt_p9_vacancy_concentration_rule.png",
+   "caption": "p.9 — \"the actual concentration … from the sum of their formation energies\"",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    111,
+    304,
+    300
+   ],
+   "w": 1378,
+   "h": 1051,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "표 3 의 빈자리 농도를 셈한 규칙"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 9,
+   "file": "txt_p9_naf_carriers.png",
+   "caption": "p.9 — NaF 의 주된 운반자를 V_NaF× 와 V_F× 로 본 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    421,
+    304,
+    643
+   ],
+   "w": 1378,
+   "h": 1235,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "10⁻²⁰ ↔ 10⁻⁷ S/cm"
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 9,
+   "file": "txt_p9_eps_elec_consequence.png",
+   "caption": "p.9 — ε_electronic 일 때 바뀌는 것 · \"main conclusions … are unchanged\" (두 단을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    642.6,
+    304,
+    764
+   ],
+   "w": 1379,
+   "h": 1363,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "저자가 적은 두 표의 차이",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 9,
+     "bbox": [
+      56,
+      642.6,
+      304,
+      764
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 9,
+     "bbox": [
+      320,
+      66,
+      568,
+      189.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 9,
+   "file": "txt_p9_impurity_and_thin_film.png",
+   "caption": "p.9–10 — Mn · 인공 SEI · 박막 실험 10⁻⁶ S/cm (190 °C) (두 쪽을 이어 붙임)",
+   "rotated_deg": 0,
+   "bbox": [
+    320,
+    189.6,
+    568,
+    765.6
+   ],
+   "w": 1379,
+   "h": 3666,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "덩어리 밖의 이야기로 저자가 단 유보",
+   "parts": [
+    {
+     "src": "main.pdf",
+     "page": 9,
+     "bbox": [
+      320,
+      189.6,
+      568,
+      765.6
+     ]
+    },
+    {
+     "src": "main.pdf",
+     "page": 10,
+     "bbox": [
+      56,
+      63.5,
+      304,
+      147
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 10,
+   "file": "txt_p10_conclusions.png",
+   "caption": "p.10 §4 — 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    56,
+    248,
+    304,
+    764
+   ],
+   "w": 1378,
+   "h": 2868,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-31: 근거 문단 손 크롭 (400 dpi · 내려받기 표시와 쪽 머리글 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-31): 자른 뒤 열어 봄 (글자 · 가장자리 · 캡션 확인)",
+   "meaning": "결론의 세기"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": []
+}

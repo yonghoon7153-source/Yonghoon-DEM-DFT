@@ -1,0 +1,294 @@
+crystal,state,quantity,unit,value,condition,kind,source,note
+LiF,결정,격자 상수,angstrom,4.068,PBE · 0 K,인쇄,표 1 · p.4,
+LiF,결정,격자 상수,angstrom,3.964,실험 (ref 50),인쇄,표 1 · p.4,재인용
+LiF,결정,띠 간격,eV,8.70,PBE,인쇄,표 1 · p.4,
+LiF,결정,띠 간격,eV,13.7-14.2,실험 (ref 51),인쇄,표 1 · p.4,재인용
+NaF,결정,격자 상수,angstrom,4.698,PBE · 0 K,인쇄,표 1 · p.4,
+NaF,결정,격자 상수,angstrom,4.579,실험 (ref 50),인쇄,표 1 · p.4,재인용
+NaF,결정,띠 간격,eV,6.10,PBE,인쇄,표 1 · p.4,
+NaF,결정,띠 간격,eV,11.5-11.7,실험 (ref 51),인쇄,표 1 · p.4,재인용
+LiF,결정,eps_electronic,,2.04,DFPT,인쇄,p.4,
+LiF,결정,eps_static,,9.03,실험 (ref 53),인쇄,p.4,재인용
+LiF,전하 1,Makov-Payne 보정,eV,0.82,eps_electronic · 216 원자,인쇄,p.4,
+LiF,전하 2,Makov-Payne 보정,eV,3.28,eps_electronic · 216 원자,인쇄,p.4,
+LiF,전하 1,Makov-Payne 보정,eV,0.18,eps_static · 216 원자,인쇄,p.4,
+LiF,전하 2,Makov-Payne 보정,eV,0.74,eps_static · 216 원자,인쇄,p.4,
+NaF,결정,eps_electronic,,1.86,DFPT,인쇄,p.4,
+NaF,결정,eps_static,,5.07,실험 (ref 53),인쇄,p.4,재인용
+NaF,전하 1,Makov-Payne 보정,eV,0.78,eps_electronic · 216 원자,인쇄,p.4,
+NaF,전하 2,Makov-Payne 보정,eV,3.12,eps_electronic · 216 원자,인쇄,p.4,
+NaF,전하 1,Makov-Payne 보정,eV,0.29,eps_static · 216 원자,인쇄,p.4,
+NaF,전하 2,Makov-Payne 보정,eV,1.14,eps_static · 216 원자,인쇄,p.4,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,0.73,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,2.25e-16,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,0.75,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,1.04e-16,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-13,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-37 (카드 산술)
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-13,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-37 (카드 산술)
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-13,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-37 (카드 산술)
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,이동 장벽 E_b,eV,0.78,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,확산 계수 D,cm2/s,3.25e-17,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,
+LiF,Li_i^x · 밀어내기 (knock-off),이동 장벽 E_b,eV,0.75,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,Li_i^x · 밀어내기 (knock-off),확산 계수 D,cm2/s,1.04e-16,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,1.89,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,7.32e-36,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,3.6e+05,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,9.8e-24,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.6e-47 (카드 산술)
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,8.3e-12,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,0.79,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,2.21e-17,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.0e-13,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.7e-37 (카드 산술)
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.0e-13,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.7e-37 (카드 산술)
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.2e-03,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+LiF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.0e-13,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.7e-37 (카드 산술)
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,이동 장벽 E_b,eV,1.09,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,확산 계수 D,cm2/s,2.01e-22,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,이동 장벽 E_b,eV,1.10,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,확산 계수 D,cm2/s,1.37e-22,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,이동 장벽 E_b,eV,1.09,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,V_LiF^x · 짝이 함께 뜀,확산 계수 D,cm2/s,2.01e-22,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,이동 장벽 E_b,eV,0.56,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,확산 계수 D,cm2/s,1.61e-13,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,2.7e-06,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.6e-12,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.7e-36 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,2.7e-06,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.6e-12,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.7e-36 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,2.7e-06,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.6e-12,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.7e-36 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),이동 장벽 E_b,eV,0.27,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+LiF,Li_i^. · 밀어내기 (knock-off),확산 계수 D,cm2/s,1.20e-08,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,2.7e-06,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,1.2e-07,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.0e-31 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,2.7e-06,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,1.2e-07,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.0e-31 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,2.7e-06,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,1.2e-07,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.0e-31 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,1.65,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,D 는 1.74 eV 에 해당 (카드 산술) · 본문 p.8 도 1.65
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,2.36e-33,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,8.4e+06,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,7.4e-20,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 1.2e-43 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.6e-10,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.4e-36,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.3e-60 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,끊는 값보다 작아 0 으로 적음
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,1.11,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,9.29e-23,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-27,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-51 (카드 산술)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-27,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-51 (카드 산술)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,4.8e-27,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 8.0e-51 (카드 산술)
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,이동 장벽 E_b,eV,1.31,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,확산 계수 D,cm2/s,4.05e-26,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,이동 장벽 E_b,eV,1.34,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,확산 계수 D,cm2/s,1.27e-26,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,이동 장벽 E_b,eV,1.08,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,확산 계수 D,cm2/s,2.96e-22,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-26,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-50 (카드 산술)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-26,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-50 (카드 산술)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.4e-11,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수 · 두 형성 에너지의 합으로 셈한 값 (각주)
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-26,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-50 (카드 산술)
+NaF,Na_i^. · 밀어내기 (knock-off),이동 장벽 E_b,eV,0.56,NEB · 이미지 셋 · 64 원자,인쇄,표 3 · p.7,
+NaF,Na_i^. · 밀어내기 (knock-off),확산 계수 D,cm2/s,1.61e-13,300 K · 식 5,인쇄,표 3 · p.7,결함 하나의 값
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,7.3e-16,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,4.4e-22,eps_static · 0 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.3e-46 (카드 산술)
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,7.3e-16,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,4.4e-22,eps_static · 1 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.3e-46 (카드 산술)
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,7.3e-16,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,개수
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,4.4e-22,eps_static · 4 V · 300 K,인쇄,표 3 · p.7,아보가드로 수만큼 큼 · 단위를 맞추면 7.3e-46 (카드 산술)
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_Li' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,Li_i^x · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,Li_i^x · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,3.6e+05,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,9.8e-24,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.6e-47 (카드 산술)
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,8.3e-12,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,2.3e-40,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 3.8e-64 (카드 산술)
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+LiF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 Li 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.2e-13,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.0e-37 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,V_LiF^x · 짝이 함께 뜀,농도 c,cm-3,8.2e+02,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,V_LiF^x · 짝이 함께 뜀,전도도 sigma (인쇄 그대로),S/cm,6.2e-13,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-36 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,5.8e-17,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,3.5e-23,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 5.8e-47 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,5.8e-17,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,3.5e-23,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 5.8e-47 (카드 산술)
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,농도 c,cm-3,5.8e-17,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 끼인 이온이 빈 틈으로 바로 뜀,전도도 sigma (인쇄 그대로),S/cm,3.5e-23,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 5.8e-47 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,5.8e-17,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,2.6e-18,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 4.3e-42 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,5.8e-17,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,2.6e-18,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 4.3e-42 (카드 산술)
+LiF,Li_i^. · 밀어내기 (knock-off),농도 c,cm-3,5.8e-17,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+LiF,Li_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,2.6e-18,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 4.3e-42 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,6.9e+06,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,6.1e-20,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 1.0e-43 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,1.6e-10,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,1.4e-36,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 2.3e-60 (카드 산술)
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_F^x · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 F 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,1.5e-20,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 2.5e-44 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,농도 c,cm-3,9.7e-02,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,개수
+NaF,V_NaF^x · 짝 속 Na 빈자리가 뜀,전도도 sigma (인쇄 그대로),S/cm,4.6e-21,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,아보가드로 수만큼 큼 · 단위를 맞추면 7.6e-45 (카드 산술)
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_F^. · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,V_Na' · 빈자리 이웃 자리로 뜀,전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 0 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 1 V · 300 K,인쇄,표 S1 · SI p.3,
+NaF,Na_i^. · 밀어내기 (knock-off),농도 c,cm-3,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,끊는 값보다 작아 0 으로 적음
+NaF,Na_i^. · 밀어내기 (knock-off),전도도 sigma (인쇄 그대로),S/cm,0,eps_electronic · 4 V · 300 K,인쇄,표 S1 · SI p.3,
+LiF,V_Li' = V_F^.,형성 에너지 dH,eV,0.765,eps_static · 300 K,판독,그림 3a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+LiF,V_LiF^x,형성 에너지 dH,eV,1.229,eps_static · 300 K,판독,그림 3a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+LiF,Li_i^.,형성 에너지 dH,eV,1.705,eps_static · 300 K,판독,그림 3a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+LiF,V_F^x (0 V),형성 에너지 dH,eV,1.02,eps_static · 300 K,판독,그림 3a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+NaF,V_Na' = V_F^.,형성 에너지 dH,eV,0.996,eps_static · 300 K,판독,그림 3c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+NaF,V_NaF^x,형성 에너지 dH,eV,1.451,eps_static · 300 K,판독,그림 3c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+NaF,V_F^x (0 V),형성 에너지 dH,eV,0.93,eps_static · 300 K,판독,그림 3c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_Li' = V_F^.,형성 에너지 dH,eV,1.400,eps_electronic · 300 K,판독,그림 S1a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+LiF,V_LiF^x,형성 에너지 dH,eV,1.230,eps_electronic · 300 K,판독,그림 S1a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+LiF,Li_i^.,형성 에너지 dH,eV,2.340,eps_electronic · 300 K,판독,그림 S1a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+NaF,V_Na' = V_F^. (평평한 구간),형성 에너지 dH,eV,1.492,eps_electronic · 300 K,판독,그림 S1b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+NaF,V_NaF^x,형성 에너지 dH,eV,1.452,eps_electronic · 300 K,판독,그림 S1b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.005
+NaF,V_Na' (4 V),형성 에너지 dH,eV,1.34,eps_electronic · 300 K,판독,그림 S1b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+NaF,V_F^. (4 V),형성 에너지 dH,eV,1.64,eps_electronic · 300 K,판독,그림 S1b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_Li' (E_F = VBM),형성 에너지 dH,eV,6.66,eps_static · 0 V · 300 K,판독,그림 2a,figure-read ≈ · 눈금 화소에 곧은 선을 맞춰 E_F = 0 으로 읽음 · 오차 ±0.05
+NaF,V_Na' (E_F = VBM),형성 에너지 dH,eV,6.10,eps_static · 0 V · 300 K,판독,그림 2b,figure-read ≈ · 눈금 화소에 곧은 선을 맞춰 E_F = 0 으로 읽음 · 오차 ±0.05
+LiF,Fp_Li^x,형성 에너지 dH,eV,2.5,eps_static · 0 V · 300 K,판독,그림 2a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.05
+NaF,Fp_Na^x,형성 에너지 dH,eV,3.2,eps_static · 0 V · 300 K,판독,그림 2b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.05
+LiF,V_Li' = V_F^.,농도 c,cm-3,8.6e+09,eps_static · 300 K,판독,그림 3b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+LiF,V_LiF^x,농도 c,cm-3,8.2e+02,eps_static · 300 K,판독,그림 3b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+LiF,Li_i^.,농도 c,cm-3,2.8e-06,eps_static · 300 K,판독,그림 3b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+NaF,V_Na' = V_F^.,농도 c,cm-3,7.0e+05,eps_static · 300 K,판독,그림 3d,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+NaF,V_NaF^x,농도 c,cm-3,9.3e-02,eps_static · 300 K,판독,그림 3d,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+LiF,V_Li' = V_F^.,농도 c,cm-3,1.8e-01,eps_electronic · 300 K,판독,그림 S2a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+NaF,V_Na' = V_F^. (평평한 구간),농도 c,cm-3,3.6e-03,eps_electronic · 300 K,판독,그림 S2b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+NaF,V_Na' (4 V),농도 c,cm-3,1.2e+00,eps_electronic · 300 K,판독,그림 S2b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+NaF,V_F^. (4 V),농도 c,cm-3,1.0e-05,eps_electronic · 300 K,판독,그림 S2b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±10 % (4 V 두 점은 ±30 %)
+LiF,V_Li',NEB 점의 에너지,eV,0.33,가로 1 (축 이름은 Å),판독,그림 5a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_Li',NEB 점의 에너지,eV,0.75,가로 2 (축 이름은 Å),판독,그림 5a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_Li',NEB 점의 에너지,eV,0.33,가로 3 (축 이름은 Å),판독,그림 5a,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_LiF^x,NEB 점의 에너지,eV,0.57,가로 1 (축 이름은 Å),판독,그림 5b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_LiF^x,NEB 점의 에너지,eV,1.10,가로 2 (축 이름은 Å),판독,그림 5b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_LiF^x,NEB 점의 에너지,eV,0.57,가로 3 (축 이름은 Å),판독,그림 5b,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_F^.,NEB 점의 에너지,eV,0.38,가로 1 (축 이름은 Å),판독,그림 5c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_F^.,NEB 점의 에너지,eV,0.79,가로 2 (축 이름은 Å),판독,그림 5c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_F^.,NEB 점의 에너지,eV,0.38,가로 3 (축 이름은 Å),판독,그림 5c,figure-read ≈ · 눈금 화소로 셈 · 오차 ±0.01
+LiF,V_F^x,512 − 216 원자 차,meV,5,,인쇄,p.3,
+LiF,V_F^.,512 − 216 원자 차,meV,100,eps_electronic,인쇄,p.3,부호 없음
+LiF,V_F^.,512 − 216 원자 차,meV,60,eps_static,인쇄,p.3,부호 없음
+LiF,V_F^.,HSE − GGA,meV,-61,64 원자 상자,인쇄,p.6-7,결정 이름은 문장에 없고 lithium 이라 LiF 로 읽음
+LiF,V_LiF^x,HSE − GGA,meV,117,64 원자 상자,인쇄,p.6-7,
