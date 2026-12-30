@@ -7721,5 +7721,12 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "ekstrom2015_sei_capacity_fade_growth_model_graphite_lfp": {
+  "figures": 48,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
