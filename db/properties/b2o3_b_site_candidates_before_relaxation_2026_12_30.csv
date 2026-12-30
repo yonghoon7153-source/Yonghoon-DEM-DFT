@@ -1,0 +1,13 @@
+boron_site,oxygen_position,rank,energy_eV_per_B (lowest Li-site structure = 0)
+P site,next to B,1,-0.1071
+P site,next to B,2,0.0001
+P site,next to B,3,0.0950
+P site,next to P,1,0.5140
+P site,next to P,2,0.5585
+P site,next to P,3,0.5992
+Li site,next to B,1,0.0000
+Li site,next to B,2,0.5082
+Li site,next to B,3,0.7301
+Li site,next to P,1,0.3832
+Li site,next to P,2,0.6434
+Li site,next to P,3,1.3289

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""b2o3_site_figs.py — B 자리 비교 (B₂O₃-LPSCl1.6) 공유 페이지 둘의 그림을 원자료에서 그려 넣는다.
+"""b2o3_site_figs.py — B 자리 비교 (B₂O₃-LPSCl1.6) 공유 페이지 셋의 그림 · 표를 원자료에서 그려 넣는다.
 
   python3 tools/doping/b2o3_site_figs.py fill  <페이지>     # 표식 사이의 그림을 다시 그려 넣는다
-  python3 tools/doping/b2o3_site_figs.py check <페이지>     # 페이지의 그림이 지금 원자료와 같은가 (다르면 종료 1)
-    페이지 = docs/collab/b2o3_b_site_easy_2026_12_29.html (쉬운 판) · docs/collab/b2o3_b_site_dft_2026_12_28.html (앞 판)
+  python3 tools/doping/b2o3_site_figs.py check <페이지>     # 페이지의 그림 · 표 · 자료 묶음이 지금 원자료와 같은가 (다르면 종료 1)
+    페이지 = docs/collab/b2o3_b_site_report_2026_12_30.html (보고서판) · …_easy_2026_12_29.html (쉬운 판) · …_dft_2026_12_28.html (첫 판)
+  python3 tools/doping/b2o3_site_figs.py csv <폴더>                                          # 보고서판 그림 · 표의 값 (Origin 에서 바로 연다)
   python3 tools/doping/b2o3_site_figs.py numbers                                             # 페이지 글에 쓴 값의 출처를 한 번에 찍는다
   python3 tools/doping/b2o3_site_figs.py --selftest
 
@@ -14,15 +15,21 @@
   where     (쉬운 판) 붕소가 앉을 수 있는 두 곳 — 손으로 놓은 모식도다. Li 이 늘고 주는 수만 계산한 셀의 화학식에서 센다
   reach     (쉬운 판) 나온 차이의 크기와 결과 전에 그은 선 — gap 과 같은 값의 절댓값
   lean      (쉬운 판) 산소를 둔 곳에 따라 어느 자리가 낮은가 — oxygen 의 묶음 안 최저끼리의 차
+  levels    (보고서판) 자리 × 산소 위치마다 가장 낮은 후보의 에너지 (이완 전)
+  t_result · t_cells · t_around · t_oxygen · t_twelve  (보고서판) 표 — 숫자는 모두 원자료에서 센다
+보고서판은 글 속의 숫자도 본다 (PROSE): 원자료에서 만든 숫자가 글에 없으면 check 가 다르다고 한다. 자료 묶음은 <!-- site_pack --> … <!-- /site_pack --> 자리에 넣는다.
 그림에 찍히는 값은 손으로 적지 않는다. 그리는 부품 (분자 투영 · 글 · 색 섞기) 은 tools/zn/zn_draw.py 것을 쓰고, 색과 결합 문턱만 이 계의 것이다.
 
 ⛔ 이 도구가 못 하는 것
   · 구조 그림은 B 둘레 몇 원자만의 투영이다. Li 와 나머지 셀은 그리지 않는다 · 그림에서 거리를 재지 않는다 (숫자는 numbers 가 낸다).
-  · 이완 전 값 (oxygen) 과 이완 뒤 값 (gap) 은 다른 양이다 — 한 그림에 섞지 않는다.
+  · 이완 전 값 (oxygen · levels) 과 이완 뒤 값 (gap) 은 다른 양이다 — 한 그림 · 한 표에 섞지 않는다. 산소 위치만 바꾼 다른 계산 (RELAX2) 은 셀이 달라 글에만 적는다.
   · 판정하지 않는다. 판정은 db/properties/b2o3_site_dft_stage2_verdict_2026_12_22.json 이다.
 """
+import base64
+import csv
 import gzip
 import html
+import io
 import json
 import math
 import os
@@ -30,6 +37,7 @@ import re
 import shutil
 import sys
 import tempfile
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -40,6 +48,8 @@ S = Z.S
 RAW = os.path.join(REPO, "db", "raw", "b2o3_site_dft_stage2_2026_12_22")
 VERDICT = os.path.join(REPO, "db", "properties", "b2o3_site_dft_stage2_verdict_2026_12_22.json")
 READ = os.path.join(REPO, "db", "properties", "b2o3_site_dft_stage2_read_2026_12_22.json")
+#: 산소의 위치만 바꿔 이완까지 한 다른 계산 (B 는 P 자리 · 같은 조성 · 다른 모양의 셀)
+RELAX2 = os.path.join(REPO, "db", "raw", "b2o3_bo_relax2_es_2026_12_27", "s9_relax2", "relax2_verdict.json")
 INK, MUT, ACC, GRID, BAND, REF = Z.INK, Z.MUT, Z.ACC, Z.GRID, Z.BAND, Z.REF
 #: 원소 → (색 = 하우스 팔레트 · 그림 반지름 Å)
 ELEM = {"B": ("#0284c7", 0.40), "O": ("#be123c", 0.36), "S": ("#c05621", 0.50), "P": ("#7c3aed", 0.46)}
@@ -383,7 +393,302 @@ def fig_lean(raw=RAW):
     return f'<div class="chart">{Z.svg(W, y1 + 8, ". ".join(said) + ". Energies before relaxation.", "".join(g))}</div>'
 
 
-FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen, "where": fig_where, "reach": fig_reach, "lean": fig_lean}
+# ── 보고서판의 그림 · 표 (2026-12-30 · 사용자 '더 보고용으로 수치랑 함께') ───────────────
+SITES = (("B-P", "P 자리", "P site"), ("B-Li", "Li 자리", "Li site"))
+#: 이완한 셋 — (잡 폴더, 자료 묶음에서의 이름)
+KEPT = (("r3_BMP_00_OB", "b_on_p_site_lowest"), ("r2_BMLi_01_OB", "b_on_li_site_lowest"), ("r1_BMP_04_OB", "b_on_p_site_second"))
+HOST = {"Li": 54, "P": 10, "S": 44, "Cl": 16}
+ORDER = ("Li", "P", "B", "S", "O", "Cl")
+SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+PACK = re.compile(r"(<!-- site_pack -->).*?(<!-- /site_pack -->)", re.S)
+STAMP = (2026, 12, 30, 0, 0, 0)
+
+
+def fig_levels(raw=RAW):
+    """이완 전 — 자리 × 산소 위치마다 가장 낮은 후보. 산소 위치가 같은 둘을 잇는다."""
+    n = numbers(raw)
+    W, L, xa, xb, top, y1, lo, hi = 400, 34, 124, 306, 30, 246, -0.2, 0.7
+
+    def y(v):
+        if not lo <= v <= hi:
+            raise Refuse(f"{v:.3f} 이 축 [{lo}, {hi}] 밖이다")
+        return y1 - (v - lo) * (y1 - top) / (hi - lo)
+    g = [Z.text(2, 13, "Energy before relaxation (eV per B)", 12, INK, anchor="start")]
+    for t in (0, 0.2, 0.4, 0.6):
+        g.append(f'<path d="M{L} {Z.n1(y(t))}H396" stroke="{GRID}" stroke-width="1"/>' + Z.text(L - 6, y(t) + 4, f"{t:g}", 11.5, MUT, anchor="end"))
+    low = {(f, s): n["single_point"][(f, s)][0][0] for f in ("O-P", "O-B") for s, *_ in SITES}
+    for x, s in ((xa, "B-P"), (xb, "B-Li")):
+        a, b = y(low[("O-P", s)]) + 9, y(low[("O-B", s)]) - 9
+        side = 1 if s == "B-P" else -1
+        g.append(f'<path d="M{x} {Z.n1(a)}V{Z.n1(b)}" stroke="{REF}" stroke-width="1.3" stroke-dasharray="3 3"/>'
+                 + halo(Z.text(x + side * 8, (a + b) / 2 + 4.5, f"{low[('O-P', s)] - low[('O-B', s)]:.2f}", 13, INK, True, "start" if side > 0 else "end")))
+    said = []
+    for fam, up in (("O-P", True), ("O-B", False)):
+        name, col = "O next to " + fam[-1], OXY[fam][1]
+        p, q = low[(fam, "B-P")], low[(fam, "B-Li")]
+        win = f"{'P' if p < q else 'Li'} site lower by {abs(p - q):.3f}"
+        if abs((p - q) - n["lean"][fam]) > 5e-4:
+            raise Refuse(f"{fam}: 자리 차이가 판정 파일과 다르다")
+        g.append(f'<path d="M{xa} {Z.n1(y(p))}L{xb} {Z.n1(y(q))}" stroke="{col}" stroke-width="2.4"/>')
+        for x, v, a, d in ((xa, p, "end", -11), (xb, q, "start", 11)):
+            g.append(f'<g><title>{name}, {"P" if x == xa else "Li"} site: {sig(v)} eV per B</title><circle cx="{x}" cy="{Z.n1(y(v))}" r="6" fill="{col}" stroke="#fff" stroke-width="2"/></g>'
+                     + halo(Z.text(x + d, y(v) + 4.5, sig(v), 12.5, INK, True, a)))
+        ym = (y(p) + y(q)) / 2
+        g.append(halo(Z.text((xa + xb) / 2, ym - 27 if up else ym + 21, name, 12.5, INK, True)) + halo(Z.text((xa + xb) / 2, ym - 13 if up else ym + 35, win, 11.5, MUT)))
+        said.append(f"with {name.replace('O ', 'oxygen ', 1)}, {sig(p)} on the P site and {sig(q)} on the Li site")
+    g += [Z.text(xa, y1 + 18, "B on a P site", 12.5, INK, True), Z.text(xb, y1 + 18, "B on a Li site", 12.5, INK, True)]
+    lab = "Lowest energy before relaxation for each boron site and oxygen position, in eV per boron: " + "; ".join(said) + ". Zero is the lowest Li-site structure."
+    return f'<div class="chart">{Z.svg(W, y1 + 26, lab, "".join(g))}</div>'
+
+
+def table(head, rows, cls=""):
+    """머리 · 줄 → HTML 표. 줄의 첫 칸은 줄 이름. 폰에서는 칸마다 머리 글을 앞에 붙인다 (data-k)."""
+    plain = [re.sub(r"<[^>]+>", "", h) for h in head]
+    t = [f'<table class="{cls}">' if cls else "<table>", "<thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead>", "<tbody>"]
+    for r in rows:
+        if len(r) != len(head):
+            raise Refuse(f"표의 칸 수가 머리와 다르다: {r}")
+        t.append(f'<tr><th scope="row">{r[0]}</th>' + "".join(f'<td class="num" data-k="{html.escape(k, quote=True)}">{c}</td>' for k, c in zip(plain[1:], r[1:])) + "</tr>")
+    return "\n".join(t + ["</tbody>", "</table>"])
+
+
+def d_rows(verdict=VERDICT):
+    """D 여섯 — [(무엇, D, 체적 탄성률 둘 또는 None)]"""
+    v = json.load(open(verdict, encoding="utf-8"))
+    plain = {k: next(t["D_eV_per_B"] for t in v[k] if t["B_GPa"] is None) for k in ("D_k331", "D_k441")}
+    out = [("ions relaxed, k 3x3x1", plain["D_k331"], None), ("ions relaxed, k 4x4x1", plain["D_k441"], None)]
+    for t in v["D_k331"]:
+        if t["B_GPa"]:
+            out.append(("volume corrected, k 3x3x1", t["D_eV_per_B"], (t["B_GPa"]["B-P"], t["B_GPa"]["B-Li"])))
+    return out
+
+
+def tab_result(raw=RAW):
+    numbers(raw)                                          # 판정 파일의 D 를 전체 에너지로 다시 셈해 본다
+    R, lim = d_rows(), 0.10
+    pc = lambda d: f"{abs(d) / lim * 100:.0f} %"                                                                       # noqa: E731
+    rows = [["원자 위치를 이완한 값, k 점 3 × 3 × 1", f"<strong>{sig(R[0][1])}</strong>", pc(R[0][1])], ["k 점을 4 × 4 × 1로 늘린 값", sig(R[1][1]), pc(R[1][1])]]
+    rows += [[f"부피 보정, 체적 탄성률 {b[0]} / {b[1]} GPa", sig(d), pc(d)] for _, d, b in sorted(R[2:], key=lambda t: t[1])]
+    return table(["계산", "D (eV/B)", "기준 0.10의 몇 %"], rows, "grid")
+
+
+def count(job, raw=RAW):
+    el, *_ = relaxed(job, raw)
+    return {e: el.count(e) for e in ORDER}
+
+
+def formula(c):
+    return "".join(e + (str(c[e]).translate(SUB) if c[e] > 1 else "") for e in ORDER if c.get(e))
+
+
+def tab_cells(raw=RAW):
+    c = {s: count(PANELS[i][0], raw) for i, s in ((0, "P"), (2, "Li"))}
+    def mix(*parts):
+        z = dict.fromkeys(ORDER, 0)
+        for k, p in parts:
+            for e, q in p.items():
+                z[e] += k * q
+        return z
+    b2o3, li2s, li3ps4 = {"B": 2, "O": 3}, {"Li": 2, "S": 1}, {"Li": 3, "P": 1, "S": 4}
+    if mix((1, HOST), (1, b2o3), (5, li2s)) != mix((1, c["P"]), (2, li3ps4)) or mix((1, HOST), (1, b2o3)) != mix((1, c["Li"]), (3, li2s)):
+        raise Refuse(f"반응식의 원자 수가 안 맞는다 {c}")
+    up, down = lithium(raw)
+    rows = [["B 하나가 대신하는 원자", "P 하나", "Li 하나"], ["전하를 맞추려고 바꾼 Li의 수", f"B 하나당 {up}개를 더 넣음", f"B 하나당 {-down - 1}개를 더 뺌"],
+            ["셀의 조성", formula(c["P"]), formula(c["Li"])], ["셀의 원자 수", str(sum(c["P"].values())), str(sum(c["Li"].values()))],
+            ["셀을 만드는 반응", "바탕 + B₂O₃ + 5 Li₂S → 셀 + 2 Li₃PS₄", "바탕 + B₂O₃ → 셀 + 3 Li₂S"]]
+    return table(["", "P 자리 모델", "Li 자리 모델"], rows, "two")
+
+
+def corner(job, k, raw=RAW):
+    """k 번째 B 의 둘레 (shell)."""
+    el, F, C = relaxed(job, raw)
+    return shell(el, F, C, [i for i, e in enumerate(el) if e == "B"][k])
+
+
+def shell(el, F, C, b):
+    """원자 b 의 둘레를 숫자로 — 이웃 (원소, 거리 Å, 그 이웃이 붙은 P 의 수) 셋 · 각의 합 ° · 세 이웃의 평면에서 b 까지 Å · 넷째 음이온까지 Å."""
+    nb = around(el, F, C, b)
+    if len(nb) != 3:
+        raise Refuse(f"이웃이 셋이 아니라 {len(nb)} 개다")
+    v = [x for _, x, _ in nb]
+    dot = lambda p, q: sum(a * c for a, c in zip(p, q))                                                                 # noqa: E731
+    turn = sum(math.degrees(math.acos(dot(v[i], v[j]) / S.norm(v[i]) / S.norm(v[j]))) for i, j in ((0, 1), (1, 2), (0, 2)))
+    u, w = S.sub(v[1], v[0]), S.sub(v[2], v[0])
+    n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+    far = []
+    for j, e in enumerate(el):
+        if e in ("S", "O", "Cl"):
+            d = [F[j][m] - F[b][m] for m in range(3)]
+            d = [x - round(x) for x in d]
+            far += [S.norm([(d[0] + p) * C[0][m] + (d[1] + q) * C[1][m] + d[2] * C[2][m] for m in range(3)]) for p in (-1, 0, 1) for q in (-1, 0, 1)]
+    return [(el[j], L, sum(1 for p, *_ in around(el, F, C, j) if el[p] == "P")) for j, _, L in nb], turn, abs(dot(v[0], n)) / S.norm(n), sorted(far)[3]
+
+
+def tab_around(raw=RAW):
+    c = [corner(j, k, raw) for j, k, *_ in PANELS]
+    of = lambda x, e: [L for q, L, _ in x[0] if q == e]                                                                 # noqa: E731
+    rng = lambda q: ", ".join(f"{x:.2f}" for x in q)                                                                    # noqa: E731
+    rows = [["이웃", *(f"O {len(of(x, 'O'))}, S {len(of(x, 'S'))}" for x in c)], ["B–O (Å)", *(rng(of(x, "O")) for x in c)], ["B–S (Å)", *(rng(of(x, "S")) for x in c)],
+            ["세 각의 합 (°)", *(f"{x[1]:.1f}" for x in c)], ["평면에서 벗어난 거리 (Å)", *(f"{x[2]:.2f}" for x in c)], ["넷째 음이온까지 (Å)", *(f"{x[3]:.1f}" for x in c)],
+            ["P에도 붙은 이웃", *(f"{sum(1 for *_, p in x[0] if p)}개" for x in c)]]
+    return table(["", "P 자리, 첫째 B", "P 자리, 둘째 B", "Li 자리, 첫째 B", "Li 자리, 둘째 B"], rows, "grid wide")
+
+
+def tab_oxygen(raw=RAW):
+    sp = numbers(raw)["single_point"]
+    low = {k: r[0][0] for k, r in sp.items()}
+    rows = [[f"산소가 {k} 옆", sig(low[(f, "B-P")]), sig(low[(f, "B-Li")]), f"{abs(low[(f, 'B-P')] - low[(f, 'B-Li')]):.3f} ({'P' if low[(f, 'B-P')] < low[(f, 'B-Li')] else 'Li'} 자리가 낮다)"]
+            for f, k in (("O-B", "B"), ("O-P", "P"))]
+    d = [low[("O-P", s)] - low[("O-B", s)] for s, *_ in SITES]
+    return table(["이완 전 에너지 (eV/B)", "P 자리", "Li 자리", "자리에 따른 차이"], rows + [["산소 위치에 따른 차이", f"<strong>{d[0]:.3f}</strong>", f"<strong>{d[1]:.3f}</strong>", "–"]], "grid")
+
+
+def tab_twelve(raw=RAW):
+    sp = numbers(raw)["single_point"]
+    rows = [[f"{ko}, 산소가 {f[-1]} 옆", *(sig(e) for e, _ in sp[(f, s)])] for s, ko, _ in SITES for f in ("O-B", "O-P")]
+    return table(["이완 전 에너지 (eV/B)", "가장 낮은 것", "둘째", "셋째"], rows, "grid")
+
+
+def placed():
+    """산소의 위치만 바꾼 다른 계산 → (P 에 붙은 것 − B 에 붙은 것 eV/B₂O₃, 부피 보정한 가장 작은 값, 가장 큰 값, 어디에도 안 붙은 것 − B 에 붙은 것). 원자료의 에너지 · 압력으로 다시 셈해 판정 파일과 맞댄다."""
+    v = json.load(open(RELAX2, encoding="utf-8"))
+    fam = {f: [t for t in v["rows_stage9_representative"] + v["rows_second"] if t["family"] == f] for f in ("F_B", "F_P", "F_free")}
+    if v["case"] != "a" or any(len(x) != 2 for x in fam.values()):
+        raise Refuse("산소 위치 계산의 판정이 (a) 가 아니거나 후보가 둘씩이 아니다")
+    cor = lambda t, B: t["E_eV"] - (t["P_GPa"] ** 2 * t["V_A3"] / (2 * B) / 160.21766 if B else 0.0)                     # noqa: E731
+    val = lambda f, B: min(cor(t, B) for t in fam[f])                                                                   # noqa: E731
+    gap = val("F_P", None) - val("F_B", None)
+    c = [val("F_P", p) - val("F_B", b) for p in (21.7, 32.5) for b in (21.7, 32.5)]
+    want = [v["robust"]["baseline_gap"], *v["corrected_gap_range_eV"]]
+    if max(abs(a - b) for a, b in zip((gap, min(c), max(c)), want)) > 5e-4 or val("F_free", None) < val("F_P", None):
+        raise Refuse(f"산소 위치 계산을 다시 셈하면 {gap:.4f} ({min(c):.4f} – {max(c):.4f}) 인데 판정 파일은 {want}")
+    return gap, min(c), max(c), val("F_free", None) - val("F_B", None)
+
+
+def prose(raw=RAW):
+    """보고서판의 글에 있어야 하는 숫자들."""
+    n, R, (g, lo, hi, free) = numbers(raw), d_rows(), placed()
+    D, cor = R[0][1], [abs(d) for _, d, b in R if b]
+    c = [corner(j, k, raw) for j, k, *_ in PANELS]
+    low = {k: r[0][0] for k, r in n["single_point"].items()}
+    ox = sorted(low[("O-P", s)] - low[("O-B", s)] for s, *_ in SITES)
+    st = sorted(abs(x) for x in n["lean"].values())
+    P = sorted(abs(t["P_GPa"]) for t in json.load(open(READ, encoding="utf-8"))["relaxed"])
+    return [f"B 하나당 {abs(D):.3f} eV", f"{min(cor):.3f}–{max(cor):.3f} eV/B", f"{abs(R[1][1] - D):.4f} eV/B", f"{abs(D) - max(cor):.3f}–{abs(D) - min(cor):.3f} eV/B", f"B₂O₃ 하나당 {g:.2f} eV",
+            f"B₂O₃ 하나당 {g:.3f} eV", f"{lo:.3f}–{hi:.3f} eV", f"B 하나당 {g / 2:.2f} eV", f"{free:.2f} eV 높다", f"{ox[0]:.2f}–{ox[1]:.2f} eV/B", f"{st[0]:.2f}–{st[1]:.2f} eV/B",
+            f"{min(x[1] for x in c):.1f}–{max(x[1] for x in c):.1f}°", f"{math.floor(min(x[3] for x in c) * 10) / 10:.1f} Å보다 멀다", f"{P[0]:.2f}–{P[-1]:.2f} GPa"]
+
+
+PROSE = {"b2o3_b_site_report_": prose}
+
+
+# ── 자료 묶음 (보고서판) ────────────────────────────────────────────────────────
+def lines(head, rows):
+    f = io.StringIO()
+    w = csv.writer(f, lineterminator="\r\n")
+    w.writerow(head)
+    w.writerows(rows)
+    return f.getvalue()
+
+
+def tables(raw=RAW):
+    """→ {파일 이름: CSV 글}. 열 이름은 영어 · 값은 반올림 전 것에 가깝게."""
+    n = numbers(raw)
+    a = [[w, *(b or ("", "")), f"{d:.4f}", "0.10"] for w, d, b in d_rows()]
+    s = [[en, {"O-B": "next to B", "O-P": "next to P"}[f], i + 1, f"{e:.4f}"] for k, _, en in SITES for f in ("O-B", "O-P") for i, (e, _) in enumerate(n["single_point"][(f, k)])]
+    c = []
+    for j, k, site, _ in PANELS:
+        nb, turn, off, far = corner(j, k, raw)
+        c += [[site, k + 1, e, f"{L:.3f}", p, f"{turn:.1f}", f"{off:.3f}", f"{far:.2f}"] for e, L, p in nb]
+    return {"energy_difference.csv": lines(["calculation", "bulk_modulus_P_site_cell_GPa", "bulk_modulus_Li_site_cell_GPa", "D_eV_per_B (E_P_site - E_Li_site)", "limit_eV_per_B"], a),
+            "candidates_before_relaxation.csv": lines(["boron_site", "oxygen_position", "rank", "energy_eV_per_B (lowest Li-site structure = 0)"], s),
+            "boron_surroundings.csv": lines(["boron_site", "boron_number", "neighbor", "distance_A", "P_atoms_bonded_to_neighbor", "sum_of_three_angles_deg", "B_out_of_plane_A", "distance_to_fourth_anion_A"], c)}
+
+
+def crystal(name, el, F, C, note):
+    """이완한 셀 하나 → {확장자: 글}. CIF · VASP 는 분수 좌표, XYZ 는 직교 좌표 (Å)."""
+    k = sorted(range(len(el)), key=lambda i: ORDER.index(el[i]))
+    f = [(el[i], [x - math.floor(x) for x in F[i]]) for i in k]
+    L = [S.norm(c) for c in C]
+    ang = lambda p, q: math.degrees(math.acos(sum(a * b for a, b in zip(C[p], C[q])) / L[p] / L[q]))                     # noqa: E731
+    tag, seen = [], {}
+    for e, _ in f:
+        seen[e] = seen.get(e, 0) + 1
+        tag.append(f"{e}{seen[e]}")
+    comp = " ".join(f"{e}{seen[e]}" for e in ORDER if e in seen)
+    cif = (f"data_{name}\n# {note}\n_chemical_formula_sum '{comp}'\n" + "".join(f"_cell_length_{a} {v:.6f}\n" for a, v in zip("abc", L))
+           + "".join(f"_cell_angle_{a} {v:.4f}\n" for a, v in (("alpha", ang(1, 2)), ("beta", ang(0, 2)), ("gamma", ang(0, 1))))
+           + "_symmetry_space_group_name_H-M 'P 1'\n_symmetry_Int_Tables_number 1\nloop_\n_symmetry_equiv_pos_as_xyz\n'x, y, z'\n"
+             "loop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\n"
+           + "".join(f"{t:<5s} {e:<2s} {p[0]:.8f} {p[1]:.8f} {p[2]:.8f} 1.0\n" for t, (e, p) in zip(tag, f)))
+    vasp = (f"{name} | {note}\n1.0\n" + "".join("  " + " ".join(f"{x:16.10f}" for x in c) + "\n" for c in C) + "  " + " ".join(e for e in ORDER if e in seen) + "\n  "
+            + " ".join(str(seen[e]) for e in ORDER if e in seen) + "\nDirect\n" + "".join(f"  {p[0]:.10f} {p[1]:.10f} {p[2]:.10f}\n" for _, p in f))
+    xyz = (f"{len(f)}\n" + 'Lattice="' + " ".join(f"{x:.8f}" for c in C for x in c) + f'" Properties=species:S:1:pos:R:3 pbc="T T T" | {name} | {note}\n'
+           + "".join(f"{e:<2s} " + " ".join(f"{sum(p[m] * C[m][q] for m in range(3)):14.8f}" for q in range(3)) + "\n" for e, p in f))
+    return {"cif": cif, "vasp": vasp, "xyz": xyz}
+
+
+def reread(t, ext):
+    """우리가 쓴 CIF · VASP · XYZ 를 다시 읽는다 (확인용) → (원소, 분수 좌표, 격자)."""
+    if ext == "cif":
+        a, b, c = (float(re.search(rf"_cell_length_{k} (\S+)", t)[1]) for k in "abc")
+        ca, cb, cg = (math.cos(math.radians(float(re.search(rf"_cell_angle_{k} (\S+)", t)[1]))) for k in ("alpha", "beta", "gamma"))
+        sg = math.sqrt(1 - cg * cg)
+        y = (ca - cb * cg) / sg
+        C = [[a, 0.0, 0.0], [b * cg, b * sg, 0.0], [c * cb, c * y, c * math.sqrt(1 - cb * cb - y * y)]]
+        rows = [w.split() for w in t.split("_atom_site_occupancy\n")[1].strip().split("\n")]
+        return [r[1] for r in rows], [[float(x) for x in r[2:5]] for r in rows], C
+    L = t.split("\n")
+    if ext == "vasp":
+        C = [[float(x) for x in L[k].split()] for k in (2, 3, 4)]
+        el = [e for e, k in zip(L[5].split(), L[6].split()) for _ in range(int(k))]
+        return el, [[float(x) for x in w.split()] for w in L[8:8 + len(el)]], C
+    v = [float(x) for x in re.search(r'Lattice="([^"]+)"', L[1])[1].split()]
+    C = [v[:3], v[3:6], v[6:]]
+    rows = [w.split() for w in L[2:2 + int(L[0])]]
+    det = lambda m: sum(m[0][i] * (m[1][(i + 1) % 3] * m[2][(i + 2) % 3] - m[1][(i + 2) % 3] * m[2][(i + 1) % 3]) for i in range(3))   # noqa: E731
+    part = lambda r: [det([r if i == k else C[i] for i in range(3)]) / det(C) for k in range(3)]                          # noqa: E731
+    return [r[0] for r in rows], [part([float(x) for x in r[1:4]]) for r in rows], C
+
+
+def files(raw=RAW):
+    """자료 묶음의 속 {경로: 바이트}."""
+    out = {k: v.encode("ascii") for k, v in tables(raw).items()}
+    for job, name in KEPT:
+        for x, t in crystal(name, *relaxed(job, raw), "PBE, ions relaxed in a fixed cell (2436.33 A^3)").items():
+            out[f"structures/{name}.{x}"] = t.encode("ascii")
+    out["README.txt"] = ("B2O3를 넣은 Li5.4PS4.4Cl1.6에서 B의 자리 비교 (2026-12-30)\r\n\r\n"
+                         "energy_difference.csv             두 자리의 에너지 차이 D와 구분 기준 (eV/B)\r\n"
+                         "candidates_before_relaxation.csv  원자 위치를 이완하기 전 후보 12개의 에너지 (eV/B)\r\n"
+                         "boron_surroundings.csv            가장 낮은 구조에서 B 둘레의 거리와 각\r\n"
+                         "structures/                       이완한 셀 셋 (CIF, VASP, XYZ). b_on_p_site_lowest와 b_on_li_site_lowest가 D에 쓴 구조다\r\n\r\n"
+                         "D는 P 자리 모델의 에너지에서 Li 자리 모델의 에너지를 뺀 값이다. 크기가 0.10 eV/B보다 작으면 구분하지 않는다.\r\n"
+                         "이완 전 값과 D는 다른 양이라 직접 비교하지 않는다.\r\n").encode("utf-8-sig")
+    return out
+
+
+def button(raw=RAW):
+    b, name = io.BytesIO(), "b2o3_b_site_data_2026_12_30"
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for k, v in sorted(files(raw).items()):
+            i = zipfile.ZipInfo(f"{name}/{k}", STAMP)
+            i.compress_type, i.external_attr, i.create_system = zipfile.ZIP_DEFLATED, 0o644 << 16, 3
+            z.writestr(i, v)
+    d = b.getvalue()
+    return f'\n<p><a class="get" download="{name}.zip" href="data:application/zip;base64,{base64.b64encode(d).decode()}">자료 내려받기 (ZIP, {len(d) / 1024:.0f} KB)</a></p>\n'
+
+
+def inside(t):
+    """페이지에 든 ZIP 의 속 — 압축 바이트는 zlib 판마다 달라서 속으로 견준다."""
+    m = re.search(r'href="data:application/zip;base64,([A-Za-z0-9+/=]+)"', (PACK.search(t) or [""])[0])
+    if not m:
+        return None
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(m[1]))) as z:
+        return {n.split("/", 1)[1]: z.read(n) for n in z.namelist()}
+
+
+FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen, "where": fig_where, "reach": fig_reach, "lean": fig_lean,
+        "levels": fig_levels, "t_result": tab_result, "t_cells": tab_cells, "t_around": tab_around, "t_oxygen": tab_oxygen, "t_twelve": tab_twelve}
 MARK = re.compile(r"(<!-- site_fig:([a-z_]+) -->\n?)(.*?)(\n?<!-- /site_fig -->)", re.S)
 
 
@@ -398,8 +703,21 @@ def refill(t, raw=RAW):
     return MARK.sub(lambda m: f"<!-- site_fig:{m.group(2)} -->\n{FIGS[m.group(2)](raw)}\n<!-- /site_fig -->", t), names
 
 
-def main():
-    a = sys.argv[1:]
+def wrong(path, t, raw=RAW):
+    """페이지가 원자료와 다른 곳들 (없으면 빈 목록) — 그림 · 표 · 자료 묶음 · 글 속의 숫자."""
+    out = [] if refill(t, raw)[0] == t else ["그림이나 표가 원자료와 다르다"]
+    if "<!-- site_pack -->" in t:
+        a, b = inside(t), files(raw)
+        out += ["자료 묶음이 비어 있다"] if a is None else [f"자료 묶음의 {k}" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    say = html.unescape(re.sub(r"<[^>]+>", "", MARK.sub("", PACK.sub("", t))))
+    for k, f in PROSE.items():
+        if k in os.path.basename(path):
+            out += [f"글에 '{x}' 가 없다" for x in f(raw) if x not in say]
+    return out
+
+
+def main(a=None):
+    a = sys.argv[1:] if a is None else a
     if a == ["--selftest"]:
         return selftest()
     if a[:1] == ["numbers"]:
@@ -421,11 +739,18 @@ def main():
         t = open(a[1], encoding="utf-8").read()
         new, names = refill(t)
         if a[0] == "fill":
-            open(a[1], "w", encoding="utf-8").write(new)
-            print(f"그림 {len(names)} 장을 넣었다: {', '.join(names)}")
+            open(a[1], "w", encoding="utf-8").write(PACK.sub(lambda m: m[1] + button() + m[2], new))
+            print(f"그림 · 표 {len(names)} 개를 넣었다: {', '.join(names)}")
             return 0
-        print(f"그림 {len(names)} 장이 원자료와 {'같다' if new == t else '다르다'}")
-        return 0 if new == t else 1
+        bad = wrong(a[1], t)
+        print(f"그림 · 표 {len(names)} 개가 원자료와 {'같다' if not bad else '다르다'}" + "".join(f"\n  · {x}" for x in bad))
+        return 1 if bad else 0
+    if len(a) == 2 and a[0] == "csv":
+        for k, v in tables().items():
+            p = os.path.join(a[1], "b2o3_b_site_" + k.replace(".csv", "_2026_12_30.csv"))
+            open(p, "w", encoding="ascii", newline="").write(v)
+            print(p)
+        return 0
     print(__doc__)
     return 2
 
@@ -552,6 +877,112 @@ def selftest():
         k = tail.rfind("\nB ")
         q = tail[:k + 1] + tail[k + 1:].replace("B ", "S ", 1)
         no(lambda: piece(job, 0, put(q)), "B 가 둘이 아니면 멈춘다")
+    # ── 보고서판 (2026-12-30) ──
+    g = fig_levels()
+    t = [(float(b), float(v)) for b, v in re.findall(rf'<path d="M34 {num}H396"[^>]*/><text [^>]*>([0-9.]+)</text>', g)]
+    at = lambda y: t[0][1] + (float(y) - t[0][0]) * (t[-1][1] - t[0][1]) / (t[-1][0] - t[0][0])                          # noqa: E731
+    low = {k: r[0][0] for k, r in n["single_point"].items()}
+    dot = [(float(x), at(y), c) for x, y, c in re.findall(rf'<circle cx="{num}" cy="{num}" r="6" fill="(#[0-9a-f]+)"', g)]
+    want = [(x, low[(f, s)], OXY[f][1]) for f in ("O-P", "O-B") for x, s in ((124, "B-P"), (306, "B-Li"))]
+    chk(len(t) == 4 and len(dot) == 4 and all(a[0] == b[0] and abs(a[1] - b[1]) < 1e-3 and a[2] == b[2] for a, b in zip(dot, want)), "이완 전 그림: 점 넷이 값의 높이에 있고 왼쪽이 P 자리다")
+    chk(all((a[0] - b[0]) * (a[1] - b[1]) < 0 for a, b in zip(t, t[1:])), "이완 전 그림: 큰 값이 위에 있다")
+    line = re.findall(rf'<path d="M124 {num}L306 {num}" stroke="(#[0-9a-f]+)"', g)
+    chk([(round(at(a), 3), round(at(b), 3), c) for a, b, c in line] == [(round(low[(f, "B-P")], 3), round(low[(f, "B-Li")], 3), OXY[f][1]) for f in ("O-P", "O-B")], "이완 전 그림: 줄은 산소 위치가 같은 둘을 잇는다")
+    word = re.findall(r">([^<>]+)</text>", g)
+    chk([word[word.index(k) + 1] for k in ("O next to P", "O next to B")] == ["Li site lower by 0.131", "P site lower by 0.107"] and word.index("0.62") < word.index("0.38") and {"+0.514", "+0.383", "−0.107", "0.000"} <= set(word), "이완 전 그림: 적힌 말과 숫자")
+    cells = lambda h: [[re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r)] for r in re.findall(r"<tr>(.*?)</tr>", h, re.S)]                                   # noqa: E731
+    q = cells(tab_result())
+    chk([r[1:] for r in q[1:]] == [["−0.048", "48 %"], ["−0.046", "46 %"], ["−0.031", "31 %"], ["−0.025", "25 %"], ["−0.014", "14 %"], ["−0.008", "8 %"]] and [r[0].split()[-4:] for r in q[3:]]
+        == [["21.7", "/", "32.5", "GPa"], ["32.5", "/", "32.5", "GPa"], ["21.7", "/", "21.7", "GPa"], ["32.5", "/", "21.7", "GPa"]], "표 2: 값 여섯과 비율, 탄성률의 차례는 P 자리 셀이 앞이다")
+    chk({(b["B-P"], b["B-Li"]): round(t["D_eV_per_B"], 3) for t in json.load(open(VERDICT, encoding="utf-8"))["D_k331"] if (b := t["B_GPa"])} == {(21.7, 32.5): -0.031, (32.5, 32.5): -0.025, (21.7, 21.7): -0.014, (32.5, 21.7): -0.008}, "표 2 의 짝이 판정 파일과 같다")
+    q = cells(tab_cells())
+    chk(q[3][1:] == ["Li₅₈P₈B₂S₄₁O₃Cl₁₆", "Li₄₈P₁₀B₂S₄₁O₃Cl₁₆"] and q[4][1:] == ["128", "120"] and q[2][1:] == ["B 하나당 2개를 더 넣음", "B 하나당 2개를 더 뺌"], "표 1: 조성 · 원자 수 · 더 넣고 뺀 Li")
+    keep, HOST["S"] = HOST["S"], 43
+    no(tab_cells, "반응식의 원자 수가 안 맞으면 멈춘다")
+    HOST["S"] = keep
+    q = cells(tab_around())                                     # 따로 만든 프로그램으로 잰 값 (2026-12-30) 과 견준다
+    chk([list(c) for c in zip(*(r[1:] for r in q[1:]))] == [["O 1, S 2", "1.35", "1.87, 1.87", "359.9", "0.02", "3.7", "0개"], ["O 2, S 1", "1.36, 1.37", "1.92", "359.8", "0.04", "3.4", "0개"],
+        ["O 2, S 1", "1.41, 1.41", "1.80", "359.9", "0.03", "3.5", "2개"], ["O 1, S 2", "1.38", "1.81, 1.88", "360.0", "0.00", "3.5", "2개"]], "표 3: B 둘레의 거리와 각")
+    box, h, r = [[10.0, 0, 0], [0, 10.0, 0], [0, 0, 10.0]], 0.3, 1.8
+    ring = [[0.5 + r * math.cos(a) / 10, 0.98 + r * math.sin(a) / 10, 0.5 - h / 10] for a in (0.2, 0.2 + 2 * math.pi / 3, 0.2 + 4 * math.pi / 3)]
+    near, turn, off, far = shell(["B", "S", "S", "S", "Cl", "P"], [[0.5, 0.98, 0.5], *ring, [0.5, 0.98, 0.79], [ring[0][0] + 0.2, ring[0][1], ring[0][2]]], box, 0)
+    want = 3 * math.degrees(math.acos((h * h - r * r / 2) / (h * h + r * r)))
+    chk(abs(turn - want) < 1e-6 and abs(off - h) < 1e-9 and abs(far - 2.9) < 1e-9 and [(e, round(L, 4), p) for e, L, p in near].count(("S", round(math.hypot(h, r), 4), 1)) == 1, "만든 구조: 각의 합 · 평면에서 벗어난 거리 · 넷째 음이온 · P 에도 붙은 이웃 하나")
+    up = [[a, c, (z + 0.48) % 1] for a, c, z in [[0.5, 0.98, 0.5], *ring, [0.5, 0.98, 0.79]]]
+    chk(abs(shell(["B", "S", "S", "S", "Cl"], up, box, 0)[3] - 2.9) < 1e-9 and up[0][2] > 0.9 > 0.3 > up[4][2], "만든 구조: 셀 경계 너머의 넷째 음이온을 가까운 쪽으로 잰다")
+    chk((formula({"Li": 3, "P": 1, "S": 4}), formula({"Li": 2, "S": 1})) == ("Li₃PS₄", "Li₂S"), "화학식: 하나뿐인 원소에는 1 을 적지 않는다")
+    toy = [["S", "Li", "S", "P"], [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6], [0.7, 0.8, 0.9], [0.15, 0.25, 0.35]], box]
+    back = {x: reread(w, x) for x, w in crystal("toy", *toy, "note").items()}
+    chk(all(sorted((e, *(round(q, 6) for q in f)) for e, f in zip(b[0], b[1])) == sorted((e, *f) for e, f in zip(*toy[:2])) for b in back.values()), "구조 파일: 원소가 섞여 있어도 원소마다 제 좌표가 붙는다")
+    no(lambda: shell(["B", "S", "S"], [[0.5, 0.98, 0.5], *ring[:2]], box, 0), "B 의 이웃이 셋이 아니면 멈춘다")
+    q = cells(tab_oxygen())
+    chk(q[1:] == [["산소가 B 옆", "−0.107", "0.000", "0.107 (P 자리가 낮다)"], ["산소가 P 옆", "+0.514", "+0.383", "0.131 (Li 자리가 낮다)"], ["산소 위치에 따른 차이", "0.621", "0.383", "–"]], "표 4: 자리 × 산소 위치")
+    q = cells(tab_twelve())
+    chk(q[1:] == [["P 자리, 산소가 B 옆", "−0.107", "0.000", "+0.095"], ["P 자리, 산소가 P 옆", "+0.514", "+0.558", "+0.599"], ["Li 자리, 산소가 B 옆", "0.000", "+0.508", "+0.730"], ["Li 자리, 산소가 P 옆", "+0.383", "+0.643", "+1.329"]], "표 5: 후보 열둘")
+    no(lambda: table(["가", "나"], [["하나"]]), "표의 칸 수가 머리와 다르면 멈춘다")
+    chk('data-k="가 나"' in table(["", "<b>가</b> 나"], [["하나", "1"]]) and 'class="grid"' in table(["", "가"], [["하나", "1"]], "grid"), "표: 폰에서 쓸 머리 글에는 꼬리표가 없다")
+    chk([round(x, 3) for x in placed()] == [0.540, 0.518, 0.527, 3.680], "산소 위치 계산을 에너지 · 압력으로 다시 셈해 판정 파일과 같다")
+    say = " ".join(prose())
+    page = "글 " + say + "\n" + "\n".join(f"<!-- site_fig:{k} -->\n<!-- /site_fig -->" for k in ("levels", "t_result")) + "\n<!-- site_pack -->\n<!-- /site_pack -->\n"
+    full = PACK.sub(lambda m: m[1] + button() + m[2], refill(page)[0])
+    here = "/x/b2o3_b_site_report_2026_12_30.html"
+    chk(wrong(here, full) == [], "보고서판: 글 · 표 · 그림 · 자료가 다 맞으면 걸리지 않는다")
+    for a in prose():
+        miss = wrong(here, full.replace(a, "빠짐", 1))
+        if miss != [f"글에 '{a}' 가 없다"] and not (miss and all(m.startswith("글에 '") for m in miss)):
+            chk(False, f"음성: 글에서 '{a}' 가 빠졌는데 {miss}")
+    chk(wrong(here, full.replace("B 하나당 0.048 eV", "B 하나당 0.049 eV", 1)) == ["글에 'B 하나당 0.048 eV' 가 없다"], "음성: 글 속의 숫자를 손으로 고치면 그 숫자를 댄다")
+    chk(wrong("/x/b2o3_b_site_easy_2026_12_29.html", full.replace("B 하나당 0.048 eV", "")) == [], "글 속의 숫자는 보고서판에서만 본다")
+    chk(wrong(here, page) and "자료 묶음이 비어 있다" in wrong(here, page), "음성: 빈 자료 묶음")
+    chk(wrong(here, full.replace("−0.048</strong>", "−0.058</strong>", 1)) == ["그림이나 표가 원자료와 다르다"], "음성: 표의 숫자를 손으로 고치면 걸린다")
+    chk("글에 'B 하나당 0.048 eV' 가 없다" in wrong(here, full.replace("B 하나당 0.048 eV", "", 1).replace("<!-- site_fig:levels -->", "<!-- site_fig:levels -->B 하나당 0.048 eV", 1)), "음성: 그림 · 표 안에만 있는 숫자는 글에 있는 것으로 치지 않는다")
+    other = io.BytesIO()
+    with zipfile.ZipFile(other, "w") as z:
+        for k, v in files().items():
+            z.writestr("b/" + k, v.replace(b"-0.048", b"-0.058") if k == "energy_difference.csv" else v)
+    fake = re.sub(r"base64,[A-Za-z0-9+/=]+", "base64," + base64.b64encode(other.getvalue()).decode(), full)
+    chk(wrong(here, fake) == ["자료 묶음의 energy_difference.csv"], "음성: 자료 묶음 속의 숫자 하나가 다르면 그 파일을 댄다")
+    f = files()
+    chk(sorted(f) == sorted(["README.txt", "boron_surroundings.csv", "candidates_before_relaxation.csv", "energy_difference.csv", *(f"structures/{b}.{x}" for _, b in KEPT for x in ("cif", "vasp", "xyz"))]) and inside(full) == f, "자료 묶음의 속")
+    rows = {k: list(csv.reader(io.StringIO(b.decode("ascii")))) for k, b in f.items() if k.endswith(".csv")}
+    chk([len(r) for r in rows.values()] == [7, 13, 13] and [r[3] for r in rows["energy_difference.csv"][1:]] == [f"{d:.4f}" for _, d, _ in d_rows()] and all(len(x) == len(r[0]) for r in rows.values() for x in r), "CSV 의 줄 수와 D 여섯")
+    chk({(a, b): [float(x[3]) for x in rows["candidates_before_relaxation.csv"][1:] if (x[0], x[1]) == (a, b)] for a in ("P site", "Li site") for b in ("next to B", "next to P")}
+        == {(a, b): [round(e, 4) + 0.0 for e, _ in n["single_point"][(o, s)]] for a, s in (("P site", "B-P"), ("Li site", "B-Li")) for b, o in (("next to B", "O-B"), ("next to P", "O-P"))}, "CSV 의 후보 열둘")
+    for job, name in KEPT:
+        el, F, C = relaxed(job)
+        full_len = sorted(L for i, e in enumerate(el) if e == "B" for _, _, L in around(el, F, C, i))
+        got = []
+        for ext in ("cif", "vasp", "xyz"):
+            e2, F2, C2 = reread(f[f"structures/{name}.{ext}"].decode("ascii"), ext)
+            got.append(sorted(e2) == sorted(el) and all(abs(a - b) < 2e-3 for a, b in zip(sorted(L for i, e in enumerate(e2) if e == "B" for _, _, L in around(e2, F2, C2, i)), full_len)))
+        chk(got == [True] * 3, f"구조 {name}: CIF · VASP · XYZ 를 다시 읽어 B 둘레의 거리가 같다")
+    chk(set(j for j, _ in KEPT) >= {j for j, *_ in PANELS} and [KEPT[0][0], KEPT[1][0]] == [PANELS[0][0], PANELS[2][0]], "자료 묶음의 앞 둘이 D 에 쓴 구조다")
+    with tempfile.TemporaryDirectory() as d:
+        global RELAX2
+        was = RELAX2
+        for what, turn_ in (("에너지", lambda t: t["rows_second"][0].update(E_eV=t["rows_second"][0]["E_eV"] - 1.0)), ("압력", lambda t: [x.update(P_GPa=x["P_GPa"] + 0.5) for x in t["rows_second"] + t["rows_stage9_representative"] if x["family"] == "F_P"]),
+                            ("판정", lambda t: t.update(case="b")), ("후보 수", lambda t: t["rows_second"].pop())):
+            t = json.load(open(was, encoding="utf-8"))
+            turn_(t)
+            RELAX2 = os.path.join(d, "r.json")
+            json.dump(t, open(RELAX2, "w", encoding="utf-8"))
+            no(placed, f"산소 위치 계산의 {what} 쪽을 바꾸면 멈춘다")
+        RELAX2 = was
+        old_out, sys.stdout = sys.stdout, io.StringIO()
+        try:
+            rc = main(["csv", d])
+        finally:
+            sys.stdout = old_out
+        chk(rc == 0 and sorted(x for x in os.listdir(d) if x.endswith(".csv")) == [f"b2o3_b_site_{x}_2026_12_30.csv" for x in ("boron_surroundings", "candidates_before_relaxation", "energy_difference")]
+            and open(os.path.join(d, "b2o3_b_site_energy_difference_2026_12_30.csv"), "rb").read() == f["energy_difference.csv"], "csv 명령이 자료 묶음과 같은 표를 쓴다")
+        p = os.path.join(d, os.path.basename(here))
+        open(p, "w", encoding="utf-8").write(page)
+        old_out, sys.stdout = sys.stdout, io.StringIO()
+        try:
+            rc = [main(["check", p]), main(["fill", p]), main(["check", p])]
+        finally:
+            sys.stdout = old_out
+        chk(rc == [1, 0, 0] and inside(open(p, encoding="utf-8").read()) == f, "fill 이 자료까지 넣고, check 는 넣기 전에 다르다고 한다")
     print("b2o3_site_figs selftest", "PASS" if not bad else f"FAIL {len(bad)}")
     return 1 if bad else 0
 

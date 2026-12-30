@@ -7992,10 +7992,12 @@ COLLAB_REPORTS = (
     # 2026-12-28 (사용자 '이거 관련해서 Zn 처럼 보고할 수 있게 html로 만들어줘') — B 자리 비교를 닫는 까닭.
     #   12-29 (사용자 '이거 도저히 이해 안돼서 좀더 쉽게 이해할 수 있게 작성해서 줘봐') — 처음 보는 사람도 따라오게 다시 썼다. 결론과 숫자는 그대로다.
     #   그림은 tools/doping/b2o3_site_figs.py 가 원자료에서 그린다 (손으로 고치지 않는다 · check 로 견준다 · 두 판 다).
-    {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_easy_2026_12_29.html",
-     "title": "B₂O₃ 를 넣으면 붕소는 어느 자리에 들어갈까", "date": "2026-12-29",
-     "track": "B₂O₃ 도핑", "note": "붕소가 P 자리와 Li 자리 가운데 어디에 들어가는지 비교한 계산 — 처음 보는 사람도 이해되게 쓴 판 · 차이가 결과 전에 정한 기준 (B 하나당 0.10 eV) 보다 작아 구분할 수 없다",
-     "earlier": ({"rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html", "label": "앞 판 (12-28 · 이완 전 후보 열둘의 그림까지)"},)},
+    #   12-30 (사용자 '더 보고용으로 수치랑 함께 만들어봐') — 결론과 숫자를 맨 앞에 둔 보고서판. 글 속의 숫자도 같은 도구의 check 가 원자료와 견준다.
+    {"slug": "b2o3-site", "nav_parent": "/composition/b2o3", "rel": "docs/collab/b2o3_b_site_report_2026_12_30.html",
+     "title": "B₂O₃를 넣은 LPSCl1.6에서 B의 자리", "date": "2026-12-30",
+     "track": "B₂O₃ 도핑", "note": "B를 P 자리에 둔 모델과 Li 자리에 둔 모델의 DFT 에너지 비교 — 차이가 계산 전에 정한 기준 (B 하나당 0.10 eV) 의 절반이 안 되어 자리를 구분할 수 없다 · 산소의 위치는 구분된다 · 표와 구조 파일 포함",
+     "earlier": ({"rel": "docs/collab/b2o3_b_site_easy_2026_12_29.html", "label": "쉬운 판 (12-29)"},
+                 {"rel": "docs/collab/b2o3_b_site_dft_2026_12_28.html", "label": "첫 판 (12-28 · 이완 전 후보 열둘의 그림까지)"})},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 

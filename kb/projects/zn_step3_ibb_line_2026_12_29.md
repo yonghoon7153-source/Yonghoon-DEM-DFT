@@ -3,7 +3,7 @@ title: "Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 i
 date: 2026-12-29
 updated: 2026-12-30
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, exchange, runbook]
-status: 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 에 끝났다) · I₃⁻ 네 종을 같은 줄에 더했다 (개정 7)
+status: 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ 네 종이 돈다 (개정 7 · 12-30 09:24 시작)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -105,4 +105,5 @@ python3 tools/zn/zn_again.py read db/inputs/zn_step2f_2026_12_29 --work <푼 넷
 ## 돌린 기록
 
 - 2026-12-29 14:51:59 — 사용자가 시작 줄을 붙였다 (개정 6 active). 잡 445343 `zn3_a` = `cell_w5` · 445344 `zn3_b` = `cell` · 칸 20 씩 · 한도 7 일. 14:52:05 화면: 둘 다 돈다.
+- 2026-12-30 09:24 — 사용자가 I₃⁻ 네 종의 시작 줄을 붙였다 (개정 7 active). 잡 447682 `zn3_c` = `i3_paa3rr_m` → 447684 `zn3_e` = `i3_paa2r_m` · 447683 `zn3_d` = `i3_paa3rr_h` → 447685 `zn3_f` = `i3_paa2r_h` (뒤의 것은 앞이 끝나면 저절로 시작). 09:59 화면: 앞의 둘이 돈다.
 - ibb 의 기간은 기본으로 이어진다 (사용자 12-29 *'이거는 기본 시간 연장이라서 걱정 안해도돼'*).

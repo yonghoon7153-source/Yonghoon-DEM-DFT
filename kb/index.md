@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 906
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 907
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 697건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 698건)
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/codex_HC_prompt_li2s_cathode_doping_stage2_2026_12_30.md` — HC 프롬프트 — Li₂S 양극 도핑: UMA 순위를 읽었다 — 위 다섯을 DFT 로 확인하는 2 단계의 규칙이 맞나 · 시작하기 전에 무엇을 고치나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 62303282…
 - 2026-12-30 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…
@@ -15,8 +15,9 @@
 - 2026-12-30 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 위 다섯을 DFT 로 확인하는 계획 (비준 대기) · 비준 대기 (사용자에게 묻는 중) · 1 단계 순위를 보기 전에 적었…
 - 2026-12-30 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…
-- 2026-12-30 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 …
+- 2026-12-30 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ …
 - 2026-12-30 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d5…
+- 2026-12-30 · `kb/projects/zn_step4b_double_starts_2026_12_30.md` — Zn 배터리 4 단계 — 한 종 (coo_w4_out1) 을 시작 수 두 배로 한 번 더 도는 줄 (gabia) · 줄을 드렸다 (12-30) · 결과 0 건
 - 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
 - 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
@@ -26,7 +27,6 @@
 - 2026-12-29 · `kb/reviews/codex_HA_reply_cascade_metal_site_card_2026_12_29.md` — Codex HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO (눈금 계산부터 보류) · P0 셋 (눈금 값 · 투입식만으로 점유를 가르는 전제 · 폭을 보증으로 읽음) · P1 다섯 · Q1–Q10 · 최소 해제 조건 넷 · 수령 2026-12-29 15:24 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-28 · `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전) · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…
 - 2026-12-28 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · ✅ 끝 (12-28) — 세 기계 다 올라왔고 읽었다 = '줄이지 않…
-- 2026-12-28 · `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신) · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -720,7 +720,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (132)
+## projects/ (133)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -850,9 +850,10 @@
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-28 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
 - `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-30 · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…)
-- `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서  (2026-12-30 · 셀룰로스 두 종은 12-29 14:52 에 냈다 (하나는 20:50 …)
+- `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서  (2026-12-30 · 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ …)
 - `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-28 · kgy 에 걸었다 (12-28 14:35) · 결과 0 건)
 - `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)  (2026-12-30 · ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d5…)
+- `kb/projects/zn_step4b_double_starts_2026_12_30.md` — Zn 배터리 4 단계 — 한 종 (coo_w4_out1) 을 시작 수 두 배로 한 번 더 도는 줄 (gabia)  (2026-12-30 · 줄을 드렸다 (12-30) · 결과 0 건)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)
@@ -969,4 +970,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 998개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 1001개 (정본 목록: litdb/INDEX.md)

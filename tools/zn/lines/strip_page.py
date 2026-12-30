@@ -63,7 +63,7 @@ def selftest():
     for name, k, must, no in (
             ("작은 차이", dict(first=(-0.05, -0.06, -0.05, -0.05, -0.02)), ["가르지 못했다. 차이가 작다.", "차이가 작다. 물속의 에너지로 −0.05 eV, 자유 에너지로 −0.06 eV"], ["더 쉽게 떨어진다. 카복실기"]),
             ("엇갈린 두 값", dict(first=(-0.15, 0.03, -0.05, -0.05, -0.02)), ["서로 다른 쪽을 가리킨다", "두 값이 엇갈린다"], ["차이가 작다"]),
-            ("반지름", dict(first=(-0.22, -0.20, 0.05, -0.22, -0.11)), ["물 모형의 설정 하나에 답이 바뀐다", "0.22 eV 쉽다", "차이가 +0.05 eV 가 된다"], ["다섯 조건에서 모두"]),
+            ("반지름", dict(first=(-0.22, -0.20, 0.05, -0.22, -0.11)), ["돕는지는 아직 모른다. 기본 설정에서는 첫 물이 0.22 eV 쉽게 떨어지지만, 계산에 넣는 Zn 의 크기를 작게 잡으면 0.05 eV 어렵게 떨어진다", "0.22 eV 쉽다", "차이가 +0.05 eV 가 된다"], ["다섯 조건에서 모두"]),
             ("다른 방법", dict(first=(-0.22, -0.20, -0.2, -0.04, -0.11)), ["계산법을 바꾸면 답이 바뀐다", "차이가 −0.04 eV"], ["다섯 조건에서 모두"]),
             ("뗀 물의 자리", dict(first=(-0.22, -0.20, -0.2, -0.24, 0.04)), ["떼어 낸 물을 어디에 두느냐", "차이가 +0.04 eV 로 부호가 뒤집힌다"], ["다섯 조건에서 모두"]),
             ("쉽게", dict(first=(-0.22, -0.20, -0.18, -0.24, -0.04)), ["첫 물이 더 쉽게 떨어진다. 카복실기가 하나뿐인 토막에서 본 것이라", "차이는 0.18–0.24 eV"], ["가르지 못했다"]),
@@ -71,7 +71,7 @@ def selftest():
             ("넓은 훑기 폭", dict(first=(-0.22, -0.20, -0.2, -0.24, -0.1), wide=0.21), ["문턱 0.21 eV", "차이가 작다"], ["다섯 조건에서 모두"])):
         rc, t, _, raw = page(**k)
         ok(rc == 0 and all(m in t for m in must) and not any(m in t for m in [*no, *BAD]), f"갈래 — {name}")
-        ok("첫 물은 1.25 eV, 마지막 물은 4.41 eV" in t and "모두 15.4 eV" in t and "물이 셋 남았을 때부터 산소 두 개로" in t and "@@" not in raw and raw.count("<!-- zn_draw:") == 3 and raw.count("<!-- zn_pack -->") == 1, f"　　 {name}: 값과 자리가 다 들어 있다")
+        ok("핵심. 아연 이온은 물을 벗을수록 다음 물을 떼기 어렵다. 첫 물에 1.25 eV, 마지막 물에 4.41 eV 가 든다" in t and "PAA 가 PVDF 보다 낫다고 말할 수 없다" in t and t.index("핵심.") < t.index("한 것.") and "첫 물은 1.25 eV, 마지막 물은 4.41 eV" in t and "모두 15.4 eV" in t and "물이 셋 남았을 때부터 산소 두 개로" in t and "@@" not in raw and raw.count("<!-- zn_draw:") == 3 and raw.count("<!-- zn_pack -->") == 1, f"　　 {name}: 값과 자리가 다 들어 있다")
     ok(raw.count("<dt>") == 7 and 0 < t.index("먼저 알아 둘 말") < t.index("왜 물을 떼는 에너지를 보나") and "dl.words {" in raw, "낱말 풀이가 본문 앞에 있다")
     rc, t, _, _ = page(gas_hole=("–COO⁻ 있음", 2))
     ok(rc == 0 and "모양이 바뀐 것이다" in t, "빈 칸 하나는 까닭을 적고 비운다")
@@ -127,7 +127,6 @@ if say.startswith("갈리지 않는다"):
     short = "–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어지는지는 가르지 못했다. " + ("차이가 작다." if E * G > 0 else "에너지와 자유 에너지가 서로 다른 쪽을 가리킨다.")
     read = [f"{'차이가 작다' if E * G > 0 else '두 값이 엇갈린다'}. 물속의 에너지로 {num(E)} eV, 자유 에너지로 {num(G)} eV 다. 둘이 같은 쪽으로 {thr:.2f} eV 를 넘어야 말하기로 했는데 그렇지 않다. 이 계산으로는 –COO⁻ 가 첫 물을 떼기 쉽게 하는지 가르지 못한다."]
 elif say.startswith("Zn 반지름"):
-    short = "–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어지는지는 가르지 못했다. 물 모형의 설정 하나에 답이 바뀐다."
     read = [f"기본 설정에서는 –COO⁻ 가 붙은 쪽이 {mag(E)} eV {easy}. 그런데 물 모형에 넣는 Zn 의 반지름을 {nb('2.10 Å')} 에서 {nb('1.39 Å')} 으로 바꾸면 차이가 {num(R)} eV 가 된다.",
             "두 반지름은 프로그램마다 달리 쓰는 값이고, 어느 쪽이 실제 물에 더 가까운지는 이 계산으로 알 수 없다. 그래서 어느 쪽이 쉬운지 적지 않는다. 가르려면 둘레의 물까지 원자로 넣은 더 큰 계산이 필요하다."]
 elif say.startswith("범함수"):
@@ -143,8 +142,10 @@ elif say.startswith("–COO⁻ 가 붙어 있으면 첫 물이 " + way):
 else:
     sys.exit("모르는 판정: " + say)
 
+key = [f"{'아연 이온은 물을 벗을수록 다음 물을 떼기 어렵다. ' if up else ''}첫 물에 {gas(W)[0]:.2f} eV, 마지막 물에 {gas(W)[-1]:.2f} eV 가 든다 (용매 없이 셈한 값). 값을 옮겨 쓸 때는 이 숫자를 쓴다.",
+       f"PAA 의 –COO⁻ 가 이것을 돕는지는 아직 모른다. 기본 설정에서는 첫 물이 {mag(E)} eV {'쉽게' if E < 0 else '어렵게'} 떨어지지만, 계산에 넣는 Zn 의 크기를 작게 잡으면 {mag(R)} eV {'쉽게' if R < 0 else '어렵게'} 떨어진다. 어느 설정이 맞는지 이 계산으로는 알 수 없다." if say.startswith("Zn 반지름") else short,
+       "이 결과만으로 PAA 가 PVDF 보다 낫다고 말할 수 없다. PVDF 를 넣은 계산이 아니다. 두 바인더를 견주는 값 (교환 에너지) 은 3 단계에서 나온다."]
 head = f"{'첫 물은' if up else '첫 물을 떼는 데'} {gas(W)[0]:.2f} eV, 마지막 물은 {gas(W)[-1]:.2f} eV 가 든다"
-grow = " 물이 줄수록 떼기 어렵다." if up else ""
 teeth = {n: C[n]["토막_산소"][0] for n in C}; teeth[0] = C[1]["토막_산소"][1]
 two = [n for n in (5, 4, 3, 2, 1, 0) if teeth[n] == 2]
 WORD = {0: "하나도 없을", 1: "하나", 2: "둘", 3: "셋", 4: "넷", 5: "다섯"}
@@ -167,7 +168,9 @@ css = css.replace("</style>", "\n".join(m for m in open(os.path.join(REPO, "docs
 WCSS = """dl.words { display: grid; grid-template-columns: 8.2rem 1fr; gap: .6rem 1rem; margin: 1rem 0; }
 dl.words dt { font-weight: 650; }
 dl.words dd { margin: 0; min-width: 0; }
-@media (max-width: 600px) { dl.words { grid-template-columns: 1fr; gap: .1rem; } dl.words dd { margin-bottom: .75rem; } }"""
+@media (max-width: 600px) { dl.words { grid-template-columns: 1fr; gap: .1rem; } dl.words dd { margin-bottom: .75rem; } }
+.summary ol { margin: .3rem 0 .75rem; }
+.summary li { margin: .3rem 0; }"""
 css = css.replace("</style>", WCSS + "\n</style>")
 css = css.replace("table.steps th, table.steps td, table.checks th:first-child { width: 100%; }", "table.steps th, table.steps td, table.values td { width: 100%; }"); assert "table.checks" not in css and css.count("table.values") == 2, css.count("table.values")
 
@@ -189,9 +192,11 @@ body = f"""<body>
 <p class="byline"><time datetime="{a.date}">{a.date}</time> · Zn–I₂ 전지 · MOF-808 분리막의 바인더 PVDF 와 PAA 비교</p>
 
 <section class="summary" aria-label="요약">
+<p><strong>핵심.</strong></p>
+<ol>
+{chr(10).join("<li>" + k + "</li>" for k in key)}
+</ol>
 <p><strong>한 것.</strong> 아연 이온 (Zn²⁺) 은 물속에서 물 분자 여섯 개에 둘러싸여 있다. 전극에 붙어 아연 금속이 되려면 이 물을 벗어야 한다. 물을 하나씩 뗄 때마다 에너지가 얼마나 드는지 계산했다. PAA 의 –COO⁻ 하나가 붙어 있을 때와 없을 때를 나란히 했다.</p>
-<p><strong>나온 것.</strong> 용매 없이 셈하면 {head}.{grow} {short}</p>
-<p><strong>아직 모르는 것.</strong> PVDF 와 PAA 가운데 어느 쪽이 아연 이온을 더 세게 붙잡는지, 요오드를 붙잡는지 밀어내는지.</p>
 <p><strong>다음에 할 것.</strong> @@NEXT@@</p>
 <p><strong>물어볼 것.</strong> {a.day - 1}일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
 </section>
