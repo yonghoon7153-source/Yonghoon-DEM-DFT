@@ -79,6 +79,20 @@ def test_answers_are_the_record_word_for_word(sec):
     assert "센 수는 서로 독립된 확인이 아니다" in text and "도핑된 결정을 만들어 본 DFT 가 아니다" in text
 
 
+def test_the_second_answer_says_it_is_the_composition(sec, client, tmp_path, monkeypatch):
+    """둘째 답 (자리) 곁에 '금속이 아니라 P₂S₅ · Li₂S 의 양에서 온다' 는 덧 (2026-12-30) 이 붙는다 — 그 칸 안에 · 비는 셈을 다시 낸 출력과 같다. 덧이 없으면 그 줄만 빠진다."""
+    add = next(v for k, v in REC.items() if k.startswith("⏩_덧_2026_12_30"))
+    line, text = add["화면_한_줄"], _flat(sec)
+    assert line in text and text.index("거의 모든 금속이 P 를 대신할 때가") < text.index(line) < text.index("작동 전압에서도 같은가")
+    out = (ROOT / "kb/reviews/claude_HE_repro_2026_12_30/own.out").read_text(encoding="utf-8")
+    ratio = [[float(x) for x in m] for m in re.findall(r"divided by the site share: ([\d.]+) / ([\d.]+) / ([\d.]+)", out)]
+    kept = next(v for k, v in add.items() if k.startswith("금속_없이_맞바꾼_것"))
+    assert ratio == [kept["양극 쪽"], kept["Li 금속 쪽"]] and all(f"{r[1]:.2f} 배" in line for r in ratio)
+    _fake(tmp_path, monkeypatch, rec={k: v for k, v in REC.items() if not k.startswith("⏩_덧_2026_12_30")})
+    s = _flat(_section(client.get("/cascade").get_data(as_text=True)))
+    assert line not in s and "36/36" in s
+
+
 def test_table_and_figure_carry_the_reading(sec):
     """표의 숫자와 그림의 점 자리가 원자료와 같다 (그림은 화면 폭에 맞춘 좌표를 되돌려 견준다)."""
     rows = {m[0]: re.findall(r"<td>(.*?)</td>", m[1]) for m in re.findall(r'<tr data-nq="([^"]+)">(.*?)</tr>', sec, re.S)}

@@ -1,0 +1,22 @@
+oxides 36 · judged 29 · cells equal to the roster 36
+A  answers counted again:  1 oxygen 29 / 29 · 2 site 36 / 36 · 3 voltage 29 / 29 · 4 r2SCAN 25 / 25 · 5 within 25 % 20 / 29
+
+Li0.5NiO2  (electrolyte's atom fraction at the worst ratio 0.25 - 0.48)
+   oxygen share, min / median / max: 11.4 / 44.0 / 62.5 meV/atom = 2 / 7 / 10 % of the reaction energy of the undoped host
+   site share, min / median / max: 33.9 / 66.3 / 103.6 meV/atom
+C  n P -> 5n Li without a metal, divided by the site share: 0.63 / 0.90 / 1.04
+B  oxygen's sign flips only if the oxygen-containing crystal lies higher by (eV per O): smallest 1.64 (Al2O3), 1.68 (Sc2O3); median 1.83
+   the site sign flips only if the cell with the metal on P lies higher by (eV per metal): smallest 5.4 (V2O5); median 7.6
+D  electrode in excess: oxygen 29 / 29 · site 36 / 36
+E  0.5 of the dopant: oxygen 29 / 29 · site 36 / 36
+E  0.25 of the dopant: oxygen 29 / 29 · site 36 / 36
+
+Li metal  (electrolyte's atom fraction at the worst ratio 0.55 - 0.70)
+   oxygen share, min / median / max: 12.6 / 51.2 / 100.6 meV/atom = 2 / 9 / 19 % of the reaction energy of the undoped host
+   site share, min / median / max: 108.2 / 216.7 / 253.9 meV/atom
+C  n P -> 5n Li without a metal, divided by the site share: 0.95 / 1.01 / 1.15
+B  oxygen's sign flips only if the oxygen-containing crystal lies higher by (eV per O): smallest 0.72 (Al2O3), 1.05 (MgO); median 1.47
+   the site sign flips only if the cell with the metal on P lies higher by (eV per metal): smallest 8.6 (Ta2O5); median 9.0
+D  electrode in excess: oxygen 29 / 29 · site 36 / 36
+E  0.5 of the dopant: oxygen 29 / 29 · site 36 / 36
+E  0.25 of the dopant: oxygen 29 / 29 · site 36 / 36
