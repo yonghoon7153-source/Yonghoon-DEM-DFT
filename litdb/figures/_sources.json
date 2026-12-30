@@ -7728,5 +7728,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "vonkolzenberg2020_sei_growth_regimes_continuum_model": {
+  "figures": 73,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
