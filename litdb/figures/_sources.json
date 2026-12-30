@@ -7480,5 +7480,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "liu2026_sodium_sei_formation_interface_reactor_sampling_mlip": {
+  "figures": 67,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
